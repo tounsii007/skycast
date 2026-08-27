@@ -1228,6 +1228,7 @@ const EN: Record<string, string> = {
   "rhub.beach.faqA2": "Open any beach in the list for its live swim-comfort score, which blends air and sea temperature with sunshine and wave height into a single 0–100 reading. Comparing two or three scores is the quickest way to pick a day out, because a warm air temperature can sit above water that is still too cold to enjoy.",
   "rhub.beach.faqQ3": "When is beach season in {region}?",
   "rhub.beach.faqA3": "It depends on latitude, and each beach page states its own window. As a rule the sea lags the air by several weeks: late summer swims warmer than early summer at the same air temperature, and the first warm days of the year usually arrive well before the water is comfortable.",
+  "rhub.beach.faqA3Site": "The list for {region} runs from {south} to {north}, so its two ends do not warm up on the same schedule.",
   "rhub.ski.faqQ1": "Which ski resorts in {region} are listed here?",
   "rhub.ski.faqA1": "This page lists the ski areas in {region} that the mountain forecast resolves properly — enough altitude for the model to separate the base from the summit, and a snow record worth reporting. It is a curated list rather than every lift in the region.",
   "rhub.ski.faqQ2": "Which resort in {region} has the best snow right now?",

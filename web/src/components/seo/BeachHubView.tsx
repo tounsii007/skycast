@@ -39,6 +39,9 @@ export interface PlaceSeed {
   name: string;
   country: string;
   slug: string;
+  /** Latitude of the beach. Carried because the region sub-hubs answer a question about
+   *  latitude and had no way to answer it — see BeachRegionHub. */
+  lat: number;
 }
 
 export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed[] }) {

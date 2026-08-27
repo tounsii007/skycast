@@ -40,5 +40,5 @@ export default async function BeachCountryPage({ params }: Props) {
   const { country } = await params;
   const data = countryBeachHub(country, "en");
   if (!data) notFound();
-  return <BeachRegionHub lang="en" regionName={data.regionName} beaches={data.beaches} showCountry={data.showCountry} related={data.related} />;
+  return <BeachRegionHub lang="en" regionName={data.regionName} beaches={data.beaches} showCountry={data.showCountry} related={data.related} latSpan={data.latSpan} />;
 }

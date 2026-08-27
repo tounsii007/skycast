@@ -9,6 +9,7 @@ import { localizedCountry } from "@/lib/place-i18n";
 import { countrySlugFromCode } from "@/lib/slug";
 import { countryCcFromSlug } from "./country-slug";
 import { hubStrings } from "./hub-i18n";
+import { localizedLatitude } from "./city-page-locales";
 import { buildRelatedHubs, type RelatedHubs } from "./region-related";
 import type { PageLang } from "./i18n-seo";
 import type { BeachSeed } from "@/components/seo/BeachRegionHub";
@@ -23,13 +24,33 @@ const REGION_SLUG: Record<Region, string> = { EU: "europe", AS: "asia", AF: "afr
 const SLUG_REGION: Record<string, Region> = Object.fromEntries(Object.entries(REGION_SLUG).map(([r, s]) => [s, r as Region])) as Record<string, Region>;
 const REGION_KEY: Record<Region, string> = { EU: "europe", AS: "asia", AF: "africa", AMER: "americas", OC: "oceania" };
 
-const toSeed = (b: { slug: string; cc: string; name: string; country: string }): BeachSeed => ({ slug: b.slug, cc: b.cc, name: b.name, country: b.country });
+const toSeed = (b: { slug: string; cc: string; name: string; country: string; lat: number }): BeachSeed => ({ slug: b.slug, cc: b.cc, name: b.name, country: b.country, lat: b.lat });
 
 export interface BeachRegionData {
   regionName: string;
   beaches: BeachSeed[];
   showCountry: boolean;
   related: RelatedHubs;
+  /** The list's southern and northern ends, already formatted for `lang`. Computed HERE and not
+   *  in the hub, because the hub is a client component and `localizedLatitude` drags the whole
+   *  34-language climate-prose module in with it — the same weight the comparison view spent a
+   *  campaign getting out of its bundle. Null when the span is too small to say anything. */
+  latSpan: { south: string; north: string } | null;
+}
+
+/** Minimum degrees of latitude before "the two ends warm up differently" is true rather than
+ *  merely arithmetic. Below this a Malta or a Cyprus hub would get a confident sentence about a
+ *  coast you can drive across in an hour. */
+const LAT_SPAN_MIN = 2;
+
+function latSpanOf(beaches: BeachSeed[], lang: PageLang): BeachRegionData["latSpan"] {
+  const lats = beaches.map((b) => b.lat).filter((v) => Number.isFinite(v));
+  if (lats.length < 2) return null;
+  const south = Math.min(...lats);
+  const north = Math.max(...lats);
+  return north - south >= LAT_SPAN_MIN
+    ? { south: localizedLatitude(lang, south), north: localizedLatitude(lang, north) }
+    : null;
 }
 
 /** All beaches grouped by continent region (computed once). */
@@ -76,7 +97,8 @@ export function continentBeachHub(slug: string, lang: PageLang): BeachRegionData
   const beaches = beachesByRegion().get(region) ?? [];
   if (beaches.length < BEACH_CONTINENT_MIN) return null;
   const regionName = hubStrings(lang)(`beach.continent.${REGION_KEY[region]}`);
-  return { regionName, beaches: beaches.map(toSeed), showCountry: true, related: beachRelated({ continentKey: REGION_KEY[region] }) };
+  const seeds = beaches.map(toSeed);
+  return { regionName, beaches: seeds, showCountry: true, related: beachRelated({ continentKey: REGION_KEY[region] }), latSpan: latSpanOf(seeds, lang) };
 }
 
 export function countryBeachHub(slug: string, lang: PageLang): BeachRegionData | null {
@@ -84,7 +106,8 @@ export function countryBeachHub(slug: string, lang: PageLang): BeachRegionData |
   if (!cc) return null;
   const beaches = beachSeeds().filter((b) => b.cc === cc);
   if (beaches.length < BEACH_COUNTRY_MIN) return null;
-  return { regionName: localizedCountry(cc, lang, countryName(cc)), beaches: beaches.map(toSeed), showCountry: false, related: beachRelated({ countryCc: cc }) };
+  const seeds = beaches.map(toSeed);
+  return { regionName: localizedCountry(cc, lang, countryName(cc)), beaches: seeds, showCountry: false, related: beachRelated({ countryCc: cc }), latSpan: latSpanOf(seeds, lang) };
 }
 
 export function beachContinentParams(): Array<{ continent: string }> {

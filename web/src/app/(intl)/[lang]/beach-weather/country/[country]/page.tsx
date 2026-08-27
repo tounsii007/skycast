@@ -38,5 +38,5 @@ export default async function LocalizedBeachCountryPage({ params }: Props) {
   if (!isSeoLang(lang)) notFound();
   const data = countryBeachHub(country, lang);
   if (!data) notFound();
-  return <BeachRegionHub lang={lang} regionName={data.regionName} beaches={data.beaches} showCountry={data.showCountry} related={data.related} />;
+  return <BeachRegionHub lang={lang} regionName={data.regionName} beaches={data.beaches} showCountry={data.showCountry} related={data.related} latSpan={data.latSpan} />;
 }

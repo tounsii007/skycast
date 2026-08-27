@@ -27,6 +27,8 @@ export interface BeachSeed {
   name: string;
   /** Static English country name (from the dataset) — safe to render on SSR without Intl. */
   country: string;
+  /** Latitude, for the one thing a hub can say about its own list — see the FAQ below. */
+  lat: number;
 }
 
 export function BeachRegionHub({
@@ -35,12 +37,15 @@ export function BeachRegionHub({
   beaches,
   showCountry = false,
   related,
+  latSpan = null,
 }: {
   lang: PageLang;
   regionName: string;
   beaches: BeachSeed[];
   showCountry?: boolean;
   related?: RelatedHubs;
+  /** Formatted on the server — see BeachRegionData.latSpan for why it is not computed here. */
+  latSpan?: { south: string; north: string } | null;
 }) {
   const rtl = isRtlLang(lang);
   const bcp = BCP47[lang];
@@ -76,10 +81,18 @@ export function BeachRegionHub({
   // Three region-specific questions, rendered on the page AND fed to the FAQPage node below.
   // Every question interpolates the region, so the hub for Spain and the hub for Portugal do
   // not repeat the same three sentences under two URLs.
-  const faqs = ([1, 2, 3] as const).map((i) => ({
-    q: ps(lang, `rhub.beach.faqQ${i}`, { region: regionName }),
-    a: ps(lang, `rhub.beach.faqA${i}`, { region: regionName }),
-  }));
+  const faqs = ([1, 2, 3] as const).map((i) => {
+    const a = ps(lang, `rhub.beach.faqA${i}`, { region: regionName });
+    // Question 3 answers "when is the water warm enough?" with "it depends on LATITUDE" and then
+    // never gives this region's — 51 words with no placeholder, the same on every continent and
+    // country hub. The beach list has held every coordinate all along.
+    return {
+      q: ps(lang, `rhub.beach.faqQ${i}`, { region: regionName }),
+      a: i === 3 && latSpan
+        ? `${a} ${ps(lang, "rhub.beach.faqA3Site", { region: regionName, south: latSpan.south, north: latSpan.north })}`
+        : a,
+    };
+  });
 
   // ItemList + BreadcrumbList JSON-LD — the crawlable structured record of this region's beaches
   // (localizedCity is a static map, so it is deterministic on SSR — no hydration concern).

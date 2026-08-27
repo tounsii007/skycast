@@ -38,14 +38,24 @@ function localeFiles(dir: string): string[] {
   });
 }
 
-/** Every value written for `key`, across all locale shards, in file order. */
+/** Every value written for `key`, across all locale shards, in file order.
+ *
+ *  TWO SPELLINGS. Most shards write `"key": "value"`. region-hub-faq-locales.ts writes the value
+ *  as a template literal instead — and a version of this guard that knew only the first spelling
+ *  counted 1 entry where 34 existed, then reported the other 33 as missing. A checker that cannot
+ *  read half the corpus reports absence, which is the most convincing kind of wrong. */
 function valuesOf(key: string, files: string[]): string[] {
-  const prefix = `"${key}": "`;
+  const quoted = `"${key}": "`;
+  const templated = `"${key}": ` + "`";
   const out: string[] = [];
   for (const file of files) {
     for (const line of readFileSync(file, "utf8").split("\n")) {
       const t = line.trim().replace(/,$/, "");
-      if (!t.startsWith(prefix)) continue;
+      if (t.startsWith(templated)) {
+        out.push(t.slice(templated.length).replace(/`$/, ""));
+        continue;
+      }
+      if (!t.startsWith(quoted)) continue;
       try {
         out.push(JSON.parse(t.slice(key.length + 3)) as string);
       } catch {
@@ -61,7 +71,7 @@ function valuesOf(key: string, files: string[]): string[] {
 function siteClauseKeys(files: string[]): string[] {
   const found = new Set<string>();
   for (const file of files) {
-    for (const m of readFileSync(file, "utf8").matchAll(/"([a-z][\w.]*\.faq[A-Za-z0-9]*(?:Site|Sat|Fine|Cover))":\s*"/g)) {
+    for (const m of readFileSync(file, "utf8").matchAll(/"([a-z][\w.]*\.faq[A-Za-z0-9]*(?:Site|Sat|Fine|Cover))":\s*["`]/g)) {
       found.add(m[1]);
     }
   }
@@ -74,7 +84,7 @@ describe("site clauses", () => {
 
   it("finds the clauses it is supposed to police", () => {
     expect(FILES.length).toBeGreaterThan(20);
-    expect(KEYS.length).toBeGreaterThanOrEqual(12);
+    expect(KEYS.length).toBeGreaterThanOrEqual(13);
   });
 
   it("ships each clause in all 34 languages, each one different, each one carrying its value", () => {
