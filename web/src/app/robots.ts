@@ -59,10 +59,11 @@ const AI_CRAWLERS = [
 // because it is the half Apple READS: it obeyed and fell to ~6 requests/day, so lifting the 403
 // alone changed nothing for a week.
 //
-// Deliberately NO crawlDelay, and deploy/nginx.conf applies no rate cap either — uncapped by
-// operator decision, taken with the 2026-08-15 flood on the record (210,832 requests in a day,
-// 132×502, 58×504). The `applebot` limit_req zone still exists there, applied nowhere; re-capping
-// is one line at each of the two content locations.
+// Deliberately NO crawlDelay — a non-standard directive Apple does not document as supported. The
+// enforced cap is deploy/nginx.conf's `applebot` limit_req zone, re-applied at both content
+// locations on 2026-08-27 at 30r/m: the uncapped regime (67,506 requests and 5.7 GB in 14 hours,
+// 79% of all bot traffic) doubled Googlebot's mean HTML response time from 0.46–0.61 s to 1.16 s
+// while the box swapped. Allow stays Allow — a throttle, not a return to the 2026-08-16 block.
 //
 // A named user-agent group REPLACES the "*" group for that agent, so this rule has to restate the
 // /api/ and /search? disallows. Applebot-Extended is a DIFFERENT agent (AI training) and stays in
