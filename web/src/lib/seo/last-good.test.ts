@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import { __clearKvMem } from "@/lib/server/kv-cache";
+import { __clearKvMem, cacheSet } from "@/lib/server/kv-cache";
 import { lastGoodJson, hasLastGood } from "./last-good";
 
 /**
@@ -57,6 +57,24 @@ describe("lastGoodJson", () => {
     // rendering an hour-old ranking says "as of an hour ago" instead of claiming to be current.
     const later = await lastGoodJson("k", 0, async () => [], enough, () => new Date("2026-08-25T11:00:00.000Z"));
     expect(later.at).toBe(at);
+  });
+
+  // A cache HIT must refresh the last-good pointer, not just return.
+  //
+  // This is the case that emptied sitemaps/news-0.xml on 27.08.2026. The warmer re-primes each
+  // ranking every 15–20 minutes against a one-hour fresh TTL, so the fresh key is never allowed to
+  // expire — and the early return skipped the `lg:` write entirely. After seven days the pointer
+  // aged out and could not come back, because it is only ever written when the fresh key is MISSING.
+  // Result: 444 topics answering 200 with a full ranking, and a sitemap that advertised none of them.
+  it("a fresh cache hit keeps the last-good pointer alive", async () => {
+    await lastGoodJson("warm", 60, async () => good, enough);
+    expect(await hasLastGood("warm")).toBe(true);
+    // Drop ONLY the last-good pointer, as a seven-day expiry would — the fresh key stays.
+    await cacheSet(`lg:warm`, null as unknown as object, 0);
+    // The next call is a plain cache hit: it must re-create the pointer, not sail past it.
+    const hit = await lastGoodJson("warm", 60, async () => { throw new Error("must not produce"); }, enough);
+    expect(hit.value).toEqual(good);
+    expect(await hasLastGood("warm"), "the sitemap must still see this topic").toBe(true);
   });
 
   it("hasLastGood reports what the sitemap needs to know", async () => {

@@ -54,7 +54,25 @@ export async function lastGoodJson<T>(
 ): Promise<Stamped<T>> {
   const goodKey = `lg:${key}`;
   const hit = await cacheGet<Stamped<T>>(key);
-  if (hit && isGood(hit.value)) return hit;
+  if (hit && isGood(hit.value)) {
+    // Den last-good-Zeiger MITZIEHEN, nicht nur den Treffer zurückgeben.
+    //
+    // Sonst schreibt ihn niemand: `goodKey` wird weiter unten allein im produce-Zweig gesetzt, und
+    // dorthin führt nur ein kalter oder unbrauchbarer Frischeintrag. Wird der Frischeintrag aber
+    // rechtzeitig erneuert — der Warmer läuft alle 15–20 Minuten gegen eine TTL von einer Stunde —,
+    // greift immer dieser Zweig hier, und `lg:` altert unbemerkt aus, bis es nach sieben Tagen
+    // verschwindet. Es kommt dann NIE zurück, denn es entsteht ja nur, wenn der Frischeintrag fehlt.
+    //
+    // Gemessen am 27.08.2026: 444 News-Themen antworteten mit 200 und einem vollständigen Ranking
+    // (46–60 Ortslinks), aber nur EINES der zwölf nationalen Topics hatte noch einen `lg:`-Eintrag.
+    // `sitemaps/news-0.xml` prüft ausschließlich `lg:` — und war deshalb leer, obwohl jede einzelne
+    // Seite fertig und indexierbar war.
+    //
+    // Ein Schreibvorgang pro Treffer ist der Preis; bei ~440 Aufrufen je Warmzyklus ist das nichts
+    // gegen eine Kategorie, die still aus dem Index fällt.
+    await cacheSet(goodKey, hit, LAST_GOOD_TTL_S);
+    return hit;
+  }
 
   let produced: T;
   try {
