@@ -131,9 +131,24 @@ export async function HeatStress({ city, lang, slug }: { city: City; lang: PageL
   const weatherHref = `${prefix}${cityPath(city)}`;
   const updatedIso = new Date().toISOString();
 
+  // The survivability limit the answer above cites, and today's peak against it. Kept next to the
+  // FAQ so the two can never drift apart.
+  const WET_BULB_LIMIT_C = 35;
+  const wetVals = win.map((hh) => hh.wetBulbC).filter((v): v is number => v != null);
+  const peakWet = wetVals.length ? Math.max(...wetVals) : null;
+
   const faqs = [
     { q: p("faqQ1", { city: cityName }), a: p("faqA1", { city: cityName, level: levelName(level).toLowerCase(), apparent: deg(cur.apparentC, 0) }) },
-    { q: p("faqQ2"), a: p("faqA2") },
+    {
+      q: p("faqQ2"),
+      // The definition of the wet-bulb temperature is the same everywhere and stays so; what is
+      // NOT the same is how close this place gets to the 35 °C limit the answer names. Measured
+      // 26.08.2026 this answer was 55 words with no placeholder at all — identical under every
+      // one of the 60,000 city pages, the same shape /wind-energy's height answer had.
+      a: peakWet != null && peakWet < WET_BULB_LIMIT_C
+        ? `${p("faqA2")} ${p("faqA2Site", { city: cityName, wet: deg(peakWet, 0), gap: deg(WET_BULB_LIMIT_C - peakWet, 0) })}`
+        : p("faqA2"),
+    },
     { q: p("faqQ3", { city: cityName }), a: p("faqA3", { city: cityName }) },
   ];
 

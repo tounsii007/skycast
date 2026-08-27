@@ -79,6 +79,9 @@ describe("FAQ copy is natively translated in every SEO language", () => {
       // no vars either — 62 words of methodology, identical under all 60,000 city pages. It now
       // closes with this site's own two readings and the factor between them.
       surface: "14 km/h", ratio: "1.8",
+      // /heat-stress question 2 ("what is the wet-bulb temperature"): the definition is the
+      // same everywhere, but how close this place gets to the 35 °C limit is not.
+      wet: "26 °C", gap: "9 °C",
       airport: "Frankfurt", nearClause: "", region: "Bavaria", cityLoc: "Berlin",
       // Family-specific vars: hydrology, marine, alpine, solar and air-quality answers each
       // interpolate their own measurements. Listed rather than pattern-matched so a NEW
