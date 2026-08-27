@@ -25,6 +25,23 @@ const PER = Number(process.argv[2] || 25);
 const ONLY = (process.argv[3] || "").split(",").filter(Boolean);
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36";
 
+/** Sitemaps publish ABSOLUTE production URLs. Reading the index from a local server and then
+ *  following those links crawls production while the operator believes they are measuring their
+ *  own build — and the two runs come back identical to three decimals, which reads as a stable
+ *  measurement rather than as the same measurement twice. Every URL taken out of a sitemap goes
+ *  through here. */
+const onBase = (loc) => {
+  try {
+    const u = new URL(loc);
+    const b = new URL(BASE);
+    u.protocol = b.protocol;
+    u.host = b.host;
+    return u.toString();
+  } catch {
+    return loc;
+  }
+};
+
 const text = async (url) => {
   const res = await fetch(url, { headers: { "user-agent": UA, "accept-language": "en" } });
   if (!res.ok) throw new Error(String(res.status));
@@ -38,7 +55,7 @@ async function families() {
   for (const m of index.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     const name = m[1].replace(/.*\/sitemaps\//, "").replace(/-\d+\.xml$/, "").replace(/\.xml$/, "");
     if (!out.has(name)) out.set(name, []);
-    out.get(name).push(m[1]);
+    out.get(name).push(onBase(m[1]));
   }
   return out;
 }
@@ -82,7 +99,27 @@ const shingles = (s, k = 5) => {
   return new Set(Array.from({ length: Math.max(0, w.length - k + 1) }, (_, i) => w.slice(i, i + k).join(" ")));
 };
 
-const fam = await families();
+/** AUDIT_PATHS: a file of one path per line, family = the first segment. Bypasses the sitemap.
+ *
+ *  A local dev server cannot supply the sitemap: the place lists come from the database, so the
+ *  chunks render EMPTY and every family reports "only 0 URLs". Measuring a build before it ships
+ *  needs a list from somewhere else, and this is that somewhere. Same ruler either way — pass the
+ *  identical file to a local run and a production run and the two numbers are comparable. */
+const PATHS_FILE = process.env.AUDIT_PATHS || "";
+const fam = PATHS_FILE
+  ? await (async () => {
+      const { readFileSync } = await import("node:fs");
+      const out = new Map();
+      for (const line of readFileSync(PATHS_FILE, "utf8").split("\n")) {
+        const path = line.trim();
+        if (!path || path.startsWith("#")) continue;
+        const family = path.replace(/^\//, "").split("/")[0];
+        if (!out.has(family)) out.set(family, []);
+        out.get(family).push(onBase(new URL(path, BASE).toString()));
+      }
+      return out;
+    })()
+  : await families();
 const names = ONLY.length ? ONLY : [...fam.keys()].filter((n) => !["variants", "core", "maps"].includes(n));
 console.log(`families: ${names.length}, ${PER} pages each\n`);
 
@@ -91,10 +128,14 @@ for (const name of names) {
   const chunks = fam.get(name);
   if (!chunks) { console.log(`${name}: unknown`); continue; }
   let urls = [];
-  try {
-    const xml = await text(chunks[0]);
-    urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  } catch { console.log(`${name}: sitemap unreadable`); continue; }
+  if (PATHS_FILE) {
+    urls = chunks; // already page URLs, not chunk links
+  } else {
+    try {
+      const xml = await text(chunks[0]);
+      urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => onBase(m[1]));
+    } catch { console.log(`${name}: sitemap unreadable`); continue; }
+  }
   if (urls.length < 4) { console.log(`${name}: only ${urls.length} URLs — skipped`); continue; }
   const step = Math.max(1, Math.floor(urls.length / PER));
   const sample = urls.filter((_, i) => i % step === 0).slice(0, PER);
