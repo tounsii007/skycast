@@ -338,6 +338,37 @@ export function trailLd(items: Array<{ name: string; url: string }>): object {
   };
 }
 
+/** Google rejects a Dataset whose `description` is shorter than this ("Ungültige Stringlänge in
+ *  Feld description") — 50 characters, counted as characters, not words. */
+const DATASET_DESC_MIN = 50;
+
+/**
+ * A Dataset description that clears Google's 50-character floor, extended ONLY with facts the
+ * node already carries.
+ *
+ * The floor is a character count, so a language that writes the same sentence in fewer characters
+ * hits it while every other language sails past. GSC, 27.08.2026: exactly one invalid Dataset on
+ * the whole site — /zh/forecast-confidence/china/jianning, whose description is 45 characters of
+ * Chinese ("株洲（中国）的预报有多可靠？…") where the English twin runs to about 180. Nothing is wrong
+ * with the sentence; CJK simply says it in fewer glyphs, and ja/ko sit just as close to the edge.
+ * Fixing the one string would leave the class open, so the floor is enforced where every caller
+ * passes through.
+ *
+ * What gets appended is the dataset's own metadata — the place it covers, the period, then the
+ * measured variables — all of them already localized by the caller and all of them true of the
+ * page. No new prose, so no 34-language table to keep in step; if even that is not enough (no
+ * place, no period, no variables) the description stays as it is rather than gaining filler.
+ */
+function datasetDescription(description: string, facts: Array<string | undefined>): string {
+  let out = description.trim();
+  for (const f of facts) {
+    if ([...out].length >= DATASET_DESC_MIN) break;
+    const fact = f?.trim();
+    if (fact && !out.includes(fact)) out += ` · ${fact}`;
+  }
+  return out;
+}
+
 /**
  * schema.org Dataset — for pages that ARE a structured dataset: climate normals
  * (monthly temperature/precipitation series) and national weather extremes. Makes
@@ -362,7 +393,7 @@ export function datasetLd(opts: {
     "@context": "https://schema.org",
     "@type": "Dataset",
     name: opts.name,
-    description: opts.description,
+    description: datasetDescription(opts.description, [opts.spatialPlace, opts.temporalCoverage, ...(opts.variables ?? [])]),
     url: `${SITE_URL}${opts.path}`,
     ...(opts.temporalCoverage ? { temporalCoverage: opts.temporalCoverage } : {}),
     ...(opts.spatialPlace ? { spatialCoverage: { "@type": "Place", name: opts.spatialPlace } } : {}),
@@ -559,7 +590,7 @@ export function eventGraphLd(opts: {
         "@type": "Dataset",
         "@id": id("weather"),
         name: opts.dataset.name,
-        description: opts.dataset.description,
+        description: datasetDescription(opts.dataset.description, [opts.placeName, opts.dataset.temporalCoverage, ...(opts.dataset.variables ?? [])]),
         url: base,
         about: { "@id": id("event") },
         temporalCoverage: opts.dataset.temporalCoverage,
