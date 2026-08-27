@@ -420,6 +420,7 @@ const EN: Record<string, string> = {
   "soaring.faqA1": "Thermals over {city} are reaching about {top} today, which rates as {strength} lift. The higher the boundary layer and the more unstable the air, the higher and stronger you can expect to climb.",
   "soaring.faqQ2": "What is the thermal top (boundary-layer height)?",
   "soaring.faqA2": "It is the height of the convective boundary layer — the depth of air that is being stirred by rising thermals. In practice it is the ceiling a thermal can carry you to before the lift dies out, so a higher boundary layer means higher climbs and more room to glide between thermals.",
+  "soaring.faqA2Site": "Here the layer starts the day near {morning} and deepens by about {gain} before it tops out.",
   "soaring.faqQ3": "When is the best time to fly in {city}?",
   "soaring.faqA3": "Thermals build after the ground warms and fade toward evening, so the best window is usually the middle of the day. The page highlights today's best thermal window for {city} from the hours with the deepest boundary layer. It is model guidance from Open-Meteo — always check the official site and aviation forecast before launching.",
   "heatstress.metaTitle": "{city} Heat Stress — Feels-Like & Wet-Bulb Forecast",
@@ -1200,6 +1201,7 @@ const EN: Record<string, string> = {
   "river.faqA1": "The river near {city} is flowing at about {flow} m³/s, {stand}. Flow status is {risk}. Figures are simulated by the GloFAS hydrological model and updated daily.",
   "river.faqQ2": "What does river discharge mean?",
   "river.faqA2": "River discharge is the volume of water passing a point each second, measured in cubic metres per second (m³/s). It rises with rain and snowmelt and falls in dry spells, so it is a direct measure of how full the river is running compared with its seasonal normal.",
+  "river.faqA2Site": "Here the fullest month is {highMonth} and the leanest {lowMonth} — that is the seasonal swing every reading on this page is set against.",
   "river.faqQ3": "Where does the river data come from?",
   "river.faqA3": "Discharge is simulated by the Copernicus Emergency Management Service GloFAS model, served via Open-Meteo. The seasonal pattern, percentiles and return levels are computed from the {start}–{end} record.",
 
@@ -1648,6 +1650,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "soaring.faqA1": "Die Thermik über {city} reicht heute bis etwa {top}, was als {strength} einzustufen ist. Je höher die Grenzschicht und je instabiler die Luft, desto höher und stärker sind die zu erwartenden Steigwerte.",
     "soaring.faqQ2": "Was ist die Thermik-Obergrenze (Grenzschichthöhe)?",
     "soaring.faqA2": "Es ist die Höhe der konvektiven Grenzschicht – die Mächtigkeit der Luftschicht, die von aufsteigender Thermik durchmischt wird. Praktisch ist es die Decke, bis zu der dich eine Thermik trägt, bevor der Aufwind endet: Eine höhere Grenzschicht bedeutet höhere Steigflüge und mehr Reserve für Gleitstrecken zwischen den Bärten.",
+    "soaring.faqA2Site": "Hier startet die Schicht den Tag bei etwa {morning} und wächst um rund {gain}, bevor sie ihr Maximum erreicht.",
     "soaring.faqQ3": "Wann ist die beste Flugzeit in {city}?",
     "soaring.faqA3": "Thermik baut sich nach der Erwärmung des Bodens auf und lässt gegen Abend nach, daher liegt das beste Fenster meist um die Mittagszeit. Die Seite hebt das beste Thermikfenster für {city} aus den Stunden mit der höchsten Grenzschicht hervor. Es ist modellgestützte Orientierung von Open-Meteo – vor dem Start immer die offizielle Platz- und Flugvorhersage prüfen.",
     "heatstress.metaTitle": "{city} Hitzestress – Gefühlte & Feuchtkugel-Temperatur",
@@ -2110,6 +2113,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "river.faqA1": "Der Fluss bei {city} führt etwa {flow} m³/s, {stand}. Der Strömungsstatus ist {risk}. Die Werte werden vom GloFAS-Hydrologiemodell simuliert und täglich aktualisiert.",
     "river.faqQ2": "Was bedeutet Flussabfluss?",
     "river.faqA2": "Der Flussabfluss ist das Wasservolumen, das pro Sekunde einen Punkt passiert, gemessen in Kubikmetern pro Sekunde (m³/s). Er steigt mit Regen und Schneeschmelze und sinkt in Trockenphasen – ein direktes Maß dafür, wie voll der Fluss im Vergleich zum saisonalen Mittel läuft.",
+    "river.faqA2Site": "Hier ist der wasserreichste Monat {highMonth} und der wasserärmste {lowMonth} – an dieser jahreszeitlichen Spanne misst sich jeder Wert auf dieser Seite.",
     "river.faqQ3": "Woher stammen die Flussdaten?",
     "river.faqA3": "Der Abfluss wird vom GloFAS-Modell des Copernicus Emergency Management Service simuliert und über Open-Meteo bereitgestellt. Der saisonale Verlauf, Perzentile und Wiederkehrniveaus werden aus dem Zeitraum {start}–{end} berechnet.",
 

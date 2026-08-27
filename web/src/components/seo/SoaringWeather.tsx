@@ -70,6 +70,15 @@ export async function SoaringWeather({ city, lang, slug }: { city: City; lang: P
   const chartHours: SoaringHour[] = (daylight.length >= 4 ? daylight : data.hours.slice(0, 14)).filter((h) => h.blHeightM != null);
   const maxBL = Math.max(1, ...chartHours.map((h) => h.blHeightM ?? 0));
 
+  // The day's DEEPENING, for the "what is the boundary layer height?" answer. The peak is already
+  // on this page twice — the best-window lead and the chart caption — so naming it a third time
+  // would be noise. What no sentence says is where the layer starts and how much it gains, which
+  // is the part that answers why a dead morning turns into a flyable afternoon. Only from a real
+  // daylight profile: the 14-hour fallback starts at the current hour, so its first reading is not
+  // a morning reading.
+  const morningBL = daylight.length >= 4 ? (chartHours[0]?.blHeightM ?? null) : null;
+  const blGain = morningBL != null && maxBL > morningBL ? maxBL - morningBL : null;
+
   const summary = p("summary", {
     top: cur.thermalTopM != null ? m(cur.thermalTopM) : "—",
     strength: strengthLabel(cur.strength),
@@ -87,7 +96,12 @@ export async function SoaringWeather({ city, lang, slug }: { city: City; lang: P
 
   const faqs = [
     { q: p("faqQ1", { city: cityName }), a: p("faqA1", { city: cityName, top: m(cur.thermalTopM), strength: strengthLabel(cur.strength) }) },
-    { q: p("faqQ2"), a: p("faqA2") },
+    {
+      q: p("faqQ2"),
+      a: blGain != null && blGain >= 300
+        ? `${p("faqA2")} ${p("faqA2Site", { morning: m(morningBL), gain: m(blGain) })}`
+        : p("faqA2"),
+    },
     { q: p("faqQ3", { city: cityName }), a: p("faqA3", { city: cityName }) },
   ];
 

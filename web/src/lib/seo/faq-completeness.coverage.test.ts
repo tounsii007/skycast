@@ -87,6 +87,9 @@ describe("FAQ copy is natively translated in every SEO language", () => {
       balance: "-12.4 mm", rain: "18.0 mm", et0: "30.4 mm",
       // /mountain-weather question 2: the band heights the answer describes in the abstract.
       topBand: "5500 m", siteAlt: "1200 m",
+      // /soaring-weather question 2 and /river-weather question 2: the day's deepening and
+      // the river's seasonal swing, both named only in the site clause.
+      morning: "800 m", gain: "1400 m", highMonth: "May", lowMonth: "September",
       airport: "Frankfurt", nearClause: "", region: "Bavaria", cityLoc: "Berlin",
       // Family-specific vars: hydrology, marine, alpine, solar and air-quality answers each
       // interpolate their own measurements. Listed rather than pattern-matched so a NEW

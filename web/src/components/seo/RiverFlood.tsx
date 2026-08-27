@@ -17,6 +17,7 @@ import { hasFloodData } from "@/lib/seo/data-quality";
 import { localizeWarning } from "@/lib/warn-i18n";
 import { iconFor, SEV_RANK, type Severity } from "@/lib/warnings/types";
 import { fmtNum } from "@/lib/units";
+import { monthName } from "@/lib/seo/month-name";
 import { ACCENTS, tint } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { HoverTip } from "@/components/ui/chart-tooltip";
@@ -140,11 +141,31 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
   const soilLeadKey = soilKey === "soilSaturated" ? "soilLeadSaturated" : soilKey === "soilMoist" ? "soilLeadMoist" : soilKey === "soilDry" ? "soilLeadDry" : null;
   const snowCm = drivers?.snowDepth != null && drivers.snowDepth >= 0.02 ? Math.round(drivers.snowDepth * 100) : null;
 
+  // river.faqA2 ends on "compared with its seasonal normal" and never says WHICH normal. The
+  // monthly-flow chart draws it; no sentence names it. Silent when fewer than ten months carry a
+  // value, and when the year is too flat for a "fullest month" to mean anything — a regulated
+  // river would otherwise get a confident sentence about a 3 % bump. The 1.35x rule is the one the
+  // comparison fact engine uses for the same reason.
+  const monthlyKnown = (data.monthlyNormal ?? [])
+    .map((v, i) => ({ v, i }))
+    .filter((e): e is { v: number; i: number } => e.v != null && e.v > 0);
+  const seasonSwing = (() => {
+    if (isFlood || monthlyKnown.length < 10) return null;
+    const hi = monthlyKnown.reduce((a, b) => (b.v > a.v ? b : a));
+    const lo = monthlyKnown.reduce((a, b) => (b.v < a.v ? b : a));
+    return hi.v >= lo.v * 1.35 ? { high: hi.i, low: lo.i } : null;
+  })();
+
   const faqs = [
     river
       ? { q: pv("faqQ1River", { river: cityName }), a: pv("faqA1River", { river: cityName, risk: riskLabel.toLowerCase(), flow: dnum(data.current, bcp), stand }) }
       : { q: pv("faqQ1", { city: cityName }), a: pv("faqA1", { city: cityName, risk: riskLabel.toLowerCase(), flow: dnum(data.current, bcp), stand }) },
-    { q: pv("faqQ2", { city: cityName }), a: pv("faqA2", { city: cityName }) },
+    {
+      q: pv("faqQ2", { city: cityName }),
+      a: seasonSwing
+        ? `${pv("faqA2", { city: cityName })} ${pv("faqA2Site", { highMonth: monthName(bcp, seasonSwing.high), lowMonth: monthName(bcp, seasonSwing.low) })}`
+        : pv("faqA2", { city: cityName }),
+    },
     { q: pv("faqQ3"), a: pv("faqA3", { start: data.climoStartYear, end: data.climoEndYear }) },
   ];
 
