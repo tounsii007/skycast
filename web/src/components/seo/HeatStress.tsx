@@ -25,6 +25,7 @@ import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { formatHours } from "@/lib/seo/tz-offset";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { localizedCondition } from "@/lib/weather-codes";
 import { ViewHero } from "@/components/seo/ViewHero";
@@ -137,6 +138,15 @@ export async function HeatStress({ city, lang, slug }: { city: City; lang: PageL
   const wetVals = win.map((hh) => hh.wetBulbC).filter((v): v is number => v != null);
   const peakWet = wetVals.length ? Math.max(...wetVals) : null;
 
+  // How far this place actually walks UP the scale the third answer describes in the abstract.
+  // The chart draws the bands; no sentence counts the hours, and "none through moderate, high and
+  // very high to extreme" is the same 56 words under all 60,000 cities without them.
+  const reach = (() => {
+    if (win.length < 6) return null;
+    const top = win.reduce<HeatStressLevel>((a, hh) => (hh.level > a ? hh.level : a), 0);
+    return { level: top, hours: win.filter((hh) => hh.level === top).length };
+  })();
+
   const faqs = [
     { q: p("faqQ1", { city: cityName }), a: p("faqA1", { city: cityName, level: levelName(level).toLowerCase(), apparent: deg(cur.apparentC, 0) }) },
     {
@@ -149,7 +159,12 @@ export async function HeatStress({ city, lang, slug }: { city: City; lang: PageL
         ? `${p("faqA2")} ${p("faqA2Site", { city: cityName, wet: deg(peakWet, 0), gap: deg(WET_BULB_LIMIT_C - peakWet, 0) })}`
         : p("faqA2"),
     },
-    { q: p("faqQ3", { city: cityName }), a: p("faqA3", { city: cityName }) },
+    {
+      q: p("faqQ3", { city: cityName }),
+      a: reach
+        ? `${p("faqA3", { city: cityName })} ${p("faqA3Site", { level: levelName(reach.level).toLowerCase(), hours: formatHours(reach.hours, bcp) })}`
+        : p("faqA3", { city: cityName }),
+    },
   ];
 
   const ld = jsonLdScript([
