@@ -75,7 +75,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "¿Cuál es el mejor momento para usar la energía solar en {city} hoy?",
     "solar.faqQ3": "¿De dónde procede este pronóstico solar?",
     "solar.faqA3": "La irradiancia y las estimaciones FV se calculan a partir de modelos numéricos de predicción a través de Open-Meteo. Donde los satélites cubren la región, se superpone un nowcast de irradiancia observada de EUMETSAT/JMA; en caso contrario, se emplean los modelos de previsión.",
-    "solar.faqA3Sat": "En {city} esa cobertura existe: el último valor observado es {obs}, frente a {fc} del modelo para la misma hora."
+    "solar.faqA3Sat": "En {city} esa cobertura existe: el último valor observado es {obs}, frente a {fc} del modelo para la misma hora.",
+    "solar.faqA3Cover": "En {city} esa cobertura existe: el último valor observado es {obs}."
   },
   "fr": {
     "solar.metaTitle": "Prévision solaire de {city} — Production PV & irradiance",
@@ -145,7 +146,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Quel est le meilleur moment pour utiliser l'énergie solaire à {city} aujourd'hui\u00a0?",
     "solar.faqQ3": "D'où provient cette prévision solaire\u00a0?",
     "solar.faqA3": "L'irradiance et les estimations PV sont calculées à partir de modèles météorologiques numériques via Open-Meteo. Là où les satellites couvrent la région, un nowcast d'irradiance observée EUMETSAT/JMA vient s'y superposer\u00a0; sinon, les modèles de prévision sont utilisés.",
-    "solar.faqA3Sat": "À {city}, cette couverture existe\\u00a0: la dernière valeur observée est de {obs}, contre {fc} prévus par le modèle pour la même heure."
+    "solar.faqA3Sat": "À {city}, cette couverture existe\\u00a0: la dernière valeur observée est de {obs}, contre {fc} prévus par le modèle pour la même heure.",
+    "solar.faqA3Cover": "À {city}, cette couverture existe : la dernière valeur observée est de {obs}."
   },
   "it": {
     "solar.metaTitle": "Previsione solare di {city} — Resa FV e irradianza",
@@ -215,7 +217,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Qual è il momento migliore per usare l'energia solare a {city} oggi?",
     "solar.faqQ3": "Da dove proviene questa previsione solare?",
     "solar.faqA3": "L'irradianza e le stime FV sono calcolate a partire da modelli meteorologici numerici tramite Open-Meteo. Dove i satelliti coprono la regione, viene sovrapposto un nowcast di irradianza osservata EUMETSAT/JMA; altrimenti si utilizzano i modelli previsionali.",
-    "solar.faqA3Sat": "A {city} questa copertura c'è: l'ultimo valore osservato è {obs}, contro {fc} del modello per la stessa ora."
+    "solar.faqA3Sat": "A {city} questa copertura c'è: l'ultimo valore osservato è {obs}, contro {fc} del modello per la stessa ora.",
+    "solar.faqA3Cover": "A {city} quella copertura c'è: l'ultimo valore osservato è {obs}."
   },
   "pt": {
     "solar.metaTitle": "Previsão solar de {city} — Produção FV e irradiância",
@@ -285,7 +288,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Qual é a melhor altura para usar a energia solar em {city} hoje?",
     "solar.faqQ3": "De onde vem esta previsão solar?",
     "solar.faqA3": "A irradiância e as estimativas FV são calculadas a partir de modelos numéricos de previsão através do Open-Meteo. Onde os satélites cobrem a região, sobrepõe-se um nowcast de irradiância observada EUMETSAT/JMA; caso contrário, são usados os modelos de previsão.",
-    "solar.faqA3Sat": "Em {city} essa cobertura existe: o último valor observado é {obs}, contra {fc} do modelo para a mesma hora."
+    "solar.faqA3Sat": "Em {city} essa cobertura existe: o último valor observado é {obs}, contra {fc} do modelo para a mesma hora.",
+    "solar.faqA3Cover": "Em {city} essa cobertura existe: o último valor observado é {obs}."
   },
   "ca": {
     "solar.metaTitle": "Previsió solar de {city} — Producció FV i irradiància",
@@ -355,7 +359,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Quin és el millor moment per fer servir l'energia solar a {city} avui?",
     "solar.faqQ3": "D'on prové aquesta previsió solar?",
     "solar.faqA3": "La irradiància i les estimacions FV es calculen a partir de models numèrics de predicció mitjançant Open-Meteo. On els satèl·lits cobreixen la regió, s'hi superposa un nowcast d'irradiància observada EUMETSAT/JMA; en cas contrari, s'utilitzen els models de previsió.",
-    "solar.faqA3Sat": "A {city} aquesta cobertura existeix: el darrer valor observat és {obs}, davant {fc} del model per a la mateixa hora."
+    "solar.faqA3Sat": "A {city} aquesta cobertura existeix: el darrer valor observat és {obs}, davant {fc} del model per a la mateixa hora.",
+    "solar.faqA3Cover": "A {city} aquesta cobertura existeix: el darrer valor observat és {obs}."
   },
   "ro": {
     "solar.metaTitle": "Prognoză solară {city} — Producție FV și iradianță",
@@ -425,7 +430,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Care este cel mai bun moment pentru a folosi energia solară în {city} astăzi?",
     "solar.faqQ3": "De unde provine această prognoză solară?",
     "solar.faqA3": "Iradianța și estimările FV sunt calculate din modele meteorologice numerice prin Open-Meteo. Acolo unde sateliții acoperă regiunea, se suprapune un nowcast de iradianță observată EUMETSAT/JMA; în caz contrar, se folosesc modelele de prognoză.",
-    "solar.faqA3Sat": "La {city} această acoperire există: ultima valoare observată este {obs}, față de {fc} din model pentru aceeași oră."
+    "solar.faqA3Sat": "La {city} această acoperire există: ultima valoare observată este {obs}, față de {fc} din model pentru aceeași oră.",
+    "solar.faqA3Cover": "La {city} acea acoperire există: ultima valoare observată este {obs}."
   },
   "nl": {
     "solar.metaTitle": "{city} zonne-energie – PV-opbrengst & instraling",
@@ -495,7 +501,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Wanneer kun je vandaag het best zonne-energie gebruiken in {city}?",
     "solar.faqQ3": "Waar komt deze zonnevoorspelling vandaan?",
     "solar.faqA3": "Instraling en de PV-schattingen worden berekend uit numerieke weermodellen via Open-Meteo. Waar satellieten de regio dekken, wordt een waargenomen EUMETSAT/JMA-instralings-nowcast toegevoegd; anders worden de voorspelmodellen gebruikt.",
-    "solar.faqA3Sat": "In {city} is die dekking er: de laatste waarneming is {obs}, tegenover {fc} uit het model voor hetzelfde uur."
+    "solar.faqA3Sat": "In {city} is die dekking er: de laatste waarneming is {obs}, tegenover {fc} uit het model voor hetzelfde uur.",
+    "solar.faqA3Cover": "Bij {city} is die dekking er: de laatst gemeten waarde is {obs}."
   },
   "sv": {
     "solar.metaTitle": "{city} solprognos – PV-produktion & instrålning",
@@ -565,7 +572,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "När är det bäst att använda solel i {city} idag?",
     "solar.faqQ3": "Varifrån kommer den här solprognosen?",
     "solar.faqA3": "Instrålning och PV-uppskattningarna beräknas från numeriska vädermodeller via Open-Meteo. Där satelliter täcker regionen läggs en observerad EUMETSAT/JMA-instrålningsnowcast till; annars används prognosmodellerna.",
-    "solar.faqA3Sat": "I {city} finns den täckningen: senaste observerade värdet är {obs}, mot {fc} från modellen för samma timme."
+    "solar.faqA3Sat": "I {city} finns den täckningen: senaste observerade värdet är {obs}, mot {fc} från modellen för samma timme.",
+    "solar.faqA3Cover": "För {city} finns den täckningen: det senast uppmätta värdet är {obs}."
   },
   "da": {
     "solar.metaTitle": "{city} solprognose – PV-udbytte & indstråling",
@@ -635,7 +643,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Hvornår er det bedst at bruge solstrøm i {city} i dag?",
     "solar.faqQ3": "Hvor kommer denne solprognose fra?",
     "solar.faqA3": "Indstråling og PV-estimaterne beregnes ud fra numeriske vejrmodeller via Open-Meteo. Hvor satellitter dækker regionen, lægges en observeret EUMETSAT/JMA-indstrålings-nowcast oveni; ellers bruges prognosemodellerne.",
-    "solar.faqA3Sat": "I {city} findes den dækning: den seneste observerede værdi er {obs}, mod {fc} fra modellen for samme time."
+    "solar.faqA3Sat": "I {city} findes den dækning: den seneste observerede værdi er {obs}, mod {fc} fra modellen for samme time.",
+    "solar.faqA3Cover": "For {city} findes den dækning: den senest målte værdi er {obs}."
   },
   "nb": {
     "solar.metaTitle": "{city} solprognose – PV-produksjon & innstråling",
@@ -705,7 +714,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Når er det best å bruke solstrøm i {city} i dag?",
     "solar.faqQ3": "Hvor kommer denne solprognosen fra?",
     "solar.faqA3": "Innstrålings- og PV-estimatene beregnes fra numeriske værmodeller via Open-Meteo. Der satellitter dekker regionen, legges en observert EUMETSAT/JMA-innstrålings-nowcast oppå; ellers brukes varslingsmodellene.",
-    "solar.faqA3Sat": "I {city} finnes den dekningen: siste observerte verdi er {obs}, mot {fc} fra modellen for samme time."
+    "solar.faqA3Sat": "I {city} finnes den dekningen: siste observerte verdi er {obs}, mot {fc} fra modellen for samme time.",
+    "solar.faqA3Cover": "For {city} finnes den dekningen: den sist målte verdien er {obs}."
   },
   "is": {
     "solar.metaTitle": "{city} sólarspá – PV-framleiðsla & geislun",
@@ -775,7 +785,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Hvenær er best að nota sólarorku í {city} í dag?",
     "solar.faqQ3": "Hvaðan kemur þessi sólarspá?",
     "solar.faqA3": "Geislun og PV-matið eru reiknuð út frá tölulegum veðurlíkönum í gegnum Open-Meteo. Þar sem gervihnettir ná yfir svæðið er mældri EUMETSAT/JMA-geislunarspá í rauntíma bætt við; annars eru spálíkönin notuð.",
-    "solar.faqA3Sat": "Hér er slík þjónusta til staðar: nýjasta mælda gildið er {obs}, en líkanið gaf {fc} fyrir sömu klukkustund."
+    "solar.faqA3Sat": "Hér er slík þjónusta til staðar: nýjasta mælda gildið er {obs}, en líkanið gaf {fc} fyrir sömu klukkustund.",
+    "solar.faqA3Cover": "Fyrir {city} er sú þekja til staðar: síðasta mælda gildið er {obs}."
   },
   "fi": {
     "solar.metaTitle": "{city} aurinkoennuste – PV-tuotto & säteily",
@@ -845,7 +856,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Milloin on paras aika käyttää aurinkosähköä kohteessa {city} tänään?",
     "solar.faqQ3": "Mistä tämä aurinkoennuste on peräisin?",
     "solar.faqA3": "Säteily ja PV-arviot lasketaan numeerisista säämalleista Open-Meteon kautta. Siellä missä satelliitit kattavat alueen, havaittu EUMETSAT/JMA-säteilyn nowcast lisätään päälle; muuten käytetään ennustemalleja.",
-    "solar.faqA3Sat": "Täällä tämä kattavuus on olemassa: viimeisin mitattu arvo on {obs}, kun malli antoi samalle tunnille {fc}."
+    "solar.faqA3Sat": "Täällä tämä kattavuus on olemassa: viimeisin mitattu arvo on {obs}, kun malli antoi samalle tunnille {fc}.",
+    "solar.faqA3Cover": "Kohteessa {city} tämä kattavuus on olemassa: viimeisin mitattu arvo on {obs}."
   },
   "pl": {
     "solar.metaTitle": "{city} – prognoza PV: uzysk i nasłonecznienie",
@@ -915,7 +927,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Kiedy jest najlepszy czas na korzystanie z energii słonecznej w {city} dzisiaj?",
     "solar.faqQ3": "Skąd pochodzi ta prognoza fotowoltaiczna?",
     "solar.faqA3": "Nasłonecznienie i szacunki PV są obliczane na podstawie numerycznych modeli pogody za pośrednictwem Open-Meteo. Tam, gdzie satelity obejmują region, nakładany jest zaobserwowany nowcast nasłonecznienia EUMETSAT/JMA; w pozostałych przypadkach wykorzystywane są modele prognostyczne.",
-    "solar.faqA3Sat": "W {city} ten zasięg istnieje: najnowsza zmierzona wartość to {obs}, wobec {fc} z modelu dla tej samej godziny."
+    "solar.faqA3Sat": "W {city} ten zasięg istnieje: najnowsza zmierzona wartość to {obs}, wobec {fc} z modelu dla tej samej godziny.",
+    "solar.faqA3Cover": "W przypadku {city} to pokrycie istnieje: ostatnia zmierzona wartość to {obs}."
   },
   "ru": {
     "solar.metaTitle": "{city} — прогноз для СЭС: выработка и инсоляция",
@@ -985,7 +998,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Когда сегодня в городе {city} лучше всего использовать солнечную энергию?",
     "solar.faqQ3": "Откуда берётся этот прогноз для солнечной генерации?",
     "solar.faqA3": "Инсоляция и оценки выработки СЭС рассчитываются по численным моделям погоды через Open-Meteo. Там, где регион покрыт спутниками, добавляется наблюдаемый наукастинг инсоляции EUMETSAT/JMA; в остальных случаях используются прогностические модели.",
-    "solar.faqA3Sat": "Здесь такое покрытие есть: последнее измерение — {obs}, а модель для того же часа давала {fc}."
+    "solar.faqA3Sat": "Здесь такое покрытие есть: последнее измерение — {obs}, а модель для того же часа давала {fc}.",
+    "solar.faqA3Cover": "Для {city} такое покрытие есть: последнее измеренное значение — {obs}."
   },
   "uk": {
     "solar.metaTitle": "{city} — прогноз для СЕС: виробіток та інсоляція",
@@ -1055,7 +1069,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Коли сьогодні в місті {city} найкраще використовувати сонячну енергію?",
     "solar.faqQ3": "Звідки береться цей прогноз сонячної генерації?",
     "solar.faqA3": "Інсоляція та оцінки виробітку СЕС розраховуються за чисельними моделями погоди через Open-Meteo. Там, де регіон покрито супутниками, додається спостережений наукастинг інсоляції EUMETSAT/JMA; в інших випадках використовуються прогностичні моделі.",
-    "solar.faqA3Sat": "Тут таке покриття є: останнє вимірювання — {obs}, а модель для тієї самої години давала {fc}."
+    "solar.faqA3Sat": "Тут таке покриття є: останнє вимірювання — {obs}, а модель для тієї самої години давала {fc}.",
+    "solar.faqA3Cover": "Для {city} таке покриття є: останнє виміряне значення — {obs}."
   },
   "cs": {
     "solar.metaTitle": "{city} – předpověď FVE: výnos a ozáření",
@@ -1125,7 +1140,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Kdy je dnes v {city} nejlepší čas využívat solární energii?",
     "solar.faqQ3": "Odkud tato solární předpověď pochází?",
     "solar.faqA3": "Ozáření a odhady FVE se počítají z numerických předpovědních modelů prostřednictvím Open-Meteo. Tam, kde region pokrývají satelity, se přidává pozorovaný nowcasting ozáření EUMETSAT/JMA; jinak se používají předpovědní modely.",
-    "solar.faqA3Sat": "Zde toto pokrytí existuje: poslední naměřená hodnota je {obs}, model pro tutéž hodinu dával {fc}."
+    "solar.faqA3Sat": "Zde toto pokrytí existuje: poslední naměřená hodnota je {obs}, model pro tutéž hodinu dával {fc}.",
+    "solar.faqA3Cover": "Pro {city} toto pokrytí existuje: poslední naměřená hodnota je {obs}."
   },
   "sk": {
     "solar.metaTitle": "{city} – predpoveď FVE: výnos a ožiarenie",
@@ -1195,7 +1211,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Kedy je dnes v {city} najlepší čas využívať solárnu energiu?",
     "solar.faqQ3": "Odkiaľ táto solárna predpoveď pochádza?",
     "solar.faqA3": "Ožiarenie a odhady FVE sa počítajú z numerických predpovedných modelov prostredníctvom Open-Meteo. Tam, kde región pokrývajú satelity, sa pridáva pozorovaný nowcasting ožiarenia EUMETSAT/JMA; inak sa používajú predpovedné modely.",
-    "solar.faqA3Sat": "Tu toto pokrytie existuje: posledná naameraná hodnota je {obs}, model pre tú istú hodinu dával {fc}."
+    "solar.faqA3Sat": "Tu toto pokrytie existuje: posledná naameraná hodnota je {obs}, model pre tú istú hodinu dával {fc}.",
+    "solar.faqA3Cover": "Pre {city} toto pokrytie existuje: posledná nameraná hodnota je {obs}."
   },
   "sl": {
     "solar.metaTitle": "{city} – napoved za SE: donos in obsevanost",
@@ -1265,7 +1282,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Kdaj je danes v mestu {city} najboljši čas za uporabo sončne energije?",
     "solar.faqQ3": "Od kod prihaja ta sončna napoved?",
     "solar.faqA3": "Obsevanost in ocene SE so izračunane iz numeričnih vremenskih modelov prek Open-Meteo. Kjer sateliti pokrivajo regijo, se doda opazovani nowcast obsevanosti EUMETSAT/JMA; sicer se uporabljajo napovedni modeli.",
-    "solar.faqA3Sat": "Tu ta pokritost obstaja: zadnja izmerjena vrednost je {obs}, model je za isto uro dajal {fc}."
+    "solar.faqA3Sat": "Tu ta pokritost obstaja: zadnja izmerjena vrednost je {obs}, model je za isto uro dajal {fc}.",
+    "solar.faqA3Cover": "Za {city} ta pokritost obstaja: zadnja izmerjena vrednost je {obs}."
   },
   "hr": {
     "solar.metaTitle": "{city} – prognoza za SE: prinos i ozračenje",
@@ -1335,7 +1353,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Kada je danas u gradu {city} najbolje vrijeme za korištenje solarne energije?",
     "solar.faqQ3": "Odakle dolazi ova solarna prognoza?",
     "solar.faqA3": "Ozračenje i procjene SE izračunavaju se iz numeričkih vremenskih modela putem Open-Meteo. Gdje sateliti pokrivaju regiju, dodaje se promatrani nowcast ozračenja EUMETSAT/JMA; inače se koriste prognostički modeli.",
-    "solar.faqA3Sat": "Ovdje ta pokrivenost postoji: posljednja izmjerena vrijednost je {obs}, a model je za isti sat davao {fc}."
+    "solar.faqA3Sat": "Ovdje ta pokrivenost postoji: posljednja izmjerena vrijednost je {obs}, a model je za isti sat davao {fc}.",
+    "solar.faqA3Cover": "Za {city} ta pokrivenost postoji: posljednja izmjerena vrijednost je {obs}."
   },
   "bg": {
     "solar.metaTitle": "{city} – прогноза за ФЕЦ: добив и облъчване",
@@ -1405,7 +1424,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Кога днес е най-доброто време за използване на слънчева енергия в {city}?",
     "solar.faqQ3": "Откъде идва тази слънчева прогноза?",
     "solar.faqA3": "Облъчването и оценките за ФЕЦ се изчисляват от числени метеорологични модели чрез Open-Meteo. Където сателитите покриват региона, се добавя наблюдаван наукастинг на облъчването EUMETSAT/JMA; в противен случай се използват прогностичните модели.",
-    "solar.faqA3Sat": "Тук такова покритие има: последната измерена стойност е {obs}, срещу {fc} от модела за същия час."
+    "solar.faqA3Sat": "Тук такова покритие има: последната измерена стойност е {obs}, срещу {fc} от модела за същия час.",
+    "solar.faqA3Cover": "За {city} това покритие съществува: последната измерена стойност е {obs}."
   },
   "lv": {
     "solar.metaTitle": "{city} saules prognoze – PV raža un starojums",
@@ -1475,7 +1495,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Kad šodien ir labākais laiks izmantot saules enerģiju pilsētā {city}?",
     "solar.faqQ3": "No kurienes nāk šī saules prognoze?",
     "solar.faqA3": "Starojums un PV aplēses tiek aprēķinātas no skaitliskiem laika modeļiem, izmantojot Open-Meteo. Kur satelīti aptver reģionu, tiek pievienota novērotā EUMETSAT/JMA starojuma tūlītējā prognoze; pretējā gadījumā izmanto prognožu modeļus.",
-    "solar.faqA3Sat": "Šeit šāds pārklājums pastāv: pēdējā izmērītā vērtība ir {obs}, bet modelis tai pašai stundai rādīja {fc}."
+    "solar.faqA3Sat": "Šeit šāds pārklājums pastāv: pēdējā izmērītā vērtība ir {obs}, bet modelis tai pašai stundai rādīja {fc}.",
+    "solar.faqA3Cover": "{city} gadījumā šis pārklājums ir: pēdējā izmērītā vērtība ir {obs}."
   },
   "et": {
     "solar.metaTitle": "{city} päikeseprognoos – PV-saagis ja kiirgus",
@@ -1545,7 +1566,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Millal on {city} täna parim aeg päikeseenergiat kasutada?",
     "solar.faqQ3": "Kust see päikeseprognoos pärineb?",
     "solar.faqA3": "Kiirgus ja PV-hinnangud arvutatakse numbriliste ilmamudelite põhjal Open-Meteo kaudu. Kus satelliidid piirkonda katavad, lisatakse vaadeldud EUMETSAT/JMA kiirguse lühiprognoos; muul juhul kasutatakse prognoosimudeleid.",
-    "solar.faqA3Sat": "Siin selline kate on olemas: viimane mõõdetud väärtus on {obs}, mudel andis samale tunnile {fc}."
+    "solar.faqA3Sat": "Siin selline kate on olemas: viimane mõõdetud väärtus on {obs}, mudel andis samale tunnile {fc}.",
+    "solar.faqA3Cover": "{city} puhul see kate on olemas: viimane mõõdetud väärtus on {obs}."
   },
   "lt": {
     "solar.metaTitle": "{city} saulės prognozė – PV našumas ir apšvita",
@@ -1615,7 +1637,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Kada {city} šiandien geriausias laikas naudoti saulės energiją?",
     "solar.faqQ3": "Iš kur gaunama ši saulės prognozė?",
     "solar.faqA3": "Apšvita ir PV įverčiai apskaičiuojami iš skaitmeninių orų modelių per Open-Meteo. Ten, kur palydovai dengia regioną, pridedama stebėta EUMETSAT/JMA apšvitos momentinė prognozė; kitu atveju naudojami prognozės modeliai.",
-    "solar.faqA3Sat": "Čia tokia aprfiptis yra: paskutinė išmatuota reikšmė – {obs}, o modelis tai pačiai valandai rodė {fc}."
+    "solar.faqA3Sat": "Čia tokia aprfiptis yra: paskutinė išmatuota reikšmė – {obs}, o modelis tai pačiai valandai rodė {fc}.",
+    "solar.faqA3Cover": "{city} atveju ta aprėptis yra: paskutinė išmatuota vertė – {obs}."
   },
   "hu": {
     "solar.metaTitle": "{city} napenergia-előrejelzés – PV-hozam",
@@ -1685,7 +1708,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Mikor a legjobb ma napenergiát használni {city} városában?",
     "solar.faqQ3": "Honnan származik ez a napenergia-előrejelzés?",
     "solar.faqA3": "A besugárzást és a PV-becsléseket numerikus időjárási modellekből számítjuk az Open-Meteo révén. Ahol a műholdak lefedik a régiót, megfigyelt EUMETSAT/JMA besugárzási azonnali előrejelzést helyezünk rá; egyébként az előrejelzési modelleket használjuk.",
-    "solar.faqA3Sat": "Itt van ilyen lefedettség: a legfrissebb mért érték {obs}, a modell ugyanarra az órára {fc} értéket adott."
+    "solar.faqA3Sat": "Itt van ilyen lefedettség: a legfrissebb mért érték {obs}, a modell ugyanarra az órára {fc} értéket adott.",
+    "solar.faqA3Cover": "{city} esetében ez a lefedettség megvan: a legutóbb mért érték {obs}."
   },
   "el": {
     "solar.metaTitle": "{city}: Ηλιακή πρόγνωση — απόδοση PV",
@@ -1755,7 +1779,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Πότε είναι η καλύτερη ώρα για χρήση ηλιακής ενέργειας στην {city} σήμερα;",
     "solar.faqQ3": "Από πού προέρχεται αυτή η ηλιακή πρόγνωση;",
     "solar.faqA3": "Η ακτινοβολία και οι εκτιμήσεις PV υπολογίζονται από αριθμητικά μοντέλα καιρού μέσω του Open-Meteo. Όπου οι δορυφόροι καλύπτουν την περιοχή, προστίθεται μια παρατηρούμενη άμεση πρόγνωση ακτινοβολίας EUMETSAT/JMA· διαφορετικά χρησιμοποιούνται τα μοντέλα πρόγνωσης.",
-    "solar.faqA3Sat": "Στο {city} η κάλυψη αυτή υπάρχει: η τελευταία τιμή που μετρήθηκε είναι {obs}, έναντι {fc} από το μοντέλο για την ίδια ώρα."
+    "solar.faqA3Sat": "Στο {city} η κάλυψη αυτή υπάρχει: η τελευταία τιμή που μετρήθηκε είναι {obs}, έναντι {fc} από το μοντέλο για την ίδια ώρα.",
+    "solar.faqA3Cover": "Στην περιοχή {city} αυτή η κάλυψη υπάρχει: η τελευταία μετρημένη τιμή είναι {obs}."
   },
   "tr": {
     "solar.metaTitle": "{city} güneş tahmini – PV verimi ve ışınım",
@@ -1825,7 +1850,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "{city} şehrinde bugün güneş enerjisini kullanmak için en iyi zaman ne zaman?",
     "solar.faqQ3": "Bu güneş tahmini nereden geliyor?",
     "solar.faqA3": "Işınım ve PV tahminleri, Open-Meteo aracılığıyla sayısal hava modellerinden hesaplanır. Uyduların bölgeyi kapsadığı yerlerde gözlemlenen bir EUMETSAT/JMA ışınım anlık tahmini eklenir; aksi halde tahmin modelleri kullanılır.",
-    "solar.faqA3Sat": "Burada bu kapsama var: en son ölçülen değer {obs}, model aynı saat için {fc} veriyordu."
+    "solar.faqA3Sat": "Burada bu kapsama var: en son ölçülen değer {obs}, model aynı saat için {fc} veriyordu.",
+    "solar.faqA3Cover": "{city} için bu kapsama var: en son ölçülen değer {obs}."
   },
   "ar": {
     "solar.metaTitle": "توقّعات الطاقة الشمسية في {city} — الإنتاج الكهروضوئي والإشعاع الشمسي",
@@ -1895,7 +1921,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "متى أفضل وقت لاستخدام الطاقة الشمسية في {city} اليوم؟",
     "solar.faqQ3": "من أين تأتي توقّعات الطاقة الشمسية هذه؟",
     "solar.faqA3": "تُحسب تقديرات الإشعاع والكهروضوئية من النماذج العددية للطقس عبر Open-Meteo. وحيثما تغطّي الأقمار الصناعية المنطقة، يُضاف تنبّؤ آني للإشعاع مرصود من EUMETSAT/JMA؛ وإلّا فتُستخدم نماذج التنبّؤ.",
-    "solar.faqA3Sat": "هذه التغطية متاحة هنا: آخر قيمة مرصودة {obs}، مقابل {fc} من النموذج للساعة نفسها."
+    "solar.faqA3Sat": "هذه التغطية متاحة هنا: آخر قيمة مرصودة {obs}، مقابل {fc} من النموذج للساعة نفسها.",
+    "solar.faqA3Cover": "في {city} توجد هذه التغطية: آخر قيمة مرصودة هي {obs}."
   },
   "fa": {
     "solar.metaTitle": "پیش‌بینی انرژی خورشیدی {city} — بازده فتوولتائیک و تابش",
@@ -1965,7 +1992,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "بهترین زمان برای استفاده از انرژی خورشیدی در {city} امروز چه وقتی است؟",
     "solar.faqQ3": "این پیش‌بینی خورشیدی از کجا می‌آید؟",
     "solar.faqA3": "برآوردهای تابش و فتوولتائیک از مدل‌های عددی هواشناسی از طریق Open-Meteo محاسبه می‌شوند. در جایی که ماهواره‌ها منطقه را پوشش دهند، یک پیش‌نگری تابش مشاهده‌شدهٔ EUMETSAT/JMA افزوده می‌شود؛ در غیر این صورت از مدل‌های پیش‌بینی استفاده می‌شود.",
-    "solar.faqA3Sat": "این پوشش اینجا وجود دارد: آخرین مقدار رصدشده {obs} است، در برابر {fc} که مدل برای همان ساعت می‌داد."
+    "solar.faqA3Sat": "این پوشش اینجا وجود دارد: آخرین مقدار رصدشده {obs} است، در برابر {fc} که مدل برای همان ساعت می‌داد.",
+    "solar.faqA3Cover": "در {city} این پوشش وجود دارد: آخرین مقدار اندازه‌گیری‌شده {obs} است."
   },
   "ja": {
     "solar.metaTitle": "{city}の太陽光発電予報：PV発電量と日射量",
@@ -2035,7 +2063,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "本日{city}で太陽光を使うのに最適な時間はいつですか？",
     "solar.faqQ3": "この太陽光予報はどこから来ていますか？",
     "solar.faqA3": "日射量とPVの推定値は、Open-Meteo 経由の数値気象モデルから算出しています。衛星がその地域をカバーしている場合は EUMETSAT/JMA の観測日射量ナウキャストを重ねて表示し、そうでない場合は予報モデルを使用します。",
-    "solar.faqA3Sat": "{city}はこのカバー範囲内です。直近の観測値は{obs}、同じ時刻のモデル値は{fc}でした。"
+    "solar.faqA3Sat": "{city}はこのカバー範囲内です。直近の観測値は{obs}、同じ時刻のモデル値は{fc}でした。",
+    "solar.faqA3Cover": "{city}ではこの観測網が届いており、直近の実測値は{obs}です。"
   },
   "zh": {
     "solar.metaTitle": "{city}光伏发电预报——光伏发电量与辐照度",
@@ -2105,7 +2134,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "今天在{city}使用光伏电的最佳时间是什么时候？",
     "solar.faqQ3": "这份光伏预报来自哪里？",
     "solar.faqA3": "辐照度与光伏估算由数值天气模型通过 Open-Meteo 计算得出。在卫星覆盖该地区时，会叠加 EUMETSAT/JMA 观测辐照度临近预报；否则采用预报模型。",
-    "solar.faqA3Sat": "{city}在这一覆盖范围内：最新观测值为{obs}，同一小时的模式值为{fc}。"
+    "solar.faqA3Sat": "{city}在这一覆盖范围内：最新观测值为{obs}，同一小时的模式值为{fc}。",
+    "solar.faqA3Cover": "在{city}，这一覆盖是存在的：最近的实测值为 {obs}。"
   },
   "ko": {
     "solar.metaTitle": "{city} 태양광 발전 예보: PV 발전량과 일사량",
@@ -2175,7 +2205,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "오늘 {city}에서 태양광을 사용하기 가장 좋은 시간은 언제인가요?",
     "solar.faqQ3": "이 태양광 예보는 어디에서 오나요?",
     "solar.faqA3": "일사량과 PV 추정값은 Open-Meteo를 통한 수치 기상 모델로 계산합니다. 위성이 해당 지역을 커버하는 경우 EUMETSAT/JMA의 관측 일사량 나우캐스트를 겹쳐 표시하며, 그렇지 않으면 예보 모델을 사용합니다.",
-    "solar.faqA3Sat": "이곳은 해당 위성 범위 안에 있습니다. 가장 최근 관측값은 {obs}이고, 같은 시간대 모델값은 {fc}였습니다."
+    "solar.faqA3Sat": "이곳은 해당 위성 범위 안에 있습니다. 가장 최근 관측값은 {obs}이고, 같은 시간대 모델값은 {fc}였습니다.",
+    "solar.faqA3Cover": "{city}에서는 이 관측 범위가 닿으며, 가장 최근 실측값은 {obs}입니다."
   },
   "vi": {
     "solar.metaTitle": "Dự báo điện mặt trời {city} — Sản lượng PV & bức xạ",
@@ -2245,6 +2276,7 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ2": "Thời điểm tốt nhất để dùng điện mặt trời tại {city} hôm nay là khi nào?",
     "solar.faqQ3": "Dự báo điện mặt trời này đến từ đâu?",
     "solar.faqA3": "Bức xạ và ước tính PV được tính từ các mô hình thời tiết số qua Open-Meteo. Ở những nơi vệ tinh phủ sóng khu vực, một dự báo tức thời bức xạ quan trắc từ EUMETSAT/JMA sẽ được chồng thêm; nếu không, các mô hình dự báo được sử dụng.",
-    "solar.faqA3Sat": "{city} nằm trong vùng phủ đó: giá trị quan trắc mới nhất là {obs}, so với {fc} của mô hình cho cùng giờ."
+    "solar.faqA3Sat": "{city} nằm trong vùng phủ đó: giá trị quan trắc mới nhất là {obs}, so với {fc} của mô hình cho cùng giờ.",
+    "solar.faqA3Cover": "Tại {city} vùng phủ này có tồn tại: giá trị quan trắc mới nhất là {obs}."
   }
 };

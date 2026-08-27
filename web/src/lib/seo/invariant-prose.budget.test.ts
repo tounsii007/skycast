@@ -32,10 +32,16 @@ const MIN_WORDS = 25;
  *  the share falls, and the share is the half that tracks what a reader actually experiences
  *  opening two of these pages: how much of the screen is the same screen. */
 const BUDGET: Record<string, [words: number, sharePct: number]> = {
-  news: [952, 100],       // one explainer per topic, on every country's page for that topic
-  rhub: [553, 67],        // 2,042 region hubs × six verticals
+  rhub: [553, 67],        // six region-hub verticals, every region
   heatstress: [111, 62],
-  nowcast: [74, 64],
+  // THE ONE LINE THAT WENT UP, and the reason, because a ratchet that hides an increase behind
+  // an exemption is not a ratchet. `nowcast.faqA3Fine` adds seventeen words that carry no value:
+  // it says the 15-minute series exists HERE, and where it does not, the answer stays general.
+  // The fine series is capped at a fixed step count, so there is no honest per-place number to
+  // put in it. It is kept because it answers "does this apply to my point?" for the reader — but
+  // it buys that by making the half of the pool that gets it seventeen words more alike, and the
+  // ledger says so out loud rather than scoring it as a win.
+  nowcast: [90, 69],
   surf: [74, 50],
   summit: [61, 30],
   windenergy: [56, 32],
@@ -47,7 +53,7 @@ const BUDGET: Record<string, [words: number, sharePct: number]> = {
   surfspot: [38, 28],
   flood: [38, 22],        // the remainder is an authority disclaimer, correctly invariant
   fire: [35, 23],         // likewise
-  solar: [32, 36],
+  solar: [32, 26],
   records: [31, 100],
 };
 
@@ -75,6 +81,18 @@ function englishProse(): Array<[string, string]> {
   return out;
 }
 
+/** Views whose keys each render on ONE URL, so an invariant wording there is not repetition.
+ *
+ *  `news` is the one that is easy to get wrong, and this budget got it wrong first: its thirteen
+ *  topic explainers looked like the single largest block of duplicated prose in the app, 952
+ *  words at 100 %. They are not duplicated at all — `ALL_NEWS_SLUGS` routes one page per topic,
+ *  and `news.uv.explainBody` appears on `/weather-news/uv-index-europe` and nowhere else. The
+ *  per-Bundesland rankings that share the route carry no explainer copy at all.
+ *
+ *  The test for membership is never the shape of the key. It is whether the view renders one page
+ *  PER KEY (a topic, a hub, the home page) or one page PER PLACE (a city, a region, a break). */
+const SINGLE_PAGE_VIEWS = new Set(["home", "news"]);
+
 /** A key that renders on ONE page per language rather than across a pool.
  *
  *  This is the correction that makes the number mean anything. `records.hub.faqA1` and
@@ -85,8 +103,22 @@ function englishProse(): Array<[string, string]> {
  *  hubs, a real pool) would vanish from the ledger along with them. */
 function singlePage(key: string): boolean {
   const segs = key.split(".");
-  if (segs[0] === "home") return true; // one page, full stop
+  if (SINGLE_PAGE_VIEWS.has(segs[0])) return true;
   return segs.slice(1).some((s) => s === "hub" || /^hub[A-Z]/.test(s));
+}
+
+/** The suffixes a site clause can carry. `Site` is the usual one; `Sat`, `Fine` and `Cover` name
+ *  the branch they belong to on views whose answer has more than one. All of them fold into the
+ *  answer they are appended to — the first version of this fold matched only `Site`, which left
+ *  three clauses invisible to the ratchet and their views looking untouched. */
+const CLAUSE_SUFFIX = /(Site|Sat|Fine|Cover)$/;
+
+/** The key a clause belongs to, or the key itself when it is not a clause. */
+function baseOf(key: string, defined: Set<string>): string {
+  const m = CLAUSE_SUFFIX.exec(key);
+  if (!m) return key;
+  const base = key.slice(0, -m[1].length);
+  return defined.has(base) ? base : key;
 }
 
 /** view → [invariant words, place-specific words] over its prose blocks.
@@ -101,7 +133,7 @@ function weigh(): Map<string, [number, number]> {
 
   const blocks = new Map<string, [number, number]>();
   for (const [key, value] of prose) {
-    const base = key.endsWith("Site") && defined.has(key.slice(0, -4)) ? key.slice(0, -4) : key;
+    const base = baseOf(key, defined);
     const row = blocks.get(base) ?? [0, 0];
     row[value.includes("{") ? 1 : 0] += value.split(/\s+/).filter(Boolean).length;
     blocks.set(base, row);

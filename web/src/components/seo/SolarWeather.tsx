@@ -195,9 +195,16 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
       // The answer says satellite cover is layered on "where satellites reach". The page knows
       // whether this coordinate is one of those and never said so — 32 words with no placeholder,
       // identical under all 60,000 city pages. Now it delivers on its own promise.
+      // The COMPARISON needs three daytime hours of overlap above 50 W/m², so it does not exist
+      // in the hours right after sunrise: measured live on 27.08.2026 at 08:20 local it was null
+      // in Berlin, Munich, Lisbon, Madrid AND Rome at once, while the observed value sat on the
+      // page the whole time. Without the second branch this answer fell back to its generic self
+      // for the start of every day — the observed reading alone already keeps its promise.
       a: satForecastGhi != null
         ? `${ps(lang, "solar.faqA3")} ${ps(lang, "solar.faqA3Sat", { city: cityName, obs: `${fmtNum(Math.round(a.satellite!.ghi), bcp)} W/m²`, fc: `${fmtNum(Math.round(satForecastGhi), bcp)} W/m²` })}`
-        : ps(lang, "solar.faqA3"),
+        : a.satellite?.ghi != null
+          ? `${ps(lang, "solar.faqA3")} ${ps(lang, "solar.faqA3Cover", { city: cityName, obs: `${fmtNum(Math.round(a.satellite.ghi), bcp)} W/m²` })}`
+          : ps(lang, "solar.faqA3"),
     },
   ];
 

@@ -61,7 +61,7 @@ function valuesOf(key: string, files: string[]): string[] {
 function siteClauseKeys(files: string[]): string[] {
   const found = new Set<string>();
   for (const file of files) {
-    for (const m of readFileSync(file, "utf8").matchAll(/"([a-z][\w.]*\.faq[A-Za-z0-9]*(?:Site|Sat|Fine))":\s*"/g)) {
+    for (const m of readFileSync(file, "utf8").matchAll(/"([a-z][\w.]*\.faq[A-Za-z0-9]*(?:Site|Sat|Fine|Cover))":\s*"/g)) {
       found.add(m[1]);
     }
   }
@@ -74,7 +74,7 @@ describe("site clauses", () => {
 
   it("finds the clauses it is supposed to police", () => {
     expect(FILES.length).toBeGreaterThan(20);
-    expect(KEYS.length).toBeGreaterThanOrEqual(11);
+    expect(KEYS.length).toBeGreaterThanOrEqual(12);
   });
 
   it("ships each clause in all 34 languages, each one different, each one carrying its value", () => {
