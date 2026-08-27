@@ -59,6 +59,11 @@ export interface CompareSide {
   /** Current UTC offset of the place's zone, in hours. Computed on the SERVER (see seo/tz-offset)
    *  so a DST boundary cannot make the server and the client disagree. */
   utcOffsetHours?: number;
+  /** The place store's own slug. Only used to BUILD LINKS when the name yields none: a name
+   *  written entirely in a non-Latin script slugifies to the empty string (5,996 places do), and
+   *  the suggestion links then pointed at "/weather-compare/-vs-…" — a 500 until the server-side
+   *  guard landed, and a dead link either way. The store slugs those places by their numeric id. */
+  slug?: string;
 }
 
 const round = (n: number) => Math.round(n);
@@ -173,13 +178,25 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
   // swapping a city or the two sides updates the URL + re-renders the comparison.
   // Country-scoped token (<countrySlug>_<citySlug>) so same-name cities resolve to
   // the right one (Marburg DE vs Marburg AU); falls back to the bare city slug.
-  const tok = (name: string, cc: string) => {
-    const city = slugify(name);
+  // `fallbackSlug` is the place's OWN slug from the store, and it is what keeps a city whose name
+  // carries no Latin letters linkable. slugify() strips every non-ASCII glyph, so 桂城街道, יפו and
+  // الجزائر الوسطى all slugified to the EMPTY string — 5,996 places in the store — and the token
+  // silently became "". Every suggestion on such a page then linked to "/weather-compare/-vs-…",
+  // which the server answered with a 500 (GSC, 27.08.2026: that shape was the freshest sample of
+  // 363 server errors; one page emits 44 of these links, in 34 languages). The store slugs those
+  // places by their numeric id, so `china_369490429` resolves and compares exactly like any other
+  // token. An empty result is still possible for a pool entry that carries no slug — callers must
+  // not build a URL from it.
+  const tok = (name: string, cc: string, fallbackSlug?: string) => {
+    const city = slugify(name) || slugify(fallbackSlug ?? "");
     const cs = countrySlugFromCode(cc);
     return cs && city ? `${cs}_${city}` : city;
   };
-  const go = (an: string, acc: string, bn: string, bcc: string) =>
-    router.push(localePath(`/weather-compare/${tok(an, acc)}-vs-${tok(bn, bcc)}`, code));
+  const go = (an: string, acc: string, bn: string, bcc: string) => {
+    const [at, bt] = [tok(an, acc), tok(bn, bcc)];
+    if (!at || !bt) return; // never navigate to a half-empty pair — that URL is a 404 by design
+    router.push(localePath(`/weather-compare/${at}-vs-${bt}`, code));
+  };
   const spd = speedUnit(units, lang);
   const aName = localizedCity(a.name, code);
   const bName = localizedCity(b.name, code);
@@ -503,13 +520,15 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
           what left 82 of 123 sampled pages with a byte-identical 33-city list. */}
       {(() => {
         const labels = SUGGEST_LABELS[code] ?? SUGGEST_LABELS.en;
-        const aTok = tok(a.name, a.countryCode);
-        const bTok = tok(b.name, b.countryCode);
+        const aTok = tok(a.name, a.countryCode, a.slug);
+        const bTok = tok(b.name, b.countryCode, b.slug);
         // Tokens already shown in the country list — deduped out of the Europe / WC lists.
         const countrySet = new Set(countryCities.map(([n, c]) => tok(n, c)));
         const pill = (name: string, cc: string, skipCountryDupes = false) => {
           const tk = tok(name, cc);
-          if (!tk || tk === aTok || tk === bTok) return null;
+          // BOTH sides have to exist: `tk` was already checked, `aTok` was not, and an empty left
+          // side is exactly what produced the "/weather-compare/-vs-…" 500s.
+          if (!tk || !aTok || tk === aTok || tk === bTok) return null;
           if (skipCountryDupes && countrySet.has(tk)) return null;
           return (
             <Link

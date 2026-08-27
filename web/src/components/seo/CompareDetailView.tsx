@@ -47,7 +47,13 @@ const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g,
 // "<countrySlug>_<citySlug>" ("germany_marburg") — the latter disambiguates same-name
 // cities (Marburg DE vs Marburg AU) by resolving WITHIN the country.
 function tokenToCity(token: string): Promise<City | null> {
-  if (token.includes("_")) return resolveCityServer(token.split("_").filter(Boolean));
+  if (token.includes("_")) {
+    const segments = token.split("_").filter(Boolean);
+    // "_" alone (or "__") filters down to NOTHING, and an empty segment list is not a lookup the
+    // store can answer — see the empty-token guard in parseComparePair for what that costs.
+    if (!segments.length) return Promise.resolve(null);
+    return resolveCityServer(segments);
+  }
   // A LONE COUNTRY SLUG is refused by resolveCityServer on purpose: /heat-stress/germany once
   // matched a same-named hamlet and rendered "Heat stress in Germany, Belarus". But a compare
   // token is a bare city slug by design, and a handful of cities ARE their country — Singapore,
@@ -62,6 +68,14 @@ function tokenToCity(token: string): Promise<City | null> {
 export async function parseComparePair(slug: string): Promise<[City, City] | null> {
   const parts = slug.split("-vs-");
   if (parts.length !== 2) return null;
+  // An EMPTY side is not a place. "-vs-cyprus_limassol" splits into ["", "cyprus_limassol"], and
+  // the empty token used to travel all the way to the place store, which answers a segment-less
+  // /resolve with 400 — three retries, then PlaceStoreUnavailableError, then a 500. GSC measured
+  // 363 such server errors on 2026-08-27, the freshest of them this shape, each one costing
+  // Googlebot ~4 s for an error. The URL is bogus either way; 404 is what it should have said all
+  // along, and only an unreachable store may 5xx (see resolveCityDbRetrying). The link side of the
+  // same bug lives in CompareView.tok().
+  if (!parts[0] || !parts[1]) return null;
   // A city compared with itself ("berlin-vs-berlin") rendered a full 200 page whose every row
   // held the same number twice. Reject it here — before the resolve — so the route 404s
   // instead, and no such URL can be linked, crawled or indexed. Both spellings are checked:
@@ -215,7 +229,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   };
 
   const mkSide = (city: City, brief: typeof ba, score: number, context?: string): CompareSide => ({
-    name: holidayLabel(citySlug(city), lang) ?? city.name, context, countryCode: city.countryCode, country: countryName(city.countryCode), path: cityPath(city),
+    name: holidayLabel(citySlug(city), lang) ?? city.name, context, countryCode: city.countryCode, country: countryName(city.countryCode), path: cityPath(city), slug: city.slug,
     temp: brief.temperature, apparent: brief.apparentTemperature, tempMax: brief.tempMax, tempMin: brief.tempMin,
     code: brief.weatherCode, precip: brief.precipProbMax, wind: brief.windSpeed, humidity: brief.humidity, uv: brief.uvIndexMax, score,
     // Resolved HERE rather than in the view: a zone's offset changes at a DST boundary, and two

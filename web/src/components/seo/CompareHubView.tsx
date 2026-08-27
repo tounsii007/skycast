@@ -62,10 +62,14 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
     const mine = tokenFor(p.name, p.countryCode);
     const pool = EURO_CAPITALS.filter(([n, cc]) => tokenFor(n, cc) !== mine);
     const [cn, cc] = pool[Math.floor(pool.length / 2)] ?? ["Paris", "FR"];
+    // Both sides must be non-empty — a name that slugifies to nothing (non-Latin script) would
+    // otherwise build "/weather-compare/-vs-…", which the server refuses. `mine` already falls
+    // back to London below; the partner needs the same net.
+    const partner = tokenFor(cn, cc) || "paris";
     // /compare has NO localized ([lang]) route — the detail page is a single canonical
     // surface. Route to the unprefixed /compare/<slug> so a non-English user's "compare my
     // city" click doesn't land on a /<lang>/compare 404.
-    router.push(localePath(`/weather-compare/${mine || "london"}-vs-${tokenFor(cn, cc)}`, code));
+    router.push(localePath(`/weather-compare/${mine || "london"}-vs-${partner}`, code));
   };
 
   return (
