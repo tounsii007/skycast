@@ -16,7 +16,7 @@ import { getSurfCached } from "@/lib/seo/surf-cached";
 import { nearbySurfSpots, nearbySurfSpotsWithKm } from "@/lib/seo/surf-spots";
 import { slugify } from "@/lib/slug";
 import { hasSurfData } from "@/lib/seo/data-quality";
-import { compass, fmtNum } from "@/lib/units";
+import { compass, fmtNum, fmtPercent } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
@@ -101,6 +101,17 @@ export async function SurfWeather({ city, lang, slug }: { city: City; lang: Page
   const cur = data.current;
   const q = data.quality;
   const qTier = q?.tier ?? "flat";
+
+  // The SWELL SHARE the second FAQ answer asks the reader to weigh and never gives. Both heights
+  // sit on the page as separate cards; nobody divides them. Share is taken over ENERGY (H², the
+  // way the sea state itself combines), not height — the answer talks about long-period ENERGY,
+  // so the number has to be energy too. Silent below 10 cm of total wave, where the ratio is noise.
+  const swellShare = (() => {
+    const sw = cur.swellH, ww = cur.windWaveH;
+    if (sw == null || ww == null) return null;
+    const e = sw * sw + ww * ww;
+    return e > 0.01 ? (sw * sw) / e : null;
+  })();
   const qLabel = p(`quality.${qTier}`);
 
   const summary = p("summary", {
@@ -120,7 +131,12 @@ export async function SurfWeather({ city, lang, slug }: { city: City; lang: Page
 
   const faqs = [
     { q: p("faqQ1", { city: cityName }), a: p("faqA1", { city: cityName, wave: mtr(cur.waveH), period: sec(cur.waveP), quality: qLabel.toLowerCase() }) },
-    { q: p("faqQ2"), a: p("faqA2") },
+    {
+      q: p("faqQ2"),
+      a: swellShare != null
+        ? `${p("faqA2")} ${p("faqA2Site", { pct: fmtPercent(Math.round(swellShare * 100), bcp) })}`
+        : p("faqA2"),
+    },
     { q: p("faqQ3", { city: cityName }), a: p("faqA3", { city: cityName }) },
   ];
 

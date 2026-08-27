@@ -261,6 +261,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Les vagues près de {city} font environ {wave} pour une période de {period}, ce qui correspond à un surf {quality}. Des périodes plus longues signifient des vagues plus propres et plus puissantes\u00a0; la répartition houle contre mer du vent ci-dessus montre à quel point la mer est organisée aujourd'hui.",
     "surf.faqQ2": "Quelle est la différence entre houle et mer du vent\u00a0?",
     "surf.faqA2": "La houle est une énergie longue période qui a voyagé depuis des tempêtes lointaines et arrive sous forme de vagues propres et ordonnées — le bon surf. La mer du vent est un clapot courte période soulevé par le vent local par-dessus. Plus la part de houle est élevée, plus le surf est propre.",
+    "surf.faqA2Site": "Ici, la houle porte actuellement {pct} de l'énergie des vagues, le reste étant du clapot local.",
     "surf.faqQ3": "D'où provient la prévision surf pour {city}\u00a0?",
     "surf.faqA3": "La hauteur des vagues, la période, la houle, la mer du vent, la direction et la température de la mer proviennent du modèle marin Open-Meteo, mis à jour au fil de la journée. Il couvre les littoraux et le large\u00a0: les points à l'intérieur des terres n'affichent donc aucune donnée."
   },
@@ -524,6 +525,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Las olas cerca de {city} rondan los {wave} con un periodo de {period}, lo que se califica como un surf {quality}. Los periodos más largos significan olas más limpias y potentes; el desglose de mar de fondo frente a mar de viento de arriba muestra cómo de organizado está el mar hoy.",
     "surf.faqQ2": "¿Cuál es la diferencia entre mar de fondo y mar de viento?",
     "surf.faqA2": "El mar de fondo es energía de periodo largo que ha viajado desde tormentas lejanas y llega como olas limpias y ordenadas — el buen surf. El mar de viento es el cabrilleo de periodo corto que levanta el viento local por encima. Cuanto mayor sea la proporción de mar de fondo, más limpio es el surf.",
+    "surf.faqA2Site": "Aquí el mar de fondo aporta ahora mismo {pct} de la energía de las olas; el resto es marejada local del viento.",
     "surf.faqQ3": "¿De dónde procede la previsión de surf de {city}?",
     "surf.faqA3": "La altura de ola, el periodo, el mar de fondo, el mar de viento, la dirección y la temperatura del mar proceden del modelo marino de Open-Meteo, actualizado a lo largo del día. Cubre litorales y mar abierto, así que los puntos de interior no muestran datos."
   },
@@ -787,6 +789,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Le onde presso {city} sono intorno a {wave} con un periodo di {period}, il che si valuta come surf {quality}. Periodi più lunghi indicano onde più pulite e potenti; la ripartizione tra mare lungo e mare da vento qui sopra mostra quanto è organizzato il mare di oggi.",
     "surf.faqQ2": "Qual è la differenza tra mare lungo e mare da vento?",
     "surf.faqA2": "Il mare lungo è energia di periodo lungo che ha viaggiato da tempeste lontane e arriva come onde pulite e ordinate — il surf buono. Il mare da vento è increspatura di periodo breve sollevata dal vento locale sopra di esso. Maggiore è la quota di mare lungo, più pulito è il surf.",
+    "surf.faqA2Site": "Qui il mare lungo porta in questo momento {pct} dell'energia delle onde, il resto è mare di vento locale.",
     "surf.faqQ3": "Da dove proviene la previsione surf per {city}?",
     "surf.faqA3": "Altezza delle onde, periodo, mare lungo, mare da vento, direzione e temperatura del mare provengono dal modello marino Open-Meteo, aggiornato nel corso della giornata. Copre le coste e l'alto mare, perciò i punti interni non mostrano dati."
   },
@@ -1050,6 +1053,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "As ondas perto de {city} estão a rondar {wave} com um período de {period}, o que se classifica como surf {quality}. Períodos mais longos significam ondas mais limpas e potentes; a divisão entre ondulação e vaga de vento acima mostra quão organizado está o mar hoje.",
     "surf.faqQ2": "Qual é a diferença entre ondulação e vaga de vento?",
     "surf.faqA2": "A ondulação é energia de longo período que viajou desde tempestades distantes e chega como ondas limpas e ordenadas — o bom surf. A vaga de vento é o marulho de curto período levantado pelo vento local por cima dela. Quanto maior a parcela de ondulação, mais limpo o surf.",
+    "surf.faqA2Site": "Aqui a ondulação transporta neste momento {pct} da energia das ondas; o resto é vaga local do vento.",
     "surf.faqQ3": "De onde vem a previsão de surf de {city}?",
     "surf.faqA3": "A altura das ondas, o período, a ondulação, a vaga de vento, a direção e a temperatura do mar provêm do modelo marítimo do Open-Meteo, atualizado ao longo do dia. Abrange costas e mar aberto, pelo que os pontos interiores não mostram dados."
   },
@@ -1313,6 +1317,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Golven bij {city} lopen rond {wave} bij een periode van {period}, wat als {quality} surf geldt. Langere periodes betekenen zuiverdere, krachtigere golven; de uitsplitsing van deining versus windgolf hierboven laat zien hoe geordend de zee vandaag is.",
     "surf.faqQ2": "Wat is het verschil tussen deining en windgolf?",
     "surf.faqA2": "Deining is langperiodige energie die van verre stormen heeft gereisd en aankomt als zuivere, geordende golven – de goede surf. Windgolf is kortperiodige kabbeling die de lokale wind erbovenop opwekt. Hoe groter het deiningsaandeel, hoe zuiverder de surf.",
+    "surf.faqA2Site": "Hier draagt de deining op dit moment {pct} van de golfenergie, de rest is lokale windzee.",
     "surf.faqQ3": "Waar komt de surfverwachting voor {city} vandaan?",
     "surf.faqA3": "Golfhoogte, periode, deining, windgolf, richting en zeewatertemperatuur komen uit het Open-Meteo-marinemodel, gedurende de dag bijgewerkt. Het dekt kustlijnen en de open oceaan, dus binnenlandpunten tonen geen gegevens."
   },
@@ -1576,6 +1581,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Fale w pobliżu {city} mają około {wave} przy okresie {period}, co ocenia się jako {quality} surfing. Dłuższe okresy oznaczają czystsze, potężniejsze fale; podział na martwą falę i falę wiatrową powyżej pokazuje, jak uporządkowane jest dziś morze.",
     "surf.faqQ2": "Jaka jest różnica między martwą falą a falą wiatrową?",
     "surf.faqA2": "Martwa fala to długookresowa energia, która przywędrowała z odległych sztormów i dociera jako czyste, uporządkowane fale – dobry surfing. Fala wiatrowa to krótkookresowa chlupotanina wzbudzona przez lokalny wiatr na jej wierzchu. Im większy udział martwej fali, tym czystszy surfing.",
+    "surf.faqA2Site": "Tutaj martwa fala niesie w tej chwili {pct} energii falowania, reszta to lokalna fala wiatrowa.",
     "surf.faqQ3": "Skąd pochodzi prognoza surfingowa dla {city}?",
     "surf.faqA3": "Wysokość fali, okres, martwa fala, fala wiatrowa, kierunek i temperatura morza pochodzą z morskiego modelu Open-Meteo, aktualizowanego w ciągu dnia. Obejmuje wybrzeża i otwarty ocean, więc punkty w głębi lądu nie pokazują danych."
   },
@@ -1839,6 +1845,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Волны у {city} составляют около {wave} с периодом {period}, что оценивается как {quality} сёрф. Более длинные периоды означают более чистые и мощные волны; разбивка зыби против ветровой волны выше показывает, насколько организовано сегодняшнее море.",
     "surf.faqQ2": "В чём разница между зыбью и ветровой волной?",
     "surf.faqA2": "Зыбь — это длиннопериодная энергия, пришедшая от далёких штормов и приходящая чистыми, упорядоченными волнами — хороший сёрф. Ветровая волна — это короткопериодная рябь, поднятая местным ветром поверх неё. Чем выше доля зыби, тем чище сёрф.",
+    "surf.faqA2Site": "Здесь зыбь несёт сейчас {pct} волновой энергии, остальное — местное ветровое волнение.",
     "surf.faqQ3": "Откуда берётся прогноз сёрфинга для {city}?",
     "surf.faqA3": "Высота, период, зыбь, ветровая волна, направление и температура моря берутся из морской модели Open-Meteo, обновляемой в течение дня. Она охватывает береговые линии и открытый океан, поэтому по точкам вдали от моря данных нет."
   },
@@ -2102,6 +2109,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Хвилі поблизу {city} сягають близько {wave} за періоду {period}, що оцінюється як {quality} серфінг. Довші періоди означають чистіші, потужніші хвилі; розподіл «брижі проти вітрових хвиль» вище показує, наскільки впорядковане сьогоднішнє море.",
     "surf.faqQ2": "У чому різниця між брижами й вітровою хвилею?",
     "surf.faqA2": "Брижі — це довгоперіодна енергія, що подолала шлях від віддалених штормів і приходить як чисті, впорядковані хвилі — добрий серфінг. Вітрова хвиля — це короткоперіодна товчія, здійнята місцевим вітром поверх них. Що вища частка бриж, то чистіший серфінг.",
+    "surf.faqA2Site": "Тут брижі несуть зараз {pct} хвильової енергії, решта — місцеве вітрове хвилювання.",
     "surf.faqQ3": "Звідки береться прогноз серфінгу для {city}?",
     "surf.faqA3": "Висота, період, брижі, вітрова хвиля, напрямок і температура моря беруться з морської моделі Open-Meteo, що оновлюється протягом дня. Вона охоплює узбережжя й відкритий океан, тож для точок у глибині суходолу даних немає."
   },
@@ -2365,6 +2373,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Valurile lângă {city} ating aproximativ {wave} la o perioadă de {period}, ceea ce se evaluează ca surf {quality}. Perioadele mai lungi înseamnă valuri mai curate și mai puternice; separarea hulă-față-de-val-de-vânt de mai sus arată cât de organizată este marea de azi.",
     "surf.faqQ2": "Care este diferența dintre hulă și valul de vânt?",
     "surf.faqA2": "Hula este energie cu perioadă lungă care a călătorit de la furtuni îndepărtate și sosește ca valuri curate, ordonate — surful bun. Valul de vânt este clipoceala cu perioadă scurtă ridicată de vântul local deasupra ei. Cu cât ponderea hulei este mai mare, cu atât surful este mai curat.",
+    "surf.faqA2Site": "Aici hula transportă în acest moment {pct} din energia valurilor, restul fiind clapotul local al vântului.",
     "surf.faqQ3": "De unde provine prognoza de surf pentru {city}?",
     "surf.faqA3": "Înălțimea valurilor, perioada, hula, valul de vânt, direcția și temperatura mării provin din modelul marin Open-Meteo, actualizat pe parcursul zilei. Acoperă coastele și oceanul deschis, deci punctele din interiorul uscatului nu afișează date."
   },
@@ -2628,6 +2637,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Τα κύματα κοντά στην πόλη {city} τρέχουν περίπου στα {wave} σε περίοδο {period}, με την ποιότητα του σέρφινγκ να αξιολογείται ως {quality}. Οι μεγαλύτερες περίοδοι σημαίνουν καθαρότερα, ισχυρότερα κύματα· η ανάλυση αποθαλασσίας έναντι ανεμογενούς κύματος παραπάνω δείχνει πόσο οργανωμένη είναι η σημερινή θάλασσα.",
     "surf.faqQ2": "Ποια είναι η διαφορά μεταξύ αποθαλασσίας και ανεμογενούς κύματος;",
     "surf.faqA2": "Η αποθαλασσία είναι ενέργεια μεγάλης περιόδου που έχει ταξιδέψει από μακρινές καταιγίδες και φτάνει ως καθαρά, τακτοποιημένα κύματα — το καλό σέρφινγκ. Το ανεμογενές κύμα είναι κυματισμός μικρής περιόδου που σηκώνει ο τοπικός άνεμος από πάνω. Όσο μεγαλύτερο το μερίδιο της αποθαλασσίας, τόσο καθαρότερο το σέρφινγκ.",
+    "surf.faqA2Site": "Εδώ η αποθαλασσία μεταφέρει αυτή τη στιγμή {pct} της κυματικής ενέργειας, το υπόλοιπο είναι τοπικός ανεμοκυματισμός.",
     "surf.faqQ3": "Από πού προέρχεται η πρόγνωση σέρφινγκ για την πόλη {city};",
     "surf.faqA3": "Το ύψος κύματος, η περίοδος, η αποθαλασσία, το ανεμογενές κύμα, η διεύθυνση και η θερμοκρασία θάλασσας προέρχονται από το θαλάσσιο μοντέλο του Open-Meteo, που ενημερώνεται μέσα στην ημέρα. Καλύπτει ακτογραμμές και τον ανοιχτό ωκεανό, οπότε τα σημεία της ενδοχώρας δεν εμφανίζουν δεδομένα."
   },
@@ -2891,6 +2901,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Vlny u {city} dosahují zhruba {wave} při periodě {period}, což se hodnotí jako {quality} surf. Delší periody znamenají čistší a silnější vlny; rozdělení dlouhé vlnění versus větrná vlna výše ukazuje, jak organizované je dnešní moře.",
     "surf.faqQ2": "Jaký je rozdíl mezi dlouhým vlněním a větrnou vlnou?",
     "surf.faqA2": "Dlouhé vlnění je dlouhoperiodická energie, která doputovala od vzdálených bouří a přichází jako čisté, uspořádané vlny – dobrý surf. Větrná vlna je krátkoperiodická vlnka zvednutá místním větrem na jeho vrcholu. Čím vyšší je podíl dlouhého vlnění, tím čistší je surf.",
+    "surf.faqA2Site": "Zde nese dlouhá vlna právě {pct} vlnové energie, zbytek je místní větrná vlna.",
     "surf.faqQ3": "Odkud pochází předpověď surfu pro {city}?",
     "surf.faqA3": "Výška, perioda, dlouhé vlnění, větrná vlna, směr vln a teplota moře pocházejí z mořského modelu Open-Meteo, aktualizovaného v průběhu dne. Pokrývá pobřeží a otevřený oceán, takže vnitrozemské body žádná data nezobrazí."
   },
@@ -3154,6 +3165,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Vlny pri meste {city} dosahujú približne {wave} pri perióde {period}, čo sa hodnotí ako {quality} kvalita surfu. Dlhšie periódy znamenajú čistejšie, silnejšie vlny; rozdelenie na mŕtve vlnenie oproti veternej vlne vyššie ukazuje, aké usporiadané je dnešné more.",
     "surf.faqQ2": "Aký je rozdiel medzi mŕtvym vlnením a veternou vlnou?",
     "surf.faqA2": "Mŕtve vlnenie je dlhoperiodická energia, ktorá precestovala od vzdialených búrok a prichádza ako čisté, usporiadané vlny – dobrý surf. Veterná vlna je krátkoperiodické čerenie zdvihnuté miestnym vetrom na jeho vrchu. Čím vyšší je podiel mŕtveho vlnenia, tým čistejší je surf.",
+    "surf.faqA2Site": "Tu nesie dlhá vlna práve {pct} vlnovej energie, zvyšok je miestna veterná vlna.",
     "surf.faqQ3": "Odkiaľ pochádza predpoveď surfovania pre {city}?",
     "surf.faqA3": "Výška vĺn, perióda, mŕtve vlnenie, veterná vlna, smer a teplota mora pochádzajú z morského modelu Open-Meteo, aktualizovaného počas dňa. Pokrýva pobrežia a otvorený oceán, takže vnútrozemské body nezobrazujú žiadne údaje."
   },
@@ -3417,6 +3429,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "A hullámok {city} közelében körülbelül {wave} magasak {period} periódussal, ami {quality} szörfnek minősül. A hosszabb periódusok tisztább, erőteljesebb hullámokat jelentenek; a fenti alaphullámzás–szélhullám felosztás megmutatja, mennyire rendezett a mai tenger.",
     "surf.faqQ2": "Mi a különbség az alaphullámzás és a szélhullám között?",
     "surf.faqA2": "Az alaphullámzás hosszú periódusú energia, amely távoli viharokból utazott, és tiszta, rendezett hullámokként érkezik – ez a jó szörf. A szélhullám rövid periódusú fodrozódás, amelyet a helyi szél kelt a tetején. Minél nagyobb az alaphullámzás aránya, annál tisztább a szörf.",
+    "surf.faqA2Site": "Itt a hullámzás jelenleg a hullámenergia {pct} részét hordozza, a többi helyi szélhullám.",
     "surf.faqQ3": "Honnan származik a(z) {city} szörf-előrejelzése?",
     "surf.faqA3": "A hullámmagasság, periódus, alaphullámzás, szélhullám, irány és tengervíz-hőmérséklet az Open-Meteo tengeri modelljéből származik, a nap folyamán frissül. A partvonalakat és a nyílt óceánt fedi le, így a szárazföldi pontok nem mutatnak adatot."
   },
@@ -3680,6 +3693,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Vågorna nära {city} ligger på cirka {wave} vid en period på {period}, vilket motsvarar {quality} surf. Längre perioder betyder renare, kraftfullare vågor; uppdelningen dyning mot vindvåg ovan visar hur organiserad dagens sjö är.",
     "surf.faqQ2": "Vad är skillnaden mellan dyning och vindvåg?",
     "surf.faqA2": "Dyning är långperiodig energi som har färdats från avlägsna stormar och anländer som rena, ordnade vågor – den goda surfen. Vindvåg är kortperiodig krabbsjö som den lokala vinden reser ovanpå den. Ju högre andel dyning, desto renare surf.",
+    "surf.faqA2Site": "Här bär dyningen just nu {pct} av vågenergin, resten är lokal vindsjö.",
     "surf.faqQ3": "Varifrån kommer surfprognosen för {city}?",
     "surf.faqA3": "Våghöjd, period, dyning, vindvåg, riktning och havstemperatur kommer från Open-Meteos marinmodell och uppdateras under dagen. Den täcker kustlinjer och öppet hav, så punkter inåt land visar inga data."
   },
@@ -3943,6 +3957,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Bølgerne nær {city} løber omkring {wave} med en periode på {period}, hvilket svarer til {quality} surf. Længere perioder betyder renere, mere kraftfulde bølger; opdelingen mellem dønning og vindbølge ovenfor viser, hvor organiseret dagens sø er.",
     "surf.faqQ2": "Hvad er forskellen på dønning og vindbølge?",
     "surf.faqA2": "Dønning er langperiodisk energi, der har rejst fra fjerne storme og ankommer som rene, ordnede bølger – den gode surf. Vindbølge er kortperiodisk krap, som den lokale vind rejser oven på den. Jo højere dønningsandel, jo renere surf.",
+    "surf.faqA2Site": "Her bærer dønningen lige nu {pct} af bølgeenergien, resten er lokal vindsø.",
     "surf.faqQ3": "Hvor kommer surfudsigten for {city} fra?",
     "surf.faqA3": "Bølgehøjde, periode, dønning, vindbølge, retning og havtemperatur stammer fra Open-Meteos havmodel, opdateret gennem dagen. Den dækker kystlinjer og det åbne hav, så steder inde i landet viser ingen data."
   },
@@ -4206,6 +4221,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Aallot lähellä paikkaa {city} ovat noin {wave} ja jakso {period}, mikä vastaa surffin laatua {quality}. Pidemmät jaksot tarkoittavat puhtaampia ja voimakkaampia aaltoja; yllä oleva maininki vastaan tuuliaalto -jako osoittaa, kuinka järjestäytynyt tämän päivän meri on.",
     "surf.faqQ2": "Mikä ero mainingilla ja tuuliaallolla on?",
     "surf.faqA2": "Maininki on pitkäjaksoista energiaa, joka on matkannut kaukaisista myrskyistä ja saapuu puhtaina, järjestäytyneinä aaltoina – hyvää surffia. Tuuliaalto on lyhytjaksoista aallokkoa, jonka paikallinen tuuli nostaa mainingin päälle. Mitä suurempi mainingin osuus, sitä puhtaampaa surffi on.",
+    "surf.faqA2Site": "Täällä maininki kantaa juuri nyt {pct} aallokon energiasta, loppu on paikallista tuuliaallokkoa.",
     "surf.faqQ3": "Mistä paikan {city} surffiennuste tulee?",
     "surf.faqA3": "Aallonkorkeus, jakso, maininki, tuuliaalto, suunta ja meriveden lämpötila tulevat Open-Meteon merimallista, joka päivittyy päivän mittaan. Se kattaa rannikot ja avomeren, joten sisämaan kohdat eivät näytä tietoja."
   },
@@ -4469,6 +4485,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Bølgene nær {city} går på om lag {wave} med en periode på {period}, noe som vurderes som {quality} surf. Lengre perioder betyr renere og kraftigere bølger; fordelingen dønning mot vindbølge ovenfor viser hvor organisert sjøen er i dag.",
     "surf.faqQ2": "Hva er forskjellen på dønning og vindbølge?",
     "surf.faqA2": "Dønning er langperiodisk energi som har reist fra fjerne stormer og ankommer som rene, ordnede bølger – den gode surfen. Vindbølge er kortperiodisk krapp sjø reist av den lokale vinden oppå den. Jo høyere dønningsandel, jo renere surf.",
+    "surf.faqA2Site": "Her bærer dønningen akkurat nå {pct} av bølgeenergien, resten er lokal vindsjø.",
     "surf.faqQ3": "Hvor kommer surfevarselet for {city} fra?",
     "surf.faqA3": "Bølgehøyde, periode, dønning, vindbølge, retning og sjøtemperatur kommer fra Open-Meteos maritime modell, oppdatert gjennom dagen. Den dekker kystlinjer og åpent hav, så innlandspunkter viser ingen data."
   },
@@ -4732,6 +4749,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Вълните близо до {city} са около {wave} при период {period}, което се оценява като {quality}. По-дългите периоди означават по-чисти, по-мощни вълни; разбивката мъртво спрямо вятърно вълнение по-горе показва колко подредено е морето днес.",
     "surf.faqQ2": "Каква е разликата между мъртво вълнение и вятърно вълнение?",
     "surf.faqA2": "Мъртвото вълнение е дълговълнова енергия, пътувала от далечни бури и пристигаща като чисти, подредени вълни – добрият сърф. Вятърното вълнение е късовълново вълнение, повдигнато от местния вятър върху него. Колкото по-голям е делът на мъртвото вълнение, толкова по-чист е сърфът.",
+    "surf.faqA2Site": "Тук мъртвото вълнение носи в момента {pct} от вълновата енергия, останалото е местно ветрово вълнение.",
     "surf.faqQ3": "Откъде идва сърф прогнозата за {city}?",
     "surf.faqA3": "Височината, периодът, мъртвото вълнение, вятърното вълнение, посоката и температурата на морето идват от морския модел на Open-Meteo, обновяван през деня. Той покрива бреговите линии и открития океан, така че точките във вътрешността не показват данни."
   },
@@ -4995,6 +5013,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Valovi u blizini {city} kreću se oko {wave} pri periodu od {period}, što se ocjenjuje kao {quality} surfanje. Dulji periodi znače čišće i snažnije valove; podjela na mrtvo more naspram vjetrovnog vala iznad pokazuje koliko je današnje more organizirano.",
     "surf.faqQ2": "Koja je razlika između mrtvog mora i vjetrovnog vala?",
     "surf.faqA2": "Mrtvo more dugoperiodična je energija koja je doputovala od udaljenih oluja i stiže kao čisti, uređeni valovi – dobro surfanje. Vjetrovni val kratkoperiodično je valovlje koje lokalni vjetar podiže povrh njega. Što je udio mrtvog mora veći, to je surfanje čišće.",
+    "surf.faqA2Site": "Ovdje mrtvo more trenutačno nosi {pct} valne energije, ostatak je lokalno vjetrovno more.",
     "surf.faqQ3": "Odakle dolazi prognoza za surfanje za {city}?",
     "surf.faqA3": "Visina valova, period, mrtvo more, vjetrovni val, smjer i temperatura mora dolaze iz Open-Meteo pomorskog modela, ažuriranog tijekom dana. Pokriva obale i otvoreni ocean, pa točke u unutrašnjosti ne prikazuju podatke."
   },
@@ -5258,6 +5277,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Valovi blizu kraja {city} tečejo okoli {wave} s periodo {period}, kar se ocenjuje kot {quality} deskanje. Daljše periode pomenijo čistejše, močnejše valove; razmerje med mrtvim in vetrnim valovanjem zgoraj kaže, kako urejeno je današnje morje.",
     "surf.faqQ2": "Kakšna je razlika med mrtvim in vetrnim valovanjem?",
     "surf.faqA2": "Mrtvo valovanje je dolgoperiodna energija, ki je pripotovala iz oddaljenih neviht in prispe kot čisti, urejeni valovi – dobro deskanje. Vetrno valovanje je kratkoperiodno vzvalovanje, ki ga nad njim dviguje lokalni veter. Večji kot je delež mrtvega valovanja, čistejše je deskanje.",
+    "surf.faqA2Site": "Tu mrtvo morje trenutno nosi {pct} valovne energije, ostalo je lokalno vetrno valovanje.",
     "surf.faqQ3": "Od kod izvira napoved za deskanje za {city}?",
     "surf.faqA3": "Višina, perioda in smer valov, mrtvo valovanje, vetrno valovanje ter temperatura morja izvirajo iz morskega modela Open-Meteo, posodobljenega čez dan. Zajema obale in odprto morje, zato točke v notranjosti ne prikazujejo podatkov."
   },
@@ -5521,6 +5541,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Bangos prie {city} yra apie {wave}, periodas {period}, kas vertinama kaip {quality} banglenčių sąlygos. Ilgesni periodai reiškia švaresnes, galingesnes bangas; mūšos ir vėjo bangos pasiskirstymas viršuje rodo, kaip organizuota šiandienos jūra.",
     "surf.faqQ2": "Kuo skiriasi mūša ir vėjo banga?",
     "surf.faqA2": "Mūša yra ilgo periodo energija, atkeliavusi iš tolimų audrų ir atplaukianti kaip švarios, tvarkingos bangos – gerosios banglenčių sąlygos. Vėjo banga yra trumpo periodo smulki banga, kurią virš jos kelia vietinis vėjas. Kuo didesnė mūšos dalis, tuo švaresnės banglenčių sąlygos.",
+    "surf.faqA2Site": "Čia ilgabangė banga šiuo metu neša {pct} bangų energijos, likusi dalis – vietinė vėjo banga.",
     "surf.faqQ3": "Iš kur gaunama {city} banglenčių prognozė?",
     "surf.faqA3": "Bangų aukštis, periodas, mūša, vėjo banga, kryptis ir jūros temperatūra gaunami iš Open-Meteo jūros modelio, atnaujinamo per dieną. Jis apima pakrantes ir atvirą vandenyną, todėl sausumos taškuose duomenų nerodoma."
   },
@@ -5784,6 +5805,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Viļņi pie {city} ir aptuveni {wave} ar {period} periodu, kas tiek vērtēts kā {quality} sērfošana. Garāki periodi nozīmē tīrākus, jaudīgākus viļņus; brāzmu viļņu pret vēja viļņiem sadalījums augstāk parāda, cik sakārtota ir šodienas jūra.",
     "surf.faqQ2": "Kāda ir atšķirība starp brāzmu viļņiem un vēja viļņiem?",
     "surf.faqA2": "Brāzmu viļņi ir gara perioda enerģija, kas atceļojusi no attālām vētrām un ierodas kā tīri, sakārtoti viļņi – labā sērfošana. Vēja viļņi ir īsa perioda vilnītis, ko virs tiem paceļ vietējais vējš. Jo lielāka brāzmu viļņu daļa, jo tīrāka sērfošana.",
+    "surf.faqA2Site": "Šeit viļņošanās šobrīd nes {pct} viļņu enerģijas, pārējais ir vietējais vēja vilnis.",
     "surf.faqQ3": "No kurienes nāk sērfošanas prognoze {city}?",
     "surf.faqA3": "Viļņu augstums, periods, brāzmu viļņi, vēja viļņi, virziens un jūras temperatūra nāk no Open-Meteo jūras modeļa, kas tiek atjaunināts visas dienas garumā. Tas aptver piekrastes un atklāto okeānu, tāpēc iekšzemes punktos dati netiek rādīti."
   },
@@ -6047,6 +6069,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Lained {city} lähedal on umbes {wave} perioodiga {period}, mida hinnatakse kui {quality} surf. Pikemad perioodid tähendavad puhtamaid ja võimsamaid laineid; ülalolev põhjalaine vs tuulelaine jaotus näitab, kui korrastatud on tänane meri.",
     "surf.faqQ2": "Mis vahe on põhjalainel ja tuulelainel?",
     "surf.faqA2": "Põhjalaine on pika perioodiga energia, mis on kaugetelt tormidelt kohale jõudnud ning saabub puhaste, korrastatud lainetena – hea surf. Tuulelaine on lühikese perioodiga lainetus, mille kohalik tuul selle peal tekitab. Mida suurem on põhjalaine osakaal, seda puhtam on surf.",
+    "surf.faqA2Site": "Siin kannab ummiklaine praegu {pct} lainete energiast, ülejäänu on kohalik tuulelainetus.",
     "surf.faqQ3": "Kust pärineb surfiprognoos asukohale {city}?",
     "surf.faqA3": "Lainekõrgus, periood, põhjalaine, tuulelaine, suund ja merevee temperatuur tulevad Open-Meteo meremudelist, mida uuendatakse päeva jooksul. See katab rannajooni ja avaookeani, seega sisemaa punktid andmeid ei näita."
   },
@@ -6310,6 +6333,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Les onades a prop de {city} ronden els {wave} amb un període de {period}, cosa que es valora com un surf {quality}. Els períodes més llargs signifiquen onades més netes i potents; el desglossament de mar de fons contra mar de vent de més amunt mostra com d'organitzat està el mar avui.",
     "surf.faqQ2": "Quina diferència hi ha entre mar de fons i mar de vent?",
     "surf.faqA2": "El mar de fons és energia de període llarg que ha viatjat des de tempestes llunyanes i arriba com a onades netes i ordenades — el bon surf. El mar de vent és marejol de període curt aixecat pel vent local per sobre. Com més gran és la proporció de mar de fons, més net és el surf.",
+    "surf.faqA2Site": "Aquí el mar de fons aporta ara mateix {pct} de l'energia de les ones; la resta és marejol local del vent.",
     "surf.faqQ3": "D'on provenen les dades de la previsió de surf a {city}?",
     "surf.faqA3": "L'alçada, el període, el mar de fons, el mar de vent, la direcció de les onades i la temperatura del mar provenen del model marí d'Open-Meteo, actualitzat al llarg del dia. Cobreix els litorals i l'oceà obert, així que els punts de l'interior no mostren dades."
   },
@@ -6573,6 +6597,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Öldur nálægt {city} eru um það bil {wave} með {period} lotu, sem telst {quality} brim. Lengri lotur þýða hreinni, kraftmeiri öldur; undiralda-á-móti-vindöldu skiptingin fyrir ofan sýnir hversu skipulagður sjórinn er í dag.",
     "surf.faqQ2": "Hver er munurinn á undiröldu og vindöldu?",
     "surf.faqA2": "Undiralda er langlota orka sem hefur ferðast frá fjarlægum stormum og berst sem hreinar, reglulegar öldur – góða brimið. Vindalda er stuttlota gára sem staðbundinn vindur vekur ofan á henni. Því hærri sem hlutur undiröldunnar er, þeim mun hreinna er brimið.",
+    "surf.faqA2Site": "Hér ber undiraldan núna {pct} af ölduorkunni, afgangurinn er staðbundinn vindsjór.",
     "surf.faqQ3": "Hvaðan koma brimspárgögnin fyrir {city}?",
     "surf.faqA3": "Ölduhæð, lota, undiralda, vindalda, stefna og sjávarhiti koma úr sjávarlíkani Open-Meteo, uppfærð yfir daginn. Það nær yfir strandsvæði og opið haf, svo staðir inn til landsins sýna engin gögn."
   },
@@ -6836,6 +6861,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "{city} yakınındaki dalgalar yaklaşık {wave} ve {period} periyotla ilerliyor; bu {quality} sörf olarak değerlendiriliyor. Daha uzun periyotlar daha temiz, daha güçlü dalgalar demektir; yukarıdaki kabarmaya karşı rüzgâr dalgası ayrımı bugünkü denizin ne kadar düzenli olduğunu gösterir.",
     "surf.faqQ2": "Kabarma ile rüzgâr dalgası arasındaki fark nedir?",
     "surf.faqA2": "Kabarma, uzak fırtınalardan yol almış ve temiz, düzenli dalgalar olarak gelen uzun periyotlu enerjidir – iyi sörf. Rüzgâr dalgası, bunun üzerinde yerel rüzgârın kaldırdığı kısa periyotlu çırpıntıdır. Kabarma payı ne kadar yüksekse sörf o kadar temizdir.",
+    "surf.faqA2Site": "Burada ölü dalga şu anda dalga enerjisinin {pct} kadarını taşıyor, gerisi yerel rüzgâr dalgası.",
     "surf.faqQ3": "{city} için sörf tahmini nereden geliyor?",
     "surf.faqA3": "Dalga yüksekliği, periyot, kabarma, rüzgâr dalgası, yön ve deniz sıcaklığı Open-Meteo deniz modelinden gelir, gün boyunca güncellenir. Kıyı şeritlerini ve açık okyanusu kapsar, bu yüzden iç kesim noktalarında veri gösterilmez."
   },
@@ -7099,6 +7125,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "تبلغ الأمواج قرب {city} نحو {wave} عند دورة قدرها {period}، وهو ما يُصنَّف ركوبًا من نوع {quality}. الدورات الأطول تعني أمواجًا أنظف وأقوى؛ ويبيّن تقسيم الموج القادم مقابل موج الرياح أعلاه مدى تنظيم البحر اليوم.",
     "surf.faqQ2": "ما الفرق بين الموج القادم وموج الرياح؟",
     "surf.faqA2": "الموج القادم طاقة طويلة الدورة قطعت مسافات من عواصف بعيدة ووصلت أمواجًا نظيفة منتظمة — الركوب الجيد. أما موج الرياح فهو تموّج قصير الدورة تثيره الرياح المحلية فوقه. وكلما زاد نصيب الموج القادم، صار الركوب أنظف.",
+    "surf.faqA2Site": "هنا يحمل الموج القادم من بعيد الآن {pct} من طاقة الموج، والباقي موج رياح محلي.",
     "surf.faqQ3": "من أين تأتي توقعات الأمواج في {city}؟",
     "surf.faqA3": "يأتي ارتفاع الموج ودورته والموج القادم وموج الرياح والاتجاه وحرارة البحر من نموذج Open-Meteo البحري، ويُحدَّث على مدار اليوم. يغطي السواحل والمحيط المفتوح، لذا لا تُظهر النقاط الداخلية بيانات."
   },
@@ -7362,6 +7389,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "موج‌های نزدیک {city} در حدود {wave} با دوره {period} در جریان‌اند، که موج‌سواری {quality} ارزیابی می‌شود. دوره‌های بلندتر به معنای موج‌های تمیزتر و پرقدرت‌ترند؛ تفکیک خیزآب در برابر موج بادی بالا نشان می‌دهد دریای امروز چقدر منظم است.",
     "surf.faqQ2": "تفاوت میان خیزآب و موج بادی چیست؟",
     "surf.faqA2": "خیزآب انرژی بلنددوره‌ای است که از توفان‌های دوردست سفر کرده و به‌صورت موج‌های تمیز و منظم می‌رسد — موج‌سواری خوب. موج بادی، موج شکن کوتاه‌دوره‌ای است که باد محلی روی آن برمی‌انگیزد. هرچه سهم خیزآب بیشتر باشد، موج‌سواری تمیزتر است.",
+    "surf.faqA2Site": "اینجا موج بلند در حال حاضر {pct} از انرژی موج را حمل می‌کند و باقی، موج بادی محلی است.",
     "surf.faqQ3": "پیش‌بینی موج‌سواری برای {city} از کجا می‌آید؟",
     "surf.faqA3": "ارتفاع موج، دوره، خیزآب، موج بادی، جهت و دمای دریا از مدل دریایی Open-Meteo می‌آید که در طول روز به‌روزرسانی می‌شود. این مدل نواحی ساحلی و اقیانوس باز را پوشش می‌دهد، پس نقاط خشکی داده‌ای نشان نمی‌دهند."
   },
@@ -7625,6 +7653,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "{city}付近の波は約{wave}、周期は{period}で、{quality}のサーフと評価されます。周期が長いほど波は澄んで力強くなります。上のうねりと風波の内訳は、今日の海がどれだけ整っているかを示します。",
     "surf.faqQ2": "うねりと風波の違いは何ですか？",
     "surf.faqA2": "うねりは遠くの嵐から伝わってきた長周期のエネルギーで、澄んだ整った波として到達します。良いサーフです。風波はその上に局地的な風が立てる短周期の波立ちです。うねりの割合が高いほど、サーフは澄みます。",
+    "surf.faqA2Site": "ここではうねりが今、波のエネルギーの{pct}を担っており、残りは地元の風波です。",
     "surf.faqQ3": "{city}のサーフィン予報はどこから来ていますか？",
     "surf.faqA3": "波高、周期、うねり、風波、向き、海水温はOpen-Meteoの海洋モデルから得ており、一日を通して更新されます。対象は海岸線と外洋のため、内陸の地点ではデータが表示されません。"
   },
@@ -7888,6 +7917,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "{city}附近的浪高约{wave}，周期为{period}，评级为{quality}冲浪。周期越长意味着波浪越洁净、越有力；上方的涌浪对风浪分解显示了今天海面的有序程度。",
     "surf.faqQ2": "涌浪和风浪有何区别？",
     "surf.faqA2": "涌浪是从远处风暴传来的长周期能量，以洁净、有序的波浪抵达——即优质冲浪。风浪是局地风在其上激起的短周期碎浪。涌浪占比越高，冲浪越洁净。",
+    "surf.faqA2Site": "在这里，涌浪目前承载了{pct}的波浪能量，其余是本地风浪。",
     "surf.faqQ3": "{city}的冲浪预报来自哪里？",
     "surf.faqA3": "浪高、周期、涌浪、风浪、浪向和海水温度来自Open-Meteo海洋模式，全天更新。它覆盖海岸线和开阔海域，因此内陆点显示无数据。"
   },
@@ -8151,6 +8181,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "{city} 부근의 파도는 약 {wave}, 주기는 {period}로, {quality} 서핑으로 평가됩니다. 주기가 길수록 더 깨끗하고 강력한 파도를 의미하며, 위의 너울 대 풍파 비중은 오늘 바다가 얼마나 정돈되어 있는지를 보여줍니다.",
     "surf.faqQ2": "너울과 풍파의 차이는 무엇인가요?",
     "surf.faqA2": "너울은 먼 폭풍에서 이동해 와 깨끗하고 정돈된 파도로 도착하는 장주기 에너지: 좋은 서핑입니다. 풍파는 그 위에 국지적 바람이 일으키는 단주기 잔물결입니다. 너울 비중이 클수록 서핑이 더 깨끗합니다.",
+    "surf.faqA2Site": "이곳에서는 너울이 지금 파랑 에너지의 {pct}를 담당하고, 나머지는 국지적인 풍파입니다.",
     "surf.faqQ3": "{city}의 서핑 예보는 어디에서 오나요?",
     "surf.faqA3": "파고, 주기, 너울, 풍파, 방향, 수온은 Open-Meteo 해양 모델에서 오며 하루 동안 갱신됩니다. 해안선과 외해를 포괄하므로 내륙 지점에는 데이터가 표시되지 않습니다."
   },
@@ -8414,6 +8445,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA1": "Sóng gần {city} đang chạy khoảng {wave} ở chu kỳ {period}, được xếp là sóng lướt {quality}. Chu kỳ dài hơn nghĩa là sóng sạch hơn, mạnh hơn; phân tách sóng lừng so với sóng gió ở trên cho thấy biển hôm nay có tổ chức đến đâu.",
     "surf.faqQ2": "Sóng lừng và sóng gió khác nhau thế nào?",
     "surf.faqA2": "Sóng lừng là năng lượng chu kỳ dài đã đi từ những cơn bão xa và đến dưới dạng sóng sạch, có trật tự — sóng lướt tốt. Sóng gió là sóng lăn tăn chu kỳ ngắn do gió tại chỗ dựng lên trên đó. Tỷ lệ sóng lừng càng cao thì sóng càng sạch, càng lướt được.",
+    "surf.faqA2Site": "Ở đây sóng lừng hiện mang {pct} năng lượng sóng, phần còn lại là sóng gió địa phương.",
     "surf.faqQ3": "Dự báo lướt sóng cho {city} đến từ đâu?",
     "surf.faqA3": "Độ cao sóng, chu kỳ, sóng lừng, sóng gió, hướng và nhiệt độ biển đến từ mô hình biển Open-Meteo, cập nhật trong ngày. Nó bao phủ các đường bờ biển và đại dương khơi, nên các điểm trong đất liền không hiển thị dữ liệu."
   }

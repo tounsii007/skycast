@@ -547,6 +547,7 @@ const EN: Record<string, string> = {
   "surf.faqA1": "Waves near {city} are running about {wave} at a {period} period, which rates as {quality} surf. Longer periods mean cleaner, more powerful waves; the swell-versus-wind-wave split above shows how organised today's sea is.",
   "surf.faqQ2": "What is the difference between swell and wind-wave?",
   "surf.faqA2": "Swell is long-period energy that has travelled from distant storms and arrives as clean, ordered waves — the good surf. Wind-wave is short-period chop raised by the local wind on top of it. The higher the swell share, the cleaner the surf.",
+  "surf.faqA2Site": "Here the swell is carrying {pct} of the wave energy right now; the rest is local wind-chop.",
   "surf.faqQ3": "Where does the surf forecast for {city} come from?",
   "surf.faqA3": "Wave height, period, swell, wind-wave, direction and sea temperature come from the Open-Meteo marine model, updated through the day. It covers coastlines and the open ocean, so inland points show no data.",
   // ── Named surf-break entity pages (/surf-spots/<slug>). Reuse the surf.* marine labels above;
@@ -1777,6 +1778,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "surf.faqA1": "Die Wellen bei {city} laufen mit etwa {wave} bei einer Periode von {period}, was als {quality} Surf gilt. Längere Perioden bedeuten sauberere, kräftigere Wellen; die Aufteilung in Dünung und Windsee oben zeigt, wie geordnet der Seegang heute ist.",
     "surf.faqQ2": "Was ist der Unterschied zwischen Dünung und Windsee?",
     "surf.faqA2": "Dünung ist langperiodische Energie, die von fernen Stürmen gereist ist und als saubere, geordnete Wellen ankommt – der gute Surf. Windsee ist kurzperiodische Kabbelung, die der lokale Wind darüber erzeugt. Ein höherer Dünungsanteil bedeutet sauberere, surfbarere Wellen.",
+    "surf.faqA2Site": "Hier trägt die Dünung gerade {pct} der Wellenenergie, der Rest ist örtliche Windsee.",
     "surf.faqQ3": "Woher stammt die Surf-Vorhersage für {city}?",
     "surf.faqA3": "Wellenhöhe, Periode, Dünung, Windsee, Richtung und Wassertemperatur stammen aus dem Open-Meteo-Marine-Modell, über den Tag aktualisiert. Es deckt Küsten und den offenen Ozean ab, daher zeigen Binnenorte keine Daten.",
     "windenergy.metaTitle": "{city} Windenergie – Nabenhöhen-Wind & Kapazitätsfaktor",

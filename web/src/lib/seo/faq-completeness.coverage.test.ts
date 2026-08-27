@@ -90,6 +90,8 @@ describe("FAQ copy is natively translated in every SEO language", () => {
       // /soaring-weather question 2 and /river-weather question 2: the day's deepening and
       // the river's seasonal swing, both named only in the site clause.
       morning: "800 m", gain: "1400 m", highMonth: "May", lowMonth: "September",
+      // /surf-weather question 2: the swell share the answer asks the reader to weigh.
+      pct: "72 %",
       airport: "Frankfurt", nearClause: "", region: "Bavaria", cityLoc: "Berlin",
       // Family-specific vars: hydrology, marine, alpine, solar and air-quality answers each
       // interpolate their own measurements. Listed rather than pattern-matched so a NEW
