@@ -26,6 +26,7 @@
 // phrased so that a reader is told what it is: a reading, not a constant.
 import { BCP47, type PageLang } from "./i18n-seo";
 import { latinNumber } from "./latin-number";
+import { fmtPercent, speedUnit } from "@/lib/units";
 import { stableHash } from "./stable-hash";
 import { WIND_SITE_FACT_DATA } from "./wind-site-facts-locales";
 
@@ -119,8 +120,10 @@ export function windSiteFacts(lang: PageLang, s: WindSite): Fact[] {
   const d = WIND_SITE_FACT_DATA[lang];
   const n = (v: number, digits = 0) => latinNumber(tag, v, digits);
   const m = (v: number) => `${n(Math.round(v))} m`;
-  const kmh = (v: number) => `${n(Math.round(v))} km/h`;
-  const pct = (v: number) => `${n(Math.round(v * 100))} %`;
+  // ru/uk/bg write the speed unit in Cyrillic in their prose; this has to match it.
+  const kmh = (v: number) => `${n(Math.round(v))} ${speedUnit("metric", lang)}`;
+  // 28 of the 34 set a no-break space before the percent sign, six set none. See units.
+  const pct = (v: number) => fmtPercent(Math.round(v * 100), tag);
   const out: Fact[] = [];
   const push = (kind: WindFactKind, salience: number, vars: Record<string, string>) => {
     if (salience > 0.02) out.push({ kind, salience, vars });

@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { directionSpread, meanDirectionIndex, windSiteFacts, windSiteParagraph, type WindSite } from "./wind-site-facts";
 import { WIND_SITE_FACT_DATA } from "./wind-site-facts-locales";
+import { TRANSLATION_LANGS } from "./i18n-seo";
 
 const site = (o: Partial<WindSite> = {}): WindSite => ({
   name: "Testville",
@@ -44,7 +45,8 @@ describe("wind site facts", () => {
   it("names the quarter the week's wind comes from", () => {
     const f = windSiteFacts("en", site()).find((x) => x.kind === "oneDirection")!;
     expect(f).toBeTruthy();
-    expect(f.vars.dir).toBe("west"); // 250° mean
+    // The compass names carry their own article so each language can phrase "from …" its way.
+    expect(f.vars.dir).toBe("the west"); // 250° mean
     expect(meanDirectionIndex([0, 5, 355])).toBe(0);
     expect(meanDirectionIndex([90, 92, 88])).toBe(2);
   });
@@ -66,7 +68,7 @@ describe("wind site facts", () => {
     const p = windSiteParagraph("en", site({ elevationM: 1800, surfaceWindKmh: 10, hubWindKmh: 25 }), 4)!;
     expect(p).toBeTruthy();
     // Each family has a phrase only it uses.
-    expect((p.match(/at 10 m against/g) ?? []).length).toBeLessThanOrEqual(1);
+    expect((p.match(/the surface wind/g) ?? []).length).toBeLessThanOrEqual(1);
     expect((p.match(/above sea level/g) ?? []).length).toBeLessThanOrEqual(1);
     expect((p.match(/nameplate/g) ?? []).length).toBeLessThanOrEqual(1);
   });
@@ -88,7 +90,27 @@ describe("wind site facts", () => {
   });
 
   it("stays silent in a language that has no copy", () => {
-    expect(windSiteParagraph("vi", site())).toBeNull();
+    // Every SEO language ships copy now; an unknown code must still get nothing rather than
+    // English inside a localized page.
+    expect(windSiteParagraph("xx" as "en", site())).toBeNull();
+  });
+
+  it("ships the paragraph in every SEO language", () => {
+    const missing = ["en", ...TRANSLATION_LANGS].filter((l) => !WIND_SITE_FACT_DATA[l]);
+    expect(missing).toEqual([]);
+  });
+
+  it("keeps the placeholders of every sentence identical to English", () => {
+    const tok = (x: string) => (x.match(/\{[a-zA-Z]+\}/g) ?? []).sort().join(",");
+    const drift: string[] = [];
+    for (const [lang, d] of Object.entries(WIND_SITE_FACT_DATA)) {
+      for (const [kind, tpl] of Object.entries(d)) {
+        if (kind === "compass") continue;
+        const en = WIND_SITE_FACT_DATA.en[kind as "shearStrong"]!;
+        if (tok(tpl as string) !== tok(en)) drift.push(`${lang}.${kind}: ${tok(tpl as string)} vs ${tok(en)}`);
+      }
+    }
+    expect(drift).toEqual([]);
   });
 
   it("fills every placeholder in every language it ships", () => {
