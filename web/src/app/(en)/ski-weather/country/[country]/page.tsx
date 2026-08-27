@@ -40,5 +40,5 @@ export default async function SkiCountryPage({ params }: Props) {
   const { country } = await params;
   const data = countrySkiHub(country, "en");
   if (!data) notFound();
-  return <SkiRegionHub lang="en" regionName={data.regionName} resorts={data.resorts} showCountry={data.showCountry} related={data.related} />;
+  return <SkiRegionHub lang="en" regionName={data.regionName} resorts={data.resorts} showCountry={data.showCountry} related={data.related} latSpan={data.latSpan} />;
 }

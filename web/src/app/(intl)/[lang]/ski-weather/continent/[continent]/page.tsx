@@ -38,5 +38,5 @@ export default async function LocalizedSkiContinentPage({ params }: Props) {
   if (!isSeoLang(lang)) notFound();
   const data = continentSkiHub(continent, lang);
   if (!data) notFound();
-  return <SkiRegionHub lang={lang} regionName={data.regionName} resorts={data.resorts} showCountry={data.showCountry} related={data.related} />;
+  return <SkiRegionHub lang={lang} regionName={data.regionName} resorts={data.resorts} showCountry={data.showCountry} related={data.related} latSpan={data.latSpan} />;
 }

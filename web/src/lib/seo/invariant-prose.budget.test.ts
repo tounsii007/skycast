@@ -32,7 +32,7 @@ const MIN_WORDS = 25;
  *  the share falls, and the share is the half that tracks what a reader actually experiences
  *  opening two of these pages: how much of the screen is the same screen. */
 const BUDGET: Record<string, [words: number, sharePct: number]> = {
-  rhub: [553, 65],        // six region-hub verticals, every region
+  rhub: [553, 64],        // six region-hub verticals, every region
   heatstress: [111, 62],
   // THE ONE LINE THAT WENT UP, and the reason, because a ratchet that hides an increase behind
   // an exemption is not a ratchet. `nowcast.faqA3Fine` adds seventeen words that carry no value:

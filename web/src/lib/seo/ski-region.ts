@@ -10,6 +10,7 @@ import { localizedCountry } from "@/lib/place-i18n";
 import { countrySlugFromCode } from "@/lib/slug";
 import { countryCcFromSlug } from "./country-slug";
 import { hubStrings } from "./hub-i18n";
+import { latSpanOf, type LatSpan } from "./region-lat-span";
 import { buildRelatedHubs, type RelatedHubs } from "./region-related";
 import type { PageLang } from "./i18n-seo";
 import type { ResortSeed } from "@/components/seo/SkiHubView";
@@ -30,6 +31,9 @@ export interface SkiRegionData {
   resorts: ResortSeed[];
   showCountry: boolean;
   related: RelatedHubs;
+  /** The list's two ends, formatted for `lang` — the ski hub's third answer appeals to latitude
+   *  and could not name it. Null when the span is too small to mean anything. */
+  latSpan: LatSpan | null;
 }
 
 /** All resorts grouped by continent region (computed once). */
@@ -76,7 +80,7 @@ export function continentSkiHub(slug: string, lang: PageLang): SkiRegionData | n
   const resorts = resortsByRegion().get(region) ?? [];
   if (resorts.length < SKI_CONTINENT_MIN) return null;
   const regionName = hubStrings(lang)(`beach.continent.${REGION_KEY[region]}`);
-  return { regionName, resorts, showCountry: true, related: skiRelated({ continentKey: REGION_KEY[region] }) };
+  return { regionName, resorts, showCountry: true, related: skiRelated({ continentKey: REGION_KEY[region] }), latSpan: latSpanOf(resorts, lang) };
 }
 
 export function countrySkiHub(slug: string, lang: PageLang): SkiRegionData | null {
@@ -84,7 +88,7 @@ export function countrySkiHub(slug: string, lang: PageLang): SkiRegionData | nul
   if (!cc) return null;
   const resorts = skiResortSeeds().filter((r) => r.cc === cc);
   if (resorts.length < SKI_COUNTRY_MIN) return null;
-  return { regionName: localizedCountry(cc, lang, countryName(cc)), resorts, showCountry: false, related: skiRelated({ countryCc: cc }) };
+  return { regionName: localizedCountry(cc, lang, countryName(cc)), resorts, showCountry: false, related: skiRelated({ countryCc: cc }), latSpan: latSpanOf(resorts, lang) };
 }
 
 export function skiContinentParams(): Array<{ continent: string }> {

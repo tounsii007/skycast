@@ -1235,6 +1235,7 @@ const EN: Record<string, string> = {
   "rhub.ski.faqA2": "Open any resort for its live snow depth, the fresh snow forecast for the next seven days, the wind and the altitude of the freezing level. Depth and fresh snow together tell you more than either alone: a deep base survives a thaw, while fresh snow on a thin base disappears with it.",
   "rhub.ski.faqQ3": "When does the ski season run in {region}?",
   "rhub.ski.faqA3": "Each resort page gives its own window, set by latitude and altitude rather than by a fixed date. The edges move with the year: a warm autumn pushes the opening back, and a cold spring keeps the upper pistes running long after the valley runs have gone.",
+  "rhub.ski.faqA3Site": "The list for {region} runs from {south} to {north}; altitude then shifts each resort's window on top of that.",
   "rhub.surf.faqQ1": "Which surf spots in {region} are listed here?",
   "rhub.surf.faqA1": "This page lists the breaks in {region} that the marine model resolves properly — swell, wind and sea temperature at the break itself rather than at the nearest port. It is a curated list of named spots, not every peak on the coast.",
   "rhub.surf.faqQ2": "Where is the best surf in {region} right now?",

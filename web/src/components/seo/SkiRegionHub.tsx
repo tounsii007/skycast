@@ -29,12 +29,16 @@ export function SkiRegionHub({
   resorts,
   showCountry = false,
   related,
+  latSpan = null,
 }: {
   lang: PageLang;
   regionName: string;
   resorts: ResortSeed[];
   showCountry?: boolean;
   related?: RelatedHubs;
+  /** Formatted on the server — localizedLatitude drags the 34-language climate-prose module in,
+   *  and this is a client component. See ski-region.ts. */
+  latSpan?: { south: string; north: string } | null;
 }) {
   const rtl = isRtlLang(lang);
   const bcp = BCP47[lang];
@@ -70,10 +74,18 @@ export function SkiRegionHub({
   // Three region-specific questions, rendered on the page AND fed to the FAQPage node below.
   // Every question interpolates the region, so the hub for Spain and the hub for Portugal do
   // not repeat the same three sentences under two URLs.
-  const faqs = ([1, 2, 3] as const).map((i) => ({
-    q: ps(lang, `rhub.ski.faqQ${i}`, { region: regionName }),
-    a: ps(lang, `rhub.ski.faqA${i}`, { region: regionName }),
-  }));
+  const faqs = ([1, 2, 3] as const).map((i) => {
+    const a = ps(lang, `rhub.ski.faqA${i}`, { region: regionName });
+    // Question 3 says the season window is set by latitude and altitude, then gives neither for
+    // this region. The resort list has held every coordinate all along. Altitude stays unnamed on
+    // purpose: the ski dataset does not carry it, and the sentence says so rather than inventing.
+    return {
+      q: ps(lang, `rhub.ski.faqQ${i}`, { region: regionName }),
+      a: i === 3 && latSpan
+        ? `${a} ${ps(lang, "rhub.ski.faqA3Site", { region: regionName, south: latSpan.south, north: latSpan.north })}`
+        : a,
+    };
+  });
 
   // ItemList + BreadcrumbList JSON-LD — the crawlable structured record of this region's resorts.
   const ld = regionHubLd({

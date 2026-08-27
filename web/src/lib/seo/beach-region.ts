@@ -9,7 +9,7 @@ import { localizedCountry } from "@/lib/place-i18n";
 import { countrySlugFromCode } from "@/lib/slug";
 import { countryCcFromSlug } from "./country-slug";
 import { hubStrings } from "./hub-i18n";
-import { localizedLatitude } from "./city-page-locales";
+import { latSpanOf, type LatSpan } from "./region-lat-span";
 import { buildRelatedHubs, type RelatedHubs } from "./region-related";
 import type { PageLang } from "./i18n-seo";
 import type { BeachSeed } from "@/components/seo/BeachRegionHub";
@@ -35,23 +35,9 @@ export interface BeachRegionData {
    *  in the hub, because the hub is a client component and `localizedLatitude` drags the whole
    *  34-language climate-prose module in with it — the same weight the comparison view spent a
    *  campaign getting out of its bundle. Null when the span is too small to say anything. */
-  latSpan: { south: string; north: string } | null;
+  latSpan: LatSpan | null;
 }
 
-/** Minimum degrees of latitude before "the two ends warm up differently" is true rather than
- *  merely arithmetic. Below this a Malta or a Cyprus hub would get a confident sentence about a
- *  coast you can drive across in an hour. */
-const LAT_SPAN_MIN = 2;
-
-function latSpanOf(beaches: BeachSeed[], lang: PageLang): BeachRegionData["latSpan"] {
-  const lats = beaches.map((b) => b.lat).filter((v) => Number.isFinite(v));
-  if (lats.length < 2) return null;
-  const south = Math.min(...lats);
-  const north = Math.max(...lats);
-  return north - south >= LAT_SPAN_MIN
-    ? { south: localizedLatitude(lang, south), north: localizedLatitude(lang, north) }
-    : null;
-}
 
 /** All beaches grouped by continent region (computed once). */
 function beachesByRegion(): Map<Region, ReturnType<typeof beachSeeds>> {

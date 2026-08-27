@@ -38,5 +38,5 @@ export default async function LocalizedSkiCountryPage({ params }: Props) {
   if (!isSeoLang(lang)) notFound();
   const data = countrySkiHub(country, lang);
   if (!data) notFound();
-  return <SkiRegionHub lang={lang} regionName={data.regionName} resorts={data.resorts} showCountry={data.showCountry} related={data.related} />;
+  return <SkiRegionHub lang={lang} regionName={data.regionName} resorts={data.resorts} showCountry={data.showCountry} related={data.related} latSpan={data.latSpan} />;
 }

@@ -40,6 +40,9 @@ export interface ResortSeed {
   name: string;
   country: string;
   slug: string;
+  /** Latitude of the resort — the region sub-hub answers a question about latitude and had
+   *  no way to answer it. See SkiRegionHub. */
+  lat: number;
 }
 
 export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSeed[] }) {
