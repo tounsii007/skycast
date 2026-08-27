@@ -81,7 +81,7 @@ describe("FAQ copy is natively translated in every SEO language", () => {
       surface: "14 km/h", ratio: "1.8",
       // /heat-stress question 2 ("what is the wet-bulb temperature"): the definition is the
       // same everywhere, but how close this place gets to the 35 °C limit is not.
-      wet: "26 °C", gap: "9 °C",
+      gap: "9 °C", obs: "480 W/m²", fc: "510 W/m²",
       airport: "Frankfurt", nearClause: "", region: "Bavaria", cityLoc: "Berlin",
       // Family-specific vars: hydrology, marine, alpine, solar and air-quality answers each
       // interpolate their own measurements. Listed rather than pattern-matched so a NEW

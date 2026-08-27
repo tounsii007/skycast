@@ -172,6 +172,13 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
     { key: "solar.ghi", value: a.current.ghi },
   ];
 
+  // The analysis keeps the satellite bias as a PERCENTAGE, not as the forecast value it was
+  // measured against — so read it back out. A deviation of exactly -100 % would mean the model
+  // expected nothing at all, which is not a number worth dividing by.
+  const satDev = a.satellite?.forecastDeviationPct ?? null;
+  const satForecastGhi =
+    a.satellite?.ghi != null && satDev != null && satDev > -99 ? a.satellite.ghi / (1 + satDev / 100) : null;
+
   const faqs = [
     {
       q: ps(lang, "solar.faqQ1", { city: cityName }),
@@ -183,7 +190,15 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
         ? ps(lang, "solar.bestWindowBody", { start: hm(a.today.bestWindow.startTime), end: hm(a.today.bestWindow.endTime), share: a.today.bestWindow.sharePct })
         : ps(lang, "solar.night"),
     },
-    { q: ps(lang, "solar.faqQ3"), a: ps(lang, "solar.faqA3") },
+    {
+      q: ps(lang, "solar.faqQ3"),
+      // The answer says satellite cover is layered on "where satellites reach". The page knows
+      // whether this coordinate is one of those and never said so — 32 words with no placeholder,
+      // identical under all 60,000 city pages. Now it delivers on its own promise.
+      a: satForecastGhi != null
+        ? `${ps(lang, "solar.faqA3")} ${ps(lang, "solar.faqA3Sat", { city: cityName, obs: `${fmtNum(Math.round(a.satellite!.ghi), bcp)} W/m²`, fc: `${fmtNum(Math.round(satForecastGhi), bcp)} W/m²` })}`
+        : ps(lang, "solar.faqA3"),
+    },
   ];
 
   const updatedIso = new Date().toISOString();
