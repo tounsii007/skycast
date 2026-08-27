@@ -27687,6 +27687,53 @@ for (const [loc, dict] of Object.entries(COMPARE_CONT_EXTRA)) {
   EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
 }
 
+// === REGIONSORT_EXTRA:start ===
+// Bedienelemente des Region-Hubs: Suchfeld-Hinweis und die vier Sortierungen. `sort.warm` und
+// `sort.by` liegen bereits in TRAVELSORT_EXTRA, dort aber nur fuer 30 Sprachen — die vier Schluessel
+// hier decken ALLE 34 ab, damit die Leiste auf /ja, /zh, /ko und /vi nicht halb englisch bleibt.
+// `sort.az` meint die alphabetische Reihenfolge in der jeweiligen SCHRIFT, nicht wörtlich "A–Z":
+// im Russischen А–Я, im Griechischen Α–Ω, im Arabischen أ–ي.
+const REGIONSORT_EXTRA: Record<string, Dict> = {
+  en: { "sort.az": "A–Z", "sort.biggest": "Largest", "sort.smallest": "Smallest", "sort.cold": "Coldest", "region.filter": "Filter cities…", "region.noMatch": "No city matches" },
+  de: { "sort.az": "A–Z", "sort.biggest": "Größte", "sort.smallest": "Kleinste", "sort.cold": "Am kältesten", "region.filter": "Städte filtern…", "region.noMatch": "Keine Stadt gefunden" },
+  fr: { "sort.az": "A–Z", "sort.biggest": "Plus grandes", "sort.smallest": "Plus petites", "sort.cold": "Plus froid", "region.filter": "Filtrer les villes…", "region.noMatch": "Aucune ville trouvée" },
+  es: { "sort.az": "A–Z", "sort.biggest": "Más grandes", "sort.smallest": "Más pequeñas", "sort.cold": "Más frío", "region.filter": "Filtrar ciudades…", "region.noMatch": "Ninguna ciudad coincide" },
+  it: { "sort.az": "A–Z", "sort.biggest": "Più grandi", "sort.smallest": "Più piccole", "sort.cold": "Più freddi", "region.filter": "Filtra città…", "region.noMatch": "Nessuna città trovata" },
+  pt: { "sort.az": "A–Z", "sort.biggest": "Maiores", "sort.smallest": "Menores", "sort.cold": "Mais frio", "region.filter": "Filtrar cidades…", "region.noMatch": "Nenhuma cidade encontrada" },
+  nl: { "sort.az": "A–Z", "sort.biggest": "Grootste", "sort.smallest": "Kleinste", "sort.cold": "Koudst", "region.filter": "Steden filteren…", "region.noMatch": "Geen stad gevonden" },
+  pl: { "sort.az": "A–Z", "sort.biggest": "Największe", "sort.smallest": "Najmniejsze", "sort.cold": "Najzimniej", "region.filter": "Filtruj miasta…", "region.noMatch": "Nie znaleziono miasta" },
+  ru: { "sort.az": "А–Я", "sort.biggest": "Крупнейшие", "sort.smallest": "Наименьшие", "sort.cold": "Холоднее всего", "region.filter": "Фильтр городов…", "region.noMatch": "Город не найден" },
+  uk: { "sort.az": "А–Я", "sort.biggest": "Найбільші", "sort.smallest": "Найменші", "sort.cold": "Найхолодніші", "region.filter": "Фільтр міст…", "region.noMatch": "Місто не знайдено" },
+  ro: { "sort.az": "A–Z", "sort.biggest": "Cele mai mari", "sort.smallest": "Cele mai mici", "sort.cold": "Cele mai reci", "region.filter": "Filtrează orașele…", "region.noMatch": "Niciun oraș găsit" },
+  el: { "sort.az": "Α–Ω", "sort.biggest": "Μεγαλύτερες", "sort.smallest": "Μικρότερες", "sort.cold": "Πιο κρύα", "region.filter": "Φίλτρο πόλεων…", "region.noMatch": "Δεν βρέθηκε πόλη" },
+  sk: { "sort.az": "A–Z", "sort.biggest": "Najväčšie", "sort.smallest": "Najmenšie", "sort.cold": "Najchladnejšie", "region.filter": "Filtrovať mestá…", "region.noMatch": "Mesto sa nenašlo" },
+  sv: { "sort.az": "A–Ö", "sort.biggest": "Största", "sort.smallest": "Minsta", "sort.cold": "Kallast", "region.filter": "Filtrera städer…", "region.noMatch": "Ingen stad hittades" },
+  fi: { "sort.az": "A–Ö", "sort.biggest": "Suurimmat", "sort.smallest": "Pienimmät", "sort.cold": "Kylmin", "region.filter": "Suodata kaupunkeja…", "region.noMatch": "Kaupunkia ei löytynyt" },
+  nb: { "sort.az": "A–Å", "sort.biggest": "Størst", "sort.smallest": "Minst", "sort.cold": "Kaldest", "region.filter": "Filtrer byer…", "region.noMatch": "Fant ingen by" },
+  bg: { "sort.az": "А–Я", "sort.biggest": "Най-големи", "sort.smallest": "Най-малки", "sort.cold": "Най-студено", "region.filter": "Филтър на градове…", "region.noMatch": "Няма намерен град" },
+  hr: { "sort.az": "A–Ž", "sort.biggest": "Najveći", "sort.smallest": "Najmanji", "sort.cold": "Najhladnije", "region.filter": "Filtriraj gradove…", "region.noMatch": "Nema pronađenog grada" },
+  lv: { "sort.az": "A–Z", "sort.biggest": "Lielākās", "sort.smallest": "Mazākās", "sort.cold": "Aukstākie", "region.filter": "Filtrēt pilsētas…", "region.noMatch": "Pilsēta nav atrasta" },
+  et: { "sort.az": "A–Ü", "sort.biggest": "Suurimad", "sort.smallest": "Väikseimad", "sort.cold": "Külmim", "region.filter": "Filtreeri linnu…", "region.noMatch": "Linna ei leitud" },
+  ca: { "sort.az": "A–Z", "sort.biggest": "Més grans", "sort.smallest": "Més petites", "sort.cold": "Més fred", "region.filter": "Filtra ciutats…", "region.noMatch": "Cap ciutat trobada" },
+  is: { "sort.az": "A–Ö", "sort.biggest": "Stærstu", "sort.smallest": "Minnstu", "sort.cold": "Kaldast", "region.filter": "Sía borgir…", "region.noMatch": "Engin borg fannst" },
+  tr: { "sort.az": "A–Z", "sort.biggest": "En Büyük", "sort.smallest": "En Küçük", "sort.cold": "En Soğuk", "region.filter": "Şehirleri filtrele…", "region.noMatch": "Şehir bulunamadı" },
+  ar: { "sort.az": "أ–ي", "sort.biggest": "الأكبر", "sort.smallest": "الأصغر", "sort.cold": "الأبرد", "region.filter": "تصفية المدن…", "region.noMatch": "لا توجد مدينة مطابقة" },
+  cs: { "sort.az": "A–Ž", "sort.biggest": "Největší", "sort.smallest": "Nejmenší", "sort.cold": "Nejchladnější", "region.filter": "Filtrovat města…", "region.noMatch": "Město nenalezeno" },
+  hu: { "sort.az": "A–Z", "sort.biggest": "Legnagyobb", "sort.smallest": "Legkisebb", "sort.cold": "Leghidegebb", "region.filter": "Városok szűrése…", "region.noMatch": "Nincs találat" },
+  da: { "sort.az": "A–Å", "sort.biggest": "Største", "sort.smallest": "Mindste", "sort.cold": "Koldest", "region.filter": "Filtrér byer…", "region.noMatch": "Ingen by fundet" },
+  sl: { "sort.az": "A–Ž", "sort.biggest": "Največja", "sort.smallest": "Najmanjša", "sort.cold": "Najhladneje", "region.filter": "Filtriraj mesta…", "region.noMatch": "Mesta ni bilo mogoče najti" },
+  lt: { "sort.az": "A–Ž", "sort.biggest": "Didžiausi", "sort.smallest": "Mažiausi", "sort.cold": "Šalčiausi", "region.filter": "Filtruoti miestus…", "region.noMatch": "Miestas nerastas" },
+  fa: { "sort.az": "الف–ی", "sort.biggest": "بزرگ‌ترین", "sort.smallest": "کوچک‌ترین", "sort.cold": "سردترین", "region.filter": "فیلتر شهرها…", "region.noMatch": "شهری یافت نشد" },
+  ja: { "sort.az": "五十音順", "sort.biggest": "人口が多い順", "sort.smallest": "人口が少ない順", "sort.cold": "最も寒い", "region.filter": "都市を絞り込む…", "region.noMatch": "該当する都市はありません" },
+  zh: { "sort.az": "拼音顺序", "sort.biggest": "人口最多", "sort.smallest": "人口最少", "sort.cold": "最冷", "region.filter": "筛选城市…", "region.noMatch": "未找到城市" },
+  ko: { "sort.az": "가나다순", "sort.biggest": "인구 많은 순", "sort.smallest": "인구 적은 순", "sort.cold": "가장 추움", "region.filter": "도시 검색…", "region.noMatch": "일치하는 도시가 없습니다" },
+  vi: { "sort.az": "A–Z", "sort.biggest": "Lớn nhất", "sort.smallest": "Nhỏ nhất", "sort.cold": "Lạnh nhất", "region.filter": "Lọc thành phố…", "region.noMatch": "Không tìm thấy thành phố" },
+};
+for (const [loc, dict] of Object.entries(REGIONSORT_EXTRA)) {
+  EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
+}
+// === REGIONSORT_EXTRA:end ===
+
 // en-US reuses US English's strings (= English); alias AFTER all merges above so it
 // mirrors the final `en` table. (UI text is identical; only Intl formatting differs.)
 EXTRA["en-US"] = EXTRA.en;

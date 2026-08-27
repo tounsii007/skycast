@@ -21,6 +21,7 @@ import { localizedCondition } from "@/lib/weather-codes";
 import { geocode } from "@/lib/open-meteo";
 import { slugify, countrySlugFromCode } from "@/lib/slug";
 import type { GeoPlace } from "@/lib/types";
+import { PLACE_GRID } from "@/lib/place-grid";
 
 export interface CityData {
   name: string;
@@ -83,7 +84,7 @@ export function CountryCities({
     };
   }, [q, code, cc]);
 
-  const gridCls = "grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4";
+  const gridCls = PLACE_GRID;
   const cardCls =
     "group inset-surface flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:shadow-[0_8px_24px_-14px_rgba(0,0,0,0.6)] hover:ring-1 hover:ring-brand/30";
 

@@ -5,7 +5,10 @@
 import Link from "next/link";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { citiesInRegion, type ResolvedRegion } from "@/lib/db/seo";
-import { localizedCity, localizedCountry, localizedRegion } from "@/lib/place-i18n";
+import { getBriefsSparse } from "@/lib/forecast-server";
+import { cachedJson, RANK_BRIEFS_TTL } from "@/lib/server/kv-cache";
+import { RegionCities } from "@/components/seo/RegionCities";
+import { localizedCountry, localizedRegion } from "@/lib/place-i18n";
 import { trailLd, itemListLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
@@ -20,6 +23,23 @@ export async function RegionHub({ region, lang }: { region: ResolvedRegion; lang
   const country = localizedCountry(region.countryCode, lang, countryName(region.countryCode));
   const cities = await citiesInRegion(region.countryCode, region.regionSlug, 80);
   const prefix = lang === "en" ? "" : `/${lang}`;
+
+  // Live-Tageshoechstwerte fuer die Sortierungen "waermste" / "kaelteste". In Redis geteilt
+  // zwischenspeichern (30 min), damit nicht jede Sprachfassung derselben Region denselben Abruf
+  // ausloest — die 34 Varianten teilen sich einen Schluessel. Ohne Werte blendet das Raster die
+  // beiden Temperatur-Knoepfe aus, statt eine Sortierung nach Nichts anzubieten.
+  const briefs = await cachedJson(
+    `grid:region:${region.countryCode}:${region.regionSlug}:${cities.length}`,
+    RANK_BRIEFS_TTL,
+    () => getBriefsSparse(cities.map((c) => ({ lat: c.lat, lon: c.lon }))),
+  );
+  const temps: Record<string, { min: number; max: number }> = {};
+  cities.forEach((c, i) => {
+    const b = briefs[i];
+    if (b && Number.isFinite(b.temperature)) {
+      temps[`${c.lat},${c.lon}`] = { min: b.temperature, max: b.temperature };
+    }
+  });
   // The REGION name is English in the place store just like the country name was, so the
   // localized hub read "Top-Städte in Bavaria". Localize it for every rendered string.
   const regionLoc = localizedRegion(region.regionName, lang);
@@ -58,17 +78,15 @@ export async function RegionHub({ region, lang }: { region: ResolvedRegion; lang
 
       <section className="rounded-3xl glass p-5" aria-label={ps(lang, "region.cities", vars)}>
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "region.cities", vars)}</h2>
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-          {cities.map((c, i) => (
-            <Link
-              key={`${c.name}-${c.lat}-${c.lon}`}
-              href={`${prefix}${cityPath(c)}`}
-              className="inset-surface animate-rise rounded-xl px-3 py-2 text-sm text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
-              style={{ animationDelay: `${Math.min(i * 0.02, 0.5)}s` }}
-            >
-              {localizedCity(c.name, lang)}
-            </Link>
-          ))}
+        {/* Suche + Sortierung laufen im Browser ueber die hier vollstaendig gerenderte Liste.
+            Die Pfade werden SERVERSEITIG berechnet, damit die Client-Komponente weder den
+            Ortsdatensatz noch die Slug-Logik importieren muss. */}
+        <div className="mt-3">
+          <RegionCities
+            cities={cities.map((c) => ({ name: c.name, path: cityPath(c), lat: c.lat, lon: c.lon, pop: c.pop }))}
+            temps={temps}
+            prefix={prefix}
+          />
         </div>
       </section>
       {/* FAQ — crawlable Q&A matching the faqLd() above; a Rich-Result the hub lacked. */}

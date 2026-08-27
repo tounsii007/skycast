@@ -17,6 +17,7 @@ import { fmtTemp } from "@/lib/units";
 import { localizedCountry } from "@/lib/place-i18n";
 import type { CountriesSsr } from "@/lib/seo/countries-hub";
 import { hotCls, hotStyle } from "@/lib/hot";
+import { PLACE_GRID } from "@/lib/place-grid";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 import { Flag } from "@/components/ui/Flag";
 import { InViewWeatherIcon } from "@/components/ui/InViewWeatherIcon";
@@ -332,7 +333,7 @@ export function CountriesExplorer({ countries, temps, lang, ssr }: { countries: 
         // Plain (non-glass) cards: glass carries a backdrop-blur + a film-grain ::after that
         // is fine for a few panels but, multiplied across ~250 cards, turned the page grainy
         // and janky. inset-surface is a cheap recessed surface — crisp + fast at this scale.
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+        <div className={PLACE_GRID}>
           {visible.map((c, i) => {
             const temp = effTemps[c.cc];
             return (

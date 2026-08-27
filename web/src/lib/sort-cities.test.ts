@@ -9,6 +9,44 @@ const temps = {
   // Aachen has NO temp entry
 };
 
+// Einwohnerzahlen fuer die Groessen-Modi. Emden traegt pop 0 — in der Ortsdatenbank heisst das
+// "keine Angabe", nicht "menschenleer", und genau daran haengt auch die Sitemap-Auswahl.
+const P = (name: string, lat: number, lon: number, pop?: number) => ({ name, lat, lon, pop, path: `/p/${name}`, cc: "DE" });
+const sized = [P("Hamburg", 53.5, 10.0, 1_800_000), P("Emden", 53.4, 7.2, 0), P("Passau", 48.6, 13.5, 52_000)];
+
+describe("sortCities — Groesse und Temperatur in beide Richtungen", () => {
+  it("sortiert nach Einwohnerzahl, groesste zuerst", () => {
+    expect(sortCities(sized, undefined, "pop-desc").map((c) => c.name)).toEqual(["Hamburg", "Passau", "Emden"]);
+  });
+
+  it("sortiert nach Einwohnerzahl, kleinste zuerst — pop 0 gilt als UNBEKANNT", () => {
+    // Emden darf die Liste NICHT anfuehren: 0 ist eine Datenluecke, keine Kleinstadt.
+    expect(sortCities(sized, undefined, "pop-asc").map((c) => c.name)).toEqual(["Passau", "Hamburg", "Emden"]);
+  });
+
+  it("sortiert nach Tageshoechstwert, kaelteste zuerst — ohne Messwert ans Ende", () => {
+    // Aachen hat keinen Eintrag und steht auch bei aufsteigender Sortierung hinten.
+    expect(sortCities(cities, temps, "temp-asc").map((c) => c.name)).toEqual(["Berlin", "Cologne", "Aachen"]);
+  });
+
+  it("temp-desc verhaelt sich wie der Alias temp", () => {
+    const a = sortCities(cities, temps, "temp").map((c) => c.name);
+    const b = sortCities(cities, temps, "temp-desc").map((c) => c.name);
+    expect(a).toEqual(b);
+  });
+
+  it("bricht Gleichstand alphabetisch, damit die Reihenfolge stabil bleibt", () => {
+    const tie = [P("Zwickau", 50.7, 12.5, 90_000), P("Aalen", 48.8, 10.1, 90_000)];
+    expect(sortCities(tie, undefined, "pop-desc").map((c) => c.name)).toEqual(["Aalen", "Zwickau"]);
+  });
+
+  it("laesst die Eingabe unveraendert", () => {
+    const before = sized.map((c) => c.name);
+    sortCities(sized, undefined, "pop-asc");
+    expect(sized.map((c) => c.name)).toEqual(before);
+  });
+});
+
 describe("sortCities", () => {
   it("sorts by name A→Z", () => {
     const out = sortCities(cities, temps, "name").map((c) => c.name);

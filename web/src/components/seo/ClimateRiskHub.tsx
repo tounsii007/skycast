@@ -16,6 +16,7 @@ import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
+import { PLACE_GRID_COLS } from "@/lib/place-grid";
 
 export async function ClimateRiskHub({ lang = "en" }: { lang?: string }) {
   const t = crt(lang);
@@ -58,7 +59,7 @@ export async function ClimateRiskHub({ lang = "en" }: { lang?: string }) {
       {cities.length > 0 && (
         <section className="mt-6" aria-label={t.hubCities}>
           <h2 className="text-sm font-semibold text-ink">{t.hubCities}</h2>
-          <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-3 lg:grid-cols-4">
+          <ul className={`mt-3 grid ${PLACE_GRID_COLS} gap-x-4 gap-y-1.5`}>
             {cities.map((d) => (
               <li key={`${d.cc}/${d.slug}`}>
                 {/* Grown to the 44px touch guidance on coarse pointers via padding (keeps

@@ -21,6 +21,7 @@ import { ViewMyPlace } from "@/components/seo/ViewMyPlace";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import type { Dest } from "@/lib/seo/travel-destinations";
 import { FaqList } from "@/components/seo/FaqList";
+import { PLACE_GRID } from "@/lib/place-grid";
 
 /** Continent-region → URL slug, for the "explore by region" sub-hub links. Gate mirrors
  *  BT_COUNTRY_MIN / BT_CONTINENT_MIN in besttime-region.ts so every link resolves to a built hub. */
@@ -128,7 +129,7 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
       )}
 
       <section aria-label={t("bt.h1")}>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+        <div className={PLACE_GRID}>
           {dests.map((d) => {
             const accent = continentAccent(d.cc);
             return (
