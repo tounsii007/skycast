@@ -82,6 +82,9 @@ describe("FAQ copy is natively translated in every SEO language", () => {
       // /heat-stress question 2 ("what is the wet-bulb temperature"): the definition is the
       // same everywhere, but how close this place gets to the 35 °C limit is not.
       gap: "9 °C", obs: "480 W/m²", fc: "510 W/m²",
+      // /farming question 2 ("what is the water balance"): the definition is universal, the
+      // number it defines is on the page and was not in the answer.
+      balance: "-12.4 mm", rain: "18.0 mm", et0: "30.4 mm",
       airport: "Frankfurt", nearClause: "", region: "Bavaria", cityLoc: "Berlin",
       // Family-specific vars: hydrology, marine, alpine, solar and air-quality answers each
       // interpolate their own measurements. Listed rather than pattern-matched so a NEW

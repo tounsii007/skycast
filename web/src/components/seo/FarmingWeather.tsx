@@ -88,9 +88,28 @@ export async function FarmingWeather({ city, lang, slug }: { city: City; lang: P
   const weatherHref = `${prefix}${cityPath(city)}`;
   const updatedIso = new Date().toISOString();
 
+  // The two halves the balance is made of, summed over the same outlook the answer talks about.
+  // `data` is narrowed to non-null above, but a TYPE position (`typeof data.days`) reads the
+  // DECLARED type, not the narrowed one — hence the local binding.
+  const outlookDays = data.days;
+  const sumOf = (pick: (d: (typeof outlookDays)[number]) => number | null | undefined) => {
+    const vals = outlookDays.map(pick).filter((v): v is number => typeof v === "number" && Number.isFinite(v));
+    return vals.length ? vals.reduce((a, b) => a + b, 0) : null;
+  };
+  const rainSum = sumOf((d) => d.precipSum);
+  const et0Sum = sumOf((d) => d.et0);
+
   const faqs = [
     { q: p("faqQ1", { city: cityName }), a: p("faqA1", { city: cityName, temp: `${n(cur.soilTempSurfaceC, 1)} °C`, moisture: vwc(cur.soilMoistureSurface) }) },
-    { q: p("faqQ2"), a: p("faqA2") },
+    {
+      q: p("faqQ2"),
+      // The definition of the water balance is universal and stays; the NUMBER it defines is on
+      // this very page and was not in the answer. Measured 26.08.2026 this was 47 words with no
+      // placeholder at all, identical under every one of the 60,000 city pages.
+      a: balance != null && rainSum != null && et0Sum != null
+        ? `${p("faqA2")} ${p("faqA2Site", { city: cityName, balance: mm(balance), rain: mm(rainSum), et0: mm(et0Sum) })}`
+        : p("faqA2"),
+    },
     { q: p("faqQ3", { city: cityName }), a: p("faqA3", { city: cityName }) },
   ];
 
