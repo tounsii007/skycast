@@ -317,6 +317,27 @@ function route(req: NextRequest): NextResponse {
     return NextResponse.redirect(dest, 301);
   }
 
+  // THE REDUNDANT ENGLISH PREFIX. English is the un-prefixed surface: every canonical tag, the
+  // hreflang cluster (x-default and `en` both point at the bare path), the sitemap and
+  // localePath() all agree on that — and yet /en/<path> answered 200, because the branch below
+  // REWRITES it onto the same page. That made a second, complete copy of the English site
+  // crawlable, and Google took it: on 27.08.2026 the URL inspector reported
+  // /en/event-weather as "Seite ist indexiert" and the performance report credited it with 1,053
+  // impressions — more than any other page — while its canonical named /event-weather. A
+  // canonical only expresses a preference; a 301 settles it, and it stops the crawler spending a
+  // second budget on the twin.
+  //
+  // Placed before every other rule so the rest operate on the canonical shape. stampLocale keeps
+  // today's cookie semantics exactly: a visitor whose cookie says something else has explicitly
+  // asked for English by following this URL, so the cookie moves and the un-prefixed page then
+  // serves English; a visitor (or crawler) with no cookie gets no Set-Cookie, so nothing here
+  // becomes uncacheable.
+  if (seg1 === "en" || seg1 === "en-US") {
+    const dest = url.clone();
+    dest.pathname = parts.length <= 2 ? "/" : "/" + parts.slice(2).join("/");
+    return stampLocale(NextResponse.redirect(dest, 301), req, seg1);
+  }
+
   // A bare parent path with no page of its own → the hub that owns its children. Before the
   // language handling, so /de/country lands on /de/weather-countries in one hop rather than two.
   const aliasSeg = LOCALES.has(seg1) ? seg2 : seg1;
