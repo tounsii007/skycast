@@ -108,7 +108,16 @@ export async function RainNowcast({ city, lang, slug }: { city: City; lang: Page
   const faqs = [
     { q: p("faqQ1", { city: cityName }), a: p("faqA1", { city: cityName }) },
     { q: p("faqQ2"), a: p("faqA2") },
-    { q: p("faqQ3", { city: cityName }), a: p("faqA3", { city: cityName }) },
+    {
+      q: p("faqQ3", { city: cityName }),
+      // The answer says the series comes from the 15-minute data "where available", falling back
+      // to hourly. data.stepMinutes knows which of the two applies here — 15 in the covered
+      // regions, 60 otherwise — and the page never said. Measured 26.08.2026 the answer carried
+      // 27 words and no placeholder at all, identical under every one of the 60,000 city pages.
+      a: stepUnit === 15
+        ? `${p("faqA3", { city: cityName })} ${p("faqA3Fine", { city: cityName })}`
+        : p("faqA3", { city: cityName }),
+    },
   ];
 
   const ld = jsonLdScript([
