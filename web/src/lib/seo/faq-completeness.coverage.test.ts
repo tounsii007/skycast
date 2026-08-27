@@ -85,6 +85,8 @@ describe("FAQ copy is natively translated in every SEO language", () => {
       // /farming question 2 ("what is the water balance"): the definition is universal, the
       // number it defines is on the page and was not in the answer.
       balance: "-12.4 mm", rain: "18.0 mm", et0: "30.4 mm",
+      // /mountain-weather question 2: the band heights the answer describes in the abstract.
+      topBand: "5500 m", siteAlt: "1200 m",
       airport: "Frankfurt", nearClause: "", region: "Bavaria", cityLoc: "Berlin",
       // Family-specific vars: hydrology, marine, alpine, solar and air-quality answers each
       // interpolate their own measurements. Listed rather than pattern-matched so a NEW

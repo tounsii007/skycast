@@ -172,6 +172,7 @@ const EN: Record<string, string> = {
   "mountain.faqA1": "The 0 °C level (freezing level) near {city} currently sits at about {freezing}; the town itself lies at about {base}. Above the freezing level, precipitation falls as snow and temperatures drop steadily with height — see the altitude bands above.",
   "mountain.faqQ2": "How is the temperature at altitude estimated?",
   "mountain.faqA2": "Temperature and wind for each altitude band come from the weather model's pressure-level fields, and each band's exact height is the model's geopotential height for that pressure level — so it reflects the real altitude rather than a fixed lapse-rate assumption.",
+  "mountain.faqA2Site": "Here that puts the highest band at {topBand}, with the location itself at {siteAlt}.",
   "mountain.faqQ3": "Is this a summit forecast for {city}?",
   "mountain.faqA3": "It is the altitude profile above {city}: conditions at the location's own elevation plus each higher band. For a specific summit, read the band nearest its height. Figures are model guidance, updated through the day.",
   // ── Per-summit /mountains/<slug> pages ───────────────────────────────────
@@ -1406,6 +1407,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "mountain.faqA1": "Die 0-°C-Grenze (Nullgradgrenze) bei {city} liegt derzeit bei etwa {freezing}; der Ort selbst liegt auf rund {base}. Oberhalb der Nullgradgrenze fällt Niederschlag als Schnee, und die Temperatur sinkt mit der Höhe stetig – siehe die Höhenbänder oben.",
     "mountain.faqQ2": "Wie wird die Temperatur in der Höhe geschätzt?",
     "mountain.faqA2": "Temperatur und Wind je Höhenband stammen aus den Druckflächen-Feldern des Wettermodells, und die genaue Höhe jedes Bandes ist die geopotentielle Höhe des Modells für diese Druckfläche – also die reale Höhe statt einer festen Höhengradienten-Annahme.",
+    "mountain.faqA2Site": "Hier liegt die oberste Stufe damit bei {topBand}, der Ort selbst bei {siteAlt}.",
     "mountain.faqQ3": "Ist das eine Gipfelprognose für {city}?",
     "mountain.faqA3": "Es ist das Höhenprofil über {city}: Bedingungen auf Ortshöhe plus jedes höhere Band. Für einen bestimmten Gipfel lies das Band nahe seiner Höhe. Die Werte sind modellgestützte Orientierung, über den Tag aktualisiert.",
     // ── Pro-Gipfel /mountains/<slug> ─────────────────────────────────────────

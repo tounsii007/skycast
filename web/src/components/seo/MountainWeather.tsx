@@ -81,9 +81,22 @@ export async function MountainWeather({ city, lang, slug }: { city: City; lang: 
   const weatherHref = `${prefix}${cityPath(city)}`;
   const updatedIso = new Date().toISOString();
 
+  // The top of the ladder the answer below describes, as this location's model actually reports it.
+  const bandAlts = bands.map((b) => b.altitudeM).filter((v): v is number => typeof v === "number");
+  const topBandM = bandAlts.length ? Math.max(...bandAlts) : null;
+
   const faqs = [
     { q: p("faqQ1", { city: cityName }), a: p("faqA1", { city: cityName, base: m(data.elevationM), freezing: m(freezing) }) },
-    { q: p("faqQ2"), a: p("faqA2") },
+    {
+      q: p("faqQ2"),
+      // The answer explains that each band's height is the model's own geopotential height rather
+      // than a fixed lapse-rate ladder — and the heights it is talking about are in the table
+      // right above. Measured 26.08.2026 this was 41 words with no placeholder at all, identical
+      // under every one of the 60,000 city pages.
+      a: topBandM != null && data.elevationM != null
+        ? `${p("faqA2")} ${p("faqA2Site", { topBand: m(topBandM), siteAlt: m(data.elevationM) })}`
+        : p("faqA2"),
+    },
     { q: p("faqQ3", { city: cityName }), a: p("faqA3", { city: cityName }) },
   ];
 
