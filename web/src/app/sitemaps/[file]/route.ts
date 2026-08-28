@@ -3,7 +3,7 @@ import { isRedirectedPath } from "@/lib/seo/slug-redirect-path";
 import { cityChunkBoundaries, cityChunkCountSafe, indexableCityPathsAfter } from "@/lib/db/seo";
 import { canonicalCountryPath } from "@/lib/seo/country-canonical";
 import { categorySitemapMeta } from "@/lib/seo/lastmod";
-import { sitemapResponse } from "@/lib/seo/sitemap-http";
+import { edgeTtlForCategory, sitemapResponse } from "@/lib/seo/sitemap-http";
 import { type Entry, urlset, warnIfNearLimit } from "@/lib/seo/sitemap-render";
 
 /**
@@ -150,5 +150,5 @@ export async function GET(req: Request, ctx: { params: Promise<{ file: string }>
   warnIfNearLimit(file, body, entries.length);
   // Same lastmod the INDEX advertises for this file (both call categorySitemapMeta), so the two
   // levels can never contradict each other — and the ETag lets an unchanged chunk answer 304.
-  return sitemapResponse(body, lastmod, req);
+  return sitemapResponse(body, lastmod, req, edgeTtlForCategory(category));
 }

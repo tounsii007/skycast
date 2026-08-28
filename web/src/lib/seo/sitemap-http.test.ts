@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { sitemapResponse } from "@/lib/seo/sitemap-http";
+import { edgeTtlForCategory, sitemapResponse } from "@/lib/seo/sitemap-http";
 
 const BODY = `<?xml version="1.0" encoding="UTF-8"?><urlset><url><loc>https://weathervio.com/</loc></url></urlset>`;
 const LASTMOD = "2026-08-19T00:00:00.000Z";
@@ -39,6 +39,35 @@ describe("sitemapResponse — conditional GET for the sitemap tree", () => {
     const changed = sitemapResponse(BODY.replace("</urlset>", "<url><loc>x</loc></url></urlset>"), LASTMOD, req({ "if-none-match": etag }));
     expect(changed.status).toBe(200);
     expect(changed.headers.get("etag")).not.toBe(etag);
+  });
+
+  it("caches at the edge for a day by default", () => {
+    const cc = sitemapResponse(BODY, LASTMOD, req()).headers.get("cache-control")!;
+    expect(cc).toContain("s-maxage=86400");
+    expect(cc).toContain("stale-while-revalidate=604800");
+  });
+
+  it("lets a chunk shorten its own edge window, and drags stale-while-revalidate along", () => {
+    // The news chunk asks for an hour because its membership is a live gate, not a deploy-time
+    // list: on 2026-08-28 the SERVED chunk advertised 401 URLs against a fresh render's 381, and
+    // the 20 it had outlived were all serving `noindex`. A stale-while-revalidate left at a week
+    // would have kept handing out that retired list long after the s-maxage lapsed, which is the
+    // whole failure this parameter exists to prevent.
+    const cc = sitemapResponse(BODY, LASTMOD, req(), 3600).headers.get("cache-control")!;
+    expect(cc).toContain("s-maxage=3600");
+    expect(cc).toContain("stale-while-revalidate=25200");
+    expect(cc).not.toContain("604800");
+  });
+
+  it("gives only the news category a shorter edge window", () => {
+    // news is the one chunk whose MEMBERSHIP is a live gate (indexableNewsSlugs), so a day-long
+    // edge cache in front of an hour-long truth is what put 20 retired, noindexed topics back into
+    // the served file on 2026-08-28. Everything else keeps the day: shortening it there would
+    // multiply full re-renders across ~180 chunks and ~700k URLs for no freshness.
+    expect(edgeTtlForCategory("news")).toBe(3600);
+    for (const cat of ["cities", "variants", "events", "core", "uv-index", "compare"]) {
+      expect(edgeTtlForCategory(cat), cat).toBe(86400);
+    }
   });
 
   it("keys the ETag on the body, not on the lastmod", () => {

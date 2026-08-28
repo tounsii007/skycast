@@ -49,10 +49,23 @@ const FORECAST_DRIVEN = new Set([
   "pollen",
   "variants", // tomorrow/weekend/14-days/hourly
   "airports",
+  // /weather-news/<topic> — added 2026-08-28. It had sat in MONTHLY, which told Google that a page
+  // titled "Heatwave in Europe — live temperatures" changes once a month, with a <lastmod> frozen
+  // on CONTENT_EPOCH. For every other category on the epoch that is the truthful answer, because
+  // what ranks there is the structural copy. Here it is the opposite: the ranking IS the page, its
+  // membership is recomputed hourly (indexableNewsSlugs), and a topic only exists while its event
+  // does. Advertising it as monthly asks Google not to come back for the one thing worth coming
+  // back for.
+  //
+  // The crawl-budget argument that keeps ~180 chunks and ~700k URLs on the epoch does not reach
+  // this category: news is ONE chunk and 381 URLs, so a daily promise costs ~0.05% of the corpus.
+  // Measured on 2026-08-28: Google had fetched a news page 23 times in twelve days, across five
+  // distinct topics out of 381.
+  "news",
 ]);
 
 // Mostly-static structural pages → change on deploy, not daily.
-const MONTHLY = new Set(["countries", "regions", "compare", "compare-picks", "events", "news", "weather-records"]);
+const MONTHLY = new Set(["countries", "regions", "compare", "compare-picks", "events", "weather-records"]);
 
 const startOfUtcDay = (d: Date) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())).toISOString();
 

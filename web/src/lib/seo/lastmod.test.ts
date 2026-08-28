@@ -4,8 +4,12 @@ import { categorySitemapMeta, isForecastDrivenCategory, CONTENT_EPOCH } from "./
 const BUILD = new Date("2026-07-14T15:37:00Z");
 
 describe("categorySitemapMeta", () => {
+  // `news` joined this set on 2026-08-28. It is the one category whose sitemap MEMBERSHIP is a
+  // live gate rather than a deploy-time list (indexableNewsSlugs), so "monthly + editorial epoch"
+  // was the wrong promise twice over: a heatwave page that only exists while the heatwave does,
+  // advertised as changing once a month.
   it("forecast-driven categories are daily + today (real freshness)", () => {
-    for (const cat of ["cities", "core", "air-quality", "pollen", "variants", "airports"]) {
+    for (const cat of ["cities", "core", "air-quality", "pollen", "variants", "airports", "news"]) {
       const meta = categorySitemapMeta(cat, BUILD);
       expect(meta.changefreq, cat).toBe("daily");
       expect(meta.lastmod, cat).toBe("2026-07-14T00:00:00.000Z"); // start of UTC day
@@ -14,7 +18,7 @@ describe("categorySitemapMeta", () => {
   });
 
   it("mostly-static categories are monthly + the editorial epoch (NOT today)", () => {
-    for (const cat of ["countries", "regions", "compare", "compare-picks", "events", "news", "weather-records"]) {
+    for (const cat of ["countries", "regions", "compare", "compare-picks", "events", "weather-records"]) {
       const meta = categorySitemapMeta(cat, BUILD);
       expect(meta.changefreq, cat).toBe("monthly");
       expect(meta.lastmod, cat).toBe(`${CONTENT_EPOCH}T00:00:00.000Z`);

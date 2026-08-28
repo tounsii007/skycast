@@ -122,7 +122,9 @@ export const STATIC: Array<{ path: string; priority: number }> = [
   { path: "/weather-compare", priority: 0.7 },
   // The news hub. It did not exist until 25.08.2026 — /weather-news answered 404 while ~384 topic
   // pages sat underneath it with no index above them and no inbound link from outside their own
-  // cluster. Priority matches the other primary hubs; the topic pages stay at 0.6.
+  // cluster. Priority matches the other primary hubs. The topic pages themselves went 0.6 → 0.8 on
+  // 2026-08-28 (see the news entry in the category table below), so the hub now sits BELOW its own
+  // leaves — deliberately: the hub is a directory, the topics are the pages that answer a query.
   { path: "/weather-news", priority: 0.7 },
   // The airport directory. Like /weather-news it did not exist until the hub was built — ~8,600
   // detail pages were advertised with no index above them.
@@ -528,7 +530,11 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     ["travel", 0.8, travel],
     ["maps", 0.7, maps],
     ["variants", 0.7, variants],
-    ["news", 0.6, news],
+    // 0.6 → 0.8 (2026-08-28), level with `pollen` and `travel`. Priority is relative WITHIN the
+    // property, and 0.6 put the live event pages below every /uv-index and /wind-energy leaf — a
+    // ranking of our own making that matched neither their editorial weight nor the fact that
+    // the list is gated to topics with a live ranking (see indexableNewsSlugs).
+    ["news", 0.8, news],
     ["events", 0.6, events],
     ["compare", 0.6, compare],
   ];
