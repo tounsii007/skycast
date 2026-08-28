@@ -65,7 +65,44 @@ const FORECAST_DRIVEN = new Set([
 ]);
 
 // Mostly-static structural pages → change on deploy, not daily.
-const MONTHLY = new Set(["countries", "regions", "compare", "compare-picks", "events", "weather-records"]);
+//
+// Reviewed family by family on 2026-08-28, against what each view actually renders. The audit that
+// prompted it found the set had been assembled by accident rather than by rule: `compare` sat here
+// with `monthly` although every compare page is two LIVE forecasts side by side, while
+// `climate-change` — CMIP6 projections that run to 2050 and move only when we redeploy — sat on
+// the weekly default one tier below it. The rule now, and the reason each of the three tiers is a
+// tier:
+//
+//   daily   = the freshness product; we WANT it recrawled (FORECAST_DRIVEN above).
+//   weekly  = renders live data, but what RANKS on it is the structural copy. The ~180 vertical
+//             chunks and their ~700k URLs live here on purpose — see the note on FORECAST_DRIVEN.
+//   monthly = reference material with no live component at all. It changes on deploy, and saying
+//             "weekly" about it is a small untruth that costs the same trust as a large one.
+//
+// Moved DOWN into monthly (were on the weekly default, have no live component):
+//   climate, climate-change, climate-risk  — climate normals and CMIP6 projections to 2050
+//   mountains                              — summit geography and route descriptions
+//   air-quality-history                    — closed historical series
+//   maps                                   — the app's own map views, structural chrome
+// Moved UP out of monthly:
+//   compare                                — two live forecasts on one page. `monthly` also
+//     contradicted the category's own membership gate, which since v1.23.63 drops a pair the hour
+//     one of its cities loses live data; a file whose contents can change hourly must not claim a
+//     month. It joins the weekly default rather than FORECAST_DRIVEN because what a comparison
+//     ranks for is the pair's geography and climate, not today's two readings.
+const MONTHLY = new Set([
+  "countries",
+  "regions",
+  "compare-picks",
+  "events",
+  "weather-records",
+  "climate",
+  "climate-change",
+  "climate-risk",
+  "mountains",
+  "air-quality-history",
+  "maps",
+]);
 
 const startOfUtcDay = (d: Date) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())).toISOString();
 

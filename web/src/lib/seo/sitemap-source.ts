@@ -496,6 +496,21 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // listed twice. (Localized /<lang>/ variants are hreflang alternates on ONE <url>
   // entry, not separate URLs, so multilingual coverage is unaffected.)
   const uniq = (a: string[]): string[] => Array.from(new Set(a));
+  // PRIORITY LADDER — whole tenths from 0.6 to 1.0, nothing in between.
+  //
+  // `priority` is a RELATIVE hint within this property, so its only real job is to keep the tiers
+  // apart; the precision people reach for does not survive contact with a search engine. Reviewed
+  // 2026-08-28: the table had grown a 0.85 and a 0.75, neither with a reason attached, and they
+  // did nothing except invite the next unexplained rung. Snapped both onto the ladder.
+  //
+  //   1.0  the homepage
+  //   0.9  primary places and directories — city pages, countries, airports, region hubs
+  //   0.8  distinctive per-place verticals and the curated/live sets on top of them
+  //   0.7  the broad vertical long tail
+  //   0.6  the remainder
+  //
+  // When a value here changes, say WHY in a comment on its line. Every rung that carries one has
+  // survived review; every rung that does not has been re-litigated at least once.
   const defs: Array<[string, number, string[]]> = [
     ["countries", 0.9, countries],
     // Region hubs are a structural tier ABOVE cities (they distribute link-equity + crawl
@@ -508,13 +523,16 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     ["compare-picks", 0.9, comparePicks],
     ["airports", 0.9, [...airports, ...airportCountries]],
     ["climate", 0.9, climate],
-    ["climate-risk", 0.85, climateRisk],
+    // 0.85 → 0.8 (2026-08-28): level with its sibling climate-change, and off the two-decimal
+    // rung — see the ladder note at the head of this table.
+    ["climate-risk", 0.8, climateRisk],
     ["climate-change", 0.8, climateChange],
     ["best-weather", 0.9, bestWeather],
     ["air-quality", 0.8, airQuality],
     ["solar", 0.8, solar],
     ["mountain-weather", 0.8, mountain],
-    ["mountains", 0.75, summits],
+    // 0.75 → 0.8 (2026-08-28), same rung as mountain-weather and off the two-decimal step.
+    ["mountains", 0.8, summits],
     ["rain-nowcast", 0.7, nowcast],
     ["soaring-weather", 0.7, soaring],
     ["heat-stress", 0.7, heatstress],
@@ -536,7 +554,10 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     // the list is gated to topics with a live ranking (see indexableNewsSlugs).
     ["news", 0.8, news],
     ["events", 0.6, events],
-    ["compare", 0.6, compare],
+    // 0.6 → 0.7 (2026-08-28). Same page type as compare-picks at 0.9, three rungs below it —
+    // a gap nothing justified once v1.23.63 gated the generic pool on live data too. It stays
+    // one rung under the curated set, which is what the curation is for.
+    ["compare", 0.7, compare],
   ];
   return defs.map(([key, priority, arr]) => {
     const list = uniq(arr);
