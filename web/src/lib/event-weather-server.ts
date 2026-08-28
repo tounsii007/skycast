@@ -38,21 +38,47 @@ const YEARS = 10;
  *  up the DOM or the archive payload; the typical climate barely varies across a long run. */
 const MAX_DAYS = 34;
 
+/** ERA5 lags roughly five days; asking for anything newer is a guaranteed 400 from the archive. */
+const ARCHIVE_LAG_DAYS = 5;
+
+/** The newest date the ERA5 archive can answer for, as YYYY-MM-DD. */
+export function archiveMaxDate(now: Date = new Date()): string {
+  return new Date(now.getTime() - ARCHIVE_LAG_DAYS * 86_400_000).toISOString().slice(0, 10);
+}
+
 /**
  * The contiguous ERA5 archive window to pull for a set of event dates. One request covering
  * the event's months across the last YEARS years; days are then bucketed by mm-dd. Events
- * that straddle New Year pull full years so both December and January are covered.
+ * that straddle New Year pull full years so both December and January are covered. The window
+ * never reaches past what the archive holds — see the comment in the body.
  */
-function archiveSpan(year: number, dates: string[]): { start: string; end: string } {
+export function archiveSpan(year: number, dates: string[], now: Date = new Date()): { start: string; end: string } {
+  // `year` is the NEXT edition, and that is what made this wrong: the freshness engine rolls an
+  // event forward the moment its edition has passed, so a festival that ran last week already
+  // carries year + 1, and a fixed-date event like an Olympics sits years out. The window then
+  // ended at `year - 1`, which for those is still in the FUTURE, and ERA5 answers 400. Measured
+  // on 2026-08-28: 107 such requests in three hours, every one rejected — e.g.
+  // start_date=2017-08-01&end_date=2026-09-01 (edition 2027) and end_date=2029-08-01 (2030).
+  // fetchClimatology swallows the failure, so those pages rendered their typical-weather cards
+  // empty; silently, and only for events whose next edition had rolled over.
+  const maxEnd = archiveMaxDate(now);
+  const clampEnd = (end: string) => (end > maxEnd ? maxEnd : end);
+  // The start is measured back from where the window actually ENDS, not from an edition that may
+  // be years away — otherwise clamping the end would shrink the decade to a few months.
+  // The +1 is what keeps the count at YEARS: an end of 2025-09-01 covers the August of 2025, so
+  // ten Augusts reach back to 2016, not 2015. Un-clamped this reproduces the previous window.
+  const startYearFor = (end: string) => Number(end.slice(0, 4)) - YEARS + 1;
+
   const months = new Set(dates.map((d) => Number(d.slice(5, 7))));
   const crossesYear = months.has(12) && months.has(1);
-  if (crossesYear) return { start: `${year - YEARS}-01-01`, end: `${year - 1}-12-31` };
+  if (crossesYear) {
+    const end = clampEnd(`${year - 1}-12-31`);
+    return { start: `${startYearFor(end)}-01-01`, end };
+  }
   const minMonth = Math.min(...months);
   const maxMonth = Math.max(...months);
-  return {
-    start: `${year - YEARS}-${pad(minMonth)}-01`,
-    end: maxMonth === 12 ? `${year - 1}-12-31` : `${year - 1}-${pad(maxMonth + 1)}-01`,
-  };
+  const end = clampEnd(maxMonth === 12 ? `${year - 1}-12-31` : `${year - 1}-${pad(maxMonth + 1)}-01`);
+  return { start: `${startYearFor(end)}-${pad(minMonth)}-01`, end };
 }
 
 /**
