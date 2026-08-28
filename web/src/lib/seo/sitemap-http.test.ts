@@ -64,8 +64,8 @@ describe("sitemapResponse — conditional GET for the sitemap tree", () => {
     // edge cache in front of an hour-long truth is what put 20 retired, noindexed topics back into
     // the served file on 2026-08-28. Everything else keeps the day: shortening it there would
     // multiply full re-renders across ~180 chunks and ~700k URLs for no freshness.
-    expect(edgeTtlForCategory("news")).toBe(3600);
-    for (const cat of ["cities", "variants", "events", "core", "uv-index", "compare"]) {
+    for (const cat of ["news", "compare"]) expect(edgeTtlForCategory(cat), cat).toBe(3600);
+    for (const cat of ["cities", "variants", "events", "core", "uv-index", "compare-picks"]) {
       expect(edgeTtlForCategory(cat), cat).toBe(86400);
     }
   });

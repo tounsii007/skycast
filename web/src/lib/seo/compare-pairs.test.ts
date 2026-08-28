@@ -4,6 +4,15 @@ import { describe, it, expect, beforeAll, vi } from "vitest";
 // enough DISTINCT-slug cities to exercise the pool/within-country/deep tiers (the maths + the
 // canonical-ordering + dedup guarantees are what this suite checks, not the data source).
 const CC = ["DE", "FR", "GB", "US", "JP", "IT", "ES", "NL", "AU", "CA", "NZ", "DK", "TN"];
+// The live-data gate calls getBriefsSparse once per DISTINCT city. `keep` is the fraction of those
+// that come back WITH a brief, so a case can sit either side of the coverage guard. Hoisted
+// because vi.mock is.
+const briefs = vi.hoisted(() => ({ keep: 1 }));
+vi.mock("@/lib/forecast-server", () => ({
+  getBriefsSparse: async (points: Array<{ lat: number; lon: number }>) =>
+    points.map((_, i) => (i / points.length < briefs.keep ? ({ t: 20 } as never) : null)),
+}));
+
 vi.mock("@/lib/db/seo", () => ({
   topWorldCities: async (n: number) =>
     Array.from({ length: n }, (_, i) => ({
@@ -129,4 +138,46 @@ describe("comparePairSlugs (indexable compare set)", () => {
       expect(pairs, `showcase ${showcase} emitted`).toContain(showcase);
     }
   });
+});
+
+// ── The live-data gate on the SITEMAP list ──────────────────────────────────────────────────
+//
+// CompareDetailView's metadata gate turns a page `noindex, follow` when either city has no live
+// brief (compareDataAvailable). The sitemap never asked that question, so it advertised the page
+// regardless: measured on 2026-08-28 against production, 55 of 120 sampled compare URLs served
+// `noindex` — ~46%, or 3.800–5.600 of the category's 10.283 URLs, every one of them a "Submitted
+// URL marked noindex" row and a wasted crawl. These cases pin the filter AND the two guards that
+// keep it from turning a throttled upstream into a de-indexed category.
+describe("sitemapComparePairs — live-data gate", () => {
+  it("advertises everything when every city has a brief", async () => {
+    briefs.keep = 1;
+    const [budgeted, advertised] = [await comparePairSlugs(), await sitemapComparePairs()];
+    expect(advertised.length).toBeGreaterThan(0);
+    // Curated pairs live in their own chunk, so the generic list is a subset of the generator's.
+    expect(advertised.every((p) => budgeted.includes(p))).toBe(true);
+  }, 120_000);
+
+  it("drops pairs once a city is PROVEN to have no data", async () => {
+    briefs.keep = 1;
+    const all = await sitemapComparePairs();
+    briefs.keep = 0.9; // a tenth of the cities dark → coverage 90%, well above the guard
+    const filtered = await sitemapComparePairs();
+    expect(filtered.length).toBeLessThan(all.length);
+    expect(filtered.every((p) => all.includes(p)), "filtering must only REMOVE").toBe(true);
+  }, 120_000);
+
+  it("advertises everything when the probe comes back empty — 'we do not know' is not 'nothing'", async () => {
+    briefs.keep = 1;
+    const all = await sitemapComparePairs();
+    briefs.keep = 0; // every city null: SKIP_DETAIL_PRERENDER during the image build, or a dead upstream
+    expect((await sitemapComparePairs()).length).toBe(all.length);
+  }, 120_000);
+
+  it("advertises everything when the probe covers less than half — a 429 is not a shrunken category", async () => {
+    briefs.keep = 1;
+    const all = await sitemapComparePairs();
+    briefs.keep = 0.3; // 70% of the cities dark → coverage 30%, below the guard
+    expect((await sitemapComparePairs()).length).toBe(all.length);
+    briefs.keep = 1;
+  }, 120_000);
 });

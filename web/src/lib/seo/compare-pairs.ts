@@ -15,6 +15,7 @@
 //    skips any pair whose two cities equal a showcase pair, so there is never a duplicate.
 import { topWorldCities, primaryCityPerCountry, topCitiesOf, resolveBareSlug } from "@/lib/db/seo";
 import { citySlug } from "@/lib/seo/place-format";
+import { getBriefsSparse } from "@/lib/forecast-server";
 import { comparePairSlug } from "@/lib/slug";
 import { ISLAND_REGION_SLUGS, localizeHolidayLabel } from "@/lib/seo/holiday-labels";
 import type { City } from "@/lib/world-cities";
@@ -508,17 +509,89 @@ export async function curatedComparePairs(): Promise<string[]> {
 // city-break) fit ALONGSIDE the country×destination crosses instead of being squeezed out — all
 // are genuine-intent pairs, not the thin cross-list explosion we deliberately do NOT emit.
 export const COMPARE_PAIR_INDEX_BUDGET = 30_000;
+
+/**
+ * Drop the pairs whose page will answer `noindex`, because one of the two cities has no live
+ * brief right now.
+ *
+ * THE GAP THIS CLOSES. CompareDetailView's metadata gate runs `compareDataAvailable(a, b)` — live
+ * briefs for BOTH cities — and turns the page `noindex, follow` when either is missing. The
+ * sitemap never asked that question, so it advertised the page anyway. Measured on 2026-08-28
+ * against the deployed sitemap: 55 of 120 randomly sampled compare URLs served `noindex`, i.e.
+ * ~46% (95% interval 37–55%), which over the category's 10.283 URLs is roughly 3.800–5.600 pages
+ * submitted as "index me" and answering "do not". That is the "Submitted URL marked noindex"
+ * class in Search Console, and it spends crawl budget on every one of them. news had exactly this
+ * shape on 2026-08-25 (384 advertised, 376 noindex) and got `indexableNewsSlugs`; compare never
+ * got the equivalent.
+ *
+ * PER CITY, NOT PER PAIR. The page asks per pair because it has one pair. The sitemap has 10.283
+ * — but only 1.039 distinct cities across them (measured), so the same question costs SIX batched
+ * upstream calls instead of ten thousand. `getBriefsSparse` is the right primitive: index-aligned,
+ * never throws, `null` for a gap, and its own 30-minute revalidate means a crawl of all three
+ * chunks shares one probe.
+ *
+ * ONLY PROVEN ABSENCES ARE REMOVED. A slug that does not resolve in `topBySlug` is KEPT: we could
+ * not check it, and "unverified" must not become "delete". Two guards on top, both of them the
+ * `count > 0` lesson from the sitemap route in another shape:
+ *   • a probe that comes back empty (SKIP_DETAIL_PRERENDER during the image build, or a dead
+ *     upstream) means "we do not know", not "no city on earth has weather" — return everything.
+ *   • a probe that covers less than half the cities is a throttled upstream mid-sweep, not a
+ *     category that genuinely halved. Also returns everything, because emptying this category on
+ *     an Open-Meteo 429 would tell Google to forget ten thousand URLs over a transient.
+ */
+const MIN_PROBE_COVERAGE = 0.5;
+
+async function pairsWithLiveData(pairs: string[]): Promise<string[]> {
+  const top = await topBySlug();
+  const slugs = [...new Set(pairs.flatMap((p) => p.split("-vs-")))].filter((s) => top.has(s));
+  if (!slugs.length) return pairs;
+  const briefs = await getBriefsSparse(
+    slugs.map((s) => ({ lat: top.get(s)!.lat, lon: top.get(s)!.lon })),
+    { revalidate: 1800 },
+  );
+  const live = new Set<string>();
+  briefs.forEach((b, i) => {
+    if (b) live.add(slugs[i]!);
+  });
+  if (live.size < slugs.length * MIN_PROBE_COVERAGE) return pairs;
+  return pairs.filter((p) => {
+    const [a, b] = p.split("-vs-");
+    // `!top.has(x)` = unverifiable, therefore kept. Only a city we DID resolve and that came back
+    // without a brief removes its pairs.
+    return (!top.has(a!) || live.has(a!)) && (!top.has(b!) || live.has(b!));
+  });
+}
+
 let sitemapCache: string[] | null = null;
 let indexablePairSet: Set<string> | null = null;
-export async function sitemapComparePairs(): Promise<string[]> {
+
+/**
+ * The budgeted corpus: which pairs we would index if the data allowed. Deterministic and
+ * expensive, so memoised for the life of the process — it changes only when the place store does.
+ * This, NOT the live-filtered list below, is what page-level indexability keys off: a city going
+ * dark for an hour must not move a page's CANONICAL, only its robots directive (which
+ * CompareDetailView already derives from the same live check, per page).
+ */
+async function budgetedComparePairs(): Promise<string[]> {
   if (sitemapCache) return sitemapCache;
   const curated = await curatedComparePairs();
   const curatedSet = new Set(curated);
   const genericBudget = Math.max(0, COMPARE_PAIR_INDEX_BUDGET - curated.length);
-  sitemapCache = (await comparePairSlugs())
-    .filter((slug) => !curatedSet.has(slug))
-    .slice(0, genericBudget);
+  sitemapCache = (await comparePairSlugs()).filter((slug) => !curatedSet.has(slug)).slice(0, genericBudget);
   return sitemapCache;
+}
+
+/**
+ * What the SITEMAP advertises: the budgeted corpus minus the pairs whose page will answer
+ * `noindex` today. Deliberately NOT memoised — the whole point is that it tracks the live gate,
+ * and it is cheap: the upstream probe inside carries its own 30-minute revalidate, so repeated
+ * calls cost one array filter. The category memo in sitemap-source.ts (15 min) is what bounds how
+ * often this actually runs during a crawl.
+ */
+export async function sitemapComparePairs(): Promise<string[]> {
+  // The filter runs AFTER the budget so the budget still means "the 30k pairs we would index if
+  // the data allowed" — a city going dark must not pull unrelated pairs in from below the cut.
+  return await pairsWithLiveData(await budgetedComparePairs());
 }
 
 /** Is this compare slug part of the indexable set (→ allow indexing + in the sitemap)? */
@@ -530,7 +603,10 @@ export async function isIndexableComparePair(slug: string): Promise<boolean> {
   if (!SHOWCASE_PAIRS.includes(slug) && comparePairSlug(a, b) !== slug) return false;
   if (slug in SHOWCASE_CANONICAL) return false;
   if (!indexablePairSet) {
-    indexablePairSet = new Set([...(await sitemapComparePairs()), ...(await curatedComparePairs())]);
+    // The BUDGETED corpus, not the live-filtered sitemap list: this set decides the page's
+    // canonical target, and a canonical must not flicker with an upstream's availability. The
+    // live half of indexability stays where it was — compareDataAvailable() in the metadata gate.
+    indexablePairSet = new Set([...(await budgetedComparePairs()), ...(await curatedComparePairs())]);
   }
   return indexablePairSet.has(slug);
 }

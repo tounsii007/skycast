@@ -37,13 +37,19 @@ const EDGE_TTL_S = 86400;
  * is `proxy_cache` in deploy/nginx.conf. A query string does not get around it either: the cache
  * key there is `$uri` alone.
  *
- * Only `news` shortens the window, and only because its membership is a live gate rather than a
- * deploy-time list: `indexableNewsSlugs` advertises a topic exactly while that topic has a usable
- * ranking, recomputed hourly. On 2026-08-28 the served chunk listed 401 URLs against a fresh
- * render's 381, and the 20 it had outlived were dust and harmattan topics whose events had passed
- * — every one of them serving `noindex` while the sitemap still promised it. That is the
- * "Submitted URL marked noindex" class the gate was built to end, reintroduced purely by a
- * day-long cache in front of an hour-long truth.
+ * Two categories shorten the window, and both for the same reason: their membership is a live gate
+ * rather than a deploy-time list, so a day-long cache in front of it reintroduces exactly the
+ * "Submitted URL marked noindex" class the gates were built to end.
+ *
+ *   • `news` — `indexableNewsSlugs` advertises a topic exactly while it has a usable ranking,
+ *     recomputed hourly. On 2026-08-28 the served chunk listed 401 URLs against a fresh render's
+ *     381, and the 20 it had outlived were dust and harmattan topics whose events had passed.
+ *   • `compare` — `sitemapComparePairs` now drops a pair when either city has no live brief, the
+ *     same question CompareDetailView asks per page. Measured the same day, BEFORE that gate
+ *     existed: 55 of 120 sampled compare URLs served `noindex`, ~46% of 10.283 URLs. Three chunks
+ *     re-rendering hourly is cheap here — the pair corpus is memoised for the process and the
+ *     availability probe carries its own 30-minute revalidate, so an hour's worth of crawling
+ *     shares one upstream sweep.
  *
  * Everything else keeps the day. A structural chunk changes when we deploy, and shortening its
  * window would multiply full re-renders across the ~180 chunks and ~700k URLs behind it for no
@@ -51,7 +57,8 @@ const EDGE_TTL_S = 86400;
  * connection until it 500'd, ten chunks then serving an empty `<urlset>` with a 200) is what that
  * costs when it goes wrong.
  */
-export const edgeTtlForCategory = (category: string): number => (category === "news" ? 3600 : EDGE_TTL_S);
+const LIVE_GATED = new Set(["news", "compare"]);
+export const edgeTtlForCategory = (category: string): number => (LIVE_GATED.has(category) ? 3600 : EDGE_TTL_S);
 
 /**
  * @param sMaxAgeS how long the EDGE may serve this body without re-asking. Shorten it for a chunk
