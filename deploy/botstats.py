@@ -150,6 +150,12 @@ for fn in files:
                 d['api'] += 1
             elif ASSET.match(path):
                 d['asset'] += 1
+            elif status not in ('200', '304'):
+                # Abgewiesen oder fehlgeschlagen — KEIN Seitenaufruf. Ohne diesen Zweig fiel eine
+                # 429 (162 Bytes) durch beide Byte-Schwellen hindurch in die Spalte `Seiten`: am
+                # 28.08.2026 zaehlten so 4.756 gedrosselte Applebot-Requests als ausgelieferte
+                # Seiten, 20.767 statt 16.412. Der Request steht weiter in `Req` und in `403/429`.
+                pass
             elif int(nbytes) < 2000 and status == '200':
                 d['rsc'] += 1
                 d['urls'].add(path)
