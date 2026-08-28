@@ -26,6 +26,13 @@ EXPOSE 8080
 # Heap an das Container-Limit koppeln statt an den Host-RAM (Standard wären 25 %).
 ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75.0"
 # Actuator health ist exponiert (application.yml: include health, info).
-HEALTHCHECK --interval=15s --timeout=5s --start-period=30s --retries=5 \
-  CMD wget -qO- http://127.0.0.1:8080/actuator/health | grep -q '"UP"' || exit 1
+#
+# `wget --timeout` liegt UNTER dem Docker-Timeout, damit die Pruefung sich selbst beendet statt von
+# aussen gekillt zu werden: ein Kill hinterlaesst wget+grep als Waisen, und die sammelte die JVM als
+# PID 1 nie ein (52 Zombies in 27 h, gemessen am 28.08.2026 — siehe `init: true` beim api-Service in
+# docker-compose.yml, das die strukturelle Haelfte des Fixes traegt). Das Docker-Timeout steigt auf
+# 10 s, weil der Host unter Speicherdruck (4 GB im Swap) allein fuer den Prozessstart im Container
+# mehrere Sekunden braucht, waehrend /actuator/health selbst in unter 10 ms antwortet.
+HEALTHCHECK --interval=15s --timeout=10s --start-period=30s --retries=5 \
+  CMD wget --timeout=6 -qO- http://127.0.0.1:8080/actuator/health | grep -q '"UP"' || exit 1
 ENTRYPOINT ["java", "-jar", "app.jar"]

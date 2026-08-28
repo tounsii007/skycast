@@ -128,6 +128,18 @@ services:
       dockerfile: Dockerfile
     image: skycast-api:latest
     logging: *default-logging
+    # tini als PID 1 vor die JVM schieben, damit Waisen geerntet werden.
+    #
+    # Der Healthcheck des Images ist eine Pipe (`wget … | grep -q '"UP"'`). Laeuft eine Pruefung in
+    # den Timeout, killt Docker die Shell — wget und grep ueberleben als Waisen, werden an PID 1
+    # durchgereicht, und PID 1 war die Spring-Boot-JVM, die fremde Kinder nie mit wait() einsammelt.
+    # Gemessen am 28.08.2026: 52 Zombies (26 wget/grep-Paare) in 27 h Containerlaufzeit, ~einer pro
+    # Stunde, und sie verschwinden erst beim Recreate. Nicht der Endpunkt ist schuld (/actuator/health
+    # antwortet in <10 ms), sondern der Host unter Speicherdruck: 6,8 von 7,9 GB belegt, 4 GB im Swap
+    # — dann dauert allein der Prozessstart im Container gelegentlich laenger als der 5-s-Timeout.
+    # `init: true` setzt docker-init (tini) davor; das erntet jede Waise, unabhaengig von der Ursache.
+    # skycast-redis hat denselben Pipe-Healthcheck und null Zombies, weil redis-server selbst erntet.
+    init: true
     volumes:
       - ./logs:/logs
     environment:
