@@ -863,6 +863,37 @@ button.inset-surface:focus-visible {
   }
 }
 
+/* Still-mode for the homepage overview board on phone-sized screens (`data-still` is set by
+   HomeBody; the framer-motion half lives in OverviewMotion).
+
+   Same shape as the reduced-motion block above, and for the same reason it works: every animation
+   the board actually runs ends where it started or ends invisible, so collapsing the duration
+   leaves a correct still frame rather than a frozen half-state. Audited on the board's own
+   classes — `.skeleton::after` finishes at translateX(100%), i.e. off its own box (the plain
+   placeholder tint remains); `.gauge-radar` finishes at rotate(360deg), which is its 0deg start.
+   None of the classes the reduced-motion block has to special-case (`.card-edge-*`, `.sc-geo-pulse`,
+   `.news-*`, `.ns-*`) appear on this page, so none of those fix-ups are needed here.
+
+   `animation-delay` / `transition-delay` are zeroed as well, which the block above does not do: a
+   0.001ms animation behind a 600ms delay still moves something 600ms after paint, and on a board
+   whose cards stagger their reveal that is exactly the visible motion this rule is meant to remove.
+
+   Scoped by attribute rather than by route so it cannot leak: DashboardGate and the metric cards
+   are shared with /hourly-weather and the city views, which keep their motion. */
+@media (max-width: 639.98px) {
+  [data-still="1"],
+  [data-still="1"] *,
+  [data-still="1"] *::before,
+  [data-still="1"] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Visible keyboard focus (WCAG 2.4.7 / 2.4.11). Uses the theme-fixed --focus-ring, NOT
    the weather-reactive accent, so the indicator keeps a guaranteed ≥3:1 contrast on both
    themes regardless of the live conditions (a clear-day gold accent would have failed on

@@ -15,6 +15,7 @@ import {
 import { AlertsCard } from "@/components/dashboard/AlertsCard";
 import { WeatherAlertsOptIn } from "@/components/shell/WeatherAlertsOptIn";
 import { DashboardGate } from "@/components/dashboard/DashboardGate";
+import { OverviewMotion } from "@/components/home/OverviewMotion";
 // Below-the-fold, link-less visual cards are lazy client chunks (see home-lazy) → out of the
 // initial homepage bundle + the initial hydration burst. Same skeleton height, so no layout shift.
 // SunriseSunset + NextHours (#6.3) join StatsChart/Copilot/Travel/WorldMetros here — the deepest
@@ -40,8 +41,12 @@ import type { GeoPlace, Forecast } from "@/lib/types";
  */
 export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; seedPlace?: GeoPlace; seedForecast?: Forecast }) {
   const board = (
+    <OverviewMotion>
     <DashboardGate>
-    <div className="grid content-start gap-3 pb-6 sm:gap-4">
+    {/* `data-still` marks this board for the phone-sized still-mode rule in globals.css; the
+        OverviewMotion wrapper below does the framer-motion half. Both are scoped to the overview
+        deliberately — DashboardGate is shared with /hourly-weather. */}
+    <div data-still="1" className="grid content-start gap-3 pb-6 sm:gap-4">
       <header className="sr-only">
         <h1>{ps(lang, "home.h1")}</h1>
         <p>{ps(lang, "home.intro")}</p>
@@ -146,6 +151,7 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
     <AdMobileBanner />
     </div>
     </DashboardGate>
+    </OverviewMotion>
   );
 
   // Seed the homepage-scoped location + forecast providers with the server-fetched anchor so the
