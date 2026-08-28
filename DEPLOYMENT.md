@@ -291,6 +291,45 @@ ausfallen.
 
 ---
 
+## Crawler-Auswertung aus dem nginx-Log
+
+Drei Skripte in `deploy/`, alle read-only, alle on-demand (kein Dienst, kein Dauer-RAM). Sie
+brauchen `python3-maxminddb` und `/opt/weathervio/geoip/dbip-asn.mmdb` — beides liegt auf dem VPS,
+die GeoIP-Datenbank wird per Cron monatlich erneuert (`geoip-update.sh`, server-local).
+
+```bash
+# Wer hat gecrawlt? Alle Crawler, Requests vs. echte Seitenaufrufe.
+python3 deploy/botstats.py 2026-08-26T22:00:00 2026-08-27T22:00:00 logs/nginx/access-2026-08-2[67].log
+
+# Nur Google, ASN-verifiziert: nach Agent, Stundenverlauf, Top-Ansichten, Antwortzeiten.
+python3 deploy/googleday.py 2026-08-26T22:00:00 2026-08-27T22:00:00 logs/nginx/access-2026-08-2[67].log
+
+# Welche Sitemap-Chunks hat ein Crawler wirklich geholt? (ASN 15169 = Google, 714 = Apple)
+curl -s https://weathervio.com/sitemap.xml | grep -oE '<loc>[^<]+</loc>' \
+  | sed 's#</\?loc>##g; s#https://weathervio.com##' > /tmp/sm_all.txt
+python3 deploy/sitemapreal.py /tmp/sm_all.txt 15169 'Googlebot|GoogleOther' logs/nginx/access-2026-08-2*.log
+```
+
+**Die Serveruhr läuft UTC und liegt 2 h hinter Berlin.** Ein Berliner Kalendertag ist das Fenster
+22:00 UTC des Vortages bis 22:00 UTC — und braucht deshalb BEIDE Logdateien. Wer nur
+`access-<heute>.log` nimmt, verliert die ersten zwei Stunden, und das sind regelmäßig die
+stärksten.
+
+**Nach ASN filtern, nicht nach User-Agent.** Der eigene Warmer (über die öffentliche VPS-IPv6,
+IONOS) und Audit-Läufe vom Heimanschluss senden Googlebot- und Applebot-UAs. Am 27.08.2026 ergab
+dieselbe Sitemap-Auswertung UA-gefiltert 314 von 314 gelesenen Chunks und 305 gedrosselte
+Googlebot-Requests — ASN-gefiltert waren es 202 von 314 und null Drosselungen. Faktor 3, zwei
+falsche Schlüsse. `botstats.py` klassifiziert bewusst nach UA und zeigt die ASN nur als Spalte
+(es soll ja auch Tarnungen sichtbar machen); für belastbare Zahlen die anderen beiden nehmen.
+
+**Nachtests nie mit dem Bot-UA fahren, den man gerade misst** — der eigene `curl` landet im selben
+Log und verfälscht die nächste Auswertung. `-H 'User-Agent: weathervio-seo-audit/1.0'` nehmen.
+
+Weiter server-local (bewusst nicht im Repo, siehe `.git/info/exclude` auf dem VPS): `gcrawl.py`,
+`geostats.py`, `geostats-trend.py`, `backup.sh`, `cert-deploy.sh`, `geoip-update.sh`.
+
+---
+
 ## Wichtige Hinweise
 
 - **Dump/Restore = identische Daten** (inkl. der ~590 000 Fotos, aller Länder-/Namens-Fixes,
