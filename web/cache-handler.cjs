@@ -11,6 +11,11 @@
 // Wired in next.config.ts only when REDIS_URL is set (with cacheMaxMemorySize: 0). See docker-compose
 // `redis` service. Buffers (RSC payloads) survive the JSON round-trip via the type:'Buffer' reviver.
 
+const { gzip, gunzip } = require("node:zlib");
+const { promisify } = require("node:util");
+const gzipAsync = promisify(gzip);
+const gunzipAsync = promisify(gunzip);
+
 const KEY_PREFIX = process.env.ISR_CACHE_PREFIX || "weathervio:isr:";
 const TTL_SECONDS = Number(process.env.ISR_CACHE_TTL_SECONDS) > 0 ? Number(process.env.ISR_CACHE_TTL_SECONDS) : 86_400; // 24 h safety eviction
 const REDIS_URL = process.env.REDIS_URL;
@@ -53,30 +58,82 @@ function redis() {
   }
 }
 
-// Serialization for Redis. Two non-JSON-native types appear in a Next 16 cache entry and MUST be
-// preserved across the round-trip, or the deserialized entry is subtly broken:
-//   • Buffers (the RSC/HTML payloads) → JSON emits { type:'Buffer', data:[...] }, revived below.
+// Serialization for Redis. Three non-JSON-native things appear in a Next 16 cache entry and MUST
+// survive the round-trip, or the deserialized entry is subtly broken:
+//   • Buffers — the HTML and RSC payloads.
 //   • Maps — Next 16's APP_PAGE entry carries `segmentData: Map<string, Buffer>` (the per-segment
 //     RSC prefetch payloads for PPR/segment prefetching). `JSON.stringify(new Map())` yields `{}`,
 //     so without special handling the entry comes back with segmentData as a PLAIN OBJECT and Next
 //     throws `q.segmentData.get is not a function` on EVERY `?_rsc=` segment-prefetch request (a 500
-//     flood + wasted renders). The in-memory fallback never hit this because it stores the entry object
-//     as-is (no serialization). Tag each Map on write and rebuild it on read; the reviver runs
-//     bottom-up so the Buffer values inside the Map are already revived when the Map is reconstructed.
-const encode = (entry) =>
-  JSON.stringify(entry, (_k, v) => {
-    if (v instanceof Map) return { __t: "Map", e: Array.from(v.entries()) };
-    if (v instanceof Set) return { __t: "Set", e: Array.from(v.values()) };
-    return v;
-  });
-const decode = (str) =>
-  JSON.parse(str, (_k, v) => {
-    if (!v || typeof v !== "object") return v;
-    if (v.type === "Buffer" && Array.isArray(v.data)) return Buffer.from(v.data);
-    if (v.__t === "Map" && Array.isArray(v.e)) return new Map(v.e);
-    if (v.__t === "Set" && Array.isArray(v.e)) return new Set(v.e);
-    return v;
-  });
+//     flood + wasted renders). The in-memory fallback never hit this because it stores the entry
+//     object as-is (no serialization).
+//   • Sets — same treatment, for the same reason.
+//
+// WHY THIS IS NOT PLAIN JSON.stringify ANY MORE (measured 28.08.2026 against the live entry of
+// /el/weather/bangladesh/jessore, 1,510 KB of payload):
+//
+//   JSON.stringify(entry)            5,330 KB   279 ms   ← what this handler used to do
+//   pack() → base64 JSON             2,013 KB     5 ms
+//   pack() → base64 JSON → gzip -1     519 KB    18 ms   ← 10.3× smaller, 15× cheaper
+//
+// The old cost came from Buffer.prototype.toJSON: JSON.stringify runs it BEFORE any replacer can
+// intervene, so every payload byte first became an element of a 1.5-million-entry JS array and then
+// a decimal number with a comma — roughly 4.2 bytes of JSON per byte of page, built in 279 ms of
+// blocking event loop on every single ISR write. Redis held 3,144 pages in 1.5 GB and evicted
+// 2,200,403 keys for 545,679 hits (18 % hit rate); the working set never had a chance to fit.
+//
+// So pack() replaces the Buffers with base64 BEFORE stringify (toJSON never runs), and the result is
+// gzipped — level 1 because this sits on every write and the box is CPU-bound; level 6 buys 12.4×
+// instead of 10.3× for twice the time. gzip/gunzip run on the libuv threadpool, off the event loop.
+//
+// READ STAYS BACKWARDS COMPATIBLE: entries written by the old handler are still in Redis under the
+// same keys. decode() sniffs the gzip magic bytes and otherwise parses plain UTF-8 JSON, and unpack()
+// still understands the legacy { type:'Buffer', data:[...] } shape. No key-prefix bump, no cold
+// start; the old entries simply age out.
+
+/** Deep copy with Buffers/Maps/Sets replaced by JSON-safe markers. Runs BEFORE JSON.stringify so
+ *  Buffer.prototype.toJSON (the number-array blow-up) is never reached. */
+function pack(v) {
+  if (Buffer.isBuffer(v)) return { __t: "B", d: v.toString("base64") };
+  // A Date used to be flattened to its ISO string by JSON.stringify's own toJSON call — keep that
+  // exact behaviour rather than turning it into `{}` (Object.keys of a Date is empty).
+  if (v instanceof Date) return v.toISOString();
+  if (v instanceof Map) return { __t: "Map", e: Array.from(v, ([k, x]) => [pack(k), pack(x)]) };
+  if (v instanceof Set) return { __t: "Set", e: Array.from(v, pack) };
+  if (Array.isArray(v)) return v.map(pack);
+  if (v && typeof v === "object") {
+    const out = {};
+    for (const k of Object.keys(v)) out[k] = pack(v[k]);
+    return out;
+  }
+  return v;
+}
+
+/** Inverse of pack(), and the legacy reader: `{ type:'Buffer', data:[…] }` is what entries written
+ *  before this change look like. */
+function unpack(v) {
+  if (!v || typeof v !== "object") return v;
+  if (Array.isArray(v)) return v.map(unpack);
+  if (v.__t === "B" && typeof v.d === "string") return Buffer.from(v.d, "base64");
+  if (v.type === "Buffer" && Array.isArray(v.data)) return Buffer.from(v.data);
+  if (v.__t === "Map" && Array.isArray(v.e)) return new Map(v.e.map(([k, x]) => [unpack(k), unpack(x)]));
+  if (v.__t === "Set" && Array.isArray(v.e)) return new Set(v.e.map(unpack));
+  const out = {};
+  for (const k of Object.keys(v)) out[k] = unpack(v[k]);
+  return out;
+}
+
+const GZIP_MAGIC_0 = 0x1f;
+const GZIP_MAGIC_1 = 0x8b;
+
+const encode = (entry) => gzipAsync(JSON.stringify(pack(entry)), { level: 1 });
+const decode = async (buf) => {
+  const json =
+    buf.length > 1 && buf[0] === GZIP_MAGIC_0 && buf[1] === GZIP_MAGIC_1
+      ? (await gunzipAsync(buf)).toString("utf8")
+      : buf.toString("utf8"); // written by the pre-gzip handler
+  return unpack(JSON.parse(json));
+};
 
 module.exports = class CacheHandler {
   constructor(options) {
@@ -87,8 +144,9 @@ module.exports = class CacheHandler {
     const r = redis();
     if (r) {
       try {
-        const raw = await r.get(KEY_PREFIX + key);
-        if (raw != null) return decode(raw);
+        // getBuffer, not get: the value is gzip — a utf8 string round-trip would corrupt it.
+        const raw = await r.getBuffer(KEY_PREFIX + key);
+        if (raw != null) return await decode(raw);
         return null;
       } catch {
         /* fall through to memory */
@@ -103,7 +161,7 @@ module.exports = class CacheHandler {
     const r = redis();
     if (!r) return;
     try {
-      await r.set(KEY_PREFIX + key, encode(entry), "EX", TTL_SECONDS);
+      await r.set(KEY_PREFIX + key, await encode(entry), "EX", TTL_SECONDS);
       const tags = entry.tags;
       if (tags && tags.length) {
         const pipe = r.pipeline();
@@ -156,3 +214,7 @@ module.exports = class CacheHandler {
 
   resetRequestCache() {}
 };
+
+// Exported for the guard test (cache-handler.codec.test.ts) — not part of the Next cacheHandler
+// contract, which only reads the class itself.
+module.exports.__codec = { pack, unpack, encode, decode };
