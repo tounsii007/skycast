@@ -163,13 +163,32 @@ const NEWS_TOPICS = ["heatwave-europe", "cold-snap-europe", "storm-germany", "ai
 // category until it restarted. Fifteen minutes: long enough that a crawl of all ~90 chunks shares
 // one computation, short enough that a warmed topic is advertised within the same hour.
 const CATEGORY_MEMO_MS = 15 * 60 * 1000;
+
+// ... mit EINER Ausnahme: ein leeres News-Ergebnis darf keine fuenfzehn Minuten gelten.
+//
+// Genau dieser Fall trat am 28.08.2026 nach dem Deploy ein. Die frisch gestarteten Replicas
+// berechneten die Kategorien, bevor der Warmer die ersten `lg:news-rank:*`-Zeiger geschrieben
+// hatte — also mit null indexierbaren Themen — und hielten dieses Ergebnis fest. news-0.xml
+// antwortete deshalb eine Viertelstunde lang mit 503 (dem Guard, der eine leere Sitemap gar
+// nicht erst ausliefert), obwohl die Zeiger nach zwei Minuten da waren. Erst nach Ablauf des
+// Memos erschienen alle 401 Themen.
+//
+// Kein Memo waere die falsche Antwort: ein Crawl geht ueber ~90 Chunks, und die News-Pruefung
+// kostet einen Cache-Lookup je Thema. Deshalb ein KURZES Fenster — lang genug, dass eine
+// Chunk-Serie nicht 401 Lookups pro Anfrage wiederholt, kurz genug, dass das Fehlerfenster nach
+// einem Neustart Sekunden dauert statt einer Viertelstunde.
+const EMPTY_NEWS_MEMO_MS = 30 * 1000;
 let cachedCategories: Promise<SitemapCategory[]> | null = null;
 let cachedCategoriesAt = 0;
+// Ab wann `cachedCategories` als abgelaufen gilt — normalerweise CATEGORY_MEMO_MS, beim leeren
+// News-Ergebnis das kurze Fenster.
+let cachedCategoriesTtl = CATEGORY_MEMO_MS;
 
 /** TEST ONLY: drop the category memo so a case can observe a changed input. */
 export function __resetCategoryMemo(): void {
   cachedCategories = null;
   cachedCategoriesAt = 0;
+  cachedCategoriesTtl = CATEGORY_MEMO_MS;
 }
 // The subset of EN paths that have /<lang>/ variants — these entries carry hreflang
 // <xhtml:link> alternates instead of being emitted as N separate localized URLs.
@@ -187,10 +206,32 @@ let cachedLocalizedTwinSlugs: Set<string> | null = null;
 // whole build/revalidation shares one computation.
 function buildCategories(): Promise<SitemapCategory[]> {
   const now = Date.now();
-  if (cachedCategories && now - cachedCategoriesAt < CATEGORY_MEMO_MS) return cachedCategories;
+  if (cachedCategories && now - cachedCategoriesAt < cachedCategoriesTtl) return cachedCategories;
   cachedCategoriesAt = now;
-  cachedCategories = computeCategories();
-  return cachedCategories;
+  cachedCategoriesTtl = CATEGORY_MEMO_MS;
+  const pending = computeCategories();
+  cachedCategories = pending;
+  pending.then(
+    (cats) => {
+      // Leeres News-Ergebnis: nur kurz halten (siehe EMPTY_NEWS_MEMO_MS).
+      if (cachedCategories === pending && newsIsEmpty(cats)) cachedCategoriesTtl = EMPTY_NEWS_MEMO_MS;
+    },
+    // Ein abgelehntes Promise NICHT behalten: sonst antwortet jede Sitemap-Anfrage eine
+    // Viertelstunde lang mit demselben Fehler, auch wenn die Ursache nach Sekunden weg ist.
+    () => {
+      if (cachedCategories === pending) {
+        cachedCategories = null;
+        cachedCategoriesAt = 0;
+      }
+    },
+  );
+  return pending;
+}
+
+/** Hat die News-Kategorie kein einziges Thema? Der Zustand einer kalten Replica. */
+function newsIsEmpty(cats: readonly SitemapCategory[]): boolean {
+  const news = cats.find((c) => c.key === "news");
+  return !news || news.build().length === 0;
 }
 
 async function computeCategories(): Promise<SitemapCategory[]> {

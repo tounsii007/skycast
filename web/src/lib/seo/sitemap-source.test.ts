@@ -364,6 +364,40 @@ describe("sitemapHreflang — localizable set branch (dataset)", () => {
     __resetCategoryMemo();
   });
 
+  it("haelt ein LEERES News-Ergebnis nur kurz fest, ein volles die ganze Viertelstunde", async () => {
+    // Der Fall vom 28.08.2026: nach dem Deploy berechneten die frischen Replicas die Kategorien,
+    // bevor der Warmer den ersten `lg:news-rank:*`-Zeiger geschrieben hatte. Das leere Ergebnis
+    // galt dann fuenfzehn Minuten, und news-0.xml antwortete so lange mit 503 — obwohl die Zeiger
+    // nach zwei Minuten da waren.
+    __clearKvMem();
+    __resetCategoryMemo();
+    const t0 = Date.UTC(2026, 7, 28, 12, 0, 0);
+    const clock = vi.spyOn(Date, "now").mockReturnValue(t0);
+    try {
+      const kalt = (await nonCityPaths()).filter((p) => p.startsWith("/weather-news/"));
+      expect(kalt, "kalter Cache → nichts anbieten").toEqual([]);
+
+      // Der Warmer schreibt den Zeiger, eine halbe Minute spaeter fragt der naechste Crawl an.
+      const rows = Array.from({ length: NEWS_MIN_ROWS }, (_, i) => ({ name: `City ${i}`, value: 20 + i }));
+      await cacheSet(`lg:${newsRankingKey("storm-hessen")}`, { at: "2026-08-28T00:00:00.000Z", value: rows }, 3600);
+      clock.mockReturnValue(t0 + 31_000);
+      const nachher = (await nonCityPaths()).filter((p) => p.startsWith("/weather-news/"));
+      expect(nachher, "nach dem kurzen Fenster neu gerechnet").toContain("/weather-news/storm-hessen");
+
+      // Gegenprobe: das nicht-leere Ergebnis gilt wieder die volle Viertelstunde. Ein zweiter
+      // Zeiger, 31 s spaeter gesetzt, darf NICHT sofort auftauchen — sonst rechnete jede einzelne
+      // Chunk-Anfrage eines Crawls die Kategorien neu.
+      await cacheSet(`lg:${newsRankingKey("heatwave-hessen")}`, { at: "2026-08-28T00:00:00.000Z", value: rows }, 3600);
+      clock.mockReturnValue(t0 + 62_000);
+      const gemerkt = (await nonCityPaths()).filter((p) => p.startsWith("/weather-news/"));
+      expect(gemerkt, "volles Ergebnis bleibt gemerkt").not.toContain("/weather-news/heatwave-hessen");
+    } finally {
+      clock.mockRestore();
+      __clearKvMem();
+      __resetCategoryMemo();
+    }
+  });
+
   it("gates a Bundesland news topic to en + de + x-default (not the full news cluster)", async () => {
     const alt = await sitemapHreflang("/weather-news/storm-hessen", URL);
     expect(Object.keys(alt ?? {}).sort()).toEqual(["de", "en", "x-default"]);
