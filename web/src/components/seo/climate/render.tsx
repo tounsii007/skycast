@@ -6,7 +6,7 @@
 import type { Metadata } from "next";
 import type { ReactElement } from "react";
 import { notFound } from "next/navigation";
-import { resolveCityLoose } from "@/lib/db/seo";
+import { resolveCityLooseAny } from "@/lib/seo/resolve-city-server";
 import { countryName } from "@/lib/seo/place-format";
 import { citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { getClimateProjectionCached } from "@/lib/seo/climate-projection-cached";
@@ -22,7 +22,14 @@ import {
 /** Metadata for a sub-page in `lang`. Resolves the city + projection once (React-cached, so
  *  the render reuses them) and localises the title/description. */
 export async function climateChangeMetadata(seg: SubSeg, slug: string, lang: string): Promise<Metadata> {
-  const r = await resolveCityLoose([slug]);
+  // Deliberately resolveCityLooseAny, not the bare resolveCityLoose: the bare store lookup has NO
+  // recovery chain, so it 404s on everything the other verticals recover — a country slug the store
+  // spells differently, a curated travel destination, a reverse-geocoded admin name, and the retired
+  // numeric dedup suffix. Measured 28.08.2026 after the v1.23.66 deploy:
+  // /weather-history/denmark/avedore-5 and /uv-index/denmark/avedore-5 both answered 200 while
+  // /climate/brondbyvester-2 and /climate/frederiksberg-4 stayed 404 — GSC lists exactly those two
+  // shapes under "Nicht gefunden (404)". Same lesson as v1.20.37 (faq + outdoor-weather).
+  const r = await resolveCityLooseAny([slug]);
   if (!r) return { title: "Climate change — location not found" };
   const proj = await getClimateProjectionCached(r.city.lat, r.city.lon);
   const has = hasProjectionData(proj);
@@ -33,7 +40,7 @@ export async function climateChangeMetadata(seg: SubSeg, slug: string, lang: str
 
 /** Render a sub-page in `lang`. Un-prefixed (en) and /<lang>/ routes both call this. */
 export async function renderClimateChange(seg: SubSeg, slug: string, lang: string): Promise<ReactElement> {
-  const r = await resolveCityLoose([slug]);
+  const r = await resolveCityLooseAny([slug]);
   if (!r) notFound();
   const { city } = r;
   const country = countryName(city.countryCode);

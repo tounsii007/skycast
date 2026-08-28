@@ -8,6 +8,8 @@ import type { Climate } from "@/lib/climate";
 // the typical-year threshold days, the warming trend and the FAQ — plus the graceful fallback when
 // there is no usable climate data, and that a localized language renders NATIVE copy.
 
+// resolveCityLooseAny, not resolveCityLoose: the view moved to the resolver WITH the recovery
+// chain (v1.23.67), so the mock has to sit on the same module the component imports.
 const resolveCityLoose = vi.hoisted(() => vi.fn());
 const getClimateCached = vi.hoisted(() => vi.fn());
 const hasClimateData = vi.hoisted(() => vi.fn());
@@ -17,7 +19,7 @@ const hasClimateData = vi.hoisted(() => vi.fn());
 // failing every test in the file. Stub it like the other server children below; the component has
 // its own coverage.
 vi.mock("@/components/seo/NearbyInView", () => ({ NearbyInView: () => null }));
-vi.mock("@/lib/db/seo", () => ({ resolveCityLoose }));
+vi.mock("@/lib/seo/resolve-city-server", () => ({ resolveCityLooseAny: resolveCityLoose }));
 vi.mock("@/lib/seo/climate-cached", () => ({ getClimateCached }));
 vi.mock("@/lib/seo/climate-quality", () => ({ hasClimateData }));
 vi.mock("@/lib/place-i18n", () => ({

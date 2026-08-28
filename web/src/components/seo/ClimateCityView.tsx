@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
-import { resolveCityLoose } from "@/lib/db/seo";
+import { resolveCityLooseAny } from "@/lib/seo/resolve-city-server";
 import { getClimateCached } from "@/lib/seo/climate-cached";
 import { hasClimateData } from "@/lib/seo/climate-quality";
 import type { ClimateRecord } from "@/lib/climate";
@@ -34,7 +34,14 @@ const fmtDateLoc = (iso: string, bcp: string) => new Date(`${iso}T00:00:00Z`).to
 /** Page metadata for /climate/<city> in `lang`. Indexable pages emit a gated hreflang cluster; a
  *  language with no native copy canonicalises onto the English URL (hasClimateCityLocale). */
 export async function climateCityMetadata(slug: string, lang: PageLang): Promise<Metadata> {
-  const r = await resolveCityLoose([slug]);
+  // Deliberately resolveCityLooseAny, not the bare resolveCityLoose: the bare store lookup has NO
+  // recovery chain, so it 404s on everything the other verticals recover — a country slug the store
+  // spells differently, a curated travel destination, a reverse-geocoded admin name, and the retired
+  // numeric dedup suffix. Measured 28.08.2026 after the v1.23.66 deploy:
+  // /weather-history/denmark/avedore-5 and /uv-index/denmark/avedore-5 both answered 200 while
+  // /climate/brondbyvester-2 and /climate/frederiksberg-4 stayed 404 — GSC lists exactly those two
+  // shapes under "Nicht gefunden (404)". Same lesson as v1.20.37 (faq + outdoor-weather).
+  const r = await resolveCityLooseAny([slug]);
   if (!r) return { title: "Climate — location not found" };
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, k, vars);
   const country = localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode));
@@ -58,7 +65,7 @@ export async function climateCityMetadata(slug: string, lang: PageLang): Promise
 }
 
 export async function ClimateCityView({ slug, lang }: { slug: string; lang: PageLang }) {
-  const r = await resolveCityLoose([slug]);
+  const r = await resolveCityLooseAny([slug]);
   if (!r) notFound();
   const { city } = r;
   const bcp = BCP47[lang];
