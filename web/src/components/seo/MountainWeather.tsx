@@ -26,6 +26,7 @@ import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { mountainSiteParagraph } from "@/lib/seo/mountain-site-facts";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 
@@ -84,6 +85,27 @@ export async function MountainWeather({ city, lang, slug }: { city: City; lang: 
   // The top of the ladder the answer below describes, as this location's model actually reports it.
   const bandAlts = bands.map((b) => b.altitudeM).filter((v): v is number => typeof v === "number");
   const topBandM = bandAlts.length ? Math.max(...bandAlts) : null;
+
+  // What is true of THIS place rather than of mountain pages in general — the freezing level
+  // measured against the GROUND rather than sea level, how fast the column actually cools,
+  // whether the surface wind belongs to the flow above it, where the zero line travels across the
+  // whole week, and how far the days swing. Measured 29.08.2026, 79 % of a mountain page stood
+  // word for word on every other one.
+  //
+  // Silent on every printed value — the freezing level and the elevation each appear three times
+  // already, and every band's height, temperature and wind is in the ladder. Silent too on the
+  // textbook lapse rate, which one variant of the evergreen paragraph below already states.
+  // See lib/seo/mountain-site-facts.
+  const siteStory = mountainSiteParagraph(lang as PageLang, {
+    name: cityName,
+    elevationM: data.elevationM,
+    freezingLevelM: data.freezingLevelM,
+    baseWindKmh: cur.windKmh,
+    baseWindDir: cur.windDir,
+    bands,
+    hourlyFreezingM: data.hours.map((h) => h.freezingLevelM),
+    days: data.days.map((d) => ({ tMaxC: d.tMaxC, tMinC: d.tMinC })),
+  });
 
   const faqs = [
     { q: p("faqQ1", { city: cityName }), a: p("faqA1", { city: cityName, base: m(data.elevationM), freezing: m(freezing) }) },
@@ -149,6 +171,10 @@ export async function MountainWeather({ city, lang, slug }: { city: City; lang: 
       </nav>
 
       <ViewHero view="mountain" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+
+      {/* Server-rendered, so it is in the crawlable HTML: what this COLUMN of air is doing, as
+          opposed to what a mountain page says. See lib/seo/mountain-site-facts. */}
+      {siteStory && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{siteStory}</p>}
 
       {/* Evergreen per-place paragraph — derived from latitude, so it is exact everywhere,
           stable across crawls and genuinely about THIS city. */}
