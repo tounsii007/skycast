@@ -33,6 +33,7 @@ import { CityLiveCards } from "@/components/seo/CityLiveCards";
 import { CityWeatherFallback, type FallbackLabels } from "@/components/seo/CityWeatherFallback";
 import { PrecipBars, TempTrend, HourHeatStrip, WindBars } from "@/components/seo/VariantCharts";
 import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
+import { citySiteParagraph } from "@/lib/seo/city-site-facts";
 import { factsMeta, provenanceText, climateIntroLocalized } from "@/lib/seo/city-page-locales";
 import { ForecastFeedback } from "@/components/seo/ForecastFeedback";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
@@ -520,6 +521,22 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       : climateIntroLocalized(lang, cityLoc, countryLoc, city.lat, city.lon);
   const factsLabels = variant ? null : factsMeta(lang);
   const provenance = variant ? null : provenanceText(lang, cityLoc);
+
+  // Up to two derived sentences about THIS city right now, at most one per family, silent where the
+  // week supports nothing worth saying — which on this pool is the common case, by design.
+  //
+  // This does not replace the evergreen intro above; it adds what that paragraph cannot have. The
+  // intro is stable across crawls on purpose, and that stability is exactly what caps its variety:
+  // measured on 29.08.2026, its 1,080 nominal combinations reduce to about ten distinct
+  // VOCABULARIES once the city name and the coordinates are masked, across 132,000 URLs. Selection
+  // from live data varies per place and per situation. See lib/seo/city-site-facts.
+  const cityStory = variant
+    ? null
+    : citySiteParagraph(lang, {
+        name: cityLoc,
+        hours: fc.hourly,
+        days: fc.daily,
+      });
 
   // Data-driven "information gain": concrete, location-specific insights computed purely
   // from the already-loaded forecast (no extra fetch → CWV-safe). A defined tempSpread means
@@ -1320,6 +1337,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           responsive (prose; the facts grid is 2→3→5 columns by breakpoint). */}
       {climateText && (
         <p data-speakable className="text-sm leading-relaxed text-ink-soft">{climateText}</p>
+      )}
+
+      {cityStory && (
+        <p className="text-sm leading-relaxed text-ink-soft">{cityStory}</p>
       )}
 
       {factsLabels && today && (

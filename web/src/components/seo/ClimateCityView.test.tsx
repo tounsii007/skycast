@@ -99,6 +99,34 @@ describe("ClimateCityView", () => {
     expect(html).toContain("What is the hottest month in Munich?");
   });
 
+  it("renders the derived fact paragraph, and drops it when the data supports nothing", async () => {
+    // The engine and its 34 sentence files can be perfect and still reach no reader if the view
+    // stops calling them. A typecheck cannot see that — an unused import compiles — so the wiring
+    // is pinned here, in the only place that actually renders the component.
+    //
+    // The Munich fixture fires three of the five families: its twelve equal precipitation normals
+    // put a quarter of the year in the wettest quarter (rainEven), its coldest day tops out at
+    // −8 °C (cappedFreezing), and its trend reaches R² 0.6 across 45 years (fitClear). Its degree
+    // days are zeroes, so `load` stays silent — which is the correct behaviour for absent data and
+    // not an oversight in the fixture.
+    getClimateCached.mockResolvedValue(climate());
+    const html = renderToStaticMarkup(await ClimateCityView({ slug: "munich", lang: "en" }));
+    expect(html).toContain("never rose above freezing");
+    expect(html).toContain("R²");
+
+    // And the other half of the contract: silence where there is nothing worth saying. A trend too
+    // short to read, an ordinary rainfall year and a coldest day that is merely cool.
+    const dull = climate();
+    dull.trend = { annualMeans: [], slopePerDecade: 0.42, r2: 0.25, totalChange: 1.9, firstYear: 2010, lastYear: 2024 };
+    dull.monthlyPrecipNormal = [30, 30, 40, 50, 70, 90, 100, 95, 70, 50, 40, 35];
+    dull.coldestDay = rec("1997-01-01", 6);
+    dull.biggestSwing = rec("2011-04-10", 18);
+    getClimateCached.mockResolvedValue(dull);
+    const quiet = renderToStaticMarkup(await ClimateCityView({ slug: "munich", lang: "en" }));
+    expect(quiet).not.toContain("never rose above freezing");
+    expect(quiet).not.toContain("R²");
+  });
+
   it("omits threshold tiles with a sub-1 average (ice/tropical stay if ≥1)", async () => {
     const c = climate();
     c.thresholdNormal = { frost: 0, ice: 0, summer: 40, hot: 8, tropicalNights: 0 };

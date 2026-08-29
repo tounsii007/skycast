@@ -17,6 +17,7 @@ import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/l
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { climateCityParagraph } from "@/lib/seo/climate-city-facts";
 import { FaqList } from "@/components/seo/FaqList";
 import { NearbyInView } from "@/components/seo/NearbyInView";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -149,6 +150,19 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
     { label: p("climate.city.rec.warmestNight"), rec: clim.warmestNight, unit: "°C", accent: ACCENTS.warn },
   ];
 
+  // Up to three derived sentences about THIS city, at most one per family, silent where the data
+  // supports nothing worth saying and in any language without copy. Deliberately blind to every
+  // value printed elsewhere on the page — including the trend's slope and span, which appear twice
+  // over, so only the FIT of that line is available here. See lib/seo/climate-city-facts.
+  const cityStory = climateCityParagraph(lang, {
+    name: cityLoc,
+    degreeDaysNormal: clim.degreeDaysNormal,
+    monthlyPrecipNormal: clim.monthlyPrecipNormal,
+    biggestSwing: clim.biggestSwing,
+    coldestDay: clim.coldestDay,
+    trend: clim.trend,
+  });
+
   const td = clim.thresholdNormal;
   const dayStats = [
     { label: p("climate.city.day.hot"), sub: "max ≥ 30 °C", n: td.hot },
@@ -247,6 +261,8 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
         <h2 className="text-sm font-semibold text-ink">{p("climate.city.avgMonthly")}</h2>
         <div className="mt-3"><AnimatedBars bars={bars} unit="°" height={72} /></div>
       </section>
+
+      {cityStory && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{cityStory}</p>}
 
       {precipAnomalyText && precipPct != null && (
         <section className="rounded-3xl glass p-5" aria-label={p("climate.city.precipHeading")}>
