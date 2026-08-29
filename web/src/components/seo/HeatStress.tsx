@@ -30,6 +30,7 @@ import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { localizedCondition } from "@/lib/weather-codes";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { heatStressSiteParagraph } from "@/lib/seo/heatstress-site-facts";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 
@@ -147,6 +148,20 @@ export async function HeatStress({ city, lang, slug }: { city: City; lang: PageL
     return { level: top, hours: win.filter((hh) => hh.level === top).length };
   })();
 
+  // What is true of THIS place rather than of heat-stress pages in general — how much
+  // evaporative room the air leaves, whether the night gives the load back, when the muggiest
+  // hour falls, whether the forecast days resemble each other, and what the sky is contributing.
+  // Measured 29.08.2026, 76 % of a heat-stress page stood word for word on every other one.
+  // Silent on every tile value, and on the two pairs the FAQ answers already own: the wet-bulb
+  // PEAK with its distance from 35 °C, and a level name with an hour count.
+  // See lib/seo/heatstress-site-facts.
+  const siteStory = heatStressSiteParagraph(lang as PageLang, {
+    name: cityName,
+    hours: data.hours,
+    days: data.days,
+    nowIndex: data.nowIndex,
+  });
+
   const faqs = [
     { q: p("faqQ1", { city: cityName }), a: p("faqA1", { city: cityName, level: levelName(level).toLowerCase(), apparent: deg(cur.apparentC, 0) }) },
     {
@@ -204,6 +219,10 @@ export async function HeatStress({ city, lang, slug }: { city: City; lang: PageL
       </nav>
 
       <ViewHero view="heatstress" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+
+      {/* Server-rendered, so it is in the crawlable HTML: what this PLACE does to a body, as
+          opposed to what a heat-stress page says. See lib/seo/heatstress-site-facts. */}
+      {siteStory && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{siteStory}</p>}
 
       {/* Evergreen per-place paragraph — derived from latitude, so it is exact everywhere,
           stable across crawls and genuinely about THIS city. */}
