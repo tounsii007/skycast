@@ -7,6 +7,7 @@ import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { fireSiteParagraph } from "@/lib/seo/fire-site-facts";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { topCitiesOf } from "@/lib/db/seo";
@@ -119,6 +120,27 @@ export async function FireWeather({ city, lang, slug }: { city: City; lang: Page
     </HoverTip>
   );
 
+  // What is true of THIS site rather than of fire pages in general — when the next wet day lands
+  // and what it brings, which ingredient is actually carrying the rating, the shape of the week,
+  // the gust factor, and what the air is drying fine dead fuels toward. Measured 29.08.2026,
+  // 78 % of a fire page stood word for word on every other one; this is the part that does not.
+  // Silent on the score, today's band, and every raw tile value — all printed already, several
+  // twice. See lib/seo/fire-site-facts.
+  const siteStory = fireSiteParagraph(lang as PageLang, {
+    name: cityName,
+    current: { tempC: cur.tempC, rhPct: cur.rhPct, windKmh: cur.windKmh, gustKmh: cur.gustKmh },
+    days: data.days,
+    // The five band names the page already translates, handed over rather than duplicated into a
+    // second dictionary that would then have to be kept in sync with this one.
+    bandNames: {
+      low: p("danger.low"),
+      moderate: p("danger.moderate"),
+      high: p("danger.high"),
+      veryHigh: p("danger.veryHigh"),
+      extreme: p("danger.extreme"),
+    },
+  });
+
   // Evergreen, per-place context (place-sun-geometry.ts) — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("fire", lang as never, city);
 
@@ -141,6 +163,10 @@ export async function FireWeather({ city, lang, slug }: { city: City; lang: Page
       {/* Evergreen per-place paragraph — derived from latitude, so it is exact everywhere,
           stable across crawls and genuinely about THIS city. */}
       {sunContext && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{sunContext}</p>}
+
+      {/* Server-rendered, so it is in the crawlable HTML: what this SITE does, as opposed to
+          what a fire page says. See lib/seo/fire-site-facts. */}
+      {siteStory && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{siteStory}</p>}
 
       {/* ── Danger gauge ────────────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>

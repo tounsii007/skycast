@@ -12,6 +12,11 @@ import {
 import { FARMING_SITE_FACT_DATA } from "./farming-site-facts-locales";
 import { TRANSLATION_LANGS } from "./i18n-seo";
 
+/** The engine writes the no-break space into the VALUE, so a translator never has to remember it.
+ *  Spelled as an escape rather than typed: the two spaces are indistinguishable in a diff, and a
+ *  plain one would make this file assert the opposite of what it means to. */
+const NB = "\u00a0";
+
 const temps = (t18: number | null, t54: number | null) => [
   { depthCm: 0, tempC: 14 },
   { depthCm: 6, tempC: 13 },
@@ -60,7 +65,7 @@ describe("farming site facts", () => {
     expect(kinds(site({ soilTemps: temps(9, 15) }))).toContain("soilWarmStoreBelow");
     // The sentence names the SIZE of the gap, never the two readings — both are already bars.
     const f = farmingSiteFacts("en", site({ soilTemps: temps(15, 9) })).find((x) => x.kind === "soilWarmingDown")!;
-    expect(f.vars.gap).toBe("6.0 °C"); // the no-break space belongs to the VALUE, not the template
+    expect(f.vars.gap).toBe(`6.0${NB}°C`); // the no-break space belongs to the VALUE, not the template
   });
 
   it("says nothing about the soil profile when the gap is inside the model's own noise", () => {
@@ -89,7 +94,7 @@ describe("farming site facts", () => {
     // 0.18 m³/m³ over the 54 cm deep band is 97 mm — a quantity a grower can act on, and one that
     // appears nowhere else on the page. The five band fractions themselves are all on screen.
     const f = farmingSiteFacts("en", site({ soilMoisture: bands(0.2, 0.12, 0.3) })).find((x) => x.kind === "dryTopChargedStore")!;
-    expect(f.vars.extra).toBe("97 mm");
+    expect(f.vars.extra).toBe(`97${NB}mm`);
   });
 
   // ── storage ───────────────────────────────────────────────────────────────

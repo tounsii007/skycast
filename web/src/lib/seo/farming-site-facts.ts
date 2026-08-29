@@ -251,8 +251,8 @@ export function farmingSiteFacts(lang: PageLang, s: FarmingSite): Fact[] {
   const n = (v: number, digits = 0) => latinNumber(tag, v, digits);
   // The no-break space belongs to the VALUE, not to the sentence template — that way a translator
   // never has to remember it, and typography.guard.test.ts stays happy in all 34 languages.
-  const degC = (v: number) => `${n(v, 1)} °C`;
-  const mm = (v: number) => `${n(Math.round(v))} mm`;
+  const degC = (v: number) => `${n(v, 1)}\u00a0°C`;
+  const mm = (v: number) => `${n(Math.round(v))}\u00a0mm`;
   // 28 of the 34 set a no-break space before the percent sign, six set none. See lib/units.
   const pct = (v: number) => fmtPercent(Math.round(v * 100), tag);
 
