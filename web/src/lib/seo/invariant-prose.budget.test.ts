@@ -89,7 +89,22 @@ const BUDGET: Record<string, [words: number, sharePct: number]> = {
   // is present and the rendered audit asks whether the TEXT differs. A fifty-word answer with one
   // {coolMonth} in it counts as fully place-specific here and as boilerplate there. The rendered
   // measurement is the one that is right; this ledger is the cheap early warning, not the verdict.
-  climate: [65, 16],
+  //
+  // THE PERCENTAGE ROSE FROM 16 TO 17 AND THAT IS NOT A REGRESSION. Two FAQ answers ended with a
+  // sentence describing something the page does not render — `rainA` promised a monthly chart
+  // plotting rainfall beside temperature, when the chart is built from monthlyTempNormal alone and
+  // labelled "°"; `hotDaysA` promised frost, tropical-night and ice tiles that `.filter(d.n >= 1)`
+  // removes, and a city with ice days essentially never has tropical nights, so the sentence naming
+  // all three was false almost everywhere. Both were dropped in all 34 languages, and both carried
+  // placeholders — so 46 PLACE-SPECIFIC words left the corpus and the ratio moved without a single
+  // invariant word being added. The word budget, 65, is what actually guards against new
+  // boilerplate, and it is untouched: this ledger's first number did not move at all.
+  //
+  // The 65 is one key, `climate.city.methodology`. Half of it (the ERA5-via-Open-Meteo provenance)
+  // restates `climate.city.footer` on the same page and could move to the hub the way the CMIP6
+  // methodology already has — see ClimateMethodology.tsx, which took 113 words off ~7.9k pages.
+  // That is the way to earn a lower number here, and it is not done yet.
+  climate: [65, 17],
   summit: [61, 30],
   // Was [31, 100] — the four `records.faq.*A` answers were invisible under the old key pattern.
   records: [57, 44],
