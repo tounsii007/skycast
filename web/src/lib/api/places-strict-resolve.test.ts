@@ -29,6 +29,28 @@ describe("resolveCity — 'no answer' is not 'no such place'", () => {
     await expect(resolveCity(["germany", "nowhere-at-all"])).resolves.toBeNull();
   });
 
+  it("returns null when the store ANSWERS 400 (die Segmente ergeben keinen Ortspfad)", async () => {
+    // Der Fall vom 29.08.2026: /weather/australia/sydney/_next/x.js. Der Store lehnt die Segmente
+    // mit 400 ab — eine Aussage ueber die Anfrage, nicht ueber ihn selbst. Vorher wurde daraus ein
+    // PlaceStoreUnavailableError und am Ende ein HTTP 500; Crawler lasen das als "Serverproblem,
+    // komm wieder" und holten die URL erneut. Fuer einen Pfad, den es nie geben wird, ist 404 die
+    // einzig richtige Antwort.
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("", { status: 400 })));
+    const { resolveCity } = await loadPlaces();
+    await expect(resolveCity(["australia", "sydney", "_next", "x.js"])).resolves.toBeNull();
+  });
+
+  it("fragt bei 400 NICHT ein zweites Mal nach", async () => {
+    // Der Wiederholungsversuch existiert fuer Antworten, die beim naechsten Mal anders ausfallen
+    // koennen (429, 5xx). Eine abgelehnte Anfrage faellt beim zweiten Mal genauso aus — der
+    // Versuch waere ein zweiter Backend-Aufruf ohne jede Aussicht.
+    const fetchMock = vi.fn(async () => new Response("", { status: 400 }));
+    vi.stubGlobal("fetch", fetchMock);
+    const { resolveCity } = await loadPlaces();
+    await expect(resolveCity(["australia", "sydney", "_next", "x.js"])).resolves.toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
   it("returns the place when the store answers 200", async () => {
     const place = { name: "Exton", countryCode: "GB", lat: 52.6, lon: -0.6, pop: 607 };
     vi.stubGlobal("fetch", vi.fn(async () => Response.json(place)));

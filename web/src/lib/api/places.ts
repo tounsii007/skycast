@@ -91,6 +91,19 @@ function qs(params?: Query): string {
  *  that exist — Exton/GB, Makilala/PH, Vatra Dornei/RO and 95 more, all present in the DB with
  *  real populations. A 404 tells Google to DROP the URL; a 5xx tells it to come back. Only the
  *  caller can pick the right one, and only if it is told which failure it hit. */
+/** Statuscodes, die etwas ueber die ANFRAGE sagen und nichts ueber den Store.
+ *
+ *  404 ist die "kein solcher Ort"-Antwort der resolve-Endpunkte. 400 ebenso — nur eine Stufe
+ *  frueher: die Segmente ergeben schon keinen Ortspfad. Genau das lieferte der Store fuer
+ *  /weather/australia/sydney/_next/x.js, und weil hier nur die 404 stand, wurde daraus ein
+ *  PlaceStoreUnavailableError und am Ende ein HTTP 500 (gemessen 29.08.2026). Ein 500 sagt einem
+ *  Crawler "Serverproblem, komm wieder", ein 404 sagt "gibt es nicht" — fuer eine URL, die es
+ *  nie geben wird, ist nur das zweite richtig.
+ *
+ *  Der Store ist in beiden Faellen kerngesund; er hat geantwortet. Nur 5xx, 429 und ein
+ *  ausgebliebenes Antwortpaket duerfen als Stoerung gelten. */
+const REQUEST_IS_WRONG = new Set([400, 404]);
+
 export class PlaceStoreUnavailableError extends Error {
   constructor(readonly path: string, options?: { cause?: unknown }) {
     super(`place store unavailable: ${path}`, options);
@@ -129,7 +142,7 @@ async function get<T>(
     if (strict) throw new PlaceStoreUnavailableError(path, { cause: e });
     return null;
   }
-  if (!res.ok && res.status !== 404) {
+  if (!res.ok && !REQUEST_IS_WRONG.has(res.status)) {
     // NEXT CACHES FAILURES TOO. `next: { revalidate }` above stores whatever the store answered —
     // a 429 or 5xx included — and serves it for the full revalidate window WITHOUT asking again.
     // A transient burst (the rate limiter tripping while a fresh container warms up) therefore
@@ -162,9 +175,10 @@ async function get<T>(
     }
   }
   if (!res.ok) {
-    // 404 is the resolve endpoints' "not found" and stays a null even in strict mode; a 5xx or a
-    // proxy error means the store is unwell and must not be read as an empty result.
-    if (strict && res.status !== 404) throw new PlaceStoreUnavailableError(`${path} → ${res.status}`);
+    // 404/400 sind Antworten ueber die Anfrage und bleiben auch strikt ein null (siehe
+    // REQUEST_IS_WRONG); ein 5xx oder Proxy-Fehler heisst, der Store ist unwohl, und darf nicht
+    // als leeres Ergebnis gelesen werden.
+    if (strict && !REQUEST_IS_WRONG.has(res.status)) throw new PlaceStoreUnavailableError(`${path} → ${res.status}`);
     return null;
   }
   try {
