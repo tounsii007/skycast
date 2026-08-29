@@ -879,8 +879,13 @@ for (const entry of [...REGION_EXONYMS, ...EU_REGION_EXONYMS]) {
 // "… Governorate", "Emirate of …") — stripped so a region named after its capital
 // can reuse the (vetted) city exonym table, e.g. "Riyadh Region" → "Riyadh" → الرياض,
 // "Cairo Governorate" → "Cairo" → القاهرة, "Isfahan Province" → "Isfahan" → اصفهان.
-const REGION_SUFFIX = /\s+(Region|Province|Governorate|Emirate|District|Prefecture|County|State|Oblast|Voivodeship|Metropolitan City)$/i;
-const REGION_PREFIX = /^(Emirate of|Governorate of|Province of|Muhafazat|Mintaqat|(?:Free )?State of|Region of|Autonomous Community of)\s+/i;
+// `Municipality`, `novads` (lettisch) und `Rajons` kamen dazu, als der Navigationspfad in
+// Slowenien und Lettland auffiel: die Ortsdatenbank fuehrt dort "Aizkraukle Municipality" und
+// "Madonas novads", also den Ortsnamen MIT englischem bzw. lettischem Verwaltungswort. Ohne
+// diese drei findet der Lookup den nackten Namen nicht, und auf einer japanischen Stadtseite
+// stand "スロベニア / Urban Municipality of Maribor / Maribor".
+const REGION_SUFFIX = /\s+(Region|Province|Governorate|Emirate|District|Prefecture|County|State|Oblast|Voivodeship|Metropolitan City|Municipality|novads|Rajons)$/i;
+const REGION_PREFIX = /^(Emirate of|Governorate of|Province of|Muhafazat|Mintaqat|(?:Free )?State of|Region of|Autonomous Community of|(?:Urban |City )?Municipality of)\s+/i;
 
 /**
  * Localized admin1/region name for the active language. Tries, in order: the
