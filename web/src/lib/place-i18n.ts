@@ -884,8 +884,10 @@ for (const entry of [...REGION_EXONYMS, ...EU_REGION_EXONYMS]) {
 // "Madonas novads", also den Ortsnamen MIT englischem bzw. lettischem Verwaltungswort. Ohne
 // diese drei findet der Lookup den nackten Namen nicht, und auf einer japanischen Stadtseite
 // stand "スロベニア / Urban Municipality of Maribor / Maribor".
-const REGION_SUFFIX = /\s+(Region|Province|Governorate|Emirate|District|Prefecture|County|State|Oblast|Voivodeship|Metropolitan City|Municipality|novads|Rajons)$/i;
-const REGION_PREFIX = /^(Emirate of|Governorate of|Province of|Muhafazat|Mintaqat|(?:Free )?State of|Region of|Autonomous Community of|(?:Urban |City )?Municipality of)\s+/i;
+const REGION_SUFFIX = /\s+(Region|Province|Governorate|Emirate|District|Prefecture|County|State|Oblast|Voivodeship|Metropolitan City|Municipality|novads|Rajons|Rayon|City)$/i;
+// `Opština` (montenegrinisch) und `Raionul` (rumaenisch/moldauisch) sind dieselbe Sache in
+// der Landessprache: das Wort fuer Gemeinde bzw. Rajon vor dem Ortsnamen.
+const REGION_PREFIX = /^(Emirate of|Governorate of|Province of|Muhafazat|Mintaqat|(?:Free )?State of|Region of|Autonomous Community of|(?:Urban |City )?Municipality of|Opština|Raionul)\s+/i;
 
 /**
  * Localized admin1/region name for the active language. Tries, in order: the

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import { localizedRegion } from "@/lib/place-i18n";
 import { EU_REGION_EXONYMS } from "@/lib/place-region-exonyms";
@@ -133,6 +134,20 @@ describe("localizedRegion", () => {
         expect(/[A-Za-z]/.test(out), `${row.en} via db="${row.db}" [${lang}] liefert ${out}`).toBe(false);
       }
       expect(localizedRegion(row.db, "de"), `${row.db} [de]`).toBe(row.de);
+    }
+  });
+
+  it("haelt die Exonym-Tabelle in Bloecken, damit tsc sie noch darstellen kann", () => {
+    // Als EIN Literal mit ueber 1.800 Eintraegen brach der Typcheck mit TS2590 ab ("union type
+    // that is too complex to represent"). Die Testsuite lief weiter — vitest typprueft nicht —,
+    // der Build waere gescheitert. Wer die Bloecke wieder zusammenfuehrt, bekommt denselben
+    // Fehler zurueck, und zwar erst im Build.
+    const src = readFileSync(new URL("./place-region-exonyms.ts", import.meta.url), "utf8");
+    const bloecke = src.match(/const REGION_BLOCK_\d+: Record<string, string>\[\] = \[/g) ?? [];
+    expect(bloecke.length, "die Tabelle steht wieder in einem Stueck").toBeGreaterThan(1);
+    // Und jeder Block muss in der Ausgabe landen, sonst fehlen seine Regionen still.
+    for (let i = 1; i <= bloecke.length; i++) {
+      expect(src, `REGION_BLOCK_${i} wird nicht zusammengefuegt`).toContain(`...REGION_BLOCK_${i},`);
     }
   });
 });
