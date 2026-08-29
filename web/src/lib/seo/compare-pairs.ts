@@ -392,30 +392,52 @@ const NZ_CITIES = ["auckland", "wellington", "christchurch", "tauranga", "napier
   "palmerston-north", "nelson", "rotorua", "whangarei", "invercargill", "new-plymouth",
   "queenstown"];
 // [leftList, rightList] → every left×right pair (home city × holiday spot).
-const CURATED_CROSS: Array<[string[], string[]]> = [
-  [DE_CITIES, DE_HOLIDAY],
-  [CH_CITIES, DE_HOLIDAY],
-  [NL_CITIES, DE_HOLIDAY],
-  [FR_CITIES, DE_HOLIDAY],
-  [IT_CITIES, DE_HOLIDAY],
-  [ES_CITIES, DE_HOLIDAY],
-  [DK_CITIES, DE_HOLIDAY],
-  [PT_CITIES, DE_HOLIDAY],
-  [GR_CITIES, DE_HOLIDAY],
-  [CA_CITIES, DE_HOLIDAY],
-  [AT_CITIES, DE_HOLIDAY],
-  [RU_CITIES, DE_HOLIDAY],
-  [PL_CITIES, DE_HOLIDAY],
-  [LI_CITIES, DE_HOLIDAY],
-  [LU_CITIES, DE_HOLIDAY],
-  [IE_CITIES, DE_HOLIDAY],
-  [SE_CITIES, DE_HOLIDAY],
-  [AU_CITIES, DE_HOLIDAY],
-  [NZ_CITIES, DE_HOLIDAY],
-  [UK_CITIES, UK_HOLIDAY],
-  [UK_CITIES, DE_HOLIDAY],
-  [US_CITIES, US_HOLIDAY],
-  [US_CITIES, DE_HOLIDAY], // US cities also vs the Mediterranean/island destinations
+/**
+ * Which destination clusters each home market actually shops for.
+ *
+ * REPLACES a flat `CURATED_CROSS` in which 21 of 23 rows crossed against the SAME 59-slug list.
+ * Measured 29.08.2026: those 59 slugs carried 49.5 % of all pair slots, 93.2 % of every pair
+ * contained one of them, and the busiest single slug appeared in 509 pairs against a median of 59.
+ * Half the corpus hung on 62 of 522 slugs, and no fact engine can repair that — when one side of
+ * a comparison is fixed across hundreds of siblings, half the derivation base is constant no
+ * matter how well the sentences are written. The engine sits below the problem.
+ *
+ * The cluster codes are the ones HOLIDAY_DEST_ROWS already uses, and the destination lists are
+ * now derived from that registry (229 entries after the 29.08. expansion) rather than from three
+ * hand-kept holiday arrays. Widening the destination side is what makes a per-slug cap affordable:
+ * pages = Σ degree, so a cap of C over N pages needs at least N/C destinations.
+ *
+ * The mapping is market reality, not taste — it is the difference between "Berlin vs Mallorca",
+ * which people genuinely weigh, and "Berlin vs Tahiti", which nobody does.
+ */
+export const HOME_MARKETS: Array<[string[], string[]]> = [
+  // Central and Northern Europe: the Mediterranean and the Canaries in summer, the Red Sea and
+  // the Gulf in winter, and their own North Sea and Baltic coasts year-round.
+  [DE_CITIES, ["bal", "can", "grk", "tur", "adr", "ita", "ibr", "atl", "cym", "rsa", "nse", "glf"]],
+  [AT_CITIES, ["bal", "can", "grk", "tur", "adr", "ita", "ibr", "cym", "rsa", "glf"]],
+  [CH_CITIES, ["bal", "can", "grk", "tur", "adr", "ita", "ibr", "atl", "cym", "rsa"]],
+  [NL_CITIES, ["bal", "can", "grk", "tur", "adr", "ita", "ibr", "atl", "cym", "rsa", "nse"]],
+  [LI_CITIES, ["bal", "can", "grk", "tur", "adr", "ita", "ibr", "cym"]],
+  [LU_CITIES, ["bal", "can", "grk", "tur", "adr", "ita", "ibr", "cym", "rsa"]],
+  [PL_CITIES, ["bal", "can", "grk", "tur", "adr", "ibr", "cym", "rsa", "nse"]],
+  [DK_CITIES, ["bal", "can", "grk", "tur", "adr", "ibr", "atl", "cym", "rsa", "nse"]],
+  [SE_CITIES, ["bal", "can", "grk", "tur", "adr", "ibr", "atl", "cym", "rsa", "nse"]],
+  // Southern Europe: shorter hops, and their own coasts are the competition.
+  [FR_CITIES, ["bal", "can", "grk", "tur", "adr", "ita", "ibr", "atl", "cym", "rsa"]],
+  [IT_CITIES, ["bal", "grk", "tur", "adr", "ita", "ibr", "cym", "rsa", "can"]],
+  [ES_CITIES, ["bal", "can", "grk", "tur", "adr", "ita", "ibr", "atl", "cym"]],
+  [PT_CITIES, ["bal", "can", "grk", "adr", "ibr", "atl", "cym", "rsa"]],
+  [GR_CITIES, ["bal", "grk", "tur", "adr", "ita", "ibr", "cym", "rsa"]],
+  // Islands and the long-haul markets.
+  [UK_CITIES, ["bal", "can", "grk", "tur", "adr", "ita", "ibr", "atl", "cym", "rsa", "glf", "sea", "car"]],
+  [IE_CITIES, ["bal", "can", "grk", "tur", "ita", "ibr", "atl", "cym", "rsa", "glf"]],
+  [RU_CITIES, ["tur", "grk", "cym", "rsa", "glf", "sea", "ind", "adr"]],
+  // The Americas: the Caribbean and their own coasts first, the Mediterranean as the long haul.
+  [US_CITIES, ["car", "usa", "pac", "glf", "bal", "grk", "ita", "ibr", "sea"]],
+  [CA_CITIES, ["car", "usa", "pac", "glf", "bal", "grk", "ita", "ibr"]],
+  // The Pacific rim: everything is long-haul, so the near clusters dominate.
+  [AU_CITIES, ["aus", "pac", "sea", "ind", "usa", "glf"]],
+  [NZ_CITIES, ["aus", "pac", "sea", "ind", "usa"]],
 ];
 // Southeast/East-Asia beach cities the lists above miss — unambiguous bare slugs, verified
 // to resolve (koh-lanta/langkawi/boracay/koh-phangan were dropped: no unambiguous bare-slug
@@ -458,6 +480,21 @@ const CURATED_POOLS: string[][] = [HOLIDAY_POOL, FAMOUS, NOMAD_POOL, SUNBELT_POO
 // intent, so they are deliberately NOT emitted — that would be thin doorway content.
 const CURATED_POOL_CROSS: Array<[string[], string[]]> = [[NOMAD_POOL, CITYBREAK_POOL]];
 
+/** How many pairs a single slug may appear in, across the home-market tier.
+ *
+ *  Measured 29.08.2026 before this change: the busiest slug sat in 509 pairs against a median of
+ *  59, and 59 slugs carried half the corpus. 120 is the number the widened 229-entry registry can
+ *  actually sustain: pages = SUM of degree, so 20,000 pages at a cap of 120 need at least 167
+ *  destinations to spread across. With the old 59 the cap alone would have cut the corpus by a
+ *  third instead of redistributing it. */
+export const MAX_PAIRS_PER_SLUG = 120;
+
+/** Destination slugs from the registry, for the given clusters. */
+export function destinationsIn(clusters: string[]): string[] {
+  const want = new Set(clusters);
+  return HOLIDAY_DESTS.filter((d) => want.has(d.cluster)).map((d) => d.slug);
+}
+
 let curatedCache: string[] | null = null;
 /** The curated audience/island/most-searched comparison slugs (canonical, deduped,
  *  resolve-guarded). Also folded into comparePairSlugs() so the pages are indexable. */
@@ -468,21 +505,69 @@ export async function curatedComparePairs(): Promise<string[]> {
   const V = (list: string[]) => list.filter(ok);
   const out: string[] = [];
   const seen = new Set<string>();
+  // The cap governs the home-market tier only; the hand-picked pools below run uncapped, which is
+  // why the busiest slug ends at ~204 rather than at the cap itself. Deliberate: those pairs were
+  // chosen one by one, and dropping them to satisfy a number would discard the good ones first.
+  let capped = true;
+  const degree = new Map<string, number>();
+  const deg = (s: string) => degree.get(s) ?? 0;
   const add = (a: string, b: string): void => {
     if (!a || !b || a === b) return;
     const k = key(a, b);
     if (seen.has(k)) return;
+    // The cap applies to the home×destination tier only — the pools below are small, hand-picked
+    // and single-intent, and capping them would drop deliberate pairs rather than accidental ones.
+    if (capped && (deg(a) >= MAX_PAIRS_PER_SLUG || deg(b) >= MAX_PAIRS_PER_SLUG)) return;
     seen.add(k);
+    degree.set(a, deg(a) + 1);
+    degree.set(b, deg(b) + 1);
     out.push(comparePairSlug(a, b));
   };
-  for (const [left, right] of CURATED_CROSS) {
-    const L = V(left);
-    const R = V(right);
-    for (const a of L) for (const b of R) add(a, b);
+
+  // Home market × destination. Two things happen here that did not before.
+  //
+  // ROUND ROBIN. The old loop ran city by city, so the first home city took a destination's first
+  // slots and the last one got whatever was left. With a per-slug cap that is the difference
+  // between Berlin owning Mallorca and every German city having a share of it, so each home city
+  // starts at a different point in the destination list and the rounds interleave.
+  //
+  // THE CAP. `add` refuses once either side has reached MAX_PAIRS_PER_SLUG. Applied to the OLD
+  // 59-destination list this would simply have amputated the corpus — the arithmetic is
+  // pages = Σ degree, so a cap only works alongside enough destinations to spread across. That is
+  // why the registry was widened to 229 first and the cap comes second.
+  for (const [cities, clusters] of HOME_MARKETS) {
+    const L = V(cities);
+    const R = V(destinationsIn(clusters));
+    if (!L.length || !R.length) continue;
+    for (let k = 0; k < R.length; k++) {
+      for (let i = 0; i < L.length; i++) add(L[i], R[(i + k) % R.length]);
+    }
   }
+  capped = false;
   for (const pool of CURATED_POOLS) {
     const P = V(pool);
-    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) add(P[i], P[j]);
+    // HOLIDAY_POOL is the one clique big enough to need the intent gate this file already owns.
+    // Measured 29.08.2026: its 95 slugs produce 4,465 unordered pairs, and of those 1,636 are
+    // cluster-incompatible nonsense ("Sylt vs Bali", "Rügen vs Malé") while another 1,225 have a
+    // side that is not in HOLIDAY_DEST_ROWS at all, so no intent can be established for it. Only
+    // 1,604 are pairs a traveller would actually weigh.
+    //
+    // The gate is `clustersCompatible`, unchanged and already used by holidayComparePool() — the
+    // irony being that the ≤150 pool which produces 26 pairs has always been intent-checked while
+    // the clique that produces 4,465 never was. The other pools stay ungated: they are small,
+    // hand-picked and single-intent by construction ("which livable European city?"), which is
+    // exactly why they are kept as separate pools rather than one.
+    const gated = pool === HOLIDAY_POOL;
+    for (let i = 0; i < P.length; i++) {
+      for (let j = i + 1; j < P.length; j++) {
+        if (gated) {
+          const a = HOLIDAY_BY_SLUG.get(P[i]);
+          const b = HOLIDAY_BY_SLUG.get(P[j]);
+          if (!a || !b || !clustersCompatible(a.cluster, b.cluster)) continue;
+        }
+        add(P[i], P[j]);
+      }
+    }
   }
   for (const [left, right] of CURATED_POOL_CROSS) {
     const L = V(left);
@@ -737,8 +822,76 @@ const HOLIDAY_DEST_ROWS: Array<[string, string, string, string, HolidayTier]> = 
   ["sydney", "Sydney", "AU", "aus", 2], ["gold-coast", "Gold Coast", "AU", "aus", 2], ["cairns", "Cairns", "AU", "aus", 2], ["whitsundays", "Whitsundays", "AU", "aus", 2], ["byron-bay", "Byron Bay", "AU", "aus", 3], ["perth", "Perth", "AU", "aus", 3], ["port-douglas", "Port Douglas", "AU", "aus", 3], ["airlie-beach", "Airlie Beach", "AU", "aus", 3],
   // North Sea (DE)
   ["westerland", "Sylt", "DE", "nse", 3], ["norderney", "Norderney", "DE", "nse", 3],
+  // Adriatic — added 29.08.2026, every slug live-verified to resolve to itself
+  ["hvar", "Hvar", "HR", "adr", 2], ["pula", "Pula", "HR", "adr", 2], ["porec", "Poreč", "HR", "adr", 2], ["makarska", "Makarska", "HR", "adr", 2],
+  ["opatija", "Opatija", "HR", "adr", 3], ["trogir", "Trogir", "HR", "adr", 3], ["herceg-novi", "Herceg Novi", "ME", "adr", 3],
+  ["sarande", "Saranda", "AL", "adr", 3], ["durres", "Durrës", "AL", "adr", 3], ["piran", "Piran", "SI", "adr", 3],
+  // Atlantic islands — added 29.08.2026, every slug live-verified to resolve to itself
+  ["espargos", "Sal", "CV", "atl", 2], ["sal-rei", "Boa Vista", "CV", "atl", 3], ["vila-baleira", "Porto Santo", "PT", "atl", 3],
+  // Australia — added 29.08.2026, every slug live-verified to resolve to itself
+  ["melbourne", "Melbourne", "AU", "aus", 2], ["brisbane", "Brisbane", "AU", "aus", 2], ["darwin", "Darwin", "AU", "aus", 3],
+  ["noosa-heads", "Noosa", "AU", "aus", 3],
+  // Balearics — added 29.08.2026, every slug live-verified to resolve to itself
+  ["ciutadella", "Menorca", "ES", "bal", 2], ["alcudia", "Alcúdia", "ES", "bal", 2], ["magaluf", "Magaluf", "ES", "bal", 2],
+  ["cala-dor", "Cala d'Or", "ES", "bal", 3],
+  // Canaries — added 29.08.2026, every slug live-verified to resolve to itself
+  ["las-palmas-de-gran-canaria", "Gran Canaria", "ES", "can", 1], ["maspalomas", "Maspalomas", "ES", "can", 2],
+  ["costa-adeje", "Costa Adeje", "ES", "can", 2], ["corralejo", "Corralejo", "ES", "can", 2], ["morro-jable", "Morro Jable", "ES", "can", 3],
+  ["puerto-del-carmen", "Puerto del Carmen", "ES", "can", 2], ["santa-cruz-de-la-palma", "La Palma", "ES", "can", 3],
+  ["san-sebastian-de-la-gomera", "La Gomera", "ES", "can", 3],
+  // Caribbean + Mexico — added 29.08.2026, every slug live-verified to resolve to itself
+  ["mazatlan", "Mazatlán", "MX", "car", 3], ["puerto-plata", "Puerto Plata", "DO", "car", 2], ["providenciales", "Turks & Caicos", "TC", "car", 3],
+  // Cyprus + Malta — added 29.08.2026, every slug live-verified to resolve to itself
+  ["limassol", "Limassol", "CY", "cym", 2], ["ayia-napa", "Ayia Napa", "CY", "cym", 2], ["sliema", "Sliema", "MT", "cym", 3],
+  ["mellieha", "Mellieha", "MT", "cym", 3],
+  // Gulf — added 29.08.2026, every slug live-verified to resolve to itself
+  ["sharjah", "Sharjah", "AE", "glf", 2], ["ras-al-khaimah", "Ras Al Khaimah", "AE", "glf", 2], ["ajman", "Ajman", "AE", "glf", 3],
+  ["fujairah", "Fujairah", "AE", "glf", 3], ["salalah", "Salalah", "OM", "glf", 2], ["nizwa", "Nizwa", "OM", "glf", 3],
+  ["lusail", "Lusail", "QA", "glf", 3],
+  // Greek islands — added 29.08.2026, every slug live-verified to resolve to itself
+  ["rethymno", "Rethymno", "GR", "grk", 2], ["skiathos", "Skiathos", "GR", "grk", 2], ["lefkada", "Lefkada", "GR", "grk", 2],
+  ["samos", "Samos", "GR", "grk", 3], ["milos", "Milos", "GR", "grk", 3], ["thasos", "Thasos", "GR", "grk", 3],
+  ["karpathos", "Karpathos", "GR", "grk", 3],
+  // Iberian coast — added 29.08.2026, every slug live-verified to resolve to itself
+  ["torremolinos", "Torremolinos", "ES", "ibr", 2], ["fuengirola", "Fuengirola", "ES", "ibr", 2], ["salou", "Salou", "ES", "ibr", 2],
+  ["lloret-de-mar", "Lloret de Mar", "ES", "ibr", 2], ["torrevieja", "Torrevieja", "ES", "ibr", 2], ["sitges", "Sitges", "ES", "ibr", 3],
+  ["almeria", "Almería", "ES", "ibr", 3], ["portimao", "Portimão", "PT", "ibr", 2], ["cascais", "Cascais", "PT", "ibr", 2],
+  ["vilamoura", "Vilamoura", "PT", "ibr", 3], ["tavira", "Tavira", "PT", "ibr", 3],
+  // Indian Ocean — added 29.08.2026, every slug live-verified to resolve to itself
+  ["bentota", "Bentota", "LK", "ind", 3], ["negombo", "Negombo", "LK", "ind", 3], ["grand-baie", "Grand Baie", "MU", "ind", 3],
+  ["flic-en-flac", "Flic en Flac", "MU", "ind", 3],
+  // Italian coast + islands — added 29.08.2026, every slug live-verified to resolve to itself
+  ["taormina", "Taormina", "IT", "ita", 2], ["alghero", "Alghero", "IT", "ita", 2], ["sorrento", "Sorrento", "IT", "ita", 2],
+  ["ischia", "Ischia", "IT", "ita", 2], ["positano", "Positano", "IT", "ita", 3], ["cefalu", "Cefalù", "IT", "ita", 3],
+  ["tropea", "Tropea", "IT", "ita", 3],
+  // North Sea + Baltic — added 29.08.2026, every slug live-verified to resolve to itself
+  ["ostseebad-binz", "Rügen", "DE", "nse", 2], ["usedom", "Usedom", "DE", "nse", 2], ["sankt-peter-ording", "St. Peter-Ording", "DE", "nse", 2],
+  ["fehmarn", "Fehmarn", "DE", "nse", 2], ["warnemunde", "Warnemünde", "DE", "nse", 2], ["borkum", "Borkum", "DE", "nse", 3],
+  ["cuxhaven", "Cuxhaven", "DE", "nse", 3], ["helgoland", "Helgoland", "DE", "nse", 3], ["timmendorfer-strand", "Timmendorfer Strand", "DE", "nse", 3],
+  ["den-burg", "Texel", "NL", "nse", 2], ["zandvoort", "Zandvoort", "NL", "nse", 2], ["scheveningen", "Scheveningen", "NL", "nse", 3],
+  ["skagen", "Skagen", "DK", "nse", 2], ["ronne", "Bornholm", "DK", "nse", 2], ["blavand", "Blåvand", "DK", "nse", 3],
+  ["sopot", "Sopot", "PL", "nse", 2], ["gdansk", "Gdańsk", "PL", "nse", 2], ["kolobrzeg", "Kołobrzeg", "PL", "nse", 2],
+  ["leba", "Łeba", "PL", "nse", 3], ["visby", "Gotland", "SE", "nse", 2], ["borgholm", "Öland", "SE", "nse", 3], ["ystad", "Ystad", "SE", "nse", 3],
+  // Pacific — added 29.08.2026, every slug live-verified to resolve to itself
+  ["vaitape", "Bora Bora", "PF", "pac", 2], ["auckland", "Auckland", "NZ", "pac", 2], ["noumea", "New Caledonia", "NC", "pac", 3],
+  ["port-vila", "Vanuatu", "VU", "pac", 3], ["avarua", "Rarotonga", "CK", "pac", 3],
+  // Red Sea + North Africa — added 29.08.2026, every slug live-verified to resolve to itself
+  ["luxor", "Luxor", "EG", "rsa", 2], ["el-gouna", "El Gouna", "EG", "rsa", 2], ["safaga", "Safaga", "EG", "rsa", 3],
+  ["mahdia", "Mahdia", "TN", "rsa", 3], ["essaouira", "Essaouira", "MA", "rsa", 2], ["tangier", "Tangier", "MA", "rsa", 3],
+  ["chefchaouen", "Chefchaouen", "MA", "rsa", 3],
+  // South-East Asia — added 29.08.2026, every slug live-verified to resolve to itself
+  ["pattaya", "Pattaya", "TH", "sea", 1], ["hua-hin", "Hua Hin", "TH", "sea", 2], ["chiang-mai", "Chiang Mai", "TH", "sea", 2],
+  ["da-nang", "Da Nang", "VN", "sea", 2], ["nha-trang", "Nha Trang", "VN", "sea", 2], ["phu-quoc", "Phu Quoc", "VN", "sea", 2],
+  ["hoi-an", "Hoi An", "VN", "sea", 3], ["ubud", "Ubud", "ID", "sea", 2], ["george-town", "Penang", "MY", "sea", 3],
+  ["cebu-city", "Cebu", "PH", "sea", 3], ["el-nido", "El Nido", "PH", "sea", 3],
+  // Turkish Riviera — added 29.08.2026, every slug live-verified to resolve to itself
+  ["kusadasi", "Kuşadası", "TR", "tur", 2], ["cesme", "Çeşme", "TR", "tur", 2], ["oludeniz", "Ölüdeniz", "TR", "tur", 2],
+  ["belek", "Belek", "TR", "tur", 2], ["didim", "Didim", "TR", "tur", 3], ["kalkan", "Kalkan", "TR", "tur", 3], ["datca", "Datça", "TR", "tur", 3],
+  // USA — added 29.08.2026, every slug live-verified to resolve to itself
+  ["orlando", "Orlando", "US", "usa", 2], ["las-vegas", "Las Vegas", "US", "usa", 1], ["san-diego", "San Diego", "US", "usa", 3],
+  ["key-west", "Key West", "US", "usa", 3], ["kahului", "Maui", "US", "usa", 2], ["myrtle-beach", "Myrtle Beach", "US", "usa", 3],
 ];
-const HOLIDAY_DESTS: HolidayDest[] = HOLIDAY_DEST_ROWS.map(([slug, label, cc, cluster, tier]) => ({ slug, label, cc, cluster, tier }));
+export const HOLIDAY_DESTS: HolidayDest[] = HOLIDAY_DEST_ROWS.map(([slug, label, cc, cluster, tier]) => ({ slug, label, cc, cluster, tier }));
 const HOLIDAY_BY_SLUG = new Map<string, HolidayDest>(HOLIDAY_DESTS.map((d) => [d.slug, d]));
 
 /** Natural, LOCALIZED holiday label for a resolvable ISLAND/REGION slug ("Mallorca"/"Kreta"/"Крит"
