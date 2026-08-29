@@ -26,6 +26,7 @@ import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { farmingSiteParagraph } from "@/lib/seo/farming-site-facts";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 
@@ -141,6 +142,19 @@ export async function FarmingWeather({ city, lang, slug }: { city: City; lang: P
   const et0Days = data.days.filter((d) => d.et0 != null || d.precipSum != null);
   const maxFlow = Math.max(1, ...et0Days.map((d) => Math.max(d.et0 ?? 0, d.precipSum ?? 0)));
 
+  // What is true of THIS soil rather than of farming pages in general — the seasonal heat front
+  // between 18 and 54 cm, where in the profile the water sits, what the 81 cm column holds, the
+  // week's degree days, and whether the rain arrives all at once. Measured 29.08.2026, 79 % of a
+  // farming page stood word for word on every other one; this is the part that does not.
+  // Deliberately silent on ET0 and the water balance — those already appear three times on this
+  // page. See lib/seo/farming-site-facts.
+  const siteStory = farmingSiteParagraph(lang as PageLang, {
+    name: cityName,
+    soilTemps: data.soilTemps,
+    soilMoisture: data.soilMoisture,
+    days: data.days,
+  });
+
   // Evergreen, per-place context (place-sun-geometry.ts) — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("farming", lang as never, city);
   return (
@@ -158,6 +172,10 @@ export async function FarmingWeather({ city, lang, slug }: { city: City; lang: P
       </nav>
 
       <ViewHero view="farming" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+
+      {/* Server-rendered, so it is in the crawlable HTML: what this SOIL does, as opposed
+          to what a farming page says. See lib/seo/farming-site-facts. */}
+      {siteStory && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{siteStory}</p>}
 
       {/* Evergreen per-place paragraph — derived from latitude, so it is exact everywhere,
           stable across crawls and genuinely about THIS city. */}
