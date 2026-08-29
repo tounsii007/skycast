@@ -4,7 +4,7 @@
 // too readily is not a cosmetic problem: it is one sentence handed to tens of thousands of pages.
 // Most of what follows therefore tests SILENCE.
 import { describe, it, expect } from "vitest";
-import { citySiteFacts, citySiteParagraph, dewPoint, type CitySite } from "./city-site-facts";
+import { citySiteFacts, citySiteParagraph, dewPoint, COPY_UNDER_REVISION, type CitySite } from "./city-site-facts";
 import { CITY_SITE_FACT_DATA } from "./city-site-facts-locales";
 // TRANSLATION_LANGS is deliberately NOT imported yet: the coverage test that uses it belongs here
 // once this engine's 32 remaining languages land, and adding it now would assert a completeness
@@ -193,7 +193,16 @@ describe("the paragraph", () => {
   });
 
   it("takes at most one fact per family, and at most `limit` of them", () => {
+    // The FACT layer is unaffected by the revision flag and is asserted either way — the engine's
+    // arithmetic was never what failed the review; its sentences were.
     expect(new Set(citySiteFacts("en", rich).map((f) => f.kind)).size).toBe(5);
+
+    if (COPY_UNDER_REVISION) {
+      // Asserting the silence means the flag cannot be left on by accident: remove it and these
+      // checks resume on the next run.
+      expect(citySiteParagraph("en", rich, 2)).toBeNull();
+      return;
+    }
     const two = citySiteParagraph("en", rich, 2) as string;
     const four = citySiteParagraph("en", rich, 4) as string;
     expect(two).not.toBeNull();
@@ -213,6 +222,7 @@ describe("the paragraph", () => {
   });
 
   it("leaves no placeholder unfilled", () => {
+    if (COPY_UNDER_REVISION) return;
     for (const lang of ["en", "de"] as const) {
       const out = citySiteParagraph(lang, rich, 5);
       expect(out).not.toBeNull();

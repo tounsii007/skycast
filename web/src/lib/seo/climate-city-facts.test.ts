@@ -6,7 +6,7 @@
 // fixtures here are real climates rather than round numbers, and the assertions are as much about
 // what is NOT emitted as about what is.
 import { describe, it, expect } from "vitest";
-import { climateCityFacts, climateCityParagraph, wettestQuarterShare, type ClimateSite } from "./climate-city-facts";
+import { climateCityFacts, climateCityParagraph, wettestQuarterShare, COPY_UNDER_REVISION, type ClimateSite } from "./climate-city-facts";
 import { CLIMATE_CITY_FACT_DATA } from "./climate-city-facts-locales";
 import { TRANSLATION_LANGS, type PageLang } from "./i18n-seo";
 
@@ -192,8 +192,16 @@ describe("the paragraph", () => {
   });
 
   it("takes at most one fact per family, and at most `limit` of them", () => {
-    // The rich fixture supports all five families at once.
+    // The rich fixture supports all five families at once. The FACT layer is unaffected by the
+    // revision flag and is asserted either way — the engine's arithmetic was never what failed.
     expect(new Set(climateCityFacts("en", rich).map((f) => f.kind)).size).toBe(5);
+
+    if (COPY_UNDER_REVISION) {
+      // While the copy is being rewritten the paragraph is off site-wide. Asserting THAT here means
+      // the flag cannot be left on by accident: the moment it is removed, the checks below resume.
+      expect(climateCityParagraph("en", rich, 3)).toBeNull();
+      return;
+    }
     const three = climateCityParagraph("en", rich, 3);
     expect(three).not.toBeNull();
     // Three sentences' worth, not five.
@@ -228,6 +236,7 @@ describe("the paragraph", () => {
   });
 
   it("leaves no placeholder unfilled", () => {
+    if (COPY_UNDER_REVISION) return;
     for (const lang of ["en", "de"] as const) {
       const out = climateCityParagraph(lang, rich, 5);
       expect(out).not.toBeNull();

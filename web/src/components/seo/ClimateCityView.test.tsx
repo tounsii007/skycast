@@ -1,6 +1,7 @@
 import { beforeEach, describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { Climate } from "@/lib/climate";
+import { COPY_UNDER_REVISION } from "@/lib/seo/climate-city-facts";
 
 // Server-render the per-city climate page (an async server component) with a mocked ERA5 brief, so
 // a composition/localization regression is caught without a browser or a live climate pull. We
@@ -111,6 +112,14 @@ describe("ClimateCityView", () => {
     // not an oversight in the fixture.
     getClimateCached.mockResolvedValue(climate());
     const html = renderToStaticMarkup(await ClimateCityView({ slug: "munich", lang: "en" }));
+    if (COPY_UNDER_REVISION) {
+      // The copy failed an adversarial meteorology review on 29.08.2026 and the paragraph is off
+      // site-wide until it is rewritten. Asserting the ABSENCE keeps this test meaningful in the
+      // meantime and makes the flag impossible to leave on by accident — remove it and the two
+      // checks below start enforcing again.
+      expect(html).not.toContain("never rose above freezing");
+      return;
+    }
     expect(html).toContain("never rose above freezing");
     expect(html).toContain("R²");
 

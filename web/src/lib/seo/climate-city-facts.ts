@@ -131,6 +131,49 @@ const R2_NOISY = 0.1;
 /** A short record cannot distinguish a noisy trend from no trend, so `fit` stays silent under it. */
 const MIN_TREND_YEARS = 20;
 
+/**
+ * THE PARAGRAPH IS OFF, and this flag is the only thing keeping it off. Remove it when — and only
+ * when — the sentences below have been rewritten and re-verified.
+ *
+ * On 29.08.2026 the English copy of this engine was adversarially fact-checked by two independent
+ * reviewers, after it had already been committed and translated into 34 languages. Of eleven kinds,
+ * ONE passed both cleanly. Nine were called wrong, most of them by both reviewers independently:
+ *
+ *   heatingDeep    — described degree days as a DURATION ("how long the heating season runs"). They
+ *                    are an integral of depth AND duration: a short ferocious winter and a long cool
+ *                    one reach the same total, so the number cannot say how long anything ran.
+ *   coolingHeavy   — "the demanding months are the bright ones" is false across the equatorial belt,
+ *                    which is most of what a 0.55 cooling share selects; day length there varies by
+ *                    minutes and there is no dark half of the year to reverse.
+ *   bothLoads      — called 18 °C a "comfort base". It is the building BALANCE POINT; indoor comfort
+ *                    sits at 20-22 °C and the gap is what internal and solar gains supply.
+ *   rainEven       — the statistic is a MAXIMUM over twelve three-month windows, so it bounds the wet
+ *                    end only. A bimodal tropical year (Nairobi, Kampala) scores LOW precisely
+ *                    because no three months line up — while having two real dry seasons. The
+ *                    sentence tells those cities they have none.
+ *   swingWide      — hung a radiative dry-air mechanism on an EXTREME-VALUE statistic. The widest
+ *                    day in a multi-decade record is usually an air-mass change within the day, not
+ *                    the ordinary diurnal range stretched. It also had the sequence wrong: the
+ *                    minimum is at dawn and the maximum mid-afternoon, so the post-sunset cooling it
+ *                    describes belongs to the NEXT day's range.
+ *   swingNarrow    — "a nearby sea stores the day's heat and returns it overnight". The ocean mixed
+ *                    layer moves 0.1-0.5 K between dawn and dusk; there is no diurnal charge and
+ *                    discharge. The sea pins the air near a fixed value and vapour radiates longwave
+ *                    back down — a radiative mechanism, not a storage one.
+ *   cappedFreezing — claimed one all-time extreme "decides whether snow lies or melts". Snow
+ *                    persistence follows the ICE-DAY COUNT, which this page already tiles.
+ *   cappedMild     — mislabelled the statistic on a page that prints the real one.
+ *   fitClear       — overstated what an R² of that size means for a single site.
+ *
+ * The failures share one shape, and it is the same one that made three attempts at a ski lead fail
+ * in a row: a mechanism attached to a quantity it does not govern. Getting the arithmetic right and
+ * the physics wrong produces text that reads authoritative and is not.
+ *
+ * Nothing here is deployed — live is 1.23.68 — so this flag is a guard against a deploy landing
+ * before the rewrite, not a rollback of anything users have seen.
+ */
+export const COPY_UNDER_REVISION = true;
+
 const isNum = (v: number | null | undefined): v is number => typeof v === "number" && Number.isFinite(v);
 
 /**
@@ -242,6 +285,7 @@ const fill = (tpl: string, vars: Record<string, string>) => tpl.replace(/\{(\w+)
  * null when the language has no copy yet or the data supports nothing worth saying.
  */
 export function climateCityParagraph(lang: PageLang, s: ClimateSite, limit = 3): string | null {
+  if (COPY_UNDER_REVISION) return null;
   const dict = CLIMATE_CITY_FACT_DATA[lang];
   if (!dict) return null;
   const facts = climateCityFacts(lang, s).filter((f) => dict[f.kind]);

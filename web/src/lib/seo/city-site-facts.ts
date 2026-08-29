@@ -141,6 +141,21 @@ const CLOUD_SHARE_LOW = 0.55;
  *  only the low end. A clear week is already described by `cloudBright`. */
 const VIS_MURKY_M = 6_000;
 
+/**
+ * THE PARAGRAPH IS OFF. See the same flag in climate-city-facts.ts for the full account.
+ *
+ * The English copy of this engine was adversarially fact-checked on 29.08.2026 by two independent
+ * reviewers. Of ten kinds, NONE passed both cleanly; seven were called wrong. The pressure family,
+ * the dry-air sentence, both arc sentences and the visibility sentence each attach a mechanism to a
+ * quantity it does not govern — the same failure shape as the climate engine and as three
+ * consecutive attempts at one ski lead.
+ *
+ * Remove this flag only after the sentences are rewritten, re-verified by a reviewer that did not
+ * write them, and re-translated. Nothing here is deployed; this guards against a deploy landing in
+ * the middle of that work.
+ */
+export const COPY_UNDER_REVISION = true;
+
 const isNum = (v: number | null | undefined): v is number => typeof v === "number" && Number.isFinite(v);
 
 /**
@@ -265,6 +280,7 @@ const fill = (tpl: string, vars: Record<string, string>) => tpl.replace(/\{(\w+)
  * family, or null when the language has no copy yet or the data supports nothing worth saying.
  */
 export function citySiteParagraph(lang: PageLang, s: CitySite, limit = 2): string | null {
+  if (COPY_UNDER_REVISION) return null;
   const dict = CITY_SITE_FACT_DATA[lang];
   if (!dict) return null;
   const facts = citySiteFacts(lang, s).filter((f) => dict[f.kind]);
