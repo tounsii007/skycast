@@ -6,6 +6,7 @@ import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { uvSiteParagraph } from "@/lib/seo/uv-site-facts";
 import { sunGeometry } from "@/lib/seo/place-sun-geometry";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
@@ -123,6 +124,24 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
 
   // Evergreen, per-place sun geometry (place-sun-geometry.ts) — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("uv", lang as never, city);
+
+  // What today and this week make of what the latitude allows — where true solar noon actually
+  // falls against the clock, how broad the day's dose is against the peak the page prints five
+  // times, the WEEK's cloud tax, how fast the daylight window is moving, and the run-up from
+  // sunrise to UV 3. Measured 29.08.2026, 65 % of a UV page stood word for word on every other
+  // one, and its FAQ was once logged at 0.995 similarity between siblings.
+  //
+  // The two biggest fields were simply unread: days[].sunrise and days[].sunset appear NOWHERE
+  // else in this component. Silent on every printed value, and on clock times of any kind — the
+  // peak time, the protection window and the current index are all on the page already.
+  // See lib/seo/uv-site-facts.
+  const uvStory = uvSiteParagraph(lang as PageLang, {
+    name: cityName,
+    days: data.days,
+    todayHours: data.todayHours,
+    peakUv: data.peakUv,
+    protectStart: data.protectStart,
+  });
   const faqs = [
     { q: p("faqQ1", { city: cityName }), a: p("faqA1", { city: cityName, band: bandLabel.toLowerCase(), peak: n(data.peakUv, 1), time: data.peakTime ?? "—" }) },
     // Questions 2 and 3 used to take NO city at all: the WHO ladder and an abstract note about
@@ -187,6 +206,11 @@ export async function UvIndex({ city, lang, slug }: { city: City; lang: PageLang
           Derived from latitude alone, so it is exact everywhere, stable across crawls and
           genuinely about THIS city rather than a template with a name in it. */}
       {sunContext && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{sunContext}</p>}
+
+      {/* Server-rendered, so it is in the crawlable HTML. It sits AFTER the geometry paragraph on
+          purpose: that one says what this latitude permanently allows, this one what today and
+          this week make of it. See lib/seo/uv-site-facts. */}
+      {uvStory && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{uvStory}</p>}
 
       {/* ── UV gauge ────────────────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>

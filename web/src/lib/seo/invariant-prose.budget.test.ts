@@ -19,9 +19,47 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 /** Keys whose value is running prose rather than a label. The length floor applies to the
- *  whole rendered answer, not to a single key — see weigh(). */
-const PROSE_KEY = /(faqa|intro|body|desc)/i;
+ *  whole rendered answer, not to a single key — see weigh().
+ *
+ *  THREE BLIND SPOTS, all found on 29.08.2026 while auditing /climate, which measured the worst
+ *  gap on the site (0.603) and yet could not appear in this ledger at all:
+ *
+ *  1. `faqa` had to be a CONTIGUOUS string. Most views name their answers `windenergy.faqA2` or
+ *     `nowcast.faqA3Fine` and matched. Three views name them `climate.city.faq.climateA`,
+ *     `outdoor.faq.gearA`, `records.faq.hottestA` — the dot between `faq` and the answer breaks
+ *     the pattern, and fifteen answers were invisible. On /climate alone that is 352 words, 60 %
+ *     of the page's own copy.
+ *  2. `methodology` and `footer` match none of the four tokens. Another 87 words on /climate, of
+ *     which 81 are literal on every one of its 1,976 pages.
+ *  3. See INVARIANT_PLACEHOLDERS below — the subtler one.
+ *
+ *  A note on what is still NOT here: FAQ QUESTIONS. The rendered-page audit reads question and
+ *  answer together, this ledger has only ever weighed answers, and widening it to questions is a
+ *  separate sweep with its own numbers. Left as it was rather than half-done. */
+const PROSE_KEY = /(faqa|faq\.[a-z]+a\b|intro|body|desc|methodology|footer)/i;
 const MIN_WORDS = 25;
+
+/** Placeholders that are the SAME STRING on every page in the pool, and therefore not variation
+ *  at all.
+ *
+ *  This is the third blind spot and the one that would have survived the other two fixes.
+ *  `weigh()` used to book a whole value as place-specific the moment it contained a single `{`.
+ *  But `{baseline}` is built in climate.ts from a rolling ten-year window — "2016–2025" for every
+ *  city on Earth — and `{firstYear}`, `{lastYear}` and `{years}` come from the 1960-to-last-year
+ *  pull, which is likewise global. `{baseline}` appears eleven times.
+ *
+ *  So `climate.city.trend` and `climate.city.faq.warmerA` were counted as 100 % place-specific
+ *  while being, after the audit masks names and digits, byte-identical across all 1,976 pages —
+ *  exactly the shape the site-clause campaign produced and that the rendered measurement refused
+ *  to reward. A paragraph whose only variable is a global constant is boilerplate wearing a
+ *  placeholder. */
+const INVARIANT_PLACEHOLDERS = new Set(["baseline", "year", "firstYear", "lastYear", "years"]);
+
+/** Does this value vary with the PLACE, or only look as though it does? */
+function hasPlaceVariation(value: string): boolean {
+  const names = [...value.matchAll(/\{(\w+)\}/g)].map((m) => m[1]);
+  return names.some((n) => !INVARIANT_PLACEHOLDERS.has(n));
+}
 
 /** Measured 2026-08-27, after the placeholder-free-block campaign: [invariant words, invariant
  *  share of the view's prose in percent]. Only ever revised DOWNWARD, and BOTH halves matter.
@@ -43,7 +81,18 @@ const BUDGET: Record<string, [words: number, sharePct: number]> = {
   // ledger says so out loud rather than scoring it as a win.
   nowcast: [90, 69],
   surf: [74, 50],
+  // NEW ON 29.08.2026, and it had never been in this ledger at all — see the three blind spots
+  // above. /climate measured the worst gap on the whole site (0.603) while being, to this test,
+  // invisible. Its share reads 16 %, which is LOW, and that number should be treated with
+  // suspicion rather than satisfaction: the live audit finds 88 % of the page literally identical
+  // across its siblings. The two measures disagree because this one asks whether a placeholder
+  // is present and the rendered audit asks whether the TEXT differs. A fifty-word answer with one
+  // {coolMonth} in it counts as fully place-specific here and as boilerplate there. The rendered
+  // measurement is the one that is right; this ledger is the cheap early warning, not the verdict.
+  climate: [65, 16],
   summit: [61, 30],
+  // Was [31, 100] — the four `records.faq.*A` answers were invisible under the old key pattern.
+  records: [57, 44],
   windenergy: [56, 32],
   soaring: [53, 27],
   river: [48, 32],
@@ -54,7 +103,6 @@ const BUDGET: Record<string, [words: number, sharePct: number]> = {
   flood: [38, 22],        // the remainder is an authority disclaimer, correctly invariant
   fire: [35, 23],         // likewise
   solar: [32, 26],
-  records: [31, 100],
 };
 
 function englishProse(): Array<[string, string]> {
@@ -135,7 +183,7 @@ function weigh(): Map<string, [number, number]> {
   for (const [key, value] of prose) {
     const base = baseOf(key, defined);
     const row = blocks.get(base) ?? [0, 0];
-    row[value.includes("{") ? 1 : 0] += value.split(/\s+/).filter(Boolean).length;
+    row[hasPlaceVariation(value) ? 1 : 0] += value.split(/\s+/).filter(Boolean).length;
     blocks.set(base, row);
   }
 
