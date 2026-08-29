@@ -27,6 +27,7 @@ import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { nowcastSiteParagraph } from "@/lib/seo/nowcast-site-facts";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 
@@ -167,6 +168,26 @@ export async function RainNowcast({ city, lang, slug }: { city: City; lang: Page
   const precipStatusLabel = cur.phase === "snow" ? p("statusSnowing") : cur.phase === "sleet" ? p("statusSleet") : p("statusRaining");
   const precipHeadline = isFrozen(cur.phase) ? phaseLabel(cur.phase) : intensityLabel(cur.intensity);
 
+  // What is true of THIS place rather than of nowcast pages in general — the state of the layer
+  // under the cloud, whether the wet minutes come as cells or as a band, what the amount behind
+  // the probability actually is, where in the window the risk sits, and which side of the
+  // rain/snow line the wet bulb falls on. Measured 29.08.2026, 81 % of a nowcast page stood word
+  // for word on every other one; this is the part that does not.
+  //
+  // Deliberately silent on: every tile value and both start/stop counters (all printed, several
+  // twice), whether the fine 15-minute series exists (faqA3Fine's sentence), the 10-20 minute
+  // timing uncertainty (faqA2, a property of the model), and geography of any kind — the
+  // evergreen paragraph immediately below owns latitude and the wind belt. See
+  // lib/seo/nowcast-site-facts.
+  const siteStory = nowcastSiteParagraph(lang as PageLang, {
+    name: cityName,
+    current: { tempC: cur.tempC, humidity: cur.humidity },
+    steps,
+    stepMinutes: stepUnit,
+    degraded: data.degraded,
+    hours,
+  });
+
   // Evergreen, per-place context (place-sun-geometry.ts) — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("rain", lang as never, city);
 
@@ -185,6 +206,10 @@ export async function RainNowcast({ city, lang, slug }: { city: City; lang: Page
       </nav>
 
       <ViewHero view="nowcast" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+
+      {/* Server-rendered, so it is in the crawlable HTML: what this PLACE is doing to the
+          precipitation, as opposed to what a nowcast page says. See lib/seo/nowcast-site-facts. */}
+      {siteStory && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{siteStory}</p>}
 
       {/* Evergreen per-place paragraph — derived from latitude, so it is exact everywhere,
           stable across crawls and genuinely about THIS city. */}
