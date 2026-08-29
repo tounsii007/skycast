@@ -56476,7 +56476,7 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "khazret-sultan": "Özbekistanın en yüksek noktası, Gissar Sıradağı'nda.",
     "kilimanjaro": "Afrika'nın çatısı – buzla taçlanmış, tek başına yükselen bir yanardağ.",
     "kinabalu": "Borneo'nun ve Malezya'nın en yüksek zirvesi.",
-    "kings-peak": "Utahın en yüksek zirvesi, Uinta Dağları'nın Yüksek Uinta Vahşi Doğasının derinliklerinde.",
+    "kings-peak": "Utah'ın en yüksek zirvesi, Uinta Dağları'nın Yüksek Uinta Vahşi Doğasının derinliklerinde.",
     "kneiff": "Troisviergese yakın hafif ormanlık bir yükselti – Lüksemburg'un en yüksek zemini.",
     "korab": "Paylaşılan sınır devi – hem Arnavutluğun hem Kuzey Makedonya'nın en yüksek zirvesi.",
     "kosciuszko": "Anakara Avustralyasının en yüksek noktası.",
