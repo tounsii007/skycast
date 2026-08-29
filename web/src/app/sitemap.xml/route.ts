@@ -50,12 +50,16 @@ export async function GET(req: Request): Promise<Response> {
   // checks lastmod for plausibility and drops the signal entirely when it looks unreliable, and a
   // parent that contradicts its own children on every single file is exactly that. Getting it
   // right is what lets Google skip the ~90% of chunks that genuinely did not change.
+  // Resolved ONCE per file and reused for both the rows and the index's own lastmod below. It used
+  // to be computed twice from two independent re-parses of the filename; with `cities` now
+  // answering per CHUNK rather than per category (see CITY_DAILY_CHUNKS), two parses is two chances
+  // to disagree about the same file — and this route's whole job is to not contradict its children.
+  const lastmods = files.map((f) => {
+    const m = /^(.+)-(\d+)$/.exec(f);
+    return categorySitemapMeta(m ? m[1] : f, now, m ? Number(m[2]) : undefined).lastmod;
+  });
   const entries = files
-    .map((f) => {
-      const category = f.replace(/-\d+$/, "");
-      const { lastmod } = categorySitemapMeta(category, now);
-      return `  <sitemap><loc>${SITE_URL}/sitemaps/${f}.xml</loc><lastmod>${lastmod}</lastmod></sitemap>`;
-    })
+    .map((f, i) => `  <sitemap><loc>${SITE_URL}/sitemaps/${f}.xml</loc><lastmod>${lastmods[i]}</lastmod></sitemap>`)
     .join("\n");
   const xml =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
@@ -66,8 +70,6 @@ export async function GET(req: Request): Promise<Response> {
     `</sitemapindex>\n`;
   // The index's OWN lastmod is the newest of its children — it changes whenever any chunk does,
   // which is precisely when a crawler needs to re-read it.
-  const newest = files
-    .map((f) => categorySitemapMeta(f.replace(/-\d+$/, ""), now).lastmod)
-    .reduce((a, b) => (a > b ? a : b), "1970-01-01T00:00:00.000Z");
+  const newest = lastmods.reduce((a, b) => (a > b ? a : b), "1970-01-01T00:00:00.000Z");
   return sitemapResponse(xml, newest, req);
 }

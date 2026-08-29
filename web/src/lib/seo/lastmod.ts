@@ -43,7 +43,7 @@ export const CONTENT_EPOCH = "2026-08-26";
 // the epoch is the truthful date for them. The six below are the exception because they ARE the
 // freshness product — the per-city forecast and its time variants — the pages we WANT recrawled.
 const FORECAST_DRIVEN = new Set([
-  "cities", // /weather/<country>/<city>
+  "cities", // /weather/<country>/<city> — but only its top chunks; see CITY_DAILY_CHUNKS below
   "core", // app views (hourly/map/severe/…) render live data
   "air-quality",
   "pollen",
@@ -104,11 +104,43 @@ const MONTHLY = new Set([
   "maps",
 ]);
 
+// How many `cities` chunks keep the daily promise. The city stream is ordered population DESC
+// (indexableCityPathsAfter: "population DESC, id ASC"), so a chunk index IS a population rank band:
+// at CHUNK=4000, chunks 0–2 are the ~12 000 largest cities and chunk 32 is the tail. 3 chunks is
+// the ceiling of the localizable cap — topCityPaths(10000) in sitemap-source, the same "top city"
+// boundary that decides which entries carry an hreflang cluster — so the two concepts cannot drift
+// apart into two different definitions of a top city. lastmod.guard.test.ts pins the arithmetic.
+//
+// WHY the tail loses the daily stamp, measured live 2026-08-29 over 13 days of nginx logs:
+// Googlebot fetched 2 134 of the 130 270 `/weather` URLs (1.6%), and of the 4 000 largest cities in
+// cities-0 only 455 (11.4%). What it DID re-fetch were villages — Sorochinsk 20×, Ovakışla 17×,
+// Yuntdağ 16× — while Shanghai, Berlin and Tokyo went untouched. That is what a corpus-wide "every
+// URL changed yesterday" buys: every one of the 128 642 city URLs made the same claim every night,
+// so the claim ranked nothing above anything and Google fell back to its own ordering. The daily
+// stamp is the one lever we have for saying "Shanghai before Sorochinsk", and it only says that if
+// it is not also said about Sorochinsk.
+//
+// It is the same argument, and the same truthfulness, as the ~180 vertical chunks on the epoch
+// above: a village's /weather page re-renders a live forecast too, but what RANKS on it is the
+// structural copy, not a forecast row that moved by a degree. The tail stays IN the sitemap, at
+// weekly — this narrows a freshness claim, it does not withdraw a URL.
+export const CITY_DAILY_CHUNKS = 3;
+
 const startOfUtcDay = (d: Date) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())).toISOString();
 
-/** Resolve the lastmod + changefreq for a sitemap category. `buildDate` is the current
- *  render time (used only for forecast-driven categories). */
-export function categorySitemapMeta(category: string, buildDate: Date): CategorySitemapMeta {
+/** Resolve the lastmod + changefreq for a sitemap category.
+ *
+ *  @param buildDate the current render time (used only for forecast-driven categories).
+ *  @param chunk the chunk index within the category, where the caller knows it. Only `cities`
+ *    reads it (see CITY_DAILY_CHUNKS). OMITTED means "chunk unknown", and an unknown chunk keeps
+ *    the category-wide answer: the failure mode of guessing wrong here is a URL that silently
+ *    stops advertising a freshness it really has, which is invisible in the XML and would only
+ *    show up as crawl decay weeks later. Never infer the band, only honour a given one.
+ */
+export function categorySitemapMeta(category: string, buildDate: Date, chunk?: number): CategorySitemapMeta {
+  if (category === "cities" && chunk !== undefined && chunk >= CITY_DAILY_CHUNKS) {
+    return { lastmod: `${CONTENT_EPOCH}T00:00:00.000Z`, changefreq: "weekly" };
+  }
   if (FORECAST_DRIVEN.has(category)) {
     return { lastmod: startOfUtcDay(buildDate), changefreq: "daily" };
   }

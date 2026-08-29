@@ -145,7 +145,9 @@ export async function GET(req: Request, ctx: { params: Promise<{ file: string }>
   }
   // Truthful freshness: forecast-driven categories are daily/today; structural pages carry
   // their editorial epoch + weekly/monthly changefreq (not "today" on every ISR rebuild).
-  const { lastmod, changefreq } = categorySitemapMeta(category, now);
+  // The chunk index goes in because `cities` is ordered population DESC, so it is the only thing
+  // that tells the resolver whether this file holds Shanghai or a 400-soul village.
+  const { lastmod, changefreq } = categorySitemapMeta(category, now, chunk);
   const body = await urlset(entries, lastmod, changefreq);
   warnIfNearLimit(file, body, entries.length);
   // Same lastmod the INDEX advertises for this file (both call categorySitemapMeta), so the two

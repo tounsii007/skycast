@@ -76,6 +76,14 @@ import { COUNTRY_CODES } from "@/lib/country-geo";
 // warnIfNearLimit guard (sitemap-render) logs at 45 MB long before rejection.
 export const CHUNK = 4000;
 
+// How deep into the population ordering a city still counts as a TOP city. It gates the hreflang
+// cluster below (a bounded cap: ~34 alternates × 4 KB is what makes a chunk heavy), and since
+// 2026-08-29 it also decides — via CITY_DAILY_CHUNKS in lib/seo/lastmod — which `cities` chunks keep
+// the daily <lastmod>. One number for one concept: a site that localises its top 10 000 cities and
+// promises daily freshness for a different 10 000 is making two claims about two different sets and
+// can defend neither. lastmod.guard.test.ts pins the two together.
+export const TOP_CITY_LOCALIZED = 10_000;
+
 export const STATIC: Array<{ path: string; priority: number }> = [
   { path: "/", priority: 1 },
   { path: "/weather-map", priority: 0.8 },
@@ -261,7 +269,7 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   for (const a of ACTIVITIES) bestWeather.push(`/best-weather-for-${a}`);
 
   // Top cities are localizable (bounded) — declared before the category builds use them.
-  for (const p of await topCityPaths(10000)) localizable.add(p);
+  for (const p of await topCityPaths(TOP_CITY_LOCALIZED)) localizable.add(p);
 
   // Region hubs (/weather/<country>/<region>): full indexable landing pages (RegionHub) emitting the
   // complete pathHreflang cluster on-page, but they were in NO sitemap — the generator existed
