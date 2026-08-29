@@ -30,8 +30,15 @@ describe("localizedRegion — admin1 names for ar/fa", () => {
     expect(localizedRegion("Nirgendwoland", "ar")).toBe("Nirgendwoland");
     expect(localizedRegion("", "fa")).toBe("");
     expect(localizedRegion(undefined, "ar")).toBe("");
-    // LTR locales are unaffected (no exonym → unchanged).
-    expect(localizedRegion("Al-Qassim Region", "en")).toBe("Al-Qassim Region");
+    // LTR-Sprachen bleiben unberuehrt, solange nichts passt — auch hier ein erfundener Name aus
+    // demselben Grund wie oben: "Al-Qassim Region" stand hier bis v1.23.71 und kippte, als die
+    // Region einen Eintrag bekam, der den Verwaltungszusatz weglaesst ("Al-Qassim"). Das war kein
+    // Fehler, sondern der Zweck des Eintrags — nur taugte das Beispiel dann nicht mehr.
+    expect(localizedRegion("Nirgendwoland", "en")).toBe("Nirgendwoland");
+    // Und die Gegenprobe zum neuen Eintrag: der Verwaltungszusatz faellt weg, die Region bleibt
+    // dieselbe.
+    expect(localizedRegion("Al-Qassim Region", "en")).toBe("Al-Qassim");
+    expect(localizedRegion("Al-Qassim Region", "fa")).toBe("قصیم");
   });
 });
 
