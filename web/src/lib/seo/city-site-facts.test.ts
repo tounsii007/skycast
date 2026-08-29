@@ -6,6 +6,10 @@
 import { describe, it, expect } from "vitest";
 import { citySiteFacts, citySiteParagraph, dewPoint, type CitySite } from "./city-site-facts";
 import { CITY_SITE_FACT_DATA } from "./city-site-facts-locales";
+// TRANSLATION_LANGS is deliberately NOT imported yet: the coverage test that uses it belongs here
+// once this engine's 32 remaining languages land, and adding it now would assert a completeness
+// that does not exist.
+import { type PageLang } from "./i18n-seo";
 
 /** 168 hours of nothing in particular; each fixture overrides only what it is testing. */
 const hours = (over: Partial<{ temperature: number; humidity: number; cloudCover: number; pressure: number; visibility: number }> = {}) =>
@@ -197,8 +201,11 @@ describe("the paragraph", () => {
   });
 
   it("returns null for a language with no copy", () => {
-    expect(CITY_SITE_FACT_DATA.el).toBeUndefined();
-    expect(citySiteParagraph("el", rich)).toBeNull();
+    // Asserting that a PARTICULAR language is missing would quietly demand it stay missing — which
+    // is what the climate engine's version of this test ended up doing once its translations
+    // landed. The contract worth pinning is the branch: an absent dictionary yields null rather
+    // than English text inside a localized page.
+    expect(citySiteParagraph("xx" as PageLang, rich)).toBeNull();
   });
 
   it("returns null for an unremarkable week, which is the common case on 132,000 pages", () => {
@@ -272,11 +279,20 @@ describe("the copy itself", () => {
     }
   });
 
-  it("writes sentences, not fragments", () => {
+  it("writes sentences, not fragments — measured per script, not per character", () => {
+    // ONE band for all scripts is wrong in principle. CJK carries far more meaning per character,
+    // so the same thought is simply shorter on the page: the climate engine's identical test
+    // rejected a perfectly good Japanese sentence at 145 characters against an English-calibrated
+    // floor of 150. Measured across that engine's 374 values on 29.08.2026, CJK ran 100-192 and
+    // every other script 228-429; these bounds sit outside those with headroom. The sentences here
+    // are the same kind and length, so the bands are inherited — and re-measured when this engine's
+    // own translations land rather than assumed to have transferred.
+    const CJK = new Set(["ja", "zh", "ko"]);
     for (const lang of LANGS) {
+      const [lo, hi] = CJK.has(lang as string) ? [80, 260] : [200, 520];
       for (const [kind, value] of Object.entries(CITY_SITE_FACT_DATA[lang]!)) {
         const v = value as string;
-        expect(`${lang}.${kind}:${v.length}`).toBe(`${lang}.${kind}:${v.length >= 150 && v.length <= 620 ? v.length : "AUSSERHALB"}`);
+        expect(`${lang}.${kind}:${v.length}`).toBe(`${lang}.${kind}:${v.length >= lo && v.length <= hi ? v.length : "AUSSERHALB"}`);
       }
     }
   });

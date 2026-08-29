@@ -30,15 +30,29 @@ describe("ski flagship lead sentences", () => {
     expect(gaps).toEqual([]);
   });
 
-  it("substitutes the localized resort name and stays a single lead sentence", () => {
+  it("substitutes the localized resort name and stays a single lead sentence, in EVERY language", () => {
+    // This used to sample four languages — en, de, ja, ar — against one band of 60 to 340. Both
+    // halves were wrong, and each hid the other.
+    //
+    // The sample excluded exactly the extremes. Measured across all 2,414 values on 29.08.2026, the
+    // four checked languages span 62-304 while the corpus spans 51-329: Chinese runs SHORTER than
+    // the floor the test asserts (51 characters, against a stated minimum of 60) and Greek runs to
+    // 329, eleven characters under a ceiling nobody was testing it against. Neither ever failed,
+    // because neither language was ever measured.
+    //
+    // And one band for all scripts cannot be right: CJK carries far more meaning per character, so
+    // 51 Chinese characters is a full sentence, not a fragment. Two bands, both taken from the
+    // corpus with headroom — CJK 51-165 measured, 40-220 asserted; everything else 138-329
+    // measured, 110-360 asserted.
+    const CJK = new Set(["ja", "zh", "ko"]);
     for (const slug of SKI_DESC_OVERRIDE_SLUGS) {
-      for (const lang of ["en", "de", "ja", "ar"]) {
+      for (const lang of ["en", ...TRANSLATION_LANGS]) {
         const s = skiDescOverride(slug, lang, "Testort")!;
-        expect(s).toContain("Testort");
-        expect(s).not.toContain("{name}");
-        // Long enough to be prose, short enough to still work as a lead under the H1.
-        expect(s.length, `${slug}/${lang}`).toBeGreaterThan(60);
-        expect(s.length, `${slug}/${lang}`).toBeLessThan(340);
+        expect(s, `${slug}/${lang}`).toContain("Testort");
+        expect(s, `${slug}/${lang}`).not.toContain("{name}");
+        const [lo, hi] = CJK.has(lang) ? [40, 220] : [110, 360];
+        expect(s.length, `${slug}/${lang}`).toBeGreaterThan(lo);
+        expect(s.length, `${slug}/${lang}`).toBeLessThan(hi);
       }
     }
   });
