@@ -12,10 +12,16 @@ import { ClimateMethodology } from "@/components/seo/climate/ClimateMethodology"
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 
-// Localized twin of the /climate HUB (the bare route only — hub-only native, see the proxy).
-// Its intro + FAQ ship in all 33 languages, so it gets a native title, a self-canonical and a
-// reciprocal hreflang cluster. Per-place /climate/<city> pages stay EN-consolidated (the proxy
-// rewrites /<lang>/climate/<city> to the English sub-page). HubGuide is English-only, so omitted.
+// Localized twin of the /climate HUB. Its intro + FAQ ship in all 33 languages, so it gets a native
+// title, a self-canonical and a reciprocal hreflang cluster. HubGuide is English-only, so omitted.
+//
+// This comment used to end "Per-place /climate/<city> pages stay EN-consolidated (the proxy rewrites
+// /<lang>/climate/<city> to the English sub-page)." That has not been true for some time and the
+// stale sentence is worth correcting rather than deleting, because it points the wrong way on a
+// decision people keep having to make: [lang]/climate/[slug]/page.tsx renders ClimateCityView in the
+// visitor's own language whenever hasClimateCityLocale(lang) — and that gate is derived from
+// CLIMATE_CITY_LOCALES, which now carries all 33. A reader who believed the old sentence would skip
+// translation work for the per-city climate pages on the grounds that nobody sees it.
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   return localizedViewMetadata({ view: "climate", lang, titleKey: "page.climateTitle", descKey: "page.climateDesc", path: "/climate", ogEyebrow: "Climate & Averages", ogSubtitle: "Temperature · rainfall · records · trend" });

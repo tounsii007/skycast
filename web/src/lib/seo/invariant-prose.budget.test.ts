@@ -100,10 +100,21 @@ const BUDGET: Record<string, [words: number, sharePct: number]> = {
   // invariant word being added. The word budget, 65, is what actually guards against new
   // boilerplate, and it is untouched: this ledger's first number did not move at all.
   //
-  // The 65 is one key, `climate.city.methodology`. Half of it (the ERA5-via-Open-Meteo provenance)
-  // restates `climate.city.footer` on the same page and could move to the hub the way the CMIP6
-  // methodology already has — see ClimateMethodology.tsx, which took 113 words off ~7.9k pages.
-  // That is the way to earn a lower number here, and it is not done yet.
+  // The 65 is one key, `climate.city.methodology`, and it is two sentences. The first states how the
+  // numbers are computed (WMO normals, ETCCDI threshold definitions) and carries {baseline}. The
+  // second is generic provenance — "Every figure is derived from ERA5 reanalysis via Open-Meteo …"
+  // — and it largely restates `climate.city.footer`, which sits on the same page.
+  //
+  // THE OBVIOUS FIX DOES NOT WORK, and this note exists so nobody spends an afternoon rediscovering
+  // that. Moving the second sentence to the /climate hub is the pattern ClimateMethodology.tsx
+  // already proves (it took 113 identical words off ~7.9k pages). But the hub is the CMIP6
+  // PROJECTION page, and its figures do not come from ERA5 at all — so the sentence, true where it
+  // stands, becomes false the moment it is moved. A move therefore needs a rewritten sentence in 33
+  // languages, not a relocated one, which is a translation job rather than a refactor.
+  //
+  // The cheap alternative is deletion: the footer already names the source, so the only thing lost
+  // is the clause explaining what a reanalysis IS. That is real E-E-A-T value, which is why it has
+  // not simply been cut. Whichever way it goes, it is a decision about content, not about a number.
   climate: [65, 17],
   summit: [61, 30],
   // Was [31, 100] — the four `records.faq.*A` answers were invisible under the old key pattern.

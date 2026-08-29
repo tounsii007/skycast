@@ -12,6 +12,29 @@
 // Lookup falls back: exact lang -> English ("en") -> undefined (caller then uses the generic
 // template). Imported only by the server component SkiView, so — like blurb-i18n — these strings
 // never enter the client bundle.
+//
+// ── HOW A NEW BATCH IS WRITTEN, and this is not optional advice ──────────────────────────────
+//
+// On 29.08.2026 a batch of 63 English leads was written the obvious way — carefully, from
+// knowledge, by someone confident in it — and then fact-checked adversarially before translation.
+// TWELVE of the 63 passed clean. Thirty were plainly wrong and twenty-one could not be confirmed.
+// The errors were not exotic: Erciyes given as 3,864 m against a standard 3,917 m; Hafjell credited
+// with "the alpine races" of the 1994 Olympics when it held only the technical events and every
+// speed event ran at Kvitfjell; the Kandahar named as one of Garmisch's mountains when it is a
+// piste; Banff Sunshine's British Columbia terrain placed inside Banff National Park, whose western
+// boundary IS the Continental Divide.
+//
+// The pattern in every case was the same, and it is worth naming because it is the trap: precise
+// elevations, superlatives and competition history are easy to write, hard to verify, and wrong
+// just often enough to matter. A sentence built on robust geography — which range, which valley,
+// which aspect, above or below the treeline, what the lifts climb, what mechanism brings the snow —
+// almost never fails. A sentence reaching for a record almost always needs checking.
+//
+// So: write the English, then have it adversarially fact-checked by a reviewer instructed to
+// REFUTE rather than confirm and to return "doubtful" wherever it cannot positively confirm a
+// claim. Repair by DROPPING what cannot be stood behind rather than substituting another precise
+// claim. Re-verify with an independent reviewer that has not seen the repair reasoning. Only then
+// translate — because a wrong clause here does not become one wrong page, it becomes 34.
 
 type DescMap = Record<string, string>;
 
