@@ -29,6 +29,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { tstr } from "@/lib/i18n-server";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { solarSiteParagraph } from "@/lib/seo/solar-site-facts";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
 import { HoverTip } from "@/components/ui/chart-tooltip";
@@ -230,6 +231,26 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
     faqLd(faqs),
   ]);
 
+  // What is true of THIS site rather than of solar pages in general — what the tilt buys over
+  // the horizontal across the day, what today's light is made of, the shape of the year from the
+  // climatology, the one elevation figure this page renders nowhere, and how the forecast week is
+  // distributed. Measured 29.08.2026, 75 % of a solar page stood word for word on every other one.
+  //
+  // Silent on every printed value, and on the satellite deviation, which solar.faqA3Sat and
+  // faqA3Cover already own. Silent on geography too — the evergreen paragraph below has latitude,
+  // solar elevation and day length. See lib/seo/solar-site-facts.
+  const siteStory = solarSiteParagraph(lang as PageLang, {
+    name: cityName,
+    elevationM: data.elevationM,
+    // The RAW hours, not a.today.hours: SolarHourPoint carries ghi and ghiClear but drops dhi and
+    // gti, and those two are exactly what the plane and light families divide.
+    todayHours: data.hours.filter((h) => h.time.slice(0, 10) === a.today.date),
+    cloudLossPct: a.today?.cloudLossPct ?? null,
+    monthlyYieldKwhPerKwp: climo?.monthlyYieldKwhPerKwp ?? null,
+    dailyProduction: a.daily.map((d) => d.productionKwhPerKwp),
+    dailyDates: a.daily.map((d) => d.date),
+  });
+
   // Evergreen, per-place sun geometry (place-sun-geometry.ts) — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("solar", lang as never, city);
   return (
@@ -247,6 +268,10 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
       </nav>
 
       <ViewHero view="solar" eyebrow={ps(lang, "solar.breadcrumb")} title={ps(lang, "solar.h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+
+      {/* Server-rendered, so it is in the crawlable HTML: what this ROOF sees, as opposed to
+          what a solar page says. See lib/seo/solar-site-facts. */}
+      {siteStory && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{siteStory}</p>}
 
       {/* Evergreen sun-geometry paragraph — the per-place text this vertical never had.
           Derived from latitude alone, so it is exact everywhere, stable across crawls and

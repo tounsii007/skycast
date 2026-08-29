@@ -28,6 +28,7 @@ import { FIRE_SITE_FACT_DATA } from "./fire-site-facts-locales";
 import { HEATSTRESS_SITE_FACT_DATA } from "./heatstress-site-facts-locales";
 import { NOWCAST_SITE_FACT_DATA } from "./nowcast-site-facts-locales";
 import { MOUNTAIN_SITE_FACT_DATA } from "./mountain-site-facts-locales";
+import { SOLAR_SITE_FACT_DATA } from "./solar-site-facts-locales";
 
 /** Languages whose weekday and month names change form after a preposition. Same set as
  *  month-placeholder.guard.test.ts — Bulgarian is deliberately absent from both: it has lost the
@@ -55,6 +56,7 @@ const ENGINES: Record<string, Record<string, Record<string, unknown>>> = {
   "heatstress-site-facts-locales.ts": HEATSTRESS_SITE_FACT_DATA,
   "nowcast-site-facts-locales.ts": NOWCAST_SITE_FACT_DATA,
   "mountain-site-facts-locales.ts": MOUNTAIN_SITE_FACT_DATA,
+  "solar-site-facts-locales.ts": SOLAR_SITE_FACT_DATA,
 };
 
 describe("weekday and month placeholders in the fact engines", () => {
