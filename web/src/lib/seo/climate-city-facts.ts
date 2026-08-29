@@ -180,7 +180,12 @@ export function climateCityFacts(lang: PageLang, s: ClimateSite): Fact[] {
       hdd: n(Math.round(dd.hdd)),
       cdd: n(Math.round(dd.cdd)),
       base: deg(HDD_BASE),
-      share: pct(coolShare * 100),
+      // Clamped to 99, and only where a heating side genuinely exists. Bangkok's split is 3,200 to
+      // 5 — a share of 99.84 %, which rounds to 100 and makes the sentence contradict itself in the
+      // next clause: if cooling were the whole load there would be no heating figure to name beside
+      // it. Found by reading the RENDERED paragraph; no assertion about which kinds fire could have
+      // caught it, because the kind is correct and only its number reads wrong.
+      share: pct(dd.hdd >= 1 ? Math.min(99, coolShare * 100) : coolShare * 100),
     };
     if (coolShare >= COOL_SHARE_HEAVY) {
       push("coolingHeavy", Math.min(1, (coolShare - COOL_SHARE_HEAVY) / 0.35 + 0.45), vars);

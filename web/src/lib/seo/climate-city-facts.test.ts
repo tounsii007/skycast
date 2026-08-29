@@ -70,6 +70,23 @@ describe("load — the degree-day balance", () => {
     }
   });
 
+  it("never says a share of 100 % while naming the other side in the same breath", () => {
+    // Bangkok splits 3,200 cooling to 5 heating — 99.84 %, which rounds to 100. The sentence then
+    // reads "cooling carries about 100 % of the load — some 3,200 against 5 on the heating side",
+    // which contradicts itself: at 100 % there is no heating side to name. Found by reading the
+    // rendered paragraph rather than by any assertion about which kinds fire, because the kind is
+    // right and only its number reads wrong.
+    const f = climateCityFacts("en", site({ degreeDaysNormal: { hdd: 5, cdd: 3200, gdd: 6000 } }));
+    const cooling = f.find((x) => x.kind === "coolingHeavy");
+    expect(cooling).toBeDefined();
+    expect(cooling!.vars.share).not.toContain("100");
+
+    // A place with NO heating season at all may legitimately read 100 %: there is no second figure
+    // for it to disagree with.
+    const none = climateCityFacts("en", site({ degreeDaysNormal: { hdd: 0, cdd: 3200, gdd: 6000 } }));
+    expect(none.find((x) => x.kind === "coolingHeavy")!.vars.share).toContain("100");
+  });
+
   it("calls a cooling-dominated climate", () => {
     // Bangkok: essentially no heating season at all.
     expect(kinds(site({ degreeDaysNormal: { hdd: 5, cdd: 3200, gdd: 6000 } }))).toContain("coolingHeavy");

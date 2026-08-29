@@ -117,6 +117,77 @@ describe("fact-engine wiring", () => {
     expect(bad).toEqual([]);
   });
 
+  it("never ships a translation that is really the English string", () => {
+    // A translator that returns the English produces a value that is PRESENT, well-formed, of a
+    // plausible length, with every placeholder intact — and wrong. None of the other checks can see
+    // it: they ask whether a kind exists and whether its placeholders match, and English satisfies
+    // both. The ski merge script has always guarded this; the fact engines never did.
+    //
+    // Near-identity counts too, because a "translation" that only reorders the English or swaps its
+    // punctuation is the same defect wearing a disguise.
+    //
+    // THE COMPARISON MUST BE UNICODE-AWARE, and this is where a first version of this check failed
+    // in a way worth recording. Splitting words on `[^a-z]` finds nothing at all in Cyrillic, Greek,
+    // Arabic or CJK, so the comparison silently fell back to the only Latin text left — the
+    // placeholder names, which are identical in all 34 languages by construction. It reported
+    // "100 % shared words" for exactly the nine non-Latin languages and looked like a catastrophe.
+    // Placeholders are stripped first for the same reason.
+    const words = (s: string) =>
+      new Set(
+        s.replace(/\{\w+\}/g, " ").toLowerCase().split(/[^\p{L}]+/u).filter((w) => w.length > 3),
+      );
+    const overlap = (a: string, b: string) => {
+      const A = words(a);
+      const B = words(b);
+      if (!A.size || !B.size) return 0;
+      let n = 0;
+      for (const w of A) if (B.has(w)) n++;
+      return n / Math.min(A.size, B.size);
+    };
+
+    const bad: string[] = [];
+    for (const { file } of ENGINES) {
+      const locales = join(SEO, file.replace(/\.ts$/, "-locales.ts"));
+      if (!existsSync(locales)) continue;
+      const src = readFileSync(locales, "utf8");
+
+      /** kind -> lang -> text */
+      const byKind = new Map<string, Map<string, string>>();
+      let lang: string | null = null;
+      let kind: string | null = null;
+      for (const line of src.split("\n")) {
+        const h = /^ {2}([a-z]{2}): \{$/.exec(line);
+        if (h) {
+          lang = h[1];
+          continue;
+        }
+        const k = /^ {4}(\w+):/.exec(line);
+        if (k) kind = k[1];
+        const v = /^\s{4,6}"((?:[^"\\]|\\.)*)",?$/.exec(line);
+        if (!v || !lang || !kind) continue;
+        let t = v[1];
+        try {
+          t = JSON.parse(`"${v[1]}"`) as string;
+        } catch {
+          /* an unparsable literal is still worth comparing as written */
+        }
+        if (!byKind.has(kind)) byKind.set(kind, new Map());
+        byKind.get(kind)!.set(lang, t);
+      }
+
+      for (const [k, langs] of byKind) {
+        const en = langs.get("en");
+        if (!en) continue;
+        for (const [l, t] of langs) {
+          if (l === "en") continue;
+          if (t === en) bad.push(`${file} ${l}.${k}: identisch mit dem Englischen`);
+          else if (overlap(en, t) > 0.6) bad.push(`${file} ${l}.${k}: ${Math.round(overlap(en, t) * 100)} % gemeinsame Woerter mit dem Englischen`);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
   it("keeps the engines from converging on each other's phrasing", () => {
     // The duplication audit is scoped per SITEMAP FAMILY, so it structurally cannot see this:
     // /weather/<city> and /climate/<city> are different families and would each measure perfectly
