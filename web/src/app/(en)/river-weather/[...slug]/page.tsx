@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
-import { countryName } from "@/lib/seo/place-format";
+import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCityParams } from "@/lib/db/seo";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
 import { resolveRiverPlace } from "@/lib/seo/flood-rivers";
@@ -44,7 +44,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // rendered by the same component. river-weather stays live and crawlable but consolidates ALL
   // ranking signals to its flood-risk twin so the two never self-cannibalise. No hreflang cluster
   // here: the canonical target owns the language cluster.
-  const canonical = `${SITE_URL}/flood-risk/${slug.join("/")}`;
+  // Built the same way flood-risk builds its own canonical, or the consolidation lands on a URL
+  // flood-risk does not claim: an alias request would have pointed both views at the alias.
+  const floodPath = riverCity
+    ? `/flood-risk/${slug.join("/")}`
+    : cityPath(city).replace("/weather/", "/flood-risk/");
+  const canonical = `${SITE_URL}${floodPath}`;
   const data = await getFloodCached(city.lat, city.lon);
   const robots = cityDataRobots(city, hasFloodData(data));
   return {

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { countryName } from "@/lib/seo/place-format";
+import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
 import { resolveRiverPlace, localizedRiverName } from "@/lib/seo/flood-rivers";
 import { cityDataRobotsLang } from "@/lib/seo/robots";
@@ -37,7 +37,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("flood", lang, city, ps(lang, "flood.metaDesc", { city: cityLoc, country: countryLoc }));
-  const path = `/flood-risk/${slug.join("/")}`;
+  // Resolved place for a city, curated pair for a river — see the (en) twin for why the river
+  // branch must NOT go through cityPath. `path` also feeds floodLanguages(), so this decides the
+  // hreflang cluster as well as the canonical.
+  const path = riverCity
+    ? `/flood-risk/${slug.join("/")}`
+    : cityPath(city).replace("/weather/", "/flood-risk/");
   const enUrl = `${SITE_URL}${path}`;
   // Untranslated languages render the English hydrology copy → canonicalise to the English URL so
   // near-duplicate pages never enter the index. Translated languages self-canonicalise.

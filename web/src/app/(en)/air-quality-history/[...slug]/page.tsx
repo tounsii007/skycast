@@ -38,7 +38,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // because a river's name is not ambiguous in the way a town's is.
   const title = aht("en", "metaTitle", { city: cityLabelWithRegion(city.name, city, "en") });
   const description = aht("en", "metaDesc", { city: city.name, country });
-  const path = `/air-quality-history/${slug.join("/")}`;
+  // From the RESOLVED place, never from the requested slug — every other vertical does it this way
+  // (uv-index, fire-weather, solar-weather, soaring-weather, forecast-confidence all build
+  // `cityPath(city).replace(...)`), and `cityPath` was already imported here but unused, so this
+  // line simply lost it. A path echoed back from the request self-canonicalises whatever was asked
+  // for: `resolveCityAny` also answers on a place's ALIASES, so /air-quality-history/turkey/elmal
+  // (the pre-migration slug of Elmalı, now `elmali`) rendered 200 and declared ITSELF canonical —
+  // a dead slug claiming to be the original, with nothing pointing at the live URL. That is the
+  // one duplicate class Google cannot resolve in our favour; it picks its own canonical and files
+  // the page under "Duplicate, Google chose different canonical" (seen live 2026-08-29 on
+  // /weather/france/h-nheim, the œ-slug of Hœnheim, before the redirect covered it).
+  const path = cityPath(city).replace("/weather/", "/air-quality-history/");
   const canonical = `${SITE_URL}${path}`;
   const h = await getAirHistoryCached(city.lat, city.lon);
   const robots = microNicheRobots(city, hasAirHistoryData(h));

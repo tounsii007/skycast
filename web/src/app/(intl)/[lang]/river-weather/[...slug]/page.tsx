@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { countryName } from "@/lib/seo/place-format";
+import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
 import { resolveRiverPlace, localizedRiverName } from "@/lib/seo/flood-rivers";
 import { cityDataRobotsLang } from "@/lib/seo/robots";
@@ -39,7 +39,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Cross-canonical to the flood-risk Fluss-Seite (same GloFAS data): translated languages point
   // to their flood-risk /<lang> twin, untranslated ones to the English flood-risk URL. river-weather
   // never enters the index on its own — all signals consolidate onto flood-risk. No hreflang here.
-  const floodPath = `/flood-risk/${slug.join("/")}`;
+  // Built the same way flood-risk builds its own canonical — see the (en) twin.
+  const floodPath = riverCity
+    ? `/flood-risk/${slug.join("/")}`
+    : cityPath(city).replace("/weather/", "/flood-risk/");
   const translated = isFloodTranslated(lang);
   const canonical = translated ? `${SITE_URL}/${lang}${floodPath}` : `${SITE_URL}${floodPath}`;
   const data = await getFloodCached(city.lat, city.lon);

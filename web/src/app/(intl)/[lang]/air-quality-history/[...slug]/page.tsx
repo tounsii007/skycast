@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { countryName } from "@/lib/seo/place-format";
+import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
 import { microNicheRobots } from "@/lib/seo/robots";
 import { getAirHistoryCached } from "@/lib/seo/air-cached";
@@ -32,7 +32,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // because a river's name is not ambiguous in the way a town's is.
   const title = aht(lang, "metaTitle", { city: cityLabelWithRegion(cityLoc, city, lang) });
   const description = aht(lang, "metaDesc", { city: cityLoc, country: countryLoc });
-  const path = `/air-quality-history/${slug.join("/")}`;
+  // From the RESOLVED place, not the requested slug — see the note in the (en) twin. It matters
+  // twice as much here: `path` also feeds airHistoryLanguages(), so an alias echoed back would put
+  // the dead slug into all ~34 hreflang alternates at once.
+  const path = cityPath(city).replace("/weather/", "/air-quality-history/");
   const enUrl = `${SITE_URL}${path}`;
   // Untranslated languages render the English copy → canonicalise to the English URL so 31
   // near-duplicate pages never enter the index. Translated languages self-canonicalise.

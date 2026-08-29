@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
-import { countryName } from "@/lib/seo/place-format";
+import { countryName, cityPath } from "@/lib/seo/place-format";
 import { topCityParams } from "@/lib/db/seo";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
 import { resolveRiverPlace } from "@/lib/seo/flood-rivers";
@@ -43,7 +43,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("flood", "en", city, ps("en", "flood.metaDesc", { city: city.name, country }));
-  const path = `/flood-risk/${slug.join("/")}`;
+  // City branch: from the RESOLVED place (see the note in air-quality-history — an echoed request
+  // path lets an alias declare itself canonical). River branch: NOT cityPath. A river's URL is the
+  // curated `country`/`slug` pair from flood-rivers, and that hand-written country slug is not
+  // always the one countrySlug() derives — TR is "turkey" there, CD "dr-congo", BA
+  // "bosnia-and-herzegovina" — so cityPath would canonicalise the ~200 river pages onto URLs that
+  // are in no sitemap. The curated pair is what riverPaths() advertises, so it is the canonical.
+  const path = riverCity
+    ? `/flood-risk/${slug.join("/")}`
+    : cityPath(city).replace("/weather/", "/flood-risk/");
   const canonical = `${SITE_URL}${path}`;
   // Shared per-request fetch — the render probes the same cache, so a cell with no real river is
   // noindexed by both metadata and body (hasFloodData), never thin-indexed.
