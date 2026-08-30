@@ -256,7 +256,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
     // getClimateBriefDirect). Still render a USEFUL page — the live 2-week outlook + nearby places +
     // popular destinations — instead of a near-empty "unavailable" shell, so no city/island/country
     // ever shows a blank best-time page.
-    const fbOutlook = (forecast?.daily ?? []).slice(0, 15).map((d) => ({ date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), pop: round(d.precipitationProbability) }));
+    const fbOutlook = (forecast?.daily ?? []).slice(0, 16).map((d) => ({ date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), pop: round(d.precipitationProbability) }));
     const fbDests = await worldDestinations(lang);
     return (
       <>
@@ -339,7 +339,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   const tempBars = temps.map((tm, m) => ({ label: MONTHS_SHORT[m], value: nn(tm) ? Math.max(0, round(tm)) : 0, color: BAND_COLOR[evals[m].band] }));
   const rainBars = precs.map((r, m) => ({ label: MONTHS_SHORT[m], value: nn(r) ? Math.max(0, round(r)) : 0, color: ACCENTS.info }));
 
-  const outlook = (forecast?.daily ?? []).slice(0, 15).map((d) => ({ date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), pop: round(d.precipitationProbability) }));
+  const outlook = (forecast?.daily ?? []).slice(0, 16).map((d) => ({ date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), pop: round(d.precipitationProbability) }));
 
   const summary = bestNames.length
     ? t("summaryBest", { name: p.name, months: listMonths(bestNames), temp: String(avgBest) })

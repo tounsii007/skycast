@@ -45,7 +45,11 @@ export async function getForecastDirect(
     `${OM.forecast}?latitude=${lat}&longitude=${lon}` +
       `&current=${FORECAST_CURRENT_VARS}&hourly=${FORECAST_HOURLY_VARS}&daily=${FORECAST_DAILY_VARS}` +
       `&models=${FORECAST_MODELS}` + // multi-model blend (collapsed below) — also for SEO pages
-      `&timezone=auto&forecast_days=15`,
+      // 16, not 15: every title, description and FAQ answer on the site says "16-day forecast"
+      // — 181 strings across 34 languages — while this asked for 15 and the pages rendered 15
+      // rows under a 16-day heading. 16 is Open-Meteo's documented maximum, and the codebase
+      // already assumed it elsewhere (long-range.ts and CityWeatherFallback both slice to 16).
+      `&timezone=auto&forecast_days=16`,
   );
   // Skip Open-Meteo entirely while the circuit is open: it has already refused us repeatedly, and
   // the attempt costs a full upstream round-trip (up to the 12 s timeout) before we reach the

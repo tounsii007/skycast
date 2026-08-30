@@ -86,7 +86,7 @@ describe("pressure", () => {
 
   it("will not call two days a week, however clear the signal in them is", () => {
     // Every hour-based sentence says "this week" in all 34 languages. The main forecast carries
-    // forecast_days=15, so on the normal path there are 360 hourly points; the MET Norway fallback
+    // forecast_days=16, so on the normal path there are 384 hourly points; the MET Norway fallback
     // is a different product with a shorter horizon. A field count of 48 inside a 60-hour array
     // would let two and a half days be described as a week — not a crash, not a wrong number, just
     // a sentence quietly overstating what it read, which is the hardest kind of error to find.

@@ -95,7 +95,8 @@ async function __GET(req: Request): Promise<Response> {
     `&current=${FORECAST_CURRENT_VARS}&hourly=${FORECAST_HOURLY_VARS}&daily=${FORECAST_DAILY_VARS}` +
     `&minutely_15=precipitation,precipitation_probability` + // radar nowcast: near-term blend + compact card series (minutely_15 stripped below)
     `&models=${FORECAST_MODELS}` +
-    `&timezone=auto&forecast_days=15`;
+    // 16 — matches the SEO fetch and the "16-day forecast" the copy promises; see forecast-server.
+    `&timezone=auto&forecast_days=16`;
 
   // ONE shared budget for BOTH upstream legs. Open-Meteo and the MET Norway
   // fallback run under the same ~12s deadline (composed with the client's abort),

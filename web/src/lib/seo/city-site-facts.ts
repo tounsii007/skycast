@@ -196,7 +196,7 @@ export function citySiteFacts(lang: PageLang, s: CitySite): Fact[] {
   // distribution rather than a day, and a sentence built on hour 300 would be quietly false.
   //
   // It must also BE a week. Every sentence in the locale files says "this week" in its own
-  // language, and the main forecast carries forecast_days=15, so on the normal path there are 360
+  // language, and the main forecast carries forecast_days=16, so on the normal path there are 384
   // hourly points and the slice is full. The MET Norway fallback is the case to guard: it is a
   // different product with a shorter horizon, and a `>= 48` field count inside a 60-hour array
   // would let a two-and-a-half-day sample be described as a week. That is not a crash and not a

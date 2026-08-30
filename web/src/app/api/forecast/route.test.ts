@@ -83,10 +83,10 @@ describe("GET /api/forecast — Open-Meteo primary path", () => {
     expect(bodyJson).not.toHaveProperty("minutely_15"); // raw radar grid stripped server-side
     expect(res.headers.get("x-forecast-source")).toBe("open-meteo");
     expect(res.headers.get("cache-control")).toBe("public, max-age=900, s-maxage=900, stale-while-revalidate=900");
-    // Open-Meteo was hit with the requested coordinates and 15-day window.
+    // Open-Meteo was hit with the requested coordinates and 16-day window.
     expect(calledUrl).toContain(OM_HOST);
     expect(calledUrl).toContain("latitude=35.68");
-    expect(calledUrl).toContain("forecast_days=15");
+    expect(calledUrl).toContain("forecast_days=16");
     // The browser never sees the upstream URL.
     const body = await GET(get("lat=35.68&lon=139.69")).then((r) => r.text());
     expect(body).not.toContain(OM_HOST);
