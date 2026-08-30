@@ -11,36 +11,56 @@ import { describe, expect, it } from "vitest";
  * rendered 15 rows under a 16-day heading, and the wrong number sat in the indexed title of
  * roughly a million URLs. Nothing failed, because nothing compared the two.
  *
- * Three properties are pinned here, and the second is the one that was missing:
+ * Four properties are pinned here:
  *
  *   1. The SSR/SEO fetcher and the client proxy ask for the SAME horizon. They are separate
  *      files, and a change to one is easy to forget — that would show a visitor a different
  *      number of days than the crawler saw.
- *   2. The English copy states that horizon. The other 33 languages follow the English source
- *      strings through the same tables, so pinning English pins the claim.
- *   3. The horizon is inside Open-Meteo's documented range (`forecast_days`, integer 0–16).
- *      Asking for 17 does not fail loudly at build time; it fails at request time, on every
- *      forecast page at once.
+ *   2. The English copy states that horizon.
+ *   3. NO LOCALIZED value still carries the old number. This one exists because the English
+ *      check alone is not enough, and that is not hypothetical: the sweep that raised 15 to 16
+ *      matched on day-WORDS, and its list was missing "daagse", "dnevna", "zile", "dies",
+ *      "dygns", "vrk", "daga" and Chinese 天, while its Persian entry was a Cyrillic look-alike
+ *      ("роз" instead of "روز"). Ten locales kept shipping 15; English passed, so nothing failed.
+ *      Digits are language-independent — so this reads the NUMBER, not the word.
+ *   4. The horizon is inside Open-Meteo's documented range (`forecast_days`, integer 0–16).
+ *      Asking for 17 does not fail at build time; it fails at request time, on every forecast
+ *      page at once.
  *
- * Short windows elsewhere (a 3-day brief, a 5-day beach outlook, a 7-day hub) are deliberate
- * and are not read here — only the strings that name the MAIN forecast.
+ * Short windows elsewhere (a 3-day brief, a 5-day beach outlook, a 7-day hub) are deliberate and
+ * are not read here — only the keys that name the MAIN forecast.
  */
 
 const root = (p: string) => resolve(process.cwd(), p);
 const read = (p: string) => readFileSync(root(p), "utf8");
 
-/** The single `forecast_days=N` in a fetcher that requests the full forecast. */
+/** The widest `forecast_days=N` in a file — the full forecast, not its short-window siblings. */
 function horizonOf(path: string): number {
-  const src = read(path);
-  const hits = [...src.matchAll(/forecast_days=(\d+)/g)].map((m) => Number(m[1]));
-  // Both files also build short-window queries (briefs, marine, snow). The FULL forecast is the
-  // widest of them — and the one the copy talks about.
+  const hits = [...read(path).matchAll(/forecast_days=(\d+)/g)].map((m) => Number(m[1]));
   expect(hits.length, `${path} has no forecast_days at all`).toBeGreaterThan(0);
   return Math.max(...hits);
 }
 
 const SSR = "src/lib/forecast-server.ts";
 const CLIENT = "src/app/api/forecast/route.ts";
+
+/** The keys whose VALUE states the main forecast horizon, in every language. */
+const HORIZON_KEYS = ["home.metaTitle", "home.metaDesc", "home.intro", "sourceNote", "sec.fifteenDay", "okt.gridNote"];
+const LOCALE_FILES = [
+  "src/lib/seo/home-locales.ts",
+  "src/lib/seo/i18n-seo-pages.ts",
+  "src/lib/seo/best-time-locales.ts",
+  "src/lib/seo/best-time-i18n.ts",
+  "src/lib/i18n-strings.ts",
+  "src/lib/i18n-extra.ts",
+  "src/lib/i18n-locales/ja.ts",
+  "src/lib/i18n-locales/ko.ts",
+  "src/lib/i18n-locales/vi.ts",
+  "src/lib/i18n-locales/zh.ts",
+];
+
+/** `15` as a number of its own — never the tail of 2015 or the head of 150. */
+const STALE_15 = /(?<!\d)15(?!\d)/;
 
 describe("the forecast horizon is one number, everywhere", () => {
   const ssr = horizonOf(SSR);
@@ -69,30 +89,50 @@ describe("the forecast horizon is one number, everywhere", () => {
 
   it.each(CLAIMS)("%s: %s states the fetched horizon", (path, re, what) => {
     const m = read(path).match(re);
-    expect(m, `${what}: pattern ${re} found nothing in ${path} — did the string get reworded?`).not.toBeNull();
-    expect(
-      Number(m![1]),
-      `${what} promises ${m![1]} days, but ${SSR} fetches ${ssr}`,
-    ).toBe(ssr);
+    expect(m, `${what}: pattern ${re} matched nothing in ${path} — was the string reworded?`).not.toBeNull();
+    expect(Number(m![1]), `${what} promises ${m![1]} days, but ${SSR} fetches ${ssr}`).toBe(ssr);
+  });
+
+  it("no localized value still carries the old horizon number", () => {
+    const offenders: string[] = [];
+    for (const file of LOCALE_FILES) {
+      read(file)
+        .split("\n")
+        .forEach((line, i) => {
+          const m = line.match(/^\s*"?([A-Za-z.]+)"?:\s*"(.*)",?\s*$/);
+          if (!m || !HORIZON_KEYS.includes(m[1])) return;
+          if (STALE_15.test(m[2])) offenders.push(`${file}:${i + 1} [${m[1]}] ${m[2].slice(0, 64)}`);
+        });
+    }
+    expect(offenders, `${offenders.length} localized values still say 15`).toEqual([]);
+  });
+
+  it("every locale's homepage title states the horizon", () => {
+    // The counterpart of the check above: not just "no 15 left" but "the right number is there",
+    // so a value that loses its horizon entirely is caught too.
+    const src = read("src/lib/seo/home-locales.ts");
+    const langs = [...src.matchAll(/^ {2}([a-z]{2}): \{$/gm)].map((m) => m[1]);
+    expect(langs.length, "no locale blocks found — did home-locales.ts change shape?").toBeGreaterThan(30);
+
+    const missing: string[] = [];
+    for (const lang of langs) {
+      const start = src.indexOf(`\n  ${lang}: {`);
+      const block = src.slice(start, src.indexOf("\n  },", start));
+      const title = block.match(/"home\.metaTitle": "([^"]*)"/)?.[1] ?? "";
+      if (!new RegExp(`(?<!\\d)${ssr}(?!\\d)`).test(title)) missing.push(`${lang}: "${title}"`);
+    }
+    expect(missing, `${missing.length} homepage titles do not state ${ssr} days`).toEqual([]);
   });
 
   it("no shipped English string still advertises the old 15-day horizon", () => {
     // Comments may quote the old title as history; values may not.
-    const files = [
-      "src/lib/i18n-strings.ts",
-      "src/lib/i18n-extra.ts",
-      "src/lib/seo/i18n-seo.ts",
-      "src/lib/seo/i18n-seo-pages.ts",
-      "src/lib/seo/home-locales.ts",
-      "src/lib/seo/best-time-i18n.ts",
-    ];
     const offenders: string[] = [];
-    for (const f of files) {
-      read(f)
+    for (const file of ["src/lib/seo/i18n-seo.ts", ...LOCALE_FILES]) {
+      read(file)
         .split("\n")
         .forEach((line, i) => {
           const isComment = /^\s*(\/\/|\*|\/\*)/.test(line);
-          if (!isComment && /15[- ]day forecast/i.test(line)) offenders.push(`${f}:${i + 1}`);
+          if (!isComment && /15[- ]day forecast/i.test(line)) offenders.push(`${file}:${i + 1}`);
         });
     }
     expect(offenders).toEqual([]);
