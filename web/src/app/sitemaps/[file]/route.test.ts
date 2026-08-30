@@ -1,5 +1,11 @@
 import { describe, it, expect, vi } from "vitest";
 
+// How many `cities` chunks the place store claims to have. Mutable because two different answers
+// are load-bearing here: 0 models "the store did not answer" (the 410 guard must not read that as
+// "gone"), while the freshness tests need a real count so the index actually lists the chunks it
+// is being compared against. vi.hoisted, because a vi.mock factory is lifted above every const.
+const store = vi.hoisted(() => ({ cityChunks: 0 }));
+
 // Same small fixtures as sitemap-source.test.ts — these tests are about what the ROUTE writes,
 // not about the data source.
 vi.mock("@/lib/db/seo", () => ({
@@ -20,10 +26,13 @@ vi.mock("@/lib/db/seo", () => ({
       name: `${cc}City${i}`, countryCode: cc, lat: i, lon: i, pop: 100_000 - i, slug: `${cc.toLowerCase()}-city${i}`,
     })),
   cityChunkBoundaries: async () => [],
-  indexableCityPathsAfter: async () => ({ paths: [] }),
-  // 0 = "the place store did not answer" — the exact condition the 410 guard must NOT treat as
-  // "this chunk is gone". See the cities test below.
-  cityChunkCountSafe: async () => 0,
+  // Two rows, the same for every chunk: the freshness tests below need a chunk to actually carry
+  // <lastmod>/<changefreq> elements, and an empty <urlset> carries neither. Which cities they are
+  // is irrelevant — the chunk INDEX is what decides the stamp, not the contents.
+  indexableCityPathsAfter: async () => ({ paths: ["/weather/germany/city0", "/weather/germany/city1"] }),
+  // Default 0 = "the place store did not answer" — the exact condition the 410 guard must NOT
+  // treat as "this chunk is gone". See the cities test below.
+  cityChunkCountSafe: async () => store.cityChunks,
   // travel-destinations.ts (pulled in via the best-time region category) resolves place slugs
   // through this DB lookup; without it in the mock, building the non-city categories throws.
   looseCitySlug: async (c: { slug: string }) => c.slug,
@@ -45,13 +54,29 @@ vi.mock("@/lib/db/seo", () => ({
 }));
 
 import { GET } from "./route";
+// The sitemap INDEX. It lives at another route, but its <lastmod> for a file and that file's own
+// <lastmod> are one contract — "both call categorySitemapMeta", says the chunk route — and the
+// db/seo mock it needs is the one already standing here.
+import { GET as INDEX_GET } from "@/app/sitemap.xml/route";
 import { COUNTRY_CODES } from "@/lib/country-geo";
+import { CITY_DAILY_CHUNKS, CONTENT_EPOCH, categorySitemapMeta } from "@/lib/seo/lastmod";
 
 const body = async (file: string) => {
   const res = await GET(new Request(`https://weathervio.com/sitemaps/${file}`), {
     params: Promise.resolve({ file }),
   });
   return { status: res.status, xml: await res.text() };
+};
+
+/** Run `fn` with the place store reporting `n` city chunks, then put the default back. */
+const withCityChunks = async <T,>(n: number, fn: () => Promise<T>): Promise<T> => {
+  const before = store.cityChunks;
+  store.cityChunks = n;
+  try {
+    return await fn();
+  } finally {
+    store.cityChunks = before;
+  }
 };
 
 describe("sitemap chunk route", () => {
@@ -160,5 +185,64 @@ describe("sitemap chunk route", () => {
   it("404s an unknown category", async () => {
     expect((await body("not-a-category-0.xml")).status).toBe(404);
     expect((await body("garbage.xml")).status).toBe(404);
+  });
+});
+
+// The <lastmod>/<changefreq> the route writes. Twelve tests stood here without one assertion about
+// either, which is how the whole of v1.23.76 came to hang on an OPTIONAL argument nothing checked:
+// categorySitemapMeta(category, now, chunk) reads `chunk` only for `cities`, and drop it and the
+// call still compiles, still renders, still answers 200 — and every one of the ~33 city chunks
+// goes back to claiming daily freshness for all 128 642 URLs. That claim is exactly what the
+// change removed: measured over 13 days of nginx logs to 2026-08-29, Googlebot re-fetched villages
+// (Sorochinsk 20×, Ovakışla 17×) while Shanghai, Berlin and Tokyo went untouched, because when
+// every URL says it changed last night, none of them says anything.
+describe("sitemap freshness", () => {
+  const lastmodOf = (xml: string) => xml.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+
+  it("stamps the top city chunks daily and the tail with the content epoch", async () => {
+    await withCityChunks(CITY_DAILY_CHUNKS + 2, async () => {
+      const head = await body("cities-0.xml");
+      expect(head.status).toBe(200);
+      expect(lastmodOf(head.xml)).toBe(categorySitemapMeta("cities", new Date(), 0).lastmod);
+      expect(head.xml).toContain("<changefreq>daily</changefreq>");
+      expect(head.xml, "the daily stamp must be today, not the epoch").not.toContain(CONTENT_EPOCH);
+
+      // One chunk past the daily band — the first that must NOT claim yesterday's change.
+      const tail = await body(`cities-${CITY_DAILY_CHUNKS}.xml`);
+      expect(tail.status).toBe(200);
+      expect(lastmodOf(tail.xml)).toBe(`${CONTENT_EPOCH}T00:00:00.000Z`);
+      expect(tail.xml).toContain("<changefreq>weekly</changefreq>");
+      expect(tail.xml).not.toContain("<changefreq>daily</changefreq>");
+    });
+  });
+
+  it("keeps a structural category on its epoch whatever the chunk", async () => {
+    // The chunk index is read for `cities` ONLY. If it ever leaks into another category's answer,
+    // a file's freshness would depend on where it happens to sit in its own list.
+    const { xml } = await body("countries-0.xml");
+    expect(lastmodOf(xml)).toBe(`${CONTENT_EPOCH}T00:00:00.000Z`);
+    expect(xml).toContain("<changefreq>monthly</changefreq>");
+  });
+
+  // THE cross-level assertion, and the one that fails if EITHER route stops forwarding the chunk:
+  // the index promises a date for each child file, the child states its own, and a parent that
+  // contradicts its children on every file is a signal Google drops wholesale. Both sides must
+  // therefore ask the same question with the same chunk index — the index route parses it back out
+  // of the file name for exactly that reason.
+  it("the index advertises, per file, the same lastmod the chunk itself carries", async () => {
+    await withCityChunks(CITY_DAILY_CHUNKS + 2, async () => {
+      const index = await (await INDEX_GET(new Request("https://weathervio.com/sitemap.xml"))).text();
+      const row = (file: string) =>
+        index.match(new RegExp(`<loc>[^<]*/sitemaps/${file}\\.xml</loc><lastmod>([^<]+)</lastmod>`))?.[1];
+
+      for (const chunk of [0, CITY_DAILY_CHUNKS, CITY_DAILY_CHUNKS + 1]) {
+        const file = `cities-${chunk}`;
+        expect(row(file), `${file} must be listed in the index`).toBeDefined();
+        expect(row(file), `${file}: index and chunk disagree`).toBe(lastmodOf((await body(`${file}.xml`)).xml));
+      }
+      // And the two bands really are different, so the check above cannot pass by both being wrong
+      // in the same direction.
+      expect(row("cities-0")).not.toBe(row(`cities-${CITY_DAILY_CHUNKS}`));
+    });
   });
 });

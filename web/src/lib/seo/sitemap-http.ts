@@ -19,6 +19,23 @@ import { createHash } from "node:crypto";
  * The ETag is WEAK on purpose. nginx gzips these responses, and a strong ETag would be weakened
  * by nginx anyway (it rewrites `"x"` to `W/"x"` when it transforms the body); emitting `W/` from
  * the start keeps the value the client stored and the value we compare byte-identical.
+ *
+ * WHAT THIS APPARATUS ACTUALLY BUYS, measured 29.08.2026 — read this before "fixing" it. The
+ * machinery is intact end to end: against the live edge, an `If-None-Match` carrying the served
+ * ETag and an `If-Modified-Since` carrying the served `Last-Modified` each answer 304 from cache
+ * without touching the app. Nobody who matters sends one. In the week to 29.08., 38 of 125.778
+ * sitemap requests were answered 304 and every one went to a browser or to the audit UA;
+ * Googlebot's 874 sitemap requests produced 678 × 200 and not one 304, and across the WHOLE site
+ * Google UAs took two 304s in seven days — one a home-connection audit run wearing a Google UA,
+ * the other AdsBot revalidating a font under /_next/static. Googlebot does not do conditional GET
+ * here, so the validator saves nothing against the crawler it was built for. It stays, because it
+ * is free and because browsers and future clients do use it — but the crawl-budget lever on this
+ * route is `max-age` (see below), not the ETag.
+ *
+ * The 304 branch at the bottom of this file is likewise not what serves production 304s: with
+ * `proxy_cache` on and `proxy_cache_revalidate` off, nginx clears the conditional headers before
+ * going upstream and answers out of its own entry. The branch is what makes the semantics
+ * testable, and it is what a direct-to-container request gets.
  */
 /** Default edge lifetime for a chunk: a day, because a structural chunk's membership changes on
  *  deploy and its lastmod is an editorial epoch. */
@@ -56,6 +73,19 @@ const EDGE_TTL_S = 86400;
  * freshness at all — the 2026-08-27 pool exhaustion (a 4.000-row bulk query starved of a JDBC
  * connection until it 500'd, ten chunks then serving an empty `<urlset>` with a 200) is what that
  * costs when it goes wrong.
+ *
+ * NONE OF THIS TOOK EFFECT UNTIL 29.08.2026. `location ^~ /sitemap` carried
+ * `proxy_ignore_headers Cache-Control Expires;` — nine lines under a comment asserting the
+ * opposite — so nginx never read this header at all and every chunk ran on the flat
+ * `proxy_cache_valid 200 24h`. Measured that day at 20:16 UTC: the edge's entry for
+ * /sitemaps/news-0.xml had been written at 23:21 the night before, 21 hours of a list recomputed
+ * hourly. The ignore is gone; this function is load-bearing now, and 4 of ~314 chunks re-render
+ * hourly where all 314 previously re-rendered daily.
+ *
+ * What the hour does NOT buy: a faster round trip. `<lastmod>` is daily at its finest (lastmod.ts
+ * stamps a date, not a timestamp), so it cannot ask Google back sooner than tomorrow. The hour is
+ * about what Google gets WHEN it comes — a membership list at most an hour behind the gate that
+ * produced it, instead of one that has outlived twenty of its own entries.
  */
 const LIVE_GATED = new Set(["news", "compare"]);
 export const edgeTtlForCategory = (category: string): number => (LIVE_GATED.has(category) ? 3600 : EDGE_TTL_S);
@@ -66,13 +96,37 @@ export const edgeTtlForCategory = (category: string): number => (LIVE_GATED.has(
  *   window alone cannot express that: it is route-segment config and therefore one value for all
  *   314 chunks, and nginx would in any case not ask the app again until this header lets it.
  *   `stale-while-revalidate` follows it rather than staying at a week, or the edge would keep
- *   serving the very list this parameter exists to retire.
+ *   serving the very list this parameter exists to retire. Since 29.08.2026 it sets the CLIENT
+ *   window too (`max-age`), so it is now one number describing one truth: how long any cache in
+ *   front of this route may hand out these bytes.
  */
 export function sitemapResponse(body: string, lastmodIso: string, req: Request, sMaxAgeS = EDGE_TTL_S): Response {
   const etag = `W/"${createHash("sha1").update(body).digest("base64url")}"`;
   const headers: Record<string, string> = {
     "Content-Type": "application/xml; charset=utf-8",
-    "Cache-Control": `public, max-age=0, s-maxage=${sMaxAgeS}, stale-while-revalidate=${sMaxAgeS * 7}`,
+    // `max-age` carries the SAME number as `s-maxage`, and it is not cosmetic — it was `max-age=0`
+    // until 29.08.2026, for two reasons that both point the other way.
+    //
+    // 1. SAFETY. deploy/nginx.conf no longer ignores this header, so nginx now parses it. Its
+    //    parser (ngx_http_upstream_process_cache_control) treats a ZERO age as "not cacheable" and
+    //    only ever reads ONE of the two directives — and `s-maxage=` does not contain the
+    //    substring `max-age=` (no hyphen), so which one it finds first is a property of that
+    //    function, not of this string. With both numbers equal the question stops existing. With
+    //    `max-age=0` still here, one wrong assumption about that precedence would have taken the
+    //    sitemap edge cache out entirely and put all ~314 chunks back on the DB-heavy render for
+    //    every crawler hit — the 2026-08-27 pool exhaustion, on purpose.
+    // 2. TRUTH, and the only crawl-budget lever this route has left. `s-maxage` addresses SHARED
+    //    caches; Googlebot is an end client and reads `max-age`. Telling it "stale on arrival"
+    //    about a body our own edge will hand back byte-identical for the next hour or day is a
+    //    claim we cannot honour: a client that took us at our word and revalidated would get that
+    //    same aged body back. It also costs real transfer — of Googlebot's 874 sitemap requests in
+    //    the week to 29.08., the 678 that answered 200 were 678 full bodies and not one was
+    //    conditional (see the header comment).
+    //
+    // The risk this accepts is that Google may sit on a copy for up to the window after an
+    // emergency sitemap fix. That risk already existed and is unchanged: the edge freezes the
+    // bytes for exactly the same window regardless of what Google's own cache does.
+    "Cache-Control": `public, max-age=${sMaxAgeS}, s-maxage=${sMaxAgeS}, stale-while-revalidate=${sMaxAgeS * 7}`,
     ETag: etag,
     "Last-Modified": new Date(lastmodIso).toUTCString(),
   };
