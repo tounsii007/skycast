@@ -25,6 +25,7 @@ import { LocaleRedirect } from "@/components/seo/LocaleRedirect";
 import { ServiceWorker } from "@/components/shell/ServiceWorker";
 import { WebVitals } from "@/components/shell/WebVitals";
 import { AdSenseScript, AdblockNotice } from "@/components/ads";
+import { AhrefsAnalytics } from "@/components/shell/AhrefsAnalytics";
 import { I18nSeed } from "@/components/i18n/I18nSeed";
 import { RegionSeed } from "@/components/i18n/RegionSeed";
 import { RouteDictProvider } from "@/components/i18n/RouteDictProvider";
@@ -184,6 +185,13 @@ export function RootDocument({
             is where AdSense verification and policy review look for the snippet. One tag
             covers both root layouts, since both render this document. */}
         <AdSenseScript />
+        {/* Ahrefs Web Analytics — same mechanism, and a plain async <script> for the same
+            reason: the vendor's "Installation überprüfen" reads the SERVED HTML, which is
+            exactly what next/script does not put a <script src> into in the App Router.
+            NOT behind the CMP, because it is cookieless — see lib/ahrefs-analytics.ts for
+            that decision and for the two CSP directives it depends on. Last of the tags on
+            purpose: nothing on the page waits for it. */}
+        <AhrefsAnalytics />
       </body>
     </html>
   );

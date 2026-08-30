@@ -100,6 +100,14 @@ const AD_CONNECT_SRC = [
   "https://ep1.adtrafficquality.google",
   "https://ep2.adtrafficquality.google",
 ];
+// Ahrefs Web Analytics (components/shell/AhrefsAnalytics). ONE origin, needed in TWO directives:
+// script-src for the loader, connect-src for the page-view beacon it sends back. Listing only the
+// first is the silent half-failure — the tag loads, the install verifies, and every beacon is then
+// refused, so no data ever arrives and nothing on the page says why. Kept in sync with
+// AHREFS_ANALYTICS_ORIGIN in src/lib/ahrefs-analytics.ts; hardcoded here rather than imported for
+// the same reason the ad origins above are: next.config.ts is loaded outside the app's module
+// graph, where the "@/" alias does not resolve.
+const AHREFS_ANALYTICS_ORIGIN = "https://analytics.ahrefs.com";
 function contentSecurityPolicy(): string {
   const dev = process.env.NODE_ENV !== "production";
   const directives: Record<string, string[]> = {
@@ -110,7 +118,13 @@ function contentSecurityPolicy(): string {
     // The app itself embeds no iframes; the ONLY permitted ones are AdSense creatives.
     "frame-src": AD_FRAME_SRC,
     "form-action": ["'self'"],
-    "script-src": ["'self'", "'unsafe-inline'", ...AD_SCRIPT_SRC, ...(dev ? ["'unsafe-eval'"] : [])],
+    "script-src": [
+      "'self'",
+      "'unsafe-inline'",
+      ...AD_SCRIPT_SRC,
+      AHREFS_ANALYTICS_ORIGIN, // the analytics.js loader
+      ...(dev ? ["'unsafe-eval'"] : []),
+    ],
     "style-src": ["'self'", "'unsafe-inline'"],
     // Tiles + flags are now same-origin (served by /api/tiles), so 'self' covers
     // them; data:/blob: remain for inline icons and MapLibre's blob textures.
@@ -125,6 +139,7 @@ function contentSecurityPolicy(): string {
       "'self'", // every data/tile fetch goes through our same-origin /api/* routes
       ...(WEATHERVIO_API_ORIGIN ? [WEATHERVIO_API_ORIGIN] : []), // optional backend
       ...AD_CONNECT_SRC, // ad requests + viewability/IVT beacons the loader sends
+      AHREFS_ANALYTICS_ORIGIN, // Ahrefs Web Analytics page-view beacon
       ...(dev ? ["ws:", "wss:"] : []), // HMR socket
     ],
     "manifest-src": ["'self'"],
