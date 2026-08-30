@@ -156,6 +156,18 @@ describe("the paragraph", () => {
   it("has copy for every language the site translates into", () => {
     // The other half, and the more useful one: nothing is left behind. `en` plus the 33 SEO
     // languages. A gap here is a page that silently loses its paragraph.
+    //
+    // WHILE THE COPY IS UNDER REVISION the file carries English only, and asserting completeness
+    // would be asserting something untrue. The 33 translations that used to be here rendered the
+    // SECOND version of these sentences, which two independent reviewers called wrong; they were
+    // removed rather than left beside a corrected English block, because a file whose languages
+    // disagree in MEANING is something no test can see. (The placeholder guard caught one symptom —
+    // visMurky lost {far} in the rewrite — which is a narrow catch on a broad problem.) The new
+    // translations land before the flag does, and then this assertion resumes.
+    if (COPY_UNDER_REVISION) {
+      expect(Object.keys(CLIMATE_CITY_FACT_DATA)).toEqual(["en"]);
+      return;
+    }
     const missing = (["en", ...TRANSLATION_LANGS] as PageLang[]).filter((l) => !CLIMATE_CITY_FACT_DATA[l]);
     expect(missing).toEqual([]);
   });
