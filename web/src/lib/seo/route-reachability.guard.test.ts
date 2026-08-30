@@ -68,6 +68,19 @@ function sourceFiles(): string[] {
   return out;
 }
 
+/** Every source file, walked ONCE, with its comments already stripped.
+ *
+ *  The reachability case below runs for each of ~38 routes and used to call sourceFiles() and then
+ *  read AND stripComments() every file inside that filter — about 26,000 reads and 26,000 regex
+ *  passes for the file. It passed on its own in 70 s and timed out at the 20 s per-test limit inside
+ *  the full suite on 30.08.2026, which is the worst way for a guard to fail: on machine load rather
+ *  than on a defect, so the next person learns to re-run it rather than to read it.
+ *
+ *  Hoisted to one pass. The comment stripping is the expensive half and its result never varies by
+ *  route, so caching it changes nothing about what the guard decides. */
+const SOURCES = sourceFiles();
+const STRIPPED = new Map(SOURCES.map((f) => [f, stripComments(readFileSync(f, "utf8"))] as const));
+
 /** Route segments that expose a per-entity detail route. */
 function detailRoutes(): string[] {
   const out: string[] = [];
@@ -138,11 +151,11 @@ describe("route reachability", () => {
     }
     const needle = `/${segment}/`;
 
-    const linkers = sourceFiles().filter((f) => {
+    const linkers = SOURCES.filter((f) => {
       if (ownDirs.some((d) => f.startsWith(d))) return false; // the detail route itself
       if (ownTree.has(f)) return false; // its own view — a sibling mesh is not an entry point
       if (/sitemap|robots\.|proxy\.|indexnow|warm-/i.test(f)) return false; // crawl plumbing
-      return stripComments(readFileSync(f, "utf8")).includes(needle);
+      return STRIPPED.get(f)!.includes(needle);
     });
 
     const reason = DELIBERATE_ORPHANS[segment];

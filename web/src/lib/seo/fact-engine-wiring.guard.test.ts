@@ -49,6 +49,14 @@ function consumers(): string[] {
 const ENGINES = engines();
 const FILES = consumers();
 
+/** Every consumer's source, read ONCE.
+ *
+ *  Both of the checks below walk all eleven engines against all ~700 files. Reading inside those
+ *  loops means ~7,700 file reads per check and ~15,400 for the file, which is fine in isolation and
+ *  timed out at 20 s inside the full suite on 30.08.2026 — a guard that fails on machine load rather
+ *  than on a defect teaches people to ignore it. One pass, held in memory. */
+const SOURCE = new Map(FILES.map((p) => [p, readFileSync(p, "utf8")] as const));
+
 describe("fact-engine wiring", () => {
   it("finds the engines it claims to guard", () => {
     // A guard that stops finding its subject is green and worthless, so this is a floor against the
@@ -62,7 +70,7 @@ describe("fact-engine wiring", () => {
   it("gives every engine exactly one view that calls it", () => {
     const bad: string[] = [];
     for (const { file, fn } of ENGINES) {
-      const callers = FILES.filter((p) => !p.endsWith(file) && new RegExp(`\\b${fn}\\(`).test(readFileSync(p, "utf8")));
+      const callers = FILES.filter((p) => !p.endsWith(file) && new RegExp(`\\b${fn}\\(`).test(SOURCE.get(p)!));
       if (callers.length === 0) bad.push(`${file}: ${fn} wird nirgends aufgerufen — die Engine erreicht keinen Leser`);
       // More than one caller is not wrong in principle, but it has never been intended here: the
       // same paragraph on two page types is the cross-family repetition this campaign is against.
@@ -81,7 +89,7 @@ describe("fact-engine wiring", () => {
     for (const { file, fn } of ENGINES) {
       for (const p of FILES) {
         if (p.endsWith(file)) continue;
-        const src = readFileSync(p, "utf8");
+        const src = SOURCE.get(p)!;
         const call = new RegExp(`const (\\w+)\\s*=[\\s\\S]{0,80}?\\b${fn}\\(`).exec(src);
         if (!call) continue;
         const variable = call[1];

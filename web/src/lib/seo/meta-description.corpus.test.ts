@@ -86,8 +86,31 @@ describe("composed meta descriptions over the real override corpus", () => {
       });
 
       it("never leaves a doubled separator or stranded punctuation at the seam", () => {
+        // THE SEAM CHECK IS SCOPED TO THE SEAM. It used to run `/[\s,;:]\s+—\s/u` over the whole
+        // composed string, which finds that pattern anywhere — including deep inside the lead,
+        // where in several languages it is correct punctuation rather than a defect.
+        //
+        // Measured on 30.08.2026: three of the 115 ski leads failed it, and none of the three had
+        // anything wrong at the join. All three matched mid-lead on ordinary Cyrillic usage, where
+        // a dash-introduced insertion is closed with ", —":
+        //
+        //   uk  …поблизу норвезького кордону, — це старт Васалоппету…
+        //   ru  …высочайшей горой Германии — 2962 м, — и держит два района…
+        //
+        // A test whose name says "at the seam" and whose regex says "anywhere" will keep failing on
+        // correct translations as the corpus grows into more languages, and each failure will look
+        // like a data problem. The template's opening is already known here, so the seam can be
+        // located exactly: it is the handful of characters before the template begins.
+        //
+        // The doubled-space and doubled-dash checks stay whole-string — those are wrong anywhere.
         const seams = composed()
-          .filter(([, , out]) => /[\s,;:]\s+—\s/u.test(out) || out.includes("  ") || out.includes("— —"))
+          .filter(([, base, out]) => {
+            if (out.includes("  ") || out.includes("— —")) return true;
+            const at = out.indexOf(base.slice(0, INTENT_CHARS));
+            // A missing template is the previous test's business, not this one's.
+            if (at < 0) return false;
+            return /[\s,;:]\s+—\s$/u.test(out.slice(Math.max(0, at - 8), at));
+          })
           .map(([id]) => id);
         expect(seams).toEqual([]);
       });
