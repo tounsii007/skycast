@@ -324,7 +324,7 @@ services:
         echo "[warmer] starting cache-warming loop (top=$${WARM_TOP:-200}, +Googlebot paths, every $${WARM_INTERVAL:-240}s)"
         sleep 20
         while true; do
-          node scripts/warm-cache.mjs --top=$${WARM_TOP:-200} --concurrency=$${WARM_CONCURRENCY:-6} --warm-bot-paths --bot-window-min=$${WARM_BOT_WINDOW_MIN:-90} --bot-limit=$${WARM_BOT_LIMIT:-800} || echo "[warmer] run exited non-zero"
+          node scripts/warm-cache.mjs --top=$${WARM_TOP:-200} --concurrency=$${WARM_CONCURRENCY:-6} --rps=$${WARM_RPS:-24} --warm-bot-paths --bot-window-min=$${WARM_BOT_WINDOW_MIN:-90} --bot-limit=$${WARM_BOT_LIMIT:-800} || echo "[warmer] run exited non-zero"
           sleep $${WARM_INTERVAL:-240}
         done
     environment:
@@ -337,6 +337,24 @@ services:
       WARM_TOP: ${WARM_TOP:-200}
       WARM_INTERVAL: ${WARM_INTERVAL:-240}
       WARM_CONCURRENCY: ${WARM_CONCURRENCY:-6}
+      # WARM_RPS — request STARTS per second across all workers, the loop's shape rather than its
+      # size. The script has had `--rps` (default 24) since it was written; it was never passed
+      # here, so production ran on the default and the run finished long before the interval did.
+      #
+      # Measured 2026-08-30, six consecutive runs: ~2.500 requests each, packed into 2–5 minutes
+      # with peaks of 1.273 requests/minute (21 r/s), then 14 minutes of near-silence — an 18%
+      # duty cycle. That burst lands on two frontend replicas that are simultaneously rendering
+      # sitemap chunks (compare-0 took 9,6 s in one such window), and it sits squarely on top of
+      # the heap crashes: both replicas abort with "JavaScript heap out of memory" every 40–56
+      # minutes, against a V8 ceiling of 1.152 MB inside a 1.536 MiB container.
+      #
+      # Lowering the rate does NOT reduce the work — the same ~2.500 URLs get warmed. It stretches
+      # one run from ~3 to ~10 minutes, so the peak falls by about 5x. Pair it with a shorter
+      # WARM_INTERVAL to keep the cadence: the loop sleeps AFTER the run, so cycle = run + sleep.
+      # At 4 r/s a run takes ~625 s, and WARM_INTERVAL=400 keeps the ~17-minute cycle production
+      # already had. Leaving the interval at 900 instead would cut total warming by a third, which
+      # is a different decision than this one and should not be taken by accident.
+      WARM_RPS: ${WARM_RPS:-24}
       # P0 — also warm exactly what Googlebot is crawling (from the nginx access log tail, mounted at
       # ./logs:/logs → /logs/nginx). Targets the cold heavy verticals that surfaced as 5xx in Search
       # Console. Window/limit are env-tunable without a rebuild; the 5xx pages are warmed first.
