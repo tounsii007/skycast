@@ -85,14 +85,22 @@ const SHARED_DISALLOW = ["/api/", "/search?", "/*/search?"];
 // resell a link graph to SEO tools, so they cost exactly what an AI crawler costs and return exactly
 // what one returns, which is nothing.
 //
-// AhrefsBot earned its place with measurement: 12,529 requests and 5,999 distinct pages on
-// 2026-08-21, more pages in a day than Googlebot took (4,233), from 3,599 rotating OVH addresses.
-// AhrefsSiteAudit is the same operator's on-demand auditor and is listed so it cannot serve as a
-// side door. Enforced in deploy/nginx.conf via $block_ua (403) plus $block_net for AS140577, whose
-// renderer announces itself as bare `HeadlessChrome`; this entry is the cooperative half.
+// AhrefsBot and AhrefsSiteAudit are the standing EXCEPTION, ALLOWED again by operator decision on
+// 2026-08-30: this site is audited with that vendor's Site Audit, and a crawler that may not fetch
+// the site produces an empty report. Measured that day, its crawl reached 2 URLs — both of them
+// /robots.txt — and 0 internal pages, because this list is the half it reads and obeys.
+//
+// Re-opening took FOUR places at once, and each one alone leaves the crawler outside: this list,
+// $block_ua (403) and the two AS140577 prefixes in $block_net — their renderer announces itself as
+// bare `HeadlessChrome`, so the UA rule never saw it — plus the edge robots.txt, all three of those
+// in deploy/nginx.conf.
+//
+// What the pair costs is on the record: 12,529 requests and 5,999 distinct pages on 2026-08-21,
+// more pages in a day than Googlebot took (4,233), from 3,599 rotating OVH addresses. If that walk
+// returns, the lever is the `ahrefs`/`ahrefs-audit` buckets in nginx's $heavy_bot map — a rate cap
+// takes effect immediately, while a Disallow re-added here is read once a day and then obeyed for
+// weeks after it is lifted again (measured on Applebot, 2026-08-19 to 08-26).
 const BLOCKED_SEO_CRAWLERS = [
-  "AhrefsBot",
-  "AhrefsSiteAudit",
   "SemrushBot",
   "MJ12bot",
   "DotBot",

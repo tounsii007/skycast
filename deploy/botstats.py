@@ -65,6 +65,11 @@ BOTS = [
     ('PerplexityBot', r'PerplexityBot|Perplexity-User'),
     ('Bytespider (ByteDance)', r'Bytespider|ByteDance|TikTok'),
     ('CCBot (Common Crawl)', r'CCBot'),
+    # Beide Ahrefs-Agenten seit 30.08.2026 wieder zugelassen (Site Audit laeuft auf diesem Konto):
+    # getrennt gezaehlt, weil die Freigabe genau an dieser Trennung haengt - der Audit ist begrenzt,
+    # der Backlink-Crawler laeuft die ganze Seite ab. Der JS-Renderer des Audits meldet sich als
+    # blankes HeadlessChrome und faellt weiter in 'Sonstiger Bot (generisch)'.
+    ('AhrefsSiteAudit', r'AhrefsSiteAudit'),
     ('AhrefsBot', r'AhrefsBot'),
     ('SemrushBot', r'SemrushBot|SiteAuditBot'),
     ('DataForSeoBot', r'DataForSeo'),
