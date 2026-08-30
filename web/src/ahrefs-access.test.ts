@@ -1,0 +1,166 @@
+/**
+ * RATCHET: Ahrefs may crawl this site, and no single edit may quietly take that back.
+ *
+ * Operator decision, 2026-08-30, in two steps: first the block was lifted (v1.24.6), then the
+ * rate cap that replaced it was lifted too — "AhrefsBot nicht mehr sperren, an allen Stellen die
+ * Sperrung beheben". This file pins the result, because a crawler block on this site is not one
+ * switch but FIVE independent ones, and each of them alone is enough to keep the crawler out:
+ *
+ *   1. web/src/app/robots.ts            — the cooperative half the crawler reads
+ *   2. nginx `location = /robots.txt`   — the copy that is actually SERVED (the edge answers it;
+ *                                          the app route never reaches a crawler in production)
+ *   3. nginx `map $http_user_agent $block_ua`  — the enforced 403
+ *   4. nginx `geo $block_net`           — AS140577, the only thing that ever saw the Site Audit's
+ *                                          renderer, which announces a bare `HeadlessChrome` UA
+ *   5. nginx `map $http_user_agent $heavy_bot` — the throttle, which refuses with 429 instead of
+ *                                          403 and is therefore the one nobody notices
+ *
+ * The history that makes this worth a test: an Ahrefs crawl on 2026-08-30 completed "successfully"
+ * with 2 URLs fetched — both of them /robots.txt — 0 internal pages, and a health score of 100 %.
+ * A green report about nothing. Whatever is asserted here is what makes that state impossible to
+ * restore by accident.
+ */
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import robots from "./app/robots";
+
+const NGINX = join(__dirname, "..", "..", "deploy", "nginx.conf");
+const conf = (): string => readFileSync(NGINX, "utf8");
+
+/** The two UA strings Ahrefs actually sends. Everything here is asserted against these. */
+const UA = {
+  bot: "Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)",
+  audit: "Mozilla/5.0 (compatible; AhrefsSiteAudit/6.1; +http://ahrefs.com/robot/site-audit)",
+};
+
+/** Body of an nginx `map`/`geo` block, by the variable it assigns. */
+function block(name: string): string {
+  const src = conf();
+  const at = src.indexOf(name);
+  expect(at, `no \`${name}\` in deploy/nginx.conf`).toBeGreaterThan(-1);
+  const open = src.indexOf("{", at);
+  const close = src.indexOf("\n  }", open);
+  expect(close, `unterminated \`${name}\``).toBeGreaterThan(open);
+  return src.slice(open + 1, close);
+}
+
+/**
+ * `"~*regex" "value";` entries of a map, in SOURCE ORDER — the order nginx evaluates them in.
+ *
+ * The value may be UNQUOTED: $heavy_bot writes `"~*GPTBot" "gptbot";` while $block_ua writes
+ * `"~*(GPTBot|…)" 1;`. Requiring quotes made this function return [] for $block_ua, which made
+ * every "does not match Ahrefs" assertion below pass against a map it had never read. The
+ * positive-control test above exists because that failure is invisible from the assertions.
+ */
+function entries(body: string): Array<{ pattern: string; value: string }> {
+  return body
+    .split("\n")
+    .map((l) => l.trim().replace(/\s*#.*$/, ""))
+    .filter((l) => l && !l.startsWith("#"))
+    .map((l) => /^"(.+?)"\s+"?([^"';]*)"?;$/.exec(l))
+    .filter((m): m is RegExpExecArray => m !== null)
+    .map((m) => ({ pattern: m[1], value: m[2] }));
+}
+
+/** What a `map $http_user_agent` yields for one UA: the FIRST matching regex wins. */
+function mapValue(body: string, ua: string): string {
+  for (const e of entries(body)) {
+    if (!e.pattern.startsWith("~*")) continue;
+    if (new RegExp(e.pattern.slice(2), "i").test(ua)) return e.value;
+  }
+  const dflt = /^\s*default\s+"?(.*?)"?;/m.exec(body);
+  return dflt ? dflt[1] : "";
+}
+
+// POSITIVE CONTROLS. Every assertion below is of the form "this map does NOT match Ahrefs", and
+// a parser that silently matched NOTHING would pass all of them — the maps would look wide open
+// while the config had not changed at all. These two pin the parser to agents whose answers are
+// known and are meant to stay that way, so a vacuous pass fails here first.
+describe("the nginx map parser sees real entries (guard against a vacuous suite)", () => {
+  it("still reads GPTBot as blocked and a stranger bot as throttled", () => {
+    const gpt = "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)";
+    expect(mapValue(block("map $http_user_agent $block_ua"), gpt), "parser matched nothing").toBe("1");
+    expect(mapValue(block("map $http_user_agent $heavy_bot"), "Mozilla/5.0 (compatible; SomeStrangerBot/1.0)"))
+      .toBe("generic");
+  });
+});
+
+describe("Ahrefs: the enforced half (nginx 403)", () => {
+  it("$block_ua matches neither agent", () => {
+    const body = block("map $http_user_agent $block_ua");
+    // Value 1 anywhere in this map means a 403 on all content.
+    expect(mapValue(body, UA.bot), "AhrefsBot would get a 403").toBe("0");
+    expect(mapValue(body, UA.audit), "AhrefsSiteAudit would get a 403").toBe("0");
+  });
+
+  it("$block_net carries neither of Ahrefs' own AS140577 prefixes", () => {
+    // These are UNCOMMENTED-only assertions on purpose: the prefixes stay DOCUMENTED in a comment
+    // so a future re-block knows where to put them back, and a comment must not fail this test.
+    const live = block("geo $block_net")
+      .split("\n")
+      .map((l) => l.trim())
+      .filter((l) => l && !l.startsWith("#"));
+    expect(live.join("\n"), "the Site Audit renderer comes from these ranges as bare HeadlessChrome")
+      .not.toMatch(/202\.8\.40\.0\/22|168\.100\.128\.0\/19/);
+  });
+});
+
+describe("Ahrefs: the cooperative half (robots.txt, both copies)", () => {
+  const disallowedAgents = (body: string): Set<string> => {
+    // Agents whose group ends in `Disallow: /`. Groups are separated by blank lines.
+    const out = new Set<string>();
+    for (const group of body.split(/\n\s*\n/)) {
+      if (!/^Disallow:\s*\/\s*$/m.test(group)) continue;
+      for (const m of group.matchAll(/^User-agent:\s*(.+?)\s*$/gim)) out.add(m[1]);
+    }
+    return out;
+  };
+
+  it("the SERVED copy (nginx) disallows neither agent", () => {
+    const src = conf();
+    const at = src.indexOf("location = /robots.txt");
+    const open = src.indexOf("return 200 '", at) + "return 200 '".length;
+    const body = src.slice(open, src.indexOf("';", open));
+    const blocked = disallowedAgents(body);
+    expect([...blocked].filter((a) => /ahrefs/i.test(a))).toEqual([]);
+  });
+
+  it("the app route disallows neither agent", () => {
+    const rules = robots().rules;
+    const list = Array.isArray(rules) ? rules : [rules];
+    const blocked = list
+      .filter((r) => (Array.isArray(r.disallow) ? r.disallow.includes("/") : r.disallow === "/"))
+      .flatMap((r) => (Array.isArray(r.userAgent) ? r.userAgent : r.userAgent ? [r.userAgent] : []));
+    expect(blocked.filter((a) => /ahrefs/i.test(a))).toEqual([]);
+  });
+});
+
+describe("Ahrefs: the throttle (the half that refuses with 429, not 403)", () => {
+  const heavy = () => block("map $http_user_agent $heavy_bot");
+
+  it("neither agent is metered", () => {
+    // An EMPTY key is what makes nginx skip limit_req entirely — same as Googlebot and bingbot.
+    expect(mapValue(heavy(), UA.bot), "AhrefsBot is rate-limited").toBe("");
+    expect(mapValue(heavy(), UA.audit), "AhrefsSiteAudit is rate-limited").toBe("");
+  });
+
+  it("both entries still EXIST — deleting them is not the same as emptying them", () => {
+    // This is the trap the empty values exist to avoid, and it is why the assertion above is not
+    // enough on its own: with the lines gone, "AhrefsBot" matches the catch-all on the bare
+    // substring "bot" and lands in the shared 2 r/s `generic` bucket, while "AhrefsSiteAudit"
+    // carries no bot token and escapes the map entirely. Two agents of one vendor in opposite
+    // regimes, decided by spelling. (The test above would catch the first case and NOT the second.)
+    const list = entries(heavy());
+    const audit = list.findIndex((e) => e.pattern === "~*AhrefsSiteAudit");
+    const bot = list.findIndex((e) => e.pattern === "~*AhrefsBot");
+    expect(audit, "no ~*AhrefsSiteAudit entry").toBeGreaterThan(-1);
+    expect(bot, "no ~*AhrefsBot entry").toBeGreaterThan(-1);
+
+    // …and both must stay ABOVE the catch-all, since nginx takes the first matching regex.
+    const catchAll = list.findIndex((e) => e.pattern.includes("crawler|spider"));
+    expect(catchAll, "no catch-all entry").toBeGreaterThan(-1);
+    expect(audit).toBeLessThan(catchAll);
+    expect(bot).toBeLessThan(catchAll);
+  });
+});
