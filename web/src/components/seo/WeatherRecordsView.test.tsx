@@ -29,14 +29,18 @@ vi.mock("@/components/seo/FaqList", () => ({
 
 const { WeatherRecordsView } = await import("./WeatherRecordsView");
 
-// name, lat, lon → topCitiesOf; briefs align by index.
+// What topCitiesOf() actually hands back: store rows carrying `countryCode` and the CANONICAL
+// `slug`, which for a curated exonym is not slugify(name) — München's row is spelled natively and
+// slugged "munich". The fixture used to omit both fields, which is why the ranking could be built
+// from the page's country slug plus slugify(name) and still look right in the test while shipping
+// /weather/germany/munchen live (measured 30.08.2026). Briefs align by index.
 const CITIES = [
-  { name: "Berlin", lat: 52.52, lon: 13.4 },
-  { name: "Munich", lat: 48.14, lon: 11.58 },
-  { name: "Hamburg", lat: 53.55, lon: 9.99 },
-  { name: "Cologne", lat: 50.94, lon: 6.96 },
-  { name: "Frankfurt", lat: 50.11, lon: 8.68 },
-  { name: "Stuttgart", lat: 48.78, lon: 9.18 },
+  { name: "Berlin", countryCode: "DE", slug: "berlin", lat: 52.52, lon: 13.4 },
+  { name: "München", countryCode: "DE", slug: "munich", lat: 48.14, lon: 11.58 },
+  { name: "Hamburg", countryCode: "DE", slug: "hamburg", lat: 53.55, lon: 9.99 },
+  { name: "Köln", countryCode: "DE", slug: "koln", lat: 50.94, lon: 6.96 },
+  { name: "Frankfurt", countryCode: "DE", slug: "frankfurt-am-main", lat: 50.11, lon: 8.68 },
+  { name: "Stuttgart", countryCode: "DE", slug: "stuttgart", lat: 48.78, lon: 9.18 },
 ];
 const BRIEFS = [
   { temperature: 31, windSpeed: 12, precipProbMax: 10, weatherCode: 0 }, // Berlin hottest
@@ -69,6 +73,13 @@ describe("WeatherRecordsView", () => {
     expect(html).toContain('href="/weather/germany/berlin"'); // ranking row links to forecast
     expect(html).toContain("All-time records by city");
     expect(html).toContain('href="/climate/berlin"'); // all-time chip → city climate page
+    // Both URL families name the STORE slug of the resolved place, never slugify(name): München's
+    // pages are /weather/germany/munich and /climate/munich, and /…/munchen answers 200 while
+    // canonicalising to them, so linking it would hand Google a self-declared duplicate.
+    expect(html).toContain('href="/weather/germany/munich"');
+    expect(html).toContain('href="/climate/munich"');
+    expect(html).not.toContain("munchen");
+    expect(html).not.toContain("cologne"); // Köln is slugged "koln", not the English exonym
     // FAQ present
     expect(html).toContain("Which city in Germany has the most extreme weather right now?");
   });

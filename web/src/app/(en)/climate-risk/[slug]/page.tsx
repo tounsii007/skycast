@@ -4,6 +4,7 @@ import { resolveCityLooseAny } from "@/lib/seo/resolve-city-server";
 import { getClimateRiskCached } from "@/lib/seo/climate-risk-cached";
 import { hasRiskData } from "@/lib/climate-projection";
 import { climateRiskCityMetadata } from "@/lib/seo/climate-risk-meta";
+import { placeSlug } from "@/lib/seo/view-path";
 import { ClimateRiskProfile, ClimateRiskFallback } from "@/components/seo/ClimateRiskProfile";
 
 export const revalidate = 86400;
@@ -31,6 +32,12 @@ export default async function ClimateRiskCityPage({ params }: Props) {
   const r = await resolveCityLooseAny([slug]);
   if (!r) notFound();
   const brief = await getClimateRiskCached(r.city.lat, r.city.lon);
-  if (!hasRiskData(brief)) return <ClimateRiskFallback city={r.city} slug={slug} lang="en" />;
-  return <ClimateRiskProfile city={r.city} slug={slug} brief={brief} lang="en" />;
+  // The RESOLVED place's canonical slug, not the requested one: `slug` answers on every alias the
+  // 17.08. glyph migration left behind, and the profile spends this value on its /climate/<slug>
+  // and /best-time-to-visit/<slug> links — so /climate-risk/munchen used to link two more alias
+  // URLs onward. Falls back to the request segment only where the place has no publishable slug
+  // (live-geocoded, no slug column), which is no worse than today.
+  const canonicalSlug = placeSlug(r.city) ?? slug;
+  if (!hasRiskData(brief)) return <ClimateRiskFallback city={r.city} slug={canonicalSlug} lang="en" />;
+  return <ClimateRiskProfile city={r.city} slug={canonicalSlug} brief={brief} lang="en" />;
 }

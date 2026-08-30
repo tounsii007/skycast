@@ -16,7 +16,7 @@ import { aqiBand, compass, fmtNum, fmtZoned, localizeDigits, speedUnit, tempColo
 import { STRINGS } from "@/lib/i18n-strings";
 import { EXTRA } from "@/lib/i18n-extra";
 import { SeoWorldStrip } from "@/components/seo/SeoWorldStrip";
-import { breadcrumbLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { breadcrumbLd, placeLd, webPageLd, faqLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -107,6 +107,13 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // Localized pages emit /<lang>/ URLs in their canonical, links AND JSON-LD so the
   // structured-data URLs match the page's own canonical (en pages use "").
   const weatherPrefix = lang === "en" ? "" : `/${lang}`;
+  // THE /weather leaf of the RESOLVED place, built ONCE. This is the busiest page of the site and
+  // it rebuilt the same string eleven times per render — the WebPage @id, the breadcrumb, the
+  // variant tabs (×2 rows), the sibling chips and the two EN-only ones — while cityPath() costs
+  // 13.1 us a call (a fresh Intl.DisplayNames per country slug; node 25, measured 30.08.2026).
+  // `enWeatherPath` is the un-prefixed form the catch-all rewrites and the EN-only links need.
+  const enWeatherPath = cityPath(city);
+  const weatherHref = `${weatherPrefix}${enWeatherPath}`;
   // Naming the region says WHICH Friedberg this is; these links get the visitor to the other
   // one. They also carry the only real inbound link the shadowed twin's page ever gets.
   const twins = sameNameTwins(city, lang, weatherPrefix);
@@ -469,7 +476,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     breadcrumbLd(city, weatherPrefix, crumbLabels),
     placeLd(city, weatherPrefix),
     webPageLd({
-      path: `${weatherPrefix}${cityPath(city)}`,
+      path: weatherHref,
       name: t.h1(cityLabel, countryLoc),
       description: summary, dateModified: updatedIso,
       inLanguage: bcp,
@@ -491,8 +498,18 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
   // Weather, air-quality, pollen, country and best-weather are all localized, so
   // their links keep the language prefix (weatherPrefix defined above).
-  const aqiHref = `${weatherPrefix}${cityPath(city).replace("/weather/", "/air-quality/")}`;
-  const pollenHref = `${weatherPrefix}${cityPath(city).replace("/weather/", "/pollen/")}`;
+  const aqiHref = `${weatherPrefix}${enWeatherPath.replace("/weather/", "/air-quality/")}`;
+  const pollenHref = `${weatherPrefix}${enWeatherPath.replace("/weather/", "/pollen/")}`;
+  // /climate and /best-time-to-visit are BARE-SLUG views, so they do NOT follow the catch-all
+  // rewrite the two lines above use: their URL is the store's canonical slug, and for a curated
+  // exonym that is not slugify(name). Both chips were `${weatherPrefix}/<view>/${citySlug(city)}`.
+  // Measured live on 30.08.2026, /weather/germany/munich — the page this component renders —
+  // offered /climate/munchen and /best-time-to-visit/munchen; the latter answers 200 and
+  // canonicalises to /best-time-to-visit/munich, so the busiest page of the site sent Googlebot to
+  // a self-declared duplicate of both of its two biggest secondary verticals, in 34 languages.
+  // null ⇒ the chip is dropped rather than pointed at a hub (slugify("桂城街道") is "").
+  const climateHref = viewPagePath("climate", city, weatherPrefix);
+  const bestTimeHref = viewPagePath("best-time-to-visit", city, weatherPrefix);
   // Only surface INTERNAL LINKS to the secondary verticals (air-quality · pollen · weather-history
   // · climate · faq · outdoor · solar · farming · wind-energy · uv · fire · heat-stress ·
   // best-time-to-visit) where the target is actually indexable. Below the 50k gate they render
@@ -704,7 +721,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     const vLd = jsonLdScript([
       breadcrumbLd(city, weatherPrefix, crumbLabels),
       placeLd(city, weatherPrefix),
-      webPageLd({ path: `${weatherPrefix}${cityPath(city)}/${variant}`, name: vH1 ?? t.h1(cityLoc, countryLoc), description: vLead ?? summary, dateModified: updatedIso, inLanguage: bcp, speakable: ["[data-speakable]"] }),
+      webPageLd({ path: `${weatherHref}/${variant}`, name: vH1 ?? t.h1(cityLoc, countryLoc), description: vLead ?? summary, dateModified: updatedIso, inLanguage: bcp, speakable: ["[data-speakable]"] }),
       faqLd(vFaqs),
     ]);
     // Minutes-of-day for sunrise/sunset (place-local) → drives the 14-day daylight
@@ -785,7 +802,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               <span className="mx-1.5 opacity-40">/</span>
             </>
           )}
-          <Link href={`${weatherPrefix}${cityPath(city)}`} className="transition hover:text-ink">{cityLoc}</Link>
+          <Link href={weatherHref} className="transition hover:text-ink">{cityLoc}</Link>
         </nav>
 
         <header>
@@ -796,9 +813,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
         {/* Variant tabs — active state + a back-link to the overview. */}
         <nav className="flex flex-wrap gap-2" aria-label={t.forecastRanges}>
-          <Link href={`${weatherPrefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{appS["nav.overview"] ?? "Overview"}</Link>
+          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{appS["nav.overview"] ?? "Overview"}</Link>
           {(["tomorrow", "weekend", "14-days", "hourly"] as const).map((v) => (
-            <Link key={v} href={`${weatherPrefix}${cityPath(city)}/${v}`} aria-current={v === variant ? "page" : undefined}
+            <Link key={v} href={`${weatherHref}/${v}`} aria-current={v === variant ? "page" : undefined}
               className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${v === variant ? "glass-strong text-ink" : "inset-surface text-ink-soft hover:text-ink"}`}>
               {variantNavLabels(lang)[v]}
             </Link>
@@ -1088,7 +1105,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         // each locale internally links its own /<lang>/…/tomorrow|weekend|14-days|hourly pages.
         <nav className="flex flex-wrap gap-2" aria-label={t.forecastRanges}>
           {(["tomorrow", "weekend", "14-days", "hourly"] as const).map((v) => (
-            <Link key={v} href={`${weatherPrefix}${cityPath(city)}/${v}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{variantNavLabels(lang)[v]}</Link>
+            <Link key={v} href={`${weatherHref}/${v}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{variantNavLabels(lang)[v]}</Link>
           ))}
         </nav>
       )}
@@ -1248,8 +1265,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           {/* Best-time-to-visit IS localized (/<lang>/best-time-to-visit/…), so it's linked on
               EVERY language — but it is itself a 50k cityDataRobots vertical, so gate it on
               secondaryIndexable like the others (below the gate its page is noindex). */}
-          {secondaryIndexable && (
-            <Link href={`${weatherPrefix}/best-time-to-visit/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{bestTimeStrings(lang)("bestWindow")}</Link>
+          {bestTimeHref && secondaryIndexable && (
+            <Link href={bestTimeHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{bestTimeStrings(lang)("bestWindow")}</Link>
           )}
           {/* climate + weather-history graduated to full SEO_NATIVE (localized per-city
               twins), so link them on EVERY language with the localized prefix + label —
@@ -1258,8 +1275,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               in all 34 languages instead of feeding crawl equity to pages that can rank. */}
           {secondaryIndexable && (
             <>
-              <Link href={`${weatherPrefix}${cityPath(city).replace("/weather/", "/weather-history/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{tstr(lang, "nav.history")}</Link>
-              <Link href={`${weatherPrefix}/climate/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{tstr(lang, "nav.climate")}</Link>
+              <Link href={`${weatherPrefix}${enWeatherPath.replace("/weather/", "/weather-history/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{tstr(lang, "nav.history")}</Link>
+              {climateHref && <Link href={climateHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{tstr(lang, "nav.climate")}</Link>}
             </>
           )}
           {/* outdoor-weather + faq keep their per-city ×33 index surface held out (pending
@@ -1267,8 +1284,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               and, like the other secondary verticals, only where indexable (sub-50k = noindex). */}
           {lang === "en" && secondaryIndexable && (
             <>
-              <Link href={cityPath(city).replace("/weather/", "/outdoor-weather/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Outdoor activity weather</Link>
-              <Link href={cityPath(city).replace("/weather/", "/faq/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather FAQ</Link>
+              <Link href={enWeatherPath.replace("/weather/", "/outdoor-weather/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Outdoor activity weather</Link>
+              <Link href={enWeatherPath.replace("/weather/", "/faq/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather FAQ</Link>
             </>
           )}
           {/* The SPECIALIST verticals (uv · heat-stress · rain-nowcast · fire · mountain · solar ·

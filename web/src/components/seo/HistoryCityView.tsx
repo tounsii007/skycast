@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { countryName, cityPath, citySlug, countrySlug } from "@/lib/seo/place-format";
+import { countryName, cityPath, countrySlug } from "@/lib/seo/place-format";
 import { resolveCityLoose } from "@/lib/db/seo";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
@@ -17,7 +17,7 @@ import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { histStr, hasHistoryLocale } from "@/lib/seo/history-locales";
 import { ogCityImage } from "@/lib/seo/og-url";
-import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { NearbyInView } from "@/components/seo/NearbyInView";
@@ -70,15 +70,26 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
   const num = (n: number) => fmtNum(n, bcp, { maximumFractionDigits: 0 });
   const cityLoc = localizedCity(city.name, lang);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
-  const histPrefixPath = `${prefix}${cityPath(city).replace("/weather/", "/weather-history/")}`;
-  const enHistoryPath = cityPath(city).replace("/weather/", "/weather-history/");
+  // The /weather leaf of the RESOLVED place, built ONCE: every crumb, breadcrumb link and sibling
+  // path below rewrites this one string instead of calling cityPath() again — it cost 13.1 us a
+  // call here, eight times per render (a fresh Intl.DisplayNames per country slug; node 25,
+  // measured 30.08.2026).
+  const enWeatherPath = cityPath(city);
+  const weatherHref = `${prefix}${enWeatherPath}`;
+  const enHistoryPath = enWeatherPath.replace("/weather/", "/weather-history/");
+  const histPrefixPath = `${prefix}${enHistoryPath}`;
+  // /climate is a BARE-SLUG view, so it does not follow the catch-all rewrite above: its URL is the
+  // store's canonical slug, which for a curated exonym is not slugify(name). This chip was
+  // `/climate/${citySlug(city)}`; measured live on 30.08.2026, /weather/germany/munich offered
+  // /climate/munchen while the sitemap advertises /climate/munich. null ⇒ the chip is dropped.
+  const climateHref = viewPagePath("climate", city, prefix);
 
   const [h, year] = await Promise.all([getHistoryCached(city.lat, city.lon, 21), getYearHistoryCached(city.lat, city.lon)]);
   const hasRecent = !!h && hasHistoryData(h);
 
   if (!hasRecent && !year) {
     const fbLd = jsonLdScript([
-      trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: histPrefixPath }]),
+      trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: histPrefixPath }]),
       placeLd(city, prefix),
       webPageLd({ path: histPrefixPath, name: s("fallbackH1", { city: cityLoc }), description: s("metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     ]);
@@ -138,7 +149,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
   ];
 
   const ld = jsonLdScript([
-    trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: histPrefixPath }]),
+    trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: histPrefixPath }]),
     placeLd(city, prefix),
     webPageLd({ path: histPrefixPath, name: s("h1", { city: cityLoc }), description: s("metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     datasetLd({
@@ -162,7 +173,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
         <Link href={prefix || "/"} className="transition hover:text-ink">{s("home")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <Link href={`${prefix}${cityPath(city)}`} className="transition hover:text-ink">{cityLoc}</Link>
+        <Link href={weatherHref} className="transition hover:text-ink">{cityLoc}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="text-ink-soft">{s("crumb")}</span>
       </nav>
@@ -234,12 +245,12 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
               a way out below the 50k gate — where the climate sibling underneath renders noindex
               and was therefore omitted, leaving a single chip. The hourly page rides the primary
               gate, the country hub is indexable everywhere. */}
-          <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkForecast")}</Link>
-          <Link href={`${prefix}${cityPath(city)}/hourly`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{tstr(lang, "page.hourlyTitle")}</Link>
+          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkForecast")}</Link>
+          <Link href={`${weatherHref}/hourly`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{tstr(lang, "page.hourlyTitle")}</Link>
           <Link href={`${prefix}/country/${countrySlug(city.countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{country}</Link>
           {/* Climate sibling shares the 50k gate — link only where indexable. */}
-          {citySecondaryIndexableLang(city, lang) && (
-            <Link href={`${prefix}/climate/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs font-medium text-brand transition hover:text-ink">{s("linkClimate")}</Link>
+          {climateHref && citySecondaryIndexableLang(city, lang) && (
+            <Link href={climateHref} className="inset-surface rounded-full px-3 py-1.5 text-xs font-medium text-brand transition hover:text-ink">{s("linkClimate")}</Link>
           )}
         </div>
       </section>

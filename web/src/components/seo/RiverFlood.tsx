@@ -8,6 +8,7 @@
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
+import { viewPath, riverViewPath } from "@/lib/seo/view-path";
 import { topCitiesOf } from "@/lib/db/seo";
 import { citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
@@ -45,12 +46,26 @@ const SEV_COLOR: Record<Severity, string> = { warning: ACCENTS.bad, watch: ACCEN
 const round = (n: number) => Math.round(n);
 const dnum = (v: number, bcp: string) => fmtNum(v, bcp, v >= 100 ? { maximumFractionDigits: 0 } : { maximumFractionDigits: v >= 10 ? 1 : 2 });
 
-export async function RiverFlood({ city, lang, slug, variant, river = false }: { city: City; lang: PageLang; slug: string[]; variant: RiverFloodVariant; river?: boolean }) {
+/**
+ * The page's subject: a resolved place, plus the curated country slug a named river carries
+ * (RiverPlace.countrySlugOverride from lib/seo/flood-rivers, set by resolveRiverPlace).
+ *
+ * This component used to take the REQUEST segments and join them back into every URL it emitted —
+ * the visible breadcrumb, the BreadcrumbList/WebPage/Dataset @id and url, the cross-vertical chips.
+ * flood-rivers matches case-insensitively, so /flood-risk/Turkey/Sakarya rendered structured data
+ * naming the mixed-case URL, and an aliased or superseded city slug did the same (both measured
+ * live 2026-08-29). Taking the PLACE instead removes the channel entirely: every path below comes
+ * from lib/seo/view-path, the very source the route's <link rel=canonical> uses.
+ */
+type RiverFloodPlace = City & { readonly countrySlugOverride?: string };
+
+export async function RiverFlood({ city, lang, variant, river = false }: { city: RiverFloodPlace; lang: PageLang; variant: RiverFloodVariant; river?: boolean }) {
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   // For a named river the subject is the river itself, so use its localized exonym (Rhein, Donau,
-  // Themse, 湄公河 …); for a city page, the city's localized name.
-  const cityName = river ? localizedRiverName(city.slug ?? slug[slug.length - 1] ?? city.name, lang) : localizedCity(city.name, lang);
+  // Themse, 湄公河 …); for a city page, the city's localized name. The river register always sets
+  // `slug`, so the dropped request-segment fallback had no live case to cover.
+  const cityName = river ? localizedRiverName(city.slug ?? city.name, lang) : localizedCity(city.name, lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const kp = variant; // "flood" | "river" — page-identity string namespace
   // The two views draw the SAME GloFAS discharge data and frame it differently — /flood-risk
@@ -71,9 +86,19 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
   const otherView = variant === "flood" ? "river-weather" : "flood-risk";
   const hubHref = `${prefix}/${thisView}`;
   const weatherHref = river ? hubHref : `${prefix}${cityPath(city)}`;
-  const otherHref = `${prefix}/${otherView}/${slug.join("/")}`;
-  const airHref = `${prefix}/air-quality/${slug.join("/")}`;
-  const basePath = `${prefix}/${thisView}/${slug.join("/")}`;
+  // Every URL this page emits, resolved ONCE per render from the subject and threaded through —
+  // the same rule the route's canonical uses, so the structured data can no longer name a page
+  // other than the one <link rel=canonical> names. A river takes its curated country/slug pair;
+  // for 9 of the 385 register entries that pair is not the derived one, and only it is in the
+  // sitemap. `null` means "no publishable URL": the link or LD block is DROPPED, never pointed at
+  // a path with a hole in it (see the viewPath contract).
+  const selfPath = river ? riverViewPath(thisView, city) : viewPath(thisView, city);
+  const otherPath = river ? riverViewPath(otherView, city) : viewPath(otherView, city);
+  // A river has no air-quality page — that vertical is per-city — so it is not even attempted.
+  const airPath = river ? null : viewPath("air-quality", city);
+  const basePath = selfPath && `${prefix}${selfPath}`;
+  const otherHref = otherPath && `${prefix}${otherPath}`;
+  const airHref = airPath && `${prefix}${airPath}`;
   const h1Text = river ? pv("h1River", { river: cityName }) : pv("h1", { city: cityName, country });
 
   // Shared per-request fetch — generateMetadata already probed this to gate indexability.
@@ -115,6 +140,15 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
   // country strip full for small countries. Same predicate gates the same-city cross-vertical chips.
   const secondaryIndexable = citySecondaryIndexableLang(city, lang);
   const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter(citySecondaryIndexable).slice(0, 12);
+  // Resolve each sibling's path here rather than in the JSX: viewPath composes the string in one
+  // template literal, where cityPath(c).replace("/weather/", …) built a throwaway /weather/ string
+  // per chip and then scanned it. Siblings without a publishable URL drop out of the row instead
+  // of shipping a broken href.
+  const otherLinks: { city: City; path: string }[] = [];
+  for (const c of others) {
+    const p = viewPath(thisView, c);
+    if (p) otherLinks.push({ city: c, path: p });
+  }
 
   const ref = h("reference", { start: data.climoStartYear, end: data.climoEndYear });
   const updatedIso = new Date().toISOString();
@@ -169,32 +203,41 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
     { q: pv("faqQ3"), a: pv("faqA3", { start: data.climoStartYear, end: data.climoEndYear }) },
   ];
 
+  // The three blocks that NAME this page wait for a publishable path — jsonLdScript drops nulls —
+  // because structured data pointing at the requested URL is the canonical defect one layer down,
+  // and the one Google reads for the breadcrumb it shows. Position 2 of the city trail is the very
+  // string the visible breadcrumb links (weatherHref), so the two can no longer name two different
+  // place identities. placeLd and faqLd carry no URL of this page and stay unconditional.
   const ld = jsonLdScript([
-    trailLd(
-      river
-        ? [
-            { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
-            { name: pv("breadcrumb"), url: hubHref },
-            { name: cityName, url: basePath },
-          ]
-        : [
-            { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
-            { name: cityName, url: `${prefix}${cityPath(city)}` },
-            { name: pv("breadcrumb"), url: basePath },
-          ],
-    ),
+    basePath
+      ? trailLd(
+          river
+            ? [
+                { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
+                { name: pv("breadcrumb"), url: hubHref },
+                { name: cityName, url: basePath },
+              ]
+            : [
+                { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
+                { name: cityName, url: weatherHref },
+                { name: pv("breadcrumb"), url: basePath },
+              ],
+        )
+      : null,
     placeLd(city, prefix),
-    webPageLd({ path: basePath, name: river ? pv("h1River", { river: cityName }) : pv("h1", { city: cityName, country }), description: pv("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }),
-    datasetLd({
-      name: river ? pv("metaTitleRiver", { river: cityName }) : pv("metaTitle", { city: cityName }),
-      description: pv("metaDesc", { city: cityName, country }),
-      path: basePath,
-      temporalCoverage: `${data.climoStartYear}/${data.climoEndYear}`,
-      spatialPlace: `${cityName}, ${country}`,
-      variables: dsVars(lang, ["River discharge (m³/s)", "Ensemble min/median/max", "Seasonal normal (m³/s)", "Historical percentile", "Flood return levels (2/5/20-year)"]),
-      dateModified: updatedIso,
-      inLanguage: bcp,
-    }),
+    basePath ? webPageLd({ path: basePath, name: river ? pv("h1River", { river: cityName }) : pv("h1", { city: cityName, country }), description: pv("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
+    basePath
+      ? datasetLd({
+          name: river ? pv("metaTitleRiver", { river: cityName }) : pv("metaTitle", { city: cityName }),
+          description: pv("metaDesc", { city: cityName, country }),
+          path: basePath,
+          temporalCoverage: `${data.climoStartYear}/${data.climoEndYear}`,
+          spatialPlace: `${cityName}, ${country}`,
+          variables: dsVars(lang, ["River discharge (m³/s)", "Ensemble min/median/max", "Seasonal normal (m³/s)", "Historical percentile", "Flood return levels (2/5/20-year)"]),
+          dateModified: updatedIso,
+          inLanguage: bcp,
+        })
+      : null,
     faqLd(faqs),
   ]);
 
@@ -446,8 +489,10 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
           {!river && (
             <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
           )}
-          <Link href={otherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, variant === "flood" ? "common.riverWeather" : "common.floodRisk")}</Link>
-          {!river && secondaryIndexable && (
+          {otherHref && (
+            <Link href={otherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, variant === "flood" ? "common.riverWeather" : "common.floodRisk")}</Link>
+          )}
+          {!river && secondaryIndexable && airHref && (
             <Link href={airHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.airQuality")}</Link>
           )}
           {river && (
@@ -457,12 +502,12 @@ export async function RiverFlood({ city, lang, slug, variant, river = false }: {
       </section>
 
       {/* CROSS-COUNTRY CITY MESH */}
-      {others.length > 0 && (
+      {otherLinks.length > 0 && (
         <section className="rounded-3xl glass p-5">
           <h2 className="text-sm font-semibold text-ink">{pv("breadcrumb")} · {country}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
-            {others.map((c) => (
-              <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", `/${variant === "flood" ? "flood-risk" : "river-weather"}/`)}`} className="inline-flex items-center gap-1.5 inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+            {otherLinks.map(({ city: c, path }) => (
+              <Link key={c.name} href={`${prefix}${path}`} className="inline-flex items-center gap-1.5 inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
                 <Flag code={city.countryCode} className="-ms-0.5" />
                 {localizedCity(c.name, lang)}
               </Link>

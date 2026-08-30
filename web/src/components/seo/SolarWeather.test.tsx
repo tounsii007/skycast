@@ -25,6 +25,10 @@ vi.mock("@/lib/place-i18n", () => ({
 vi.mock("@/lib/seo/jsonld", () => ({
   trailLd: () => ({}), placeLd: () => ({}), webPageLd: () => ({}), datasetLd: () => ({}), faqLd: () => ({}),
   jsonLdScript: () => "{}",
+  // Stubbed with the shape the real one answers (`/<view>/<country>/<place>`), not with a constant:
+  // the page treats a null here as "this place has no publishable URL" and drops its own url-bearing
+  // JSON-LD, so a mock returning undefined would silently exercise the wrong branch.
+  viewPagePath: (view: string) => `/${view}/germany/berlin`,
 }));
 vi.mock("@/components/seo/SetPagePlace", () => ({ SetPagePlace: () => null }));
 vi.mock("@/components/dashboard/MetricViz", () => ({ RingGauge: () => null }));

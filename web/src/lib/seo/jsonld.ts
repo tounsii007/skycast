@@ -6,7 +6,30 @@
 import { SITE_URL, SITE_NAME, SITE_CONTACT_EMAIL, SITE_SAME_AS } from "@/lib/site";
 import type { City } from "@/lib/world-cities";
 import { countryName, countrySlug, cityPath } from "./place-format";
+import { viewPath, type PlaceLike } from "./view-path";
 import { SEO_LANGS, LANGUAGE_CLAIM } from "./i18n-seo";
+
+/**
+ * The ONE path a per-city vertical publishes for itself: the canonical URL of the RESOLVED place
+ * in `view`, carrying the page's language prefix. `null` when that place has no publishable URL
+ * in this view (see lib/seo/view-path.ts for every reason).
+ *
+ * It lives here because every consumer of the value is a crawl instruction the page emits about
+ * itself: the BreadcrumbList leaf, the WebPage `@id`/`url`, the Dataset `url`, and the sibling
+ * links to the same place's other verticals. Those all have to name ONE URL, and until now each
+ * built its own from `slug.join("/")` — the REQUEST segments. Measured live 2026-08-29 on
+ * /de/uv-index/turkey/elmal: rung 2 of the breadcrumb pointed at .../weather/turkiye/elmali
+ * (built from the resolved place) while rung 3 pointed at .../uv-index/turkey/elmal (built from
+ * the request), i.e. two identities for one place inside a single BreadcrumbList — and the
+ * country segment drifts the same way on 30 countries, not just on migrated glyph slugs.
+ *
+ * Call it ONCE per view per render and reuse the result; it is pure and synchronous, reads only
+ * fields of the already-resolved place, and does no I/O.
+ */
+export function viewPagePath(view: string, place: PlaceLike, prefix = ""): string | null {
+  const p = viewPath(view, place);
+  return p === null ? null : `${prefix}${p}`;
+}
 
 /**
  * Site-wide identity graph — emitted ONCE in the root layout. The Organization is
@@ -324,8 +347,15 @@ export function regionHubLd(opts: {
 }
 
 /** Generic BreadcrumbList from an explicit trail. Each url is relative ("/x") and
- *  resolved against SITE_URL (or absolute if it already starts with http). */
-export function trailLd(items: Array<{ name: string; url: string }>): object {
+ *  resolved against SITE_URL (or absolute if it already starts with http).
+ *
+ *  A crumb may carry NO url (absent, or the `null` viewPagePath answers when the place has no
+ *  publishable URL in this view) — then no `item` is emitted. Google allows that on the LAST
+ *  crumb, which is the current page; regionHubLd's trail already relies on the same rule. It is
+ *  the honest leaf: a rung with a name and no link beats a rung linking the requested slug while
+ *  the rung above it names the resolved place. Do NOT drop the url on a non-last crumb — that is
+ *  GSC's "Field 'item' is missing (in 'itemListElement')". */
+export function trailLd(items: Array<{ name: string; url?: string | null }>): object {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -333,7 +363,7 @@ export function trailLd(items: Array<{ name: string; url: string }>): object {
       "@type": "ListItem",
       position: i + 1,
       name: it.name,
-      item: it.url.startsWith("http") ? it.url : `${SITE_URL}${it.url}`,
+      ...(it.url == null ? {} : { item: it.url.startsWith("http") ? it.url : `${SITE_URL}${it.url}` }),
     })),
   };
 }
@@ -756,7 +786,12 @@ export function faqLd(qas: Array<{ q: string; a: string }>): object {
 }
 
 /** Serialize a list of JSON-LD objects for a <script> tag, escaping `<` so a
- *  value can never break out of the script element. */
-export function jsonLdScript(blocks: object[]): string {
-  return JSON.stringify(blocks).replace(/</g, "\\u003c");
+ *  value can never break out of the script element.
+ *
+ *  `null`/`undefined` entries are DROPPED, so a node that only exists when its URL does can be
+ *  written inline — `path ? <the builder call> : null` — instead of re-indenting a ten-line builder
+ *  call into a `...(cond ? [x] : [])` spread. That also costs less: ONE filter allocation for the
+ *  whole page, where the spread form allocates a throw-away array per conditional node. */
+export function jsonLdScript(blocks: Array<object | null | undefined>): string {
+  return JSON.stringify(blocks.filter((b): b is object => b != null)).replace(/</g, "\\u003c");
 }

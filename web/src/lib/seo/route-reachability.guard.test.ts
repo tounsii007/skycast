@@ -149,13 +149,23 @@ describe("route reachability", () => {
         if (e.isDirectory() && e.name.startsWith("[")) ownDirs.push(join(base, e.name) + sep);
       }
     }
-    const needle = `/${segment}/`;
+    // A link to this view is no longer always a path LITERAL. Since the canonical-source migration
+    // (2026-08-29) a view is addressed by name — viewPagePath("air-quality-history", city, prefix),
+    // viewPath("uv-index", city) — so the literal "/air-quality-history/" vanished from
+    // AirQuality.tsx, which was that view's ONLY entry point from outside its own tree. This guard
+    // went red on a link that still renders. Worse than the false alarm: the literal is now a dead
+    // needle for all 14 migrated views, so a REAL orphan would only be caught for as long as some
+    // old-style literal happened to survive somewhere. DELIBERATE_ORPHANS would have been the wrong
+    // repair twice over — it would record a claim ("nothing links here") that is measurably false,
+    // and it would blind the guard view by view as the migration continues.
+    const needles = [`/${segment}/`, `viewPagePath("${segment}"`, `viewPath("${segment}"`];
 
     const linkers = SOURCES.filter((f) => {
       if (ownDirs.some((d) => f.startsWith(d))) return false; // the detail route itself
       if (ownTree.has(f)) return false; // its own view — a sibling mesh is not an entry point
       if (/sitemap|robots\.|proxy\.|indexnow|warm-/i.test(f)) return false; // crawl plumbing
-      return STRIPPED.get(f)!.includes(needle);
+      const src = STRIPPED.get(f)!;
+      return needles.some((n) => src.includes(n));
     });
 
     const reason = DELIBERATE_ORPHANS[segment];

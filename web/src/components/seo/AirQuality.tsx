@@ -19,7 +19,7 @@ import { WorldAirStrip } from "@/components/seo/WorldAirStrip";
 import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
 import { AIR_WORLD_POOL, spreadPool } from "@/lib/air-city-pool";
 import { aqiBand, fmtNum } from "@/lib/units";
-import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -37,7 +37,9 @@ import type { City } from "@/lib/world-cities";
 const round = (n: number) => Math.round(n);
 const bandIndex = (aqi: number) => (aqi <= 50 ? 0 : aqi <= 100 ? 1 : aqi <= 150 ? 2 : aqi <= 200 ? 3 : aqi <= 300 ? 4 : 5);
 
-export async function AirQuality({ city, lang, slug }: { city: City; lang: PageLang; slug: string[] }) {
+// `slug` (the requested segments) is still accepted for route parity but deliberately NOT read:
+// every URL this page publishes about itself is derived from the RESOLVED `city`.
+export async function AirQuality({ city, lang }: { city: City; lang: PageLang; slug: string[] }) {
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cityName = localizedCity(city.name, lang);
@@ -46,9 +48,17 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
   const cityLabel = cityLabelWithRegion(cityName, city, lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const airContext = cityVerticalContext("air", lang, city);
+  // Built ONCE and reused by the breadcrumb crumb below, which rebuilt it: cityPath() costs
+  // 13.1 us per call (a fresh Intl.DisplayNames per country slug; node 25, measured 30.08.2026).
   const weatherHref = `${prefix}${cityPath(city)}`;
-  const pollenHref = `${prefix}/pollen/${slug.join("/")}`;
-  const airHistoryHref = `${prefix}/air-quality-history/${slug.join("/")}`;
+  // ONE canonical path per render for this page AND for the two same-place sibling links below —
+  // all three were assembled from the REQUEST segments before, so a superseded or mis-cased slug
+  // declared ITSELF canonical while the city rung above it already named the resolved place, and
+  // the sibling links carried the same wrong identity into the crawl. null ⇒ no publishable URL
+  // for this place; the url-bearing nodes and the affected links are dropped, not guessed.
+  const path = viewPagePath("air-quality", city, prefix);
+  const pollenHref = viewPagePath("pollen", city, prefix);
+  const airHistoryHref = viewPagePath("air-quality-history", city, prefix);
 
   // Shared per-request fetch (see air-cached) so generateMetadata already probed this and
   // noindexed the page if it is null — no second upstream call here.
@@ -131,7 +141,11 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
   } catch {
     listBriefs = [];
   }
-  const toItem = (c: { name: string; countryCode: string; lat: number; lon: number }, i: number): AirCityItem => ({ name: c.name, countryCode: c.countryCode, lat: c.lat, lon: c.lon, brief: listBriefs[i] ?? null });
+  // The country rows come from topCitiesOf() — real store rows — so their canonical slug + shadow
+  // flags ride along to AirCityList, which builds the chip URL from them. Dropping them here is
+  // what left that list re-slugifying the display name. The world pool carries no slug (curated
+  // name+coords only), so those stay undefined and keep their own fallback.
+  const toItem = (c: { name: string; countryCode: string; lat: number; lon: number; slug?: string; shadowed?: boolean; region?: string }, i: number): AirCityItem => ({ name: c.name, countryCode: c.countryCode, lat: c.lat, lon: c.lon, slug: c.slug, shadowed: c.shadowed, region: c.region, brief: listBriefs[i] ?? null });
   const countryItems = countrySrc.map((c, i) => toItem(c, i));
   const worldItems = worldSrc.map((c, i) => toItem(c, countrySrc.length + i));
 
@@ -147,23 +161,23 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
   const ld = jsonLdScript([
     trailLd([
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
-      { name: cityName, url: `${prefix}${cityPath(city)}` },
-      { name: ps(lang, "aqi.breadcrumb"), url: `${prefix}/air-quality/${slug.join("/")}` },
+      { name: cityName, url: weatherHref },
+      { name: ps(lang, "aqi.breadcrumb"), url: path },
     ]),
     placeLd(city, prefix),
-    webPageLd({ path: `${prefix}/air-quality/${slug.join("/")}`, name: ps(lang, "aqi.h1", { city: cityLabel, country }), description: ps(lang, "aqi.metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: BCP47[lang] }),
+    path ? webPageLd({ path, name: ps(lang, "aqi.h1", { city: cityLabel, country }), description: ps(lang, "aqi.metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: BCP47[lang] }) : null,
     // Dataset LD (parity with /climate) → Google Dataset Search eligibility + richer
     // structured data: the live EAQI plus the 24 h pollutant trend behind this page.
-    datasetLd({
+    path ? datasetLd({
       name: ps(lang, "aqi.metaTitle", { city: cityLabel }),
       description: ps(lang, "aqi.metaDesc", { city: cityName, country }),
-      path: `${prefix}/air-quality/${slug.join("/")}`,
+      path,
       temporalCoverage: `${new Date(Date.parse(updatedIso) - 864e5).toISOString()}/${updatedIso}`,
       spatialPlace: `${cityName}, ${country}`,
       variables: dsVars(lang, ["European Air Quality Index (EAQI)", "PM2.5 (µg/m³)", "PM10 (µg/m³)", "Nitrogen dioxide NO₂ (µg/m³)", "Ozone O₃ (µg/m³)", "Sulphur dioxide SO₂ (µg/m³)"]),
       dateModified: updatedIso,
       inLanguage: BCP47[lang],
-    }),
+    }) : null,
     faqLd(faqs),
   ]);
 
@@ -285,7 +299,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
           <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
           {/* Pollen sibling shares the 50k gate with this page: link it only where indexable, so a
               sub-threshold (noindex) air-quality page doesn't chain to another noindex page. */}
-          {citySecondaryIndexableLang(city, lang) && (
+          {pollenHref && citySecondaryIndexableLang(city, lang) && (
             <Link href={pollenHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.pollenForecast")}</Link>
           )}
           {/* The multi-year history of THIS page's metric. /air-quality-history was a closed orphan
@@ -298,7 +312,7 @@ export async function AirQuality({ city, lang, slug }: { city: City; lang: PageL
               300k floor microNicheRobots applies (deliberately without the admin-seat exemption),
               and isAirHistoryTranslated keeps an English label off a page that claims another
               language — untranslated locales canonicalise back to the English URL anyway. */}
-          {cityMicroNicheIndexable(city) && isAirHistoryTranslated(lang) && (
+          {airHistoryHref && cityMicroNicheIndexable(city) && isAirHistoryTranslated(lang) && (
             <Link href={airHistoryHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "breadcrumb")}</Link>
           )}
         </div>

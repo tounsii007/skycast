@@ -10,22 +10,83 @@ import { pinnedEnglishRegionName } from "./region-names";
  * Transliterating them the way each language actually romanises them fixes that.
  *
  * Applied BEFORE NFKD so a letter that is both accented and atomic still works.
+ *
+ * MEASURED BUT DELIBERATELY NOT LISTED — the Azerbaijani schwa (30.08.2026):
+ * 184 places and 8 regions still slug through the dash rule (Əhmədbəyli → "hm-db-yli",
+ * Daşkəsən → "dask-s-n"), split across BOTH Unicode spellings — U+0259/U+018F in the places
+ * table, the lookalike U+01DD/U+018E in the admin1 dump, so a fix has to list all four.
+ * Adding them here is a two-line change and was reverted anyway, because this table does not
+ * only decide new slugs: `places.slug` is written by the SAME rule (see slugify below), so the
+ * two lines desynchronise 191 stored slugs, and the loader's next run renames them with no
+ * redirect map behind it. The 17.08.2026 glyph migration that produced `sanl-urfa` shipped
+ * fix-atomic-letter-slugs.mjs and gen-slug-redirects.mjs alongside the rule change; this one
+ * has neither. It belongs with that apparatus, not in a table edit.
+ *
+ * Every entry's key MUST be a single character — the keys are spliced into ONE character class
+ * below (see TRANSLITERATE_RE), which is what keeps slugify at one pass over the string.
  */
-const TRANSLITERATE: Array<[RegExp, string]> = [
-  [/ß/g, "ss"],
-  [/æ/g, "ae"], [/Æ/g, "AE"],
-  [/œ/g, "oe"], [/Œ/g, "OE"],
-  [/þ/g, "th"], [/Þ/g, "TH"],
-  [/ø/g, "o"], [/Ø/g, "O"],
-  [/ł/g, "l"], [/Ł/g, "L"],
-  [/đ/g, "d"], [/Đ/g, "D"],
-  [/ð/g, "d"], [/Ð/g, "D"],
-  [/ħ/g, "h"], [/Ħ/g, "H"],
-  [/ŧ/g, "t"], [/Ŧ/g, "T"],
-  [/ı/g, "i"], [/İ/g, "I"],
-  [/ŀ/g, "l"], [/Ŀ/g, "L"],
-  [/ĸ/g, "k"],
+const TRANSLITERATE: ReadonlyArray<readonly [string, string]> = [
+  ["ß", "ss"],
+  ["æ", "ae"], ["Æ", "AE"],
+  ["œ", "oe"], ["Œ", "OE"],
+  ["þ", "th"], ["Þ", "TH"],
+  ["ø", "o"], ["Ø", "O"],
+  ["ł", "l"], ["Ł", "L"],
+  ["đ", "d"], ["Đ", "D"],
+  ["ð", "d"], ["Ð", "D"],
+  ["ħ", "h"], ["Ħ", "H"],
+  ["ŧ", "t"], ["Ŧ", "T"],
+  ["ı", "i"], ["İ", "I"],
+  ["ŀ", "l"], ["Ŀ", "L"],
+  ["ĸ", "k"],
 ];
+
+/**
+ * ONE combined matcher for the whole table instead of one full string pass per entry.
+ *
+ * The table used to be an array of /x/g regexes walked in a loop, so every added letter cost
+ * another complete scan of every name slugified — and the table just grew to 28. Measured over
+ * 100 000 real place names from prod (1 M calls, node 22, 29.08.2026): 24-entry loop 2430 ms,
+ * the same loop at 28 entries 2769 ms, this single pass at 28 entries 788 ms — 3.1× faster
+ * WHILE getting bigger. Names without an atomic letter (the overwhelming majority) now pay one
+ * scan that finds nothing and returns the subject string unchanged.
+ *
+ * The keys are letters, but they are escaped anyway so that a future entry for a character that
+ * is special inside a class (] \ ^ -) cannot silently turn the class into something else.
+ */
+const TRANSLITERATE_BY = new Map<string, string>(TRANSLITERATE);
+const TRANSLITERATE_RE = new RegExp(
+  `[${TRANSLITERATE.map(([ch]) => ch.replace(/[\]\\^-]/g, "\\$&")).join("")}]`,
+  "g",
+);
+const transliterate = (ch: string): string => TRANSLITERATE_BY.get(ch)!;
+
+/** Combining marks left over after NFKD (é → e + U+0301). */
+const COMBINING_MARKS = /[̀-ͯ]/g;
+
+/**
+ * Punctuation that is ELIDED rather than turned into a dash, because it sits INSIDE a word and
+ * a dash there splits one word into two: L'Aquila → laquila, not l-aquila.
+ *
+ * It covers the plain apostrophe, the dot and the RIGHT curly quote U+2019 — and, measured
+ * 30.08.2026 on prod, deliberately not its three siblings, because they are the same trap the
+ * schwa is above and the numbers make it much larger:
+ *   U+2018 left curly quote    52 880 places (Qo‘qon, Marg‘ilon, Qal‘at Sukkar) + 2 regions
+ *   U+02BB ʻokina              29 places (Kakaʻako, Haʻikū, ʻEwa Beach)
+ *   U+02BC modifier apostrophe 0 places, 2 regions (BM Smithʼs, Saint Georgeʼs)
+ * Two spellings of one mark really do produce two different URLs, and U+2019 (80 088 places) is
+ * already elided here while its mirror is not — so this IS an inconsistency, not a preference.
+ * Adding the three moves 20 962 stored slugs off their DB value (20 939 of them word-internal
+ * U+2018, where the dash splits a word instead of being trimmed at the edge). Twelve of the
+ * largest were probed live: six answer a hard 404 under the new spelling, among them
+ * An-Nuʿmaniyah (110 000 inhabitants) and Rosh Haʻayin. It needs the migration + 301 apparatus,
+ * like the schwa above.
+ */
+const ELIDED_PUNCT = /[’'.]/g;
+
+/** Everything else collapses to a single dash; leading/trailing dashes are trimmed. */
+const NON_ALNUM = /[^a-z0-9]+/g;
+const EDGE_DASHES = /^-+|-+$/g;
 
 /**
  * URL-safe slug: atomic Latin letters transliterated, diacritics folded, lowercased,
@@ -40,17 +101,27 @@ const TRANSLITERATE: Array<[RegExp, string]> = [
  * IMPORTANT: the place store's `slug` column is produced by the SAME rule (see
  * scripts/load-geonames-db.mjs, pinned by slug-parity.test.ts). Changing one without the
  * other silently breaks resolution for every affected place.
+ *
+ * IMPORTANT #2: a change here also RENAMES LIVE URLs that are not backed by a stored slug, and
+ * that half is invisible to slug-parity.test.ts because no DB is involved at all.
+ * lib/seo/surf-spots.ts derives /surf-spots/<slug> from slugify(name) at RUNTIME, and three
+ * registries (surf-names-l10n, surf-desc-overrides, surfspot-season) are keyed by the result. The
+ * reverted ʻokina entry moved Hoʻokipa/Peʻahi/Teahupoʻo off ho-okipa/pe-ahi/teahupo-o: three live
+ * 200s would have become 404s with nothing redirecting, and the three registries would have lost
+ * their keys silently — localized names in 9 languages, season data, the hand-written lead
+ * sentence. surf-desc-overrides.test.ts states the current spelling as an intention, not an
+ * accident ("Teahupoʻo becomes 'teahupo-o', because the okina folds to a hyphen"). Read it before
+ * touching the table. /beach and /ski are safe: they use lib/seo/curated.ts's own curatedSlug.
  */
 export function slugify(s: string): string {
-  let out = s;
-  for (const [re, to] of TRANSLITERATE) out = out.replace(re, to);
-  return out
+  return s
+    .replace(TRANSLITERATE_RE, transliterate)
     .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[’'.]/g, "")
+    .replace(COMBINING_MARKS, "")
+    .replace(ELIDED_PUNCT, "")
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+    .replace(NON_ALNUM, "-")
+    .replace(EDGE_DASHES, "");
 }
 
 /** English country slug from an ISO-2 code — MUST match the server's

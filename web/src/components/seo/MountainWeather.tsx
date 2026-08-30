@@ -16,7 +16,7 @@ import { compass, fmtNum, speedUnit } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
-import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { Flag } from "@/components/ui/Flag";
@@ -32,7 +32,9 @@ import type { City } from "@/lib/world-cities";
 
 const round = (n: number) => Math.round(n);
 
-export async function MountainWeather({ city, lang, slug }: { city: City; lang: PageLang; slug: string[] }) {
+// `slug` (the requested segments) is still accepted for route parity but deliberately NOT read:
+// every URL this page publishes about itself is derived from the RESOLVED `city`.
+export async function MountainWeather({ city, lang }: { city: City; lang: PageLang; slug: string[] }) {
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cityName = localizedCity(city.name, lang);
@@ -46,7 +48,12 @@ export async function MountainWeather({ city, lang, slug }: { city: City; lang: 
 
   const data = await getMountainCached(city.lat, city.lon);
 
-  const path = `${prefix}/mountain-weather/${slug.join("/")}`;
+  // ONE canonical path per render, built from the RESOLVED place: the breadcrumb leaf, the WebPage
+  // @id/url and the Dataset url below all reuse this value. It was assembled from the REQUEST
+  // segments before, so a superseded or mis-cased slug declared ITSELF canonical while the city
+  // rung above it already named the resolved place. null ⇒ no publishable URL for this place in
+  // this view; the url-bearing nodes are then dropped rather than aimed at a guess.
+  const path = viewPagePath("mountain-weather", city, prefix);
 
   if (!data || !hasMountainData(data)) {
     return (
@@ -79,6 +86,8 @@ export async function MountainWeather({ city, lang, slug }: { city: City; lang: 
   // country strip full for small countries. Same predicate gates the same-city cross-vertical chips.
   const secondaryIndexable = citySecondaryIndexableLang(city, lang);
   const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter(citySecondaryIndexable).slice(0, 12);
+  // Built ONCE and reused by the breadcrumb crumb below, which rebuilt it: cityPath() costs
+  // 13.1 us per call (a fresh Intl.DisplayNames per country slug; node 25, measured 30.08.2026).
   const weatherHref = `${prefix}${cityPath(city)}`;
   const updatedIso = new Date().toISOString();
 
@@ -125,19 +134,19 @@ export async function MountainWeather({ city, lang, slug }: { city: City; lang: 
   const ld = jsonLdScript([
     trailLd([
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
-      { name: cityName, url: `${prefix}${cityPath(city)}` },
+      { name: cityName, url: weatherHref },
       { name: p("breadcrumb"), url: path },
     ]),
     placeLd(city, prefix),
-    webPageLd({ path, name: p("h1", { city: cityLabel, country }), description: p("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }),
-    datasetLd({
+    path ? webPageLd({ path, name: p("h1", { city: cityLabel, country }), description: p("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
+    path ? datasetLd({
       name: p("metaTitle", { city: cityLabel }),
       description: p("metaDesc", { city: cityName, country }),
       path,
       variables: dsVars(lang, ["Freezing-level height (m)", "Snow line (m)", "Temperature aloft (°C)", "Wind aloft (km/h)", "Snowfall (cm)"]),
       dateModified: updatedIso,
       inLanguage: bcp,
-    }),
+    }) : null,
     faqLd(faqs),
   ]);
 
@@ -290,8 +299,8 @@ export async function MountainWeather({ city, lang, slug }: { city: City; lang: 
           <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
           {secondaryIndexable && (
             <>
-              <Link href={`${prefix}${cityPath(city).replace("/weather/", "/ski-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "ski.breadcrumb")}</Link>
-              <Link href={`${prefix}${cityPath(city).replace("/weather/", "/solar-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "solar.breadcrumb")}</Link>
+              <Link href={weatherHref.replace("/weather/", "/ski-weather/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "ski.breadcrumb")}</Link>
+              <Link href={weatherHref.replace("/weather/", "/solar-weather/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "solar.breadcrumb")}</Link>
             </>
           )}
         </div>
