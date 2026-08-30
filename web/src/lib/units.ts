@@ -1,12 +1,21 @@
 import type { UnitSystem, Units } from "./types";
 import { AQI_LABELS, UV_LABELS } from "./weather-i18n";
 import { stableCalendarTag, clockOptions } from "./intl-cache";
+import { uvBandIndexOf } from "./weather/uv-scale";
+import { ACCENTS } from "./colors";
 
-// Band 6 ("Hazardous", AQI>300) lightened from #a23b4e to #d96073 so the band
-// label clears WCAG AA (4.5:1) when rendered as the Gauge text sublabel on glass
-// (#a23b4e was 2.93:1; #d96073 is ~5.25:1). Still reads as a deep hazard red.
-const AQI_COLORS = ["#38e08a", "#ffd24c", "#ff9f43", "#ff5d6c", "#b06cff", "#d96073"];
-const UV_COLORS = ["#38e08a", "#ffd24c", "#ff9f43", "#ff5d6c", "#b06cff"];
+// The AQI / UV band ramps, as THEME TOKENS rather than raw hex.
+//
+// They were literals, and literals do not flip with the theme: these colours are used as TEXT
+// (the gauge sublabel, and the AQI value painted on a 12% tint of itself), so on the light glass
+// the bright dark-theme green rendered at ~1.7:1 — measured live 30.08.2026 on the AQI badge.
+// The tokens carry an AA-cleared value per theme and are pinned by src/test/contrast*.test.ts.
+// Band 6 ("Hazardous", AQI > 300) has no counterpart in the status ramp, hence --color-hazard.
+//
+// Safe as `var()` because these two arrays never reach a <canvas>, which cannot resolve them —
+// the map raster uses TEMP_RAMP_HEX instead. Keep it that way.
+const AQI_COLORS = [ACCENTS.good, ACCENTS.mod, ACCENTS.warn, ACCENTS.bad, ACCENTS.extreme, "var(--color-hazard)"];
+const UV_COLORS = [ACCENTS.good, ACCENTS.mod, ACCENTS.warn, ACCENTS.bad, ACCENTS.extreme];
 
 /**
  * Metric unit LABELS per language.
@@ -317,8 +326,17 @@ export function aqiBand(aqi: number, locale = "en"): { label: string; color: str
   return { label: (AQI_LABELS[locale] ?? AQI_LABELS.en)[i], color: AQI_COLORS[i] };
 }
 
-export function uvBand(uv: number, locale = "en"): { label: string; color: string } {
-  const i = uv <= 2 ? 0 : uv <= 5 ? 1 : uv <= 7 ? 2 : uv <= 10 ? 3 : 4;
+/**
+ * UV → localized WHO band + colour. The breakpoints come from lib/weather/uv-scale (the ONE
+ * table); this used to carry its own `<= 2 / <= 5 / <= 7 / <= 10` copy, which agreed with the
+ * WHO cuts on whole numbers and disagreed on every decimal Open-Meteo actually reports — so the
+ * gauge said "Moderate" where the city page's fact tile said "Low" for the same UV 2.2.
+ *
+ * `decimals` is the precision the CALLER prints (default: an integer, which is what every gauge
+ * and fact tile shows), so the band always matches the number next to it.
+ */
+export function uvBand(uv: number, locale = "en", decimals: number | null = 0): { label: string; color: string } {
+  const i = uvBandIndexOf(uv, decimals);
   return { label: (UV_LABELS[locale] ?? UV_LABELS.en)[i], color: UV_COLORS[i] };
 }
 

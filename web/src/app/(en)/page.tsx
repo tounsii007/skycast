@@ -11,9 +11,14 @@ import { homeAnchorSeed } from "@/lib/home-anchor";
 // statically generated with that hourly-fresh anchor data — matching the /<lang> twin.
 export const revalidate = 1800;
 
-const HOME_TITLE = "Weathervio — Live Weather, Radar & 15-Day Forecast Worldwide";
+// Intent first, brand last. The old title opened with the brand ("Weathervio — Live Weather, …"),
+// which put the words nobody searches for in the position the SERP is guaranteed to show, and at
+// 63 characters it overran the 62-wide budget the rest of the site is held to. The localized
+// twins in home-locales.ts follow the same shape, so all 34 homepages read alike.
+const HOME_TITLE = "Weather Today, 15-Day Forecast & Rain Radar — Weathervio";
+// Under clampMeta's 160 so Google shows the whole line instead of cutting it mid-list.
 const HOME_DESC =
-  "Fast, accurate weather for over a million places: current conditions, hourly and 15-day forecast, rain radar, wind, air quality, pollen, UV and climate records — in 34 languages.";
+  "Current weather, hourly and 15-day forecast, rain radar, wind, air quality, pollen and UV for over a million places worldwide.";
 
 // The homepage is the site's most authoritative URL but its dashboard is client-
 // geolocation-gated (no stable SSR content). Give crawlers (1) explicit, keyword-rich

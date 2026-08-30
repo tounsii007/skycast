@@ -12,7 +12,7 @@ import { getForecastCached } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { BestWeatherRanking } from "@/components/seo/BestWeatherRanking";
 import { conditionLabel, inlineCondition, popForCode, weatherInfo } from "@/lib/weather-codes";
-import { aqiBand, compass, fmtNum, fmtZoned, localizeDigits, speedUnit, tempColor } from "@/lib/units";
+import { aqiBand, compass, fmtNum, fmtZoned, localizeDigits, speedUnit, tempColor, uvBand } from "@/lib/units";
 import { STRINGS } from "@/lib/i18n-strings";
 import { EXTRA } from "@/lib/i18n-extra";
 import { SeoWorldStrip } from "@/components/seo/SeoWorldStrip";
@@ -1077,14 +1077,103 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         {isAirport && <AirportPlanes />}
         <div className="relative z-10">
           <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(cityLabel, countryLoc)}</h1>
-          <p data-speakable className="mt-2 text-sm text-ink-soft">{vLead ?? summary}</p>
-          {windowContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{windowContext}</p>}
         </div>
       </header>
 
+      {/* MOBILE HIERARCHY — the current conditions render BEFORE the lead paragraph and the
+          variant tabs, not after them. Measured live 30.08.2026 at 375x812: the hero temperature
+          started at y=529, behind the breadcrumb, the H1, a six-line lead and a row of tab chips
+          — right at the fold on a 4.7" phone, for the one number the visitor came for.
+
+          Nothing was deleted and nothing moved to the client: the SAME server-rendered markup is
+          emitted in a different order. The H1 still opens the page, the lead paragraph still
+          follows it (now under the hero), and the BreadcrumbList / FAQ / hreflang / speakable
+          graph is untouched. A CSS `order` swap was rejected: these blocks contain links, and
+          visual order diverging from DOM order breaks the focus sequence (WCAG 2.4.3). */}
+      <section className="rounded-3xl glass p-5" aria-label={t.currentConditions}>
+        <div className="flex items-end gap-4">
+          {/* Live animated condition icon (sun rays / drifting clouds / falling rain or
+              snow / lightning), matching the dashboard hero. Client component; reduced-
+              motion-safe. */}
+          <AnimatedWeatherIcon
+            code={c.weatherCode}
+            isDay={c.isDay}
+            temp={c.temperature}
+            windSpeed={c.windSpeed}
+            glow
+            label={cond}
+            className="size-16 shrink-0 self-center text-ink sm:size-20"
+          />
+          <span className={hotCls("tnum text-6xl font-light leading-none text-ink", c.temperature)} style={hotStyle(c.temperature)}>{round(c.temperature)}°</span>
+          <div className="pb-1">
+            <div className="text-lg font-medium text-ink">{cond}</div>
+            <div className="text-sm text-ink-soft">{t.feelsLike} {round(c.apparentTemperature)} °C</div>
+          </div>
+        </div>
+        <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          {facts.map((f) => {
+            const lvl = f.metric != null && f.raw != null ? factLevel(f.metric, f.raw) : null;
+            const accent = f.metric ? METRIC_COLOR[f.metric] : null;
+            const Icon = f.metric ? METRIC_ICON[f.metric] : null;
+            // UV's badge comes from the WHO label table, not from the four-step descriptor row:
+            // the WHO scale has a fifth band ("Extreme", 11+) that the four-step row cannot say,
+            // and this tile must read identically to the UV gauge and the /uv-index page.
+            const badge =
+              f.metric === "uv" && f.raw != null
+                ? uvBand(f.raw, lang).label
+                : f.metric != null && lvl != null
+                  ? factDescriptor(f.metric, lang, lvl)
+                  : null;
+            // Calm badge palette — neutral for low/normal, amber high, red very-high.
+            const badgeColor = lvl === 3 ? ACCENTS.bad : lvl === 2 ? ACCENTS.warn : null;
+            return (
+              <div key={f.label} className="metric-tile px-3.5 py-3">
+                {accent && (
+                  <span aria-hidden className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-40 blur-2xl" style={{ background: accent }} />
+                )}
+                <dt className="relative text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{f.label}</dt>
+                <dd className="relative mt-2 flex items-center gap-2.5">
+                  {Icon && accent && (
+                    <span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ background: `${tint(accent, 12)}`, boxShadow: `inset 0 0 0 1px ${tint(accent, 20)}` }}>
+                      <Icon className="size-5" strokeWidth={1.9} style={{ color: accent }} />
+                    </span>
+                  )}
+                  {/* Wraps rather than truncates. At 375px the tile gives the value ~70px, and
+                      `truncate` spent that on an ellipsis instead of the reading: measured
+                      30.08.2026 the wind tile rendered "16 km…" and dropped the compass bearing
+                      entirely, and "1013 hPa" lost its unit by three pixels. Two tight lines cost
+                      one row of height and keep the number, its unit and its direction. */}
+                  <span className="tnum min-w-0 text-base font-semibold leading-tight [overflow-wrap:anywhere]" style={accent ? { color: accent } : undefined}>{f.value}</span>
+                </dd>
+                {badge && (
+                  <span
+                    className={`relative mt-2 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${lvl === 3 ? "weathervio-alarm" : ""}`}
+                    style={badgeColor ? { background: `${tint(badgeColor, 13)}`, color: badgeColor } : { background: "rgba(255,255,255,0.06)", color: "var(--color-ink-soft)" }}
+                  >
+                    {badge}
+                  </span>
+                )}
+                {/* Where the value sits in its band — matches the AQI + Pollen sibling cards. */}
+                {lvl != null && accent && (
+                  <div className="relative mt-2"><LevelBar level={Math.min(3, lvl) as 0 | 1 | 2 | 3} color={accent} /></div>
+                )}
+              </div>
+            );
+          })}
+        </dl>
+      </section>
+
+      {/* The page's lead paragraph. Still `data-speakable` and still the first prose after the
+          H1 — it simply sits under the live numbers now instead of pushing them past the fold. */}
+      <div>
+        <p data-speakable className="text-sm text-ink-soft">{vLead ?? summary}</p>
+        {windowContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{windowContext}</p>}
+      </div>
+
       {twins.length > 0 && (
-        // Placed directly under the heading, where a visitor who landed on the wrong town is
-        // still deciding whether to stay. Rendered server-side so the links are crawlable.
+        // High on the page, right after the live numbers and the lead — the point at which a
+        // visitor who landed on the wrong town of this name has seen enough to know it is the
+        // wrong one and is still deciding whether to stay. Server-side, so the links crawl.
         <nav className="flex flex-wrap items-center gap-2 text-sm" aria-label={t.sameNameElsewhere}>
           <span className="text-ink-soft">{t.sameNameElsewhere}:</span>
           {twins.map((tw) => (
@@ -1130,69 +1219,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         </section>
       )}
 
-      <section className="rounded-3xl glass p-5" aria-label={t.currentConditions}>
-        <div className="flex items-end gap-4">
-          {/* Live animated condition icon (sun rays / drifting clouds / falling rain or
-              snow / lightning), matching the dashboard hero. Client component; reduced-
-              motion-safe. */}
-          <AnimatedWeatherIcon
-            code={c.weatherCode}
-            isDay={c.isDay}
-            temp={c.temperature}
-            windSpeed={c.windSpeed}
-            glow
-            label={cond}
-            className="size-16 shrink-0 self-center text-ink sm:size-20"
-          />
-          <span className={hotCls("tnum text-6xl font-light leading-none text-ink", c.temperature)} style={hotStyle(c.temperature)}>{round(c.temperature)}°</span>
-          <div className="pb-1">
-            <div className="text-lg font-medium text-ink">{cond}</div>
-            <div className="text-sm text-ink-soft">{t.feelsLike} {round(c.apparentTemperature)} °C</div>
-          </div>
-        </div>
-        <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-          {facts.map((f) => {
-            const lvl = f.metric != null && f.raw != null ? factLevel(f.metric, f.raw) : null;
-            const accent = f.metric ? METRIC_COLOR[f.metric] : null;
-            const Icon = f.metric ? METRIC_ICON[f.metric] : null;
-            const badge = f.metric != null && lvl != null ? factDescriptor(f.metric, lang, lvl) : null;
-            // Calm badge palette — neutral for low/normal, amber high, red very-high.
-            const badgeColor = lvl === 3 ? ACCENTS.bad : lvl === 2 ? ACCENTS.warn : null;
-            return (
-              <div key={f.label} className="metric-tile px-3.5 py-3">
-                {accent && (
-                  <span aria-hidden className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-40 blur-2xl" style={{ background: accent }} />
-                )}
-                <dt className="relative text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{f.label}</dt>
-                <dd className="relative mt-2 flex items-center gap-2.5">
-                  {Icon && accent && (
-                    <span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ background: `${tint(accent, 12)}`, boxShadow: `inset 0 0 0 1px ${tint(accent, 20)}` }}>
-                      <Icon className="size-5" strokeWidth={1.9} style={{ color: accent }} />
-                    </span>
-                  )}
-                  <span className="tnum truncate text-base font-semibold" style={accent ? { color: accent } : undefined}>{f.value}</span>
-                </dd>
-                {badge && (
-                  <span
-                    className={`relative mt-2 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${lvl === 3 ? "weathervio-alarm" : ""}`}
-                    style={badgeColor ? { background: `${tint(badgeColor, 13)}`, color: badgeColor } : { background: "rgba(255,255,255,0.06)", color: "var(--color-ink-soft)" }}
-                  >
-                    {badge}
-                  </span>
-                )}
-                {/* Where the value sits in its band — matches the AQI + Pollen sibling cards. */}
-                {lvl != null && accent && (
-                  <div className="relative mt-2"><LevelBar level={Math.min(3, lvl) as 0 | 1 | 2 | 3} color={accent} /></div>
-                )}
-              </div>
-            );
-          })}
-        </dl>
-      </section>
 
       {/* Rich dashboard cards (gauges, wind rose, sunrise arc, 48h heatstrip, precip,
           15-day stats), fed with this city's forecast — see CityLiveCards. */}
-      <CityLiveCards forecast={fc} place={cityPlace} />
+      {/* Labelled with the existing localized `details` string (arrow stripped — it is a link
+          label elsewhere) so no new key is minted in 34 languages just to name a region. */}
+      <CityLiveCards forecast={fc} place={cityPlace} label={t.details.replace(/\s*[→←]\s*$/, "")} />
 
       {/* Forecast-accuracy feedback — a light user engagement signal per place. */}
       <div className="mt-4"><ForecastFeedback slug={citySlug(city)} cc={city.countryCode} city={cityLoc} /></div>

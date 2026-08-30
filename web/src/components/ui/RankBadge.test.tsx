@@ -7,9 +7,9 @@ afterEach(cleanup);
 
 describe("rankMedal", () => {
   it("maps the top three ranks to gold / silver / bronze", () => {
-    expect(rankMedal(1)).toBe("#F4C84B");
-    expect(rankMedal(2)).toBe("#C8D2E0");
-    expect(rankMedal(3)).toBe("#D98E54");
+    expect(rankMedal(1)).toBe("var(--color-medal-gold)");
+    expect(rankMedal(2)).toBe("var(--color-medal-silver)");
+    expect(rankMedal(3)).toBe("var(--color-medal-bronze)");
   });
   it("returns null past the podium and for non-positive / non-integer ranks", () => {
     expect(rankMedal(4)).toBeNull();
@@ -27,14 +27,15 @@ describe("RankBadge", () => {
   });
   it("tints the top three with their medal colour", () => {
     const { getByText } = render(<RankBadge rank={1} />);
-    // jsdom parses the #F4C84B hex (gold) into rgb in the serialized style.
-    expect(getByText("1").getAttribute("style") ?? "").toContain("rgb(244, 200, 75)");
+    // The medal is a CSS variable now (theme-aware), so jsdom keeps it verbatim.
+    expect(getByText("1").getAttribute("style") ?? "").toContain("var(--color-medal-gold)");
   });
   it("uses the neutral chip (no inline medal colour) from #4 on", () => {
     const { getByText } = render(<RankBadge rank={4} />);
     const style = getByText("4").getAttribute("style") ?? "";
-    expect(style).not.toContain("rgb(244, 200, 75)");
-    expect(getByText("4").className).toContain("text-ink-dim");
+    expect(style).not.toContain("var(--color-medal-gold)");
+    // ink-soft, not ink-dim: dim over the bg-veil fill lands at 4.25:1, under AA.
+    expect(getByText("4").className).toContain("text-ink-soft");
   });
   it("honours the sm size", () => {
     const { getByText } = render(<RankBadge rank={5} size="sm" />);

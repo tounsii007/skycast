@@ -2,6 +2,7 @@ import { getMarine, type MarineNow } from "./open-meteo";
 import { ACCENTS } from "./colors";
 import { type ProForecastResponse, type Sample } from "./pro-forecast";
 import { flightCategory, estimateCeilingFt, type FlightCategory } from "./flugwetter";
+import { uvBandIndexOf } from "./weather/uv-scale";
 
 // Same-origin route (proxies Open-Meteo server-side with the Pro variable set).
 const API_PRO = "/api/pro";
@@ -319,12 +320,16 @@ export async function getProfessional(
   /* UV & sun exposure — WHO bands. */
   const uvNow = isDayNow ? (uvSeries[0] ?? 0) : 0;
   const uvMax = n(d.daily.uv_index_max?.[0]);
-  const uvBandInfo: Band =
-    uvNow >= 11 ? { key: "pro.uv.extreme", color: BAND.extreme }
-      : uvNow >= 8 ? { key: "pro.uv.veryHigh", color: BAND.bad }
-        : uvNow >= 6 ? { key: "pro.uv.high", color: BAND.high }
-          : uvNow >= 3 ? { key: "pro.uv.moderate", color: BAND.warn }
-            : { key: "pro.uv.low", color: BAND.good };
+  // Bands from the shared WHO scale (lib/weather/uv-scale) rather than a fourth local copy of the
+  // breakpoints. The board prints the UV as an integer, so it bands the integer.
+  const UV_BAND_ROW: readonly Band[] = [
+    { key: "pro.uv.low", color: BAND.good },
+    { key: "pro.uv.moderate", color: BAND.warn },
+    { key: "pro.uv.high", color: BAND.high },
+    { key: "pro.uv.veryHigh", color: BAND.bad },
+    { key: "pro.uv.extreme", color: BAND.extreme },
+  ];
+  const uvBandInfo: Band = UV_BAND_ROW[uvBandIndexOf(uvNow, 0)];
   const burnMin = Math.min(180, Math.round(200 / Math.max(uvNow, 0.1)));
   const uvSpf =
     !isDayNow ? { key: "pro.uv.spfNight", lvl: "ok" as const }

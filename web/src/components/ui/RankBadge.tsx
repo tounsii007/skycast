@@ -4,8 +4,13 @@
 // all read identically. `rankMedal` is exported pure so the mapping is unit-tested.
 import { tint } from "@/lib/colors";
 
-/** Medal colour for a 1-based rank, or null past the podium. */
-const MEDAL = ["#F4C84B", "#C8D2E0", "#D98E54"]; // gold · silver · bronze
+/** Medal colour for a 1-based rank, or null past the podium.
+ *
+ *  Tokens, not literals: the medal hex is used as the badge's TEXT colour on a 15% tint of
+ *  itself, which reads at 11:1 on the dark glass and at 1.3–2.3:1 on the light one — measured
+ *  live 30.08.2026, where the podium numbers on /de were effectively unreadable in light mode.
+ *  --color-medal-* carries a darkened value under html[data-theme="light"]. */
+const MEDAL = ["var(--color-medal-gold)", "var(--color-medal-silver)", "var(--color-medal-bronze)"];
 export function rankMedal(rank: number): string | null {
   return Number.isInteger(rank) && rank >= 1 && rank <= 3 ? MEDAL[rank - 1] : null;
 }
@@ -40,8 +45,11 @@ export function RankBadge({
       </span>
     );
   }
+  // `ink-soft`, not `ink-dim`: the `bg-veil` fill lightens the ground under the glyph just enough
+  // to pull dim text under AA — measured 4.25:1 on the live city page (needs 4.5). ink-soft on
+  // the same fill clears it with margin, and the badge still reads as the quiet, non-podium one.
   return (
-    <span className={`${base} bg-veil text-ink-dim ring-1 ring-white/10`} {...a11y}>
+    <span className={`${base} bg-veil text-ink-soft ring-1 ring-white/10`} {...a11y}>
       {rank}
     </span>
   );

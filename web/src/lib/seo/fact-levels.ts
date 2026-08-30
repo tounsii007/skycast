@@ -10,22 +10,34 @@
  * wind, UV, etc.).
  */
 import { ACCENTS } from "@/lib/colors";
+import { uvBandIndexOf } from "@/lib/weather/uv-scale";
 
 export type FactMetric = "temp" | "humidity" | "pressure" | "wind" | "cloud" | "uv" | "visibility";
 export type FactLevel = 0 | 1 | 2 | 3;
 
 // [low/normal boundary, normal/high boundary, high/very-high boundary]
-const BANDS: Record<FactMetric, [number, number, number]> = {
+// UV is absent on purpose: it is not ours to band. Its scale is the WHO one and it has FIVE
+// bands, not four, so it comes from lib/weather/uv-scale below — a fourth copy of 3/6/8 here
+// is exactly how "UV 2 — Low" and "UV 2 — Moderate" ended up on the same page.
+const BANDS: Record<Exclude<FactMetric, "uv">, [number, number, number]> = {
   temp: [8, 20, 30], // °C: cold | mild | warm | hot
   humidity: [30, 55, 80], // %: dry | comfortable | humid | muggy
   pressure: [1005, 1018, 1028], // hPa: low | normal | high | very high
   wind: [12, 30, 50], // km/h: calm | breezy | windy | strong (≈ Beaufort 3/5/7)
   cloud: [20, 55, 90], // %: clear | partly | cloudy | overcast
-  uv: [3, 6, 8], // index: low | moderate | high | very high (WHO bands)
   visibility: [4, 10, 20], // km: poor | moderate | good | excellent
 };
 
+/**
+ * Magnitude band of a metric value, for the colour + the four-step LevelBar.
+ *
+ * UV delegates to the shared WHO scale and its top band (extreme, 11+) folds onto level 3 —
+ * the BAR has four steps, so 11+ pins the bar at full. The visible LABEL must still say
+ * "Extreme" there, which is why the UV card reads its text from UV_LABELS (five bands) and
+ * only its bar from this function. Callers that print an integer get the integer's band.
+ */
 export function factLevel(metric: FactMetric, v: number): FactLevel {
+  if (metric === "uv") return Math.min(3, uvBandIndexOf(v, 0)) as FactLevel;
   const [a, b, c] = BANDS[metric];
   return v < a ? 0 : v < b ? 1 : v < c ? 2 : 3;
 }

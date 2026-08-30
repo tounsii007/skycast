@@ -4,6 +4,7 @@ import { compass, fmtNum, fmtSpeed, fmtTemp, fmtZoned, toTemp } from "./units";
 import { CopilotL10n } from "./copilot-i18n";
 import { localeTag } from "./i18n";
 import { latnDigits } from "./intl-cache";
+import { uvBandOf, type UvBand } from "./weather/uv-scale";
 
 export interface CopilotContext {
   place: GeoPlace;
@@ -20,8 +21,11 @@ export interface Recommendation {
   detail: string;
 }
 
-const uvKey = (uv: number) =>
-  uv <= 2 ? "low" : uv <= 5 ? "moderate" : uv <= 7 ? "high" : uv <= 10 ? "veryHigh" : "extreme";
+// WHO bands from the shared scale (lib/weather/uv-scale). The old local copy cut at
+// `<= 2 / <= 5 / <= 7 / <= 10`, which matched on whole numbers but not on the decimals
+// Open-Meteo reports — so the copilot could name a different band than the UV card beside it.
+// The copilot prints `Math.round(c.uvIndex)`, hence the integer precision.
+const uvKey = (uv: number): UvBand => uvBandOf(uv, 0) ?? "low";
 // EPA 6-band (matches aqiBand / AQI_LABELS): 101–150 is "Unhealthy for sensitive
 // groups", NOT plain "unhealthy" (which starts at 151). The old 5-band scheme
 // mislabelled 101–150 and disagreed with the Air-Quality card for the same value.

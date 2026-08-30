@@ -58,8 +58,16 @@ export function titleWidth(s: string): number {
 
 /** The separators the title templates use between head and descriptive tail. */
 const SEPARATORS = [" — ", " – ", " · ", " - "];
-/** Where a descriptive tail may be cut short — list boundaries, never mid-phrase. */
-const TAIL_BREAKS = [", ", " & ", " und ", " y ", "、", " · "];
+/**
+ * Where a descriptive tail may be cut short — list boundaries, never mid-phrase.
+ *
+ * The list was Latin- and Japanese-only, and a tail whose separators it does not recognise is not
+ * shortened but DROPPED ENTIRELY (`best` stays empty → the head is returned alone). Arabic and
+ * Persian punctuate lists with U+060C, so the /ar and /fa homepages shipped a <title> of exactly
+ * "Weathervio" — brand, no keywords — until this line learned their comma. Any script added to
+ * SEO_LANGS needs its list separator here, or its titles silently collapse to the head.
+ */
+const TAIL_BREAKS = [", ", " & ", " und ", " y ", "、", "、", "，", "・", "، ", " · "];
 
 /**
  * Clamp one title body (the part BEFORE Next appends " — Weathervio").
@@ -109,6 +117,22 @@ export function isTitleKey(key: string): boolean {
   return /metaTitle$/i.test(key);
 }
 
+/**
+ * Title keys whose value is the WHOLE <title>, because their route sets `title: { absolute }`
+ * and Next therefore appends no " — Weathervio". Reserving the suffix width for a suffix that is
+ * never added costs those pages 13 characters of SERP line for nothing.
+ *
+ * Measured live 30.08.2026: `home.metaTitle` is such a key (see app/(intl)/[lang]/page.tsx), and
+ * at the 49-character body budget 30 of the 33 localized homepages shipped a clamped title.
+ * A route that switches to/from `absolute` must be added to or removed from this set.
+ */
+const ABSOLUTE_TITLE_KEYS = new Set(["home.metaTitle"]);
+
+/** The clamp budget for one title key — the full SERP width when the key carries its own brand. */
+export function titleBudgetFor(key: string): number {
+  return ABSOLUTE_TITLE_KEYS.has(key) ? TITLE_BUDGET : TITLE_BODY_BUDGET;
+}
+
 /** True when `key` names a meta description. */
 export function isDescriptionKey(key: string): boolean {
   return /metaDesc(ription)?$/i.test(key);
@@ -128,7 +152,7 @@ export function isDescriptionKey(key: string): boolean {
  * cut by Google mid-word anyway; cutting it here at a word boundary is strictly better.
  */
 export function maybeClampTitle(key: string, value: string): string {
-  if (isTitleKey(key)) return clampTitle(value);
+  if (isTitleKey(key)) return clampTitle(value, titleBudgetFor(key));
   if (isDescriptionKey(key)) return clampMeta(value);
   return value;
 }

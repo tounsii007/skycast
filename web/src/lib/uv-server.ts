@@ -1,6 +1,7 @@
 import "server-only";
 import { OM, applyOpenMeteoKey } from "@/app/api/_upstream";
 import { ssrFetch } from "@/lib/server/upstream";
+import { uvBandOf, type UvBand } from "@/lib/weather/uv-scale";
 
 // UV-index / sun-safety weather for a coordinate, server-side and ISR-cached. Built on the
 // Open-Meteo forecast UV fields: the UV index now and its clear-sky reference, the hourly UV
@@ -12,16 +13,15 @@ const finite = (v: unknown): v is number => typeof v === "number" && Number.isFi
 const round1 = (v: number | null | undefined): number | null => (finite(v) ? Math.round(v * 10) / 10 : null);
 const arr = (o: Record<string, unknown>, k: string): Array<number | null> => (Array.isArray(o[k]) ? (o[k] as Array<number | null>) : []);
 
-export type UvBand = "low" | "moderate" | "high" | "veryHigh" | "extreme";
+export type { UvBand };
 
-/** WHO/WMO UV-index bands. */
+/**
+ * WHO/WMO UV-index bands — the shared scale (lib/weather/uv-scale), re-exported here so the
+ * existing server-side callers keep their import. This view stores and prints ONE decimal
+ * (`round1` below), so it bands at that precision; the integer surfaces pass their own.
+ */
 export function uvBand(uv: number | null): UvBand | null {
-  if (uv == null) return null;
-  if (uv < 3) return "low";
-  if (uv < 6) return "moderate";
-  if (uv < 8) return "high";
-  if (uv < 11) return "veryHigh";
-  return "extreme";
+  return uvBandOf(uv, 1);
 }
 
 export interface UvHour {

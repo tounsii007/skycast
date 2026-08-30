@@ -80,6 +80,18 @@
   --color-m-wind: #22d3ee;
   --color-m-neutral: #e6edfb;
 
+  /* AQI band 6 ("Hazardous", > 300). It sat as a raw hex in units.ts, which meant it — and the
+     whole AQI/UV colour array with it — never flipped with the theme: the AQI badge painted
+     #38e08a text on a 12% tint of itself, ~1.7:1 on the light glass. As a token both themes
+     get a value the contrast tests can hold. */
+  --color-hazard: #d96073;
+
+  /* Leaderboard medals (RankBadge). Same story as the ramp above: bright metal on dark glass,
+     darkened metal on light glass, so the podium numbers stay legible in both themes. */
+  --color-medal-gold: #f4c84b;
+  --color-medal-silver: #c8d2e0;
+  --color-medal-bronze: #d98e54;
+
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
@@ -159,6 +171,10 @@ html[data-theme="light"] {
   --color-extreme: #6a2bc2;
   --color-m-wind: #0a6a97;
   --color-m-neutral: #3c4a6b;
+  --color-hazard: #a81d3f;
+  --color-medal-gold: #8a6100;
+  --color-medal-silver: #4a5568;
+  --color-medal-bronze: #8a4a1c;
 }
 html[data-theme="light"] body {
   scrollbar-color: rgba(24, 45, 94, 0.3) transparent;

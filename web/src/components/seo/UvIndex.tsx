@@ -15,7 +15,8 @@ import { citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/ro
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getUvCached } from "@/lib/seo/uv-cached";
 import { hasUvData } from "@/lib/seo/data-quality";
-import type { UvBand, UvDay } from "@/lib/uv-server";
+import type { UvDay } from "@/lib/uv-server";
+import { uvBandOf, type UvBand } from "@/lib/weather/uv-scale";
 import { fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { HoverTip } from "@/components/ui/chart-tooltip";
@@ -389,12 +390,8 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
   );
 }
 
-/** Local WHO-band key for a UV value (mirrors uvBand in uv-server, kept inline to colour the UI). */
+/** WHO-band key for a UV value, from the shared scale. This view prints one decimal (`n(uv, 1)`),
+ *  so it bands at that precision — the colour can never contradict the number it sits on. */
 function uvBandColorKey(uv: number | null): UvBand | null {
-  if (uv == null) return null;
-  if (uv < 3) return "low";
-  if (uv < 6) return "moderate";
-  if (uv < 8) return "high";
-  if (uv < 11) return "veryHigh";
-  return "extreme";
+  return uvBandOf(uv, 1);
 }

@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { ps } from "./i18n-seo-pages";
 import { TRANSLATION_LANGS, type PageLang } from "./i18n-seo";
-import { clampTitle, titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
+import { clampTitle, titleWidth, titleBudgetFor, TITLE_BODY_BUDGET } from "./title-clamp";
 
 /**
  * ── The ~1.15M per-place titles have to fit the SERP row too ──────────────────────────────
@@ -22,6 +22,10 @@ import { clampTitle, titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
  * the one part that has to survive, and Google's own ellipsis handles that better than a hard
  * truncation would. What is guaranteed is that nothing DROPPABLE is left: after clamping, a title
  * either fits or carries no descriptive tail at all.
+ *
+ * The budget is PER KEY: a route that sets `title: { absolute }` (home.metaTitle) gets the full
+ * SERP width because Next appends no " — Weathervio" to it, so asserting the suffix-reserving
+ * budget here would demand a clamp production does not apply. See titleBudgetFor().
  */
 
 const LONG_PLACES = ["Jining (Shandong)", "Mianzhu, Deyang, Sichuan", "Al Shamkhah City", "San Cristóbal de las Casas"];
@@ -55,7 +59,7 @@ describe("per-place <title> width", () => {
       for (const key of keys) {
         for (const city of LONG_PLACES) {
           const out = ps(lang, key, { ...VARS, city, region: city, name: city });
-          if (titleWidth(out) <= TITLE_BODY_BUDGET) continue;
+          if (titleWidth(out) <= titleBudgetFor(key)) continue;
           // Over budget is allowed ONLY when there is nothing left to cut.
           const hasTail = SEPARATORS.some((s) => out.includes(s));
           if (hasTail) offenders.push(`${lang}/${key} (${titleWidth(out)}) "${out}"`);
@@ -69,7 +73,7 @@ describe("per-place <title> width", () => {
     for (const lang of LANGS) {
       for (const key of keys) {
         const out = ps(lang, key, { ...VARS, city: LONG_PLACES[1], region: LONG_PLACES[1], name: LONG_PLACES[1] });
-        expect(clampTitle(out), `${lang}/${key}`).toBe(out);
+        expect(clampTitle(out, titleBudgetFor(key)), `${lang}/${key}`).toBe(out);
       }
     }
   });

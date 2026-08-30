@@ -27,7 +27,7 @@ import { AlertsCard } from "@/components/dashboard/AlertsCard";
 import { CopilotRecommendations } from "@/components/copilot/CopilotRecommendations";
 import type { Forecast, GeoPlace } from "@/lib/types";
 
-export function CityLiveCards({ forecast, place }: { forecast: Forecast; place: GeoPlace }) {
+export function CityLiveCards({ forecast, place, label }: { forecast: Forecast; place: GeoPlace; label?: string }) {
   const [mounted, setMounted] = useState(false);
   const reduce = useReducedMotion();
   useEffect(() => {
@@ -45,10 +45,17 @@ export function CityLiveCards({ forecast, place }: { forecast: Forecast; place: 
     show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.4, ease: [0.2, 0.8, 0.2, 1] as const } },
   };
 
+  // These cards restate five values the page's SSR fact tiles already show (UV, wind, humidity,
+  // pressure, visibility) — deliberately, because each adds what a single number cannot: the
+  // day's wind low/high and gusts, the dew point behind the humidity, the 3h barometric
+  // tendency, today's visibility range, the UV dial and its sun-protection advice. What made the
+  // repeat read as a bug was that the UV card DISAGREED with the tile (see lib/weather/uv-scale);
+  // with that fixed the two are a summary and its detail. Labelling the region says so to
+  // assistive tech, which otherwise meets the same six metric names twice with nothing between.
   return (
     <CityLocationProvider place={place}>
       <StaleForecastProvider stale={{ forecast, ts: 0 }} retry={() => {}}>
-        <motion.div className="space-y-4" variants={container} initial="hidden" animate="show">
+        <motion.section aria-label={label} className="space-y-4" variants={container} initial="hidden" animate="show">
           {/* Air-quality + UV + the core metric gauges. */}
           <motion.div variants={item} className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <AirQualityCard />
@@ -84,7 +91,7 @@ export function CityLiveCards({ forecast, place }: { forecast: Forecast; place: 
           <motion.div variants={item}>
             <StatsChart />
           </motion.div>
-        </motion.div>
+        </motion.section>
       </StaleForecastProvider>
     </CityLocationProvider>
   );

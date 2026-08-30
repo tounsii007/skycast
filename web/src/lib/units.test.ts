@@ -179,11 +179,11 @@ describe("dewPoint", () => {
 describe("aqiBand", () => {
   it("buckets by US AQI breakpoints", () => {
     expect(aqiBand(50).label).toBe(aqiBand(0).label); // band 0 boundary inclusive
-    expect(aqiBand(51).color).toBe("#ffd24c"); // band 1
-    expect(aqiBand(150).color).toBe("#ff9f43"); // band 2 upper edge
-    expect(aqiBand(200).color).toBe("#ff5d6c"); // band 3 upper edge
-    expect(aqiBand(300).color).toBe("#b06cff"); // band 4 upper edge
-    expect(aqiBand(400).color).toBe("#d96073"); // band 5 hazardous
+    expect(aqiBand(51).color).toBe("var(--color-mod)"); // band 1
+    expect(aqiBand(150).color).toBe("var(--color-warn)"); // band 2 upper edge
+    expect(aqiBand(200).color).toBe("var(--color-bad)"); // band 3 upper edge
+    expect(aqiBand(300).color).toBe("var(--color-extreme)"); // band 4 upper edge
+    expect(aqiBand(400).color).toBe("var(--color-hazard)"); // band 5 hazardous
   });
   it("localizes the label and falls back to English for unknown locales", () => {
     expect(aqiBand(10, "zzz").label).toBe(aqiBand(10, "en").label);
@@ -192,11 +192,11 @@ describe("aqiBand", () => {
 
 describe("uvBand", () => {
   it("buckets by WHO UV breakpoints", () => {
-    expect(uvBand(2).color).toBe("#38e08a"); // low edge
-    expect(uvBand(5).color).toBe("#ffd24c"); // moderate edge
-    expect(uvBand(7).color).toBe("#ff9f43"); // high edge
-    expect(uvBand(10).color).toBe("#ff5d6c"); // very high edge
-    expect(uvBand(11).color).toBe("#b06cff"); // extreme
+    expect(uvBand(2).color).toBe("var(--color-good)"); // low edge
+    expect(uvBand(5).color).toBe("var(--color-mod)"); // moderate edge
+    expect(uvBand(7).color).toBe("var(--color-warn)"); // high edge
+    expect(uvBand(10).color).toBe("var(--color-bad)"); // very high edge
+    expect(uvBand(11).color).toBe("var(--color-extreme)"); // extreme
   });
 });
 
