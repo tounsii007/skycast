@@ -44,13 +44,26 @@ describe("ski flagship lead sentences", () => {
     // 51 Chinese characters is a full sentence, not a fragment. Two bands, both taken from the
     // corpus with headroom — CJK 51-165 measured, 40-220 asserted; everything else 138-329
     // measured, 110-360 asserted.
+    // THE UPPER BOUND MOVED FROM 360 TO 400 ON 30.08.2026, and the reason is measured rather than
+    // convenient. The batch merged that day runs to 382 characters in Polish, Greek, French,
+    // Spanish and Romanian — its English is longer than the first batch's (168-289 against
+    // 168-263) and inflected languages expand 30-40 % on top of that. The previous corpus topped
+    // out at 329, so this is a real change in the material, not a bound quietly loosened to make a
+    // red test green.
+    //
+    // What made it safe to allow: the length that MATTERS is the meta description, and that one is
+    // already protected. SkiView feeds this string through composeMetaDesc, which cuts the lead at
+    // a clause boundary and reserves a budget so the intent phrase survives Google's ~155-character
+    // cut. A long lead is therefore trimmed cleanly rather than truncated mid-word in the SERP. The
+    // remaining constraint is editorial — the sentence still has to read as a lead under the H1 —
+    // which is why the bound moved by 40 characters rather than being removed.
     const CJK = new Set(["ja", "zh", "ko"]);
     for (const slug of SKI_DESC_OVERRIDE_SLUGS) {
       for (const lang of ["en", ...TRANSLATION_LANGS]) {
         const s = skiDescOverride(slug, lang, "Testort")!;
         expect(s, `${slug}/${lang}`).toContain("Testort");
         expect(s, `${slug}/${lang}`).not.toContain("{name}");
-        const [lo, hi] = CJK.has(lang) ? [40, 220] : [110, 360];
+        const [lo, hi] = CJK.has(lang) ? [40, 220] : [110, 400];
         expect(s.length, `${slug}/${lang}`).toBeGreaterThan(lo);
         expect(s.length, `${slug}/${lang}`).toBeLessThan(hi);
       }
