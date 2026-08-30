@@ -14,10 +14,15 @@
 // warming trend's slope per decade, its total change, and its first and last year, which appear
 // TWICE over between the trend panel and the FAQ.
 //
-// WHAT IS LEFT. The largest single omission is `degreeDaysNormal`: heating, cooling and growing
-// degree days, averaged per year over the baseline, computed on every request and rendered
-// nowhere. Alongside it: `biggestSwing` (the widest single-day range in the record), `coldestDay`
-// (the lowest daily MAXIMUM — the day that never warmed up), `anomalyClass`, and `trend.r2`.
+// WHAT IS LEFT: `biggestSwing` (the widest single-day range in the record), `coldestDay` (the lowest
+// daily MAXIMUM — the day that never warmed up), `anomalyClass`, and `trend.r2`.
+//
+// This paragraph used to open with "the largest single omission is `degreeDaysNormal`: heating,
+// cooling and growing degree days, AVERAGED PER YEAR over the baseline". That description was wrong
+// and it is what sank the family built on it — the figure is period-matched to the reference year's
+// elapsed months, so it is year-to-date, not annual. The wrong sentence is left named here rather
+// than silently deleted, because it was in this header for a day and anyone who read it in that
+// window carries the same misunderstanding.
 //
 // THE TREND FAMILY READS r2 AND NOTHING ELSE. The slope and the total change are already on the
 // page twice, so a sentence repeating either would be the duplication this file exists to remove,
@@ -25,13 +30,11 @@
 // statement, and it is the one the page never makes — a place whose record is dominated by
 // variability and a place whose record is dominated by trend can print the identical slope.
 //
-// WHY `load` DOES NOT FIRE FOR TEMPERATE EUROPE. A heating-degree-day rule of "cooling is
-// negligible" is true for London, Dublin, Hamburg, Oslo, Warsaw and several hundred more at once —
-// one sentence handed to a continent, which is the exact failure the campaign is undoing. The
-// kinds therefore sit at the ends and in the genuinely two-season middle: deep winters (hdd ≥
-// 4000), cooling-dominated climates (≥ 55 % of the load), and places carrying BOTH a real heating
-// and a real cooling season. Temperate Europe stays silent here and is described by the other four
-// families instead.
+// THE `load` FAMILY IS GONE. It read the degree days and is removed; the reasoning sits at the type
+// union below. What survives from designing it is the constraint every remaining family still obeys:
+// a rule that fires for a whole continent at once hands one sentence to hundreds of pages with only
+// the digits moving, which is the failure this campaign exists to undo. Thresholds belong at the
+// ends of a distribution, not across its middle.
 //
 // `anomalyClass` IS DELIBERATELY UNUSED. It classifies the reference year against the baseline
 // distribution, and the reference year is the same year for every city on Earth — in a warm year
