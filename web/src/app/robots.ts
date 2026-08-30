@@ -6,8 +6,9 @@ import { SITE_URL } from "@/lib/site";
 // for model training. They honor robots.txt, so a blanket Disallow makes them back off within days
 // and frees a large share of the frontend/SSR load at NO cost in real visitors. The nginx aibots
 // throttle stays as a backstop for any that ignore this. NOTE: `Applebot-Extended` is the
-// AI-TRAINING agent — distinct from `Applebot` (search), which is ALLOWED and rate-limited instead;
-// see the Applebot note below. Allowing the search agent never implies allowing this one.
+// AI-TRAINING agent and belongs here on its own merits, independently of what the SEARCH agent
+// `Applebot` is doing in its own group below — that one has been allowed, throttled and blocked in
+// turn, and none of those moves ever implied anything about this one.
 //
 // NO GOOGLE AGENT BELONGS IN THIS LIST — standing operator decision, 2026-08-21. `Google-Extended`
 // was removed from it, and `Google-CloudVertexBot` is whitelisted in nginx's $heavy_bot rather than
@@ -51,23 +52,20 @@ const AI_CRAWLERS = [
   "Webzio-Extended",
 ];
 
-// Applebot — Apple's SEARCH crawler (Siri, Spotlight, Safari suggestions), ALLOWED again by
-// operator decision on 2026-08-26. It had been disallowed outright because it was the heaviest load
-// source on the server by a wide margin: 44,060 requests in a single day, 3.5× Googlebot's volume.
+// Applebot — Apple's SEARCH crawler (Siri, Spotlight, Safari suggestions). BLOCKED by operator
+// decision on 2026-08-31, after allowed-and-uncapped (08-26), 30r/m (08-27) and 15r/m (08-30).
 //
-// Its $block_ua 403 was dropped on 2026-08-19, but the Disallow here was the half that still bound,
-// because it is the half Apple READS: it obeyed and fell to ~6 requests/day, so lifting the 403
-// alone changed nothing for a week.
+// It gets its own group rather than joining AI_CRAWLERS because it is not one: what stops here is
+// a search listing, not a training corpus. In the 32 hours before the block it fetched 55.149
+// distinct URLs.
 //
-// Deliberately NO crawlDelay — a non-standard directive Apple does not document as supported. The
-// enforced cap is deploy/nginx.conf's `applebot` limit_req zone, re-applied at both content
-// locations on 2026-08-27 at 30r/m: the uncapped regime (67,506 requests and 5.7 GB in 14 hours,
-// 79% of all bot traffic) doubled Googlebot's mean HTML response time from 0.46–0.61 s to 1.16 s
-// while the box swapped. Allow stays Allow — a throttle, not a return to the 2026-08-16 block.
+// TWO HALVES, and they must move together. The enforced half is the 403 in deploy/nginx.conf's
+// $block_ua; this is the half Apple READS, and it is the one that decides whether it comes back.
+// On 2026-08-19 only the 403 was dropped while this still said Disallow — Apple stayed at ~6
+// requests/day for a week and returned only when 08-26 re-opened this line. Expect the same
+// asymmetry now: the block takes effect in days, a re-open is not instant.
 //
-// A named user-agent group REPLACES the "*" group for that agent, so this rule has to restate the
-// /api/ and /search? disallows. Applebot-Extended is a DIFFERENT agent (AI training) and stays in
-// AI_CRAWLERS above — allowing search never implied allowing training.
+// Deliberately NO crawlDelay — a non-standard directive Apple does not document as supported.
 
 // The paths every ALLOWED crawler is kept out of. Shared so the "*" group and the named Applebot
 // group cannot drift apart — a named group replaces "*" entirely, so whatever is missing here is
@@ -111,8 +109,9 @@ const BLOCKED_SEO_CRAWLERS = [
  *    (no SEO value + upstream rate limits) and the query-driven /search utility.
  *  • AI-training crawlers (AI_CRAWLERS): fully disallowed — see the note above; big resource relief,
  *    no traffic loss. The remaining SEARCH engines (Googlebot/Bingbot/DuckDuckGo) keep the `*` rule.
- *  • Applebot: allowed and uncapped — see the note above it. Its own group exists only because a
- *    named group replaces "*", so the shared disallows have to be restated for it.
+ *  • Applebot: disallowed since 2026-08-31 — see the note above it. Its own group exists because a
+ *    named group replaces "*" for that agent, which is exactly what makes a single line here able
+ *    to shut Apple out without touching anyone else.
  *  • BLOCKED_SEO_CRAWLERS: backlink-index crawlers, disallowed for the same reason as AI_CRAWLERS —
  *    full-tree walks that send no visitors — see the note on that list.
  *
@@ -131,11 +130,13 @@ export default function robots(): MetadataRoute.Robots {
         disallow: "/",
       },
       {
-        // Named group — so it must repeat SHARED_DISALLOW; Apple reads THIS group and ignores "*".
-        // No crawlDelay: uncapped by operator decision, see the note above.
+        // Named group — Apple reads THIS one and ignores "*". BLOCKED by operator decision on
+        // 2026-08-31; the enforced half is the 403 in deploy/nginx.conf's $block_ua, this is the
+        // half Apple itself reads and the one that decides whether it comes back. Both must move
+        // together: on 2026-08-19 only the 403 was dropped and Apple stayed away for a week,
+        // because a Disallow here outlives any change to the enforcement.
         userAgent: "Applebot",
-        allow: "/",
-        disallow: SHARED_DISALLOW,
+        disallow: "/",
       },
       {
         userAgent: BLOCKED_SEO_CRAWLERS,
