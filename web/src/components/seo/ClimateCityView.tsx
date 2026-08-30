@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { viewPath, withLangPrefix } from "@/lib/seo/view-path";
 import { resolveCityLooseAny } from "@/lib/seo/resolve-city-server";
 import { getClimateCached } from "@/lib/seo/climate-cached";
 import { hasClimateData } from "@/lib/seo/climate-quality";
 import type { ClimateRecord } from "@/lib/climate";
+import type { City } from "@/lib/world-cities";
 import { tempColor, fmtNum } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
@@ -15,7 +17,7 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
-import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
+import { cityDataRobotsLang, citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { climateCityParagraph } from "@/lib/seo/climate-city-facts";
 import { FaqList } from "@/components/seo/FaqList";
@@ -31,6 +33,29 @@ const round = (n: number) => Math.round(n);
 const monthsShort = (bcp: string) => Array.from({ length: 12 }, (_, m) => new Date(Date.UTC(2001, m, 1)).toLocaleDateString(bcp, { month: "short", timeZone: "UTC" }));
 const monthsLong = (bcp: string) => Array.from({ length: 12 }, (_, m) => new Date(Date.UTC(2001, m, 1)).toLocaleDateString(bcp, { month: "long", timeZone: "UTC" }));
 const fmtDateLoc = (iso: string, bcp: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+/** A place's canonical path in `view`, already carrying the page language — the exact shape every
+ *  link and every JSON-LD node here needs. `null` propagates from viewPath: a place with no
+ *  publishable slug gets no link at all, never a path with a hole where its slug should be. */
+const pathIn = (view: string, place: City, lang: PageLang, sub?: string): string | null => {
+  const p = viewPath(view, place, sub);
+  return p && withLangPrefix(p, lang);
+};
+
+/**
+ * Robots for a place whose canonical URL we cannot name.
+ *
+ * viewPath() answers null when the resolved place carries no publishable slug — the shape that put
+ * `https://weathervio.com/climate/`, the HUB, into /climate/369490429's canonical tag on
+ * 29.08.2026, because slugify("桂城街道") is the empty string (732,909 inhabitants, indexable, in
+ * the sitemap, pointing at a directory page). Every canonical we could still emit there names
+ * SOMEONE ELSE's page, so this page names none and leaves the index; `follow` keeps it a normal,
+ * crawlable page for the visitor already on it. Not a 404 — the place, its ERA5 series and the
+ * resolver hit are all real, only the URL is unstateable. Unreachable on stored data (all
+ * 7,391,669 place rows carry a slug matching ^[a-z0-9][a-z0-9-]*$, counted 29.08.2026); this is
+ * the guard for a LIVE-GEOCODED place, which has no slug column behind it at all.
+ */
+const NO_URL_ROBOTS: Metadata["robots"] = { index: false, follow: true };
 
 /** Page metadata for /climate/<city> in `lang`. Indexable pages emit a gated hreflang cluster; a
  *  language with no native copy canonicalises onto the English URL (hasClimateCityLocale). */
@@ -49,18 +74,30 @@ export async function climateCityMetadata(slug: string, lang: PageLang): Promise
   const cityLoc = localizedCity(r.city.name, lang);
   const title = p("climate.city.metaTitle", { city: cityLoc });
   const description = p("climate.city.metaDesc", { city: cityLoc, country });
-  const enPath = `/climate/${citySlug(r.city)}`;
+  // THE path, from the RESOLVED place through the one shared rule (lib/seo/view-path), which takes
+  // the store's CANONICAL slug — the curated exonym the sitemap lists. This was
+  // `/climate/${slugify(r.city.name)}`, and the request slug never enters it: /climate/munich
+  // declared /climate/munchen canonical while the sitemap advertises /climate/munich (same for
+  // nuremberg → nurnberg, and every other DACH/exonym city). The hreflang cluster below is built
+  // from this same path — 35 entries (x-default + en + 33 languages) — so the wrong URL also went
+  // out 35 times as a CRAWL instruction on top of the one canonical.
+  const enPath = viewPath("climate", r.city);
   const translated = lang !== "en" && hasClimateCityLocale(lang);
-  const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
+  const canonical = enPath ? `${SITE_URL}${withLangPrefix(enPath, translated ? lang : "en")}` : null;
   const clim = await getClimateCached(r.city.lat, r.city.lon, new Date().getUTCFullYear());
-  const robots = cityDataRobotsLang(r.city, hasClimateData(clim), lang);
+  const robots = enPath ? cityDataRobotsLang(r.city, hasClimateData(clim), lang) : NO_URL_ROBOTS;
   const images = ogCityImage(cityLoc, country, lang, title, { kind: "climate", cc: r.city.countryCode });
   return {
     title,
     description,
     robots,
-    alternates: robots ? { canonical } : { canonical, languages: cityHreflang(localizedHreflang(enPath, SITE_URL, hasClimateCityLocale), r.city) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "website", images },
+    // No canonical at all rather than one that names the hub — see NO_URL_ROBOTS.
+    alternates: enPath && canonical
+      ? robots
+        ? { canonical }
+        : { canonical, languages: cityHreflang(localizedHreflang(enPath, SITE_URL, hasClimateCityLocale), r.city) }
+      : undefined,
+    openGraph: { title, description, ...(canonical ? { url: canonical } : {}), siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
   };
 }
@@ -81,22 +118,34 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
 
   const year = new Date().getUTCFullYear();
   const clim = await getClimateCached(city.lat, city.lon, year);
-  const cSlug = citySlug(city);
+  // The three URLs this page names, built ONCE per request from the RESOLVED place by the same rule
+  // the canonical uses (lib/seo/view-path) — `slug` is the REQUEST segment and answers on every
+  // alias the 17.08. glyph migration left behind, so it must not reach a link either: a page that
+  // canonicalises to /climate/munich while linking onward to /best-time-to-visit/munchen just moves
+  // the duplicate one hop down. All three are null together (both views take the bare city slug),
+  // so a place with no publishable slug simply drops the links instead of pointing at a hub.
+  const selfHref = pathIn("climate", city, lang);
+  const futureHref = pathIn("climate", city, lang, "future");
+  const bestTimeHref = pathIn("best-time-to-visit", city, lang);
   // Same-city cross-links (climate/future · best-time-to-visit) share the 50k gate with this page;
   // link them only where indexable so a sub-threshold (noindex) climate page doesn't chain onward.
   const secondaryIndexable = citySecondaryIndexableLang(city, lang);
 
   // No ERA5 data → graceful fallback (never a 404 on a transient upstream failure).
   if (!clim || !hasClimateData(clim)) {
-    const fbLd = jsonLdScript([
-      trailLd([{ name: p("climate.city.home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: p("climate.city.crumb"), url: `${prefix}/climate/${cSlug}` }]),
-      placeLd(city, prefix),
-      webPageLd({ path: `${prefix}/climate/${cSlug}`, name: p("climate.city.h1", { city: cityLoc, country }), description: p("climate.city.metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
-    ]);
+    // No self URL ⇒ no breadcrumb leaf and no WebPage node: both would have to name the /climate
+    // hub, and the page is noindex there anyway (NO_URL_ROBOTS).
+    const fbLd = selfHref
+      ? jsonLdScript([
+          trailLd([{ name: p("climate.city.home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: p("climate.city.crumb"), url: selfHref }]),
+          placeLd(city, prefix),
+          webPageLd({ path: selfHref, name: p("climate.city.h1", { city: cityLoc, country }), description: p("climate.city.metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
+        ])
+      : null;
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
         <SetPagePlace name={city.name} countryCode={city.countryCode} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
+        {fbLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />}
         <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
           <Link href={prefix || "/"} className="transition hover:text-ink">{p("climate.city.home")}</Link>
           <span className="mx-1.5 opacity-40">/</span>
@@ -110,7 +159,9 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
         </header>
         <div className="flex flex-wrap gap-2">
           <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.forecast")}</Link>
-          <Link href={`${prefix}/best-time-to-visit/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.bestTime")}</Link>
+          {bestTimeHref && (
+            <Link href={bestTimeHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.bestTime")}</Link>
+          )}
         </div>
       </div>
     );
@@ -223,22 +274,29 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       a: p("climate.city.faq.warmerA", { city: cityLoc, firstYear: trend.firstYear, slope: num(trend.slopePerDecade, 2), total: num(trend.totalChange, 1) }),
     }] : []),
   ];
-  const ld = jsonLdScript([
-    trailLd([{ name: p("climate.city.home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: p("climate.city.crumb"), url: `${prefix}/climate/${cSlug}` }]),
-    placeLd(city, prefix),
-    webPageLd({ path: `${prefix}/climate/${cSlug}`, name: p("climate.city.h1", { city: cityLoc, country }), description: p("climate.city.metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
-    datasetLd({
-      name: p("climate.city.metaTitle", { city: cityLoc }),
-      description: p("climate.city.metaDesc", { city: cityLoc, country }),
-      path: `${prefix}/climate/${cSlug}`,
-      temporalCoverage: "P10Y",
-      spatialPlace: `${cityLoc}, ${country}`,
-      variables: dsVars(lang, ["Average air temperature (°C)", "Monthly precipitation (mm)"]),
-      dateModified: new Date().toISOString(),
-      inLanguage: bcp,
-    }),
-    faqLd(faqs),
-  ]);
+  // One stamp for the whole document — the WebPage and Dataset nodes each minted their own, so the
+  // two nodes of a single page could disagree by a millisecond.
+  const dateModified = new Date().toISOString();
+  // Same rule as the fallback branch: without a self URL the breadcrumb leaf, the WebPage and the
+  // Dataset would all have to name the /climate hub. Place + FAQ carry no path, so they still ship.
+  const ld = selfHref
+    ? jsonLdScript([
+        trailLd([{ name: p("climate.city.home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: p("climate.city.crumb"), url: selfHref }]),
+        placeLd(city, prefix),
+        webPageLd({ path: selfHref, name: p("climate.city.h1", { city: cityLoc, country }), description: p("climate.city.metaDesc", { city: cityLoc, country }), dateModified, inLanguage: bcp }),
+        datasetLd({
+          name: p("climate.city.metaTitle", { city: cityLoc }),
+          description: p("climate.city.metaDesc", { city: cityLoc, country }),
+          path: selfHref,
+          temporalCoverage: "P10Y",
+          spatialPlace: `${cityLoc}, ${country}`,
+          variables: dsVars(lang, ["Average air temperature (°C)", "Monthly precipitation (mm)"]),
+          dateModified,
+          inLanguage: bcp,
+        }),
+        faqLd(faqs),
+      ])
+    : jsonLdScript([placeLd(city, prefix), faqLd(faqs)]);
 
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
@@ -327,8 +385,8 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
           <p className="mt-3 text-sm text-ink-soft">
             {p("climate.city.trend", { city: cityLoc, firstYear: trend.firstYear, slope: `${trend.slopePerDecade >= 0 ? "+" : ""}${num(trend.slopePerDecade, 2)}`, total: `${trend.totalChange >= 0 ? "+" : ""}${num(trend.totalChange, 1)}`, years: trend.lastYear - trend.firstYear, lastYear: trend.lastYear })}
           </p>
-          {secondaryIndexable && (
-            <Link href={`${prefix}/climate/${cSlug}/future`} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-veil px-3.5 py-1.5 text-xs font-semibold text-ink ring-1 ring-veil-strong transition hover:bg-veil-strong">
+          {secondaryIndexable && futureHref && (
+            <Link href={futureHref} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-veil px-3.5 py-1.5 text-xs font-semibold text-ink ring-1 ring-veil-strong transition hover:bg-veil-strong">
               {p("climate.city.projected", { city: cityLoc })}
             </Link>
           )}
@@ -343,16 +401,27 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{p("climate.city.moreFor", { city: cityLoc })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          {secondaryIndexable && (
-            <Link href={`${prefix}/climate/${cSlug}/future`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.change2050")}</Link>
+          {secondaryIndexable && futureHref && (
+            <Link href={futureHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.change2050")}</Link>
           )}
           <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.forecast")}</Link>
-          {secondaryIndexable && (
-            <Link href={`${prefix}/best-time-to-visit/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.bestTime")}</Link>
+          {secondaryIndexable && bestTimeHref && (
+            <Link href={bestTimeHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.bestTime")}</Link>
           )}
         </div>
       </section>
-      <NearbyInView city={city} lang={lang} hrefFor={(c) => `${prefix}/climate/${citySlug(c)}`} />
+      {/* Each neighbour's climate URL comes from ITS OWN place record, by the same rule as this
+          page's canonical — the strip used to link `/climate/${slugify(name)}`, so a Munich page
+          sent Googlebot to /climate/munchen, an alias the sitemap does not list and this very fix
+          canonicalises away. `indexable` is the component's own default gate plus the path check:
+          it runs on every candidate, so a place that cannot name a URL leaves the strip BEFORE
+          hrefFor is asked for one (which is what makes the assertion below sound). */}
+      <NearbyInView
+        city={city}
+        lang={lang}
+        indexable={(c) => citySecondaryIndexable(c) && viewPath("climate", c) !== null}
+        hrefFor={(c) => pathIn("climate", c, lang)!}
+      />
       <AdInArticle />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />

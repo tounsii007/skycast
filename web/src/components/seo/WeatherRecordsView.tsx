@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { cache } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { countryName, countrySlug, citySlug } from "@/lib/seo/place-format";
+import { countryName, countrySlug } from "@/lib/seo/place-format";
+import { viewPath } from "@/lib/seo/view-path";
 import { countryCodeForSlug, topCitiesOf } from "@/lib/db/seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { getBriefsSparse } from "@/lib/forecast-server";
@@ -27,7 +28,19 @@ import { Flag } from "@/components/ui/Flag";
 export const RECORDS_N = 50;
 const round = (n: number) => Math.round(n);
 
-type Scored = { name: string; slug: string; temp: number; wind: number; precip: number; code: number };
+/**
+ * A ranked city plus THE two URLs this page names for it, resolved ONCE per country.
+ *
+ * `path`/`climatePath` replace a bare `slug: citySlug(c)` — i.e. slugify(name) — which is a
+ * DIFFERENT page for every curated-exonym city. Measured live on 30.08.2026, /weather-records/germany
+ * shipped `https://weathervio.com/weather/germany/munchen` in its ItemList; that URL answers 200 and
+ * canonicalises to /weather/germany/munich, so the one structured list Google reads off this page
+ * named an alias of every DACH city in it. The chips underneath had the same slug in /climate/…
+ *
+ * `null` where the place has no publishable URL (see lib/seo/view-path): the row still counts for
+ * the extremes and the summary — those are text — it just stops being a link.
+ */
+type Scored = { name: string; path: string | null; climatePath: string | null; temp: number; wind: number; precip: number; code: number };
 
 // Per-request-memoised ranking fetch (React cache) so generateMetadata and the page share ONE
 // fetch; the underlying getBriefsSparse is additionally Redis-cached per country (rank:<cc>), so
@@ -41,7 +54,11 @@ export const getScored = cache(async (cc: string): Promise<Scored[]> => {
     return cities
       .map((c, i) => {
         const b = briefs[i];
-        return b ? { name: c.name, slug: citySlug(c), temp: b.temperature, wind: b.windSpeed, precip: b.precipProbMax, code: b.weatherCode } : null;
+        // Both paths come from the RESOLVED place record, and both are built here — inside the
+        // React-cached, per-country fetch — so the render below reuses them instead of rebuilding
+        // 50 × 2 paths (cityPath alone costs 13.1 us a call: a fresh Intl.DisplayNames per country
+        // slug; node 25, measured 30.08.2026).
+        return b ? { name: c.name, path: viewPath("weather", c), climatePath: viewPath("climate", c), temp: b.temperature, wind: b.windSpeed, precip: b.precipProbMax, code: b.weatherCode } : null;
       })
       .filter((x): x is Scored => x !== null);
   } catch {
@@ -141,7 +158,9 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
   ];
   const ld = jsonLdScript([
     trailLd([{ name: p("records.home"), url: prefix || "/" }, { name: country, url: `${prefix}/country/${cs}` }, { name: p("records.crumb"), url: `${prefix}/weather-records/${cs}` }]),
-    itemListLd(p("records.h1", { country }), ranked.map((r) => ({ name: r.name, url: `${prefix}/weather/${cs}/${r.slug}` })), "", "Descending"),
+    // A place with no publishable URL leaves the ItemList rather than contributing a url-less (or,
+    // worse, hub-pointing) entry — the ranking above still counts it.
+    itemListLd(p("records.h1", { country }), ranked.flatMap((r) => (r.path ? [{ name: r.name, url: `${prefix}${r.path}` }] : [])), "", "Descending"),
     countryLd(cc),
     webPageLd({ path: `${prefix}/weather-records/${cs}`, name: p("records.h1", { country }), description: p("records.metaDesc", { country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     datasetLd({
@@ -181,17 +200,19 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
 
       <section className="rounded-3xl glass p-5" aria-label={p("records.byTemp")}>
         <h2 className="mb-3 text-sm font-semibold text-ink">{p("records.byTemp")}</h2>
+        {/* Every row of this ranking IS a link (RecordsRanking keys on href), so a place without a
+            publishable URL is filtered out BEFORE the slice — the list keeps its 20 entries. */}
         <RecordsRanking
           ariaLabel={p("records.byTemp")}
           min={coldest.temp}
           max={hottest.temp}
-          rows={ranked.slice(0, 20).map((r, i) => ({
+          rows={ranked.filter((r) => r.path).slice(0, 20).map((r, i) => ({
             city: localizedCity(r.name, lang),
             cc,
             cond: conditionLabel(weatherInfo(r.code).kind, lang),
             temp: r.temp,
             tempLabel: `${num(r.temp)}°`,
-            href: `${prefix}/weather/${cs}/${r.slug}`,
+            href: `${prefix}${r.path}`,
             rankLabel: num(i + 1),
           }))}
         />
@@ -201,8 +222,8 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
         <h2 className="text-sm font-semibold text-ink">{p("records.allTime")}</h2>
         <p className="mt-1 text-sm text-ink-soft">{p("records.allTimeIntro")}</p>
         <div className="mt-3 flex flex-wrap gap-2">
-          {ranked.slice(0, 12).map((r) => (
-            <Link key={r.slug} href={`${prefix}/climate/${r.slug}`} className="inset-surface inline-flex items-center gap-1.5 rounded-full pointer-coarse:min-h-11 px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:text-ink hover:ring-1 hover:ring-brand/30"><Flag code={cc} className="-ms-0.5" />{localizedCity(r.name, lang)}</Link>
+          {ranked.filter((r) => r.climatePath).slice(0, 12).map((r) => (
+            <Link key={r.climatePath} href={`${prefix}${r.climatePath}`} className="inset-surface inline-flex items-center gap-1.5 rounded-full pointer-coarse:min-h-11 px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:text-ink hover:ring-1 hover:ring-brand/30"><Flag code={cc} className="-ms-0.5" />{localizedCity(r.name, lang)}</Link>
           ))}
         </div>
       </section>

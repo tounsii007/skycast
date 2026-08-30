@@ -21,7 +21,7 @@ import { aqiBand, fmtNum } from "@/lib/units";
 import { pollutantLevel, AQ_COLORS } from "@/lib/seo/fact-levels";
 import { ACCENTS, tint } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
-import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -50,7 +50,9 @@ function verdict(pm25: number, lang: PageLang): { label: string; color: string }
   return { label: aht(lang, "verdictHigh"), color: ACCENTS.bad };
 }
 
-export async function AirQualityHistory({ city, lang, slug }: { city: City; lang: PageLang; slug: string[] }) {
+// `slug` (the requested segments) is still accepted for route parity but deliberately NOT read:
+// every URL this page publishes about itself is derived from the RESOLVED `city`.
+export async function AirQualityHistory({ city, lang }: { city: City; lang: PageLang; slug: string[] }) {
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cityName = localizedCity(city.name, lang);
@@ -58,10 +60,18 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
   // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
   const cityLabel = cityLabelWithRegion(cityName, city, lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
-  const path = `/air-quality-history/${slug.join("/")}`;
+  // Built ONCE and reused by the breadcrumb crumb below, which rebuilt it: cityPath() costs
+  // 13.1 us per call (a fresh Intl.DisplayNames per country slug; node 25, measured 30.08.2026).
   const weatherHref = `${prefix}${cityPath(city)}`;
-  const airHref = `${prefix}/air-quality/${slug.join("/")}`;
-  const pollenHref = `${prefix}/pollen/${slug.join("/")}`;
+  // ONE canonical path per render for this page AND for the two same-place sibling links below —
+  // all three were assembled from the REQUEST segments before, so a superseded or mis-cased slug
+  // declared ITSELF canonical while the city rung above it already named the resolved place. It
+  // now carries the language prefix too, so the three `${prefix}${path}` concatenations the LD
+  // block did per render are gone. null ⇒ no publishable URL for this place; the url-bearing
+  // nodes and the affected links are dropped rather than aimed at a guess.
+  const path = viewPagePath("air-quality-history", city, prefix);
+  const airHref = viewPagePath("air-quality", city, prefix);
+  const pollenHref = viewPagePath("pollen", city, prefix);
   // The same-city cross-vertical chips point at 50k verticals (air-quality / pollen), so gate them
   // with the secondary predicate; the sibling comparison mesh (other cities' air-quality-history,
   // a micro-niche vertical) is filtered with the 300k micro-niche gate below.
@@ -79,7 +89,7 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{aht(lang, "h1", { city: cityLabel, country })}</h1>
         <p className="mt-3 text-sm text-ink-dim">{aht(lang, "unavailable")}</p>
         <div className="mt-4 flex flex-wrap gap-2">
-          {secondaryIndexable && (
+          {airHref && secondaryIndexable && (
             <Link href={airHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "moreForAir")}</Link>
           )}
           <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "moreForWeather")}</Link>
@@ -144,21 +154,21 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
   const ld = jsonLdScript([
     trailLd([
       { name: aht(lang, "moreForWeather"), url: prefix || "/" },
-      { name: cityName, url: `${prefix}${cityPath(city)}` },
-      { name: aht(lang, "breadcrumb"), url: `${prefix}${path}` },
+      { name: cityName, url: weatherHref },
+      { name: aht(lang, "breadcrumb"), url: path },
     ]),
     placeLd(city, prefix),
-    webPageLd({ path: `${prefix}${path}`, name: aht(lang, "h1", { city: cityLabel, country }), description: aht(lang, "metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }),
-    datasetLd({
+    path ? webPageLd({ path, name: aht(lang, "h1", { city: cityLabel, country }), description: aht(lang, "metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
+    path ? datasetLd({
       name: aht(lang, "metaTitle", { city: cityLabel }),
       description: aht(lang, "metaDesc", { city: cityName, country }),
-      path: `${prefix}${path}`,
+      path,
       temporalCoverage: `${h.startDate}/${h.endDate}`,
       spatialPlace: `${cityName}, ${country}`,
       variables: dsVars(lang, ["PM2.5 annual mean (µg/m³)", "PM10 annual mean (µg/m³)", "Nitrogen dioxide NO₂ (µg/m³)", "Ozone O₃ (µg/m³)", "Monthly PM2.5 climatology", "Hour-of-day PM2.5 profile"]),
       dateModified: updatedIso,
       inLanguage: bcp,
-    }),
+    }) : null,
     faqLd([
       { q: aht(lang, "faqQ1", { city: cityName }), a: trendSentence ?? summary },
       { q: aht(lang, "faqQ2", { city: cityName }), a: `${worst} — ${aht(lang, "lPm25")} ${fmtNum(round1(h.monthly[(h.worstMonth ?? 1) - 1].pm25 ?? pm25), bcp)} µg/m³.` },
@@ -371,11 +381,11 @@ export async function AirQualityHistory({ city, lang, slug }: { city: City; lang
         <h2 className="text-sm font-semibold text-ink">{aht(lang, "hMethod")}</h2>
         <p className="mt-2 text-xs text-ink-soft">{aht(lang, "methodText")}</p>
         <div className="mt-3 flex flex-wrap gap-2">
-          {secondaryIndexable && (
+          {airHref && secondaryIndexable && (
             <Link href={airHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "moreForAir")}</Link>
           )}
           <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "moreForWeather")}</Link>
-          {secondaryIndexable && (
+          {pollenHref && secondaryIndexable && (
             <Link href={pollenHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "moreForPollen")}</Link>
           )}
         </div>

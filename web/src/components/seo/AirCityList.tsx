@@ -6,7 +6,7 @@
 import Link from "next/link";
 import { Flag } from "@/components/ui/Flag";
 import { localizedCity } from "@/lib/place-i18n";
-import { cityWeatherPath } from "@/lib/slug";
+import { viewPath } from "@/lib/seo/view-path";
 import { aqiBand, fmtNum } from "@/lib/units";
 import { pollenRank, RANK_COLOR } from "@/lib/seo/pollen-rank";
 import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
@@ -18,6 +18,13 @@ export interface AirCityItem {
   lat: number;
   lon: number;
   brief: AirBrief | null;
+  /** The store's canonical slug + shadow fields of the RESOLVED place — the caller feeds this
+   *  list from topCitiesOf(), i.e. real DB rows, so the URL below can name the same page the
+   *  sitemap lists instead of re-slugifying the display name. Optional only because a caller may
+   *  hand over a coordinate-only place; such a row simply gets no link. */
+  slug?: string;
+  shadowed?: boolean;
+  region?: string;
 }
 
 export function AirCityList({
@@ -37,9 +44,16 @@ export function AirCityList({
   const bcp = BCP47[lang];
   const rows = items
     .map((c) => {
-      const base = cityWeatherPath(c.name, c.countryCode);
-      if (!base) return null; // unresolvable slug → skip (never emit a broken href)
-      return { ...c, href: `${prefix}${base.replace("/weather/", `/${kind}/`)}`, label: localizedCity(c.name, lang) };
+      // The neighbour's URL comes from ITS OWN place record, through the one shared rule
+      // (lib/seo/view-path) — the store slug first, the slugified name only as a fallback. This
+      // used to be cityWeatherPath(name, cc) = slugify(name) unconditionally, which is a DIFFERENT
+      // page for every curated-exonym city. Measured live 30.08.2026: /air-quality/germany/berlin
+      // offered /air-quality/germany/munchen and /air-quality/germany/nurnberg, and both of those
+      // answer 200 while canonicalising to /air-quality/germany/munich and …/nuremberg — twelve
+      // chips per page, on every air-quality and pollen page in 34 languages.
+      const path = viewPath(kind, c);
+      if (!path) return null; // no publishable URL → skip (never emit a broken href)
+      return { ...c, href: `${prefix}${path}`, label: localizedCity(c.name, lang) };
     })
     .filter((r): r is NonNullable<typeof r> => r !== null);
   if (!rows.length) return null;

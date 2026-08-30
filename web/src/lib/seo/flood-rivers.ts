@@ -468,15 +468,37 @@ export const RIVERS: RiverEntry[] = [
 
 const BY_KEY = new Map(RIVERS.map((r) => [`${r.country}/${r.slug}`, r]));
 
+/**
+ * A resolved curated river. Still a `City` — every consumer that takes a place keeps working —
+ * PLUS the curated country slug its route is built from.
+ *
+ * That field used to be dropped on the floor, and dropping it is why the page could not rebuild its
+ * own URL and fell back to echoing the request path: `/flood-risk/Turkey/Sakarya` answered 200 with
+ * a mixed-case self-canonical and 70 hreflang entries aimed at it (measured 2026-08-29). Deriving
+ * the slug from `countryCode` instead is not an option — for 4 of the 96 river countries and 9 of
+ * the 385 entries the hand-written slug differs from countrySlugFromCode() (TR "turkey" vs
+ * "turkiye", MM "myanmar" vs "myanmar-burma", CD "dr-congo" vs "congo-kinshasa", BA
+ * "bosnia-and-herzegovina" vs "bosnia-herzegovina"), and the hand-written one is what riverPaths()
+ * ships in the sitemap.
+ */
+export interface RiverPlace extends City {
+  /** RiverEntry.country — the country segment of the river's canonical URL. */
+  countrySlugOverride: string;
+}
+
 /** Resolve a /flood-risk|/river-weather/<country>/<river> slug to a river "place" (a City whose
  *  name is the river's name, anchored at its gauge). Returns null when the slug is not a named
  *  river, so the route falls through to the generic city resolver. Pop is set above the index
- *  threshold so the page is indexable when it carries real discharge. */
-export function resolveRiverPlace(slug: string[]): City | null {
+ *  threshold so the page is indexable when it carries real discharge.
+ *
+ *  The lookup is case-insensitive, so the CANONICAL pair must come from the register (see
+ *  `countrySlugOverride`), never from the segments the visitor happened to send. Feed the result to
+ *  riverViewPath() in lib/seo/view-path. */
+export function resolveRiverPlace(slug: string[]): RiverPlace | null {
   if (slug.length !== 2) return null;
   const r = BY_KEY.get(`${slug[0].toLowerCase()}/${slug[1].toLowerCase()}`);
   if (!r) return null;
-  return { name: r.name, countryCode: r.countryCode, lat: r.lat, lon: r.lon, pop: 500_000, slug: r.slug };
+  return { name: r.name, countryCode: r.countryCode, lat: r.lat, lon: r.lon, pop: 500_000, slug: r.slug, countrySlugOverride: r.country };
 }
 
 /** All named-river paths for a view ("flood-risk" | "river-weather"), for the sitemap. */

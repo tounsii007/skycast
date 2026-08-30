@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { City } from "@/lib/world-cities";
-import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
+import { countryName, cityPath } from "@/lib/seo/place-format";
 import { getDayHistoryCached } from "@/lib/seo/history-day-server";
 import { classifyHistoryDate } from "@/lib/history-day";
 import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
@@ -13,7 +13,7 @@ import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { histStr, hasHistoryLocale } from "@/lib/seo/history-locales";
 import { ogCityImage } from "@/lib/seo/og-url";
-import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { HistoryDayViz } from "@/components/seo/HistoryDayViz";
@@ -67,8 +67,17 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
   const num = (n: number) => fmtNum(n, bcp, { maximumFractionDigits: 0 });
   const cityLoc = localizedCity(city.name, lang);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
-  const histPath = `${prefix}${cityPath(city).replace("/weather/", "/weather-history/")}`;
+  // The /weather leaf of the RESOLVED place, built ONCE: the crumb, the breadcrumb link and the
+  // forecast chip below reuse it instead of calling cityPath() again — it cost 13.1 us a call here,
+  // five times per render (a fresh Intl.DisplayNames per country slug; node 25, 30.08.2026).
+  const weatherHref = `${prefix}${cityPath(city)}`;
+  const histPath = weatherHref.replace("/weather/", "/weather-history/");
   const dPath = `${prefix}${datePath(city, date)}`;
+  // /climate is a BARE-SLUG view, so it does not follow the catch-all rewrite above: its URL is the
+  // store's canonical slug, which for a curated exonym is not slugify(name). This chip was
+  // `/climate/${citySlug(city)}`; measured live on 30.08.2026, /weather/germany/munich offered
+  // /climate/munchen while the sitemap advertises /climate/munich. null ⇒ the chip is dropped.
+  const climateHref = viewPagePath("climate", city, prefix);
   const cls = classifyHistoryDate(date);
   const day = cls.kind === "ok" ? await getDayHistoryCached(city.lat, city.lon, date) : null;
 
@@ -76,7 +85,7 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
     <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
       <Link href={prefix || "/"} className="transition hover:text-ink">{s("home")}</Link>
       <span className="mx-1.5 opacity-40">/</span>
-      <Link href={`${prefix}${cityPath(city)}`} className="transition hover:text-ink">{cityLoc}</Link>
+      <Link href={weatherHref} className="transition hover:text-ink">{cityLoc}</Link>
       <span className="mx-1.5 opacity-40">/</span>
       <Link href={histPath} className="transition hover:text-ink">{s("crumb")}</Link>
       <span className="mx-1.5 opacity-40">/</span>
@@ -109,7 +118,7 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
   ];
 
   const ld = jsonLdScript([
-    trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: histPath }, { name: shortD(date, bcp), url: dPath }]),
+    trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: histPath }, { name: shortD(date, bcp), url: dPath }]),
     placeLd(city, prefix),
     webPageLd({ path: dPath, name: s("dateMetaTitle", { city: cityLoc, date: pretty(date, bcp) }), description: s("dateMetaDesc", { city: cityLoc, country, date: pretty(date, bcp) }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     datasetLd({
@@ -159,10 +168,10 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
           {citySecondaryIndexableLang(city, lang) && (
             <>
               <Link href={histPath} className="inset-surface rounded-full px-3 py-1.5 text-xs font-medium text-brand transition hover:text-ink">{s("dateLink12mo")}</Link>
-              <Link href={`${prefix}/climate/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("dateLinkClimate")}</Link>
+              {climateHref && <Link href={climateHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("dateLinkClimate")}</Link>}
             </>
           )}
-          <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("dateLinkForecast")}</Link>
+          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("dateLinkForecast")}</Link>
         </div>
       </section>
       <FaqList faqs={faqs} lang={lang} />

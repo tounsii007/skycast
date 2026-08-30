@@ -15,7 +15,7 @@ import { getAirExtCached } from "@/lib/seo/air-cached";
 import { AIR_WORLD_POOL, POLLEN_CC, oneCountryEach } from "@/lib/air-city-pool";
 import { tint } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
-import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -49,7 +49,9 @@ const TYPE_ICON: Record<(typeof TYPES)[number], LucideIcon> = {
   alder: TreePine,
 };
 
-export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang; slug: string[] }) {
+// `slug` (the requested segments) is still accepted for route parity but deliberately NOT read:
+// every URL this page publishes about itself is derived from the RESOLVED `city`.
+export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug: string[] }) {
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cityName = localizedCity(city.name, lang);
@@ -57,8 +59,15 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
   // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
   const cityLabel = cityLabelWithRegion(cityName, city, lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
+  // Built ONCE and reused by the breadcrumb crumb below, which rebuilt it: cityPath() costs
+  // 13.1 us per call (a fresh Intl.DisplayNames per country slug; node 25, measured 30.08.2026).
   const weatherHref = `${prefix}${cityPath(city)}`;
-  const aqiHref = `${prefix}/air-quality/${slug.join("/")}`;
+  // ONE canonical path per render for this page AND for the air-quality sibling link below — both
+  // were assembled from the REQUEST segments before, so a superseded or mis-cased slug declared
+  // ITSELF canonical while the city rung above it already named the resolved place. null ⇒ no
+  // publishable URL for this place; the url-bearing nodes and the link are dropped, not guessed.
+  const path = viewPagePath("pollen", city, prefix);
+  const aqiHref = viewPagePath("air-quality", city, prefix);
 
   // Shared per-request fetch (see air-cached) — generateMetadata already probed this and
   // noindexed the page when unavailable/out-of-coverage; no second upstream call here.
@@ -145,7 +154,11 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
   } catch {
     listBriefs = [];
   }
-  const toItem = (c: { name: string; countryCode: string; lat: number; lon: number }, i: number): AirCityItem => ({ name: c.name, countryCode: c.countryCode, lat: c.lat, lon: c.lon, brief: listBriefs[i] ?? null });
+  // The country rows come from topCitiesOf() — real store rows — so their canonical slug + shadow
+  // flags ride along to AirCityList, which builds the chip URL from them. Dropping them here is
+  // what left that list re-slugifying the display name. The world pool carries no slug (curated
+  // name+coords only), so those stay undefined and keep their own fallback.
+  const toItem = (c: { name: string; countryCode: string; lat: number; lon: number; slug?: string; shadowed?: boolean; region?: string }, i: number): AirCityItem => ({ name: c.name, countryCode: c.countryCode, lat: c.lat, lon: c.lon, slug: c.slug, shadowed: c.shadowed, region: c.region, brief: listBriefs[i] ?? null });
   const countryItems = countrySrc.map((c, i) => toItem(c, i));
   const worldItems = worldSrc.map((c, i) => toItem(c, countrySrc.length + i));
 
@@ -224,18 +237,18 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
   const ld = jsonLdScript([
     trailLd([
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
-      { name: cityName, url: `${prefix}${cityPath(city)}` },
-      { name: ps(lang, "pollen.breadcrumb"), url: `${prefix}/pollen/${slug.join("/")}` },
+      { name: cityName, url: weatherHref },
+      { name: ps(lang, "pollen.breadcrumb"), url: path },
     ]),
     placeLd(city, prefix),
-    webPageLd({ path: `${prefix}/pollen/${slug.join("/")}`, name: ps(lang, "pollen.h1", { city: cityLabel, country }), description: ps(lang, "pollen.metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: BCP47[lang] }),
+    path ? webPageLd({ path, name: ps(lang, "pollen.h1", { city: cityLabel, country }), description: ps(lang, "pollen.metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: BCP47[lang] }) : null,
     // Dataset LD (parity with /climate) — only when real pollen data exists (outside
     // CAMS-Europe the page is noindexed, so no empty dataset is ever claimed).
-    ...(hasData
+    ...(hasData && path
       ? [datasetLd({
           name: ps(lang, "pollen.metaTitle", { city: cityLabel }),
           description: ps(lang, "pollen.metaDesc", { city: cityName, country }),
-          path: `${prefix}/pollen/${slug.join("/")}`,
+          path,
           temporalCoverage: `${updatedIso}/${new Date(Date.parse(updatedIso) + 4 * 864e5).toISOString()}`,
           spatialPlace: `${cityName}, ${country}`,
           variables: dsVars(lang, ["Grass pollen (grains/m³)", "Birch pollen (grains/m³)", "Alder pollen (grains/m³)", "Mugwort pollen (grains/m³)", "Ragweed pollen (grains/m³)", "Olive pollen (grains/m³)", "Pollen risk level"]),
@@ -417,7 +430,7 @@ export async function Pollen({ city, lang, slug }: { city: City; lang: PageLang;
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
           {/* Air-quality sibling shares the 50k gate: link only where indexable (no noindex→noindex chain). */}
-          {citySecondaryIndexableLang(city, lang) && (
+          {aqiHref && citySecondaryIndexableLang(city, lang) && (
             <Link href={aqiHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.airQuality")}</Link>
           )}
         </div>

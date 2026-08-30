@@ -7,7 +7,8 @@
 import type { Metadata } from "next";
 import type { City } from "@/lib/world-cities";
 import { SITE_URL } from "@/lib/site";
-import { citySlug, countryName, cityPath } from "@/lib/seo/place-format";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { viewPath, withLangPrefix } from "@/lib/seo/view-path";
 import { localizedHreflang, selfHreflang, BCP47 } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityDataRobotsLang } from "@/lib/seo/robots";
@@ -47,10 +48,21 @@ export function heatClassKey(hotDaysFuture: number, tropicalNightsFuture: number
   return "veryHigh";
 }
 
-/** Site-relative EN path for a sub-page (the hreflang x-default + canonical base). */
-export const subPathEn = (seg: SubSeg, slug: string): string => `/climate/${slug}/${seg}`;
-/** Language-prefixed path (en → bare). */
-export const subPath = (seg: SubSeg, slug: string, lang: string): string => (lang === "en" ? "" : `/${lang}`) + subPathEn(seg, slug);
+/**
+ * Robots for a place whose canonical URL we cannot name.
+ *
+ * The path builder answers null when the resolved place carries no publishable slug — the shape
+ * that put `https://weathervio.com/climate/`, the HUB, into /climate/369490429's canonical tag on
+ * 29.08.2026, because slugify("桂城街道") is the empty string. Every candidate canonical in that
+ * situation names SOMEONE ELSE's page, so the page names none and drops out of the index instead;
+ * `follow` keeps it a normal, crawlable page for the visitor who is already on it. Not a 404: the
+ * place is real, its data is real, and the resolver found it — only its URL is unstateable.
+ *
+ * Unreachable on stored data (all 7,391,669 place rows carry a slug matching ^[a-z0-9][a-z0-9-]*$,
+ * counted 29.08.2026) — this is the guard for a LIVE-GEOCODED place, which carries whatever the
+ * geocoder returned and no slug column at all.
+ */
+const NO_URL_ROBOTS: Metadata["robots"] = { index: false, follow: true };
 
 /** Localised <title> — the visible H1 doubles as the SEO title (fully translated). */
 function pageTitle(seg: SubSeg, city: City, lang: string): string {
@@ -70,44 +82,65 @@ function pageTitle(seg: SubSeg, city: City, lang: string): string {
  * `lead` (the projection-filled summary) becomes the meta description when available.
  */
 export function projectionMetadata(seg: SubSeg, city: City, hasData: boolean, lang: string, lead?: string): Metadata {
-  const slug = citySlug(city);
+  const enCountry = countryName(city.countryCode);
   const title = clampTitle(pageTitle(seg, city, lang));
   // The lead is a full body paragraph, so it routinely overran the snippet — measured live at
   // 241 characters on /climate/<city>/heat-risk and 234 on …/future. clampMeta cuts at a word
   // boundary; Google cuts mid-word.
-  const desc = clampMeta((hasData && lead) || `${title} — ${countryName(city.countryCode)}.`);
-  const canonical = `${SITE_URL}${subPath(seg, slug, lang)}`;
-  const enPath = subPathEn(seg, slug);
-  const robots = cityDataRobotsLang(city, hasData, lang);
-  const languages = robots ? undefined : cityHreflang(localizedHreflang(enPath, SITE_URL, hasClimateLocale), city);
+  const desc = clampMeta((hasData && lead) || `${title} — ${enCountry}.`);
+  // THE path, from the RESOLVED place through the one shared rule (lib/seo/view-path), which takes
+  // the store's CANONICAL slug — the curated exonym the sitemap lists (München → "munich").
+  // This was `/climate/${slugify(city.name)}/${seg}`, so all four sub-pages of every exonym city
+  // canonicalised onto "munchen"/"nurnberg" URLs that appear in no sitemap — and since the hreflang
+  // cluster is built from the SAME path, each page repeated that wrong URL 35 times as a crawl
+  // instruction rather than once as a canonical.
+  const enPath = viewPath("climate", city, seg);
+  const canonical = enPath ? `${SITE_URL}${withLangPrefix(enPath, lang)}` : null;
+  const robots = enPath ? cityDataRobotsLang(city, hasData, lang) : NO_URL_ROBOTS;
+  const languages = robots || !enPath ? undefined : cityHreflang(localizedHreflang(enPath, SITE_URL, hasClimateLocale), city);
   const ogLocale = BCP47[lang as keyof typeof BCP47]?.replace("-", "_");
+  // One card per request: the identical call sat in both openGraph and twitter.
+  const images = ogCityImage(city.name, enCountry, undefined, undefined, { kind: "climate", cc: city.countryCode });
   return {
     title,
     description: desc,
     robots,
-    alternates: languages ? { canonical, languages } : { canonical, languages: selfHreflang(canonical, SITE_URL) },
-    openGraph: { title, description: desc, url: canonical, siteName: "Weathervio", type: "article", ...(ogLocale ? { locale: ogLocale } : {}), images: ogCityImage(city.name, countryName(city.countryCode), undefined, undefined, { kind: "climate", cc: city.countryCode }) },
-    twitter: { card: "summary_large_image", title, description: desc, images: ogCityImage(city.name, countryName(city.countryCode), undefined, undefined, { kind: "climate", cc: city.countryCode }) },
+    // No canonical at all rather than one that names the hub — see NO_URL_ROBOTS.
+    alternates: canonical ? (languages ? { canonical, languages } : { canonical, languages: selfHreflang(canonical, SITE_URL) }) : undefined,
+    openGraph: { title, description: desc, ...(canonical ? { url: canonical } : {}), siteName: "Weathervio", type: "article", ...(ogLocale ? { locale: ogLocale } : {}), images },
+    twitter: { card: "summary_large_image", title, description: desc, images },
   };
 }
 
 /** JSON-LD for a sub-page: breadcrumb → place → WebPage → Dataset → FAQ, localised + lang-pathed. */
 export function projectionLd(seg: SubSeg, city: City, h1: string, description: string, faqs: Array<{ q: string; a: string }>, variables: string[], lang: string): string {
   const country = countryName(city.countryCode);
-  const slug = citySlug(city);
-  const path = subPath(seg, slug, lang);
-  const p = lang === "en" ? "" : `/${lang}`;
   const d = getClimateDict(lang);
+  // The SAME rule as the canonical, so the trail's leaf and the page's canonical are one URL. They
+  // were not: crumb 2 is cityPath(), which already preferred the store slug (/weather/germany/
+  // munich), while crumb 3 and the leaf came from slugify(name) (/climate/munchen) — two identities
+  // for one place inside one BreadcrumbList, the same shape measured on /de/uv-index/turkey/elmal.
+  // Both are null together (`seg` is a constant, always-safe segment), so one guard covers them:
+  // with no publishable slug a breadcrumb / WebPage / Dataset node would have to name the /climate
+  // HUB, which is worse than shipping no node. Place + FAQ carry no path, so they still go out.
+  const enClimate = viewPath("climate", city);
+  const enPath = viewPath("climate", city, seg);
+  if (!enClimate || !enPath) return jsonLdScript([placeLd(city), faqLd(faqs)]);
+  const path = withLangPrefix(enPath, lang);
+  const p = lang === "en" ? "" : `/${lang}`;
+  // One stamp for the whole document — webPageLd and datasetLd each minted their own, so the two
+  // nodes of a single page could disagree by a millisecond.
+  const dateModified = new Date().toISOString();
   const navFor = (s: SubSeg) => (s === "future" ? d.nav.overview : s === "temperature-change" ? d.nav.temperature : s === "heat-risk" ? d.nav.heatRisk : d.nav.rainfall);
   return jsonLdScript([
     trailLd([
       { name: d.nav.home, url: `${p}/` },
       { name: localizedCity(city.name, lang), url: `${p}${cityPath(city)}` },
-      { name: d.nav.climate, url: `${p}/climate/${slug}` },
+      { name: d.nav.climate, url: withLangPrefix(enClimate, lang) },
       { name: navFor(seg), url: path },
     ]),
     placeLd(city),
-    webPageLd({ path, name: h1, description, dateModified: new Date().toISOString(), inLanguage: lang }),
+    webPageLd({ path, name: h1, description, dateModified, inLanguage: lang }),
     datasetLd({
       // h1 and description reach this function ALREADY localized (the caller builds them from
       // the climate dictionary) — the node was re-stating both in English right next to them.
@@ -117,7 +150,7 @@ export function projectionLd(seg: SubSeg, city: City, h1: string, description: s
       temporalCoverage: `${BASELINE_PERIOD.startYear}/${FUTURE_PERIOD.endYear}`,
       spatialPlace: `${localizedCity(city.name, lang)}, ${localizedCountry(city.countryCode, lang, country)}`,
       variables: dsVars(lang, variables),
-      dateModified: new Date().toISOString(),
+      dateModified,
       inLanguage: lang,
     }),
     faqLd(faqs),

@@ -5,6 +5,7 @@ import { resolveCityLooseAny } from "@/lib/seo/resolve-city-server";
 import { getClimateRiskCached } from "@/lib/seo/climate-risk-cached";
 import { hasRiskData } from "@/lib/climate-projection";
 import { climateRiskCityMetadata } from "@/lib/seo/climate-risk-meta";
+import { placeSlug } from "@/lib/seo/view-path";
 import { ClimateRiskProfile, ClimateRiskFallback } from "@/components/seo/ClimateRiskProfile";
 
 // Localized per-city twin: /<lang>/climate-risk/<city>. Renders the profile in the route language;
@@ -36,6 +37,10 @@ export default async function LocalizedClimateRiskCityPage({ params }: Props) {
   const r = await resolveCityLooseAny([slug]);
   if (!r) notFound();
   const brief = await getClimateRiskCached(r.city.lat, r.city.lon);
-  if (!hasRiskData(brief)) return <ClimateRiskFallback city={r.city} slug={slug} lang={lang} />;
-  return <ClimateRiskProfile city={r.city} slug={slug} brief={brief} lang={lang} />;
+  // The RESOLVED place's canonical slug, not the requested one — see the English twin: the profile
+  // spends this on its onward /climate/<slug> and /best-time-to-visit/<slug> links, so an alias
+  // request used to seed two more alias URLs. Request segment only where there is no store slug.
+  const canonicalSlug = placeSlug(r.city) ?? slug;
+  if (!hasRiskData(brief)) return <ClimateRiskFallback city={r.city} slug={canonicalSlug} lang={lang} />;
+  return <ClimateRiskProfile city={r.city} slug={canonicalSlug} brief={brief} lang={lang} />;
 }

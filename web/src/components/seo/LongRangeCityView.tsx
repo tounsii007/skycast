@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
+import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityLoose, topCitiesOf } from "@/lib/db/seo";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { cityDataRobotsLang, citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
@@ -15,7 +15,7 @@ import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { lrStr, hasLongRangeLocale } from "@/lib/seo/longrange-locales";
 import { ogCityImage } from "@/lib/seo/og-url";
-import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { Flag } from "@/components/ui/Flag";
 import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
@@ -83,11 +83,21 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   const num = (n: number) => fmtNum(n, bcp, { maximumFractionDigits: 0 });
   const cityLoc = localizedCity(city.name, lang);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
-  const path = `${prefix}${cityPath(city).replace("/weather/", "/long-range-forecast/")}`;
+  // The /weather leaf of the RESOLVED place, built ONCE: this page's own path, both crumbs and the
+  // two sibling chips below rewrite this one string instead of calling cityPath() again — it cost
+  // 13.1 us a call here, seven times per render (a fresh Intl.DisplayNames per country slug;
+  // node 25, measured 30.08.2026).
+  const weatherHref = `${prefix}${cityPath(city)}`;
+  const path = weatherHref.replace("/weather/", "/long-range-forecast/");
+  // /climate is a BARE-SLUG view, so it does not follow the catch-all rewrite above: its URL is the
+  // store's canonical slug, which for a curated exonym is not slugify(name). This chip was
+  // `/climate/${citySlug(city)}`; measured live on 30.08.2026, /weather/germany/munich offered
+  // /climate/munchen while the sitemap advertises /climate/munich. null ⇒ the chip is dropped.
+  const climateHref = viewPagePath("climate", city, prefix);
 
   if (!lr) {
     const fbLd = jsonLdScript([
-      trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: path }]),
+      trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: path }]),
       placeLd(city, prefix),
       webPageLd({ path, name: s("fallbackH1", { city: cityLoc }), description: s("metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     ]);
@@ -129,7 +139,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
     ...(lr.outlook.length && outlookMean != null ? [{ q: s("faqQ3", { city: cityLoc }), a: s("faqA3", { city: cityLoc, mean: num(outlookMean) }) }] : []),
   ];
   const ld = jsonLdScript([
-    trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: path }]),
+    trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: path }]),
     placeLd(city, prefix),
     webPageLd({ path, name: s("h1", { city: cityLoc }), description: s("metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     faqLd(faqs),
@@ -145,7 +155,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
         <Link href={prefix || "/"} className="transition hover:text-ink">{s("home")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <Link href={`${prefix}${cityPath(city)}`} className="transition hover:text-ink">{cityLoc}</Link>
+        <Link href={weatherHref} className="transition hover:text-ink">{cityLoc}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="text-ink-soft">{s("crumb")}</span>
       </nav>
@@ -185,11 +195,11 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{s("moreTitle", { city: cityLoc })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkForecast")}</Link>
+          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkForecast")}</Link>
           {secondaryIndexable && (
             <>
-              <Link href={`${prefix}/climate/${citySlug(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkClimate")}</Link>
-              <Link href={`${prefix}${cityPath(city).replace("/weather/", "/weather-history/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkHistory")}</Link>
+              {climateHref && <Link href={climateHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkClimate")}</Link>}
+              <Link href={weatherHref.replace("/weather/", "/weather-history/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkHistory")}</Link>
             </>
           )}
         </div>

@@ -20,7 +20,7 @@ import { SolarDayCurve, type SolarCurvePoint } from "@/components/seo/SolarDayCu
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
-import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -64,7 +64,9 @@ function Tile({ label, value, unit, color, big }: { label: string; value: string
   );
 }
 
-export async function SolarWeather({ city, lang, slug }: { city: City; lang: PageLang; slug: string[] }) {
+// `slug` (the requested segments) is still accepted for route parity but deliberately NOT read:
+// every URL this page publishes about itself is derived from the RESOLVED `city`.
+export async function SolarWeather({ city, lang }: { city: City; lang: PageLang; slug: string[] }) {
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cityName = localizedCity(city.name, lang);
@@ -72,9 +74,16 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
   // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
   const cityLabel = cityLabelWithRegion(cityName, city, lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
+  // Built ONCE and reused by the breadcrumb crumb below, which rebuilt it: cityPath() costs
+  // 13.1 us per call (a fresh Intl.DisplayNames per country slug; node 25, measured 30.08.2026).
   const weatherHref = `${prefix}${cityPath(city)}`;
   const proHref = `${prefix}/professional-weather`;
-  const path = `${prefix}/solar-weather/${slug.join("/")}`;
+  // ONE canonical path per render, built from the RESOLVED place: the breadcrumb leaf, the WebPage
+  // @id/url and the Dataset url below all reuse this value. It was assembled from the REQUEST
+  // segments before, so a superseded or mis-cased slug declared ITSELF canonical while the city
+  // rung above it already named the resolved place. null ⇒ no publishable URL for this place in
+  // this view; the url-bearing nodes are then dropped rather than aimed at a guess.
+  const path = viewPagePath("solar-weather", city, prefix);
   const n1 = (v: number) => fmtNum(v, bcp, { maximumFractionDigits: 1 });
 
   // Shared per-request fetch (see solar-cached) — generateMetadata already probed this and
@@ -213,12 +222,12 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
   const ld = jsonLdScript([
     trailLd([
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
-      { name: cityName, url: `${prefix}${cityPath(city)}` },
+      { name: cityName, url: weatherHref },
       { name: ps(lang, "solar.breadcrumb"), url: path },
     ]),
     placeLd(city, prefix),
-    webPageLd({ path, name: ps(lang, "solar.h1", { city: cityLabel, country }), description: ps(lang, "solar.metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }),
-    datasetLd({
+    path ? webPageLd({ path, name: ps(lang, "solar.h1", { city: cityLabel, country }), description: ps(lang, "solar.metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
+    path ? datasetLd({
       name: ps(lang, "solar.metaTitle", { city: cityLabel }),
       description: ps(lang, "solar.metaDesc", { city: cityName, country }),
       path,
@@ -227,7 +236,7 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
       variables: dsVars(lang, ["Global horizontal irradiance GHI (W/m²)", "Direct normal irradiance DNI (W/m²)", "Diffuse horizontal irradiance (W/m²)", "Global tilted irradiance GTI (W/m²)", "PV specific yield (kWh/kWp)", "Sunshine duration (h)"]),
       dateModified: updatedIso,
       inLanguage: bcp,
-    }),
+    }) : null,
     faqLd(faqs),
   ]);
 
@@ -512,10 +521,10 @@ export async function SolarWeather({ city, lang, slug }: { city: City; lang: Pag
             { label: tstr(lang, "page.hourlyTitle"), href: `${weatherHref}/hourly` },
             ...(secondaryIndexable
               ? [
-                  { label: ps(lang, "common.airQuality"), href: `${prefix}${cityPath(city).replace("/weather/", "/air-quality/")}` },
-                  { label: ps(lang, "common.pollenForecast"), href: `${prefix}${cityPath(city).replace("/weather/", "/pollen/")}` },
-                  { label: tstr(lang, "page.floodRiskTitle"), href: `${prefix}${cityPath(city).replace("/weather/", "/flood-risk/")}` },
-                  { label: tstr(lang, "page.riverWeatherTitle"), href: `${prefix}${cityPath(city).replace("/weather/", "/river-weather/")}` },
+                  { label: ps(lang, "common.airQuality"), href: weatherHref.replace("/weather/", "/air-quality/") },
+                  { label: ps(lang, "common.pollenForecast"), href: weatherHref.replace("/weather/", "/pollen/") },
+                  { label: tstr(lang, "page.floodRiskTitle"), href: weatherHref.replace("/weather/", "/flood-risk/") },
+                  { label: tstr(lang, "page.riverWeatherTitle"), href: weatherHref.replace("/weather/", "/river-weather/") },
                 ]
               : []),
             { label: ps(lang, "solar.proBoardLink"), href: proHref },

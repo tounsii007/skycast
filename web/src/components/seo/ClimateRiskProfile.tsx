@@ -4,7 +4,8 @@
 // crawlable. Data: multi-model CMIP6 consensus (see climate-projection-server).
 import Link from "next/link";
 import type { City } from "@/lib/world-cities";
-import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
+import { countryName, cityPath } from "@/lib/seo/place-format";
+import { withLangPrefix } from "@/lib/seo/view-path";
 import { citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { topCitiesOf, topWorldCities } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
@@ -12,7 +13,7 @@ import { trendDirection, trendMagnitude, type RiskMetric } from "@/lib/climate-p
 import type { ClimateRiskBrief } from "@/lib/climate-projection-server";
 import { crt, fillCr, type CrStrings } from "@/lib/seo/climate-risk-i18n";
 import { METRIC_GROUPS, fmtMetric, riskColor, senseBadgeClass, senseLabel, stripeColor } from "@/lib/seo/climate-risk-labels";
-import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -28,6 +29,25 @@ import { HoverTip } from "@/components/ui/chart-tooltip";
 
 const signed = (n: number, digits = 0) => `${n >= 0 ? "+" : "−"}${Math.abs(n).toFixed(digits)}`;
 const inLang = (lang: string) => (BCP47 as Record<string, string>)[lang] ?? lang ?? "en";
+
+/**
+ * The publishable chips of a place list: each place with THE one URL of it in this view,
+ * de-duplicated ON that URL.
+ *
+ * One pass, one viewPagePath() per place. The world pool previously slugged every place TWICE —
+ * once as the de-dup key, once again in the JSX for the href — and de-duplicated on
+ * slugify(name) while linking a different spelling. /climate-risk/<slug> is a single-segment
+ * view, so two places sharing a slug are ONE page; the URL is the only honest identity to
+ * de-dup on. A place with no publishable slug gets no chip at all (see viewPagePath's null note).
+ */
+function riskChips(list: readonly City[], prefix: string): Array<{ c: City; href: string }> {
+  const byHref = new Map<string, { c: City; href: string }>();
+  for (const c of list) {
+    const href = viewPagePath("climate-risk", c, prefix);
+    if (href !== null && !byHref.has(href)) byHref.set(href, { c, href });
+  }
+  return Array.from(byHref.values());
+}
 
 /** Localized "the X model" / "an N-model consensus" phrase, shared by prose + FAQ. */
 function modelPhrase(t: CrStrings, brief: ClimateRiskBrief): string {
@@ -52,25 +72,37 @@ export function climateRiskFaqs(city: City, brief: ClimateRiskBrief, lang: strin
   ];
 }
 
-export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { city: City; slug: string; brief: ClimateRiskBrief; lang?: string }) {
+export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: City; /** No longer read: every URL below comes from the RESOLVED `city`, never from the request. */ slug: string; brief: ClimateRiskBrief; lang?: string }) {
   const t = crt(lang);
-  const prefix = lang && lang !== "en" && lang !== "en-US" ? `/${lang}` : "";
+  // One prefix rule for the file. The local copy of it (`lang !== "en" && lang !== "en-US"`) was a
+  // second spelling of withLangPrefix's, and two spellings of one rule is how a canonical and the
+  // links beside it drift apart. An empty path yields the bare prefix — "" for en/en-US.
+  const prefix = withLangPrefix("", lang);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   // This view addressed the reader in their language and then named the city in the raw store
   // spelling throughout — heading, lead, FAQ, breadcrumb rung and JSON-LD alike ("首页 > Beijing
   // > 气候风险"). One localized name, used everywhere the city is DISPLAYED. The `others` filter
   // below still compares store names, and the Dataset node still describes itself in English.
   const cityLoc = localizedCity(city.name, lang);
-  // Onward internal-linking pools — both use the single-slug /climate-risk/<citySlug> form the
-  // route (`[slug]`) and the hub resolve, NOT the multi-segment cityPath used by catch-all views.
-  const others = (await topCitiesOf(city.countryCode, 16)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
+  // EVERY URL of this document, computed ONCE and spent everywhere it is named. cityPath() calls
+  // countrySlugFromCode(), which builds a fresh Intl.DisplayNames for any code outside the four
+  // pinned ones — it sat at three call sites here (breadcrumb rung 2, the visible breadcrumb, the
+  // forecast chip) and three more in the fallback, i.e. up to six ICU objects per render for one
+  // answer. The self path had three call sites of its own (breadcrumb leaf, WebPage, Dataset).
+  const cityHref = `${prefix}${cityPath(city)}`;
+  const selfHref = viewPagePath("climate-risk", city, prefix);
+  // climate + best-time-to-visit are single-segment views of the SAME place, so all three paths
+  // stand or fall on one placeSlug — but each is asked for by name, so a future change to the
+  // URL shape of one of them cannot silently ride along on another's.
+  const climateHref = viewPagePath("climate", city, prefix);
+  const bestTimeHref = viewPagePath("best-time-to-visit", city, prefix);
+  // Onward internal-linking pools — single-slug /climate-risk/<slug>, the form the route
+  // (`[slug]`) and the hub resolve, NOT the multi-segment cityPath used by catch-all views.
+  const others = riskChips((await topCitiesOf(city.countryCode, 16)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12), prefix);
   const worldPool = (await topWorldCities(48)).filter((c) => c.countryCode !== city.countryCode);
-  const world = Array.from(
-    new Map(
-      Array.from({ length: Math.min(12, worldPool.length) }, (_, i) => worldPool[Math.floor((i * worldPool.length) / 12)])
-        .filter((c): c is City => !!c)
-        .map((c) => [citySlug(c), c] as const),
-    ).values(),
+  const world = riskChips(
+    Array.from({ length: Math.min(12, worldPool.length) }, (_, i) => worldPool[Math.floor((i * worldPool.length) / 12)]).filter((c): c is City => !!c),
+    prefix,
   );
   const byKey = new Map(brief.metrics.map((m) => [m.key, m]));
   const warming = brief.warming;
@@ -115,22 +147,34 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
 
   const home = tstr(lang, "nav.home");
   const faqs = climateRiskFaqs(city, brief, lang);
-  const ld = jsonLdScript([
-    trailLd([{ name: home, url: `${prefix}/` }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: t.crumb, url: `${prefix}/climate-risk/${citySlug(city)}` }]),
-    placeLd(city, prefix),
-    webPageLd({ path: `${prefix}/climate-risk/${citySlug(city)}`, name: fillCr(t.h1, { city: cityLoc, country }), description: fillCr(t.metaDesc, { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: inLang(lang) }),
-    datasetLd({
-      name: fillCr(t.metaTitle, { city: cityLoc }),
-      description: fillCr(t.metaDesc, { city: cityLoc, country }),
-      path: `${prefix}/climate-risk/${citySlug(city)}`,
-      temporalCoverage: `${brief.baselinePeriod.start}/${brief.futurePeriod.end}`,
-      spatialPlace: `${cityLoc}, ${country}`,
-      variables: dsVars(lang, ["Hot days (≥30 °C)", "Extreme-heat days (≥35 °C)", "Tropical nights (≥20 °C)", "Heat-stress days (≥30 °C, ≥60% RH)", "Frost days", "Precipitation (mm)", "Consecutive dry days", "Water balance (P−ET0)", "Fire-weather days", "Heavy-rain days (≥20mm)", "Cooling degree-days", "Heating degree-days", "Growing-season length", "Annual snowfall", "Topsoil moisture"]),
-      dateModified: new Date().toISOString(),
-      inLanguage: inLang(lang),
-    }),
-    faqLd(faqs),
-  ]);
+  // One stamp for the whole document — webPageLd and datasetLd each minted their own, so the two
+  // nodes of a single page could disagree by a millisecond.
+  const dateModified = new Date().toISOString();
+  // Breadcrumb leaf, WebPage @id/url and Dataset url are the page's IDENTITY, and
+  // climate-risk-meta builds the canonical tag from the same viewPath() call — so all four name
+  // ONE URL now. With no publishable slug they would each have to name the /climate-risk HUB, so
+  // they are dropped together instead (the same choice projectionLd makes for /climate/<city>);
+  // Place and FAQ carry no path, so those two still go out and the page is never SEO-empty.
+  const ld = jsonLdScript(
+    selfHref === null
+      ? [placeLd(city, prefix), faqLd(faqs)]
+      : [
+          trailLd([{ name: home, url: `${prefix}/` }, { name: cityLoc, url: cityHref }, { name: t.crumb, url: selfHref }]),
+          placeLd(city, prefix),
+          webPageLd({ path: selfHref, name: fillCr(t.h1, { city: cityLoc, country }), description: fillCr(t.metaDesc, { city: cityLoc, country }), dateModified, inLanguage: inLang(lang) }),
+          datasetLd({
+            name: fillCr(t.metaTitle, { city: cityLoc }),
+            description: fillCr(t.metaDesc, { city: cityLoc, country }),
+            path: selfHref,
+            temporalCoverage: `${brief.baselinePeriod.start}/${brief.futurePeriod.end}`,
+            spatialPlace: `${cityLoc}, ${country}`,
+            variables: dsVars(lang, ["Hot days (≥30 °C)", "Extreme-heat days (≥35 °C)", "Tropical nights (≥20 °C)", "Heat-stress days (≥30 °C, ≥60% RH)", "Frost days", "Precipitation (mm)", "Consecutive dry days", "Water balance (P−ET0)", "Fire-weather days", "Heavy-rain days (≥20mm)", "Cooling degree-days", "Heating degree-days", "Growing-season length", "Annual snowfall", "Topsoil moisture"]),
+            dateModified,
+            inLanguage: inLang(lang),
+          }),
+          faqLd(faqs),
+        ],
+  );
 
   return (
     <AdsAllowedProvider value={citySecondaryIndexableLang(city, lang)}>
@@ -141,7 +185,7 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
         <Link href={`${prefix}/`} className="transition hover:text-ink">{home}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <Link href={`${prefix}${cityPath(city)}`} className="transition hover:text-ink">{cityLoc}</Link>
+        <Link href={cityHref} className="transition hover:text-ink">{cityLoc}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="text-ink-soft">{t.crumb}</span>
       </nav>
@@ -190,12 +234,14 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{fillCr(t.moreTitle, { city: cityLoc })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkForecast}</Link>
-          {/* climate + best-time share the 50k gate — link only where indexable. */}
+          <Link href={cityHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkForecast}</Link>
+          {/* climate + best-time share the 50k gate — link only where indexable. And only where
+              the place HAS the URL: a chip is pure discretionary linking, so no chip beats a chip
+              onto an alias that this page's own canonical is busy pointing away from. */}
           {citySecondaryIndexableLang(city, lang) && (
             <>
-              <Link href={`${prefix}/climate/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkClimate}</Link>
-              <Link href={`${prefix}/best-time-to-visit/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkBestTime}</Link>
+              {climateHref && <Link href={climateHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkClimate}</Link>}
+              {bestTimeHref && <Link href={bestTimeHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkBestTime}</Link>}
             </>
           )}
         </div>
@@ -205,8 +251,8 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
         <section className="rounded-3xl glass p-5">
           <h2 className="text-sm font-semibold text-ink">{t.crumb} · {country}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
-            {others.map((c) => (
-              <Link key={c.name} href={`${prefix}/climate-risk/${citySlug(c)}`} className="inline-flex items-center gap-1.5 inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+            {others.map(({ c, href }) => (
+              <Link key={href} href={href} className="inline-flex items-center gap-1.5 inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
                 <Flag code={city.countryCode} className="-ms-0.5" />
                 {localizedCity(c.name, lang)}
               </Link>
@@ -219,8 +265,8 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
         <section className="rounded-3xl glass p-5" aria-label={ps(lang as PageLang, "common.worldwide")}>
           <h2 className="text-sm font-semibold text-ink">{ps(lang as PageLang, "common.worldwide")}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
-            {world.map((c) => (
-              <Link key={c.name} href={`${prefix}/climate-risk/${citySlug(c)}`} className="inline-flex items-center gap-1.5 inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+            {world.map(({ c, href }) => (
+              <Link key={href} href={href} className="inline-flex items-center gap-1.5 inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
                 <Flag code={c.countryCode} className="-ms-0.5" />
                 {localizedCity(c.name, lang)}
               </Link>
@@ -241,17 +287,27 @@ export async function ClimateRiskProfile({ city, slug, brief, lang = "en" }: { c
 
 /** Localized data-less fallback (climate API briefly unreachable) — structural LD + onward links,
  *  never a 404 (a transient upstream failure must not 404 an otherwise-valid city). */
-export function ClimateRiskFallback({ city, slug, lang = "en" }: { city: City; slug: string; lang?: string }) {
+export function ClimateRiskFallback({ city, lang = "en" }: { city: City; /** No longer read — see ClimateRiskProfile. */ slug: string; lang?: string }) {
   const t = crt(lang);
-  const prefix = lang && lang !== "en" && lang !== "en-US" ? `/${lang}` : "";
+  const prefix = withLangPrefix("", lang);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cityLoc = localizedCity(city.name, lang);
   const home = tstr(lang, "nav.home");
-  const fbLd = jsonLdScript([
-    trailLd([{ name: home, url: `${prefix}/` }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: t.crumb, url: `${prefix}/climate-risk/${citySlug(city)}` }]),
-    placeLd(city, prefix),
-    webPageLd({ path: `${prefix}/climate-risk/${citySlug(city)}`, name: fillCr(t.h1, { city: cityLoc, country }), description: fillCr(t.metaDesc, { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: inLang(lang) }),
-  ]);
+  // Same three paths, same one computation each as the full profile above: the fallback is a
+  // real 200 with its own canonical (climate-risk-meta runs either way), so it has to state the
+  // same identity — and it was stating the alias one just as loudly.
+  const cityHref = `${prefix}${cityPath(city)}`;
+  const selfHref = viewPagePath("climate-risk", city, prefix);
+  const climateHref = viewPagePath("climate", city, prefix);
+  const fbLd = jsonLdScript(
+    selfHref === null
+      ? [placeLd(city, prefix)]
+      : [
+          trailLd([{ name: home, url: `${prefix}/` }, { name: cityLoc, url: cityHref }, { name: t.crumb, url: selfHref }]),
+          placeLd(city, prefix),
+          webPageLd({ path: selfHref, name: fillCr(t.h1, { city: cityLoc, country }), description: fillCr(t.metaDesc, { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: inLang(lang) }),
+        ],
+  );
   return (
     <div className="space-y-5 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
@@ -259,14 +315,14 @@ export function ClimateRiskFallback({ city, slug, lang = "en" }: { city: City; s
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
         <Link href={`${prefix}/`} className="transition hover:text-ink">{home}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <Link href={`${prefix}${cityPath(city)}`} className="transition hover:text-ink">{cityLoc}</Link>
+        <Link href={cityHref} className="transition hover:text-ink">{cityLoc}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="text-ink-soft">{t.crumb}</span>
       </nav>
       <ViewHero view="climate-risk" eyebrow={t.crumb} title={fillCr(t.h1, { city: cityLoc, country })} summary={fillCr(t.fallbackLead, { city: cityLoc })} />
       <div className="flex flex-wrap gap-2">
-        <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkForecast}</Link>
-        <Link href={`${prefix}/climate/${slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkClimate}</Link>
+        <Link href={cityHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkForecast}</Link>
+        {climateHref && <Link href={climateHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkClimate}</Link>}
       </div>
     </div>
   );

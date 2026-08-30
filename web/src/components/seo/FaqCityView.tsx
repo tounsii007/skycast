@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
+import { countryName, cityPath } from "@/lib/seo/place-format";
 import { tstr } from "@/lib/i18n-server";
 import { resolveCityLooseAny } from "@/lib/seo/resolve-city-server";
 import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
@@ -13,7 +13,7 @@ import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { fqStr, hasFaqCityLocale } from "@/lib/seo/faq-city-locales";
 import { ogCityImage } from "@/lib/seo/og-url";
-import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -58,13 +58,23 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
   const s = (k: string, v?: Record<string, string | number>) => fqStr(lang, k, v);
   const cityLoc = localizedCity(city.name, lang);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
-  const faqPath = `${prefix}${cityPath(city).replace("/weather/", "/faq/")}`;
+  // The /weather leaf of the RESOLVED place, built ONCE: the crumb, the breadcrumb link and the
+  // six catch-all siblings in the link cluster below all rewrite this one string instead of calling
+  // cityPath() again — it cost 13.1 us a call here, eleven times per render (a fresh
+  // Intl.DisplayNames per country slug; node 25, measured 30.08.2026).
+  const weatherHref = `${prefix}${cityPath(city)}`;
+  const faqPath = weatherHref.replace("/weather/", "/faq/");
+  // /climate is a BARE-SLUG view, so it does not follow the catch-all rewrite above: its URL is
+  // the store's canonical slug, which for a curated exonym is not slugify(name). This chip was
+  // `/climate/${citySlug(city)}`; measured live on 30.08.2026, /weather/germany/munich offered
+  // /climate/munchen while the sitemap advertises /climate/munich. null ⇒ the chip is dropped.
+  const climateHref = viewPagePath("climate", city, prefix);
 
   const fc = await getForecastCached(city.lat, city.lon, city.timezone);
 
   if (!fc || !hasForecastData(fc)) {
     const fbLd = jsonLdScript([
-      trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: faqPath }]),
+      trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: faqPath }]),
       placeLd(city, prefix),
       webPageLd({ path: faqPath, name: s("fallbackH1", { city: cityLoc }), description: s("metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     ]);
@@ -82,7 +92,7 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
   // showing English inside a localized page (city-vertical-context.ts).
   const faqContext = cityVerticalContext("faq", lang, city);
   const ld = jsonLdScript([
-    trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: s("crumb"), url: faqPath }]),
+    trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: faqPath }]),
     placeLd(city, prefix),
     webPageLd({ path: faqPath, name: s("h1", { city: cityLoc }), description: s("metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     faqLd(faqs),
@@ -96,7 +106,7 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
         <Link href={prefix || "/"} className="transition hover:text-ink">{s("home")}</Link>
         <span className="mx-1.5 opacity-40">/</span>
-        <Link href={`${prefix}${cityPath(city)}`} className="transition hover:text-ink">{cityLoc}</Link>
+        <Link href={weatherHref} className="transition hover:text-ink">{cityLoc}</Link>
         <span className="mx-1.5 opacity-40">/</span>
         <span className="text-ink-soft">{s("crumb")}</span>
       </nav>
@@ -127,16 +137,16 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
             // seven secondary verticals below share the 50k gate: link them only where the target
             // is indexable, otherwise a sub-threshold faq page just fans Googlebot into 7 more
             // noindex pages per language (citySecondaryIndexable mirrors their cityDataRobots gate).
-            { href: `${prefix}${cityPath(city)}`, label: s("linkForecast") },
+            { href: weatherHref, label: s("linkForecast") },
             ...(citySecondaryIndexableLang(city, lang)
               ? [
-                  { href: `${prefix}${cityPath(city).replace("/weather/", "/long-range-forecast/")}`, label: tstr(lang, "nav.longrange") },
-                  { href: `${prefix}${cityPath(city).replace("/weather/", "/weather-history/")}`, label: tstr(lang, "nav.history") },
-                  { href: `${prefix}/climate/${citySlug(city)}`, label: tstr(lang, "nav.climate") },
-                  { href: `${prefix}${cityPath(city).replace("/weather/", "/air-quality/")}`, label: tstr(lang, "nav.airQuality") },
-                  { href: `${prefix}${cityPath(city).replace("/weather/", "/uv-index/")}`, label: tstr(lang, "nav.uv") },
-                  { href: `${prefix}${cityPath(city).replace("/weather/", "/rain-nowcast/")}`, label: tstr(lang, "nav.nowcast") },
-                  { href: `${prefix}${cityPath(city).replace("/weather/", "/outdoor-weather/")}`, label: s("linkOutdoor") },
+                  { href: weatherHref.replace("/weather/", "/long-range-forecast/"), label: tstr(lang, "nav.longrange") },
+                  { href: weatherHref.replace("/weather/", "/weather-history/"), label: tstr(lang, "nav.history") },
+                  ...(climateHref ? [{ href: climateHref, label: tstr(lang, "nav.climate") }] : []),
+                  { href: weatherHref.replace("/weather/", "/air-quality/"), label: tstr(lang, "nav.airQuality") },
+                  { href: weatherHref.replace("/weather/", "/uv-index/"), label: tstr(lang, "nav.uv") },
+                  { href: weatherHref.replace("/weather/", "/rain-nowcast/"), label: tstr(lang, "nav.nowcast") },
+                  { href: weatherHref.replace("/weather/", "/outdoor-weather/"), label: s("linkOutdoor") },
                 ]
               : []),
           ].map((l) => (

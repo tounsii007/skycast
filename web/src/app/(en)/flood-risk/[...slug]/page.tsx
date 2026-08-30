@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
-import { countryName, cityPath } from "@/lib/seo/place-format";
+import { countryName } from "@/lib/seo/place-format";
 import { topCityParams } from "@/lib/db/seo";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
 import { resolveRiverPlace } from "@/lib/seo/flood-rivers";
+import { viewPath, riverViewPath } from "@/lib/seo/view-path";
 import { cityDataRobots } from "@/lib/seo/robots";
 import { getFloodCached } from "@/lib/seo/air-cached";
 import { hasFloodData } from "@/lib/seo/data-quality";
@@ -43,25 +44,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("flood", "en", city, ps("en", "flood.metaDesc", { city: city.name, country }));
-  // City branch: from the RESOLVED place (see the note in air-quality-history — an echoed request
-  // path lets an alias declare itself canonical). River branch: NOT cityPath. A river's URL is the
-  // curated `country`/`slug` pair from flood-rivers, and that hand-written country slug is not
-  // always the one countrySlug() derives — TR is "turkey" there, CD "dr-congo", BA
-  // "bosnia-and-herzegovina" — so cityPath would canonicalise the ~200 river pages onto URLs that
-  // are in no sitemap. The curated pair is what riverPaths() advertises, so it is the canonical.
-  const path = riverCity
-    ? `/flood-risk/${slug.join("/")}`
-    : cityPath(city).replace("/weather/", "/flood-risk/");
-  const canonical = `${SITE_URL}${path}`;
+  // Both branches name the RESOLVED subject; NEITHER echoes the request segments. That echo is the
+  // whole defect: flood-rivers matches case-insensitively, so /flood-risk/Turkey/Sakarya answered
+  // 200 with a mixed-case self-canonical AND 70 hreflang entries aimed at it, and the city branch
+  // let the dead slug in /flood-risk/turkey/sanl-urfa declare itself canonical (both measured
+  // 2026-08-29). River branch: the curated `country`/`slug` pair, because for 9 of the 385 entries
+  // that hand-written country slug is not the derived one (TR "turkey", CD "dr-congo",
+  // BA "bosnia-and-herzegovina", MM "myanmar") and only the curated pair is in the sitemap.
+  const path = riverCity ? riverViewPath("flood-risk", riverCity) : viewPath("flood-risk", city);
+  const canonical = path ? `${SITE_URL}${path}` : undefined;
   // Shared per-request fetch — the render probes the same cache, so a cell with no real river is
   // noindexed by both metadata and body (hasFloodData), never thin-indexed.
   const data = await getFloodCached(city.lat, city.lon);
-  const robots = cityDataRobots(city, hasFloodData(data));
+  // No publishable path (a place whose slug yields no safe segment, a shadowed twin without its
+  // region) ⇒ nothing to declare canonical. A page that cannot name its own URL must not compete
+  // for one, so it goes noindex,follow rather than shipping a canonical that names someone else.
+  const robots = path ? cityDataRobots(city, hasFloodData(data)) : { index: false, follow: true };
   return {
     robots,
     title,
     description,
-    alternates: robots ? { canonical } : { canonical, languages: cityHreflang(floodLanguages(path, SITE_URL), city) },
+    alternates: path && !robots ? { canonical, languages: cityHreflang(floodLanguages(path, SITE_URL), city) } : { canonical },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogCityImage(city.name, country, "en", title, { kind: "flood", cc: city.countryCode }) },
     twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, "en", title, { kind: "flood", cc: city.countryCode }) },
   };
@@ -72,5 +75,7 @@ export default async function FloodRiskPage({ params }: Props) {
   const riverCity = resolveRiverPlace(slug);
   const city = riverCity ?? (await resolveCityAny(slug));
   if (!city) notFound();
-  return <RiverFlood city={city} lang="en" slug={slug} variant="flood" river={!!riverCity} />;
+  // `city` IS the curated river place on the river branch (it carries countrySlugOverride), which
+  // is all RiverFlood needs to rebuild its own URLs — the request segments are no longer passed in.
+  return <RiverFlood city={city} lang="en" variant="flood" river={!!riverCity} />;
 }

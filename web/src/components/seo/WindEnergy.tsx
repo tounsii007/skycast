@@ -17,7 +17,7 @@ import { compass, fmtNum, speedUnit } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
-import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { Flag } from "@/components/ui/Flag";
@@ -42,7 +42,9 @@ function genRating(cf: number | null, hubWindKmh: number | null): { key: string;
   return { key: "excellent", accent: ACCENTS.good };
 }
 
-export async function WindEnergy({ city, lang, slug }: { city: City; lang: PageLang; slug: string[] }) {
+// `slug` (the requested segments) is still accepted for route parity but deliberately NOT read:
+// every URL this page publishes about itself is derived from the RESOLVED `city`.
+export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; slug: string[] }) {
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cityName = localizedCity(city.name, lang);
@@ -57,7 +59,12 @@ export async function WindEnergy({ city, lang, slug }: { city: City; lang: PageL
 
   const data = await getWindEnergyCached(city.lat, city.lon);
 
-  const path = `${prefix}/wind-energy/${slug.join("/")}`;
+  // ONE canonical path per render, built from the RESOLVED place: the breadcrumb leaf, the WebPage
+  // @id/url and the Dataset url below all reuse this value. It was assembled from the REQUEST
+  // segments before, so a superseded or mis-cased slug declared ITSELF canonical while the city
+  // rung above it already named the resolved place. null ⇒ no publishable URL for this place in
+  // this view; the url-bearing nodes are then dropped rather than aimed at a guess.
+  const path = viewPagePath("wind-energy", city, prefix);
 
   if (!data || !hasWindEnergyData(data)) {
     return (
@@ -131,6 +138,8 @@ export async function WindEnergy({ city, lang, slug }: { city: City; lang: PageL
   // country strip full for small countries. Same predicate gates the same-city cross-vertical chips.
   const secondaryIndexable = citySecondaryIndexableLang(city, lang);
   const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter(citySecondaryIndexable).slice(0, 12);
+  // Built ONCE and reused by the breadcrumb crumb below, which rebuilt it: cityPath() costs
+  // 13.1 us per call (a fresh Intl.DisplayNames per country slug; node 25, measured 30.08.2026).
   const weatherHref = `${prefix}${cityPath(city)}`;
   const updatedIso = new Date().toISOString();
 
@@ -151,19 +160,19 @@ export async function WindEnergy({ city, lang, slug }: { city: City; lang: PageL
   const ld = jsonLdScript([
     trailLd([
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
-      { name: cityName, url: `${prefix}${cityPath(city)}` },
+      { name: cityName, url: weatherHref },
       { name: p("breadcrumb"), url: path },
     ]),
     placeLd(city, prefix),
-    webPageLd({ path, name: p("h1", { city: cityLabel, country }), description: p("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }),
-    datasetLd({
+    path ? webPageLd({ path, name: p("h1", { city: cityLabel, country }), description: p("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
+    path ? datasetLd({
       name: p("metaTitle", { city: cityLabel }),
       description: p("metaDesc", { city: cityName, country }),
       path,
       variables: dsVars(lang, ["Hub-height wind speed (km/h)", "Wind direction (°)", "Wind gusts (km/h)", "Capacity factor (%)"]),
       dateModified: updatedIso,
       inLanguage: bcp,
-    }),
+    }) : null,
     faqLd(faqs),
   ]);
 
@@ -334,8 +343,8 @@ export async function WindEnergy({ city, lang, slug }: { city: City; lang: PageL
           <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
           {secondaryIndexable && (
             <>
-              <Link href={`${prefix}${cityPath(city).replace("/weather/", "/solar-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "solar.breadcrumb")}</Link>
-              <Link href={`${prefix}${cityPath(city).replace("/weather/", "/mountain-weather/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "mountain.breadcrumb")}</Link>
+              <Link href={weatherHref.replace("/weather/", "/solar-weather/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "solar.breadcrumb")}</Link>
+              <Link href={weatherHref.replace("/weather/", "/mountain-weather/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "mountain.breadcrumb")}</Link>
             </>
           )}
         </div>

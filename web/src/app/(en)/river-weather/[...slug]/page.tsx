@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
-import { countryName, cityPath } from "@/lib/seo/place-format";
+import { countryName } from "@/lib/seo/place-format";
 import { topCityParams } from "@/lib/db/seo";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
 import { resolveRiverPlace } from "@/lib/seo/flood-rivers";
+import { viewPath, riverViewPath } from "@/lib/seo/view-path";
 import { cityDataRobots } from "@/lib/seo/robots";
 import { getFloodCached } from "@/lib/seo/air-cached";
 import { hasFloodData } from "@/lib/seo/data-quality";
@@ -44,14 +45,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // rendered by the same component. river-weather stays live and crawlable but consolidates ALL
   // ranking signals to its flood-risk twin so the two never self-cannibalise. No hreflang cluster
   // here: the canonical target owns the language cluster.
-  // Built the same way flood-risk builds its own canonical, or the consolidation lands on a URL
-  // flood-risk does not claim: an alias request would have pointed both views at the alias.
-  const floodPath = riverCity
-    ? `/flood-risk/${slug.join("/")}`
-    : cityPath(city).replace("/weather/", "/flood-risk/");
-  const canonical = `${SITE_URL}${floodPath}`;
+  // Built by the SAME rule flood-risk builds its own canonical with (the shared view-path source),
+  // or the consolidation lands on a URL flood-risk does not claim: echoing the request segments
+  // pointed both views at whatever alias or casing the visitor sent — /river-weather/Germany/RHINE
+  // consolidated onto /flood-risk/Germany/RHINE, a URL in no sitemap (measured 2026-08-29).
+  const floodPath = riverCity ? riverViewPath("flood-risk", riverCity) : viewPath("flood-risk", city);
+  const canonical = floodPath ? `${SITE_URL}${floodPath}` : undefined;
   const data = await getFloodCached(city.lat, city.lon);
-  const robots = cityDataRobots(city, hasFloodData(data));
+  // No flood-risk URL to consolidate onto ⇒ no canonical, and this page must not be indexed on its
+  // own either: it exists only as the everyday framing of its flood-risk twin.
+  const robots = floodPath ? cityDataRobots(city, hasFloodData(data)) : { index: false, follow: true };
   return {
     robots,
     title,
@@ -67,5 +70,7 @@ export default async function RiverWeatherPage({ params }: Props) {
   const riverCity = resolveRiverPlace(slug);
   const city = riverCity ?? (await resolveCityAny(slug));
   if (!city) notFound();
-  return <RiverFlood city={city} lang="en" slug={slug} variant="river" river={!!riverCity} />;
+  // See the flood-risk twin: `city` carries the curated pair on the river branch, so the component
+  // rebuilds its URLs from the resolved subject instead of from the request segments.
+  return <RiverFlood city={city} lang="en" variant="river" river={!!riverCity} />;
 }

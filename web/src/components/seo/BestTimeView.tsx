@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUp, CalendarCheck, Droplets, Sparkles, Sun, Thermometer, Umbrella } from "lucide-react";
 import { resolvePlaceLoose, resolveCityDb, looseCitySlug, topCitiesOf, type ResolvedPlace } from "@/lib/db/seo";
-import { countryName } from "@/lib/seo/place-format";
+import { countryName, countrySlug } from "@/lib/seo/place-format";
 import { countryCcFromSlug } from "@/lib/seo/country-slug";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { resolveVacation, vacationAlias, curatedSlug, resolveBeach, resolveSki } from "@/lib/seo/curated";
@@ -22,7 +22,7 @@ import { bestTimeStrings, hasBestTimeLocale } from "@/lib/seo/best-time-i18n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { ACCENTS, tint } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
-import { trailLd, geoPlaceLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
+import { trailLd, geoPlaceLd, webPageLd, faqLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { ogCityImage } from "@/lib/seo/og-url";
@@ -207,6 +207,32 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   // The same-city /climate link shares the 50k gate with this page — link it only where indexable
   // (below the gate both are noindex, so linking just chains one noindex page to another).
   const secondaryIndexable = citySecondaryIndexableLang(p, lang);
+  // The two same-place links this page offers — "full climate" and "live weather" — were both ONE
+  // BARE segment, `/climate/${p.slug}` and `/weather/${p.slug}`, and a bare segment is resolved
+  // WORLDWIDE. resolveBestTime above deliberately overrides that for two of its five branches: the
+  // curated holiday aliases (the whole point of vacationAlias is that "bali" is Indonesia, not
+  // Rajasthan) and the country fallback. Measured live on 30.08.2026:
+  //   • /best-time-to-visit/bali offered /climate/bali → "Climate of Bāli, India", and /weather/bali
+  //     → canonical /weather/india/bali.
+  //   • /best-time-to-visit/santorini offered /weather/santorini → canonical /weather/mexico/santorini.
+  //   • /best-time-to-visit/spain offered /climate/spain → HTTP 404, noindex, canonical /climate.
+  // The country-qualified /weather form named the right place in every probe and self-canonicalises
+  // (/weather/indonesia/bali, /weather/greece/santorini, /weather/turkiye/oludeniz, all 200), so that
+  // is the shape used here; for a country the equivalent page is the /country hub.
+  //
+  // /climate has NO country-qualified form (it is a BARE_SLUG_VIEW), so it is linked only where the
+  // bare slug is this place's own: not a country, not a curated destination, and not a slug that
+  // looseCitySlug already had to qualify (those carry a "/"). Otherwise the chip is dropped — a
+  // missing link beats one that opens another continent. All three checks are in-memory registry
+  // lookups, no I/O.
+  const bareSlugIsThisPlace =
+    !p.isCountry && !p.slug.includes("/") && !vacationAlias(p.slug) && !resolveVacation(p.slug);
+  const climateHref = bareSlugIsThisPlace ? viewPagePath("climate", p, prefix) : null;
+  const liveWeatherHref = p.isCountry
+    ? `${prefix}/country/${countrySlug(p.countryCode)}`
+    : p.slug.includes("/")
+      ? `${prefix}/weather/${p.slug}` // looseCitySlug already returned the country(/region)/city tail
+      : viewPagePath("weather", p, prefix);
   // Localized month + date formatters.
   const monthName = (m: number, style: "long" | "short") => new Date(Date.UTC(2001, m, 1)).toLocaleDateString(lang, { month: style, timeZone: "UTC" });
   const MONTHS_LONG = Array.from({ length: 12 }, (_, m) => monthName(m, "long"));
@@ -267,10 +293,10 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
           </section>
         )}
         <div className="flex flex-wrap gap-2">
-          {secondaryIndexable && (
-            <Link href={`${prefix}/climate/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("unavailableLink")}</Link>
+          {climateHref && secondaryIndexable && (
+            <Link href={climateHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("unavailableLink")}</Link>
           )}
-          <Link href={`${prefix}/weather/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("liveWeather", { name: p.name })}</Link>
+          {liveWeatherHref && <Link href={liveWeatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("liveWeather", { name: p.name })}</Link>}
         </div>
       </>
     );
@@ -481,9 +507,9 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
         <p className="mt-3 flex items-center gap-1.5 text-sm text-ink-dim">
           <ArrowUp className="size-3.5" aria-hidden="true" />{t("warmestCoolest", { warm: warmestMonth ? `${MONTHS_LONG[warmestMonth.m]} (${round(warmestMonth.temp as number)} °C)` : "—", cool: coolestMonth ? `${MONTHS_LONG[coolestMonth.m]} (${round(coolestMonth.temp as number)} °C)` : "—" })}
         </p>
-        {secondaryIndexable && (
+        {climateHref && secondaryIndexable && (
           <p className="mt-2 text-xs text-ink-dim">
-            <Link href={`${prefix}/climate/${p.slug}`} className="text-ink-soft underline-offset-2 transition hover:text-ink hover:underline">{t("fullClimate")}</Link>
+            <Link href={climateHref} className="text-ink-soft underline-offset-2 transition hover:text-ink hover:underline">{t("fullClimate")}</Link>
           </p>
         )}
       </section>
@@ -514,10 +540,10 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
       <AdBanner />
       <AdMobileBanner />
       <div className="flex flex-wrap gap-2">
-        {secondaryIndexable && (
-          <Link href={`${prefix}/climate/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("fullClimate")}</Link>
+        {climateHref && secondaryIndexable && (
+          <Link href={climateHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("fullClimate")}</Link>
         )}
-        <Link href={`${prefix}/weather/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("liveWeather", { name: p.name })}</Link>
+        {liveWeatherHref && <Link href={liveWeatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("liveWeather", { name: p.name })}</Link>}
         {/* If this destination is a curated beach, link to its marine forecast — reciprocal with
             BeachView's best-time chip. Reuses the localized beach crumb label (no extra i18n). */}
         {resolveBeach(p.slug) && (

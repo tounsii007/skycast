@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { countryName, cityPath } from "@/lib/seo/place-format";
+import { countryName } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
 import { resolveRiverPlace, localizedRiverName } from "@/lib/seo/flood-rivers";
+import { viewPath, riverViewPath, withLangPrefix } from "@/lib/seo/view-path";
 import { cityDataRobotsLang } from "@/lib/seo/robots";
 import { getFloodCached } from "@/lib/seo/air-cached";
 import { hasFloodData } from "@/lib/seo/data-quality";
@@ -37,24 +38,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("flood", lang, city, ps(lang, "flood.metaDesc", { city: cityLoc, country: countryLoc }));
-  // Resolved place for a city, curated pair for a river — see the (en) twin for why the river
-  // branch must NOT go through cityPath. `path` also feeds floodLanguages(), so this decides the
-  // hreflang cluster as well as the canonical.
-  const path = riverCity
-    ? `/flood-risk/${slug.join("/")}`
-    : cityPath(city).replace("/weather/", "/flood-risk/");
-  const enUrl = `${SITE_URL}${path}`;
-  // Untranslated languages render the English hydrology copy → canonicalise to the English URL so
-  // near-duplicate pages never enter the index. Translated languages self-canonicalise.
+  // Resolved place for a city, curated pair for a river — see the (en) twin for why neither may be
+  // the request segments. This matters MOST here: `path` also feeds floodLanguages(), so a wrongly
+  // cased or aliased URL was not one bad canonical but 35 hreflang entries per page, and hreflang
+  // is a crawl instruction (/de/flood-risk/Germany/RHINE, measured 2026-08-29).
+  const path = riverCity ? riverViewPath("flood-risk", riverCity) : viewPath("flood-risk", city);
+  // Untranslated languages render the English hydrology copy → canonicalise to the bare English URL
+  // so near-duplicate pages never enter the index. Translated languages self-canonicalise.
+  // withLangPrefix is mechanical, so the translation gate stays right here.
   const translated = isFloodTranslated(lang);
-  const canonical = translated ? `${SITE_URL}/${lang}${path}` : enUrl;
+  const canonical = path ? `${SITE_URL}${withLangPrefix(path, translated ? lang : undefined)}` : undefined;
   const data = await getFloodCached(city.lat, city.lon);
-  const robots = cityDataRobotsLang(city, hasFloodData(data), lang);
+  // No publishable path ⇒ no canonical to state and no cluster to advertise — see the (en) twin.
+  const robots = path ? cityDataRobotsLang(city, hasFloodData(data), lang) : { index: false, follow: true };
   return {
     robots,
     title,
     description,
-    alternates: !robots && translated ? { canonical, languages: cityHreflang(floodLanguages(path, SITE_URL), city) } : { canonical },
+    alternates: path && !robots && translated ? { canonical, languages: cityHreflang(floodLanguages(path, SITE_URL), city) } : { canonical },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[lang as PageLang], alternateLocale: altLocales(lang as PageLang), type: "website", images: ogCityImage(city.name, country, lang as PageLang, title, { kind: "flood", cc: city.countryCode }) },
     twitter: { card: "summary_large_image", title, description, images: ogCityImage(city.name, country, lang as PageLang, title, { kind: "flood", cc: city.countryCode }) },
   };
@@ -66,5 +67,6 @@ export default async function LocalizedFloodRiskPage({ params }: Props) {
   const riverCity = resolveRiverPlace(slug);
   const city = riverCity ?? (await resolveCityAny(slug));
   if (!city) notFound();
-  return <RiverFlood city={city} lang={lang as PageLang} slug={slug} variant="flood" river={!!riverCity} />;
+  // See the (en) twin: the curated pair rides on `city`, so no request segment reaches a URL.
+  return <RiverFlood city={city} lang={lang as PageLang} variant="flood" river={!!riverCity} />;
 }
