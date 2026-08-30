@@ -46,8 +46,6 @@ import { CLIMATE_CITY_FACT_DATA } from "./climate-city-facts-locales";
 /** What the view already has in `clim` when it renders. */
 export interface ClimateSite {
   name: string;
-  /** Per-year averages over the baseline. Rendered nowhere. */
-  degreeDaysNormal: { hdd: number; cdd: number; gdd: number };
   /** Twelve monthly precipitation normals; the view reads only the wettest and driest. */
   monthlyPrecipNormal: Array<number | null>;
   /** Widest single-day max−min range in the record. */
@@ -59,10 +57,6 @@ export interface ClimateSite {
 }
 
 export type ClimateFactKind =
-  // load — the heating/cooling balance out of degreeDaysNormal, which the page never renders
-  | "heatingDeep"
-  | "coolingHeavy"
-  | "bothLoads"
   // rainShape — how concentrated the year's rain is, beyond the wettest month the page prints
   | "rainConcentrated"
   | "rainEven"
@@ -76,10 +70,7 @@ export type ClimateFactKind =
   | "fitClear"
   | "fitNoisy";
 
-const FAMILY: Record<ClimateFactKind, "load" | "rainShape" | "swing" | "capped" | "fit"> = {
-  heatingDeep: "load",
-  coolingHeavy: "load",
-  bothLoads: "load",
+const FAMILY: Record<ClimateFactKind, "rainShape" | "swing" | "capped" | "fit"> = {
   rainConcentrated: "rainShape",
   rainEven: "rainShape",
   swingWide: "swing",
@@ -97,20 +88,6 @@ interface Fact {
   salience: number;
   vars: Record<string, string>;
 }
-
-/** Degree-day bases are DEFINED constants (HDD/CDD base 18 °C, GDD base 10 °C), not choices made
- *  here — the sentences name the base so the number is checkable rather than mysterious. */
-const HDD_BASE = 18;
-
-/** A deep winter, not merely a cold one. Moscow ~4700, Helsinki ~5000, Calgary ~5100 clear it;
- *  London ~2800 and Berlin ~3100 do not. */
-const HDD_DEEP = 4000;
-/** Cooling carrying the majority of the annual load: Phoenix ~0.71, Bangkok ~0.99, Dubai ~0.85. */
-const COOL_SHARE_HEAVY = 0.55;
-/** BOTH seasons real. Beijing (~2700/~700), Chicago, Milan and Tokyo qualify; a place with a token
- *  fortnight of either does not. */
-const HDD_BOTH = 1200;
-const CDD_BOTH = 400;
 
 /** Share of the annual total falling in the wettest three consecutive months. An even year sits
  *  near 3/12 = 25 %; a monsoon or a dry-summer Mediterranean climate runs far past it. */
@@ -213,33 +190,6 @@ export function climateCityFacts(lang: PageLang, s: ClimateSite): Fact[] {
   const push = (kind: ClimateFactKind, salience: number, vars: Record<string, string>) => {
     if (salience > 0.02) out.push({ kind, salience, vars });
   };
-
-  // ── load: the heating/cooling balance, computed on every request and rendered nowhere
-  const dd = s.degreeDaysNormal;
-  if (dd && isNum(dd.hdd) && isNum(dd.cdd) && dd.hdd + dd.cdd > 0) {
-    const coolShare = dd.cdd / (dd.hdd + dd.cdd);
-    const vars = {
-      city: s.name,
-      hdd: n(Math.round(dd.hdd)),
-      cdd: n(Math.round(dd.cdd)),
-      base: deg(HDD_BASE),
-      // Clamped to 99, and only where a heating side genuinely exists. Bangkok's split is 3,200 to
-      // 5 — a share of 99.84 %, which rounds to 100 and makes the sentence contradict itself in the
-      // next clause: if cooling were the whole load there would be no heating figure to name beside
-      // it. Found by reading the RENDERED paragraph; no assertion about which kinds fire could have
-      // caught it, because the kind is correct and only its number reads wrong.
-      share: pct(dd.hdd >= 1 ? Math.min(99, coolShare * 100) : coolShare * 100),
-    };
-    if (coolShare >= COOL_SHARE_HEAVY) {
-      push("coolingHeavy", Math.min(1, (coolShare - COOL_SHARE_HEAVY) / 0.35 + 0.45), vars);
-    } else if (dd.hdd >= HDD_DEEP) {
-      push("heatingDeep", Math.min(1, (dd.hdd - HDD_DEEP) / 2200 + 0.45), vars);
-    } else if (dd.hdd >= HDD_BOTH && dd.cdd >= CDD_BOTH) {
-      // Salience rises with the SMALLER of the two loads: a place needing both in earnest is more
-      // remarkable than one with a large heating season and a barely-qualifying cooling one.
-      push("bothLoads", Math.min(1, (Math.min(dd.cdd / CDD_BOTH, dd.hdd / HDD_BOTH) - 1) / 2 + 0.4), vars);
-    }
-  }
 
   // ── rainShape: how concentrated the year is. The page names the wettest month; it never says
   //    what fraction of the year arrives around it.

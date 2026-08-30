@@ -6,20 +6,25 @@
 // outweighs 0.6 over 60k. Eleventh engine, after compare, wind, farming, fire, heat-stress,
 // nowcast, mountain, solar, uv and climate.
 //
-// WHERE THE 0.284 COMES FROM, and it is not the FAQ. The page already carries an EVERGREEN intro
-// (lib/seo/city-climate-intro.ts) whose stated purpose is to be the distinguishing prose. It is
-// seeded from a five-band latitude zone, the hemisphere and a name hash, and it draws its wording
-// from four climate frames, three season frames, three geography frames and three closing frames.
-// That reads as 1,080 combinations. It is not: the closing frame carries no place information at
-// all beyond the name, the geography frame's only variable part is a coordinate — and this metric
-// masks names and digits, because a number that differs is not a sentence that differs. What
-// actually varies in WORDS is one climate phrase and one summer/winter adjective pair per zone.
-// Ten vocabularies over 132,000 pages.
+// WHERE THE 0.284 COMES FROM: NOT IDENTIFIED. This paragraph previously said it — that the evergreen
+// intro (lib/seo/city-climate-intro.ts) collapses to "ten vocabularies over 132,000 pages" — and
+// that was asserted from reading the source, never measured. Measured on 30.08.2026 by generating
+// the intro across realistic pools and scoring it the way the audit scores a live page (5-word
+// shingles, place name and digits masked):
 //
-// This engine does not replace that paragraph; it adds the layer the paragraph cannot have. The
-// intro is evergreen by design — stable across crawls — and stability is exactly what caps its
-// variety. Selection from live data varies per place AND per situation, which is the axis the
-// measurement responds to.
+//   worldwide, all five zones      174 distinct texts per 200 pages   median pairwise 0.129
+//   Europe, 36-60 N                 85                                median 0.162
+//   one country, one zone (DE)      37                                median 0.190
+//
+// So the intro is more varied than the old claim by two orders of magnitude, and its own median sits
+// at or below the family's measured gap rather than driving it. The honest position is that the
+// source of the 0.284 has not been isolated — the audit reads the WHOLE page, and the FAQ answers,
+// the tile labels and the shared chrome are all still candidates.
+//
+// This engine is therefore justified on what it ADDS, not on a diagnosis of what is wrong: the page
+// carries no prose at all about the shape of the coming week, and selection from live data varies
+// per place AND per situation, which is the axis the measurement responds to. Whether it moves the
+// 0.284 is a question for the next live measurement, not a claim to make here in advance.
 //
 // WHAT THE PAGE ALREADY SHOWS, and no sentence here repeats: the current temperature, the apparent
 // temperature, the condition, humidity, cloud cover, wind speed and direction, gusts, the UV index,

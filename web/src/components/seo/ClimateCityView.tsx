@@ -156,7 +156,9 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   // over, so only the FIT of that line is available here. See lib/seo/climate-city-facts.
   const cityStory = climateCityParagraph(lang, {
     name: cityLoc,
-    degreeDaysNormal: clim.degreeDaysNormal,
+    // `degreeDaysNormal` is deliberately NOT passed. It is period-matched — accumulated only over
+    // the calendar months the reference year has so far — so it is a year-to-date figure, not an
+    // annual one, and the family that read it has been removed. See climate-city-facts.ts.
     monthlyPrecipNormal: clim.monthlyPrecipNormal,
     biggestSwing: clim.biggestSwing,
     coldestDay: clim.coldestDay,

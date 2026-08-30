@@ -34,12 +34,6 @@ import type { PageLang } from "./i18n-seo";
 
 export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDict>> = {
   en: {
-    heatingDeep:
-      "Measured as degree days against the {base} comfort base, {city} accumulates roughly {hdd} on the heating side in an average year and only {cdd} on the cooling side. That is a building-physics figure rather than a weather one: it describes how long the heating season runs, and it is the number that decides how much of the year a room needs help holding its temperature.",
-    coolingHeavy:
-      "Cooling carries about {share} of the annual degree-day load here — some {cdd} against {hdd} on the heating side, measured from the {base} comfort base. The energy question in {city} is therefore how to shed heat rather than how to keep it, which reverses the usual calendar: the demanding months are the bright ones, not the dark ones.",
-    bothLoads:
-      "{city} carries two genuine seasons of demand rather than one, at roughly {hdd} heating and {cdd} cooling degree days a year against the {base} comfort base. Most places lean heavily one way; a climate that asks for both in earnest spends its mild spells in the shoulder months, when neither load is doing much work.",
     rainConcentrated:
       "The rain arrives in a season rather than across the year: the three wettest consecutive months carry about {share} of the annual total, where an even spread would put a quarter there. The practical consequence is that the annual average badly describes most individual months in {city} — the rest of the year is drier than that figure suggests.",
     rainEven:
@@ -58,12 +52,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "Over {years} years the trend line accounts for an R² of only about {r2}. That is not an argument against the trend — it means individual years in {city} are governed far more by circulation than by the slow background shift, so any two consecutive years, compared with each other, say almost nothing at all.",
   },
   de: {
-    heatingDeep:
-      "In Gradtagen gegen die Komfortbasis {base} gerechnet, sammelt {city} im Mittel etwa {hdd} auf der Heizseite und nur {cdd} auf der Kühlseite. Das ist eine bauphysikalische Größe und keine Wettergröße: Sie beschreibt, wie lange die Heizperiode trägt, und entscheidet darüber, wie viel des Jahres ein Raum Unterstützung braucht, um seine Temperatur zu halten.",
-    coolingHeavy:
-      "Auf das Kühlen entfallen hier rund {share} der jährlichen Gradtagslast – etwa {cdd} gegenüber {hdd} auf der Heizseite, gemessen ab der Komfortbasis {base}. Die energetische Frage lautet in {city} deshalb, wie man Wärme loswird, nicht wie man sie hält. Das dreht den gewohnten Kalender um: Fordernd sind die hellen Monate, nicht die dunklen.",
-    bothLoads:
-      "{city} trägt zwei echte Lastzeiten statt einer: etwa {hdd} Heiz- und {cdd} Kühlgradtage im Jahr gegen die Komfortbasis {base}. Die meisten Orte neigen deutlich in eine Richtung; ein Klima, das beides ernsthaft verlangt, hat seine milden Abschnitte in den Übergangsmonaten, wenn keine der beiden Lasten viel zu tun hat.",
     rainConcentrated:
       "Der Regen kommt in einer Jahreszeit und nicht über das Jahr verteilt: Die drei feuchtesten aufeinanderfolgenden Monate tragen etwa {share} der Jahressumme, wo eine gleichmäßige Verteilung ein Viertel ergäbe. Praktisch heißt das, dass der Jahresmittelwert die meisten einzelnen Monate in {city} schlecht beschreibt – der Rest des Jahres ist trockener, als diese Zahl nahelegt.",
     rainEven:
@@ -82,12 +70,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "Über {years} Jahre erklärt die Trendgerade nur ein Bestimmtheitsmaß von etwa {r2}. Das spricht nicht gegen den Trend – es heißt, dass die einzelnen Jahre in {city} weit stärker von der Zirkulation bestimmt werden als von der langsamen Grundverschiebung. Zwei aufeinanderfolgende Jahre miteinander verglichen sagen deshalb so gut wie nichts.",
   },
   es: {
-    heatingDeep:
-      "Medido en grados-día respecto a la base de confort de {base}, {city} acumula en un año medio alrededor de {hdd} del lado de la calefacción y apenas {cdd} del lado de la refrigeración. Es una cifra de física de la edificación más que de meteorología: describe cuánto se prolonga la temporada de calefacción y es la que decide qué parte del año una estancia necesita ayuda para mantener su temperatura.",
-    coolingHeavy:
-      "La refrigeración se lleva aquí cerca del {share} de la carga anual de grados-día — unos {cdd} frente a {hdd} del lado de la calefacción, medidos desde la base de confort de {base}. La cuestión energética en {city} es, por tanto, cómo desprenderse del calor y no cómo conservarlo, lo que invierte el calendario habitual: los meses exigentes son los luminosos, no los oscuros.",
-    bothLoads:
-      "{city} soporta dos temporadas reales de demanda en lugar de una: en torno a {hdd} grados-día de calefacción y {cdd} de refrigeración al año respecto a la base de confort de {base}. La mayoría de los lugares se inclinan con claridad hacia un lado; un clima que exige ambas cosas en serio reserva sus tramos templados para los meses de transición, cuando ninguna de las dos cargas trabaja mucho.",
     rainConcentrated:
       "La lluvia llega en una estación y no repartida por el año: los tres meses consecutivos más húmedos concentran cerca del {share} del total anual, frente a la cuarta parte que dejaría ahí un reparto uniforme. La consecuencia práctica es que la media anual describe muy mal la mayoría de los meses de {city} — el resto del año es más seco de lo que esa cifra sugiere.",
     rainEven:
@@ -106,12 +88,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "A lo largo de {years} años la recta de tendencia solo explica un R² de alrededor de {r2}. Eso no es un argumento contra la tendencia — significa que los años concretos de {city} los gobierna mucho más la circulación que el lento desplazamiento de fondo, de modo que dos años consecutivos, comparados entre sí, no dicen prácticamente nada.",
   },
   fr: {
-    heatingDeep:
-      "Mesuré en degrés-jours à partir de la base de confort de {base}, {city} cumule en année moyenne environ {hdd} du côté du chauffage et seulement {cdd} du côté de la climatisation. C'est une grandeur de physique du bâtiment et non de météorologie : elle décrit la durée réelle de la saison de chauffe, et c'est elle qui détermine pendant quelle part de l'année une pièce a besoin d'aide pour tenir sa température.",
-    coolingHeavy:
-      "La climatisation représente ici près de {share} de la charge annuelle en degrés-jours — quelque {cdd} contre {hdd} du côté du chauffage, comptés depuis la base de confort de {base}. La question énergétique à {city} est donc d'évacuer la chaleur plutôt que de la retenir, ce qui inverse le calendrier habituel : les mois exigeants sont les mois lumineux, pas les mois sombres.",
-    bothLoads:
-      "{city} porte deux véritables saisons de demande et non une seule : environ {hdd} degrés-jours de chauffage et {cdd} de climatisation par an, rapportés à la base de confort de {base}. La plupart des lieux penchent nettement d'un côté ; un climat qui réclame sérieusement les deux garde ses périodes clémentes pour les mois intermédiaires, quand aucune des deux charges ne travaille vraiment.",
     rainConcentrated:
       "La pluie arrive en saison plutôt que tout au long de l'année : les trois mois consécutifs les plus arrosés portent près de {share} du cumul annuel, là où une répartition régulière n'en mettrait qu'un quart. Conséquence pratique, à {city} la moyenne annuelle décrit très mal la plupart des mois pris un à un — le reste de l'année est plus sec que ce chiffre ne le laisse croire.",
     rainEven:
@@ -130,12 +106,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "Sur {years} ans, la droite de tendance n'explique qu'un R² d'environ {r2}. Ce n'est pas un argument contre la tendance — cela signifie qu'à {city} les années prises une à une sont bien davantage gouvernées par la circulation que par le lent glissement de fond, si bien que deux années consécutives, comparées l'une à l'autre, ne disent pour ainsi dire rien.",
   },
   it: {
-    heatingDeep:
-      "Misurato in gradi giorno rispetto alla base di comfort di {base}, {city} accumula in un anno medio circa {hdd} sul versante del riscaldamento e appena {cdd} su quello del raffrescamento. È una grandezza di fisica dell'edificio più che di meteorologia: dice quanto a lungo dura la stagione di riscaldamento ed è il numero che stabilisce per quanta parte dell'anno un ambiente ha bisogno di aiuto per tenere la propria temperatura.",
-    coolingHeavy:
-      "Il raffrescamento assorbe qui circa il {share} del carico annuo in gradi giorno — all'incirca {cdd} contro {hdd} sul versante del riscaldamento, calcolati dalla base di comfort di {base}. A {city} la questione energetica è quindi come smaltire il calore e non come trattenerlo, il che ribalta il calendario consueto: i mesi impegnativi sono quelli luminosi, non quelli bui.",
-    bothLoads:
-      "{city} porta due vere stagioni di domanda anziché una: circa {hdd} gradi giorno di riscaldamento e {cdd} di raffrescamento all'anno rispetto alla base di comfort di {base}. La maggior parte dei luoghi pende nettamente da una parte; un clima che richiede sul serio entrambe le cose colloca i propri periodi miti nei mesi di passaggio, quando nessuno dei due carichi lavora molto.",
     rainConcentrated:
       "La pioggia arriva in una stagione anziché distribuirsi sull'anno: i tre mesi consecutivi più piovosi portano circa il {share} del totale annuo, là dove una distribuzione uniforme ne lascerebbe un quarto. La conseguenza pratica è che la media annua descrive assai male la maggior parte dei singoli mesi di {city} — il resto dell'anno è più asciutto di quanto quella cifra lasci intendere.",
     rainEven:
@@ -154,12 +124,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "Nell'arco di {years} anni la retta di tendenza spiega un R² di appena {r2}. Non è un argomento contro la tendenza — significa che i singoli anni a {city} sono governati molto più dalla circolazione che dal lento slittamento di fondo, sicché due annate consecutive, messe a confronto, non dicono quasi nulla.",
   },
   pt: {
-    heatingDeep:
-      "Medido em graus-dia a partir da base de conforto de {base}, {city} acumula num ano médio cerca de {hdd} do lado do aquecimento e apenas {cdd} do lado do arrefecimento. É um valor de física da construção e não de meteorologia: diz durante quanto tempo se prolonga a estação de aquecimento e é o número que decide em que parte do ano uma divisão precisa de ajuda para manter a temperatura.",
-    coolingHeavy:
-      "O arrefecimento fica aqui com cerca de {share} da carga anual em graus-dia — uns {cdd} contra {hdd} do lado do aquecimento, contados a partir da base de conforto de {base}. A questão energética em {city} é, por isso, como dissipar o calor e não como o guardar, o que inverte o calendário do costume: os meses exigentes são os luminosos, não os escuros.",
-    bothLoads:
-      "{city} carrega duas estações de procura a sério e não apenas uma: cerca de {hdd} graus-dia de aquecimento e {cdd} de arrefecimento por ano, face à base de conforto de {base}. A maioria dos sítios pende claramente para um dos lados; um clima que exige as duas coisas a valer guarda os seus períodos amenos para os meses de transição, quando nenhuma das cargas dá muito trabalho.",
     rainConcentrated:
       "A chuva vem numa estação e não repartida pelo ano: os três meses seguidos mais chuvosos levam cerca de {share} do total anual, quando uma distribuição uniforme deixaria aí um quarto. A consequência prática é que a média anual descreve muito mal a maioria dos meses de {city} — o resto do ano é mais seco do que esse número faz crer.",
     rainEven:
@@ -178,12 +142,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "Ao longo de {years} anos a reta de tendência explica um R² de apenas {r2}. Isso não é um argumento contra a tendência — significa que os anos tomados um a um em {city} são governados muito mais pela circulação do que pelo lento deslocamento de fundo, pelo que dois anos seguidos, comparados um com o outro, não dizem quase nada.",
   },
   nl: {
-    heatingDeep:
-      "Uitgedrukt in graaddagen vanaf de comfortbasis {base} komt {city} in een gemiddeld jaar op ongeveer {hdd} aan de verwarmingskant en op slechts {cdd} aan de koelkant. Dat is een bouwfysische grootheid en geen meteorologische: ze beschrijft hoe lang het stookseizoen doorloopt, en ze bepaalt welk deel van het jaar een ruimte hulp nodig heeft om op temperatuur te blijven.",
-    coolingHeavy:
-      "Het koelen neemt hier ongeveer {share} van de jaarlijkse graaddagenlast voor zijn rekening – ruwweg {cdd} tegenover {hdd} aan de verwarmingskant, gemeten vanaf de comfortbasis {base}. Het energievraagstuk in {city} is dus hoe je warmte kwijtraakt en niet hoe je die vasthoudt, en dat keert de gewone kalender om: veeleisend zijn de lichte maanden, niet de donkere.",
-    bothLoads:
-      "{city} kent twee echte seizoenen van vraag in plaats van één: ongeveer {hdd} verwarmings- en {cdd} koelgraaddagen per jaar, gemeten vanaf de comfortbasis {base}. De meeste plaatsen hellen duidelijk naar één kant over; een klimaat dat werkelijk om beide vraagt, heeft zijn milde periodes in de overgangsmaanden, wanneer geen van beide lasten veel te doen heeft.",
     rainConcentrated:
       "De regen valt in één seizoen en ligt niet verspreid over het jaar: de drie natste opeenvolgende maanden zijn goed voor ongeveer {share} van de jaarsom, waar een gelijkmatige verdeling op een kwart zou uitkomen. Het praktische gevolg is dat het jaargemiddelde de meeste afzonderlijke maanden in {city} slecht beschrijft – de rest van het jaar is droger dan dat cijfer doet vermoeden.",
     rainEven:
@@ -202,12 +160,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "Over een reeks van {years} jaar komt de trendlijn niet verder dan een R² van ongeveer {r2}. Dat pleit niet tegen de trend – het betekent dat de afzonderlijke jaren in {city} veel sterker door de circulatie worden bepaald dan door de trage achtergrondverschuiving. Twee opeenvolgende jaren, met elkaar vergeleken, zeggen daardoor vrijwel niets.",
   },
   pl: {
-    heatingDeep:
-      "{city} zbiera w przeciętnym roku około {hdd} stopniodni po stronie grzania i tylko {cdd} po stronie chłodzenia, licząc od progu komfortu {base}. To wielkość z fizyki budowli, a nie z meteorologii: mówi, jak długo ciągnie się sezon grzewczy, i rozstrzyga, przez jaką część roku pomieszczenie potrzebuje pomocy w utrzymaniu swojej temperatury.",
-    coolingHeavy:
-      "Na chłodzenie przypada tu około {share} rocznego obciążenia w stopniodniach – jakieś {cdd} wobec {hdd} po stronie grzania, licząc od progu komfortu {base}. {city} musi zatem przede wszystkim pozbywać się ciepła, a nie je zatrzymywać, co odwraca zwykły kalendarz: wymagające są miesiące jasne, a nie ciemne.",
-    bothLoads:
-      "{city} dźwiga dwa prawdziwe sezony obciążenia zamiast jednego: około {hdd} stopniodni grzania i około {cdd} stopniodni chłodzenia rocznie względem progu komfortu {base}. Większość miejsc wyraźnie przechyla się w jedną stronę; klimat, który poważnie domaga się obu, ma swoje łagodne odcinki w miesiącach przejściowych, gdy żadne z obciążeń nie ma wiele do roboty.",
     rainConcentrated:
       "Deszcz przychodzi tu w jednej porze roku, a nie równo przez cały rok: na trzy najwilgotniejsze kolejne miesiące przypada około {share} sumy rocznej, podczas gdy równomierny rozkład dałby czwartą część. W praktyce znaczy to, że średnia roczna źle opisuje pojedyncze miesiące – {city} przez resztę roku dostaje wyraźnie mniej, niż ta liczba obiecuje.",
     rainEven:
@@ -226,12 +178,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "W ciągu {years} lat prosta trendu wyjaśnia zaledwie niewielką część rozrzutu między latami – R² wynosi tu około {r2}. To nie argument przeciwko trendowi: {city} jest miejscem, w którym poszczególnymi latami rządzi o wiele bardziej cyrkulacja niż powolne przesunięcie tła, więc dwa kolejne lata zestawione ze sobą nie mówią prawie nic.",
   },
   ru: {
-    heatingDeep:
-      "Если считать градусо-дни от базовой температуры {base}, {city} набирает за средний год около {hdd} на стороне отопления и лишь {cdd} на стороне охлаждения. Это величина не метеорологическая, а строительно-физическая: она говорит, как долго тянется отопительный сезон, и именно она решает, какую часть года помещению нужна помощь, чтобы держать температуру.",
-    coolingHeavy:
-      "На охлаждение приходится здесь около {share} годовой суммы градусо-дней — примерно {cdd} против {hdd} на стороне отопления, если считать от базовой температуры {base}. Поэтому {city} решает задачу не удержания тепла, а его сброса, и привычный календарь переворачивается: требовательными оказываются светлые месяцы, а не тёмные.",
-    bothLoads:
-      "{city} несёт не один сезон нагрузки, а два: в градусо-днях от базовой температуры {base} это около {hdd} на отопление и {cdd} на охлаждение за год. Большинство мест заметно клонится в одну сторону; климат, который всерьёз требует и того и другого, отводит мягкое время переходным месяцам, когда ни одна из двух нагрузок толком не работает.",
     rainConcentrated:
       "{city} получает дождь одним сезоном, а не равномерно в течение года: на три самых влажных месяца подряд приходится около {share} годовой суммы, тогда как при ровном распределении там оказалась бы четверть. Отсюда практический вывод: годовое среднее плохо описывает отдельный месяц, потому что остальная часть года суше, чем эта цифра обещает.",
     rainEven:
@@ -250,12 +196,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "На {years}-летнем отрезке коэффициент детерминации линии тренда составляет всего около {r2}. Против самого тренда это не довод: просто в отдельные годы {city} подчиняется скорее циркуляции, чем медленному фоновому сдвигу, и потому два соседних года при сравнении друг с другом не говорят почти ничего.",
   },
   uk: {
-    heatingDeep:
-      "Якщо рахувати градусо-дні від базової температури {base}, {city} за середній рік набирає близько {hdd} з боку опалення і лише {cdd} з боку охолодження. Це величина не метеорологічна, а будівельно-фізична: вона показує, як довго триває опалювальний сезон, і саме вона вирішує, яку частину року приміщення потребує допомоги, щоб утримати температуру.",
-    coolingHeavy:
-      "На охолодження тут припадає близько {share} річної суми градусо-днів — приблизно {cdd} проти {hdd} з боку опалення, якщо рахувати від базової температури {base}. Отже, {city} має не втримувати тепло, а позбуватися його, і це перевертає звичний календар: вимогливими стають світлі місяці, а не темні.",
-    bothLoads:
-      "{city} несе не один сезон навантаження, а два: у градусо-днях від базової температури {base} це близько {hdd} на опалення і {cdd} на охолодження за рік. Більшість місць помітно хилиться в один бік; клімат, який всерйоз вимагає обох, віддає свою лагідну пору перехідним місяцям, коли жодне з двох навантажень не має багато роботи.",
     rainConcentrated:
       "{city} отримує дощ одним сезоном, а не рівномірно протягом року: на три найвологіші місяці поспіль припадає близько {share} річної суми, тоді як за рівного розподілу там опинилася б чверть. Звідси практичний висновок: річне середнє погано описує окремий місяць, бо решта року тут сухіша, ніж обіцяє ця цифра.",
     rainEven:
@@ -274,12 +214,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "На {years}-річному відрізку коефіцієнт детермінації лінії тренду становить лише близько {r2}. Проти самого тренду це не доказ: просто в окремі роки {city} залежить радше від циркуляції, ніж від повільного фонового зсуву, і тому два сусідні роки, порівняні між собою, не говорять майже нічого.",
   },
   ro: {
-    heatingDeep:
-      "Măsurat în grade-zile față de baza de confort de {base}, {city} adună într-un an mediu în jur de {hdd} pe partea de încălzire și doar {cdd} pe cea de răcire. Este o mărime din fizica construcțiilor, nu una meteorologică: arată cât de mult ține sezonul de încălzire și este cifra care decide cât din an o încăpere are nevoie de ajutor ca să își păstreze temperatura.",
-    coolingHeavy:
-      "Răcirii îi revine aici circa {share} din sarcina anuală în grade-zile — vreo {cdd} față de {hdd} pe partea de încălzire, socotite de la baza de confort de {base}. Problema energetică la {city} este așadar cum se scapă de căldură, nu cum se păstrează, iar asta răstoarnă calendarul obișnuit: lunile solicitante sunt cele luminoase, nu cele întunecate.",
-    bothLoads:
-      "{city} duce două sezoane reale de solicitare, nu unul singur: aproximativ {hdd} de grade-zile pentru încălzire și {cdd} pentru răcire într-un an, raportate la baza de confort de {base}. Cele mai multe locuri înclină clar într-o singură direcție; un climat care le cere serios pe amândouă își ține răgazurile blânde în lunile de tranziție, când niciuna dintre cele două sarcini nu are prea mult de lucru.",
     rainConcentrated:
       "Ploaia vine într-un sezon, nu întinsă pe tot parcursul anului: cele mai ploioase trei luni consecutive strâng circa {share} din totalul anual, față de sfertul pe care l-ar lăsa o repartiție uniformă. Consecința practică este că media anuală descrie foarte prost majoritatea lunilor luate una câte una la {city} — restul anului este mai uscat decât sugerează cifra aceea.",
     rainEven:
@@ -298,12 +232,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "Pe parcursul a {years} de ani, dreapta de tendință explică un R² de doar {r2}. Asta nu este un argument împotriva tendinței — înseamnă că anii luați unul câte unul la {city} sunt guvernați mult mai mult de circulație decât de lenta deplasare de fond, așa că doi ani consecutivi, comparați între ei, nu spun mai nimic.",
   },
   el: {
-    heatingDeep:
-      "Σε βαθμοημέρες ως προς τη βάση άνεσης των {base}, η πόλη {city} συγκεντρώνει σε μια μέση χρονιά περίπου {hdd} στη θέρμανση και μόλις {cdd} στην ψύξη. Το μέγεθος ανήκει στη φυσική του κτιρίου και όχι στον καιρό: δείχνει πόσο κρατά η περίοδος θέρμανσης και ορίζει για πόσο μέρος της χρονιάς ένας χώρος χρειάζεται βοήθεια για να διατηρήσει τη θερμοκρασία του.",
-    coolingHeavy:
-      "Η ψύξη σηκώνει εδώ περίπου {share} του ετήσιου φορτίου σε βαθμοημέρες — κάπου {cdd} απέναντι σε {hdd} από την πλευρά της θέρμανσης, με βάση άνεσης τους {base}. Το ενεργειακό ερώτημα στην πόλη {city} είναι επομένως πώς αποβάλλεται η θερμότητα και όχι πώς συγκρατείται, κι αυτό αντιστρέφει το συνηθισμένο ημερολόγιο: απαιτητικοί είναι οι φωτεινοί μήνες, όχι οι σκοτεινοί.",
-    bothLoads:
-      "Η πόλη {city} σηκώνει δύο πραγματικές εποχές ζήτησης αντί για μία: περίπου {hdd} βαθμοημέρες θέρμανσης και {cdd} ψύξης τον χρόνο, με βάση άνεσης τους {base}. Τα περισσότερα μέρη γέρνουν καθαρά προς τη μία πλευρά· ένα κλίμα που ζητά και τα δύο στα σοβαρά αφήνει τα ήπια διαστήματά του στους ενδιάμεσους μήνες, όταν κανένα από τα δύο φορτία δεν δουλεύει πολύ.",
     rainConcentrated:
       "Η βροχή έρχεται σε εποχή και όχι απλωμένη σε όλη τη χρονιά: οι τρεις πιο υγροί συνεχόμενοι μήνες κουβαλούν περίπου {share} του ετήσιου συνόλου, εκεί όπου μια ομοιόμορφη κατανομή θα άφηνε το ένα τέταρτο. Πρακτικά, στην πόλη {city} ο ετήσιος μέσος περιγράφει άσχημα τον κάθε μήνα ξεχωριστά — ο υπόλοιπος χρόνος είναι πιο στεγνός από ό,τι υπόσχεται αυτό το νούμερο.",
     rainEven:
@@ -322,12 +250,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "Σε {years} χρόνια η γραμμή τάσης φτάνει σε συντελεστή προσδιορισμού μόλις γύρω στο {r2}. Αυτό δεν είναι επιχείρημα κατά της τάσης — σημαίνει ότι τα μεμονωμένα χρόνια στην πόλη {city} τα ορίζει πολύ περισσότερο η κυκλοφορία της ατμόσφαιρας παρά η αργή μετατόπιση του υποβάθρου, οπότε δύο διαδοχικές χρονιές, συγκρινόμενες μεταξύ τους, δεν λένε σχεδόν τίποτα.",
   },
   sk: {
-    heatingDeep:
-      "{city} nazbiera v priemernom roku okolo {hdd} denostupňov na vykurovacej strane a len {cdd} na chladiacej strane, počítané od komfortnej základne {base}. Je to veličina zo stavebnej fyziky, nie z meteorológie: hovorí, ako dlho trvá vykurovacia sezóna, a rozhoduje o tom, akú časť roka potrebuje miestnosť pomoc, aby si svoju teplotu udržala.",
-    coolingHeavy:
-      "Na chladenie tu pripadá asi {share} ročnej záťaže v denostupňoch – zhruba {cdd} proti {hdd} na vykurovacej strane, merané od komfortnej základne {base}. {city} teda rieši predovšetkým to, ako sa tepla zbaviť, a nie ako ho udržať, čo obracia zaužívaný kalendár: náročné sú svetlé mesiace, nie tmavé.",
-    bothLoads:
-      "{city} nesie dve skutočné sezóny záťaže namiesto jednej: zhruba {hdd} vykurovacích a {cdd} chladiacich denostupňov za rok proti komfortnej základni {base}. Väčšina miest sa výrazne kloní na jednu stranu; podnebie, ktoré si vážne žiada oboje, má svoje mierne úseky v prechodných mesiacoch, keď ani jedna záťaž nemá veľa práce.",
     rainConcentrated:
       "Dážď tu prichádza v jednom období, a nie rozložený do celého roka: tri najvlhkejšie po sebe idúce mesiace nesú asi {share} ročného súčtu tam, kde by rovnomerné rozdelenie dalo štvrtinu. Prakticky to znamená, že ročný priemer opisuje jednotlivé mesiace zle – po zvyšok roka dostáva {city} citeľne menej, než tá hodnota sľubuje.",
     rainEven:
@@ -346,12 +268,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "Počas {years} rokov vysvetlí trendová priamka len malú časť medziročného rozptylu – R² okolo {r2}. Nie je to argument proti trendu: {city} je miesto, kde o jednotlivých rokoch rozhoduje oveľa viac cirkulácia než pomalý posun pozadia, takže dva po sebe idúce roky postavené vedľa seba nepovedia o smerovaní takmer nič.",
   },
   sv: {
-    heatingDeep:
-      "Räknat i graddagar mot komfortbasen {base} samlar {city} under ett normalår ungefär {hdd} på värmesidan och bara {cdd} på kylsidan. Det är ett byggnadsfysikaliskt mått och inte ett vädermått: det beskriver hur länge eldningssäsongen håller i sig, och det är siffran som avgör hur stor del av året ett rum behöver hjälp att hålla sin temperatur.",
-    coolingHeavy:
-      "Kylningen står här för omkring {share} av årets graddagslast – ungefär {cdd} mot {hdd} på värmesidan, räknat från komfortbasen {base}. Energifrågan i {city} är alltså hur man blir av med värme och inte hur man håller kvar den, vilket vänder på den vanliga kalendern: de krävande månaderna är de ljusa, inte de mörka.",
-    bothLoads:
-      "{city} har två verkliga behovssäsonger i stället för en: ungefär {hdd} värmegraddagar och {cdd} kylgraddagar om året mot komfortbasen {base}. De flesta orter lutar tydligt åt ett håll; ett klimat som kräver bådadera på allvar har sina milda perioder i övergångsmånaderna, när ingen av de två lasterna har särskilt mycket att göra.",
     rainConcentrated:
       "Regnet kommer under en säsong och inte jämnt över året: de tre blötaste månaderna i följd står för omkring {share} av årssumman, medan en jämn fördelning skulle ge en fjärdedel. Följden är att årsmedelvärdet beskriver de flesta enskilda månader i {city} dåligt – resten av året är torrare än den siffran antyder.",
     rainEven:
@@ -370,12 +286,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "Sett över {years} år stannar trendlinjens förklaringsgrad vid omkring {r2}. Det är inget argument mot trenden – det betyder att de enskilda åren i {city} styrs långt mer av cirkulationen än av den långsamma bakgrundsförskjutningen, och två år i följd säger därför nästan ingenting om varandra.",
   },
   fi: {
-    heatingDeep:
-      "{city} kerää keskimääräisenä vuonna noin {hdd} astepäivää lämmityksen puolelle ja vain {cdd} jäähdytyksen puolelle, kun vertailukohtana on mukavuusraja {base}. Kyse on rakennusfysiikan suureesta eikä sään suureesta: se kertoo, kuinka pitkään lämmityskausi kestää, ja se ratkaisee, kuinka suuren osan vuodesta huone tarvitsee apua lämpötilansa ylläpitämiseen.",
-    coolingHeavy:
-      "Jäähdytyksen osuus vuotuisesta astepäiväkuormasta on täällä noin {share} – jäähdytyksen puolella noin {cdd} astepäivää ja lämmityksen puolella {hdd}, kun vertailukohtana on mukavuusraja {base}. {city} ratkaisee siis sitä, miten lämmöstä päästään eroon, ei sitä, miten se pidetään sisällä, ja se kääntää totutun kalenterin ympäri: vaativia ovat valoisat kuukaudet, eivät pimeät.",
-    bothLoads:
-      "Kuormituskausia on täällä kaksi eikä yksi: {city} kerää vuodessa noin {hdd} lämmitys- ja {cdd} jäähdytysastepäivää, kun vertailukohtana on mukavuusraja {base}. Useimmat paikat kallistuvat selvästi toiseen suuntaan; ilmasto, joka vaatii molempia tosissaan, viettää leudot jaksonsa välikuukausina, jolloin kumpikaan kuorma ei tee juuri työtä.",
     rainConcentrated:
       "Sade tulee yhtenä vuodenaikana eikä tasaisesti pitkin vuotta: kolmelle peräkkäiselle sateisimmalle kuukaudelle osuu noin {share} vuosisummasta, kun tasainen jakauma jättäisi niille neljänneksen. Käytännön seuraus on se, että vuosikeskiarvo kuvaa yksittäisiä kuukausia huonosti – {city} on suurimman osan vuodesta kuivempi kuin tuo luku antaa ymmärtää.",
     rainEven:
@@ -394,12 +304,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "Trendisuoran selitysaste jää {years} vuoden aikana noin arvoon {r2}. Se ei puhu trendiä vastaan: {city} elää yksittäiset vuotensa paljon enemmän kiertoliikkeen kuin hitaan taustamuutoksen ehdoilla, ja siksi kaksi peräkkäistä vuotta ei kerro toisistaan juuri mitään.",
   },
   nb: {
-    heatingDeep:
-      "Omregnet til graddager mot komfortbasen {base} samler {city} i et normalår rundt {hdd} på oppvarmingssiden og bare {cdd} på kjølesiden. Det er en bygningsfysisk størrelse og ikke en værstørrelse: den sier hvor lenge fyringssesongen varer, og den avgjør hvor stor del av året et rom trenger hjelp til å holde temperaturen.",
-    coolingHeavy:
-      "Kjøling står her for omtrent {share} av graddagslasten gjennom året – rundt {cdd} mot {hdd} på oppvarmingssiden, målt fra komfortbasen {base}. Energispørsmålet i {city} er derfor hvordan man blir kvitt varmen, ikke hvordan man holder på den, og det snur om på den vante kalenderen: de krevende månedene er de lyse, ikke de mørke.",
-    bothLoads:
-      "{city} har to virkelige behovssesonger og ikke én: rundt {hdd} varmegraddager og {cdd} kjølegraddager i året mot komfortbasen {base}. De fleste steder heller tydelig én vei; et klima som krever begge deler for alvor, har de milde periodene sine i overgangsmånedene, når ingen av lastene har mye å gjøre.",
     rainConcentrated:
       "Regnet kommer i en sesong og ikke jevnt gjennom året: de tre våteste månedene på rad står for omtrent {share} av årssummen, mens en jevn fordeling ville ha gitt en fjerdedel. Følgen er at årsgjennomsnittet beskriver de fleste enkeltmånedene i {city} dårlig – resten av året er tørrere enn tallet gir inntrykk av.",
     rainEven:
@@ -418,12 +322,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "Sett over {years} år stopper forklaringsgraden til trendlinjen ved rundt {r2}. Det er ikke et argument mot trenden – det betyr at de enkelte årene i {city} styres langt mer av sirkulasjonen enn av den langsomme bakgrunnsforskyvningen, og to år på rad sier derfor nesten ingenting om hverandre.",
   },
   bg: {
-    heatingDeep:
-      "{city} натрупва в средна година около {hdd} градусо-дни от страната на отоплението и едва {cdd} от страната на охлаждането, отчетено от комфортната база {base}. Това е величина от строителната физика, а не от метеорологията: тя казва колко дълго трае отоплителният сезон и решава каква част от годината помещението има нужда от помощ, за да задържи температурата си.",
-    coolingHeavy:
-      "На охлаждането тук се пада около {share} от годишното натоварване в градусо-дни – близо {cdd} срещу {hdd} от страната на отоплението, отчетени от комфортната база {base}. Затова {city} решава преди всичко как да се освободи от топлината, а не как да я задържи, което обръща обичайния календар: тежки са светлите месеци, а не тъмните.",
-    bothLoads:
-      "{city} носи два истински сезона на натоварване вместо един: около {hdd} отоплителни и {cdd} охладителни градусо-дни годишно спрямо комфортната база {base}. Повечето места клонят силно към едната страна; климат, който сериозно иска и двете, има меките си отрязъци в преходните месеци, когато нито едното от двете натоварвания не върши много работа.",
     rainConcentrated:
       "Дъждът тук идва в един сезон, а не разпределен през годината: трите най-влажни последователни месеца носят около {share} от годишния сбор там, където равномерното разпределение би дало една четвърт. На практика това значи, че годишната средна стойност описва зле отделните месеци – през останалата част от годината {city} получава осезаемо по-малко, отколкото обещава тази цифра.",
     rainEven:
@@ -442,12 +340,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "За {years} години правата на тренда обяснява едва малка част от разсейването между годините – R² около {r2}. Това не е довод против тренда: отделните години в {city} се управляват много повече от циркулацията, отколкото от бавното изместване на фона, така че две последователни години, сравнени една с друга, не казват почти нищо.",
   },
   hr: {
-    heatingDeep:
-      "{city} u prosječnoj godini skupi oko {hdd} stupanj-dana na strani grijanja i tek {cdd} na strani hlađenja, računato od osnovice udobnosti {base}. To je veličina iz građevinske fizike, a ne iz meteorologije: govori koliko dugo traje sezona grijanja i odlučuje o tome koliki dio godine prostoriji treba pomoć da zadrži svoju temperaturu.",
-    coolingHeavy:
-      "Na hlađenje ovdje otpada oko {share} godišnjeg opterećenja u stupanj-danima – nekih {cdd} naspram {hdd} na strani grijanja, mjereno od osnovice udobnosti {base}. {city} stoga prije svega rješava kako se osloboditi topline, a ne kako je zadržati, što izvrće uobičajeni kalendar: zahtjevni su svijetli mjeseci, a ne tamni.",
-    bothLoads:
-      "{city} nosi dvije prave sezone opterećenja umjesto jedne: oko {hdd} stupanj-dana grijanja i {cdd} stupanj-dana hlađenja godišnje naspram osnovice udobnosti {base}. Većina se mjesta jasno naginje na jednu stranu; podneblje koje ozbiljno traži oboje ima svoje blage dionice u prijelaznim mjesecima, kad nijedno opterećenje nema mnogo posla.",
     rainConcentrated:
       "Kiša ovdje dolazi u jednom godišnjem dobu, a ne raspoređena tijekom godine: tri najvlažnija uzastopna mjeseca nose oko {share} godišnjeg zbroja ondje gdje bi ravnomjerna raspodjela dala četvrtinu. U praksi to znači da godišnji prosjek loše opisuje pojedine mjesece – ostatak godine {city} dobiva osjetno manje nego što ta brojka obećava.",
     rainEven:
@@ -466,12 +358,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "Tijekom {years} godina pravac trenda objašnjava tek malen dio međugodišnjeg raspršenja – R² od oko {r2}. To nije dokaz protiv trenda: {city} je mjesto gdje pojedinim godinama daleko više upravlja cirkulacija nego spori pomak pozadine, pa dvije uzastopne godine, uspoređene jedna s drugom, ne kazuju gotovo ništa.",
   },
   lv: {
-    heatingDeep:
-      "Rēķinot grāddienās pret komforta bāzi {base}, {city} vidējā gadā apkures pusē uzkrāj aptuveni {hdd}, bet dzesēšanas pusē tikai {cdd}. Tas ir būvfizikas, nevis laikapstākļu lielums: tas pasaka, cik gara ir apkures sezona, un tieši tas izšķir, cik lielu gada daļu telpai vajadzīga palīdzība, lai noturētu savu temperatūru.",
-    coolingHeavy:
-      "Dzesēšana šeit veido aptuveni {share} no gada grāddienu slodzes – ap {cdd} pret {hdd} apkures pusē, mērot no komforta bāzes {base}. {city} tāpēc ir vieta, kur enerģijas jautājums ir, kā siltumu aizvadīt, nevis kā to noturēt, un tas apgriež ierasto kalendāru otrādi: prasīgie ir gaišie mēneši, nevis tumšie.",
-    bothLoads:
-      "{city} nes divas īstas slodzes sezonas, nevis vienu: pret komforta bāzi {base} apkures grāddienu summa gadā ir ap {hdd}, bet dzesēšanas grāddienu summa – ap {cdd}. Lielākā daļa vietu skaidri sliecas uz vienu pusi; klimats, kas nopietni prasa abas, savus maigākos posmus pavada pārejas mēnešos, kad neviena no slodzēm daudz nedara.",
     rainConcentrated:
       "{city} lietu saņem sezonā, nevis izlīdzinātu pa visu gadu: trīs mitrākie mēneši pēc kārtas nes aptuveni {share} no gada kopsummas, lai gan vienmērīgā sadalījumā tur būtu ceturtdaļa. Praktiskās sekas ir tādas, ka gada vidējais lielums lielāko daļu atsevišķu mēnešu apraksta slikti – pārējais gads ir sausāks, nekā šis skaitlis liek domāt.",
     rainEven:
@@ -490,12 +376,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "{years} gadu garumā tendences taisnes determinācijas koeficients ir tikai ap {r2}. Tas nav arguments pret pašu tendenci – tas nozīmē, ka {city} savos atsevišķajos gados daudz vairāk pakļaujas cirkulācijai nekā lēnajai fona nobīdei, tāpēc divi gadi pēc kārtas, salīdzināti savā starpā, nepasaka teju neko.",
   },
   et: {
-    heatingDeep:
-      "{city} kogub keskmisel aastal kütte poolele umbes {hdd} ja jahutuse poolele vaid {cdd} kraadpäeva, mõõdetuna {base} mugavusbaasi suhtes. See on ehitusfüüsika, mitte meteoroloogia suurus: see ütleb, kui kaua kütteperiood kestab, ja just see otsustab, kui suure osa aastast vajab ruum oma temperatuuri hoidmiseks abi.",
-    coolingHeavy:
-      "Aasta kraadpäevakoormusest kannab siin umbes {share} jahutus – {base} mugavusbaasist mõõdetuna ligikaudu {cdd} kraadpäeva jahutuse ja {hdd} kütte poolel. {city} ei pea seetõttu soojust majas hoidma, vaid sellest lahti saama, ja see pöörab harjunud kalendri ümber: nõudlikud on valged kuud, mitte pimedad.",
-    bothLoads:
-      "{city} kannab ühe nõudlushooaja asemel kahte: {base} mugavusbaasi suhtes umbes {hdd} kütte- ja {cdd} jahutuskraadpäeva aastas. Enamik kohti kaldub selgelt ühele poole; kliima, mis nõuab tõsiselt mõlemat, veedab oma leebed lõigud üleminekukuudel, kui kumbki koormus eriti tööd ei tee.",
     rainConcentrated:
       "{city} saab vihma hooajana, mitte ühtlaselt läbi kogu aasta: kolm järjestikust kõige märjemat kuud kannavad aasta kogusummast umbes {share}, ühtlase jaotuse korral langeks sinna veerand. Praktiline järeldus on see, et aasta keskmine kirjeldab üksikuid kuid halvasti – ülejäänud aasta on kuivem, kui see arv lubab.",
     rainEven:
@@ -514,12 +394,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "{years} aasta jooksul jääb trendijoone determinatsioonikordaja vaid umbes {r2} juurde. See ei räägi trendi vastu – {city} sõltub üksikutel aastatel palju rohkem õhuringlusest kui aeglasest taustanihkest, nii et kaks järjestikust aastat teineteisega võrreldes ei ütle peaaegu midagi.",
   },
   ca: {
-    heatingDeep:
-      "Mesurat en graus-dia respecte a la base de confort de {base}, {city} acumula en un any mitjà uns {hdd} pel costat de la calefacció i tot just {cdd} pel de la refrigeració. És una magnitud de física de l'edifici més que no pas de meteorologia: diu quant s'allarga la temporada de calefacció i és la xifra que decideix quina part de l'any una estança necessita ajuda per mantenir la temperatura.",
-    coolingHeavy:
-      "Aquí la refrigeració s'emporta prop del {share} de la càrrega anual en graus-dia — uns {cdd} contra {hdd} pel costat de la calefacció, comptats des de la base de confort de {base}. La qüestió energètica a {city} és, doncs, com desfer-se de la calor i no pas com retenir-la, cosa que capgira el calendari habitual: els mesos exigents són els lluminosos, no els foscos.",
-    bothLoads:
-      "{city} sosté dues temporades de demanda de debò i no una de sola: al voltant de {hdd} graus-dia de calefacció i {cdd} de refrigeració l'any respecte a la base de confort de {base}. La majoria de llocs es decanten clarament cap a un cantó; un clima que demana totes dues coses de veritat reserva els trams suaus per als mesos de transició, quan cap de les dues càrregues no treballa gaire.",
     rainConcentrated:
       "La pluja arriba en una estació i no repartida al llarg de l'any: els tres mesos consecutius més plujosos s'emporten prop del {share} del total anual, davant de la quarta part que hi deixaria un repartiment uniforme. La conseqüència pràctica és que la mitjana anual descriu molt malament la major part dels mesos de {city} — la resta de l'any és més seca del que aquesta xifra fa pensar.",
     rainEven:
@@ -538,12 +412,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "Al llarg de {years} anys la recta de tendència només explica un R² d'uns {r2}. Això no és cap argument contra la tendència — vol dir que els anys concrets de {city} els governa molt més la circulació que no pas el lent desplaçament de fons, de manera que dos anys seguits, comparats l'un amb l'altre, gairebé no diuen res.",
   },
   is: {
-    heatingDeep:
-      "Mælt í gráðudögum frá þægindamörkunum {base} safnar {city} á meðalári um {hdd} á hitunarhliðinni og aðeins {cdd} á kælihliðinni. Þetta er byggingareðlisfræðileg stærð fremur en veðurstærð: hún lýsir því hversu lengi kyndingartímabilið stendur og ræður því hve stóran hluta ársins herbergi þarf aðstoð við að halda hita sínum.",
-    coolingHeavy:
-      "Kæling nemur hér um {share} af gráðudagaálagi ársins – um {cdd} á móti {hdd} á hitunarhliðinni, reiknað frá þægindamörkunum {base}. Orkuspurningin í {city} snýst því um hvernig losna má við varma en ekki hvernig halda skal í hann, og það snýr venjulegu dagatali á hvolf: kröfuhörðu mánuðirnir eru þeir björtu en ekki þeir dimmu.",
-    bothLoads:
-      "{city} býr við tvö raunveruleg álagstímabil en ekki eitt: um {hdd} hitunargráðudaga og {cdd} kæligráðudaga á ári miðað við þægindamörkin {base}. Flestir staðir halla sér greinilega í aðra áttina; loftslag sem krefst hvors tveggja í alvöru á sín mildu skeið í mánuðunum þar á milli, þegar hvorugt álagið hefur mikið að gera.",
     rainConcentrated:
       "Regnið kemur á einni árstíð en ekki jafnt yfir árið: í þremur votustu mánuðunum í röð fellur um {share} af ársúrkomunni, en jöfn dreifing gæfi fjórðung. Afleiðingin er sú að ársmeðaltalið lýsir einstökum mánuðum í {city} illa – afgangur ársins er þurrari en talan gefur til kynna.",
     rainEven:
@@ -562,12 +430,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "Yfir {years} ár nemur skýringarhlutfall leitnilínunnar aðeins um {r2}. Það mælir ekki gegn leitninni – það þýðir að einstök ár í {city} ráðast miklu fremur af hringrás lofthjúpsins en af hægfara grunnbreytingunni, og því segja tvö ár í röð nánast ekkert hvort um annað.",
   },
   tr: {
-    heatingDeep:
-      "{base} konfor tabanına göre derece-gün olarak ölçüldüğünde, {city} ortalama bir yılda ısıtma tarafında yaklaşık {hdd}, soğutma tarafında ise yalnızca {cdd} biriktiriyor. Bu meteorolojik değil, yapı fiziğine ait bir büyüklüktür: ısıtma mevsiminin ne kadar sürdüğünü anlatır ve bir mekânın yılın ne kadarında sıcaklığını korumak için desteğe ihtiyaç duyduğuna karar verir.",
-    coolingHeavy:
-      "Yıllık derece-gün yükünün yaklaşık {share} kadarını burada soğutma taşıyor – {base} konfor tabanından ölçüldüğünde ısıtmadaki {hdd} derece-güne karşılık soğutmada {cdd} derece-gün var. {city} için enerji sorusu bu yüzden ısıyı tutmak değil atmaktır, bu da alışılmış takvimi tersine çevirir: zorlu aylar karanlık olanlar değil, aydınlık olanlardır.",
-    bothLoads:
-      "{city} tek bir talep mevsimi değil, iki gerçek talep mevsimi taşıyor: {base} konfor tabanına göre yılda yaklaşık {hdd} ısıtma ve {cdd} soğutma derece-günü. Çoğu yer belirgin biçimde tek yöne yatar; her ikisini de ciddi ciddi isteyen bir iklim, ılıman dönemlerini iki yükün de fazla iş görmediği geçiş aylarında geçirir.",
     rainConcentrated:
       "Yağmur yıla yayılarak değil, bir mevsim halinde geliyor: art arda gelen en yağışlı üç ay yıllık toplamın yaklaşık {share} kadarını taşıyor; eşit bir dağılımda buraya dörtte bir düşerdi. Bunun pratik sonucu şudur: yıllık ortalama, {city} için tek tek ayları kötü anlatır – yılın geri kalanı o rakamın düşündürdüğünden kurudur.",
     rainEven:
@@ -586,12 +448,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "{years} yıl boyunca eğilim doğrusunun belirlilik katsayısı yalnızca {r2} dolayında kalıyor. Bu, eğilimin aleyhine bir kanıt değildir – {city} için tek tek yılları yavaş arka plan kaymasından çok atmosfer dolaşımının belirlediği anlamına gelir; dolayısıyla arka arkaya gelen iki yıl, birbiriyle karşılaştırıldığında neredeyse hiçbir şey söylemez.",
   },
   ar: {
-    heatingDeep:
-      "بحساب درجات-الأيام من أساس الراحة {base}، تجمع {city} في السنة المتوسطة نحو {hdd} على جانب التدفئة ولا تجمع على جانب التبريد سوى {cdd}. وهذا رقم من فيزياء البناء لا من الطقس: فهو يصف طول موسم التدفئة، وهو الرقم الذي يقرّر كم من السنة تحتاج فيه الغرفة إلى عون كي تحفظ درجة حرارتها.",
-    coolingHeavy:
-      "يستأثر التبريد هنا بنحو {share} من حِمل درجات-الأيام السنوي — قرابة {cdd} مقابل {hdd} على جانب التدفئة، قياسًا من أساس الراحة {base}. لذلك يصير سؤال الطاقة في {city} كيف نتخلص من الحرارة لا كيف نحتفظ بها، وهو ما يقلب التقويم المعتاد: الشهور المرهِقة هي المضيئة لا المظلمة.",
-    bothLoads:
-      "تحمل {city} موسمَي طلب حقيقيَّين لا موسمًا واحدًا: نحو {hdd} من درجات-أيام التدفئة و{cdd} من درجات-أيام التبريد في السنة، قياسًا من أساس الراحة {base}. ومعظم المواقع يميل ميلًا واضحًا إلى جهة واحدة؛ أما المناخ الذي يطلب الاثنين بجدّ فيقضي فتراته المعتدلة في شهور الانتقال، حين لا يعمل أيّ من الحملين كثيرًا.",
     rainConcentrated:
       "يأتي المطر في موسم لا موزّعًا على السنة: تحمل الشهور الثلاثة المتتالية الأغزر مطرًا نحو {share} من الحصيلة السنوية، بينما كان التوزيع المتساوي سيضع فيها الربع. والنتيجة العملية أن المتوسط السنوي يصف أكثر شهور {city} وصفًا رديئًا — فبقية السنة أشدّ جفافًا مما يوحي به ذلك الرقم.",
     rainEven:
@@ -610,12 +466,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "على امتداد {years} من السنين لا يبلغ معامل تحديد خط الاتجاه سوى نحو {r2}. وليس في ذلك حجة على الاتجاه نفسه — بل يعني أن السنوات المفردة في {city} تحكمها الدورة الجوية أكثر بكثير مما يحكمها الانزياح البطيء في الخلفية، حتى إن سنتين متتاليتين، إذا قوبلت إحداهما بالأخرى، لا تكادان تقولان شيئًا.",
   },
   cs: {
-    heatingDeep:
-      "{city} nasbírá v průměrném roce kolem {hdd} denostupňů na topné straně a jen {cdd} na chladicí straně, počítáno od komfortní základny {base}. Je to veličina ze stavební fyziky, ne z meteorologie: popisuje, jak dlouho trvá topná sezona, a rozhoduje o tom, jakou část roku potřebuje místnost pomoc, aby si svou teplotu udržela.",
-    coolingHeavy:
-      "Na chlazení tu připadá asi {share} roční zátěže v denostupních – zhruba {cdd} proti {hdd} na topné straně, měřeno od komfortní základny {base}. {city} tedy řeší především to, jak se tepla zbavit, a ne jak ho udržet, což obrací obvyklý kalendář: náročné jsou měsíce světlé, nikoli tmavé.",
-    bothLoads:
-      "{city} nese dvě opravdové sezony zátěže, a ne jednu: zhruba {hdd} topných a {cdd} chladicích denostupňů ročně proti komfortní základně {base}. Většina míst se výrazně kloní na jednu stranu; podnebí, které vyžaduje obojí doopravdy, tráví své mírné úseky v přechodných měsících, kdy ani jedna zátěž nemá mnoho práce.",
     rainConcentrated:
       "Déšť tu přichází v jednom období, a ne rozložený do celého roku: tři nejvlhčí po sobě jdoucí měsíce nesou asi {share} roční sumy tam, kde by rovnoměrné rozdělení dalo čtvrtinu. Prakticky to znamená, že roční průměr popisuje jednotlivé měsíce špatně – po zbytek roku dostává {city} znatelně méně, než ta hodnota slibuje.",
     rainEven:
@@ -634,12 +484,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "Během {years} let vysvětlí trendová přímka jen malou část meziročního rozptylu – R² kolem {r2}. Není to argument proti trendu: {city} je místo, kde o jednotlivých letech rozhoduje mnohem víc cirkulace než pomalý posun pozadí, takže dva po sobě jdoucí roky postavené vedle sebe neřeknou o směru vývoje skoro nic.",
   },
   hu: {
-    heatingDeep:
-      "A {base}-os komfortbázishoz mérve {city} egy átlagos évben nagyjából {hdd} fűtési és mindössze {cdd} hűtési foknapot gyűjt össze. Ez épületfizikai, nem meteorológiai mennyiség: azt írja le, meddig tart a fűtési idény, és az dönti el, hogy az év mekkora részében szorul segítségre egy helyiség ahhoz, hogy tartani tudja a hőmérsékletét.",
-    coolingHeavy:
-      "Az éves foknapterhelésnek nagyjából {share}-át itt a hűtés viszi – a {base}-os komfortbázistól mérve a fűtési oldal {hdd} foknapjával szemben {cdd} hűtési foknap áll. {city} energetikai kérdése ezért nem az, hogyan tartsuk bent a hőt, hanem az, hogyan szabaduljunk meg tőle, és ez megfordítja a megszokott naptárt: a világos hónapok a megterhelők, nem a sötétek.",
-    bothLoads:
-      "{city} nem egy, hanem két valódi terhelési évszakot visz: a {base}-os komfortbázishoz mérve évente nagyjából {hdd} fűtési és {cdd} hűtési foknapot. A legtöbb hely határozottan az egyik irányba dől; az az éghajlat, amelyik mindkettőt komolyan kéri, az átmeneti hónapokban tölti a maga enyhe szakaszait, amikor egyik terhelés sem dolgozik sokat.",
     rainConcentrated:
       "Az eső évszakban érkezik, nem az évre elosztva: a három legcsapadékosabb egymást követő hónap viszi az éves összeg mintegy {share}-át, míg egyenletes eloszlás mellett a negyede jutna ide. Ennek gyakorlati következménye, hogy az éves átlag rosszul írja le {city} egyes hónapjait – az év többi része szárazabb, mint amit ez a szám sejtet.",
     rainEven:
@@ -658,12 +502,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "{years} év alatt a trendvonal determinációs együtthatója mindössze {r2} körül marad. Ez nem a trend ellen szól – azt jelenti, hogy {city} egyes éveit sokkal inkább a légköri áramlás alakítja, mint a lassú háttéreltolódás, így két egymást követő év egymáshoz mérve szinte semmit nem mond.",
   },
   da: {
-    heatingDeep:
-      "Målt i graddage mod komfortbasen {base} samler {city} i et gennemsnitligt år omkring {hdd} på varmesiden og kun {cdd} på kølesiden. Det er en bygningsfysisk størrelse og ikke en vejrstørrelse: den beskriver, hvor længe fyringssæsonen løber, og den afgør, hvor stor en del af året et rum har brug for hjælp til at holde sin temperatur.",
-    coolingHeavy:
-      "Køling står her for omkring {share} af årets graddagsbelastning – cirka {cdd} mod {hdd} på varmesiden, målt fra komfortbasen {base}. Energispørgsmålet i {city} er derfor, hvordan man kommer af med varmen, og ikke hvordan man holder på den, og det vender den vante kalender om: de krævende måneder er de lyse, ikke de mørke.",
-    bothLoads:
-      "{city} har to virkelige behovssæsoner i stedet for én: omkring {hdd} varmegraddage og {cdd} kølegraddage om året mod komfortbasen {base}. De fleste steder hælder tydeligt til den ene side; et klima, der kræver begge dele for alvor, har sine milde perioder i overgangsmånederne, hvor ingen af belastningerne har synderligt travlt.",
     rainConcentrated:
       "Regnen kommer i en sæson og ikke fordelt over året: de tre vådeste måneder i træk står for omkring {share} af årssummen, hvor en jævn fordeling ville give en fjerdedel. Den praktiske følge er, at årsgennemsnittet beskriver de fleste enkeltmåneder i {city} dårligt – resten af året er tørrere, end det tal antyder.",
     rainEven:
@@ -682,12 +520,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "Set over {years} år stopper trendlinjens forklaringsgrad ved omkring {r2}. Det taler ikke imod trenden – det betyder, at de enkelte år i {city} styres langt mere af cirkulationen end af den langsomme baggrundsforskydning, og to år i træk siger derfor næsten ingenting om hinanden.",
   },
   sl: {
-    heatingDeep:
-      "{city} v povprečnem letu nabere okoli {hdd} stopinjskih dni na ogrevalni strani in le {cdd} na hladilni, merjeno od izhodišča udobja {base}. To je količina iz gradbene fizike in ne iz meteorologije: pove, kako dolgo traja ogrevalna sezona, in odloča, kolikšen del leta prostor potrebuje pomoč, da zadrži svojo temperaturo.",
-    coolingHeavy:
-      "Na hlajenje tu odpade približno {share} letne obremenitve v stopinjskih dnevih – kakih {cdd} proti {hdd} na ogrevalni strani, merjeno od izhodišča udobja {base}. {city} tako rešuje predvsem to, kako se toplote znebiti, in ne kako jo zadržati, kar obrne običajni koledar: zahtevni so svetli meseci, ne temni.",
-    bothLoads:
-      "{city} nosi dve resnični sezoni obremenitve in ne ene: okoli {hdd} ogrevalnih in okoli {cdd} hladilnih stopinjskih dni na leto glede na izhodišče udobja {base}. Večina krajev se močno nagiba na eno stran; podnebje, ki zares zahteva oboje, ima svoje mile odseke v prehodnih mesecih, ko nobena od obeh obremenitev nima veliko dela.",
     rainConcentrated:
       "Dež tu prihaja v enem letnem času in ne razporejen čez vse leto: trije najbolj namočeni zaporedni meseci nosijo približno {share} letne vsote tam, kjer bi enakomerna razporeditev dala četrtino. V praksi to pomeni, da letno povprečje posamezne mesece opisuje slabo – preostanek leta {city} dobi občutno manj, kot ta številka obeta.",
     rainEven:
@@ -706,12 +538,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "V {years} letih trendna premica pojasni le majhen del medletne razpršenosti – R² okoli {r2}. To ni dokaz proti trendu: {city} je kraj, kjer posamezna leta veliko bolj krmili cirkulacija kot počasen premik ozadja, zato dve zaporedni leti, primerjani med seboj, o smeri razvoja ne povesta skoraj ničesar.",
   },
   lt: {
-    heatingDeep:
-      "Skaičiuojant laipsniadieniais nuo {base} komforto bazės, {city} per vidutinius metus šildymo pusėje sukaupia apie {hdd}, o vėsinimo pusėje – vos {cdd}. Tai pastato fizikos, o ne orų dydis: jis pasako, kiek trunka šildymo sezonas, ir būtent jis lemia, kokią metų dalį patalpai reikia pagalbos, kad išlaikytų savo temperatūrą.",
-    coolingHeavy:
-      "Vėsinimui čia tenka apie {share} metinės laipsniadienių apkrovos – apie {cdd} prieš {hdd} šildymo pusėje, skaičiuojant nuo {base} komforto bazės. Todėl {city} sprendžia ne kaip šilumą išlaikyti, o kaip jos atsikratyti, ir tai apverčia įprastą kalendorių: reiklieji mėnesiai čia yra šviesieji, o ne tamsieji.",
-    bothLoads:
-      "{city} turi ne vieną, o du tikrus apkrovos sezonus: per metus šildymo laipsniadienių suma nuo {base} komforto bazės siekia apie {hdd}, o vėsinimo – apie {cdd}. Dauguma vietų aiškiai krypsta į vieną pusę; klimatas, kuris rimtai reikalauja abiejų, savo švelniuosius tarpsnius praleidžia pereinamaisiais mėnesiais, kai nė viena apkrova daug nedirba.",
     rainConcentrated:
       "{city} lietų gauna per vieną sezoną, o ne tolygiai per visus metus: trys drėgniausi mėnesiai iš eilės neša apie {share} metinės sumos, nors tolygiai pasiskirsčius ten atitektų ketvirtis. Praktinė pasekmė ta, kad metinis vidurkis daugumą atskirų mėnesių aprašo prastai – likusi metų dalis yra sausesnė, nei rodo tas skaičius.",
     rainEven:
@@ -730,12 +556,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "Per {years} metus tendencijos tiesės determinacijos koeficientas siekia vos apie {r2}. Tai nėra argumentas prieš pačią tendenciją – tai reiškia, kad {city} atskirais metais kur kas labiau paklūsta cirkuliacijai nei lėtam foniniam poslinkiui, tad dveji metai iš eilės, palyginti tarpusavyje, nepasako beveik nieko.",
   },
   fa: {
-    heatingDeep:
-      "بر حسب درجه‌روز و نسبت به مبنای آسایش {base}، {city} در یک سال متوسط حدود {hdd} در سمت گرمایش جمع می‌کند و تنها {cdd} در سمت سرمایش. این عددی از فیزیک ساختمان است، نه از هوا: می‌گوید فصل گرمایش چه مدت طول می‌کشد، و همان عددی است که تعیین می‌کند اتاق در چه بخشی از سال برای نگه‌داشتن دمای خود به کمک نیاز دارد.",
-    coolingHeavy:
-      "سرمایش اینجا حدود {share} از بار درجه‌روز سالانه را بر دوش دارد — نزدیک {cdd} در برابر {hdd} در سمت گرمایش، نسبت به مبنای آسایش {base}. پس مسئلهٔ انرژی در {city} این است که گرما را چگونه بیرون بریزیم، نه چگونه نگه داریم؛ و این تقویم آشنا را وارونه می‌کند: ماه‌های سخت، ماه‌های روشن‌اند نه ماه‌های تاریک.",
-    bothLoads:
-      "{city} دو فصل واقعی تقاضا دارد، نه یکی: در سال حدود {hdd} درجه‌روز گرمایش و {cdd} درجه‌روز سرمایش نسبت به مبنای آسایش {base}. بیشتر جاها به‌روشنی به یک سو متمایل‌اند؛ اقلیمی که هر دو را جدی می‌طلبد، دوره‌های ملایمش را در ماه‌های میان‌فصل می‌گذراند، آنجا که هیچ‌یک از دو بار کار چندانی ندارد.",
     rainConcentrated:
       "باران در یک فصل می‌آید، نه پخش در سراسر سال: پرباران‌ترین سه ماه پیاپی حدود {share} از مجموع سال را در خود دارند، حال آنکه توزیع یکنواخت یک‌چهارم را آنجا می‌گذاشت. نتیجهٔ عملی این است که میانگین سالانه بیشتر ماه‌های {city} را بد توصیف می‌کند — باقی سال خشک‌تر از چیزی است که این عدد نشان می‌دهد.",
     rainEven:
@@ -754,12 +574,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "در طول {years} سال، خط روند تنها ضریب تعیینی نزدیک به {r2} به دست می‌دهد. این دلیلی بر ضدِ خودِ روند نیست — یعنی سال‌های منفرد در {city} به‌مراتب بیشتر تابع گردش جوّی‌اند تا آن جابه‌جایی کند و زمینه‌ای، و از این رو دو سال پیاپی، وقتی با هم سنجیده شوند، تقریباً هیچ نمی‌گویند.",
   },
   ja: {
-    heatingDeep:
-      "快適基準{base}に対して度日で数えると、{city}の平年の一年は暖房度日がおよそ{hdd}、冷房度日はわずか{cdd}です。これは気象の数値というより建築物理の数値で、暖房期がどれだけ長く続くかを表します。一年のうちどれだけの期間、室内が温度を保つのに設備の助けを要するかを決めるのも、この数字です。",
-    coolingHeavy:
-      "ここでは年間の度日負荷のうち、およそ{share}を冷房側が担います——快適基準{base}から数えて、冷房度日が{cdd}、暖房側は{hdd}です。したがって{city}のエネルギーの課題は、熱をどう抱えておくかではなく、どう逃がすかになります。暦の感覚も逆転し、負担が重いのは暗い月ではなく明るい月のほうです。",
-    bothLoads:
-      "{city}が抱える需要期は一つではなく二つあります。快適基準{base}に対して、一年あたり暖房度日がおよそ{hdd}、冷房度日が{cdd}という内訳です。多くの土地はどちらか一方に大きく傾きますが、両方を本気で求める気候は、穏やかな時期を季節の変わり目に置きます。どちらの負荷もあまり働いていない時期です。",
     rainConcentrated:
       "雨は一年に散らばるのではなく、季節としてまとまって訪れます。最も雨の多い連続3か月が年間量のおよそ{share}を占め、均等に配られていればそこに入るのは四分の一のはずです。その結果、年平均は{city}の個々の月をうまく言い表しません——残りの季節は、その数字が思わせるより乾いています。",
     rainEven:
@@ -778,12 +592,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "{years}年を通して、トレンドの直線が説明できるのは決定係数R²でおよそ{r2}にすぎません。これはトレンドを否定する材料ではありません——{city}の個々の年を左右しているのが、ゆっくりした背景の移り変わりよりも大気の循環のほうだ、ということです。だから連続する二つの年を並べて比べても、そこからはほとんど何も読み取れません。",
   },
   zh: {
-    heatingDeep:
-      "以 {base} 为舒适基准折算成度日，{city}平均一年的采暖度日约为 {hdd}，制冷度日只有 {cdd}。这是一个建筑物理的数字，而不是气象的数字：它说的是采暖季能持续多久，也决定了一年里有多少时间，屋子要靠设备才守得住自己的温度。",
-    coolingHeavy:
-      "在这里，全年的度日负荷里约有 {share} 落在制冷一侧——以 {base} 为舒适基准计算，制冷度日 {cdd}，采暖一侧 {hdd}。所以{city}的能耗问题是怎么把热量排出去，而不是怎么把它留住；这也把人们习惯的日历翻了过来：吃力的是明亮的那几个月，不是黑暗的那几个月。",
-    bothLoads:
-      "{city}要应付的需求季不是一个，而是两个：以 {base} 为舒适基准，一年约有采暖度日 {hdd}、制冷度日 {cdd}。多数地方会明显偏向一头；而一种两头都当真要求的气候，会把温和的日子留给两季之间的过渡月份——那时两份负荷都不怎么干活。",
     rainConcentrated:
       "雨是按季节来的，而不是摊在整年里：最湿的连续三个月就占了全年总量的 {share}，若均匀铺开，那里本该只有四分之一。实际的影响是，年平均值并不能描述{city}的大多数月份——一年中其余的时候，比这个数字给人的印象更干。",
     rainEven:
@@ -802,12 +610,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "在 {years} 年的跨度上，趋势线能解释的那一份，以决定系数 R² 计只有约 {r2}。这并不构成反对趋势的理由——它说明{city}逐年的高低更多由环流做主，而不是那道缓慢的背景位移，因此把相邻的两年拿来互相比较，几乎说明不了任何事情。",
   },
   ko: {
-    heatingDeep:
-      "쾌적 기준 {base}에 맞춰 도일로 환산하면, {city}의 평년 한 해는 난방도일이 약 {hdd}, 냉방도일은 {cdd}에 그칩니다. 이는 날씨의 수치라기보다 건축물리의 수치입니다. 난방 기간이 얼마나 길게 이어지는지를 말해 주고, 한 해 가운데 얼마 동안 실내가 제 온도를 지키는 데 설비의 도움을 받아야 하는지를 정하는 값도 이것입니다.",
-    coolingHeavy:
-      "여기서는 연간 도일 부하의 약 {share}를 냉방이 짊어집니다 — 쾌적 기준 {base}에서 재어 냉방도일이 {cdd}, 난방 쪽은 {hdd}입니다. 그래서 {city}에서 에너지 문제는 열을 어떻게 붙들어 두느냐가 아니라 어떻게 내보내느냐이고, 익숙한 달력도 뒤집힙니다. 힘이 드는 달은 어두운 달이 아니라 밝은 달입니다.",
-    bothLoads:
-      "{city}에는 수요가 몰리는 계절이 하나가 아니라 둘 있습니다. 쾌적 기준 {base}에 대해 한 해 난방도일이 약 {hdd}, 냉방도일이 {cdd} 수준입니다. 대부분의 지역은 어느 한쪽으로 크게 기울지만, 양쪽을 모두 진지하게 요구하는 기후는 온화한 시기를 환절기에 둡니다. 두 부하 가운데 어느 것도 크게 일하지 않는 시기입니다.",
     rainConcentrated:
       "비는 한 해에 고루 퍼지지 않고 계절로 뭉쳐 옵니다. 가장 비가 많은 연속 세 달이 연간 총량의 약 {share}를 차지하는데, 고르게 퍼진다면 그 자리에는 4분의 1이 놓일 것입니다. 실질적인 결과는 연평균값이 {city}의 개별 달들을 제대로 설명하지 못한다는 것입니다 — 나머지 계절은 그 숫자에서 짐작하는 것보다 건조합니다.",
     rainEven:
@@ -826,12 +628,6 @@ export const CLIMATE_CITY_FACT_DATA: Partial<Record<PageLang, ClimateCityFactDic
       "{years}년을 통틀어 추세선이 설명해 내는 몫은 결정계수 R² 값으로 약 {r2}에 그칩니다. 이것이 추세를 반박하는 근거는 아닙니다 — {city}의 개별 연도를 좌우하는 것은 느린 배경 이동보다 대기 순환 쪽이라는 뜻입니다. 그러니 잇닿은 두 해를 서로 견주어 보아도 거기서 읽어 낼 것은 거의 없습니다.",
   },
   vi: {
-    heatingDeep:
-      "Tính theo độ-ngày so với mốc tiện nghi {base}, trong một năm trung bình {city} tích được khoảng {hdd} ở phía sưởi ấm và chỉ {cdd} ở phía làm mát. Đó là một con số của vật lý công trình chứ không phải của thời tiết: nó cho biết mùa sưởi kéo dài bao lâu, và chính nó quyết định bao nhiêu phần của năm một căn phòng cần được trợ giúp để giữ nhiệt độ.",
-    coolingHeavy:
-      "Ở đây làm mát gánh khoảng {share} tải độ-ngày của cả năm — chừng {cdd} so với {hdd} ở phía sưởi ấm, tính từ mốc tiện nghi {base}. Vì vậy bài toán năng lượng của {city} là thải nhiệt đi chứ không phải giữ nhiệt lại, và điều đó đảo ngược cuốn lịch quen thuộc: những tháng nặng nhọc là những tháng sáng, không phải những tháng tối.",
-    bothLoads:
-      "{city} mang hai mùa nhu cầu thực sự chứ không phải một: mỗi năm khoảng {hdd} độ-ngày sưởi ấm và {cdd} độ-ngày làm mát so với mốc tiện nghi {base}. Phần lớn các nơi nghiêng hẳn về một phía; một khí hậu đòi hỏi cả hai một cách nghiêm túc sẽ dành những quãng dễ chịu cho các tháng chuyển mùa, khi cả hai tải đều không phải làm gì nhiều.",
     rainConcentrated:
       "Mưa đến thành mùa chứ không rải đều cả năm: ba tháng liên tiếp mưa nhiều nhất mang khoảng {share} tổng lượng cả năm, trong khi một phân bố đều sẽ chỉ đặt vào đó một phần tư. Hệ quả thực tế là con số trung bình năm mô tả rất tệ phần lớn các tháng riêng lẻ ở {city} — quãng còn lại của năm khô hơn những gì con số ấy gợi ra.",
     rainEven:

@@ -13,7 +13,6 @@ import { TRANSLATION_LANGS, type PageLang } from "./i18n-seo";
 /** A site with nothing interesting in it; each fixture overrides only the field under test. */
 const base: ClimateSite = {
   name: "Testort",
-  degreeDaysNormal: { hdd: 2800, cdd: 30, gdd: 1200 },
   // Ordinary seasonality, so rainShape stays silent unless a fixture says otherwise. A first
   // version used a near-flat year and fired `rainEven` — correctly: a perfectly even year scores
   // 25 %, so "flat" is the LOW end of the scale, not its middle. The middle is around 0.40, which
@@ -47,68 +46,6 @@ describe("wettestQuarterShare", () => {
 
   it("refuses a desert with no measurable rain rather than dividing by zero", () => {
     expect(wettestQuarterShare(new Array(12).fill(0))).toBeNull();
-  });
-});
-
-describe("load — the degree-day balance", () => {
-  it("calls a deep winter, and only a deep one", () => {
-    // Moscow ~4700 heating degree days. Clears 4000.
-    expect(kinds(site({ degreeDaysNormal: { hdd: 4700, cdd: 60, gdd: 1100 } }))).toContain("heatingDeep");
-  });
-
-  it("stays SILENT for temperate Europe, which is the single most important line in this file", () => {
-    // London ~2800/~30, Berlin ~3100/~90, Hamburg, Dublin, Warsaw and several hundred more sit
-    // here. "Cooling is negligible" is true for all of them at once, so no kind may fire on it.
-    for (const dd of [
-      { hdd: 2800, cdd: 30, gdd: 1200 },
-      { hdd: 3100, cdd: 90, gdd: 1300 },
-      { hdd: 3600, cdd: 120, gdd: 1000 },
-    ]) {
-      expect(kinds(site({ degreeDaysNormal: dd }))).not.toContain("heatingDeep");
-      expect(kinds(site({ degreeDaysNormal: dd }))).not.toContain("coolingHeavy");
-      expect(kinds(site({ degreeDaysNormal: dd }))).not.toContain("bothLoads");
-    }
-  });
-
-  it("never says a share of 100 % while naming the other side in the same breath", () => {
-    // Bangkok splits 3,200 cooling to 5 heating — 99.84 %, which rounds to 100. The sentence then
-    // reads "cooling carries about 100 % of the load — some 3,200 against 5 on the heating side",
-    // which contradicts itself: at 100 % there is no heating side to name. Found by reading the
-    // rendered paragraph rather than by any assertion about which kinds fire, because the kind is
-    // right and only its number reads wrong.
-    const f = climateCityFacts("en", site({ degreeDaysNormal: { hdd: 5, cdd: 3200, gdd: 6000 } }));
-    const cooling = f.find((x) => x.kind === "coolingHeavy");
-    expect(cooling).toBeDefined();
-    expect(cooling!.vars.share).not.toContain("100");
-
-    // A place with NO heating season at all may legitimately read 100 %: there is no second figure
-    // for it to disagree with.
-    const none = climateCityFacts("en", site({ degreeDaysNormal: { hdd: 0, cdd: 3200, gdd: 6000 } }));
-    expect(none.find((x) => x.kind === "coolingHeavy")!.vars.share).toContain("100");
-  });
-
-  it("calls a cooling-dominated climate", () => {
-    // Bangkok: essentially no heating season at all.
-    expect(kinds(site({ degreeDaysNormal: { hdd: 5, cdd: 3200, gdd: 6000 } }))).toContain("coolingHeavy");
-    // Phoenix, at ~0.71 cooling share, still clears 0.55.
-    expect(kinds(site({ degreeDaysNormal: { hdd: 900, cdd: 2200, gdd: 4500 } }))).toContain("coolingHeavy");
-  });
-
-  it("calls a genuine two-season climate", () => {
-    // Beijing ~2700/~700: both loads real.
-    expect(kinds(site({ degreeDaysNormal: { hdd: 2700, cdd: 700, gdd: 2000 } }))).toContain("bothLoads");
-  });
-
-  it("never emits two load kinds at once", () => {
-    for (const dd of [
-      { hdd: 4700, cdd: 60, gdd: 1100 },
-      { hdd: 5, cdd: 3200, gdd: 6000 },
-      { hdd: 2700, cdd: 700, gdd: 2000 },
-      { hdd: 4200, cdd: 500, gdd: 1500 },
-    ]) {
-      const load = kinds(site({ degreeDaysNormal: dd })).filter((k) => ["heatingDeep", "coolingHeavy", "bothLoads"].includes(k));
-      expect(load.length).toBeLessThanOrEqual(1);
-    }
   });
 });
 
@@ -184,7 +121,6 @@ describe("fit — r2 and nothing else", () => {
 
 describe("the paragraph", () => {
   const rich = site({
-    degreeDaysNormal: { hdd: 4700, cdd: 60, gdd: 1100 },
     monthlyPrecipNormal: [5, 5, 10, 30, 150, 300, 350, 300, 150, 50, 10, 5],
     biggestSwing: { value: 26.4 },
     coldestDay: { value: -6.2 },
@@ -194,7 +130,7 @@ describe("the paragraph", () => {
   it("takes at most one fact per family, and at most `limit` of them", () => {
     // The rich fixture supports all five families at once. The FACT layer is unaffected by the
     // revision flag and is asserted either way — the engine's arithmetic was never what failed.
-    expect(new Set(climateCityFacts("en", rich).map((f) => f.kind)).size).toBe(5);
+    expect(new Set(climateCityFacts("en", rich).map((f) => f.kind)).size).toBe(4);
 
     if (COPY_UNDER_REVISION) {
       // While the copy is being rewritten the paragraph is off site-wide. Asserting THAT here means
@@ -252,11 +188,7 @@ describe("the copy itself", () => {
     // A fact computed and then dropped for want of a sentence is silent waste: the engine did the
     // work, the reader gets nothing, and no test would otherwise notice.
     const emitted = new Set<string>();
-    for (const dd of [
-      { hdd: 4700, cdd: 60, gdd: 1100 },
-      { hdd: 5, cdd: 3200, gdd: 6000 },
-      { hdd: 2700, cdd: 700, gdd: 2000 },
-    ]) {
+    {
       for (const rain of [
         [5, 5, 10, 30, 150, 300, 350, 300, 150, 50, 10, 5],
         [60, 50, 55, 50, 55, 55, 60, 65, 60, 70, 70, 65],
@@ -265,7 +197,6 @@ describe("the copy itself", () => {
           for (const cd of [-6.2, 22.5]) {
             for (const r2 of [0.62, 0.04]) {
               const s = site({
-                degreeDaysNormal: dd,
                 monthlyPrecipNormal: rain,
                 biggestSwing: { value: sw },
                 coldestDay: { value: cd },
@@ -277,7 +208,9 @@ describe("the copy itself", () => {
         }
       }
     }
-    expect(emitted.size).toBe(11);
+    // Eight, not eleven: the three load kinds were removed because degreeDaysNormal is a
+    // year-to-date figure and the sentences called it annual. See climate-city-facts.ts.
+    expect(emitted.size).toBe(8);
     for (const lang of LANGS) {
       const dict = CLIMATE_CITY_FACT_DATA[lang]!;
       const missing = [...emitted].filter((k) => !dict[k as keyof typeof dict]);
