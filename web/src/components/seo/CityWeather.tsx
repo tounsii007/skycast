@@ -1221,7 +1221,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
 
       {/* Rich dashboard cards (gauges, wind rose, sunrise arc, 48h heatstrip, precip,
-          15-day stats), fed with this city's forecast — see CityLiveCards. */}
+          16-day stats), fed with this city's forecast — see CityLiveCards. */}
       {/* Labelled with the existing localized `details` string (arrow stripped — it is a link
           label elsewhere) so no new key is minted in 34 languages just to name a region. */}
       <CityLiveCards forecast={fc} place={cityPlace} label={t.details.replace(/\s*[→←]\s*$/, "")} />
@@ -1268,7 +1268,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         </section>
       )}
 
-      {/* Ad — after the hourly + air/pollen blocks, before the 15-day forecast. */}
+      {/* Ad — after the hourly + air/pollen blocks, before the 16-day forecast. */}
       <AdBanner />
 
       <section className="rounded-3xl glass p-5" aria-label={t.forecast16}>

@@ -13,7 +13,7 @@ import { ExampleUntilLocated } from "@/components/dashboard/ExampleUntilLocated"
  * forecast value. To a crawler that is a page ABOUT weather, not a weather page — and it competes
  * for "long-range forecast" or "weather warnings" against pages that actually show data.
  *
- * This fills that gap the same way /hourly already does: fetch the 15-day forecast for a fixed
+ * This fills that gap the same way /hourly already does: fetch the 16-day forecast for a fixed
  * anchor city on the server, render the columns each view is about, and hide it via
  * ExampleUntilLocated the moment the real location lands (so a located visitor never sees a
  * confusing second city). The anchor forecast comes from getForecastDirect, which falls back to

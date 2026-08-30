@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 //
-// Renders the 15-day forecast list and pins the behaviour that matters: every
+// Renders the 16-day forecast list and pins the behaviour that matters: every
 // daily row carries a temperature range, the precip-probability cell is ALWAYS
 // present (dry days show "0%" rather than an empty cell), and a row expands to
 // reveal the sunrise/sunset/daylight detail.

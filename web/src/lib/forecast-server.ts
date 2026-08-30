@@ -26,7 +26,7 @@ import { defaultSolarSystem, type SolarData, type SolarHour, type SolarDay, type
 import type { Forecast, AirQuality, GeoPlace } from "@/lib/types";
 import { noteUpstreamOk, noteUpstreamThrottled, upstreamBlockedMs } from "./upstream-breaker";
 
-/** Fetch + map the 15-day forecast for a coordinate, server-side, ISR-cached for
+/** Fetch + map the 16-day forecast for a coordinate, server-side, ISR-cached for
  *  `revalidate` seconds. Throws on a non-ok upstream so the page can render a
  *  graceful fallback / 404. */
 export async function getForecastDirect(

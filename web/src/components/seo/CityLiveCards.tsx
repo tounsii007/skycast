@@ -87,7 +87,7 @@ export function CityLiveCards({ forecast, place, label }: { forecast: Forecast; 
           <motion.div variants={item}>
             <CopilotRecommendations showSun={false} />
           </motion.div>
-          {/* 15-day temperature / precip / wind statistics chart. */}
+          {/* 16-day temperature / precip / wind statistics chart. */}
           <motion.div variants={item}>
             <StatsChart />
           </motion.div>

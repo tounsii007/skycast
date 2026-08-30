@@ -1,4 +1,4 @@
-// Same-origin proxy for the full Open-Meteo forecast (the 15-day payload
+// Same-origin proxy for the full Open-Meteo forecast (the 16-day payload
 // getForecast builds). The browser calls /api/forecast?lat&lon; we fetch
 // Open-Meteo server-side and return its JSON verbatim so the client mapper is
 // unchanged. Short cache (~60s) since current conditions move quickly.

@@ -31,8 +31,8 @@ function forwardHours(forecast: NonNullable<ReturnType<typeof useForecastData>["
 /**
  * 48-hour temperature ribbon — a glanceable heatmap (one colour-ramped cell per
  * hour, night cells dimmed) that complements the detailed 24h HourlyStrip and
- * the 15-day chart with a compact "where's the heat" view. Fills the otherwise
- * empty space beside the tall 15-day list on wide screens.
+ * the 16-day chart with a compact "where's the heat" view. Fills the otherwise
+ * empty space beside the tall 16-day list on wide screens.
  */
 export function NextHoursTempCard() {
   const { forecast, loading } = useForecastData();
@@ -119,7 +119,7 @@ export function NextHoursTempCard() {
 /**
  * 24-hour precipitation window — hourly rain-probability bars (intensity-ramped
  * blue) with the peak called out, so "when will it rain" reads at a glance.
- * The dashboard had no hourly precip timeline (only the 15-day stats tab).
+ * The dashboard had no hourly precip timeline (only the 16-day stats tab).
  */
 export function NextHoursPrecipCard() {
   const { forecast, loading } = useForecastData();

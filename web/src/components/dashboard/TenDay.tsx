@@ -178,7 +178,7 @@ export function TenDay() {
 // and 15 collapsed rows with the same grid + `py-2.5` height. The old flat `h-[420px]` skeleton was
 // ~320px shorter than the real ~15×~48px card, so the data swap grew the card and shoved every
 // sibling down — the single biggest homepage CLS source (Lighthouse attributed ~0.234 of 0.24 to
-// this "15-day forecast" grid). Matching the height collapses that shift to ~0.
+// this "16-day forecast" grid). Matching the height collapses that shift to ~0.
 function TenDaySkeleton() {
   return (
     <GlassCard edge="ring">

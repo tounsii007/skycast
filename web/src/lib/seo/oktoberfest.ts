@@ -181,7 +181,7 @@ export interface FestDay {
   sunshineHours: number | null;
   /** Representative WMO weather code (climate: modal; forecast: that day's code). */
   weatherCode: number | null;
-  /** Hour-by-hour breakdown — ONLY present for live (forecast) days within the 15-day
+  /** Hour-by-hour breakdown — ONLY present for live (forecast) days within the 16-day
    *  window; undefined for climatological days (no hourly climate product). */
   hours?: FestHour[];
 }

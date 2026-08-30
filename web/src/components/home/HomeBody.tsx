@@ -69,12 +69,12 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
         {/* TenDay + the metric stack sit side-by-side on small/large screens but
             STACK at `lg`, where the main column is narrower (3-col with the nav),
             so the gauge metric cards keep a comfortable width instead of cramping.
-            `items-start`: when one column is shorter (the 15-day list has fewer
+            `items-start`: when one column is shorter (the 16-day list has fewer
             rows than the metric stack — and far fewer on the MET Norway fallback,
             which forecasts ~10 days, not 15) it sizes to its content instead of
             stretching to the taller column and showing a tall empty card tail. */}
         <div className="grid items-start gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-          {/* Left cell: the 15-day list + a rectangle ad that fills the free
+          {/* Left cell: the 16-day list + a rectangle ad that fills the free
               space beneath it (the list is shorter than the metric stack beside
               it). Tablet/desktop only — hidden on mobile. */}
           <div className="grid content-start gap-3 sm:gap-4">
@@ -95,7 +95,7 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
               <VisibilityCard />
             </div>
             {/* A 48h temperature ribbon + a 24h rain-probability timeline fill the
-                space beside the tall 15-day list with glanceable, non-redundant
+                space beside the tall 16-day list with glanceable, non-redundant
                 data (the dashboard had no compact hourly heatmap or precip bars). */}
             <NextHoursTempCardLazy />
             <NextHoursPrecipCardLazy />

@@ -75,7 +75,7 @@ export default async function LocalizedHomePage({ params }: { params: Promise<{ 
       name: SITE_NAME,
       description: ps(l, "home.metaDesc"),
       path: `/${lang}`,
-      features: ["Live current conditions & radar", "Hourly and 15-day forecast", "Air quality, pollen & UV", "Weather map, alerts & climate records"],
+      features: ["Live current conditions & radar", "Hourly and 16-day forecast", "Air quality, pollen & UV", "Weather map, alerts & climate records"],
       dateModified: `${CONTENT_EPOCH}T00:00:00.000Z`,
     }),
     webPageLd({

@@ -178,7 +178,7 @@ export function StatsChart() {
   // through Intl.PluralRules to pick the grammatically-correct category for
   // `days.length`, then render {n} in the locale's native digits (Arabic-Indic
   // in ar/fa). The category selection drives the noun inflection — "1 day" vs
-  // "3 days", "1 Tag" vs "15 Tage", ru/pl few/many, ar's full set.
+  // "3 days", "1 Tag" vs "16 Tage", ru/pl few/many, ar's full set.
   const rangeLabel = pluralFrom(tag, forecast.daily.length, t("sec.statsRange"), (n) => fmtNum(n, tag));
 
   const tabs = [

@@ -1,5 +1,5 @@
 // SERVER-ONLY data layer for the Oktoberfest page. Most of the fest falls outside the
-// 15-day live forecast window, so the per-day cards are built from CLIMATOLOGY: the ERA5
+// 16-day live forecast window, so the per-day cards are built from CLIMATOLOGY: the ERA5
 // archive for the last ~10 years is pulled once (a single contiguous request), bucketed by
 // calendar day, and averaged — giving the "typical" max/min temperature, wind, cloud cover
 // and rainfall for each fest day. When a fest day IS within the live window (i.e. as the
@@ -67,7 +67,7 @@ const TTL_MS = 6 * 60 * 60_000; // 6h — climate normals barely move; live over
 /**
  * Build a per-day weather series for a whole Oktoberfest edition: the climatological
  * "typical" reading for every fest day, with the live forecast overlaid on any day that
- * falls within the 15-day window. One ERA5 archive request (last 10 years, contiguous) plus
+ * falls within the 16-day window. One ERA5 archive request (last 10 years, contiguous) plus
  * one live-forecast request. Never throws — a dead upstream yields all-null cards so the
  * page still renders its structure (dates, venue, facts).
  */
@@ -141,7 +141,7 @@ export async function getFestWeather(
     };
   });
 
-  // --- Live overlay: replace any fest day that falls within the 15-day forecast window ---
+  // --- Live overlay: replace any fest day that falls within the 16-day forecast window ---
   try {
     const f = await getForecastDirect(lat, lon, revalidate, await timezoneForCoords(lat, lon));
     const liveByDate = new Map(f.daily.map((d) => [d.date, d]));
