@@ -50,6 +50,33 @@ export function cityPath(c: PlaceLike): string {
   return `/weather/${cs}/${slug}`;
 }
 
+/**
+ * Is this city hit the slug the URL actually asked for?
+ *
+ * `resolveCityLoose` matches LOOSELY, which is what makes aliases work — /weather/germany/muenchen
+ * finds Munich and the page then canonicalises to /weather/germany/munich. The same looseness lets
+ * a city swallow a REGION-HUB path that merely resembles it, and there the alias reading is wrong:
+ * the hub is a page of its own, and the city that captured its URL is not it.
+ *
+ * Measured on 2026-08-28 against the deployed sitemap:
+ *   /weather/malaysia/selangor                          → rendered Kuala Selangor
+ *   /weather/hong-kong-sar-china/wong-tai-sin-district  → rendered Wong Tai Sin
+ *   /weather/turkiye/diyarbakir-province                → rendered "Diyarbakir Northwest", noindex
+ * Each was advertised in region-hubs-0.xml, each canonicalised somewhere else, and each meant one
+ * region hub with no working page at all — the loss is the page, not the crawl budget.
+ *
+ * This predicate is only the CHEAP half of the test: a false answer says "ask the region resolver",
+ * not "this is wrong". A mismatching slug for which no region exists stays the alias it always was.
+ * Compared against the DB's canonical slug when there is one, exactly as cityPath() builds the URL,
+ * so for every URL the sitemap itself emits the answer is true by construction — the region
+ * resolver therefore never runs for them.
+ */
+export function cityHitMatchesSlug(c: PlaceLike, segments: string[]): boolean {
+  const asked = segments[segments.length - 1] ?? "";
+  const own = c.slug && c.slug.length ? c.slug : citySlug(c);
+  return own === asked;
+}
+
 /** Conservative floor for primary city pages and city sitemap entries. Tiny settlements and
  * gazetteer placeholders stay crawlable for users, but are kept out of search until they have
  * enough demand and content depth to justify a standalone landing page. */

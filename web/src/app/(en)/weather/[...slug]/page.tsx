@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
-import { countryName, cityPath, PRIMARY_CITY_MIN_POP, REGION_HUB_MIN_CITIES } from "@/lib/seo/place-format";
+import { countryName, cityPath, cityHitMatchesSlug, PRIMARY_CITY_MIN_POP, REGION_HUB_MIN_CITIES } from "@/lib/seo/place-format";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { citiesInRegion, resolveCityDb, resolveCityLoose, resolveRegion, topCityParams } from "@/lib/db/seo";
 import { SITE_URL } from "@/lib/site";
@@ -60,7 +60,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const { variant, citySegs } = parse(slug);
   const r = await resolveCityLoose(citySegs);
-  if (r) {
+  // A loose city hit that is NOT the slug that was asked for is either a legitimate alias
+  // (muenchen → munich) or a REGION HUB the city resolver captured. Only resolveRegion tells them
+  // apart, and it runs ONLY for that mismatching minority — every URL the sitemap emits matches by
+  // construction. If no region claims the path, the alias stands exactly as before.
+  const regionFirst = !variant && r && !cityHitMatchesSlug(r.city, citySegs) ? await resolveRegion(slug) : null;
+  if (r && !regionFirst) {
     const country = countryName(r.city.countryCode);
     const basePath = cityPath(r.city);
     // Same-name places get their region in the <title>, matching the H1: two "Friedberg Weather"
@@ -102,8 +107,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       twitter: { card: "summary_large_image", title, description, images: ogCityImage(r.city.name, country, "en", title, { kind: "weather", cc: r.city.countryCode }) },
     };
   }
-  // /weather/<country>/<region> hub (no city of that slug).
-  const reg = variant ? null : await resolveRegion(slug);
+  // /weather/<country>/<region> hub — either no city of that slug at all, or one that only
+  // resembled it (regionFirst, already resolved above; never resolved twice).
+  const reg = regionFirst ?? (variant ? null : await resolveRegion(slug));
   if (reg) {
     const country = countryName(reg.countryCode);
     const title = `${reg.regionName} Weather — Forecasts for Every City`;
@@ -152,6 +158,12 @@ export default async function CityWeatherPage({ params }: Props) {
   const { slug } = await params;
   const { variant, citySegs } = parse(slug);
   const r = await resolveCityLoose(citySegs);
+  // A loose city hit that is NOT the slug that was asked for is either a legitimate alias
+  // (muenchen → munich) or a REGION HUB the city resolver captured. Only resolveRegion tells them
+  // apart, and it runs ONLY for that mismatching minority — every URL the sitemap emits matches by
+  // construction. If no region claims the path, the alias stands exactly as before.
+  const regionFirst = !variant && r && !cityHitMatchesSlug(r.city, citySegs) ? await resolveRegion(slug) : null;
+  if (regionFirst) return <RegionHub region={regionFirst} lang="en" />;
   if (r) return <CityWeather city={r.city} lang="en" variant={variant ?? undefined} />;
   if (!variant) {
     const reg = await resolveRegion(slug);

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { countryName, countrySlug, citySlug, cityPath, cityIsIndexable, isAdminSeat, PRIMARY_CITY_MIN_POP } from "./place-format";
+import { countryName, countrySlug, citySlug, cityPath, cityHitMatchesSlug, cityIsIndexable, isAdminSeat, PRIMARY_CITY_MIN_POP } from "./place-format";
 import type { City } from "@/lib/world-cities";
 
 // Pure SEO formatting (no dataset). The place RESOLUTION/ranking behaviour it used to sit next
@@ -34,6 +34,40 @@ describe("place-format — cityPath (2- vs 3-level canonical)", () => {
     expect(cityPath(shadowed)).toBe("/weather/germany/hesse/friedberg");
     // Same place but primary (not shadowed) → clean 2-level even with a region present.
     expect(cityPath({ ...shadowed, shadowed: false })).toBe("/weather/germany/friedberg");
+  });
+});
+
+describe("place-format — cityHitMatchesSlug (region-hub precedence)", () => {
+  // The loose city resolver is what makes aliases work AND what lets a city swallow a region hub.
+  // This predicate is the cheap half of telling those apart; a false answer only means "ask the
+  // region resolver", never "reject".
+  it("is true for every URL the sitemap itself emits — the region resolver never runs for them", () => {
+    const munich = city({ name: "München", countryCode: "DE", slug: "munich" });
+    expect(cityPath(munich)).toBe("/weather/germany/munich");
+    expect(cityHitMatchesSlug(munich, ["germany", "munich"])).toBe(true);
+    // …including the 3-level shadowed form, whose tail is still the city slug.
+    const twin = city({ name: "Friedberg", countryCode: "DE", slug: "friedberg", region: "hesse", shadowed: true });
+    expect(cityPath(twin)).toBe("/weather/germany/hesse/friedberg");
+    expect(cityHitMatchesSlug(twin, ["germany", "hesse", "friedberg"])).toBe(true);
+  });
+
+  it("is false when the resolver answered with a DIFFERENT place than the URL asked for", () => {
+    // Measured 2026-08-28: /weather/malaysia/selangor rendered Kuala Selangor, and the region hub
+    // for Selangor had no working page at all.
+    const kualaSelangor = city({ name: "Kuala Selangor", countryCode: "MY", slug: "kuala-selangor" });
+    expect(cityHitMatchesSlug(kualaSelangor, ["malaysia", "selangor"])).toBe(false);
+  });
+
+  it("is false for a legitimate ALIAS too — which is why a false answer may not reject on its own", () => {
+    // /weather/germany/muenchen must keep resolving to Munich and canonicalising there. It reaches
+    // the region resolver, finds nothing, and falls back to the city exactly as before.
+    expect(cityHitMatchesSlug(city({ name: "München", countryCode: "DE", slug: "munich" }), ["germany", "muenchen"]))
+      .toBe(false);
+  });
+
+  it("falls back to slugify(name) when the place carries no DB slug", () => {
+    expect(cityHitMatchesSlug(city({ name: "Barcelona", countryCode: "ES" }), ["spain", "barcelona"])).toBe(true);
+    expect(cityHitMatchesSlug(city({ name: "Barcelona", countryCode: "ES" }), ["spain", "catalonia"])).toBe(false);
   });
 });
 
