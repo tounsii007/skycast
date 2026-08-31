@@ -38,7 +38,7 @@ interface Props {
 }
 
 export function CommandSearch({ open, onClose }: Props) {
-  const { setPlace, recents, toggleFavorite, isFavorite } = useLocation();
+  const { place, setPlace, recents, toggleFavorite, isFavorite } = useLocation();
   const { code: lang, t } = useLocale();
   const [q, setQ] = useState("");
   const [results, setResults] = useState<GeoPlace[]>([]);
@@ -109,7 +109,17 @@ export function CommandSearch({ open, onClose }: Props) {
     return () => window.clearTimeout(focusTimer);
   }, [open]);
 
+  // Sortier-Anker für die Suche: der Ort, an dem der Nutzer gerade steht. Als Primitive in
+  // die Abhängigkeitsliste des Effekts, nicht als Objekt — ein frisch gebautes Objekt wäre bei
+  // jedem Rendern ungleich und würde die Suche bei jedem Tastendruck doppelt auslösen.
+  const nearLat = place?.latitude;
+  const nearLon = place?.longitude;
+  const nearCc = place?.countryCode;
+
   useEffect(() => {
+    const near = nearLat != null && nearLon != null
+      ? { latitude: nearLat, longitude: nearLon, countryCode: nearCc || undefined }
+      : null;
     const term = q.trim();
     // Nothing typed, or a single character the geocoder would reject anyway (it requires two):
     // no request is sent. The render DERIVES the empty view from the term (see `rows` /
@@ -120,7 +130,10 @@ export function CommandSearch({ open, onClose }: Props) {
     const ctrl = new AbortController();
     const t = setTimeout(() => {
       setLoading(true);
-      geocode(term, ctrl.signal, lang)
+      // Der aktuelle Ort geht als Sortier-Anker mit. Ohne ihn kam auf die Eingabe „Marb"
+      // in Marburg an erster Stelle Koronadal City (Philippinen) und Marburg gar nicht —
+      // die Reihenfolge kannte nur die Einwohnerzahl. Siehe lib/geo-rank.ts.
+      geocode(term, ctrl.signal, lang, undefined, near)
         .then((r) => {
           setResults(r);
           setActive(0);
@@ -140,7 +153,7 @@ export function CommandSearch({ open, onClose }: Props) {
       clearTimeout(t);
       ctrl.abort();
     };
-  }, [q, lang, retryNonce]);
+  }, [q, lang, retryNonce, nearLat, nearLon, nearCc]);
 
   const choose = (p: GeoPlace) => {
     setPlace(p);

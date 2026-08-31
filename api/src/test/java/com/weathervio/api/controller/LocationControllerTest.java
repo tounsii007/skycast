@@ -15,6 +15,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
 
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.BDDMockito.given;
@@ -47,7 +48,7 @@ class LocationControllerTest {
 
     @Test
     void geocodeValidQueryReturns200WithJsonArray() throws Exception {
-        given(geocodingService.search(anyString(), anyString())).willReturn(List.of(berlin()));
+        given(geocodingService.search(anyString(), anyString(), anyInt())).willReturn(List.of(berlin()));
 
         mvc.perform(get("/api/v1/geocode").param("q", "Berlin"))
                 .andExpect(status().isOk())
@@ -60,7 +61,7 @@ class LocationControllerTest {
 
     @Test
     void geocodeAllowsLettersSpacesAndPunctuation() throws Exception {
-        given(geocodingService.search(anyString(), anyString())).willReturn(List.of());
+        given(geocodingService.search(anyString(), anyString(), anyInt())).willReturn(List.of());
 
         // "São Paulo, D'Avila-Town." exercises the unicode letters, space, comma, apostrophe,
         // hyphen and dot the @Pattern whitelist permits — must NOT be rejected.
@@ -103,23 +104,23 @@ class LocationControllerTest {
         // The REGION of a row ("Land Berlin" vs "Berlin") exists only in the upstream response, so
         // the language has to travel all the way down. Hardcoding "en" here is what made the German
         // UI show "Free Hanseatic City of Bremen" and "Georgia, Vereinigte Staaten" in production.
-        given(geocodingService.search(anyString(), anyString())).willReturn(List.of(berlin()));
+        given(geocodingService.search(anyString(), anyString(), anyInt())).willReturn(List.of(berlin()));
 
         mvc.perform(get("/api/v1/geocode").param("q", "Berlin").param("lang", "de"))
                 .andExpect(status().isOk());
 
-        then(geocodingService).should().search(eq("Berlin"), eq("de"));
+        then(geocodingService).should().search(eq("Berlin"), eq("de"), eq(10));
     }
 
     @Test
     void geocodeDefaultsToEnglishWhenNoLanguageIsGiven() throws Exception {
         // An older caller that omits lang must keep the previous behaviour exactly.
-        given(geocodingService.search(anyString(), anyString())).willReturn(List.of(berlin()));
+        given(geocodingService.search(anyString(), anyString(), anyInt())).willReturn(List.of(berlin()));
 
         mvc.perform(get("/api/v1/geocode").param("q", "Berlin"))
                 .andExpect(status().isOk());
 
-        then(geocodingService).should().search(eq("Berlin"), eq("en"));
+        then(geocodingService).should().search(eq("Berlin"), eq("en"), eq(10));
     }
 
     @Test
@@ -132,11 +133,47 @@ class LocationControllerTest {
 
     @Test
     void geocodeUpstreamFailureMapsTo502() throws Exception {
-        given(geocodingService.search(anyString(), anyString()))
+        given(geocodingService.search(anyString(), anyString(), anyInt()))
                 .willThrow(new UpstreamException("geocoder returned no body"));
 
         mvc.perform(get("/api/v1/geocode").param("q", "Berlin"))
                 .andExpect(status().isBadGateway())
                 .andExpect(jsonPath("$.status").value(502));
+    }
+
+    @Test
+    void geocodeForwardsTheRequestedCount() throws Exception {
+        // Das Trefferfenster ist seit dem 31.08.2026 ein Parameter. Ohne ihn kamen genau zehn
+        // Zeilen in der Reihenfolge des Geokodierers zurueck - und auf die Eingabe "Marb" stand
+        // Marburg dort auf Rang 25, war also gar nicht in der Antwort. Das Frontend fragt
+        // deshalb ein groesseres Fenster an und sortiert selbst.
+        given(geocodingService.search(anyString(), anyString(), anyInt())).willReturn(List.of(berlin()));
+
+        mvc.perform(get("/api/v1/geocode").param("q", "Berlin").param("count", "40"))
+                .andExpect(status().isOk());
+
+        then(geocodingService).should().search("Berlin", "en", 40);
+    }
+
+    @Test
+    void geocodeDefaultsToTenResults() throws Exception {
+        // Ein aelterer Aufrufer, der kein count schickt, bekommt unveraendert zehn Zeilen.
+        given(geocodingService.search(anyString(), anyString(), anyInt())).willReturn(List.of(berlin()));
+
+        mvc.perform(get("/api/v1/geocode").param("q", "Berlin"))
+                .andExpect(status().isOk());
+
+        then(geocodingService).should().search("Berlin", "en", 10);
+    }
+
+    @Test
+    void geocodeRejectsAnOutOfRangeCount() throws Exception {
+        mvc.perform(get("/api/v1/geocode").param("q", "Berlin").param("count", "0"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
+
+        mvc.perform(get("/api/v1/geocode").param("q", "Berlin").param("count", "101"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
     }
 }

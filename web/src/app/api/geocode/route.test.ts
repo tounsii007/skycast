@@ -56,8 +56,13 @@ describe("GET /api/geocode", () => {
     await GET(get("q=" + encodeURIComponent("São Paulo&count=999")));
     expect(calledUrl).toContain("name=S%C3%A3o%20Paulo%26count%3D999");
     // The injected count param is encoded into the name value, not a real param.
-    expect(calledUrl).toContain("count=10");
+    // 40 statt 10: die Route holt sich seit dem 31.08.2026 ein groesseres Kandidatenfenster
+    // (RANK_POOL) und schneidet nach dem Sortieren auf die gewuenschte Trefferzahl zurueck.
+    // Der Punkt dieses Tests bleibt derselbe — es gibt GENAU EINEN count-Parameter, und den
+    // setzt die Route, nicht der Aufrufer.
+    expect(calledUrl).toContain("&count=40&");
     expect(calledUrl).not.toContain("count=999");
+    expect(calledUrl.match(/[?&]count=/g)).toHaveLength(1);
   });
 
   it("returns 400 query_too_short for a < 2-char query", async () => {

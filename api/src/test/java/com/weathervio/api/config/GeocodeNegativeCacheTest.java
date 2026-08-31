@@ -43,12 +43,28 @@ class GeocodeNegativeCacheTest {
         CachingGeocoder g = geocoder();
         CacheManager mgr = ctx.getBean(CacheManager.class);
 
-        g.geocode("paris", "en");
-        g.geocode("paris", "en");
+        g.geocode("paris", "en", 10);
+        g.geocode("paris", "en", 10);
 
         assertThat(g.calls()).isEqualTo(1); // second call served from cache
-        assertThat(mgr.getCache("om-geocode").get("paris|en")).isNotNull();
-        assertThat(mgr.getCache("om-geocode-empty").get("paris|en")).isNull();
+        assertThat(mgr.getCache("om-geocode").get("paris|en|10")).isNotNull();
+        assertThat(mgr.getCache("om-geocode-empty").get("paris|en|10")).isNull();
+    }
+
+    @Test
+    void differentCountsDoNotShareACacheEntry() {
+        // count steht seit dem 31.08.2026 im Cache-Schluessel. Ohne das wuerde eine Anfrage
+        // ueber 10 Zeilen eine spaetere ueber 40 beantworten - der Aufrufer bekaeme zehn
+        // Zeilen zurueck und koennte den gesuchten Ort gar nicht darunter finden.
+        CachingGeocoder g = geocoder();
+        CacheManager mgr = ctx.getBean(CacheManager.class);
+
+        g.geocode("paris", "en", 10);
+        g.geocode("paris", "en", 40);
+
+        assertThat(g.calls()).isEqualTo(2);
+        assertThat(mgr.getCache("om-geocode").get("paris|en|10")).isNotNull();
+        assertThat(mgr.getCache("om-geocode").get("paris|en|40")).isNotNull();
     }
 
     @Test
@@ -56,12 +72,12 @@ class GeocodeNegativeCacheTest {
         CachingGeocoder g = geocoder();
         CacheManager mgr = ctx.getBean(CacheManager.class);
 
-        g.geocode("zzzznope", "en");
-        g.geocode("zzzznope", "en");
+        g.geocode("zzzznope", "en", 10);
+        g.geocode("zzzznope", "en", 10);
 
         assertThat(g.calls()).isEqualTo(1); // negative result also served from cache (no retry storm)
-        assertThat(mgr.getCache("om-geocode-empty").get("zzzznope|en")).isNotNull();
-        assertThat(mgr.getCache("om-geocode").get("zzzznope|en")).isNull();
+        assertThat(mgr.getCache("om-geocode-empty").get("zzzznope|en|10")).isNotNull();
+        assertThat(mgr.getCache("om-geocode").get("zzzznope|en|10")).isNull();
     }
 
     /**
@@ -78,12 +94,12 @@ class GeocodeNegativeCacheTest {
         }
 
         @Caching(cacheable = {
-                @Cacheable(cacheNames = "om-geocode", key = "#query.toLowerCase() + '|' + #lang",
+                @Cacheable(cacheNames = "om-geocode", key = "#query.toLowerCase() + '|' + #lang + '|' + #count",
                         unless = "#result == null || !#result.path('results').isArray() || #result.path('results').isEmpty()"),
-                @Cacheable(cacheNames = "om-geocode-empty", key = "#query.toLowerCase() + '|' + #lang",
+                @Cacheable(cacheNames = "om-geocode-empty", key = "#query.toLowerCase() + '|' + #lang + '|' + #count",
                         unless = "#result == null || (#result.path('results').isArray() && !#result.path('results').isEmpty())")
         })
-        public JsonNode geocode(String query, String lang) {
+        public JsonNode geocode(String query, String lang, int count) {
             counter.incrementAndGet();
             try {
                 // "paris" -> one hit; anything else -> empty results.

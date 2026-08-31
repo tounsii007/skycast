@@ -1,6 +1,7 @@
 import { backendAirQuality, backendForecast, num } from "./weathervio-api";
 import { isIanaZone } from "./intl-cache";
 import { dedupeRequest } from "./request-dedupe";
+import { coarsenCoord } from "./geo-relocalize";
 import type {
   AirQuality,
   CurrentWeather,
@@ -153,18 +154,37 @@ function mapGeo(r: NonNullable<RawGeo["results"]>[number]): GeoPlace {
   };
 }
 
+/** Wo der Suchende steht. Verschiebt NUR die Reihenfolge der Treffer, nie ihren Inhalt. */
+export interface GeocodeNear {
+  latitude: number;
+  longitude: number;
+  countryCode?: string;
+}
+
 // Worldwide search — cities, villages, towns, municipalities.
+//
+// `near` ist der Standort des Suchenden. Ohne ihn sortiert die Route wie bisher nach
+// Einwohnerzahl; mit ihm gewichtet sie Nähe und Landeszugehörigkeit mit. Der Anlassfall vom
+// 31.08.2026: Standort Marburg, Eingabe „Marb“ — unter den zehn Treffern standen Koronadal
+// City (Philippinen) und Marbella, aber nicht Marburg. Siehe lib/geo-rank.ts.
+//
+// Die Koordinaten gehen GERUNDET raus (coarsenCoord, drei Nachkommastellen ≈ 100 m). Für eine
+// Sortierung nach Nähe ist das mehr als genug, und die Anfrage landet in einem gemeinsamen
+// Zwischenspeicher — sie darf niemanden auf den Hausblock genau ausweisen.
 export async function geocode(
   query: string,
   signal?: AbortSignal,
   language = "en",
   count?: number,
+  near?: GeocodeNear | null,
 ): Promise<GeoPlace[]> {
   const q = query.trim();
   if (q.length < 2) return [];
   const url =
     `${API_GEOCODE}?q=${encodeURIComponent(q)}&lang=${encodeURIComponent(language)}` +
-    (count ? `&count=${count}` : "");
+    (count ? `&count=${count}` : "") +
+    (near ? `&near=${coarsenCoord(near.latitude)},${coarsenCoord(near.longitude)}` : "") +
+    (near?.countryCode ? `&cc=${encodeURIComponent(near.countryCode)}` : "");
   // ONE retry, not the default three. Geocoding is a type-ahead: the full 400/800/1600ms
   // ladder kept the spinner up for ~3.9s per keystroke-burst during a backend outage (and
   // spent 4 requests doing it) before the UI could say anything at all. A search box has to

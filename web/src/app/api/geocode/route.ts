@@ -4,14 +4,30 @@
 // is exactly what made the search box return "no place found" for even Cologne / Mahdia / Köln.
 // The backend response (GeoPlace[]) is mapped to the Open-Meteo `{results:[…]}` shape so the client
 // mapper (lib/open-meteo geocode()) stays unchanged. Cached ~1h (place coordinates are static).
-// Every path — backend, fallback, and the alias merge — ranks its rows by the same effective
-// population (see ADMIN_POP_FLOOR), so which source answered can never change which city leads.
+// Every path — backend, fallback, and the alias merge — ranks its rows through the SAME function
+// (rankGeoResults in lib/geo-rank), so which source answered can never change which city leads.
+//
+// Die Reihenfolge selbst steht in lib/geo-rank.ts, mitsamt dem Anlassfall vom 31.08.2026:
+// Standort Marburg, Eingabe „Marb“, und Marburg war unter den zehn Treffern nicht dabei.
+// Zwei Dinge hängen hier in der Route daran:
+//   1. `near=<lat>,<lon>` (+ `cc`) — der Standort des Suchenden. Rein optional; ohne ihn ist die
+//      Reihenfolge exakt die alte (Einwohnerzahl), nur mit der Treffergüte-Stufe davor.
+//   2. Ein GRÖSSERES Kandidatenfenster. Der Geokodierer liefert nach eigener Ordnung, und bei
+//      count=10 war Marburg schlicht nicht in der Antwort — es stand dort auf Rang 25. Keine
+//      Sortierung der Welt holt eine Zeile zurück, die nie geliefert wurde. Wir fragen deshalb
+//      RANK_POOL Zeilen an, sortieren neu und schneiden auf `count` zurück. Die Antwort ist eine
+//      Stunde zwischengespeichert, der Mehraufwand fällt also je Suchbegriff einmal an.
 import { withApiCounter } from "@/lib/api-stats";
 import { OM, jsonError, proxyJson, safeLang } from "../_upstream";
 import { INTERNAL_ACCEPT_HEADERS, INTERNAL_API_CONFIGURED } from "@/lib/api/internal-auth";
 import { geoQueryAliases } from "@/lib/geo-query-alias";
+import { parseNear, rankGeoResults, type NearPoint, type RankableGeo } from "@/lib/geo-rank";
 
 const MAX_Q = 120; // cap the query length (CWE-1284) before any upstream work.
+/** Wie viele Zeilen wir uns zum Sortieren holen, wenn der Aufrufer nur die üblichen zehn will.
+ *  40 reicht mit Abstand für den Anlassfall (Marburg lag auf Rang 25) und bleibt eine einzige
+ *  Anfrage — die Obergrenze des Geokodierers liegt bei 100. */
+const RANK_POOL = 40;
 const CACHE_1H = "public, max-age=3600, s-maxage=3600";
 
 const BACKEND = (process.env.WEATHERVIO_BACKEND_ORIGIN ?? "").trim().replace(/\/+$/, "");
@@ -56,15 +72,29 @@ function rankPop(p: BackendGeo): number {
   return (p.featureCode && ADMIN_POP_FLOOR[p.featureCode]) || 0;
 }
 
-/** Stable re-rank of the backend geocoder rows by effective population. The backend already orders
- *  by population; this is a no-op for rows with a real population (stable tie-break on original
- *  index preserves that order) and only lifts population-0 administrative seats to where their
- *  imputed importance puts them. Pure + exported for the unit test. */
-export function rankBackendGeo(rows: BackendGeo[]): BackendGeo[] {
-  return rows
-    .map((p, i) => ({ p, i }))
-    .sort((a, b) => rankPop(b.p) - rankPop(a.p) || a.i - b.i)
-    .map((x) => x.p);
+/** Eine Backend-Zeile in der Form, die die Reihenfolge braucht (lib/geo-rank). */
+function toRankable(p: BackendGeo): RankableGeo {
+  return {
+    name: p.name,
+    latitude: p.latitude,
+    longitude: p.longitude,
+    countryCode: p.countryCode,
+    effectivePopulation: rankPop(p),
+  };
+}
+
+/** Stable re-rank of the backend geocoder rows. Pure + exported for the unit test.
+ *
+ *  Sortiert wird über die gemeinsame Funktion in lib/geo-rank: zuerst nach Treffergüte
+ *  (Namensanfang vor Zweitnamen-Treffer), dann nach Einwohnerzahl + Nähe. Die
+ *  Verwaltungssitz-Untergrenze (ADMIN_POP_FLOOR) fließt als `effectivePopulation` ein, das
+ *  bisherige Verhalten bleibt darin also erhalten.
+ *
+ *  `terms` sind die Eingabe UND die Namensvarianten — siehe die Begründung in geo-rank. */
+export function rankBackendGeo(rows: BackendGeo[], terms: readonly string[] = [], near?: NearPoint | null): BackendGeo[] {
+  const paired = rows.map((p) => ({ p, r: toRankable(p) }));
+  const order = new Map(paired.map(({ p, r }) => [r, p]));
+  return rankGeoResults(paired.map((x) => x.r), terms, near).map((r) => order.get(r)!);
 }
 
 /** Backend GeoPlace (camelCase) → Open-Meteo geocoding result (snake_case, what mapGeo reads). */
@@ -87,13 +117,17 @@ function toOmResult(p: BackendGeo) {
  *  (backend unset/unreachable/non-200, non-array body, or a query it would reject). An EMPTY
  *  array is a valid answer (genuinely no match) and is NOT a fall-through — the Open-Meteo
  *  geocoder shares the same GeoNames-derived data, so asking it again only spends rate limit. */
-async function backendRows(q: string, lang: string, signal?: AbortSignal): Promise<BackendGeo[] | null> {
+async function backendRows(q: string, lang: string, count: number, signal?: AbortSignal): Promise<BackendGeo[] | null> {
   if (!BACKEND || !INTERNAL_API_CONFIGURED || !BACKEND_Q.test(q)) return null;
   try {
     // `lang` reaches the backend (and its upstream) because a row's REGION name is only ever
     // what the geocoder returned — the client localizes the COUNTRY from its ISO code, but has
     // no table for "Land Berlin" / "Bayern". Dropping it here is what left the region English.
-    const r = await fetch(`${BACKEND}/api/v1/geocode?q=${encodeURIComponent(q)}&lang=${encodeURIComponent(lang)}`, {
+    //
+    // `count` genauso: das Backend gab zehn Zeilen in der Reihenfolge des Geokodierers zurueck,
+    // und da fehlte der gesuchte Ort oft schon (Marburg stand auf "Marb" auf Rang 25). Ohne
+    // groesseres Fenster kann die Sortierung hier nichts ausrichten.
+    const r = await fetch(`${BACKEND}/api/v1/geocode?q=${encodeURIComponent(q)}&lang=${encodeURIComponent(lang)}&count=${count}`, {
       headers: INTERNAL_ACCEPT_HEADERS,
       signal,
     });
@@ -122,17 +156,32 @@ function rankPopOm(r: OmResult): number {
   return (r.feature_code && ADMIN_POP_FLOOR[r.feature_code]) || 0;
 }
 
+/** Eine Open-Meteo-Zeile in der Form, die die Reihenfolge braucht. */
+function toRankableOm(r: OmResult): RankableGeo {
+  return {
+    name: r.name,
+    latitude: r.latitude,
+    longitude: r.longitude,
+    countryCode: r.country_code,
+    effectivePopulation: rankPopOm(r),
+  };
+}
+
 /**
  * Merge the result sets of the alias lookups and the user's own words into one list.
  *
- * Ranked by effective population rather than concatenated, because concatenation would only
- * move the problem: putting the alias hits first would bury a good literal match, putting them
- * last would leave Rome below a Lesotho village. Population is what actually separates
- * "the city they meant" from "a hamlet that shares the spelling" — Rome 2.7 M vs Roma/LS 14 k.
- * Also used with a single set, to rank the plain Open-Meteo fallback by the same rule the
- * backend path uses — see the note at the fallback call site.
+ * Ranked rather than concatenated, because concatenation would only move the problem: putting
+ * the alias hits first would bury a good literal match, putting them last would leave Rome
+ * below a Lesotho village.
+ *
+ * Sortiert wird über dieselbe Funktion wie alle anderen Pfade (lib/geo-rank) — mit den
+ * Namensvarianten ALS SUCHBEGRIFFE. Das ist der Punkt, an dem die neue Treffergüte-Stufe die
+ * Namensvarianten-Suche nicht kaputtmacht: gegen die getippten Zeichen allein wäre „Rome“ auf
+ * die Eingabe „Roma“ nur ein Teiltreffer, und das 14.000-Seelen-Roma in Lesotho stünde als
+ * exakter Treffer darüber. Gegen die Begriffsliste {Roma, Rome} sind beide exakt, und die
+ * Einwohnerzahl entscheidet wie bisher (Rom 2,7 Mio.).
  */
-function mergeRanked(sets: OmResult[][], count: number): OmResult[] {
+function mergeRanked(sets: OmResult[][], count: number, terms: readonly string[], near?: NearPoint | null): OmResult[] {
   const seen = new Set<string>();
   const merged: OmResult[] = [];
   for (const set of sets) {
@@ -143,10 +192,10 @@ function mergeRanked(sets: OmResult[][], count: number): OmResult[] {
       merged.push(row);
     }
   }
-  return merged
-    .map((r, i) => ({ r, i }))
-    .sort((a, b) => rankPopOm(b.r) - rankPopOm(a.r) || a.i - b.i)
-    .map((x) => x.r)
+  const paired = merged.map((r) => ({ r, k: toRankableOm(r) }));
+  const back = new Map(paired.map(({ r, k }) => [k, r]));
+  return rankGeoResults(paired.map((x) => x.k), terms, near)
+    .map((k) => back.get(k)!)
     .slice(0, count);
 }
 
@@ -169,7 +218,7 @@ async function omRows(q: string, count: number, lang: string, signal?: AbortSign
 /** Rows for ONE query string, backend-first with the Open-Meteo fallback — the same precedence
  *  the single-query path uses, applied per lookup so an alias never silently changes source. */
 async function rowsFor(q: string, count: number, lang: string, signal?: AbortSignal): Promise<OmResult[]> {
-  const backend = await backendRows(q, lang, signal);
+  const backend = await backendRows(q, lang, count, signal);
   if (backend) return backend.map(toOmResult);
   return omRows(q, count, lang, signal);
 }
@@ -186,29 +235,44 @@ async function __GET(req: Request): Promise<Response> {
   const countRaw = countParam != null ? Number(countParam) : NaN;
   const count = Number.isFinite(countRaw) && countRaw >= 1 ? Math.min(100, Math.round(countRaw)) : 10;
 
+  // Standort des Suchenden. Rein optional und bewusst grob (der Client schickt gerundete
+  // Koordinaten): er verschiebt nur die Reihenfolge, nie den Inhalt. Ohne ihn ist die
+  // Reihenfolge die alte.
+  const near = parseNear(url.searchParams.get("near"), url.searchParams.get("cc"));
+
+  // Wie viele Zeilen wir uns zum Sortieren holen. Bei der Vorschlagsliste (count = 10) reicht
+  // ein Fenster von 10 NICHT: der Geokodierer ordnet nach eigenem Maß, und Marburg stand auf
+  // „Marb“ auf Rang 25 — es war schlicht nicht in der Antwort. Fragt der Aufrufer schon
+  // selbst nach mehr (die landesweite Städtesuche), bleibt es bei seinem Wert.
+  const pool = Math.max(count, RANK_POOL);
+
   // The user may have typed their OWN language's name for a foreign city ("Roma", "Firenze",
   // "東京", "Москва"). The upstream geocoder matches on the `name` column alone, so those either
   // find the wrong place or nothing at all — ask for the canonical spelling too and merge.
   const aliases = geoQueryAliases(q);
   if (aliases.length > 0) {
+    const terms = [q, ...aliases];
     const sets = await Promise.all(
-      [...aliases, q].map((term) => rowsFor(term, count, lang, req.signal)),
+      terms.map((term) => rowsFor(term, pool, lang, req.signal)),
     );
-    return Response.json({ results: mergeRanked(sets, count) }, { headers: { "cache-control": CACHE_1H } });
+    return Response.json(
+      { results: mergeRanked(sets, count, terms, near) },
+      { headers: { "cache-control": CACHE_1H } },
+    );
   }
 
   // PRIMARY: the local place DB (no rate limit). Only when it is unavailable do we hit Open-Meteo.
-  const backend = await backendRows(q, lang, req.signal);
+  const backend = await backendRows(q, lang, pool, req.signal);
   if (backend) {
     return Response.json(
-      { results: rankBackendGeo(backend).map(toOmResult) },
+      { results: rankBackendGeo(backend, [q], near).slice(0, count).map(toOmResult) },
       { headers: { "cache-control": CACHE_1H } },
     );
   }
 
   // FALLBACK: Open-Meteo geocoding (free tier — rate-limited; used only if the backend is down).
   const upstream =
-    `${OM.geocode}?name=${encodeURIComponent(q)}&count=${count}` +
+    `${OM.geocode}?name=${encodeURIComponent(q)}&count=${pool}` +
     `&language=${encodeURIComponent(lang)}&format=json`;
   const res = await proxyJson(upstream, CACHE_1H, req.signal);
   // 429 / 502 / 504 pass through untouched — the client's backoff depends on the status.
@@ -223,7 +287,7 @@ async function __GET(req: Request): Promise<Response> {
     const body = JSON.parse(text) as { results?: OmResult[] };
     if (Array.isArray(body.results)) {
       return Response.json(
-        { ...body, results: mergeRanked([body.results], count) },
+        { ...body, results: mergeRanked([body.results], count, [q], near) },
         { headers: { "cache-control": CACHE_1H } },
       );
     }
