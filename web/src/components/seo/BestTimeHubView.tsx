@@ -7,7 +7,8 @@
 // server-only worldDestinations (locations dataset) out of the client bundle. Mirrors SkiHubView.
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, CalendarCheck } from "lucide-react";
+import { CalendarCheck } from "lucide-react";
+import { HoverArrow } from "@/components/ui/HoverArrow";
 import { useLocale } from "@/lib/i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
@@ -143,7 +144,7 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
                 <span className="absolute inset-y-0 left-0 w-1 rounded-r" style={{ background: accent }} aria-hidden="true" />
                 <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-veil text-base ring-1 ring-white/10"><Flag code={d.cc} /></span>
                 <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{localizedCity(d.name, loc)}</span>
-                <ArrowUpRight className="size-3.5 shrink-0 text-ink-dim opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
+                <HoverArrow className="size-3.5 shrink-0 text-ink-dim opacity-0 transition group-hover:opacity-100" />
               </Link>
             );
           })}

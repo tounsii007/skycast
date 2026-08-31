@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { HoverArrow } from "@/components/ui/HoverArrow";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { Flag } from "@/components/ui/Flag";
 
 export interface Dest { slug: string; name: string; cc: string }
@@ -41,7 +41,7 @@ export function ShuffledDestinations({ items, basePath, count = 12 }: { items: D
         >
           <Flag code={d.cc} />
           <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{d.name}</span>
-          <ArrowUpRight className="size-3.5 shrink-0 text-ink-dim opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
+          <HoverArrow className="size-3.5 shrink-0 text-ink-dim opacity-0 transition group-hover:opacity-100" />
         </Link>
       ))}
     </div>

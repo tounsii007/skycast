@@ -4,7 +4,8 @@ import { useState } from "react";
 import { tint } from "@/lib/colors";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowUpRight, CalendarCheck, CalendarDays, CloudRain, Droplets, MapPin, Scale, Sun, Thermometer, type LucideIcon } from "lucide-react";
+import { CalendarCheck, CalendarDays, CloudRain, Droplets, MapPin, Scale, Sun, Thermometer, type LucideIcon } from "lucide-react";
+import { HoverArrow } from "@/components/ui/HoverArrow";
 import { useLocale } from "@/lib/i18n";
 import { localePath } from "@/lib/seo-url";
 import { useLocation, PLACE_KEY } from "@/lib/location-context";
@@ -141,7 +142,7 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
               {g.pairs.map((p) => (
                 <Link key={p.slug} href={localePath(`/weather-compare/${p.slug}`, code)} className="group inset-surface flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
                   {localizedCity(p.a, code)} <span className="text-ink-dim">vs</span> {localizedCity(p.b, code)}
-                  <ArrowUpRight className="size-3 text-ink-dim opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
+                  <HoverArrow className="size-3 text-ink-dim opacity-0 transition group-hover:opacity-100" />
                 </Link>
               ))}
             </div>

@@ -31,6 +31,7 @@ import { RegionSeed } from "@/components/i18n/RegionSeed";
 import { RouteDictProvider } from "@/components/i18n/RouteDictProvider";
 import { InstallPrompt } from "@/components/shell/InstallPrompt";
 import { ResourceHints } from "@/components/shell/ResourceHints";
+import { IconSprite } from "@/components/shell/IconSprite";
 import { siteIdentityLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { THEME_NO_FLASH_SCRIPT } from "@/lib/theme";
 import type { Dict } from "@/lib/i18n-dict";
@@ -92,6 +93,9 @@ export function RootDocument({
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
       <body suppressHydrationWarning>
+        {/* The <symbol> definitions the repeated link-chip arrow references — once per document,
+            before any <use> that points at it. */}
+        <IconSprite />
         {/* Early connection hints for the third-party ad origins — emitted whenever the
             AdSense loader ships — hoisted into <head> by React. */}
         <ResourceHints />

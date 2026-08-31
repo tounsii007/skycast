@@ -285,6 +285,24 @@ export function airportLd(a: AirportLike): object {
   };
 }
 
+/**
+ * How many ListItems an ItemList actually spells out.
+ *
+ * `numberOfItems` still reports the TRUE total — schema.org treats itemListElement as a possibly
+ * partial listing, so a capped list stays honest and valid. What the cap removes is bulk that buys
+ * nothing: none of these lists feeds a rich result (they are plain link directories), every entry
+ * is already a crawlable <a> in the page, and the markup is pure duplication of it.
+ *
+ * The cost of not capping, measured on /beach-weather on 31.08.2026: its 2.405-entry ItemList was
+ * 282 KB as <script type="ld+json"> and another 316 KB escaped a second time inside the Next
+ * flight payload (a server-rendered script tag is serialised into it as well). 599 KB — a fifth of
+ * a 2,97 MB page — for a list of links the page already contains. That page was the only URL in
+ * the crawl over the 2 MB ceiling at which AI crawlers truncate.
+ *
+ * 100 is chosen to stay clearly inside every "top N" reading of such a list while cutting the tail.
+ */
+const ITEM_LIST_MAX = 100;
+
 export function itemListLd(
   name: string,
   items: Array<{ name: string; url: string }>,
@@ -297,7 +315,7 @@ export function itemListLd(
     name,
     numberOfItems: items.length,
     ...(order ? { itemListOrder: `https://schema.org/ItemListOrder${order}` } : {}),
-    itemListElement: items.map((it, i) => ({
+    itemListElement: items.slice(0, ITEM_LIST_MAX).map((it, i) => ({
       "@type": "ListItem",
       position: i + 1,
       name: it.name,

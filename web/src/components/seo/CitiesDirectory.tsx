@@ -10,7 +10,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { tint } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
 import Link from "next/link";
-import { Building2, Search, MapPin, Clock, Star, ArrowUpRight, ArrowRight } from "lucide-react";
+import { Building2, Search, MapPin, Clock, Star, ArrowRight } from "lucide-react";
+import { HoverArrow } from "@/components/ui/HoverArrow";
 import { useLocale, localeTag } from "@/lib/i18n";
 import { useRouteDict } from "@/components/i18n/RouteDictProvider";
 import { useLocation } from "@/lib/location-context";
@@ -94,7 +95,7 @@ function CityChip({ city, code, prefix }: { city: DirCity; code: string; prefix:
       className="group inset-surface flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
     >
       {localizedCity(city.name, code)}
-      <ArrowUpRight className="size-3 text-ink-dim opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
+      <HoverArrow className="size-3 text-ink-dim opacity-0 transition group-hover:opacity-100" />
     </Link>
   );
 }
