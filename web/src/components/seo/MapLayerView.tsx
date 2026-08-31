@@ -96,11 +96,13 @@ export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
       ]} />
 
       <header>
+        {/* Heading FIRST in the DOM, decorative icon after it — order-* keeps the row looking
+            identical. Why it matters: seo/heading-icon-order.guard.test.ts. */}
         <div className="flex items-center gap-3">
-          <span className="grid size-11 shrink-0 place-items-center rounded-2xl" style={{ background: `${tint(s.accent, 12)}`, color: s.accent }}>
+          <h1 className="order-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{h1}</h1>
+          <span className="order-1 grid size-11 shrink-0 place-items-center rounded-2xl" style={{ background: `${tint(s.accent, 12)}`, color: s.accent }}>
             <Icon className="size-6" aria-hidden="true" />
           </span>
-          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{h1}</h1>
         </div>
         <p className="mt-3 text-sm text-ink-soft">{desc} {blurb}</p>
       </header>

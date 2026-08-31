@@ -163,13 +163,15 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
         { label: hubStrings(lang)("bt.crumb"), href: `${prefix}/best-time-to-visit` },
         { label: t("crumb", { name: p.name }) },
       ]} />
+      {/* Heading FIRST in the DOM, decorative icon after it — order-* keeps the row looking
+          identical. Why it matters: seo/heading-icon-order.guard.test.ts. */}
       <header className="animate-rise flex items-start gap-3.5 sm:gap-4">
-        <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-2xl sm:size-14" style={{ background: tint(ACCENTS.good, 11), color: ACCENTS.good, boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.good, 25)}` }}>
-          <CalendarCheck className="size-6 sm:size-7" aria-hidden="true" />
-        </span>
-        <div className="min-w-0">
+        <div className="order-2 min-w-0">
           <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("h1", { name: p.name })}</h1>
         </div>
+        <span aria-hidden="true" className="order-1 grid size-12 shrink-0 place-items-center rounded-2xl sm:size-14" style={{ background: tint(ACCENTS.good, 11), color: ACCENTS.good, boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.good, 25)}` }}>
+          <CalendarCheck className="size-6 sm:size-7" aria-hidden="true" />
+        </span>
       </header>
       {/* Evergreen, per-destination geometry — how sharply this latitude divides the year into
           seasons, which is the question the page exists to answer. Rendered OUTSIDE the Suspense

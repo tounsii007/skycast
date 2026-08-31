@@ -165,19 +165,21 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
         <span className="text-ink-soft">{S.crumbBest(act)}</span>
       </nav>
 
+      {/* Heading FIRST in the DOM, decorative icon after it — order-* keeps the row looking
+          identical. Why it matters: seo/heading-icon-order.guard.test.ts. */}
       <header className="flex items-start gap-3.5 sm:gap-4">
+        <div className="order-2 min-w-0">
+          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{S.h1(name)}</h1>
+          <p className="mt-2 text-sm text-ink-soft">{summary}</p>
+        </div>
         {/* Activity glyph in its signature accent — the page's visual anchor. */}
         <span
           aria-hidden="true"
-          className="grid size-12 shrink-0 place-items-center rounded-2xl sm:size-14"
+          className="order-1 grid size-12 shrink-0 place-items-center rounded-2xl sm:size-14"
           style={{ background: `${tint(accent, 11)}`, color: accent, boxShadow: `inset 0 0 0 1px ${tint(accent, 25)}` }}
         >
           <ActIcon className="size-6 sm:size-7" strokeWidth={2} aria-hidden="true" />
         </span>
-        <div className="min-w-0">
-          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{S.h1(name)}</h1>
-          <p className="mt-2 text-sm text-ink-soft">{summary}</p>
-        </div>
       </header>
 
       {ranked.length === 0 ? (

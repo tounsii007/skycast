@@ -76,11 +76,13 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
         <div className="relative min-h-40 p-5 sm:p-6" style={{ background: "linear-gradient(135deg, color-mix(in srgb, var(--color-teal) 20%, transparent), color-mix(in srgb, var(--color-azure) 12%, transparent) 45%, transparent)" }}>
           <div className="pointer-events-none absolute -right-10 -top-10 size-56 rounded-full opacity-40 blur-3xl" style={{ background: "radial-gradient(circle, color-mix(in srgb, var(--color-teal) 33%, transparent), transparent 70%)" }} aria-hidden="true" />
           <div className="relative flex h-full flex-col justify-end gap-2">
+            {/* Heading FIRST in the DOM, decorative icon after it — order-* keeps the row looking
+                identical. Why it matters: seo/heading-icon-order.guard.test.ts. */}
             <div className="flex items-center gap-3">
-              <span className="grid size-11 shrink-0 place-items-center rounded-2xl ring-1 ring-white/15" style={{ background: "color-mix(in srgb, var(--color-teal) 15%, transparent)", color: "var(--color-teal)" }}>
+              <h1 className="order-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t("bt.h1")}</h1>
+              <span className="order-1 grid size-11 shrink-0 place-items-center rounded-2xl ring-1 ring-white/15" style={{ background: "color-mix(in srgb, var(--color-teal) 15%, transparent)", color: "var(--color-teal)" }}>
                 <CalendarCheck className="size-6" aria-hidden="true" />
               </span>
-              <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t("bt.h1")}</h1>
             </div>
             <p className="text-sm text-ink-soft">{t("bt.intro")}</p>
           </div>

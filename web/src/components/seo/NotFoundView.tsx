@@ -69,22 +69,25 @@ export function NotFoundView() {
         }}
       />
 
-      {/* Floating, glowing icon badge. */}
-      <div
-        className="animate-rise animate-float grid size-24 place-items-center rounded-[1.75rem] glass-strong"
-        style={{ boxShadow: "0 0 44px -10px rgba(76,201,255,0.4)" }}
-      >
-        <CloudOff className="size-11 text-brand" strokeWidth={1.25} aria-hidden="true" />
-      </div>
-
-      <div className="animate-rise" style={{ animationDelay: "0.07s" }}>
+      {/* Heading FIRST in the DOM, decorative badge after it — order-* keeps the column looking
+          identical (the ambient glow above is position:absolute, so it is out of flow and needs
+          no order). Why it matters: seo/heading-icon-order.guard.test.ts. */}
+      <div className="animate-rise order-2" style={{ animationDelay: "0.07s" }}>
         <h1 className="bg-gradient-to-b from-white via-ink to-ink-dim bg-clip-text text-7xl font-bold tracking-tighter text-transparent drop-shadow-[0_6px_30px_rgba(76,201,255,0.25)] sm:text-8xl">
           404
         </h1>
         <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-ink-soft">{t("nf.body")}</p>
       </div>
 
-      <div className="animate-rise flex flex-wrap items-center justify-center gap-2" style={{ animationDelay: "0.14s" }}>
+      {/* Floating, glowing icon badge. */}
+      <div
+        className="animate-rise animate-float order-1 grid size-24 place-items-center rounded-[1.75rem] glass-strong"
+        style={{ boxShadow: "0 0 44px -10px rgba(76,201,255,0.4)" }}
+      >
+        <CloudOff className="size-11 text-brand" strokeWidth={1.25} aria-hidden="true" />
+      </div>
+
+      <div className="animate-rise order-3 flex flex-wrap items-center justify-center gap-2" style={{ animationDelay: "0.14s" }}>
         {links.map(({ href, label, Icon, accent }) => (
           <Link
             key={href}
