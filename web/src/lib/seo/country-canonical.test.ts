@@ -35,12 +35,33 @@ describe("canonicalCountryPath", () => {
     expect(canonicalCountryPath("/weather/turkey/tokat/erbaa")).toBe("/weather/turkiye/tokat/erbaa");
   });
 
-  // The safety rule: only segment 1, only at 3+ segments. A two-segment hub may key on something
-  // that is not a country at all, and a CITY named "Turkey" (there is one in North Carolina) must
-  // never be rewritten — it sits at segment 2, never at 1.
-  it("leaves two-segment hubs alone", () => {
+  // The safety rule is now a NAMED list of route families, not a path shape. The shape rule
+  // ("3+ segments") was wrong both ways: it rewrote /climate/<CITY>/<sub> — the climate-change
+  // dashboard is per-city, and "hong-kong" is a city slug — which is how four
+  // /climate/hong-kong-sar-china/… URLs reached the sitemap while all four pages canonicalise to
+  // /climate/hong-kong/…; and it spared /country/turkey, which answers 200 and names
+  // /country/turkiye as its own canonical. Both are fixed by naming the families.
+  it("re-keys the two-segment COUNTRY hubs", () => {
+    expect(canonicalCountryPath("/country/turkey")).toBe("/country/turkiye");
+    expect(canonicalCountryPath("/best-weather/turkey")).toBe("/best-weather/turkiye");
+    expect(canonicalCountryPath("/weather-records/turkey")).toBe("/weather-records/turkiye");
+    expect(canonicalCountryPath("/severe-weather/hong-kong")).toBe("/severe-weather/hong-kong-sar-china");
+  });
+
+  it("leaves two-segment hubs that key on something else alone", () => {
+    // /travel-weather/<slug> and /best-time-to-visit/<slug> are destinations and cities.
     expect(canonicalCountryPath("/travel-weather/turkey")).toBe("/travel-weather/turkey");
-    expect(canonicalCountryPath("/country/turkey")).toBe("/country/turkey");
+    expect(canonicalCountryPath("/best-time-to-visit/hong-kong")).toBe("/best-time-to-visit/hong-kong");
+    expect(canonicalCountryPath("/climate-risk/hong-kong")).toBe("/climate-risk/hong-kong");
+  });
+
+  it("leaves a PER-CITY route whose slug matches a country alias alone", () => {
+    expect(canonicalCountryPath("/climate/hong-kong/heat-risk")).toBe("/climate/hong-kong/heat-risk");
+    expect(canonicalCountryPath("/climate/hong-kong/future")).toBe("/climate/hong-kong/future");
+  });
+
+  it("leaves a bare two-segment /weather path alone — city or country is ambiguous there", () => {
+    expect(canonicalCountryPath("/weather/turkey")).toBe("/weather/turkey");
   });
 
   it("never touches a city that happens to be named like a country", () => {

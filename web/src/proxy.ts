@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { redirectedPath } from "@/lib/seo/slug-redirect-path";
+import { canonicalCountryPath } from "@/lib/seo/country-canonical";
 
 // App-wide language routing (Next 16 "proxy" = former middleware). Goal: the
 // active language is ALWAYS visible in the URL for the in-app views (dashboard,
@@ -268,6 +269,36 @@ export function proxy(req: NextRequest): NextResponse {
 const slugRedirect = redirectedPath;
 
 /**
+ * The country half of the same problem: THIRTY countries answer under two slugs.
+ *
+ * The place store indexes them under a different English name than Intl gives us — "turkey" vs
+ * "turkiye", "the-netherlands" vs "netherlands", "hong-kong" vs "hong-kong-sar-china",
+ * "ivory-coast" vs "cote-divoire" — and the resolver deliberately accepts BOTH so no inbound link
+ * ever 404s. What it did not do was pick one. Measured live on 31.08.2026:
+ *
+ *     /country/turkey          200, canonical /country/turkiye
+ *     /best-weather/turkey     200, canonical /best-weather/turkiye
+ *     /weather-records/turkey  200, canonical /weather-records/turkiye
+ *
+ * — and the same for every per-place vertical under all 30 aliases. A canonical tag only states a
+ * preference; the duplicate stays crawlable, and Ahrefs' 31.08. crawl found the sitemap itself
+ * advertising eleven of them. Upgrading to a 301 settles it and stops the second crawl.
+ *
+ * canonicalCountryPath knows WHICH route families carry a country at segment 2 and leaves
+ * everything else byte-identical, so a city named like a country is never touched. The language
+ * prefix is stripped and re-attached here: that module stays free of the i18n surface, and this
+ * file already owns the locale set.
+ */
+function countryAliasRedirect(pathname: string): string | null {
+  const parts = pathname.split("/");
+  const prefixed = LOCALES.has(parts[1] ?? "");
+  const bare = prefixed ? `/${parts.slice(2).join("/")}` : pathname;
+  const canonical = canonicalCountryPath(bare);
+  if (canonical === bare) return null;
+  return prefixed ? `/${parts[1]}${canonical}` : canonical;
+}
+
+/**
  * PARENT paths whose children are indexable but which answer nothing themselves.
  *
  * `/country/germany` is in the sitemap and `/weather-maps/rain` names `/weather-map` as its own
@@ -314,6 +345,16 @@ function route(req: NextRequest): NextResponse {
     dest.pathname = moved;
     // 301, not the default 307: this is a permanent move of a canonical URL. A temporary
     // redirect would leave the old URL in the index competing with the new one.
+    return NextResponse.redirect(dest, 301);
+  }
+
+  // A country's non-canonical slug → 301 to the one its own pages canonicalise to. After the
+  // place rename above (a renamed place under an aliased country needs both, and the rename is
+  // the more specific rule) and before the language handling, which is orthogonal.
+  const reCountry = countryAliasRedirect(url.pathname);
+  if (reCountry) {
+    const dest = url.clone();
+    dest.pathname = reCountry;
     return NextResponse.redirect(dest, 301);
   }
 

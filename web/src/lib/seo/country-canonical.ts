@@ -39,21 +39,80 @@ export function storeCountrySlug(slug: string): string | undefined {
 }
 
 /**
- * Re-key a PATH's country segment onto the slug the target page canonicalises to.
+ * Route families whose SECOND path segment is a COUNTRY — the only paths that may be re-keyed.
  *
- * Only the SECOND path segment is considered, and only on paths that have at least three. That is
- * what makes it safe: in /weather/<country>/<region>, /weather/<country>/<region>/<city> and every
- * per-place vertical (/wind-energy/<country>/<city>, /uv-index/…) the second segment is always a
- * country, while a two-segment hub (/travel-weather/<slug>, /country/<slug>) may key on something
- * else entirely and is left alone. A PLACE named like a country — Turkey, North Carolina is a real
- * one — always sits at the third segment or later, so it can never be rewritten.
+ * This used to be a shape rule ("3+ segments"), and the shape rule is wrong in one direction each
+ * way. It rewrote /climate/<CITY>/<sub>, where segment 2 is a city: the climate-change dashboard
+ * is per-city, and the four Hong Kong pages went into the sitemap as
+ * /climate/hong-kong-sar-china/{future,heat-risk,rainfall-change,temperature-change} while every
+ * one of them canonicalises to /climate/hong-kong/… — four of the 40 "non-canonical page in
+ * sitemap" findings in the Ahrefs crawl of 31.08.2026, caused by the fix rather than found by it.
+ * And it skipped the two-segment country hubs, where /country/turkey answers 200 and names
+ * /country/turkiye as its canonical, so the alias stayed a live duplicate.
+ *
+ * Both lists are therefore explicit. They were read off the LIVE sitemap on 31.08.2026 (every
+ * category fetched, first path segment and segment count tabulated), not guessed:
+ *   • MULTI — /<view>/<country>/<place…>: the /weather tree (cities, region hubs, the 4-segment
+ *     shadowed twins) and every per-place vertical.
+ *   • HUB — /<view>/<country> and nothing further.
+ * Anything absent is left alone on purpose, and the two that most need to stay absent are
+ * /climate/<city> and /climate-risk/<city> (per-CITY, and "hong-kong" is a city slug), and
+ * /best-time-to-visit/<slug>, whose 4.000 sitemap entries are cities though the route also serves
+ * countries. A place named like a country — Turkey, North Carolina — is unreachable either way:
+ * it never sits at segment 2 of a MULTI family.
+ */
+const COUNTRY_AT_2_MULTI = new Set([
+  "weather",
+  "air-quality",
+  "air-quality-history",
+  "faq",
+  "farming-weather",
+  "fire-weather",
+  "flood-risk",
+  "forecast-confidence",
+  "heat-stress",
+  "long-range-forecast",
+  "mountain-weather",
+  "outdoor-weather",
+  "pollen",
+  "rain-nowcast",
+  "river-weather",
+  "soaring-weather",
+  "solar-weather",
+  "surf-weather",
+  "uv-index",
+  "weather-history",
+  "wind-energy",
+]);
+
+const COUNTRY_AT_2_HUB = new Set(["country", "best-weather", "severe-weather", "weather-records"]);
+
+/**
+ * Whether segment 2 of this path is a country slug (and may therefore be re-keyed).
+ *
+ * A MULTI family needs the trailing place segment to be there. /weather/turkey with nothing after
+ * it is genuinely ambiguous — resolveCityPath maps a bare slug to the most populous city of that
+ * name, so it may well be Turkey, North Carolina — and an ambiguous path is one to leave alone.
+ */
+function hasCountryAtSegment2(seg: string[]): boolean {
+  if (seg.length >= 4) return COUNTRY_AT_2_MULTI.has(seg[1]);
+  if (seg.length === 3) return COUNTRY_AT_2_HUB.has(seg[1]);
+  return false;
+}
+
+/**
+ * Re-key a PATH's country segment onto the slug the target page canonicalises to.
  *
  * Note the index: "/weather/turkey/x".split("/") is ["", "weather", "turkey", "x"], so the country
  * is at 2. Writing 1 there silently rewrote nothing at all, which the tests caught.
+ *
+ * The path must be un-prefixed. A /<lang>/ path is the caller's job to split — the proxy already
+ * knows its own locale set, and importing one here would put the whole i18n surface behind a
+ * module whose point is that it is pure data.
  */
 export function canonicalCountryPath(path: string): string {
   const seg = path.split("/");
-  if (seg.length < 4) return path;
+  if (!hasCountryAtSegment2(seg)) return path;
   const canonical = canonicalCountrySlug(seg[2]);
   if (canonical === seg[2]) return path;
   seg[2] = canonical;

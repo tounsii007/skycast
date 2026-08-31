@@ -124,6 +124,28 @@ export function slugify(s: string): string {
     .replace(EDGE_DASHES, "");
 }
 
+// One Intl.DisplayNames, built on first use. Constructing it is the expensive part of
+// countrySlugFromCode, and the callers that matter build the WHOLE roster in a loop:
+// seo/country-canonical maps all 248 countries at module load, and that module is now on the
+// proxy's import path, where it runs at every cold start. Lazy rather than eager so a runtime
+// without full ICU still only pays on the first call that needs it.
+let regionNames: Intl.DisplayNames | null | undefined;
+function englishRegionName(cc: string): string {
+  if (regionNames === undefined) {
+    try {
+      regionNames = new Intl.DisplayNames(["en"], { type: "region" });
+    } catch {
+      regionNames = null;
+    }
+  }
+  if (!regionNames) return "";
+  try {
+    return regionNames.of(cc) ?? "";
+  } catch {
+    return "";
+  }
+}
+
 /** English country slug from an ISO-2 code — MUST match the server's
  *  countrySlug() (slugify of the Intl 'en' region name), so client-built routes
  *  (compare tokens, location redirects) resolve to the same SEO paths. */
@@ -133,12 +155,8 @@ export function countrySlugFromCode(cc: string): string {
   // the server already served. See lib/region-names.ts.
   const pinned = pinnedEnglishRegionName(cc);
   if (pinned) return slugify(pinned);
-  try {
-    const en = new Intl.DisplayNames(["en"], { type: "region" }).of((cc || "").toUpperCase());
-    return en ? slugify(en) : "";
-  } catch {
-    return "";
-  }
+  const en = englishRegionName((cc || "").toUpperCase());
+  return en ? slugify(en) : "";
 }
 
 /** Client-safe canonical city weather URL from a CANONICAL (English) place name and
