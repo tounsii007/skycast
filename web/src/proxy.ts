@@ -1,6 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { redirectedPath } from "@/lib/seo/slug-redirect-path";
-import { canonicalCountryPath } from "@/lib/seo/country-canonical";
+import { canonicalPath } from "@/lib/seo/canonical-path";
 
 // App-wide language routing (Next 16 "proxy" = former middleware). Goal: the
 // active language is ALWAYS visible in the URL for the in-app views (dashboard,
@@ -263,37 +262,30 @@ export function proxy(req: NextRequest): NextResponse {
  * resolves 200 rather than 404 — this only upgrades that to an explicit 301, which is what
  * consolidates the old URL's signals fastest.
  */
-// The scan itself lives in lib/seo/slug-redirect-path so the SITEMAP can apply the very same
-// test — a URL the proxy 301s must never be advertised, and a second copy of this loop would
-// drift out of step without anything failing.
-const slugRedirect = redirectedPath;
-
-/**
- * The country half of the same problem: THIRTY countries answer under two slugs.
- *
- * The place store indexes them under a different English name than Intl gives us — "turkey" vs
- * "turkiye", "the-netherlands" vs "netherlands", "hong-kong" vs "hong-kong-sar-china",
- * "ivory-coast" vs "cote-divoire" — and the resolver deliberately accepts BOTH so no inbound link
- * ever 404s. What it did not do was pick one. Measured live on 31.08.2026:
- *
- *     /country/turkey          200, canonical /country/turkiye
- *     /best-weather/turkey     200, canonical /best-weather/turkiye
- *     /weather-records/turkey  200, canonical /weather-records/turkiye
- *
- * — and the same for every per-place vertical under all 30 aliases. A canonical tag only states a
- * preference; the duplicate stays crawlable, and Ahrefs' 31.08. crawl found the sitemap itself
- * advertising eleven of them. Upgrading to a 301 settles it and stops the second crawl.
- *
- * canonicalCountryPath knows WHICH route families carry a country at segment 2 and leaves
- * everything else byte-identical, so a city named like a country is never touched. The language
- * prefix is stripped and re-attached here: that module stays free of the i18n surface, and this
- * file already owns the locale set.
- */
-function countryAliasRedirect(pathname: string): string | null {
+// The scan itself lives in lib/seo/canonical-path so the SITEMAP can apply the very same test —
+// a URL the proxy 301s must never be advertised, and a second copy of this logic would drift out
+// of step without anything failing.
+//
+// TWO rules move a path and canonicalPath applies BOTH to a fixed point: the renamed place slug
+// above, and a country's non-canonical slug. Thirty of the 248 countries answer under two slugs,
+// because the place store indexes them under a different English name than Intl gives us —
+// "turkey" vs "turkiye", "the-netherlands" vs "netherlands", "hong-kong" vs "hong-kong-sar-china".
+// The resolver accepts both on purpose so no inbound link ever 404s; what it never did was pick
+// one. Measured live 31.08.2026: /country/turkey, /best-weather/turkey and /weather-records/turkey
+// all answer 200 while naming the /turkiye form as their canonical, and Ahrefs found the site's
+// own sitemap advertising eleven such URLs.
+//
+// Applying both rules together also removes a chain the site built itself: a renamed place under
+// an aliased country used to 301 twice, /weather/turkey/<old> → /weather/turkey/<new> →
+// /weather/turkiye/<new>. Now it is one hop.
+//
+// The language prefix is stripped and re-attached here: canonical-path stays free of the i18n
+// surface, and this file already owns the locale set.
+function movedTo(pathname: string): string | null {
   const parts = pathname.split("/");
   const prefixed = LOCALES.has(parts[1] ?? "");
   const bare = prefixed ? `/${parts.slice(2).join("/")}` : pathname;
-  const canonical = canonicalCountryPath(bare);
+  const canonical = canonicalPath(bare);
   if (canonical === bare) return null;
   return prefixed ? `/${parts[1]}${canonical}` : canonical;
 }
@@ -337,24 +329,15 @@ function route(req: NextRequest): NextResponse {
   const seg1 = parts[1] ?? "";
   const seg2 = parts[2] ?? "";
 
-  // Renamed place slug → 301 to the current URL, before any language handling: the rename is
-  // orthogonal to the locale, and redirecting first keeps the two rules from interleaving.
-  const moved = slugRedirect(url.pathname);
+  // Renamed place slug and/or a country's non-canonical slug → ONE 301 to the current URL,
+  // before any language handling: both moves are orthogonal to the locale, and settling them
+  // first keeps the rules from interleaving.
+  const moved = movedTo(url.pathname);
   if (moved) {
     const dest = url.clone();
     dest.pathname = moved;
     // 301, not the default 307: this is a permanent move of a canonical URL. A temporary
     // redirect would leave the old URL in the index competing with the new one.
-    return NextResponse.redirect(dest, 301);
-  }
-
-  // A country's non-canonical slug → 301 to the one its own pages canonicalise to. After the
-  // place rename above (a renamed place under an aliased country needs both, and the rename is
-  // the more specific rule) and before the language handling, which is orthogonal.
-  const reCountry = countryAliasRedirect(url.pathname);
-  if (reCountry) {
-    const dest = url.clone();
-    dest.pathname = reCountry;
     return NextResponse.redirect(dest, 301);
   }
 

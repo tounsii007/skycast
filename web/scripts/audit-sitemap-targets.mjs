@@ -1,0 +1,146 @@
+/**
+ * Does every URL the sitemap advertises answer as a self-canonical, indexable 200?
+ *
+ * lib/seo/sitemap-gate enforces everything a STATIC rule can decide — the paths the proxy would
+ * 301, in both their forms. It cannot decide the rest, and says so: a page's own `noindex` is not
+ * always a function of its path. /climate-risk/<city> gates on `hasRiskData(brief)`, an upstream
+ * projection fetch, so a million-city is noindex on the day the projection is unavailable and
+ * indexable the day after. Predicting that would mean re-running the page.
+ *
+ * So that half is MEASURED. This walks the live sitemap index, samples each category, fetches
+ * every sampled URL and reports the three verdicts Search Console would otherwise deliver weeks
+ * later:
+ *
+ *   NOINDEX        the sitemap invites a crawl of a page that refuses to be indexed
+ *   NON-CANONICAL  the page names a different URL as the one to index
+ *   NOT-200        4xx / 5xx / timeout
+ *
+ * The output is a bug report about the DATA or the gate, never a list to paste into a deny-list:
+ * suppressing Moscow because one projection fetch failed would hide the defect and go stale the
+ * moment it healed.
+ *
+ *   node scripts/audit-sitemap-targets.mjs [--per-category=25] [--base=https://weathervio.com]
+ *                                          [--category=climate-risk] [--out=report.tsv]
+ *
+ * Findings go to stdout; --out also writes the full TSV. Exit code 1 when anything was found, so
+ * it can gate a release.
+ */
+const args = Object.fromEntries(
+  process.argv.slice(2).map((a) => {
+    const [k, v] = a.replace(/^--/, "").split("=");
+    return [k, v ?? "true"];
+  }),
+);
+
+const BASE = (args.base ?? "https://weathervio.com").replace(/\/$/, "");
+const PER_CATEGORY = Number(args["per-category"] ?? 25);
+const ONLY = args.category ?? null;
+// Politeness: the crawl-log shows the production box answering cold ISR misses in 1–2 s, and this
+// deliberately samples the long tail, which is all cold. Six at a time is well under what the
+// Ahrefs audit itself was configured for (100 URL/min).
+const CONCURRENCY = 6;
+const TIMEOUT_MS = 30_000;
+
+async function get(url) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal, redirect: "manual", headers: { "user-agent": "weathervio-sitemap-audit" } });
+    const body = res.status >= 200 && res.status < 300 ? await res.text() : "";
+    return { status: res.status, location: res.headers.get("location"), body };
+  } catch {
+    return { status: 0, location: null, body: "" };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const locs = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+
+/** Read the <head> only. The tail of a 3 MB page cannot contain a canonical or a robots meta. */
+const head = (html) => html.slice(0, Math.max(0, html.indexOf("</head>")) || 200_000);
+
+/** Same URL? The sitemap writes the root as ".../" and the canonical tag as "..." — one URL. */
+const sameUrl = (a, b) => a.replace(/\/$/, "") === b.replace(/\/$/, "");
+
+function verdictOf(url, res) {
+  if (res.status !== 200) return res.status === 0 ? "NOT-200 (timeout)" : `NOT-200 (${res.status}${res.location ? ` → ${res.location}` : ""})`;
+  const h = head(res.body);
+  const robots = /<meta[^>]+name="robots"[^>]+content="([^"]*)"/i.exec(h)?.[1] ?? "";
+  if (/\bnoindex\b/i.test(robots)) return `NOINDEX (${robots})`;
+  const canonical = /<link[^>]+rel="canonical"[^>]+href="([^"]*)"/i.exec(h)?.[1] ?? "";
+  if (!canonical) return "NO-CANONICAL (page names none)";
+  if (!sameUrl(canonical, url)) return `NON-CANONICAL (→ ${canonical})`;
+  return null;
+}
+
+/** Evenly spaced sample — the head of a chunk is the most-populous cities every time. */
+function sample(list, n) {
+  if (list.length <= n) return list;
+  const step = list.length / n;
+  return Array.from({ length: n }, (_, i) => list[Math.floor(i * step)]);
+}
+
+async function mapLimit(items, limit, fn) {
+  const out = [];
+  let i = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(limit, items.length) }, async () => {
+      while (i < items.length) out.push(await fn(items[i++]));
+    }),
+  );
+  return out;
+}
+
+const index = await get(`${BASE}/sitemap.xml`);
+if (index.status !== 200) {
+  console.error(`sitemap index: HTTP ${index.status}`);
+  process.exit(2);
+}
+
+const chunks = locs(index.body);
+const byCategory = new Map();
+for (const c of chunks) {
+  const name = (c.split("/sitemaps/")[1] ?? "").replace(/-\d+\.xml$/, "");
+  if (ONLY && name !== ONLY) continue;
+  if (!byCategory.has(name)) byCategory.set(name, []);
+  byCategory.get(name).push(c);
+}
+
+console.log(`${BASE} — ${chunks.length} chunks in ${byCategory.size} categories, sampling ${PER_CATEGORY} URLs each\n`);
+
+const findings = [];
+let checked = 0;
+
+for (const [category, files] of [...byCategory].sort()) {
+  // One chunk per category is enough for a sample and keeps the run to minutes; a category with a
+  // systematic defect shows it in any chunk, and a per-chunk sweep is what --category is for.
+  const picked = ONLY ? files : files.slice(0, 1);
+  const urls = [];
+  for (const f of picked) {
+    const chunk = await get(f);
+    if (chunk.status !== 200) {
+      findings.push({ category, url: f, verdict: `CHUNK NOT-200 (${chunk.status})` });
+      continue;
+    }
+    urls.push(...locs(chunk.body));
+  }
+  const picks = sample(urls, PER_CATEGORY);
+  const results = await mapLimit(picks, CONCURRENCY, async (u) => ({ url: u, verdict: verdictOf(u, await get(u)) }));
+  checked += picks.length;
+  const bad = results.filter((r) => r.verdict);
+  for (const b of bad) findings.push({ category, url: b.url, verdict: b.verdict });
+  const flag = bad.length ? `${bad.length} FINDINGS` : "clean";
+  console.log(`${category.padEnd(22)} ${String(picks.length).padStart(4)} checked   ${flag}`);
+  for (const b of bad) console.log(`    ${b.verdict}\n      ${b.url}`);
+}
+
+console.log(`\n${checked} URLs checked, ${findings.length} findings.`);
+
+if (args.out) {
+  const { writeFileSync } = await import("node:fs");
+  writeFileSync(args.out, ["category\turl\tverdict", ...findings.map((f) => `${f.category}\t${f.url}\t${f.verdict}`)].join("\n"), "utf8");
+  console.log(`report → ${args.out}`);
+}
+
+process.exit(findings.length ? 1 : 0);

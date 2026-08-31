@@ -1,7 +1,6 @@
 import { CHUNK, STATIC, nonCityCategories, categoryChunkCount } from "@/lib/seo/sitemap-source";
-import { isRedirectedPath } from "@/lib/seo/slug-redirect-path";
 import { cityChunkBoundaries, cityChunkCountSafe, indexableCityPathsAfter } from "@/lib/db/seo";
-import { canonicalCountryPath } from "@/lib/seo/country-canonical";
+import { sitemapReady } from "@/lib/seo/sitemap-gate";
 import { categorySitemapMeta } from "@/lib/seo/lastmod";
 import { edgeTtlForCategory, sitemapResponse } from "@/lib/seo/sitemap-http";
 import { type Entry, urlset, warnIfNearLimit } from "@/lib/seo/sitemap-render";
@@ -19,36 +18,10 @@ import { type Entry, urlset, warnIfNearLimit } from "@/lib/seo/sitemap-render";
  */
 export const revalidate = 86400;
 
-/**
- * Drop anything the proxy would 301.
- *
- * A sitemap that advertises a redirecting URL earns a "Page with redirect" row in Search Console
- * for every one of them, and spends the crawl on a hop instead of a page. Most renamed slugs
- * cannot appear here at all — the migration rewrote the row, so the old slug no longer exists to
- * be listed. The OSM name-twins are the case that can: both rows survive, one of them redirects,
- * and only this filter keeps it out of the file.
- */
-const notRedirected = (entries: Entry[]): Entry[] => entries.filter((e) => !isRedirectedPath(e.path));
-
-/**
- * Re-key every entry's COUNTRY segment onto the slug the target page canonicalises to.
- *
- * The place store indexes ~30 countries under a different English name than Intl gives us —
- * "turkey" vs "turkiye", "hong-kong" vs "hong-kong-sar-china". allCountrySlugs() has re-keyed the
- * bare country list since the /country hub hit this, but the PATH generators never did, so the
- * sitemap kept advertising URLs their own pages disavow. Measured live 2026-08-22 on 40-URL
- * samples: 5% of region-hubs, 5% of wind-energy. Those URLs resolve and answer 200, so nothing
- * looked broken — they simply earn an "alternative page with proper canonical tag" verdict and
- * spend the crawl for nothing. The segment rule and its safety argument live with the function.
- */
-const canonicalCountry = (entries: Entry[]): Entry[] =>
-  entries.map((e) => {
-    const path = canonicalCountryPath(e.path);
-    return path === e.path ? e : { ...e, path };
-  });
-
-/** Everything a chunk's entries must pass before they are written out. */
-const sitemapReady = (entries: Entry[]): Entry[] => notRedirected(canonicalCountry(entries));
+// What a chunk's entries must pass before they are written out lives in lib/seo/sitemap-gate:
+// ONE gate the route runs over every category, so a new vertical inherits it instead of
+// re-deriving it. The rules, and the honest list of what a static gate cannot decide, are
+// documented there.
 
 /**
  * How many chunks this category HAS right now. null = no such category.
