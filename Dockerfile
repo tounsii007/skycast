@@ -99,6 +99,14 @@ ARG NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_MOBILE=
 ENV NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_MOBILE=$NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_MOBILE
 ARG NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_IN_ARTICLE=
 ENV NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_IN_ARTICLE=$NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_IN_ARTICLE
+# Ahrefs Web Analytics (WEATHERVIO property). The site key is public by design — it ships as
+# `data-key` in the HTML of every page — and lib/ahrefs-analytics.ts carries a working default,
+# so empty (default) still emits the tag. It needs the build arg anyway: a NEXT_PUBLIC_* set
+# only in the runtime environment compiles to an empty string, so without these two lines the
+# override could never take effect. Set it to point a fork or a staging deploy at another
+# Ahrefs project.
+ARG NEXT_PUBLIC_WEATHERVIO_AHREFS_ANALYTICS_KEY=
+ENV NEXT_PUBLIC_WEATHERVIO_AHREFS_ANALYTICS_KEY=$NEXT_PUBLIC_WEATHERVIO_AHREFS_ANALYTICS_KEY
 COPY --from=deps /app/node_modules ./node_modules
 COPY web/ ./
 # NOTE: on a RAM-constrained builder (~10 GB) this "Collecting page data" step OOMs —

@@ -216,6 +216,10 @@ services:
         NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_SIDEBAR: ${NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_SIDEBAR:-}
         NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_MOBILE: ${NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_MOBILE:-}
         NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_IN_ARTICLE: ${NEXT_PUBLIC_WEATHERVIO_ADSENSE_SLOT_IN_ARTICLE:-}
+        # Ahrefs Web Analytics site key. Empty (default) = the key baked into
+        # lib/ahrefs-analytics.ts, so the tag stays on; set it only to send page views to a
+        # DIFFERENT Ahrefs project. Build arg because NEXT_PUBLIC_* is inlined at build time.
+        NEXT_PUBLIC_WEATHERVIO_AHREFS_ANALYTICS_KEY: ${NEXT_PUBLIC_WEATHERVIO_AHREFS_ANALYTICS_KEY:-}
     image: skycast-app:latest
     environment:
       NODE_ENV: production
