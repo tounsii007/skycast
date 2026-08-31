@@ -1,15 +1,15 @@
-"use client";
+// Beschriftung des Erscheinungsbild-Umschalters, 34 Sprachen.
+//
+// Sie nennt den Modus, in den GEWECHSELT wird, nicht den aktiven — so hört ein Screenreader
+// die Handlung und nicht den Zustand. Dieselbe Machart wie UNIT_TIP in TopBar: eine lokale
+// Tabelle statt eines globalen i18n-Schlüssels, weil der Text nur an dieser einen Stelle
+// vorkommt.
+//
+// Lag bis v1.24.18 in components/shell/ThemeToggle.tsx. Der Umschalter selbst ist mit dem
+// Umbau der Kopfleiste in das eine Menü gewandert (TopBarMenu); die Tabelle steht seither
+// eigenständig hier, damit sie nicht an einer Komponente hängt, die es nicht mehr gibt.
 
-import { useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
-import { useTheme } from "@/lib/theme-context";
-import { useLocale } from "@/lib/i18n";
-import { Tip } from "@/components/ui/chart-tooltip";
-
-// Local 30-locale label table (the TopBar idiom — cf. UNIT_TIP): the toggle
-// announces the mode it will SWITCH TO, so screen readers hear the action, not
-// the state. Machine-translated short imperatives, same tier as the unit tip.
-const THEME_TIP: Record<string, { toLight: string; toDark: string }> = {
+export const THEME_TIP: Record<string, { toLight: string; toDark: string }> = {
   en: { toLight: "Switch to light mode", toDark: "Switch to dark mode" },
   de: { toLight: "Zum hellen Design wechseln", toDark: "Zum dunklen Design wechseln" },
   fr: { toLight: "Passer au mode clair", toDark: "Passer au mode sombre" },
@@ -46,34 +46,8 @@ const THEME_TIP: Record<string, { toLight: string; toDark: string }> = {
   vi: { toLight: "Chuyển sang chế độ sáng", toDark: "Chuyển sang chế độ tối" },
 };
 
-export function ThemeToggle() {
-  const { resolved, toggleTheme } = useTheme();
-  const { code } = useLocale();
-  // SSR + first client render assume the brand-default dark; the real resolved
-  // theme (possibly light, stamped pre-hydration on <html>) only enters JSX
-  // after mount so server/client markup never diverges.
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setMounted(true));
-    return () => cancelAnimationFrame(frame);
-  }, []);
-
-  const isDark = mounted ? resolved === "dark" : true;
+/** Der Imperativ für den Wechsel, in der Sprache `code` (Rückfall: Englisch). */
+export function themeActionLabel(code: string, isDark: boolean): string {
   const tip = THEME_TIP[code] ?? THEME_TIP.en;
-  const label = isDark ? tip.toLight : tip.toDark;
-
-  return (
-    <Tip label={label}>
-      <button
-        onClick={toggleTheme}
-        className="glass grid h-[38px] place-items-center rounded-2xl px-3 text-ink-soft transition hover:text-ink active:scale-95 pointer-coarse:h-11 pointer-coarse:min-w-11"
-        aria-label={label}
-        // State for AT: pressed = light mode active (the "switch" reading).
-        aria-pressed={!isDark}
-        data-testid="theme-toggle"
-      >
-        {isDark ? <Sun className="size-4" aria-hidden="true" /> : <Moon className="size-4" aria-hidden="true" />}
-      </button>
-    </Tip>
-  );
+  return isDark ? tip.toLight : tip.toDark;
 }
