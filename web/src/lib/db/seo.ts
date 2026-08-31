@@ -16,7 +16,7 @@ import { cityPath, PRIMARY_CITY_MIN_POP } from "@/lib/seo/place-format";
 import type { City } from "@/lib/world-cities";
 import * as placesApi from "@/lib/api/places";
 import { COUNTRIES_STATIC } from "@/lib/seo/countries-static";
-import { canonicalCountrySlug } from "@/lib/seo/country-canonical";
+import { canonicalCountrySlug, storeCountrySlug } from "@/lib/seo/country-canonical";
 import { cachedJson } from "@/lib/server/kv-cache";
 
 // Long-lived SHARED (Redis) TTLs for the effectively-STATIC place lists. The in-memory memo below is
@@ -232,11 +232,46 @@ export interface ResolvedRegion {
   regionName: string;
 }
 
-/** Resolve a /weather/<country>/<region> hub URL (2 segments, 2nd is an admin1 region
- *  that has cities) — or null. Only called after a real city of that slug misses. */
+/**
+ * Resolve a /weather/<country>/<region> hub URL (2 segments, 2nd is an admin1 region that has
+ * cities) — or null. Only called after a real city of that slug misses.
+ *
+ * BOTH COUNTRY FORMS, IN AND OUT. The place store indexes ~30 countries under a different English
+ * name than Intl gives us, and this endpoint compares the SLUG, not the country code. So the store
+ * answers `turkey/tokat-province` and refuses `turkiye/tokat-province` — while every URL the site
+ * emits carries the Intl form, because the sitemap route runs each path through
+ * canonicalCountryPath(). The two halves of that alias problem were fixed at different times and
+ * never met here.
+ *
+ * Measured on 2026-08-31, and the correlation is exact: of the 2.039 region-hub URLs in the
+ * sitemap, 124 carry a rewritten country across 18 countries (congo-kinshasa 15, turkiye 14,
+ * cote-divoire 13, hong-kong-sar-china 11, myanmar-burma 11, …). Of the 121 that canonicalised
+ * somewhere else, the 57 still broken after the resolver-precedence fix were 57/57 rewritten
+ * countries, and the 64 that fix repaired were 0/64. Nothing else was involved.
+ *
+ * What that cost: for each of those regions the hub had NO reachable URL at all. The advertised
+ * `/weather/turkiye/tokat-province` fell through to a loose city match and canonicalised onto
+ * `/weather/turkiye/tokat` — which is the CITY Tokat, not the province.
+ *
+ * The retry costs one extra call only on the miss path, and only for the ~30 aliased countries;
+ * storeCountrySlug returns undefined for the other ~218, so nothing else even tries.
+ *
+ * The ANSWER is re-canonicalised on the way out. The store replies `countrySlug: "turkey"`, and
+ * the page builds its canonical from that field — resolving through the alias while returning the
+ * store's form would move the hub's canonical off the URL the sitemap advertises, which is the
+ * same defect one layer down.
+ */
 export async function resolveRegion(segments: string[]): Promise<ResolvedRegion | null> {
   if (segments.length !== 2) return null;
-  return placesApi.resolveRegion(segments);
+  const [country, region] = segments as [string, string];
+  const hit =
+    (await placesApi.resolveRegion(segments)) ??
+    (await (async () => {
+      const store = storeCountrySlug(country);
+      return store ? placesApi.resolveRegion([store, region]) : null;
+    })());
+  if (!hit) return null;
+  return { ...hit, countrySlug: canonicalCountrySlug(hit.countrySlug) };
 }
 
 /** English admin1 display name for a region slug, or the slug as fallback. */

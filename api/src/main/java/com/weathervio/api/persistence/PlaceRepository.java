@@ -95,9 +95,66 @@ public class PlaceRepository {
     }
 
     // Common short-form country aliases → ISO code (mirror web/src/lib/db/seo.ts).
-    private static final Map<String, String> COUNTRY_ALIASES = Map.of(
-            "usa", "US", "us", "US", "uk", "GB", "uae", "AE", "south-korea", "KR",
-            "north-korea", "KP", "russia", "RU", "czechia", "CZ", "czech-republic", "CZ");
+    //
+    // The `countries` table indexes ~30 countries under a different English name than the SITE
+    // uses. The site's form is Intl-derived ("turkiye", "cote-divoire", "myanmar-burma"); the
+    // store's is the gazetteer's ("turkey", "ivory-coast", "myanmar"). Every URL the site emits
+    // carries the Intl form — the sitemap route runs each path through canonicalCountryPath() —
+    // so every endpoint here that resolves a country BY SLUG had a blind spot for exactly those
+    // countries.
+    //
+    // WHERE IT SHOWED, measured 2026-08-31: /region answered `turkey/tokat-province` and refused
+    // `turkiye/tokat-province`. Of the 2.039 region-hub URLs in the sitemap, 124 carry a rewritten
+    // country across 18 countries; of the 121 that canonicalised somewhere else, the 57 that
+    // survived a frontend-side precedence fix were 57/57 rewritten countries and the 64 it
+    // repaired were 0/64. For each of those regions the hub had NO reachable URL: the advertised
+    // /weather/turkiye/tokat-province fell through to a loose city match and canonicalised onto
+    // /weather/turkiye/tokat, which is the CITY Tokat, not the province.
+    //
+    // Fixing it HERE rather than only in the caller is the point: the asymmetry is a property of
+    // this lookup, so it would have waited in every other consumer of countryCodeForSlug —
+    // resolveCountryCity, the region lists, anything added later. The frontend keeps its own
+    // retry as a belt-and-braces measure (lib/db/seo.ts), which also covers an api that has not
+    // been redeployed yet.
+    //
+    // Generated from the same source the frontend derives its table from: for every row of
+    // COUNTRIES_STATIC where countrySlugFromCode(cc) differs from the store slug. Keep it that
+    // way — hand-adding one entry is how the two lists start to drift.
+    private static final Map<String, String> COUNTRY_ALIASES = Map.ofEntries(
+            Map.entry("usa", "US"), Map.entry("us", "US"), Map.entry("uk", "GB"),
+            Map.entry("uae", "AE"), Map.entry("south-korea", "KR"), Map.entry("north-korea", "KP"),
+            Map.entry("russia", "RU"), Map.entry("czechia", "CZ"), Map.entry("czech-republic", "CZ"),
+            // ── Intl-canonical forms the site links, which the store indexes differently ──
+            Map.entry("antigua-barbuda", "AG"),
+            Map.entry("bosnia-herzegovina", "BA"),
+            Map.entry("cape-verde", "CV"),
+            Map.entry("caribbean-netherlands", "BQ"),
+            Map.entry("cocos-keeling-islands", "CC"),
+            Map.entry("congo-brazzaville", "CG"),
+            Map.entry("congo-kinshasa", "CD"),
+            Map.entry("cote-divoire", "CI"),
+            Map.entry("hong-kong-sar-china", "HK"),
+            Map.entry("macao-sar-china", "MO"),
+            Map.entry("myanmar-burma", "MM"),
+            Map.entry("netherlands", "NL"),
+            Map.entry("palestinian-territories", "PS"),
+            Map.entry("pitcairn-islands", "PN"),
+            Map.entry("sao-tome-principe", "ST"),
+            Map.entry("south-georgia-south-sandwich-islands", "GS"),
+            Map.entry("st-barthelemy", "BL"),
+            Map.entry("st-helena", "SH"),
+            Map.entry("st-kitts-nevis", "KN"),
+            Map.entry("st-lucia", "LC"),
+            Map.entry("st-martin", "MF"),
+            Map.entry("st-pierre-miquelon", "PM"),
+            Map.entry("st-vincent-grenadines", "VC"),
+            Map.entry("svalbard-jan-mayen", "SJ"),
+            Map.entry("trinidad-tobago", "TT"),
+            Map.entry("turkiye", "TR"),
+            Map.entry("turks-caicos-islands", "TC"),
+            Map.entry("us-outlying-islands", "UM"),
+            Map.entry("vatican-city", "VA"),
+            Map.entry("wallis-futuna", "WF"));
 
     // country slug → ISO code, cached once per process (~252 rows + aliases). Loaded lazily;
     // a failed load is NOT cached (the DB may be transiently down at first touch).
