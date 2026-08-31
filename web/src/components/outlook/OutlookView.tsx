@@ -116,19 +116,38 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
   const validCc = normCc(routeCc);
   const selectedDay = daySlugToIndex(routeDay);
 
-  // Seed cc SSR-deterministically: the validated route country, else the detected
-  // one (a bare/invalid /16-day-forecast is canonicalised to a real URL by the effect
-  // below). localStorage is read only AFTER mount to avoid a hydration mismatch.
+  // Seed cc SSR-deterministically: the validated route country, else the detected one.
+  // localStorage is read only AFTER mount to avoid a hydration mismatch.
   const [fallbackCc, setFallbackCc] = useState<string>(() => validCc ?? pickInitialCountry(place.countryCode));
   const cc = validCc ?? fallbackCc;
 
-  // Bare or invalid /16-day-forecast → canonicalise to the saved/detected country + today.
+  /**
+   * THE HUB STAYS ON ITS OWN URL.
+   *
+   * This effect used to `router.replace()` the bare /weather-map-forecast onto
+   * /weather-map-forecast/<saved-or-detected-cc>/today. It read as a convenience; what it
+   * actually did was rewrite the hub's <head> in place. A client-side navigation does not
+   * reload the document — Next mounts the country route's metadata alongside the hub's, so a
+   * crawler that executes JS (Google does, and so does Ahrefs) sees the merged head. Measured
+   * in a live browser on 31.08.2026, /weather-map-forecast ended up with TWO <title> and TWO
+   * <link rel="canonical"> — the second naming /weather-map-forecast/de. Ahrefs recorded the
+   * same shape from a US exit node and marked the page non-indexable.
+   *
+   * That page carries 5.011 internal inlinks — every page in the crawl links it — so the hub
+   * was handing its whole share of the internal link graph to a URL it then disavowed, and
+   * declaring itself unfit for the index while doing it.
+   *
+   * The country still resolves: `cc` above already falls back to the saved/detected country,
+   * so the hub renders that country's map without touching the URL. Only a real user action
+   * (selectCountry / selectDay) navigates now, which is what history and canonical tags are
+   * for. The saved country is read here purely as STATE.
+   */
   useEffect(() => {
     if (validCc) return;
     const saved = typeof window !== "undefined" ? localStorage.getItem(CC_KEY) : null;
-    const resolved = (normCc(saved) ?? pickInitialCountry(place.countryCode)).toLowerCase();
-    router.replace(`${langPrefix}/weather-map-forecast/${resolved}/${DAY_SLUGS[0]}`);
-  }, [validCc, place.countryCode, router, langPrefix]);
+    const resolved = normCc(saved);
+    if (resolved) setFallbackCc(resolved);
+  }, [validCc]);
 
   // Pick a country → persist + navigate (the new URL re-seeds cc and refetches).
   const selectCountry = (next: string) => {
