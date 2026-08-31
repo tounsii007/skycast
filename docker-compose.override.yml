@@ -14,13 +14,34 @@ services:
         # Reduced 2.0→1.0: the SEO place lists (country roster, cities-by-country, places-by-region)
         # are now shared-Redis cached (6mo / 30d), so the per-render Postgres fan-out collapsed —
         # the freed CPU goes to the proxy (TLS) + frontend (render), the two measured bottlenecks.
-        limits: { cpus: "1.0", memory: 2304M }
+        #
+        # 2304M → 1920M (2026-08-31): the 384M goes to the frontend tier, which was crashing on its
+        # heap ceiling every 40–56 minutes. Postgres is the only container on this box with real
+        # slack — measured that morning it held 914M against a 2304M limit (39 %), while both
+        # frontends sat at 66–69 % and the api at 73 %.
+        #
+        # Why 1920 and not lower: the worst case this config can legitimately reach is
+        # shared_buffers 512M + maintenance_work_mem 256M + work_mem 32M × the api's 24-connection
+        # JDBC pool (768M) ≈ 1536M, plus per-connection overhead ≈ 1.8G. 1920M keeps 128M above the
+        # reservation below, which is the floor Postgres is GUARANTEED; taking it down to the
+        # reservation itself would leave nothing between "guaranteed" and "killed".
+        limits: { cpus: "1.0", memory: 1920M }
         reservations: { memory: 1792M }
   # Redis ISR cache — maxmemory + overhead; LRU-bounded so it can't exceed this. 512M thrashed hard
   # (553k evictions/17h, 34% hit); 1gb helped (evictions -80%, hit 44%) but still ran 100% full and
   # evicted ~6.3k/h with frag_ratio<1 (spilling to swap). Raised to REDIS_MAXMEMORY=1536mb (.env) with
   # the container at 1920M (1536 + ~25% LRU/frag/buffer headroom). Budget freed by stopping
   # wetter-getter. Tune REDIS_MAXMEMORY on a smaller box.
+  #
+  # NOT TOUCHED on 2026-08-31, and the measurement is why — it looks like the freest container on
+  # the box and is the opposite. `docker stats` showed 471 MB against the 1920M limit (24 %), but
+  # that is RESIDENT memory; `INFO memory` said used_memory 1535 MB against maxmemory 1536 MB. So
+  # Redis holds its full budget and roughly a GIGABYTE of it lives in swap — which is also where
+  # the box's constant swap-in traffic (950–1160 pages/s, measured the same morning) comes from.
+  # Cutting maxmemory would evict instead of swap, and the eviction numbers above say what that
+  # costs. Cutting only the container limit would leave maxmemory promising 1536 MB inside a
+  # smaller cgroup, i.e. an OOM kill instead of an eviction. Both need their own measurement; the
+  # 384M for the frontend tier came from postgres, which genuinely had slack.
   redis:
     deploy:
       resources:
@@ -32,8 +53,20 @@ services:
         limits: { cpus: "1.0", memory: 1638M }
         reservations: { memory: 960M }
   frontend:
+    # 1152 → 1344 (2026-08-31). Node runs against its OWN ceiling here, not Docker's, which is why
+    # the failure was invisible for days: both replicas aborted with "FATAL ERROR: JavaScript heap
+    # out of memory" every 40–56 minutes while docker reported ExitCode 0, OOMKilled false and a
+    # healthy healthcheck. 19 such aborts on 2026-08-30 alone.
+    #
+    # An hour of 30-second RSS samples (/proc/1/status inside the container) settled what it was:
+    #   • frontend-50, a full hour with no restart: 1028–1172 MB, mean 1104, no upward trend. GC
+    #     reclaims normally — this is not a leak.
+    #   • frontend-51 crashed at 06:00 and went 573 → 1326 MB in FOUR MINUTES. A leak needs hours
+    #     for that; the process simply reaches its working set at once.
+    # So the app's working set is ~1050–1170 MB and it was living permanently within 100 MB of a
+    # 1152 MB ceiling. Every burst — 373 external requests in a minute, or a warmer run — tipped it.
     environment:
-      NODE_OPTIONS: --max-old-space-size=1152
+      NODE_OPTIONS: --max-old-space-size=1344
     deploy:
       replicas: ${WEATHERVIO_FRONTEND_REPLICAS:-2}
       resources:
@@ -41,7 +74,13 @@ services:
         # the 1.5 cap under load AND RAM ran at ~85-90% of 1152M (OOM/GC-pressure risk). Node heap 896→
         # 1152 so the tier actually uses the headroom. Budget freed by stopping wetter-getter
         # (WETTER_GETTER_REPLICAS=0) more than covers it.
-        limits: { cpus: "2.0", memory: 1536M }
+        #
+        # 1536M → 1728M/replica (2026-08-31), the 384M taken from postgres above. The 384M gap
+        # between limit and heap is kept EXACTLY as it was: it is not slack, it is the non-heap
+        # part of a Node process (native, code, buffers), and the measured RSS at the moment of a
+        # crash was 1326 MB against a 1152 MB heap. Raising the heap without raising the limit
+        # would trade a V8 abort — which restarts cleanly — for a cgroup OOM kill mid-response.
+        limits: { cpus: "2.0", memory: 1728M }
         reservations: { memory: 320M }
   backend:
     environment:
