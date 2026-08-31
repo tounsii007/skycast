@@ -34,6 +34,10 @@ async function __GET(req: Request) {
   // without re-implementing the warn-i18n table. Browser callers omit `lang` and
   // localize client-side as before, so this is purely additive.
   const lang = url.searchParams.get("lang") || "";
+  // `derived=0`: der Aufrufer rechnet die abgeleiteten Meldungen selbst (deriveAlerts im
+  // Browser) und braucht die des Backends nicht. Spart einen Weg zum Java-Backend je
+  // Abfrage — und verhindert, dass dieselbe Lage zweimal beim Aufrufer ankommt.
+  const withDerived = url.searchParams.get("derived") !== "0";
   try {
     const warnings = await resolveWarnings({
       lat,
@@ -42,7 +46,7 @@ async function __GET(req: Request) {
       name,
       admin1,
       signal: upstreamSignal(req.signal),
-    });
+    }, withDerived);
     const out = lang ? warnings.map((w) => ({ ...w, ...localizeWarning(w, lang) })) : warnings;
     return Response.json({ warnings: out });
   } catch {

@@ -31,7 +31,11 @@ export async function backendAlerts(ctx: WarnCtx): Promise<Warn[]> {
         icon: a.icon || iconFor(title),
         title,
         detail: String(a.detail ?? ""),
-        source: "weathervio-backend",
+        // KEIN Herkunfts-Abzeichen: das Abzeichen sagt „eine Behörde hat gewarnt", und
+        // das trifft hier nicht zu. Vorher stand die interne Kennung „weathervio-backend"
+        // sichtbar in der Warnkarte (live gesehen am 31.08.2026).
+        source: "",
+        derived: true,
         kind: classifyWarnKind(`${title} ${a.detail ?? ""}`),
         area: "",
       };

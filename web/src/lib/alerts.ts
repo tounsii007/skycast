@@ -14,6 +14,8 @@ export interface WeatherAlert {
   detail: string;
   /** Official-source tag (e.g. "Meteoalarm", "NWS"); absent for derived advisories. */
   source?: string;
+  /** Aus der Vorhersage berechnet statt von einer Behörde gemeldet — siehe Warn.derived. */
+  derived?: boolean;
   /** Classified awareness type (official warnings) so the title can be localized. */
   kind?: WarnKind;
   /** Proper-noun area the warning covers (kept verbatim, used as the localized detail). */
@@ -21,6 +23,77 @@ export interface WeatherAlert {
 }
 
 const SEV_RANK: Record<Severity, number> = { warning: 3, watch: 2, advisory: 1 };
+
+/* ─────────────────────── Eine Warnung, nicht zwei ────────────────────────────────
+ *
+ * Live gesehen am 31.08.2026 auf weathervio.com/de: die Gewitterlage stand ZWEIMAL in
+ * derselben Karte — einmal als „Gewitter · Rot" mit englischem Text und dem Abzeichen
+ * „WEATHERVIO-BACKEND", einmal als „Gewitterwarnung" auf Deutsch. Dieselbe Lage, aus
+ * derselben Vorhersage, nur an zwei Stellen berechnet:
+ *
+ *   1. im Java-Backend (`/api/v1/alerts`), von dort über /api/warnings hereingereicht,
+ *   2. hier im Browser über deriveAlerts().
+ *
+ * Zusammengeführt wurden sie nie: die Karte hängte die Listen bloss aneinander
+ * (`[...official, ...deriveAlerts(...)]`). Der Abgleich in dispatch.ts prüft
+ * abgeleitet gegen AMTLICH — nicht abgeleitet gegen abgeleitet, denn die zweite
+ * Rechnung passiert erst im Browser.
+ *
+ * `mergeAlerts` führt sie an EINER Stelle zusammen: je Warnart bleibt genau ein
+ * Eintrag. Die Rangfolge ist bewusst nicht „was zuerst kam":
+ *
+ *   1. AMTLICH schlägt alles. Eine Behörde weiss mehr als unsere Rechnung, und nur sie
+ *      darf das Herkunfts-Abzeichen tragen.
+ *   2. Sonst gewinnt die im BROWSER berechnete Fassung. Sie ist in alle Sprachen
+ *      übersetzt und rechnet Einheiten um (mph/°F); die Backend-Fassung liefert
+ *      englischen Text, weil localizeWarning ohne `area` auf das Original zurückfällt —
+ *      genau das war im Screenshot zu sehen.
+ *   3. Bei gleichem Rang die höhere Warnstufe.
+ */
+
+/** Warnart einer LOKAL berechneten Meldung. deriveAlerts vergibt stabile ids; nur über
+ *  die lassen sich die beiden Welten vergleichen (amtliche Warnungen tragen `kind`). */
+const DERIVED_KIND: Record<string, WarnKind> = {
+  storm: "thunderstorm",
+  flood: "flood",
+  wind: "wind",
+  heat: "heat",
+  cold: "cold",
+  // UV und Luftqualität haben keine Entsprechung in der amtlichen Systematik — sie
+  // fallen auf "other" und bekommen deshalb unten ihren eigenen Schlüssel.
+  uv: "other",
+  air: "other",
+};
+
+const kindOf = (a: WeatherAlert): string =>
+  a.kind && a.kind !== "other" ? a.kind : (DERIVED_KIND[a.id] === "other" ? `id:${a.id}` : DERIVED_KIND[a.id] ?? `id:${a.id}`);
+
+/** Rang der Herkunft: amtlich (2) > im Browser berechnet (1) > vom Backend berechnet (0). */
+const originRank = (a: WeatherAlert): number => (a.source ? 2 : a.derived ? 0 : 1);
+
+/**
+ * Amtliche und selbst berechnete Warnungen zu EINER Liste zusammenführen — je Warnart
+ * genau ein Eintrag, absteigend nach Warnstufe sortiert.
+ *
+ * Rein und ohne Seiteneffekte (die Eingabelisten bleiben unangetastet), damit die
+ * Ratsche in alerts-merge.test.ts sie direkt prüfen kann.
+ */
+export function mergeAlerts(official: WeatherAlert[], local: WeatherAlert[]): WeatherAlert[] {
+  const best = new Map<string, WeatherAlert>();
+  for (const a of [...official, ...local]) {
+    const key = kindOf(a);
+    const cur = best.get(key);
+    if (!cur) {
+      best.set(key, a);
+      continue;
+    }
+    const better =
+      originRank(a) - originRank(cur) || SEV_RANK[a.severity] - SEV_RANK[cur.severity];
+    if (better > 0) best.set(key, a);
+  }
+  return [...best.values()].sort((x, y) => SEV_RANK[y.severity] - SEV_RANK[x.severity]);
+}
+
 
 export const severityColor: Record<Severity, string> = {
   warning: ACCENTS.bad,

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { m as motion } from "framer-motion";
 import { ShieldCheck } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
@@ -9,7 +9,7 @@ import { useLocale } from "@/lib/i18n";
 import { pluralFrom } from "@/lib/plural";
 import { fmtNum } from "@/lib/units";
 import { useAirQuality } from "@/lib/hooks";
-import { deriveAlerts, severityColor, type WeatherAlert } from "@/lib/alerts";
+import { deriveAlerts, mergeAlerts, severityColor, type WeatherAlert } from "@/lib/alerts";
 import { fetchOfficialWarnings } from "@/lib/warnings";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -43,7 +43,9 @@ export function AlertsCard({ adWhenClear = false }: { adWhenClear?: boolean } = 
   useEffect(() => {
     if (deferred) return;
     const ctrl = new AbortController();
-    fetchOfficialWarnings(place, code, ctrl.signal)
+    // `true`: diese Karte rechnet die abgeleiteten Meldungen selbst (deriveAlerts unten),
+    // also braucht die Route den Weg zum Java-Backend gar nicht erst zu gehen.
+    fetchOfficialWarnings(place, code, ctrl.signal, true)
       .then(setOfficial)
       .catch(() => setOfficial([]));
     return () => ctrl.abort();
@@ -55,10 +57,24 @@ export function AlertsCard({ adWhenClear = false }: { adWhenClear?: boolean } = 
   // every re-render (forecast numbers tick constantly while the same alerts
   // persist). So we key the announced text off a stable SIGNATURE of the current
   // alert set (each alert's id + severity) and only refresh it when that changes.
+  // ZUSAMMENFUEHREN, nicht aneinanderhaengen. Bis v1.24.20 stand hier
+  // `[...official, ...deriveAlerts(...)]` — und weil `official` die im Java-Backend
+  // BERECHNETEN Meldungen mitbringt, stand dieselbe Lage zweimal in der Karte (live am
+  // 31.08.2026: „Gewitter · Rot" englisch mit Abzeichen, darunter „Gewitterwarnung"
+  // deutsch). mergeAlerts laesst je Warnart genau einen Eintrag stehen; die Rangfolge
+  // steht in lib/alerts.ts.
+  //
+  // useMemo, weil deriveAlerts die ganze Stundenreihe mehrfach durchlaeuft (Gewitter,
+  // Regen, Boeen, Hitze, Kaelte, UV) und die Karte bei jedem Vorhersage-Tick neu
+  // rendert. Abhaengig nur von den Daten, nicht von der Renderzahl.
+  const alerts = useMemo(
+    () => (forecast ? mergeAlerts(official, deriveAlerts(forecast, air, t, units)) : []),
+    [forecast, official, air, t, units],
+  );
+
   if (!forecast) {
     return <Skeleton className="h-[200px] rounded-3xl glass" />;
   }
-  const alerts = [...official, ...deriveAlerts(forecast, air, t, units)];
 
   // Derive the live-region text directly. React leaves an unchanged text node alone,
   // so ordinary forecast ticks do not re-announce the same warning.
@@ -151,8 +167,13 @@ export function AlertsCard({ adWhenClear = false }: { adWhenClear?: boolean } = 
                 <span className="on-glass min-w-0 truncate text-sm font-semibold" style={{ color: severityColor[a.severity] }}>
                   {a.title}
                 </span>
-                {a.source && (
-                  <span className="eyebrow ms-auto shrink-0 rounded bg-veil-strong px-1.5 py-0.5 text-[9px] font-semibold text-ink-dim">
+                {/* NUR fuer amtliche Warnungen. Das Abzeichen sagt „eine Behoerde hat
+                    gewarnt" — eine selbst berechnete Meldung darf das nicht behaupten.
+                    Vorher stand hier bei den Backend-Meldungen die interne Kennung
+                    „weathervio-backend" sichtbar in der Karte. 10 px statt 9: die
+                    Schriftgroesse lag unter der Lesbarkeitsgrenze der Durchsicht. */}
+                {a.source && !a.derived && (
+                  <span className="eyebrow ms-auto shrink-0 rounded bg-veil-strong px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink-soft">
                     {a.source}
                   </span>
                 )}

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import { APP_VERSION_LABEL } from "@/lib/version";
 
 /**
  * The footer's CLIENT half — and deliberately nothing else.
@@ -109,10 +110,17 @@ export function SeoFooterView({ data }: { data: SeoFooterData }) {
           {data.explore.map((x) => <FootLink key={x.h} href={x.h} label={x.l} />)}
         </Column>
       </div>
-      <div className="mx-auto mt-8 flex max-w-5xl flex-wrap gap-x-4 gap-y-1 border-t border-white/5 pt-4 text-xs text-ink-dim">
+      <div className="mx-auto mt-8 flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/5 pt-4 text-xs text-ink-dim">
         {data.bottom.map((x) => (
           <Link key={x.h} href={x.h} className="inline-flex min-h-6 items-center py-0.5 transition duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{x.l}</Link>
         ))}
+        {/* Fassungsnummer am Fuss JEDER Ansicht. Sie stand bisher nur in der Seitenleiste,
+            und die ist unterhalb von lg ausgeblendet — auf Tablet und Handy war die
+            laufende Fassung damit nirgends ablesbar, also genau dort nicht, wo man beim
+            Melden eines Fehlers am ehesten danach gefragt wird. `lg:hidden`, weil die
+            Seitenleiste sie ab lg schon fuehrt; zweimal auf einem Bildschirm waere
+            Doppelung. Quelle bleibt lib/version.ts. */}
+        <span className="ms-auto shrink-0 tabular-nums text-ink-dim lg:hidden">Weathervio {APP_VERSION_LABEL}</span>
       </div>
     </footer>
   );

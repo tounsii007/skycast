@@ -15,6 +15,9 @@ export async function fetchOfficialWarnings(
   place: GeoPlace,
   lang: string,
   signal?: AbortSignal,
+  /** Der Aufrufer rechnet die abgeleiteten Meldungen selbst (deriveAlerts) und braucht
+   *  die des Backends nicht. Spart serverseitig einen Weg zum Java-Backend. */
+  derivesLocally = false,
 ): Promise<WeatherAlert[]> {
   if (!place.countryCode) return [];
   const q = new URLSearchParams({
@@ -23,6 +26,7 @@ export async function fetchOfficialWarnings(
     country: place.countryCode,
     name: place.name ?? "",
     admin1: place.admin1 ?? "",
+    ...(derivesLocally ? { derived: "0" } : {}),
   });
   try {
     const res = await fetch(`/api/warnings?${q.toString()}`, { signal });

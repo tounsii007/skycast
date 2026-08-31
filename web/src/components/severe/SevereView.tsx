@@ -548,8 +548,12 @@ function Warnings({ warnings, t, tag }: { warnings: WeatherAlert[]; t: T; tag: s
               <div className="relative min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-semibold text-ink">{w.title}</span>
-                  <span className="rounded-md px-1.5 py-0.5 text-[9px] font-semibold" style={{ background: `${alertSeverityColor[w.severity]}22`, color: alertSeverityColor[w.severity] }}>
-                    {w.source ?? t("sev.derived")}
+                  {/* `??` griff nur bei null/undefined — seit die selbst berechneten
+                      Meldungen einen LEEREN Herkunftsnamen tragen (statt der internen
+                      Kennung "weathervio-backend") waere daraus ein leeres Abzeichen
+                      geworden. Truthiness statt Nullish, und 10 px statt 9. */}
+                  <span className="rounded-md px-1.5 py-0.5 text-[10px] font-semibold" style={{ background: `${alertSeverityColor[w.severity]}22`, color: alertSeverityColor[w.severity] }}>
+                    {w.source || t("sev.derived")}
                   </span>
                 </div>
                 <div className="mt-0.5 text-xs text-ink-soft">{w.detail}</div>

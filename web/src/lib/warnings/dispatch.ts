@@ -76,8 +76,15 @@ function mergeDerived(official: Warn[], derived: Warn[]): Warn[] {
 }
 
 /** Official authority warnings for the place (per-country source), SUPPLEMENTED by the
- *  weathervio backend's derived /alerts advisories when WEATHERVIO_BACKEND_ORIGIN is set. */
-export async function resolveWarnings(ctx: WarnCtx): Promise<Warn[]> {
+ *  weathervio backend's derived /alerts advisories when WEATHERVIO_BACKEND_ORIGIN is set.
+ *
+ *  `withDerived: false` lässt die abgeleiteten Meldungen weg. Das ist kein Sparmodus,
+ *  sondern die richtige Antwort für Aufrufer, die dieselben Meldungen SELBST aus der
+ *  Vorhersage rechnen, die sie ohnehin schon haben (deriveAlerts im Browser). Für die war
+ *  der Weg zum Java-Backend reine Doppelarbeit — und ihr Ergebnis sogar schlechter, weil
+ *  es englisch bleibt und keine Einheiten umrechnet. */
+export async function resolveWarnings(ctx: WarnCtx, withDerived = true): Promise<Warn[]> {
+  if (!withDerived) return officialFor(ctx);
   const [official, derived] = await Promise.all([officialFor(ctx), safe(backendAlerts, ctx)]);
   return mergeDerived(official, derived);
 }

@@ -15,9 +15,17 @@ export interface Warn {
   icon: string;
   title: string;
   detail: string;
+  /** Name der AMTLICHEN Stelle, die gewarnt hat („DWD", „Meteoalarm", „NWS"). Leer, wenn
+   *  die Warnung nicht von einer Behörde kommt — dann steht auch kein Herkunfts-Abzeichen
+   *  in der Oberfläche. Bis v1.24.20 trug die abgeleitete Warnung hier „weathervio-backend",
+   *  also eine interne Kennung, und die stand sichtbar als Abzeichen in der Karte. */
   source: string;
   kind: WarnKind;
   area: string;
+  /** Aus der Vorhersage BERECHNET, nicht von einer Behörde gemeldet. Trägt kein
+   *  Herkunfts-Abzeichen und verliert bei gleicher Warnart gegen eine amtliche Warnung
+   *  und gegen die im Browser berechnete Fassung (die ist übersetzt und einheitenrichtig). */
+  derived?: boolean;
 }
 
 /** Everything an adapter needs to resolve warnings for one place. */
