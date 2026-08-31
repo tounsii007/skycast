@@ -57,15 +57,33 @@ async function get(url) {
 
 const locs = (xml) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 
-/** Read the <head> only. The tail of a 3 MB page cannot contain a canonical or a robots meta. */
-const head = (html) => html.slice(0, Math.max(0, html.indexOf("</head>")) || 200_000);
+/**
+ * The searchable markup: everything EXCEPT <script> blocks.
+ *
+ * Two traps, both of which produced confident false positives before they were understood:
+ *
+ *   Reading only up to </head> misses the tag entirely. React hoists <link rel="canonical"> and
+ *   the robots <meta> into the head IN THE DOM, but in the streamed HTML they are emitted where
+ *   the component sits — after </head>, in the body. Measured 31.08.2026: /climate/shanghai closes
+ *   its head at byte 2.917 and carries its canonical much later. A head-only reader called 8 of 8
+ *   sampled /climate pages "no canonical" when every one of them has one. Worse, it is not stable
+ *   across builds — whether a given page flushes its head before or after the tag depends on the
+ *   render, so the same check flips between releases and looks like a regression.
+ *
+ *   Searching the raw document instead is the other trap: the Next flight payload repeats the
+ *   whole page as escaped JSON inside <script>, so any marker matches twice and a "noindex" that
+ *   belongs to a different route can be read as this page's.
+ *
+ * Strip the scripts, keep the rest.
+ */
+const markup = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, " ");
 
 /** Same URL? The sitemap writes the root as ".../" and the canonical tag as "..." — one URL. */
 const sameUrl = (a, b) => a.replace(/\/$/, "") === b.replace(/\/$/, "");
 
 function verdictOf(url, res) {
   if (res.status !== 200) return res.status === 0 ? "NOT-200 (timeout)" : `NOT-200 (${res.status}${res.location ? ` → ${res.location}` : ""})`;
-  const h = head(res.body);
+  const h = markup(res.body);
   const robots = /<meta[^>]+name="robots"[^>]+content="([^"]*)"/i.exec(h)?.[1] ?? "";
   if (/\bnoindex\b/i.test(robots)) return `NOINDEX (${robots})`;
   const canonical = /<link[^>]+rel="canonical"[^>]+href="([^"]*)"/i.exec(h)?.[1] ?? "";
