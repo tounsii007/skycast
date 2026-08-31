@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
 import { countryName, cityPath, cityHitMatchesSlug, PRIMARY_CITY_MIN_POP, REGION_HUB_MIN_CITIES } from "@/lib/seo/place-format";
+import { canonicalCityPath } from "@/lib/seo/city-canonical";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { citiesInRegion, resolveCityDb, resolveCityLoose, resolveRegion, topCityParams } from "@/lib/db/seo";
 import { SITE_URL } from "@/lib/site";
@@ -67,7 +68,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const regionFirst = !variant && r && !cityHitMatchesSlug(r.city, citySegs) ? await resolveRegion(slug) : null;
   if (r && !regionFirst) {
     const country = countryName(r.city.countryCode);
-    const basePath = cityPath(r.city);
+    // VERIFIED canonical, not merely built: a two-level URL is only canonical if it resolves back
+    // to this place. /weather/india/rajasthan/rajgarh used to name /weather/india/rajgarh, which
+    // serves Raigarh. See lib/seo/city-canonical.
+    const basePath = await canonicalCityPath(r.city, citySegs);
     // Same-name places get their region in the <title>, matching the H1: two "Friedberg Weather"
     // results in one SERP are indistinguishable, and to a crawler they read as duplicates. The
     // variant titles below carry it too — /tomorrow and /weekend are just as ambiguous.

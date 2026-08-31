@@ -3,6 +3,7 @@ import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
 import { countryName, cityPath, cityHitMatchesSlug, PRIMARY_CITY_MIN_POP } from "@/lib/seo/place-format";
 import { citiesInRegion, resolveCityLoose, resolveRegion } from "@/lib/db/seo";
+import { canonicalCityPath } from "@/lib/seo/city-canonical";
 import { SITE_URL } from "@/lib/site";
 import { seoDict, pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
@@ -72,7 +73,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const label = cityLabelWithRegion(cityLoc, r.city, lang);
     const title = vs ? vs.metaTitle[variant!](label) : t.metaTitle(label);
     const description = windowVariantDescription(variant, lang, r.city, vs ? vs.metaDesc[variant!](cityLoc, country) : t.metaDesc(cityLoc, country));
-    const path = cityPath(r.city);
+    // VERIFIED canonical — same rule as the (en) twin (lib/seo/city-canonical).
+    const path = await canonicalCityPath(r.city, segs);
     const canonical = `${SITE_URL}/${lang}${path}${variant ? `/${variant}` : ""}`;
     const robots = primaryCityRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
     const indexable = !robots;
