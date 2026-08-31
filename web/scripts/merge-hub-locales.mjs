@@ -7,8 +7,8 @@ const srcDir = process.argv[2];
 if (!srcDir) { console.error("Usage: node scripts/merge-hub-locales.mjs <dir>"); process.exit(1); }
 
 const KEYS = [
-  "beach.metaTitle", "beach.metaDesc", "beach.h1", "beach.intro", "beach.crumb",
-  "ski.metaTitle", "ski.metaDesc", "ski.h1", "ski.intro", "ski.crumb",
+  "beach.metaTitle", "beach.metaDesc", "beach.h1", "beach.intro", "beach.crumb", "beach.nearby",
+  "ski.metaTitle", "ski.metaDesc", "ski.h1", "ski.intro", "ski.crumb", "ski.nearby",
   "bt.metaTitle", "bt.metaDesc", "bt.h1", "bt.intro", "bt.crumb",
   "cmp.metaTitle", "cmp.metaDesc", "cmp.h1", "cmp.intro", "cmp.crumb",
   "cmp.ctaTitle", "cmp.ctaText", "cmp.ctaBtn", "cmp.whatTitle",

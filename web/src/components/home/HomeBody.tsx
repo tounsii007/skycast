@@ -6,9 +6,6 @@ import { HourlyStrip } from "@/components/dashboard/HourlyStrip";
 import { TenDay } from "@/components/dashboard/TenDay";
 import {
   AirQualityCard,
-  HumidityCard,
-  PressureCard,
-  VisibilityCard,
 } from "@/components/dashboard/Metrics";
 import { AlertsCard } from "@/components/dashboard/AlertsCard";
 import { WeatherAlertsOptIn } from "@/components/shell/WeatherAlertsOptIn";
@@ -80,25 +77,26 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
             <AdRectangle />
           </div>
           <div className="grid content-start gap-3 sm:gap-4">
-            {/* OHNE UvCard und WindCard.
-                Beide zeigten exakt das, was die Kachelreihe im Hero darueber schon zeigt —
-                Wert, Band, Richtung, Boeen —, nur ein zweites Mal als Tacho (Befund vom
-                31.08.2026: „UV-Index und Wind stehen in derselben Ansicht zweimal … die
-                Flaeche ist trotzdem zweimal ausgegeben"). Was die Karten VORAUS hatten, ist
-                in die jeweilige Hero-Kachel gewandert: die Wind-Tagesspanne und der
-                UV-Schutzhinweis (siehe CurrentHero). Es geht also nichts verloren.
-                ANMERKUNG: Luftfeuchte, Luftdruck und Sicht stehen nach demselben Muster
-                doppelt. Sie bleiben vorerst — der Bericht nennt ausdruecklich UV und Wind,
-                und ob die Startseite die kompakte Kachelreihe oder die Tachokarten als
-                Leitform behalten soll, ist eine Gestaltungsentscheidung, keine Fehlerbehebung. */}
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              <AirQualityCard />
-              <HumidityCard />
-            </div>
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              <PressureCard />
-              <VisibilityCard />
-            </div>
+            {/* NUR NOCH die Luftqualität als Tacho.
+
+                UV, Wind, Luftfeuchte, Luftdruck und Sicht standen hier ein ZWEITES Mal —
+                dieselben Werte, die die Kachelreihe im Hero darüber schon zeigt, nur als
+                Tacho (Befund vom 31.08.2026: „die Fläche ist trotzdem zweimal ausgegeben").
+
+                Die Kachelreihe ist die Leitform, nicht die Tachokarten. Sie steht weiter
+                oben, zeigt alle sieben Größen auf einen Blick statt je eine pro Karte, und
+                sie trägt bereits Band, Beschreibung und eine eigene Visualisierung je Größe
+                (Kompass, Ring, Sparkline, Skala). Was die Tachokarten VORAUS hatten, ist je
+                Größe genau eine Angabe — und die steht jetzt in der zugehörigen Kachel
+                (siehe CurrentHero): Wind-Tagesspanne, UV-Schutzhinweis, barometrische
+                Tendenz und Sicht-Tagesspanne. Die Feuchte-Karte hatte nichts Eigenes —
+                ihr Schwüle-Wort sagt die Taupunkt-Kachel längst, und mit vier Stufen
+                statt drei. Es geht nichts verloren.
+
+                Die Luftqualität BLEIBT: sie kommt aus einer eigenen Quelle, hat keine
+                Hero-Kachel und trägt mit PM2.5/PM10/O₃ drei Werte, die sonst nirgends
+                stehen. Sie ist keine Dopplung, sondern die einzige Darstellung. */}
+            <AirQualityCard />
             {/* A 48h temperature ribbon + a 24h rain-probability timeline fill the
                 space beside the tall 16-day list with glanceable, non-redundant
                 data (the dashboard had no compact hourly heatmap or precip bars). */}

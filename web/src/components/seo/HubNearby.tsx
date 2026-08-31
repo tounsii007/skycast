@@ -32,7 +32,7 @@ import { Flag } from "@/components/ui/Flag";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ACCENTS } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
-import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
+import { BCP47, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 
 export type HubKind = "summit" | "beach" | "ski";
 
@@ -68,18 +68,25 @@ const ICON: Record<HubKind, LucideIcon> = {
 
 export function HubNearby({
   kind,
-  lang,
+  lang: langProp,
   title,
   prefix,
 }: {
   kind: HubKind;
-  lang: PageLang;
+  /** Sprache der Seite. Bewusst `string`: die Strand- und Ski-Hubs sind Client-Components
+   *  und reichen nach dem Mounten die APP-Sprache herein, die auch ausserhalb der
+   *  SEO-Sprachen liegen kann. Unbekanntes faellt auf "en" zurueck — dieselbe Regel, nach
+   *  der die Hubs daneben ihr URL-Präfix bilden. */
+  lang: string;
   /** Die bereits übersetzte Überschrift, von der Hub-Seite hereingereicht. Ein STRING —
    *  alles, was zwischen Server- und Client-Component wandert, muss serialisierbar sein. */
   title: string;
   /** Sprach-Präfix der Ziel-URLs ("" für Englisch, sonst "/<lang>"). */
   prefix: string;
 }) {
+  const lang: PageLang = (SEO_LANGS as readonly string[]).includes(langProp)
+    ? (langProp as PageLang)
+    : "en";
   const Icon = ICON[kind];
   const { place, resolved, setPlace } = useLocation();
   const { locate, status } = useGeolocate();

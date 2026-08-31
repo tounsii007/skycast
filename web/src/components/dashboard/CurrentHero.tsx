@@ -142,6 +142,45 @@ export function CurrentHero() {
   const dew = dewPoint(c.temperature, c.humidity);
   const visKm = c.visibility / 1000;
   const hasVis = Number.isFinite(visKm) && visKm > 0;
+
+  // ── Was die drei letzten doppelten Tachokarten VORAUS hatten ──────────────────────
+  // Luftfeuchte, Luftdruck und Sicht standen bis v1.24.17 ein zweites Mal als Tacho unter
+  // dieser Kachelreihe und zeigten dieselben Werte (Befund vom 31.08.2026). Entfernt sind
+  // sie erst, seit ihre je EINE zusaetzliche Angabe hier steht — sonst waere das kein
+  // Entdoppeln, sondern ein Weglassen.
+
+  // (a) Schwuele: NICHTS zu uebernehmen. Die Feuchte-Tachokarte trug ein Wort aus
+  //     hum.dry/comfortable/high, abgeleitet aus dem Taupunkt — und genau das sagt die
+  //     Taupunkt-Kachel hier schon selbst, ueber factDescriptor("dew", …): "Trockene Luft /
+  //     Angenehme Luft / Feuchte Luft / Schwuele Luft". Vier Stufen statt drei, in allen
+  //     Sprachen gepflegt. Ein zweites Wort daneben war beim Nachsehen im Browser sichtbare
+  //     Doppelung ("Angenehme Luft · Angenehm") und ist wieder raus.
+
+  // (b) Barometrische Tendenz ueber die naechsten ~3 h. Die Sparkline zeigt die FORM,
+  //     nicht die Zahl — und "faellt um 4 hPa" ist die Aussage, die Wetter ankuendigt.
+  //     Gegen fehlende Stundenwerte abgesichert (die MET-Norway-Reserve fuehrt keinen
+  //     Luftdruck je Stunde).
+  const nowMs = new Date(c.time).getTime();
+  const withP = forecast.hourly.filter((h) => Number.isFinite(h.pressure));
+  const iNow = withP.findIndex((h) => new Date(h.time).getTime() >= nowMs);
+  const pNow = iNow >= 0 ? withP[iNow].pressure : undefined;
+  const pNext = iNow >= 0 && withP[iNow + 3] ? withP[iNow + 3].pressure : undefined;
+  const pTrend = pNow != null && pNext != null ? pNext - pNow : null;
+  const pressureSubs =
+    pTrend != null && Math.abs(pTrend) >= 0.6
+      ? [`${pTrend > 0 ? "+" : "−"}${fmtNum(Math.abs(Math.round(pTrend)), tag)} hPa / 3 h`]
+      : undefined;
+
+  // (c) Sichtweite-Spanne des Tages — dieselbe Bauform wie beim Wind.
+  const visDayKm = forecast.hourly
+    .filter((h) => h.time.slice(0, 10) === c.time.slice(0, 10) && Number.isFinite(h.visibility) && (h.visibility ?? 0) > 0)
+    .map((h) => (h.visibility as number) / 1000);
+  const visLo = visDayKm.length ? Math.min(...visDayKm) : null;
+  const visHi = visDayKm.length ? Math.max(...visDayKm) : null;
+  const visSubs =
+    hasVis && visLo != null && visHi != null && visHi > visLo
+      ? [`${t("chart.low")} ${fmtNum(Math.round(toDistance(visLo, units)), tag)} · ${t("chart.high")} ${fmtNum(Math.round(toDistance(visHi, units)), tag)} ${dist}`]
+      : undefined;
   // Intraday pressure trend for the pressure card's mini chart (hourly pressure is
   // provider-optional, so filter to the finite points and anchor at the live read).
   const pSeries = [c.pressure, ...hSlice.map((h) => h.pressure)].filter(
@@ -169,12 +208,13 @@ export function CurrentHero() {
     { icon: Wind, label: t("m.wind"), value: `${fmtSpeed(c.windSpeed, units, tag)} ${spd}`, accent: METRIC.wind, subs: windSubs, level: factLevel("wind", c.windSpeed), desc: "wind", viz: "compass", dir: c.windDirection, wide: true },
     { icon: Droplets, label: t("m.humidity"), value: `${fmtNum(c.humidity, tag)}%`, accent: METRIC.humidity, level: factLevel("humidity", c.humidity), desc: "humidity", viz: "ring", ringVal: c.humidity },
     { icon: Droplet, label: t("m.dewPt"), value: fmtTemp(dew, units, true, tag), accent: METRIC.dew, level: factLevel("temp", dew), desc: "dew" },
-    { icon: GaugeIcon, label: t("m.pressure"), value: `${fmtNum(Math.round(c.pressure), tag)} hPa`, accent: METRIC.pressure, level: factLevel("pressure", c.pressure), desc: "pressure", viz: pSeries.length >= 2 ? "sparkline" : undefined, series: pSeries, wide: true },
+    { icon: GaugeIcon, label: t("m.pressure"), value: `${fmtNum(Math.round(c.pressure), tag)} hPa`, accent: METRIC.pressure, subs: pressureSubs, level: factLevel("pressure", c.pressure), desc: "pressure", viz: pSeries.length >= 2 ? "sparkline" : undefined, series: pSeries, wide: true },
     {
       icon: Eye,
       label: t("m.visibility"),
       value: hasVis ? `${fmtNum(Math.round(toDistance(visKm, units)), tag)} ${dist}` : t("lbl.unavailable"),
       accent: METRIC.visibility,
+      subs: visSubs,
       level: hasVis ? factLevel("visibility", visKm) : undefined,
       desc: hasVis ? "visibility" : undefined,
       viz: hasVis ? "scale" : undefined,

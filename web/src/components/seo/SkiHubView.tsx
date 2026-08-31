@@ -14,6 +14,7 @@ import { useLocale } from "@/lib/i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { localizedSkiName } from "@/lib/seo/ski-names-l10n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
+import { HubNearby } from "@/components/seo/HubNearby";
 import { seoDict, isRtlLang, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { continentAccent } from "@/lib/seo/continent-accent";
 import { continentOf } from "@/lib/travel";
@@ -141,6 +142,13 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
           </div>
         </div>
       </header>
+
+      {/* ZUERST DIE ANTWORT, dann das Verzeichnis. Diese Seite begann direkt mit dem
+          Weltatlas darunter — Kontinente und Länder als Chips, aber kein Weg zu dem, was
+          in der Nähe liegt (Befund vom 31.08.2026, dort am Berg-Hub beschrieben und
+          ausdrücklich „stellvertretend für die Profi-Seiten"). Client-seitig, weil das
+          Ergebnis am Besucher hängt und nicht an der URL — siehe HubNearby. */}
+      <HubNearby kind="ski" lang={loc} title={t("ski.nearby")} prefix={prefix} />
 
       <AdBanner />
       <AdMobileBanner />
