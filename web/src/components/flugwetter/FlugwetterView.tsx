@@ -295,7 +295,7 @@ function CategoryBanner({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
                     transition={{ type: "spring", stiffness: 400, damping: 32 }}
                   />
                 )}
-                <span className={cn("relative z-10", !on && "text-ink-dim/60")} style={on ? { color: categoryColor(c) } : undefined}>
+                <span className={cn("relative z-10", !on && "text-ink-dim")} style={on ? { color: categoryColor(c) } : undefined}>
                   {c}
                 </span>
               </span>

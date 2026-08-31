@@ -6,12 +6,12 @@
 // passes serializable rows + PRE-LOCALIZED labels; colours + widths computed client-side.
 import { m as motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import { tempColor } from "@/lib/units";
+import { tempColor, tempInk } from "@/lib/units";
 import { Flag } from "@/components/ui/Flag";
 
 export type RankRow = { city: string; cc: string; cond: string; temp: number; tempLabel: string; href: string; rankLabel: string };
 
-const MEDAL = ["#f5c451", "#cdd5e0", "#cd8e57"];
+const MEDAL = ["var(--color-medal-gold)", "var(--color-medal-silver)", "var(--color-medal-bronze)"];
 
 export function RecordsRanking({ rows, min, max, ariaLabel }: { rows: RankRow[]; min: number; max: number; ariaLabel: string }) {
   const reduce = useReducedMotion();
@@ -40,7 +40,7 @@ export function RecordsRanking({ rows, min, max, ariaLabel }: { rows: RankRow[];
                 />
               </span>
               <span className="hidden w-24 shrink-0 truncate text-right text-xs text-ink-dim sm:inline">{r.cond}</span>
-              <span className="tnum w-12 shrink-0 text-right text-sm font-semibold" style={{ color: tempColor(r.temp) }}>{r.tempLabel}</span>
+              <span className="tnum w-12 shrink-0 text-right text-sm font-semibold" style={{ color: tempInk(r.temp) }}>{r.tempLabel}</span>
             </Link>
           </li>
         );

@@ -10,6 +10,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { Flag } from "@/components/ui/Flag";
 import { ElevationRanking } from "@/components/seo/ElevationRanking";
+import { HubNearby } from "@/components/seo/HubNearby";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
@@ -88,12 +89,18 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
-        <Link href={prefix || "/"} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+        <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{p("breadcrumb")}</span>
       </nav>
 
       <ViewHero view="summit" eyebrow={p("breadcrumb")} title={p("hubH1")} summary={p("hubLead", { count: MOUNTAIN_COUNT })} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+
+      {/* ZUERST DIE ANTWORT, dann das Verzeichnis. Bis v1.24.13 begann diese Seite direkt
+          mit dem Weltatlas darunter: sechs Kontinente und ueber sechzig Laender als Chips,
+          aber kein Weg zu den Gipfeln in der Naehe (Befund vom 31.08.2026). Client-seitig,
+          weil das Ergebnis am Besucher haengt und nicht an der URL — siehe HubNearby. */}
+      <HubNearby kind="summit" lang={lang} title={p("nearby")} prefix={prefix} />
 
       {/* Explore by region — continent + country sub-hubs (internal links + discoverability) */}
       {(() => {

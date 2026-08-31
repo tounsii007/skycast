@@ -138,7 +138,7 @@ export function NewsRanking({ rows, metric, lang }: { rows: NewsRow[]; metric: N
             const lead = cfg.fmt(r.value);
             const isAlarm = cfg.alarm(r.value);
             // Podium colours for the top three, consistent with the best-weather rankings.
-            const medal = i === 0 ? "#f5c451" : i === 1 ? "#cdd5e0" : i === 2 ? "#cd8e57" : null;
+            const medal = i === 0 ? "var(--color-medal-gold)" : i === 1 ? "var(--color-medal-silver)" : i === 2 ? "var(--color-medal-bronze)" : null;
             return (
               <tr key={r.name} className="border-t border-veil-strong transition hover:bg-veil">
                 <th scope="row" className={`py-2.5 pl-5 pr-2 text-left text-xs font-normal tnum ${medal ? "font-bold" : "text-ink-dim"}`} style={medal ? { color: medal } : undefined}>{i + 1}</th>

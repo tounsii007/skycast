@@ -24,7 +24,7 @@ import {
 import { getProfessional, BAND, type ProInsights } from "@/lib/professional";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { compass, fmtClock, fmtNum, fmtSpeed, fmtTemp, tempColor, toDistance, unitsFor } from "@/lib/units";
+import { compass, fmtClock, fmtNum, fmtSpeed, fmtTemp, tempColor, tempInk, toDistance, unitsFor } from "@/lib/units";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { CardEdge, type CardEdgeVariant } from "@/components/ui/CardEdge";
 import { Gauge } from "@/components/ui/Gauge";
@@ -229,9 +229,9 @@ export function ProBoard() {
                 <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{t(d.key)}</dt>
                 {d.range ? (
                   <dd className="tnum mt-1 text-sm font-semibold">
-                    <span style={{ color: tempColor(d.range.min) }}>{fmtTemp(d.range.min, units, false, tag)}°</span>
-                    <span className="text-ink-dim/50"> – </span>
-                    <span style={{ color: tempColor(d.range.max) }}>{fmtTemp(d.range.max, units, false, tag)}°</span>
+                    <span style={{ color: tempInk(d.range.min) }}>{fmtTemp(d.range.min, units, false, tag)}°</span>
+                    <span className="text-ink-dim"> – </span>
+                    <span style={{ color: tempInk(d.range.max) }}>{fmtTemp(d.range.max, units, false, tag)}°</span>
                   </dd>
                 ) : (
                   <dd className="mt-1 text-sm text-ink-dim">—</dd>

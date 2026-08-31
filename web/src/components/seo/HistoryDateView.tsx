@@ -83,12 +83,12 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
 
   const crumb = (
     <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-      <Link href={prefix || "/"} className="transition hover:text-ink">{s("home")}</Link>
-      <span className="mx-1.5 opacity-40">/</span>
-      <Link href={weatherHref} className="transition hover:text-ink">{cityLoc}</Link>
-      <span className="mx-1.5 opacity-40">/</span>
-      <Link href={histPath} className="transition hover:text-ink">{s("crumb")}</Link>
-      <span className="mx-1.5 opacity-40">/</span>
+      <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{s("home")}</Link>
+      <span className="mx-1.5">/</span>
+      <Link href={weatherHref} className="inline-flex min-h-6 items-center transition hover:text-ink">{cityLoc}</Link>
+      <span className="mx-1.5">/</span>
+      <Link href={histPath} className="inline-flex min-h-6 items-center transition hover:text-ink">{s("crumb")}</Link>
+      <span className="mx-1.5">/</span>
       <span className="text-ink-soft">{shortD(date, bcp)}</span>
     </nav>
   );

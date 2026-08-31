@@ -138,10 +138,10 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   const col = scoreColor(score);
 
   const stats: Array<{ label: string; value: string; icon: React.ReactNode; accent?: string; tip?: string }> = [
-    { label: t("seaTemperature"), value: water != null ? `${round(water)} °C` : "—", icon: <Waves className="size-3.5" aria-hidden="true" />, accent: "#56b4e9", tip: t("tipSea") },
+    { label: t("seaTemperature"), value: water != null ? `${round(water)} °C` : "—", icon: <Waves className="size-3.5" aria-hidden="true" />, accent: "var(--color-cold)", tip: t("tipSea") },
     { label: t("feelsLike"), value: `${round(c.apparentTemperature)} °C`, icon: <Thermometer className="size-3.5" aria-hidden="true" />, accent: ACCENTS.hot, tip: t("tipFeels") },
     { label: t("uvIndex"), value: `${round(uvMax)} · ${uv.label}`, icon: <Sun className="size-3.5" aria-hidden="true" />, accent: uv.color, tip: t("tipUv") },
-    { label: t("waves"), value: marine?.waveHeight != null ? `${marine.waveHeight.toFixed(1)} m${marine.wavePeriod != null ? ` · ${round(marine.wavePeriod)}s` : ""}` : "—", icon: <Waves className="size-3.5" aria-hidden="true" />, accent: "#7cc5ff", tip: t("tipWaves") },
+    { label: t("waves"), value: marine?.waveHeight != null ? `${marine.waveHeight.toFixed(1)} m${marine.wavePeriod != null ? ` · ${round(marine.wavePeriod)}s` : ""}` : "—", icon: <Waves className="size-3.5" aria-hidden="true" />, accent: "var(--color-cold)", tip: t("tipWaves") },
     { label: t("wind"), value: `${round(c.windSpeed)} ${speedUnit("metric", lang)} ${compass(c.windDirection)}`, icon: <Wind className="size-3.5" aria-hidden="true" />, accent: ACCENTS.teal, tip: t("tipWind") },
     { label: t("humidity"), value: `${round(c.humidity)}%`, icon: <Droplets className="size-3.5" aria-hidden="true" />, accent: ACCENTS.info },
     { label: t("sunrise"), value: hhmm(day0?.sunrise), icon: <Sunrise className="size-3.5" aria-hidden="true" />, accent: ACCENTS.mod },

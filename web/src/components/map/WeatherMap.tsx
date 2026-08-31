@@ -5,21 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { m as motion } from "framer-motion";
 import type { Map as MLMap, Marker, RasterTileSource, StyleSpecification } from "maplibre-gl";
-import {
-  Ban,
-  CloudRain,
-  Cloudy,
-  Loader2,
-  LocateFixed,
-  Minus,
-  Pause,
-  Play,
-  Plus,
-  Repeat,
-  Thermometer,
-  Wind as WindIcon,
-  X,
-} from "lucide-react";
+import { Ban, ChevronDown, CloudRain, Cloudy, Loader2, LocateFixed, Minus, Pause, Play, Plus, Repeat, Thermometer, Wind as WindIcon, X } from "lucide-react";
 import {
   getCurrentBrief,
   getCurrentForCoords,
@@ -559,6 +545,10 @@ export function WeatherMap() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Die Stilgalerie startet zugeklappt (siehe die Begruendung an der Schaltflaeche unten).
+  const [stylesOpen, setStylesOpen] = useState(false);
+  const activeBasemap = BASEMAP_LIST.find((b) => b.key === basemap);
 
   /* ---- apply basemap on change (skip the initial — built with DEFAULT_BASEMAP) ---- */
   const appliedBasemapRef = useRef<BasemapKey>(basemap);
@@ -1209,9 +1199,13 @@ export function WeatherMap() {
         </motion.div>
       )}
 
-      {/* Layer switcher (top-left) — a SLIM icon rail so it stays out of the map's
-          way: square icon buttons, name in tooltip + aria-label only. The map is
-          the hero; the controls recede. */}
+      {/* Layer switcher (top-left).
+          MIT sichtbarer Beschriftung, nicht nur Symbol. Die Spalte trug bis v1.24.13
+          ausschliesslich Piktogramme -- der Name stand nur im Tooltip und im aria-label
+          (Befund vom 31.08.2026). Ein Wolkensymbol und ein Niederschlagssymbol sind auf
+          18 px nicht zuverlaessig zu unterscheiden, und auf dem Handy gibt es gar keinen
+          Tooltip: dort war die Spalte schlicht nicht bedienbar, ohne zu raten.
+          Die Beschriftung kostet ~24 px Kartenbreite von 1058 -- der Tausch lohnt sich. */}
       <div className="pointer-events-auto absolute start-4 top-4 z-10 flex flex-col gap-1 rounded-2xl glass-strong p-1.5">
         {OVERLAYS.map((o) => (
           <button
@@ -1220,7 +1214,7 @@ export function WeatherMap() {
             title={t(o.labelKey)}
             aria-label={t(o.labelKey)}
             aria-pressed={overlay === o.key}
-            className={`relative grid size-10 place-items-center rounded-xl transition-colors ${
+            className={`relative flex min-h-11 w-full flex-col items-center justify-center gap-0.5 rounded-xl px-2 py-1.5 transition-colors ${
               overlay === o.key ? "text-brand" : "text-ink-soft hover:bg-veil hover:text-ink"
             }`}
           >
@@ -1234,7 +1228,8 @@ export function WeatherMap() {
                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
               />
             )}
-            <o.icon className="size-[18px]" />
+            <o.icon className="size-[18px] shrink-0" />
+            <span className="whitespace-nowrap text-[10px] font-medium leading-none">{t(o.labelKey)}</span>
           </button>
         ))}
       </div>
@@ -1359,7 +1354,10 @@ export function WeatherMap() {
               onChange={(e) => { setPlaying(false); setFrame(Number(e.target.value)); }}
               aria-label={t("map.radarTime")}
               aria-valuetext={frameTime}
-              className="w-full rounded-full accent-brand outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+              // h-6: der Regler war 16 px hoch. Er wird GEZOGEN, nicht angetippt — unter
+              // 24 px trifft man ihn auf dem Handy schlicht nicht (WCAG 2.2 / 2.5.8). Die
+              // sichtbare Schiene bleibt schmal, nur die Trefferflaeche waechst.
+              className="h-6 w-full cursor-pointer rounded-full accent-brand outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
             />
             <div className="mt-1 flex items-center justify-between text-[10px] tnum text-ink-dim">
               <span>{spanStart}</span>
@@ -1398,10 +1396,36 @@ export function WeatherMap() {
           styles overflow) so the horizontal scroll is discoverable, and keyboard
           focus scrolls the active swatch into view. */}
       <div className="pointer-events-auto shrink-0 border-t border-white/10 px-2.5 pb-2.5 pt-2">
+        {/* Zugeklappt als EINE Zeile. Die acht Kacheln standen dauerhaft unter der Karte und
+            kosteten 123 px Hoehe -- auf einem Handy fast ein Sechstel des Bildschirms, fuer
+            eine Auswahl, die man einmal trifft und dann monatelang nicht mehr anfasst
+            (Befund vom 31.08.2026). Zugeklappt bleiben 44 px, und der aktuell gewaehlte Stil
+            steht weiter da, man verliert also keine Information. Keine neue Zeichenkette:
+            `map.basemap` ist die vorhandene Beschriftung der Gruppe. */}
+        <button
+          type="button"
+          onClick={() => setStylesOpen((v) => !v)}
+          aria-expanded={stylesOpen}
+          aria-controls="map-basemap-gallery"
+          className="flex min-h-11 w-full items-center gap-2 rounded-2xl bg-black/15 px-3 py-2 text-start text-ink-soft transition hover:text-ink"
+        >
+          <span
+            className="size-7 shrink-0 rounded-md bg-cover bg-center ring-1 ring-white/15"
+            style={{ backgroundImage: `url("${swatchTile(basemap)}")`, backgroundColor: activeBasemap?.bg }}
+            aria-hidden="true"
+          />
+          <span className="min-w-0 flex-1">
+            <span className="block text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{t("map.basemap")}</span>
+            <span className="block truncate text-xs font-semibold text-ink">{activeBasemap ? t(activeBasemap.labelKey) : ""}</span>
+          </span>
+          <ChevronDown className={`size-4 shrink-0 transition-transform ${stylesOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+        </button>
         <div
+          id="map-basemap-gallery"
           role="group"
           aria-label={t("map.basemap")}
-          className="sm:no-scrollbar flex items-stretch gap-2 overflow-x-auto rounded-2xl bg-black/15 p-2"
+          hidden={!stylesOpen}
+          className="sm:no-scrollbar mt-2 flex items-stretch gap-2 overflow-x-auto rounded-2xl bg-black/15 p-2"
         >
           {BASEMAP_LIST.map((bm) => {
             const active = basemap === bm.key;
@@ -1482,7 +1506,7 @@ function Legend({ title, stops, ticks, unit, anchors, wide }: { title: string; s
         ))}
       </div>
       {anchors && (
-        <div className={`mt-0.5 flex ${barW} justify-between text-[10px] font-medium text-ink-dim/70`}>
+        <div className={`mt-0.5 flex ${barW} justify-between text-[10px] font-medium text-ink-dim`}>
           <span>{anchors[0]}</span>
           <span>{anchors[1]}</span>
         </div>

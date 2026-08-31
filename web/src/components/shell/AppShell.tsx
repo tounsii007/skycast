@@ -22,6 +22,9 @@ import { CommandSearch } from "./CommandSearch";
 import { PageTransition } from "./PageTransition";
 import { ViewTracker } from "./ViewTracker";
 import { PRIMARY_NAV, PRO_NAV, isActive } from "./nav-items";
+import { NavPending } from "./NavPending";
+import { NavProgress } from "./NavProgress";
+import { useIntentPrefetch } from "@/lib/use-intent-prefetch";
 
 /** Map a live weather condition to a foreground accent hex (mirrors colors.ts).
  *  Clear day → warm gold, rain/drizzle → brand cyan, snow → cold blue, thunder
@@ -57,6 +60,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
   const [moreOpen, setMoreOpen] = useState(false);
   const pathname = usePathname();
   const { t, code } = useLocale();
+  const prefetchIntent = useIntentPrefetch();
 
   // Close the "Mehr" overflow sheet whenever the route changes (a tap navigated).
   useEffect(() => {
@@ -138,6 +142,8 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
   return (
     <MotionConfig reducedMotion="user">
       <ViewTracker />
+      {/* Fensterweite Rückmeldung „es lädt" — siehe NavProgress. */}
+      <NavProgress />
       <a
         href="#main-content"
         className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-[100] focus-visible:rounded-xl focus-visible:glass-strong focus-visible:px-4 focus-visible:py-2 focus-visible:text-sm focus-visible:font-medium focus-visible:text-ink"
@@ -176,8 +182,14 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
               key={href}
               href={localePath(href, code)}
               // See Sidebar: the bottom nav is always on screen, so default prefetch
-              // pulled every vertical's heavy route tree on load. Load on click instead.
+              // pulled every vertical's heavy route tree on load. Load on click instead —
+              // aber bei ABSICHT vorab holen (Finger aufgesetzt / Zeiger darüber / Fokus):
+              // das ist genau EINE Route statt sechs, und der Vorabruf läuft in der Zeit
+              // zwischen Berührung und Loslassen.
               prefetch={false}
+              onTouchStart={() => prefetchIntent(localePath(href, code))}
+              onMouseEnter={() => prefetchIntent(localePath(href, code))}
+              onFocus={() => prefetchIntent(localePath(href, code))}
               aria-label={label}
               aria-current={active ? "page" : undefined}
               className={cn(
@@ -205,7 +217,14 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
                 style={{ color: ACCENTS[accent], filter: active ? "drop-shadow(0 0 6px currentColor)" : undefined }}
                 aria-hidden="true"
               />
-              <span className="w-full truncate text-center leading-none">{label}</span>
+              {/* tracking-tight: bei 375 px stehen der Beschriftung 52 px zur Verfuegung, das
+                  deutsche "Vorhersage" braucht 54 px und wurde abgeschnitten (gemessen
+                  31.08.2026). Enger gesetzt passt es -- ohne an einer Uebersetzung zu drehen,
+                  die in 34 Sprachen gespiegelt ist, und es hilft jeder langen Beschriftung. */}
+              <span className="w-full truncate text-center leading-none tracking-tight">{label}</span>
+              {/* Wartezustand DIESES Punktes — auf dem Handy ist die untere Leiste der
+                  einzige Ort, an dem eine Berührung überhaupt Rückmeldung geben kann. */}
+              <NavPending />
             </Link>
           );
         })}
@@ -237,7 +256,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
             )}
             aria-hidden="true"
           />
-          <span className="w-full truncate text-center leading-none">{t("nav.more")}</span>
+          <span className="w-full truncate text-center leading-none tracking-tight">{t("nav.more")}</span>
         </button>
       </nav>
 
@@ -287,6 +306,9 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
                       key={href}
                       href={localePath(href, code)}
                       prefetch={false}
+                      onTouchStart={() => prefetchIntent(localePath(href, code))}
+                      onMouseEnter={() => prefetchIntent(localePath(href, code))}
+                      onFocus={() => prefetchIntent(localePath(href, code))}
                       aria-current={active ? "page" : undefined}
                       onClick={() => setMoreOpen(false)}
                       className={cn(

@@ -1,0 +1,65 @@
+light desktop /                        Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 2570 ms
+light desktop /weather-map             Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 3386 ms
+light desktop /weather-map-forecast    Kontrast   0 [~ 3] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 21902 ms
+light desktop /weather-copilot         Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 3895 ms
+light desktop /travel-weather          Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 11957 ms
+light desktop /hourly-weather          Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 6075 ms
+light desktop /long-range-forecast     Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 13609 ms
+light desktop /weather-history         Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 1876 ms
+light desktop /climate                 Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 2963 ms
+light desktop /severe-weather          Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 1868 ms
+light desktop /air-quality             Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 1414 ms
+light desktop /mountains               Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 15810 ms
+light desktop /beach-weather           Kontrast   0 [~ 1] · Ziele   1 · h-Sprünge 0 · x-Overflow 0 · 5345 ms
+light desktop /ski-weather             Kontrast   0 [~ 1] · Ziele   1 · h-Sprünge 0 · x-Overflow 0 · 3264 ms
+light mobile  /                        Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 5967 ms
+light mobile  /weather-map             Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 1351 ms
+light mobile  /weather-map-forecast    Kontrast   0 [~ 3] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 3533 ms
+light mobile  /weather-copilot         Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 1143 ms
+light mobile  /travel-weather          Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 1243 ms
+light mobile  /hourly-weather          Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 1228 ms
+light mobile  /long-range-forecast     Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 859 ms
+light mobile  /weather-history         Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 2305 ms
+light mobile  /climate                 Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 707 ms
+light mobile  /severe-weather          Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 753 ms
+light mobile  /air-quality             Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 1460 ms
+light mobile  /mountains               Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 11860 ms
+light mobile  /beach-weather           Kontrast   0 [~ 1] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 2449 ms
+light mobile  /ski-weather             Kontrast   0 [~ 1] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 2911 ms
+dark  desktop /                        Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 1247 ms
+dark  desktop /weather-map             Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 1278 ms
+dark  desktop /weather-map-forecast    Kontrast   0 [~ 3] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 3328 ms
+dark  desktop /weather-copilot         Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 1353 ms
+dark  desktop /travel-weather          Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 2313 ms
+dark  desktop /hourly-weather          Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 1193 ms
+dark  desktop /long-range-forecast     Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 916 ms
+dark  desktop /weather-history         Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 835 ms
+dark  desktop /climate                 Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 961 ms
+dark  desktop /severe-weather          Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 1035 ms
+dark  desktop /air-quality             Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 770 ms
+dark  desktop /mountains               Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 6539 ms
+dark  desktop /beach-weather           Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 2996 ms
+dark  desktop /ski-weather             Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 1139 ms
+dark  mobile  /                        Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 1068 ms
+dark  mobile  /weather-map             Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 964 ms
+dark  mobile  /weather-map-forecast    Kontrast   0 [~ 3] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 1441 ms
+dark  mobile  /weather-copilot         Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 612 ms
+dark  mobile  /travel-weather          Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 765 ms
+dark  mobile  /hourly-weather          Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 821 ms
+dark  mobile  /long-range-forecast     Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 657 ms
+dark  mobile  /weather-history         Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 442 ms
+dark  mobile  /climate                 Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 652 ms
+dark  mobile  /severe-weather          Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 737 ms
+dark  mobile  /air-quality             Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 519 ms
+dark  mobile  /mountains               Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 4901 ms
+dark  mobile  /beach-weather           Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 4101 ms
+dark  mobile  /ski-weather             Kontrast   0 [~ 0] · Ziele   0 · h-Sprünge 0 · x-Overflow 0 · 1247 ms
+
+Bericht: C:\projects\skycast-suite\.claude\worktrees\wetter-news-metriken-laender-b23cd8\auswertung\ui-audit-daten\final.json
+
+Eindeutige Kontrastfälle: 0
+
+Eindeutige zu kleine Ziele: 1
+  53x16 /ski-weather           a.transition.hover:text-ink                              "Startseite"
+
+Vergleich Kontrastfälle: 747 → 0

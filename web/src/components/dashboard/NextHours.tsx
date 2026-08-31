@@ -4,7 +4,7 @@ import { CloudRain, Thermometer } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { fmtNum, fmtTemp, fmtZoned, tempColor } from "@/lib/units";
+import { fmtNum, fmtTemp, fmtZoned, tempColor, tempInk } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition, effectivePop } from "@/lib/weather-codes";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
@@ -102,9 +102,9 @@ export function NextHoursTempCard() {
             <dt className="truncate text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{t(d.key)}</dt>
             {d.range ? (
               <dd className="tnum mt-0.5 whitespace-nowrap text-xs font-semibold">
-                <span style={{ color: tempColor(d.range.min) }}>{fmtTemp(d.range.min, units, false, tag)}°</span>
-                <span className="text-ink-dim/50">–</span>
-                <span style={{ color: tempColor(d.range.max) }}>{fmtTemp(d.range.max, units, false, tag)}°</span>
+                <span style={{ color: tempInk(d.range.min) }}>{fmtTemp(d.range.min, units, false, tag)}°</span>
+                <span className="text-ink-dim">–</span>
+                <span style={{ color: tempInk(d.range.max) }}>{fmtTemp(d.range.max, units, false, tag)}°</span>
               </dd>
             ) : (
               <dd className="mt-0.5 text-xs text-ink-dim">—</dd>

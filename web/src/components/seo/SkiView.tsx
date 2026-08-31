@@ -38,7 +38,7 @@ import { AdInArticle, AdBanner, AdMobileBanner } from "@/components/ads";
 
 const round = (n: number) => Math.round(n);
 const clamp = (n: number) => Math.max(0, Math.min(100, n));
-const scoreColor = (s: number) => (s >= 80 ? ACCENTS.good : s >= 55 ? "#7cc5ff" : s >= 35 ? ACCENTS.mod : "#7c89a6");
+const scoreColor = (s: number) => (s >= 80 ? ACCENTS.good : s >= 55 ? "var(--color-cold)" : s >= 35 ? ACCENTS.mod : "#7c89a6");
 const AV_COLORS = ["#7c89a6", "#4ea24e", "#ffd24c", "#ff9f43", "#ff5d6c", "#c01018"];
 
 /** Snow-season window from hemisphere: Northern resorts (lat >= 0) run Dec–Mar, Southern Jun–Sep.
@@ -126,15 +126,15 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   const avLabel = t(`av.label.${avLevel}`);
   const avCause = t(`av.cause.${avLevel}`);
 
-  const snowBars = snow.days.map((d) => ({ label: fmtDay(d.date), value: d.snowfallCm, color: "#7cc5ff" }));
+  const snowBars = snow.days.map((d) => ({ label: fmtDay(d.date), value: d.snowfallCm, color: "var(--color-cold)" }));
   const powder =
     snow.freshSnow7dCm >= 25 ? { text: t("powderAlert", { cm: snow.freshSnow7dCm }), color: ACCENTS.good }
-    : snow.freshSnow7dCm >= 8 ? { text: t("powderSome", { cm: snow.freshSnow7dCm }), color: "#7cc5ff" }
+    : snow.freshSnow7dCm >= 8 ? { text: t("powderSome", { cm: snow.freshSnow7dCm }), color: "var(--color-cold)" }
     : { text: t("powderNone"), color: "#7c89a6" };
 
   const stats: Array<{ label: string; value: string; icon: React.ReactNode; accent?: string; tip?: string }> = [
     { label: t("snowDepth"), value: snow.snowDepthCm != null ? `${snow.snowDepthCm} cm` : "—", icon: <Snowflake className="size-3.5" aria-hidden="true" />, accent: ACCENTS.good, tip: t("tipDepth") },
-    { label: t("freshSnow7d"), value: `${snow.freshSnow7dCm} cm`, icon: <Snowflake className="size-3.5" aria-hidden="true" />, accent: "#7cc5ff", tip: t("tipFresh") },
+    { label: t("freshSnow7d"), value: `${snow.freshSnow7dCm} cm`, icon: <Snowflake className="size-3.5" aria-hidden="true" />, accent: "var(--color-cold)", tip: t("tipFresh") },
     { label: t("dayNightTemp"), value: `${round(snow.tempMax)}° / ${round(snow.tempMin)}°`, icon: <Thermometer className="size-3.5" aria-hidden="true" />, accent: ACCENTS.hot, tip: t("tipTemp") },
     { label: t("snowLine"), value: snow.freezingLevelM != null ? `${snow.freezingLevelM} m` : "—", icon: <Mountain className="size-3.5" aria-hidden="true" />, accent: ACCENTS.teal, tip: t("tipSnowLine") },
     { label: t("wind"), value: `${snow.windSpeed} ${speedUnit("metric", lang)}${snow.windGustMax ? ` · ${t("gustSuffix", { n: snow.windGustMax })}` : ""}`, icon: <Wind className="size-3.5" aria-hidden="true" />, accent: ACCENTS.info, tip: t("tipWind") },
@@ -293,7 +293,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
               <AnimatedWeatherIcon code={d.weatherCode} isDay temp={d.tempMax} className="size-8" />
               <span className="text-sm font-semibold text-ink tnum" style={hotStyle(d.tempMax)}>{round(d.tempMax)}°</span>
               <span className="text-[10px] text-ink-dim tnum">{round(d.tempMin)}°</span>
-              <span className="mt-0.5 inline-flex items-center gap-0.5 text-[10px] font-semibold tnum" style={{ color: d.snowfallCm > 0 ? "#7cc5ff" : "#7c89a6" }}>
+              <span className="mt-0.5 inline-flex items-center gap-0.5 text-[10px] font-semibold tnum" style={{ color: d.snowfallCm > 0 ? "var(--color-cold)" : "#7c89a6" }}>
                 <Snowflake className="size-2.5" aria-hidden="true" />{d.snowfallCm > 0 ? `${round(d.snowfallCm)}cm` : "0"}
               </span>
             </div>

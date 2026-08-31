@@ -749,7 +749,7 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
             type="submit"
             aria-label={cooldownActive ? t("chat.rateLimit") : t("act.send")}
             disabled={!input.trim() || !ctx || cooldownActive}
-            className="grid size-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand to-brand-2 text-[#06122a] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
+            className="grid size-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand to-brand-2 text-on-brand transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 disabled:opacity-40"
           >
             <ArrowUp className="size-5" strokeWidth={2.5} />
           </button>

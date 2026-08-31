@@ -8,7 +8,7 @@ import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useLongrange } from "@/lib/hooks";
 import { confidenceBand, trendWord, trimToSentence, type ConeDay, type Longrange } from "@/lib/longrange";
-import { fmtNum, fmtTemp, tempColor } from "@/lib/units";
+import { fmtNum, fmtTemp, tempColor, tempInk } from "@/lib/units";
 import { dtf } from "@/lib/intl-cache";
 import { ACCENTS, BRAND, tint } from "@/lib/colors";
 import { cn } from "@/lib/cn";
@@ -116,14 +116,37 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
   const yFrac = (v: number) => Math.max(0, Math.min(1, (v - lo) / span));
   const fmtDay = (iso: string) => dtf(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
   const skillFrac = lr.skillHorizonDay / days.length;
+
+  // Achse und Extrempunkte. Der Balken trug bis v1.24.13 eine Hoehe und einen Farbverlauf,
+  // aber keine Skala: weder Achse noch Werte noch eine Erklaerung der Farbe. Man sah, DASS es
+  // waermer wird, ablesen liess sich nichts (Befund vom 31.08.2026). Drei Marken links plus
+  // die beiden Extremwerte am Balken machen das Diagramm lesbar, ohne es zu ueberladen.
+  const ticks = [hi, lo + span / 2, lo];
+  const warmestIdx = days.reduce((best, d, i) => (d.tmax > days[best].tmax ? i : best), 0);
+  const coldestIdx = days.reduce((best, d, i) => (d.tmin < days[best].tmin ? i : best), 0);
+
   return (
     <GlassCard edge="ring">
       <div className="flex items-center justify-between">
         <CardLabel>{t("lr.spine")}</CardLabel>
         <span className="tnum text-xs text-ink-dim">{fmtTemp(lo, units, true, tag)} · {fmtTemp(hi, units, true, tag)}</span>
       </div>
+      <div className="mt-3 flex items-stretch gap-1.5">
+      {/* Y-Achse. Ausserhalb des Diagramm-Elements, damit die Zeiger-Rechnung darin
+          (clientX - left) / width unveraendert auf die Tage abbildet. */}
+      <div className="relative w-9 shrink-0" aria-hidden="true" style={{ height }}>
+        {ticks.map((v, i) => (
+          <span
+            key={i}
+            className="tnum absolute end-0 -translate-y-1/2 text-[10px] leading-none text-ink-dim"
+            style={{ top: `${(i / (ticks.length - 1)) * 100}%` }}
+          >
+            {fmtTemp(v, units, true, tag)}
+          </span>
+        ))}
+      </div>
       <div
-        className="relative mt-3 flex cursor-crosshair items-end gap-px outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+        className="relative flex flex-1 cursor-crosshair items-end gap-px outline-none focus-visible:ring-2 focus-visible:ring-white/30"
         style={{ height, touchAction: "pan-y" }}
         role="img"
         aria-label={t("lr.spine")}
@@ -148,6 +171,15 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
           else if (e.key === "Escape") setHover(null);
         }}
       >
+        {/* Gitterlinien zu den drei Achsenmarken — sonst schwebt die Beschriftung ohne Bezug. */}
+        {ticks.map((_, i) => (
+          <div
+            key={`grid-${i}`}
+            className="pointer-events-none absolute inset-x-0 border-t border-veil-strong"
+            style={{ top: `${(i / (ticks.length - 1)) * 100}%` }}
+            aria-hidden="true"
+          />
+        ))}
         {/* skill-horizon marker */}
         <div className="pointer-events-none absolute inset-y-0 border-l border-dashed border-white/25" style={{ left: `${skillFrac * 100}%` }} aria-hidden="true" />
         {days.map((d, i) => {
@@ -171,6 +203,25 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
                 animate={{ scaleY: 1 }}
                 transition={{ duration: 0.5, delay: reduce ? 0 : Math.min(i * 0.02, 0.3), ease: EASE }}
               />
+              {/* Zahl an den beiden Extrempunkten. Nur dort — an jedem Balken waere es
+                  bei 16 Tagen auf einem Handy unlesbar, und die Spanne dazwischen liest
+                  man an der Achse ab. */}
+              {i === warmestIdx && (
+                <span
+                  className="tnum pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold leading-none text-ink"
+                  style={{ top: `calc(${top}% - 12px)` }}
+                >
+                  {fmtTemp(d.tmax, units, true, tag)}
+                </span>
+              )}
+              {i === coldestIdx && (
+                <span
+                  className="tnum pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold leading-none text-ink"
+                  style={{ top: `calc(${bottom}% + 4px)` }}
+                >
+                  {fmtTemp(d.tmin, units, true, tag)}
+                </span>
+              )}
             </div>
           );
         })}
@@ -191,15 +242,18 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
                 <span className="text-[10px] font-medium tabular-nums leading-none text-ink-dim">{fmtDay(days[hover].date)}</span>
               </div>
               <div className="tnum mt-0.5 flex items-center gap-2 text-[12px] font-semibold leading-tight">
-                <span style={{ color: tempColor(days[hover].tmax) }}>↑{fmtTemp(days[hover].tmax, units, true, tag)}</span>
-                <span style={{ color: tempColor(days[hover].tmin) }}>↓{fmtTemp(days[hover].tmin, units, true, tag)}</span>
+                <span style={{ color: tempInk(days[hover].tmax) }}>↑{fmtTemp(days[hover].tmax, units, true, tag)}</span>
+                <span style={{ color: tempInk(days[hover].tmin) }}>↓{fmtTemp(days[hover].tmin, units, true, tag)}</span>
               </div>
               {days[hover].beyondSkill && <div className="mt-0.5 text-[10px] font-medium leading-tight text-ink-soft">{t("lr.ensemble")}</div>}
             </motion.div>
           )}
         </AnimatePresence>
       </div>
-      <div className="mt-1.5 flex text-[9px] text-ink-dim">
+      </div>
+      {/* Die Tagesachse startet hinter der Y-Achse (36 px + 6 px Abstand), damit die
+          Datumsangaben unter ihren Balken stehen. */}
+      <div className="ms-[42px] mt-1.5 flex text-[10px] text-ink-dim">
         {days.map((d, i) => (i % 3 === 0 ? <span key={d.date} className="tnum" style={{ flex: 3, minWidth: 0 }}>{fmtDay(d.date)}</span> : null))}
       </div>
       <div className="mt-1 text-[10px] text-ink-dim">{t("lr.skillHorizon").replace("{d}", fmtNum(lr.skillHorizonDay, tag))}</div>
@@ -499,7 +553,7 @@ function Narrative({ lr, place, units, t, tag, code }: { lr: Longrange; place: P
     <GlassCard edge="spotlight" edgeColor={ACCENTS.extreme}>
       <div className="flex items-center justify-between gap-3">
         <CardLabel>{t("lr.narrative")}</CardLabel>
-        <span className="rounded-md px-1.5 py-0.5 text-[9px] font-semibold" style={{ background: isAi ? tint(ACCENTS.extreme, 13) : "rgba(148,168,214,0.14)", color: isAi ? ACCENTS.extreme : "var(--color-ink-dim,#94a8d6)" }}>
+        <span className="rounded-md px-1.5 py-0.5 text-[11px] font-semibold" style={{ background: isAi ? tint(ACCENTS.extreme, 13) : "var(--color-veil-strong)", color: isAi ? ACCENTS.extreme : "var(--color-ink-soft)" }}>
           {isAi ? t("lr.aiTag") : t("lr.ruleTag")}
         </span>
       </div>
@@ -523,7 +577,9 @@ function Narrative({ lr, place, units, t, tag, code }: { lr: Longrange; place: P
         disabled={ai.loading}
         className={cn(
           "mt-3 inline-flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-sm font-medium transition active:scale-95",
-          ai.loading ? "glass text-ink-dim" : "bg-[var(--color-extreme,#b06cff)]/15 text-[#c9a8ff] hover:bg-[var(--color-extreme,#b06cff)]/25",
+          // text-extreme statt des festen #c9a8ff: der Hex war der Dunkelmodus-Violettton und
+          // stand im hellen Modus mit 1,94:1 auf hellem Glas (gemessen 31.08.2026).
+          ai.loading ? "glass text-ink-dim" : "bg-extreme/15 text-extreme hover:bg-extreme/25",
         )}
       >
         <Sparkles className="size-4" aria-hidden="true" /> {t("lr.refineAi")}

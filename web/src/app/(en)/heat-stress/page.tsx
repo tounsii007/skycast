@@ -42,8 +42,8 @@ export default function MountainHubPage() {
     <div className="pb-6">
       <ViewJsonLd view="heatstress" />
       <nav className="mb-2 text-xs text-ink-dim" aria-label={ps("en", "common.breadcrumb")}>
-        <Link href="/" className="transition hover:text-ink">{ps("en", "common.weatherForecast")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
+        <Link href="/" className="inline-flex min-h-6 items-center transition hover:text-ink">{ps("en", "common.weatherForecast")}</Link>
+        <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{ps("en", "heatstress.breadcrumb")}</span>
       </nav>
       <ViewHero view="heatstress" eyebrow={ps("en", "heatstress.breadcrumb")} title={ps("en", "heatstress.hubH1")} summary={ps("en", "heatstress.hubTagline")} />

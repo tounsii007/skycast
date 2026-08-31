@@ -1,12 +1,12 @@
 import { describe, it, expect } from "vitest";
 import { continentAccent } from "./continent-accent";
 
-const EUROPE = "#4aa3ff";
-const AMERICAS = "#5ad1b3";
-const OCEANIA = "#56b4e9";
-const ARAB = "#e0a83a";
-const ASIA = "#9a7bff";
-const AFRICA = "#ff8f6b";
+const EUROPE = "var(--color-azure)";
+const AMERICAS = "var(--color-teal)";
+const OCEANIA = "var(--color-cold)";
+const ARAB = "var(--color-mod)";
+const ASIA = "var(--color-accent)";
+const AFRICA = "var(--color-hot)";
 
 describe("continentAccent — per-continent hue with a stable Arab overlay precedence", () => {
   it("maps the plain continents", () => {
@@ -33,9 +33,11 @@ describe("continentAccent — per-continent hue with a stable Arab overlay prece
     expect(continentAccent("ZZ")).toBe(EUROPE);
   });
 
-  it("always returns a valid hex colour", () => {
-    for (const cc of ["DE", "US", "AU", "SA", "JP", "NG", "AQ"]) {
-      expect(continentAccent(cc)).toMatch(/^#[0-9a-f]{6}$/);
+  // Der Ton MUSS ein Token-Verweis bleiben, kein Hex-Literal: ein Literal schaltet mit
+  // keinem Farbmodus um und war am 31.08.2026 die größte Kontrastursache im hellen Modus.
+  it("gibt immer einen Token-Verweis zurück, nie ein Hex-Literal", () => {
+    for (const cc of ["DE", "US", "AU", "SA", "JP", "NG", "AQ", "ZZ"]) {
+      expect(continentAccent(cc)).toMatch(/^var\(--color-[a-z0-9-]+\)$/);
     }
   });
 });

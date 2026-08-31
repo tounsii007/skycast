@@ -12,7 +12,7 @@ import { getForecastCached } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { BestWeatherRanking } from "@/components/seo/BestWeatherRanking";
 import { conditionLabel, inlineCondition, popForCode, weatherInfo } from "@/lib/weather-codes";
-import { aqiBand, compass, fmtNum, fmtZoned, localizeDigits, speedUnit, tempColor, uvBand } from "@/lib/units";
+import { aqiBand, compass, fmtNum, fmtZoned, localizeDigits, speedUnit, tempColor, tempInk, uvBand } from "@/lib/units";
 import { STRINGS } from "@/lib/i18n-strings";
 import { EXTRA } from "@/lib/i18n-extra";
 import { SeoWorldStrip } from "@/components/seo/SeoWorldStrip";
@@ -792,17 +792,17 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <SetPagePlace name={city.name} countryCode={city.countryCode} weatherCode={c.weatherCode} isDay={c.isDay} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: vLd }} />
         <nav className="text-xs text-ink-dim" aria-label={t.breadcrumb}>
-          <Link href={weatherPrefix || "/"} className="transition hover:text-ink">{t.home}</Link>
-          <span className="mx-1.5 opacity-40">/</span>
-          <Link href={`${weatherPrefix}/country/${countrySlug(city.countryCode)}`} className="transition hover:text-ink">{countryLoc}</Link>
-          <span className="mx-1.5 opacity-40">/</span>
+          <Link href={weatherPrefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{t.home}</Link>
+          <span className="mx-1.5">/</span>
+          <Link href={`${weatherPrefix}/country/${countrySlug(city.countryCode)}`} className="inline-flex min-h-6 items-center transition hover:text-ink">{countryLoc}</Link>
+          <span className="mx-1.5">/</span>
           {city.region && city.regionName && city.regionHubIndexable && (
             <>
-              <Link href={`${weatherPrefix}/weather/${countrySlug(city.countryCode)}/${city.region}`} className="transition hover:text-ink">{regionLoc}</Link>
-              <span className="mx-1.5 opacity-40">/</span>
+              <Link href={`${weatherPrefix}/weather/${countrySlug(city.countryCode)}/${city.region}`} className="inline-flex min-h-6 items-center transition hover:text-ink">{regionLoc}</Link>
+              <span className="mx-1.5">/</span>
             </>
           )}
-          <Link href={weatherHref} className="transition hover:text-ink">{cityLoc}</Link>
+          <Link href={weatherHref} className="inline-flex min-h-6 items-center transition hover:text-ink">{cityLoc}</Link>
         </nav>
 
         <header>
@@ -852,9 +852,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                       <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{appStr(p.key)}</dt>
                       {p.r ? (
                         <dd className="tnum mt-1 text-sm font-semibold">
-                          <span style={{ color: tempColor(p.r.min) }}>{round(p.r.min)}°</span>
-                          <span className="text-ink-dim/50">–</span>
-                          <span style={{ color: tempColor(p.r.max) }}>{round(p.r.max)}°</span>
+                          <span style={{ color: tempInk(p.r.min) }}>{round(p.r.min)}°</span>
+                          <span className="text-ink-dim">–</span>
+                          <span style={{ color: tempInk(p.r.max) }}>{round(p.r.max)}°</span>
                         </dd>
                       ) : <dd className="mt-1 text-sm text-ink-dim">—</dd>}
                     </div>
@@ -1060,14 +1060,14 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       <SetPagePlace name={city.name} countryCode={city.countryCode} weatherCode={c.weatherCode} isDay={c.isDay} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label={t.breadcrumb}>
-        <Link href={weatherPrefix || "/"} className="transition hover:text-ink">{t.home}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
-        <Link href={`${weatherPrefix}/country/${countrySlug(city.countryCode)}`} className="transition hover:text-ink">{countryLoc}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={weatherPrefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{t.home}</Link>
+        <span className="mx-1.5">/</span>
+        <Link href={`${weatherPrefix}/country/${countrySlug(city.countryCode)}`} className="inline-flex min-h-6 items-center transition hover:text-ink">{countryLoc}</Link>
+        <span className="mx-1.5">/</span>
         {city.region && city.regionName && city.regionHubIndexable && (
           <>
-            <Link href={`${weatherPrefix}/weather/${countrySlug(city.countryCode)}/${city.region}`} className="transition hover:text-ink">{regionLoc}</Link>
-            <span className="mx-1.5 opacity-40">/</span>
+            <Link href={`${weatherPrefix}/weather/${countrySlug(city.countryCode)}/${city.region}`} className="inline-flex min-h-6 items-center transition hover:text-ink">{regionLoc}</Link>
+            <span className="mx-1.5">/</span>
           </>
         )}
         <span className="text-ink-soft">{cityLoc}</span>

@@ -18,6 +18,8 @@ import type { GeoPlace } from "@/lib/types";
 import type { Destination } from "@/lib/travel-data";
 import { PRIMARY_NAV, PRO_NAV, isActive, type NavItem } from "./nav-items";
 import { BrandMark } from "./BrandMark";
+import { NavPending } from "./NavPending";
+import { useIntentPrefetch } from "@/lib/use-intent-prefetch";
 import { localePath } from "@/lib/seo-url";
 import { isPollenCoverage } from "@/lib/pollen-region";
 import { APP_VERSION_LABEL } from "@/lib/version";
@@ -26,6 +28,7 @@ export function Sidebar() {
   const pathname = usePathname();
   const { place, recents, favorites, setPlace, toggleFavorite, isFavorite, units } = useLocation();
   const { t, code, tag } = useLocale();
+  const prefetchIntent = useIntentPrefetch();
 
   // Live current temperature beside each Favoriten / Verlauf row. The starred and
   // recent places are fetched in ONE batched /api/briefs round-trip (cached and
@@ -133,6 +136,12 @@ export function Sidebar() {
               // travel-data) landed as "unused JS" on the homepage. Each route now
               // loads on click (fast: static + ISR + edge-cached) instead.
               prefetch={false}
+              // …aber bei ABSICHT sehr wohl: Zeiger darüber / Finger aufgesetzt / Fokus holt
+              // GENAU diese eine Route vor. Zwischen „Maus über dem Eintrag" und Klick liegen
+              // typisch 200–400 ms — genau die Zeit, in der der Bildschirm sonst leer blieb.
+              onMouseEnter={() => prefetchIntent(localePath(href, code))}
+              onTouchStart={() => prefetchIntent(localePath(href, code))}
+              onFocus={() => prefetchIntent(localePath(href, code))}
               aria-current={active ? "page" : undefined}
               className={cn(
                 "group animate-rise relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-medium transition",
@@ -157,6 +166,9 @@ export function Sidebar() {
                 aria-hidden="true"
               />
               {t(key)}
+              {/* Wartezustand DIESER Zeile. Muss ein Nachfahre des <Link> sein — siehe
+                  NavPending; die Zeile hat `relative`, der Ring legt sich darüber. */}
+              <NavPending />
             </Link>
           );
         };
@@ -221,8 +233,11 @@ export function Sidebar() {
       </div>
       </div>
 
-      {/* App version (single source of truth: lib/version.ts). */}
-      <div className="mt-2 text-center text-[10px] font-medium tabular-nums text-ink-dim/70">
+      {/* App version (single source of truth: lib/version.ts).
+          KEIN zusätzliches /70 auf ink-dim: `ink-dim` ist die dim-Stufe, die gerade eben AA
+          hält — ein weiterer Dimmer darauf ergab am 31.08.2026 gemessene 3,4:1 bei 10 px.
+          Größe auf 11 px, volle Deckkraft. */}
+      <div className="mt-2 text-center text-[11px] font-medium tabular-nums text-ink-dim">
         Weathervio {APP_VERSION_LABEL}
       </div>
     </aside>

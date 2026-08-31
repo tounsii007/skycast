@@ -39,7 +39,7 @@ export function DaySelector({
             disabled={disabled}
             onClick={() => onChange(i)}
             className={`relative rounded-xl px-3.5 py-1.5 text-sm font-semibold outline-none transition-colors disabled:opacity-50 ${
-              active ? "text-[#06122a]" : "text-ink-soft hover:text-ink"
+              active ? "text-on-brand" : "text-ink-soft hover:text-ink"
             }`}
           >
             {active && (

@@ -42,8 +42,8 @@ export default function FireWeatherHubPage() {
     <div className="pb-6">
       <ViewJsonLd view="fire" />
       <nav className="mb-2 text-xs text-ink-dim" aria-label={ps("en", "common.breadcrumb")}>
-        <Link href="/" className="transition hover:text-ink">{ps("en", "common.weatherForecast")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
+        <Link href="/" className="inline-flex min-h-6 items-center transition hover:text-ink">{ps("en", "common.weatherForecast")}</Link>
+        <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{ps("en", "fire.breadcrumb")}</span>
       </nav>
       <ViewHero view="fire" eyebrow={ps("en", "fire.breadcrumb")} title={ps("en", "fire.hubH1")} summary={ps("en", "fire.hubTagline")} />

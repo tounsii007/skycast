@@ -147,10 +147,10 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
         <SetPagePlace name={city.name} countryCode={city.countryCode} />
         {fbLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />}
         <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-          <Link href={prefix || "/"} className="transition hover:text-ink">{p("climate.city.home")}</Link>
-          <span className="mx-1.5 opacity-40">/</span>
-          <Link href={`${prefix}${cityPath(city)}`} className="transition hover:text-ink">{cityLoc}</Link>
-          <span className="mx-1.5 opacity-40">/</span>
+          <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{p("climate.city.home")}</Link>
+          <span className="mx-1.5">/</span>
+          <Link href={`${prefix}${cityPath(city)}`} className="inline-flex min-h-6 items-center transition hover:text-ink">{cityLoc}</Link>
+          <span className="mx-1.5">/</span>
           <span className="text-ink-soft">{p("climate.city.crumb")}</span>
         </nav>
         <header>
@@ -196,7 +196,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
 
   const records: Array<{ label: string; rec: ClimateRecord | null; unit: string; accent: string }> = [
     { label: p("climate.city.rec.hottest"), rec: clim.warmest, unit: "°C", accent: ACCENTS.bad },
-    { label: p("climate.city.rec.coldest"), rec: clim.coldest, unit: "°C", accent: "#56b4e9" },
+    { label: p("climate.city.rec.coldest"), rec: clim.coldest, unit: "°C", accent: "var(--color-cold)" },
     { label: p("climate.city.rec.wettest"), rec: clim.wettest, unit: " mm", accent: ACCENTS.mod },
     { label: p("climate.city.rec.warmestNight"), rec: clim.warmestNight, unit: "°C", accent: ACCENTS.warn },
   ];
@@ -305,10 +305,10 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-        <Link href={prefix || "/"} className="transition hover:text-ink">{p("climate.city.home")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
-        <Link href={`${prefix}${cityPath(city)}`} className="transition hover:text-ink">{cityLoc}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{p("climate.city.home")}</Link>
+        <span className="mx-1.5">/</span>
+        <Link href={`${prefix}${cityPath(city)}`} className="inline-flex min-h-6 items-center transition hover:text-ink">{cityLoc}</Link>
+        <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{p("climate.city.crumb")}</span>
       </nav>
 

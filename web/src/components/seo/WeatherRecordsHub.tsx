@@ -99,11 +99,11 @@ export async function WeatherRecordsHub({ lang }: { lang: string }) {
 
       {/* Hero — warm records/podium gradient with an award glyph. */}
       <header className="animate-rise relative overflow-hidden rounded-3xl ring-1 ring-veil-strong">
-        <div className="relative min-h-40 p-5 sm:p-6" style={{ background: "linear-gradient(135deg, #ff9d3d33, #ff54701f 45%, transparent)" }}>
-          <div className="pointer-events-none absolute -right-10 -top-10 size-56 rounded-full opacity-40 blur-3xl" style={{ background: "radial-gradient(circle, #ff9d3d55, transparent 70%)" }} aria-hidden="true" />
+        <div className="relative min-h-40 p-5 sm:p-6" style={{ background: "linear-gradient(135deg, color-mix(in srgb, var(--color-warn) 20%, transparent), #ff54701f 45%, transparent)" }}>
+          <div className="pointer-events-none absolute -right-10 -top-10 size-56 rounded-full opacity-40 blur-3xl" style={{ background: "radial-gradient(circle, color-mix(in srgb, var(--color-warn) 33%, transparent), transparent 70%)" }} aria-hidden="true" />
           <div className="relative flex h-full flex-col justify-end gap-2">
             <div className="flex items-center gap-3">
-              <span className="grid size-11 shrink-0 place-items-center rounded-2xl ring-1 ring-veil-strong" style={{ background: "#ff9d3d26", color: "#ff9d3d" }}>
+              <span className="grid size-11 shrink-0 place-items-center rounded-2xl ring-1 ring-veil-strong" style={{ background: "color-mix(in srgb, var(--color-warn) 15%, transparent)", color: "var(--color-warn)" }}>
                 <Trophy className="size-6" aria-hidden="true" />
               </span>
               <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{title}</h1>

@@ -24,16 +24,16 @@ export function SurfWaveHero({ eyebrow, title, summary, dir = "ltr" }: { eyebrow
 
   return (
     <header className="relative min-h-40 overflow-hidden rounded-3xl glass p-5 sm:p-6" dir={dir}>
-      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(120% 150% at 100% 0%, #38bdf826, transparent 60%), linear-gradient(135deg, #0ea5e91f, transparent 55%)" }} />
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(120% 150% at 100% 0%, color-mix(in srgb, var(--color-info) 15%, transparent), transparent 60%), linear-gradient(135deg, #0ea5e91f, transparent 55%)" }} />
       {/* Swell bands pinned to the bottom edge. */}
       <svg aria-hidden viewBox="0 0 1200 120" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-20 w-full">
-        <motion.path d={backWave} fill="#38bdf8" opacity={0.14} {...(reduce ? {} : { animate: { x: [0, -WL] }, transition: { duration: 9, repeat: Infinity, ease: "linear" } })} />
+        <motion.path d={backWave} fill="var(--color-info)" opacity={0.14} {...(reduce ? {} : { animate: { x: [0, -WL] }, transition: { duration: 9, repeat: Infinity, ease: "linear" } })} />
         <motion.path d={frontWave} fill="#0ea5e9" opacity={0.22} {...(reduce ? {} : { animate: { x: [0, -WL] }, transition: { duration: 6, repeat: Infinity, ease: "linear" } })} />
       </svg>
       <div className="relative">
         {eyebrow && (
-          <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide" style={{ background: "#38bdf826", color: "#38bdf8" }}>
-            <span className="inline-block size-1.5 rounded-full" style={{ background: "#38bdf8" }} />
+          <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide" style={{ background: "color-mix(in srgb, var(--color-info) 15%, transparent)", color: "var(--color-info)" }}>
+            <span className="inline-block size-1.5 rounded-full" style={{ background: "var(--color-info)" }} />
             {eyebrow}
           </span>
         )}

@@ -19,9 +19,9 @@ export function Breadcrumb({ items, ariaLabel }: { items: Crumb[]; ariaLabel: st
       <ol className="flex flex-wrap items-center">
         {items.map((it, i) => (
           <li key={i} className="flex items-center">
-            {i > 0 && <span className="mx-1.5 opacity-40" aria-hidden="true">/</span>}
+            {i > 0 && <span className="mx-1.5" aria-hidden="true">/</span>}
             {it.href ? (
-              <Link href={it.href} className="transition hover:text-ink">{it.label}</Link>
+              <Link href={it.href} className="inline-flex min-h-6 items-center transition hover:text-ink">{it.label}</Link>
             ) : (
               <span className="capitalize text-ink-soft" aria-current="page">{it.label}</span>
             )}

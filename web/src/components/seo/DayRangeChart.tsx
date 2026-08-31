@@ -5,7 +5,7 @@
 // precip-probability indicator. Replaces bare day-by-day tables in the SEO leaf views.
 // Server passes serializable numbers + PRE-LOCALIZED labels; colours come from tempColor.
 import { m as motion, useReducedMotion } from "framer-motion";
-import { tempColor } from "@/lib/units";
+import { tempColor, tempInk } from "@/lib/units";
 
 export type RangeDay = {
   label: string;        // primary (e.g. weekday)
@@ -63,7 +63,7 @@ export function DayRangeChart({ days, ariaLabel, colLabels }: { days: RangeDay[]
           const barH = Math.max(6, y(d.low) - y(d.high));
           return (
             <div key={i} className="flex w-10 shrink-0 flex-col items-center sm:w-11">
-              <span className="tnum text-[11px] font-semibold" style={{ color: tempColor(d.high) }}>{d.highLabel}</span>
+              <span className="tnum text-[11px] font-semibold" style={{ color: tempInk(d.high) }}>{d.highLabel}</span>
               <div className="relative mt-1 w-2.5" style={{ height: H }}>
                 <motion.span
                   className="absolute left-0 w-full rounded-full"

@@ -11,6 +11,7 @@ import { majorCitiesCopy } from "./major-cities-i18n";
 import { CityTemp, UnitBadge } from "./major-cities-client";
 import { Flag } from "@/components/ui/Flag";
 import { weatherKind, kindAccent } from "@/lib/weather-codes";
+import { inkSafe } from "@/lib/colors";
 import { tint } from "@/lib/colors";
 import type { WeatherKind } from "@/lib/types";
 import { Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSnow, CloudSun, Sun, type LucideIcon } from "lucide-react";
@@ -41,13 +42,17 @@ const KIND_ICON: Record<WeatherKind, LucideIcon> = {
 
 // Cold → warm accent for the current-temperature figure, so the eye reads the hot cities
 // (Dubai) apart from the cold ones (Sydney in winter) at a glance. Buckets are °C.
+//
+// Durch inkSafe(): die Stufen sind für den dunklen Modus gewählt und standen im hellen
+// unverändert auf weißem Glas — am 31.08.2026 auf /weather-map mit 1,38:1 gemessen. inkSafe
+// dunkelt sie per light-dark() nur für den hellen Modus nach und lässt den Farbton exakt.
 function tempColor(t: number): string {
-  if (t <= 0) return "#8ec5ff";
-  if (t <= 10) return "#7fd8ff";
-  if (t <= 18) return "#69dcc0";
-  if (t <= 26) return "#ffd36b";
-  if (t <= 32) return "#ff9f5a";
-  return "#ff6b6b";
+  if (t <= 0) return inkSafe("#8ec5ff");
+  if (t <= 10) return inkSafe("#7fd8ff");
+  if (t <= 18) return inkSafe("#69dcc0");
+  if (t <= 26) return inkSafe("#ffd36b");
+  if (t <= 32) return inkSafe("#ff9f5a");
+  return inkSafe("#ff6b6b");
 }
 
 export function MajorCitiesTable({ rows, lang }: { rows: CityConditionRow[]; lang: string }) {
@@ -85,7 +90,8 @@ export function MajorCitiesTable({ rows, lang }: { rows: CityConditionRow[]; lan
               return (
                 <tr key={r.href} className="border-t border-veil transition-colors hover:bg-veil/60">
                   <th scope="row" className="whitespace-nowrap px-2.5 py-2.5 text-start font-normal sm:px-4">
-                    <a href={r.href} className="group inline-flex items-center gap-2.5 text-ink">
+                    {/* min-h-6: die Stadtlinks massen 20 px Hoehe (WCAG 2.2 / 2.5.8 verlangt 24). */}
+                    <a href={r.href} className="group inline-flex min-h-6 items-center gap-2.5 py-0.5 text-ink">
                       <Flag code={r.countryCode} className="shrink-0 text-base" />
                       <span className="font-medium underline-offset-2 group-hover:underline">{r.name}</span>
                     </a>

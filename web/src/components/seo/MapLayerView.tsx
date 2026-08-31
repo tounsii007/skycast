@@ -14,11 +14,11 @@ import { FaqList } from "@/components/seo/FaqList";
 /** STRUCTURAL layer data (no human copy — that lives in maps-i18n). `overlay` is
  *  the WeatherMap ?overlay= key the CTA deep-links to. */
 const STRUCT: Record<string, { overlay: string; icon: typeof Wind; accent: string }> = {
-  rain: { overlay: "precip", icon: CloudRain, accent: "#4aa3ff" },
-  wind: { overlay: "wind", icon: Wind, accent: "#5ad1b3" },
+  rain: { overlay: "precip", icon: CloudRain, accent: "var(--color-azure)" },
+  wind: { overlay: "wind", icon: Wind, accent: "var(--color-teal)" },
   clouds: { overlay: "clouds", icon: Cloudy, accent: "#9aa6c4" },
-  temperature: { overlay: "temp", icon: Thermometer, accent: "#ff8f6b" },
-  lightning: { overlay: "precip", icon: Zap, accent: "#ffd24a" },
+  temperature: { overlay: "temp", icon: Thermometer, accent: "var(--color-hot)" },
+  lightning: { overlay: "precip", icon: Zap, accent: "var(--color-mod)" },
 };
 
 export function isMapLayer(layer: string): boolean {

@@ -160,8 +160,8 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label={S.breadcrumbAria}>
-        <Link href={`${prefix}/`} className="transition hover:text-ink">{S.crumbHome}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={`${prefix}/`} className="inline-flex min-h-6 items-center transition hover:text-ink">{S.crumbHome}</Link>
+        <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{S.crumbBest(act)}</span>
       </nav>
 
@@ -202,11 +202,11 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
                 <div className="relative flex items-center gap-4">
                   <div className="relative shrink-0">
                     <AnimatedWeatherIcon code={r.code} isDay={r.isDay} temp={r.temp} windSpeed={r.windSpeed} label={cond} className="size-16" />
-                    <span className="absolute -left-1.5 -top-1.5 grid size-6 place-items-center rounded-full text-[11px] font-bold tnum" style={{ background: "#f5c451", color: "#3a2a05", boxShadow: "0 0 12px #f5c45188" }}>1</span>
+                    <span className="absolute -left-1.5 -top-1.5 grid size-6 place-items-center rounded-full text-[11px] font-bold tnum" style={{ background: "var(--color-medal-gold)", color: "var(--color-on-gold)", boxShadow: "0 0 12px color-mix(in srgb, var(--color-medal-gold) 53%, transparent)" }}>1</span>
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
-                      <Trophy className="size-4 shrink-0" style={{ color: "#f5c451" }} aria-hidden="true" />
+                      <Trophy className="size-4 shrink-0" style={{ color: "var(--color-medal-gold)" }} aria-hidden="true" />
                       <span className="min-w-0 text-xl font-semibold leading-tight text-ink">{localizedCity(r.city.name, lang)}<span className="ms-1.5 text-sm font-normal text-ink-dim">{localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode))}</span></span>
                     </div>
                     <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-ink-dim tnum">

@@ -42,8 +42,8 @@ export default function MountainHubPage() {
     <div className="pb-6">
       <ViewJsonLd view="nowcast" />
       <nav className="mb-2 text-xs text-ink-dim" aria-label={ps("en", "common.breadcrumb")}>
-        <Link href="/" className="transition hover:text-ink">{ps("en", "common.weatherForecast")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
+        <Link href="/" className="inline-flex min-h-6 items-center transition hover:text-ink">{ps("en", "common.weatherForecast")}</Link>
+        <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{ps("en", "nowcast.breadcrumb")}</span>
       </nav>
       <ViewHero view="nowcast" eyebrow={ps("en", "nowcast.breadcrumb")} title={ps("en", "nowcast.hubH1")} summary={ps("en", "nowcast.hubTagline")} />

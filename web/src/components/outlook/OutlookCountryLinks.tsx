@@ -70,7 +70,10 @@ export function OutlookCountryLinks({ lang = "en", current }: { lang?: string; c
         <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3.5 text-sm text-ink-soft">
           {all.map(({ cc, name }) => (
             <li key={cc}>
-              <Link href={href(cc)} className="inline-flex items-center gap-2 transition hover:text-ink">
+              {/* min-h-6: die 220 Laenderlinks massen 20 px Hoehe und stellten damit allein
+                  die groesste Gruppe unter der 24x24-px-Grenze aus WCAG 2.2 (2.5.8) auf der
+                  ganzen Seite (gemessen 31.08.2026). */}
+              <Link href={href(cc)} className="inline-flex min-h-6 items-center gap-2 py-0.5 transition hover:text-ink">
                 <Flag code={cc} className="size-4 shrink-0 overflow-hidden rounded-[3px]" />
                 {name}
               </Link>

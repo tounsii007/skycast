@@ -124,6 +124,20 @@ export function CurrentHero() {
   // (the MET Norway fallback floors gusts at the wind, so it never shows a dash).
   const windSubs = [`${t("wind.from")} ${compass(c.windDirection)}`];
   if (c.windGusts > c.windSpeed) windSubs.push(`${t("wind.gusts")} ${fmtSpeed(c.windGusts, units, tag)} ${spd}`);
+  // Die Wind-Spanne des TAGES. Sie stand bisher nur in der separaten Wind-Tachokarte
+  // weiter unten — und die zeigte ansonsten exakt dieselben Werte wie diese Kachel
+  // (Befund vom 31.08.2026: „UV-Index und Wind stehen in derselben Ansicht zweimal").
+  // Die Karte ist entfernt, ihre EINE zusaetzliche Information steht jetzt hier.
+  const dayWinds = forecast.hourly
+    .filter((h) => h.time.slice(0, 10) === c.time.slice(0, 10))
+    .map((h) => h.windSpeed);
+  if (dayWinds.length) {
+    const wMin = Math.min(...dayWinds);
+    const wMax = Math.max(today?.windSpeedMax ?? 0, c.windSpeed, ...dayWinds);
+    if (wMax > wMin) {
+      windSubs.push(`${t("chart.low")} ${fmtSpeed(wMin, units, tag)} · ${t("chart.high")} ${fmtSpeed(wMax, units, tag)} ${spd}`);
+    }
+  }
 
   const dew = dewPoint(c.temperature, c.humidity);
   const visKm = c.visibility / 1000;
@@ -168,7 +182,10 @@ export function CurrentHero() {
       fallback: !hasVis,
     },
     { icon: Cloud, label: t("m.cloud"), value: `${fmtNum(c.cloudCover, tag)}%`, accent: METRIC.cloud, level: factLevel("cloud", c.cloudCover), desc: "cloud", viz: "ring", ringVal: c.cloudCover },
-    { icon: SunMedium, label: t("m.uvIndex"), value: fmtNum(Math.round(c.uvIndex), tag), accent: METRIC.uv, tone: { label: uv.label, color: uv.color }, viz: "uvscale", frac: Math.min(1, c.uvIndex / 11), wide: true },
+    // `subs`: der Schutz-Hinweis stand bisher nur in der separaten UV-Tachokarte, die
+    // sonst denselben Wert und dasselbe Band zeigte wie diese Kachel. Karte entfernt,
+    // Hinweis hierher — siehe die Begruendung an windSubs oben.
+    { icon: SunMedium, label: t("m.uvIndex"), value: fmtNum(Math.round(c.uvIndex), tag), accent: METRIC.uv, tone: { label: uv.label, color: uv.color }, subs: [c.uvIndex >= 6 ? t("uv.adviceHigh") : t("uv.adviceLow")], viz: "uvscale", frac: Math.min(1, c.uvIndex / 11), wide: true },
   ];
 
   // The displayed city name (localized + canonical) — reused for the heading and to

@@ -164,8 +164,26 @@ describe("WeatherMap overlay switcher", () => {
 });
 
 describe("WeatherMap basemap-style swatches", () => {
+  /** Die Galerie startet ZUGEKLAPPT (sie kostete sonst dauerhaft 123 px unter der Karte,
+   *  gemessen am 31.08.2026). Fuer die Tests der Kacheln erst aufklappen. */
+  const openGallery = () => {
+    const toggle = screen.getByRole("button", { expanded: false, name: /Map style|Kartenstil/i });
+    fireEvent.click(toggle);
+    return toggle;
+  };
+
+  it("haelt die Stilgalerie zugeklappt und zeigt trotzdem den gewaehlten Stil", () => {
+    render(<WeatherMap />, { wrapper: LocaleProvider });
+    // Zugeklappt: die acht Kacheln sind nicht erreichbar ...
+    expect(screen.queryByRole("button", { name: "Dark map" })).toBeNull();
+    // ... aber der aktive Stil steht in der Zeile, es geht also keine Information verloren.
+    const toggle = screen.getByRole("button", { expanded: false, name: /Map style|Kartenstil/i });
+    expect(toggle).toHaveTextContent("Satellite");
+  });
+
   it("renders every basemap style as a toggle, satellite pressed by default", () => {
     render(<WeatherMap />, { wrapper: LocaleProvider });
+    openGallery();
     for (const label of BASEMAP_LABELS) {
       expect(screen.getByRole("button", { name: label })).toBeInTheDocument();
     }
@@ -174,6 +192,7 @@ describe("WeatherMap basemap-style swatches", () => {
 
   it("selecting a different basemap moves the pressed state", () => {
     render(<WeatherMap />, { wrapper: LocaleProvider });
+    openGallery();
     const dark = screen.getByRole("button", { name: "Dark map" });
     fireEvent.click(dark);
     expect(dark).toHaveAttribute("aria-pressed", "true");
@@ -198,6 +217,7 @@ describe("WeatherMap basemap-style swatches", () => {
     await waitFor(() => expect(mapHandle.current).not.toBeNull());
     act(() => mapHandle.current!._fire("load"));
 
+    openGallery();
     for (const label of ["Dark map", "Light map", "Terrain", "Ocean"]) {
       fireEvent.click(screen.getByRole("button", { name: label }));
     }

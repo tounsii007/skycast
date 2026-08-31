@@ -152,7 +152,7 @@ function AdFrame({
       className={cn("ad-slot my-6", visibilityClassName ?? meta.visibilityClass, meta.maxWidthClass, className)}
     >
       <div className="mb-1 flex items-center justify-center">
-        <span className="select-none text-[10px] font-medium uppercase tracking-[0.16em] text-ink-dim/80">{label}</span>
+        <span className="select-none text-[10px] font-medium uppercase tracking-[0.16em] text-ink-dim">{label}</span>
       </div>
       <div
         className={cn(

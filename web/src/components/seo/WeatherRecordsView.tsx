@@ -106,10 +106,10 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
 
   const breadcrumb = (
     <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-      <Link href={prefix || "/"} className="transition hover:text-ink">{p("records.home")}</Link>
-      <span className="mx-1.5 opacity-40">/</span>
-      <Link href={`${prefix}/country/${cs}`} className="transition hover:text-ink">{country}</Link>
-      <span className="mx-1.5 opacity-40">/</span>
+      <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{p("records.home")}</Link>
+      <span className="mx-1.5">/</span>
+      <Link href={`${prefix}/country/${cs}`} className="inline-flex min-h-6 items-center transition hover:text-ink">{country}</Link>
+      <span className="mx-1.5">/</span>
       <span className="text-ink-soft">{p("records.crumb")}</span>
     </nav>
   );
@@ -140,7 +140,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
 
   const extremes: Array<{ label: string; city: string; value: string; accent: string }> = [
     { label: p("records.ex.hottest"), city: localizedCity(hottest.name, lang), value: `${num(hottest.temp)} °C`, accent: ACCENTS.bad },
-    { label: p("records.ex.coldest"), city: localizedCity(coldest.name, lang), value: `${num(coldest.temp)} °C`, accent: "#56b4e9" },
+    { label: p("records.ex.coldest"), city: localizedCity(coldest.name, lang), value: `${num(coldest.temp)} °C`, accent: "var(--color-cold)" },
     { label: p("records.ex.windiest"), city: localizedCity(windiest.name, lang), value: `${num(windiest.wind)} ${speedUnit("metric", lang)}`, accent: ACCENTS.warn },
     { label: p("records.ex.wettest"), city: localizedCity(wettest.name, lang), value: `${num(wettest.precip)} %`, accent: ACCENTS.mod },
   ];

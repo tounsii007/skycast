@@ -166,7 +166,7 @@ export function OutlookStrip({
             {/* Day label — the card's headline. */}
             <span
               className={`rounded-full px-3 py-1 text-sm font-semibold transition-colors ${
-                active ? "text-[#0b1220]" : "text-ink"
+                active ? "text-on-brand" : "text-ink"
               }`}
               style={active ? { background: "var(--accent-now)" } : { background: "rgba(255,255,255,0.06)" }}
             >

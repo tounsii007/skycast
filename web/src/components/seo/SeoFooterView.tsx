@@ -55,15 +55,19 @@ function Column({ title, children, wide = false }: { title: string; children: Re
     // block instead of a lopsided second tier with an empty cell beside it.
     <div className={wide ? "col-span-2 sm:col-span-1" : undefined}>
       <h2 className="text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{title}</h2>
-      <ul className={wide ? "mt-3 grid grid-cols-2 gap-x-5 gap-y-1.5 sm:block sm:space-y-1.5" : "mt-3 space-y-1.5"}>{children}</ul>
+      <ul className={wide ? "mt-3 grid grid-cols-2 gap-x-5 gap-y-0.5 sm:block sm:space-y-0.5" : "mt-3 space-y-0.5"}>{children}</ul>
     </div>
   );
 }
 
 const FootLink = ({ href, label }: { href: string; label: string }) => (
   <li>
-    {/* Subtle slide-on-hover for a modern footer feel (transform-only, no layout shift). */}
-    <Link href={href} className="inline-block text-ink-soft transition duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{label}</Link>
+    {/* Subtle slide-on-hover for a modern footer feel (transform-only, no layout shift).
+        `min-h-6` + senkrechte Polsterung: die Ortslinks massen 20 px Hoehe und waren damit
+        die groesste Gruppe unter der 24x24-px-Grenze aus WCAG 2.2 (2.5.8) -- 62 von 180
+        Bedienelementen der Seite, gemessen am 31.08.2026. Der Listenabstand darunter faellt
+        im Gegenzug von 1.5 auf 0.5, damit die Fusszeile nicht laenger wird. */}
+    <Link href={href} className="inline-flex min-h-6 items-center py-0.5 text-ink-soft transition duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{label}</Link>
   </li>
 );
 
@@ -107,7 +111,7 @@ export function SeoFooterView({ data }: { data: SeoFooterData }) {
       </div>
       <div className="mx-auto mt-8 flex max-w-5xl flex-wrap gap-x-4 gap-y-1 border-t border-white/5 pt-4 text-xs text-ink-dim">
         {data.bottom.map((x) => (
-          <Link key={x.h} href={x.h} className="inline-block transition duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{x.l}</Link>
+          <Link key={x.h} href={x.h} className="inline-flex min-h-6 items-center py-0.5 transition duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{x.l}</Link>
         ))}
       </div>
     </footer>

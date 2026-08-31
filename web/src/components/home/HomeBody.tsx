@@ -8,9 +8,7 @@ import {
   AirQualityCard,
   HumidityCard,
   PressureCard,
-  UvCard,
   VisibilityCard,
-  WindCard,
 } from "@/components/dashboard/Metrics";
 import { AlertsCard } from "@/components/dashboard/AlertsCard";
 import { WeatherAlertsOptIn } from "@/components/shell/WeatherAlertsOptIn";
@@ -82,12 +80,19 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
             <AdRectangle />
           </div>
           <div className="grid content-start gap-3 sm:gap-4">
+            {/* OHNE UvCard und WindCard.
+                Beide zeigten exakt das, was die Kachelreihe im Hero darueber schon zeigt —
+                Wert, Band, Richtung, Boeen —, nur ein zweites Mal als Tacho (Befund vom
+                31.08.2026: „UV-Index und Wind stehen in derselben Ansicht zweimal … die
+                Flaeche ist trotzdem zweimal ausgegeben"). Was die Karten VORAUS hatten, ist
+                in die jeweilige Hero-Kachel gewandert: die Wind-Tagesspanne und der
+                UV-Schutzhinweis (siehe CurrentHero). Es geht also nichts verloren.
+                ANMERKUNG: Luftfeuchte, Luftdruck und Sicht stehen nach demselben Muster
+                doppelt. Sie bleiben vorerst — der Bericht nennt ausdruecklich UV und Wind,
+                und ob die Startseite die kompakte Kachelreihe oder die Tachokarten als
+                Leitform behalten soll, ist eine Gestaltungsentscheidung, keine Fehlerbehebung. */}
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
               <AirQualityCard />
-              <UvCard />
-            </div>
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
-              <WindCard />
               <HumidityCard />
             </div>
             <div className="grid grid-cols-2 gap-3 sm:gap-4">

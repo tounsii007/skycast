@@ -21,7 +21,7 @@ import { useLocale } from "@/lib/i18n";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { useHistory } from "@/lib/hooks";
 import { historyTrends, windRose, type HistoryDay } from "@/lib/history";
-import { compass, fmtNum, fmtPrecip, fmtSpeed, fmtTemp, speedUnit, tempColor, toSpeed, toTemp } from "@/lib/units";
+import { compass, fmtNum, fmtPrecip, fmtSpeed, fmtTemp, speedUnit, tempColor, tempInk, toSpeed, toTemp } from "@/lib/units";
 import { ACCENTS, BRAND, tint } from "@/lib/colors";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Sparkline } from "@/components/ui/Sparkline";
@@ -595,9 +595,9 @@ function TempRangeChart({
             >
               <div className="mb-0.5 text-[10px] font-medium text-ink-dim">{labels[hover]}</div>
               <div className="tnum flex items-center gap-2 text-[11px] font-semibold">
-                <span style={{ color: tempColor(days[hover].tempMax) }}>↑{fmtTemp(days[hover].tempMax, units, true, tag)}</span>
+                <span style={{ color: tempInk(days[hover].tempMax) }}>↑{fmtTemp(days[hover].tempMax, units, true, tag)}</span>
                 <span className="text-ink-soft">⌀{fmtTemp(days[hover].tempMean, units, true, tag)}</span>
-                <span style={{ color: tempColor(days[hover].tempMin) }}>↓{fmtTemp(days[hover].tempMin, units, true, tag)}</span>
+                <span style={{ color: tempInk(days[hover].tempMin) }}>↓{fmtTemp(days[hover].tempMin, units, true, tag)}</span>
               </div>
             </motion.div>
           )}

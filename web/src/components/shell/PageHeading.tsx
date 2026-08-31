@@ -42,14 +42,25 @@ export function PageHeading({
   const tr = (k: string) => (propLang ? tRoute(k) : t(k));
   const placeName = withPlace && mounted && place?.name ? localizedCity(place.name, code) : null;
   const th = viewTheme(view ?? "");
+  // Auf dem HANDY ohne Kartenrahmen — genau wie die Stadtseiten, die dort einen schlichten
+  // <header> mit der H1 haben. Gemessen am 31.08.2026 bei 375x812: die Karte war 201 px hoch,
+  // davon 40 px reine Polsterung plus Verlaufsflaechen, und der erste Messwert lag bei 511 px.
+  // Auf der Stadtseite steht er bei 353 px, weil dort kein Kartenrahmen ueber den Daten liegt.
+  // Ab sm bleibt die Karte unveraendert — dort war die Hoehe nie das Problem.
+  //
+  // Bewusst NICHT gemacht: die Beschreibung nach unten schieben (wie es die Stadtseite mit
+  // ihrem Fliesstext tut). Der Text hier ist ein Untertitel von ~90 Zeichen und gehoert unter
+  // den Titel; unter die Daten geschoben waere er ein Waisenkind. Und eine Kuerzung auf zwei
+  // Zeilen mit Aufklapp-Knopf wurde ausprobiert und wieder verworfen: der Knopf kostete 28 px
+  // und sparte 18 - sie machte die Karte hoeher, nicht niedriger.
   return (
-    <header className={`relative overflow-hidden rounded-3xl glass p-5 sm:p-6 ${className}`}>
+    <header className={`relative overflow-hidden sm:rounded-3xl sm:glass sm:p-6 ${className}`}>
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 hidden sm:block"
         style={{ background: `radial-gradient(120% 150% at 100% 0%, ${tint(th.to, 20)}, transparent 60%), linear-gradient(135deg, ${tint(th.from, 16)}, transparent 55%)` }}
       />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[3px]" style={{ background: `linear-gradient(90deg, ${th.from}, ${th.to})` }} />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 hidden h-[3px] sm:block" style={{ background: `linear-gradient(90deg, ${th.from}, ${th.to})` }} />
       <div className="relative">
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
           {tr(titleKey)}

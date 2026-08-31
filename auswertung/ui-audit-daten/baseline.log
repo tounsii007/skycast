@@ -1,0 +1,124 @@
+light desktop /                        Kontrast   0 · Ziele  64 · h-Sprünge 0 · x-Overflow 0 · 1378 ms
+light desktop /weather-map             Kontrast  19 (min 1.38) · Ziele  76 · h-Sprünge 0 · x-Overflow 0 · 5429 ms
+light desktop /weather-map-forecast    Kontrast   6 (min 2.46) · Ziele 286 · h-Sprünge 0 · x-Overflow 0 · 10512 ms
+light desktop /weather-copilot         Kontrast   3 (min 4.36) · Ziele  65 · h-Sprünge 1 · x-Overflow 0 · 5024 ms
+light desktop /travel-weather          Kontrast  27 (min 1.03) · Ziele  65 · h-Sprünge 0 · x-Overflow 0 · 5482 ms
+light desktop /hourly-weather          Kontrast   3 (min 4.36) · Ziele  65 · h-Sprünge 1 · x-Overflow 0 · 1207 ms
+light desktop /long-range-forecast     Kontrast   3 (min 4.36) · Ziele  65 · h-Sprünge 0 · x-Overflow 0 · 3030 ms
+light desktop /weather-history         Kontrast   3 (min 4.36) · Ziele  65 · h-Sprünge 0 · x-Overflow 0 · 2151 ms
+light desktop /climate                 Kontrast   4 (min 3.81) · Ziele  65 · h-Sprünge 0 · x-Overflow 0 · 3315 ms
+light desktop /severe-weather          Kontrast   4 (min 3.73) · Ziele  65 · h-Sprünge 0 · x-Overflow 0 · 2858 ms
+light desktop /air-quality             Kontrast   3 (min 4.36) · Ziele  65 · h-Sprünge 0 · x-Overflow 0 · 1944 ms
+light desktop /mountains               Kontrast   1 (min 1.92) · Ziele  65 · h-Sprünge 0 · x-Overflow 0 · 12883 ms
+light desktop /beach-weather           Kontrast 179 (min 1.11) · Ziele  65 · h-Sprünge 0 · x-Overflow 0 · 4363 ms
+light desktop /ski-weather             Kontrast  58 (min 1.11) · Ziele  65 · h-Sprünge 0 · x-Overflow 0 · 2940 ms
+light mobile  /                        Kontrast   0 · Ziele  60 · h-Sprünge 0 · x-Overflow 0 · 1089 ms
+light mobile  /weather-map             Kontrast  15 (min 1.38) · Ziele  76 · h-Sprünge 0 · x-Overflow 0 · 1298 ms
+light mobile  /weather-map-forecast    Kontrast   6 (min 2.46) · Ziele 285 · h-Sprünge 0 · x-Overflow 0 · 2018 ms
+light mobile  /weather-copilot         Kontrast   3 (min 4.36) · Ziele  64 · h-Sprünge 1 · x-Overflow 0 · 871 ms
+light mobile  /travel-weather          Kontrast 100 (min 1.03) · Ziele  64 · h-Sprünge 0 · x-Overflow 0 · 684 ms
+light mobile  /hourly-weather          Kontrast   3 (min 4.36) · Ziele  64 · h-Sprünge 1 · x-Overflow 0 · 888 ms
+light mobile  /long-range-forecast     Kontrast   4 (min 1.94) · Ziele  64 · h-Sprünge 1 · x-Overflow 0 · 608 ms
+light mobile  /weather-history         Kontrast   3 (min 4.36) · Ziele  64 · h-Sprünge 0 · x-Overflow 0 · 733 ms
+light mobile  /climate                 Kontrast   3 (min 4.36) · Ziele  64 · h-Sprünge 0 · x-Overflow 0 · 698 ms
+light mobile  /severe-weather          Kontrast   3 (min 4.36) · Ziele  64 · h-Sprünge 0 · x-Overflow 0 · 545 ms
+light mobile  /air-quality             Kontrast   3 (min 4.36) · Ziele  64 · h-Sprünge 0 · x-Overflow 0 · 452 ms
+light mobile  /mountains               Kontrast   1 (min 1.92) · Ziele  64 · h-Sprünge 0 · x-Overflow 0 · 7285 ms
+light mobile  /beach-weather           Kontrast 179 (min 1.11) · Ziele  64 · h-Sprünge 0 · x-Overflow 0 · 2175 ms
+light mobile  /ski-weather             Kontrast  58 (min 1.11) · Ziele  64 · h-Sprünge 0 · x-Overflow 0 · 1635 ms
+dark  desktop /                        Kontrast   0 · Ziele  64 · h-Sprünge 0 · x-Overflow 0 · 1019 ms
+dark  desktop /weather-map             Kontrast   4 (min 1.66) · Ziele  77 · h-Sprünge 0 · x-Overflow 0 · 1291 ms
+dark  desktop /weather-map-forecast    Kontrast   3 (min 1.01) · Ziele 286 · h-Sprünge 0 · x-Overflow 0 · 1993 ms
+dark  desktop /weather-copilot         Kontrast   3 (min 2.48) · Ziele  65 · h-Sprünge 1 · x-Overflow 0 · 669 ms
+dark  desktop /travel-weather          Kontrast   1 (min 2.28) · Ziele  65 · h-Sprünge 0 · x-Overflow 0 · 927 ms
+dark  desktop /hourly-weather          Kontrast   1 (min 1.09) · Ziele  65 · h-Sprünge 1 · x-Overflow 0 · 812 ms
+dark  desktop /long-range-forecast     Kontrast   3 (min 2.99) · Ziele  65 · h-Sprünge 1 · x-Overflow 0 · 516 ms
+dark  desktop /weather-history         Kontrast   3 (min 2.88) · Ziele  65 · h-Sprünge 0 · x-Overflow 0 · 629 ms
+dark  desktop /climate                 Kontrast   0 · Ziele  65 · h-Sprünge 0 · x-Overflow 0 · 835 ms
+dark  desktop /severe-weather          Kontrast   0 · Ziele  65 · h-Sprünge 0 · x-Overflow 0 · 682 ms
+dark  desktop /air-quality             Kontrast   0 · Ziele  65 · h-Sprünge 0 · x-Overflow 0 · 565 ms
+dark  desktop /mountains               Kontrast   1 (min 1.85) · Ziele  65 · h-Sprünge 0 · x-Overflow 0 · 8206 ms
+dark  desktop /beach-weather           Kontrast   1 (min 1.85) · Ziele  65 · h-Sprünge 0 · x-Overflow 0 · 2097 ms
+dark  desktop /ski-weather             Kontrast   1 (min 1.85) · Ziele  65 · h-Sprünge 0 · x-Overflow 0 · 1914 ms
+dark  mobile  /                        Kontrast   0 · Ziele  60 · h-Sprünge 0 · x-Overflow 0 · 1070 ms
+dark  mobile  /weather-map             Kontrast   0 · Ziele  76 · h-Sprünge 0 · x-Overflow 0 · 1393 ms
+dark  mobile  /weather-map-forecast    Kontrast   3 (min 1.01) · Ziele 285 · h-Sprünge 0 · x-Overflow 0 · 1530 ms
+dark  mobile  /weather-copilot         Kontrast   0 · Ziele  64 · h-Sprünge 1 · x-Overflow 0 · 735 ms
+dark  mobile  /travel-weather          Kontrast  25 (min 1.89) · Ziele  64 · h-Sprünge 0 · x-Overflow 0 · 832 ms
+dark  mobile  /hourly-weather          Kontrast   0 · Ziele  64 · h-Sprünge 1 · x-Overflow 0 · 768 ms
+dark  mobile  /long-range-forecast     Kontrast   1 (min 4.36) · Ziele  64 · h-Sprünge 1 · x-Overflow 0 · 652 ms
+dark  mobile  /weather-history         Kontrast   0 · Ziele  64 · h-Sprünge 0 · x-Overflow 0 · 696 ms
+dark  mobile  /climate                 Kontrast   0 · Ziele  64 · h-Sprünge 0 · x-Overflow 0 · 751 ms
+dark  mobile  /severe-weather          Kontrast   0 · Ziele  64 · h-Sprünge 0 · x-Overflow 0 · 718 ms
+dark  mobile  /air-quality             Kontrast   0 · Ziele  64 · h-Sprünge 0 · x-Overflow 0 · 648 ms
+dark  mobile  /mountains               Kontrast   1 (min 1.85) · Ziele  64 · h-Sprünge 0 · x-Overflow 0 · 5765 ms
+dark  mobile  /beach-weather           Kontrast   1 (min 1.85) · Ziele  64 · h-Sprünge 0 · x-Overflow 0 · 2367 ms
+dark  mobile  /ski-weather             Kontrast   1 (min 1.85) · Ziele  64 · h-Sprünge 0 · x-Overflow 0 · 993 ms
+
+Bericht: C:\projects\skycast-suite\.claude\worktrees\wetter-news-metriken-laender-b23cd8\auswertung\ui-audit-daten\baseline.json
+
+Eindeutige Kontrastfälle: 37
+   1.01 : dark    14px /weather-map-forecast  button.relative.rounded-xl.px-3.5.py-1.5         "Heute"
+   1.03 : light   12px /travel-weather        span.grid.size-7.shrink-0.place-items-center     "2"
+   1.09 : dark    14px /hourly-weather        a.group.animate-rise.relative.flex               "Pollen"
+   1.11 : light   30px /beach-weather         h1.text-2xl.font-bold.tracking-tight.text-white  "Beach Weather Forecasts"
+   1.11 : light   24px /beach-weather         h1.text-2xl.font-bold.tracking-tight.text-white  "Beach Weather Forecasts"
+   1.38 : light   14px /weather-map           span                                             "22°"
+    1.4 : light   14px /travel-weather        span.tnum.text-sm.font-semibold                  "51"
+    1.4 : light   18px /travel-weather        span.absolute.font-bold.tabular-nums.tracking-ti "56"
+    1.4 : light   11px /travel-weather        div.text-[11px].font-medium.tracking-wide        "Gut"
+   1.49 : light   12px /travel-weather        span.rounded-full.px-2.5.py-1.text-xs            "Gut · 55"
+   1.62 : light   14px /weather-map           span                                             "18°"
+   1.82 : light   11px /beach-weather         span.inline-flex.shrink-0.items-center.gap-1     "10"
+   1.85 : dark    12px /mountains             span.mx-1.5.opacity-40                           "/"
+   1.89 : dark    12px /travel-weather        span.opacity-40                                  "·"
+   1.92 : light   12px /mountains             span.mx-1.5.opacity-40                           "/"
+   1.94 : light   14px /long-range-forecast   button.mt-3.inline-flex.items-center.gap-1.5     "Mit KI verfeinern"
+   1.95 : light   12px /travel-weather        span.opacity-40                                  "·"
+   1.97 : light   14px /weather-map           span                                             "31°"
+   1.98 : light   18px /travel-weather        span.absolute.font-bold.tabular-nums.tracking-ti "49"
+   1.98 : light   11px /travel-weather        div.text-[11px].font-medium.tracking-wide        "Mäßig"
+   2.07 : light   11px /beach-weather         span.inline-flex.shrink-0.items-center.gap-1     "10"
+   2.08 : light   12px /travel-weather        span.rounded-full.px-2.5.py-1.text-xs            "Sehr gut · 76"
+   2.17 : light   11px /beach-weather         span.inline-flex.shrink-0.items-center.gap-1     "10"
+   2.21 : light   12px /travel-weather        span.rounded-full.px-2.5.py-1.text-xs            "Ausgezeichnet · 100"
+   2.24 : light   11px /beach-weather         span.inline-flex.shrink-0.items-center.gap-1     "10"
+   2.28 : dark    12px /travel-weather        span.grid.size-7.shrink-0.place-items-center     "1"
+   2.33 : light   14px /weather-map           a.group.animate-rise.relative.flex               "Vergleich"
+   2.46 : light   14px /weather-map-forecast  button.relative.rounded-xl.px-3.5.py-1.5         "Morgen"
+   2.56 : light   11px /beach-weather         span.inline-flex.shrink-0.items-center.gap-1     "10"
+   2.69 : light   14px /weather-map           span                                             "41°"
+   2.72 : light   12px /travel-weather        span.rounded-full.px-2.5.py-1.text-xs            "Mäßig · 36"
+   3.06 : light   11px /beach-weather         span.inline-flex.shrink-0.items-center.gap-1     "10"
+   3.11 : dark    14px /weather-map-forecast  button.relative.rounded-xl.px-3.5.py-1.5         "Morgen"
+   3.51 : light   14px /weather-map-forecast  button.relative.rounded-xl.px-3.5.py-1.5         "Heute"
+   3.65 : light   12px /travel-weather        span.rounded-full.px-2.5.py-1.text-xs            "Schlecht · 32"
+   4.36 : light   12px /weather-map           span.block.text-xs.font-semibold.uppercase       "Overlays"
+   4.36 : dark     9px /long-range-forecast   span.rounded-md.px-1.5.py-0.5.text-[9px]         "auto"
+
+Eindeutige zu kleine Ziele: 237
+  27x16 /air-quality           a.transition.hover:text-ink                              "Start"
+  31x16 /ski-weather           a.inline-block.transition.duration-200.hover:translate-x "Cities"
+  25x20 /ski-weather           a.inline-block.text-ink-soft.transition.duration-200     "Italy"
+  32x16 /beach-weather         a.transition.hover:text-ink                              "Home"
+  27x20 /ski-weather           a.inline-block.text-ink-soft.transition.duration-200     "Italy"
+  36x16 /                      a.inline-block.transition.duration-200.hover:translate-x "Städte"
+  29x20 /beach-weather         a.inline-block.text-ink-soft.transition.duration-200     "India"
+  31x20 /ski-weather           a.inline-block.text-ink-soft.transition.duration-200     "India"
+  39x16 /ski-weather           a.inline-block.transition.duration-200.hover:translate-x "Imprint"
+  40x16 /ski-weather           a.inline-block.transition.duration-200.hover:translate-x "Privacy"
+  34x20 /ski-weather           a.inline-block.text-ink-soft.transition.duration-200     "Spain"
+  43x16 /                      a.inline-block.transition.duration-200.hover:translate-x "Kontakt"
+  44x16 /ski-weather           a.inline-block.transition.duration-200.hover:translate-x "Contact"
+  36x20 /                      a.inline-block.text-ink-soft.transition.duration-200     "Türkei"
+  37x20 /beach-weather         a.inline-block.text-ink-soft.transition.duration-200     "Japan"
+  38x20 /                      a.inline-block.text-ink-soft.transition.duration-200     "Türkei"
+  39x20 /                      a.inline-block.text-ink-soft.transition.duration-200     "Indien"
+  40x20 /ski-weather           a.inline-block.text-ink-soft.transition.duration-200     "France"
+  50x16 /ski-weather           a.inline-block.transition.duration-200.hover:translate-x "Compare"
+  51x16 /                      a.inline-block.transition.duration-200.hover:translate-x "Vergleich"
+  41x20 /ski-weather           a.inline-block.text-ink-soft.transition.duration-200     "Poland"
+  42x20 /ski-weather           a.inline-block.text-ink-soft.transition.duration-200     "Austria"
+  53x16 /ski-weather           a.transition.hover:text-ink                              "Startseite"
+  44x20 /beach-weather         a.inline-block.text-ink-soft.transition.duration-200     "France"
+  45x20 /ski-weather           a.inline-block.text-ink-soft.transition.duration-200     "Canada"

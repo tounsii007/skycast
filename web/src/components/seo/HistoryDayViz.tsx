@@ -6,7 +6,7 @@
 // + bare HTML table. Server view passes serializable numbers + PRE-LOCALIZED labels only
 // (no i18n here); colours come from the shared tempColor ramp imported client-side.
 import { m as motion, useReducedMotion } from "framer-motion";
-import { tempColor } from "@/lib/units";
+import { tempColor, tempInk } from "@/lib/units";
 
 export type StripDay = { label: string; high: number; low: number; highLabel: string; focus: boolean };
 
@@ -69,8 +69,8 @@ export function HistoryDayViz({ condIcon, condLabel, high, low, highLabel, lowLa
             <span className="absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-[var(--color-bg-soft)]" style={{ left: pct(high), background: tempColor(high) }} />
           </div>
           <div className="mt-2 flex justify-between text-xs">
-            <span><span className="text-ink-dim">{labels.low} </span><span className="tnum font-semibold" style={{ color: tempColor(low) }}>{lowLabel}</span></span>
-            <span><span className="text-ink-dim">{labels.high} </span><span className="tnum font-semibold" style={{ color: tempColor(high) }}>{highLabel}</span></span>
+            <span><span className="text-ink-dim">{labels.low} </span><span className="tnum font-semibold" style={{ color: tempInk(low) }}>{lowLabel}</span></span>
+            <span><span className="text-ink-dim">{labels.high} </span><span className="tnum font-semibold" style={{ color: tempInk(high) }}>{highLabel}</span></span>
           </div>
         </div>
       </section>

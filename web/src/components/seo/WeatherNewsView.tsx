@@ -489,8 +489,8 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-        <Link href={prefix || "/"} className="transition hover:text-ink">{p("news.crumbHome")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{p("news.crumbHome")}</Link>
+        <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{p("news.crumb")}</span>
       </nav>
 

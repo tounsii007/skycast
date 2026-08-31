@@ -90,10 +90,10 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
 
   const crumb = (
     <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-      <Link href={prefix || "/"} className="transition hover:text-ink">{p("outdoor.home")}</Link>
-      <span className="mx-1.5 opacity-40">/</span>
-      <Link href={`${prefix}${basePath}`} className="transition hover:text-ink">{cityName}</Link>
-      <span className="mx-1.5 opacity-40">/</span>
+      <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{p("outdoor.home")}</Link>
+      <span className="mx-1.5">/</span>
+      <Link href={`${prefix}${basePath}`} className="inline-flex min-h-6 items-center transition hover:text-ink">{cityName}</Link>
+      <span className="mx-1.5">/</span>
       <span className="text-ink-soft">{p("outdoor.crumb")}</span>
     </nav>
   );

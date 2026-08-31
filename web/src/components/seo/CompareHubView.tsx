@@ -29,12 +29,12 @@ const tokenFor = (name: string, cc: string): string => {
 };
 
 const DIMS: Array<{ icon: LucideIcon; label: string; desc: string; accent: string }> = [
-  { icon: Thermometer, label: "cmp.dimTemp", desc: "cmp.dimTempD", accent: "#ff8f6b" },
-  { icon: CloudRain, label: "cmp.dimPrecip", desc: "cmp.dimPrecipD", accent: "#4aa3ff" },
-  { icon: Sun, label: "cmp.dimSun", desc: "cmp.dimSunD", accent: "#ffd24a" },
-  { icon: Droplets, label: "cmp.dimHumidity", desc: "cmp.dimHumidityD", accent: "#5ad1b3" },
-  { icon: CalendarCheck, label: "cmp.dimBestTime", desc: "cmp.dimBestTimeD", accent: "#9a7bff" },
-  { icon: CalendarDays, label: "cmp.dimMonthly", desc: "cmp.dimMonthlyD", accent: "#56b4e9" },
+  { icon: Thermometer, label: "cmp.dimTemp", desc: "cmp.dimTempD", accent: "var(--color-hot)" },
+  { icon: CloudRain, label: "cmp.dimPrecip", desc: "cmp.dimPrecipD", accent: "var(--color-azure)" },
+  { icon: Sun, label: "cmp.dimSun", desc: "cmp.dimSunD", accent: "var(--color-mod)" },
+  { icon: Droplets, label: "cmp.dimHumidity", desc: "cmp.dimHumidityD", accent: "var(--color-teal)" },
+  { icon: CalendarCheck, label: "cmp.dimBestTime", desc: "cmp.dimBestTimeD", accent: "var(--color-accent)" },
+  { icon: CalendarDays, label: "cmp.dimMonthly", desc: "cmp.dimMonthlyD", accent: "var(--color-cold)" },
 ];
 const CAT_LABEL: Record<string, string> = { rivals: "cmp.catRivals", holiday: "cmp.catHoliday", capitals: "cmp.catCapitals" };
 
@@ -81,7 +81,7 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
 
       <header>
         <div className="flex items-center gap-3">
-          <span className="grid size-11 shrink-0 place-items-center rounded-2xl" style={{ background: "#9a7bff1f", color: "#9a7bff" }}>
+          <span className="grid size-11 shrink-0 place-items-center rounded-2xl" style={{ background: "color-mix(in srgb, var(--color-accent) 12%, transparent)", color: "var(--color-accent)" }}>
             <Scale className="size-6" aria-hidden="true" />
           </span>
           <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("cmp.h1")}</h1>
@@ -90,9 +90,9 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
       </header>
 
       {/* Compare-your-location CTA */}
-      <div className="flex flex-col items-start gap-3 rounded-3xl p-5 sm:flex-row sm:items-center sm:justify-between" style={{ background: "linear-gradient(135deg, #9a7bff28, #9a7bff10)", border: "1px solid #9a7bff40" }}>
+      <div className="flex flex-col items-start gap-3 rounded-3xl p-5 sm:flex-row sm:items-center sm:justify-between" style={{ background: "linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 16%, transparent), color-mix(in srgb, var(--color-accent) 6%, transparent))", border: "1px solid color-mix(in srgb, var(--color-accent) 25%, transparent)" }}>
         <div>
-          <h2 className="flex items-center gap-2 text-base font-semibold text-ink"><MapPin className="size-4" style={{ color: "#9a7bff" }} aria-hidden="true" />{t("cmp.ctaTitle")}</h2>
+          <h2 className="flex items-center gap-2 text-base font-semibold text-ink"><MapPin className="size-4" style={{ color: "var(--color-accent)" }} aria-hidden="true" />{t("cmp.ctaTitle")}</h2>
           <p className="mt-1 text-sm text-ink-soft">{t("cmp.ctaText")}</p>
         </div>
         <button type="button" onClick={compareMyCity} disabled={busy} className="shrink-0 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-60">

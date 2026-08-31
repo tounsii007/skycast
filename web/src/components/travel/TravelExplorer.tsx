@@ -32,7 +32,7 @@ import type { CurrentBrief } from "@/lib/open-meteo";
 import type { GeoPlace } from "@/lib/types";
 import { ACCENTS, tint } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
-import { fmtNum, fmtSpeed, fmtTemp, speedUnit, tempColor } from "@/lib/units";
+import { fmtNum, fmtSpeed, fmtTemp, speedUnit, tempColor, tempInk } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -225,23 +225,23 @@ const CATS: CatDef[] = [
 // rather than a wall of grey. Animations stay subtle and are disabled under
 // prefers-reduced-motion (globals.css).
 const CAT_ICON_CLASS: Record<Cat, string> = {
-  nearby: "text-[#4cc9ff]",
-  cities: "text-[#9fb2d0]",
-  middleEast: "text-[#ffd24c] animate-spin-slow",
-  africa: "text-[#ff9f43]",
-  asia: "text-[#2dd4bf]",
-  hottest: "text-[#ff5d6c] animate-flicker",
-  coldest: "text-[#6fd6ff] animate-spin-gentle",
-  warnings: "text-[#ffb24c]",
-  party: "text-[#b06cff] animate-wiggle",
-  beaches: "text-[#4cc9ff] animate-bob",
-  islands: "text-[#38e08a]",
-  ski: "text-[#9fdcff] animate-spin-gentle",
-  mountains: "text-[#9bb0c9]",
-  historic: "text-[#ffd24c]",
-  lake: "text-[#6fd6ff]",
-  worldcup: "text-[#ffd24c]",
-  industrial: "text-[#9fb2d0]",
+  nearby: "text-info",
+  cities: "text-ink-soft",
+  middleEast: "text-mod animate-spin-slow",
+  africa: "text-warn",
+  asia: "text-teal",
+  hottest: "text-bad animate-flicker",
+  coldest: "text-cold animate-spin-gentle",
+  warnings: "text-warn",
+  party: "text-extreme animate-wiggle",
+  beaches: "text-info animate-bob",
+  islands: "text-good",
+  ski: "text-cold animate-spin-gentle",
+  mountains: "text-ink-soft",
+  historic: "text-mod",
+  lake: "text-cold",
+  worldcup: "text-mod",
+  industrial: "text-ink-soft",
 };
 
 // `lang` (optional): the localized /<lang>/travel-weather route passes it. When set, the tab bar and
@@ -499,7 +499,7 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
                   selected
                     ? "bg-brand/20 text-brand ring-1 ring-brand/40"
                     : disabled
-                      ? "cursor-not-allowed bg-veil text-ink-dim/50"
+                      ? "cursor-not-allowed bg-veil text-ink-dim"
                       : "bg-veil text-ink-soft hover:bg-veil hover:text-ink"
                 }`}
               >
@@ -546,12 +546,12 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
             Ø <span className="tnum text-sm font-semibold" style={{ color: scoreLabel(summary.avg).color }}>{fmtNum(summary.avg, tag)}</span>
           </span>
           <span className="flex min-w-0 items-center gap-1.5">
-            <Flame className="size-4 shrink-0 text-[#ff5d6c]" aria-hidden="true" />
+            <Flame className="size-4 shrink-0 text-bad" aria-hidden="true" />
             <span className="truncate font-medium text-ink-soft">{localizedCity(summary.hot.dest.name, code)}</span>
             <span className="tnum shrink-0 font-semibold text-ink">{fmtTemp(summary.hot.brief.temperature, units, true, tag)}</span>
           </span>
           <span className="flex min-w-0 items-center gap-1.5">
-            <Snowflake className="size-4 shrink-0 text-[#6fd6ff]" aria-hidden="true" />
+            <Snowflake className="size-4 shrink-0 text-cold" aria-hidden="true" />
             <span className="truncate font-medium text-ink-soft">{localizedCity(summary.cold.dest.name, code)}</span>
             <span className="tnum shrink-0 font-semibold text-ink">{fmtTemp(summary.cold.brief.temperature, units, true, tag)}</span>
           </span>
@@ -651,7 +651,7 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
                       )}
                       <div className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-ink-dim">
                         <span className="[overflow-wrap:anywhere]">{localizedCountry(r.dest.countryCode, code, r.dest.country)}</span>
-                        <span className="opacity-40">·</span>
+                        <span className="text-ink-dim">·</span>
                         <Clock className="size-3 shrink-0" aria-hidden="true" />
                         <LocalClock timezone={r.brief.timezone} tag={tag} />
                       </div>
@@ -682,7 +682,7 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
                         // The temperature is already the hero on the left, so the
                         // Hottest/Coldest badge shows only its rating word — no
                         // duplicate number.
-                        <div className="text-lg font-semibold" style={{ color: tempColor(r.brief.temperature) }}>
+                        <div className="text-lg font-semibold" style={{ color: tempInk(r.brief.temperature) }}>
                           {t(tempBadgeKey(r.brief.temperature, active.key))}
                         </div>
                       ) : active.warnBadge && warn ? (

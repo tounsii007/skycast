@@ -88,7 +88,7 @@ export function AdblockNotice() {
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold text-ink">{t.title}</p>
             <p className="mt-1 text-xs leading-relaxed text-ink-soft">{t.body}</p>
-            {showHow && <p className="mt-2 text-xs leading-relaxed text-ink-soft/90">{t.howBody}</p>}
+            {showHow && <p className="mt-2 text-xs leading-relaxed text-ink-soft">{t.howBody}</p>}
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <button
                 type="button"

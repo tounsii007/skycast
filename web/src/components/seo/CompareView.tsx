@@ -321,8 +321,8 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
         {isWinner && (
           <>
             <span className="pointer-events-none absolute inset-x-0 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${col}, transparent)` }} aria-hidden="true" />
-            <span className="absolute -top-2.5 left-1/2 grid size-5 -translate-x-1/2 place-items-center rounded-full bg-[#f5c451] shadow-[0_0_12px_#f5c45199]" aria-hidden="true">
-              <Crown className="size-3 text-[#3a2a05]" />
+            <span className="absolute -top-2.5 left-1/2 grid size-5 -translate-x-1/2 place-items-center rounded-full" style={{ background: "var(--color-medal-gold)", boxShadow: "0 0 12px color-mix(in srgb, var(--color-medal-gold) 60%, transparent)" }} aria-hidden="true">
+              <Crown className="size-3 text-on-gold" />
             </span>
           </>
         )}
@@ -349,8 +349,8 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
   return (
     <div className="space-y-5 pb-6">
       <nav className="text-xs text-ink-dim" aria-label={t("lbl.breadcrumb")}>
-        <Link href="/" className="transition hover:text-ink">{t("ev.home")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
+        <Link href="/" className="inline-flex min-h-6 items-center transition hover:text-ink">{t("ev.home")}</Link>
+        <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{aName} vs {bName}</span>
       </nav>
 
@@ -410,7 +410,7 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
                 transition={{ delay: reduce ? 0 : Math.min(i * 0.04, 0.32), duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
               >
                 <div className="mb-1.5 flex items-center gap-2 px-1 text-[11px] uppercase tracking-wide text-ink-dim">
-                  <r.icon className="size-3.5 shrink-0 text-ink-dim/80" aria-hidden="true" />
+                  <r.icon className="size-3.5 shrink-0 text-ink-dim" aria-hidden="true" />
                   {r.label}
                 </div>
                 <div className="flex items-center gap-2.5">
@@ -439,7 +439,7 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
                       />
                     </span>
                   ) : (
-                    <span className="shrink-0 px-2 text-[10px] uppercase tracking-wide text-ink-dim/60">vs</span>
+                    <span className="shrink-0 px-2 text-[10px] uppercase tracking-wide text-ink-dim">vs</span>
                   )}
                   <span className={valCls(r.bHot, r.better === "b")} style={valColor(r.bHot, r.better === "b") ? { color: valColor(r.bHot, r.better === "b") } : undefined}>{r.b}</span>
                 </div>
@@ -498,7 +498,7 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
               {rows.map((r) => (
                 <div key={r.label} className="flex items-center gap-2 text-sm">
                   <span className={`w-20 text-right tnum ${r.aw ? "font-semibold text-good" : "text-ink-soft"}`}>{r.av}</span>
-                  <span className="flex-1 text-center text-[10px] uppercase tracking-wide text-ink-dim/80">{r.label}</span>
+                  <span className="flex-1 text-center text-[10px] uppercase tracking-wide text-ink-dim">{r.label}</span>
                   <span className={`w-20 tnum ${r.bw ? "font-semibold text-good" : "text-ink-soft"}`}>{r.bv}</span>
                 </div>
               ))}

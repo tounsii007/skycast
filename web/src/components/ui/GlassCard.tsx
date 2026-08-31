@@ -73,9 +73,20 @@ export function GlassCard({
  * Styling routes through the shared `.eyebrow` utility so every uppercase
  * caption across the app shares one casing + letter-spacing.
  */
+/**
+ * Die Rubriken-Beschriftung einer Karte.
+ *
+ * Vorgabe ist `h2`, nicht `h3`. Diese Karten sind die Abschnitte EINER Ansicht und stehen
+ * damit genau eine Ebene unter deren H1 — mit `h3` sprang die Gliederung von h1 direkt auf h3.
+ * Am 31.08.2026 auf /weather-copilot, /hourly-weather und /long-range-forecast gemessen; ein
+ * Screenreader liest daraus eine Zwischenebene, die es nicht gibt.
+ *
+ * Sitzt eine Karte wirklich INNERHALB eines Abschnitts, der schon eine h2 trägt, gibt der
+ * Aufrufer die Ebene über `as` ausdrücklich an.
+ */
 export function CardLabel({
   children,
-  as: Tag = "h3",
+  as: Tag = "h2",
   className,
 }: {
   children: ReactNode;

@@ -2,7 +2,7 @@ import type { UnitSystem, Units } from "./types";
 import { AQI_LABELS, UV_LABELS } from "./weather-i18n";
 import { stableCalendarTag, clockOptions } from "./intl-cache";
 import { uvBandIndexOf } from "./weather/uv-scale";
-import { ACCENTS } from "./colors";
+import { ACCENTS, inkSafe } from "./colors";
 
 // The AQI / UV band ramps, as THEME TOKENS rather than raw hex.
 //
@@ -369,6 +369,15 @@ function mix(a: [number, number, number], b: [number, number, number], t: number
   const g = Math.round(a[1] + (b[1] - a[1]) * t);
   const bl = Math.round(a[2] + (b[2] - a[2]) * t);
   return `rgb(${r}, ${g}, ${bl})`;
+}
+
+/**
+ * Dieselbe Rampenfarbe, aber als TEXT lesbar — im hellen Modus nachgedunkelt, im dunklen
+ * unverändert (siehe inkSafe in lib/colors.ts). ÜBERALL zu benutzen, wo eine Temperatur als
+ * Zahl eingefärbt wird; `tempColor` bleibt für Balken, Verläufe und die Heatmap.
+ */
+export function tempInk(celsius: number): string {
+  return inkSafe(tempColor(celsius));
 }
 
 // Color along a cool→warm ramp for a given °C, used by temperature bars.

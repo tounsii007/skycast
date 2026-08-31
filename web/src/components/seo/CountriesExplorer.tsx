@@ -223,16 +223,16 @@ export function CountriesExplorer({ countries, temps, lang, ssr }: { countries: 
   return (
     <div className="space-y-5 pb-6">
       <nav className="text-xs text-ink-dim" aria-label={t("lbl.breadcrumb")}>
-        <Link href="/" className="transition hover:text-ink">{t("ev.home")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
+        <Link href="/" className="inline-flex min-h-6 items-center transition hover:text-ink">{t("ev.home")}</Link>
+        <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{t("ctry.title")}</span>
       </nav>
 
       <header className="relative overflow-hidden rounded-3xl glass p-5 sm:p-6">
-        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(120% 150% at 100% 0%, #4aa3ff26, transparent 60%), linear-gradient(135deg, #5ad1b31f, transparent 55%)" }} />
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[3px]" style={{ background: "linear-gradient(90deg, #4aa3ff, #5ad1b3)" }} />
+        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(120% 150% at 100% 0%, color-mix(in srgb, var(--color-azure) 15%, transparent), transparent 60%), linear-gradient(135deg, color-mix(in srgb, var(--color-teal) 12%, transparent), transparent 55%)" }} />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[3px]" style={{ background: "linear-gradient(90deg, var(--color-azure), var(--color-teal))" }} />
         <div className="relative flex items-center gap-3">
-          <span className="grid size-11 shrink-0 place-items-center rounded-2xl ring-1 ring-veil-strong" style={{ background: "#4aa3ff1f", color: "#4aa3ff" }}>
+          <span className="grid size-11 shrink-0 place-items-center rounded-2xl ring-1 ring-veil-strong" style={{ background: "color-mix(in srgb, var(--color-azure) 12%, transparent)", color: "var(--color-azure)" }}>
             <Globe className="size-6" aria-hidden="true" />
           </span>
           <div>
@@ -369,7 +369,7 @@ export function CountriesExplorer({ countries, temps, lang, ssr }: { countries: 
                     )}
                     <span className="tnum flex items-baseline gap-0.5 text-xs" aria-label={`${fmtTemp(temp.max, units, true, tag)} / ${fmtTemp(temp.min, units, true, tag)}`}>
                       <span className={hotCls("font-semibold text-hot", temp.max)} style={hotStyle(temp.max)}>{fmtTemp(temp.max, units, false, tag)}°</span>
-                      <span className="text-ink-dim/50">/</span>
+                      <span className="text-ink-dim">/</span>
                       <span className="text-cold">{fmtTemp(temp.min, units, false, tag)}°</span>
                     </span>
                   </span>

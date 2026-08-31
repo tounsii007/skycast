@@ -63,6 +63,15 @@
   --color-brand-2: #6c8cff;
   --color-accent: #8b7bff;
 
+  /* Schriftfarbe AUF einer vollflächigen Marken- bzw. Medaillenfläche (der aktive Chip der
+     Tagesauswahl, der Copilot-Sendeknopf, die Krone der Vergleichs-Karte). Das stand als
+     festes #06122a bzw. #3a2a05 in den Komponenten — richtig für den dunklen Modus, wo
+     `brand` ein helles Cyan ist. Im hellen Modus ist `brand` ein DUNKLES Blau (#0a5a8c),
+     also lag dunkle Schrift auf dunklem Grund: 2,46:1 gemessen am 31.08.2026. Als eigenes
+     Token kippt die Schriftfarbe mit der Fläche. */
+  --color-on-brand: #06122a;
+  --color-on-gold: #3a2a05;
+
   --color-good: #38e08a;
   --color-mod: #ffd24c;
   --color-warn: #ff9f43;
@@ -79,6 +88,11 @@
   --color-extreme: #b06cff;
   --color-m-wind: #22d3ee;
   --color-m-neutral: #e6edfb;
+  /* Mittelblau der Verzeichnis-/Hub-Kacheln. Stand bis v1.24.14 als rohes #4aa3ff in
+     ~20 Komponenten (CitiesDirectory, CompareHubView, CountriesExplorer, MapLayerView,
+     BeachView …) — also in KEINEM Theme umschaltbar, und im hellen Modus mit 2,56:1
+     gemessen. Als Token flippt es mit; die Ratsche steht in contrast-light.test.ts. */
+  --color-azure: #4aa3ff;
 
   /* AQI band 6 ("Hazardous", > 300). It sat as a raw hex in units.ts, which meant it — and the
      whole AQI/UV colour array with it — never flipped with the theme: the AQI badge painted
@@ -106,6 +120,11 @@
      day, cyan in rain, …). Defaults to the brand cyan so anything that reads it
      before the shell mounts (or with no forecast) stays on-brand. */
   --accent-now: var(--color-brand);
+
+  /* Glas-Weichzeichner als Variable — siehe die Begründung über `@utility glass`. */
+  --glass-blur: blur(22px) saturate(140%);
+  --glass-blur-strong: blur(26px) saturate(150%);
+  --glass-blur-tile: blur(8px);
 
   /* Keyboard focus ring — deliberately NOT the weather-reactive --accent-now: on a clear
      day that resolves to the heatmap gold (#ffd24c), which fails the 3:1 focus-indicator
@@ -149,30 +168,41 @@ html[data-theme="light"] {
   --color-menu: rgba(252, 253, 255, 0.97);
 
   --color-brand: #0a5a8c;
-  --color-brand-2: #3d5ce0;
-  --color-accent: #6a4fe0;
+  /* Helle Marken-/Medaillenflächen sind DUNKEL — die Schrift darauf muss weiß sein. */
+  --color-on-brand: #ffffff;
+  --color-on-gold: #ffffff;
+  --color-brand-2: #3b58d8;
+  --color-accent: #664cd8;
 
   /* Status/accent tones are darkened until they clear AA (4.5:1) as SMALL TEXT
      bare on the light glass — including over the worst-case heatmap yellow
      (#ffd24c, the same backdrop the dark theme guards against). Pinned by
-     src/test/contrast-light.test.ts. */
-  --color-good: #0b7d4b;
-  --color-mod: #856600;
-  --color-warn: #a4540c;
-  --color-bad: #c53147;
-  --color-cold: #0b719f;
-  --color-hot: #bd4a1e;
+     src/test/contrast-light.test.ts.
+     Am 31.08.2026 nachgemessen und ein zweites Mal nachgedunkelt: die Ratsche kannte
+     nur die beiden GLAS-Flächen, nicht die VERSENKTE (`--color-panel-inset` direkt auf
+     dem Seitenhintergrund, rgb(223,229,240)) — genau die Fläche, auf der die Rubriken-
+     Beschriftungen und die Segment-Chips sitzen. Dort lag ein ganzes Bündel Token bei
+     4,25–4,38:1, also knapp unter der Schwelle. Die Korrektur ist wenige Prozent
+     Helligkeit und optisch nicht zu sehen; die versenkte Fläche steht jetzt mit in der
+     Ratsche. */
+  --color-good: #097345;
+  --color-mod: #7e6000;
+  --color-warn: #9d500b;
+  --color-bad: #bb2e43;
+  --color-cold: #0a6b98;
+  --color-hot: #ac431a;
   /* Extended accents darkened to clear AA (4.5:1) bare on light glass, incl. the
      worst-case heatmap yellow — same contract as the status ramp above; the
      neutral metric tone flips near-white → near-black. Pinned by
      src/test/contrast-light.test.ts. */
   --color-info: #0a6a97;
-  --color-teal: #0f7d68;
+  --color-teal: #0d725f;
   --color-extreme: #6a2bc2;
   --color-m-wind: #0a6a97;
   --color-m-neutral: #3c4a6b;
+  --color-azure: #2c67a5;
   --color-hazard: #a81d3f;
-  --color-medal-gold: #8a6100;
+  --color-medal-gold: #855d00;
   --color-medal-silver: #4a5568;
   --color-medal-bronze: #8a4a1c;
 }
@@ -321,14 +351,25 @@ body {
    over the translucent panel so light reads as falling from above; the
    box-shadow carries BOTH a top inset highlight AND a bottom inset dark edge so
    the card has two believable edges; a faint static grain (see `.glass::after`)
-   kills gradient banding. `backdrop-filter` is unchanged for perf. */
+   kills gradient banding.
+
+   HIER STEHT KEIN `-webkit-backdrop-filter`, UND DAS IST ABSICHT. Schreibt man die
+   `-webkit-`-Zeile von Hand dazu, fasst Lightning CSS (Tailwind v4) beide zu EINER Eigenschaft
+   zusammen und gibt — bei JEDER Zielbrowser-Angabe, auch „nur Chrome" — ausschließlich die
+   `-webkit-`-Form aus. Chrome hat diesen Alias aber entfernt: `CSS.supports(
+   '-webkit-backdrop-filter','blur(2px)')` ist dort false. In der ausgelieferten Datei stand
+   damit eine Regel, die kein heutiger Browser mehr versteht — gemessen am 31.08.2026 hatte
+   JEDE Glasfläche der App (Karten, Kopfzeile, untere Navigationsleiste) den Weichzeichner
+   verloren. Das ist die Ursache hinter „die Karten wirken ausgewaschen" im hellen Modus und
+   hinter „die untere Leiste lässt Werte durchscheinen". Lässt man nur die Standard-Eigenschaft
+   stehen, ergänzt Lightning CSS die `-webkit-`-Form selbst und BEHÄLT die Standardform.
+   Der Wächter dagegen: src/test/glass-backdrop.test.ts. */
 @utility glass {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 30%),
     var(--color-panel);
   border: 1px solid var(--color-border);
-  backdrop-filter: blur(22px) saturate(140%);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: var(--glass-blur);
   box-shadow:
     0 1px 0 0 rgba(255, 255, 255, 0.06) inset,
     0 -1px 0 0 rgba(0, 0, 0, 0.4) inset,
@@ -340,8 +381,7 @@ body {
     linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 32%),
     var(--color-panel-strong);
   border: 1px solid var(--color-border-strong);
-  backdrop-filter: blur(26px) saturate(150%);
-  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  backdrop-filter: var(--glass-blur-strong);
   box-shadow:
     0 1px 0 0 rgba(255, 255, 255, 0.08) inset,
     0 -1px 0 0 rgba(0, 0, 0, 0.45) inset,
@@ -360,8 +400,7 @@ body {
   border-radius: 1rem;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.022) 46%);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: var(--glass-blur-tile);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.09),
     0 12px 32px -20px rgba(2, 6, 16, 0.85);
@@ -876,6 +915,30 @@ button.inset-surface:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Navigations-Fortschrittsleiste (components/shell/NavProgress).
+
+   Die Navigationselemente laufen mit `prefetch={false}`, also beginnt beim Tippen eine
+   Server-Anfrage, bevor sich irgendetwas ändert — am 31.08.2026 gemessen bis zu sieben
+   Sekunden ohne jede Rückmeldung. Der Balken ist bewusst KEIN echter Fortschritt (den kennt
+   niemand), sondern eine gleichmäßige Bewegung: „die App arbeitet".
+
+   Unter reduzierter Bewegung steht statt der Bewegung ein ruhiger, voll ausgefüllter Balken.
+   Der globale Block darüber setzt nur `animation-*` und `transition-*` mit !important, also
+   greifen `width` und `transform` hier ganz normal. */
+@keyframes nav-progress {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(320%); }
+}
+.nav-progress {
+  animation: nav-progress 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-progress {
+    width: 100%;
+    transform: none;
   }
 }
 

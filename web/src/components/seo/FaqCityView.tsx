@@ -104,10 +104,10 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-        <Link href={prefix || "/"} className="transition hover:text-ink">{s("home")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
-        <Link href={weatherHref} className="transition hover:text-ink">{cityLoc}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{s("home")}</Link>
+        <span className="mx-1.5">/</span>
+        <Link href={weatherHref} className="inline-flex min-h-6 items-center transition hover:text-ink">{cityLoc}</Link>
+        <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{s("crumb")}</span>
       </nav>
 

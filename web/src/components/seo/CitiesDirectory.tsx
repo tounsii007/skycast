@@ -46,13 +46,13 @@ export interface DirGroup {
 // A dezent per-continent accent so the country cards feel alive and differ at a glance
 // (instead of 50 identical panels). Ordered so overlapping regions resolve to one hue.
 function accentFor(cc: string): string {
-  if (inRegion(cc, "europe")) return "#4aa3ff";
-  if (inRegion(cc, "americas")) return "#5ad1b3";
-  if (inRegion(cc, "oceania")) return "#56b4e9";
-  if (inRegion(cc, "arab")) return "#e0a83a";
-  if (inRegion(cc, "asia")) return "#9a7bff";
-  if (inRegion(cc, "africa")) return "#ff8f6b";
-  return "#4aa3ff";
+  if (inRegion(cc, "europe")) return "var(--color-azure)";
+  if (inRegion(cc, "americas")) return "var(--color-teal)";
+  if (inRegion(cc, "oceania")) return "var(--color-cold)";
+  if (inRegion(cc, "arab")) return "var(--color-mod)";
+  if (inRegion(cc, "asia")) return "var(--color-accent)";
+  if (inRegion(cc, "africa")) return "var(--color-hot)";
+  return "var(--color-azure)";
 }
 
 const REGIONS: Array<{ key: TravelRegion; labelKey: string }> = [
@@ -203,7 +203,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
 
       <header>
         <div className="flex items-center gap-3">
-          <span className="grid size-11 shrink-0 place-items-center rounded-2xl" style={{ background: "#4aa3ff1f", color: "#4aa3ff" }}>
+          <span className="grid size-11 shrink-0 place-items-center rounded-2xl" style={{ background: "color-mix(in srgb, var(--color-azure) 12%, transparent)", color: "var(--color-azure)" }}>
             <Building2 className="size-6" aria-hidden="true" />
           </span>
           <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{h("dir.h1")}</h1>
@@ -266,7 +266,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
           {/* Cities near you */}
           {nearby.length > 0 && (
             <section className="rounded-3xl glass p-5" aria-label={h("dir.nearby")}>
-              <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><MapPin className="size-4" style={{ color: "#5ad1b3" }} aria-hidden="true" />{h("dir.nearby")}</h2>
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><MapPin className="size-4" style={{ color: "var(--color-teal)" }} aria-hidden="true" />{h("dir.nearby")}</h2>
               <div className="mt-3 flex flex-wrap gap-2">
                 {nearby.map((c) => <CityChip key={`nb-${c.cc}-${c.slug}`} city={c} code={code} prefix={seoPrefix} />)}
               </div>
@@ -276,7 +276,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
           {/* Recently viewed + favorites */}
           {favLinks.length > 0 && (
             <section className="rounded-3xl glass p-5" aria-label={t("nav.favorites")}>
-              <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><Star className="size-4" style={{ color: "#ffd24a" }} aria-hidden="true" />{t("nav.favorites")}</h2>
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><Star className="size-4" style={{ color: "var(--color-mod)" }} aria-hidden="true" />{t("nav.favorites")}</h2>
               <div className="mt-3 flex flex-wrap gap-2">
                 {favLinks.map((l) => (
                   <Link key={l.key} href={l.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{l.label}</Link>
@@ -286,7 +286,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
           )}
           {recentLinks.length > 0 && (
             <section className="rounded-3xl glass p-5" aria-label={h("dir.recent")}>
-              <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><Clock className="size-4" style={{ color: "#9a7bff" }} aria-hidden="true" />{h("dir.recent")}</h2>
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><Clock className="size-4" style={{ color: "var(--color-accent)" }} aria-hidden="true" />{h("dir.recent")}</h2>
               <div className="mt-3 flex flex-wrap gap-2">
                 {recentLinks.map((l) => (
                   <Link key={l.key} href={l.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{l.label}</Link>
@@ -300,7 +300,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
 
           {/* Popular cities */}
           <section className="rounded-3xl glass p-5" aria-label={h("dir.popular")}>
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><Star className="size-4" style={{ color: "#ff8f6b" }} aria-hidden="true" />{h("dir.popular")}</h2>
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><Star className="size-4" style={{ color: "var(--color-hot)" }} aria-hidden="true" />{h("dir.popular")}</h2>
             <div className="mt-3 flex flex-wrap gap-2">
               {popular.map((c) => (
                 <Link

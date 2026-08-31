@@ -131,9 +131,9 @@ export function TenDay() {
                   <span className="hidden w-3 shrink-0 justify-center @[340px]:flex" aria-hidden="true">
                     {i > 0 && Math.abs(d.tempMax - days[i - 1].tempMax) >= 1.5 ? (
                       d.tempMax > days[i - 1].tempMax ? (
-                        <ArrowUp className="size-3 text-[#ff8f6b]" />
+                        <ArrowUp className="size-3 text-[var(--color-hot)]" />
                       ) : (
-                        <ArrowDown className="size-3 text-[#6fb6ff]" />
+                        <ArrowDown className="size-3 text-[var(--color-cold)]" />
                       )
                     ) : null}
                   </span>

@@ -201,11 +201,14 @@ export function destinationId(name: string, lat: number, lon: number): number {
 
 /** A stable i18n KEY for the score band (resolve with t() at the call site). */
 export function scoreLabel(s: number): { label: string; color: string } {
-  if (s >= 80) return { label: "score.excellent", color: "#38e08a" };
-  if (s >= 65) return { label: "score.great", color: "#7ee06a" };
-  if (s >= 50) return { label: "score.good", color: "#ffd24c" };
-  if (s >= 35) return { label: "score.fair", color: "#ff9f43" };
-  return { label: "score.poor", color: "#ff5d6c" };
+  // Farben als Token, nicht als Hex — siehe scoreColor() in ExploreSection.tsx: die
+  // Literale hier waren die Dunkelmodus-Töne und standen im hellen Modus unverändert
+  // auf weißem Glas.
+  if (s >= 80) return { label: "score.excellent", color: "var(--color-good)" };
+  if (s >= 65) return { label: "score.great", color: "color-mix(in srgb, var(--color-good) 55%, var(--color-mod))" };
+  if (s >= 50) return { label: "score.good", color: "var(--color-mod)" };
+  if (s >= 35) return { label: "score.fair", color: "var(--color-warn)" };
+  return { label: "score.poor", color: "var(--color-bad)" };
 }
 
 /* ----------------------------- proximity ---------------------------------- */

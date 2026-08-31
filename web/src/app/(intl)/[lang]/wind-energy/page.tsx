@@ -51,8 +51,8 @@ export default async function LocalizedWindEnergyHubPage({ params }: Props) {
     <div className="pb-6">
       <ViewJsonLd view="windenergy" lang={lang} />
       <nav className="mb-2 text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
-        <Link href={`/${lang}/`} className="transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={`/${lang}/`} className="inline-flex min-h-6 items-center transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+        <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{ps(lang, "windenergy.breadcrumb")}</span>
       </nav>
       <ViewHero view="windenergy" eyebrow={ps(lang, "windenergy.breadcrumb")} title={ps(lang, "windenergy.hubH1")} summary={ps(lang, "windenergy.hubTagline")} />

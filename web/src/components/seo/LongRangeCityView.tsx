@@ -8,7 +8,7 @@ import { cityDataRobotsLang, citySecondaryIndexable, citySecondaryIndexableLang 
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { getClimateCached } from "@/lib/seo/climate-cached";
 import { buildLongRange } from "@/lib/long-range";
-import { tempColor, fmtNum } from "@/lib/units";
+import { fmtNum, tempColor, tempInk } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
@@ -153,10 +153,10 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-        <Link href={prefix || "/"} className="transition hover:text-ink">{s("home")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
-        <Link href={weatherHref} className="transition hover:text-ink">{cityLoc}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{s("home")}</Link>
+        <span className="mx-1.5">/</span>
+        <Link href={weatherHref} className="inline-flex min-h-6 items-center transition hover:text-ink">{cityLoc}</Link>
+        <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{s("crumb")}</span>
       </nav>
 
@@ -184,7 +184,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
               <div key={w.from} className="relative inset-surface overflow-hidden rounded-2xl px-3 py-3">
                 <span className="absolute inset-x-0 top-0 h-1" style={{ background: tempColor(w.normalMeanC) }} aria-hidden="true" />
                 <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{weekRange(w.from, w.to, bcp)}</dt>
-                <dd className="tnum mt-1 text-lg font-semibold" style={{ color: tempColor(w.normalMeanC) }}>{num(w.normalMeanC)} °C</dd>
+                <dd className="tnum mt-1 text-lg font-semibold" style={{ color: tempInk(w.normalMeanC) }}>{num(w.normalMeanC)} °C</dd>
                 <dd className="text-[10px] text-ink-dim">{s("outlookRain", { mm: num(w.normalPrecipMm) })}</dd>
               </div>
             ))}

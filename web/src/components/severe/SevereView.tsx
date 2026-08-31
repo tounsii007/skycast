@@ -244,7 +244,7 @@ function SeverityScale({ active, t }: { active: number; t: T }) {
             <div
               className={cn(
                 "mt-1 truncate text-center text-[9px] font-medium transition",
-                i === active ? "text-ink" : "text-ink-dim/60",
+                i === active ? "text-ink" : "text-ink-dim",
               )}
             >
               {t(`sev.tier.${tier}`)}

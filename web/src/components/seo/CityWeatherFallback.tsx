@@ -14,7 +14,7 @@ import { RefreshCw } from "lucide-react";
 import { getForecast } from "@/lib/open-meteo";
 import type { Forecast } from "@/lib/types";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
-import { compass, fmtNum, fmtZoned, localizeDigits, speedUnit, tempColor } from "@/lib/units";
+import { compass, fmtNum, fmtZoned, localizeDigits, speedUnit, tempColor, tempInk } from "@/lib/units";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { CityHourly } from "@/app/(en)/weather/[...slug]/CityHourly";
 import { Cloud, Droplets, Eye, Gauge, SunMedium, Thermometer, Wind } from "lucide-react";
@@ -192,7 +192,7 @@ export function CityWeatherFallback({
                     <span className="tnum flex items-center gap-1 text-xs text-brand"><Droplets className="size-3" aria-hidden="true" />{localizeDigits(String(round(d.precipitationProbability)), lang as never)}%</span>
                   )}
                   <span className="tnum w-16 shrink-0 text-right font-semibold">
-                    <span style={{ color: tempColor(d.tempMax) }}>{round(d.tempMax)}°</span>
+                    <span style={{ color: tempInk(d.tempMax) }}>{round(d.tempMax)}°</span>
                     <span className="text-ink-dim"> / {round(d.tempMin)}°</span>
                   </span>
                 </li>

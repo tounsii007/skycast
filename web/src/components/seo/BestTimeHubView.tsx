@@ -66,18 +66,18 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
   return (
     <div dir={dir} className="space-y-5 pb-6">
       <nav className="text-xs text-ink-dim" aria-label={seoDict(loc as PageLang).breadcrumb}>
-        <Link href={prefix ? `${prefix}/` : "/"} className="transition hover:text-ink">{t("home")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={prefix ? `${prefix}/` : "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{t("home")}</Link>
+        <span className="mx-1.5">/</span>
         <span className="capitalize text-ink-soft">{t("bt.crumb")}</span>
       </nav>
 
       {/* Hero: ruhiger Reise-/Saison-Farbverlauf mit H1 + Intro */}
       <header className="animate-rise relative overflow-hidden rounded-3xl ring-1 ring-white/10">
-        <div className="relative min-h-40 p-5 sm:p-6" style={{ background: "linear-gradient(135deg, #5ad1b333, #4aa3ff1f 45%, transparent)" }}>
-          <div className="pointer-events-none absolute -right-10 -top-10 size-56 rounded-full opacity-40 blur-3xl" style={{ background: "radial-gradient(circle, #5ad1b355, transparent 70%)" }} aria-hidden="true" />
+        <div className="relative min-h-40 p-5 sm:p-6" style={{ background: "linear-gradient(135deg, color-mix(in srgb, var(--color-teal) 20%, transparent), color-mix(in srgb, var(--color-azure) 12%, transparent) 45%, transparent)" }}>
+          <div className="pointer-events-none absolute -right-10 -top-10 size-56 rounded-full opacity-40 blur-3xl" style={{ background: "radial-gradient(circle, color-mix(in srgb, var(--color-teal) 33%, transparent), transparent 70%)" }} aria-hidden="true" />
           <div className="relative flex h-full flex-col justify-end gap-2">
             <div className="flex items-center gap-3">
-              <span className="grid size-11 shrink-0 place-items-center rounded-2xl ring-1 ring-white/15" style={{ background: "#5ad1b326", color: "#5ad1b3" }}>
+              <span className="grid size-11 shrink-0 place-items-center rounded-2xl ring-1 ring-white/15" style={{ background: "color-mix(in srgb, var(--color-teal) 15%, transparent)", color: "var(--color-teal)" }}>
                 <CalendarCheck className="size-6" aria-hidden="true" />
               </span>
               <h1 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t("bt.h1")}</h1>

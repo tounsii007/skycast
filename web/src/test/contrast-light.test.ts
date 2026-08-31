@@ -94,11 +94,18 @@ const HEATMAP_WORST: RGB = (() => {
   return hexToRgb(m[1]);
 })();
 
+// Die VERSENKTE Fläche: `--color-panel-inset` direkt auf dem Seitenhintergrund. Das ist
+// der Untergrund der Rubriken-Beschriftungen, Segment-Chips und Pillen — und die dunkelste
+// helle Fläche der App (rgb(223,229,240)). Sie fehlte in dieser Liste, weshalb ein ganzes
+// Bündel Token am 31.08.2026 live bei 4,25–4,38:1 gemessen wurde, obwohl der Test grün war.
+const panelInset = readRgbaToken("panel-inset");
+
 const surfaces = [
   { name: "glass (0.72) over light bg", rgb: over(panel.rgb, panel.alpha, bg) },
   { name: "glass-strong (0.88) over light bg", rgb: over(panelStrong.rgb, panelStrong.alpha, bg) },
   { name: "glass (0.72) over heatmap #ffd24c", rgb: over(panel.rgb, panel.alpha, HEATMAP_WORST) },
   { name: "glass-strong (0.88) over heatmap #ffd24c", rgb: over(panelStrong.rgb, panelStrong.alpha, HEATMAP_WORST) },
+  { name: "panel-inset (recessed chip) over light bg", rgb: over(panelInset.rgb, panelInset.alpha, bg) },
 ] as const;
 
 describe("light theme token contrast (WCAG 2.1 AA)", () => {
@@ -125,7 +132,10 @@ describe("light theme token contrast (WCAG 2.1 AA)", () => {
   // The colored small-text tokens: brand (links/labels) + all status tiers.
   // These were darkened specifically so they hold AA BARE everywhere the dark
   // theme needs a scrim; that stronger guarantee is the pinned contract.
-  for (const tok of ["brand", "good", "mod", "warn", "bad", "cold", "hot", "info", "teal", "extreme", "m-wind", "m-neutral", "hazard", "medal-gold", "medal-silver", "medal-bronze"] as const) {
+  // `accent`, `brand-2` und `azure` fehlten hier. Alle drei tragen sichtbaren Kleintext
+  // (Rubriken-Beschriftungen, Verzeichnis-Kacheln, Vergleichs-Hub) — `accent` wurde live
+  // mit 4,36:1 gemessen, während dieser Test grün war.
+  for (const tok of ["brand", "brand-2", "accent", "azure", "good", "mod", "warn", "bad", "cold", "hot", "info", "teal", "extreme", "m-wind", "m-neutral", "hazard", "medal-gold", "medal-silver", "medal-bronze"] as const) {
     const rgb = readHexToken(tok);
     for (const s of surfaces) {
       it(`${tok} bare on ${s.name} clears AA`, () => {

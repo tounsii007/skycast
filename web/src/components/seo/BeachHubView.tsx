@@ -119,8 +119,8 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
   return (
     <div dir={dir} className="space-y-5 pb-6">
       <nav className="text-xs text-ink-dim" aria-label={seoDict(loc as PageLang).breadcrumb}>
-        <Link href={prefix ? `${prefix}/` : "/"} className="transition hover:text-ink">{t("home")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={prefix ? `${prefix}/` : "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{t("home")}</Link>
+        <span className="mx-1.5">/</span>
         <span className="capitalize text-ink-soft">{t("beach.crumb")}</span>
       </nav>
 

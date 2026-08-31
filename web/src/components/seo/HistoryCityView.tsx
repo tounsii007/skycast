@@ -109,7 +109,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
   const yearRecords = year
     ? [
         year.warmest && { label: s("recHottest"), value: `${num(year.warmest.value)} °C`, date: dOf(year.warmest.date, bcp, { day: "numeric", month: "short", year: "numeric" }), iso: year.warmest.date, accent: ACCENTS.bad },
-        year.coldest && { label: s("recColdest"), value: `${num(year.coldest.value)} °C`, date: dOf(year.coldest.date, bcp, { day: "numeric", month: "short", year: "numeric" }), iso: year.coldest.date, accent: "#56b4e9" },
+        year.coldest && { label: s("recColdest"), value: `${num(year.coldest.value)} °C`, date: dOf(year.coldest.date, bcp, { day: "numeric", month: "short", year: "numeric" }), iso: year.coldest.date, accent: "var(--color-cold)" },
         year.wettest && { label: s("recWettest"), value: `${num(year.wettest.value)} mm`, date: dOf(year.wettest.date, bcp, { day: "numeric", month: "short", year: "numeric" }), iso: year.wettest.date, accent: ACCENTS.mod },
       ].filter(Boolean) as Array<{ label: string; value: string; date: string; iso: string; accent: string }>
     : [];
@@ -132,7 +132,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
   const recentRecords = t
     ? [
         t.warmest && { label: s("recWarmest"), value: `${num(t.warmest.tempMax)} °C`, date: dOf(t.warmest.date, bcp, { day: "numeric", month: "short" }), accent: ACCENTS.bad },
-        t.coldest && { label: s("recColdest"), value: `${num(t.coldest.tempMin)} °C`, date: dOf(t.coldest.date, bcp, { day: "numeric", month: "short" }), accent: "#56b4e9" },
+        t.coldest && { label: s("recColdest"), value: `${num(t.coldest.tempMin)} °C`, date: dOf(t.coldest.date, bcp, { day: "numeric", month: "short" }), accent: "var(--color-cold)" },
         t.wettest && { label: s("recWettest"), value: `${num(t.wettest.precipitationSum)} mm`, date: dOf(t.wettest.date, bcp, { day: "numeric", month: "short" }), accent: ACCENTS.mod },
         t.windiest && { label: s("recWindiest"), value: `${num(t.windiest.windMax)} ${speedUnit("metric", lang)}`, date: dOf(t.windiest.date, bcp, { day: "numeric", month: "short" }), accent: ACCENTS.warn },
       ].filter(Boolean) as Array<{ label: string; value: string; date: string; accent: string }>
@@ -171,10 +171,10 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-        <Link href={prefix || "/"} className="transition hover:text-ink">{s("home")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
-        <Link href={weatherHref} className="transition hover:text-ink">{cityLoc}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{s("home")}</Link>
+        <span className="mx-1.5">/</span>
+        <Link href={weatherHref} className="inline-flex min-h-6 items-center transition hover:text-ink">{cityLoc}</Link>
+        <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{s("crumb")}</span>
       </nav>
 

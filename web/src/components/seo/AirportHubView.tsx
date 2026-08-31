@@ -136,8 +136,8 @@ export function AirportHubView({ lang }: { lang: PageLang }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-        <Link href={prefix || "/"} className="transition hover:text-ink">{ap("home")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{ap("home")}</Link>
+        <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{title}</span>
       </nav>
 
@@ -211,10 +211,10 @@ export function AirportCountryView({ lang, cc }: { lang: PageLang; cc: string })
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-        <Link href={prefix || "/"} className="transition hover:text-ink">{ap("home")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
-        <Link href={`${prefix}/airport-weather`} className="transition hover:text-ink">{hubTitle}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{ap("home")}</Link>
+        <span className="mx-1.5">/</span>
+        <Link href={`${prefix}/airport-weather`} className="inline-flex min-h-6 items-center transition hover:text-ink">{hubTitle}</Link>
+        <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{country}</span>
       </nav>
 

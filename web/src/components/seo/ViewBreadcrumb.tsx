@@ -24,10 +24,12 @@ export function ViewBreadcrumb({ titleKey, className = "", lang: propLang }: { t
     <nav dir={dir} className={`text-xs text-ink-dim ${className}`} aria-label={tr("lbl.breadcrumb")}>
       <ol className="flex flex-wrap items-center">
         <li className="flex items-center">
-          <Link href={homeHref} className="transition hover:text-ink">{tr("nav.home")}</Link>
+          {/* min-h-6: der Link mass 27x16 px und lag damit unter der 24x24-px-Grenze aus
+              WCAG 2.2 (2.5.8). Die Hoehe waechst in die Zeile hinein, der Text bleibt gleich. */}
+          <Link href={homeHref} className="inline-flex min-h-6 items-center transition hover:text-ink">{tr("nav.home")}</Link>
         </li>
         <li className="flex items-center">
-          <span className="mx-1.5 opacity-40" aria-hidden="true">/</span>
+          <span className="mx-1.5" aria-hidden="true">/</span>
           <span className="text-ink-soft" aria-current="page">{tr(titleKey)}</span>
         </li>
       </ol>

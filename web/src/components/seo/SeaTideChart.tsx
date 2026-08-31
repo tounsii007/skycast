@@ -165,17 +165,17 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS }: 
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full" role="img" aria-label={labels.seaTemp}>
           <defs>
             <linearGradient id={`stcT${uid}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#56b4e9" stopOpacity="0.35" />
-              <stop offset="1" stopColor="#56b4e9" stopOpacity="0" />
+              <stop offset="0" stopColor="var(--color-cold)" stopOpacity="0.35" />
+              <stop offset="1" stopColor="var(--color-cold)" stopOpacity="0" />
             </linearGradient>
           </defs>
           <path className={`stc-area-${uid}`} d={tempArea} fill={`url(#stcT${uid})`} />
-          <path className={`stc-line-${uid}`} d={tempLine} fill="none" stroke="#56b4e9" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+          <path className={`stc-line-${uid}`} d={tempLine} fill="none" stroke="var(--color-cold)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
           {nowIndex >= 0 && hours[nowIndex]?.seaTemp != null && (
-            <circle cx={x(nowIndex)} cy={tY(hours[nowIndex].seaTemp as number)} r="3.5" fill="#56b4e9" stroke="#fff" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+            <circle cx={x(nowIndex)} cy={tY(hours[nowIndex].seaTemp as number)} r="3.5" fill="var(--color-cold)" stroke="#fff" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
           )}
         </svg>
-        <HoverLayer rows={tempRows} n={n} color="#56b4e9" fmt={tempFmt} hi={hi} setHi={setHi} />
+        <HoverLayer rows={tempRows} n={n} color="var(--color-cold)" fmt={tempFmt} hi={hi} setHi={setHi} />
       </div>
 
       {showTide && (

@@ -14,6 +14,7 @@ import { localizedBlurb } from "@/lib/travel-blurbs";
 import { Flag } from "@/components/ui/Flag";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import type { ExploreCategory, RankedDestination } from "@/lib/explore";
+import { cn } from "@/lib/cn";
 
 const CATS: { key: ExploreCategory; icon: typeof Building2 }[] = [
   { key: "cities", icon: Building2 },
@@ -33,11 +34,16 @@ const SCORE_KEY: Record<string, string> = {
 };
 
 function scoreColor(s: number): string {
-  if (s >= 80) return "#22c55e";
-  if (s >= 65) return "#38bdf8";
-  if (s >= 50) return "#facc15";
-  if (s >= 35) return "#f97316";
-  return "#ef4444";
+  // Token statt Hex: als Literale (#22c55e …) blieben diese fünf Bänder im hellen Modus auf
+  // den Dunkelmodus-Tönen stehen — am 31.08.2026 auf /travel-weather zwischen 1,49:1 und
+  // 3,65:1 gemessen. "Great" ist ein Gelbgrün zwischen `good` und `mod`; als color-mix
+  // bleibt dieser Zwischenton in BEIDEN Farbmodi erhalten, statt zu einer der Nachbarstufen
+  // zusammenzufallen.
+  if (s >= 80) return "var(--color-good)";
+  if (s >= 65) return "color-mix(in srgb, var(--color-good) 55%, var(--color-mod))";
+  if (s >= 50) return "var(--color-mod)";
+  if (s >= 35) return "var(--color-warn)";
+  return "var(--color-bad)";
 }
 
 // `lang` (optional): passed by the localized /<lang>/travel-weather route. When set, labels render
@@ -130,9 +136,17 @@ export function ExploreSection({ lang }: { lang?: string } = {}) {
                 <Link href={`${prefix}/best-time-to-visit/${slugify(d.name)}`} className="block p-4 transition hover:bg-veil">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-2.5">
+                    {/* Rangabzeichen. Zwei Kontrastfallen steckten hier, beide am 31.08.2026
+                        gemessen: (1) weiße Ziffer auf `rgba(255,255,255,0.1)` — im hellen Modus
+                        Weiß auf Weiß, 1,03:1; (2) weiße Ziffer auf der Punktzahl-Farbe — die ist
+                        im DUNKLEN Modus ein helles Grün, dort 1,75:1. Der erste Platz nimmt jetzt
+                        `on-brand` (kippt mit der Fläche), der Rest die versenkte Fläche + `ink`. */}
                     <span
-                      className="grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold text-white"
-                      style={{ background: i === 0 ? col : "rgba(255,255,255,0.1)" }}
+                      className={cn(
+                        "grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold",
+                        i === 0 ? "text-on-brand" : "text-ink",
+                      )}
+                      style={{ background: i === 0 ? col : "var(--color-veil-strong)" }}
                       aria-label={`#${i + 1}`}
                     >
                       {i + 1}

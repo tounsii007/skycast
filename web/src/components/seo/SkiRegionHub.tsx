@@ -103,10 +103,10 @@ export function SkiRegionHub({
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label={seoDict(lang).breadcrumb}>
-        <Link href={prefix || "/"} className="transition hover:text-ink">{t("home")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
-        <Link href={`${prefix}/ski-weather`} className="transition hover:text-ink">{t("ski.crumb")}</Link>
-        <span className="mx-1.5 opacity-40">/</span>
+        <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{t("home")}</Link>
+        <span className="mx-1.5">/</span>
+        <Link href={`${prefix}/ski-weather`} className="inline-flex min-h-6 items-center transition hover:text-ink">{t("ski.crumb")}</Link>
+        <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{regionName}</span>
       </nav>
 
