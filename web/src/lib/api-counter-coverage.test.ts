@@ -15,6 +15,11 @@ const META_ALLOWLIST = new Set([
   // language and it is served immutable for a day, so almost no request reaches the handler.
   // A runtime counter there would under-report by design and put work on a hot static path.
   "src/app/api/i18n/[locale]/route.ts",// static, edge-cached dictionary asset
+  // NOT an application endpoint: the IndexNow key VERIFICATION file. It sits under /api only
+  // because next.config rewrites /<key>.txt onto it, and the URL a search engine fetches is that
+  // root path. Counting it would file a static verification asset alongside the app's real
+  // endpoints, the same reason the i18n dictionary above is exempt.
+  "src/app/api/indexnow-key/[key]/route.ts",
   "src/app/api/indexnow/route.ts",     // IndexNow ping
   "src/app/api/seo/dashboard/route.ts",// reads the SEO dashboard
   "src/app/api/seo/ingest/route.ts",   // ingests GSC/AdSense data

@@ -229,9 +229,28 @@ const nextConfig: NextConfig = {
   // request (no CORS setup needed on the airwatch side). `/airwatch/api/flights`
   // → `http://localhost:18080/api/flights`.
   async rewrites() {
-    return [
-      { source: "/airwatch/:path*", destination: `${AIRWATCH_ORIGIN}/:path*` },
-    ];
+    return {
+      beforeFiles: [],
+      // afterFiles: consulted only for a path that matched NO filesystem route. That is what keeps
+      // the IndexNow rule below from shadowing /robots.txt, /ads.txt, /llms.txt or
+      // /indexnow-key.txt — every one of them is a route handler and wins outright.
+      afterFiles: [
+        { source: "/airwatch/:path*", destination: `${AIRWATCH_ORIGIN}/:path*` },
+        // IndexNow verification file at the DEFAULT location, /<key>.txt at the site root.
+        //
+        // The spec lets the file live anywhere as long as each submission names it in
+        // `keyLocation`, and lib/seo/indexnow.ts does that — which is why /indexnow-key.txt is
+        // the canonical route and why our own submissions verify. Ahrefs Site Audit submits on
+        // our behalf WITHOUT a keyLocation, so it checks the default path and reported
+        // "Datei nicht gefunden" on 01.09.2026 for a key that was live and correct.
+        //
+        // The pattern is deliberately narrow: 8–128 chars from the IndexNow key charset, i.e.
+        // exactly what lib/seo/indexnow.ts accepts. It cannot match a shorter name, and the
+        // handler serves only the configured key — anything else is a 404.
+        { source: "/:key([a-zA-Z0-9-]{8,128}).txt", destination: "/api/indexnow-key/:key" },
+      ],
+      fallback: [],
+    };
   },
   // Renamed place slugs are NOT handled here. They used to be — a static rule per TN place whose
   // slug was the numeric OSM id — but a rename shows up in far more than the base /weather URL:

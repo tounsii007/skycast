@@ -109,3 +109,51 @@ describe("the IndexNow key file specifically", () => {
     expect(readFileSync(SRC, "utf8")).toMatch(/cache-control": "public, max-age=\d+/);
   });
 });
+
+describe("the key is served where the SUBMITTERS look for it", () => {
+  /**
+   * Two URLs, one file. The spec allows any path as long as the submission names it in
+   * `keyLocation` — lib/seo/indexnow.ts does, pointing at /indexnow-key.txt, and that is why our
+   * own submissions verify. Ahrefs submits on our behalf and sends no keyLocation, so it checked
+   * the DEFAULT path and reported, on 01.09.2026, for a key that was live and correct:
+   *
+   *   "Datei nicht gefunden … Mit dem Schlüssel als Namen:
+   *    https://weathervio.com/e7eb2973ca8602eb3c4469ea69ddf1b6.txt"
+   */
+  const HANDLER = "src/app/api/indexnow-key/[key]/route.ts";
+
+  it("a rewrite maps /<key>.txt to the handler, AFTER the filesystem routes", () => {
+    const cfg = readFileSync("next.config.ts", "utf8");
+    // afterFiles is the whole safety argument: /robots.txt, /ads.txt, /llms.txt and
+    // /indexnow-key.txt are route handlers and must keep winning.
+    expect(cfg).toMatch(/afterFiles:/);
+    const after = cfg.slice(cfg.indexOf("afterFiles:"), cfg.indexOf("fallback:"));
+    expect(after).toMatch(/source: "\/:key\(\[a-zA-Z0-9-\]\{8,128\}\)\.txt"/);
+    expect(after).toMatch(/destination: "\/api\/indexnow-key\/:key"/);
+  });
+
+  it("the pattern accepts exactly what indexNowConfigured accepts", () => {
+    // Same charset and bounds as the key regex in lib/seo/indexnow.ts. A wider pattern would
+    // start intercepting root .txt paths that are none of our business.
+    const src = readFileSync("src/lib/seo/indexnow.ts", "utf8");
+    expect(src).toMatch(/\[a-zA-Z0-9-\]\{8,128\}/);
+  });
+
+  it("the handler serves ONLY the configured key, and nothing at all when unset", () => {
+    const src = readFileSync(HANDLER, "utf8");
+    expect(src).toMatch(/if \(!indexNowConfigured\(\)\) return NOT_FOUND/);
+    // Guessing a key must not be distinguishable from the file being absent.
+    expect(src).toMatch(/if \(key !== INDEXNOW_KEY\) return NOT_FOUND/);
+    expect(src).toMatch(/export const dynamic = "force-dynamic"/);
+  });
+
+  it("both locations answer with the same body and the same cache header", () => {
+    const a = readFileSync("src/app/indexnow-key.txt/route.ts", "utf8");
+    const b = readFileSync(HANDLER, "utf8");
+    for (const src of [a, b]) {
+      expect(src).toMatch(/new Response\(INDEXNOW_KEY, \{/);
+      expect(src).toMatch(/"content-type": "text\/plain; charset=utf-8"/);
+      expect(src).toMatch(/"cache-control": "public, max-age=86400"/);
+    }
+  });
+});
