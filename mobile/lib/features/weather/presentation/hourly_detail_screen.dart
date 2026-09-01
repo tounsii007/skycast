@@ -6,7 +6,9 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
+import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/sky_app_bar.dart';
 import '../domain/entities/weather_entities.dart';
 import '../domain/hourly_export.dart';
@@ -22,7 +24,8 @@ class HourlyDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final units = ref.watch(unitsProvider);
-    final forecast = ref.watch(forecastProvider).asData?.value;
+    final async = ref.watch(forecastProvider);
+    final forecast = async.asData?.value;
     final now = forecast?.current.time ?? DateTime.now();
     final hours = forecast == null
         ? <HourPoint>[]
@@ -40,8 +43,16 @@ class HourlyDetailScreen extends ConsumerWidget {
             ),
           ),
       ]),
-      body: forecast == null
-          ? const Center(child: CircularProgressIndicator())
+      // A failed forecast used to leave this screen spinning for ever: it read only the
+      // data case, so an error and a still-loading load looked identical and neither
+      // offered a way out.
+      body: async.hasError
+          ? ErrorRetry(
+              subtitle: l.t('lbl.checkConnection'),
+              onRetry: () => ref.invalidate(forecastProvider),
+            )
+          : forecast == null
+          ? const SkeletonList()
           : SafeArea(
               top: false,
               child: ListView(

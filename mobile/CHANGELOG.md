@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.50.0
+- **The hourly table span for ever when the forecast failed.** It read only the
+  data case, so a failed load and a still-loading one looked identical and neither
+  offered a way out. It now shows the same skeleton and the same retry as every
+  other screen.
+- **Eight screens that had no test at all now have one for each state a user can
+  land on** — still loading, failed, and holding data: analytics, aviation, long
+  range, the pro board, history, the hourly table, profile, and climate's two
+  previously untested states. The loading and failed branches are the ones that rot
+  unnoticed: they are invisible in a manual pass over a working device.
+- Where a screen owns a data provider, its data state is driven through a stubbed
+  network rather than a hand-built model, so the real parse is exercised too and a
+  fixture drifting away from its parser fails the test.
+- Settings stay reachable when the weather itself failed — it is where the user goes
+  to change the place or the units that broke it — and that is now asserted.
+
 ## 1.49.0
 - **A quoted number no longer takes down a screen.** Six parsers read the same
   upstream fields and only two of them tolerated `"12.3"`; being stricter on one
