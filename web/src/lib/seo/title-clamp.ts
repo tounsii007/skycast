@@ -122,8 +122,24 @@ export function clampTitle(title: string, max = TITLE_BODY_BUDGET): string {
 
 /** True when `key` names a page title, i.e. the value should go through clampTitle. */
 export function isTitleKey(key: string): boolean {
-  return /metaTitle$/i.test(key);
+  return KIND_SUFFIXED.metaTitle.test(key);
 }
+
+/**
+ * A locale table may carry VARIANTS of a title or description key, suffixed with what the page is
+ * about — `metaTitle_mil` for an air base, `metaDesc_heli` for a heliport. They are titles and
+ * descriptions like any other and must be clamped like any other.
+ *
+ * This is not hypothetical tidiness: the variants exist precisely because the category noun is
+ * longer than the plain one ("Militärflugplatz" against "Flughafen"), so they are the strings
+ * MOST likely to overrun the SERP line — and a `$`-anchored pattern silently exempted exactly
+ * them. The suffix is restricted to lowercase letters so a real key ending in "…metaTitle" is
+ * unaffected and no unrelated key is swept in.
+ */
+const KIND_SUFFIXED = {
+  metaTitle: /metaTitle(_[a-z]+)?$/i,
+  metaDesc: /metaDesc(ription)?(_[a-z]+)?$/i,
+};
 
 /**
  * Title keys whose value is the WHOLE <title>, because their route sets `title: { absolute }`
@@ -143,7 +159,7 @@ export function titleBudgetFor(key: string): number {
 
 /** True when `key` names a meta description. */
 export function isDescriptionKey(key: string): boolean {
-  return /metaDesc(ription)?$/i.test(key);
+  return KIND_SUFFIXED.metaDesc.test(key);
 }
 
 /**

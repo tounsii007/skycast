@@ -255,6 +255,8 @@ interface AirportLike {
   countryCode: string;
   lat: number;
   lon: number;
+  kind?: "mil" | "mixed" | "heli" | "sea" | "closed";
+  officialName?: string;
 }
 
 /** The airport trail. `prefix` matters as much as the labels: without it every /<lang>/ twin
@@ -273,12 +275,32 @@ export function airportBreadcrumbLd(a: AirportLike, prefix = "", labels?: Pick<C
   };
 }
 
+/** The English category word for the structured-data name. Not localized on purpose: this node
+ *  describes the ENTITY, and every language twin emits the same one — a search engine matching
+ *  QIZ across 34 pages must see one name, not 34. */
+const LD_NOUN: Record<string, string> = {
+  mil: "Air Base",
+  heli: "Heliport",
+  sea: "Seaplane Base",
+};
+
 export function airportLd(a: AirportLike): object {
+  // `name: "${a.name} Airport"` was hardcoded, so QIZ told Google "Bizerte Sidi Ahmed Airport"
+  // in machine-readable form on all 34 twins — a plainer false statement than the heading ever
+  // made, because structured data is read as a claim about the entity itself.
+  const name = a.officialName ?? `${a.name} ${LD_NOUN[a.kind ?? ""] ?? "Airport"}`;
+  // schema.org has no air-base or heliport type. Airport is right for a civil field and for a
+  // joint one you can fly to; for the rest, the honest parent is Place — and iataCode is an
+  // Airport property, so it moves to a generic identifier there rather than being invented onto
+  // a type that does not define it.
+  const isAirport = a.kind === undefined || a.kind === "mixed" || a.kind === "closed";
   return {
     "@context": "https://schema.org",
-    "@type": "Airport",
-    name: `${a.name} Airport`,
-    iataCode: a.iata,
+    "@type": isAirport ? "Airport" : "Place",
+    name,
+    ...(isAirport
+      ? { iataCode: a.iata }
+      : { identifier: { "@type": "PropertyValue", propertyID: "IATA", value: a.iata } }),
     address: { "@type": "PostalAddress", addressCountry: a.countryCode },
     geo: { "@type": "GeoCoordinates", latitude: a.lat, longitude: a.lon },
     url: `${SITE_URL}/airport-weather/${a.iata.toLowerCase()}`,

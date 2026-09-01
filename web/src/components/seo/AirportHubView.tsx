@@ -8,7 +8,7 @@ import { countrySlugFromCode } from "@/lib/slug";
 import { trailLd, faqLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { hubStrings } from "@/lib/seo/hub-i18n";
-import { apStr } from "@/lib/seo/airport-locales";
+import { apStr, airportKindLabel } from "@/lib/seo/airport-locales";
 import { airportHubStr, hasAirportHubLocale } from "@/lib/seo/airport-hub-locales";
 import { allAirports, type Airport } from "@/lib/seo/airports";
 import { AdInArticle } from "@/components/ads";
@@ -43,6 +43,9 @@ interface CountryGroup {
   airports: Airport[];
 }
 
+const KIND_ORDER: Record<string, number> = { mixed: 1, mil: 2, heli: 2, sea: 2, closed: 3 };
+const kindOrder = (a: Airport) => (a.kind ? KIND_ORDER[a.kind] : 0);
+
 /** Every airport grouped by country, countries sorted by their localized name and airports by
  *  theirs, so the order a reader scans matches the language they are reading in. */
 export function airportGroups(lang: PageLang): CountryGroup[] {
@@ -56,7 +59,11 @@ export function airportGroups(lang: PageLang): CountryGroup[] {
     .map(([cc, airports]) => ({
       cc,
       heading: localizedCountry(cc, lang),
-      airports: airports.sort((x, y) => x.name.localeCompare(y.name, lang)),
+      // Plain civil airports first, then joint fields, then bases and heliports, closed last —
+      // a list headed "Airports in <country>" should not open with a defunct runway.
+      airports: airports.sort(
+        (x, y) => kindOrder(x) - kindOrder(y) || x.name.localeCompare(y.name, lang),
+      ),
     }))
     .sort((x, y) => x.heading.localeCompare(y.heading, lang));
 }
@@ -231,6 +238,11 @@ export function AirportCountryView({ lang, cc }: { lang: PageLang; cc: string })
               className="inset-surface inline-block rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
             >
               {a.name} <span className="font-mono opacity-70">{a.iata}</span>
+              {a.kind ? (
+                <span className="ms-1.5 rounded-sm bg-veil px-1 py-0.5 text-[0.625rem] font-semibold uppercase tracking-wide text-ink-dim">
+                  {airportKindLabel(lang, a.kind)?.label}
+                </span>
+              ) : null}
             </Link>
           </li>
         ))}

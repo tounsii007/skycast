@@ -1,5 +1,6 @@
 import { ACCENTS, tint } from "@/lib/colors";
-import { apStr } from "@/lib/seo/airport-locales";
+import { apKindStr } from "@/lib/seo/airport-locales";
+import type { AirportKind } from "@/lib/seo/airports";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { BCP47 } from "@/lib/seo/i18n-seo";
 import { fmtNum } from "@/lib/units";
@@ -12,8 +13,9 @@ import { Navigation, Mountain, MapPin, Clock, PlaneTakeoff } from "lucide-react"
 // scale (≤15 kt ok, ≤25 kt caution, >25 kt high). Aviation acronyms (ICAO/IATA) stay verbatim.
 const xwindColor = (kt: number) => (kt > 25 ? ACCENTS.bad : kt > 15 ? ACCENTS.warn : ACCENTS.good);
 
-export function AirportRunways({ lang, iata, data, lat, lon, tzLabel, windDir, windKmh }: {
+export function AirportRunways({ lang, kind, iata, data, lat, lon, tzLabel, windDir, windKmh }: {
   lang: PageLang;
+  kind?: AirportKind;
   iata: string;
   data: RunwayData;
   lat: number;
@@ -22,7 +24,7 @@ export function AirportRunways({ lang, iata, data, lat, lon, tzLabel, windDir, w
   windDir: number;
   windKmh: number;
 }) {
-  const s = (k: string, v?: Record<string, string | number>) => apStr(lang, k, v);
+  const s = (k: string, v?: Record<string, string | number>) => apKindStr(lang, kind, k, v);
   const bcp = BCP47[lang];
   const n = (x: number, d = 0) => fmtNum(x, bcp, { maximumFractionDigits: d });
   const runways = data.rwy ?? [];

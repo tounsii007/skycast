@@ -37,7 +37,7 @@ export function AirportOps({
 }: {
   lang: PageLang;
   ops: { level: OpsLevel; reasons: OpsFactorKey[] };
-  delay: { level: DelayLevel };
+  delay: { level: DelayLevel } | null;
   warnings: Array<{ key: WarnKey; level: WarnLevel }>;
 }) {
   const s = (k: string, v?: Record<string, string | number>) => apStr(lang, k, v);
@@ -92,30 +92,35 @@ export function AirportOps({
         </div>
       </section>
 
-      {/* ── Weather-delay risk — a 4-segment meter for passengers ── */}
-      <section className="rounded-3xl glass p-5" aria-label={s("delayTitle")}>
-        <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-sm font-semibold text-ink">{s("delayTitle")}</h2>
-          <span className="text-sm font-semibold" style={{ color: DELAY_COLOR[delay.level] }}>{s(DELAY_LABEL[delay.level])}</span>
-        </div>
-        <p className="mt-1 text-[11px] text-ink-dim">{s("delayCaption")}</p>
-        <div className="mt-3 flex gap-1.5" role="img" aria-label={s(DELAY_LABEL[delay.level])}>
-          {[0, 1, 2, 3].map((seg) => (
-            <span
-              key={seg}
-              className="h-2.5 flex-1 rounded-full transition"
-              style={{
-                background: seg <= delay.level ? DELAY_COLOR[delay.level] : "var(--color-veil-strong)",
-                boxShadow: seg <= delay.level ? `0 0 8px -1px ${DELAY_COLOR[delay.level]}` : "none",
-              }}
-            />
-          ))}
-        </div>
-        <div className="mt-2 flex justify-between text-[10px] text-ink-dim">
-          <span>{s("delayVeryLow")}</span>
-          <span>{s("delayHigh")}</span>
-        </div>
-      </section>
+      {/* ── Weather-delay risk — a 4-segment meter for passengers ──
+           Only where there ARE passengers. On an air base the badge above already says
+           "no scheduled passenger service"; a delay meter three centimetres below it
+           contradicts that in the same breath. ── */}
+      {delay ? (
+        <section className="rounded-3xl glass p-5" aria-label={s("delayTitle")}>
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 className="text-sm font-semibold text-ink">{s("delayTitle")}</h2>
+            <span className="text-sm font-semibold" style={{ color: DELAY_COLOR[delay.level] }}>{s(DELAY_LABEL[delay.level])}</span>
+          </div>
+          <p className="mt-1 text-[11px] text-ink-dim">{s("delayCaption")}</p>
+          <div className="mt-3 flex gap-1.5" role="img" aria-label={s(DELAY_LABEL[delay.level])}>
+            {[0, 1, 2, 3].map((seg) => (
+              <span
+                key={seg}
+                className="h-2.5 flex-1 rounded-full transition"
+                style={{
+                  background: seg <= delay.level ? DELAY_COLOR[delay.level] : "var(--color-veil-strong)",
+                  boxShadow: seg <= delay.level ? `0 0 8px -1px ${DELAY_COLOR[delay.level]}` : "none",
+                }}
+              />
+            ))}
+          </div>
+          <div className="mt-2 flex justify-between text-[10px] text-ink-dim">
+            <span>{s("delayVeryLow")}</span>
+            <span>{s("delayHigh")}</span>
+          </div>
+        </section>
+      ) : null}
 
       {/* ── Weather warnings — animated banners; severe ones pulse ── */}
       <section className="rounded-3xl glass p-5" aria-label={s("warnTitle")}>

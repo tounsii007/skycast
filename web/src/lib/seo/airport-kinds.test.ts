@@ -1,0 +1,209 @@
+import { describe, it, expect } from "vitest";
+import RAW from "@/lib/airports.json";
+import { airportByIata, airportsOf, nearbyAirports, allAirports, type AirportKind } from "./airports";
+import { AIRPORT_EN, apKindStr, airportKindLabel, KIND_KEYS, NOUN_KINDS } from "./airport-locales";
+import { airportLd } from "./jsonld";
+import { isTitleKey, isDescriptionKey } from "./title-clamp";
+
+// The page for QIZ read "Flughafen Bizerte-Sidi (QIZ): Wetter". It is Bizerte Sidi Ahmed AIR
+// BASE — and it was not one mislabelled row: 8,606 entries carried no kind at all, so every
+// air base, heliport, seaplane base and long-closed field on the site called itself an airport.
+// These tests nail down the three things that fixed it, because all three can rot quietly:
+// the data, the key lookup, and the promise that a defunct field is never recommended.
+
+const raw = RAW as Record<string, { c: string; n: string; la: number; lo: number; k?: string; o?: string }>;
+const KINDS: AirportKind[] = ["mil", "mixed", "heli", "sea", "closed"];
+const PLACEHOLDER = /\{[a-zA-Z]+\}/g;
+const tokens = (s: string) => (s.match(PLACEHOLDER) || []).sort().join(",");
+
+describe("airport kinds — the dataset", () => {
+  it("QIZ is an air base under its full official name", () => {
+    const a = airportByIata("qiz")!;
+    expect(a.kind).toBe("mil");
+    expect(a.name).toBe("Bizerte Sidi Ahmed");
+    expect(a.officialName).toBe("Bizerte Sidi Ahmed Air Base");
+    // The bug in one line: the old name said nothing, so nothing downstream could.
+    expect(a.name).not.toBe("Bizerte-Sidi");
+  });
+
+  it("uses only known kinds", () => {
+    for (const [iata, e] of Object.entries(raw)) {
+      if (e.k) expect(KINDS, `${iata} kind`).toContain(e.k);
+    }
+  });
+
+  it("classifies a meaningful share and leaves civil airports alone", () => {
+    const n = Object.values(raw).filter((e) => e.k).length;
+    // 698 at the time of writing. The floor guards against a regenerated dataset silently
+    // dropping the field; the ceiling against a widened pattern swallowing civil airports.
+    expect(n).toBeGreaterThan(600);
+    expect(n).toBeLessThan(1200);
+    expect(Object.keys(raw).length - n).toBeGreaterThan(7000);
+  });
+
+  it("keeps the checked cases where the audit put them", () => {
+    // Verified individually, each one an error class of its own.
+    expect(airportByIata("adw")?.kind).toBe("mil"); // "Joint Base" — no "Air Force Base" in the name
+    expect(airportByIata("vbg")?.kind).toBe("mil"); // Space Force Base — renamed out of the pattern
+    expect(airportByIata("ngu")?.kind).toBe("mil"); // "Naval Station", not "Naval Air Station"
+    expect(airportByIata("oka")?.kind).toBe("mixed"); // Naha: you can book a flight there
+    expect(airportByIata("goi")?.kind).toBe("mixed"); // Goa / INS Hansa
+    expect(airportByIata("kwa")?.kind).toBe("mixed"); // Bucholz AAF, but United serves it
+    expect(airportByIata("ges")?.kind).toBeUndefined(); // General Santos — the pattern hit the 1996 predecessor
+    expect(airportByIata("iko")?.kind).toBeUndefined(); // "Nikolski Air Station" is a village strip
+    expect(airportByIata("tso")?.kind).toBe("heli");
+    // A military heliport is both. Two reviewers split on EDG (Weide, Aberdeen Proving Ground),
+    // one saying heli and one mil — the tie goes to mil, because "you cannot land here" outranks
+    // "it has no runway", and the official name still carries the word Heliport.
+    expect(airportByIata("edg")?.kind).toBe("mil");
+    expect(airportByIata("hey")?.kind).toBe("mil"); // Hanchey Army Heliport, Fort Rucker
+    expect(airportByIata("lor")?.kind).toBe("mil"); // Lowe Army Heliport, Fort Rucker
+  });
+
+  it("carries the official name only where it says more than the bare one", () => {
+    let n = 0;
+    for (const [iata, e] of Object.entries(raw)) {
+      if (!e.o) continue;
+      n++;
+      expect(e.o.toLowerCase(), `${iata} official name is a duplicate`).not.toBe(e.n.toLowerCase());
+      expect(e.o.length, `${iata} official name is shorter than the name`).toBeGreaterThanOrEqual(e.n.length);
+    }
+    // The field is carried by the whole dataset on every render, so it earns its bytes only
+    // on the entries that need it: a kind, or a name we had to restore from the source.
+    expect(n).toBeLessThan(700);
+  });
+
+  it("keeps every name free of stray punctuation and double spaces", () => {
+    // Stripping the category word mid-string leaves debris: "Melbourne , Batman Park".
+    for (const [iata, e] of Object.entries(raw)) {
+      expect(e.n, `${iata}`).not.toMatch(/\s{2,}|\s[,;]|^[\s,;-]|[\s,;-]$/);
+      expect(e.n.length, `${iata} name is too short to be a name`).toBeGreaterThan(1);
+      // "Seoul Air Base (K-16" was truncated in the source data and never closed.
+      const open = (e.n.match(/\(/g) || []).length;
+      expect(open, `${iata} unbalanced parentheses`).toBe((e.n.match(/\)/g) || []).length);
+    }
+  });
+
+  it("never leaves the category word inside a name that also gets a localized noun", () => {
+    // "Militärflugplatz Bizerte Sidi Ahmed Air Base" is what happens when both carry it.
+    for (const [iata, e] of Object.entries(raw)) {
+      if (e.k === "mil" || e.k === "heli" || e.k === "sea") {
+        expect(e.n, `${iata}`).not.toMatch(/\b(air ?base|air force base|heliport|seaplane base)\b/i);
+      }
+    }
+  });
+});
+
+describe("airport kinds — never recommend a field that is gone", () => {
+  it("keeps closed fields out of nearby airports", () => {
+    const closed = allAirports().filter((a) => a.kind === "closed");
+    expect(closed.length).toBeGreaterThan(50);
+    const c = closed[0];
+    // Its own coordinates: it would otherwise be the top hit for its neighbours.
+    const near = nearbyAirports(c.lat, c.lon, 8);
+    expect(near.map((a) => a.iata)).not.toContain(c.iata);
+    expect(near.every((a) => a.kind !== "closed")).toBe(true);
+  });
+
+  it("keeps closed fields off country hubs and leads with real airports", () => {
+    for (const cc of ["US", "DE", "FR", "IN", "JP"]) {
+      const list = airportsOf(cc, 6);
+      expect(list.every((a) => a.kind !== "closed"), cc).toBe(true);
+      expect(list.length, cc).toBeGreaterThan(0);
+      expect(list[0].kind ?? "", `${cc} leads with a plain airport`).toBe("");
+    }
+  });
+});
+
+describe("airport kinds — the lookup", () => {
+  it("has an English variant for every naming key and noun kind", () => {
+    for (const kind of NOUN_KINDS) {
+      for (const key of KIND_KEYS) {
+        const v = AIRPORT_EN[`${key}_${kind}`];
+        expect(v, `${key}_${kind}`).toBeTruthy();
+        expect(tokens(v), `${key}_${kind} placeholders`).toBe(tokens(AIRPORT_EN[key]));
+      }
+    }
+  });
+
+  it("swaps the noun for mil, heli and sea", () => {
+    const v = { airport: "Bizerte Sidi Ahmed", iata: "QIZ" };
+    expect(apKindStr("en", "mil", "h1", v)).toBe("Bizerte Sidi Ahmed Air Base (QIZ) Weather");
+    expect(apKindStr("en", "heli", "h1", v)).toContain("Heliport");
+    expect(apKindStr("en", "sea", "h1", v)).toContain("Seaplane Base");
+  });
+
+  it("leaves mixed, closed and plain airports on the ordinary noun", () => {
+    const v = { airport: "Naha", iata: "OKA" };
+    // Deliberate: you can fly to Naha and to Goa. The badge carries the nuance instead.
+    expect(apKindStr("en", "mixed", "h1", v)).toBe("Naha Airport (OKA) Weather");
+    expect(apKindStr("en", "closed", "h1", v)).toBe("Naha Airport (OKA) Weather");
+    expect(apKindStr("en", undefined, "h1", v)).toBe("Naha Airport (OKA) Weather");
+  });
+
+  it("never suffixes a key that has no variant", () => {
+    // The failure this prevents: `catVFR_mil` does not exist, so a naive suffix renders "".
+    for (const kind of NOUN_KINDS) {
+      for (const key of Object.keys(AIRPORT_EN)) {
+        if (KIND_KEYS.has(key) || /_(mil|heli|sea)$/.test(key)) continue;
+        expect(apKindStr("en", kind, key), `${key} @ ${kind}`).toBe(AIRPORT_EN[key]);
+      }
+    }
+  });
+
+  it("labels every kind and explains the three that surprise a reader", () => {
+    expect(airportKindLabel("en", undefined)).toBeNull();
+    for (const kind of KINDS) {
+      const l = airportKindLabel("en", kind)!;
+      expect(l.label, kind).toBeTruthy();
+    }
+    for (const kind of ["mil", "mixed", "closed"] as AirportKind[]) {
+      expect(airportKindLabel("en", kind)!.note, kind).toBeTruthy();
+    }
+  });
+});
+
+describe("airport kinds — the machine-readable claim", () => {
+  it("stops calling an air base an Airport in structured data", () => {
+    const qiz = airportByIata("qiz")!;
+    const ld = airportLd(qiz) as Record<string, unknown>;
+    expect(ld.name).toBe("Bizerte Sidi Ahmed Air Base");
+    expect(ld.name).not.toMatch(/\bAirport\b/);
+    expect(ld["@type"]).toBe("Place");
+    // iataCode is defined on Airport, not on Place — the code moves rather than lying about type.
+    expect(ld.iataCode).toBeUndefined();
+    expect(ld.identifier).toEqual({ "@type": "PropertyValue", propertyID: "IATA", value: "QIZ" });
+  });
+
+  it("leaves real airports as Airport, joint fields included", () => {
+    for (const code of ["fra", "oka", "goi"]) {
+      const ld = airportLd(airportByIata(code)!) as Record<string, unknown>;
+      expect(ld["@type"], code).toBe("Airport");
+      expect(ld.iataCode, code).toBe(code.toUpperCase());
+    }
+  });
+
+  it("names heliports and seaplane bases for what they are", () => {
+    const heli = allAirports().find((a) => a.kind === "heli" && !a.officialName)!;
+    expect((airportLd(heli) as Record<string, string>).name).toMatch(/Heliport$/);
+    const sea = allAirports().find((a) => a.kind === "sea" && !a.officialName)!;
+    expect((airportLd(sea) as Record<string, string>).name).toMatch(/Seaplane Base$/);
+  });
+});
+
+describe("airport kinds — the clamp still applies", () => {
+  it("treats kind-suffixed title and description keys as titles and descriptions", () => {
+    // `/metaTitle$/` exempted every variant. They are the LONGEST titles on the site — the
+    // category noun is longer than the plain one — so the exemption hit exactly the wrong rows.
+    for (const kind of NOUN_KINDS) {
+      expect(isTitleKey(`metaTitle_${kind}`), kind).toBe(true);
+      expect(isDescriptionKey(`metaDesc_${kind}`), kind).toBe(true);
+    }
+    expect(isTitleKey("metaTitle")).toBe(true);
+    expect(isDescriptionKey("metaDesc")).toBe(true);
+    // Not everything that merely contains the word.
+    expect(isTitleKey("metaTitleNote")).toBe(false);
+    expect(isTitleKey("h1_mil")).toBe(false);
+    expect(isDescriptionKey("metaDescLabel")).toBe(false);
+  });
+});

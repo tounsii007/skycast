@@ -1,7 +1,18 @@
-// SERVER-ONLY (by convention — imports a 521 KB airport dataset; never
+// SERVER-ONLY (by convention — imports a 565 KB airport dataset; never
 // client-bundle). Airport data copied from the airwatch project — IATA-keyed
-// { c: countryCode, n: name, la: lat, lo: lon }, ~8.6 k airports worldwide.
+// { c: countryCode, n: name, la: lat, lo: lon }, ~8.6 k airports worldwide,
+// plus { k: kind, o: official name } where the place is NOT a plain civil airport.
 import RAW from "@/lib/airports.json";
+
+/** What the place actually IS. Absent = ordinary civil airport, which is the vast majority.
+ *
+ *  This exists because the dataset called QIZ "Flughafen Bizerte-Sidi" — it is Bizerte Sidi
+ *  Ahmed AIR BASE. Names alone could not carry the distinction: ours had the category word
+ *  stripped, and the word itself has to come out in 34 languages, so it belongs in a field
+ *  and not in the name. `mixed` is deliberately its own kind: Naha, Goa and Newcastle share
+ *  their runway with an air force, but you can still book a flight there — they stay
+ *  airports in the headline and only carry a note. */
+export type AirportKind = "mil" | "mixed" | "heli" | "sea" | "closed";
 
 export interface Airport {
   /** 3-letter IATA code (uppercase). */
@@ -10,6 +21,11 @@ export interface Airport {
   countryCode: string;
   lat: number;
   lon: number;
+  /** Absent for a plain civil airport. */
+  kind?: AirportKind;
+  /** Full official name, e.g. "Joint Base Andrews" for name "Andrews" — kept only where it
+   *  says more than the bare proper name plus the localized kind noun. */
+  officialName?: string;
 }
 
 interface RawAirport {
@@ -17,6 +33,8 @@ interface RawAirport {
   n: string;
   la: number;
   lo: number;
+  k?: AirportKind;
+  o?: string;
 }
 
 let byIata: Map<string, Airport> | null = null;
@@ -24,7 +42,15 @@ function build(): void {
   if (byIata) return;
   byIata = new Map();
   for (const [iata, a] of Object.entries(RAW as Record<string, RawAirport>)) {
-    byIata.set(iata.toLowerCase(), { iata, name: a.n, countryCode: a.c, lat: a.la, lon: a.lo });
+    byIata.set(iata.toLowerCase(), {
+      iata,
+      name: a.n,
+      countryCode: a.c,
+      lat: a.la,
+      lon: a.lo,
+      ...(a.k ? { kind: a.k } : {}),
+      ...(a.o ? { officialName: a.o } : {}),
+    });
   }
 }
 
@@ -54,14 +80,22 @@ export function airportCount(): number {
   return byIata!.size;
 }
 
+/** A place you can actually fly to. Closed fields keep their own page — the code is still
+ *  searched — but offering one under "airports in <country>" or "nearby airports" would be a
+ *  recommendation, and recommending a runway that is now a housing estate is simply wrong. */
+const serviceable = (a: Airport) => a.kind !== "closed";
+
 /** Up to n airports in a country (major HUBS first), for the country-hub airport tier —
  *  gives the airport family real inbound HTML links instead of being sitemap-only. */
 export function airportsOf(countryCode: string, n = 6): Airport[] {
   build();
   const hubSet = new Set(HUBS);
+  // Rank: curated hub, then plain civil airport, then anything else still in service. Before
+  // this the list was unordered beyond the hubs, so a country could lead with an air base.
+  const rank = (a: Airport) => (hubSet.has(a.iata.toLowerCase()) ? 2 : a.kind ? 0 : 1);
   return [...byIata!.values()]
-    .filter((a) => a.countryCode === countryCode)
-    .sort((a, b) => (hubSet.has(b.iata.toLowerCase()) ? 1 : 0) - (hubSet.has(a.iata.toLowerCase()) ? 1 : 0))
+    .filter((a) => a.countryCode === countryCode && serviceable(a))
+    .sort((a, b) => rank(b) - rank(a))
     .slice(0, n);
 }
 
@@ -94,7 +128,7 @@ export function nearbyAirports(lat: number, lon: number, n: number, excludeIata?
     return 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
   };
   return [...byIata!.values()]
-    .filter((a) => a.iata.toLowerCase() !== ex)
+    .filter((a) => a.iata.toLowerCase() !== ex && serviceable(a))
     .map((a) => ({ a, d: dist(a) }))
     .sort((x, y) => x.d - y.d)
     .slice(0, n)

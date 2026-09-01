@@ -23,12 +23,13 @@ import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { SITE_URL } from "@/lib/site";
 import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
-import { apStr, hasAirportLocale } from "@/lib/seo/airport-locales";
+import { apKindStr, airportKindLabel, hasAirportLocale } from "@/lib/seo/airport-locales";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { airportLd, airportBreadcrumbLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { FaqList } from "@/components/seo/FaqList";
+import { AirportKindBadge } from "@/components/seo/AirportKindBadge";
 
 const round = (n: number) => Math.round(n);
 const CAT_KEY: Record<string, string> = { VFR: "catVFR", MVFR: "catMVFR", IFR: "catIFR", LIFR: "catLIFR" };
@@ -37,7 +38,7 @@ const normIata = (iata: string) => iata.replace(/-airport$/i, "");
 export async function airportWeatherMetadata(iata: string, lang: PageLang): Promise<Metadata> {
   const a = airportByIata(normIata(iata));
   if (!a) return { title: "Airport weather — not found" };
-  const s = (k: string, v?: Record<string, string | number>) => apStr(lang, k, v);
+  const s = (k: string, v?: Record<string, string | number>) => apKindStr(lang, a.kind, k, v);
   const country = localizedCountry(a.countryCode, lang, countryName(a.countryCode));
   // clampTitle on the FINISHED title, not on the template. The clamp already runs over the
     // locale TABLES (maybeClampTitle), which covers the secondary verticals — but these titles are
@@ -68,12 +69,13 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
   const bcp = BCP47[lang];
   const rtl = isRtlLang(lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
-  const s = (k: string, v?: Record<string, string | number>) => apStr(lang, k, v);
+  const s = (k: string, v?: Record<string, string | number>) => apKindStr(lang, a.kind, k, v);
   const num = (n: number) => fmtNum(n, bcp, { maximumFractionDigits: 0 });
   const country = localizedCountry(a.countryCode, lang, countryName(a.countryCode));
   const near = nearbyAirports(a.lat, a.lon, 6, a.iata);
   const nearCity = await nearestCityToCoord(a.lat, a.lon);
   const apath = `${prefix}${airportPath(a)}`;
+  const kindLabel = airportKindLabel(lang, a.kind);
 
   const fc = await getForecastCached(a.lat, a.lon, await timezoneForCoords(a.lat, a.lon));
 
@@ -178,6 +180,15 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
         <AirportPlanes accent={categoryColor(cat)} />
         <div className="relative z-10">
           <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("h1", { airport: a.name, iata: a.iata })}</h1>
+          {a.kind && kindLabel ? (
+            <AirportKindBadge
+              kind={a.kind}
+              label={kindLabel.label}
+              note={kindLabel.note}
+              officialName={a.officialName}
+              officialLabel={s("officialNameLabel")}
+            />
+          ) : null}
           <p className="mt-2 text-sm text-ink-soft">{summary}</p>
         </div>
       </header>
@@ -194,7 +205,13 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
       />
 
       {/* Iteration 1 — takeoff/landing traffic light, delay-risk meter, animated warnings. */}
-      <AirportOps lang={lang} ops={ops} delay={delay} warnings={warnings} />
+      {/* Not on a closed field. The weather above is real — the site exists and so does its
+          sky — but "delay risk: low" and a takeoff traffic light describe an OPERATION, and at
+          Donetsk, Nicosia or Tripoli there is none. Saying it anyway is the same class of error
+          as calling an air base an airport, one screen further down. */}
+      {a.kind === "closed" ? null : (
+        <AirportOps lang={lang} ops={ops} delay={a.kind === "mil" ? null : delay} warnings={warnings} />
+      )}
 
       {/* Iteration 2 — animated wind compass. */}
       <section className="rounded-3xl glass p-5" aria-label={s("windTitle")}>
@@ -227,7 +244,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
 
       {/* Iteration 5 — airport info (ICAO/elevation/coords/tz) + runways + active-runway crosswind. */}
       {rwyData && (
-        <AirportRunways lang={lang} iata={a.iata} data={rwyData} lat={a.lat} lon={a.lon} tzLabel={fc.timezone} windDir={c.windDirection} windKmh={c.windSpeed} />
+        <AirportRunways lang={lang} kind={a.kind} iata={a.iata} data={rwyData} lat={a.lat} lon={a.lon} tzLabel={fc.timezone} windDir={c.windDirection} windKmh={c.windSpeed} />
       )}
 
       <section className="rounded-3xl glass p-5" aria-label={s("nearbyAirports")}>
