@@ -10,6 +10,7 @@
 // Everything is derived SERVER-SIDE (spoof-resistant) and best-effort — analytics never 5xx.
 import { recordView, recordPage, recordDim, withApiCounter } from "@/lib/api-stats";
 import { readBodyCapped } from "@/lib/http-body";
+import { isAutomatedClient } from "@/lib/analytics/automated-client";
 import {
   normalizePagePath, categoryOf, langFromPath, deviceFromUa,
   engineFromHost, sourceFromRef, countryFromHeaders, hostOf,
@@ -31,6 +32,14 @@ function normalizeView(raw: unknown): string | null {
 }
 
 async function handlePost(req: Request): Promise<Response> {
+  // Same rule as /api/vitals: a dataset meant to describe visitors must not count crawlers.
+  // This endpoint is measured CLEAN today — 7 of 227 beacons on 31.08.2026, because ViewTracker
+  // is mounted in the AppShell while useReportWebVitals fires on every route, which is why vitals
+  // took 4.157 bot samples the same day and this took seven. The gate is here anyway: the day the
+  // shell reaches the SEO routes, an audit would silently invent 5.000 sessions from a datacentre,
+  // each carrying a country/device/source dimension. Answered 204 like an accepted beacon.
+  if (isAutomatedClient(req.headers.get("user-agent"))) return new Response(null, { status: 204 });
+
   let body: { view?: unknown; path?: unknown; ref?: unknown; entry?: unknown } = {};
   try {
     const declaredLen = Number(req.headers.get("content-length"));

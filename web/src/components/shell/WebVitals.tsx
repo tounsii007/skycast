@@ -19,7 +19,13 @@ export function WebVitals() {
     //    (or a visitor declined analytics). sendBeacon survives page unload.
     try {
       const body = JSON.stringify({ name: metric.name, value: metric.value, rating: metric.rating, id: metric.id });
-      if (typeof navigator !== "undefined" && navigator.sendBeacon) {
+      // Skip an automated browser before the request is even made. `navigator.webdriver` is set
+      // by every CDP/WebDriver-driven Chrome, which is what a rendering crawler is. This is only
+      // the cheap first line — a crawler that clears the flag is still dropped SERVER-side by
+      // lib/analytics/automated-client, which is the authoritative check; this one just saves the
+      // round trip (4.061 of them on 31.08.2026).
+      const automated = typeof navigator !== "undefined" && navigator.webdriver === true;
+      if (!automated && typeof navigator !== "undefined" && navigator.sendBeacon) {
         navigator.sendBeacon("/api/vitals", new Blob([body], { type: "application/json" }));
       }
     } catch {
