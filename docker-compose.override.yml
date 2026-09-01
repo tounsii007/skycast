@@ -21,11 +21,38 @@ services:
         # frontends sat at 66–69 % and the api at 73 %.
         #
         # Why 1920 and not lower: the worst case this config can legitimately reach is
-        # shared_buffers 512M + maintenance_work_mem 256M + work_mem 32M × the api's 24-connection
-        # JDBC pool (768M) ≈ 1536M, plus per-connection overhead ≈ 1.8G. 1920M keeps 128M above the
-        # reservation below, which is the floor Postgres is GUARANTEED; taking it down to the
-        # reservation itself would leave nothing between "guaranteed" and "killed".
-        limits: { cpus: "1.0", memory: 1920M }
+        # shared_buffers 512M + maintenance_work_mem 256M + work_mem 32M × the api's JDBC pool,
+        # plus per-connection overhead. That arithmetic USED to end at ≈1.8G and it no longer does:
+        # the pool went 24 → 40 on 2026-09-01 (v1.24.29), so the same worst case is now 512 + 256 +
+        # 1280 = 2048M — ABOVE this limit. work_mem is a per-sort allowance, not a per-connection
+        # allocation, so 40 connections only reach it if 40 of them sort large result sets at the
+        # same moment, which this workload does not do; measured through the 2026-09-01 flood
+        # Postgres held 1.04G. But the headroom that made 1920M safe is gone, and the lever if it
+        # ever binds is work_mem 32M → 16M, which puts the worst case back at 1536M.
+        #
+        # 1.0 → 2.0 CPU (2026-09-01, during the distributed flood): the box has 6 cores and this
+        # container was the measured bottleneck of the whole stack. Over a full hour of sampling at
+        # 30 s (10:45–11:44 UTC) it sat at 45/45/43/34/28/46/42 % of its ONE-core limit, touched or
+        # crossed 100 % nine times, and EVERY burst of 500s in that hour — 72 at 11:07, 2 at 11:30,
+        # 74 at 11:37 — began at one of those ceilings. The app's own error path is what surfaces:
+        # the JDBC pool cannot get a connection out of a database that has no CPU left to answer.
+        #
+        # Applied live with `docker update --cpus 2 skycast-postgres`, which changes the cgroup
+        # without recreating the container — verified: cpu.max went to "200000 100000", RestartCount
+        # stayed 0 and StartedAt stayed 2026-08-31T09:20:19. THIS LINE is the half that survives a
+        # `docker compose up -d`; without it the next deploy silently reverts to one core.
+        #
+        # The sum of all limits is now 9.8 CPU on a 6-core box. That is deliberate and it is not
+        # over-commitment in the memory sense: a cpu limit is a CEILING, not a reservation, so an
+        # idle container lends its share instead of reserving it. Nothing here is guaranteed a core.
+        #
+        # THE EFFECT OF THIS CHANGE IS UNMEASURED, and honestly so: the flood collapsed at 11:46
+        # UTC — from 1,392 requests/minute at 11:45 to 29 the next minute — which was BEFORE the
+        # change was applied. Since then Postgres has idled at 0.02 % of even its old one-core
+        # limit. The justification above rests entirely on the hour of sampling that preceded it,
+        # not on any after/before comparison. If the flood returns, that comparison is the first
+        # thing to make.
+        limits: { cpus: "2.0", memory: 1920M }
         reservations: { memory: 1792M }
   # Redis ISR cache — maxmemory + overhead; LRU-bounded so it can't exceed this. 512M thrashed hard
   # (553k evictions/17h, 34% hit); 1gb helped (evictions -80%, hit 44%) but still ran 100% full and
