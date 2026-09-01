@@ -30,7 +30,14 @@ vi.mock("@/lib/place-i18n", () => ({
 }));
 // Only the canonical is read off the metadata here; a null brief just makes the robots gate
 // fire, which leaves `alternates.canonical` in place and keeps the fixture small.
-vi.mock("@/lib/seo/climate-risk-cached", () => ({ getClimateRiskCached: vi.fn(async () => null) }));
+//
+// `upstreamOk: true` is what makes the gate fire: null-because-answered is the THIN case. The
+// outage case (upstreamOk false) deliberately does not gate any more — see
+// climate-risk-robots.test.ts and the note in climate-risk-meta.
+vi.mock("@/lib/seo/climate-risk-cached", () => ({
+  getClimateRiskCached: vi.fn(async () => null),
+  getClimateRiskOutcomeCached: vi.fn(async () => ({ brief: null, upstreamOk: true })),
+}));
 vi.mock("@/components/seo/SetPagePlace", () => ({ SetPagePlace: () => null }));
 vi.mock("@/components/ads", () => ({ AdBanner: () => null, AdInArticle: () => null, AdMobileBanner: () => null }));
 vi.mock("@/components/seo/FaqList", () => ({ FaqList: () => null }));

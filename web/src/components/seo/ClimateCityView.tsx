@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { viewPath, withLangPrefix } from "@/lib/seo/view-path";
 import { resolveCityLooseAny } from "@/lib/seo/resolve-city-server";
-import { getClimateCached } from "@/lib/seo/climate-cached";
+import { getClimateCached, getClimateProbeCached } from "@/lib/seo/climate-cached";
+import { gateHasData } from "@/lib/seo/data-probe";
 import { hasClimateData } from "@/lib/seo/climate-quality";
 import type { ClimateRecord } from "@/lib/climate";
 import type { City } from "@/lib/world-cities";
@@ -84,8 +85,11 @@ export async function climateCityMetadata(slug: string, lang: PageLang): Promise
   const enPath = viewPath("climate", r.city);
   const translated = lang !== "en" && hasClimateCityLocale(lang);
   const canonical = enPath ? `${SITE_URL}${withLangPrefix(enPath, translated ? lang : "en")}` : null;
-  const clim = await getClimateCached(r.city.lat, r.city.lon, new Date().getUTCFullYear());
-  const robots = enPath ? cityDataRobotsLang(r.city, hasClimateData(clim), lang) : NO_URL_ROBOTS;
+  const climProbe = await getClimateProbeCached(r.city.lat, r.city.lon, new Date().getUTCFullYear());
+  const clim = climProbe.data;
+  // gateHasData: a failed fetch must not be read as thin content — it froze a noindex into the
+  // ISR entry of pages that were never thin. See lib/seo/data-probe.
+  const robots = enPath ? cityDataRobotsLang(r.city, gateHasData(hasClimateData(clim), climProbe), lang) : NO_URL_ROBOTS;
   const images = ogCityImage(cityLoc, country, lang, title, { kind: "climate", cc: r.city.countryCode });
   return {
     title,

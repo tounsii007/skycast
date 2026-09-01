@@ -61,21 +61,45 @@ async function fetchWindow(lat: number, lon: number, start: string, end: string,
 }
 
 /**
+ * What one probe learned — the profile AND whether the upstream actually answered.
+ *
+ * `brief: null` alone is ambiguous, and the ambiguity had teeth: the caller could not tell
+ * "the models answered and this coordinate has no usable series" (a permanent property, and a
+ * legitimate reason not to index) from "the climate API did not answer just now" (a blip). Both
+ * arrived as null, the metadata gate read both as thin, and the resulting `noindex` was then
+ * frozen into the page's ISR entry for the whole revalidate window. Measured: on 31.08.2026
+ * Ahrefs found 15 million-cities — Moscow, Nairobi, Quito, Jinan, Qingdao, Ningbo, Taiyuan,
+ * Wenzhou, Luanda, Faisalabad, Lomé, Ürümqi, Quezon City, Zhuhai, Shiyan — carrying
+ * `noindex, follow` on /climate-risk. All fifteen were indexable again on 01.09.2026 with no code
+ * change in between.
+ */
+export interface ClimateRiskOutcome {
+  brief: ClimateRiskBrief | null;
+  /** False ONLY when the fetch itself failed and no cached copy could stand in for it. */
+  upstreamOk: boolean;
+}
+
+/**
  * Return the multi-model climate-risk profile for a coordinate, computing it server-side and
  * caching the result across L1 (in-process) + L2 (Redis). Returns null on any upstream failure so
  * the page renders its useful fallback instead of a 404 (a transient climate-API blip must never 404).
  */
 export async function getClimateRiskBrief(lat: number, lon: number, signal?: AbortSignal): Promise<ClimateRiskBrief | null> {
+  return (await getClimateRiskOutcome(lat, lon, signal)).brief;
+}
+
+/** As getClimateRiskBrief, but says WHY the profile is missing. See ClimateRiskOutcome. */
+export async function getClimateRiskOutcome(lat: number, lon: number, signal?: AbortSignal): Promise<ClimateRiskOutcome> {
   const key = `${lat.toFixed(3)},${lon.toFixed(3)},ens${ENSEMBLE_MODELS.length}`;
   const now = Date.now();
 
   const hit = cache.get(key); // L1
-  if (hit && hit.expires > now) return hit.brief;
+  if (hit && hit.expires > now) return { brief: hit.brief, upstreamOk: true };
 
   const shared = await cacheGet<ClimateRiskBrief>(`crisk:${key}`); // L2 (best-effort)
   if (shared) {
     cache.set(key, { brief: shared, expires: now + TTL_MS });
-    return shared;
+    return { brief: shared, upstreamOk: true };
   }
 
   let brief: ClimateRiskBrief;
@@ -87,11 +111,15 @@ export async function getClimateRiskBrief(lat: number, lon: number, signal?: Abo
     const profile = buildEnsembleProfile(baseline, future, ENSEMBLE_MODELS);
     if (!profile) {
       // A structurally-valid response that carries no usable series → serve stale if we have it.
-      return hit?.brief ?? null;
+      // The upstream ANSWERED, so this is a property of the coordinate, not an outage: the thin
+      // gate is allowed to fire on it.
+      return { brief: hit?.brief ?? null, upstreamOk: true };
     }
     brief = { ...profile, computedAt: new Date().toISOString() };
   } catch {
-    return hit?.brief ?? null; // stale-but-useful beats an empty page
+    // stale-but-useful beats an empty page. If there is not even a stale copy, say so — the
+    // caller must not read this as "this place has no climate data".
+    return { brief: hit?.brief ?? null, upstreamOk: hit?.brief != null };
   }
 
   if (cache.size >= MAX_ENTRIES) {
@@ -100,7 +128,7 @@ export async function getClimateRiskBrief(lat: number, lon: number, signal?: Abo
   }
   cache.set(key, { brief, expires: now + TTL_MS });
   await cacheSet(`crisk:${key}`, brief, REDIS_TTL_S); // L2 (best-effort)
-  return brief;
+  return { brief, upstreamOk: true };
 }
 
 /** react.cache-free per-request memo isn't needed here (metadata + render share one lookup via

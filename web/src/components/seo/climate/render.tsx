@@ -9,7 +9,8 @@ import { notFound } from "next/navigation";
 import { resolveCityLooseAny } from "@/lib/seo/resolve-city-server";
 import { countryName } from "@/lib/seo/place-format";
 import { citySecondaryIndexableLang } from "@/lib/seo/robots";
-import { getClimateProjectionCached } from "@/lib/seo/climate-projection-cached";
+import { getClimateProjectionCached, getClimateProjectionProbeCached } from "@/lib/seo/climate-projection-cached";
+import { gateHasData } from "@/lib/seo/data-probe";
 import { hasProjectionData } from "@/lib/climate-change-projection";
 import { projectionMetadata, projectionLd, warmingCategory, heatClassKey, type SubSeg } from "@/lib/seo/climate-change";
 import { getClimateDict, fmt } from "@/lib/seo/climate-change-i18n";
@@ -31,11 +32,14 @@ export async function climateChangeMetadata(seg: SubSeg, slug: string, lang: str
   // shapes under "Nicht gefunden (404)". Same lesson as v1.20.37 (faq + outdoor-weather).
   const r = await resolveCityLooseAny([slug]);
   if (!r) return { title: "Climate change — location not found" };
-  const proj = await getClimateProjectionCached(r.city.lat, r.city.lon);
+  const projProbe = await getClimateProjectionProbeCached(r.city.lat, r.city.lon);
+  const proj = projProbe.data;
   const has = hasProjectionData(proj);
   const d = getClimateDict(lang);
   const lead = has ? buildContent(seg, r.city, countryName(r.city.countryCode), proj!, d, lang).lead : undefined;
-  return projectionMetadata(seg, r.city, has, lang, lead);
+  // The LEAD uses `has` (there is nothing to write without data); the robots gate uses
+  // gateHasData, so an outage cannot mark a real city thin. See lib/seo/data-probe.
+  return projectionMetadata(seg, r.city, has, lang, lead, gateHasData(has, projProbe));
 }
 
 /** Render a sub-page in `lang`. Un-prefixed (en) and /<lang>/ routes both call this. */

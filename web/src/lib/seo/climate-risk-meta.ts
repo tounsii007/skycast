@@ -8,8 +8,9 @@ import { SITE_URL } from "@/lib/site";
 import { localizedHreflang } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityDataRobotsLang } from "@/lib/seo/robots";
-import { getClimateRiskCached } from "@/lib/seo/climate-risk-cached";
+import { getClimateRiskOutcomeCached } from "@/lib/seo/climate-risk-cached";
 import { hasRiskData } from "@/lib/climate-projection";
+import { gateHasData } from "@/lib/seo/data-probe";
 import { crt, isCrTranslated, fillCr } from "@/lib/seo/climate-risk-i18n";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { clampTitle } from "./title-clamp";
@@ -48,12 +49,15 @@ export async function climateRiskCityMetadata(city: City, lang: string): Promise
   // 246 characters live before this — Google shows ~160 and cuts the rest mid-word.
   const description = clampMeta(fillCr(t.metaDesc, { city: city.name, country }));
 
-  const brief = await getClimateRiskCached(city.lat, city.lon);
+  const { brief, upstreamOk } = await getClimateRiskOutcomeCached(city.lat, city.lon);
   // Key the localized floor off the EFFECTIVE (rendered) language: a translated twin is a
   // distinct /<lang>/ page (localized 500k gate); an untranslated one renders English and
   // canonicalises back to the English URL, so it takes the English gate (no noindex+canonical
   // conflict — the canonical fold-back already keeps the partly-English twin out of the index).
-  const robots = enPath ? cityDataRobotsLang(city, hasRiskData(brief), effLang) : NO_URL_ROBOTS;
+  // gateHasData is the whole fix for the frozen noindex: the DATA half of the gate may only fire
+  // when the upstream actually answered. The reasoning, and the fifteen million-cities it was
+  // measured on, live in lib/seo/data-probe.
+  const robots = enPath ? cityDataRobotsLang(city, gateHasData(hasRiskData(brief), { upstreamOk }), effLang) : NO_URL_ROBOTS;
   const images = ogCityImage(city.name, enCountry, undefined, undefined, { kind: "climateRisk", cc: city.countryCode });
   // Indexable (robots undefined) → self-canonical + reciprocal hreflang; gated → canonical only;
   // no publishable slug → neither. Built INSIDE the branch that emits it: the 35-entry cluster was

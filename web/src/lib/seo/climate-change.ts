@@ -81,7 +81,20 @@ function pageTitle(seg: SubSeg, city: City, lang: string): string {
  * twin. Robots gate on city value + data availability, exactly like the parent climate page.
  * `lead` (the projection-filled summary) becomes the meta description when available.
  */
-export function projectionMetadata(seg: SubSeg, city: City, hasData: boolean, lang: string, lead?: string): Metadata {
+export function projectionMetadata(
+  seg: SubSeg,
+  city: City,
+  hasData: boolean,
+  lang: string,
+  lead?: string,
+  /**
+   * What the ROBOTS gate should treat as "has data". Separate from `hasData` because the two ask
+   * different questions: the copy needs real numbers to write a lead, while the gate must not call
+   * a page thin when the fetch merely failed — see lib/seo/data-probe. Defaults to `hasData`, so
+   * a caller that has no probe keeps the old behaviour exactly.
+   */
+  indexHasData: boolean = hasData,
+): Metadata {
   const enCountry = countryName(city.countryCode);
   const title = clampTitle(pageTitle(seg, city, lang));
   // The lead is a full body paragraph, so it routinely overran the snippet — measured live at
@@ -96,7 +109,7 @@ export function projectionMetadata(seg: SubSeg, city: City, hasData: boolean, la
   // instruction rather than once as a canonical.
   const enPath = viewPath("climate", city, seg);
   const canonical = enPath ? `${SITE_URL}${withLangPrefix(enPath, lang)}` : null;
-  const robots = enPath ? cityDataRobotsLang(city, hasData, lang) : NO_URL_ROBOTS;
+  const robots = enPath ? cityDataRobotsLang(city, indexHasData, lang) : NO_URL_ROBOTS;
   const languages = robots || !enPath ? undefined : cityHreflang(localizedHreflang(enPath, SITE_URL, hasClimateLocale), city);
   const ogLocale = BCP47[lang as keyof typeof BCP47]?.replace("-", "_");
   // One card per request: the identical call sat in both openGraph and twitter.

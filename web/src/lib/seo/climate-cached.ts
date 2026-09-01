@@ -1,16 +1,23 @@
 import { cache } from "react";
+import { probeUpstream, type DataProbe } from "@/lib/seo/data-probe";
 import { getClimateBrief, getClimateBriefDirect } from "@/lib/climate-server";
 import { SITE_URL } from "@/lib/site";
 
-/** Per-request climate probe shared by metadata and render. Failures become null so the route
- * can render a useful fallback while its metadata safely prevents thin-content indexing. */
-export const getClimateCached = cache(async (lat: number, lon: number, year: number) => {
-  try {
-    return await getClimateBrief(SITE_URL, lat, lon, year);
-  } catch {
-    return null;
-  }
-});
+/**
+ * Per-request climate probe shared by metadata and render, reporting WHY the brief is missing.
+ *
+ * The old wrapper swallowed failures into null "so the route can render a useful fallback while
+ * its metadata safely prevents thin-content indexing" — and that second clause is the defect: a
+ * failed fetch is not thin content, and ISR freezes the resulting noindex. See lib/seo/data-probe.
+ */
+export const getClimateProbeCached = cache(
+  (lat: number, lon: number, year: number): Promise<DataProbe<Awaited<ReturnType<typeof getClimateBrief>>>> =>
+    probeUpstream(() => getClimateBrief(SITE_URL, lat, lon, year)),
+);
+
+/** Just the brief — for renderers, which show their fallback when there is none. */
+export const getClimateCached = async (lat: number, lon: number, year: number) =>
+  (await getClimateProbeCached(lat, lon, year)).data;
 
 /** Event pages need monthly normals but not the 1960-present trend series. Keep that lighter
  * core request shared between generateMetadata and the page render, and degrade to null within
