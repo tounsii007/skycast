@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../../../core/network/json_cache.dart';
 import '../../../core/network/upstream.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/providers/app_providers.dart';
@@ -90,15 +91,20 @@ class AviationData {
   static double _d(dynamic v) => v == null ? 0 : (v as num).toDouble();
 }
 
+/// Screen tag under which the aviation view reports staleness.
+const aviationTag = 'aviation';
+
 final aviationProvider = FutureProvider<AviationData>((ref) async {
   final (lat, lon) = ref.watch(selectedPlaceProvider.select((p) => (p.latitude, p.longitude)));
   final client = ref.read(dioClientProvider);
+  final scope = ref.read(jsonCacheProvider).scope();
   final hourly = <String>[
     'temperature_2m', 'dew_point_2m', 'visibility', 'cloud_cover_low', 'freezing_level_height', 'is_day',
     for (final p in aviationLevels) ...['wind_speed_${p}hPa', 'wind_direction_${p}hPa', 'temperature_${p}hPa'],
     for (final p in [925, 850, 700, 500]) 'relative_humidity_${p}hPa',
   ];
-  final data = await client.getJson(Upstream.forecast, query: {
+  final data = await scope.get(JsonCache.placeKey('aviation', lat, lon), () =>
+      client.getJson(Upstream.forecast, query: {
     'latitude': lat,
     'longitude': lon,
     'current': 'temperature_2m,dew_point_2m,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,'
@@ -106,8 +112,9 @@ final aviationProvider = FutureProvider<AviationData>((ref) async {
     'hourly': hourly.join(','),
     'timezone': 'auto',
     'forecast_days': 2,
-  });
-  final m = data as Map<String, dynamic>;
+  }));
+  ref.read(offlineStatusProvider.notifier).report(aviationTag, scope.oldest);
+  final m = (data as Map).cast<String, dynamic>();
   final c = (m['current'] as Map<String, dynamic>?) ?? {};
   final h = (m['hourly'] as Map<String, dynamic>?) ?? {};
   final times = ((h['time'] as List?) ?? []).cast<String>();

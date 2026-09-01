@@ -7,6 +7,7 @@ import '../../../core/utils/log.dart';
 import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/arc_gauge.dart';
+import '../../../core/widgets/saved_data_banner.dart';
 import '../../../core/widgets/card_edge.dart';
 import '../../../core/widgets/charts.dart';
 import '../../../core/widgets/error_retry.dart';
@@ -56,6 +57,7 @@ class ProScreen extends ConsumerWidget {
               child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 6, 16, 120),
               children: [
+                const SavedDataBanner(tag: proTag),
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
                   child: Text(l.t('sub.pro'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),

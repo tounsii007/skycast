@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../../../core/network/json_cache.dart';
 import '../../../core/network/upstream.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/providers/app_providers.dart';
@@ -137,10 +138,15 @@ class History {
 }
 
 /// Past-N-days observed weather for the selected place (Open-Meteo `past_days`).
+/// Screen tag under which the history view reports staleness.
+const historyTag = 'history';
+
 final historyProvider = FutureProvider.family<History, int>((ref, days) async {
   final (lat, lon) = ref.watch(selectedPlaceProvider.select((p) => (p.latitude, p.longitude)));
   final client = ref.read(dioClientProvider);
-  final data = await client.getJson(Upstream.forecast, query: {
+  final scope = ref.read(jsonCacheProvider).scope();
+  final data = await scope.get(JsonCache.placeKey('history.$days', lat, lon), () =>
+      client.getJson(Upstream.forecast, query: {
     'latitude': lat,
     'longitude': lon,
     'daily': 'weather_code,temperature_2m_max,temperature_2m_min,temperature_2m_mean,'
@@ -149,9 +155,11 @@ final historyProvider = FutureProvider.family<History, int>((ref, days) async {
     'timezone': 'auto',
     'past_days': days.clamp(1, 92),
     'forecast_days': 1,
-  });
+  }));
+  ref.read(offlineStatusProvider.notifier).report(historyTag, scope.oldest);
   final now = DateTime.now();
-  return History.parse(data as Map<String, dynamic>, DateTime(now.year, now.month, now.day, 23, 59));
+  return History.parse(
+      (data as Map).cast<String, dynamic>(), DateTime(now.year, now.month, now.day, 23, 59));
 });
 
 double maxOf(Iterable<double> xs) => xs.isEmpty ? 0 : xs.reduce(math.max);

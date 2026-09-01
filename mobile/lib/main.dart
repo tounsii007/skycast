@@ -31,6 +31,7 @@ Future<void> main() async {
 
   runApp(
     ProviderScope(
+      retry: appRetry,
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
         notificationServiceProvider.overrideWithValue(notifications),

@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.48.0
+- **The data screens survive losing the network.** Climate, long range, aviation,
+  the pro board and history now fall back to the last good copy of their upstream
+  payloads instead of showing an error page, and each says so with a banner
+  carrying the time the copy was saved — "saved data" without a timestamp leaves
+  the user guessing whether they are looking at this morning or last Tuesday.
+- The climate cache keys deliberately omit the date window they were fetched for.
+  The window moves with the calendar, so keying on it would miss yesterday's copy
+  on exactly the day the phone has no signal.
+- Staleness is per screen, not one global flag: the phone can perfectly well hold
+  a fresh forecast and a saved climatology at the same time, and a banner over the
+  wrong screen is worse than no banner. The forecast and air-quality caches moved
+  onto the same store and now report through the same channel.
+- **A screen with no signal used to spin for forty seconds before admitting it.**
+  Riverpod 3 retries any provider that fails with an exception ten times with
+  exponential backoff; on top of the network client's own three attempts per
+  request that is up to thirty round trips on a phone that has no signal at all.
+  A network failure is now not retried at the provider layer at all — by the time
+  it arrives it has already been retried where retrying is cheap and targeted, and
+  the cache has already been asked for its last good copy.
+
 ## 1.47.0
 - **A store for the last good copy of every upstream payload** (`JsonCache`), so a
   data screen that loses the network can show the previous answer instead of an

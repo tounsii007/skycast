@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:ui' show PlatformDispatcher;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../core/network/json_cache.dart';
 import '../../../../core/providers/app_providers.dart';
 import '../../../../core/l10n/locale_provider.dart';
 import '../../../../core/utils/units.dart';
@@ -185,42 +186,24 @@ class UnitsNotifier extends Notifier<UnitSystem> {
 
 final unitsProvider = NotifierProvider<UnitsNotifier, UnitSystem>(UnitsNotifier.new);
 
-/// Whether the last forecast load was served from the offline cache (true) or
-/// fresh from the network (false). Drives the "showing saved data" banner.
-class OfflineNotifier extends Notifier<bool> {
-  @override
-  bool build() => false;
-  void set(bool v) {
-    if (state != v) state = v;
-  }
-}
-
-final offlineProvider = NotifierProvider<OfflineNotifier, bool>(OfflineNotifier.new);
+/// Screen tag under which the forecast reports its staleness. See
+/// [offlineStatusProvider] and `SavedDataBanner`.
+const forecastTag = 'forecast';
 
 /// Live forecast for the selected place. Watches only the coordinates so a
 /// language-only re-localization of the place (same spot, translated text)
-/// never triggers a redundant refetch. Caches the last good result and falls
-/// back to it offline, flagging [offlineProvider] so the UI can say so.
+/// never triggers a redundant refetch. Falls back to the last good copy when the
+/// network fails, reporting its age so the home screen can say so.
 final forecastProvider = FutureProvider<Forecast>((ref) async {
   final (lat, lon) = ref.watch(selectedPlaceProvider.select((p) => (p.latitude, p.longitude)));
-  final prefs = ref.read(sharedPreferencesProvider);
-  final key = 'skycast.cache.forecast.${lat.toStringAsFixed(2)},${lon.toStringAsFixed(2)}';
-  try {
-    final f = await ref.watch(weatherRepositoryProvider).getForecast(lat, lon);
-    prefs.setString(key, jsonEncode(f.toJson()));
-    ref.read(offlineProvider.notifier).set(false);
-    return f;
-  } catch (e) {
-    final cached = prefs.getString(key);
-    if (cached != null) {
-      try {
-        final f = Forecast.fromJson(jsonDecode(cached) as Map<String, dynamic>);
-        ref.read(offlineProvider.notifier).set(true);
-        return f;
-      } catch (_) {/* corrupt cache — fall through to rethrow */}
-    }
-    rethrow;
-  }
+  final hit = await ref.read(jsonCacheProvider).model<Forecast>(
+        JsonCache.placeKey('forecast', lat, lon),
+        () => ref.watch(weatherRepositoryProvider).getForecast(lat, lon),
+        toJson: (f) => f.toJson(),
+        fromJson: (j) => Forecast.fromJson((j as Map).cast<String, dynamic>()),
+      );
+  ref.read(offlineStatusProvider.notifier).report(forecastTag, hit.savedAt);
+  return hit.value;
 });
 
 /// Official government severe-weather warnings for the selected place, localized
@@ -235,21 +218,18 @@ final officialWarningsProvider = FutureProvider<List<OfficialWarning>>((ref) asy
   return ref.read(warningsApiProvider).fetch(place, lang);
 });
 
+/// Screen tag for air quality. Separate from [forecastTag]: the two come from
+/// different endpoints and can perfectly well be fresh and saved at the same time.
+const airQualityTag = 'air';
+
 final airQualityProvider = FutureProvider<AirQuality>((ref) async {
   final (lat, lon) = ref.watch(selectedPlaceProvider.select((p) => (p.latitude, p.longitude)));
-  final prefs = ref.read(sharedPreferencesProvider);
-  final key = 'skycast.cache.aqi.${lat.toStringAsFixed(2)},${lon.toStringAsFixed(2)}';
-  try {
-    final a = await ref.watch(weatherRepositoryProvider).getAirQuality(lat, lon);
-    prefs.setString(key, jsonEncode(a.toJson()));
-    return a;
-  } catch (e) {
-    final cached = prefs.getString(key);
-    if (cached != null) {
-      try {
-        return AirQuality.fromJson(jsonDecode(cached) as Map<String, dynamic>);
-      } catch (_) {/* corrupt cache — fall through to rethrow */}
-    }
-    rethrow;
-  }
+  final hit = await ref.read(jsonCacheProvider).model<AirQuality>(
+        JsonCache.placeKey('aqi', lat, lon),
+        () => ref.watch(weatherRepositoryProvider).getAirQuality(lat, lon),
+        toJson: (a) => a.toJson(),
+        fromJson: (j) => AirQuality.fromJson((j as Map).cast<String, dynamic>()),
+      );
+  ref.read(offlineStatusProvider.notifier).report(airQualityTag, hit.savedAt);
+  return hit.value;
 });

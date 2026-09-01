@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../../../core/network/json_cache.dart';
 import '../../../core/network/upstream.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -136,28 +137,36 @@ ClimateTrend? _olsTrend(_Archive a) {
   return ClimateTrend(annual, b * 10, r2);
 }
 
+/// Screen tag under which the climate view reports staleness.
+const climateTag = 'climate';
+
 final climateProvider = FutureProvider<ClimateData>((ref) async {
   final (lat, lon) = ref.watch(selectedPlaceProvider.select((p) => (p.latitude, p.longitude)));
   final client = ref.read(dioClientProvider);
+  final scope = ref.read(jsonCacheProvider).scope();
   final now = DateTime.now();
-  Future<_Archive> pull(String start, String end) async {
-    final data = await client.getJson(Upstream.archive, query: {
+  // The cache key deliberately omits the date window. The window moves with the
+  // calendar, so keying on it would miss the copy stored yesterday — exactly the day
+  // the phone is offline. Normals shift by a day; that is the point of a fallback.
+  Future<_Archive> pull(String start, String end, String slot) async {
+    final data = await scope.get(JsonCache.placeKey('climate.$slot', lat, lon), () =>
+        client.getJson(Upstream.archive, query: {
       'latitude': lat,
       'longitude': lon,
       'start_date': start,
       'end_date': end,
       'daily': 'temperature_2m_mean,temperature_2m_max,temperature_2m_min,precipitation_sum',
       'timezone': 'auto',
-    });
-    return _Archive.parse(data as Map<String, dynamic>);
+    }));
+    return _Archive.parse((data as Map).cast<String, dynamic>());
   }
 
   // Baseline = the last 10 complete calendar years (web changed from 1991–2020).
   final baseEndYear = now.year - 1;
   final baseStartYear = baseEndYear - 9;
-  final baseline = await pull('$baseStartYear-01-01', '$baseEndYear-12-31');
+  final baseline = await pull('$baseStartYear-01-01', '$baseEndYear-12-31', 'baseline');
   final refEnd = now.subtract(const Duration(days: 6)); // ERA5 latency
-  final refYear = await pull('${now.year}-01-01', '${refEnd.year}-${refEnd.month.toString().padLeft(2, '0')}-${refEnd.day.toString().padLeft(2, '0')}');
+  final refYear = await pull('${now.year}-01-01', '${refEnd.year}-${refEnd.month.toString().padLeft(2, '0')}-${refEnd.day.toString().padLeft(2, '0')}', 'ref');
 
   // Anomaly: compare ref-year mean to baseline restricted to the same months present.
   final refMonths = refYear.dates.map((d) => d.month).toSet();
@@ -203,11 +212,12 @@ final climateProvider = FutureProvider<ClimateData>((ref) async {
   // Optional long trend (best-effort).
   ClimateTrend? trend;
   try {
-    final t = await pull('1970-01-01', '${now.year - 1}-12-31');
+    final t = await pull('1970-01-01', '${now.year - 1}-12-31', 'trend');
     trend = _olsTrend(t);
   } on DioException catch (_) {
   } catch (_) {}
 
+  ref.read(offlineStatusProvider.notifier).report(climateTag, scope.oldest);
   return ClimateData(
     monthlyTempNormal: _monthlyMeans(baseline.dates, baseline.mean),
     monthlyPrecipNormal: _monthlyPrecipNormal(baseline.dates, baseline.precip),

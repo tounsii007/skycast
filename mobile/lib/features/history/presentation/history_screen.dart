@@ -7,6 +7,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/charts.dart';
+import '../../../core/widgets/saved_data_banner.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/sky_app_bar.dart';
@@ -62,6 +63,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
               child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 6, 16, 120),
               children: [
+                const SavedDataBanner(tag: historyTag),
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
                   child: Text(l.t('page.historyDesc'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),

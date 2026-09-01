@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/network/json_cache.dart';
 import '../../../core/network/upstream.dart';
 import '../../../core/providers/app_providers.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
@@ -153,10 +154,14 @@ class ProData {
 
 /// Pro forecast for the selected place. Requests the extra Open-Meteo fields the
 /// standard forecast omits (radiation, 120 m wind, CAPE, VPD, dew point, …).
+/// Screen tag under which the pro board reports staleness.
+const proTag = 'pro';
+
 final proDataProvider = FutureProvider<ProData>((ref) async {
   final (lat, lon) = ref.watch(selectedPlaceProvider.select((p) => (p.latitude, p.longitude)));
   final client = ref.read(dioClientProvider);
-  final data = await client.getJson(
+  final scope = ref.read(jsonCacheProvider).scope();
+  final data = await scope.get(JsonCache.placeKey('pro', lat, lon), () => client.getJson(
     Upstream.forecast,
     query: {
       'latitude': lat,
@@ -169,17 +174,18 @@ final proDataProvider = FutureProvider<ProData>((ref) async {
       'timezone': 'auto',
       'forecast_days': 2,
     },
-  );
+  ));
   // Best-effort marine fetch (separate Open-Meteo host; null inland or on error).
   double? wh, wp, wdir;
   try {
-    final md = await client.getJson(Upstream.marine, query: {
+    final md = await scope.get(JsonCache.placeKey('pro.marine', lat, lon), () =>
+        client.getJson(Upstream.marine, query: {
       'latitude': lat,
       'longitude': lon,
       'current': 'wave_height,wave_period,wave_direction',
       'timezone': 'auto',
-    });
-    final mc = (md as Map<String, dynamic>)['current'] as Map<String, dynamic>?;
+    }));
+    final mc = ((md as Map)['current'] as Map?)?.cast<String, dynamic>();
     if (mc != null) {
       wh = (mc['wave_height'] as num?)?.toDouble();
       wp = (mc['wave_period'] as num?)?.toDouble();
@@ -187,5 +193,7 @@ final proDataProvider = FutureProvider<ProData>((ref) async {
     }
   } catch (_) {}
 
-  return ProData.parse(data as Map<String, dynamic>, waveHeight: wh, wavePeriod: wp, waveDirection: wdir);
+  ref.read(offlineStatusProvider.notifier).report(proTag, scope.oldest);
+  return ProData.parse((data as Map).cast<String, dynamic>(),
+      waveHeight: wh, wavePeriod: wp, waveDirection: wdir);
 });
