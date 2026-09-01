@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../../../core/utils/json.dart';
 import '../../../core/network/json_cache.dart';
 import '../../../core/network/upstream.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -44,7 +45,7 @@ class LongrangeData {
     return math.max(0, 1 - (avg / 12).clamp(0, 1));
   }
 
-  static double _d(dynamic v) => v == null ? double.nan : (v as num).toDouble();
+  static double _d(dynamic v) => jnum(v, or: double.nan);
 }
 
 /// A compact rule-based summary of the 16-day outlook (the mobile counterpart of the web
@@ -100,22 +101,24 @@ final longrangeProvider = FutureProvider<LongrangeData>((ref) async {
     'timezone': 'auto',
     'forecast_days': 16,
   }));
-  final dy = (((data as Map)['daily']) as Map?)?.cast<String, dynamic>() ?? {};
-  final times = ((dy['time'] as List?) ?? []).cast<String>();
-  List col(String k) => (dy[k] as List?) ?? const [];
+  final dy = jmap(jmap(data)['daily']);
+  final times = jstrs(dy['time']);
+  List col(String k) => jlist(dy[k]);
   double at(List l, int i) => i < l.length ? LongrangeData._d(l[i]) : double.nan;
   final mx = col('temperature_2m_max'), mn = col('temperature_2m_min'), mean = col('temperature_2m_mean'),
       ps = col('precipitation_sum'), pp = col('precipitation_probability_max'), wc = col('weather_code'),
       wm = col('wind_speed_10m_max');
   final days = <LrDay>[];
   for (var i = 0; i < times.length; i++) {
+    final date = jdate(times[i]);
+    if (date == null) continue; // one unreadable day, not sixteen lost ones
     days.add(LrDay(
-      DateTime.parse(times[i]),
+      date,
       at(mx, i), at(mn, i), at(mean, i),
       at(ps, i).isNaN ? 0 : at(ps, i),
       at(pp, i).isNaN ? 0 : at(pp, i),
       at(wm, i).isNaN ? 0 : at(wm, i),
-      i < wc.length && wc[i] != null ? (wc[i] as num).toInt() : 0,
+      jint(jat(wc, i)),
     ));
   }
 
@@ -131,17 +134,21 @@ final longrangeProvider = FutureProvider<LongrangeData>((ref) async {
       'timezone': 'auto',
       'forecast_days': 35,
     }));
-    final ey = (((ed as Map)['daily']) as Map?)?.cast<String, dynamic>() ?? {};
-    final etimes = ((ey['time'] as List?) ?? []).cast<String>();
-    final memberCols = ey.keys.where((k) => k.startsWith('temperature_2m_max')).map((k) => (ey[k] as List?) ?? const []).toList();
+    final ey = jmap(jmap(ed)['daily']);
+    final etimes = jstrs(ey['time']);
+    final memberCols =
+        ey.keys.where((k) => k.startsWith('temperature_2m_max')).map((k) => jlist(ey[k])).toList();
     for (var i = 0; i < etimes.length; i++) {
       final vals = <double>[];
       for (final c in memberCols) {
-        if (i < c.length && c[i] != null) vals.add((c[i] as num).toDouble());
+        final v = jnum(jat(c, i), or: double.nan);
+        if (!v.isNaN) vals.add(v);
       }
       if (vals.length < 3) continue;
       vals.sort();
-      cone.add(LrConePoint(DateTime.parse(etimes[i]), _quantile(vals, 0.1), _quantile(vals, 0.5), _quantile(vals, 0.9)));
+      final at = jdate(etimes[i]);
+      if (at == null) continue;
+      cone.add(LrConePoint(at, _quantile(vals, 0.1), _quantile(vals, 0.5), _quantile(vals, 0.9)));
     }
   } catch (_) {}
 

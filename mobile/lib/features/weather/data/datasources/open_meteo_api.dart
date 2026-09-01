@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import '../../../../core/network/dio_client.dart';
 import '../../../../core/network/upstream.dart';
+import '../../../../core/utils/json.dart';
 import '../../domain/entities/weather_entities.dart';
 import 'forecast_blend.dart';
 import 'nowcast_blend.dart';
@@ -65,7 +66,7 @@ class OpenMeteoApi {
       'forecast_days': 15,
     }, cancel: cancel);
 
-    return _parseBlended(data as Map<String, dynamic>);
+    return _parseBlended(jmap(data));
   }
 
   /// Parses a (possibly multi-model) forecast response, blending per-model values
@@ -73,12 +74,12 @@ class OpenMeteoApi {
   /// the plain base key when no per-model keys exist — so a single-model response
   /// parses identically to before (no regression).
   Forecast _parseBlended(Map<String, dynamic> data) {
-    final c = data['current'] as Map<String, dynamic>;
-    final h = data['hourly'] as Map<String, dynamic>;
-    final dy = data['daily'] as Map<String, dynamic>;
+    final c = jrequire(data['current'], 'current');
+    final h = jrequire(data['hourly'], 'hourly');
+    final dy = jrequire(data['daily'], 'daily');
 
     // Blend the hourly series once, then index them.
-    final hTimes = (h['time'] as List).cast<String>();
+    final hTimes = jstrs(h['time']);
     final hTemp = blendSeries(h, 'temperature_2m', _models);
     final hCode = blendCodeSeries(h, 'weather_code', _models);
     final hPop = blendSeries(h, 'precipitation_probability', _models);
@@ -90,7 +91,7 @@ class OpenMeteoApi {
     double at(List<double> a, int i) => i >= 0 && i < a.length ? a[i] : 0;
     bool dayAt(int i) => i >= 0 && i < hIsDay.length ? _i(hIsDay[i]) == 1 : true;
 
-    final nowIdx = _nearestHour(hTimes, c['time'] as String);
+    final nowIdx = _nearestHour(hTimes, jstr(c['time']));
 
     // Radar-nowcast: blend minutely_15 precip into the near-term hourly precip (no-op
     // where no minutely coverage exists) + surface the compact minutely series.
@@ -106,7 +107,7 @@ class OpenMeteoApi {
     }
 
     final current = CurrentWeather(
-      time: DateTime.parse(c['time']),
+      time: jdate(c['time']) ?? DateTime.now(),
       temperature: blendScalar(c, 'temperature_2m', _models),
       apparentTemperature: blendScalar(c, 'apparent_temperature', _models),
       weatherCode: blendCodeScalar(c, 'weather_code', _models),
@@ -124,8 +125,10 @@ class OpenMeteoApi {
 
     final hourly = <HourPoint>[];
     for (var i = 0; i < hTimes.length; i++) {
+      final when = jdate(hTimes[i]);
+      if (when == null) continue; // one unreadable hour, not a lost forecast
       hourly.add(HourPoint(
-        DateTime.parse(hTimes[i]),
+        when,
         at(hTemp, i),
         i < hCode.length ? hCode[i] : 0,
         at(hPop, i).round(),
@@ -135,7 +138,7 @@ class OpenMeteoApi {
       ));
     }
 
-    final dTimes = (dy['time'] as List).cast<String>();
+    final dTimes = jstrs(dy['time']);
     final dCode = blendCodeSeries(dy, 'weather_code', _models);
     final dMax = blendSeries(dy, 'temperature_2m_max', _models);
     final dMin = blendSeries(dy, 'temperature_2m_min', _models);
@@ -148,15 +151,19 @@ class OpenMeteoApi {
 
     final daily = <DayPoint>[];
     for (var i = 0; i < dTimes.length; i++) {
+      final date = jdate(dTimes[i]);
+      if (date == null) continue;
       daily.add(DayPoint(
-        date: DateTime.parse(dTimes[i]),
+        date: date,
         weatherCode: i < dCode.length ? dCode[i] : 0,
         tempMax: at(dMax, i),
         tempMin: at(dMin, i),
         precipitationProbability: at(dPop, i).round(),
         precipitationSum: at(dSum, i),
-        sunrise: DateTime.parse((i < dSunrise.length ? dSunrise[i] : dTimes[i]).toString()),
-        sunset: DateTime.parse((i < dSunset.length ? dSunset[i] : dTimes[i]).toString()),
+        // Sun times missing for a day fall back to the day itself rather than
+        // taking the whole week down; the sun cards read that as "unknown".
+        sunrise: jdate(jstr(jat(dSunrise, i))) ?? date,
+        sunset: jdate(jstr(jat(dSunset, i))) ?? date,
         uvIndexMax: at(dUv, i),
         windSpeedMax: at(dWind, i),
       ));
@@ -185,8 +192,8 @@ class OpenMeteoApi {
       'timezone': 'auto',
       'forecast_days': 1,
     }, cancel: cancel);
-    final c = data['current'] as Map<String, dynamic>;
-    final dy = data['daily'] as Map<String, dynamic>;
+    final c = jrequire(data['current'], 'current');
+    final dy = jrequire(data['daily'], 'daily');
     double d0(String name) {
       final s = blendSeries(dy, name, _models);
       return s.isNotEmpty ? s[0] : 0;
@@ -260,7 +267,8 @@ class OpenMeteoApi {
           'us_aqi,pm2_5,pm10,ozone,nitrogen_dioxide,sulphur_dioxide,carbon_monoxide,alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,olive_pollen,ragweed_pollen',
       'timezone': 'auto',
     }, cancel: cancel);
-    final c = data['current'] as Map<String, dynamic>;
+    // No `current` block is a broken response, not clean air — see [jrequire].
+    final c = jrequire(data['current'], 'current');
     final pollen = <String, double>{};
     for (final k in ['alder_pollen', 'birch_pollen', 'grass_pollen', 'mugwort_pollen', 'olive_pollen', 'ragweed_pollen']) {
       final v = c[k];
@@ -289,9 +297,9 @@ class OpenMeteoApi {
       'timezone': 'auto',
       'forecast_days': days,
     }, cancel: cancel);
-    final h = data['hourly'] as Map<String, dynamic>?;
-    if (h == null || h['time'] == null) return const PollenForecast(days: [], daily: {});
-    final times = (h['time'] as List).map((e) => e.toString()).toList();
+    final h = jmap(data['hourly']);
+    if (h['time'] == null) return const PollenForecast(days: [], daily: {});
+    final times = jstrs(h['time']);
     final hourly = <String, List<double>>{};
     for (final k in keys) {
       final arr = h[k];
@@ -300,8 +308,8 @@ class OpenMeteoApi {
     return PollenForecast.fromHourly(times, hourly);
   }
 
-  static double _d(dynamic v) => v == null ? 0 : (v is num ? v.toDouble() : double.tryParse('$v') ?? 0);
-  static int _i(dynamic v) => v == null ? 0 : (v is num ? v.toInt() : int.tryParse('$v') ?? 0);
+  static double _d(dynamic v) => jnum(v);
+  static int _i(dynamic v) => jint(v);
   static int _nearestHour(List<String> times, String target) {
     final t = target.length >= 13 ? target.substring(0, 13) : target;
     final idx = times.indexWhere((x) => x.length >= 13 && x.substring(0, 13) == t);

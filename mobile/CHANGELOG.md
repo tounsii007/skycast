@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.49.0
+- **A quoted number no longer takes down a screen.** Six parsers read the same
+  upstream fields and only two of them tolerated `"12.3"`; being stricter on one
+  screen than another for the same field was the bug, not the tolerance. They now
+  share one set of readers with one rule: a value that cannot be read is MISSING,
+  not fatal — a null in a column, a column shorter than its timestamps, a block
+  that never arrived. Each of those is something a chart already draws as a gap.
+- Leniency stops where it would invent a reading. An air-quality response with no
+  `current` block is not "AQI 0, perfectly clean air"; it now fails naming the
+  missing block instead of surfacing a type error from three frames deeper. Inland,
+  a missing swell stays null rather than becoming a 0 m wave the pro board would
+  draw as a reading, and a missing observation stays NaN rather than a 0 °C day
+  every mean would average in.
+- **An unreadable timestamp costs one row, not the whole screen.** Every series
+  loop dropped a row it could not date by throwing; in the climate archive the row
+  is now dropped from all columns at once, so the dates and the values stay aligned.
+
 ## 1.48.0
 - **The data screens survive losing the network.** Climate, long range, aviation,
   the pro board and history now fall back to the last good copy of their upstream

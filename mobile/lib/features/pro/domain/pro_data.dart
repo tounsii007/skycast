@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/network/json_cache.dart';
+import '../../../core/utils/json.dart';
 import '../../../core/network/upstream.dart';
 import '../../../core/providers/app_providers.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
@@ -79,16 +80,16 @@ class ProData {
     this.waveDirection,
   });
 
-  static double _d(dynamic v) => v == null ? 0 : (v is num ? v.toDouble() : double.tryParse('$v') ?? 0);
+  static double _d(dynamic v) => jnum(v);
   static int _i(dynamic v) => v == null ? 0 : (v is num ? v.toInt() : int.tryParse('$v') ?? 0);
 
   factory ProData.parse(Map<String, dynamic> data,
       {double? waveHeight, double? wavePeriod, double? waveDirection}) {
-    final c = (data['current'] as Map<String, dynamic>?) ?? {};
-    final h = (data['hourly'] as Map<String, dynamic>?) ?? {};
-    final dy = (data['daily'] as Map<String, dynamic>?) ?? {};
-    final times = ((h['time'] as List?) ?? []).cast<String>();
-    List col(String k) => (h[k] as List?) ?? const [];
+    final c = jmap(data['current']);
+    final h = jmap(data['hourly']);
+    final dy = jmap(data['daily']);
+    final times = jstrs(h['time']);
+    List col(String k) => jlist(h[k]);
     final sw = col('shortwave_radiation');
     final w120 = col('wind_speed_120m');
     final wd = col('wind_direction_10m');
@@ -106,9 +107,11 @@ class ProData {
 
     final hours = <ProHour>[];
     for (var i = 0; i < times.length; i++) {
+      final when = jdate(times[i]);
+      if (when == null) continue;
       double at(List l) => i < l.length ? _d(l[i]) : 0;
       hours.add(ProHour(
-        time: DateTime.parse(times[i]),
+        time: when,
         shortwave: at(sw),
         wind120: at(w120),
         windDir: at(wd),
@@ -185,12 +188,17 @@ final proDataProvider = FutureProvider<ProData>((ref) async {
       'current': 'wave_height,wave_period,wave_direction',
       'timezone': 'auto',
     }));
-    final mc = ((md as Map)['current'] as Map?)?.cast<String, dynamic>();
-    if (mc != null) {
-      wh = (mc['wave_height'] as num?)?.toDouble();
-      wp = (mc['wave_period'] as num?)?.toDouble();
-      wdir = (mc['wave_direction'] as num?)?.toDouble();
+    final mc = jmap(jmap(md)['current']);
+    // Null, not zero: inland there is no swell to report, and the board would draw a
+    // 0 m wave as a reading rather than as an absence.
+    double? wave(String k) {
+      final v = jnum(mc[k], or: double.nan);
+      return v.isNaN ? null : v;
     }
+
+    wh = wave('wave_height');
+    wp = wave('wave_period');
+    wdir = wave('wave_direction');
   } catch (_) {}
 
   ref.read(offlineStatusProvider.notifier).report(proTag, scope.oldest);

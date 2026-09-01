@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../../../core/utils/json.dart';
 import '../../../core/network/json_cache.dart';
 import '../../../core/network/upstream.dart';
 import 'package:dio/dio.dart';
@@ -62,19 +63,30 @@ class _Archive {
   final List<double> mean, max, min, precip;
   _Archive(this.dates, this.mean, this.max, this.min, this.precip);
 
-  static double _d(dynamic v) => v == null ? double.nan : (v as num).toDouble();
+  /// NaN, not zero: a day the archive has no reading for must leave a GAP in the
+  /// series. Zero would be read as "it was 0 °C that day" by every mean below.
+  static double _d(dynamic v) => jnum(v, or: double.nan);
   factory _Archive.parse(Map<String, dynamic> data) {
-    final dy = (data['daily'] as Map<String, dynamic>?) ?? {};
-    final times = ((dy['time'] as List?) ?? []).cast<String>();
-    List col(String k) => (dy[k] as List?) ?? const [];
+    final dy = jmap(data['daily']);
+    final times = jstrs(dy['time']);
+    List col(String k) => jlist(dy[k]);
     final me = col('temperature_2m_mean'), mx = col('temperature_2m_max'), mn = col('temperature_2m_min'), pr = col('precipitation_sum');
-    final dates = [for (final t in times) DateTime.parse(t)];
+    // Dates and value columns are indexed against each other everywhere below, so a
+    // row with an unreadable timestamp is dropped from ALL of them, never just one.
+    final keep = <int>[];
+    final dates = <DateTime>[];
+    for (var i = 0; i < times.length; i++) {
+      final d = jdate(times[i]);
+      if (d == null) continue;
+      keep.add(i);
+      dates.add(d);
+    }
     double at(List l, int i) => i < l.length ? _d(l[i]) : double.nan;
     return _Archive(
       dates,
-      [for (var i = 0; i < dates.length; i++) at(me, i)],
-      [for (var i = 0; i < dates.length; i++) at(mx, i)],
-      [for (var i = 0; i < dates.length; i++) at(mn, i)],
+      [for (final i in keep) at(me, i)],
+      [for (final i in keep) at(mx, i)],
+      [for (final i in keep) at(mn, i)],
       [for (var i = 0; i < dates.length; i++) at(pr, i)],
     );
   }

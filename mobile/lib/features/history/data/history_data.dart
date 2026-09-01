@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../../../core/utils/json.dart';
 import '../../../core/network/json_cache.dart';
 import '../../../core/network/upstream.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -64,26 +65,30 @@ class History {
     return [for (var i = 0; i < 16; i++) RoseSector(freq[i], freq[i] > 0 ? spd[i] / freq[i] : 0)];
   }
 
-  static double _d(dynamic v) => v == null ? double.nan : (v as num).toDouble();
+  /// NaN, not zero — see the note on the climate archive: a missing observation is a
+  /// gap, and a gap drawn as 0 is a lie the wind rose and the totals would repeat.
+  static double _d(dynamic v) => jnum(v, or: double.nan);
 
   factory History.parse(Map<String, dynamic> data, DateTime today) {
-    final dy = (data['daily'] as Map<String, dynamic>?) ?? {};
-    final times = ((dy['time'] as List?) ?? []).cast<String>();
-    List col(String k) => (dy[k] as List?) ?? const [];
+    final dy = jmap(data['daily']);
+    final times = jstrs(dy['time']);
+    List col(String k) => jlist(dy[k]);
     final wc = col('weather_code'), tmax = col('temperature_2m_max'), tmin = col('temperature_2m_min'),
         tmean = col('temperature_2m_mean'), psum = col('precipitation_sum'), rsum = col('rain_sum'),
         ssum = col('snowfall_sum'), phours = col('precipitation_hours'), wmax = col('wind_speed_10m_max'),
         wg = col('wind_gusts_10m_max'), wdir = col('wind_direction_10m_dominant'), sun = col('sunshine_duration');
     final out = <HistoryDay>[];
     for (var i = 0; i < times.length; i++) {
-      final date = DateTime.parse(times[i]);
+      // A row whose timestamp cannot be read is one row, not the whole table.
+      final date = jdate(times[i]);
+      if (date == null) continue;
       if (date.isAfter(today)) continue; // drop the trailing forecast day
       final mx = i < tmax.length ? _d(tmax[i]) : double.nan;
       if (mx.isNaN) continue;
       double at(List l) => i < l.length ? _d(l[i]) : double.nan;
       out.add(HistoryDay(
         date: date,
-        weatherCode: i < wc.length && wc[i] != null ? (wc[i] as num).toInt() : 0,
+        weatherCode: jint(jat(wc, i)),
         tempMax: mx,
         tempMin: at(tmin),
         tempMean: at(tmean),

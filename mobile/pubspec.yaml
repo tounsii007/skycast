@@ -1,7 +1,7 @@
 name: weathervio_mobile
 description: "Weathervio — AI-powered Weather Intelligence Platform."
 publish_to: 'none'
-version: 1.48.0+108
+version: 1.49.0+109
 
 environment:
   sdk: ^3.11.5

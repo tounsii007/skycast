@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../../../core/utils/json.dart';
 import '../../../core/network/json_cache.dart';
 import '../../../core/network/upstream.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -88,7 +89,7 @@ class AviationData {
   double get ceilingFt => estimateCeilingFt(temp, dew, cloudLow);
   int get category => flightCategory(ceilingFt, mToSm(visibility));
 
-  static double _d(dynamic v) => v == null ? 0 : (v as num).toDouble();
+  static double _d(dynamic v) => jnum(v);
 }
 
 /// Screen tag under which the aviation view reports staleness.
@@ -114,11 +115,11 @@ final aviationProvider = FutureProvider<AviationData>((ref) async {
     'forecast_days': 2,
   }));
   ref.read(offlineStatusProvider.notifier).report(aviationTag, scope.oldest);
-  final m = (data as Map).cast<String, dynamic>();
-  final c = (m['current'] as Map<String, dynamic>?) ?? {};
-  final h = (m['hourly'] as Map<String, dynamic>?) ?? {};
-  final times = ((h['time'] as List?) ?? []).cast<String>();
-  List col(String k) => (h[k] as List?) ?? const [];
+  final m = jmap(data);
+  final c = jmap(m['current']);
+  final h = jmap(m['hourly']);
+  final times = jstrs(h['time']);
+  List col(String k) => jlist(h[k]);
   double at(List l, int i) => i < l.length ? AviationData._d(l[i]) : 0;
 
   // Nearest hour index to the current time.
@@ -141,8 +142,10 @@ final aviationProvider = FutureProvider<AviationData>((ref) async {
       cl = col('cloud_cover_low'), isd = col('is_day');
   final hours = <AviationHour>[];
   for (var i = idx; i < times.length && hours.length < 24; i++) {
+    final at2 = jdate(times[i]);
+    if (at2 == null) continue;
     final ceil = estimateCeilingFt(at(tp, i), at(dp, i), at(cl, i));
-    hours.add(AviationHour(DateTime.parse(times[i]), at(vis, i), ceil, at(isd, i) == 1));
+    hours.add(AviationHour(at2, at(vis, i), ceil, at(isd, i) == 1));
   }
 
   return AviationData(
