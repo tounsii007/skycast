@@ -4,6 +4,7 @@ import { airportByIata, airportsOf, nearbyAirports, allAirports, type AirportKin
 import { AIRPORT_EN, apKindStr, airportKindLabel, KIND_KEYS, NOUN_KINDS } from "./airport-locales";
 import { airportLd } from "./jsonld";
 import { isTitleKey, isDescriptionKey } from "./title-clamp";
+import { AIRPORT_ALIAS } from "./airport-alias";
 
 // The page for QIZ read "Flughafen Bizerte-Sidi (QIZ): Wetter". It is Bizerte Sidi Ahmed AIR
 // BASE — and it was not one mislabelled row: 8,606 entries carried no kind at all, so every
@@ -246,5 +247,44 @@ describe("airport names — the apostrophe class", () => {
         expect(s, `${iata}`).not.toMatch(/\[(?:[^\]]*)\]|\((?:UNUSABLE|IN-ACTIVE|CLOSED)\)/i);
       }
     }
+  });
+});
+
+describe("airport keys — ICAO idents that should have been IATA codes", () => {
+  it("moves the world's busiest airports onto the code people search", () => {
+    // Chicago O'Hare lived at /airport-weather/kord and called itself "Chicago (KORD)".
+    // Ninety pages were keyed by ICAO ident; the same rows had also lost the text before an
+    // apostrophe in their name, so both defects came from one upstream break.
+    for (const [code, name] of [["ord", "Chicago O'Hare"], ["nce", "Nice-Côte d'Azur"],
+                                ["ndj", "N'Djamena"], ["fih", "Ndjili"], ["szx", "Shenzhen Bao'an"]] as const) {
+      const a = airportByIata(code);
+      expect(a, code).toBeTruthy();
+      expect(a!.name, code).toBe(name);
+    }
+  });
+
+  it("keeps the old address alive as an alias, never as a second live page", () => {
+    for (const [from, to] of Object.entries(AIRPORT_ALIAS)) {
+      expect(from, "alias must not be its own target").not.toBe(to);
+      // The old key must be GONE from the dataset — otherwise both URLs answer 200 and the
+      // airport has two live pages, which is the duplicate shape the canonical work removed.
+      expect(airportByIata(from), `${from} still resolves`).toBeNull();
+      expect(airportByIata(to), `${to} missing`).toBeTruthy();
+      expect(to.length, `${to} is not a 3-letter code`).toBe(3);
+    }
+  });
+
+  it("leaves the two source conflicts alone", () => {
+    // OurAirports puts iata_code ACF on the Aral Tarim row, but ACF is Brisbane Archerfield.
+    // Renaming on a source error would have overwritten a correct entry with a wrong one.
+    expect(AIRPORT_ALIAS.zwal).toBeUndefined();
+    expect(AIRPORT_ALIAS.lfoz).toBeUndefined();
+    expect(airportByIata("acf")?.name).toBe("Brisbane Archerfield");
+  });
+
+  it("has no key left that is not a 3-letter code, except the six with no IATA code at all", () => {
+    const odd = Object.keys(raw).filter((k) => k.length !== 3);
+    expect(odd.length).toBeLessThanOrEqual(8);
+    for (const k of odd) expect(AIRPORT_ALIAS[k.toLowerCase()], `${k} should have moved`).toBeUndefined();
   });
 });

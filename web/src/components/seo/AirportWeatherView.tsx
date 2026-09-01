@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { clampTitle } from "@/lib/seo/title-clamp";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { airportByIata, airportPath, nearbyAirports } from "@/lib/seo/airports";
 import { countryName, countrySlug, cityPath } from "@/lib/seo/place-format";
 import { nearestCityToCoord } from "@/lib/db/seo";
@@ -24,6 +24,7 @@ import { SITE_URL } from "@/lib/site";
 import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { apKindStr, airportKindLabel, hasAirportLocale } from "@/lib/seo/airport-locales";
+import { AIRPORT_ALIAS } from "@/lib/seo/airport-alias";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { airportLd, airportBreadcrumbLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
@@ -35,8 +36,18 @@ const round = (n: number) => Math.round(n);
 const CAT_KEY: Record<string, string> = { VFR: "catVFR", MVFR: "catMVFR", IFR: "catIFR", LIFR: "catLIFR" };
 const normIata = (iata: string) => iata.replace(/-airport$/i, "");
 
+/** The IATA code this page really lives under, or null when the request already used it.
+ *
+ *  Ninety pages were keyed by ICAO ident — /airport-weather/kord for Chicago O'Hare. The key
+ *  moved to the IATA code; the old address must 301 rather than 404, because it is what any
+ *  existing link and every crawled copy still points at. */
+function aliasTarget(iata: string): string | null {
+  return AIRPORT_ALIAS[normIata(iata).toLowerCase()] ?? null;
+}
+
 export async function airportWeatherMetadata(iata: string, lang: PageLang): Promise<Metadata> {
-  const a = airportByIata(normIata(iata));
+  const alias = aliasTarget(iata);
+  const a = airportByIata(alias ?? normIata(iata));
   if (!a) return { title: "Airport weather — not found" };
   const s = (k: string, v?: Record<string, string | number>) => apKindStr(lang, a.kind, k, v);
   const country = localizedCountry(a.countryCode, lang, countryName(a.countryCode));
@@ -64,6 +75,10 @@ export async function airportWeatherMetadata(iata: string, lang: PageLang): Prom
 }
 
 export async function AirportWeatherView({ iata, lang }: { iata: string; lang: PageLang }) {
+  // A moved page answers 301, not 200 on both addresses: two live URLs for one airport is the
+  // duplicate-content shape the canonical work spent months removing.
+  const alias = aliasTarget(iata);
+  if (alias) permanentRedirect(`${lang === "en" ? "" : `/${lang}`}/airport-weather/${alias}`);
   const a = airportByIata(normIata(iata));
   if (!a) notFound();
   const bcp = BCP47[lang];
