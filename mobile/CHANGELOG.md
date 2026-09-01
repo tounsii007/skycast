@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.47.0
+- **A store for the last good copy of every upstream payload** (`JsonCache`), so a
+  data screen that loses the network can show the previous answer instead of an
+  error page. It is deliberately not a response cache: the network is always tried
+  first and disk is only reached for when that attempt fails, because a
+  read-through cache would quietly make pull-to-refresh a no-op — the same reason
+  `DioClient` shares only in-flight requests.
+- The store may never make things worse. A corrupt entry, an entry written by an
+  older build, a payload too big to keep, a full disk: each of them leaves the
+  caller exactly where it would have been without a cache, and the error it sees
+  is the network error that actually happened, never a parse error from the cache.
+  A copy older than 48 h is treated as no copy at all, and a clock that jumped
+  backwards does not discard a good one.
+- `CacheScope` collects staleness across the several calls one screen makes and
+  reports the OLDEST copy served — a screen is only as current as its stalest
+  number, so one honest line beats several contradictory ones.
+
 ## 1.46.0
 - **The three bundled datasets no longer parse on the UI thread.** Opening the
   map decoded a 727 kB JSON and built ~19,000 objects inside the frame that was

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../network/dio_client.dart';
+import '../network/json_cache.dart';
 import '../network/weathervio_api.dart';
 import '../network/warnings_api.dart';
 import '../notifications/notification_service.dart';
@@ -23,6 +24,12 @@ final notificationServiceProvider = Provider<NotificationService>(
 );
 
 final dioClientProvider = Provider<DioClient>((ref) => DioClient());
+
+/// Last-good-copy store for upstream payloads, so a data screen that loses the
+/// network shows the previous answer instead of an error page. See [JsonCache].
+final jsonCacheProvider = Provider<JsonCache>(
+  (ref) => JsonCache(ref.read(sharedPreferencesProvider)),
+);
 
 final openMeteoApiProvider = Provider<OpenMeteoApi>(
   (ref) => OpenMeteoApi(ref.read(dioClientProvider)),
