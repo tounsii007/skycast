@@ -6,6 +6,7 @@ import { ArrowUp, CalendarCheck, Droplets, Sparkles, Sun, Thermometer, Umbrella 
 import { resolvePlaceLoose, resolveCityDb, looseCitySlug, topCitiesOf, type ResolvedPlace } from "@/lib/db/seo";
 import { countryName, countrySlug } from "@/lib/seo/place-format";
 import { countryCcFromSlug } from "@/lib/seo/country-slug";
+import { curatedDestSegments } from "@/lib/seo/curated-dest-place";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { resolveVacation, vacationAlias, curatedSlug, resolveBeach, resolveSki } from "@/lib/seo/curated";
 import { beachStrings } from "@/lib/seo/beach-i18n";
@@ -62,6 +63,17 @@ export async function resolveBestTime(segments: string[]): Promise<ResolvedPlace
   const slug = segments[0] ?? "";
   const alias = vacationAlias(slug);
   if (alias) return asDest(alias);
+  // A CURATED DESTINATION before the loose lookup, for the same reason as in CompareDetailView:
+  // resolvePlaceLoose answers a bare slug with the most populous candidate, and for four of the
+  // 229 curated destinations that is a different city on a different continent —
+  // /best-time-to-visit/bridgetown was headed "Best Time to Visit Portland". `kos` escaped it only
+  // because it happens to sit in the vacation-alias table above; the curated table is the complete
+  // statement. See lib/seo/curated-dest-place.
+  const dest = curatedDestSegments(slug);
+  if (dest) {
+    const rd = await resolveCityDb(dest);
+    if (rd) return { lat: rd.lat, lon: rd.lon, name: rd.name, countryCode: rd.countryCode, isCountry: false, slug: await looseCitySlug(rd), pop: rd.pop };
+  }
   const p = await resolvePlaceLoose(slug);
   if (p) return p;
   const v = resolveVacation(slug);

@@ -8,6 +8,7 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { comparePairSlug } from "@/lib/slug";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
+import { curatedDestSegments } from "@/lib/seo/curated-dest-place";
 import { getBriefsDirect, reverseGeocodeDirect } from "@/lib/forecast-server";
 import { canonicalCityName, localizedCity } from "@/lib/place-i18n";
 import { localizedCondition } from "@/lib/weather-codes";
@@ -46,13 +47,23 @@ const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g,
 // A compare token is either a legacy single city slug ("london") or a country-scoped
 // "<countrySlug>_<citySlug>" ("germany_marburg") — the latter disambiguates same-name
 // cities (Marburg DE vs Marburg AU) by resolving WITHIN the country.
-function tokenToCity(token: string): Promise<City | null> {
+async function tokenToCity(token: string): Promise<City | null> {
   if (token.includes("_")) {
     const segments = token.split("_").filter(Boolean);
     // "_" alone (or "__") filters down to NOTHING, and an empty segment list is not a lookup the
     // store can answer — see the empty-token guard in parseComparePair for what that costs.
-    if (!segments.length) return Promise.resolve(null);
+    if (!segments.length) return null;
     return resolveCityServer(segments);
+  }
+  // A CURATED DESTINATION names its own country, so ask for that place instead of guessing.
+  // Without this, /weather-compare/bridgetown-vs-calgary was titled "Portland vs Calgary" —
+  // see lib/seo/curated-dest-place for the four slugs and why the store answers them that way.
+  // Falls back to the bare lookup if the country-scoped one finds nothing, so a gap in the
+  // curated table can never take a page that works today.
+  const dest = curatedDestSegments(token);
+  if (dest) {
+    const hit = await resolveCityServer(dest);
+    if (hit) return hit;
   }
   // A LONE COUNTRY SLUG is refused by resolveCityServer on purpose: /heat-stress/germany once
   // matched a same-named hamlet and rendered "Heat stress in Germany, Belarus". But a compare
