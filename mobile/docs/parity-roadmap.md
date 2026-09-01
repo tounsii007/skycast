@@ -72,7 +72,18 @@ Gate pro Iteration: `flutter analyze` sauber + `flutter test` grün + Version-Bu
       für Fehler ohne belastbare Antwort (Timeouts, Verbindungsfehler, 5xx),
       nicht für 4xx oder Abbruch durch den Aufrufer. Stub-Adapter-Tests zählen
       die tatsächlichen Requests.
-- [ ] Offline-Resilienz für die neueren Screens, Ratenlimits, defensive Parser
+- [x] **Offline-Resilienz** (v1.47.0/v1.48.0): `JsonCache` haelt die letzte gute
+      Antwort jeder Upstream-Anfrage; Klima, Langfrist, Luftfahrt, Pro und Verlauf
+      greifen darauf zurueck statt eine Fehlerseite zu zeigen, und sagen es mit einem
+      Banner samt Speicherzeitpunkt. Alterung pro Ansicht, nicht global.
+- [x] **Provider-Wiederholungen** (v1.48.0): Riverpod 3 wiederholt JEDEN mit einer
+      Exception gescheiterten Provider zehnmal (~40 s); zusammen mit den drei
+      Versuchen des Netzclients bis zu dreissig Rundreisen auf einem Geraet ohne
+      Signal. Netzfehler werden auf Provider-Ebene nicht mehr wiederholt (`appRetry`).
+- [x] **Defensive Parser** (v1.49.0): ein Satz gemeinsamer Leser
+      (`core/utils/json.dart`) fuer alle sechs Parser — nicht lesbar heisst fehlend,
+      ausser wo das einen Messwert erfinden wuerde (`jrequire`). Ein unlesbarer
+      Zeitstempel kostet eine Zeile, nicht den Bildschirm.
 
 ## Phase 9a — Frame-Budget
 - [x] **Asset-Parsing im Hintergrund-Isolate** (v1.46.0): world_cities (727 kB,
@@ -80,10 +91,23 @@ Gate pro Iteration: `flutter analyze` sauber + `flutter test` grün + Version-Bu
       Frame geparst, der sie anzeigen wollte; jetzt via `compute` off-thread.
 
 ## Phase 9 — Moderne UI
-- [ ] Motion/Micro-Interactions, Haptik, Skeletons, konsistente Design-Tokens, A11y
+- [ ] Motion/Micro-Interactions, Haptik, konsistente Design-Tokens, A11y
+- [x] **Skeletons statt Spinner** (v1.51.0), als Regel festgenagelt: ein
+      Ganzflaechen-Warten ist ein Skelett; die zwei Ausnahmen (Karte, Konversation)
+      stehen benannt im Waechter.
 
 ## Phase 10 — Tests & Doku
-- [ ] Coverage der neuen Logik, Smoke-Tests aller Screens, Doku-Updates
+- [x] **Zustands-Tests der Bildschirme** (v1.50.0): acht bis dahin voellig ungetestete
+      Ansichten, je laedt/gescheitert/hat-Daten. Dabei gefunden und behoben: die
+      Stundentabelle (v1.50.0) und Unwetter (v1.51.0) drehten bei einem Netzfehler
+      ewig — beide lasen nur den Datenfall.
+- [x] **Bildschirm-Waechter** (v1.51.0, `screen_error_branch_guard_test.dart`): jede
+      Ansicht hat einen Fehlerzustand, jedes `.when(` alle drei Zweige, jedes
+      `asData?.value` einen `hasError`-Blick. Quelltext-Scan, gilt also auch fuer
+      Ansichten, die es noch nicht gibt.
+- [ ] Ausblick-Ansicht testbar machen (Heatmap `repeat()` + `ref` im Post-Frame-
+      Callback), dann die zwei ausgelassenen Tests nachziehen.
+- [ ] Coverage der uebrigen neuen Logik, Doku-Updates
 
 ---
 Fortschritt wird pro Iteration im Commit-Log (`feat(mobile)`/`fix(mobile)`) mit `iter N` geführt.

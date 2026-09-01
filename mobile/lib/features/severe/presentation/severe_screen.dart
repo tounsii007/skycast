@@ -5,6 +5,7 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/charts.dart';
+import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/weather_background.dart';
@@ -21,7 +22,8 @@ class SevereScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final forecast = ref.watch(forecastProvider).asData?.value;
+    final async = ref.watch(forecastProvider);
+    final forecast = async.asData?.value;
     final air = ref.watch(airQualityProvider).asData?.value;
     final alerts = forecast == null ? <WeatherAlert>[] : deriveAlerts(forecast, air);
     final official = ref.watch(officialWarningsProvider).asData?.value ?? const <OfficialWarning>[];
@@ -45,7 +47,15 @@ class SevereScreen extends ConsumerWidget {
         children: [
           Text(l.t('sub.severe'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
           const SizedBox(height: 14),
-          if (forecast == null)
+          // A failed forecast used to spin here for ever: the screen read only the data
+          // case, so an error and a still-loading load looked identical — and this is
+          // the screen a user opens BECAUSE they expect bad weather.
+          if (async.hasError)
+            ErrorRetry(
+              subtitle: l.t('lbl.checkConnection'),
+              onRetry: () => ref.invalidate(forecastProvider),
+            )
+          else if (forecast == null)
             const Center(child: Padding(padding: EdgeInsets.all(40), child: CircularProgressIndicator()))
           else ...[
             // Radar precip nowcast (next 2 h) — the immediate "is it about to rain" signal.

@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.51.0
+- **Severe weather span for ever on a dead network** — the screen a user opens
+  BECAUSE they expect bad weather. Like the hourly table before it, it read only the
+  data case of the forecast, so a failed load and a still-loading one looked the
+  same. It now says so and offers a retry.
+- **A ratchet over the screens, not over a screen.** Having shipped that same defect
+  twice, the rule is now a test: every screen renders an error state, every screen
+  that reads `asData?.value` also looks at `hasError` somewhere, every `.when(` has
+  all three branches, and a whole-screen wait is a skeleton rather than a bare
+  spinner. It scans the source, so it holds for screens that do not exist yet — which
+  is the only way a rule like this survives.
+- The two exemptions are named rather than silently skipped: settings has no data of
+  its own to fail, and the map and conversation screens wait for something that is
+  not list-shaped, where a list skeleton would be the worse answer.
+
 ## 1.50.0
 - **The hourly table span for ever when the forecast failed.** It read only the
   data case, so a failed load and a still-loading one looked identical and neither
