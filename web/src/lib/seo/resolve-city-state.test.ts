@@ -11,11 +11,18 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 const resolveCityDb = vi.fn();
 const topCitiesOf = vi.fn();
 const geocodeDirect = vi.fn();
+// Mocked at the PLACES API, one layer below resolveCityDb — that is where the retry policy now
+// lives (lib/db/seo.resolveCityDb). Stubbing resolveCityDb itself would replace the retry and the
+// "unreachable store" case would assert one attempt where production makes three.
+vi.mock("@/lib/api/places", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/api/places")>();
+  return { ...actual, resolveCity: (...a: unknown[]) => resolveCityDb(...a) };
+});
 vi.mock("@/lib/db/seo", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/db/seo")>();
   return {
     storeCountrySlug: actual.storeCountrySlug,
-    resolveCityDb: (...a: unknown[]) => resolveCityDb(...a),
+    resolveCityDb: actual.resolveCityDb,
     topCitiesOf: (...a: unknown[]) => topCitiesOf(...a),
   };
 });

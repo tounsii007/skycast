@@ -10,13 +10,20 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 const resolveCityDb = vi.fn();
 const topCitiesOf = vi.fn();
 const geocodeDirect = vi.fn();
+// Mocked at the PLACES API, one layer below resolveCityDb — because that is where the retry
+// policy now lives (lib/db/seo.resolveCityDb). Mocking resolveCityDb itself would replace the
+// retry with the stub and these cases would pass while asserting nothing about it.
+vi.mock("@/lib/api/places", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/api/places")>();
+  return { ...actual, resolveCity: (...a: unknown[]) => resolveCityDb(...a) };
+});
 vi.mock("@/lib/db/seo", async (importOriginal) => {
-  // storeCountrySlug is a pure lookup over the bundled country roster — keep the REAL one so these
-  // tests exercise the actual Intl→store slug translation instead of a restatement of it.
+  // storeCountrySlug is a pure lookup over the bundled country roster, and resolveCityDb carries
+  // the retry — keep BOTH real so these tests exercise the actual behaviour, not a restatement.
   const actual = await importOriginal<typeof import("@/lib/db/seo")>();
   return {
     storeCountrySlug: actual.storeCountrySlug,
-    resolveCityDb: (...a: unknown[]) => resolveCityDb(...a),
+    resolveCityDb: actual.resolveCityDb,
     topCitiesOf: (...a: unknown[]) => topCitiesOf(...a),
   };
 });

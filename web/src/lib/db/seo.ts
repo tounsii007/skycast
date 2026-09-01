@@ -75,10 +75,51 @@ export function resolveCountryCity(
   return placesApi.resolveCity(regionSlug ? [countrySlug, regionSlug, citySlug] : [countrySlug, citySlug]);
 }
 
-/** Resolve a /weather or /compare path's segments → a city. 1 segment = bare slug (most-populous of
- *  that name worldwide, exonym fallback); 2 = country/city; 3 = country/region/city. */
-export function resolveCityDb(segments: string[]): Promise<City | null> {
-  return placesApi.resolveCity(segments);
+/** Spacing before each place-store retry (ms), in order — so the wait grows instead of repeating.
+ *
+ *  Measured on 2026-08-19: 32 failures in 12 h, arriving in CLUSTERS — nine inside a single minute
+ *  right after a deploy, while the Java store itself sat at 0.13 % CPU answering /resolve in 0 ms
+ *  and had never restarted. The timeout is not the store being slow; it is this process's event
+ *  loop being saturated (cold replica + warmer sweep + crawler burst), a condition that lasts
+ *  SECONDS. A single 300 ms retry re-entered the same jam and failed with it. The second gap is
+ *  long enough to outlive a burst; a genuinely dead store still fails, just a little later. */
+const RESOLVE_RETRY_DELAYS_MS = [300, 1500];
+
+/**
+ * Resolve a /weather or /compare path's segments → a city. 1 segment = bare slug (most-populous of
+ * that name worldwide, exonym fallback); 2 = country/city; 3 = country/region/city.
+ *
+ * RETRIES LIVE HERE, not in one caller. The policy above was written for the 2026-08-18 incident
+ * and applied in lib/seo/resolve-city-server — which /air-quality and the other verticals go
+ * through, but /weather does NOT: it calls resolveCityLoose, one layer below, and therefore had no
+ * retry at all. The site's largest route was the one without it, and it showed: of the nine HTTP
+ * 500s Ahrefs hit during the 31.08.2026 crawl, five were /weather URLs and all nine answered 200
+ * on retest. Putting the retry at the layer every caller shares is what stops the next route from
+ * inheriting the gap by accident.
+ *
+ * PlaceStoreUnavailableError is RETHROWN once the attempts are exhausted — an unreachable store
+ * must surface as a 5xx (one re-crawl) and never as a 404 (an index eviction). Only availability
+ * failures are retried; anything else propagates immediately.
+ */
+export async function resolveCityDb(segments: string[]): Promise<City | null> {
+  let lastErr: unknown;
+  for (let attempt = 0; attempt <= RESOLVE_RETRY_DELAYS_MS.length; attempt++) {
+    if (attempt > 0) await new Promise((r) => setTimeout(r, RESOLVE_RETRY_DELAYS_MS[attempt - 1]));
+    try {
+      return await placesApi.resolveCity(segments);
+    } catch (e) {
+      if (!(e instanceof placesApi.PlaceStoreUnavailableError)) throw e;
+      lastErr = e;
+    }
+  }
+  // If this line ever reports exhaustion in bulk, the cause is the store, not a burst, and the
+  // answer is capacity rather than another retry.
+  console.warn(
+    `[resolve-city] place store unavailable after ${RESOLVE_RETRY_DELAYS_MS.length + 1} attempts:`,
+    segments.join("/"),
+    (lastErr as Error).message,
+  );
+  throw lastErr;
 }
 
 /** ResolvedCity wrapper so callers keep using r.city / r.countrySlug / r.citySlug / r.region. */
