@@ -18,7 +18,8 @@ import { comfortScore, destinationId, scoreLabel } from "@/lib/travel";
 import { pickAcrossContinents } from "@/lib/continents";
 import { sliceNearby, fetchNearbyCandidates } from "@/lib/nearby-slice";
 import { fmtSpeed, fmtTemp, speedUnit } from "@/lib/units";
-import { localizedCity } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { countryName } from "@/lib/seo/place-format";
 import { localizedCondition } from "@/lib/weather-codes";
 import type { CurrentBrief } from "@/lib/open-meteo";
 import type { GeoPlace } from "@/lib/types";
@@ -220,7 +221,9 @@ export function TravelCard({ worldwide, europe }: TravelCardProps) {
                   }}
                   className="flex min-w-0 flex-1 items-center gap-3 py-2 text-start"
                 >
-                  <Flag code={r.dest.countryCode} className="text-base" />
+                  {/* label: the card shows city + condition, never the country — the flag is the only
+                      thing carrying it. See the Flag docblock for when it stays decorative. */}
+                  <Flag code={r.dest.countryCode} label={localizedCountry(r.dest.countryCode, code, countryName(r.dest.countryCode))} className="text-base" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
                       <span className="truncate text-sm font-medium text-ink">{localizedCity(r.dest.name, code)}</span>

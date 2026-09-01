@@ -19,11 +19,12 @@
 // place store is reachable; here the "surroundings" are the nearest real towns.
 import { useEffect, useMemo, useState } from "react";
 import { Flag } from "@/components/ui/Flag";
+import { countryName } from "@/lib/seo/place-format";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { cityWeatherHref } from "@/lib/seo-url";
 import { useDestinationBriefs } from "@/lib/hooks";
-import { localizedCity, canonicalCityName } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry, canonicalCityName } from "@/lib/place-i18n";
 import { fmtTemp } from "@/lib/units";
 import { destinationId } from "@/lib/travel";
 import { cityWeatherPath } from "@/lib/slug";
@@ -160,7 +161,10 @@ export function CitySurroundings() {
                 }}
                 className="inset-surface inline-flex items-center gap-1.5 rounded-full pointer-coarse:min-h-11 py-1.5 pe-2.5 ps-3 text-xs text-ink-soft transition hover:scale-[1.04] hover:text-ink active:scale-95"
               >
-                <Flag code={d.countryCode} className="-ms-0.5" />
+                {/* label: on a chip that shows only a city name, the flag is the ONLY thing carrying the
+                    country — a sighted reader gets it, a screen reader got nothing. (Where a country
+                    name sits next to the flag it stays decorative; see the Flag docblock.) */}
+                <Flag code={d.countryCode} label={localizedCountry(d.countryCode, code, countryName(d.countryCode))} className="-ms-0.5" />
                 {cityName}
                 {temp != null && (
                   <span className="ms-0.5 rounded-full bg-veil-strong px-1.5 py-0.5 font-medium tabular-nums text-ink">

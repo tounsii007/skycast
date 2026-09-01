@@ -23,6 +23,7 @@ import { hubStrings } from "@/lib/seo/hub-i18n";
 import { seoDict, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { Flag } from "@/components/ui/Flag";
+import { countryName } from "@/lib/seo/place-format";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import { useLocationGate } from "@/lib/location-gate";
 import { FaqList } from "@/components/seo/FaqList";
@@ -239,7 +240,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
                   href={c.path}
                   className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
                 >
-                  <span className="grid size-6 place-items-center rounded-full bg-veil ring-1 ring-white/10"><Flag code={c.cc} /></span>
+                  <span className="grid size-6 place-items-center rounded-full bg-veil ring-1 ring-white/10"><Flag code={c.cc} label={localizedCountry(c.cc, code, countryName(c.cc))} /></span>
                   {localizedCity(c.name, code)}
                 </Link>
               ))}
@@ -311,7 +312,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
                   href={c.path}
                   className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
                 >
-                  <span className="grid size-6 place-items-center rounded-full bg-veil ring-1 ring-white/10"><Flag code={c.cc} /></span>
+                  <span className="grid size-6 place-items-center rounded-full bg-veil ring-1 ring-white/10"><Flag code={c.cc} label={localizedCountry(c.cc, code, countryName(c.cc))} /></span>
                   {localizedCity(c.name, code)}
                 </Link>
               ))}

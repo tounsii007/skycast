@@ -5,7 +5,8 @@
 // Shared by the AirQuality + Pollen pages via the `kind` prop.
 import Link from "next/link";
 import { Flag } from "@/components/ui/Flag";
-import { localizedCity } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { countryName } from "@/lib/seo/place-format";
 import { viewPath } from "@/lib/seo/view-path";
 import { aqiBand, fmtNum } from "@/lib/units";
 import { pollenRank, RANK_COLOR } from "@/lib/seo/pollen-rank";
@@ -85,7 +86,10 @@ export function AirCityList({
               href={c.href}
               className="inset-surface inline-flex items-center gap-1.5 rounded-full pointer-coarse:min-h-11 px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink"
             >
-              <Flag code={c.countryCode} className="-ms-0.5" />
+              {/* label: on a chip that shows only a city name, the flag is the ONLY thing carrying the
+                    country — a sighted reader gets it, a screen reader got nothing. (Where a country
+                    name sits next to the flag it stays decorative; see the Flag docblock.) */}
+                <Flag code={c.countryCode} label={localizedCountry(c.countryCode, lang, countryName(c.countryCode))} className="-ms-0.5" />
               {c.label}
               {badge}
             </Link>
