@@ -63,8 +63,13 @@ export function AirportRunways({ lang, kind, iata, data, lat, lon, tzLabel, wind
         <section className="rounded-3xl glass p-5" aria-label={s("runwaysTitle")}>
           <h2 className="text-sm font-semibold text-ink">{s("runwaysTitle")}</h2>
 
-          {/* active-runway wind breakdown */}
-          {active && (
+          {/* Active-runway wind breakdown — NOT on a closed field.
+              The same care as AirportWeatherView's ops panel, which stops one component too
+              early: "Aktive Piste · Gegenwind · Seitenwind" is an operating recommendation, and
+              six closed fields still carried one. KTI printed a 13,123 ft concrete runway with
+              its crosswind under the heading "Kratie" and the badge "Stillgelegt" — that runway
+              belongs to Techo International, 176 km away. */}
+          {active && kind !== "closed" && (
             <div className="mt-3 rounded-2xl p-4" style={{ background: tint(ACCENTS.info, 8), boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.info, 18)}` }}>
               <div className="flex items-center gap-3">
                 <span className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{s("rwyActive")}</span>

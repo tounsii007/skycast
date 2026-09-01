@@ -207,3 +207,44 @@ describe("airport kinds — the clamp still applies", () => {
     expect(isDescriptionKey("metaDescLabel")).toBe(false);
   });
 });
+
+describe("airport names — the apostrophe class", () => {
+  // Found twice, both times by accident. Somewhere upstream a name was split on the apostrophe
+  // and only the tail survived: "Ta'izz" became "izz", "N'djili" became "djili", "Fua'amotu"
+  // became "amotu", "Governor's Harbour" became "s Harbour". Three of those are international
+  // airports, and the damage was invisible because the string was still a plausible word.
+  it("no name starts with a lowercase letter", () => {
+    for (const [iata, e] of Object.entries(raw)) {
+      const first = e.n.trim()[0] ?? "";
+      expect(first, `${iata}: "${e.n}"`).toBe(first.toLocaleUpperCase());
+    }
+  });
+
+  it("no name is shouted in all caps", () => {
+    // "SANLIURFA", "QUOIN HILL", "CHUNCHEON" went into <h1>, <title> and the OG card that way.
+    for (const [iata, e] of Object.entries(raw)) {
+      if (e.n.length <= 3) continue; // IATA-like short names are legitimately upper (MBS, RAF)
+      expect(e.n === e.n.toLocaleUpperCase(), `${iata}: "${e.n}"`).toBe(false);
+    }
+  });
+
+  it("no name is a bare category or rank word", () => {
+    // "RAF", "General", "Lady", "Crows", "San", "Portos" were whole display names.
+    // Past offenders only — a regression guard, not a blocklist of words. "Holt" is deliberately
+    // absent: FLI really is Holt (BIHT, Iceland), and a guard that flags a real name is worse
+    // than no guard, because the next person deletes it instead of trusting it.
+    const bare = /^(raf|general|lady|crows|portos|joint|flugplatz|lotnisko|airport|airfield|aerodrome)$/i;
+    for (const [iata, e] of Object.entries(raw)) {
+      expect(bare.test(e.n.trim()), `${iata}: "${e.n}"`).toBe(false);
+    }
+  });
+
+  it("no name carries a source status annotation", () => {
+    // "[UNUSABLE]", "[IN-ACTIVE]", "(UNUSABLE)" are maintenance notes from the upstream dataset.
+    for (const [iata, e] of Object.entries(raw)) {
+      for (const s of [e.n, e.o ?? ""]) {
+        expect(s, `${iata}`).not.toMatch(/\[(?:[^\]]*)\]|\((?:UNUSABLE|IN-ACTIVE|CLOSED)\)/i);
+      }
+    }
+  });
+});
