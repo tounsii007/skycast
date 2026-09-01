@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { clampTitle } from "@/lib/seo/title-clamp";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
-import { countryName, cityPath, cityHitMatchesSlug, PRIMARY_CITY_MIN_POP } from "@/lib/seo/place-format";
+import { countryName, cityPath, cityHitMatchesSlug, cityHitYieldsToRegion, PRIMARY_CITY_MIN_POP } from "@/lib/seo/place-format";
 import { citiesInRegion, resolveCityLoose, resolveRegion } from "@/lib/db/seo";
 import { canonicalCityPath } from "@/lib/seo/city-canonical";
 import { SITE_URL } from "@/lib/site";
@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Same precedence rule as the (en) twin: a loose city hit that is not the slug asked for may be
   // a REGION HUB the city resolver captured. resolveRegion runs only for that mismatching minority.
   const segs = variant ? citySegs : slug;
-  const regionFirst = !variant && r && !cityHitMatchesSlug(r.city, segs) ? await resolveRegion(slug) : null;
+  const regionFirst = !variant && r && (!cityHitMatchesSlug(r.city, segs) || cityHitYieldsToRegion(r.city)) ? await resolveRegion(slug) : null;
   if (r && !regionFirst) {
     const t = seoDict(lang);
     // The name and country as THIS page's language writes them. The body always localized both,
@@ -169,7 +169,7 @@ export default async function LocalizedCityWeatherPage({ params }: Props) {
   // Same precedence rule as the (en) twin: a loose city hit that is not the slug asked for may be
   // a REGION HUB the city resolver captured. resolveRegion runs only for that mismatching minority.
   const segs = variant ? citySegs : slug;
-  const regionFirst = !variant && r && !cityHitMatchesSlug(r.city, segs) ? await resolveRegion(slug) : null;
+  const regionFirst = !variant && r && (!cityHitMatchesSlug(r.city, segs) || cityHitYieldsToRegion(r.city)) ? await resolveRegion(slug) : null;
   if (regionFirst) return <RegionHub region={regionFirst} lang={lang} />;
   if (r) return <CityWeather city={r.city} lang={lang} variant={variant ?? undefined} />;
   // Region hubs have no time-variants.

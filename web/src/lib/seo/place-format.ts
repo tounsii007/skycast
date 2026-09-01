@@ -77,6 +77,34 @@ export function cityHitMatchesSlug(c: PlaceLike, segments: string[]): boolean {
   return own === asked;
 }
 
+/**
+ * Should this city hit step aside for a REGION HUB of the same slug?
+ *
+ * cityHitMatchesSlug catches the loose match — a city that merely resembled the region slug. It
+ * cannot catch the EXACT one, and that is the case that hides a whole prefecture:
+ *
+ *   /weather/japan/shimane  →  resolved "Shimane", a place in TOKYO, population 0, feature PPL
+ *                              (an ordinary populated place, i.e. a neighbourhood)
+ *   region japan/shimane    →  resolves fine: regionSlug "shimane", regionName "Shimane"
+ *
+ * Both slugs are literally "shimane", so the guard said "this is the city you asked for" and the
+ * region hub was never consulted. Measured live 01.09.2026, the page served as a city page and its
+ * nearby-city strip listed Adachi, Arakawa, Asakusa, Katsushika, Sumida and Tokyo — the Tokyo
+ * neighbourhood's neighbours, under the heading of a prefecture 700 km away — while the hub that
+ * should list Izumo (172.775 inhabitants, the prefecture's second seat) did not exist at any URL.
+ * That is the internal link path a mid-size city needs: the country hub lists only the biggest
+ * cities, so without its region hub Izumo is reachable from the sitemap and nothing else.
+ *
+ * The rule is deliberately narrow — it yields only when the city is a NOTHING-PLACE: no recorded
+ * population and not an administrative seat. Such a place is below every index floor anyway
+ * (PRIMARY_CITY_MIN_POP is 2.000), so it has no index slot to lose, while the region hub has one
+ * to gain. A real town of the same name keeps precedence, whatever its size.
+ */
+export function cityHitYieldsToRegion(c: PlaceLike): boolean {
+  const pop = Number(c.pop);
+  return (!Number.isFinite(pop) || pop <= 0) && !isAdminSeat(c.featureCode);
+}
+
 /** Conservative floor for primary city pages and city sitemap entries. Tiny settlements and
  * gazetteer placeholders stay crawlable for users, but are kept out of search until they have
  * enough demand and content depth to justify a standalone landing page. */

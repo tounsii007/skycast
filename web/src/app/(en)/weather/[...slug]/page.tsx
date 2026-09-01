@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { clampTitle } from "@/lib/seo/title-clamp";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
-import { countryName, cityPath, cityHitMatchesSlug, PRIMARY_CITY_MIN_POP, REGION_HUB_MIN_CITIES } from "@/lib/seo/place-format";
+import { countryName, cityPath, cityHitMatchesSlug, cityHitYieldsToRegion, PRIMARY_CITY_MIN_POP, REGION_HUB_MIN_CITIES } from "@/lib/seo/place-format";
 import { canonicalCityPath } from "@/lib/seo/city-canonical";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { citiesInRegion, resolveCityDb, resolveCityLoose, resolveRegion, topCityParams } from "@/lib/db/seo";
@@ -66,7 +66,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // (muenchen → munich) or a REGION HUB the city resolver captured. Only resolveRegion tells them
   // apart, and it runs ONLY for that mismatching minority — every URL the sitemap emits matches by
   // construction. If no region claims the path, the alias stands exactly as before.
-  const regionFirst = !variant && r && !cityHitMatchesSlug(r.city, citySegs) ? await resolveRegion(slug) : null;
+  const regionFirst = !variant && r && (!cityHitMatchesSlug(r.city, citySegs) || cityHitYieldsToRegion(r.city)) ? await resolveRegion(slug) : null;
   if (r && !regionFirst) {
     const country = countryName(r.city.countryCode);
     // VERIFIED canonical, not merely built: a two-level URL is only canonical if it resolves back
@@ -172,7 +172,7 @@ export default async function CityWeatherPage({ params }: Props) {
   // (muenchen → munich) or a REGION HUB the city resolver captured. Only resolveRegion tells them
   // apart, and it runs ONLY for that mismatching minority — every URL the sitemap emits matches by
   // construction. If no region claims the path, the alias stands exactly as before.
-  const regionFirst = !variant && r && !cityHitMatchesSlug(r.city, citySegs) ? await resolveRegion(slug) : null;
+  const regionFirst = !variant && r && (!cityHitMatchesSlug(r.city, citySegs) || cityHitYieldsToRegion(r.city)) ? await resolveRegion(slug) : null;
   if (regionFirst) return <RegionHub region={regionFirst} lang="en" />;
   if (r) return <CityWeather city={r.city} lang="en" variant={variant ?? undefined} />;
   if (!variant) {
