@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clampTitle } from "@/lib/seo/title-clamp";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
 import { countryName, cityPath, cityHitMatchesSlug, PRIMARY_CITY_MIN_POP } from "@/lib/seo/place-format";
@@ -71,7 +72,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // "Wetter Friedberg (Bayern)" — see place-disambiguation.ts. It takes the LOCALIZED name:
     // passing the raw one is exactly how the English spelling reached the title.
     const label = cityLabelWithRegion(cityLoc, r.city, lang);
-    const title = vs ? vs.metaTitle[variant!](label) : t.metaTitle(label);
+    // clampTitle on the FINISHED title, not on the template. The clamp already runs over the
+    // locale TABLES (maybeClampTitle), which covers the secondary verticals — but these titles are
+    // built by interpolating a place name into a template, and a long place name is exactly what
+    // pushes them over. Measured live 01.09.2026 on a 330-URL sample: 13 titles over 70 characters,
+    // 6 of them region-qualified city pages. See lib/seo/title-clamp.
+    const title = clampTitle(vs ? vs.metaTitle[variant!](label) : t.metaTitle(label));
     const description = windowVariantDescription(variant, lang, r.city, vs ? vs.metaDesc[variant!](cityLoc, country) : t.metaDesc(cityLoc, country));
     // VERIFIED canonical — same rule as the (en) twin (lib/seo/city-canonical).
     const path = await canonicalCityPath(r.city, segs);
@@ -131,7 +137,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const vs = variant ? variantStrings(lang) : null;
     const path = cityPath(fb);
     const canonical = `${SITE_URL}/${lang}${path}${variant ? `/${variant}` : ""}`;
-    const title = vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc);
+    const title = clampTitle(vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc));
     const description = windowVariantDescription(variant, lang, fb, vs ? vs.metaDesc[variant!](cityLoc, country) : t.metaDesc(cityLoc, country));
     const robots = primaryCityRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon, fb.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
     const indexable = !robots;

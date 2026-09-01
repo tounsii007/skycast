@@ -56,8 +56,16 @@ export function titleWidth(s: string): number {
   return w;
 }
 
-/** The separators the title templates use between head and descriptive tail. */
-const SEPARATORS = [" — ", " – ", " · ", " - "];
+/**
+ * The separators the title templates use between head and descriptive tail.
+ *
+ * ": " earns its place here: the airport title reads "Flughafen {airport} ({iata}): Wetter &
+ * Flugkategorie" in German and the same shape in nl/sv/da/nb/is. Without the colon those titles
+ * had NO recognised separator, so the clamp returned them untouched however long the airport
+ * name was — measured live 01.09.2026, "Bella Bella (Campbell Island) Airport (ZEL) …" at 82
+ * characters. A title whose separator this list does not know is not shortened at all.
+ */
+const SEPARATORS = [" — ", " – ", " · ", " - ", ": "];
 /**
  * Where a descriptive tail may be cut short — list boundaries, never mid-phrase.
  *

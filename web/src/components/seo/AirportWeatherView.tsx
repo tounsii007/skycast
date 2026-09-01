@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clampTitle } from "@/lib/seo/title-clamp";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { airportByIata, airportPath, nearbyAirports } from "@/lib/seo/airports";
@@ -38,7 +39,12 @@ export async function airportWeatherMetadata(iata: string, lang: PageLang): Prom
   if (!a) return { title: "Airport weather — not found" };
   const s = (k: string, v?: Record<string, string | number>) => apStr(lang, k, v);
   const country = localizedCountry(a.countryCode, lang, countryName(a.countryCode));
-  const title = s("metaTitle", { airport: a.name, iata: a.iata });
+  // clampTitle on the FINISHED title, not on the template. The clamp already runs over the
+    // locale TABLES (maybeClampTitle), which covers the secondary verticals — but these titles are
+    // built by interpolating a place name into a template, and a long place name is exactly what
+    // pushes them over. Measured live 01.09.2026 on a 330-URL sample: 13 titles over 70 characters,
+    // 6 of them region-qualified city pages. See lib/seo/title-clamp.
+    const title = clampTitle(s("metaTitle", { airport: a.name, iata: a.iata }));
   const description = s("metaDesc", { airport: a.name, iata: a.iata, country });
   const enPath = airportPath(a);
   const translated = lang !== "en" && hasAirportLocale(lang);

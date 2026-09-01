@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clampTitle } from "@/lib/seo/title-clamp";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -122,7 +123,12 @@ export async function compareDetailMetadata(slug: string, lang: PageLang): Promi
   // back to the localized city name for non-holiday places.
   const aLoc = holidayLabel(citySlug(a), lang) ?? localizedCity(a.name, lang);
   const bLoc = holidayLabel(citySlug(b), lang) ?? localizedCity(b.name, lang);
-  const title = interp(tstr(lang, "cmp.metaTitle"), { a: aLoc, b: bLoc });
+  // clampTitle on the FINISHED title, not on the template. The clamp already runs over the
+    // locale TABLES (maybeClampTitle), which covers the secondary verticals — but these titles are
+    // built by interpolating a place name into a template, and a long place name is exactly what
+    // pushes them over. Measured live 01.09.2026 on a 330-URL sample: 13 titles over 70 characters,
+    // 6 of them region-qualified city pages. See lib/seo/title-clamp.
+    const title = clampTitle(interp(tstr(lang, "cmp.metaTitle"), { a: aLoc, b: bLoc }));
   // Lead with the pair's own geometry — the same paragraph the body renders, and the one thing a
   // comparison can say that no live reading can change (compare-context.ts). Without it every
   // comparison shipped the identical template with two names swapped.

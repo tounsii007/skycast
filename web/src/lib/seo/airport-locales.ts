@@ -9,7 +9,10 @@ import { maybeClampTitle } from "./title-clamp";
 // METAR, TAF) are international standards and stay verbatim; only their descriptions localize.
 
 export const AIRPORT_EN: Record<string, string> = {
-  metaTitle: "{airport} Airport ({iata}) Weather & Flight Category",
+  // "{entity} — {enumeration}", the shape every other template on the site uses, so the clamp has
+  // somewhere to cut. Without the dash this title had no separator at all and stayed 82
+  // characters for a long airport name — see lib/seo/title-clamp.
+  metaTitle: "{airport} Airport ({iata}) — Weather & Flight Category",
   metaDesc: "Live weather at {airport} Airport ({iata}), {country}: visibility, wind, cloud ceiling, pressure and the current flight category (VFR/MVFR/IFR/LIFR).",
   home: "Home",
   h1: "{airport} Airport ({iata}) Weather",

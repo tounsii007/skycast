@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { clampTitle } from "@/lib/seo/title-clamp";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
 import { countryName, cityPath, cityHitMatchesSlug, PRIMARY_CITY_MIN_POP, REGION_HUB_MIN_CITIES } from "@/lib/seo/place-format";
@@ -77,7 +78,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // variant titles below carry it too — /tomorrow and /weekend are just as ambiguous.
     const label = cityLabelWithRegion(r.city.name, r.city, "en");
     if (variant) {
-      const title = VARIANT_META.metaTitle[variant](label);
+      // clampTitle on the FINISHED title, not on the template. The clamp already runs over the
+    // locale TABLES (maybeClampTitle), which covers the secondary verticals — but these titles are
+    // built by interpolating a place name into a template, and a long place name is exactly what
+    // pushes them over. Measured live 01.09.2026 on a 330-URL sample: 13 titles over 70 characters,
+    // 6 of them region-qualified city pages. See lib/seo/title-clamp.
+    const title = clampTitle(VARIANT_META.metaTitle[variant](label));
       const description = windowVariantDescription(variant, "en", r.city, VARIANT_META.metaDesc[variant](r.city.name, country));
       const canonical = `${SITE_URL}${basePath}/${variant}`;
       const robots = primaryCityRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), VARIANT_MIN_POP);
@@ -97,7 +103,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       };
     }
     const t = seoDict("en");
-    const title = t.metaTitle(label);
+    const title = clampTitle(t.metaTitle(label));
     const description = t.metaDesc(r.city.name, country);
     const canonical = `${SITE_URL}${basePath}`;
     const robots = primaryCityRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), PRIMARY_CITY_MIN_POP);
@@ -116,7 +122,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const reg = regionFirst ?? (variant ? null : await resolveRegion(slug));
   if (reg) {
     const country = countryName(reg.countryCode);
-    const title = `${reg.regionName} Weather — Forecasts for Every City`;
+    const title = clampTitle(`${reg.regionName} Weather — Forecasts for Every City`);
     const description = `Weather across ${reg.regionName}, ${country}: current conditions and the 16-day forecast for every city in the region.`;
     const regPath = `/weather/${reg.countrySlug}/${reg.regionSlug}`;
     const canonical = `${SITE_URL}${regPath}`;
@@ -140,7 +146,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const country = countryName(fb.countryCode);
     const basePath = cityPath(fb);
     const canonical = `${SITE_URL}${basePath}${variant ? `/${variant}` : ""}`;
-    const title = variant ? VARIANT_META.metaTitle[variant](fb.name) : seoDict("en").metaTitle(fb.name);
+    const title = clampTitle(variant ? VARIANT_META.metaTitle[variant](fb.name) : seoDict("en").metaTitle(fb.name));
     const description = windowVariantDescription(variant, "en", fb, variant ? VARIANT_META.metaDesc[variant](fb.name, country) : seoDict("en").metaDesc(fb.name, country));
     const robots = primaryCityRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon, fb.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
     const indexable = !robots;
