@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import { LANGUAGE_CLAIM } from "@/lib/seo/i18n-seo";
 import { ogIcon } from "@/lib/seo/og-icon";
 import { brandIconElement } from "@/lib/seo/brand-icon";
+import { OG_CARD, OG_CARD_SIZE } from "@/lib/seo/og-card-root";
 export const dynamic = "force-dynamic"; // on-demand: satori-Bildgenerierung nicht beim Build prerendern
 
 // Branded 1200×630 social card used for Open Graph + Twitter link previews.
@@ -14,8 +15,11 @@ export const dynamic = "force-dynamic"; // on-demand: satori-Bildgenerierung nic
 // homepage card reads as the same family — this is the one image most likely to appear NEXT TO a
 // place card in a Discover feed or an image-search grid. The three feature pills replaced a
 // centred "Radar · AI Copilot · Travel · Pro forecasts" line that fell apart below ~400 px wide.
-export const alt = "Weathervio — Weather Intelligence";
-export const size = { width: 1200, height: 630 };
+// alt + size come from lib/seo/og-card-root so <head> and the renderer cannot disagree
+// about the card's dimensions — a wrong width/height in the meta tag makes some scrapers skip
+// the image entirely.
+export const alt = OG_CARD.alt;
+export const size = OG_CARD_SIZE;
 export const contentType = "image/png";
 
 const ACCENT = "#4cc9ff";
@@ -129,6 +133,18 @@ export default function OpengraphImage() {
         </div>
       </div>
     ),
-    size,
+    {
+      ...size,
+      // force-dynamic keeps satori out of the BUILD; without a cache header it also kept the
+      // result out of every cache. Next's default for a dynamic metadata image is
+      // `max-age=0, must-revalidate`, so each of the crawlers that fetch a link preview —
+      // Google, Bing, Slack, WhatsApp, X, Discord — re-rendered this card from scratch. The
+      // per-page cards do not: /og/city ships `s-maxage=604800`. This is the card for the
+      // HOMEPAGE, the most-shared URL on the site, so it was the worst one to leave uncached.
+      // The image is a pure function of the build (brand furniture + a static claim), so a week
+      // at the edge with a day in the client is safe; a deploy changes the URL's content only
+      // when this file changes, and the edge cache is purged by deploy/post-deploy-cache.sh.
+      headers: { "cache-control": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800" },
+    },
   );
 }

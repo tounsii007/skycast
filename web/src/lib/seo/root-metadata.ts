@@ -10,6 +10,7 @@ import { SITE_URL } from "@/lib/site";
 import { LANGUAGE_CLAIM } from "@/lib/seo/i18n-seo";
 import { siteVerification } from "@/lib/seo/site-verification";
 import { APP_VERSION } from "@/lib/version";
+import { OG_CARD } from "@/lib/seo/og-card-root";
 
 export const ROOT_METADATA: Metadata = {
   // Resolves all relative metadata URLs (OG/Twitter images, canonical) against
@@ -53,23 +54,40 @@ export const ROOT_METADATA: Metadata = {
   // The max-* directives DO matter and are kept: max-image-preview:large unlocks the big image
   // thumbnail in Google results (pairs with the per-city OG cards), and max-snippet:-1 /
   // max-video-preview:-1 lift the snippet caps so SERP snippets are not truncated.
-  // app/manifest.ts, app/favicon.ico, app/apple-icon.png and app/opengraph-image
-  // are auto-linked by Next's file conventions — no manual <link> wiring needed.
-  // They stay at the app/ ROOT (outside both route groups) so BOTH roots inherit them.
-  // Here we only set the accompanying text so link previews carry a proper
-  // title/description and the large-image card type.
+  // app/manifest.ts, app/favicon.ico and app/apple-icon.png are auto-linked by Next's file
+  // conventions and stay at the app/ ROOT (outside both route groups) so both roots inherit them.
+  //
+  // app/opengraph-image is the EXCEPTION and this comment used to claim otherwise: its route is
+  // served, but no page ever linked it. The image URL is therefore named explicitly below. See
+  // the note on `openGraph.images`.
   openGraph: {
     type: "website",
     siteName: "Weathervio",
     title: "Weathervio — Weather Intelligence",
     description:
       `Global radar, an AI weather copilot, travel mode and professional-grade forecasts in ${LANGUAGE_CLAIM}.`,
+    // NAMED, not inherited. The comment above says app/opengraph-image is auto-linked by Next's
+    // file convention — the route IS served (GET /opengraph-image → 200 image/png, 114 KB), but
+    // nothing ever pointed at it. Measured live on 31.08.2026: the homepage carried og:title,
+    // og:description, og:url, og:site_name and og:type and NO og:image, while every other page on
+    // the site names one explicitly (/og/city?…). Ahrefs' crawl found exactly one page with
+    // incomplete Open Graph tags, and it was the one with 5.015 internal inlinks.
+    //
+    // The likely reason the convention does not fire is the two-root-layout split (app/(en) and
+    // app/(intl)/[lang], see components/shell/RootDocument): the pages live inside route groups,
+    // the image file sits above them. Rather than depend on that resolution, name the URL — which
+    // is also what makes the card testable.
+    images: [{ url: OG_CARD.url, width: OG_CARD.width, height: OG_CARD.height, alt: OG_CARD.alt }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Weathervio — Weather Intelligence",
     description:
       `Global radar, an AI weather copilot, travel mode and professional-grade forecasts in ${LANGUAGE_CLAIM}.`,
+    // `summary_large_image` PROMISES a large image; without twitter:image the card silently
+    // degrades to a text link. app/twitter-image re-exports the same render function, so this is
+    // the same picture under its own URL.
+    images: [{ url: "/twitter-image", alt: OG_CARD.alt }],
   },
   appleWebApp: {
     capable: true,
