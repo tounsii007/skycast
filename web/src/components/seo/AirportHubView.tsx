@@ -9,6 +9,7 @@ import { trailLd, faqLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/j
 import { FaqList } from "@/components/seo/FaqList";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { apStr, airportKindLabel } from "@/lib/seo/airport-locales";
+import { airportLabel } from "@/lib/seo/airport-label";
 import { airportHubStr, hasAirportHubLocale } from "@/lib/seo/airport-hub-locales";
 import { allAirports, type Airport } from "@/lib/seo/airports";
 import { AdInArticle } from "@/components/ads";
@@ -207,7 +208,7 @@ export function AirportCountryView({ lang, cc }: { lang: PageLang; cc: string })
     // counts the members it actually lists, so it is a sample rather than a claim about the page.
     itemListLd(
       title,
-      airports.slice(0, LD_ITEM_CAP).map((a) => ({ name: `${a.name} (${a.iata})`, url: `/airport-weather/${a.iata.toLowerCase()}` })),
+      airports.slice(0, LD_ITEM_CAP).map((a) => ({ name: `${airportLabel(a, lang)} (${a.iata})`, url: `/airport-weather/${a.iata.toLowerCase()}` })),
       prefix,
     ),
     ...(faqs.length ? [faqLd(faqs)] : []),
@@ -237,7 +238,7 @@ export function AirportCountryView({ lang, cc }: { lang: PageLang; cc: string })
               href={`${prefix}/airport-weather/${a.iata.toLowerCase()}`}
               className="inset-surface inline-block rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
             >
-              {a.name} <span className="font-mono opacity-70">{a.iata}</span>
+              {airportLabel(a, lang)} <span className="font-mono opacity-70">{a.iata}</span>
               {a.kind ? (
                 <span className="ms-1.5 rounded-sm bg-veil px-1 py-0.5 text-[0.625rem] font-semibold uppercase tracking-wide text-ink-dim">
                   {airportKindLabel(lang, a.kind)?.label}
