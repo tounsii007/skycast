@@ -78,11 +78,43 @@ function mapValue(body: string, ua: string): string {
 // while the config had not changed at all. These two pin the parser to agents whose answers are
 // known and are meant to stay that way, so a vacuous pass fails here first.
 describe("the nginx map parser sees real entries (guard against a vacuous suite)", () => {
-  it("still reads GPTBot as blocked and a stranger bot as throttled", () => {
-    const gpt = "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)";
-    expect(mapValue(block("map $http_user_agent $block_ua"), gpt), "parser matched nothing").toBe("1");
+  // Der Kanarienvogel war bis zum 02.09.2026 GPTBot. Er taugt nicht mehr: OpenAI, Anthropic,
+  // Amazon, Perplexity und Applebot wurden an dem Tag aus $block_ua herausgenommen und werden
+  // seither begrenzt statt gesperrt. Bytespider steht an seiner Stelle — ein Agent, den niemand
+  // aufzusperren vorhat, und damit ein Kontrollwert, der stabil bleibt.
+  it("still reads Bytespider as blocked and a stranger bot as throttled", () => {
+    const byte = "Mozilla/5.0 (Linux; Android 8.0) AppleWebKit/537.36 (compatible; Bytespider; spider-feedback@bytedance.com)";
+    expect(mapValue(block("map $http_user_agent $block_ua"), byte), "parser matched nothing").toBe("1");
     expect(mapValue(block("map $http_user_agent $heavy_bot"), "Mozilla/5.0 (compatible; SomeStrangerBot/1.0)"))
       .toBe("generic");
+  });
+
+  // Die Gegenprobe zur Aufsperrung: dieselben Agenten, die frueher hier 403 bekamen, muessen jetzt
+  // durch $block_ua fallen UND einen Drossel-Schluessel tragen. Faellt einer von beiden weg, ist
+  // die Aenderung halb — entweder wieder gesperrt oder voellig unbegrenzt.
+  it("die aufgesperrten KI-Anbieter sind nicht gesperrt, aber begrenzt", () => {
+    const blockUa = block("map $http_user_agent $block_ua");
+    const heavy = block("map $http_user_agent $heavy_bot");
+    const cases: [string, string][] = [
+      ["Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)", "openai"],
+      ["Mozilla/5.0 (compatible; ChatGPT-User/1.0; +https://openai.com/bot)", "openai"],
+      ["Mozilla/5.0 (compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot)", "openai"],
+      ["Mozilla/5.0 (compatible; ClaudeBot/1.0; +claudebot@anthropic.com)", "claude"],
+      ["Mozilla/5.0 (compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot)", "amazonbot"],
+      ["Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)", "perplexity"],
+    ];
+    for (const [ua, key] of cases) {
+      expect(mapValue(blockUa, ua), `${ua} darf nicht gesperrt sein`).not.toBe("1");
+      expect(mapValue(heavy, ua), `${ua} braucht einen Drossel-Schluessel`).toBe(key);
+    }
+    // Applebot: nicht gesperrt, und seine Grenze ist die eigene Zone, nicht $heavy_bot.
+    const apple = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.1.1 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)";
+    expect(mapValue(blockUa, apple), "Applebot darf nicht gesperrt sein").not.toBe("1");
+    expect(mapValue(block("map $http_user_agent $applebot_key"), apple)).toBe("applebot");
+    // Applebot-Extended ist Apples TRAINING-Agent und bleibt gesperrt — der Name traegt denselben
+    // Wortstamm, die Entscheidung ist die entgegengesetzte.
+    const ext = "Mozilla/5.0 (compatible; Applebot-Extended/0.1; +http://www.apple.com/go/applebot)";
+    expect(mapValue(blockUa, ext), "Applebot-Extended bleibt gesperrt").toBe("1");
   });
 });
 

@@ -16,20 +16,20 @@ import { SITE_URL } from "@/lib/site";
 // exception: every other vendor's training agent stays disallowed. The consequence was stated when
 // the call was made — our pages may feed Gemini and Vertex AI training, and anything already
 // ingested stays in those models whatever we do later.
+//
+// AM 02.09.2026 AUS DIESER LISTE ENTFERNT, auf Betreiberentscheidung: alle Agenten von OpenAI
+// (GPTBot, ChatGPT-User, OAI-SearchBot), Anthropic (ClaudeBot, anthropic-ai, Claude-Web,
+// Claude-SearchBot), Amazon (Amazonbot, Amzn-SearchBot) und Perplexity (PerplexityBot,
+// Perplexity-User). Sie werden nicht mehr ausgesperrt, sondern begrenzt — 30 r/min je Anbieter in
+// deploy/nginx.conf (`zone=aiopen`), darueber 429. Wer die Grenze reisst, bekommt eine Bremse
+// statt einer Tuer.
+//
+// `Applebot-Extended` bleibt, und das ist kein Versehen: es ist Apples TRAINING-Agent, nicht der
+// Suchcrawler `Applebot`, der am selben Tag wieder geoeffnet wurde. Die beiden haben nie
+// zusammengehoert, und der Name legt genau das Gegenteil nahe.
 const AI_CRAWLERS = [
-  "GPTBot",
-  "ChatGPT-User",
-  "OAI-SearchBot",
-  "ClaudeBot",
-  "anthropic-ai",
-  "Claude-Web",
-  "Claude-SearchBot",
-  "Amazonbot",
-  "Amzn-SearchBot",
   "CCBot",
   "Applebot-Extended",
-  "PerplexityBot",
-  "Perplexity-User",
   "Bytespider",
   "meta-externalagent",
   "Meta-ExternalAgent",
@@ -52,8 +52,14 @@ const AI_CRAWLERS = [
   "Webzio-Extended",
 ];
 
-// Applebot — Apple's SEARCH crawler (Siri, Spotlight, Safari suggestions). BLOCKED by operator
-// decision on 2026-08-31, after allowed-and-uncapped (08-26), 30r/m (08-27) and 15r/m (08-30).
+// Applebot — Apple's SEARCH crawler (Siri, Spotlight, Safari suggestions). WIEDER GEOEFFNET am
+// 02.09.2026 auf Betreiberentscheidung, nach blockiert (08-31), 15r/m (08-30), 30r/m (08-27) und
+// allowed-and-uncapped (08-26). Es hat damit in acht Tagen das siebte Regime.
+//
+// Was jetzt gilt: kein 403 mehr, keine Disallow-Gruppe hier, und als Grenze die unveraenderte
+// `zone=applebot` mit 15 r/min in deploy/nginx.conf. Die Zone stand die ganze Zeit definiert und
+// angewendet da und war nur untaetig, weil der 403 vor jedem limit_req feuert — mit dem Wegfall
+// des 403 wird sie ohne weiteres Zutun scharf.
 //
 // It gets its own group rather than joining AI_CRAWLERS because it is not one: what stops here is
 // a search listing, not a training corpus. In the 32 hours before the block it fetched 55.149
@@ -117,9 +123,10 @@ const BLOCKED_SEO_CRAWLERS = [
  *    (no SEO value + upstream rate limits) and the query-driven /search utility.
  *  • AI-training crawlers (AI_CRAWLERS): fully disallowed — see the note above; big resource relief,
  *    no traffic loss. The remaining SEARCH engines (Googlebot/Bingbot/DuckDuckGo) keep the `*` rule.
- *  • Applebot: disallowed since 2026-08-31 — see the note above it. Its own group exists because a
- *    named group replaces "*" for that agent, which is exactly what makes a single line here able
- *    to shut Apple out without touching anyone else.
+ *  • Applebot: seit 2026-09-02 wieder erlaubt — es faellt jetzt unter die "*"-Regel und hat keine
+ *    eigene Gruppe mehr. Begrenzt wird es in nginx (`zone=applebot`, 15 r/min), nicht hier. Eine
+ *    Disallow-Zeile hier wirkt laenger nach als jede Sperre in nginx: am 19.08. wurde nur der 403
+ *    aufgehoben, diese Zeile blieb — und Apple kam eine Woche lang nicht wieder.
  *  • BLOCKED_SEO_CRAWLERS: backlink-index crawlers, disallowed for the same reason as AI_CRAWLERS —
  *    full-tree walks that send no visitors — see the note on that list.
  *
@@ -135,15 +142,6 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: AI_CRAWLERS,
-        disallow: "/",
-      },
-      {
-        // Named group — Apple reads THIS one and ignores "*". BLOCKED by operator decision on
-        // 2026-08-31; the enforced half is the 403 in deploy/nginx.conf's $block_ua, this is the
-        // half Apple itself reads and the one that decides whether it comes back. Both must move
-        // together: on 2026-08-19 only the 403 was dropped and Apple stayed away for a week,
-        // because a Disallow here outlives any change to the enforcement.
-        userAgent: "Applebot",
         disallow: "/",
       },
       {
