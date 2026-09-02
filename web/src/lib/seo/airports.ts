@@ -26,6 +26,11 @@ export interface Airport {
   /** Full official name, e.g. "Joint Base Andrews" for name "Andrews" — kept only where it
    *  says more than the bare proper name plus the localized kind noun. */
   officialName?: string;
+  /** Region (admin1) in English, present ONLY where the bare name does not identify the airport:
+   *  two "Austin" and two "Brookings" in the US, two "Charlottetown" in Canada. Carried by 80 of
+   *  8,601 entries, because the decision of WHERE a label distinguishes belongs to the data, not
+   *  to a rule the renderer re-derives on every page. Localized at render time. */
+  regionName?: string;
 }
 
 interface RawAirport {
@@ -35,6 +40,7 @@ interface RawAirport {
   lo: number;
   k?: AirportKind;
   o?: string;
+  r?: string;
 }
 
 let byIata: Map<string, Airport> | null = null;
@@ -50,6 +56,7 @@ function build(): void {
       lon: a.lo,
       ...(a.k ? { kind: a.k } : {}),
       ...(a.o ? { officialName: a.o } : {}),
+      ...(a.r ? { regionName: a.r } : {}),
     });
   }
 }

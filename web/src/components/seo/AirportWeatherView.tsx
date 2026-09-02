@@ -26,6 +26,7 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { apKindStr, airportKindLabel, hasAirportLocale } from "@/lib/seo/airport-locales";
 import { AIRPORT_ALIAS } from "@/lib/seo/airport-alias";
 import { airportProfile } from "@/lib/seo/airport-profiles";
+import { airportLabel } from "@/lib/seo/airport-label";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { airportLd, airportBreadcrumbLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
@@ -64,6 +65,9 @@ export async function airportWeatherMetadata(iata: string, lang: PageLang): Prom
   if (!a) return { title: "Airport weather — not found" };
   const s = (k: string, v?: Record<string, string | number>) => apKindStr(lang, a.kind, k, v);
   const country = localizedCountry(a.countryCode, lang, countryName(a.countryCode));
+  // "Austin (Nevada)" where a bare "Austin" would be one of two. Only 80 rows carry a region;
+  // for every other airport this is a.name unchanged. See lib/seo/airport-label.
+  const label = airportLabel(a, lang);
   // clampTitle on the FINISHED title, not on the template. The clamp already runs over the
     // locale TABLES (maybeClampTitle), which covers the secondary verticals — but these titles are
     // built by interpolating a place name into a template, and a long place name is exactly what
@@ -73,8 +77,8 @@ export async function airportWeatherMetadata(iata: string, lang: PageLang): Prom
     // template intent-first ("Pogoda i kategoria lotu: lotnisko {airport} ({iata})"), so cutting
     // at the first separator dropped the code — on 100 % of Latvian, Lithuanian and Slovenian
     // pages. Handing the clamp the token it must protect fixes all of them at once.
-    const title = clampTitle(s("metaTitle", { airport: a.name, iata: a.iata }), undefined, a.iata);
-  const description = s("metaDesc", { airport: a.name, iata: a.iata, country });
+    const title = clampTitle(s("metaTitle", { airport: label, iata: a.iata }), undefined, a.iata);
+  const description = s("metaDesc", { airport: label, iata: a.iata, country });
   const enPath = airportPath(a);
   const translated = lang !== "en" && hasAirportLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
@@ -85,7 +89,7 @@ export async function airportWeatherMetadata(iata: string, lang: PageLang): Prom
   // "nav.flight" — "Flugwetter", "Météo aéronautique", "航空気象"), and an explicit eyebrow
   // overrides it. The hardcoded "Aviation" therefore defeated a translation that was already
   // there, and every social card in all 33 localized languages showed an English word.
-  const images = ogCityImage(`${a.name} (${a.iata})`, country, (translated ? lang : "en"), title, { kind: "airport", cc: a.countryCode });
+  const images = ogCityImage(`${label} (${a.iata})`, country, (translated ? lang : "en"), title, { kind: "airport", cc: a.countryCode });
   const fc = await getForecastCached(a.lat, a.lon, await timezoneForCoords(a.lat, a.lon));
   const hasData = hasForecastData(fc);
   return {
@@ -107,6 +111,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
   const rtl = isRtlLang(lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const s = (k: string, v?: Record<string, string | number>) => apKindStr(lang, a.kind, k, v);
+  const label = airportLabel(a, lang);
   const num = (n: number) => fmtNum(n, bcp, { maximumFractionDigits: 0 });
   const country = localizedCountry(a.countryCode, lang, countryName(a.countryCode));
   const near = nearbyAirports(a.lat, a.lon, 6, a.iata);
@@ -121,9 +126,9 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
     const ld = jsonLdScript([airportBreadcrumbLd(a, prefix, { home: s("home"), country }), airportLd(a)]);
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
-        <SetPagePlace name={`${a.name} (${a.iata})`} countryCode={a.countryCode} />
+        <SetPagePlace name={`${label} (${a.iata})`} countryCode={a.countryCode} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("h1", { airport: a.name, iata: a.iata })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("h1", { airport: label, iata: a.iata })}</h1>
         <p className="mt-3 text-sm text-ink-dim">{s("fallbackBody")}</p>
       </div>
     );
@@ -197,13 +202,13 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
     airportBreadcrumbLd(a, prefix, { home: s("home"), country }),
     airportLd(a),
     // Was the English literal on every twin; s("h1") is the SAME string the <h1> renders.
-    webPageLd({ path: apath, name: s("h1", { airport: a.name, iata: a.iata }), description: s("metaDesc", { airport: a.name, iata: a.iata, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
+    webPageLd({ path: apath, name: s("h1", { airport: label, iata: a.iata }), description: s("metaDesc", { airport: label, iata: a.iata, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     faqLd(faqs),
   ]);
 
   return (
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
-      <SetPagePlace name={`${a.name} (${a.iata})`} countryCode={a.countryCode} />
+      <SetPagePlace name={`${label} (${a.iata})`} countryCode={a.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldFull }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
@@ -217,7 +222,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
       <header className="relative min-h-[7.5rem]">
         <AirportPlanes accent={categoryColor(cat)} />
         <div className="relative z-10">
-          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("h1", { airport: a.name, iata: a.iata })}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("h1", { airport: label, iata: a.iata })}</h1>
           {a.kind && kindLabel ? (
             <AirportKindBadge
               kind={a.kind}
