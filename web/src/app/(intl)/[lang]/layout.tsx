@@ -18,6 +18,7 @@ import { isSeoLang, isRtlLang, BCP47 } from "@/lib/seo/i18n-seo";
 import { RootDocument } from "@/components/shell/RootDocument";
 import { ROOT_METADATA, ROOT_VIEWPORT } from "@/lib/seo/root-metadata";
 import { mergedDict } from "@/lib/i18n-dict";
+import { logRender } from "@/lib/server-logger";
 
 // Re-exported from lib/seo/root-metadata so both roots stay identical — see that file.
 export const metadata: Metadata = ROOT_METADATA;
@@ -34,10 +35,17 @@ export default async function LocalizedRootLayout({
   // A language we don't publish can only reach here via a hand-typed URL (the proxy routes
   // only SEO_LANGS into this tree), so fall back to the English tag rather than emitting a
   // bogus one — a wrong <html lang> is worse than a conservative one.
-  const bcp = isSeoLang(lang) ? BCP47[lang] : "en";
+  const known = isSeoLang(lang);
+  const bcp = known ? BCP47[lang] : "en";
   // Arabic/Persian must read right-to-left in the SERVED markup, for crawlers and no-JS
   // clients, not only after the client LocaleProvider sets it.
   const dir = isRtlLang(lang) ? "rtl" : "ltr";
+  // WELCHE SPRACHE FUER WELCHEN LINK, aus Sicht des lokalisierten Baums — die zweite Stelle des
+  // render-Logs. Sie protokolliert die Sprache, die WIRKLICH als <html lang> ausgeliefert wird,
+  // und mit `known=false` den Fall, in dem der Baum auf "en" zurueckfaellt, weil die URL eine
+  // Sprache nennt, die wir nicht veroeffentlichen. Genau diese Abweichung — angefragte Sprache im
+  // Pfad, englisches Dokument in der Antwort — war bisher in keinem Log sichtbar.
+  logRender({ at: "layout", lang, link: `/${lang}`, meta: { tree: "intl", bcp, dir, known } });
   return (
     // The route language's full dict travels as hydration DATA (not a static import) so the
     // components that SSR in the route language — PageHeading, ViewFaq, breadcrumbs, the hub

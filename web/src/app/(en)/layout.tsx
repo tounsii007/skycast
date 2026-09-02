@@ -10,6 +10,7 @@ import type { Metadata, Viewport } from "next";
 import { RootDocument } from "@/components/shell/RootDocument";
 import { ROOT_METADATA, ROOT_VIEWPORT } from "@/lib/seo/root-metadata";
 import { mergedDict } from "@/lib/i18n-dict";
+import { logRender } from "@/lib/server-logger";
 
 // Re-exported from lib/seo/root-metadata so both roots stay identical — see that file.
 export const metadata: Metadata = ROOT_METADATA;
@@ -33,6 +34,16 @@ export default function EnglishRootLayout({
   // Cost is +10.4 KB gzipped per English page (4.4 -> 14.8), and it partly buys back the
   // separate /api/i18n/en fetch the client otherwise makes to repair the same strings after
   // hydration.
+  // WELCHE SPRACHE FUER WELCHEN LINK, aus Sicht des englischen Baums — die erste Stelle des
+  // render-Logs. Fuer sich genommen sagt sie wenig ("en ist en"); ihren Wert hat sie als
+  // GEGENSTUECK: erst wenn beide Baeume schreiben, laesst sich aus einer Datei ablesen, wie sich
+  // die Renderings auf die Sprachen verteilen. Ohne diese Zeile waere jede solche Auswertung
+  // strukturell blind fuer die Haelfte, die kein Praefix traegt.
+  //
+  // Der Aufruf haelt das Layout synchron und aendert nichts an seiner statischen Renderbarkeit —
+  // logRender ist ein Seiteneffekt ohne await. Bei den vorgerenderten Routen dieses Baums laeuft er
+  // deshalb einmal beim Erzeugen und danach nie wieder: was hier steht, sind echte Renderings.
+  logRender({ at: "layout", lang: "en", link: "/", meta: { tree: "en" } });
   return (
     <RootDocument lang="en" dir="ltr" dict={mergedDict("en")}>
       {children}

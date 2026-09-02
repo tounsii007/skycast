@@ -60,6 +60,11 @@ const PATHS = (args.paths || "weather,best-time-to-visit,air-quality,pollen,en/c
   .map((s) => s.trim())
   .filter(Boolean);
 const TIMEOUT_MS = Math.max(2000, Number(args.timeout) || 45_000);
+// Abstand zwischen zwei Warmlaeufen, wie ihn die Schleife in docker-compose.yml setzt (Sekunden).
+// Hier NUR als Zeiger fuer die rotierende Sprachauswahl weiter unten gebraucht: die Uhr durch diesen
+// Wert geteilt ergibt eine Rundennummer, die je Lauf um eins weiterspringt — ohne Zustand zwischen
+// den Prozessen. Ist er falsch gesetzt, rotiert es schneller oder langsamer, aber nie falsch.
+const WARM_CYCLE_MS = Math.max(60, Number(process.env.WARM_INTERVAL) || 240) * 1000;
 
 const now = () => new Date().toISOString().slice(11, 19);
 const log = (...m) => console.log(`[${now()}]`, ...m);
@@ -379,6 +384,43 @@ async function main() {
     urls.push(`${SITE}/`);
     for (const l of LOCALE_ROOTS) urls.push(`${SITE}/${l}`);
     log(`+ ${LOCALE_ROOTS.length + 1} locale roots`);
+  }
+  // Lokalisierte UNTERSEITEN — die Luecke, die die Wurzeln oben offen lassen.
+  //
+  // Gemessen am 02.09.2026: der englische Baum hat 106 von 172 Routen vorgerendert (62 %), der
+  // lokalisierte 9 von 105 (8,6 %). Der Unterschied ist kein Zufall, sondern fehlendes
+  // generateStaticParams: 47 Dateien im (en)-Baum haben es, 11 im (intl)-Baum. Dazu warf die Etappe
+  // darueber vom gesamten lokalisierten Baum nur die 33 NACKTEN Wurzeln an. Jede Unterseite —
+  // /de/weather/germany/munich, /ja/best-time-to-visit/spain — war nach jedem Deploy kalt, bis ein
+  // Besucher den vollen Render bezahlt hat.
+  //
+  // WARUM HIER UND NICHT ALS generateStaticParams: beides fuellt dieselben Seiten, aber zur
+  // Bauzeit kostet es Buildminuten und deckt nur einen festen Satz ab. Der Build vom 02.09. brauchte
+  // allein 73 Minuten fuer 14.758 Seiten; 33 Sprachen x 50 Staedte waeren 1.650 weitere gewesen, auf
+  // einem Host, der waehrend des Builds mit EINER Replika bedient und dabei zweimal abgestuerzt ist.
+  // Der Warmer erledigt dasselbe fortlaufend, ohne Buildzeit und zur Laufzeit regelbar. Der einzige
+  // Vorteil des Vorrenderns — sofort warm im Moment des Deploys — kostet hier eine Runde.
+  //
+  // ROTIEREND, damit keine Runde aufblaeht: pro Lauf kommen nur `--locale-langs-per-cycle` Sprachen
+  // dran, ausgewaehlt ueber die Uhr, sodass ueber mehrere Laeufe alle abgedeckt sind ohne Zustand
+  // zwischen den Prozessen. Voreinstellung 6 x 12 Staedte x 2 Pfade = 144 URLs je Runde; bei
+  // WARM_RPS=4 sind das 36 Sekunden, und alle 33 Sprachen sind nach sechs Runden durch. Die
+  // bestehenden Etappen setzen bereits ~1.500 URLs ab — diese hier soll dazu nicht ins Gewicht fallen.
+  // `--skip-locale-pages` schaltet sie ab, `--locale-top=0` ebenso.
+  const localeTop = Math.max(0, Number(args["locale-top"] ?? 12) || 0);
+  if (!("skip-locale-pages" in args) && localeTop > 0 && slugs.length) {
+    const localePaths = String(args["locale-paths"] ?? "weather,best-time-to-visit")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const perCycle = Math.max(1, Math.min(LOCALE_ROOTS.length, Number(args["locale-langs-per-cycle"]) || 6));
+    // Die Uhr als Zeiger: derselbe Lauf waehlt dieselben Sprachen, der naechste die folgenden.
+    const cycles = Math.ceil(LOCALE_ROOTS.length / perCycle);
+    const cycle = Math.floor(Date.now() / Math.max(1, WARM_CYCLE_MS)) % cycles;
+    const langs = LOCALE_ROOTS.slice(cycle * perCycle, cycle * perCycle + perCycle);
+    const cities = slugs.slice(0, localeTop);
+    for (const l of langs) for (const p of localePaths) for (const s of cities) urls.push(`${SITE}/${l}/${p}/${s}`);
+    log(`+ ${langs.length * localePaths.length * cities.length} localized pages (cycle ${cycle + 1}/${cycles}: ${langs.join(",")})`);
   }
   // Warm the sitemap CHUNKS themselves — the files Google fetches and the slowest cold render on
   // the site (a cold air-quality chunk measured ~43 s, tipping past Google's fetch timeout →

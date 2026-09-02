@@ -26,7 +26,20 @@ const HOST = process.env.HOSTNAME ?? "";
 // (Docker captures stdout anyway) and never touch node:fs, keeping the edge bundle clean.
 const IS_NODE = process.env.NEXT_RUNTIME !== "edge";
 
-type Kind = "app" | "error" | "http-errors";
+type Kind = "app" | "error" | "http-errors" | "render";
+
+/**
+ * Wie viele Renderings ins render-Log geschrieben werden: 1 = jedes, 10 = jedes zehnte, 0 = aus.
+ *
+ * DAS IST DER WICHTIGSTE SCHALTER AN DIESER DATEI, weil das render-Log das einzige ist, das im
+ * NORMALBETRIEB schreibt — app/error/http-errors schreiben nur im Ausnahmefall. Rechenbeispiel vom
+ * 02.09.2026: die Notbremse laesst ~9 Anfragen/s durch, das sind bei Rate 1 rund 780.000 Zeilen und
+ * ~100 MB am Tag. Auf einer Platte, die an dem Tag bei 88 % stand, ist das eine bewusste Entscheidung
+ * und keine Nebenwirkung. Bei Rate 20 bleibt die Verteilung (welche Sprache, welche Ansicht) genauso
+ * ablesbar, weil es eine ANTEILS-Frage ist, und es kostet 5 MB.
+ */
+const RENDER_SAMPLE = Math.max(0, Number(process.env.RENDER_LOG_SAMPLE ?? "1") || 0);
+let renderSeen = 0;
 
 let fileLoggingEnabled = IS_NODE;
 let dirReady: Promise<void> | null = null;
@@ -90,6 +103,47 @@ export function logError(message: string, err?: unknown, meta?: Record<string, u
   const head = `${stamp("ERROR")} ${message}${fields(meta)}${err === undefined ? "" : ` exception=${summary}`}`;
   console.error(head);
   write("error", stack ? `${head}\n${stack}` : head);
+}
+
+/**
+ * Ein Rendering → render-DATE.log: WELCHE SPRACHE fuer WELCHEN LINK und WELCHE ANSICHT.
+ *
+ * Die Frage kam am 02.09.2026 aus einer Loganalyse, die sie nicht beantworten konnte. nginx sieht
+ * den Link und den Status, aber nicht, welche Sprache die Anwendung daraus abgeleitet hat; das
+ * http-errors-Log sieht die Route, aber nur wenn etwas schiefging. Zwischen "/de/uv-index/berlin
+ * wurde abgerufen" und "diese Anfrage wurde in de gerendert, Ansicht uv-index, aus dem
+ * lokalisierten Baum" lag bisher keine Zeile.
+ *
+ * DREI STELLEN schreiben hier hinein, und zwar mit Absicht drei statt einer — jede kennt etwas,
+ * das die anderen nicht wissen, und die Abweichung ZWISCHEN ihnen ist die eigentliche Information:
+ *
+ *   at=proxy    die Sprachentscheidung des Routers: was in der URL stand, was daraus wurde,
+ *               und warum (Pfadpraefix, Cookie, Accept-Language, Standard).
+ *   at=layout   die Sprache, die tatsaechlich als <html lang> ausgeliefert wurde. Weicht sie von
+ *               at=proxy ab, hat der Baum etwas anderes entschieden als der Router.
+ *   at=view     die Ansicht, die gerendert hat, mit der Sprache, in der ihre Texte aufgeloest
+ *               wurden. Weicht diese von at=layout ab, sieht der Besucher eine Seite, deren
+ *               <html lang> nicht zu ihrem Inhalt passt — genau die Fehlerklasse, die 2026-08
+ *               unter "SSR-Englisch-Leck" mehrfach auftrat.
+ *
+ * Auswertung: `grep at=view render-*.log | grep -oE 'lang=\S+ view=\S+' | sort | uniq -c`.
+ */
+export function logRender(entry: {
+  at: "proxy" | "layout" | "view";
+  link: string;
+  lang: string;
+  view?: string;
+  meta?: Record<string, unknown>;
+}): void {
+  if (RENDER_SAMPLE === 0) return;
+  // Zaehlen statt wuerfeln: eine feste Stichprobe ist reproduzierbar, und bei Rate 1 ist der
+  // Modulo immer 0, also kostet der haeufigste Fall keine Zufallszahl.
+  if (RENDER_SAMPLE > 1 && renderSeen++ % RENDER_SAMPLE !== 0) return;
+  const { at, link, lang, view, meta } = entry;
+  write(
+    "render",
+    `${stamp("RND  ")} at=${at} lang=${lang} link=${link}${view ? ` view=${view}` : ""}${fields(meta)}`,
+  );
 }
 
 /**
