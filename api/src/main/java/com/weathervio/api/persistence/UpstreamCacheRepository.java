@@ -20,6 +20,43 @@ import java.util.List;
  * across replicas/restarts. Resilient by design: read/write failures are swallowed and the caller
  * falls back to the upstream, so a DB blip degrades to the L1-only behaviour rather than breaking the
  * data path. The table is created lazily &amp; idempotently, so a fresh DB needs no migration.
+ *
+ * <h2>"Forever" hat einen Preis — hier ist er, gemessen am 02.09.2026</h2>
+ *
+ * <pre>
+ *   Tabelle gesamt   61 GB   (heap 74 MB · Indizes 42 MB · TOAST ~60,9 GB)
+ *     climate         63.958 Zeilen · median 621 kB · 44 GB
+ *     archive        250.379 Zeilen · median  36 kB · 14 GB
+ *     flood            3.567 Zeilen · median  64 kB · 221 MB
+ *   Trefferquote     95,1 %   (779.078 Lookups, 38.388 Einfuegungen)
+ *   Wachstum         ~90 MB/Tag organisch; die ~57 GB Grundstock stammen aus einer
+ *                    einmaligen Nachbefuellung Anfang August, nicht aus dem Betrieb
+ *   Platte           58 GB frei  =>  rund 1,5 Jahre Luft beim aktuellen Wachstum
+ * </pre>
+ *
+ * <p>NICHT AUFRAEUMEN. Das war am 02.09. der naheliegende Reflex — 61 GB auf einer 232-GB-Platte,
+ * nie eine Zeile geloescht (38.084 Einfuegungen gegen 47 Loeschungen) — und die Messung widerlegt
+ * ihn: bei 95,1 % Trefferquote sind die Zeilen keine Altlast, sondern der Grund, warum wir Open-Meteo
+ * nicht mit 64.000 Klima-Abfragen belasten. Eine Loeschung nach Alter waere zudem fachlich falsch:
+ * die Daten sind unveraenderlich, Alter sagt hier nichts ueber Gueltigkeit.
+ *
+ * <p>DIE ZAHL, DIE DIE ENTSCHEIDUNG UMDREHT, ist die freie Platte, nicht die Tabellengroesse. Faellt
+ * sie unter ~20 GB, ist {@code archive} der richtige Kandidat: 250.379 Zeilen zu median 36 kB, billig
+ * nachzuladen. {@code climate} zuletzt — ein einzelner CMIP6-Abruf kostet Open-Meteo ueber 800 ms
+ * Rechenzeit ({@code generationtime_ms} in den gespeicherten Koerpern).
+ *
+ * <p>WAS DIESE TABELLE TATSAECHLICH KOSTET, ist nicht die Platte, sondern der Puffer: ein Lesen von
+ * median 621 kB zieht ~78 Seiten durch {@code shared_buffers} (512 MB) und verdraengt dabei die
+ * heissen Index-Seiten von {@code places}. Gemessen an dem Tag: Trefferquote der Puffer auf dieser
+ * Tabelle 48,0 %, auf den {@code places}-Indizes 76,8 %. Waehrend der Flut blockierten alle 40
+ * Pool-Verbindungen auf genau diesen Lesevorgaengen, bei nur 56 % CPU — sie warteten auf Platte, und
+ * 63 weitere Anfragen standen in der Schlange.
+ *
+ * <p>Der richtige Hebel dagegen ist NICHT Loeschen, sondern kleiner speichern: die
+ * {@code climate}-Koerper sind rohe Open-Meteo-Ensemble-Antworten (sieben Groessen mal N Modelle mal
+ * ~36.500 Tage). Wuerde hier das ABGELEITETE Produkt liegen statt der Rohantwort, faenden ein paar
+ * Kilobyte statt 621 die gleiche Seite. Das ist eine eigene Aufgabe mit eigenem Risiko
+ * (Cache-Schluessel, Korrektheit der Ableitung) und gehoert nicht in einen Vorfall.
  */
 @Repository
 @RequiredArgsConstructor
