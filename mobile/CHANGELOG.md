@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.53.0
+- **The same lazy ticker as v1.52.0, in the map's weather overlay.** Fixing the outlook
+  heatmap named a shape rather than a bug, so the shape was worth grepping for:
+  `late final AnimationController _c = AnimationController(vsync: this, ...)` reads like
+  a field and behaves like a lazy getter, and the initialiser runs at the first READ.
+  On calm weather the overlay draws nothing, starts nothing and returns before its
+  AnimatedBuilder — so `dispose()` was the first read, and building a Ticker there
+  reaches for an ancestor of an element the framework has already deactivated. Same
+  assertion, same one-line fix, a different screen: this one fired on leaving the map
+  on a clear day.
+- The window is narrow, which is why neither of them ever looked flaky:
+  `didUpdateWidget` reads the controller on every path, so a single rebuild builds it
+  while the element is still alive and hides the defect completely. It needs a mount and
+  an unmount with nothing in between. A test that pumps the same widget twice proves
+  nothing here — the first draft of this one did exactly that and passed against the
+  broken code.
+- **Five more controllers now build in initState too**, though none of them was
+  reachable: the animated weather icon, both chart reveals, the runway diagram and the
+  wind compass were safe only because something else happened to touch the field first —
+  an unconditional `build`, a `repeat()` in `initState`. That is safety that lives forty
+  lines from the declaration and ends the day someone adds an early return.
+- **A ratchet over the tickers, not over a ticker**
+  (`animation_controller_lifecycle_test.dart`): no `late` initialiser on an
+  `AnimationController` anywhere in `lib/`, plus the mount-once-then-unmount case. It
+  scans the source, so it holds for the widgets that do not exist yet — which is the
+  only reason the second instance was found at all.
+- **The map overlay now stops when nobody is looking**, the way the heatmap does since
+  v1.52.0. Rain, snow and fog have no bounded entrance animation to run out; they repeat
+  for ever. Two screens with the same endless ticker should not answer the question
+  differently, and a tree with one never settles.
+
 ## 1.52.0
 - **The outlook map disposed of a ticker it had never built.** Its ambient particle
   layer created the animation controller lazily, and on the temperature layer — the

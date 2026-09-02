@@ -332,11 +332,17 @@ class _RunwayDiagram extends StatefulWidget {
 }
 
 class _RunwayDiagramState extends State<_RunwayDiagram> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 4))..repeat();
+  late final AnimationController _c;
   late final List<List<double>> _p = () {
     final r = math.Random(5);
     return List.generate(34, (_) => [r.nextDouble() * 2 - 1, r.nextDouble() * 2 - 1, r.nextDouble()]);
   }();
+
+  @override
+  void initState() {
+    super.initState();
+    _c = AnimationController(vsync: this, duration: const Duration(seconds: 4))..repeat();
+  }
 
   @override
   void dispose() {

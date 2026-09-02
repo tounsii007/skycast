@@ -105,8 +105,16 @@ Gate pro Iteration: `flutter analyze` sauber + `flutter test` grün + Version-Bu
       Ansicht hat einen Fehlerzustand, jedes `.when(` alle drei Zweige, jedes
       `asData?.value` einen `hasError`-Blick. Quelltext-Scan, gilt also auch fuer
       Ansichten, die es noch nicht gibt.
-- [ ] Ausblick-Ansicht testbar machen (Heatmap `repeat()` + `ref` im Post-Frame-
-      Callback), dann die zwei ausgelassenen Tests nachziehen.
+- [x] **Ausblick-Ansicht testbar** (v1.52.0): Heatmap-`repeat()` und der `ref`-Zugriff
+      aus dem Post-Frame-Callback repariert, die zwei ausgelassenen Tests nachgezogen.
+- [x] **Ticker-Waechter** (v1.53.0, `animation_controller_lifecycle_test.dart`): kein
+      `late`-Initialisierer auf einem `AnimationController` mehr in `lib/`. Ein solches
+      Feld wird beim ERSTEN LESEN gebaut — bei bedingter Animation ist das `dispose()`,
+      und ein Controller aus `dispose()` schlaegt `TickerMode` auf einem bereits
+      abgemeldeten Element nach. Der Scan fand die zweite erreichbare Stelle
+      (Karten-Overlay bei ruhigem Wetter) nach der ersten (Ausblick-Heatmap, v1.52.0),
+      dazu fuenf nur zufaellig sichere. Das Karten-Overlay haelt jetzt auch an, wenn die
+      App nicht auf dem Bildschirm ist — gleiche Antwort wie die Heatmap.
 - [ ] Coverage der uebrigen neuen Logik, Doku-Updates
 
 ---

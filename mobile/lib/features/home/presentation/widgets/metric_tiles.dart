@@ -158,7 +158,13 @@ class WindCompassCard extends StatefulWidget {
 }
 
 class _WindCompassCardState extends State<WindCompassCard> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 5))..repeat();
+  late final AnimationController _c;
+
+  @override
+  void initState() {
+    super.initState();
+    _c = AnimationController(vsync: this, duration: const Duration(seconds: 5))..repeat();
+  }
 
   @override
   void dispose() {

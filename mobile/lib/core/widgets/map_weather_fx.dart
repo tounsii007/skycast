@@ -24,30 +24,62 @@ class MapWeatherFx extends StatefulWidget {
 
 class _MapWeatherFxState extends State<MapWeatherFx>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _c =
-      AnimationController(vsync: this, duration: const Duration(seconds: 6));
+  // Built in initState, NOT lazily. For a calm kind NOTHING else touches `_c` —
+  // initState does not start it and build returns before the AnimatedBuilder — so a
+  // `late` initialiser would make `dispose()` the first read, which builds a Ticker
+  // off an element the framework has already deactivated ("Looking up a deactivated
+  // widget's ancestor is unsafe"). Same defect, and same fix, as the outlook heatmap
+  // in v1.52.0. Creating it up front costs nothing: one that is never started never
+  // ticks.
+  late final AnimationController _c;
+  AppLifecycleListener? _lifecycle;
+
   late final List<_P> _particles = List.generate(120, (_) => _P.random(_rng));
   final _rng = math.Random(11);
+
+  /// Whether the app is on screen. Unknown — null, which is what Android reports until
+  /// its first lifecycle message — counts as on screen: a state we have not been told
+  /// about yet is no reason to freeze the picture.
+  bool _onScreen = true;
+
+  static bool _isOnScreen(AppLifecycleState? s) => s == null || s == AppLifecycleState.resumed;
 
   @override
   void initState() {
     super.initState();
-    if (MapWeatherFx._active(widget.kind)) _c.repeat();
+    _c = AnimationController(vsync: this, duration: const Duration(seconds: 6));
+    _onScreen = _isOnScreen(WidgetsBinding.instance.lifecycleState);
+    _lifecycle = AppLifecycleListener(onStateChange: (s) {
+      final on = _isOnScreen(s);
+      if (on == _onScreen) return;
+      _onScreen = on;
+      _sync();
+    });
+    _sync();
   }
 
   @override
   void didUpdateWidget(MapWeatherFx old) {
     super.didUpdateWidget(old);
-    final needs = MapWeatherFx._active(widget.kind);
-    if (needs && !_c.isAnimating) {
+    _sync();
+  }
+
+  /// Rain, snow and fog loop for ever — there is no bounded entrance animation to run
+  /// out. So the ticker runs only while it is both worth drawing and visible: a calm
+  /// sky has no particles, and a backgrounded app has no viewer. Off either count, the
+  /// tree settles. Mirrors _HeatmapViewState._sync().
+  void _sync() {
+    final run = MapWeatherFx._active(widget.kind) && _onScreen;
+    if (run && !_c.isAnimating) {
       _c.repeat();
-    } else if (!needs && _c.isAnimating) {
+    } else if (!run && _c.isAnimating) {
       _c.stop();
     }
   }
 
   @override
   void dispose() {
+    _lifecycle?.dispose();
     _c.dispose();
     super.dispose();
   }

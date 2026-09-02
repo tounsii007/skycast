@@ -62,14 +62,12 @@ class _AnimatedWeatherIconState extends State<AnimatedWeatherIcon>
   /// so the exact value only needs to be large and smooth.
   static const _loop = Duration(seconds: 60);
 
-  late final AnimationController _c = AnimationController(
-    vsync: this,
-    duration: _loop,
-  );
+  late final AnimationController _c;
 
   @override
   void initState() {
     super.initState();
+    _c = AnimationController(vsync: this, duration: _loop);
     _c.repeat();
   }
 

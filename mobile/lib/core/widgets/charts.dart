@@ -137,11 +137,17 @@ class Sparkline extends StatefulWidget {
 
 class _SparklineState extends State<Sparkline>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _reveal = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 950),
-  )..forward();
+  late final AnimationController _reveal;
   int? _hover;
+
+  @override
+  void initState() {
+    super.initState();
+    _reveal = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 950),
+    )..forward();
+  }
 
   @override
   void dispose() {
@@ -555,11 +561,17 @@ class BarSeries extends StatefulWidget {
 
 class _BarSeriesState extends State<BarSeries>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _grow = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 600),
-  )..forward();
+  late final AnimationController _grow;
   int? _hover;
+
+  @override
+  void initState() {
+    super.initState();
+    _grow = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 600),
+    )..forward();
+  }
 
   @override
   void dispose() {
