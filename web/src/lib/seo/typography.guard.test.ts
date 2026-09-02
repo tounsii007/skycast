@@ -225,6 +225,25 @@ describe("localisation typography", () => {
     expect(bad.slice(0, 12).join("\n")).toBe("");
   });
 
+  it("never writes a temperature without the degree sign at all", () => {
+    // The rule above catches "24°C" — the missing SPACE. It does not catch "40 C", the missing
+    // SIGN, because that is not a temperature expression as far as it is concerned. One of the
+    // hand-written airport paragraphs shipped exactly that, and it would have travelled into 34
+    // languages untouched: translators are told to carry numbers and units over unchanged.
+    //
+    // Deliberately narrow. Only "<number> C" and "<number> F" directly before a word boundary,
+    // which in this corpus is always a temperature. "5 CET", "2 Cs" and "40 Celsius" do not
+    // match, and neither does a runway like "13/31 C".
+    const bad: string[] = [];
+    for (const p of FILES) {
+      for (const [lang, text] of segments(p, readFileSync(p, "utf8"))) {
+        const m = /\d\s(?:C|F)(?![\p{L}\p{N}°])/u.exec(text);
+        if (m) bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")}: …${text.slice(Math.max(0, m.index - 30), m.index + 14).replace(/\s+/g, " ")}…`);
+      }
+    }
+    expect(bad.slice(0, 12).join("\n")).toBe("");
+  });
+
   it("keeps the French protected space in front of ; : ? ! » and after «", () => {
     // French sets a non-breaking space before the two-part punctuation marks and inside
     // guillemets. The copilot tables have carried it at 100 % all along; the rest of the
