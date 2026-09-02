@@ -61,7 +61,16 @@ GAP_MIN = 10
 # Wie lange die Markierung nach der letzten Anfrage stehen bleibt, dann Freigabe.
 RELEASE_MIN = 30
 # Wie lange ein stiller Schlüssel im Zustand bleibt, bevor er vergessen wird.
-PRUNE_MIN = 240
+#
+# GAP_MIN + eine Minute Reserve, und keine Sekunde mehr. Der erste Versuch waren 240 Minuten,
+# und das war teuer erkauft: bei ~900.000 Adressen am Tag stand die Zustandsdatei nach vier
+# Stunden bei 180 MB — jede Minute gelesen, geparst und zurückgeschrieben, für nichts.
+#
+# Nichts geht verloren. Wer länger als GAP_MIN schweigt, beginnt beim nächsten Besuch ohnehin
+# eine NEUE Sitzung (siehe `ingest`), sein alter Zeitstempel ist also bereits wertlos. Was
+# darüber hinaus bewahrt werden muss, ist allein die Markierung — und die hat ihren eigenen
+# Verfall über `flag` und wird unten ausdrücklich verschont.
+PRUNE_MIN = GAP_MIN + 1
 # Abstand zwischen zwei Läufen im Dauerbetrieb.
 INTERVAL_S = 60
 
@@ -275,7 +284,9 @@ def decide(state: dict, now: float) -> list[tuple[str, dict]]:
     """Wer steht in der Map? Markieren, freigeben, vergessen."""
     keys = state["keys"]
     for key, ent in list(keys.items()):
-        if now - ent["last"] > PRUNE_MIN * 60:
+        # Markierte NICHT vergessen, solange ihre Markierung läuft — sonst verlöre die Map ihren
+        # Eintrag, sobald der Crawler eine Pause macht, und genau dann soll er ja begrenzt bleiben.
+        if now - ent["last"] > PRUNE_MIN * 60 and ent.get("flag", 0) <= now:
             del keys[key]
             continue
         if ent.get("exempt"):
