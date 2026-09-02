@@ -349,3 +349,29 @@ describe("airport titles — the code always survives the clamp", () => {
     expect(clampTitle(long)).toBe(clampTitle(long, undefined, undefined));
   });
 });
+
+describe("airport titles — the clamp leaves nothing hanging", () => {
+  it("never ends a title on an unclosed bracket", () => {
+    // Found live on /uk/airport-weather/bcn: "Аеропорт Josep Tarradellas Barcelona-El Prat (BCN"
+    // — the tail trim cut immediately after the protected token, and the token sits inside the
+    // brackets. A test could not have found this; the browser did.
+    const raw2 = raw as Record<string, { n: string }>;
+    const codes = Object.keys(raw2).sort((a, b) => raw2[b].n.length - raw2[a].n.length).slice(0, 120);
+    for (const lang of ["en", ...SEO_LANGS]) {
+      const tmpl = lang === "en"
+        ? AIRPORT_EN.metaTitle
+        : (AIRPORT_LOCALES as unknown as Record<string, Record<string, string>>)[lang]?.metaTitle;
+      if (!tmpl) continue;
+      for (const code of codes) {
+        const out = clampTitle(
+          tmpl.replace(/\{airport\}/g, raw2[code].n).replace(/\{iata\}/g, code),
+          undefined,
+          code,
+        );
+        const opens = (out.match(/\(/g) ?? []).length;
+        const closes = (out.match(/\)/g) ?? []).length;
+        expect(opens, `${lang}/${code}: "${out}"`).toBe(closes);
+      }
+    }
+  });
+});

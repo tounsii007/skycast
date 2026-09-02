@@ -223,5 +223,14 @@ function trimTailKeeping(s: string, max: number, keep: string): string {
     const space = s.lastIndexOf(" ", end - 1);
     end = space > mustEnd ? space : mustEnd;
   }
-  return s.slice(0, end).trimEnd();
+  let out = s.slice(0, end).trimEnd();
+  // The token often sits inside brackets — "… (BCN)" — and cutting right after it left the
+  // bracket hanging open in the SERP: "Аеропорт … (BCN". Close what the cut opened, taking the
+  // real closer from the source when it is the next character rather than inventing one.
+  const opens = (out.match(/\(/g) ?? []).length - (out.match(/\)/g) ?? []).length;
+  if (opens > 0) {
+    const after = s.slice(out.length).match(/^\s*\)+/);
+    out += after ? after[0].trimStart() : ")".repeat(opens);
+  }
+  return out;
 }
