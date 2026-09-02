@@ -33,8 +33,13 @@ describe("airport profiles", () => {
         const got = airportProfile(code, lang, "Testfeld");
         if (got === undefined) continue;
         expect(got, `${code}.${lang}`).not.toMatch(/\{[a-zA-Z]+\}/);
+        // Measured in CHARACTERS, not words, because a word is not the same unit in every
+        // script. Chinese writes 196 characters with no spaces at all — one "word". Vietnamese
+        // separates SYLLABLES, so the same paragraph counts 187. Both are perfectly normal
+        // paragraphs; only a Latin-script assumption makes them look broken.
+        // Measured range over 990 translated paragraphs: 176 (zh) to 900 (el), median 689.
         expect(got.length, `${code}.${lang} too short`).toBeGreaterThan(120);
-        expect(got.split(/\s+/).length, `${code}.${lang} too long`).toBeLessThan(180);
+        expect(got.length, `${code}.${lang} too long`).toBeLessThan(1100);
       }
     }
   });
