@@ -395,7 +395,19 @@ describe("localisation typography", () => {
     //   "Orta Doğu'nun" (the Middle East) vs "Doğunun canavarı" (the east)
     //   "Büyük Ada'nın" (the Big Island) vs "adanın en sevilen plajı" (the island)
     //   "Sarı Deniz" (the Yellow Sea) vs "denizin sıcağı" (the sea)
-    const DUAL_SENSE = new Set(["Ada", "Dağlar", "Deniz", "Doğu", "Dünya"]);
+    //
+    // The MONTH names belong here for a different reason, and it is a rule rather than a
+    // judgement: TDK attaches the suffix WITHOUT an apostrophe unless the month carries a
+    // specific date. "28 Aralık'tan" (from 28 December) takes one; "Aralıktan nisana" (from
+    // December to April) does not. Both forms sit in this corpus, both correct.
+    //
+    // Worth writing down because the guard nearly caused the damage it exists to prevent: it
+    // flagged the pair, and the obvious move — make the new text match the old — would have
+    // introduced five errors into text that was right. The guard reports an INCONSISTENCY; it
+    // does not know which side is wrong, and the answer here was the older one.
+    const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+      "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+    const DUAL_SENSE = new Set(["Ada", "Dağlar", "Deniz", "Doğu", "Dünya", ...MONTHS]);
     // Accidental look-alikes: the bare genitive -ın/-in/-un/-ün collides with everyday
     // Turkish words. "Baskın" is "raid/dominant", NOT "Bask" + "ın".
     const HOMONYM = new Set(["Baskın", "Karın", "Yakın", "Sakın", "Takın", "Bakın", "Çıkın", "Satın"]);
