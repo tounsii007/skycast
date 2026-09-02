@@ -18,7 +18,10 @@ import { INTERNAL_ACCEPT_HEADERS, INTERNAL_API_CONFIGURED } from "./internal-aut
 const BASE = (process.env.WEATHERVIO_BACKEND_ORIGIN ?? "").trim().replace(/\/+$/, "");
 const PLACES = BASE && INTERNAL_API_CONFIGURED ? `${BASE}/api/v1/places` : "";
 // Interactive reads (resolve, top-N, nearby, in-view) must stay snappy so a page never hangs.
-const TIMEOUT_MS = 6000;
+// EXPORTED because the retry layer in lib/db/seo has to reason about it: its total budget is only
+// meaningful if it knows what one attempt can cost at worst. Duplicating the number there would
+// mean the budget silently stops matching the moment one of the two changes.
+export const TIMEOUT_MS = 6000;
 // How long the UNCACHED-first-response retry may be reused. Short on purpose: it exists because
 // the first answer was an error, so nothing about it should stick.
 const RETRY_REVALIDATE_S = 60;

@@ -85,6 +85,82 @@ export function resolveCountryCity(
  *  long enough to outlive a burst; a genuinely dead store still fails, just a little later. */
 const RESOLVE_RETRY_DELAYS_MS = [300, 1500];
 
+/* ── Zeitbudget und Schutzschalter ───────────────────────────────────────────────────────────────
+ *
+ * Die Wiederholungen oben sind für einen SEKUNDENLANGEN Stau geschrieben. Am 02.09.2026 hielt der
+ * Zustand Stunden, und dann kehrt sich ihre Wirkung um. Gemessen an dem Tag:
+ *
+ *   Java-API, 07:00–07:12:  13.779 Anfragen, ø 5.017 ms, davon 13.306 mit Status 500
+ *   HikariCP:               places-pool — total=40, active=40, idle=0, WAITING=63
+ *   nginx, dieselbe Zeit:   Status 200 ø 9,13 s · Status 500 ø 21,77 s · Status 499 ø 28,45 s
+ *
+ * Drei Versuche à 6 s Timeout plus [300, 1500] ms Pausen ergeben 19,8 s, in denen EINE Seitenanfrage
+ * einen Render-Slot besetzt — und die gemessenen 14,9–19,6 s Mittel treffen genau das. Bei den
+ * zugelassenen ~9 Anfragen/s standen daraus 111 bis 196 Renderings gleichzeitig offen, was den
+ * 1.344-MB-Heap beider Replikas füllte: fünf Abstürze an einem Vormittag.
+ *
+ * Und jeder Versuch schickte eine weitere Anfrage an einen Pool, in dem schon 63 warteten —
+ * gemessen ~2,1 API-Aufrufe je zugelassener Seitenanfrage. Die Wiederholung verdreifachte die Last,
+ * die sie überleben sollte.
+ *
+ * ZWEI GRENZEN, weil eine allein nicht reicht:
+ *
+ *  • Das BUDGET deckelt, was eine einzelne Anfrage kosten darf. 8 s lassen bei einem Timeout von
+ *    6 s genau eine Wiederholung zu, wenn der erste Versuch schnell scheitert — und keine, wenn er
+ *    das Timeout ausschöpft. Der Fall, für den die Wiederholung geschrieben wurde (kurzer Stau,
+ *    erster Versuch scheitert in Millisekunden), bleibt damit vollständig erhalten.
+ *
+ *  • Der SCHALTER deckelt, was die Summe aller Anfragen dem Store antut. Fällt er flächendeckend
+ *    aus, ist ein zweiter Versuch keine Rettung, sondern zusätzliche Last: ab 20 Ausfällen in
+ *    10 Sekunden läuft 30 Sekunden lang nur noch EIN Versuch je Anfrage. Er schließt sich von
+ *    selbst, sobald wieder etwas gelingt.
+ *
+ * Der Schalter ist bewusst PRO PROZESS und nicht geteilt. Ein gemeinsamer Zustand in Redis wäre
+ * genauer, aber er wäre ein weiterer Netzaufruf auf genau dem Pfad, der gerade überlastet ist. */
+const RESOLVE_TOTAL_BUDGET_MS = 8000;
+const BREAKER_THRESHOLD = 20;
+const BREAKER_WINDOW_MS = 10_000;
+const BREAKER_COOLDOWN_MS = 30_000;
+/** Wie oft die Erschöpfungsmeldung höchstens ins Log darf. */
+const WARN_THROTTLE_MS = 10_000;
+
+let breakerWindowStart = 0;
+let breakerFailures = 0;
+let breakerOpenUntil = 0;
+let lastWarnAt = 0;
+let suppressedWarns = 0;
+
+function breakerIsOpen(now: number): boolean {
+  return now < breakerOpenUntil;
+}
+
+function breakerNoteFailure(now: number): void {
+  if (now - breakerWindowStart > BREAKER_WINDOW_MS) {
+    breakerWindowStart = now;
+    breakerFailures = 0;
+  }
+  if (++breakerFailures >= BREAKER_THRESHOLD) {
+    breakerOpenUntil = now + BREAKER_COOLDOWN_MS;
+    breakerFailures = 0;
+    breakerWindowStart = now;
+  }
+}
+
+/** Ein Erfolg schließt den Schalter sofort: der Store antwortet wieder, es gibt nichts zu schonen. */
+function breakerNoteSuccess(): void {
+  breakerFailures = 0;
+  breakerOpenUntil = 0;
+}
+
+/** Nur für Tests: den Schalterzustand zurücksetzen, damit ein Fall den nächsten nicht beeinflusst. */
+export function __resetResolveBreakerForTests(): void {
+  breakerWindowStart = 0;
+  breakerFailures = 0;
+  breakerOpenUntil = 0;
+  lastWarnAt = 0;
+  suppressedWarns = 0;
+}
+
 /**
  * Resolve a /weather or /compare path's segments → a city. 1 segment = bare slug (most-populous of
  * that name worldwide, exonym fallback); 2 = country/city; 3 = country/region/city.
@@ -102,23 +178,48 @@ const RESOLVE_RETRY_DELAYS_MS = [300, 1500];
  * failures are retried; anything else propagates immediately.
  */
 export async function resolveCityDb(segments: string[]): Promise<City | null> {
+  const started = Date.now();
   let lastErr: unknown;
-  for (let attempt = 0; attempt <= RESOLVE_RETRY_DELAYS_MS.length; attempt++) {
-    if (attempt > 0) await new Promise((r) => setTimeout(r, RESOLVE_RETRY_DELAYS_MS[attempt - 1]));
+  // Bei offenem Schalter genau EIN Versuch — die Wiederholungen sind das, was der Store gerade
+  // nicht verträgt.
+  const maxAttempts = breakerIsOpen(started) ? 1 : RESOLVE_RETRY_DELAYS_MS.length + 1;
+  let attempts = 0;
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    if (attempt > 0) {
+      const delay = RESOLVE_RETRY_DELAYS_MS[attempt - 1];
+      // Zeitbudget: nur wiederholen, wenn Pause UND ein voller weiterer Versuch noch hineinpassen.
+      // Ohne diese Zeile ist die Obergrenze nicht die Summe der Pausen, sondern die Summe der
+      // TIMEOUTS — und die ist es, die die Anfrage 20 Sekunden festhält.
+      if (Date.now() - started + delay + placesApi.TIMEOUT_MS > RESOLVE_TOTAL_BUDGET_MS) break;
+      await new Promise((r) => setTimeout(r, delay));
+    }
+    attempts++;
     try {
-      return await placesApi.resolveCity(segments);
+      const city = await placesApi.resolveCity(segments);
+      breakerNoteSuccess();
+      return city;
     } catch (e) {
       if (!(e instanceof placesApi.PlaceStoreUnavailableError)) throw e;
+      breakerNoteFailure(Date.now());
       lastErr = e;
     }
   }
   // If this line ever reports exhaustion in bulk, the cause is the store, not a burst, and the
-  // answer is capacity rather than another retry.
-  console.warn(
-    `[resolve-city] place store unavailable after ${RESOLVE_RETRY_DELAYS_MS.length + 1} attempts:`,
-    segments.join("/"),
-    (lastErr as Error).message,
-  );
+  // answer is capacity rather than another retry. GEDROSSELT: am 02.09. standen 230.000 Logzeilen
+  // in 22 Minuten, weil jeder dieser Fehler seine DOMException-Ursache mit ausgab (~23 Zeilen je
+  // Stück). Ein Log, das im Vorfall unlesbar wird, ist im Vorfall wertlos.
+  if (Date.now() - lastWarnAt > WARN_THROTTLE_MS) {
+    lastWarnAt = Date.now();
+    console.warn(
+      `[resolve-city] place store unavailable after ${attempts} attempt(s), ${Date.now() - started} ms:`,
+      segments.join("/"),
+      (lastErr as Error).message,
+      suppressedWarns > 0 ? `(+${suppressedWarns} weitere unterdrückt)` : "",
+    );
+    suppressedWarns = 0;
+  } else {
+    suppressedWarns++;
+  }
   throw lastErr;
 }
 
