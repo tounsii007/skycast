@@ -36,7 +36,7 @@ describe("OG cards on localized routes", () => {
       const src = readFileSync(file, "utf8");
       if (!src.includes("ogCityImage(")) continue;
       for (const m of src.matchAll(/ogCityImage\(([\s\S]{0,320}?)\)(?:\[0\])?/g)) {
-        const args = m.group?.(1) ?? m[1];
+        const args = m[1];
         if (args.includes("countryName(") && !args.includes("localizedCountry")) {
           const line = src.slice(0, m.index ?? 0).split("\n").length;
           offenders.push(`${relative(ROOT, file).split(sep).join("/")}:${line}`);
