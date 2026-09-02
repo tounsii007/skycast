@@ -272,6 +272,30 @@ describe("localisation typography", () => {
     expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
   });
 
+  it("sets a bracket in Japanese and Chinese prose full-width", () => {
+    // Japanese and Chinese set a parenthetical with the FULL-WIDTH bracket （）; the half-width
+    // pair leaves a visible gap in a run of CJK glyphs, which are all one em wide.
+    //
+    // The rule comes from the corpus, not from me — the same way the Turkish apostrophe was
+    // settled. Measured before the sweep: 514 full-width against 7 half-width, 98.5 % in ja and
+    // 98.8 % in zh. Seven strays against five hundred is not a second convention.
+    //
+    // Only a bracket that DIRECTLY follows a CJK glyph. After Latin text the half-width pair is
+    // correct and common in these same strings — "PM2.5 (µg/m³)" must not be touched.
+    const AFTER_CJK = /[぀-ヿ一-鿿]\(/u;
+    const bad: string[] = [];
+    for (const p of FILES) {
+      for (const [lang, text] of segments(p, readFileSync(p, "utf8"), false)) {
+        if (lang !== "ja" && lang !== "zh") continue;
+        for (const [body] of valueLiterals(text)) {
+          const m = AFTER_CJK.exec(body);
+          if (m) bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")}: …${body.slice(Math.max(0, m.index - 24), m.index + 22)}…`);
+        }
+      }
+    }
+    expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
+  });
+
   it("does not quote a nickname with the straight typewriter apostrophe", () => {
     // The English source writes nicknames in straight single quotes ('Venice of Languedoc')
     // and that is its consistent form — 39 of them, no typographic pair anywhere. German and

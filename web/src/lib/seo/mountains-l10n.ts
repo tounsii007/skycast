@@ -37770,7 +37770,7 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "bazarduzu": "アゼルバイジャンの最高地点。",
     "ben-lomond": "ワカティプ湖を見渡す、クイーンズタウン定番の日帰り登山の峰。",
     "ben-nevis": "フォート・ウィリアムの上にそびえる英国最高峰。",
-    "bimberi-peak": "キャンベラ近郊のブリンダベラ山脈、NSW州境にある首都特別地域(ACT)最高峰。",
+    "bimberi-peak": "キャンベラ近郊のブリンダベラ山脈、NSW州境にある首都特別地域（ACT）最高峰。",
     "black-elk-peak": "サウスダコタ州ブラックヒルズの花崗岩の峰で、ロッキー以東の最高地点。",
     "blue-mountain-peak": "コーヒーの斜面と山頂への夜明けの登山で名高い、ジャマイカ最高峰。",
     "borah-peak": "標準ルートの露出したチキンアウト・リッジで知られるアイダホ州最高峰。",
