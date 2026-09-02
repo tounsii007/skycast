@@ -700,7 +700,7 @@
     "label": "Senegal",
     "metaTitle": "Senegal'de harmattan pusu — toz nerede en yoğun",
     "metaDesc": "Senegal'de şehir şehir çöl tozu: kış harmattan pusu şu an ne kadar ağır ve hangi yerler onun altında kalıyor, saat başı yenilenir.",
-    "leadCity": "{value} µg/m³ ile Senegal'in en yoğun harmattan tozu {city} üzerinde. Aralık'tan şubata bu kuru kuzeydoğu rüzgârı batı Sahra'dan ve Moritanya kum denizlerinden ince kumu sürüklüyor, Louga ile Djolof üzerindeki göğü günlerce beyazlatıyor. {count} şehir, her saat yeni ölçümle.",
+    "leadCity": "{value} µg/m³ ile Senegal'in en yoğun harmattan tozu {city} üzerinde. Aralıktan şubata bu kuru kuzeydoğu rüzgârı batı Sahra'dan ve Moritanya kum denizlerinden ince kumu sürüklüyor, Louga ile Djolof üzerindeki göğü günlerce beyazlatıyor. {count} şehir, her saat yeni ölçümle.",
     "leadEmpty": "Henüz toz verisi gelmedi. Geldiğinde bu sayfa Dakar, Thiès, Saint-Louis, Diourbel ve Touba'yı harmattanın üzerlerindeki havada tuttuğu Sahra kumuna göre sıralar."
   },
   "heatwave-afghanistan": {
@@ -1492,7 +1492,7 @@
     "label": "Çin",
     "metaTitle": "Çin'de şiddetli yağmur — en ıslak şehirler canlı",
     "metaDesc": "Çin için canlı yağış sıralaması: önümüzdeki iki saatte en çok yağmurun nereye düşeceği, meiyu cephesi altındaki Yangtze havzasından güney kıyısına, saat başı güncellenir.",
-    "leadCity": "Çin'de şu anda en şiddetli yağmur {city} üzerine düşüyor; iki saat içinde {value} mm bekleniyor. Haziran'dan itibaren meiyu cephesi Yangtze üzerinde durur: aynı eyaletlerin üstünde haftalarca kalabilen bir yağmur kuşağı, ülkenin en ağır sellerinin bir yaz hikâyesi olmasının sebebi budur. {count} şehir, saat başı yeniden sıralanıyor.",
+    "leadCity": "Çin'de şu anda en şiddetli yağmur {city} üzerine düşüyor; iki saat içinde {value} mm bekleniyor. Hazirandan itibaren meiyu cephesi Yangtze üzerinde durur: aynı eyaletlerin üstünde haftalarca kalabilen bir yağmur kuşağı, ülkenin en ağır sellerinin bir yaz hikâyesi olmasının sebebi budur. {count} şehir, saat başı yeniden sıralanıyor.",
     "leadEmpty": "Erik yağmurları cephesi her haziran Yangtze boyunca park eder ve neredeyse kımıldamaz; uzak güney ise çoktan tayfun mevsimindedir. Kısa vadeli tahmin gelir gelmez bu sıralama Şanghay, Wuhan, Chongqing, Kanton ve diğerlerini milimetreye göre dizecek."
   },
   "heavy-rain-colombia": {
@@ -1844,7 +1844,7 @@
     "label": "Macaristan",
     "metaTitle": "Macaristan'da polen — ambrosia sayımının en yüksek olduğu yer",
     "metaDesc": "Macaristan için canlı polen sıralaması: Büyük Ova ve Karpat Havzası'nın hangi şehirleri şu anda en ağır yükü taşıyor, her saat yeniden sayılıyor.",
-    "leadCity": "{value} tane/m³ ile Macaristan'ın en ağır polen yükünü şu anda {city} taşıyor. Avrupa'da hiçbir ülke ambrosia ile bu ülke gibi yaşamıyor: Büyük Ova'nın tarla kenarlarında kıtanın en sık ambrosia toplulukları duruyor ve ağustos ortasından itibaren Karpat Havzası — her yandan dağlarla kapanmış bir çanak — yükü rüzgârın süpürmesine izin vermek yerine şehirlerin üzerinde tutuyor. Mart'ta kızılağaç ile huş, haziranda çayır otları takvimin geri kalanını dolduruyor. En çok etkilenen {count} şehir her saat yeniden sayılıyor.",
+    "leadCity": "{value} tane/m³ ile Macaristan'ın en ağır polen yükünü şu anda {city} taşıyor. Avrupa'da hiçbir ülke ambrosia ile bu ülke gibi yaşamıyor: Büyük Ova'nın tarla kenarlarında kıtanın en sık ambrosia toplulukları duruyor ve ağustos ortasından itibaren Karpat Havzası — her yandan dağlarla kapanmış bir çanak — yükü rüzgârın süpürmesine izin vermek yerine şehirlerin üzerinde tutuyor. Martta kızılağaç ile huş, haziranda çayır otları takvimin geri kalanını dolduruyor. En çok etkilenen {count} şehir her saat yeniden sayılıyor.",
     "leadEmpty": "Ambrosia duyarlılığı Macaristan'da Avrupa'nın hemen her yerinden daha yaygın ve onu yetiştiren ova ağustosta tozumaya başlıyor. Sayımlar gelir gelmez Budapeşte, Szeged, Kecskemét, Debrecen, Pécs, Győr ve Miskolc burada en ağır yükten aşağıya doğru sıralanacak."
   },
   "pollen-japan": {
