@@ -428,10 +428,10 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+          <Link href={weatherHref} className="chip">{ps(lang, "common.weatherForecast")}</Link>
           {/* Air-quality sibling shares the 50k gate: link only where indexable (no noindex→noindex chain). */}
           {aqiHref && citySecondaryIndexableLang(city, lang) && (
-            <Link href={aqiHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.airQuality")}</Link>
+            <Link href={aqiHref} className="chip">{ps(lang, "common.airQuality")}</Link>
           )}
         </div>
       </section>

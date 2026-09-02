@@ -225,8 +225,8 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{aLoc} vs {bLoc}</h1>
         <p className="text-sm text-ink-dim">{tstr(lang, "cmp.unavailable")}</p>
         <div className="flex gap-2">
-          <Link href={cityPath(a)} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aLoc}</Link>
-          <Link href={cityPath(b)} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{bLoc}</Link>
+          <Link href={cityPath(a)} className="chip">{aLoc}</Link>
+          <Link href={cityPath(b)} className="chip">{bLoc}</Link>
         </div>
       </div>
     );

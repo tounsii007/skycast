@@ -529,7 +529,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
               : []),
             { label: ps(lang, "solar.proBoardLink"), href: proHref },
           ].map((l) => (
-            <Link key={l.href} href={l.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+            <Link key={l.href} href={l.href} className="chip">
               {l.label}
             </Link>
           ))}
@@ -567,7 +567,7 @@ function SolarCityLinks({ heading, cities }: { heading: string; cities: Array<{ 
       <ul className="flex flex-wrap gap-2">
         {cities.map((c) => (
           <li key={c.href}>
-            <Link href={c.href} className="inset-surface flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+            <Link href={c.href} className="chip-icon">
               {c.cc && <Flag code={c.cc} className="h-3 w-4 shrink-0 rounded-[2px] object-cover" />}
               {c.name}
             </Link>

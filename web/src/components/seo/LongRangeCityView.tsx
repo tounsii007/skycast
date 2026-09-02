@@ -195,11 +195,11 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{s("moreTitle", { city: cityLoc })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkForecast")}</Link>
+          <Link href={weatherHref} className="chip">{s("linkForecast")}</Link>
           {secondaryIndexable && (
             <>
-              {climateHref && <Link href={climateHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkClimate")}</Link>}
-              <Link href={weatherHref.replace("/weather/", "/weather-history/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkHistory")}</Link>
+              {climateHref && <Link href={climateHref} className="chip">{s("linkClimate")}</Link>}
+              <Link href={weatherHref.replace("/weather/", "/weather-history/")} className="chip">{s("linkHistory")}</Link>
             </>
           )}
         </div>
@@ -210,7 +210,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
           <h2 className="text-sm font-semibold text-ink">{s("crumb")} · {country}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {others.map((c) => (
-              <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/long-range-forecast/")}`} className="inline-flex items-center gap-1.5 inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+              <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/long-range-forecast/")}`} className="chip-icon">
                 <Flag code={city.countryCode} className="-ms-0.5" />
                 {localizedCity(c.name, lang)}
               </Link>

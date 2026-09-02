@@ -158,7 +158,7 @@ export function NewsHubView({ lang }: { lang: PageLang }) {
               <li key={t.slug}>
                 <Link
                   href={`${prefix}/weather-news/${t.slug}`}
-                  className="inset-surface inline-block rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
+                  className="chip"
                 >
                   {t.label}
                 </Link>

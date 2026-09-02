@@ -17,11 +17,11 @@ export async function NearbyCityLink({ lat, lon, countryCode, lang = "en", prefi
     <section className="rounded-3xl glass p-5" aria-label={t("aria")}>
       <h2 className="text-sm font-semibold text-ink">{t("heading")}</h2>
       <div className="mt-3 flex flex-wrap gap-2">
-        <Link href={`${prefix}${cityPath(near)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+        <Link href={`${prefix}${cityPath(near)}`} className="chip">
           {t("cityWeather", { city: localizedCity(near.name, lang) })}
         </Link>
         {countryCode && (
-          <Link href={`${prefix}/country/${countrySlug(countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+          <Link href={`${prefix}/country/${countrySlug(countryCode)}`} className="chip">
             {t("allCities", { country: localizedCountry(countryCode, lang, countryName(countryCode)) })}
           </Link>
         )}

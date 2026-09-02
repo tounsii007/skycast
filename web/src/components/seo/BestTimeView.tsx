@@ -308,9 +308,9 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
         )}
         <div className="flex flex-wrap gap-2">
           {climateHref && secondaryIndexable && (
-            <Link href={climateHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("unavailableLink")}</Link>
+            <Link href={climateHref} className="chip">{t("unavailableLink")}</Link>
           )}
-          {liveWeatherHref && <Link href={liveWeatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("liveWeather", { name: p.name })}</Link>}
+          {liveWeatherHref && <Link href={liveWeatherHref} className="chip">{t("liveWeather", { name: p.name })}</Link>}
         </div>
       </>
     );
@@ -555,18 +555,18 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
       <AdMobileBanner />
       <div className="flex flex-wrap gap-2">
         {climateHref && secondaryIndexable && (
-          <Link href={climateHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("fullClimate")}</Link>
+          <Link href={climateHref} className="chip">{t("fullClimate")}</Link>
         )}
-        {liveWeatherHref && <Link href={liveWeatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t("liveWeather", { name: p.name })}</Link>}
+        {liveWeatherHref && <Link href={liveWeatherHref} className="chip">{t("liveWeather", { name: p.name })}</Link>}
         {/* If this destination is a curated beach, link to its marine forecast — reciprocal with
             BeachView's best-time chip. Reuses the localized beach crumb label (no extra i18n). */}
         {resolveBeach(p.slug) && (
-          <Link href={`${prefix}/beach-weather/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{beachStrings(lang)("crumb", { name: p.name })}</Link>
+          <Link href={`${prefix}/beach-weather/${p.slug}`} className="chip">{beachStrings(lang)("crumb", { name: p.name })}</Link>
         )}
         {/* If this destination is a curated ski resort, link to its snow report — reciprocal with
             SkiView's best-time chip. Reuses the localized ski crumb label (no extra i18n). */}
         {resolveSki(p.slug) && (
-          <Link href={`${prefix}/ski-weather/${p.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{skiStrings(lang)("crumb", { name: p.name })}</Link>
+          <Link href={`${prefix}/ski-weather/${p.slug}`} className="chip">{skiStrings(lang)("crumb", { name: p.name })}</Link>
         )}
       </div>
       <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t("sourceNote")}</Link>

@@ -231,7 +231,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
           <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-ink" style={{ background: tint(SWELL, 16) }}>
             <span className="text-ink-dim">{p("surfspot.skillLevel")}:</span> {skillLabel}
           </span>
-          <span className="inline-flex items-center gap-1.5 inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft">
+          <span className="chip-icon">
             {country}
           </span>
         </div>
@@ -464,11 +464,11 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
         <h2 className="text-sm font-semibold text-ink">{p("surfspot.moreLinks")}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {areaHref && areaLabel && (
-            <Link href={areaHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{areaLabel}</Link>
+            <Link href={areaHref} className="chip">{areaLabel}</Link>
           )}
-          <Link href={`${prefix}/surf-spots`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("surfspot.breadcrumb")}</Link>
-          <Link href={`${prefix}/surf-weather`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("breadcrumb")}</Link>
-          <Link href={`${prefix}/beach-weather`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("beachLink")}</Link>
+          <Link href={`${prefix}/surf-spots`} className="chip">{p("surfspot.breadcrumb")}</Link>
+          <Link href={`${prefix}/surf-weather`} className="chip">{s("breadcrumb")}</Link>
+          <Link href={`${prefix}/beach-weather`} className="chip">{s("beachLink")}</Link>
         </div>
       </section>
 
@@ -488,7 +488,7 @@ function NearbySection({ spots, prefix, heading, lang }: { spots: SurfSpot[]; pr
       <h2 className="text-sm font-semibold text-ink">{heading}</h2>
       <div className="mt-3 flex flex-wrap gap-2">
         {spots.map((sp) => (
-          <Link key={sp.name} href={`${prefix}/surf-spots/${slugify(sp.name)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+          <Link key={sp.name} href={`${prefix}/surf-spots/${slugify(sp.name)}`} className="chip">
             {localizedSurfSpotName(slugify(sp.name), sp.name, lang)}
           </Link>
         ))}

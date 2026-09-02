@@ -32,7 +32,7 @@ export default function SeverePage() {
         <p className="mt-1 text-sm text-ink-soft">Live national alerts from the EUMETNET/Meteoalarm services:</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {countryLinks.map((c) => (
-            <Link key={c.href} href={c.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{c.label}</Link>
+            <Link key={c.href} href={c.href} className="chip">{c.label}</Link>
           ))}
         </div>
       </section>

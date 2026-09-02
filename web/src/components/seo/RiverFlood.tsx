@@ -487,16 +487,16 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {!river && (
-            <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+            <Link href={weatherHref} className="chip">{ps(lang, "common.weatherForecast")}</Link>
           )}
           {otherHref && (
-            <Link href={otherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, variant === "flood" ? "common.riverWeather" : "common.floodRisk")}</Link>
+            <Link href={otherHref} className="chip">{ps(lang, variant === "flood" ? "common.riverWeather" : "common.floodRisk")}</Link>
           )}
           {!river && secondaryIndexable && airHref && (
-            <Link href={airHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.airQuality")}</Link>
+            <Link href={airHref} className="chip">{ps(lang, "common.airQuality")}</Link>
           )}
           {river && (
-            <Link href={hubHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, variant === "flood" ? "common.floodRisk" : "common.riverWeather")}</Link>
+            <Link href={hubHref} className="chip">{ps(lang, variant === "flood" ? "common.floodRisk" : "common.riverWeather")}</Link>
           )}
         </div>
       </section>
@@ -507,7 +507,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
           <h2 className="text-sm font-semibold text-ink">{pv("breadcrumb")} · {country}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {otherLinks.map(({ city: c, path }) => (
-              <Link key={c.name} href={`${prefix}${path}`} className="inline-flex items-center gap-1.5 inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+              <Link key={c.name} href={`${prefix}${path}`} className="chip-icon">
                 <Flag code={city.countryCode} className="-ms-0.5" />
                 {localizedCity(c.name, lang)}
               </Link>

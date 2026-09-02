@@ -227,12 +227,12 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
               and hourly page carry the PRIMARY gate (a far lower bar), and the country hub is
               indexable everywhere. That turns the dead end into four crawlable exits even on the
               smallest place. */}
-          <Link href={`${prefix}${basePath}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{p("common.weatherForecast")}</Link>
-          <Link href={`${prefix}${basePath}/hourly`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{tstr(lang, "page.hourlyTitle")}</Link>
-          <Link href={`${prefix}/country/${countrySlug(city.countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{country}</Link>
+          <Link href={`${prefix}${basePath}`} className="chip">{p("common.weatherForecast")}</Link>
+          <Link href={`${prefix}${basePath}/hourly`} className="chip">{tstr(lang, "page.hourlyTitle")}</Link>
+          <Link href={`${prefix}/country/${countrySlug(city.countryCode)}`} className="chip">{country}</Link>
           {/* air-quality sibling shares the 50k gate — link only where indexable. */}
           {citySecondaryIndexableLang(city, lang) && (
-            <Link href={`${prefix}${aqiHref}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{p("common.airQuality")}</Link>
+            <Link href={`${prefix}${aqiHref}`} className="chip">{p("common.airQuality")}</Link>
           )}
         </div>
       </section>

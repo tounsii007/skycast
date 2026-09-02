@@ -369,12 +369,12 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+          <Link href={weatherHref} className="chip">{ps(lang, "common.weatherForecast")}</Link>
           {secondaryIndexable && (
             <>
-              <Link href={weatherHref.replace("/weather/", "/mountain-weather/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "mountain.breadcrumb")}</Link>
-              <Link href={weatherHref.replace("/weather/", "/solar-weather/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "solar.breadcrumb")}</Link>
-              <Link href={weatherHref.replace("/weather/", "/air-quality/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.airQuality")}</Link>
+              <Link href={weatherHref.replace("/weather/", "/mountain-weather/")} className="chip">{ps(lang, "mountain.breadcrumb")}</Link>
+              <Link href={weatherHref.replace("/weather/", "/solar-weather/")} className="chip">{ps(lang, "solar.breadcrumb")}</Link>
+              <Link href={weatherHref.replace("/weather/", "/air-quality/")} className="chip">{ps(lang, "common.airQuality")}</Link>
             </>
           )}
         </div>
@@ -385,7 +385,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
           <h2 className="text-sm font-semibold text-ink">{p("breadcrumb")} · {country}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {others.map((c) => (
-              <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/heat-stress/")}`} className="inline-flex items-center gap-1.5 inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+              <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/heat-stress/")}`} className="chip-icon">
                 <Flag code={city.countryCode} className="-ms-0.5" />
                 {localizedCity(c.name, lang)}
               </Link>

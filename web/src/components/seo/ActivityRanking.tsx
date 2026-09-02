@@ -291,7 +291,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
             const otherName = activityName(lang, a);
             const OIcon = ACT_ICON[a];
             return (
-              <Link key={a} href={`${prefix}/${SLUG[a]}`} className="inline-flex items-center gap-1.5 inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+              <Link key={a} href={`${prefix}/${SLUG[a]}`} className="chip-icon">
                 <OIcon className="size-3.5 shrink-0" style={{ color: ACT_ACCENT[a] }} aria-hidden="true" />
                 {S.otherLink(lang === "en" ? otherName.toLowerCase() : otherName)}
               </Link>

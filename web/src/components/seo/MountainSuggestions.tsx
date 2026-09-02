@@ -116,7 +116,7 @@ export function MountainSuggestions(props: MountainSuggestionsProps) {
   const Chip = ({ x }: { x: SuggestItem }) => (
     <Link
       href={`${prefix}/mountains/${x.slug}`}
-      className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3.5 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
+      className="group chip-lead"
     >
       <FlagDot cc={x.cc} />
       <span className="font-medium">{x.name}</span>

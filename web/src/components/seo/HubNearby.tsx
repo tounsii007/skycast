@@ -154,7 +154,7 @@ export function HubNearby({
             <Link
               key={`${it.slug}-${it.km}`}
               href={`${prefix}/${SEGMENT[kind]}/${it.slug}`}
-              className="group inset-surface flex min-h-8 items-center gap-2 rounded-full py-1.5 pe-3.5 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
+              className="group chip-lead min-h-8"
             >
               <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-veil-strong transition group-hover:ring-brand/30">
                 <Flag code={it.countryCode} />

@@ -150,7 +150,7 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
                 ]
               : []),
           ].map((l) => (
-            <Link key={l.href} href={l.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{l.label}</Link>
+            <Link key={l.href} href={l.href} className="chip">{l.label}</Link>
           ))}
         </div>
       </section>

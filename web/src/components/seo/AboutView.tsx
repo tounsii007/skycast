@@ -67,7 +67,7 @@ export function AboutView() {
         <p>{t("about.coverage")}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {explore.map((e) => (
-            <Link key={e.href} href={e.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+            <Link key={e.href} href={e.href} className="chip">
               {e.label}
             </Link>
           ))}

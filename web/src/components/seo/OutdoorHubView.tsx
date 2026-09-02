@@ -89,7 +89,7 @@ export function OutdoorHubView({ lang }: { lang: PageLang }) {
           <li key={a.key}>
             <Link
               href={`${prefix}${a.path}`}
-              className="inset-surface inline-block rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
+              className="chip"
             >
               {ps(lang, `outdoor.act.${a.key}`)}
             </Link>

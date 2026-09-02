@@ -119,9 +119,9 @@ export async function CountryWarningsView({ slug, lang }: { slug: string; lang: 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{s("more", { country })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={`${prefix}/country/${cs}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkWeather", { country })}</Link>
-          <Link href={`${prefix}/weather-records/${cs}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkExtremes")}</Link>
-          <Link href={`${prefix}/severe-weather`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkGlobal")}</Link>
+          <Link href={`${prefix}/country/${cs}`} className="chip">{s("linkWeather", { country })}</Link>
+          <Link href={`${prefix}/weather-records/${cs}`} className="chip">{s("linkExtremes")}</Link>
+          <Link href={`${prefix}/severe-weather`} className="chip">{s("linkGlobal")}</Link>
         </div>
       </section>
       <FaqList faqs={faqs} lang={lang} />

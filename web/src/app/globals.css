@@ -280,14 +280,17 @@ html[data-theme="light"] .metric-tile {
       0 16px 38px -16px rgba(31, 51, 92, 0.5);
   }
 }
-html[data-theme="light"] .inset-surface {
+html[data-theme="light"] .inset-surface,
+html[data-theme="light"] :is(.chip, .chip-icon, .chip-lead) {
   box-shadow:
     inset 0 1px 2px rgba(24, 45, 94, 0.1),
     inset 0 -1px 0 rgba(255, 255, 255, 0.6);
 }
 @media (hover: hover) {
   html[data-theme="light"] a.inset-surface:hover,
-  html[data-theme="light"] button.inset-surface:hover {
+  html[data-theme="light"] button.inset-surface:hover,
+  html[data-theme="light"] a:is(.chip, .chip-icon, .chip-lead):hover,
+  html[data-theme="light"] button:is(.chip, .chip-icon, .chip-lead):hover {
     background: rgba(24, 45, 94, 0.11);
     box-shadow:
       inset 0 1px 2px rgba(24, 45, 94, 0.12),
@@ -847,16 +850,25 @@ body {
    recessed surfaces are untouched. Subtle lift + glow on hover, a quick press
    settle, and an accent focus ring (live weather accent). Keyboard + pointer. */
 a.inset-surface,
-button.inset-surface {
+button.inset-surface,
+a:is(.chip, .chip-icon, .chip-lead),
+button:is(.chip, .chip-icon, .chip-lead) {
   transition:
     transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1),
+    /* `translate` is its own property in Tailwind v4 (`-translate-y-*` compiles to
+       `translate:`, NOT `transform:`), so it was never covered by this list and the
+       hover lift SNAPPED while the background and shadow eased. Same curve as the
+       transform above so a chip that lifts and a tile that lifts move alike. */
+    translate 0.14s cubic-bezier(0.2, 0.8, 0.2, 1),
     color 0.16s ease,
     background-color 0.16s ease,
     box-shadow 0.16s ease;
 }
 @media (hover: hover) {
   a.inset-surface:hover,
-  button.inset-surface:hover {
+  button.inset-surface:hover,
+  a:is(.chip, .chip-icon, .chip-lead):hover,
+  button:is(.chip, .chip-icon, .chip-lead):hover {
     background: rgba(255, 255, 255, 0.05);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.07),
@@ -864,12 +876,16 @@ button.inset-surface {
   }
 }
 a.inset-surface:active,
-button.inset-surface:active {
+button.inset-surface:active,
+a:is(.chip, .chip-icon, .chip-lead):active,
+button:is(.chip, .chip-icon, .chip-lead):active {
   transform: scale(0.97);
   transition-duration: 0.07s;
 }
 a.inset-surface:focus-visible,
-button.inset-surface:focus-visible {
+button.inset-surface:focus-visible,
+a:is(.chip, .chip-icon, .chip-lead):focus-visible,
+button:is(.chip, .chip-icon, .chip-lead):focus-visible {
   outline: none;
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-now) 48%, transparent);
 }
@@ -880,11 +896,108 @@ button.inset-surface:focus-visible {
    why an audit still reported every chip on the page as an undersized target. */
 @media (hover: none) {
   a.inset-surface.rounded-full,
-  button.inset-surface.rounded-full {
+  button.inset-surface.rounded-full,
+  a:is(.chip, .chip-icon, .chip-lead),
+  button:is(.chip, .chip-icon, .chip-lead) {
     min-height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+  }
+}
+
+/* ---------- Chips ----------
+   The link pill that carries the site's internal linking: country chips on the
+   hub pages, variant tabs on the city pages, the "more for this place" rows.
+   On the biggest hub (/airport-weather/country/united-states) the hand-written
+   form of ONE of these appeared 3.497x in a single response — 622 KB raw, once
+   per anchor in the HTML and once more in the RSC flight payload — because a
+   182-character class chain is repeated verbatim per chip and gzip only
+   collapses that repetition partway.
+
+   The chain it replaces was also mostly INERT. Measured against the compiled
+   sheet: `transition`, `duration-200`, `hover:bg-veil` and `hover:ring-1
+   hover:ring-brand/30` all lose to the UNLAYERED `a.inset-surface` rules above
+   (unlayered author CSS outranks anything in Tailwind's `utilities` layer,
+   whatever its specificity). Of the six tokens that separated the "polished"
+   hub chip from the plain city chip, exactly one — the hover lift — ever drew a
+   pixel. So the two forms were one design that had drifted on paper only, and
+   folding them together here changes just that lift.
+
+   Three shapes, deliberately standalone rather than composed: each is complete,
+   so no call site depends on which utility Tailwind emits first. Sizes that are
+   genuinely different (text-sm/text-[13px] rows) keep their own classes. */
+@utility chip {
+  display: inline-block;
+  background: var(--color-panel-inset);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.25);
+  border-radius: calc(infinity * 1px);
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  /* Tailwind's `text-xs` leading is the UNITLESS ratio calc(1/0.75), not a length.
+     The difference only shows through inheritance: an absolute `1rem` hands every
+     nested span a 16px line box regardless of its own font-size, which grew the
+     177 chips carrying a smaller sub-label by 1px. Keep the ratio. */
+  line-height: calc(1 / 0.75);
+  color: var(--color-ink-soft);
+}
+
+/* Chip with a leading glyph/emoji — inline-flex so the icon and label share a
+   baseline row instead of the icon sitting on the text baseline. */
+@utility chip-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: var(--color-panel-inset);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.25);
+  border-radius: calc(infinity * 1px);
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  /* Tailwind's `text-xs` leading is the UNITLESS ratio calc(1/0.75), not a length.
+     The difference only shows through inheritance: an absolute `1rem` hands every
+     nested span a 16px line box regardless of its own font-size, which grew the
+     177 chips carrying a smaller sub-label by 1px. Keep the ratio. */
+  line-height: calc(1 / 0.75);
+  color: var(--color-ink-soft);
+}
+
+/* Chip led by a round medallion (country flag, rank number). The start padding
+   is tight so the medallion nearly touches the pill edge and reads as inset in
+   it. Logical properties, so the flag stays on the leading side in Arabic and
+   Persian — two call sites had drifted to physical `pl-1.5 pr-3`, which put the
+   flag on the WRONG side in RTL. */
+@utility chip-lead {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--color-panel-inset);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.25);
+  border-radius: calc(infinity * 1px);
+  padding-block: 0.375rem;
+  padding-inline: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  /* Tailwind's `text-xs` leading is the UNITLESS ratio calc(1/0.75), not a length.
+     The difference only shows through inheritance: an absolute `1rem` hands every
+     nested span a 16px line box regardless of its own font-size, which grew the
+     177 chips carrying a smaller sub-label by 1px. Keep the ratio. */
+  line-height: calc(1 / 0.75);
+  color: var(--color-ink-soft);
+}
+
+/* The one live difference between the two drifted forms, now the whole family's:
+   a 2px lift on hover. Unlayered like the surface rules it belongs with, and
+   eased by the `translate` entry added to the transition list above. */
+@media (hover: hover) {
+  a:is(.chip, .chip-icon, .chip-lead):hover,
+  button:is(.chip, .chip-icon, .chip-lead):hover {
+    translate: 0 -2px;
+    color: var(--color-ink);
   }
 }
 

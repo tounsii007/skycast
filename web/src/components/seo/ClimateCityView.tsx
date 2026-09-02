@@ -162,9 +162,9 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
           <p className="mt-2 text-sm text-ink-soft">{p("climate.city.fallbackIntro", { city: cityLoc })}</p>
         </header>
         <div className="flex flex-wrap gap-2">
-          <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.forecast")}</Link>
+          <Link href={`${prefix}${cityPath(city)}`} className="chip">{p("climate.city.link.forecast")}</Link>
           {bestTimeHref && (
-            <Link href={bestTimeHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.bestTime")}</Link>
+            <Link href={bestTimeHref} className="chip">{p("climate.city.link.bestTime")}</Link>
           )}
         </div>
       </div>
@@ -406,11 +406,11 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
         <h2 className="text-sm font-semibold text-ink">{p("climate.city.moreFor", { city: cityLoc })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {secondaryIndexable && futureHref && (
-            <Link href={futureHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.change2050")}</Link>
+            <Link href={futureHref} className="chip">{p("climate.city.link.change2050")}</Link>
           )}
-          <Link href={`${prefix}${cityPath(city)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.forecast")}</Link>
+          <Link href={`${prefix}${cityPath(city)}`} className="chip">{p("climate.city.link.forecast")}</Link>
           {secondaryIndexable && bestTimeHref && (
-            <Link href={bestTimeHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("climate.city.link.bestTime")}</Link>
+            <Link href={bestTimeHref} className="chip">{p("climate.city.link.bestTime")}</Link>
           )}
         </div>
       </section>

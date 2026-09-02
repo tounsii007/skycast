@@ -88,7 +88,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "best.h1", { country })}</h1>
         <div className="flex flex-wrap gap-2">
           {cities.map((c) => (
-            <Link key={c.name} href={`${prefix}${cityPath(c)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{localizedCity(c.name, lang)}</Link>
+            <Link key={c.name} href={`${prefix}${cityPath(c)}`} className="chip">{localizedCity(c.name, lang)}</Link>
           ))}
         </div>
       </div>

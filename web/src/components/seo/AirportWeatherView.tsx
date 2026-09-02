@@ -306,7 +306,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
         <h2 className="text-sm font-semibold text-ink">{s("nearbyAirports")}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {near.map((n) => (
-            <Link key={n.iata} href={`${prefix}${airportPath(n)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{airportLabel(n, lang)} ({n.iata})</Link>
+            <Link key={n.iata} href={`${prefix}${airportPath(n)}`} className="chip">{airportLabel(n, lang)} ({n.iata})</Link>
           ))}
         </div>
       </section>
@@ -315,8 +315,8 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
         <section className="rounded-3xl glass p-5" aria-label={s("weatherNear", { airport: a.name })}>
           <h2 className="text-sm font-semibold text-ink">{s("weatherNear", { airport: a.name })}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
-            <Link href={`${prefix}${cityPath(nearCity)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{s("linkCityWeather", { city: localizedCity(nearCity.name, lang) })}</Link>
-            <Link href={`${prefix}/country/${countrySlug(a.countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">{s("linkAllCities", { country })}</Link>
+            <Link href={`${prefix}${cityPath(nearCity)}`} className="chip">{s("linkCityWeather", { city: localizedCity(nearCity.name, lang) })}</Link>
+            <Link href={`${prefix}/country/${countrySlug(a.countryCode)}`} className="chip">{s("linkAllCities", { country })}</Link>
           </div>
         </section>
       )}

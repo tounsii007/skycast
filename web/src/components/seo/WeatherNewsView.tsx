@@ -543,9 +543,9 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{p("news.explore")}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={`${prefix}/weather-maps/rain`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("news.link.rainMap")}</Link>
-          <Link href={`${prefix}/weather-maps/temperature`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("news.link.tempMap")}</Link>
-          <Link href={`${prefix}/best-weather-for-hiking`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("news.link.bestRankings")}</Link>
+          <Link href={`${prefix}/weather-maps/rain`} className="chip">{p("news.link.rainMap")}</Link>
+          <Link href={`${prefix}/weather-maps/temperature`} className="chip">{p("news.link.tempMap")}</Link>
+          <Link href={`${prefix}/best-weather-for-hiking`} className="chip">{p("news.link.bestRankings")}</Link>
         </div>
       </section>
 
@@ -557,7 +557,7 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
         <h2 className="text-sm font-semibold text-ink">{p("news.more")}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {moreLinks.map((l) => (
-            <Link key={l.slug} href={`${prefix}/weather-news/${l.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{l.label}</Link>
+            <Link key={l.slug} href={`${prefix}/weather-news/${l.slug}`} className="chip">{l.label}</Link>
           ))}
         </div>
       </section>

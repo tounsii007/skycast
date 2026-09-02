@@ -813,7 +813,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
         {/* Variant tabs — active state + a back-link to the overview. */}
         <nav className="flex flex-wrap gap-2" aria-label={t.forecastRanges}>
-          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{appS["nav.overview"] ?? "Overview"}</Link>
+          <Link href={weatherHref} className="chip">{appS["nav.overview"] ?? "Overview"}</Link>
           {(["tomorrow", "weekend", "14-days", "hourly"] as const).map((v) => (
             <Link key={v} href={`${weatherHref}/${v}`} aria-current={v === variant ? "page" : undefined}
               className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${v === variant ? "glass-strong text-ink" : "inset-surface text-ink-soft hover:text-ink"}`}>
@@ -1017,7 +1017,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           <h2 className="text-sm font-semibold text-ink">{cmpLabels.city.replace("{city}", cityLoc)}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {comparePartners.map(({ pair, partner }) => (
-              <Link key={pair} href={`${weatherPrefix}/weather-compare/${pair}`} className="inset-surface inline-flex items-center rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink">
+              <Link key={pair} href={`${weatherPrefix}/weather-compare/${pair}`} className="chip">
                 {prettyPlace(partner)}
               </Link>
             ))}
@@ -1032,7 +1032,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             {nearChips.map((n) => {
               const b = briefByCity.get(n);
               return (
-                <Link key={`${n.name}-${n.lat}-${n.lon}`} href={`${weatherPrefix}${cityPath(n)}`} className="inset-surface inline-flex items-center gap-1.5 rounded-full pointer-coarse:min-h-11 px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink">
+                <Link key={`${n.name}-${n.lat}-${n.lon}`} href={`${weatherPrefix}${cityPath(n)}`} className="chip-icon">
                   <Flag code={n.countryCode} className="-ms-0.5" />
                   {localizedCity(n.name, lang)}
                   {b && <span className={hotCls("tnum font-semibold text-ink", b.temperature)} style={hotStyle(b.temperature)}>{round(b.temperature)}°</span>}
@@ -1177,7 +1177,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <nav className="flex flex-wrap items-center gap-2 text-sm" aria-label={t.sameNameElsewhere}>
           <span className="text-ink-soft">{t.sameNameElsewhere}:</span>
           {twins.map((tw) => (
-            <Link key={tw.href} href={tw.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{tw.label}</Link>
+            <Link key={tw.href} href={tw.href} className="chip">{tw.label}</Link>
           ))}
         </nav>
       )}
@@ -1194,7 +1194,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         // each locale internally links its own /<lang>/…/tomorrow|weekend|14-days|hourly pages.
         <nav className="flex flex-wrap gap-2" aria-label={t.forecastRanges}>
           {(["tomorrow", "weekend", "14-days", "hourly"] as const).map((v) => (
-            <Link key={v} href={`${weatherHref}/${v}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{variantNavLabels(lang)[v]}</Link>
+            <Link key={v} href={`${weatherHref}/${v}`} className="chip">{variantNavLabels(lang)[v]}</Link>
           ))}
         </nav>
       )}
@@ -1288,17 +1288,17 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <h2 className="text-sm font-semibold text-ink">{t.moreFor(cityLoc)}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {secondaryIndexable && (
-            <Link href={aqiHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.airQuality}</Link>
+            <Link href={aqiHref} className="chip">{t.airQuality}</Link>
           )}
           {secondaryIndexable && hasPollen && (
-            <Link href={pollenHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.pollenForecast}</Link>
+            <Link href={pollenHref} className="chip">{t.pollenForecast}</Link>
           )}
-          <Link href={`${weatherPrefix}/best-weather/${countrySlug(city.countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.bestWeatherIn(countryLoc)}</Link>
+          <Link href={`${weatherPrefix}/best-weather/${countrySlug(city.countryCode)}`} className="chip">{t.bestWeatherIn(countryLoc)}</Link>
           {/* Best-time-to-visit IS localized (/<lang>/best-time-to-visit/…), so it's linked on
               EVERY language — but it is itself a 50k cityDataRobots vertical, so gate it on
               secondaryIndexable like the others (below the gate its page is noindex). */}
           {bestTimeHref && secondaryIndexable && (
-            <Link href={bestTimeHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{bestTimeStrings(lang)("bestWindow")}</Link>
+            <Link href={bestTimeHref} className="chip">{bestTimeStrings(lang)("bestWindow")}</Link>
           )}
           {/* climate + weather-history graduated to full SEO_NATIVE (localized per-city
               twins), so link them on EVERY language with the localized prefix + label —
@@ -1307,8 +1307,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               in all 34 languages instead of feeding crawl equity to pages that can rank. */}
           {secondaryIndexable && (
             <>
-              <Link href={`${weatherPrefix}${enWeatherPath.replace("/weather/", "/weather-history/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{tstr(lang, "nav.history")}</Link>
-              {climateHref && <Link href={climateHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{tstr(lang, "nav.climate")}</Link>}
+              <Link href={`${weatherPrefix}${enWeatherPath.replace("/weather/", "/weather-history/")}`} className="chip">{tstr(lang, "nav.history")}</Link>
+              {climateHref && <Link href={climateHref} className="chip">{tstr(lang, "nav.climate")}</Link>}
             </>
           )}
           {/* outdoor-weather + faq keep their per-city ×33 index surface held out (pending
@@ -1316,8 +1316,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               and, like the other secondary verticals, only where indexable (sub-50k = noindex). */}
           {lang === "en" && secondaryIndexable && (
             <>
-              <Link href={enWeatherPath.replace("/weather/", "/outdoor-weather/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Outdoor activity weather</Link>
-              <Link href={enWeatherPath.replace("/weather/", "/faq/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">Weather FAQ</Link>
+              <Link href={enWeatherPath.replace("/weather/", "/outdoor-weather/")} className="chip">Outdoor activity weather</Link>
+              <Link href={enWeatherPath.replace("/weather/", "/faq/")} className="chip">Weather FAQ</Link>
             </>
           )}
           {/* The SPECIALIST verticals (uv · heat-stress · rain-nowcast · fire · mountain · solar ·
@@ -1328,7 +1328,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               population gate (50k secondary / 300k micro-niche), so this never links a noindex
               page; below the gates the list is simply empty and the block stays as it was. */}
           {cityVerticalLinks(city, lang).map((v) => (
-            <Link key={v.view} href={v.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{v.label}</Link>
+            <Link key={v.view} href={v.href} className="chip">{v.label}</Link>
           ))}
         </div>
       </section>
@@ -1338,7 +1338,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <h2 className="text-sm font-semibold text-ink">{cmpLabels.city.replace("{city}", cityLoc)}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {comparePartners.map(({ pair, partner }) => (
-            <Link key={pair} href={`${weatherPrefix}/weather-compare/${pair}`} className="inset-surface inline-flex items-center rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink">
+            <Link key={pair} href={`${weatherPrefix}/weather-compare/${pair}`} className="chip">
               {prettyPlace(partner)}
             </Link>
           ))}
@@ -1356,7 +1356,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               <Link
                 key={`${n.name}-${n.lat}-${n.lon}`}
                 href={`${weatherPrefix}${cityPath(n)}`}
-                className="inset-surface inline-flex items-center gap-1.5 rounded-full pointer-coarse:min-h-11 px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink"
+                className="chip-icon"
               >
                 <Flag code={n.countryCode} className="-ms-0.5" />
                 {localizedCity(n.name, lang)}

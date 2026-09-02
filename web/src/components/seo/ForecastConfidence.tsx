@@ -291,11 +291,11 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+          <Link href={weatherHref} className="chip">{ps(lang, "common.weatherForecast")}</Link>
           {secondaryIndexable && (
             <>
-              <Link href={weatherHref.replace("/weather/", "/mountain-weather/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "mountain.breadcrumb")}</Link>
-              <Link href={weatherHref.replace("/weather/", "/rain-nowcast/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "nowcast.breadcrumb")}</Link>
+              <Link href={weatherHref.replace("/weather/", "/mountain-weather/")} className="chip">{ps(lang, "mountain.breadcrumb")}</Link>
+              <Link href={weatherHref.replace("/weather/", "/rain-nowcast/")} className="chip">{ps(lang, "nowcast.breadcrumb")}</Link>
             </>
           )}
         </div>
@@ -306,7 +306,7 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
           <h2 className="text-sm font-semibold text-ink">{p("breadcrumb")} · {country}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {others.map((c) => (
-              <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/forecast-confidence/")}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+              <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/forecast-confidence/")}`} className="chip">
                 {localizedCity(c.name, lang)}
               </Link>
             ))}

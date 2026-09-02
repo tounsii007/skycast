@@ -60,7 +60,7 @@ export async function NearbyInView({
           <Link
             key={`${hrefFor(c)}-${i}`}
             href={hrefFor(c)}
-            className="inline-flex items-center gap-1.5 inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink"
+            className="chip-icon"
           >
             <Flag code={c.countryCode} className="-ms-0.5" />
             {localizedCity(c.name, lang)}

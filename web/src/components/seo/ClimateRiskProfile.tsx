@@ -234,14 +234,14 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{fillCr(t.moreTitle, { city: cityLoc })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={cityHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkForecast}</Link>
+          <Link href={cityHref} className="chip">{t.linkForecast}</Link>
           {/* climate + best-time share the 50k gate — link only where indexable. And only where
               the place HAS the URL: a chip is pure discretionary linking, so no chip beats a chip
               onto an alias that this page's own canonical is busy pointing away from. */}
           {citySecondaryIndexableLang(city, lang) && (
             <>
-              {climateHref && <Link href={climateHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkClimate}</Link>}
-              {bestTimeHref && <Link href={bestTimeHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkBestTime}</Link>}
+              {climateHref && <Link href={climateHref} className="chip">{t.linkClimate}</Link>}
+              {bestTimeHref && <Link href={bestTimeHref} className="chip">{t.linkBestTime}</Link>}
             </>
           )}
         </div>
@@ -252,7 +252,7 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
           <h2 className="text-sm font-semibold text-ink">{t.crumb} · {country}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {others.map(({ c, href }) => (
-              <Link key={href} href={href} className="inline-flex items-center gap-1.5 inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+              <Link key={href} href={href} className="chip-icon">
                 <Flag code={city.countryCode} className="-ms-0.5" />
                 {localizedCity(c.name, lang)}
               </Link>
@@ -266,7 +266,7 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
           <h2 className="text-sm font-semibold text-ink">{ps(lang as PageLang, "common.worldwide")}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {world.map(({ c, href }) => (
-              <Link key={href} href={href} className="inline-flex items-center gap-1.5 inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+              <Link key={href} href={href} className="chip-icon">
                 <Flag code={c.countryCode} className="-ms-0.5" />
                 {localizedCity(c.name, lang)}
               </Link>
@@ -321,8 +321,8 @@ export function ClimateRiskFallback({ city, lang = "en" }: { city: City; /** No 
       </nav>
       <ViewHero view="climate-risk" eyebrow={t.crumb} title={fillCr(t.h1, { city: cityLoc, country })} summary={fillCr(t.fallbackLead, { city: cityLoc })} />
       <div className="flex flex-wrap gap-2">
-        <Link href={cityHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkForecast}</Link>
-        {climateHref && <Link href={climateHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{t.linkClimate}</Link>}
+        <Link href={cityHref} className="chip">{t.linkForecast}</Link>
+        {climateHref && <Link href={climateHref} className="chip">{t.linkClimate}</Link>}
       </div>
     </div>
   );

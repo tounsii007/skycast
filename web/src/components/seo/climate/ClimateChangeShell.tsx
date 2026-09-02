@@ -92,8 +92,8 @@ export function ClimateChangeFallback({ city, active, h1, lead, d = EN_DICT, lan
       </header>
       <div className="flex flex-wrap gap-2">
         {/* A chip is discretionary linking — dropping it beats pointing at an alias. */}
-        {base && <Link href={base} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{d.explore.currentClimate}</Link>}
-        <Link href={cityHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{d.explore.forecast}</Link>
+        {base && <Link href={base} className="chip">{d.explore.currentClimate}</Link>}
+        <Link href={cityHref} className="chip">{d.explore.forecast}</Link>
       </div>
     </div>
   );
@@ -182,7 +182,7 @@ export function ClimateChangeShell({
               className={
                 isActive
                   ? "rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-ink ring-1 ring-white/15"
-                  : "inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink"
+                  : "chip"
               }
             >
               {navLabel(d, s.seg)}
@@ -212,11 +212,11 @@ export function ClimateChangeShell({
         <h2 className="text-sm font-semibold text-ink">{fmt(d.explore.title, { city: city.name })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {indexable && base !== null && (
-            <Link href={base} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{d.explore.currentClimate}</Link>
+            <Link href={base} className="chip">{d.explore.currentClimate}</Link>
           )}
-          <Link href={cityHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{d.explore.forecast}</Link>
+          <Link href={cityHref} className="chip">{d.explore.forecast}</Link>
           {bestTimeHref !== null && (
-            <Link href={bestTimeHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{d.explore.bestTime}</Link>
+            <Link href={bestTimeHref} className="chip">{d.explore.bestTime}</Link>
           )}
         </div>
       </section>

@@ -49,7 +49,7 @@ export function WorldViewStrip({
           <Link
             key={`${d.name}-${d.lat}-${d.lon}`}
             href={`${prefix}${cityWeatherPath(d.name, d.countryCode).replace("/weather/", `/${view}/`)}`}
-            className="inset-surface inline-flex items-center gap-1.5 rounded-full pointer-coarse:min-h-11 px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink"
+            className="chip-icon"
           >
             <Flag code={d.countryCode} className="-ms-0.5" />
             {localizedCity(d.name, lang)}

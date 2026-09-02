@@ -245,9 +245,9 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
               a way out below the 50k gate — where the climate sibling underneath renders noindex
               and was therefore omitted, leaving a single chip. The hourly page rides the primary
               gate, the country hub is indexable everywhere. */}
-          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("linkForecast")}</Link>
-          <Link href={`${weatherHref}/hourly`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{tstr(lang, "page.hourlyTitle")}</Link>
-          <Link href={`${prefix}/country/${countrySlug(city.countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{country}</Link>
+          <Link href={weatherHref} className="chip">{s("linkForecast")}</Link>
+          <Link href={`${weatherHref}/hourly`} className="chip">{tstr(lang, "page.hourlyTitle")}</Link>
+          <Link href={`${prefix}/country/${countrySlug(city.countryCode)}`} className="chip">{country}</Link>
           {/* Climate sibling shares the 50k gate — link only where indexable. */}
           {climateHref && citySecondaryIndexableLang(city, lang) && (
             <Link href={climateHref} className="inset-surface rounded-full px-3 py-1.5 text-xs font-medium text-brand transition hover:text-ink">{s("linkClimate")}</Link>

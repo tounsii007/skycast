@@ -36,7 +36,7 @@ function PeakChip({ href, cc, name, meta }: { href: string; cc: string; name: st
   return (
     <Link
       href={href}
-      className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3.5 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
+      className="group chip-lead"
     >
       <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-veil-strong transition group-hover:ring-brand/30">
         <Flag code={cc} />
@@ -111,7 +111,7 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
             <p className="mb-3 mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("byContinent")}</p>
             <div className="flex flex-wrap gap-2">
               {continents.map((c) => (
-                <Link key={c.slug} href={`${prefix}/mountains/continent/${c.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
+                <Link key={c.slug} href={`${prefix}/mountains/continent/${c.slug}`} className="chip">
                   {c.label} <span className="text-ink-dim">{fmtNum(c.count, bcp)}</span>
                 </Link>
               ))}
@@ -119,7 +119,7 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
             <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("byCountry")}</p>
             <div className="flex flex-wrap gap-2">
               {countries.map((c) => (
-                <Link key={c.slug} href={`${prefix}/mountains/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
+                <Link key={c.slug} href={`${prefix}/mountains/country/${c.slug}`} className="group chip-lead">
                   <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-veil-strong"><Flag code={c.cc} /></span>
                   {c.label} <span className="text-ink-dim">{fmtNum(c.count, bcp)}</span>
                 </Link>

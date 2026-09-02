@@ -168,10 +168,10 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
           {citySecondaryIndexableLang(city, lang) && (
             <>
               <Link href={histPath} className="inset-surface rounded-full px-3 py-1.5 text-xs font-medium text-brand transition hover:text-ink">{s("dateLink12mo")}</Link>
-              {climateHref && <Link href={climateHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("dateLinkClimate")}</Link>}
+              {climateHref && <Link href={climateHref} className="chip">{s("dateLinkClimate")}</Link>}
             </>
           )}
-          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{s("dateLinkForecast")}</Link>
+          <Link href={weatherHref} className="chip">{s("dateLinkForecast")}</Link>
         </div>
       </section>
       <FaqList faqs={faqs} lang={lang} />

@@ -74,15 +74,15 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
             these the empty state named an action it did not provide, and the only way on was
             back to the plain forecast. Curated breaks, nearest first. */}
         <div className="mt-4 flex flex-wrap gap-2">
-          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+          <Link href={weatherHref} className="chip">
             {ps(lang, "common.weatherForecast")}
           </Link>
           {/* Two more exits that do not depend on the coast: this city's hourly page and its
               country hub. On an inland page these are the only per-place links there can be. */}
-          <Link href={`${weatherHref}/hourly`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+          <Link href={`${weatherHref}/hourly`} className="chip">
             {tstr(lang, "page.hourlyTitle")}
           </Link>
-          <Link href={`${prefix}/country/${countrySlug(city.countryCode)}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+          <Link href={`${prefix}/country/${countrySlug(city.countryCode)}`} className="chip">
             {country}
           </Link>
         </div>
@@ -279,11 +279,11 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+          <Link href={weatherHref} className="chip">{ps(lang, "common.weatherForecast")}</Link>
           {secondaryIndexable && (
             <>
-              <Link href={weatherHref.replace("/weather/", "/beach-weather/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{p("beachLink")}</Link>
-              <Link href={weatherHref.replace("/weather/", "/mountain-weather/")} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "mountain.breadcrumb")}</Link>
+              <Link href={weatherHref.replace("/weather/", "/beach-weather/")} className="chip">{p("beachLink")}</Link>
+              <Link href={weatherHref.replace("/weather/", "/mountain-weather/")} className="chip">{ps(lang, "mountain.breadcrumb")}</Link>
             </>
           )}
         </div>
@@ -294,7 +294,7 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
           <h2 className="text-sm font-semibold text-ink">{p("breadcrumb")} · {country}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             {others.map((c) => (
-              <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/surf-weather/")}`} className="inline-flex items-center gap-1.5 inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">
+              <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/surf-weather/")}`} className="chip-icon">
                 <Flag code={city.countryCode} className="-ms-0.5" />
                 {localizedCity(c.name, lang)}
               </Link>

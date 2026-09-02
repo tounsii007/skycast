@@ -84,7 +84,7 @@ export function AirCityList({
             <Link
               key={`${c.name}-${c.lat}-${c.lon}`}
               href={c.href}
-              className="inset-surface inline-flex items-center gap-1.5 rounded-full pointer-coarse:min-h-11 px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink"
+              className="chip-icon"
             >
               {/* label: on a chip that shows only a city name, the flag is the ONLY thing carrying the
                     country — a sighted reader gets it, a screen reader got nothing. (Where a country

@@ -322,7 +322,7 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
               <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("evh.byContinent")}</p>
               <div className="flex flex-wrap gap-2">
                 {continentLinks.map((c) => (
-                  <Link key={c.slug} href={`${langPrefix}/event-weather/continent/${c.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
+                  <Link key={c.slug} href={`${langPrefix}/event-weather/continent/${c.slug}`} className="chip">
                     <span suppressHydrationWarning>{c.label}</span> <span className="text-ink-dim">{fmtNum(c.count, tag)}</span>
                   </Link>
                 ))}
@@ -334,7 +334,7 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
               <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("evh.byCountry")}</p>
               <div className="flex flex-wrap gap-2">
                 {countryLinks.map((c) => (
-                  <Link key={c.slug} href={`${langPrefix}/event-weather/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
+                  <Link key={c.slug} href={`${langPrefix}/event-weather/country/${c.slug}`} className="group chip-lead">
                     <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><CountryFlag code={c.cc} /></span>
                     <span suppressHydrationWarning>{c.label}</span> <span className="text-ink-dim">{fmtNum(c.count, tag)}</span>
                   </Link>
@@ -396,7 +396,7 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
               <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("evh.neighborHubs")}</p>
               <div className="flex flex-wrap gap-2">
                 {related.neighbors.map((c) => (
-                  <Link key={c.slug} href={`${langPrefix}/event-weather/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
+                  <Link key={c.slug} href={`${langPrefix}/event-weather/country/${c.slug}`} className="group chip-lead">
                     <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><CountryFlag code={c.cc} /></span>
                     <span suppressHydrationWarning>{localizedCountry(c.cc, code, c.name)}</span> <span className="text-ink-dim">{fmtNum(c.count, tag)}</span>
                   </Link>
@@ -410,7 +410,7 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
               <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("evh.europeHubs")}</p>
               <div className="flex flex-wrap gap-2">
                 {related.european.map((c) => (
-                  <Link key={c.slug} href={`${langPrefix}/event-weather/country/${c.slug}`} className="group inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3 ps-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
+                  <Link key={c.slug} href={`${langPrefix}/event-weather/country/${c.slug}`} className="group chip-lead">
                     <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><CountryFlag code={c.cc} /></span>
                     <span suppressHydrationWarning>{localizedCountry(c.cc, code, c.name)}</span> <span className="text-ink-dim">{fmtNum(c.count, tag)}</span>
                   </Link>
@@ -424,7 +424,7 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
               <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("evh.byContinent")}</p>
               <div className="flex flex-wrap gap-2">
                 {related.continents.map((c) => (
-                  <Link key={c.slug} href={`${langPrefix}/event-weather/continent/${c.slug}`} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
+                  <Link key={c.slug} href={`${langPrefix}/event-weather/continent/${c.slug}`} className="chip">
                     {t(`evh.reg.${c.key}`)} <span className="text-ink-dim">{fmtNum(c.count, tag)}</span>
                   </Link>
                 ))}

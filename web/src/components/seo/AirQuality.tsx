@@ -296,11 +296,11 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+          <Link href={weatherHref} className="chip">{ps(lang, "common.weatherForecast")}</Link>
           {/* Pollen sibling shares the 50k gate with this page: link it only where indexable, so a
               sub-threshold (noindex) air-quality page doesn't chain to another noindex page. */}
           {pollenHref && citySecondaryIndexableLang(city, lang) && (
-            <Link href={pollenHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{ps(lang, "common.pollenForecast")}</Link>
+            <Link href={pollenHref} className="chip">{ps(lang, "common.pollenForecast")}</Link>
           )}
           {/* The multi-year history of THIS page's metric. /air-quality-history was a closed orphan
               cluster: its pages are indexable and in the sitemap, and they link six sibling
@@ -313,7 +313,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
               and isAirHistoryTranslated keeps an English label off a page that claims another
               language — untranslated locales canonicalise back to the English URL anyway. */}
           {airHistoryHref && cityMicroNicheIndexable(city) && isAirHistoryTranslated(lang) && (
-            <Link href={airHistoryHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "breadcrumb")}</Link>
+            <Link href={airHistoryHref} className="chip">{aht(lang, "breadcrumb")}</Link>
           )}
         </div>
       </section>

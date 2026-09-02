@@ -140,7 +140,7 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
             <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-dim">{t(CAT_LABEL[g.key])}</h3>
             <div className="mt-3 flex flex-wrap gap-2">
               {g.pairs.map((p) => (
-                <Link key={p.slug} href={localePath(`/weather-compare/${p.slug}`, code)} className="group inset-surface flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
+                <Link key={p.slug} href={localePath(`/weather-compare/${p.slug}`, code)} className="group chip-icon">
                   {localizedCity(p.a, code)} <span className="text-ink-dim">vs</span> {localizedCity(p.b, code)}
                   <HoverArrow className="size-3 text-ink-dim opacity-0 transition group-hover:opacity-100" />
                 </Link>

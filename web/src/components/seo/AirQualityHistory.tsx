@@ -90,9 +90,9 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
         <p className="mt-3 text-sm text-ink-dim">{aht(lang, "unavailable")}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {airHref && secondaryIndexable && (
-            <Link href={airHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "moreForAir")}</Link>
+            <Link href={airHref} className="chip">{aht(lang, "moreForAir")}</Link>
           )}
-          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "moreForWeather")}</Link>
+          <Link href={weatherHref} className="chip">{aht(lang, "moreForWeather")}</Link>
         </div>
       </div>
     );
@@ -382,11 +382,11 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
         <p className="mt-2 text-xs text-ink-soft">{aht(lang, "methodText")}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {airHref && secondaryIndexable && (
-            <Link href={airHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "moreForAir")}</Link>
+            <Link href={airHref} className="chip">{aht(lang, "moreForAir")}</Link>
           )}
-          <Link href={weatherHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "moreForWeather")}</Link>
+          <Link href={weatherHref} className="chip">{aht(lang, "moreForWeather")}</Link>
           {pollenHref && secondaryIndexable && (
-            <Link href={pollenHref} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{aht(lang, "moreForPollen")}</Link>
+            <Link href={pollenHref} className="chip">{aht(lang, "moreForPollen")}</Link>
           )}
         </div>
       </section>

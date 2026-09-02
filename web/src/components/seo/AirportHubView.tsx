@@ -161,7 +161,7 @@ export function AirportHubView({ lang }: { lang: PageLang }) {
             <li key={g.cc}>
               <Link
                 href={`${prefix}/airport-weather/country/${countrySlugFromCode(g.cc)}`}
-                className="inset-surface inline-block rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
+                className="chip"
               >
                 {g.heading} <span className="font-mono opacity-60">{g.airports.length}</span>
               </Link>
@@ -236,7 +236,7 @@ export function AirportCountryView({ lang, cc }: { lang: PageLang; cc: string })
           <li key={a.iata}>
             <Link
               href={`${prefix}/airport-weather/${a.iata.toLowerCase()}`}
-              className="inset-surface inline-block rounded-full px-3 py-1.5 text-xs text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
+              className="chip"
             >
               {airportLabel(a, lang)} <span className="font-mono opacity-70">{a.iata}</span>
               {a.kind ? (

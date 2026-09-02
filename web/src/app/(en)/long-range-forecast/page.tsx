@@ -35,7 +35,7 @@ export default async function LongrangePage() {
           <p className="mt-1 text-sm text-ink-soft">A detailed 16-day forecast plus a seasonal outlook for weeks 3–6, for major cities:</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {cityLinks.map((c) => (
-              <Link key={c.href} href={c.href} className="inset-surface rounded-full px-3 py-1.5 text-xs text-ink-soft transition hover:text-ink">{c.label}</Link>
+              <Link key={c.href} href={c.href} className="chip">{c.label}</Link>
             ))}
           </div>
         </section>
