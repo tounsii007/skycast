@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.52.0
+- **The outlook map disposed of a ticker it had never built.** Its ambient particle
+  layer created the animation controller lazily, and on the temperature layer — the
+  one the screen opens on — nothing ever touched it. So `dispose()` was the first
+  read, and building a Ticker there reaches for an ancestor of an element the
+  framework has already deactivated. That assertion — "Looking up a deactivated
+  widget's ancestor is unsafe" — fires in debug and in every widget test, on leaving
+  the screen; in release the lookup is unchecked and quietly wires a ticker to a dead
+  element instead. Neither is a thing to keep.
+- **The one endless animation in the app now stops when nobody is watching.** Every
+  other animated surface here uses a bounded entrance animation; this layer repeated
+  for ever. It already paused on the temperature layer, which has no particles, and
+  now pauses while the app is off screen too. A backgrounded phone drawing 110
+  particles it cannot show is spent battery, and a tree with one endless ticker in it
+  is a tree that never settles — which is why this screen had no test.
+- **The first load no longer reaches for a provider from a post-frame callback.** It
+  took the network client from `ref` inside that callback, and by the time the callback
+  runs the element can be deactivated while `mounted` is still true — the same unsafe
+  ancestor lookup, on the way out of the screen. It now captures the client during
+  build, when the element is certainly alive, and checks `mounted` before its first
+  `setState`.
+- The grid parse joins the other six: a quoted number or a missing block costs one of
+  49 sample points, not the map. It reads the same upstream forecast the sweep in
+  v1.49.0 went through and was the one caller it did not reach, still on hard casts.
+- **The screen that was excluded from the state tests now has them** — it renders over
+  fixture cities and a country outline, and it survives an empty city list, where the
+  bounding box has to come from the silhouette because there are no coordinates to
+  reduce over. The stub network learned the multi-point form of the forecast endpoint
+  along the way, since a coordinate LIST comes back as a list of answers.
+
 ## 1.51.0
 - **Severe weather span for ever on a dead network** — the screen a user opens
   BECAUSE they expect bad weather. Like the hourly table before it, it read only the

@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../../../core/network/dio_client.dart';
 import '../../../core/network/upstream.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -7,6 +8,7 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/providers/app_providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/flag.dart';
+import '../../../core/utils/json.dart';
 import '../../../core/utils/log.dart';
 import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
@@ -63,10 +65,19 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
   CountryRings? _rings;
   int _seq = 0;
 
+  /// Captured in [build], never read inside the load. The first load is kicked off from
+  /// a post-frame callback, and by the time that callback runs the element can already
+  /// be deactivated — `mounted` is still true there, so reaching for `ref` throws
+  /// "Looking up a deactivated widget's ancestor is unsafe" rather than quietly doing
+  /// nothing. What the load needs is one provider that never changes, so taking it
+  /// while the element is definitely alive costs nothing.
+  late DioClient _client;
+
   List<City> _citiesOf(List<City> all, String cc) =>
       (all.where((c) => c.cc == cc).toList()..sort((a, b) => b.pop.compareTo(a.pop)));
 
   Future<void> _load(List<City> all, Map<String, CountryRings> outlines) async {
+    if (!mounted) return;
     final seq = ++_seq;
     setState(() => _loading = true);
     final cities = _citiesOf(all, _cc);
@@ -106,8 +117,7 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
     }
 
     try {
-      final client = ref.read(dioClientProvider);
-      final data = await client.getJson(Upstream.forecast, query: {
+      final data = await _client.getJson(Upstream.forecast, query: {
         'latitude': pts.map((p) => p[0].toStringAsFixed(3)).join(','),
         'longitude': pts.map((p) => p[1].toStringAsFixed(3)).join(','),
         'daily': 'temperature_2m_max,precipitation_probability_max',
@@ -116,24 +126,25 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
         'forecast_days': 3,
       });
       if (!mounted || seq != _seq) return;
+      // Read through the shared readers: a grid of 49 points is exactly where one
+      // quoted number or one missing block should cost that point, not the map.
       final items = data is List ? data : [data];
       final samples = <_Sample>[];
-      double num0(dynamic v) => v == null ? 0 : (v as num).toDouble();
       for (var i = 0; i < pts.length && i < items.length; i++) {
-        final m = items[i] as Map<String, dynamic>;
-        final daily = m['daily'] as Map<String, dynamic>?;
-        final cur = m['current'] as Map<String, dynamic>?;
-        final arr = (daily?['temperature_2m_max'] as List?) ?? const [];
-        if (_day >= arr.length) continue;
-        final pop = daily?['precipitation_probability_max'] as List?;
+        final m = jmap(items[i]);
+        final daily = jmap(m['daily']);
+        final cur = jmap(m['current']);
+        final temps = jlist(daily['temperature_2m_max']);
+        if (_day >= temps.length) continue; // this point has no such day — skip the point
+        final pop = jlist(daily['precipitation_probability_max']);
         samples.add(_Sample(
           bbox.nx(pts[i][1]),
           bbox.ny(pts[i][0]),
-          num0(arr[_day]),
-          (pop != null && _day < pop.length) ? num0(pop[_day]) : 0,
-          num0(cur?['cloud_cover']),
-          num0(cur?['wind_speed_10m']),
-          num0(cur?['wind_direction_10m']),
+          jnum(jat(temps, _day)),
+          jnum(jat(pop, _day)),
+          jnum(cur['cloud_cover']),
+          jnum(cur['wind_speed_10m']),
+          jnum(cur['wind_direction_10m']),
         ));
       }
       // City pills always show the interpolated temperature.
@@ -170,6 +181,7 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    _client = ref.watch(dioClientProvider);
     final units = ref.watch(unitsProvider);
     final place = ref.watch(selectedPlaceProvider);
     final citiesAsync = ref.watch(worldCitiesProvider);
@@ -417,33 +429,65 @@ class _HeatmapView extends StatefulWidget {
 }
 
 class _HeatmapViewState extends State<_HeatmapView> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 8));
+  // Built in initState, NOT lazily. A `late final` controller that only the animated
+  // layers ever touch is never created on the temperature layer — and then `dispose()`
+  // is the first thing to read it, which builds a Ticker off an element the framework
+  // has already deactivated ("Looking up a deactivated widget's ancestor is unsafe").
+  // Creating it up front costs nothing: a controller that is never started never ticks.
+  late final AnimationController _c;
+  AppLifecycleListener? _lifecycle;
+
   late final List<_AParticle> _particles = List.generate(110, (_) {
     final r = _rng;
     return _AParticle(r.nextDouble(), r.nextDouble(), r.nextDouble(), 0.5 + r.nextDouble(), 1 + r.nextDouble() * 2);
   });
   final _rng = math.Random(9);
 
+  /// Whether the app is on screen. Unknown — null, which is what Android reports until
+  /// its first lifecycle message — counts as on screen: a state we have not been told
+  /// about yet is no reason to freeze the picture.
+  bool _onScreen = true;
+
+  static bool _isOnScreen(AppLifecycleState? s) => s == null || s == AppLifecycleState.resumed;
+
   bool get _animated => widget.layer != _Layer.temp;
 
   @override
   void initState() {
     super.initState();
-    if (_animated) _c.repeat();
+    _c = AnimationController(vsync: this, duration: const Duration(seconds: 8));
+    _onScreen = _isOnScreen(WidgetsBinding.instance.lifecycleState);
+    _lifecycle = AppLifecycleListener(onStateChange: (s) {
+      final on = _isOnScreen(s);
+      if (on == _onScreen) return;
+      _onScreen = on;
+      _sync();
+    });
+    _sync();
   }
 
   @override
   void didUpdateWidget(_HeatmapView old) {
     super.didUpdateWidget(old);
-    if (_animated && !_c.isAnimating) {
+    _sync();
+  }
+
+  /// The ambient particle layer is the one thing on this screen that does not end —
+  /// every other surface uses a bounded entrance animation. So it runs only while it is
+  /// both worth drawing and visible: the temperature layer has no particles, and a
+  /// backgrounded app has no viewer. Off both counts, the tree settles.
+  void _sync() {
+    final run = _animated && _onScreen;
+    if (run && !_c.isAnimating) {
       _c.repeat();
-    } else if (!_animated && _c.isAnimating) {
+    } else if (!run && _c.isAnimating) {
       _c.stop();
     }
   }
 
   @override
   void dispose() {
+    _lifecycle?.dispose();
     _c.dispose();
     super.dispose();
   }

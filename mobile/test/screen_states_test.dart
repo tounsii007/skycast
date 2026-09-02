@@ -28,12 +28,15 @@ import 'package:weathervio_mobile/core/widgets/skeleton.dart';
 import 'package:weathervio_mobile/features/analytics/presentation/analytics_screen.dart';
 import 'package:weathervio_mobile/features/aviation/data/aviation_data.dart';
 import 'package:weathervio_mobile/features/aviation/presentation/aviation_screen.dart';
+import 'package:weathervio_mobile/features/cities/data/world_cities.dart';
 import 'package:weathervio_mobile/features/climate/data/climate_data.dart';
 import 'package:weathervio_mobile/features/climate/presentation/climate_screen.dart';
 import 'package:weathervio_mobile/features/history/data/history_data.dart';
 import 'package:weathervio_mobile/features/history/presentation/history_screen.dart';
 import 'package:weathervio_mobile/features/longrange/data/longrange_data.dart';
 import 'package:weathervio_mobile/features/longrange/presentation/longrange_screen.dart';
+import 'package:weathervio_mobile/features/outlook/data/country_outlines.dart';
+import 'package:weathervio_mobile/features/outlook/presentation/outlook_screen.dart';
 import 'package:weathervio_mobile/features/pro/domain/pro_data.dart';
 import 'package:weathervio_mobile/features/pro/presentation/pro_screen.dart';
 import 'package:weathervio_mobile/features/profile/presentation/profile_screen.dart';
@@ -149,6 +152,54 @@ Map<String, dynamic> _omEnsemble() {
   };
 }
 
+/// The multi-point form of `/om/forecast`: Open-Meteo answers a comma-separated
+/// coordinate list with a LIST of per-point objects rather than one. The outlook's
+/// 7x7 grid is the only screen here that asks that way, and that shape — one object
+/// per grid point, each carrying only the two daily columns and the three current
+/// fields the heat layers read — is what its parse actually has to survive.
+List<Map<String, dynamic>> _omGrid(int n) {
+  final d = _dates(3);
+  return [
+    for (var i = 0; i < n; i++)
+      {
+        'daily': {
+          'time': d,
+          // Every third point quotes its temperature. Upstreams do send numbers as
+          // strings, and since v1.49.0 that is a value the readers parse rather than a
+          // type error — so the fixture keeps saying it out loud.
+          'temperature_2m_max': [
+            for (var k = 0; k < 3; k++)
+              i % 3 == 0 ? '${8 + (i + k) % 18}' : 8.0 + (i + k) % 18,
+          ],
+          'precipitation_probability_max': [for (var k = 0; k < 3; k++) (i * 5 + k * 11) % 100],
+        },
+        'current': {
+          'cloud_cover': (i * 9) % 100,
+          'wind_speed_10m': 4.0 + i % 24,
+          'wind_direction_10m': (i * 17) % 360,
+        },
+      },
+  ];
+}
+
+/// Two German cities and a rectangular Germany. The outline is what gives the map its
+/// bounding box, so a screen with no cities at all still has a shape to draw.
+const _deCities = [
+  City('Berlin', 'DE', 52.5, 13.4, 3600000),
+  City('Munich', 'DE', 48.1, 11.6, 1500000),
+];
+
+const _deOutline = <String, CountryRings>{
+  'DE': [
+    [
+      [5.9, 47.3],
+      [15.0, 47.3],
+      [15.0, 55.1],
+      [5.9, 55.1],
+    ],
+  ],
+};
+
 // ---------------------------------------------------------------- harness
 
 /// How the screen's own data provider should behave for this pump.
@@ -184,12 +235,21 @@ class _Net implements HttpClientAdapter {
       );
     }
     final url = o.uri.toString();
+    // A comma-separated coordinate list is a different endpoint contract, not a
+    // different endpoint: it comes back as a list of per-point objects. Answering it
+    // from the single-point table would hand the outlook grid one point for 49.
+    final lats = '${o.queryParameters['latitude'] ?? ''}';
+    if (url.contains('/om/forecast') && lats.contains(',')) {
+      return _ok(_omGrid(lats.split(',').length));
+    }
     final hit = _table.entries.where((e) => url.contains(e.key)).firstOrNull;
-    return ResponseBody.fromString(jsonEncode(hit?.value ?? const <String, dynamic>{}), 200,
-        headers: {
-          Headers.contentTypeHeader: [Headers.jsonContentType],
-        });
+    return _ok(hit?.value ?? const <String, dynamic>{});
   }
+
+  static ResponseBody _ok(Object body) =>
+      ResponseBody.fromString(jsonEncode(body), 200, headers: {
+        Headers.contentTypeHeader: [Headers.jsonContentType],
+      });
 
   @override
   void close({bool force = false}) {}
@@ -388,9 +448,42 @@ void main() {
     });
   });
 
-  // OutlookScreen is deliberately absent. Two things stop a widget test there, and
-  // both are the screen's own behaviour rather than the test's: its heat layer runs
-  // `AnimationController.repeat()`, so the tree never settles, and it kicks its load
-  // off from a post-frame callback that reaches for `ref` on an element the teardown
-  // has already deactivated. Both are worth fixing in the screen, not papered over here.
+  group('OutlookScreen', () {
+    // This screen used to be untestable, and both reasons were its own behaviour: an
+    // ambient layer that ran `AnimationController.repeat()` unconditionally, so the
+    // tree never settled, and a first load kicked off from a post-frame callback that
+    // reached for `ref` on an element the teardown had already deactivated. Both are
+    // fixed in the screen (v1.52.0) rather than papered over here, which is why these
+    // two can settle the tree like any other screen.
+
+    testWidgets('renders the broadcast map over the fixture cities and outline', (t) async {
+      await _pump(t, const OutlookScreen(), settle: true, extra: [
+        worldCitiesProvider.overrideWith((ref) async => _deCities),
+        countryOutlinesProvider.overrideWith((ref) async => _deOutline),
+      ]);
+      expect(find.byType(OutlookScreen), findsOneWidget);
+      expect(find.text('DE'), findsOneWidget);
+      // The map itself: not the spinner it shows while the grid is in flight, and not
+      // the "couldn't load" placeholder that stands in for it when nothing came back to
+      // interpolate. Both would otherwise pass an assertion about the screen's type.
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(find.byType(ErrorRetry), findsNothing);
+      // Temperatures on the map — a pill per city plus the legend's two ends. They only
+      // exist if the 49 grid points parsed, quoted readings included.
+      expect(find.textContaining('°'), findsWidgets);
+    });
+
+    testWidgets('survives an empty city list', (t) async {
+      // No cities is not an error: the bounding box comes from the silhouette, so the
+      // map still draws — with no pills on it. The city list is also the only thing
+      // that would be reduced over, and reducing an empty list throws.
+      await _pump(t, const OutlookScreen(), settle: true, extra: [
+        worldCitiesProvider.overrideWith((ref) async => const <City>[]),
+        countryOutlinesProvider.overrideWith((ref) async => _deOutline),
+      ]);
+      expect(find.byType(OutlookScreen), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      expect(find.byType(ErrorRetry), findsNothing);
+    });
+  });
 }
