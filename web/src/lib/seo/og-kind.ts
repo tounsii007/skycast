@@ -203,6 +203,10 @@ export const OG_KINDS: Record<OgKind, OgKindSpec> = {
     accent: "#7dd3fc",
     accent2: "#e0f2fe",
     icon: "snowflake",
+    // Deliberately just "Ski": ski.breadcrumb answers "Ski" in German, French and Japanese too,
+    // and the card kicker should match the breadcrumb the reader sees on the page itself. Adding
+    // nav.ski ("Skiwetter") here would never fire anyway — ps is consulted first — so it would
+    // be dead code that looks like a fix.
     label: L("Ski", { ps: "ski.breadcrumb", hub: "ski.crumb" }),
   },
   surf: {
@@ -322,7 +326,9 @@ export const OG_KINDS: Record<OgKind, OgKindSpec> = {
     accent: "#f472b6",
     accent2: "#8b7bff",
     icon: "radar",
-    label: L("Weather news"),
+    // "Weather news" stood in every language because the label carried no key at all. The
+    // footer link has said "Wetternachrichten" / "気象ニュース" / "أخبار الطقس" all along.
+    label: L("Weather news", { ui: "foot.news" }),
   },
   travel: {
     accent: "#34d399",
