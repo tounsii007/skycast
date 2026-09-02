@@ -11,7 +11,7 @@ series occasionally interleaves where a shared file was touched.
 
 ## v1.24.79 — 2026-09-02
 
-- Fixed: **test:** die HTML-Bremse ist bewusst aus — der Test zaehlte den Kommentar (512217b)
+- Fixed: **test:** die HTML-Bremse ist bewusst aus — der Test zaehlte den Kommentar (986105f)
 
 ## v1.24.78 — 2026-09-02
 

@@ -27,6 +27,7 @@
 import type { NewsMetric } from "./news-metrics";
 import { WHOLE_COUNTRY_EXTRA } from "./bundesland-news-extra-locales";
 import { clampTitle } from "./title-clamp";
+import { clampMeta } from "./meta-description";
 
 export type BundeslandKind =
   | "heat" | "storm" | "aqi" | "cold" | "rain" | "snow" | "uv" | "pollen" | "mugginess" | "warmNight" | "feels"
@@ -8867,6 +8868,11 @@ export function bundeslandCopy(topic: BundeslandTopic, lang: string): Bundesland
   // to `topic.copy.en`, so writing through the reference would clamp the English original for
   // every other caller too.
   const metaTitle = clampTitle(copy.metaTitle);
+  // The description half of the same gap. ps() sends every `*.metaDesc` through clampMeta; this
+  // accessor sent none, so 3.772 of the 10.601 generated descriptions shipped longer than the 160
+  // characters Google renders, the longest at 231. Only the META description is affected — the
+  // VISIBLE lead on the page comes from `lead()`, which is deliberately left long.
+  const metaDesc = clampMeta(copy.metaDesc);
   // The visibility leads compute their kilometres inline (`Math.round(v / 100) / 10`), and JS
   // number-to-string is locale-INDEPENDENT: every language printed "17.9 km", including the ones
   // that write a comma. Rewriting all ~660 templates to thread a formatter through would touch
@@ -8874,8 +8880,9 @@ export function bundeslandCopy(topic: BundeslandTopic, lang: string): Bundesland
   // language is already known. Only digit-dot-digit is touched, so ordinals ("1."), abbreviations
   // and URLs inside a lead are left alone.
   const sep = decimalSep(lang);
-  if (sep === ".") return metaTitle === copy.metaTitle ? copy : { ...copy, metaTitle };
-  return { ...copy, metaTitle, lead: (d) => copy.lead(d).replace(/(\d)\.(\d)/g, `$1${sep}$2`) };
+  const clamped = metaTitle === copy.metaTitle && metaDesc === copy.metaDesc;
+  if (sep === ".") return clamped ? copy : { ...copy, metaTitle, metaDesc };
+  return { ...copy, metaTitle, metaDesc, lead: (d) => copy.lead(d).replace(/(\d)\.(\d)/g, `$1${sep}$2`) };
 }
 
 /** The non-English locales a topic authors natively (order = declaration order). These get a real

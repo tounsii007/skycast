@@ -148,6 +148,28 @@ describe("the whole-country /weather-news titles", () => {
     expect(over, "shipped titles over TITLE_BUDGET").toEqual([]);
   });
 
+  it("every shipped meta description fits what Google renders", () => {
+    // Same accessor, same gap: ps() clamps every `*.metaDesc`, this one clamped none. 3.772 of
+    // 10.601 shipped over 160 characters, the longest at 231.
+    const over: string[] = [];
+    for (const topic of topics) {
+      for (const lang of Object.keys(topic.copy)) {
+        const d = bundeslandCopy(topic, lang).metaDesc;
+        if (d.length > 160) over.push(`${lang}/${topic.slug}: ${d.length}`);
+      }
+    }
+    expect(over, "meta descriptions over 160 characters").toEqual([]);
+  });
+
+  it("leaves the VISIBLE lead long — only the meta description is clamped", () => {
+    // The lead is body copy, not a SERP line. Clamping it would be a content regression, and the
+    // two live on the same object.
+    const topic = getBundeslandTopic("air-quality-china")!;
+    const lead = bundeslandCopy(topic, "en").lead({ city: "Beijing", value: 180, count: 40 });
+    expect(lead.length).toBeGreaterThan(160);
+    expect(lead).not.toContain("…");
+  });
+
   it("clamping never eats the topic's own head — country and metric survive", () => {
     // The head is what makes one of these ~10,600 pages not the next one. Cutting into it would
     // give whole families the same title, the duplicate-title problem the airport clamp hit.
