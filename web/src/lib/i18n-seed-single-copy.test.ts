@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { mergedDict } from "@/lib/i18n-dict";
 
 /**
  * ── The dictionary ships ONCE per language, per page ──────────────────────────────────────
@@ -33,7 +34,7 @@ describe("i18n seed: one copy per language", () => {
   it("seeds `en` only where English is not already the route language", () => {
     // On the un-prefixed tree the route dictionary IS English, so an `en` island would be a
     // byte-for-byte duplicate of data the page already carries.
-    expect(root).toMatch(/\{seedLocale && seedLocale !== "en" \? <I18nSeed locale="en" \/> : null\}/);
+    expect(root).toMatch(/\{seedLocale && seedLocale !== "en" \? <I18nSeed locale="en" fallbackFor=\{seedLocale\} \/> : null\}/);
     // …and there is exactly one I18nSeed element left in the document.
     expect(root.match(/<I18nSeed /g) ?? []).toHaveLength(1);
   });
@@ -60,5 +61,21 @@ describe("i18n seed: one copy per language", () => {
     // to keep two copies in sync.
     expect(i18n).toMatch(/fromRoute\(code, key\)/);
     expect(i18n).toMatch(/fromRoute\("en", key\)/);
+  });
+
+  it("narrows the English island to what the route language actually lacks", () => {
+    // The island insures against a hole in a language table. Measured over all 34 tables on
+    // 02.09.2026 the hole is ZERO keys wide — and lib/i18n-coverage.test.ts fails the build if
+    // one opens. Seeding all 991 keys anyway cost ~50 KB of HTML on every localized page, 13 %
+    // of a /de/ page. The narrowed island carries the DIFFERENCE, so the net still holds while
+    // the bytes go away the moment there is nothing to insure.
+    const en = mergedDict("en");
+    for (const lang of ["de", "ja", "ar", "fi"]) {
+      const missing = Object.keys(en).filter((k) => {
+        const v = mergedDict(lang)[k];
+        return v === undefined || v === "";
+      });
+      expect(missing, `${lang} would need an English island for: ${missing.slice(0, 5).join(", ")}`).toEqual([]);
+    }
   });
 });

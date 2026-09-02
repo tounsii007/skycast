@@ -182,7 +182,12 @@ export function apStr(lang: string, key: string, vars?: Record<string, string | 
   const dict = AIRPORT_LOCALES[lang as PageLang] ?? AIRPORT_EN;
   let s = dict[key] ?? AIRPORT_EN[key] ?? "";
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace(new RegExp(`\\{${k}\\}`, "g"), String(v));
-  return maybeClampTitle(key, s);
+  // Der IATA-Code ist das Einzige, was diesen Titel von 8.605 anderen unterscheidet — und
+  // gekuerzt wird HIER, bevor die Ansicht die Zeichenkette sieht. Elf Sprachen setzen die
+  // Sache hinter das erste Trennzeichen; ein Schnitt dort liess Titel wie „Laikapstakli un
+  // lidojumu kategorija" uebrig — auf allen 8.606 lettischen Flughafenseiten denselben.
+  const iata = vars && typeof vars.iata === "string" ? vars.iata : undefined;
+  return maybeClampTitle(key, s, iata);
 }
 
 /** The ten keys that assert what THIS place is. The other 83 talk about weather, flight rules

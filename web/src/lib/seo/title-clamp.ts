@@ -82,22 +82,49 @@ const TAIL_BREAKS = [", ", " & ", " und ", " y ", "、", "、", "，", "・", "�
  *
  * Returns the input unchanged when it fits, or when it has no separator to cut at — a title
  * that is one long phrase is left to Google's own ellipsis rather than butchered here.
+ *
+ * `keep` is the one token the title cannot lose: the IATA code, the city slug, whatever makes
+ * this page not the other 8,605. Pass it whenever the caller knows it.
+ *
+ * ── Why `keep` exists ─────────────────────────────────────────────────────────────────────
+ *
+ * "Everything before the first separator is entity + intent" is a rule about the TEMPLATE, and
+ * eleven languages write the template the other way round — intent first, entity after the
+ * colon: pl "Pogoda i kategoria lotu: lotnisko {airport} ({iata})". Cutting at the first
+ * separator then keeps the half that says nothing.
+ *
+ * Measured over all 8,606 airports on 02.09.2026: lv, lt and sl lost the IATA code on 100 % of
+ * pages, hr on 99.3 %, uk on 96 %, ru and sk on 79 %, cs on 69 %, bg/et/pl on 60 % — about
+ * 78,000 pages whose <title> was a generic phrase with no place in it. Every Latvian airport
+ * page carried the SAME eight words. That is a duplicate-title problem at scale, and it looked
+ * like nothing because each title was, on its own, a perfectly good sentence.
+ *
+ * The fix belongs here rather than in eleven translations: a template that puts the entity last
+ * is not wrong, it is just a different word order, and the next vertical would rediscover this.
  */
-export function clampTitle(title: string, max = TITLE_BODY_BUDGET): string {
+export function clampTitle(title: string, max = TITLE_BODY_BUDGET, keep?: string): string {
   const s = title.trim();
   if (titleWidth(s) <= max) return s;
 
-  // The FIRST separator: everything before it is entity + intent, which must survive.
+  // The first separator whose HEAD still carries `keep` — normally the first one, because the
+  // entity usually leads. Where it does not, cutting there would drop the only distinguishing
+  // token, so the search walks on to the next separator instead.
   let cut = -1;
   let sepLen = 0;
+  const carries = (upTo: number) => !keep || s.slice(0, upTo).includes(keep);
   for (const sep of SEPARATORS) {
-    const i = s.indexOf(sep);
-    if (i > 0 && (cut === -1 || i < cut)) {
-      cut = i;
-      sepLen = sep.length;
+    let i = s.indexOf(sep);
+    while (i > 0) {
+      if (carries(i) && (cut === -1 || i < cut)) {
+        cut = i;
+        sepLen = sep.length;
+      }
+      i = s.indexOf(sep, i + 1);
     }
   }
-  if (cut === -1) return s; // nothing structural to drop — leave it alone
+  // No separator leaves `keep` in the head: shorten from the END instead of dropping a half,
+  // so the distinguishing token survives even in a title that is one long phrase.
+  if (cut === -1) return keep ? trimTailKeeping(s, max, keep) : s;
 
   const head = s.slice(0, cut);
   const sep = s.slice(cut, cut + sepLen);
@@ -175,8 +202,26 @@ export function isDescriptionKey(key: string): boolean {
  * /climate/<city>/heat-risk at 241, /air-quality-history/<city> at 225. Everything past ~160 is
  * cut by Google mid-word anyway; cutting it here at a word boundary is strictly better.
  */
-export function maybeClampTitle(key: string, value: string): string {
-  if (isTitleKey(key)) return clampTitle(value, titleBudgetFor(key));
+export function maybeClampTitle(key: string, value: string, keep?: string): string {
+  if (isTitleKey(key)) return clampTitle(value, titleBudgetFor(key), keep);
   if (isDescriptionKey(key)) return clampMeta(value);
   return value;
+}
+
+/**
+ * Shorten from the end while `keep` survives — the last resort when no separator leaves the
+ * distinguishing token in the head. Cuts on a word boundary and adds no ellipsis: Google draws
+ * its own, and a manual one would eat budget that a real word could use.
+ */
+function trimTailKeeping(s: string, max: number, keep: string): string {
+  const at = s.indexOf(keep);
+  if (at === -1) return s; // `keep` is not in this title at all — nothing to protect
+  const mustEnd = at + keep.length;
+  if (titleWidth(s.slice(0, mustEnd)) > max) return s; // cannot win; leave it to Google
+  let end = s.length;
+  while (end > mustEnd && titleWidth(s.slice(0, end)) > max) {
+    const space = s.lastIndexOf(" ", end - 1);
+    end = space > mustEnd ? space : mustEnd;
+  }
+  return s.slice(0, end).trimEnd();
 }

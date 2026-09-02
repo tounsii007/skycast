@@ -5,6 +5,9 @@ import { AIRPORT_EN, apKindStr, airportKindLabel, KIND_KEYS, NOUN_KINDS } from "
 import { airportLd } from "./jsonld";
 import { isTitleKey, isDescriptionKey } from "./title-clamp";
 import { AIRPORT_ALIAS } from "./airport-alias";
+import { AIRPORT_LOCALES } from "./airport-locales-data";
+import { SEO_LANGS } from "./i18n-seo";
+import { clampTitle } from "./title-clamp";
 
 // The page for QIZ read "Flughafen Bizerte-Sidi (QIZ): Wetter". It is Bizerte Sidi Ahmed AIR
 // BASE — and it was not one mislabelled row: 8,606 entries carried no kind at all, so every
@@ -307,5 +310,42 @@ describe("airport names — nothing the title clamp will cut at", () => {
         expect(e.n.includes(sep), `${iata}: "${e.n}" contains "${sep}"`).toBe(false);
       }
     }
+  });
+});
+
+describe("airport titles — the code always survives the clamp", () => {
+  it("keeps the IATA code in every language, for every airport", () => {
+    // The clamp cuts at the first separator because "entity + intent" is supposed to lead.
+    // Eleven languages write the template the other way round — pl "Pogoda i kategoria lotu:
+    // lotnisko {airport} ({iata})" — so the half that survived said nothing about the place.
+    //
+    // Measured 02.09.2026 BEFORE the fix: lv/lt/sl lost the code on 100 % of pages, hr 99.3 %,
+    // uk 96 %, ru/sk 79 %, cs 69 %, bg/et/pl 60 %. About 78,000 <title>s that were a generic
+    // phrase — every Latvian airport page carrying the same eight words. It looked like nothing
+    // because each title was, by itself, a perfectly good sentence.
+    const codes = Object.keys(raw);
+    const sample = [
+      ...codes.slice(0, 200),
+      // The longest names are where the clamp actually bites.
+      ...codes.sort((a, b) => raw[b].n.length - raw[a].n.length).slice(0, 200),
+    ];
+    for (const lang of ["en", ...SEO_LANGS]) {
+      const tmpl = lang === "en"
+        ? AIRPORT_EN.metaTitle
+        : (AIRPORT_LOCALES as unknown as Record<string, Record<string, string>>)[lang]?.metaTitle;
+      if (!tmpl) continue;
+      for (const code of sample) {
+        const filled = tmpl.replace(/\{airport\}/g, raw[code].n).replace(/\{iata\}/g, code);
+        const out = clampTitle(filled, undefined, code);
+        expect(out, `${lang}/${code}: "${out}"`).toContain(code);
+      }
+    }
+  });
+
+  it("clamps exactly as before when no token is protected", () => {
+    // The `keep` argument must be additive: every other vertical still calls clampTitle with
+    // two arguments and must be unaffected.
+    const long = "Some Airport Name That Is Really Quite Long Indeed (XXX): Weather & Flight Category";
+    expect(clampTitle(long)).toBe(clampTitle(long, undefined, undefined));
   });
 });

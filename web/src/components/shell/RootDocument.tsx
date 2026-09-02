@@ -129,7 +129,7 @@ export function RootDocument({
             island + the island's copy inside the RSC flight payload + the prop below), five
             times on a localized page. Measured on /de/weather/germany/berlin, 25.08.2026:
             777 KB of HTML, ~260 KB of it the same two dictionaries over and over. */}
-        {seedLocale && seedLocale !== "en" ? <I18nSeed locale="en" /> : null}
+        {seedLocale && seedLocale !== "en" ? <I18nSeed locale="en" fallbackFor={seedLocale} /> : null}
         {/* Country names, same idea, same mechanism — but only for a localized route. The client
             resolves them through Intl.DisplayNames, whose data is the RUNTIME's, not ours: four
             codes are spelled differently by every browser (pinned in lib/region-names.ts) and a

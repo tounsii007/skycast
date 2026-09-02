@@ -57,7 +57,11 @@ export async function airportWeatherMetadata(iata: string, lang: PageLang): Prom
     // built by interpolating a place name into a template, and a long place name is exactly what
     // pushes them over. Measured live 01.09.2026 on a 330-URL sample: 13 titles over 70 characters,
     // 6 of them region-qualified city pages. See lib/seo/title-clamp.
-    const title = clampTitle(s("metaTitle", { airport: a.name, iata: a.iata }));
+    // The IATA code is what makes this title not the other 8,605. Eleven languages write the
+    // template intent-first ("Pogoda i kategoria lotu: lotnisko {airport} ({iata})"), so cutting
+    // at the first separator dropped the code — on 100 % of Latvian, Lithuanian and Slovenian
+    // pages. Handing the clamp the token it must protect fixes all of them at once.
+    const title = clampTitle(s("metaTitle", { airport: a.name, iata: a.iata }), undefined, a.iata);
   const description = s("metaDesc", { airport: a.name, iata: a.iata, country });
   const enPath = airportPath(a);
   const translated = lang !== "en" && hasAirportLocale(lang);
