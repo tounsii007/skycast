@@ -98,14 +98,13 @@ DECLARED_BOT = re.compile(
 
 # Suchmaschinen, die wir wollen. Der User-Agent allein reicht NICHT — siehe `is_exempt`.
 WANTED = (
-    (
-        re.compile(
-            r"Googlebot|Google-InspectionTool|GoogleOther|AdsBot-Google|APIs-Google|"
-            r"Storebot-Google|Google-Safety|Google-CloudVertexBot|FeedFetcher-Google"
-        ),
-        {15169},
-        None,
-    ),
+    # JEDE Google-Kennung, nicht eine Aufzählung. Die erste Fassung listete neun Agenten auf und
+    # ließ dabei ausgerechnet `Mediapartners-Google` aus — den AdSense-Crawler, der die Anzeigen
+    # dieser Seite ausliefert. Solche Listen veralten in die falsche Richtung: ein neuer
+    # Google-Agent wäre stillschweigend drosselbar gewesen. Der Netzfilter darunter trägt die
+    # Sicherheit, nicht die Aufzählung — `Google` im User-Agent allein nützt niemandem, der nicht
+    # aus AS15169 kommt.
+    (re.compile(r"Google"), {15169}, None),
     (re.compile(r"bingbot|BingPreview|adidxbot|MicrosoftPreview"), {8075}, None),
     (re.compile(r"DuckDuckBot|DuckAssistBot"), {8075}, "duckduckgo"),
     (re.compile(r"AhrefsBot|AhrefsSiteAudit"), {16276}, "ahrefs"),
