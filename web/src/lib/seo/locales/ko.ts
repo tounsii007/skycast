@@ -8,6 +8,7 @@ export const seoSimple: Record<string, string> = {
  "airPollen": "대기질·꽃가루",
  "forecast16": "16일 예보",
  "nearbyCities": "주변 도시",
+ "nearbyAirports": "인근 공항",
   "sameNameElsewhere": "같은 이름의 다른 지역",
  "airQuality": "대기질",
  "pollenForecast": "꽃가루 예보",

@@ -41,6 +41,7 @@ import { AirportPlanes } from "./AirportPlanes";
 import { factLevel, factDescriptor, type FactMetric } from "@/lib/seo/fact-levels";
 import { citySecondaryIndexable, SECONDARY_CITY_MIN_POP } from "@/lib/seo/robots";
 import { cityVerticalLinks } from "@/lib/seo/city-vertical-links";
+import { NearbyAirports } from "@/components/seo/NearbyAirports";
 import { LevelBar } from "@/components/seo/LevelBar";
 import { buildWeatherInsights } from "@/lib/weather/insights/engine";
 import { WeatherInsights } from "@/components/weather/WeatherInsights";
@@ -1367,6 +1368,13 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         </div>
       </section>
       )}
+
+      {/* The airports you fly from — the return half of an edge that only ran one way: the
+          /airport-weather/<iata> page has always linked its nearest city, and no city page
+          linked back. Deliberately on the BASE page only, not on the forecast variants: the
+          same three links repeated across a city's hourly/weekend/… twins would be five copies
+          of one edge, and it is the base page the airport family needs the inbound link from. */}
+      <NearbyAirports lat={city.lat} lon={city.lon} pop={city.pop} lang={lang} prefix={weatherPrefix} />
 
       {/* "Worldwide" — a rotating dozen of global metropolises + holiday destinations,
           crawlable <Link>s (deterministic set in SSR, reshuffled on every refresh), with the
