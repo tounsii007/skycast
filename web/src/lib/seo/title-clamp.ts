@@ -64,8 +64,15 @@ export function titleWidth(s: string): number {
  * had NO recognised separator, so the clamp returned them untouched however long the airport
  * name was — measured live 01.09.2026, "Bella Bella (Campbell Island) Airport (ZEL) …" at 82
  * characters. A title whose separator this list does not know is not shortened at all.
+ *
+ * "：" is U+FF1A, the FULL-WIDTH colon, and it is a separate entry because it is a separate
+ * character: Japanese and Chinese set a heading's subtitle with it and never with the half-width
+ * ": " above, so a list that knows only the Latin form knows no ja/zh separator at all. It is
+ * safe to treat as structural precisely because it is full-width — it cannot turn up inside a
+ * Latin place name the way a bare "-" or "–" can, and adding either of those would cut straight
+ * through "São Paulo/Guarulhos–Governor André Franco Montoro".
  */
-const SEPARATORS = [" — ", " – ", " · ", " - ", ": "];
+export const SEPARATORS = [" — ", " – ", " · ", " - ", ": ", "："];
 /**
  * Where a descriptive tail may be cut short — list boundaries, never mid-phrase.
  *
@@ -74,8 +81,26 @@ const SEPARATORS = [" — ", " – ", " · ", " - ", ": "];
  * Persian punctuate lists with U+060C, so the /ar and /fa homepages shipped a <title> of exactly
  * "Weathervio" — brand, no keywords — until this line learned their comma. Any script added to
  * SEO_LANGS needs its list separator here, or its titles silently collapse to the head.
+ *
+ * The same hole, one language family over: it knew "und" and "y" but not the conjunction of any
+ * other Romance language. When the airport titles were rewritten entity-first (02.09.2026), fr/it/
+ * pt/ro/ca suddenly HAD a separator to cut at — and lost their whole tail at the first cut,
+ * because nothing in here matched "et"/"e"/"și"/"i". /fr/airport-weather/fra read "Aéroport
+ * Frankfurt Main (FRA)": entity and code intact, not one descriptive keyword left. Spanish
+ * survived on " y " alone, which is exactly how narrow the escape was.
+ *
+ * A stray match costs nothing — the loop keeps the LONGEST prefix that fits, so an extra break
+ * point can only ever give a better cut, never a wrong one. That is why the list is now simply
+ * "the word for AND in every language the site ships", rather than the handful someone happened
+ * to need. Measured with a medium-length airport name after the entity-first rewrite: 19 of 34
+ * languages kept a keyword, 10 still lost the whole tail, 5 needed no cut at all. The ten were
+ * ru uk cs sk sl bg lt lv fa tr — nothing about them is unusual, they were simply never asked.
  */
-const TAIL_BREAKS = [", ", " & ", " und ", " y ", "、", "、", "，", "・", "، ", " · "];
+const TAIL_BREAKS = [
+  ", ", " & ", "、", "、", "，", "・", "، ", " · ",
+  " und ", " y ", " et ", " e ", " i ", " și ", " και ", " en ", " och ", " og ", " ja ", " és ",
+  " и ", " та ", " a ", " in ", " ir ", " un ", " و ", " ve ",
+];
 
 /**
  * Clamp one title body (the part BEFORE Next appends " — Weathervio").

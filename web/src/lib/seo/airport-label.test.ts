@@ -1,7 +1,13 @@
 import { describe, it, expect } from "vitest";
 import RAW from "@/lib/airports.json";
 import { airportLabel } from "./airport-label";
-import { airportByIata } from "./airports";
+import { airportByIata, allAirports } from "./airports";
+import { apKindStr } from "./airport-locales";
+import { clampTitle, titleWidth, TITLE_BUDGET, SEPARATORS } from "./title-clamp";
+import { AIRPORT_EN } from "./airport-locales";
+import { AIRPORT_LOCALES } from "./airport-locales-data";
+import { SEO_LANGS } from "./i18n-seo";
+import type { PageLang } from "./i18n-seo";
 
 const raw = RAW as Record<string, { c: string; n: string; k?: string; r?: string }>;
 
@@ -44,6 +50,69 @@ describe("airport label — same name, which one is this?", () => {
       expect(raw[military.toUpperCase()].r, military).toBeUndefined();
       expect(raw[military.toUpperCase()].k, military).toBe("mil");
     }
+  });
+
+  it("never lets the clamp eat the label it just added, or the code", () => {
+    // A label is longer than the bare name, and a long name is exactly what pushes a finished
+    // title past the budget — "Charlottetown (Neufundland und Labrador) (YHG): Wetter" is not a
+    // short string. If the clamp then cuts the region back off, the label bought nothing; if it
+    // cuts the IATA code, it made the title worse than before. Both across all 34 languages,
+    // because eleven of them build the template intent-first.
+    const langs: PageLang[] = ["en", ...SEO_LANGS] as PageLang[];
+    const labelled = allAirports().filter((a) => a.regionName);
+    expect(labelled.length).toBeGreaterThan(60);
+    const lostRegion: string[] = [];
+    const lostCode: string[] = [];
+    const tooLong: string[] = [];
+    for (const a of labelled) {
+      for (const lang of langs) {
+        const label = airportLabel(a, lang);
+        const title = clampTitle(apKindStr(lang, a.kind, "metaTitle", { airport: label, iata: a.iata }), undefined, a.iata);
+        if (!title.includes(a.iata)) lostCode.push(`[${lang}] ${a.iata}: ${title}`);
+        // The region is what separates this page from its twin. Take the last word of the
+        // localized region — a clamp that cut mid-label would drop it.
+        const region = label.slice(a.name.length).replace(/[()]/g, "").trim();
+        const tail = region.split(/\s+/).filter(Boolean).pop();
+        if (tail && !title.includes(tail)) lostRegion.push(`[${lang}] ${a.iata}: ${title}`);
+        if (titleWidth(title) > TITLE_BUDGET) tooLong.push(`[${lang}] ${a.iata} (${titleWidth(title)}): ${title}`);
+      }
+    }
+    expect(lostCode.slice(0, 6).join("\n")).toBe("");
+    expect(lostRegion.slice(0, 6).join("\n")).toBe("");
+    expect(tooLong.slice(0, 6).join("\n")).toBe("");
+  });
+
+  it("gives the clamp something to cut in every language", () => {
+    // The invariant behind the previous test, stated directly. A title template is only
+    // clampable if a separator follows the IATA code: the clamp drops the tail and keeps entity
+    // plus code. Sixteen of the 34 languages had no such handle, in two different ways.
+    //
+    //   eight put the INTENT first — the Spanish template spent 49 characters before the airport
+    //   name began, on a 49-character body budget, so 100 % of Spanish airport titles ran past
+    //   even the 70 characters Ahrefs flags, and what Google cut was the name and the code;
+    //   eight were ONE phrase with no punctuation at all ("… (YYG) Hava Durumu ve Uçuş Kategorisi").
+    //
+    // Read off the TEMPLATE, not off a clamped string. The first attempt fed apKindStr a very
+    // long name and asked whether clampTitle then shortened it — and it never did, in any
+    // language, because apKindStr already clamps on the way out (that is where `keep` has to
+    // travel through). Clamping a clamped title is a no-op, so the check measured nothing and
+    // "failed" on English. The invariant is a property of the template, so test the template.
+    const TABLES: [string, Record<string, string>][] = [
+      ["en", AIRPORT_EN],
+      ...Object.entries(AIRPORT_LOCALES).map(([l, t]) => [l, t as Record<string, string>] as [string, Record<string, string>]),
+    ];
+    const bad: string[] = [];
+    for (const [lang, table] of TABLES) {
+      for (const key of ["metaTitle", "metaTitle_mil", "metaTitle_heli", "metaTitle_sea"]) {
+        const t = table[key];
+        if (!t) continue;
+        const at = t.indexOf("{iata}");
+        if (at < 0) { bad.push(`[${lang}] ${key}: no {iata} at all — ${t}`); continue; }
+        const after = t.slice(at);
+        if (!SEPARATORS.some((s) => after.includes(s))) bad.push(`[${lang}] ${key}: no separator after the code — ${t}`);
+      }
+    }
+    expect(bad.slice(0, 8).join("\n")).toBe("");
   });
 
   it("carries a region only where it actually separates twins", () => {
