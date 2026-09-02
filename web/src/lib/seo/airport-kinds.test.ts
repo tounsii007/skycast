@@ -8,6 +8,7 @@ import { AIRPORT_ALIAS } from "./airport-alias";
 import { AIRPORT_LOCALES } from "./airport-locales-data";
 import { SEO_LANGS } from "./i18n-seo";
 import { clampTitle } from "./title-clamp";
+import { canonicalPath } from "./canonical-path";
 
 // The page for QIZ read "Flughafen Bizerte-Sidi (QIZ): Wetter". It is Bizerte Sidi Ahmed AIR
 // BASE — and it was not one mislabelled row: 8,606 entries carried no kind at all, so every
@@ -289,17 +290,48 @@ describe("airport keys — ICAO idents that should have been IATA codes", () => 
     }
   });
 
-  it("leaves the two source conflicts alone", () => {
-    // OurAirports puts iata_code ACF on the Aral Tarim row, but ACF is Brisbane Archerfield.
-    // Renaming on a source error would have overwritten a correct entry with a wrong one.
-    expect(AIRPORT_ALIAS.zwal).toBeUndefined();
-    expect(AIRPORT_ALIAS.lfoz).toBeUndefined();
-    expect(airportByIata("acf")?.name).toBe("Brisbane Archerfield");
+  it("makes every alias a real redirect, not a page that redirects itself", () => {
+    // The alias existed for a day before anyone measured what it actually answered. It was 200:
+    // app/(en)/loading.tsx wraps the group in a Suspense boundary, the shell flushes before the
+    // page function runs, and a redirect thrown inside the route can only degrade into a
+    // client-side hop. /de/airport-weather/kord served HTTP 200 with O'Hare's <title>, zero <h1>
+    // and 1,770 characters of bare navigation — a soft 404 on all 96 alias URLs.
+    //
+    // canonicalPath is the one answer to "would the proxy redirect this?", so asserting it here
+    // covers the 301 AND the sitemap guard that keeps the old address out of the index.
+    for (const [from, to] of Object.entries(AIRPORT_ALIAS)) {
+      expect(canonicalPath(`/airport-weather/${from}`), `${from} must redirect`).toBe(`/airport-weather/${to}`);
+      // and never in two hops: an alias target that is itself an alias is a redirect chain.
+      expect(canonicalPath(`/airport-weather/${to}`), `${to} redirects onward`).toBe(`/airport-weather/${to}`);
+    }
   });
 
-  it("has no key left that is not a 3-letter code, except the six with no IATA code at all", () => {
+  it("follows the code where it has actually gone", () => {
+    // This test used to assert the opposite: that ACF stays Brisbane Archerfield, because the
+    // source putting iata_code ACF on the Aral Tarim row looked like a source error. It was not.
+    // OurAirports lists Archerfield as YBAF with NO iata_code at all — the code has moved on, and
+    // the same held for all eighteen conflicts: in every one, the source still carries OUR airport
+    // but without the code. /airport-weather/isb had been Pakistan's old Nur Khan air base for the
+    // eight years since Islamabad International took the code over.
+    //
+    // The earlier assertion was a memory of what ACF used to mean, written down as if it were a
+    // measurement. The check that settles it is in the data, not in recall: does the source still
+    // give our airport that code?
+    expect(airportByIata("acf")?.name).toBe("Aral Tarim");
+    expect(airportByIata("isb")?.name).toBe("Islamabad");
+    // Moving them collided ORE onto LFOZ and ACF onto ZWAL — 31 km and 10,900 km apart before,
+    // metres apart after. Both old keys are now 301s, never a second live page.
+    expect(AIRPORT_ALIAS.zwal).toBe("acf");
+    expect(AIRPORT_ALIAS.lfoz).toBe("ore");
+  });
+
+  it("has no key left that is not a 3-letter code, except the three with no IATA code at all", () => {
+    // Eight of these survived the first migration. Five turned out to be re-keyable after all:
+    // VI00 and VI25 had codes waiting for them (CWK, AYJ), and LFOZ/ZWAL/UT1N were duplicates of
+    // ORE/ACF/KSQ sitting metres away once the coordinates were straightened out. The remaining
+    // three genuinely carry no IATA code anywhere, so there is nothing to move them to.
     const odd = Object.keys(raw).filter((k) => k.length !== 3);
-    expect(odd.length).toBeLessThanOrEqual(8);
+    expect(odd.sort().join(",")).toBe("KCSL,LIAP,MM57");
     for (const k of odd) expect(AIRPORT_ALIAS[k.toLowerCase()], `${k} should have moved`).toBeUndefined();
   });
 });

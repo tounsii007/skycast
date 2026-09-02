@@ -9,6 +9,12 @@
  *  growing one — a new airport gets its IATA key from the start.
  */
 export const AIRPORT_ALIAS: Record<string, string> = {
+  lfoz: "ore",
+  zwal: "acf",
+  ut1n: "ksq",
+  kbg: "paf",
+  vi00: "cwk",
+  vi25: "ayj",
   agga: "aks",
   cad4: "yzz",
   cah3: "yca",

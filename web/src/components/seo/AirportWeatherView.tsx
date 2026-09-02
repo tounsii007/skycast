@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { clampTitle } from "@/lib/seo/title-clamp";
 import Link from "next/link";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { airportByIata, airportPath, nearbyAirports } from "@/lib/seo/airports";
 import { countryName, countrySlug, cityPath } from "@/lib/seo/place-format";
 import { nearestCityToCoord } from "@/lib/db/seo";
@@ -42,10 +42,22 @@ const normIata = (iata: string) => iata.replace(/-airport$/i, "");
  *  Ninety pages were keyed by ICAO ident — /airport-weather/kord for Chicago O'Hare. The key
  *  moved to the IATA code; the old address must 301 rather than 404, because it is what any
  *  existing link and every crawled copy still points at. */
-function aliasTarget(iata: string): string | null {
+export function aliasTarget(iata: string): string | null {
   return AIRPORT_ALIAS[normIata(iata).toLowerCase()] ?? null;
 }
 
+/** Where a moved airport page now lives. The 301 itself is NOT issued here.
+ *
+ *  It used to be, from inside AirportWeatherView, and it never redirected: app/(en)/loading.tsx
+ *  wraps every page in the group in a Suspense boundary, so the shell is flushed before the page
+ *  function runs and Next can only fall back to a client-side hop. Measured on
+ *  /de/airport-weather/lfoz: HTTP 200, the TARGET's <title>, NEXT_REDIRECT buried in the stream —
+ *  and zero <h1>, 1,770 characters of bare navigation. A crawler without JavaScript saw a soft 404
+ *  wearing another page's title, on all 96 alias URLs; worse than the 404 the alias prevents.
+ *
+ *  The redirect now lives in canonicalPath, above the streaming boundary, which also stops the
+ *  sitemap advertising the old address. This lookup stays because the metadata for an alias URL
+ *  must still describe the target on the way through. */
 export async function airportWeatherMetadata(iata: string, lang: PageLang): Promise<Metadata> {
   const alias = aliasTarget(iata);
   const a = airportByIata(alias ?? normIata(iata));
@@ -87,10 +99,8 @@ export async function airportWeatherMetadata(iata: string, lang: PageLang): Prom
 }
 
 export async function AirportWeatherView({ iata, lang }: { iata: string; lang: PageLang }) {
-  // A moved page answers 301, not 200 on both addresses: two live URLs for one airport is the
-  // duplicate-content shape the canonical work spent months removing.
-  const alias = aliasTarget(iata);
-  if (alias) permanentRedirect(`${lang === "en" ? "" : `/${lang}`}/airport-weather/${alias}`);
+  // No alias handling here: the proxy has already 301'd a moved key via canonicalPath. A redirect
+  // thrown from this component cannot work — see aliasTarget above for what it did instead.
   const a = airportByIata(normIata(iata));
   if (!a) notFound();
   const bcp = BCP47[lang];
