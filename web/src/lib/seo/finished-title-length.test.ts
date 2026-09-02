@@ -1,7 +1,9 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { clampTitle, titleWidth, TITLE_BODY_BUDGET, TITLE_BUDGET } from "./title-clamp";
+import { clampTitle, titleWidth, TITLE_BODY_BUDGET, TITLE_BUDGET, SEPARATORS } from "./title-clamp";
+import { BUNDESLAND_SLUGS, getBundeslandTopic, bundeslandCopy } from "./bundesland-news";
+import { WHOLE_COUNTRY_EXTRA } from "./bundesland-news-extra-locales";
 import { APP_DIR } from "@/test/app-tree";
 
 /**
@@ -86,6 +88,83 @@ describe("clamping the finished title", () => {
       const nothingLeft = !/ [—–·-] /.test(clampTitle(t));
       if (!nothingLeft) expect(titleWidth(full), full).toBeLessThanOrEqual(TITLE_BUDGET);
     }
+  });
+});
+
+/**
+ * ── The whole-country /weather-news titles ────────────────────────────────────────────────────
+ *
+ * `bundeslandCopy` was the one per-view locale accessor that did not end in the clamp. Its sibling
+ * branch in WeatherNewsView goes through ps(), which clamps because the key ends in ".metaTitle";
+ * a Bundesland or whole-country topic read its title straight off the object instead, so nothing
+ * shortened it. Measured over all 10,601 generated templates (02.09.2026): 6,730 (63.5 %) over the
+ * 49-character body budget and 2,627 (24.8 %) over the 70 characters Ahrefs flags once Next
+ * appends " — Weathervio". French was worst, 241 of 322.
+ *
+ * The separator half of the same bug: 652 templates carried no separator the clamp recognises, so
+ * even with the clamp wired they could not be shortened. All 640 ja/zh titles set their subtitle
+ * with the prose dash "——" (2連ダーシ) rather than the full-width colon a CJK heading uses, and 12
+ * Latin/Cyrillic ones had drifted off their family's pattern onto a comma or a question mark.
+ * Both are fixed in the per-language JSON under ./wc-locales, NOT in the generated table.
+ */
+describe("the whole-country /weather-news titles", () => {
+  const topics = BUNDESLAND_SLUGS.map((s) => getBundeslandTopic(s)!);
+
+  it("every metaTitle carries a separator the clamp can cut at", () => {
+    // Over the RAW copy, inline and generated alike: `topic.copy` holds what was authored, and the
+    // inline half wins over the merged table wherever a topic authors its own native tongue. Reading
+    // the clamped value here instead would be circular — a separator the clamp CONSUMED looks
+    // exactly like one that was never written.
+    const without: string[] = [];
+    for (const topic of topics) {
+      const copy = topic.copy as Record<string, { metaTitle: string }>;
+      for (const lang of Object.keys(copy)) {
+        if (!SEPARATORS.some((s) => copy[lang].metaTitle.includes(s))) without.push(`${lang}/${topic.slug}: ${copy[lang].metaTitle}`);
+      }
+    }
+    // A title the clamp cannot cut is returned untouched however long it is — the failure mode is
+    // silent, which is why it is pinned exhaustively rather than left to a spot check.
+    expect(without, "metaTitle values with no clampable separator").toEqual([]);
+  });
+
+  it("covers the generated table as well as the inline copy", () => {
+    // Guards the test above against becoming vacuous: if the merge or the assembler ever stopped
+    // populating WHOLE_COUNTRY_EXTRA, the loop over `topic.copy` would quietly shrink to the
+    // inline languages and still pass.
+    const generated = Object.values(WHOLE_COUNTRY_EXTRA).reduce((n, byLang) => n + Object.keys(byLang).length, 0);
+    expect(generated).toBeGreaterThan(10_000);
+    const merged = topics.reduce((n, t) => n + Object.keys(t.copy).length, 0);
+    expect(merged).toBeGreaterThan(10_000);
+  });
+
+  it("every shipped title fits the SERP line the hub views are held to", () => {
+    const over: string[] = [];
+    for (const topic of topics) {
+      for (const lang of Object.keys(topic.copy)) {
+        const title = bundeslandCopy(topic, lang).metaTitle;
+        if (titleWidth(`${title} — Weathervio`) > TITLE_BUDGET) over.push(`${lang}/${topic.slug}: ${title}`);
+      }
+    }
+    expect(over, "shipped titles over TITLE_BUDGET").toEqual([]);
+  });
+
+  it("clamping never eats the topic's own head — country and metric survive", () => {
+    // The head is what makes one of these ~10,600 pages not the next one. Cutting into it would
+    // give whole families the same title, the duplicate-title problem the airport clamp hit.
+    const es = bundeslandCopy(getBundeslandTopic("air-quality-china")!, "es").metaTitle;
+    expect(es).toContain("China");
+    const ja = bundeslandCopy(getBundeslandTopic("tropical-nights-italy")!, "ja").metaTitle;
+    expect(ja).toContain("イタリア");
+  });
+
+  it("reads the copy without writing the clamp back onto the shared table", () => {
+    // An untranslated language falls back to `topic.copy.en`, so a clamp assigned through that
+    // reference would shorten the English original for every other caller too.
+    const topic = getBundeslandTopic("air-quality-china")!;
+    const before = topic.copy.en.metaTitle;
+    bundeslandCopy(topic, "en");
+    bundeslandCopy(topic, "en");
+    expect(topic.copy.en.metaTitle).toBe(before);
   });
 });
 

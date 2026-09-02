@@ -26,6 +26,7 @@
 
 import type { NewsMetric } from "./news-metrics";
 import { WHOLE_COUNTRY_EXTRA } from "./bundesland-news-extra-locales";
+import { clampTitle } from "./title-clamp";
 
 export type BundeslandKind =
   | "heat" | "storm" | "aqi" | "cold" | "rain" | "snow" | "uv" | "pollen" | "mugginess" | "warmNight" | "feels"
@@ -2840,7 +2841,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       ja: {
         title: "日本の熱波——リアルタイム気温",
         label: "日本",
-        metaTitle: "日本の熱波——最も暑い都市をライブで",
+        metaTitle: "日本の熱波：最も暑い都市をライブで",
         metaDesc: "日本のリアルタイム暑さランキング。本州の内陸盆地から関東平野まで、最も暑い都市を気温順に、毎時更新でお届けします。",
         lead: (d) => d.city
           ? `現在日本で最も暑いのは${d.city}の${round(d.value!)} °Cです。うだるような本州の内陸盆地から関東平野まで、この${d.count}都市のリアルタイム暑さランキングを毎時更新でお届けします。`
@@ -2942,7 +2943,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       zh: {
         title: "中国热浪——实时气温",
         label: "中国",
-        metaTitle: "中国热浪——最热城市实时排行",
+        metaTitle: "中国热浪：最热城市实时排行",
         metaDesc: "中国实时高温排行：从长江流域的“火炉”城市到新疆吐鲁番盆地，按气温排序，每小时更新。",
         lead: (d) => d.city
           ? `目前中国最热的地方是${d.city}，气温达 ${round(d.value!)} °C。从长江流域的“火炉”城市到新疆吐鲁番盆地，这份实时榜单列出全国最热的 ${d.count} 座城市，每小时更新。`
@@ -2996,7 +2997,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       zh: {
         title: "中国空气质量——实时AQI排行",
         label: "中国",
-        metaTitle: "中国空气质量——污染最严重的城市实时排行",
+        metaTitle: "中国空气质量：污染最严重的城市实时排行",
         metaDesc: "中国实时空气质量排行：按美国AQI衡量当前空气最差的城市，从华北平原向外，每小时更新。",
         lead: (d) => d.city
           ? `目前中国空气最差的城市是${d.city}，美国AQI为 ${round(d.value!)}。从华北平原到工业腹地，这份实时榜单列出全国污染最严重的 ${d.count} 座城市，每小时更新。`
@@ -3365,7 +3366,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       ja: {
         title: "日本の大雨——リアルタイム監視",
         label: "日本",
-        metaTitle: "日本の大雨——今どこで最も激しく降っているか",
+        metaTitle: "日本の大雨：今どこで最も激しく降っているか",
         metaDesc: "日本のリアルタイム降雨ランキング。梅雨前線や台風で今どこが最も激しく降っているか、九州から北へ、毎時更新。",
         lead: (d) => d.city
           ? `現在日本で最も雨が激しいのは${d.city}で、直近の予測で ${round(d.value!)} mm です。梅雨前線や通過する台風が列島を濡らすなか、この実時間ランキングは全国 ${d.count} の最も雨の多い都市を毎時更新でお届けします。`
@@ -3428,7 +3429,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       ja: {
         title: "日本の新雪——ライブランキング",
         label: "日本",
-        metaTitle: "日本の新雪——最も雪の多い都市をライブで",
+        metaTitle: "日本の新雪：最も雪の多い都市をライブで",
         metaDesc: "日本のリアルタイム降雪ランキング。北海道から日本海側まで、今どこで新雪が最も多いか、毎時更新。",
         lead: (d) => d.city
           ? `現在日本で新雪が最も多いのは${d.city}で、今後1週間で ${round(d.value!)} cm の見込みです。北海道のパウダースノーから日本海側の豪雪地帯まで、この実時間ランキングは全国 ${d.count} の最も雪の多い都市を毎時更新でお届けします。`
@@ -4619,7 +4620,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       ja: {
         title: "日本の花粉——リアルタイム・アレルギーランキング",
         label: "日本",
-        metaTitle: "日本の花粉——飛散が最も多い都市をライブで",
+        metaTitle: "日本の花粉：飛散が最も多い都市をライブで",
         metaDesc: "日本のリアルタイム花粉ランキング。スギ・ヒノキ花粉が飛ぶなか、今どこで飛散が最も多いか、毎時更新。",
         lead: (d) => d.city
           ? `現在日本で花粉の飛散が最も多いのは${d.city}で、${round(d.value!)} 個/m³ です。スギやヒノキの花粉が全国に広がるなか、この実時間ランキングは花粉が最もひどい${d.count}都市を毎時更新でお届けします。`
@@ -4883,7 +4884,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       ja: {
         title: "日本の暴風・台風——リアルタイムの風と雨",
         label: "日本",
-        metaTitle: "日本の暴風——最も風が強い都市をライブで",
+        metaTitle: "日本の暴風：最も風が強い都市をライブで",
         metaDesc: "日本のリアルタイム強風ランキング。台風や前線が列島を進むなか、今どこで最も風が強いか、毎時更新。",
         lead: (d) => d.city
           ? `現在日本で最も風が強いのは${d.city}で、${round(d.value!)} km/h です。台風や季節の前線が列島を北上するなか、この実時間ランキングは全国${d.count}の最も風が強い都市を毎時更新でお届けします。`
@@ -5606,7 +5607,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       ja: {
         title: "東京の熱波——リアルタイム気温",
         label: "東京",
-        metaTitle: "東京の熱波——最も暑い地点をライブで",
+        metaTitle: "東京の熱波：最も暑い地点をライブで",
         metaDesc: "東京のリアルタイム暑さランキング。都心から多摩地域まで、今どこが最も暑いか、毎時更新。",
         lead: (d) => d.city
           ? `現在東京で最も暑いのは${d.city}で、${round(d.value!)} °C です。都心から内陸の多摩地域まで、この実時間ランキングは最も暑い${d.count}地点を毎時更新でお届けします。`
@@ -5629,7 +5630,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       ja: {
         title: "大阪の熱波——リアルタイム気温",
         label: "大阪",
-        metaTitle: "大阪の熱波——最も暑い地点をライブで",
+        metaTitle: "大阪の熱波：最も暑い地点をライブで",
         metaDesc: "大阪のリアルタイム暑さランキング。大阪平野で今どこが最も暑いか、毎時更新。",
         lead: (d) => d.city
           ? `現在大阪で最も暑いのは${d.city}で、${round(d.value!)} °C です。市街地が広がる大阪平野一帯で、この実時間ランキングは最も暑い${d.count}地点を毎時更新でお届けします。`
@@ -5652,7 +5653,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       ja: {
         title: "愛知の熱波——リアルタイム気温",
         label: "愛知",
-        metaTitle: "愛知の熱波——最も暑い地点をライブで",
+        metaTitle: "愛知の熱波：最も暑い地点をライブで",
         metaDesc: "愛知のリアルタイム暑さランキング。名古屋を含む濃尾平野で今どこが最も暑いか、毎時更新。",
         lead: (d) => d.city
           ? `現在愛知で最も暑いのは${d.city}で、${round(d.value!)} °C です。名古屋を含む濃尾平野一帯で、この実時間ランキングは最も暑い${d.count}地点を毎時更新でお届けします。`
@@ -5675,7 +5676,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       ja: {
         title: "埼玉の熱波——リアルタイム気温",
         label: "埼玉",
-        metaTitle: "埼玉の熱波——最も暑い地点をライブで",
+        metaTitle: "埼玉の熱波：最も暑い地点をライブで",
         metaDesc: "埼玉のリアルタイム暑さランキング。日本最高気温を記録した熊谷周辺で今どこが最も暑いか、毎時更新。",
         lead: (d) => d.city
           ? `現在埼玉で最も暑いのは${d.city}で、${round(d.value!)} °C です。日本の観測史上最高気温を記録した熊谷周辺で、この実時間ランキングは最も暑い${d.count}地点を毎時更新でお届けします。`
@@ -5698,7 +5699,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       ja: {
         title: "岐阜の熱波——リアルタイム気温",
         label: "岐阜",
-        metaTitle: "岐阜の熱波——最も暑い地点をライブで",
+        metaTitle: "岐阜の熱波：最も暑い地点をライブで",
         metaDesc: "岐阜のリアルタイム暑さランキング。多治見や美濃など日本有数の高温地で今どこが最も暑いか、毎時更新。",
         lead: (d) => d.city
           ? `現在岐阜で最も暑いのは${d.city}で、${round(d.value!)} °C です。日本有数の高温地である多治見・美濃周辺で、この実時間ランキングは最も暑い${d.count}地点を毎時更新でお届けします。`
@@ -5721,7 +5722,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       ja: {
         title: "福岡の熱波——リアルタイム気温",
         label: "福岡",
-        metaTitle: "福岡の熱波——最も暑い地点をライブで",
+        metaTitle: "福岡の熱波：最も暑い地点をライブで",
         metaDesc: "福岡のリアルタイム暑さランキング。北部九州の筑紫平野で今どこが最も暑いか、毎時更新。",
         lead: (d) => d.city
           ? `現在福岡で最も暑いのは${d.city}で、${round(d.value!)} °C です。北部九州の筑紫平野一帯で、この実時間ランキングは最も暑い${d.count}地点を毎時更新でお届けします。`
@@ -7845,7 +7846,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       zh: {
         title: "中国强降雨——实时排行",
         label: "中国",
-        metaTitle: "中国强降雨——雨量最大的城市实时排行",
+        metaTitle: "中国强降雨：雨量最大的城市实时排行",
         metaDesc: "中国实时降雨排行：未来两小时哪里雨最大，从梅雨锋下的长江流域到南方沿海，每小时更新。",
         lead: (d) => d.city
           ? `此刻中国雨势最强的是${d.city}，未来两小时预计 ${round(d.value!)} mm。入梅之后，梅雨锋常常横亘长江一线滞留不动——同一片省份可以连下数周，这也是全国最严重的洪涝多发生在夏天的原因。${d.count} 座城市，每小时重新排序。`
@@ -7869,7 +7870,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       zh: {
         title: "中国台风与大风——实时风速排行",
         label: "中国",
-        metaTitle: "中国台风与大风——风力最强的城市实时排行",
+        metaTitle: "中国台风与大风：风力最强的城市实时排行",
         metaDesc: "中国实时风速排行：台风在东南沿海登陆时哪里风最猛，从海南到长江三角洲，每小时更新。",
         lead: (d) => d.city
           ? `中国此刻风最猛的是${d.city}，${round(d.value!)} km/h。常年有七八个台风在东南沿海登陆，而给它们供能的暖水一路从海南延伸到长江三角洲。${d.count} 座城市按风速排序。`
@@ -7893,7 +7894,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       zh: {
         title: "中国寒潮——实时排行",
         label: "中国",
-        metaTitle: "中国寒潮——最冷的城市实时排行",
+        metaTitle: "中国寒潮：最冷的城市实时排行",
         metaDesc: "中国实时低温排行：西伯利亚冷空气南下时哪里最冷，从黑龙江到长江，每小时更新。",
         lead: (d) => d.city
           ? `中国此刻最冷的城市是${d.city}，${round(d.value!)} °C。一股寒潮从西伯利亚压下来，几天之内就能纵贯全国：哈尔滨最先也最重地挨上，而它最终停住的那条线，通常落在长江附近。${d.count} 座城市按气温排序，每小时更新。`
@@ -7917,7 +7918,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       zh: {
         title: "中国沙尘暴——实时排行",
         label: "中国",
-        metaTitle: "中国沙尘暴——沙尘最浓的城市实时排行",
+        metaTitle: "中国沙尘暴：沙尘最浓的城市实时排行",
         metaDesc: "中国实时沙尘排行：春季大风扬起戈壁沙源时哪里空气里的沙最多，从内蒙古到北京，每小时更新。",
         lead: (d) => d.city
           ? `中国此刻沙尘最浓的是${d.city}，${round(d.value!)} µg/m³。春天是沙尘暴的季节：冷锋扫过戈壁和塔克拉玛干，把地表的沙扬起来一路东送，北京不止一次在四月的橙色天空下醒来。${d.count} 座城市按沙尘浓度排序。`
@@ -8220,7 +8221,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       ja: {
         title: "日本の熱帯夜——ライブランキング",
         label: "日本",
-        metaTitle: "日本の熱帯夜——夜が最も暑いのはどこか、ライブで",
+        metaTitle: "日本の熱帯夜：夜が最も暑いのはどこか、ライブで",
         metaDesc: "日本の熱帯夜ライブランキング：いま夜間の最低気温が最も高いのはどこか。東京湾岸から南西諸島まで、1時間ごとに更新。",
         lead: (d) => d.city
           ? `いま日本でいちばん暑い夜は${d.city}で、最低気温は${round(d.value!)} °Cまでしか下がりません。最低気温が25 °C以上の夜を気象庁は熱帯夜と呼び、毎夏その日数を健康の指標として数えています。熱を最も抱え込んでいる${d.count}地点を、1時間ごとに更新して並べています。`
@@ -8851,6 +8852,21 @@ const decimalSep = (lang: string): string => {
 
 export function bundeslandCopy(topic: BundeslandTopic, lang: string): BundeslandCopy {
   const copy = (topic.copy as Record<string, BundeslandCopy>)[lang] ?? topic.copy.en;
+  // This accessor is the ONLY path to a whole-country title, and it was the only per-view locale
+  // accessor that did not end in the clamp — its sibling branch in WeatherNewsView goes through
+  // ps(), which clamps via maybeClampTitle because the key ends in ".metaTitle". These titles are
+  // read straight off the object, so nothing shortened them and the separator question was moot:
+  // a title with a perfect " — " shipped exactly as long as one without.
+  //
+  // Measured over all 10,601 templates (02.09.2026): 6,730 (63.5 %) exceeded the 49-character body
+  // budget and 2,627 (24.8 %) exceeded the external 70-character threshold once Next appends
+  // " — Weathervio" — French worst at 241 of 322. Clamping here takes those to 54 and 12; what
+  // survives is the set that carries no separator to cut at, fixed in the copy itself.
+  //
+  // Built into a COPY, never assigned back onto `topic.copy`: an untranslated language falls back
+  // to `topic.copy.en`, so writing through the reference would clamp the English original for
+  // every other caller too.
+  const metaTitle = clampTitle(copy.metaTitle);
   // The visibility leads compute their kilometres inline (`Math.round(v / 100) / 10`), and JS
   // number-to-string is locale-INDEPENDENT: every language printed "17.9 km", including the ones
   // that write a comma. Rewriting all ~660 templates to thread a formatter through would touch
@@ -8858,8 +8874,8 @@ export function bundeslandCopy(topic: BundeslandTopic, lang: string): Bundesland
   // language is already known. Only digit-dot-digit is touched, so ordinals ("1."), abbreviations
   // and URLs inside a lead are left alone.
   const sep = decimalSep(lang);
-  if (sep === ".") return copy;
-  return { ...copy, lead: (d) => copy.lead(d).replace(/(\d)\.(\d)/g, `$1${sep}$2`) };
+  if (sep === ".") return metaTitle === copy.metaTitle ? copy : { ...copy, metaTitle };
+  return { ...copy, metaTitle, lead: (d) => copy.lead(d).replace(/(\d)\.(\d)/g, `$1${sep}$2`) };
 }
 
 /** The non-English locales a topic authors natively (order = declaration order). These get a real

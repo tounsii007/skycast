@@ -10,7 +10,7 @@
   "air-quality-bosnia-herzegovina": {
     "title": "Calitatea aerului în Bosnia și Herțegovina — AQI live",
     "label": "Bosnia și Herțegovina",
-    "metaTitle": "Aerul cel mai poluat din Bosnia și Herțegovina, live",
+    "metaTitle": "Calitatea aerului în Bosnia și Herțegovina — live",
     "metaDesc": "Clasament live după AQI SUA pentru Bosnia și Herțegovina, unde inversiunile de iarnă din văile Bosnei și Miljackăi decid ce oraș respiră cel mai greu, oră de oră.",
     "leadCity": "Bosnia și Herțegovina are cel mai poluat aer la {city} în această oră — un AQI SUA de {value}. Aerul rece se adună în văile înguste ale țării și le acoperă zile la rând, ținând dedesubt fumul sobelor cu lemne și cărbune, al termocentralelor de la Tuzla și Kakanj și traficul oțelăriilor. Acest tabel listează {count} orașe și se reface la fiecare oră fixă.",
     "leadEmpty": "Inversiunea de la Sarajevo este cea mai cunoscută capcană de aer a țării, însă Zenica, Kakanj, Lukavac și Tuzla măsoară adesea valori mai proaste. De îndată ce raportează senzorii, pagina le clasează după AQI SUA, cu aerul cel mai murdar în frunte."

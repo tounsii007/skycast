@@ -4848,7 +4848,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     "hubMetaTitle": "气候风险概况——各城市气候至 2050 年如何变化",
     "hubMetaDesc": "逐城市的气候变化风险：至 2050 年预估的高温、热带夜、干旱、强降水、制冷与采暖需求、生长季和土壤湿度——基于降尺度 CMIP6 气候模型。",
     "h1": "气候风险概况——{city}，{country}",
-    "metaTitle": "{city}气候风险（至 2050 年）— 高温、干旱与降水展望",
+    "metaTitle": "{city}气候风险（至 2050 年）：高温、干旱与降水展望",
     "metaDesc": "{city}（{country}）的气候到 2050 年预计将如何变化：高温和热带夜趋势、干旱和强降水风险、制冷与采暖需求、生长季和土壤湿度——基于降尺度 CMIP6 气候模型。",
     "summaryLead": "到 2050 年，{city}（{country}）的年均气温预计将升高约 {warming} °C，此为 {b1}–{b2} 年基准期与来自 {model} 的 {f1}–{f2} 年预估相比较的结果。",
     "summaryShifts": " 最明显的变化：{movers}。",

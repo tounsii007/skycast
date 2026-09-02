@@ -250,7 +250,7 @@
   "cold-snap-latvia": {
     "title": "Vague de froid en Lettonie — classement du froid en direct",
     "label": "Lettonie",
-    "metaTitle": "Où fait-il le plus froid en Lettonie ? Classement en direct",
+    "metaTitle": "Vague de froid en Lettonie — classement en direct",
     "metaDesc": "Conçue pour qui suit une vague de froid lettone : un tableau en direct des relevés urbains les plus bas du pays, retrié chaque heure à mesure que les observations arrivent.",
     "leadCity": "À {city}, le mercure se tient à {value} °C, en tête du tableau du froid en Lettonie. Les relevés les plus bas se rassemblent d'ordinaire dans le pays des lacs de Latgale et le long de la vallée de la Gauja, où l'air immobile stagne toute la nuit, alors que la Baltique ouverte adoucit la côte de Courlande. La liste complète des {count} villes est actualisée au début de chaque heure.",
     "leadEmpty": "Le froid letton mord d'ordinaire le plus fort loin de la mer — mais où exactement, à cette heure ? Dès l'arrivée des observations, ce classement aligne Daugavpils, Rēzekne, Valmiera, Riga et Liepāja du plus froid vers le moins froid."
@@ -1266,7 +1266,7 @@
   "heatwave-slovenia": {
     "title": "Canicule en Slovénie — villes les plus chaudes en direct",
     "label": "Slovénie",
-    "metaTitle": "Quelle chaleur en Slovénie ? Le classement des villes en direct",
+    "metaTitle": "Chaleur en Slovénie — les villes les plus chaudes",
     "metaDesc": "La chaleur slovène ville par ville : la plaine du Prekmurje et la basse Save sont d'ordinaire les plus chaudes, les vallées alpines les moins, liste reclassée une fois par heure.",
     "leadCity": "Le pic de chaleur slovène se situe à {city}, avec {value} °C. La bordure pannonienne autour de la Mura et de la Drave se réchauffe la première, et le bassin peu élevé de la Bela krajina, au sud-est, n'est jamais loin derrière ; le tableau ci-dessous couvre les {count} localités les plus chaudes de Slovénie, et son ordre est redessiné chaque heure.",
     "leadEmpty": "En été, l'est pannonien de la Slovénie dépasse d'ordinaire de plusieurs degrés le nord-ouest alpin. Une fois les premiers relevés arrivés, la liste trie Murska Sobota, Ptuj, Novo mesto, Maribor et Ljubljana par température."

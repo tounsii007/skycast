@@ -428,7 +428,9 @@ describe("weatherNewsMetadata — Bundesland topics", () => {
 
   it("uses the state's own copy and advertises only en + de + x-default", async () => {
     const meta = await weatherNewsMetadata("storm-nrw", "en");
-    expect(meta.title).toBe("Storms in North Rhine-Westphalia — the windiest cities live");
+    // Head alone: bundeslandCopy now ends in clampTitle like every other per-view locale accessor,
+    // and "…— the windiest cities live" has no list boundary for the tail to degrade at.
+    expect(meta.title).toBe("Storms in North Rhine-Westphalia");
     expect(meta.robots).toBeUndefined(); // data-backed → indexable
     const langs = (meta.alternates?.languages ?? {}) as Record<string, string>;
     expect(Object.keys(langs).sort()).toEqual(["de", "en", "x-default"]);
@@ -495,7 +497,9 @@ describe("weatherNewsMetadata — Bundesland topics", () => {
     const meta = await weatherNewsMetadata("heatwave-italy", "en");
     expect(meta.title).toBe("Heatwave in Italy — the hottest cities live"); // en param → English metaTitle
     const it = await weatherNewsMetadata("heatwave-italy", "it");
-    expect(it.title).toBe("Ondata di caldo in Italia — le città più calde in diretta"); // /it twin → native (inline)
+    // Clamped: the Italian tail IS a list ("… più calde in diretta"), so it degrades to its first
+    // element rather than vanishing — the graceful case the English titles above cannot reach.
+    expect(it.title).toBe("Ondata di caldo in Italia — le città più calde"); // /it twin → native (inline)
     const langs = (meta.alternates?.languages ?? {}) as Record<string, string>;
     for (const l of ["it", "es", "pt", "en", "x-default"]) expect(Object.keys(langs)).toContain(l);
     expect(langs.it).toContain("/it/weather-news/heatwave-italy");
@@ -577,7 +581,7 @@ describe("weatherNewsMetadata — Bundesland topics", () => {
 
   it("uses the AQI topic's own copy (title mentions AQI, not temperature)", async () => {
     const meta = await weatherNewsMetadata("air-quality-china", "en");
-    expect(meta.title).toBe("Air quality in China — the most polluted cities live");
+    expect(meta.title).toBe("Air quality in China"); // clamped to the head; still names the topic
   });
 
   it("advertises the cold-snap topics with their inline natives (Sweden en+sv, Canada en+fr, USA en)", async () => {
@@ -631,7 +635,7 @@ describe("weatherNewsMetadata — Bundesland topics", () => {
   it("advertises the new-vertical topics (sea Spain en+es, sea Greece en+el, sunshine Egypt en+ar)", async () => {
     const es = await weatherNewsMetadata("sea-temperature-spain", "en");
     expect(Object.keys((es.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(newsCluster("sea-temperature-spain", "es"));
-    expect(es.title).toBe("Sea temperature in Spain — the warmest bathing water live");
+    expect(es.title).toBe("Sea temperature in Spain"); // clamped to the head
     const gr = await weatherNewsMetadata("sea-temperature-greece", "en");
     expect(Object.keys((gr.alternates?.languages ?? {}) as Record<string, string>).sort()).toEqual(newsCluster("sea-temperature-greece", "el"));
     const eg = await weatherNewsMetadata("sunshine-hours-egypt", "en");

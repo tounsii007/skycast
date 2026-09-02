@@ -10,7 +10,7 @@
   "air-quality-bosnia-herzegovina": {
     "title": "Luftqualität in Bosnien und Herzegowina — Live-AQI",
     "label": "Bosnien und Herzegowina",
-    "metaTitle": "Wo in Bosnien und Herzegowina die Luft am schlechtesten ist",
+    "metaTitle": "Luftqualität in Bosnien-Herzegowina — US-AQI live",
     "metaDesc": "Ein Live-US-AQI-Ranking für Bosnien und Herzegowina, wo Winterinversionen in den Tälern von Bosna und Miljacka entscheiden, welche Stadt am schlechtesten atmet.",
     "leadCity": "Die schlechteste Luft in Bosnien und Herzegowina wird in dieser Stunde in {city} gemessen — ein US-AQI von {value}. Kalte Luft sammelt sich in den engen Tälern des Landes und deckelt sie tagelang; darunter bleiben der Rauch aus Holz- und Kohleöfen, die Kraftwerke von Tuzla und Kakanj und der Verkehr der Stahlwerke gefangen. Diese Tabelle listet {count} Städte und wird zur vollen Stunde neu aufgebaut.",
     "leadEmpty": "Die Inversion über Sarajevo ist die bekannteste Luftfalle des Landes, doch Zenica, Kakanj, Lukavac und Tuzla messen oft schlechter. Sobald die Sensoren melden, ordnet diese Seite sie nach US-AQI, die schmutzigste Luft oben."

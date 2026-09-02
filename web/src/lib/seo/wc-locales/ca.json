@@ -1346,7 +1346,7 @@
   "heatwave-tanzania": {
     "title": "Onada de calor a Tanzània — Temperatures en directe",
     "label": "Tanzània",
-    "metaTitle": "Les ciutats més caloroses de Tanzània ara mateix",
+    "metaTitle": "Calor a Tanzània — les ciutats més caloroses",
     "metaDesc": "Rànquing de temperatura en directe de les ciutats més grans de Tanzània: on és més punyent la calor, de l'estepa Massai a les terres baixes del Rufiji, cada hora.",
     "leadCity": "Enlloc de Tanzània no fa més calor que a {city} en aquest moment, amb {value} °C. De la humida costa suahili, on el monsó kaskazi reté la calor, fins a l'altiplà sec de Dodoma i Singida i la riba baixa del llac Tanganyika, aquest rànquing en directe segueix les {count} ciutats més caloroses del país hora rere hora.",
     "leadEmpty": "La costa o l'altiplà central: on mossega més fort la calor de Tanzània? Quan arribin les primeres lectures, aquest rànquing ordenarà Dar es Salaam, Dodoma, Tabora, Kigoma i Mtwara per temperatura de l'aire."

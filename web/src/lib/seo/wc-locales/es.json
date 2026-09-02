@@ -10,7 +10,7 @@
   "air-quality-bosnia-herzegovina": {
     "title": "Calidad del aire en Bosnia y Herzegovina — ICA en directo",
     "label": "Bosnia y Herzegovina",
-    "metaTitle": "El peor aire de Bosnia y Herzegovina, en directo",
+    "metaTitle": "Calidad del aire en Bosnia y Herzegovina — ICA",
     "metaDesc": "El ICA de EE. UU. en directo para Bosnia y Herzegovina, donde las inversiones invernales de los valles del Bosna y el Miljacka deciden quién respira peor, hora a hora.",
     "leadCity": "Bosnia y Herzegovina respira su peor aire en {city} en esta hora: un ICA de EE. UU. de {value}. El aire frío se embalsa en los valles estrechos del país y los tapona durante días, atrapando debajo el humo de las estufas de leña y carbón, el de las centrales de Tuzla y Kakanj y el tráfico de las acerías. Esta tabla recoge {count} ciudades y se rehace cada hora en punto.",
     "leadEmpty": "La inversión de Sarajevo es la trampa de aire más conocida del país, pero Zenica, Kakanj, Lukavac y Tuzla miden a menudo cifras peores. En cuanto informen los sensores, esta página las ordenará por ICA de EE. UU., con el aire más sucio arriba."
@@ -98,7 +98,7 @@
   "air-quality-north-macedonia": {
     "title": "Calidad del aire en Macedonia del Norte — ICA en directo",
     "label": "Macedonia del Norte",
-    "metaTitle": "Calidad del aire en Macedonia del Norte, hora a hora",
+    "metaTitle": "Calidad del aire en Macedonia del Norte — ICA",
     "metaDesc": "Estufas de leña, un parque automovilístico viejo y la quema de lignito marcan el aire invernal de Macedonia del Norte: ciudades ordenadas por ICA, cada hora.",
     "leadCity": "Donde las montañas se cierran, el aire deja de moverse: {city} marca ahora un ICA de EE. UU. de {value}, el más alto de Macedonia del Norte. La cuenca de Skopie, el valle de Polog en Tetovo y la llanura de Pelagonia funcionan como cuencos y retienen el humo de un día quieto de invierno. Aquí se comparan {count} ciudades, y cada hora nueva reinicia el orden.",
     "leadEmpty": "Entre noviembre y febrero, Tetovo, Skopie, Bitola, Kičevo y Kumanovo se intercambian los primeros puestos de la tabla de esmog del país. Cuando lleguen las primeras mediciones, esta página las ordenará por ICA de EE. UU."
@@ -1338,7 +1338,7 @@
   "heatwave-tanzania": {
     "title": "Ola de calor en Tanzania — Temperaturas en directo",
     "label": "Tanzania",
-    "metaTitle": "Las ciudades más calurosas de Tanzania en directo",
+    "metaTitle": "Calor en Tanzania — las ciudades más calurosas",
     "metaDesc": "Ranking de temperatura en directo de las mayores ciudades de Tanzania: dónde aprieta más el calor, de la estepa masái a las tierras bajas del Rufiji, actualizado cada hora.",
     "leadCity": "En ningún punto de Tanzania hace más calor que en {city} en este momento, con {value} °C. De la húmeda costa suajili, donde el monzón kaskazi retiene el bochorno, a la meseta seca de Dodoma y Singida y a la orilla baja del lago Tanganica, este ranking en directo sigue las {count} ciudades más calurosas del país hora a hora.",
     "leadEmpty": "¿Muerde más el calor en la costa de Tanzania o en la meseta central? En cuanto lleguen las primeras mediciones, este ranking ordenará Dar es Salaam, Dodoma, Tabora, Kigoma y Mtwara por temperatura del aire."
@@ -1466,7 +1466,7 @@
   "heavy-rain-cameroon": {
     "title": "Aguaceros en Camerún — Ranking de lluvia en directo",
     "label": "Camerún",
-    "metaTitle": "Las ciudades más lluviosas de Camerún, en directo",
+    "metaTitle": "Lluvias intensas en Camerún — dónde más llueve",
     "metaDesc": "Ranking de lluvia en directo para Camerún: el cinturón forestal del sur, las tierras altas bamileke y el Sahel del extremo norte en torno a Maroua, con actualización cada hora.",
     "leadCity": "La lluvia se acumula sobre {city} más deprisa que en ningún otro punto de Camerún, con {value} mm previstos para las próximas dos horas. El aire monzónico del golfo de Guinea amontona la lluvia contra la vertiente marítima del monte Camerún, mientras las tormentas recorren la meseta de Adamaua y el valle del Benue. Las {count} ciudades de aquí se reordenan cada hora.",
     "leadEmpty": "¿Dónde llueve con más fuerza en Camerún a esta hora? En cuanto la previsión inmediata tenga cifras, esta página ordenará Duala, Kribi, Bamenda, Yaundé y Ngaoundéré por los milímetros que vienen."
