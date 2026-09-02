@@ -11,6 +11,12 @@ import { resolve } from "node:path";
  * set below what it is meant to brake. The price is stated in nginx.conf itself: under load, real
  * visitors are turned away too.
  *
+ * SINCE 02.09.2026 the RATE brake is applied at no location — one shared bucket turned real
+ * visitors away, so the long-running-crawler cap (zone=longbot) took its place and the zone was
+ * left declared as the fast way back. The exempt list is load-bearing regardless: the same
+ * $globalhtml_key keys `limit_conn globalconn`, which IS live at both content locations. The
+ * paragraph above therefore describes what the zone does WHEN APPLIED, not what it does today.
+ *
  * That makes the exempt list load-bearing in both directions, and this file pins both.
  *
  * ── WHO MUST BE IN IT ─────────────────────────────────────────────────────────────────────────
@@ -64,6 +70,19 @@ const exemptDirectives = (): string[] =>
     .map((l) => l.replace(/#.*$/, "").trim())
     .filter((l) => /^[0-9a-f].*;$/i.test(l));
 
+/**
+ * The same idea for the whole file: configuration with every comment removed.
+ *
+ * nginx.conf documents its own switches by QUOTING the directive that would flip them, so any
+ * count taken over the raw text counts the documentation too. Ask what the server does, not what
+ * the file says about it.
+ */
+const directives = (text: string): string =>
+  text
+    .split("\n")
+    .map((l) => l.replace(/#.*$/, ""))
+    .join("\n");
+
 describe("the global HTML brake still exists at all", () => {
   it("the zone is declared, and its key is the shared constant", () => {
     // A per-IP key here would look like a rate limit and brake nothing: the 30.08. flood came from
@@ -72,10 +91,31 @@ describe("the global HTML brake still exists at all", () => {
     expect(CONF).toMatch(/map \$rl_exempt \$globalhtml_key \{/);
   });
 
-  it("it is actually applied at the content locations, not just declared", () => {
-    // Declaring a zone nobody uses is the silent version of switching the brake off.
-    const applied = CONF.match(/limit_req zone=globalhtml burst=\d+ nodelay;/g) ?? [];
-    expect(applied.length, "the brake must stay on BOTH content locations").toBe(2);
+  it("is applied at BOTH content locations or at neither — never at one", () => {
+    // Since 02.09.2026 the rate brake is applied NOWHERE: it was one shared bucket and turned real
+    // visitors away, so it was replaced by the long-running-crawler cap (zone=longbot). The zone
+    // stays declared on purpose — nginx.conf calls it the fastest way back, by re-commenting the
+    // two lines in. So "applied twice" is no longer the invariant; SYMMETRY is. One location
+    // braked and the other not is the state nobody intends and nobody would notice.
+    //
+    // Counted over the comment-stripped config. The raw text carries the directive inside the
+    // prose that explains how to switch it back on, and matching that was what made this
+    // assertion read 1 — the same trap this file's header documents for the exempt block.
+    const applied = directives(CONF).match(/limit_req zone=globalhtml burst=\d+ nodelay;/g) ?? [];
+    expect(applied.length, "the brake must be on both content locations or on neither").not.toBe(1);
+  });
+
+  it("keeps the zone declared, so the brake can be switched back on", () => {
+    expect(CONF).toMatch(/limit_req_zone \$globalhtml_key zone=globalhtml:\d+m rate=\d+r\/s;/);
+  });
+
+  it("still spends the exempt key on the connection cap, which IS applied", () => {
+    // The exempt list stays load-bearing even with the rate brake off: the same $globalhtml_key
+    // keys limit_conn, and that one is live at both content locations. If this ever reaches zero,
+    // the whole geo block above is dead weight and the file's premise needs revisiting.
+    expect(CONF).toMatch(/limit_conn_zone \$globalhtml_key zone=globalconn:\d+m;/);
+    const conn = directives(CONF).match(/limit_conn globalconn \d+;/g) ?? [];
+    expect(conn.length, "limit_conn globalconn is applied at the content locations").toBe(2);
   });
 });
 

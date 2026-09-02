@@ -9,6 +9,1383 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.24.79 — 2026-09-02
+
+- Fixed: **test:** die HTML-Bremse ist bewusst aus — der Test zaehlte den Kommentar (512217b)
+
+## v1.24.78 — 2026-09-02
+
+- Added: **seo:** die Stadtseite verlinkt ihre Flughaefen — Chicago hatte O'Hare nicht (ee4b8d8)
+
+## v1.24.77 — 2026-09-02
+
+- Fixed: **seo:** der Titel-Clamp lief auf 10.601 Ganzland-Titeln nie (40114a8)
+
+## v1.24.76 — 2026-09-02
+
+- Changed: **edge:** Google bekommt keine Zone mehr zu sehen — auch nicht die, die nie gebunden haben (3fd7ffc)
+
+## v1.24.75 — 2026-09-02
+
+- Added: **airports:** alle 103 Flughafenprofile jetzt in 34 Sprachen — Tranche 4 (584748a)
+
+## v1.24.74 — 2026-09-02
+
+- Changed: **edge:** fuenf KI-Crawler bekommen eine Bremse statt einer Tuer (723b000)
+
+## v1.24.73 — 2026-09-02
+
+- Changed: **edge:** 180 MB Zustand jede Minute, um 300 Schluessel zu beobachten (0033dfc)
+
+## v1.24.72 — 2026-09-02
+
+- Changed: **edge:** die Crawler-Map im Repo haette den naechsten Deploy blockiert (fb4e585)
+
+## v1.24.71 — 2026-09-02
+
+- Changed: **edge:** die Notbremse traf 615 Besucher, der neue Deckel misst Dauer statt Rate (bbd1285)
+
+## v1.24.70 — 2026-09-02
+
+- Docs: **cache:** 592x zu gross fuer das, was zwei Ansichten daraus lesen (5fc8164)
+
+## v1.24.69 — 2026-09-02
+
+- Performance: **ui:** eine Chip-Klasse statt 182 Zeichen — 625 KB Rohbytes weniger auf der schwersten Seite (dc5333b)
+
+## v1.24.68 — 2026-09-02
+
+- Fixed: **l10n:** vier tuerkische Apostrophe, die im eigenen Satz widerlegt werden (77b1421)
+
+## v1.24.67 — 2026-09-02
+
+- Added: **airports:** 50 weitere Flughafenprofile in 33 Sprachen — 544 Beanstandungen aus der Gegenpruefung (0b5e91b)
+
+## v1.24.66 — 2026-09-02
+
+- Fixed: **airports:** das Regions-Etikett fehlte genau dort, wo man die Zwillinge nebeneinander sieht (a301cb8)
+
+## v1.24.65 — 2026-09-02
+
+- Fixed: **seo:** 100 % der spanischen Flughafentitel wurden abgeschnitten — und 16 Sprachen konnten es nicht merken (c8a6299)
+
+## v1.24.64 — 2026-09-02
+
+- Fixed: **airports:** zwei Seiten hiessen „Flughafen Austin" — jetzt sagt jede, welcher (150f9d1)
+
+## v1.24.63 — 2026-09-02
+
+- Added: **obs+warm:** welche Sprache fuer welchen Link und welche Ansicht — und die kalte Haelfte waermen (3973e18)
+
+## v1.24.62 — 2026-09-02
+
+- Fixed: **airports:** 214 Flughaefen holten ihr Wetter am falschen Punkt — und 96 Umzuege leiteten nie um (9b5b0ab)
+
+## v1.24.61 — 2026-09-02
+
+- Fixed: **l10n:** „40 C" — der Waechter prueft das fehlende Leerzeichen, nicht das fehlende Zeichen (5cf0d88)
+
+## v1.24.60 — 2026-09-02
+
+- Added: **airports:** die 30 groessten Flughaefen erklaeren ihr Wetter in 33 Sprachen (3494d62)
+
+## v1.24.59 — 2026-09-02
+
+- Fixed: **airports:** „Sea–Cuxhaven" — das Gattungswort sass auch am ANFANG (d83c25b)
+
+## v1.24.58 — 2026-09-02
+
+- Fixed: **og:** die Nachrichten-Karte hiess auf allen 34 Sprachen „Weather news" (a07154a)
+
+## v1.24.57 — 2026-09-02
+
+- Fixed: **og:** der Alt-Text der Outdoor-Karte war auf 33 Sprachen englisch (c7fb3b3)
+
+## v1.24.56 — 2026-09-02
+
+- Docs: **cache:** der Reflex war Aufraeumen, die Messung sagt das Gegenteil (963d99d)
+
+## 2026-09-02 (pre-versioning) — 2026-09-02
+
+- Maintenance: **version:** 1.24.55 — 1.24.54 war parallel doppelt vergeben (42854a5)
+
+## v1.24.54 — 2026-09-02
+
+- Fixed: **og:** die Teilen-Karte sagte „Germany" auf der deutschen Seite (5f84446)
+- Fixed: **resolve:** die Wiederholung verdreifachte die Last, die sie ueberleben sollte (cb8b5a8)
+
+## v1.24.53 — 2026-09-02
+
+- Changed: **edge:** Deckel auf gleichzeitige Renderings — die Rate war nie das Problem (ac15e36)
+
+## v1.24.52 — 2026-09-02
+
+- Fixed: **airports:** „Alessandria Air" war der Rest von „Alessandria Airport" (ba749f2)
+
+## v1.24.51 — 2026-09-02
+
+- Fixed: **seo:** elf Sprachen stellen den Flughafen im Titel nach vorn — 64 auf 26 Zeichen (6bf04db)
+
+## v1.24.50 — 2026-09-02
+
+- Fixed: **seo,perf:** 8.606 lettische Flughafenseiten trugen denselben Titel (0b1fd30)
+
+## v1.24.49 — 2026-09-02
+
+- Added: **airports:** 103 Flughaefen bekommen einen Absatz ueber IHR Wetter (93ea2f3)
+
+## v1.24.48 — 2026-09-02
+
+- Changed: **edge:** burst 20 war kleiner als ein einziger Seitenaufruf (be65e28)
+
+## v1.24.47 — 2026-09-02
+
+- Changed: **edge:** der eigene Warmer hielt ein Drittel der Notbremse und verdraengte Crawler (ff4a205)
+
+## v1.24.46 — 2026-09-02
+
+- Fixed: **airports:** Chicago O'Hare lag auf /kord und hiess „Chicago" — 90 URLs umgezogen (41d70f4)
+
+## v1.24.45 — 2026-09-01
+
+- Fixed: **airports:** 41 Namen brachen am Apostroph ab — Kinshasa hiess „djili" (0fa9e00)
+
+## v1.24.44 — 2026-09-01
+
+- Fixed: **airports:** QIZ ist eine Airbase, kein Flughafen — und mit ihr 702 weitere (92478b2)
+
+## v1.24.43 — 2026-09-01
+
+- Fixed: **seo:** den IndexNow-Schluessel auch dort ausliefern, wo die Uebermittler ihn suchen (ab25725)
+
+## v1.24.42 — 2026-09-01
+
+- Tests: **a11y:** pruefen, ob der alt-Text wirklich im DOM ankommt — nicht nur im Quelltext (f601981)
+
+## v1.24.41 — 2026-09-01
+
+- Fixed: **analytics:** unsere eigenen CWV-Zahlen beschrieben den Crawler, nicht die Besucher (bec5c71)
+
+## v1.24.40 — 2026-09-01
+
+- Fixed: **seo:** der IndexNow-Schluessel war unkonfigurierbar — der 404 lag im Image (cfd79a5)
+
+## v1.24.39 — 2026-09-01
+
+- Changed: **flags:** die Flagge sagt das Land — auf einem Chip, der nur die Stadt zeigt (1a5f5d7)
+
+## v1.24.38 — 2026-09-01
+
+- Fixed: **resolve:** die groesste Route der Site loeste ohne Retry auf (54aacfd)
+
+## v1.24.37 — 2026-09-01
+
+- Fixed: **seo:** eine Nachbarschaft in Tokio verdeckte eine ganze Praefektur (09541e4)
+
+## v1.24.35 — 2026-09-01
+
+- Fixed: **seo:** ein fehlgeschlagener Abruf ist keine duenne Seite (d40145b)
+- Changed: **db:** Postgres 1 -\> 2 Kerne festschreiben; live gesetzt, Wirkung ungemessen (f414e65)
+
+## v1.24.34 — 2026-09-01
+
+- Fixed: **seo:** der Titel-Clamp lief auf der Vorlage, nicht auf dem fertigen Titel (58babcc)
+
+## v1.24.33 — 2026-09-01
+
+- Fixed: **seo:** der Spitzname einer Grossstadt schlug den Namen einer Hauptstadt (84aef3e)
+
+## v1.24.32 — 2026-09-01
+
+- Fixed: **seo:** die Startseite teilte sich ohne Bild — als einzige Seite der Site (bbb4279)
+
+## v1.24.31 — 2026-09-01
+
+- Changed: **edge:** Notbremse 25r/s -\> 8r/s, sie lag ueber dem, was sie bremsen sollte (7fac847)
+
+## v1.24.30 — 2026-09-01
+
+- Changed: **edge:** globale Notbremse fuer HTML — 211.209 Adressen in 8,5 Stunden (af3b0b8)
+
+## v1.24.29 — 2026-09-01
+
+- Changed: **db:** JDBC-Pool 24 -\> 40, nachdem 27.132 IPs in einer Stunde 4.072 Fehlerseiten erzeugt haben (9ebf839)
+
+## v1.24.28 — 2026-08-31
+
+- Fixed: **tools:** der Sitemap-Prüfer las nur den \<head\> und meldete 28 Seiten falsch (cef22fb)
+
+## v1.24.27 — 2026-08-31
+
+- Performance: **seo:** /beach-weather von 2,97 MB auf 1,91 MB — unter das 2-MB-Crawl-Limit (a1691fc)
+
+## v1.24.26 — 2026-08-31
+
+- Fixed: **seo:** eine kanonische URL muss auf die Seite zurueckfuehren, die sie nennt (8cea11d)
+
+## v1.24.25 — 2026-08-31
+
+- Changed: **sitemap:** ein Filter am Ausgang statt 98 Einzelfixes — und ein Messwerkzeug fuer den Rest (5fb3f12)
+
+## v1.24.24 — 2026-08-31
+
+- Fixed: **seo:** dreissig Laender hatten zwei Slugs — ab jetzt einen, der andere 301t (bb17ca5)
+
+## v1.24.23 — 2026-08-31
+
+- Fixed: **seo:** die fuenf "H1 fehlt"-Seiten hatten eine H1 — sie stand hinter einem Inline-SVG (e845b86)
+
+## v1.24.22 — 2026-08-31
+
+- Fixed: **outlook:** die meistverlinkte Seite der Site hat sich selbst aus dem Index geschrieben (405b582)
+
+## v1.24.21 — 2026-08-31
+
+- Fixed: **alerts:** die zwei Gewitterwarnungen waren nicht übersetzt, sondern zweimal gerechnet (3d7d766)
+
+## v1.24.20 — 2026-08-31
+
+- Added: **topbar:** fünf Knöpfe werden ein Menü — und die Kopfleiste 40 px flacher (e026895)
+
+## v1.24.19 — 2026-08-31
+
+- Fixed: **regions:** 57 Region-Hubs waren unerreichbar, weil das LAND umgeschrieben wird (c17dbc3)
+
+## v1.24.18 — 2026-08-31
+
+- Fixed: **views:** die letzten drei Doppelungen, und „in deiner Nähe" auch am Strand (d86cd16)
+
+## v1.24.17 — 2026-08-31
+
+- Changed: **views:** der Glas-Weichzeichner war app-weit tot, 747 Kontrastfehler → 0 (e162777)
+
+## v1.24.16 — 2026-08-31
+
+- Fixed: **search:** „Marb" in Marburg fand alles ausser Marburg (3d2424d)
+
+## v1.24.15 — 2026-08-31
+
+- Changed: **ram:** 384M von postgres an die zwei Frontends, Heap 1152 -\> 1344 (3d2707a)
+
+## v1.24.14 — 2026-08-31
+
+- Maintenance: **ahrefs:** der Ahrefs-Key war nur zur Laufzeit setzbar — also gar nicht (a26b193)
+
+## v1.24.13 — 2026-08-30
+
+- Changed: **warmer:** 2.500 Requests in drei Minuten, dann vierzehn Minuten Stille (67f2129)
+
+## v1.24.12 — 2026-08-30
+
+- Fixed: **l10n:** zehn Sprachen standen noch auf 15 — mein Sweep zaehlte Woerter statt Ziffern (13979c2)
+
+## v1.24.11 — 2026-08-30
+
+- Changed: **l10n:** 152 Horizont-Angaben auf 16 nachgezogen + der Waechter, der gefehlt hat (e25daa6)
+
+## v1.24.10 — 2026-08-30
+
+- Fixed: **forecast:** die Seite versprach 16 Tage und holte 15 (5ccd124)
+
+## v1.24.9 — 2026-08-30
+
+- Changed: **weathervio:** UV hatte drei Skalen und die Homepage-Titel keine Keywords (727f0b7)
+
+## v1.24.8 — 2026-08-30
+
+- Changed: **ahrefs:** auch die Drossel faellt — fuenfte Stelle, plus Ratsche gegen den Rueckfall (79a53d6)
+
+## v1.24.7 — 2026-08-30
+
+- Added: **analytics:** Ahrefs Web Analytics auf der gesamten oeffentlichen Flaeche (2207a30)
+
+## v1.24.6 — 2026-08-30
+
+- Changed: **ahrefs:** freigegeben — 403, robots.txt, IP-Bereiche und Drossel in einem Zug (51087ef)
+
+## v1.24.5 — 2026-08-30
+
+- Changed: **applebot:** gesperrt — 403 und Disallow, beide Haelften zugleich (b5d2f20)
+
+## 2026-08-30 (pre-versioning) — 2026-08-30
+
+- Changed: Merge origin/main — Waechter-Konflikt aufgeloest: ihre Logik, mein Zwischenspeicher (e6c81ee)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/ansichten-aufmerksamkeit-cbb7a1 (6be8e15)
+
+## v1.24.4 — 2026-08-30
+
+- Tests: **seo:** drei rote Tests — ein echter Befund und zwei Waechter, die an der Maschinenlast scheiterten (73a7a79)
+
+## v1.24.3 — 2026-08-30
+
+- Changed: **edge:** der Sitemap-Cache ignorierte die TTL, die er beachten sollte — und das Log verschweigt die Query (67fdc0b)
+
+## v1.24.2 — 2026-08-30
+
+- Performance: **slug:** slugify laeuft in EINEM Durchlauf statt 24 — und die Tabelle bleibt, wie sie war (9e73cf9)
+
+## v1.24.1 — 2026-08-30
+
+- Changed: **canonical:** jede ausgelieferte URL kommt aus dem aufgeloesten Ort, nicht aus dem Anfragepfad (b4f6ad2)
+
+## v1.24.0 — 2026-08-30
+
+- Fixed: **ski:** 29 Saetze aus v1.23.88 ersetzt — sieben davon waren falsch (be91e43)
+
+## v1.23.99 — 2026-08-30
+
+- Changed: **engines:** dritte Fassung der Saetze — 18 von 18 bestehen jetzt (8d642ed)
+
+## v1.23.98 — 2026-08-30
+
+- Maintenance: v1.23.98 — zwei Commits hatten beide 1.23.97 beansprucht (f27e253)
+
+## v1.23.97 — 2026-08-30
+
+- Changed: **ski:** 44 faktengepruefte Resorts — 71 auf 115 von 546 (0038f9a)
+- Fixed: **routes:** 121 Regionen hatten keine Seite — eine aehnlich heissende Stadt hatte ihre URL (514e2af)
+
+## v1.23.96 — 2026-08-30
+
+- Docs: **climate:** der Kopf trug noch den Satz, der die load-Familie zu Fall gebracht hat (668ec07)
+
+## v1.23.95 — 2026-08-30
+
+- Fixed: **climate:** die load-Familie las eine Jahr-bis-heute-Zahl als Jahreswert (e163a8e)
+
+## v1.23.94 — 2026-08-30
+
+- Changed: **applebot:** 30r/m -\> 15r/m, und die Messung, die sagt warum das Google nicht mehr bringt (c00b173)
+
+## v1.23.93 — 2026-08-29
+
+- Fixed: **seo:** beide Fakten-Engines abgeschaltet — 15 von 21 Saetzen mit falscher Physik (2304bb6)
+
+## v1.23.92 — 2026-08-29
+
+- Fixed: **climate:** "100 % der Last" neben der Zahl der anderen Seite (92ba9f2)
+
+## v1.23.91 — 2026-08-29
+
+- Tests: **seo:** der Ski-Laengenwaechter prueft 4 von 34 Sprachen — und zwar die falschen (2227efa)
+
+## v1.23.90 — 2026-08-29
+
+- Changed: **dupes:** Fakten-Engines fuer /climate und /weather — Nr. 10 und 11 (0ecfdad)
+
+## v1.23.89 — 2026-08-29
+
+- Docs: **seo:** drei Kommentare, die in die falsche Richtung zeigten (6556420)
+
+## v1.23.88 — 2026-08-29
+
+- Changed: **ski:** 63 Resorts bekommen handgeschriebene Lead-Saetze in 34 Sprachen (998a93c)
+
+## v1.23.87 — 2026-08-29
+
+- Fixed: **l10n:** zwei FAQ-Antworten beschrieben Panels, die /climate nie rendert (51232b5)
+
+## v1.23.86 — 2026-08-29
+
+- Changed: **compare:** 59 Slugs trugen die halbe Flaeche — Register auf 229 verbreitert und gedeckelt (693a70c)
+
+## v1.23.85 — 2026-08-29
+
+- Changed: **dupes:** /uv-index bekommt eine Fakten-Engine — und die Ratsche ihre drei blinden Flecken (8ceb9ec)
+
+## v1.23.84 — 2026-08-29
+
+- Fixed: **seo:** drei Vertikalen erklaerten den ANGEFRAGTEN Slug zum Canonical, nicht den aufgeloesten Ort (27d5aed)
+
+## v1.23.83 — 2026-08-29
+
+- Changed: **dupes:** /solar-weather bekommt eine Fakten-Engine — die Form des Jahres statt noch einer Kennzahl (52027a0)
+
+## v1.23.82 — 2026-08-29
+
+- Changed: **dupes:** /mountain-weather bekommt eine Fakten-Engine — und eine Familie bleibt bewusst einseitig (9cf77d3)
+
+## v1.23.81 — 2026-08-29
+
+- Changed: **dupes:** /rain-nowcast bekommt eine Fakten-Engine — mit drei Wortlisten gegen die eigene Falle (df88378)
+
+## v1.23.80 — 2026-08-29
+
+- Changed: **dupes:** /heat-stress bekommt eine Fakten-Engine — und muss dabei zwei FAQ-Antworten ausweichen (ad360eb)
+
+## v1.23.79 — 2026-08-29
+
+- Changed: **dupes:** /fire-weather bekommt eine Fakten-Engine — 78 % der Seite standen wortgleich auf jeder anderen (98a6ccc)
+
+## v1.23.78 — 2026-08-29
+
+- Changed: **regionen:** null offen — alle 3.540 Regionen in allen neun Schriften (76f18e0)
+
+## v1.23.77 — 2026-08-29
+
+- Changed: **dupes:** /farming-weather bekommt eine Fakten-Engine — 79 % der Seite standen wortgleich auf jeder anderen (6379fc3)
+
+## v1.23.76 — 2026-08-29
+
+- Changed: **sitemap:** der taegliche lastmod galt fuer alle 128k Stadt-URLs — jetzt nur noch fuer die Top-Staedte (6e0e958)
+
+## v1.23.75 — 2026-08-29
+
+- Changed: **regionen:** 285 Regionen in neun Schriften — und "Department" faellt endlich weg (60d0b15)
+
+## v1.23.74 — 2026-08-29
+
+- Changed: **regionen:** Puerto Rico, Indonesien, Afghanistan, Dominikanische Republik (b6db90d)
+
+## v1.23.73 — 2026-08-29
+
+- Changed: **regionen:** Malta, Montenegro, Moldau, Aserbaidschan, Nordmazedonien (0d7dda8)
+
+## v1.23.72 — 2026-08-29
+
+- Changed: **regionen:** der arabische Block und Iran — alle Laender mit eigener Sprache fertig (862a4dc)
+
+## v1.23.71 — 2026-08-29
+
+- Performance: **guard:** der Site-Klausel-Waechter las den Locale-Korpus 16-mal — Timeout im Volllauf (40e694c)
+
+## v1.23.70 — 2026-08-29
+
+- Changed: **regionen:** Slowenien, Lettland, Bulgarien, Estland, Litauen, Island, Ungarn (ccd7982)
+
+## v1.23.69 — 2026-08-29
+
+- Fixed: **places:** ein abgelehnter Ortspfad antwortete 500 statt 404 (7372757)
+
+## v1.23.68 — 2026-08-28
+
+- Fixed: **event:** die Klimatologie fragte das ERA5-Archiv nach der Zukunft — 400 auf jeder umgerollten Event-Seite (03ccede)
+
+## v1.23.67 — 2026-08-28
+
+- Fixed: **climate:** /climate und /climate-risk hingen noch am blanken Store-Lookup — 404 trotz Fix (f4828ef)
+
+## v1.23.66 — 2026-08-28
+
+- Performance: **isr:** jedes Seiten-Byte wurde als Dezimalzahl in Redis gelegt — 10x zu gross, 279 ms pro Schreibvorgang (d7cd4d4)
+
+## v1.23.65 — 2026-08-28
+
+- Changed: **api:** die JVM als PID 1 hat die Healthcheck-Waisen nie geerntet — 52 Zombies (3439d82)
+
+## v1.23.64 — 2026-08-28
+
+- Changed: **sitemap:** CMIP6-Projektionen bis 2050 galten als "weekly", zwei Live-Prognosen als "monthly" (e671e87)
+
+## v1.23.63 — 2026-08-28
+
+- Changed: **compare:** die Sitemap bewarb 3.800–5.600 Seiten, die selbst noindex antworten (c8891be)
+
+## v1.23.62 — 2026-08-28
+
+- Changed: **news:** monatlich, Prioritaet 0.6 — fuer Seiten, die es nur gibt, solange das Ereignis laeuft (f909bcb)
+
+## v1.23.61 — 2026-08-28
+
+- Fixed: **sitemap:** nach jedem Deploy war news-0.xml eine Viertelstunde lang 503 (f89b6f1)
+
+## v1.23.60 — 2026-08-28
+
+- Changed: **regionen:** Thailand, Kenia und Kasachstan lueckenlos — 39 vollstaendige Laender (b0e990b)
+
+## v1.23.59 — 2026-08-28
+
+- Changed: **regionen:** acht weitere Laender lueckenlos — TN, HR, VN, CO, GT, PE, NG, DZ (4867511)
+
+## v1.23.58 — 2026-08-28
+
+- Changed: **home:** auf dem Handy stand die Uebersicht nie still — 71 gleichzeitige Animationen (c1bc406)
+
+## v1.23.57 — 2026-08-28
+
+- Changed: **regionen:** alle 28 Kernmaerkte vollstaendig — kein englischer Regionsname mehr in DE, TR, RU, JP, CN, KR, SE, NO, FI … (534def5)
+
+## v1.23.56 — 2026-08-28
+
+- Changed: **regionen:** Chargen 10 und 11 — noch 20.110 Staedte mit englischer Region (70a1c6e)
+
+## v1.23.55 — 2026-08-28
+
+- Changed: **regionen:** Chargen 8 und 9 — noch 24.164 Staedte mit englischer Region (5f52681)
+
+## v1.23.54 — 2026-08-28
+
+- Fixed: **botstats:** eine abgewiesene 429 zaehlte als ausgelieferte Seite (9096f20)
+
+## v1.23.53 — 2026-08-28
+
+- Changed: **regionen:** vier weitere Chargen — noch 29.518 statt 51.081 Staedte mit englischer Region (f1d7a82)
+
+## v1.23.42 — 2026-08-28
+
+- Changed: **crawl:** die drei Auswertungsskripte ins Repo — und warum eins davon nicht mitkommt (1730083)
+- Fixed: **news:** der Cache-Treffer schrieb den last-good-Zeiger nicht mit — die News-Sitemap blieb leer (c57dccd)
+
+## v1.23.51 — 2026-08-27
+
+- Changed: **regionen:** 33.600 Stadtseiten trugen ihre Region auf Englisch im Navigationspfad (1aedfaf)
+
+## v1.23.50 — 2026-08-27
+
+- Changed: **hubs:** auf dem Handy standen zwei Spalten — 16 von 80 Staedtenamen waren abgeschnitten (2bbe7d0)
+
+## v1.23.49 — 2026-08-27
+
+- Docs: **gsc:** Runbook — welche Nicht-indexiert-Kategorie validiert werden darf und welche nie (e4fd60e)
+
+## v1.23.48 — 2026-08-27
+
+- Fixed: **resolve:** der Reise-Pool antwortete VOR dem Store — Amsterdam, Istanbul, Ankara, Hongkong standen auf noindex (1b033c6)
+
+## v1.23.47 — 2026-08-27
+
+- Changed: **proxy:** /en/\<pfad\> war eine zweite, indexierte Kopie der englischen Seite — jetzt 301 (5751679)
+
+## v1.23.46 — 2026-08-27
+
+- Fixed: **jsonld:** CJK-Beschreibungen fielen unter Googles 50-Zeichen-Boden fuer Dataset (4bcb8b4)
+
+## v1.23.45 — 2026-08-27
+
+- Fixed: **resolve:** die zurueckgezogene Dedup-Nummer im Slug 404te — /climate/brondbyvester-2 (1ce2ab8)
+
+## v1.23.44 — 2026-08-27
+
+- Fixed: **compare:** ein Ortsname ohne lateinische Buchstaben baute Links auf "-vs-…" — 500 statt 404 (fe2e6bf)
+
+## v1.23.43 — 2026-08-27
+
+- Changed: **country:** Regionen und Flughaefen standen in jeder Sprache auf Englisch (97a6c06)
+
+## v1.23.41 — 2026-08-27
+
+- Changed: **applebot:** 79 % des Bot-Verkehrs, und Googlebot brauchte doppelt so lange (3ddb8f3)
+
+## v1.23.40 — 2026-08-27
+
+- Changed: **news:** der Warmer las aus der Sitemap, in der die News-Seiten fehlten (b376ba5)
+
+## v1.23.39 — 2026-08-27
+
+- Changed: **sitemap:** zehn Chunks lieferten ein leeres urlset — 36.000 URLs, darunter jede Millionenstadt (81e8025)
+
+## 2026-08-27 (pre-versioning) — 2026-08-27
+
+- Changed: das Audit mass die Produktion, auch wenn man es auf localhost zeigte (20a966f)
+- Changed: die elf Ortssaetze als Menge gepruefet — nicht jeder einzeln, sondern gegeneinander (7bb7961)
+- Changed: heat-stress: die Skala lief von "keine" bis "extrem" — wohin HIER, sagte niemand (dd1b9d0)
+- Changed: das Lineal zaehlte Hub-Texte mit — die stehen auf EINER URL, nicht auf 60.000 (b4b3830)
+- Changed: ein Lineal fuer die Wiederholung, das keinen Deploy braucht — und eine Ratsche (e224094)
+- Changed: "je hoeher der Duenungsanteil, desto sauberer" — und der Anteil fehlte (3999f28)
+- Changed: soaring + river: der Absatz erklaerte den Begriff, die Seite kannte die Zahl (9871b1f)
+- Changed: mountain-weather: die Hoehenstufen waren erklaert, aber nicht beziffert (c035251)
+- Changed: die Wasserbilanz war definiert, aber nicht beziffert (5f28b01)
+- Changed: rain-nowcast: die Antwort sagte "wo verfuegbar" und nie, ob hier (3cfb6db)
+- Changed: die Antwort versprach "wo Satelliten hinreichen" und sagte nie, ob HIER (0c2eab7)
+- Changed: heat-stress: die 35-Grad-Grenze stand da, wie nah dieser Ort ihr kommt nicht (a90cd49)
+- Changed: wind-energy(3/3): die Standort-Saetze in allen 34 Sprachen, Einheiten nach Hausregel (2ce3f9e)
+
+## v1.23.38 — 2026-08-27
+
+- Changed: mountain-Regionen-Hubs: die Faustregel stand da, angewandt hat sie niemand (db0bb56)
+
+## v1.23.37 — 2026-08-27
+
+- Changed: ski-Regionen-Hubs: dieselbe Frage, dieselbe Luecke — und ein Helfer statt zweier (69cc767)
+
+## v1.23.36 — 2026-08-27
+
+- Changed: beach-Regionen-Hubs: "das haengt vom Breitengrad ab" — und nannte ihn nie (e4a5685)
+
+## v1.23.35 — 2026-08-27
+
+- Changed: gerendert nachgemessen: drei der elf Ortssaetze erschienen gar nicht (f6eacc5)
+
+## v1.23.34 — 2026-08-27
+
+- Changed: best-weather: "von der besten zur schlechtesten" — und wie weit das heute ist (12169af)
+
+## v1.23.33 — 2026-08-27
+
+- Changed: **block\_net:** die zwei Cloud-VMs der Tarnflotte fest gesperrt (1782bf7)
+
+## v1.23.32 — 2026-08-27
+
+- Changed: **dupes:** zehn Definitionsabsaetze beantworten jetzt die Frage fuer DIESEN Ort (14ee937)
+
+## v1.23.31 — 2026-08-27
+
+- Changed: **links:** die Nachbarn der Wetter-Seite waren die Stadtteile derselben Stadt (2d3adac)
+
+## 2026-08-26 (pre-versioning) — 2026-08-26
+
+- Changed: wind-energy(2/2): die 62 Woerter ohne Platzhalter beantworten jetzt die Frage fuer DIESEN Standort (3547f4c)
+- Changed: wind-energy(1/2): eine Fakten-Engine fuer den Standort, statt 82 % Text von jeder anderen Seite (965e629)
+- Changed: ein Lineal fuer alle Ansichten — 21 von 29 Familien wiederholen sich staerker als der Vergleich (a0cd62a)
+- Changed: **6/n:** der Wetterzustand stand in der Tabelle und nie im Text (c66db87)
+- Changed: **5/n:** die Methodik-Antwort war 62 Woerter ohne einen einzigen Platzhalter (5847d1b)
+- Changed: **4/n:** die Fakten-Engine in allen 34 Sprachen, plus drei l10n-Fehler, die dabei sichtbar wurden (12419eb)
+- Changed: **3/n:** eine Fakten-Engine auf den Klimanormalen statt der siebten Schablonenvariante (505ab8c)
+- Changed: **2/n:** der Sieger stand viermal auf der Seite, die fuenfte Kernfrage war der Score noch einmal (ff075c5)
+- Changed: **1/n:** die Europa-Liste auf jedem Paar der Erde, ein Seed fuer 30.000 Seiten, eine falsche Sonnenhoehe (0c4fe93)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/localization-quality-review-840aaa (e96aa8e)
+- Changed: Apostroph geradegestellt, mobiler Spiegel nachgezogen, nl-Anrede vereinheitlicht (7a20bdc)
+- Changed: Typografie nach den Regeln, die das Projekt selbst festhaelt (2308b00)
+- Changed: **mobile:** den generierten Sprachspiegel wieder an die Web-Quelle angeglichen (1db76b4)
+- Changed: Hausregeln auf der App-Flaeche durchgesetzt (b63948f)
+
+## v1.23.30 — 2026-08-26
+
+- Changed: **ko:** drei Stimmen fuer denselben Inhalt, jetzt eine (95e38c7)
+
+## v1.23.29 — 2026-08-26
+
+- Changed: **crawler:** Applebot ohne Deckel — und die Zeile, die ihn trotz entfernter Zone weiter drosselte (ead30e5)
+
+## v1.23.28 — 2026-08-26
+
+- Changed: **ja:** die Strand-Blurbs sprachen den Leser an, die Berg-Blurbs nicht (9b6e336)
+
+## v1.23.27 — 2026-08-26
+
+- Changed: **crawler:** Applebot durfte weiter nicht crawlen, obwohl die 403-Sperre seit einer Woche weg war (603ff81)
+
+## v1.23.26 — 2026-08-26
+
+- Changed: **pt,zh:** brasilianische Schreibungen in einer europaeischen Fassung, traditionelle Zeichen in einer vereinfachten (fc76113)
+
+## v1.23.25 — 2026-08-26
+
+- Changed: **en:** eine englische Fassung, und zwar die britische (b2322cf)
+
+## v1.23.24 — 2026-08-26
+
+- Changed: **bundle:** 52 KB gz Locale-Tabellen aus dem Client-Bundle geholt (0994875)
+
+## v1.23.23 — 2026-08-26
+
+- Changed: **7/7:** Endkontrolle, FAQ-Paritaetsgate, v1.23.23 (f1ec71c)
+
+## v1.23.22 — 2026-08-26
+
+- Changed: **surf:** jede Binnenstadt zeigte denselben 266-Woerter-Stumpf (292740f)
+
+## v1.23.21 — 2026-08-26
+
+- Changed: **tr:** der Apostroph zwischen Eigenname und Kasusendung (b8dea76)
+
+## v1.23.20 — 2026-08-26
+
+- Changed: die Einheit im Messfeld, der Abstand vor dem Prozent, der Zirkumflex im Tuerkischen (a43c4ae)
+
+## v1.23.19 — 2026-08-26
+
+- Changed: **hu,ko:** der Klammerartikel vor Namen, Zahlen umgestellt, Partikel vermieden (cf29d66)
+
+## v1.23.18 — 2026-08-26
+
+- Changed: **links:** die 100 Orte um Florenz waren alle Florenz — der Nachbar-Streifen blieb leer (a2c50c0)
+
+## v1.23.17 — 2026-08-26
+
+- Fixed: **ui:** "Ausgezeichnet" schnitt den Gauge-Ring, "Excellent" passte gerade noch (94e1f8c)
+
+## v1.23.16 — 2026-08-26
+
+- Changed: **sitemap:** die Content-Epoche stand 296 Commits lang still (e03d20c)
+
+## v1.23.15 — 2026-08-26
+
+- Changed: **ko:** der fehlende Schlusspunkt in der Event-Meta-Description (ac9985b)
+
+## v1.23.14 — 2026-08-26
+
+- Changed: gerade Anfuehrungszeichen um Beinamen, und Finnisch in die Regeltabelle (d52d226)
+
+## v1.23.13 — 2026-08-26
+
+- Changed: **fr:** das geschuetzte Leerzeichen ueberall, und der Waechter deckt jetzt beide Apps (af12a24)
+
+## v1.23.12 — 2026-08-26
+
+- Changed: ein Waechter fuer die Typografie, damit die Regeln nicht wieder wegdriften (df70655)
+
+## v1.23.11 — 2026-08-26
+
+- Changed: **vi:** fest eingetragener Ortsname statt Platzhalter (c6978bd)
+
+## v1.23.10 — 2026-08-26
+
+- Changed: die Assembler entschaerft — 3.212 gepruefte Werte lagen nur in der Ausgabe (3f309e7)
+
+## v1.23.9 — 2026-08-26
+
+- Changed: die QUELLEN der Assembler, nicht nur ihre Ausgabe (5aa7203)
+
+## v1.23.8 — 2026-08-26
+
+- Changed: **mobile:** der Store-Eintrag und die App-Tabelle nach denselben Hausregeln (97534a0)
+
+## v1.23.7 — 2026-08-26
+
+- Changed: Gedankenstrich, Zitierweise, Homoglyphen — die Hausregeln app-weit (c21fa94)
+
+## v1.23.6 — 2026-08-26
+
+- Changed: Vertipper und Namensformen, die nur ueber die Wortnachbarschaft auffallen (d5662a5)
+
+## v1.23.5 — 2026-08-26
+
+- Changed: **hu:** der bestimmte Artikel vor Namens-Platzhaltern (6448ce1)
+
+## v1.23.4 — 2026-08-26
+
+- Changed: Merge origin/main und zwei Korrekturen am eigenen Sweep (53cbc85)
+
+## v1.23.3 — 2026-08-25
+
+- Changed: **places:** Rom hiess auf Tschechisch "Rome", auf Litauisch und in acht weiteren Sprachen auch (bb762a4)
+
+## v1.23.2 — 2026-08-25
+
+- Changed: **news:** die italienische Nebelseite schrieb "Rome" statt "Roma" (beaf3c1)
+
+## v1.23.1 — 2026-08-25
+
+- Changed: Merge origin/main: die arabische Muttersprachler-Pruefung dazu (5018a5a)
+
+## 2026-08-25 (pre-versioning) — 2026-08-25
+
+- Changed: Chargendrift ueber die gesamte wc-locales-Flaeche behoben (daa870c)
+- Changed: Merge origin/main into weather-news UV/pollen work (f87a1fe)
+- Changed: **news:** die 11 UV-/Pollen-Topics auf Griechisch, Tuerkisch, Arabisch und Persisch (7b7bd2f)
+- Changed: Merge origin/main into the UV/pollen locale-gap work (8a030bd)
+- Changed: **news:** die 11 UV-/Pollen-Topics auf Arabisch, Persisch, Griechisch, Türkisch, Vietnamesisch, Japanisch, Koreanisch und Chinesisch (e6719c9)
+- Changed: Merge origin/main into weather-news UV/pollen work (ee41ce7)
+- Changed: **news:** die 11 UV-/Pollen-Topics auf Finnisch, Ungarisch, Estnisch, Lettisch und Litauisch (e69b916)
+- Changed: Merge origin/main into weather-news UV/pollen work (e027c46)
+- Changed: **news:** die 11 UV-/Pollen-Topics in den acht slawischen Sprachen (6fe217d)
+- Changed: Merge origin/main into the SEO route-structure iteration (2313358)
+- Changed: Merge origin/main into weather-news UV/pollen work (aa1dd75)
+- Changed: Merge origin/main into weather-news UV/pollen work (4941789)
+- Changed: **news:** die 11 UV-/Pollen-Topics in den sechs romanischen Sprachen (e50189c)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/focused-bardeen-2b5l8k (f91a874)
+- Changed: Merge origin/main into weather-news UV/pollen work (8bde374)
+- Changed: **news:** die 11 neuen UV-/Pollen-Topics auf Deutsch, Niederlaendisch und in den vier nordischen Sprachen (011f2de)
+- Changed: warmNight I1: tropical nights for Japan, South Korea, Greece, Türkiye, Portugal, France (9df8a49)
+- Changed: FAQ I6: ar, fa, ja, zh, ko, vi — per-metric FAQ now complete in 34 languages (dc02ef2)
+
+## v1.23.0 — 2026-08-25
+
+- Changed: **ar:** die gesamte arabische Flaeche muttersprachlich geprueft (1324e93)
+
+## v1.22.99 — 2026-08-25
+
+- Tests: **news:** check-wc-locales sah nur die zwei Schriftpaare, die uns schon einmal erwischt hatten (42ae4f1)
+
+## v1.22.98 — 2026-08-25
+
+- Tests: **news:** die UV-x-Land- und Pollen-x-Land-Matrix als Daten festgenagelt (0d7ee00)
+
+## v1.22.97 — 2026-08-25
+
+- Maintenance: **version:** v1.22.97 — el/tr/ar/fa fuer die neuen UV-/Pollen-Topics (de8c7f2)
+
+## v1.22.96 — 2026-08-25
+
+- Maintenance: **version:** v1.22.96 — main hatte parallel 1.22.95 vergeben (b08d12d)
+
+## v1.22.95 — 2026-08-25
+
+- Maintenance: **version:** v1.22.95 — fi/hu/et/lv/lt fuer die neuen UV-/Pollen-Topics (c064159)
+
+## v1.22.94 — 2026-08-25
+
+- Performance: **edge:** 33 von 34 Sprachflächen erreichten den Edge-Cache nie (6d0739a)
+
+## v1.22.93 — 2026-08-25
+
+- Added: **news:** Thailands Schwüle — zwei Feuchteklimata auf einer Karte (d24317f)
+- Maintenance: **version:** v1.22.93 — slawische Sprachen fuer die neuen UV-/Pollen-Topics (5037947)
+
+## v1.22.92 — 2026-08-25
+
+- Maintenance: **version:** v1.22.92 — main hatte 1.22.91 parallel vergeben, deshalb neu gebumpt nach dem Merge (ba21ef4)
+
+## v1.22.91 — 2026-08-25
+
+- Changed: **routes:** die letzten drei Vertikalen ohne Elternseite — PENDING\_HUB ist leer (410b869)
+- Added: **news:** Japans Schwüle-Blurb sagt jetzt, WARUM — statt „im klebrigen japanischen Sommer" (2da8ece)
+
+## v1.22.90 — 2026-08-25
+
+- Added: **news:** Schwüle auf den Philippinen — habagat, amihan und ein Taupunkt, der sich kaum rührt (54b4303)
+
+## v1.22.89 — 2026-08-25
+
+- Added: **news:** Nebel fuer Peru und Namibia — die garua und der Benguela-Nebel, in 34 Sprachen (b986724)
+
+## v1.22.88 — 2026-08-25
+
+- Added: **news:** Indiens Trockenheit — was die Metrik in den Monsunmonaten wirklich misst (861eebc)
+
+## v1.22.87 — 2026-08-25
+
+- Maintenance: **version:** v1.22.87 — Kollision mit dem parallelen Airport-Hub-Commit aufgeloest (93a1666)
+
+## v1.22.86 — 2026-08-25
+
+- Maintenance: **version:** v1.22.86 — romanische Sprachen fuer die neuen UV-/Pollen-Topics (92d795a)
+- Changed: **airports:** 8.606 Flughafenseiten hatten keinen Index über sich (25df410)
+
+## v1.22.85 — 2026-08-25
+
+- Added: **news:** Chiles Trockenheit — das Land, das sein Regengefälle am weitesten spannt (4aec2e3)
+
+## v1.22.84 — 2026-08-25
+
+- Maintenance: **version:** v1.22.84 after merging main's fog topics (a0cc609)
+
+## v1.22.83 — 2026-08-25
+
+- Changed: Merge origin/main again (574f2f4)
+- Added: **news:** Nebel fuer Indien und die Emirate — die Inversion ueber der Gangesebene und der Golf-Taunebel, in 34 Sprachen (f6284d2)
+
+## v1.22.80 — 2026-08-25
+
+- Changed: Merge origin/main into claude/focused-bardeen-2b5l8k (9b9eb07)
+- Added: **news:** Kapstadts Day Zero als Dürre-Ranking — Südafrika in 34 Sprachen (87e0491)
+
+## v1.22.82 — 2026-08-25
+
+- Added: **news:** Marokkos Trockenheit — ein Winterfenster, das über den Sommer entscheidet (b2ee5cb)
+
+## v1.22.81 — 2026-08-25
+
+- Maintenance: **version:** v1.22.81 — de/nl/da/nb/sv/is fuer die neuen UV-/Pollen-Topics (e245443)
+
+## v1.22.74 — 2026-08-25
+
+- Changed: Metric expansion: wind chill, sea temperature and frost for nine countries (e8c996f)
+- Changed: der Footer, der 450 kB Sprachtabellen auf jede Seite zog — und die 376 News-URLs, die niemand indexieren durfte (b82b7c1)
+
+## v1.22.79 — 2026-08-25
+
+- Added: **news:** Feuerwetter fuer Chile — der Puelche, der die Anden hinabfaellt, in 34 Sprachen (8b10fa8)
+
+## v1.22.78 — 2026-08-25
+
+- Added: **news:** UV fuer Peru, Pollen fuer Ungarn/Polen/Skandinavien — und vier Blurbs, die nur der Laendername unterschied (65f3728)
+
+## v1.22.77 — 2026-08-25
+
+- Changed: **routes:** sechs Elternpfade, die 404en, während ihre Kinder indexiert sind (9904d29)
+
+## v1.22.76 — 2026-08-25
+
+- Changed: **news:** der Hub, auf dem 200 Chips "Argentinien" hiessen (83dedd8)
+
+## v1.22.75 — 2026-08-25
+
+- Fixed: **isr,seo:** /climate und /climate-risk rendern seit dem 429-Fix dynamisch — und der Ort, der "Sachsen" heisst (cc98e5e)
+
+## v1.22.73 — 2026-08-25
+
+- Changed: warmNight I2: tropical nights for the Gulf and the Middle East (0f3b0c4)
+
+## v1.22.72 — 2026-08-25
+
+- Changed: Merge origin/main into claude/focused-bardeen-2b5l8k (267ca7e)
+
+## v1.22.69 — 2026-08-25
+
+- Changed: **news:** FAQ auf Griechisch, Finnisch, Ungarisch, Estnisch, Lettisch, Litauisch, Türkisch (4383701)
+
+## v1.22.68 — 2026-08-25
+
+- Changed: **news:** FAQ in acht slawischen Sprachen (da45d3b)
+
+## v1.22.67 — 2026-08-25
+
+- Changed: **news:** FAQ auf Spanisch, Französisch, Italienisch, Portugiesisch, Rumänisch, Katalanisch (2cd3384)
+
+## v1.22.66 — 2026-08-25
+
+- Changed: **news:** FAQ-Übersetzungspipeline und sechs germanische Sprachen (6a50de6)
+
+## v1.22.65 — 2026-08-25
+
+- Changed: **news:** FAQ je Metrik statt einem Textbaustein für alle Seiten (da1a1cc)
+- Fixed: **places:** der gecachte 429, der zehn Stunden lang jede Sitemap auf 500 hielt (226e5d2)
+
+## v1.22.64 — 2026-08-24
+
+- Changed: **news:** Pakistan, Iran und Argentinien bekommen je drei Themen (96347fb)
+- Changed: **l10n:** the Japanese dash and the particles Korean was guessing (e43b1b7)
+
+## v1.22.63 — 2026-08-24
+
+- Changed: **news:** Brasilien und Mexiko bekommen je drei Themen in 34 Sprachen (4edeac9)
+- Changed: **l10n:** Regionen in den restlichen 15 SEO-Sprachen — keine steht mehr auf null (3fb68f1)
+
+## v1.22.62 — 2026-08-24
+
+- Changed: **news:** China hatte 1,4 Milliarden Einwohner und zwei Wetter-News-Seiten (bed4a0c)
+
+## v1.22.61 — 2026-08-24
+
+- Maintenance: **version:** v1.22.61 — zwei Commits trugen dieselbe Version, weil der Merge den Bump fraß (999fb94)
+
+## v1.22.60 — 2026-08-24
+
+- Changed: **l10n:** Regionen auf Türkisch, Ungarisch, Rumänisch und Tschechisch (4bcfd27)
+- Changed: **l10n:** die letzten 187 Reiseziele — alle 14 Sammlungen des TravelExplorer stehen auf null (23e1329)
+
+## v1.22.59 — 2026-08-24
+
+- Added: **news:** 265 Ranking-Seiten sahen gleich aus — jetzt keine zwei mehr (ecf3440)
+- Changed: **l10n:** 147 Reiseziele, die der TravelExplorer englisch gerendert hat (ee55134)
+
+## v1.22.58 — 2026-08-24
+
+- Changed: **dataset:** die 762 Event-Seiten sagten "temperature\_2m\_max" statt "Höchsttemperatur" (bd3d8d4)
+
+## v1.22.57 — 2026-08-24
+
+- Changed: **news:** Island rankte den Sturm, aber nicht das, was der Sturm anrichtet (1003b68)
+
+## v1.22.56 — 2026-08-24
+
+- Changed: **dataset:** die vier Klima-Unterseiten, die das Vokabular nie erreicht hatten (06a8e2f)
+
+## v1.22.55 — 2026-08-24
+
+- Changed: **news:** Schweden — und der Tippfehler, den keine Prüfung sehen konnte (c13bfde)
+
+## v1.22.54 — 2026-08-24
+
+- Changed: **news:** Norwegen rankte Kälte, aber nicht das, was die Kälte gefährlich macht (dfb5093)
+
+## v1.22.53 — 2026-08-24
+
+- Changed: **news:** Dänemark hatte eine Wetter-News-Seite, und es war die falsche (41d80ab)
+
+## v1.22.52 — 2026-08-24
+
+- Changed: **crawlers:** der Bot, der 127 Seiten holte, weil sein Name in keiner Liste stand (f17a41e)
+
+## v1.22.51 — 2026-08-24
+
+- Changed: **l10n:** 110 Regionen in neun Schriften — die Breadcrumb-Sprosse über der Stadt (eaf43d0)
+
+## v1.22.50 — 2026-08-23
+
+- Changed: **l10n:** 68 Top-ups, und der Strand in Costa Rica, den die Städtetabelle nach Russland verlegte (b6efa72)
+
+## v1.22.49 — 2026-08-23
+
+- Changed: **l10n:** die letzten 164 — keine der 1.000 größten Städte ist mehr ohne Exonym (3a5c1cd)
+
+## v1.22.48 — 2026-08-23
+
+- Changed: **l10n:** weitere 210 Städte — Odesa, Lwiw, Dnipro, Bischkek, Sarajevo, Rotterdam (f050fd5)
+
+## v1.22.47 — 2026-08-23
+
+- Changed: **l10n:** 209 Städte der Ränge 301-1000, darunter Kobe, Charkiw und Jekaterinburg (a49b91c)
+
+## v1.22.46 — 2026-08-23
+
+- Changed: **l10n:** die letzten 280 Strände — und die 35, die Nizza als "尼斯 (Côte d'Azur)" schrieben (b144265)
+
+## v1.22.45 — 2026-08-23
+
+- Changed: **l10n:** 110 Strände in Australien, Neuseeland und im Südpazifik (9780974)
+
+## v1.22.44 — 2026-08-23
+
+- Changed: **l10n:** 88 Strände am Golf von Guinea und am Horn — Afrika ist damit vollständig (a4664b3)
+
+## v1.22.43 — 2026-08-23
+
+- Changed: **l10n:** 87 Strände an der westafrikanischen Küste (6a295cf)
+
+## v1.22.42 — 2026-08-23
+
+- Maintenance: **version:** v1.22.42 — die Versionszeile, die der vorige Commit nicht angefasst hat (a879464)
+
+## v1.0.100 — 2026-08-23
+
+- Changed: **l10n:** 126 Strände in Ost- und Südafrika sowie auf den Inseln im Indik (ce66746)
+
+## v1.22.41 — 2026-08-23
+
+- Changed: **l10n:** 111 Strände am Golf, in der Levante und auf Sokotra (ca8250c)
+
+## v1.22.40 — 2026-08-23
+
+- Changed: **l10n:** 86 nordafrikanische Strände, und das (Libya) das in neun Schriften stehen blieb (8aef9e4)
+
+## v1.22.39 — 2026-08-23
+
+- Changed: **l10n:** beaches 4e-iv — East Asia gets its own orthography (ec12497)
+
+## v1.22.38 — 2026-08-23
+
+- Changed: **l10n:** beaches 4e-iii — South Asia (b142b1b)
+
+## v1.22.37 — 2026-08-23
+
+- Changed: **l10n:** beaches 4e-ii — island Southeast Asia, and a defect no gate can catch (18b931d)
+
+## v1.22.36 — 2026-08-23
+
+- Changed: **l10n:** beaches 4e-i — mainland Southeast Asia (9ca49e8)
+
+## v1.22.35 — 2026-08-23
+
+- Changed: **l10n:** beaches 4d-ii — the Caribbean is done (7882fcc)
+
+## v1.22.34 — 2026-08-23
+
+- Changed: **l10n:** beaches 4d-i — the Caribbean, half of it (17e4fff)
+
+## v1.22.33 — 2026-08-23
+
+- Changed: **l10n:** beaches 4c-iii — South America, and a katakana hiding in an Arabic name (2f02332)
+
+## v1.22.32 — 2026-08-23
+
+- Changed: **l10n:** beaches 4c-ii — Mexico and Central America (5a24d40)
+
+## v1.22.31 — 2026-08-23
+
+- Changed: **l10n:** beaches 4c-i — US and Canada, and three Latin letters hiding in Cyrillic (8ae986c)
+
+## v1.22.30 — 2026-08-23
+
+- Changed: **l10n:** beaches 4b — the rest of Europe, from Cornwall to Kamchatka's west (3feb5bc)
+
+## v1.22.29 — 2026-08-23
+
+- Changed: **l10n:** beaches 4a — the Mediterranean, Iberia and the Adriatic (227a1d6)
+
+## v1.22.28 — 2026-08-23
+
+- Changed: **regions:** the server now sends the country names instead of asking the browser (833c025)
+
+## v1.22.27 — 2026-08-23
+
+- Changed: **l10n:** the 203 curated travel destinations, incl. every German town (48c2729)
+
+## v1.22.26 — 2026-08-23
+
+- Changed: **l10n:** 544 of 546 ski resorts came back from localizedCity() unchanged (ff73647)
+
+## v1.22.25 — 2026-08-23
+
+- Fixed: **hydration:** Intl.DisplayNames is not the same function in Node and the browser (c1b5fab)
+
+## v1.22.24 — 2026-08-23
+
+- Changed: **l10n:** all 308 surf breaks printed their English name in 34 languages (5c8ef60)
+
+## v1.22.23 — 2026-08-23
+
+- Fixed: **i18n:** the nav rail said one thing in the HTML and another a tick later (90b873b)
+
+## v1.22.22 — 2026-08-23
+
+- Changed: **l10n:** 473 of the top 600 cities printed their Latin name in nine scripts (ca9be36)
+
+## v1.22.21 — 2026-08-23
+
+- Changed: **webpage:** the 762 event pages the description gate could not see (3f80e8b)
+
+## v1.22.20 — 2026-08-23
+
+- Fixed: **travel:** a 45 °C desert scored exactly as pleasant as a -30 °C plateau (ee3b1c3)
+
+## v1.22.19 — 2026-08-23
+
+- Fixed: **copilot,geo:** rain that has not started yet, and a frame across the dateline (336f229)
+
+## v1.22.18 — 2026-08-23
+
+- Fixed: **metno:** the fallback filed Kiritimati and Samoa under the wrong date (119d65f)
+
+## v1.22.17 — 2026-08-23
+
+- Changed: **dataset:** the last nine — ar, fa, el, fi, hu, et, lv, lt, tr (37512c8)
+
+## v1.22.16 — 2026-08-23
+
+- Changed: **dataset:** the measurement vocabulary in ja, zh, ko and vi (6fbde9f)
+
+## v1.22.15 — 2026-08-23
+
+- Changed: **dataset:** the measurement vocabulary in eight Slavic languages (759bb72)
+
+## v1.22.14 — 2026-08-23
+
+- Changed: **dataset:** the measurement vocabulary in six Romance languages (7237d6b)
+
+## v1.22.13 — 2026-08-23
+
+- Changed: **dataset:** the measurement vocabulary in six Germanic languages (ebd3c61)
+
+## v1.22.12 — 2026-08-23
+
+- Fixed: **units:** dewPoint could return NaN or exceed the temperature; compass, "undefined" (fad1184)
+
+## v1.22.11 — 2026-08-23
+
+- Fixed: **react:** the 23 lint errors — four effects and three inline components (f135338)
+
+## v1.22.10 — 2026-08-23
+
+- Changed: **l10n:** the Korean hedge in the templates, where the noun really is unknown (0c9bc97)
+
+## v1.22.9 — 2026-08-23
+
+- Changed: **dataset:** put the 109 measurement terms in one place (ace5e5f)
+
+## v1.22.8 — 2026-08-23
+
+- Changed: **webpage:** gate the description so 55 sites cannot drift empty again (97ee38a)
+
+## v1.22.7 — 2026-08-23
+
+- Changed: **webpage:** the remaining 26 — hubs, compare, the city page and the legal notices (1b19097)
+
+## v1.22.6 — 2026-08-23
+
+- Changed: **webpage:** the description field 55 pages left empty next to a written one (f97cdac)
+
+## v1.22.5 — 2026-08-23
+
+- Changed: **dataset:** the gate now watches the Dataset node too (00c95c9)
+
+## v1.22.4 — 2026-08-23
+
+- Changed: **dataset:** the last five, and the title that fed four nodes at once (3517d9a)
+
+## v1.22.3 — 2026-08-23
+
+- Changed: **dataset:** the other nine, plus the place inside spatialCoverage (cc0340e)
+
+## v1.22.2 — 2026-08-23
+
+- Changed: **dataset:** ten Dataset nodes stop describing themselves in English (5a9cbf5)
+
+## v1.22.1 — 2026-08-23
+
+- Changed: **dataset:** 24 Dataset nodes that never said which language they were in (94130ff)
+
+## 2026-08-23 (pre-versioning) — 2026-08-23
+
+- Maintenance: **version:** 1.22.0 — the weather-news country expansion (a6d08b0)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/focused-bardeen-2b5l8k (84f713b)
+- Changed: **news:** the African, Middle Eastern and Latin American rankings, and a gate (95ee0c9)
+- Changed: **news:** the Asia-Pacific rankings in all 33 languages, and fog joins them (d103039)
+
+## v1.21.39 — 2026-08-23
+
+- Changed: **l10n:** a source gate for English JSON-LD labels — and the four it found (ce1e975)
+
+## v1.21.38 — 2026-08-23
+
+- Changed: **l10n:** "Energía eólica para Zaragoza, Spain" — WebPage.name in two languages at once (74f4b56)
+
+## v1.21.37 — 2026-08-23
+
+- Changed: **l10n:** the airport trail that pointed every /\<lang\>/ twin back at the English site (a4d39d3)
+
+## v1.21.36 — 2026-08-23
+
+- Changed: **l10n:** "天气预报 \> Chengdu \> 紫外线指数" — the middle crumb 19 verticals never localized (5edf646)
+
+## v1.21.35 — 2026-08-23
+
+- Changed: **l10n:** the city breadcrumb that said "Home \> Germany \> Hesse" on a German page (d76c25e)
+
+## v1.21.34 — 2026-08-23
+
+- Changed: **meta:** every per-place description opened with the same sentence (d8b6fca)
+
+## v1.21.33 — 2026-08-23
+
+- Changed: **l10n:** the Korean particle that was picked once for 1,205 different names (aa3ee4c)
+
+## v1.21.32 — 2026-08-23
+
+- Changed: **surf:** ten more hand-written leads, and the Korean particle that read as a form field (c49a687)
+
+## v1.21.31 — 2026-08-22
+
+- Fixed: **seo:** "daylight swings 0.0 hours — 12.0 at one, 12.0 at the other" (a3f8cb0)
+
+## v1.21.30 — 2026-08-22
+
+- Changed: **uv:** the two chart captions that described the chart in the abstract (ab4357a)
+
+## 2026-08-22 (pre-versioning) — 2026-08-22
+
+- Changed: **news:** the 19 new European rankings in all 33 languages (b2f0b54)
+- Tests: **news:** assert the leads interpolate, in every topic and every language (49cf08e)
+- Added: **news:** show the leading figure and when the ranking was fetched (be5fdae)
+- Added: **news:** live weather rankings for 13 Latin American and Caribbean countries (f75aa22)
+- Added: **news:** live weather rankings for 18 African and Middle Eastern countries (16c8380)
+- Added: **news:** add the dust metric to the per-country rankings (8c00b1a)
+- Added: **news:** live weather rankings for 14 Asia-Pacific countries (29ae15f)
+- Changed: **news:** the ranking heading was English on every localized page (a92ad30)
+- Added: **news:** live weather rankings for 19 more European countries (a38ddbb)
+- Maintenance: **news-l10n:** make the whole-country locale pipeline reproducible (aae1354)
+- Changed: Merge origin/main into the localization review branch (95d4a0f)
+- Changed: **ja,zh,ko:** the English dash leaves the CJK tables (b7c0b60)
+- Changed: carry the typographic rules through the SEO tables and the mobile strings (d0fe241)
+- Changed: **de:** the rest of the German SEO copy moves to "du" (996564e)
+- Changed: **fr,de:** French no-break spaces everywhere, German app-view copy on "du" (38d38bb)
+- Changed: **el,bg,hr,sl,uk,lt,fa,fr:** finish the form-of-address sweep (4180008)
+- Changed: **tr,fr,de:** Turkish address form and percent sign, French/German spacing (35f0b80)
+- Changed: **cs,sk,pl,ru,uk,ro,bg,hr,sl,ar:** address form, gender and a missing noun (529abab)
+- Changed: restore the clauses the translations had dropped (8d36774)
+- Changed: **lv,nl:** one form of address in Latvian, two Dutch corrections (d9ce552)
+- Changed: **it,pt:** one form of address per language, and fix the calques (a582cf5)
+- Changed: make the composed sentences grammatical in every language (10c636b)
+- Changed: fix the long-range fallback sentence in 22 languages (fd1cf82)
+- Changed: French no-break spaces, plus quote and apostrophe consistency (e5c01f5)
+
+## v1.21.29 — 2026-08-22
+
+- Fixed: **pollen:** two questions, one answer, twice (cd6cdce)
+
+## v1.21.28 — 2026-08-22
+
+- Changed: **surf:** the first hand-written leads on /surf-spots (d4ae757)
+
+## v1.21.27 — 2026-08-22
+
+- Changed: **uv:** the two answers that named no city at all (3317a73)
+
+## v1.21.26 — 2026-08-22
+
+- Changed: **faq:** /faq/\<city\> gets its first sentence that survives a re-crawl (e311888)
+
+## v1.21.25 — 2026-08-22
+
+- Fixed: **i18n:** Arabic, Persian, Japanese and Chinese printed a broken latitude (5d19511)
+
+## v1.21.24 — 2026-08-22
+
+- Changed: **climate:** the context pool goes from four variants to eight (ac4b382)
+
+## v1.21.23 — 2026-08-22
+
+- Tests: **climate:** the variant sweep stopped after four, whatever the pool held (60b4b3b)
+
+## v1.21.22 — 2026-08-22
+
+- Fixed: **variants:** the FAQ said the rain peaks "around 17" (8618282)
+
+## v1.21.21 — 2026-08-22
+
+- Changed: **variants:** the per-variant FAQ answers in all 33 languages (3488dfa)
+
+## v1.21.20 — 2026-08-22
+
+- Changed: **variants:** /hourly answered the /tomorrow question (f4f5ce2)
+
+## v1.21.19 — 2026-08-22
+
+- Fixed: **deploy:** the roll-out started before the fleet it had just rebuilt was ready (afb3f3d)
+
+## v1.21.18 — 2026-08-22
+
+- Changed: **robots:** nginx serves its own robots.txt, and it had drifted (fd799a5)
+
+## v1.21.17 — 2026-08-22
+
+- Fixed: **deploy:** every successful deploy blocked the next one (5121e3a)
+
+## v1.21.16 — 2026-08-22
+
+- Changed: **robots:** the 404 told Googlebot to index it (5831738)
+
+## v1.21.15 — 2026-08-22
+
+- Changed: **sitemap:** it advertised two event URLs that redirect away (a6a973d)
+
+## v1.21.14 — 2026-08-22
+
+- Fixed: **test:** the adblock storage spy had stopped intercepting anything (c0b295d)
+
+## v1.21.13 — 2026-08-22
+
+- Fixed: **i18n:** mirror the copilot article fix, and free the guard that held the bug (36c97df)
+
+## v1.21.12 — 2026-08-22
+
+- Changed: **robots:** /search was blocked AND noindexed, so it could be neither (ffd69c0)
+
+## v1.21.11 — 2026-08-22
+
+- Fixed: **seo:** German pages whose \<title\> said "Wetter Rome" (80179e7)
+
+## v1.21.10 — 2026-08-22
+
+- Fixed: **seo:** "at a 80% performance ratio" — the article before a number (6d42bed)
+
+## v1.21.9 — 2026-08-22
+
+- Fixed: **i18n:** the English tree seeded 196 keys where every other language got 944 (89636e2)
+
+## v1.21.8 — 2026-08-22
+
+- Fixed: **build:** the version bump had been rewriting lucide-react's locked version (856c120)
+
+## v1.21.7 — 2026-08-22
+
+- Fixed: **seo:** "accumulates its heat between June to August" — English only (2b573be)
+
+## v1.21.6 — 2026-08-22
+
+- Fixed: **i18n:** the paragraph called the city Beijing on a page headed Peking (4dd7ae1)
+
+## v1.21.5 — 2026-08-22
+
+- Fixed: **seo:** the daylight spread contradicted its own two numbers on half the pages (792193d)
+
+## v1.21.4 — 2026-08-22
+
+- Fixed: **sitemap:** list the country slug the page canonicalises to, not the store's (1d3618d)
+
+## v1.21.3 — 2026-08-22
+
+- Fixed: **sitemap:** a chunk past the end of a category is gone, not empty (198be7e)
+
+## 2026-08-21 (pre-versioning) — 2026-08-21
+
+- Changed: de-machine the CJK tables and drop untranslated connectors (71af35a)
+- Changed: **de:** full pass over the German UI strings (85e8e14)
+- Changed: use each language's native parenthetical dash; first German copy fixes (90e3cbd)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/faq-seo-optimization-0479sp (5ef1fc2)
+- Tests: **ads:** the fail-closed storage test was spying on nothing (27dff4d)
+- Fixed: **search:** stop reporting "no places found" before a search has run — and an outage as one (760ac47)
+
+## v1.21.2 — 2026-08-21
+
+- Changed: the update runbook as one awaited command, with disk and RAM watched (fcf3951)
+
+## v1.21.1 — 2026-08-21
+
+- Maintenance: **changelog:** regenerate on full history — the shallow clone would have eaten it (868d035)
+
 ## v1.21.0 — 2026-08-21
 
 - Changed: Merge origin/main into claude/faq-seo-optimization-0479sp (79bcd27)
@@ -100,12 +1477,6 @@ series occasionally interleaves where a shared file was touched.
 
 - Fixed: **nginx,robots:** block AhrefsBot and make the Alibaba throttle actually bite (0d7fc56)
 - Tests: **news:** the champion-batch topics were never thin — the test pooled nothing (e9d13a7)
-
-## 2026-08-21 (pre-versioning) — 2026-08-21
-
-- Changed: Merge remote-tracking branch 'origin/main' into claude/faq-seo-optimization-0479sp (5ef1fc2)
-- Tests: **ads:** the fail-closed storage test was spying on nothing (27dff4d)
-- Fixed: **search:** stop reporting "no places found" before a search has run — and an outage as one (760ac47)
 
 ## v1.20.79 — 2026-08-21
 
