@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import RAW from "@/lib/airports.json";
-import { airportByIata, airportsOf, nearbyAirports, allAirports, type AirportKind } from "./airports";
+import { airportByIata, airportsOf, nearbyAirports, allAirports, allAirportPaths, type AirportKind } from "./airports";
 import { AIRPORT_EN, apKindStr, airportKindLabel, KIND_KEYS, NOUN_KINDS } from "./airport-locales";
 import { airportLd } from "./jsonld";
 import { isTitleKey, isDescriptionKey } from "./title-clamp";
@@ -90,11 +90,21 @@ describe("airport kinds — the dataset", () => {
     }
   });
 
+  it("never ends a name on a half word", () => {
+    // "Alessandria Air" is the tail of "Alessandria Airport". Twelve of these survived every
+    // earlier sweep because the fragment still reads like a name — in German the page said
+    // "Flughafen Alessandria Air". "Field" is deliberately NOT in this list: Bowman Field and
+    // Brown Field are what those airports are actually called.
+    for (const [iata, e] of Object.entries(raw)) {
+      expect(e.n, `${iata}: "${e.n}"`).not.toMatch(/\s(Air|Intl?|Reg|Muni|Aero|Airp|Arpt|Apt)$/i);
+    }
+  });
+
   it("never leaves the category word inside a name that also gets a localized noun", () => {
     // "Militärflugplatz Bizerte Sidi Ahmed Air Base" is what happens when both carry it.
     for (const [iata, e] of Object.entries(raw)) {
       if (e.k === "mil" || e.k === "heli" || e.k === "sea") {
-        expect(e.n, `${iata}`).not.toMatch(/\b(air ?base|air force base|heliport|seaplane base)\b/i);
+        expect(e.n, `${iata}`).not.toMatch(/\b(air ?base|air force base|air ?field|AAF|heliport|seaplane base)\b/i);
       }
     }
   });
@@ -372,6 +382,20 @@ describe("airport titles — the clamp leaves nothing hanging", () => {
         const closes = (out.match(/\)/g) ?? []).length;
         expect(opens, `${lang}/${code}: "${out}"`).toBe(closes);
       }
+    }
+  });
+});
+
+describe("airport sitemap — never advertise an address that redirects", () => {
+  it("lists the new key and never the alias", () => {
+    // A sitemap URL that answers 301 lands in Search Console as "Page with redirect" and spends
+    // crawl budget on a hop. The generator reads the dataset, so re-keying fixed this for free —
+    // this test is what keeps it fixed if someone ever reintroduces the old keys as entries.
+    const paths = new Set(allAirportPaths().map((p) => p.split("/").pop()!));
+    expect(paths.size).toBe(Object.keys(raw).length);
+    for (const [from, to] of Object.entries(AIRPORT_ALIAS)) {
+      expect(paths.has(from), `sitemap offers the moved address /${from}`).toBe(false);
+      expect(paths.has(to), `sitemap is missing /${to}`).toBe(true);
     }
   });
 });
