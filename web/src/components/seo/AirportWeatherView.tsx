@@ -66,7 +66,14 @@ export async function airportWeatherMetadata(iata: string, lang: PageLang): Prom
   const enPath = airportPath(a);
   const translated = lang !== "en" && hasAirportLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
-  const images = ogCityImage(`${a.name} (${a.iata})`, countryName(a.countryCode), (translated ? lang : "en"), title, { eyebrow: "Aviation", kind: "airport", cc: a.countryCode });
+  // `country` — the LOCALIZED name, which this function already computed three lines up — not
+  // countryName(), which is English. The German card said "Germany"; BeachView and BestTimeView
+  // were passing the localized one all along.
+  // No explicit eyebrow: OG_KINDS.airport already carries a LOCALIZED kicker (ui key
+  // "nav.flight" — "Flugwetter", "Météo aéronautique", "航空気象"), and an explicit eyebrow
+  // overrides it. The hardcoded "Aviation" therefore defeated a translation that was already
+  // there, and every social card in all 33 localized languages showed an English word.
+  const images = ogCityImage(`${a.name} (${a.iata})`, country, (translated ? lang : "en"), title, { kind: "airport", cc: a.countryCode });
   const fc = await getForecastCached(a.lat, a.lon, await timezoneForCoords(a.lat, a.lon));
   const hasData = hasForecastData(fc);
   return {

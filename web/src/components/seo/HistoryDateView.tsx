@@ -48,7 +48,7 @@ export async function historyDateMetadata(city: City, date: string, lang: PageLa
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const day = cls.kind === "ok" ? await getDayHistoryCached(city.lat, city.lon, date) : null;
   const indexable = cls.kind === "ok" && cls.indexable && !!day && !cityDataRobotsLang(city, true, lang);
-  const images = ogCityImage(city.name, countryName(city.countryCode), (translated ? lang : "en"), title, { kind: "history", cc: city.countryCode });
+  const images = ogCityImage(city.name, country, (translated ? lang : "en"), title, { kind: "history", cc: city.countryCode });
   return {
     title,
     description,

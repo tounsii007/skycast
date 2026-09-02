@@ -61,7 +61,7 @@ export async function longRangeMetadata(segs: string[], lang: PageLang): Promise
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's snippet
   // stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("longrange", lang, city, s("metaDesc", { city: cityLoc, country }));
-  const images = ogCityImage(city.name, countryName(city.countryCode), (translated ? lang : "en"), title, { kind: "longrange", cc: city.countryCode });
+  const images = ogCityImage(city.name, country, (translated ? lang : "en"), title, { kind: "longrange", cc: city.countryCode });
   return {
     robots,
     title,
