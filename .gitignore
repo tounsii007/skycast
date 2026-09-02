@@ -50,3 +50,10 @@ web/content/event-copy-report.json
 # one — hit on 22.08.2026: "ABORT: working tree is not clean — ?? build.log", from a build that
 # had finished with BUILD_EXIT=0 hours earlier.
 build.log
+
+# Laufzeitzustand des Dauer-Crawler-Waechters (deploy/longbot-watch.py): die `geo`-Map, die
+# nginx einliest, plus sein Fortschrittszeiger. Beides aendert sich jede Minute. Im Repo
+# gefuehrt haetten sie denselben Effekt wie build.log oben — `vps-update.sh` bricht bei
+# schmutzigem Arbeitsbaum ab und der naechste Deploy waere blockiert.
+runtime/
+deploy/__pycache__/

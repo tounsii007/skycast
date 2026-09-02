@@ -48,8 +48,9 @@ import time
 from datetime import datetime, timedelta, timezone
 
 LOG_DIR = "/opt/weathervio/logs/nginx"
-MAP_PATH = "/opt/weathervio/deploy/longbot.map"
-STATE_PATH = "/opt/weathervio/deploy/.longbot-state.json"
+RUNTIME_DIR = "/opt/weathervio/runtime"
+MAP_PATH = f"{RUNTIME_DIR}/longbot.map"
+STATE_PATH = f"{RUNTIME_DIR}/longbot-state.json"
 ASN_DB = "/opt/weathervio/geoip/dbip-asn.mmdb"
 PROXY_CONTAINER = "skycast-proxy"
 
@@ -192,6 +193,7 @@ def parse_ts(raw: str) -> float | None:
 
 
 def load_state() -> dict:
+    os.makedirs(RUNTIME_DIR, exist_ok=True)
     try:
         with open(STATE_PATH, encoding="utf-8") as fh:
             return json.load(fh)
@@ -318,10 +320,10 @@ def publish(text: str, dry_run: bool) -> bool:
     if dry_run:
         print(text, end="")
         return True
-    # WICHTIG: KEIN schreib-und-umbenennen hier. os.replace tauscht den Inode, und die Datei ist
-    # per Bind-Mount auf DATEIebene in den Container gebunden — ein Inode-Tausch entkoppelt sie
-    # still, nginx liest dann für immer die alte Version weiter. Dieselbe Falle wie bei
-    # nginx.conf. Also in die BESTEHENDE Datei schreiben, nicht sie ersetzen.
+    # Gebunden ist das VERZEICHNIS, ein Inode-Tausch der Datei waere hier also unschaedlich.
+    # Trotzdem in die bestehende Datei schreiben: nginx liest die Map beim Reload, und ein
+    # halb geschriebener Zustand waere ein Konfigurationsfehler statt einer leeren Liste.
+    os.makedirs(RUNTIME_DIR, exist_ok=True)
     with open(MAP_PATH, "w", encoding="utf-8") as fh:
         fh.write(text)
         fh.flush()
