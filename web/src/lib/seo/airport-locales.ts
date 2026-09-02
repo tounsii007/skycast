@@ -151,6 +151,10 @@ export const AIRPORT_EN: Record<string, string> = {
   faqLocA_sea: "{airport} Seaplane Base ({iata}) is in {country}{nearClause}. The weather on this page is modelled for the airport's own coordinates rather than the nearest city, which matters at coastal and mountain fields where conditions at the runway differ from the town a few kilometres away.",
   faqWeatherA_sea: "It is {temp} °C and {cond} at {airport} Seaplane Base right now, with wind at {wind} km/h from the {dir}. Those readings, together with visibility and cloud ceiling, put the field at {cat} — the four-letter category pilots use to decide which flight rules apply. The full conditions grid above shows every value behind it.",
   // — What the place IS, shown as a badge under the heading —
+  // Heading over the hand-written profile paragraph. Deliberately not "About this airport":
+  // the paragraph is about the weather this field actually gets, and the heading should promise
+  // that rather than an encyclopedia entry.
+  profileTitle: "The airport and its weather",
   // The facts grid above the runways. It headed "Airport information" on an air base too —
   // the last place on the page that still asserted the wrong category.
   apInfoTitle_mil: "Air base information",

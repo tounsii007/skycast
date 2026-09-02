@@ -139,6 +139,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Informationen zum Militärflugplatz`,
     "apInfoTitle_heli": `Informationen zum Hubschrauberlandeplatz`,
     "apInfoTitle_sea": `Informationen zum Wasserflugplatz`,
+    "profileTitle": `Der Flughafen und sein Wetter`,
   },
   nl: {
     "metaTitle": `Luchthaven {airport} ({iata}): weer & vliegcategorie`,
@@ -276,6 +277,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Informatie over de vliegbasis`,
     "apInfoTitle_heli": `Helihaveninformatie`,
     "apInfoTitle_sea": `Watervliegveldinformatie`,
+    "profileTitle": `De luchthaven en het weer daar`,
   },
   sv: {
     "metaTitle": `{airport} flygplats ({iata}): väder & flygkategori`,
@@ -413,6 +415,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Flygbasinformation`,
     "apInfoTitle_heli": `Helikopterflygplatsinformation`,
     "apInfoTitle_sea": `Sjöflygplatsinformation`,
+    "profileTitle": `Flygplatsen och dess väder`,
   },
   da: {
     "metaTitle": `{airport} Lufthavn ({iata}): vejr & flyvekategori`,
@@ -550,6 +553,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Information om flyvestationen`,
     "apInfoTitle_heli": `Information om helikopterlandingspladsen`,
     "apInfoTitle_sea": `Information om vandflyverbasen`,
+    "profileTitle": `Lufthavnen og dens vejr`,
   },
   nb: {
     "metaTitle": `{airport} lufthavn ({iata}): vær & flykategori`,
@@ -687,6 +691,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Flystasjonsinformasjon`,
     "apInfoTitle_heli": `Helikopterplassinformasjon`,
     "apInfoTitle_sea": `Sjøflyhavninformasjon`,
+    "profileTitle": `Lufthavnen og været der`,
   },
   is: {
     "metaTitle": `{airport} flugvöllur ({iata}): veður og flugflokkur`,
@@ -824,6 +829,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Upplýsingar um herflugvöll`,
     "apInfoTitle_heli": `Upplýsingar um þyrluvöll`,
     "apInfoTitle_sea": `Upplýsingar um sjóflugvöll`,
+    "profileTitle": `Flugvöllurinn og veðrið þar`,
   },
   fr: {
     "metaTitle": `Météo et catégorie de vol de l'aéroport {airport} ({iata})`,
@@ -961,6 +967,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Informations sur la base aérienne`,
     "apInfoTitle_heli": `Informations sur l'héliport`,
     "apInfoTitle_sea": `Informations sur l'hydrobase`,
+    "profileTitle": `L'aéroport et sa météo`,
   },
   es: {
     "metaTitle": `Meteorología y categoría de vuelo del aeropuerto {airport} ({iata})`,
@@ -1098,6 +1105,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Información de la base aérea`,
     "apInfoTitle_heli": `Información del helipuerto`,
     "apInfoTitle_sea": `Información de la base de hidroaviones`,
+    "profileTitle": `El aeropuerto y su meteorología`,
   },
   it: {
     "metaTitle": `Meteo e categoria di volo dell'aeroporto {airport} ({iata})`,
@@ -1235,6 +1243,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Informazioni sulla base aerea`,
     "apInfoTitle_heli": `Informazioni sull'eliporto`,
     "apInfoTitle_sea": `Informazioni sull'idroscalo`,
+    "profileTitle": `L'aeroporto e il suo meteo`,
   },
   pt: {
     "metaTitle": `Meteorologia e categoria de voo do aeroporto {airport} ({iata})`,
@@ -1372,6 +1381,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Informações da base aérea`,
     "apInfoTitle_heli": `Informações do heliporto`,
     "apInfoTitle_sea": `Informações da base de hidroaviões`,
+    "profileTitle": `O aeroporto e a sua meteorologia`,
   },
   ro: {
     "metaTitle": `Vremea și categoria de zbor pentru aeroportul {airport} ({iata})`,
@@ -1509,6 +1519,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Informații despre baza aeriană`,
     "apInfoTitle_heli": `Informații despre heliport`,
     "apInfoTitle_sea": `Informații despre hidroaeroport`,
+    "profileTitle": `Aeroportul și vremea de acolo`,
   },
   ca: {
     "metaTitle": `Meteorologia i categoria de vol de l'aeroport {airport} ({iata})`,
@@ -1646,6 +1657,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Informació de la base aèria`,
     "apInfoTitle_heli": `Informació de l'heliport`,
     "apInfoTitle_sea": `Informació de la base d'hidroavions`,
+    "profileTitle": `L'aeroport i la seva meteorologia`,
   },
   pl: {
     "metaTitle": `Pogoda i kategoria lotu – Lotnisko {airport} ({iata})`,
@@ -1783,6 +1795,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Informacje o bazie lotniczej`,
     "apInfoTitle_heli": `Informacje o heliporcie`,
     "apInfoTitle_sea": `Informacje o bazie wodnosamolotów`,
+    "profileTitle": `Lotnisko i jego pogoda`,
   },
   ru: {
     "metaTitle": `Погода и категория полёта — аэропорт {airport} ({iata})`,
@@ -1920,6 +1933,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Информация об авиабазе`,
     "apInfoTitle_heli": `Информация о вертодроме`,
     "apInfoTitle_sea": `Информация о гидроаэродроме`,
+    "profileTitle": `Аэропорт и его погода`,
   },
   uk: {
     "metaTitle": `Погода та категорія польоту — аеропорт {airport} ({iata})`,
@@ -2057,6 +2071,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Інформація про авіабазу`,
     "apInfoTitle_heli": `Інформація про вертодром`,
     "apInfoTitle_sea": `Інформація про гідроаеродром`,
+    "profileTitle": `Аеропорт і його погода`,
   },
   cs: {
     "metaTitle": `Počasí a letová kategorie – letiště {airport} ({iata})`,
@@ -2194,6 +2209,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Informace o letecké základně`,
     "apInfoTitle_heli": `Informace o heliportu`,
     "apInfoTitle_sea": `Informace o vodním letišti`,
+    "profileTitle": `Letiště a jeho počasí`,
   },
   sk: {
     "metaTitle": `Počasie a letová kategória – letisko {airport} ({iata})`,
@@ -2331,6 +2347,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Informácie o leteckej základni`,
     "apInfoTitle_heli": `Informácie o heliporte`,
     "apInfoTitle_sea": `Informácie o hydroplánovej základni`,
+    "profileTitle": `Letisko a jeho počasie`,
   },
   hr: {
     "metaTitle": `Vrijeme i kategorija leta – zračna luka {airport} ({iata})`,
@@ -2468,6 +2485,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Informacije o vojnoj zračnoj bazi`,
     "apInfoTitle_heli": `Informacije o heliodromu`,
     "apInfoTitle_sea": `Informacije o hidroaerodromu`,
+    "profileTitle": `Zračna luka i njezine vremenske prilike`,
   },
   sl: {
     "metaTitle": `Vreme in letalska kategorija – letališče {airport} ({iata})`,
@@ -2605,6 +2623,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Informacije o vojaškem letališču`,
     "apInfoTitle_heli": `Informacije o heliportu`,
     "apInfoTitle_sea": `Informacije o hidroletališču`,
+    "profileTitle": `Letališče in njegovo vreme`,
   },
   bg: {
     "metaTitle": `Време и полетна категория – летище {airport} ({iata})`,
@@ -2742,6 +2761,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Информация за военновъздушната база`,
     "apInfoTitle_heli": `Информация за хеликоптерната площадка`,
     "apInfoTitle_sea": `Информация за водното летище`,
+    "profileTitle": `Летището и времето над него`,
   },
   lt: {
     "metaTitle": `Oras ir skrydžių kategorija – {airport} oro uostas ({iata})`,
@@ -2879,6 +2899,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Karinės oro bazės informacija`,
     "apInfoTitle_heli": `Sraigtasparnių aikštelės informacija`,
     "apInfoTitle_sea": `Hidroaerodromo informacija`,
+    "profileTitle": `Oro uostas ir jo orai`,
   },
   lv: {
     "metaTitle": `Laikapstākļi un lidojumu kategorija – {airport} lidosta ({iata})`,
@@ -3016,6 +3037,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Aviobāzes informācija`,
     "apInfoTitle_heli": `Heliporta informācija`,
     "apInfoTitle_sea": `Hidroaerodroma informācija`,
+    "profileTitle": `Lidosta un tās laikapstākļi`,
   },
   et: {
     "metaTitle": `Ilm ja lennukategooria – {airport} lennujaam ({iata})`,
@@ -3153,6 +3175,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Lennubaasi teave`,
     "apInfoTitle_heli": `Kopteriväljaku teave`,
     "apInfoTitle_sea": `Vesilennukibaasi teave`,
+    "profileTitle": `Lennujaam ja sealne ilm`,
   },
   fi: {
     "metaTitle": `{airport}-lentoaseman ({iata}) sää ja lentosääluokka`,
@@ -3290,6 +3313,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Lentotukikohdan tiedot`,
     "apInfoTitle_heli": `Helikopterikentän tiedot`,
     "apInfoTitle_sea": `Vesilentokentän tiedot`,
+    "profileTitle": `Lentoasema ja sen sää`,
   },
   hu: {
     "metaTitle": `{airport} repülőtér ({iata}) időjárása és repülési kategóriája`,
@@ -3427,6 +3451,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Információk a légibázisról`,
     "apInfoTitle_heli": `Információk a heliportról`,
     "apInfoTitle_sea": `Információk a vízirepülőtérről`,
+    "profileTitle": `A repülőtér és az időjárása`,
   },
   el: {
     "metaTitle": `Καιρός και κατηγορία πτήσης στο αεροδρόμιο {airport} ({iata})`,
@@ -3564,6 +3589,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Πληροφορίες αεροπορικής βάσης`,
     "apInfoTitle_heli": `Πληροφορίες ελικοδρομίου`,
     "apInfoTitle_sea": `Πληροφορίες υδατοδρομίου`,
+    "profileTitle": `Το αεροδρόμιο και ο καιρός του`,
   },
   ja: {
     "metaTitle": `{airport}空港（{iata}）の天気と飛行カテゴリ`,
@@ -3701,6 +3727,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `空軍基地情報`,
     "apInfoTitle_heli": `ヘリポート情報`,
     "apInfoTitle_sea": `水上機基地情報`,
+    "profileTitle": `空港と現地の天気`,
   },
   zh: {
     "metaTitle": `{airport}机场（{iata}）天气与飞行类别`,
@@ -3838,6 +3865,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `空军基地信息`,
     "apInfoTitle_heli": `直升机场信息`,
     "apInfoTitle_sea": `水上机场信息`,
+    "profileTitle": `机场与当地天气`,
   },
   ko: {
     "metaTitle": `{airport} 공항({iata}) 날씨 및 비행 카테고리`,
@@ -3975,6 +4003,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `공군기지 정보`,
     "apInfoTitle_heli": `헬기장 정보`,
     "apInfoTitle_sea": `수상비행장 정보`,
+    "profileTitle": `공항과 그곳의 날씨`,
   },
   vi: {
     "metaTitle": `Thời tiết & phân loại bay sân bay {airport} ({iata})`,
@@ -4112,6 +4141,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Thông tin căn cứ không quân`,
     "apInfoTitle_heli": `Thông tin sân bay trực thăng`,
     "apInfoTitle_sea": `Thông tin căn cứ thủy phi cơ`,
+    "profileTitle": `Sân bay và thời tiết nơi đây`,
   },
   ar: {
     "metaTitle": `طقس مطار {airport} ({iata}) وفئة الطيران`,
@@ -4249,6 +4279,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `معلومات القاعدة الجوية`,
     "apInfoTitle_heli": `معلومات مهبط المروحيات`,
     "apInfoTitle_sea": `معلومات قاعدة الطائرات المائية`,
+    "profileTitle": `المطار وطقسه`,
   },
   fa: {
     "metaTitle": `آب‌وهوای فرودگاه {airport} ({iata}) و رده پروازی`,
@@ -4386,6 +4417,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `اطلاعات پایگاه هوایی`,
     "apInfoTitle_heli": `اطلاعات هلی‌پورت`,
     "apInfoTitle_sea": `اطلاعات پایگاه هواپیمای دریایی`,
+    "profileTitle": `فرودگاه و آب‌وهوای آن`,
   },
   tr: {
     "metaTitle": `{airport} Havalimanı ({iata}) Hava Durumu ve Uçuş Kategorisi`,
@@ -4523,5 +4555,6 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "apInfoTitle_mil": `Hava üssü bilgileri`,
     "apInfoTitle_heli": `Heliport bilgileri`,
     "apInfoTitle_sea": `Deniz uçağı limanı bilgileri`,
+    "profileTitle": `Havalimanı ve oradaki hava durumu`,
   },
 };

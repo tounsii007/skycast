@@ -25,6 +25,7 @@ import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { apKindStr, airportKindLabel, hasAirportLocale } from "@/lib/seo/airport-locales";
 import { AIRPORT_ALIAS } from "@/lib/seo/airport-alias";
+import { airportProfile } from "@/lib/seo/airport-profiles";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { airportLd, airportBreadcrumbLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
@@ -91,6 +92,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
   const nearCity = await nearestCityToCoord(a.lat, a.lon);
   const apath = `${prefix}${airportPath(a)}`;
   const kindLabel = airportKindLabel(lang, a.kind);
+  const profile = airportProfile(a.iata, lang, a.name);
 
   const fc = await getForecastCached(a.lat, a.lon, await timezoneForCoords(a.lat, a.lon));
 
@@ -207,6 +209,18 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
           <p className="mt-2 text-sm text-ink-soft">{summary}</p>
         </div>
       </header>
+
+      {/* The hand-written profile, where one exists: one-line answer, then WHY this field
+          behaves the way it does, then the numbers. Reading order matters more than proximity
+          to the grid — someone who has just been told "MVFR" is better served by the marine
+          layer explaining it than by scrolling past eight tiles to find it.
+          Full width on purpose: prose in these views is not clamped (see the house rule). */}
+      {profile ? (
+        <section className="rounded-3xl glass p-5" aria-labelledby="airport-profile">
+          <h2 id="airport-profile" className="text-sm font-semibold text-ink">{s("profileTitle")}</h2>
+          <p className="mt-3 text-sm leading-relaxed text-ink-soft">{profile}</p>
+        </section>
+      ) : null}
 
       {/* Iteration 6 — modernised, animated flight-category + conditions panel. */}
       <AirportConditions

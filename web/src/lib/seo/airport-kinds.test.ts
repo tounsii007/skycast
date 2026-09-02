@@ -70,8 +70,10 @@ describe("airport kinds — the dataset", () => {
       expect(e.o.length, `${iata} official name is shorter than the name`).toBeGreaterThanOrEqual(e.n.length);
     }
     // The field is carried by the whole dataset on every render, so it earns its bytes only
-    // on the entries that need it: a kind, or a name we had to restore from the source.
-    expect(n).toBeLessThan(700);
+    // on the entries that need it: a kind, a name restored from the source, or one whose
+    // category word had to come out of the middle ("Amsterdam Airport Schiphol"). ~870 today;
+    // the ceiling is a tripwire against it quietly becoming a second copy of every name.
+    expect(n).toBeLessThan(1100);
   });
 
   it("keeps every name free of stray punctuation and double spaces", () => {
@@ -286,5 +288,24 @@ describe("airport keys — ICAO idents that should have been IATA codes", () => 
     const odd = Object.keys(raw).filter((k) => k.length !== 3);
     expect(odd.length).toBeLessThanOrEqual(8);
     for (const k of odd) expect(AIRPORT_ALIAS[k.toLowerCase()], `${k} should have moved`).toBeUndefined();
+  });
+});
+
+describe("airport names — nothing the title clamp will cut at", () => {
+  it("carries no separator that clampTitle treats as structural", () => {
+    // The clamp cuts a long <title> at its FIRST separator, on the assumption that everything
+    // before it is entity + intent. That assumption breaks when the ENTITY contains one:
+    // "Flughafen Ezeiza – Ministro Pistarini (EZE): Wetter" shipped as "Flughafen Ezeiza" —
+    // the IATA code, the word Wetter and the second half of the name all gone.
+    //
+    // 95 names carried such a separator, most of them long before the kind work. The fix is in
+    // the DATA, not the clamp: a compound place name takes a tight en-dash ("Rome–Fiumicino",
+    // which this dataset already wrote correctly elsewhere), and a tight dash is not a separator.
+    const CLAMP_SEPARATORS = [" — ", " – ", " · ", " - ", ": "];
+    for (const [iata, e] of Object.entries(raw)) {
+      for (const sep of CLAMP_SEPARATORS) {
+        expect(e.n.includes(sep), `${iata}: "${e.n}" contains "${sep}"`).toBe(false);
+      }
+    }
   });
 });
