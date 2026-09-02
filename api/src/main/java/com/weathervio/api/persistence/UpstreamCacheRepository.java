@@ -57,6 +57,69 @@ import java.util.List;
  * ~36.500 Tage). Wuerde hier das ABGELEITETE Produkt liegen statt der Rohantwort, faenden ein paar
  * Kilobyte statt 621 die gleiche Seite. Das ist eine eigene Aufgabe mit eigenem Risiko
  * (Cache-Schluessel, Korrektheit der Ableitung) und gehoert nicht in einen Vorfall.
+ *
+ * <h2>Die Ableitung ist geprueft — 02.09.2026, an echten Antworten gemessen</h2>
+ *
+ * <p>Der Absatz darueber liess offen, ob das abgeleitete Produkt reicht. Es reicht. Zwei Fenster
+ * EINER Koordinate wurden dafuer live geholt und beide Wege gegeneinander gerechnet:
+ *
+ * <pre>
+ *   Rohkoerper /climate-risk 1991-2020   1.998.595 B  (gzip 483 kB)   ~78 Seiten
+ *   abgeleitet daraus                        3.377 B  (gzip 1,2 kB)     1 Seite
+ *   Faktor                                      592x
+ *   Round-Trip   aus den Rohkoerpern gebaut == aus dem Abgeleiteten gebaut, JSON byte-identisch
+ *                (Erwaermung 1,0814 Grad, 16 Kennzahlen, 59 Streifenjahre, 4 Modelle)
+ * </pre>
+ *
+ * <p>Bei ~1,7 kB gespeichert bleibt die Zeile UNTER der TOAST-Schwelle (2032 B): ein Heap-Zugriff
+ * statt 78 TOAST-Seiten. Fuer die 7-Modell-Form von /climate-change eher 1-3 Seiten.
+ *
+ * <p>WER DEN ROHKOERPER BRAUCHT, sind genau zwei Funktionen, beide unmittelbar nach dem Abruf:
+ * {@code computePeriodStats} (climate-change-projection.ts) und {@code buildRiskProfile}
+ * (climate-projection.ts). Alles dahinter — {@code buildProjection}, {@code buildEnsembleProfile},
+ * jede /climate-Unterseite — sieht nur noch Skalare. Sonst niemand: nicht die Flutter-App, nicht
+ * wetter-getter-frontend, keine Route unter web/src/app/api, kein Skript; Java parst den Koerper
+ * ueberhaupt nicht. Entscheidend ist, dass die Ableitung PRO FENSTER faktorisiert — ein Rohkoerper
+ * ergibt genau ein abgeleitetes Produkt, ohne den Schluessel zu veraendern.
+ *
+ * <p>DER SCHLUESSEL MUSS NEU VERGEBEN WERDEN, aus einem schaerferen Grund als "nicht vermischen":
+ * die Praemisse der Tabelle kippt. Ein roher Koerper ist eine reine Funktion der Abfrage,
+ * unveraenderlich per Konstruktion. Ein abgeleiteter ist eine Funktion aus (Abfrage,
+ * Ableitungscode) und damit unter unseren EIGENEN Deploys nicht unveraenderlich — eine geaenderte
+ * Schwelle entwertet jede Zeile, und {@link #put} kann wegen ON CONFLICT DO NOTHING nicht
+ * ueberschreiben. Also zwei versionierte Quellen, {@code climate-risk-v1} und
+ * {@code climate-change-v1}, nicht eine gemeinsame: die beiden Ansichten haben verschiedene
+ * Kennzahlenkataloge und Modelllisten, eine Aenderung an der einen darf die andere nicht entwerten.
+ * Der Versionssprung IST die Invalidierung. {@code source='climate'} wiederzuverwenden waere der
+ * gefaehrlichste Weg: /om/climate ist ein als woertlich dokumentierter Passthrough, und ein
+ * Rollback liesse abgeleitete Zeilen zurueck, die als {@code daily: undefined} parsen — Profil
+ * null, Thin-Gate, noindex. Genau dieser Ausfall steht im Javadoc von {@code ClimateRiskOutcome}.
+ *
+ * <p>DIE UMSTELLUNG BRAUCHT KEINE NEUBERECHNUNG: beim Lesen erst die abgeleitete Quelle, bei
+ * Fehltreffer die rohe, daraus ableiten und schreiben. Jede der 63.958 Zeilen wird hoechstens noch
+ * EIN Mal gelesen — kein Massenlauf, keine Upstream-Abfrage, jederzeit unterbrechbar. Und das ist
+ * auch der Grund, warum diese Aufgabe dem NICHT-AUFRAEUMEN oben nicht widerspricht, sondern es
+ * traegt: Pufferdruck entsteht durch LESEN, nicht durch Bytes auf der Platte. Die 44 GB duerfen
+ * liegenbleiben, sie werden nur kalt — und sie werden zur Quelle der Neuableitung: eine neue
+ * Kennzahl kostet dann einen Lauf ueber Postgres statt 64.000 Open-Meteo-Abfragen. Das ist der
+ * zweite, unabhaengige Grund gegen eine Aufbewahrungsfrist.
+ *
+ * <p>OFFEN IST NUR, WO DIE ABLEITUNG LAEUFT. Domaenenfrei geht sie nicht: jeder Indikator ist ein
+ * Tagespraedikat ueber ausgerichtete Felder (Tmax &gt;= 30 UND RH &gt;= 60; laengster Lauf
+ * precip &lt; 1 mm), keines ueberlebt eine generische Pro-Variablen-Zusammenfassung. Entweder ~400
+ * Zeilen Klimamathematik dauerhaft doppelt in Java, oder die Mathematik bleibt in TypeScript und
+ * das Backend bekommt einen internen Ablage-Endpunkt nach dem Muster von {@code SeoStoreController}
+ * / {@code AppStateController} — dieses Repository kann den Blob bereits, es fehlt nur ein
+ * Controller. Der zweite Weg spart zusaetzlich die zwei ~1,9-MB-{@code JSON.parse} pro kaltem
+ * Render, die heute im Frontend-Heap liegen.
+ *
+ * <p>NICHT GEMESSEN: der pglz-Faktor (~1,3x gzip) ist aus dem Median 621 kB erschlossen, nicht
+ * nachgerechnet. Die 7-Modell-Form von /climate-change ist aus der 4x9-Antwort hochgerechnet, weil
+ * deren neun Groessen die sieben der anderen enthalten — das Stundenlimit von Open-Meteo kam
+ * dazwischen. Und der Pool ist eine eigene Baustelle: alle Lesevorgaenge hier teilen sich den
+ * {@code places-pool} (POSTGRES_POOL_MAX=40), weshalb 40 Verbindungen ueberhaupt auf Klima-Lesen
+ * blockieren konnten. Ein eigener kleiner Pool haette das unabhaengig von der Nutzlastgroesse
+ * begrenzt; das ist die Aushunger-Haelfte, die Ableitung ist die Puffer-Haelfte.
  */
 @Repository
 @RequiredArgsConstructor
