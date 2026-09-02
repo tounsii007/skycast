@@ -399,3 +399,20 @@ describe("airport sitemap — never advertise an address that redirects", () => 
     }
   });
 });
+
+describe("airport names — nothing left over at the START either", () => {
+  it("never begins a name with a category word", () => {
+    // Found on the live country hub, not by a test: "Sea–Cuxhaven" — what remained after the
+    // word "Airport" was cut out of the compound "Sea-Airport Cuxhaven/Nordholz". The earlier
+    // guards looked at the END and the MIDDLE of a name; this is the third position.
+    //
+    // "Base de Aviação"/"Base Aeronaval" are deliberately covered too: they read as a Portuguese
+    // or Spanish phrase, but the localized noun is already in front of them, so the page said
+    // "Militärflugplatz Base Aeronaval de Tulum".
+    for (const [iata, e] of Object.entries(raw)) {
+      expect(e.n, `${iata}: "${e.n}"`).not.toMatch(
+        /^(Sea|Air Force|Airbase|Air Base|Heliport|Naval|Army|Base(?=[\s–-])|RAAF|RAF|CFB)[\s–-]/i,
+      );
+    }
+  });
+});
