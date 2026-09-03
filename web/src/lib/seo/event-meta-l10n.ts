@@ -49,9 +49,9 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
     oktDescTpl: "Vejret på Oktoberfest {year} dag for dag på Theresienwiese i München ({dates}): temperatur, regn og vind for hver dag, festen varer.",
   },
   de: {
-    titleTpl: "{name} Wetter – Prognose & Aussichten",
+    titleTpl: "Wetter {name} – Prognose & Aussichten",
     descTpl: "Wetter für {name} in {city}, {country} ({dates}): Live-Prognose im Vorhersagefenster, sonst das typische Klima.",
-    crumbTpl: "{name} Wetter",
+    crumbTpl: "Wetter {name}",
     datasetTpl: "Tageswetter für {name}",
     datasetDescTpl: "Typische und prognostizierte Wetterwerte (Höchst- und Tiefsttemperatur, Niederschlag, Wind und Bewölkung) für jeden Tag von {name} in {city}, {country}.",
     oktTitleTpl: "Oktoberfest {year} Wetter – Tagesprognose & Packliste",

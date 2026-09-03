@@ -15,7 +15,7 @@ import { LOC_RTL } from "./air-history-loc-rtl";
 type Dict = Record<string, string>;
 
 const de: Dict = {
-  metaTitle: "{city} Luftqualität – Verlauf, Jahreszeiten & PM2,5",
+  metaTitle: "Luftqualität {city} – Verlauf, Jahreszeiten & PM2,5",
   metaDesc: "Historische Luftqualität für {city}, {country}: mehrjährige PM2,5- und Schadstofftrends, sauberste und am stärksten belastete Monate, Tagesrhythmus der Belastung, Jahresvergleich und der Abgleich mit WHO- und EU-Grenzwerten.",
   h1: "Luftqualität im Verlauf für {city}, {country}",
   breadcrumb: "Luftqualitäts-Verlauf",

@@ -29,7 +29,7 @@ export const SURFSPOT_LOCALES: Partial<Record<PageLang, Record<string, string>>>
     "surfspot.continent.americas": "Amerika",
     "surfspot.continent.oceania": "Ozeanien",
     "surfspot.breadcrumb": "Surfspots",
-    "surfspot.metaTitle": "{spot} Surfbericht – Wellenhöhe, Swell & 5-Tage-Vorhersage",
+    "surfspot.metaTitle": "Surfbericht {spot} – Wellenhöhe, Swell & 5-Tage-Vorhersage",
     "surfspot.metaDesc": "Aktueller Surfbericht für {spot}, {country}: Wellenhöhe und -periode, Swell gegenüber Windsee, Meeresoberflächentemperatur und eine grobe Einschätzung der Surfqualität, dazu eine 5-Tage-Wellenvorhersage.",
     "surfspot.h1": "{spot} Surfbericht",
     "surfspot.summary": "{spot} in {country} ist gerade {quality}, mit Wellen um {wave} bei einer Periode von {period}. Details zum Break, der aktuelle Seegang und der 5-Tage-Wellenausblick stehen weiter unten.",

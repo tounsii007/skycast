@@ -2504,20 +2504,20 @@
     "leadEmpty": "Wo ist die UV-Strahlung in Südafrika gerade am stärksten — im Highveld oder in der Nordkap-Provinz? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Johannesburg, Pretoria, Bloemfontein, Upington und weitere nach UV-Index."
   },
   "wind-chill-canada": {
-    "title": "Wind-Chill in Kanada — Live-Ranking",
+    "title": "Windchill in Kanada — Live-Ranking",
     "label": "Kanada",
-    "metaTitle": "Wind-Chill in Kanada — wo es sich live am kältesten anfühlt",
-    "metaDesc": "Live-Wind-Chill-Ranking für Kanada: wo es sich gerade am kältesten anfühlt, wenn der Wind einberechnet wird, von den Prärien bis in den Norden, stündlich aktualisiert.",
-    "leadCity": "Am kältesten fühlt es sich in Kanada derzeit in {city} an, bei einem Wind-Chill von {value} °C. Mit einberechnetem Wind über die Prärien und den Norden hinweg führt dieses Live-Ranking die {count} Orte auf, an denen es sich am kältesten anfühlt, stündlich aktualisiert.",
-    "leadEmpty": "Wo fühlt es sich in Kanada gerade am kältesten an — in den Prärien oder im Norden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Winnipeg, Regina, Edmonton, Yellowknife und weitere nach Wind-Chill."
+    "metaTitle": "Windchill in Kanada — wo es sich live am kältesten anfühlt",
+    "metaDesc": "Live-Windchill-Ranking für Kanada: wo es sich gerade am kältesten anfühlt, wenn der Wind einberechnet wird, von den Prärien bis in den Norden, stündlich aktualisiert.",
+    "leadCity": "Am kältesten fühlt es sich in Kanada derzeit in {city} an, bei einem Windchill von {value} °C. Mit einberechnetem Wind über die Prärien und den Norden hinweg führt dieses Live-Ranking die {count} Orte auf, an denen es sich am kältesten anfühlt, stündlich aktualisiert.",
+    "leadEmpty": "Wo fühlt es sich in Kanada gerade am kältesten an — in den Prärien oder im Norden? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Winnipeg, Regina, Edmonton, Yellowknife und weitere nach Windchill."
   },
   "wind-chill-finland": {
-    "title": "Wind-Chill in Finnland — Live-Ranking",
+    "title": "Windchill in Finnland — Live-Ranking",
     "label": "Finnland",
-    "metaTitle": "Wind-Chill in Finnland — wo es sich live am kältesten anfühlt",
-    "metaDesc": "Live-Wind-Chill-Ranking für Finnland: wo es sich gerade am kältesten anfühlt, wenn der Wind einberechnet wird, von Lappland südwärts, stündlich aktualisiert.",
-    "leadCity": "Am kältesten fühlt es sich in Finnland derzeit in {city} an, bei einem Wind-Chill von {value} °C. Mit einberechnetem Wind von Lappland südwärts führt dieses Live-Ranking die {count} Orte auf, an denen es sich am kältesten anfühlt, stündlich aktualisiert.",
-    "leadEmpty": "Wo fühlt es sich in Finnland gerade am kältesten an — in Lappland oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Sodankylä, Kuusamo, Rovaniemi, Kajaani und weitere nach Wind-Chill."
+    "metaTitle": "Windchill in Finnland — wo es sich live am kältesten anfühlt",
+    "metaDesc": "Live-Windchill-Ranking für Finnland: wo es sich gerade am kältesten anfühlt, wenn der Wind einberechnet wird, von Lappland südwärts, stündlich aktualisiert.",
+    "leadCity": "Am kältesten fühlt es sich in Finnland derzeit in {city} an, bei einem Windchill von {value} °C. Mit einberechnetem Wind von Lappland südwärts führt dieses Live-Ranking die {count} Orte auf, an denen es sich am kältesten anfühlt, stündlich aktualisiert.",
+    "leadEmpty": "Wo fühlt es sich in Finnland gerade am kältesten an — in Lappland oder im Landesinneren? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Sodankylä, Kuusamo, Rovaniemi, Kajaani und weitere nach Windchill."
   },
   "wind-chill-iceland": {
     "title": "Windchill in Island — Live-Ranking",
@@ -2552,12 +2552,12 @@
     "leadEmpty": "An einer offenen norwegischen Küste ist das Thermometer das falsche Messgerät: −10 °C mit Sturm dahinter entziehen dem Körper schneller Wärme als windstille −30 °C im Binnenland. Dieses Ranking sortiert norwegische Orte nach der gefühlten Temperatur, sobald Wind und Temperatur zusammen vorliegen."
   },
   "wind-chill-russia": {
-    "title": "Wind-Chill in Russland — Live-Ranking",
+    "title": "Windchill in Russland — Live-Ranking",
     "label": "Russland",
-    "metaTitle": "Wind-Chill in Russland — wo es sich live am kältesten anfühlt",
-    "metaDesc": "Live-Wind-Chill-Ranking für Russland: wo es sich gerade am kältesten anfühlt, wenn der Wind einberechnet wird, von Sibirien bis zum Ural, stündlich aktualisiert.",
-    "leadCity": "Am kältesten fühlt es sich in Russland derzeit in {city} an, bei einem Wind-Chill von {value} °C. Vom sibirischen Landesinneren bis zum Ural führt dieses Live-Ranking die {count} Orte auf, an denen es sich am kältesten anfühlt, stündlich aktualisiert.",
-    "leadEmpty": "Wo fühlt es sich in Russland gerade am kältesten an — in Sibirien oder am Ural? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Jakutsk, Nowosibirsk, Omsk, Tscheljabinsk und weitere nach Wind-Chill."
+    "metaTitle": "Windchill in Russland — wo es sich live am kältesten anfühlt",
+    "metaDesc": "Live-Windchill-Ranking für Russland: wo es sich gerade am kältesten anfühlt, wenn der Wind einberechnet wird, von Sibirien bis zum Ural, stündlich aktualisiert.",
+    "leadCity": "Am kältesten fühlt es sich in Russland derzeit in {city} an, bei einem Windchill von {value} °C. Vom sibirischen Landesinneren bis zum Ural führt dieses Live-Ranking die {count} Orte auf, an denen es sich am kältesten anfühlt, stündlich aktualisiert.",
+    "leadEmpty": "Wo fühlt es sich in Russland gerade am kältesten an — in Sibirien oder am Ural? Sobald Messwerte vorliegen, sortiert dieses Live-Ranking Jakutsk, Nowosibirsk, Omsk, Tscheljabinsk und weitere nach Windchill."
   },
   "wind-chill-sweden": {
     "title": "Windchill in Schweden — Live-Ranking",

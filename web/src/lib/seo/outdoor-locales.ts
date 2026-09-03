@@ -9,7 +9,7 @@ import type { PageLang } from "@/lib/seo/i18n-seo";
 // FAQ block below was authored by hand per language (v1.20.70), not regenerated.
 export const OUTDOOR_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   de: {
-    "outdoor.metaTitle": `{city} Outdoor-Score – Wandern, Laufen & Radfahren`,
+    "outdoor.metaTitle": `Outdoor-Score {city} – Wandern, Laufen & Radfahren`,
     "outdoor.metaDesc": `Ist das Wetter in {city}, {country} gut für draußen? Live-Aktivitätsscores für Wandern, Laufen, Radfahren, Camping und Grillen, plus der beste Tag dieser Woche.`,
     "outdoor.home": `Startseite`,
     "outdoor.crumb": `Outdoor`,
