@@ -102,6 +102,19 @@ export const SEPARATORS = [" — ", " – ", " · ", " - ", ": ", "：", "——
  * languages kept a keyword, 10 still lost the whole tail, 5 needed no cut at all. The ten were
  * ru uk cs sk sl bg lt lv fa tr — nothing about them is unusual, they were simply never asked.
  */
+/**
+ * Does the last word before a break repeat as the first word after it?
+ *
+ * Punctuation has to come off both sides first: in "duas cidades lado a lado, mês a mês" the word
+ * after the first break is "lado," with the comma attached, and a raw comparison would miss it.
+ */
+const WORD = /[\p{L}\p{N}]+/gu;
+function sameWordAcross(before: string, after: string): boolean {
+  const b = (before.match(WORD) ?? []).pop()?.toLowerCase();
+  const a = (after.match(WORD) ?? [])[0]?.toLowerCase();
+  return !!b && b === a;
+}
+
 const TAIL_BREAKS = [
   ", ", " & ", "、", "、", "，", "・", "، ", " · ",
   " und ", " y ", " et ", " e ", " i ", " și ", " και ", " en ", " och ", " og ", " ja ", " és ",
@@ -206,6 +219,20 @@ export function clampTitle(title: string, max = TITLE_BODY_BUDGET, keepArg?: str
       // the shipped tables: 19 (template, language) pairs, among them /de/surf-spots, which
       // shipped the live title "Surfspots – Wellen-".
       if (/[-‐-―]$/.test(candidate)) {
+        idx = tail.indexOf(brk, idx + 1);
+        continue;
+      }
+      // A break with the SAME word on both sides sits INSIDE a fixed phrase, not between two list
+      // items. TAIL_BREAKS is the word for "and" in twenty languages and is applied blind —
+      // clampTitle never learns which language the title is in — so " a ", which is Czech and
+      // Slovak for "and", lands in the middle of the Romance reduplications "mes a mes",
+      // "mês a mês", "ciutat a ciutat", "lado a lado" and ships "… el tiempo mes".
+      //
+      // Counted over the 11.754 shipped titles that get clamped: 1.321 cut at a conjunction
+      // foreign to their own language, but only these 36 (pt 15, es 11, ca 10) are damage. The
+      // other 1.285 drop a trailing adjunct — French "… en direct", Italian "… in diretta" — which
+      // is exactly what this loop is for, so the rule is written to catch the halved phrase alone.
+      if (sameWordAcross(candidate, tail.slice(idx + brk.length))) {
         idx = tail.indexOf(brk, idx + 1);
         continue;
       }

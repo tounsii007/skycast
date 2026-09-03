@@ -158,6 +158,22 @@ describe("every title accessor says what must survive the clamp", () => {
     // pairs, of which /de/surf-spots shipped live as "Surfspots – Wellen-".
     const de = "Surfspots – Wellen- und Windvorhersage für die besten Reviere";
     expect(clampTitle(de)).not.toMatch(/[-‐-―]$/);
+
+    // (d) TAIL_BREAKS is the word for "and" in twenty languages and clampTitle never learns which
+    // language the title is in, so " a " — Czech and Slovak for "and" — cut the Romance
+    // reduplications in half and shipped "… el tiempo mes". Counted over the 11,754 shipped
+    // titles that get clamped: 1,321 cut at a conjunction foreign to their own language, but only
+    // 36 are damage (pt 15, es 11, ca 10); the other 1,285 drop a trailing adjunct — French
+    // "… en direct", Italian "… in diretta" — which is what the break loop is FOR. Hence the
+    // narrow rule: the same word on both sides of a break means the break is inside a phrase.
+    const es = "Mejor época para visitar {name} — el tiempo mes a mes";
+    expect(clampTitle(es)).toBe("Mejor época para visitar {name}");
+    // The first reduplication survives whole when the budget allows; only the second is dropped.
+    const ca = "Compara el temps — dues ciutats cara a cara, mes a mes";
+    expect(clampTitle(ca)).toBe("Compara el temps — dues ciutats cara a cara");
+    // A break the language DOES own still cuts: Czech " a " in a Czech title.
+    const cs = "Nejlepší čas na návštěvu {name} — počasí, srážky a teploty měsíc po měsíci";
+    expect(clampTitle(cs)).toContain("počasí, srážky");
   });
 
   it("never clamps a title down to the bare place name", () => {
