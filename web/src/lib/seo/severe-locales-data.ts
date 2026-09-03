@@ -279,11 +279,11 @@ export const SEVERE_LOCALES: Partial<Record<PageLang, Record<string, string>>> =
     "faqA3": `Avertizările cresc de la cod galben — fiți atenți — la cod portocaliu — fiți pregătiți — și apoi la cod roșu — acționați. Culorile respectă standardul Meteoalarm.`,
   },
   ca: {
-    "metaTitle": `Avisos meteorològics de {country} — alertes oficials actives`,
+    "metaTitle": `Avisos meteorològics a {country} — alertes oficials actives`,
     "metaDesc": `Avisos meteorològics oficials en directe per a {country}: alertes de tempesta, vent, pluja, neu, calor i fred del servei nacional EUMETNET/Meteoalarm, actualitzats contínuament.`,
     "crumbHome": `Inici`,
     "crumb": `Avisos meteorològics`,
-    "h1": `Avisos meteorològics de {country}`,
+    "h1": `Avisos meteorològics a {country}`,
     "summaryActive": `Actualment hi ha {n} avisos meteorològics oficials actius per a {country}. Els avisos els emet el servei nacional EUMETNET/Meteoalarm i s'actualitzen contínuament.`,
     "summaryNone": `En aquest moment no hi ha avisos meteorològics oficials actius per a {country}. Aquesta pàgina segueix el servei nacional EUMETNET/Meteoalarm i s'actualitza en pocs minuts quan s'emet un nou avís de tempesta, vent, pluja, neu, calor o fred.`,
     "sevWarning": `Avís vermell`,

@@ -1762,7 +1762,7 @@
   "mugginess-singapore": {
     "title": "Zăpușeală în Singapore — punctul de rouă în timp real",
     "label": "Singapore",
-    "metaTitle": "Zăpușeală în Singapore — ce cartiere se simt cel mai rău",
+    "metaTitle": "Zăpușeală în Singapore — unde este aerul cel mai apăsător",
     "metaDesc": "Punctul de rouă din Singapore abia scade după lăsarea întunericului, așa că miezul nopții poate fi la fel de apăsător ca amiaza — cartierele insulei, clasate din oră în oră.",
     "leadCity": "Strâmtorile fac toată treaba aici: apa caldă din strâmtoarea Johor la nord și din strâmtoarea Singapore la sud menține aerul încărcat în orice anotimp, iar în ora curentă {city} se simte cel mai apăsător dintre toate, cu un punct de rouă de {value} °C — toate cele {count} cartiere și zone de planificare sunt reclasate în fiecare oră.",
     "leadEmpty": "Chiar și pe o insulă atât de mică, un cartier apasă întotdeauna mai greu decât restul. În clipa în care încep să sosească valorile punctului de rouă, Woodlands, Yishun, Tampines, Jurong West și altele își ocupă locurile aici, cu cea mai mare zăpușeală în frunte."
@@ -1818,7 +1818,7 @@
   "pollen-denmark": {
     "title": "Polen în Danemarca — clasament live al concentrațiilor",
     "label": "Danemarca",
-    "metaTitle": "Polen în Danemarca — cele mai apăsătoare concentrații live",
+    "metaTitle": "Polen în Danemarca — cele mai mari concentrații, live",
     "metaDesc": "Clasament live al polenului pentru Danemarca: graminee, mesteacăn și ce aduce vântul peste strâmtori, oraș cu oraș și renumărat în fiecare oră.",
     "leadCity": "{city} conduce clasamentul danez al polenului cu {value} grăunțe/m³. Nicăieri aici nu e departe până la marea liberă și nu există relief după care să te adăpostești, așa că vântul hotărăște mult: o bună parte din polenul de mesteacăn numărat într-o primăvară daneză n-a crescut niciodată în Danemarca, ci a intrat peste strâmtori din Suedia sau dinspre sud, din Germania. Gramineele stăpânesc vara, iar din august pelinul închide anul. Toate cele {count} orașe sunt renumărate în fiecare oră.",
     "leadEmpty": "Plată, bătută de vânt și înconjurată de apă, Danemarca importă o bună parte din polenul pe care îl respiră. De îndată ce sosesc numărătorile, Copenhaga, Aarhus, Odense, Aalborg, Esbjerg, Randers și Roskilde vor fi ordonate aici de la cea mai apăsătoare încărcătură în jos."
@@ -1898,7 +1898,7 @@
   "sea-temperature-bulgaria": {
     "title": "Temperatura mării în Bulgaria — clasament live",
     "label": "Bulgaria",
-    "metaTitle": "Marea Neagră la scăldat — litoralul bulgăresc live",
+    "metaTitle": "Temperatura Mării Negre — litoralul bulgăresc live",
     "metaDesc": "Temperatura mării în stațiunile bulgărești de la Marea Neagră, din Balcic în nord până la Sozopol și țărmul Strandjei, ordonată de la cea mai caldă, cu măsurători orare.",
     "leadCity": "Pe litoralul Bulgariei, apa mării este cea mai caldă la {city}: {value} °C. Din golfurile adăpostite de sub capul Caliacra până la plajele lungi ale golfului Burgas, acest clasament live acoperă cele {count} orașe de coastă ale țării și apa lor de scăldat, actualizat oră de oră.",
     "leadEmpty": "Apa de scăldat a Mării Negre se încălzește încet primăvara și își ține căldura până în septembrie. În clipa în care sosesc măsurătorile, această pagină sortează după temperatura mării Varna, Burgas, Nesebar, Pomorie și Primorsko."
