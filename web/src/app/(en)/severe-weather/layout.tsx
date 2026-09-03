@@ -11,6 +11,7 @@ export const metadata: Metadata = localizedViewMetadata({
   metaTitleView: "severe",
   descKey: "page.severeDesc",
   path: "/severe-weather",
+  hasChildren: true,
   ogEyebrow: "Severe Weather",
   ogSubtitle: "Storm · wind · heat · official alerts",
 });

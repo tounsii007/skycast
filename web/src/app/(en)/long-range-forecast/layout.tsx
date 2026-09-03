@@ -10,6 +10,7 @@ export const metadata: Metadata = localizedViewMetadata({
   titleKey: "page.longrangeTitle",
   descKey: "page.longrangeDesc",
   path: "/long-range-forecast",
+  hasChildren: true,
   ogEyebrow: "Long-Range Outlook",
   ogSubtitle: "Ensemble · confidence cone",
 });

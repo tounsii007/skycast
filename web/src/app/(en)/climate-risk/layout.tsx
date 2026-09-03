@@ -12,6 +12,7 @@ export const metadata = localizedViewMetadata({
   titleFor: (l) => crt(l).hubMetaTitle,
   descFor: (l) => crt(l).hubMetaDesc,
   path: "/climate-risk",
+  hasChildren: true,
   ogEyebrow: "Climate Risk",
   ogSubtitle: "Heat · drought · rainfall · energy demand",
 });

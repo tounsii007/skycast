@@ -73,6 +73,31 @@ describe("the two route trees do not drift apart", () => {
     expect(missing.join("\n")).toBe("");
   });
 
+  it("every (en) layout that owns child routes declares a title template", () => {
+    // Next resolves a plain-string title in a LAYOUT against the root template for that segment
+    // but leaves the CHILDREN with no template — and `title.absolute` in a layout removes the
+    // parent template for the whole subtree. Either way the per-city pages beneath ship without
+    // the brand. Measured on production: /pollen/germany/berlin was 47 columns and unbranded
+    // while /de/pollen/germany/berlin (whose tree has no such layout) shipped 57 with the brand.
+    //
+    // It was found once and fixed in weather-map-forecast/layout.tsx alone. Nine siblings still
+    // had it. `hasChildren: true` is now the single place the rule lives, so this test asks for
+    // that flag rather than for a hand-written template.
+    const offenders: string[] = [];
+    for (const rel of routes(EN)) {
+      const dir = join(EN, rel);
+      if (!existsSync(join(dir, "layout.tsx"))) continue;
+      // A child route is a page.tsx strictly below this segment.
+      const kids = routes(EN, rel).filter((r) => r !== rel && existsSync(join(EN, r, "page.tsx")));
+      if (!kids.length) continue;
+      const src = readFileSync(join(dir, "layout.tsx"), "utf8");
+      if (!/localizedViewMetadata\(/.test(src)) continue;     // builds its metadata another way
+      if (/hasChildren:\s*true/.test(src) || /template:/.test(src)) continue;
+      offenders.push(`${rel.replace(/\\/g, "/")}: layout with ${kids.length} child route(s) and no title template`);
+    }
+    expect(offenders.join("\n")).toBe("");
+  });
+
   it("the five views that have a snippet title all use it, in both trees", () => {
     // The concrete case this test was written for. Named individually so a regression says
     // WHICH view lost it rather than just "some route".

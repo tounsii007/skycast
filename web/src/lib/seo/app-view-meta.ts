@@ -5,6 +5,7 @@ import { isViewTranslated } from "@/lib/seo/view-seo";
 import { tstr } from "@/lib/i18n-server";
 import { viewMetaTitle } from "@/lib/seo/view-meta-titles";
 import { viewOgKind } from "@/lib/seo/view-og-kind";
+import { titleWidth, TITLE_BODY_BUDGET } from "@/lib/seo/title-clamp";
 import type { OgKind } from "@/lib/seo/og-kind";
 
 /**
@@ -45,6 +46,14 @@ export function localizedViewMetadata(opts: {
    * leaks English into a localized route.
    */
   metaTitleView?: string;
+  /**
+   * This metadata belongs to a LAYOUT that has child routes under it.
+   *
+   * Next resolves a plain-string title in a layout against the root template for that segment,
+   * but leaves the children with no template at all — so every per-city page beneath ships
+   * without the brand. Set this and the layout re-declares the template for its subtree.
+   */
+  hasChildren?: boolean;
   /** Card identity (accent + pictogram) for this view's social card. Defaults to the kind
    *  VIEW_OG_KIND maps the `view` key to, so the 44 call sites needed no change. */
   ogKind?: OgKind;
@@ -81,10 +90,50 @@ export function localizedViewMetadata(opts: {
   // pushed real words out of the visible part ("Thermik- & Gleitschirm-Vorhersage — Thermik-
   // Obergrenze, Wolke…"). Above the threshold, opt out of the template and keep the words.
   // Short titles keep the suffix: they have room, and the brand helps recognition.
-  const BRAND_SUFFIX_BUDGET = 52;
+  //
+  // The threshold is titleWidth against TITLE_BODY_BUDGET, not `.length` against a restated 52,
+  // and both halves of that mattered:
+  //
+  //  • `.length` counts a CJK ideograph as ONE where titleWidth — the measure clampTitle,
+  //    TITLE_BUDGET and every length test in this repo use — counts two. So the gate never fired
+  //    for Japanese or Korean: /ja/climate-risk has length 46 and WIDTH 75, kept the brand, and
+  //    shipped 13 columns past the SERP line while 32 other languages correctly dropped it.
+  //  • 52 + TITLE_SUFFIX_WIDTH (13) is 65, which is past TITLE_BUDGET (62). A body between 50
+  //    and 52 therefore kept the brand and shipped at 63-65 — measured live on /travel-weather
+  //    in es (63), fr (65), pt, fi, ar, sl and sk.
+  //
+  // TITLE_BODY_BUDGET is by definition "what fits once the suffix is reserved", so deriving the
+  // gate from it makes the two numbers impossible to drift apart.
+  const brandFits = titleWidth(metaTitle) <= TITLE_BODY_BUDGET;
+
+  // A LAYOUT that owns child routes must re-declare the template, not just its own title. Next
+  // resolves a plain string title in a layout against the root template for that segment but
+  // leaves the CHILDREN with no template at all — so every per-city page under it ships without
+  // the brand. That was found once, fixed in weather-map-forecast/layout.tsx alone, and never
+  // generalised; nine sibling layouts still strip it, which is why /pollen/germany/berlin shipped
+  // 47 columns and no brand while /de/pollen/germany/berlin (no such layout) shipped 57 with one.
+  // The brand must NOT be pasted onto `default` by hand: the docs are explicit that a layout's
+  // `title.default` "will augment title.template from the closest parent segment", so the root
+  // template appends it too — measured, that shipped "Pollen Forecast — Weathervio — Weathervio".
+  //
+  // `AbsoluteTemplateString` is the shape that says both things at once, and it is a documented
+  // type, not a trick: `absolute` gives THIS segment a title that ignores the parent template,
+  // `template` is what the CHILD segments inherit. So a hub too wide for the brand still drops
+  // it, while every per-city page beneath it keeps one.
+  if (opts.hasChildren) {
+    return {
+      title: brandFits
+        ? { default: metaTitle, template: `%s — ${SITE_NAME}` }
+        : { absolute: metaTitle, template: `%s — ${SITE_NAME}` },
+      description,
+      alternates: { canonical, languages },
+      openGraph: { title, description, url: canonical, siteName: SITE_NAME, type: "website", locale: ogLocale, images },
+      twitter: { card: "summary_large_image", title, description, images },
+    };
+  }
 
   return {
-    title: metaTitle.length > BRAND_SUFFIX_BUDGET ? { absolute: metaTitle } : metaTitle,
+    title: brandFits ? metaTitle : { absolute: metaTitle },
     description,
     alternates: { canonical, languages },
     openGraph: { title, description, url: canonical, siteName: SITE_NAME, type: "website", locale: ogLocale, images },
