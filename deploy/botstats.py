@@ -24,6 +24,9 @@ Applebot-UAs. Fuer Zahlen, auf die man sich beruft, `googleday.py` bzw. `sitemap
 die filtern nach ASN. Am 27.08.2026 war der Unterschied ein Faktor 3.
 """
 import re, sys, collections
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from logopen import open_log  # gepackte Tageslogs transparent lesen (deploy/logs-retain.sh)
 try:
     import maxminddb
     ASN = maxminddb.open_database('/opt/weathervio/geoip/dbip-asn.mmdb')
@@ -116,7 +119,7 @@ total = 0
 
 for fn in files:
     try:
-        fh = open(fn, 'r', errors='replace')
+        fh = open_log(fn, 'r', errors='replace')
     except OSError:
         continue
     with fh:

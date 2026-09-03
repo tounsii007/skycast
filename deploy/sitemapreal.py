@@ -33,6 +33,9 @@ Die Spalte "mit 200 aber <400 Bytes" ist der teuerste Fehlerfall dieser Route: e
 darauf seit v1.23.39 mit 503; diese Spalte ist die Kontrolle, dass er es auch tut.
 """
 import re, sys, collections, maxminddb
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from logopen import open_log  # gepackte Tageslogs transparent lesen (deploy/logs-retain.sh)
 
 ASN = maxminddb.open_database('/opt/weathervio/geoip/dbip-asn.mmdb')
 _cache = {}
@@ -67,7 +70,7 @@ empty = collections.Counter()
 
 for fn in sorted(files):
     try:
-        fh = open(fn, errors='replace')
+        fh = open_log(fn, errors='replace')
     except OSError:
         continue
     with fh:

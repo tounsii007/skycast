@@ -4,6 +4,9 @@
 #   gcrawl-hourly.py <startUTC> <endUTC> <out.json> <logs…>
 import sys, re, json, maxminddb
 from collections import defaultdict, Counter
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from logopen import open_log  # gepackte Tageslogs transparent lesen (deploy/logs-retain.sh)
 
 START, END, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 FILES = sys.argv[4:]
@@ -43,7 +46,7 @@ fake = 0
 ipcache = {}
 for path in FILES:
     try:
-        f = open(path, "rb")
+        f = open_log(path, "rb")
     except FileNotFoundError:
         continue
     with f:

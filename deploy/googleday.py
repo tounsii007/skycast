@@ -23,6 +23,9 @@ Indexierung zaehlt. `GoogleOther` besteht groesstenteils aus RSC-Prefetches unte
 `Seiten` trennt das bereits, aber die `Req`-Summe tut es nicht.
 """
 import re, sys, collections, maxminddb
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from logopen import open_log  # gepackte Tageslogs transparent lesen (deploy/logs-retain.sh)
 
 ASN = maxminddb.open_database('/opt/weathervio/geoip/dbip-asn.mmdb')
 _c = {}
@@ -71,7 +74,7 @@ fake = 0
 
 for fn in files:
     try:
-        fh = open(fn, errors='replace')
+        fh = open_log(fn, errors='replace')
     except OSError:
         continue
     with fh:
