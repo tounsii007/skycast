@@ -134,6 +134,51 @@ describe("every title accessor says what must survive the clamp", () => {
     ).toBe(false);
   });
 
+  it("cuts at the break the language actually writes", () => {
+    // Three break rules that were written for Latin prose and silently did nothing elsewhere.
+    // Each was counted over the 13,225 shipped metaTitle templates before it was changed.
+
+    // (a) The Japanese 2連ダーシ / Chinese 破折号 carries no spaces, so it was not in SEPARATORS
+    // and a title whose only break was that dash had no cut point at all: 52 of 128 ja/zh
+    // templates, among them every /best-weather/<country> page in Japanese.
+    const ja = "今、ドミニカ共和国で最も天気が良い場所——リアルタイム都市ランキング";
+    expect(titleWidth(ja)).toBeGreaterThan(TITLE_BODY_BUDGET);
+    expect(titleWidth(clampTitle(ja))).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+    expect(clampTitle(ja)).toBe("今、ドミニカ共和国で最も天気が良い場所");
+
+    // (b) TAIL_BREAKS held " و " with a space on BOTH sides. Arabic binds the conjunction to the
+    // following word, so that entry matched 0 of 147 Arabic templates while 42 use the bound
+    // form. The break is now " و" — space before, none after.
+    const ar = "تاريخ جودة الهواء في الجمهورية الدومينيكية — الاتجاهات والمواسم وجسيمات PM2.5";
+    expect(titleWidth(clampTitle(ar))).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+
+    // (c) A tail candidate ending in a hyphen is half a word: German, Dutch, the Nordic
+    // languages, Finnish, Estonian and Hungarian write a coordinated compound with a suspended
+    // hyphen, and the preferred break landed exactly on the orphan. 19 (template, language)
+    // pairs, of which /de/surf-spots shipped live as "Surfspots – Wellen-".
+    const de = "Surfspots – Wellen- und Windvorhersage für die besten Reviere";
+    expect(clampTitle(de)).not.toMatch(/[-‐-―]$/);
+  });
+
+  it("never clamps a title down to the bare place name", () => {
+    // "Berlin" alone says as little as "Forecast confidence" alone, and worse in one way: every
+    // city in that language then ships the identical <title>. Six templates did it — cs/sk/bg/sl
+    // confidence.metaTitle and bg/uk windenergy.metaTitle, all written "{city} – <intent>: <tail>"
+    // with the first separator immediately after the place. The clamp now prefers a later
+    // separator when the earlier one would leave only the entity AND the later head still fits.
+    const cases = [
+      "Berlin – spolehlivost předpovědi: rozptyl ansámblu a spolehlivost",
+      "Berlin – надеждност на прогнозата: разсейване на ансамбъла и надеждност",
+      "Berlin — вітроенергетика: вітер на висоті маточини та КВВП",
+    ];
+    for (const t of cases) {
+      const out = clampTitle(t, TITLE_BODY_BUDGET, "Berlin");
+      expect(out.trim(), `clamped to the bare place: "${t}"`).not.toBe("Berlin");
+      expect(titleWidth(out), `over budget: "${out}"`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+      expect(out).toContain("Berlin");
+    }
+  });
+
   it("no language loses the place on the three worst-hit keys", () => {
     const LANGS = ("en de fr es it pt nl pl cs sk sl hr bg ro hu el tr ru uk sv da nb fi is et "
       + "lv lt ca ar fa ja ko zh vi").split(" ");

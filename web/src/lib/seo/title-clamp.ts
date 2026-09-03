@@ -72,7 +72,13 @@ export function titleWidth(s: string): number {
  * Latin place name the way a bare "-" or "–" can, and adding either of those would cut straight
  * through "São Paulo/Guarulhos–Governor André Franco Montoro".
  */
-export const SEPARATORS = [" — ", " – ", " · ", " - ", ": ", "："];
+// "——" is the Japanese 2連ダーシ and the Chinese 破折号, written WITHOUT surrounding spaces — the
+// house form the typography guard already enforces in those two languages. It was missing here,
+// so a ja or zh title whose only break is that dash had no cut point at all and came back
+// untouched: measured over the shipped tables, 52 of 128 ja/zh metaTitle templates, among them
+// every /best-weather/<country> page in Japanese (69–83 units against a budget of 62).
+// It sits LAST so the spaced forms still win where a title carries both.
+export const SEPARATORS = [" — ", " – ", " · ", " - ", ": ", "：", "——"];
 /**
  * Where a descriptive tail may be cut short — list boundaries, never mid-phrase.
  *
@@ -99,7 +105,7 @@ export const SEPARATORS = [" — ", " – ", " · ", " - ", ": ", "："];
 const TAIL_BREAKS = [
   ", ", " & ", "、", "、", "，", "・", "، ", " · ",
   " und ", " y ", " et ", " e ", " i ", " și ", " και ", " en ", " och ", " og ", " ja ", " és ",
-  " и ", " та ", " a ", " in ", " ir ", " un ", " و ", " ve ",
+  " и ", " та ", " a ", " in ", " ir ", " un ", " و", " ve ",
 ];
 
 /**
@@ -147,15 +153,33 @@ export function clampTitle(title: string, max = TITLE_BODY_BUDGET, keepArg?: str
   let cut = -1;
   let sepLen = 0;
   const carries = (upTo: number) => !keep || s.slice(0, upTo).includes(keep);
-  for (const sep of SEPARATORS) {
-    let i = s.indexOf(sep);
-    while (i > 0) {
-      if (carries(i) && (cut === -1 || i < cut)) {
-        cut = i;
-        sepLen = sep.length;
+  // …and the head must say something BESIDES the entity. A title clamped to "Berlin" alone is
+  // exactly as useless as one clamped to "Forecast confidence" alone, and worse in one way: every
+  // city in that language then ships the identical <title>. Six templates did this — cs/sk/bg/sl
+  // confidence.metaTitle and bg/uk windenergy.metaTitle, all written "{city} – <intent>: <tail>",
+  // where the first separator sits immediately after the place.
+  //
+  // The later cut must still FIT, and that condition is not decoration: the first version of this
+  // rule preferred an informative head unconditionally, rescued those six titles and pushed TEN
+  // others past the budget with a droppable tail still in them — caught by
+  // per-place-title-length.test.ts, the same guard that caught the `keep` regression. A rule that
+  // trades six bare titles for ten over-long ones is not an improvement.
+  const informative = (upTo: number) =>
+    (!keep || s.slice(0, upTo).trim() !== keep.trim()) && titleWidth(s.slice(0, upTo)) <= max;
+  for (const pass of [true, false]) {
+    for (const sep of SEPARATORS) {
+      let i = s.indexOf(sep);
+      while (i > 0) {
+        // First pass demands an informative head that fits; the second accepts any that carries
+        // `keep`, so a title with no better cut is no worse off than before.
+        if (carries(i) && (!pass || informative(i)) && (cut === -1 || i < cut)) {
+          cut = i;
+          sepLen = sep.length;
+        }
+        i = s.indexOf(sep, i + 1);
       }
-      i = s.indexOf(sep, i + 1);
     }
+    if (cut !== -1) break;
   }
   // No separator leaves `keep` in the head: shorten from the END instead of dropping a half,
   // so the distinguishing token survives even in a title that is one long phrase.
@@ -175,6 +199,16 @@ export function clampTitle(title: string, max = TITLE_BODY_BUDGET, keepArg?: str
     let idx = tail.indexOf(brk);
     while (idx > 0) {
       const candidate = tail.slice(0, idx);
+      // A candidate ending in a hyphen is half a word. German, Dutch, the Nordic languages,
+      // Finnish, Estonian and Hungarian write a coordinated compound with a SUSPENDED hyphen —
+      // "Wellen- und Windvorhersage", "tuntuu kuin- ja …" — and the break this loop prefers is
+      // exactly the point where the first conjunct is left as an orphaned prefix. Measured over
+      // the shipped tables: 19 (template, language) pairs, among them /de/surf-spots, which
+      // shipped the live title "Surfspots – Wellen-".
+      if (/[-‐-―]$/.test(candidate)) {
+        idx = tail.indexOf(brk, idx + 1);
+        continue;
+      }
       if (titleWidth(candidate) <= room && candidate.length > best.length) best = candidate;
       idx = tail.indexOf(brk, idx + 1);
     }
