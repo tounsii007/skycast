@@ -6,6 +6,13 @@
  * Sperrung beheben". This file pins the result, because a crawler block on this site is not one
  * switch but FIVE independent ones, and each of them alone is enough to keep the crawler out:
  *
+ * NACHTRAG 03.09.2026: die ENTKAPPUNG wurde zurueckgenommen, die Entsperrung nicht. Ahrefs lief
+ * vier Tage spaeter bei 44.389 Anfragen in 24 h gegen 4.138 von Googlebot und nahm 91,4 % der
+ * Renderzeit beider Frontends. Es darf weiterhin die ganze Seite crawlen — nur nicht mehr
+ * schneller als 10 r/min (`zone=ahrefs`). Was dieser Test seither festnagelt, ist beides:
+ * NICHT gesperrt UND unter einem Deckel, der unter der gemessenen Last liegt. Ein Deckel
+ * darueber waere keiner, und genau den empfiehlt der Kommentar bei $heavy_bot noch.
+ *
  *   1. web/src/app/robots.ts            — the cooperative half the crawler reads
  *   2. nginx `location = /robots.txt`   — the copy that is actually SERVED (the edge answers it;
  *                                          the app route never reaches a crawler in production)
@@ -171,10 +178,33 @@ describe("Ahrefs: the cooperative half (robots.txt, both copies)", () => {
 describe("Ahrefs: the throttle (the half that refuses with 429, not 403)", () => {
   const heavy = () => block("map $http_user_agent $heavy_bot");
 
-  it("neither agent is metered", () => {
-    // An EMPTY key is what makes nginx skip limit_req entirely — same as Googlebot and bingbot.
-    expect(mapValue(heavy(), UA.bot), "AhrefsBot is rate-limited").toBe("");
-    expect(mapValue(heavy(), UA.audit), "AhrefsSiteAudit is rate-limited").toBe("");
+  it("neither agent lands in einem GETEILTEN Eimer", () => {
+    // Der leere Schluessel haelt beide aus `aibots` heraus — dem 2-r/s-Eimer, den sich zehn
+    // fremde Crawler teilen. Ihre Grenze ist seit 03.09.2026 die EIGENE Zone `ahrefs`, nicht
+    // dieser hier. Das ist der Unterschied zwischen "gedeckelt" und "verdraengt".
+    expect(mapValue(heavy(), UA.bot), "AhrefsBot im geteilten aibots-Eimer").toBe("");
+    expect(mapValue(heavy(), UA.audit), "AhrefsSiteAudit im geteilten aibots-Eimer").toBe("");
+  });
+
+  it("beide tragen den ahrefs-Schluessel und die Zone deckelt unter ihrem gemessenen Volumen", () => {
+    // Am 30.08.2026 wurde Ahrefs entsperrt UND entkappt. Vier Tage spaeter, ueber 24 h gemessen:
+    // 44.389 Anfragen (1.850/h) gegen 4.138 von Googlebot, und 91,4 % der gesamten Renderzeit.
+    // Betreiberentscheidung 03.09.: deckeln, nicht sperren.
+    const key = block("map $http_user_agent $ahrefs_key");
+    expect(mapValue(key, UA.bot)).toBe("ahrefs");
+    expect(mapValue(key, UA.audit)).toBe("ahrefs");
+
+    // DIE ZAHL IST DER PUNKT, nicht die Existenz der Zone. Der Kommentar bei $heavy_bot empfiehlt
+    // fuer diesen Fall den 2-r/s-Eimer `aibots` — das waeren 7.200 Anfragen/Stunde, also das
+    // Zwei- bis Vierfache dessen, was gebremst werden soll. Eine Bremse ueber der Last ist keine.
+    // Deshalb prueft dieser Test die Rate und nicht nur die Verdrahtung.
+    const zone = /limit_req_zone \$ahrefs_key zone=ahrefs:\d+m rate=(\d+)r\/(s|m);/.exec(conf());
+    expect(zone, "zone=ahrefs fehlt").not.toBeNull();
+    const perHour = zone![2] === "s" ? Number(zone![1]) * 3600 : Number(zone![1]) * 60;
+    expect(perHour, `Deckel ${perHour}/h liegt ueber der gemessenen Last`).toBeLessThan(1850);
+
+    // Und sie muss an BEIDEN Content-Locations haengen, sonst deckelt sie die Haelfte der Seiten.
+    expect((conf().match(/limit_req zone=ahrefs burst=\d+ nodelay;/g) ?? []).length).toBe(2);
   });
 
   it("both entries still EXIST — deleting them is not the same as emptying them", () => {
