@@ -358,10 +358,14 @@ function trimTailKeeping(s: string, max: number, keep: string): string {
   // The token often sits inside brackets — "… (BCN)" — and cutting right after it left the
   // bracket hanging open in the SERP: "Аеропорт … (BCN". Close what the cut opened, taking the
   // real closer from the source when it is the next character rather than inventing one.
-  const opens = (out.match(/\(/g) ?? []).length - (out.match(/\)/g) ?? []).length;
-  if (opens > 0) {
-    const after = s.slice(out.length).match(/^\s*\)+/);
-    out += after ? after[0].trimStart() : ")".repeat(opens);
+  // …and the same for the full-width pair, which zh and ja write around a CJK qualifier (see
+  // parenthesize() in place-disambiguation.ts). Closing only the ASCII form would leave
+  // "済南（山東省" hanging open in exactly the languages the wide bracket exists for.
+  for (const [open, close] of [["(", ")"], ["（", "）"]] as const) {
+    const opens = out.split(open).length - out.split(close).length;
+    if (opens <= 0) continue;
+    const after = s.slice(out.length).match(open === "(" ? /^\s*\)+/ : /^\s*）+/);
+    out += after ? after[0].trimStart() : close.repeat(opens);
   }
   return out;
 }

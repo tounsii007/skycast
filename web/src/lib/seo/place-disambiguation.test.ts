@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { isAmbiguousPlace, cityLabelWithRegion, sameNameTwins } from "./place-disambiguation";
+import { isAmbiguousPlace, cityLabelWithRegion, parenthesize, sameNameTwins } from "./place-disambiguation";
 import type { City } from "@/lib/world-cities";
 
 const city = (o: Partial<City>): City =>
@@ -27,6 +27,28 @@ describe("cityLabelWithRegion", () => {
 
   it("falls back to the bare name rather than print an empty parenthesis", () => {
     expect(cityLabelWithRegion("Friedberg", city({ regionName: "" }), "de")).toBe("Friedberg");
+  });
+});
+
+describe("parenthesize", () => {
+  it("writes the bracket pair the language actually writes, not the one the keyboard has", () => {
+    // This label is assembled at RUNTIME, so no translator ever saw it: the ASCII pair was
+    // hard-coded and shipped in all 34 languages. Counted over the CJK lines of the shipped
+    // tables: zh writes 829 full-width against 9 half-width, ja 799 against 0 — and ko writes
+    // 700 half-width against 0. "CJK" is not one convention, and treating it as one would have
+    // rewritten every Korean label.
+    expect(parenthesize("济南", "山东省", "zh")).toBe("济南（山东省）");
+    expect(parenthesize("大町", "長野県", "ja")).toBe("大町（長野県）");
+    expect(parenthesize("광주", "경기도", "ko")).toBe("광주 (경기도)");
+    expect(parenthesize("Rheinau", "Baden-Württemberg", "de")).toBe("Rheinau (Baden-Württemberg)");
+  });
+
+  it("keeps the half-width pair around a Latin qualifier, even in zh and ja", () => {
+    // The nine half-width brackets in the Chinese tables all wrap a Latin abbreviation —
+    // «《电信媒体法》(TMG)». A wide pair around "BCN" would be as wrong as a narrow one around 山东省,
+    // so the rule tests the QUALIFIER's script and not the language alone.
+    expect(parenthesize("巴塞罗那机场", "BCN", "zh")).toBe("巴塞罗那机场 (BCN)");
+    expect(parenthesize("成田国際空港", "NRT", "ja")).toBe("成田国際空港 (NRT)");
   });
 });
 

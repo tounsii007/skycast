@@ -43,7 +43,32 @@ export function cityLabelWithRegion(cityLoc: string, city: City, lang: PageLang)
   const slug = city.slug && city.slug.length ? city.slug : citySlug(city);
   if (SAME_REGION_SLUGS.has(`${city.countryCode}/${slug}`)) return cityLoc;
   const region = localizedRegion(city.regionName, lang);
-  return region && region !== cityLoc ? `${cityLoc} (${region})` : cityLoc;
+  return region && region !== cityLoc ? parenthesize(cityLoc, region, lang) : cityLoc;
+}
+
+/** Han, Hiragana or Katakana — the scripts whose brackets are full-width. */
+const CJ_SCRIPT = /[぀-ヿ㐀-鿿]/;
+
+/**
+ * Append " (qualifier)" with the bracket pair the language actually writes.
+ *
+ * This label is BUILT AT RUNTIME, so it never passed under a translator's eye: the ASCII pair was
+ * hard-coded and shipped in all 34 languages. Counted over the CJK lines of the shipped tables,
+ * the translators are unanimous and they do NOT agree with each other — zh writes 829 full-width
+ * against 9 half-width, ja 799 against 0, and ko writes 700 half-width against 0. Treating "CJK"
+ * as one group would have broken every Korean label.
+ *
+ * The zh exceptions are the tell: all nine wrap a LATIN abbreviation — «《电信媒体法》(TMG)» — so the
+ * rule is not the language alone but what stands inside the brackets. A full-width pair around
+ * "(BCN)" would be as wrong as a half-width pair around「（山東省）」. Hence the script test on the
+ * qualifier rather than a language list on its own.
+ *
+ * Full-width brackets carry their own side-bearings, so the space before them has to go; keeping
+ * it would print the very gap the wide form exists to avoid.
+ */
+export function parenthesize(label: string, qualifier: string, lang: PageLang): string {
+  const wide = (lang === "zh" || lang === "ja") && CJ_SCRIPT.test(qualifier);
+  return wide ? `${label}（${qualifier}）` : `${label} (${qualifier})`;
 }
 
 /**
@@ -96,6 +121,6 @@ export function sameNameTwins(
         ? `${langPrefix}/weather/${cs}/${slug}`
         : `${langPrefix}/weather/${cs}/${regionSlug}/${slug}`,
       // The region name is the whole point of the link, so it is localized like the heading is.
-      label: `${city.name} (${localizedRegion(regionName, lang) || regionName})`,
+      label: parenthesize(city.name, localizedRegion(regionName, lang) || regionName, lang),
     }));
 }

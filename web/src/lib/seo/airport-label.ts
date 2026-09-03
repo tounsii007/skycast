@@ -1,6 +1,7 @@
 import type { Airport } from "./airports";
 import { canonicalEnglishName, localizedCity, localizedRegion } from "@/lib/place-i18n";
 import type { PageLang } from "./i18n-seo";
+import { parenthesize } from "./place-disambiguation";
 
 // ── The name itself ──────────────────────────────────────────────────────────────────────────
 //
@@ -118,5 +119,5 @@ export function airportLabel(
   if (!a.regionName) return name;
   const region = localizedRegion(a.regionName, lang);
   // A bare name beats an empty parenthesis, and beats one that merely repeats the name.
-  return region && region !== name ? `${name} (${region})` : name;
+  return region && region !== name ? parenthesize(name, region, lang) : name;
 }
