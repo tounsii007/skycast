@@ -5,7 +5,7 @@ import { countryName, cityPath, countrySlug } from "@/lib/seo/place-format";
 import { resolveCityLoose } from "@/lib/db/seo";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
-import { tstr } from "@/lib/i18n-server";
+import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { getHistoryCached } from "@/lib/seo/air-cached";
 import { getYearHistoryCached } from "@/lib/seo/history-year-server";
 import { hasHistoryData } from "@/lib/seo/data-quality";
@@ -17,7 +17,7 @@ import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { histStr, hasHistoryLocale } from "@/lib/seo/history-locales";
 import { ogCityImage } from "@/lib/seo/og-url";
-import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { NearbyInView } from "@/components/seo/NearbyInView";
@@ -78,11 +78,6 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
   const weatherHref = `${prefix}${enWeatherPath}`;
   const enHistoryPath = enWeatherPath.replace("/weather/", "/weather-history/");
   const histPrefixPath = `${prefix}${enHistoryPath}`;
-  // /climate is a BARE-SLUG view, so it does not follow the catch-all rewrite above: its URL is the
-  // store's canonical slug, which for a curated exonym is not slugify(name). This chip was
-  // `/climate/${citySlug(city)}`; measured live on 30.08.2026, /weather/germany/munich offered
-  // /climate/munchen while the sitemap advertises /climate/munich. null ⇒ the chip is dropped.
-  const climateHref = viewPagePath("climate", city, prefix);
 
   const [h, year] = await Promise.all([getHistoryCached(city.lat, city.lon, 21), getYearHistoryCached(city.lat, city.lon)]);
   const hasRecent = !!h && hasHistoryData(h);
@@ -241,17 +236,12 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
         <h2 className="text-sm font-semibold text-ink">{s("moreTitle", { city: cityLoc })}</h2>
         <p className="mt-1 text-sm text-ink-soft">{s("moreBody")}</p>
         <div className="mt-3 flex flex-wrap gap-2">
-          {/* Two targets that do NOT depend on this city's population, so the section still offers
-              a way out below the 50k gate — where the climate sibling underneath renders noindex
-              and was therefore omitted, leaving a single chip. The hourly page rides the primary
-              gate, the country hub is indexable everywhere. */}
-          <Link href={weatherHref} className="chip">{s("linkForecast")}</Link>
-          <Link href={`${weatherHref}/hourly`} className="chip">{tstr(lang, "page.hourlyTitle")}</Link>
+          {cityMoreForLinks(city, lang, "history").map((l) => (
+            <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
+          ))}
+          {/* The country hub — the one exit here that is not a per-city page, so it survives below
+              every secondary gate alongside the cluster's two PRIMARY-tier chips. */}
           <Link href={`${prefix}/country/${countrySlug(city.countryCode)}`} className="chip">{country}</Link>
-          {/* Climate sibling shares the 50k gate — link only where indexable. */}
-          {climateHref && citySecondaryIndexableLang(city, lang) && (
-            <Link href={climateHref} className="inset-surface rounded-full px-3 py-1.5 text-xs font-medium text-brand transition hover:text-ink">{s("linkClimate")}</Link>
-          )}
         </div>
       </section>
       <NearbyInView city={city} lang={lang} hrefFor={(c) => `${prefix}${cityPath(c).replace("/weather/", "/weather-history/")}`} />

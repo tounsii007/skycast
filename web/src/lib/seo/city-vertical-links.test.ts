@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { cityVerticalLinks, cityMoreForLinks, MORE_FOR_KEYS } from "./city-vertical-links";
 import { SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP } from "./robots";
 import type { City } from "@/lib/world-cities";
+import type { PageLang } from "./i18n-seo";
 
 // Marburg an der Lahn — the case that exposed the gap: a real 77k Kreisstadt whose
 // /heat-stress, /fire-weather and /soaring-weather pages all render full data but were
@@ -75,6 +76,7 @@ describe("cityMoreForLinks", () => {
     expect(keys).toContain("farming");
     expect(keys).toContain("climate");
     expect(keys).toContain("history");
+    expect(keys).toContain("longrange");
     expect(keys.length).toBeGreaterThan(10);
     // Never a self-link — that is the whole job of the exclude argument.
     expect(keys).not.toContain("nowcast");
@@ -105,6 +107,16 @@ describe("cityMoreForLinks", () => {
     // The two BARE-SLUG views carry no country segment — see BARE_SLUG_VIEWS.
     expect(byView.climate).toBe("/de/climate/marburg-an-der-lahn");
     expect(byView["best-time"]).toBe("/de/best-time-to-visit/marburg-an-der-lahn");
+    expect(byView.longrange).toBe("/de/long-range-forecast/germany/marburg-an-der-lahn");
+  });
+
+  it("maps en-US to the BARE prefix, like every other URL rule in the app", () => {
+    // /climate-risk still passes "en-US". A hand-rolled `lang === "en"` test turns that into
+    // "/en-US/weather/...", which is not a route; withLangPrefix is the one rule that knows it.
+    for (const l of cityMoreForLinks(marburg, "en-US" as PageLang)) {
+      expect(l.href, l.view).not.toContain("/en-US/");
+      expect(l.href.startsWith("/"), l.view).toBe(true);
+    }
   });
 
   it("labels natively in every SEO language, never a raw key", () => {

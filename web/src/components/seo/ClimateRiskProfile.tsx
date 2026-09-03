@@ -7,6 +7,7 @@ import type { City } from "@/lib/world-cities";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { withLangPrefix } from "@/lib/seo/view-path";
 import { citySecondaryIndexableLang } from "@/lib/seo/robots";
+import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { topCitiesOf, topWorldCities } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { trendDirection, trendMagnitude, type RiskMetric } from "@/lib/climate-projection";
@@ -91,11 +92,8 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
   // answer. The self path had three call sites of its own (breadcrumb leaf, WebPage, Dataset).
   const cityHref = `${prefix}${cityPath(city)}`;
   const selfHref = viewPagePath("climate-risk", city, prefix);
-  // climate + best-time-to-visit are single-segment views of the SAME place, so all three paths
-  // stand or fall on one placeSlug — but each is asked for by name, so a future change to the
-  // URL shape of one of them cannot silently ride along on another's.
-  const climateHref = viewPagePath("climate", city, prefix);
-  const bestTimeHref = viewPagePath("best-time-to-visit", city, prefix);
+  // /climate and /best-time-to-visit now come from the shared cluster, which builds them through
+  // this same viewPath rule — so a place without a publishable slug drops the chip there too.
   // Onward internal-linking pools — single-slug /climate-risk/<slug>, the form the route
   // (`[slug]`) and the hub resolve, NOT the multi-segment cityPath used by catch-all views.
   const others = riskChips((await topCitiesOf(city.countryCode, 16)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12), prefix);
@@ -234,16 +232,14 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{fillCr(t.moreTitle, { city: cityLoc })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={cityHref} className="chip">{t.linkForecast}</Link>
-          {/* climate + best-time share the 50k gate — link only where indexable. And only where
-              the place HAS the URL: a chip is pure discretionary linking, so no chip beats a chip
-              onto an alias that this page's own canonical is busy pointing away from. */}
-          {citySecondaryIndexableLang(city, lang) && (
-            <>
-              {climateHref && <Link href={climateHref} className="chip">{t.linkClimate}</Link>}
-              {bestTimeHref && <Link href={bestTimeHref} className="chip">{t.linkBestTime}</Link>}
-            </>
-          )}
+          {/* The shared cluster (see city-vertical-links): every entry carries its own target's
+              gate and its own viewPath, so a place without a publishable slug drops out instead
+              of landing on an alias this page's canonical is busy pointing away from. `lang` is
+              widened here because this view still carries "en-US"; both label tables fall back to
+              English for it, and withLangPrefix inside the builder maps it to the bare prefix. */}
+          {cityMoreForLinks(city, lang as PageLang).map((l) => (
+            <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
+          ))}
         </div>
       </section>
 

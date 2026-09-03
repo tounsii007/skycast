@@ -18,13 +18,16 @@
 //   • flood-risk — indexability depends on hasFloodData (a real GloFAS watercourse, not a land
 //     cell), which needs an upstream fetch. The city page must not add a per-vertical fetch just to
 //     decide a link, and linking blind would send visitors to "no river here" pages.
+//   • surf-weather and beach-weather — the same rule for the same reason: both gate on a marine
+//     data check (hasSurfData / the beach payload), so for an inland city like Marburg the chip
+//     would point at a page with nothing on it.
 import type { City } from "@/lib/world-cities";
 import type { PageLang } from "./i18n-seo";
 import { ps } from "./i18n-seo-pages";
 import { tstr } from "@/lib/i18n-server";
 import { cityPath } from "./place-format";
 import { viewCityTarget } from "./internal-links";
-import { viewPath } from "./view-path";
+import { viewPath, withLangPrefix } from "./view-path";
 import { citySecondaryIndexable, cityMicroNicheIndexable } from "./robots";
 
 /** view key (as used by viewCityTarget + the "<key>.breadcrumb" label, translated in all 34
@@ -57,7 +60,7 @@ export interface CityVerticalLink {
 export function cityVerticalLinks(city: City, lang: PageLang): CityVerticalLink[] {
   const secondary = citySecondaryIndexable(city);
   const micro = cityMicroNicheIndexable(city);
-  const prefix = lang === "en" ? "" : `/${lang}`;
+  const prefix = withLangPrefix("", lang);
   const base = cityPath(city);
   return CITY_VERTICALS.filter((v) => (v.tier === "secondary" ? secondary : micro)).map((v) => ({
     view: v.view,
@@ -120,6 +123,10 @@ const MORE_FOR: MoreForEntry[] = [
   // makes for this link.
   { key: "pollen", slug: "pollen", tier: "secondary", label: (l) => ps(l, "common.pollenForecast") },
   { key: "best-time", slug: "best-time-to-visit", tier: "secondary", label: (l) => tstr(l, "nav.bestTime") },
+  // Measured 03.09.2026: /long-range-forecast/<country>/<city> was linked from exactly ONE
+  // surface in the whole site — the English /faq page. Not even the city page carried it. It
+  // gates like every other secondary vertical (cityDataRobotsLang), so it belongs here.
+  { key: "longrange", slug: "long-range-forecast", tier: "secondary", label: (l) => tstr(l, "nav.longrange") },
   { key: "history", slug: "weather-history", tier: "secondary", label: (l) => tstr(l, "nav.history") },
   { key: "climate", slug: "climate", tier: "secondary", label: (l) => tstr(l, "nav.climate") },
   { key: "uv", slug: "uv-index", tier: "secondary", label: (l) => ps(l, "uv.breadcrumb") },
@@ -157,7 +164,9 @@ export function cityMoreForLinks(
   const skip = new Set(typeof exclude === "string" ? [exclude] : exclude);
   const secondary = citySecondaryIndexable(city);
   const micro = cityMicroNicheIndexable(city);
-  const prefix = lang === "en" ? "" : `/${lang}`;
+  // withLangPrefix, not a local `lang === "en"` test: it is the one rule that also knows "en-US"
+  // (climate-risk still carries that code), which a hand-rolled test turns into "/en-US/…".
+  const prefix = withLangPrefix("", lang);
   const out: CityVerticalLink[] = [];
   for (const e of MORE_FOR) {
     if (skip.has(e.key)) continue;

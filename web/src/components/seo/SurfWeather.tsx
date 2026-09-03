@@ -11,6 +11,7 @@ import { tstr } from "@/lib/i18n-server";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { topCitiesOf } from "@/lib/db/seo";
 import { citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
+import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getSurfCached } from "@/lib/seo/surf-cached";
 import { nearbySurfSpots, nearbySurfSpotsWithKm } from "@/lib/seo/surf-spots";
@@ -279,12 +280,15 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={weatherHref} className="chip">{ps(lang, "common.weatherForecast")}</Link>
+          {cityMoreForLinks(city, lang).map((l) => (
+            <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
+          ))}
+          {/* The beach twin is the closest sibling of this page's intent and the shared cluster
+              deliberately leaves it out (it gates on a marine data check, so linking it blind from
+              an inland city lands on an empty page). Here the city already HAS surf data, so the
+              coast is not in question. */}
           {secondaryIndexable && (
-            <>
-              <Link href={weatherHref.replace("/weather/", "/beach-weather/")} className="chip">{p("beachLink")}</Link>
-              <Link href={weatherHref.replace("/weather/", "/mountain-weather/")} className="chip">{ps(lang, "mountain.breadcrumb")}</Link>
-            </>
+            <Link href={weatherHref.replace("/weather/", "/beach-weather/")} className="chip">{p("beachLink")}</Link>
           )}
         </div>
       </section>

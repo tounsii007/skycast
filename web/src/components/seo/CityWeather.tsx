@@ -1309,6 +1309,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           {secondaryIndexable && (
             <>
               <Link href={`${weatherPrefix}${enWeatherPath.replace("/weather/", "/weather-history/")}`} className="chip">{tstr(lang, "nav.history")}</Link>
+              {/* Long-range was linked from exactly ONE surface in the whole site (the English
+                  /faq page), measured 03.09.2026 — not even from here, the page whose own forecast
+                  it extends. Same 50k gate as its neighbours in this block. */}
+              <Link href={`${weatherPrefix}${enWeatherPath.replace("/weather/", "/long-range-forecast/")}`} className="chip">{tstr(lang, "nav.longrange")}</Link>
               {climateHref && <Link href={climateHref} className="chip">{tstr(lang, "nav.climate")}</Link>}
             </>
           )}
