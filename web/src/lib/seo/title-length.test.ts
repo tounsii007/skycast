@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { tstr } from "@/lib/i18n-server";
 import { VIEW_META_TITLES, viewMetaTitle } from "./view-meta-titles";
+import { titleWidth, TITLE_SUFFIX_WIDTH } from "./title-clamp";
 
 // Google renders roughly 55–60 characters of a title. The root layout appends " — Weathervio"
 // (13 characters) to every child segment, so a page has ~45 characters of useful room. Several app
@@ -10,7 +11,13 @@ import { VIEW_META_TITLES, viewMetaTitle } from "./view-meta-titles";
 // The snippet title and the H1 are now separate strings with separate jobs. These tests pin both
 // halves, because collapsing them again would either bloat the heading or empty the snippet.
 
-const SUFFIX = " — Weathervio".length;
+// Measured in RENDERED COLUMNS, not in `.length`. A CJK ideograph occupies two columns and one
+// `.length`, so counting characters told this test that a perfectly full Japanese title was
+// half empty: "時間別天気予報——48時間を1時間ごとに" is 33 characters and 48 columns. The window is
+// about what Google DRAWS, so it has to be measured the way clampTitle and TITLE_BUDGET measure.
+// The same `.length` assumption sat in app-view-meta's brand gate until v1.24.92, where it let
+// /ja/climate-risk ship 75 columns.
+const SUFFIX = TITLE_SUFFIX_WIDTH;
 const VIEWS = ["hourly", "copilot", "pro", "severe", "flight"] as const;
 const HEADING_KEY: Record<string, string> = {
   hourly: "page.hourlyTitle",
@@ -35,7 +42,7 @@ describe("snippet titles fill the window without overflowing it", () => {
 
   it.each(cases)("%s/%s renders within 50–62 characters", (lang, view) => {
     const t = viewMetaTitle(lang, view)!;
-    const len = t.length + SUFFIX;
+    const len = titleWidth(t) + SUFFIX;
     // The floor is 50 rather than 55: German and Italian compounds carry the same meaning in
     // fewer characters, and padding them to hit an English-derived number would read as filler.
     expect(len, `${lang}/${view} = "${t}"`).toBeGreaterThanOrEqual(50);
@@ -62,9 +69,13 @@ describe("a language without an entry keeps its own title", () => {
     // This is the whole reason these strings live outside the UI table: tstr() falls back to
     // English for a missing key, which on a <title> would put an English snippet on a Japanese
     // page. Returning null lets the caller keep the translated heading instead.
+    //
+    // Japanese used to stand here as the live example of an absent language. All 34 are filled
+    // in now, so the example has to be a code that will never be one — the mechanism is what
+    // this test pins, not which languages happen to be missing today.
     for (const view of VIEWS) {
-      expect(viewMetaTitle("ja", view)).toBeNull();
       expect(viewMetaTitle("xx", view)).toBeNull();
+      expect(viewMetaTitle("", view)).toBeNull();
     }
     expect(viewMetaTitle("en", "not-a-view")).toBeNull();
   });
