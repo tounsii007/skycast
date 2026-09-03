@@ -88,7 +88,12 @@ describe("the global HTML brake still exists at all", () => {
     // A per-IP key here would look like a rate limit and brake nothing: the 30.08. flood came from
     // 27.132 addresses making ~2 requests each.
     expect(CONF).toMatch(/limit_req_zone \$globalhtml_key zone=globalhtml:\d+m rate=\d+r\/s;/);
-    expect(CONF).toMatch(/map \$rl_exempt \$globalhtml_key \{/);
+    // The SOURCE of the map may grow another dimension — v1.24.99 keyed it on
+    // "$google_verified$rl_exempt" so verified Googlebot stops falling into the cap — and this
+    // assertion used to spell that source out literally, so it went red on a change it was never
+    // meant to police. What it must actually hold is the two things the header states: the map
+    // still reads $rl_exempt, and what it produces is $globalhtml_key.
+    expect(CONF).toMatch(/map\s+"?[^"\n]*\$rl_exempt[^"\n]*"?\s+\$globalhtml_key\s*\{/);
   });
 
   it("is applied at BOTH content locations or at neither — never at one", () => {
