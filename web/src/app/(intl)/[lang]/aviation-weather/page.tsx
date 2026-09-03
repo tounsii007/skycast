@@ -15,7 +15,7 @@ import { AdBanner, AdMobileBanner } from "@/components/ads";
 // Localized twin of /aviation-weather — see app/(intl)/[lang]/hourly/page.tsx for the pattern.
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
-  return localizedViewMetadata({ view: "aviation", lang, titleKey: "page.flightTitle", descKey: "page.flightDesc", path: "/aviation-weather", ogEyebrow: "Aviation Weather", ogSubtitle: "VFR · MVFR · IFR · LIFR · ceiling · wind" });
+  return localizedViewMetadata({ view: "aviation", lang, titleKey: "page.flightTitle", metaTitleView: "flight", descKey: "page.flightDesc", path: "/aviation-weather", ogEyebrow: "Aviation Weather", ogSubtitle: "VFR · MVFR · IFR · LIFR · ceiling · wind" });
 }
 
 export default async function LocalizedAviationPage({ params }: { params: Promise<{ lang: string }> }) {

@@ -15,7 +15,7 @@ import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 // Localized twin of /weather-copilot — see app/(intl)/[lang]/hourly/page.tsx for the pattern.
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
-  return localizedViewMetadata({ view: "copilot", lang, titleKey: "page.copilotTitle", descKey: "page.copilotDesc", path: "/weather-copilot", ogEyebrow: "Weather Copilot", ogSubtitle: "Ask · answers · recommendations" });
+  return localizedViewMetadata({ view: "copilot", lang, titleKey: "page.copilotTitle", metaTitleView: "copilot", descKey: "page.copilotDesc", path: "/weather-copilot", ogEyebrow: "Weather Copilot", ogSubtitle: "Ask · answers · recommendations" });
 }
 
 export default async function LocalizedCopilotPage({ params }: { params: Promise<{ lang: string }> }) {
