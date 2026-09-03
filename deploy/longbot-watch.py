@@ -316,13 +316,28 @@ def render(flagged: list[tuple[str, dict]], now: float) -> str:
 def publish(text: str, dry_run: bool) -> bool:
     """Map schreiben und nginx neu laden — aber nur, wenn sich der Inhalt geändert hat.
 
-    Der Vergleich lässt die Kopfzeile mit dem Zeitstempel aussen vor, sonst gäbe es jede Minute
-    einen Reload für nichts.
+    Verglichen werden NUR die Direktiven — Adresse und Wert, ohne den nachgestellten Kommentar.
+
+    Die erste Fassung liess bloss die reinen Kommentarzeilen aus. Das sah richtig aus und war es
+    nicht: hinter jedem Eintrag steht "# 1649 Anfragen, 145 min", und beide Zahlen wachsen mit
+    jeder Minute. Der Vergleich schlug damit IMMER an, solange überhaupt jemand markiert war —
+    gemessen am 03.09.2026, dem Tag, an dem der erste Crawler in die Liste kam: drei Reloads in
+    drei Minuten bei unveränderter Liste. Ein Reload forkt sämtliche Worker und liest die ganze
+    Konfiguration neu; im Minutentakt ist das kein Zustand, sondern ein Fehler.
     """
-    body = "\n".join(l for l in text.splitlines() if not l.startswith("#"))
+
+    def directives(lines: list[str]) -> str:
+        out = []
+        for line in lines:
+            line = line.split("#", 1)[0].strip()
+            if line:
+                out.append(line)
+        return "|".join(out)
+
+    body = directives(text.splitlines())
     try:
         with open(MAP_PATH, encoding="utf-8") as fh:
-            old = "\n".join(l for l in fh.read().splitlines() if not l.startswith("#"))
+            old = directives(fh.read().splitlines())
     except OSError:
         old = None
     if old == body:
