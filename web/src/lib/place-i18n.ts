@@ -737,22 +737,68 @@ export function canonicalEnglishName(name: string | undefined): string | undefin
  * throughout (see the airport data), and a table that disagrees with its own corpus would block
  * the exonym on every page that uses it.
  */
+// ── Where each exonym belongs ────────────────────────────────────────────────────────────────
+//
+// An exonym is a fact about ONE city. "Naples" → Neapel is right in Campania and wrong in
+// Florida; nothing in the table itself can tell the two apart, so the country has to.
+//
+// The list covers every entry that can rename a place VISIBLY — all 178 whose name differs from
+// the English one in at least one Latin-script language. That set is the whole exposure: a wrong
+// hit on "Dubai" (Dubai in all 34) changes nothing on screen, while a wrong hit on "Milan"
+// (Mailand, Milano, Milán, Mediolan) renames Milan, Tennessee. The 1,385 MENA rows carry Arabic
+// and Persian only and none of them differ in a Latin script, so they stay out — with one
+// consequence stated plainly: in ar/fa a same-named town elsewhere can still take the wrong
+// Arabic spelling. That is a smaller surface and a separate job.
+//
+// A value may name SEVERAL countries. Two reasons, both real:
+//   • Disputed or dual-coded territory — Laâyoune and Dakhla are coded EH by one source and MA
+//     by another. Recording only one silently drops the exonym on the city's OWN page, which is
+//     the opposite of what this guard is for. Dakhla shipped that way and this fixes it.
+//   • Jerusalem (IL/PS) and Hong Kong (HK/CN) for the same mechanical reason.
 const EXONYM_CC: Record<string, string> = {
-  Agadir: "MA", Algiers: "DZ", Alexandria: "EG", Annaba: "DZ", Athens: "GR",
-  Barcelona: "ES", Berlin: "DE", Bordeaux: "FR", "Buenos Aires": "AR", Casablanca: "MA",
-  Cologne: "DE", Dakhla: "MA", Dublin: "IE", Florence: "IT", Geneva: "CH",
-  Kolkata: "IN", Lagos: "NG", Lima: "PE", London: "GB", "Los Angeles": "US",
-  Madrid: "ES", Mumbai: "IN", Munich: "DE", Rabat: "MA", Rome: "IT",
-  "San Francisco": "US", Sanaa: "YE", Santiago: "CL", "São Paulo": "BR", Seville: "ES",
-  Sydney: "AU", Tallinn: "EE", "The Hague": "NL", Tripoli: "LY", Turin: "IT",
-  Venice: "IT", Warsaw: "PL", Washington: "US",
+  "Abu Dhabi": "AE", Accra: "GH", "Addis Ababa": "ET", Aden: "YE", Adrar: "DZ",
+  Agadir: "MA", Ahvaz: "IR", Aleppo: "SY", Alexandria: "EG", Algiers: "DZ",
+  Almaty: "KZ", Amman: "JO", Amsterdam: "NL", Ankara: "TR", Annaba: "DZ",
+  Antalya: "TR", Antwerp: "BE", Aswan: "EG", Asyut: "EG", Athens: "GR",
+  Baghdad: "IQ", Baku: "AZ", "Bandar Abbas": "IR", Bangkok: "TH", Barcelona: "ES",
+  Basel: "CH", Basra: "IQ", Beijing: "CN", Beirut: "LB", Belgrade: "RS",
+  Benghazi: "LY", Berlin: "DE", Bern: "CH", Bizerte: "TN", "Bogotá": "CO",
+  Bologna: "IT", Bordeaux: "FR", Bratislava: "SK", Brussels: "BE", Bucharest: "RO",
+  Budapest: "HU", "Buenos Aires": "AR", Cairo: "EG", "Cape Town": "ZA", Casablanca: "MA",
+  Chicago: "US", Cologne: "DE", Constantine: "DZ", Copenhagen: "DK", Cracow: "PL",
+  Dakar: "SN", Dakhla: "EH MA", Damascus: "SY", Dammam: "SA", Djerba: "TN",
+  Doha: "QA", Dresden: "DE", Dubai: "AE", Dublin: "IE", Edinburgh: "GB",
+  Fez: "MA", Florence: "IT", Frankfurt: "DE", "Gabès": "TN", Genoa: "IT",
+  Geneva: "CH", "Ghardaïa": "DZ", Giza: "EG", Gothenburg: "SE", Hamburg: "DE",
+  Havana: "CU", Helsinki: "FI", "Hong Kong": "HK CN", Hurghada: "EG", Isfahan: "IR",
+  Islamabad: "PK", Istanbul: "TR", Izmir: "TR", Jakarta: "ID", Jeddah: "SA",
+  Jerusalem: "IL PS", Johannesburg: "ZA", Kabul: "AF", Kairouan: "TN", Karachi: "PK",
+  Khartoum: "SD", Kolkata: "IN", "Kuwait City": "KW", Kyiv: "UA", Kyoto: "JP",
+  "Laâyoune": "EH MA", Lagos: "NG", Lahore: "PK", Lima: "PE", Lisbon: "PT",
+  Ljubljana: "SI", London: "GB", "Los Angeles": "US", Luxor: "EG", Lyon: "FR",
+  Madrid: "ES", Manama: "BH", Manila: "PH", Marrakesh: "MA", Marseille: "FR",
+  Mashhad: "IR", Mecca: "SA", Medina: "SA", Meknes: "MA", Melbourne: "AU",
+  "Mexico City": "MX", Milan: "IT", Misrata: "LY", Moscow: "RU", Mosul: "IQ",
+  Mumbai: "IN", Munich: "DE", Muscat: "OM", Nairobi: "KE", Naples: "IT",
+  "New Delhi": "IN", "New York": "US", Nice: "FR", Nouakchott: "MR", Nuremberg: "DE",
+  Oran: "DZ", Osaka: "JP", Oslo: "NO", Ouargla: "DZ", Paris: "FR",
+  "Port Said": "EG", "Port Sudan": "SD", Prague: "CZ", Qom: "IR", Rabat: "MA",
+  Reykjavik: "IS", Riga: "LV", "Rio de Janeiro": "BR", Riyadh: "SA", Rome: "IT",
+  "Saint Petersburg": "RU", "San Francisco": "US", Sanaa: "YE", Santiago: "CL",
+  "São Paulo": "BR", Seoul: "KR", Seville: "ES", Sfax: "TN", Shanghai: "CN",
+  Shiraz: "IR", Singapore: "SG", Sofia: "BG", Sousse: "TN", Stockholm: "SE",
+  Strasbourg: "FR", Stuttgart: "DE", Sydney: "AU", Tabriz: "IR", Tallinn: "EE",
+  Tamanrasset: "DZ", Tangier: "MA", Tashkent: "UZ", Tbilisi: "GE", Tehran: "IR",
+  "The Hague": "NL", Thessaloniki: "GR", Tokyo: "JP", Toronto: "CA", Tripoli: "LY",
+  Tunis: "TN", Turin: "IT", Venice: "IT", Vienna: "AT", Vilnius: "LT",
+  Warsaw: "PL", Washington: "US", Yerevan: "AM", Zagreb: "HR", Zurich: "CH",
 };
 
 /** Does this entry's exonym apply in `cc`? A caller without a country gets the old behaviour. */
 function appliesIn(entry: Names, cc: string | undefined): boolean {
   if (!cc) return true;
   const home = EXONYM_CC[entry.en];
-  return !home || home === cc.toUpperCase();
+  return !home || home.split(" ").includes(cc.toUpperCase());
 }
 
 /**
@@ -792,8 +838,26 @@ export function localizedCity(name: string | undefined, locale: string, cc?: str
   // Last resort: match ignoring diacritics/transliteration (e.g. a nearby-scan
   // "Ḥadāʾiq al Qubbah" vs the exonym key "Ḩadā'iq al Qubbah" → both fold to the
   // same key). Only reached after exact + base-strip misses, so precise entries win.
-  const norm = CITY_NORM.get(normKey(raw));
-  if (norm && appliesIn(norm, cc)) return norm[locale] ?? norm.en ?? raw;
+  //
+  // With a FLOOR, because folding has no lower bound on how much it may throw away and a
+  // short enough remainder stops identifying a place at all:
+  //
+  //   "Ama" (a village in Papua New Guinea)  →  "Amman"     ← pt "Amã", tilde folded away
+  //   "1"                                    →  "Al Qusais 1"  ← ar "القصيص 1", only the digit survives
+  //
+  // and, unfired but loaded, "Rim"→Rome (hr/sl), "Şam"→Damascus (tr), "Sus"→Sousse (tr),
+  // "Lió"→Lyon (ca). Every one of those is a spelling in SOME language, so the table is not
+  // wrong; the fold just leaves too little behind to tell two places apart. Four letters is
+  // where that stops: nothing shorter is reached this way except through a foreign spelling,
+  // and a foreign spelling is not what this function is handed — it renders a canonical name.
+  //
+  // canonicalEnglishName() deliberately keeps the loose form. It answers the opposite
+  // question, for the search box, where a user typing "Rom" SHOULD find Rome.
+  const key = normKey(raw);
+  if (key.length >= 4 && /[a-zß-ɏ]/.test(key)) {
+    const norm = CITY_NORM.get(key);
+    if (norm && appliesIn(norm, cc)) return norm[locale] ?? norm.en ?? raw;
+  }
   return raw;
 }
 

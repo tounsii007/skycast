@@ -24,21 +24,25 @@ describe("airport label — same name, which one is this?", () => {
   it("translates the region rather than pasting the English one", () => {
     // Same curated table the city pages use, so the two verticals cannot drift apart.
     expect(airportLabel(airportByIata("bkx")!, "de")).toBe("Brookings (South Dakota)");
-    const bavaria = airportLabel({ name: "Test", regionName: "Bavaria" }, "de");
+    const bavaria = airportLabel({ name: "Test", regionName: "Bavaria", countryCode: "DE" }, "de");
     expect(bavaria).toBe("Test (Bayern)");
   });
 
-  it("leaves the other 8,521 airports exactly as they are", () => {
+  it("adds no region to the other 8,521 airports", () => {
+    // The NAME may still change — since airport-name-i18n the city inside it is translated,
+    // so the German page reads "Bizerta Sidi Ahmed". What this test guards is the region
+    // parenthesis: it must stay off every row that did not ask for one.
     expect(airportLabel(airportByIata("fra")!, "de")).toBe("Frankfurt Main");
-    expect(airportLabel(airportByIata("qiz")!, "de")).toBe("Bizerte Sidi Ahmed");
+    expect(airportLabel(airportByIata("qiz")!, "de")).toBe("Bizerta Sidi Ahmed");
+    expect(airportLabel(airportByIata("qiz")!, "de")).not.toContain("(");
     const labelled = Object.values(raw).filter((e) => e.r).length;
     expect(labelled).toBeGreaterThan(60);
     expect(labelled).toBeLessThan(140); // a tripwire: this is a targeted field, not a second name
   });
 
   it("prints a bare name rather than an empty or repeating parenthesis", () => {
-    expect(airportLabel({ name: "Austin", regionName: "" }, "en")).toBe("Austin");
-    expect(airportLabel({ name: "Bavaria", regionName: "Bavaria" }, "en")).toBe("Bavaria");
+    expect(airportLabel({ name: "Austin", regionName: "", countryCode: "US" }, "en")).toBe("Austin");
+    expect(airportLabel({ name: "Bavaria", regionName: "Bavaria", countryCode: "DE" }, "en")).toBe("Bavaria");
   });
 
   it("stays silent where the KIND already changed the noun", () => {
