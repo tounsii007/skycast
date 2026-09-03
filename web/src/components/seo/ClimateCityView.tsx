@@ -19,6 +19,7 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { cityDataRobotsLang, citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
+import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { climateCityParagraph } from "@/lib/seo/climate-city-facts";
 import { FaqList } from "@/components/seo/FaqList";
@@ -405,13 +406,14 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{p("climate.city.moreFor", { city: cityLoc })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
+          {/* The 2050 projection is this page's own continuation and has no entry in the shared
+              cluster (it is a sub-page of /climate, not a sibling vertical), so it leads. */}
           {secondaryIndexable && futureHref && (
             <Link href={futureHref} className="chip">{p("climate.city.link.change2050")}</Link>
           )}
-          <Link href={`${prefix}${cityPath(city)}`} className="chip">{p("climate.city.link.forecast")}</Link>
-          {secondaryIndexable && bestTimeHref && (
-            <Link href={bestTimeHref} className="chip">{p("climate.city.link.bestTime")}</Link>
-          )}
+          {cityMoreForLinks(city, lang, "climate").map((l) => (
+            <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
+          ))}
         </div>
       </section>
       {/* Each neighbour's climate URL comes from ITS OWN place record, by the same rule as this

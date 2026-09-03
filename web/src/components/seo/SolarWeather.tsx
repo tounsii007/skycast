@@ -11,6 +11,7 @@ import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { topCitiesOf } from "@/lib/db/seo";
 import { citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
+import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { AIR_WORLD_POOL, spreadPool } from "@/lib/air-city-pool";
 import { cityWeatherPath } from "@/lib/slug";
 import { getSolarCached, getSolarClimoCached } from "@/lib/seo/solar-cached";
@@ -516,23 +517,20 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          {[
-            { label: ps(lang, "common.weatherForecast"), href: weatherHref },
-            { label: tstr(lang, "page.hourlyTitle"), href: `${weatherHref}/hourly` },
-            ...(secondaryIndexable
-              ? [
-                  { label: ps(lang, "common.airQuality"), href: weatherHref.replace("/weather/", "/air-quality/") },
-                  { label: ps(lang, "common.pollenForecast"), href: weatherHref.replace("/weather/", "/pollen/") },
-                  { label: tstr(lang, "page.floodRiskTitle"), href: weatherHref.replace("/weather/", "/flood-risk/") },
-                  { label: tstr(lang, "page.riverWeatherTitle"), href: weatherHref.replace("/weather/", "/river-weather/") },
-                ]
-              : []),
-            { label: ps(lang, "solar.proBoardLink"), href: proHref },
-          ].map((l) => (
-            <Link key={l.href} href={l.href} className="chip">
-              {l.label}
-            </Link>
+          {cityMoreForLinks(city, lang, "solar").map((l) => (
+            <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
           ))}
+          {/* The two hydrology siblings the shared cluster deliberately leaves out (linking them
+              blind can land on a "no watercourse here" page — see city-vertical-links). This page
+              has linked them since it shipped, so they stay here rather than quietly leaving the
+              mesh, under this page's own (language-aware) secondary gate. */}
+          {secondaryIndexable && (
+            <>
+              <Link href={weatherHref.replace("/weather/", "/flood-risk/")} className="chip">{tstr(lang, "page.floodRiskTitle")}</Link>
+              <Link href={weatherHref.replace("/weather/", "/river-weather/")} className="chip">{tstr(lang, "page.riverWeatherTitle")}</Link>
+            </>
+          )}
+          <Link href={proHref} className="chip">{ps(lang, "solar.proBoardLink")}</Link>
         </div>
       </section>
 

@@ -21,8 +21,10 @@
 import type { City } from "@/lib/world-cities";
 import type { PageLang } from "./i18n-seo";
 import { ps } from "./i18n-seo-pages";
+import { tstr } from "@/lib/i18n-server";
 import { cityPath } from "./place-format";
 import { viewCityTarget } from "./internal-links";
+import { viewPath } from "./view-path";
 import { citySecondaryIndexable, cityMicroNicheIndexable } from "./robots";
 
 /** view key (as used by viewCityTarget + the "<key>.breadcrumb" label, translated in all 34
@@ -62,4 +64,109 @@ export function cityVerticalLinks(city: City, lang: PageLang): CityVerticalLink[
     href: `${prefix}${viewCityTarget(v.view, base)}`,
     label: ps(lang, `${v.view}.breadcrumb`),
   }));
+}
+
+// ── The FULL "More for <city>" cluster ───────────────────────────────────────────────────────
+//
+// WHY THIS EXISTS. cityVerticalLinks above covers the ten specialist verticals, but only the
+// PRIMARY /weather page ever rendered the complete cluster (air-quality · pollen · best-time ·
+// history · climate + those ten). Every specialist vertical hand-rolled its own "More for <city>"
+// with two or three chips, each picked by hand and each different — measured live on 03.09.2026:
+//
+//   /rain-nowcast/germany/marburg-an-der-lahn  → 3 chips (weather · mountain · solar)
+//   /weather/germany/marburg-an-der-lahn       → 16 chips
+//
+// Same city, same language, same indexability — 13 crawlable internal links present on one page
+// and missing on the sibling that continues its intent. Multiply by ten verticals × 34 languages
+// and that is the bulk of the site's internal-link surface simply not emitted. This builder is the
+// one list they all render, so a vertical can never again silently carry a thinner cluster than
+// its neighbour, and adding a view here reaches every surface at once.
+//
+// GATE. `secondary` uses citySecondaryIndexable — the 50k population gate WITHOUT the
+// language-aware LOCALIZED_SECONDARY_MIN_POP floor — which is deliberately the same gate
+// CityWeather has always used, so a vertical page shows exactly the cluster its own city page
+// shows. That does mean a localized page below the 500k localized floor links siblings that render
+// `noindex, follow` in that language. It costs no crawl budget: those same URLs are already linked
+// from the city page, which IS indexable in every language, so no URL becomes discoverable that
+// was not already — while the visitor stops hitting a three-chip dead end. Switch the two
+// `citySecondaryIndexable` calls to `citySecondaryIndexableLang(city, lang)` to tighten it to
+// "indexable in THIS language" instead.
+interface MoreForEntry {
+  /** Stable key — also what a caller passes as `exclude` to drop its own view. */
+  key: string;
+  /** The URL's view segment, fed to viewPath so shadowed twins get their region-qualified URL. */
+  slug: string;
+  /** Optional trailing segment (the /hourly forecast variant). */
+  sub?: string;
+  tier: "primary" | "secondary" | "microNiche";
+  /** English-only targets: /outdoor-weather and /faq hold their per-city ×33 index surface back,
+   *  so linking them from a localized page would be a de→en cross-language link. */
+  enOnly?: boolean;
+  label: (lang: PageLang) => string;
+}
+
+/**
+ * The cluster, in render order: the two PRIMARY-tier pages first (they clear a far lower
+ * population bar, so they are the exits that exist even for the smallest town), then the
+ * high-demand secondary verticals, then the specialist ten, then the English-only pair.
+ */
+const MORE_FOR: MoreForEntry[] = [
+  { key: "weather", slug: "weather", tier: "primary", label: (l) => ps(l, "common.weatherForecast") },
+  { key: "hourly", slug: "weather", sub: "hourly", tier: "primary", label: (l) => tstr(l, "page.hourlyTitle") },
+  { key: "air-quality", slug: "air-quality", tier: "secondary", label: (l) => ps(l, "common.airQuality") },
+  // Pollen is emitted on the population gate alone. CityWeather additionally checks that the air
+  // payload carries grains (outside CAMS the page is a "no data" notice), but a vertical page has
+  // no air fetch and must not add one just to decide a chip — the same call /air-quality already
+  // makes for this link.
+  { key: "pollen", slug: "pollen", tier: "secondary", label: (l) => ps(l, "common.pollenForecast") },
+  { key: "best-time", slug: "best-time-to-visit", tier: "secondary", label: (l) => tstr(l, "nav.bestTime") },
+  { key: "history", slug: "weather-history", tier: "secondary", label: (l) => tstr(l, "nav.history") },
+  { key: "climate", slug: "climate", tier: "secondary", label: (l) => tstr(l, "nav.climate") },
+  { key: "uv", slug: "uv-index", tier: "secondary", label: (l) => ps(l, "uv.breadcrumb") },
+  { key: "heatstress", slug: "heat-stress", tier: "secondary", label: (l) => ps(l, "heatstress.breadcrumb") },
+  { key: "nowcast", slug: "rain-nowcast", tier: "secondary", label: (l) => ps(l, "nowcast.breadcrumb") },
+  { key: "fire", slug: "fire-weather", tier: "secondary", label: (l) => ps(l, "fire.breadcrumb") },
+  { key: "mountain", slug: "mountain-weather", tier: "secondary", label: (l) => ps(l, "mountain.breadcrumb") },
+  { key: "solar", slug: "solar-weather", tier: "secondary", label: (l) => ps(l, "solar.breadcrumb") },
+  { key: "farming", slug: "farming-weather", tier: "secondary", label: (l) => ps(l, "farming.breadcrumb") },
+  { key: "windenergy", slug: "wind-energy", tier: "secondary", label: (l) => ps(l, "windenergy.breadcrumb") },
+  { key: "soaring", slug: "soaring-weather", tier: "microNiche", label: (l) => ps(l, "soaring.breadcrumb") },
+  { key: "confidence", slug: "forecast-confidence", tier: "microNiche", label: (l) => ps(l, "confidence.breadcrumb") },
+  { key: "outdoor", slug: "outdoor-weather", tier: "secondary", enOnly: true, label: () => "Outdoor activity weather" },
+  { key: "faq", slug: "faq", tier: "secondary", enOnly: true, label: () => "Weather FAQ" },
+];
+
+/** Every key MORE_FOR knows — the vocabulary `exclude` accepts, exported so the test can pin that
+ *  each view page excludes a key that actually exists (a typo would silently self-link). */
+export const MORE_FOR_KEYS: readonly string[] = MORE_FOR.map((e) => e.key);
+
+/**
+ * The complete, localized "More for <city>" cluster for one city — the same set the primary
+ * /weather page renders, minus the caller's own view.
+ *
+ * `exclude` is the view's own key (or several), so a page never links to itself. Paths come from
+ * viewPath, not from a string replace on the city path: it is the single canonical-URL rule, so a
+ * shadowed twin gets its region-qualified URL and a place with no publishable slug yields `null`
+ * and is dropped rather than pointed at the view's hub.
+ */
+export function cityMoreForLinks(
+  city: City,
+  lang: PageLang,
+  exclude: string | readonly string[] = [],
+): CityVerticalLink[] {
+  const skip = new Set(typeof exclude === "string" ? [exclude] : exclude);
+  const secondary = citySecondaryIndexable(city);
+  const micro = cityMicroNicheIndexable(city);
+  const prefix = lang === "en" ? "" : `/${lang}`;
+  const out: CityVerticalLink[] = [];
+  for (const e of MORE_FOR) {
+    if (skip.has(e.key)) continue;
+    if (e.enOnly && lang !== "en") continue;
+    if (e.tier === "secondary" && !secondary) continue;
+    if (e.tier === "microNiche" && !micro) continue;
+    const path = viewPath(e.slug, city, e.sub);
+    if (!path) continue;
+    out.push({ view: e.key, href: `${prefix}${path}`, label: e.label(lang) });
+  }
+  return out;
 }

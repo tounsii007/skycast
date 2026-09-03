@@ -8,6 +8,7 @@ import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { citySecondaryIndexableLang } from "@/lib/seo/robots";
+import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { topCitiesOf } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getAirBriefs, type AirBrief } from "@/lib/forecast-server";
@@ -67,7 +68,6 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
   // ITSELF canonical while the city rung above it already named the resolved place. null ⇒ no
   // publishable URL for this place; the url-bearing nodes and the link are dropped, not guessed.
   const path = viewPagePath("pollen", city, prefix);
-  const aqiHref = viewPagePath("air-quality", city, prefix);
 
   // Shared per-request fetch (see air-cached) — generateMetadata already probed this and
   // noindexed the page when unavailable/out-of-coverage; no second upstream call here.
@@ -428,11 +428,9 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={weatherHref} className="chip">{ps(lang, "common.weatherForecast")}</Link>
-          {/* Air-quality sibling shares the 50k gate: link only where indexable (no noindex→noindex chain). */}
-          {aqiHref && citySecondaryIndexableLang(city, lang) && (
-            <Link href={aqiHref} className="chip">{ps(lang, "common.airQuality")}</Link>
-          )}
+          {cityMoreForLinks(city, lang, "pollen").map((l) => (
+            <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
+          ))}
         </div>
       </section>
 

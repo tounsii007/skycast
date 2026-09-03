@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { cityVerticalLinks } from "./city-vertical-links";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { cityVerticalLinks, cityMoreForLinks, MORE_FOR_KEYS } from "./city-vertical-links";
 import { SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP } from "./robots";
 import type { City } from "@/lib/world-cities";
 
@@ -58,5 +60,77 @@ describe("cityVerticalLinks", () => {
         expect(v.label.length).toBeGreaterThan(1);
       }
     }
+  });
+});
+
+describe("cityMoreForLinks", () => {
+  it("gives a vertical page the same cluster its city page has, minus itself", () => {
+    const keys = cityMoreForLinks(marburg, "de", "nowcast").map((l) => l.view);
+    // The gap this closes: /de/rain-nowcast/germany/marburg-an-der-lahn shipped THREE chips
+    // (weather · mountain · solar) while /de/weather/germany/marburg-an-der-lahn shipped 14.
+    expect(keys).toContain("hourly");
+    expect(keys).toContain("pollen");
+    expect(keys).toContain("air-quality");
+    expect(keys).toContain("best-time");
+    expect(keys).toContain("farming");
+    expect(keys).toContain("climate");
+    expect(keys).toContain("history");
+    expect(keys.length).toBeGreaterThan(10);
+    // Never a self-link — that is the whole job of the exclude argument.
+    expect(keys).not.toContain("nowcast");
+  });
+
+  it("keeps the PRIMARY-tier exits on a place below every secondary gate", () => {
+    // The dead-end case: an 8k town's secondary verticals are all noindex, but its own
+    // forecast and hourly page clear the far lower primary gate, so the cluster is never empty.
+    const keys = cityMoreForLinks(village, "de", "nowcast").map((l) => l.view);
+    expect(keys).toEqual(["weather", "hourly"]);
+  });
+
+  it("holds the EN-only pair (/outdoor-weather, /faq) off localized pages", () => {
+    const de = cityMoreForLinks(marburg, "de").map((l) => l.view);
+    expect(de).not.toContain("outdoor");
+    expect(de).not.toContain("faq");
+    const en = cityMoreForLinks(marburg, "en").map((l) => l.view);
+    expect(en).toContain("outdoor");
+    expect(en).toContain("faq");
+  });
+
+  it("builds each href from the canonical view path, with the language prefix", () => {
+    const byView = Object.fromEntries(cityMoreForLinks(marburg, "de").map((l) => [l.view, l.href]));
+    expect(byView.weather).toBe("/de/weather/germany/marburg-an-der-lahn");
+    expect(byView.hourly).toBe("/de/weather/germany/marburg-an-der-lahn/hourly");
+    expect(byView.pollen).toBe("/de/pollen/germany/marburg-an-der-lahn");
+    expect(byView.farming).toBe("/de/farming-weather/germany/marburg-an-der-lahn");
+    // The two BARE-SLUG views carry no country segment — see BARE_SLUG_VIEWS.
+    expect(byView.climate).toBe("/de/climate/marburg-an-der-lahn");
+    expect(byView["best-time"]).toBe("/de/best-time-to-visit/marburg-an-der-lahn");
+  });
+
+  it("labels natively in every SEO language, never a raw key", () => {
+    const de = Object.fromEntries(cityMoreForLinks(metro, "de").map((l) => [l.view, l.label]));
+    expect(de["best-time"]).toBe("Beste Reisezeit");
+    expect(de.hourly).toBe("Stündliche Vorhersage");
+    expect(de.farming).toBe("Agrarwetter");
+    for (const lang of ["en", "de", "fr", "ja", "ar", "vi", "ko", "zh"] as const) {
+      for (const l of cityMoreForLinks(metro, lang)) {
+        expect(l.label, `${lang}/${l.view}`).not.toMatch(/^(nav|page|common)\./);
+        expect(l.label, `${lang}/${l.view}`).not.toContain(".breadcrumb");
+        expect(l.label.length, `${lang}/${l.view}`).toBeGreaterThan(1);
+      }
+    }
+  });
+
+  it("is called with a key the cluster actually knows — a typo would self-link", () => {
+    // The exclude argument is a bare string, so a misspelling fails silently: the page keeps
+    // linking itself and nothing errors. Pin every call site against the real vocabulary.
+    const dir = join(import.meta.dirname, "..", "..", "components", "seo");
+    const calls: string[] = [];
+    for (const f of readdirSync(dir).filter((f) => f.endsWith(".tsx"))) {
+      const src = readFileSync(join(dir, f), "utf8");
+      for (const m of src.matchAll(/cityMoreForLinks\(city, lang, "([^"]+)"\)/g)) calls.push(m[1]);
+    }
+    expect(calls.length).toBeGreaterThan(10);
+    for (const key of calls) expect(MORE_FOR_KEYS, key).toContain(key);
   });
 });

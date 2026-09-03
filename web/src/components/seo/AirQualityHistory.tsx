@@ -9,6 +9,7 @@ import { countryName, cityPath } from "@/lib/seo/place-format";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { topCitiesOf } from "@/lib/db/seo";
 import { citySecondaryIndexable, cityMicroNicheIndexable } from "@/lib/seo/robots";
+import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getAirAnnualMeans, type AirHistory } from "@/lib/forecast-server";
 import { getAirHistoryCached } from "@/lib/seo/air-cached";
@@ -71,10 +72,10 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
   // nodes and the affected links are dropped rather than aimed at a guess.
   const path = viewPagePath("air-quality-history", city, prefix);
   const airHref = viewPagePath("air-quality", city, prefix);
-  const pollenHref = viewPagePath("pollen", city, prefix);
-  // The same-city cross-vertical chips point at 50k verticals (air-quality / pollen), so gate them
-  // with the secondary predicate; the sibling comparison mesh (other cities' air-quality-history,
-  // a micro-niche vertical) is filtered with the 300k micro-niche gate below.
+  // The unavailable-shell's air-quality chip points at a 50k vertical, so it is gated with the
+  // secondary predicate (the full page's cluster carries its own per-entry gates); the sibling
+  // comparison mesh (other cities' air-quality-history, a micro-niche vertical) is filtered with
+  // the 300k micro-niche gate below.
   const secondaryIndexable = citySecondaryIndexable(city);
   const dir = isRtlLang(lang) ? "rtl" : "ltr";
   const monthShort = (m: number) => new Intl.DateTimeFormat(bcp, { month: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2021, m - 1, 1)));
@@ -380,14 +381,12 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{aht(lang, "hMethod")}</h2>
         <p className="mt-2 text-xs text-ink-soft">{aht(lang, "methodText")}</p>
+        {/* This page is micro-niche-gated (300k), so every entry of the shared cluster clears its
+            own gate here — the same set the city page and the other verticals render. */}
         <div className="mt-3 flex flex-wrap gap-2">
-          {airHref && secondaryIndexable && (
-            <Link href={airHref} className="chip">{aht(lang, "moreForAir")}</Link>
-          )}
-          <Link href={weatherHref} className="chip">{aht(lang, "moreForWeather")}</Link>
-          {pollenHref && secondaryIndexable && (
-            <Link href={pollenHref} className="chip">{aht(lang, "moreForPollen")}</Link>
-          )}
+          {cityMoreForLinks(city, lang).map((l) => (
+            <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
+          ))}
         </div>
       </section>
 

@@ -9,6 +9,7 @@ import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { viewPath, riverViewPath } from "@/lib/seo/view-path";
+import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { topCitiesOf } from "@/lib/db/seo";
 import { citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
@@ -94,11 +95,8 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
   // a path with a hole in it (see the viewPath contract).
   const selfPath = river ? riverViewPath(thisView, city) : viewPath(thisView, city);
   const otherPath = river ? riverViewPath(otherView, city) : viewPath(otherView, city);
-  // A river has no air-quality page — that vertical is per-city — so it is not even attempted.
-  const airPath = river ? null : viewPath("air-quality", city);
   const basePath = selfPath && `${prefix}${selfPath}`;
   const otherHref = otherPath && `${prefix}${otherPath}`;
-  const airHref = airPath && `${prefix}${airPath}`;
   const h1Text = river ? pv("h1River", { river: cityName }) : pv("h1", { city: cityName, country });
 
   // Shared per-request fetch — generateMetadata already probed this to gate indexability.
@@ -486,15 +484,16 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          {!river && (
-            <Link href={weatherHref} className="chip">{ps(lang, "common.weatherForecast")}</Link>
-          )}
+          {/* The hydrology twin leads — it is the closest sibling of this page's intent, and the
+              shared cluster deliberately carries neither /flood-risk nor /river-weather. */}
           {otherHref && (
             <Link href={otherHref} className="chip">{ps(lang, variant === "flood" ? "common.riverWeather" : "common.floodRisk")}</Link>
           )}
-          {!river && secondaryIndexable && airHref && (
-            <Link href={airHref} className="chip">{ps(lang, "common.airQuality")}</Link>
-          )}
+          {/* A CURATED RIVER is not a place and has no per-city verticals — only the city form of
+              this page gets the cluster. */}
+          {!river && cityMoreForLinks(city, lang).map((l) => (
+            <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
+          ))}
           {river && (
             <Link href={hubHref} className="chip">{ps(lang, variant === "flood" ? "common.floodRisk" : "common.riverWeather")}</Link>
           )}

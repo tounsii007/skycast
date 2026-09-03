@@ -5,6 +5,7 @@ import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityLoose, topCitiesOf } from "@/lib/db/seo";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { cityDataRobotsLang, citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
+import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { getClimateCached } from "@/lib/seo/climate-cached";
 import { buildLongRange } from "@/lib/long-range";
@@ -15,7 +16,7 @@ import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { lrStr, hasLongRangeLocale } from "@/lib/seo/longrange-locales";
 import { ogCityImage } from "@/lib/seo/og-url";
-import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
+import { trailLd, placeLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { Flag } from "@/components/ui/Flag";
 import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
@@ -84,16 +85,11 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   const cityLoc = localizedCity(city.name, lang, city.countryCode);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   // The /weather leaf of the RESOLVED place, built ONCE: this page's own path, both crumbs and the
-  // two sibling chips below rewrite this one string instead of calling cityPath() again — it cost
-  // 13.1 us a call here, seven times per render (a fresh Intl.DisplayNames per country slug;
-  // node 25, measured 30.08.2026).
+  // JSON-LD reuse this one string instead of calling cityPath() again — it cost 13.1 us a call
+  // here, seven times per render (a fresh Intl.DisplayNames per country slug; node 25, measured
+  // 30.08.2026).
   const weatherHref = `${prefix}${cityPath(city)}`;
   const path = weatherHref.replace("/weather/", "/long-range-forecast/");
-  // /climate is a BARE-SLUG view, so it does not follow the catch-all rewrite above: its URL is the
-  // store's canonical slug, which for a curated exonym is not slugify(name). This chip was
-  // `/climate/${citySlug(city)}`; measured live on 30.08.2026, /weather/germany/munich offered
-  // /climate/munchen while the sitemap advertises /climate/munich. null ⇒ the chip is dropped.
-  const climateHref = viewPagePath("climate", city, prefix);
 
   if (!lr) {
     const fbLd = jsonLdScript([
@@ -195,13 +191,9 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{s("moreTitle", { city: cityLoc })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={weatherHref} className="chip">{s("linkForecast")}</Link>
-          {secondaryIndexable && (
-            <>
-              {climateHref && <Link href={climateHref} className="chip">{s("linkClimate")}</Link>}
-              <Link href={weatherHref.replace("/weather/", "/weather-history/")} className="chip">{s("linkHistory")}</Link>
-            </>
-          )}
+          {cityMoreForLinks(city, lang).map((l) => (
+            <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
+          ))}
         </div>
       </section>
 

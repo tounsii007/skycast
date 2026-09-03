@@ -9,6 +9,7 @@ import { countryName, cityPath } from "@/lib/seo/place-format";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { topCitiesOf } from "@/lib/db/seo";
 import { citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
+import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getNowcastCached } from "@/lib/seo/nowcast-cached";
 import { hasNowcastData } from "@/lib/seo/data-quality";
@@ -338,13 +339,9 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={weatherHref} className="chip">{ps(lang, "common.weatherForecast")}</Link>
-          {secondaryIndexable && (
-            <>
-              <Link href={weatherHref.replace("/weather/", "/mountain-weather/")} className="chip">{ps(lang, "mountain.breadcrumb")}</Link>
-              <Link href={weatherHref.replace("/weather/", "/solar-weather/")} className="chip">{ps(lang, "solar.breadcrumb")}</Link>
-            </>
-          )}
+          {cityMoreForLinks(city, lang, "nowcast").map((l) => (
+            <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
+          ))}
         </div>
       </section>
 

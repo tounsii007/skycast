@@ -9,6 +9,7 @@ import { countryName, cityPath } from "@/lib/seo/place-format";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { topCitiesOf } from "@/lib/db/seo";
 import { citySecondaryIndexableLang, cityMicroNicheIndexable } from "@/lib/seo/robots";
+import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { aht, isAirHistoryTranslated } from "@/lib/seo/air-history-i18n";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getAirBriefs, type AirHour, type AirBrief } from "@/lib/forecast-server";
@@ -57,7 +58,6 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
   // the sibling links carried the same wrong identity into the crawl. null ⇒ no publishable URL
   // for this place; the url-bearing nodes and the affected links are dropped, not guessed.
   const path = viewPagePath("air-quality", city, prefix);
-  const pollenHref = viewPagePath("pollen", city, prefix);
   const airHistoryHref = viewPagePath("air-quality-history", city, prefix);
 
   // Shared per-request fetch (see air-cached) so generateMetadata already probed this and
@@ -296,12 +296,9 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={weatherHref} className="chip">{ps(lang, "common.weatherForecast")}</Link>
-          {/* Pollen sibling shares the 50k gate with this page: link it only where indexable, so a
-              sub-threshold (noindex) air-quality page doesn't chain to another noindex page. */}
-          {pollenHref && citySecondaryIndexableLang(city, lang) && (
-            <Link href={pollenHref} className="chip">{ps(lang, "common.pollenForecast")}</Link>
-          )}
+          {cityMoreForLinks(city, lang, "air-quality").map((l) => (
+            <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
+          ))}
           {/* The multi-year history of THIS page's metric. /air-quality-history was a closed orphan
               cluster: its pages are indexable and in the sitemap, and they link six sibling
               air-quality-history cities — but nothing outside the cluster linked IN, on any surface

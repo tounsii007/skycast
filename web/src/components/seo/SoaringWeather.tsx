@@ -8,7 +8,8 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { topCitiesOf } from "@/lib/db/seo";
-import { citySecondaryIndexable, cityMicroNicheIndexable } from "@/lib/seo/robots";
+import { cityMicroNicheIndexable } from "@/lib/seo/robots";
+import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getSoaringCached } from "@/lib/seo/soaring-cached";
 import { hasSoaringData } from "@/lib/seo/data-quality";
@@ -93,10 +94,9 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
   });
 
   // Cross-links: this country's other cities' soaring-weather pages.
-  // The sibling mesh is a micro-niche vertical (300k gate); the same-city cross-vertical chips
-  // point at 50k verticals (mountain/solar), so they use the secondary gate. Wider fetch keeps the
-  // country strip full for small countries.
-  const secondaryIndexable = citySecondaryIndexable(city);
+  // The sibling mesh is a micro-niche vertical (300k gate). The same-city cross-vertical chips
+  // live in cityMoreForLinks now, where each entry carries its own target's gate. Wider fetch
+  // keeps the country strip full for small countries.
   const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter(cityMicroNicheIndexable).slice(0, 12);
   // Built ONCE and reused by the breadcrumb crumb below, which rebuilt it: cityPath() costs
   // 13.1 us per call (a fresh Intl.DisplayNames per country slug; node 25, measured 30.08.2026).
@@ -271,13 +271,9 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link href={weatherHref} className="chip">{ps(lang, "common.weatherForecast")}</Link>
-          {secondaryIndexable && (
-            <>
-              <Link href={weatherHref.replace("/weather/", "/mountain-weather/")} className="chip">{ps(lang, "mountain.breadcrumb")}</Link>
-              <Link href={weatherHref.replace("/weather/", "/solar-weather/")} className="chip">{ps(lang, "solar.breadcrumb")}</Link>
-            </>
-          )}
+          {cityMoreForLinks(city, lang, "soaring").map((l) => (
+            <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
+          ))}
         </div>
       </section>
 

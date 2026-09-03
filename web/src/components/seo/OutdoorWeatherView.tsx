@@ -6,6 +6,7 @@ import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { countryName, cityPath, countrySlug } from "@/lib/seo/place-format";
 import { resolveCityLooseAny } from "@/lib/seo/resolve-city-server";
 import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
+import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { ACTIVITIES, activityScore, activityBand } from "@/lib/seo/activity-score";
@@ -16,7 +17,6 @@ import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@
 import { hasOutdoorLocale } from "@/lib/seo/outdoor-i18n";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { ps } from "@/lib/seo/i18n-seo-pages";
-import { tstr } from "@/lib/i18n-server";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
@@ -150,8 +150,6 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   const top = [...items].sort((a, b) => b.today - a.today)[0];
   const summary = p("outdoor.summary", { city: cityName, country, top: top.label, topScore: top.today, band: top.bandLabel });
 
-  const aqiHref = basePath.replace("/weather/", "/air-quality/");
-
   // FAQ — five questions, each answered in full sentences that name the driving values rather
   // than restating a score. The first answer used to be the page lead verbatim, which made the
   // block look fuller than it was without adding a single indexable sentence. Units are baked
@@ -220,20 +218,14 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{p("common.moreFor", { city: cityName })}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
-          {/* Always-linkable targets first. Below the 50k gate EVERY secondary vertical of this
-              city renders noindex, so the gated block underneath emits nothing and the section
-              was left holding a single chip — measured on /de/outdoor-weather/italy/agliana, a
-              17k town. These three do not depend on the city's own population: its main forecast
-              and hourly page carry the PRIMARY gate (a far lower bar), and the country hub is
-              indexable everywhere. That turns the dead end into four crawlable exits even on the
-              smallest place. */}
-          <Link href={`${prefix}${basePath}`} className="chip">{p("common.weatherForecast")}</Link>
-          <Link href={`${prefix}${basePath}/hourly`} className="chip">{tstr(lang, "page.hourlyTitle")}</Link>
+          {cityMoreForLinks(city, lang, "outdoor").map((l) => (
+            <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
+          ))}
+          {/* The country hub — the one exit here that is not a per-city page, kept from this
+              page's own list. It is indexable everywhere, so even a place below every secondary
+              gate (measured on /de/outdoor-weather/italy/agliana, 17k) keeps a broad way out on
+              top of the two PRIMARY-tier chips the shared cluster always emits. */}
           <Link href={`${prefix}/country/${countrySlug(city.countryCode)}`} className="chip">{country}</Link>
-          {/* air-quality sibling shares the 50k gate — link only where indexable. */}
-          {citySecondaryIndexableLang(city, lang) && (
-            <Link href={`${prefix}${aqiHref}`} className="chip">{p("common.airQuality")}</Link>
-          )}
         </div>
       </section>
 
