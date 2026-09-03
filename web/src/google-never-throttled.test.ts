@@ -135,6 +135,21 @@ describe("Google wird nie gedrosselt", () => {
     expect(body).toMatch(/^\s*1\s+"";/m); // verifiziertes Google -> leerer Schlüssel
   });
 
+  it("der gemeinsame Verbindungs-Eimer prueft Googles VEROEFFENTLICHTE Bereiche, nicht nur die Handliste", () => {
+    // `limit_conn globalconn` ist der letzte Deckel, der Google noch treffen konnte. Sein
+    // Schluessel hing bis 03.09.2026 allein an `$rl_exempt` — einer handgepflegten Liste mit 17
+    // Eintraegen, die 64 von Googles 1.085 veroeffentlichten Praefixen nicht abdeckt (34.x aus
+    // common-crawlers und special-crawlers, darunter AdsBot). Folgenlos, solange Google von dort
+    // nicht kam; gefaehrlich in dem Moment, in dem der Deckel von 40 auf 15 sank.
+    const body = block('map "$google_verified$rl_exempt" $globalhtml_key');
+    // NUR "weder noch" bekommt den gemeinsamen Schluessel. Alles andere — auch "10", also
+    // google-verifiziert ohne Handlisten-Eintrag — muss leer bleiben.
+    expect(body).toMatch(/"00"\s+"all";/);
+    expect(body).toMatch(/default\s+""/);
+    expect(body, "eine 1x-Kombination darf keinen Schluessel bekommen").not.toMatch(/"1[01]"\s+"all"/);
+    expect(body, "eine x1-Kombination darf keinen Schluessel bekommen").not.toMatch(/"[01]1"\s+"all"/);
+  });
+
   it("der Dauer-Crawler-Deckel kann Google nicht markieren", () => {
     // Der Wächter markiert Google ohnehin nie, aber eine Zusicherung, die von einem Python-Skript
     // abhängt, ist schwächer als eine, die in der Konfiguration steht.
