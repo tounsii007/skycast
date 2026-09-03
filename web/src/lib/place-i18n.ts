@@ -715,9 +715,54 @@ export function canonicalEnglishName(name: string | undefined): string | undefin
 }
 
 /**
+ * The country an exonym belongs to — for the 38 curated names that exist in more than one.
+ *
+ * The lookup is built from EVERY spelling of an entry, which is what makes "Köln" resolve to the
+ * Cologne row. The same mechanism hands a same-named place somewhere else the wrong exonym, and
+ * it was live on the largest page type on the site:
+ *
+ *   /de/weather/united-states/athens  →  "Wetter in Athen, Vereinigte Staaten"
+ *   /de/weather/italy/alessandria     →  "Wetter in Alexandria, Italien"
+ *
+ * Athens, Georgia is not Athen. And the Alessandria case is subtler than a bad row: `it:
+ * "Alessandria"` is the correct Italian name FOR ALEXANDRIA — it only turns harmful because every
+ * spelling becomes a key, so the Piedmontese city of 92,000 finds the Egyptian one. Nothing here
+ * is a wrong translation; the fix is to ask WHERE, not to delete a name.
+ *
+ * Listed only where the corpus actually holds the name in two or more countries — a name with one
+ * home needs no guard, and 145 of the 183 entries have one. Caller passes no country → behaves
+ * exactly as before, so no call site is forced to change.
+ *
+ * Dakhla is filed under MA, not the ISO EH: this project puts Western Sahara under Morocco
+ * throughout (see the airport data), and a table that disagrees with its own corpus would block
+ * the exonym on every page that uses it.
+ */
+const EXONYM_CC: Record<string, string> = {
+  Agadir: "MA", Algiers: "DZ", Alexandria: "EG", Annaba: "DZ", Athens: "GR",
+  Barcelona: "ES", Berlin: "DE", Bordeaux: "FR", "Buenos Aires": "AR", Casablanca: "MA",
+  Cologne: "DE", Dakhla: "MA", Dublin: "IE", Florence: "IT", Geneva: "CH",
+  Kolkata: "IN", Lagos: "NG", Lima: "PE", London: "GB", "Los Angeles": "US",
+  Madrid: "ES", Mumbai: "IN", Munich: "DE", Rabat: "MA", Rome: "IT",
+  "San Francisco": "US", Sanaa: "YE", Santiago: "CL", "São Paulo": "BR", Seville: "ES",
+  Sydney: "AU", Tallinn: "EE", "The Hague": "NL", Tripoli: "LY", Turin: "IT",
+  Venice: "IT", Warsaw: "PL", Washington: "US",
+};
+
+/** Does this entry's exonym apply in `cc`? A caller without a country gets the old behaviour. */
+function appliesIn(entry: Names, cc: string | undefined): boolean {
+  if (!cc) return true;
+  const home = EXONYM_CC[entry.en];
+  return !home || home === cc.toUpperCase();
+}
+
+/**
  * Localized city name for the active language. Returns the input unchanged when
  * the city has no known exonym (the common case, e.g. "Marburg"), falling back
  * to English then to the original spelling for languages not in the entry.
+ *
+ * `cc` is the ISO country of the place being named. Pass it wherever it is known: for the 38
+ * names that exist in more than one country it is the only thing that tells Athens, Greece from
+ * Athens, Georgia. Omitting it is safe and preserves the previous behaviour.
  *
  * A resolved place often carries the FULL canonical name ("Frankfurt am Main"),
  * which the exonym table keys by its base ("Frankfurt"). So on an exact miss we
@@ -725,15 +770,15 @@ export function canonicalEnglishName(name: string | undefined): string | undefin
  * in French — while a base with no entry (e.g. "Marburg an der Lahn") is returned
  * unchanged. Only curated cities are affected; everything else is untouched.
  */
-export function localizedCity(name: string | undefined, locale: string): string {
+export function localizedCity(name: string | undefined, locale: string, cc?: string): string {
   const raw = (name || "").trim();
   if (!raw) return raw;
   const entry = CITY_LOOKUP.get(raw.toLowerCase());
-  if (entry) return entry[locale] ?? entry.en ?? raw;
+  if (entry) return appliesIn(entry, cc) ? entry[locale] ?? entry.en ?? raw : raw;
   const base = raw.replace(LOCATIVE, "").trim();
   if (base && base.toLowerCase() !== raw.toLowerCase()) {
     const baseEntry = CITY_LOOKUP.get(base.toLowerCase());
-    if (baseEntry) {
+    if (baseEntry && appliesIn(baseEntry, cc)) {
       const localizedBase = baseEntry[locale] ?? baseEntry.en ?? base;
       // PRESERVE the disambiguating locative qualifier that was stripped to find the
       // exonym, so "Frankfurt am Main" stays "Frankfurt am Main" (NOT shortened to
@@ -748,7 +793,7 @@ export function localizedCity(name: string | undefined, locale: string): string 
   // "Ḥadāʾiq al Qubbah" vs the exonym key "Ḩadā'iq al Qubbah" → both fold to the
   // same key). Only reached after exact + base-strip misses, so precise entries win.
   const norm = CITY_NORM.get(normKey(raw));
-  if (norm) return norm[locale] ?? norm.en ?? raw;
+  if (norm && appliesIn(norm, cc)) return norm[locale] ?? norm.en ?? raw;
   return raw;
 }
 

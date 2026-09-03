@@ -58,7 +58,7 @@ export function BestTimeRegionHub({
     () =>
       dests.map((d) => ({
         ...d,
-        label: localizedCity(d.name, lang),
+        label: localizedCity(d.name, lang, d.cc),
         countryLabel: localizedCountry(d.cc, lang, d.country),
       })),
     [dests, lang],
@@ -80,7 +80,7 @@ export function BestTimeRegionHub({
     hubUrl: `${prefix}/best-time-to-visit`,
     regionName,
     listName: tv("bt.regionH1", { region: regionName }),
-    items: dests.map((d) => ({ name: localizedCity(d.name, lang), url: `${prefix}/best-time-to-visit/${d.slug}` })),
+    items: dests.map((d) => ({ name: localizedCity(d.name, lang, d.cc), url: `${prefix}/best-time-to-visit/${d.slug}` })),
     faqs,
   });
 

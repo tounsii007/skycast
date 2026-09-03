@@ -239,7 +239,7 @@ export function CityPicker({ label, flagCode, onSelect }: { label: string; flagC
                       <Flag code={p.countryCode} />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium text-ink">{localizedCity(p.name, code)}</span>
+                      <span className="block truncate text-sm font-medium text-ink">{localizedCity(p.name, code, p.countryCode)}</span>
                       {/* Wraps to a second line on a phone rather than ellipsising the country
                           away — see the same note in CommandSearch. */}
                       <span className="block truncate text-[11px] text-ink-dim max-sm:overflow-hidden max-sm:whitespace-normal max-sm:[display:-webkit-box] max-sm:[-webkit-box-orient:vertical] max-sm:[-webkit-line-clamp:2]">

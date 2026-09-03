@@ -95,7 +95,7 @@ function CityChip({ city, code, prefix }: { city: DirCity; code: string; prefix:
       href={`${prefix}${city.path}`}
       className="group inset-surface flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
     >
-      {localizedCity(city.name, code)}
+      {localizedCity(city.name, code, city.cc)}
       <HoverArrow className="size-3 text-ink-dim opacity-0 transition group-hover:opacity-100" />
     </Link>
   );
@@ -156,8 +156,8 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
   const results = useMemo(() => {
     if (!searching) return [];
     return allCities
-      .filter((c) => c.name.toLowerCase().includes(q) || localizedCity(c.name, code).toLowerCase().includes(q))
-      .sort((a, b) => localizedCity(a.name, code).localeCompare(localizedCity(b.name, code), tag))
+      .filter((c) => c.name.toLowerCase().includes(q) || localizedCity(c.name, code, c.cc).toLowerCase().includes(q))
+      .sort((a, b) => localizedCity(a.name, code, a.cc).localeCompare(localizedCity(b.name, code, b.cc), tag))
       .slice(0, 60);
   }, [searching, allCities, q, code, tag]);
 
@@ -180,7 +180,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
       .slice(0, 12)
       .map((p) => ({
         key: `${p.id}-${p.name}`,
-        label: localizedCity(p.name, code),
+        label: localizedCity(p.name, code, p.countryCode),
         href: `${seoPrefix}/weather/${countrySlugFromCode(p.countryCode)}/${slugify(p.name)}`,
       }));
   const recentLinks = mounted ? personalLinks(recents) : [];
@@ -241,7 +241,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
                   className="group chip-lead"
                 >
                   <span className="grid size-6 place-items-center rounded-full bg-veil ring-1 ring-white/10"><Flag code={c.cc} label={localizedCountry(c.cc, code, countryName(c.cc))} /></span>
-                  {localizedCity(c.name, code)}
+                  {localizedCity(c.name, code, c.cc)}
                 </Link>
               ))}
             </div>
@@ -313,7 +313,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
                   className="group chip-lead"
                 >
                   <span className="grid size-6 place-items-center rounded-full bg-veil ring-1 ring-white/10"><Flag code={c.cc} label={localizedCountry(c.cc, code, countryName(c.cc))} /></span>
-                  {localizedCity(c.name, code)}
+                  {localizedCity(c.name, code, c.cc)}
                 </Link>
               ))}
             </div>

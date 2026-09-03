@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = await resolveCityAny(slug);
   if (!city) return { title: "Fire weather — location not found" };
   const country = countryName(city.countryCode);
-  const cityLoc = localizedCity(city.name, lang);
+  const cityLoc = localizedCity(city.name, lang, city.countryCode);
   const countryLoc = localizedCountry(city.countryCode, lang, country);
   // The heading carries the region for same-name places (place-disambiguation.ts); the <title>
   // has to match it, or the SERP row stays as ambiguous as the page used to be.

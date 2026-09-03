@@ -74,7 +74,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const country = countryName(city.countryCode);
   // Localized city + country for the VISIBLE title/breadcrumb (the English `country`
   // stays for the SEO leads + JSON-LD that a default-'en' crawler renders).
-  const cityLoc = localizedCity(city.name, lang);
+  const cityLoc = localizedCity(city.name, lang, city.countryCode);
   const countryLoc = localizedCountry(city.countryCode, lang, country);
   // admin1 arrives in English from the place store ("State of Berlin", "Bavaria"), which
   // left the middle breadcrumb rung untranslated on every localized page.
@@ -1035,7 +1035,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               return (
                 <Link key={`${n.name}-${n.lat}-${n.lon}`} href={`${weatherPrefix}${cityPath(n)}`} className="chip-icon">
                   <Flag code={n.countryCode} className="-ms-0.5" />
-                  {localizedCity(n.name, lang)}
+                  {localizedCity(n.name, lang, n.countryCode)}
                   {b && <span className={hotCls("tnum font-semibold text-ink", b.temperature)} style={hotStyle(b.temperature)}>{round(b.temperature)}°</span>}
                 </Link>
               );
@@ -1360,7 +1360,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 className="chip-icon"
               >
                 <Flag code={n.countryCode} className="-ms-0.5" />
-                {localizedCity(n.name, lang)}
+                {localizedCity(n.name, lang, n.countryCode)}
                 {b && <span className={hotCls("tnum font-semibold text-ink", b.temperature)} style={hotStyle(b.temperature)}>{round(b.temperature)}°</span>}
               </Link>
             );

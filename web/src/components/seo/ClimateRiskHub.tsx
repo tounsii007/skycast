@@ -65,7 +65,7 @@ export async function ClimateRiskHub({ lang = "en" }: { lang?: string }) {
                 {/* Grown to the 44px touch guidance on coarse pointers via padding (keeps
                     items-baseline); see HomeExplore for the reasoning. */}
                 <Link href={`${prefix}/climate-risk/${d.slug}`} className="group flex items-baseline justify-between gap-2 rounded-lg px-1 py-0.5 text-sm transition hover:bg-veil pointer-coarse:py-3">
-                  <span className="truncate font-medium text-ink group-hover:underline">{localizedCity(d.name, lang)}</span>
+                  <span className="truncate font-medium text-ink group-hover:underline">{localizedCity(d.name, lang, d.cc)}</span>
                   <span className="shrink-0 text-xs text-muted">{localizedCountry(d.cc, lang, countryName(d.cc))}</span>
                 </Link>
               </li>

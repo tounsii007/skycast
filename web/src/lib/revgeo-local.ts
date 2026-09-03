@@ -113,7 +113,7 @@ export async function localReverseGeocode(lat: number, lon: number, lang = "en")
         if (!nearest) return null;
         const place = await preferParentCity(nearest);
         const region = place.region ? await regionDisplayName(place.countryCode, place.region) : null;
-        const city = localizedCity(place.name, lang);
+        const city = localizedCity(place.name, lang, place.countryCode);
         return {
           city,
           // BigDataCloud distinguished `city` (municipality) from `locality` (finer settlement).

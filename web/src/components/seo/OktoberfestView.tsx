@@ -495,7 +495,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
                         className="chip-icon"
                       >
                         {g === "nearby" && <Flag code={p.countryCode} />}
-                        {localizedCity(p.name, code)}
+                        {localizedCity(p.name, code, p.countryCode)}
                       </Link>
                     ))}
                   </div>

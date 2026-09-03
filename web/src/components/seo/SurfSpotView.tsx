@@ -99,7 +99,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   // Standard weather for the town nearest the break — a real crawlable cross-link into the city
   // family (and a useful "what's the weather like there" jump for the reader).
   const areaHref = nearestCity ? `${prefix}${cityPath(nearestCity)}` : null;
-  const areaLabel = nearestCity ? p("surfspot.areaWeather", { place: localizedCity(nearestCity.name, lang) }) : null;
+  const areaLabel = nearestCity ? p("surfspot.areaWeather", { place: localizedCity(nearestCity.name, lang, nearestCity.countryCode) }) : null;
 
   const breakLabel = p(`surfspot.break.${spot.break}`);
   const skillLabel = p(`surfspot.skill.${spot.skill}`);

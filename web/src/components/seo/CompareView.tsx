@@ -198,8 +198,8 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
     router.push(localePath(`/weather-compare/${at}-vs-${bt}`, code));
   };
   const spd = speedUnit(units, lang);
-  const aName = localizedCity(a.name, code);
-  const bName = localizedCity(b.name, code);
+  const aName = localizedCity(a.name, code, a.countryCode);
+  const bName = localizedCity(b.name, code, b.countryCode);
   // Card label disambiguates a district with its parent city ("Höchst, Frankfurt am
   // Main"); the short name stays for titles/breadcrumb/FAQ. The CityPicker wraps it
   // to a second line when long, so it never overflows.
@@ -226,7 +226,7 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
   const tie = Math.abs(a.score - b.score) < 4;
   const winner = tie ? null : a.score > b.score ? a : b;
   const verdict = winner
-    ? interp(t("cmp.verdict"), { winner: localizedCity(winner.name, code), sw: fmtNum(Math.max(a.score, b.score), tag), sl: fmtNum(Math.min(a.score, b.score), tag) })
+    ? interp(t("cmp.verdict"), { winner: localizedCity(winner.name, code, winner.countryCode), sw: fmtNum(Math.max(a.score, b.score), tag), sl: fmtNum(Math.min(a.score, b.score), tag) })
     : interp(t("cmp.tie"), { a: aName, b: bName, sa: fmtNum(a.score, tag), sb: fmtNum(b.score, tag) });
   const summary = `${interp(t("cmp.summary"), { a: aName, b: bName })} ${verdict}`;
 
@@ -281,7 +281,7 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
   // calmer? lower UV? nicer climate?) with data-backed one-liners + an overall recommendation, so
   // a single strong page covers the long-tail instead of many thin per-question pages.
   const qaT = compareQA(t);
-  const nm = (x: CompareSide) => localizedCity(x.name, code);
+  const nm = (x: CompareSide) => localizedCity(x.name, code, x.countryCode);
   // Built by the shared builder so the FAQPage node the route emits lists exactly these answers.
   const qaSide = (x: CompareSide, label: string) => ({ label, temp: x.temp, precip: x.precip, wind: x.wind, uv: x.uv, humidity: x.humidity, score: x.score });
   const { items: qa, aWins, bWins } = compareQaItems(t, tag, units, qaSide(a, nm(a)), qaSide(b, nm(b)));

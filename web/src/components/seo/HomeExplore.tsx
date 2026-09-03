@@ -117,7 +117,7 @@ export async function HomeExplore({ lang }: { lang?: string } = {}) {
                 // desktop list stays compact.
                 className="group flex items-baseline justify-between gap-2 rounded-lg px-1 py-0.5 text-sm transition hover:bg-veil pointer-coarse:py-3"
               >
-                <span className="truncate font-medium text-ink group-hover:underline">{localizedCity(c.name, l)}</span>
+                <span className="truncate font-medium text-ink group-hover:underline">{localizedCity(c.name, l, c.countryCode)}</span>
                 <span className="shrink-0 text-xs text-muted">{localizedCountry(c.countryCode, l, countryName(c.countryCode))}</span>
               </Link>
             </li>

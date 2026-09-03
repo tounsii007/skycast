@@ -37,7 +37,7 @@ const SOAR = "#f0a04b"; // warm thermal accent
 export async function SoaringWeather({ city, lang }: { city: City; lang: PageLang; slug: string[] }) {
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
-  const cityName = localizedCity(city.name, lang);
+  const cityName = localizedCity(city.name, lang, city.countryCode);
   // Same-name places carry their region in the HEADING here too, exactly as the /weather page
   // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
   const cityLabel = cityLabelWithRegion(cityName, city, lang);
@@ -288,7 +288,7 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
             {others.map((c) => (
               <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/soaring-weather/")}`} className="chip-icon">
                 <Flag code={city.countryCode} className="-ms-0.5" />
-                {localizedCity(c.name, lang)}
+                {localizedCity(c.name, lang, c.countryCode)}
               </Link>
             ))}
           </div>

@@ -38,7 +38,7 @@ const datePath = (city: City, date: string) => `${cityPath(city).replace("/weath
 export async function historyDateMetadata(city: City, date: string, lang: PageLang): Promise<Metadata> {
   const s = (k: string, v?: Record<string, string | number>) => histStr(lang, k, v);
   const bcp = BCP47[lang];
-  const cityLoc = localizedCity(city.name, lang);
+  const cityLoc = localizedCity(city.name, lang, city.countryCode);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cls = classifyHistoryDate(date);
   const title = s("dateMetaTitle", { city: cityLoc, date: pretty(date, bcp) });
@@ -65,7 +65,7 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
   const prefix = lang === "en" ? "" : `/${lang}`;
   const s = (k: string, v?: Record<string, string | number>) => histStr(lang, k, v);
   const num = (n: number) => fmtNum(n, bcp, { maximumFractionDigits: 0 });
-  const cityLoc = localizedCity(city.name, lang);
+  const cityLoc = localizedCity(city.name, lang, city.countryCode);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   // The /weather leaf of the RESOLVED place, built ONCE: the crumb, the breadcrumb link and the
   // forecast chip below reuse it instead of calling cityPath() again — it cost 13.1 us a call here,

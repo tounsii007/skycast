@@ -72,7 +72,7 @@ export async function climateCityMetadata(slug: string, lang: PageLang): Promise
   if (!r) return { title: "Climate — location not found" };
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, k, vars);
   const country = localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode));
-  const cityLoc = localizedCity(r.city.name, lang);
+  const cityLoc = localizedCity(r.city.name, lang, r.city.countryCode);
   const title = p("climate.city.metaTitle", { city: cityLoc });
   const description = p("climate.city.metaDesc", { city: cityLoc, country });
   // THE path, from the RESOLVED place through the one shared rule (lib/seo/view-path), which takes
@@ -115,7 +115,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   const rtl = isRtlLang(lang);
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, k, vars);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
-  const cityLoc = localizedCity(city.name, lang);
+  const cityLoc = localizedCity(city.name, lang, city.countryCode);
   const num = (n: number, digits = 0) => fmtNum(n, bcp, { maximumFractionDigits: digits });
   const MONTHS_SHORT = monthsShort(bcp);
   const MONTHS_LONG = monthsLong(bcp);

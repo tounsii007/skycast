@@ -226,7 +226,7 @@ export function TravelCard({ worldwide, europe }: TravelCardProps) {
                   <Flag code={r.dest.countryCode} label={localizedCountry(r.dest.countryCode, code, countryName(r.dest.countryCode))} className="text-base" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
-                      <span className="truncate text-sm font-medium text-ink">{localizedCity(r.dest.name, code)}</span>
+                      <span className="truncate text-sm font-medium text-ink">{localizedCity(r.dest.name, code, r.dest.countryCode)}</span>
                       <span className="shrink-0 text-[11px]" style={{ color: sl.color }}>· {t(sl.label)}</span>
                     </div>
                     {/* More detail: day high / low, wind, rain chance. */}

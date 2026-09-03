@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // description "Das Wetter morgen für Rome, Italy" — English city AND English country inside a
     // German sentence, on the two fields that ARE the search result. Same on all 8 cities checked.
     // countryName stays as the fallback for a code Intl has no display name for.
-    const cityLoc = localizedCity(r.city.name, lang);
+    const cityLoc = localizedCity(r.city.name, lang, r.city.countryCode);
     const country = localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode));
     const vs = variant ? variantStrings(lang) : null;
     // Mirror the EN title rule, with the region rendered in THIS page's language:
@@ -132,7 +132,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const t = seoDict(lang);
     // Same treatment as the curated branch above — a geocoded place is no less German on a
     // German page.
-    const cityLoc = localizedCity(fb.name, lang);
+    const cityLoc = localizedCity(fb.name, lang, fb.countryCode);
     const country = localizedCountry(fb.countryCode, lang, countryName(fb.countryCode));
     const vs = variant ? variantStrings(lang) : null;
     const path = cityPath(fb);

@@ -183,7 +183,7 @@ export function cityVerticalContext(
     // one paragraph for two of the variants. Localizing HERE rather than at the 19 call sites is
     // what stops the two spellings drifting apart again. Places with no exonym come back unchanged,
     // so resort, beach and surf-break names are untouched.
-    city: localizedCity(place.name, lang),
+    city: localizedCity(place.name, lang, place.countryCode),
     lat: localizedLatitude(lang, place.lat),
     maxElev: num(lang, Math.round(g.maxNoonElevation), 0),
     eqElev: num(lang, Math.round(g.equinoxNoonElevation), 0),

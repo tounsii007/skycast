@@ -118,7 +118,7 @@ export function NearbyCities() {
       <CardLabel as="h2">{t("sec.nearbyCities")}</CardLabel>
       <div className="mt-3 flex flex-wrap gap-2">
         {shown.map(({ d, temp }) => {
-          const cityName = localizedCity(d.name, code);
+          const cityName = localizedCity(d.name, code, d.countryCode);
           const tip =
             temp != null
               ? t("tip.currentTemp").replace("{city}", cityName).replace("{temp}", fmtTemp(temp, units, true, tag))

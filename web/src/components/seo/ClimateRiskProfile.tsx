@@ -62,7 +62,7 @@ export function climateRiskFaqs(city: City, brief: ClimateRiskBrief, lang: strin
   const trop = byKey.get("tropicalNights");
   const cooling = byKey.get("cooling");
   const model = modelPhrase(t, brief);
-  const base = { city: localizedCity(city.name, lang), warming: signed(brief.warming, 1), b1: brief.baselinePeriod.start, b2: brief.baselinePeriod.end, f1: brief.futurePeriod.start, f2: brief.futurePeriod.end, model };
+  const base = { city: localizedCity(city.name, lang, city.countryCode), warming: signed(brief.warming, 1), b1: brief.baselinePeriod.start, b2: brief.baselinePeriod.end, f1: brief.futurePeriod.start, f2: brief.futurePeriod.end, model };
   return [
     { q: fillCr(t.faqWarmQ, base), a: fillCr(t.faqWarmA, base) },
     ...(heat ? [{ q: fillCr(t.faqHeatQ, base), a: fillCr(t.faqHeatA, { ...base, base: fmtMetric("heat", heat.baseline, lang), fut: fmtMetric("heat", heat.future, lang), word: t.trend[heat.trend].word }) }] : []),
@@ -83,7 +83,7 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
   // spelling throughout — heading, lead, FAQ, breadcrumb rung and JSON-LD alike ("首页 > Beijing
   // > 气候风险"). One localized name, used everywhere the city is DISPLAYED. The `others` filter
   // below still compares store names, and the Dataset node still describes itself in English.
-  const cityLoc = localizedCity(city.name, lang);
+  const cityLoc = localizedCity(city.name, lang, city.countryCode);
   // EVERY URL of this document, computed ONCE and spent everywhere it is named. cityPath() calls
   // countrySlugFromCode(), which builds a fresh Intl.DisplayNames for any code outside the four
   // pinned ones — it sat at three call sites here (breadcrumb rung 2, the visible breadcrumb, the
@@ -254,7 +254,7 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
             {others.map(({ c, href }) => (
               <Link key={href} href={href} className="chip-icon">
                 <Flag code={city.countryCode} className="-ms-0.5" />
-                {localizedCity(c.name, lang)}
+                {localizedCity(c.name, lang, c.countryCode)}
               </Link>
             ))}
           </div>
@@ -268,7 +268,7 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
             {world.map(({ c, href }) => (
               <Link key={href} href={href} className="chip-icon">
                 <Flag code={c.countryCode} className="-ms-0.5" />
-                {localizedCity(c.name, lang)}
+                {localizedCity(c.name, lang, c.countryCode)}
               </Link>
             ))}
           </div>
@@ -291,7 +291,7 @@ export function ClimateRiskFallback({ city, lang = "en" }: { city: City; /** No 
   const t = crt(lang);
   const prefix = withLangPrefix("", lang);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
-  const cityLoc = localizedCity(city.name, lang);
+  const cityLoc = localizedCity(city.name, lang, city.countryCode);
   const home = tstr(lang, "nav.home");
   // Same three paths, same one computation each as the full profile above: the fallback is a
   // real 200 with its own canonical (climate-risk-meta runs either way), so it has to state the

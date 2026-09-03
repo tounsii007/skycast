@@ -54,7 +54,7 @@ export function AirCityList({
       // chips per page, on every air-quality and pollen page in 34 languages.
       const path = viewPath(kind, c);
       if (!path) return null; // no publishable URL → skip (never emit a broken href)
-      return { ...c, href: `${prefix}${path}`, label: localizedCity(c.name, lang) };
+      return { ...c, href: `${prefix}${path}`, label: localizedCity(c.name, lang, c.countryCode) };
     })
     .filter((r): r is NonNullable<typeof r> => r !== null);
   if (!rows.length) return null;

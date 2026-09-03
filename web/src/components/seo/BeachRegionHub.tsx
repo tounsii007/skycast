@@ -71,7 +71,7 @@ export function BeachRegionHub({
     () =>
       beaches.map((b) => ({
         ...b,
-        label: localizedBeachName(b.slug, localizedCity(b.name, lang), lang),
+        label: localizedBeachName(b.slug, localizedCity(b.name, lang, b.cc), lang),
         countryLabel: localizedCountry(b.cc, lang, b.country),
       })),
     [beaches, lang],
@@ -103,7 +103,7 @@ export function BeachRegionHub({
     hubUrl: `${prefix}/beach-weather`,
     regionName,
     listName: tv("beach.regionH1", { region: regionName }),
-    items: beaches.map((b) => ({ name: localizedBeachName(b.slug, localizedCity(b.name, lang), lang), url: `${prefix}/beach-weather/${b.slug}` })),
+    items: beaches.map((b) => ({ name: localizedBeachName(b.slug, localizedCity(b.name, lang, b.cc), lang), url: `${prefix}/beach-weather/${b.slug}` })),
     faqs,
   });
 

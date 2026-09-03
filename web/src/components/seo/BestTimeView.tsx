@@ -101,7 +101,7 @@ export async function resolveBestTime(segments: string[]): Promise<ResolvedPlace
  *  not "Spain"; city → its exonym where one exists). Mutates the freshly-resolved object
  *  (never a shared dataset entry), leaving p.slug/coords untouched for canonical URLs. */
 function localizeName(p: ResolvedPlace, lang: string): void {
-  p.name = p.isCountry ? localizedCountry(p.countryCode, lang, p.name) : localizedCity(p.name, lang);
+  p.name = p.isCountry ? localizedCountry(p.countryCode, lang, p.name) : localizedCity(p.name, lang, p.countryCode);
 }
 
 /** Localized metadata for a best-time page (shared by the bare + /<lang>/ routes). */

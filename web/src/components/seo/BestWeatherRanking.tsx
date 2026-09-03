@@ -116,7 +116,7 @@ export function BestWeatherRanking({
                 <RankBadge rank={i + 1} size="sm" />
                 <AnimatedWeatherIcon code={r.code} isDay={r.isDay} temp={r.temp} windSpeed={r.windSpeed} label={cond} className="size-8 shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-sm font-medium text-ink">{localizedCity(r.city.name, lang)}</div>
+                  <div className="truncate text-sm font-medium text-ink">{localizedCity(r.city.name, lang, r.city.countryCode)}</div>
                   <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-ink-dim tnum">
                     <span className="text-ink-soft">{cond}</span>
                     <span className="inline-flex items-center gap-0.5">

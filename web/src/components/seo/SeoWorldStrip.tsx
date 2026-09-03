@@ -94,7 +94,7 @@ export function SeoWorldStrip({
       <div className="mt-3 flex flex-wrap gap-2">
         {picks.map((d) => {
           const temp = tempByKey.get(coordKey(d.lat, d.lon));
-          const cityName = localizedCity(d.name, lang);
+          const cityName = localizedCity(d.name, lang, d.countryCode);
           const tip =
             temp != null
               ? tipTemplate.replace("{city}", cityName).replace("{temp}", fmtTemp(temp, units, true, tag))

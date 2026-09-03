@@ -84,7 +84,7 @@ export function Sidebar() {
             <Flag code={c.countryCode} />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-sm font-medium text-ink">{localizedCity(c.name, code)}</span>
+            <span className="block truncate text-sm font-medium text-ink">{localizedCity(c.name, code, c.countryCode)}</span>
             <span className="block truncate text-xs text-ink-dim on-glass">{localizedCountry(c.countryCode, code, c.country)}</span>
           </span>
           {temp != null && (

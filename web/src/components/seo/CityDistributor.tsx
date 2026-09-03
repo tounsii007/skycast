@@ -53,7 +53,7 @@ export function CityDistributor({ lang, kind }: { lang: string; kind: "hourly" |
                   <span className="grid size-5 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[11px] ring-1 ring-white/10 transition group-hover:ring-brand/30">
                     <Flag code={c.cc} />
                   </span>
-                  {localizedCity(c.name, lang)}
+                  {localizedCity(c.name, lang, c.cc)}
                 </Link>
               ))}
             </div>

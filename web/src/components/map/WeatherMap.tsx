@@ -895,7 +895,7 @@ export function WeatherMap() {
         const cities = await fetchMapCities({ w: west, s: south, e: east, n: north }, z, 80, ctrl.signal);
         if (labelReqRef.current !== reqId) return;
         setPlaceLabels(
-          cities.map((c) => ({ key: `ci:${c.name}:${c.countryCode}`, lat: c.lat, lon: c.lon, text: localizedCity(c.name, code), prio: c.pop, country: false })),
+          cities.map((c) => ({ key: `ci:${c.name}:${c.countryCode}`, lat: c.lat, lon: c.lon, text: localizedCity(c.name, code, c.countryCode), prio: c.pop, country: false })),
         );
       } catch (err) {
         if ((err as { name?: string })?.name !== "AbortError" && labelReqRef.current === reqId) setPlaceLabels([]);
@@ -1085,7 +1085,7 @@ export function WeatherMap() {
                 >
                   <AnimatedWeatherIcon code={m.w.weatherCode} isDay={m.w.isDay} temp={m.w.temperature} label={localizedCondition(m.w.weatherCode, code)} className="size-5 shrink-0" />
                   <span className={hotCls("text-sm font-bold tnum text-ink", m.w.temperature)} style={hotStyle(m.w.temperature)}>{fmtTemp(m.w.temperature, units, true, tag)}</span>
-                  <span className="max-w-[120px] truncate text-xs font-medium text-ink-soft">{localizedCity(m.city.name, code)}</span>
+                  <span className="max-w-[120px] truncate text-xs font-medium text-ink-soft">{localizedCity(m.city.name, code, m.city.countryCode)}</span>
                 </motion.div>
               </div>
             </div>

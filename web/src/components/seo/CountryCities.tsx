@@ -54,7 +54,7 @@ export function CountryCities({
   // opt-in. Pure client re-sort over the already-loaded list — instant, no fetch.
   const [sortMode, setSortMode] = useState<CitySortMode | null>(null);
   const sorted = useMemo(
-    () => (sortMode ? sortCities(cities, temps, sortMode, (c) => localizedCity(c.name, code)) : cities),
+    () => (sortMode ? sortCities(cities, temps, sortMode, (c) => localizedCity(c.name, code, c.cc)) : cities),
     [cities, temps, sortMode, code],
   );
 
@@ -113,7 +113,7 @@ export function CountryCities({
                   <span className="flex min-w-0 items-center gap-2">
                     <Flag code={p.countryCode} className="-ms-0.5 shrink-0" />
                     <span className="min-w-0">
-                    <span className="block truncate text-sm text-ink-soft transition group-hover:text-ink">{localizedCity(p.name, code)}</span>
+                    <span className="block truncate text-sm text-ink-soft transition group-hover:text-ink">{localizedCity(p.name, code, p.countryCode)}</span>
                     {(() => {
                       const sub = [placeContext(p), localizedRegion(p.admin1, code)].filter(Boolean).join(", ");
                       return sub ? <span className="block truncate text-[11px] text-ink-dim">{sub}</span> : null;
@@ -158,7 +158,7 @@ export function CountryCities({
                 <Link href={`${prefix}${c.path}`} className={cardCls}>
                   <span className="flex min-w-0 items-center gap-2">
                     <Flag code={c.cc} className="-ms-0.5 shrink-0" />
-                    <span className="truncate text-sm text-ink-soft transition group-hover:text-ink">{localizedCity(c.name, code)}</span>
+                    <span className="truncate text-sm text-ink-soft transition group-hover:text-ink">{localizedCity(c.name, code, c.cc)}</span>
                   </span>
                   {temp && (
                     <span className="flex shrink-0 items-center gap-1.5">

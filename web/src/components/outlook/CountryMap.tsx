@@ -260,7 +260,7 @@ export function CountryMap({
     cities.forEach((city, i) => {
       const now = pills[i];
       if (!now || !Number.isFinite(now.temperature)) return;
-      const name = localizedCity(city.name, code);
+      const name = localizedCity(city.name, code, city.countryCode);
       if (!warm || now.temperature > warm.t) warm = { name, t: now.temperature };
       if (!cold || now.temperature < cold.t) cold = { name, t: now.temperature };
     });
@@ -484,7 +484,7 @@ export function CountryMap({
       // edge (the capsule floats above the pin). Computed BEFORE the overlap test
       // so the rectangle reflects where the capsule actually lands. Across every country.
       const flipDown = y < 52;
-      const cw = capWidth(localizedCity(city.name, code));
+      const cw = capWidth(localizedCity(city.name, code, city.countryCode));
       const rect = {
         x0: x - cw / 2,
         x1: x + cw / 2,
@@ -562,7 +562,7 @@ export function CountryMap({
       const dd = (px - x) ** 2 + (py - y) ** 2;
       if (dd < bestD) {
         bestD = dd;
-        name = localizedCity(c.name, code);
+        name = localizedCity(c.name, code, c.countryCode);
       }
     }
     tip.style.transform = `translate(${x}px, ${y}px)`;
@@ -622,7 +622,7 @@ export function CountryMap({
             if (!now) return null;
             return (
               <li key={`${city.name}|${city.lat}|${city.lon}`}>
-                {localizedCity(city.name, code)}: {spec.fmt(pillValues[i] ?? 0, units, tag)}, {localizedCondition(now.weatherCode, code)}
+                {localizedCity(city.name, code, city.countryCode)}: {spec.fmt(pillValues[i] ?? 0, units, tag)}, {localizedCondition(now.weatherCode, code)}
               </li>
             );
           })}
@@ -798,7 +798,7 @@ export function CountryMap({
                   {spec.fmt(p.val, units, tag)}
                 </span>
                 <span className="on-glass mt-0.5 whitespace-nowrap text-[11px] font-medium text-ink-soft">
-                  {localizedCity(p.city.name, code)}
+                  {localizedCity(p.city.name, code, p.city.countryCode)}
                 </span>
               </span>
               {p.wind && (

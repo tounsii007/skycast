@@ -51,7 +51,7 @@ export async function longRangeMetadata(segs: string[], lang: PageLang): Promise
   if (!r) return { title: "Long-range forecast — location not found" };
   const { city, lr } = r;
   const s = (k: string, v?: Record<string, string | number>) => lrStr(lang, k, v);
-  const cityLoc = localizedCity(city.name, lang);
+  const cityLoc = localizedCity(city.name, lang, city.countryCode);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const enPath = cityPath(city).replace("/weather/", "/long-range-forecast/");
   const translated = lang !== "en" && hasLongRangeLocale(lang);
@@ -81,7 +81,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   const prefix = lang === "en" ? "" : `/${lang}`;
   const s = (k: string, v?: Record<string, string | number>) => lrStr(lang, k, v);
   const num = (n: number) => fmtNum(n, bcp, { maximumFractionDigits: 0 });
-  const cityLoc = localizedCity(city.name, lang);
+  const cityLoc = localizedCity(city.name, lang, city.countryCode);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   // The /weather leaf of the RESOLVED place, built ONCE: this page's own path, both crumbs and the
   // two sibling chips below rewrite this one string instead of calling cityPath() again — it cost
@@ -212,7 +212,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
             {others.map((c) => (
               <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/long-range-forecast/")}`} className="chip-icon">
                 <Flag code={city.countryCode} className="-ms-0.5" />
-                {localizedCity(c.name, lang)}
+                {localizedCity(c.name, lang, c.countryCode)}
               </Link>
             ))}
           </div>

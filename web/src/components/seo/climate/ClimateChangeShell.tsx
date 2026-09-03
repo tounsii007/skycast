@@ -64,7 +64,7 @@ export function ClimateChangeFallback({ city, active, h1, lead, d = EN_DICT, lan
       : [
           trailLd([
             { name: d.nav.home, url: `${p}/` },
-            { name: localizedCity(city.name, lang), url: cityHref },
+            { name: localizedCity(city.name, lang, city.countryCode), url: cityHref },
             { name: d.nav.climate, url: base },
             { name: navLabel(d, active), url: subHref(base, active) },
           ]),

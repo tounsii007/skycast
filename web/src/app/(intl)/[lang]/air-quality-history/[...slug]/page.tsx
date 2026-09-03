@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = await resolveCityAny(slug);
   if (!city) return { title: "Air quality history — location not found" };
   const country = countryName(city.countryCode);
-  const cityLoc = localizedCity(city.name, lang);
+  const cityLoc = localizedCity(city.name, lang, city.countryCode);
   const countryLoc = localizedCountry(city.countryCode, lang, country);
   // Same-name places carry their region in the <title> here too — the river branch does not,
   // because a river's name is not ambiguous in the way a town's is.

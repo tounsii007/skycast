@@ -194,7 +194,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
     // The weather answer used to be the page lead verbatim; it now reads the same values in
     // its own words and ties them back to the flight category, which is why a visitor is here.
     { q: s("faqWeatherQ", { airport: a.name }), a: s("faqWeatherA", { airport: a.name, temp: num(c.temperature), cond: inlineCondition(c.weatherCode, lang), wind: num(c.windSpeed), dir: compass(c.windDirection), cat }) },
-    { q: s("faqLocQ", { airport: a.name }), a: s("faqLocA", { airport: a.name, iata: a.iata, country, nearClause: nearCity ? s("faqLocNear", { city: localizedCity(nearCity.name, lang) }) : "" }) },
+    { q: s("faqLocQ", { airport: a.name }), a: s("faqLocA", { airport: a.name, iata: a.iata, country, nearClause: nearCity ? s("faqLocNear", { city: localizedCity(nearCity.name, lang, nearCity.countryCode) }) : "" }) },
     { q: s("faqCatsQ"), a: s("faqCatsA") },
     { q: s("faqMetarQ"), a: s("faqMetarA") },
   ];
@@ -315,7 +315,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
         <section className="rounded-3xl glass p-5" aria-label={s("weatherNear", { airport: a.name })}>
           <h2 className="text-sm font-semibold text-ink">{s("weatherNear", { airport: a.name })}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
-            <Link href={`${prefix}${cityPath(nearCity)}`} className="chip">{s("linkCityWeather", { city: localizedCity(nearCity.name, lang) })}</Link>
+            <Link href={`${prefix}${cityPath(nearCity)}`} className="chip">{s("linkCityWeather", { city: localizedCity(nearCity.name, lang, nearCity.countryCode) })}</Link>
             <Link href={`${prefix}/country/${countrySlug(a.countryCode)}`} className="chip">{s("linkAllCities", { country })}</Link>
           </div>
         </section>

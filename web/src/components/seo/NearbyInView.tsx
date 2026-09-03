@@ -63,7 +63,7 @@ export async function NearbyInView({
             className="chip-icon"
           >
             <Flag code={c.countryCode} className="-ms-0.5" />
-            {localizedCity(c.name, lang)}
+            {localizedCity(c.name, lang, c.countryCode)}
           </Link>
         ))}
       </div>

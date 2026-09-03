@@ -40,7 +40,7 @@ export function PageHeading({
   const { place } = useLocation();
   const mounted = useHydrated();
   const tr = (k: string) => (propLang ? tRoute(k) : t(k));
-  const placeName = withPlace && mounted && place?.name ? localizedCity(place.name, code) : null;
+  const placeName = withPlace && mounted && place?.name ? localizedCity(place.name, code, place.countryCode) : null;
   const th = viewTheme(view ?? "");
   // Auf dem HANDY ohne Kartenrahmen — genau wie die Stadtseiten, die dort einen schlichten
   // <header> mit der H1 haben. Gemessen am 31.08.2026 bei 375x812: die Karte war 201 px hoch,

@@ -44,7 +44,7 @@ export function beachHubLd(lang: string): string {
   const t = hubStrings(lang);
   const translated = lang !== "en" && hasHubLocale(lang);
   const prefix = translated ? `/${lang}` : "";
-  const allItems = beachSeeds().map((b) => ({ name: localizedCity(b.name, lang), url: `${prefix}/beach-weather/${b.slug}` }));
+  const allItems = beachSeeds().map((b) => ({ name: localizedCity(b.name, lang, b.cc), url: `${prefix}/beach-weather/${b.slug}` }));
   return jsonLdScript([
     trailLd([{ name: t("home"), url: prefix ? `${prefix}/` : "/" }, { name: t("beach.crumb"), url: `${prefix}/beach-weather` }]),
     itemListLd(t("beach.h1"), allItems),

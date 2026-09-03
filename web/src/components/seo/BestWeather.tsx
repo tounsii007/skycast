@@ -88,7 +88,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
         <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "best.h1", { country })}</h1>
         <div className="flex flex-wrap gap-2">
           {cities.map((c) => (
-            <Link key={c.name} href={`${prefix}${cityPath(c)}`} className="chip">{localizedCity(c.name, lang)}</Link>
+            <Link key={c.name} href={`${prefix}${cityPath(c)}`} className="chip">{localizedCity(c.name, lang, c.countryCode)}</Link>
           ))}
         </div>
       </div>
@@ -116,7 +116,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
       { name: country, url: `${prefix}/country/${cs}` },
       { name: ps(lang, "best.breadcrumb"), url: `${prefix}/best-weather/${cs}` },
     ]),
-    itemListLd(ps(lang, "best.h1", { country }), ranked.map((r) => ({ name: localizedCity(r.city.name, lang), url: cityPath(r.city) })), prefix, "Descending"),
+    itemListLd(ps(lang, "best.h1", { country }), ranked.map((r) => ({ name: localizedCity(r.city.name, lang, r.city.countryCode), url: cityPath(r.city) })), prefix, "Descending"),
     webPageLd({ path: `${prefix}/best-weather/${cs}`, name: ps(lang, "best.h1", { country }), description: ps(lang, "best.metaDesc", { country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     faqLd(faqs),
   ]);
@@ -147,7 +147,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
             href={`${prefix}${cityPath(r.city)}`}
             className="group animate-rise relative block overflow-hidden rounded-3xl glass p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_44px_-22px_rgba(0,0,0,0.8)]"
             style={{ boxShadow: `inset 0 0 0 1px ${tint(col, 23)}` }}
-            aria-label={`#1 ${localizedCity(r.city.name, lang)}`}
+            aria-label={`#1 ${localizedCity(r.city.name, lang, r.city.countryCode)}`}
           >
             <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full opacity-25 blur-3xl" style={{ background: col }} />
             <div className="relative flex items-center gap-4">
@@ -158,7 +158,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
                   <Trophy className="size-4 shrink-0" style={{ color: "var(--color-medal-gold)" }} aria-hidden="true" />
-                  <span className="truncate text-xl font-semibold text-ink">{localizedCity(r.city.name, lang)}</span>
+                  <span className="truncate text-xl font-semibold text-ink">{localizedCity(r.city.name, lang, r.city.countryCode)}</span>
                 </div>
                 <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-ink-dim tnum">
                   <span className="text-ink-soft">{cond}</span>
@@ -195,7 +195,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
                 <span className={`w-6 shrink-0 text-center text-sm tnum ${medal ? "font-bold" : "font-semibold text-ink-dim"}`} style={medal ? { color: medal, textShadow: `0 0 10px ${tint(medal, 33)}` } : undefined}>{rank}</span>
                 <AnimatedWeatherIcon code={r.code} isDay={r.isDay} temp={r.temp} windSpeed={r.windSpeed} label={cond} className="size-9 shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-sm font-medium text-ink">{localizedCity(r.city.name, lang)}</div>
+                  <div className="truncate text-sm font-medium text-ink">{localizedCity(r.city.name, lang, r.city.countryCode)}</div>
                   <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-ink-dim tnum">
                     <span className="text-ink-soft">{cond}</span>
                     <span className="inline-flex items-center gap-0.5">

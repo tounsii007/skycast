@@ -122,7 +122,7 @@ export function HubNearby({
   if (items != null && items.length === 0) return null;
 
   const label = (it: NearItem) =>
-    kind === "summit" ? localizedMountainName(it.slug, it.name, lang) : localizedCity(it.name, lang);
+    kind === "summit" ? localizedMountainName(it.slug, it.name, lang) : localizedCity(it.name, lang, it.countryCode);
 
   return (
     <section className="rounded-3xl glass p-5" aria-label={title}>

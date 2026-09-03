@@ -547,12 +547,12 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
           </span>
           <span className="flex min-w-0 items-center gap-1.5">
             <Flame className="size-4 shrink-0 text-bad" aria-hidden="true" />
-            <span className="truncate font-medium text-ink-soft">{localizedCity(summary.hot.dest.name, code)}</span>
+            <span className="truncate font-medium text-ink-soft">{localizedCity(summary.hot.dest.name, code, summary.hot.dest.countryCode)}</span>
             <span className="tnum shrink-0 font-semibold text-ink">{fmtTemp(summary.hot.brief.temperature, units, true, tag)}</span>
           </span>
           <span className="flex min-w-0 items-center gap-1.5">
             <Snowflake className="size-4 shrink-0 text-cold" aria-hidden="true" />
-            <span className="truncate font-medium text-ink-soft">{localizedCity(summary.cold.dest.name, code)}</span>
+            <span className="truncate font-medium text-ink-soft">{localizedCity(summary.cold.dest.name, code, summary.cold.dest.countryCode)}</span>
             <span className="tnum shrink-0 font-semibold text-ink">{fmtTemp(summary.cold.brief.temperature, units, true, tag)}</span>
           </span>
         </div>
@@ -613,7 +613,7 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
                       {/* Full city name — wraps instead of truncating so even long
                           district names ("Paris 19 Buttes-Chaumont") read in full. */}
                       <span className="block font-semibold leading-snug text-ink [overflow-wrap:anywhere]">
-                        {localizedCity(r.dest.name, code)}
+                        {localizedCity(r.dest.name, code, r.dest.countryCode)}
                       </span>
                       {/* Status badges (Top pick / Warning) on their own wrapping row
                           — never overlapping the name or the corner star. The Warning

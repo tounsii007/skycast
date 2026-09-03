@@ -64,7 +64,7 @@ export function SkiRegionHub({
     () =>
       resorts.map((r) => ({
         ...r,
-        label: localizedSkiName(r.slug, localizedCity(r.name, lang), lang),
+        label: localizedSkiName(r.slug, localizedCity(r.name, lang, r.cc), lang),
         countryLabel: localizedCountry(r.cc, lang, r.country),
       })),
     [resorts, lang],
@@ -95,7 +95,7 @@ export function SkiRegionHub({
     hubUrl: `${prefix}/ski-weather`,
     regionName,
     listName: tv("ski.regionH1", { region: regionName }),
-    items: resorts.map((r) => ({ name: localizedSkiName(r.slug, localizedCity(r.name, lang), lang), url: `${prefix}/ski-weather/${r.slug}` })),
+    items: resorts.map((r) => ({ name: localizedSkiName(r.slug, localizedCity(r.name, lang, r.cc), lang), url: `${prefix}/ski-weather/${r.slug}` })),
     faqs,
   });
 

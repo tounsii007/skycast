@@ -71,7 +71,7 @@ function pageTitle(seg: SubSeg, city: City, lang: string): string {
   // Raw store name inside otherwise localized copy — "Ashgabat未来的高温风险". This title feeds
   // the <title>, the OG card, the WebPage node AND the Dataset name, so it was the single point
   // where the untranslated name reached all four.
-  return fmt(page.h1, { city: localizedCity(city.name, lang) });
+  return fmt(page.h1, { city: localizedCity(city.name, lang, city.countryCode) });
 }
 
 /**
@@ -148,7 +148,7 @@ export function projectionLd(seg: SubSeg, city: City, h1: string, description: s
   return jsonLdScript([
     trailLd([
       { name: d.nav.home, url: `${p}/` },
-      { name: localizedCity(city.name, lang), url: `${p}${cityPath(city)}` },
+      { name: localizedCity(city.name, lang, city.countryCode), url: `${p}${cityPath(city)}` },
       { name: d.nav.climate, url: withLangPrefix(enClimate, lang) },
       { name: navFor(seg), url: path },
     ]),
@@ -161,7 +161,7 @@ export function projectionLd(seg: SubSeg, city: City, h1: string, description: s
       description,
       path,
       temporalCoverage: `${BASELINE_PERIOD.startYear}/${FUTURE_PERIOD.endYear}`,
-      spatialPlace: `${localizedCity(city.name, lang)}, ${localizedCountry(city.countryCode, lang, country)}`,
+      spatialPlace: `${localizedCity(city.name, lang, city.countryCode)}, ${localizedCountry(city.countryCode, lang, country)}`,
       variables: dsVars(lang, variables),
       dateModified,
       inLanguage: lang,

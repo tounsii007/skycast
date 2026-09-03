@@ -38,7 +38,7 @@ export async function bestTimeHubLd(lang: string): Promise<string> {
   const t = hubStrings(lang);
   const translated = lang !== "en" && hasHubLocale(lang);
   const prefix = translated ? `/${lang}` : "";
-  const allItems = (await bestTimeSeeds()).map((d) => ({ name: localizedCity(d.name, lang), url: `${prefix}/best-time-to-visit/${d.slug}` }));
+  const allItems = (await bestTimeSeeds()).map((d) => ({ name: localizedCity(d.name, lang, d.cc), url: `${prefix}/best-time-to-visit/${d.slug}` }));
   return jsonLdScript([
     trailLd([{ name: t("home"), url: prefix ? `${prefix}/` : "/" }, { name: t("bt.crumb"), url: `${prefix}/best-time-to-visit` }]),
     itemListLd(t("bt.h1"), allItems),

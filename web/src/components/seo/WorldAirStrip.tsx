@@ -77,7 +77,7 @@ export function WorldAirStrip({
   const rows = items
     .map((c) => {
       const base = cityWeatherPath(c.name, c.countryCode);
-      return base ? { ...c, href: `${prefix}${base.replace("/weather/", `/${kind}/`)}`, label: localizedCity(c.name, lang) } : null;
+      return base ? { ...c, href: `${prefix}${base.replace("/weather/", `/${kind}/`)}`, label: localizedCity(c.name, lang, c.countryCode) } : null;
     })
     .filter((r): r is NonNullable<typeof r> => r !== null);
   if (!rows.length) return null;

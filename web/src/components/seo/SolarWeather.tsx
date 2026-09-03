@@ -69,7 +69,7 @@ function Tile({ label, value, unit, color, big }: { label: string; value: string
 export async function SolarWeather({ city, lang }: { city: City; lang: PageLang; slug: string[] }) {
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
-  const cityName = localizedCity(city.name, lang);
+  const cityName = localizedCity(city.name, lang, city.countryCode);
   // Same-name places carry their region in the HEADING here too, exactly as the /weather page
   // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
   const cityLabel = cityLabelWithRegion(cityName, city, lang);
@@ -126,12 +126,12 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
       .filter((c) => c.name.toLowerCase() !== city.name.toLowerCase())
       .filter(citySecondaryIndexable)
       .slice(0, 12)
-      .map((c) => ({ name: localizedCity(c.name, lang), href: linkFor(cityPath(c)), cc: city.countryCode }));
+      .map((c) => ({ name: localizedCity(c.name, lang, c.countryCode), href: linkFor(cityPath(c)), cc: city.countryCode }));
   } catch {
     countryCities = [];
   }
   const worldCities = spreadPool(AIR_WORLD_POOL.filter((c) => c.countryCode !== city.countryCode), 12).map((c) => ({
-    name: localizedCity(c.name, lang),
+    name: localizedCity(c.name, lang, c.countryCode),
     href: linkFor(cityWeatherPath(c.name, c.countryCode)),
     cc: c.countryCode,
   }));

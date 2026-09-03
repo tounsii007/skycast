@@ -51,7 +51,7 @@ export async function CitySuggestions({ lat, lon, basePath, heading, lang = "en"
           >
             <Flag code={c.countryCode} />
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-medium text-ink">{localizedCity(c.name, lang)}</span>
+              <span className="block truncate text-sm font-medium text-ink">{localizedCity(c.name, lang, c.countryCode)}</span>
               <span className="block truncate text-[11px] text-ink-dim">{localizedCountry(c.countryCode, lang, countryName(c.countryCode))}</span>
             </span>
             <ArrowRight className="size-3.5 shrink-0 text-ink-dim opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" aria-hidden="true" />

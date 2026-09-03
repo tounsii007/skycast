@@ -76,7 +76,7 @@ async function buildWorldDestinations(lang: string): Promise<Dest[]> {
   const byName = new Map(pool.map((c) => [c.name, c] as const));
   const famous = FAMOUS_ORDER.map((nm) => byName.get(nm)).filter((c): c is NonNullable<typeof c> => Boolean(c));
   // looseCitySlug is a per-place DB lookup — resolve the marquee + fill slices in parallel.
-  const cities = await Promise.all(famous.map(async (c) => ({ slug: await looseCitySlug(c), name: localizedCity(c.name, lang), cc: c.countryCode })));
+  const cities = await Promise.all(famous.map(async (c) => ({ slug: await looseCitySlug(c), name: localizedCity(c.name, lang, c.countryCode), cc: c.countryCode })));
   const islands = ISLANDS.map((i) => ({ slug: i.slug, name: localizedCity(i.en, lang), cc: i.cc }));
   // Interleave famous cities + holiday islands so even the deterministic SSR slice mixes both.
   for (let k = 0; k < Math.max(cities.length, islands.length); k++) {
@@ -84,7 +84,7 @@ async function buildWorldDestinations(lang: string): Promise<Dest[]> {
     if (islands[k]) add(islands[k].slug, islands[k].name, islands[k].cc);
   }
   // Fill out the pool with the biggest global metros for breadth (extra shuffle variety).
-  const extra = await Promise.all(pool.slice(0, 60).map(async (c) => ({ slug: await looseCitySlug(c), name: localizedCity(c.name, lang), cc: c.countryCode })));
+  const extra = await Promise.all(pool.slice(0, 60).map(async (c) => ({ slug: await looseCitySlug(c), name: localizedCity(c.name, lang, c.countryCode), cc: c.countryCode })));
   for (const e of extra) add(e.slug, e.name, e.cc);
   return out;
 }

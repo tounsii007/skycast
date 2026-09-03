@@ -441,7 +441,7 @@ export function CommandSearch({ open, onClose }: Props) {
                           <Flag code={p.countryCode} />
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-medium text-ink">{localizedCity(p.name, lang)}</span>
+                          <span className="block truncate text-sm font-medium text-ink">{localizedCity(p.name, lang, p.countryCode)}</span>
                           {/* On a phone this line is ~199px wide and the parts that matter sit at
                               its END: "Clark County, Ohio, United States" needs 209px, so the
                               COUNTRY — the one thing that tells two same-named places apart — was

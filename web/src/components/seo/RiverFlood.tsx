@@ -65,7 +65,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
   // For a named river the subject is the river itself, so use its localized exonym (Rhein, Donau,
   // Themse, 湄公河 …); for a city page, the city's localized name. The river register always sets
   // `slug`, so the dropped request-segment fallback had no live case to cover.
-  const cityName = river ? localizedRiverName(city.slug ?? city.name, lang) : localizedCity(city.name, lang);
+  const cityName = river ? localizedRiverName(city.slug ?? city.name, lang) : localizedCity(city.name, lang, city.countryCode);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const kp = variant; // "flood" | "river" — page-identity string namespace
   // The two views draw the SAME GloFAS discharge data and frame it differently — /flood-risk
@@ -509,7 +509,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
             {otherLinks.map(({ city: c, path }) => (
               <Link key={c.name} href={`${prefix}${path}`} className="chip-icon">
                 <Flag code={city.countryCode} className="-ms-0.5" />
-                {localizedCity(c.name, lang)}
+                {localizedCity(c.name, lang, c.countryCode)}
               </Link>
             ))}
           </div>

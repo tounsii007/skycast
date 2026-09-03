@@ -18,7 +18,7 @@ export async function NearbyCityLink({ lat, lon, countryCode, lang = "en", prefi
       <h2 className="text-sm font-semibold text-ink">{t("heading")}</h2>
       <div className="mt-3 flex flex-wrap gap-2">
         <Link href={`${prefix}${cityPath(near)}`} className="chip">
-          {t("cityWeather", { city: localizedCity(near.name, lang) })}
+          {t("cityWeather", { city: localizedCity(near.name, lang, near.countryCode) })}
         </Link>
         {countryCode && (
           <Link href={`${prefix}/country/${countrySlug(countryCode)}`} className="chip">

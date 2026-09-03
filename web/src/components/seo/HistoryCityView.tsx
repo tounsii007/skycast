@@ -40,7 +40,7 @@ export async function historyCityMetadata(citySegs: string[], lang: PageLang): P
   const city = await resolve(citySegs);
   if (!city) return { title: "Weather history — location not found" };
   const s = (k: string, v?: Record<string, string | number>) => histStr(lang, k, v);
-  const cityLoc = localizedCity(city.name, lang);
+  const cityLoc = localizedCity(city.name, lang, city.countryCode);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const enPath = cityPath(city).replace("/weather/", "/weather-history/");
   const translated = lang !== "en" && hasHistoryLocale(lang);
@@ -68,7 +68,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
   const prefix = lang === "en" ? "" : `/${lang}`;
   const s = (k: string, v?: Record<string, string | number>) => histStr(lang, k, v);
   const num = (n: number) => fmtNum(n, bcp, { maximumFractionDigits: 0 });
-  const cityLoc = localizedCity(city.name, lang);
+  const cityLoc = localizedCity(city.name, lang, city.countryCode);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   // The /weather leaf of the RESOLVED place, built ONCE: every crumb, breadcrumb link and sibling
   // path below rewrites this one string instead of calling cityPath() again — it cost 13.1 us a

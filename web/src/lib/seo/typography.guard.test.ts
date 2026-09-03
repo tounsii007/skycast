@@ -29,6 +29,13 @@ import { join, resolve } from "node:path";
 //              else the SI symbol. Prose and code drifting apart is what this catches.
 //   HOMOGLYPH  No Latin letter inside a Cyrillic word. Invisible on screen; it breaks search,
 //              sorting and text-to-speech. Thirteen of these were shipped.
+//   CONTROL    No C0 control character anywhere — not in shipped prose, and not in a
+//              guard's own regex. Two were found: U+0001 had eaten the film title out of
+//              the Croatian blurb („Laguna iz filma „““ on the live page,
+//              while all 33 other languages carry it), and U+0008 sat where a \b belonged
+//              in compare-climate-facts, so that check matched nothing and passed for
+//              nine months. This rule reads the TEST files too, because that second kind
+//              is the one that never announces itself.
 //
 // WHAT IS DELIBERATELY EXEMPT — do not "fix" these, they are correct:
 //   • English lookup KEYS. In the files that belong wholly to one language
@@ -61,13 +68,13 @@ const QUOTE: Record<string, string> = {
 };
 const PAIRS = ["„“", "„”", "“”", "«»", "「」"];
 
-function walk(dir: string, out: string[] = []): string[] {
+function walk(dir: string, out: string[] = [], withTests = false): string[] {
   let entries: string[];
   try { entries = readdirSync(dir); } catch { return out; }
   for (const e of entries) {
     const p = join(dir, e);
-    if (statSync(p).isDirectory()) walk(p, out);
-    else if (/\.(tsx?|dart|mjs)$/.test(e) && !/\.test\./.test(e) && !/\.g\.dart$/.test(e))
+    if (statSync(p).isDirectory()) walk(p, out, withTests);
+    else if (/\.(tsx?|dart|mjs)$/.test(e) && (withTests || !/\.test\./.test(e)) && !/\.g\.dart$/.test(e))
       out.push(p.replace(/\\/g, "/"));
   }
   return out;
@@ -164,6 +171,15 @@ const FILES = [
   ...walk(join(MOBILE, "lib", "core", "l10n")),
   ...walk(join(MOBILE, "lib", "features", "ai", "domain")),
   ...walk(join(MOBILE, "store")),
+];
+
+// Wie FILES, aber MIT den Testdateien: die Steuerzeichen-Regel muss auch die Waechter
+// selbst lesen koennen — dort richtet ein Steuerzeichen den stillen Schaden an.
+const ALL_FILES = [
+  ...walk(LIB, [], true),
+  ...walk(join(MOBILE, "lib", "core", "l10n"), [], true),
+  ...walk(join(MOBILE, "lib", "features", "ai", "domain"), [], true),
+  ...walk(join(MOBILE, "store"), [], true),
 ];
 
 describe("localisation typography", () => {
@@ -591,5 +607,26 @@ describe("localisation typography", () => {
       }
     }
     expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
+  });
+  it("carries no control character, in prose or in a guard's own regex", () => {
+    // A control character is invisible in every editor and in every diff. What it does
+    // depends on where it lands, and the two halves fail in opposite ways: in prose it is
+    // LOUD (the Croatian page read „Laguna iz filma „““), in a regex it is SILENT — a
+    // literal backspace matches nothing, so the check it belonged to passed on everything.
+    // Both got there the same way: a shell heredoc halving the backslashes of a fixer
+    // script. That is why this reads ALL_FILES, tests included.
+    const ALLOWED = new Set([0x0a, 0x0d, 0x09]);
+    const bad: string[] = [];
+    for (const p of ALL_FILES) {
+      const src = readFileSync(p, "utf8");
+      for (let i = 0; i < src.length; i++) {
+        const c = src.charCodeAt(i);
+        if (c >= 0x20 || ALLOWED.has(c)) continue;
+        const line = src.slice(0, i).split("\n").length;
+        const where = p.split("/").slice(-2).join("/");
+        bad.push(`U+${c.toString(16).toUpperCase().padStart(4, "0")} at ${where}:${line}`);
+      }
+    }
+    expect(bad.slice(0, 12).join("\n")).toBe("");
   });
 });

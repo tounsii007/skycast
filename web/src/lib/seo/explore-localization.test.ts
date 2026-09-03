@@ -76,7 +76,13 @@ describe("the components use the language they are given", () => {
   it("ViewExplore resolves heading, city, country and chip labels per language", () => {
     const src = read("src/components/seo/ViewExplore.tsx");
     expect(src).toMatch(/translate\(l, "foot\.popularCities"\)/);
-    expect(src).toMatch(/localizedCity\(c\.name, l\)/);
+    // Pinned to the LANGUAGE argument, not the whole call: the exonym lookup later gained a
+    // country argument (Athens, Georgia was rendering as "Athen"), and a regex that spelled
+    // out the closing paren failed on a change it was never meant to police.
+    // Pinned to the LANGUAGE argument, not the whole call: the exonym lookup later gained a
+    // country argument (Athens, Georgia was rendering as "Athen"), and a regex that
+    // spelled out the closing paren failed on a change it was never meant to police.
+    expect(src).toMatch(/localizedCity\(c\.name, l\b/);
     expect(src).toMatch(/localizedCountry\(c\.countryCode, l/);
     expect(src).toMatch(/LINK_LABEL_KEY/);
     // A localized page linking to English twins is what makes an hreflang cluster leak.

@@ -67,7 +67,7 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
   const byCountry = new Map<string, { cc: string; country: string; items: Array<{ name: string; slug: string }> }>();
   for (const r of resorts) {
     const g = byCountry.get(r.cc) ?? { cc: r.cc, country: localizedCountry(r.cc, loc, r.country), items: [] };
-    g.items.push({ name: localizedSkiName(r.slug, localizedCity(r.name, loc), loc as never), slug: r.slug });
+    g.items.push({ name: localizedSkiName(r.slug, localizedCity(r.name, loc, r.cc), loc as never), slug: r.slug });
     byCountry.set(r.cc, g);
   }
   const groups = [...byCountry.values()]

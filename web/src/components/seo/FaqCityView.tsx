@@ -26,7 +26,7 @@ export async function faqCityMetadata(slug: string[], lang: PageLang): Promise<M
   const r = await resolveCityLooseAny(slug);
   if (!r) return { title: "Weather FAQ — location not found" };
   const s = (k: string, v?: Record<string, string | number>) => fqStr(lang, k, v);
-  const cityLoc = localizedCity(r.city.name, lang);
+  const cityLoc = localizedCity(r.city.name, lang, r.city.countryCode);
   const country = localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode));
   const enPath = cityPath(r.city).replace("/weather/", "/faq/");
   const translated = lang !== "en" && hasFaqCityLocale(lang);
@@ -56,7 +56,7 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
   const rtl = isRtlLang(lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const s = (k: string, v?: Record<string, string | number>) => fqStr(lang, k, v);
-  const cityLoc = localizedCity(city.name, lang);
+  const cityLoc = localizedCity(city.name, lang, city.countryCode);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   // The /weather leaf of the RESOLVED place, built ONCE: the crumb, the breadcrumb link and the
   // six catch-all siblings in the link cluster below all rewrite this one string instead of calling

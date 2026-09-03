@@ -67,7 +67,7 @@ export async function beachMetadata(slug: string, lang: string): Promise<Metadat
   // awaits (React-cache shared per request → no extra upstream fetch).
   const fcAvailable = hasForecastData(await getForecastCached(r.lat, r.lon, await timezoneForCoords(r.lat, r.lon)));
   // The beach table wins over the city exonym; both fall back to the English name.
-  const metaName = localizedBeachName(slug, localizedCity(r.name, lang), lang as never);
+  const metaName = localizedBeachName(slug, localizedCity(r.name, lang, r.countryCode), lang as never);
   const title = t("metaTitle", { name: metaName });
   const baseDesc = t("metaDesc", { name: metaName, country: localizedCountry(r.countryCode, lang, r.country) });
   // Prepend the curated per-beach characterisation so every beach's meta description carries a
@@ -104,7 +104,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   const holidayPool = await holidayComparePool();
   const holidayInitial = sampleHolidayCompare(holidayPool, 20, isrRotationSeed());
   // Localized display name/country (r stays English for slug + nearby-list matching).
-  const name = localizedBeachName(slug, localizedCity(r.name, lang), lang as never);
+  const name = localizedBeachName(slug, localizedCity(r.name, lang, r.countryCode), lang as never);
   const country = localizedCountry(r.countryCode, lang, r.country);
 
   const [fcRes, marRes, marHRes] = await Promise.allSettled([getForecastCached(r.lat, r.lon, await timezoneForCoords(r.lat, r.lon)), getMarineDirect(r.lat, r.lon), getMarineHourly(r.lat, r.lon)]);

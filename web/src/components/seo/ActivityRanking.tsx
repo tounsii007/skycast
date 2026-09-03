@@ -136,17 +136,17 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
 
   const best = ranked[0];
   const summary = best
-    ? S.summaryBest(act, localizedCity(best.city.name, lang), `${best.score}`)
+    ? S.summaryBest(act, localizedCity(best.city.name, lang, best.city.countryCode), `${best.score}`)
     : S.summaryNone(act);
   const faqs = [
     // Own answer instead of the page summary verbatim — the ranking's own leader, and why it leads.
-    { q: S.faqQ1(act), a: best ? S.faqA1(act, localizedCity(best.city.name, lang), `${best.score}`) : S.faqA1none(act) },
+    { q: S.faqQ1(act), a: best ? S.faqA1(act, localizedCity(best.city.name, lang, best.city.countryCode), `${best.score}`) : S.faqA1none(act) },
     { q: S.faqQ2(act), a: S.faqA2(act) },
     { q: S.faqQ3(act), a: S.faqA3(act) },
   ];
   const ld = jsonLdScript([
     trailLd([{ name: S.crumbHome, url: `${prefix}/` }, { name: S.crumbBest(act), url: `${prefix}/${SLUG[activity]}` }]),
-    itemListLd(S.crumbBest(act), ranked.map((r) => ({ name: localizedCity(r.city.name, lang), url: `${prefix}${cityPath(r.city)}` })), "", "Descending"),
+    itemListLd(S.crumbBest(act), ranked.map((r) => ({ name: localizedCity(r.city.name, lang, r.city.countryCode), url: `${prefix}${cityPath(r.city)}` })), "", "Descending"),
     webPageLd({ path: `${prefix}/${SLUG[activity]}`, name: S.h1(name), description: S.description(name), dateModified: new Date().toISOString(), inLanguage: lang }),
     faqLd(faqs),
   ]);
@@ -196,7 +196,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
                 href={`${prefix}${cityPath(r.city)}`}
                 className="group animate-rise relative block overflow-hidden rounded-3xl glass p-5 transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_44px_-22px_rgba(0,0,0,0.8)]"
                 style={{ boxShadow: `inset 0 0 0 1px ${tint(col, 23)}` }}
-                aria-label={`#1 ${localizedCity(r.city.name, lang)}`}
+                aria-label={`#1 ${localizedCity(r.city.name, lang, r.city.countryCode)}`}
               >
                 <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full opacity-25 blur-3xl" style={{ background: col }} />
                 {/* Oversized activity glyph, barely-there — reinforces "this is the cycling page". */}
@@ -209,7 +209,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
                       <Trophy className="size-4 shrink-0" style={{ color: "var(--color-medal-gold)" }} aria-hidden="true" />
-                      <span className="min-w-0 text-xl font-semibold leading-tight text-ink">{localizedCity(r.city.name, lang)}<span className="ms-1.5 text-sm font-normal text-ink-dim">{localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode))}</span></span>
+                      <span className="min-w-0 text-xl font-semibold leading-tight text-ink">{localizedCity(r.city.name, lang, r.city.countryCode)}<span className="ms-1.5 text-sm font-normal text-ink-dim">{localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode))}</span></span>
                     </div>
                     <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-ink-dim tnum">
                       <span className="text-ink-soft">{cond} · {S.band[activityBand(r.score)]}</span>
@@ -244,7 +244,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
                     <RankBadge rank={rank} size="sm" />
                     <AnimatedWeatherIcon code={r.code} isDay={r.isDay} temp={r.temp} windSpeed={r.windSpeed} label={cond} className="size-9 shrink-0" />
                     <div className="min-w-0 flex-1">
-                      <div className="text-sm font-medium leading-tight text-ink">{localizedCity(r.city.name, lang)}<span className="ms-1.5 text-xs font-normal text-ink-dim">{localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode))}</span></div>
+                      <div className="text-sm font-medium leading-tight text-ink">{localizedCity(r.city.name, lang, r.city.countryCode)}<span className="ms-1.5 text-xs font-normal text-ink-dim">{localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode))}</span></div>
                       <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-ink-dim tnum">
                         <span className="text-ink-soft">{cond} · {S.band[activityBand(r.score)]}</span>
                         <span className="inline-flex items-center gap-0.5">

@@ -55,7 +55,7 @@ function verdict(pm25: number, lang: PageLang): { label: string; color: string }
 export async function AirQualityHistory({ city, lang }: { city: City; lang: PageLang; slug: string[] }) {
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
-  const cityName = localizedCity(city.name, lang);
+  const cityName = localizedCity(city.name, lang, city.countryCode);
   // Same-name places carry their region in the HEADING here too, exactly as the /weather page
   // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
   const cityLabel = cityLabelWithRegion(cityName, city, lang);
@@ -135,7 +135,7 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
     const nearby = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter(cityMicroNicheIndexable).slice(0, 6);
     const means = await getAirAnnualMeans(nearby.map((c) => ({ lat: c.lat, lon: c.lon })), compareYear);
     const others = nearby.map((c, i) => ({
-      name: localizedCity(c.name, lang),
+      name: localizedCity(c.name, lang, c.countryCode),
       value: means[i],
       self: false,
       // Sideways internal link into the SAME view for each neighbouring city, so this high-volume

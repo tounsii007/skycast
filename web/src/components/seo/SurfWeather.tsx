@@ -41,7 +41,7 @@ const SWELL = ACCENTS.info;
 export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; slug: string[] }) {
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
-  const cityName = localizedCity(city.name, lang);
+  const cityName = localizedCity(city.name, lang, city.countryCode);
   // Same-name places carry their region in the HEADING here too, exactly as the /weather page
   // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
   const cityLabel = cityLabelWithRegion(cityName, city, lang);
@@ -99,7 +99,7 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
                 href={`${prefix}/surf-spots/${slugify(spot.name)}`}
                 className="inset-surface flex items-center justify-between gap-3 rounded-2xl px-4 py-2.5 text-sm text-ink-soft transition hover:text-ink"
               >
-                <span className="min-w-0 truncate">{localizedCity(spot.name, lang)}</span>
+                <span className="min-w-0 truncate">{localizedCity(spot.name, lang, spot.countryCode)}</span>
                 <span className="tnum shrink-0 text-xs text-ink-dim">{fmtNum(Math.round(km), bcp, { maximumFractionDigits: 0 })} km</span>
               </Link>
             </li>
@@ -296,7 +296,7 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
             {others.map((c) => (
               <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/surf-weather/")}`} className="chip-icon">
                 <Flag code={city.countryCode} className="-ms-0.5" />
-                {localizedCity(c.name, lang)}
+                {localizedCity(c.name, lang, c.countryCode)}
               </Link>
             ))}
           </div>

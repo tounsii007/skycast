@@ -28,7 +28,7 @@ export function DestinationSuggestions({ kind, lat, lon, excludeName, heading, p
           >
             <Flag code={d.countryCode} className="text-lg" />
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-medium text-ink">{localizedCity(d.name, lang)}</span>
+              <span className="block truncate text-sm font-medium text-ink">{localizedCity(d.name, lang, d.countryCode)}</span>
               <span className="block truncate text-[11px] text-ink-dim">{lang === "en" && d.blurb ? `${d.blurb} · ` : ""}{localizedCountry(d.countryCode, lang, countryName(d.countryCode) || d.country)}</span>
             </span>
             <MapPin className="size-3.5 shrink-0 text-ink-dim transition group-hover:text-ink" aria-hidden="true" />

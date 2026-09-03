@@ -3185,7 +3185,7 @@ const d: BlurbDict = {
   "Pinnacle cove": "Uvala s kamenim tornjem",
   "Cave-backed crescent": "Polumjesec sa špiljama u pozadini",
   "Shifting golden horn": "Pomični zlatni rog",
-  "The Beach lagoon": "Laguna iz filma „“",
+  "The Beach lagoon": "Laguna iz filma „The Beach“",
   "Limestone cave shrine": "Svetište u vapnenačkoj špilji",
   "Surfer's rock gateway": "Kamena vrata surfera",
   "T-Rex cliff cove": "Uvala pod liticom T-Rex",

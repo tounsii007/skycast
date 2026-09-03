@@ -172,7 +172,7 @@ describe("compare climate facts", () => {
       const d = CLIMATE_FACT_DATA[lang];
       if (!d) continue;
       for (const [kind, tpl] of Object.entries(d)) {
-        if (/(?:w|v|u|na|в|у|през|σε|στο|στον|στη|στην|i|í)\s+\{(?:min|a|b)?[Mm]onth\}/.test(tpl!)) {
+        if (/\b(?:w|v|u|na|в|у|през|σε|στο|στον|στη|στην|i|í)\s+\{(?:min|a|b)?[Mm]onth\}/.test(tpl!)) {
           bad.push(`${lang}.${kind}: ${tpl}`);
         }
       }

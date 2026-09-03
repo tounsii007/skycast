@@ -43,7 +43,7 @@ export function skiHubLd(lang: string): string {
   const t = hubStrings(lang);
   const translated = lang !== "en" && hasHubLocale(lang);
   const prefix = translated ? `/${lang}` : "";
-  const allItems = skiResortSeeds().map((r) => ({ name: localizedCity(r.name, lang), url: `${prefix}/ski-weather/${r.slug}` }));
+  const allItems = skiResortSeeds().map((r) => ({ name: localizedCity(r.name, lang, r.cc), url: `${prefix}/ski-weather/${r.slug}` }));
   return jsonLdScript([
     trailLd([{ name: t("home"), url: prefix ? `${prefix}/` : "/" }, { name: t("ski.crumb"), url: `${prefix}/ski-weather` }]),
     itemListLd(t("ski.h1"), allItems),

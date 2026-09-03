@@ -52,7 +52,7 @@ export function WorldViewStrip({
             className="chip-icon"
           >
             <Flag code={d.countryCode} className="-ms-0.5" />
-            {localizedCity(d.name, lang)}
+            {localizedCity(d.name, lang, d.countryCode)}
           </Link>
         ))}
       </div>

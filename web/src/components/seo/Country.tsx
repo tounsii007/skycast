@@ -54,7 +54,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
     // the hub eligible for a richer result, instead of only a breadcrumb.
     itemListLd(
       ps(lang, "country.cities", { country }),
-      cities.map((c) => ({ name: localizedCity(c.name, lang), url: cityPath(c) })),
+      cities.map((c) => ({ name: localizedCity(c.name, lang, c.countryCode), url: cityPath(c) })),
       prefix,
     ),
     webPageLd({ path: `${prefix}/country/${cs}`, name: ps(lang, "country.h1", { country }), description: ps(lang, "country.metaDesc", { country }), dateModified: new Date().toISOString(), inLanguage: BCP47[lang] }),
@@ -137,7 +137,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
                 Ratespiel also, sondern derselbe kuratierte Abgleich wie bei den Staedtelisten. */}
             {airports.map((a) => (
               <Link key={a.iata} href={`${prefix}${airportPath(a)}`} className="chip">
-                {localizedCity(a.name, lang)} ({a.iata})
+                {localizedCity(a.name, lang, a.countryCode)} ({a.iata})
               </Link>
             ))}
           </div>

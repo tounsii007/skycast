@@ -121,8 +121,8 @@ export async function compareDetailMetadata(slug: string, lang: PageLang): Promi
   // Relabel with the natural holiday-destination name ("Mallorca" for palma, "Crete" for irakleio)
   // so the indexable page's title/H1/JSON-LD match real search intent ("Mallorca vs Crete"); falls
   // back to the localized city name for non-holiday places.
-  const aLoc = holidayLabel(citySlug(a), lang) ?? localizedCity(a.name, lang);
-  const bLoc = holidayLabel(citySlug(b), lang) ?? localizedCity(b.name, lang);
+  const aLoc = holidayLabel(citySlug(a), lang) ?? localizedCity(a.name, lang, a.countryCode);
+  const bLoc = holidayLabel(citySlug(b), lang) ?? localizedCity(b.name, lang, b.countryCode);
   // clampTitle on the FINISHED title, not on the template. The clamp already runs over the
     // locale TABLES (maybeClampTitle), which covers the secondary verticals — but these titles are
     // built by interpolating a place name into a template, and a long place name is exactly what
@@ -174,8 +174,8 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   // Relabel with the natural holiday-destination name ("Mallorca" for palma, "Crete" for irakleio)
   // so the indexable page's title/H1/JSON-LD match real search intent ("Mallorca vs Crete"); falls
   // back to the localized city name for non-holiday places.
-  const aLoc = holidayLabel(citySlug(a), lang) ?? localizedCity(a.name, lang);
-  const bLoc = holidayLabel(citySlug(b), lang) ?? localizedCity(b.name, lang);
+  const aLoc = holidayLabel(citySlug(a), lang) ?? localizedCity(a.name, lang, a.countryCode);
+  const bLoc = holidayLabel(citySlug(b), lang) ?? localizedCity(b.name, lang, b.countryCode);
   const viewLang = translated ? lang : undefined; // undefined → CompareView follows client locale (EN base)
 
   // Parent-city reverse-geocodes don't depend on the briefs, so fire them off NOW and

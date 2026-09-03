@@ -106,7 +106,7 @@ export function WorldMetros() {
       <div className="mt-3 flex flex-wrap gap-2">
         {picks.map((d) => {
           const temp = tempByKey.get(coordKey(d.lat, d.lon));
-          const cityName = localizedCity(d.name, code);
+          const cityName = localizedCity(d.name, code, d.countryCode);
           const tip =
             temp != null
               ? t("tip.currentTemp").replace("{city}", cityName).replace("{temp}", fmtTemp(temp, units, true, tag))

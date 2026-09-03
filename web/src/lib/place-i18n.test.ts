@@ -339,3 +339,41 @@ describe("placeContext — distinguishing locality, minus upstream corruption", 
     expect(placeContext({ name: "Marburg", admin1: "Hessen", admin3: "Landkreis Marburg-Biedenkopf" })).toBe("Landkreis Marburg-Biedenkopf");
   });
 });
+
+describe("exonyms belong to a country, not to a spelling", () => {
+  // The lookup is built from EVERY spelling of an entry — that is what makes "Köln" find the
+  // Cologne row. The same mechanism handed a same-named place elsewhere the wrong exonym, live on
+  // the largest page type on the site:
+  //
+  //   /de/weather/united-states/athens  →  "Wetter in Athen, Vereinigte Staaten"
+  //   /de/weather/italy/alessandria     →  "Wetter in Alexandria, Italien"
+  //
+  // Alessandria is the subtle one: `it: "Alessandria"` is the correct Italian name FOR ALEXANDRIA.
+  // Nothing in the table was wrong — it only needed to be asked WHERE.
+  it("keeps the exonym at home", () => {
+    expect(localizedCity("Athens", "de", "GR")).toBe("Athen");
+    expect(localizedCity("Athens", "de", "US")).toBe("Athens");
+    expect(localizedCity("Alexandria", "de", "EG")).toBe("Alexandria");
+    expect(localizedCity("Alessandria", "de", "IT")).toBe("Alessandria");
+    expect(localizedCity("Florence", "de", "IT")).toBe("Florenz");
+    expect(localizedCity("Florencia", "de", "CO")).toBe("Florencia");
+    expect(localizedCity("Barcelona", "de", "VE")).toBe("Barcelona");
+    expect(localizedCity("London", "de", "CA")).toBe("London");
+  });
+
+  it("leaves a caller without a country exactly as it was", () => {
+    // 147 call sites have no country to pass. They must not change behaviour — the guard is an
+    // improvement where the country is known, never a regression where it is not.
+    expect(localizedCity("Athens", "de")).toBe("Athen");
+    expect(localizedCity("Munich", "it")).toBe("Monaco di Baviera");
+  });
+
+  it("does not disturb the 145 names that have only one home", () => {
+    expect(localizedCity("Munich", "de", "DE")).toBe("München");
+    expect(localizedCity("Vienna", "de", "AT")).toBe("Wien");
+    expect(localizedCity("Copenhagen", "de", "DK")).toBe("Kopenhagen");
+    expect(localizedCity("Marburg", "de", "DE")).toBe("Marburg");
+    // The locative qualifier survives the guard, as it does without one.
+    expect(localizedCity("Frankfurt am Main", "fr", "DE")).toBe("Francfort am Main");
+  });
+});
