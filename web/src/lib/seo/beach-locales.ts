@@ -814,7 +814,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "hourly": "á klst.",
     "humidity": "Rakastig",
     "metaDesc": "Rauntímaveður á ströndinni fyrir {name}, {country}: sjávarhiti, lofthiti, UV-stuðull, ölduhæð og aðstæður fyrir dag á ströndinni.",
-    "metaTitle": "Strandveður {name} – Sjávarhiti, UV og öldur",
+    "metaTitle": "Strandveður {name} – sjávarhiti, UV og öldur",
     "noMarineNote": "Sjávarhita- og öldugögn ná til strandpunkta; sumir staðir hafa ekkert sjávarnet – þá notar stigagjöfin lofthitann sem nálgun.",
     "outlookNote": "Daglegu strandstigin sameina síðdegishlýju og líkur á rigningu.",
     "outlookTitle": "Strandspá næstu 5 daga",

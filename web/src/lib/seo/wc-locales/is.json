@@ -2,7 +2,7 @@
   "air-quality-bangladesh": {
     "title": "Loftgæði í Bangladess — bein AQI-röðun",
     "label": "Bangladess",
-    "metaTitle": "Loftgæði í Bangladess — AQI í BNA, borg fyrir borg",
+    "metaTitle": "Loftgæði í Bangladess — AQI-kvarði BNA, borg fyrir borg",
     "metaDesc": "Bein röðun eftir AQI í BNA fyrir Bangladess, ætluð þeim sem meta hvort setja eigi upp grímu eða halda gluggum lokuðum í móðu þurrkatímans, uppfært á heila tímanum.",
     "leadCity": "Versta loftið í Bangladess er núna yfir {city}, með AQI í BNA {value}. Reykur frá múrsteinsofnum kringum Dakka, og kyrrar, svalar nætur þurrkatímans sem halda honum við jörðu, valda vetrartoppunum; listinn yfir {count} borgir er endurgerður einu sinni á klukkustund.",
     "leadEmpty": "Hitahvörf á þurrkatímanum geta haldið reyknum yfir Buriganga dögum saman áður en vindur hreinsar hann burt. Þegar mælingar berast raðar þessi röðun Dakka, Narayanganj, Gazipur, Rangpur og fleirum eftir AQI í BNA."
@@ -18,9 +18,9 @@
   "air-quality-china": {
     "title": "Loftgæði í Kína — bein AQI-röðun",
     "label": "Kína",
-    "metaTitle": "Loftgæði í Kína — mengaðustu borgirnar í beinni",
+    "metaTitle": "Loftgæði í Kína — menguðustu borgirnar í beinni",
     "metaDesc": "Bein loftgæðaröðun fyrir Kína: borgirnar með mengaðasta loftið núna eftir AQI í BNA, frá Norður-Kínasléttunni og út frá, uppfært á klukkustundar fresti.",
-    "leadCity": "Mengaðasta loftið í Kína núna er í {city}, með AQI í BNA {value}. Frá Norður-Kínasléttunni til iðnaðarkjarnans telur þessi beina röðun {count} mengaðustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadCity": "Mengaðasta loftið í Kína núna er í {city}, með AQI í BNA {value}. Frá Norður-Kínasléttunni til iðnaðarkjarnans telur þessi beina röðun {count} menguðustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er loftið verst í Kína núna — á Norður-Kínasléttunni eða í iðnaðarhéruðunum í austri? Þegar mælingar berast raðar þessi beina röðun Peking, Sjanghæ, Chengdu, Shijiazhuang og fleirum eftir AQI í BNA."
   },
   "air-quality-czechia": {
@@ -42,25 +42,25 @@
   "air-quality-india": {
     "title": "Loftgæði á Indlandi — bein AQI-röðun",
     "label": "Indland",
-    "metaTitle": "Loftgæði á Indlandi — mengaðustu borgirnar í beinni",
+    "metaTitle": "Loftgæði á Indlandi — menguðustu borgirnar í beinni",
     "metaDesc": "Bein loftgæðaröðun fyrir Indland: borgirnar með mengaðasta loftið núna eftir AQI í BNA, frá Indus-Ganges-sléttunni og út frá, uppfært á klukkustundar fresti.",
-    "leadCity": "Mengaðasta loftið á Indlandi núna er í {city}, með AQI í BNA {value}. Yfir Indus-Ganges-sléttunni og í stórborgunum telur þessi beina röðun {count} mengaðustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadCity": "Mengaðasta loftið á Indlandi núna er í {city}, með AQI í BNA {value}. Yfir Indus-Ganges-sléttunni og í stórborgunum telur þessi beina röðun {count} menguðustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er loftið verst á Indlandi núna — í Delí og á norðursléttunum eða annars staðar? Þegar mælingar berast raðar þessi beina röðun Delí, Mumbaí, Kolkata, Kanpur og fleirum eftir AQI í BNA."
   },
   "air-quality-indonesia": {
     "title": "Loftgæði í Indónesíu — bein AQI-röðun",
     "label": "Indónesía",
-    "metaTitle": "Loftgæði í Indónesíu — mengaðustu borgirnar í beinni",
+    "metaTitle": "Loftgæði í Indónesíu — menguðustu borgirnar í beinni",
     "metaDesc": "Bein loftgæðaröðun fyrir Indónesíu: borgirnar með mengaðasta loftið núna eftir AQI í BNA, frá Jakarta til móðunnar á brunatímanum, uppfært á klukkustundar fresti.",
-    "leadCity": "Mengaðasta loftið í Indónesíu núna er í {city}, með AQI í BNA {value}. Frá umferðarmengun Jakarta til mómóðunnar yfir Súmötru og Borneó telur þessi beina röðun {count} mengaðustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadCity": "Mengaðasta loftið í Indónesíu núna er í {city}, með AQI í BNA {value}. Frá umferðarmengun Jakarta til mómóðunnar yfir Súmötru og Borneó telur þessi beina röðun {count} menguðustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er loftið verst í Indónesíu núna — í Jakarta eða í móðu brunatímans? Þegar mælingar berast raðar þessi beina röðun Jakarta, Bandung, Palembang, Pekanbaru og fleirum eftir AQI í BNA."
   },
   "air-quality-iran": {
     "title": "Loftgæði í Íran — bein AQI-röðun",
     "label": "Íran",
-    "metaTitle": "Loftgæði í Íran — mengaðustu borgirnar í beinni",
+    "metaTitle": "Loftgæði í Íran — menguðustu borgirnar í beinni",
     "metaDesc": "Bein loftgæðaröðun fyrir Íran: borgirnar með mengaðasta loftið núna eftir AQI í BNA, frá Teheran-dældinni og út frá, uppfært á klukkustundar fresti.",
-    "leadCity": "Mengaðasta loftið í Íran núna er í {city}, með AQI í BNA {value}. Frá Teheran-dældinni til iðnaðarborganna telur þessi beina röðun {count} mengaðustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadCity": "Mengaðasta loftið í Íran núna er í {city}, með AQI í BNA {value}. Frá Teheran-dældinni til iðnaðarborganna telur þessi beina röðun {count} menguðustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er loftið verst í Íran núna — í Teheran-dældinni eða annars staðar? Þegar mælingar berast raðar þessi beina röðun Teheran, Ahvaz, Isfahan, Karaj og fleirum eftir AQI í BNA."
   },
   "air-quality-malaysia": {
@@ -106,9 +106,9 @@
   "air-quality-pakistan": {
     "title": "Loftgæði í Pakistan — bein AQI-röðun",
     "label": "Pakistan",
-    "metaTitle": "Loftgæði í Pakistan — mengaðustu borgirnar í beinni",
+    "metaTitle": "Loftgæði í Pakistan — menguðustu borgirnar í beinni",
     "metaDesc": "Bein loftgæðaröðun fyrir Pakistan: borgirnar með mengaðasta loftið núna eftir AQI í BNA, frá mengunarbelti Púnjab og út frá, uppfært á klukkustundar fresti.",
-    "leadCity": "Mengaðasta loftið í Pakistan núna er í {city}, með AQI í BNA {value}. Um mengunarbelti Púnjab og í stórborgunum telur þessi beina röðun {count} mengaðustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadCity": "Mengaðasta loftið í Pakistan núna er í {city}, með AQI í BNA {value}. Um mengunarbelti Púnjab og í stórborgunum telur þessi beina röðun {count} menguðustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er loftið verst í Pakistan núna — í Lahore og Púnjab eða annars staðar? Þegar mælingar berast raðar þessi beina röðun Lahore, Karachi, Faisalabad, Peshawar og fleirum eftir AQI í BNA."
   },
   "air-quality-poland": {
@@ -122,7 +122,7 @@
   "air-quality-serbia": {
     "title": "Loftgæði í Serbíu — bein AQI-röðun",
     "label": "Serbía",
-    "metaTitle": "Loftgæði í Serbíu — mengaðustu borgirnar í beinni",
+    "metaTitle": "Loftgæði í Serbíu — menguðustu borgirnar í beinni",
     "metaDesc": "Mengunarmóða Serbíu í röðunarformi: kola- og viðarkynding, hitahvörf í dölum og brúnkolabeltið í Kolubara ýta AQI í BNA hæst hér, endurraðað á klukkustundar fresti.",
     "leadCity": "Óhreinasta loft Serbíu liggur núna yfir {city}, með AQI í BNA {value}. Heimilisofnar, umferðin um Belgrad og orkuverin í Kolubara-lægðinni fæða öll móðuna, og á kyrrum vetrarnóttum halda dalir Timok og Zapadna Morava henni fast við jörðu. {count} borgirnar hér að neðan eru endurraðaðar á klukkustundar fresti.",
     "leadEmpty": "Belgrad, Valjevo, Užice, Bor og Pančevo skiptast á um efsta sætið á mengunarlista Serbíu, einkum á vindlausum nóttum á kyndingartímanum. Þegar fyrstu mælingar berast raðar þessi síða þeim eftir AQI í BNA."
@@ -138,9 +138,9 @@
   "air-quality-thailand": {
     "title": "Loftgæði í Taílandi — bein AQI-röðun",
     "label": "Taíland",
-    "metaTitle": "Loftgæði í Taílandi — mengaðustu borgirnar í beinni",
+    "metaTitle": "Loftgæði í Taílandi — menguðustu borgirnar í beinni",
     "metaDesc": "Bein loftgæðaröðun fyrir Taíland: borgirnar með mengaðasta loftið núna eftir AQI í BNA, frá Bangkok til sviðnutímans í norðri, uppfært á klukkustundar fresti.",
-    "leadCity": "Mengaðasta loftið í Taílandi núna er í {city}, með AQI í BNA {value}. Frá umferðarmóðunni í Bangkok til akurbrunatímans í norðri telur þessi beina röðun {count} mengaðustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadCity": "Mengaðasta loftið í Taílandi núna er í {city}, með AQI í BNA {value}. Frá umferðarmóðunni í Bangkok til akurbrunatímans í norðri telur þessi beina röðun {count} menguðustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er loftið verst í Taílandi núna — í Bangkok eða í reyknum í norðri? Þegar mælingar berast raðar þessi beina röðun Bangkok, Chiang Mai, Nonthaburi, Chiang Rai og fleirum eftir AQI í BNA."
   },
   "air-quality-turkey": {
@@ -154,9 +154,9 @@
   "air-quality-usa": {
     "title": "Loftgæði í Bandaríkjunum — bein AQI-röðun",
     "label": "Bandaríkin",
-    "metaTitle": "Loftgæði í Bandaríkjunum — mengaðustu borgirnar í beinni",
+    "metaTitle": "Loftgæði í Bandaríkjunum — menguðustu borgirnar í beinni",
     "metaDesc": "Bein loftgæðaröðun fyrir Bandaríkin: borgirnar með mengaðasta loftið núna eftir AQI í BNA — hvort sem er sumarmengun eða gróðureldareykur — uppfært á klukkustundar fresti.",
-    "leadCity": "Mengaðasta loftið í Bandaríkjunum núna er í {city}, með AQI í BNA {value}. Hvort sem um er að ræða sumarmengun eða reik gróðureldareyk telur þessi beina röðun {count} mengaðustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadCity": "Mengaðasta loftið í Bandaríkjunum núna er í {city}, með AQI í BNA {value}. Hvort sem um er að ræða sumarmengun eða reik gróðureldareyk telur þessi beina röðun {count} menguðustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er loftið verst í Bandaríkjunum núna — mengun í Kaliforníu eða gróðureldareykur inn til lands? Þegar mælingar berast raðar þessi beina röðun Los Angeles, Fresno, Phoenix, New York og fleirum eftir AQI í BNA."
   },
   "cold-snap-argentina": {
@@ -2124,7 +2124,7 @@
     "label": "Tékkland",
     "metaTitle": "Óveður í Tékklandi — hvar hviðurnar eru hvassastar",
     "metaDesc": "Bein vindröðun fyrir Tékkland: atlantshafslægðir ganga inn yfir Šumava og Krkonoše, og vindhraði borganna hér er reiknaður upp á nýtt á klukkustundar fresti.",
-    "leadCity": "Harðast blæs í {city} núna — {value} km/klst. Opin svæði finna það fyrst: brún Málmfjalla ofan Norður-Bæheimslægðarinnar, hryggir Jeseníky og slétturnar þar á milli. Hér eru {count} hvassviðrustu borgirnar; röðin færist til með hverri uppfærslu á klukkustundar fresti.",
+    "leadCity": "Harðast blæs í {city} núna — {value} km/klst. Opin svæði finna það fyrst: brún Málmfjalla ofan Norður-Bæheimslægðarinnar, hryggir Jeseníky og slétturnar þar á milli. Hér eru {count} vindasömustu borgirnar; röðin færist til með hverri uppfærslu á klukkustundar fresti.",
     "leadEmpty": "Vindhraðatölur eru ekki komnar inn. Þegar þær berast verður Prag, Plzen, Ústí nad Labem, Liberec og Hradec Králové raðað frá hvassasta vindi og niður, og fjallabæirnir eru að jafnaði ofarlega á listanum."
   },
   "storm-denmark": {
@@ -2146,9 +2146,9 @@
   "storm-france": {
     "title": "Óveður í Frakklandi — vindur og regn í rauntíma",
     "label": "Frakkland",
-    "metaTitle": "Óveður í Frakklandi — hvassviðrustu borgirnar í beinni",
-    "metaDesc": "Bein vindröðun fyrir Frakkland: hvassviðrustu borgirnar frá Atlantshafsströndinni til mistral-svæðisins í Rónardal, uppfært á klukkustundar fresti.",
-    "leadCity": "Hvassasti staðurinn í Frakklandi núna er {city} með {value} km/klst. Frá Atlantshafsströndinni til mistral-svæðisins í Rónardal telur þessi beina röðun {count} hvassviðrustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "metaTitle": "Óveður í Frakklandi — vindasömustu borgirnar í beinni",
+    "metaDesc": "Bein vindröðun fyrir Frakkland: vindasömustu borgirnar frá Atlantshafsströndinni til mistral-svæðisins í Rónardal, uppfært á klukkustundar fresti.",
+    "leadCity": "Hvassasti staðurinn í Frakklandi núna er {city} með {value} km/klst. Frá Atlantshafsströndinni til mistral-svæðisins í Rónardal telur þessi beina röðun {count} vindasömustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hversu hvasst er í Frakklandi núna — við Atlantshafsströndina eða í mistral-vindinum í suðri? Þegar mælingar berast raðar þessi beina röðun Brest, Marseille, Nantes, Lille og fleirum eftir vindhraða."
   },
   "storm-greece": {
@@ -2162,7 +2162,7 @@
   "storm-hungary": {
     "title": "Óveður í Ungverjalandi — bein vindröðun",
     "label": "Ungverjaland",
-    "metaTitle": "Óveður í Ungverjalandi — hvassviðrustu borgirnar",
+    "metaTitle": "Óveður í Ungverjalandi — vindasömustu borgirnar",
     "metaDesc": "Hvar bítur vindurinn fastast í Ungverjalandi: hverri stórborg raðað eftir vindhraða þessa stundina, frá Mátra-hryggjum niður að Dóná, endurraðað á klukkustundar fresti.",
     "leadCity": "{value} km/klst. í {city} — hvergi í Ungverjalandi er hvassara þessa klukkustund. Norðvestanáttin steypist um Dónárhliðið út á Kisalföld, og stormviðvörunarljósin við Balatonvatn kvikna þegar éljabakkar fara yfir Bakony-fjöll. Allar {count} borgirnar eru kannaðar og endurraðað á klukkustundar fresti.",
     "leadEmpty": "Tómt í bili: vindmælarnir hafa ekki skilað tölum. Þegar þeir gera það stilla Győr, Sopron, Siófok, Búdapest og fleiri sér upp eftir vindhraða, og flatur norðvesturhluti landsins tekur yfirleitt efstu sætin."
@@ -2170,17 +2170,17 @@
   "storm-iceland": {
     "title": "Óveður á Íslandi — vindur og regn í rauntíma",
     "label": "Ísland",
-    "metaTitle": "Óveður á Íslandi — hvassviðrustu bæirnir í beinni",
-    "metaDesc": "Bein vindröðun fyrir Ísland: hvassviðrustu bæirnir þegar djúpar norður-atlantshafslægðir berja strendurnar og hálendið, uppfært á klukkustundar fresti.",
-    "leadCity": "Hvassasti staðurinn á Íslandi núna er {city} með {value} km/klst. Þegar djúpar norður-atlantshafslægðir berja strendurnar og hálendið telur þessi beina röðun {count} hvassviðrustu bæi landsins, uppfærð á klukkustundar fresti.",
+    "metaTitle": "Óveður á Íslandi — vindasömustu bæirnir í beinni",
+    "metaDesc": "Bein vindröðun fyrir Ísland: vindasömustu bæirnir þegar djúpar norður-atlantshafslægðir berja strendurnar og hálendið, uppfært á klukkustundar fresti.",
+    "leadCity": "Hvassasti staðurinn á Íslandi núna er {city} með {value} km/klst. Þegar djúpar norður-atlantshafslægðir berja strendurnar og hálendið telur þessi beina röðun {count} vindasömustu bæi landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hversu hvasst er á Íslandi núna — á berskjaldaðri suðurströndinni eða á hálendinu? Þegar mælingar berast raðar þessi beina röðun Reykjavík, Akureyri, Vík, Höfn og fleirum eftir vindhraða."
   },
   "storm-ireland": {
     "title": "Óveður á Írlandi — vindur og regn í rauntíma",
     "label": "Írland",
-    "metaTitle": "Óveður á Írlandi — hvassviðrustu borgirnar í beinni",
-    "metaDesc": "Bein vindröðun fyrir Írland: hvassviðrustu borgirnar og bæirnir þegar atlantshafsskil ganga inn af vesturströndinni, uppfært á klukkustundar fresti.",
-    "leadCity": "Hvassasti staðurinn á Írlandi núna er {city} með {value} km/klst. Þegar atlantshafsskil ganga inn af vesturströndinni telur þessi beina röðun {count} hvassviðrustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "metaTitle": "Óveður á Írlandi — vindasömustu borgirnar í beinni",
+    "metaDesc": "Bein vindröðun fyrir Írland: vindasömustu borgirnar og bæirnir þegar atlantshafsskil ganga inn af vesturströndinni, uppfært á klukkustundar fresti.",
+    "leadCity": "Hvassasti staðurinn á Írlandi núna er {city} með {value} km/klst. Þegar atlantshafsskil ganga inn af vesturströndinni telur þessi beina röðun {count} vindasömustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hversu hvasst er á Írlandi núna — í Atlantshafsvestrinu eða í austri? Þegar mælingar berast raðar þessi beina röðun Galway, Cork, Limerick, Dyflinni og fleirum eftir vindhraða."
   },
   "storm-italy": {
@@ -2218,17 +2218,17 @@
   "storm-netherlands": {
     "title": "Óveður í Hollandi — vindur og regn í rauntíma",
     "label": "Holland",
-    "metaTitle": "Óveður í Hollandi — hvassviðrustu borgirnar í beinni",
-    "metaDesc": "Bein vindröðun fyrir Holland: hvassviðrustu borgirnar þegar Norðursjávargarður sópast yfir flatt og berskjaldað láglendið, uppfært á klukkustundar fresti.",
-    "leadCity": "Hvassasti staðurinn í Hollandi núna er {city} með {value} km/klst. Þegar hvassviðri af Norðursjó sópast yfir flatt og berskjaldað láglendið telur þessi beina röðun {count} hvassviðrustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "metaTitle": "Óveður í Hollandi — vindasömustu borgirnar í beinni",
+    "metaDesc": "Bein vindröðun fyrir Holland: vindasömustu borgirnar þegar Norðursjávargarður sópast yfir flatt og berskjaldað láglendið, uppfært á klukkustundar fresti.",
+    "leadCity": "Hvassasti staðurinn í Hollandi núna er {city} með {value} km/klst. Þegar hvassviðri af Norðursjó sópast yfir flatt og berskjaldað láglendið telur þessi beina röðun {count} vindasömustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hversu hvasst er í Hollandi núna — við ströndina eða inn til lands? Þegar mælingar berast raðar þessi beina röðun Rotterdam, Haag, Amsterdam, Groningen og fleirum eftir vindhraða."
   },
   "storm-norway": {
     "title": "Óveður í Noregi — vindur og regn í rauntíma",
     "label": "Noregur",
-    "metaTitle": "Óveður í Noregi — hvassviðrustu bæirnir í beinni",
-    "metaDesc": "Bein vindröðun fyrir Noreg: hvassviðrustu bæirnir þegar atlantshafsstormar skella á vesturströndinni og fjöllunum, uppfært á klukkustundar fresti.",
-    "leadCity": "Hvassasti staðurinn í Noregi núna er {city} með {value} km/klst. Þegar atlantshafsstormar skella á vesturströndinni og fjöllunum telur þessi beina röðun {count} hvassviðrustu bæi landsins, uppfærð á klukkustundar fresti.",
+    "metaTitle": "Óveður í Noregi — vindasömustu bæirnir í beinni",
+    "metaDesc": "Bein vindröðun fyrir Noreg: vindasömustu bæirnir þegar atlantshafsstormar skella á vesturströndinni og fjöllunum, uppfært á klukkustundar fresti.",
+    "leadCity": "Hvassasti staðurinn í Noregi núna er {city} með {value} km/klst. Þegar atlantshafsstormar skella á vesturströndinni og fjöllunum telur þessi beina röðun {count} vindasömustu bæi landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hversu hvasst er í Noregi núna — á vesturströndinni eða í fjöllunum? Þegar mælingar berast raðar þessi beina röðun Bergen, Ålesund, Bodø, Stavanger og fleirum eftir vindhraða."
   },
   "storm-poland": {
@@ -2236,7 +2236,7 @@
     "label": "Pólland",
     "metaTitle": "Óveður í Póllandi — vindur frá strönd að Tatrafjöllum",
     "metaDesc": "Vindvakt fyrir Pólland: Eystrasaltshafnir, Pommern-ströndin og fjallaræturnar bornar saman borg fyrir borg, með hvassasta vindinn efstan á listanum.",
-    "leadCity": "Vindurinn nær hámarki í {city} — {value} km/klst. Verstu hviðurnar í Póllandi berast jafnan af Eystrasalti og þrengjast fram hjá Helskaganum inn í Gdańskflóa, á meðan halny-fönvindurinn steypist niður norðurhlíðar Tatrafjalla; hér eru {count} hvassviðrustu borgir landsins, uppfærðar á klukkustundar fresti.",
+    "leadCity": "Vindurinn nær hámarki í {city} — {value} km/klst. Verstu hviðurnar í Póllandi berast jafnan af Eystrasalti og þrengjast fram hjá Helskaganum inn í Gdańskflóa, á meðan halny-fönvindurinn steypist niður norðurhlíðar Tatrafjalla; hér eru {count} vindasömustu borgir landsins, uppfærðar á klukkustundar fresti.",
     "leadEmpty": "Blæs hvassast á Pommern-ströndinni þessa stundina, eða er halny farinn niður úr Tatrafjöllum? Þegar mælingar taka að berast raðar þessi röðun Gdańsk, Szczecin, Gdynia, Koszalin og fleirum eftir vindhraða."
   },
   "storm-portugal": {
@@ -2250,9 +2250,9 @@
   "storm-romania": {
     "title": "Óveður í Rúmeníu — vindhraði í rauntíma",
     "label": "Rúmenía",
-    "metaTitle": "Óveður í Rúmeníu — hvassviðrustu borgirnar núna",
+    "metaTitle": "Óveður í Rúmeníu — vindasömustu borgirnar núna",
     "metaDesc": "Bein vindröðun fyrir Rúmeníu: þegar crivăț leggst á finna Svartahafsströndin og austursléttan það fyrst — hvassasti borgarvindurinn, klukkustund fyrir klukkustund.",
-    "leadCity": "Efst í vindröðun Rúmeníu er {city} með {value} km/klst. Berskjaldað land verður verst úti: Baragan-steppan, Dobrúdsja-hásléttan og flatir ósar Dónár, þar sem ekkert hægir á austanáttinni. {count} hvassviðrustu borgirnar, endurraðaðar á heila tímanum.",
+    "leadCity": "Efst í vindröðun Rúmeníu er {city} með {value} km/klst. Berskjaldað land verður verst úti: Baragan-steppan, Dobrúdsja-hásléttan og flatir ósar Dónár, þar sem ekkert hægir á austanáttinni. {count} vindasömustu borgirnar, endurraðaðar á heila tímanum.",
     "leadEmpty": "Crivăț er vetrarvindur Rúmeníu, kemur úr norðaustri yfir Moldavíusléttuna og herðir á sér þar sem Siret fellur í Dóná. Þegar vindhraðatölur berast raðar þessi síða Constanta, Tulcea, Galati, Braila og Buzau, hvassast efst."
   },
   "storm-spain": {
@@ -2274,16 +2274,16 @@
   "storm-uk": {
     "title": "Óveður í Bretlandi — vindur og regn í rauntíma",
     "label": "Bretland",
-    "metaTitle": "Óveður í Bretlandi — hvassviðrustu borgirnar í beinni",
-    "metaDesc": "Bein vindröðun fyrir Bretland: hvassviðrustu borgirnar þegar atlantshafslægðir ganga yfir, frá berskjaldaðri vesturströndinni inn til lands, uppfært á klukkustundar fresti.",
-    "leadCity": "Hvassasti staðurinn í Bretlandi núna er {city} með {value} km/klst. Þegar atlantshafslægðir sópast inn úr vestri telur þessi beina röðun {count} hvassviðrustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "metaTitle": "Óveður í Bretlandi — vindasömustu borgirnar í beinni",
+    "metaDesc": "Bein vindröðun fyrir Bretland: vindasömustu borgirnar þegar atlantshafslægðir ganga yfir, frá berskjaldaðri vesturströndinni inn til lands, uppfært á klukkustundar fresti.",
+    "leadCity": "Hvassasti staðurinn í Bretlandi núna er {city} með {value} km/klst. Þegar atlantshafslægðir sópast inn úr vestri telur þessi beina röðun {count} vindasömustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hversu hvasst er í Bretlandi núna — á berskjaldaðri vesturströndinni eða inn til lands? Þegar mælingar berast raðar þessi beina röðun Glasgow, Belfast, Plymouth, Aberdeen og fleirum eftir vindhraða."
   },
   "storm-ukraine": {
     "title": "Óveður í Úkraínu — vindur og regn í rauntíma",
     "label": "Úkraína",
     "metaTitle": "Óveður í Úkraínu — hvar vindurinn er hvassastur",
-    "metaDesc": "Bein vindröðun fyrir Úkraínu: hvaða borgir taka hvassasta vindinn, frá Asovshafsströnd að Kharkívsléttunni, með hvassviðrustu borgina efsta.",
+    "metaDesc": "Bein vindröðun fyrir Úkraínu: hvaða borgir taka hvassasta vindinn, frá Asovshafsströnd að Kharkívsléttunni, með vindasömustu borgina efsta.",
     "leadCity": "Vindur upp á {value} km/klst. setur {city} í efsta sæti óveðursröðunar Úkraínu. Fátt stendur í veginum: opin steppan, breið uppistöðulón Dnjepr og lág strönd Asovshafs hleypa honum öllum áfram, og hauststormar hlaða vatni inn á grunnsævi Asovshafs; {count} borgir, uppfærðar einu sinni á klukkustund.",
     "leadEmpty": "Stormar í Úkraínu fara óhindrað yfir opna steppuna, yfir uppistöðulón Dnjepr og eftir lágri strönd Asovshafs. Um leið og vindmælar taka að skila tölum stillir þessi tafla Kharkív, Dnipró, Poltava og Vinnytsja upp eftir vindhraða."
   },

@@ -872,7 +872,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "beach.none": "هیچ ساحلی با جست‌وجوی شما مطابقت ندارد.",
     "beach.all": "همه",
     "beach.countCountries": "{countries} کشور · {beaches} ساحل",
-    "beach.regionMetaTitle": "بهترین سواحل {region} — دمای دریا، امواج & موج‌سواری",
+    "beach.regionMetaTitle": "بهترین سواحل {region} — دمای دریا، امواج و موج‌سواری",
     "beach.regionMetaDesc": "زیباترین سواحل و جزایر {region}: دمای زندهٔ دریا، ارتفاع امواج، باد، اشعهٔ فرابنفش و امتیاز روزانهٔ آسایش شنا. {count} ساحل.",
     "beach.regionH1": "بهترین سواحل {region}",
     "beach.regionLead": "محبوب‌ترین سواحل و جزایر {region} — هرکدام با دمای زندهٔ دریا، ارتفاع امواج، باد، اشعهٔ فرابنفش و امتیاز روزانهٔ آسایش شنا. {count} ساحل.",

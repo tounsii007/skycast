@@ -21954,7 +21954,7 @@ const SEVERE_EXTRA: Record<string, Dict> = {
     "outlook.countryDesc": "Een interactieve weerkaart voor {country}: lagen voor temperatuur, regen, wind en bewolking, met een verwachting voor vandaag, morgen en overmorgen in het hele land.",
     "outlook.countryH1": "{country} – Weerkaart en verwachting",
     "outlook.countryLead": "Een interactieve weerkaart voor het hele land voor {country} – temperatuur, regen, wind en bewolking, met een dagelijkse verwachting voor vandaag, morgen en overmorgen.",
-    "page.pollenTitle": "Pollenvoorspelling",
+    "page.pollenTitle": "Pollenverwachting",
     "page.pollenDesc": "Gras, berk, ambrosia en meer – de pollentelling van vandaag en de meerdaagse allergievooruitzichten voor overal in Europa.",
     "page.pollenLocalCta": "Bekijk pollen op jouw locatie",
     "page.airQualityTitle": "Luchtkwaliteit",

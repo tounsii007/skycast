@@ -1116,7 +1116,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "heroNoBase": "ekkert undirlag",
     "liftNote": "Staða lyfta er breytileg eftir rekstraraðila og dagsetningu – athugaðu skýrslu skíðasvæðisins sjálfs um opnar lyftur og brautir.",
     "metaDesc": "Rauntíma skíðaveður fyrir {name}, {country}: snjódýpt, nýsnjór í vikunni, hiti og aðstæður í brekkunum.",
-    "metaTitle": "Snjóskýrsla & skíðaveður {name} – Snjódýpt & nýsnjór",
+    "metaTitle": "Snjóskýrsla & skíðaveður {name} – snjódýpt & nýsnjór",
     "offSeason": "Í {name} er nú utan vertíðar – enginn snjór í brekkunum og mildur hiti. Snjódýpt og nýsnjóspár koma aftur á vetrarvertíðinni; rauntímahitinn og vindurinn hér fyrir neðan eru réttir allt árið.",
     "outlookTitle": "7 daga brekkuspá",
     "powderAlert": "Púðurviðvörun – {cm} cm af nýsnjó spáð í vikunni",

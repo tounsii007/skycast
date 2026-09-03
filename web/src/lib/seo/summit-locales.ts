@@ -2767,9 +2767,9 @@ export const SUMMIT_LOCALES: Partial<Record<PageLang, Record<string, string>>> =
     "summit.hubFaqA3": "Nei. Tur-, ski- og farescorene er modellbasert veiledning for planlegging. Sjekk alltid de offisielle skred-, vær- og fjellsikkerhetsvarslene for regionen før du drar ut.",
   },
   "nl": {
-    "summit.metaTitle": "{mountain} weer – topverwachting & wandelscore",
+    "summit.metaTitle": "Weer {mountain} – topverwachting & wandelscore",
     "summit.metaDesc": "Topweer voor {mountain} ({height}), {country}: temperatuur en wind op de echte tophoogte, vriesniveau, sneeuwgrens, wandel-/klim-/skiscores met het beste tijdvenster, gevarenindex en een meerdaags vooruitzicht.",
-    "summit.h1": "{mountain} weer",
+    "summit.h1": "Weer {mountain}",
     "summit.breadcrumb": "Bergen",
     "summit.regionMetaTitle": "Belangrijkste bergen in {region} – Topverwachtingen",
     "summit.regionMetaDesc": "De hoogste en beroemdste toppen in {region}: op de top afgestemde verwachtingen met de werkelijke temperatuur en wind op de top, de vriesgrens, de sneeuwgrens en activiteitsscores. {count} bergen.",
