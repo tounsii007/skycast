@@ -3,8 +3,13 @@ import type { MetadataRoute } from "next";
 /**
  * Web App Manifest (App Router file convention — served at /manifest.webmanifest).
  * Makes Weathervio installable as a standalone PWA. Colors mirror the design system
- * in globals.css: --color-bg #060914 (dark slate) for the background, and the
- * brand cyan #4cc9ff for the theme color so the OS chrome picks up the brand.
+ * in globals.css: --color-bg der HELLEN Palette (#eef3fb) fuer den Hintergrund, und das
+ * Markenblau #4cc9ff als theme_color, damit die OS-Leiste die Marke aufnimmt.
+ *
+ * `background_color` stand bis 03.09.2026 auf #060914 (dunkel). Es ist die Farbe des
+ * SPLASH-Screens, also buchstaeblich das Erste, was ein installierter Nutzer sieht — mit der
+ * neuen Vorgabe "standardmaessig hell" waere ein dunkler Splash vor einer hellen App genau der
+ * Bruch, den die Entscheidung vermeiden soll.
  *
  * Icons are scalable SVGs of the brand sun-and-cloud mark: /pwa-icon.svg (the
  * rounded tile, `any`) and /icon-maskable.svg (full-bleed, glyph inside the OS
@@ -24,7 +29,7 @@ export default function manifest(): MetadataRoute.Manifest {
     // Prefer the most immersive display the platform supports, degrading gracefully.
     display_override: ["standalone", "minimal-ui"],
     orientation: "any",
-    background_color: "#060914",
+    background_color: "#eef3fb",
     theme_color: "#4cc9ff",
     categories: ["weather", "travel", "utilities"],
     // Stable identity + document language so the installed app reconciles to one

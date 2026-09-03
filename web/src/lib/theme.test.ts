@@ -31,14 +31,16 @@ describe("readStoredTheme", () => {
     expect(readStoredTheme(storageWith("light"))).toBe("light");
     expect(readStoredTheme(storageWith("system"))).toBe("system");
   });
-  it("falls back to dark (brand default) for absent or invalid values", () => {
-    expect(readStoredTheme(storageWith(null))).toBe("dark");
-    expect(readStoredTheme(storageWith("solarized"))).toBe("dark");
-    expect(readStoredTheme(null)).toBe("dark");
+  // Betreiberentscheidung 03.09.2026: "beim Besuchen der Seite sollte standardmaessig der helle
+  // Hintergrund aktiviert und nicht der dunklere". Vorher fiel beides auf "dark" zurueck.
+  it("faellt fuer fehlende oder unbekannte Werte auf hell zurueck", () => {
+    expect(readStoredTheme(storageWith(null))).toBe("light");
+    expect(readStoredTheme(storageWith("solarized"))).toBe("light");
+    expect(readStoredTheme(null)).toBe("light");
   });
-  it("falls back to dark when storage throws (private mode)", () => {
+  it("faellt auch auf hell zurueck, wenn der Speicher wirft (privates Fenster)", () => {
     const throwing = { getItem: () => { throw new Error("denied"); } };
-    expect(readStoredTheme(throwing)).toBe("dark");
+    expect(readStoredTheme(throwing)).toBe("light");
   });
 });
 
@@ -93,18 +95,21 @@ describe("applyTheme", () => {
 });
 
 describe("THEME_NO_FLASH_SCRIPT", () => {
-  it("embeds the storage key and defaults to dark on failure", () => {
+  it("embeds the storage key and defaults to LIGHT on failure", () => {
     expect(THEME_NO_FLASH_SCRIPT).toContain(THEME_STORAGE_KEY);
     expect(THEME_NO_FLASH_SCRIPT).toContain("catch");
-    expect(THEME_NO_FLASH_SCRIPT).toContain("'dark'");
+    // Der catch-Zweig ist der Rueckfall bei geworfenem Speicher — er muss hell sein.
+    expect(THEME_NO_FLASH_SCRIPT).toContain("dataset.theme='light'");
   });
-  it("resolves light for stored=light and for system+light-OS (script semantics)", () => {
+  it("loest nur bei ausdruecklichem Wunsch auf dunkel auf (Skript-Semantik)", () => {
     // Execute the inline script against a stubbed window/document sandbox —
     // the exact string that ships in <head> is what runs here.
-    const run = (stored: string | null, osLight: boolean) => {
+    // ACHTUNG: das Skript fragt seit 03.09.2026 `prefers-color-scheme: DARK` ab, vorher `light`.
+    // Der Wahrheitswert der Attrappe hat damit die umgekehrte Bedeutung.
+    const run = (stored: string | null, osDark: boolean) => {
       const sandbox = {
         localStorage: { getItem: () => stored },
-        matchMedia: () => ({ matches: osLight }),
+        matchMedia: () => ({ matches: osDark }),
         document: { documentElement: { dataset: {} as Record<string, string> } },
       };
       new Function("localStorage", "matchMedia", "document", THEME_NO_FLASH_SCRIPT)(
@@ -114,10 +119,14 @@ describe("THEME_NO_FLASH_SCRIPT", () => {
       );
       return sandbox.document.documentElement.dataset.theme;
     };
-    expect(run("light", false)).toBe("light");
-    expect(run("system", true)).toBe("light");
-    expect(run("system", false)).toBe("dark");
-    expect(run(null, true)).toBe("dark"); // no choice → brand default, OS ignored
-    expect(run("dark", true)).toBe("dark");
+    expect(run("light", true)).toBe("light");   // ausdruecklich hell schlaegt das System
+    expect(run("dark", false)).toBe("dark");    // ausdruecklich dunkel schlaegt das System
+    expect(run("system", true)).toBe("dark");   // `system` folgt dem System weiterhin
+    expect(run("system", false)).toBe("light");
+    // Der Kern der Aenderung: OHNE gespeicherte Wahl ist es hell, auch wenn das
+    // Betriebssystem dunkel will. Das ist ausdruecklich so entschieden, nicht `system`.
+    expect(run(null, true)).toBe("light");
+    expect(run(null, false)).toBe("light");
+    expect(run("solarized", true)).toBe("light"); // unbekannter Wert wie kein Wert
   });
 });

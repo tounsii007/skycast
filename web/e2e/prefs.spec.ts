@@ -16,23 +16,37 @@ test.describe("theme preference", () => {
     await expect(toggle).toBeVisible();
     await toggle.click();
 
+    // Seit 03.09.2026 ist HELL die Vorgabe — der erste Klick fuehrt also nach DUNKEL,
+    // nicht mehr nach hell. Vorher stand hier die umgekehrte Reihenfolge.
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect
+      .poll(async () => page.evaluate(() => localStorage.getItem("weathervio.theme")))
+      .toBe("dark");
+    const meta = page.locator('meta[name="theme-color"]');
+    await expect(meta).toHaveAttribute("content", "#060914");
+
+    // Neu laden: das No-Flash-Skript muss die gespeicherte Wahl stempeln, BEVOR React mountet.
+    await page.reload();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+    // Und zurueck nach hell — erst warten, bis der Schalter den gemounteten Zustand zeigt,
+    // damit der Klick die echte Praeferenz trifft und nicht die SSR-Vorgabe.
+    const toggleAfter = page.getByTestId("theme-toggle");
+    await expect(toggleAfter).toHaveAttribute("aria-pressed", "false");
+    await toggleAfter.click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  });
+
+  test("ohne gespeicherte Wahl ist der erste Anstrich HELL", async ({ page }) => {
+    // Der Kern der Aenderung vom 03.09.2026, und der einzige Test, der ihn am LAUFENDEN
+    // Server prueft: kein localStorage-Eintrag, trotzdem hell.
+    await seedApp(page);
+    await mockWeatherApis(page);
+    await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await expect
       .poll(async () => page.evaluate(() => localStorage.getItem("weathervio.theme")))
-      .toBe("light");
-    const meta = page.locator('meta[name="theme-color"]');
-    await expect(meta).toHaveAttribute("content", "#eef3fb");
-
-    // Reload: the pre-hydration script must stamp light BEFORE React mounts.
-    await page.reload();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-
-    // And back to dark — wait until the toggle reflects the light state
-    // (mounted) so the click targets the real preference, not the SSR default.
-    const toggleAfter = page.getByTestId("theme-toggle");
-    await expect(toggleAfter).toHaveAttribute("aria-pressed", "true");
-    await toggleAfter.click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+      .toBeNull();
   });
 
   test("a seeded light preference paints light on first load", async ({ page }) => {

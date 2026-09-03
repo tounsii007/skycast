@@ -52,7 +52,7 @@ export function TopBarMenu() {
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<"root" | "language">("root");
   // Das aufgelöste Farbschema steht erst nach dem Mounten fest (vorher rendert der Server
-  // den Markenwert dunkel) — sonst weicht der Client-Markup vom Server-Markup ab.
+  // die Vorgabe HELL, siehe lib/theme.ts) — sonst weicht der Client-Markup vom Server-Markup ab.
   const [mounted, setMounted] = useState(false);
   useEffect(() => {
     const frame = requestAnimationFrame(() => setMounted(true));

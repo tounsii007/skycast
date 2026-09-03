@@ -1,5 +1,15 @@
-// Theme model (ADR-0005): the app is dark-first, with a light palette applied
-// purely via CSS-variable overrides under html[data-theme="light"]. This module
+// Theme model (ADR-0005): die CSS ist dark-first — die dunklen Werte stehen auf `:root`, die
+// hellen als Ueberschreibung unter html[data-theme="light"]. Die VORGABE ist seit 03.09.2026
+// trotzdem HELL: wer die Seite zum ersten Mal oeffnet, bekommt den hellen Hintergrund.
+//
+// Das ist bewusst kein `system`. Betreiberentscheidung: "beim Besuchen der Seite sollte
+// standardmaessig der helle Hintergrund aktiviert und nicht der dunklere" — also auch dann hell,
+// wenn das Betriebssystem auf Dunkelmodus steht. Wer es anders will, klickt einmal um; die Wahl
+// liegt danach in localStorage und ueberlebt jeden Besuch.
+//
+// Die CSS bleibt dark-first, weil das Umdrehen ~200 Variablen und jede `dark:`-Regel beruehrt
+// haette. Stattdessen stempeln der SSR-Baum (RootDocument) und das No-Flash-Skript
+// data-theme="light", und die vorhandene Ueberschreibung greift. This module
 // is the single source of truth for the preference storage key, the resolution
 // rules and the DOM application — shared by the ThemeProvider (client), the
 // pre-hydration no-flash script (layout.tsx, which inlines the same logic) and
@@ -24,14 +34,17 @@ export function isThemePreference(v: unknown): v is ThemePreference {
   return v === "dark" || v === "light" || v === "system";
 }
 
-/** Read the stored preference; anything unknown/absent falls back to `dark`
- *  (the brand default — existing users keep the identity they know). */
+/** Read the stored preference; anything unknown/absent falls back to `light`.
+ *
+ *  Bis 03.09.2026 war der Rueckfall `dark`. Wer schon einmal da war, hat eine gespeicherte
+ *  Praeferenz und merkt nichts — die Aenderung betrifft ausschliesslich Erstbesucher und
+ *  Besucher mit geblocktem Speicher. */
 export function readStoredTheme(storage: Pick<Storage, "getItem"> | null): ThemePreference {
   try {
     const raw = storage?.getItem(THEME_STORAGE_KEY);
-    return isThemePreference(raw) ? raw : "dark";
+    return isThemePreference(raw) ? raw : "light";
   } catch {
-    return "dark"; // storage blocked (private mode / permissions) — brand default
+    return "light"; // Speicher blockiert (privates Fenster) — dieselbe Vorgabe wie oben
   }
 }
 
@@ -54,12 +67,18 @@ export function applyTheme(doc: Document, resolved: ResolvedTheme): void {
   meta.content = THEME_COLORS[resolved];
 }
 
-/** The pre-hydration script (inlined into <head> by layout.tsx) — kept here so
- *  the logic exists exactly once and the layout imports a constant string.
- *  Minified by hand; MUST stay dependency-free and throw-safe. It only sets
- *  data-theme (the meta tag is SSR'd dark and corrected by the provider on
- *  mount) so first paint is flash-free on both themes. */
+/** The pre-hydration script (inlined into <head> by RootDocument) — kept here so the logic
+ *  exists exactly once and the layout imports a constant string. Minified by hand; MUST stay
+ *  dependency-free and throw-safe.
+ *
+ *  Seit 03.09.2026 ist die Bedingung UMGEDREHT: dunkel nur noch, wenn es ausdruecklich so
+ *  gespeichert ist oder die Praeferenz `system` lautet UND das System dunkel will. Alles andere
+ *  — kein Eintrag, unbekannter Wert, geworfene Ausnahme — ist hell.
+ *
+ *  Das Skript ist trotzdem nicht die einzige Absicherung: RootDocument liefert `data-theme` schon
+ *  im SSR-Markup mit. Ein Besucher mit abgeschaltetem JavaScript bekommt sonst die dark-first-CSS
+ *  von `:root` zu sehen — also genau das Gegenteil der Vorgabe. */
 export const THEME_NO_FLASH_SCRIPT =
   `try{var t=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});` +
-  `var r=t==='light'||(t==='system'&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';` +
-  `document.documentElement.dataset.theme=r;}catch(e){document.documentElement.dataset.theme='dark';}`;
+  `var r=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';` +
+  `document.documentElement.dataset.theme=r;}catch(e){document.documentElement.dataset.theme='light';}`;

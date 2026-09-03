@@ -27,7 +27,10 @@ const systemDark = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches;
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  // SSR renders with the brand default; on the client the stored preference is
+  // SSR rendert mit der Vorgabe HELL (seit 03.09.2026, siehe lib/theme.ts); auf dem Client
+  // wird die gespeicherte Praeferenz SYNCHRON gelesen — sonst wuerde ein Klick in den ersten
+  // Frames nach dem Laden gegen den veralteten Startwert kippen. Frueher stand hier "dark".
+  // on the client the stored preference is
   // read SYNCHRONOUSLY in the initializer — otherwise a click that lands in
   // the first frames after load would toggle off the stale "dark" default and
   // pick the wrong target theme. (The pre-hydration script in layout.tsx has
@@ -35,10 +38,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   // mount-guards its icon, so the server/client state difference never
   // reaches SSR markup.)
   const [theme, setThemeState] = useState<ThemePreference>(() =>
-    typeof window === "undefined" ? "dark" : readStoredTheme(window.localStorage),
+    typeof window === "undefined" ? "light" : readStoredTheme(window.localStorage),
   );
+  // Auf dem Server `false`, nicht `true`: der SSR-Baum muss dieselbe Vorgabe tragen wie
+  // RootDocument und das No-Flash-Skript, sonst rechnet der Provider im ersten Frame gegen ein
+  // anderes Ergebnis als das, was schon auf dem Bildschirm steht.
   const [prefersDark, setPrefersDark] = useState(() =>
-    typeof window === "undefined" ? true : systemDark(),
+    typeof window === "undefined" ? false : systemDark(),
   );
 
   useEffect(() => {

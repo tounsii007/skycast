@@ -79,31 +79,44 @@ describe("TopBarMenu — ein Menü für die ganze Kopfleiste", () => {
   });
 
   // ── Übernommen aus dem früheren ThemeToggle-Test ──────────────────────────────────
-  it("startet auf dem Markenwert dunkel und stempelt data-theme + theme-color", async () => {
+  // Betreiberentscheidung 03.09.2026: ohne gespeicherte Wahl startet die Seite HELL. Vorher war
+  // der Markenwert dunkel — dieser Test hat die alte Vorgabe festgenagelt und musste mitwandern.
+  it("startet ohne gespeicherte Wahl auf HELL und stempelt data-theme + theme-color", async () => {
     const c = wrap();
     await openMenu(c);
-    expect(document.documentElement.dataset.theme).toBe("dark");
-    expect(document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.content).toBe(THEME_COLORS.dark);
+    expect(document.documentElement.dataset.theme).toBe("light");
+    expect(document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.content).toBe(THEME_COLORS.light);
   });
 
-  it("schaltet auf hell: DOM-Attribut, Meta-Farbe, Speicher und ARIA ziehen mit", async () => {
+  it("schaltet auf dunkel und wieder zurueck: DOM-Attribut, Meta-Farbe, Speicher und ARIA ziehen mit", async () => {
     const c = wrap();
     const menu = await openMenu(c);
     const themeRow = menu.querySelector<HTMLButtonElement>('[role="menuitemcheckbox"]')!;
-    // aria-checked = "hell ist an" — vor dem Klick also false.
-    await waitFor(() => expect(themeRow.getAttribute("aria-checked")).toBe("false"));
+    // aria-checked = "hell ist an" — beim Start also true.
+    await waitFor(() => expect(themeRow.getAttribute("aria-checked")).toBe("true"));
+    await act(async () => {
+      fireEvent.click(themeRow);
+    });
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.content).toBe(THEME_COLORS.dark);
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
+
     await act(async () => {
       fireEvent.click(themeRow);
     });
     expect(document.documentElement.dataset.theme).toBe("light");
-    expect(document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.content).toBe(THEME_COLORS.light);
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("light");
+  });
 
-    await act(async () => {
-      fireEvent.click(themeRow);
-    });
+  // Die Gegenprobe zur neuen Vorgabe: eine gespeicherte DUNKEL-Wahl muss sie schlagen, sonst
+  // haetten wiederkehrende Besucher ihre Einstellung verloren.
+  it("beachtet eine gespeicherte Dunkel-Einstellung beim Start", async () => {
+    window.localStorage.setItem(THEME_STORAGE_KEY, "dark");
+    const c = wrap();
+    const menu = await openMenu(c);
     expect(document.documentElement.dataset.theme).toBe("dark");
-    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
+    const themeRow = menu.querySelector<HTMLButtonElement>('[role="menuitemcheckbox"]')!;
+    await waitFor(() => expect(themeRow.getAttribute("aria-checked")).toBe("false"));
   });
 
   it("beachtet eine gespeicherte Hell-Einstellung beim Start", async () => {
