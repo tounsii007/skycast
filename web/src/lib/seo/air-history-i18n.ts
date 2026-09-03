@@ -4,7 +4,7 @@
 // and listing it in AIR_HISTORY_TRANSLATED (which drives the reciprocal hreflang cluster).
 import type { PageLang } from "./i18n-seo";
 import { AIR_HISTORY_LOCALES } from "./air-history-locales";
-import { maybeClampTitle } from "./title-clamp";
+import { maybeClampTitle, entityOf } from "./title-clamp";
 
 export type AirHistoryDict = Record<string, string>;
 type Dict = AirHistoryDict;
@@ -109,5 +109,5 @@ export function airHistoryLanguages(path: string, siteUrl: string): Record<strin
 export function aht(lang: PageLang, key: string, vars?: Record<string, string | number>): string {
   const raw = TABLES[lang]?.[key] ?? EN[key] ?? key;
   const out = vars ? raw.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : `{${k}}`)) : raw;
-  return maybeClampTitle(key, out);
+  return maybeClampTitle(key, out, entityOf(vars));
 }

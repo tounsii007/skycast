@@ -10,7 +10,7 @@ import { psStrings as zhPs } from "./locales/zh";
 import { psStrings as koPs } from "./locales/ko";
 import { psStrings as viPs } from "./locales/vi";
 import { SECONDARY_FAQ_LOCALES } from "./secondary-faq-locales";
-import { maybeClampTitle } from "./title-clamp";
+import { maybeClampTitle, entityOf } from "./title-clamp";
 import { SOLAR_PS_LOCALES } from "./solar-locales";
 import { SURFSPOT_LOCALES } from "./surfspot-locales";
 import { SURFSPOT_WIND_LOCALES } from "./surfspot-wind-locales";
@@ -4000,7 +4000,7 @@ export function ps(lang: PageLang, key: string, vars?: Record<string, string | n
   if (vars) {
     for (const k in vars) s = s.split(`{${k}}`).join(String(vars[k]));
   }
-  return maybeClampTitle(key, s);
+  return maybeClampTitle(key, s, entityOf(vars));
 }
 
 // ── Flood-risk / river-weather detail-page translation gate ──────────────────

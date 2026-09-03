@@ -618,7 +618,12 @@ describe("localisation typography", () => {
     const ALLOWED = new Set([0x0a, 0x0d, 0x09]);
     const bad: string[] = [];
     for (const p of ALL_FILES) {
-      const src = readFileSync(p, "utf8");
+      // A file listed by the walk can be gone by the time it is read — a parallel process
+      // writing a scratch file into the tree and removing it again is enough, and it happened
+      // twice during this rule's first week. A vanished file is simply not part of the corpus;
+      // crashing on it would turn a race into a red build and teach people to ignore the guard.
+      let src: string;
+      try { src = readFileSync(p, "utf8"); } catch { continue; }
       for (let i = 0; i < src.length; i++) {
         const c = src.charCodeAt(i);
         if (c >= 0x20 || ALLOWED.has(c)) continue;

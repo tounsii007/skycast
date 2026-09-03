@@ -69,8 +69,8 @@ export function skiRegionMeta(data: SkiRegionData, lang: PageLang): { title: str
     return s;
   };
   return {
-    title: fill("ski.regionMetaTitle", { region: data.regionName }),
-    description: fill("ski.regionMetaDesc", { region: data.regionName, count: data.resorts.length }),
+    title: t("ski.regionMetaTitle", { region: data.regionName }),
+    description: t("ski.regionMetaDesc", { region: data.regionName, count: data.resorts.length }),
   };
 }
 

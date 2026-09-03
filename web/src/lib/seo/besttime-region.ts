@@ -74,8 +74,8 @@ export function bestTimeRegionMeta(data: BestTimeRegionData, lang: PageLang): { 
     return s;
   };
   return {
-    title: fill("bt.regionMetaTitle", { region: data.regionName }),
-    description: fill("bt.regionMetaDesc", { region: data.regionName, count: data.dests.length }),
+    title: t("bt.regionMetaTitle", { region: data.regionName }),
+    description: t("bt.regionMetaDesc", { region: data.regionName, count: data.dests.length }),
   };
 }
 

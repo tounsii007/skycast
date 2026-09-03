@@ -1,6 +1,6 @@
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { LONGRANGE_LOCALES } from "@/lib/seo/longrange-locales-data";
-import { maybeClampTitle } from "./title-clamp";
+import { maybeClampTitle, entityOf } from "./title-clamp";
 
 // SELF-CONTAINED i18n for the per-city long-range page (/long-range-forecast/<city>). Own module
 // (not the shared i18n-seo-pages dictionary) so it can't collide with concurrent edits — the view
@@ -51,5 +51,5 @@ export function lrStr(lang: string, key: string, vars?: Record<string, string | 
   const dict = LONGRANGE_LOCALES[lang as PageLang] ?? LONGRANGE_EN;
   let s = dict[key] ?? LONGRANGE_EN[key] ?? "";
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace(new RegExp(`\\{${k}\\}`, "g"), String(v));
-  return maybeClampTitle(key, s);
+  return maybeClampTitle(key, s, entityOf(vars));
 }

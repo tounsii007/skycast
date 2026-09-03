@@ -127,9 +127,19 @@ const TAIL_BREAKS = [
  * The fix belongs here rather than in eleven translations: a template that puts the entity last
  * is not wrong, it is just a different word order, and the next vertical would rediscover this.
  */
-export function clampTitle(title: string, max = TITLE_BODY_BUDGET, keep?: string): string {
+export function clampTitle(title: string, max = TITLE_BODY_BUDGET, keepArg?: string): string {
   const s = title.trim();
   if (titleWidth(s) <= max) return s;
+
+  // A `keep` that is not in this title cannot be protected — and must not stop the clamp.
+  //
+  // Since entityOf() derives the entity from the variables an accessor already holds, it can hand
+  // over a value the TEMPLATE never interpolated: `best.metaTitle` takes {country} while the call
+  // also carries a {city}, and the city wins the most-specific-first order. Without this line
+  // `carries()` was false at every separator, the search fell through to trimTailKeeping, that
+  // found no `keep` either, and the title came back UNCLAMPED — 584 of them, over budget with a
+  // droppable tail, caught by per-place-title-length.test.ts the first time it ran.
+  const keep = keepArg && s.includes(keepArg) ? keepArg : undefined;
 
   // The first separator whose HEAD still carries `keep` — normally the first one, because the
   // entity usually leads. Where it does not, cutting there would drop the only distinguishing
@@ -231,6 +241,41 @@ export function maybeClampTitle(key: string, value: string, keep?: string): stri
   if (isTitleKey(key)) return clampTitle(value, titleBudgetFor(key), keep);
   if (isDescriptionKey(key)) return clampMeta(value);
   return value;
+}
+
+/**
+ * The value a title must not lose, picked out of the variables it was built from.
+ *
+ * `clampTitle` has always known how to protect an entity that sits behind the separator — it
+ * walks on to the next separator whose head still carries `keep`, and failing that trims from the
+ * end. Nothing fed it. Of the twelve accessors in this directory that call `maybeClampTitle`,
+ * exactly ONE passed `keep` (airport-locales.ts, with the IATA code), and the other eleven left
+ * the argument undefined — so every template written "{intent}: {place} — {enumeration}" lost its
+ * place the moment the title ran long:
+ *
+ *   bg  ski.regionMetaTitle     → "Времето в ски курортите"   for EVERY region and country
+ *   hu  summit.regionMetaTitle  → "A legjelentősebb hegyek itt"  — and it never says where
+ *
+ * Measured across the shipped tables: 25 templates in 6 keys and up to 12 languages are built
+ * that way. That is also where several "duplicate title" findings come from — a hub that drops
+ * its region is byte-identical to its sibling.
+ *
+ * Deriving the entity here rather than at the call sites is the same decision `ps()` already made
+ * about clamping itself: doing it in one place is what makes it impossible to forget on the next
+ * vertical. The order is most-specific-first, because a template carrying both {city} and
+ * {country} is about the city.
+ */
+const ENTITY_VARS = ["city", "place", "name", "mountain", "spot", "beach", "resort",
+                     "airport", "river", "region", "country"] as const;
+
+export function entityOf(vars?: Record<string, string | number>): string | undefined {
+  if (!vars) return undefined;
+  for (const k of ENTITY_VARS) {
+    const v = vars[k];
+    // A one-character entity cannot usefully steer the clamp and risks matching anywhere.
+    if (v != null && String(v).trim().length > 1) return String(v).trim();
+  }
+  return undefined;
 }
 
 /**

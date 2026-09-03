@@ -2,7 +2,7 @@
 // template} maps with {placeholder} interpolation. EN + DE inline (hand-authored source);
 // the rest merge in from ski-locales.ts (generated).
 import { EXTRA_LOCALES } from "./ski-locales";
-import { maybeClampTitle } from "./title-clamp";
+import { maybeClampTitle, entityOf } from "./title-clamp";
 
 export type SkiLang = string;
 
@@ -158,6 +158,6 @@ export function skiStrings(lang: string) {
   const EN = T.en;
   return (key: string, vars?: Record<string, string | number>): string => {
     const tpl = M[key] ?? EN[key] ?? key;
-    return maybeClampTitle(key, vars ? sub(tpl, vars) : tpl);
+    return maybeClampTitle(key, vars ? sub(tpl, vars) : tpl, entityOf(vars));
   };
 }

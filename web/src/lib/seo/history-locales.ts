@@ -1,6 +1,6 @@
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { HISTORY_LOCALES } from "@/lib/seo/history-locales-data";
-import { maybeClampTitle } from "./title-clamp";
+import { maybeClampTitle, entityOf } from "./title-clamp";
 
 // SELF-CONTAINED i18n for the weather-history views (/weather-history/<city> year+recent recap AND
 // /weather-history/<city>/<date> single day). Kept in its own module (not the shared
@@ -86,5 +86,5 @@ export function histStr(lang: string, key: string, vars?: Record<string, string 
   const dict = HISTORY_LOCALES[lang as PageLang] ?? HISTORY_EN;
   let s = dict[key] ?? HISTORY_EN[key] ?? "";
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace(new RegExp(`\\{${k}\\}`, "g"), String(v));
-  return maybeClampTitle(key, s);
+  return maybeClampTitle(key, s, entityOf(vars));
 }

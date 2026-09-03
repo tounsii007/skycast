@@ -6,7 +6,7 @@
 // generated hub-locales module. Languages without a table fall back to EN.
 import { EXTRA_LOCALES } from "./hub-locales";
 import { HUB_FAQ_LOCALES } from "./hub-faq-locales";
-import { maybeClampTitle } from "./title-clamp";
+import { maybeClampTitle, entityOf } from "./title-clamp";
 
 const BASE: Record<string, Record<string, string>> = {
   en: {
@@ -376,8 +376,28 @@ export function hasHubLocale(lang: string): boolean {
 }
 
 /** Callable localized-string accessor for the vertical hubs. Unknown languages fall to EN. */
+/**
+ * Localized hub copy. Pass `vars` for any key with a {placeholder} — the clamp must run AFTER
+ * the value is in, not before.
+ *
+ * Without them this clamped the RAW TEMPLATE and the caller interpolated into the result, so a
+ * template whose placeholder sat behind a separator lost it before it was ever filled:
+ *
+ *   bg ski.regionMetaTitle  "Времето в ски курортите – {region}: снежна покривка, …"
+ *                        →  "Времето в ски курортите"      for EVERY region and country
+ *
+ * which is also where the duplicate ski-hub titles came from — a hub that drops its region is
+ * byte-identical to its sibling. `ps()` in i18n-seo-pages.ts documents the same ordering rule and
+ * has followed it all along.
+ *
+ * `vars` is optional, so the 35 call sites that pass a plain key are unaffected.
+ */
 export function hubStrings(lang: string) {
   const M = T[hasHubLocale(lang) ? lang : "en"];
   const EN = T.en;
-  return (key: string): string => maybeClampTitle(key, M[key] ?? EN[key] ?? key);
+  return (key: string, vars?: Record<string, string | number>): string => {
+    let s = M[key] ?? EN[key] ?? key;
+    if (vars) for (const k in vars) s = s.split(`{${k}}`).join(String(vars[k]));
+    return maybeClampTitle(key, s, entityOf(vars));
+  };
 }

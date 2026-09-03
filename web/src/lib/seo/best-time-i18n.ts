@@ -5,7 +5,7 @@
 // language without a table falls back to EN (hasBestTimeLocale gates hreflang/routes).
 
 import { EXTRA_LOCALES } from "./best-time-locales";
-import { maybeClampTitle } from "./title-clamp";
+import { maybeClampTitle, entityOf } from "./title-clamp";
 
 export type BestTimeLang = string;
 
@@ -139,6 +139,6 @@ export function bestTimeStrings(lang: string) {
   const EN = T.en;
   return (key: string, vars?: Record<string, string | number>): string => {
     const tpl = M[key] ?? EN[key] ?? key;
-    return maybeClampTitle(key, vars ? sub(tpl, vars) : tpl);
+    return maybeClampTitle(key, vars ? sub(tpl, vars) : tpl, entityOf(vars));
   };
 }

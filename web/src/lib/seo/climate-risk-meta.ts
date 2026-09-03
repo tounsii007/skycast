@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import type { City } from "@/lib/world-cities";
 import { countryName } from "@/lib/seo/place-format";
 import { viewPath, withLangPrefix } from "@/lib/seo/view-path";
-import { localizedCountry } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { SITE_URL } from "@/lib/site";
 import { localizedHreflang } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
@@ -45,9 +45,16 @@ export async function climateRiskCityMetadata(city: City, lang: string): Promise
   // as the canonical. withLangPrefix keeps the old prefix rule, "en"/"en-US" included.
   const enPath = viewPath("climate-risk", city);
   const canonical = enPath ? `${SITE_URL}${withLangPrefix(enPath, effLang)}` : null;
-  const title = clampTitle(fillCr(t.metaTitle, { city: city.name, country }));
+  // The store's own name, not the reader's. `city.name` is the canonical/endonym form, so the
+  // <title> said "Rischio climatico di München" while the <h1> right under it said "Monaco di
+  // Baviera" — the two disagree in every language whose exonym differs from the endonym, and
+  // agree in German only by coincidence. climate-change.ts has localized this all along; this
+  // file was the one that did not. The country argument is what keeps Munich apart from a
+  // same-named place elsewhere (see place-i18n's EXONYM_CC).
+  const cityLabel = localizedCity(city.name, effLang, city.countryCode);
+  const title = clampTitle(fillCr(t.metaTitle, { city: cityLabel, country }), undefined, cityLabel);
   // 246 characters live before this — Google shows ~160 and cuts the rest mid-word.
-  const description = clampMeta(fillCr(t.metaDesc, { city: city.name, country }));
+  const description = clampMeta(fillCr(t.metaDesc, { city: cityLabel, country }));
 
   const { brief, upstreamOk } = await getClimateRiskOutcomeCached(city.lat, city.lon);
   // Key the localized floor off the EFFECTIVE (rendered) language: a translated twin is a

@@ -1,5 +1,5 @@
 import type { PageLang } from "@/lib/seo/i18n-seo";
-import { maybeClampTitle } from "./title-clamp";
+import { maybeClampTitle, entityOf } from "./title-clamp";
 
 /**
  * ── Copy for the /airport-weather HUB ──────────────────────────────────────────────────────
@@ -305,7 +305,7 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
 export function airportHubStr(lang: string, key: string, vars?: Record<string, string>): string {
   let out = AIRPORT_HUB_LOCALES[lang as PageLang]?.[key] ?? AIRPORT_HUB_EN[key] ?? "";
   if (vars) for (const [k, v] of Object.entries(vars)) out = out.split(`{${k}}`).join(v);
-  return maybeClampTitle(key, out);
+  return maybeClampTitle(key, out, entityOf(vars));
 }
 
 /** Whether `lang` has authored hub copy — gates the hreflang cluster, exactly as
