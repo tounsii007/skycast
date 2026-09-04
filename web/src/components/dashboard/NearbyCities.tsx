@@ -32,7 +32,9 @@ import { useLocationGate } from "@/lib/location-gate";
 import { useRegisterShownCities } from "@/lib/shown-cities";
 
 const POOL = 30; // rank a generous nearby set, then temp-filter down to SHOW
-const SHOW = 12;
+// Drei statt zwoelf — siehe SURROUNDINGS_SHOW. Der Vorrat (POOL) bleibt gross, damit der
+// Temperaturfilter noch etwas zum Auswaehlen hat.
+const SHOW = 3;
 
 function geoFrom(dest: Destination, timezone: string): GeoPlace {
   return {

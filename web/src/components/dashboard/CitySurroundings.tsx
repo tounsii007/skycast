@@ -38,7 +38,13 @@ import { useRegisterShownCities } from "@/lib/shown-cities";
 
 // How many closest places the surroundings list shows — and, in NearbyCities, how
 // many nearest places to SKIP so the two lists don't overlap.
-export const SURROUNDINGS_SHOW = 12;
+// Drei statt zwoelf. Die Umgebung ist ein Angebot, keine Liste zum Durcharbeiten — und sie
+// stand auf der Uebersicht als eine von DREI Staedtelisten hintereinander (Umgebung,
+// Staedte in der Naehe, Weltweit). Drei hintereinander lesen sich wie ein Verzeichnis.
+// NearbyCities nimmt weiterhin die Orte JENSEITS dieser Zahl, die Aufteilung bleibt also
+// ueberschneidungsfrei — nur beginnt die zweite Liste jetzt beim vierten statt beim
+// dreizehnten Ort.
+export const SURROUNDINGS_SHOW = 3;
 const SCAN_KM = 120; // wide scan; we rank nearest-first and cap by count, not radius
 
 export const coordKey = (lat: number, lon: number) => `${lat.toFixed(3)},${lon.toFixed(3)}`;

@@ -30,12 +30,31 @@ import { Tip } from "@/components/ui/chart-tooltip";
 import { Flag } from "@/components/ui/Flag";
 import { countryName } from "@/lib/seo/place-format";
 
-// Acht statt zwoelf. Der Streifen ist Entdeckung, nicht Antwort — er stand auf der Uebersicht
+// Drei statt zwoelf. Der Streifen ist Entdeckung, nicht Antwort — er stand auf der Uebersicht
 // zwischen zwei anderen Staedtelisten (Umgebung, Staedte in der Naehe), und drei Listen
-// hintereinander lesen sich wie ein Verzeichnis, nicht wie ein Wetterdienst. Acht Kacheln
-// fuellen auf dem Telefon zwei Reihen statt drei; die Links bleiben server-gerendert und
-// crawlbar wie zuvor, nur weniger davon.
-const SHOW = 8;
+// hintereinander lesen sich wie ein Verzeichnis, nicht wie ein Wetterdienst. Drei Kacheln
+// fuellen eine Reihe; die Links bleiben server-gerendert und crawlbar wie zuvor, nur
+// deutlich weniger davon — die Tiefe des /weather-Baums haengt an HomeExplore und dem
+// Footer, nicht an diesem Streifen.
+const SHOW = 3;
+
+/**
+ * Woher die drei kommen duerfen.
+ *
+ * Der Streifen zog vorher aus allen 4.133 kuratierten Zielen — und warf einem deutschen Leser
+ * dann Dakar, Schanghai und Krakau hin. Als Entdeckung ist das beliebig; die Orte, zu denen
+ * jemand von hier aus tatsaechlich eine Beziehung hat, sind naeher dran.
+ *
+ * Bewusst OHNE Nordeuropa (DK/FI/IS/NO/SE) und ohne Mittel-/Osteuropa — "Westeuropa" ist hier
+ * eng gelesen, Grossbritannien und Nordamerika kommen ausdruecklich dazu. Wer die Auswahl
+ * verschieben will, aendert diese eine Zeile.
+ */
+const WEST: ReadonlySet<string> = new Set([
+  "AT", "BE", "CH", "DE", "ES", "FR", "IE", "IT", "LU", "MC", "NL", "PT", // Westeuropa
+  "GB",                                                                   // Grossbritannien
+  "US", "CA",                                                             // Nordamerika
+]);
+const WEST_CITIES = CITIES.filter((c) => WEST.has(c.countryCode));
 const coordKey = (lat: number, lon: number) => `${lat.toFixed(3)},${lon.toFixed(3)}`;
 
 function geoFrom(dest: Destination, timezone: string): GeoPlace {
@@ -80,7 +99,7 @@ export function WorldMetros() {
   // geolocation yet) → the deterministic spread + its crawlable links are unaffected.
   const shownNearby = useShownCities();
   const eligible = useMemo(
-    () => (shownNearby.length === 0 ? CITIES : CITIES.filter((c) => !shownNearby.some((s) => withinKm(c.lat, c.lon, s.lat, s.lon, 25)))),
+    () => (shownNearby.length === 0 ? WEST_CITIES : WEST_CITIES.filter((c) => !shownNearby.some((s) => withinKm(c.lat, c.lon, s.lat, s.lon, 25)))),
     [shownNearby],
   );
 
@@ -88,7 +107,7 @@ export function WorldMetros() {
   // (a Math.random pick during SSR would desync them) and the links are in the SSR HTML;
   // then reroll to a random dozen AFTER hydration for per-load variety — re-rolling again from
   // `eligible` whenever the nearby lists report what they show, dropping any duplicate.
-  const [picks, setPicks] = useState<Destination[]>(() => spread(CITIES, SHOW));
+  const [picks, setPicks] = useState<Destination[]>(() => spread(WEST_CITIES, SHOW));
   useEffect(() => {
     const frame = requestAnimationFrame(() => setPicks(pickRandom(eligible, SHOW)));
     return () => cancelAnimationFrame(frame);
