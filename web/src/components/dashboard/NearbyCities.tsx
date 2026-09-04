@@ -27,14 +27,17 @@ import type { Destination } from "@/lib/travel-data";
 import type { GeoPlace } from "@/lib/types";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Tip } from "@/components/ui/chart-tooltip";
-import { nearestDeduped, coordKey, SURROUNDINGS_SHOW } from "./CitySurroundings";
+import { nearestDeduped, coordKey, SURROUNDINGS_MAX } from "./CitySurroundings";
 import { useLocationGate } from "@/lib/location-gate";
 import { useRegisterShownCities } from "@/lib/shown-cities";
+import { useSingleRow } from "@/lib/single-row";
 
-const POOL = 30; // rank a generous nearby set, then temp-filter down to SHOW
-// Drei statt zwoelf — siehe SURROUNDINGS_SHOW. Der Vorrat (POOL) bleibt gross, damit der
-// Temperaturfilter noch etwas zum Auswaehlen hat.
+const POOL = 30; // rank a generous nearby set, then temp-filter down to what is shown
+// Drei auf kleinen Ansichten, bis zu MAX auf grossen — aber dort nur so viele, wie in EINE
+// Zeile passen (useSingleRow misst es). Siehe SURROUNDINGS_SHOW fuer die Begruendung. Der
+// Vorrat (POOL) bleibt gross, damit der Temperaturfilter noch etwas zum Auswaehlen hat.
 const SHOW = 3;
+const MAX = 10;
 
 function geoFrom(dest: Destination, timezone: string): GeoPlace {
   return {
@@ -77,7 +80,7 @@ export function NearbyCities() {
   // the two lists partition cleanly.
   const pool = useMemo(() => {
     const cands = data?.key === key ? data.cands : [];
-    const surr = nearestDeduped(cands, code, place, SURROUNDINGS_SHOW);
+    const surr = nearestDeduped(cands, code, place, SURROUNDINGS_MAX);
     const skip = new Set(surr.map((d) => coordKey(d.lat, d.lon)));
     return nearestDeduped(cands, code, place, POOL, skip);
   }, [data, key, code, place]);
@@ -104,13 +107,17 @@ export function NearbyCities() {
   // the one outlier), while "different weather" still comes first.
   const shown = useMemo(() => {
     const withTemp = pool.map((d) => ({ d, temp: tempByKey.get(coordKey(d.lat, d.lon)) }));
-    if (!briefsReady) return withTemp.slice(0, SHOW);
+    if (!briefsReady) return withTemp.slice(0, MAX);
     const divergent = withTemp.filter((x) => x.temp != null && Math.round(x.temp) !== currentTemp);
-    if (divergent.length >= SHOW) return divergent.slice(0, SHOW);
+    if (divergent.length >= MAX) return divergent.slice(0, MAX);
     const chosen = new Set(divergent.map((x) => coordKey(x.d.lat, x.d.lon)));
     const filler = withTemp.filter((x) => x.temp != null && !chosen.has(coordKey(x.d.lat, x.d.lon)));
-    return [...divergent, ...filler].slice(0, SHOW);
+    return [...divergent, ...filler].slice(0, MAX);
   }, [pool, tempByKey, briefsReady, currentTemp]);
+
+  // Eine Zeile, mehr nicht — gemessen statt geraten (siehe useSingleRow). Die Reihenfolge in
+  // `shown` bleibt: abweichende Temperaturen zuerst, also wird von hinten gekuerzt.
+  const { ref: zeile, limit } = useSingleRow<HTMLDivElement>(MAX, SHOW, tempByKey.size);
 
   if (pool.length === 0) return null;
   if (briefsReady && shown.length === 0) return null; // no nearby place has a temperature yet → nothing to add
@@ -118,8 +125,8 @@ export function NearbyCities() {
   return (
     <GlassCard>
       <CardLabel as="h2">{t("sec.nearbyCities")}</CardLabel>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {shown.map(({ d, temp }) => {
+      <div ref={zeile} className="mt-3 flex flex-wrap gap-2">
+        {shown.slice(0, limit).map(({ d, temp }) => {
           const cityName = localizedCity(d.name, code, d.countryCode);
           const tip =
             temp != null

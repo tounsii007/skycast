@@ -10,8 +10,8 @@
 // globally-spread set, so its real <a href="/weather/…"> links sit in the server HTML
 // and are crawlable without JS — the homepage body's own contextual internal links, not
 // just the footer's. After mount the set rerolls to a fresh random set (human variety);
-// because it swaps SHOW equal-height pills for SHOW others (not empty→SHOW) there is no card
-// pop-in / layout jump.
+// because it swaps equal-height pills for others within the SAME single row (not empty→SHOW)
+// there is no card pop-in / layout jump.
 import { useEffect, useMemo, useState } from "react";
 import { Globe2 } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
@@ -29,17 +29,24 @@ import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Tip } from "@/components/ui/chart-tooltip";
 import { Flag } from "@/components/ui/Flag";
 import { countryName } from "@/lib/seo/place-format";
+import { useSingleRow } from "@/lib/single-row";
 
-// Drei statt zwoelf. Der Streifen ist Entdeckung, nicht Antwort — er stand auf der Uebersicht
+// Der Streifen ist Entdeckung, nicht Antwort — er stand auf der Uebersicht
 // zwischen zwei anderen Staedtelisten (Umgebung, Staedte in der Naehe), und drei Listen
-// hintereinander lesen sich wie ein Verzeichnis, nicht wie ein Wetterdienst. Drei Kacheln
-// fuellen eine Reihe; die Links bleiben server-gerendert und crawlbar wie zuvor, nur
-// deutlich weniger davon — die Tiefe des /weather-Baums haengt an HomeExplore und dem
-// Footer, nicht an diesem Streifen.
+// hintereinander lesen sich wie ein Verzeichnis, nicht wie ein Wetterdienst. Die Links
+// bleiben server-gerendert und crawlbar wie zuvor, nur deutlich weniger davon — die Tiefe
+// des /weather-Baums haengt an HomeExplore und dem Footer, nicht an diesem Streifen.
+//
+// SHOW gilt auf kleinen Ansichten und im Server-Render. Auf grossen wird bis MAX aufgefuellt,
+// aber nur so weit, wie EINE Zeile reicht (useSingleRow misst es). Dass der Server die
+// kleine Zahl rendert, ist Absicht: die Erweiterung passiert innerhalb derselben Zeile und
+// aendert daher keine Hoehe — anders herum blitzte auf dem Telefon eine dreizeilige Liste
+// auf, die gleich danach wieder zusammenfaellt.
 const SHOW = 3;
+const MAX = 10;
 
 /**
- * Woher die drei kommen duerfen.
+ * Woher die Vorschlaege kommen duerfen.
  *
  * Der Streifen zog vorher aus allen 4.133 kuratierten Zielen — und warf einem deutschen Leser
  * dann Dakar, Schanghai und Krakau hin. Als Entdeckung ist das beliebig; die Orte, zu denen
@@ -109,7 +116,7 @@ export function WorldMetros() {
   // `eligible` whenever the nearby lists report what they show, dropping any duplicate.
   const [picks, setPicks] = useState<Destination[]>(() => spread(WEST_CITIES, SHOW));
   useEffect(() => {
-    const frame = requestAnimationFrame(() => setPicks(pickRandom(eligible, SHOW)));
+    const frame = requestAnimationFrame(() => setPicks(pickRandom(eligible, MAX)));
     return () => cancelAnimationFrame(frame);
   }, [eligible]);
 
@@ -121,14 +128,19 @@ export function WorldMetros() {
     return m;
   }, [briefData]);
 
+  // Eine Zeile, mehr nicht — gemessen statt geraten. Neu gemessen wird zweimal: wenn der
+  // Vorrat nach der Hydration von SHOW auf MAX springt, und wenn die Temperaturen eintreffen
+  // und jeden Chip breiter machen.
+  const { ref: zeile, limit } = useSingleRow<HTMLDivElement>(MAX, SHOW, `${picks.length}:${tempByKey.size}`);
+
   return (
     <GlassCard>
       <div className="flex items-center gap-2">
         <Globe2 className="size-3.5 text-ink-dim" aria-hidden="true" />
         <CardLabel as="h2">{t("travel.worldwide")}</CardLabel>
       </div>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {picks.map((d) => {
+      <div ref={zeile} className="mt-3 flex flex-wrap gap-2">
+        {picks.slice(0, limit).map((d) => {
           const temp = tempByKey.get(coordKey(d.lat, d.lon));
           const cityName = localizedCity(d.name, code, d.countryCode);
           const tip =

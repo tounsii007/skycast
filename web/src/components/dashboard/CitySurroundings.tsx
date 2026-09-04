@@ -35,16 +35,24 @@ import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Tip } from "@/components/ui/chart-tooltip";
 import { useLocationGate } from "@/lib/location-gate";
 import { useRegisterShownCities } from "@/lib/shown-cities";
+import { useSingleRow } from "@/lib/single-row";
 
-// How many closest places the surroundings list shows — and, in NearbyCities, how
-// many nearest places to SKIP so the two lists don't overlap.
-// Drei statt zwoelf. Die Umgebung ist ein Angebot, keine Liste zum Durcharbeiten — und sie
-// stand auf der Uebersicht als eine von DREI Staedtelisten hintereinander (Umgebung,
-// Staedte in der Naehe, Weltweit). Drei hintereinander lesen sich wie ein Verzeichnis.
-// NearbyCities nimmt weiterhin die Orte JENSEITS dieser Zahl, die Aufteilung bleibt also
-// ueberschneidungsfrei — nur beginnt die zweite Liste jetzt beim vierten statt beim
-// dreizehnten Ort.
+// Wie viele der naechsten Orte die Umgebung zeigt.
+//
+// Drei auf dem Telefon: dort ist die Umgebung ein Angebot, keine Liste zum Durcharbeiten,
+// und sie stand auf der Uebersicht als eine von DREI Staedtelisten hintereinander
+// (Umgebung, Staedte in der Naehe, Weltweit). Drei hintereinander lesen sich wie ein
+// Verzeichnis.
+//
+// Auf grossen Ansichten steht die Breite ohnehin da und bliebe sonst leer — dort werden bis
+// zu SURROUNDINGS_MAX angeboten, aber nur so viele, wie in EINE Zeile passen. Wie viele das
+// sind, misst useSingleRow; eine feste Zahl kann es nicht wissen, weil ein Chip so breit ist
+// wie sein Ortsname.
 export const SURROUNDINGS_SHOW = 3;
+// SURROUNDINGS_MAX ist zugleich die Zahl der Orte, die NearbyCities ueberspringt, damit sich
+// die beiden Listen nie ueberschneiden — die HOECHSTE, nicht die angezeigte: sonst haette
+// dieselbe Stadt beim Verbreitern des Fensters in beiden Listen gestanden.
+export const SURROUNDINGS_MAX = 10;
 const SCAN_KM = 120; // wide scan; we rank nearest-first and cap by count, not radius
 
 export const coordKey = (lat: number, lon: number) => `${lat.toFixed(3)},${lon.toFixed(3)}`;
@@ -122,7 +130,7 @@ export function CitySurroundings() {
 
   const pool = useMemo(() => {
     const cands = data?.key === key ? data.cands : [];
-    return nearestDeduped(cands, code, place, SURROUNDINGS_SHOW);
+    return nearestDeduped(cands, code, place, SURROUNDINGS_MAX);
   }, [data, key, code, place]);
 
   const { data: briefData } = useDestinationBriefs(pool);
@@ -135,13 +143,17 @@ export function CitySurroundings() {
   // Register the shown cities so the "Worldwide" strip can avoid duplicating them.
   useRegisterShownCities("surroundings", useMemo(() => pool.map((d) => ({ lat: d.lat, lon: d.lon })), [pool]));
 
+  // Eine Zeile, mehr nicht — gemessen statt geraten. Die Temperaturen kommen nachtraeglich
+  // und machen jeden Chip breiter, deshalb haengt die Neumessung an ihrer Zahl.
+  const { ref: zeile, limit } = useSingleRow<HTMLDivElement>(SURROUNDINGS_MAX, SURROUNDINGS_SHOW, tempByKey.size);
+
   if (pool.length === 0) return null;
 
   return (
     <GlassCard>
       <CardLabel as="h2">{t("sec.surroundings")}</CardLabel>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {pool.map((d) => {
+      <div ref={zeile} className="mt-3 flex flex-wrap gap-2">
+        {pool.slice(0, limit).map((d) => {
           const temp = tempByKey.get(coordKey(d.lat, d.lon));
           const cityName = localizedCity(d.name, code, d.countryCode);
           const tip =
