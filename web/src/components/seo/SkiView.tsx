@@ -333,7 +333,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
           {bestTimeStrings(lang)("crumb", { name })}
         </Link>
       </div>
-      <FaqList faqs={faqs} />
+      <FaqList faqs={faqs} lang={lang} />
       <FreshnessNote lang={lang as PageLang} />
     </div>
   );

@@ -221,7 +221,7 @@ export function ClimateChangeShell({
         </div>
       </section>
 
-      <FaqList faqs={faqs} />
+      <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
       <p className="px-1 text-[11px] text-ink-dim">

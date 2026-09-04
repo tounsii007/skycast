@@ -359,7 +359,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
       {holidayPool.length > 0 && (
         <HolidayCompareStrip pool={holidayPool} initial={holidayInitial} lang={lang} />
       )}
-      <FaqList faqs={faqs} />
+      <FaqList faqs={faqs} lang={lang} />
       <FreshnessNote lang={lang as PageLang} />
     </div>
   );

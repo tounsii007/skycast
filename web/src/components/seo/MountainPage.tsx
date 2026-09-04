@@ -369,7 +369,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
           <section className="rounded-3xl glass p-5" aria-label={p("profileHeading")}>
             <h2 className="mb-3 text-sm font-semibold text-ink">{p("profileHeading")}</h2>
             <div className="text-ink-soft">
-              <SummitProfile stages={stages} freezingLevelM={now.freezingLevelM} freezingLabel={p("freezingLevel")} fmtTemp={(v) => `${n(v, 0)} °C`} fmtAlt={(v) => m(v)} />
+              <SummitProfile stages={stages} freezingLevelM={now.freezingLevelM} freezingLabel={p("freezingLevel")} fmtTemp={(v) => `${n(v, 0)} °C`} fmtAlt={(v) => m(v)} label={p("profileHeading")} />
             </div>
           </section>
         );

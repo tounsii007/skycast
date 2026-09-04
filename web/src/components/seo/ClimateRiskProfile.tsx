@@ -272,7 +272,7 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
       )}
 
       <AdInArticle />
-      <FaqList faqs={faqs} />
+      <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
       <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t.footer}</Link>

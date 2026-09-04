@@ -548,7 +548,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
       {holidayPool.length > 0 && (
         <HolidayCompareStrip pool={holidayPool} initial={holidayInitial} lang={lang} />
       )}
-      <FaqList faqs={faqs} />
+      <FaqList faqs={faqs} lang={lang} />
       {/* Single pre-footer ad (the mid-page unit above already covers this page); keeps ad
           density — and CLS/CWV headroom — sensible on an otherwise strong SEO page. */}
       <AdBanner />

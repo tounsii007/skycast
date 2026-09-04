@@ -379,7 +379,7 @@ export async function EventPageBody({ slug, lang }: { slug: string; lang: PageLa
         category={e.eventType === "SportsEvent" ? "sports" : resolveEventTheme(e.name, e.eventType, e.theme) === "music" ? "music" : "festivals"}
         daysUntil={daysToStart}
       >
-        <NearbyCityLink lat={e.primary.lat} lon={e.primary.lon} countryCode={e.countryCode} />
+        <NearbyCityLink lat={e.primary.lat} lon={e.primary.lon} countryCode={e.countryCode} lang={lang} prefix={lang === "en" ? "" : `/${lang}`} />
       </EventView>
       <FreshnessNote lang={lang} />
     </>
@@ -512,7 +512,7 @@ async function OktoberfestPage({ lang }: { lang: PageLang }) {
         cityHref={cityHref}
         places={places}
       >
-        <NearbyCityLink lat={lat} lon={lon} countryCode={countryCode} />
+        <NearbyCityLink lat={lat} lon={lon} countryCode={countryCode} lang={lang} prefix={lang === "en" ? "" : `/${lang}`} />
       </OktoberfestView>
       <FreshnessNote lang={lang} />
     </>

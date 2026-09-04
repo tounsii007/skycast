@@ -17,12 +17,16 @@ export function SummitProfile({
   freezingLabel,
   fmtTemp,
   fmtAlt,
+  label,
 }: {
   stages: ProfileStage[];
   freezingLevelM: number | null;
   freezingLabel: string;
   fmtTemp: (v: number | null) => string;
   fmtAlt: (v: number) => string;
+  /** Was ein Bildschirmleser fuer die Grafik ansagt. Die umgebende <section> traegt dieselbe
+   *  uebersetzte Ueberschrift; ohne diese Prop stand hier als einziges Englisch. */
+  label?: string;
 }) {
   const W = 420;
   const H = 240;
@@ -50,7 +54,7 @@ export function SummitProfile({
 
   return (
     <div dir="ltr" className="w-full overflow-x-auto">
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label="Altitude cross-section" style={{ maxWidth: 560 }}>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={label ?? "Altitude cross-section"} style={{ maxWidth: 560 }}>
         <defs>
           <linearGradient id="mtnRock" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor={rock} />
