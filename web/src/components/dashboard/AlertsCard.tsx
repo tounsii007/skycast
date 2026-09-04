@@ -92,17 +92,24 @@ export function AlertsCard({ adWhenClear = false }: { adWhenClear?: boolean } = 
       return <AdUnit format="rectangle" visibilityClassName="block" />;
     }
     return (
-      <GlassCard edge="breathe" className="group flex h-full flex-col">
+      // The all-clear used to be a tall centred block — h-full, a 48 px shield and two stacked
+      // lines — sitting at the TOP of the sidebar. Measured on /de on 04.09.2026 it was 220 px,
+      // and on any calm day (most days) it was the first thing the eye met: a card whose whole
+      // message is that there is nothing to say. It is now one row, ~56 px, with the same words
+      // and the same shield. Reassurance kept, 164 px returned to the content below it.
+      <GlassCard edge="breathe" className="group">
         <CardLabel>{t("sec.severe")}</CardLabel>
         {/* Assertive live region — speaks if a warning clears while focus is
             elsewhere; empty text in the all-clear steady state stays silent. */}
         <div className="sr-only" role="alert" aria-live="assertive">{announce}</div>
-        <div className="flex flex-1 flex-col items-center justify-center py-6 text-center">
-          <span className="grid size-12 place-items-center rounded-2xl bg-good/12">
-            <ShieldCheck className="size-6 text-good" />
+        <div className="mt-2 flex items-center gap-2.5">
+          <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-good/12">
+            <ShieldCheck className="size-4 text-good" />
           </span>
-          <div className="mt-3 text-sm font-medium text-ink">{t("sec.allClear")}</div>
-          <div className="mt-0.5 text-xs text-ink-dim">{t("lbl.noAlerts")} {place.name}</div>
+          <div className="min-w-0">
+            <div className="text-sm font-medium text-ink">{t("sec.allClear")}</div>
+            <div className="truncate text-xs text-ink-dim">{t("lbl.noAlerts")} {place.name}</div>
+          </div>
         </div>
       </GlassCard>
     );

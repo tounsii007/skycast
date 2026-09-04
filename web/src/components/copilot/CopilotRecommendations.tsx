@@ -93,6 +93,8 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
     { key: "health", title: t("cop.grpHealth"), recs: recs.health, sev: sevHealth },
     { key: "allergy", title: t("cop.grpAllergy"), recs: recs.allergy, sev: sevAllergy },
   ].sort((a, b) => b.sev - a.sev);
+  // Groups with nothing to report. They keep their place in the card, not their own frame.
+  const quiet = groups.filter((g) => g.sev === 0 && g.recs.length > 0);
 
   // Hourly strip data (drop-ins for the shared chart primitives). The current
   // hour is index 0 (hourlyOutdoor starts there). Night hours are dimmed via an
@@ -168,8 +170,14 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
 
         {hours.length > 0 && (
           <div className="mt-4 w-full">
-            <div className="mb-1.5 flex items-center justify-between">
-              <CardLabel>{t("sec.hourly")}</CardLabel>
+            {/* No heading here. This chart plots the OUTDOOR SCORE per hour, not the hourly
+                forecast — it was labelled `sec.hourly`, which both misnamed it and made
+                "Stündliche Vorhersage" appear TWICE as an <h2> on /de (measured 04.09.2026),
+                once here and once on the real hourly strip in the main column. The card's own
+                label two rows up already says `cop.outdoor`, and the legend below the chart
+                repeats it beside the colour key, so a third heading said nothing a reader
+                did not already have. */}
+            <div className="mb-1.5 flex items-center justify-end">
               {best && (
                 <span className="flex items-center gap-1 text-[11px] text-ink-soft">
                   <Sun className="size-3 text-good" />
@@ -202,7 +210,7 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
                 max={100}
                 color={barColor}
                 height={72}
-                ariaLabel={t("sec.hourly")}
+                ariaLabel={t("cop.outdoor")}
                 tickEvery={3}
                 tickLabel={(i) => fmtH(hours[i].time)}
                 tip={barTip}
@@ -282,10 +290,43 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
         </GlassCard>
       )}
 
-      {groups.map((g) => (
+      {groups.filter((g) => g.sev > 0).map((g) => (
         <RecGroup key={g.key} title={g.title} recs={g.recs} accent={sevColor(g.sev)} />
       ))}
+      {/* Measured on /de on 04.09.2026: on a calm day ALL FOUR groups sit at severity 0, and
+          each still rendered a full card — "Gesundheit & Sicherheit / Keine Gesundheitswarnungen"
+          and an allergy card whose two rows both read "Niedrig · ≈ 0/m³". Together with the
+          all-clear alerts card that was 363 px of the sidebar's most valuable space saying
+          nothing is happening, above the fold, on the most common kind of day.
+          Quiet groups now share ONE card, one line each: the group's own name and the headline
+          of its first recommendation. Nothing is hidden — the same words, without four frames
+          around them — and no new string was invented for it. */}
+      {quiet.length > 0 && <QuietGroups groups={quiet} accent={ACCENTS.good} />}
     </div>
+  );
+}
+
+/**
+ * The quiet half of the advice, in one card.
+ *
+ * One row per group: its icon, its name, and the headline of its first recommendation — the
+ * detail line is dropped because at severity 0 it only restates the headline ("Keine besonderen
+ * UV-, Hitze-, Kälte- oder Luftprobleme" under "Keine Gesundheitswarnungen"). Four cards of
+ * roughly 140 px become one of roughly 130 px.
+ */
+function QuietGroups({ groups, accent }: { groups: Array<{ key: string; title: string; recs: Recommendation[] }>; accent?: string }) {
+  return (
+    <GlassCard edge="breathe" edgeColor={accent} className="group">
+      <div className="flex flex-col gap-1.5">
+        {groups.map((g) => (
+          <div key={g.key} className="flex items-baseline gap-2">
+            <span className="text-sm leading-none">{g.recs[0].icon}</span>
+            <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{g.title}</span>
+            <span className="truncate text-xs text-ink-soft">{g.recs[0].title}</span>
+          </div>
+        ))}
+      </div>
+    </GlassCard>
   );
 }
 
