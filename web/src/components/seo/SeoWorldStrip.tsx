@@ -91,8 +91,15 @@ export function SeoWorldStrip({
         <Globe2 className="size-3.5 text-ink-dim" aria-hidden="true" />
         <h2 className="text-sm font-semibold text-ink">{heading}</h2>
       </div>
+      {/* DREI AUF DEM TELEFON, zwoelf ab `sm` — und alle zwoelf bleiben im HTML.
+          Der Streifen ist auf diesen Seiten kein Schmuck, sondern der Verweisblock, mit dem
+          jede Stadtseite in den /weather-Baum zeigt; ihn zu kuerzen darf ihn nicht
+          zerschneiden. Versteckt wird deshalb per CSS, nicht durch Weglassen: ein Crawler
+          sieht weiter zwoelf Ziele, ein Leser auf 375 px drei statt einer 565 px hohen Wand.
+          (Dieselbe Regel wie in der Fusszeile, und der Grund, warum hier NICHT der
+          Messhaken der Uebersicht steht — der haengt die Ueberzaehligen aus.) */}
       <div className="mt-3 flex flex-wrap gap-2">
-        {picks.map((d) => {
+        {picks.map((d, i) => {
           const temp = tempByKey.get(coordKey(d.lat, d.lon));
           const cityName = localizedCity(d.name, lang, d.countryCode);
           const tip =
@@ -101,7 +108,12 @@ export function SeoWorldStrip({
               : cityName;
           const href = `${weatherPrefix}${cityWeatherPath(d.name, d.countryCode)}`;
           return (
-            <Tip key={`${d.name}-${d.lat}-${d.lon}`} wide label={tip}>
+            // Der Umschlag traegt das Verstecken, nicht der Tip selbst: dessen eigenes
+            // `inline-flex` steht in derselben Tailwind-Ebene wie `hidden` und gewinnt nach
+            // Reihenfolge — der Chip blieb sichtbar. `contents` loest den Umschlag im Layout
+            // wieder auf, die Reihe bleibt also unveraendert.
+            <span key={`${d.name}-${d.lat}-${d.lon}`} className={i < 3 ? "contents" : "hidden sm:contents"}>
+            <Tip wide label={tip}>
               <Link
                 href={href}
                 aria-label={tip}
@@ -114,6 +126,7 @@ export function SeoWorldStrip({
                 )}
               </Link>
             </Tip>
+            </span>
           );
         })}
       </div>

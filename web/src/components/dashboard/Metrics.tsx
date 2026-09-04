@@ -7,7 +7,7 @@ import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useAirQuality } from "@/lib/hooks";
-import { aqiBand, clockMinutes, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, speedUnit, toDistance, uvBand } from "@/lib/units";
+import { aqiBand, clockMinutes, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, speedUnit, toDistance } from "@/lib/units";
 import { weatherKind } from "@/lib/weather-codes";
 import { Gauge } from "@/components/ui/Gauge";
 import { CountUp } from "@/components/ui/CountUp";
@@ -76,40 +76,16 @@ export function AirQualityCard() {
 }
 
 /* ---------------------------------- UV ----------------------------------- */
-export function UvCard() {
-  const { forecast, loading } = useForecastData();
-  const { t, code, tag } = useLocale();
-  if (loading || !forecast) {
-    return <Skeleton className="h-[230px] rounded-3xl glass" />;
-  }
-  const uv = forecast.current.uvIndex;
-  const band = uvBand(uv, code);
-  return (
-    <GlassCard edge="breathe" edgeColor={band.color} className="group flex flex-col items-center">
-      <CardLabel>{t("m.uvIndex")}</CardLabel>
-      <div className="mt-2">
-        <Gauge
-          value={uv}
-          max={12}
-          color={band.color}
-          label={fmtNum(Math.round(uv), tag)}
-          labelNode={<CountUp value={uv} format={(n) => fmtNum(Math.round(n), tag)} />}
-          sublabel={band.label}
-          name={t("m.uvIndex")}
-          tip={{
-            label: t("m.uvIndex"),
-            value: `${fmtNum(Math.round(uv), tag)} · ${band.label}`,
-            sub: uv >= 6 ? t("uv.adviceHigh") : t("uv.adviceLow"),
-            accent: band.color,
-          }}
-        />
-      </div>
-      <p className="mt-2 text-center text-xs text-ink-dim">
-        {uv >= 6 ? t("uv.adviceHigh") : t("uv.adviceLow")}
-      </p>
-    </GlassCard>
-  );
-}
+// KEINE UvCard MEHR. Sie stand zuletzt nur noch auf der Stadtseite und zeigte dort dasselbe
+// wie auf der Uebersicht: eine ganze Karte mit Zifferblatt, Bandfarbe und Schutzhinweis, um an
+// den meisten Tagen zu sagen, dass nichts zu tun ist ("UV-Index 1 · Niedrig · Geringes Risiko").
+//
+// Der Wert ist nicht verschwunden, nur bedingt geworden: die Faktenkacheln der Stadtseite fuehren
+// ihn server-gerendert (also auch fuer einen Crawler), TodayInsights nennt den Tageshoechstwert ab
+// Index 3 — dann, wenn er eine Entscheidung beeinflusst —, und /uv-index ist die volle Ansicht.
+//
+// uvBand bleibt in lib/weather/uv-scale und hat dort weiter Aufrufer (SunPanel, BeachView); nur
+// diese Karte hatte am Ende keinen mehr.
 
 /* ----------------------------- Sunrise / set ----------------------------- */
 /* ---- Sun/Moon arc weather visuals (always animated, weather + day/night aware) ---- */

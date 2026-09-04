@@ -58,25 +58,38 @@ export interface DayLabels {
   sunset: string;
   daylight: string;
   expand: string;
+  /** "Mehr" / "Schliessen" fuer die eingeklappten Tage — vom Server in der Sprache der
+   *  Route aufgeloest (nav.more / act.close), damit hier kein Client-Locale gebraucht wird. */
+  more: string;
+  close: string;
 }
 
 const round = (n: number) => Math.round(n);
 const avg = (a: number[]) => (a.length ? a.reduce((s, v) => s + v, 0) / a.length : 0);
 
+// Wie viele Tage ohne Klick dastehen. Die restlichen bleiben IM HTML und werden nur per
+// CSS ausgeblendet — sie sind indexierter Inhalt, und diese Liste ist der Grund, warum die
+// Seite fuer "wetter <stadt> 16 tage" ueberhaupt in Frage kommt. Sie zu entfernen waere eine
+// SEO-Entscheidung; sie einzuklappen ist eine Gestaltungsentscheidung.
+const OFFEN = 3;
+
 export function CityForecastDays({ days, labels, kmh, tag }: { days: DayDetail[]; labels: DayLabels; kmh: string; tag: string }) {
   const [open, setOpen] = useState<string | null>(null);
+  const [alleTage, setAlleTage] = useState(false);
   const weekMin = Math.min(...days.map((d) => d.tempMin));
   const weekMax = Math.max(...days.map((d) => d.tempMax));
   const span = weekMax - weekMin || 1;
 
   return (
+    <>
     <ul className="mt-3 divide-y divide-white/5">
-      {days.map((d) => {
+      {days.map((d, i) => {
         const isOpen = open === d.date;
+        const versteckt = !alleTage && i >= OFFEN;
         const left = ((d.tempMin - weekMin) / span) * 100;
         const width = Math.max(((d.tempMax - d.tempMin) / span) * 100, 6);
         return (
-          <li key={d.date} className="text-sm">
+          <li key={d.date} className={versteckt ? "hidden text-sm" : "text-sm"}>
             <button
               type="button"
               onClick={() => setOpen(isOpen ? null : d.date)}
@@ -117,6 +130,18 @@ export function CityForecastDays({ days, labels, kmh, tag }: { days: DayDetail[]
         );
       })}
     </ul>
+    {days.length > OFFEN && (
+      <button
+        type="button"
+        onClick={() => setAlleTage((v) => !v)}
+        aria-expanded={alleTage}
+        className="mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-veil px-3 text-xs font-medium text-ink-soft transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 pointer-coarse:min-h-11"
+      >
+        <ChevronDown className={`size-3.5 transition-transform${alleTage ? " rotate-180" : ""}`} aria-hidden="true" />
+        {alleTage ? labels.close : labels.more}
+      </button>
+    )}
+    </>
   );
 }
 

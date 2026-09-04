@@ -350,6 +350,11 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     sunset: appS["m.sunset"],
     daylight: appS["m.daylight"],
     expand: t.details,
+    // NICHT ueber appS: `nav.more` und `act.close` stehen in EXTRA, nicht in STRINGS — der
+    // Knopf trug dadurch gar keine Beschriftung. Dieselbe Kette wie appStr weiter unten, die
+    // beide Tabellen und das englische Rueckfallnetz kennt.
+    more: STRINGS[lang]?.["nav.more"] ?? EXTRA[lang]?.["nav.more"] ?? EXTRA.en["nav.more"],
+    close: STRINGS[lang]?.["act.close"] ?? EXTRA[lang]?.["act.close"] ?? EXTRA.en["act.close"],
   };
   const forecastDays: DayDetail[] = fc.daily.map((d) => {
     const w = windByDay.get(d.date);

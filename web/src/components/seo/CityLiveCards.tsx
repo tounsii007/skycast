@@ -9,6 +9,7 @@
 // SEO content is untouched), then mounts the live cards client-side.
 import { useEffect, useState } from "react";
 import { m as motion, useReducedMotion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 import { StaleForecastProvider } from "@/lib/forecast-context";
 import { CityLocationProvider } from "@/lib/location-context";
 import {
@@ -16,7 +17,6 @@ import {
   HumidityCard,
   PressureCard,
   SunriseSunsetCard,
-  UvCard,
   VisibilityCard,
   WindCard,
 } from "@/components/dashboard/Metrics";
@@ -25,10 +25,18 @@ import { NowcastCard } from "@/components/dashboard/NowcastCard";
 import { StatsChart } from "@/components/dashboard/StatsChart";
 import { AlertsCard } from "@/components/dashboard/AlertsCard";
 import { CopilotRecommendations } from "@/components/copilot/CopilotRecommendations";
+import { useLocale } from "@/lib/i18n";
+import { useLargeViewport } from "@/lib/use-small-viewport";
 import type { Forecast, GeoPlace } from "@/lib/types";
 
 export function CityLiveCards({ forecast, place, label }: { forecast: Forecast; place: GeoPlace; label?: string }) {
   const [mounted, setMounted] = useState(false);
+  // Dieselbe Aufteilung wie im Kopfbereich der Uebersicht: Wind und Luftfeuchtigkeit stehen,
+  // Luftdruck und Sichtweite kommen auf Wunsch. Beide Beschriftungen sind vorhandene
+  // Schluessel in allen 34 Sprachen (nav.more / act.close), also kein erfundener Text.
+  const [detailsOffen, setDetailsOffen] = useState(false);
+  const grossAnsicht = useLargeViewport();
+  const { t } = useLocale();
   const reduce = useReducedMotion();
   useEffect(() => {
     const frame = requestAnimationFrame(() => setMounted(true));
@@ -56,14 +64,38 @@ export function CityLiveCards({ forecast, place, label }: { forecast: Forecast; 
     <CityLocationProvider place={place}>
       <StaleForecastProvider stale={{ forecast, ts: 0 }} retry={() => {}}>
         <motion.section aria-label={label} className="space-y-4" variants={container} initial="hidden" animate="show">
-          {/* Air-quality + UV + the core metric gauges. */}
+          {/* Luftqualitaet + die Kernwerte.
+
+              KEINE UV-KARTE MEHR — dieselbe Entscheidung wie auf der Uebersicht: an den
+              meisten Tagen eine ganze Karte samt Farbskala und Schutzhinweis, um zu sagen,
+              dass nichts zu tun ist. Der Wert steht als Faktenkachel weiter oben auf dieser
+              Seite (server-gerendert, also auch fuer einen Crawler), und /uv-index fuehrt
+              die volle Ansicht.
+
+              LUFTDRUCK UND SICHTWEITE hinter "Mehr". Sie beantworten eine Frage, die selten
+              jemand stellt, und standen hier als zwei volle Karten in einer Spalte, die auf
+              dem Telefon ohnehin zu lang ist. Geloescht ist nichts. */}
           <motion.div variants={item} className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <AirQualityCard />
-            <UvCard />
             <WindCard />
             <HumidityCard />
-            <PressureCard />
-            <VisibilityCard />
+            {detailsOffen && (
+              <>
+                <PressureCard />
+                <VisibilityCard />
+              </>
+            )}
+          </motion.div>
+          <motion.div variants={item}>
+            <button
+              type="button"
+              onClick={() => setDetailsOffen((v) => !v)}
+              aria-expanded={detailsOffen}
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-veil px-3 text-xs font-medium text-ink-soft transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 pointer-coarse:min-h-11"
+            >
+              <ChevronDown className={`size-3.5 transition-transform${detailsOffen ? " rotate-180" : ""}`} aria-hidden="true" />
+              {detailsOffen ? t("act.close") : t("nav.more")}
+            </button>
           </motion.div>
           {/* Minute nowcast — the next 2h of precip at 15-min radar resolution. */}
           <motion.div variants={item}>
@@ -74,12 +106,18 @@ export function CityLiveCards({ forecast, place, label }: { forecast: Forecast; 
             <NextHoursTempCard />
             <NextHoursPrecipCard />
           </motion.div>
-          {/* Sunrise/sunset arc + official severe-weather warnings. */}
+          {/* Sonnenbogen + amtliche Warnungen.
+
+              Der Bogen nur auf schreibtischgrossen Ansichten, wie auf der Uebersicht: ein
+              animierter Halbkreis mit Wolken, in dem drei Zahlen stehen, die auch als drei
+              Zeilen dastehen koennten — auf dem Telefon 643 px am Ende einer langen Spalte.
+              AUSGEHAENGT, nicht versteckt: `hidden lg:block` haette die schwerste Karte der
+              Seite weiterhin auf jedem Telefon montiert.
+
+              Die Warnkarte bleibt, wo sie ist. Auf dieser Ansicht wird ihr Platz bei ruhiger
+              Lage zur Anzeige (`adWhenClear`) — sie steht hier also nie leer da. */}
           <motion.div variants={item} className="grid items-start gap-4 lg:grid-cols-2">
-            <SunriseSunsetCard />
-            {/* When there are no active warnings this severe-weather slot becomes an
-                ad (it sits beside the tall sunrise arc and is otherwise empty); falls
-                back to the all-clear card when ads are off/premium. */}
+            {grossAnsicht && <SunriseSunsetCard />}
             <AlertsCard adWhenClear />
           </motion.div>
           {/* Outdoor-conditions score + hourly suitability + activity / allergy advice
