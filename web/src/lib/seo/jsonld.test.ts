@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { jsonLdScript, webPageLd, datasetLd, breadcrumbLd } from "./jsonld";
+import { jsonLdScript, webPageLd, datasetLd, breadcrumbLd, placeLd, countryLd } from "./jsonld";
+import type { City } from "@/lib/world-cities";
 
 // jsonLdScript is the XSS boundary for every inline <script type="application/ld+json">
 // across the SEO pages (20+ call sites). It must escape "<" so a value (e.g. a city
@@ -137,5 +138,56 @@ describe("breadcrumbLd (city → region → city tier)", () => {
   it("keeps the English defaults when a caller passes no labels (en pages)", () => {
     const list = items(breadcrumbLd({ ...base }, "", {}));
     expect(list.map((i) => i.name)).toEqual(["Home", "Brazil", "Serra"]);
+  });
+});
+
+// The breadcrumb beside these nodes has been localized all along; the entity nodes were not.
+// Measured live on 04.09.2026 before the fix, /de/weather/austria/vienna served
+// BreadcrumbList "Wien" next to City.name "Vienna" and containedInPlace "Austria", under a
+// <title> reading "Wetter Wien" — one page making two different claims about one place.
+describe("placeLd / countryLd — the entity says what the page says", () => {
+  const city = (name: string, cc: string) =>
+    ({ name, countryCode: cc, slug: name.toLowerCase(), region: "", regionName: "",
+       lat: 48.2, lon: 16.4, pop: 1_900_000, timezone: "Europe/Vienna" }) as unknown as City;
+
+  it("names the city and its country in the page's language", () => {
+    const ld = placeLd(city("Vienna", "AT"), "", "de") as Record<string, Record<string, string> & string>;
+    expect(ld.name).toBe("Wien");
+    expect(ld.containedInPlace.name).toBe("Österreich");
+    // The stored name survives as alternateName — that is what keeps ONE entity findable
+    // across 34 twins once each twin claims its own `name`.
+    expect(ld.alternateName).toBe("Vienna");
+  });
+
+  it("does not leak a third language into the node", () => {
+    // The store holds "München", so the FRENCH and JAPANESE pages were emitting German.
+    // Neither the page language nor English — the one case no reader could explain.
+    const fr = placeLd(city("München", "DE"), "", "fr") as Record<string, string>;
+    expect(fr.name).toBe("Munich");
+    const ja = placeLd(city("München", "DE"), "", "ja") as Record<string, string>;
+    expect(ja.name).toBe("ミュンヘン");
+    expect(ja.name).not.toBe("München");
+  });
+
+  it("adds nothing where the localized name is the stored one", () => {
+    // An alternateName repeating `name` is dead weight in a node that ships twice per page
+    // (the <script> and the Next flight payload).
+    expect(placeLd(city("Berlin", "DE"), "", "de")).not.toHaveProperty("alternateName");
+    expect(countryLd("US", "", "en")).not.toHaveProperty("alternateName");
+  });
+
+  it("localizes the country page's own subject", () => {
+    const de = countryLd("CZ", "", "de") as Record<string, string>;
+    expect(de.name).toBe("Tschechien");
+    expect(de.alternateName).toBe("Czechia");
+  });
+
+  it("without a language behaves exactly as before", () => {
+    // `lang` is optional so any call site not passing it keeps its old output rather than
+    // breaking — this pins that promise.
+    const ld = placeLd(city("Vienna", "AT"), "") as Record<string, Record<string, string> & string>;
+    expect(ld.name).toBe("Vienna");
+    expect(ld.containedInPlace.name).toBe("Austria");
+    expect(ld).not.toHaveProperty("alternateName");
   });
 });

@@ -60,7 +60,7 @@ export function ClimateChangeFallback({ city, active, h1, lead, d = EN_DICT, lan
   // Same choice as projectionLd in lib/seo/climate-change.ts.
   const ld = jsonLdScript(
     base === null
-      ? [placeLd(city)]
+      ? [placeLd(city, "", lang)]
       : [
           trailLd([
             { name: d.nav.home, url: `${p}/` },
@@ -68,7 +68,7 @@ export function ClimateChangeFallback({ city, active, h1, lead, d = EN_DICT, lan
             { name: d.nav.climate, url: base },
             { name: navLabel(d, active), url: subHref(base, active) },
           ]),
-          placeLd(city),
+          placeLd(city, "", lang),
           webPageLd({ path: subHref(base, active), name: h1, description: lead, dateModified: new Date().toISOString(), inLanguage: lang }),
         ],
   );

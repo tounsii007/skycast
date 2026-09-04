@@ -164,7 +164,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
       { name: cityName, url: weatherHref },
       { name: ps(lang, "aqi.breadcrumb"), url: path },
     ]),
-    placeLd(city, prefix),
+    placeLd(city, prefix, lang),
     path ? webPageLd({ path, name: ps(lang, "aqi.h1", { city: cityLabel, country }), description: ps(lang, "aqi.metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: BCP47[lang] }) : null,
     // Dataset LD (parity with /climate) → Google Dataset Search eligibility + richer
     // structured data: the live EAQI plus the 24 h pollutant trend behind this page.

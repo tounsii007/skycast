@@ -94,7 +94,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   if (!lr) {
     const fbLd = jsonLdScript([
       trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: path }]),
-      placeLd(city, prefix),
+      placeLd(city, prefix, lang),
       webPageLd({ path, name: s("fallbackH1", { city: cityLoc }), description: s("metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     ]);
     return (
@@ -136,7 +136,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   ];
   const ld = jsonLdScript([
     trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: path }]),
-    placeLd(city, prefix),
+    placeLd(city, prefix, lang),
     webPageLd({ path, name: s("h1", { city: cityLoc }), description: s("metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     faqLd(faqs),
   ]);

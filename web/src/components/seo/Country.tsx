@@ -49,7 +49,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
       { name: country, url: `${prefix}/country/${cs}` },
     ]),
-    countryLd(countryCode, prefix),
+    countryLd(countryCode, prefix, lang),
     // ItemList of the country's cities — surfaces the city grid to crawlers + makes
     // the hub eligible for a richer result, instead of only a breadcrumb.
     itemListLd(

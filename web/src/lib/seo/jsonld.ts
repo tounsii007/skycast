@@ -6,6 +6,7 @@
 import { SITE_URL, SITE_NAME, SITE_CONTACT_EMAIL, SITE_SAME_AS } from "@/lib/site";
 import type { City } from "@/lib/world-cities";
 import { countryName, countrySlug, cityPath } from "./place-format";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { viewPath, type PlaceLike } from "./view-path";
 import { SEO_LANGS, LANGUAGE_CLAIM } from "./i18n-seo";
 
@@ -129,11 +130,16 @@ export function countryBreadcrumbLd(countryCode: string, prefix = "", labels?: P
   };
 }
 
-export function countryLd(countryCode: string, prefix = ""): object {
+export function countryLd(countryCode: string, prefix = "", lang?: string): object {
+  // "Wetter Tschechien" in the <title>, `Country.name: "Czechia"` in the graph below it. Same
+  // mismatch as placeLd, on the page whose ONLY subject is the country.
+  const en = countryName(countryCode);
+  const name = lang ? localizedCountry(countryCode, lang, en) : en;
   return {
     "@context": "https://schema.org",
     "@type": "Country",
-    name: countryName(countryCode),
+    name,
+    ...(name !== en ? { alternateName: en } : {}),
     url: `${SITE_URL}${prefix}/country/${countrySlug(countryCode)}`,
   };
 }
@@ -210,6 +216,8 @@ export function collectionPageLd(opts: { path: string; name: string; description
  *  placeLd it takes an explicit canonical path + schema.org @type, so the URL points at
  *  the leaf page itself rather than a /weather city path. */
 export function geoPlaceLd(opts: {
+  /** Seitensprache; ohne sie bleibt der Landesname englisch wie bisher. */
+  lang?: string;
   type?: string | string[];
   name: string;
   path: string;
@@ -231,21 +239,44 @@ export function geoPlaceLd(opts: {
     url: `${SITE_URL}${opts.path}`,
     geo: { "@type": "GeoCoordinates", latitude: opts.lat, longitude: opts.lon },
     address: { "@type": "PostalAddress", addressCountry: opts.countryCode },
-    containedInPlace: { "@type": "Country", name: countryName(opts.countryCode) },
+    // Derselbe Bruch wie in placeLd: das Land stand englisch in einem Knoten, dessen Seite
+    // es uebersetzt zeigt. `lang` ist optional, damit eine Aufrufstelle ohne Sprache genau
+    // das Alte liefert statt zu brechen.
+    containedInPlace: { "@type": "Country", name: opts.lang ? localizedCountry(opts.countryCode, opts.lang, countryName(opts.countryCode)) : countryName(opts.countryCode) },
     ...(opts.touristAttraction ? { isAccessibleForFree: true, publicAccess: true } : {}),
     ...(opts.touristType ? { touristType: opts.touristType } : {}),
   };
 }
 
-export function placeLd(city: City, prefix = ""): object {
+/**
+ * The city entity. `lang` decides which name it claims — and it has to, because the breadcrumb
+ * two nodes over has been localized all along.
+ *
+ * Measured live before the change, /de/weather/austria/vienna emitted
+ * `BreadcrumbList` … "Wien" next to `City.name: "Vienna"`, `containedInPlace: "Austria"`, under a
+ * <title> reading "Wetter Wien". Structured data is read as a claim about the page, so the two
+ * nodes contradicted each other on every one of the 34 twins.
+ *
+ * `city.name` is not even reliably English: it is whatever the store holds, so Munich ships as
+ * "München" — and that German string was going out on the FRENCH and JAPANESE pages too.
+ *
+ * The stored name stays as `alternateName`, which is what keeps one entity findable across the
+ * twins (the same reason airportLd keeps its canonical `name`). Here the localized form CAN take
+ * `name`: a city needs no category word, so "Wien" is simply what the place is called in German —
+ * unlike an airport, where the localized proper name alone would name the city, not the field.
+ */
+export function placeLd(city: City, prefix = "", lang?: string): object {
+  const name = lang ? localizedCity(city.name, lang, city.countryCode) : city.name;
+  const country = countryName(city.countryCode);
   return {
     "@context": "https://schema.org",
     "@type": "City",
-    name: city.name,
+    name,
+    ...(name !== city.name ? { alternateName: city.name } : {}),
     url: `${SITE_URL}${prefix}${cityPath(city)}`,
     geo: { "@type": "GeoCoordinates", latitude: city.lat, longitude: city.lon },
     address: { "@type": "PostalAddress", addressCountry: city.countryCode },
-    containedInPlace: { "@type": "Country", name: countryName(city.countryCode) },
+    containedInPlace: { "@type": "Country", name: lang ? localizedCountry(city.countryCode, lang, country) : country },
   };
 }
 
@@ -590,6 +621,8 @@ const COUNTRY_CURRENCY: Record<string, string> = {
 const currencyOf = (cc: string): string => COUNTRY_CURRENCY[cc?.toUpperCase()] ?? "EUR";
 
 export function eventGraphLd(opts: {
+  /** Seitensprache; ohne sie bleibt der Landesname englisch wie bisher. */
+  lang?: string;
   path: string;
   eventType: "Festival" | "SportsEvent" | "Event";
   eventName: string;
@@ -651,7 +684,10 @@ export function eventGraphLd(opts: {
       addressCountry: opts.countryCode,
     },
     geo: { "@type": "GeoCoordinates", latitude: opts.lat, longitude: opts.lon },
-    containedInPlace: { "@type": "Country", name: countryName(opts.countryCode) },
+    // Derselbe Bruch wie in placeLd: das Land stand englisch in einem Knoten, dessen Seite
+    // es uebersetzt zeigt. `lang` ist optional, damit eine Aufrufstelle ohne Sprache genau
+    // das Alte liefert statt zu brechen.
+    containedInPlace: { "@type": "Country", name: opts.lang ? localizedCountry(opts.countryCode, opts.lang, countryName(opts.countryCode)) : countryName(opts.countryCode) },
   };
 
   const eventNode = {

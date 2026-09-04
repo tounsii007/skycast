@@ -222,7 +222,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
               ],
         )
       : null,
-    placeLd(city, prefix),
+    placeLd(city, prefix, lang),
     basePath ? webPageLd({ path: basePath, name: river ? pv("h1River", { river: cityName }) : pv("h1", { city: cityName, country }), description: pv("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
     basePath
       ? datasetLd({

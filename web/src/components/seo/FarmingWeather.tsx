@@ -130,7 +130,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
       { name: cityName, url: weatherHref },
       { name: p("breadcrumb"), url: path },
     ]),
-    placeLd(city, prefix),
+    placeLd(city, prefix, lang),
     path ? webPageLd({ path, name: p("h1", { city: cityLabel, country }), description: p("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
     path ? datasetLd({
       name: p("metaTitle", { city: cityLabel }),

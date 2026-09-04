@@ -85,7 +85,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
   if (!hasRecent && !year) {
     const fbLd = jsonLdScript([
       trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: histPrefixPath }]),
-      placeLd(city, prefix),
+      placeLd(city, prefix, lang),
       webPageLd({ path: histPrefixPath, name: s("fallbackH1", { city: cityLoc }), description: s("metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     ]);
     return (
@@ -145,7 +145,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
 
   const ld = jsonLdScript([
     trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: histPrefixPath }]),
-    placeLd(city, prefix),
+    placeLd(city, prefix, lang),
     webPageLd({ path: histPrefixPath, name: s("h1", { city: cityLoc }), description: s("metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     datasetLd({
       name: s("metaTitle", { city: cityLoc }),

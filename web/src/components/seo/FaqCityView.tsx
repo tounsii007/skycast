@@ -70,7 +70,7 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
   if (!fc || !hasForecastData(fc)) {
     const fbLd = jsonLdScript([
       trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: faqPath }]),
-      placeLd(city, prefix),
+      placeLd(city, prefix, lang),
       webPageLd({ path: faqPath, name: s("fallbackH1", { city: cityLoc }), description: s("metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     ]);
     return (
@@ -88,7 +88,7 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
   const faqContext = cityVerticalContext("faq", lang, city);
   const ld = jsonLdScript([
     trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: faqPath }]),
-    placeLd(city, prefix),
+    placeLd(city, prefix, lang),
     webPageLd({ path: faqPath, name: s("h1", { city: cityLoc }), description: s("metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     faqLd(faqs),
   ]);

@@ -262,7 +262,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   if (!clim || !hasClimateData(clim)) {
     const fbLd = jsonLdScript([
       trailLd([{ name: t("crumbHome"), url: prefix || "/" }, { name: hubStrings(lang)("bt.crumb"), url: `${prefix}/best-time-to-visit` }, { name: t("crumb", { name: p.name }), url: `${prefix}/best-time-to-visit/${p.slug}` }]),
-      geoPlaceLd({ type: "City", name: p.name, path: `/best-time-to-visit/${p.slug}`, lat: p.lat, lon: p.lon, countryCode: p.countryCode }),
+      geoPlaceLd({ type: "City", name: p.name, path: `/best-time-to-visit/${p.slug}`, lat: p.lat, lon: p.lon, countryCode: p.countryCode, lang }),
       webPageLd({ path: `${prefix}/best-time-to-visit/${p.slug}`, name: t("h1", { name: p.name }), description: t("metaDesc", { name: p.name }), dateModified: new Date().toISOString(), inLanguage: lang }),
     ]);
     // GRACEFUL DEGRADATION: climate normals (ERA5) are momentarily unavailable (e.g. the archive's
@@ -368,7 +368,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   ];
   const ld = jsonLdScript([
     trailLd([{ name: t("crumbHome"), url: prefix || "/" }, { name: hubStrings(lang)("bt.crumb"), url: `${prefix}/best-time-to-visit` }, { name: t("crumb", { name: p.name }), url: `${prefix}/best-time-to-visit/${p.slug}` }]),
-    geoPlaceLd({ type: "City", name: p.name, path: `/best-time-to-visit/${p.slug}`, lat: p.lat, lon: p.lon, countryCode: p.countryCode }),
+    geoPlaceLd({ type: "City", name: p.name, path: `/best-time-to-visit/${p.slug}`, lat: p.lat, lon: p.lon, countryCode: p.countryCode, lang }),
     webPageLd({ path: `${prefix}/best-time-to-visit/${p.slug}`, name: t("h1", { name: p.name }), description: t("metaDesc", { name: p.name }), dateModified: new Date().toISOString(), inLanguage: lang, speakable: ["[data-speakable]"], primaryImage: { url: ogCityImage(p.name, p.isCountry ? "" : localizedCountry(p.countryCode, lang), lang, undefined, { kind: "besttime", cc: p.countryCode })[0].url, caption: t("h1", { name: p.name }), width: 1200, height: 630 } }),
     faqLd(faqs),
   ]);

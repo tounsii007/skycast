@@ -190,7 +190,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     };
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([breadcrumbLd(city, weatherPrefix, crumbLabels), placeLd(city, weatherPrefix)]) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([breadcrumbLd(city, weatherPrefix, crumbLabels), placeLd(city, weatherPrefix, lang)]) }} />
         <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t.h1(cityLabel, countryLoc)}</h1>
         <CityWeatherFallback lat={city.lat} lon={city.lon} lang={lang} bcp={bcp} labels={fbLabels} />
       </div>
@@ -475,7 +475,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const updatedIso = new Date().toISOString(); // ISR render/revalidation time
   const ld = jsonLdScript([
     breadcrumbLd(city, weatherPrefix, crumbLabels),
-    placeLd(city, weatherPrefix),
+    placeLd(city, weatherPrefix, lang),
     webPageLd({
       path: weatherHref,
       name: t.h1(cityLabel, countryLoc),
@@ -721,7 +721,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         ];
     const vLd = jsonLdScript([
       breadcrumbLd(city, weatherPrefix, crumbLabels),
-      placeLd(city, weatherPrefix),
+      placeLd(city, weatherPrefix, lang),
       webPageLd({ path: `${weatherHref}/${variant}`, name: vH1 ?? t.h1(cityLoc, countryLoc), description: vLead ?? summary, dateModified: updatedIso, inLanguage: bcp, speakable: ["[data-speakable]"] }),
       faqLd(vFaqs),
     ]);

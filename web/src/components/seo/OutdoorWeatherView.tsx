@@ -104,7 +104,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   if (!fc || !hasForecastData(fc)) {
     const fbLd = jsonLdScript([
       trailLd([{ name: p("outdoor.home"), url: prefix || "/" }, { name: cityName, url: `${prefix}${basePath}` }, { name: p("outdoor.crumb"), url: `${prefix}${outdoorPath}` }]),
-      placeLd(city),
+      placeLd(city, "", lang),
       webPageLd({ path: `${prefix}${outdoorPath}`, name: p("outdoor.h1Fallback", { city: cityLabel, country }), description: p("outdoor.metaDesc", { city: cityName, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     ]);
     return (
@@ -170,7 +170,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   ];
   const ld = jsonLdScript([
     trailLd([{ name: p("outdoor.home"), url: prefix || "/" }, { name: cityName, url: `${prefix}${basePath}` }, { name: p("outdoor.crumb"), url: `${prefix}${outdoorPath}` }]),
-    placeLd(city),
+    placeLd(city, "", lang),
     webPageLd({ path: `${prefix}${outdoorPath}`, name: p("outdoor.h1", { city: cityLabel, country }), description: p("outdoor.metaDesc", { city: cityName, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     // Dataset LD for the per-activity suitability scores this page renders — the structured-data
     // gap that held it below its sibling per-city views (climate/air-quality all ship Dataset).

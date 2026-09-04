@@ -240,7 +240,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
       { name: cityName, url: weatherHref },
       { name: ps(lang, "pollen.breadcrumb"), url: path },
     ]),
-    placeLd(city, prefix),
+    placeLd(city, prefix, lang),
     path ? webPageLd({ path, name: ps(lang, "pollen.h1", { city: cityLabel, country }), description: ps(lang, "pollen.metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: BCP47[lang] }) : null,
     // Dataset LD (parity with /climate) — only when real pollen data exists (outside
     // CAMS-Europe the page is noindexed, so no empty dataset is ever claimed).

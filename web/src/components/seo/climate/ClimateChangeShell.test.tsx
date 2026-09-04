@@ -15,7 +15,12 @@ import { CLIMATE_SUBPAGES, type SubSeg } from "@/lib/seo/climate-change";
 // München: store slug "munich", slugify(name) "munchen". A city whose two spellings agree cannot
 // tell the two rules apart, which is why the fixture is an exonym city.
 
-vi.mock("@/lib/place-i18n", () => ({ localizedCity: (n: string) => n }));
+// placeLd localizes the country too, so the stub has to answer for BOTH — a partial mock of a
+// module the code under test grew a new import from fails at the call, not at the import.
+vi.mock("@/lib/place-i18n", () => ({
+  localizedCity: (n: string) => n,
+  localizedCountry: (_cc: string, _l: string, fallback = "") => fallback,
+}));
 vi.mock("@/components/seo/SetPagePlace", () => ({ SetPagePlace: () => null }));
 vi.mock("@/components/seo/FaqList", () => ({ FaqList: () => null }));
 vi.mock("@/components/ads", () => ({ AdBanner: () => null, AdInArticle: () => null, AdMobileBanner: () => null }));

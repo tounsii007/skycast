@@ -155,10 +155,10 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
   // Place and FAQ carry no path, so those two still go out and the page is never SEO-empty.
   const ld = jsonLdScript(
     selfHref === null
-      ? [placeLd(city, prefix), faqLd(faqs)]
+      ? [placeLd(city, prefix, lang), faqLd(faqs)]
       : [
           trailLd([{ name: home, url: `${prefix}/` }, { name: cityLoc, url: cityHref }, { name: t.crumb, url: selfHref }]),
-          placeLd(city, prefix),
+          placeLd(city, prefix, lang),
           webPageLd({ path: selfHref, name: fillCr(t.h1, { city: cityLoc, country }), description: fillCr(t.metaDesc, { city: cityLoc, country }), dateModified, inLanguage: inLang(lang) }),
           datasetLd({
             name: fillCr(t.metaTitle, { city: cityLoc }),
@@ -297,10 +297,10 @@ export function ClimateRiskFallback({ city, lang = "en" }: { city: City; /** No 
   const climateHref = viewPagePath("climate", city, prefix);
   const fbLd = jsonLdScript(
     selfHref === null
-      ? [placeLd(city, prefix)]
+      ? [placeLd(city, prefix, lang)]
       : [
           trailLd([{ name: home, url: `${prefix}/` }, { name: cityLoc, url: cityHref }, { name: t.crumb, url: selfHref }]),
-          placeLd(city, prefix),
+          placeLd(city, prefix, lang),
           webPageLd({ path: selfHref, name: fillCr(t.h1, { city: cityLoc, country }), description: fillCr(t.metaDesc, { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: inLang(lang) }),
         ],
   );

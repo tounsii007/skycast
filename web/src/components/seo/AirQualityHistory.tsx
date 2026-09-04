@@ -158,7 +158,7 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
       { name: cityName, url: weatherHref },
       { name: aht(lang, "breadcrumb"), url: path },
     ]),
-    placeLd(city, prefix),
+    placeLd(city, prefix, lang),
     path ? webPageLd({ path, name: aht(lang, "h1", { city: cityLabel, country }), description: aht(lang, "metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
     path ? datasetLd({
       name: aht(lang, "metaTitle", { city: cityLabel }),
