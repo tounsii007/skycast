@@ -19,30 +19,42 @@ export function TenDay() {
   const { units } = useLocation();
   const { t, tag, code } = useLocale();
   const [expanded, setExpanded] = useState<number | null>(null);
-  // DREI Tage zuerst, der Rest auf Wunsch. Die volle Liste war mit 16 Zeilen der laengste
-  // Block der Uebersicht (auf dem Telefon 970 px gemessen, 04.09.2026) — und die Tage 8 bis 16
-  // sind die, deren Prognose am wenigsten traegt. Heute, morgen und uebermorgen beantworten
-  // die Frage, mit der jemand herkommt; wer weiter schauen will, klickt einmal.
-  const [alleTage, setAlleTage] = useState(false);
 
   if (loading || !forecast) {
     return <TenDaySkeleton />;
   }
 
-  const alleDaily = forecast.daily;
-  const days = alleTage ? alleDaily : alleDaily.slice(0, 3);
-  const weitere = alleDaily.length - days.length;
-  // Skala ueber ALLE Tage, nicht nur die sichtbaren — sonst veraendern die Balken beim
-  // Aufklappen ihre Laenge, obwohl sich die Werte nicht geaendert haben.
-  const weekMin = Math.min(...alleDaily.map((d) => d.tempMin));
-  const weekMax = Math.max(...alleDaily.map((d) => d.tempMax));
+  // DREI Tage, und HEUTE ist keiner davon. Die Liste hiess "16-Tage-Vorhersage" und war mit
+  // 16 Zeilen der laengste Block der Uebersicht (auf dem Telefon 970 px gemessen,
+  // 04.09.2026); die Tage 8 bis 16 sind zugleich die, deren Prognose am wenigsten traegt.
+  //
+  // Heute faellt weg, weil es ueber dieser Karte schon dreimal steht: im Kopfbereich mit
+  // Zustand, Gefuehlt und Tageshoch/-tief, in "HEUTE" und in der Stundenprognose. Eine vierte
+  // Zeile mit denselben zwei Zahlen ist keine Vorhersage, sondern eine Wiederholung. Was diese
+  // Karte als Einzige beantwortet, faengt bei morgen an.
+  const TAGE = 3;
+  const days = forecast.daily.slice(1, 1 + TAGE);
+  if (days.length === 0) return null;
+  // Skala ueber die gezeigten Tage. Frueher lief sie ueber alle 16, damit die Balken beim
+  // Aufklappen nicht ihre Laenge aenderten — aufgeklappt wird hier nichts mehr, und drei Tage
+  // gegen eine 16-Tage-Spanne gemessen ergaben drei fast gleich kurze Striche.
+  const weekMin = Math.min(...days.map((d) => d.tempMin));
+  const weekMax = Math.max(...days.map((d) => d.tempMax));
   const span = weekMax - weekMin || 1;
-  const nowTemp = forecast.current.temperature;
   const spd = speedUnit(units, code);
   // Localized "Tomorrow" / "Today" via the Intl relative-time vocabulary —
   // no extra translation keys, correct in every one of the 29 locales.
   const rtf = new Intl.RelativeTimeFormat(tag, { numeric: "auto" });
   const cap = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+  // "3 Tage" in der Sprache des Lesers — aus dem CLDR-Vorrat, nicht aus einer Uebersetzung.
+  // Der alte Schluessel trug die Zahl im Satz ("16-Tage-Vorhersage", "Previsions sur 16
+  // jours"), und die 16 gegen eine 3 zu tauschen waere in mehreren Sprachen falsch gewesen:
+  // Russisch verlangt "3 dnja" statt "dnej", Tschechisch "3 dny" statt "dni", Arabisch die
+  // Pluralform statt der Zaehlform. Intl kennt diese Formen; sie sind in Node und Chrome
+  // zeichengleich (ueber 15 Sprachen geprueft), hydratisieren also ohne Abweichung. Das Wort
+  // davor kommt aus dem vorhandenen `nav.outlookShort` — dieselbe Bauart wie
+  // "WETTERSTATISTIK · 11 TAGE" eine Karte weiter.
+  const tageLabel = new Intl.NumberFormat(tag, { style: "unit", unit: "day", unitDisplay: "long" }).format(TAGE);
 
   // Location-local clock for sunrise/sunset, correct across viewer zones (fmtZoned
   // renders naive-local Open-Meteo strings verbatim, met.no UTC-Z in the place zone).
@@ -57,27 +69,24 @@ export function TenDay() {
   return (
     <GlassCard edge="ring">
       <div className="flex items-center justify-between">
-        <CardLabel>{t("sec.fifteenDay")}</CardLabel>
+        <CardLabel>{t("nav.outlookShort")} · {tageLabel}</CardLabel>
         <span className="tnum text-xs text-ink-dim">
           {fmtTemp(weekMin, units, true, tag)} · <span className={hotCls("", weekMax)} style={hotStyle(weekMax)}>{fmtTemp(weekMax, units, true, tag)}</span>
         </span>
       </div>
       <div className="@container mt-2 flex flex-col">
         {days.map((d, i) => {
-          const isToday = i === 0;
           const open = expanded === i;
           // d.date is a date-only LOCAL day ("2026-06-21"); fmtZoned pins it to UTC
           // so the weekday/date never slips a day with the viewer's browser zone.
-          const name = isToday
-            ? t("lbl.today")
-            : i === 1
-              ? cap(rtf.format(1, "day"))
-              : fmtZoned(d.date, tag, { weekday: "short" }, forecast.timezone);
+          // Zeile 0 ist MORGEN — ein Wort, das jede Sprache hat. Fuer die beiden danach steht
+          // der Wochentag: "in 2 Tagen" waere im Englischen ("in 2 days") eine Rechenaufgabe
+          // statt einer Ueberschrift, "Sa" ist ueberall sofort da.
+          const name = i === 0
+            ? cap(rtf.format(1, "day"))
+            : fmtZoned(d.date, tag, { weekday: "short" }, forecast.timezone);
           const left = ((d.tempMin - weekMin) / span) * 100;
           const width = ((d.tempMax - d.tempMin) / span) * 100;
-          const nowFrac = isToday && d.tempMax > d.tempMin
-            ? Math.max(0, Math.min(1, (nowTemp - d.tempMin) / (d.tempMax - d.tempMin)))
-            : null;
           return (
             <div key={d.date} className="border-t border-white/[0.04] first:border-t-0">
               <motion.button
@@ -95,7 +104,7 @@ export function TenDay() {
                 className="grid w-full grid-cols-[minmax(96px,1.2fr)_26px_38px_minmax(0,2fr)_auto] items-center gap-2 rounded-xl py-2.5 text-start transition hover:bg-veil sm:gap-3"
               >
                 <div className="min-w-0">
-                  <div className={`text-sm font-medium ${isToday ? "text-brand" : "text-ink"}`}>{name}</div>
+                  <div className={`text-sm font-medium ${i === 0 ? "text-brand" : "text-ink"}`}>{name}</div>
                   {/* Datum UND Zustand. Der Zustand hing bisher allein am Hover-Tip ueber dem
                       Symbol — auf einem Telefon gibt es kein Hover, dort war er nur durch
                       Aufklappen der Zeile zu erreichen. Ein Wettersymbol allein unterscheidet
@@ -129,15 +138,12 @@ export function TenDay() {
                         left: `${left}%`,
                         width: `${Math.max(width, 6)}%`,
                         background: `linear-gradient(90deg, ${tempColor(d.tempMin)}, ${tempColor(d.tempMax)})`,
-                        boxShadow: isToday ? `0 0 10px ${tempColor(d.tempMax)}66` : undefined,
+                        // Der helle Rand hebt die naechste Zeile heraus — frueher war das
+                        // "heute". Der Punkt fuer die AKTUELLE Temperatur ist mit der
+                        // Heute-Zeile weggefallen; er hatte nur dort einen Ort.
+                        boxShadow: i === 0 ? `0 0 10px ${tempColor(d.tempMax)}66` : undefined,
                       }}
                     />
-                    {nowFrac !== null && (
-                      <div
-                        className="absolute top-1/2 size-2.5 -translate-y-1/2 rounded-full border-2 bg-white"
-                        style={{ left: `calc(${left + width * nowFrac}% - 5px)`, borderColor: tempColor(nowTemp) }}
-                      />
-                    )}
                   </div>
                   <span className={hotCls("tnum w-7 shrink-0 text-xs font-medium text-ink", d.tempMax)} style={hotStyle(d.tempMax)}>{fmtTemp(d.tempMax, units, true, tag)}</span>
                   {/* Warmer / cooler than the previous day — a glanceable trend
@@ -185,26 +191,21 @@ export function TenDay() {
           );
         })}
       </div>
-      {weitere > 0 || alleTage ? (
-        <button
-          type="button"
-          onClick={() => setAlleTage((v) => !v)}
-          aria-expanded={alleTage}
-          className="mt-2 inline-flex min-h-9 items-center gap-1.5 self-start rounded-xl bg-veil px-3 text-xs font-medium text-ink-soft transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 pointer-coarse:min-h-11"
-        >
-          <ChevronDown className={`size-3.5 transition-transform${alleTage ? " rotate-180" : ""}`} aria-hidden="true" />
-          {alleTage ? t("act.close") : t("nav.more")}
-        </button>
-      ) : null}
+      {/* KEIN "Mehr"-Knopf mehr. Er klappte die restlichen dreizehn Tage auf — die Karte
+          heisst jetzt nach dem, was sie zeigt, und die lange Fassung steht als
+          Langfrist-Vorhersage in der Navigation. */}
     </GlassCard>
   );
 }
 
 // Loading placeholder that mirrors the LOADED card's geometry EXACTLY — same GlassCard, same header,
-// and 15 collapsed rows with the same grid + `py-2.5` height. The old flat `h-[420px]` skeleton was
-// ~320px shorter than the real ~15×~48px card, so the data swap grew the card and shoved every
-// sibling down — the single biggest homepage CLS source (Lighthouse attributed ~0.234 of 0.24 to
-// this "16-day forecast" grid). Matching the height collapses that shift to ~0.
+// and the SAME NUMBER of collapsed rows with the same grid + `py-2.5` height. The old flat
+// `h-[420px]` skeleton was ~320px shorter than the real card, so the data swap grew the card and
+// shoved every sibling down — the single biggest homepage CLS source (Lighthouse attributed ~0.234
+// of 0.24 to this grid). Matching the height collapses that shift to ~0.
+//
+// DIE ZAHL MUSS MITWANDERN. Seit die Karte drei Tage zeigt statt sechzehn, stand hier ein Skelett
+// aus 15 Zeilen vor einer Karte aus dreien — dieselbe Verschiebung wie damals, nur andersherum.
 function TenDaySkeleton() {
   return (
     <GlassCard edge="ring">
@@ -213,7 +214,7 @@ function TenDaySkeleton() {
         <Skeleton className="h-3 w-20 rounded" />
       </div>
       <div className="mt-2 flex flex-col">
-        {Array.from({ length: 15 }).map((_, i) => (
+        {Array.from({ length: 3 }).map((_, i) => (
           <div key={i} className="border-t border-white/[0.04] first:border-t-0">
             <div className="grid w-full grid-cols-[54px_26px_38px_minmax(0,1fr)_auto] items-center gap-2 py-2.5 sm:gap-3">
               <div>
