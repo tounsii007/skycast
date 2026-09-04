@@ -261,7 +261,12 @@ interface AirportLike {
 
 /** The airport trail. `prefix` matters as much as the labels: without it every /<lang>/ twin
  *  pointed its rungs at the ENGLISH home/country/airport pages, i.e. away from its own canonical. */
-export function airportBreadcrumbLd(a: AirportLike, prefix = "", labels?: Pick<CrumbLabels, "home" | "country">): object {
+export function airportBreadcrumbLd(
+  a: AirportLike,
+  prefix = "",
+  labels?: Pick<CrumbLabels, "home" | "country">,
+  localizedName?: string,
+): object {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -270,7 +275,12 @@ export function airportBreadcrumbLd(a: AirportLike, prefix = "", labels?: Pick<C
       { "@type": "ListItem", position: 2, name: labels?.country ?? countryName(a.countryCode), item: `${SITE_URL}${prefix}/country/${countrySlug(a.countryCode)}` },
       // Name + IATA code: a proper noun plus an ISO code reads correctly in every language,
       // where "… Airport" left an English word in the middle of a localized trail.
-      { "@type": "ListItem", position: 3, name: `${a.name} (${a.iata})`, item: `${SITE_URL}${prefix}/airport-weather/${a.iata.toLowerCase()}` },
+      //
+      // The proper noun itself has to be the localized one, though. Rungs 1 and 2 above take
+      // their labels from the page, so a hardcoded `a.name` made THIS node say "Home → Germany"
+      // in German and "Munich" in English within the same trail — the one rung a reader compares
+      // against the visible breadcrumb.
+      { "@type": "ListItem", position: 3, name: `${localizedName || a.name} (${a.iata})`, item: `${SITE_URL}${prefix}/airport-weather/${a.iata.toLowerCase()}` },
     ],
   };
 }
@@ -284,7 +294,11 @@ const LD_NOUN: Record<string, string> = {
   sea: "Seaplane Base",
 };
 
-export function airportLd(a: AirportLike): object {
+/**
+ * @param localizedName the airport's proper name AS THE PAGE RENDERS IT — the same string the
+ *   heading interpolates. Omitted or equal to the English one, nothing is emitted.
+ */
+export function airportLd(a: AirportLike, localizedName?: string): object {
   // `name: "${a.name} Airport"` was hardcoded, so QIZ told Google "Bizerte Sidi Ahmed Airport"
   // in machine-readable form on all 34 twins — a plainer false statement than the heading ever
   // made, because structured data is read as a claim about the entity itself.
@@ -298,6 +312,22 @@ export function airportLd(a: AirportLike): object {
     "@context": "https://schema.org",
     "@type": isAirport ? "Airport" : "Place",
     name,
+    // The German page reads "Flughafen München" everywhere a human looks, while this node said
+    // "Munich Airport" — structured data is supposed to describe what the page shows, and a
+    // reader comparing the two sees a contradiction.
+    //
+    // It is `alternateName` and not `name` for the reason the LD_NOUN comment above states: the
+    // node describes the ENTITY, and 34 twins claiming 34 different names is worse than one
+    // English name. The localized form belongs here, where schema.org puts exactly this — a
+    // further name the same thing is known by.
+    //
+    // Why not a fully localized `name`: there is no verifiable source for one. The category word
+    // ("Flughafen", "Havalimanı", "空港") exists ONLY inside sentence templates, and deriving it
+    // from the h1 was measured and does not work — 30 of 33 languages yield a fragment carrying
+    // the word for weather ("Wetter des Flughafens {airport}", "Meteorologia de l'aeroport
+    // {airport}"), and ja/zh write the brackets full-width so the split misses entirely. The
+    // localized PROPER name alone would be worse still: "München" names the city, not the field.
+    ...(localizedName && localizedName !== a.name ? { alternateName: localizedName } : {}),
     ...(isAirport
       ? { iataCode: a.iata }
       : { identifier: { "@type": "PropertyValue", propertyID: "IATA", value: a.iata } }),

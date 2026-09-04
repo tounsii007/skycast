@@ -2,7 +2,8 @@ import { describe, it, expect } from "vitest";
 import RAW from "@/lib/airports.json";
 import { airportByIata, airportsOf, nearbyAirports, allAirports, allAirportPaths, type AirportKind } from "./airports";
 import { AIRPORT_EN, apKindStr, airportKindLabel, KIND_KEYS, NOUN_KINDS } from "./airport-locales";
-import { airportLd } from "./jsonld";
+import { airportLd, airportBreadcrumbLd } from "./jsonld";
+import { localizedAirportName } from "./airport-label";
 import { isTitleKey, isDescriptionKey } from "./title-clamp";
 import { AIRPORT_ALIAS } from "./airport-alias";
 import { AIRPORT_LOCALES } from "./airport-locales-data";
@@ -198,6 +199,36 @@ describe("airport kinds — the machine-readable claim", () => {
       expect(ld["@type"], code).toBe("Airport");
       expect(ld.iataCode, code).toBe(code.toUpperCase());
     }
+  });
+
+  it("carries the name the page shows, without giving up the one the entity is filed under", () => {
+    // The German /de/airport-weather/muc reads "Flughafen München" in the title, the heading and
+    // the breadcrumb — and its structured data said "Munich Airport", twice. Structured data is
+    // read as a claim about the page, so the two contradicted each other.
+    const muc = airportByIata("muc")!;
+    const de = localizedAirportName(muc.name, "de", muc.countryCode);
+    expect(de, "the German name has to differ, or this test proves nothing").not.toBe(muc.name);
+
+    const ld = airportLd(muc, de) as Record<string, string>;
+    expect(ld.alternateName).toBe(de);
+    // …and `name` stays the one form all 34 twins agree on. Localizing IT would trade one
+    // mismatch for 34 entities, which is what the LD_NOUN comment in jsonld.ts guards against.
+    expect(ld.name).toBe((airportLd(muc) as Record<string, string>).name);
+    expect(ld.name).not.toBe(de);
+
+    // Rung 3 of the trail is the one a reader compares against the visible breadcrumb.
+    const crumb = airportBreadcrumbLd(muc, "/de", { home: "Startseite", country: "Deutschland" }, de) as
+      { itemListElement: Array<{ name: string }> };
+    expect(crumb.itemListElement[2].name).toBe(`${de} (MUC)`);
+  });
+
+  it("stays silent where the localized name is the English one", () => {
+    // An alternateName that repeats `name` is noise in every payload it rides along in. Frankfurt
+    // is spelled the same in both, so nothing should be emitted for it.
+    const fra = airportByIata("fra")!;
+    const same = localizedAirportName(fra.name, "en", fra.countryCode);
+    expect(airportLd(fra, same)).not.toHaveProperty("alternateName");
+    expect(airportLd(fra)).not.toHaveProperty("alternateName");
   });
 
   it("names heliports and seaplane bases for what they are", () => {

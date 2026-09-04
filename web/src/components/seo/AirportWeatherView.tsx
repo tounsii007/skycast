@@ -26,7 +26,7 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { apKindStr, airportKindLabel, hasAirportLocale } from "@/lib/seo/airport-locales";
 import { AIRPORT_ALIAS } from "@/lib/seo/airport-alias";
 import { airportProfile } from "@/lib/seo/airport-profiles";
-import { airportLabel } from "@/lib/seo/airport-label";
+import { airportLabel, localizedAirportName } from "@/lib/seo/airport-label";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { airportLd, airportBreadcrumbLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
@@ -123,7 +123,8 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
   const fc = await getForecastCached(a.lat, a.lon, await timezoneForCoords(a.lat, a.lon));
 
   if (!fc || !hasForecastData(fc)) {
-    const ld = jsonLdScript([airportBreadcrumbLd(a, prefix, { home: s("home"), country }), airportLd(a)]);
+    const apName = localizedAirportName(a.name, lang, a.countryCode);
+    const ld = jsonLdScript([airportBreadcrumbLd(a, prefix, { home: s("home"), country }, apName), airportLd(a, apName)]);
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
         <SetPagePlace name={`${label} (${a.iata})`} countryCode={a.countryCode} />
@@ -199,8 +200,8 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
     { q: s("faqMetarQ"), a: s("faqMetarA") },
   ];
   const ldFull = jsonLdScript([
-    airportBreadcrumbLd(a, prefix, { home: s("home"), country }),
-    airportLd(a),
+    airportBreadcrumbLd(a, prefix, { home: s("home"), country }, localizedAirportName(a.name, lang, a.countryCode)),
+    airportLd(a, localizedAirportName(a.name, lang, a.countryCode)),
     // Was the English literal on every twin; s("h1") is the SAME string the <h1> renders.
     webPageLd({ path: apath, name: s("h1", { airport: label, iata: a.iata }), description: s("metaDesc", { airport: label, iata: a.iata, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     faqLd(faqs),
