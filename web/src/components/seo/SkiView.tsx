@@ -35,6 +35,7 @@ import { AltitudeProfile } from "@/components/seo/AltitudeProfile";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { AdInArticle, AdBanner, AdMobileBanner } from "@/components/ads";
+import { countryLabel } from "@/lib/seo/ld-place-labels";
 
 const round = (n: number) => Math.round(n);
 const clamp = (n: number) => Math.max(0, Math.min(100, n));
@@ -172,7 +173,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   const pageDesc = r.blurb ? `${locBlurb} — ${metaDescription}` : metaDescription;
   const ld = jsonLdScript([
     trailLd([{ name: t("crumbHome"), url: prefix || "/" }, { name: hubStrings(lang)("ski.crumb"), url: `${prefix}/ski-weather` }, { name: t("crumb", { name }), url: `${prefix}/ski-weather/${slug}` }]),
-    geoPlaceLd({ type: ["SkiResort", "SportsActivityLocation", "TouristAttraction"], name, path: `/ski-weather/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode, lang, description: placeDesc, touristAttraction: true }),
+    geoPlaceLd({ type: ["SkiResort", "SportsActivityLocation", "TouristAttraction"], name, path: `/ski-weather/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode, countryLabel: countryLabel(r.countryCode, lang), description: placeDesc, touristAttraction: true }),
     webPageLd({ path: `${prefix}/ski-weather/${slug}`, name: t("h1", { name }), description: pageDesc, dateModified: new Date().toISOString(), inLanguage: lang, speakable: ["[data-speakable]"], primaryImage: { url: ogCityImage(name, country, lang, undefined, { kind: "ski", cc: r.countryCode })[0].url, caption: t("h1", { name }), width: 1200, height: 630 } }),
     faqLd(faqs),
   ]);

@@ -27,6 +27,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
 import { HoverTip } from "@/components/ui/chart-tooltip";
+import { placeLabels } from "@/lib/seo/ld-place-labels";
 
 const signed = (n: number, digits = 0) => `${n >= 0 ? "+" : "−"}${Math.abs(n).toFixed(digits)}`;
 const inLang = (lang: string) => (BCP47 as Record<string, string>)[lang] ?? lang ?? "en";
@@ -155,10 +156,10 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
   // Place and FAQ carry no path, so those two still go out and the page is never SEO-empty.
   const ld = jsonLdScript(
     selfHref === null
-      ? [placeLd(city, prefix, lang), faqLd(faqs)]
+      ? [placeLd(city, prefix, placeLabels(city, lang)), faqLd(faqs)]
       : [
           trailLd([{ name: home, url: `${prefix}/` }, { name: cityLoc, url: cityHref }, { name: t.crumb, url: selfHref }]),
-          placeLd(city, prefix, lang),
+          placeLd(city, prefix, placeLabels(city, lang)),
           webPageLd({ path: selfHref, name: fillCr(t.h1, { city: cityLoc, country }), description: fillCr(t.metaDesc, { city: cityLoc, country }), dateModified, inLanguage: inLang(lang) }),
           datasetLd({
             name: fillCr(t.metaTitle, { city: cityLoc }),
@@ -297,10 +298,10 @@ export function ClimateRiskFallback({ city, lang = "en" }: { city: City; /** No 
   const climateHref = viewPagePath("climate", city, prefix);
   const fbLd = jsonLdScript(
     selfHref === null
-      ? [placeLd(city, prefix, lang)]
+      ? [placeLd(city, prefix, placeLabels(city, lang))]
       : [
           trailLd([{ name: home, url: `${prefix}/` }, { name: cityLoc, url: cityHref }, { name: t.crumb, url: selfHref }]),
-          placeLd(city, prefix, lang),
+          placeLd(city, prefix, placeLabels(city, lang)),
           webPageLd({ path: selfHref, name: fillCr(t.h1, { city: cityLoc, country }), description: fillCr(t.metaDesc, { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: inLang(lang) }),
         ],
   );

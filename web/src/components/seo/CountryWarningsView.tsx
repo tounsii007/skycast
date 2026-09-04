@@ -18,6 +18,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { WarningsBoard } from "@/components/severe/WarningsBoard";
+import { countryLabel } from "@/lib/seo/ld-place-labels";
 
 const SEV_ORDER: Severity[] = ["warning", "watch", "advisory"];
 const SEV_COLOR: Record<Severity, string> = { warning: ACCENTS.bad, watch: ACCENTS.warn, advisory: ACCENTS.mod };
@@ -71,7 +72,7 @@ export async function CountryWarningsView({ slug, lang }: { slug: string; lang: 
   ];
   const ld = jsonLdScript([
     trailLd([{ name: s("crumbHome"), url: prefix || "/" }, { name: country, url: `${prefix}/country/${cs}` }, { name: s("crumb"), url: `${prefix}${path}` }]),
-    countryLd(cc, "", lang),
+    countryLd(cc, "", countryLabel(cc, lang)),
     webPageLd({ path: `${prefix}${path}`, name: s("h1", { country }), description: s("metaDesc", { country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     faqLd(faqs),
   ]);

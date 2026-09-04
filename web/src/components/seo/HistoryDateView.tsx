@@ -20,6 +20,7 @@ import { HistoryDayViz } from "@/components/seo/HistoryDayViz";
 import { AdBanner, AdInArticle } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
+import { placeLabels } from "@/lib/seo/ld-place-labels";
 
 // Emoji per weather kind — a small, script-independent condition glyph for the day chip.
 const KIND_EMOJI: Partial<Record<WeatherKind, string>> = {
@@ -119,7 +120,7 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
 
   const ld = jsonLdScript([
     trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: histPath }, { name: shortD(date, bcp), url: dPath }]),
-    placeLd(city, prefix, lang),
+    placeLd(city, prefix, placeLabels(city, lang)),
     webPageLd({ path: dPath, name: s("dateMetaTitle", { city: cityLoc, date: pretty(date, bcp) }), description: s("dateMetaDesc", { city: cityLoc, country, date: pretty(date, bcp) }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     datasetLd({
       name: s("dateMetaTitle", { city: cityLoc, date: pretty(date, bcp) }),

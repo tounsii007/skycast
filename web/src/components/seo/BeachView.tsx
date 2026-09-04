@@ -37,6 +37,7 @@ import { SeaTideChart, type SeaTideHour } from "@/components/seo/SeaTideChart";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { AdInArticle, AdBanner, AdMobileBanner } from "@/components/ads";
+import { countryLabel } from "@/lib/seo/ld-place-labels";
 
 const round = (n: number) => Math.round(n);
 const band = (v: number, lo: number, hi: number, f: number) => (v >= lo && v <= hi ? 100 : Math.max(0, 100 - (v < lo ? lo - v : v - hi) * f));
@@ -211,7 +212,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   const pageDesc = r.blurb ? `${locBlurb} — ${metaDescription}` : metaDescription;
   const ld = jsonLdScript([
     trailLd([{ name: t("crumbHome"), url: prefix || "/" }, { name: hubStrings(lang)("beach.crumb"), url: `${prefix}/beach-weather` }, { name: t("crumb", { name }), url: `${prefix}/beach-weather/${slug}` }]),
-    geoPlaceLd({ type: ["Beach", "TouristAttraction"], name, path: `/beach-weather/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode, lang, description: placeDesc, touristAttraction: true }),
+    geoPlaceLd({ type: ["Beach", "TouristAttraction"], name, path: `/beach-weather/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode, countryLabel: countryLabel(r.countryCode, lang), description: placeDesc, touristAttraction: true }),
     webPageLd({ path: `${prefix}/beach-weather/${slug}`, name: t("h1", { name }), description: pageDesc, dateModified: new Date().toISOString(), inLanguage: lang, speakable: ["[data-speakable]"], primaryImage: { url: ogCityImage(name, country, lang, undefined, { kind: "beach", cc: r.countryCode })[0].url, caption: t("h1", { name }), width: 1200, height: 630 } }),
     faqLd(faqs),
   ]);

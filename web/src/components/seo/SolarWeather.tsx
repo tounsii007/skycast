@@ -36,6 +36,7 @@ import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { Flag } from "@/components/ui/Flag";
 import type { City } from "@/lib/world-cities";
+import { placeLabels } from "@/lib/seo/ld-place-labels";
 
 const HOME_KWP = 5; // the household example the copy multiplies the specific yield by
 
@@ -226,7 +227,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
       { name: cityName, url: weatherHref },
       { name: ps(lang, "solar.breadcrumb"), url: path },
     ]),
-    placeLd(city, prefix, lang),
+    placeLd(city, prefix, placeLabels(city, lang)),
     path ? webPageLd({ path, name: ps(lang, "solar.h1", { city: cityLabel, country }), description: ps(lang, "solar.metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
     path ? datasetLd({
       name: ps(lang, "solar.metaTitle", { city: cityLabel }),

@@ -18,6 +18,7 @@ import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { trailLd, placeLd, webPageLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { localizedCity } from "@/lib/place-i18n";
+import { placeLabels } from "@/lib/seo/ld-place-labels";
 
 const fmtWhen = (iso: string, lang: string): string => {
   const dt = new Date(iso);
@@ -60,7 +61,7 @@ export function ClimateChangeFallback({ city, active, h1, lead, d = EN_DICT, lan
   // Same choice as projectionLd in lib/seo/climate-change.ts.
   const ld = jsonLdScript(
     base === null
-      ? [placeLd(city, "", lang)]
+      ? [placeLd(city, "", placeLabels(city, lang))]
       : [
           trailLd([
             { name: d.nav.home, url: `${p}/` },
@@ -68,7 +69,7 @@ export function ClimateChangeFallback({ city, active, h1, lead, d = EN_DICT, lan
             { name: d.nav.climate, url: base },
             { name: navLabel(d, active), url: subHref(base, active) },
           ]),
-          placeLd(city, "", lang),
+          placeLd(city, "", placeLabels(city, lang)),
           webPageLd({ path: subHref(base, active), name: h1, description: lead, dateModified: new Date().toISOString(), inLanguage: lang }),
         ],
   );

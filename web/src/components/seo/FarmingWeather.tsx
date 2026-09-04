@@ -30,6 +30,7 @@ import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { farmingSiteParagraph } from "@/lib/seo/farming-site-facts";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
+import { placeLabels } from "@/lib/seo/ld-place-labels";
 
 // Soil-temperature accent (warm earth) and soil-moisture accent (water blue).
 const SOIL = "#c08a5a";
@@ -130,7 +131,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
       { name: cityName, url: weatherHref },
       { name: p("breadcrumb"), url: path },
     ]),
-    placeLd(city, prefix, lang),
+    placeLd(city, prefix, placeLabels(city, lang)),
     path ? webPageLd({ path, name: p("h1", { city: cityLabel, country }), description: p("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
     path ? datasetLd({
       name: p("metaTitle", { city: cityLabel }),

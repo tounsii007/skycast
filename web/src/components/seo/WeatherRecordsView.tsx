@@ -24,6 +24,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { RecordsRanking } from "@/components/seo/RecordsRanking";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { Flag } from "@/components/ui/Flag";
+import { countryLabel } from "@/lib/seo/ld-place-labels";
 
 export const RECORDS_N = 50;
 const round = (n: number) => Math.round(n);
@@ -118,7 +119,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
     // Keep the route useful and crawlable, but metadata noindexes this insufficient ranking.
     const fbLd = jsonLdScript([
       trailLd([{ name: p("records.home"), url: prefix || "/" }, { name: country, url: `${prefix}/country/${cs}` }, { name: p("records.crumb"), url: `${prefix}/weather-records/${cs}` }]),
-      countryLd(cc, "", lang),
+      countryLd(cc, "", countryLabel(cc, lang)),
       webPageLd({ path: `${prefix}/weather-records/${cs}`, name: p("records.h1Fallback", { country }), description: p("records.metaDesc", { country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     ]);
     return (
@@ -161,7 +162,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
     // A place with no publishable URL leaves the ItemList rather than contributing a url-less (or,
     // worse, hub-pointing) entry — the ranking above still counts it.
     itemListLd(p("records.h1", { country }), ranked.flatMap((r) => (r.path ? [{ name: r.name, url: `${prefix}${r.path}` }] : [])), "", "Descending"),
-    countryLd(cc, "", lang),
+    countryLd(cc, "", countryLabel(cc, lang)),
     webPageLd({ path: `${prefix}/weather-records/${cs}`, name: p("records.h1", { country }), description: p("records.metaDesc", { country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     datasetLd({
       name: p("records.metaTitle", { country }),

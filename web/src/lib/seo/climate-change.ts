@@ -20,6 +20,7 @@ import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { clampTitle } from "./title-clamp";
 import { clampMeta } from "./meta-description";
+import { placeLabels } from "@/lib/seo/ld-place-labels";
 
 export type SubSeg = "future" | "temperature-change" | "heat-risk" | "rainfall-change";
 
@@ -138,7 +139,7 @@ export function projectionLd(seg: SubSeg, city: City, h1: string, description: s
   // HUB, which is worse than shipping no node. Place + FAQ carry no path, so they still go out.
   const enClimate = viewPath("climate", city);
   const enPath = viewPath("climate", city, seg);
-  if (!enClimate || !enPath) return jsonLdScript([placeLd(city, "", lang), faqLd(faqs)]);
+  if (!enClimate || !enPath) return jsonLdScript([placeLd(city, "", placeLabels(city, lang)), faqLd(faqs)]);
   const path = withLangPrefix(enPath, lang);
   const p = lang === "en" ? "" : `/${lang}`;
   // One stamp for the whole document — webPageLd and datasetLd each minted their own, so the two
@@ -152,7 +153,7 @@ export function projectionLd(seg: SubSeg, city: City, h1: string, description: s
       { name: d.nav.climate, url: withLangPrefix(enClimate, lang) },
       { name: navFor(seg), url: path },
     ]),
-    placeLd(city, "", lang),
+    placeLd(city, "", placeLabels(city, lang)),
     webPageLd({ path, name: h1, description, dateModified, inLanguage: lang }),
     datasetLd({
       // h1 and description reach this function ALREADY localized (the caller builds them from

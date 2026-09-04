@@ -36,6 +36,7 @@ import { ViewHero } from "@/components/seo/ViewHero";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { placeLabels } from "@/lib/seo/ld-place-labels";
 
 export type RiverFloodVariant = "flood" | "river";
 
@@ -222,7 +223,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
               ],
         )
       : null,
-    placeLd(city, prefix, lang),
+    placeLd(city, prefix, placeLabels(city, lang)),
     basePath ? webPageLd({ path: basePath, name: river ? pv("h1River", { river: cityName }) : pv("h1", { city: cityName, country }), description: pv("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
     basePath
       ? datasetLd({

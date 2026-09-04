@@ -31,6 +31,7 @@ import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { windSiteParagraph } from "@/lib/seo/wind-site-facts";
 import type { City } from "@/lib/world-cities";
+import { placeLabels } from "@/lib/seo/ld-place-labels";
 
 /** Capacity-factor → generation-rating key + accent colour. Storm shutdown (wind ≥ cut-out) is its
  *  own state because the capacity factor there is 0 for the opposite reason to a calm. */
@@ -164,7 +165,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
       { name: cityName, url: weatherHref },
       { name: p("breadcrumb"), url: path },
     ]),
-    placeLd(city, prefix, lang),
+    placeLd(city, prefix, placeLabels(city, lang)),
     path ? webPageLd({ path, name: p("h1", { city: cityLabel, country }), description: p("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
     path ? datasetLd({
       name: p("metaTitle", { city: cityLabel }),

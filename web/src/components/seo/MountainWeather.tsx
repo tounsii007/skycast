@@ -30,6 +30,7 @@ import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { mountainSiteParagraph } from "@/lib/seo/mountain-site-facts";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
+import { placeLabels } from "@/lib/seo/ld-place-labels";
 
 const round = (n: number) => Math.round(n);
 
@@ -138,7 +139,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
       { name: cityName, url: weatherHref },
       { name: p("breadcrumb"), url: path },
     ]),
-    placeLd(city, prefix, lang),
+    placeLd(city, prefix, placeLabels(city, lang)),
     path ? webPageLd({ path, name: p("h1", { city: cityLabel, country }), description: p("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
     path ? datasetLd({
       name: p("metaTitle", { city: cityLabel }),

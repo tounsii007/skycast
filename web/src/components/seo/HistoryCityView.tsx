@@ -26,6 +26,7 @@ import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { DayRangeChart } from "@/components/seo/DayRangeChart";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
+import { placeLabels } from "@/lib/seo/ld-place-labels";
 
 const round = (n: number) => Math.round(n);
 const dOf = (iso: string, bcp: string, opts: Intl.DateTimeFormatOptions) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { ...opts, timeZone: "UTC" });
@@ -85,7 +86,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
   if (!hasRecent && !year) {
     const fbLd = jsonLdScript([
       trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: histPrefixPath }]),
-      placeLd(city, prefix, lang),
+      placeLd(city, prefix, placeLabels(city, lang)),
       webPageLd({ path: histPrefixPath, name: s("fallbackH1", { city: cityLoc }), description: s("metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     ]);
     return (
@@ -145,7 +146,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
 
   const ld = jsonLdScript([
     trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: histPrefixPath }]),
-    placeLd(city, prefix, lang),
+    placeLd(city, prefix, placeLabels(city, lang)),
     webPageLd({ path: histPrefixPath, name: s("h1", { city: cityLoc }), description: s("metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     datasetLd({
       name: s("metaTitle", { city: cityLoc }),

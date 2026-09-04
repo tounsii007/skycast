@@ -28,6 +28,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
+import { placeLabels } from "@/lib/seo/ld-place-labels";
 
 const round = (n: number) => Math.round(n);
 const dShort = (iso: string, bcp: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { day: "numeric", month: "short", timeZone: "UTC" });
@@ -94,7 +95,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   if (!lr) {
     const fbLd = jsonLdScript([
       trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: path }]),
-      placeLd(city, prefix, lang),
+      placeLd(city, prefix, placeLabels(city, lang)),
       webPageLd({ path, name: s("fallbackH1", { city: cityLoc }), description: s("metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     ]);
     return (
@@ -136,7 +137,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   ];
   const ld = jsonLdScript([
     trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: path }]),
-    placeLd(city, prefix, lang),
+    placeLd(city, prefix, placeLabels(city, lang)),
     webPageLd({ path, name: s("h1", { city: cityLoc }), description: s("metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     faqLd(faqs),
   ]);

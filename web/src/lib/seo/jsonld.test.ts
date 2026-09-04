@@ -151,7 +151,7 @@ describe("placeLd / countryLd — the entity says what the page says", () => {
        lat: 48.2, lon: 16.4, pop: 1_900_000, timezone: "Europe/Vienna" }) as unknown as City;
 
   it("names the city and its country in the page's language", () => {
-    const ld = placeLd(city("Vienna", "AT"), "", "de") as Record<string, Record<string, string> & string>;
+    const ld = placeLd(city("Vienna", "AT"), "", { city: "Wien", country: "Österreich" }) as Record<string, Record<string, string> & string>;
     expect(ld.name).toBe("Wien");
     expect(ld.containedInPlace.name).toBe("Österreich");
     // The stored name survives as alternateName — that is what keeps ONE entity findable
@@ -162,9 +162,9 @@ describe("placeLd / countryLd — the entity says what the page says", () => {
   it("does not leak a third language into the node", () => {
     // The store holds "München", so the FRENCH and JAPANESE pages were emitting German.
     // Neither the page language nor English — the one case no reader could explain.
-    const fr = placeLd(city("München", "DE"), "", "fr") as Record<string, string>;
+    const fr = placeLd(city("München", "DE"), "", { city: "Munich", country: "Allemagne" }) as Record<string, string>;
     expect(fr.name).toBe("Munich");
-    const ja = placeLd(city("München", "DE"), "", "ja") as Record<string, string>;
+    const ja = placeLd(city("München", "DE"), "", { city: "ミュンヘン", country: "ドイツ" }) as Record<string, string>;
     expect(ja.name).toBe("ミュンヘン");
     expect(ja.name).not.toBe("München");
   });
@@ -172,12 +172,12 @@ describe("placeLd / countryLd — the entity says what the page says", () => {
   it("adds nothing where the localized name is the stored one", () => {
     // An alternateName repeating `name` is dead weight in a node that ships twice per page
     // (the <script> and the Next flight payload).
-    expect(placeLd(city("Berlin", "DE"), "", "de")).not.toHaveProperty("alternateName");
-    expect(countryLd("US", "", "en")).not.toHaveProperty("alternateName");
+    expect(placeLd(city("Berlin", "DE"), "", { city: "Berlin", country: "Deutschland" })).not.toHaveProperty("alternateName");
+    expect(countryLd("US", "", "United States")).not.toHaveProperty("alternateName");
   });
 
   it("localizes the country page's own subject", () => {
-    const de = countryLd("CZ", "", "de") as Record<string, string>;
+    const de = countryLd("CZ", "", "Tschechien") as Record<string, string>;
     expect(de.name).toBe("Tschechien");
     expect(de.alternateName).toBe("Czechia");
   });

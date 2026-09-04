@@ -34,6 +34,7 @@ import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { heatStressSiteParagraph } from "@/lib/seo/heatstress-site-facts";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
+import { placeLabels } from "@/lib/seo/ld-place-labels";
 
 /** Level → accent (good → extreme), mirroring the status ramp in colors.ts. */
 const LEVEL_ACCENT: Record<HeatStressLevel, string> = {
@@ -198,7 +199,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
       { name: cityName, url: weatherHref },
       { name: p("breadcrumb"), url: path },
     ]),
-    placeLd(city, prefix, lang),
+    placeLd(city, prefix, placeLabels(city, lang)),
     path ? webPageLd({ path, name: p("h1", { city: cityLabel, country }), description: p("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
     path ? datasetLd({
       name: p("metaTitle", { city: cityLabel }),

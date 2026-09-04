@@ -17,6 +17,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
+import { countryLabel } from "@/lib/seo/ld-place-labels";
 
 export async function Country({ countryCode, lang }: { countryCode: string; lang: PageLang }) {
   // Localized country name for the page language ("Germany" → "Deutschland" on /de) — drives
@@ -49,7 +50,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
       { name: country, url: `${prefix}/country/${cs}` },
     ]),
-    countryLd(countryCode, prefix, lang),
+    countryLd(countryCode, prefix, countryLabel(countryCode, lang)),
     // ItemList of the country's cities — surfaces the city grid to crawlers + makes
     // the hub eligible for a richer result, instead of only a breadcrumb.
     itemListLd(

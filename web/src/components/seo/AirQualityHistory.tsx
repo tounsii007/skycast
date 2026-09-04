@@ -30,6 +30,7 @@ import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { aht } from "@/lib/seo/air-history-i18n";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
+import { placeLabels } from "@/lib/seo/ld-place-labels";
 
 const round = (n: number) => Math.round(n);
 const round1 = (n: number) => Math.round(n * 10) / 10;
@@ -158,7 +159,7 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
       { name: cityName, url: weatherHref },
       { name: aht(lang, "breadcrumb"), url: path },
     ]),
-    placeLd(city, prefix, lang),
+    placeLd(city, prefix, placeLabels(city, lang)),
     path ? webPageLd({ path, name: aht(lang, "h1", { city: cityLabel, country }), description: aht(lang, "metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
     path ? datasetLd({
       name: aht(lang, "metaTitle", { city: cityLabel }),

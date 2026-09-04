@@ -65,6 +65,7 @@ const METRIC_ICON: Record<FactMetric, typeof Wind> = {
 import { type ForecastVariant, variantStrings, variantNavLabels } from "@/lib/seo/forecast-variant";
 import type { City } from "@/lib/world-cities";
 import type { GeoPlace } from "@/lib/types";
+import { placeLabels } from "@/lib/seo/ld-place-labels";
 
 const round = (n: number) => Math.round(n);
 
@@ -190,7 +191,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     };
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([breadcrumbLd(city, weatherPrefix, crumbLabels), placeLd(city, weatherPrefix, lang)]) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([breadcrumbLd(city, weatherPrefix, crumbLabels), placeLd(city, weatherPrefix, placeLabels(city, lang))]) }} />
         <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t.h1(cityLabel, countryLoc)}</h1>
         <CityWeatherFallback lat={city.lat} lon={city.lon} lang={lang} bcp={bcp} labels={fbLabels} />
       </div>
@@ -475,7 +476,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const updatedIso = new Date().toISOString(); // ISR render/revalidation time
   const ld = jsonLdScript([
     breadcrumbLd(city, weatherPrefix, crumbLabels),
-    placeLd(city, weatherPrefix, lang),
+    placeLd(city, weatherPrefix, placeLabels(city, lang)),
     webPageLd({
       path: weatherHref,
       name: t.h1(cityLabel, countryLoc),
@@ -721,7 +722,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         ];
     const vLd = jsonLdScript([
       breadcrumbLd(city, weatherPrefix, crumbLabels),
-      placeLd(city, weatherPrefix, lang),
+      placeLd(city, weatherPrefix, placeLabels(city, lang)),
       webPageLd({ path: `${weatherHref}/${variant}`, name: vH1 ?? t.h1(cityLoc, countryLoc), description: vLead ?? summary, dateModified: updatedIso, inLanguage: bcp, speakable: ["[data-speakable]"] }),
       faqLd(vFaqs),
     ]);

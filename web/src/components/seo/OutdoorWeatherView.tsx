@@ -29,6 +29,7 @@ import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
+import { placeLabels } from "@/lib/seo/ld-place-labels";
 
 const scoreColor = (s: number) => (s >= 80 ? ACCENTS.good : s >= 60 ? ACCENTS.mod : s >= 40 ? ACCENTS.warn : ACCENTS.bad);
 // Daily cloud proxy from the WMO code (the daily payload carries no cloud-cover).
@@ -104,7 +105,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   if (!fc || !hasForecastData(fc)) {
     const fbLd = jsonLdScript([
       trailLd([{ name: p("outdoor.home"), url: prefix || "/" }, { name: cityName, url: `${prefix}${basePath}` }, { name: p("outdoor.crumb"), url: `${prefix}${outdoorPath}` }]),
-      placeLd(city, "", lang),
+      placeLd(city, "", placeLabels(city, lang)),
       webPageLd({ path: `${prefix}${outdoorPath}`, name: p("outdoor.h1Fallback", { city: cityLabel, country }), description: p("outdoor.metaDesc", { city: cityName, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     ]);
     return (
@@ -170,7 +171,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   ];
   const ld = jsonLdScript([
     trailLd([{ name: p("outdoor.home"), url: prefix || "/" }, { name: cityName, url: `${prefix}${basePath}` }, { name: p("outdoor.crumb"), url: `${prefix}${outdoorPath}` }]),
-    placeLd(city, "", lang),
+    placeLd(city, "", placeLabels(city, lang)),
     webPageLd({ path: `${prefix}${outdoorPath}`, name: p("outdoor.h1", { city: cityLabel, country }), description: p("outdoor.metaDesc", { city: cityName, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     // Dataset LD for the per-activity suitability scores this page renders — the structured-data
     // gap that held it below its sibling per-city views (climate/air-quality all ship Dataset).

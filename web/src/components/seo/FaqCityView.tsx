@@ -21,6 +21,7 @@ import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
+import { placeLabels } from "@/lib/seo/ld-place-labels";
 
 export async function faqCityMetadata(slug: string[], lang: PageLang): Promise<Metadata> {
   const r = await resolveCityLooseAny(slug);
@@ -70,7 +71,7 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
   if (!fc || !hasForecastData(fc)) {
     const fbLd = jsonLdScript([
       trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: faqPath }]),
-      placeLd(city, prefix, lang),
+      placeLd(city, prefix, placeLabels(city, lang)),
       webPageLd({ path: faqPath, name: s("fallbackH1", { city: cityLoc }), description: s("metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     ]);
     return (
@@ -88,7 +89,7 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
   const faqContext = cityVerticalContext("faq", lang, city);
   const ld = jsonLdScript([
     trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: faqPath }]),
-    placeLd(city, prefix, lang),
+    placeLd(city, prefix, placeLabels(city, lang)),
     webPageLd({ path: faqPath, name: s("h1", { city: cityLoc }), description: s("metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
     faqLd(faqs),
   ]);

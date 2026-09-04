@@ -30,6 +30,7 @@ import { AnimatedBars } from "@/components/seo/AnimatedBars";
 import { WarmingStripes } from "@/components/seo/WarmingStripes";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
+import { placeLabels } from "@/lib/seo/ld-place-labels";
 
 const round = (n: number) => Math.round(n);
 const monthsShort = (bcp: string) => Array.from({ length: 12 }, (_, m) => new Date(Date.UTC(2001, m, 1)).toLocaleDateString(bcp, { month: "short", timeZone: "UTC" }));
@@ -143,7 +144,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
     const fbLd = selfHref
       ? jsonLdScript([
           trailLd([{ name: p("climate.city.home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: p("climate.city.crumb"), url: selfHref }]),
-          placeLd(city, prefix, lang),
+          placeLd(city, prefix, placeLabels(city, lang)),
           webPageLd({ path: selfHref, name: p("climate.city.h1", { city: cityLoc, country }), description: p("climate.city.metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
         ])
       : null;
@@ -287,7 +288,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   const ld = selfHref
     ? jsonLdScript([
         trailLd([{ name: p("climate.city.home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: p("climate.city.crumb"), url: selfHref }]),
-        placeLd(city, prefix, lang),
+        placeLd(city, prefix, placeLabels(city, lang)),
         webPageLd({ path: selfHref, name: p("climate.city.h1", { city: cityLoc, country }), description: p("climate.city.metaDesc", { city: cityLoc, country }), dateModified, inLanguage: bcp }),
         datasetLd({
           name: p("climate.city.metaTitle", { city: cityLoc }),
@@ -301,7 +302,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
         }),
         faqLd(faqs),
       ])
-    : jsonLdScript([placeLd(city, prefix, lang), faqLd(faqs)]);
+    : jsonLdScript([placeLd(city, prefix, placeLabels(city, lang)), faqLd(faqs)]);
 
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
