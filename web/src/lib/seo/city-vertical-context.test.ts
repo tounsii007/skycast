@@ -54,6 +54,14 @@ describe("city vertical context — sun geometry prose", () => {
   });
 
   it("fills every placeholder, in every language, view and latitude", () => {
+    // 34 languages x 21 views x 13 latitudes x 6 names = 55,692 renders. That breadth is the
+    // point — a placeholder that leaks does so in ONE language on ONE view — and it is affordable
+    // only because the builder is cheap per call. It was not: solsticeMonthName built a fresh
+    // Intl.DateTimeFormat every time (116 us a call, 6.5 s across this sweep), which put the case
+    // at 16.4 s of the 20 s budget and into a real timeout on 04.09.2026 when a dev server was
+    // competing for the machine. Memoizing that name took the sweep to 0.6 s with every
+    // assertion here unchanged. If this case starts creeping again, look for an uncached Intl
+    // constructor on the render path before thinning the loop — the loop is not the cost.
     const leaks: string[] = [];
     for (const lang of LANGS) {
       for (const v of VIEWS) {

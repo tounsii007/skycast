@@ -57,6 +57,20 @@ describe("sun geometry", () => {
     expect(solsticeMonthName(6, "fr").toLowerCase()).toBe("juin");
   });
 
+  it("keeps the two months and the languages apart, however the cache is warmed", () => {
+    // The name is memoized (see monthNameCache) because building the Intl.DateTimeFormat, not
+    // formatting with it, was costing 116 µs a call on the render path. A cache keyed on the
+    // month alone — or on the language alone — would still pass the three checks above, because
+    // each of those asks for a cold key. Interleaving the SAME language across both months and
+    // the same month across languages is what a wrong key gets wrong.
+    expect(solsticeMonthName(6, "de").toLowerCase()).toBe("juni");
+    expect(solsticeMonthName(12, "de").toLowerCase()).toBe("dezember");
+    expect(solsticeMonthName(6, "de").toLowerCase()).toBe("juni");
+    expect(solsticeMonthName(12, "fr").toLowerCase()).toBe("décembre");
+    expect(solsticeMonthName(12, "en").toLowerCase()).toBe("december");
+    expect(solsticeMonthName(12, "de").toLowerCase()).toBe("dezember");
+  });
+
   it("is defined for every latitude, poles included", () => {
     for (let lat = -90; lat <= 90; lat += 0.5) {
       const g = sunGeometry(lat);

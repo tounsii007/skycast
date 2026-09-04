@@ -80,9 +80,27 @@ export function sunGeometry(latDeg: number): SunGeometry {
   };
 }
 
+/** Memoized solstice month names, keyed `<lang>|<month>`. There are exactly two months and
+ *  35 locales, so the map tops out at 70 entries and never needs eviction.
+ *
+ *  WHY IT IS CACHED. `toLocaleDateString` builds a fresh `Intl.DateTimeFormat` on every call,
+ *  and that construction — not the formatting — is the cost: measured 04.09.2026 at 116 µs a
+ *  call, i.e. 6.5 s for the 55,692 renders the vertical-context sweep does, against 81 ms for
+ *  the same number of (cached) number formats. Every one of the ~20 evergreen vertical
+ *  paragraphs asks for this name on every server render of every city, summit, beach and break
+ *  page, so the saving is the same per page as it is in the test. Exactly the lesson
+ *  latin-number.ts already carries for `Intl.NumberFormat`. */
+const monthNameCache = new Map<string, string>();
+
 /** The localized name of a solstice month, e.g. "June" / "Juni" / "juin". */
 export function solsticeMonthName(month: 6 | 12, lang: string): string {
-  return new Date(Date.UTC(2001, month - 1, 15)).toLocaleDateString(lang, { month: "long", timeZone: "UTC" });
+  const key = `${lang}|${month}`;
+  let name = monthNameCache.get(key);
+  if (name === undefined) {
+    name = new Date(Date.UTC(2001, month - 1, 15)).toLocaleDateString(lang, { month: "long", timeZone: "UTC" });
+    monthNameCache.set(key, name);
+  }
+  return name;
 }
 
 /**
