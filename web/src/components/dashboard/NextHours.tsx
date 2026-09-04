@@ -106,19 +106,33 @@ export function NextHoursTempCard() {
 /**
  * 24-hour precipitation window — hourly rain-probability bars (intensity-ramped
  * blue) with the peak called out, so "when will it rain" reads at a glance.
- * The dashboard had no hourly precip timeline (only the 16-day stats tab).
+ *
+ * NUR BEI ECHTEM REGENRISIKO. Die Karte stand jeden Tag da und sagte an den meisten "55 %"
+ * oder "20 %" — eine Zahl, die niemanden zu etwas bewegt und eine ganze Kachel kostete. Ab
+ * REGENRISIKO_SCHWELLE ist sie eine Nachricht: nimm einen Schirm mit. Darunter gibt es sie
+ * nicht, und die Stundenprognose in der Hauptspalte fuehrt die Regenwahrscheinlichkeit
+ * ohnehin je Stunde mit.
+ *
+ * Kein Ladeskelett mehr. Es hielt 132 px frei fuer eine Karte, die an den meisten Tagen gar
+ * nicht kommt — der Platz waere jedes Mal wieder zusammengefallen, sobald die Daten da sind.
+ * Jetzt waechst die Seite nur an den Tagen, an denen die Karte auch etwas zu sagen hat.
  */
+const REGENRISIKO_SCHWELLE = 75;
+
 export function NextHoursPrecipCard() {
   const { forecast, loading } = useForecastData();
   const { t, tag, code } = useLocale();
-  if (loading || !forecast) return <Skeleton className="h-[132px] rounded-3xl glass" />;
+  if (loading || !forecast) return null;
   const hours = forwardHours(forecast, 24);
   if (!hours.length) return null;
   // Show a code-derived probability when the upstream reports 0 for a rainy/snowy hour
   // (Open-Meteo drops POP past ~7 days; MET Norway ships none) — never "0%" while it rains.
   const pop = hours.map((h) => effectivePop(h.precipitationProbability, h.weatherCode, h.precipitation));
-  const labels = hours.map((h) => hourLabel(h.time, forecast.timezone, tag));
   const peak = pop.length ? Math.max(...pop) : 0;
+  // Gerundet geprueft, damit die Karte zu der Zahl passt, die sie ANZEIGT: bei 75,4 % stuende
+  // sonst "75 %" ueber einer Karte, die es laut Regel gar nicht geben duerfte.
+  if (Math.round(peak) <= REGENRISIKO_SCHWELLE) return null;
+  const labels = hours.map((h) => hourLabel(h.time, forecast.timezone, tag));
   return (
     <GlassCard edge="breathe" className="group flex flex-col">
       <div className="flex items-center justify-between">

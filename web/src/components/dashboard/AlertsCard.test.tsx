@@ -43,24 +43,23 @@ const renderCard = async () => {
 afterEach(() => { cleanup(); forecast = CALM; official = []; });
 
 describe("AlertsCard", () => {
-  it("keeps the all-clear to one row instead of a full-height panel", async () => {
-    // Measured on /de on 04.09.2026: the all-clear was 220 px at the TOP of the sidebar —
-    // h-full, a 48 px shield, two stacked lines — and on a calm day (most days) it was the
-    // first thing a reader met. It says the same thing in one row now. The two markers that
-    // made it tall are what this pins: `h-full` on the card, and the centring wrapper.
+  it("says nothing at all when there is nothing to warn about", async () => {
+    // Eine Warnung ist eine Nachricht; ihre Abwesenheit ist keine. Die Karte war zuerst ein
+    // 220 px hoher Block, dann eine Zeile — beides fuer die Auskunft, dass es keine Auskunft
+    // gibt, und beides ganz oben in der Seitenspalte. Jetzt steht dort an ruhigen Tagen
+    // nichts, und eine echte Warnung faellt umso mehr auf.
     const { container } = await renderCard();
-    const karte = container.querySelector('[class*="rounded-3xl"], [class*="glass"]');
-    expect(karte, "the all-clear card should render").toBeTruthy();
-    expect(karte!.className).not.toContain("h-full");
-    expect(container.querySelector(".flex-1.flex-col.items-center")).toBeNull();
-    // …and the reassurance itself is still there, unchanged.
-    expect(screen.getByText(/Marburg/)).toBeTruthy();
+    expect(container).toBeEmptyDOMElement();
+    expect(screen.queryByText(/Marburg/)).toBeNull();
   });
 
-  it("shows the all-clear state when nothing is warned", async () => {
+  it("haelt auch keinen Platz frei, solange die Vorhersage fehlt", async () => {
+    // Der wichtigere Teil: ein Ladeskelett haette 200 px ueber der Falz reserviert, die an
+    // jedem ruhigen Tag wieder zusammenfallen — genau der Sprung, den das Skelett verhindern
+    // sollte, nur andersherum. (Auf den Anzeigen-Ansichten bleibt es, dort kommt immer etwas.)
+    forecast = null;
     const { container } = await renderCard();
-    expect(screen.queryByText("🔥")).toBeNull(); // no heat (or any) alert tile
-    expect(container.textContent && container.textContent.length).toBeGreaterThan(0);
+    expect(container).toBeEmptyDOMElement();
   });
 
   it("surfaces a heat alert when a day is ≥35°C", async () => {

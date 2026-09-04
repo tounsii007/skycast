@@ -25,7 +25,12 @@ export async function HomeExplore({ lang }: { lang?: string } = {}) {
   const cities = await homeExploreCities();
   const l = (lang && (SEO_LANGS as readonly string[]).includes(lang) ? lang : "en") as PageLang;
   const prefix = l === "en" ? "" : `/${l}`;
-  const popularCities = tstr(l, "foot.popularCities");
+  // NICHT `foot.popularCities`. Genau dieser Text steht eine Bildschirmhoehe tiefer noch
+  // einmal als Spaltenkopf der Fusszeile — auf /de las die Startseite damit zweimal
+  // "BELIEBTE STAEDTE" untereinander, mit verschiedenen Staedten darunter. `nav.citiesShort`
+  // ist in allen 34 Sprachen belegt und sagt hier dasselbe kuerzer ("Staedte"); die Fusszeile
+  // behaelt ihren eigenen Kopf.
+  const citiesLabel = tstr(l, "nav.citiesShort");
   return (
     <section aria-labelledby="explore-heading" className="mt-2 grid gap-5">
       <div className="grid gap-2">
@@ -35,9 +40,15 @@ export async function HomeExplore({ lang }: { lang?: string } = {}) {
         <p className="text-sm leading-relaxed text-muted">{ps(l, "home.intro")}</p>
       </div>
 
-      {/* Popular cities — deep links into the /weather tree */}
-      <nav aria-label={popularCities} className="grid gap-2">
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">{popularCities}</h3>
+      {/* Popular cities — deep links into the /weather tree.
+          NUR MIT INHALT. `homeExploreCities()` kann leer zurueckkommen — der Ortsspeicher
+          antwortet nicht, oder die Liste wurde zur Bauzeit leer eingebacken (ein Fall, den
+          dieses Haus schon einmal hatte). Dann stand hier eine Ueberschrift ueber einer
+          leeren Flaeche: das Schlimmste von beidem, denn sie verspricht etwas und liefert
+          nichts. */}
+      {cities.length > 0 && (
+      <nav aria-label={citiesLabel} className="grid gap-2">
+        <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">{citiesLabel}</h3>
         <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-3 lg:grid-cols-4">
           {cities.map((c) => (
             <li key={`${c.countryCode}/${c.name}/${c.lat}`}>
@@ -57,6 +68,7 @@ export async function HomeExplore({ lang }: { lang?: string } = {}) {
           ))}
         </ul>
       </nav>
+      )}
 
       {/* KEINE Hub-Kachelkarte mehr ("Alles, was Weathervio abdeckt").
           Sie listete jedes Hub — Laender, Staedte, Vergleich, Straende, Skigebiete, Bergwetter,

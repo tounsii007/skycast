@@ -12,18 +12,53 @@ import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Segmented } from "@/components/ui/Segmented";
 import { BRAND, ACCENT, ACCENTS } from "@/lib/colors";
-import { popForCode } from "@/lib/weather-codes";
+import { popForCode, weatherInfo } from "@/lib/weather-codes";
+import { factLevel } from "@/lib/seo/fact-levels";
 import { ChartTip, type TipContent } from "@/components/ui/chart-tooltip";
+import type { DayPoint } from "@/lib/types";
 
 type Tab = "temp" | "precip" | "wind";
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 
+// Was in diesem Haus als "nass" gilt — dieselbe Liste, die auch die Copilot-Karte fuer ihre
+// Kleidungsempfehlung nimmt. Schnee fehlt hier bewusst: ein Schneetag ist kalt, und die Kaelte
+// unten faengt ihn schon.
+const NASS = ["rain", "drizzle", "thunder"];
+
+/**
+ * Mit welcher Ansicht die Wetterstatistik aufgeht.
+ *
+ * In Palermo im Juli ist die Temperatur die Geschichte; in Bergen im November ist sie es
+ * nicht, dort ist es der Regen. Die Karte oeffnete bisher ueberall mit der Temperatur, also
+ * genau dort mit der falschen Kurve, wo die andere etwas zu sagen hat.
+ *
+ * NASS heisst: die MEHRHEIT der Tage im Fenster traegt einen Regen-, Niesel- oder
+ * Gewitter-Code. Ein einzelner Schauer in sechzehn Tagen macht keinen Regenort.
+ *
+ * KALT heisst: das Mittel der Tageshoechstwerte faellt unter die unterste Temperaturstufe
+ * dieser App (8 °C, aus fact-levels — dieselbe Kante, an der ihre Kacheln von "kalt" auf
+ * "mild" springen). Eine eigene Zahl waere eine zweite Wahrheit ueber dasselbe Wort.
+ *
+ * Erfunden ist hier also keine Schwelle, nur die Verknuepfung: nass ODER kalt -> Niederschlag,
+ * sonst Temperatur. Die WAHL des Lesers schlaegt das immer; dies ist die Vorgabe, nicht die
+ * Entscheidung.
+ */
+export function defaultStatsTab(days: readonly DayPoint[] | undefined): Tab {
+  if (!days || days.length === 0) return "temp";
+  const nasseTage = days.filter((d) => NASS.includes(weatherInfo(d.weatherCode).kind)).length;
+  if (nasseTage * 2 > days.length) return "precip";
+  const mittleresHoch = days.reduce((a, d) => a + d.tempMax, 0) / days.length;
+  return factLevel("temp", mittleresHoch) === 0 ? "precip" : "temp";
+}
+
 export function StatsChart() {
   const { forecast, loading } = useForecastData();
   const { units } = useLocation();
   const { t, tag } = useLocale();
-  const [tab, setTab] = useState<Tab>("temp");
+  // `null` heisst: der Leser hat noch nichts angetippt, also gilt die Vorgabe des Ortes.
+  // Sobald er waehlt, bleibt seine Wahl stehen — auch wenn er die Stadt wechselt.
+  const [gewaehlt, setGewaehlt] = useState<Tab | null>(null);
   const reduce = useReducedMotion();
   const wrapRef = useRef<HTMLDivElement>(null);
   const [hot, setHot] = useState<number | null>(null);
@@ -40,6 +75,7 @@ export function StatsChart() {
     : { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.6, ease: EASE } };
 
   const days = forecast?.daily;
+  const tab = gewaehlt ?? defaultStatsTab(days);
 
   // All per-tab SVG path geometry + accessibility text derives purely from
   // (days, units, tab) — plus the locale formatters (t/tag) for the labels.
@@ -227,7 +263,7 @@ export function StatsChart() {
         <Segmented
           items={tabs}
           value={tab}
-          onChange={setTab}
+          onChange={setGewaehlt}
           ariaLabel={rangeLabel}
         />
       </div>

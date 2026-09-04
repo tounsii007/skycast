@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { m as motion } from "framer-motion";
-import { ShieldCheck } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
@@ -72,15 +71,13 @@ export function AlertsCard({ adWhenClear = false }: { adWhenClear?: boolean } = 
     [forecast, official, air, t, units],
   );
 
+  // Platz freihalten nur dort, wo auch bei RUHIGER Lage etwas kommt — das ist die Anzeige
+  // auf den `adWhenClear`-Ansichten. In der Seitenspalte der Uebersicht kommt an einem ruhigen
+  // Tag nichts mehr (siehe unten), und ein Skelett wuerde dort 200 px reservieren, die beim
+  // Eintreffen der Daten jedes Mal wieder zusammenfallen — hoch oben, ueber der Falz.
   if (!forecast) {
-    return <Skeleton className="h-[200px] rounded-3xl glass" />;
+    return adWhenClear ? <Skeleton className="h-[200px] rounded-3xl glass" /> : null;
   }
-
-  // Derive the live-region text directly. React leaves an unchanged text node alone,
-  // so ordinary forecast ticks do not re-announce the same warning.
-  const announce = alerts.length === 0
-    ? ""
-    : [t("sec.severe") + ":", pluralFrom(tag, alerts.length, t("lbl.activeAlerts"), (n) => fmtNum(n, tag)), "—", alerts[0].title].join(" ");
 
   if (alerts.length === 0) {
     // No active warnings. On opted-in views (adWhenClear), use this freed slot for
@@ -91,29 +88,31 @@ export function AlertsCard({ adWhenClear = false }: { adWhenClear?: boolean } = 
     if (adWhenClear && !isPremium && (IS_DEV || isAdFormatConfigured("rectangle"))) {
       return <AdUnit format="rectangle" visibilityClassName="block" />;
     }
-    return (
-      // The all-clear used to be a tall centred block — h-full, a 48 px shield and two stacked
-      // lines — sitting at the TOP of the sidebar. Measured on /de on 04.09.2026 it was 220 px,
-      // and on any calm day (most days) it was the first thing the eye met: a card whose whole
-      // message is that there is nothing to say. It is now one row, ~56 px, with the same words
-      // and the same shield. Reassurance kept, 164 px returned to the content below it.
-      <GlassCard edge="breathe" className="group">
-        <CardLabel>{t("sec.severe")}</CardLabel>
-        {/* Assertive live region — speaks if a warning clears while focus is
-            elsewhere; empty text in the all-clear steady state stays silent. */}
-        <div className="sr-only" role="alert" aria-live="assertive">{announce}</div>
-        <div className="mt-2 flex items-center gap-2.5">
-          <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-good/12">
-            <ShieldCheck className="size-4 text-good" />
-          </span>
-          <div className="min-w-0">
-            <div className="text-sm font-medium text-ink">{t("sec.allClear")}</div>
-            <div className="truncate text-xs text-ink-dim">{t("lbl.noAlerts")} {place.name}</div>
-          </div>
-        </div>
-      </GlassCard>
-    );
+    // KEINE ENTWARNUNGSKARTE MEHR. Sie war zuerst ein 220 px hoher zentrierter Block, dann
+    // eine Zeile mit ~56 px — beides fuer eine Karte, deren ganze Botschaft lautet, dass es
+    // nichts zu sagen gibt. An den meisten Tagen war sie das Erste, was in der Seitenspalte
+    // ins Auge fiel.
+    //
+    // Eine Warnung ist eine Nachricht. Ihre Abwesenheit ist keine — sie ist der Normalfall,
+    // und den muss eine Wetterseite nicht bebildern: wer keine Warnung sieht, hat keine.
+    // Erscheint eine, faellt sie jetzt umso mehr auf, weil an dieser Stelle sonst nichts steht.
+    //
+    // Der Live-Bereich faellt mit weg, und das ist richtig: sein Text war in diesem Zustand
+    // ohnehin leer (siehe `announce` oben), er hat also nie etwas angesagt. Sobald eine
+    // Warnung eintrifft, rendert der Zweig darunter ihn mitsamt Meldung — genau dann, wenn es
+    // etwas anzusagen gibt.
+    return null;
   }
+
+  // Derive the live-region text directly. React leaves an unchanged text node alone,
+  // so ordinary forecast ticks do not re-announce the same warning. Steht hinter dem
+  // Ausstieg oben: ohne Warnung gibt es die Karte nicht mehr, also auch nichts anzusagen.
+  const announce = [
+    t("sec.severe") + ":",
+    pluralFrom(tag, alerts.length, t("lbl.activeAlerts"), (n) => fmtNum(n, tag)),
+    "—",
+    alerts[0].title,
+  ].join(" ");
 
   const top = alerts[0];
   // On opted-in views (adWhenClear) the panel sizes to its content — one warning
