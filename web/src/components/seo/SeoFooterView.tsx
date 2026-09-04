@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+
 import Link from "next/link";
 import { APP_VERSION_LABEL } from "@/lib/version";
 
@@ -61,8 +60,8 @@ function Column({ title, children, wide = false }: { title: string; children: Re
   );
 }
 
-const FootLink = ({ href, label }: { href: string; label: string }) => (
-  <li>
+const FootLink = ({ href, label, className = "" }: { href: string; label: string; className?: string }) => (
+  <li className={className}>
     {/* Subtle slide-on-hover for a modern footer feel (transform-only, no layout shift).
         `min-h-6` + senkrechte Polsterung: die Ortslinks massen 20 px Hoehe und waren damit
         die groesste Gruppe unter der 24x24-px-Grenze aus WCAG 2.2 (2.5.8) -- 62 von 180
@@ -72,28 +71,21 @@ const FootLink = ({ href, label }: { href: string; label: string }) => (
   </li>
 );
 
-/** Rotate a pool by `off`, take `n` — wraps around so every refresh shows a fresh slice. */
-function rotate<T>(pool: T[], n: number, off: number): T[] {
-  if (!pool.length) return [];
-  const o = ((off % pool.length) + pool.length) % pool.length;
-  return pool.slice(o).concat(pool.slice(0, o)).slice(0, n);
-}
 
 export function SeoFooterView({ data }: { data: SeoFooterData }) {
-  const pathname = usePathname();
 
-  // SSR + first client render use offset 0 (stable crawl bridge / no hydration
-  // mismatch); after mount, and on every route change, pick a fresh slice.
-  const [off, setOff] = useState(0);
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setOff(Math.floor(Math.random() * Math.max(1, data.cities.length))));
-    return () => cancelAnimationFrame(frame);
-  }, [pathname, data.cities.length]);
-
-  // All three columns show the same number of entries, so the footer reads as one balanced
-  // block. The city/country pools are larger than this, which is what leaves the rotation
-  // something fresh to surface on the next crawl.
-  const colCount = data.explore.length;
+  // KEINE Rotation mehr. Sie ersetzte den Listenkopf nach dem Mounten durch einen zufaelligen
+  // Ausschnitt — und beide Vorraete sind nach Bedeutung sortiert (London, New York, Paris,
+  // Tokio … / US, DE, GB, FR …). Ergebnis war, dass die Fusszeile einem Leser Schanghai,
+  // Mumbai, Rio und Auckland anbot statt der Orte, die er kennt. Der Rest des Vorrats bleibt
+  // ueber /weather-cities und /weather-countries erreichbar; beide stehen eine Zeile tiefer.
+  //
+  // Und HALB so lang: dieselbe Zahl fuer alle drei Spalten, damit der Block ausgewogen bleibt.
+  const colCount = Math.ceil(data.explore.length / 2);
+  // Auf dem Telefon sind schon zwei Eintraege je Spalte genug — mehr liest dort niemand, und
+  // die Fusszeile stand am Ende einer ohnehin langen Seite. Versteckt wird per CSS, NICHT durch
+  // Weglassen: die Verweise bleiben im HTML und damit fuer einen Crawler sichtbar.
+  const nurAbSm = (i: number) => (i < 2 ? "" : "hidden sm:block");
 
   return (
     <footer className="mt-8 border-t border-white/5 px-4 pb-28 pt-8 text-[13px] sm:px-6 sm:text-sm lg:pb-10" aria-label={data.titles.explore}>
@@ -101,13 +93,13 @@ export function SeoFooterView({ data }: { data: SeoFooterData }) {
           bottom bar), three on ≥sm. */}
       <div className="mx-auto grid max-w-5xl grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3 sm:gap-8">
         <Column title={data.titles.cities}>
-          {rotate(data.cities, colCount, off).map((x) => <FootLink key={x.h} href={x.h} label={x.l} />)}
+          {data.cities.slice(0, colCount).map((x, i) => <FootLink key={x.h} href={x.h} label={x.l} className={nurAbSm(i)} />)}
         </Column>
         <Column title={data.titles.countries}>
-          {rotate(data.countries, colCount, off).map((x) => <FootLink key={x.h} href={x.h} label={x.l} />)}
+          {data.countries.slice(0, colCount).map((x, i) => <FootLink key={x.h} href={x.h} label={x.l} className={nurAbSm(i)} />)}
         </Column>
         <Column title={data.titles.explore} wide>
-          {data.explore.map((x) => <FootLink key={x.h} href={x.h} label={x.l} />)}
+          {data.explore.slice(0, colCount).map((x, i) => <FootLink key={x.h} href={x.h} label={x.l} className={nurAbSm(i)} />)}
         </Column>
       </div>
       <div className="mx-auto mt-8 flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/5 pt-4 text-xs text-ink-dim">
