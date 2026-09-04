@@ -43,6 +43,20 @@ const renderCard = async () => {
 afterEach(() => { cleanup(); forecast = CALM; official = []; });
 
 describe("AlertsCard", () => {
+  it("keeps the all-clear to one row instead of a full-height panel", async () => {
+    // Measured on /de on 04.09.2026: the all-clear was 220 px at the TOP of the sidebar —
+    // h-full, a 48 px shield, two stacked lines — and on a calm day (most days) it was the
+    // first thing a reader met. It says the same thing in one row now. The two markers that
+    // made it tall are what this pins: `h-full` on the card, and the centring wrapper.
+    const { container } = await renderCard();
+    const karte = container.querySelector('[class*="rounded-3xl"], [class*="glass"]');
+    expect(karte, "the all-clear card should render").toBeTruthy();
+    expect(karte!.className).not.toContain("h-full");
+    expect(container.querySelector(".flex-1.flex-col.items-center")).toBeNull();
+    // …and the reassurance itself is still there, unchanged.
+    expect(screen.getByText(/Marburg/)).toBeTruthy();
+  });
+
   it("shows the all-clear state when nothing is warned", async () => {
     const { container } = await renderCard();
     expect(screen.queryByText("🔥")).toBeNull(); // no heat (or any) alert tile
