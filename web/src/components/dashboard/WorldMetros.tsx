@@ -7,10 +7,10 @@
 // temperature via one batched /api/briefs round-trip.
 //
 // SSR crawl surface: the INITIAL render (server + first hydration) is a DETERMINISTIC,
-// globally-spread dozen, so its real <a href="/weather/…"> links sit in the server HTML
+// globally-spread set, so its real <a href="/weather/…"> links sit in the server HTML
 // and are crawlable without JS — the homepage body's own contextual internal links, not
-// just the footer's. After mount the set rerolls to a fresh random dozen (human variety);
-// because it swaps 12 equal-height pills for 12 others (not empty→12) there is no card
+// just the footer's. After mount the set rerolls to a fresh random set (human variety);
+// because it swaps SHOW equal-height pills for SHOW others (not empty→SHOW) there is no card
 // pop-in / layout jump.
 import { useEffect, useMemo, useState } from "react";
 import { Globe2 } from "lucide-react";
@@ -30,7 +30,12 @@ import { Tip } from "@/components/ui/chart-tooltip";
 import { Flag } from "@/components/ui/Flag";
 import { countryName } from "@/lib/seo/place-format";
 
-const SHOW = 12;
+// Acht statt zwoelf. Der Streifen ist Entdeckung, nicht Antwort — er stand auf der Uebersicht
+// zwischen zwei anderen Staedtelisten (Umgebung, Staedte in der Naehe), und drei Listen
+// hintereinander lesen sich wie ein Verzeichnis, nicht wie ein Wetterdienst. Acht Kacheln
+// fuellen auf dem Telefon zwei Reihen statt drei; die Links bleiben server-gerendert und
+// crawlbar wie zuvor, nur weniger davon.
+const SHOW = 8;
 const coordKey = (lat: number, lon: number) => `${lat.toFixed(3)},${lon.toFixed(3)}`;
 
 function geoFrom(dest: Destination, timezone: string): GeoPlace {

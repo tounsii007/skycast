@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { m as motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowUp, Cloud, Droplet, Droplets, Eye, Gauge as GaugeIcon, Sunrise as SunriseIcon, Sunset as SunsetIcon, SunMedium, Wind } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronDown, Cloud, Droplet, Droplets, Eye, Gauge as GaugeIcon, Sunrise as SunriseIcon, Sunset as SunsetIcon, Wind } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { dtf } from "@/lib/intl-cache";
 import { useLocation } from "@/lib/location-context";
@@ -10,7 +10,7 @@ import { useLocale } from "@/lib/i18n";
 import { localizedCity, localizedCountry, regionIfNotCity, canonicalCityName, placeContext } from "@/lib/place-i18n";
 import { confidenceFromSpread, confidenceLabelKey } from "@/lib/forecast-confidence";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
-import { clockMinutes, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, speedUnit, toDistance, uvBand } from "@/lib/units";
+import { clockMinutes, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, speedUnit, toDistance } from "@/lib/units";
 import { factLevel, factDescriptor, type FactLevel, type FactDescriptorKey } from "@/lib/seo/fact-levels";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { CountUp } from "@/components/ui/CountUp";
@@ -37,6 +37,8 @@ export function CurrentHero() {
   // neutral server / pre-hydration state; tick once a minute so the displayed
   // local date/time + sun countdown stay accurate without drifting.
   const [now, setNow] = useState<number | null>(null);
+  // Hier oben, weil die Komponente weiter unten vorzeitig zurueckkehrt (kein Forecast): ein Hook hinter einem return waere je nach Datenlage eine andere Aufrufreihenfolge.
+  const [detailsOffen, setDetailsOffen] = useState(false);
   useEffect(() => {
     const first = requestAnimationFrame(() => setNow(Date.now()));
     const id = setInterval(() => setNow(Date.now()), 60_000);
@@ -112,8 +114,6 @@ export function CurrentHero() {
     }
   }
 
-  // UV band drives a color-coded chip so a dangerous UV pre-attentively pops.
-  const uv = uvBand(c.uvIndex, code);
 
   // Where the current temp sits within today's range (drives the hi/lo marker).
   const hiLoFrac = today && today.tempMax > today.tempMin
@@ -204,11 +204,13 @@ export function CurrentHero() {
     frac?: number;
     fallback?: boolean;
     wide?: boolean;
+    /** Zweitrangig: steht erst hinter „Mehr". */
+    sekundaer?: boolean;
   }> = [
     { icon: Wind, label: t("m.wind"), value: `${fmtSpeed(c.windSpeed, units, tag)} ${spd}`, accent: METRIC.wind, subs: windSubs, level: factLevel("wind", c.windSpeed), desc: "wind", viz: "compass", dir: c.windDirection, wide: true },
     { icon: Droplets, label: t("m.humidity"), value: `${fmtNum(c.humidity, tag)}%`, accent: METRIC.humidity, level: factLevel("humidity", c.humidity), desc: "humidity", viz: "ring", ringVal: c.humidity },
-    { icon: Droplet, label: t("m.dewPt"), value: fmtTemp(dew, units, true, tag), accent: METRIC.dew, level: factLevel("temp", dew), desc: "dew" },
-    { icon: GaugeIcon, label: t("m.pressure"), value: `${fmtNum(Math.round(c.pressure), tag)} hPa`, accent: METRIC.pressure, subs: pressureSubs, level: factLevel("pressure", c.pressure), desc: "pressure", viz: pSeries.length >= 2 ? "sparkline" : undefined, series: pSeries, wide: true },
+    { icon: Droplet, label: t("m.dewPt"), value: fmtTemp(dew, units, true, tag), accent: METRIC.dew, level: factLevel("temp", dew), desc: "dew", sekundaer: true },
+    { icon: GaugeIcon, label: t("m.pressure"), value: `${fmtNum(Math.round(c.pressure), tag)} hPa`, accent: METRIC.pressure, subs: pressureSubs, level: factLevel("pressure", c.pressure), desc: "pressure", viz: pSeries.length >= 2 ? "sparkline" : undefined, series: pSeries, wide: true, sekundaer: true },
     {
       icon: Eye,
       label: t("m.visibility"),
@@ -220,13 +222,34 @@ export function CurrentHero() {
       viz: hasVis ? "scale" : undefined,
       frac: hasVis ? Math.min(1, visKm / 20) : 0,
       fallback: !hasVis,
+      sekundaer: true,
     },
-    { icon: Cloud, label: t("m.cloud"), value: `${fmtNum(c.cloudCover, tag)}%`, accent: METRIC.cloud, level: factLevel("cloud", c.cloudCover), desc: "cloud", viz: "ring", ringVal: c.cloudCover },
-    // `subs`: der Schutz-Hinweis stand bisher nur in der separaten UV-Tachokarte, die
-    // sonst denselben Wert und dasselbe Band zeigte wie diese Kachel. Karte entfernt,
-    // Hinweis hierher — siehe die Begruendung an windSubs oben.
-    { icon: SunMedium, label: t("m.uvIndex"), value: fmtNum(Math.round(c.uvIndex), tag), accent: METRIC.uv, tone: { label: uv.label, color: uv.color }, subs: [c.uvIndex >= 6 ? t("uv.adviceHigh") : t("uv.adviceLow")], viz: "uvscale", frac: Math.min(1, c.uvIndex / 11), wide: true },
+    { icon: Cloud, label: t("m.cloud"), value: `${fmtNum(c.cloudCover, tag)}%`, accent: METRIC.cloud, level: factLevel("cloud", c.cloudCover), desc: "cloud", viz: "ring", ringVal: c.cloudCover, sekundaer: true },
+    // KEINE UV-Kachel mehr. Sie war die breiteste des Rasters — eigene Zeile, Farbverlaufs-
+    // skala, Band-Pille und Schutzhinweis — und stand an den meisten Tagen fuer einen Wert,
+    // der nichts verlangt: am 04.09.2026 zeigte /de "UV-INDEX 1 · Niedrig · Geringes Risiko
+    // fuer die meisten Hauttypen". Eine ganze Kachelzeile, um zu sagen, dass nichts zu tun ist.
+    //
+    // Die Information ist nicht weg, sie ist bedingt geworden: TodayInsights ("HEUTE") fuehrt
+    // den UV-HOECHSTWERT des Tages samt Uhrzeit, aber erst ab Index 3 — also genau dann, wenn
+    // er eine Entscheidung beeinflusst. Wer mehr will, hat /uv-index in der Navigation.
+    //
+    // Der Schutzhinweis (uv.adviceHigh/Low) faellt damit von der Uebersicht weg. Bei Index 1
+    // sagte er ohnehin nur "geringes Risiko"; ab 3 steht der Wert in HEUTE und die volle
+    // Empfehlung auf der UV-Ansicht.
   ];
+
+  // „Hier ist alles, was wir haben" gegen „hier ist, was du jetzt brauchst". Wind und
+  // Luftfeuchtigkeit beantworten die Frage, mit der jemand die Seite oeffnet; Taupunkt,
+  // Luftdruck (samt Trend), Sichtweite und Bewoelkungsgrad beantworten eine, die er selten
+  // stellt — und der Wetterzustand im Kopf sagt die Bewoelkung ohnehin schon.
+  //
+  // Sie sind nicht geloescht, nur eingeklappt. Beide Beschriftungen sind vorhandene
+  // Shell-Schluessel in allen 34 Sprachen (nav.more / act.close), also kein erfundener Text.
+  // Der Kopfbereich ist eine Client-Komponente und laeuft nur auf der geolocation-gegateten
+  // Uebersicht — hier verschwindet nichts aus einem indexierten Dokument.
+  const sichtbareChips = detailsOffen ? chips : chips.filter((ch) => !ch.sekundaer);
+  const versteckte = chips.length - sichtbareChips.length;
 
   // The displayed city name (localized + canonical) — reused for the heading and to
   // decide whether the region line would just repeat it (city-states).
@@ -417,7 +440,7 @@ export function CurrentHero() {
           initial={reduce ? false : "hidden"}
           animate="show"
         >
-          {chips.map((chip) => {
+          {sichtbareChips.map((chip) => {
             // Unified status tone — from the metric's level band, or the chip's own
             // descriptive band (UV). Drives BOTH the value colour and the pill so every
             // tile renders identically per status.
@@ -512,6 +535,17 @@ export function CurrentHero() {
             );
           })}
         </motion.div>
+        {versteckte > 0 || detailsOffen ? (
+          <button
+            type="button"
+            onClick={() => setDetailsOffen((v) => !v)}
+            aria-expanded={detailsOffen}
+            className="mt-2.5 inline-flex min-h-9 items-center gap-1.5 self-start rounded-xl bg-veil px-3 text-xs font-medium text-ink-soft transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 pointer-coarse:min-h-11"
+          >
+            <ChevronDown className={`size-3.5 transition-transform${detailsOffen ? " rotate-180" : ""}`} aria-hidden="true" />
+            {detailsOffen ? t("act.close") : t("nav.more")}
+          </button>
+        ) : null}
       </div>
     </GlassCard>
   );

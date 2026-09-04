@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen, cleanup } from "@testing-library/react";
+import { fireEvent, render, screen, cleanup } from "@testing-library/react";
 import { afterEach, describe, it, expect, vi } from "vitest";
 import type { Forecast } from "@/lib/types";
 import { LocaleProvider } from "@/lib/i18n";
@@ -122,15 +122,30 @@ describe("CurrentHero", () => {
     expect(screen.getAllByText("Partly cloudy").length).toBeGreaterThan(0);
   });
 
-  it("renders the four metric chip labels and the 'Feels like' label", () => {
+  it("leads with wind, humidity and 'Feels like' — the rest waits behind a click", () => {
+    // The hero used to open with six tiles plus a full-width UV row. Wind and humidity answer
+    // the question someone arrives with; dew point, pressure, visibility and cloud cover answer
+    // one they rarely ask — and the condition word above ("Partly cloudy") already tells the
+    // cloud story. They are collapsed, not deleted.
     renderHero();
     expect(screen.getByText("Wind")).toBeInTheDocument();
     expect(screen.getByText("Humidity")).toBeInTheDocument();
-    expect(screen.getByText("Pressure")).toBeInTheDocument();
-    expect(screen.getByText("Visibility")).toBeInTheDocument();
     // "Feels like" shares its parent <div> with the temperature value, so the
     // text is split across nodes — match the leading substring.
     expect(screen.getByText(/Feels like/)).toBeInTheDocument();
+    expect(screen.queryByText("Pressure")).toBeNull();
+    expect(screen.queryByText("Visibility")).toBeNull();
+  });
+
+  it("hands the secondary metrics back on demand, and says so to a screen reader", () => {
+    // A disclosure that hides data has to be reachable and announce its state, or the values
+    // are simply gone for anyone not using a mouse.
+    renderHero();
+    const knopf = screen.getByRole("button", { expanded: false });
+    fireEvent.click(knopf);
+    expect(screen.getByText("Pressure")).toBeInTheDocument();
+    expect(screen.getByText("Visibility")).toBeInTheDocument();
+    expect(screen.getByRole("button", { expanded: true })).toBeInTheDocument();
   });
 
   it("exposes the animated weather icon as an accessible image with a label", () => {

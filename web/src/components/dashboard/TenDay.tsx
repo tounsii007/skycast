@@ -19,14 +19,23 @@ export function TenDay() {
   const { units } = useLocation();
   const { t, tag, code } = useLocale();
   const [expanded, setExpanded] = useState<number | null>(null);
+  // Sieben Tage zuerst, der Rest auf Wunsch. Die volle Liste war mit 16 Zeilen der laengste
+  // Block der Uebersicht (auf dem Telefon 970 px gemessen, 04.09.2026) — und die Tage 8 bis 16
+  // sind die, deren Prognose am wenigsten traegt. Eine Woche beantwortet die Frage, mit der
+  // jemand herkommt; wer weiter schauen will, klickt einmal.
+  const [alleTage, setAlleTage] = useState(false);
 
   if (loading || !forecast) {
     return <TenDaySkeleton />;
   }
 
-  const days = forecast.daily;
-  const weekMin = Math.min(...days.map((d) => d.tempMin));
-  const weekMax = Math.max(...days.map((d) => d.tempMax));
+  const alleDaily = forecast.daily;
+  const days = alleTage ? alleDaily : alleDaily.slice(0, 7);
+  const weitere = alleDaily.length - days.length;
+  // Skala ueber ALLE Tage, nicht nur die sichtbaren — sonst veraendern die Balken beim
+  // Aufklappen ihre Laenge, obwohl sich die Werte nicht geaendert haben.
+  const weekMin = Math.min(...alleDaily.map((d) => d.tempMin));
+  const weekMax = Math.max(...alleDaily.map((d) => d.tempMax));
   const span = weekMax - weekMin || 1;
   const nowTemp = forecast.current.temperature;
   const spd = speedUnit(units, code);
@@ -170,6 +179,17 @@ export function TenDay() {
           );
         })}
       </div>
+      {weitere > 0 || alleTage ? (
+        <button
+          type="button"
+          onClick={() => setAlleTage((v) => !v)}
+          aria-expanded={alleTage}
+          className="mt-2 inline-flex min-h-9 items-center gap-1.5 self-start rounded-xl bg-veil px-3 text-xs font-medium text-ink-soft transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 pointer-coarse:min-h-11"
+        >
+          <ChevronDown className={`size-3.5 transition-transform${alleTage ? " rotate-180" : ""}`} aria-hidden="true" />
+          {alleTage ? t("act.close") : t("nav.more")}
+        </button>
+      ) : null}
     </GlassCard>
   );
 }
