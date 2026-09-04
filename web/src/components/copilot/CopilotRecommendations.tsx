@@ -1,6 +1,6 @@
 "use client";
 
-import { Sun, Sunrise, Sunset } from "lucide-react";
+import { Sunrise, Sunset } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
@@ -14,14 +14,12 @@ import {
   type Recommendation,
 } from "@/lib/copilot-engine";
 import { weatherInfo } from "@/lib/weather-codes";
-import { fmtZoned, fmtTemp } from "@/lib/units";
+import { fmtZoned } from "@/lib/units";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Gauge } from "@/components/ui/Gauge";
 import { CountUp } from "@/components/ui/CountUp";
-import { BarSeries } from "@/components/ui/BarSeries";
-import { Sparkline } from "@/components/ui/Sparkline";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { ACCENTS, tint } from "@/lib/colors";
+import { ACCENTS } from "@/lib/colors";
 
 const scoreHue = (s: number) => (s >= 75 ? ACCENTS.good : s >= 50 ? ACCENTS.mod : ACCENTS.bad);
 
@@ -51,8 +49,6 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
   // Omitting hour12 lets Intl emit the locale's own spoken hour label so the bare
   // "19" reads clearly as a clock time — de "19 Uhr", fr "19 h", en "7 PM", etc.
   const fmtH = (iso: string) => fmtZoned(iso, tag, { hour: "numeric" }, forecast.timezone);
-  const bestStart = best ? new Date(best.startTime).getTime() : 0;
-  const bestEnd = best ? new Date(best.endTime).getTime() : 0;
   const fmtClock = (iso: string) => fmtZoned(iso, tag, { hour: "numeric", minute: "2-digit" }, forecast.timezone);
 
   // Sun window today (sunrise → now → sunset) — data only.
@@ -96,50 +92,6 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
   // Groups with nothing to report. They keep their place in the card, not their own frame.
   const quiet = groups.filter((g) => g.sev === 0 && g.recs.length > 0);
 
-  // Hourly strip data (drop-ins for the shared chart primitives). The current
-  // hour is index 0 (hourlyOutdoor starts there). Night hours are dimmed via an
-  // alpha suffix; the tooltip carries the localized hour + score + temperature
-  // (+ precip % when non-zero) — all data-only, so no new translation strings.
-  const scoreVals = hours.map((h) => h.score);
-  const tempVals = hours.map((h) => h.temp);
-  const nowIdx = 0;
-  const barColor = (v: number, i: number) => {
-    const base = v >= 75 ? ACCENTS.good : v >= 60 ? "#9ad94c" : v >= 45 ? ACCENTS.mod : v >= 30 ? ACCENTS.warn : ACCENTS.bad;
-    return hours[i].isDay ? base : `${tint(base, 55)}`;
-  };
-  // Per-hour scrub tooltip — richer than a bare number: the localized hour, the
-  // score out of 100, a qualitative category (Great/Okay/Poor), and a temperature
-  // (+ precip % when wet) pill. All data-only (existing strings), so no new i18n.
-  const barTip = (i: number) => {
-    const h = hours[i];
-    const temp = fmtTemp(h.temp, units, true, tag);
-    const cat = h.score >= 75 ? t("cop.scoreGreat") : h.score >= 50 ? t("cop.scoreOkay") : t("cop.scorePoor");
-    return {
-      label: fmtH(h.time),
-      value: `${h.score}/100`,
-      sub: cat,
-      delta: h.pop > 0 ? `${temp} · ${Math.round(h.pop)}%` : temp,
-      accent: scoreHue(h.score),
-    };
-  };
-  // Localized hour labels for the overlaid temperature curve's scrub tooltip.
-  const hourLabels = hours.map((h) => fmtH(h.time));
-  // Tooltip for the orange TEMPERATURE curve — headlined by the temperature (the
-  // curve's own value, in the hot accent), with the outdoor score kept as a delta
-  // so the unified tooltip loses nothing. All data-only → no new i18n.
-  const tempTip = (i: number) => {
-    const h = hours[i];
-    const cat = h.score >= 75 ? t("cop.scoreGreat") : h.score >= 50 ? t("cop.scoreOkay") : t("cop.scorePoor");
-    return {
-      label: fmtH(h.time),
-      value: h.pop > 0 ? `${fmtTemp(h.temp, units, true, tag)} · ${Math.round(h.pop)}%` : fmtTemp(h.temp, units, true, tag),
-      sub: cat,
-      delta: `${h.score}/100`,
-      deltaColor: scoreHue(h.score),
-      accent: ACCENTS.hot,
-    };
-  };
-
   return (
     <div className="grid content-start gap-4">
       <GlassCard edge="breathe" edgeColor={scoreColor} className="group flex flex-col items-center">
@@ -168,86 +120,19 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
           {score >= 75 ? t("cop.scoreGreat") : score >= 50 ? t("cop.scoreOkay") : t("cop.scorePoor")}
         </p>
 
-        {hours.length > 0 && (
-          <div className="mt-4 w-full">
-            {/* No heading here. This chart plots the OUTDOOR SCORE per hour, not the hourly
-                forecast — it was labelled `sec.hourly`, which both misnamed it and made
-                "Stündliche Vorhersage" appear TWICE as an <h2> on /de (measured 04.09.2026),
-                once here and once on the real hourly strip in the main column. The card's own
-                label two rows up already says `cop.outdoor`, and the legend below the chart
-                repeats it beside the colour key, so a third heading said nothing a reader
-                did not already have. */}
-            <div className="mb-1.5 flex items-center justify-end">
-              {best && (
-                <span className="flex items-center gap-1 text-[11px] text-ink-soft">
-                  <Sun className="size-3 text-good" />
-                  <span className="tnum">{fmtH(best.startTime)}–{fmtH(best.endTime)}</span>
-                </span>
-              )}
-            </div>
-            <div className="relative">
-              {/* Best-window band — a soft green column behind the bars. */}
-              {best && (
-                <div
-                  className="pointer-events-none absolute inset-y-0 z-0 rounded-lg"
-                  style={{
-                    left: `${(Math.max(0, hours.findIndex((h) => new Date(h.time).getTime() >= bestStart)) / hours.length) * 100}%`,
-                    width: `${(hours.filter((h) => { const m = new Date(h.time).getTime(); return m >= bestStart && m <= bestEnd; }).length / hours.length) * 100}%`,
-                    background: "linear-gradient(180deg, rgba(56,224,138,0.16), rgba(56,224,138,0.02))",
-                    boxShadow: "inset 0 0 0 1px rgba(56,224,138,0.35)",
-                  }}
-                />
-              )}
-              {/* "Now" marker at the leading edge (index 0 = current hour). */}
-              <div
-                className="pointer-events-none absolute inset-y-0 z-10 w-px bg-white/60"
-                style={{ left: `${((nowIdx + 0.5) / hours.length) * 100}%`, boxShadow: "0 0 6px rgba(255,255,255,0.6)" }}
-              />
-              {/* Score bars — per-hour color, scrub tooltip + arrow-key a11y (BarSeries). */}
-              <BarSeries
-                className="relative z-[5]"
-                values={scoreVals}
-                max={100}
-                color={barColor}
-                height={72}
-                ariaLabel={t("cop.outdoor")}
-                tickEvery={3}
-                tickLabel={(i) => fmtH(hours[i].time)}
-                tip={barTip}
-              />
-              {/* Temperature curve overlaid on the bar area — now the top INTERACTIVE
-                  layer: hovering anywhere rides a crosshair dot along the orange line
-                  and shows the hour's temperature (+ score) tooltip. */}
-              <Sparkline
-                className="absolute inset-x-0 top-0 z-[6]"
-                values={tempVals}
-                height={72}
-                color={ACCENTS.hot}
-                fill={false}
-                dot={false}
-                live={false}
-                animate={false}
-                strokeWidth={1.5}
-                interactive
-                ariaLabel={t("chart.temp")}
-                times={hourLabels}
-                tip={tempTip}
-              />
-            </div>
-            {/* Legend — titles the two series so the orange curve reads as the
-                temperature, not an unlabelled overlay. */}
-            <div className="mt-1.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10px] text-ink-dim">
-              <span className="inline-flex items-center gap-1.5"><span className="inline-block h-2 w-2.5 rounded-sm" style={{ background: ACCENTS.good }} aria-hidden="true" />{t("cop.outdoor")}</span>
-              <span className="inline-flex items-center gap-1.5"><span className="inline-block h-[3px] w-3.5 rounded-full" style={{ background: ACCENTS.hot }} aria-hidden="true" />{t("chart.temp")}</span>
-            </div>
-            {best && (
-              <div className="mt-1.5 text-center text-[11px] text-ink-dim">
-                {t("sec.bestToday")} ·{" "}
-                <span className="font-semibold" style={{ color: scoreHue(best.score) }}>{best.score}</span>
-                <span className="text-ink-dim">/100</span>
-              </div>
-            )}
-          </div>
+        {/* KEIN Stundendiagramm mehr. Es lag als 72 px hohes Balkenfeld unter der Anzeige,
+            mit einer orangen Temperaturkurve DARUEBER, einem gruenen Band fuer das beste
+            Fenster, einem Jetzt-Strich und einer zweizeiligen Legende, die erklaerte, welche
+            Farbe was bedeutet. Wer die Stunden lesen will, hat die Stundenprognose in der
+            Hauptspalte — mit Uhrzeit, Grad und Symbol statt zweier Kurven, die man abtasten
+            muss. Was das Diagramm als EINZIGES wirklich sagte, steht jetzt als Zeile darunter:
+            wann es heute am besten ist. */}
+        {best && (
+          <p className="mt-2 text-center text-[11px] text-ink-dim">
+            {t("sec.bestToday")} · <span className="tnum">{fmtH(best.startTime)}–{fmtH(best.endTime)}</span> ·{" "}
+            <span className="font-semibold" style={{ color: scoreHue(best.score) }}>{best.score}</span>
+            <span className="text-ink-dim">/100</span>
+          </p>
         )}
       </GlassCard>
 

@@ -15,7 +15,7 @@ import { OverviewMotion } from "@/components/home/OverviewMotion";
 // initial homepage bundle + the initial hydration burst. Same skeleton height, so no layout shift.
 // SunriseSunset + NextHours (#6.3) join StatsChart/Copilot/Travel/WorldMetros here — the deepest
 // below-fold cards, taken out of the critical-path hydration to lower mobile TBT/main-thread.
-import { StatsChartLazy, CopilotRecommendationsLazy, WorldMetrosLazy, SunriseSunsetCardLazy, NextHoursTempCardLazy, NextHoursPrecipCardLazy } from "@/components/home/home-lazy";
+import { StatsChartLazy, CopilotRecommendationsLazy, WorldMetrosLazy, SunriseSunsetCardDesktop, NextHoursTempCardLazy, NextHoursPrecipCardLazy } from "@/components/home/home-lazy";
 import { CitySurroundings } from "@/components/dashboard/CitySurroundings";
 import { NearbyCities } from "@/components/dashboard/NearbyCities";
 import { ShownCitiesProvider } from "@/lib/shown-cities";
@@ -118,7 +118,7 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
         <AlertsCard />
         <WeatherAlertsOptIn />
         <CopilotRecommendationsLazy showSun={false} />
-        <SunriseSunsetCardLazy />
+        <SunriseSunsetCardDesktop />
         {/* The 300×600 skyscraper was rejected here once because it overhung the sidebar. That
             objection no longer holds: with the alerts, opt-in, copilot advice and sun-times cards
             the column now measures ~2680 px on a 1440-wide desktop — as tall as the main column,

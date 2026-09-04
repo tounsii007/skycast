@@ -38,3 +38,33 @@ export function useSmallViewport(): boolean {
     () => false,
   );
 }
+
+// Ab hier ist eine Ansicht ein Schreibtisch: `lg`. Genau dort wird aus der gestapelten
+// Spalte der Uebersicht eine echte Seitenspalte (`lg:grid-cols-3` in HomeBody), und nur dort
+// steht neben dem Hauptinhalt Platz, den eine reine Schaukarte fuellen darf.
+const LARGE = "(min-width: 1024px)";
+
+/**
+ * Ist die Ansicht schreibtischgross?
+ *
+ * Umgekehrte Vorsicht als bei [[useSmallViewport]]: der Server antwortet "nein". Das ist hier
+ * die richtige Richtung, weil der einzige Aufrufer damit entscheidet, ob er eine faul geladene
+ * Karte ueberhaupt EINBINDET. Ein "ja" waehrend der Hydration wuerde ihr Buendel auch auf dem
+ * Telefon anfordern — auf genau dem Geraet, dem die Verzoegerung gilt. Auf dem Schreibtisch
+ * erscheint die Karte dadurch eine Runde spaeter; sie laedt ohnehin erst nach der Hydration
+ * (`ssr: false`), also kostet das dort nichts.
+ */
+export function useLargeViewport(): boolean {
+  const subscribe = useCallback((onChange: () => void) => {
+    if (typeof window === "undefined" || !window.matchMedia) return () => {};
+    const mql = window.matchMedia(LARGE);
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+  }, []);
+
+  return useSyncExternalStore(
+    subscribe,
+    () => (typeof window !== "undefined" && !!window.matchMedia && window.matchMedia(LARGE).matches),
+    () => false,
+  );
+}

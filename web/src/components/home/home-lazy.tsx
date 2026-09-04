@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { useLargeViewport } from "@/lib/use-small-viewport";
 
 // Below-the-fold, purely-visual dashboard cards (NO crawlable links, so SEO is unaffected) split into
 // lazy client chunks so their JavaScript — StatsChart's d3-shape path math, the Copilot advice engine
@@ -54,3 +55,19 @@ export const NextHoursPrecipCardLazy = dynamic(
   () => import("@/components/dashboard/NextHours").then((m) => m.NextHoursPrecipCard),
   { ssr: false, loading: () => <Skeleton className="h-[132px] rounded-3xl glass" /> },
 );
+
+/**
+ * Die Sonnenauf-/untergangskarte gibt es nur auf schreibtischgrossen Ansichten.
+ *
+ * Sie ist die groesste reine Schaukarte der Uebersicht: ein animierter Bogen mit Wolken, in
+ * dem drei Zahlen stehen, die auch als drei Zeilen dastehen koennten. Auf dem Telefon stand
+ * sie am Ende einer ohnehin langen Spalte und kostete dort das schwerste Hydrations-Buendel
+ * aller Karten. Auf dem Schreibtisch fuellt sie Platz in der Seitenspalte, der sonst leer
+ * bliebe — dort darf sie bleiben.
+ *
+ * Ausgehaengt, nicht bloss versteckt: `hidden lg:block` haette ihr Buendel weiterhin auf jedem
+ * Telefon angefordert.
+ */
+export function SunriseSunsetCardDesktop() {
+  return useLargeViewport() ? <SunriseSunsetCardLazy /> : null;
+}

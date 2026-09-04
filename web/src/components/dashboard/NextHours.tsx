@@ -4,11 +4,10 @@ import { CloudRain, Thermometer } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { fmtNum, fmtTemp, fmtZoned, tempColor, tempInk } from "@/lib/units";
+import { fmtNum, fmtTemp, fmtZoned, tempInk } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition, effectivePop } from "@/lib/weather-codes";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
-import { HeatStrip } from "@/components/ui/HeatStrip";
 import { BarSeries } from "@/components/ui/BarSeries";
 import { Skeleton } from "@/components/ui/Skeleton";
 
@@ -37,13 +36,11 @@ function forwardHours(forecast: NonNullable<ReturnType<typeof useForecastData>["
 export function NextHoursTempCard() {
   const { forecast, loading } = useForecastData();
   const { units } = useLocation();
-  const { t, tag, code } = useLocale();
+  const { t, tag } = useLocale();
   if (loading || !forecast) return <Skeleton className="h-[188px] rounded-3xl glass" />;
   const hours = forwardHours(forecast, 48);
   if (!hours.length) return null;
   const temps = hours.map((h) => h.temperature);
-  const isDay = hours.map((h) => h.isDay);
-  const labels = hours.map((h) => hourLabel(h.time, forecast.timezone, tag));
   const tMin = Math.min(...temps);
   const tMax = Math.max(...temps);
   // Daypart min/max across the 48h window, bucketed by the PLACE's local hour
@@ -70,25 +67,15 @@ export function NextHoursTempCard() {
         <CardLabel>{t("pro.temp48.title")}</CardLabel>
         <span className="grid size-7 shrink-0 place-items-center rounded-xl bg-warn/10 text-warn transition-transform duration-300 group-hover:scale-110"><Thermometer className="size-4" /></span>
       </div>
-      <HeatStrip
-        values={temps}
-        colorFor={tempColor}
-        times={labels}
-        isDay={isDay}
-        height={32}
-        className="mt-3"
-        // Enriched scrub tooltip: time + temperature + the hour's weather condition
-        // (localized, reusing localizedCondition — no new i18n), in the temp ramp colour.
-        tip={(i) => ({
-          label: labels[i],
-          value: fmtTemp(temps[i], units, true, tag),
-          sub: localizedCondition(hours[i].weatherCode, code),
-          accent: tempColor(temps[i]),
-        })}
-        tickEvery={8}
-        tickLabel={(i) => labels[i] ?? ""}
-        ariaLabel={t("pro.temp48.title")}
-      />
+      {/* KEIN Farbband mehr. 48 Zellen ohne Zahlen, mit einer Achse, die nur jede achte
+          Stunde beschriftet — abgelesen werden konnte daraus nichts als "es wird waermer",
+          und dafuer sagen die drei Kacheln darunter zwei Zeilen tiefer schon konkrete Grade.
+          Der Griff nach dem Scrub-Werkzeug (antippen und halten, um EINE Stunde zu erfahren)
+          war auf dem Telefon ohnehin unauffindbar; die Stundenprognose in der Hauptspalte
+          nennt dieselben Stunden im Klartext.
+
+          Geblieben ist genau das, was ohne Interaktion lesbar war: Min/Max ueber die 48
+          Stunden und die drei Tagesabschnitte. */}
       <div className="mt-2 flex items-center gap-4 text-xs text-ink-dim">
         <span className="tnum whitespace-nowrap">{t("chart.low")} <span className="font-semibold text-ink-soft">{fmtTemp(tMin, units, true, tag)}</span></span>
         <span className="tnum whitespace-nowrap">{t("chart.high")} <span className={hotCls("font-semibold text-ink-soft", tMax)} style={hotStyle(tMax)}>{fmtTemp(tMax, units, true, tag)}</span></span>

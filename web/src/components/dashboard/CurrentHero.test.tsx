@@ -124,17 +124,36 @@ describe("CurrentHero", () => {
 
   it("leads with wind, humidity and 'Feels like' — the rest waits behind a click", () => {
     // The hero used to open with six tiles plus a full-width UV row. Wind and humidity answer
-    // the question someone arrives with; dew point, pressure, visibility and cloud cover answer
-    // one they rarely ask — and the condition word above ("Partly cloudy") already tells the
-    // cloud story. They are collapsed, not deleted.
+    // the question someone arrives with; dew point, pressure and cloud cover answer one they
+    // rarely ask — and the condition word above ("Partly cloudy") already tells the cloud
+    // story. They are collapsed, not deleted.
     renderHero();
-    expect(screen.getByText("Wind")).toBeInTheDocument();
-    expect(screen.getByText("Humidity")).toBeInTheDocument();
+    // Twice each: once in the single card that small views get, once as the tile that large
+    // views get. Only one of the two is ever displayed — see the layout test below.
+    expect(screen.getAllByText("Wind")).toHaveLength(2);
+    expect(screen.getAllByText("Humidity")).toHaveLength(2);
     // "Feels like" shares its parent <div> with the temperature value, so the
     // text is split across nodes — match the leading substring.
     expect(screen.getByText(/Feels like/)).toBeInTheDocument();
     expect(screen.queryByText("Pressure")).toBeNull();
-    expect(screen.queryByText("Visibility")).toBeNull();
+    expect(screen.queryByText("Dew pt")).toBeNull();
+    expect(screen.queryByText("Cloud")).toBeNull();
+    // Visibility is the exception: on large views wind + humidity leave one grid column
+    // empty, and it fills it. Exactly once — it must not also sit in the small-view card.
+    expect(screen.getAllByText("Visibility")).toHaveLength(1);
+  });
+
+  it("keeps the two layouts from ever showing at once", () => {
+    // Wind and humidity exist twice in the document: merged into ONE card for small views,
+    // and as two separate tiles for large ones. jsdom applies no media queries, so what keeps
+    // them apart is the pair of classes — and nothing else. If one of them were dropped, both
+    // layouts would render on top of each other on a real screen.
+    renderHero();
+    const [imKlein, alsKachel] = screen.getAllByText("Wind");
+    expect(imKlein.closest("div.col-span-2")).toHaveClass("sm:hidden");
+    expect(alsKachel.closest("div.rounded-2xl")).toHaveClass("max-sm:hidden");
+    // Und die Fuellkachel gehoert nur den grossen Ansichten.
+    expect(screen.getByText("Visibility").closest("div.rounded-2xl")).toHaveClass("max-sm:hidden");
   });
 
   it("hands the secondary metrics back on demand, and says so to a screen reader", () => {
@@ -144,7 +163,14 @@ describe("CurrentHero", () => {
     const knopf = screen.getByRole("button", { expanded: false });
     fireEvent.click(knopf);
     expect(screen.getByText("Pressure")).toBeInTheDocument();
-    expect(screen.getByText("Visibility")).toBeInTheDocument();
+    expect(screen.getByText("Dew pt")).toBeInTheDocument();
+    // Cloud cover comes back on large views only: in a phone-width tile its own value was
+    // clipped to "100…", and the condition word above the grid already says "Overcast".
+    expect(screen.getByText("Cloud").closest("div.rounded-2xl")).toHaveClass("max-sm:hidden");
+    expect(screen.getByText("Pressure").closest("div.rounded-2xl")).not.toHaveClass("max-sm:hidden");
+    // Visibility was already there as the large-view filler. Opening the details must not
+    // give it a second tile next to its own.
+    expect(screen.getAllByText("Visibility")).toHaveLength(1);
     expect(screen.getByRole("button", { expanded: true })).toBeInTheDocument();
   });
 
@@ -158,7 +184,7 @@ describe("CurrentHero", () => {
     renderHero();
     // fixture: wind 14.2 < gusts 28.6 → the Wind chip gains a "gusts …" sub-line,
     // and nothing in the grid renders the unavailable dash (visibility 24 km, uv 4…).
-    expect(screen.getByText(/gusts/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/gusts/i)).toHaveLength(2); // beide Fassungen, siehe oben
     expect(screen.queryByText("—")).toBeNull();
   });
 
