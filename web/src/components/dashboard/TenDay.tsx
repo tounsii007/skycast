@@ -19,10 +19,10 @@ export function TenDay() {
   const { units } = useLocation();
   const { t, tag, code } = useLocale();
   const [expanded, setExpanded] = useState<number | null>(null);
-  // Sieben Tage zuerst, der Rest auf Wunsch. Die volle Liste war mit 16 Zeilen der laengste
+  // DREI Tage zuerst, der Rest auf Wunsch. Die volle Liste war mit 16 Zeilen der laengste
   // Block der Uebersicht (auf dem Telefon 970 px gemessen, 04.09.2026) — und die Tage 8 bis 16
-  // sind die, deren Prognose am wenigsten traegt. Eine Woche beantwortet die Frage, mit der
-  // jemand herkommt; wer weiter schauen will, klickt einmal.
+  // sind die, deren Prognose am wenigsten traegt. Heute, morgen und uebermorgen beantworten
+  // die Frage, mit der jemand herkommt; wer weiter schauen will, klickt einmal.
   const [alleTage, setAlleTage] = useState(false);
 
   if (loading || !forecast) {
@@ -30,7 +30,7 @@ export function TenDay() {
   }
 
   const alleDaily = forecast.daily;
-  const days = alleTage ? alleDaily : alleDaily.slice(0, 7);
+  const days = alleTage ? alleDaily : alleDaily.slice(0, 3);
   const weitere = alleDaily.length - days.length;
   // Skala ueber ALLE Tage, nicht nur die sichtbaren — sonst veraendern die Balken beim
   // Aufklappen ihre Laenge, obwohl sich die Werte nicht geaendert haben.
@@ -92,12 +92,18 @@ export function TenDay() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: Math.min(i * 0.03, 0.24), duration: 0.25 }}
-                className="grid w-full grid-cols-[54px_26px_38px_minmax(0,1fr)_auto] items-center gap-2 rounded-xl py-2.5 text-start transition hover:bg-veil sm:gap-3"
+                className="grid w-full grid-cols-[minmax(96px,1.2fr)_26px_38px_minmax(0,2fr)_auto] items-center gap-2 rounded-xl py-2.5 text-start transition hover:bg-veil sm:gap-3"
               >
-                <div>
+                <div className="min-w-0">
                   <div className={`text-sm font-medium ${isToday ? "text-brand" : "text-ink"}`}>{name}</div>
-                  <div className="text-xs text-ink-dim">
+                  {/* Datum UND Zustand. Der Zustand hing bisher allein am Hover-Tip ueber dem
+                      Symbol — auf einem Telefon gibt es kein Hover, dort war er nur durch
+                      Aufklappen der Zeile zu erreichen. Ein Wettersymbol allein unterscheidet
+                      „bewoelkt" nicht zuverlaessig von „bedeckt". */}
+                  <div className="truncate text-xs text-ink-dim">
                     {fmtZoned(d.date, tag, { month: "short", day: "numeric" }, forecast.timezone)}
+                    {" · "}
+                    {localizedCondition(d.weatherCode, code)}
                   </div>
                 </div>
                 {/* Condition surfaced on hover via the modern styled Tip (replaces

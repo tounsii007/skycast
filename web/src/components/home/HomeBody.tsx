@@ -15,7 +15,7 @@ import { OverviewMotion } from "@/components/home/OverviewMotion";
 // initial homepage bundle + the initial hydration burst. Same skeleton height, so no layout shift.
 // SunriseSunset + NextHours (#6.3) join StatsChart/Copilot/Travel/WorldMetros here — the deepest
 // below-fold cards, taken out of the critical-path hydration to lower mobile TBT/main-thread.
-import { StatsChartLazy, CopilotRecommendationsLazy, TravelCardLazy, WorldMetrosLazy, SunriseSunsetCardLazy, NextHoursTempCardLazy, NextHoursPrecipCardLazy } from "@/components/home/home-lazy";
+import { StatsChartLazy, CopilotRecommendationsLazy, WorldMetrosLazy, SunriseSunsetCardLazy, NextHoursTempCardLazy, NextHoursPrecipCardLazy } from "@/components/home/home-lazy";
 import { CitySurroundings } from "@/components/dashboard/CitySurroundings";
 import { NearbyCities } from "@/components/dashboard/NearbyCities";
 import { ShownCitiesProvider } from "@/lib/shown-cities";
@@ -24,7 +24,6 @@ import { SeedLocationProvider } from "@/lib/location-context";
 import { ForecastProvider } from "@/lib/forecast-context";
 // Built server-side so the heavy travel-data arrays stay out of the client bundle;
 // only the minimal pool rows cross to the client TravelCard as props.
-import { HOME_TRAVEL_POOLS } from "@/lib/home-travel-pools";
 import type { GeoPlace, Forecast } from "@/lib/types";
 
 /**
@@ -126,7 +125,16 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
             367 px wide. It sits mid-column rather than at the end so it is inside the reading
             path, and it carries the highest eCPM of any format we place. */}
         <AdSidebar />
-        <TravelCardLazy worldwide={HOME_TRAVEL_POOLS.worldwide} europe={HOME_TRAVEL_POOLS.europe} />
+        {/* KEINE Reiseziel-Rangliste mehr auf der Uebersicht. Sie war mit 848 px der groesste
+            Block der Seitenspalte (Telefon, 04.09.2026) und brachte elf Filter-Chips —
+            Weltweit/Europa/In der Naehe plus sieben Sortierungen — in eine 367 px schmale
+            Spalte, fuer eine Funktion, die niemand sucht, wenn er das Wetter seines Ortes
+            aufruft.
+            Verloren geht nichts: /travel-weather ist dieselbe Funktion in ganzer Breite, mit
+            Karten statt Zeilen, und steht als „Reisewetter" in der Hauptnavigation. Die
+            Komponente bleibt im Bestand (zwei Waechter lesen ihren Pfad), nur eingebunden ist
+            sie hier nicht mehr — mitsamt den grossen Reisedaten-Arrays, die sie als einer von
+            zwei Laufzeit-Importeuren in das Startseiten-Buendel zog. */}
         {/* The sidebar carries a SINGLE unit — the 300×600 skyscraper above (highest eCPM
             of any format we place). A second 300×250 below the travel card was removed: it
             sat far down the column with only the travel card between it and the skyscraper,

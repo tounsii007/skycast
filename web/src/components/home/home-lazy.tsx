@@ -27,10 +27,6 @@ export const CopilotRecommendationsLazy = dynamic(
 // Both are below the LCP hero and carry only dynamic (reshuffled, non-canonical) links, so ssr:false
 // costs no stable SEO content. Skeleton heights approximate the loaded cards (both below the fold, so
 // any residual shift is within the ~0.006 non-forecast CLS budget).
-export const TravelCardLazy = dynamic(
-  () => import("@/components/dashboard/TravelCard").then((m) => m.TravelCard),
-  { ssr: false, loading: () => <Skeleton className="h-[480px] rounded-3xl glass" /> },
-);
 
 export const WorldMetrosLazy = dynamic(
   () => import("@/components/dashboard/WorldMetros").then((m) => m.WorldMetros),
