@@ -33,6 +33,7 @@ import { CityLiveCards } from "@/components/seo/CityLiveCards";
 import { CityWeatherFallback, type FallbackLabels } from "@/components/seo/CityWeatherFallback";
 import { PrecipBars, TempTrend, HourHeatStrip, WindBars } from "@/components/seo/VariantCharts";
 import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
+import { cityDescOverride, cityProfileHeading } from "@/lib/seo/city-desc-overrides";
 import { citySiteParagraph } from "@/lib/seo/city-site-facts";
 import { provenanceText, climateIntroLocalized } from "@/lib/seo/city-page-locales";
 import { ForecastFeedback } from "@/components/seo/ForecastFeedback";
@@ -544,6 +545,11 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       ? cityClimateIntro(city.name, country, city.lat, city.lon)
       : climateIntroLocalized(lang, cityLoc, countryLoc, city.lat, city.lon);
   const provenance = variant ? null : provenanceText(lang, cityLoc);
+
+  // Hand-written city profile — the tier above the generated intro, present for capitals,
+  // metropolises, islands and holiday destinations (lib/seo/city-desc-overrides). Base page only:
+  // repeated across a city's forecast variants it would be five copies of one paragraph.
+  const cityProfile = variant ? null : cityDescOverride(city, lang, cityLoc);
 
   // Up to two derived sentences about THIS city right now, at most one per family, silent where the
   // week supports nothing worth saying — which on this pool is the common case, by design.
@@ -1175,6 +1181,16 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <p data-speakable className="text-sm text-ink-soft">{vLead ?? summary}</p>
         {windowContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{windowContext}</p>}
       </div>
+
+      {/* The hand-written city profile, directly under the lead: what shapes the weather HERE —
+          setting, relief, coast, the mechanism behind the seasons. Evergreen by design, so it
+          reads the same on every crawl; the live numbers above are what changes. */}
+      {cityProfile && (
+        <section aria-labelledby="city-profile-heading" className="rounded-3xl glass p-5">
+          <h2 id="city-profile-heading" className="text-sm font-semibold text-ink">{cityProfileHeading(lang)}</h2>
+          <p data-speakable className="mt-2 text-[15px] leading-relaxed text-ink-soft">{cityProfile}</p>
+        </section>
+      )}
 
       {twins.length > 0 && (
         // High on the page, right after the live numbers and the lead — the point at which a

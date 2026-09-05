@@ -19,6 +19,8 @@ import { primaryCityRobots } from "@/lib/seo/robots";
 import { localizedCity, localizedCountry, localizedRegion } from "@/lib/place-i18n";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { windowVariantDescription } from "@/lib/seo/city-vertical-meta";
+import { cityDescOverride } from "@/lib/seo/city-desc-overrides";
+import { composeMetaDesc } from "@/lib/seo/meta-description";
 
 // Split a trailing time-variant (tomorrow/weekend/14-days/hourly) off the slug.
 // Variant pages are localized ONLY for languages in `hasVariantLocale` (ar/fa);
@@ -78,7 +80,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // pushes them over. Measured live 01.09.2026 on a 330-URL sample: 13 titles over 70 characters,
     // 6 of them region-qualified city pages. See lib/seo/title-clamp.
     const title = clampTitle(vs ? vs.metaTitle[variant!](label) : t.metaTitle(label));
-    const description = windowVariantDescription(variant, lang, r.city, vs ? vs.metaDesc[variant!](cityLoc, country) : t.metaDesc(cityLoc, country));
+    const description = variant
+      ? windowVariantDescription(variant, lang, r.city, vs!.metaDesc[variant](cityLoc, country))
+      // Base page: lead with the hand-written profile where one exists (same rule as the (en) twin).
+      : composeMetaDesc(cityDescOverride(r.city, lang, cityLoc), t.metaDesc(cityLoc, country));
     // VERIFIED canonical — same rule as the (en) twin (lib/seo/city-canonical).
     const path = await canonicalCityPath(r.city, segs);
     const canonical = `${SITE_URL}/${lang}${path}${variant ? `/${variant}` : ""}`;

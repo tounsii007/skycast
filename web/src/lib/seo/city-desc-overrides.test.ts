@@ -1,0 +1,113 @@
+// The hand-written tier on the primary /weather/<country>/<city> page. The guards are about the
+// ways a profile can silently stop being what it claims: a key that never resolves (the text
+// then renders nowhere and nobody notices), a language that quietly falls back to English, a
+// batch whose sentences all open the same way, and a shadowed same-name twin inheriting the
+// primary city's paragraph.
+import { describe, it, expect } from "vitest";
+import {
+  cityDescOverride,
+  cityDescKeys,
+  CITY_DESC_OVERRIDE_KEYS,
+  CITY_PROFILE_HEADING,
+  cityProfileHeading,
+} from "./city-desc-overrides";
+import { TRANSLATION_LANGS } from "./i18n-seo";
+
+const CJK = new Set(["ja", "zh", "ko"]);
+const ALL = ["en", ...TRANSLATION_LANGS];
+
+/** Rebuild the place the lookup expects from a key. */
+function placeOf(key: string) {
+  const [cc, slug] = key.split("/");
+  return { countryCode: cc.toUpperCase(), name: slug, slug };
+}
+
+describe("city profiles (city-desc-overrides)", () => {
+  it("keys are <cc>/<slug> in lower case, and every key resolves through the lookup", () => {
+    for (const key of CITY_DESC_OVERRIDE_KEYS) {
+      expect(key, key).toMatch(/^[a-z]{2}\/[a-z0-9]+(?:-[a-z0-9]+)*$/);
+      expect(cityDescOverride(placeOf(key), "en", "X"), `${key}: lookup by slug`).toBeTruthy();
+    }
+  });
+
+  it("ships a native paragraph in every language, not an English fallback", () => {
+    const gaps: string[] = [];
+    for (const key of CITY_DESC_OVERRIDE_KEYS) {
+      const en = cityDescOverride(placeOf(key), "en", "X");
+      expect(en, `${key}: no English profile`).toBeTruthy();
+      for (const lang of TRANSLATION_LANGS) {
+        const s = cityDescOverride(placeOf(key), lang, "X");
+        if (!s || s === en) gaps.push(`${key}/${lang}`);
+      }
+    }
+    expect(gaps).toEqual([]);
+  });
+
+  it("substitutes the localized city name and stays a short paragraph, in EVERY language", () => {
+    // Two bands, as in ski-desc-overrides: CJK carries far more meaning per character. The
+    // profile is two to three sentences (the ski lead is one), so both bands sit higher than
+    // the ski test's — measured on the first batch and asserted with headroom.
+    for (const key of CITY_DESC_OVERRIDE_KEYS) {
+      for (const lang of ALL) {
+        const s = cityDescOverride(placeOf(key), lang, "Testort")!;
+        expect(s, `${key}/${lang}`).toContain("Testort");
+        expect(s, `${key}/${lang}`).not.toContain("{name}");
+        expect(s, `${key}/${lang} carries a straight ASCII quote`).not.toMatch(/"/);
+        expect(s, `${key}/${lang} carries a control character`).not.toMatch(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/);
+        const [lo, hi] = CJK.has(lang) ? [60, 360] : [160, 640];
+        expect(s.length, `${key}/${lang} length ${s.length}`).toBeGreaterThan(lo);
+        expect(s.length, `${key}/${lang} length ${s.length}`).toBeLessThan(hi);
+      }
+    }
+  });
+
+  it("never gives two cities the same paragraph, in any language", () => {
+    for (const lang of ALL) {
+      const seen = new Map<string, string>();
+      for (const key of CITY_DESC_OVERRIDE_KEYS) {
+        const s = cityDescOverride(placeOf(key), lang, "X")!;
+        const prior = seen.get(s);
+        expect(prior, `${lang}: ${key} repeats ${prior}`).toBeUndefined();
+        seen.set(s, key);
+      }
+    }
+  });
+
+  it("does not open the same way over and over — no opening shared by more than 15 % of the pool", () => {
+    // A templated pool is recognisable by its first words. With the name masked, the most
+    // common four-word opening must stay a small minority of the pool (15 %; translators of an inflected language converge on fewer verbs than English has), in English (which the
+    // translators work from) and in every translation (which must not reintroduce a template
+    // the English avoided). Pools under 20 entries are too small to measure.
+    if (CITY_DESC_OVERRIDE_KEYS.length < 20) return;
+    const limit = Math.max(3, Math.ceil(CITY_DESC_OVERRIDE_KEYS.length * 0.15));
+    for (const lang of ALL) {
+      const counts = new Map<string, number>();
+      for (const key of CITY_DESC_OVERRIDE_KEYS) {
+        const s = cityDescOverride(placeOf(key), lang, "NAME")!;
+        const words = s.split(/\s+/).slice(0, CJK.has(lang) ? 1 : 4).join(" ").toLowerCase();
+        // CJK: twelve characters, because "NAME位于" (is located at) is the encyclopedic verb of Chinese,
+        // not a template, and Korean opens on "NAME 시는" (the particle-safe topic form) — the noun after
+        // them is what distinguishes one city from the next.
+        const opening = CJK.has(lang) ? s.slice(0, 12) : words;
+        counts.set(opening, (counts.get(opening) ?? 0) + 1);
+      }
+      const [top, n] = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
+      expect(n, `${lang}: "${top}" opens ${n} of ${CITY_DESC_OVERRIDE_KEYS.length} profiles`).toBeLessThanOrEqual(limit);
+    }
+  });
+
+  it("prefers the DB canonical slug, then slugify(name), and never serves a shadowed twin", () => {
+    expect(cityDescKeys({ countryCode: "DE", name: "München", slug: "munich" })).toEqual(["de/munich", "de/munchen"]);
+    expect(cityDescKeys({ countryCode: "DE", name: "Berlin" })).toEqual(["de/berlin"]);
+    if (CITY_DESC_OVERRIDE_KEYS.length) {
+      const key = CITY_DESC_OVERRIDE_KEYS[0];
+      expect(cityDescOverride({ ...placeOf(key), shadowed: true }, "en", "X")).toBeUndefined();
+    }
+    expect(cityDescOverride({ countryCode: "XX", name: "no-such-city" }, "en", "X")).toBeUndefined();
+  });
+
+  it("has a heading in every language", () => {
+    for (const lang of ALL) expect(CITY_PROFILE_HEADING[lang], lang).toBeTruthy();
+    expect(cityProfileHeading("xx")).toBe(CITY_PROFILE_HEADING.en);
+  });
+});

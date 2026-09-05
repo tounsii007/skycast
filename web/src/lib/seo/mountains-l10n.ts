@@ -56606,7 +56606,7 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "schafberg": "Salzkammergut'un Wolfgangseenin üzerinde tarihî bir dişli demiryoluyla ulaşılan seyir noktası.",
     "schilthorn": "James Bond ünüyle Piz Gloria, Eiger, Mönch ve Jungfraunun karşısında.",
     "schneekoppe": "Çek Cumhuriyeti'nin en yüksek zirvesi, Krkonošede.",
-    "semeru": "Cavanın en yüksek ve en aktif yanardağı.",
+    "semeru": "Cava’nın en yüksek ve en aktif yanardağı.",
     "shkhara": "Gürcistanın en yüksek zirvesi, Kafkas sırtında.",
     "signal-de-botrange": "Belçika'nın en yüksek noktası, Hautes Fagnesin fundalıkları arasında.",
     "snaefell": "İzlanda'nın doğu yaylalarında tek başına yükselen bir zirve.",

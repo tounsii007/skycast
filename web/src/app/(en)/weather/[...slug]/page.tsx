@@ -17,6 +17,8 @@ import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { primaryCityRobots } from "@/lib/seo/robots";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { windowVariantDescription } from "@/lib/seo/city-vertical-meta";
+import { cityDescOverride } from "@/lib/seo/city-desc-overrides";
+import { composeMetaDesc } from "@/lib/seo/meta-description";
 
 // ISR: each city page is generated on first request and re-validated every 30 min.
 export const revalidate = 1800;
@@ -104,7 +106,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
     const t = seoDict("en");
     const title = clampTitle(t.metaTitle(label));
-    const description = t.metaDesc(r.city.name, country);
+    // Lead with the hand-written profile where one exists (capitals, metropolises, holiday
+    // destinations); composeMetaDesc cuts it at a clause boundary and keeps the intent template.
+    const description = composeMetaDesc(cityDescOverride(r.city, "en", r.city.name), t.metaDesc(r.city.name, country));
     const canonical = `${SITE_URL}${basePath}`;
     const robots = primaryCityRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), PRIMARY_CITY_MIN_POP);
     const indexable = !robots;
