@@ -22,17 +22,9 @@
 import { climateZone, type ClimateZone } from "./city-climate-intro";
 import { BCP47, type PageLang } from "./i18n-seo";
 import { latinNumber } from "./latin-number";
-import { FACTS_META_DATA, PROVENANCE_DATA, CLIMATE_INTRO_DATA } from "./city-page-locales-data";
+import { PROVENANCE_DATA, CLIMATE_INTRO_DATA } from "./city-page-locales-data";
 
 // ── Quick-facts labels ───────────────────────────────────────────────────────────
-export interface FactsMeta {
-  country: string;
-  coordinates: string;
-  timezone: string;
-  now: string;
-  today: string;
-}
-
 // ── Climate intro ────────────────────────────────────────────────────────────────
 export interface ClimateIntroDict {
   /** Climate noun phrase per zone, WITH article, in nominative/base form.
@@ -104,18 +96,12 @@ function hash(s: string): number {
 
 // The per-language literals live in the auto-generated ./city-page-locales-data.ts
 // (regenerate via scratchpad/gen-city-locales.mjs after a translation change).
-// FACTS_META + PROVENANCE cover en + 33 languages; CLIMATE_INTRO covers the 33 non-en
+// PROVENANCE covers en + 33 languages; CLIMATE_INTRO covers the 33 non-en
 // languages (English climate intro is served by cityClimateIntro() in city-climate-intro.ts).
-const FACTS_META = FACTS_META_DATA;
 const PROVENANCE = PROVENANCE_DATA;
 const CLIMATE_INTRO = CLIMATE_INTRO_DATA;
 
 // ── Accessors (return null when no native translation exists → block stays hidden) ──
-
-/** Localized quick-facts labels, or null if the language isn't translated yet. */
-export function factsMeta(lang: PageLang): FactsMeta | null {
-  return FACTS_META[lang] ?? null;
-}
 
 /** Localized E-E-A-T provenance sentence, or null if not translated yet. */
 export function provenanceText(lang: PageLang, city: string): string | null {

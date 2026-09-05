@@ -34,7 +34,7 @@ import { CityWeatherFallback, type FallbackLabels } from "@/components/seo/CityW
 import { PrecipBars, TempTrend, HourHeatStrip, WindBars } from "@/components/seo/VariantCharts";
 import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { citySiteParagraph } from "@/lib/seo/city-site-facts";
-import { factsMeta, provenanceText, climateIntroLocalized } from "@/lib/seo/city-page-locales";
+import { provenanceText, climateIntroLocalized } from "@/lib/seo/city-page-locales";
 import { ForecastFeedback } from "@/components/seo/ForecastFeedback";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { AirportPlanes } from "./AirportPlanes";
@@ -543,7 +543,6 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     : lang === "en"
       ? cityClimateIntro(city.name, country, city.lat, city.lon)
       : climateIntroLocalized(lang, cityLoc, countryLoc, city.lat, city.lon);
-  const factsLabels = variant ? null : factsMeta(lang);
   const provenance = variant ? null : provenanceText(lang, cityLoc);
 
   // Up to two derived sentences about THIS city right now, at most one per family, silent where the
@@ -1398,26 +1397,20 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     <FaqList faqs={faqs} lang={lang} />
 
       {/* ── Evergreen context, moved BELOW the live weather + FAQ ──────────────────────────
-          Climate intro · quick-facts · data provenance · notable insights. Kept for SEO /
-          answer-engines (distinguishing prose + machine-extractable facts) but placed last so a
-          visitor never scrolls past text to reach the weather. All blocks are localized and
-          responsive (prose; the facts grid is 2→3→5 columns by breakpoint). */}
+          Climate intro · data provenance · notable insights. Kept for SEO / answer-engines
+          (distinguishing prose) but placed last so a visitor never scrolls past text to reach
+          the weather. All blocks are localized and responsive.
+
+          OHNE die Schnellfakten-Kachel (Land · Koordinaten · Zeitzone · Jetzt · Heute): vier
+          ihrer fuenf Werte standen weiter oben auf derselben Seite, und die Koordinaten stehen
+          maschinenlesbar in den strukturierten Daten (GeoCoordinates). Uebrig blieb eine
+          Kachel, die dem Leser am Seitenende sagt, was er beim Hereinkommen gelesen hat. */}
       {climateText && (
         <p data-speakable className="text-sm leading-relaxed text-ink-soft">{climateText}</p>
       )}
 
       {cityStory && (
         <p className="text-sm leading-relaxed text-ink-soft">{cityStory}</p>
-      )}
-
-      {factsLabels && today && (
-        <dl className="inset-surface grid grid-cols-2 gap-x-4 gap-y-2 rounded-xl p-4 text-sm sm:grid-cols-3 lg:grid-cols-5">
-          <div><dt className="text-xs text-ink-soft">{factsLabels.country}</dt><dd className="text-ink">{countryLoc}</dd></div>
-          <div><dt className="text-xs text-ink-soft">{factsLabels.coordinates}</dt><dd className="text-ink">{city.lat.toFixed(2)}, {city.lon.toFixed(2)}</dd></div>
-          <div><dt className="text-xs text-ink-soft">{factsLabels.timezone}</dt><dd className="text-ink">{fc.timezone}</dd></div>
-          <div><dt className="text-xs text-ink-soft">{factsLabels.now}</dt><dd className="text-ink">{round(c.temperature)}° · {cond}</dd></div>
-          <div><dt className="text-xs text-ink-soft">{factsLabels.today}</dt><dd className="text-ink">{round(today.tempMax)}° / {round(today.tempMin)}°</dd></div>
-        </dl>
       )}
 
       {provenance && (
