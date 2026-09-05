@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { m as motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowUp, ChevronDown, Cloud, Droplet, Droplets, Eye, Gauge as GaugeIcon, Sunrise as SunriseIcon, Sunset as SunsetIcon, Wind } from "lucide-react";
+import { ArrowDown, ArrowUp, Cloud, Droplet, Droplets, Eye, Gauge as GaugeIcon, Sunrise as SunriseIcon, Sunset as SunsetIcon, Wind } from "lucide-react";
+import { DisclosureButton } from "@/components/ui/DisclosureButton";
 import { useForecastData } from "@/lib/forecast-context";
 import { dtf } from "@/lib/intl-cache";
 import { useLocation } from "@/lib/location-context";
@@ -643,15 +644,13 @@ export function CurrentHero() {
           {zusatzChip && <Kachel chip={zusatzChip} code={code} reduce={reduce} className="max-sm:hidden" />}
         </motion.div>
         {versteckte > 0 || detailsOffen ? (
-          <button
-            type="button"
-            onClick={() => setDetailsOffen((v) => !v)}
-            aria-expanded={detailsOffen}
-            className="mt-2.5 inline-flex min-h-9 items-center gap-1.5 self-start rounded-xl bg-veil px-3 text-xs font-medium text-ink-soft transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 pointer-coarse:min-h-11"
-          >
-            <ChevronDown className={`size-3.5 transition-transform${detailsOffen ? " rotate-180" : ""}`} aria-hidden="true" />
-            {detailsOffen ? t("act.close") : t("nav.more")}
-          </button>
+          <DisclosureButton
+            open={detailsOffen}
+            onToggle={() => setDetailsOffen((v) => !v)}
+            labelMore={t("nav.more")}
+            labelLess={t("act.close")}
+            className="mt-2.5 self-start"
+          />
         ) : null}
       </div>
     </GlassCard>

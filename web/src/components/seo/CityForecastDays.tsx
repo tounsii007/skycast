@@ -11,6 +11,7 @@ import { AnimatePresence, m as motion } from "framer-motion";
 import { ChevronDown, Clock, Cloud, Droplet, Droplets, SunMedium, Sunrise, Sunset, Wind } from "lucide-react";
 import { useState } from "react";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
+import { DisclosureButton } from "@/components/ui/DisclosureButton";
 import { Sparkline } from "@/components/ui/Sparkline";
 import { BarSeries } from "@/components/ui/BarSeries";
 import { tempColor, fmtNum } from "@/lib/units";
@@ -131,15 +132,14 @@ export function CityForecastDays({ days, labels, kmh, tag }: { days: DayDetail[]
       })}
     </ul>
     {days.length > OFFEN && (
-      <button
-        type="button"
-        onClick={() => setAlleTage((v) => !v)}
-        aria-expanded={alleTage}
-        className="mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-veil px-3 text-xs font-medium text-ink-soft transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 pointer-coarse:min-h-11"
-      >
-        <ChevronDown className={`size-3.5 transition-transform${alleTage ? " rotate-180" : ""}`} aria-hidden="true" />
-        {alleTage ? labels.close : labels.more}
-      </button>
+      <DisclosureButton
+        open={alleTage}
+        onToggle={() => setAlleTage((v) => !v)}
+        labelMore={labels.more}
+        labelLess={labels.close}
+        count={fmtNum(days.length - OFFEN, tag)}
+        className="mt-2"
+      />
     )}
     </>
   );

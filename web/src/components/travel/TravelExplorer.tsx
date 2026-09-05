@@ -1,7 +1,7 @@
 "use client";
 
 import { m as motion } from "framer-motion";
-import { AlertTriangle, Building2, ChevronDown, Clock, Droplets, Factory, Flame, Landmark, MapPin, Mountain, Palmtree, Snowflake, Sun, Umbrella, Waves, Wind } from "lucide-react";
+import { AlertTriangle, Building2, Clock, Droplets, Factory, Flame, Landmark, MapPin, Mountain, Palmtree, Snowflake, Sun, Umbrella, Waves, Wind } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDestinationBriefs } from "@/lib/hooks";
@@ -56,6 +56,7 @@ import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Segmented } from "@/components/ui/Segmented";
 import { useLocationGate } from "@/lib/location-gate";
+import { DisclosureButton } from "@/components/ui/DisclosureButton";
 import { useResultStep } from "@/lib/use-small-viewport";
 
 // Afrika, Asien, WM-Staedte und Party sind raus. Die Leiste zaehlte siebzehn Reiter und
@@ -518,15 +519,13 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
           itemClassName={versteckt}
         />
         {/* Nur auf kleinen Ansichten: ueber dieser Kante stehen ohnehin alle Reiter. */}
-        <button
-          type="button"
-          onClick={() => setAlleKategorien((v) => !v)}
-          aria-expanded={alleKategorien}
-          className="mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-veil px-3 text-xs font-medium text-ink-soft transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 pointer-coarse:min-h-11 sm:hidden"
-        >
-          <ChevronDown className={`size-3.5 transition-transform${alleKategorien ? " rotate-180" : ""}`} aria-hidden="true" />
-          {alleKategorien ? t("act.close") : t("nav.more")}
-        </button>
+        <DisclosureButton
+          open={alleKategorien}
+          onToggle={() => setAlleKategorien((v) => !v)}
+          labelMore={t("nav.more")}
+          labelLess={t("act.close")}
+          className="mt-2 sm:hidden"
+        />
       </div>
 
       {showRegion && (
@@ -764,22 +763,18 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
             })
         )}
       </div>
-      {/* Zwei Reihen je Klick, solange noch welche da sind. */}
+      {/* Zwei Reihen je Klick, solange noch welche da sind. `open` ist hier immer false: der
+          Knopf laedt nach, er klappt nichts zu — die Liste hat keinen Endzustand, den man
+          wieder einklappen wuerde. */}
       {ranked.length > sichtbareRanked.length && (
-        <button
-          type="button"
-          onClick={() => setSeite({ schluessel: listenSchluessel, n: gezeigt + schritt })}
-          className="mt-4 inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-veil px-3 text-xs font-medium text-ink-soft transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 pointer-coarse:min-h-11"
-        >
-          <ChevronDown className="size-3.5" aria-hidden="true" />
-          {/* Die Zahl sagt, wie viele der Klick bringt — das Wort allein liesse offen, ob es
-              drei weitere oder alle 119 sind. Als Ziffer hinter einem Mittelpunkt braucht sie
-              keine Uebersetzung und keine Grammatik. */}
-          {t("nav.more")}
-          <span className="tnum text-ink-dim">
-            · {fmtNum(Math.min(schritt, ranked.length - sichtbareRanked.length), tag)}
-          </span>
-        </button>
+        <DisclosureButton
+          open={false}
+          onToggle={() => setSeite({ schluessel: listenSchluessel, n: gezeigt + schritt })}
+          labelMore={t("nav.more")}
+          labelLess={t("act.close")}
+          count={fmtNum(Math.min(schritt, ranked.length - sichtbareRanked.length), tag)}
+          className="mt-4"
+        />
       )}
     </div>
   );

@@ -14,12 +14,6 @@ import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { CityDistributor } from "@/components/seo/CityDistributor";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
-import { getForecastDirect } from "@/lib/forecast-server";
-import { timezoneForCoords } from "@/lib/seo/air-cached";
-import { DEFAULT_ANCHOR } from "@/lib/weather/anchor-cities";
-import { hourlyRows } from "@/lib/weather/table-rows";
-import { AccessibleForecastTable } from "@/components/weather/AccessibleForecastTable";
-import { ExampleUntilLocated } from "@/components/dashboard/ExampleUntilLocated";
 
 // Localized twin of /hourly. The /<lang>/hourly URL now renders SSR content in the route
 // language (intro, FAQ, heading, breadcrumb, JSON-LD all take `lang`) so it is a genuinely
@@ -47,13 +41,6 @@ export default async function LocalizedHourlyPage({ params }: { params: Promise<
   const { lang } = await params;
   if (!isSeoLang(lang)) notFound();
 
-  let exampleRows: ReturnType<typeof hourlyRows> = [];
-  try {
-    const fc = await getForecastDirect(DEFAULT_ANCHOR.lat, DEFAULT_ANCHOR.lon, 1800, await timezoneForCoords(DEFAULT_ANCHOR.lat, DEFAULT_ANCHOR.lon));
-    exampleRows = hourlyRows(fc, 24);
-  } catch {
-    /* upstream throttled → omit example */
-  }
 
   return (
     <div className="pb-6">
@@ -61,17 +48,15 @@ export default async function LocalizedHourlyPage({ params }: { params: Promise<
       <ViewBreadcrumb titleKey="page.hourlyTitle" className="mb-2" lang={lang} />
       <PageHeading titleKey="page.hourlyTitle" descKey="page.hourlyDesc" lang={lang} withPlace />
       <FreshnessNote lang={lang} className="mb-4" />
-      {exampleRows.length > 0 && (
-        <ExampleUntilLocated>
-          <AccessibleForecastTable
-            kind="hourly"
-            rows={exampleRows}
-            lang={lang}
-            caption={`Hourly forecast example — ${DEFAULT_ANCHOR.name}, ${DEFAULT_ANCHOR.country}`}
-            summary="the next 24 hours; allow location above for your own city"
-          />
-        </ExampleUntilLocated>
-      )}
+      {/* KEIN LONDON-BEISPIEL MEHR. Hier stand eine 24-Zeilen-Tabelle mit Londoner Werten —
+          fuer Crawler, fuer Besucher ohne JavaScript und fuer den Moment, bevor der eigene Ort
+          aufgeloest ist. Genau dieser Moment war das Problem: die Seite oeffnete mit den Daten
+          einer fremden Stadt, und wer nicht auf die Beschriftung sah, las sie als seine eigenen.
+
+          Der crawlbare Inhalt der Ansicht haengt nicht mehr daran: Ueberschrift, Datenhinweis,
+          der Staedte-Index, die Beschreibung und die FAQ stehen alle im Server-HTML. Was
+          verloren geht, ist eine Tabelle mit Beispielwerten — und ein Grund, sie
+          misszuverstehen. */}
       <DashboardGate>
         <div className="grid content-start gap-3 sm:gap-4">
           <HourlyStrip />

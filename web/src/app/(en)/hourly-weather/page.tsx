@@ -10,12 +10,6 @@ import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { CityDistributor } from "@/components/seo/CityDistributor";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
-import { getForecastDirect } from "@/lib/forecast-server";
-import { timezoneForCoords } from "@/lib/seo/air-cached";
-import { DEFAULT_ANCHOR } from "@/lib/weather/anchor-cities";
-import { hourlyRows } from "@/lib/weather/table-rows";
-import { AccessibleForecastTable } from "@/components/weather/AccessibleForecastTable";
-import { ExampleUntilLocated } from "@/components/dashboard/ExampleUntilLocated";
 
 // ISR: the SSR example table is refreshed on the same cadence as the forecast (30 min),
 // shared across all requests (one upstream fetch per window) so it never blocks the client.
@@ -30,13 +24,6 @@ export default async function HourlyPage() {
   // SSR example so Googlebot + no-JS users get a REAL hour-by-hour table in the initial
   // HTML (the interactive strip below is geolocation-gated on the client). Fails soft:
   // if the upstream is throttled we simply omit the example, never break the page.
-  let exampleRows: ReturnType<typeof hourlyRows> = [];
-  try {
-    const fc = await getForecastDirect(DEFAULT_ANCHOR.lat, DEFAULT_ANCHOR.lon, 1800, await timezoneForCoords(DEFAULT_ANCHOR.lat, DEFAULT_ANCHOR.lon));
-    exampleRows = hourlyRows(fc, 24);
-  } catch {
-    /* upstream throttled → omit example */
-  }
 
   return (
     <div className="pb-6">
@@ -49,20 +36,15 @@ export default async function HourlyPage() {
           the live strip/table on the client) so they are always in the SSR HTML. */}
       {/* Visible data-source + freshness cue (SSR EN, the indexable surface). */}
       <FreshnessNote lang="en" className="mb-4" />
-      {exampleRows.length > 0 && (
-        // Fixed-city (London) example for crawlers / no-JS / the moment before the visitor's own
-        // location resolves. Hidden on the client once a REAL place is known — the interactive
-        // strip + table below then show the visitor's OWN city, so the example isn't a duplicate.
-        <ExampleUntilLocated>
-          <AccessibleForecastTable
-            kind="hourly"
-            rows={exampleRows}
-            lang="en"
-            caption={`Hourly forecast example — ${DEFAULT_ANCHOR.name}, ${DEFAULT_ANCHOR.country}`}
-            summary="the next 24 hours; allow location above for your own city"
-          />
-        </ExampleUntilLocated>
-      )}
+      {/* KEIN LONDON-BEISPIEL MEHR. Hier stand eine 24-Zeilen-Tabelle mit Londoner Werten —
+          fuer Crawler, fuer Besucher ohne JavaScript und fuer den Moment, bevor der eigene Ort
+          aufgeloest ist. Genau dieser Moment war das Problem: die Seite oeffnete mit den Daten
+          einer fremden Stadt, und wer nicht auf die Beschriftung sah, las sie als seine eigenen.
+
+          Der crawlbare Inhalt der Ansicht haengt nicht mehr daran: Ueberschrift, Datenhinweis,
+          der Staedte-Index, die Beschreibung und die FAQ stehen alle im Server-HTML. Was
+          verloren geht, ist eine Tabelle mit Beispielwerten — und ein Grund, sie
+          misszuverstehen. */}
       <DashboardGate>
         <div className="grid content-start gap-3 sm:gap-4">
           <HourlyStrip />

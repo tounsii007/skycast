@@ -70,19 +70,25 @@ export function CityDistributor({ lang, kind }: { lang: string; kind: "hourly" |
                 /best-time-to-visit-Blaetter ueber interne Verweise hebt. Sie wegzulassen
                 haette die Seite um 30 Ziele aermer gemacht.
 
-                Ab `sm` laeuft die Zeile stattdessen waagerecht: `flex-nowrap` plus
-                `overflow-x-auto`, dieselbe Bauart wie die Stundenleiste der Uebersicht. Das
-                ist EXAKT eine Zeile bei jeder Breite — ohne feste Chipzahl je Haltepunkt, die
-                bei einem langen Ortsnamen doch wieder umbricht — und nichts ist unerreichbar:
-                was nicht hineinpasst, wird gescrollt, und die Tastatur nimmt es beim
-                Durchtabben von selbst mit. Ein abgeschnittener Chip am Rand IST der Hinweis,
-                dass es weitergeht.
+                DARUEBER EINE STAFFEL statt eines Scrollstreifens: 3 / 5 / 8 an den Kanten
+                `sm` und `lg`. Der Streifen war exakt eine Zeile, aber er schnitt den letzten
+                Chip mittendurch an — "Wie…", "Mexiko…", "Bog…". Ein angeschnittenes Wort
+                liest sich nicht als "hier geht es weiter", sondern als Fehler.
 
-                `-mx-1 px-1 py-1`: overflow-x klemmt auch senkrecht, sonst schneidet der
-                Container den Fokusrahmen ab (siehe HourlyStrip). */}
-            <div className="no-scrollbar mt-2 flex flex-wrap gap-2 sm:-mx-1 sm:flex-nowrap sm:overflow-x-auto sm:px-1 sm:py-1">
+                Die drei Zahlen sind gemessen, nicht geraten (05.09.2026, Kategorie mit den
+                laengsten Namen = Nordamerika): bei 820 px ist die Zeile 728 px breit und
+                traegt 6 bis 7 Chips, bei 1024 px rund 950 px und traegt alle 8. Fuenf ab `sm`
+                haben also Luft, acht ab `lg` passen knapp.
+
+                Bleibt `flex-wrap`: sollte ein besonders langer Ortsname in einer Sprache doch
+                einmal umbrechen, entsteht eine zweite Zeile — unschoen, aber lesbar. Ein
+                Scrollstreifen haette an derselben Stelle wieder abgeschnitten. */}
+            <div className="mt-2 flex flex-wrap gap-2">
               {group.cities.map((c, i) => (
-                <span key={`${c.cc}/${c.slug}`} className={i < 3 ? "contents" : "hidden sm:contents"}>
+                <span
+                  key={`${c.cc}/${c.slug}`}
+                  className={i < 3 ? "contents" : i < 5 ? "hidden sm:contents" : "hidden lg:contents"}
+                >
                 <Link
                   href={href(c)}
                   className="group chip-lead shrink-0"

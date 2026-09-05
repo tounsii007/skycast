@@ -1,5 +1,3 @@
-import { ChevronDown } from "lucide-react";
-
 const FAQ_HEADING: Record<string, string> = {
   en: "Frequently asked questions",
   de: "Häufige Fragen",
@@ -89,7 +87,22 @@ export function FaqList({
                 className="grid size-7 shrink-0 place-items-center rounded-full bg-veil text-ink-dim transition duration-300 group-hover:text-ink group-open:rotate-180"
                 aria-hidden="true"
               >
-                <ChevronDown className="size-4" />
+                {/* Dasselbe Chevron wie ueberall, aber von Hand: FaqList laeuft auf sehr
+                    vielen SEO-Seiten und soll ausser React nichts brauchen. Der Import aus
+                    lucide-react hat prompt zwei Tests umgeworfen, die das Paket teilweise
+                    nachbilden — das Symbol ist ein Polygonzug aus drei Punkten, und den kann
+                    diese Datei selbst zeichnen. */}
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="size-4"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
               </span>
             </summary>
             <p className="px-2 pb-2.5 text-sm leading-relaxed text-ink-soft">{f.a}</p>

@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useState } from "react";
-import { ChevronDown, Cloud, Droplets, Eye, Gauge, Wind as WindIcon } from "lucide-react";
+import { Cloud, Droplets, Eye, Gauge, Wind as WindIcon } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
@@ -10,6 +10,7 @@ import { hourlyTableStrings } from "@/lib/hourly-table-i18n";
 import { hourlyCsvHeader, hourlyCsvRows } from "@/lib/hourly-export";
 import { HourlyExportMenu } from "@/components/ui/HourlyExportMenu";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
+import { DisclosureButton } from "@/components/ui/DisclosureButton";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { effectivePop } from "@/lib/weather-codes";
 import { Tip } from "@/components/ui/chart-tooltip";
@@ -150,21 +151,18 @@ export function HourlyTable() {
         </table>
       </div>
       {hours.length > SCHRITT && (
-        <button
-          type="button"
-          // Solange noch Stunden fehlen, legt der Knopf fuenf nach; sind alle da, faltet er die
-          // Tabelle wieder auf fuenf zusammen. `aria-expanded` sagt genau das: offen ist sie
-          // erst, wenn nichts mehr aussteht.
-          onClick={() => setGezeigt(alleDa ? SCHRITT : gezeigt + SCHRITT)}
-          aria-expanded={alleDa}
-          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-2xl glass py-2.5 text-sm font-medium text-ink-soft transition hover:bg-veil hover:text-ink active:scale-[0.99]"
-        >
-          {alleDa ? ht.showLess : ht.showMore}
-          {/* Die Zahl sagt, wie viele der Klick bringt — als Ziffer braucht sie keine
-              Uebersetzung und keine Grammatik. */}
-          {!alleDa && <span className="tnum text-ink-dim">· {fmtNum(Math.min(SCHRITT, restlich), tag)}</span>}
-          <ChevronDown className={`size-4 transition-transform ${alleDa ? "rotate-180" : ""}`} aria-hidden="true" />
-        </button>
+        // Solange noch Stunden fehlen, legt der Knopf fuenf nach; sind alle da, faltet er die
+        // Tabelle wieder auf fuenf zusammen. `open` sagt genau das: offen ist sie erst, wenn
+        // nichts mehr aussteht.
+        <DisclosureButton
+          variant="bar"
+          open={alleDa}
+          onToggle={() => setGezeigt(alleDa ? SCHRITT : gezeigt + SCHRITT)}
+          labelMore={ht.showMore}
+          labelLess={ht.showLess}
+          count={fmtNum(Math.min(SCHRITT, restlich), tag)}
+          className="mt-3"
+        />
       )}
     </GlassCard>
   );

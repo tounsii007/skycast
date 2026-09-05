@@ -24,8 +24,10 @@ const CALLERS = [
   "src/components/seo/LongRangeCityView.tsx",
   // The event detail page's data fetching moved into the module both its routes share.
   "src/lib/seo/event-page.tsx",
-  "src/app/(en)/hourly-weather/page.tsx",
-  "src/app/(intl)/[lang]/hourly-weather/page.tsx",
+  // Die beiden /hourly-weather-Routen stehen hier NICHT mehr: mit dem London-Beispiel
+  // (v1.25.30) ist ihr einziger getForecastDirect-Aufruf weggefallen. Der Waechter hat das
+  // gemeldet statt es zu uebersehen — "no longer calls getForecast* — remove it from CALLERS"
+  // —, und genau dafuer steht seine erste Zusicherung da.
   "src/app/(en)/weather/[...slug]/page.tsx",
   "src/app/(intl)/[lang]/weather/[...slug]/page.tsx",
   "src/lib/event-weather-server.ts",

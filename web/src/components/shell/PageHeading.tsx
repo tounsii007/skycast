@@ -62,11 +62,23 @@ export function PageHeading({
       />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 hidden h-[3px] sm:block" style={{ background: `linear-gradient(90deg, ${th.from}, ${th.to})` }} />
       <div className="relative">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+        {/* Vier Kleinigkeiten, die zusammen den Unterschied zwischen "passt" und "sitzt"
+            ausmachen — und die auf 375 px sichtbar werden, nicht auf 1440:
+
+            `text-balance` verteilt einen zweizeiligen Titel gleichmaessig auf beide Zeilen,
+            statt die zweite mit einem einzelnen Wort zu belassen ("Stuendliche Vorhersage ·
+            / Sofia"). `hyphens-auto` gibt dem Browser die Erlaubnis, deutsche Komposita zu
+            trennen — ohne sie sprengt „Niederschlagswahrscheinlichkeit" jede schmale Spalte;
+            die Sprache dafuer steht am <html>-Element der Route. `break-words` ist das Netz
+            darunter, falls eine Sprache keine Trennmuster hat.
+
+            Und der Ortsname bekommt `whitespace-nowrap`: der Mittelpunkt gehoert zu ihm, nicht
+            zum Titel davor — ohne die Regel stand er am Zeilenende allein. */}
+        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">
           {tr(titleKey)}
-          {placeName && <span className="text-ink-soft"> · {placeName}</span>}
+          {placeName && <span className="whitespace-nowrap text-ink-soft"> · {placeName}</span>}
         </h1>
-        <p className="mt-1 text-sm leading-relaxed text-ink-soft">{tr(descKey)}</p>
+        <p className="mt-1 text-sm leading-relaxed text-ink-soft text-pretty">{tr(descKey)}</p>
       </div>
     </header>
   );
