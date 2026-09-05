@@ -1,5 +1,4 @@
 import { TravelExplorer } from "@/components/travel/TravelExplorer";
-import { ExploreSection } from "@/components/travel/ExploreSection";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
@@ -16,7 +15,6 @@ export default function TravelPage() {
       <ViewBreadcrumb titleKey="page.travelTitle" className="mb-2" />
       <PageHeading titleKey="page.travelTitle" descKey="page.travelDesc" />
       {/* Backend /explore — live "best weather today" quick picks (cities/beaches/ski). */}
-      <ExploreSection />
       <TravelExplorer />
       {/* Distributor: crawlable destination index → per-city /best-time-to-visit/<city> leaves. */}
       <CityDistributor lang="en" kind="travel" />

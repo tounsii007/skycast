@@ -43,18 +43,40 @@ export function CityDistributor({ lang, kind }: { lang: string; kind: "hourly" |
         {POPULAR_CITIES_BY_REGION.map((group) => (
           <div key={group.region}>
             <h3 className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{ps(l, REGION_KEY[group.region])}</h3>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {group.cities.map((c) => (
+            {/* EINE ZEILE JE KATEGORIE — und kein Verweis geht dabei verloren.
+                Acht Staedte mal sechs Kategorien brachen auf dem Telefon in drei Zeilen um
+                (gemessen: 148 px je Kategorie, 375 px Breite), auf mittleren Ansichten in
+                zwei. Sechs Kategorien hintereinander lasen sich damit als Wand.
+
+                Auf dem Telefon stehen jetzt drei, VERSTECKT PER CSS: die restlichen fuenf
+                bleiben im HTML. Das ist hier keine Kleinigkeit, sondern der Zweck des
+                Bausteins — er ist der Verteiler, der die /hourly- und
+                /best-time-to-visit-Blaetter ueber interne Verweise hebt. Sie wegzulassen
+                haette die Seite um 30 Ziele aermer gemacht.
+
+                Ab `sm` laeuft die Zeile stattdessen waagerecht: `flex-nowrap` plus
+                `overflow-x-auto`, dieselbe Bauart wie die Stundenleiste der Uebersicht. Das
+                ist EXAKT eine Zeile bei jeder Breite — ohne feste Chipzahl je Haltepunkt, die
+                bei einem langen Ortsnamen doch wieder umbricht — und nichts ist unerreichbar:
+                was nicht hineinpasst, wird gescrollt, und die Tastatur nimmt es beim
+                Durchtabben von selbst mit. Ein abgeschnittener Chip am Rand IST der Hinweis,
+                dass es weitergeht.
+
+                `-mx-1 px-1 py-1`: overflow-x klemmt auch senkrecht, sonst schneidet der
+                Container den Fokusrahmen ab (siehe HourlyStrip). */}
+            <div className="no-scrollbar mt-2 flex flex-wrap gap-2 sm:-mx-1 sm:flex-nowrap sm:overflow-x-auto sm:px-1 sm:py-1">
+              {group.cities.map((c, i) => (
+                <span key={`${c.cc}/${c.slug}`} className={i < 3 ? "contents" : "hidden sm:contents"}>
                 <Link
-                  key={`${c.cc}/${c.slug}`}
                   href={href(c)}
-                  className="group chip-lead"
+                  className="group chip-lead shrink-0"
                 >
                   <span className="grid size-5 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[11px] ring-1 ring-white/10 transition group-hover:ring-brand/30">
                     <Flag code={c.cc} />
                   </span>
                   {localizedCity(c.name, lang, c.cc)}
                 </Link>
+                </span>
               ))}
             </div>
           </div>

@@ -89,21 +89,15 @@ describe("the components use the language they are given", () => {
     expect(src).toMatch(/\$\{prefix\}\$\{viewCityTarget/);
   });
 
-  it("ExploreSection renders its heading in the language it is handed", () => {
-    // The travel hub's ranking heading/subtitle and tab labels are the only SSR-visible text
-    // this client component contributes; without a lang prop they shipped as English on
-    // /<lang>/travel-weather ("Best-weather destinations today" under a Spanish H1).
-    const src = read("src/components/travel/ExploreSection.tsx");
-    // The per-route dictionary used to be fetched with tFor(lang); it now comes from the
-    // RouteDictProvider seed via useRouteDict(), so the resolver reads `lang ? tRoute : loc.t`.
-    // Pin BOTH halves — the hook and the ternary — so the mechanism, not just a name, is guarded.
-    expect(src).toMatch(/useRouteDict\(\)/);
-    expect(src).toMatch(/lang \? tRoute : loc\.t/);
+  it("TravelExplorer renders its tabs in the language it is handed", () => {
+    // TravelExplorer's category tabs and filter chips render at SSR (only the ranked grid is
+    // skeleton-gated), so it takes a lang override — sonst standen die Reiter auf Englisch
+    // direkt unter einer spanischen H1. Die frueher hier mitgeprueste ExploreSection ist weg:
+    // ihre Rangliste sagte dasselbe wie der Explorer darunter, nur mit drei Kategorien.
+    // Die per-route dictionary kommt aus dem RouteDictProvider-Seed via useRouteDict(), der
+    // Resolver liest also `lang ? tRoute : loc.t`. BEIDE Haelften sind gepinnt — der Haken und
+    // der Ternaer —, damit der Mechanismus gehalten wird und nicht bloss ein Name.
     const route = read("src/app/(intl)/[lang]/travel-weather/page.tsx");
-    expect(route).toMatch(/<ExploreSection lang=\{lang\}/);
-    // TravelExplorer's category tabs and filter chips render at SSR too (only the ranked grid is
-    // skeleton-gated), so it takes the same lang override — otherwise the tabs stayed English
-    // right below the localized heading.
     const explorer = read("src/components/travel/TravelExplorer.tsx");
     expect(explorer).toMatch(/useRouteDict\(\)/);
     expect(explorer).toMatch(/lang \? tRoute : loc\.t/);

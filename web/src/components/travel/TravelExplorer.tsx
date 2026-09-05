@@ -1,7 +1,7 @@
 "use client";
 
 import { m as motion } from "framer-motion";
-import { AlertTriangle, Building2, Clock, Compass, Droplets, Factory, Flame, Globe, Landmark, MapPin, Mountain, Palmtree, PartyPopper, Snowflake, Sun, Trophy, Umbrella, Waves, Wind } from "lucide-react";
+import { AlertTriangle, Building2, Clock, Droplets, Factory, Flame, Landmark, MapPin, Mountain, Palmtree, Snowflake, Sun, Trophy, Umbrella, Waves, Wind } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDestinationBriefs } from "@/lib/hooks";
@@ -9,7 +9,7 @@ import { dtf } from "@/lib/intl-cache";
 import { useLocation } from "@/lib/location-context";
 import { useLocale, localeTag } from "@/lib/i18n";
 import { useRouteDict } from "@/components/i18n/RouteDictProvider";
-import { AFRICA, ASIA, BEACHES, CITIES, COLDEST, HISTORIC, HOTTEST, INDUSTRIAL, ISLANDS, LAKE, MIDDLE_EAST, MOUNTAINS, PARTY, SKI, WORLDCUP, type Destination } from "@/lib/travel-data";
+import { AFRICA, ASIA, BEACHES, CITIES, COLDEST, HISTORIC, HOTTEST, INDUSTRIAL, ISLANDS, LAKE, MIDDLE_EAST, MOUNTAINS, PARTY, SKI, type Destination } from "@/lib/travel-data";
 import {
   beachScoreWith,
   briefWarning,
@@ -20,8 +20,6 @@ import {
   skiScoreWith,
   skiSeasonActive,
   warningScore,
-  worldCupEditions,
-  worldCupYears,
   type ScoreResult,
   type TravelRegion,
 } from "@/lib/travel";
@@ -32,7 +30,7 @@ import type { CurrentBrief } from "@/lib/open-meteo";
 import type { GeoPlace } from "@/lib/types";
 import { ACCENTS, tint } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
-import { fmtNum, fmtSpeed, fmtTemp, speedUnit, tempColor, tempInk } from "@/lib/units";
+import { fmtNum, fmtSpeed, fmtTemp, speedUnit, tempInk } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -59,7 +57,16 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { Segmented } from "@/components/ui/Segmented";
 import { useLocationGate } from "@/lib/location-gate";
 
-type Cat = "nearby" | "cities" | "middleEast" | "africa" | "asia" | "hottest" | "coldest" | "warnings" | "party" | "beaches" | "islands" | "ski" | "mountains" | "historic" | "lake" | "worldcup" | "industrial";
+// Afrika, Asien, WM-Staedte und Party sind raus. Die Leiste zaehlte siebzehn Reiter und
+// brach auf jeder Breite in drei Zeilen um; die vier trugen am wenigsten: zwei ganze
+// Erdteile sind keine Reise-KATEGORIE (dafuer gibt es den Regionsfilter eine Zeile tiefer,
+// der jede Kategorie nach Kontinent schneidet), "WM-Staedte" ist alle vier Jahre aktuell,
+// und "Party" ist ein Etikett, kein Wetter.
+//
+// Die drei LISTEN bleiben im dynamischen Vorrat (siehe DYNAMIC_POOL): "Am heissesten",
+// "Am kaeltesten" und "Warnungen" ranken weiter ueber afrikanische, asiatische und
+// Party-Ziele, sonst waere die Auswahl europalastig geworden.
+type Cat = "nearby" | "cities" | "middleEast" | "hottest" | "coldest" | "warnings" | "beaches" | "islands" | "ski" | "mountains" | "historic" | "lake" | "industrial";
 
 // The "Nearby" tab draws from a worldwide source (every GeoNames city plus the
 // curated towns) via lib/nearby (nearbyCandidates + sliceNearby) so it surfaces
@@ -204,19 +211,15 @@ interface CatDef {
 const CATS: CatDef[] = [
   { key: "cities", labelKey: "travel.cities", icon: Building2, list: CITIES, score: comfortScoreWith },
   { key: "middleEast", labelKey: "travel.middleEast", icon: Sun, list: MIDDLE_EAST, score: comfortScoreWith },
-  { key: "africa", labelKey: "travel.africa", icon: Compass, list: AFRICA, score: comfortScoreWith },
-  { key: "asia", labelKey: "travel.asia", icon: Globe, list: ASIA, score: comfortScoreWith },
   { key: "hottest", labelKey: "travel.hottest", icon: Flame, list: DYNAMIC_POOL, score: comfortScoreWith, sortKey: (b) => b.temperature, tempBadge: true, limit: 36 },
   { key: "coldest", labelKey: "travel.coldest", icon: Snowflake, list: DYNAMIC_POOL, score: comfortScoreWith, sortKey: (b) => -b.temperature, tempBadge: true, limit: 36 },
   { key: "warnings", labelKey: "travel.warnings", icon: AlertTriangle, list: DYNAMIC_POOL, score: comfortScoreWith, sortKey: warningScore, filter: (b) => briefWarning(b) !== null, warnBadge: true, limit: 48 },
-  { key: "party", labelKey: "travel.party", icon: PartyPopper, list: PARTY, score: comfortScoreWith },
   { key: "beaches", labelKey: "travel.beaches", icon: Waves, list: BEACHES, score: beachScoreWith },
   { key: "islands", labelKey: "travel.islands", icon: Palmtree, list: ISLANDS, score: comfortScoreWith },
   { key: "ski", labelKey: "travel.ski", icon: Snowflake, list: SKI, score: skiScoreWith },
   { key: "mountains", labelKey: "travel.mountains", icon: Mountain, list: MOUNTAINS, score: comfortScoreWith },
   { key: "historic", labelKey: "travel.historic", icon: Landmark, list: HISTORIC, score: comfortScoreWith },
   { key: "lake", labelKey: "travel.lake", icon: Droplets, list: LAKE, score: comfortScoreWith },
-  { key: "worldcup", labelKey: "travel.worldcup", icon: Trophy, list: WORLDCUP, score: comfortScoreWith },
   { key: "industrial", labelKey: "travel.industrial", icon: Factory, list: INDUSTRIAL, score: comfortScoreWith },
 ];
 
@@ -228,19 +231,15 @@ const CAT_ICON_CLASS: Record<Cat, string> = {
   nearby: "text-info",
   cities: "text-ink-soft",
   middleEast: "text-mod animate-spin-slow",
-  africa: "text-warn",
-  asia: "text-teal",
   hottest: "text-bad animate-flicker",
   coldest: "text-cold animate-spin-gentle",
   warnings: "text-warn",
-  party: "text-extreme animate-wiggle",
   beaches: "text-info animate-bob",
   islands: "text-good",
   ski: "text-cold animate-spin-gentle",
   mountains: "text-ink-soft",
   historic: "text-mod",
   lake: "text-cold",
-  worldcup: "text-mod",
   industrial: "text-ink-soft",
 };
 
@@ -381,16 +380,13 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
 
   const active = cats.find((c) => c.key === cat) ?? cats[0];
 
-  // World-Cup year sub-filter: when the WM-Städte tab is open, a year picker
-  // (default the most recent edition, 2026) narrows the hosts to that edition.
-  const isWorldcup = active.key === "worldcup";
+  // Der WM-Jahreswaehler ist mit seiner Kategorie weggefallen — er war der einzige
+  // Unterfilter, der den Regionsfilter verdraengt hat.
   const isNearby = active.key === "nearby";
-  const showRegion = !isWorldcup && !isNearby;
-  const wcEditions = useMemo(() => worldCupEditions(WORLDCUP), []);
-  const [wcYear, setWcYear] = useState<number>(() => wcEditions[0] ?? 2026);
+  const showRegion = !isNearby;
 
   // Region sub-filter (continent / Arab-world overlay) for every category except
-  // WM-Städte and Nearby. Counts come from the STATIC catalogue so each pill
+  // Nearby. Counts come from the STATIC catalogue so each pill
   // advertises how many destinations it would surface; a region with 0 is shown
   // but disabled. If the active category has none in the selected region (e.g.
   // switching to Africa while "Americas" is picked) we fall back to Worldwide for
@@ -403,9 +399,8 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
   const effectiveRegion: TravelRegion =
     showRegion && region !== "worldwide" && regionCounts[region] === 0 ? "worldwide" : region;
 
-  const list = isWorldcup
-    ? WORLDCUP.filter((d) => worldCupYears(d.blurb ?? "").includes(wcYear))
-    : showRegion && effectiveRegion !== "worldwide"
+  const list =
+    showRegion && effectiveRegion !== "worldwide"
       ? active.list.filter((d) => inRegion(d.countryCode, effectiveRegion))
       : active.list;
   const { data, loading } = useDestinationBriefs(list);
@@ -461,26 +456,6 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
           controls="travel-tabpanel"
         />
       </div>
-
-      {isWorldcup && (
-        <div className="-mt-1 mb-4 flex flex-wrap gap-1.5" role="group" aria-label={t("travel.worldcup")}>
-          {wcEditions.map((y) => (
-            <button
-              key={y}
-              type="button"
-              onClick={() => setWcYear(y)}
-              aria-pressed={y === wcYear}
-              className={`tnum rounded-full px-2.5 py-1 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${
-                y === wcYear
-                  ? "bg-brand/20 text-brand ring-1 ring-brand/40"
-                  : "bg-veil text-ink-soft hover:bg-veil hover:text-ink"
-              }`}
-            >
-              {y}
-            </button>
-          ))}
-        </div>
-      )}
 
       {showRegion && (
         <div className="-mt-1 mb-4 flex flex-wrap gap-1.5" role="group" aria-label={t("travel.region")}>

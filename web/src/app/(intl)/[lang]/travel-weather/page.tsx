@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { isSeoLang } from "@/lib/seo/i18n-seo";
 import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 import { TravelExplorer } from "@/components/travel/TravelExplorer";
-import { ExploreSection } from "@/components/travel/ExploreSection";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
@@ -27,7 +26,12 @@ export default async function LocalizedTravelPage({ params }: { params: Promise<
       <ViewJsonLd view="travel" lang={lang} />
       <ViewBreadcrumb titleKey="page.travelTitle" className="mb-2" lang={lang} />
       <PageHeading titleKey="page.travelTitle" descKey="page.travelDesc" lang={lang} />
-      <ExploreSection lang={lang} />
+      {/* KEIN "Reiseziele mit dem besten Wetter heute" mehr — die Rangliste mit den drei
+          Reitern (beste Staedte / Strandfinder / Skigebiete) stand ueber dem eigentlichen
+          Reise-Explorer und sagte fast dasselbe: eine nach dem heutigen Wetter sortierte
+          Zielliste. Der Explorer darunter kann das auch, nur mit siebzehn Kategorien statt
+          drei, mit Umkreis und mit den Filtern.
+          Der Ueberschriftstext der Ansicht bleibt; er beschreibt die Seite, nicht den Block. */}
       <TravelExplorer lang={lang} />
       {/* Distributor: crawlable destination index → per-city /best-time-to-visit/<city> leaves. */}
       <CityDistributor lang={lang} kind="travel" />
