@@ -6,10 +6,11 @@
 // leads with what's happening now or next.
 import { Fragment, useMemo, useState } from "react";
 import Link from "next/link";
-import { m as motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion, type Variants } from "framer-motion";
 import { CalendarDays, PartyPopper, Music, TreePine, Sparkles, Snowflake, Flag, Bike, Footprints, Trophy, Waves, Flame, Flower2, Drama, Goal, Search } from "lucide-react";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { useLocale, localeTag } from "@/lib/i18n";
+import { DisclosureButton } from "@/components/ui/DisclosureButton";
 import { useRouteDict } from "@/components/i18n/RouteDictProvider";
 import { dtf } from "@/lib/intl-cache";
 import { fmtNum } from "@/lib/units";
@@ -97,6 +98,55 @@ const container = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } 
 const REGION_KEY_TO_SLUG: Record<string, string> = { europe: "europe", africa: "africa", northAmerica: "north-america", southAmerica: "south-america", asia: "asia", oceania: "oceania" };
 const EVENT_REGION_MIN = 4;
 const EVENT_COUNTRY_MIN = 8;
+
+/**
+ * Ein Regionsblock: sechs Karten, dann ein Knopf.
+ *
+ * Eigene Komponente, weil der Zustand zur REGION gehoert — /de/event-weather fuehrt fuenf
+ * Bloecke, und wer Europa aufklappt, will nicht auch Asien aufgeklappt haben. Die Liste
+ * behaelt ihre Listensemantik und ihre gestaffelte Einblendung; gedeckelt wird ueber
+ * `hub-grid` in globals.css, also per CSS und damit schon vor der Hydration.
+ */
+function RegionBlock({
+  region,
+  heading,
+  items,
+  renderCard,
+  itemVariants,
+  mehr,
+  weniger,
+  tag,
+}: {
+  region: string;
+  heading: string;
+  items: HubCard[];
+  renderCard: (c: HubCard) => React.ReactNode;
+  itemVariants: Variants;
+  mehr: string;
+  weniger: string;
+  tag: string;
+}) {
+  const [offen, setOffen] = useState(false);
+  const versteckt = Math.max(0, items.length - 6);
+  return (
+    <motion.section id={`reg-${region}`} variants={itemVariants} className="scroll-mt-20" aria-label={heading}>
+      <h2 className="mb-2.5 text-sm font-semibold text-ink">{heading}</h2>
+      <motion.ul variants={container} className={`grid gap-2.5 sm:grid-cols-2 hub-grid${offen ? " hub-grid-open" : ""}`}>
+        {items.map(renderCard)}
+      </motion.ul>
+      {versteckt > 0 && (
+        <DisclosureButton
+          open={offen}
+          onToggle={() => setOffen((o) => !o)}
+          labelMore={mehr}
+          labelLess={weniger}
+          count={offen ? undefined : fmtNum(versteckt, tag)}
+          className="mt-3"
+        />
+      )}
+    </motion.section>
+  );
+}
 
 // `lang` (optional): passed by the localized /<lang>/event-weather route. The provider resolves
 // the visitor's language in a layout effect, so useLocale() returns "en" during SSR — which a
@@ -367,12 +417,16 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
 
       {groups.map((g, i) => (
         <Fragment key={g.region}>
-          <motion.section id={`reg-${g.region}`} variants={item} className="scroll-mt-20" aria-label={t(`evh.reg.${g.region}`)}>
-            <h2 className="mb-2.5 text-sm font-semibold text-ink">{t(`evh.reg.${g.region}`)}</h2>
-            <motion.ul variants={container} className="grid gap-2.5 sm:grid-cols-2">
-              {g.items.map(renderCard)}
-            </motion.ul>
-          </motion.section>
+          <RegionBlock
+            region={g.region}
+            heading={t(`evh.reg.${g.region}`)}
+            items={g.items}
+            renderCard={renderCard}
+            itemVariants={item}
+            mehr={loc.t("nav.more")}
+            weniger={loc.t("act.close")}
+            tag={tag}
+          />
           {i === 0 && groups.length > 1 && (
             <motion.div variants={item}>
               <AdMobileBanner />

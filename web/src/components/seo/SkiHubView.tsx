@@ -12,6 +12,7 @@ import Link from "next/link";
 import { Mountain, Search } from "lucide-react";
 import { HoverArrow } from "@/components/ui/HoverArrow";
 import { useLocale } from "@/lib/i18n";
+import { CardGrid } from "@/components/ui/CardGrid";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { localizedSkiName } from "@/lib/seo/ski-names-l10n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
@@ -48,7 +49,7 @@ export interface ResortSeed {
 }
 
 export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSeed[] }) {
-  const { code, tag } = useLocale();
+  const { code, tag, t: tApp } = useLocale();
   // SSR + first paint use the route language (deterministic, crawlable); after mount reflect
   // the app locale — gated on `mounted` so there is no hydration mismatch.
   const [mounted, setMounted] = useState(false);
@@ -230,10 +231,11 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
         <p className="text-xs text-ink-dim tabular-nums">{t("ski.countCountries").replace("{countries}", String(filtered.length)).replace("{resorts}", String(totalResorts))}</p>
       </div>
 
+      {/* Sechs Laenderkarten, dann ein Knopf — wie auf dem Strand-Hub. */}
       {filtered.length === 0 ? (
         <p className="py-12 text-center text-sm text-ink-dim">{t("ski.none")}</p>
       ) : (
-      <div className="grid gap-3 lg:grid-cols-2">
+      <CardGrid className="grid gap-3 lg:grid-cols-2" labelMore={tApp("nav.more")} labelLess={tApp("act.close")} tag={tag}>
         {filtered.map((g) => {
           const accent = continentAccent(g.cc);
           return (
@@ -270,7 +272,7 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
             </section>
           );
         })}
-      </div>
+      </CardGrid>
       )}
 
       {/* Ad zone 2 — tablet/desktop rectangle + a phone banner between the country grid and

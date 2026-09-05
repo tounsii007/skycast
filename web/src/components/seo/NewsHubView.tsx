@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
 import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
+import { CardGrid } from "@/components/ui/CardGrid";
+import { STRINGS } from "@/lib/i18n-strings";
+import { EXTRA } from "@/lib/i18n-extra";
 import { hasNewsLocale } from "@/lib/seo/news-topics-i18n";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { tstr } from "@/lib/i18n-server";
@@ -113,6 +116,8 @@ export function NewsHubView({ lang }: { lang: PageLang }) {
   const prefix = lang === "en" ? "" : `/${lang}`;
   const rtl = isRtlLang(lang);
   const groups = newsTopicGroups(lang);
+  // `nav.more` / `act.close` stehen in EXTRA, nicht in STRINGS — derselbe Weg wie in CityWeather.
+  const wort = (k: string) => STRINGS[lang]?.[k] ?? EXTRA[lang]?.[k] ?? STRINGS.en[k] ?? EXTRA.en[k] ?? k;
 
   const title = p("news.weather.metaTitle");
   const label = p("news.weather.label");
@@ -150,10 +155,16 @@ export function NewsHubView({ lang }: { lang: PageLang }) {
         <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{p("news.weather.metaDesc")}</p>
       </header>
 
-      {groups.map((g) => (
+      {/* Sechs Laenderbloecke offen, der Rest hinter dem Knopf. 120 Laender mit je einer
+          Themenzeile waren 20 Telefonbildschirme — und die ersten sechs sind die, die eine
+          deutschsprachige Leserin sucht. Alle Verweise bleiben im HTML. */}
+      <CardGrid className="space-y-4" labelMore={wort("nav.more")} labelLess={wort("act.close")} tag={BCP47[lang] ?? "en"}>
+        {groups.map((g) => (
         <section key={g.heading} className="space-y-2">
           <h2 className="text-sm font-semibold text-ink">{g.heading}</h2>
-          <ul className="flex flex-wrap gap-1.5">
+          {/* Beim ersten Durchgang als „Themenfilter" uebersprungen — es ist keiner: jede
+              Zeile fuehrt in die Themen EINES Landes, und Deutschland allein hat 34. */}
+          <ul className="flex flex-wrap gap-1.5 suggest-row">
             {g.topics.map((t) => (
               <li key={t.slug}>
                 <Link
@@ -166,7 +177,8 @@ export function NewsHubView({ lang }: { lang: PageLang }) {
             ))}
           </ul>
         </section>
-      ))}
+        ))}
+      </CardGrid>
 
       <AdInArticle />
       <FaqList faqs={faqs} lang={lang} />

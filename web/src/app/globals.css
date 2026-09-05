@@ -1031,6 +1031,14 @@ button:is(.chip, .chip-icon, .chip-lead):focus-visible {
   }
 }
 
+/* KARTENRASTER — sechs Karten, der Rest hinter einem Umschalter (siehe components/ui/CardGrid).
+   Dieselbe Bauart wie `suggest-row` eine Regel weiter oben, nur eine Ebene groesser: dort Chips
+   in einer Zeile, hier ganze Karten. `:not(.hub-grid-open)` ist hier kein Vorrat fuer spaeter,
+   sondern der Schalter selbst — CardGrid setzt die Klasse, wenn der Knopf gedrueckt wird. */
+.hub-grid:not(.hub-grid-open) > :nth-child(n + 7) {
+  display: none !important;
+}
+
 /* The one live difference between the two drifted forms, now the whole family's:
    a 2px lift on hover. Unlayered like the surface rules it belongs with, and
    eased by the `translate` entry added to the transition list above. */

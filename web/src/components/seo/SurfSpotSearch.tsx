@@ -10,6 +10,9 @@ import Link from "next/link";
 import { Search } from "lucide-react";
 import { Flag } from "@/components/ui/Flag";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { CardGrid } from "@/components/ui/CardGrid";
+import { STRINGS } from "@/lib/i18n-strings";
+import { EXTRA } from "@/lib/i18n-extra";
 import { localizedCountry } from "@/lib/place-i18n";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 
@@ -44,6 +47,10 @@ export function SurfSpotSearch({
   // language, so the server already knows the right one; suppressHydrationWarning at the render
   // sites absorbs the rare ICU spelling difference instead.
   const [query, setQuery] = useState("");
+  // `nav.more` / `act.close` stehen in EXTRA, nicht in STRINGS — derselbe Weg wie in CityWeather.
+  const wort = (k: string) => STRINGS[lang]?.[k] ?? EXTRA[lang]?.[k] ?? STRINGS.en[k] ?? EXTRA.en[k] ?? k;
+  const mehr = wort("nav.more");
+  const weniger = wort("act.close");
   const q = query.trim().toLowerCase();
 
   const rows = useMemo(
@@ -95,12 +102,16 @@ export function SurfSpotSearch({
       {filtered.length === 0 ? (
         <p className="py-12 text-center text-sm text-ink-dim">{ps(lang, "surfspot.none")}</p>
       ) : grouped && groups ? (
-        groups.map((g) => (
-          <section key={g.cc} className="rounded-3xl glass p-5 [content-visibility:auto] [contain-intrinsic-size:auto_320px]">
-            <h2 className="text-sm font-semibold text-ink">{g.country}</h2>
-            <div className="mt-3 flex flex-wrap gap-2">{g.items.map(chip)}</div>
-          </section>
-        ))
+        // Sechs Laenderbloecke offen, der Rest hinter dem Knopf — und in jedem Block drei bis
+        // fuenf Spots statt aller 45. Die Suche darueber bleibt der schnelle Weg zu allem.
+        <CardGrid className="space-y-3" labelMore={mehr} labelLess={weniger} tag={lang}>
+          {groups.map((g) => (
+            <section key={g.cc} className="rounded-3xl glass p-5 [content-visibility:auto] [contain-intrinsic-size:auto_320px]">
+              <h2 className="text-sm font-semibold text-ink">{g.country}</h2>
+              <div className="mt-3 flex flex-wrap gap-2 suggest-row">{g.items.map(chip)}</div>
+            </section>
+          ))}
+        </CardGrid>
       ) : (
         <section className="rounded-3xl glass p-5">
           <div className="flex flex-wrap gap-2">{filtered.map(chip)}</div>

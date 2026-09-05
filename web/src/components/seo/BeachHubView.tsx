@@ -12,6 +12,7 @@ import Link from "next/link";
 import { Search, Waves } from "lucide-react";
 import { HoverArrow } from "@/components/ui/HoverArrow";
 import { useLocale } from "@/lib/i18n";
+import { CardGrid } from "@/components/ui/CardGrid";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { localizedBeachName } from "@/lib/seo/beach-names-l10n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
@@ -47,7 +48,7 @@ export interface PlaceSeed {
 }
 
 export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed[] }) {
-  const { code, tag } = useLocale();
+  const { code, tag, t: tApp } = useLocale();
   // SSR + first paint use the route language (deterministic, crawlable); after mount reflect
   // the app locale — gated on `mounted` so there is no hydration mismatch.
   const [mounted, setMounted] = useState(false);
@@ -224,10 +225,14 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
         <p className="text-xs text-ink-dim tabular-nums">{t("beach.countCountries").replace("{countries}", String(filtered.length)).replace("{beaches}", String(totalBeaches))}</p>
       </div>
 
+      {/* SECHS LAENDERKARTEN, dann ein Knopf. 179 Karten untereinander waren 82 Telefon-
+          bildschirme (gemessen 05.09.2026) — und wer ein Land sucht, scrollt nicht 82 Bild-
+          schirme, er nimmt die Suche oder die Reihe „nach Land" darueber. Die restlichen
+          Karten bleiben im HTML: dieser Hub IST der Verteiler auf 2.405 Strandseiten. */}
       {filtered.length === 0 ? (
         <p className="py-12 text-center text-sm text-ink-dim">{t("beach.none")}</p>
       ) : (
-      <div className="grid gap-3 lg:grid-cols-2">
+      <CardGrid className="grid gap-3 lg:grid-cols-2" labelMore={tApp("nav.more")} labelLess={tApp("act.close")} tag={tag}>
         {filtered.map((g) => {
           const accent = continentAccent(g.cc);
           return (
@@ -264,7 +269,7 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
             </section>
           );
         })}
-      </div>
+      </CardGrid>
       )}
 
       {/* Ad zone 2 — tablet/desktop rectangle + a phone banner between the country grid and
