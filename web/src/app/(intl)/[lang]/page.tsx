@@ -24,6 +24,40 @@ import { homeAnchorSeed } from "@/lib/home-anchor";
 // the two cannot drift.
 export const revalidate = 1800;
 
+/**
+ * WITHOUT this export the `revalidate` above is decoration.
+ *
+ * This page sits behind a DYNAMIC segment, and a route whose dynamic segment declares no
+ * `generateStaticParams` is rendered ON REQUEST: Next's own build table calls it `ƒ (Dynamic)`
+ * while the English twin — same body, no dynamic segment — is `○ (Static)`. Nothing reaches the
+ * ISR cache, the answer carries `Cache-Control: private, no-cache, no-store, …` and no
+ * `x-nextjs-cache` header, and there is no ETag for deploy/nginx.conf to turn into a 304.
+ *
+ * The part that cost SEO is downstream of that. A dynamic render is STREAMED: React flushes the
+ * shell first and appends whatever was still awaiting data to the END of the document, inside a
+ * `<div hidden id="S:n">`, leaving an empty `<template id="P:n">` where it belongs; an inline
+ * `$RS(…)` script moves it back afterwards. So on all 33 localized home pages the HomeExplore
+ * grid — the ONLY deep links these URLs set into the /weather tree themselves — was `hidden` at
+ * parse time and arrived at its position only by running script. Measured against production on
+ * 04.09.2026 (v1.25.5), same 32 links on both sides, delivered differently:
+ *
+ *     /       32 city links, in the document flow,        0 postponed slots, x-nextjs-cache: HIT
+ *     /de     32 city links, hidden div at document end, 11 postponed slots, no ISR at all
+ *
+ * EMPTY ON PURPOSE. The export is what flips the route to ISR; the params are a separate
+ * question, and prerendering the 33 twins at build time would be a downgrade. `docker build`
+ * passes no WEATHERVIO_BACKEND_ORIGIN (it is a RUNTIME env, not a build arg), so the place store
+ * is unreachable there and `homeExploreCities()` returns [] — the grid would bake EMPTY and be
+ * served from that frozen entry, which is the very bug this fixes. Locally reproduced: with the
+ * store unreachable at build, `/` serves 0 city links out of a warm ISR entry while the
+ * on-demand `/de` renders all of them. Emitting no params keeps generation at REQUEST time,
+ * where the store answers, and the result is then ISR-cached for the window above. Same shape as
+ * app/(intl)/[lang]/weather/[...slug], which is ISR in production today.
+ */
+export function generateStaticParams(): Array<{ lang: string }> {
+  return [];
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   if (!isSeoLang(lang)) return { title: SITE_NAME };
