@@ -11,6 +11,7 @@ import { Search } from "lucide-react";
 import { Flag } from "@/components/ui/Flag";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { CardGrid } from "@/components/ui/CardGrid";
+import { SuggestRow } from "@/components/ui/SuggestRow";
 import { STRINGS } from "@/lib/i18n-strings";
 import { EXTRA } from "@/lib/i18n-extra";
 import { localizedCountry } from "@/lib/place-i18n";
@@ -108,7 +109,9 @@ export function SurfSpotSearch({
           {groups.map((g) => (
             <section key={g.cc} className="rounded-3xl glass p-5 [content-visibility:auto] [contain-intrinsic-size:auto_320px]">
               <h2 className="text-sm font-semibold text-ink">{g.country}</h2>
-              <div className="mt-3 flex flex-wrap gap-2 suggest-row">{g.items.map(chip)}</div>
+              <SuggestRow className="mt-3 flex flex-wrap gap-2" labelMore={mehr} labelLess={weniger} tag={lang}>
+                {g.items.map(chip)}
+              </SuggestRow>
             </section>
           ))}
         </CardGrid>

@@ -13,6 +13,7 @@ import { Search, Waves } from "lucide-react";
 import { HoverArrow } from "@/components/ui/HoverArrow";
 import { useLocale } from "@/lib/i18n";
 import { CardGrid } from "@/components/ui/CardGrid";
+import { SuggestRow } from "@/components/ui/SuggestRow";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { localizedBeachName } from "@/lib/seo/beach-names-l10n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
@@ -257,15 +258,17 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
               {/* Trennlinie */}
               <div className="relative my-4 h-px w-full" style={{ background: `linear-gradient(to right, ${tint(accent, 33)}, transparent)` }} />
 
-              {/* Strand-Chips */}
-              <div className="relative flex flex-wrap gap-2 suggest-row">
+              {/* Strand-Chips — drei bis fuenf, und ein Knopf fuer die uebrigen. Die Karte
+                  fuehrt DIESES Land vollstaendig und schreibt seine Zahl ins Abzeichen
+                  daneben; drei von 25 ohne Weg zum Rest waeren ein abgeschnittener Satz. */}
+              <SuggestRow className="relative flex flex-wrap gap-2" tight labelMore={tApp("nav.more")} labelLess={tApp("act.close")} tag={tag}>
                 {g.items.map((it) => (
                   <Link key={it.slug} href={`${prefix}/beach-weather/${it.slug}`} className="group inset-surface flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
                     {it.name}
                     <HoverArrow className="size-3 text-ink-dim opacity-0 transition group-hover:opacity-100" />
                   </Link>
                 ))}
-              </div>
+              </SuggestRow>
             </section>
           );
         })}

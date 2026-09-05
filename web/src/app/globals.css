@@ -1031,6 +1031,17 @@ button:is(.chip, .chip-icon, .chip-lead):focus-visible {
   }
 }
 
+/* ENGE VARIANTE — drei, egal wie breit das Fenster ist.
+   Fuer Reihen, die in einer halbbreiten Karte stehen: die Regel oben misst das FENSTER, eine
+   Laenderkarte im zweispaltigen Raster ist ab `lg` aber nur halb so breit. Dort brachen fuenf
+   Chips in zwei Zeilen um (gemessen am Strand-Hub bei 1280 px: Karte 450 px, fuenf Chips
+   ~560 px). Container-Abfragen waeren das genauere Werkzeug, aber `suggest-row` steht an 120
+   Stellen, von denen die wenigsten in einem Container liegen — eine Variante ist ehrlicher als
+   eine Regel, die anderswo still nicht mehr greift. */
+.suggest-row-tight:not(.suggest-row-open) > :nth-child(n + 4) {
+  display: none !important;
+}
+
 /* KARTENRASTER — sechs Karten, der Rest hinter einem Umschalter (siehe components/ui/CardGrid).
    Dieselbe Bauart wie `suggest-row` eine Regel weiter oben, nur eine Ebene groesser: dort Chips
    in einer Zeile, hier ganze Karten. `:not(.hub-grid-open)` ist hier kein Vorrat fuer spaeter,

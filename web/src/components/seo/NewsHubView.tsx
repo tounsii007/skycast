@@ -3,6 +3,7 @@ import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
 import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { CardGrid } from "@/components/ui/CardGrid";
+import { SuggestRow } from "@/components/ui/SuggestRow";
 import { STRINGS } from "@/lib/i18n-strings";
 import { EXTRA } from "@/lib/i18n-extra";
 import { hasNewsLocale } from "@/lib/seo/news-topics-i18n";
@@ -163,8 +164,9 @@ export function NewsHubView({ lang }: { lang: PageLang }) {
         <section key={g.heading} className="space-y-2">
           <h2 className="text-sm font-semibold text-ink">{g.heading}</h2>
           {/* Beim ersten Durchgang als „Themenfilter" uebersprungen — es ist keiner: jede
-              Zeile fuehrt in die Themen EINES Landes, und Deutschland allein hat 34. */}
-          <ul className="flex flex-wrap gap-1.5 suggest-row">
+              Zeile fuehrt in die Themen EINES Landes, und Deutschland allein hat 34. Mit
+              eigenem Knopf, weil auch diese Reihe ihr Land vollstaendig fuehrt. */}
+          <SuggestRow className="flex flex-wrap gap-1.5" labelMore={wort("nav.more")} labelLess={wort("act.close")} tag={BCP47[lang] ?? "en"}>
             {g.topics.map((t) => (
               <li key={t.slug}>
                 <Link
@@ -175,7 +177,7 @@ export function NewsHubView({ lang }: { lang: PageLang }) {
                 </Link>
               </li>
             ))}
-          </ul>
+          </SuggestRow>
         </section>
         ))}
       </CardGrid>
