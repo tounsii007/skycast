@@ -5,6 +5,7 @@
 // confidence falls with the forecast horizon. Renders nothing when agreement is unknown
 // (single-model / MET Norway fallback). en + de native, English fallback.
 import type { ForecastConsensus } from "@/lib/weather/model-consensus";
+import { SUMMARY_ROW, SummaryChevron } from "@/components/ui/summary";
 
 interface Copy {
   title: string;
@@ -92,8 +93,12 @@ export function ForecastConfidenceCard({ consensus, lang }: { consensus: Forecas
         </dl>
       )}
 
-      <details className="mt-3 text-xs text-black/60 dark:text-white/60">
-        <summary className="cursor-pointer select-none font-medium">{t.explainSummary}</summary>
+      {/* Wie in AccessibleForecastTable: Standard-Dreieck und feste Schwarz/Weiss-Werte raus. */}
+      <details className="mt-3 text-xs text-ink-soft">
+        <summary className={SUMMARY_ROW}>
+          <span className="font-medium">{t.explainSummary}</span>
+          <SummaryChevron />
+        </summary>
         <div className="mt-2 space-y-1.5">
           {t.explain.map((p, i) => (
             <p key={i}>{p}</p>

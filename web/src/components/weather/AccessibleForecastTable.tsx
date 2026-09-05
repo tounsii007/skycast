@@ -5,6 +5,7 @@
 // as the fallback UNDER an interactive chart, so it doesn't duplicate the visual).
 import type { HourRow, DailyRow } from "@/lib/weather/table-rows";
 import { isRtlLang } from "@/lib/seo/i18n-seo";
+import { SUMMARY_ROW, SummaryChevron } from "@/components/ui/summary";
 
 interface Copy {
   showTable: string;
@@ -85,9 +86,15 @@ export function AccessibleForecastTable(props: Props) {
   );
 
   if (collapsible) {
+    // Vorher: das Standard-Dreieck des Browsers (der Marker war nie versteckt) und
+    // `text-black/70 dark:text-white/70` — feste Farben mit einer `dark:`-Variante, waehrend
+    // diese App ihr Thema ueber `data-theme` und Token steuert. Beides ersetzt.
     return (
-      <details className="mt-3 text-black/70 dark:text-white/70">
-        <summary className="cursor-pointer select-none text-sm font-medium">{caption || t.showTable}</summary>
+      <details className="mt-3 text-ink-soft">
+        <summary className={SUMMARY_ROW}>
+          <span className="text-sm font-medium">{caption || t.showTable}</span>
+          <SummaryChevron />
+        </summary>
         <div className="mt-2">{table}</div>
       </details>
     );

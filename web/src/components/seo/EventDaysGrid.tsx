@@ -10,6 +10,7 @@ import { Droplets, Wind, Cloud, Sun, ChevronDown } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
 import { tint } from "@/lib/colors";
+import { SummaryChevron } from "@/components/ui/summary";
 import { dtf } from "@/lib/intl-cache";
 import { compass, fmtNum, fmtSpeed, fmtTemp, speedUnit } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
@@ -50,17 +51,18 @@ export function EventDaysGrid({ days, sessions }: { days: FestDay[]; sessions?: 
         return (
           <motion.article key={d.date} variants={item} className={`inset-surface rounded-2xl p-3 transition duration-200 hover:-translate-y-0.5 hover:ring-1 hover:ring-white/15 ${ring}`}>
             <details className="group/day">
-              <summary className="flex cursor-pointer list-none flex-col gap-2 marker:hidden">
+              <summary className="group flex cursor-pointer list-none flex-col gap-2 marker:hidden [&::-webkit-details-marker]:hidden">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="text-xs font-semibold uppercase tracking-wide text-ink-dim">{dfWeekday.format(D(d.date))}</div>
                     <div className="text-sm font-semibold text-ink">{dfDay.format(D(d.date))}</div>
                     {sessions?.[d.date] && <div className="mt-1 inline-flex w-fit rounded-full bg-brand/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-brand">{sessions[d.date]}</div>}
                   </div>
-                  <span className={`shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide ${d.source === "forecast" ? "bg-brand/20 text-brand" : "bg-white/10 text-ink-dim"}`}>
+                  <span className={`shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide ${d.source === "forecast" ? "bg-brand/20 text-brand" : "bg-veil-strong text-ink-dim"}`}>
                     {d.source === "forecast" ? t("okt.badgeForecast") : t("okt.badgeTypical")}
                   </span>
-                </div>
+                    <SummaryChevron rotateClass="group-open/day:rotate-180" />
+                  </div>
                 {(isWarmest || isWettest) && (
                   <span className={`inline-flex w-fit items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-semibold ${isWarmest ? "bg-hot/15 text-hot" : "bg-brand/15 text-brand"}`}>
                     {isWarmest ? t("okt.dayWarmest") : t("okt.dayWettest")}

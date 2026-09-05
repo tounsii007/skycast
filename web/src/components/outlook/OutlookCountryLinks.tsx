@@ -3,6 +3,7 @@ import { COUNTRY_CODES } from "@/lib/country-geo";
 import { countryName } from "@/lib/seo/place-format";
 import { localizedCountry } from "@/lib/place-i18n";
 import { tstr } from "@/lib/i18n-server";
+import { SUMMARY_ROW, SummaryChevron } from "@/components/ui/summary";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { Flag } from "@/components/ui/Flag";
 
@@ -63,9 +64,13 @@ export function OutlookCountryLinks({ lang = "en", current }: { lang?: string; c
       </div>
 
       {/* Full A–Z list kept crawlable (collapsed) so every country outlook keeps an internal link. */}
+      {/* Das „→" hinter der Beschriftung war das einzige Zeichen dafuer, dass sich hier
+          etwas oeffnet — ein Pfeil, der nach rechts zeigt, wo es nach unten geht. Jetzt
+          dieselbe Zeile und dasselbe drehende Chevron wie ueberall. */}
       <details className="mt-5">
-        <summary className="cursor-pointer list-none text-xs font-semibold text-ink-dim transition hover:text-ink">
-          {tstr(lang, "foot.allCountries")} →
+        <summary className={SUMMARY_ROW}>
+          <span className="text-xs font-semibold text-ink-dim">{tstr(lang, "foot.allCountries")}</span>
+          <SummaryChevron />
         </summary>
         <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3.5 text-sm text-ink-soft">
           {all.map(({ cc, name }) => (

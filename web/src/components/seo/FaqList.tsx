@@ -1,3 +1,5 @@
+import { SUMMARY_ROW, SummaryChevron } from "@/components/ui/summary";
+
 const FAQ_HEADING: Record<string, string> = {
   en: "Frequently asked questions",
   de: "Häufige Fragen",
@@ -81,29 +83,9 @@ export function FaqList({
       <div className="mt-2 divide-y divide-border">
         {faqs.map((f, i) => (
           <details key={i} className="faq-item group py-1">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-2 py-2.5 transition hover:bg-veil focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 [&::-webkit-details-marker]:hidden">
+            <summary className={SUMMARY_ROW}>
               <h3 className="text-sm font-medium text-ink">{f.q}</h3>
-              <span
-                className="grid size-7 shrink-0 place-items-center rounded-full bg-veil text-ink-dim transition duration-300 group-hover:text-ink group-open:rotate-180"
-                aria-hidden="true"
-              >
-                {/* Dasselbe Chevron wie ueberall, aber von Hand: FaqList laeuft auf sehr
-                    vielen SEO-Seiten und soll ausser React nichts brauchen. Der Import aus
-                    lucide-react hat prompt zwei Tests umgeworfen, die das Paket teilweise
-                    nachbilden — das Symbol ist ein Polygonzug aus drei Punkten, und den kann
-                    diese Datei selbst zeichnen. */}
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="size-4"
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </span>
+              <SummaryChevron />
             </summary>
             <p className="px-2 pb-2.5 text-sm leading-relaxed text-ink-soft">{f.a}</p>
           </details>
