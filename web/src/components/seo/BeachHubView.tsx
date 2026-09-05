@@ -135,7 +135,7 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
             {/* Heading FIRST in the DOM, decorative icon after it — order-* keeps the row looking
                 identical. Why it matters: seo/heading-icon-order.guard.test.ts. */}
             <div className="flex items-center gap-3">
-              <h1 className="order-2 text-2xl font-bold tracking-tight text-white drop-shadow-md sm:text-3xl">{t("beach.h1")}</h1>
+              <h1 className="order-2 text-2xl font-bold tracking-tight text-white drop-shadow-md text-balance hyphens-auto break-words sm:text-3xl">{t("beach.h1")}</h1>
               <span className="order-1 grid size-11 shrink-0 place-items-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur-sm">
                 <Waves className="size-6 text-white" aria-hidden="true" />
               </span>

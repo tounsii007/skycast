@@ -80,7 +80,7 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
             {/* Heading FIRST in the DOM, decorative icon after it — order-* keeps the row looking
                 identical. Why it matters: seo/heading-icon-order.guard.test.ts. */}
             <div className="flex items-center gap-3">
-              <h1 className="order-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t("bt.h1")}</h1>
+              <h1 className="order-2 text-2xl font-bold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{t("bt.h1")}</h1>
               <span className="order-1 grid size-11 shrink-0 place-items-center rounded-2xl ring-1 ring-white/15" style={{ background: "color-mix(in srgb, var(--color-teal) 15%, transparent)", color: "var(--color-teal)" }}>
                 <CalendarCheck className="size-6" aria-hidden="true" />
               </span>

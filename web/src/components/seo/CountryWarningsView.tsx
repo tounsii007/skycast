@@ -101,7 +101,7 @@ export async function CountryWarningsView({ slug, lang }: { slug: string; lang: 
       </nav>
 
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("h1", { country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{s("h1", { country })}</h1>
       </header>
 
       <WarningsBoard

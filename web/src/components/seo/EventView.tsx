@@ -227,7 +227,7 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
       <motion.header variants={item}>
         <div className="flex flex-wrap items-center gap-2">
           {/* Append the edition year unless the name already carries one (e.g. "FIFA World Cup 2026"). */}
-          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{/\b\d{4}\b/.test(displayName) ? displayName : `${displayName} ${edition.year}`}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{/\b\d{4}\b/.test(displayName) ? displayName : `${displayName} ${edition.year}`}</h1>
           {phase !== "running" && daysUntil >= 2 && (
             <EventCountdownRing days={daysUntil} dayLabel={fmtNum(daysUntil, tag)} ariaLabel={badge} />
           )}

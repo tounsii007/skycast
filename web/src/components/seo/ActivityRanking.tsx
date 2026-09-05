@@ -169,7 +169,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
           identical. Why it matters: seo/heading-icon-order.guard.test.ts. */}
       <header className="flex items-start gap-3.5 sm:gap-4">
         <div className="order-2 min-w-0">
-          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{S.h1(name)}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{S.h1(name)}</h1>
           <p className="mt-2 text-sm text-ink-soft">{summary}</p>
         </div>
         {/* Activity glyph in its signature accent — the page's visual anchor. */}

@@ -117,7 +117,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
     return (
       <div dir={dir} className="pb-6">
         <SetPagePlace name={name} countryCode={r.countryCode} />
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("h1", { name })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{t("h1", { name })}</h1>
         <p className="mt-3 text-sm text-ink-dim">{t("unavailableBody")}</p>
       </div>
     );
@@ -241,7 +241,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
               </span>
             </div>
             <div>
-              <h1 data-speakable className="text-2xl font-bold tracking-tight text-white drop-shadow-md sm:text-3xl">{t("h1", { name })}</h1>
+              <h1 data-speakable className="text-2xl font-bold tracking-tight text-white drop-shadow-md text-balance hyphens-auto break-words sm:text-3xl">{t("h1", { name })}</h1>
               <div data-speakable className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-white/95 drop-shadow tnum">
                 <span className="inline-flex items-center gap-1"><Thermometer className="size-4" aria-hidden="true" />{round(c.temperature)} °C</span>
                 {water != null && <span className="inline-flex items-center gap-1"><Waves className="size-4" aria-hidden="true" />{t("heroSea", { water: round(water) })}</span>}

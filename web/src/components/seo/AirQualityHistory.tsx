@@ -88,7 +88,7 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
   if (!h || !hasAirHistoryData(h)) {
     return (
       <div dir={dir} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{aht(lang, "h1", { city: cityLabel, country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{aht(lang, "h1", { city: cityLabel, country })}</h1>
         <p className="mt-3 text-sm text-ink-dim">{aht(lang, "unavailable")}</p>
         <div className="mt-4 flex flex-wrap gap-2">
           {airHref && secondaryIndexable && (
@@ -207,7 +207,7 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
             <span className="inline-block size-1.5 rounded-full" style={{ background: vd.color }} />
             {aht(lang, "kicker")} · {fmtNum(h.yearsWithData, bcp)} {aht(lang, "lYearsData")}
           </div>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{aht(lang, "h1", { city: cityLabel, country })}</h1>
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{aht(lang, "h1", { city: cityLabel, country })}</h1>
 
           <div className="mt-4 flex flex-wrap items-center gap-5">
             <HoverTip

@@ -234,7 +234,7 @@ export function NewsHeader({ topic, lead, lang, metric, generatedAt }: {
   return (
     <header style={{ ["--news-accent" as string]: accent }}>
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{entry.title}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{entry.title}</h1>
         {generatedAt != null && <NewsFreshness ts={generatedAt} className="mt-1 shrink-0" />}
       </div>
       {/* A short rule in the metric's colour. It is the smallest mark that ties the heading to the

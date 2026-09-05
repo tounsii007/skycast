@@ -183,7 +183,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
       <motion.header variants={item} className="relative">
         <OktoberfestScene night={night} />
         <div className="pointer-events-none absolute inset-0 flex flex-col justify-end rounded-3xl bg-gradient-to-t from-black/55 via-black/10 to-transparent p-5">
-          <h1 className="text-2xl font-bold tracking-tight text-white drop-shadow sm:text-4xl">
+          <h1 className="text-2xl font-bold tracking-tight text-white drop-shadow text-balance hyphens-auto break-words sm:text-4xl">
             {interp(t("okt.title"), { year })}
           </h1>
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-white/90">

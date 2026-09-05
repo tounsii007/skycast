@@ -113,7 +113,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
         <SetPagePlace name={city.name} countryCode={city.countryCode} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
         {crumb}
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("outdoor.h1Fallback", { city: cityLabel, country })}</h1>
+        <h1 className="mt-3 text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p("outdoor.h1Fallback", { city: cityLabel, country })}</h1>
         <p className="mt-3 text-sm text-ink-dim">{p("outdoor.unavailable")}</p>
       </div>
     );
@@ -195,7 +195,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
       {crumb}
 
       <header className="animate-rise">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("outdoor.h1", { city: cityLabel, country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p("outdoor.h1", { city: cityLabel, country })}</h1>
         <p className="mt-2 text-sm text-ink-soft">{summary}</p>
         {/* Evergreen per-place paragraph — the daylight window, which bounds an outdoor plan
             before any forecast does and is the same every year. This was the thinnest page

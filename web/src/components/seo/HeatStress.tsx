@@ -72,7 +72,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
   if (!data || !hasHeatStressData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("h1", { city: cityLabel, country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p("h1", { city: cityLabel, country })}</h1>
         <p className="mt-3 text-sm text-ink-dim">{p("unavailable")}</p>
       </div>
     );

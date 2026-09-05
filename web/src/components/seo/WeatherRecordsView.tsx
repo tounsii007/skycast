@@ -127,7 +127,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
         <SetPagePlace name={countryName(cc)} countryCode={cc} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
         {breadcrumb}
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("records.h1Fallback", { country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p("records.h1Fallback", { country })}</h1>
         <p className="text-sm text-ink-dim">{p("records.unavailable")}</p>
       </div>
     );
@@ -183,7 +183,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
       {breadcrumb}
 
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{p("records.h1", { country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p("records.h1", { country })}</h1>
         <p className="mt-2 text-sm text-ink-soft">{summary}</p>
       </header>
 

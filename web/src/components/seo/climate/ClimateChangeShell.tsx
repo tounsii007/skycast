@@ -88,7 +88,7 @@ export function ClimateChangeFallback({ city, active, h1, lead, d = EN_DICT, lan
         {base === null ? <span className="text-ink-soft">{d.nav.climate}</span> : <Link href={base} className="inline-flex min-h-6 items-center transition hover:text-ink">{d.nav.climate}</Link>}
       </nav>
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{h1}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{h1}</h1>
         <p className="mt-2 text-sm text-ink-soft">{lead}</p>
       </header>
       <div className="flex flex-wrap gap-2">
@@ -161,7 +161,7 @@ export function ClimateChangeShell({
       </nav>
 
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{h1}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{h1}</h1>
         <p className="mt-2 text-sm text-ink-soft">{lead}</p>
         {context && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{context}</p>}
       </header>

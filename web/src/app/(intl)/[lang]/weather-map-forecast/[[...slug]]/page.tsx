@@ -51,7 +51,7 @@ export default async function LocalizedOutlookPage({ params }: { params: Promise
       <ViewBreadcrumb titleKey="page.outlookTitle" className="mb-2" lang={lang} />
       {cc ? (
         <header className="mb-3">
-          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{interp(tstr(lang, "outlook.countryH1"), { country: cname })}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{interp(tstr(lang, "outlook.countryH1"), { country: cname })}</h1>
           <p className="mt-0.5 text-sm text-ink-soft">{interp(tstr(lang, "outlook.countryLead"), { country: cname })}</p>
         </header>
       ) : (

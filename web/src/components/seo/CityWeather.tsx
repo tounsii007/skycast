@@ -192,7 +192,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([breadcrumbLd(city, weatherPrefix, crumbLabels), placeLd(city, weatherPrefix, placeLabels(city, lang))]) }} />
-        <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t.h1(cityLabel, countryLoc)}</h1>
+        <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{t.h1(cityLabel, countryLoc)}</h1>
         <CityWeatherFallback lat={city.lat} lon={city.lon} lang={lang} bcp={bcp} labels={fbLabels} />
       </div>
     );
@@ -813,7 +813,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         </nav>
 
         <header>
-          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(cityLabel, countryLoc)}</h1>
+          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{vH1 ?? t.h1(cityLabel, countryLoc)}</h1>
           <p data-speakable className="mt-2 text-sm text-ink-soft">{vLead ?? summary}</p>
           {windowContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{windowContext}</p>}
         </header>
@@ -1083,7 +1083,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       <header className={isAirport ? "relative min-h-[7.5rem]" : undefined}>
         {isAirport && <AirportPlanes />}
         <div className="relative z-10">
-          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{vH1 ?? t.h1(cityLabel, countryLoc)}</h1>
+          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{vH1 ?? t.h1(cityLabel, countryLoc)}</h1>
         </div>
       </header>
 

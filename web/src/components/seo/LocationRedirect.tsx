@@ -59,7 +59,7 @@ export function LocationRedirect({ kind }: { kind: "air-quality" | "pollen" | "b
   return (
     <div className="flex min-h-[55vh] flex-col items-center justify-center gap-3 text-center">
       <div className="size-8 animate-spin rounded-full border-2 border-white/15 border-t-brand" aria-hidden="true" />
-      <h1 className="text-lg font-semibold tracking-tight text-ink">{t(TITLE_KEY[kind])}</h1>
+      <h1 className="text-lg font-semibold tracking-tight text-ink text-balance hyphens-auto break-words">{t(TITLE_KEY[kind])}</h1>
       <p className="text-sm text-ink-dim">{label}</p>
     </div>
   );

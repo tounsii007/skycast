@@ -106,7 +106,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
   if (!data || !hasFloodData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{h1Text}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{h1Text}</h1>
         <p className="mt-3 text-sm text-ink-dim">{h("unavailable")}</p>
         <div className="mt-4"><Link href={weatherHref} className="text-sm text-accent transition hover:underline">{ps(lang, river ? (variant === "flood" ? "common.floodRisk" : "common.riverWeather") : "common.weatherForecast")}</Link></div>
       </div>

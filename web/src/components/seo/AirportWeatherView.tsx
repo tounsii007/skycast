@@ -129,7 +129,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
         <SetPagePlace name={`${label} (${a.iata})`} countryCode={a.countryCode} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("h1", { airport: label, iata: a.iata })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{s("h1", { airport: label, iata: a.iata })}</h1>
         <p className="mt-3 text-sm text-ink-dim">{s("fallbackBody")}</p>
       </div>
     );
@@ -223,7 +223,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
       <header className="relative min-h-[7.5rem]">
         <AirportPlanes accent={categoryColor(cat)} />
         <div className="relative z-10">
-          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("h1", { airport: label, iata: a.iata })}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{s("h1", { airport: label, iata: a.iata })}</h1>
           {a.kind && kindLabel ? (
             <AirportKindBadge
               kind={a.kind}

@@ -72,7 +72,7 @@ export async function RegionHub({ region, lang }: { region: ResolvedRegion; lang
       </nav>
 
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "region.h1", vars)}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{ps(lang, "region.h1", vars)}</h1>
         <p className="mt-2 text-sm text-ink-soft">{ps(lang, "region.metaDesc", vars)}</p>
       </header>
 

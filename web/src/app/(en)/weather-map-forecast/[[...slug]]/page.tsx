@@ -70,7 +70,7 @@ export default async function OutlookPage({
           /16-day-forecast/<cc> is genuinely unique crawlable content, not a title-only duplicate. */}
       {country ? (
         <header className="mb-3">
-          <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{`${country} — Weather Map & Forecast`}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{`${country} — Weather Map & Forecast`}</h1>
           <p className="mt-0.5 text-sm text-ink-soft">{`An interactive country-wide weather map for ${country} — temperature, rain, wind and cloud, with a day-by-day forecast for today, tomorrow and the day after.`}</p>
         </header>
       ) : (

@@ -85,7 +85,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
         <SetPagePlace name={countryEn} countryCode={countryCode} />
         {breadcrumb}
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "best.h1", { country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{ps(lang, "best.h1", { country })}</h1>
         <div className="flex flex-wrap gap-2">
           {cities.map((c) => (
             <Link key={c.name} href={`${prefix}${cityPath(c)}`} className="chip">{localizedCity(c.name, lang, c.countryCode)}</Link>
@@ -128,7 +128,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
       {breadcrumb}
 
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{ps(lang, "best.h1", { country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{ps(lang, "best.h1", { country })}</h1>
         <p className="mt-2 text-sm text-ink-soft">{ps(lang, "best.metaDesc", { country })}</p>
       </header>
 

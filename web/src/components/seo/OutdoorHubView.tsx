@@ -80,7 +80,7 @@ export function OutdoorHubView({ lang }: { lang: PageLang }) {
       </nav>
 
       <header className="space-y-2">
-        <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{title}</h1>
+        <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{title}</h1>
         <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{description}</p>
       </header>
 

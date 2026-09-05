@@ -92,7 +92,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("fallbackH1", { city: cityLoc })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{s("fallbackH1", { city: cityLoc })}</h1>
         <p className="mt-3 text-sm text-ink-dim">{s("fallbackBody")}</p>
       </div>
     );
@@ -175,7 +175,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
       </nav>
 
       <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{s("h1", { city: cityLoc })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{s("h1", { city: cityLoc })}</h1>
         <p className="mt-2 text-sm text-ink-soft">{headline}</p>
       </header>
 

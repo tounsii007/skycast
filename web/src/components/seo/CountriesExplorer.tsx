@@ -235,7 +235,7 @@ export function CountriesExplorer({ countries, temps, lang, ssr }: { countries: 
             identical. Why it matters: seo/heading-icon-order.guard.test.ts. */}
         <div className="relative flex items-center gap-3">
           <div className="order-2">
-            <h1 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{t("ctry.title")}</h1>
+            <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{t("ctry.title")}</h1>
             <p className="mt-1 text-sm text-ink-soft">{t("ctry.intro")}</p>
           </div>
           <span className="order-1 grid size-11 shrink-0 place-items-center rounded-2xl ring-1 ring-veil-strong" style={{ background: "color-mix(in srgb, var(--color-azure) 12%, transparent)", color: "var(--color-azure)" }}>
