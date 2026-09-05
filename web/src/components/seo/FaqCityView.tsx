@@ -125,7 +125,7 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
         {/* The shared cluster (see city-vertical-links). This page hand-picked eight of its
             entries; the builder emits all of them under the same per-target gates, so the FAQ can
             no longer drift from the city page it answers for. */}
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {cityMoreForLinks(city, lang, "faq").map((l) => (
             <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
           ))}

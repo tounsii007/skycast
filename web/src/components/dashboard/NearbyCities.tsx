@@ -125,7 +125,7 @@ export function NearbyCities() {
   return (
     <GlassCard>
       <CardLabel as="h2">{t("sec.nearbyCities")}</CardLabel>
-      <div ref={zeile} className="mt-3 flex flex-wrap gap-2">
+      <div ref={zeile} className="mt-3 flex flex-wrap gap-2 suggest-row">
         {shown.slice(0, limit).map(({ d, temp }) => {
           const cityName = localizedCity(d.name, code, d.countryCode);
           const tip =

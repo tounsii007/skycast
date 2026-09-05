@@ -428,7 +428,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {cityMoreForLinks(city, lang, "pollen").map((l) => (
             <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
           ))}

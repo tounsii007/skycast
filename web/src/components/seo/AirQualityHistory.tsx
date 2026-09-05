@@ -384,7 +384,7 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
         <p className="mt-2 text-xs text-ink-soft">{aht(lang, "methodText")}</p>
         {/* This page is micro-niche-gated (300k), so every entry of the shared cluster clears its
             own gate here — the same set the city page and the other verticals render. */}
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {cityMoreForLinks(city, lang).map((l) => (
             <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
           ))}

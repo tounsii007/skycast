@@ -486,7 +486,7 @@ function NearbySection({ spots, prefix, heading, lang }: { spots: SurfSpot[]; pr
   return (
     <section className="rounded-3xl glass p-5">
       <h2 className="text-sm font-semibold text-ink">{heading}</h2>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-3 flex flex-wrap gap-2 suggest-row">
         {spots.map((sp) => (
           <Link key={sp.name} href={`${prefix}/surf-spots/${slugify(sp.name)}`} className="chip">
             {localizedSurfSpotName(slugify(sp.name), sp.name, lang)}

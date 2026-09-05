@@ -86,7 +86,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
         <SetPagePlace name={countryEn} countryCode={countryCode} />
         {breadcrumb}
         <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{ps(lang, "best.h1", { country })}</h1>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 suggest-row">
           {cities.map((c) => (
             <Link key={c.name} href={`${prefix}${cityPath(c)}`} className="chip">{localizedCity(c.name, lang, c.countryCode)}</Link>
           ))}

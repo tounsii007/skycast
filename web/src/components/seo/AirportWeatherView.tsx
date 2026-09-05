@@ -305,7 +305,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
 
       <section className="rounded-3xl glass p-5" aria-label={s("nearbyAirports")}>
         <h2 className="text-sm font-semibold text-ink">{s("nearbyAirports")}</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {near.map((n) => (
             <Link key={n.iata} href={`${prefix}${airportPath(n)}`} className="chip">{airportLabel(n, lang)} ({n.iata})</Link>
           ))}

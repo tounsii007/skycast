@@ -990,6 +990,47 @@ button:is(.chip, .chip-icon, .chip-lead):focus-visible {
   color: var(--color-ink-soft);
 }
 
+/* VORSCHLAGSREIHE — drei Chips auf dem Telefon, fuenf ab `sm`, immer EINE Zeile.
+   Ergaenzt die Zeilenklassen (`flex flex-wrap gap-2`), ersetzt sie nicht: eine Reihe bekommt
+   genau ein Wort dazu, alles andere bleibt, wie es war.
+
+   Warum verstecken statt weglassen: diese Reihen SIND die interne Verlinkung. „Weitere
+   Vergleiche in Europa" mit 30 Zielen, „Urlaubsvergleiche" mit 20, der Weltweit-Streifen mit
+   12 — sie heben die Blattseiten, auf die sie zeigen. Wer sie kuerzt, verliert die Verweise;
+   wer sie versteckt, behaelt sie im HTML und gibt dem Leser trotzdem eine Zeile statt sieben.
+
+   UNGELAYERT UND MIT `!important`, und beides ist erkaempft. Als `@utility` geschrieben hatte
+   die Regel gar keine Wirkung: der Chip zieht seinen `display` aus einer ungelayerten Regel,
+   und ungelayertes CSS schlaegt JEDE Utility. Ungelayert nachgezogen wirkte sie dann bei den
+   Chip-Klassen — aber nicht bei Chips, die ihr `flex` als eigene Klasse tragen. Im Browser
+   nachgemessen (Strand-Hub): `.suggest-row > :nth-child(n+4)` verliert dort, `.suggest-row >
+   a:nth-child(n+4)` gewinnt. Wer eine Regel schreibt, deren einziger Zweck „das darf nicht
+   sichtbar sein" ist, soll sie nicht knapp gewinnen lassen.
+
+   `:not(.suggest-row-open)` haelt die Tuer offen: ein Umschalter, der die Reihe aufklappt,
+   setzt diese eine Klasse — und alles ist wieder da, ohne die Regel zu entschaerfen.
+
+   Die Regeln blenden nur AUS, sie setzen nie einen display-Wert: ein sichtbarer Chip behaelt
+   seine eigene Darstellung.
+
+   Drei Stufen, nicht zwei, und die mittlere ist der Grund: EINE Zeile ist die eigentliche
+   Vorgabe, nicht die Zahl. Gemessen am 05.09.2026 an der Pollen-Ansicht — 375 px: drei Chips
+   fuellen die 343 px breite Karte. 700 px: fuenf brachen um, vier passen. Ab 1024 px traegt
+   die Zeile fuenf. Also 3 / 4 / 5 an den Kanten `sm` und `lg`. */
+.suggest-row:not(.suggest-row-open) > :nth-child(n + 6) {
+  display: none !important;
+}
+@media (max-width: 63.9375rem) {
+  .suggest-row:not(.suggest-row-open) > :nth-child(n + 5) {
+    display: none !important;
+  }
+}
+@media (max-width: 39.9375rem) {
+  .suggest-row:not(.suggest-row-open) > :nth-child(n + 4) {
+    display: none !important;
+  }
+}
+
 /* The one live difference between the two drifted forms, now the whole family's:
    a 2px lift on hover. Unlayered like the surface rules it belongs with, and
    eased by the `translate` entry added to the transition list above. */

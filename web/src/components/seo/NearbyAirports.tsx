@@ -23,7 +23,7 @@ export function NearbyAirports({ lat, lon, pop, lang, prefix = "" }: { lat: numb
   return (
     <section className="rounded-3xl glass p-5" aria-label={heading}>
       <h2 className="text-sm font-semibold text-ink">{heading}</h2>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-3 flex flex-wrap gap-2 suggest-row">
         {list.map(({ airport, distanceKm }) => (
           <Link key={airport.iata} href={`${prefix}${airportPath(airport)}`} className="chip-icon">
             {airportLabel(airport, lang)} ({airport.iata})

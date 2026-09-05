@@ -84,7 +84,7 @@ export function OutdoorHubView({ lang }: { lang: PageLang }) {
         <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{description}</p>
       </header>
 
-      <ul className="flex flex-wrap gap-1.5">
+      <ul className="flex flex-wrap gap-1.5 suggest-row">
         {ACTIVITIES.map((a) => (
           <li key={a.key}>
             <Link

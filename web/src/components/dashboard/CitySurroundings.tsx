@@ -152,7 +152,7 @@ export function CitySurroundings() {
   return (
     <GlassCard>
       <CardLabel as="h2">{t("sec.surroundings")}</CardLabel>
-      <div ref={zeile} className="mt-3 flex flex-wrap gap-2">
+      <div ref={zeile} className="mt-3 flex flex-wrap gap-2 suggest-row">
         {pool.slice(0, limit).map((d) => {
           const temp = tempByKey.get(coordKey(d.lat, d.lon));
           const cityName = localizedCity(d.name, code, d.countryCode);

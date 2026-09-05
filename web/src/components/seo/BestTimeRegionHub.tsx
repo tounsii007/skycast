@@ -113,7 +113,7 @@ export function BestTimeRegionHub({
         <p className="py-12 text-center text-sm text-ink-dim">{t("dir.none")}</p>
       ) : (
         <section className="rounded-3xl glass p-5">
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 suggest-row">
             {filtered.map((r) => (
               <Link
                 key={r.slug}
@@ -138,7 +138,7 @@ export function BestTimeRegionHub({
           {related.neighbors.length > 0 && (
             <>
               <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("bt.neighborHubs")}</p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 suggest-row">
                 {related.neighbors.map((c) => (
                   <Link key={c.slug} href={`${prefix}/best-time-to-visit/country/${c.slug}`} className="group chip-lead">
                     <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
@@ -152,7 +152,7 @@ export function BestTimeRegionHub({
           {related.european.length > 0 && (
             <>
               <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("bt.europeHubs")}</p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 suggest-row">
                 {related.european.map((c) => (
                   <Link key={c.slug} href={`${prefix}/best-time-to-visit/country/${c.slug}`} className="group chip-lead">
                     <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
@@ -166,7 +166,7 @@ export function BestTimeRegionHub({
           {related.continents.length > 0 && (
             <>
               <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byContinent")}</p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 suggest-row">
                 {related.continents.map((c) => (
                   <Link key={c.slug} href={`${prefix}/best-time-to-visit/continent/${c.slug}`} className="chip">
                     {t(`beach.continent.${c.key}`)} <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>

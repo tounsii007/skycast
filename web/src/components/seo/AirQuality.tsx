@@ -296,10 +296,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {cityMoreForLinks(city, lang, "air-quality").map((l) => (
-            <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
-          ))}
+        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {/* The multi-year history of THIS page's metric. /air-quality-history was a closed orphan
               cluster: its pages are indexable and in the sitemap, and they link six sibling
               air-quality-history cities — but nothing outside the cluster linked IN, on any surface
@@ -309,10 +306,15 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
               Two gates, both mirroring the target's own metadata: cityMicroNicheIndexable is the
               300k floor microNicheRobots applies (deliberately without the admin-seat exemption),
               and isAirHistoryTranslated keeps an English label off a page that claims another
-              language — untranslated locales canonicalise back to the English URL anyway. */}
+              language — untranslated locales canonicalise back to the English URL anyway.
+              Vorgezogen, seit die Reihe auf drei bis fuenf Chips deckelt: sonst
+              verschwaende genau der kuratierte Ausgang als erster. */}
           {airHistoryHref && cityMicroNicheIndexable(city) && isAirHistoryTranslated(lang) && (
             <Link href={airHistoryHref} className="chip">{aht(lang, "breadcrumb")}</Link>
           )}
+          {cityMoreForLinks(city, lang, "air-quality").map((l) => (
+            <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
+          ))}
         </div>
       </section>
 

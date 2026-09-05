@@ -47,7 +47,7 @@ export function OutlookCountryLinks({ lang = "en", current }: { lang?: string; c
         {groups.map((g) => (
           <div key={g.label}>
             <div className="mb-2 text-[10px] font-semibold uppercase tracking-[0.05em] text-ink-dim">{g.label}</div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 suggest-row">
               {g.items.map(({ cc, name }) => (
                 <Link
                   key={cc}

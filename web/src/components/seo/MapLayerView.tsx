@@ -154,7 +154,7 @@ export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{t("otherMaps")}</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {Object.keys(STRUCT).filter((k) => k !== layer).map((k) => (
             <Link key={k} href={`${prefix}/weather-maps/${k}`} className="chip capitalize">{t(`${k}.name`)}</Link>
           ))}

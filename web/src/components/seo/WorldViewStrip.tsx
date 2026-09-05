@@ -44,7 +44,7 @@ export function WorldViewStrip({
         <Globe2 className="size-3.5 text-ink-dim" aria-hidden="true" />
         <h2 className="text-sm font-semibold text-ink">{heading}</h2>
       </div>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-3 flex flex-wrap gap-2 suggest-row">
         {picks.map((d) => (
           <Link
             key={`${d.name}-${d.lat}-${d.lon}`}

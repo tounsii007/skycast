@@ -558,7 +558,7 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
                   <Flag code={a.countryCode} className="text-base shrink-0" />
                   {countryLabel}
                 </h2>
-                <div className="mt-3 flex flex-wrap gap-2">{countryPills}</div>
+                <div className="mt-3 flex flex-wrap gap-2 suggest-row">{countryPills}</div>
               </section>
             )}
             {continents.map((cont, i) => {

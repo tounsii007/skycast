@@ -70,8 +70,9 @@ export function CityDistributor({ lang, kind }: { lang: string; kind: "hourly" |
                 /best-time-to-visit-Blaetter ueber interne Verweise hebt. Sie wegzulassen
                 haette die Seite um 30 Ziele aermer gemacht.
 
-                DARUEBER EINE STAFFEL statt eines Scrollstreifens: 3 / 5 / 8 an den Kanten
-                `sm` und `lg`. Der Streifen war exakt eine Zeile, aber er schnitt den letzten
+                DARUEBER EINE STAFFEL statt eines Scrollstreifens: 3 ab Telefon, 5 ab `sm`,
+                mehr nie — dieselbe Regel wie `suggest-row` in globals.css, nur hier von Hand
+                gebaut, weil die Chips schon in einem Spann-Wrapper stecken. Der Streifen war exakt eine Zeile, aber er schnitt den letzten
                 Chip mittendurch an — "Wie…", "Mexiko…", "Bog…". Ein angeschnittenes Wort
                 liest sich nicht als "hier geht es weiter", sondern als Fehler.
 
@@ -87,7 +88,7 @@ export function CityDistributor({ lang, kind }: { lang: string; kind: "hourly" |
               {group.cities.map((c, i) => (
                 <span
                   key={`${c.cc}/${c.slug}`}
-                  className={i < 3 ? "contents" : i < 5 ? "hidden sm:contents" : "hidden lg:contents"}
+                  className={i < 3 ? "contents" : i < 5 ? "hidden sm:contents" : "hidden"}
                 >
                 <Link
                   href={href(c)}

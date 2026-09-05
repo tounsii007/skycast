@@ -139,7 +139,7 @@ export function WorldMetros() {
         <Globe2 className="size-3.5 text-ink-dim" aria-hidden="true" />
         <CardLabel as="h2">{t("travel.worldwide")}</CardLabel>
       </div>
-      <div ref={zeile} className="mt-3 flex flex-wrap gap-2">
+      <div ref={zeile} className="mt-3 flex flex-wrap gap-2 suggest-row">
         {picks.slice(0, limit).map((d) => {
           const temp = tempByKey.get(coordKey(d.lat, d.lon));
           const cityName = localizedCity(d.name, code, d.countryCode);

@@ -65,7 +65,7 @@ export function AboutView() {
 
       <Card title={t("about.h2coverage")} delay={4}>
         <p>{t("about.coverage")}</p>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {explore.map((e) => (
             <Link key={e.href} href={e.href} className="chip">
               {e.label}

@@ -35,7 +35,7 @@ export function SearchView({ query, popular }: { query: string; popular: { name:
       {popular.length > 0 && (
         <section className="animate-rise rounded-3xl glass p-5" style={{ animationDelay: "0.08s" }}>
           <h2 className="text-sm font-semibold text-ink">{t("foot.popularCities")}</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap gap-2 suggest-row">
             {popular.map((p) => (
               <Link key={p.name} href={p.href} className="chip">
                 {p.name}

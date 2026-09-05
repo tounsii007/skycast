@@ -51,7 +51,7 @@ export function HolidayCompareStrip({
   return (
     <section className="rounded-3xl glass p-5" aria-label={label}>
       <h2 className="text-sm font-semibold text-ink">{label}</h2>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-3 flex flex-wrap gap-2 suggest-row">
         {items.map(({ pair, a, aLabel, aCc, b, bLabel, bCc }) => (
           <Link
             key={pair}

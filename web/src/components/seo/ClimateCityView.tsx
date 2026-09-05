@@ -163,7 +163,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
           <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p("climate.city.h1", { city: cityLoc, country })}</h1>
           <p className="mt-2 text-sm text-ink-soft">{p("climate.city.fallbackIntro", { city: cityLoc })}</p>
         </header>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 suggest-row">
           <Link href={`${prefix}${cityPath(city)}`} className="chip">{p("climate.city.link.forecast")}</Link>
           {bestTimeHref && (
             <Link href={bestTimeHref} className="chip">{p("climate.city.link.bestTime")}</Link>
@@ -406,7 +406,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{p("climate.city.moreFor", { city: cityLoc })}</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {/* The 2050 projection is this page's own continuation and has no entry in the shared
               cluster (it is a sub-page of /climate, not a sibling vertical), so it leads. */}
           {secondaryIndexable && futureHref && (

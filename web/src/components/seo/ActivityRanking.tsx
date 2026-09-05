@@ -286,7 +286,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
       {/* Interlink the activity family so none of the five rankings is orphaned. */}
       <section className="rounded-3xl glass p-5" aria-label={S.otherAria}>
         <h2 className="text-sm font-semibold text-ink">{S.otherHeading}</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {(Object.keys(SLUG) as Activity[]).filter((a) => a !== activity).map((a) => {
             const otherName = activityName(lang, a);
             const OIcon = ACT_ICON[a];

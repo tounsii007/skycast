@@ -171,7 +171,7 @@ export function ClimateChangeShell({
           only where the base URL exists: all four tabs are the same unstateable path with a
           different tail, so there is nothing partial to salvage. */}
       {indexable && base !== null && (
-      <nav aria-label="Climate change sections" className="flex flex-wrap gap-2">
+      <nav aria-label="Climate change sections" className="flex flex-wrap gap-2 suggest-row">
         {CLIMATE_SUBPAGES.map((s) => {
           const href = subHref(base, s.seg);
           const isActive = s.seg === active;

@@ -222,7 +222,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
       <section className="rounded-3xl glass p-5" aria-label={p("records.allTime")}>
         <h2 className="text-sm font-semibold text-ink">{p("records.allTime")}</h2>
         <p className="mt-1 text-sm text-ink-soft">{p("records.allTimeIntro")}</p>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {ranked.filter((r) => r.climatePath).slice(0, 12).map((r) => (
             <Link key={r.climatePath} href={`${prefix}${r.climatePath}`} className="chip-icon"><Flag code={cc} className="-ms-0.5" />{localizedCity(r.name, lang)}</Link>
           ))}

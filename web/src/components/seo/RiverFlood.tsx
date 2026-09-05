@@ -484,7 +484,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
       {/* MORE FOR THIS CITY */}
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {/* The hydrology twin leads — it is the closest sibling of this page's intent, and the
               shared cluster deliberately carries neither /flood-risk nor /river-weather. */}
           {otherHref && (
@@ -505,7 +505,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
       {otherLinks.length > 0 && (
         <section className="rounded-3xl glass p-5">
           <h2 className="text-sm font-semibold text-ink">{pv("breadcrumb")} · {country}</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap gap-2 suggest-row">
             {otherLinks.map(({ city: c, path }) => (
               <Link key={c.name} href={`${prefix}${path}`} className="chip-icon">
                 <Flag code={city.countryCode} className="-ms-0.5" />

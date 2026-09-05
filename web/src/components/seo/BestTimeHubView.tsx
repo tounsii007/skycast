@@ -106,7 +106,7 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
           {continentLinks.length > 0 && (
             <>
               <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byContinent")}</p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 suggest-row">
                 {continentLinks.map((c) => (
                   <Link key={c.slug} href={`${prefix}/best-time-to-visit/continent/${c.slug}`} className="chip">
                     {c.label} <span className="text-ink-dim">{c.count}</span>
@@ -118,7 +118,7 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
           {countryLinks.length > 0 && (
             <>
               <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byCountry")}</p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 suggest-row">
                 {countryLinks.map((c) => (
                   <Link key={c.slug} href={`${prefix}/best-time-to-visit/country/${c.slug}`} className="group chip-lead">
                     <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>

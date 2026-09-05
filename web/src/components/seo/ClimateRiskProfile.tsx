@@ -232,7 +232,7 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{fillCr(t.moreTitle, { city: cityLoc })}</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {/* The shared cluster (see city-vertical-links): every entry carries its own target's
               gate and its own viewPath, so a place without a publishable slug drops out instead
               of landing on an alias this page's canonical is busy pointing away from. `lang` is
@@ -247,7 +247,7 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
       {others.length > 0 && (
         <section className="rounded-3xl glass p-5">
           <h2 className="text-sm font-semibold text-ink">{t.crumb} · {country}</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap gap-2 suggest-row">
             {others.map(({ c, href }) => (
               <Link key={href} href={href} className="chip-icon">
                 <Flag code={city.countryCode} className="-ms-0.5" />
@@ -261,7 +261,7 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
       {world.length > 0 && (
         <section className="rounded-3xl glass p-5" aria-label={ps(lang as PageLang, "common.worldwide")}>
           <h2 className="text-sm font-semibold text-ink">{ps(lang as PageLang, "common.worldwide")}</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap gap-2 suggest-row">
             {world.map(({ c, href }) => (
               <Link key={href} href={href} className="chip-icon">
                 <Flag code={c.countryCode} className="-ms-0.5" />

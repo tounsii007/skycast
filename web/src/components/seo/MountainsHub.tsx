@@ -109,7 +109,7 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
           <section className="rounded-3xl glass p-5">
             <SectionHead title={p("regionExplore")} />
             <p className="mb-3 mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("byContinent")}</p>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 suggest-row">
               {continents.map((c) => (
                 <Link key={c.slug} href={`${prefix}/mountains/continent/${c.slug}`} className="chip">
                   {c.label} <span className="text-ink-dim">{fmtNum(c.count, bcp)}</span>
@@ -117,7 +117,7 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
               ))}
             </div>
             <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("byCountry")}</p>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 suggest-row">
               {countries.map((c) => (
                 <Link key={c.slug} href={`${prefix}/mountains/country/${c.slug}`} className="group chip-lead">
                   <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-veil-strong"><Flag code={c.cc} /></span>
@@ -132,7 +132,7 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
       {/* National highpoints */}
       <section className="rounded-3xl glass p-5">
         <SectionHead title={p("hubNational")} note={p("hubNationalNote")} />
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 suggest-row">
           {national.map((mt) => (
             <PeakChip key={mt.slug} href={`${prefix}/mountains/${mt.slug}`} cc={mt.countryCode} name={localizedMountainName(mt.slug, mt.name, lang)} meta={`${localizedCountry(mt.countryCode, lang, countryName(mt.countryCode))} · ${m(mt.summitM)}`} />
           ))}
@@ -162,7 +162,7 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
       {groups.map((g) => (
         <section key={g.continent} className="rounded-3xl glass p-5 [content-visibility:auto] [contain-intrinsic-size:auto_480px]">
           <SectionHead title={p(`continent.${CONTINENT_KEY[g.continent] ?? "europe"}`)} />
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap gap-2 suggest-row">
             {g.peaks.map((mt) => (
               <PeakChip key={mt.slug} href={`${prefix}/mountains/${mt.slug}`} cc={mt.countryCode} name={localizedMountainName(mt.slug, mt.name, lang)} meta={m(mt.summitM)} />
             ))}

@@ -236,13 +236,15 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{s("moreTitle", { city: cityLoc })}</h2>
         <p className="mt-1 text-sm text-ink-soft">{s("moreBody")}</p>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
+          {/* The country hub — the one exit here that is not a per-city page, so it survives below
+              every secondary gate alongside the cluster's two PRIMARY-tier chips.
+              Vorgezogen, seit die Reihe auf drei bis fuenf Chips deckelt: sonst
+              verschwaende genau der kuratierte Ausgang als erster. */}
+          <Link href={`${prefix}/country/${countrySlug(city.countryCode)}`} className="chip">{country}</Link>
           {cityMoreForLinks(city, lang, "history").map((l) => (
             <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
           ))}
-          {/* The country hub — the one exit here that is not a per-city page, so it survives below
-              every secondary gate alongside the cluster's two PRIMARY-tier chips. */}
-          <Link href={`${prefix}/country/${countrySlug(city.countryCode)}`} className="chip">{country}</Link>
         </div>
       </section>
       <NearbyInView city={city} lang={lang} hrefFor={(c) => `${prefix}${cityPath(c).replace("/weather/", "/weather-history/")}`} />

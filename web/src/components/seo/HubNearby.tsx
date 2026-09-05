@@ -143,13 +143,13 @@ export function HubNearby({
           <span>{myLocationLabel(lang)}</span>
         </button>
       ) : items == null ? (
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <Skeleton key={i} className="h-8 w-36 rounded-full" />
           ))}
         </div>
       ) : (
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {items.map((it) => (
             <Link
               key={`${it.slug}-${it.km}`}

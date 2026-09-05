@@ -62,7 +62,7 @@ export function AirCityList({
   return (
     <section className="rounded-3xl glass p-5">
       <h2 className="mb-3 text-sm font-semibold text-ink">{heading}</h2>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 suggest-row">
         {rows.map((c) => {
           let badge = null;
           if (kind === "air-quality" && c.brief?.usAqi != null) {

@@ -88,7 +88,7 @@ export function WorldAirStrip({
         <Globe2 className="size-3.5 text-ink-dim" aria-hidden="true" />
         <h2 className="text-sm font-semibold text-ink">{heading}</h2>
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 suggest-row">
         {rows.map((c) => {
           let badge = null;
           if (kind === "air-quality" && c.brief?.usAqi != null) {

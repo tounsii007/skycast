@@ -168,14 +168,14 @@ export function MountainSuggestions(props: MountainSuggestionsProps) {
           {country.length > 0 && (
             <div className="mt-5">
               <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{props.countryTitle}</p>
-              <div className="flex flex-wrap gap-2">{country.map((x) => <Chip key={x.slug} x={x} />)}</div>
+              <div className="flex flex-wrap gap-2 suggest-row">{country.map((x) => <Chip key={x.slug} x={x} />)}</div>
             </div>
           )}
 
           {range.length > 0 && (
             <div className="mt-5">
               <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{props.rangeTitle}</p>
-              <div className="flex flex-wrap gap-2">{range.map((x) => <Chip key={x.slug} x={x} />)}</div>
+              <div className="flex flex-wrap gap-2 suggest-row">{range.map((x) => <Chip key={x.slug} x={x} />)}</div>
             </div>
           )}
         </section>
@@ -191,7 +191,7 @@ export function MountainSuggestions(props: MountainSuggestionsProps) {
             {continents.map((g) => (
               <div key={g.key}>
                 <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{g.title}</p>
-                <div className="flex flex-wrap gap-2">{g.picked.map((x) => <Chip key={x.slug} x={x} />)}</div>
+                <div className="flex flex-wrap gap-2 suggest-row">{g.picked.map((x) => <Chip key={x.slug} x={x} />)}</div>
               </div>
             ))}
           </div>

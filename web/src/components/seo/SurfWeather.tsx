@@ -280,24 +280,26 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
       {/* ── More for this city ──────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {cityMoreForLinks(city, lang).map((l) => (
-            <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
-          ))}
+        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {/* The beach twin is the closest sibling of this page's intent and the shared cluster
               deliberately leaves it out (it gates on a marine data check, so linking it blind from
               an inland city lands on an empty page). Here the city already HAS surf data, so the
-              coast is not in question. */}
+              coast is not in question.
+              Vorgezogen, seit die Reihe auf drei bis fuenf Chips deckelt: sonst
+              verschwaende genau der kuratierte Ausgang als erster. */}
           {secondaryIndexable && (
             <Link href={weatherHref.replace("/weather/", "/beach-weather/")} className="chip">{p("beachLink")}</Link>
           )}
+          {cityMoreForLinks(city, lang).map((l) => (
+            <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
+          ))}
         </div>
       </section>
 
       {others.length > 0 && (
         <section className="rounded-3xl glass p-5">
           <h2 className="text-sm font-semibold text-ink">{p("breadcrumb")} · {country}</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap gap-2 suggest-row">
             {others.map((c) => (
               <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/surf-weather/")}`} className="chip-icon">
                 <Flag code={city.countryCode} className="-ms-0.5" />

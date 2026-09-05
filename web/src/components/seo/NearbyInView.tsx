@@ -55,7 +55,7 @@ export async function NearbyInView({
   return (
     <section aria-label={t("aria")} className="rounded-3xl glass p-5">
       <h2 className="text-sm font-semibold text-ink">{t("heading")}</h2>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-3 flex flex-wrap gap-2 suggest-row">
         {near.map((c, i) => (
           <Link
             key={`${hrefFor(c)}-${i}`}

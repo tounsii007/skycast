@@ -818,7 +818,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         </header>
 
         {/* Variant tabs — active state + a back-link to the overview. */}
-        <nav className="flex flex-wrap gap-2" aria-label={t.forecastRanges}>
+        <nav className="flex flex-wrap gap-2 suggest-row" aria-label={t.forecastRanges}>
           <Link href={weatherHref} className="chip">{appS["nav.overview"] ?? "Overview"}</Link>
           {(["tomorrow", "weekend", "14-days", "hourly"] as const).map((v) => (
             <Link key={v} href={`${weatherHref}/${v}`} aria-current={v === variant ? "page" : undefined}
@@ -1021,7 +1021,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         {comparePartners.length > 0 && (
         <section className="rounded-3xl glass p-5" aria-label={cmpLabels.weather}>
           <h2 className="text-sm font-semibold text-ink">{cmpLabels.city.replace("{city}", cityLoc)}</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap gap-2 suggest-row">
             {comparePartners.map(({ pair, partner }) => (
               <Link key={pair} href={`${weatherPrefix}/weather-compare/${pair}`} className="chip">
                 {prettyPlace(partner)}
@@ -1034,7 +1034,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         {nearChips.length > 0 && (
         <section className="rounded-3xl glass p-5" aria-label={t.nearbyCities}>
           <h2 className="text-sm font-semibold text-ink">{t.nearbyCities}</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap gap-2 suggest-row">
             {nearChips.map((n) => {
               const b = briefByCity.get(n);
               return (
@@ -1198,7 +1198,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         // Cross-links to the four time-variant pages — shown on EVERY localized city page
         // (not just EN), with the language prefix in the href and localized chip labels, so
         // each locale internally links its own /<lang>/…/tomorrow|weekend|14-days|hourly pages.
-        <nav className="flex flex-wrap gap-2" aria-label={t.forecastRanges}>
+        <nav className="flex flex-wrap gap-2 suggest-row" aria-label={t.forecastRanges}>
           {(["tomorrow", "weekend", "14-days", "hourly"] as const).map((v) => (
             <Link key={v} href={`${weatherHref}/${v}`} className="chip">{variantNavLabels(lang)[v]}</Link>
           ))}
@@ -1346,7 +1346,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       {comparePartners.length > 0 && (
       <section className="rounded-3xl glass p-5" aria-label={cmpLabels.weather}>
         <h2 className="text-sm font-semibold text-ink">{cmpLabels.city.replace("{city}", cityLoc)}</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {comparePartners.map(({ pair, partner }) => (
             <Link key={pair} href={`${weatherPrefix}/weather-compare/${pair}`} className="chip">
               {prettyPlace(partner)}
@@ -1359,7 +1359,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       {nearChips.length > 0 && (
       <section className="rounded-3xl glass p-5" aria-label={t.nearbyCities}>
         <h2 className="text-sm font-semibold text-ink">{t.nearbyCities}</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {nearChips.map((n) => {
             const b = briefByCity.get(n);
             return (

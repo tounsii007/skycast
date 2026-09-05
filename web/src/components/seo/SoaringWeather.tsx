@@ -271,7 +271,7 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
       {/* ── More for this city ──────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {cityMoreForLinks(city, lang, "soaring").map((l) => (
             <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
           ))}
@@ -281,7 +281,7 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
       {others.length > 0 && (
         <section className="rounded-3xl glass p-5">
           <h2 className="text-sm font-semibold text-ink">{p("breadcrumb")} · {country}</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap gap-2 suggest-row">
             {others.map((c) => (
               <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/soaring-weather/")}`} className="chip-icon">
                 <Flag code={city.countryCode} className="-ms-0.5" />

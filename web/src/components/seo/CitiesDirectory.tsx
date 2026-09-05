@@ -233,7 +233,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
           {results.length === 0 ? (
             <p className="py-10 text-center text-sm text-ink-dim">{h("dir.none")}</p>
           ) : (
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 suggest-row">
               {results.map((c) => (
                 <Link
                   key={`${c.cc}-${c.slug}`}
@@ -271,7 +271,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
           {nearby.length > 0 && (
             <section className="rounded-3xl glass p-5" aria-label={h("dir.nearby")}>
               <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><MapPin className="size-4" style={{ color: "var(--color-teal)" }} aria-hidden="true" />{h("dir.nearby")}</h2>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-3 flex flex-wrap gap-2 suggest-row">
                 {nearby.map((c) => <CityChip key={`nb-${c.cc}-${c.slug}`} city={c} code={code} prefix={seoPrefix} />)}
               </div>
             </section>
@@ -281,7 +281,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
           {favLinks.length > 0 && (
             <section className="rounded-3xl glass p-5" aria-label={t("nav.favorites")}>
               <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><Star className="size-4" style={{ color: "var(--color-mod)" }} aria-hidden="true" />{t("nav.favorites")}</h2>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-3 flex flex-wrap gap-2 suggest-row">
                 {favLinks.map((l) => (
                   <Link key={l.key} href={l.href} className="chip">{l.label}</Link>
                 ))}
@@ -291,7 +291,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
           {recentLinks.length > 0 && (
             <section className="rounded-3xl glass p-5" aria-label={h("dir.recent")}>
               <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><Clock className="size-4" style={{ color: "var(--color-accent)" }} aria-hidden="true" />{h("dir.recent")}</h2>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-3 flex flex-wrap gap-2 suggest-row">
                 {recentLinks.map((l) => (
                   <Link key={l.key} href={l.href} className="chip">{l.label}</Link>
                 ))}
@@ -305,7 +305,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
           {/* Popular cities */}
           <section className="rounded-3xl glass p-5" aria-label={h("dir.popular")}>
             <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><Star className="size-4" style={{ color: "var(--color-hot)" }} aria-hidden="true" />{h("dir.popular")}</h2>
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap gap-2 suggest-row">
               {popular.map((c) => (
                 <Link
                   key={`pop-${c.cc}-${c.slug}`}
@@ -385,7 +385,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
                     <div className="relative my-4 h-px w-full" style={{ background: `linear-gradient(to right, ${tint(accent, 33)}, transparent)` }} />
 
                     {/* Städte-Chips */}
-                    <div className="relative flex flex-wrap gap-2">
+                    <div className="relative flex flex-wrap gap-2 suggest-row">
                       {g.cities.map((c) => <CityChip key={`${g.cc}-${c.slug}`} city={c} code={code} prefix={seoPrefix} />)}
                     </div>
 

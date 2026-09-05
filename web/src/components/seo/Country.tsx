@@ -109,7 +109,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
       {regions.length > 0 && (
         <section className="rounded-3xl glass p-5" aria-label={ps(lang, "country.regions", { country })}>
           <h2 className="text-sm font-semibold text-ink">{ps(lang, "country.regions", { country })}</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap gap-2 suggest-row">
             {/* localizedRegion, nicht r.name: die Ortsdatenbank fuehrt admin1 auf ENGLISCH, und
                 Intl.DisplayNames kennt keine Verwaltungsebenen. Ungefiltert stand hier auf JEDER
                 Sprachfassung "Bavaria", "Lower Saxony", "North Rhine-Westphalia" — und "State of
@@ -130,7 +130,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
       {airports.length > 0 && (
         <section className="rounded-3xl glass p-5" aria-label={ps(lang, "country.airports", { country })}>
           <h2 className="text-sm font-semibold text-ink">{ps(lang, "country.airports", { country })}</h2>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="mt-3 flex flex-wrap gap-2 suggest-row">
             {/* Der Flughafendatensatz ist englisch: auf /de/country/germany stand "Munich (MUC)".
                 localizedCity trifft nur den eindeutigen Fall — Munich -> München, Nuremberg ->
                 Nürnberg, Vienna -> Wien — und laesst zusammengesetzte Namen ("Frankfurt Main",

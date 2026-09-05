@@ -555,7 +555,7 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
 
       <section className="rounded-3xl glass p-5" aria-label={p("news.more")}>
         <h2 className="text-sm font-semibold text-ink">{p("news.more")}</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {moreLinks.map((l) => (
             <Link key={l.slug} href={`${prefix}/weather-news/${l.slug}`} className="chip">{l.label}</Link>
           ))}

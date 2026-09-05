@@ -156,7 +156,7 @@ export function AirportHubView({ lang }: { lang: PageLang }) {
 
       <section className="space-y-2">
         <h2 className="text-sm font-semibold text-ink">{hub("beach.byCountry")}</h2>
-        <ul className="flex flex-wrap gap-1.5">
+        <ul className="flex flex-wrap gap-1.5 suggest-row">
           {groups.map((g) => (
             <li key={g.cc}>
               <Link
@@ -231,7 +231,7 @@ export function AirportCountryView({ lang, cc }: { lang: PageLang; cc: string })
         <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{description}</p>
       </header>
 
-      <ul className="flex flex-wrap gap-1.5">
+      <ul className="flex flex-wrap gap-1.5 suggest-row">
         {airports.map((a) => (
           <li key={a.iata}>
             <Link

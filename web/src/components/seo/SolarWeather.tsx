@@ -517,20 +517,22 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {cityMoreForLinks(city, lang, "solar").map((l) => (
-            <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
-          ))}
+        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {/* The two hydrology siblings the shared cluster deliberately leaves out (linking them
               blind can land on a "no watercourse here" page — see city-vertical-links). This page
               has linked them since it shipped, so they stay here rather than quietly leaving the
-              mesh, under this page's own (language-aware) secondary gate. */}
+              mesh, under this page's own (language-aware) secondary gate.
+              Vorgezogen, seit die Reihe auf drei bis fuenf Chips deckelt: sonst
+              verschwaende genau der kuratierte Ausgang als erster. */}
           {secondaryIndexable && (
             <>
               <Link href={weatherHref.replace("/weather/", "/flood-risk/")} className="chip">{tstr(lang, "page.floodRiskTitle")}</Link>
               <Link href={weatherHref.replace("/weather/", "/river-weather/")} className="chip">{tstr(lang, "page.riverWeatherTitle")}</Link>
             </>
           )}
+          {cityMoreForLinks(city, lang, "solar").map((l) => (
+            <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
+          ))}
           <Link href={proHref} className="chip">{ps(lang, "solar.proBoardLink")}</Link>
         </div>
       </section>
@@ -563,7 +565,7 @@ function SolarCityLinks({ heading, cities }: { heading: string; cities: Array<{ 
   return (
     <section className="rounded-3xl glass p-5">
       <h2 className="mb-3 text-sm font-semibold text-ink">{heading}</h2>
-      <ul className="flex flex-wrap gap-2">
+      <ul className="flex flex-wrap gap-2 suggest-row">
         {cities.map((c) => (
           <li key={c.href}>
             <Link href={c.href} className="chip-icon">
