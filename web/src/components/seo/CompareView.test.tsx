@@ -96,6 +96,8 @@ describe("CompareView key questions", () => {
 
   it("puts them in the heading outline instead of a description list", () => {
     expect(html).not.toContain("<dt");
-    expect(html).toMatch(/<details[^>]*\sopen/);
+    // <details> statt <dl>, und der Antworttext steht im HTML — ob das Element offen ist,
+    // entscheidet die Anzeige, nicht die Lesbarkeit fuer einen Crawler (siehe FaqList).
+    expect(html).toMatch(/<details/);
   });
 });

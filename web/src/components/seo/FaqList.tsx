@@ -1,3 +1,5 @@
+import { ChevronDown } from "lucide-react";
+
 const FAQ_HEADING: Record<string, string> = {
   en: "Frequently asked questions",
   de: "Häufige Fragen",
@@ -38,11 +40,22 @@ const FAQ_HEADING: Record<string, string> = {
  * faqs array; nothing else should hand-roll <details> markup.
  *
  * Three decisions worth keeping:
- *  - `open` by default. Google retired the FAQ rich result in May 2026, so the block's
- *    entire value is now the text itself: ranking for question queries and being quotable
- *    by answer engines. Collapsed content is indexed the same, but visible content is
- *    never worse — and the blocks are short enough (3–6 Q&A) that nothing is gained by
- *    hiding them. The <details> toggle stays, so a reader can still collapse an answer.
+ *  - ZUGEKLAPPT. Bis v1.25.28 stand hier `open` mit der Begruendung, sichtbarer Text sei nie
+ *    schlechter als versteckter. Das Argument stimmt fuer sich genommen und wiegt trotzdem
+ *    leichter als der Preis: fuenf offene Antworten sind auf einer Stadtseite ein Block von
+ *    ueber 300 px, in dem ein Leser nach SEINER Frage sucht, statt sie zu finden. Zugeklappt
+ *    stehen fuenf Fragen untereinander — eine Liste, die man ueberfliegt.
+ *
+ *    Was daran NICHT verloren geht, ist der Grund, warum der Block ueberhaupt existiert: ein
+ *    geschlossenes <details> traegt seinen Text im HTML. Er steht in der SSR-Nutzlast, im
+ *    gerenderten DOM und im FAQ-JSON-LD daneben — Suchmaschinen und Antwortmaschinen lesen
+ *    ihn unveraendert. Verborgen ist er nur vor dem AUGE, und nur bis zum Klick.
+ *  - Der Umschalter ist die ganze ZEILE, nicht das Zeichen rechts. Dort stand ein „⌄" aus
+ *    dem Fliesstext — im Schriftschnitt der Seite ein duenner Haken auf falscher Grundlinie,
+ *    ohne Flaeche, ohne Zustand, ohne erkennbares Ziel. Jetzt: ein Chevron in einer runden
+ *    Flaeche, die sich beim Oeffnen dreht, und eine Zeile, die beim Ueberfahren aufleuchtet
+ *    und einen sichtbaren Fokusring bekommt. Getroffen werden muss weiterhin nur die Zeile —
+ *    ein <button> im <summary> waere ein Bedienelement im Bedienelement.
  *  - Native <details>, no JS. The AI crawlers the site invites in robots.ts (GPTBot,
  *    ClaudeBot, PerplexityBot) do not execute JavaScript and never come back for a second
  *    pass — the answer has to be readable straight out of the SSR payload, with no
@@ -65,14 +78,21 @@ export function FaqList({
   return (
     <section className="rounded-3xl glass p-5" aria-label={title}>
       <h2 className="text-sm font-semibold text-ink">{title}</h2>
-      <div className="mt-2 divide-y divide-white/5">
+      {/* `divide-border` statt `divide-white/5`: die weisse Trennlinie war im hellen Thema
+          unsichtbar — dieselbe Falle wie bei den Kacheln des Kopfbereichs (v1.25.22). */}
+      <div className="mt-2 divide-y divide-border">
         {faqs.map((f, i) => (
-          <details key={i} open className="faq-item group py-2.5">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+          <details key={i} className="faq-item group py-1">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-2 py-2.5 transition hover:bg-veil focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 [&::-webkit-details-marker]:hidden">
               <h3 className="text-sm font-medium text-ink">{f.q}</h3>
-              <span className="shrink-0 text-ink-dim transition group-open:rotate-180" aria-hidden="true">⌄</span>
+              <span
+                className="grid size-7 shrink-0 place-items-center rounded-full bg-veil text-ink-dim transition duration-300 group-hover:text-ink group-open:rotate-180"
+                aria-hidden="true"
+              >
+                <ChevronDown className="size-4" />
+              </span>
             </summary>
-            <p className="mt-2 text-sm leading-relaxed text-ink-soft">{f.a}</p>
+            <p className="px-2 pb-2.5 text-sm leading-relaxed text-ink-soft">{f.a}</p>
           </details>
         ))}
       </div>

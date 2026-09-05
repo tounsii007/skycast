@@ -63,8 +63,11 @@ describe("EventsHubView region sub-hub", () => {
   });
 
   it("serves the answers in the HTML, not behind a click or a mount effect", () => {
-    // `open` on <details> plus no opacity:0 — AI crawlers do not run JavaScript.
-    expect(html).toMatch(/<details[^>]*\sopen/);
+    // Seit v1.25.29 stehen die <details> ZU. Das aendert nichts an dem, was dieser Test
+    // schuetzt: ein geschlossenes <details> traegt seinen Text im HTML, also liest ihn auch
+    // ein Crawler, der kein JavaScript ausfuehrt. Was verboten bleibt, ist der Text, der erst
+    // durch einen Klick oder einen Mount-Effekt ENTSTEHT — deshalb wird hier der Antwortsatz
+    // selbst geprueft und nicht mehr das `open`-Attribut, das ihn nie herbeigefuehrt hat.
     expect(html).toContain("festivals, races, carnivals and markets");
     expect(html).not.toContain("opacity:0");
   });
