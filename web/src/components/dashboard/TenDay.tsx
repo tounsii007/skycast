@@ -1,7 +1,8 @@
 "use client";
 
 import { AnimatePresence, m as motion } from "framer-motion";
-import { ArrowDown, ArrowUp, ChevronDown, Clock, Droplet, Droplets, SunMedium, Sunrise, Sunset, Wind } from "lucide-react";
+import { ArrowDown, ArrowUp, Clock, Droplet, Droplets, SunMedium, Sunrise, Sunset, Wind } from "lucide-react";
+import { AUFKLAPP_ZEILE, RowChevron } from "@/components/ui/summary";
 import { useState } from "react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
@@ -101,7 +102,7 @@ export function TenDay() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: Math.min(i * 0.03, 0.24), duration: 0.25 }}
-                className="grid w-full grid-cols-[minmax(96px,1.2fr)_26px_38px_minmax(0,2fr)_auto] items-center gap-2 rounded-xl py-2.5 text-start transition hover:bg-veil sm:gap-3"
+                className={`${AUFKLAPP_ZEILE} grid w-full grid-cols-[minmax(0,1.2fr)_26px_38px_minmax(92px,2fr)_auto] items-center gap-2 py-2.5 text-start @[380px]:gap-3`}
               >
                 <div className="min-w-0">
                   <div className={`text-sm font-medium ${i === 0 ? "text-brand" : "text-ink"}`}>{name}</div>
@@ -159,7 +160,7 @@ export function TenDay() {
                     ) : null}
                   </span>
                 </div>
-                <ChevronDown className={`size-4 text-ink-dim transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
+                <RowChevron open={open} />
               </motion.button>
 
               <AnimatePresence initial={false}>

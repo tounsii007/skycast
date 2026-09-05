@@ -8,10 +8,11 @@
 // reaches that far, plus a stat grid (feels-like, wind+gusts, UV, humidity, cloud, sun times,
 // daylight). Reduced-motion-safe via the global MotionConfig.
 import { AnimatePresence, m as motion } from "framer-motion";
-import { ChevronDown, Clock, Cloud, Droplet, Droplets, SunMedium, Sunrise, Sunset, Wind } from "lucide-react";
+import { Clock, Cloud, Droplet, Droplets, SunMedium, Sunrise, Sunset, Wind } from "lucide-react";
 import { useState } from "react";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { DisclosureButton } from "@/components/ui/DisclosureButton";
+import { AUFKLAPP_ZEILE, RowChevron } from "@/components/ui/summary";
 import { Sparkline } from "@/components/ui/Sparkline";
 import { BarSeries } from "@/components/ui/BarSeries";
 import { tempColor, fmtNum } from "@/lib/units";
@@ -91,12 +92,14 @@ export function CityForecastDays({ days, labels, kmh, tag }: { days: DayDetail[]
         const width = Math.max(((d.tempMax - d.tempMin) / span) * 100, 6);
         return (
           <li key={d.date} className={versteckt ? "hidden text-sm" : "text-sm"}>
+            {/* Die Beschriftung sagte auch der offenen Zeile „aufklappen". Sie nennt jetzt
+                die Handlung, die der naechste Druck ausloest. */}
             <button
               type="button"
               onClick={() => setOpen(isOpen ? null : d.date)}
               aria-expanded={isOpen}
-              aria-label={`${d.dayLabel} — ${d.condLabel}. ${labels.expand}`}
-              className="flex w-full flex-wrap items-center gap-x-2 gap-y-0.5 rounded-xl py-2 text-start transition hover:bg-veil sm:flex-nowrap sm:gap-3"
+              aria-label={`${d.dayLabel} — ${d.condLabel}. ${isOpen ? labels.close : labels.expand}`}
+              className={`${AUFKLAPP_ZEILE} flex w-full flex-wrap items-center gap-x-2 gap-y-0.5 py-2 text-start sm:flex-nowrap sm:gap-3`}
             >
               <span className="w-16 shrink-0 text-ink-soft sm:w-24">{d.dayLabel}</span>
               <AnimatedWeatherIcon code={d.weatherCode} isDay temp={d.tempMax} windSpeed={d.windMax} label={d.condLabel} className="size-7 shrink-0" />
@@ -111,7 +114,7 @@ export function CityForecastDays({ days, labels, kmh, tag }: { days: DayDetail[]
                 <span className="text-ink-dim"> / </span>
                 <span className={d.tempMax >= HOT_C ? "weathervio-alarm" : "text-ink"} style={d.tempMax >= HOT_C ? { color: ACCENTS.bad } : undefined}>{fmtNum(round(d.tempMax), tag)}°</span>
               </span>
-              <ChevronDown className={`size-4 shrink-0 text-ink-dim transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+              <RowChevron open={isOpen} />
             </button>
 
             <AnimatePresence initial={false}>

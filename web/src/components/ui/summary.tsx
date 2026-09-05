@@ -18,8 +18,11 @@
  * `hover:bg-veil` gibt die Ruecmeldung, dass die ganze Zeile das Ziel ist, und der Fokusring
  * macht sie mit der Tastatur auffindbar. `rounded-xl` faengt beides innerhalb der Kachel ein.
  */
+export const AUFKLAPP_ZEILE =
+  "group rounded-xl transition hover:bg-veil focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50";
+
 export const SUMMARY_ROW =
-  "group flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-2 py-2.5 transition hover:bg-veil focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 [&::-webkit-details-marker]:hidden";
+  `${AUFKLAPP_ZEILE} flex cursor-pointer list-none items-center justify-between gap-3 px-2 py-2.5 [&::-webkit-details-marker]:hidden`;
 
 /**
  * Das Chevron rechts in der Zeile: eine runde Flaeche, die sich beim Oeffnen dreht.
@@ -33,9 +36,25 @@ export const SUMMARY_ROW =
  * `group-open/day:rotate-180`; ohne Namen genuegt die Vorgabe.
  */
 export function SummaryChevron({ rotateClass = "group-open:rotate-180" }: { rotateClass?: string }) {
+  return <Chevron dreh={rotateClass} />;
+}
+
+/**
+ * Dasselbe Zeichen fuer Zeilen, die kein <details> sind, sondern ein <button> mit eigenem
+ * Zustand: die Tageslisten der Uebersicht und der Stadtseite.
+ *
+ * Warum sie nicht auch <details> sind: ihre Detailflaeche wird mit framer-motion in der Hoehe
+ * animiert und es darf immer nur EINE Zeile offen stehen. Beides kann ein natives <details>
+ * nicht. Sie muessen also anders gebaut sein — aber nicht anders AUSSEHEN.
+ */
+export function RowChevron({ open }: { open: boolean }) {
+  return <Chevron dreh={open ? "rotate-180" : ""} />;
+}
+
+function Chevron({ dreh }: { dreh: string }) {
   return (
     <span
-      className={`grid size-7 shrink-0 place-items-center rounded-full bg-veil-strong text-ink-dim transition duration-300 group-hover:text-ink ${rotateClass}`}
+      className={`grid size-7 shrink-0 place-items-center rounded-full bg-veil-strong text-ink-dim transition duration-300 group-hover:text-ink ${dreh}`}
       aria-hidden="true"
     >
       <svg
