@@ -53,7 +53,9 @@ describe("die Beschriftungen des Aufklapp-Knopfs", () => {
     it(`${k} ist in jeder Sprache ihre eigene, nicht die englische Notloesung`, () => {
       // Die Kette endet auf Englisch. Als Netz ist das richtig, als Normalfall falsch: ein
       // deutscher Knopf mit "More" waere ein Fehler, den ein blosses "nicht leer" durchlaesst.
-      const englisch = SEO_LANGS.filter((l) => l !== "en" && !(STRINGS[l]?.[k] ?? EXTRA[l]?.[k]));
+      // SEO_LANGS fuehrt die 33 UEBERSETZTEN Sprachen; Englisch ist die Grundfassung und
+      // steht nicht darin — hier ist also jeder Treffer ein echter Rueckfall.
+      const englisch = SEO_LANGS.filter((l) => !(STRINGS[l]?.[k] ?? EXTRA[l]?.[k]));
       expect(englisch, `${k} faellt auf Englisch zurueck in: ${englisch.join(", ")}`).toEqual([]);
     });
   }

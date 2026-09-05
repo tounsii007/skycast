@@ -26,14 +26,24 @@ import { hotCls, hotStyle } from "@/lib/hot";
 const GRID_V = { hidden: {}, show: { transition: { staggerChildren: 0.04, delayChildren: 0.18 } } };
 const TILE_V = { hidden: { opacity: 0, y: 8 }, show: { opacity: 1, y: 0, transition: { duration: 0.32, ease: [0.2, 0.8, 0.2, 1] as const } } };
 
-/** Der Glasrahmen einer Metrik-Kachel: weiche Fuellung von oben, fast unsichtbare Haarlinie,
- *  innerer Glanz und ein tiefer Schatten. Steht hier oben, weil ihn auf kleinen Ansichten
- *  EINE Kachel fuer ZWEI Metriken traegt. */
-const KACHEL_GLAS = {
-  background: "linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.022) 46%)",
-  border: "1px solid rgba(255,255,255,0.06)",
-  boxShadow: "inset 0 1px 0 rgba(255,255,255,0.09), 0 12px 32px -20px rgba(2,6,16,0.85)",
-} as const;
+/**
+ * Der Rahmen einer Metrik-Kachel.
+ *
+ * Vorher standen hier drei feste Farben — eine weisse Fuellung mit 6 %, eine weisse Haarlinie
+ * mit 6 % und ein Schatten aus rgba(2,6,16,0.85). Alle drei sind fuer das DUNKLE Thema
+ * gerechnet. Im hellen (Standard auf dieser Installation, Seitengrund #eef3fb) heisst das:
+ * weiss auf weiss ist keine Fuellung, weiss auf weiss ist keine Linie, und uebrig blieb ein
+ * 85-prozentiger Schatten, der die Kacheln als graue Flecken auf hellem Grund zeichnete —
+ * ohne Rand, ohne Trennlinie in der Paarkarte, ohne erkennbare Kante.
+ *
+ * Jetzt tragen sie die Token der App: `bg-veil` und `border-border` kennen beide Themen und
+ * sind dieselben Flaechen, die auch Chips und eingelassene Felder benutzen — die Kacheln
+ * gehoeren damit sichtbar zur selben Familie. Der Schatten bleibt als einziger fest, aber
+ * viel leiser (-20 statt 0.85), sodass er auf hell traegt statt zu schmieren; die weisse
+ * Innenkante bleibt fuer den Glaseffekt im Dunkeln und stoert im Hellen nicht.
+ */
+const KACHEL_RAHMEN =
+  "border border-border bg-veil shadow-[inset_0_1px_0_rgba(255,255,255,0.09),0_10px_26px_-20px_rgba(2,6,16,0.5)]";
 
 /** Eine Metrik im Kachelraster. Jede traegt ihr eigenes Band und eine eigene
  *  VISUALISIERUNG (Kompass / Ring / Minidiagramm / Skala), damit eine Kachel auch ohne
@@ -58,6 +68,16 @@ type Chip = {
   sekundaer?: boolean;
   /** Nur auf grossen Ansichten — auf dem Telefon faellt die Kachel ganz weg. */
   nurGross?: boolean;
+  /**
+   * Bei dieser Metrik ist die oberste Stufe KEINE Warnung.
+   *
+   * fact-levels baendert nach GROESSE, nicht nach gut/schlecht — das steht so in seinem
+   * Docblock und ist fuer die Faktenkacheln der SEO-Seiten auch richtig. Hier oben heisst
+   * Farbe aber "sieh hin": 23 km Sichtweite landen auf Stufe 3 und bekamen damit dieselbe
+   * rote Pille wie 87 % Luftfeuchtigkeit — samt Alarm-Blinken fuer die Auskunft
+   * "Ausgezeichnet". Sichtweite, Luftdruck und Bewoelkung tragen ihre Stufe deshalb still.
+   */
+  stillesBand?: boolean;
 };
 
 /**
@@ -72,8 +92,16 @@ function KachelInhalt({ chip, code, kompakt = false }: { chip: Chip; code: strin
   // faerbt BEIDES, Wert und Pille, damit jede Kachel bei gleichem Status gleich aussieht.
   const lvl = chip.level;
   const badgeText = chip.tone ? chip.tone.label : chip.desc != null && lvl != null ? factDescriptor(chip.desc, code, lvl) : null;
-  const badgeColor = chip.tone ? chip.tone.color : lvl === 3 ? ACCENTS.bad : lvl === 2 ? ACCENTS.warn : null;
-  const alarm = !chip.tone && lvl === 3;
+  const badgeColor = chip.tone
+    ? chip.tone.color
+    : chip.stillesBand
+      ? null
+      : lvl === 3
+        ? ACCENTS.bad
+        : lvl === 2
+          ? ACCENTS.warn
+          : null;
+  const alarm = !chip.tone && !chip.stillesBand && lvl === 3;
   return (
     <>
       {/* schwacher Farbhauch in der Ecke — leiser innerer Schein fuer Identitaet und Tiefe */}
@@ -85,7 +113,10 @@ function KachelInhalt({ chip, code, kompakt = false }: { chip: Chip; code: strin
       <div className="relative text-[10px] font-semibold uppercase leading-tight tracking-[0.04em] text-ink-dim [overflow-wrap:anywhere]">
         {chip.label}
       </div>
-      <div className="relative mt-2 flex items-center gap-2.5">
+      {/* h-10 statt "so hoch wie der Inhalt": Kompass und Ring messen 38 px, das
+          Symbolquadrat 36 — ohne feste Hoehe steht die Pille darunter je nach Kachel
+          versetzt, und genau das faellt in einer Reihe nebeneinander auf. */}
+      <div className="relative mt-2 flex h-10 items-center gap-2.5">
         {chip.viz === "compass" ? (
           <CompassDial dir={chip.dir ?? 0} color={chip.accent} />
         ) : chip.viz === "ring" ? (
@@ -111,6 +142,27 @@ function KachelInhalt({ chip, code, kompakt = false }: { chip: Chip; code: strin
           {chip.value}
         </span>
       </div>
+      {/* DIE PILLE ZUERST, das Diagramm danach.
+          Sie stand vorher unter dem Verlauf bzw. der Skala — und weil nicht jede Kachel so
+          etwas hat, sass sie in jeder Kachel auf einer anderen Hoehe: Wind und
+          Luftfeuchtigkeit auf 79 px, Sichtweite auf 91, Luftdruck (mit Verlauf) noch tiefer.
+          Nebeneinander in einer Reihe liest sich das als drei verschieden gebaute Karten.
+          Die Zeile freizuhalten waere der andere Weg gewesen — er haette jede Kachel ohne
+          Diagramm um die Hoehe eines Diagramms wachsen lassen, auf einer Seite, die gerade
+          um die Haelfte gekuerzt wurde. So kostet die gemeinsame Linie nichts.
+          Inhaltlich ist es ohnehin die bessere Reihenfolge: die Pille SAGT, was die Zahl
+          darueber bedeutet; das Diagramm gehoert zu den Detailzeilen darunter. */}
+      {badgeText && (
+        <span
+          // Die ruhige Pille traegt `bg-veil-strong`, nicht mehr ein festes weisses 6 %: das
+          // war auf dem hellen Grund unsichtbar, und "Windstill" stand als nackter Text
+          // neben "Schwül" in einer Pille — zwei Kacheln nebeneinander, zwei Bauarten.
+          className={`relative mt-2 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${badgeColor ? "" : "bg-veil-strong text-ink-soft"} ${alarm ? "weathervio-alarm" : ""}`}
+          style={badgeColor ? { background: `${tint(badgeColor, 13)}`, color: badgeColor } : undefined}
+        >
+          {badgeText}
+        </span>
+      )}
       {/* per-metric mini chart / scale (iter 3 + 5) */}
       {chip.viz === "sparkline" && chip.series && chip.series.length >= 2 && (
         <Sparkline
@@ -125,18 +177,6 @@ function KachelInhalt({ chip, code, kompakt = false }: { chip: Chip; code: strin
       )}
       {chip.viz === "uvscale" && <ScaleBar frac={chip.frac ?? 0} color={chip.accent} gradient={UV_GRADIENT} />}
       {chip.viz === "scale" && <ScaleBar frac={chip.frac ?? 0} color={chip.accent} />}
-      {badgeText && (
-        <span
-          className={`relative mt-2 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${alarm ? "weathervio-alarm" : ""}`}
-          style={
-            badgeColor
-              ? { background: `${tint(badgeColor, 13)}`, color: badgeColor }
-              : { background: "rgba(255,255,255,0.06)", color: "var(--color-ink-soft)" }
-          }
-        >
-          {badgeText}
-        </span>
-      )}
       {chip.subs?.map((s, i) => (
         <div key={i} className="relative mt-1 truncate text-[10px] text-ink-dim">
           {s}
@@ -154,10 +194,33 @@ function Kachel({ chip, code, reduce, className = "" }: { chip: Chip; code: stri
       whileHover={reduce ? undefined : { y: -3, boxShadow: `inset 0 1px 0 rgba(255,255,255,0.14), 0 16px 38px -16px ${tint(chip.accent, 33)}`, borderColor: `${tint(chip.accent, 25)}` }}
       whileTap={reduce ? undefined : { scale: 0.985 }}
       transition={{ type: "spring", stiffness: 380, damping: 26 }}
-      className={`relative overflow-hidden rounded-2xl px-3.5 py-3 [backdrop-filter:blur(8px)] ${chip.wide ? "col-span-2" : ""} ${className}`}
-      style={KACHEL_GLAS}
+      className={`relative overflow-hidden rounded-2xl px-3.5 py-3 [backdrop-filter:blur(8px)] ${KACHEL_RAHMEN} ${chip.wide ? "col-span-2" : ""} ${className}`}
     >
       <KachelInhalt chip={chip} code={code} />
+    </motion.div>
+  );
+}
+
+/**
+ * ZWEI Metriken in EINER Kachel — die Fassung fuer kleine Ansichten.
+ *
+ * Einzeln gestellt fuellte jede dieser Kacheln eine halbe Rasterspalte und liess die andere
+ * Haelfte leer; zu zweit fuellen sie eine Zeile. Die Haarlinie in der Mitte trennt sie, ohne
+ * sie wieder zu zwei Karten zu machen.
+ */
+function PaarKarte({ links, rechts, code, reduce }: { links: Chip; rechts: Chip; code: string; reduce: boolean }) {
+  return (
+    <motion.div
+      variants={reduce ? undefined : TILE_V}
+      // Die linke Haelfte ist breiter: dort stehen die Unterzeilen (Richtung, Boeen, Spanne).
+      className={`col-span-2 grid grid-cols-[1.25fr_1fr] overflow-hidden rounded-2xl [backdrop-filter:blur(8px)] sm:hidden ${KACHEL_RAHMEN}`}
+    >
+      <div className="relative overflow-hidden px-3 py-3">
+        <KachelInhalt chip={links} code={code} kompakt />
+      </div>
+      <div className="relative overflow-hidden border-s border-border px-3 py-3">
+        <KachelInhalt chip={rechts} code={code} kompakt />
+      </div>
     </motion.div>
   );
 }
@@ -324,31 +387,36 @@ export function CurrentHero() {
   // beide traegt — dort ist die Reihenfolge im Raster nicht das, was sie zusammenhaelt.
   const windChip: Chip = { icon: Wind, label: t("m.wind"), value: `${fmtSpeed(c.windSpeed, units, tag)} ${spd}`, accent: METRIC.wind, subs: windSubs, level: factLevel("wind", c.windSpeed), desc: "wind", viz: "compass", dir: c.windDirection, wide: true };
   const feuchteChip: Chip = { icon: Droplets, label: t("m.humidity"), value: `${fmtNum(c.humidity, tag)}%`, accent: METRIC.humidity, level: factLevel("humidity", c.humidity), desc: "humidity", viz: "ring", ringVal: c.humidity };
+  // Das zweite Paar. Beide sind zweitrangig, stehen also erst hinter "Mehr" — und auf kleinen
+  // Ansichten dann gemeinsam in einer Karte statt als zwei halbe.
+  const taupunktChip: Chip = { icon: Droplet, label: t("m.dewPt"), value: fmtTemp(dew, units, true, tag), accent: METRIC.dew, level: factLevel("temp", dew), desc: "dew", sekundaer: true };
+  const sichtChip: Chip = {
+    icon: Eye,
+    label: t("m.visibility"),
+    value: hasVis ? `${fmtNum(Math.round(toDistance(visKm, units)), tag)} ${dist}` : t("lbl.unavailable"),
+    accent: METRIC.visibility,
+    subs: visSubs,
+    level: hasVis ? factLevel("visibility", visKm) : undefined,
+    desc: hasVis ? "visibility" : undefined,
+    viz: hasVis ? "scale" : undefined,
+    frac: hasVis ? Math.min(1, visKm / 20) : 0,
+    fallback: !hasVis,
+    sekundaer: true,
+    stillesBand: true,
+  };
   const chips: Chip[] = [
     windChip,
     feuchteChip,
-    { icon: Droplet, label: t("m.dewPt"), value: fmtTemp(dew, units, true, tag), accent: METRIC.dew, level: factLevel("temp", dew), desc: "dew", sekundaer: true },
-    { icon: GaugeIcon, label: t("m.pressure"), value: `${fmtNum(Math.round(c.pressure), tag)} hPa`, accent: METRIC.pressure, subs: pressureSubs, level: factLevel("pressure", c.pressure), desc: "pressure", viz: pSeries.length >= 2 ? "sparkline" : undefined, series: pSeries, wide: true, sekundaer: true },
-    {
-      icon: Eye,
-      label: t("m.visibility"),
-      value: hasVis ? `${fmtNum(Math.round(toDistance(visKm, units)), tag)} ${dist}` : t("lbl.unavailable"),
-      accent: METRIC.visibility,
-      subs: visSubs,
-      level: hasVis ? factLevel("visibility", visKm) : undefined,
-      desc: hasVis ? "visibility" : undefined,
-      viz: hasVis ? "scale" : undefined,
-      frac: hasVis ? Math.min(1, visKm / 20) : 0,
-      fallback: !hasVis,
-      sekundaer: true,
-    },
+    taupunktChip,
+    { icon: GaugeIcon, label: t("m.pressure"), value: `${fmtNum(Math.round(c.pressure), tag)} hPa`, accent: METRIC.pressure, subs: pressureSubs, level: factLevel("pressure", c.pressure), desc: "pressure", viz: pSeries.length >= 2 ? "sparkline" : undefined, series: pSeries, wide: true, sekundaer: true, stillesBand: true },
+    sichtChip,
     // Die Bewoelkung faellt auf kleinen Ansichten ganz weg, nicht nur hinter "Mehr". Sie ist
     // die einzige Kachel, deren WERT dort nicht mehr hineinpasst: neben dem Ring blieb von
     // "100 %" ein "100…" uebrig, und eine Kachel, die ihre eigene Zahl abschneidet, ist keine.
     // Verloren geht dabei nichts — der Wetterzustand ueber dem Raster sagt "Bedeckt", und das
     // ist dieselbe Auskunft in Worten. Auf grossen Ansichten bleibt sie hinter "Mehr" stehen,
     // dort ist die Kachel breit genug.
-    { icon: Cloud, label: t("m.cloud"), value: `${fmtNum(c.cloudCover, tag)}%`, accent: METRIC.cloud, level: factLevel("cloud", c.cloudCover), desc: "cloud", viz: "ring", ringVal: c.cloudCover, sekundaer: true, nurGross: true },
+    { icon: Cloud, label: t("m.cloud"), value: `${fmtNum(c.cloudCover, tag)}%`, accent: METRIC.cloud, level: factLevel("cloud", c.cloudCover), desc: "cloud", viz: "ring", ringVal: c.cloudCover, sekundaer: true, nurGross: true, stillesBand: true },
     // KEINE UV-Kachel mehr. Sie war die breiteste des Rasters — eigene Zeile, Farbverlaufs-
     // skala, Band-Pille und Schutzhinweis — und stand an den meisten Tagen fuer einen Wert,
     // der nichts verlangt: am 04.09.2026 zeigte /de "UV-INDEX 1 · Niedrig · Geringes Risiko
@@ -549,37 +617,27 @@ export function CurrentHero() {
           initial={reduce ? false : "hidden"}
           animate="show"
         >
-          {/* KLEINE ANSICHTEN: eine Karte fuer beide. Wind lief ueber die volle Breite, die
-              Luftfeuchtigkeit darunter fuellte nur eine halbe Zeile — die andere Haelfte blieb
-              leer, und das auf einer Seite, die ohnehin zu lang war. Zusammen sind es eine
-              Karte und eine Zeile weniger. Gewechselt wird per CSS, nicht per JavaScript:
-              beide Fassungen stehen im HTML, also stimmt schon der erste Anstrich und nichts
-              springt nach der Hydration. */}
-          <motion.div
-            variants={reduce ? undefined : TILE_V}
-            // Der Wind bekommt die groessere Haelfte: er traegt drei Unterzeilen, die
-            // Luftfeuchtigkeit nur Ring, Wert und Pille.
-            className="col-span-2 grid grid-cols-[1.25fr_1fr] overflow-hidden rounded-2xl [backdrop-filter:blur(8px)] sm:hidden"
-            style={KACHEL_GLAS}
-          >
-            <div className="relative overflow-hidden px-3 py-3">
-              <KachelInhalt chip={windChip} code={code} kompakt />
-            </div>
-            {/* Die Haarlinie IN der Karte trennt die beiden Metriken, ohne sie wieder zu zwei
-                Karten zu machen. */}
-            <div className="relative overflow-hidden border-s border-[rgba(255,255,255,0.06)] px-3 py-3">
-              <KachelInhalt chip={feuchteChip} code={code} />
-            </div>
-          </motion.div>
+          {/* KLEINE ANSICHTEN: je zwei Metriken in einer Karte. Einzeln gestellt lief der
+              Wind ueber die volle Breite und die Luftfeuchtigkeit darunter fuellte eine halbe
+              Zeile — die andere Haelfte blieb leer, auf einer Seite, die ohnehin zu lang war.
+              Dasselbe galt fuer Taupunkt und Sichtweite, sobald jemand "Mehr" antippte.
+              Gewechselt wird per CSS, nicht per JavaScript: beide Fassungen stehen im HTML,
+              also stimmt schon der erste Anstrich und nichts springt nach der Hydration. */}
+          <PaarKarte links={windChip} rechts={feuchteChip} code={code} reduce={reduce} />
+          {detailsOffen && <PaarKarte links={taupunktChip} rechts={sichtChip} code={code} reduce={reduce} />}
           {sichtbareChips.map((chip) => (
             <Kachel
               key={chip.label}
               chip={chip}
               code={code}
               reduce={reduce}
-              // Wind und Luftfeuchtigkeit stecken auf dem Telefon in der Karte darueber; was
-              // `nurGross` traegt, gibt es dort ueberhaupt nicht.
-              className={chip === windChip || chip === feuchteChip || chip.nurGross ? "max-sm:hidden" : ""}
+              // Was auf dem Telefon in einer Paarkarte steckt, gibt es hier nicht noch einmal;
+              // was `nurGross` traegt, dort ueberhaupt nicht.
+              className={
+                chip === windChip || chip === feuchteChip || chip === taupunktChip || chip === sichtChip || chip.nurGross
+                  ? "max-sm:hidden"
+                  : ""
+              }
             />
           ))}
           {zusatzChip && <Kachel chip={zusatzChip} code={code} reduce={reduce} className="max-sm:hidden" />}

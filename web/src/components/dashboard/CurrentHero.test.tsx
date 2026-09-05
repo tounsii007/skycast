@@ -156,21 +156,32 @@ describe("CurrentHero", () => {
     expect(screen.getByText("Visibility").closest("div.rounded-2xl")).toHaveClass("max-sm:hidden");
   });
 
+  it("holds the second pair to the same rule", () => {
+    // Taupunkt und Sichtweite bekommen dieselbe Behandlung, sobald die Details offen sind.
+    // Ohne die zweite Probe koennte das Paar unbemerkt beide Fassungen gleichzeitig zeigen.
+    renderHero();
+    fireEvent.click(screen.getByRole("button", { expanded: false }));
+    const [imKlein, alsKachel] = screen.getAllByText("Dew pt");
+    expect(imKlein.closest("div.col-span-2")).toHaveClass("sm:hidden");
+    expect(alsKachel.closest("div.rounded-2xl")).toHaveClass("max-sm:hidden");
+  });
+
   it("hands the secondary metrics back on demand, and says so to a screen reader", () => {
     // A disclosure that hides data has to be reachable and announce its state, or the values
     // are simply gone for anyone not using a mouse.
     renderHero();
     const knopf = screen.getByRole("button", { expanded: false });
     fireEvent.click(knopf);
-    expect(screen.getByText("Pressure")).toBeInTheDocument();
-    expect(screen.getByText("Dew pt")).toBeInTheDocument();
+    // Dew point und Sichtweite sind das ZWEITE Paar: auf kleinen Ansichten eine gemeinsame
+    // Karte, auf grossen zwei Kacheln — also zweimal im Dokument, wie Wind und Feuchte.
+    expect(screen.getAllByText("Dew pt")).toHaveLength(2);
+    expect(screen.getAllByText("Visibility")).toHaveLength(2);
+    // Der Luftdruck hat keinen Partner (er ist zwei Spalten breit) und steht genau einmal da.
+    expect(screen.getAllByText("Pressure")).toHaveLength(1);
     // Cloud cover comes back on large views only: in a phone-width tile its own value was
     // clipped to "100…", and the condition word above the grid already says "Overcast".
     expect(screen.getByText("Cloud").closest("div.rounded-2xl")).toHaveClass("max-sm:hidden");
     expect(screen.getByText("Pressure").closest("div.rounded-2xl")).not.toHaveClass("max-sm:hidden");
-    // Visibility was already there as the large-view filler. Opening the details must not
-    // give it a second tile next to its own.
-    expect(screen.getAllByText("Visibility")).toHaveLength(1);
     expect(screen.getByRole("button", { expanded: true })).toBeInTheDocument();
   });
 
