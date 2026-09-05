@@ -29,7 +29,32 @@ export interface CategorySitemapMeta {
 // eight more, v1.23.3); the typography house rules enforced app-wide and then pinned by a guard
 // (v1.23.7–v1.23.15); an index above the 8.606 airport pages (v1.22.86); and a parent hub for the
 // last three orphaned verticals (v1.22.91).
-export const CONTENT_EPOCH = "2026-08-26";
+// 2026-09-05: dasselbe Versaeumnis wie oben, nur zehn Tage spaeter — 238 Commits seit dem letzten
+// Sprung, davon 54 an Ansichten, Text, Layout und strukturierten Daten, und die Konstante ist
+// wieder nicht mitgegangen. Live gemessen an diesem Morgen: 16 der 21 Kategorien im Index trugen
+// noch den 26.08., darunter flood-risk, climate, uv-index, solar, rain-nowcast, fire-weather,
+// farming-weather, heat-stress, mountain-weather, wind-energy, travel, compare, events, countries,
+// climate-risk und best-weather.
+//
+// Was sich in diesen zehn Tagen an genau diesen Seiten geaendert hat, nicht abstrakt sondern
+// namentlich: die FAQ steht jetzt zugeklappt und ihr Umschalter ist einer (v1.25.29/31), die
+// <details>-Familie hat eine einzige Bauart bekommen (v1.25.31/33), die Stadtseite sagt nichts
+// mehr zweimal und endet nicht mehr mit ihrem Anfang (v1.25.28/34), die Fusszeile zeigt die
+// wichtigsten Orte statt eines Zufallsausschnitts (v1.25.15), die 33 uebersetzten Startseiten
+// stellen ihre Stadtlinks wieder ins Dokument (v1.25.23), die LD-Bauer loesen keine Ortsnamen
+// mehr selbst auf (v1.25.9), der Ortsknoten und der Navigationspfad daneben sagen dasselbe
+// (v1.25.7), 29 Sprachen haben den langen Titel bekommen (v1.24.96) und jede Vertikale zeigt
+// sechzehn Chips statt drei (v1.24.93).
+//
+// WARUM DAS ZAEHLT, gemessen am selben Tag: seit dem Deploy um 13:21 hatte Google 182 Seiten
+// geholt, aber nur EINE davon war eine, die es unter dem vorigen Build schon gesehen hatte. Es
+// kommt nicht zurueck, wo es die Aenderung sehen koennte, und dieses Datum ist der einzige Grund,
+// den wir ihm dafuer geben koennen.
+//
+// Die Kehrseite ist bekannt und bleibt richtig: ein Sprung erklaert ~700k URLs fuer frisch. Das
+// ist der Preis dafuer, dass das Datum ueberhaupt ein Signal ist — es darf nur nicht bei JEDEM
+// ISR-Neubau passieren, und genau das tut es nicht.
+export const CONTENT_EPOCH = "2026-09-05";
 
 // Categories whose pages embed a live forecast → genuinely fresh every day.
 //

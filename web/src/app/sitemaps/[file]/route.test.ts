@@ -205,7 +205,13 @@ describe("sitemap freshness", () => {
       expect(head.status).toBe(200);
       expect(lastmodOf(head.xml)).toBe(categorySitemapMeta("cities", new Date(), 0).lastmod);
       expect(head.xml).toContain("<changefreq>daily</changefreq>");
-      expect(head.xml, "the daily stamp must be today, not the epoch").not.toContain(CONTENT_EPOCH);
+      // Die Behauptung ist "der tägliche Stempel ist HEUTE" — also prüfen wir das direkt, statt
+      // über den Umweg "er ist nicht die Epoche". Der Umweg hielt nur, solange die Epoche in der
+      // Vergangenheit lag; am 05.09.2026 wurde sie auf denselben Tag gesetzt, und der Test fiel,
+      // obwohl das Produkt richtig war. Diese Fassung hält an jedem Tag, auch am Tag des Sprungs.
+      const todayUtc = new Date().toISOString().slice(0, 10);
+      expect(lastmodOf(head.xml), "der tägliche Stempel muss das heutige Datum sein")
+        .toBe(`${todayUtc}T00:00:00.000Z`);
 
       // One chunk past the daily band — the first that must NOT claim yesterday's change.
       const tail = await body(`cities-${CITY_DAILY_CHUNKS}.xml`);
@@ -242,7 +248,17 @@ describe("sitemap freshness", () => {
       }
       // And the two bands really are different, so the check above cannot pass by both being wrong
       // in the same direction.
-      expect(row("cities-0")).not.toBe(row(`cities-${CITY_DAILY_CHUNKS}`));
+      //
+      // Gemessen an einem FESTEN Datum, nicht am heutigen. Der frühere Beweis verglich die beiden
+      // Zeilen des Index miteinander — und der bricht an genau einem Tag: dem, an dem
+      // CONTENT_EPOCH auf heute gesetzt wird (05.09.2026 geschehen). Dann tragen beide Bänder
+      // dasselbe Datum, obwohl sie es nach verschiedenen Regeln bilden. Die Eigenschaft, um die es
+      // geht, hängt nicht am Kalender, also darf der Beweis es auch nicht.
+      const fixed = new Date("2026-07-14T12:00:00Z");
+      expect(
+        categorySitemapMeta("cities", fixed, 0).lastmod,
+        "das tägliche Band und der Schwanz folgen derselben Regel",
+      ).not.toBe(categorySitemapMeta("cities", fixed, CITY_DAILY_CHUNKS).lastmod);
     });
   });
 });
