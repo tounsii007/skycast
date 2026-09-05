@@ -85,7 +85,19 @@ export async function ViewExplore({ view, lang }: { view: string; lang?: string 
   const heading = viewLabel ? `${viewLabel} · ${popularCities}` : popularCities;
 
   return (
-    <section aria-labelledby={`explore-${view}`} className="mt-6 grid gap-4">
+    // NUR AB `lg` SICHTBAR — versteckt per CSS, NICHT weggelassen.
+    //
+    // Der Block ist auf diesen 52 Ansichten die interne Verweis-Grundlage: 24 Staedte plus die
+    // Querverweise zu Schwesteransichten, auf Seiten, deren eigentlicher Inhalt hinter einer
+    // Standortfreigabe liegt und im Server-HTML nur aus Platzhaltern besteht. Auf dem Telefon
+    // ist er trotzdem eine Wand aus 24 Ortsnamen am Ende einer ohnehin langen Seite.
+    //
+    // `hidden lg:grid` loest beides: der Leser auf 375 px sieht ihn nicht, ein Crawler
+    // weiterhin — die Verweise stehen im Dokument, nur ihre Anzeige haengt an einer
+    // Medienabfrage. Das ist derselbe Handel wie in der Fusszeile und im Weltweit-Streifen.
+    // (Bewusst NICHT so behandelt: die FAQ und der Beschreibungstext daneben. Das ist Inhalt,
+    //  den ein Leser auf dem Telefon lesen koennen soll, kein Verweisverzeichnis.)
+    <section aria-labelledby={`explore-${view}`} className="mt-6 hidden gap-4 lg:grid">
       <nav aria-label={heading} className="grid gap-2">
         <h2 id={`explore-${view}`} className="text-sm font-semibold text-ink">
           {heading}

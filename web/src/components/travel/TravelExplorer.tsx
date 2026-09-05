@@ -1,7 +1,7 @@
 "use client";
 
 import { m as motion } from "framer-motion";
-import { AlertTriangle, Building2, ChevronDown, Clock, Droplets, Factory, Flame, Landmark, MapPin, Mountain, Palmtree, Snowflake, Sun, Trophy, Umbrella, Waves, Wind } from "lucide-react";
+import { AlertTriangle, Building2, ChevronDown, Clock, Droplets, Factory, Flame, Landmark, MapPin, Mountain, Palmtree, Snowflake, Sun, Umbrella, Waves, Wind } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDestinationBriefs } from "@/lib/hooks";
@@ -56,6 +56,7 @@ import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Segmented } from "@/components/ui/Segmented";
 import { useLocationGate } from "@/lib/location-gate";
+import { useResultStep } from "@/lib/use-small-viewport";
 
 // Afrika, Asien, WM-Staedte und Party sind raus. Die Leiste zaehlte siebzehn Reiter und
 // brach auf jeder Breite in drei Zeilen um; die vier trugen am wenigsten: zwei ganze
@@ -235,10 +236,28 @@ const CATS: CatDef[] = [
  * Aus dem Mischtopf ist sie damit heraus — sonst waere sie mal die erste und mal die neunte.
  */
 const KOPF_CAT = CATS.find((c) => c.key === "cities")!;
+/**
+ * Die beiden naechsten festen Kacheln: „Inseln" und „Berge".
+ *
+ * Auf Platz zwei stand vorher „In der Naehe". Die Reiseansicht wird aber nicht geoeffnet, um zu
+ * sehen, wie das Wetter vor der eigenen Tuer ist — dafuer ist die Uebersicht da. Der Ortsreiter
+ * steht deshalb jetzt ganz am ENDE der Leiste: erreichbar, aber nicht im Weg.
+ *
+ * Auf kleinen Ansichten stehen nur die ersten beiden ohne Tastendruck da, also entscheidet
+ * diese Reihenfolge, womit die Seite anfaengt zu sprechen.
+ */
+const ZWEITE_CAT = CATS.find((c) => c.key === "islands")!;
+const DRITTE_CAT = CATS.find((c) => c.key === "mountains")!;
 // So viele Reiter stehen auf kleinen Ansichten ohne Tastendruck da: die beiden festen,
 // „Beste Staedte heute" und „In der Naehe".
 const KLEIN_SICHTBAR = 2;
-const MISCH_CATS = CATS.filter((c) => c.key !== "cities");
+// Wie viele Ergebnisse auf einmal dastehen, kommt aus useResultStep und folgt der
+// Spaltenzahl des Rasters: 3 auf dem Telefon, 4 auf dem Tablet, 6 auf dem Schreibtisch —
+// je Klick genau zwei weitere Reihen. Nicht "alle auf einmal": eine Kategorie kann 119 Orte
+// ranken, und ein Knopf, der daraus eine Endlosbahn macht, ist kein Angebot, sondern eine
+// Zumutung.
+const FEST = new Set(["cities", "islands", "mountains"]);
+const MISCH_CATS = CATS.filter((c) => !FEST.has(c.key));
 
 // Per-category icon colour (+ a gentle animation on a few thematic ones). Colours
 // come from the canonical accent palette so the pill row reads as a vivid legend
@@ -287,6 +306,16 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
   // Auf dem Telefon stehen zwei Kategorien, der Rest kommt auf Tastendruck. Dreizehn Reiter
   // brachen dort in sieben Zeilen um und schoben die eigentliche Liste unter den Falz.
   const [alleKategorien, setAlleKategorien] = useState(false);
+  // Anders als bei den Kategorien darf das hier ein JavaScript-Zustand sein: die Karten
+  // entstehen ohnehin erst, wenn die Kurzberichte da sind — es gibt keine server-gerenderte
+  // Fassung, die nach der Hydration zusammenfallen koennte.
+  const schritt = useResultStep();
+  // Die Ausklapptiefe haengt AN IHRER LISTE: der Schluessel aus Kategorie, Region und Umkreis
+  // steht mit im Zustand. Wechselt einer davon, passt der Schluessel nicht mehr und die Tiefe
+  // faellt beim Rendern auf drei zurueck — ohne Effekt, der Zustand aus Zustand nachzieht
+  // (genau das lehnt die react-hooks-Regel set-state-in-effect ab, und zu Recht: es waere ein
+  // zweiter Durchlauf fuer etwas, das sich ableiten laesst).
+  const [seite, setSeite] = useState<{ schluessel: string; n: number }>({ schluessel: "", n: 0 });
   const [region, setRegion] = useState<TravelRegion>("worldwide");
   const [radiusIdx, setRadiusIdx] = useState(1); // default 100 km
 
@@ -385,11 +414,16 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
   const orderedCATS = catShuffle ? catShuffle.map((i) => MISCH_CATS[i]) : MISCH_CATS;
   const cats: CatDef[] = [
     KOPF_CAT,
-    nearbyCat,
+    ZWEITE_CAT,
+    DRITTE_CAT,
     ...orderedCATS.flatMap((c) => {
       if (c.key !== "ski") return [c];
       return skiHemisphere ? [{ ...c, list: skiList }] : [];
     }),
+    // Zuletzt und fest: „In der Naehe". Er haengt als einziger Reiter am Standort und am
+    // Umkreisregler darunter — im Mischtopf waere er mal der vierte und mal der zwoelfte, und
+    // gesucht wird er gezielt.
+    nearbyCat,
   ];
 
   // If Ski was the selected tab when it becomes unavailable (off-season or before
@@ -456,22 +490,16 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
     return rows;
   })();
 
-  // Category summary — a one-line aggregate over the ranked set (count, mean
-  // comfort score, the warmest + coolest city) so each list has context instead
-  // of being a flat ranking. Plain-computed (cheap; the react-compiler lint
-  // rejects a manual useMemo here — see the regionCounts note above).
-  const summary = ranked.length
-    ? (() => {
-        const avg = Math.round(ranked.reduce((s, r) => s + r.result.score, 0) / ranked.length);
-        let hot = ranked[0];
-        let cold = ranked[0];
-        for (const r of ranked) {
-          if (r.brief.temperature > hot.brief.temperature) hot = r;
-          if (r.brief.temperature < cold.brief.temperature) cold = r;
-        }
-        return { count: ranked.length, avg, hot, cold };
-      })()
-    : null;
+  // KEINE ZUSAMMENFASSUNGSZEILE MEHR. Sie stand ueber jeder Rangliste und nannte vier Werte:
+  // wie viele Orte gerankt wurden, ihren Mittelwert, den waermsten und den kaeltesten. Drei
+  // davon beantworten keine Frage, die jemand an eine Reiseansicht stellt — 119 und Ø 65 sind
+  // Zahlen ueber die LISTE, nicht ueber ein Reiseziel —, und der waermste Ort steht ohnehin
+  // meist als erste Karte darunter. Sie kostete eine Karte Hoehe direkt ueber dem, worauf es
+  // ankommt.
+  const listenSchluessel = `${cat}|${region}|${radiusIdx}`;
+  const gezeigt = seite.schluessel === listenSchluessel ? Math.max(seite.n, schritt) : schritt;
+  const sichtbareRanked = ranked.slice(0, gezeigt);
+
 
   return (
     <div>
@@ -555,28 +583,6 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
         </div>
       )}
 
-      {summary && !loading && (
-        <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-2xl glass px-4 py-2.5 text-xs">
-          <span className="flex items-center gap-1.5 text-ink-dim">
-            <Trophy className="size-4 text-warn" aria-hidden="true" />
-            <span className="tnum text-sm font-semibold text-ink">{fmtNum(summary.count, tag)}</span>
-          </span>
-          <span className="flex items-center gap-1 text-ink-dim">
-            Ø <span className="tnum text-sm font-semibold" style={{ color: scoreLabel(summary.avg).color }}>{fmtNum(summary.avg, tag)}</span>
-          </span>
-          <span className="flex min-w-0 items-center gap-1.5">
-            <Flame className="size-4 shrink-0 text-bad" aria-hidden="true" />
-            <span className="truncate font-medium text-ink-soft">{localizedCity(summary.hot.dest.name, code, summary.hot.dest.countryCode)}</span>
-            <span className="tnum shrink-0 font-semibold text-ink">{fmtTemp(summary.hot.brief.temperature, units, true, tag)}</span>
-          </span>
-          <span className="flex min-w-0 items-center gap-1.5">
-            <Snowflake className="size-4 shrink-0 text-cold" aria-hidden="true" />
-            <span className="truncate font-medium text-ink-soft">{localizedCity(summary.cold.dest.name, code, summary.cold.dest.countryCode)}</span>
-            <span className="tnum shrink-0 font-semibold text-ink">{fmtTemp(summary.cold.brief.temperature, units, true, tag)}</span>
-          </span>
-        </div>
-      )}
-
       <div
         id="travel-tabpanel"
         role="tabpanel"
@@ -590,7 +596,7 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
             {t(active.warnBadge ? "travel.noWarnings" : "travel.noResults")}
           </div>
         ) : (
-          ranked.map((r, i) => {
+          sichtbareRanked.map((r, i) => {
               const sl = scoreLabel(r.result.score);
               const rank = i + 1;
               const rationale = r.result.factors.map((f) => t(f)).join(" · ");
@@ -758,6 +764,23 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
             })
         )}
       </div>
+      {/* Zwei Reihen je Klick, solange noch welche da sind. */}
+      {ranked.length > sichtbareRanked.length && (
+        <button
+          type="button"
+          onClick={() => setSeite({ schluessel: listenSchluessel, n: gezeigt + schritt })}
+          className="mt-4 inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-veil px-3 text-xs font-medium text-ink-soft transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 pointer-coarse:min-h-11"
+        >
+          <ChevronDown className="size-3.5" aria-hidden="true" />
+          {/* Die Zahl sagt, wie viele der Klick bringt — das Wort allein liesse offen, ob es
+              drei weitere oder alle 119 sind. Als Ziffer hinter einem Mittelpunkt braucht sie
+              keine Uebersetzung und keine Grammatik. */}
+          {t("nav.more")}
+          <span className="tnum text-ink-dim">
+            · {fmtNum(Math.min(schritt, ranked.length - sichtbareRanked.length), tag)}
+          </span>
+        </button>
+      )}
     </div>
   );
 }

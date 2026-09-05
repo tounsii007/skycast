@@ -18,8 +18,27 @@ describe("CityDistributor", () => {
   it("links every city to its /best-time-to-visit/<city> leaf (en)", () => {
     const html = renderToStaticMarkup(<CityDistributor lang="en" kind="travel" />);
     expect(html).toContain('href="/best-time-to-visit/new-york"');
-    expect(html).toContain('href="/best-time-to-visit/tokyo"');
     expect(html).not.toContain("/weather/"); // travel leaves only
+  });
+
+  it("carries three regions on travel and all six on hourly", () => {
+    // Die Reiseansicht richtet sich an Leser, die von hier aus verreisen — ihr Index fuehrt
+    // Europa und die beiden Amerikas. Die Stundenansicht bleibt vollstaendig: eine stuendliche
+    // Vorhersage fuer Tokio ist so gefragt wie eine fuer Paris.
+    //
+    // Beide Haelften stehen hier, weil die eine ohne die andere nichts beweist: ein Test, der
+    // nur das Fehlen prueft, ist auch dann gruen, wenn der Baustein gar nichts mehr rendert.
+    const reise = renderToStaticMarkup(<CityDistributor lang="en" kind="travel" />);
+    expect(reise).toContain("Europe");
+    expect(reise).toContain('href="/best-time-to-visit/sao-paulo"');
+    expect(reise).not.toContain("/best-time-to-visit/tokyo");
+    expect(reise).not.toContain("/best-time-to-visit/sydney");
+    expect(reise).not.toContain("/best-time-to-visit/cairo");
+
+    const stunde = renderToStaticMarkup(<CityDistributor lang="en" kind="hourly" />);
+    expect(stunde).toContain('href="/weather/japan/tokyo/hourly"');
+    expect(stunde).toContain('href="/weather/australia/sydney/hourly"');
+    expect(stunde).toContain('href="/weather/egypt/cairo/hourly"');
   });
 
   it("prefixes leaf URLs with /<lang> for a localized route", () => {

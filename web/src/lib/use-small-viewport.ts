@@ -68,3 +68,43 @@ export function useLargeViewport(): boolean {
     () => false,
   );
 }
+
+// Die beiden Kanten, an denen das Ergebnisraster seine Spaltenzahl aendert (grid-cols-1,
+// `sm:grid-cols-2`, `xl:grid-cols-3` in TravelExplorer).
+const ZWEI_SPALTEN = "(min-width: 640px)";
+const DREI_SPALTEN = "(min-width: 1280px)";
+
+/**
+ * Wie viele Ergebnisse eine Ansicht auf einmal zeigt — und wie viele ein Klick nachlegt.
+ *
+ * Die Zahl folgt der SPALTENZAHL, nicht dem Geschmack: eine Spalte -> 3, zwei -> 4, drei -> 6.
+ * So bringt jeder Klick genau zwei volle Reihen, und es bleibt nie eine halbe Reihe mit einer
+ * einzelnen Karte stehen — der Anblick, an dem man merkt, dass eine Zahl geraten war.
+ *
+ * Auf dem Server steht die groesste Stufe. Das ist hier gefahrlos, weil die Karten ohnehin
+ * erst entstehen, wenn die Kurzberichte da sind: es gibt keine server-gerenderte Liste, die
+ * nach der Hydration zusammenfallen koennte.
+ */
+export function useResultStep(): number {
+  const subscribe = useCallback((onChange: () => void) => {
+    if (typeof window === "undefined" || !window.matchMedia) return () => {};
+    const a = window.matchMedia(ZWEI_SPALTEN);
+    const b = window.matchMedia(DREI_SPALTEN);
+    a.addEventListener("change", onChange);
+    b.addEventListener("change", onChange);
+    return () => {
+      a.removeEventListener("change", onChange);
+      b.removeEventListener("change", onChange);
+    };
+  }, []);
+
+  return useSyncExternalStore(
+    subscribe,
+    () => {
+      if (typeof window === "undefined" || !window.matchMedia) return 6;
+      if (window.matchMedia(DREI_SPALTEN).matches) return 6;
+      return window.matchMedia(ZWEI_SPALTEN).matches ? 4 : 3;
+    },
+    () => 6,
+  );
+}

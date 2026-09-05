@@ -6,6 +6,19 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { POPULAR_CITIES_BY_REGION, type PopularCity } from "@/lib/seo/popular-cities";
 
+/**
+ * Welche Regionen die REISE-Ansicht fuehrt.
+ *
+ * /hourly-weather bleibt vollstaendig: dort zeigt jede Stadt auf ihre Stuendlich-Seite, und
+ * eine stuendliche Vorhersage fuer Tokio ist so gefragt wie eine fuer Paris. Die Reiseansicht
+ * dagegen richtet sich an Leser, die von hier aus verreisen; ihr Index fuehrt deshalb Europa
+ * und die beiden Amerikas.
+ *
+ * Die Namen sind die stabilen englischen Schluessel aus popular-cities.ts, nicht die
+ * angezeigten Beschriftungen — die kommen aus REGION_KEY darunter.
+ */
+const REISE_REGIONEN: ReadonlySet<string> = new Set(["Europe", "North America", "South America"]);
+
 // Maps the (stable, English) region keys in popular-cities.ts to their localized dist.region.* key.
 const REGION_KEY: Record<string, string> = {
   Europe: "dist.region.europe",
@@ -40,7 +53,10 @@ export function CityDistributor({ lang, kind }: { lang: string; kind: "hourly" |
       <h2 className="text-sm font-semibold text-ink">{heading}</h2>
       <p className="mt-1 text-xs text-ink-dim">{intro}</p>
       <div className="mt-4 space-y-4">
-        {POPULAR_CITIES_BY_REGION.map((group) => (
+        {(kind === "travel"
+          ? POPULAR_CITIES_BY_REGION.filter((g) => REISE_REGIONEN.has(g.region))
+          : POPULAR_CITIES_BY_REGION
+        ).map((group) => (
           <div key={group.region}>
             <h3 className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{ps(l, REGION_KEY[group.region])}</h3>
             {/* EINE ZEILE JE KATEGORIE — und kein Verweis geht dabei verloren.
