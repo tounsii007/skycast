@@ -318,6 +318,12 @@ services:
     logging: *default-logging
     volumes:
       - ./logs:/logs
+      # Googles VEROEFFENTLICHTE Crawler-Praefixe (1.085 Stueck, woechentlich von
+      # deploy/google-ranges.sh nachgezogen). Der Warmer braucht sie, seit er die
+      # "Googlebot-Pfade"-Leg am NETZ pruefen muss statt am User-Agent — siehe die Notiz an
+      # `loadGoogleNets` in scripts/warm-cache.mjs. Dieselbe Datei, die auch der Proxy liest;
+      # zwei Kopien waeren zwei Wahrheiten.
+      - ./runtime:/runtime:ro
     # The warmer runs a warm-loop, NOT the Next server — so disable the image's inherited HTTP
     # healthcheck (it would forever report "unhealthy" against a port nothing is listening on).
     healthcheck:

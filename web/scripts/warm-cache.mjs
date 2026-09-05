@@ -34,7 +34,8 @@
 // Cron example (every 6 h):
 //   0 */6 * * *  SITE_ORIGIN=https://weathervio.example node /app/scripts/warm-cache.mjs --top=500
 
-import { createReadStream, statSync } from "node:fs";
+import { createReadStream, readFileSync, statSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import { createInterface } from "node:readline";
 
 const args = Object.fromEntries(
@@ -204,10 +205,113 @@ function isWarmablePath(u) {
   return true;
 }
 
+/**
+ * Googles VEROEFFENTLICHTE Crawler-Praefixe, gelesen aus derselben Datei, die auch der Proxy in
+ * `geo $google_verified` einbindet (deploy/google-ranges.sh zieht sie woechentlich nach).
+ *
+ * WARUM DAS SEIN MUSS. Die Leg unten hat bis zum 05.09.2026 so entschieden:
+ *
+ *     if (line.indexOf("Googlebot") < 0) return;
+ *
+ * Ein Teilstring-Vergleich auf der ganzen Logzeile, ohne jede Pruefung, WOHER die Anfrage kam.
+ * Damit setzte JEDER, der eine beliebige URL mit "Googlebot" im User-Agent anfragte, diese URL
+ * auf unsere Warm-Liste. Gemessen an diesem Tag: der Warmer holte 1.017-mal Pfade wie
+ * /docker-compose.yml, /config/.env, /htdocs/.env und /config.php.bak nach — die Sonden eines
+ * Zugangsdaten-Scanners, der sich als `Google-Extended` ausgab. Jede davon ein voller
+ * 197-KB-SSR-Render.
+ *
+ * Der Schaden ist nicht der Datenabfluss (es gibt keinen, die Pfade liefern eine noindex-Seite),
+ * sondern zweierlei: verschenkte Renderleistung, und vor allem, dass die Sonden die ECHTEN
+ * Googlebot-Pfade aus demselben 800er-Budget verdraengen — genau das Budget, das nach einem
+ * Deploy die Seiten warmhalten soll, die Google gerade abarbeitet.
+ *
+ * Es ist derselbe Fehlertyp, den nginx am 02.09.2026 abgelegt hat: am 21.08. trugen 1.833 von
+ * 9.972 "Googlebot"-Anfragen eine gefaelschte Kennung. Eine Ausnahme, die am User-Agent haengt,
+ * ist an jeden vergeben, der ihn abschreibt.
+ *
+ * FEHLT DIE DATEI, FAELLT DIE LEG AUS — bewusst. Sie ist eine Optimierung; die Einschleusung ist
+ * ein realer Preis. Lieber eine Leg weniger als eine, die jeder fuellen kann. Der Ausfall ist
+ * sichtbar: die Zeile unten meldet dann 0 Pfade und schreibt eine Warnung.
+ */
+const GOOGLE_NETS_FILE = process.env.GOOGLE_NETS_FILE || "/runtime/google-nets.map";
+
+function ipToBig(ip) {
+  if (ip.includes(":")) {
+    // IPv6, inkl. "::"-Kurzform und eingebettetem IPv4-Schwanz.
+    let s = ip;
+    const v4 = /(\d+)\.(\d+)\.(\d+)\.(\d+)$/.exec(s);
+    if (v4) {
+      const hi = (Number(v4[1]) << 8) | Number(v4[2]);
+      const lo = (Number(v4[3]) << 8) | Number(v4[4]);
+      s = s.slice(0, v4.index) + hi.toString(16) + ":" + lo.toString(16);
+    }
+    const [head, tail = ""] = s.split("::");
+    const h = head ? head.split(":").filter(Boolean) : [];
+    const t = tail ? tail.split(":").filter(Boolean) : [];
+    if (h.length + t.length > 8) return null;
+    const parts = [...h, ...Array(8 - h.length - t.length).fill("0"), ...t];
+    let n = 0n;
+    for (const p of parts) {
+      const v = parseInt(p, 16);
+      if (Number.isNaN(v)) return null;
+      n = (n << 16n) | BigInt(v);
+    }
+    return { v: 6, n };
+  }
+  const o = ip.split(".");
+  if (o.length !== 4) return null;
+  let n = 0n;
+  for (const p of o) {
+    const v = Number(p);
+    if (!Number.isInteger(v) || v < 0 || v > 255) return null;
+    n = (n << 8n) | BigInt(v);
+  }
+  return { v: 4, n };
+}
+
+/** `file` ist ein Argument und keine verborgene Umgebungsabhaengigkeit, damit der Waechter in
+ *  src/warm-cache-google-net.test.ts gebaute Listen durchrechnen kann. */
+function loadGoogleNets(file = GOOGLE_NETS_FILE) {
+  const nets = { 4: [], 6: [] };
+  let text;
+  try {
+    text = readFileSync(file, "utf8");
+  } catch {
+    return null; // Aufrufer schaltet die Leg ab und sagt es laut.
+  }
+  for (const raw of text.split("\n")) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#")) continue;
+    const cidr = line.split(/\s+/)[0];
+    const [addr, lenStr] = cidr.split("/");
+    const a = ipToBig(addr);
+    const len = Number(lenStr);
+    if (!a || !Number.isInteger(len)) continue;
+    const bits = a.v === 4 ? 32 : 128;
+    if (len < 0 || len > bits) continue;
+    const mask = len === 0 ? 0n : (~0n << BigInt(bits - len)) & ((1n << BigInt(bits)) - 1n);
+    nets[a.v].push({ base: a.n & mask, mask });
+  }
+  return nets[4].length + nets[6].length > 0 ? nets : null;
+}
+
+function makeGoogleNetCheck(nets) {
+  const seen = new Map(); // Adressen wiederholen sich stark; der Cache spart den Durchlauf.
+  return (ip) => {
+    let hit = seen.get(ip);
+    if (hit !== undefined) return hit;
+    const a = ipToBig(ip);
+    hit = false;
+    if (a) for (const { base, mask } of nets[a.v]) if ((a.n & mask) === base) { hit = true; break; }
+    seen.set(ip, hit);
+    return hit;
+  };
+}
+
 /** Tail-read one daily log file, handing each recent Googlebot request to `onHit(uri, status, us)`.
  *  Starts the read `tailBytes` from the end (dropping the first, partial line) so IO stays bounded
  *  regardless of how large the day's file has grown. Resolves (never rejects) on any read error. */
-async function scanLogTail(path, cutoffMs, tailBytes, onHit) {
+async function scanLogTail(path, cutoffMs, tailBytes, onHit, isGoogleNet) {
   let size;
   try { size = statSync(path).size; } catch { return; } // file absent (rotated away) → skip
   const start = Math.max(0, size - tailBytes);
@@ -226,6 +330,11 @@ async function scanLogTail(path, cutoffMs, tailBytes, onHit) {
         const t = Date.parse(line.slice(0, sp));
         if (!Number.isNaN(t) && t < cutoffMs) return;
       }
+      // …und danach die Kennung NACHPRUEFEN: das zweite Feld ist $remote_addr. Ohne diesen Schritt
+      // schreibt jeder, der "Googlebot" in seinen User-Agent tippt, in unsere Warm-Liste (siehe die
+      // Notiz an GOOGLE_NETS_FILE — gemessen 1.017 nachgezogene Scanner-Sonden an einem Tag).
+      const sp2 = line.indexOf(" ", sp + 1);
+      if (sp2 < 0 || !isGoogleNet(line.slice(sp + 1, sp2))) return;
       const m = /"[A-Z]+ (\S+) [^"]*"/.exec(line);
       if (!m) return;
       const st = /\bstatus=(\d+)/.exec(line);
@@ -246,6 +355,15 @@ async function botRecentPaths({ windowMin, limit, tailBytes }) {
   const cutoff = Date.now() - windowMin * 60_000;
   const day = (ms) => new Date(ms).toISOString().slice(0, 10); // logs + filenames are UTC
   const files = [...new Set([day(cutoff), day(Date.now())])].map((d) => `${LOG_DIR}/access-${d}.log`);
+  // Ohne Googles Netzliste faellt diese Leg AUS statt auf den User-Agent zurueck — siehe die Notiz
+  // an GOOGLE_NETS_FILE. Eine Leg, die jeder Fremde fuellen kann, ist schlechter als keine.
+  const nets = loadGoogleNets();
+  if (!nets) {
+    log(`WARNUNG: ${GOOGLE_NETS_FILE} nicht lesbar — die Googlebot-Pfade-Leg bleibt aus. `
+        + `Ohne sie waere sie an jeden vergeben, der "Googlebot" in seinen User-Agent schreibt.`);
+    return { paths: [], failedCount: 0 };
+  }
+  const isGoogleNet = makeGoogleNetCheck(nets);
   const rec = new Map(); // uri -> { failed } ; Map preserves first-seen (chronological) order
   const onHit = (uri, status, us) => {
     if (!isWarmablePath(uri)) return;
@@ -254,7 +372,7 @@ async function botRecentPaths({ windowMin, limit, tailBytes }) {
     if (prev) { if (failed) prev.failed = true; return; }
     rec.set(uri, { failed });
   };
-  for (const f of files) await scanLogTail(f, cutoff, tailBytes, onHit);
+  for (const f of files) await scanLogTail(f, cutoff, tailBytes, onHit, isGoogleNet);
   // reverse() turns chronological order into most-recent-first within each bucket.
   const all = [...rec.entries()];
   const failedPaths = all.filter(([, v]) => v.failed).map(([u]) => u).reverse();
@@ -478,7 +596,15 @@ async function main() {
   process.exit(fail > urls.length / 2 ? 1 : 0); // non-zero only if it broadly failed
 }
 
-main().catch((e) => {
-  console.error("warm-cache failed:", e?.message || e);
-  process.exit(1);
-});
+// Nur laufen, wenn dieses Skript AUFGERUFEN wurde — nicht, wenn es importiert wird. Ohne diese
+// Weiche startet ein `import` den kompletten Warmlauf, und die Netzpruefung darunter waere die
+// einzige sicherheitsrelevante Stelle der Datei, die sich nicht pruefen laesst.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((e) => {
+    console.error("warm-cache failed:", e?.message || e);
+    process.exit(1);
+  });
+}
+
+// Fuer den Waechter in src/warm-cache-google-net.test.ts. Reine Funktionen, keine Seiteneffekte.
+export { ipToBig, loadGoogleNets, makeGoogleNetCheck, isWarmablePath, GOOGLE_NETS_FILE };
