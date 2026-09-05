@@ -1,7 +1,7 @@
 "use client";
 
 import { m as motion } from "framer-motion";
-import { AlertTriangle, Building2, Clock, Droplets, Factory, Flame, Landmark, MapPin, Mountain, Palmtree, Snowflake, Sun, Trophy, Umbrella, Waves, Wind } from "lucide-react";
+import { AlertTriangle, Building2, ChevronDown, Clock, Droplets, Factory, Flame, Landmark, MapPin, Mountain, Palmtree, Snowflake, Sun, Trophy, Umbrella, Waves, Wind } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDestinationBriefs } from "@/lib/hooks";
@@ -223,6 +223,23 @@ const CATS: CatDef[] = [
   { key: "industrial", labelKey: "travel.industrial", icon: Factory, list: INDUSTRIAL, score: comfortScoreWith },
 ];
 
+/**
+ * Die erste Kachel der Leiste, fest: „Beste Staedte heute".
+ *
+ * Sie ist die Antwort auf die Frage, mit der jemand diese Ansicht oeffnet — wo ist heute gutes
+ * Wetter —, und sie braucht dafuer nichts als die Uhrzeit. „In der Naehe" stand vorher vorn und
+ * war auch die Vorauswahl; das hiess, die Seite oeffnete mit einer Liste, die erst nach der
+ * Standortfreigabe etwas zeigen kann. Der Ortsreiter steht jetzt an zweiter Stelle, also
+ * weiterhin in Reichweite.
+ *
+ * Aus dem Mischtopf ist sie damit heraus — sonst waere sie mal die erste und mal die neunte.
+ */
+const KOPF_CAT = CATS.find((c) => c.key === "cities")!;
+// So viele Reiter stehen auf kleinen Ansichten ohne Tastendruck da: die beiden festen,
+// „Beste Staedte heute" und „In der Naehe".
+const KLEIN_SICHTBAR = 2;
+const MISCH_CATS = CATS.filter((c) => c.key !== "cities");
+
 // Per-category icon colour (+ a gentle animation on a few thematic ones). Colours
 // come from the canonical accent palette so the pill row reads as a vivid legend
 // rather than a wall of grey. Animations stay subtle and are disabled under
@@ -265,22 +282,26 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
   // a time) — drives the spotlight edge's --mx/--my so the hotspot follows the
   // cursor along the card's border.
   const onCardMove = useSpotlight();
-  const [cat, setCat] = useState<Cat>("nearby");
+  // Beim Oeffnen gewaehlt: „Beste Staedte heute" (siehe KOPF_CAT).
+  const [cat, setCat] = useState<Cat>("cities");
+  // Auf dem Telefon stehen zwei Kategorien, der Rest kommt auf Tastendruck. Dreizehn Reiter
+  // brachen dort in sieben Zeilen um und schoben die eigentliche Liste unter den Falz.
+  const [alleKategorien, setAlleKategorien] = useState(false);
   const [region, setRegion] = useState<TravelRegion>("worldwide");
   const [radiusIdx, setRadiusIdx] = useState(1); // default 100 km
 
   // Category order is reshuffled on every page open / refresh so the chip row
   // reads differently each visit. Client-only (after mount) so SSR and the first
   // paint stay deterministic — no hydration mismatch; `null` is the stable SSR
-  // order. "Nearby" always leads (the location-based default); only the themed
-  // categories below it are shuffled.
+  // order. Die beiden ersten Kacheln — „Beste Staedte heute" und „In der Naehe" —
+  // stehen fest; gemischt wird nur, was darunter kommt.
   const [catShuffle, setCatShuffle] = useState<number[] | null>(null);
   // Never fetch for the San-Francisco placeholder — wait for the real place.
   const deferred = useLocationGate(place.latitude, place.longitude);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      const idx = CATS.map((_, i) => i);
+      const idx = MISCH_CATS.map((_, i) => i);
       for (let i = idx.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [idx[i], idx[j]] = [idx[j], idx[i]];
@@ -361,8 +382,9 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
 
   // Visible categories: the Ski tab is only present when it is ski season for the
   // displayed hemisphere, and then carries only that hemisphere's resorts.
-  const orderedCATS = catShuffle ? catShuffle.map((i) => CATS[i]) : CATS;
+  const orderedCATS = catShuffle ? catShuffle.map((i) => MISCH_CATS[i]) : MISCH_CATS;
   const cats: CatDef[] = [
+    KOPF_CAT,
     nearbyCat,
     ...orderedCATS.flatMap((c) => {
       if (c.key !== "ski") return [c];
@@ -409,6 +431,17 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
   // arrow/Home/End keyboard a11y (added by hand in iteration 7) and the tablist
   // wiring to the panel below.
   const tabItems = cats.map((c) => ({ key: c.key, label: t(c.labelKey), icon: c.icon, iconClassName: CAT_ICON_CLASS[c.key] }));
+  // Ausgeblendet wird per CSS, nicht durch Weglassen: der Server kennt die Fensterbreite nicht,
+  // und eine Entscheidung nach dem Mounten haette die Leiste bei jedem Aufruf von sieben Zeilen
+  // auf eine zusammenfallen lassen — mitten ueber der Liste, die darunter steht.
+  // Der GEWAEHLTE Reiter bleibt immer sichtbar; ihn zu verstecken waere die eine Kachel, die
+  // niemand verlieren darf.
+  const versteckt: Partial<Record<Cat, string>> = {};
+  if (!alleKategorien) {
+    cats.forEach((c, i) => {
+      if (i >= KLEIN_SICHTBAR && c.key !== cat) versteckt[c.key] = "max-sm:hidden";
+    });
+  }
 
   // Rank: score every brief, optionally keep only those matching the category
   // filter (Warnings → only warned cities), sort by the category metric, and cap
@@ -454,7 +487,18 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
           variant="pills"
           idBase="travel-tab"
           controls="travel-tabpanel"
+          itemClassName={versteckt}
         />
+        {/* Nur auf kleinen Ansichten: ueber dieser Kante stehen ohnehin alle Reiter. */}
+        <button
+          type="button"
+          onClick={() => setAlleKategorien((v) => !v)}
+          aria-expanded={alleKategorien}
+          className="mt-2 inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-veil px-3 text-xs font-medium text-ink-soft transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 pointer-coarse:min-h-11 sm:hidden"
+        >
+          <ChevronDown className={`size-3.5 transition-transform${alleKategorien ? " rotate-180" : ""}`} aria-hidden="true" />
+          {alleKategorien ? t("act.close") : t("nav.more")}
+        </button>
       </div>
 
       {showRegion && (

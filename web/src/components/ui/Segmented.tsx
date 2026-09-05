@@ -20,6 +20,12 @@ interface Props<T extends string> {
   /** Accessible name for the group (becomes the tablist's aria-label). */
   ariaLabel: string;
   /**
+   * Zusatzklasse je Reiter, nach Schluessel. Gedacht fuer RESPONSIVES Ausblenden
+   * (`max-sm:hidden`): der Reiter bleibt im Baum, verschwindet aber unterhalb einer Kante.
+   * Die Pfeiltasten ueberspringen dann alles, was gerade nicht gerendert ist.
+   */
+  itemClassName?: Partial<Record<T, string>>;
+  /**
    * Visual treatment. Both share one component + one set of a11y semantics:
    *   - "track":  a single pill track (StatsChart's temp/precip/wind tabs).
    *   - "pills":  separate glass pills (TravelExplorer's category tabs).
@@ -53,6 +59,7 @@ export function Segmented<T extends string>({
   className,
   idBase,
   controls,
+  itemClassName,
 }: Props<T>) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -92,12 +99,30 @@ export function Segmented<T extends string>({
         })()
       : undefined;
 
+  // Ein Aufrufer darf einzelne Reiter per Klasse ausblenden (`itemClassName`, etwa
+  // `max-sm:hidden`). Ohne diese Pruefung wanderte der Fokus dann auf einen Reiter, den
+  // niemand sieht. `offsetParent == null` ist die Probe darauf, dass ein Element gerade nicht
+  // gerendert wird — sie kennt die Medienabfrage, ohne sie zu kennen.
+  const sichtbar = (j: number) => refs.current[j]?.offsetParent != null;
+  const weiter = (von: number, schritt: number) => {
+    let j = von;
+    for (let k = 0; k < items.length; k++) {
+      j = (j + schritt + items.length) % items.length;
+      if (sichtbar(j)) return j;
+    }
+    return von;
+  };
+  const erster = (rueckwaerts = false) => {
+    const von = rueckwaerts ? items.length : -1;
+    return weiter(von, rueckwaerts ? -1 : 1);
+  };
+
   const onKey = (e: React.KeyboardEvent, i: number) => {
     let next = i;
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % items.length;
-    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (i - 1 + items.length) % items.length;
-    else if (e.key === "Home") next = 0;
-    else if (e.key === "End") next = items.length - 1;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = weiter(i, 1);
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = weiter(i, -1);
+    else if (e.key === "Home") next = erster();
+    else if (e.key === "End") next = erster(true);
     else return;
     e.preventDefault();
     onChange(items[next].key);
@@ -142,7 +167,7 @@ export function Segmented<T extends string>({
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(it.key)}
             onKeyDown={(e) => onKey(e, i)}
-            className={
+            className={cn(
               variant === "track"
                 ? cn(
                     // min-h-11 (44px) meets the WCAG 2.5.5 target size on phones —
@@ -157,8 +182,10 @@ export function Segmented<T extends string>({
                     // scrolls horizontally instead of squashing/wrapping the labels.
                     "flex shrink-0 items-center gap-2 whitespace-nowrap rounded-2xl px-4 py-2.5 text-sm font-medium transition",
                     selected ? "glass-strong text-ink" : "glass text-ink-soft hover:text-ink",
-                  )
-            }
+                  ),
+              // Vom Aufrufer, fuer responsives Ausblenden einzelner Reiter.
+              itemClassName?.[it.key],
+            )}
           >
             {Icon && (
               <Icon
