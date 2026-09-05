@@ -32,7 +32,32 @@ import { CITIES, type Destination } from "@/lib/travel-data";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { Tip } from "@/components/ui/chart-tooltip";
 
-const SHOW = 12;
+// Fuenf ab `sm`, drei darunter (die drei ersten stehen im Raster, der Rest haengt an einer
+// Medienabfrage — siehe unten). Vorher waren es zwoelf, also auf dem Telefon vier Zeilen.
+const SHOW = 5;
+
+/**
+ * Woher die Vorschlaege kommen duerfen — dieselbe Kante wie im Weltweit-Streifen der
+ * Uebersicht (components/dashboard/WorldMetros.tsx).
+ *
+ * Der Streifen zog vorher aus allen kuratierten Zielen und bot einem deutschen Leser damit
+ * Kiew, Sankt Petersburg, Taschkent und Reykjavik an. Als Entdeckung ist das beliebig; die
+ * Orte, zu denen jemand von hier aus tatsaechlich eine Beziehung hat, sind naeher dran.
+ *
+ * Bewusst OHNE Nordeuropa und ohne Mittel-/Osteuropa — "Westeuropa" ist hier eng gelesen,
+ * Grossbritannien und Nordamerika kommen ausdruecklich dazu. Wer die Auswahl verschieben
+ * will, aendert diese eine Zeile.
+ *
+ * PREIS, offen gesagt: der Streifen ist auf diesen Seiten ein crawlbarer Verweisblock, und er
+ * fuehrt jetzt fuenf Ziele statt zwoelf. Dieselben Staedte stehen weiterhin in der Fusszeile
+ * und unter /weather-cities; verloren geht die Breite des Angebots, nicht die Erreichbarkeit.
+ */
+const WEST: ReadonlySet<string> = new Set([
+  "AT", "BE", "CH", "DE", "ES", "FR", "IE", "IT", "LU", "MC", "NL", "PT", // Westeuropa
+  "GB",                                                                   // Grossbritannien
+  "US", "CA",                                                             // Nordamerika
+]);
+const WEST_CITIES = CITIES.filter((c) => WEST.has(c.countryCode));
 const coordKey = (lat: number, lon: number) => `${lat.toFixed(3)},${lon.toFixed(3)}`;
 
 // Fisher–Yates pick — plain Math.random, client-only (in the mount effect) so it never
@@ -72,9 +97,9 @@ export function SeoWorldStrip({
   const { units } = useLocation();
   const tag = localeTag(lang);
 
-  const [picks, setPicks] = useState<Destination[]>(() => spread(CITIES, SHOW));
+  const [picks, setPicks] = useState<Destination[]>(() => spread(WEST_CITIES, SHOW));
   useEffect(() => {
-    const frame = requestAnimationFrame(() => setPicks(pickRandom(CITIES, SHOW)));
+    const frame = requestAnimationFrame(() => setPicks(pickRandom(WEST_CITIES, SHOW)));
     return () => cancelAnimationFrame(frame);
   }, []);
 

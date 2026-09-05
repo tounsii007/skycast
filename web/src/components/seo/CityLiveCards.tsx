@@ -9,34 +9,20 @@
 // SEO content is untouched), then mounts the live cards client-side.
 import { useEffect, useState } from "react";
 import { m as motion, useReducedMotion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
 import { StaleForecastProvider } from "@/lib/forecast-context";
 import { CityLocationProvider } from "@/lib/location-context";
-import {
-  AirQualityCard,
-  HumidityCard,
-  PressureCard,
-  SunriseSunsetCard,
-  VisibilityCard,
-  WindCard,
-} from "@/components/dashboard/Metrics";
+import { SunriseSunsetCard } from "@/components/dashboard/Metrics";
 import { NextHoursTempCard, NextHoursPrecipCard } from "@/components/dashboard/NextHours";
 import { NowcastCard } from "@/components/dashboard/NowcastCard";
 import { StatsChart } from "@/components/dashboard/StatsChart";
 import { AlertsCard } from "@/components/dashboard/AlertsCard";
 import { CopilotRecommendations } from "@/components/copilot/CopilotRecommendations";
-import { useLocale } from "@/lib/i18n";
 import { useLargeViewport } from "@/lib/use-small-viewport";
 import type { Forecast, GeoPlace } from "@/lib/types";
 
 export function CityLiveCards({ forecast, place, label }: { forecast: Forecast; place: GeoPlace; label?: string }) {
   const [mounted, setMounted] = useState(false);
-  // Dieselbe Aufteilung wie im Kopfbereich der Uebersicht: Wind und Luftfeuchtigkeit stehen,
-  // Luftdruck und Sichtweite kommen auf Wunsch. Beide Beschriftungen sind vorhandene
-  // Schluessel in allen 34 Sprachen (nav.more / act.close), also kein erfundener Text.
-  const [detailsOffen, setDetailsOffen] = useState(false);
   const grossAnsicht = useLargeViewport();
-  const { t } = useLocale();
   const reduce = useReducedMotion();
   useEffect(() => {
     const frame = requestAnimationFrame(() => setMounted(true));
@@ -53,50 +39,30 @@ export function CityLiveCards({ forecast, place, label }: { forecast: Forecast; 
     show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.4, ease: [0.2, 0.8, 0.2, 1] as const } },
   };
 
-  // These cards restate five values the page's SSR fact tiles already show (UV, wind, humidity,
-  // pressure, visibility) — deliberately, because each adds what a single number cannot: the
-  // day's wind low/high and gusts, the dew point behind the humidity, the 3h barometric
-  // tendency, today's visibility range, the UV dial and its sun-protection advice. What made the
-  // repeat read as a bug was that the UV card DISAGREED with the tile (see lib/weather/uv-scale);
-  // with that fixed the two are a summary and its detail. Labelling the region says so to
-  // assistive tech, which otherwise meets the same six metric names twice with nothing between.
+  // Was hier bleibt, hat die Seite NICHT schon woanders: der Minuten-Nowcast, die 48 Stunden
+  // Temperatur, das Regenfenster, der Sonnenbogen (ab `lg`), die amtlichen Warnungen, die
+  // Copilot-Empfehlungen und die Statistik.
   return (
     <CityLocationProvider place={place}>
       <StaleForecastProvider stale={{ forecast, ts: 0 }} retry={() => {}}>
         <motion.section aria-label={label} className="space-y-4" variants={container} initial="hidden" animate="show">
-          {/* Luftqualitaet + die Kernwerte.
+          {/* KEINE MESSKARTEN MEHR — Luftqualitaet, Wind, Luftfeuchtigkeit, Luftdruck,
+              Sichtweite.
 
-              KEINE UV-KARTE MEHR — dieselbe Entscheidung wie auf der Uebersicht: an den
-              meisten Tagen eine ganze Karte samt Farbskala und Schutzhinweis, um zu sagen,
-              dass nichts zu tun ist. Der Wert steht als Faktenkachel weiter oben auf dieser
-              Seite (server-gerendert, also auch fuer einen Crawler), und /uv-index fuehrt
-              die volle Ansicht.
+              Ihr eigener Docblock hat den Grund schon benannt und dann verteidigt: sie
+              wiederholten fuenf Werte, die die Faktenkacheln WEITER OBEN auf derselben Seite
+              server-gerendert fuehren — und die der Absatz daneben noch einmal in Worte
+              fasst ("Luftfeuchtigkeit 59 %, Wind 17 km/h aus NW"). Die Rechtfertigung war,
+              dass jede Karte etwas hinzufuegt, das eine einzelne Zahl nicht kann: Tagesspanne
+              und Boeen, Taupunkt, Drucktendenz, Sichtweitenspanne. Das stimmt — es ist nur
+              nicht genug fuer fuenf Karten, die ein Leser durchscrollen muss, bevor die Seite
+              zu dem kommt, was sie als Einzige hat: Stundenverlauf, Warnungen, Statistik.
 
-              LUFTDRUCK UND SICHTWEITE hinter "Mehr". Sie beantworten eine Frage, die selten
-              jemand stellt, und standen hier als zwei volle Karten in einer Spalte, die auf
-              dem Telefon ohnehin zu lang ist. Geloescht ist nichts. */}
-          <motion.div variants={item} className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <AirQualityCard />
-            <WindCard />
-            <HumidityCard />
-            {detailsOffen && (
-              <>
-                <PressureCard />
-                <VisibilityCard />
-              </>
-            )}
-          </motion.div>
-          <motion.div variants={item}>
-            <button
-              type="button"
-              onClick={() => setDetailsOffen((v) => !v)}
-              aria-expanded={detailsOffen}
-              className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-veil px-3 text-xs font-medium text-ink-soft transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 pointer-coarse:min-h-11"
-            >
-              <ChevronDown className={`size-3.5 transition-transform${detailsOffen ? " rotate-180" : ""}`} aria-hidden="true" />
-              {detailsOffen ? t("act.close") : t("nav.more")}
-            </button>
-          </motion.div>
+              Wer die Tiefe will, findet sie eine Ebene weiter: /air-quality, /uv-index und
+              die Wetteruebersicht selbst fuehren dieselben Werte mit ihren Zifferblaettern.
+
+              Mit den Karten faellt der "Mehr"-Knopf weg, der nur Luftdruck und Sichtweite
+              aufklappte. */}
           {/* Minute nowcast — the next 2h of precip at 15-min radar resolution. */}
           <motion.div variants={item}>
             <NowcastCard />
