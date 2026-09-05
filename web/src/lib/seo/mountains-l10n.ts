@@ -56469,7 +56469,7 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "k2": "Vahşi Dağ – dünyanın ikinci en yüksek zirvesi.",
     "kangchenjunga": "Dünyanın üçüncü en yükseği, Sikkim için kutsal.",
     "kao": "Tonganın en yüksek noktası, Haapai grubunda dik simetrik bir volkanik ada.",
-    "karisimbi": "Ruandanın en yüksek zirvesi, Kongo sınırında bir Virunga yanardağı.",
+    "karisimbi": "Ruanda’nın en yüksek zirvesi, Kongo sınırında bir Virunga yanardağı.",
     "kebnekaise": "İsveç'in en yüksek dağı, Arktik Laplandiyada.",
     "kerinci": "Endonezya'nın en yüksek yanardağı, Sumatrada.",
     "khan-tengri": "Çarpıcı bir mermer piramit, Kazakistanın en yüksek noktası.",
