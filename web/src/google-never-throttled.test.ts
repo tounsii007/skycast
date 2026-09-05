@@ -141,13 +141,61 @@ describe("Google wird nie gedrosselt", () => {
     // Eintraegen, die 64 von Googles 1.085 veroeffentlichten Praefixen nicht abdeckt (34.x aus
     // common-crawlers und special-crawlers, darunter AdsBot). Folgenlos, solange Google von dort
     // nicht kam; gefaehrlich in dem Moment, in dem der Deckel von 40 auf 15 sank.
-    const body = block('map "$google_verified$rl_exempt" $globalhtml_key');
-    // NUR "weder noch" bekommt den gemeinsamen Schluessel. Alles andere — auch "10", also
-    // google-verifiziert ohne Handlisten-Eintrag — muss leer bleiben.
-    expect(body).toMatch(/"00"\s+"all";/);
-    expect(body).toMatch(/default\s+""/);
-    expect(body, "eine 1x-Kombination darf keinen Schluessel bekommen").not.toMatch(/"1[01]"\s+"all"/);
-    expect(body, "eine x1-Kombination darf keinen Schluessel bekommen").not.toMatch(/"[01]1"\s+"all"/);
+    // Seit dem 05.09.2026 hat der Schluessel eine DRITTE Quelle, $known_browser (das
+    // Lastschutz-Cookie), und der Deckel darunter ist von 15 auf 8 gesunken. Damit wird die
+    // Frage schaerfer, nicht lockerer: je mehr Quellen, desto mehr Kombinationen, in denen ein
+    // Tippfehler Google versehentlich in den Eimer legt. Deshalb prueft dieser Test nicht mehr
+    // einzelne Muster, sondern rechnet ALLE Kombinationen durch.
+    const body = block('map "$google_verified$rl_exempt$known_browser" $globalhtml_key');
+    const dflt = /^\s*default\s+"?(.*?)"?;/m.exec(body);
+    expect(dflt, "die Map braucht einen default").not.toBeNull();
+    const explicit = new Map(entries(body).map((e) => [e.pattern, e.value]));
+    const keyFor = (combo: string) => explicit.get(combo) ?? dflt![1];
+
+    for (const g of ["0", "1"]) {
+      for (const r of ["0", "1"]) {
+        for (const k of ["0", "1"]) {
+          const combo = `${g}${r}${k}`;
+          const value = keyFor(combo);
+          if (combo === "000") {
+            expect(value, "weder Google noch ausgenommen noch wiederkehrend gehoert in den Eimer")
+              .not.toBe("");
+          } else {
+            expect(value, `${combo}: ausgenommen, aber trotzdem im gemeinsamen Eimer`).toBe("");
+          }
+        }
+      }
+    }
+    // Und die Ausnahme muss an der NETZLISTE haengen, nicht am Cookie: ein verifizierter
+    // Googlebot ist auch ohne wv_ok frei (100, 110).
+    expect(keyFor("100"), "verifiziertes Google ohne Cookie muss frei sein").toBe("");
+  });
+
+  it("der Verbindungsdeckel steht UNTER der gemessenen Last, nicht darueber", () => {
+    // Zweimal in Folge war der Deckel wirkungslos, weil er ueber der Last lag: 40 gegen eine
+    // gemessene Gleichzeitigkeit von 35 (03.09.), dann 15 gegen 15,2 (Nacht zum 05.09., wo er
+    // stundenlang exakt anlag). Ein Deckel ueber der Last ist keiner. Die Maschine hat 6 Kerne,
+    // die beiden Frontends ziehen ~3,8 davon — mehr als 10 gleichzeitige Renderings kann sie
+    // nicht ohne Warteschlange bedienen, und Googles p90 folgte dieser Kurve exakt.
+    const caps = [...CONF.matchAll(/limit_conn\s+globalconn\s+(\d+);/g)].map((m) => Number(m[1]));
+    expect(caps.length, "globalconn muss an beiden Content-Locations haengen").toBeGreaterThanOrEqual(2);
+    for (const c of caps) {
+      expect(c, `Deckel ${c} liegt ueber dem, was 6 Kerne ohne Warteschlange tragen`)
+        .toBeLessThanOrEqual(10);
+    }
+  });
+
+  it("statische Dateien haengen NICHT am Render-Deckel", () => {
+    // Am 05.09.2026 gemessen: 4.694 Flaggen-Abrufe, 1.230 davon mit 429 abgewiesen, weil
+    // /flags/*.svg keine eigene Location hatte und deshalb in `location /` mit allen
+    // Render-Deckeln landete. Eine 6-KB-Datei darf nicht dasselbe Budget verbrauchen wie ein
+    // vollstaendiger SSR-Render.
+    const flags = /location\s+~\s+"\^\/flags\/[^"]+"\s*\{([\s\S]*?)\n {4}\}/.exec(CONF);
+    expect(flags, "es gibt keine eigene Location fuer /flags/").not.toBeNull();
+    for (const zone of ["globalconn", "cloudconn", "aibots", "aiopen", "ahrefs", "applebot", "longbot"]) {
+      expect(flags![1], `/flags/ traegt noch den Render-Deckel ${zone}`).not.toContain(zone);
+    }
+    expect(flags![1], "/flags/ sollte an der Kante gecacht werden").toContain("proxy_cache static_cache");
   });
 
   it("der Dauer-Crawler-Deckel kann Google nicht markieren", () => {
