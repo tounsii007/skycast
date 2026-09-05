@@ -34,14 +34,22 @@ const COL = {
 
 const dayKey = (iso: string) => iso.slice(0, 10);
 
-// Show the first day at a glance; the rest of the 48h reveals behind "Show more".
-const INITIAL = 24;
+// FUENF Stunden zuerst, und jeder Klick legt fuenf nach — nicht mehr 24 und dann alle 48.
+//
+// Die Tabelle fuehrt bis zu dreizehn Spalten und stand mit 24 Zeilen als ein Block von rund
+// 1.100 px da, bevor irgendetwas anderes auf der Seite zu Wort kam. Wer wissen will, wie warm
+// es um drei wird, liest drei Zeilen; wer den ganzen Tag plant, klickt. Fuenf sind ausserdem
+// die Zahl, die auf einem Telefon ohne Scrollen komplett ins Bild passt.
+//
+// Anders als bei den Reisekarten gilt das auf JEDER Breite: die Tabelle wird auf grossen
+// Ansichten nicht kuerzer, nur breiter — 48 Zeilen sind dort genauso eine Wand.
+const SCHRITT = 5;
 
 export function HourlyTable() {
   const { forecast, loading } = useForecastData();
   const { place, units } = useLocation();
   const { t, tag, code } = useLocale();
-  const [expanded, setExpanded] = useState(false);
+  const [gezeigt, setGezeigt] = useState(SCHRITT);
 
   if (loading || !forecast) return <Skeleton className="h-[240px] rounded-3xl glass" />;
 
@@ -52,10 +60,11 @@ export function HourlyTable() {
     .slice(0, 48);
   if (hours.length === 0) return null;
 
-  // Start collapsed at the first 24h; "Show more" reveals the full 48h. `shown` is a
-  // prefix of `hours`, so the day-separator logic (which peeks at shown[i-1]) still holds.
-  const canExpand = hours.length > INITIAL;
-  const shown = expanded ? hours : hours.slice(0, INITIAL);
+  // `shown` bleibt ein PRAEFIX von `hours` — daran haengt die Tagestrennung darunter, die auf
+  // shown[i-1] schaut.
+  const shown = hours.slice(0, gezeigt);
+  const restlich = hours.length - shown.length;
+  const alleDa = restlich === 0;
 
   // Column labels: the two new ones from the local module, everything else from the central dict.
   const L = {
@@ -140,15 +149,21 @@ export function HourlyTable() {
           </tbody>
         </table>
       </div>
-      {canExpand && (
+      {hours.length > SCHRITT && (
         <button
           type="button"
-          onClick={() => setExpanded((v) => !v)}
-          aria-expanded={expanded}
+          // Solange noch Stunden fehlen, legt der Knopf fuenf nach; sind alle da, faltet er die
+          // Tabelle wieder auf fuenf zusammen. `aria-expanded` sagt genau das: offen ist sie
+          // erst, wenn nichts mehr aussteht.
+          onClick={() => setGezeigt(alleDa ? SCHRITT : gezeigt + SCHRITT)}
+          aria-expanded={alleDa}
           className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-2xl glass py-2.5 text-sm font-medium text-ink-soft transition hover:bg-veil hover:text-ink active:scale-[0.99]"
         >
-          {expanded ? ht.showLess : ht.showMore}
-          <ChevronDown className={`size-4 transition-transform ${expanded ? "rotate-180" : ""}`} aria-hidden="true" />
+          {alleDa ? ht.showLess : ht.showMore}
+          {/* Die Zahl sagt, wie viele der Klick bringt — als Ziffer braucht sie keine
+              Uebersetzung und keine Grammatik. */}
+          {!alleDa && <span className="tnum text-ink-dim">· {fmtNum(Math.min(SCHRITT, restlich), tag)}</span>}
+          <ChevronDown className={`size-4 transition-transform ${alleDa ? "rotate-180" : ""}`} aria-hidden="true" />
         </button>
       )}
     </GlassCard>
