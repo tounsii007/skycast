@@ -300,6 +300,10 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // — right at the old cap. Since admin seats sort LAST (pop 0), a binding cap would silently drop
   // exactly them; 100k keeps the full indexable set as the dataset grows.
   const topCities = await cityPathsAbovePop(SECONDARY_CITY_MIN_POP, 100_000);
+  // The SAME floor without the admin-seat exemption — the set the floor's own number describes.
+  // Kept as a separate call rather than derived from `topCities`, because the exemption lives in
+  // the store's predicate and cannot be undone from a list of paths.
+  const topCitiesStrict = await cityPathsAbovePop(SECONDARY_CITY_MIN_POP, 100_000, true);
   // Micro-niche routes (soaring / forecast-confidence / air-quality-history) are gated far harder
   // than the other secondary routes — only genuine top cities (pop >= MICRO_NICHE_MIN_POP) — so the
   // sitemap mirrors their page-level microNicheRobots gate and crawl budget stays on the strong
@@ -406,7 +410,13 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // Variants (internal, preserved): activity/faq/weather-history secondary pages + time-window
   // forecast variants (/weather/<city>/{tomorrow,weekend,14-days,hourly}).
   const variants: string[] = [];
-  for (const p of topCities) {
+  // STRICT, for the same reason as the forecast variants above: these four are the SECOND page a
+  // place gets, not its first. An FAQ, a hiking-score, a 30-year history and a 45-day outlook for a
+  // 300-person village are four more template pages behind a forecast nobody arrives at from
+  // search — ~44,700 places per family below the 50k floor the admin-seat exemption waived,
+  // ~178,800 URLs across the four. The village keeps its /weather page, and these four stay
+  // reachable through it and on-demand ISR; they just stop spending sitemap crawl budget.
+  for (const p of topCitiesStrict) {
     variants.push(p.replace("/weather/", "/outdoor-weather/"));
     variants.push(p.replace("/weather/", "/faq/"));
     variants.push(p.replace("/weather/", "/weather-history/"));

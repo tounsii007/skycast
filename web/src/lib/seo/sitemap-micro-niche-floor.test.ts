@@ -69,13 +69,13 @@ describe("micro-niche sitemap families mirror their own page gate", () => {
     expect(micro.length, "no call at the micro-niche floor").toBeGreaterThan(0);
     for (const c of micro) expect(c.strict, "micro-niche floor must drop the admin-seat exemption").toBe(true);
 
-    // Two calls share the 50,000 floor and are told apart by their cap: the secondary verticals
-    // ask with 100,000, the forecast variants with 500,000.
+    // The secondary floor is asked BOTH ways, and which family gets which is the whole policy:
+    // the exemption survives where a page is the first one a place has, and is dropped where the
+    // page is a second, third or fourth. Pinning the call shapes here is what stops one of the two
+    // from quietly disappearing; the families themselves are checked below.
     const secondary = calls.filter((c) => c.minPop === SECONDARY_CITY_MIN_POP && c.cap === 100_000);
-    expect(secondary.length, "no call at the secondary floor").toBeGreaterThan(0);
-    // The 50k floor KEEPS the exemption on purpose — a provincial capital earns its page whatever
-    // the census says, and cityIndexRobots agrees. Flipping it here would silently drop them.
-    for (const c of secondary) expect(c.strict, "secondary floor must keep the admin-seat exemption").toBe(false);
+    expect(secondary.some((c) => !c.strict), "the loose secondary predicate is gone").toBe(true);
+    expect(secondary.some((c) => c.strict), "the strict secondary predicate is gone").toBe(true);
 
     // The FORECAST VARIANTS do not. A district capital earns its forecast page; it does not earn
     // four more URLs for tomorrow/weekend/14-days/hourly, which its own city page already shows.
@@ -91,6 +91,15 @@ describe("micro-niche sitemap families mirror their own page gate", () => {
     expect(variants).toContain(`${BIG_CITY}/tomorrow`);
     expect(variants, "an admin seat below 50k must not get four more near-duplicate URLs")
       .not.toContain(`${ADMIN_SEAT}/tomorrow`);
+  });
+
+  it("holds faq / outdoor / history / long-range to the same floor", async () => {
+    const variants = await pathsOf("variants");
+    for (const fam of ["faq", "outdoor-weather", "weather-history", "long-range-forecast"]) {
+      expect(variants, `${fam} lost its big city`).toContain(BIG_CITY.replace("/weather/", `/${fam}/`));
+      expect(variants, `${fam} still lists a sub-floor admin seat`)
+        .not.toContain(ADMIN_SEAT.replace("/weather/", `/${fam}/`));
+    }
   });
 
   it.each(MICRO_FAMILIES)("%s lists only cities above the micro floor", async (family) => {
