@@ -12,6 +12,8 @@ import {
   cityProfileHeading,
 } from "./city-desc-overrides";
 import { TRANSLATION_LANGS } from "./i18n-seo";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
 const CJK = new Set(["ja", "zh", "ko"]);
 const ALL = ["en", ...TRANSLATION_LANGS];
@@ -23,6 +25,23 @@ function placeOf(key: string) {
 }
 
 describe("city profiles (city-desc-overrides)", () => {
+  // Batches 07 and 08 shipped as files nobody imported: 107 city profiles in 34 languages sat
+  // in the tree as dead code, and every other guard here passed because it only ever sees what
+  // BATCHES lists. Count the files on disk instead.
+  it("imports every batch file that exists on disk", () => {
+    const dir = join(__dirname, "city-desc-overrides");
+    const onDisk = readdirSync(dir)
+      .filter((f) => /^batch-\d+\.ts$/.test(f))
+      .map((f) => f.slice("batch-".length, -".ts".length));
+    expect(onDisk.length).toBeGreaterThan(0);
+    const src = readFileSync(join(__dirname, "city-desc-overrides.ts"), "utf8");
+    const listed = src.slice(src.indexOf("BATCHES"));
+    const wired = onDisk.filter(
+      (nn) => src.includes(`from "./city-desc-overrides/batch-${nn}"`) && listed.includes(`batch${nn}`),
+    );
+    expect(wired).toEqual(onDisk);
+  });
+
   it("keys are <cc>/<slug> in lower case, and every key resolves through the lookup", () => {
     for (const key of CITY_DESC_OVERRIDE_KEYS) {
       expect(key, key).toMatch(/^[a-z]{2}\/[a-z0-9]+(?:-[a-z0-9]+)*$/);
