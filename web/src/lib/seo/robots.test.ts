@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { seoRobots, cityDataRobots, cityIndexRobots, microNicheRobots, SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP, primaryCityRobots, citySecondaryIndexable } from "./robots";
+import { seoRobots, cityDataRobots, cityIndexRobots, microNicheRobots, SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP, primaryCityRobots, citySecondaryIndexable, isNumberedDistrictSlug } from "./robots";
 import { PRIMARY_CITY_MIN_POP } from "./place-format";
 
 describe("seoRobots — population-aware noindex gate", () => {
@@ -178,6 +178,42 @@ describe("generic district labels are not places", () => {
     // District Heights (MD) and Districtville are settlements, not positional labels.
     expect(cityIndexRobots(d({ slug: "district-heights", pop: 60000 }))).toBeUndefined();
     expect(cityIndexRobots(d({ slug: "sectorul-agricol-ilfov", pop: 60000 }))).toBeUndefined();
+  });
+
+  it("catches a NUMBERED label even without a feature code — the bare-slug routes have none", () => {
+    // /resolve-place carries no feature_code, so /best-time-to-visit/sector-3 was indexable while
+    // the identical slug was noindexed on every country/city route (measured 06.09.2026).
+    expect(cityIndexRobots({ pop: 385439, slug: "sector-3" })).toEqual({ index: false, follow: true });
+    expect(cityIndexRobots({ pop: 227746, slug: "15e-arrondissement" })).toEqual({ index: false, follow: true });
+  });
+
+  it("still needs the feature code for a NAMED label — those are real town names", () => {
+    // Ciudad Vieja (Guatemala) and Old Town (Maine) are settlements; without PPLX they stay.
+    expect(cityIndexRobots({ pop: 60000, slug: "ciudad-vieja" })).toBeUndefined();
+    expect(cityIndexRobots({ pop: 60000, slug: "old-town" })).toBeUndefined();
+  });
+
+  it("requires a digit, so a place literally called Sector keeps its page", () => {
+    // /weather/india/sector is a real settlement and answered indexable in the same sweep.
+    expect(isNumberedDistrictSlug("sector")).toBe(false);
+    expect(isNumberedDistrictSlug("district")).toBe(false);
+    expect(isNumberedDistrictSlug("sector-3")).toBe(true);
+    expect(isNumberedDistrictSlug("13e-arrondissement")).toBe(true);
+    // Anchored at both ends: the qualified form is a real query and must not match.
+    expect(isNumberedDistrictSlug("paris-13e-arrondissement")).toBe(false);
+  });
+});
+
+describe("microNicheRobots — the district rule reaches this family too", () => {
+  it("noindexes a numbered district that clears the 300k floor", () => {
+    // Bucharest Sector 3 (385,439) and Sector 6 (371,060) cleared MICRO_NICHE_MIN_POP and were
+    // the only indexable district pages left on the site (measured 06.09.2026, 6 URLs).
+    expect(microNicheRobots({ pop: 385_439, slug: "sector-3" }, true)).toEqual({ index: false, follow: true });
+    expect(microNicheRobots({ pop: 371_060, slug: "sector-6", featureCode: "PPLX" }, true)).toEqual({ index: false, follow: true });
+  });
+
+  it("leaves an ordinary top city untouched", () => {
+    expect(microNicheRobots({ pop: 385_439, slug: "bucuresti" }, true)).toBeUndefined();
   });
 });
 

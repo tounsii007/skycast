@@ -7,6 +7,9 @@ import { outdoorHubStr, hasOutdoorHubLocale } from "@/lib/seo/outdoor-hub-locale
 import { trailLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ViewMyPlace } from "@/components/seo/ViewMyPlace";
 import { AdInArticle } from "@/components/ads";
+import { GUIDE_DATA } from "@/components/seo/ActivityGuide";
+import { ACTIVITY_GUIDE_TEMPLATES } from "@/lib/seo/activity-guide-locales";
+import type { Activity } from "@/lib/seo/activity-score";
 
 /**
  * ── /outdoor-weather — the family had no page saying what it is ────────────────────────────
@@ -22,13 +25,30 @@ import { AdInArticle } from "@/components/ads";
  */
 
 /** The five activities, each with the worldwide ranking that owns it. */
-const ACTIVITIES: Array<{ key: string; path: string }> = [
+const ACTIVITIES: Array<{ key: Activity; path: string }> = [
   { key: "hiking", path: "/best-weather-for-hiking" },
   { key: "running", path: "/best-weather-for-running" },
   { key: "cycling", path: "/best-weather-for-cycling" },
   { key: "camping", path: "/best-weather-for-camping" },
   { key: "grilling", path: "/best-weather-for-grilling" },
 ];
+
+/**
+ * ── Why this hub carries prose at all ────────────────────────────────────────────────────────
+ *
+ * Measured 06.09.2026 over the whole sitemap: `/outdoor-weather` rendered 51 content words — an
+ * H1, one meta-description-length sentence and five bare chips. It was the thinnest page in the
+ * `core` chunk by a wide margin and, as the parent of five worldwide rankings and ~57k per-city
+ * pages, the one with the least excuse for it.
+ *
+ * NOT ONE NEW STRING WAS TRANSLATED FOR THIS. Everything below already ships natively in all 34
+ * languages: the activity names are `outdoor.act.*`, and the ideal band, the dominant factor and
+ * the per-activity reasoning come from ACTIVITY_GUIDE_TEMPLATES / GUIDE_DATA — the same data that
+ * makes each /best-weather-for-<activity> page distinct, and which is aligned to the real weights
+ * in activity-score.ts. So the hub says something true and different about each of its five
+ * children instead of listing their names, and it says it in the reader's language.
+ */
+const sub = (t: string, v: Record<string, string>) => (t ?? "").replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
 
 export function outdoorHubMetadata(lang: PageLang): Metadata {
   const title = outdoorHubStr(lang, "hubMetaTitle");
@@ -58,6 +78,9 @@ export function OutdoorHubView({ lang }: { lang: PageLang }) {
   const title = outdoorHubStr(lang, "hubMetaTitle");
   const description = outdoorHubStr(lang, "hubMetaDesc");
   const crumb = ps(lang, "outdoor.crumb");
+  // Falls back to English per LANGUAGE, exactly as ActivityGuide does — a half-translated card
+  // is worse than an English one.
+  const G = ACTIVITY_GUIDE_TEMPLATES[lang] ?? ACTIVITY_GUIDE_TEMPLATES.en;
 
   const items = ACTIVITIES.map((a) => ({ name: ps(lang, `outdoor.act.${a.key}`), url: a.path }));
   const ld = jsonLdScript([
@@ -84,18 +107,30 @@ export function OutdoorHubView({ lang }: { lang: PageLang }) {
         <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{description}</p>
       </header>
 
-      <ul className="flex flex-wrap gap-1.5 suggest-row">
-        {ACTIVITIES.map((a) => (
-          <li key={a.key}>
-            <Link
-              href={`${prefix}${a.path}`}
-              className="chip"
-            >
-              {ps(lang, `outdoor.act.${a.key}`)}
-            </Link>
-          </li>
-        ))}
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {ACTIVITIES.map((a) => {
+          const act = ps(lang, `outdoor.act.${a.key}`);
+          const d = GUIDE_DATA[a.key];
+          const band = { lo: String(d.lo), hi: String(d.hi) };
+          return (
+            <li key={a.key} className="rounded-3xl glass p-4 space-y-1.5">
+              <h2 className="text-sm font-semibold text-ink">
+                <Link href={`${prefix}${a.path}`} className="transition hover:text-brand">{act}</Link>
+              </h2>
+              <p className="text-sm leading-relaxed text-ink-soft">
+                {sub(G.lead, { act, ...band, factor: G[`f.${d.dominant}`] ?? d.dominant })}
+              </p>
+              {G[`nuance.${a.key}`] && (
+                <p className="text-sm leading-relaxed text-ink-dim">{G[`nuance.${a.key}`]}</p>
+              )}
+            </li>
+          );
+        })}
       </ul>
+
+      <p className="max-w-3xl text-xs leading-relaxed text-ink-dim">
+        {sub(G.method, { act: crumb.toLocaleLowerCase(BCP47[lang]) })}
+      </p>
 
       {/* The visitor&apos;s own town. Client-rendered on purpose: the target is per-visitor and,
           below the population gate, noindex — so it must not become an SSR crawl path. */}

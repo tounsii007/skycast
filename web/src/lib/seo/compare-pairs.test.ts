@@ -138,6 +138,16 @@ describe("comparePairSlugs (indexable compare set)", () => {
       expect(pairs, `showcase ${showcase} emitted`).toContain(showcase);
     }
   });
+
+  // The CURATED builder is a second generator and had its own copy of this bug: it emitted the
+  // alphabetical form unconditionally, so /weather-compare/doha-vs-dubai went into compare-picks
+  // while the page canonicalises it to dubai-vs-doha and noindexes it (found live 06.09.2026).
+  it("the curated builder emits the showcase form too, never its alphabetical twin", async () => {
+    const curated = await curatedComparePairs();
+    for (const twin of Object.keys(SHOWCASE_CANONICAL)) {
+      expect(curated, `curated must not carry the twin ${twin}`).not.toContain(twin);
+    }
+  }, 120_000);
 });
 
 // ── The live-data gate on the SITEMAP list ──────────────────────────────────────────────────

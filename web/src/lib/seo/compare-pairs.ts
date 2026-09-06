@@ -521,7 +521,13 @@ export async function curatedComparePairs(): Promise<string[]> {
     seen.add(k);
     degree.set(a, deg(a) + 1);
     degree.set(b, deg(b) + 1);
-    out.push(comparePairSlug(a, b));
+    // A showcase pair is stored in its ESTABLISHED order, not the alphabetical one, and the page
+    // noindexes the alphabetical twin and canonicalises it onto the showcase URL. Emitting the
+    // bare form here therefore put a noindex, non-self-canonical URL in the sitemap:
+    // /weather-compare/doha-vs-dubai → dubai-vs-doha, found live 06.09.2026 in compare-picks-5.
+    // buildComparePairSlugs already skips these by key; this builder is the one that did not.
+    const bare = comparePairSlug(a, b);
+    out.push(SHOWCASE_CANONICAL[bare] ?? bare);
   };
 
   // Home market × destination. Two things happen here that did not before.

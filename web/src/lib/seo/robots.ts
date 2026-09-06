@@ -70,6 +70,27 @@ const GENERIC_DISTRICT_SLUGS = new Set([
 const BARE_DISTRICT_RE =
   /^(?:\d+(?:e|er|a|o)?-)?(?:arrondissement|stadtbezirk|bezirk|ortsbezirk|municipio|distrito|distrikt|sector|district|circoscrizione|quartier)(?:-\d+)?$/;
 
+/**
+ * The half of the rule that is safe to judge from the SLUG ALONE, without the feature code.
+ *
+ * `isGenericDistrictName` needs PPLX because the NAMED labels are ambiguous: "Ciudad Vieja" is a
+ * real Guatemalan town, "Old Town" a town in Maine, "Nordstadt" a place in Germany. A NUMBERED
+ * one is not: nobody's home town is called "13e Arrondissement".
+ *
+ * Measured 06.09.2026 over the whole sitemap (all 504 URLs whose slug matches either half were
+ * fetched): of the 443 numbered ones, 434 answered `noindex` and the nine that did not were the
+ * three micro-niche routes plus /best-time-to-visit, which is precisely the gap this predicate
+ * exists to close — plus /weather/india/sector, a genuine place literally called Sector. Hence
+ * the digit requirement: it is what separates "Sector 3, Bucharest" from a place named Sector.
+ *
+ * Use this ONLY where the feature code is not on the object (routes that resolve a bare slug via
+ * `/resolve-place`, whose DTO carries no feature_code). Everywhere the code IS available,
+ * `isGenericDistrictName` is the stronger test and stays the one to call.
+ */
+export function isNumberedDistrictSlug(slug?: string): boolean {
+  return !!slug && /\d/.test(slug) && BARE_DISTRICT_RE.test(slug);
+}
+
 /** A positional district label rather than a place name — see GENERIC_DISTRICT_SLUGS. */
 export function isGenericDistrictName(city: { slug?: string; featureCode?: string }): boolean {
   if (city.featureCode !== "PPLX" || !city.slug) return false;
@@ -83,7 +104,13 @@ export function cityIndexRobots(
   // A positional district label ("Innenstadt", "Stadtmitte") is judged FIRST, ahead of the
   // admin-seat exemption below: some of them carry six-figure populations — that is the city
   // centre's population — and would otherwise sail through every value check.
-  if (isGenericDistrictName(city)) return { index: false, follow: true };
+  //
+  // The second test is not redundant. Routes that resolve a BARE slug go through
+  // `/resolve-place`, whose DTO carries no feature_code, so `isGenericDistrictName` cannot fire
+  // there and /best-time-to-visit/sector-3 stayed indexable (measured 06.09.2026) while the same
+  // slug was noindexed on every route that resolves country+city. A numbered label needs no
+  // feature code to be recognised — see isNumberedDistrictSlug.
+  if (isGenericDistrictName(city) || isNumberedDistrictSlug(city.slug)) return { index: false, follow: true };
   // An administrative seat clears the floor by STATUS, and must be judged BEFORE the value score:
   // that score is driven by population, and GeoNames records none at all for 12,048 district
   // capitals, so every one of them lands in tier D and would be dropped here — despite carrying
@@ -152,7 +179,7 @@ export function primaryCityRobots(
 export const MICRO_NICHE_MIN_POP = 300_000;
 
 export function microNicheRobots(
-  city: { pop: number; shadowed?: boolean },
+  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string },
   hasData: boolean,
   /**
    * The language the page renders in. English uses MICRO_NICHE_MIN_POP; every localized twin
@@ -172,6 +199,13 @@ export function microNicheRobots(
    */
   lang = "en",
 ): Metadata["robots"] {
+  // A positional district label is judged FIRST, exactly as in cityIndexRobots. This route family
+  // used to skip the test entirely, and because it gates on population alone, Bucharest's Sector 3
+  // and Sector 6 (385k / 371k) sailed straight through it: measured 06.09.2026, six indexable
+  // "Sector N" pages across soaring-weather / forecast-confidence / air-quality-history while the
+  // identical slug was correctly noindexed on all thirteen other per-city families. A higher floor
+  // is not a substitute for the rule — it is a different rule, and these slugs clear it.
+  if (isGenericDistrictName(city) || isNumberedDistrictSlug(city.slug)) return { index: false, follow: true };
   if (city.shadowed || !(city.pop >= MICRO_NICHE_MIN_POP)) return { index: false, follow: true };
   if (lang !== "en" && !(city.pop >= LOCALIZED_SECONDARY_MIN_POP)) return { index: false, follow: true };
   return hasData ? undefined : { index: false, follow: true };

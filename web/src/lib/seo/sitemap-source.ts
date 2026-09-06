@@ -13,7 +13,7 @@ import {
   shadowedCityPaths,
 } from "@/lib/db/seo";
 import { cityPath, citySlug, REGION_HUB_MIN_CITIES } from "@/lib/seo/place-format";
-import { SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP, LOCALIZED_SECONDARY_MIN_POP } from "@/lib/seo/robots";
+import { SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP, LOCALIZED_SECONDARY_MIN_POP, citySecondaryIndexable } from "@/lib/seo/robots";
 import { isPollenCoverage } from "@/lib/pollen-region";
 import { surfCoveragePaths } from "@/lib/seo/surf-coverage";
 import { allAirportPaths } from "@/lib/seo/airports";
@@ -363,8 +363,18 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // The editorial climate/travel/pollen lists share the same secondary-city floor as their
   // page-level robots. Keep the filter explicit even though topWorldCities is population-sorted:
   // a sparse dataset or test fixture must never leak a sub-threshold URL into the sitemap.
+  // The floor stays explicit (a sparse dataset must never leak a sub-threshold URL), but the rest
+  // of the question — is this row's page allowed to be indexed? — is no longer re-implemented
+  // here. citySecondaryIndexable IS the gate those pages run, and topWorldCities hands back whole
+  // rows (feature_code included), so this list can simply ask it.
+  //
+  // What the hand-rolled `!c.shadowed && pop >= floor` version could not see: the district rule.
+  // Bucharest's Sector 3 and Sector 6 clear 50k five times over and are not shadowed, so every
+  // editorial vertical listed them — /pollen/romania/sector-3, /climate/sector-6,
+  // /climate-risk/…, /flood-risk/…, /best-time-to-visit/… — and every one of those pages answers
+  // noindex (verified live 06.09.2026, both sectors, all five verticals).
   const editorialCities = (await topWorldCities(2000)).filter((c) =>
-    !c.shadowed && Number.isFinite(c.pop) && c.pop >= SECONDARY_CITY_MIN_POP
+    Number.isFinite(c.pop) && c.pop >= SECONDARY_CITY_MIN_POP && citySecondaryIndexable(c)
   );
   // Same localized floor, expressed in the slug shape the editorial verticals use. Derive the slug
   // exactly as the /climate + /climate-risk + /best-time loop below does (DB canonical slug first,

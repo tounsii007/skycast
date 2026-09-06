@@ -340,4 +340,53 @@ class PlaceRepositoryIT {
             assertThat(p.get().pop()).as(path).isGreaterThanOrEqualTo(floor);
         }
     }
+
+    /**
+     * THE INVARIANT THIS QUERY EXISTS TO KEEP: every path it emits must lead back to the row it
+     * was built from. It did not. Measured live 06.09.2026 by fetching the sitemap: 52 of 7,560
+     * sampled URLs named a different page as their canonical, and the pattern behind them is one
+     * mechanism — a small place whose canonical slug is a bigger place's alternate name loses the
+     * country-scoped lookup and the sitemap advertised the loser's URL anyway.
+     *
+     * This walks the tail of the list (the smallest places, where the collision lives) rather than
+     * the head, and asserts the round trip that the sitemap silently assumed.
+     */
+    @Test
+    void everyEmittedPathResolvesBackToTheRowItWasBuiltFrom() {
+        List<String> paths = repo.cityPathsAbovePop(50_000, 100_000, false);
+        assertThat(paths).isNotEmpty();
+
+        for (String path : paths.subList(Math.max(0, paths.size() - 300), paths.size())) {
+            String[] seg = path.split("/");          // ["", "weather", country, slug]
+            Optional<PlaceDto> p = repo.resolveCountryCity(seg[2], seg[3], null);
+            assertThat(p).as("%s must resolve at all", path).isPresent();
+            assertThat(p.get().slug())
+                    .as("%s is served by %s — the sitemap must not advertise it", path, p.get().name())
+                    .isEqualTo(seg[3]);
+            assertThat(p.get().shadowed())
+                    .as("%s resolves to a shadowed twin, whose canonical is the region URL", path)
+                    .isNotEqualTo(Boolean.TRUE);
+        }
+    }
+
+    /**
+     * Positional district labels ("Sector 3", "15e Arrondissement") are noindex on every per-city
+     * page and were in the sitemap regardless: 504 such URLs, 478 of them noindex, measured
+     * 06.09.2026. The name half of the rule needs PPLX in BOTH directions — dropping it would take
+     * Ciudad Vieja (a real Guatemalan town) with it, which the same sweep found indexable.
+     */
+    @Test
+    void positionalDistrictLabelsAreNotAdvertised() {
+        List<String> paths = repo.cityPathsAbovePop(50_000, 100_000, false);
+
+        assertThat(paths).doesNotContain("/weather/romania/sector-3", "/weather/romania/sector-6");
+        assertThat(paths).noneMatch(p -> p.matches(".*/(sector|district|arrondissement|stadtbezirk)-\\d+$"));
+        assertThat(paths).noneMatch(p -> p.matches(".*/\\d+(e|er|a|o)?-arrondissement$"));
+
+        // The qualified form is a real query and stays.
+        Optional<PlaceDto> qualified = repo.resolveCountryCity("france", "paris-13e-arrondissement", null);
+        if (qualified.isPresent() && qualified.get().pop() >= 50_000) {
+            assertThat(paths).contains("/weather/france/paris-13e-arrondissement");
+        }
+    }
 }

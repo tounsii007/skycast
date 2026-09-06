@@ -496,6 +496,76 @@ public class PlaceRepository {
             " AND NOT EXISTS (SELECT 1 FROM places p2 WHERE p2.country_code = p.country_code"
                     + " AND p2.slug = p.slug AND NOT p2.is_shadowed AND " + ELIGIBLE_P2 + " AND p2.id < p.id)";
 
+    /**
+     * Positional district labels that are not place names. Mirrors robots.ts
+     * (GENERIC_DISTRICT_SLUGS + BARE_DISTRICT_RE + the PPLX requirement) — the page-level gate
+     * these rows already fail.
+     *
+     * Why the SITEMAP has to know a rule the PAGE already applies: the page answers `noindex` and
+     * the sitemap kept advertising the URL anyway. Measured 06.09.2026 by fetching every one of
+     * them: 504 sitemap URLs carry such a slug, 478 answer `noindex`. They are the largest single
+     * class of "Submitted URL marked noindex" the property can produce, and they are entirely
+     * predictable from two columns — which is what makes them the sitemap's business and not the
+     * data's. (Contrast the projection-dependent gates, which genuinely cannot be predicted; see
+     * lib/seo/sitemap-gate.ts on that split.)
+     *
+     * PPLX is load-bearing in BOTH directions. Without it "Ciudad Vieja" (a real Guatemalan town),
+     * "Old Town" (Maine) and "Nordstadt" (Germany) would be dropped — all three verified indexable
+     * in the same sweep. With it, Manhattan-style sections keep their pages because the NAME list
+     * stays short and explicit.
+     */
+    private static final String DISTRICT_NAMES =
+            "('innenstadt','altstadt','stadtmitte','zentrum','nordstadt','sudstadt','weststadt',"
+            + "'oststadt','neustadt-nord','neustadt-sud','downtown','city-centre','old-town',"
+            + "'centre-ville','vieille-ville','centro-storico','ciudad-vieja')";
+    private static final String DISTRICT_ORDINAL_RE =
+            "^(\\d+(e|er|a|o)?-)?(arrondissement|stadtbezirk|bezirk|ortsbezirk|municipio|distrito|"
+            + "distrikt|sector|district|circoscrizione|quartier)(-\\d+)?$";
+    private static final String NOT_DISTRICT_P =
+            " AND NOT (p.feature_code = 'PPLX' AND (p.slug IN " + DISTRICT_NAMES
+                    + " OR p.slug ~ '" + DISTRICT_ORDINAL_RE + "'))";
+
+    /**
+     * Does the two-level URL built from this row lead BACK to this row?
+     *
+     * A sitemap entry is a promise that the URL is the canonical address of the page behind it.
+     * `'/weather/' || c.slug || '/' || p.slug` is assembled from the row and never checked against
+     * the lookup that will actually serve it — and {@link #resolveCountryCity} does not rank rows
+     * the way this query does. Its order is `prio, population DESC`, where prio 1 is an exact slug
+     * hit on a place of at least {@link #SLUG_TRUMPS_ALIAS_POP} and prio 2 is every remaining exact
+     * slug hit TOGETHER WITH every {@code place_aliases} hit. So a small place whose canonical slug
+     * happens to be a bigger place's alternate name loses its own URL.
+     *
+     * Measured live 06.09.2026 — each of these is a sitemap entry serving a different city:
+     *
+     *     /weather/yemen/sah              → Sanaa
+     *     /weather/united-states/linn     → Lynn
+     *     /weather/peru/huancaya          → Huancayo
+     *     /weather/united-states/old-town → Las Vegas
+     *     /weather/china/rongcheng        → Jieyang
+     *
+     * ~0.7% of the corpus, and each one hands whatever the advertised URL earns to a city that
+     * never asked for it. The alias ranking itself is right and stays (removing it broke 10,092
+     * exonym slugs — see SLUG_TRUMPS_ALIAS_POP); what is wrong is ADVERTISING the loser's URL.
+     *
+     * The loser is not orphaned by this. Its region-qualified URL
+     * `/weather/<country>/<region>/<slug>` resolves to it directly (resolveCountryCity queries
+     * region_slug FIRST) and canonical-city-path.ts already keeps that form as the canonical
+     * precisely when the short one resolves elsewhere. Whether it is also LISTED is the separate
+     * shadowed-twin question, which has its own population floor.
+     *
+     * Faithful to the ranking above, a row keeps its URL when no strictly more populous candidate
+     * exists — same-slug first (that covers a shadowed twin outranking its primary), then aliases,
+     * which prio 1 makes irrelevant at or above the threshold.
+     */
+    private static final String OWNS_BARE_URL_P =
+            " AND NOT EXISTS (SELECT 1 FROM places q WHERE q.country_code = p.country_code"
+                    + " AND q.slug = p.slug AND q.population > p.population)"
+            + " AND (p.population >= " + SLUG_TRUMPS_ALIAS_POP
+                    + " OR NOT EXISTS (SELECT 1 FROM place_aliases a JOIN places q2 ON q2.id = a.place_id"
+                    + " WHERE a.country_code = p.country_code AND a.alias_slug = p.slug"
+                    + " AND q2.population > p.population))";
+
     /** Every region-hub path (`/weather/<country>/<region>`) with ≥1 place. Mirrors allRegionPaths. */
     public List<String> allRegionPaths() {
         return jdbc.query(
@@ -563,7 +633,9 @@ public class PlaceRepository {
         return jdbc.query(
                 "SELECT '/weather/' || c.slug || '/' || p.slug AS path FROM places p"
                         + " JOIN countries c ON c.code = p.country_code"
-                        + " WHERE NOT p.is_shadowed AND " + eligible + " ORDER BY p.population DESC, p.id LIMIT ?",
+                        + " WHERE NOT p.is_shadowed AND " + eligible
+                        + NOT_DISTRICT_P + OWNS_BARE_URL_P
+                        + " ORDER BY p.population DESC, p.id LIMIT ?",
                 (rs, i) -> rs.getString("path"), minPop, cap);
     }
 
@@ -582,10 +654,22 @@ public class PlaceRepository {
                 (rs, i) -> rs.getString("path"), minPop);
     }
 
-    /** Count of distinct INDEXABLE city pages (primary, population >= floor). Mirrors indexableCityPathCount. */
+    /** Count of distinct INDEXABLE city pages (primary, population >= floor). Mirrors indexableCityPathCount.
+     *
+     *  COUNT, KEYSET AND BOUNDARIES MUST CARRY THE IDENTICAL PREDICATE. The boundaries are row
+     *  numbers over this same ordering and the keyset page simply takes `chunkSize` rows after a
+     *  cursor — so a filter present in one and missing in another does not just miscount, it makes
+     *  a page overrun its boundary and repeat rows the next chunk also emits.
+     *
+     *  That is why {@link #OWNS_BARE_URL_P} is deliberately NOT here. It belongs (it would remove
+     *  the ~0.5% of /weather URLs that serve a different city — measured 4 of 792 sampled on
+     *  06.09.2026), but this trio includes a window function over the whole eligible set, its cold
+     *  run already sits inside the bulk timeout, and an empty `cities` category is a far worse
+     *  outcome than the URLs it would remove. The cheap half ships here; the alias half wants a
+     *  precomputed column (like country_anchors) rather than two correlated sub-queries per row. */
     public long indexableCityPathCount(long floor) {
         Long n = jdbc.queryForObject(
-                "SELECT count(*) FROM places p WHERE NOT p.is_shadowed AND " + ELIGIBLE_P + DEDUP,
+                "SELECT count(*) FROM places p WHERE NOT p.is_shadowed AND " + ELIGIBLE_P + NOT_DISTRICT_P + DEDUP,
                 Long.class, floor, floor);
         return n == null ? 0 : n;
     }
@@ -595,7 +679,7 @@ public class PlaceRepository {
     public CityPage indexableCityPathsAfter(CityCursor cursor, int limit, long floor) {
         String sql = "SELECT '/weather/' || c.slug || '/' || p.slug AS path, p.population AS pop, p.id AS id"
                 + " FROM places p JOIN countries c ON c.code = p.country_code"
-                + " WHERE NOT p.is_shadowed AND " + ELIGIBLE_P
+                + " WHERE NOT p.is_shadowed AND " + ELIGIBLE_P + NOT_DISTRICT_P
                 + (cursor != null ? " AND (p.population < ? OR (p.population = ? AND p.id > ?))" : "")
                 + DEDUP
                 + " ORDER BY p.population DESC, p.id LIMIT ?";
@@ -622,7 +706,7 @@ public class PlaceRepository {
         return boundaryCache.computeIfAbsent(chunkSize + ":" + floor, k -> jdbc.query(
                 "SELECT population, id FROM ("
                         + "  SELECT p.population, p.id, row_number() OVER (ORDER BY p.population DESC, p.id) AS rn"
-                        + "    FROM places p WHERE NOT p.is_shadowed AND " + ELIGIBLE_P + DEDUP
+                        + "    FROM places p WHERE NOT p.is_shadowed AND " + ELIGIBLE_P + NOT_DISTRICT_P + DEDUP
                         + " ) t WHERE rn % ? = 0 ORDER BY rn",
                 (rs, i) -> new CityCursor(rs.getLong("population"), rs.getLong("id")),
                 floor, floor, chunkSize));
