@@ -56433,7 +56433,7 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "feldberg": "Kara Ormanın en yüksek dağı.",
     "fitz-roy": "El Chalténin üzerinde yükselen sivri Patagonya kulesi.",
     "fuji": "Japonya'nın kutsal, neredeyse kusursuz volkanik konisi.",
-    "gaizinkalns": "Letonya'nın en yüksek tepesi, Madonaya yakın Vidzeme Yaylasından hafifçe yükselir.",
+    "gaizinkalns": "Letonya'nın en yüksek tepesi, Madonaya yakın Vidzeme Yaylası’ndan hafifçe yükselir.",
     "galdhopiggen": "Kuzey Avrupa'nın en yüksek dağı, Jotunheimende.",
     "gangkhar-puensum": "Dünyanın tırmanılmamış en yüksek dağı ve Butanın en yüksek noktası.",
     "gannett-peak": "Wyomingin en yüksek zirvesi, Wind River Sıradağı'nın derinliklerinde uzak, buzullarla kaplı bir doruk.",

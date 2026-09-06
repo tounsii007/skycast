@@ -461,7 +461,14 @@ describe("localisation typography", () => {
         if (lang !== "tr") continue;
         let m: RegExpExecArray | null;
         while ((m = rw.exec(text))) { const k = `${m[1]}|${m[2]}`; withA.set(k, (withA.get(k) ?? 0) + 1); }
-        while ((m = rn.exec(text))) { const k = `${m[1]}|${m[2]}`; without.set(k, (without.get(k) ?? 0) + 1); }
+        while ((m = rn.exec(text))) {
+          // A capital at the start of a sentence says nothing about whether the word is a
+          // proper noun: "Vadinin biçimi…" (the valley's shape) is correct Turkish and must
+          // not be read as a missing apostrophe on a name. Only mid-sentence capitals count.
+          if (/(?:^|[.!?:][»”“'")\]]?\s*|[«„“”'"(\[]\s*)$/u.test(text.slice(0, m.index))) continue;
+          const k = `${m[1]}|${m[2]}`;
+          without.set(k, (without.get(k) ?? 0) + 1);
+        }
       }
     }
     const bad: string[] = [];
