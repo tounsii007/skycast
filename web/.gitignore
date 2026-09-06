@@ -98,3 +98,6 @@ next-env.d.ts
 /scripts/SE.zip
 /scripts/??.txt
 /scripts/??.zip
+
+# Resume cache of scripts/gen-surf-coverage.mjs — derived state, regenerated on demand.
+/src/lib/seo/surf-coverage-data.ts.cache.tsv

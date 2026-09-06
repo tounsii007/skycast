@@ -2,7 +2,8 @@
 // LIVE-MEASURED: each city's /surf-weather page was fetched on 2026-08-21 and its robots meta
 // recorded, so this file locks the predicate against reality rather than against intuition.
 import { describe, it, expect } from "vitest";
-import { isSurfCoverage, coastalReferenceCount, COASTAL_RADIUS_KM } from "./surf-coverage";
+import { isSurfCoverage, coastalReferenceCount, COASTAL_RADIUS_KM, surfCoveragePaths } from "./surf-coverage";
+import { NEARBY_POOL } from "@/lib/nearby-pool";
 
 /** Cities whose /surf-weather page is INDEXABLE live (no robots meta → indexable). */
 const COASTAL: [string, number, number][] = [
@@ -96,6 +97,24 @@ describe("surf coverage — coastal proximity", () => {
     // still mostly right; widening past it buys recall at roughly one wasted URL per won one.
     expect(COASTAL_RADIUS_KM).toBeGreaterThanOrEqual(20);
     expect(COASTAL_RADIUS_KM).toBeLessThanOrEqual(40);
+  });
+
+  it("the LIST is the measurement, not the radius — the two must not agree", () => {
+    // The whole point of the 06.09.2026 change: within the window the distance test says yes to
+    // 1,652 cities and the probe said yes to 1,344. If these ever coincide, something has quietly
+    // put the proxy back in charge of the sitemap.
+    const listed = surfCoveragePaths();
+    expect(listed.size).toBeGreaterThan(1_000);
+    expect(listed.size).toBeLessThan(NEARBY_POOL.filter((c) => c.pop >= 50_000 && isSurfCoverage(c.lat, c.lon)).length);
+
+    // The 282 the radius could not separate. Each was fetched and answered `noindex`.
+    for (const p of ["/weather/japan/chofu", "/weather/taiwan/shulin", "/weather/thailand/trang", "/weather/south-africa/kraaifontein"]) {
+      expect(listed.has(p), `${p} has no sea state and must not be listed`).toBe(false);
+    }
+    // …and cities that do have it stay.
+    for (const p of ["/weather/portugal/lisbon", "/weather/australia/sydney"]) {
+      expect(listed.has(p), `${p} has sea state and must stay`).toBe(true);
+    }
   });
 
   it("treats equivalent longitudes across the antimeridian identically", () => {
