@@ -20,7 +20,7 @@ import { allAirportPaths } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs, vacationSlugs } from "@/lib/seo/curated";
 import { surfSpotSlugs } from "@/lib/seo/surf-spots";
 import { hasSurfSpotLocale } from "@/lib/seo/surfspot-i18n";
-import { sitemapComparePairs, curatedComparePairs } from "@/lib/seo/compare-pairs";
+import { sitemapComparePairs, sitemapCuratedComparePairs } from "@/lib/seo/compare-pairs";
 import { liveEventSlugs } from "@/lib/seo/events";
 import { eventContinentParams, eventCountryParams } from "@/lib/seo/event-region";
 import { FORECAST_VARIANTS, VARIANT_MIN_POP } from "@/lib/seo/forecast-variant";
@@ -548,8 +548,12 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // Search Console tracks these high-intent pages separately from the generic compare pool.
   // EXCLUDE any pair already in the generic `compare` slice so no /compare URL is listed
   // in two sitemap files (no duplicate place mention).
+  // sitemapCuratedComparePairs, not curatedComparePairs: the curated half was the one going in
+  // WITHOUT the live-data filter the generic half has had all along, so every curated pair whose
+  // city has no brief was advertised while its page answered noindex — all 97 pairs carrying
+  // `schaan` (Liechtenstein), measured 06.09.2026.
   const compareSet = new Set(compare);
-  const comparePicks = (await curatedComparePairs())
+  const comparePicks = (await sitemapCuratedComparePairs())
     .map((pair) => `/weather-compare/${pair}`)
     .filter((u) => !compareSet.has(u));
 

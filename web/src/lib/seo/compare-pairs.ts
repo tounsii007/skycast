@@ -685,6 +685,25 @@ export async function sitemapComparePairs(): Promise<string[]> {
   return await pairsWithLiveData(await budgetedComparePairs());
 }
 
+/**
+ * The same list for the CURATED half, and the same filter — which it was missing.
+ *
+ * `sitemapComparePairs` has run the live probe since it was written, but the curated picks went
+ * into the sitemap straight from `curatedComparePairs()`. The page runs the probe either way
+ * (compareDataAvailable in CompareDetailView), so the two disagreed for every curated pair whose
+ * city has no brief: measured live 06.09.2026, all 97 pairs carrying `schaan` (Liechtenstein) are
+ * self-canonical, `noindex, follow` — and all 97 were in compare-picks.
+ *
+ * Fixing the ONE city would have been the smaller change and the wrong one: the asymmetry is what
+ * produced them, and it would produce the next one the same way. `pairsWithLiveData` probes
+ * distinct SLUGS rather than pairs, so this costs one batched brief call over the curated corpus's
+ * cities, carries its own 30-minute revalidate, and keeps the MIN_PROBE_COVERAGE valve that stops
+ * an upstream 429 from emptying the category.
+ */
+export async function sitemapCuratedComparePairs(): Promise<string[]> {
+  return await pairsWithLiveData(await curatedComparePairs());
+}
+
 /** Is this compare slug part of the indexable set (→ allow indexing + in the sitemap)? */
 export async function isIndexableComparePair(slug: string): Promise<boolean> {
   const parts = slug.split("-vs-");

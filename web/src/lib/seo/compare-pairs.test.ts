@@ -35,6 +35,7 @@ import {
   comparePairSlugs,
   sitemapComparePairs,
   curatedComparePairs,
+  sitemapCuratedComparePairs,
   isIndexableComparePair,
   SHOWCASE_PAIRS,
   SHOWCASE_CANONICAL,
@@ -188,6 +189,33 @@ describe("sitemapComparePairs — live-data gate", () => {
     const all = await sitemapComparePairs();
     briefs.keep = 0.3; // 70% of the cities dark → coverage 30%, below the guard
     expect((await sitemapComparePairs()).length).toBe(all.length);
+    briefs.keep = 1;
+  }, 120_000);
+
+  // THE CURATED HALF RUNS THE SAME GATE. It did not until 06.09.2026, and the page never stopped
+  // running it (compareDataAvailable), so the two disagreed for every curated pair whose city has
+  // no brief: all 97 pairs carrying `schaan` (Liechtenstein) were self-canonical `noindex, follow`
+  // and all 97 sat in compare-picks. Fixing the one city would have left the asymmetry in place to
+  // produce the next one.
+  //
+  // WHAT THIS CAN AND CANNOT PIN. The fixture's curated corpus is EMPTY by construction — the
+  // curated tiers key off real slugs (berlin, mallorca, …) and this mock's world is city0…cityN —
+  // so the assertions below are structural: the advertised list is the curated corpus itself when
+  // every city has a brief, and never something else. The filter's behaviour is pinned by the three
+  // cases directly above; it is literally the same function on the same probe. What is NOT covered
+  // here is a curated corpus large enough to shrink, which needs a fixture with real place slugs.
+  it("advertises exactly the curated corpus while every city has a brief", async () => {
+    briefs.keep = 1;
+    const corpus = await curatedComparePairs();
+    expect(await sitemapCuratedComparePairs()).toEqual(corpus);
+    // Whatever the probe says, the result stays a subset of the corpus in its original order —
+    // the filter may only ever REMOVE.
+    for (const keep of [0, 0.3, 0.9]) {
+      briefs.keep = keep;
+      const listed = await sitemapCuratedComparePairs();
+      expect(listed.length).toBeLessThanOrEqual(corpus.length);
+      expect(listed).toEqual(corpus.filter((p) => listed.includes(p)));
+    }
     briefs.keep = 1;
   }, 120_000);
 });
