@@ -112,9 +112,19 @@ describe("micro-niche sitemap families mirror their own page gate", () => {
       .not.toContain(ADMIN_SEAT.replace("/weather/", `/${family}/`));
   });
 
-  it("leaves the ordinary secondary families on the looser floor", async () => {
-    const aq = await pathsOf("air-quality");
-    expect(aq).toContain(MID_CITY.replace("/weather/", "/air-quality/"));
-    expect(aq).toContain(ADMIN_SEAT.replace("/weather/", "/air-quality/"));
-  });
+  // The nine secondary verticals used to keep the exemption. They no longer do: the argument for it
+  // is about the page a place gets FIRST, and none of these is that page. Measured 06.09.2026,
+  // ~44,700 of the 56,911 entries per family were below the 50k floor the exemption waived —
+  // ~402,400 URLs across the nine, every one a template with a different name in it.
+  it.each(["air-quality", "solar", "mountain-weather", "rain-nowcast", "heat-stress",
+    "farming-weather", "wind-energy", "fire-weather", "uv-index"])(
+    "%s holds its own 50k floor",
+    async (family) => {
+      const paths = await pathsOf(family);
+      const seg = family === "solar" ? "solar-weather" : family;
+      expect(paths, `${family} lost a city it should keep`).toContain(MID_CITY.replace("/weather/", `/${seg}/`));
+      expect(paths, `${family} still lists a 3,200-population admin seat`)
+        .not.toContain(ADMIN_SEAT.replace("/weather/", `/${seg}/`));
+    },
+  );
 });

@@ -294,15 +294,26 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // six per country the country hub lists.
   const airportCountries = airportCountryCodes().map((slug) => `/airport-weather/country/${slug}`);
 
-  // Secondary per-city page types — only substantial cities (pop>=50k), so no sub-threshold URL
-  // (all gated) and the sitemap stays a sane size. Split into named categories.
-  // cap 100k (was 50k): the eligible set (pop≥50k OR admin seat, see Java ELIGIBLE_P) is ~49.9k today
-  // — right at the old cap. Since admin seats sort LAST (pop 0), a binding cap would silently drop
-  // exactly them; 100k keeps the full indexable set as the dataset grows.
+  // ── The secondary floor, asked BOTH ways ────────────────────────────────────────────────────
+  //
+  // `SECONDARY_CITY_MIN_POP` is 50,000, but the store's default predicate reads
+  // `population >= ? OR feature_code IN (PPLC, PPLA, PPLA2, PPLA3)`, so the number decided far less
+  // than its name suggests. The list arrives population-descending, which makes the split readable
+  // straight off the live corpus (measured 06.09.2026): the first ~12,200 entries are 50k+ cities
+  // and the remaining ~44,700 are administrative seats, median population falling 15,429 → 8,452 →
+  // 3,225 → 2,001 → 592 → 223, the last three chunks recorded at 0. The in-bundle gazetteer knows
+  // 12,234 places at or above 50k worldwide, which is the same number from a different direction.
+  //
+  // The exemption is RIGHT where it was argued: a district capital carries the same full forecast
+  // as any other town and someone who lives there searches for it, so /weather keeps it (that
+  // family holds its own 2,000 floor at 98%). It was never argued for the SECOND page a place
+  // gets. A wildfire-danger page, a hub-height-wind page and a UV page for a village of 300 are
+  // template pages behind a forecast nobody reaches from search — ~402,400 URLs across the nine.
+  //
+  // So both predicates are asked, and which family gets which is the policy.
+  // cap 100k: the loose eligible set is ~56.9k today. Admin seats sort LAST (pop 0), so a binding
+  // cap would silently drop exactly them; 100k keeps the full set as the dataset grows.
   const topCities = await cityPathsAbovePop(SECONDARY_CITY_MIN_POP, 100_000);
-  // The SAME floor without the admin-seat exemption — the set the floor's own number describes.
-  // Kept as a separate call rather than derived from `topCities`, because the exemption lives in
-  // the store's predicate and cannot be undone from a list of paths.
   const topCitiesStrict = await cityPathsAbovePop(SECONDARY_CITY_MIN_POP, 100_000, true);
   // Micro-niche routes (soaring / forecast-confidence / air-quality-history) are gated far harder
   // than the other secondary routes — only genuine top cities (pop >= MICRO_NICHE_MIN_POP) — so the
@@ -319,13 +330,13 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // admin-seat exemption, so the non-strict query would hand back ~46k admin seats whose localized
   // twins are noindex — exactly the over-advertising this set exists to stop.
   cachedLocalizedTwinPaths = new Set(await cityPathsAbovePop(LOCALIZED_SECONDARY_MIN_POP, 100_000, true));
-  const airQuality = topCities.map((p) => p.replace("/weather/", "/air-quality/")); // ⭐⭐⭐⭐
+  const airQuality = topCitiesStrict.map((p) => p.replace("/weather/", "/air-quality/")); // ⭐⭐⭐⭐
   // Solar / PV forecast per-city pages (⭐⭐⭐⭐). Worldwide coverage (forecast-model irradiance),
   // so the same substantial-city floor as air-quality applies.
-  const solar = topCities.map((p) => p.replace("/weather/", "/solar-weather/"));
+  const solar = topCitiesStrict.map((p) => p.replace("/weather/", "/solar-weather/"));
   // Mountain / altitude weather (⭐⭐⭐⭐) — global coverage (freezing level + winds aloft), same
   // substantial-city floor as air-quality.
-  const mountain = topCities.map((p) => p.replace("/weather/", "/mountain-weather/"));
+  const mountain = topCitiesStrict.map((p) => p.replace("/weather/", "/mountain-weather/"));
   // Per-summit pages for named peaks (⭐⭐⭐⭐⭐) — the curated global mountain dataset. The hub
   // plus one indexable page per summit; hreflang gated on SUMMIT_TRANSLATED (see sitemapHreflang).
   const summits = [
@@ -335,11 +346,11 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     ...countryParams().map((c) => `/mountains/country/${c.country}`),
   ];
   // Further pro-Open-Meteo per-city views — global forecast coverage, same substantial-city floor.
-  const nowcast = topCities.map((p) => p.replace("/weather/", "/rain-nowcast/"));
+  const nowcast = topCitiesStrict.map((p) => p.replace("/weather/", "/rain-nowcast/"));
   // soaring: micro-niche crawl-budget floor (top cities only) — see topMicroCities above.
   const soaring = topMicroCities.map((p) => p.replace("/weather/", "/soaring-weather/"));
-  const heatstress = topCities.map((p) => p.replace("/weather/", "/heat-stress/"));
-  const farming = topCities.map((p) => p.replace("/weather/", "/farming-weather/"));
+  const heatstress = topCitiesStrict.map((p) => p.replace("/weather/", "/heat-stress/"));
+  const farming = topCitiesStrict.map((p) => p.replace("/weather/", "/farming-weather/"));
   // Surf is coastal-only in practice: the page noindexes any inland cell (hasSurfData), and a
   // blind rewrite of every top-city path listed 56,912 URLs of which ~92% were noindex — measured
   // live 21.08.2026. Filter through the static coastal-proximity set (surf-coverage.ts) so the
@@ -347,16 +358,22 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // stay crawlable via the per-city link mesh + ISR; they just stop spending sitemap crawl budget.
   // Filtering the AUTHORITATIVE DB paths (never generating from the coastal set) means a slug the
   // coastal set spells differently can only cost an entry, never emit a URL that 404s.
+  //
+  // The ONE family still filtering the loose list, and deliberately: the coverage set's own
+  // candidates were taken at `pop >= SECONDARY_CITY_MIN_POP`, so the admin-seat exemption cannot
+  // admit anything through this intersection — switching to the strict list would change nothing
+  // except where the store and the in-bundle gazetteer disagree about a place's population, and
+  // there it would silently drop a coastal city for no gain.
   const surfCoastal = surfCoveragePaths();
   const surf = topCities.filter((p) => surfCoastal.has(p)).map((p) => p.replace("/weather/", "/surf-weather/"));
   // Wind-energy per-city pages (hub-height wind + capacity factor) — global forecast coverage.
-  const windenergy = topCities.map((p) => p.replace("/weather/", "/wind-energy/"));
+  const windenergy = topCitiesStrict.map((p) => p.replace("/weather/", "/wind-energy/"));
   // Forecast-confidence per-city pages (ensemble spread) — micro-niche crawl-budget floor.
   const confidence = topMicroCities.map((p) => p.replace("/weather/", "/forecast-confidence/"));
   // Fire-weather per-city pages (derived wildfire-danger score) — global forecast coverage.
-  const fire = topCities.map((p) => p.replace("/weather/", "/fire-weather/"));
+  const fire = topCitiesStrict.map((p) => p.replace("/weather/", "/fire-weather/"));
   // UV-index per-city pages (sun-safety) — global forecast coverage.
-  const uv = topCities.map((p) => p.replace("/weather/", "/uv-index/"));
+  const uv = topCitiesStrict.map((p) => p.replace("/weather/", "/uv-index/"));
   // Historical air-quality analysis (⭐⭐⭐⭐) — multi-year CAMS reanalysis. A micro-niche route:
   // gated to the top-city floor (topMicroCities) so its evergreen-but-thin-demand trend pages don't
   // spend crawl budget the live AQI corpus needs. Page-level microNicheRobots still noindex any
