@@ -199,25 +199,62 @@ public class PlaceRepository {
     public Optional<PlaceDto> resolveBareSlug(String slug) {
         List<PlaceDto> rows = jdbc.query(
                 "SELECT " + COLS + " FROM ("
-                        + "SELECT " + COLS + ", 1 AS prio FROM places WHERE slug = ? AND population >= " + SLUG_TRUMPS_ALIAS_POP
+                        + "SELECT " + COLS + ", 1 AS prio, id FROM places WHERE slug = ? AND population >= " + SLUG_TRUMPS_ALIAS_POP
                         + " UNION ALL "
-                        + "SELECT " + COLS + ", 2 AS prio FROM places WHERE slug = ?"
+                        + "SELECT " + COLS + ", 2 AS prio, id FROM places WHERE slug = ?"
                         + " UNION ALL "
-                        + "SELECT " + placeCols("p") + ", 2 AS prio FROM place_aliases a"
+                        + "SELECT " + placeCols("p") + ", 2 AS prio, p.id FROM place_aliases a"
                         + " JOIN places p ON p.id = a.place_id WHERE a.alias_slug = ?"
-                        + ") c ORDER BY prio, population DESC NULLS LAST LIMIT 1",
+                        + ") c ORDER BY prio, population DESC NULLS LAST, " + SEAT_TIEBREAK + " LIMIT 1",
                 PLACE, slug, slug, slug);
         return rows.isEmpty() ? Optional.empty() : Optional.of(rows.get(0));
     }
+
+    /**
+     * Der Stichentscheid, wenn `population DESC` nichts entscheidet — und das ist kein Randfall.
+     *
+     * GeoNames fuehrt fuer 12.048 Verwaltungssitze GAR KEINE Einwohnerzahl. Teilt sich so ein Sitz
+     * seinen Slug mit einem gleichnamigen Stadtteil, der ebenfalls auf null steht, dann ist
+     * `ORDER BY population DESC` ein Gleichstand — und Postgres liefert eine BELIEBIGE der Zeilen.
+     * Der Resolver war an dieser Stelle nicht deterministisch.
+     *
+     * Gemessen am 06.09.2026: 223 Sitemap-URLs haben diese Form (alle Zeilen ohne Einwohnerzahl,
+     * mindestens eine kein Sitz), und bei NEUN davon griff der Resolver zum Stadtteil. Ergebnis
+     * war jedes Mal derselbe Widerspruch: die Sitemap bewarb die URL ueber die Sitz-Zeile — ihr
+     * DEDUP zaehlt nur BERECHTIGTE Zeilen —, waehrend die Seite die Stadtteil-Zeile rendert und
+     * darum `noindex` traegt. Betroffen waren u. a. /weather/turkiye/altinordu (Sitz des Kreises
+     * Ordu), /weather/spain/urretxu, /weather/poland/kozielice und /weather/vietnam/dak-ha.
+     *
+     * Die Reihenfolge ist bewusst NACH der Einwohnerzahl: wo es eine gibt, bleibt sie das Signal,
+     * und keine Seite wechselt ihren Ort. Der Sitz entscheidet nur den Gleichstand — genau das,
+     * was ELIGIBLE_P auf der Sitemap-Seite ohnehin schon tut.
+     *
+     * DANACH DIE HERKUNFT, und die Reihenfolge dieser beiden Stufen ist gemessen, nicht geraten:
+     * 198.590 der 244.295 mehrdeutigen Slugs haben einen Gleichstand an der Spitze, und in 33.707
+     * davon stehen OSM- und GeoNames-Zeilen nebeneinander. OSM-Zeilen tragen NEGATIVE ids — ein
+     * blosses `ORDER BY id` haette also systematisch die OSM-Zeile gewaehlt, ausgerechnet die
+     * Quelle mit dem dokumentierten Laender-Fehlzuordnungsproblem. `(id > 0) DESC` bevorzugt
+     * GeoNames, `id` macht den Rest eindeutig.
+     *
+     * Ohne diese letzte Stufe war die Sortierung UNTERBESTIMMT: bei Gleichstand entschied der
+     * Ausfuehrungsplan, nicht eine Regel. Dieselbe URL konnte je nach Plan einen anderen Ort
+     * liefern, und keine Ratsche haette das je gefangen.
+     */
+    private static final String SEAT_TIEBREAK =
+            "(feature_code IN ('PPLC','PPLA','PPLA2','PPLA3')) DESC, (id > 0) DESC, id";
 
     /** Resolve country/city (+ optional region) → a place. Mirrors resolveCountryCity. */
     public Optional<PlaceDto> resolveCountryCity(String countrySlug, String citySlug, String regionSlug) {
         Optional<String> cc = countryCodeForSlug(countrySlug);
         if (cc.isEmpty()) return Optional.empty();
         if (regionSlug != null && !regionSlug.isEmpty()) {
+            // Auch hier NULLS LAST und der Stichentscheid: (Land, Slug, Region) ist NICHT eindeutig,
+            // und `population DESC` allein stellt in Postgres eine unbekannte Einwohnerzahl VOR
+            // jede echte Stadt — dieselbe Falle, die weiter unten fuer die anderen Zweige schon
+            // ausgeschrieben steht. Ohne den Stichentscheid entschiede auch hier der Plan.
             List<PlaceDto> r = jdbc.query(
                     "SELECT " + COLS + " FROM places WHERE country_code = ? AND slug = ? AND region_slug = ?"
-                            + " ORDER BY population DESC LIMIT 1",
+                            + " ORDER BY population DESC NULLS LAST, " + SEAT_TIEBREAK + " LIMIT 1",
                     PLACE, cc.get(), citySlug, regionSlug);
             if (!r.isEmpty()) return Optional.of(r.get(0));
         }
@@ -227,14 +264,14 @@ public class PlaceRepository {
         // was only reachable through its exonym there.
         List<PlaceDto> rows = jdbc.query(
                 "SELECT " + COLS + " FROM ("
-                        + "SELECT " + COLS + ", 1 AS prio FROM places"
+                        + "SELECT " + COLS + ", 1 AS prio, id FROM places"
                         + " WHERE country_code = ? AND slug = ? AND population >= " + SLUG_TRUMPS_ALIAS_POP
                         + " UNION ALL "
-                        + "SELECT " + COLS + ", 2 AS prio FROM places WHERE country_code = ? AND slug = ?"
+                        + "SELECT " + COLS + ", 2 AS prio, id FROM places WHERE country_code = ? AND slug = ?"
                         + " UNION ALL "
-                        + "SELECT " + placeCols("p") + ", 2 AS prio FROM place_aliases a"
+                        + "SELECT " + placeCols("p") + ", 2 AS prio, p.id FROM place_aliases a"
                         + " JOIN places p ON p.id = a.place_id WHERE a.country_code = ? AND a.alias_slug = ?"
-                        + ") c ORDER BY prio, population DESC NULLS LAST LIMIT 1",
+                        + ") c ORDER BY prio, population DESC NULLS LAST, " + SEAT_TIEBREAK + " LIMIT 1",
                 PLACE, cc.get(), citySlug, cc.get(), citySlug, cc.get(), citySlug);
         return rows.isEmpty() ? Optional.empty() : Optional.of(rows.get(0));
     }
