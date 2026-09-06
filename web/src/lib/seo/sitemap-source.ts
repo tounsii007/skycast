@@ -415,7 +415,25 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // Forecast variants only for cities with real search demand (≥ VARIANT_MIN_POP) —
   // gating the tail out of the sitemap mirrors the page-level noindex so the ~2M
   // near-duplicate variant URLs no longer bloat the index.
-  const variantCities = await cityPathsAbovePop(VARIANT_MIN_POP, 500_000);
+  //
+  // STRICT, i.e. WITHOUT the admin-seat exemption — the same correction the micro-niche families
+  // got, for the same reason and against a measurement.
+  //
+  // `VARIANT_MIN_POP` is 50,000, but the default predicate reads `population >= ? OR feature_code
+  // IN (PPLC, PPLA, PPLA2, PPLA3)`, so the floor decided far less than its name suggests. The list
+  // arrives population-descending, which makes the split readable straight off the corpus
+  // (measured 06.09.2026 over the live sitemap): the first ~12,200 entries are 50k+ cities, and the
+  // remaining ~44,700 are administrative seats whose median population falls 15,429 → 8,452 →
+  // 3,225 → 2,001 → 592 → 223, with the last three chunks recorded at 0. Corroborated by the
+  // in-bundle gazetteer, which knows 12,234 places at or above 50k worldwide.
+  //
+  // The exemption was argued for the PRIMARY forecast page — a district capital carries the same
+  // full forecast as any other town, and someone who lives there searches for it. That argument
+  // holds; /weather keeps the exemption and 98% of its entries clear its own 2,000 floor. What it
+  // does not carry is a SEPARATE URL for "tomorrow", "weekend", "14-days" and "hourly" in a village
+  // of 300, whose own city page already shows all four. Four near-duplicate URLs each, ~178,600 in
+  // total, all indexable and all reachable anyway through the city page and on-demand ISR.
+  const variantCities = await cityPathsAbovePop(VARIANT_MIN_POP, 500_000, true);
   for (const p of variantCities) for (const v of FORECAST_VARIANTS) variants.push(`${p}/${v}`);
 
   // Weather maps (⭐⭐⭐), News (⭐⭐⭐), Events (⭐⭐⭐).

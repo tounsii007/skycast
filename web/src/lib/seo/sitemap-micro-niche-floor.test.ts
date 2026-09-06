@@ -51,6 +51,7 @@ vi.mock("@/lib/db/seo", () => ({
 
 import { nonCityCategories } from "./sitemap-source";
 import { MICRO_NICHE_MIN_POP, SECONDARY_CITY_MIN_POP } from "./robots";
+import { VARIANT_MIN_POP } from "./forecast-variant";
 
 const MICRO_FAMILIES = ["soaring-weather", "forecast-confidence", "air-quality-history"] as const;
 
@@ -68,11 +69,28 @@ describe("micro-niche sitemap families mirror their own page gate", () => {
     expect(micro.length, "no call at the micro-niche floor").toBeGreaterThan(0);
     for (const c of micro) expect(c.strict, "micro-niche floor must drop the admin-seat exemption").toBe(true);
 
-    const secondary = calls.filter((c) => c.minPop === SECONDARY_CITY_MIN_POP);
+    // Two calls share the 50,000 floor and are told apart by their cap: the secondary verticals
+    // ask with 100,000, the forecast variants with 500,000.
+    const secondary = calls.filter((c) => c.minPop === SECONDARY_CITY_MIN_POP && c.cap === 100_000);
     expect(secondary.length, "no call at the secondary floor").toBeGreaterThan(0);
     // The 50k floor KEEPS the exemption on purpose — a provincial capital earns its page whatever
     // the census says, and cityIndexRobots agrees. Flipping it here would silently drop them.
     for (const c of secondary) expect(c.strict, "secondary floor must keep the admin-seat exemption").toBe(false);
+
+    // The FORECAST VARIANTS do not. A district capital earns its forecast page; it does not earn
+    // four more URLs for tomorrow/weekend/14-days/hourly, which its own city page already shows.
+    // Measured 06.09.2026: ~44,700 of the 56,911 entries per family sit below the floor the
+    // exemption waived, ~178,600 URLs across the four variants.
+    const variantCall = calls.filter((c) => c.minPop === VARIANT_MIN_POP && c.cap === 500_000);
+    expect(variantCall.length, "no call for the forecast variants").toBeGreaterThan(0);
+    for (const c of variantCall) expect(c.strict, "forecast variants must drop the admin-seat exemption").toBe(true);
+  });
+
+  it("keeps the forecast variants of a big city and drops the admin seat's", async () => {
+    const variants = await pathsOf("variants");
+    expect(variants).toContain(`${BIG_CITY}/tomorrow`);
+    expect(variants, "an admin seat below 50k must not get four more near-duplicate URLs")
+      .not.toContain(`${ADMIN_SEAT}/tomorrow`);
   });
 
   it.each(MICRO_FAMILIES)("%s lists only cities above the micro floor", async (family) => {
