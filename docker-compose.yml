@@ -145,7 +145,7 @@ services:
     environment:
       SERVER_PORT: "8080"
       SKYCAST_INTERNAL_API_TOKEN: ${SKYCAST_INTERNAL_API_TOKEN:?required}
-      SKYCAST_SITEMAP_MIN_POP: ${SITEMAP_MIN_POP:-2000}
+      SKYCAST_SITEMAP_MIN_POP: ${SITEMAP_MIN_POP:-20000}
       OPEN_METEO_API_KEY: ${OPEN_METEO_API_KEY:-}
       # Production hardening profile (Swagger off, CORS without localhost, XFF pinning).
       SPRING_PROFILES_ACTIVE: prod
@@ -237,7 +237,7 @@ services:
       # /api/v1/* — the Next server never calls Open-Meteo/MET or Postgres directly. No fallback.
       WEATHERVIO_BACKEND_ORIGIN: http://api:8080
       SKYCAST_INTERNAL_API_TOKEN: ${SKYCAST_INTERNAL_API_TOKEN:?required}
-      SITEMAP_MIN_POP: ${SITEMAP_MIN_POP:-2000}
+      SITEMAP_MIN_POP: ${SITEMAP_MIN_POP:-20000}
       # SECURITY: nginx overwrites XFF with exactly one real client hop, so the app
       # may enable per-client limits without accepting caller-supplied addresses.
       WEATHERVIO_TRUSTED_PROXY: "true"
@@ -290,7 +290,7 @@ services:
       # needs no Postgres of its own. Reached over the edge network via the compose DNS name.
       WEATHERVIO_BACKEND_ORIGIN: http://api:8080
       SKYCAST_INTERNAL_API_TOKEN: ${SKYCAST_INTERNAL_API_TOKEN:?required}
-      SITEMAP_MIN_POP: ${SITEMAP_MIN_POP:-2000}
+      SITEMAP_MIN_POP: ${SITEMAP_MIN_POP:-20000}
       WEATHERVIO_TRUSTED_PROXY: "true"
     env_file:
       - path: ./web/.env.local

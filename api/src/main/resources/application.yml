@@ -55,7 +55,7 @@ skycast:
   user-agent: "weathervio-api/1.0 (https://weathervio.com)"
   sitemap:
     # Keep sitemap discovery aligned with the page-level noindex floor. May be raised, not lowered.
-    min-pop: ${SKYCAST_SITEMAP_MIN_POP:2000}
+    min-pop: ${SKYCAST_SITEMAP_MIN_POP:20000}
   # Allowed browser origins for the public read API (comma-separated). Defaults to the real known
   # Weathervio front-ends — the production web app and the Next.js dev server — NOT a "*" wildcard, so a
   # browser on an arbitrary origin can't read responses. Override per-environment via the

@@ -178,14 +178,28 @@ public class SeoService {
     }
 
     // ── Sitemap path generators ──────────────────────────────────────────────────
-    // Env-configurable population floor (SITEMAP_MIN_POP → skycast.sitemap.min-pop, default 2000).
+    // Env-configurable population floor (SITEMAP_MIN_POP → skycast.sitemap.min-pop, default 20000).
     // It may be raised for staged releases, but never lowered below the page-level index gate.
     // Applied identically across count / keyset page / chunk boundaries so chunks cannot disagree.
-    @Value("${skycast.sitemap.min-pop:2000}")
+    //
+    // 20000 IS THE SAME NUMBER AS PRIMARY_CITY_MIN_POP in web/src/lib/seo/place-format.ts, and it
+    // has to stay that way. This service decides what the SITEMAP advertises; that module decides
+    // what the PAGE says. Let the two drift and the sitemap offers Google URLs whose own metadata
+    // reads noindex — the exact finding v1.25.51-58 spent four releases clearing out. It is the
+    // same defect class as ADMIN_SEATS: one rule, written twice, in two languages.
+    //
+    // Raised from 2000 on 07.09.2026. Measured, not guessed: the old floor let 129,529 city pages
+    // into the index, this one lets 67,474 (the admin-seat exemption keeps 17,213 of the
+    // difference). Search Console, 90 days to 05.09.2026: the whole English /weather/<c>/<city>
+    // family earned 19 clicks at CTR 0.5% and average position 34.1, and exactly three of those
+    // clicks sat on a non-seat place below 20,000 inhabitants.
+    public static final long DEFAULT_SITEMAP_MIN_POP = 20_000;
+
+    @Value("${skycast.sitemap.min-pop:20000}")
     private long minPopConfig;
 
     public long sitemapMinPop() {
-        return Math.max(2000, minPopConfig);
+        return Math.max(DEFAULT_SITEMAP_MIN_POP, minPopConfig);
     }
 
     public List<String> allRegionPaths() { return places.allRegionPaths(); }

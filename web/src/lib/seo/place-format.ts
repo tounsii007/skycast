@@ -97,7 +97,7 @@ export function cityHitMatchesSlug(c: PlaceLike, segments: string[]): boolean {
  *
  * The rule is deliberately narrow — it yields only when the city is a NOTHING-PLACE: no recorded
  * population and not an administrative seat. Such a place is below every index floor anyway
- * (PRIMARY_CITY_MIN_POP is 2.000), so it has no index slot to lose, while the region hub has one
+ * (PRIMARY_CITY_MIN_POP is 20.000), so it has no index slot to lose, while the region hub has one
  * to gain. A real town of the same name keeps precedence, whatever its size.
  */
 export function cityHitYieldsToRegion(c: PlaceLike): boolean {
@@ -105,10 +105,38 @@ export function cityHitYieldsToRegion(c: PlaceLike): boolean {
   return (!Number.isFinite(pop) || pop <= 0) && !isAdminSeat(c.featureCode);
 }
 
-/** Conservative floor for primary city pages and city sitemap entries. Tiny settlements and
- * gazetteer placeholders stay crawlable for users, but are kept out of search until they have
- * enough demand and content depth to justify a standalone landing page. */
-export const PRIMARY_CITY_MIN_POP = 2_000;
+/** Floor for primary city pages and city sitemap entries. Small settlements and gazetteer
+ * placeholders stay crawlable for users, but are kept out of search until they have enough
+ * demand and content depth to justify a standalone landing page.
+ *
+ * RAISED FROM 2.000 AUF 20.000 AM 07.09.2026, gemessen statt geschaetzt. Der Boden von 2.000
+ * liess 129.529 Ortsseiten in den Index; 20.000 laesst 67.474 — 62.055 Seiten weniger (die
+ * Verwaltungssitz-Ausnahme rettet 17.213 davon, sonst waeren es 79.268). Fuer 99,5 % dieser
+ * Seiten ist noch nie ein Ortsportraet geschrieben worden; sie sind reine Vorlage. Genau das
+ * nennt AdSense "minderwertige Inhalte".
+ *
+ * WAS DAS AN SUCHVERKEHR KOSTET — vollstaendige Zaehlung aus der Search Console fuer die
+ * 90 Tage 06.08. bis 05.09.2026, nicht eine Stichprobe:
+ *
+ *   Gesamte Property                       417 Klicks · 27.600 Impressionen · CTR 1,5 % · Pos. 17,5
+ *   alle /weather/<land>/<ort> (englisch)   19 Klicks ·  3.540 Impressionen · CTR 0,5 % · Pos. 34,1
+ *
+ * Die 19 Klicks verteilen sich auf 17 Seiten; jede einzelne wurde gegen die Produktionsdaten
+ * aufgeloest. Unter 20.000 Einwohnern UND kein Verwaltungssitz sind genau drei davon:
+ *
+ *   /weather/gabon/mounana      8.780   1 Klick
+ *   /weather/paraguay/mbuyapey  2.201   1 Klick
+ *   /weather/france/soudan      2.199   1 Klick
+ *
+ * Drei Klicks in einem Vierteljahr, 0,7 % des Verkehrs. Die uebrigen Kleinstaedte in der Liste
+ * — Ask (6.890), Brezice (6.843), Arta (6.287) — sind PPLA2/PPLA/PPLA3 und haengen an der
+ * Sitz-Ausnahme, nicht an dieser Schwelle; sie verlieren nichts.
+ *
+ * DIESE ZAHL STEHT AUCH IN JAVA. SeoService.sitemapMinPop() hat denselben Wert doppelt, und die
+ * Sitemap folgt IHM, nicht diesem Modul. Laeuft eine Seite auseinander, bewirbt die Sitemap
+ * Seiten, die noindex tragen — der Befund, den v1.25.51-58 aufgeraeumt hat. Die Ratsche in
+ * src/sitemap-floor-agreement.test.ts haelt beide Seiten zusammen. */
+export const PRIMARY_CITY_MIN_POP = 20_000;
 
 /** A /weather/<country>/<region> hub is a pure-template aggregation page ("<Region> Weather —
  * Forecasts for Every City"). It only earns an index slot when it actually aggregates a

@@ -4,14 +4,17 @@ import { PRIMARY_CITY_MIN_POP } from "./place-format";
 
 describe("seoRobots — population-aware noindex gate", () => {
   it("returns undefined (indexable, inherits the site default) at/above the threshold", () => {
-    expect(seoRobots(2_000)).toBeUndefined();
-    expect(seoRobots(10_000)).toBeUndefined();
+    // Gegen die KONSTANTE gemessen, nicht gegen eine getippte Zahl: als der Boden am 07.09.2026
+    // von 2.000 auf 20.000 stieg, war dieser Test die einzige Stelle, die den alten Wert noch
+    // als "indexierbar" behauptete — und sie haette es nach der naechsten Anhebung wieder getan.
+    expect(seoRobots(PRIMARY_CITY_MIN_POP)).toBeUndefined();
+    expect(seoRobots(PRIMARY_CITY_MIN_POP * 5)).toBeUndefined();
   });
 
   it("returns EXACTLY {index:false, follow:true} below the threshold", () => {
     // Guard against a catastrophic flip: index MUST stay false (don't flood the index
     // with thin pages) and follow MUST stay true (still crawl their internal links).
-    expect(seoRobots(1_999)).toEqual({ index: false, follow: true });
+    expect(seoRobots(PRIMARY_CITY_MIN_POP - 1)).toEqual({ index: false, follow: true });
     expect(seoRobots(0)).toEqual({ index: false, follow: true });
   });
 
@@ -26,8 +29,8 @@ describe("seoRobots — population-aware noindex gate", () => {
   });
 
   it("default threshold matches the primary city release floor", () => {
-    expect(seoRobots(2_000)).toBeUndefined();
-    expect(seoRobots(1_999)).toEqual({ index: false, follow: true });
+    expect(seoRobots(PRIMARY_CITY_MIN_POP)).toBeUndefined();
+    expect(seoRobots(PRIMARY_CITY_MIN_POP - 1)).toEqual({ index: false, follow: true });
   });
 
   it("fails SAFE (noindex) for a NaN / negative population", () => {

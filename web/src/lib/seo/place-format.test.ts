@@ -73,9 +73,11 @@ describe("place-format — cityHitMatchesSlug (region-hub precedence)", () => {
 
 describe("place-format — indexability gate", () => {
   it("indexes only primary places at or above the shared population floor", () => {
-    expect(PRIMARY_CITY_MIN_POP).toBe(2_000);
-    expect(cityIsIndexable("XX", 1_999)).toBe(false);
-    expect(cityIsIndexable("XX", 2_000)).toBe(true);
+    expect(PRIMARY_CITY_MIN_POP).toBe(20_000);
+    expect(cityIsIndexable("XX", 19_999)).toBe(false);
+    expect(cityIsIndexable("XX", 20_000)).toBe(true);
+    // Der alte Boden von 2.000 darf nicht mehr tragen — sonst waere die Anhebung nur Kosmetik.
+    expect(cityIsIndexable("XX", 2_000)).toBe(false);
   });
 
   it("never indexes shadowed same-name twins", () => {
@@ -113,9 +115,11 @@ describe("administrative seats are notable by status", () => {
   });
 
   it("leaves ordinary places exactly as they were", () => {
-    expect(cityIsIndexable("XX", 1_999)).toBe(false);
-    expect(cityIsIndexable("XX", 2_000)).toBe(true);
-    expect(cityIsIndexable("XX", 1_999, false, "PPL")).toBe(false);
-    expect(cityIsIndexable("XX", 2_000, false, "PPL")).toBe(true);
+    // Am Boden entlang, nicht an einer getippten Zahl — sonst prueft dieser Test nach der
+    // naechsten Anhebung wieder den falschen Wert.
+    expect(cityIsIndexable("XX", PRIMARY_CITY_MIN_POP - 1)).toBe(false);
+    expect(cityIsIndexable("XX", PRIMARY_CITY_MIN_POP)).toBe(true);
+    expect(cityIsIndexable("XX", PRIMARY_CITY_MIN_POP - 1, false, "PPL")).toBe(false);
+    expect(cityIsIndexable("XX", PRIMARY_CITY_MIN_POP, false, "PPL")).toBe(true);
   });
 });
