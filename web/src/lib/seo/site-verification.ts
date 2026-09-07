@@ -5,23 +5,6 @@
 // (never emit a blank verification tag). Server-only metadata, so env access is real.
 import type { Metadata } from "next";
 
-/**
- * Seznam Webmaster (reporter.seznam.cz) — Tschechiens eigener Suchindex.
- *
- * BEWUSST FEST VERDRAHTET statt env-gesteuert wie Google und Bing. Der Wert ist oeffentlich, er
- * steht in jeder ausgelieferten Seite; ein Geheimnis waere hier nichts zu schuetzen. Und eine
- * `NEXT_PUBLIC_*`-Variable wird zur BUILD-Zeit eingebacken — sie muesste also auf dem Server
- * gesetzt sein, BEVOR gebaut wird, sonst backt der Build den leeren Zweig ein und die
- * Verifizierung scheitert an einer Konfiguration, die fertig aussieht. Genau diese Fehlerklasse
- * hat schon `/indexnow-key.txt` als 404 ins Image geschrieben.
- *
- * WARUM UEBERHAUPT DER TAG: Der Datei-Weg (/seznam-wmt-<token>.txt) lief zuerst und scheiterte,
- * ohne dass Seznam die Datei je abgerufen haette — gemessen am 07.09.2026 kamen aus Seznams Netz
- * an dem Tag genau drei Anfragen, alle auf /robots.txt, / und /cs, alle mit 200. Die Startseite
- * holt Seznam also ab, die Pruefdatei nicht.
- */
-const SEZNAM_WMT = "WWBBHwszCJcpCg6h69zDu8IHy6YhV2Mq";
-
 function trimmedEnv(raw: string | undefined): string | undefined {
   const v = (raw ?? "").trim();
   return v.length ? v : undefined;
@@ -40,7 +23,24 @@ export function siteVerification(): NonNullable<Metadata["verification"]> {
   // Build bleibt gruen, die Verifizierung des ueberschriebenen Anbieters schlaegt fehl.
   const other: Record<string, string> = {};
   if (bing) other["msvalidate.01"] = bing;
-  if (SEZNAM_WMT) other["seznam-wmt"] = SEZNAM_WMT;
+  // Seznam Webmaster (reporter.seznam.cz), Tschechiens eigener Suchindex.
+  //
+  // OHNE `NEXT_PUBLIC_`-PRAEFIX, UND DAS IST DER GANZE PUNKT. Eine NEXT_PUBLIC_-Variable wird zur
+  // BUILD-Zeit in das Bundle eingebacken — ein neuer Token haette dann jedes Mal einen kompletten
+  // Frontend-Build erzwungen (zuletzt 81 Minuten fuer 14.956 Seiten). Ohne den Praefix liest der
+  // Server sie zur LAUFZEIT, genau wie INDEXNOW_KEY, und ein Tokenwechsel kostet: Wert in
+  // /opt/weathervio/web/.env.local aendern -> `docker compose up -d frontend backend` -> den
+  // ISR-Eintrag der Startseite verwerfen. Rund eine Minute statt anderthalb Stunden.
+  //
+  // WO DER WERT LEBT: `web/.env.local` auf dem VPS (gitignored, ueberlebt `git pull`, per
+  // `env_file` an frontend UND backend gebunden). Nicht in der compose-.env — die reicht der
+  // Compose-File nicht an diese Dienste weiter.
+  //
+  // FEHLT DIE VARIABLE, faellt der Tag ERSATZLOS weg und Seznams Verifizierung schlaegt fehl.
+  // Das ist Absicht: ein leerer oder halber Verifizierungs-Tag ist schlimmer als keiner, weil er
+  // wie eine erledigte Konfiguration aussieht. site-verification.test.ts haelt das fest.
+  const seznam = trimmedEnv(process.env.SEZNAM_SITE_VERIFICATION);
+  if (seznam) other["seznam-wmt"] = seznam;
   if (Object.keys(other).length) out.other = other;
   return out;
 }
