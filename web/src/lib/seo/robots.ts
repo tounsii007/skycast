@@ -100,6 +100,7 @@ export function isGenericDistrictName(city: { slug?: string; featureCode?: strin
 export function cityIndexRobots(
   city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string },
   threshold = SECONDARY_CITY_MIN_POP,
+  seatExemption = false,
 ): Metadata["robots"] {
   // A positional district label ("Innenstadt", "Stadtmitte") is judged FIRST, ahead of the
   // admin-seat exemption below: some of them carry six-figure populations — that is the city
@@ -116,7 +117,32 @@ export function cityIndexRobots(
   // capitals, so every one of them lands in tier D and would be dropped here — despite carrying
   // the same full forecast as any other city. The shadow rule still applies: a same-name twin must
   // never compete with the canonical page, whatever its administrative rank.
-  if (!city.shadowed && isAdminSeat(city.featureCode)) return undefined;
+  //
+  // SEIT 07.09.2026 NUR NOCH FUER DIE ERSTE SEITE EINES ORTES (`seatExemption`), und der
+  // Vorgabewert ist AUS — jeder Aufrufer dieser Funktion ausser primaryCityRobots ist eine
+  // Sekundaer-Vertikale. Der Grund ist gemessen, nicht prinzipiell:
+  //
+  //   /weather/yemen/ar-ramadi         1.155 Woerter   indexierbar   <- richtig, ein Kreissitz
+  //   /rain-nowcast/yemen/ar-ramadi      410 Woerter   indexierbar   <- 58 % davon Vorlagentext
+  //   /uv-index/yemen/ar-ramadi          653 Woerter   indexierbar
+  //   /solar-weather/yemen/ar-ramadi     752 Woerter   indexierbar
+  //
+  // Gemessen am 06.09.2026 ueber drei Orte je Ansicht (Ortsnamen und Zahlen neutralisiert):
+  // /rain-nowcast ist zu 58 % wortgleich fuer JEDEN Ort, /solar-weather zu 50 %,
+  // /outdoor-weather zu 49 %. Von den 457 Woertern der rain-nowcast-Seite Berlins bleiben damit
+  // rund 190 eigene — und Berlin ist die bestausgestattete Stadt der Seite. Ein Ortsportraet gibt
+  // es auf diesen Ansichten gar nicht, nur auf /weather.
+  //
+  // Die Ausnahme ist fuer die HAUPTSEITE richtig: eine Kreisstadt verdient ihre Wetterseite,
+  // ob GeoNames ihre Einwohnerzahl kennt oder nicht. Sie ist fuer neun zusaetzliche, zu
+  // Hoelfte wortgleiche Ansichten desselben Ortes nicht richtig — das multipliziert genau das,
+  // was Google „minderwertige Inhalte" nennt, und dieselbe Ablehnung steht seit dem 06.09. im
+  // AdSense-Konto der Property.
+  //
+  // Die SITEMAP folgte dieser Regel bereits (v1.25.54-57 nahmen die Sitze aus den
+  // Vertikal-Chunks). Nur das Seiten-Tor ging nicht mit: die Seiten blieben indexierbar, nur
+  // unbeworben — auffindbar ueber die interne Verlinkung. Hier schliesst sich die Luecke.
+  if (seatExemption && !city.shadowed && isAdminSeat(city.featureCode)) return undefined;
   const decision = indexDecision({ population: city.pop, isShadowed: city.shadowed, curated: !!city.slug });
   if (decision.tier === "D") return { index: false, follow: true };
   return seoRobots(city.pop, threshold);
@@ -164,7 +190,9 @@ export function primaryCityRobots(
   if (city.shadowed && ownUrl && city.pop >= SHADOWED_TWIN_MIN_POP) {
     return hasData ? seoRobots(city.pop, threshold) : { index: false, follow: true };
   }
-  return cityDataRobots(city, hasData, threshold);
+  // `true`: DIES ist die erste Seite eines Ortes — hier, und nur hier, gilt die
+  // Verwaltungssitz-Ausnahme. Siehe die Begruendung an cityIndexRobots.
+  return cityDataRobots(city, hasData, threshold, true);
 }
 
 /**
@@ -217,8 +245,9 @@ export function cityDataRobots(
   city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string },
   hasData: boolean,
   threshold = SECONDARY_CITY_MIN_POP,
+  seatExemption = false,
 ): Metadata["robots"] {
-  return cityIndexRobots(city, threshold) ?? (hasData ? undefined : { index: false, follow: true });
+  return cityIndexRobots(city, threshold, seatExemption) ?? (hasData ? undefined : { index: false, follow: true });
 }
 
 /**

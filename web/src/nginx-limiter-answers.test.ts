@@ -28,7 +28,10 @@ const CONF = readFileSync(join(__dirname, "..", "..", "deploy", "nginx.conf"), "
 /** Jede `location`-Klammer der Server-Ebene mit ihrem Rumpf (vier Leerzeichen Einrueckung). */
 function locations(): Array<{ head: string; body: string }> {
   const out: Array<{ head: string; body: string }> = [];
-  const re = /^ {4}location ([^\n{]*)\{(.*?)\n {4}\}/gms;
+  // [\s\S] statt des s-Flags: die tsconfig zielt auf ES2017, und das Flag gibt es erst ab ES2018.
+  // vitest (esbuild) schluckt es klaglos, "tsc --noEmit" nicht — eingeschleppt in v1.25.42 und
+  // erst aufgefallen, als ich fuer eine andere Aenderung die Typen durchlaufen liess.
+  const re = /^ {4}location ([^\n{]*)\{([\s\S]*?)\n {4}\}/gm;
   for (const m of CONF.matchAll(re)) out.push({ head: m[1].trim(), body: m[2] });
   return out;
 }

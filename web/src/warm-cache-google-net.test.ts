@@ -21,7 +21,6 @@ import { describe, it, expect } from "vitest";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-// @ts-expect-error — reines JS-Skript ohne Typdeklaration
 import { ipToBig, loadGoogleNets, makeGoogleNetCheck, isWarmablePath } from "../scripts/warm-cache.mjs";
 
 /** Eine Netzliste im Format, das deploy/google-ranges.sh erzeugt (nginx-`geo`-Zeilen). */
@@ -34,7 +33,9 @@ function writeNets(lines: string[]): string {
 
 describe("Adressen einlesen", () => {
   it("versteht IPv4 und IPv6, inklusive Kurzform und eingebettetem IPv4", () => {
-    expect(ipToBig("66.249.64.1")).toEqual({ v: 4, n: (66n << 24n) | (249n << 16n) | (64n << 8n) | 1n });
+    // BigInt(...) statt 66n: die tsconfig zielt auf ES2017, BigInt-LITERALE gibt es erst ab
+    // ES2020. 66.249.64.1 = 66*2^24 + 249*2^16 + 64*2^8 + 1 = 1_123_631_105.
+    expect(ipToBig("66.249.64.1")).toEqual({ v: 4, n: BigInt(1_123_631_105) });
     expect(ipToBig("2001:4860::1")?.v).toBe(6);
     expect(ipToBig("::ffff:192.178.4.2")?.v).toBe(6);
     expect(ipToBig("2001:4860:0:0:0:0:0:1")!.n).toBe(ipToBig("2001:4860::1")!.n);
