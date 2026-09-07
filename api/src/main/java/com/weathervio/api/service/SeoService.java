@@ -188,9 +188,13 @@ public class SeoService {
     // reads noindex — the exact finding v1.25.51-58 spent four releases clearing out. It is the
     // same defect class as ADMIN_SEATS: one rule, written twice, in two languages.
     //
-    // Raised from 2000 on 07.09.2026. Measured, not guessed: the old floor let 129,529 city pages
-    // into the index, this one lets 67,474 (the admin-seat exemption keeps 17,213 of the
-    // difference). Search Console, 90 days to 05.09.2026: the whole English /weather/<c>/<city>
+    // Raised from 2000 on 07.09.2026. Measured, not guessed. This service decides the size of the
+    // `cities` sitemap category, and that category was counted in the SERVED sitemap on 07.09.2026:
+    // 128,530 entries in 33 chunks, out of 407,350 URLs in 127 chunks site-wide. The new floor
+    // leaves 67,273 entries in 17 chunks — 61,257 URLs fewer, 15% of the whole sitemap.
+    //
+    // Search Console over 06.08.-05.09.2026 — note that is ONE MONTH, the full life of the
+    // property, even though the UI filter says "3 months": the whole English /weather/<c>/<city>
     // family earned 19 clicks at CTR 0.5% and average position 34.1, and exactly three of those
     // clicks sat on a non-seat place below 20,000 inhabitants.
     public static final long DEFAULT_SITEMAP_MIN_POP = 20_000;

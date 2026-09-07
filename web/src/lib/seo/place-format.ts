@@ -109,14 +109,22 @@ export function cityHitYieldsToRegion(c: PlaceLike): boolean {
  * placeholders stay crawlable for users, but are kept out of search until they have enough
  * demand and content depth to justify a standalone landing page.
  *
- * RAISED FROM 2.000 AUF 20.000 AM 07.09.2026, gemessen statt geschaetzt. Der Boden von 2.000
- * liess 129.529 Ortsseiten in den Index; 20.000 laesst 67.474 — 62.055 Seiten weniger (die
- * Verwaltungssitz-Ausnahme rettet 17.213 davon, sonst waeren es 79.268). Fuer 99,5 % dieser
- * Seiten ist noch nie ein Ortsportraet geschrieben worden; sie sind reine Vorlage. Genau das
- * nennt AdSense "minderwertige Inhalte".
+ * RAISED FROM 2.000 AUF 20.000 AM 07.09.2026, gemessen statt geschaetzt.
  *
- * WAS DAS AN SUCHVERKEHR KOSTET — vollstaendige Zaehlung aus der Search Console fuer die
- * 90 Tage 06.08. bis 05.09.2026, nicht eine Stichprobe:
+ * WIRKUNG AUF DIE SITEMAP, live gezaehlt statt aus der Datenbank abgeleitet: die `cities`-Kategorie
+ * traegt heute 128.530 Eintraege in 33 Chunks (ausgeliefertes sitemap.xml, 07.09.2026), die
+ * gesamte Sitemap 407.350 URLs in 127 Chunks. Mit dem neuen Boden bleiben 67.273 cities-Eintraege
+ * in 17 Chunks — 61.257 URLs weniger, 15 % der gesamten Sitemap. Keine andere Kategorie bewegt
+ * sich mit: die Sekundaer-Vertikalen, die lokalisierten Zwillinge und die Prognose-Varianten
+ * haengen an SECONDARY_CITY_MIN_POP, LOCALIZED_SECONDARY_MIN_POP bzw. VARIANT_MIN_POP.
+ *
+ * Fuer 99,5 % der entfallenden Seiten ist nie ein Ortsportraet geschrieben worden; sie sind reine
+ * Vorlage. Genau das nennt AdSense "minderwertige Inhalte".
+ *
+ * WAS DAS AN SUCHVERKEHR KOSTET — vollstaendige Zaehlung aus der Search Console, keine
+ * Stichprobe. ACHTUNG BEIM ZEITRAUM: das GSC-Fenster stand auf "3 Monate", geliefert hat es
+ * 06.08. bis 05.09.2026 — 31 Tage, weil die Property nicht aelter ist. Alles unten ist also ein
+ * MONATSWERT, kein Quartalswert:
  *
  *   Gesamte Property                       417 Klicks · 27.600 Impressionen · CTR 1,5 % · Pos. 17,5
  *   alle /weather/<land>/<ort> (englisch)   19 Klicks ·  3.540 Impressionen · CTR 0,5 % · Pos. 34,1
@@ -128,9 +136,9 @@ export function cityHitYieldsToRegion(c: PlaceLike): boolean {
  *   /weather/paraguay/mbuyapey  2.201   1 Klick
  *   /weather/france/soudan      2.199   1 Klick
  *
- * Drei Klicks in einem Vierteljahr, 0,7 % des Verkehrs. Die uebrigen Kleinstaedte in der Liste
- * — Ask (6.890), Brezice (6.843), Arta (6.287) — sind PPLA2/PPLA/PPLA3 und haengen an der
- * Sitz-Ausnahme, nicht an dieser Schwelle; sie verlieren nichts.
+ * Drei Klicks IM MONAT, 0,7 % des Verkehrs. Die uebrigen Kleinstaedte in der Liste — Ask (6.890),
+ * Brezice (6.843), Arta (6.287) — sind PPLA2/PPLA/PPLA3 und haengen an der Sitz-Ausnahme, nicht
+ * an dieser Schwelle; sie verlieren nichts.
  *
  * DIESE ZAHL STEHT AUCH IN JAVA. SeoService.sitemapMinPop() hat denselben Wert doppelt, und die
  * Sitemap folgt IHM, nicht diesem Modul. Laeuft eine Seite auseinander, bewirbt die Sitemap
