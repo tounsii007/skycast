@@ -151,6 +151,24 @@ describe("the nginx map parser sees real entries (guard against a vacuous suite)
     expect(src, "der Pruefstring fehlt in der Antwort").toContain("Verification: 65a74b0b65364c08");
   });
 
+  it("die Seznam-Eigentumsnachweise werden am Edge ausgeliefert", () => {
+    // Seznam gibt bei jedem Aufruf einen neuen Token aus; beide ausgegebenen liegen bereit,
+    // damit die Pruefung nicht davon abhaengt, welche Sitzung der Betreiber bestaetigt.
+    const src = conf();
+    for (const key of ["NlT4DKPwU9HqeR9TNptwf4dMBbotMvkt", "q0rtfTCk9Kk0Yr07WBNw9hoRvo3ihEpf"]) {
+      expect(src, `keine location fuer ${key}`).toContain(`location = /seznam-wmt-${key}.txt`);
+    }
+  });
+
+  it("SeznamBot ist weder gesperrt noch in einen Fremd-Eimer gefallen", () => {
+    // Tschechiens eigener Suchindex, dieselbe Kategorie wie Bravebot und Qwantbot. Er traegt
+    // "Bot" im Namen und faellt damit in den generischen 2-r/s-Auffangausdruck — das ist heute
+    // hingenommen (er kam zuletzt gar nicht vor), aber es darf keine SPERRE daraus werden.
+    const ua = "Mozilla/5.0 (compatible; SeznamBot/4.0; +http://napoveda.seznam.cz/en/seznambot-intro/)";
+    expect(mapValue(block("map $http_user_agent $block_ua"), ua), "SeznamBot darf nicht gesperrt sein")
+      .not.toBe("1");
+  });
+
   it("Applebot ist offen, aber auf 5 r/min gedeckelt", () => {
     const blockUa = block("map $http_user_agent $block_ua");
     const apple = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.1.1 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)";
