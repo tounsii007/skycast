@@ -20,6 +20,17 @@ import { localizedCondition } from "@/lib/weather-codes";
 // NO ViewBreadcrumb (the map itself is the visible title) and an sr-only heading.
 export const revalidate = 1800;
 
+// ISR switch. Behind the [lang] segment a route WITHOUT this export renders ON REQUEST:
+// the `revalidate` above is then decoration, nothing reaches the ISR cache, and the streamed
+// render leaves the SSR body in a `<div hidden>` at the end of the document. Full note and
+// measurement: app/(intl)/[lang]/page.tsx.
+// EMPTY ON PURPOSE: `docker build` passes no WEATHERVIO_BACKEND_ORIGIN (a RUNTIME env, not a
+// build arg), so the place store is unreachable there and the reads behind `ViewExplore` come back
+// empty. Prerendering would bake that emptiness in and serve it for the whole window.
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
   return localizedViewMetadata({ view: "map", lang, titleKey: "page.mapTitle", descKey: "page.mapDesc", path: "/weather-map", ogEyebrow: "Weather Map", ogSubtitle: "Precipitation · wind · temperature · cloud" });

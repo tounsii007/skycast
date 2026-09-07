@@ -5,9 +5,16 @@ import { AirportCountryView, airportCountryMetadata, airportCountryFromSlug } fr
 
 export const revalidate = 86400;
 
-// No generateStaticParams: 238 countries x 33 languages is 7,854 pages whose content is a link
-// list. They render on demand and are then held by ISR, which is the same trade the other
-// localized directory twins make.
+// ISR switch. Behind the [lang] segment a route WITHOUT this export renders ON REQUEST:
+// the `revalidate` above is then decoration, nothing reaches the ISR cache, and the streamed
+// render leaves the SSR body in a `<div hidden>` at the end of the document. Full note and
+// measurement: app/(intl)/[lang]/page.tsx.
+// EMPTY ON PURPOSE: this page reads only BUNDLED data, so a build-time render would be
+// correct — but its parameter space is lang x `[country]`, and prerendering that is
+// not worth it when ISR fills each URL on first request and caches it from then on.
+export function generateStaticParams() {
+  return [];
+}
 
 interface Props {
   params: Promise<{ lang: string; country: string }>;

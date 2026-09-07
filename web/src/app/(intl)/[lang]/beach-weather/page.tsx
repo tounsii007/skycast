@@ -1,11 +1,22 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { isSeoLang } from "@/lib/seo/i18n-seo";
+import { SEO_LANGS, isSeoLang } from "@/lib/seo/i18n-seo";
 import { hasHubLocale } from "@/lib/seo/hub-i18n";
 import { BeachHubView } from "@/components/seo/BeachHubView";
 import { beachHubMetadata, beachHubLd, beachSeeds } from "@/lib/seo/beach-hub";
 
 export const revalidate = 86400;
+
+// ISR switch. Behind the [lang] segment a route WITHOUT this export renders ON REQUEST:
+// the `revalidate` above is then decoration, nothing reaches the ISR cache, and the streamed
+// render leaves the SSR body in a `<div hidden>` at the end of the document. Full note and
+// measurement: app/(intl)/[lang]/page.tsx.
+// REAL PARAMS, unlike the homepage: this hub renders from BUNDLED data only — no place-store
+// read — so the build-time render (where WEATHERVIO_BACKEND_ORIGIN is unset) IS the runtime one.
+// Same call as /<lang>/outdoor-weather and /<lang>/weather-news.
+export function generateStaticParams(): Array<{ lang: string }> {
+  return SEO_LANGS.map((lang) => ({ lang }));
+}
 
 interface Props {
   params: Promise<{ lang: string }>;
