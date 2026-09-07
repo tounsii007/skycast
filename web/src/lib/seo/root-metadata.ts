@@ -30,20 +30,6 @@ export const ROOT_METADATA: Metadata = {
   description:
     "A world-class weather intelligence platform: global radar, AI copilot, travel mode and professional forecasts.",
   applicationName: "Weathervio",
-  // Eigentumsnachweis fuer Seznam Webmaster (reporter.seznam.cz), Tschechiens eigener Suchindex.
-  // Next rendert daraus <meta name="seznam-wmt" content="…"/> in den <head> JEDER Seite, weil
-  // beide Root-Layouts — (en) und (intl)/[lang] — dieselbe ROOT_METADATA teilen.
-  //
-  // WARUM DER TAG UND NICHT DIE DATEI. Der Datei-Weg lief zuerst und scheiterte, ohne dass Seznam
-  // die Datei je abgerufen haette: gemessen am 07.09.2026 kamen aus Seznams Netz (AS43037) an dem
-  // Tag GENAU DREI Anfragen — /robots.txt, / und /cs, alle mit 200 —, keine einzige auf
-  // /seznam-wmt-<token>.txt, und weder 403 noch 429 noch ein TLS-Fehler. Die Startseite holt
-  // Seznam also nachweislich ab, die Pruefdatei nicht. Der Tag sitzt genau dort, wo der Crawler
-  // ohnehin vorbeikommt.
-  //
-  // `verification.other` ist der von Next vorgesehene Weg fuer Anbieter ohne eigenes Feld (google
-  // und yandex haben eigene). Der Wert ist oeffentlich — er steht in jeder ausgelieferten Seite.
-  verification: { other: { "seznam-wmt": "WWBBHwszCJcpCg6h69zDu8IHy6YhV2Mq" } },
   // NO `robots` KEY HERE, deliberately. "index, follow" is the crawler default, so stating it
   // wins nothing — but a root default is INHERITED by the 404, where Next adds its own automatic
   // noindex, and the two then contradict each other inside one <head>. Measured live and again
