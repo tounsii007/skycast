@@ -96,28 +96,56 @@ describe("the nginx map parser sees real entries (guard against a vacuous suite)
       .toBe("generic");
   });
 
-  // Die Gegenprobe zur Aufsperrung: dieselben Agenten, die frueher hier 403 bekamen, muessen jetzt
-  // durch $block_ua fallen UND einen Drossel-Schluessel tragen. Faellt einer von beiden weg, ist
-  // die Aenderung halb — entweder wieder gesperrt oder voellig unbegrenzt.
-  it("die aufgesperrten KI-Anbieter sind nicht gesperrt, aber begrenzt", () => {
+  // 07.09.2026: Die Aufsperrung vom 02.09. ist fuer die INDEX-Agenten zurueckgenommen, fuer die
+  // SUCH-Agenten derselben Anbieter nicht. Dieser Test haelt genau diese Trennung fest, denn sie
+  // haengt allein an der Schreibweise der Tokens in $block_ua: ein `~*Claude` statt `~*ClaudeBot`
+  // kehrt sie still um, und im Log sieht man den Unterschied erst Tage spaeter.
+  it("die Index-/Trainings-Agenten sind gesperrt", () => {
+    const blockUa = block("map $http_user_agent $block_ua");
+    const gesperrt = [
+      "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)",
+      "Mozilla/5.0 (compatible; ClaudeBot/1.0; +claudebot@anthropic.com)",
+      "Mozilla/5.0 (compatible; anthropic-ai/1.0)",
+      "Mozilla/5.0 (compatible; Claude-Web/1.0)",
+      "Mozilla/5.0 (compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot)",
+      "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
+      "Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)",
+      "Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots)",
+    ];
+    for (const ua of gesperrt) expect(mapValue(blockUa, ua), `${ua} muesste 403 bekommen`).toBe("1");
+  });
+
+  it("die SUCH-Agenten derselben Anbieter bleiben offen und tragen einen Drossel-Schluessel", () => {
     const blockUa = block("map $http_user_agent $block_ua");
     const heavy = block("map $http_user_agent $heavy_bot");
     const cases: [string, string][] = [
-      ["Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)", "openai"],
       ["Mozilla/5.0 (compatible; ChatGPT-User/1.0; +https://openai.com/bot)", "openai"],
       ["Mozilla/5.0 (compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot)", "openai"],
-      ["Mozilla/5.0 (compatible; ClaudeBot/1.0; +claudebot@anthropic.com)", "claude"],
-      ["Mozilla/5.0 (compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot)", "amazonbot"],
-      ["Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)", "perplexity"],
+      ["Mozilla/5.0 (compatible; Claude-SearchBot/1.0; +claudebot@anthropic.com)", "claude"],
+      ["Mozilla/5.0 (compatible; Amzn-SearchBot/0.1)", "amazonbot"],
+      ["Mozilla/5.0 (compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)", "perplexity"],
     ];
     for (const [ua, key] of cases) {
-      expect(mapValue(blockUa, ua), `${ua} darf nicht gesperrt sein`).not.toBe("1");
+      expect(mapValue(blockUa, ua), `${ua} darf nicht gesperrt sein — er schickt Besucher`).not.toBe("1");
       expect(mapValue(heavy, ua), `${ua} braucht einen Drossel-Schluessel`).toBe(key);
     }
-    // Applebot: nicht gesperrt, und seine Grenze ist die eigene Zone, nicht $heavy_bot.
+  });
+
+  // Applebot: nicht gesperrt, und seine Grenze ist die eigene Zone, nicht $heavy_bot.
+  it("Applebot ist offen, aber auf 5 r/min gedeckelt", () => {
+    const blockUa = block("map $http_user_agent $block_ua");
     const apple = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.1.1 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)";
     expect(mapValue(blockUa, apple), "Applebot darf nicht gesperrt sein").not.toBe("1");
     expect(mapValue(block("map $http_user_agent $applebot_key"), apple)).toBe("applebot");
+
+    // DIE ZAHL IST DER PUNKT. 15 r/min liessen ihn am 05.-07.09. trotz 66 % Drosselung noch
+    // 46.590 Seiten holen — mehr als Googlebot (5.688). Ein Deckel oberhalb des Appetits ist
+    // keiner, deshalb prueft dieser Test die Rate und nicht die Verdrahtung.
+    const zone = /limit_req_zone \$applebot_key zone=applebot:\d+m rate=(\d+)r\/(s|m);/.exec(conf());
+    expect(zone, "zone=applebot fehlt").not.toBeNull();
+    const proTag = zone![2] === "s" ? Number(zone![1]) * 86400 : Number(zone![1]) * 60 * 24;
+    expect(proTag, `Deckel ${proTag}/Tag liegt ueber der Entscheidung vom 07.09.`).toBeLessThanOrEqual(7200);
+
     // Applebot-Extended ist Apples TRAINING-Agent und bleibt gesperrt — der Name traegt denselben
     // Wortstamm, die Entscheidung ist die entgegengesetzte.
     const ext = "Mozilla/5.0 (compatible; Applebot-Extended/0.1; +http://www.apple.com/go/applebot)";
@@ -125,11 +153,15 @@ describe("the nginx map parser sees real entries (guard against a vacuous suite)
   });
 });
 
-describe("Ahrefs: the enforced half (nginx 403)", () => {
-  it("$block_ua matches neither agent", () => {
+describe("Ahrefs: die erzwungene Haelfte (nginx 403)", () => {
+  it("AhrefsBot bekommt 403, AhrefsSiteAudit nicht", () => {
     const body = block("map $http_user_agent $block_ua");
-    // Value 1 anywhere in this map means a 403 on all content.
-    expect(mapValue(body, UA.bot), "AhrefsBot would get a 403").toBe("0");
+    // Seit 07.09.2026 getrennt: der BACKLINK-Crawler kostet und bringt nichts (16.897 Seiten in
+    // drei Tagen), das SITE AUDIT ist das Werkzeug, mit dem diese Seite geprueft wird. Ein 403 auf
+    // den Audit-Agenten liefert einen Bericht ueber 2 URLs mit Health-Score 100 % — gruen ueber
+    // nichts. Die zwei Tokens trennen das, und nur weil "AhrefsBot" nicht in "AhrefsSiteAudit"
+    // steckt: ein `~*Ahrefs` an dieser Stelle wuerde beide sperren.
+    expect(mapValue(body, UA.bot), "AhrefsBot muesste 403 bekommen").toBe("1");
     expect(mapValue(body, UA.audit), "AhrefsSiteAudit would get a 403").toBe("0");
   });
 
@@ -145,7 +177,7 @@ describe("Ahrefs: the enforced half (nginx 403)", () => {
   });
 });
 
-describe("Ahrefs: the cooperative half (robots.txt, both copies)", () => {
+describe("Ahrefs: die kooperative Haelfte (robots.txt, beide Kopien)", () => {
   const disallowedAgents = (body: string): Set<string> => {
     // Agents whose group ends in `Disallow: /`. Groups are separated by blank lines.
     const out = new Set<string>();
@@ -156,22 +188,22 @@ describe("Ahrefs: the cooperative half (robots.txt, both copies)", () => {
     return out;
   };
 
-  it("the SERVED copy (nginx) disallows neither agent", () => {
+  it("die AUSGELIEFERTE Kopie (nginx) sperrt nur den Backlink-Crawler aus", () => {
     const src = conf();
     const at = src.indexOf("location = /robots.txt");
     const open = src.indexOf("return 200 '", at) + "return 200 '".length;
     const body = src.slice(open, src.indexOf("';", open));
     const blocked = disallowedAgents(body);
-    expect([...blocked].filter((a) => /ahrefs/i.test(a))).toEqual([]);
+    expect([...blocked].filter((a) => /ahrefs/i.test(a))).toEqual(["AhrefsBot"]);
   });
 
-  it("the app route disallows neither agent", () => {
+  it("die App-Route sagt dasselbe", () => {
     const rules = robots().rules;
     const list = Array.isArray(rules) ? rules : [rules];
     const blocked = list
       .filter((r) => (Array.isArray(r.disallow) ? r.disallow.includes("/") : r.disallow === "/"))
       .flatMap((r) => (Array.isArray(r.userAgent) ? r.userAgent : r.userAgent ? [r.userAgent] : []));
-    expect(blocked.filter((a) => /ahrefs/i.test(a))).toEqual([]);
+    expect(blocked.filter((a) => /ahrefs/i.test(a))).toEqual(["AhrefsBot"]);
   });
 });
 

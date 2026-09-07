@@ -50,6 +50,27 @@ const AI_CRAWLERS = [
   "Kangaroo Bot",
   "PanguBot",
   "Webzio-Extended",
+  // Am 07.09.2026 WIEDER aufgenommen, auf Betreiberentscheidung nach der Crawler-Messung ueber
+  // den 05.-07.09.: die Index-/Trainings-Agenten von OpenAI, Anthropic, Amazon, Perplexity und
+  // Ahrefs, dazu YandexBot. In drei Tagen lieferten sie zusammen 158.920 Seiten aus, gegen 5.688
+  // an Googlebot.
+  //
+  // NUR DIE INDEX-AGENTEN. Die SUCH-Agenten derselben Anbieter — OAI-SearchBot, ChatGPT-User,
+  // Claude-SearchBot, Amzn-SearchBot, Perplexity-User — stehen bewusst NICHT hier: sie schicken
+  // Besucher. Eine Zeile `Claude-Web` deckt `Claude-SearchBot` nicht mit ab, und genau darauf
+  // beruht die Trennung; wer hier einen Anbieternamen kuerzt, kehrt die Entscheidung um.
+  //
+  // AhrefsSiteAudit fehlt aus demselben Grund und einem zweiten: diese Seite wird mit ihm
+  // auditiert, und ein Crawler, der nicht darf, liefert einen leeren Bericht mit Health-Score
+  // 100 % — ein gruener Bericht ueber nichts.
+  "GPTBot",
+  "ClaudeBot",
+  "anthropic-ai",
+  "Claude-Web",
+  "Amazonbot",
+  "PerplexityBot",
+  "AhrefsBot",
+  "YandexBot",
 ];
 
 // Applebot — Apple's SEARCH crawler (Siri, Spotlight, Safari suggestions). WIEDER GEOEFFNET am
