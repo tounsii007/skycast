@@ -160,13 +160,19 @@ describe("the nginx map parser sees real entries (guard against a vacuous suite)
     }
   });
 
-  it("SeznamBot ist weder gesperrt noch in einen Fremd-Eimer gefallen", () => {
-    // Tschechiens eigener Suchindex, dieselbe Kategorie wie Bravebot und Qwantbot. Er traegt
-    // "Bot" im Namen und faellt damit in den generischen 2-r/s-Auffangausdruck — das ist heute
-    // hingenommen (er kam zuletzt gar nicht vor), aber es darf keine SPERRE daraus werden.
+  it("SeznamBot ist weder gesperrt noch gedrosselt", () => {
+    // Tschechiens eigener Suchindex, dieselbe Kategorie wie Bravebot und Qwantbot — seit dem
+    // 07.09.2026 ist die Seite dort verifiziert und die Sitemap eingereicht.
+    //
+    // DER LEERE SCHLUESSEL IST DER PUNKT, nicht die fehlende Sperre. "SeznamBot" enthaelt "bot"
+    // und faellt ohne eigene Zeile in den generischen 2-r/s-Eimer, den sich jeder fremde Crawler
+    // teilt. Das sieht im Log wie Normalbetrieb aus, weil eine Drossel 429 antwortet und nicht
+    // 403 — genau daran ist es bei Qwantbot und bei Applebot schon zweimal aufgefallen.
     const ua = "Mozilla/5.0 (compatible; SeznamBot/4.0; +http://napoveda.seznam.cz/en/seznambot-intro/)";
     expect(mapValue(block("map $http_user_agent $block_ua"), ua), "SeznamBot darf nicht gesperrt sein")
       .not.toBe("1");
+    expect(mapValue(block("map $http_user_agent $heavy_bot"), ua), "SeznamBot im generischen Eimer")
+      .toBe("");
   });
 
   it("Applebot ist offen, aber auf 5 r/min gedeckelt", () => {
