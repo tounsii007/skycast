@@ -70,7 +70,6 @@ const AI_CRAWLERS = [
   "Amazonbot",
   "PerplexityBot",
   "AhrefsBot",
-  "YandexBot",
 ];
 
 // Applebot — Apple's SEARCH crawler (Siri, Spotlight, Safari suggestions). WIEDER GEOEFFNET am

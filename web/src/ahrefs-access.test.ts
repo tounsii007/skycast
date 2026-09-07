@@ -110,7 +110,6 @@ describe("the nginx map parser sees real entries (guard against a vacuous suite)
       "Mozilla/5.0 (compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot)",
       "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
       "Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)",
-      "Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots)",
     ];
     for (const ua of gesperrt) expect(mapValue(blockUa, ua), `${ua} muesste 403 bekommen`).toBe("1");
   });
@@ -132,6 +131,26 @@ describe("the nginx map parser sees real entries (guard against a vacuous suite)
   });
 
   // Applebot: nicht gesperrt, und seine Grenze ist die eigene Zone, nicht $heavy_bot.
+  it("YandexBot ist wieder frei — die Seite ist bei Yandex Webmaster angemeldet", () => {
+    // Am 07.09.2026 fuer wenige Stunden gesperrt, dann zurueckgenommen: der Betreiber verbindet
+    // die Seite mit Yandex Webmaster. Ein Suchindex, der nicht crawlen darf, fuellt dort nichts.
+    const ua = "Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots)";
+    expect(mapValue(block("map $http_user_agent $block_ua"), ua), "YandexBot darf nicht gesperrt sein")
+      .not.toBe("1");
+    // Er bleibt aber gedrosselt — frei heisst nicht unbegrenzt.
+    expect(mapValue(block("map $http_user_agent $heavy_bot"), ua)).toBe("seo-ai");
+  });
+
+  it("der Yandex-Eigentumsnachweis wird am Edge ausgeliefert", () => {
+    // Ohne exact-match location beantwortet die App den Pfad mit einer noindex-Seite und 200 —
+    // ein Soft-404, den Yandex als falsche Datei liest, nicht als fehlende.
+    const src = conf();
+    expect(src, "keine location fuer die Pruefdatei").toMatch(
+      /location = \/yandex_65a74b0b65364c08\.html \{/,
+    );
+    expect(src, "der Pruefstring fehlt in der Antwort").toContain("Verification: 65a74b0b65364c08");
+  });
+
   it("Applebot ist offen, aber auf 5 r/min gedeckelt", () => {
     const blockUa = block("map $http_user_agent $block_ua");
     const apple = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.1.1 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)";
