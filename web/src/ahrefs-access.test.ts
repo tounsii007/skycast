@@ -137,8 +137,12 @@ describe("the nginx map parser sees real entries (guard against a vacuous suite)
     const ua = "Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots)";
     expect(mapValue(block("map $http_user_agent $block_ua"), ua), "YandexBot darf nicht gesperrt sein")
       .not.toBe("1");
-    // Er bleibt aber gedrosselt — frei heisst nicht unbegrenzt.
-    expect(mapValue(block("map $http_user_agent $heavy_bot"), ua)).toBe("seo-ai");
+    // Und seit 07.09.2026 auch nicht mehr gedrosselt: er stand bis dahin im geteilten
+    // `seo-ai`-Eimer, gemessen 16x200 + 24x429 bei 40 parallelen Anfragen. Ein Einzelabruf
+    // verriet davon nichts — genau deshalb prueft dieser Test den SCHLUESSEL und nicht den
+    // Statuscode.
+    expect(mapValue(block("map $http_user_agent $heavy_bot"), ua), "Yandex noch gedrosselt")
+      .toBe("");
   });
 
   it("der Yandex-Eigentumsnachweis wird am Edge ausgeliefert", () => {
