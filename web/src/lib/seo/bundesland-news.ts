@@ -8851,6 +8851,21 @@ const decimalSep = (lang: string): string => {
   }
 };
 
+/**
+ * The metaTitle as the translator wrote it — BEFORE the 49-unit body clamp.
+ *
+ * `bundeslandCopy` clamps to the body budget because the brand template appends 13 characters,
+ * and that clamp deletes the descriptive tail rather than truncating. `weatherNewsMetadata`
+ * budgets the title itself (see absoluteTitle) and therefore needs the unclamped source: passing
+ * the clamped one would mean re-clamping an already-shortened string, which is exactly the
+ * measurement trap that hid this for a fortnight — clamping twice is idempotent, so the loss
+ * looked like it was not happening.
+ */
+export function bundeslandMetaTitleRaw(topic: BundeslandTopic, lang: string): string {
+  const copy = (topic.copy as Record<string, BundeslandCopy>)[lang] ?? topic.copy.en;
+  return copy.metaTitle;
+}
+
 export function bundeslandCopy(topic: BundeslandTopic, lang: string): BundeslandCopy {
   const copy = (topic.copy as Record<string, BundeslandCopy>)[lang] ?? topic.copy.en;
   // This accessor is the ONLY path to a whole-country title, and it was the only per-view locale

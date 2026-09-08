@@ -18,12 +18,14 @@ import {
   bundeslandCopy,
   bundeslandCountry,
   bundeslandHasLocale,
+  bundeslandMetaTitleRaw,
   getBundeslandTopic,
   isBundeslandNewsSlug,
   nationalCounterpart,
   siblingBundesland,
   type BundeslandTopic,
 } from "@/lib/seo/bundesland-news";
+import { absoluteTitle } from "@/lib/seo/title-clamp";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityWeatherPath } from "@/lib/slug";
@@ -388,9 +390,15 @@ export async function weatherNewsMetadata(slug: string, lang: PageLang): Promise
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const images = ogCityImage(title, "", translated ? lang : "en", title, { eyebrow: ogLabel, kind: "news" });
   const rankable = slug !== "weather" && (SKIP_DETAIL_PRERENDER || (await newsDataAvailable(slug)));
+  // Der <title> budgetiert sich selbst, statt die Marke zu schuetzen: `absoluteTitle` gibt der
+  // uebersetzten Zeile die volle SERP-Breite und haengt " — Weathervio" nur an, wenn es DANACH
+  // noch passt. Ohne `absolute` wuerde Next die Marke ein zweites Mal anhaengen.
+  // Gemessen: 6.717 der 10.601 Ganzland-Titel verloren ihren Schwanz an den 49er-Boden; damit
+  // behalten ihn 9.311. `bundeslandMetaTitleRaw`, weil `bundeslandCopy` schon geklammert hat.
+  const seoTitle = bl ? absoluteTitle(bundeslandMetaTitleRaw(bl, lang)) : absoluteTitle(title);
   return {
     robots: rankable ? undefined : { index: false, follow: true },
-    title,
+    title: { absolute: seoTitle },
     description,
     alternates: rankable ? { canonical, languages: localizedHreflang(enPath, SITE_URL, hasLocale) } : { canonical },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "article", images },

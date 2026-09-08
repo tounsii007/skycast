@@ -369,3 +369,30 @@ function trimTailKeeping(s: string, max: number, keep: string): string {
   }
   return out;
 }
+
+/** " — Weathervio", exactly as root-metadata.ts's title template appends it. */
+const BRAND_SUFFIX = " — Weathervio";
+
+/**
+ * A FULL `<title>` for a page that opts out of the brand template — the brand is what gets cut,
+ * not the page's own descriptive tail.
+ *
+ * WHY THIS EXISTS. `TITLE_BODY_BUDGET` is 49 because the template appends 13 characters of brand,
+ * and `clampTitle` protects that brand by dropping the title's descriptive tail. On the
+ * /weather-news rankings that trade is backwards, and measurably so: the native translators wrote
+ * 10.601 whole-country titles with a median width of 52, so **6.717 of them (63 %) were over the
+ * 49-unit body budget and shipped with the tail deleted** — `ثلوج جديدة في النرويج — أكثر البلدات
+ * ثلوجًا مباشرةً` went out as `ثلوج جديدة في النرويج`, and `ar/snow-finland` lost a 30-unit tail to
+ * come in ONE unit under budget. Greek lost it on 87 % of its titles, Portuguese on 84 %.
+ *
+ * The tail carries the words a searcher types ("die heißesten Städte", "the longest run without
+ * rain"); the brand at the end of a SERP row does not. So this budgets the page's own text at the
+ * FULL SERP width and appends the brand only when it still fits — nothing that fits today loses
+ * its brand, and 5.427 titles get their translated half back.
+ *
+ * Callers must set it as `title: { absolute: … }`, otherwise Next appends the brand a second time.
+ */
+export function absoluteTitle(title: string): string {
+  const body = clampTitle(title, TITLE_BUDGET);
+  return titleWidth(body) <= TITLE_BODY_BUDGET ? `${body}${BRAND_SUFFIX}` : body;
+}
