@@ -98,7 +98,10 @@ describe("canonicalCountrySlug()", () => {
     expect(canonicalCountrySlug("turkey")).toBe("turkiye");
     expect(canonicalCountrySlug("the-netherlands")).toBe("netherlands");
     expect(canonicalCountrySlug("ivory-coast")).toBe("cote-divoire");
-    expect(canonicalCountrySlug("hong-kong")).toBe("hong-kong-sar-china");
+    // HK ist kein Speicher-Alias mehr — Kanon und Speicher sagen beide `hong-kong`. Die
+    // abgeloeste Schreibweise bleibt als RETIRED_COUNTRY_SLUGS erhalten und muss weiter zeigen.
+    expect(canonicalCountrySlug("hong-kong")).toBe("hong-kong");
+    expect(canonicalCountrySlug("hong-kong-sar-china")).toBe("hong-kong");
   });
 
   it("passes an already-canonical slug through untouched", () => {

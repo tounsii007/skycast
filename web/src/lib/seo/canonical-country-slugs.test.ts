@@ -25,7 +25,9 @@ describe("hand-written country links use the canonical slug", () => {
     expect(CANONICAL.size).toBeGreaterThan(200);
     expect(CANONICAL.has("turkiye")).toBe(true);
     expect(CANONICAL.has("turkey")).toBe(false);
-    expect(CANONICAL.has("hong-kong-sar-china")).toBe(true);
+    expect(CANONICAL.has("hong-kong")).toBe(true);
+    // Seit 08.09.2026 abgeloest — ein Link darauf ist ab jetzt genau so veraltet wie /turkey/.
+    expect(CANONICAL.has("hong-kong-sar-china")).toBe(false);
   });
 
   for (const file of FILES_WITH_HANDWRITTEN_LINKS) {

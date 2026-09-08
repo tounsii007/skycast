@@ -32,7 +32,7 @@ const CITY_POOL: Array<[string, string]> = [
   ["Dubai", "/weather/united-arab-emirates/dubai"], ["Singapore", "/weather/singapore/singapore"],
   ["Istanbul", "/weather/turkiye/istanbul"], ["Barcelona", "/weather/spain/barcelona"],
   ["Vienna", "/weather/austria/vienna"], ["Munich", "/weather/germany/munich"],
-  ["Los Angeles", "/weather/united-states/los-angeles"], ["Hong Kong", "/weather/hong-kong-sar-china/hong-kong"],
+  ["Los Angeles", "/weather/united-states/los-angeles"], ["Hong Kong", "/weather/hong-kong/hong-kong"],
   ["Lisbon", "/weather/portugal/lisbon"], ["Prague", "/weather/czechia/prague"],
   ["Bangkok", "/weather/thailand/bangkok"], ["Cairo", "/weather/egypt/cairo"],
   ["Stockholm", "/weather/sweden/stockholm"], ["Athens", "/weather/greece/athens"],

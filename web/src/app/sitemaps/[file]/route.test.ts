@@ -36,15 +36,16 @@ vi.mock("@/lib/db/seo", () => ({
   // travel-destinations.ts (pulled in via the best-time region category) resolves place slugs
   // through this DB lookup; without it in the mock, building the non-city categories throws.
   looseCitySlug: async (c: { slug: string }) => c.slug,
-  // "turkey" and "hong-kong" are the STORE's names for TR and HK; the pages canonicalise to
-  // "turkiye" and "hong-kong-sar-china". They are here so the chunk route's re-keying is exercised
+  // "turkey" is the STORE's name for TR and the page canonicalises to "turkiye";
+  // "hong-kong-sar-china" is HK's RETIRED canonical and the page canonicalises to "hong-kong".
+  // They are here so the chunk route's re-keying is exercised
   // against the same shape the live store returns.
   regionHubPaths: async () => [
     "/weather/germany/bavaria",
     "/weather/france/normandy",
     "/weather/turkey/tokat-province",
   ],
-  shadowedCityPaths: async () => ["/weather/germany/hesse/friedberg", "/weather/hong-kong/tai-po"],
+  shadowedCityPaths: async () => ["/weather/germany/hesse/friedberg", "/weather/hong-kong-sar-china/tai-po"],
   // compare-pairs injects curated holiday destinations (Ibiza, Santorini, …) that sit below the
   // population scan, resolving each bare slug against the store first. It gained that dependency
   // after this mock was written, so every test here died at module load on the missing export.
@@ -107,8 +108,8 @@ describe("sitemap chunk route", () => {
 
   it("re-keys the alias in a 4-segment shadowed-city path too", async () => {
     const { xml } = await body("shadowed-cities-0.xml");
-    expect(xml).toContain("<loc>https://weathervio.com/weather/hong-kong-sar-china/tai-po</loc>");
-    expect(xml).not.toContain("/weather/hong-kong/tai-po");
+    expect(xml).toContain("<loc>https://weathervio.com/weather/hong-kong/tai-po</loc>");
+    expect(xml).not.toContain("/weather/hong-kong-sar-china/tai-po");
   });
 
   it("leaves countries that need no re-keying untouched", async () => {

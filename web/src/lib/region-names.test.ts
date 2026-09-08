@@ -44,7 +44,10 @@ describe("the region-name pins", () => {
   // slugs below. Changing a pinned English name MOVES indexed URLs, so pin the slugs too.
   it("produce the country slugs the routes and the sitemap already use", () => {
     expect(countrySlugFromCode("FK")).toBe("falkland-islands");
-    expect(countrySlugFromCode("HK")).toBe("hong-kong-sar-china");
+    // HK wurde am 08.09.2026 bewusst verkuerzt: "Hong Kong SAR China" -> "Hong Kong". MO hat
+    // dieselbe Form und wurde ABSICHTLICH nicht mitgezogen — indexierte URLs verschiebt man je
+    // Land, nicht im Rutsch. Steht hier nebeneinander, damit der Unterschied sichtbar bleibt.
+    expect(countrySlugFromCode("HK")).toBe("hong-kong");
     expect(countrySlugFromCode("MO")).toBe("macao-sar-china");
     expect(countrySlugFromCode("PS")).toBe("palestinian-territories");
   });
@@ -52,6 +55,9 @@ describe("the region-name pins", () => {
   it("keep the slug → code reverse map in step with the forward slug", () => {
     // db/seo + the city resolver recover the code from the slug the links carry. If the pins
     // moved the forward slug without the reverse map following, those routes would 404.
+    expect(countryCcsFromSlug("hong-kong")).toContain("HK");
+    // Und die abgeloeste Schreibweise ebenfalls. Faellt sie hier heraus, laeuft jede alte
+    // indexierte URL, die den Umschluessel-Schritt umgeht, in ein 404 statt in die neue Seite.
     expect(countryCcsFromSlug("hong-kong-sar-china")).toContain("HK");
     expect(countryCcsFromSlug("macao-sar-china")).toContain("MO");
     expect(countryCcsFromSlug("falkland-islands")).toContain("FK");
@@ -61,7 +67,7 @@ describe("the region-name pins", () => {
   it("resolve a locale the way the dictionary does: exact, then base subtag, then English", () => {
     expect(pinnedRegionName("HK", "de")).toBe("Sonderverwaltungsregion Hongkong");
     expect(pinnedRegionName("HK", "de-AT")).toBe("Sonderverwaltungsregion Hongkong");
-    expect(pinnedRegionName("HK", "xx")).toBe("Hong Kong SAR China");
+    expect(pinnedRegionName("HK", "xx")).toBe("Hong Kong");
     expect(pinnedRegionName("hk", "de")).toBe("Sonderverwaltungsregion Hongkong");
   });
 
@@ -102,9 +108,28 @@ describe("every helper that renders or slugs a country consults the pins", () =>
   // something else for a pinned code, that is information, not a failure of the pin — the pin
   // is doing its job. What must never happen is the reverse: a code we do NOT pin drifting.
   // This canary reports the drift the pins were built from, so the set can be re-measured.
+  // HK ist die EINE Ausnahme: sein Pin ist bewusst NICHT der Wert dieser Laufzeit (08.09.2026,
+  // "Hong Kong SAR China" -> "Hong Kong", siehe region-names.ts). Eine blosse Ausnahmeliste haette
+  // den Kanarienvogel fuer HK abgeschaltet — dann waere eine ECHTE spaetere ICU-Verschiebung dort
+  // unbemerkt geblieben. Deshalb steht hier BEIDES: der Wert, gegen den die Ausnahme gemessen
+  // wurde, und unserer. Bewegt sich ICU spaeter auch bei HK, schlaegt die erste Zusicherung an.
+  const INTENTIONAL_OVERRIDE: Record<string, { icu: string; ours: string }> = {
+    HK: { icu: "Hong Kong SAR China", ours: "Hong Kong" },
+  };
+
   it("still matches this runtime for at least the codes it was generated from", () => {
     const dn = new Intl.DisplayNames(["en"], { type: "region" });
-    const drifted = PINNED_REGION_CODES.filter((cc) => dn.of(cc) !== REGION_NAME_PINS[cc].en);
+    for (const [cc, o] of Object.entries(INTENTIONAL_OVERRIDE)) {
+      expect(
+        dn.of(cc),
+        `${cc}: diese Laufzeit sagt etwas anderes als der Wert, gegen den die Ausnahme gemessen ` +
+          "wurde — die Ausnahme neu begruenden, nicht einfach nachziehen",
+      ).toBe(o.icu);
+      expect(REGION_NAME_PINS[cc].en, `${cc}: Pin und dokumentierte Ausnahme klaffen`).toBe(o.ours);
+    }
+    const drifted = PINNED_REGION_CODES.filter(
+      (cc) => !INTENTIONAL_OVERRIDE[cc] && dn.of(cc) !== REGION_NAME_PINS[cc].en,
+    );
     expect(
       drifted,
       `this runtime's ICU has moved for: ${drifted.join(", ")} — re-measure the divergent set ` +

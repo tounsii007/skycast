@@ -24,14 +24,14 @@ describe("sitemap gate — country aliases are rewritten, not dropped", () => {
         sitemapReady([
           e("/weather/turkey/tokat-province"),
           e("/country/the-netherlands"),
-          e("/uv-index/hong-kong/tai-po"),
+          e("/uv-index/hong-kong-sar-china/tai-po"),
           e("/weather-records/turkey"),
         ]),
       ),
     ).toEqual([
       "/weather/turkiye/tokat-province",
       "/country/netherlands",
-      "/uv-index/hong-kong-sar-china/tai-po",
+      "/uv-index/hong-kong/tai-po",
       "/weather-records/turkiye",
     ]);
   });

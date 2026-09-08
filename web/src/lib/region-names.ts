@@ -21,11 +21,24 @@
 //     name, and "Hong Kong" sorts under H while "R.A.S. chinoise de Hong Kong" sorts under R,
 //     so every card after that point moved — a reorder no suppressHydrationWarning can absorb.
 //
-// PINNED TO THE SERVER SPELLING, deliberately. The browser's is arguably the nicer copy, but
-// the whole URL layer is built on Node's: countrySlugFromCode() slugs it, the sitemap ships
-// /country/hong-kong-sar-china, and seo/resolve-city-server.ts special-cases those exact
-// strings. Adopting the browser's names would silently move indexed URLs. These values are
-// therefore what the server ALREADY renders today — the client just stops disagreeing.
+// PINNED TO THE SERVER SPELLING for FK, MO and PS: the whole URL layer is built on Node's
+// spelling, countrySlugFromCode() slugs it, and adopting the browser's names would silently move
+// indexed URLs. For those three the values are what the server ALREADY renders — the client just
+// stops disagreeing.
+//
+// HK IS THE ONE DELIBERATE EXCEPTION (08.09.2026). Its English pin was "Hong Kong SAR China",
+// which slugged to `hong-kong-sar-china` — a URL nobody searches for, seven syllables of
+// administrative nomenclature in a slot where "hong-kong" is the name the world uses. It also
+// disagreed with the store, which has indexed the place as `hong-kong` all along, so the alias
+// machinery below had to carry HK in both directions for no gain. The pin now reads "Hong Kong":
+// canonical and store slug coincide, HK drops out of CANONICAL_COUNTRY_SLUG entirely, and the
+// retired spelling lives on as a LEGACY entry in seo/country-canonical so the ~140 indexed
+// /…/hong-kong-sar-china/… URLs keep 301-ing instead of dying.
+//
+// Hydration is unaffected: BOTH runtimes read this table, so they agree on whatever it says —
+// the pin's job is agreement, not any particular spelling. MO ("Macao SAR China") has the
+// identical shape and is deliberately NOT changed here; moving indexed URLs is a decision per
+// country, not a sweep.
 //
 // The table is a CONSTANT, not something derived at runtime: pinning to whatever ICU the
 // current Node happens to carry would put the URL shape at the mercy of a Node upgrade.
@@ -39,6 +52,36 @@
 
 /** The four codes whose CLDR spelling differs between Node and the browser. */
 export const PINNED_REGION_CODES = ["FK", "HK", "MO", "PS"] as const;
+
+/**
+ * Country slugs this site USED to canonicalise to, and the slug that replaced them.
+ *
+ * A retired canonical is not a spelling variant — it is a URL Google has indexed, Bing has
+ * indexed, and other sites may link. Dropping it does not make it disappear; it makes it 404.
+ * Two independent places therefore have to keep answering to it, and both read this map:
+ *
+ *   • seo/country-canonical  — so the path still RE-KEYS onto the new slug (the 301)
+ *   • seo/country-slug       — so the reverse slug→code lookup still finds the country, for
+ *                              anything that reaches the resolver without passing the re-keying
+ *
+ * `hong-kong-sar-china` → `hong-kong` (08.09.2026): the English pin for HK read
+ * "Hong Kong SAR China". Its slug was seven syllables of administrative nomenclature in a slot
+ * where the world writes "hong-kong", and it disagreed with the store, which has indexed the
+ * place as `hong-kong` all along. Once the pin became "Hong Kong", canonical and store slug
+ * coincided and HK fell out of the alias machinery altogether — which would have taken the old
+ * form's redirect with it, silently, because nothing tests a slug that no longer exists.
+ *
+ * Measured before the change, in the SERVED sitemap and over all 127 chunks: 1.005 URLs carried
+ * `hong-kong-sar-china`. (A 10-chunk sample said 140. It was the same mistake as always — a
+ * sample of a population-ordered corpus is not the corpus, and HK's places sit in the middle of
+ * the ordering, not the head.) 325 of those are the cities category; the rest are the verticals.
+ *
+ * Entries stay here PERMANENTLY. There is no expiry that is safe to guess — a link on someone
+ * else's page outlives any window we would pick.
+ */
+export const RETIRED_COUNTRY_SLUGS: ReadonlyMap<string, string> = new Map([
+  ["hong-kong-sar-china", "hong-kong"],
+]);
 
 /** cc → locale → the SERVER's spelling. `en` doubles as the fallback for unlisted locales. */
 export const REGION_NAME_PINS: Record<string, Record<string, string>> = {
@@ -54,7 +97,7 @@ export const REGION_NAME_PINS: Record<string, Record<string, string>> = {
     ja: "フォークランド諸島", zh: "福克兰群岛", ko: "포클랜드 제도", vi: "Quần đảo Falkland",
   },
   HK: {
-    en: "Hong Kong SAR China", de: "Sonderverwaltungsregion Hongkong",
+    en: "Hong Kong", de: "Sonderverwaltungsregion Hongkong",
     fr: "R.A.S. chinoise de Hong Kong", es: "RAE de Hong Kong (China)", it: "RAS di Hong Kong",
     pt: "Hong Kong, RAE da China", nl: "Hongkong SAR van China", pl: "SRA Hongkong (Chiny)",
     ru: "Гонконг (САР)", uk: "Гонконг, ОАР Китаю", ro: "R.A.S. Hong Kong, China",

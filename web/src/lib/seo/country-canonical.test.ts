@@ -28,7 +28,11 @@ describe("canonicalCountryPath", () => {
 
   it("re-keys a per-place vertical", () => {
     expect(canonicalCountryPath("/wind-energy/turkey/umraniye")).toBe("/wind-energy/turkiye/umraniye");
-    expect(canonicalCountryPath("/uv-index/hong-kong/tai-po")).toBe("/uv-index/hong-kong-sar-china/tai-po");
+    // HK laeuft seit 08.09.2026 andersherum: `hong-kong` IST der Kanon, und die abgeloeste
+    // Schreibweise wird auf ihn umgeschlueselt. Beide Richtungen stehen hier, weil nur die
+    // zweite verhindert, dass die ~140 indexierten Alt-URLs still ins Leere laufen.
+    expect(canonicalCountryPath("/uv-index/hong-kong/tai-po")).toBe("/uv-index/hong-kong/tai-po");
+    expect(canonicalCountryPath("/uv-index/hong-kong-sar-china/tai-po")).toBe("/uv-index/hong-kong/tai-po");
   });
 
   it("re-keys a 4-segment city path", () => {
@@ -45,7 +49,8 @@ describe("canonicalCountryPath", () => {
     expect(canonicalCountryPath("/country/turkey")).toBe("/country/turkiye");
     expect(canonicalCountryPath("/best-weather/turkey")).toBe("/best-weather/turkiye");
     expect(canonicalCountryPath("/weather-records/turkey")).toBe("/weather-records/turkiye");
-    expect(canonicalCountryPath("/severe-weather/hong-kong")).toBe("/severe-weather/hong-kong-sar-china");
+    expect(canonicalCountryPath("/severe-weather/hong-kong")).toBe("/severe-weather/hong-kong");
+    expect(canonicalCountryPath("/severe-weather/hong-kong-sar-china")).toBe("/severe-weather/hong-kong");
   });
 
   it("leaves two-segment hubs that key on something else alone", () => {

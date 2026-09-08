@@ -9,7 +9,7 @@
 // Kept dependency-free (only lib/slug) so it can be imported by both server modules without
 // pulling the heavy places dataset, and without a circular import between them.
 import { slugify } from "@/lib/slug";
-import { pinnedEnglishRegionName } from "@/lib/region-names";
+import { pinnedEnglishRegionName, RETIRED_COUNTRY_SLUGS } from "@/lib/region-names";
 
 // CLDR keeps deprecated region codes whose English name equals a still-assigned country's, so they
 // slugify identically: DD (East Germany) → "germany" like DE, ZR (Zaire) → "congo-kinshasa" like CD,
@@ -58,6 +58,14 @@ const SLUG_TO_CCS: Map<string, string[]> = (() => {
     // Push deprecated aliases (DD, ZR, BU…) after live codes so [0] is always the canonical country.
     for (const arr of m.values()) {
       if (arr.length > 1) arr.sort((x, y) => Number(DEPRECATED_CCS.has(x)) - Number(DEPRECATED_CCS.has(y)));
+    }
+    // A RETIRED canonical resolves to whatever its replacement resolves to. Without this, an old
+    // indexed URL that reaches the resolver directly — a stale link, a crawler replaying its own
+    // history, anything that skips the re-keying — finds no country at all and 404s. It is the
+    // same slug the re-keying redirects, entered from the other side.
+    for (const [retired, current] of RETIRED_COUNTRY_SLUGS) {
+      const ccs = m.get(current);
+      if (ccs && !m.has(retired)) m.set(retired, [...ccs]);
     }
   }
   return m;

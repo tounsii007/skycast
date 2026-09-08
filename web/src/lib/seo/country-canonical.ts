@@ -1,5 +1,6 @@
 import { COUNTRIES_STATIC } from "@/lib/seo/countries-static";
 import { countrySlugFromCode } from "@/lib/slug";
+import { RETIRED_COUNTRY_SLUGS } from "@/lib/region-names";
 
 /**
  * The two directions of the country-slug alias problem, in one dependency-free module.
@@ -25,6 +26,11 @@ for (const c of COUNTRIES_STATIC) {
     STORE_COUNTRY_SLUG.set(canonical, c.slug);
   }
 }
+
+// Retired canonicals re-key exactly like a store spelling does, so the 301 machinery below needs
+// no special case. The table and the reasoning live in lib/region-names, next to the pin that
+// caused the retirement — see RETIRED_COUNTRY_SLUGS.
+for (const [retired, current] of RETIRED_COUNTRY_SLUGS) CANONICAL_COUNTRY_SLUG.set(retired, current);
 
 /** The canonical form of a country slug; unknown slugs pass through unchanged. */
 export function canonicalCountrySlug(slug: string): string {

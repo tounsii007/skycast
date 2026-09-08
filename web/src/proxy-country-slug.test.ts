@@ -57,7 +57,12 @@ describe("country slug aliases — the table", () => {
     expect(ALIASES.length).toBeGreaterThan(20);
     expect(ALIASES).toContainEqual({ store: "turkey", canonical: "turkiye" });
     expect(ALIASES).toContainEqual({ store: "the-netherlands", canonical: "netherlands" });
-    expect(ALIASES).toContainEqual({ store: "hong-kong", canonical: "hong-kong-sar-china" });
+    // HK steht seit 08.09.2026 NICHT mehr in dieser Tabelle: Kanon und Speicher sagen beide
+    // `hong-kong`, es gibt nichts mehr zu uebersetzen. Die abgeloeste Schreibweise wird
+    // stattdessen ueber RETIRED_COUNTRY_SLUGS umgeschluesselt — hier mitgeprueft, weil ein
+    // Verschwinden aus BEIDEN Tabellen die alten URLs toeten wuerde.
+    expect(ALIASES.some((a) => a.store === "hong-kong")).toBe(false);
+    expect(canonicalCountryPath("/weather/hong-kong-sar-china/tai-po")).toBe("/weather/hong-kong/tai-po");
   });
 });
 
