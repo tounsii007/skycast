@@ -20,6 +20,21 @@ function airportAliasPath(path: string): string {
   return target ? `/airport-weather/${target}` : path;
 }
 
+/** Der Pseudo-Themenslug /weather-news/weather ist der Hub, nicht ein Thema: → /weather-news.
+ *
+ *  DIESELBE URSACHE wie beim Flughafen-Alias darueber, und sie war hier noch offen. Die Route
+ *  rief `permanentRedirect()` in ihrer Seitenfunktion auf — und das Hochziehen in die Seite hilft
+ *  nicht, weil die Suspense-Grenze aus loading.tsx UEBER der Seite liegt. Live gemessen am
+ *  08.09.2026 auf /weather-news/weather sowie den /de-, /es- und /ar-Zwillingen: HTTP **200**,
+ *  145-182 KB, **null `<h1>`**. Ein Soft-404 auf 34 Adressen, mit dem Titel des Ziels.
+ *
+ *  Der Slug ist zusaetzlich der einzige, den das Index-Tor namentlich ausschliesst — er war also
+ *  dauerhaft `noindex` UND lieferte eine leere Seite. Hier eingetragen wird daraus ein echter 301,
+ *  und `wouldRedirect()` haelt ihn aus der Sitemap heraus. */
+function newsHubAliasPath(path: string): string {
+  return path === "/weather-news/weather" ? "/weather-news" : path;
+}
+
 /**
  * The ONE canonical form of an un-prefixed path, and therefore the one answer to "would the proxy
  * redirect this?".
@@ -45,7 +60,7 @@ export function canonicalPath(path: string): string {
   let current = path;
   for (let i = 0; i < 4; i++) {
     const renamed = redirectedPath(current) ?? current;
-    const next = airportAliasPath(canonicalCountryPath(renamed));
+    const next = newsHubAliasPath(airportAliasPath(canonicalCountryPath(renamed)));
     if (next === current) return current;
     current = next;
   }
