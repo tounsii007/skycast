@@ -20,6 +20,7 @@ import { localizedCountry } from "@/lib/place-i18n";
 import { trailLd, faqLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { BUNDESLAND_TOPICS, bundeslandCopy, bundeslandCountry } from "@/lib/seo/bundesland-news";
+import { regionChipLabel } from "@/lib/seo/news-region-chip";
 import { NEWS_DEFS, TOPIC_KEY, type NewsTopic } from "@/components/seo/WeatherNewsView";
 import { AdInArticle } from "@/components/ads";
 
@@ -67,7 +68,19 @@ interface TopicGroup {
  * Temperatures"), and the part before the dash is the distinguishing half.
  */
 function chipLabel(title: string): string {
+  // Die GESPERRTEN Trennzeichen zuerst: sie sind eindeutig, und ein lateinischer Titel trennt so.
   for (const sep of [" — ", " – ", " · ", ": "]) {
+    const i = title.indexOf(sep);
+    if (i > 0) return title.slice(0, i);
+  }
+  // Danach die ungesperrten CJK-Formen. Japanisch und Chinesisch setzen keinen Zwischenraum um
+  // den Gedankenstrich — „チュニジアの熱波——リアルタイム気温" —, also griff oben keine einzige
+  // Regel und der Chip trug den ganzen Titel samt beschreibendem Schwanz. Gemessen am 08.09.2026
+  // betraf das 328 der 432 japanischen und 322 der chinesischen Themen, also praktisch jeden Chip
+  // auf diesen beiden Hubs, seit es sie gibt. Diese Reihenfolge ist der ganze Trick: eine
+  // lateinische Sprache hat oben schon getrennt und kommt hier nie an, weshalb ein ungesperrter
+  // Gedankenstrich innerhalb eines Namens unangetastet bleibt.
+  for (const sep of ["——", "—", "–"]) {
     const i = title.indexOf(sep);
     if (i > 0) return title.slice(0, i);
   }
@@ -132,7 +145,11 @@ export function newsTopicGroups(lang: PageLang): TopicGroup[] {
   for (const t of BUNDESLAND_TOPICS) {
     const cc = bundeslandCountry(t);
     const list = byCountry.get(cc) ?? [];
-    list.push({ slug: t.slug, label: chipLabel(bundeslandCopy(t, lang).title) });
+    // Subnationale Regionen schreiben nur ihre Landessprache; sonst stünde hier der englische
+    // Titel mitten zwischen übersetzten Chips. regionChipLabel setzt den Wegweiser aus dem
+    // lokalisierten Regionsnamen und dem Metrik-Nomen zusammen — ohne die Seite selbst zu
+    // übersetzen, also ohne den /<lang>-Zwilling indexierbar zu machen.
+    list.push({ slug: t.slug, label: regionChipLabel(t, lang) ?? chipLabel(bundeslandCopy(t, lang).title) });
     byCountry.set(cc, list);
     if ((t.copy as Record<string, unknown>)[lang]) localized.set(cc, (localized.get(cc) ?? 0) + 1);
   }

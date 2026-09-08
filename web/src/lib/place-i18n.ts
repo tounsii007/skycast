@@ -977,10 +977,17 @@ for (const entry of [...REGION_EXONYMS, ...EU_REGION_EXONYMS]) {
   // Ohne das Ueberschreiben haelt eine magere Zeile ihn fest — "Rheinland-Pfalz" steht oben in
   // REGION_EXONYMS nur mit en+de, also lief der Alias der 33-sprachigen Zeile ins Leere und die
   // Region blieb in jeder Sprache englisch, obwohl die Uebersetzung danebenlag.
-  if (entry.db) {
-    REGION_LOOKUP.set(entry.db.toLowerCase(), entry);
-    const foldedDb = normKey(entry.db);
-    if (foldedDb) REGION_LOOKUP.set(foldedDb, entry);
+  // `alt` ist die ZWEITE abweichende englische Schreibweise und braucht dieselbe Behandlung:
+  // "Mecklenburg-Western Pomerania" stand als magere en+de-Zeile weiter oben in DIESER Tabelle
+  // und hielt den Schluessel fest, waehrend die 33-sprachige Zeile in place-region-exonyms ihn
+  // nur bedingt beanspruchte. Der Name blieb dadurch in Russisch, Griechisch, Arabisch und sechs
+  // weiteren Schriften englisch — bei ihm und bei "Castile-La Mancha" die einzigen zwei Luecken
+  // von 73 /weather-news-Regionen (gemessen 08.09.2026).
+  for (const alias of [entry.db, entry.alt]) {
+    if (!alias) continue;
+    REGION_LOOKUP.set(alias.toLowerCase(), entry);
+    const folded = normKey(alias);
+    if (folded) REGION_LOOKUP.set(folded, entry);
   }
 }
 

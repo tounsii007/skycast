@@ -59,17 +59,19 @@ describe("Reihenfolge der Gruppen auf /weather-news", () => {
     }
   });
 
-  it("haelt englische Chips aus den ersten sechs Karten heraus, so weit der Bestand es zulaesst", () => {
-    // Der Befund, der diese Sortierung ausgeloest hat: nach ROHER Themenzahl stand Deutschland
-    // mit 2 von 34 uebersetzten Themen auf Platz zwei von /es und /ja — 32 englische Chips
-    // allein aus dieser einen Karte. Gemessen wurde damals: es/ja 80, fr 64, de 42.
-    for (const [lang, deckel] of [["es", 40], ["ja", 40], ["fr", 40], ["de", 40]] as const) {
-      const first6 = newsTopicGroups(lang).filter((g) => g.cc).slice(0, 6);
-      const fremd = first6.reduce((n, g) => {
-        const ts = BUNDESLAND_TOPICS.filter((t) => bundeslandCountry(t) === g.cc);
-        return n + ts.filter((t) => !(t.copy as Record<string, unknown>)[lang]).length;
-      }, 0);
-      expect(fremd, `${lang}: englische Chips in den ersten sechs Karten`).toBeLessThanOrEqual(deckel);
+  it("zeigt in keiner Sprache mehr einen englischen Themen-Titel als Chip", () => {
+    // Der Befund, der die Sortierung ausgeloest hat, und die Behebung, die ihn erledigt hat:
+    // subnationale Regionen schreiben nur ihre Landessprache, also stand auf /es „Heatwave in
+    // California" zwischen spanischen Chips. `regionChipLabel` setzt jetzt einen lokalisierten
+    // Wegweiser zusammen; hier faellt auf, wenn irgendwo doch noch der englische Kopf steht.
+    const englischeKoepfe = new Set(
+      BUNDESLAND_TOPICS.filter((t) => !t.wholeCountry).map((t) => t.copy.en!.title.split(" — ")[0]),
+    );
+    for (const lang of ["es", "ja", "fr", "ru", "ar", "de"] as const) {
+      const treffer = newsTopicGroups(lang)
+        .flatMap((g) => g.topics)
+        .filter((t) => englischeKoepfe.has(t.label));
+      expect(treffer.map((t) => t.slug), `${lang}: englische Chips`).toEqual([]);
     }
   });
 
@@ -80,6 +82,18 @@ describe("Reihenfolge der Gruppen auf /weather-news", () => {
     // Die Weltweit-Gruppe kommt aus NEWS_DEFS, deshalb nur die Länderthemen vergleichen.
     const inCards = groups.filter((g) => g.cc).reduce((n, g) => n + g.topics.length, 0);
     expect(inCards).toBe(BUNDESLAND_TOPICS.length);
+  });
+
+  it("schneidet den beschreibenden Titelschwanz in JEDER Sprache ab", () => {
+    // Japanisch und Chinesisch setzen den Gedankenstrich ohne Zwischenraum („熱波——リアルタイム
+    // 気温"), also griff keine der vier gesperrten Regeln und der Chip trug den ganzen Titel.
+    // 328 von 432 japanischen und 322 chinesischen Themen, seit es den Hub gibt.
+    for (const lang of ["ja", "zh", "ko", "de", "ru", "ar"] as const) {
+      const zulang = newsTopicGroups(lang)
+        .flatMap((g) => g.topics)
+        .filter((t) => /[—–]/.test(t.label));
+      expect(zulang.map((t) => t.label).slice(0, 5), `${lang}: Chip mit Gedankenstrich`).toEqual([]);
+    }
   });
 
   it("gibt jeder Länderkarte ein ISO-2-Kürzel für Flagge und Kontinent-Akzent", () => {
