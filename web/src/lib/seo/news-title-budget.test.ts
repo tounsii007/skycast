@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { BUNDESLAND_TOPICS, bundeslandHasLocale, bundeslandMetaTitleRaw } from "./bundesland-news";
 import { SEO_LANGS } from "./i18n-seo";
-import { absoluteTitle, titleWidth, TITLE_BUDGET, TITLE_BODY_BUDGET } from "./title-clamp";
+import { absoluteTitle, fullWidthTitle, titleWidth, TITLE_BUDGET, TITLE_BODY_BUDGET } from "./title-clamp";
 
 const LANGS = ["en", ...SEO_LANGS];
 const SEPS = [" — ", " – ", "——", " - ", "：", ": "];
@@ -39,9 +39,26 @@ describe("Titelbudget der weather-news-Ranglisten", () => {
     expect(zuBreit.map((p) => `${p.lang}/${p.slug}`)).toEqual([]);
   });
 
-  it("kein Titel verliert seinen beschreibenden Schwanz", () => {
-    const verloren = paare.filter((p) => hatSchwanz(p.roh) && !hatSchwanz(absoluteTitle(p.roh)));
-    expect(verloren.slice(0, 12).map((p) => `${p.lang}/${p.slug}`)).toEqual([]);
+  // ACHTUNG, MESSFALLE: `hatSchwanz` auf dem FERTIGEN Titel pruefen macht den Test wertlos —
+  // das angehaengte " — Weathervio" ist selbst ein Trenner und erfuellt die Bedingung, auch wenn
+  // der echte Schwanz weg ist. Die erste Fassung dieses Tests meldete deshalb "0 verlieren ihren
+  // Schwanz", waehrend es in Wahrheit 909 waren. Immer den Markenzusatz abschneiden.
+  const koerperVon = (voll: string) => (voll.endsWith(BRAND) ? voll.slice(0, -BRAND.length) : voll);
+
+  it("verliert einen Schwanz NUR, wenn die Quelle selbst ueber der vollen Breite liegt", () => {
+    const unerklaert = paare.filter((p) => {
+      if (!hatSchwanz(p.roh) || hatSchwanz(koerperVon(absoluteTitle(p.roh)))) return false;
+      return titleWidth(p.roh) <= TITLE_BUDGET;
+    });
+    expect(unerklaert.slice(0, 12).map((p) => `${p.lang}/${p.slug}`)).toEqual([]);
+  });
+
+  it("haelt den Rest-Verlust auf dem gemessenen Stand (Ratsche)", () => {
+    // 909 Quellen sind laenger als 62 Einheiten und koennen ihren Schwanz nicht behalten, ohne
+    // gekuerzt zu werden — dagegen hilft nur Umschreiben, nicht das Budget. Vorher, am 49er
+    // Boden, waren es 6.076. Die Ratsche faengt jede Verschlechterung.
+    const verloren = paare.filter((p) => hatSchwanz(p.roh) && !hatSchwanz(koerperVon(absoluteTitle(p.roh))));
+    expect(verloren.length).toBeLessThanOrEqual(909);
   });
 
   it("haengt die Marke an, wo sie noch passt — und nur dort", () => {
@@ -71,5 +88,42 @@ describe("Titelbudget der weather-news-Ranglisten", () => {
       jeSprache.set(p.lang, m);
     }
     expect(doppelt.slice(0, 10)).toEqual([]);
+  });
+});
+
+/**
+ * Die Social-Felder tragen KEINE Marke — also darf sie ihnen auch nicht vom Budget abgezogen
+ * werden. Das war beim ersten Durchgang uebersehen: der SERP-Titel bekam seine Haelfte zurueck,
+ * `openGraph.title` und `twitter.title` blieben auf dem 49er-Boden und zahlten weiter eine
+ * Markensteuer, die in diesem Zusammenhang niemand erhebt.
+ */
+describe("Social-Titel zahlen keine Markensteuer", () => {
+  const roh: string[] = [];
+  for (const lang of LANGS) {
+    for (const t of BUNDESLAND_TOPICS) {
+      if (lang !== "en" && !bundeslandHasLocale(t, lang)) continue;
+      roh.push(bundeslandMetaTitleRaw(t, lang));
+    }
+  }
+
+  it("traegt nie die Marke", () => {
+    expect(roh.filter((r) => fullWidthTitle(r).includes(BRAND)).length).toBe(0);
+  });
+
+  it("bleibt in der vollen SERP-Breite", () => {
+    expect(roh.filter((r) => titleWidth(fullWidthTitle(r)) > TITLE_BUDGET).length).toBe(0);
+  });
+
+  it("verliert einen Schwanz nur bei einer Quelle ueber der vollen Breite", () => {
+    const unerklaert = roh.filter((r) => hatSchwanz(r) && !hatSchwanz(fullWidthTitle(r)) && titleWidth(r) <= TITLE_BUDGET);
+    expect(unerklaert.slice(0, 8)).toEqual([]);
+  });
+
+  it("ist nie kuerzer als der Koerper des Seitentitels", () => {
+    for (const r of roh.slice(0, 800)) {
+      const voll = absoluteTitle(r);
+      const koerper = voll.endsWith(BRAND) ? voll.slice(0, -BRAND.length) : voll;
+      expect(fullWidthTitle(r)).toBe(koerper);
+    }
   });
 });

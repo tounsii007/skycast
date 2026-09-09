@@ -393,6 +393,20 @@ const BRAND_SUFFIX = " — Weathervio";
  * Callers must set it as `title: { absolute: … }`, otherwise Next appends the brand a second time.
  */
 export function absoluteTitle(title: string): string {
-  const body = clampTitle(title, TITLE_BUDGET);
+  const body = fullWidthTitle(title);
   return titleWidth(body) <= TITLE_BODY_BUDGET ? `${body}${BRAND_SUFFIX}` : body;
+}
+
+/**
+ * Der Titel fuer ein Feld, an das NIEMAND eine Marke anhaengt — `openGraph.title` und
+ * `twitter.title`.
+ *
+ * Der 49er-Boden existiert allein, weil die Titelvorlage " — Weathervio" anfuegt. In den
+ * Social-Feldern passiert das nicht: dort ist der Wert genau das, was ausgeliefert wird. Ihn
+ * trotzdem auf 49 zu klammern zahlt eine Markensteuer, die in diesem Zusammenhang niemand
+ * erhebt — und kostet dieselbe uebersetzte Haelfte, die der SERP-Titel gerade zurueckbekommen
+ * hat. Deshalb die volle Breite, ohne Zusatz.
+ */
+export function fullWidthTitle(title: string): string {
+  return clampTitle(title, TITLE_BUDGET);
 }

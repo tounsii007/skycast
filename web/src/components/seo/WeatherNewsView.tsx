@@ -25,7 +25,7 @@ import {
   siblingBundesland,
   type BundeslandTopic,
 } from "@/lib/seo/bundesland-news";
-import { absoluteTitle } from "@/lib/seo/title-clamp";
+import { absoluteTitle, fullWidthTitle } from "@/lib/seo/title-clamp";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityWeatherPath } from "@/lib/slug";
@@ -395,14 +395,19 @@ export async function weatherNewsMetadata(slug: string, lang: PageLang): Promise
   // noch passt. Ohne `absolute` wuerde Next die Marke ein zweites Mal anhaengen.
   // Gemessen: 6.717 der 10.601 Ganzland-Titel verloren ihren Schwanz an den 49er-Boden; damit
   // behalten ihn 9.311. `bundeslandMetaTitleRaw`, weil `bundeslandCopy` schon geklammert hat.
-  const seoTitle = bl ? absoluteTitle(bundeslandMetaTitleRaw(bl, lang)) : absoluteTitle(title);
+  const roh = bl ? bundeslandMetaTitleRaw(bl, lang) : title;
+  const seoTitle = absoluteTitle(roh);
+  // Die Social-Felder bekommen KEINE Marke angehaengt — also auch nicht den Boden, der nur
+  // fuer sie existiert. Das OG-BILD behaelt den geklammerten Titel: dort begrenzt die
+  // Bildbreite, nicht die SERP-Zeile.
+  const socialTitle = fullWidthTitle(roh);
   return {
     robots: rankable ? undefined : { index: false, follow: true },
     title: { absolute: seoTitle },
     description,
     alternates: rankable ? { canonical, languages: localizedHreflang(enPath, SITE_URL, hasLocale) } : { canonical },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "article", images },
-    twitter: { card: "summary_large_image", title, description, images },
+    openGraph: { title: socialTitle, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "article", images },
+    twitter: { card: "summary_large_image", title: socialTitle, description, images },
   };
 }
 
