@@ -52,6 +52,7 @@ import batch12 from "./city-desc-overrides/batch-12";
 import batch13 from "./city-desc-overrides/batch-13";
 import batch14 from "./city-desc-overrides/batch-14";
 import batch15 from "./city-desc-overrides/batch-15";
+import batch16 from "./city-desc-overrides/batch-16";
 
 export type CityDescMap = Record<string, string>;
 
@@ -59,7 +60,7 @@ export type CityDescMap = Record<string, string>;
 // never imported is dead weight the tests cannot see. city-desc-overrides.test.ts asserts it.
 const BATCHES: Array<Record<string, CityDescMap>> = [
   batch01, batch02, batch03, batch04, batch05, batch06, batch07, batch08, batch09,
-  batch10, batch11, batch12, batch13, batch14, batch15,
+  batch10, batch11, batch12, batch13, batch14, batch15, batch16,
 ];
 
 const OVERRIDES: Record<string, CityDescMap> = Object.assign({}, ...BATCHES);

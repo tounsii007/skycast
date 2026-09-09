@@ -56513,7 +56513,7 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "mount-cameroon": "Doğrudan Atlantik kıyısından yükselen aktif bir yanardağ.",
     "mount-catherine": "Mısır'ın en yüksek dağı, Aziz Katerina Manastırı'nın üzerinde.",
     "mount-caubvick": "Anakara doğu Kanadasının en yüksek zirvesi, Torngatlarda Labrador ve Quebec sınırında.",
-    "mount-columbia": "Albertanın en yüksek noktası, BC sınırında Columbia Buz Sahası'ndan yükselir.",
+    "mount-columbia": "Alberta’nın en yüksek noktası, BC sınırında Columbia Buz Sahası'ndan yükselir.",
     "mount-elbert": "Kayalık Dağların en yüksek zirvesi.",
     "mount-elgon": "Dünyanın en büyük kalderalarından birine sahip kadim bir kalkan yanardağ.",
     "mount-giluwe": "Okyanusyanın en yüksek yanardağı, PYG yaylalarında alpin çayırlarla çevrili.",
