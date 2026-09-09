@@ -56601,7 +56601,7 @@ export const MOUNTAIN_BLURBS: Partial<Record<PageLang, Record<string, string>>> 
     "saka-haphong": "Bangladeş'in en yüksek zirvesi, Myanmar sınırına yakın.",
     "san-jacinto-peak": "Palm Springsin üzerinde yükselen, teleferikle ulaşılan, ABD'nin en belirgin zirvelerinden biri.",
     "santis": "Doğu İsviçre'nin simgesi, uçsuz bucaksız bir manzarayla.",
-    "sapitwa": "Mulanje Masifinin granit en yüksek noktası, Malavi’nin en yükseği.",
+    "sapitwa": "Mulanje Masifi’nin granit en yüksek noktası, Malavi’nin en yükseği.",
     "scafell-pike": "İngiltere'nin en yüksek dağı, Göller Bölgesinde.",
     "schafberg": "Salzkammergut'un Wolfgangseenin üzerinde tarihî bir dişli demiryoluyla ulaşılan seyir noktası.",
     "schilthorn": "James Bond ünüyle Piz Gloria, Eiger, Mönch ve Jungfraunun karşısında.",
