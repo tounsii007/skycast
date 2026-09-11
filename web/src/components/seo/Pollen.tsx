@@ -13,7 +13,7 @@ import { topCitiesOf } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getAirBriefs, type AirBrief } from "@/lib/forecast-server";
 import { getAirExtCached } from "@/lib/seo/air-cached";
-import { AIR_WORLD_POOL, POLLEN_CC, oneCountryEach } from "@/lib/air-city-pool";
+import { AIR_LINK_POOL, POLLEN_CC, oneCountryEach } from "@/lib/air-city-pool";
 import { tint } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
@@ -148,7 +148,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
   // Pollen coverage (Open-Meteo CAMS) is Europe-only, so the deterministic SSR world set draws
   // one destination per pollen-covered country (diverse: Lisbon, Athens, Vienna, …). The client
   // WorldAirStrip reshuffles from the same pollen pool on each refresh.
-  const worldSrc = oneCountryEach(AIR_WORLD_POOL.filter((c) => POLLEN_CC.has(c.countryCode)), 12, city.countryCode);
+  const worldSrc = oneCountryEach(AIR_LINK_POOL.filter((c) => POLLEN_CC.has(c.countryCode)), 12, city.countryCode);
   let listBriefs: (AirBrief | null)[] = [];
   try {
     listBriefs = await getAirBriefs([...countrySrc, ...worldSrc].map((c) => ({ lat: c.lat, lon: c.lon })));

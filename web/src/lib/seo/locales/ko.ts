@@ -61,6 +61,7 @@ export const psStrings: Record<string, string> = {
  "aqi.usAqi": "US AQI",
  "aqi.indexSection": "대기질 지수",
  "aqi.pollutant.dust": "먼지",
+ "aqi.pollutant.ozone": "오존",
  "aqi.advice.0": "대기질이 좋습니다 — 누구나 안심하고 야외 활동을 할 수 있습니다.",
  "aqi.advice.1": "대기질이 보통입니다 — 유난히 민감한 분은 장시간 무리한 야외 활동을 줄이는 것이 좋습니다.",
  "aqi.advice.2": "민감군에게 해로움 — 호흡기나 심장 질환이 있는 분은 장시간 무리한 야외 활동을 줄이세요.",

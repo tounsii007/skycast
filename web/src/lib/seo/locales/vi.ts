@@ -61,6 +61,7 @@ export const psStrings: Record<string, string> = {
  "aqi.usAqi": "US AQI",
  "aqi.indexSection": "Chỉ số chất lượng không khí",
  "aqi.pollutant.dust": "Bụi",
+ "aqi.pollutant.ozone": "Ôzôn",
  "aqi.advice.0": "Chất lượng không khí tốt — mọi người đều có thể hoạt động ngoài trời an toàn.",
  "aqi.advice.1": "Chất lượng không khí trung bình — những người đặc biệt nhạy cảm nên cân nhắc hạn chế gắng sức kéo dài ngoài trời.",
  "aqi.advice.2": "Không tốt cho nhóm nhạy cảm — người có bệnh hô hấp hoặc tim mạch nên giảm gắng sức kéo dài ngoài trời.",

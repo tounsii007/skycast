@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { m as motion, useReducedMotion } from "framer-motion";
 import { area as d3area, curveMonotoneX, line as d3line } from "d3-shape";
 import { BRAND, tint } from "@/lib/colors";
@@ -189,6 +189,13 @@ export function Sparkline({
     };
   }, [values, overlaySeries, height, w, zeroBaseline, strokeWidth, hasExtremes]);
 
+  // Per-INSTANCE gradient id. It was derived from the colour, so two sparklines in the same hue
+  // on one page (the pro board draws several) emitted the same id twice — invalid HTML, and the
+  // second fill silently resolved to the first one's gradient. useId is unique and SSR-stable
+  // (called before the early return, like every hook); non-alphanumerics are stripped so
+  // url(#…) stays a plain fragment.
+  const instanceId = useId();
+
   if (!geom) return null;
   const { ext, pts, ovPts, line, area, ovLine, yOf, pad, leftPct, topPx } = geom;
 
@@ -199,7 +206,7 @@ export function Sparkline({
     return f < 0.12 ? "-8%" : f > 0.88 ? "-92%" : "-50%";
   };
 
-  const id = `sp-${color.replace(/[^a-z0-9]/gi, "")}`;
+  const id = `sp-${instanceId.replace(/[^a-z0-9]/gi, "")}`;
   const animated = animate && !reduce;
 
   // Set the hovered index AND the body-portal anchor (the point's viewport

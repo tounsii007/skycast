@@ -61,6 +61,7 @@ export const psStrings: Record<string, string> = {
  "aqi.usAqi": "US AQI",
  "aqi.indexSection": "大気質指数",
  "aqi.pollutant.dust": "粉じん",
+ "aqi.pollutant.ozone": "オゾン",
  "aqi.advice.0": "大気質は良好です。どなたでも安心して屋外で活動できます。",
  "aqi.advice.1": "大気質は普通です。特に敏感な方は、長時間の屋外での激しい運動は控えめにしましょう。",
  "aqi.advice.2": "敏感な方には好ましくない状態です。呼吸器や心臓に持病のある方は、長時間の屋外での激しい運動を控えてください。",

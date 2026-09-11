@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 import { tint } from "@/lib/colors";
 import { m as motion, useReducedMotion } from "framer-motion";
 import { ChartTip, type TipContent } from "./chart-tooltip";
@@ -61,7 +61,9 @@ export function Gauge({
   const dash = `${arcLen} ${circ}`;
   const offset = arcLen * (1 - frac);
 
-  const id = `g-${color.replace(/[^a-z0-9]/gi, "")}`;
+  // Per-instance gradient id (see Sparkline): a colour-derived id repeated on every page that drew
+  // two gauges in the same hue.
+  const id = `g-${useId().replace(/[^a-z0-9]/gi, "")}`;
 
   // Screen-reader label: "<name>: <label> <sublabel>" with the bits that exist.
   const ariaLabel = [name, [label, sublabel].filter(Boolean).join(" ")]

@@ -261,14 +261,25 @@ export function DischargeScale({
     return20 != null ? { v: return20, label: labels.r20, color: ACCENTS.bad } : null,
   ].filter(Boolean) as { v: number; label: string; color: string }[];
   const curPos = posOf(current);
+  /** Height of one label row under the scale, px (10 px text + gap). */
+  const ROW = 13;
 
   return (
     <div className="pt-6" dir="ltr">
       <div className="relative">
         {/* current marker */}
-        <div className="absolute bottom-full z-10 mb-1 flex -translate-x-1/2 flex-col items-center" style={{ left: `${curPos}%` }}>
+        <div
+          className="absolute bottom-full z-10 mb-1 flex flex-col"
+          // Same edge rule as the ticks below: the value bubble is anchored inward at either end
+          // (its arrow still points at the exact position), never centred off the card.
+          style={{
+            left: `${curPos}%`,
+            translate: curPos < 10 ? "-6px 0" : curPos > 90 ? "calc(-100% + 6px) 0" : "-50% 0",
+            alignItems: curPos < 10 ? "flex-start" : curPos > 90 ? "flex-end" : "center",
+          }}
+        >
           <HoverTip
-            className="flex flex-col items-center"
+            className={`flex flex-col ${curPos < 10 ? "items-start" : curPos > 90 ? "items-end" : "items-center"}`}
             ariaLabel={`${currentLabel} ${num(current, bcp)} ${unit}`}
             tip={{
               label: currentLabel,
@@ -277,28 +288,41 @@ export function DischargeScale({
               accent: ACCENTS.info,
             }}
           >
-            <span className="tnum rounded-md px-1.5 py-0.5 text-[11px] font-bold text-white shadow-md" style={{ background: ACCENTS.info }}>
+            {/* on-brand, not white: ACCENTS.info is the bright cyan in the dark theme (white on it ≈ 1.9:1). */}
+            <span className="tnum rounded-md px-1.5 py-0.5 text-[11px] font-bold text-on-brand shadow-md" style={{ background: ACCENTS.info }}>
               {num(current, bcp)}
             </span>
             <span className="size-0 border-x-[5px] border-t-[5px] border-x-transparent" style={{ borderTopColor: ACCENTS.info }} aria-hidden="true" />
           </HoverTip>
         </div>
         <div className="h-2.5 rounded-full" style={{ background: `linear-gradient(to right, ${tint(ACCENTS.good, 20)}, ${ACCENTS.mod}, ${ACCENTS.warn}, ${ACCENTS.bad})` }} />
-        {/* return-level ticks */}
-        {marks.map((m) => (
-          <div key={m.label} className="absolute top-full mt-1 flex -translate-x-1/2 flex-col items-center" style={{ left: `${posOf(m.v)}%` }}>
-            <HoverTip
-              className="flex flex-col items-center"
-              ariaLabel={`${m.label} ${num(m.v, bcp)} ${unit}`}
-              tip={{ label: m.label, value: `${num(m.v, bcp)} ${unit}`, accent: m.color }}
-            >
-              <span className="size-0 border-x-[4px] border-b-[5px] border-x-transparent" style={{ borderBottomColor: m.color }} aria-hidden="true" />
-              <span className="mt-0.5 whitespace-nowrap text-[9px] font-medium" style={{ color: m.color }}>{m.label}</span>
-            </HoverTip>
-          </div>
-        ))}
+        {/* return-level ticks. The three return levels usually sit close together near the top
+            of a log scale, and their labels ("20-jährliches Hochwasser") are ~110 px wide: all
+            three were drawn on one line, centred on their tick, so they overprinted each other and
+            the last ran 10 px off a 390 px phone (the whole page then scrolled sideways; measured
+            on /de/flood-risk/germany/marburg, v1.26.4). Each label now has its own row, hung from
+            its tick by a hairline, and near either edge it is anchored inward instead of centred. */}
+        {marks.map((m, i) => {
+          const p = posOf(m.v);
+          const shift = p < 22 ? "-6px" : p > 78 ? "calc(-100% + 6px)" : "-50%";
+          return (
+            <div key={m.label} className="absolute top-full mt-1 flex -translate-x-1/2 flex-col items-center" style={{ left: `${p}%` }}>
+              <HoverTip
+                className="flex flex-col items-center"
+                ariaLabel={`${m.label} ${num(m.v, bcp)} ${unit}`}
+                tip={{ label: m.label, value: `${num(m.v, bcp)} ${unit}`, accent: m.color }}
+              >
+                <span className="size-0 border-x-[4px] border-b-[5px] border-x-transparent" style={{ borderBottomColor: m.color }} aria-hidden="true" />
+                <span className="w-px" style={{ height: i * ROW, background: tint(m.color, 55) }} aria-hidden="true" />
+                <span className="absolute top-full mt-0.5 whitespace-nowrap text-[10px] font-medium leading-none" style={{ left: "50%", translate: `${shift} 0`, color: m.color }}>
+                  {m.label}
+                </span>
+              </HoverTip>
+            </div>
+          );
+        })}
       </div>
-      <div className="mt-7 flex justify-between text-[9px] text-ink-dim tnum">
+      <div className="flex justify-between text-[10px] text-ink-dim tnum" style={{ marginTop: 22 + Math.max(0, marks.length - 1) * ROW }}>
         <span>{num(lo, bcp)} {unit}</span>
         <span className="text-ink-dim">{currentLabel}</span>
         <span>{num(hi, bcp)} {unit}</span>

@@ -18,7 +18,7 @@ import { cityWeatherPath } from "@/lib/slug";
 import { aqiBand, fmtNum } from "@/lib/units";
 import { localeTag } from "@/lib/i18n";
 import { pollenRank, RANK_COLOR } from "@/lib/seo/pollen-rank";
-import { AIR_WORLD_POOL, POLLEN_CC, pickRandomPool } from "@/lib/air-city-pool";
+import { AIR_LINK_POOL, POLLEN_CC, pickRandomPool } from "@/lib/air-city-pool";
 import type { AirBrief } from "@/lib/forecast-server";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 
@@ -54,7 +54,7 @@ export function WorldAirStrip({
   const [items, setItems] = useState<WorldAirItem[]>(initial);
 
   useEffect(() => {
-    const pool = europeOnly ? AIR_WORLD_POOL.filter((d) => POLLEN_CC.has(d.countryCode)) : AIR_WORLD_POOL;
+    const pool = europeOnly ? AIR_LINK_POOL.filter((d) => POLLEN_CC.has(d.countryCode)) : AIR_LINK_POOL;
     const picks = pickRandomPool(pool, SHOW);
     const ctrl = new AbortController();
     (async () => {

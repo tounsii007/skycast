@@ -61,6 +61,7 @@ export const psStrings: Record<string, string> = {
  "aqi.usAqi": "US AQI",
  "aqi.indexSection": "空气质量指数",
  "aqi.pollutant.dust": "沙尘",
+ "aqi.pollutant.ozone": "臭氧",
  "aqi.advice.0": "空气质量优——所有人群均可放心进行户外活动。",
  "aqi.advice.1": "空气质量中等 — 极少数敏感人群应考虑减少长时间的户外剧烈运动。",
  "aqi.advice.2": "对敏感人群不健康——患有呼吸道或心脏疾病者应减少长时间的户外剧烈运动。",

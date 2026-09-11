@@ -17,8 +17,23 @@ function dedupe(list: Destination[]): Destination[] {
   return out;
 }
 
-/** Global pool: notable cities + touristic islands + beach/resort towns. */
+/** Global pool: notable cities + touristic islands + beach/resort towns. RESOLUTION ONLY since
+ *  v1.26.4 — resolve-city-server keys its slug fallback on it, so every destination that was
+ *  ever linked keeps a live page. Do not link from it; use AIR_LINK_POOL. */
 export const AIR_WORLD_POOL: Destination[] = dedupe([...CITIES, ...ISLANDS, ...BEACHES, ...TOWNS]);
+
+/**
+ * What the "worldwide" strips (air quality, pollen, solar) LINK to: the curated metropolises only.
+ *
+ * They drew from AIR_WORLD_POOL, and once BEACHES grew to ~2,400 entries the pool was nine-tenths
+ * individual beaches: Marburg's air-quality page offered "Mangel Halto", "Bamburi Beach",
+ * "Honeymoon Island (Palau)" — every one a noindex page (measured live 11.09.2026), so the strip
+ * spent its links on pages that cannot rank and read as nonsense ("air quality in Tiwi Beach").
+ * Islands are out too: even their capitals (Praia, Valletta) are below the localized population
+ * gate. Of the metros a live sample indexed 8 of 12. Alias rows ("Lisbon (Sintra)",
+ * "Bali (Denpasar)") are dropped — they duplicate a city under a second name.
+ */
+export const AIR_LINK_POOL: Destination[] = dedupe(CITIES.filter((c) => !c.name.includes("(")));
 
 /** ISO-2 codes with Open-Meteo (CAMS) pollen coverage — Europe + the near neighbourhood.
  *  The pollen "worldwide" list is filtered to these so every chip carries a real badge. */

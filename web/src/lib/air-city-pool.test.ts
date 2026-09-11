@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { spreadPool, pickRandomPool, oneCountryEach, AIR_WORLD_POOL } from "./air-city-pool";
+import { spreadPool, pickRandomPool, oneCountryEach, AIR_WORLD_POOL, AIR_LINK_POOL, POLLEN_CC } from "./air-city-pool";
+import { BEACHES, CITIES } from "@/lib/travel-data";
 import type { Destination } from "./travel-data";
 
 const dest = (name: string, cc: string): Destination => ({ name, countryCode: cc } as unknown as Destination);
@@ -79,5 +80,29 @@ describe("AIR_WORLD_POOL", () => {
     expect(AIR_WORLD_POOL.length).toBeGreaterThan(20);
     const keys = AIR_WORLD_POOL.map((d) => `${d.countryCode}:${d.name.toLowerCase()}`);
     expect(noDupes(keys)).toBe(true);
+  });
+});
+
+// The "worldwide" strips link from AIR_LINK_POOL. It must stay a list of metropolises: when it
+// was AIR_WORLD_POOL, ~2,400 beaches made nearly every link a noindex beach page.
+describe("AIR_LINK_POOL", () => {
+  it("links only the curated cities — no beach or island rows, no alias rows", () => {
+    // By identity: a city that also has a beach row (Muscat) is fine, the beach row is not.
+    const beachRows = new Set<object>(BEACHES);
+    expect(AIR_LINK_POOL.length).toBeGreaterThan(80);
+    for (const d of AIR_LINK_POOL) {
+      expect(CITIES).toContain(d);
+      expect(beachRows.has(d), d.name).toBe(false);
+      expect(d.name, "alias row").not.toContain("(");
+    }
+  });
+
+  it("only links destinations the resolver can still find", () => {
+    const resolvable = new Set(AIR_WORLD_POOL.map((d) => `${d.countryCode}:${d.name.toLowerCase()}`));
+    for (const d of AIR_LINK_POOL) expect(resolvable.has(`${d.countryCode}:${d.name.toLowerCase()}`), d.name).toBe(true);
+  });
+
+  it("still leaves the pollen strip a dozen European countries to pick from", () => {
+    expect(new Set(AIR_LINK_POOL.filter((d) => POLLEN_CC.has(d.countryCode)).map((d) => d.countryCode)).size).toBeGreaterThanOrEqual(12);
   });
 });

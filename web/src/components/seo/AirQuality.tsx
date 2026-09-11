@@ -18,7 +18,7 @@ import { hasAirQualityData } from "@/lib/seo/data-quality";
 import { AirCityList, type AirCityItem } from "@/components/seo/AirCityList";
 import { WorldAirStrip } from "@/components/seo/WorldAirStrip";
 import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
-import { AIR_WORLD_POOL, spreadPool } from "@/lib/air-city-pool";
+import { AIR_LINK_POOL, spreadPool } from "@/lib/air-city-pool";
 import { aqiBand, fmtNum } from "@/lib/units";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
@@ -120,7 +120,9 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
   const pollutants: Array<{ label: string; value: number; p: Pollutant }> = [
     { label: "PM2.5", value: air.pm25, p: "pm25" },
     { label: "PM10", value: air.pm10, p: "pm10" },
-    { label: "Ozone (O₃)", value: air.ozone, p: "ozone" },
+    // The one pollutant with a WORD for a name: it stood as English "Ozone (O₃)" on all 34
+    // language pages (the formula-named rows need no translation). Localized since v1.26.4.
+    { label: `${ps(lang, "aqi.pollutant.ozone")} (O₃)`, value: air.ozone, p: "ozone" },
     { label: "NO₂", value: air.no2, p: "no2" },
     { label: "SO₂", value: air.so2, p: "so2" },
     { label: "CO", value: air.co, p: "co" },
@@ -135,7 +137,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
   // call covers both; a dead upstream degrades to plain links (getAirBriefs never throws).
   const countrySrc = (await topCitiesOf(city.countryCode, 16)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12);
   // Deterministic SSR world set (crawlable); the client WorldAirStrip reshuffles it per refresh.
-  const worldSrc = spreadPool(AIR_WORLD_POOL.filter((c) => c.countryCode !== city.countryCode), 12);
+  const worldSrc = spreadPool(AIR_LINK_POOL.filter((c) => c.countryCode !== city.countryCode), 12);
   let listBriefs: (AirBrief | null)[] = [];
   try {
     listBriefs = await getAirBriefs([...countrySrc, ...worldSrc].map((c) => ({ lat: c.lat, lon: c.lon })));
