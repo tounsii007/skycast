@@ -131,7 +131,10 @@ function RegionBlock({
   return (
     <motion.section id={`reg-${region}`} variants={itemVariants} className="scroll-mt-20" aria-label={heading}>
       <h2 className="mb-2.5 text-sm font-semibold text-ink">{heading}</h2>
-      <motion.ul variants={container} className={`grid gap-2.5 sm:grid-cols-2 hub-grid${offen ? " hub-grid-open" : ""}`}>
+      {/* grid-cols-1 (= minmax(0,1fr)), not the implicit `auto` track: an auto column sizes to
+          its widest card's max-content, so one long event name made every card 439 px wide on a
+          390 px phone and the whole page scrolled sideways (measured v1.26.1: 624 px). */}
+      <motion.ul variants={container} className={`grid grid-cols-1 gap-2.5 sm:grid-cols-2 hub-grid${offen ? " hub-grid-open" : ""}`}>
         {items.map(renderCard)}
       </motion.ul>
       {versteckt > 0 && (
@@ -323,24 +326,18 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
         />
       </motion.div>
 
-      {/* Rich SSR intro — the main hub only. Prose passed from the route (event-hub-i18n), so it is
-          already in the route's language at SSR and never leaks English onto a localized twin. */}
-      {intro && intro.length > 0 && !regionName && (
-        <motion.section variants={item} className="space-y-3 text-[15px] leading-relaxed text-ink-soft">
-          {intro.map((p, i) => (<p key={i}>{p}</p>))}
-        </motion.section>
-      )}
-
       {/* Search — filters by event name, city or country. */}
       <motion.div variants={item} className="relative">
-        <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
+        {/* z-10: the input comes after the icon and its glass fill painted over it — the field
+            showed no magnifier at all. */}
+        <Search className="pointer-events-none absolute start-4 top-1/2 z-10 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
         <input
           suppressHydrationWarning
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("evh.search")}
           aria-label={t("evh.search")}
-          className="w-full rounded-2xl glass py-3.5 pl-12 pr-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
+          className="w-full rounded-2xl glass py-3.5 ps-12 pe-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
         />
       </motion.div>
 
@@ -355,9 +352,9 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
               role="tab"
               aria-selected={active}
               onClick={() => setFilter(f.key)}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${active ? "bg-brand text-white shadow-sm" : "glass text-ink-soft hover:text-ink hover:ring-1 hover:ring-brand/30"}`}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${active ? "bg-brand text-on-brand shadow-sm" : "glass text-ink-soft hover:text-ink hover:ring-1 hover:ring-brand/30"}`}
             >
-              {f.label} <span className={active ? "text-white/70" : "text-ink-dim"}>{fmtNum(filterCount(f.key), tag)}</span>
+              {f.label} <span className={active ? "opacity-70" : "text-ink-dim"}>{fmtNum(filterCount(f.key), tag)}</span>
             </button>
           );
         })}
@@ -485,6 +482,17 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
               </div>
             </>
           )}
+        </motion.section>
+      )}
+
+      {/* Rich SSR intro — the main hub only. Prose passed from the route (event-hub-i18n), so it is
+          already in the route's language at SSR and never leaks English onto a localized twin.
+          Since v1.26.1 it sits down here, before the FAQ, in a card: above the search it was two
+          ~120-word paragraphs between the hero and the first event, a wall on a phone. Same words,
+          same server HTML — only the order changed, so the page opens with search and filters. */}
+      {intro && intro.length > 0 && !regionName && (
+        <motion.section variants={item} className="space-y-3 rounded-3xl glass p-5 text-sm leading-relaxed text-ink-soft sm:p-6">
+          {intro.map((p, i) => (<p key={i}>{p}</p>))}
         </motion.section>
       )}
 

@@ -483,7 +483,7 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
                   type="button"
                   onClick={() => setSelMonth(i)}
                   aria-pressed={i === m}
-                  className={`rounded-full px-2.5 py-1 text-xs capitalize transition ${i === m ? "bg-brand font-medium text-white" : "inset-surface text-ink-soft hover:text-ink"}`}
+                  className={`rounded-full px-2.5 py-1 text-xs capitalize transition ${i === m ? "bg-brand font-medium text-on-brand" : "inset-surface text-ink-soft hover:text-ink"}`}
                 >
                   {monthLabel(i, "short")}
                 </button>

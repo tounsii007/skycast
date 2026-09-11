@@ -343,7 +343,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
                         type="button"
                         onClick={() => jumpTo(L)}
                         aria-pressed={on}
-                        className={`grid size-7 place-items-center rounded-lg text-xs font-semibold transition ${on ? "bg-brand text-white shadow-sm" : "text-ink-dim hover:bg-brand/15 hover:text-brand"}`}
+                        className={`grid size-7 place-items-center rounded-lg text-xs font-semibold transition ${on ? "bg-brand text-on-brand shadow-sm" : "text-ink-dim hover:bg-brand/15 hover:text-brand"}`}
                       >
                         {L}
                       </button>

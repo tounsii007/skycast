@@ -98,7 +98,7 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
           <h2 className="flex items-center gap-2 text-base font-semibold text-ink"><MapPin className="size-4" style={{ color: "var(--color-accent)" }} aria-hidden="true" />{t("cmp.ctaTitle")}</h2>
           <p className="mt-1 text-sm text-ink-soft">{t("cmp.ctaText")}</p>
         </div>
-        <button type="button" onClick={compareMyCity} disabled={busy} className="shrink-0 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-60">
+        <button type="button" onClick={compareMyCity} disabled={busy} className="shrink-0 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-on-brand transition hover:brightness-110 disabled:opacity-60">
           {t("cmp.ctaBtn")}
         </button>
       </div>
