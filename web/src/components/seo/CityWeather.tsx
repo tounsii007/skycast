@@ -51,7 +51,7 @@ import { classifyConsensus } from "@/lib/weather/model-consensus";
 import { ForecastConfidenceCard } from "@/components/weather/ForecastConfidenceCard";
 import { METRIC, ACCENTS, tint } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
-import { Cloud, Droplets, Eye, Gauge as GaugeIcon, SunMedium, Thermometer, Wind } from "lucide-react";
+import { Cloud, Droplets, Eye, Gauge as GaugeIcon, Hourglass, SunMedium, Sunrise, Sunset, Thermometer, Wind } from "lucide-react";
 import { Flag } from "@/components/ui/Flag";
 
 // Per-metric category colour + icon — shared language so the city-page facts read
@@ -792,32 +792,23 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
     // A highlight tile: icon in a tile tinted with the metric's colour, a small label, the value
     // large and the day it falls on beneath it — nothing truncated, nothing crammed on one line.
-    const highlightTile = (Icon: typeof Wind, color: string, label: string, value: string, sub: string, key: string, className = "") => (
-      <div key={key} className={`metric-tile flex items-start gap-3 px-3.5 py-3 ${className}`}>
-        <span
-          className="grid size-9 shrink-0 place-items-center rounded-xl"
-          style={{ background: `linear-gradient(150deg, ${tint(color, 22)}, ${tint(color, 8)})`, boxShadow: `inset 0 0 0 1px ${tint(color, 18)}` }}
-          aria-hidden="true"
-        >
-          <Icon className="size-[18px]" strokeWidth={1.9} style={{ color }} />
-        </span>
-        <div className="min-w-0">
-          <dt className="text-[10px] font-semibold uppercase leading-tight tracking-wide text-ink-dim">{label}</dt>
-          <dd className="tnum mt-1 text-lg font-semibold leading-none text-ink">{value}</dd>
-          <dd className="mt-1 text-xs leading-snug text-ink-dim">{sub}</dd>
-        </div>
-      </div>
-    );
-
-    const statTile = (Icon: typeof Wind | null, label: string | null, value: string, key: string) => (
-      <div key={key} className="metric-tile px-3.5 py-3">
-        <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label ?? " "}</dt>
-        <dd className="mt-2 flex items-center gap-2 text-sm font-semibold text-ink">
-          {Icon && <Icon className="size-4 shrink-0 text-ink-dim" aria-hidden="true" />}
-          {/* Wraps instead of truncating: these values carry their date ("11 mm · So., 13. Sept."),
-              and on a 390 px phone the ellipsis cut exactly the date — the point of the tile. */}
-          <span className="tnum min-w-0 leading-snug">{value}</span>
-        </dd>
+    const highlightTile = (Icon: typeof Wind, color: string, label: string, value: string, sub: string | null, key: string, className = "") => (
+      <div key={key} className={`metric-tile px-3.5 py-3 ${className}`}>
+        {/* The icon sits IN the <dt> (a <dl> row allows only dt/dd), small, beside the label; the
+            value gets the tile's full width below — side by side, a label like
+            "SONNENUNTERGANG" was cut at the tile edge and "12h 50m" broke in two. */}
+        <dt className="flex items-center gap-1.5 text-[11px] font-medium leading-tight text-ink-dim">
+          <span
+            className="grid size-6 shrink-0 place-items-center rounded-md"
+            style={{ background: `linear-gradient(150deg, ${tint(color, 22)}, ${tint(color, 8)})`, boxShadow: `inset 0 0 0 1px ${tint(color, 18)}` }}
+            aria-hidden="true"
+          >
+            <Icon className="size-3.5" strokeWidth={2} style={{ color }} />
+          </span>
+          <span className="min-w-0 break-words hyphens-auto">{label}</span>
+        </dt>
+        <dd className="tnum mt-2.5 text-xl font-semibold leading-none text-ink">{value}</dd>
+        {sub && <dd className="mt-1 text-xs leading-snug text-ink-dim">{sub}</dd>}
       </div>
     );
 
@@ -869,12 +860,14 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 </div>
               </div>
               <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                {statTile(Droplets, null, `${round(tomorrow.precipProb)}% · ${round(tomorrow.precipSum ?? 0)} mm`, "p")}
-                {statTile(Wind, null, `${round(tomorrow.windMin)}–${round(tomorrow.windMax)} ${kmh}${tmWindDir ? ` ${tmWindDir}` : ""}`, "w")}
-                {statTile(SunMedium, null, `UV ${round(tomorrow.uvMax)}`, "u")}
-                {statTile(null, appS["m.sunrise"], tomorrow.sunrise, "sr")}
-                {statTile(null, appS["m.sunset"], tomorrow.sunset, "ss")}
-                {statTile(null, appS["m.daylight"], tomorrow.daylight, "dl")}
+                {/* Same highlight tiles as the 14-day view (v1.26.8): every tile named — the rain,
+                    wind and UV tiles had no label at all — each in its metric's colour. */}
+                {highlightTile(Droplets, ACCENTS.info, precipLabel, `${round(tomorrow.precipProb)}%`, `${round(tomorrow.precipSum ?? 0)} mm`, "p")}
+                {highlightTile(Wind, ACCENTS.teal, t.facts.wind, `${round(tomorrow.windMax)} ${kmh}`, `${round(tomorrow.windMin)}–${round(tomorrow.windMax)} ${kmh}${tmWindDir ? ` · ${tmWindDir}` : ""}`, "w")}
+                {highlightTile(SunMedium, ACCENTS.extreme, t.facts.uv, `${round(tomorrow.uvMax)}`, null, "u")}
+                {highlightTile(Sunrise, ACCENTS.warn, appS["m.sunrise"], tomorrow.sunrise, null, "sr")}
+                {highlightTile(Sunset, ACCENTS.hot, appS["m.sunset"], tomorrow.sunset, null, "ss")}
+                {highlightTile(Hourglass, ACCENTS.mod, appS["m.daylight"], tomorrow.daylight, null, "dl")}
               </dl>
             </section>
             {tmHours.length > 0 && (
