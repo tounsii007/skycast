@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { m as motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -14,7 +15,8 @@ import { Flag } from "@/components/ui/Flag";
 import { FavoriteStar } from "@/components/ui/FavoriteStar";
 import type { GeoPlace } from "@/lib/types";
 import type { Destination } from "@/lib/travel-data";
-import { PRIMARY_NAV, isActive, proGroupsFor, type NavItem, type NavTone } from "./nav-items";
+import { ChevronDown, LayoutGrid } from "lucide-react";
+import { FEATURED_PRO, PRIMARY_NAV, isActive, proGroupsFor, withoutFeatured, type NavItem, type NavTone } from "./nav-items";
 import { NavIcon } from "./NavIcon";
 import { BrandMark } from "./BrandMark";
 import { NavPending } from "./NavPending";
@@ -28,6 +30,8 @@ export function Sidebar() {
   const { place, recents, favorites, setPlace, toggleFavorite, isFavorite, units } = useLocation();
   const { t, code, tag } = useLocale();
   const prefetchIntent = useIntentPrefetch();
+  // The sidebar's "Mehr" disclosure (the less-used Profi views). Starts closed on every page load.
+  const [moreOpen, setMoreOpen] = useState(false);
 
   // Live current temperature beside each Favoriten / Verlauf row. The starred and
   // recent places are fetched in ONE batched /api/briefs round-trip (cached and
@@ -166,23 +170,53 @@ export function Sidebar() {
             </Link>
           );
         };
-        const groups = proGroupsFor(isPollenCoverage(place?.latitude, place?.longitude));
-        // First running index of each group, so the rise-in stagger continues down the whole rail.
-        const offsets = groups.map((_, gi) => PRIMARY_NAV.length + groups.slice(0, gi).reduce((s, g) => s + g.items.length, 0));
+        // Only the important views are listed outright (v1.25.96): the five everyday ones and the
+        // four featured tools. The other Profi views sit, still grouped under their headings,
+        // behind a "Mehr" disclosure — a wide screen used to show 24 rows at once.
+        const groups = withoutFeatured(proGroupsFor(isPollenCoverage(place?.latitude, place?.longitude)));
+        const hiddenActive = groups.some((g) => g.items.some((it) => isActive(pathname, it.href)));
+        // The route you are on is never hidden: on one of the tucked-away views the list opens.
+        const open = moreOpen || hiddenActive;
+        const base = PRIMARY_NAV.length + FEATURED_PRO.length;
+        const offsets = groups.map((_, gi) => groups.slice(0, gi).reduce((s, g) => s + g.items.length, 0));
         return (
           <nav aria-label={t("aria.navPrimary")} className="flex flex-col gap-0.5">
             {PRIMARY_NAV.map((item, i) => renderNavRow(item, i, "brand"))}
-            {/* The Profi views as five named sections. Each heading labels its group
-                (aria-labelledby), so a screen reader announces "Vorhersage, Gruppe" before the
-                four links in it instead of one run of 19 unrelated links. */}
-            {groups.map((g, gi) => (
-              <div key={g.key} role="group" aria-labelledby={`sb-${g.key}`} className="mt-3 flex flex-col gap-0.5">
-                <div id={`sb-${g.key}`} className="eyebrow on-glass px-3 pb-1 text-[10px] font-semibold text-ink-dim">
-                  {t(g.key)}
-                </div>
-                {g.items.map((item, i) => renderNavRow(item, offsets[gi] + i, g.tone))}
+            <div className="mx-3 my-2 h-px bg-border/60" aria-hidden="true" />
+            {FEATURED_PRO.map(({ item, tone }, i) => renderNavRow(item, PRIMARY_NAV.length + i, tone))}
+
+            <button
+              type="button"
+              onClick={() => setMoreOpen((o) => !o)}
+              aria-expanded={open}
+              aria-controls="sb-more"
+              disabled={hiddenActive}
+              className="group mt-0.5 flex items-center gap-3 rounded-2xl px-2.5 py-1.5 text-sm font-medium text-ink-soft transition hover:bg-veil hover:text-ink disabled:cursor-default disabled:hover:bg-transparent"
+            >
+              <NavIcon icon={LayoutGrid} tone="neutral" size="sm" />
+              <span className="flex-1 text-start">{t("nav.more")}</span>
+              <ChevronDown className={cn("size-4 text-ink-dim transition-transform duration-200", open && "rotate-180")} aria-hidden="true" />
+            </button>
+
+            {/* The links stay in the served HTML while collapsed (crawlers and the reachability
+                guard still see every view); `inert` keeps them out of the tab order and away
+                from screen readers until the list is opened. Each heading labels its group. */}
+            <div
+              id="sb-more"
+              inert={!open}
+              className={cn("grid transition-[grid-template-rows,opacity] duration-300", open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}
+            >
+              <div className="min-h-0 overflow-hidden">
+                {groups.map((g, gi) => (
+                  <div key={g.key} role="group" aria-labelledby={`sb-${g.key}`} className="mt-3 flex flex-col gap-0.5">
+                    <div id={`sb-${g.key}`} className="eyebrow on-glass px-3 pb-1 text-[10px] font-semibold text-ink-dim">
+                      {t(g.key)}
+                    </div>
+                    {g.items.map((item, i) => renderNavRow(item, base + offsets[gi] + i, g.tone))}
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
           </nav>
         );
       })()}

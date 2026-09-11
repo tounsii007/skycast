@@ -27,6 +27,7 @@ import {
   WavesArrowUp,
   Wind,
 } from "lucide-react";
+
 /** One navigable view. `key` is the full sidebar label, `shortKey` the compact
  *  mobile label (both i18n keys); `icon` is a lucide component. Since v1.25.94 the glyphs are
  *  weather motifs wherever one exists (rain cloud, lightning, palm, rising waves) instead of
@@ -37,6 +38,9 @@ export interface NavItem {
   key: string;
   shortKey: string;
   icon: LucideIcon;
+  /** Shown in the desktop sidebar without expanding "Mehr" (v1.25.96). Four at most — the whole
+   *  point is that a wide screen no longer lists 24 views at once. */
+  featured?: boolean;
 }
 
 /**
@@ -97,10 +101,10 @@ export const PRO_GROUPS: NavGroup[] = [
     key: "navg.forecast",
     tone: "brand",
     items: [
-      { href: "/rain-nowcast", key: "nav.nowcast", shortKey: "nav.nowcast", icon: CloudRain },
+      { href: "/rain-nowcast", key: "nav.nowcast", shortKey: "nav.nowcast", icon: CloudRain, featured: true },
       // Detailed 48-hour table (short label nav.hourly so it doesn't wrap).
-      { href: "/hourly-weather", key: "nav.hourly", shortKey: "nav.hourly", icon: Clock3 },
-      { href: "/long-range-forecast", key: "nav.longrange", shortKey: "nav.longrangeShort", icon: CalendarRange },
+      { href: "/hourly-weather", key: "nav.hourly", shortKey: "nav.hourly", icon: Clock3, featured: true },
+      { href: "/long-range-forecast", key: "nav.longrange", shortKey: "nav.longrangeShort", icon: CalendarRange, featured: true },
       { href: "/professional-weather", key: "nav.pro", shortKey: "nav.proShort", icon: Gauge },
     ],
   },
@@ -119,7 +123,7 @@ export const PRO_GROUPS: NavGroup[] = [
     key: "navg.health",
     tone: "teal",
     items: [
-      { href: "/severe-weather", key: "nav.severe", shortKey: "nav.severeShort", icon: CloudLightning },
+      { href: "/severe-weather", key: "nav.severe", shortKey: "nav.severeShort", icon: CloudLightning, featured: true },
       { href: "/air-quality", key: "nav.airQuality", shortKey: "nav.airQualityShort", icon: Wind },
       { href: "/pollen", key: "nav.pollen", shortKey: "nav.pollenShort", icon: Flower2 },
       { href: "/heat-stress", key: "nav.heat", shortKey: "nav.heat", icon: ThermometerSun },
@@ -170,4 +174,14 @@ export function proGroupsFor(pollenCovered: boolean): NavGroup[] {
 export function isActive(pathname: string, href: string): boolean {
   const bare = stripLocale(pathname);
   return href === "/" ? bare === "/" : bare.startsWith(href);
+}
+
+/** The featured Profi views, each with its section's tone, in menu order. */
+export const FEATURED_PRO: Array<{ item: NavItem; tone: NavTone }> = PRO_GROUPS.flatMap((g) =>
+  g.items.filter((it) => it.featured).map((item) => ({ item, tone: g.tone })),
+);
+
+/** Groups minus their featured entries — what the sidebar's "Mehr" disclosure holds. */
+export function withoutFeatured(groups: NavGroup[]): NavGroup[] {
+  return groups.map((g) => ({ ...g, items: g.items.filter((it) => !it.featured) })).filter((g) => g.items.length > 0);
 }
