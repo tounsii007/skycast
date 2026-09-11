@@ -388,6 +388,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // Time-variant SEO pages (/weather/<city>/tomorrow|weekend|14-days|hourly) lead
   // with a variant-specific H1 + summary; tomorrow/weekend also get a focused card.
   let vH1: string | null = null;
+  let vH1Parts: [string, string] | null = null;
   let vLead: string | null = null;
   // The variant FAQ's own answer. Kept separate from vLead: the lead is the page's opening
   // data line, and reusing it as the answer made the FAQ repeat the paragraph above it.
@@ -437,6 +438,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       vLead = vt.hourlyLead(cityLoc, countryLoc, `${round(c.temperature)} °C`, cnd(cond));
       vFaqA = vt.faqA.hourly(cityLoc, `${round(c.temperature)} °C`, cnd(cond));
     }
+    // The same H1 split around the city, so the place can be set in the brand colour (v1.26.11)
+    // — the way every other view titles its place ("Luftqualität · Marburg"). The visible text
+    // and the text a crawler reads stay exactly vH1; only a span is added.
+    const tpl = vt.h1[variant]("\u0000");
+    const at = tpl.indexOf("\u0000");
+    if (at >= 0) vH1Parts = [tpl.slice(0, at), tpl.slice(at + 1)];
     // Data-sparse variant (tomorrow/weekend with no matching day in the returned window, e.g.
     // a partial MET Norway fallback): use the 14-day range lead — genuine, URL-unique forecast
     // content — instead of letting `vLead ?? summary` fall back to the base OVERVIEW summary,
@@ -832,13 +839,21 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         </nav>
 
         <header>
-          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{vH1 ?? t.h1(cityLabel, countryLoc)}</h1>
-          <p data-speakable className="mt-2 text-sm text-ink-soft">{vLead ?? summary}</p>
-          {windowContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{windowContext}</p>}
+          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-pretty hyphens-auto break-words sm:text-3xl lg:text-4xl">
+            {vH1Parts ? (
+              <>
+                {vH1Parts[0]}
+                <span className="text-brand">{cityLabel}</span>
+                {vH1Parts[1]}
+              </>
+            ) : (
+              vH1 ?? t.h1(cityLabel, countryLoc)
+            )}
+          </h1>
         </header>
 
         {/* Variant tabs — active state + a back-link to the overview. */}
-        <nav className="flex flex-wrap gap-2 suggest-row" aria-label={t.forecastRanges}>
+        <nav className="flex flex-wrap gap-2" aria-label={t.forecastRanges}>
           <Link href={weatherHref} className="chip">{appS["nav.overview"] ?? "Overview"}</Link>
           {(["tomorrow", "weekend", "14-days", "hourly"] as const).map((v) => (
             <Link key={v} href={`${weatherHref}/${v}`} aria-current={v === variant ? "page" : undefined}
@@ -928,9 +943,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
         {variant === "14-days" && (
           <>
-            <p data-speakable className="text-sm leading-relaxed text-ink-soft">{detail14}</p>
             <section className="rounded-3xl glass p-5">
-              <h2 className="text-sm font-semibold text-ink">{t.forecast16}</h2>
+              {/* "Höhepunkte", not "16-Tage-Vorhersage": the card holds the fortnight's extremes, and
+                  on the 14-day page the old heading named the wrong span. */}
+              <h2 className="text-sm font-semibold text-ink">{appStr("hist.highlights")}</h2>
               {/* The fortnight's extremes (v1.26.7): tinted icon tile in the metric's colour, the
                   value large, the day underneath. Two labels were wrong before — the coldest low
                   sat under "Gefühlt" (it is no feels-like value) and the rain tile had none. */}
@@ -977,7 +993,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 tag={bcp}
               />
             </section>
-            <section className="rounded-3xl glass px-5 pb-5 pt-2" aria-label={t.forecast16}>
+            <section className="rounded-3xl glass p-5" aria-labelledby="days14-heading">
+              {/* Titled now ("Tag für Tag", 34 languages via hist.dailyBreakdown) — it was an
+                  unlabelled list opening on blank space. */}
+              <h2 id="days14-heading" className="text-sm font-semibold text-ink">{appStr("hist.dailyBreakdown")}</h2>
               <CityForecastDays days={days14} labels={dayLabels} kmh={kmh} tag={bcp} />
             </section>
           </>
@@ -1036,7 +1055,6 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           </section>
         )}
 
-        {vProvenance && <p className="text-xs leading-relaxed text-ink-soft">{vProvenance}</p>}
 
         <AdBanner />
 
@@ -1073,6 +1091,16 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
         <SeoWorldStrip lang={lang} heading={worldHeading} tipTemplate={worldTipTemplate} weatherPrefix={weatherPrefix} />
         <AdInArticle />
+        {/* The page's prose — the lead, the window context and the 14-day detail — now sits here,
+            right before the FAQ, as one card (v1.26.11). Above the data it was up to three
+            paragraphs between the title and the first number, a wall on a phone. Same words,
+            same server HTML and still data-speakable; only the order changed. */}
+        <section className="space-y-3 rounded-3xl glass p-5 text-sm leading-relaxed text-ink-soft sm:p-6">
+          <p data-speakable>{vLead ?? summary}</p>
+          {windowContext && <p>{windowContext}</p>}
+          {variant === "14-days" && detail14 && <p data-speakable>{detail14}</p>}
+          {vProvenance && <p className="text-xs text-ink-dim">{vProvenance}</p>}
+        </section>
         <FaqList faqs={vFaqs} lang={lang} />
         <AdBanner />
         <AdMobileBanner />
@@ -1230,7 +1258,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         // Cross-links to the four time-variant pages — shown on EVERY localized city page
         // (not just EN), with the language prefix in the href and localized chip labels, so
         // each locale internally links its own /<lang>/…/tomorrow|weekend|14-days|hourly pages.
-        <nav className="flex flex-wrap gap-2 suggest-row" aria-label={t.forecastRanges}>
+        <nav className="flex flex-wrap gap-2" aria-label={t.forecastRanges}>
           {(["tomorrow", "weekend", "14-days", "hourly"] as const).map((v) => (
             <Link key={v} href={`${weatherHref}/${v}`} className="chip">{variantNavLabels(lang)[v]}</Link>
           ))}

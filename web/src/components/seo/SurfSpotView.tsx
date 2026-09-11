@@ -37,6 +37,7 @@ import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
 import { trailLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
+import { ViewProse } from "@/components/seo/ViewProse";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { SurfWaveHero } from "@/components/seo/SurfWaveHero";
@@ -215,10 +216,6 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
       </nav>
 
       <SurfWaveHero eyebrow={p("surfspot.breadcrumb")} title={p("surfspot.h1", { spot: spotName })} summary={summary} dir={rtl ? "rtl" : "ltr"} />
-
-      {/* Evergreen, per-break context: which belt of the global circulation makes the swell that
-          reaches this coast. Latitude-derived, so it is exact and never changes. */}
-      {sunContext && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{sunContext}</p>}
 
       {/* ── About the break ─────────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("surfspot.breakInfo")}>
@@ -472,6 +469,8 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
         </div>
       </section>
 
+      {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
+      <ViewProse paragraphs={[sunContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

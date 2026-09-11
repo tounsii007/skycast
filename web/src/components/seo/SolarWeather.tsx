@@ -24,6 +24,7 @@ import { ACCENTS, tint } from "@/lib/colors";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
+import { ViewProse } from "@/components/seo/ViewProse";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -279,15 +280,6 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
       </nav>
 
       <ViewHero view="solar" eyebrow={ps(lang, "solar.breadcrumb")} title={ps(lang, "solar.h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
-
-      {/* Server-rendered, so it is in the crawlable HTML: what this ROOF sees, as opposed to
-          what a solar page says. See lib/seo/solar-site-facts. */}
-      {siteStory && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{siteStory}</p>}
-
-      {/* Evergreen sun-geometry paragraph — the per-place text this vertical never had.
-          Derived from latitude alone, so it is exact everywhere, stable across crawls and
-          genuinely about THIS city rather than a template with a name in it. */}
-      {sunContext && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{sunContext}</p>}
 
       {/* ── Solar radiation NOW ─────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={ps(lang, "solar.nowHeading")}>
@@ -547,6 +539,8 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
           AND mobile, well separated from the first (which sits up by the live blocks) by
           the modelled-array + cross-link mesh. Long, high-intent solar sessions justify it. */}
       <AdInArticle />
+      {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
+      <ViewProse paragraphs={[siteStory, sunContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

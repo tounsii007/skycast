@@ -36,6 +36,7 @@ import { worldDestinations } from "@/lib/seo/travel-destinations";
 import { ComfortGauge } from "@/components/seo/ComfortGauge";
 import { InfoTip } from "@/components/ui/InfoTip";
 import { FaqList } from "@/components/seo/FaqList";
+import { ViewProse } from "@/components/seo/ViewProse";
 import { holidayComparePool, sampleHolidayCompare, isrRotationSeed } from "@/lib/seo/compare-pairs";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { HolidayCompareStrip } from "@/components/seo/HolidayCompareStrip";
@@ -161,8 +162,6 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
   const t = bestTimeStrings(lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const dir = isRtlLang(lang) ? "rtl" : "ltr";
-  // Evergreen, per-destination context (place-sun-geometry.ts) — see city-vertical-context.ts.
-  const sunContext = cityVerticalContext("besttime", lang as never, { name: p.name, lat: p.lat, countryCode: p.countryCode });
   // DECOUPLED render path (latency-audit rec.): the heavy climate + forecast pulls (multi-decade
   // ERA5 climatology) now stream inside a Suspense boundary, so the shell — breadcrumb + H1 —
   // flushes immediately and TTFB no longer waits on the upstream hop. The body still SERVER-renders
@@ -186,10 +185,6 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
           <CalendarCheck className="size-6 sm:size-7" aria-hidden="true" />
         </span>
       </header>
-      {/* Evergreen, per-destination geometry — how sharply this latitude divides the year into
-          seasons, which is the question the page exists to answer. Rendered OUTSIDE the Suspense
-          boundary so it is in the first HTML byte a crawler sees, not only in the streamed body. */}
-      {sunContext && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{sunContext}</p>}
       <Suspense fallback={<BestTimeSkeleton />}>
         <BestTimeBody p={p} lang={lang} />
       </Suspense>
@@ -213,6 +208,9 @@ function BestTimeSkeleton() {
  *  the Suspense boundary above so its upstream latency streams instead of blocking first byte. */
 async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   const t = bestTimeStrings(lang);
+  // Evergreen, per-destination context (place-sun-geometry.ts) — see city-vertical-context.ts. Built
+  // here, in the streamed body, since v1.26.11: it renders beside the FAQ now, not under the H1.
+  const sunContext = cityVerticalContext("besttime", lang as never, { name: p.name, lat: p.lat, countryCode: p.countryCode });
   const prefix = lang === "en" ? "" : `/${lang}`;
   // "Urlaubsvergleiche" — hybrid holiday-comparison strip (flags per place). SSR seeded 20 for
   // crawlable links that rotate per ISR bucket (Google keeps discovering the ≤150 pool); the
@@ -549,6 +547,8 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
       {holidayPool.length > 0 && (
         <HolidayCompareStrip pool={holidayPool} initial={holidayInitial} lang={lang} />
       )}
+      {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
+      <ViewProse paragraphs={[sunContext]} />
       <FaqList faqs={faqs} lang={lang} />
       {/* Single pre-footer ad (the mid-page unit above already covers this page); keeps ad
           density — and CLS/CWV headroom — sensible on an otherwise strong SEO page. */}

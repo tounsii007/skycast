@@ -25,6 +25,7 @@ import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
+import { ViewProse } from "@/components/seo/ViewProse";
 import { Flag } from "@/components/ui/Flag";
 import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -214,16 +215,6 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
 
       <ViewHero view="uv" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={rtl ? "rtl" : "ltr"} />
 
-      {/* Evergreen sun-geometry paragraph — the per-place text this vertical never had.
-          Derived from latitude alone, so it is exact everywhere, stable across crawls and
-          genuinely about THIS city rather than a template with a name in it. */}
-      {sunContext && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{sunContext}</p>}
-
-      {/* Server-rendered, so it is in the crawlable HTML. It sits AFTER the geometry paragraph on
-          purpose: that one says what this latitude permanently allows, this one what today and
-          this week make of it. See lib/seo/uv-site-facts. */}
-      {uvStory && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{uvStory}</p>}
-
       {/* ── UV gauge ────────────────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
         <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
@@ -378,6 +369,8 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
 
       <WorldViewStrip lang={lang} view="uv-index" heading={ps(lang, "common.worldwide")} prefix={prefix} />
 
+      {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
+      <ViewProse paragraphs={[sunContext, uvStory]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

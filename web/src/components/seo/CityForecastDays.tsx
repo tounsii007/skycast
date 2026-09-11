@@ -109,7 +109,18 @@ export function CityForecastDays({ days, labels, kmh, tag }: { days: DayDetail[]
                 <Wind className="size-3 shrink-0" aria-hidden="true" />
                 {fmtNum(round(d.windMin), tag)}–{fmtNum(round(d.windMax), tag)} {kmh}
               </span>
-              <span className={`tnum ms-auto w-9 shrink-0 text-right text-xs sm:ms-0 ${d.precipProb >= 30 ? "text-brand" : "text-ink-dim"}`}>{fmtNum(round(d.precipProb), tag)}%</span>
+              <span className={`tnum ms-auto inline-flex w-11 shrink-0 items-center justify-end gap-0.5 text-xs sm:ms-0 ${d.precipProb >= 30 ? "text-brand" : "text-ink-dim"}`}>
+                <Droplet className="size-3 shrink-0" aria-hidden="true" />
+                {fmtNum(round(d.precipProb), tag)}%
+              </span>
+              {/* The day's span on the fortnight's scale, from sm up (a phone row has no room): the
+                  shape of the whole list reads down the column without opening a single day. */}
+              <span className="relative hidden h-1.5 w-20 shrink-0 rounded-full bg-veil-strong sm:block" aria-hidden="true">
+                <span
+                  className="absolute inset-y-0 rounded-full"
+                  style={{ left: `${left}%`, width: `${width}%`, background: `linear-gradient(90deg, ${tempColor(d.tempMin)}, ${tempColor(d.tempMax)})` }}
+                />
+              </span>
               <span className="tnum w-16 shrink-0 text-right font-medium sm:w-20">
                 <span className="text-ink">{fmtNum(round(d.tempMin), tag)}°</span>
                 <span className="text-ink-dim"> / </span>

@@ -23,6 +23,7 @@ import { aqiBand, fmtNum } from "@/lib/units";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
+import { ViewProse } from "@/components/seo/ViewProse";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { LevelBar } from "@/components/seo/LevelBar";
@@ -200,11 +201,6 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
 
       <ViewHero view="air-quality" eyebrow={ps(lang, "aqi.breadcrumb")} title={ps(lang, "aqi.h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
 
-      {/* Evergreen per-place paragraph — ventilation belt + sun angle, both fixed by where the
-          city is. Every other word on this page describes readings that differ on the next
-          crawl, which is why sibling pages measured 0.49 alike before this. */}
-      {airContext && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{airContext}</p>}
-
       <section className="rounded-3xl glass p-5" aria-label={ps(lang, "aqi.indexSection")}>
         {/* Visible H2 over the AQI block — the section previously led straight into the
             gauge with only an aria-label, so the outline had no heading here (K6). */}
@@ -329,6 +325,8 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
       {/* 2 ads on small/medium for this content page: in-article (above) + a
           mobile banner here (the desktop banner is hidden on mobile). */}
       <AdInArticle />
+    {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
+    <ViewProse paragraphs={[airContext]} />
     <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

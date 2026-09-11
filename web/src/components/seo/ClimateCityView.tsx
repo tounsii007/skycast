@@ -23,6 +23,7 @@ import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { climateCityParagraph } from "@/lib/seo/climate-city-facts";
 import { FaqList } from "@/components/seo/FaqList";
+import { ViewProse } from "@/components/seo/ViewProse";
 import { NearbyInView } from "@/components/seo/NearbyInView";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
@@ -328,8 +329,6 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
         <div className="mt-3"><AnimatedBars bars={bars} unit="°" height={72} /></div>
       </section>
 
-      {cityStory && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{cityStory}</p>}
-
       {precipAnomalyText && precipPct != null && (
         <section className="rounded-3xl glass p-5" aria-label={p("climate.city.precipHeading")}>
           <h2 className="text-sm font-semibold text-ink">{p("climate.city.precipHeading")}</h2>
@@ -430,6 +429,8 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
         hrefFor={(c) => pathIn("climate", c, lang)!}
       />
       <AdInArticle />
+      {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
+      <ViewProse paragraphs={[cityStory]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

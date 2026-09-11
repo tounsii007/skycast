@@ -26,6 +26,7 @@ import { HoverTip } from "@/components/ui/chart-tooltip";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
+import { ViewProse } from "@/components/seo/ViewProse";
 import { Flag } from "@/components/ui/Flag";
 import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -299,9 +300,6 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
 
       <ViewHero view={variant} eyebrow={pv("breadcrumb")} title={h1Text} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
 
-      {/* Evergreen per-place paragraph: the circulation belt whose rainfall regime feeds this
-          river, which is the slow half of what the discharge figures show. */}
-      {sunContext && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{sunContext}</p>}
       {data.snapDistanceKm >= 1 ? (
         <p className="px-1 text-xs text-ink-dim">{h("snapNote", { km: dnum(data.snapDistanceKm, bcp) })}</p>
       ) : (
@@ -518,6 +516,8 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
 
       <WorldViewStrip lang={lang} view={thisView} heading={ps(lang, "common.worldwide")} prefix={prefix} />
 
+      {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
+      <ViewProse paragraphs={[sunContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

@@ -21,6 +21,7 @@ import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
+import { ViewProse } from "@/components/seo/ViewProse";
 import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
@@ -162,10 +163,6 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
       </nav>
 
       <ViewHero view="confidence" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
-
-      {/* Evergreen per-place paragraph — derived from latitude, so it is exact everywhere,
-          stable across crawls and genuinely about THIS city. */}
-      {sunContext && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{sunContext}</p>}
 
       {/* ── Now: near-term confidence headline ──────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
@@ -313,6 +310,8 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
 
       <WorldViewStrip lang={lang} view="forecast-confidence" heading={ps(lang, "common.worldwide")} prefix={prefix} />
 
+      {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
+      <ViewProse paragraphs={[sunContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

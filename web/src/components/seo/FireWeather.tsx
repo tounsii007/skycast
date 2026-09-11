@@ -24,6 +24,7 @@ import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
+import { ViewProse } from "@/components/seo/ViewProse";
 import { Flag } from "@/components/ui/Flag";
 import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -171,14 +172,6 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
 
       <ViewHero view="fire" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={rtl ? "rtl" : "ltr"} />
 
-      {/* Evergreen per-place paragraph — derived from latitude, so it is exact everywhere,
-          stable across crawls and genuinely about THIS city. */}
-      {sunContext && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{sunContext}</p>}
-
-      {/* Server-rendered, so it is in the crawlable HTML: what this SITE does, as opposed to
-          what a fire page says. See lib/seo/fire-site-facts. */}
-      {siteStory && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{siteStory}</p>}
-
       {/* ── Danger gauge ────────────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
         <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
@@ -291,6 +284,8 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
 
       <WorldViewStrip lang={lang} view="fire-weather" heading={ps(lang, "common.worldwide")} prefix={prefix} />
 
+      {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
+      <ViewProse paragraphs={[sunContext, siteStory]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
