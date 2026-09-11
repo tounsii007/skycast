@@ -794,7 +794,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label ?? " "}</dt>
         <dd className="mt-2 flex items-center gap-2 text-sm font-semibold text-ink">
           {Icon && <Icon className="size-4 shrink-0 text-ink-dim" aria-hidden="true" />}
-          <span className="tnum truncate">{value}</span>
+          {/* Wraps instead of truncating: these values carry their date ("11 mm · So., 13. Sept."),
+              and on a 390 px phone the ellipsis cut exactly the date — the point of the tile. */}
+          <span className="tnum min-w-0 leading-snug">{value}</span>
         </dd>
       </div>
     );
