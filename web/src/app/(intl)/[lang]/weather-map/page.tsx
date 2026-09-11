@@ -9,6 +9,7 @@ import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
+import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { getBriefsDirect } from "@/lib/forecast-server";
 import { ANCHOR_CITIES } from "@/lib/weather/anchor-cities";
@@ -16,8 +17,7 @@ import { MajorCitiesTable, type CityConditionRow } from "@/components/weather/Ma
 import { cityWeatherPath } from "@/lib/slug";
 import { localizedCondition } from "@/lib/weather-codes";
 
-// Localized twin of /weather-map — see app/(intl)/[lang]/hourly/page.tsx for the pattern. Note /weather-map has
-// NO ViewBreadcrumb (the map itself is the visible title) and an sr-only heading.
+// Localized twin of /weather-map — see app/(intl)/[lang]/hourly/page.tsx for the pattern.
 export const revalidate = 1800;
 
 // ISR switch. Behind the [lang] segment a route WITHOUT this export renders ON REQUEST:
@@ -66,7 +66,10 @@ export default async function LocalizedMapPage({ params }: { params: Promise<{ l
   return (
     <div className="pb-6">
       <ViewJsonLd view="map" lang={lang} />
-      <PageHeading titleKey="page.mapTitle" descKey="page.mapDesc" className="sr-only" lang={lang} />
+      {/* Visible title (was sr-only on the idea that "the map is the title"; reported
+          11.09.2026 as a view without a title). Same breadcrumb + heading as /weather-copilot. */}
+      <ViewBreadcrumb titleKey="page.mapTitle" className="mb-2" lang={lang} />
+      <PageHeading titleKey="page.mapTitle" descKey="page.mapDesc" className="mb-3" lang={lang} />
       <Suspense>
         <WeatherMapLoader />
       </Suspense>

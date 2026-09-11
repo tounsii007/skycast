@@ -5,6 +5,7 @@ import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
+import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { getBriefsDirect } from "@/lib/forecast-server";
 import { ANCHOR_CITIES } from "@/lib/weather/anchor-cities";
@@ -45,9 +46,10 @@ export default async function MapPage() {
   return (
     <div className="pb-6">
       <ViewJsonLd view="map" />
-      {/* SEO/a11y heading kept in the DOM but visually hidden: the map itself is the
-          page's visible title, so a second visible heading here would be redundant. */}
-      <PageHeading titleKey="page.mapTitle" descKey="page.mapDesc" className="sr-only" />
+      {/* Visible title (was sr-only on the idea that "the map is the title"; reported
+          11.09.2026 as a view without a title). Same breadcrumb + heading as /weather-copilot. */}
+      <ViewBreadcrumb titleKey="page.mapTitle" className="mb-2" />
+      <PageHeading titleKey="page.mapTitle" descKey="page.mapDesc" className="mb-3" />
       {/* The unified WeatherMap (maplibre-gl, WebGL) is code-split + client-only:
           see WeatherMapLoader. It merges the former radar (/weather-map) and city (/cities)
           views — basemap style and weather overlay are orthogonal axes. The
