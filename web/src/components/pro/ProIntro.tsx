@@ -5,8 +5,23 @@
 // lead + the five metric-group cards are what gives /pro real, keyword-rich
 // content in its server HTML. Localized copy comes from lib/pro-faq (proIntro,
 // native prose with an English fallback — no new coverage-gated string).
+import { PlaneTakeoff, Sailboat, SolarPanel, Sprout, Thermometer, type LucideIcon } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { proIntro } from "@/lib/pro-faq";
+import { NavIcon } from "@/components/shell/NavIcon";
+import type { NavTone } from "@/components/shell/nav-items";
+
+// One glyph + hue per metric group (v1.26.0). The five groups stand in the same order in every
+// language (solar & wind, aviation, agriculture & soil, marine, comfort & atmosphere — pinned by
+// ProIntro.test), so the position picks the icon. Until then the cards were text-only boxes with
+// an uppercase label, and the section read as a second wall of prose under the heading.
+const GROUP_ICONS: Array<{ icon: LucideIcon; tone: NavTone }> = [
+  { icon: SolarPanel, tone: "brand" },
+  { icon: PlaneTakeoff, tone: "blue" },
+  { icon: Sprout, tone: "green" },
+  { icon: Sailboat, tone: "teal" },
+  { icon: Thermometer, tone: "violet" },
+];
 
 // `lang` (optional): SSR-localizes for the /<lang>/pro route (useLocale returns "en" during
 // SSR — see ViewIntro). Un-prefixed /pro omits it and stays client-localized, unchanged.
@@ -16,15 +31,19 @@ export function ProIntro({ lang: propLang }: { lang?: string }) {
   return (
     <section className="mb-6" aria-label="About the Pro Weather Board">
       <p className="text-sm leading-relaxed text-ink-soft">{lead}</p>
-      <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-        {groups.map((g) => (
-          <li key={g.label} className="inset-surface rounded-2xl px-3.5 py-3">
-            <span className="block text-xs font-semibold uppercase tracking-wide text-accent">
-              {g.label}
-            </span>
-            <span className="mt-1 block text-[13px] leading-snug text-ink-soft">{g.text}</span>
-          </li>
-        ))}
+      <ul className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        {groups.map((g, i) => {
+          const deco = GROUP_ICONS[i] ?? GROUP_ICONS[0];
+          return (
+            <li key={g.label} className="flex gap-3 rounded-2xl glass p-3.5">
+              <NavIcon icon={deco.icon} tone={deco.tone} />
+              <span className="min-w-0">
+                <span className="block text-sm font-semibold leading-snug text-ink">{g.label}</span>
+                <span className="mt-0.5 block text-[13px] leading-snug text-ink-dim">{g.text}</span>
+              </span>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
