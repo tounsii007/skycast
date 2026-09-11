@@ -104,7 +104,7 @@ export function CityForecastDays({ days, labels, kmh, tag }: { days: DayDetail[]
             >
               <span className="w-24 shrink-0 whitespace-nowrap font-medium text-ink-soft">{d.dayLabel}</span>
               <AnimatedWeatherIcon code={d.weatherCode} isDay temp={d.tempMax} windSpeed={d.windMax} label={d.condLabel} className="size-7 shrink-0" />
-              <span className="order-last w-full truncate ps-[6.5rem] text-xs text-ink-dim sm:order-none sm:w-auto sm:min-w-0 sm:flex-1 sm:ps-0 sm:text-sm">{d.condLabel}</span>
+              <span className="order-last w-full truncate ps-[6.5rem] text-xs text-ink-dim sm:order-none sm:w-auto sm:min-w-0 sm:flex-1 sm:ps-0 sm:text-sm lg:w-48 lg:flex-none">{d.condLabel}</span>
               <span className="hidden items-center gap-1 tnum text-xs text-ink-dim sm:flex">
                 <Wind className="size-3 shrink-0" aria-hidden="true" />
                 {fmtNum(round(d.windMin), tag)}–{fmtNum(round(d.windMax), tag)} {kmh}
@@ -114,8 +114,11 @@ export function CityForecastDays({ days, labels, kmh, tag }: { days: DayDetail[]
                 {fmtNum(round(d.precipProb), tag)}%
               </span>
               {/* The day's span on the fortnight's scale, from sm up (a phone row has no room): the
-                  shape of the whole list reads down the column without opening a single day. */}
-              <span className="relative hidden h-1.5 w-20 shrink-0 rounded-full bg-veil-strong sm:block" aria-hidden="true">
+                  shape of the whole list reads down the column without opening a single day.
+                  From lg up the bar takes the row's free width — on a large screen the condition
+                  text used to stretch instead, leaving 700–900 px of blank between it and the
+                  numbers (measured 11.09.2026). */}
+              <span className="relative hidden h-1.5 w-20 shrink-0 rounded-full bg-veil-strong sm:block lg:w-auto lg:min-w-20 lg:flex-1" aria-hidden="true">
                 <span
                   className="absolute inset-y-0 rounded-full"
                   style={{ left: `${left}%`, width: `${width}%`, background: `linear-gradient(90deg, ${tempColor(d.tempMin)}, ${tempColor(d.tempMax)})` }}

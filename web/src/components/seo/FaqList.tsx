@@ -87,7 +87,7 @@ export function FaqList({
               <h3 className="text-sm font-medium text-ink">{f.q}</h3>
               <SummaryChevron />
             </summary>
-            <p className="px-2 pb-2.5 text-sm leading-relaxed text-ink-soft">{f.a}</p>
+            <p className="max-w-[75ch] px-2 pb-2.5 text-sm leading-relaxed text-ink-soft">{f.a}</p>
           </details>
         ))}
       </div>

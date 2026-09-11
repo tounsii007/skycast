@@ -1098,7 +1098,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             right before the FAQ, as one card (v1.26.11). Above the data it was up to three
             paragraphs between the title and the first number, a wall on a phone. Same words,
             same server HTML and still data-speakable; only the order changed. */}
-        <section className="space-y-3 rounded-3xl glass p-5 text-sm leading-relaxed text-ink-soft sm:p-6">
+        <section className="space-y-3 rounded-3xl glass p-5 text-sm leading-relaxed text-ink-soft sm:p-6 [&>p]:max-w-[75ch]">
           <p data-speakable>{vLead ?? summary}</p>
           {windowContext && <p>{windowContext}</p>}
           {variant === "14-days" && detail14 && <p data-speakable>{detail14}</p>}
@@ -1225,7 +1225,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       {/* The page's lead paragraph. Still `data-speakable` and still the first prose after the
           H1 — it simply sits under the live numbers now instead of pushing them past the fold. */}
       <div>
-        <p data-speakable className="text-sm text-ink-soft">{vLead ?? summary}</p>
+        <p data-speakable className="max-w-[75ch] text-sm text-ink-soft">{vLead ?? summary}</p>
         {windowContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{windowContext}</p>}
       </div>
 
@@ -1235,7 +1235,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       {cityProfile && (
         <section aria-labelledby="city-profile-heading" className="rounded-3xl glass p-5">
           <h2 id="city-profile-heading" className="text-sm font-semibold text-ink">{cityProfileHeading(lang)}</h2>
-          <p data-speakable className="mt-2 text-[15px] leading-relaxed text-ink-soft">{cityProfile}</p>
+          <p data-speakable className="mt-2 max-w-[75ch] text-[15px] leading-relaxed text-ink-soft">{cityProfile}</p>
         </section>
       )}
 
@@ -1353,6 +1353,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <BestWeatherRanking cities={near} briefs={bwNearBriefs} lang={lang} pool="nearby" />
       </div>
 
+      {/* The link cards (more for this place · compare · nearby · airports · worldwide) sat one
+          under another at full width, each holding a single row of chips — 1,100 px cards
+          that were mostly empty on a large screen. Two columns from lg up. */}
+      <div className="grid gap-4 lg:grid-cols-2">
       <section className="rounded-3xl glass p-5" aria-label={t.moreFor(cityLoc)}>
         <h2 className="text-sm font-semibold text-ink">{t.moreFor(cityLoc)}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -1453,6 +1457,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           same live-temperature tooltip as the dashboard's discovery lists. Shown on the base
           city page AND every forecast variant (hourly / weekend / …). */}
       <SeoWorldStrip lang={lang} heading={worldHeading} tipTemplate={worldTipTemplate} weatherPrefix={weatherPrefix} />
+      </div>
 
       {/* Native in-article unit before the FAQ — one of two mobile ads on this
           long, content-heavy page, placed deep in the content. */}
@@ -1468,16 +1473,18 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           ihrer fuenf Werte standen weiter oben auf derselben Seite, und die Koordinaten stehen
           maschinenlesbar in den strukturierten Daten (GeoCoordinates). Uebrig blieb eine
           Kachel, die dem Leser am Seitenende sagt, was er beim Hereinkommen gelesen hat. */}
+      {/* max-w-[75ch]: on a large screen these ran 1,100–1,340 px wide, ~180 characters a line
+          (measured 11.09.2026) — well past the ~75 at which a reader loses the next line. */}
       {climateText && (
-        <p data-speakable className="text-sm leading-relaxed text-ink-soft">{climateText}</p>
+        <p data-speakable className="max-w-[75ch] text-sm leading-relaxed text-ink-soft">{climateText}</p>
       )}
 
       {cityStory && (
-        <p className="text-sm leading-relaxed text-ink-soft">{cityStory}</p>
+        <p className="max-w-[75ch] text-sm leading-relaxed text-ink-soft">{cityStory}</p>
       )}
 
       {provenance && (
-        <p className="text-xs leading-relaxed text-ink-soft">{provenance}</p>
+        <p className="max-w-[75ch] text-xs leading-relaxed text-ink-soft">{provenance}</p>
       )}
 
       {!variant && <WeatherInsights insights={weatherInsights} lang={lang} />}
