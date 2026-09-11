@@ -33,6 +33,7 @@ import { CityLiveCards } from "@/components/seo/CityLiveCards";
 import { CityWeatherFallback, type FallbackLabels } from "@/components/seo/CityWeatherFallback";
 import { PrecipBars, TempTrend, HourHeatStrip, WindBars } from "@/components/seo/VariantCharts";
 import { DaylightList } from "@/components/seo/DaylightList";
+import { showLessLabel } from "@/lib/disclosure-labels";
 import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { cityDescOverride, cityProfileHeading } from "@/lib/seo/city-desc-overrides";
 import { citySiteParagraph } from "@/lib/seo/city-site-facts";
@@ -972,7 +973,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 sunriseLabel={appS["m.sunrise"]}
                 sunsetLabel={appS["m.sunset"]}
                 labelMore={appStr("nav.more")}
-                labelLess={appStr("act.close")}
+                labelLess={showLessLabel(lang)}
                 tag={bcp}
               />
             </section>

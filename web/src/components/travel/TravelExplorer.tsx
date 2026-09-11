@@ -5,6 +5,7 @@ import { AlertTriangle, Building2, Clock, Droplets, Factory, Flame, Landmark, Ma
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDestinationBriefs } from "@/lib/hooks";
+import { showLessLabel } from "@/lib/disclosure-labels";
 import { dtf } from "@/lib/intl-cache";
 import { useLocation } from "@/lib/location-context";
 import { useLocale, localeTag } from "@/lib/i18n";
@@ -523,7 +524,7 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
           open={alleKategorien}
           onToggle={() => setAlleKategorien((v) => !v)}
           labelMore={t("nav.more")}
-          labelLess={t("act.close")}
+          labelLess={showLessLabel(code)}
           className="mt-2 sm:hidden"
         />
       </div>
@@ -771,7 +772,7 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
           open={false}
           onToggle={() => setSeite({ schluessel: listenSchluessel, n: gezeigt + schritt })}
           labelMore={t("nav.more")}
-          labelLess={t("act.close")}
+          labelLess={showLessLabel(code)}
           count={fmtNum(Math.min(schritt, ranked.length - sichtbareRanked.length), tag)}
           className="mt-4"
         />

@@ -5,6 +5,7 @@ import { m as motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUp, Cloud, Droplet, Droplets, Eye, Gauge as GaugeIcon, Sunrise as SunriseIcon, Sunset as SunsetIcon, Wind } from "lucide-react";
 import { DisclosureButton } from "@/components/ui/DisclosureButton";
 import { useForecastData } from "@/lib/forecast-context";
+import { showLessLabel } from "@/lib/disclosure-labels";
 import { dtf } from "@/lib/intl-cache";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
@@ -648,7 +649,7 @@ export function CurrentHero() {
             open={detailsOffen}
             onToggle={() => setDetailsOffen((v) => !v)}
             labelMore={t("nav.more")}
-            labelLess={t("act.close")}
+            labelLess={showLessLabel(code)}
             className="mt-2.5 self-start"
           />
         ) : null}

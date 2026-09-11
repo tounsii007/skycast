@@ -15,6 +15,7 @@ import { SuggestRow } from "@/components/ui/SuggestRow";
 import { STRINGS } from "@/lib/i18n-strings";
 import { EXTRA } from "@/lib/i18n-extra";
 import { localizedCountry } from "@/lib/place-i18n";
+import { showLessLabel } from "@/lib/disclosure-labels";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 
 export interface SurfSearchItem {
@@ -51,7 +52,7 @@ export function SurfSpotSearch({
   // `nav.more` / `act.close` stehen in EXTRA, nicht in STRINGS — derselbe Weg wie in CityWeather.
   const wort = (k: string) => STRINGS[lang]?.[k] ?? EXTRA[lang]?.[k] ?? STRINGS.en[k] ?? EXTRA.en[k] ?? k;
   const mehr = wort("nav.more");
-  const weniger = wort("act.close");
+  const weniger = showLessLabel(lang);
   const q = query.trim().toLowerCase();
 
   const rows = useMemo(

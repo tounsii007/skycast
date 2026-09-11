@@ -4,6 +4,7 @@ import { SITE_URL } from "@/lib/site";
 import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { Globe2, Newspaper } from "lucide-react";
 import { CardGrid } from "@/components/ui/CardGrid";
+import { showLessLabel } from "@/lib/disclosure-labels";
 import { SuggestRow } from "@/components/ui/SuggestRow";
 import { Flag } from "@/components/ui/Flag";
 import { HoverArrow } from "@/components/ui/HoverArrow";
@@ -257,7 +258,7 @@ export function NewsHubView({ lang }: { lang: PageLang }) {
           Flaggenkachel, Themenzaehler, Kontinent-Akzent. Ein Ueberschriftstext von 13 Pixeln
           ueber einer Chipreihe gab 119 Laendern dieselbe Flaeche; die Flagge ist das einzige
           Merkmal, das ein Leser im Vorbeiscrollen ohne Lesen erkennt. */}
-      <CardGrid className="grid gap-3 lg:grid-cols-2" labelMore={wort("nav.more")} labelLess={wort("act.close")} tag={BCP47[lang] ?? "en"}>
+      <CardGrid className="grid gap-3 lg:grid-cols-2" labelMore={wort("nav.more")} labelLess={showLessLabel(lang)} tag={BCP47[lang] ?? "en"}>
         {groups.map((g) => {
           // Die Weltweit-Karte hat kein Land und damit keinen Kontinent — sie bekommt den
           // Markenton, sonst faerbte `continentAccent`s Rueckfallwert sie wie Europa ein.
@@ -284,7 +285,7 @@ export function NewsHubView({ lang }: { lang: PageLang }) {
             {/* Beim ersten Durchgang als „Themenfilter" uebersprungen — es ist keiner: jede
                 Zeile fuehrt in die Themen EINES Landes, und Deutschland allein hat 34. Mit
                 eigenem Knopf, weil auch diese Reihe ihr Land vollstaendig fuehrt. */}
-            <SuggestRow className="relative flex flex-wrap gap-2" tight labelMore={wort("nav.more")} labelLess={wort("act.close")} tag={BCP47[lang] ?? "en"}>
+            <SuggestRow className="relative flex flex-wrap gap-2" tight labelMore={wort("nav.more")} labelLess={showLessLabel(lang)} tag={BCP47[lang] ?? "en"}>
               {/* KEIN <li>: SuggestRow rendert ein <div>, kein <ul>. Die alten <li> standen
                   damit ausserhalb einer Liste — ungueltiges Markup, das der Browser trotzdem
                   als Listenelement anzeigte: der Aufzaehlungspunkt links neben jeder Chipreihe

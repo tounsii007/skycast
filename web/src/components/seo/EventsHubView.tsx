@@ -23,6 +23,7 @@ import { AdInArticle, AdMobileBanner } from "@/components/ads";
 import { FaqList } from "@/components/seo/FaqList";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { isSeoLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { showLessLabel } from "@/lib/disclosure-labels";
 import { regionHubLd } from "@/lib/seo/jsonld";
 
 // Theme → a representative icon + accent colour, so every hub card carries a small visual cue
@@ -421,7 +422,7 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
             renderCard={renderCard}
             itemVariants={item}
             mehr={loc.t("nav.more")}
-            weniger={loc.t("act.close")}
+            weniger={showLessLabel(code)}
             tag={tag}
           />
           {i === 0 && groups.length > 1 && (

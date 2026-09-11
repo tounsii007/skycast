@@ -19,6 +19,7 @@ import { localizedBeachName } from "@/lib/seo/beach-names-l10n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { HubNearby } from "@/components/seo/HubNearby";
 import { seoDict, isRtlLang, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
+import { showLessLabel } from "@/lib/disclosure-labels";
 import { continentAccent } from "@/lib/seo/continent-accent";
 import { continentOf } from "@/lib/travel";
 import { countrySlugFromCode } from "@/lib/slug";
@@ -237,7 +238,7 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
       {filtered.length === 0 ? (
         <p className="py-12 text-center text-sm text-ink-dim">{t("beach.none")}</p>
       ) : (
-      <CardGrid className="grid gap-3 lg:grid-cols-2" labelMore={tApp("nav.more")} labelLess={tApp("act.close")} tag={tag}>
+      <CardGrid className="grid gap-3 lg:grid-cols-2" labelMore={tApp("nav.more")} labelLess={showLessLabel(code)} tag={tag}>
         {filtered.map((g) => {
           const accent = continentAccent(g.cc);
           return (
@@ -265,7 +266,7 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
               {/* Strand-Chips — drei bis fuenf, und ein Knopf fuer die uebrigen. Die Karte
                   fuehrt DIESES Land vollstaendig und schreibt seine Zahl ins Abzeichen
                   daneben; drei von 25 ohne Weg zum Rest waeren ein abgeschnittener Satz. */}
-              <SuggestRow className="relative flex flex-wrap gap-2" tight labelMore={tApp("nav.more")} labelLess={tApp("act.close")} tag={tag}>
+              <SuggestRow className="relative flex flex-wrap gap-2" tight labelMore={tApp("nav.more")} labelLess={showLessLabel(code)} tag={tag}>
                 {g.items.map((it) => (
                   <Link key={it.slug} href={`${prefix}/beach-weather/${it.slug}`} className="group inset-surface flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30">
                     {it.name}

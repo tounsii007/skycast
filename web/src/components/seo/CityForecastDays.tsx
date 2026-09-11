@@ -12,6 +12,7 @@ import { Clock, Cloud, Droplet, Droplets, SunMedium, Sunrise, Sunset, Wind } fro
 import { useState } from "react";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { DisclosureButton } from "@/components/ui/DisclosureButton";
+import { showLessLabel } from "@/lib/disclosure-labels";
 import { AUFKLAPP_ZEILE, RowChevron } from "@/components/ui/summary";
 import { Sparkline } from "@/components/ui/Sparkline";
 import { BarSeries } from "@/components/ui/BarSeries";
@@ -139,7 +140,7 @@ export function CityForecastDays({ days, labels, kmh, tag }: { days: DayDetail[]
         open={alleTage}
         onToggle={() => setAlleTage((v) => !v)}
         labelMore={labels.more}
-        labelLess={labels.close}
+        labelLess={showLessLabel(tag)}
         count={fmtNum(days.length - OFFEN, tag)}
         className="mt-2"
       />
