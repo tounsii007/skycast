@@ -22,6 +22,7 @@ import { CommandSearch } from "./CommandSearch";
 import { PageTransition } from "./PageTransition";
 import { ViewTracker } from "./ViewTracker";
 import { PRIMARY_NAV, PRO_NAV, isActive, proGroupsFor } from "./nav-items";
+import { NavIcon } from "./NavIcon";
 import { NavPending } from "./NavPending";
 import { NavProgress } from "./NavProgress";
 import { useIntentPrefetch } from "@/lib/use-intent-prefetch";
@@ -174,7 +175,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
         className="fixed inset-x-3 bottom-3 z-40 flex items-center justify-around rounded-3xl glass-strong px-1.5 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden"
         style={{ "--accent-now": accentNow } as CSSProperties}
       >
-        {PRIMARY_NAV.map(({ href, shortKey, icon: Icon, accent }) => {
+        {PRIMARY_NAV.map(({ href, shortKey, icon: Icon }) => {
           const active = isActive(pathname, href);
           const label = t(shortKey);
           return (
@@ -209,12 +210,15 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
                   transition={{ type: "spring", stiffness: 480, damping: 34 }}
                 />
               )}
+              {/* Neutral glyphs, only the active one in brand colour (v1.25.93) — the bar used
+                  to show five different hues at once, which read as five alerts. One stroke
+                  weight across the whole menu; the active glyph gets a slightly heavier one. */}
               <Icon
                 className={cn(
                   "size-5 shrink-0 transition-transform duration-200",
-                  active ? "-translate-y-0.5 scale-110" : "group-hover:-translate-y-0.5 group-hover:scale-110",
+                  active ? "-translate-y-0.5" : "group-hover:-translate-y-0.5",
                 )}
-                style={{ color: ACCENTS[accent], filter: active ? "drop-shadow(0 0 6px currentColor)" : undefined }}
+                strokeWidth={active ? 2.2 : 1.9}
                 aria-hidden="true"
               />
               {/* tracking-tight: bei 375 px stehen der Beschriftung 52 px zur Verfuegung, das
@@ -252,8 +256,9 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
           <LayoutGrid
             className={cn(
               "size-5 shrink-0 transition-transform duration-200",
-              proActive || moreOpen ? "-translate-y-0.5 scale-110" : "group-hover:-translate-y-0.5 group-hover:scale-110",
+              proActive || moreOpen ? "-translate-y-0.5" : "group-hover:-translate-y-0.5",
             )}
+            strokeWidth={proActive || moreOpen ? 2.2 : 1.9}
             aria-hidden="true"
           />
           <span className="w-full truncate text-center leading-none tracking-tight">{t("nav.more")}</span>
@@ -300,7 +305,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
                 </button>
               </div>
               {/* Five named sections instead of one 3-column wall of tiles: each view is a compact
-                  row (tinted icon chip + its full name, wrapping onto further lines rather than
+                  row (the shared NavIcon tile in its section's hue + its full name, wrapping onto further lines rather than
                   being cut to "Stündliches …"), two per line. Same 19 links, ~40 % less height. */}
               <div className="-mx-1 min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-1 pb-1">
                 {proGroups.map((g, gi) => (
@@ -309,7 +314,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
                       {t(g.key)}
                     </h2>
                     <div className="grid grid-cols-2 gap-1.5">
-                      {g.items.map(({ href, key, icon: Icon, accent }, i) => {
+                      {g.items.map(({ href, key, icon }, i) => {
                         const active = isActive(pathname, href);
                         return (
                           <Link
@@ -323,20 +328,11 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
                             onClick={() => setMoreOpen(false)}
                             className={cn(
                               "group animate-rise flex min-h-12 min-w-0 items-center gap-2 rounded-2xl px-2 py-1.5 text-[12.5px] font-medium transition active:scale-[0.97]",
-                              active ? "bg-brand/12 text-brand ring-1 ring-brand/20" : "glass text-ink-soft hover:text-ink",
+                              active ? "glass text-ink ring-1 ring-brand/25" : "glass text-ink-soft hover:text-ink",
                             )}
                             style={{ animationDelay: `${(offsets[gi] + i) * 0.025}s` }}
                           >
-                            <span
-                              className="grid size-7 shrink-0 place-items-center rounded-lg"
-                              style={{ background: `color-mix(in srgb, ${ACCENTS[accent]} 14%, transparent)` }}
-                            >
-                              <Icon
-                                className="size-4 transition-transform duration-200 group-hover:scale-110"
-                                style={{ color: ACCENTS[accent], filter: active ? "drop-shadow(0 0 6px currentColor)" : undefined }}
-                                aria-hidden="true"
-                              />
-                            </span>
+                            <NavIcon icon={icon} tone={g.tone} active={active} size="sm" />
                             <span className="line-clamp-3 min-w-0 break-words leading-tight hyphens-auto">{t(key)}</span>
                           </Link>
                         );

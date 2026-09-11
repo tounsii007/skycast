@@ -1,6 +1,6 @@
-import type { ComponentType, CSSProperties } from "react";
-import type { ACCENTS } from "@/lib/colors";
+import { ACCENT, ACCENTS, BRAND } from "@/lib/colors";
 import { stripLocale } from "@/lib/seo-url";
+import type { LucideIcon } from "lucide-react";
 import {
   CalendarCheck,
   CalendarClock,
@@ -34,27 +34,41 @@ export interface NavItem {
   href: string;
   key: string;
   shortKey: string;
-  icon: ComponentType<{ className?: string; style?: CSSProperties; "aria-hidden"?: boolean | "true" | "false" }>;
-  /** Per-item accent (key into ACCENTS) — tints the icon so the menu reads as a
-   *  colourful, glanceable set rather than a monochrome list. */
-  accent: keyof typeof ACCENTS;
+  icon: LucideIcon;
 }
 
-/** A named section of the Profi list: `key` is the i18n key of its heading. */
+/**
+ * The menu's colour palette — ONE hue per section instead of one per item (v1.25.93). Until then
+ * 24 entries carried nine different accents, amber and red included, so the menu looked like a
+ * status board and the warning colours meant nothing. Now the everyday views share the brand
+ * cyan and each Profi section takes one neighbour on the cool side of the wheel. All are theme
+ * tokens, so both colour modes keep their AA-tuned values.
+ */
+export const NAV_TONES = {
+  brand: BRAND,
+  blue: "var(--color-brand-2)",
+  teal: ACCENTS.teal,
+  green: ACCENTS.good,
+  violet: ACCENT,
+} as const;
+export type NavTone = keyof typeof NAV_TONES;
+
+/** A named section of the Profi list: `key` is the i18n key of its heading, `tone` its hue. */
 export interface NavGroup {
   key: string;
+  tone: NavTone;
   items: NavItem[];
 }
 
 /** Everyday consumer views — always in the mobile bottom bar. */
 export const PRIMARY_NAV: NavItem[] = [
-  { href: "/", key: "nav.overview", shortKey: "nav.home", icon: LayoutDashboard, accent: "info" },
+  { href: "/", key: "nav.overview", shortKey: "nav.home", icon: LayoutDashboard },
   // The former radar (/weather-map) and city (/cities) maps are now one unified view at
   // /weather-map (basemap-style × weather-overlay axes + a city-pills toggle).
-  { href: "/weather-map", key: "nav.map", shortKey: "nav.mapShort", icon: MapPinned, accent: "teal" },
-  { href: "/weather-map-forecast", key: "nav.outlook", shortKey: "nav.outlookShort", icon: Globe2, accent: "good" },
-  { href: "/weather-copilot", key: "nav.ai", shortKey: "nav.copilot", icon: Sparkles, accent: "extreme" },
-  { href: "/travel-weather", key: "nav.travel", shortKey: "nav.travelShort", icon: Plane, accent: "warn" },
+  { href: "/weather-map", key: "nav.map", shortKey: "nav.mapShort", icon: MapPinned },
+  { href: "/weather-map-forecast", key: "nav.outlook", shortKey: "nav.outlookShort", icon: Globe2 },
+  { href: "/weather-copilot", key: "nav.ai", shortKey: "nav.copilot", icon: Sparkles },
+  { href: "/travel-weather", key: "nav.travel", shortKey: "nav.travelShort", icon: Plane },
 ];
 
 /** Professional / fachlich views — grouped under "Profi" on desktop and behind
@@ -77,56 +91,61 @@ export const PRO_GROUPS: NavGroup[] = [
     // board closes it — ONE entry; it charts solar, wind energy, aviation, agriculture and marine,
     // and its related links lead into each of those views (internal-links VIEW_RELATED.pro).
     key: "navg.forecast",
+    tone: "brand",
     items: [
-      { href: "/rain-nowcast", key: "nav.nowcast", shortKey: "nav.nowcast", icon: Radar, accent: "info" },
+      { href: "/rain-nowcast", key: "nav.nowcast", shortKey: "nav.nowcast", icon: Radar },
       // Detailed 48-hour table (short label nav.hourly so it doesn't wrap).
-      { href: "/hourly-weather", key: "nav.hourly", shortKey: "nav.hourly", icon: Clock3, accent: "info" },
-      { href: "/long-range-forecast", key: "nav.longrange", shortKey: "nav.longrangeShort", icon: CalendarClock, accent: "extreme" },
-      { href: "/professional-weather", key: "nav.pro", shortKey: "nav.proShort", icon: Gauge, accent: "teal" },
+      { href: "/hourly-weather", key: "nav.hourly", shortKey: "nav.hourly", icon: Clock3 },
+      { href: "/long-range-forecast", key: "nav.longrange", shortKey: "nav.longrangeShort", icon: CalendarClock },
+      { href: "/professional-weather", key: "nav.pro", shortKey: "nav.proShort", icon: Gauge },
     ],
   },
   {
     // Looking back: the past days + the long-term climate normals.
     key: "navg.past",
+    tone: "blue",
     items: [
-      { href: "/weather-history", key: "nav.trends", shortKey: "nav.trendsShort", icon: LineChart, accent: "teal" },
-      { href: "/climate", key: "nav.climate", shortKey: "nav.climateShort", icon: History, accent: "hot" },
+      { href: "/weather-history", key: "nav.trends", shortKey: "nav.trendsShort", icon: LineChart },
+      { href: "/climate", key: "nav.climate", shortKey: "nav.climateShort", icon: History },
     ],
   },
   {
     // Health & hazards: what affects safety and wellbeing today. Air quality, pollen, heat stress
     // and UV redirect (LocationRedirect) to the SEO page for the user's city.
     key: "navg.health",
+    tone: "teal",
     items: [
-      { href: "/severe-weather", key: "nav.severe", shortKey: "nav.severeShort", icon: Siren, accent: "bad" },
-      { href: "/air-quality", key: "nav.airQuality", shortKey: "nav.airQualityShort", icon: Wind, accent: "warn" },
-      { href: "/pollen", key: "nav.pollen", shortKey: "nav.pollenShort", icon: Flower2, accent: "good" },
-      { href: "/heat-stress", key: "nav.heat", shortKey: "nav.heat", icon: Thermometer, accent: "hot" },
-      { href: "/uv-index", key: "nav.uv", shortKey: "nav.uv", icon: SunMedium, accent: "warn" },
+      { href: "/severe-weather", key: "nav.severe", shortKey: "nav.severeShort", icon: Siren },
+      { href: "/air-quality", key: "nav.airQuality", shortKey: "nav.airQualityShort", icon: Wind },
+      { href: "/pollen", key: "nav.pollen", shortKey: "nav.pollenShort", icon: Flower2 },
+      { href: "/heat-stress", key: "nav.heat", shortKey: "nav.heat", icon: Thermometer },
+      { href: "/uv-index", key: "nav.uv", shortKey: "nav.uv", icon: SunMedium },
       // River discharge (GloFAS). The label reuses the page.* title key, already translated in every
       // language. /river-weather shows the same data under another name and left the menu in v1.25.91.
-      { href: "/flood-risk", key: "page.floodRiskTitle", shortKey: "page.floodRiskTitle", icon: Droplets, accent: "info" },
+      { href: "/flood-risk", key: "page.floodRiskTitle", shortKey: "page.floodRiskTitle", icon: Droplets },
     ],
   },
   {
     // Outdoor & leisure: activity/holiday verticals.
     key: "navg.outdoor",
+    tone: "green",
     items: [
-      { href: "/mountains", key: "nav.mountains", shortKey: "nav.mountains", icon: Mountain, accent: "teal" },
-      { href: "/beach-weather", key: "nav.beach", shortKey: "nav.beach", icon: Umbrella, accent: "warn" },
-      { href: "/ski-weather", key: "nav.ski", shortKey: "nav.ski", icon: Snowflake, accent: "cold" },
+      { href: "/mountains", key: "nav.mountains", shortKey: "nav.mountains", icon: Mountain },
+      { href: "/beach-weather", key: "nav.beach", shortKey: "nav.beach", icon: Umbrella },
+      { href: "/ski-weather", key: "nav.ski", shortKey: "nav.ski", icon: Snowflake },
     ],
   },
   {
     // Explore & compare: discover somewhere new, then rank/contrast places.
     key: "navg.explore",
+    tone: "violet",
     items: [
-      { href: "/best-time-to-visit", key: "nav.bestTime", shortKey: "nav.bestTime", icon: CalendarCheck, accent: "good" },
-      { href: "/event-weather", key: "evh.heading", shortKey: "evh.heading", icon: PartyPopper, accent: "extreme" },
-      { href: "/weather-countries", key: "nav.countries", shortKey: "nav.countriesShort", icon: Flag, accent: "good" },
+      { href: "/best-time-to-visit", key: "nav.bestTime", shortKey: "nav.bestTime", icon: CalendarCheck },
+      { href: "/event-weather", key: "evh.heading", shortKey: "evh.heading", icon: PartyPopper },
+      { href: "/weather-countries", key: "nav.countries", shortKey: "nav.countriesShort", icon: Flag },
       // Compare two cities head-to-head — /compare redirects to the user's city vs a
       // random European capital; the in-page pickers swap in any city worldwide.
-      { href: "/weather-compare", key: "nav.compare", shortKey: "nav.compareShort", icon: Scale, accent: "teal" },
+      { href: "/weather-compare", key: "nav.compare", shortKey: "nav.compareShort", icon: Scale },
     ],
   },
 ];

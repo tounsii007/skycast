@@ -9,13 +9,13 @@ import { useDestinationBriefs } from "@/lib/hooks";
 import { useForecastData } from "@/lib/forecast-context";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { fmtTemp } from "@/lib/units";
-import { ACCENTS } from "@/lib/colors";
 import { cn } from "@/lib/cn";
 import { Flag } from "@/components/ui/Flag";
 import { FavoriteStar } from "@/components/ui/FavoriteStar";
 import type { GeoPlace } from "@/lib/types";
 import type { Destination } from "@/lib/travel-data";
-import { PRIMARY_NAV, isActive, proGroupsFor, type NavItem } from "./nav-items";
+import { PRIMARY_NAV, isActive, proGroupsFor, type NavItem, type NavTone } from "./nav-items";
+import { NavIcon } from "./NavIcon";
 import { BrandMark } from "./BrandMark";
 import { NavPending } from "./NavPending";
 import { useIntentPrefetch } from "@/lib/use-intent-prefetch";
@@ -122,8 +122,8 @@ export function Sidebar() {
       {(() => {
         // One sidebar row, shared by the everyday + Profi groups. The active-rail
         // layoutId is shared so it springs between any two routes.
-        const renderNavRow = (item: NavItem, i: number) => {
-          const { href, key, icon: Icon, accent } = item;
+        const renderNavRow = (item: NavItem, i: number, tone: NavTone) => {
+          const { href, key, icon } = item;
           const active = isActive(pathname, href);
           return (
             <Link
@@ -143,7 +143,7 @@ export function Sidebar() {
               onFocus={() => prefetchIntent(localePath(href, code))}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "group animate-rise relative flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-medium transition",
+                "group animate-rise relative flex items-center gap-3 rounded-2xl px-2.5 py-1.5 text-sm font-medium transition",
                 active ? "glass text-ink" : "text-ink-soft hover:bg-veil hover:text-ink",
               )}
               style={{ animationDelay: `${i * 0.03}s` }}
@@ -157,13 +157,8 @@ export function Sidebar() {
                   aria-hidden="true"
                 />
               )}
-              {/* Per-item accent tint + a tasteful icon pop on hover (active rows glow a
-                  touch brighter). Reduced-motion users keep the colour, lose the motion. */}
-              <Icon
-                className="size-[18px] shrink-0 transition-transform duration-200 group-hover:scale-110"
-                style={{ color: ACCENTS[accent], filter: active ? "drop-shadow(0 0 6px currentColor)" : undefined }}
-                aria-hidden="true"
-              />
+              {/* The shared menu tile (NavIcon): tinted in the section's hue, filled when active. */}
+              <NavIcon icon={icon} tone={tone} active={active} size="sm" />
               {t(key)}
               {/* Wartezustand DIESER Zeile. Muss ein Nachfahre des <Link> sein — siehe
                   NavPending; die Zeile hat `relative`, der Ring legt sich darüber. */}
@@ -175,17 +170,17 @@ export function Sidebar() {
         // First running index of each group, so the rise-in stagger continues down the whole rail.
         const offsets = groups.map((_, gi) => PRIMARY_NAV.length + groups.slice(0, gi).reduce((s, g) => s + g.items.length, 0));
         return (
-          <nav aria-label={t("aria.navPrimary")} className="flex flex-col gap-1">
-            {PRIMARY_NAV.map((item, i) => renderNavRow(item, i))}
+          <nav aria-label={t("aria.navPrimary")} className="flex flex-col gap-0.5">
+            {PRIMARY_NAV.map((item, i) => renderNavRow(item, i, "brand"))}
             {/* The Profi views as five named sections. Each heading labels its group
                 (aria-labelledby), so a screen reader announces "Vorhersage, Gruppe" before the
                 four links in it instead of one run of 19 unrelated links. */}
             {groups.map((g, gi) => (
-              <div key={g.key} role="group" aria-labelledby={`sb-${g.key}`} className="mt-3 flex flex-col gap-1">
-                <div id={`sb-${g.key}`} className="eyebrow on-glass px-3.5 pb-0.5 text-[10px] font-semibold text-ink-dim">
+              <div key={g.key} role="group" aria-labelledby={`sb-${g.key}`} className="mt-3 flex flex-col gap-0.5">
+                <div id={`sb-${g.key}`} className="eyebrow on-glass px-3 pb-1 text-[10px] font-semibold text-ink-dim">
                   {t(g.key)}
                 </div>
-                {g.items.map((item, i) => renderNavRow(item, offsets[gi] + i))}
+                {g.items.map((item, i) => renderNavRow(item, offsets[gi] + i, g.tone))}
               </div>
             ))}
           </nav>
