@@ -1206,7 +1206,11 @@ export function WeatherMap() {
           18 px nicht zuverlaessig zu unterscheiden, und auf dem Handy gibt es gar keinen
           Tooltip: dort war die Spalte schlicht nicht bedienbar, ohne zu raten.
           Die Beschriftung kostet ~24 px Kartenbreite von 1058 -- der Tausch lohnt sich. */}
-      <div className="pointer-events-auto absolute start-4 top-4 z-10 flex flex-col gap-1 rounded-2xl glass-strong p-1.5">
+      {/* Phones (< sm): ONE flat row across the top instead of a 5-button column. The column
+          was ~300 px tall on a ~440 px map and sat on top of the "now" panel, the legend and
+          the zoom cluster (reported 11.09.2026). The row is 48 px; everything else starts
+          below it (top-[4.25rem]). From sm up the column stays as it was. */}
+      <div className="pointer-events-auto absolute start-3 end-3 top-3 z-10 flex flex-row gap-0.5 rounded-2xl glass-strong p-1 sm:end-auto sm:start-4 sm:top-4 sm:flex-col sm:gap-1 sm:p-1.5">
         {OVERLAYS.map((o) => (
           <button
             key={o.key}
@@ -1214,7 +1218,7 @@ export function WeatherMap() {
             title={t(o.labelKey)}
             aria-label={t(o.labelKey)}
             aria-pressed={overlay === o.key}
-            className={`relative flex min-h-11 w-full flex-col items-center justify-center gap-0.5 rounded-xl px-2 py-1.5 transition-colors ${
+            className={`relative flex min-h-10 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl px-0 py-1 transition-colors sm:min-h-11 sm:w-full sm:flex-none sm:px-2 sm:py-1.5 ${
               overlay === o.key ? "text-brand" : "text-ink-soft hover:bg-veil hover:text-ink"
             }`}
           >
@@ -1228,8 +1232,8 @@ export function WeatherMap() {
                 transition={{ type: "spring", stiffness: 420, damping: 34 }}
               />
             )}
-            <o.icon className="size-[18px] shrink-0" />
-            <span className="whitespace-nowrap text-[10px] font-medium leading-none">{t(o.labelKey)}</span>
+            <o.icon className="size-4 shrink-0 sm:size-[18px]" />
+            <span className="max-w-full truncate whitespace-nowrap text-[9px] font-medium leading-none tracking-tight sm:text-[10px] sm:tracking-normal">{t(o.labelKey)}</span>
           </button>
         ))}
       </div>
@@ -1241,7 +1245,7 @@ export function WeatherMap() {
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, ease: "easeOut" }}
-          className="absolute end-4 top-4 z-10 rounded-2xl glass px-3 py-2 text-xs text-ink-soft">
+          className="absolute end-3 top-[4.25rem] z-10 max-w-[52%] rounded-2xl glass px-2.5 py-1.5 text-[10px] text-ink-soft sm:end-4 sm:top-4 sm:max-w-none sm:px-3 sm:py-2 sm:text-xs">
           {overlay === "precip" && <Legend {...legendFor.precip} anchors={[t("map.scLight"), t("map.scHeavy")]} />}
           {overlay === "clouds" && <Legend {...legendFor.clouds} />}
           {overlay === "temp" && <Legend {...legendFor.temp} />}
@@ -1265,14 +1269,14 @@ export function WeatherMap() {
 
       {/* Focused-area "now" panel (cities mode) */}
       {showCities && centerNow && (
-        <div className="pointer-events-none absolute start-4 top-1/2 z-10 flex -translate-y-1/2 items-center gap-2.5 rounded-2xl glass px-3 py-2 sm:start-auto sm:end-20 sm:top-4 sm:translate-y-0">
-          <AnimatedWeatherIcon code={centerNow.weatherCode} isDay={centerNow.isDay} temp={centerNow.temperature} label={localizedCondition(centerNow.weatherCode, code)} className="size-8 shrink-0" />
-          <div className="leading-tight">
+        <div className="pointer-events-none absolute start-3 top-[4.25rem] z-10 flex max-w-[44%] items-center gap-1.5 rounded-2xl glass px-2 py-1.5 sm:start-4 sm:top-auto sm:bottom-[5.5rem] sm:max-w-none sm:gap-2.5 sm:px-3 sm:py-2">
+          <AnimatedWeatherIcon code={centerNow.weatherCode} isDay={centerNow.isDay} temp={centerNow.temperature} label={localizedCondition(centerNow.weatherCode, code)} className="size-6 shrink-0 sm:size-8" />
+          <div className="min-w-0 leading-tight">
             <div className="flex items-baseline gap-1.5">
-              <span className={hotCls("text-lg font-bold tnum text-ink", centerNow.temperature)} style={hotStyle(centerNow.temperature)}>{fmtTemp(centerNow.temperature, units, true, tag)}</span>
-              <span className="max-w-[150px] truncate text-sm font-medium text-ink-soft">{centerName ? localizedCity(centerName, code) : t("cities.nowCenter")}</span>
+              <span className={hotCls("text-base font-bold tnum text-ink sm:text-lg", centerNow.temperature)} style={hotStyle(centerNow.temperature)}>{fmtTemp(centerNow.temperature, units, true, tag)}</span>
+              <span className="min-w-0 max-w-[150px] truncate text-xs font-medium text-ink-soft sm:text-sm">{centerName ? localizedCity(centerName, code) : t("cities.nowCenter")}</span>
             </div>
-            <div className="text-[11px] text-ink-dim">{localizedCondition(centerNow.weatherCode, code)}</div>
+            <div className="hidden text-[11px] text-ink-dim sm:block">{localizedCondition(centerNow.weatherCode, code)}</div>
           </div>
           {citiesLoading && <Loader2 className="size-3.5 shrink-0 animate-spin text-brand" />}
         </div>
@@ -1297,7 +1301,7 @@ export function WeatherMap() {
       )}
 
       {/* Navigation cluster (right) — zoom + cities toggle + locate */}
-      <div className="pointer-events-auto absolute end-4 bottom-3 z-10 flex flex-col gap-1 rounded-2xl glass p-1">
+      <div className="pointer-events-auto absolute end-3 bottom-3 z-10 flex flex-col gap-0.5 rounded-2xl glass p-1 sm:end-4 sm:gap-1 [&>button]:size-9 sm:[&>button]:size-10">
         <button onClick={() => mapRef.current?.zoomIn({ duration: 300 })} aria-label={t("map.zoomIn")} title={t("map.zoomIn")} className="grid size-10 place-items-center rounded-xl text-ink-soft transition hover:bg-veil hover:text-ink hover:scale-110 active:scale-95">
           <Plus className="size-5" />
         </button>
@@ -1327,11 +1331,11 @@ export function WeatherMap() {
         </button>
       </div>
 
-      {/* Radar timeline (precip) — sits ABOVE the basemap swatch row, and stops
-          short of the right-side nav cluster on phones (full width from sm up). */}
+      {/* Radar timeline (precip) — sits ABOVE the basemap swatch row, and always stops
+          short of the right-side nav cluster (it used to run under it from sm up). */}
       {overlay === "precip" && rv && rv.radar.length > 0 && (
-        <div className="absolute start-4 end-20 bottom-3 z-10 flex items-center gap-2 rounded-2xl glass-strong px-3 py-2.5 sm:end-4 sm:gap-3">
-          <button onClick={() => setPlaying((p) => !p)} aria-label={playing ? t("map.pauseRadar") : t("map.playRadar")} title={playing ? t("map.pauseRadar") : t("map.playRadar")} className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand/20 text-brand transition hover:bg-brand/30 active:scale-95">
+        <div className="absolute start-3 end-[3.75rem] bottom-3 z-10 flex items-center gap-1.5 rounded-2xl glass-strong px-2 py-1.5 sm:start-4 sm:end-20 sm:gap-3 sm:px-3 sm:py-2.5">
+          <button onClick={() => setPlaying((p) => !p)} aria-label={playing ? t("map.pauseRadar") : t("map.playRadar")} title={playing ? t("map.pauseRadar") : t("map.playRadar")} className="grid size-8 shrink-0 place-items-center rounded-xl bg-brand/20 text-brand transition hover:bg-brand/30 active:scale-95 sm:size-9">
             {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
           </button>
           {/* Live: jump to the newest real observation; lit with a pulsing dot when
@@ -1377,7 +1381,7 @@ export function WeatherMap() {
           <button
             onClick={() => setSpeed((s) => (s === 1 ? 2 : s === 2 ? 4 : 1))}
             title={t("map.radarSpeed")}
-            className="grid h-9 w-10 shrink-0 place-items-center rounded-xl font-mono text-xs font-semibold text-ink-soft transition hover:bg-veil hover:text-ink active:scale-95"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-xl font-mono text-xs font-semibold text-ink-soft transition hover:bg-veil hover:text-ink active:scale-95 sm:h-9 sm:w-10"
           >
             {speed}×
           </button>
@@ -1487,7 +1491,8 @@ function Legend({ title, stops, ticks, unit, anchors, wide }: { title: string; s
   // tick / anchor rows must lay out left-to-right too, or they desync in RTL.
   // `wide` is the premium temperature legend — a large horizontal colour bar
   // (~300 px, clamped on phones) reading the full −30…50 °C scale at a glance.
-  const barW = wide ? "w-[min(310px,74vw)]" : "w-36";
+  // Phones: the bar shares its row with the "now" panel, so it may take ~half the map only.
+  const barW = wide ? "w-[34vw] sm:w-[min(310px,74vw)]" : "w-28 sm:w-36";
   return (
     <div dir="ltr">
       <div className="mb-1 flex items-baseline justify-between gap-3">
