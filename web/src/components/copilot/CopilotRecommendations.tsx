@@ -192,7 +192,7 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
           Quiet groups now share ONE card, one line each: the group's own name and the headline
           of its first recommendation. Nothing is hidden — the same words, without four frames
           around them — and no new string was invented for it. */}
-      {quiet.length > 0 && <QuietGroups groups={quiet} accent={ACCENTS.good} />}
+      {quiet.length > 0 && <QuietGroups groups={quiet} accent={ACCENTS.good} spanClass={quietSpan(1 + (showSun && sunValid && day0 ? 1 : 0) + groups.filter((g) => g.sev > 0).length)} />}
     </div>
     </div>
   );
@@ -206,11 +206,22 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
  * UV-, Hitze-, Kälte- oder Luftprobleme" under "Keine Gesundheitswarnungen"). Four cards of
  * roughly 140 px become one of roughly 130 px.
  */
-function QuietGroups({ groups, accent }: { groups: Array<{ key: string; title: string; recs: Recommendation[] }>; accent?: string }) {
-  // In the multi-column container (city page) this card spans the whole row: alone in one
-  // third it left two thirds empty and truncated its own lines ("Keine Gesundheitswarn…").
+// Literal class strings so Tailwind emits them (it cannot see classes built at runtime).
+const SPAN2: Record<number, string> = { 1: "@2xl:col-span-1", 2: "@2xl:col-span-2" };
+const SPAN3: Record<number, string> = { 1: "@5xl:col-span-1", 2: "@5xl:col-span-2", 3: "@5xl:col-span-3" };
+/** Columns the quiet card needs to fill the rest of its row, given the cards before it. */
+function quietSpan(before: number): string {
+  const s2 = before % 2 === 0 ? 2 : 1;
+  const s3 = before % 3 === 0 ? 3 : 3 - (before % 3);
+  return `${SPAN2[s2]} ${SPAN3[s3]}`;
+}
+
+function QuietGroups({ groups, accent, spanClass = "" }: { groups: Array<{ key: string; title: string; recs: Recommendation[] }>; accent?: string; spanClass?: string }) {
+  // In the multi-column container (city page) this card fills the REST of its row — a fixed
+  // full-row span left the gauge alone in a third on a calm day (no advice groups at all) and
+  // the quiet card below it (11.09.2026); a fixed single column truncated its own lines.
   return (
-    <GlassCard edge="breathe" edgeColor={accent} className="group @2xl:col-span-2 @5xl:col-span-3">
+    <GlassCard edge="breathe" edgeColor={accent} className={`group ${spanClass}`}>
       <div className="flex flex-col gap-1.5">
         {groups.map((g) => (
           <div key={g.key} className="flex items-baseline gap-2">

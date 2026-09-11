@@ -74,7 +74,9 @@ export function CityLiveCards({ forecast, place, label }: { forecast: Forecast; 
             <NowcastCard />
           </motion.div>
           {/* 48h temperature heatstrip + 24h precip bars. */}
-          <motion.div variants={item} className="grid items-start gap-4 lg:grid-cols-2">
+          {/* [&>*:only-child]:col-span-2 — the precip card renders nothing on a dry day, and the
+              temperature card then sat in the left half of an otherwise empty row (11.09.2026). */}
+          <motion.div variants={item} className="grid items-start gap-4 lg:grid-cols-2 lg:[&>*:only-child]:col-span-2">
             <NextHoursTempCard />
             <NextHoursPrecipCard />
           </motion.div>
@@ -88,8 +90,12 @@ export function CityLiveCards({ forecast, place, label }: { forecast: Forecast; 
 
               Die Warnkarte bleibt, wo sie ist. Auf dieser Ansicht wird ihr Platz bei ruhiger
               Lage zur Anzeige (`adWhenClear`) — sie steht hier also nie leer da. */}
-          <motion.div variants={item} className="grid items-start gap-4 lg:grid-cols-2">
-            {grossAnsicht && <SunriseSunsetCard />}
+          <motion.div variants={item} className="grid items-start gap-4 lg:grid-cols-2 lg:[&>*:only-child]:col-span-2">
+            {/* Only with real sun times. A fallback provider (MET Norway compact) omits them, and
+                the card then drew its full arc around three dashes — the biggest card in the row
+                saying nothing (11.09.2026). The card itself keeps its "—" guard for the home
+                dashboard, where it has a fixed slot. */}
+            {grossAnsicht && !!forecast.daily[0]?.sunrise && !!forecast.daily[0]?.sunset && <SunriseSunsetCard />}
             <AlertsCard adWhenClear />
           </motion.div>
           {/* Outdoor-conditions score + hourly suitability + activity / allergy advice

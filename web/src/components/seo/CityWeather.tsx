@@ -884,9 +884,11 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 {highlightTile(Droplets, ACCENTS.info, precipLabel, `${round(tomorrow.precipProb)}%`, `${round(tomorrow.precipSum ?? 0)} mm`, "p")}
                 {highlightTile(Wind, ACCENTS.teal, t.facts.wind, `${round(tomorrow.windMax)} ${kmh}`, `${round(tomorrow.windMin)}–${round(tomorrow.windMax)} ${kmh}${tmWindDir ? ` · ${tmWindDir}` : ""}`, "w")}
                 {highlightTile(SunMedium, ACCENTS.extreme, t.facts.uv, `${round(tomorrow.uvMax)}`, null, "u")}
-                {highlightTile(Sunrise, ACCENTS.warn, appS["m.sunrise"], tomorrow.sunrise, null, "sr")}
-                {highlightTile(Sunset, ACCENTS.hot, appS["m.sunset"], tomorrow.sunset, null, "ss")}
-                {highlightTile(Hourglass, ACCENTS.mod, appS["m.daylight"], tomorrow.daylight, null, "dl")}
+                {/* Only with a value: when the forecast carried no sun times these three tiles
+                    rendered a bare "—" each — half the card saying nothing (11.09.2026). */}
+                {tomorrow.sunrise !== "—" && highlightTile(Sunrise, ACCENTS.warn, appS["m.sunrise"], tomorrow.sunrise, null, "sr")}
+                {tomorrow.sunset !== "—" && highlightTile(Sunset, ACCENTS.hot, appS["m.sunset"], tomorrow.sunset, null, "ss")}
+                {tomorrow.daylight !== "—" && highlightTile(Hourglass, ACCENTS.mod, appS["m.daylight"], tomorrow.daylight, null, "dl")}
               </dl>
             </section>
             {tmHours.length > 0 && (
@@ -1170,7 +1172,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           </div>
         </div>
         <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-          {facts.map((f) => {
+          {/* A fact without a reading (visibility is 0 when the provider has none) is left out
+              instead of drawn as a tile holding "—". An odd count then lets the LAST tile span two
+              columns, so neither the 2-column phone grid nor the 4-column one ends in a hole. */}
+          {facts.filter((f) => f.value !== "—").map((f, i, shown) => {
             const lvl = f.metric != null && f.raw != null ? factLevel(f.metric, f.raw) : null;
             const accent = f.metric ? METRIC_COLOR[f.metric] : null;
             const Icon = f.metric ? METRIC_ICON[f.metric] : null;
@@ -1186,7 +1191,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             // Calm badge palette — neutral for low/normal, amber high, red very-high.
             const badgeColor = lvl === 3 ? ACCENTS.bad : lvl === 2 ? ACCENTS.warn : null;
             return (
-              <div key={f.label} className="metric-tile px-3.5 py-3">
+              <div key={f.label} className={`metric-tile px-3.5 py-3${shown.length % 2 === 1 && i === shown.length - 1 ? " col-span-2" : ""}`}>
                 {accent && (
                   <span aria-hidden className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-40 blur-2xl" style={{ background: accent }} />
                 )}
