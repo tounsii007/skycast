@@ -121,12 +121,19 @@ export function Sparkline({
   // curve is never stretched (the old preserveAspectRatio="none" + pathLength +
   // non-scaling-stroke combo under-drew the line and left it "interrupted").
   const [w, setW] = useState(width);
+  // Until the first measurement the viewBox still holds the `width` guess (240). With the
+  // default aspect handling that drew the whole curve in a 240 px strip CENTRED in a 1100 px
+  // chart — axis labels and extreme markers (positioned in %) spread wide, the line did not.
+  // Measured 11.09.2026: that is what the server HTML and every not-yet-hydrated view showed on
+  // a large screen. Before measuring, the SVG stretches to the box instead (a slightly wider
+  // stroke for a moment); after it, the 1:1 viewBox takes over as before.
+  const [measured, setMeasured] = useState(false);
   useEffect(() => {
     const el = wrapRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver((entries) => {
       const cw = entries[0]?.contentRect.width;
-      if (cw && cw > 0) setW(cw);
+      if (cw && cw > 0) { setW(cw); setMeasured(true); }
     });
     ro.observe(el);
     return () => ro.disconnect();
@@ -284,6 +291,7 @@ export function Sparkline({
         width="100%"
         height={H}
         viewBox={`0 0 ${w} ${H}`}
+        preserveAspectRatio={measured ? undefined : "none"}
         className="block overflow-visible"
         aria-hidden="true"
       >

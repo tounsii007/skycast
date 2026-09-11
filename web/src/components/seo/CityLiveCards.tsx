@@ -28,7 +28,13 @@ export function CityLiveCards({ forecast, place, label }: { forecast: Forecast; 
     const frame = requestAnimationFrame(() => setMounted(true));
     return () => cancelAnimationFrame(frame);
   }, []);
-  if (!mounted) return null;
+  // Reserve the stack's room until it mounts. `null` here meant the page rendered without it
+  // and then pushed ~1,700 px of content down on hydration — the whole second half of the page,
+  // starting right under the hero (measured 11.09.2026: 1,698 px at 375, 1,631 at 768, 1,281 at
+  // 1440 wide). The reserve is deliberately a little SHORTER than those heights: the real stack
+  // varies with the data (nowcast, alerts, advice groups), and a reserve that overshoots would
+  // make the content jump UP instead.
+  if (!mounted) return <div aria-hidden className="min-h-[1500px] md:min-h-[1450px] lg:min-h-[1150px]" />;
 
   // Subtle staggered entrance: each section fades + rises in after the mount gate,
   // so the rich card stack assembles elegantly instead of popping. Reduced-motion

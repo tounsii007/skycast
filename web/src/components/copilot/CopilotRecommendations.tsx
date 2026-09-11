@@ -92,8 +92,14 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
   // Groups with nothing to report. They keep their place in the card, not their own frame.
   const quiet = groups.filter((g) => g.sev === 0 && g.recs.length > 0);
 
+  // The column lives in two very different places: the home dashboard's narrow sidebar
+  // (~400 px) and the full width of a city page (~1100 px). One column in the wide one gave a
+  // 1134 px card around a 130 px gauge and 1100 px advice rows — 818 px of mostly white space
+  // (measured 11.09.2026). The grid now follows its OWN width (container query), not the
+  // viewport: the sidebar stays one column, the city page gets two or three.
   return (
-    <div className="grid content-start gap-4">
+    <div className="@container">
+    <div className="grid content-start gap-4 @2xl:grid-cols-2 @5xl:grid-cols-3">
       <GlassCard edge="breathe" edgeColor={scoreColor} className="group flex flex-col items-center">
         <CardLabel>{t("cop.outdoor")}</CardLabel>
         {/* Always-on radar sweep behind the score gauge — ambient motion (like radar)
@@ -188,6 +194,7 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
           around them — and no new string was invented for it. */}
       {quiet.length > 0 && <QuietGroups groups={quiet} accent={ACCENTS.good} />}
     </div>
+    </div>
   );
 }
 
@@ -200,8 +207,10 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
  * roughly 140 px become one of roughly 130 px.
  */
 function QuietGroups({ groups, accent }: { groups: Array<{ key: string; title: string; recs: Recommendation[] }>; accent?: string }) {
+  // In the multi-column container (city page) this card spans the whole row: alone in one
+  // third it left two thirds empty and truncated its own lines ("Keine Gesundheitswarn…").
   return (
-    <GlassCard edge="breathe" edgeColor={accent} className="group">
+    <GlassCard edge="breathe" edgeColor={accent} className="group @2xl:col-span-2 @5xl:col-span-3">
       <div className="flex flex-col gap-1.5">
         {groups.map((g) => (
           <div key={g.key} className="flex items-baseline gap-2">
