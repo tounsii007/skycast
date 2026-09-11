@@ -403,9 +403,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const windowContext = variant === "tomorrow" || variant === "weekend" ? cityVerticalContext(variant, lang, city) : null;
   if (variant) {
     const vt = variantStrings(lang);
-    // English lowercases the inline condition ("…clear sky…"); RTL scripts have no
-    // case, so pass the localized label through unchanged for ar/fa.
-    const cnd = (s: string) => (lang === "en" ? s.toLowerCase() : s);
+    // The condition label is title-cased for tiles ("Skýjað", "Облачно", "Nublado"), but inside
+    // these sentences it sits mid-clause ("Núna 22 °C og skýjað", "…: облачно, 10–22 °C") — so it
+    // is lower-cased in every language (locale-aware, so Turkish I/İ come out right). Only
+    // German keeps it: its labels are partly nouns ("Regen", "Nebel"), which stay capitalised.
+    // Caseless scripts (ar/fa/ja/zh/ko) pass through unchanged. Until v1.26.14 only English did this.
+    const cnd = (s: string) => (lang === "de" ? s : s.toLocaleLowerCase(bcp));
     const range = (lo: number, hi: number) => `${round(lo)}–${round(hi)} °C`;
     if (variant === "tomorrow") {
       const d = fc.daily[1];
