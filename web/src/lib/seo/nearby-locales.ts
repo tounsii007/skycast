@@ -8,7 +8,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "heading": "الطقس القريب",
   },
   "bg": {
-    "allCities": "Всички градове в {country}",
+    "allCities": "Всички градове в държавата {country}",
     "aria": "Времето в близките градове",
     "cityWeather": "Времето в град {city}",
     "heading": "Времето наблизо",
@@ -80,9 +80,9 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "heading": "Időjárás a közelben",
   },
   "is": {
-    "allCities": "Allar borgir í {country}",
+    "allCities": "{country}: allar borgir",
     "aria": "Veður í nálægum borgum",
-    "cityWeather": "Veður í {city}",
+    "cityWeather": "Veður í borginni {city}",
     "heading": "Veður í nágrenninu",
   },
   "it": {
@@ -134,9 +134,9 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "heading": "Pogoda w pobliżu",
   },
   "pt": {
-    "allCities": "Todas as cidades de {country}",
+    "allCities": "{country}: todas as cidades",
     "aria": "Tempo em cidades próximas",
-    "cityWeather": "Tempo em {city}",
+    "cityWeather": "{city}: o tempo",
     "heading": "Tempo nas proximidades",
   },
   "ro": {
@@ -160,7 +160,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "sl": {
     "allCities": "Vsa mesta v državi {country}",
     "aria": "Vreme v bližnjih mestih",
-    "cityWeather": "Vreme v mestu {city}",
+    "cityWeather": "Vreme v kraju {city}",
     "heading": "Vreme v bližini",
   },
   "sv": {

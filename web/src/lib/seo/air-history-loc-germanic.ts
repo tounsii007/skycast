@@ -253,9 +253,9 @@ export const LOC_GERMANIC: Record<string, Record<string, string>> = {
     faqQ3: "Hvordan står {city} seg mot WHOs luftkvalitetsretningslinjer?",
   },
   is: {
-    metaTitle: "Saga loftgæða í {city} – þróun, árstíðir & PM2,5",
-    metaDesc: "Söguleg loftgæði fyrir {city}, {country}: margra ára þróun PM2,5 og annarra mengunarefna, hreinustu og menguðustu mánuðina, daglegan mengunartakt, samanburð ár frá ári og hvernig loftið stenst viðmiðunarmörk WHO og EU.",
-    h1: "Saga loftgæða fyrir {city}, {country}",
+    metaTitle: "{city}: saga loftgæða – þróun, árstíðir & PM2,5",
+    metaDesc: "{city}, {country}: söguleg loftgæði – margra ára þróun PM2,5 og annarra mengunarefna, hreinustu og menguðustu mánuðina, daglegan mengunartakt, samanburð ár frá ári og hvernig loftið stenst viðmiðunarmörk WHO og EU.",
+    h1: "{city}, {country}: saga loftgæða",
     breadcrumb: "Saga loftgæða",
     navMore: "Saga loftgæða",
     kicker: "Margra ára loftgæðagreining",
@@ -311,8 +311,8 @@ export const LOC_GERMANIC: Record<string, Record<string, string>> = {
     moreForWeather: "Veðurspá",
     moreForAir: "Rauntíma loftgæði",
     moreForPollen: "Frjókornaspá",
-    faqQ1: "Hafa loftgæðin í {city} batnað?",
-    faqQ2: "Hvaða mánuður er sá mengaðasti í {city}?",
+    faqQ1: "Hafa loftgæðin í borginni {city} batnað?",
+    faqQ2: "Hvaða mánuður er sá mengaðasti í borginni {city}?",
     faqQ3: "Hvernig stenst {city} loftgæðaviðmið WHO?",
   },
 };

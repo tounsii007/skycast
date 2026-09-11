@@ -190,9 +190,9 @@ export const LOC_ROMANCE: Record<string, Record<string, string>> = {
     faqQ3: "Come si colloca {city} rispetto alle linee guida sulla qualità dell'aria dell'OMS?",
   },
   pt: {
-    metaTitle: "Histórico da qualidade do ar de {city} — tendências, estações e PM2,5",
-    metaDesc: "Qualidade do ar histórica de {city}, {country}: tendências plurianuais de PM2,5 e outros poluentes, os meses mais limpos e mais poluídos, o ritmo diário da poluição, uma comparação ano a ano e como o ar se posiciona face aos limites da OMS e da UE.",
-    h1: "Histórico da qualidade do ar de {city}, {country}",
+    metaTitle: "{city}: histórico da qualidade do ar — tendências, estações e PM2,5",
+    metaDesc: "{city}, {country} — qualidade do ar histórica: tendências plurianuais de PM2,5 e outros poluentes, os meses mais limpos e mais poluídos, o ritmo diário da poluição, uma comparação ano a ano e como o ar se posiciona face aos limites da OMS e da UE.",
+    h1: "{city}, {country} — histórico da qualidade do ar",
     breadcrumb: "Histórico da qualidade do ar",
     navMore: "Histórico da qualidade do ar",
     kicker: "Análise plurianual da qualidade do ar",
@@ -248,8 +248,8 @@ export const LOC_ROMANCE: Record<string, Record<string, string>> = {
     moreForWeather: "Previsão meteorológica",
     moreForAir: "Qualidade do ar em direto",
     moreForPollen: "Previsão de pólen",
-    faqQ1: "A qualidade do ar em {city} melhorou?",
-    faqQ2: "Qual é o mês mais poluído em {city}?",
+    faqQ1: "{city}: a qualidade do ar melhorou?",
+    faqQ2: "{city}: qual é o mês mais poluído?",
     faqQ3: "Como é que {city} se compara com as diretrizes de qualidade do ar da OMS?",
   },
   ro: {

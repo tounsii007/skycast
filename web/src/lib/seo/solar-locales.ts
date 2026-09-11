@@ -221,9 +221,9 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqA3Cover": "A {city} quella copertura c'è: l'ultimo valore osservato è {obs}."
   },
   "pt": {
-    "solar.metaTitle": "Previsão solar de {city} — Produção FV e irradiância",
-    "solar.metaDesc": "Previsão de produção solar para {city}, {country}: irradiância em direto, produção FV prevista hoje por kWp, perdas por nuvens, a melhor janela de autoconsumo e uma previsão a 7 dias.",
-    "solar.h1": "Previsão solar para {city}, {country}",
+    "solar.metaTitle": "{city}: Previsão solar — Produção FV e irradiância",
+    "solar.metaDesc": "{city}, {country} — previsão de produção solar: irradiância em direto, produção FV prevista hoje por kWp, perdas por nuvens, a melhor janela de autoconsumo e uma previsão a 7 dias.",
+    "solar.h1": "{city}, {country} — Previsão solar",
     "solar.breadcrumb": "Solar",
     "solar.hubMetaTitle": "Previsão solar — Produção FV e irradiância por cidade",
     "solar.hubMetaDesc": "Previsão de produção solar para qualquer cidade: irradiância solar em direto, produção FV prevista por kWp, perdas por nuvens, a melhor janela de autoconsumo e uma previsão de produção a 7 dias.",
@@ -249,7 +249,7 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.peakPower": "Potência de pico",
     "solar.co2Avoided": "CO₂ evitado hoje",
     "solar.co2Note": "Indicativo, para o exemplo de habitação de {kwp} kWp a uma intensidade média mundial da rede.",
-    "solar.inCountry": "Energia solar em {country}",
+    "solar.inCountry": "{country}: energia solar",
     "solar.worldwide": "Energia solar em todo o mundo",
     "solar.at": "às {time}",
     "solar.curveHeading": "Curva de produção de hoje",
@@ -285,11 +285,11 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.cmpNear": "ao nível de",
     "solar.faqQ1": "Quanta energia solar irá {city} gerar hoje?",
     "solar.faqA1": "Prevê-se que {city} produza hoje cerca de {yield} kWh por kWp de potência instalada — aproximadamente {home} kWh para uma instalação doméstica de {kwp} kWp. As nuvens estão a retirar cerca de {loss} % do potencial com céu limpo.",
-    "solar.faqQ2": "Qual é a melhor altura para usar a energia solar em {city} hoje?",
+    "solar.faqQ2": "{city}: qual é a melhor altura para usar a energia solar hoje?",
     "solar.faqQ3": "De onde vem esta previsão solar?",
     "solar.faqA3": "A irradiância e as estimativas FV são calculadas a partir de modelos numéricos de previsão através do Open-Meteo. Onde os satélites cobrem a região, sobrepõe-se um nowcast de irradiância observada EUMETSAT/JMA; caso contrário, são usados os modelos de previsão.",
-    "solar.faqA3Sat": "Em {city} essa cobertura existe: o último valor observado é {obs}, contra {fc} do modelo para a mesma hora.",
-    "solar.faqA3Cover": "Em {city} essa cobertura existe: o último valor observado é {obs}."
+    "solar.faqA3Sat": "{city} tem essa cobertura: o último valor observado é {obs}, contra {fc} do modelo para a mesma hora.",
+    "solar.faqA3Cover": "{city} tem essa cobertura: o último valor observado é {obs}."
   },
   "ca": {
     "solar.metaTitle": "Previsió solar de {city} — Producció FV i irradiància",
@@ -718,9 +718,9 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqA3Cover": "For {city} finnes den dekningen: den sist målte verdien er {obs}."
   },
   "is": {
-    "solar.metaTitle": "{city} sólarspá – PV-framleiðsla & geislun",
-    "solar.metaDesc": "Sólarorkuspá fyrir {city}, {country}: rauntímageislun, væntanleg PV-framleiðsla dagsins á hvert kWp, skýjatap, besti glugginn fyrir eigin notkun og 7 daga horfur.",
-    "solar.h1": "Sólarspá fyrir {city}, {country}",
+    "solar.metaTitle": "{city}: sólarspá – PV-framleiðsla & geislun",
+    "solar.metaDesc": "{city}, {country}: sólarorkuspá – rauntímageislun, væntanleg PV-framleiðsla dagsins á hvert kWp, skýjatap, besti glugginn fyrir eigin notkun og 7 daga horfur.",
+    "solar.h1": "{city}, {country}: sólarspá",
     "solar.breadcrumb": "Sól",
     "solar.hubMetaTitle": "Sólarorkuspá – PV-framleiðsla & geislun eftir borg",
     "solar.hubMetaDesc": "Sólarorkuspá fyrir hvaða borg sem er: rauntímasólargeislun, væntanleg PV-framleiðsla á hvert kWp, skýjatap, besti glugginn fyrir eigin notkun og 7 daga framleiðsluhorfur.",
@@ -746,7 +746,7 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.peakPower": "Hámarksafl",
     "solar.co2Avoided": "Forðað CO₂ í dag",
     "solar.co2Note": "Til viðmiðunar, fyrir dæmið um {kwp} kWp heimiliskerfi við meðaltalsþéttleika raforkukerfis á heimsvísu.",
-    "solar.inCountry": "Sólarorka í {country}",
+    "solar.inCountry": "{country}: sólarorka",
     "solar.worldwide": "Sólarorka um allan heim",
     "solar.at": "kl. {time}",
     "solar.curveHeading": "Framleiðsluferill dagsins",
@@ -782,14 +782,14 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.cmpNear": "svipað",
     "solar.faqQ1": "Hversu mikla sólarorku framleiðir {city} í dag?",
     "solar.faqA1": "Búist er við að {city} skili um {yield} kWh á hvert kWp uppsetts afls í dag – um það bil {home} kWh fyrir {kwp} kWp heimiliskerfi. Ský draga um {loss} % frá mögulegri framleiðslu við heiðskíran himin.",
-    "solar.faqQ2": "Hvenær er best að nota sólarorku í {city} í dag?",
+    "solar.faqQ2": "Hvenær er best að nota sólarorku í borginni {city} í dag?",
     "solar.faqQ3": "Hvaðan kemur þessi sólarspá?",
     "solar.faqA3": "Geislun og PV-matið eru reiknuð út frá tölulegum veðurlíkönum í gegnum Open-Meteo. Þar sem gervihnettir ná yfir svæðið er mældri EUMETSAT/JMA-geislunarspá í rauntíma bætt við; annars eru spálíkönin notuð.",
     "solar.faqA3Sat": "Hér er slík þjónusta til staðar: nýjasta mælda gildið er {obs}, en líkanið gaf {fc} fyrir sömu klukkustund.",
-    "solar.faqA3Cover": "Fyrir {city} er sú þekja til staðar: síðasta mælda gildið er {obs}."
+    "solar.faqA3Cover": "Fyrir borgina {city} er sú þekja til staðar: síðasta mælda gildið er {obs}."
   },
   "fi": {
-    "solar.metaTitle": "{city} aurinkoennuste – PV-tuotto & säteily",
+    "solar.metaTitle": "{city}: aurinkoennuste – PV-tuotto & säteily",
     "solar.metaDesc": "Aurinkosähköennuste kohteelle {city}, {country}: reaaliaikainen säteily, päivän odotettu PV-tuotto per kWp, pilvihäviöt, paras omakäyttöikkuna ja 7 päivän ennuste.",
     "solar.h1": "Aurinkoennuste kohteelle {city}, {country}",
     "solar.breadcrumb": "Aurinko",
@@ -861,8 +861,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
   },
   "pl": {
     "solar.metaTitle": "{city} – prognoza PV: uzysk i nasłonecznienie",
-    "solar.metaDesc": "Prognoza produkcji energii słonecznej dla {city}, {country}: nasłonecznienie na żywo, dzisiejszy oczekiwany uzysk PV na kWp, straty od zachmurzenia, najlepsze okno autokonsumpcji i prognoza 7-dniowa.",
-    "solar.h1": "Prognoza fotowoltaiczna dla {city}, {country}",
+    "solar.metaDesc": "Prognoza produkcji energii słonecznej dla miasta {city} ({country}): nasłonecznienie na żywo, dzisiejszy oczekiwany uzysk PV na kWp, straty od zachmurzenia, najlepsze okno autokonsumpcji i prognoza 7-dniowa.",
+    "solar.h1": "Prognoza fotowoltaiczna dla miasta {city} ({country})",
     "solar.breadcrumb": "Fotowoltaika",
     "solar.hubMetaTitle": "Prognoza energii słonecznej – uzysk PV i nasłonecznienie",
     "solar.hubMetaDesc": "Prognoza energii słonecznej dla dowolnego miasta: nasłonecznienie na żywo, oczekiwany uzysk PV na kWp, straty od zachmurzenia, najlepsze okno autokonsumpcji i 7-dniowa prognoza produkcji.",
@@ -924,11 +924,11 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.cmpNear": "mniej więcej na poziomie",
     "solar.faqQ1": "Ile energii słonecznej wyprodukuje {city} dzisiaj?",
     "solar.faqA1": "Miasto {city} ma dziś wytworzyć około {yield} kWh na każdy kWp mocy zainstalowanej – mniej więcej {home} kWh dla domowej instalacji {kwp} kWp. Chmury odbierają około {loss} % potencjału przy czystym niebie.",
-    "solar.faqQ2": "Kiedy jest najlepszy czas na korzystanie z energii słonecznej w {city} dzisiaj?",
+    "solar.faqQ2": "Kiedy jest najlepszy czas na korzystanie z energii słonecznej w mieście {city} dzisiaj?",
     "solar.faqQ3": "Skąd pochodzi ta prognoza fotowoltaiczna?",
     "solar.faqA3": "Nasłonecznienie i szacunki PV są obliczane na podstawie numerycznych modeli pogody za pośrednictwem Open-Meteo. Tam, gdzie satelity obejmują region, nakładany jest zaobserwowany nowcast nasłonecznienia EUMETSAT/JMA; w pozostałych przypadkach wykorzystywane są modele prognostyczne.",
-    "solar.faqA3Sat": "W {city} ten zasięg istnieje: najnowsza zmierzona wartość to {obs}, wobec {fc} z modelu dla tej samej godziny.",
-    "solar.faqA3Cover": "W przypadku {city} to pokrycie istnieje: ostatnia zmierzona wartość to {obs}."
+    "solar.faqA3Sat": "W mieście {city} ten zasięg istnieje: najnowsza zmierzona wartość to {obs}, wobec {fc} z modelu dla tej samej godziny.",
+    "solar.faqA3Cover": "W przypadku miasta {city} to pokrycie istnieje: ostatnia zmierzona wartość to {obs}."
   },
   "ru": {
     "solar.metaTitle": "{city} — прогноз для СЭС: выработка и инсоляция",
@@ -999,7 +999,7 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ3": "Откуда берётся этот прогноз для солнечной генерации?",
     "solar.faqA3": "Инсоляция и оценки выработки СЭС рассчитываются по численным моделям погоды через Open-Meteo. Там, где регион покрыт спутниками, добавляется наблюдаемый наукастинг инсоляции EUMETSAT/JMA; в остальных случаях используются прогностические модели.",
     "solar.faqA3Sat": "Здесь такое покрытие есть: последнее измерение — {obs}, а модель для того же часа давала {fc}.",
-    "solar.faqA3Cover": "Для {city} такое покрытие есть: последнее измеренное значение — {obs}."
+    "solar.faqA3Cover": "Для города {city} такое покрытие есть: последнее измеренное значение — {obs}."
   },
   "uk": {
     "solar.metaTitle": "{city} — прогноз для СЕС: виробіток та інсоляція",
@@ -1070,12 +1070,12 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ3": "Звідки береться цей прогноз сонячної генерації?",
     "solar.faqA3": "Інсоляція та оцінки виробітку СЕС розраховуються за чисельними моделями погоди через Open-Meteo. Там, де регіон покрито супутниками, додається спостережений наукастинг інсоляції EUMETSAT/JMA; в інших випадках використовуються прогностичні моделі.",
     "solar.faqA3Sat": "Тут таке покриття є: останнє вимірювання — {obs}, а модель для тієї самої години давала {fc}.",
-    "solar.faqA3Cover": "Для {city} таке покриття є: останнє виміряне значення — {obs}."
+    "solar.faqA3Cover": "Для міста {city} таке покриття є: останнє виміряне значення — {obs}."
   },
   "cs": {
     "solar.metaTitle": "{city} – předpověď FVE: výnos a ozáření",
-    "solar.metaDesc": "Předpověď solární výroby pro {city}, {country}: ozáření v reálném čase, dnešní očekávaný výnos FVE na kWp, ztráty oblačností, nejlepší okno pro vlastní spotřebu a výhled na 7 dní.",
-    "solar.h1": "Solární předpověď pro {city}, {country}",
+    "solar.metaDesc": "Předpověď solární výroby pro město {city} ({country}): ozáření v reálném čase, dnešní očekávaný výnos FVE na kWp, ztráty oblačností, nejlepší okno pro vlastní spotřebu a výhled na 7 dní.",
+    "solar.h1": "Solární předpověď pro město {city} ({country})",
     "solar.breadcrumb": "Solární",
     "solar.hubMetaTitle": "Předpověď solární výroby – výnos FVE a ozáření",
     "solar.hubMetaDesc": "Předpověď solární výroby pro libovolné město: ozáření v reálném čase, očekávaný výnos FVE na kWp, ztráty oblačností, nejlepší okno pro vlastní spotřebu a 7denní výhled výroby.",
@@ -1137,16 +1137,16 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.cmpNear": "zhruba na úrovni",
     "solar.faqQ1": "Kolik solární energie dnes {city} vyrobí?",
     "solar.faqA1": "Očekává se, že {city} dnes vynese zhruba {yield} kWh na každý kWp instalovaného výkonu – přibližně {home} kWh pro domácí instalaci {kwp} kWp. Oblačnost ubírá zhruba {loss} % z potenciálu za jasné oblohy.",
-    "solar.faqQ2": "Kdy je dnes v {city} nejlepší čas využívat solární energii?",
+    "solar.faqQ2": "Kdy je dnes ve městě {city} nejlepší čas využívat solární energii?",
     "solar.faqQ3": "Odkud tato solární předpověď pochází?",
     "solar.faqA3": "Ozáření a odhady FVE se počítají z numerických předpovědních modelů prostřednictvím Open-Meteo. Tam, kde region pokrývají satelity, se přidává pozorovaný nowcasting ozáření EUMETSAT/JMA; jinak se používají předpovědní modely.",
     "solar.faqA3Sat": "Zde toto pokrytí existuje: poslední naměřená hodnota je {obs}, model pro tutéž hodinu dával {fc}.",
-    "solar.faqA3Cover": "Pro {city} toto pokrytí existuje: poslední naměřená hodnota je {obs}."
+    "solar.faqA3Cover": "Pro město {city} toto pokrytí existuje: poslední naměřená hodnota je {obs}."
   },
   "sk": {
     "solar.metaTitle": "{city} – predpoveď FVE: výnos a ožiarenie",
-    "solar.metaDesc": "Predpoveď solárnej výroby pre {city}, {country}: ožiarenie v reálnom čase, dnešný očakávaný výnos FVE na kWp, straty oblačnosťou, najlepšie okno vlastnej spotreby a výhľad na 7 dní.",
-    "solar.h1": "Solárna predpoveď pre {city}, {country}",
+    "solar.metaDesc": "Predpoveď solárnej výroby pre mesto {city} ({country}): ožiarenie v reálnom čase, dnešný očakávaný výnos FVE na kWp, straty oblačnosťou, najlepšie okno vlastnej spotreby a výhľad na 7 dní.",
+    "solar.h1": "Solárna predpoveď pre mesto {city} ({country})",
     "solar.breadcrumb": "Solárne",
     "solar.hubMetaTitle": "Predpoveď solárnej výroby – výnos FVE a ožiarenie",
     "solar.hubMetaDesc": "Predpoveď solárnej výroby pre ľubovoľné mesto: ožiarenie v reálnom čase, očakávaný výnos FVE na kWp, straty oblačnosťou, najlepšie okno vlastnej spotreby a 7-dňový výhľad výroby.",
@@ -1208,16 +1208,16 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.cmpNear": "zhruba na úrovni",
     "solar.faqQ1": "Koľko solárnej energie dnes {city} vyrobí?",
     "solar.faqA1": "Očakáva sa, že {city} dnes vynesie zhruba {yield} kWh na každý kWp inštalovaného výkonu – približne {home} kWh pre domácu inštaláciu {kwp} kWp. Oblačnosť uberá zhruba {loss} % z potenciálu za jasnej oblohy.",
-    "solar.faqQ2": "Kedy je dnes v {city} najlepší čas využívať solárnu energiu?",
+    "solar.faqQ2": "Kedy je dnes v meste {city} najlepší čas využívať solárnu energiu?",
     "solar.faqQ3": "Odkiaľ táto solárna predpoveď pochádza?",
     "solar.faqA3": "Ožiarenie a odhady FVE sa počítajú z numerických predpovedných modelov prostredníctvom Open-Meteo. Tam, kde región pokrývajú satelity, sa pridáva pozorovaný nowcasting ožiarenia EUMETSAT/JMA; inak sa používajú predpovedné modely.",
     "solar.faqA3Sat": "Tu toto pokrytie existuje: posledná naameraná hodnota je {obs}, model pre tú istú hodinu dával {fc}.",
-    "solar.faqA3Cover": "Pre {city} toto pokrytie existuje: posledná nameraná hodnota je {obs}."
+    "solar.faqA3Cover": "Pre mesto {city} toto pokrytie existuje: posledná nameraná hodnota je {obs}."
   },
   "sl": {
     "solar.metaTitle": "{city} – napoved za SE: donos in obsevanost",
-    "solar.metaDesc": "Napoved sončne proizvodnje za {city}, {country}: obsevanost v realnem času, današnji pričakovani donos SE na kWp, izgube zaradi oblačnosti, najboljše okno za lastno porabo in 7-dnevni obeti.",
-    "solar.h1": "Sončna napoved za {city}, {country}",
+    "solar.metaDesc": "Napoved sončne proizvodnje za kraj {city} ({country}): obsevanost v realnem času, današnji pričakovani donos SE na kWp, izgube zaradi oblačnosti, najboljše okno za lastno porabo in 7-dnevni obeti.",
+    "solar.h1": "Sončna napoved za kraj {city} ({country})",
     "solar.breadcrumb": "Sončno",
     "solar.hubMetaTitle": "Napoved sončne proizvodnje – donos SE in obsevanost",
     "solar.hubMetaDesc": "Napoved sončne proizvodnje za katero koli mesto: obsevanost v realnem času, pričakovani donos SE na kWp, izgube zaradi oblačnosti, najboljše okno za lastno porabo in 7-dnevni obeti proizvodnje.",
@@ -1279,16 +1279,16 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.cmpNear": "približno na ravni",
     "solar.faqQ1": "Koliko sončne energije bo {city} proizvedlo danes?",
     "solar.faqA1": "Pričakuje se, da bo {city} danes doseglo približno {yield} kWh na vsak kWp nazivne moči – okrog {home} kWh za domačo napravo {kwp} kWp. Oblaki odvzemajo približno {loss} % potenciala ob jasnem nebu.",
-    "solar.faqQ2": "Kdaj je danes v mestu {city} najboljši čas za uporabo sončne energije?",
+    "solar.faqQ2": "Kdaj je danes v kraju {city} najboljši čas za uporabo sončne energije?",
     "solar.faqQ3": "Od kod prihaja ta sončna napoved?",
     "solar.faqA3": "Obsevanost in ocene SE so izračunane iz numeričnih vremenskih modelov prek Open-Meteo. Kjer sateliti pokrivajo regijo, se doda opazovani nowcast obsevanosti EUMETSAT/JMA; sicer se uporabljajo napovedni modeli.",
     "solar.faqA3Sat": "Tu ta pokritost obstaja: zadnja izmerjena vrednost je {obs}, model je za isto uro dajal {fc}.",
-    "solar.faqA3Cover": "Za {city} ta pokritost obstaja: zadnja izmerjena vrednost je {obs}."
+    "solar.faqA3Cover": "Za kraj {city} ta pokritost obstaja: zadnja izmerjena vrednost je {obs}."
   },
   "hr": {
     "solar.metaTitle": "{city} – prognoza za SE: prinos i ozračenje",
-    "solar.metaDesc": "Prognoza solarne proizvodnje za {city}, {country}: ozračenje u stvarnom vremenu, današnji očekivani prinos SE po kWp, gubici zbog naoblake, najbolji prozor za vlastitu potrošnju i izgledi za 7 dana.",
-    "solar.h1": "Solarna prognoza za {city}, {country}",
+    "solar.metaDesc": "Prognoza solarne proizvodnje za grad {city} ({country}): ozračenje u stvarnom vremenu, današnji očekivani prinos SE po kWp, gubici zbog naoblake, najbolji prozor za vlastitu potrošnju i izgledi za 7 dana.",
+    "solar.h1": "Solarna prognoza za grad {city} ({country})",
     "solar.breadcrumb": "Solarno",
     "solar.hubMetaTitle": "Prognoza solarne proizvodnje – prinos SE i ozračenje",
     "solar.hubMetaDesc": "Prognoza solarne proizvodnje za bilo koji grad: ozračenje u stvarnom vremenu, očekivani prinos SE po kWp, gubici zbog naoblake, najbolji prozor za vlastitu potrošnju i 7-dnevni izgledi proizvodnje.",
@@ -1354,7 +1354,7 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqQ3": "Odakle dolazi ova solarna prognoza?",
     "solar.faqA3": "Ozračenje i procjene SE izračunavaju se iz numeričkih vremenskih modela putem Open-Meteo. Gdje sateliti pokrivaju regiju, dodaje se promatrani nowcast ozračenja EUMETSAT/JMA; inače se koriste prognostički modeli.",
     "solar.faqA3Sat": "Ovdje ta pokrivenost postoji: posljednja izmjerena vrijednost je {obs}, a model je za isti sat davao {fc}.",
-    "solar.faqA3Cover": "Za {city} ta pokrivenost postoji: posljednja izmjerena vrijednost je {obs}."
+    "solar.faqA3Cover": "Za grad {city} ta pokrivenost postoji: posljednja izmjerena vrijednost je {obs}."
   },
   "bg": {
     "solar.metaTitle": "{city} – прогноза за ФЕЦ: добив и облъчване",
@@ -1385,7 +1385,7 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.peakPower": "Пикова мощност",
     "solar.co2Avoided": "Спестен CO₂ днес",
     "solar.co2Note": "Ориентировъчно, за примерна домашна инсталация {kwp} kWp при средна за света въглеродна интензивност на мрежата.",
-    "solar.inCountry": "Слънчева енергия в {country}",
+    "solar.inCountry": "Слънчева енергия: {country}",
     "solar.worldwide": "Слънчева енергия по света",
     "solar.at": "в {time}",
     "solar.curveHeading": "Днешна крива на производството",
@@ -1421,14 +1421,14 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.cmpNear": "приблизително на нивото за",
     "solar.faqQ1": "Колко слънчева енергия ще произведе {city} днес?",
     "solar.faqA1": "Очаква се днес {city} да даде около {yield} kWh на всеки kWp инсталирана мощност – приблизително {home} kWh за домашна инсталация {kwp} kWp. Облаците отнемат около {loss} % от потенциала при ясно небе.",
-    "solar.faqQ2": "Кога днес е най-доброто време за използване на слънчева енергия в {city}?",
+    "solar.faqQ2": "Кога днес е най-доброто време за използване на слънчева енергия в град {city}?",
     "solar.faqQ3": "Откъде идва тази слънчева прогноза?",
     "solar.faqA3": "Облъчването и оценките за ФЕЦ се изчисляват от числени метеорологични модели чрез Open-Meteo. Където сателитите покриват региона, се добавя наблюдаван наукастинг на облъчването EUMETSAT/JMA; в противен случай се използват прогностичните модели.",
     "solar.faqA3Sat": "Тук такова покритие има: последната измерена стойност е {obs}, срещу {fc} от модела за същия час.",
     "solar.faqA3Cover": "За {city} това покритие съществува: последната измерена стойност е {obs}."
   },
   "lv": {
-    "solar.metaTitle": "{city} saules prognoze – PV raža un starojums",
+    "solar.metaTitle": "{city}: saules prognoze – PV raža un starojums",
     "solar.metaDesc": "Saules enerģijas prognoze pilsētai {city}, {country}: tiešs starojums, šodien gaidāmā PV raža uz kWp, mākoņu zudumi, labākais pašpatēriņa logs un 7 dienu prognoze.",
     "solar.h1": "Saules prognoze pilsētai {city}, {country}",
     "solar.breadcrumb": "Saule",
@@ -1491,12 +1491,12 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.cmpBelow": "zemāks",
     "solar.cmpNear": "aptuveni vienāds",
     "solar.faqQ1": "Cik daudz saules enerģijas {city} saražos šodien?",
-    "solar.faqA1": "{city} šodien gaidāms saražot aptuveni {yield} kWh uz katru uzstādīto kWp – aptuveni {home} kWh {kwp} kWp mājas sistēmai. Mākoņi samazina skaidru debesu potenciālu par aptuveni {loss} %.",
+    "solar.faqA1": "Pilsētā {city} šodien gaidāms saražot aptuveni {yield} kWh uz katru uzstādīto kWp – aptuveni {home} kWh {kwp} kWp mājas sistēmai. Mākoņi samazina skaidru debesu potenciālu par aptuveni {loss} %.",
     "solar.faqQ2": "Kad šodien ir labākais laiks izmantot saules enerģiju pilsētā {city}?",
     "solar.faqQ3": "No kurienes nāk šī saules prognoze?",
     "solar.faqA3": "Starojums un PV aplēses tiek aprēķinātas no skaitliskiem laika modeļiem, izmantojot Open-Meteo. Kur satelīti aptver reģionu, tiek pievienota novērotā EUMETSAT/JMA starojuma tūlītējā prognoze; pretējā gadījumā izmanto prognožu modeļus.",
     "solar.faqA3Sat": "Šeit šāds pārklājums pastāv: pēdējā izmērītā vērtība ir {obs}, bet modelis tai pašai stundai rādīja {fc}.",
-    "solar.faqA3Cover": "{city} gadījumā šis pārklājums ir: pēdējā izmērītā vērtība ir {obs}."
+    "solar.faqA3Cover": "Pilsētas {city} gadījumā šis pārklājums ir: pēdējā izmērītā vērtība ir {obs}."
   },
   "et": {
     "solar.metaTitle": "{city} päikeseprognoos – PV-saagis ja kiirgus",
@@ -1713,8 +1713,8 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
   },
   "el": {
     "solar.metaTitle": "{city}: Ηλιακή πρόγνωση — απόδοση PV",
-    "solar.metaDesc": "Πρόγνωση ηλιακής ενέργειας για {city}, {country}: ζωντανή ακτινοβολία, σημερινή αναμενόμενη απόδοση PV ανά kWp, απώλειες από σύννεφα, το καλύτερο παράθυρο ιδιοκατανάλωσης και πρόγνωση 7 ημερών.",
-    "solar.h1": "Ηλιακή πρόγνωση για {city}, {country}",
+    "solar.metaDesc": "Πρόγνωση ηλιακής ενέργειας για την πόλη {city} ({country}): ζωντανή ακτινοβολία, σημερινή αναμενόμενη απόδοση PV ανά kWp, απώλειες από σύννεφα, το καλύτερο παράθυρο ιδιοκατανάλωσης και πρόγνωση 7 ημερών.",
+    "solar.h1": "{city} ({country}): Ηλιακή πρόγνωση",
     "solar.breadcrumb": "Ηλιακή",
     "solar.hubMetaTitle": "Πρόγνωση ηλιακής ενέργειας — απόδοση PV ανά πόλη",
     "solar.hubMetaDesc": "Πρόγνωση ηλιακής ενέργειας για κάθε πόλη: ζωντανή ηλιακή ακτινοβολία, αναμενόμενη απόδοση PV ανά kWp, απώλειες από σύννεφα, το καλύτερο παράθυρο ιδιοκατανάλωσης και πρόγνωση παραγωγής 7 ημερών.",
@@ -1774,12 +1774,12 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.cmpAbove": "υψηλότερα",
     "solar.cmpBelow": "χαμηλότερα",
     "solar.cmpNear": "περίπου ίδια",
-    "solar.faqQ1": "Πόση ηλιακή ενέργεια θα παραγάγει σήμερα η {city};",
-    "solar.faqA1": "Η {city} αναμένεται να αποδώσει σήμερα περίπου {yield} kWh ανά εγκατεστημένο kWp — περίπου {home} kWh για ένα οικιακό σύστημα {kwp} kWp. Τα σύννεφα αφαιρούν περίπου {loss} % από το δυναμικό καθαρού ουρανού.",
-    "solar.faqQ2": "Πότε είναι η καλύτερη ώρα για χρήση ηλιακής ενέργειας στην {city} σήμερα;",
+    "solar.faqQ1": "Πόση ηλιακή ενέργεια θα παραγάγει σήμερα η πόλη {city};",
+    "solar.faqA1": "Η πόλη {city} αναμένεται να αποδώσει σήμερα περίπου {yield} kWh ανά εγκατεστημένο kWp — περίπου {home} kWh για ένα οικιακό σύστημα {kwp} kWp. Τα σύννεφα αφαιρούν περίπου {loss} % από το δυναμικό καθαρού ουρανού.",
+    "solar.faqQ2": "Πότε είναι η καλύτερη ώρα για χρήση ηλιακής ενέργειας στην πόλη {city} σήμερα;",
     "solar.faqQ3": "Από πού προέρχεται αυτή η ηλιακή πρόγνωση;",
     "solar.faqA3": "Η ακτινοβολία και οι εκτιμήσεις PV υπολογίζονται από αριθμητικά μοντέλα καιρού μέσω του Open-Meteo. Όπου οι δορυφόροι καλύπτουν την περιοχή, προστίθεται μια παρατηρούμενη άμεση πρόγνωση ακτινοβολίας EUMETSAT/JMA· διαφορετικά χρησιμοποιούνται τα μοντέλα πρόγνωσης.",
-    "solar.faqA3Sat": "Στο {city} η κάλυψη αυτή υπάρχει: η τελευταία τιμή που μετρήθηκε είναι {obs}, έναντι {fc} από το μοντέλο για την ίδια ώρα.",
+    "solar.faqA3Sat": "Στην πόλη {city} η κάλυψη αυτή υπάρχει: η τελευταία τιμή που μετρήθηκε είναι {obs}, έναντι {fc} από το μοντέλο για την ίδια ώρα.",
     "solar.faqA3Cover": "Στην περιοχή {city} αυτή η κάλυψη υπάρχει: η τελευταία μετρημένη τιμή είναι {obs}."
   },
   "tr": {
@@ -1846,7 +1846,7 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.cmpBelow": "daha düşük",
     "solar.cmpNear": "yaklaşık aynı düzeyde",
     "solar.faqQ1": "{city} bugün ne kadar güneş enerjisi üretecek?",
-    "solar.faqA1": "{city} bugün kurulu her kWp başına yaklaşık {yield} kWh verim vermesi bekleniyor – {kwp} kWp'lik bir ev sistemi için kabaca {home} kWh. Bulutlar, açık gökyüzü potansiyelinden yaklaşık %{loss} kırpıyor.",
+    "solar.faqA1": "{city} için bugün kurulu her kWp başına yaklaşık {yield} kWh verim bekleniyor – {kwp} kWp'lik bir ev sistemi için kabaca {home} kWh. Bulutlar, açık gökyüzü potansiyelinden yaklaşık %{loss} kırpıyor.",
     "solar.faqQ2": "{city} şehrinde bugün güneş enerjisini kullanmak için en iyi zaman ne zaman?",
     "solar.faqQ3": "Bu güneş tahmini nereden geliyor?",
     "solar.faqA3": "Işınım ve PV tahminleri, Open-Meteo aracılığıyla sayısal hava modellerinden hesaplanır. Uyduların bölgeyi kapsadığı yerlerde gözlemlenen bir EUMETSAT/JMA ışınım anlık tahmini eklenir; aksi halde tahmin modelleri kullanılır.",

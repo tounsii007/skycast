@@ -134,9 +134,9 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.faqA3": "L'umidità del combustibile decide se la vegetazione si incendia e propaga il fuoco. Un lungo periodo secco dissecca erba, sterpaglia e lettiera intorno a {city} a prescindere dal tempo del giorno, così il pericolo continua a salire anche in una giornata calma — ecco perché l'indice riporta avanti la siccità (giorni senza pioggia) lungo tutte le previsioni."
   },
   "pt": {
-    "fire.metaTitle": "Meteorologia de incêndios em {city} — índice de perigo de incêndio e previsão",
-    "fire.metaDesc": "Meteorologia do perigo de incêndio para {city}, {country}: um índice de perigo de incêndio de 0–100 a partir do calor, da humidade, do vento e da secura, com previsão a 7 dias. Orientação de modelo, não um aviso oficial.",
-    "fire.h1": "Meteorologia de incêndios para {city}, {country}",
+    "fire.metaTitle": "{city}: meteorologia de incêndios — índice de perigo de incêndio e previsão",
+    "fire.metaDesc": "{city}, {country} — meteorologia do perigo de incêndio: um índice de perigo de incêndio de 0–100 a partir do calor, da humidade, do vento e da secura, com previsão a 7 dias. Orientação de modelo, não um aviso oficial.",
+    "fire.h1": "{city}, {country} — Meteorologia de incêndios",
     "fire.breadcrumb": "Meteorologia de incêndios",
     "fire.hubMetaTitle": "Meteorologia de incêndios — índice de perigo de incêndio, ingredientes e previsão",
     "fire.hubMetaDesc": "Meteorologia do perigo de incêndio para qualquer local do mundo: um índice de 0–100 a partir do calor, da humidade, do vento e dos dias sem chuva, com previsão a 7 dias. Orientação de modelo, não um aviso oficial.",
@@ -170,12 +170,12 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.disclaimerLabel": "Não é um aviso oficial.",
     "fire.disclaimer": "Isto é uma orientação de modelo derivada dos dados de previsão para ajudar a compreender as condições. As classificações e proibições oficiais de perigo de incêndio provêm das agências nacionais e têm sempre precedência.",
     "fire.source": "O índice de perigo de incêndio é derivado dos campos de previsão da Open-Meteo — temperatura, humidade relativa, vento e precipitação — combinados num índice interpretável. Não é uma classificação oficial de perigo de incêndio de uma agência.",
-    "fire.faqQ1": "Qual é o nível de perigo de incêndio em {city} hoje?",
-    "fire.faqA1": "O índice de perigo de incêndio atual para {city} coloca as condições no nível {level}. Passaram cerca de {days} dias desde uma chuva significativa, e os ingredientes acima — humidade, vento, calor e secura — mostram o que o está a impulsionar. Isto é uma orientação, não um aviso oficial.",
+    "fire.faqQ1": "{city}: qual é o nível de perigo de incêndio hoje?",
+    "fire.faqA1": "{city}: o índice de perigo de incêndio atual coloca as condições no nível {level}. Passaram cerca de {days} dias desde uma chuva significativa, e os ingredientes acima — humidade, vento, calor e secura — mostram o que o está a impulsionar. Isto é uma orientação, não um aviso oficial.",
     "fire.faqQ2": "Isto é um aviso oficial de incêndio?",
     "fire.faqA2": "Não — é uma orientação de modelo derivada dos dados de previsão da Open-Meteo para o ajudar a compreender as condições da meteorologia de incêndios. As classificações, avisos e proibições de queima oficiais provêm das agências nacionais e têm sempre precedência sobre esta página.",
-    "fire.faqQ3": "Porque é que a secura importa tanto para {city}?",
-    "fire.faqA3": "A humidade do combustível decide se a vegetação se inflama e propaga o fogo. Um longo período seco resseca a erva, o mato e a manta morta em redor de {city} independentemente do tempo do dia, pelo que o perigo continua a subir mesmo num dia calmo — é por isso que o índice arrasta a secura (dias sem chuva) ao longo de toda a previsão."
+    "fire.faqQ3": "{city}: porque é que a secura importa tanto?",
+    "fire.faqA3": "A humidade do combustível decide se a vegetação se inflama e propaga o fogo. Um longo período seco resseca a erva, o mato e a manta morta em redor deste local ({city}) independentemente do tempo do dia, pelo que o perigo continua a subir mesmo num dia calmo — é por isso que o índice arrasta a secura (dias sem chuva) ao longo de toda a previsão."
   },
   "nl": {
     "fire.metaTitle": "Natuurbrandrisico voor {city} – gevarenindex en vooruitzicht",
@@ -222,9 +222,9 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.faqA3": "De vochtigheid van de brandstof bepaalt of de vegetatie ontvlamt en het vuur voortdraagt. Een lange droge periode droogt gras, struikgewas en strooisel rond {city} uit, ongeacht het weer van de dag, zodat het gevaar blijft stijgen zelfs op een windstille dag – daarom draagt de index de droogte (dagen zonder regen) mee door het hele vooruitzicht."
   },
   "pl": {
-    "fire.metaTitle": "Pogoda pożarowa {city} – wskaźnik zagrożenia pożarowego i prognoza",
-    "fire.metaDesc": "Pogoda sprzyjająca pożarom dla {city}, {country}: wskaźnik zagrożenia pożarowego 0–100 wyliczony z upału, wilgotności, wiatru i suszy, z prognozą na 7 dni. Wskazówki modelowe, a nie oficjalne ostrzeżenie.",
-    "fire.h1": "Pogoda pożarowa dla {city}, {country}",
+    "fire.metaTitle": "{city} – pogoda pożarowa: wskaźnik zagrożenia pożarowego i prognoza",
+    "fire.metaDesc": "Pogoda sprzyjająca pożarom dla miasta {city} ({country}): wskaźnik zagrożenia pożarowego 0–100 wyliczony z upału, wilgotności, wiatru i suszy, z prognozą na 7 dni. Wskazówki modelowe, a nie oficjalne ostrzeżenie.",
+    "fire.h1": "Pogoda pożarowa dla miasta {city} ({country})",
     "fire.breadcrumb": "Pogoda pożarowa",
     "fire.hubMetaTitle": "Pogoda pożarowa – wskaźnik zagrożenia pożarowego, składniki i prognoza",
     "fire.hubMetaDesc": "Pogoda sprzyjająca pożarom dla dowolnego miejsca na świecie: wskaźnik zagrożenia pożarowego 0–100 wyliczony z upału, wilgotności, wiatru i liczby dni bez deszczu, z prognozą na 7 dni. Wskazówki modelowe, a nie oficjalne ostrzeżenie.",
@@ -258,17 +258,17 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.disclaimerLabel": "To nie jest oficjalne ostrzeżenie.",
     "fire.disclaimer": "To wskazówki modelowe wyliczone z danych prognostycznych, pomagające zrozumieć warunki. Oficjalne oceny zagrożenia pożarowego i zakazy pochodzą od krajowych służb i zawsze mają pierwszeństwo.",
     "fire.source": "Wskaźnik zagrożenia pożarowego jest wyliczany z pól prognostycznych Open-Meteo – temperatury, wilgotności względnej, wiatru i opadów – połączonych w czytelny indeks. Nie jest to oficjalna ocena zagrożenia pożarowego żadnej służby.",
-    "fire.faqQ1": "Jak wysokie jest dziś zagrożenie pożarowe w {city}?",
-    "fire.faqA1": "Bieżący wskaźnik zagrożenia pożarowego dla {city} oznacza, że zagrożenie jest {level}. Od znaczącego deszczu minęło około {days} dni, a powyższe składniki – wilgotność, wiatr, upał i susza – pokazują, co je napędza. To wskazówka, a nie oficjalne ostrzeżenie.",
+    "fire.faqQ1": "Jak wysokie jest dziś zagrożenie pożarowe w mieście {city}?",
+    "fire.faqA1": "Bieżący wskaźnik zagrożenia pożarowego dla miasta {city} oznacza, że zagrożenie jest {level}. Od znaczącego deszczu minęło około {days} dni, a powyższe składniki – wilgotność, wiatr, upał i susza – pokazują, co je napędza. To wskazówka, a nie oficjalne ostrzeżenie.",
     "fire.faqQ2": "Czy to oficjalne ostrzeżenie przed pożarem?",
     "fire.faqA2": "Nie – to wskazówki modelowe wyliczone z danych prognostycznych Open-Meteo, które mają pomóc zrozumieć warunki pogody pożarowej. Oficjalne oceny zagrożenia pożarowego, ostrzeżenia i zakazy wypalania pochodzą od krajowych służb i zawsze mają pierwszeństwo przed tą stroną.",
-    "fire.faqQ3": "Dlaczego susza ma tak duże znaczenie dla {city}?",
-    "fire.faqA3": "Wilgotność materiału palnego decyduje o tym, czy roślinność się zapali i podtrzyma ogień. Długa susza wysusza trawę, zarośla i ściółkę wokół {city} niezależnie od pogody danego dnia, więc zagrożenie rośnie nawet w spokojny dzień – dlatego wskaźnik przenosi suszę mierzoną dniami od deszczu przez całą prognozę."
+    "fire.faqQ3": "Dlaczego susza ma tak duże znaczenie dla miasta {city}?",
+    "fire.faqA3": "Wilgotność materiału palnego decyduje o tym, czy roślinność się zapali i podtrzyma ogień. Długa susza wysusza trawę, zarośla i ściółkę wokół miasta {city} niezależnie od pogody danego dnia, więc zagrożenie rośnie nawet w spokojny dzień – dlatego wskaźnik przenosi suszę mierzoną dniami od deszczu przez całą prognozę."
   },
   "ru": {
-    "fire.metaTitle": "Пожарная погода в {city} — индекс пожарной опасности и прогноз",
-    "fire.metaDesc": "Погода, опасная в отношении лесных пожаров, для {city}, {country}: индекс пожарной опасности 0–100 по жаре, влажности, ветру и сухости, с прогнозом на 7 дней. Модельные рекомендации, а не официальное предупреждение.",
-    "fire.h1": "Пожарная погода для {city}, {country}",
+    "fire.metaTitle": "Пожарная погода в городе {city} — индекс пожарной опасности и прогноз",
+    "fire.metaDesc": "Погода, опасная в отношении лесных пожаров, для города {city} ({country}): индекс пожарной опасности 0–100 по жаре, влажности, ветру и сухости, с прогнозом на 7 дней. Модельные рекомендации, а не официальное предупреждение.",
+    "fire.h1": "Пожарная погода для города {city} ({country})",
     "fire.breadcrumb": "Пожарная погода",
     "fire.hubMetaTitle": "Пожарная погода — индекс пожарной опасности, составляющие и прогноз",
     "fire.hubMetaDesc": "Погода, опасная в отношении лесных пожаров, для любой точки мира: индекс пожарной опасности 0–100 по жаре, влажности, ветру и числу дней без дождя, с прогнозом на 7 дней. Модельные рекомендации, а не официальное предупреждение.",
@@ -302,17 +302,17 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.disclaimerLabel": "Не является официальным предупреждением.",
     "fire.disclaimer": "Это модельные рекомендации, полученные из прогнозных данных, чтобы помочь понять условия. Официальные оценки пожарной опасности и запреты исходят от национальных служб и всегда имеют приоритет.",
     "fire.source": "Индекс пожарной опасности рассчитывается из прогнозных полей Open-Meteo — температуры, относительной влажности, ветра и осадков — объединённых в понятный показатель. Это не официальная оценка пожарной опасности какой-либо службы.",
-    "fire.faqQ1": "Насколько высока пожарная опасность в {city} сегодня?",
-    "fire.faqA1": "Текущий индекс пожарной опасности для {city} означает, что опасность {level}. С последнего значимого дождя прошло около {days} дн., а составляющие выше — влажность, ветер, жара и сухость — показывают, что её определяет. Это рекомендация, а не официальное предупреждение.",
+    "fire.faqQ1": "Насколько высока пожарная опасность в городе {city} сегодня?",
+    "fire.faqA1": "Текущий индекс пожарной опасности для города {city} означает, что опасность {level}. С последнего значимого дождя прошло около {days} дн., а составляющие выше — влажность, ветер, жара и сухость — показывают, что её определяет. Это рекомендация, а не официальное предупреждение.",
     "fire.faqQ2": "Это официальное пожарное предупреждение?",
     "fire.faqA2": "Нет — это модельные рекомендации, полученные из прогнозных данных Open-Meteo, чтобы помочь вам понять условия пожарной погоды. Официальные оценки пожарной опасности, предупреждения и запреты на выжигание исходят от национальных служб и всегда имеют приоритет над этой страницей.",
-    "fire.faqQ3": "Почему сухость так важна для {city}?",
-    "fire.faqA3": "Влажность горючих материалов решает, воспламенится ли растительность и понесёт ли огонь. Долгая засуха высушивает траву, кустарник и подстилку вокруг {city} независимо от погоды дня, поэтому опасность продолжает расти даже в спокойный день — вот почему индекс переносит сухость, измеряемую днями без дождя, через весь прогноз."
+    "fire.faqQ3": "Почему сухость так важна для города {city}?",
+    "fire.faqA3": "Влажность горючих материалов решает, воспламенится ли растительность и понесёт ли огонь. Долгая засуха высушивает траву, кустарник и подстилку вокруг города {city} независимо от погоды дня, поэтому опасность продолжает расти даже в спокойный день — вот почему индекс переносит сухость, измеряемую днями без дождя, через весь прогноз."
   },
   "uk": {
-    "fire.metaTitle": "Пожежна погода в {city} — індекс пожежної небезпеки та прогноз",
-    "fire.metaDesc": "Погода, небезпечна щодо лісових пожеж, для {city}, {country}: індекс пожежної небезпеки 0–100 за спекою, вологістю, вітром і сухістю, з прогнозом на 7 днів. Модельні рекомендації, а не офіційне попередження.",
-    "fire.h1": "Пожежна погода для {city}, {country}",
+    "fire.metaTitle": "Пожежна погода в місті {city} — індекс пожежної небезпеки та прогноз",
+    "fire.metaDesc": "Погода, небезпечна щодо лісових пожеж, для міста {city} ({country}): індекс пожежної небезпеки 0–100 за спекою, вологістю, вітром і сухістю, з прогнозом на 7 днів. Модельні рекомендації, а не офіційне попередження.",
+    "fire.h1": "Пожежна погода для міста {city} ({country})",
     "fire.breadcrumb": "Пожежна погода",
     "fire.hubMetaTitle": "Пожежна погода — індекс пожежної небезпеки, складові та прогноз",
     "fire.hubMetaDesc": "Погода, небезпечна щодо лісових пожеж, для будь-якого місця у світі: індекс пожежної небезпеки 0–100 за спекою, вологістю, вітром і кількістю днів без дощу, з прогнозом на 7 днів. Модельні рекомендації, а не офіційне попередження.",
@@ -346,12 +346,12 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.disclaimerLabel": "Не є офіційним попередженням.",
     "fire.disclaimer": "Це модельні рекомендації, отримані з прогнозних даних, щоб допомогти зрозуміти умови. Офіційні оцінки пожежної небезпеки та заборони надають національні служби, і вони завжди мають пріоритет.",
     "fire.source": "Індекс пожежної небезпеки розраховується з прогнозних полів Open-Meteo — температури, відносної вологості, вітру й опадів — поєднаних у зрозумілий показник. Це не офіційна оцінка пожежної небезпеки жодної служби.",
-    "fire.faqQ1": "Наскільки висока пожежна небезпека в {city} сьогодні?",
-    "fire.faqA1": "Поточний індекс пожежної небезпеки для {city} означає, що небезпека {level}. Від останнього відчутного дощу минуло близько {days} дн., а складові вище — вологість, вітер, спека й сухість — показують, що її визначає. Це рекомендація, а не офіційне попередження.",
+    "fire.faqQ1": "Наскільки висока пожежна небезпека в місті {city} сьогодні?",
+    "fire.faqA1": "Поточний індекс пожежної небезпеки для міста {city} означає, що небезпека {level}. Від останнього відчутного дощу минуло близько {days} дн., а складові вище — вологість, вітер, спека й сухість — показують, що її визначає. Це рекомендація, а не офіційне попередження.",
     "fire.faqQ2": "Це офіційне пожежне попередження?",
     "fire.faqA2": "Ні — це модельні рекомендації, отримані з прогнозних даних Open-Meteo, щоб допомогти вам зрозуміти умови пожежної погоди. Офіційні оцінки пожежної небезпеки, попередження та заборони на випалювання надають національні служби, і вони завжди мають пріоритет над цією сторінкою.",
-    "fire.faqQ3": "Чому сухість така важлива для {city}?",
-    "fire.faqA3": "Вологість горючих матеріалів вирішує, чи займеться рослинність і чи понесе вогонь. Тривала посуха висушує траву, чагарник і підстилку навколо {city} незалежно від погоди дня, тож небезпека продовжує зростати навіть спокійного дня — ось чому індекс переносить сухість, виміряну днями без дощу, крізь увесь прогноз."
+    "fire.faqQ3": "Чому сухість така важлива для міста {city}?",
+    "fire.faqA3": "Вологість горючих матеріалів вирішує, чи займеться рослинність і чи понесе вогонь. Тривала посуха висушує траву, чагарник і підстилку навколо міста {city} незалежно від погоди дня, тож небезпека продовжує зростати навіть спокійного дня — ось чому індекс переносить сухість, виміряну днями без дощу, крізь увесь прогноз."
   },
   "ro": {
     "fire.metaTitle": "Meteo incendii pentru {city} — indice de pericol de incendiu și prognoză",
@@ -398,9 +398,9 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.faqA3": "Umiditatea combustibilului decide dacă vegetația se aprinde și propagă focul. O perioadă lungă de secetă usucă iarba, tufișurile și așternutul vegetal din jurul {city} indiferent de vremea zilei, așa că pericolul continuă să crească chiar și într-o zi liniștită — de aceea indicele poartă uscăciunea (zilele fără ploaie) mai departe de-a lungul prognozei."
   },
   "el": {
-    "fire.metaTitle": "Μετεωρολογία πυρκαγιών για {city} — δείκτης κινδύνου πυρκαγιάς και προοπτική",
-    "fire.metaDesc": "Μετεωρολογία κινδύνου πυρκαγιάς για {city}, {country}: ένας δείκτης κινδύνου πυρκαγιάς 0–100 από τη ζέστη, την υγρασία, τον άνεμο και την ξηρασία, με προοπτική 7 ημερών. Καθοδήγηση μοντέλου, όχι επίσημη προειδοποίηση.",
-    "fire.h1": "Μετεωρολογία πυρκαγιών για {city}, {country}",
+    "fire.metaTitle": "{city}: Μετεωρολογία πυρκαγιών — δείκτης κινδύνου πυρκαγιάς και προοπτική",
+    "fire.metaDesc": "Μετεωρολογία κινδύνου πυρκαγιάς για την πόλη {city} ({country}): ένας δείκτης κινδύνου πυρκαγιάς 0–100 από τη ζέστη, την υγρασία, τον άνεμο και την ξηρασία, με προοπτική 7 ημερών. Καθοδήγηση μοντέλου, όχι επίσημη προειδοποίηση.",
+    "fire.h1": "{city} ({country}): Μετεωρολογία πυρκαγιών",
     "fire.breadcrumb": "Μετεωρολογία πυρκαγιών",
     "fire.hubMetaTitle": "Μετεωρολογία πυρκαγιών — δείκτης κινδύνου πυρκαγιάς, συστατικά και προοπτική",
     "fire.hubMetaDesc": "Μετεωρολογία κινδύνου πυρκαγιάς για οποιαδήποτε τοποθεσία στον κόσμο: ένας δείκτης 0–100 από τη ζέστη, την υγρασία, τον άνεμο και τις ημέρες χωρίς βροχή, με προοπτική 7 ημερών. Καθοδήγηση μοντέλου, όχι επίσημη προειδοποίηση.",
@@ -434,17 +434,17 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.disclaimerLabel": "Δεν είναι επίσημη προειδοποίηση.",
     "fire.disclaimer": "Πρόκειται για καθοδήγηση μοντέλου που προκύπτει από δεδομένα πρόγνωσης, ώστε να βοηθήσει στην κατανόηση των συνθηκών. Οι επίσημες κατατάξεις κινδύνου πυρκαγιάς και οι απαγορεύσεις προέρχονται από τις εθνικές υπηρεσίες και υπερισχύουν πάντοτε.",
     "fire.source": "Ο δείκτης κινδύνου πυρκαγιάς προκύπτει από τα πεδία πρόγνωσης του Open-Meteo — θερμοκρασία, σχετική υγρασία, άνεμος και βροχόπτωση — συνδυασμένα σε έναν ερμηνεύσιμο δείκτη. Δεν είναι επίσημη κατάταξη κινδύνου πυρκαγιάς κάποιας υπηρεσίας.",
-    "fire.faqQ1": "Πόσο υψηλός είναι σήμερα ο κίνδυνος πυρκαγιάς για {city};",
-    "fire.faqA1": "Ο τρέχων δείκτης κινδύνου πυρκαγιάς για {city} κατατάσσει τις συνθήκες στην κατηγορία {level}. Έχουν περάσει περίπου {days} ημέρες από την τελευταία αξιόλογη βροχή, και τα συστατικά παραπάνω — υγρασία, άνεμος, ζέστη και ξηρασία — δείχνουν τι το προκαλεί. Αυτό είναι καθοδήγηση, όχι επίσημη προειδοποίηση.",
+    "fire.faqQ1": "Πόσο υψηλός είναι σήμερα ο κίνδυνος πυρκαγιάς για την πόλη {city};",
+    "fire.faqA1": "Ο τρέχων δείκτης κινδύνου πυρκαγιάς για την πόλη {city} κατατάσσει τις συνθήκες στην κατηγορία {level}. Έχουν περάσει περίπου {days} ημέρες από την τελευταία αξιόλογη βροχή, και τα συστατικά παραπάνω — υγρασία, άνεμος, ζέστη και ξηρασία — δείχνουν τι το προκαλεί. Αυτό είναι καθοδήγηση, όχι επίσημη προειδοποίηση.",
     "fire.faqQ2": "Είναι αυτή επίσημη προειδοποίηση πυρκαγιάς;",
     "fire.faqA2": "Όχι — είναι καθοδήγηση μοντέλου που προκύπτει από τα δεδομένα πρόγνωσης του Open-Meteo για να σας βοηθήσει να κατανοήσετε τις συνθήκες μετεωρολογίας πυρκαγιών. Οι επίσημες κατατάξεις κινδύνου πυρκαγιάς, οι προειδοποιήσεις και οι απαγορεύσεις καύσης προέρχονται από τις εθνικές υπηρεσίες και υπερισχύουν πάντοτε αυτής της σελίδας.",
-    "fire.faqQ3": "Γιατί η ξηρασία έχει τόση σημασία για {city};",
-    "fire.faqA3": "Η υγρασία της καύσιμης ύλης καθορίζει αν η βλάστηση αναφλέγεται και μεταδίδει τη φωτιά. Μια παρατεταμένη ξηρή περίοδος ξηραίνει τα χόρτα, τους θάμνους και τα φυλλώματα γύρω από {city} ανεξάρτητα από τον καιρό της ημέρας, έτσι ο κίνδυνος συνεχίζει να ανεβαίνει ακόμη και σε μια ήρεμη ημέρα — γι' αυτό ο δείκτης μεταφέρει την ξηρασία (ημέρες χωρίς βροχή) σε όλη την προοπτική."
+    "fire.faqQ3": "Γιατί η ξηρασία έχει τόση σημασία για την πόλη {city};",
+    "fire.faqA3": "Η υγρασία της καύσιμης ύλης καθορίζει αν η βλάστηση αναφλέγεται και μεταδίδει τη φωτιά. Μια παρατεταμένη ξηρή περίοδος ξηραίνει τα χόρτα, τους θάμνους και τα φυλλώματα γύρω από την πόλη {city} ανεξάρτητα από τον καιρό της ημέρας, έτσι ο κίνδυνος συνεχίζει να ανεβαίνει ακόμη και σε μια ήρεμη ημέρα — γι' αυτό ο δείκτης μεταφέρει την ξηρασία (ημέρες χωρίς βροχή) σε όλη την προοπτική."
   },
   "cs": {
-    "fire.metaTitle": "Požární počasí {city} – index požárního nebezpečí a výhled",
-    "fire.metaDesc": "Počasí s nebezpečím lesních požárů pro {city}, {country}: index požárního nebezpečí 0–100 z horka, vlhkosti, větru a sucha, s výhledem na 7 dní. Modelové vodítko, nikoli oficiální výstraha.",
-    "fire.h1": "Požární počasí pro {city}, {country}",
+    "fire.metaTitle": "{city} – požární počasí: index požárního nebezpečí a výhled",
+    "fire.metaDesc": "Počasí s nebezpečím lesních požárů pro město {city} ({country}): index požárního nebezpečí 0–100 z horka, vlhkosti, větru a sucha, s výhledem na 7 dní. Modelové vodítko, nikoli oficiální výstraha.",
+    "fire.h1": "Požární počasí pro město {city} ({country})",
     "fire.breadcrumb": "Požární počasí",
     "fire.hubMetaTitle": "Požární počasí – index požárního nebezpečí, složky a výhled",
     "fire.hubMetaDesc": "Počasí s nebezpečím lesních požárů pro jakékoli místo na světě: index požárního nebezpečí 0–100 z horka, vlhkosti, větru a počtu dní bez deště, s výhledem na 7 dní. Modelové vodítko, nikoli oficiální výstraha.",
@@ -478,17 +478,17 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.disclaimerLabel": "Není to oficiální výstraha.",
     "fire.disclaimer": "Jde o modelové vodítko odvozené z předpovědních dat, které pomáhá porozumět podmínkám. Oficiální hodnocení požárního nebezpečí a zákazy vydávají národní úřady a vždy mají přednost.",
     "fire.source": "Index požárního nebezpečí je odvozen z předpovědních polí Open-Meteo – teploty, relativní vlhkosti, větru a srážek – spojených do srozumitelného ukazatele. Není to oficiální hodnocení požárního nebezpečí žádného úřadu.",
-    "fire.faqQ1": "Jak vysoké je dnes požární nebezpečí v {city}?",
-    "fire.faqA1": "Aktuální index požárního nebezpečí pro {city} znamená, že nebezpečí je {level}. Od posledního vydatnějšího deště uplynulo asi {days} dní a složky výše – vlhkost, vítr, horko a sucho – ukazují, co ho žene. Je to vodítko, nikoli oficiální výstraha.",
+    "fire.faqQ1": "Jak vysoké je dnes požární nebezpečí ve městě {city}?",
+    "fire.faqA1": "Aktuální index požárního nebezpečí pro město {city} znamená, že nebezpečí je {level}. Od posledního vydatnějšího deště uplynulo asi {days} dní a složky výše – vlhkost, vítr, horko a sucho – ukazují, co ho žene. Je to vodítko, nikoli oficiální výstraha.",
     "fire.faqQ2": "Je to oficiální požární výstraha?",
     "fire.faqA2": "Ne – je to modelové vodítko odvozené z předpovědních dat Open-Meteo, které vám má pomoci pochopit podmínky požárního počasí. Oficiální hodnocení požárního nebezpečí, výstrahy a zákazy vypalování vydávají národní úřady a vždy mají přednost před touto stránkou.",
-    "fire.faqQ3": "Proč na suchu tolik záleží pro {city}?",
-    "fire.faqA3": "Vlhkost hořlavého materiálu rozhoduje, zda vegetace vzplane a ponese oheň. Dlouhé sucho vysušuje trávu, křoví a hrabanku kolem {city} bez ohledu na počasí daného dne, takže nebezpečí stále stoupá i za klidného dne – proto index přenáší sucho měřené počtem dní bez deště skrz celý výhled."
+    "fire.faqQ3": "Proč je sucho pro město {city} tak důležité?",
+    "fire.faqA3": "Vlhkost hořlavého materiálu rozhoduje, zda vegetace vzplane a ponese oheň. Dlouhé sucho vysušuje trávu, křoví a hrabanku kolem města {city} bez ohledu na počasí daného dne, takže nebezpečí stále stoupá i za klidného dne – proto index přenáší sucho měřené počtem dní bez deště skrz celý výhled."
   },
   "sk": {
-    "fire.metaTitle": "Požiarne počasie {city} – index požiarneho nebezpečenstva a výhľad",
-    "fire.metaDesc": "Počasie s nebezpečenstvom lesných požiarov pre {city}, {country}: index požiarneho nebezpečenstva 0–100 z horúčavy, vlhkosti, vetra a sucha, s výhľadom na 7 dní. Modelové usmernenie, nie oficiálna výstraha.",
-    "fire.h1": "Požiarne počasie pre {city}, {country}",
+    "fire.metaTitle": "{city} – požiarne počasie: index požiarneho nebezpečenstva a výhľad",
+    "fire.metaDesc": "Počasie s nebezpečenstvom lesných požiarov pre mesto {city} ({country}): index požiarneho nebezpečenstva 0–100 z horúčavy, vlhkosti, vetra a sucha, s výhľadom na 7 dní. Modelové usmernenie, nie oficiálna výstraha.",
+    "fire.h1": "Požiarne počasie pre mesto {city} ({country})",
     "fire.breadcrumb": "Požiarne počasie",
     "fire.hubMetaTitle": "Požiarne počasie – index požiarneho nebezpečenstva, zložky a výhľad",
     "fire.hubMetaDesc": "Počasie s nebezpečenstvom lesných požiarov pre akékoľvek miesto na svete: index požiarneho nebezpečenstva 0–100 z horúčavy, vlhkosti, vetra a počtu dní bez dažďa, s výhľadom na 7 dní. Modelové usmernenie, nie oficiálna výstraha.",
@@ -522,12 +522,12 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.disclaimerLabel": "Nie je to oficiálna výstraha.",
     "fire.disclaimer": "Ide o modelové usmernenie odvodené z predpovedných údajov, ktoré pomáha porozumieť podmienkam. Oficiálne hodnotenia požiarneho nebezpečenstva a zákazy vydávajú národné úrady a vždy majú prednosť.",
     "fire.source": "Index požiarneho nebezpečenstva je odvodený z predpovedných polí Open-Meteo – teploty, relatívnej vlhkosti, vetra a zrážok – spojených do zrozumiteľného ukazovateľa. Nie je to oficiálne hodnotenie požiarneho nebezpečenstva žiadneho úradu.",
-    "fire.faqQ1": "Aké vysoké je dnes požiarne nebezpečenstvo v {city}?",
-    "fire.faqA1": "Aktuálny index požiarneho nebezpečenstva pre {city} znamená, že nebezpečenstvo je {level}. Od posledného výdatnejšieho dažďa uplynulo asi {days} dní a zložky vyššie – vlhkosť, vietor, horúčava a sucho – ukazujú, čo ho ženie. Je to usmernenie, nie oficiálna výstraha.",
+    "fire.faqQ1": "Aké vysoké je dnes požiarne nebezpečenstvo v meste {city}?",
+    "fire.faqA1": "Aktuálny index požiarneho nebezpečenstva pre mesto {city} znamená, že nebezpečenstvo je {level}. Od posledného výdatnejšieho dažďa uplynulo asi {days} dní a zložky vyššie – vlhkosť, vietor, horúčava a sucho – ukazujú, čo ho ženie. Je to usmernenie, nie oficiálna výstraha.",
     "fire.faqQ2": "Je to oficiálna požiarna výstraha?",
     "fire.faqA2": "Nie – je to modelové usmernenie odvodené z predpovedných údajov Open-Meteo, ktoré vám má pomôcť pochopiť podmienky požiarneho počasia. Oficiálne hodnotenia požiarneho nebezpečenstva, výstrahy a zákazy vypaľovania vydávajú národné úrady a vždy majú prednosť pred touto stránkou.",
-    "fire.faqQ3": "Prečo tak veľmi záleží na suchu pre {city}?",
-    "fire.faqA3": "Vlhkosť horľavého materiálu rozhoduje, či vegetácia vzplanie a ponesie oheň. Dlhé sucho vysušuje trávu, kroviny a lístie okolo {city} bez ohľadu na počasie daného dňa, takže nebezpečenstvo stále stúpa aj za pokojného dňa – preto index prenáša sucho merané počtom dní bez dažďa cez celý výhľad."
+    "fire.faqQ3": "Prečo je sucho pre mesto {city} také dôležité?",
+    "fire.faqA3": "Vlhkosť horľavého materiálu rozhoduje, či vegetácia vzplanie a ponesie oheň. Dlhé sucho vysušuje trávu, kroviny a lístie okolo mesta {city} bez ohľadu na počasie daného dňa, takže nebezpečenstvo stále stúpa aj za pokojného dňa – preto index prenáša sucho merané počtom dní bez dažďa cez celý výhľad."
   },
   "hu": {
     "fire.metaTitle": "{city} tűzveszélyes időjárás – tűzveszélyességi pontszám és kilátás",
@@ -750,7 +750,7 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.faqA3": "Brenselfuktigheten avgjør om vegetasjonen antenner og fører ilden videre. En lang tørkeperiode tørker ut gress, kratt og strøfall rundt {city} uansett dagens vær, så faren fortsetter å stige selv på en rolig dag – som er grunnen til at scoren fører tørken i form av dager siden regn gjennom utsikten."
   },
   "bg": {
-    "fire.metaTitle": "Пожароопасно време в {city} – индекс на опасност от пожари и прогноза",
+    "fire.metaTitle": "Пожароопасно време в град {city} – индекс на опасност от пожари и прогноза",
     "fire.metaDesc": "Време с опасност от горски пожари за {city}, {country}: индекс на пожарна опасност 0–100 от жега, влажност, вятър и суша, с прогноза за 7 дни. Моделно указание, а не официално предупреждение.",
     "fire.h1": "Пожароопасно време за {city}, {country}",
     "fire.breadcrumb": "Пожароопасно време",
@@ -786,7 +786,7 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.disclaimerLabel": "Не е официално предупреждение.",
     "fire.disclaimer": "Това е моделно указание, изведено от прогнозни данни, което помага да се разберат условията. Официалните оценки на пожарната опасност и забраните идват от националните служби и винаги имат предимство.",
     "fire.source": "Индексът на пожарна опасност се извежда от прогнозните полета на Open-Meteo – температура, относителна влажност, вятър и валежи – обединени в разбираем показател. Това не е официална оценка на пожарната опасност на никоя служба.",
-    "fire.faqQ1": "Колко висока е пожарната опасност в {city} днес?",
+    "fire.faqQ1": "Колко висока е пожарната опасност в град {city} днес?",
     "fire.faqA1": "Текущият индекс на пожарна опасност за {city} означава, че опасността е {level}. От последния значим дъжд са минали около {days} дни, а съставките по-горе – влажност, вятър, жега и суша – показват какво я определя. Това е указание, а не официално предупреждение.",
     "fire.faqQ2": "Това официално предупреждение за пожар ли е?",
     "fire.faqA2": "Не – това е моделно указание, изведено от прогнозните данни на Open-Meteo, за да ви помогне да разберете условията на пожароопасното време. Официалните оценки на пожарната опасност, предупрежденията и забраните за палене идват от националните служби и винаги имат предимство пред тази страница.",
@@ -794,9 +794,9 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.faqA3": "Влажността на горимия материал решава дали растителността ще се възпламени и ще пренесе огъня. Дългата суша изсушава тревата, храстите и постелята около {city} независимо от времето през деня, така че опасността продължава да расте дори в спокоен ден – затова индексът пренася сушата, измерена в дни без дъжд, през цялата прогноза."
   },
   "hr": {
-    "fire.metaTitle": "Požarno vrijeme u {city} – indeks opasnosti od požara i prognoza",
-    "fire.metaDesc": "Vrijeme s opasnošću od šumskih požara za {city}, {country}: indeks opasnosti od požara 0–100 iz vrućine, vlage, vjetra i suše, uz prognozu za 7 dana. Modelska smjernica, a ne službeno upozorenje.",
-    "fire.h1": "Požarno vrijeme za {city}, {country}",
+    "fire.metaTitle": "Požarno vrijeme u gradu {city} – indeks opasnosti od požara i prognoza",
+    "fire.metaDesc": "Vrijeme s opasnošću od šumskih požara za grad {city} ({country}): indeks opasnosti od požara 0–100 iz vrućine, vlage, vjetra i suše, uz prognozu za 7 dana. Modelska smjernica, a ne službeno upozorenje.",
+    "fire.h1": "Požarno vrijeme za grad {city} ({country})",
     "fire.breadcrumb": "Požarno vrijeme",
     "fire.hubMetaTitle": "Požarno vrijeme – indeks opasnosti od požara, sastojci i prognoza",
     "fire.hubMetaDesc": "Vrijeme s opasnošću od šumskih požara za bilo koje mjesto na svijetu: indeks opasnosti od požara 0–100 iz vrućine, vlage, vjetra i broja dana bez kiše, uz prognozu za 7 dana. Modelska smjernica, a ne službeno upozorenje.",
@@ -830,17 +830,17 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.disclaimerLabel": "Nije službeno upozorenje.",
     "fire.disclaimer": "Ovo je modelska smjernica izvedena iz prognostičkih podataka koja pomaže razumjeti uvjete. Službene ocjene opasnosti od požara i zabrane izdaju nacionalne službe i uvijek imaju prednost.",
     "fire.source": "Indeks opasnosti od požara izveden je iz prognostičkih polja Open-Meteo – temperature, relativne vlažnosti, vjetra i oborina – spojenih u razumljiv pokazatelj. Nije službena ocjena opasnosti od požara nijedne službe.",
-    "fire.faqQ1": "Kolika je opasnost od požara u {city} danas?",
-    "fire.faqA1": "Trenutačni indeks opasnosti od požara za {city} znači da je opasnost {level}. Od posljednje značajnije kiše prošlo je oko {days} dana, a sastojci gore – vlaga, vjetar, vrućina i suša – pokazuju što je pokreće. To je smjernica, a ne službeno upozorenje.",
+    "fire.faqQ1": "Kolika je opasnost od požara u gradu {city} danas?",
+    "fire.faqA1": "Trenutačni indeks opasnosti od požara za grad {city} znači da je opasnost {level}. Od posljednje značajnije kiše prošlo je oko {days} dana, a sastojci gore – vlaga, vjetar, vrućina i suša – pokazuju što je pokreće. To je smjernica, a ne službeno upozorenje.",
     "fire.faqQ2": "Je li ovo službeno upozorenje na požar?",
     "fire.faqA2": "Ne – ovo je modelska smjernica izvedena iz prognostičkih podataka Open-Meteo koja vam pomaže razumjeti uvjete požarnog vremena. Službene ocjene opasnosti od požara, upozorenja i zabrane paljenja izdaju nacionalne službe i uvijek imaju prednost pred ovom stranicom.",
-    "fire.faqQ3": "Zašto je suša tako važna za {city}?",
-    "fire.faqA3": "Vlažnost gorivog materijala odlučuje hoće li se vegetacija zapaliti i prenijeti vatru. Duga suša isušuje travu, grmlje i listinac oko {city} bez obzira na vrijeme toga dana, pa opasnost i dalje raste čak i mirnog dana – zato indeks prenosi sušu mjerenu danima bez kiše kroz cijelu prognozu."
+    "fire.faqQ3": "Zašto je suša tako važna za grad {city}?",
+    "fire.faqA3": "Vlažnost gorivog materijala odlučuje hoće li se vegetacija zapaliti i prenijeti vatru. Duga suša isušuje travu, grmlje i listinac oko grada {city} bez obzira na vrijeme toga dana, pa opasnost i dalje raste čak i mirnog dana – zato indeks prenosi sušu mjerenu danima bez kiše kroz cijelu prognozu."
   },
   "sl": {
-    "fire.metaTitle": "Požarno vreme v {city} – indeks požarne nevarnosti in napoved",
-    "fire.metaDesc": "Vreme z nevarnostjo gozdnih požarov za {city}, {country}: indeks požarne nevarnosti 0–100 iz vročine, vlage, vetra in suše, s 7-dnevno napovedjo. Modelsko vodilo, ne uradno opozorilo.",
-    "fire.h1": "Požarno vreme za {city}, {country}",
+    "fire.metaTitle": "Požarno vreme v kraju {city} – indeks požarne nevarnosti in napoved",
+    "fire.metaDesc": "Vreme z nevarnostjo gozdnih požarov za kraj {city} ({country}): indeks požarne nevarnosti 0–100 iz vročine, vlage, vetra in suše, s 7-dnevno napovedjo. Modelsko vodilo, ne uradno opozorilo.",
+    "fire.h1": "Požarno vreme za kraj {city} ({country})",
     "fire.breadcrumb": "Požarno vreme",
     "fire.hubMetaTitle": "Požarno vreme – indeks požarne nevarnosti, sestavine in napoved",
     "fire.hubMetaDesc": "Vreme z nevarnostjo gozdnih požarov za katero koli mesto na svetu: indeks požarne nevarnosti 0–100 iz vročine, vlage, vetra in števila dni brez dežja, s 7-dnevno napovedjo. Modelsko vodilo, ne uradno opozorilo.",
@@ -874,12 +874,12 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.disclaimerLabel": "Ni uradno opozorilo.",
     "fire.disclaimer": "To je modelsko vodilo, izpeljano iz napovednih podatkov, ki pomaga razumeti razmere. Uradne ocene požarne nevarnosti in prepovedi izdajajo nacionalne službe in imajo vedno prednost.",
     "fire.source": "Indeks požarne nevarnosti je izpeljan iz napovednih polj Open-Meteo – temperature, relativne vlažnosti, vetra in padavin – združenih v razumljiv kazalnik. Ni uradna ocena požarne nevarnosti nobene službe.",
-    "fire.faqQ1": "Kako visoka je danes požarna nevarnost v {city}?",
-    "fire.faqA1": "Trenutni indeks požarne nevarnosti za {city} pomeni, da je nevarnost {level}. Od zadnjega izdatnejšega dežja je minilo približno {days} dni, sestavine zgoraj – vlaga, veter, vročina in suša – pa kažejo, kaj jo poganja. To je vodilo, ne uradno opozorilo.",
+    "fire.faqQ1": "Kako visoka je danes požarna nevarnost v kraju {city}?",
+    "fire.faqA1": "Trenutni indeks požarne nevarnosti za kraj {city} pomeni, da je nevarnost {level}. Od zadnjega izdatnejšega dežja je minilo približno {days} dni, sestavine zgoraj – vlaga, veter, vročina in suša – pa kažejo, kaj jo poganja. To je vodilo, ne uradno opozorilo.",
     "fire.faqQ2": "Ali je to uradno požarno opozorilo?",
     "fire.faqA2": "Ne – to je modelsko vodilo, izpeljano iz napovednih podatkov Open-Meteo, ki vam pomaga razumeti razmere požarnega vremena. Uradne ocene požarne nevarnosti, opozorila in prepovedi kurjenja izdajajo nacionalne službe in imajo vedno prednost pred to stranjo.",
-    "fire.faqQ3": "Zakaj je suša tako pomembna za {city}?",
-    "fire.faqA3": "Vlažnost gorljivega materiala odloča, ali se rastlinje vname in ponese ogenj. Dolga suša izsuši travo, grmovje in listje okoli {city} ne glede na vreme tistega dne, zato nevarnost še naprej narašča tudi ob mirnem dnevu – zato indeks prenaša sušo, merjeno v dneh brez dežja, skozi vso napoved."
+    "fire.faqQ3": "Zakaj je suša tako pomembna za kraj {city}?",
+    "fire.faqA3": "Vlažnost gorljivega materiala odloča, ali se rastlinje vname in ponese ogenj. Dolga suša izsuši travo, grmovje in listje okoli kraja {city} ne glede na vreme tistega dne, zato nevarnost še naprej narašča tudi ob mirnem dnevu – zato indeks prenaša sušo, merjeno v dneh brez dežja, skozi vso napoved."
   },
   "lt": {
     "fire.metaTitle": "{city} gaisrų oras – miško gaisrų pavojaus balas ir prognozė",
@@ -926,7 +926,7 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.faqA3": "Degiųjų medžiagų drėgnis lemia, ar augalija užsidegs ir palaikys gaisrą. Ilga sausra išdžiovina žolę, krūmus ir nuokritas aplink {city} nepriklausomai nuo dienos oro, todėl pavojus vis auga net ir ramią dieną – štai kodėl balas per visą prognozę perkelia dienų nuo lietaus sausumą."
   },
   "lv": {
-    "fire.metaTitle": "{city} ugunsbīstamie laikapstākļi – ugunsbīstamības rādītājs un prognoze",
+    "fire.metaTitle": "{city}: ugunsbīstamie laikapstākļi – ugunsbīstamības rādītājs un prognoze",
     "fire.metaDesc": "Ugunsbīstami laikapstākļi vietai {city}, {country}: ugunsbīstamības rādītājs 0–100 no karstuma, mitruma, vēja un sausuma, ar 7 dienu prognozi. Modeļa norādes, nevis oficiāls brīdinājums.",
     "fire.h1": "Ugunsbīstamie laikapstākļi – {city}, {country}",
     "fire.breadcrumb": "Ugunsbīstamie laikapstākļi",
@@ -967,7 +967,7 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.faqQ2": "Vai šis ir oficiāls ugunsgrēka brīdinājums?",
     "fire.faqA2": "Nē – tā ir no Open-Meteo prognozes datiem atvasināta modeļa norāde, kas palīdz izprast ugunsbīstamos laikapstākļus. Oficiālos ugunsbīstamības novērtējumus, brīdinājumus un ugunskuru kurināšanas aizliegumus izdod valsts iestādes, un tiem vienmēr ir priekšroka pār šo lapu.",
     "fire.faqQ3": "Kāpēc sausums vietai {city} ir tik būtisks?",
-    "fire.faqA3": "Degmateriāla mitrums nosaka, vai veģetācija aizdegas un pārnes uguni. Ilgs sauss periods izžāvē zāli, krūmājus un nobiras ap {city} neatkarīgi no dienas laikapstākļiem, tāpēc bīstamība turpina augt pat mierīgā dienā – tieši tāpēc rādītājs pārnes dienu kopš lietus sausumu cauri prognozei."
+    "fire.faqA3": "Degmateriāla mitrums nosaka, vai veģetācija aizdegas un pārnes uguni. Ilgs sauss periods izžāvē zāli, krūmājus un nobiras ap pilsētu {city} neatkarīgi no dienas laikapstākļiem, tāpēc bīstamība turpina augt pat mierīgā dienā – tieši tāpēc rādītājs pārnes dienu kopš lietus sausumu cauri prognozei."
   },
   "et": {
     "fire.metaTitle": "{city} tuleohtlik ilm – tuleohu skoor ja väljavaade",
@@ -1058,9 +1058,9 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.faqA3": "La humitat del combustible decideix si la vegetació s'inflama i propaga el foc. Un període sec llarg asseca l'herba, la brossa i la fullaraca al voltant de {city} independentment del temps del dia, de manera que el perill continua pujant fins i tot en un dia calmat — per això l'índex arrossega la sequedat (dies sense pluja) al llarg de tota la previsió."
   },
   "is": {
-    "fire.metaTitle": "{city} gróðureldaveður – gróðureldahættustig og horfur",
-    "fire.metaDesc": "Gróðureldahættuveður fyrir {city}, {country}: gróðureldahættustig á kvarðanum 0–100 út frá hita, raka, vindi og þurrki, ásamt 7 daga horfum. Líkanleiðsögn, ekki opinber viðvörun.",
-    "fire.h1": "Gróðureldaveður fyrir {city}, {country}",
+    "fire.metaTitle": "{city}: gróðureldaveður – gróðureldahættustig og horfur",
+    "fire.metaDesc": "{city}, {country}: gróðureldahættuveður – gróðureldahættustig á kvarðanum 0–100 út frá hita, raka, vindi og þurrki, ásamt 7 daga horfum. Líkanleiðsögn, ekki opinber viðvörun.",
+    "fire.h1": "{city}, {country}: gróðureldaveður",
     "fire.breadcrumb": "Gróðureldaveður",
     "fire.hubMetaTitle": "Gróðureldaveður – gróðureldahættustig, þættir og horfur",
     "fire.hubMetaDesc": "Gróðureldahættuveður fyrir hvaða stað sem er í heiminum: gróðureldahættustig á kvarðanum 0–100 út frá hita, raka, vindi og dögum frá rigningu, ásamt 7 daga horfum. Líkanleiðsögn, ekki opinber viðvörun.",
@@ -1094,12 +1094,12 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.disclaimerLabel": "Ekki opinber viðvörun.",
     "fire.disclaimer": "Þetta er líkanleiðsögn unnin úr spágögnum til að hjálpa til við að skilja aðstæður. Opinbert mat á gróðureldahættu og bálbönn koma frá landsyfirvöldum og hafa ávallt forgang.",
     "fire.source": "Gróðureldahættustigið er leitt af spásviðum Open-Meteo – hitastigi, rakastigi, vindi og úrkomu – sameinuðum í túlkanlegan stuðul. Það er ekki opinbert mat yfirvalda á gróðureldahættu.",
-    "fire.faqQ1": "Hversu mikil er gróðureldahættan í {city} í dag?",
-    "fire.faqA1": "Núverandi gróðureldahættustig fyrir {city} setur aðstæðurnar í flokkinn {level}. Um það bil {days} dagar eru liðnir frá merkjanlegri rigningu, og þættirnir að ofan – raki, vindur, hiti og þurrkur – sýna hvað knýr hana. Þetta er leiðsögn, ekki opinber viðvörun.",
+    "fire.faqQ1": "Hversu mikil er gróðureldahættan í borginni {city} í dag?",
+    "fire.faqA1": "Núverandi gróðureldahættustig fyrir borgina {city} setur aðstæðurnar í flokkinn {level}. Um það bil {days} dagar eru liðnir frá merkjanlegri rigningu, og þættirnir að ofan – raki, vindur, hiti og þurrkur – sýna hvað knýr hana. Þetta er leiðsögn, ekki opinber viðvörun.",
     "fire.faqQ2": "Er þetta opinber gróðureldaviðvörun?",
     "fire.faqA2": "Nei – þetta er líkanleiðsögn unnin úr spágögnum Open-Meteo til að hjálpa þér að skilja aðstæður gróðureldaveðurs. Opinbert mat á gróðureldahættu, viðvaranir og bálbönn koma frá landsyfirvöldum og hafa ávallt forgang fram yfir þessa síðu.",
-    "fire.faqQ3": "Hvers vegna skiptir þurrkur svona miklu máli fyrir {city}?",
-    "fire.faqA3": "Raki eldsmatarins ræður því hvort gróður kviknar og ber eldinn áfram. Langur þurrkakafli þurrkar gras, kjarr og sinu í kringum {city} óháð veðri dagsins, svo hættan heldur áfram að aukast jafnvel á lygnum degi – og þess vegna ber stigið þurrkinn í formi daga frá rigningu í gegnum horfurnar."
+    "fire.faqQ3": "Hvers vegna skiptir þurrkur svona miklu máli fyrir borgina {city}?",
+    "fire.faqA3": "Raki eldsmatarins ræður því hvort gróður kviknar og ber eldinn áfram. Langur þurrkakafli þurrkar gras, kjarr og sinu í kringum borgina {city} óháð veðri dagsins, svo hættan heldur áfram að aukast jafnvel á lygnum degi – og þess vegna ber stigið þurrkinn í formi daga frá rigningu í gegnum horfurnar."
   },
   "tr": {
     "fire.metaTitle": "{city} Yangın Havası – Orman Yangını Tehlike Puanı ve Görünüm",

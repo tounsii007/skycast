@@ -94,7 +94,7 @@ export const UV_SITE_FACT_DATA: Record<string, UvSiteFactDict> = {
     graceShort: "L'indice si mette in moto quasi insieme al sorgere del sole: circa {lead} ore tra il momento in cui il disco supera l'orizzonte e la soglia di protezione. A {city} non c'è una mattinata di respiro — qualunque cosa abbia in serbo la giornata, comincia a mostrarla fin da subito.",
   },
   pt: {
-    noonLate: "Aqui o sol culmina tarde em relação ao relógio: o meio-dia solar verdadeiro cai cerca de {offset} minutos depois das doze. Um conselho preso a uma faixa fixa de meio-dia deixa de fora, precisamente por essa margem, a parte mais forte do dia em {city} — as horas que exigem cuidado ficam outro tanto mais tarde.",
+    noonLate: "Aqui o sol culmina tarde em relação ao relógio: o meio-dia solar verdadeiro cai cerca de {offset} minutos depois das doze. Um conselho preso a uma faixa fixa de meio-dia deixa de fora, precisamente por essa margem, a parte mais forte do dia neste local ({city}) — as horas que exigem cuidado ficam outro tanto mais tarde.",
     noonEarly: "Aqui o sol vai à frente do relógio — o meio-dia solar verdadeiro chega cerca de {offset} minutos antes das doze. A radiação ultravioleta mais intensa do dia surge mais cedo do que a hora deixa supor, o que desloca o período delicado para o fim da manhã, e não para o início da tarde.",
     doseBroad: "O dia é largo em vez de agudo: o seu total vale cerca de {eqHours} horas em intensidade plena, à volta de {sed} doses eritematosas padrão. Dois sítios podem partilhar o mesmo pico e diferir até ao dobro naquilo que soma um dia inteiro ao ar livre, e este é do tipo largo.",
     doseNarrow: "O dia é um pico estreito: tudo o que traz equivale a cerca de {eqHours} horas em intensidade plena, à volta de {sed} doses eritematosas padrão. O máximo dura apenas um instante; de um lado e do outro o índice cai depressa.",
@@ -103,7 +103,7 @@ export const UV_SITE_FACT_DATA: Record<string, UvSiteFactDict> = {
     daysLengthening: "A janela de luz do dia está a abrir-se ao ritmo de cerca de {drift} minutos por dia — {total} minutos ao longo da previsão. Toda a curva ultravioleta alarga com ela, pelo que, de uma semana para a outra, o período de proteção começa um pouco mais cedo e acaba um pouco mais tarde.",
     daysShortening: "A janela de luz do dia está a fechar-se ao ritmo de cerca de {drift} minutos por dia, {total} minutos ao longo da previsão. A curva ultravioleta estreita com ela: não é só um máximo mais baixo, são também menos horas de cada lado.",
     graceLong: "Aqui a subida é longa: o sol já está há cerca de {lead} horas acima do horizonte quando o índice chega a 3. Fica assim uma manhã aproveitável ao ar livre antes de ser preciso cobrir o que quer que seja — uma margem que encolhe depressa à medida que o verão avança.",
-    graceShort: "O índice arranca quase com o nascer do sol: cerca de {lead} horas entre o momento em que o sol passa o horizonte e o limiar de proteção. Em {city} não há manhã suave — o que o dia vier a ser, é-o desde o primeiro momento.",
+    graceShort: "O índice arranca quase com o nascer do sol: cerca de {lead} horas entre o momento em que o sol passa o horizonte e o limiar de proteção. {city} não tem manhã suave — o que o dia vier a ser, é-o desde o primeiro momento.",
   },
   nl: {
     noonLate: "De zon piekt hier laat ten opzichte van de klok: de ware zonnemiddag valt ongeveer {offset} minuten na twaalven. Advies dat op een vast middagvenster is gebaseerd, zit er in {city} precies zoveel naast – de uren om voorzichtig mee te zijn liggen navenant later.",
@@ -286,7 +286,7 @@ export const UV_SITE_FACT_DATA: Record<string, UvSiteFactDict> = {
     graceShort: "L'índex es posa en marxa gairebé amb la sortida del sol: unes {lead} hores entre el moment que el sol supera l'horitzó i el llindar de protecció. A {city} no hi ha matí suau — el que hagi de ser el dia, ho és des del primer moment.",
   },
   is: {
-    noonLate: "Sólin er hæst á lofti seint miðað við klukkuna hér: hið sanna sólhádegi er um það bil {offset} mínútum eftir tólf. Ráðleggingar sem miðast við fastan hádegisglugga missa af sterkasta hluta dagsins í {city} sem því nemur – þær stundir sem varast þarf færast tilsvarandi aftar.",
+    noonLate: "Sólin er hæst á lofti seint miðað við klukkuna hér: hið sanna sólhádegi er um það bil {offset} mínútum eftir tólf. Ráðleggingar sem miðast við fastan hádegisglugga missa af sterkasta hluta dagsins í borginni {city} sem því nemur – þær stundir sem varast þarf færast tilsvarandi aftar.",
     noonEarly: "Sólin er á undan klukkunni hér – hið sanna sólhádegi er um það bil {offset} mínútum fyrir tólf. Sterkasta útfjólubláa geislun dagsins kemur fyrr en klukkan gefur til kynna, og varasamasti kaflinn færist því yfir á seinni hluta morguns fremur en fyrri hluta eftirmiðdags.",
     doseBroad: "Dagurinn er breiður fremur en hvass: heildin samsvarar um það bil {eqHours} klukkustundum á fullum styrk, eða um {sed} stöðluðum roðaskömmtum. Tveir staðir geta átt sama hámark og samt munað tvöföldu í því hve mikið safnast upp yfir heilan dag utandyra, og þetta er breiða gerðin.",
     doseNarrow: "Dagurinn er mjór toppur: allt sem hann skilar samsvarar um það bil {eqHours} klukkustundum á fullum styrk, eða um {sed} stöðluðum roðaskömmtum. Hámarkið stendur aðeins augnablik; beggja vegna við það fellur stuðullinn hratt.",
@@ -295,7 +295,7 @@ export const UV_SITE_FACT_DATA: Record<string, UvSiteFactDict> = {
     daysLengthening: "Dagsbirtuglugginn opnast um {drift} mínútur á dag – {total} mínútur yfir spátímann. Allur UV-ferillinn víkkar með honum, svo verndarglugginn færist bæði örlítið framar og örlítið aftar frá einni viku til annarrar.",
     daysShortening: "Dagsbirtuglugginn lokast um {drift} mínútur á dag, {total} mínútur yfir spátímann. UV-ferillinn þrengist með honum: ekki aðeins lægra hámark, heldur einnig færri stundir hvoru megin við það.",
     graceLong: "Aðdragandinn er langur hér: sólin er á lofti í um það bil {lead} klukkustundir áður en stuðullinn nær 3. Það er nothæfur morgunn utandyra áður en nokkuð þarf að hylja – svigrúm sem styttist hratt þegar líður að sumri.",
-    graceShort: "Stuðullinn fer af stað nánast með sólarupprásinni: um það bil {lead} klukkustundir líða frá því að sólin losnar frá sjóndeildarhringnum þar til verndarmörkunum er náð. Það er enginn mildur morgunn í {city} – dagurinn byrjar strax á því sem hann ætlar að vera.",
+    graceShort: "Stuðullinn fer af stað nánast með sólarupprásinni: um það bil {lead} klukkustundir líða frá því að sólin losnar frá sjóndeildarhringnum þar til verndarmörkunum er náð. Það er enginn mildur morgunn í borginni {city} – dagurinn byrjar strax á því sem hann ætlar að vera.",
   },
   tr: {
     noonLate: "Güneş burada saate göre geç zirve yapar: gerçek güneş öğlesi on ikiden yaklaşık {offset} dakika sonraya düşer. Sabit bir öğle aralığına bağlanmış tavsiyeler, {city} için günün en güçlü bölümünü tam bu kadar ıskalar – dikkat gerektiren aralık da aynı ölçüde geç saatlere kayar.",

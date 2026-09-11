@@ -29,7 +29,7 @@ export const I18N_GAPFILL_LOCALES: Partial<Record<PageLang, Record<string, strin
     "hydro.noHydro": "Al momento non è in vigore alcun avviso di piena o pioggia.",
   },
   "pt": {
-    "hydro.officialInEffect": "Avisos oficiais em vigor para {city}",
+    "hydro.officialInEffect": "{city}: avisos oficiais em vigor",
     "hydro.officialParamount": "Estes avisos oficiais prevalecem sobre as previsões do modelo apresentadas abaixo.",
     "hydro.officialSource": "Fonte: {source}",
     "hydro.filterHydro": "Cheias e chuva",
@@ -85,7 +85,7 @@ export const I18N_GAPFILL_LOCALES: Partial<Record<PageLang, Record<string, strin
     "hydro.noHydro": "Ingen farevarsler for flom eller regn gjelder akkurat nå.",
   },
   "is": {
-    "hydro.officialInEffect": "Opinberar viðvaranir í gildi fyrir {city}",
+    "hydro.officialInEffect": "{city}: opinberar viðvaranir í gildi",
     "hydro.officialParamount": "Þessar opinberu viðvaranir ganga framar leiðbeiningum líkansins hér að neðan.",
     "hydro.officialSource": "Heimild: {source}",
     "hydro.filterHydro": "Flóð og rigning",
@@ -101,7 +101,7 @@ export const I18N_GAPFILL_LOCALES: Partial<Record<PageLang, Record<string, strin
     "hydro.noHydro": "Tulva- tai sadevaroituksia ei ole tällä hetkellä voimassa.",
   },
   "pl": {
-    "hydro.officialInEffect": "Ostrzeżenia urzędowe obowiązujące dla {city}",
+    "hydro.officialInEffect": "Ostrzeżenia urzędowe obowiązujące dla miasta {city}",
     "hydro.officialParamount": "Te ostrzeżenia urzędowe mają pierwszeństwo przed poniższymi wskazaniami modelu.",
     "hydro.officialSource": "Źródło: {source}",
     "hydro.filterHydro": "Powódź i deszcz",
@@ -109,7 +109,7 @@ export const I18N_GAPFILL_LOCALES: Partial<Record<PageLang, Record<string, strin
     "hydro.noHydro": "Obecnie nie obowiązują żadne ostrzeżenia o powodzi ani deszczu.",
   },
   "ru": {
-    "hydro.officialInEffect": "Официальные предупреждения, действующие для {city}",
+    "hydro.officialInEffect": "Официальные предупреждения, действующие для города {city}",
     "hydro.officialParamount": "Эти официальные предупреждения имеют приоритет над приведёнными ниже данными модели.",
     "hydro.officialSource": "Источник: {source}",
     "hydro.filterHydro": "Паводок и дождь",
@@ -117,7 +117,7 @@ export const I18N_GAPFILL_LOCALES: Partial<Record<PageLang, Record<string, strin
     "hydro.noHydro": "В настоящее время нет действующих предупреждений о паводке или дожде.",
   },
   "uk": {
-    "hydro.officialInEffect": "Офіційні попередження, що діють для {city}",
+    "hydro.officialInEffect": "Офіційні попередження, що діють для міста {city}",
     "hydro.officialParamount": "Ці офіційні попередження мають пріоритет над наведеними нижче даними моделі.",
     "hydro.officialSource": "Джерело: {source}",
     "hydro.filterHydro": "Повінь і дощ",
@@ -125,7 +125,7 @@ export const I18N_GAPFILL_LOCALES: Partial<Record<PageLang, Record<string, strin
     "hydro.noHydro": "Наразі немає чинних попереджень про повінь або дощ.",
   },
   "cs": {
-    "hydro.officialInEffect": "Úřední výstrahy platné pro {city}",
+    "hydro.officialInEffect": "Úřední výstrahy platné pro město {city}",
     "hydro.officialParamount": "Tyto úřední výstrahy mají přednost před níže uvedenými údaji modelu.",
     "hydro.officialSource": "Zdroj: {source}",
     "hydro.filterHydro": "Povodně a déšť",
@@ -133,7 +133,7 @@ export const I18N_GAPFILL_LOCALES: Partial<Record<PageLang, Record<string, strin
     "hydro.noHydro": "V současné době neplatí žádné výstrahy před povodněmi ani deštěm.",
   },
   "sk": {
-    "hydro.officialInEffect": "Úradné výstrahy platné pre {city}",
+    "hydro.officialInEffect": "Úradné výstrahy platné pre mesto {city}",
     "hydro.officialParamount": "Tieto úradné výstrahy majú prednosť pred nižšie uvedenými údajmi modelu.",
     "hydro.officialSource": "Zdroj: {source}",
     "hydro.filterHydro": "Povodne a dážď",
@@ -141,7 +141,7 @@ export const I18N_GAPFILL_LOCALES: Partial<Record<PageLang, Record<string, strin
     "hydro.noHydro": "V súčasnosti neplatia žiadne výstrahy pred povodňami ani dažďom.",
   },
   "hr": {
-    "hydro.officialInEffect": "Službena upozorenja na snazi za {city}",
+    "hydro.officialInEffect": "Službena upozorenja na snazi za grad {city}",
     "hydro.officialParamount": "Ova službena upozorenja imaju prednost pred dolje navedenim smjernicama modela.",
     "hydro.officialSource": "Izvor: {source}",
     "hydro.filterHydro": "Poplave i kiša",
@@ -149,7 +149,7 @@ export const I18N_GAPFILL_LOCALES: Partial<Record<PageLang, Record<string, strin
     "hydro.noHydro": "Trenutačno nema upozorenja na poplave ni kišu.",
   },
   "sl": {
-    "hydro.officialInEffect": "Uradna opozorila, ki veljajo za {city}",
+    "hydro.officialInEffect": "Uradna opozorila, ki veljajo za kraj {city}",
     "hydro.officialParamount": "Ta uradna opozorila imajo prednost pred spodnjimi napovedmi modela.",
     "hydro.officialSource": "Vir: {source}",
     "hydro.filterHydro": "Poplave in dež",
@@ -197,7 +197,7 @@ export const I18N_GAPFILL_LOCALES: Partial<Record<PageLang, Record<string, strin
     "hydro.noHydro": "Jelenleg nincsenek érvényben árvízre vagy esőre vonatkozó figyelmeztetések.",
   },
   "el": {
-    "hydro.officialInEffect": "Επίσημες προειδοποιήσεις σε ισχύ για {city}",
+    "hydro.officialInEffect": "Επίσημες προειδοποιήσεις σε ισχύ για την πόλη {city}",
     "hydro.officialParamount": "Αυτές οι επίσημες προειδοποιήσεις υπερισχύουν των οδηγιών του μοντέλου παρακάτω.",
     "hydro.officialSource": "Πηγή: {source}",
     "hydro.filterHydro": "Πλημμύρες & βροχή",

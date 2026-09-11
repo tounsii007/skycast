@@ -152,9 +152,9 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqA3": "È la quota di membri dell'ensemble che producono una giornata piovosa a {city} — quindi una probabilità del 70 % significa che circa 7 membri su 10 danno pioggia. È una misura diretta dell'accordo dei modelli anziché il sì-o-no di una singola esecuzione, con la precipitazione mediana attesa mostrata accanto."
   },
   "pt": {
-    "confidence.metaTitle": "Fiabilidade da previsão para {city} — dispersão do ensemble",
-    "confidence.metaDesc": "Qual é a fiabilidade da previsão para {city}, {country}? Dispersão do ensemble, um cone de incerteza de temperatura e probabilidade de chuva a partir da concordância dos membros, dia a dia.",
-    "confidence.h1": "Fiabilidade da previsão para {city}, {country}",
+    "confidence.metaTitle": "{city}: fiabilidade da previsão — dispersão do ensemble",
+    "confidence.metaDesc": "{city}, {country}: qual é a fiabilidade da previsão? Dispersão do ensemble, um cone de incerteza de temperatura e probabilidade de chuva a partir da concordância dos membros, dia a dia.",
+    "confidence.h1": "{city}, {country} — fiabilidade da previsão",
     "confidence.breadcrumb": "Fiabilidade da previsão",
     "confidence.hubMetaTitle": "Fiabilidade da previsão — dispersão do ensemble, cone de incerteza e fiabilidade",
     "confidence.hubMetaDesc": "Qual é a fiabilidade da previsão em qualquer parte do mundo? A dispersão do ensemble GEFS da Open-Meteo, um cone de incerteza de temperatura e a probabilidade de chuva a partir da concordância dos membros, dia a dia.",
@@ -194,12 +194,12 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.colRain": "Prob. chuva",
     "confidence.colConfidence": "Fiabilidade",
     "confidence.source": "A dispersão do ensemble, o cone de temperatura e a probabilidade de chuva são calculados a partir do ensemble GEFS através da Open-Meteo — muitos membros do modelo em paralelo cuja concordância mede a fiabilidade da previsão. Orientação dos modelos, atualizada ao longo do dia.",
-    "confidence.faqQ1": "Qual é a fiabilidade da previsão para {city}?",
-    "confidence.faqA1": "A fiabilidade para os próximos dias em {city} é atualmente {level}: os membros do ensemble estão dispersos cerca de {spread} na máxima diária. Fiabilidade alta significa que os modelos concordam e a previsão é de confiança; baixa significa que os membros divergem e os detalhes são genuinamente incertos — veja o cone acima.",
+    "confidence.faqQ1": "{city}: qual é a fiabilidade da previsão?",
+    "confidence.faqA1": "{city}: a fiabilidade para os próximos dias é atualmente {level} — os membros do ensemble estão dispersos cerca de {spread} na máxima diária. Fiabilidade alta significa que os modelos concordam e a previsão é de confiança; baixa significa que os membros divergem e os detalhes são genuinamente incertos — veja o cone acima.",
     "confidence.faqQ2": "O que é um ensemble meteorológico?",
     "confidence.faqA2": "Em vez de executar o modelo uma única vez, um ensemble executa-o muitas vezes ({count} membros aqui) a partir de pontos de partida ligeiramente diferentes. Quando os membros concordam, a atmosfera é previsível; quando se abrem em leque, pequenas diferenças crescem depressa e a previsão é incerta. A dispersão entre os membros é o sinal de fiabilidade.",
-    "confidence.faqQ3": "Como é calculada a probabilidade de chuva para {city}?",
-    "confidence.faqA3": "É a proporção de membros do ensemble que produzem um dia chuvoso em {city} — por isso uma probabilidade de 70 % significa que cerca de 7 em cada 10 membros dão chuva. É uma medida direta da concordância dos modelos em vez do sim-ou-não de uma única execução, com a precipitação mediana esperada mostrada ao lado."
+    "confidence.faqQ3": "{city}: como é calculada a probabilidade de chuva?",
+    "confidence.faqA3": "É a proporção de membros do ensemble que produzem um dia chuvoso neste local ({city}) — por isso uma probabilidade de 70 % significa que cerca de 7 em cada 10 membros dão chuva. É uma medida direta da concordância dos modelos em vez do sim-ou-não de uma única execução, com a precipitação mediana esperada mostrada ao lado."
   },
   "nl": {
     "confidence.metaTitle": "Betrouwbaarheid van de verwachting voor {city} – ensemblespreiding",
@@ -253,8 +253,8 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
   },
   "pl": {
     "confidence.metaTitle": "{city} – wiarygodność prognozy: rozrzut zespołu i pewność",
-    "confidence.metaDesc": "Na ile wiarygodna jest prognoza dla {city}, {country}? Rozrzut zespołu, stożek niepewności temperatury i prawdopodobieństwo opadów wynikające ze zgodności modeli, dzień po dniu.",
-    "confidence.h1": "Wiarygodność prognozy dla {city}, {country}",
+    "confidence.metaDesc": "Na ile wiarygodna jest prognoza dla miasta {city} ({country})? Rozrzut zespołu, stożek niepewności temperatury i prawdopodobieństwo opadów wynikające ze zgodności modeli, dzień po dniu.",
+    "confidence.h1": "Wiarygodność prognozy dla miasta {city} ({country})",
     "confidence.breadcrumb": "Wiarygodność prognozy",
     "confidence.hubMetaTitle": "Wiarygodność prognozy – rozrzut zespołu, stożek niepewności i pewność",
     "confidence.hubMetaDesc": "Na ile wiarygodna jest prognoza w dowolnym miejscu na świecie? Rozrzut zespołu GEFS z Open-Meteo, stożek niepewności temperatury i prawdopodobieństwo opadów wynikające ze zgodności członków, dzień po dniu.",
@@ -294,17 +294,17 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.colRain": "Pr. opadów",
     "confidence.colConfidence": "Wiarygodność",
     "confidence.source": "Rozrzut zespołu, stożek temperatury i prawdopodobieństwo opadów są obliczane na podstawie zespołu GEFS przez Open-Meteo – wielu równoległych członków modelu, których zgodność mierzy wiarygodność prognozy. Wskazania modeli, aktualizowane w ciągu dnia.",
-    "confidence.faqQ1": "Na ile wiarygodna jest prognoza dla {city}?",
-    "confidence.faqA1": "Wiarygodność na najbliższe dni w {city} jest obecnie {level}: członkowie zespołu różnią się na dziennej temperaturze maksymalnej o około {spread}. Wysoka wiarygodność oznacza, że modele są zgodne, a prognozie można ufać; niska – że członkowie się rozchodzą, a szczegóły są naprawdę niepewne; spójrz na stożek powyżej.",
+    "confidence.faqQ1": "Na ile wiarygodna jest prognoza dla miasta {city}?",
+    "confidence.faqA1": "Wiarygodność na najbliższe dni w mieście {city} jest obecnie {level}: członkowie zespołu różnią się na dziennej temperaturze maksymalnej o około {spread}. Wysoka wiarygodność oznacza, że modele są zgodne, a prognozie można ufać; niska – że członkowie się rozchodzą, a szczegóły są naprawdę niepewne; spójrz na stożek powyżej.",
     "confidence.faqQ2": "Czym jest zespół prognostyczny?",
     "confidence.faqA2": "Zamiast uruchamiać model raz, zespół uruchamia go wielokrotnie (tutaj {count} członków) z nieco różnych punktów startowych. Gdy członkowie są zgodni, atmosfera jest przewidywalna; gdy się rozchodzą, drobne różnice szybko rosną i prognoza jest niepewna. Rozrzut między członkami to sygnał wiarygodności.",
-    "confidence.faqQ3": "Jak wyliczane jest prawdopodobieństwo opadów dla {city}?",
-    "confidence.faqA3": "To odsetek członków zespołu, u których w {city} wypada dzień z opadem – więc prawdopodobieństwo 70 % oznacza, że opady występują u mniej więcej 7 na 10 członków. To bezpośrednia miara zgodności modeli, a nie odpowiedź „tak/nie” pojedynczego przebiegu; obok pokazana jest mediana spodziewanych opadów."
+    "confidence.faqQ3": "Jak wyliczane jest prawdopodobieństwo opadów dla miasta {city}?",
+    "confidence.faqA3": "To odsetek członków zespołu, u których w mieście {city} wypada dzień z opadem – więc prawdopodobieństwo 70 % oznacza, że opady występują u mniej więcej 7 na 10 członków. To bezpośrednia miara zgodności modeli, a nie odpowiedź „tak/nie” pojedynczego przebiegu; obok pokazana jest mediana spodziewanych opadów."
   },
   "ru": {
     "confidence.metaTitle": "{city} — достоверность прогноза: разброс ансамбля и надёжность",
-    "confidence.metaDesc": "Насколько надёжен прогноз для {city}, {country}? Разброс ансамбля, конус неопределённости температуры и вероятность осадков по согласию моделей, день за днём.",
-    "confidence.h1": "Достоверность прогноза для {city}, {country}",
+    "confidence.metaDesc": "Насколько надёжен прогноз для города {city} ({country})? Разброс ансамбля, конус неопределённости температуры и вероятность осадков по согласию моделей, день за днём.",
+    "confidence.h1": "Достоверность прогноза для города {city} ({country})",
     "confidence.breadcrumb": "Достоверность прогноза",
     "confidence.hubMetaTitle": "Достоверность прогноза — разброс ансамбля, конус неопределённости и надёжность",
     "confidence.hubMetaDesc": "Насколько надёжен прогноз в любой точке мира? Разброс ансамбля GEFS от Open-Meteo, конус неопределённости температуры и вероятность осадков по согласию членов, день за днём.",
@@ -344,17 +344,17 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.colRain": "Вер. осадков",
     "confidence.colConfidence": "Достоверность",
     "confidence.source": "Разброс ансамбля, температурный конус и вероятность осадков рассчитываются по ансамблю GEFS через Open-Meteo — множество параллельных членов модели, согласие которых измеряет достоверность прогноза. Указания моделей, обновляются в течение дня.",
-    "confidence.faqQ1": "Насколько надёжен прогноз для {city}?",
-    "confidence.faqA1": "Достоверность на ближайшие дни в {city} сейчас {level}: члены ансамбля расходятся по дневному максимуму примерно на {spread}. Высокая достоверность означает, что модели согласны и прогнозу можно доверять; низкая — что члены расходятся и детали действительно неопределённы; смотрите конус выше.",
+    "confidence.faqQ1": "Насколько надёжен прогноз для города {city}?",
+    "confidence.faqA1": "Достоверность на ближайшие дни в городе {city} сейчас {level}: члены ансамбля расходятся по дневному максимуму примерно на {spread}. Высокая достоверность означает, что модели согласны и прогнозу можно доверять; низкая — что члены расходятся и детали действительно неопределённы; смотрите конус выше.",
     "confidence.faqQ2": "Что такое ансамбль погоды?",
     "confidence.faqA2": "Вместо однократного запуска модель в ансамбле запускается многократно (здесь {count} членов) из слегка разных начальных точек. Когда члены согласны, атмосфера предсказуема; когда они расходятся, малые различия быстро растут и прогноз неопределён. Разброс между членами — это сигнал достоверности.",
-    "confidence.faqQ3": "Как вычисляется вероятность осадков для {city}?",
-    "confidence.faqA3": "Это доля членов ансамбля, у которых в {city} выпадает день с осадками, — то есть вероятность 70 % означает, что осадки идут примерно у 7 из 10 членов. Это прямая мера согласия моделей, а не ответ «да или нет» одного прогона; рядом показана медиана ожидаемых осадков."
+    "confidence.faqQ3": "Как вычисляется вероятность осадков для города {city}?",
+    "confidence.faqA3": "Это доля членов ансамбля, у которых в городе {city} выпадает день с осадками, — то есть вероятность 70 % означает, что осадки идут примерно у 7 из 10 членов. Это прямая мера согласия моделей, а не ответ «да или нет» одного прогона; рядом показана медиана ожидаемых осадков."
   },
   "uk": {
     "confidence.metaTitle": "{city} — достовірність прогнозу: розкид ансамблю та надійність",
-    "confidence.metaDesc": "Наскільки надійний прогноз для {city}, {country}? Розкид ансамблю, конус невизначеності температури та ймовірність опадів за узгодженістю моделей, день за днем.",
-    "confidence.h1": "Достовірність прогнозу для {city}, {country}",
+    "confidence.metaDesc": "Наскільки надійний прогноз для міста {city} ({country})? Розкид ансамблю, конус невизначеності температури та ймовірність опадів за узгодженістю моделей, день за днем.",
+    "confidence.h1": "Достовірність прогнозу для міста {city} ({country})",
     "confidence.breadcrumb": "Достовірність прогнозу",
     "confidence.hubMetaTitle": "Достовірність прогнозу — розкид ансамблю, конус невизначеності та надійність",
     "confidence.hubMetaDesc": "Наскільки надійний прогноз будь-де у світі? Розкид ансамблю GEFS від Open-Meteo, конус невизначеності температури та ймовірність опадів за узгодженістю членів, день за днем.",
@@ -394,12 +394,12 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.colRain": "Ймов. опадів",
     "confidence.colConfidence": "Достовірність",
     "confidence.source": "Розкид ансамблю, температурний конус та ймовірність опадів обчислюються за ансамблем GEFS через Open-Meteo — багато паралельних членів моделі, узгодженість яких вимірює достовірність прогнозу. Вказівки моделей, оновлюються протягом дня.",
-    "confidence.faqQ1": "Наскільки надійний прогноз для {city}?",
-    "confidence.faqA1": "Достовірність на найближчі дні в {city} наразі {level}: члени ансамблю розходяться за денним максимумом приблизно на {spread}. Висока достовірність означає, що моделі узгоджені й прогнозу можна довіряти; низька — що члени розходяться, а деталі справді невизначені; дивіться конус вище.",
+    "confidence.faqQ1": "Наскільки надійний прогноз для міста {city}?",
+    "confidence.faqA1": "Достовірність на найближчі дні в місті {city} наразі {level}: члени ансамблю розходяться за денним максимумом приблизно на {spread}. Висока достовірність означає, що моделі узгоджені й прогнозу можна довіряти; низька — що члени розходяться, а деталі справді невизначені; дивіться конус вище.",
     "confidence.faqQ2": "Що таке ансамбль погоди?",
     "confidence.faqA2": "Замість одноразового запуску модель в ансамблі запускається багато разів (тут {count} членів) із трохи різних початкових точок. Коли члени узгоджені, атмосфера передбачувана; коли вони розходяться, малі відмінності швидко зростають і прогноз невизначений. Розкид між членами — це сигнал достовірності.",
-    "confidence.faqQ3": "Як обчислюється ймовірність опадів для {city}?",
-    "confidence.faqA3": "Це частка членів ансамблю, у яких у {city} випадає день з опадами, — тобто ймовірність 70 % означає, що опади йдуть приблизно у 7 з 10 членів. Це пряма міра узгодженості моделей, а не відповідь «так чи ні» одного прогону; поряд показано медіану очікуваних опадів."
+    "confidence.faqQ3": "Як обчислюється ймовірність опадів для міста {city}?",
+    "confidence.faqA3": "Це частка членів ансамблю, у яких у місті {city} випадає день з опадами, — тобто ймовірність 70 % означає, що опади йдуть приблизно у 7 з 10 членів. Це пряма міра узгодженості моделей, а не відповідь «так чи ні» одного прогону; поряд показано медіану очікуваних опадів."
   },
   "ro": {
     "confidence.metaTitle": "Fiabilitatea prognozei pentru {city} — dispersia ansamblului",
@@ -452,9 +452,9 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqA3": "Este proporția membrilor ansamblului care produc o zi ploioasă la {city} — așadar o probabilitate de 70 % înseamnă că aproximativ 7 din 10 membri dau ploaie. Este o măsură directă a acordului modelelor, nu răspunsul da-sau-nu al unei singure rulări, cu precipitațiile mediane așteptate afișate alături."
   },
   "el": {
-    "confidence.metaTitle": "Αξιοπιστία πρόγνωσης για {city} — διασπορά συνόλου (ensemble)",
-    "confidence.metaDesc": "Πόσο αξιόπιστη είναι η πρόγνωση για {city}, {country}; Διασπορά του συνόλου (ensemble), κώνος αβεβαιότητας θερμοκρασίας και πιθανότητα βροχής από τη συμφωνία των μελών, μέρα με τη μέρα.",
-    "confidence.h1": "Αξιοπιστία πρόγνωσης για {city}, {country}",
+    "confidence.metaTitle": "{city}: Αξιοπιστία πρόγνωσης — διασπορά συνόλου (ensemble)",
+    "confidence.metaDesc": "Πόσο αξιόπιστη είναι η πρόγνωση για την πόλη {city} ({country}); Διασπορά του συνόλου (ensemble), κώνος αβεβαιότητας θερμοκρασίας και πιθανότητα βροχής από τη συμφωνία των μελών, μέρα με τη μέρα.",
+    "confidence.h1": "{city} ({country}): Αξιοπιστία πρόγνωσης",
     "confidence.breadcrumb": "Αξιοπιστία πρόγνωσης",
     "confidence.hubMetaTitle": "Αξιοπιστία πρόγνωσης — διασπορά συνόλου, κώνος αβεβαιότητας και αξιοπιστία",
     "confidence.hubMetaDesc": "Πόσο αξιόπιστη είναι η πρόγνωση οπουδήποτε στον κόσμο; Η διασπορά του συνόλου GEFS από το Open-Meteo, ένας κώνος αβεβαιότητας θερμοκρασίας και η πιθανότητα βροχής από τη συμφωνία των μελών, μέρα με τη μέρα.",
@@ -494,17 +494,17 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.colRain": "Πιθαν. βροχής",
     "confidence.colConfidence": "Αξιοπιστία",
     "confidence.source": "Η διασπορά του συνόλου, ο κώνος θερμοκρασίας και η πιθανότητα βροχής υπολογίζονται από το σύνολο GEFS μέσω του Open-Meteo — πολλά παράλληλα μέλη μοντέλου των οποίων η συμφωνία μετρά την αξιοπιστία της πρόγνωσης. Καθοδήγηση μοντέλων, ενημερωμένη κατά τη διάρκεια της ημέρας.",
-    "confidence.faqQ1": "Πόσο αξιόπιστη είναι η πρόγνωση για {city};",
-    "confidence.faqA1": "Η αξιοπιστία για τις επόμενες μέρες στην {city} είναι αυτή τη στιγμή {level}: τα μέλη του συνόλου απέχουν περίπου {spread} στη μέγιστη ημερήσια θερμοκρασία. Η υψηλή αξιοπιστία σημαίνει ότι τα μοντέλα συμφωνούν και η πρόγνωση είναι αξιόπιστη· η χαμηλή σημαίνει ότι τα μέλη αποκλίνουν και οι λεπτομέρειες είναι πραγματικά αβέβαιες — δείτε τον κώνο παραπάνω.",
+    "confidence.faqQ1": "Πόσο αξιόπιστη είναι η πρόγνωση για την πόλη {city};",
+    "confidence.faqA1": "Η αξιοπιστία για τις επόμενες μέρες στην πόλη {city} είναι αυτή τη στιγμή {level}: τα μέλη του συνόλου απέχουν περίπου {spread} στη μέγιστη ημερήσια θερμοκρασία. Η υψηλή αξιοπιστία σημαίνει ότι τα μοντέλα συμφωνούν και η πρόγνωση είναι αξιόπιστη· η χαμηλή σημαίνει ότι τα μέλη αποκλίνουν και οι λεπτομέρειες είναι πραγματικά αβέβαιες — δείτε τον κώνο παραπάνω.",
     "confidence.faqQ2": "Τι είναι ένα μετεωρολογικό σύνολο (ensemble);",
     "confidence.faqA2": "Αντί να εκτελεί το μοντέλο μία φορά, ένα σύνολο το εκτελεί πολλές φορές ({count} μέλη εδώ) από ελαφρώς διαφορετικά σημεία εκκίνησης. Όταν τα μέλη συμφωνούν, η ατμόσφαιρα είναι προβλέψιμη· όταν ανοίγουν σαν βεντάλια, μικρές διαφορές μεγαλώνουν γρήγορα και η πρόγνωση είναι αβέβαιη. Η διασπορά μεταξύ των μελών είναι το σήμα αξιοπιστίας.",
-    "confidence.faqQ3": "Πώς υπολογίζεται η πιθανότητα βροχής για {city};",
-    "confidence.faqA3": "Είναι το ποσοστό των μελών του συνόλου που δίνουν βροχερή μέρα στην {city} — έτσι μια πιθανότητα 70 % σημαίνει ότι περίπου 7 στα 10 μέλη δίνουν βροχή. Είναι ένα άμεσο μέτρο της συμφωνίας των μοντέλων αντί για το ναι-ή-όχι μιας μεμονωμένης εκτέλεσης, με το διάμεσο αναμενόμενο ύψος βροχής να εμφανίζεται δίπλα."
+    "confidence.faqQ3": "Πώς υπολογίζεται η πιθανότητα βροχής για την πόλη {city};",
+    "confidence.faqA3": "Είναι το ποσοστό των μελών του συνόλου που δίνουν βροχερή μέρα στην πόλη {city} — έτσι μια πιθανότητα 70 % σημαίνει ότι περίπου 7 στα 10 μέλη δίνουν βροχή. Είναι ένα άμεσο μέτρο της συμφωνίας των μοντέλων αντί για το ναι-ή-όχι μιας μεμονωμένης εκτέλεσης, με το διάμεσο αναμενόμενο ύψος βροχής να εμφανίζεται δίπλα."
   },
   "cs": {
     "confidence.metaTitle": "{city} – spolehlivost předpovědi: rozptyl ansámblu a důvěryhodnost",
-    "confidence.metaDesc": "Jak spolehlivá je předpověď pro {city}, {country}? Rozptyl ansámblu, kužel nejistoty teploty a pravděpodobnost srážek ze shody modelů, den po dni.",
-    "confidence.h1": "Spolehlivost předpovědi pro {city}, {country}",
+    "confidence.metaDesc": "Jak spolehlivá je předpověď pro město {city} ({country})? Rozptyl ansámblu, kužel nejistoty teploty a pravděpodobnost srážek ze shody modelů, den po dni.",
+    "confidence.h1": "Spolehlivost předpovědi pro město {city} ({country})",
     "confidence.breadcrumb": "Spolehlivost předpovědi",
     "confidence.hubMetaTitle": "Spolehlivost předpovědi – rozptyl ansámblu, kužel nejistoty a důvěryhodnost",
     "confidence.hubMetaDesc": "Jak spolehlivá je předpověď kdekoli na světě? Rozptyl ansámblu GEFS z Open-Meteo, kužel nejistoty teploty a pravděpodobnost srážek ze shody členů, den po dni.",
@@ -544,17 +544,17 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.colRain": "Pravd. srážek",
     "confidence.colConfidence": "Spolehlivost",
     "confidence.source": "Rozptyl ansámblu, teplotní kužel a pravděpodobnost srážek se počítají z ansámblu GEFS přes Open-Meteo – mnoho paralelních členů modelu, jejichž shoda měří spolehlivost předpovědi. Vodítka modelů, aktualizovaná v průběhu dne.",
-    "confidence.faqQ1": "Jak spolehlivá je předpověď pro {city}?",
-    "confidence.faqA1": "Spolehlivost pro nadcházející dny v {city} je aktuálně {level}: členové ansámblu se v denním maximu liší asi o {spread}. Vysoká spolehlivost znamená, že se modely shodují a předpovědi lze věřit; nízká, že se členové rozcházejí a detaily jsou opravdu nejisté – podívejte se na kužel výše.",
+    "confidence.faqQ1": "Jak spolehlivá je předpověď pro město {city}?",
+    "confidence.faqA1": "Spolehlivost pro nadcházející dny ve městě {city} je aktuálně {level}: členové ansámblu se v denním maximu liší asi o {spread}. Vysoká spolehlivost znamená, že se modely shodují a předpovědi lze věřit; nízká, že se členové rozcházejí a detaily jsou opravdu nejisté – podívejte se na kužel výše.",
     "confidence.faqQ2": "Co je to meteorologický ansámbl?",
     "confidence.faqA2": "Místo jednoho spuštění model v ansámblu běží mnohokrát (zde {count} členů) z mírně odlišných počátečních bodů. Když se členové shodují, atmosféra je předvídatelná; když se rozbíhají, malé rozdíly rychle rostou a předpověď je nejistá. Rozptyl mezi členy je signálem spolehlivosti.",
-    "confidence.faqQ3": "Jak se počítá pravděpodobnost srážek pro {city}?",
-    "confidence.faqA3": "Je to podíl členů ansámblu, u nichž v {city} vychází den se srážkami – takže pravděpodobnost 70 % znamená, že prší zhruba u 7 z 10 členů. Jde o přímou míru shody modelů, nikoli o odpověď „ano/ne“ jediného běhu; vedle je zobrazen medián očekávaných srážek."
+    "confidence.faqQ3": "Jak se počítá pravděpodobnost srážek pro město {city}?",
+    "confidence.faqA3": "Je to podíl členů ansámblu, u nichž ve městě {city} vychází den se srážkami – takže pravděpodobnost 70 % znamená, že prší zhruba u 7 z 10 členů. Jde o přímou míru shody modelů, nikoli o odpověď „ano/ne“ jediného běhu; vedle je zobrazen medián očekávaných srážek."
   },
   "sk": {
     "confidence.metaTitle": "{city} – spoľahlivosť predpovede: rozptyl ansámblu a dôveryhodnosť",
-    "confidence.metaDesc": "Nakoľko spoľahlivá je predpoveď pre {city}, {country}? Rozptyl ansámblu, kužeľ neistoty teploty a pravdepodobnosť zrážok zo zhody modelov, deň po dni.",
-    "confidence.h1": "Spoľahlivosť predpovede pre {city}, {country}",
+    "confidence.metaDesc": "Nakoľko spoľahlivá je predpoveď pre mesto {city} ({country})? Rozptyl ansámblu, kužeľ neistoty teploty a pravdepodobnosť zrážok zo zhody modelov, deň po dni.",
+    "confidence.h1": "Spoľahlivosť predpovede pre mesto {city} ({country})",
     "confidence.breadcrumb": "Spoľahlivosť predpovede",
     "confidence.hubMetaTitle": "Spoľahlivosť predpovede – rozptyl ansámblu, kužeľ neistoty a dôveryhodnosť",
     "confidence.hubMetaDesc": "Nakoľko spoľahlivá je predpoveď kdekoľvek na svete? Rozptyl ansámblu GEFS z Open-Meteo, kužeľ neistoty teploty a pravdepodobnosť zrážok zo zhody členov, deň po dni.",
@@ -594,12 +594,12 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.colRain": "Pravd. zrážok",
     "confidence.colConfidence": "Spoľahlivosť",
     "confidence.source": "Rozptyl ansámblu, teplotný kužeľ a pravdepodobnosť zrážok sa počítajú z ansámblu GEFS cez Open-Meteo – mnoho paralelných členov modelu, ktorých zhoda meria spoľahlivosť predpovede. Odporúčania modelov, aktualizované počas dňa.",
-    "confidence.faqQ1": "Nakoľko spoľahlivá je predpoveď pre {city}?",
-    "confidence.faqA1": "Spoľahlivosť na nadchádzajúce dni v {city} je aktuálne {level}: členovia ansámblu sa v dennom maxime líšia asi o {spread}. Vysoká spoľahlivosť znamená, že sa modely zhodujú a predpovedi možno veriť; nízka, že sa členovia rozchádzajú a detaily sú naozaj neisté – pozrite si kužeľ vyššie.",
+    "confidence.faqQ1": "Nakoľko spoľahlivá je predpoveď pre mesto {city}?",
+    "confidence.faqA1": "Spoľahlivosť na nadchádzajúce dni v meste {city} je aktuálne {level}: členovia ansámblu sa v dennom maxime líšia asi o {spread}. Vysoká spoľahlivosť znamená, že sa modely zhodujú a predpovedi možno veriť; nízka, že sa členovia rozchádzajú a detaily sú naozaj neisté – pozrite si kužeľ vyššie.",
     "confidence.faqQ2": "Čo je to meteorologický ansámbel?",
     "confidence.faqA2": "Namiesto jedného spustenia model v ansámbli beží mnohokrát (tu {count} členov) z mierne odlišných počiatočných bodov. Keď sa členovia zhodujú, atmosféra je predvídateľná; keď sa rozbiehajú, malé rozdiely rýchlo rastú a predpoveď je neistá. Rozptyl medzi členmi je signálom spoľahlivosti.",
-    "confidence.faqQ3": "Ako sa počíta pravdepodobnosť zrážok pre {city}?",
-    "confidence.faqA3": "Je to podiel členov ansámblu, u ktorých v {city} vychádza deň so zrážkami – takže pravdepodobnosť 70 % znamená, že prší zhruba u 7 z 10 členov. Ide o priamu mieru zhody modelov, nie o odpoveď „áno/nie“ jediného behu; vedľa je zobrazený medián očakávaných zrážok."
+    "confidence.faqQ3": "Ako sa počíta pravdepodobnosť zrážok pre mesto {city}?",
+    "confidence.faqA3": "Je to podiel členov ansámblu, u ktorých v meste {city} vychádza deň so zrážkami – takže pravdepodobnosť 70 % znamená, že prší zhruba u 7 z 10 členov. Ide o priamu mieru zhody modelov, nie o odpoveď „áno/nie“ jediného behu; vedľa je zobrazený medián očakávaných zrážok."
   },
   "hu": {
     "confidence.metaTitle": "{city} előrejelzési megbízhatóság – ensemble-szórás és pontosság",
@@ -752,7 +752,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqA3": "Det er andelen af ensemblemedlemmer, der giver en regndag i {city} – så en sandsynlighed på 70 % betyder, at cirka 7 ud af 10 medlemmer giver regn. Det er et direkte mål for modelenighed frem for en enkelt kørsels ja-eller-nej, med den forventede mediannedbør vist ved siden af."
   },
   "fi": {
-    "confidence.metaTitle": "{city} ennusteen varmuus – parviennusteen hajonta ja luotettavuus",
+    "confidence.metaTitle": "{city}: ennusteen varmuus – parviennusteen hajonta ja luotettavuus",
     "confidence.metaDesc": "Kuinka luotettava ennuste on paikkakunnalle {city}, {country}? Parviennusteen hajonta, lämpötilan epävarmuuskeila ja sateen todennäköisyys mallien yksimielisyydestä, päivä päivältä.",
     "confidence.h1": "Ennusteen varmuus paikkakunnalle {city}, {country}",
     "confidence.breadcrumb": "Ennusteen varmuus",
@@ -895,16 +895,16 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.colConfidence": "Надеждност",
     "confidence.source": "Разсейването на ансамбъла, температурният конус и вероятността за валеж се изчисляват от ансамбъла GEFS чрез Open-Meteo – множество паралелни членове на модела, чието съгласие измерва надеждността на прогнозата. Насоки на моделите, обновявани през деня.",
     "confidence.faqQ1": "Колко надеждна е прогнозата за {city}?",
-    "confidence.faqA1": "Надеждността за следващите дни в {city} в момента е {level}: членовете на ансамбъла се различават по дневния максимум с около {spread}. Висока надеждност означава, че моделите са съгласни и на прогнозата може да се вярва; ниска – че членовете се разминават и подробностите са наистина несигурни; вижте конуса по-горе.",
+    "confidence.faqA1": "Надеждността за следващите дни в град {city} в момента е {level}: членовете на ансамбъла се различават по дневния максимум с около {spread}. Висока надеждност означава, че моделите са съгласни и на прогнозата може да се вярва; ниска – че членовете се разминават и подробностите са наистина несигурни; вижте конуса по-горе.",
     "confidence.faqQ2": "Какво е метеорологичен ансамбъл?",
     "confidence.faqA2": "Вместо еднократно изпълнение моделът в ансамбъла се изпълнява многократно (тук {count} членове) от леко различни начални точки. Когато членовете са съгласни, атмосферата е предсказуема; когато се разминават, малките разлики бързо нарастват и прогнозата е несигурна. Разсейването между членовете е сигналът за надеждност.",
     "confidence.faqQ3": "Как се изчислява вероятността за валеж за {city}?",
-    "confidence.faqA3": "Това е делът на членовете на ансамбъла, при които в {city} се получава ден с валеж – тоест вероятност от 70 % означава, че вали при приблизително 7 от 10 членове. Това е пряка мярка за съгласието на моделите, а не отговор „да или не“ на едно изпълнение; до нея е показана медианата на очаквания валеж."
+    "confidence.faqA3": "Това е делът на членовете на ансамбъла, при които в град {city} се получава ден с валеж – тоест вероятност от 70 % означава, че вали при приблизително 7 от 10 членове. Това е пряка мярка за съгласието на моделите, а не отговор „да или не“ на едно изпълнение; до нея е показана медианата на очаквания валеж."
   },
   "hr": {
     "confidence.metaTitle": "{city} – pouzdanost prognoze: rasap ansambla i vjerodostojnost",
-    "confidence.metaDesc": "Koliko je pouzdana prognoza za {city}, {country}? Rasap ansambla, stožac nesigurnosti temperature i vjerojatnost oborine iz slaganja modela, iz dana u dan.",
-    "confidence.h1": "Pouzdanost prognoze za {city}, {country}",
+    "confidence.metaDesc": "Koliko je pouzdana prognoza za grad {city} ({country})? Rasap ansambla, stožac nesigurnosti temperature i vjerojatnost oborine iz slaganja modela, iz dana u dan.",
+    "confidence.h1": "Pouzdanost prognoze za grad {city} ({country})",
     "confidence.breadcrumb": "Pouzdanost prognoze",
     "confidence.hubMetaTitle": "Pouzdanost prognoze – rasap ansambla, stožac nesigurnosti i vjerodostojnost",
     "confidence.hubMetaDesc": "Koliko je pouzdana prognoza bilo gdje u svijetu? Rasap ansambla GEFS iz Open-Meteo, stožac nesigurnosti temperature i vjerojatnost oborine iz slaganja članova, iz dana u dan.",
@@ -944,17 +944,17 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.colRain": "Vjer. oborine",
     "confidence.colConfidence": "Pouzdanost",
     "confidence.source": "Rasap ansambla, temperaturni stožac i vjerojatnost oborine izračunavaju se iz ansambla GEFS putem Open-Meteo – mnogo paralelnih članova modela čije slaganje mjeri pouzdanost prognoze. Smjernice modela, ažurirane tijekom dana.",
-    "confidence.faqQ1": "Koliko je pouzdana prognoza za {city}?",
-    "confidence.faqA1": "Pouzdanost za nadolazeće dane u {city} trenutačno je {level}: članovi ansambla razilaze se u dnevnom maksimumu za otprilike {spread}. Visoka pouzdanost znači da se modeli slažu i prognozi se može vjerovati; niska da se članovi razilaze i pojedinosti su uistinu nesigurne – pogledajte stožac iznad.",
+    "confidence.faqQ1": "Koliko je pouzdana prognoza za grad {city}?",
+    "confidence.faqA1": "Pouzdanost za nadolazeće dane u gradu {city} trenutačno je {level}: članovi ansambla razilaze se u dnevnom maksimumu za otprilike {spread}. Visoka pouzdanost znači da se modeli slažu i prognozi se može vjerovati; niska da se članovi razilaze i pojedinosti su uistinu nesigurne – pogledajte stožac iznad.",
     "confidence.faqQ2": "Što je meteorološki ansambl?",
     "confidence.faqA2": "Umjesto jednog pokretanja, model se u ansamblu pokreće mnogo puta (ovdje {count} članova) iz malo drukčijih početnih točaka. Kada se članovi slažu, atmosfera je predvidljiva; kada se razilaze, male razlike brzo rastu i prognoza je nesigurna. Rasap među članovima signal je pouzdanosti.",
-    "confidence.faqQ3": "Kako se izračunava vjerojatnost oborine za {city}?",
-    "confidence.faqA3": "To je udio članova ansambla kod kojih u {city} ispada kišni dan – dakle vjerojatnost od 70 % znači da kiša pada kod otprilike 7 od 10 članova. To je izravna mjera slaganja modela, a ne odgovor „da ili ne“ jednog prolaza; uz nju je prikazan medijan očekivane oborine."
+    "confidence.faqQ3": "Kako se izračunava vjerojatnost oborine za grad {city}?",
+    "confidence.faqA3": "To je udio članova ansambla kod kojih u gradu {city} ispada kišni dan – dakle vjerojatnost od 70 % znači da kiša pada kod otprilike 7 od 10 članova. To je izravna mjera slaganja modela, a ne odgovor „da ili ne“ jednog prolaza; uz nju je prikazan medijan očekivane oborine."
   },
   "sl": {
     "confidence.metaTitle": "{city} – zanesljivost napovedi: razpršenost ansambla in verodostojnost",
-    "confidence.metaDesc": "Kako zanesljiva je napoved za {city}, {country}? Razpršenost ansambla, stožec negotovosti temperature in verjetnost padavin iz ujemanja modelov, dan za dnem.",
-    "confidence.h1": "Zanesljivost napovedi za {city}, {country}",
+    "confidence.metaDesc": "Kako zanesljiva je napoved za kraj {city} ({country})? Razpršenost ansambla, stožec negotovosti temperature in verjetnost padavin iz ujemanja modelov, dan za dnem.",
+    "confidence.h1": "Zanesljivost napovedi za kraj {city} ({country})",
     "confidence.breadcrumb": "Zanesljivost napovedi",
     "confidence.hubMetaTitle": "Zanesljivost napovedi – razpršenost ansambla, stožec negotovosti in verodostojnost",
     "confidence.hubMetaDesc": "Kako zanesljiva je napoved kjer koli po svetu? Razpršenost ansambla GEFS iz Open-Meteo, stožec negotovosti temperature in verjetnost padavin iz ujemanja članov, dan za dnem.",
@@ -994,12 +994,12 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.colRain": "Verj. padavin",
     "confidence.colConfidence": "Zanesljivost",
     "confidence.source": "Razpršenost ansambla, temperaturni stožec in verjetnost padavin se izračunajo iz ansambla GEFS prek Open-Meteo – mnogo vzporednih članov modela, katerih ujemanje meri zanesljivost napovedi. Usmeritve modelov, posodobljene čez dan.",
-    "confidence.faqQ1": "Kako zanesljiva je napoved za {city}?",
-    "confidence.faqA1": "Zanesljivost za prihodnje dni v {city} je trenutno {level}: člani ansambla se pri dnevnem maksimumu razlikujejo za približno {spread}. Visoka zanesljivost pomeni, da se modeli ujemajo in napovedi je mogoče zaupati; nizka, da se člani razhajajo in podrobnosti so resnično negotove – oglejte si stožec zgoraj.",
+    "confidence.faqQ1": "Kako zanesljiva je napoved za kraj {city}?",
+    "confidence.faqA1": "Zanesljivost za prihodnje dni v kraju {city} je trenutno {level}: člani ansambla se pri dnevnem maksimumu razlikujejo za približno {spread}. Visoka zanesljivost pomeni, da se modeli ujemajo in napovedi je mogoče zaupati; nizka, da se člani razhajajo in podrobnosti so resnično negotove – oglejte si stožec zgoraj.",
     "confidence.faqQ2": "Kaj je vremenski ansambel?",
     "confidence.faqA2": "Namesto enkratnega zagona se model v ansamblu izvede večkrat (tukaj {count} članov) iz nekoliko različnih začetnih točk. Ko se člani ujemajo, je ozračje predvidljivo; ko se razhajajo, majhne razlike hitro rastejo in napoved je negotova. Razpršenost med člani je signal zanesljivosti.",
-    "confidence.faqQ3": "Kako se izračuna verjetnost padavin za {city}?",
-    "confidence.faqA3": "To je delež članov ansambla, pri katerih v {city} nastopi dan s padavinami – torej verjetnost 70 % pomeni, da dežuje pri približno 7 od 10 članov. To je neposredna mera ujemanja modelov, ne odgovor „da ali ne“ enega samega zagona; ob njej je prikazana mediana pričakovanih padavin."
+    "confidence.faqQ3": "Kako se izračuna verjetnost padavin za kraj {city}?",
+    "confidence.faqA3": "To je delež članov ansambla, pri katerih v kraju {city} nastopi dan s padavinami – torej verjetnost 70 % pomeni, da dežuje pri približno 7 od 10 članov. To je neposredna mera ujemanja modelov, ne odgovor „da ali ne“ enega samega zagona; ob njej je prikazana mediana pričakovanih padavin."
   },
   "lt": {
     "confidence.metaTitle": "{city} prognozės patikimumas – ansamblio sklaida ir tikimybė",
@@ -1052,8 +1052,8 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqA3": "Tai ansamblio narių, prognozuojančių lietingą dieną {city}, dalis – taigi 70 % tikimybė reiškia, kad maždaug 7 iš 10 narių prognozuoja lietų. Tai tiesioginis modelių sutarimo matas, o ne vieno paleidimo taip-ar-ne, greta parodant medianą tikėtinų kritulių."
   },
   "lv": {
-    "confidence.metaTitle": "{city} prognozes ticamība – ansambļa izkliede un uzticamība",
-    "confidence.metaDesc": "Cik ticama ir prognoze {city}, {country}? Ansambļa izkliede, temperatūras nenoteiktības konuss un lietus varbūtība no modeļu saskaņas, dienu no dienas.",
+    "confidence.metaTitle": "{city}: prognozes ticamība – ansambļa izkliede un uzticamība",
+    "confidence.metaDesc": "Cik ticama ir prognoze pilsētai {city} ({country})? Ansambļa izkliede, temperatūras nenoteiktības konuss un lietus varbūtība no modeļu saskaņas, dienu no dienas.",
     "confidence.h1": "Prognozes ticamība – {city}, {country}",
     "confidence.breadcrumb": "Prognozes ticamība",
     "confidence.hubMetaTitle": "Prognozes ticamība – ansambļa izkliede, nenoteiktības konuss un uzticamība",
@@ -1094,12 +1094,12 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.colRain": "Lietus varb.",
     "confidence.colConfidence": "Ticamība",
     "confidence.source": "Ansambļa izkliedi, temperatūras konusu un lietus varbūtību aprēķina no GEFS ansambļa, izmantojot Open-Meteo – daudzi paralēli modeļa locekļi, kuru saskaņa mēra prognozes ticamību. Modeļa vadlīnijas, atjauninātas dienas gaitā.",
-    "confidence.faqQ1": "Cik ticama ir prognoze {city}?",
-    "confidence.faqA1": "Ticamība tuvākajām dienām {city} pašlaik ir {level}: ansambļa locekļi dienas maksimumā ir izkliedēti aptuveni {spread} attālumā viens no otra. Augsta ticamība nozīmē, ka modeļi saskan un prognoze ir uzticama; zema nozīmē, ka locekļi atšķiras un detaļas ir patiesi nenoteiktas – skatiet konusu augšā.",
+    "confidence.faqQ1": "Cik ticama ir prognoze pilsētai {city}?",
+    "confidence.faqA1": "Ticamība tuvākajām dienām pilsētā {city} pašlaik ir {level}: ansambļa locekļi dienas maksimumā ir izkliedēti aptuveni {spread} attālumā viens no otra. Augsta ticamība nozīmē, ka modeļi saskan un prognoze ir uzticama; zema nozīmē, ka locekļi atšķiras un detaļas ir patiesi nenoteiktas – skatiet konusu augšā.",
     "confidence.faqQ2": "Kas ir laikapstākļu ansamblis?",
     "confidence.faqA2": "Tā vietā, lai modeli palaistu vienreiz, ansamblis to palaiž daudzas reizes (šeit {count} locekļi) no nedaudz atšķirīgiem sākumpunktiem. Kad locekļi saskan, atmosfēra ir prognozējama; kad tie izkliedējas, mazās atšķirības strauji pieaug un prognoze ir nenoteikta. Izkliede starp locekļiem ir ticamības signāls.",
-    "confidence.faqQ3": "Kā tiek aprēķināta lietus varbūtība {city}?",
-    "confidence.faqA3": "Tas ir to ansambļa locekļu īpatsvars, kas dod lietainu dienu {city} – tātad 70 % varbūtība nozīmē, ka aptuveni 7 no 10 locekļiem dod lietu. Tas ir tiešs modeļu saskaņas mērs, nevis viena palaidiena jā vai nē, blakus parādot sagaidāmo nokrišņu mediānu."
+    "confidence.faqQ3": "Kā tiek aprēķināta lietus varbūtība pilsētai {city}?",
+    "confidence.faqA3": "Tas ir to ansambļa locekļu īpatsvars, kas dod lietainu dienu pilsētā {city} – tātad 70 % varbūtība nozīmē, ka aptuveni 7 no 10 locekļiem dod lietu. Tas ir tiešs modeļu saskaņas mērs, nevis viena palaidiena jā vai nē, blakus parādot sagaidāmo nokrišņu mediānu."
   },
   "et": {
     "confidence.metaTitle": "{city} prognoosi kindlus – ansambli hajuvus ja usaldusväärsus",
@@ -1202,9 +1202,9 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqA3": "És la proporció de membres de l'ensemble que produeixen un dia plujós a {city} — així, una probabilitat del 70 % significa que aproximadament 7 de cada 10 membres donen pluja. És una mesura directa de l'acord dels models en lloc del sí-o-no d'una única execució, amb la precipitació mediana esperada mostrada al costat."
   },
   "is": {
-    "confidence.metaTitle": "{city} spávissa – dreifing safnspár og áreiðanleiki",
-    "confidence.metaDesc": "Hversu áreiðanleg er spáin fyrir {city}, {country}? Dreifing safnspár, óvissukeila fyrir hita og líkur á úrkomu út frá samræmi líkana, dag frá degi.",
-    "confidence.h1": "Spávissa fyrir {city}, {country}",
+    "confidence.metaTitle": "{city}: spávissa – dreifing safnspár og áreiðanleiki",
+    "confidence.metaDesc": "Hversu áreiðanleg er spáin fyrir borgina {city} ({country})? Dreifing safnspár, óvissukeila fyrir hita og líkur á úrkomu út frá samræmi líkana, dag frá degi.",
+    "confidence.h1": "{city}, {country}: spávissa",
     "confidence.breadcrumb": "Spávissa",
     "confidence.hubMetaTitle": "Spávissa – dreifing safnspár, óvissukeila og áreiðanleiki",
     "confidence.hubMetaDesc": "Hversu áreiðanleg er spáin hvar sem er í heiminum? Dreifing Open-Meteo GEFS-safnspárinnar, óvissukeila fyrir hita og líkur á úrkomu út frá samræmi spástakanna, dag frá degi.",
@@ -1244,12 +1244,12 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.colRain": "Úrkomulíkur",
     "confidence.colConfidence": "Vissa",
     "confidence.source": "Dreifing safnspár, hitakeilan og líkur á úrkomu eru reiknuð út frá GEFS-safnspánni gegnum Open-Meteo – mörg samhliða spástök þar sem samræmi þeirra mælir spávissuna. Líkanaleiðsögn, uppfærð yfir daginn.",
-    "confidence.faqQ1": "Hversu áreiðanleg er spáin fyrir {city}?",
-    "confidence.faqA1": "Vissan fyrir næstu daga í {city} er núna {level}: spástökin dreifast um það bil {spread} hvert frá öðru í hámarkshita dagsins. Mikil vissa þýðir að líkönin eru sammála og spáin er traust; lítil þýðir að stökin greinir á og smáatriðin eru raunverulega óviss – lestu keiluna hér að ofan.",
+    "confidence.faqQ1": "Hversu áreiðanleg er spáin fyrir borgina {city}?",
+    "confidence.faqA1": "Vissan fyrir næstu daga í borginni {city} er núna {level}: spástökin dreifast um það bil {spread} hvert frá öðru í hámarkshita dagsins. Mikil vissa þýðir að líkönin eru sammála og spáin er traust; lítil þýðir að stökin greinir á og smáatriðin eru raunverulega óviss – lestu keiluna hér að ofan.",
     "confidence.faqQ2": "Hvað er veðursafnspá?",
     "confidence.faqA2": "Í stað þess að keyra líkanið einu sinni keyrir safnspá það mörgum sinnum (hér {count} stök) frá örlítið ólíkum upphafsstöðum. Þegar stökin eru sammála er lofthjúpurinn fyrirsjáanlegur; þegar þau dreifast vaxa litlir munir hratt og spáin er óviss. Dreifingin milli stakanna er vissumerkið.",
-    "confidence.faqQ3": "Hvernig eru líkur á úrkomu fyrir {city} reiknaðar?",
-    "confidence.faqA3": "Það er hlutfall spástaka sem gefa úrkomudag í {city} – þannig að 70 % líkur þýða að um það bil 7 af hverjum 10 stökum gefa úrkomu. Það er bein mæling á samræmi líkana frekar en já-eða-nei einnar keyrslu, ásamt væntanlegu miðgildi úrkomu sem sýnt er við hliðina."
+    "confidence.faqQ3": "Hvernig eru líkur á úrkomu fyrir borgina {city} reiknaðar?",
+    "confidence.faqA3": "Það er hlutfall spástaka sem gefa úrkomudag í borginni {city} – þannig að 70 % líkur þýða að um það bil 7 af hverjum 10 stökum gefa úrkomu. Það er bein mæling á samræmi líkana frekar en já-eða-nei einnar keyrslu, ásamt væntanlegu miðgildi úrkomu sem sýnt er við hliðina."
   },
   "tr": {
     "confidence.metaTitle": "{city} Tahmin Güvenilirliği – Küme Yayılımı ve Güvenilirlik",

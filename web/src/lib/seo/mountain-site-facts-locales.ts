@@ -96,8 +96,8 @@ export const MOUNTAIN_SITE_FACT_DATA: Record<string, MountainSiteFactDict> = {
   },
   pt: {
     freezingBelowGround: "Aqui o nível de congelação corre {gap} abaixo do solo, e não por cima dele: {city} fica dentro da camada de ar abaixo de zero e não debaixo dela. O que cair, cai já como neve à porta, e não há altitude nenhuma a que subir para encontrar o inverno.",
-    freezingNearGround: "O inverno começa {gap} acima da soleira da porta: é essa a distância a que o nível de congelação se encontra neste momento por cima de {city}, cerca de uma hora a pé. A questão de chuva ou neve decide-se logo na primeira banda de altitude acima, e não muito lá em cima.",
-    lapseSteep: "A coluna de ar sobre {city} arrefece {rate} por cada 1000 m, perto do ritmo a partir do qual o ar ascendente continua a subir por si só. Com um gradiente destes a nuvem forma-se com facilidade, e uma tarde pode virar mais depressa do que a previsão diária deixa supor.",
+    freezingNearGround: "O inverno começa {gap} acima da soleira da porta: é essa a distância a que o nível de congelação se encontra neste momento por cima deste local ({city}), cerca de uma hora a pé. A questão de chuva ou neve decide-se logo na primeira banda de altitude acima, e não muito lá em cima.",
+    lapseSteep: "{city}: a coluna de ar arrefece {rate} por cada 1000 m, perto do ritmo a partir do qual o ar ascendente continua a subir por si só. Com um gradiente destes a nuvem forma-se com facilidade, e uma tarde pode virar mais depressa do que a previsão diária deixa supor.",
     lapseCapped: "A coluna de ar está invulgarmente estável — apenas {rate} por cada 1000 m. O ar frio e a bruma acumulam-se no vale em vez de se misturarem, e um cume pode acabar o dia mais ameno do que o fundo do vale lá em baixo.",
     lapseInverted: "O perfil está invertido: quanto mais se sobe, MAIS QUENTE fica o ar — {rate} por cada 1000 m. O frio está acumulado no fundo do vale, pelo que as bandas de altitude se leem ao contrário enquanto a inversão térmica se mantiver.",
     windDecoupled: "O vento junto ao solo não é o vento que comanda o tempo: roda {veer}° entre a superfície e a primeira banda de altitude, onde sopra a {mult} vezes essa velocidade. O vale mantém a sua própria circulação por baixo do escoamento sinóptico.",
@@ -252,7 +252,7 @@ export const MOUNTAIN_SITE_FACT_DATA: Record<string, MountainSiteFactDict> = {
   },
   hr: {
     freezingBelowGround: "Nulta izoterma prolazi ispod tla – {gap} ispod njega. {city} stoga ne leži pod slojem s temperaturama ispod nule, nego u njemu: što pada, pada kao snijeg već pred vratima i nema visine na kojoj bi zimu tek trebalo tražiti.",
-    freezingNearGround: "Zima počinje {gap} iznad praga: toliko je nulta izoterma sada iznad {city}, otprilike sat hoda. Hoće li padati kiša ili snijeg, odlučuje se unutar jednog jedinog visinskog pojasa ispod nas, a ne negdje visoko iznad glave.",
+    freezingNearGround: "Zima počinje {gap} iznad praga: toliko je nulta izoterma sada iznad grada {city}, otprilike sat hoda. Hoće li padati kiša ili snijeg, odlučuje se unutar jednog jedinog visinskog pojasa ispod nas, a ne negdje visoko iznad glave.",
     lapseSteep: "{city} ima iznad sebe zračni stup koji se hladi za {rate} na 1000 m – blizu vrijednosti pri kojoj se podignuta čestica zraka nastavlja dizati sama od sebe. Uz takav profil naoblaka se lako razvija, a poslijepodne se zna preokrenuti brže nego što najavljuje dnevna prognoza.",
     lapseCapped: "Stup je neuobičajeno stabilan – temperaturni gradijent iznosi tek {rate} na 1000 m. Hladnoća i sumaglica umjesto miješanja sjedaju u dolinu, a vrh može završiti dan blaže nego dno pod njim.",
     lapseInverted: "Profil je obrnut: s visinom je TOPLIJE, a ne hladnije – i to za {rate} na 1000 m. Hladnoća leži pri dnu kao jezero hladnog zraka, pa se pojasevi ispod nas čitaju naopako sve dok se inverzija ne razbije.",
@@ -304,8 +304,8 @@ export const MOUNTAIN_SITE_FACT_DATA: Record<string, MountainSiteFactDict> = {
   },
   is: {
     freezingBelowGround: "Frostmarkshæðin liggur undir yfirborðinu hér – {gap} neðan við það. {city} er því inni í frostlaginu sjálfu en ekki undir því: úrkoman fellur sem snjór alveg niður að dyrum, og hér er engin hæð til að klífa í leit að vetri.",
-    freezingNearGround: "Veturinn byrjar {gap} ofan við þröskuldinn – svo hátt yfir {city} liggur frostmarkshæðin núna, sem svarar til um klukkustundar göngu upp í móti. Hvort úrkoman verður regn eða snjór ræðst innan næsta hæðarþreps fyrir ofan, ekki hátt uppi í lofthjúpnum.",
-    lapseSteep: "Loftsúlan yfir {city} kólnar um {rate} á hverja 1000 m, og hitafallandinn er þar með nálægt því marki þar sem lyft loft heldur áfram að stíga af sjálfu sér. Ský hlaðast auðveldlega upp við slíkar aðstæður og síðdegið getur snúist við hraðar en sólarhringsspáin gefur til kynna.",
+    freezingNearGround: "Veturinn byrjar {gap} ofan við þröskuldinn – svo hátt yfir borginni {city} liggur frostmarkshæðin núna, sem svarar til um klukkustundar göngu upp í móti. Hvort úrkoman verður regn eða snjór ræðst innan næsta hæðarþreps fyrir ofan, ekki hátt uppi í lofthjúpnum.",
+    lapseSteep: "Loftsúlan yfir borginni {city} kólnar um {rate} á hverja 1000 m, og hitafallandinn er þar með nálægt því marki þar sem lyft loft heldur áfram að stíga af sjálfu sér. Ský hlaðast auðveldlega upp við slíkar aðstæður og síðdegið getur snúist við hraðar en sólarhringsspáin gefur til kynna.",
     lapseCapped: "Lagskiptingin er óvenju stöðug – hitinn fellur aðeins um {rate} á hverja 1000 m. Kalt loft og mistur sitja eftir í dalnum í stað þess að blandast burt, og tindur getur endað daginn mildari en dalbotninn undir honum.",
     lapseInverted: "Hitasniðið er á hvolfi: það HLÝNAR með hæðinni í stað þess að kólna, um {rate} á hverja 1000 m. Kuldinn liggur kyrr neðst í dalnum, svo lesa verður hæðarþrepin hér fyrir neðan öfugt þar til hitahvörfin rofna.",
     windDecoupled: "Vindurinn við jörð er ekki sá sem stýrir veðrinu: hann snýst um {veer}° milli yfirborðs og fyrsta hæðarþreps ofar, þar sem hraðinn er {mult} sinnum meiri. Dalurinn heldur úti eigin hringrás undir ríkjandi vindstreymi.",
