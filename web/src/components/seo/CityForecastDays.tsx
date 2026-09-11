@@ -101,9 +101,9 @@ export function CityForecastDays({ days, labels, kmh, tag }: { days: DayDetail[]
               aria-label={`${d.dayLabel} — ${d.condLabel}. ${isOpen ? labels.close : labels.expand}`}
               className={`${AUFKLAPP_ZEILE} flex w-full flex-wrap items-center gap-x-2 gap-y-0.5 py-2 text-start sm:flex-nowrap sm:gap-3`}
             >
-              <span className="w-16 shrink-0 text-ink-soft sm:w-24">{d.dayLabel}</span>
+              <span className="w-24 shrink-0 whitespace-nowrap font-medium text-ink-soft">{d.dayLabel}</span>
               <AnimatedWeatherIcon code={d.weatherCode} isDay temp={d.tempMax} windSpeed={d.windMax} label={d.condLabel} className="size-7 shrink-0" />
-              <span className="order-last w-full truncate ps-[4.5rem] text-xs text-ink-dim sm:order-none sm:w-auto sm:min-w-0 sm:flex-1 sm:ps-0 sm:text-sm">{d.condLabel}</span>
+              <span className="order-last w-full truncate ps-[6.5rem] text-xs text-ink-dim sm:order-none sm:w-auto sm:min-w-0 sm:flex-1 sm:ps-0 sm:text-sm">{d.condLabel}</span>
               <span className="hidden items-center gap-1 tnum text-xs text-ink-dim sm:flex">
                 <Wind className="size-3 shrink-0" aria-hidden="true" />
                 {fmtNum(round(d.windMin), tag)}–{fmtNum(round(d.windMax), tag)} {kmh}

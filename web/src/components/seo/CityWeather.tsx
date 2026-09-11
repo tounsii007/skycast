@@ -976,7 +976,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 tag={bcp}
               />
             </section>
-            <section className="rounded-3xl glass p-5" aria-label={t.forecast16}>
+            <section className="rounded-3xl glass px-5 pb-5 pt-2" aria-label={t.forecast16}>
               <CityForecastDays days={days14} labels={dayLabels} kmh={kmh} tag={bcp} />
             </section>
           </>
