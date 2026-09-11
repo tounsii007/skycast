@@ -2,6 +2,7 @@
 
 import { Sparkline } from "@/components/ui/Sparkline";
 import { useLocale } from "@/lib/i18n";
+import { ACCENTS, BRAND } from "@/lib/colors";
 import { fmtZoned } from "@/lib/units";
 
 interface Props {
@@ -21,7 +22,7 @@ interface Props {
  *  page — hydrated from the server's forecast so the static SEO page also gives
  *  visitors a real, scrubbable chart. Hours render in the city's local time. */
 export function CityHourly({ times, temps, timezone, ariaLabel, peakRain }: Props) {
-  const { tag } = useLocale();
+  const { t, tag } = useLocale();
   // Each hour in the CITY's local time. A raw slice would show UTC on the met.no
   // fallback (its strings end in "Z"); fmtZoned converts using the city zone, so
   // both the axis ticks and the scrub tooltip read e.g. "20:00", never "…18:00Z".
@@ -35,14 +36,30 @@ export function CityHourly({ times, temps, timezone, ariaLabel, peakRain }: Prop
         values={temps}
         interactive
         zeroBaseline={false}
-        height={96}
+        // Taller than the old 96 px by the two label bands the extremes reserve, so the curve
+        // itself keeps its height.
+        height={124}
         strokeWidth={2.5}
         ariaLabel={ariaLabel}
         formatValue={(n) => `${Math.round(n)} °C`}
         tip={(i) => ({ label: local[i], value: `${Math.round(temps[i])} °C` })}
+        // Tiefst- und Hoechstwert stehen immer im Diagramm, nicht erst beim Darueberfahren — auf
+        // dem Telefon gibt es kein Darueberfahren, und die Spanne ist das, was man hier sucht.
+        // Die Kurzwoerter sind dieselben, die die Wetterstatistik schon fuehrt (Max./Min.,
+        // 最高/最低 …), also in allen Sprachen bereits uebersetzt.
+        extremes={{
+          format: (n) => `${Math.round(n)} °C`,
+          highLabel: t("chart.high"),
+          lowLabel: t("chart.low"),
+          highColor: ACCENTS.warn,
+          lowColor: BRAND,
+        }}
         className="w-full"
       />
-      <div className="mt-1.5 flex justify-between text-[10px] tabular-nums text-ink-dim">
+      {/* dir="ltr": the curve above is an SVG and always runs left-to-right in time. Without
+          this, an ar/fa page mirrored the flex row, so 06:00 sat on the right under the curve's
+          last hour — and the Max. marker read as "22:00" when the peak was at 11:00. */}
+      <div dir="ltr" className="mt-1.5 flex justify-between text-[10px] tabular-nums text-ink-dim">
         {ticks.map((i) => (
           <span key={i}>{local[i]}</span>
         ))}

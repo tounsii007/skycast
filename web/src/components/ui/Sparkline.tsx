@@ -55,7 +55,22 @@ interface Props {
   /** Accessible name; when set (with `interactive`) the curve becomes a
    *  focusable role="img" scrubbable with the arrow keys. */
   ariaLabel?: string;
+  /** Always-visible markers on the series' lowest and highest point, each with its value
+   *  written next to it — so the range reads without hovering. Opt-in: the plot reserves a
+   *  label band above and below the curve only when this is set, so every other chart keeps
+   *  its exact current shape. Pass the ALREADY-LOCALIZED short words ("Max." / "Min.",
+   *  "最高" / "最低" …); the component adds no text of its own. */
+  extremes?: {
+    format: (n: number) => string;
+    highLabel?: string;
+    lowLabel?: string;
+    highColor?: string;
+    lowColor?: string;
+  };
 }
+
+/** Vertical room kept free above and below the curve for the extremes' value labels. */
+const EXTREME_BAND = 18;
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
@@ -81,6 +96,7 @@ export function Sparkline({
   tip,
   ariaLabel,
   overlaySeries,
+  extremes,
 }: Props) {
   const reduce = useReducedMotion() ?? false;
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -106,6 +122,9 @@ export function Sparkline({
   // is the hot path (a pointer move sets `hover`/`anchor` and would otherwise
   // re-run Math.min/max + two d3 path generators each frame). Keyed on the inputs
   // that actually change the shape; `hover`/`anchor` are intentionally excluded.
+  // Keyed on WHETHER extremes are shown, not on the object: callers pass it inline, and a new
+  // object every render would re-run this memo on every scrub move — the hot path it exists for.
+  const hasExtremes = !!extremes;
   const geom = useMemo(() => {
     if (!values.length) return null;
     const dataMin = Math.min(...values);
@@ -114,11 +133,14 @@ export function Sparkline({
     const max = dataMax;
     const span = max - min || 1;
     const pad = strokeWidth + 2;
+    // Vertical padding: the stroke margin, plus a label band top and bottom when the extremes
+    // are marked — the high's value sits above its point, the low's below, both inside the box.
+    const padY = hasExtremes ? pad + EXTREME_BAND : pad;
     const stepX = (w - pad * 2) / (values.length - 1 || 1);
 
     const pts: [number, number][] = values.map((v, i) => [
       pad + i * stepX,
-      pad + (1 - (v - min) / span) * (height - pad * 2),
+      padY + (1 - (v - min) / span) * (height - padY * 2),
     ]);
 
     // Optional second series on its OWN y-scale (independent magnitude), so two
@@ -131,7 +153,7 @@ export function Sparkline({
             const oMin = zeroBaseline ? Math.min(0, oMin0) : oMin0;
             const oSpan = oMax - oMin || 1;
             return overlaySeries.values.map(
-              (v, i) => [pad + i * stepX, pad + (1 - (v - oMin) / oSpan) * (height - pad * 2)] as [number, number],
+              (v, i) => [pad + i * stepX, padY + (1 - (v - oMin) / oSpan) * (height - padY * 2)] as [number, number],
             );
           })()
         : null;
@@ -146,9 +168,15 @@ export function Sparkline({
     const ovLine = ovPts ? (lineGen(ovPts) ?? "") : "";
 
     // Shared y-mapping (value → pixel) so reference overlays line up with the curve.
-    const yOf = (v: number) => clamp(pad + (1 - (v - min) / span) * (height - pad * 2), 0, height);
+    const yOf = (v: number) => clamp(padY + (1 - (v - min) / span) * (height - padY * 2), 0, height);
+
+    // First occurrence of each extreme. A flat series has no range to point at, so none.
+    const iMax = values.indexOf(dataMax);
+    const iMin = values.indexOf(dataMin);
+    const ext = hasExtremes && dataMax !== dataMin ? { iMax, iMin } : null;
 
     return {
+      ext,
       pts,
       ovPts,
       line,
@@ -159,10 +187,17 @@ export function Sparkline({
       leftPct: (i: number) => `${(pts[i][0] / w) * 100}%`,
       topPx: (i: number) => `${pts[i][1]}px`,
     };
-  }, [values, overlaySeries, height, w, zeroBaseline, strokeWidth]);
+  }, [values, overlaySeries, height, w, zeroBaseline, strokeWidth, hasExtremes]);
 
   if (!geom) return null;
-  const { pts, ovPts, line, area, ovLine, yOf, pad, leftPct, topPx } = geom;
+  const { ext, pts, ovPts, line, area, ovLine, yOf, pad, leftPct, topPx } = geom;
+
+  /** Keep an extreme's label inside the chart at the two ends: centred on its point in the
+   *  middle, left-aligned near the left edge, right-aligned near the right one. */
+  const alignX = (i: number) => {
+    const f = pts[i][0] / w;
+    return f < 0.12 ? "-8%" : f > 0.88 ? "-92%" : "-50%";
+  };
 
   const id = `sp-${color.replace(/[^a-z0-9]/gi, "")}`;
   const animated = animate && !reduce;
@@ -342,6 +377,35 @@ export function Sparkline({
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: animated ? 0.95 : 0, duration: 0.4, ease: EASE }}
         />
+      )}
+
+      {/* Always-on extremes: a dot on the highest and the lowest point, each with its value. */}
+      {ext && extremes && (
+        <>
+          {([
+            { i: ext.iMax, word: extremes.highLabel, c: extremes.highColor ?? "#ff9f43", above: true },
+            { i: ext.iMin, word: extremes.lowLabel, c: extremes.lowColor ?? color, above: false },
+          ] as const).map(({ i, word, c, above }) => (
+            <span key={above ? "max" : "min"} aria-hidden="true">
+              <span
+                className="pointer-events-none absolute size-2 rounded-full ring-2 ring-white/80"
+                style={{ left: leftPct(i), top: topPx(i), translate: "-50% -50%", background: c }}
+              />
+              <span
+                className="pointer-events-none absolute whitespace-nowrap text-[11px] font-semibold tabular-nums leading-none"
+                style={{
+                  left: leftPct(i),
+                  top: topPx(i),
+                  translate: `${alignX(i)} ${above ? "calc(-100% - 7px)" : "7px"}`,
+                  color: c,
+                }}
+              >
+                {word ? <span className="font-medium opacity-80">{word} </span> : null}
+                {extremes.format(values[i])}
+              </span>
+            </span>
+          ))}
+        </>
       )}
 
       {/* Crosshair tracking dot while scrubbing. */}

@@ -27,6 +27,21 @@ const EASE = [0.2, 0.8, 0.2, 1] as const;
 const NASS = ["rain", "drizzle", "thunder"];
 
 /**
+ * Wie viele Tage die Wetterstatistik zeigt: heute und die drei folgenden.
+ *
+ * Die Karte zeigte bisher das ganze Vorhersagefenster, also sechzehn Tage. Wer auf der
+ * Uebersicht oder der Wetterseite nach Temperatur, Regen oder Wind der naechsten Tage schaut,
+ * plant aber die naechsten Tage, nicht die uebernaechste Woche — und die hinteren Tage eines
+ * Sechzehn-Tage-Laufs sind die unsichersten. Die volle Reichweite hat ihre eigene Ansicht
+ * (/forecast, 16-Tage-Liste); hier stehen nur die Tage, fuer die man die Werte auch nimmt.
+ *
+ * Das Label ("Wetterstatistik · 4 Tage") liest die Zahl aus der Laenge der GEZEIGTEN Tage und
+ * waehlt die Pluralform pro Sprache ueber Intl.PluralRules — es passt sich also mit dieser
+ * Konstante an, in allen 34 Sprachen, ohne eigenen Schluessel.
+ */
+export const STATS_DAYS = 4;
+
+/**
  * Mit welcher Ansicht die Wetterstatistik aufgeht.
  *
  * In Palermo im Juli ist die Temperatur die Geschichte; in Bergen im November ist sie es
@@ -34,7 +49,7 @@ const NASS = ["rain", "drizzle", "thunder"];
  * genau dort mit der falschen Kurve, wo die andere etwas zu sagen hat.
  *
  * NASS heisst: die MEHRHEIT der Tage im Fenster traegt einen Regen-, Niesel- oder
- * Gewitter-Code. Ein einzelner Schauer in sechzehn Tagen macht keinen Regenort.
+ * Gewitter-Code. Ein einzelner Schauer in vier Tagen macht keinen Regenort.
  *
  * KALT heisst: das Mittel der Tageshoechstwerte faellt unter die unterste Temperaturstufe
  * dieser App (8 °C, aus fact-levels — dieselbe Kante, an der ihre Kacheln von "kalt" auf
@@ -74,7 +89,10 @@ export function StatsChart() {
     ? {}
     : { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.6, ease: EASE } };
 
-  const days = forecast?.daily;
+  // Nur die ersten STATS_DAYS Tage. Memoisiert, weil slice() sonst bei JEDEM Render ein neues
+  // Array liefert und damit die Geometrie-Memo unten jedes Mal neu rechnen liesse.
+  const allDays = forecast?.daily;
+  const days = useMemo(() => allDays?.slice(0, STATS_DAYS), [allDays]);
   const tab = gewaehlt ?? defaultStatsTab(days);
 
   // All per-tab SVG path geometry + accessibility text derives purely from
@@ -101,8 +119,13 @@ export function StatsChart() {
     const innerW = W - padX * 2;
     const innerH = H - padTop - padBottom;
     const plotBottom = padTop + innerH;
-    const x = (i: number) => padX + (i / (days.length - 1 || 1)) * innerW;
-    // With up to 15 points, per-point value labels collide. Thin them so only
+    // Every day owns one equal-width column and sits at its CENTRE. The old mapping put the first
+    // and last day ON the plot edge, which is fine for sixteen thin bars but with four days makes
+    // each bar ~120 px wide, half of it hanging outside the card on both ends. Column centres keep
+    // bars, line points, value labels and weekday ticks all inside the plot at any day count.
+    const band = innerW / (days.length || 1);
+    const x = (i: number) => padX + (i + 0.5) * band;
+    // With many points, per-point value labels collide. Thin them so only
     // every Nth point (plus the last) carries a label — keeps the chart readable.
     const step = days.length > 10 ? 3 : days.length > 6 ? 2 : 1;
     const labelled = (i: number) => i % step === 0 || i === days.length - 1;
@@ -187,7 +210,8 @@ export function StatsChart() {
       temp = { area, lineMax, lineMin, maxV, minV, yMax, yMin };
     } else if (tab === "precip") {
       const vals = days.map((d) => (d.precipitationProbability > 0 ? d.precipitationProbability : popForCode(d.weatherCode)));
-      const bw = innerW / days.length - 8;
+      // Capped so four columns read as bars, not as slabs filling the card.
+      const bw = Math.min(band - 8, 44);
       const heights = vals.map((v) => (v / 100) * innerH);
       precip = { vals, bw, heights };
     } else {
@@ -199,14 +223,14 @@ export function StatsChart() {
       wind = { vals, line, ys };
     }
 
-    return { W, H, padX, padTop, plotBottom, innerW, innerH, x, labelled, labels, spdUnit, degUnit, svgLabel, srRows, tips, temp, precip, wind };
+    return { W, H, padX, padTop, plotBottom, innerW, innerH, band, x, labelled, labels, spdUnit, degUnit, svgLabel, srRows, tips, temp, precip, wind };
   }, [days, units, tab, tag, t]);
 
-  if (loading || !forecast || !geom) {
+  if (loading || !forecast || !geom || !days) {
     return <Skeleton className="h-[290px] rounded-3xl glass" />;
   }
 
-  const { W, H, padX, padTop, plotBottom, innerW, innerH, x, labelled, labels, svgLabel, srRows, tips } = geom;
+  const { W, H, padX, padTop, plotBottom, innerW, innerH, band, x, labelled, labels, svgLabel, srRows, tips } = geom;
 
   // Pluralized, native-digit "Weather statistics · N day(s)" header.
   // `sec.statsRange` carries the full CLDR plural forms (one|other, plus
@@ -214,8 +238,9 @@ export function StatsChart() {
   // through Intl.PluralRules to pick the grammatically-correct category for
   // `days.length`, then render {n} in the locale's native digits (Arabic-Indic
   // in ar/fa). The category selection drives the noun inflection — "1 day" vs
-  // "3 days", "1 Tag" vs "16 Tage", ru/pl few/many, ar's full set.
-  const rangeLabel = pluralFrom(tag, forecast.daily.length, t("sec.statsRange"), (n) => fmtNum(n, tag));
+  // "4 days", "1 Tag" vs "4 Tage", ru/pl few/many, ar's full set. The count is
+  // the number of days SHOWN, not the length of the forecast behind it.
+  const rangeLabel = pluralFrom(tag, days.length, t("sec.statsRange"), (n) => fmtNum(n, tag));
 
   const tabs = [
     { key: "temp" as Tab, label: t("chart.temp") },
@@ -227,7 +252,6 @@ export function StatsChart() {
   // render → satisfies the react-hooks/purity gate). x(i) is in the 0..W viewBox;
   // map to pixels via the rendered width — the SAME proportional mapping the
   // viewBox uses horizontally (preserveAspectRatio="none" only scales, never crops).
-  const N = forecast.daily.length;
   const showTip = (i: number) => {
     const el = wrapRef.current;
     if (!el) return;
@@ -373,16 +397,15 @@ export function StatsChart() {
         {/* Invisible per-day hover columns → drive the shared portal tooltip. fill="transparent"
             (NOT "none") is pointer-hittable in SVG; they paint last so they capture the plot.
             The chip renders in a body portal (ChartTip) so the card never clips it. */}
-        {forecast.daily.map((_, i) => {
-          const half = N > 1 ? innerW / (N - 1) / 2 : innerW / 2;
-          const left = i === 0 ? padX : x(i) - half;
-          const right = i === N - 1 ? padX + innerW : x(i) + half;
+        {days.map((_, i) => {
+          // One hover column per day: exactly that day's own band.
+          const left = padX + i * band;
           return (
             <rect
               key={`hit${i}`}
               x={left}
               y={padTop}
-              width={Math.max(0, right - left)}
+              width={band}
               height={innerH}
               fill="transparent"
               onPointerEnter={() => showTip(i)}

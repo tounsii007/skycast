@@ -43,4 +43,34 @@ describe("Sparkline", () => {
     const scrub = render(<Sparkline values={[1, 2, 3]} interactive />);
     expect(scrub.container.querySelector(".cursor-crosshair")).not.toBeNull();
   });
+
+  describe("extremes (always-on min / max)", () => {
+    const ext = { format: (n: number) => `${n} °C`, highLabel: "Max.", lowLabel: "Min." };
+    const texts = (c: HTMLElement) => [...c.querySelectorAll("span.whitespace-nowrap")].map((s) => s.textContent);
+
+    it("writes the highest and the lowest value into the chart, with the given words", () => {
+      const { container } = render(<Sparkline values={[24, 27, 29, 26, 22, 23]} extremes={ext} />);
+      expect(texts(container)).toEqual(["Max. 29 °C", "Min. 22 °C"]);
+    });
+
+    it("marks the FIRST occurrence when an extreme repeats", () => {
+      const { container } = render(<Sparkline values={[5, 9, 9, 1, 1]} extremes={ext} />);
+      expect(texts(container)).toEqual(["Max. 9 °C", "Min. 1 °C"]);
+    });
+
+    it("shows no extremes for a flat series — there is no range to point at", () => {
+      const { container } = render(<Sparkline values={[18, 18, 18]} extremes={ext} />);
+      expect(texts(container)).toEqual([]);
+    });
+
+    it("adds nothing when the prop is absent, so the other charts keep their exact shape", () => {
+      const plain = render(<Sparkline values={[1, 5, 3]} height={100} />);
+      const withExt = render(<Sparkline values={[1, 5, 3]} height={100} extremes={ext} />);
+      expect(texts(plain.container)).toEqual([]);
+      // Without extremes the curve reaches close to the top edge; with them it keeps a label band.
+      const peakY = (c: HTMLElement) => Math.min(...(d(c.querySelector("path[fill='none']")).match(/[\d.]+,[\d.]+/g) ?? []).map((p) => Number(p.split(",")[1])));
+      expect(peakY(plain.container)).toBeLessThan(10);
+      expect(peakY(withExt.container)).toBeGreaterThan(18);
+    });
+  });
 });

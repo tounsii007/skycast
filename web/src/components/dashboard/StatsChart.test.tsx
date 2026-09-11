@@ -162,6 +162,24 @@ describe("StatsChart", () => {
     expect(within(table).getByText("22 km/h")).toBeInTheDocument();
   });
 
+  it("shows only the first four days of a sixteen-day forecast, and says so in the label", () => {
+    // Sixteen consecutive days, as the real forecast delivers them.
+    const sixteen = Array.from({ length: 16 }, (_, i) => ({
+      ...FIXTURE.daily[i % 3],
+      date: `2026-06-${String(4 + i).padStart(2, "0")}`,
+      tempMax: 20 + i,
+      tempMin: 10 + i,
+    }));
+    forecastState = { forecast: { ...FIXTURE, daily: sixteen }, loading: false };
+    renderChart();
+    // The header counts the days SHOWN, not the forecast behind them.
+    expect(screen.getByText("Weather statistics · 4 days")).toBeInTheDocument();
+    // The screen-reader table carries one row per shown day — four, not sixteen.
+    expect(within(screen.getByRole("table")).getAllByRole("row")).toHaveLength(4);
+    // And the trend summary only spans those four: highs 20..23, lows 10..13.
+    expect(screen.getByRole("img")).toHaveAttribute("aria-label", "Temperature: High 23°C, Low 10°C");
+  });
+
   it("falls back to the skeleton while loading (no geometry computed)", () => {
     forecastState = { forecast: null, loading: true };
     renderChart();
