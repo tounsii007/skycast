@@ -38,15 +38,13 @@ export type SuggestCity = readonly [name: string, countryCode: string];
  * bare slug happens to hit.
  */
 export const CONTINENT_CITIES: Record<Continent, readonly SuggestCity[]> = {
-  // The list CompareView shipped, unchanged — it was right for European pairs all along.
+  // Western Europe plus Switzerland and Great Britain only, in a FIXED order (see CONTINENT_TOP):
+  // the six leading entries are what a European pair shows. The 33-capital wall (Reykjavik to
+  // Kyiv) was cut on request (11.09.2026). Vienna and Luxembourg are reserves — they move up when
+  // a leading city is one of the compared pair or already sits in the country block.
   Europe: [
-    ["Paris", "FR"], ["London", "GB"], ["Berlin", "DE"], ["Madrid", "ES"], ["Rome", "IT"],
-    ["Amsterdam", "NL"], ["Vienna", "AT"], ["Lisbon", "PT"], ["Prague", "CZ"], ["Barcelona", "ES"],
-    ["Copenhagen", "DK"], ["Athens", "GR"], ["Brussels", "BE"], ["Dublin", "IE"], ["Stockholm", "SE"],
-    ["Oslo", "NO"], ["Helsinki", "FI"], ["Warsaw", "PL"], ["Budapest", "HU"], ["Bucharest", "RO"],
-    ["Bern", "CH"], ["Luxembourg", "LU"], ["Valletta", "MT"], ["Nicosia", "CY"], ["Bratislava", "SK"],
-    ["Ljubljana", "SI"], ["Zagreb", "HR"], ["Reykjavik", "IS"], ["Tallinn", "EE"], ["Riga", "LV"],
-    ["Vilnius", "LT"], ["Moscow", "RU"], ["Kyiv", "UA"],
+    ["Paris", "FR"], ["London", "GB"], ["Berlin", "DE"], ["Amsterdam", "NL"], ["Bern", "CH"],
+    ["Brussels", "BE"], ["Vienna", "AT"], ["Luxembourg", "LU"],
   ],
   Africa: [
     ["Cairo", "EG"], ["Lagos", "NG"], ["Nairobi", "KE"], ["Johannesburg", "ZA"], ["Cape Town", "ZA"],
@@ -105,6 +103,10 @@ export const CONTINENT_CITIES: Record<Continent, readonly SuggestCity[]> = {
     ["Seoul", "KR"], ["Shanghai", "CN"], ["Auckland", "NZ"], ["Nairobi", "KE"], ["Lisbon", "PT"],
   ],
 };
+
+/** Continents whose pool is a curated top list: shown in pool order (no rotation), capped at
+ *  this many pills. Every other continent rotates through its pool with ringPick. */
+export const CONTINENT_TOP: Partial<Record<Continent, number>> = { Europe: 6 };
 
 /** The heading for `continent`, read out of the caller's dictionary. The seven phrases per
  *  language live in i18n-extra (COMPARE_CONT_EXTRA) so the table stays off the client. */

@@ -373,14 +373,9 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       {/* Evergreen comparison geometry — distance, latitude gap, hemisphere and the seasonal
           swing that follows from them — followed by what the two climate normals say about each
-          other. Server-rendered, so both are in the crawlable HTML: the CompareView below is a
-          client component whose SSR output is mostly chrome. */}
-      {(compareGeometry || climateStory) && (
-        <p className="mb-4 px-1 text-[13px] leading-relaxed text-ink-soft">
-          {[compareGeometry, climateStory].filter(Boolean).join(" ")}
-        </p>
-      )}
-      <CompareView a={mkSide(a, ba, sa, parentOf(a, ra))} b={mkSide(b, bb, sb, parentOf(b, rb))} countryCities={countryCities} lang={viewLang} holidayPool={holidayPool} holidayInitial={holidayInitial} monthly={monthly} />
+          other. Computed here on the server and handed to CompareView, which renders it as the
+          prose card right before the FAQ (it used to open the page, above the breadcrumb). */}
+      <CompareView a={mkSide(a, ba, sa, parentOf(a, ra))} b={mkSide(b, bb, sb, parentOf(b, rb))} countryCities={countryCities} lang={viewLang} holidayPool={holidayPool} holidayInitial={holidayInitial} monthly={monthly} prose={[compareGeometry, climateStory]} />
       <FreshnessNote lang={inLanguage} />
     </>
     </AdsAllowedProvider>

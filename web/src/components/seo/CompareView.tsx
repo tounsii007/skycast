@@ -33,10 +33,11 @@ import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { Flag } from "@/components/ui/Flag";
 import { HolidayCompareStrip } from "@/components/seo/HolidayCompareStrip";
 import { continentOf, type Continent } from "@/lib/continents";
-import { CONTINENT_CITIES, continentHeading, pairSeed, ringPick } from "@/lib/seo/compare-continent-suggest";
+import { CONTINENT_CITIES, CONTINENT_TOP, continentHeading, pairSeed, ringPick } from "@/lib/seo/compare-continent-suggest";
 import type { HolidayComparePair } from "@/lib/seo/compare-pairs";
 import type { GeoPlace } from "@/lib/types";
 import { FaqList } from "@/components/seo/FaqList";
+import { ViewProse } from "@/components/seo/ViewProse";
 
 export interface CompareSide {
   name: string;
@@ -136,7 +137,7 @@ const SHARE_I18N: Record<string, { share: string; copied: string }> = {
 };
 
 export type CompareMonthly = { aTemp: (number | null)[]; aPrecip: (number | null)[]; bTemp: (number | null)[]; bPrecip: (number | null)[] };
-export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], holidayInitial = [], monthly = null }: { a: CompareSide; b: CompareSide; countryCities?: Array<[string, string]>; lang?: string; holidayPool?: HolidayComparePair[]; holidayInitial?: HolidayComparePair[]; monthly?: CompareMonthly | null }) {
+export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], holidayInitial = [], monthly = null, prose = [] }: { a: CompareSide; b: CompareSide; countryCities?: Array<[string, string]>; lang?: string; holidayPool?: HolidayComparePair[]; holidayInitial?: HolidayComparePair[]; monthly?: CompareMonthly | null; prose?: Array<string | null> }) {
   // On the /<lang>/ SEO twin a `lang` is forced so the comparison SSRs in that language
   // (labels, verdict, table, FAQ) — matching the localized metadata + JSON-LD — instead of
   // the client-locale default. `tstr(lang, …)` is the one language-explicit lookup that
@@ -565,10 +566,13 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
               const heading = continentHeading(t, cont);
               // Over-draw, then trim: `pill` drops the two compared cities and anything the
               // country block already showed, so a plain slice would come back short.
-              const pills = ringPick(CONTINENT_CITIES[cont], perBlock + 6, seed + i * 7919)
+              // A curated top list (Europe) keeps its order and its own cap instead of rotating.
+              const top = CONTINENT_TOP[cont];
+              const drawn = top ? CONTINENT_CITIES[cont] : ringPick(CONTINENT_CITIES[cont], perBlock + 6, seed + i * 7919);
+              const pills = drawn
                 .map(([n, c]) => pill(n, c, true))
                 .filter(Boolean)
-                .slice(0, perBlock);
+                .slice(0, top ?? perBlock);
               if (pills.length === 0) return null;
               return (
                 <section key={cont} className="rounded-3xl glass p-5" aria-label={heading}>
@@ -594,6 +598,10 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
           before the FAQ + a mobile banner right after it. */}
       <AdInArticle />
       <AdMobileBanner />
+
+      {/* The pair's geometry + climate prose, from the server — moved from above the breadcrumb
+          to here, next to the questions, like the other secondary views (v1.26.17). */}
+      <ViewProse paragraphs={prose} />
 
       <FaqList faqs={faqs} lang={code} />
     </div>

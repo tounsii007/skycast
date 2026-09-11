@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { CONTINENT_CITIES, continentHeading, pairSeed, ringPick } from "./compare-continent-suggest";
+import { CONTINENT_CITIES, CONTINENT_TOP, continentHeading, pairSeed, ringPick } from "./compare-continent-suggest";
 import { tstr } from "@/lib/i18n-server";
 import { continentOf, type Continent } from "@/lib/continents";
 import { TRANSLATION_LANGS } from "./i18n-seo";
@@ -14,9 +14,21 @@ const CONTINENTS: Continent[] = ["Europe", "Africa", "N.America", "S.America", "
 describe("compare continent suggestions", () => {
   it("ships a pool for every continent, big enough to rotate", () => {
     for (const c of CONTINENTS) {
+      if (CONTINENT_TOP[c]) continue; // curated top list, shown in fixed order
       // 30 is the widest block the view renders; a pool at or below that could never rotate.
       expect(CONTINENT_CITIES[c].length, `${c} pool`).toBeGreaterThan(24);
     }
+  });
+
+  it("keeps Europe to Western Europe plus CH and GB, six shown with reserves behind them", () => {
+    // Requested 11.09.2026: no Nordic, Eastern, Southern or Baltic capitals any more.
+    const WEST = new Set(["FR", "GB", "DE", "NL", "CH", "BE", "AT", "LU"]);
+    const pool = CONTINENT_CITIES.Europe;
+    expect(pool.filter(([, cc]) => !WEST.has(cc))).toEqual([]);
+    expect(CONTINENT_TOP.Europe).toBe(6);
+    expect(pool.slice(0, 6).map(([, cc]) => cc)).toEqual(expect.arrayContaining(["CH", "GB"]));
+    // Enough reserves that dropping the compared pair still leaves six pills.
+    expect(pool.length).toBeGreaterThanOrEqual(8);
   });
 
   it("files every city under the continent of its own country", () => {
@@ -93,7 +105,7 @@ describe("compare continent suggestions", () => {
   });
 
   it("rotates the window per pair but stays stable for one pair", () => {
-    const pool = CONTINENT_CITIES.Europe;
+    const pool = CONTINENT_CITIES.Africa;
     const a = ringPick(pool, 10, pairSeed("germany_berlin", "spain_palma"));
     const b = ringPick(pool, 10, pairSeed("germany_berlin", "spain_palma"));
     const c = ringPick(pool, 10, pairSeed("france_paris", "italy_rome"));
