@@ -620,7 +620,7 @@
     "label": "Brasil",
     "metaTitle": "Geada no Brasil — as noites mais frias em direto",
     "metaDesc": "Ranking de geada em direto para o Brasil: onde a mínima desta noite cai mais, pelos estados do Sul e pelo cinturão cafeeiro, atualizado de hora em hora.",
-    "leadCity": "{city} tem neste momento a noite mais fria do Brasil, com mínima de {value} °C. Geada aqui é tanto um evento económico como meteorológico: o ar frio empurrado da Patagónia atrás de uma frente alcança o cinturão cafeeiro do Paraná, de São Paulo e de Minas Gerais, e uma geada forte já mexeu mais de uma vez com o preço mundial do café. {count} cidades, atualizado de hora em hora.",
+    "leadCity": "{city} tem neste momento a noite mais fria do Brasil, com mínima de {value} °C. Geada aqui é tanto um evento económico como meteorológico: o ar frio empurrado da Patagónia atrás de uma frente alcança o cinturão cafeeiro do Paraná, de São Paulo e de Minas Gerais, e uma geada forte já mexeu mais de uma vez com o preço mundial do café. {count} cidades, atualizadas de hora em hora.",
     "leadEmpty": "O Brasil é um país tropical com problema de geada: o planalto do Sul fica alto o bastante, e longe o bastante do equador, para que uma frente fria do sul leve o cinturão cafeeiro abaixo de zero. Assim que chegarem os dados, o ranking ordena Curitiba, Porto Alegre, São Paulo, Belo Horizonte e outras pela mínima da noite."
   },
   "frost-france": {
@@ -628,7 +628,7 @@
     "label": "França",
     "metaTitle": "Geada em França — as noites mais frias em direto",
     "metaDesc": "Ranking de geada em direto para França: onde a mínima desta noite desce mais, dos vales do leste às vinhas, atualizado de hora a hora.",
-    "leadCity": "{city} tem neste momento a noite mais fria de França, com mínima de {value} °C. O que aqui mais pesa é a geada tardia: uma noite de abril abaixo de zero, depois de a vinha ter abrolhado, custa mais do que um inverno inteiro de geadas fortes — por isso os viticultores acendem velas entre as linhas quando se anuncia uma noite limpa e sem vento. {count} cidades, atualizado de hora a hora.",
+    "leadCity": "{city} tem neste momento a noite mais fria de França, com mínima de {value} °C. O que aqui mais pesa é a geada tardia: uma noite de abril abaixo de zero, depois de a vinha ter abrolhado, custa mais do que um inverno inteiro de geadas fortes — por isso os viticultores acendem velas entre as linhas quando se anuncia uma noite limpa e sem vento. {count} cidades, atualizadas de hora a hora.",
     "leadEmpty": "Uma geada francesa julga-se pela data, não pela intensidade. Janeiro abaixo de zero é banal; a mesma leitura em abril, depois do abrolhamento, é a diferença entre uma colheita e uma perda total. Assim que chegarem os dados, o ranking ordena Paris, Lyon, Estrasburgo, Clermont-Ferrand e outras pela mínima da noite."
   },
   "frost-germany": {
@@ -660,7 +660,7 @@
     "label": "Espanha",
     "metaTitle": "Geada em Espanha — as noites mais frias em direto",
     "metaDesc": "Ranking de geada em direto para Espanha: onde a mínima desta noite desce mais, da Meseta ao litoral, atualizado de hora a hora.",
-    "leadCity": "{city} tem neste momento a noite mais fria de Espanha, com mínima de {value} °C. O frio espanhol é questão de altitude, não de latitude: a Meseta que ocupa o centro do país está a seiscentos ou setecentos metros e, numa noite de inverno limpa e sem vento, irradia o seu calor diretamente para o espaço, enquanto o litoral, no mesmo paralelo, mal desce. {count} cidades, atualizado de hora a hora.",
+    "leadCity": "{city} tem neste momento a noite mais fria de Espanha, com mínima de {value} °C. O frio espanhol é questão de altitude, não de latitude: a Meseta que ocupa o centro do país está a seiscentos ou setecentos metros e, numa noite de inverno limpa e sem vento, irradia o seu calor diretamente para o espaço, enquanto o litoral, no mesmo paralelo, mal desce. {count} cidades, atualizadas de hora a hora.",
     "leadEmpty": "A Espanha peninsular é um planalto alto com uma orla de costa em redor, e as duas têm invernos diferentes: Teruel e Molina de Aragón registam as mínimas mais baixas da península enquanto Málaga fica dez graus acima nessa mesma noite. Assim que chegarem os dados, o ranking ordena Madrid, Burgos, Saragoça, Valladolid e outras pela mínima da noite."
   },
   "frost-turkey": {
@@ -668,7 +668,7 @@
     "label": "Turquia",
     "metaTitle": "Geada na Turquia — as noites mais frias em direto",
     "metaDesc": "Ranking de geada em direto para a Turquia: onde a mínima desta noite desce mais, da Anatólia oriental ao litoral egeu, atualizado de hora a hora.",
-    "leadCity": "{city} tem neste momento a noite mais fria da Turquia, com mínima de {value} °C. A Anatólia oriental é a surpresa para quem imagina a Turquia como um país mediterrânico: Erzurum e Kars ficam perto dos dois mil metros e passam o inverno num frio verdadeiramente subártico, ao passo que o litoral egeu quase nunca vê geada. {count} cidades, atualizado de hora a hora.",
+    "leadCity": "{city} tem neste momento a noite mais fria da Turquia, com mínima de {value} °C. A Anatólia oriental é a surpresa para quem imagina a Turquia como um país mediterrânico: Erzurum e Kars ficam perto dos dois mil metros e passam o inverno num frio verdadeiramente subártico, ao passo que o litoral egeu quase nunca vê geada. {count} cidades, atualizadas de hora a hora.",
     "leadEmpty": "A Turquia guarda um litoral mediterrânico e um planalto subártico dentro da mesma fronteira, e no inverno os dois mal são o mesmo país. Assim que chegarem os dados, o ranking ordena Istambul, Ancara, Erzurum, Konya e outras pela mínima da noite."
   },
   "frost-uk": {
@@ -1644,7 +1644,7 @@
     "label": "Panamá",
     "metaTitle": "Chuva no Panamá — onde os aguaceiros são mais fortes",
     "metaDesc": "Um olhar de curto prazo sobre as cidades panamianas com mais chuva nas horas seguintes, sem retrato sazonal, com a ordem verificada outra vez a cada hora.",
-    "leadCity": "{city} tem o valor mais chuvoso do quadro do Panamá, com {value} mm nas duas horas que a previsão imediata cobre. A chuva na bacia do Chagres faz mais do que molhar as ruas: enche o lago Gatún, e são essas águas que fazem funcionar as eclusas do Canal. A estação húmida vai de maio a meados de dezembro. São {count} cidades, e a ordem muda com a hora.",
+    "leadCity": "{city} tem o valor de chuva mais alto do quadro do Panamá, com {value} mm nas duas horas que a previsão imediata cobre. A chuva na bacia do Chagres faz mais do que molhar as ruas: enche o lago Gatún, e são essas águas que fazem funcionar as eclusas do Canal. A estação húmida vai de maio a meados de dezembro. São {count} cidades, e a ordem muda com a hora.",
     "leadEmpty": "O lado das Caraíbas do Panamá quase não conhece estação seca, ao passo que as planícies do Pacífico têm uma bem marcada a partir de janeiro. Colón, Changuinola, David, Santiago e La Chorrera ocupam os seus lugares no ranking abaixo assim que entrarem os primeiros milímetros."
   },
   "heavy-rain-philippines": {
@@ -1924,7 +1924,7 @@
     "label": "Egito",
     "metaTitle": "Temperatura do mar no Egito — a água de banho mais quente em direto",
     "metaDesc": "Ranking em direto da temperatura do mar para o Egito: onde a água está mais quente agora, nas costas do Mediterrâneo e do mar Vermelho, atualizado de hora a hora.",
-    "leadCity": "{city} tem agora à sua frente a água mais quente do Egito, a {value} °C. O Egito é um caso raro: um país em dois mares que se comportam de maneira diferente. O mar Vermelho fica vários graus acima do Mediterrâneo e mal arrefece no inverno, e por isso a época de mergulho ali nunca fecha realmente. {count} cidades costeiras, atualizado de hora a hora.",
+    "leadCity": "{city} tem agora à sua frente a água mais quente do Egito, a {value} °C. O Egito é um caso raro: um país em dois mares que se comportam de maneira diferente. O mar Vermelho fica vários graus acima do Mediterrâneo e mal arrefece no inverno, e por isso a época de mergulho ali nunca fecha realmente. {count} cidades costeiras, atualizadas de hora a hora.",
     "leadEmpty": "Alexandria e Hurghada estão no mesmo país e em águas diferentes: o Mediterrâneo arrefece ao longo do inverno, o mar Vermelho quase nada. Assim que chegarem os dados, este ranking ordena as cidades costeiras do Egito pela temperatura da água; as do interior não têm valor marinho e ficam de fora."
   },
   "sea-temperature-greece": {
@@ -1964,7 +1964,7 @@
     "label": "Tailândia",
     "metaTitle": "Temperatura do mar na Tailândia — a água de banho mais quente em direto",
     "metaDesc": "Ranking em direto da temperatura do mar para a Tailândia: onde a água está mais quente agora, nas costas do golfo e do mar de Andamão, atualizado de hora a hora.",
-    "leadCity": "{city} tem agora à sua frente a água mais quente da Tailândia, a {value} °C. As duas costas tailandesas viram para lados opostos e as suas monções estão desfasadas cerca de meio ano: quando um lado está revolto, o outro costuma estar calmo. Mas a própria água mantém-se perto dos 29 °C em ambos, o que torna este ranking invulgarmente renhido. {count} cidades costeiras, atualizado de hora a hora.",
+    "leadCity": "{city} tem agora à sua frente a água mais quente da Tailândia, a {value} °C. As duas costas tailandesas viram para lados opostos e as suas monções estão desfasadas cerca de meio ano: quando um lado está revolto, o outro costuma estar calmo. Mas a própria água mantém-se perto dos 29 °C em ambos, o que torna este ranking invulgarmente renhido. {count} cidades costeiras, atualizadas de hora a hora.",
     "leadEmpty": "A temperatura do mar tailandês quase não se mexe ao longo do ano: é a monção, e não a água, que decide em que costa estar. Assim que chegarem os dados, este ranking ordena as cidades costeiras da Tailândia pela temperatura da água; as do interior não têm valor marinho e ficam de fora."
   },
   "sea-temperature-turkey": {
@@ -2044,7 +2044,7 @@
     "label": "Roménia",
     "metaTitle": "Neve fresca na Roménia — as maiores quedas da semana",
     "metaDesc": "Previsão de neve fresca a sete dias para a Roménia, com as cidades a que estão reservadas as maiores quedas, da orla dos Cárpatos ao planalto moldavo, atualizada de hora a hora.",
-    "leadCity": "{city} leva a maior queda de neve da próxima semana na Roménia — {value} cm. Das cristas do Făgăraș e do Rodna às colinas da Bucovina e à depressão da Transilvânia, esta previsão ordena as {count} cidades a que está reservada mais neve fresca, com atualização de hora a hora.",
+    "leadCity": "{city} recebe a maior queda de neve da próxima semana na Roménia — {value} cm. Das cristas do Făgăraș e do Rodna às colinas da Bucovina e à depressão da Transilvânia, esta previsão ordena as {count} cidades a que está reservada mais neve fresca, com atualização de hora a hora.",
     "leadEmpty": "Esta página preenche-se assim que carregarem as previsões a sete dias, ordenando Brașov, Miercurea Ciuc, Sibiu, Suceava e Baia Mare pela espessura da neve fresca esperada para a semana que vem."
   },
   "snow-russia": {
@@ -2452,7 +2452,7 @@
     "label": "Austrália",
     "metaTitle": "Índice UV na Austrália — onde o sol queima com mais força",
     "metaDesc": "Ranking UV em direto para a Austrália: porque é que o sol do verão austral marca mais alto do que o europeu, e que cidades estão sob a radiação mais intensa.",
-    "leadCity": "{city} está neste momento sob a radiação ultravioleta mais afiada da Austrália, UV {value}. Aqui somam-se três coisas: o verão austral cai nas semanas em que a Terra está mais próxima do Sol, a coluna de ozono sobre este hemisfério é mais fina do que a que cobre a Europa, e o ar que vem do interior quase não transporta bruma industrial capaz de dispersar a radiação. Os {count} valores mais altos são reordenados a cada hora.",
+    "leadCity": "{city} está neste momento sob a radiação ultravioleta mais intensa da Austrália, UV {value}. Aqui somam-se três coisas: o verão austral cai nas semanas em que a Terra está mais próxima do Sol, a coluna de ozono sobre este hemisfério é mais fina do que a que cobre a Europa, e o ar que vem do interior quase não transporta bruma industrial capaz de dispersar a radiação. Os {count} valores mais altos são reordenados a cada hora.",
     "leadEmpty": "A Austrália mede o seu sol em minutos até à queimadura, não em horas de sol. Assim que chegarem as leituras, Darwin, Cairns, Brisbane, Perth, Alice Springs e as restantes serão ordenadas aqui por índice UV, a mais dura à cabeça."
   },
   "uv-index-bolivia": {
@@ -2532,7 +2532,7 @@
     "label": "Cazaquistão",
     "metaTitle": "Sensação de frio no Cazaquistão — onde mais frio se sente em direto",
     "metaDesc": "Ranking em direto da sensação de frio para o Cazaquistão: onde o ar morde mais a pele descoberta agora, da estepe do norte ao sul, atualizado de hora a hora.",
-    "leadCity": "{city} tem agora o ar mais cortante do Cazaquistão: sente-se como {value} °C. Entre o Ártico e a estepe do norte não há nada suficientemente alto para travar o vento, e é por isso que Astana figura entre as capitais mais frias do mundo segundo uma medida que o termómetro sozinho nunca mostra. {count} cidades, atualizado de hora a hora.",
+    "leadCity": "{city} tem agora o ar mais cortante do Cazaquistão: sente-se como {value} °C. Entre o Ártico e a estepe do norte não há nada suficientemente alto para travar o vento, e é por isso que Astana figura entre as capitais mais frias do mundo segundo uma medida que o termómetro sozinho nunca mostra. {count} cidades, atualizadas de hora a hora.",
     "leadEmpty": "O frio cazaque é mais um problema de vento do que de temperatura: a estepe não dá abrigo, e uma noite vulgar de −20 °C em Astana rouba calor à pele como o faria −35 °C sem vento. Assim que chegarem os dados, o ranking ordena Almaty, Astana, Shymkent, Karaganda e outras pela temperatura aparente."
   },
   "wind-chill-mongolia": {
@@ -2540,7 +2540,7 @@
     "label": "Mongólia",
     "metaTitle": "Sensação de frio na Mongólia — onde mais frio se sente em direto",
     "metaDesc": "Ranking em direto da sensação de frio para a Mongólia: onde o ar morde mais a pele descoberta agora, de Ulã Bator à estepe, atualizado de hora a hora.",
-    "leadCity": "{city} tem agora o ar mais cortante da Mongólia: sente-se como {value} °C. A Mongólia é o país onde este ranking mais vezes concorda com o do frio puro: o anticiclone siberiano que traz o frio traz também ar completamente parado, por isso aqui o termómetro diz quase toda a verdade — até o vento voltar, e a diferença abrir-se em horas. {count} cidades, atualizado de hora a hora.",
+    "leadCity": "{city} tem agora o ar mais cortante da Mongólia: sente-se como {value} °C. A Mongólia é o país onde este ranking mais vezes concorda com o do frio puro: o anticiclone siberiano que traz o frio traz também ar completamente parado, por isso aqui o termómetro diz quase toda a verdade — até o vento voltar, e a diferença abrir-se em horas. {count} cidades, atualizadas de hora a hora.",
     "leadEmpty": "Ulã Bator é a capital mais fria do mundo, mas os seus invernos costumam ser de calmaria: um anticiclone estaciona semanas sobre a Mongólia e o ar deixa de se mexer. É precisamente isso que torna os dias de vento perigosos, e não apenas frios. Assim que chegarem os dados, o ranking ordena Ulã Bator, Erdenet, Darkhan, Choibalsan e outras pela temperatura aparente."
   },
   "wind-chill-norway": {
@@ -2572,7 +2572,7 @@
     "label": "Ucrânia",
     "metaTitle": "Sensação de frio na Ucrânia — onde mais frio se sente em direto",
     "metaDesc": "Ranking em direto da sensação de frio para a Ucrânia: onde o ar morde mais a pele descoberta agora, da estepe oriental à costa do mar Negro, atualizado de hora a hora.",
-    "leadCity": "{city} tem agora o ar mais cortante da Ucrânia: sente-se como {value} °C. O frio duro chega aqui de nordeste, e a estepe oriental não tem nada que o quebre — ao passo que a costa do mar Negro, apenas alguns graus mais amena no termómetro, pode ficar bem mais abaixo nesta lista porque ali o vento faz menos. {count} cidades, atualizado de hora a hora.",
+    "leadCity": "{city} tem agora o ar mais cortante da Ucrânia: sente-se como {value} °C. O frio duro chega aqui de nordeste, e a estepe oriental não tem nada que o quebre — ao passo que a costa do mar Negro, apenas alguns graus mais amena no termómetro, pode ficar bem mais abaixo nesta lista porque ali o vento faz menos. {count} cidades, atualizadas de hora a hora.",
     "leadEmpty": "A mesma noite de inverno é outra noite em Kharkiv e em Odessa: o frio chega de nordeste sobre estepe aberta, e quanto dele alcança a pele decide-o o vento, não a leitura. Assim que chegarem os dados, o ranking ordena Kiev, Kharkiv, Odessa, Lviv e outras pela temperatura aparente."
   }
 }

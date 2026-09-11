@@ -1348,7 +1348,7 @@
     "label": "Tanzānija",
     "metaTitle": "Tanzānijas karstākās pilsētas tagad — reitings tiešraidē",
     "metaDesc": "Tanzānijas lielāko pilsētu temperatūras reitings tiešraidē: kur mīt asākais karstums, no Masaju stepes līdz Rufidži zemienei, atjaunots ik stundu.",
-    "leadCity": "Nekur Tanzānijā pašlaik nav siltāk kā pilsētā {city} — {value} °C. No sutīgās svahili piekrastes, kur kaskazi musons notur karstumu, līdz sausajam plato ap Dodomu un Singidu un līdz zemajam Tanganjikas ezera krastam šis tiešraides reitings seko valsts {count} karstākajām pilsētām stundu pēc stundas.",
+    "leadCity": "Nekur Tanzānijā pašlaik nav siltāk nekā pilsētā {city} — {value} °C. No sutīgās svahili piekrastes, kur kaskazi musons notur karstumu, līdz sausajam plato ap Dodomu un Singidu un līdz zemajam Tanganjikas ezera krastam šis tiešraides reitings seko valsts {count} karstākajām pilsētām stundu pēc stundas.",
     "leadEmpty": "Vai Tanzānijas karstums kož asāk piekrastē vai centrālajā plato? Kad pienāks pirmie mērījumi, šis reitings sakārtos Daresalāmu, Dodomu, Taboru, Kigomu un Mtvaru pēc gaisa temperatūras."
   },
   "heatwave-thailand": {
@@ -1804,7 +1804,7 @@
     "label": "Vjetnama",
     "metaTitle": "Sutīgums Vjetnamā — rasas punkti valsts dienvidos",
     "metaDesc": "Rasas punkta reitings Vjetnamai: vissmagākais gaiss parasti turas Mekongas deltā un piekrastē pret Taizemes līci, un šī lapa rāda, kur tas atrodas tagad.",
-    "leadCity": "Nekur Vjetnamā gaiss nav smagāks kā pilsētā {city}, kur rasas punkts ir {value} °C. Kad dienvidrietumu musons pārnes Taizemes līča gaisu pāri Mekongas deltai, viss, kas pārsniedz 24 °C, vairs nav tikai silts, bet smacīgs, tāpēc šis {count} pilsētu reitings tiek atjaunots ik stundu.",
+    "leadCity": "Nekur Vjetnamā gaiss nav smagāks nekā pilsētā {city}, kur rasas punkts ir {value} °C. Kad dienvidrietumu musons pārnes Taizemes līča gaisu pāri Mekongas deltai, viss, kas pārsniedz 24 °C, vairs nav tikai silts, bet smacīgs, tāpēc šis {count} pilsētu reitings tiek atjaunots ik stundu.",
     "leadEmpty": "Cik biezs šodien pēcpusdienā ir gaiss virs Mekongas deltas? Kad pienāks pirmie rasas punkta mērījumi, šis tiešraides reitings sarindos Hošiminu, Bjenhoa, Kanto, Kamau un citas pilsētas pēc tā, cik smacīgs ir gaiss."
   },
   "pollen-belgium": {

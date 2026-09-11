@@ -2452,7 +2452,7 @@
     "label": "Austraalia",
     "metaTitle": "UV-indeks Austraalias — kus päike kõige kõvemini kõrvetab",
     "metaDesc": "Otse-UV-edetabel Austraaliale: miks lõunapoolkera suve päike mõõdab kõrgemale kui Euroopa oma ja millised linnad seisavad tugevaima kiirguse all.",
-    "leadCity": "Austraalia teravaim ultraviolettkiirgus on praegu linna {city} kohal, UV {value}. Siin laotub kokku kolm asja: lõunapoolkera suvi langeb nendele nädalatele, mil Maa on Päikesele kõige lähemal, osoonisammas selle poolkera kohal on õhem kui see Euroopa kohal, ja sisemaalt tulev õhk ei kanna peaaegu üldse tööstusudu, mis kiirt hajutaks. {count} kõrgeimat näitu järjestatakse iga tund uuesti.",
+    "leadCity": "Austraalia teravaim ultraviolettkiirgus on praegu linna {city} kohal, UV {value}. Siin saab kokku kolm asja: lõunapoolkera suvi langeb nendele nädalatele, mil Maa on Päikesele kõige lähemal, osoonisammas selle poolkera kohal on õhem kui see Euroopa kohal, ja sisemaalt tulev õhk ei kanna peaaegu üldse tööstusudu, mis kiirt hajutaks. {count} kõrgeimat näitu järjestatakse iga tund uuesti.",
     "leadEmpty": "Austraalia mõõdab oma päikest põletuseni jäävates minutites, mitte päikesetundides. Niipea kui mõõtmised saabuvad, järjestatakse siin Darwin, Cairns, Brisbane, Perth, Alice Springs ja ülejäänud UV-indeksi järgi, karmim ees."
   },
   "uv-index-bolivia": {

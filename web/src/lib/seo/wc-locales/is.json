@@ -156,7 +156,7 @@
     "label": "Bandaríkin",
     "metaTitle": "Loftgæði í Bandaríkjunum — menguðustu borgirnar í beinni",
     "metaDesc": "Bein loftgæðaröðun fyrir Bandaríkin: borgirnar með mengaðasta loftið núna eftir AQI í BNA — hvort sem er sumarmengun eða gróðureldareykur — uppfært á klukkustundar fresti.",
-    "leadCity": "Mengaðasta loftið í Bandaríkjunum núna er í borginni {city}, með AQI í BNA {value}. Hvort sem um er að ræða sumarmengun eða reik gróðureldareyk telur þessi beina röðun {count} menguðustu borgir landsins, uppfærð á klukkustundar fresti.",
+    "leadCity": "Mengaðasta loftið í Bandaríkjunum núna er í borginni {city}, með AQI í BNA {value}. Hvort sem um er að ræða sumarmengun eða reyk frá gróðureldum telur þessi beina röðun {count} menguðustu borgir landsins, uppfærð á klukkustundar fresti.",
     "leadEmpty": "Hvar er loftið verst í Bandaríkjunum núna — mengun í Kaliforníu eða gróðureldareykur inn til lands? Þegar mælingar berast raðar þessi beina röðun Los Angeles, Fresno, Phoenix, New York og fleirum eftir AQI í BNA."
   },
   "cold-snap-argentina": {
@@ -996,7 +996,7 @@
     "label": "Fílabeinsströndin",
     "metaTitle": "Hiti á Fílabeinsströndinni — heitustu borgirnar",
     "metaDesc": "Bein hitaröðun stærstu borga Fílabeinsstrandarinnar, raðað eftir lofthita og endurröðuð á klukkustundar fresti til að sýna hvar dagurinn er þyngstur.",
-    "leadCity": "Hæsta hitatalan á Fílabeinsströndinni tilheyrir borginni {city}, {value} °C. Hitinn er mestur í þurrkamánuðunum fyrir fyrstu rigningar, þegar savannann handan Comoé og Bandama fer fram úr skógarbeltinu í suðri og hafgolan af Gíneuflóa setur þak á lónaströndina. {count} borgir, endurraðaðar á klukkustundar fresti.",
+    "leadCity": "Hæsta hitatalan á Fílabeinsströndinni tilheyrir borginni {city}, {value} °C. Hitinn er mestur í þurrkamánuðunum fyrir fyrstu rigningar, þegar savannan handan Comoé og Bandama fer fram úr skógarbeltinu í suðri og hafgolan af Gíneuflóa setur þak á lónaströndina. {count} borgir, endurraðaðar á klukkustundar fresti.",
     "leadEmpty": "Norðurhluti Fílabeinsstrandarinnar er heitari en ströndin og þessi röðun sýnir muninn. Þegar mælingar berast raðar hún Korhogo, Ferkessédougou, Bouaké, Odienné og Bondoukou eftir hitastigi."
   },
   "heatwave-japan": {

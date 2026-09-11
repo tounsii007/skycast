@@ -1292,7 +1292,7 @@
     "label": "Španjolska",
     "metaTitle": "Toplinski val u Španjolskoj — najtopliji gradovi uživo",
     "metaDesc": "Ljestvica vrućine uživo za Španjolsku: najtopliji gradovi od doline Guadalquivira u Andaluziji do središnje mesete, poredani po temperaturi i osvježeni svakog sata.",
-    "leadCity": "Termometar je najviši u gradu {city} s {value} °C diljem Španjolske. Od doline Guadalquivira u Andaluziji, jednog od najtoplijih kutaka Europe, do središnje mesete, ova ljestvica uživo okuplja {count} najtoplijih gradova, osvježena svakog sata.",
+    "leadCity": "Termometar najviše pokazuje u gradu {city}: {value} °C, više nego igdje drugdje u Španjolskoj. Od doline Guadalquivira u Andaluziji, jednog od najtoplijih kutaka Europe, do središnje mesete, ova ljestvica uživo okuplja {count} najtoplijih gradova, osvježena svakog sata.",
     "leadEmpty": "Gdje je u Španjolskoj najtoplije — u dolini Guadalquivira u Andaluziji ili na središnjoj visoravni? Čim stignu očitanja, ova ljestvica uživo poreda Sevillu, Córdobu, Madrid i druge prema temperaturi."
   },
   "heatwave-sri-lanka": {
@@ -1908,7 +1908,7 @@
     "label": "Hrvatska",
     "metaTitle": "Temperatura mora u Hrvatskoj — najtoplije more za kupanje uživo",
     "metaDesc": "Ljestvica temperature mora uživo za Hrvatsku: gdje je jadransko more za kupanje trenutačno najtoplije, od Istre do Dalmacije, osvježeno svakog sata.",
-    "leadCity": "Najtoplije more za kupanje u Hrvatskoj trenutačno je kod mjesta {city}, na {value}°C. Uz Jadran od Istre do Dalmacije, ova ljestvica uživo donosi {count} obalnih mjesta s najtoplijim morem i osvježava se svakog sata.",
+    "leadCity": "Najtoplije more za kupanje u Hrvatskoj trenutačno je kod mjesta {city}, na {value} °C. Uz Jadran od Istre do Dalmacije, ova ljestvica uživo donosi {count} obalnih mjesta s najtoplijim morem i osvježava se svakog sata.",
     "leadEmpty": "Gdje je more u Hrvatskoj trenutačno najtoplije — u Istri ili u Dalmaciji? Čim stignu očitanja, ova ljestvica uživo poreda Split, Dubrovnik, Zadar, Rijeku i druge prema temperaturi mora."
   },
   "sea-temperature-cyprus": {
@@ -1932,7 +1932,7 @@
     "label": "Grčka",
     "metaTitle": "Temperatura mora u Grčkoj — najtoplije more za kupanje uživo",
     "metaDesc": "Ljestvica temperature mora uživo za Grčku: gdje je more za kupanje trenutačno najtoplije, po Egejskom i Jonskom moru, osvježeno svakog sata.",
-    "leadCity": "Najtoplije more za kupanje u Grčkoj trenutačno je kod mjesta {city}, na {value}°C. Po Egejskom moru i Jonskim otocima, ova ljestvica uživo donosi {count} obalnih mjesta s najtoplijim morem i osvježava se svakog sata.",
+    "leadCity": "Najtoplije more za kupanje u Grčkoj trenutačno je kod mjesta {city}, na {value} °C. Po Egejskom moru i Jonskim otocima, ova ljestvica uživo donosi {count} obalnih mjesta s najtoplijim morem i osvježava se svakog sata.",
     "leadEmpty": "Gdje je more u Grčkoj trenutačno najtoplije — na Egejskom ili na Jonskom moru? Čim stignu očitanja, ova ljestvica uživo poreda Atenu, Solun, Heraklion, Rodos i druge prema temperaturi mora."
   },
   "sea-temperature-italy": {
@@ -1940,7 +1940,7 @@
     "label": "Italija",
     "metaTitle": "Temperatura mora u Italiji — najtoplije more za kupanje uživo",
     "metaDesc": "Ljestvica temperature mora uživo za Italiju: gdje je more za kupanje trenutačno najtoplije, od Jadrana do Sicilije i Sardinije, osvježeno svakog sata.",
-    "leadCity": "Najtoplije more za kupanje u Italiji trenutačno je kod mjesta {city}, na {value}°C. Od Jadrana do obala Sicilije i Sardinije, ova ljestvica uživo donosi {count} obalnih mjesta s najtoplijim morem i osvježava se svakog sata.",
+    "leadCity": "Najtoplije more za kupanje u Italiji trenutačno je kod mjesta {city}, na {value} °C. Od Jadrana do obala Sicilije i Sardinije, ova ljestvica uživo donosi {count} obalnih mjesta s najtoplijim morem i osvježava se svakog sata.",
     "leadEmpty": "Gdje je more u Italiji trenutačno najtoplije — na Jadranu ili oko otoka? Čim stignu očitanja, ova ljestvica uživo poreda Napulj, Palermo, Bari, Cagliari i druge prema temperaturi mora."
   },
   "sea-temperature-lebanon": {
@@ -1956,7 +1956,7 @@
     "label": "Španjolska",
     "metaTitle": "Temperatura mora u Španjolskoj — najtoplije more za kupanje uživo",
     "metaDesc": "Ljestvica temperature mora uživo za Španjolsku: gdje je more za kupanje trenutačno najtoplije, od Sredozemlja do Kanara, osvježeno svakog sata.",
-    "leadCity": "Najtoplije more za kupanje u Španjolskoj trenutačno je kod mjesta {city}, na {value}°C. Od sredozemne obale do Kanarskih otoka, ova ljestvica uživo donosi {count} obalnih mjesta s najtoplijim morem i osvježava se svakog sata.",
+    "leadCity": "Najtoplije more za kupanje u Španjolskoj trenutačno je kod mjesta {city}, na {value} °C. Od sredozemne obale do Kanarskih otoka, ova ljestvica uživo donosi {count} obalnih mjesta s najtoplijim morem i osvježava se svakog sata.",
     "leadEmpty": "Gdje je more u Španjolskoj trenutačno najtoplije — na Sredozemlju ili na Kanarima? Čim stignu očitanja, ova ljestvica uživo poreda Málagu, Valenciju, Palmu, Las Palmas i druge prema temperaturi mora."
   },
   "sea-temperature-thailand": {
@@ -1972,7 +1972,7 @@
     "label": "Turska",
     "metaTitle": "Temperatura mora u Turskoj — najtoplije more za kupanje uživo",
     "metaDesc": "Ljestvica temperature mora uživo za Tursku: gdje je more za kupanje trenutačno najtoplije, od Egeja do sredozemne obale, osvježeno svakog sata.",
-    "leadCity": "Najtoplije more za kupanje u Turskoj trenutačno je kod mjesta {city}, na {value}°C. Uz Egej i tirkiznu sredozemnu obalu, ova ljestvica uživo donosi {count} obalnih mjesta s najtoplijim morem i osvježava se svakog sata.",
+    "leadCity": "Najtoplije more za kupanje u Turskoj trenutačno je kod mjesta {city}, na {value} °C. Uz Egej i tirkiznu sredozemnu obalu, ova ljestvica uživo donosi {count} obalnih mjesta s najtoplijim morem i osvježava se svakog sata.",
     "leadEmpty": "Gdje je more u Turskoj trenutačno najtoplije — na Egeju ili na sredozemnoj obali? Čim stignu očitanja, ova ljestvica uživo poreda Antalyu, Izmir, Bodrum, Mersin i druge prema temperaturi mora."
   },
   "snow-austria": {
