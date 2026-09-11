@@ -50,7 +50,7 @@ export const pl: ClimateChangeDict = {
     wettestDay: "Najbardziej deszczowy dzień", wettestDaySub: "Roczne maksimum opadu dobowego (Rx1day)",
     waterBalance: "Bilans wodny", waterBalanceSub: "Roczne opady − parowanie (mm)",
     fireWeather: "Dni zagrożenia pożarowego", fireWeatherSub: "Upalne, suche i wietrzne w roku",
-    warmSeasonRain: "Opady półrocza ciepłego", coldSeasonRain: "Opady półrocza chłodnego", seasonTotal: "suma {months}",
+    warmSeasonRain: "Opady półrocza ciepłego", coldSeasonRain: "Opady półrocza chłodnego", seasonTotal: "suma za {months}",
     coolingDemand: "Zapotrzebowanie na chłodzenie", coolingDemandSub: "Stopniodni chłodzenia (baza 18 °C)",
     heatingDemand: "Zapotrzebowanie na ogrzewanie", heatingDemandSub: "Stopniodni ogrzewania (baza 18 °C)",
   },

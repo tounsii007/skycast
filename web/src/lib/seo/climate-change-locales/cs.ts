@@ -50,7 +50,7 @@ export const cs: ClimateChangeDict = {
     wettestDay: "Nejdeštivější den", wettestDaySub: "Roční maximum jednodenního úhrnu (Rx1day)",
     waterBalance: "Vodní bilance", waterBalanceSub: "Roční srážky − výpar (mm)",
     fireWeather: "Dny požárového počasí", fireWeatherSub: "Horké, suché a větrné, za rok",
-    warmSeasonRain: "Srážky teplé části roku", coldSeasonRain: "Srážky chladné části roku", seasonTotal: "úhrn {months}",
+    warmSeasonRain: "Srážky teplé části roku", coldSeasonRain: "Srážky chladné části roku", seasonTotal: "úhrn za {months}",
     coolingDemand: "Potřeba chlazení", coolingDemandSub: "Chladicí denostupně (základ 18 °C)",
     heatingDemand: "Potřeba vytápění", heatingDemandSub: "Topné denostupně (základ 18 °C)",
   },

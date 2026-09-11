@@ -50,7 +50,7 @@ export const sk: ClimateChangeDict = {
     wettestDay: "Najdaždivejší deň", wettestDaySub: "Ročné maximum 1-dňových zrážok (Rx1day)",
     waterBalance: "Vodná bilancia", waterBalanceSub: "Ročné zrážky − výpar (mm)",
     fireWeather: "Dni požiarneho počasia", fireWeatherSub: "Horúce, suché a veterné, ročne",
-    warmSeasonRain: "Zrážky teplej sezóny", coldSeasonRain: "Zrážky chladnej sezóny", seasonTotal: "úhrn {months}",
+    warmSeasonRain: "Zrážky teplej sezóny", coldSeasonRain: "Zrážky chladnej sezóny", seasonTotal: "úhrn za {months}",
     coolingDemand: "Potreba chladenia", coolingDemandSub: "Chladiace denostupne (základ 18 °C)",
     heatingDemand: "Potreba vykurovania", heatingDemandSub: "Vykurovacie denostupne (základ 18 °C)",
   },
