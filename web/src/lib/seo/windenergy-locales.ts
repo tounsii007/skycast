@@ -584,7 +584,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA2": "Egy turbina rotorja nagyjából 100–180 m magasan söpör, ahol a talajsúrlódás már nem lassítja a szelet, így az érezhetően erősebb, mint a 10 m-es szél, amelyet egy időjárás-alkalmazás általában mutat. A szélteljesítmény a sebesség köbével arányos, ezért ez a különbség döntő – emiatt olvassa ez a nézet a szelet agymagasságban.",
     "windenergy.faqA2Site": "Most {surface} 10 m-en és {hub} {height} magasságban – {ratio}-szoros különbség.",
     "windenergy.faqQ3": "A(z) {city} kapacitástényezője egy valós szélparkhoz kötődik?",
-    "windenergy.faqA3": "Nem – egy általános, modern szárazföldi turbina teljesítménygörbéjét alkalmazza a(z) {city}-nél modellezett szélre, így tájékoztató jellegű kapacitástényező, nem pedig egy konkrét gép teljesítménye. Egy valódi park turbinatípusa, agymagassága és elhelyezése módosítaná a számokat, de a profil és az előrejelzés így is megmutatja, mikor jó a szél."
+    "windenergy.faqA3": "Nem – egy általános, modern szárazföldi turbina teljesítménygörbéjét alkalmazza a(z) {city} térségében modellezett szélre, így tájékoztató jellegű kapacitástényező, nem pedig egy konkrét gép teljesítménye. Egy valódi park turbinatípusa, agymagassága és elhelyezése módosítaná a számokat, de a profil és az előrejelzés így is megmutatja, mikor jó a szél."
   },
   "sv": {
     "windenergy.metaTitle": "{city} vindenergi – vind på navhöjd och kapacitetsfaktor",
@@ -903,7 +903,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
   },
   "lt": {
     "windenergy.metaTitle": "{city} vėjo energija – vėjas stebulės aukštyje ir apkrovos koeficientas",
-    "windenergy.metaDesc": "Vėjo energijos orai {city} ({country}): vėjas 10/80/120/180 m aukštyje, gūsiai ir apytikris turbinos apkrovos koeficientas bei 7 dienų gamybos prognozė.",
+    "windenergy.metaDesc": "Vėjo energijos orai mieste {city} ({country}): vėjas 10/80/120/180 m aukštyje, gūsiai ir apytikris turbinos apkrovos koeficientas bei 7 dienų gamybos prognozė.",
     "windenergy.h1": "Vėjo energija – {city}, {country}",
     "windenergy.breadcrumb": "Vėjo energija",
     "windenergy.hubMetaTitle": "Vėjo energijos orai – vėjas stebulės aukštyje, apkrovos koeficientas ir gamybos prognozė",
@@ -938,13 +938,13 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.outlookHeading": "7 dienų gamybos prognozė",
     "windenergy.meanWind": "Vidutinis vėjas",
     "windenergy.source": "Vėjas 10/80/120/180 m aukštyje, gūsiai ir kryptis gaunami iš skaitmeninių orų modelių per Open-Meteo; apkrovos koeficientas apskaičiuojamas pagal tipinės sausumos turbinos galios kreivę (įsijungimas 3, vardinis 12, išsijungimas 25 m/s) ir yra orientacinis, o ne konkrečios mašinos rodiklis.",
-    "windenergy.faqQ1": "Kiek vėjo energijos šiuo metu prieinama {city}?",
-    "windenergy.faqA1": "Vėjas {height} stebulės aukštyje netoli {city} šiuo metu yra maždaug {hub}, todėl tipinė sausumos turbina veiktų apytiksliai {cf} savo vardinės galios. Vėjas stiprėja kylant aukštyn, todėl vėjas stebulės aukštyje stipresnis nei prie žemės – žr. profilį aukščiau.",
+    "windenergy.faqQ1": "Kiek vėjo energijos šiuo metu prieinama mieste {city}?",
+    "windenergy.faqA1": "Vėjas {height} stebulės aukštyje netoli miesto {city} šiuo metu yra maždaug {hub}, todėl tipinė sausumos turbina veiktų apytiksliai {cf} savo vardinės galios. Vėjas stiprėja kylant aukštyn, todėl vėjas stebulės aukštyje stipresnis nei prie žemės – žr. profilį aukščiau.",
     "windenergy.faqQ2": "Kodėl imamas vėjas 120 m aukštyje, o ne prie žemės?",
     "windenergy.faqA2": "Turbinos rotorius apima maždaug 100–180 m aukštį, kur trintis su žeme nebestabdo vėjo, todėl jis pastebimai stipresnis už 10 m vėją, kurį paprastai rodo orų programėlės. Vėjo galia proporcinga greičio kubui, todėl šis skirtumas lemiamas – dėl to šioje rodinio versijoje vėjas nuskaitomas stebulės aukštyje.",
     "windenergy.faqA2Site": "Dabar tai {surface} 10 m aukštyje ir {hub} {height} aukštyje – koeficientas {ratio}.",
-    "windenergy.faqQ3": "Ar {city} apkrovos koeficientas susietas su konkrečiu vėjo parku?",
-    "windenergy.faqA3": "Ne – jis pritaiko tipinės modernios sausumos turbinos galios kreivę modeliuojamam vėjui {city}, todėl tai orientacinis apkrovos koeficientas, o ne konkrečios mašinos gamyba. Realaus parko turbinų tipas, stebulės aukštis ir vieta pakeistų skaičius, tačiau profilis ir prognozė vis tiek parodo, kada vėjas geras."
+    "windenergy.faqQ3": "Ar miesto {city} apkrovos koeficientas susietas su konkrečiu vėjo parku?",
+    "windenergy.faqA3": "Ne – jis pritaiko tipinės modernios sausumos turbinos galios kreivę modeliuojamam vėjui mieste {city}, todėl tai orientacinis apkrovos koeficientas, o ne konkrečios mašinos gamyba. Realaus parko turbinų tipas, stebulės aukštis ir vieta pakeistų skaičius, tačiau profilis ir prognozė vis tiek parodo, kada vėjas geras."
   },
   "lv": {
     "windenergy.metaTitle": "{city}: vēja enerģija – vējš rumbas augstumā un jaudas koeficients",
@@ -992,7 +992,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA3": "Nē – tas izmanto parastu mūsdienu sauszemes turbīnas jaudas līkni modeļa vējam vietā {city}, tāpēc tas ir orientējošs jaudas koeficients, nevis konkrētas iekārtas izstrāde. Reāla parka turbīnas tips, rumbas augstums un izvietojums mainītu skaitļus, taču profils un prognoze joprojām parāda, kad vējš ir labs."
   },
   "et": {
-    "windenergy.metaTitle": "{city} tuuleenergia – tuul rummukõrgusel ja võimsustegur",
+    "windenergy.metaTitle": "{city}: tuuleenergia – tuul rummukõrgusel ja võimsustegur",
     "windenergy.metaDesc": "Tuuleenergia ilm asukohas {city}, {country}: tuul kõrgustel 10/80/120/180 m, puhangud ja turbiini hinnanguline võimsustegur ning 7 päeva tootmisprognoos.",
     "windenergy.h1": "Tuuleenergia asukohas {city}, {country}",
     "windenergy.breadcrumb": "Tuuleenergia",

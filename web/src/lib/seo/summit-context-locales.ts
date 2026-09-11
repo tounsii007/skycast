@@ -111,8 +111,8 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
       "Frá {valleyM} m í dalnum upp í {summitM} m á tindinum spannar {name} {relief} m lóðrétt – um {lapse} °C kólnun á leiðinni upp, og það er talan sem ræður því hvað fer í bakpokann.",
     ],
     prominence: [
-      "{name} rís {prominenceM} m upp fyrir umhverfi sitt: svo hátt stendur tindurinn yfir hæsta skarðinu sem tengir hann við eitthvað hærra í {range}, og það er þetta sem skilur sjálfstæðan tind frá öxl á stærra fjalli.",
-      "Með {summitM} m hæð og {prominenceM} m upp fyrir hæsta tengiskarðið stendur {name} upp úr nágrönnum sínum í {range} í stað þess að vera öxl á stærra fjalli.",
+      "{name} rís {prominenceM} m upp fyrir umhverfi sitt: svo hátt stendur tindurinn yfir hæsta skarðinu sem tengir hann við eitthvað hærra í fjallgarðinum {range}, og það er þetta sem skilur sjálfstæðan tind frá öxl á stærra fjalli.",
+      "Með {summitM} m hæð og {prominenceM} m upp fyrir hæsta tengiskarðið stendur {name} upp úr nágrönnum sínum í fjallgarðinum {range} í stað þess að vera öxl á stærra fjalli.",
     ],
     daylight: [
       "{name} nær {summitM} m hæð á {lat}, þar sem dagurinn gefur {maxDay} klukkustundir af dagsbirtu um hásumar og {minDay} um hávetur – tímaglugginn sem hver ganga á tindinn þarf að rúmast í.",
@@ -216,12 +216,12 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
       "Dos {valleyM} m do vale aos {summitM} m do topo, {name} abrange {relief} m de desnível — cerca de {lapse} °C de arrefecimento na subida, e é esse o número que decide o que vai na mochila.",
     ],
     prominence: [
-      "{name} tem {prominenceM} m de proeminência: é o desnível acima do colo mais alto que faz a ligação a qualquer cume mais alto em {range}, e é isso que separa um cume verdadeiro de um simples ombro.",
-      "Com {summitM} m e {prominenceM} m de proeminência, {name} destaca-se dos seus vizinhos em {range} em vez de assentar no flanco de um pico maior.",
+      "{name} tem {prominenceM} m de proeminência: é o desnível acima do colo mais alto que faz a ligação a qualquer cume mais alto da cordilheira {range}, e é isso que separa um cume verdadeiro de um simples ombro.",
+      "Com {summitM} m e {prominenceM} m de proeminência, {name} destaca-se dos seus vizinhos na cordilheira {range} em vez de assentar no flanco de um pico maior.",
     ],
     daylight: [
       "{name} atinge {summitM} m em {lat}, onde o pleno verão dá {maxDay} horas de luz e o pleno inverno {minDay} — a janela dentro da qual qualquer subida tem de caber.",
-      "Em {lat}, o dia em {name} vai de {minDay} horas em pleno inverno a {maxDay} em pleno verão; o cume propriamente dito fica a {summitM} m.",
+      "Em {lat}, o dia vai de {minDay} horas em pleno inverno a {maxDay} em pleno verão; o cume propriamente dito ({name}) fica a {summitM} m.",
     ],
     nationalPeak: "É também o ponto mais alto do país: {country}.",
   },
@@ -343,7 +343,7 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
       "{name} достига {summitM} m на {lat}, където в разгара на лятото денят дава {maxDay} часа светлина, а в разгара на зимата {minDay} – прозорецът, в който трябва да се побере всяко изкачване.",
       "На {lat} денят на {name} се движи от {minDay} часа в разгара на зимата до {maxDay} часа в разгара на лятото; самият връх стои на {summitM} m.",
     ],
-    nationalPeak: "Това е и най-високата точка в {country}.",
+    nationalPeak: "Това е и най-високата точка в държавата {country}.",
   },
   ru: {
     relief: [
@@ -396,8 +396,8 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
       "No {valleyM} m ielejā līdz {summitM} m virsotnē {name} aptver {relief} m augstuma starpību – kāpjot augšā, tā nozīmē aptuveni {lapse} °C atdzišanu, un tieši šis skaitlis izšķir, kas nonāk mugursomā.",
     ],
     prominence: [
-      "{name} paceļas par {prominenceM} m virs augstākajiem segliem, kas šo virsotni savieno ar kaut ko augstāku {range} kalnos: tāds ir tās relatīvais augstums, un tieši tas atšķir virsotni no pleca.",
-      "Ar {summitM} m augstumu un {prominenceM} m relatīvo augstumu {name} stāv savrup no kaimiņiem {range} kalnos, nevis piekļaujas kādas lielākas virsotnes sānam.",
+      "{name} paceļas par {prominenceM} m virs augstākajiem segliem, kas šo virsotni savieno ar kaut ko augstāku kalnu grēdā {range}: tāds ir tās relatīvais augstums, un tieši tas atšķir virsotni no pleca.",
+      "Ar {summitM} m augstumu un {prominenceM} m relatīvo augstumu {name} stāv savrup no kaimiņiem kalnu grēdā {range}, nevis piekļaujas kādas lielākas virsotnes sānam.",
     ],
     daylight: [
       "{name} sasniedz {summitM} m uz {lat}, kur vasaras vidus dod {maxDay} stundas gaismas un ziemas vidus {minDay} – logs, kurā jāiekļaujas ikvienam kāpienam.",
@@ -411,8 +411,8 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
       "Nuo {valleyM} m slėnyje iki {summitM} m viršūnėje {name} apima {relief} m vertikalų skirtumą – kylant tai reiškia maždaug {lapse} °C atvėsimą, ir būtent šis skaičius nulemia, kas keliauja į kuprinę.",
     ],
     prominence: [
-      "{name} pakyla {prominenceM} m virš aukščiausio balno, jungiančio šią viršūnę su kuo nors aukštesniu {range} kalnuose: toks yra jos santykinis aukštis, ir būtent jis skiria viršūnę nuo peties.",
-      "{summitM} m aukščio ir {prominenceM} m santykinio aukščio {name} stovi atskirai nuo kaimynų {range} kalnuose, o ne glaudžiasi prie didesnės viršukalnės šono.",
+      "{name} pakyla {prominenceM} m virš aukščiausio balno, jungiančio šią viršūnę su kuo nors aukštesniu kalnyne {range}: toks yra jos santykinis aukštis, ir būtent jis skiria viršūnę nuo peties.",
+      "{summitM} m aukščio ir {prominenceM} m santykinio aukščio {name} stovi atskirai nuo kaimynų kalnyne {range}, o ne glaudžiasi prie didesnės viršukalnės šono.",
     ],
     daylight: [
       "{name} pakyla iki {summitM} m ties {lat}, kur vidurvasaris duoda {maxDay} valandos šviesos, o viduržiemis {minDay} – langas, į kurį turi tilpti bet koks kopimas.",

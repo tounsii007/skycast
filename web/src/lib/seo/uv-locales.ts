@@ -903,7 +903,7 @@ export const UV_PS_LOCALES: Record<string, Record<string, string>> = {
   },
   "lt": {
     "uv.metaTitle": "{city} UV indeksas – apsauga nuo saulės ir 7 dienų prognozė",
-    "uv.metaDesc": "UV indekso prognozė miestui {city}, {country}: UV indeksas dabar, šiandienos piko reikšmė ir laikas, apsaugos nuo saulės langas ir 7 dienų paros maksimumo apžvalga su PSO juostomis.",
+    "uv.metaDesc": "UV indekso prognozė miestui {city} ({country}): UV indeksas dabar, šiandienos piko reikšmė ir laikas, apsaugos nuo saulės langas ir 7 dienų paros maksimumo apžvalga su PSO juostomis.",
     "uv.h1": "UV indeksas – {city}, {country}",
     "uv.breadcrumb": "UV indeksas",
     "uv.hubMetaTitle": "UV indekso ir apsaugos nuo saulės prognozė – piko UV, apsaugos langas ir 7 dienų apžvalga",

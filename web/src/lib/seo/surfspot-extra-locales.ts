@@ -66,7 +66,7 @@ export const SURFSPOT_EXTRA_LOCALES: Partial<Record<PageLang, Record<string, str
     "surfspot.season.note": "Månedene da denne breaken fungerer mest pålitelig, ut fra det typiske dønningsvinduet og rådende vinder – en planleggingsguide, ingen garanti.",
   },
   is: {
-    "surfspot.areaWeather": "Veður í {place}",
+    "surfspot.areaWeather": "Veður í borginni {place}",
     "surfspot.tide.heading": "Sjávarföll",
     "surfspot.tide.rising": "Aðfall",
     "surfspot.tide.falling": "Útfall",
@@ -234,7 +234,7 @@ export const SURFSPOT_EXTRA_LOCALES: Partial<Record<PageLang, Record<string, str
     "surfspot.season.note": "Meseci, ko ta spot najbolj zanesljivo deluje, glede na značilno okno valov in prevladujoče vetrove – vodilo za načrtovanje, ne jamstvo.",
   },
   bg: {
-    "surfspot.areaWeather": "Времето в {place}",
+    "surfspot.areaWeather": "Времето в град {place}",
     "surfspot.tide.heading": "Приливи",
     "surfspot.tide.rising": "Прилив",
     "surfspot.tide.falling": "Отлив",

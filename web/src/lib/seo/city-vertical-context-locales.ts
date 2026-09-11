@@ -2891,7 +2891,7 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
     surf: [
       "{city} yra ties {lat}, o bangavimą, kuris pasiekia šį krantą, kuria {belt} – kad ir ką šiandien darytų vietinis vėjas.",
       "Ties {lat} vyraujanti cirkuliacija yra {belt}; būtent ji toli atviroje jūroje sukuria čionykštį bangavimą, kuris krantą pasiekia po kelių dienų.",
-      "Bangavimo langą ties {city} nustato {belt} – sistema, į kurią šią vietą įstato jos platuma; vietinis vėjas lemia, kokios švarios bangos ateina, o ne tai, ar jos ateina.",
+      "Bangavimo langą ties vietove {city} nustato {belt} – sistema, į kurią šią vietą įstato jos platuma; vietinis vėjas lemia, kokios švarios bangos ateina, o ne tai, ar jos ateina.",
     ],
     air: [
       "Oro kokybė yra tiek pat vėdinimo, kiek ir taršos klausimas. Ties {lat} cirkuliacija, kuri praplauna miestą {city}, yra {belt} – ji lemia, kaip greitai nunešama tai, ką miestas paleidžia į orą.",

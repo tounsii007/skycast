@@ -1003,8 +1003,8 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
   },
   "lt": {
     "confidence.metaTitle": "{city} prognozės patikimumas – ansamblio sklaida ir tikimybė",
-    "confidence.metaDesc": "Kiek patikima {city} ({country}) prognozė? Ansamblio sklaida, temperatūros neapibrėžtumo kūgis ir lietaus tikimybė iš modelių sutarimo, diena po dienos.",
-    "confidence.h1": "{city}, {country} prognozės patikimumas",
+    "confidence.metaDesc": "Kiek patikima miesto {city} ({country}) prognozė? Ansamblio sklaida, temperatūros neapibrėžtumo kūgis ir lietaus tikimybė iš modelių sutarimo, diena po dienos.",
+    "confidence.h1": "Prognozės patikimumas – {city}, {country}",
     "confidence.breadcrumb": "Prognozės patikimumas",
     "confidence.hubMetaTitle": "Prognozės patikimumas – ansamblio sklaida, neapibrėžtumo kūgis ir tikimybė",
     "confidence.hubMetaDesc": "Kiek patikima prognozė bet kur pasaulyje? Open-Meteo GEFS ansamblio sklaida, temperatūros neapibrėžtumo kūgis ir lietaus tikimybė iš narių sutarimo, diena po dienos.",
@@ -1044,12 +1044,12 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.colRain": "Lietaus tik.",
     "confidence.colConfidence": "Patikimumas",
     "confidence.source": "Ansamblio sklaida, temperatūros kūgis ir lietaus tikimybė apskaičiuojami iš GEFS ansamblio per Open-Meteo – daugybės lygiagrečių modelio narių, kurių sutarimas matuoja prognozės patikimumą. Modelio gairės, atnaujinamos visą dieną.",
-    "confidence.faqQ1": "Kiek patikima {city} prognozė?",
-    "confidence.faqA1": "Artimiausių dienų patikimumas {city} šiuo metu yra {level}: ansamblio nariai dienos maksimumo atžvilgiu išsibarstę maždaug per {spread}. Aukštas patikimumas reiškia, kad modeliai sutaria ir prognozė patikima; žemas – kad nariai skiriasi ir detalės tikrai neapibrėžtos – pažiūrėkite į kūgį aukščiau.",
+    "confidence.faqQ1": "Kiek patikima miesto {city} prognozė?",
+    "confidence.faqA1": "Artimiausių dienų patikimumas mieste {city} šiuo metu yra {level}: ansamblio nariai dienos maksimumo atžvilgiu išsibarstę maždaug per {spread}. Aukštas patikimumas reiškia, kad modeliai sutaria ir prognozė patikima; žemas – kad nariai skiriasi ir detalės tikrai neapibrėžtos – pažiūrėkite į kūgį aukščiau.",
     "confidence.faqQ2": "Kas yra orų ansamblis?",
     "confidence.faqA2": "Užuot paleidęs modelį vieną kartą, ansamblis jį paleidžia daug kartų (čia {count} narių) iš šiek tiek skirtingų pradinių taškų. Kai nariai sutaria, atmosfera nuspėjama; kai jie išsiskiria, maži skirtumai greitai auga ir prognozė neapibrėžta. Sklaida tarp narių yra patikimumo signalas.",
-    "confidence.faqQ3": "Kaip apskaičiuojama lietaus tikimybė {city}?",
-    "confidence.faqA3": "Tai ansamblio narių, prognozuojančių lietingą dieną {city}, dalis – taigi 70 % tikimybė reiškia, kad maždaug 7 iš 10 narių prognozuoja lietų. Tai tiesioginis modelių sutarimo matas, o ne vieno paleidimo taip-ar-ne, greta parodant medianą tikėtinų kritulių."
+    "confidence.faqQ3": "Kaip apskaičiuojama lietaus tikimybė mieste {city}?",
+    "confidence.faqA3": "Tai ansamblio narių, prognozuojančių lietingą dieną mieste {city}, dalis – taigi 70 % tikimybė reiškia, kad maždaug 7 iš 10 narių prognozuoja lietų. Tai tiesioginis modelių sutarimo matas, o ne vieno paleidimo taip-ar-ne, greta parodant medianą tikėtinų kritulių."
   },
   "lv": {
     "confidence.metaTitle": "{city}: prognozes ticamība – ansambļa izkliede un uzticamība",

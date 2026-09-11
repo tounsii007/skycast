@@ -157,7 +157,7 @@ export const CLIMATE_FACT_DATA: Record<string, ClimateFactDict> = {
     warmMonths: "Το {more} φτάνει τους {threshold} ή περισσότερο σε {moreN} μήνες του έτους, το {less} σε {lessN}.",
     warmMonthsNone: "Το {more} φτάνει τους {threshold} ή περισσότερο σε {moreN} μήνες του έτους — όριο που το {less} δεν αγγίζει ποτέ.",
     continentality: "Εύρος μεταξύ του θερμότερου και του ψυχρότερου μήνα: {cont} — {contRange}, {mild} — {mildRange}.",
-    crossover: "Ποιο από τα δύο είναι θερμότερο αλλάζει με την εποχή — το {a} προηγείται σε {nA} μήνες του έτους, το {b} σε {nB}.",
+    crossover: "Ποια από τις δύο πόλεις είναι θερμότερη αλλάζει με την εποχή — η πόλη {a} προηγείται σε {nA} μήνες του έτους, η πόλη {b} σε {nB}.",
     widestMonth: "Μεγαλύτερη διαφορά: {month} — {gap}· μικρότερη: {minMonth} — {minGap}.",
     precipTotal: "Ετήσια βροχόπτωση: {wet} — περίπου {wetMm}, {dry} — περίπου {dryMm}.",
     summerDry: "Ποσοστό της ετήσιας βροχής στους τρεις θερμότερους μήνες: {drySummer} — {dryShare}, {wetSummer} — {wetShare}.",

@@ -883,8 +883,8 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
   },
   "lt": {
     "fire.metaTitle": "{city} gaisrų oras – miško gaisrų pavojaus balas ir prognozė",
-    "fire.metaDesc": "Miško gaisrų pavojaus oras {city}, {country}: 0–100 gaisro pavojaus balas pagal karštį, drėgmę, vėją ir sausrą su 7 dienų prognoze. Modelio gairės, ne oficialus įspėjimas.",
-    "fire.h1": "Gaisrų oras {city}, {country}",
+    "fire.metaDesc": "Miško gaisrų pavojaus oras mieste {city} ({country}): 0–100 gaisro pavojaus balas pagal karštį, drėgmę, vėją ir sausrą su 7 dienų prognoze. Modelio gairės, ne oficialus įspėjimas.",
+    "fire.h1": "Gaisrų oras – {city}, {country}",
     "fire.breadcrumb": "Gaisrų oras",
     "fire.hubMetaTitle": "Gaisrų oras – miško gaisrų pavojaus balas, veiksniai ir prognozė",
     "fire.hubMetaDesc": "Miško gaisrų pavojaus oras bet kurioje pasaulio vietoje: 0–100 gaisro pavojaus balas pagal karštį, drėgmę, vėją ir dienas nuo lietaus su 7 dienų prognoze. Modelio gairės, ne oficialus įspėjimas.",
@@ -918,12 +918,12 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.disclaimerLabel": "Ne oficialus įspėjimas.",
     "fire.disclaimer": "Tai modelio gairės, gautos iš prognozės duomenų, padedančios suprasti sąlygas. Oficialūs gaisro pavojaus įvertinimai ir draudimai kyla iš nacionalinių tarnybų ir visada turi pirmenybę.",
     "fire.source": "Gaisro pavojaus balas išvestas iš Open-Meteo prognozės laukų – temperatūros, santykinio drėgnio, vėjo ir kritulių – sujungtų į interpretuojamą indeksą. Tai nėra oficialus agentūros gaisro pavojaus įvertinimas.",
-    "fire.faqQ1": "Koks gaisro pavojus {city} šiandien?",
-    "fire.faqA1": "Dabartinis {city} gaisro pavojaus balas priskiria sąlygas „{level}“ juostai. Nuo reikšmingo lietaus praėjo maždaug {days} d., o veiksniai aukščiau – drėgmė, vėjas, karštis ir sausumas – rodo, kas jį lemia. Tai gairės, ne oficialus įspėjimas.",
+    "fire.faqQ1": "Koks gaisro pavojus mieste {city} šiandien?",
+    "fire.faqA1": "Dabartinis miesto {city} gaisro pavojaus balas priskiria sąlygas „{level}“ juostai. Nuo reikšmingo lietaus praėjo maždaug {days} d., o veiksniai aukščiau – drėgmė, vėjas, karštis ir sausumas – rodo, kas jį lemia. Tai gairės, ne oficialus įspėjimas.",
     "fire.faqQ2": "Ar tai oficialus gaisro įspėjimas?",
     "fire.faqA2": "Ne – tai modelio gairės, gautos iš Open-Meteo prognozės duomenų, padedančios suprasti gaisrinio oro sąlygas. Oficialūs gaisro pavojaus įvertinimai, įspėjimai ir deginimo draudimai kyla iš nacionalinių tarnybų ir visada turi pirmenybę prieš šį puslapį.",
-    "fire.faqQ3": "Kodėl sausumas toks svarbus {city}?",
-    "fire.faqA3": "Degiųjų medžiagų drėgnis lemia, ar augalija užsidegs ir palaikys gaisrą. Ilga sausra išdžiovina žolę, krūmus ir nuokritas aplink {city} nepriklausomai nuo dienos oro, todėl pavojus vis auga net ir ramią dieną – štai kodėl balas per visą prognozę perkelia dienų nuo lietaus sausumą."
+    "fire.faqQ3": "Kodėl sausumas toks svarbus mieste {city}?",
+    "fire.faqA3": "Degiųjų medžiagų drėgnis lemia, ar augalija užsidegs ir palaikys gaisrą. Ilga sausra išdžiovina žolę, krūmus ir nuokritas aplink miestą {city} nepriklausomai nuo dienos oro, todėl pavojus vis auga net ir ramią dieną – štai kodėl balas per visą prognozę perkelia dienų nuo lietaus sausumą."
   },
   "lv": {
     "fire.metaTitle": "{city}: ugunsbīstamie laikapstākļi – ugunsbīstamības rādītājs un prognoze",

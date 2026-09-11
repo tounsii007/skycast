@@ -160,7 +160,7 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.metaTitle": "Liūtys Europoje – tiesioginis sekiklis",
     "news.rain.metaDesc": "Smarkus lietus visoje Europoje po ranka: kur dabar pila smarkiausiai, tiesiogiai ir atnaujinama kas valandą.",
     "news.rain.label": "Liūtys Europoje",
-    "news.rain.lead": "Smarkiausias lietus Europoje šiuo metu yra {city} – {value} mm artimiausios prognozės lange. Štai tiesioginis lietaus reitingas {count} Europos miestuose, atnaujinamas kas valandą.",
+    "news.rain.lead": "Smarkiausias lietus Europoje šiuo metu yra mieste {city} – {value} mm artimiausios prognozės lange. Štai tiesioginis lietaus reitingas {count} Europos miestuose, atnaujinamas kas valandą.",
     "news.rain.explainTitle": "Kaip matuojamas smarkus lietus",
     "news.rain.explainBody": "Krituliai matuojami milimetrais – tai vandens sluoksnio aukštis lygioje vietoje, ir trumpa 10 mm ar didesnė liūtis gali greitai perpildyti lietaus kanalizaciją ir paversti kelius upeliais. Šis reitingas remiasi trumpalaike artimiausių valandų prognoze, todėl fiksuoja dabar vykstančią liūtį, o ne paros sumą. Smarkiai lyjant numatykite daugiau laiko kelionei, venkite brastų ir požeminių pervažų bei laikykitės atokiau nuo sparčiai kylančių upelių.",
   },

@@ -160,7 +160,7 @@ export const NEWS_EXTRA_3_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.pollen.metaTitle": "Žiedadulkės Vokietijoje – tiesioginis alergijų reitingas",
     "news.pollen.metaDesc": "Žiedadulkių kiekis visoje Vokietijoje po ranka: kur alergijų apkrova dabar didžiausia, tiesiogiai ir atnaujinama kas valandą.",
     "news.pollen.label": "Žiedadulkės Vokietijoje",
-    "news.pollen.lead": "Didžiausia žiedadulkių apkrova Vokietijoje šiuo metu yra {city} – {value} grūdelių/m³. Štai tiesioginis žiedadulkių reitingas {count} Vokietijos miestuose, atnaujinamas kas valandą.",
+    "news.pollen.lead": "Didžiausia žiedadulkių apkrova Vokietijoje šiuo metu yra mieste {city} – {value} grūdelių/m³. Štai tiesioginis žiedadulkių reitingas {count} Vokietijos miestuose, atnaujinamas kas valandą.",
     "news.pollen.explainTitle": "Kaip skaityti žiedadulkių kiekį",
     "news.pollen.explainBody": "Žiedadulkių kiekis – tai žiedadulkių grūdelių skaičius kubiniame metre oro, apjungiantis pagrindinius sezono sukėlėjus – žoles, beržą, alksnį, kietį ir kitus. Net vidutinis kiekis alergiškiems žmonėms gali sukelti čiaudulį, akių niežėjimą ir slogą, o didžiausios vertės paprastai būna šiltais, sausais ir vėjuotais rytais. Lietus trumpam nuplauna orą, tad prieš planuodami laiką lauke pažiūrėkite reitingą, o esant dideliam kiekiui laikykite langus uždarus.",
   },

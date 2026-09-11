@@ -64,9 +64,9 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
     hubMetaTitle: "Tempo nos aeroportos: categoria e METAR",
     hubMetaDesc:
       "Tempo em direto nos aeroportos do mundo: categoria de voo (VFR/MVFR/IFR/LIFR), tecto, visibilidade, vento e o METAR mais recente, por país.",
-    countryMetaTitle: "Aeroportos em {country} — categoria de voo",
+    countryMetaTitle: "{country}: aeroportos — categoria de voo",
     countryMetaDesc:
-      "Tempo em direto em todos os aeroportos de {country}: categoria de voo (VFR/MVFR/IFR/LIFR), tecto, visibilidade, vento e o METAR mais recente.",
+      "{country}: tempo em direto em todos os aeroportos — categoria de voo (VFR/MVFR/IFR/LIFR), tecto, visibilidade, vento e o METAR mais recente.",
   },
   nl: {
     hubMetaTitle: "Luchthavenweer – vluchtcategorie en METAR",
@@ -80,9 +80,9 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
     hubMetaTitle: "Pogoda na lotniskach – kategoria lotu i METAR",
     hubMetaDesc:
       "Pogoda na żywo na lotniskach świata: kategoria lotu (VFR/MVFR/IFR/LIFR), podstawa chmur, widzialność, wiatr i najnowszy METAR, według kraju.",
-    countryMetaTitle: "Lotniska w {country} – kategoria lotu",
+    countryMetaTitle: "Lotniska w kraju {country} – kategoria lotu",
     countryMetaDesc:
-      "Pogoda na żywo na wszystkich lotniskach w {country}: kategoria lotu (VFR/MVFR/IFR/LIFR), podstawa chmur, widzialność, wiatr i najnowszy METAR.",
+      "Pogoda na żywo na wszystkich lotniskach w kraju {country}: kategoria lotu (VFR/MVFR/IFR/LIFR), podstawa chmur, widzialność, wiatr i najnowszy METAR.",
   },
   ru: {
     hubMetaTitle: "Погода в аэропортах — категория полёта и METAR",
@@ -120,7 +120,7 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
     hubMetaTitle: "Počasí na letištích – kategorie letu a METAR",
     hubMetaDesc:
       "Živé počasí na letištích po celém světě: kategorie letu (VFR/MVFR/IFR/LIFR), základna oblačnosti, dohlednost, vítr a nejnovější METAR – letiště podle zemí.",
-    countryMetaTitle: "Letiště v {country} – kategorie letu",
+    countryMetaTitle: "Letiště v zemi {country} – kategorie letu",
     countryMetaDesc:
       "Živé počasí na všech letištích v zemi {country}: kategorie letu (VFR/MVFR/IFR/LIFR), základna oblačnosti, dohlednost, vítr a nejnovější METAR.",
   },
@@ -128,7 +128,7 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
     hubMetaTitle: "Počasie na letiskách – kategória letu a METAR",
     hubMetaDesc:
       "Živé počasie na letiskách po celom svete: kategória letu (VFR/MVFR/IFR/LIFR), základňa oblačnosti, dohľadnosť, vietor a najnovší METAR – letiská podľa krajín.",
-    countryMetaTitle: "Letiská v {country} – kategória letu",
+    countryMetaTitle: "Letiská v krajine {country} – kategória letu",
     countryMetaDesc:
       "Živé počasie na všetkých letiskách v krajine {country}: kategória letu (VFR/MVFR/IFR/LIFR), základňa oblačnosti, dohľadnosť, vietor a METAR.",
   },
@@ -162,7 +162,7 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "Reaaliaikainen sää lentoasemilla ympäri maailmaa: lentoluokka (VFR/MVFR/IFR/LIFR), pilvenkorkeus, näkyvyys, tuuli ja tuorein METAR – lentoasemat maittain.",
     countryMetaTitle: "Lentoasemat: {country} – lentoluokka",
     countryMetaDesc:
-      "Reaaliaikainen sää kaikilla {country} lentoasemilla: lentoluokka (VFR/MVFR/IFR/LIFR), pilvenkorkeus, näkyvyys, tuuli ja tuorein METAR.",
+      "Reaaliaikainen sää kaikilla maan {country} lentoasemilla: lentoluokka (VFR/MVFR/IFR/LIFR), pilvenkorkeus, näkyvyys, tuuli ja tuorein METAR.",
   },
   nb: {
     hubMetaTitle: "Flyplassvær – flykategori og METAR",
@@ -176,9 +176,9 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
     hubMetaTitle: "Flugvallaveður – flugflokkur og METAR",
     hubMetaDesc:
       "Rauntímaveður á flugvöllum um allan heim: flugflokkur (VFR/MVFR/IFR/LIFR), skýjahæð, skyggni, vindur og nýjasta METAR – flugvellir eftir löndum.",
-    countryMetaTitle: "Flugvellir í {country} – flugflokkur",
+    countryMetaTitle: "{country}: flugvellir – flugflokkur",
     countryMetaDesc:
-      "Rauntimaveður á öllum flugvöllum í {country}: flugflokkur (VFR/MVFR/IFR/LIFR), skýjahæð, skyggni, vindur og nýjasta METAR.",
+      "Rauntímaveður á öllum flugvöllum í landinu {country}: flugflokkur (VFR/MVFR/IFR/LIFR), skýjahæð, skyggni, vindur og nýjasta METAR.",
   },
   bg: {
     hubMetaTitle: "Времето на летищата – категория на полета и METAR",
@@ -186,23 +186,23 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "Времето на летищата по света: категория на полета (VFR/MVFR/IFR/LIFR), долна граница на облаците, видимост, вятър и METAR – по държави.",
     countryMetaTitle: "Летища: {country} – категория на полета",
     countryMetaDesc:
-      "Времето на всички летища в {country}: категория на полета (VFR/MVFR/IFR/LIFR), долна граница на облаците, видимост, вятър и METAR.",
+      "Времето на всички летища в държавата {country}: категория на полета (VFR/MVFR/IFR/LIFR), долна граница на облаците, видимост, вятър и METAR.",
   },
   hr: {
     hubMetaTitle: "Vrijeme na aerodromima: kategorija i METAR",
     hubMetaDesc:
       "Vrijeme uživo na aerodromima svijeta: kategorija leta (VFR/MVFR/IFR/LIFR), baza oblaka, vidljivost, vjetar i najnoviji METAR, po državama.",
-    countryMetaTitle: "Aerodromi u {country} – kategorija leta",
+    countryMetaTitle: "Aerodromi u zemlji {country} – kategorija leta",
     countryMetaDesc:
-      "Vrijeme uživo na svim aerodromima u {country}: kategorija leta (VFR/MVFR/IFR/LIFR), baza oblaka, vidljivost, vjetar i najnoviji METAR.",
+      "Vrijeme uživo na svim aerodromima u zemlji {country}: kategorija leta (VFR/MVFR/IFR/LIFR), baza oblaka, vidljivost, vjetar i najnoviji METAR.",
   },
   sl: {
     hubMetaTitle: "Vreme na letališčih – kategorija leta in METAR",
     hubMetaDesc:
       "Vreme v živo na letališčih po vsem svetu: kategorija leta (VFR/MVFR/IFR/LIFR), baza oblakov, vidljivost, veter in najnovejši METAR – letališča po državah.",
-    countryMetaTitle: "Letališča v {country} – kategorija leta",
+    countryMetaTitle: "Letališča v državi {country} – kategorija leta",
     countryMetaDesc:
-      "Vreme v živo na vseh letališčih v {country}: kategorija leta (VFR/MVFR/IFR/LIFR), baza oblakov, vidljivost, veter in najnovejši METAR.",
+      "Vreme v živo na vseh letališčih v državi {country}: kategorija leta (VFR/MVFR/IFR/LIFR), baza oblakov, vidljivost, veter in najnovejši METAR.",
   },
   lt: {
     hubMetaTitle: "Oro uostų orai – skrydžio kategorija ir METAR",
@@ -210,7 +210,7 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "Realaus laiko orai pasaulio oro uostuose: skrydžio kategorija (VFR/MVFR/IFR/LIFR), debesų pagrindas, matomumas, vėjas ir METAR, pagal šalis.",
     countryMetaTitle: "Oro uostai: {country} – skrydžio kategorija",
     countryMetaDesc:
-      "Realaus laiko orai visuose {country} oro uostuose: skrydžio kategorija (VFR/MVFR/IFR/LIFR), debesų pagrindas, matomumas, vėjas ir METAR.",
+      "Realaus laiko orai visuose šalies {country} oro uostuose: skrydžio kategorija (VFR/MVFR/IFR/LIFR), debesų pagrindas, matomumas, vėjas ir METAR.",
   },
   lv: {
     hubMetaTitle: "Lidostu laiks: kategorija un METAR",
@@ -218,7 +218,7 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "Laikapstākļi pasaules lidostās: lidojuma kategorija (VFR/MVFR/IFR/LIFR), mākoņu robeža, redzamība, vējš un jaunākais METAR – pa valstīm.",
     countryMetaTitle: "Lidostas: {country} – lidojuma kategorija",
     countryMetaDesc:
-      "Laikapstākļi visās {country} lidostās: lidojuma kategorija (VFR/MVFR/IFR/LIFR), mākoņu robeža, redzamība, vējš un jaunākais METAR.",
+      "Laikapstākļi visās valsts {country} lidostās: lidojuma kategorija (VFR/MVFR/IFR/LIFR), mākoņu robeža, redzamība, vējš un jaunākais METAR.",
   },
   et: {
     hubMetaTitle: "Lennujaamade ilm – lennukategooria ja METAR",
@@ -226,7 +226,7 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "Reaalajas ilm maailma lennujaamades: lennukategooria (VFR/MVFR/IFR/LIFR), pilvede alumine piir, nähtavus, tuul ja METAR – riikide kaupa.",
     countryMetaTitle: "Lennujaamad: {country} – lennukategooria",
     countryMetaDesc:
-      "Reaalajas ilm kõigis {country} lennujaamades: lennukategooria (VFR/MVFR/IFR/LIFR), pilvede alumine piir, nähtavus, tuul ja METAR.",
+      "Reaalajas ilm kõigis riigi {country} lennujaamades: lennukategooria (VFR/MVFR/IFR/LIFR), pilvede alumine piir, nähtavus, tuul ja METAR.",
   },
   ca: {
     hubMetaTitle: "Temps als aeroports: categoria i METAR",

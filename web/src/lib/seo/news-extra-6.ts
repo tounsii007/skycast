@@ -394,7 +394,7 @@ export const NEWS_EXTRA_6_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.feels.metaTitle": "Juntamas karštis Europoje – reitingas tiesiogiai",
     "news.feels.metaDesc": "Stebime juntamą temperatūrą Europoje: kur šiuo metu karščiausia pagal pojūtį, tiesiogiai ir atnaujinama kas valandą.",
     "news.feels.label": "Juntamas karštis Europoje",
-    "news.feels.lead": "Karščiausia Europoje šiuo metu juntama {city} – apie {value} °C pagal pojūtį. Štai tiesioginis juntamos temperatūros reitingas {count} Europos miestuose, atnaujinamas kas valandą.",
+    "news.feels.lead": "Karščiausia Europoje šiuo metu juntama mieste {city} – apie {value} °C pagal pojūtį. Štai tiesioginis juntamos temperatūros reitingas {count} Europos miestuose, atnaujinamas kas valandą.",
     "news.feels.explainTitle": "Kodėl „juntama“ temperatūra skiriasi nuo termometro rodmens",
     "news.feels.explainBody": "Juntama temperatūra sujungia oro temperatūrą su drėgme, vėju ir saule, kad įvertintų, ką iš tikrųjų jaučia kūnas. Didelė drėgmė neleidžia prakaitui garuoti, tad 30 °C drėgname ore gali jaustis kaip 38 °C, o sausas vėjelis tą patį rodmenį daro švelnesnį. Karščio riziką vertinkite pagal juntamą reikšmę, o ne pagal patį termometrą, ir darykite pertraukas, kai ji kyla.",
     "news.mug.metaTitle": "Tvankumas Europoje – drėgmės reitingas tiesiogiai",
