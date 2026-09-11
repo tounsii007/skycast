@@ -3969,7 +3969,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "aqi.usAqi": "US AQI",
     "aqi.indexSection": "شاخص کیفیت هوا",
     "aqi.pollutant.dust": "گرد و غبار",
-    "aqi.pollutant.ozone": "اُزون",
+    "aqi.pollutant.ozone": "ازن",
     "aqi.advice.0": "کیفیت هوا خوب است — فعالیت‌های بیرونی برای همه ایمن است.",
     "aqi.advice.1": "کیفیت هوا متوسط است — افراد بسیار حساس بهتر است فعالیت طولانی و شدید در فضای باز را محدود کنند.",
     "aqi.advice.2": "ناسالم برای گروه‌های حساس — افراد مبتلا به بیماری‌های تنفسی یا قلبی بهتر است فعالیت طولانی در فضای باز را کاهش دهند.",
