@@ -9,6 +9,7 @@ import { useLocale } from "@/lib/i18n";
 import { fmtNum, fmtPrecip, fmtZoned, speedUnit, toSpeed, toTemp } from "@/lib/units";
 import { pluralFrom } from "@/lib/plural";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
+import { cn } from "@/lib/cn";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Segmented } from "@/components/ui/Segmented";
 import { BRAND, ACCENT, ACCENTS } from "@/lib/colors";
@@ -18,6 +19,9 @@ import { ChartTip, type TipContent } from "@/components/ui/chart-tooltip";
 import type { DayPoint } from "@/lib/types";
 
 type Tab = "temp" | "precip" | "wind";
+
+/** One value label over the chart: small, bold, tabular digits, never wrapping. */
+const VALUE_CLS = "absolute whitespace-nowrap text-[11px] font-semibold leading-none tabular-nums";
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 
@@ -107,7 +111,9 @@ export function StatsChart() {
     if (!days) return null;
 
     const W = 560;
-    const H = 200;
+    // H is ALSO the rendered height in px (the plot box is h-[210px]), so the overlay labels
+    // below can be placed by the same numbers the SVG uses.
+    const H = 210;
     const padX = 18;
     // Asymmetric vertical padding: headroom up top for the high-temp labels that
     // sit ABOVE the peak, and a reserved bottom BAND for the low-temp labels (they
@@ -115,7 +121,7 @@ export function StatsChart() {
     // Catmull-Rom can overshoot) nor the value labels get clipped or collide with
     // the day labels. `plotBottom` is the lowest y a curve/bar reaches.
     const padTop = 26;
-    const padBottom = 38;
+    const padBottom = 48;
     const innerW = W - padX * 2;
     const innerH = H - padTop - padBottom;
     const plotBottom = padTop + innerH;
@@ -264,10 +270,16 @@ export function StatsChart() {
     setAnchor(null);
   };
 
+  /** A point of the SVG's own coordinate system, as a position inside the plot box. */
+  const at = (px: number, py: number) => ({ left: `${(px / W) * 100}%`, top: `${(py / H) * 100}%` });
+
   return (
     <GlassCard edge="ring">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+      {/* Kopf: auf dem Telefon untereinander (Titel, darunter die Reiter ueber die volle Breite),
+          ab sm in einer Zeile. Vorher lief alles in einem flex-wrap und die Reiter hingen je nach
+          Kartenbreite mal rechts, mal links unter dem Titel — nie buendig. */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
           <CardLabel>{rangeLabel}</CardLabel>
           {/* High/Low legend — moved out of the plot so the two series read
               without crowding the per-point labels. */}
@@ -289,20 +301,26 @@ export function StatsChart() {
           value={tab}
           onChange={setGewaehlt}
           ariaLabel={rangeLabel}
+          stretch
+          className="w-full sm:w-auto"
         />
       </div>
 
       {/* overflow-visible so a smooth curve that overshoots its data range is never
           clipped at the plot edge (the asymmetric padding keeps labels in-bounds). */}
-      <div ref={wrapRef} className="relative mt-4" onPointerLeave={clearTip}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full overflow-visible" preserveAspectRatio="none" role="img" aria-label={svgLabel}>
+      {/* Feste Hoehe statt einer, die mit der Breite schrumpft: vorher skalierte das SVG
+          gleichmaessig mit, und mit ihm jede Beschriftung — auf einem Telefon waren die Tage
+          noch ~6 px gross. Jetzt streckt sich nur die Grafik (die Linien sind
+          non-scaling-stroke), und alle Texte stehen als HTML darueber, in festen Groessen. */}
+      <div ref={wrapRef} className="relative mt-4 h-[210px]" onPointerLeave={clearTip}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full overflow-visible" preserveAspectRatio="none" role="img" aria-label={svgLabel}>
         {[0.25, 0.5, 0.75].map((g) => (
           <line key={g} x1={padX} x2={W - padX} y1={padTop + g * innerH} y2={padTop + g * innerH} stroke="rgba(148,168,214,0.08)" strokeWidth="1" />
         ))}
 
         {geom.temp &&
           (() => {
-            const { area, lineMax, lineMin, maxV, minV, yMax, yMin } = geom.temp;
+            const { area, lineMax, lineMin } = geom.temp;
             return (
               <g>
                 <defs>
@@ -314,16 +332,6 @@ export function StatsChart() {
                 <path d={area} fill="url(#tband)" />
                 <motion.path {...draw} d={lineMax} fill="none" stroke={ACCENTS.warn} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
                 <motion.path {...draw} d={lineMin} fill="none" stroke={BRAND} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-                {maxV.map((v, i) =>
-                  labelled(i) ? (
-                    <text key={`hi${i}`} x={x(i)} y={yMax[i] - 7} textAnchor="middle" fontSize="9" fill={v >= 33 ? ACCENTS.bad : ACCENTS.warn} className={v >= 33 ? "weathervio-alarm" : undefined}>{fmtNum(Math.round(v), tag)}°</text>
-                  ) : null,
-                )}
-                {minV.map((v, i) =>
-                  labelled(i) ? (
-                    <text key={`lo${i}`} x={x(i)} y={yMin[i] + 13} textAnchor="middle" fontSize="9" fill={BRAND}>{fmtNum(Math.round(v), tag)}°</text>
-                  ) : null,
-                )}
               </g>
             );
           })()}
@@ -338,9 +346,6 @@ export function StatsChart() {
                   return (
                     <g key={i}>
                       <rect x={x(i) - bw / 2} y={plotBottom - h} width={bw} height={h} rx="3" fill={v >= 50 ? ACCENTS.warn : "url(#pbar)"} />
-                      {labelled(i) && (
-                        <text x={x(i)} y={plotBottom - h - 4} textAnchor="middle" fontSize="9" fill={BRAND}>{fmtNum(v, tag)}%</text>
-                      )}
                     </g>
                   );
                 })}
@@ -356,43 +361,14 @@ export function StatsChart() {
 
         {geom.wind &&
           (() => {
-            const { vals, line, ys } = geom.wind;
+            const { vals, line } = geom.wind;
             return (
               <g>
                 <path d={`${line} L${x(vals.length - 1)},${plotBottom} L${x(0)},${plotBottom} Z`} fill={ACCENT} fillOpacity="0.12" />
                 <motion.path {...draw} d={line} fill="none" stroke={ACCENT} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-                {vals.map((_, i) => (
-                  <circle key={i} cx={x(i)} cy={ys[i]} r="2.5" fill={ACCENT} />
-                ))}
-                {vals.map((v, i) =>
-                  labelled(i) ? (
-                    <text key={`w${i}`} x={x(i)} y={ys[i] - 6} textAnchor="middle" fontSize="9" fill={ACCENT}>{fmtNum(Math.round(v), tag)}</text>
-                  ) : null,
-                )}
               </g>
             );
           })()}
-
-        {labels.map((l, i) =>
-          labelled(i) ? (
-            // Axis labels: use the documented (AA-raised) ink-dim token at full
-            // opacity instead of the stale dim rgba, and a tight dark scrim so
-            // the weekday ticks clear AA over the glass card's animated/bright
-            // backdrop. fontSize 11 matches the no-text-below-11px floor.
-            <text
-              key={i}
-              x={x(i)}
-              y={H - 8}
-              textAnchor="middle"
-              fontSize="11"
-              fontWeight="600"
-              fill="var(--color-ink-dim)"
-              style={{ textShadow: "0 0 1px rgba(6,9,20,0.95), 0 1px 2px rgba(6,9,20,0.85)" }}
-            >
-              {l}
-            </text>
-          ) : null,
-        )}
 
         {/* Invisible per-day hover columns → drive the shared portal tooltip. fill="transparent"
             (NOT "none") is pointer-hittable in SVG; they paint last so they capture the plot.
@@ -417,6 +393,63 @@ export function StatsChart() {
           <line x1={x(hot)} x2={x(hot)} y1={padTop} y2={plotBottom} stroke="rgba(148,168,214,0.35)" strokeWidth="1" pointerEvents="none" />
         )}
       </svg>
+
+      {/* Alle Beschriftungen als HTML ueber der Grafik: feste Schriftgroessen auf jedem Geraet,
+          gestochen scharf, und in der Farbe des Theme-Tokens statt mit einem dunklen Schatten,
+          der fuer das dunkle Theme gedacht war und auf der hellen Karte verschmierte. Die
+          Position ist dieselbe Zahl wie im SVG, nur als Prozent der Box. */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        {geom.temp &&
+          geom.temp.maxV.map((v, i) =>
+            labelled(i) ? (
+              <span
+                key={`hi${i}`}
+                className={cn(VALUE_CLS, v >= 33 && "weathervio-alarm")}
+                style={{ ...at(x(i), geom.temp!.yMax[i] - 6), translate: "-50% -100%", color: v >= 33 ? ACCENTS.bad : ACCENTS.warn }}
+              >
+                {fmtNum(Math.round(v), tag)}°
+              </span>
+            ) : null,
+          )}
+        {geom.temp &&
+          geom.temp.minV.map((v, i) =>
+            labelled(i) ? (
+              <span key={`lo${i}`} className={VALUE_CLS} style={{ ...at(x(i), geom.temp!.yMin[i] + 6), translate: "-50% 0", color: BRAND }}>
+                {fmtNum(Math.round(v), tag)}°
+              </span>
+            ) : null,
+          )}
+        {geom.precip &&
+          geom.precip.vals.map((v, i) =>
+            labelled(i) ? (
+              <span key={`p${i}`} className={VALUE_CLS} style={{ ...at(x(i), plotBottom - geom.precip!.heights[i] - 5), translate: "-50% -100%", color: BRAND }}>
+                {fmtNum(v, tag)}%
+              </span>
+            ) : null,
+          )}
+        {geom.wind &&
+          geom.wind.vals.map((v, i) => (
+            <span key={`w${i}`}>
+              <span className="absolute size-[6px] rounded-full" style={{ ...at(x(i), geom.wind!.ys[i]), translate: "-50% -50%", background: ACCENT }} />
+              {labelled(i) && (
+                <span className={VALUE_CLS} style={{ ...at(x(i), geom.wind!.ys[i] - 7), translate: "-50% -100%", color: ACCENT }}>
+                  {fmtNum(Math.round(v), tag)}
+                </span>
+              )}
+            </span>
+          ))}
+        {labels.map((l, i) =>
+          labelled(i) ? (
+            <span
+              key={`d${i}`}
+              className="absolute whitespace-nowrap text-xs font-semibold leading-none text-ink-soft"
+              style={{ ...at(x(i), H - 12), translate: "-50% -50%" }}
+            >
+              {l}
+            </span>
+          ) : null,
+        )}
+      </div>
       </div>
 
       <ChartTip

@@ -35,6 +35,11 @@ interface Props<T extends string> {
   /** pills only: lay every item out in a SINGLE horizontally-scrollable row
    *  (no wrapping to multiple lines). Keeps a long category list to one line. */
   scroll?: boolean;
+  /** track only: below `sm` the reiter fill the track's full width — each as wide as its label
+   *  plus an equal share of what is left (`flex-auto`, not `flex-1`: equal widths cut
+   *  "Niederschlag" off at 320 px while "Wind" sat in empty space). From `sm` up they size to
+   *  their labels again. A label longer than its share truncates instead of wrapping. */
+  stretch?: boolean;
   className?: string;
   /** Optional id prefix so external tabpanels can be wired via aria-controls. */
   idBase?: string;
@@ -60,6 +65,7 @@ export function Segmented<T extends string>({
   idBase,
   controls,
   itemClassName,
+  stretch = false,
 }: Props<T>) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -175,6 +181,7 @@ export function Segmented<T extends string>({
                     // compact strip on pointer devices.
                     // shrink-0 so items keep their size and the track scrolls (see container).
                     "inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl px-3 py-1 text-xs font-medium transition sm:min-h-0",
+                    stretch && "min-w-0 flex-auto px-2 sm:flex-none sm:px-3",
                     selected ? "bg-brand/25 text-brand" : "text-ink-soft hover:text-ink",
                   )
                 : cn(
@@ -196,7 +203,7 @@ export function Segmented<T extends string>({
                 aria-hidden={true}
               />
             )}
-            {it.label}
+            {stretch ? <span className="truncate">{it.label}</span> : it.label}
           </button>
         );
       })}

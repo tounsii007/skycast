@@ -180,6 +180,18 @@ describe("StatsChart", () => {
     expect(screen.getByRole("img")).toHaveAttribute("aria-label", "Temperature: High 23°C, Low 10°C");
   });
 
+  it("writes day and value labels as HTML over the chart, never as SVG text that scales with it", () => {
+    const { container } = renderChart();
+    // Inside the SVG: only graphics. A <text> there shrinks with the card (≈6 px on a phone).
+    expect(container.querySelectorAll("svg text")).toHaveLength(0);
+    // Over it: one weekday label per shown day, at a fixed CSS size.
+    const days = [...container.querySelectorAll('[aria-hidden="true"] span.text-xs')].map((s) => s.textContent);
+    expect(days).toHaveLength(FIXTURE.daily.length);
+    // And the temperature values are there as well (high 22/26/19, low 12/14/11).
+    const vals = [...container.querySelectorAll('[aria-hidden="true"] span.tabular-nums')].map((s) => s.textContent);
+    expect(vals).toEqual(expect.arrayContaining(["26°", "11°"]));
+  });
+
   it("falls back to the skeleton while loading (no geometry computed)", () => {
     forecastState = { forecast: null, loading: true };
     renderChart();
