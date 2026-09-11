@@ -10,9 +10,15 @@
 // per Volume gemountet auf ./logs/nginx/access-YYYY-MM-DD.log).
 //
 // Erwartetes Format (log_format app_main, deploy/nginx.conf):
-//   $time_iso8601 $remote_addr "$method $uri $proto" status= bytes= rt= ut= us= uaddr= host= agent=""
-// Query-Strings und Referer werden bewusst NICHT geloggt (Datenschutz) — eine Quellen-/
+//   $time_iso8601 $remote_addr "$method $uri$wv_log_query $proto" status= bytes= rt= ut= us= uaddr= host= agent=""
+// Referer werden bewusst NICHT geloggt (Datenschutz). Query-Strings stehen seit Ende August
+// im Log, aber geschwärzt: sobald einer ort-, positions- oder zugangsbezogene Parameter trägt
+// (q, place, lat, lon, token …), schreibt nginx nur `?<redacted>` ($wv_log_query-Map). Dieses
+// Skript schneidet die Query ohnehin überall ab und wertet nur Pfade aus — eine Quellen- oder
 // Suchbegriff-Analyse ist daraus also nicht möglich, wohl aber Pfade, Status, Latenz, Geräte.
+//
+// Gepackte Tage: deploy/logs-retain.sh packt ältere Logs mit gzip an Ort und Stelle zu
+// access-YYYY-MM-DD.log.gz; ohne Dateiargument sucht das Skript beide Formen.
 //
 // AUFRUF:
 //   node scripts/analyse-aufrufe.mjs                     # gestern, ./logs/nginx/access-<gestern>.log

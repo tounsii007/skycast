@@ -23,6 +23,25 @@ import { EN_DIR, INTL_DIR } from "@/test/app-tree";
  * What remains is a file whose job is to send a visitor there from somewhere else. If a new
  * vertical ships without one, this fails at the point the route is added — not months later when
  * someone notices they can't reach their own city.
+ *
+ * HOW TO PROVE IT STILL CATCHES (its sibling vertical-canonical.guard.test.ts carries the same
+ * note). `SRC` is resolved against process.cwd(), so this guard can be pointed at a MUTATED tree
+ * without touching the real one: copy every .ts/.tsx under src/ somewhere scratch, inject one
+ * defect, and run it FROM that copy —
+ *
+ *   cd <copy> && node <web>/node_modules/vitest/vitest.mjs run --root <web> \
+ *     --config <web>/vitest.config.ts src/lib/seo/route-reachability.guard.test.ts
+ *
+ * The 30.08.2026 round: an unmutated control (green — a probe without that control proves
+ * nothing) plus ten defects, one at a time. The viewPagePath needle deleted; a path literal
+ * renamed; the link surviving only in a line comment; only in a block comment; only in crawl
+ * plumbing; only inside the route's own detail directory; only inside its own view tree; a new
+ * per-entity route with nothing linking to it; a hub link demoted into the detail route; the
+ * single /faq entry deleted. Ten of ten went red, each naming the right segment.
+ *
+ * WHAT THE SAME ROUND SHOWS IT DOES NOT CATCH: this matches TEXT, so any file that merely SPELLS
+ * the path — a retired-path table, a redirect map, a bare string constant — reads as an entry
+ * point. Replace a route's last real link with such a mention and the guard stays green.
  */
 
 const SRC = "src";
@@ -70,14 +89,17 @@ function sourceFiles(): string[] {
 
 /** Every source file, walked ONCE, with its comments already stripped.
  *
- *  The reachability case below runs for each of ~38 routes and used to call sourceFiles() and then
- *  read AND stripComments() every file inside that filter — about 26,000 reads and 26,000 regex
- *  passes for the file. It passed on its own in 70 s and timed out at the 20 s per-test limit inside
- *  the full suite on 30.08.2026, which is the worst way for a guard to fail: on machine load rather
- *  than on a defect, so the next person learns to re-run it rather than to read it.
+ *  The reachability case below runs once per route and used to call sourceFiles() and then read AND
+ *  stripComments() every file inside that filter: 1,289 files × 37 routes ≈ 47,700 reads and as
+ *  many regex passes for the file. It passed on its own and timed out at the 20 s per-test limit
+ *  inside the full suite on 30.08.2026, which is the worst way for a guard to fail: on machine load
+ *  rather than on a defect, so the next person learns to re-run it rather than to read it.
  *
  *  Hoisted to one pass. The comment stripping is the expensive half and its result never varies by
- *  route, so caching it changes nothing about what the guard decides. */
+ *  route, so caching it changes nothing about what the guard DECIDES — which is not assumed here
+ *  but measured: on 30.08.2026 both paths, the cached one and the per-test one it replaced, were
+ *  run over the real tree and their linker sets compared route by route. All 37 identical, zero
+ *  differences, 75.4 s of reading and stripping down to a 1.1 s build plus 1.9 s of filtering. */
 const SOURCES = sourceFiles();
 const STRIPPED = new Map(SOURCES.map((f) => [f, stripComments(readFileSync(f, "utf8"))] as const));
 
@@ -118,12 +140,30 @@ function ownViewTree(segment: string): Set<string> {
       })(join(base, e.name));
     }
   }
-  for (const page of pages) {
-    const src = readFileSync(page, "utf8");
+  // TRANSITIVE, not just the page's direct imports. Following only depth 1 left the guard blind to
+  // exactly the shape it was built for: a route whose only link sits in a component one import
+  // level down counts that component as an outside entry point, so a purely self-referencing mesh
+  // reads as reachable. Measured 30.08.2026 by building such a route: the link at depth 2 left the
+  // guard GREEN, the same link at depth 1 red, no link at all red — depth was the only variable.
+  // Across the 37 routes the depth-1 view saw 327 files where the real render tree holds 2 292, so
+  // 86 % of each tree was invisible to the self-reference check. No route was green ONLY because of
+  // this at the time it was found — it was a latent hole, not a live lie, which is precisely when
+  // it is cheap to close.
+  //
+  // The fixpoint is affordable because STRIPPED already holds every source: this adds map lookups,
+  // not file reads. Cycles terminate on the `seen` check.
+  const queue = [...pages];
+  const seen = new Set(pages);
+  while (queue.length) {
+    const file = queue.pop()!;
+    const src = STRIPPED.get(file) ?? readFileSync(file, "utf8");
     for (const m of src.matchAll(/from\s+"@\/([^"]+)"/g)) {
       for (const ext of [".tsx", ".ts"]) {
         const cand = join(SRC, m[1].split("/").join(sep) + ext);
-        if (existsSync(cand)) own.add(cand);
+        if (!existsSync(cand) || seen.has(cand)) continue;
+        seen.add(cand);
+        own.add(cand);
+        queue.push(cand);
       }
     }
   }
