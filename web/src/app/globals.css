@@ -819,6 +819,25 @@ body {
     0 0 4px rgba(6, 9, 20, 0.6);
 }
 
+/* Breadcrumb trails ride the bare animated weather background — no panel under them — and in the
+   dark theme a partly-cloudy scene puts a blurred cloud (rgb 190 205 235 at 0.5) right where the
+   trail sits: the ink-dim middle crumb ("Marburg") vanished on /de/heat-stress/germany/marburg
+   (seen 11.09.2026). 61 views build their own `<nav class="text-xs text-ink-dim">`, so the same
+   per-glyph scrim as `.on-glass` is applied to that shape here instead of in 61 files; the light
+   theme gets the inverted halo exactly like `.on-glass` does. */
+main nav.text-xs.text-ink-dim {
+  text-shadow:
+    0 0 1px rgba(6, 9, 20, 0.95),
+    0 1px 2px rgba(6, 9, 20, 0.85),
+    0 0 4px rgba(6, 9, 20, 0.6);
+}
+html[data-theme="light"] main nav.text-xs.text-ink-dim {
+  text-shadow:
+    0 0 1px rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(255, 255, 255, 0.85),
+    0 0 4px rgba(255, 255, 255, 0.6);
+}
+
 /* ---------- Tabular figures ----------
    Canonical rule for every live-updating numeral (hero temp, metric numbers,
    chart/map readouts). Fixed-advance digits so a value ticking 28→29 doesn't

@@ -59,6 +59,12 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
   const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
   const deg = (v: number | null, digits = 0) => (v == null ? "—" : `${n(v, digits)} °C`);
   const levelName = (lv: HeatStressLevel) => p(`level.${lv}`);
+  // The level as the PREDICATE of "Heat stress in X is currently ___:" (summary, FAQ). Levels 1–4
+  // fit as their lower-cased names ("moderate", "high"); level 0 did not — its name is the bare
+  // "None"/"Kein"/"Aucun", which gave "Der Hitzestress in Marburg ist derzeit kein:" on every cool
+  // day, i.e. on most pages most of the time. It takes an adjective of its own (levelPhrase.0,
+  // agreeing with each template's subject noun: "vernachlässigbar", "незначительная" …).
+  const levelPredicate = (lv: HeatStressLevel) => (lv === 0 ? p("levelPhrase.0") : levelName(lv).toLowerCase());
 
   const data = await getHeatStressCached(city.lat, city.lon);
 
@@ -84,7 +90,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
 
   const summary = p("summary", {
     city: cityName,
-    level: levelName(level).toLowerCase(),
+    level: levelPredicate(level),
     apparent: deg(cur.apparentC, 0),
     peak: deg(data.peakApparentC, 0),
   });
@@ -174,7 +180,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
   });
 
   const faqs = [
-    { q: p("faqQ1", { city: cityName }), a: p("faqA1", { city: cityName, level: levelName(level).toLowerCase(), apparent: deg(cur.apparentC, 0) }) },
+    { q: p("faqQ1", { city: cityName }), a: p("faqA1", { city: cityName, level: levelPredicate(level), apparent: deg(cur.apparentC, 0) }) },
     {
       q: p("faqQ2"),
       // The definition of the wet-bulb temperature is the same everywhere and stays so; what is
