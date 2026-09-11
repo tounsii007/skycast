@@ -36,9 +36,11 @@ export function CityHourly({ times, temps, timezone, ariaLabel, peakRain }: Prop
         values={temps}
         interactive
         zeroBaseline={false}
-        // Taller than the old 96 px by the two label bands the extremes reserve, so the curve
-        // itself keeps its height.
-        height={124}
+        // The curve's own height; the extremes' label bands are added above and below it
+        // (Sparkline, v1.26.5), so the box stays the 124 px it was.
+        height={88}
+        // The hour of each extreme is written next to its value ("Max. 22 °C · 15:00").
+        times={local}
         strokeWidth={2.5}
         ariaLabel={ariaLabel}
         formatValue={(n) => `${Math.round(n)} °C`}

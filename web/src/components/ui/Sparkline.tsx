@@ -42,7 +42,12 @@ interface Props {
    *  differently-scaled renewables read by shape). On scrub it gets its own
    *  crosshair dot, and the `tip` callback can surface both values at the hovered
    *  index — i.e. one tooltip covering BOTH lines. */
-  overlaySeries?: { values: number[]; color: string };
+  overlaySeries?: {
+    values: number[];
+    color: string;
+    /** Formats the overlay's own min/max labels. Without it the overlay gets no extremes. */
+    format?: (n: number) => string;
+  };
   /** Anchor the y-axis at 0 so curve height reflects absolute magnitude (default
    *  false). Use for non-negative metrics so a flat-low series doesn't get
    *  stretched to fill the height and exaggerate tiny fluctuations. */
@@ -56,21 +61,31 @@ interface Props {
    *  focusable role="img" scrubbable with the arrow keys. */
   ariaLabel?: string;
   /** Always-visible markers on the series' lowest and highest point, each with its value
-   *  written next to it — so the range reads without hovering. Opt-in: the plot reserves a
-   *  label band above and below the curve only when this is set, so every other chart keeps
-   *  its exact current shape. Pass the ALREADY-LOCALIZED short words ("Max." / "Min.",
-   *  "最高" / "最低" …); the component adds no text of its own. */
-  extremes?: {
-    format: (n: number) => string;
-    highLabel?: string;
-    lowLabel?: string;
-    highColor?: string;
-    lowColor?: string;
-  };
+   *  written next to it — so the range reads without hovering (a phone has no hover).
+   *
+   *  Since v1.26.5 this is ON BY DEFAULT wherever the chart already knows how to write its
+   *  values (`formatValue`), in the curve's own colour; the overlay series gets its own pair
+   *  when it carries a `format`. Pass an object to set words/colours ("Max." / "Min.",
+   *  "最高" / "最低" … — already localized; the component adds no text of its own), or
+   *  `false` for an inline micro-trend that has no room for labels. The label bands are ADDED
+   *  above and below `height`, so the curve itself keeps the height the caller asked for. */
+  extremes?:
+    | {
+        format: (n: number) => string;
+        highLabel?: string;
+        lowLabel?: string;
+        highColor?: string;
+        lowColor?: string;
+      }
+    | false;
 }
 
-/** Vertical room kept free above and below the curve for the extremes' value labels. */
+/** Vertical room added above and below the curve for one row of extreme labels. */
 const EXTREME_BAND = 18;
+/** One more row, when a second series' label would collide with the first's. */
+const EXTREME_ROW = 13;
+/** Rough glyph advance of the 11 px tabular label, px — enough to tell two labels apart. */
+const LABEL_CH = 6.4;
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
@@ -122,9 +137,20 @@ export function Sparkline({
   // is the hot path (a pointer move sets `hover`/`anchor` and would otherwise
   // re-run Math.min/max + two d3 path generators each frame). Keyed on the inputs
   // that actually change the shape; `hover`/`anchor` are intentionally excluded.
-  // Keyed on WHETHER extremes are shown, not on the object: callers pass it inline, and a new
+  // Resolved extremes: an explicit object, or — by default — the chart's own formatter in the
+  // curve's colour. `false` switches them off.
+  const ext0 =
+    extremes === false ? null : extremes ?? (formatValue ? { format: formatValue } : null);
+  const autoColours = extremes === undefined;
+  const ovFormat = ext0 ? overlaySeries?.format ?? null : null;
+  // Keyed on WHETHER extremes are shown, not on the objects: callers pass them inline, and a new
   // object every render would re-run this memo on every scrub move — the hot path it exists for.
-  const hasExtremes = !!extremes;
+  const hasExtremes = !!ext0;
+  const hasOvExtremes = !!ovFormat;
+  // Label band added ABOVE and BELOW the requested height (one row, two when a second series
+  // may need to step aside). The curve keeps exactly `height`; the box grows by 2 × band.
+  const bandPx = hasExtremes ? EXTREME_BAND + (hasOvExtremes ? EXTREME_ROW : 0) : 0;
+  const H = height + bandPx * 2;
   const geom = useMemo(() => {
     if (!values.length) return null;
     const dataMin = Math.min(...values);
@@ -133,28 +159,27 @@ export function Sparkline({
     const max = dataMax;
     const span = max - min || 1;
     const pad = strokeWidth + 2;
-    // Vertical padding: the stroke margin, plus a label band top and bottom when the extremes
-    // are marked — the high's value sits above its point, the low's below, both inside the box.
-    const padY = hasExtremes ? pad + EXTREME_BAND : pad;
+    // Vertical padding: the stroke margin plus the label band; the plot itself stays `height`.
+    const padY = pad + bandPx;
+    const plotH = H - padY * 2;
     const stepX = (w - pad * 2) / (values.length - 1 || 1);
 
     const pts: [number, number][] = values.map((v, i) => [
       pad + i * stepX,
-      padY + (1 - (v - min) / span) * (height - padY * 2),
+      padY + (1 - (v - min) / span) * plotH,
     ]);
 
     // Optional second series on its OWN y-scale (independent magnitude), so two
     // differently-scaled renewables overlay by shape; same x-step as the primary.
+    const ovVals = overlaySeries?.values ?? [];
     const ovPts: [number, number][] | null =
-      overlaySeries && overlaySeries.values.length
+      overlaySeries && ovVals.length
         ? (() => {
-            const oMin0 = Math.min(...overlaySeries.values);
-            const oMax = Math.max(...overlaySeries.values);
+            const oMin0 = Math.min(...ovVals);
+            const oMax = Math.max(...ovVals);
             const oMin = zeroBaseline ? Math.min(0, oMin0) : oMin0;
             const oSpan = oMax - oMin || 1;
-            return overlaySeries.values.map(
-              (v, i) => [pad + i * stepX, padY + (1 - (v - oMin) / oSpan) * (height - padY * 2)] as [number, number],
-            );
+            return ovVals.map((v, i) => [pad + i * stepX, padY + (1 - (v - oMin) / oSpan) * plotH] as [number, number]);
           })()
         : null;
 
@@ -162,21 +187,24 @@ export function Sparkline({
     // standard) for both the stroke and the gradient area. Always renders the
     // FULL series, edge to edge.
     const lineGen = d3line<[number, number]>().x((d) => d[0]).y((d) => d[1]).curve(curveMonotoneX);
-    const areaGen = d3area<[number, number]>().x((d) => d[0]).y0(height).y1((d) => d[1]).curve(curveMonotoneX);
+    const areaGen = d3area<[number, number]>().x((d) => d[0]).y0(H - bandPx).y1((d) => d[1]).curve(curveMonotoneX);
     const line = lineGen(pts) ?? "";
     const area = areaGen(pts) ?? "";
     const ovLine = ovPts ? (lineGen(ovPts) ?? "") : "";
 
     // Shared y-mapping (value → pixel) so reference overlays line up with the curve.
-    const yOf = (v: number) => clamp(padY + (1 - (v - min) / span) * (height - padY * 2), 0, height);
+    const yOf = (v: number) => clamp(padY + (1 - (v - min) / span) * plotH, bandPx, H - bandPx);
 
     // First occurrence of each extreme. A flat series has no range to point at, so none.
-    const iMax = values.indexOf(dataMax);
-    const iMin = values.indexOf(dataMin);
-    const ext = hasExtremes && dataMax !== dataMin ? { iMax, iMin } : null;
+    const ext = hasExtremes && dataMax !== dataMin ? { iMax: values.indexOf(dataMax), iMin: values.indexOf(dataMin) } : null;
+    const ovMax = ovVals.length ? Math.max(...ovVals) : 0;
+    const ovMin = ovVals.length ? Math.min(...ovVals) : 0;
+    const ovExt =
+      hasOvExtremes && ovPts && ovMax !== ovMin ? { iMax: ovVals.indexOf(ovMax), iMin: ovVals.indexOf(ovMin) } : null;
 
     return {
       ext,
+      ovExt,
       pts,
       ovPts,
       line,
@@ -187,7 +215,7 @@ export function Sparkline({
       leftPct: (i: number) => `${(pts[i][0] / w) * 100}%`,
       topPx: (i: number) => `${pts[i][1]}px`,
     };
-  }, [values, overlaySeries, height, w, zeroBaseline, strokeWidth, hasExtremes]);
+  }, [values, overlaySeries, H, bandPx, w, zeroBaseline, strokeWidth, hasExtremes, hasOvExtremes]);
 
   // Per-INSTANCE gradient id. It was derived from the colour, so two sparklines in the same hue
   // on one page (the pro board draws several) emitted the same id twice — invalid HTML, and the
@@ -197,14 +225,7 @@ export function Sparkline({
   const instanceId = useId();
 
   if (!geom) return null;
-  const { ext, pts, ovPts, line, area, ovLine, yOf, pad, leftPct, topPx } = geom;
-
-  /** Keep an extreme's label inside the chart at the two ends: centred on its point in the
-   *  middle, left-aligned near the left edge, right-aligned near the right one. */
-  const alignX = (i: number) => {
-    const f = pts[i][0] / w;
-    return f < 0.12 ? "-8%" : f > 0.88 ? "-92%" : "-50%";
-  };
+  const { ext, ovExt, pts, ovPts, line, area, ovLine, yOf, pad, leftPct, topPx } = geom;
 
   const id = `sp-${instanceId.replace(/[^a-z0-9]/gi, "")}`;
   const animated = animate && !reduce;
@@ -249,7 +270,7 @@ export function Sparkline({
     <div
       ref={wrapRef}
       className={cn("relative outline-none", interactive && "cursor-crosshair", keyboard && "focus-visible:ring-2 focus-visible:ring-white/40", className)}
-      style={{ height, touchAction: interactive ? "pan-y" : undefined }}
+      style={{ height: H, touchAction: interactive ? "pan-y" : undefined }}
       role={ariaLabel ? "img" : undefined}
       aria-label={ariaLabel}
       tabIndex={keyboard ? 0 : undefined}
@@ -261,8 +282,8 @@ export function Sparkline({
     >
       <svg
         width="100%"
-        height={height}
-        viewBox={`0 0 ${w} ${height}`}
+        height={H}
+        viewBox={`0 0 ${w} ${H}`}
         className="block overflow-visible"
         aria-hidden="true"
       >
@@ -357,7 +378,7 @@ export function Sparkline({
             x1={pts[hover][0]}
             y1={0}
             x2={pts[hover][0]}
-            y2={height}
+            y2={H}
             stroke={color}
             strokeOpacity={0.45}
             strokeWidth={1}
@@ -386,34 +407,65 @@ export function Sparkline({
         />
       )}
 
-      {/* Always-on extremes: a dot on the highest and the lowest point, each with its value. */}
-      {ext && extremes && (
-        <>
-          {([
-            { i: ext.iMax, word: extremes.highLabel, c: extremes.highColor ?? "#ff9f43", above: true },
-            { i: ext.iMin, word: extremes.lowLabel, c: extremes.lowColor ?? color, above: false },
-          ] as const).map(({ i, word, c, above }) => (
-            <span key={above ? "max" : "min"} aria-hidden="true">
+      {/* Always-on extremes: a dot on the highest and the lowest point of each series, with its
+          value and — when the chart knows its times — the hour it falls on. */}
+      {ext0 && (ext || ovExt) && (() => {
+        type Mark = { key: string; x: number; y: number; text: string; time?: string; word?: string; c: string; above: boolean; row: number };
+        const marks: Mark[] = [];
+        const push = (key: string, xy: [number, number] | undefined, v: number, i: number, fmt: (n: number) => string, c: string, above: boolean, word?: string) => {
+          if (!xy) return;
+          marks.push({ key, x: xy[0], y: xy[1], text: fmt(v), time: times?.[i], word, c, above, row: 0 });
+        };
+        if (ext) {
+          push("max", pts[ext.iMax], values[ext.iMax], ext.iMax, ext0.format, autoColours ? color : ext0.highColor ?? "#ff9f43", true, ext0.highLabel);
+          push("min", pts[ext.iMin], values[ext.iMin], ext.iMin, ext0.format, autoColours ? color : ext0.lowColor ?? color, false, ext0.lowLabel);
+        }
+        if (ovExt && ovPts && ovFormat && overlaySeries) {
+          push("omax", ovPts[ovExt.iMax], overlaySeries.values[ovExt.iMax], ovExt.iMax, ovFormat, overlaySeries.color, true);
+          push("omin", ovPts[ovExt.iMin], overlaySeries.values[ovExt.iMin], ovExt.iMin, ovFormat, overlaySeries.color, false);
+        }
+        // Two series put both maxima on the top edge (each on its own scale) — when two labels on
+        // the same side would overprint, the later one steps one row further out.
+        const width = (m: Mark) => ((m.word ? m.word.length + 1 : 0) + m.text.length + (m.time ? m.time.length + 3 : 0)) * LABEL_CH;
+        const spanOf = (m: Mark) => {
+          const f = m.x / w;
+          const wd = width(m);
+          const left = f < 0.12 ? m.x - wd * 0.08 : f > 0.88 ? m.x - wd * 0.92 : m.x - wd / 2;
+          return [left, left + wd] as const;
+        };
+        for (let a = 0; a < marks.length; a++) {
+          for (let b = 0; b < a; b++) {
+            if (marks[a].above !== marks[b].above || marks[a].row !== marks[b].row) continue;
+            const [l1, r1] = spanOf(marks[a]);
+            const [l2, r2] = spanOf(marks[b]);
+            if (l1 < r2 + 4 && l2 < r1 + 4) marks[a].row = 1;
+          }
+        }
+        return marks.map((m) => {
+          const off = 7 + m.row * EXTREME_ROW;
+          return (
+            <span key={m.key} aria-hidden="true">
               <span
                 className="pointer-events-none absolute size-2 rounded-full ring-2 ring-white/80"
-                style={{ left: leftPct(i), top: topPx(i), translate: "-50% -50%", background: c }}
+                style={{ left: `${(m.x / w) * 100}%`, top: `${m.y}px`, translate: "-50% -50%", background: m.c }}
               />
               <span
                 className="pointer-events-none absolute whitespace-nowrap text-[11px] font-semibold tabular-nums leading-none"
                 style={{
-                  left: leftPct(i),
-                  top: topPx(i),
-                  translate: `${alignX(i)} ${above ? "calc(-100% - 7px)" : "7px"}`,
-                  color: c,
+                  left: `${(m.x / w) * 100}%`,
+                  top: `${m.y}px`,
+                  translate: `${m.x / w < 0.12 ? "-8%" : m.x / w > 0.88 ? "-92%" : "-50%"} ${m.above ? `calc(-100% - ${off}px)` : `${off}px`}`,
+                  color: m.c,
                 }}
               >
-                {word ? <span className="font-medium opacity-80">{word} </span> : null}
-                {extremes.format(values[i])}
+                {m.word ? <span className="font-medium opacity-80">{m.word} </span> : null}
+                {m.text}
+                {m.time ? <span className="font-medium text-ink-dim"> · {m.time}</span> : null}
               </span>
             </span>
-          ))}
-        </>
-      )}
+          );
+        });
+      })()}
 
       {/* Crosshair tracking dot while scrubbing. */}
       {hover !== null && (

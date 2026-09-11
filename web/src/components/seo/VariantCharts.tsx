@@ -44,7 +44,9 @@ export function TempTrend({
       <div className="mt-3">
         <Sparkline
           values={maxVals}
-          overlaySeries={{ values: minVals, color: ACCENTS.cold }}
+          // Both curves mark their own warmest and coldest day (with the day), in their colour.
+          overlaySeries={{ values: minVals, color: ACCENTS.cold, format: (n) => `${round(n)}°` }}
+          formatValue={(n) => `${round(n)}°`}
           color={ACCENTS.hot}
           height={90}
           interactive

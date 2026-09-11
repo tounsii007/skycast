@@ -403,6 +403,7 @@ export const ui: Record<string, string> = {
  "pro.grp.garden": "Vườn & nông nghiệp",
  "pro.grp.sky": "Nắng & mưa",
  "pro.temp48.title": "Nhiệt độ trong 48 giờ tới",
+ "pro.temp6.title": "Nhiệt độ trong 6 giờ tới",
  "hourly.rainPauseFrom": "Ngớt mưa từ {time}",
  "hourly.rainFrom": "Mưa tiếp theo lúc {time}",
  "hourly.noRain": "Không mưa trong vài giờ tới",

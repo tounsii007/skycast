@@ -18,6 +18,9 @@ import {
   Sun,
   SunMedium,
   Thermometer,
+  TrendingDown,
+  TrendingUp,
+  MoveRight,
   Waves,
   Wind,
 } from "lucide-react";
@@ -29,7 +32,6 @@ import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { CardEdge, type CardEdgeVariant } from "@/components/ui/CardEdge";
 import { Gauge } from "@/components/ui/Gauge";
 import { Sparkline } from "@/components/ui/Sparkline";
-import { HeatStrip } from "@/components/ui/HeatStrip";
 import { BarSeries } from "@/components/ui/BarSeries";
 import { WindRose } from "@/components/ui/WindRose";
 import { CountUp } from "@/components/ui/CountUp";
@@ -39,6 +41,7 @@ import { fetchWithLkg } from "@/lib/lkg";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { AdRectangle } from "@/components/ads";
 import { BRAND, ACCENTS, tint } from "@/lib/colors";
+import { cn } from "@/lib/cn";
 import { useLocationGate } from "@/lib/location-gate";
 
 // Aviation flight categories are international ICAO/FAA abbreviations (VFR,
@@ -125,30 +128,16 @@ export function ProBoard() {
   // current hour), so the Sparkline scrub tooltip can show "value · time".
   const hourLabels = data.times.map((s) => fmtClock(s, tag));
 
-  // Aggregate-strip derivations: the 48h temperature heatmap + the 24h
+  // Aggregate-strip derivations: the next-hours temperature tiles + the 24h
   // precipitation-window bars share the outlook block's localized hour labels.
   const outlookLabels = outlook.times.map((s) => fmtClock(s, tag));
-  const tMin = outlook.temp.length ? Math.min(...outlook.temp) : 0;
-  const tMax = outlook.temp.length ? Math.max(...outlook.temp) : 0;
-  // Daypart min/max across the whole 48h window, bucketed by local hour (morning
-  // 06–11, afternoon 12–17, evening 18–23) — a glanceable "how warm/cool is each
-  // part of the day" beneath the hour ribbon. `outlook.times` are naive-local, so
-  // the hour is read straight off the timestamp string.
-  const dayparts = (() => {
-    const buckets: Record<string, number[]> = { morning: [], afternoon: [], evening: [] };
-    for (let i = 0; i < outlook.temp.length; i++) {
-      const hh = parseInt((outlook.times[i] ?? "").slice(11, 13), 10);
-      if (hh >= 6 && hh <= 11) buckets.morning.push(outlook.temp[i]);
-      else if (hh >= 12 && hh <= 17) buckets.afternoon.push(outlook.temp[i]);
-      else if (hh >= 18 && hh <= 23) buckets.evening.push(outlook.temp[i]);
-    }
-    const mm = (a: number[]) => (a.length ? { min: Math.min(...a), max: Math.max(...a) } : null);
-    return [
-      { key: "pro.daypart.morning", range: mm(buckets.morning) },
-      { key: "pro.daypart.afternoon", range: mm(buckets.afternoon) },
-      { key: "pro.daypart.evening", range: mm(buckets.evening) },
-    ];
-  })();
+  // The next six hours (v1.26.5). The card showed a 48-cell ribbon whose cells carried no
+  // numbers plus three daypart tiles; it now shows the six hours themselves, each with its
+  // temperature, and names the low and the high with their hour.
+  const next = outlook.temp.slice(0, 6);
+  const nextMax = next.length ? next.indexOf(Math.max(...next)) : -1;
+  const nextMin = next.length ? next.indexOf(Math.min(...next)) : -1;
+  const flat = nextMax < 0 || next[nextMax] === next[nextMin];
   const pop24 = outlook.pop.slice(0, 24);
   const popPeak = pop24.length ? Math.max(...pop24) : 0;
   // Wind-rose prevailing direction (the sector the wind blew from most often).
@@ -195,50 +184,53 @@ export function ProBoard() {
         animate="show"
         className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
       >
-      {/* 48-hour temperature heatmap — a full-width "conditions ribbon" anchoring
-          the board. A NEW visualization type: one colour-ramped cell per hour,
-          night cells dimmed for the day/night rhythm; scrub for temp + time. */}
+      {/* Next 6 hours — six hour tiles (time · colour chip · temperature), the warmest and the
+          coldest ringed and named, with their hour repeated in the line below. */}
       <motion.div variants={card} whileHover="hover" className="sm:col-span-2 lg:col-span-3">
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
           <CardGlow color={ACCENTS.warn} />
           <div className="flex items-center justify-between">
-            <CardLabel>{t("pro.temp48.title")}</CardLabel>
+            <CardLabel>{t("pro.temp6.title")}</CardLabel>
             <span className="grid size-7 place-items-center rounded-xl bg-warn/10 text-warn transition-transform duration-300 group-hover:scale-110"><Thermometer className="size-4" /></span>
           </div>
-          <HeatStrip
-            values={outlook.temp}
-            colorFor={tempColor}
-            times={outlookLabels}
-            isDay={outlook.isDay}
-            height={34}
-            className="mt-3"
-            formatValue={(v) => fmtTemp(v, units, true, tag)}
-            tickEvery={6}
-            tickLabel={(i) => outlookLabels[i] ?? ""}
-            ariaLabel={t("pro.temp48.title")}
-          />
-          <div className="mt-2 flex items-center gap-4 text-xs text-ink-dim">
-            <span className="tnum whitespace-nowrap">{t("chart.low")} <span className="font-semibold text-ink-soft">{fmtTemp(tMin, units, true, tag)}</span></span>
-            <span className="tnum whitespace-nowrap">{t("chart.high")} <span className="font-semibold text-ink-soft">{fmtTemp(tMax, units, true, tag)}</span></span>
-          </div>
-          {/* Per-daypart min/max across the 48h window — morning / afternoon /
-              evening, so the ribbon's shape is also readable as concrete numbers. */}
-          <dl className="mt-3 grid grid-cols-3 gap-2">
-            {dayparts.map((d) => (
-              <div key={d.key} className="inset-surface rounded-2xl px-3 py-2 text-center">
-                <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{t(d.key)}</dt>
-                {d.range ? (
-                  <dd className="tnum mt-1 text-sm font-semibold">
-                    <span style={{ color: tempInk(d.range.min) }}>{fmtTemp(d.range.min, units, false, tag)}°</span>
-                    <span className="text-ink-dim"> – </span>
-                    <span style={{ color: tempInk(d.range.max) }}>{fmtTemp(d.range.max, units, false, tag)}°</span>
-                  </dd>
-                ) : (
-                  <dd className="mt-1 text-sm text-ink-dim">—</dd>
-                )}
-              </div>
-            ))}
-          </dl>
+          <ol className="mt-3 grid grid-cols-6 gap-1.5" aria-label={t("pro.temp6.title")}>
+            {next.map((v, i) => {
+              const hi = !flat && i === nextMax;
+              const lo = !flat && i === nextMin;
+              return (
+                <li
+                  key={i}
+                  className={cn(
+                    "inset-surface relative flex min-w-0 flex-col items-center gap-1.5 rounded-2xl px-1 pb-2 pt-2.5",
+                    hi && "ring-1 ring-warn/60",
+                    lo && "ring-1 ring-cold/60",
+                    outlook.isDay[i] === false && "opacity-90",
+                  )}
+                >
+                  <span className="tnum text-[10px] font-medium text-ink-dim">{outlookLabels[i]}</span>
+                  <span className="h-1 w-6 rounded-full" style={{ background: tempColor(v) }} aria-hidden="true" />
+                  <span className="tnum text-base font-semibold leading-none" style={{ color: tempInk(v) }}>
+                    {fmtTemp(v, units, false, tag)}°
+                  </span>
+                  {(hi || lo) && (
+                    <span className={cn("text-[9px] font-semibold uppercase leading-none tracking-wide", hi ? "text-warn" : "text-cold")}>
+                      {hi ? t("chart.high") : t("chart.low")}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+          {!flat && (
+            <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-dim">
+              <span className="tnum whitespace-nowrap">
+                {t("chart.low")} <span className="font-semibold text-ink-soft">{fmtTemp(next[nextMin], units, true, tag)}</span> · {outlookLabels[nextMin]}
+              </span>
+              <span className="tnum whitespace-nowrap">
+                {t("chart.high")} <span className="font-semibold text-ink-soft">{fmtTemp(next[nextMax], units, true, tag)}</span> · {outlookLabels[nextMax]}
+              </span>
+            </div>
+          )}
         </GlassCard>
       </motion.div>
 
@@ -255,7 +247,9 @@ export function ProBoard() {
           {/* ONE interactive chart: solar (amber, filled) + wind (cyan) overlaid
               on their own scales. A scrub now marks BOTH curves and the tooltip
               carries BOTH values at the hovered hour (solar W/m² + wind %). */}
-          <div className="relative mt-3 h-[60px]">
+          {/* No fixed height on the wrapper: the min/max label bands (v1.26.5) grow the chart
+              box around its 60 px curve, and a pinned h-[60px] let them run into the legend. */}
+          <div className="relative mt-3">
             <Sparkline
               values={solar.series.length ? solar.series : [0, 0]}
               color={ACCENTS.mod}
@@ -266,7 +260,13 @@ export function ProBoard() {
               zeroBaseline
               dot={false}
               live={false}
-              overlaySeries={{ values: wind.series.length ? wind.series : [0, 0], color: BRAND }}
+              // Both curves carry their own max/min (with the hour): solar in W/m², wind in %.
+              formatValue={(n) => `${fmtNum(Math.round(n), tag)} W/m²`}
+              overlaySeries={{
+                values: wind.series.length ? wind.series : [0, 0],
+                color: BRAND,
+                format: (n) => `${fmtNum(Math.round(n), tag)} %`,
+              }}
               tip={(i) => ({
                 label: hourLabels[i],
                 value: `${fmtNum(Math.round(solar.series[i] ?? 0), tag)} W/m² · ${t("pro.sec.solar")}`,
@@ -393,8 +393,22 @@ export function ProBoard() {
               <div className="text-xs text-ink-dim">{t("pro.dd.cdd")}</div>
             </div>
           </div>
-          <Sparkline values={degreeDays.series.length ? degreeDays.series : [0, 0]} color={degreeDays.mode === "heating" ? ACCENTS.bad : BRAND} height={48} interactive ariaLabel={t("pro.sec.degreeDays")} times={hourLabels} zeroBaseline className="mt-3" formatValue={(n) => fmtNum(n, tag, { maximumFractionDigits: 1 })} />
-          <div className="mt-2 text-xs text-ink-soft">{ddMode} · {ddTrend}</div>
+          {/* Taller curve with its low and high marked (value + hour, Sparkline default), and the
+              mode + trend as a status pill with a direction arrow instead of a bare text line. */}
+          <Sparkline values={degreeDays.series.length ? degreeDays.series : [0, 0]} color={degreeDays.mode === "heating" ? ACCENTS.bad : BRAND} height={64} strokeWidth={2.5} interactive ariaLabel={t("pro.sec.degreeDays")} times={hourLabels} zeroBaseline className="mt-3" formatValue={(n) => fmtNum(n, tag, { maximumFractionDigits: 1 })} />
+          {(() => {
+            const TrendIcon = degreeDays.trend === "rising" ? TrendingUp : degreeDays.trend === "falling" ? TrendingDown : MoveRight;
+            const c = degreeDays.mode === "heating" ? ACCENTS.bad : BRAND;
+            return (
+              <div
+                className="mt-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium"
+                style={{ background: tint(c, 12), color: c }}
+              >
+                <TrendIcon className="size-3.5" strokeWidth={2.2} aria-hidden="true" />
+                <span>{ddMode} · {ddTrend}</span>
+              </div>
+            );
+          })()}
         </GlassCard>
       </motion.div>
 

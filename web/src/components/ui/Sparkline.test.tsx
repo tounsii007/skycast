@@ -72,5 +72,35 @@ describe("Sparkline", () => {
       expect(peakY(plain.container)).toBeLessThan(10);
       expect(peakY(withExt.container)).toBeGreaterThan(18);
     });
+
+    // v1.26.5: on by default wherever the chart can already write its values.
+    it("marks the extremes by default when the chart has a formatValue, with the hour from `times`", () => {
+      const { container } = render(
+        <Sparkline values={[3, 8, 5]} times={["13:00", "14:00", "15:00"]} formatValue={(n) => `${n} W`} />,
+      );
+      expect(texts(container)).toEqual(["8 W · 14:00", "3 W · 13:00"]);
+    });
+
+    it("gives the overlay series its own min / max when it carries a format", () => {
+      const { container } = render(
+        <Sparkline
+          values={[0, 526, 0, 10]}
+          formatValue={(n) => `${n} W/m²`}
+          overlaySeries={{ values: [16, 4, 2, 0], color: "var(--color-brand)", format: (n) => `${n} %` }}
+        />,
+      );
+      expect(texts(container)).toEqual(["526 W/m²", "0 W/m²", "16 %", "0 %"]);
+    });
+
+    it("switches off with extremes={false} (an inline micro-trend has no room)", () => {
+      const { container } = render(<Sparkline values={[1, 5, 3]} formatValue={(n) => `${n}`} extremes={false} />);
+      expect(texts(container)).toEqual([]);
+    });
+
+    it("adds the label bands AROUND the requested height, so the curve keeps its size", () => {
+      const box = (el: HTMLElement) => (el.firstElementChild as HTMLElement).style.height;
+      expect(box(render(<Sparkline values={[1, 5, 3]} height={48} />).container)).toBe("48px");
+      expect(box(render(<Sparkline values={[1, 5, 3]} height={48} formatValue={String} />).container)).toBe("84px");
+    });
   });
 });

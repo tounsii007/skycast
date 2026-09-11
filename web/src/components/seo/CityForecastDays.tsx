@@ -178,6 +178,10 @@ function DayPanel({ d, labels, kmh, tag, left, width }: { d: DayDetail; labels: 
               overlaySeries={{ values: h.feels, color: "rgba(255,255,255,0.28)" }}
               height={56}
               fill
+              // The day's low and high stand on the curve with their hour (the faint feels-like
+              // overlay stays unlabelled — it is context, not the reading).
+              formatValue={(n) => `${fmtNum(round(n), tag)}°`}
+              times={h.labels}
               ariaLabel={`${d.dayLabel}: ${fmtNum(round(d.tempMin), tag)}–${fmtNum(round(d.tempMax), tag)}°`}
               tip={(i) => ({ label: h.labels[i], value: `${fmtNum(round(h.temps[i]), tag)}°`, sub: `${labels.feelsLike} ${fmtNum(round(h.feels[i]), tag)}°`, accent: tempColor(h.temps[i]) })}
             />

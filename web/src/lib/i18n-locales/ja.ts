@@ -403,6 +403,7 @@ export const ui: Record<string, string> = {
  "pro.grp.garden": "園芸と農業",
  "pro.grp.sky": "日射と降水",
  "pro.temp48.title": "今後48時間の気温",
+ "pro.temp6.title": "今後6時間の気温",
  "hourly.rainPauseFrom": "{time}から小康",
  "hourly.rainFrom": "次の雨は{time}",
  "hourly.noRain": "今後数時間は雨なし",

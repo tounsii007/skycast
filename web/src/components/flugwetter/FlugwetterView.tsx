@@ -691,6 +691,8 @@ function QnhTile({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
             values={fw.pressureSeriesHpa}
             color={trendColor}
             height={20}
+            // A 20 px inline trend next to the QNH reading: no room for min/max labels.
+            extremes={false}
             dot={false}
             live={false}
             fill={false}
