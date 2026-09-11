@@ -49,6 +49,9 @@ const keys = new Set();
 for (const f of files) {
   const src = await readFile(f, "utf8").catch(() => "");
   for (const m of src.matchAll(/\bt\("([a-zA-Z0-9]+\.[a-zA-Z0-9]+)"\)/g)) keys.add(m[1]);
+  // Nav tables hold their labels as data (`key: "navg.forecast"`) and render them via t(item.key),
+  // which the call scan above cannot see.
+  for (const m of src.matchAll(/\bkey:\s*"([a-zA-Z0-9]+\.[a-zA-Z0-9]+)"/g)) keys.add(m[1]);
 }
 // UNION with the keys already in the file. The static scan only sees literal t("…") calls in
 // the shell components themselves; several shell keys arrive indirectly (nav tables in lib/,

@@ -20212,6 +20212,45 @@ for (const [loc, dict] of Object.entries(PROMPT_EXTRA)) {
   EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
 }
 
+// Section headings of the "More" menu (v1.25.92): the Profi list is shown as five named groups
+// instead of one flat wall. Short nav labels, written natively per locale; "&" only where the
+// language already uses it in the neighbouring cop.grp* headings (en, de, el, vi).
+const NAVGROUP_EXTRA: Record<string, Dict> = {
+  en: { "navg.forecast": "Forecast", "navg.past": "Past & climate", "navg.health": "Health & warnings", "navg.outdoor": "Outdoor", "navg.explore": "Explore & compare" },
+  de: { "navg.forecast": "Vorhersage", "navg.past": "Rückblick & Klima", "navg.health": "Gesundheit & Warnungen", "navg.outdoor": "Outdoor & Freizeit", "navg.explore": "Entdecken & Vergleichen" },
+  fr: { "navg.forecast": "Prévisions", "navg.past": "Passé et climat", "navg.health": "Santé et alertes", "navg.outdoor": "Plein air", "navg.explore": "Explorer et comparer" },
+  es: { "navg.forecast": "Previsión", "navg.past": "Pasado y clima", "navg.health": "Salud y alertas", "navg.outdoor": "Aire libre", "navg.explore": "Explorar y comparar" },
+  it: { "navg.forecast": "Previsioni", "navg.past": "Passato e clima", "navg.health": "Salute e allerte", "navg.outdoor": "All'aperto", "navg.explore": "Esplora e confronta" },
+  pt: { "navg.forecast": "Previsão", "navg.past": "Passado e clima", "navg.health": "Saúde e alertas", "navg.outdoor": "Ar livre", "navg.explore": "Explorar e comparar" },
+  nl: { "navg.forecast": "Verwachting", "navg.past": "Verleden en klimaat", "navg.health": "Gezondheid en waarschuwingen", "navg.outdoor": "Buiten", "navg.explore": "Ontdekken en vergelijken" },
+  pl: { "navg.forecast": "Prognoza", "navg.past": "Przeszłość i klimat", "navg.health": "Zdrowie i ostrzeżenia", "navg.outdoor": "Rekreacja", "navg.explore": "Odkrywaj i porównuj" },
+  ru: { "navg.forecast": "Прогноз", "navg.past": "Прошлое и климат", "navg.health": "Здоровье и предупреждения", "navg.outdoor": "Активный отдых", "navg.explore": "Обзор и сравнение" },
+  uk: { "navg.forecast": "Прогноз", "navg.past": "Минуле та клімат", "navg.health": "Здоров'я та попередження", "navg.outdoor": "Активний відпочинок", "navg.explore": "Огляд і порівняння" },
+  ro: { "navg.forecast": "Prognoză", "navg.past": "Trecut și climă", "navg.health": "Sănătate și avertizări", "navg.outdoor": "În aer liber", "navg.explore": "Explorează și compară" },
+  el: { "navg.forecast": "Πρόγνωση", "navg.past": "Παρελθόν & κλίμα", "navg.health": "Υγεία & προειδοποιήσεις", "navg.outdoor": "Ύπαιθρος", "navg.explore": "Εξερεύνηση & σύγκριση" },
+  cs: { "navg.forecast": "Předpověď", "navg.past": "Minulost a klima", "navg.health": "Zdraví a výstrahy", "navg.outdoor": "Venkovní aktivity", "navg.explore": "Objevovat a porovnávat" },
+  sk: { "navg.forecast": "Predpoveď", "navg.past": "Minulosť a klíma", "navg.health": "Zdravie a výstrahy", "navg.outdoor": "Aktivity vonku", "navg.explore": "Objavovať a porovnávať" },
+  hu: { "navg.forecast": "Előrejelzés", "navg.past": "Múlt és éghajlat", "navg.health": "Egészség és figyelmeztetések", "navg.outdoor": "Szabadtéri programok", "navg.explore": "Felfedezés és összehasonlítás" },
+  sv: { "navg.forecast": "Prognos", "navg.past": "Historik och klimat", "navg.health": "Hälsa och varningar", "navg.outdoor": "Friluftsliv", "navg.explore": "Utforska och jämför" },
+  da: { "navg.forecast": "Prognose", "navg.past": "Historik og klima", "navg.health": "Sundhed og varsler", "navg.outdoor": "Friluftsliv", "navg.explore": "Udforsk og sammenlign" },
+  fi: { "navg.forecast": "Ennuste", "navg.past": "Historia ja ilmasto", "navg.health": "Terveys ja varoitukset", "navg.outdoor": "Ulkoilu", "navg.explore": "Tutki ja vertaile" },
+  nb: { "navg.forecast": "Prognose", "navg.past": "Historikk og klima", "navg.health": "Helse og farevarsler", "navg.outdoor": "Friluftsliv", "navg.explore": "Utforsk og sammenlign" },
+  bg: { "navg.forecast": "Прогноза", "navg.past": "Минало и климат", "navg.health": "Здраве и предупреждения", "navg.outdoor": "На открито", "navg.explore": "Разгледай и сравни" },
+  hr: { "navg.forecast": "Prognoza", "navg.past": "Prošlost i klima", "navg.health": "Zdravlje i upozorenja", "navg.outdoor": "Na otvorenom", "navg.explore": "Istraži i usporedi" },
+  sl: { "navg.forecast": "Napoved", "navg.past": "Preteklost in podnebje", "navg.health": "Zdravje in opozorila", "navg.outdoor": "Na prostem", "navg.explore": "Raziskuj in primerjaj" },
+  lt: { "navg.forecast": "Prognozė", "navg.past": "Praeitis ir klimatas", "navg.health": "Sveikata ir įspėjimai", "navg.outdoor": "Laisvalaikis lauke", "navg.explore": "Atrask ir palygink" },
+  lv: { "navg.forecast": "Prognoze", "navg.past": "Pagātne un klimats", "navg.health": "Veselība un brīdinājumi", "navg.outdoor": "Brīvā dabā", "navg.explore": "Izpēti un salīdzini" },
+  et: { "navg.forecast": "Prognoos", "navg.past": "Minevik ja kliima", "navg.health": "Tervis ja hoiatused", "navg.outdoor": "Vabas õhus", "navg.explore": "Avasta ja võrdle" },
+  ca: { "navg.forecast": "Previsió", "navg.past": "Passat i clima", "navg.health": "Salut i avisos", "navg.outdoor": "A l'aire lliure", "navg.explore": "Explora i compara" },
+  is: { "navg.forecast": "Spá", "navg.past": "Fortíð og loftslag", "navg.health": "Heilsa og viðvaranir", "navg.outdoor": "Útivist", "navg.explore": "Skoða og bera saman" },
+  tr: { "navg.forecast": "Tahmin", "navg.past": "Geçmiş ve iklim", "navg.health": "Sağlık ve uyarılar", "navg.outdoor": "Açık hava", "navg.explore": "Keşfet ve karşılaştır" },
+  ar: { "navg.forecast": "التوقعات", "navg.past": "الماضي والمناخ", "navg.health": "الصحة والتحذيرات", "navg.outdoor": "في الهواء الطلق", "navg.explore": "استكشاف ومقارنة" },
+  fa: { "navg.forecast": "پیش‌بینی", "navg.past": "گذشته و اقلیم", "navg.health": "سلامت و هشدارها", "navg.outdoor": "فضای باز", "navg.explore": "کاوش و مقایسه" },
+};
+for (const [loc, dict] of Object.entries(NAVGROUP_EXTRA)) {
+  EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
+}
+
 // Climate unit/label tokens that were hardcoded ("d" days, "vs \u00d8") — now
 // localized across all 30 locales. Merged like PROMPT_EXTRA above.
 const CLIM_LOC_EXTRA: Record<string, Dict> = {

@@ -21,7 +21,7 @@ import { TopBar } from "./TopBar";
 import { CommandSearch } from "./CommandSearch";
 import { PageTransition } from "./PageTransition";
 import { ViewTracker } from "./ViewTracker";
-import { PRIMARY_NAV, PRO_NAV, isActive } from "./nav-items";
+import { PRIMARY_NAV, PRO_NAV, isActive, proGroupsFor } from "./nav-items";
 import { NavPending } from "./NavPending";
 import { NavProgress } from "./NavProgress";
 import { useIntentPrefetch } from "@/lib/use-intent-prefetch";
@@ -50,12 +50,12 @@ function ACCENT_FOR_KIND(kind: WeatherKind, isDay: boolean): string {
 export function AppShell({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
   const { forecast } = useForecastData();
   const { place } = useLocation();
-  // Pollen data is Europe-only — drop the entry from the overflow grid where there is no coverage.
+  // Pollen data is Europe-only — drop the entry from the overflow sheet where there is no coverage.
   // Geographic (lat/lon) pollen coverage, not political: the Canary Islands are Spanish but south
   // of the CAMS domain, so a country check would wrongly surface an always-empty Pollen page.
-  const proNav = isPollenCoverage(place?.latitude, place?.longitude)
-    ? PRO_NAV
-    : PRO_NAV.filter((it) => it.href !== "/pollen");
+  const proGroups = proGroupsFor(isPollenCoverage(place?.latitude, place?.longitude));
+  // First running index of each group, so the rise-in stagger flows through all sections.
+  const offsets = proGroups.map((_, gi) => proGroups.slice(0, gi).reduce((s, g) => s + g.items.length, 0));
   const [searchOpen, setSearchOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const pathname = usePathname();
@@ -280,15 +280,17 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
               id="more-sheet"
               role="dialog"
               aria-modal="true"
-              aria-label={t("nav.proGroup")}
-              className="absolute inset-x-2 bottom-2 flex max-h-[calc(100%-1rem)] flex-col rounded-3xl glass-strong p-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
+              aria-label={t("nav.more")}
+              className="absolute inset-x-2 bottom-2 flex max-h-[calc(100%-1rem)] flex-col rounded-3xl glass-strong px-3 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
               initial={{ y: 40, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 40, opacity: 0 }}
               transition={{ type: "spring", stiffness: 420, damping: 36 }}
             >
-              <div className="mb-3 flex shrink-0 items-center justify-between">
-                <span className="eyebrow text-[11px] font-semibold text-ink-dim">{t("nav.proGroup")}</span>
+              <div className="mb-3 flex shrink-0 items-center justify-between ps-1">
+                {/* The sheet is what "Mehr" opened, so it is titled that — the old "Profi" title
+                    no longer fit once pollen, beaches and events sat under their own headings. */}
+                <span className="text-base font-semibold text-ink">{t("nav.more")}</span>
                 <button
                   onClick={() => setMoreOpen(false)}
                   aria-label={t("act.close")}
@@ -297,36 +299,51 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
                   <X className="size-4" />
                 </button>
               </div>
-              <div className="-mx-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-1">
-                <div className="grid grid-cols-3 gap-2.5">
-                {proNav.map(({ href, key, icon: Icon, accent }, i) => {
-                  const active = isActive(pathname, href);
-                  return (
-                    <Link
-                      key={href}
-                      href={localePath(href, code)}
-                      prefetch={false}
-                      onTouchStart={() => prefetchIntent(localePath(href, code))}
-                      onMouseEnter={() => prefetchIntent(localePath(href, code))}
-                      onFocus={() => prefetchIntent(localePath(href, code))}
-                      aria-current={active ? "page" : undefined}
-                      onClick={() => setMoreOpen(false)}
-                      className={cn(
-                        "group animate-rise flex flex-col items-center gap-2 rounded-2xl px-2 py-4 text-center text-xs font-medium transition active:scale-95",
-                        active ? "bg-brand/12 text-brand" : "glass text-ink-soft hover:text-ink",
-                      )}
-                      style={{ animationDelay: `${i * 0.035}s` }}
-                    >
-                      <Icon
-                        className="size-6 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-110"
-                        style={{ color: ACCENTS[accent], filter: active ? "drop-shadow(0 0 7px currentColor)" : undefined }}
-                        aria-hidden="true"
-                      />
-                      <span className="w-full truncate leading-tight">{t(key)}</span>
-                    </Link>
-                  );
-                })}
-                </div>
+              {/* Five named sections instead of one 3-column wall of tiles: each view is a compact
+                  row (tinted icon chip + its full name, wrapping onto further lines rather than
+                  being cut to "Stündliches …"), two per line. Same 19 links, ~40 % less height. */}
+              <div className="-mx-1 min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-1 pb-1">
+                {proGroups.map((g, gi) => (
+                  <section key={g.key} aria-labelledby={`more-${g.key}`}>
+                    <h2 id={`more-${g.key}`} className="eyebrow mb-1.5 px-1 text-[10px] font-semibold text-ink-dim">
+                      {t(g.key)}
+                    </h2>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {g.items.map(({ href, key, icon: Icon, accent }, i) => {
+                        const active = isActive(pathname, href);
+                        return (
+                          <Link
+                            key={href}
+                            href={localePath(href, code)}
+                            prefetch={false}
+                            onTouchStart={() => prefetchIntent(localePath(href, code))}
+                            onMouseEnter={() => prefetchIntent(localePath(href, code))}
+                            onFocus={() => prefetchIntent(localePath(href, code))}
+                            aria-current={active ? "page" : undefined}
+                            onClick={() => setMoreOpen(false)}
+                            className={cn(
+                              "group animate-rise flex min-h-12 min-w-0 items-center gap-2 rounded-2xl px-2 py-1.5 text-[12.5px] font-medium transition active:scale-[0.97]",
+                              active ? "bg-brand/12 text-brand ring-1 ring-brand/20" : "glass text-ink-soft hover:text-ink",
+                            )}
+                            style={{ animationDelay: `${(offsets[gi] + i) * 0.025}s` }}
+                          >
+                            <span
+                              className="grid size-7 shrink-0 place-items-center rounded-lg"
+                              style={{ background: `color-mix(in srgb, ${ACCENTS[accent]} 14%, transparent)` }}
+                            >
+                              <Icon
+                                className="size-4 transition-transform duration-200 group-hover:scale-110"
+                                style={{ color: ACCENTS[accent], filter: active ? "drop-shadow(0 0 6px currentColor)" : undefined }}
+                                aria-hidden="true"
+                              />
+                            </span>
+                            <span className="line-clamp-3 min-w-0 break-words leading-tight hyphens-auto">{t(key)}</span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </section>
+                ))}
               </div>
             </motion.div>
           </motion.div>

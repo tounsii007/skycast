@@ -1,6 +1,5 @@
 "use client";
 
-import { Fragment } from "react";
 import { m as motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -16,7 +15,7 @@ import { Flag } from "@/components/ui/Flag";
 import { FavoriteStar } from "@/components/ui/FavoriteStar";
 import type { GeoPlace } from "@/lib/types";
 import type { Destination } from "@/lib/travel-data";
-import { PRIMARY_NAV, PRO_NAV, isActive, type NavItem } from "./nav-items";
+import { PRIMARY_NAV, isActive, proGroupsFor, type NavItem } from "./nav-items";
 import { BrandMark } from "./BrandMark";
 import { NavPending } from "./NavPending";
 import { useIntentPrefetch } from "@/lib/use-intent-prefetch";
@@ -172,28 +171,23 @@ export function Sidebar() {
             </Link>
           );
         };
+        const groups = proGroupsFor(isPollenCoverage(place?.latitude, place?.longitude));
+        // First running index of each group, so the rise-in stagger continues down the whole rail.
+        const offsets = groups.map((_, gi) => PRIMARY_NAV.length + groups.slice(0, gi).reduce((s, g) => s + g.items.length, 0));
         return (
           <nav aria-label={t("aria.navPrimary")} className="flex flex-col gap-1">
             {PRIMARY_NAV.map((item, i) => renderNavRow(item, i))}
-            {/* Professional / fachlich views, grouped under a quiet heading. */}
-            <div className="eyebrow on-glass mt-3 px-3.5 pb-1 text-[10px] font-semibold text-ink-dim">
-              {t("nav.proGroup")}
-            </div>
-            {/* Pollen is CAMS-Europe data (a lat/lon box, not political) → hide the entry where there
-                is no coverage, so a Spanish-but-southern place like Tenerife doesn't open an empty page. */}
-            {(isPollenCoverage(place?.latitude, place?.longitude) ? PRO_NAV : PRO_NAV.filter((it) => it.href !== "/pollen")).map((item, i) =>
-              // A faint hairline before each intent cluster turns the long Profi list into
-              // scannable chunks (forecast · looking back · health & hazards · specialist ·
-              // outdoor · explore) without adding any visible headings or new strings.
-              item.startsGroup ? (
-                <Fragment key={item.href}>
-                  <div className="mx-3.5 my-1 h-px bg-border/50" aria-hidden="true" />
-                  {renderNavRow(item, PRIMARY_NAV.length + i)}
-                </Fragment>
-              ) : (
-                renderNavRow(item, PRIMARY_NAV.length + i)
-              ),
-            )}
+            {/* The Profi views as five named sections. Each heading labels its group
+                (aria-labelledby), so a screen reader announces "Vorhersage, Gruppe" before the
+                four links in it instead of one run of 19 unrelated links. */}
+            {groups.map((g, gi) => (
+              <div key={g.key} role="group" aria-labelledby={`sb-${g.key}`} className="mt-3 flex flex-col gap-1">
+                <div id={`sb-${g.key}`} className="eyebrow on-glass px-3.5 pb-0.5 text-[10px] font-semibold text-ink-dim">
+                  {t(g.key)}
+                </div>
+                {g.items.map((item, i) => renderNavRow(item, offsets[gi] + i))}
+              </div>
+            ))}
           </nav>
         );
       })()}
