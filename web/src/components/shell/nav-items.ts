@@ -52,6 +52,8 @@ export const NAV_TONES = {
   teal: ACCENTS.teal,
   green: ACCENTS.good,
   violet: ACCENT,
+  // Secondary rows (legal pages in the header menu): the same tile, without a hue of its own.
+  neutral: "var(--color-ink-soft)",
 } as const;
 export type NavTone = keyof typeof NAV_TONES;
 

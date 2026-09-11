@@ -18,12 +18,15 @@ export function NavIcon({
   active = false,
   size = "md",
   className,
+  iconClassName,
 }: {
   icon: LucideIcon;
   tone: NavTone;
   active?: boolean;
   size?: "sm" | "md";
   className?: string;
+  /** Extra classes for the glyph alone, e.g. `animate-spin` on a loader without spinning the tile. */
+  iconClassName?: string;
 }) {
   const c = NAV_TONES[tone];
   return (
@@ -41,7 +44,7 @@ export function NavIcon({
       }
     >
       <Icon
-        className={size === "sm" ? "size-4" : "size-[18px]"}
+        className={cn(size === "sm" ? "size-4" : "size-[18px]", iconClassName)}
         strokeWidth={1.9}
         style={{ color: active ? "var(--color-on-brand)" : c }}
       />

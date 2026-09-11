@@ -26,7 +26,8 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronLeft, ChevronRight, Check, FileText, Info, Loader2, LocateFixed, Mail, Menu, Moon, ShieldCheck, Sun, Thermometer, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Check, FileText, Info, Loader2, LocateFixed, Mail, Menu, Moon, ShieldCheck, Sun, Thermometer, X, type LucideIcon } from "lucide-react";
+import { NavIcon } from "./NavIcon";
 import { useLocale, LOCALES, REVIEWED_LOCALES } from "@/lib/i18n";
 import { useLocation } from "@/lib/location-context";
 import { useTheme } from "@/lib/theme-context";
@@ -116,7 +117,7 @@ export function TopBarMenu() {
 
   // Rechtliches. MIT Symbol, damit die Beschriftungen in derselben Spalte beginnen wie die
   // Einstellungszeilen darueber — ohne das zerfaellt die Liste optisch in zwei Raster.
-  const legal: Array<{ href: string; label: string; icon: typeof Info }> = [
+  const legal: Array<{ href: string; label: string; icon: LucideIcon }> = [
     { href: "/about", label: t("foot.about"), icon: Info },
     { href: "/imprint", label: legalT(code, "foot.imprint"), icon: FileText },
     { href: "/privacy", label: legalT(code, "foot.privacy"), icon: ShieldCheck },
@@ -135,7 +136,7 @@ export function TopBarMenu() {
         aria-controls={open ? panelId : undefined}
         className="glass grid h-[38px] place-items-center rounded-2xl px-3 text-ink-soft transition hover:text-ink active:scale-95 pointer-coarse:h-11 pointer-coarse:min-w-11"
       >
-        {open ? <X className="size-4" aria-hidden="true" /> : <Menu className="size-4" aria-hidden="true" />}
+        {open ? <X className="size-4" strokeWidth={1.9} aria-hidden="true" /> : <Menu className="size-4" strokeWidth={1.9} aria-hidden="true" />}
       </button>
 
       {open && (
@@ -168,11 +169,9 @@ export function TopBarMenu() {
                     });
                   }}
                 >
-                  {locating ? (
-                    <Loader2 className="size-4 shrink-0 animate-spin text-brand" aria-hidden="true" />
-                  ) : (
-                    <LocateFixed className="size-4 shrink-0 text-brand" aria-hidden="true" />
-                  )}
+                  {/* Settings rows wear the same tile as the menu (NavIcon, v1.25.95): brand hue
+                      for the controls, neutral for the legal links below. */}
+                  <NavIcon icon={locating ? Loader2 : LocateFixed} tone="brand" size="sm" iconClassName={locating ? "animate-spin" : undefined} />
                   <span className="flex-1 truncate">{myLocationLabel(code)}</span>
                 </button>
 
@@ -184,7 +183,9 @@ export function TopBarMenu() {
                   onClick={() => setView("language")}
                   aria-haspopup="listbox"
                 >
-                  <Flag code={locale.country} className="shrink-0 text-base" />
+                  <span className="grid size-7 shrink-0 place-items-center rounded-[9px] bg-veil" aria-hidden="true">
+                    <Flag code={locale.country} className="text-base" />
+                  </span>
                   <span className="flex-1 truncate">{t("lbl.language")}</span>
                   <span className="shrink-0 text-xs font-semibold uppercase text-ink-dim">{code}</span>
                   <ChevronRight className="size-4 shrink-0 text-ink-dim rtl:rotate-180" aria-hidden="true" />
@@ -200,7 +201,7 @@ export function TopBarMenu() {
                   className={ROW}
                   onClick={toggleUnits}
                 >
-                  <Thermometer className="size-4 shrink-0 text-hot" aria-hidden="true" />
+                  <NavIcon icon={Thermometer} tone="brand" size="sm" />
                   <span className="flex-1" aria-hidden="true">
                     <span className={units === "metric" ? "font-semibold text-ink" : ""}>°C</span>
                     <span className="mx-1.5 text-ink-dim">/</span>
@@ -216,11 +217,7 @@ export function TopBarMenu() {
                   className={ROW}
                   onClick={toggleTheme}
                 >
-                  {isDark ? (
-                    <Sun className="size-4 shrink-0 text-mod" aria-hidden="true" />
-                  ) : (
-                    <Moon className="size-4 shrink-0 text-accent" aria-hidden="true" />
-                  )}
+                  <NavIcon icon={isDark ? Sun : Moon} tone="brand" size="sm" />
                   <span className="flex-1 truncate">{themeLabel}</span>
                 </button>
 
@@ -234,7 +231,7 @@ export function TopBarMenu() {
                     onClick={close}
                     className={ROW}
                   >
-                    <it.icon className="size-4 shrink-0 text-ink-dim" aria-hidden="true" />
+                    <NavIcon icon={it.icon} tone="neutral" size="sm" />
                     <span className="flex-1 truncate">{it.label}</span>
                   </Link>
                 ))}
