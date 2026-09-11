@@ -194,38 +194,34 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
               aria-label={label}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "group relative isolate flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl px-0.5 py-1.5 text-[10px] font-medium transition",
+                "group relative isolate flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-2xl px-0.5 py-1 text-[10px] font-medium transition",
                 active ? "text-brand" : "text-ink-dim hover:text-ink-soft",
               )}
             >
-              {/* Floating active highlight — a single shared element (layoutId) that
-                  glides + reshapes from the old tab to the new one on navigation,
-                  instead of the highlight popping. Reduced motion: the global config
-                  collapses the spring so it just appears under the active tab. */}
-              {active && (
-                <motion.span
-                  layoutId="mobileNavActive"
-                  aria-hidden="true"
-                  className="absolute inset-0 -z-10 rounded-2xl bg-brand/12 ring-1 ring-brand/20"
-                  transition={{ type: "spring", stiffness: 480, damping: 34 }}
-                />
-              )}
               {/* Neutral glyphs, only the active one in brand colour (v1.25.93) — the bar used
-                  to show five different hues at once, which read as five alerts. One stroke
-                  weight across the whole menu; the active glyph gets a slightly heavier one. */}
-              <Icon
-                className={cn(
-                  "size-5 shrink-0 transition-transform duration-200",
-                  active ? "-translate-y-0.5" : "group-hover:-translate-y-0.5",
+                  to show five different hues at once, which read as five alerts. The active
+                  marker is a pill around the GLYPH only (v1.25.94), one shared element
+                  (layoutId) that glides from tab to tab; reduced motion collapses the spring. */}
+              <span className="relative grid h-7 w-12 max-w-full place-items-center">
+                {active && (
+                  <motion.span
+                    layoutId="mobileNavActive"
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-full bg-brand/14"
+                    transition={{ type: "spring", stiffness: 480, damping: 34 }}
+                  />
                 )}
-                strokeWidth={active ? 2.2 : 1.9}
-                aria-hidden="true"
-              />
+                <Icon
+                  className="relative size-5 shrink-0 transition-transform duration-200 group-hover:scale-105"
+                  strokeWidth={active ? 2.2 : 1.9}
+                  aria-hidden="true"
+                />
+              </span>
               {/* tracking-tight: bei 375 px stehen der Beschriftung 52 px zur Verfuegung, das
                   deutsche "Vorhersage" braucht 54 px und wurde abgeschnitten (gemessen
                   31.08.2026). Enger gesetzt passt es -- ohne an einer Uebersetzung zu drehen,
                   die in 34 Sprachen gespiegelt ist, und es hilft jeder langen Beschriftung. */}
-              <span className="w-full truncate text-center leading-none tracking-tight">{label}</span>
+              <span className={cn("w-full truncate text-center leading-none tracking-tight", active && "font-semibold")}>{label}</span>
               {/* Wartezustand DIESES Punktes — auf dem Handy ist die untere Leiste der
                   einzige Ort, an dem eine Berührung überhaupt Rückmeldung geben kann. */}
               <NavPending />
@@ -241,27 +237,26 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
           aria-controls="more-sheet"
           aria-current={proActive ? "page" : undefined}
           className={cn(
-            "group relative isolate flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl px-0.5 py-1.5 text-[10px] font-medium transition",
+            "group relative isolate flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-2xl px-0.5 py-1 text-[10px] font-medium transition",
             proActive || moreOpen ? "text-brand" : "text-ink-dim hover:text-ink-soft",
           )}
         >
-          {(proActive || moreOpen) && (
-            <motion.span
-              layoutId="mobileNavActive"
-              aria-hidden="true"
-              className="absolute inset-0 -z-10 rounded-2xl bg-brand/12 ring-1 ring-brand/20"
-              transition={{ type: "spring", stiffness: 480, damping: 34 }}
-            />
-          )}
-          <LayoutGrid
-            className={cn(
-              "size-5 shrink-0 transition-transform duration-200",
-              proActive || moreOpen ? "-translate-y-0.5" : "group-hover:-translate-y-0.5",
+          <span className="relative grid h-7 w-12 max-w-full place-items-center">
+            {(proActive || moreOpen) && (
+              <motion.span
+                layoutId="mobileNavActive"
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full bg-brand/14"
+                transition={{ type: "spring", stiffness: 480, damping: 34 }}
+              />
             )}
-            strokeWidth={proActive || moreOpen ? 2.2 : 1.9}
-            aria-hidden="true"
-          />
-          <span className="w-full truncate text-center leading-none tracking-tight">{t("nav.more")}</span>
+            <LayoutGrid
+              className="relative size-5 shrink-0 transition-transform duration-200 group-hover:scale-105"
+              strokeWidth={proActive || moreOpen ? 2.2 : 1.9}
+              aria-hidden="true"
+            />
+          </span>
+          <span className={cn("w-full truncate text-center leading-none tracking-tight", (proActive || moreOpen) && "font-semibold")}>{t("nav.more")}</span>
         </button>
       </nav>
 

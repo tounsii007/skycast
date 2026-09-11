@@ -2,34 +2,36 @@ import { ACCENT, ACCENTS, BRAND } from "@/lib/colors";
 import { stripLocale } from "@/lib/seo-url";
 import type { LucideIcon } from "lucide-react";
 import {
-  CalendarCheck,
-  CalendarClock,
+  CalendarHeart,
+  CalendarRange,
+  ChartColumn,
   Clock3,
-  Droplets,
+  CloudLightning,
+  CloudRain,
+  Earth,
   Flag,
   Flower2,
   Gauge,
-  Globe2,
   History,
-  LayoutDashboard,
-  LineChart,
-  MapPinned,
-  Mountain,
-  PartyPopper,
+  House,
+  Map as MapIcon,
+  MountainSnow,
   Plane,
-  Radar,
   Scale,
-  Siren,
   Snowflake,
   Sparkles,
-  SunMedium,
-  Thermometer,
-  Umbrella,
+  Sun,
+  ThermometerSun,
+  Ticket,
+  TreePalm,
+  WavesArrowUp,
   Wind,
 } from "lucide-react";
-
 /** One navigable view. `key` is the full sidebar label, `shortKey` the compact
- *  mobile label (both i18n keys); `icon` is a lucide component. */
+ *  mobile label (both i18n keys); `icon` is a lucide component. Since v1.25.94 the glyphs are
+ *  weather motifs wherever one exists (rain cloud, lightning, palm, rising waves) instead of
+ *  generic UI symbols (radar dish, siren, umbrella, droplets), and Start is a house so it no
+ *  longer looks like the "Mehr" grid next to it. */
 export interface NavItem {
   href: string;
   key: string;
@@ -62,11 +64,11 @@ export interface NavGroup {
 
 /** Everyday consumer views — always in the mobile bottom bar. */
 export const PRIMARY_NAV: NavItem[] = [
-  { href: "/", key: "nav.overview", shortKey: "nav.home", icon: LayoutDashboard },
+  { href: "/", key: "nav.overview", shortKey: "nav.home", icon: House },
   // The former radar (/weather-map) and city (/cities) maps are now one unified view at
   // /weather-map (basemap-style × weather-overlay axes + a city-pills toggle).
-  { href: "/weather-map", key: "nav.map", shortKey: "nav.mapShort", icon: MapPinned },
-  { href: "/weather-map-forecast", key: "nav.outlook", shortKey: "nav.outlookShort", icon: Globe2 },
+  { href: "/weather-map", key: "nav.map", shortKey: "nav.mapShort", icon: MapIcon },
+  { href: "/weather-map-forecast", key: "nav.outlook", shortKey: "nav.outlookShort", icon: Earth },
   { href: "/weather-copilot", key: "nav.ai", shortKey: "nav.copilot", icon: Sparkles },
   { href: "/travel-weather", key: "nav.travel", shortKey: "nav.travelShort", icon: Plane },
 ];
@@ -93,10 +95,10 @@ export const PRO_GROUPS: NavGroup[] = [
     key: "navg.forecast",
     tone: "brand",
     items: [
-      { href: "/rain-nowcast", key: "nav.nowcast", shortKey: "nav.nowcast", icon: Radar },
+      { href: "/rain-nowcast", key: "nav.nowcast", shortKey: "nav.nowcast", icon: CloudRain },
       // Detailed 48-hour table (short label nav.hourly so it doesn't wrap).
       { href: "/hourly-weather", key: "nav.hourly", shortKey: "nav.hourly", icon: Clock3 },
-      { href: "/long-range-forecast", key: "nav.longrange", shortKey: "nav.longrangeShort", icon: CalendarClock },
+      { href: "/long-range-forecast", key: "nav.longrange", shortKey: "nav.longrangeShort", icon: CalendarRange },
       { href: "/professional-weather", key: "nav.pro", shortKey: "nav.proShort", icon: Gauge },
     ],
   },
@@ -105,8 +107,8 @@ export const PRO_GROUPS: NavGroup[] = [
     key: "navg.past",
     tone: "blue",
     items: [
-      { href: "/weather-history", key: "nav.trends", shortKey: "nav.trendsShort", icon: LineChart },
-      { href: "/climate", key: "nav.climate", shortKey: "nav.climateShort", icon: History },
+      { href: "/weather-history", key: "nav.trends", shortKey: "nav.trendsShort", icon: History },
+      { href: "/climate", key: "nav.climate", shortKey: "nav.climateShort", icon: ChartColumn },
     ],
   },
   {
@@ -115,14 +117,14 @@ export const PRO_GROUPS: NavGroup[] = [
     key: "navg.health",
     tone: "teal",
     items: [
-      { href: "/severe-weather", key: "nav.severe", shortKey: "nav.severeShort", icon: Siren },
+      { href: "/severe-weather", key: "nav.severe", shortKey: "nav.severeShort", icon: CloudLightning },
       { href: "/air-quality", key: "nav.airQuality", shortKey: "nav.airQualityShort", icon: Wind },
       { href: "/pollen", key: "nav.pollen", shortKey: "nav.pollenShort", icon: Flower2 },
-      { href: "/heat-stress", key: "nav.heat", shortKey: "nav.heat", icon: Thermometer },
-      { href: "/uv-index", key: "nav.uv", shortKey: "nav.uv", icon: SunMedium },
+      { href: "/heat-stress", key: "nav.heat", shortKey: "nav.heat", icon: ThermometerSun },
+      { href: "/uv-index", key: "nav.uv", shortKey: "nav.uv", icon: Sun },
       // River discharge (GloFAS). The label reuses the page.* title key, already translated in every
       // language. /river-weather shows the same data under another name and left the menu in v1.25.91.
-      { href: "/flood-risk", key: "page.floodRiskTitle", shortKey: "page.floodRiskTitle", icon: Droplets },
+      { href: "/flood-risk", key: "page.floodRiskTitle", shortKey: "page.floodRiskTitle", icon: WavesArrowUp },
     ],
   },
   {
@@ -130,8 +132,8 @@ export const PRO_GROUPS: NavGroup[] = [
     key: "navg.outdoor",
     tone: "green",
     items: [
-      { href: "/mountains", key: "nav.mountains", shortKey: "nav.mountains", icon: Mountain },
-      { href: "/beach-weather", key: "nav.beach", shortKey: "nav.beach", icon: Umbrella },
+      { href: "/mountains", key: "nav.mountains", shortKey: "nav.mountains", icon: MountainSnow },
+      { href: "/beach-weather", key: "nav.beach", shortKey: "nav.beach", icon: TreePalm },
       { href: "/ski-weather", key: "nav.ski", shortKey: "nav.ski", icon: Snowflake },
     ],
   },
@@ -140,8 +142,8 @@ export const PRO_GROUPS: NavGroup[] = [
     key: "navg.explore",
     tone: "violet",
     items: [
-      { href: "/best-time-to-visit", key: "nav.bestTime", shortKey: "nav.bestTime", icon: CalendarCheck },
-      { href: "/event-weather", key: "evh.heading", shortKey: "evh.heading", icon: PartyPopper },
+      { href: "/best-time-to-visit", key: "nav.bestTime", shortKey: "nav.bestTime", icon: CalendarHeart },
+      { href: "/event-weather", key: "evh.heading", shortKey: "evh.heading", icon: Ticket },
       { href: "/weather-countries", key: "nav.countries", shortKey: "nav.countriesShort", icon: Flag },
       // Compare two cities head-to-head — /compare redirects to the user's city vs a
       // random European capital; the in-page pickers swap in any city worldwide.
