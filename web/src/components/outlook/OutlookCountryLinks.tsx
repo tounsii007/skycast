@@ -3,17 +3,15 @@ import { COUNTRY_CODES } from "@/lib/country-geo";
 import { countryName } from "@/lib/seo/place-format";
 import { localizedCountry } from "@/lib/place-i18n";
 import { tstr } from "@/lib/i18n-server";
-import { SUMMARY_ROW, SummaryChevron } from "@/components/ui/summary";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { Flag } from "@/components/ui/Flag";
 
 /**
- * Country navigation for the outlook view. The PROMINENT display is a curated set of top countries
- * grouped by continent, each as a flag chip — far more scannable than the old flat A–Z wall of ~220
- * names. But that flat wall was ALSO the only crawlable path to every /weather-map-forecast/<cc>
- * page, so the full list is kept — just collapsed into a <details> below — so no country outlook is
- * orphaned (SEO). Continent headings reuse the localized `beach.continent.*` keys (34 languages);
- * the collapsed summary reuses `foot.allCountries`. `current` drops the page's own country.
+ * Country navigation for the outlook view: a curated set of top countries grouped by continent,
+ * each as a flag chip. The collapsed A–Z list of all ~220 countries was removed on request
+ * (11.09.2026); the remaining country outlooks are discovered through the sitemap
+ * (sitemap-source.ts lists every /weather-map-forecast/<cc>). Continent headings reuse the
+ * localized `beach.continent.*` keys (34 languages). `current` drops the page's own country.
  */
 const TOP: Array<{ key: string; ccs: string[] }> = [
   { key: "europe", ccs: ["DE", "GB", "FR", "IT", "ES", "NL", "CH", "AT", "PL", "PT", "GR", "SE", "NO", "IE", "BE", "CZ", "DK"] },
@@ -34,10 +32,6 @@ export function OutlookCountryLinks({ lang = "en", current }: { lang?: string; c
     label: hs(`beach.continent.${g.key}`),
     items: g.ccs.filter((cc) => valid.has(cc) && cc !== cur).map((cc) => ({ cc, name: localizedCountry(cc, lang, countryName(cc)) })),
   })).filter((g) => g.items.length > 0);
-
-  const all = COUNTRY_CODES.filter((cc) => cc !== cur)
-    .map((cc) => ({ cc, name: localizedCountry(cc, lang, countryName(cc)) }))
-    .sort((a, b) => a.name.localeCompare(b.name, lang));
 
   return (
     <section aria-labelledby="outlook-countries" className="mt-6 rounded-3xl glass p-5">
@@ -63,29 +57,6 @@ export function OutlookCountryLinks({ lang = "en", current }: { lang?: string; c
         ))}
       </div>
 
-      {/* Full A–Z list kept crawlable (collapsed) so every country outlook keeps an internal link. */}
-      {/* Das „→" hinter der Beschriftung war das einzige Zeichen dafuer, dass sich hier
-          etwas oeffnet — ein Pfeil, der nach rechts zeigt, wo es nach unten geht. Jetzt
-          dieselbe Zeile und dasselbe drehende Chevron wie ueberall. */}
-      <details className="mt-5">
-        <summary className={SUMMARY_ROW}>
-          <span className="text-xs font-semibold text-ink-dim">{tstr(lang, "foot.allCountries")}</span>
-          <SummaryChevron />
-        </summary>
-        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-3.5 text-sm text-ink-soft">
-          {all.map(({ cc, name }) => (
-            <li key={cc}>
-              {/* min-h-6: die 220 Laenderlinks massen 20 px Hoehe und stellten damit allein
-                  die groesste Gruppe unter der 24x24-px-Grenze aus WCAG 2.2 (2.5.8) auf der
-                  ganzen Seite (gemessen 31.08.2026). */}
-              <Link href={href(cc)} className="inline-flex min-h-6 items-center gap-2 py-0.5 transition hover:text-ink">
-                <Flag code={cc} className="size-4 shrink-0 overflow-hidden rounded-[3px]" />
-                {name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </details>
     </section>
   );
 }
