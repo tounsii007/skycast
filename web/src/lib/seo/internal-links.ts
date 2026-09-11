@@ -78,11 +78,13 @@ export const VIEW_RELATED: Record<string, LinkItem[]> = {
     { href: "/weather-map-forecast", label: "Country forecast map" },
     { href: "/hourly-weather", label: "Hourly forecast" },
   ],
+  // Climate-risk and weather-records left the menu in v1.25.91; the climate view is their
+  // natural parent (long-term normals → how they shift by 2050 → the extremes on record).
   climate: [
     { href: "/best-time-to-visit", label: "Best time to visit" },
     { href: "/weather-history", label: "Weather history" },
-    { href: "/weather-countries", label: "Weather by country" },
-    { href: "/weather-map-forecast", label: "Country forecast map" },
+    { href: "/climate-risk", label: "Climate risk 2050" },
+    { href: "/weather-records", label: "Weather records" },
   ],
   pollen: [
     { href: "/air-quality", label: "Air quality" },
@@ -114,11 +116,13 @@ export const VIEW_RELATED: Record<string, LinkItem[]> = {
     { href: "/long-range-forecast", label: "Long-range forecast" },
     { href: "/hourly-weather", label: "Hourly forecast" },
   ],
+  // Surf left the menu in v1.25.91 and is deliberately not linked from city pages (an inland
+  // city has no surf data) — travel, beside beach and ski, is where it belongs.
   travel: [
     { href: "/beach-weather", label: "Beach weather" },
     { href: "/ski-weather", label: "Ski conditions" },
+    { href: "/surf-weather", label: "Surf forecast" },
     { href: "/best-time-to-visit", label: "Best time to visit" },
-    { href: "/weather-compare", label: "Compare cities" },
   ],
   copilot: [
     { href: "/hourly-weather", label: "Hourly forecast" },
@@ -126,11 +130,14 @@ export const VIEW_RELATED: Record<string, LinkItem[]> = {
     { href: "/weather-map-forecast", label: "Country forecast map" },
     { href: "/travel-weather", label: "Travel weather" },
   ],
+  // The pro board's four deep-dives. Since v1.25.91 they are no longer separate menu entries
+  // — the board already charts all four — so THIS is where a visitor steps from the board into
+  // the full view, and where those hubs keep a link from a page every menu reaches.
   pro: [
+    { href: "/solar-weather", label: "Solar & PV forecast" },
+    { href: "/wind-energy", label: "Wind energy" },
     { href: "/aviation-weather", label: "Aviation weather" },
-    { href: "/weather-map", label: "Live radar map" },
-    { href: "/hourly-weather", label: "Hourly forecast" },
-    { href: "/severe-weather", label: "Severe weather" },
+    { href: "/farming-weather", label: "Farming weather" },
   ],
   solar: [
     { href: "/professional-weather", label: "Pro weather board" },
@@ -159,7 +166,7 @@ export const VIEW_RELATED: Record<string, LinkItem[]> = {
   heatstress: [
     { href: "/hourly-weather", label: "Hourly forecast" },
     { href: "/severe-weather", label: "Severe weather" },
-    { href: "/weather-map", label: "Live radar map" },
+    { href: "/fire-weather", label: "Fire weather" },
     { href: "/climate", label: "Climate averages" },
   ],
   farming: [
@@ -331,6 +338,13 @@ export const LINK_LABEL_KEY: Record<string, string> = {
   "/solar-weather": "nav.solar",
   "/heat-stress": "nav.heat",
   "/farming-weather": "nav.farming",
+  // Former menu entries (v1.25.91) now reached through VIEW_RELATED — their nav.* labels are
+  // already translated in every language, so the links stay native with no new strings.
+  "/wind-energy": "nav.windEnergy",
+  "/fire-weather": "nav.fire",
+  "/surf-weather": "nav.surf",
+  "/climate-risk": "nav.climateRisk",
+  "/weather-records": "nav.records",
   // Hub tables (hubStrings) — no nav entry exists for these.
   "/beach-weather": "beach.crumb",
   "/ski-weather": "ski.crumb",

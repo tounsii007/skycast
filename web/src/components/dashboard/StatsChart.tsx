@@ -236,7 +236,7 @@ export function StatsChart() {
     return <Skeleton className="h-[290px] rounded-3xl glass" />;
   }
 
-  const { W, H, padX, padTop, plotBottom, innerW, innerH, band, x, labelled, labels, svgLabel, srRows, tips } = geom;
+  const { W, H, padX, padTop, plotBottom, innerH, band, x, labelled, labels, svgLabel, srRows, tips } = geom;
 
   // Pluralized, native-digit "Weather statistics · N day(s)" header.
   // `sec.statsRange` carries the full CLDR plural forms (one|other, plus
