@@ -64,11 +64,13 @@ export function TempTrend({
 }
 
 /** Per-day max wind bars (calm→gale colour ramp) — the "which days are windy". */
-export function WindBars({ values, labels, label, unit }: { values: number[]; labels: string[]; label: string; unit: string }) {
+export function WindBars({
+  values, labels, label, unit, showLabel = true,
+}: { values: number[]; labels: string[]; label: string; unit: string; /** false where the card heading already names it. */ showLabel?: boolean }) {
   const max = Math.max(...values, 10);
   return (
     <div className="mt-4">
-      <div className="mb-1.5 text-xs font-medium text-ink-dim">{label}</div>
+      {showLabel && <div className="mb-1.5 text-xs font-medium text-ink-dim">{label}</div>}
       <BarSeries
         values={values}
         max={max}

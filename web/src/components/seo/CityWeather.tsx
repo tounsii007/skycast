@@ -32,6 +32,7 @@ import { CityHourly } from "@/app/(en)/weather/[...slug]/CityHourly";
 import { CityLiveCards } from "@/components/seo/CityLiveCards";
 import { CityWeatherFallback, type FallbackLabels } from "@/components/seo/CityWeatherFallback";
 import { PrecipBars, TempTrend, HourHeatStrip, WindBars } from "@/components/seo/VariantCharts";
+import { DaylightList } from "@/components/seo/DaylightList";
 import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { cityDescOverride, cityProfileHeading } from "@/lib/seo/city-desc-overrides";
 import { citySiteParagraph } from "@/lib/seo/city-site-facts";
@@ -789,6 +790,25 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     const tmWindDir = tmWindiest && Number.isFinite(tmWindiest.windDirection) ? compass(tmWindiest.windDirection as number) : null;
     const tmFeels = tmHours.length ? Math.max(...tmHours.map((h) => h.apparentTemperature)) : null;
 
+    // A highlight tile: icon in a tile tinted with the metric's colour, a small label, the value
+    // large and the day it falls on beneath it — nothing truncated, nothing crammed on one line.
+    const highlightTile = (Icon: typeof Wind, color: string, label: string, value: string, sub: string, key: string, className = "") => (
+      <div key={key} className={`metric-tile flex items-start gap-3 px-3.5 py-3 ${className}`}>
+        <span
+          className="grid size-9 shrink-0 place-items-center rounded-xl"
+          style={{ background: `linear-gradient(150deg, ${tint(color, 22)}, ${tint(color, 8)})`, boxShadow: `inset 0 0 0 1px ${tint(color, 18)}` }}
+          aria-hidden="true"
+        >
+          <Icon className="size-[18px]" strokeWidth={1.9} style={{ color }} />
+        </span>
+        <div className="min-w-0">
+          <dt className="text-[10px] font-semibold uppercase leading-tight tracking-wide text-ink-dim">{label}</dt>
+          <dd className="tnum mt-1 text-lg font-semibold leading-none text-ink">{value}</dd>
+          <dd className="mt-1 text-xs leading-snug text-ink-dim">{sub}</dd>
+        </div>
+      </div>
+    );
+
     const statTile = (Icon: typeof Wind | null, label: string | null, value: string, key: string) => (
       <div key={key} className="metric-tile px-3.5 py-3">
         <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label ?? " "}</dt>
@@ -917,12 +937,15 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             <p data-speakable className="text-sm leading-relaxed text-ink-soft">{detail14}</p>
             <section className="rounded-3xl glass p-5">
               <h2 className="text-sm font-semibold text-ink">{t.forecast16}</h2>
+              {/* The fortnight's extremes (v1.26.7): tinted icon tile in the metric's colour, the
+                  value large, the day underneath. Two labels were wrong before — the coldest low
+                  sat under "Gefühlt" (it is no feels-like value) and the rain tile had none. */}
               <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
-                {statTile(Thermometer, t.facts.temperature, `${round(dHi.tempMax)}° · ${dHi.dayLabel}`, "hi")}
-                {statTile(Thermometer, t.facts.feelsLike, `${round(dLo.tempMin)}° · ${dLo.dayLabel}`, "lo")}
-                {statTile(Droplets, null, `${round(dWet.precipSum ?? 0)} mm · ${dWet.dayLabel}`, "wet")}
-                {statTile(Wind, t.facts.wind, `${round(dWind.windMax)} ${kmh} · ${dWind.dayLabel}`, "wind")}
-                {statTile(SunMedium, t.facts.uv, `${round(dUv.uvMax)} · ${dUv.dayLabel}`, "uv")}
+                {highlightTile(Thermometer, ACCENTS.hot, t.facts.temperature, `${round(dHi.tempMax)}°`, `${appStr("chart.high")} · ${dHi.dayLabel}`, "hi")}
+                {highlightTile(Thermometer, ACCENTS.cold, t.facts.temperature, `${round(dLo.tempMin)}°`, `${appStr("chart.low")} · ${dLo.dayLabel}`, "lo")}
+                {highlightTile(Droplets, ACCENTS.info, precipLabel, `${round(dWet.precipSum ?? 0)} mm`, dWet.dayLabel, "wet")}
+                {highlightTile(Wind, ACCENTS.teal, t.facts.wind, `${round(dWind.windMax)} ${kmh}`, dWind.dayLabel, "wind")}
+                {highlightTile(SunMedium, ACCENTS.extreme, t.facts.uv, `${round(dUv.uvMax)}`, dUv.dayLabel, "uv", "col-span-2 sm:col-span-1")}
               </dl>
             </section>
             <section className="rounded-3xl glass p-5" aria-label={tempLabel}>
@@ -943,25 +966,22 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             </section>
             <section className="rounded-3xl glass p-5" aria-label={t.facts.wind}>
               <h2 className="text-sm font-semibold text-ink">{t.facts.wind}</h2>
-              <WindBars values={days14.map((d) => d.windMax)} labels={days14.map((d) => d.dayLabel)} label={t.facts.wind} unit={kmh} />
+              {/* The next six days only: fourteen bars made the day labels run into each other
+                  ("Sept.Mo., 21. Sept.") and the far days are the least certain anyway. */}
+              <WindBars values={days14.slice(0, 6).map((d) => d.windMax)} labels={days14.slice(0, 6).map((d) => d.dayLabel)} label={t.facts.wind} unit={kmh} showLabel={false} />
             </section>
             {/* Daylight drift — one bar per day (sunrise→sunset within a 24h track),
                 so the days lengthening/shortening + sun times read at a glance. */}
             <section className="rounded-3xl glass p-5" aria-label={`${appS["m.sunrise"]} & ${appS["m.sunset"]}`}>
               <h2 className="text-sm font-semibold text-ink">{appS["m.sunrise"]} &amp; {appS["m.sunset"]}</h2>
-              <div className="mt-3 space-y-1.5">
-                {daylightRows.map((r) => (
-                  <div key={r.label} className="flex items-center gap-3 text-[11px] text-ink-dim">
-                    <span className="w-14 shrink-0 truncate sm:w-16">{r.label}</span>
-                    <span className="relative h-2 flex-1 rounded-full bg-veil-strong">
-                      {r.sr != null && r.ss != null && r.ss > r.sr && (
-                        <span className="absolute inset-y-0 rounded-full" style={{ left: `${(r.sr / 1440) * 100}%`, width: `${((r.ss - r.sr) / 1440) * 100}%`, background: "linear-gradient(90deg,#ffb24c,#ffd24c 50%,#ff9f43)" }} />
-                      )}
-                    </span>
-                    <span className="tnum w-[104px] shrink-0 text-right">{r.srStr}–{r.ssStr}</span>
-                  </div>
-                ))}
-              </div>
+              <DaylightList
+                rows={daylightRows}
+                sunriseLabel={appS["m.sunrise"]}
+                sunsetLabel={appS["m.sunset"]}
+                labelMore={appStr("nav.more")}
+                labelLess={appStr("act.close")}
+                tag={bcp}
+              />
             </section>
             <section className="rounded-3xl glass p-5" aria-label={t.forecast16}>
               <CityForecastDays days={days14} labels={dayLabels} kmh={kmh} tag={bcp} />
