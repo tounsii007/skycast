@@ -9,7 +9,6 @@ import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { LocalCityCta } from "@/components/seo/LocalCityCta";
-import { HubGuide } from "@/components/seo/HubGuide";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 // Localized flood-risk hub — the /<lang>/ twin of /flood-risk.
@@ -49,7 +48,8 @@ export default async function LocalizedFloodRiskHubPage({ params }: { params: Pr
       <ViewBreadcrumb titleKey="page.floodRiskTitle" className="mb-2" lang={lang} />
       <PageHeading view="flood" titleKey="page.floodRiskTitle" descKey="page.floodRiskDesc" lang={lang} withPlace />
       <LocalCityCta kind="flood-risk" labelKey="page.floodRiskLocalCta" />
-      <HubGuide view="flood-risk" />
+      {/* No HubGuide here: its copy is English-only, so a localized twin omits it — as the localized
+          /climate hub does. Until v1.25.98 it put an English section on all 33 language pages. */}
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="flood-risk" lang={lang} />

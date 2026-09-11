@@ -9,7 +9,6 @@ import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { LocalCityCta } from "@/components/seo/LocalCityCta";
-import { HubGuide } from "@/components/seo/HubGuide";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 // Localized river-weather hub — the /<lang>/ twin of /river-weather.
@@ -49,7 +48,7 @@ export default async function LocalizedRiverWeatherHubPage({ params }: { params:
       <ViewBreadcrumb titleKey="page.riverWeatherTitle" className="mb-2" lang={lang} />
       <PageHeading view="river" titleKey="page.riverWeatherTitle" descKey="page.riverWeatherDesc" lang={lang} withPlace />
       <LocalCityCta kind="river-weather" labelKey="page.riverWeatherLocalCta" />
-      <HubGuide view="river-weather" />
+      {/* No HubGuide here: its copy is English-only (see the localized /flood-risk hub). */}
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="river-weather" lang={lang} />

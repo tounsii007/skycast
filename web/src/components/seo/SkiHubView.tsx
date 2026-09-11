@@ -131,10 +131,14 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
 
       {/* Hero: animierte Alpen-Szene mit H1 + Intro darüber — wie auf den Ski-Detailseiten */}
       <header className="animate-rise relative overflow-hidden rounded-3xl ring-1 ring-white/10">
-        <div className="relative h-44 sm:h-52">
+        {/* The box grows with its text (min-h, content in flow) instead of a fixed h-44: on a phone a
+            two-line title plus a three-line intro filled the whole 176 px, pushing the white title up
+            into the pale sky where the scrim had already faded — unreadable in the light theme
+            (seen 11.09.2026). Now the text always sits in the dark lower band, the scene above it. */}
+        <div className="relative flex min-h-52 flex-col justify-end sm:min-h-56">
           <SkiScene />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
-          <div className="absolute inset-0 flex flex-col justify-end gap-2 p-5 sm:p-6">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/5" />
+          <div className="relative flex flex-col gap-2 p-5 pt-20 sm:p-6 sm:pt-24">
             {/* Heading FIRST in the DOM, decorative icon after it — order-* keeps the row looking
                 identical. Why it matters: seo/heading-icon-order.guard.test.ts. */}
             <div className="flex items-center gap-3">
