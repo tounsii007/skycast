@@ -16,7 +16,9 @@ export function ViewIntro({ view, lang: propLang }: { view: string; lang?: strin
   const intro = viewIntro(view, propLang ?? code);
   if (!intro) return null;
   return (
-    <section className="mb-6" aria-label="Overview">
+    // mt-8: all 50 call sites place this right after ViewFaq, whose card ends flush — without
+    // it the lead sat glued to the FAQ's bottom edge (reported 11.09.2026).
+    <section className="mt-8 mb-6" aria-label="Overview">
       <p className="text-sm leading-relaxed text-ink-soft">{intro.lead}</p>
       <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {intro.groups.map((g) => (

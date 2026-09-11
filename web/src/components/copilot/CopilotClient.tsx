@@ -7,17 +7,14 @@ import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { useT } from "@/lib/i18n";
 import { CopilotChat } from "@/components/copilot/CopilotChat";
-import { CopilotRecommendations } from "@/components/copilot/CopilotRecommendations";
 
+// The advice column (outdoor score, sunrise/sunset, clothing/activity/health/allergy) was
+// removed from this view on request (11.09.2026) — the chat stands alone. The column itself
+// (CopilotRecommendations) still serves the home dashboard and the city pages.
 function CopilotInner() {
   const params = useSearchParams();
   const q = params.get("q") ?? undefined;
-  return (
-    <div className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
-      <CopilotChat initialQuery={q} />
-      <CopilotRecommendations />
-    </div>
-  );
+  return <CopilotChat initialQuery={q} />;
 }
 
 export function CopilotClient() {
