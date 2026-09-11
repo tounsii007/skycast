@@ -18,14 +18,14 @@
 // No new translations: `label` is the view's own already-localized breadcrumb term, passed down by
 // the server component that renders the hub, and the button label comes from the shared
 // MY_LOCATION_LABEL table the header button uses.
-import Link from "next/link";
-import { LocateFixed, Loader2, MapPin, ArrowRight } from "lucide-react";
+import { LocateFixed, Loader2 } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useGeolocate } from "@/lib/use-geolocate";
 import { myLocationLabel } from "@/lib/my-location-label";
 import { viewTheme } from "@/lib/seo/view-theme";
 import { tint } from "@/lib/colors";
+import { PlaceCtaCard } from "./PlaceCtaCard";
 
 export function ViewMyPlace({
   view,
@@ -61,6 +61,7 @@ export function ViewMyPlace({
   // into this view's per-city URL — the same mapping viewCityTarget applies server-side. For the
   // bare-slug routes only the LAST segment carries over (seoPath is region-qualified for a
   // shadowed same-name twin, so it is not always the second segment).
+  // No seoPath → no link: a slug guessed from the name could land on a same-name twin elsewhere.
   const target =
     resolved && place.seoPath
       ? shape === "city"
@@ -70,29 +71,28 @@ export function ViewMyPlace({
   const prefix = lang === "en" ? "" : `/${lang}`;
 
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-2">
+    <div className="mt-3">
       {target ? (
-        <Link
-          href={`${prefix}${target}`}
-          className="inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium transition hover:-translate-y-0.5"
-          style={{ background: tint(t.from, 16), color: t.accent }}
-        >
-          <MapPin className="size-4 shrink-0" aria-hidden="true" />
-          <span>
-            {label} · {place.name}
-          </span>
-          <ArrowRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
-        </Link>
+        <PlaceCtaCard href={`${prefix}${target}`} accent={t.accent} eyebrow={here}>
+          {label} · {place.name}
+        </PlaceCtaCard>
       ) : (
+        // Same footprint as the card, so nothing jumps when the link replaces it.
         <button
           type="button"
           onClick={() => { void locate().then((p) => { if (p) setPlace(p); }); }}
           aria-label={here}
           aria-busy={locating}
           disabled={locating}
-          className="inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium text-ink-soft transition glass hover:text-ink active:scale-95 disabled:opacity-70"
+          className="flex w-full items-center gap-3 rounded-2xl glass p-3 pe-4 text-start text-sm font-semibold text-ink-soft transition hover:text-ink active:scale-[0.99] disabled:opacity-70"
         >
-          {locating ? <Loader2 className="size-4 shrink-0 animate-spin" aria-hidden="true" /> : <LocateFixed className="size-4 shrink-0" aria-hidden="true" />}
+          <span
+            aria-hidden="true"
+            className="grid size-10 shrink-0 place-items-center rounded-xl"
+            style={{ background: tint(t.accent, 14), color: t.accent }}
+          >
+            {locating ? <Loader2 className="size-5 animate-spin" /> : <LocateFixed className="size-5" strokeWidth={1.9} />}
+          </span>
           <span>{here}</span>
         </button>
       )}

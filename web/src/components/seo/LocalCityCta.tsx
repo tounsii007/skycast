@@ -8,8 +8,8 @@
 // just the hub. Slug building mirrors LocationRedirect (client-safe slugify, /<lang>/ for
 // SEO locales, English country slug so the SEO route never 404s on a localized name).
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { MapPin, ArrowRight } from "lucide-react";
+import { BRAND } from "@/lib/colors";
+import { PlaceCtaCard } from "./PlaceCtaCard";
 import { useLocation, PLACE_KEY } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
@@ -39,16 +39,10 @@ export function LocalCityCta({ kind, labelKey }: { kind: "pollen" | "air-quality
   }, [kind, place, code]);
 
   if (!target) return null;
+  // Drawn by the shared PlaceCtaCard (v1.25.99), the same card the other view hubs use.
   return (
-    <Link
-      href={target.href}
-      className="group mb-4 flex items-center justify-between gap-3 rounded-3xl bg-brand/10 p-4 text-ink ring-1 ring-brand/25 transition duration-200 hover:-translate-y-0.5 hover:bg-brand/15"
-    >
-      <span className="flex items-center gap-2.5 text-sm font-semibold">
-        <MapPin className="size-4 shrink-0 text-brand" aria-hidden="true" />
-        {t(labelKey)}: {target.name}
-      </span>
-      <ArrowRight className="size-5 shrink-0 text-brand transition-transform duration-200 group-hover:translate-x-1 rtl:-scale-x-100" aria-hidden="true" />
-    </Link>
+    <PlaceCtaCard href={target.href} accent={BRAND} className="mb-4">
+      {t(labelKey)}: {target.name}
+    </PlaceCtaCard>
   );
 }
