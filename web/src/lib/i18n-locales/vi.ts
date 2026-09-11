@@ -11,8 +11,6 @@ export const ui: Record<string, string> = {
  "m.hPaFull": "hectopascal",
  "ev.crumb": "Sự kiện",
  "ev.lead": "{name} diễn ra tại {city}, {country}. Dưới đây là thời tiết thường thấy quanh thời điểm diễn ra sự kiện.",
- "ev.typical": "Thời tiết thường thấy dịp {name}",
- "ev.typicalSub": "Khí hậu trung bình của {city} vào {months}{baseline}.",
  "ev.avgTemp": "Nhiệt độ TB",
  "ev.rain": "Lượng mưa",
  "ev.live": "Điều kiện hiện tại ở {city}",

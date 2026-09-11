@@ -11,8 +11,6 @@ export const ui: Record<string, string> = {
  "m.hPaFull": "百帕",
  "ev.crumb": "活动",
  "ev.lead": "{name} 在 {country}{city}举办。以下是活动期间的常见天气。",
- "ev.typical": "{name} 期间的典型天气",
- "ev.typicalSub": "{city} 在 {months} 的气候常年值{baseline}。",
  "ev.avgTemp": "平均气温",
  "ev.rain": "降雨量",
  "ev.live": "{city} 当前天气",

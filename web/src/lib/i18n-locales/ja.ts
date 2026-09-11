@@ -11,8 +11,6 @@ export const ui: Record<string, string> = {
  "m.hPaFull": "ヘクトパスカル",
  "ev.crumb": "イベント",
  "ev.lead": "{name}は{city}（{country}）で開催されます。開催時期に予想される平年並みの天気は以下のとおりです。",
- "ev.typical": "{name}開催時期の平年並みの天気",
- "ev.typicalSub": "{months}の{city}の平年値{baseline}。",
  "ev.avgTemp": "平均気温",
  "ev.rain": "降水量",
  "ev.live": "{city}の現在の状況",

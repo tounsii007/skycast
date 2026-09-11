@@ -11,8 +11,6 @@ export const ui: Record<string, string> = {
  "m.hPaFull": "헥토파스칼",
  "ev.crumb": "이벤트",
  "ev.lead": "{name} 행사는 {country} {city}에서 열립니다. 행사 기간에 예상되는 평년 날씨는 다음과 같습니다.",
- "ev.typical": "{name} 기간의 일반적인 날씨",
- "ev.typicalSub": "{months}{baseline} {city}의 기후 평년값입니다.",
  "ev.avgTemp": "평균 기온",
  "ev.rain": "강수량",
  "ev.live": "{city}의 현재 날씨",
