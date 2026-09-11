@@ -85,7 +85,7 @@ export function InstallPrompt() {
 
   return (
     <div
-      className="fixed inset-x-3 bottom-20 z-50 mx-auto max-w-md rounded-2xl glass-strong p-3 shadow-2xl ring-1 ring-white/10 lg:bottom-4"
+      className="fixed inset-x-3 bottom-20 z-50 mx-auto max-w-md rounded-2xl glass-strong p-3 shadow-2xl ring-1 ring-white/10 md:bottom-4"
       role="dialog"
       aria-label={SITE_NAME}
     >

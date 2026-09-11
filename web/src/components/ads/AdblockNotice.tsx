@@ -75,7 +75,7 @@ export function AdblockNotice() {
       // Sits above the floating mobile bottom-nav (bottom-3, ~64px) on small screens;
       // drops to bottom-3 on lg+ where the nav becomes a sidebar. Same anchor as the
       // cookie banner — but they never show together (gated on consent-chosen).
-      className="animate-rise fixed inset-x-0 bottom-[6.5rem] z-[55] px-3 lg:bottom-3"
+      className="animate-rise fixed inset-x-0 bottom-[6.5rem] z-[55] px-3 md:bottom-3"
     >
       <div className="mx-auto max-w-xl rounded-3xl border border-white/10 bg-[var(--color-bg-soft)] p-4 shadow-2xl ring-1 ring-black/40 sm:p-5">
         <div className="flex items-start gap-3">

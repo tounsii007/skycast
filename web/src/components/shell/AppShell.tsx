@@ -157,7 +157,52 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
         style={{ "--accent-now": accentNow } as CSSProperties}
       >
         <Sidebar />
-        <div className="flex min-w-0 flex-1 flex-col pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-0">
+        {/* Tablet (md → lg): a slim navigation rail instead of the phone's bottom bar, which at
+            768–1023 px stretched five icons across the full width (v1.25.97). Same important
+            views as the bar, drawn with the shared NavIcon tile; "Mehr" opens the same sheet. */}
+        <nav
+          aria-label={t("aria.navPrimaryMobile")}
+          className="sticky top-0 hidden h-dvh w-[84px] shrink-0 flex-col items-center gap-1 py-4 ps-2 md:flex lg:hidden"
+        >
+          {PRIMARY_NAV.map(({ href, shortKey, icon }) => {
+            const active = isActive(pathname, href);
+            return (
+              <Link
+                key={href}
+                href={localePath(href, code)}
+                prefetch={false}
+                onTouchStart={() => prefetchIntent(localePath(href, code))}
+                onMouseEnter={() => prefetchIntent(localePath(href, code))}
+                onFocus={() => prefetchIntent(localePath(href, code))}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "group relative flex w-full flex-col items-center gap-1 rounded-2xl px-1 py-1.5 text-[10.5px] font-medium transition",
+                  active ? "text-ink" : "text-ink-dim hover:text-ink-soft",
+                )}
+              >
+                <NavIcon icon={icon} tone="brand" active={active} />
+                <span className={cn("w-full truncate text-center leading-tight", active && "font-semibold")}>{t(shortKey)}</span>
+                <NavPending />
+              </Link>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => setMoreOpen((s) => !s)}
+            aria-expanded={moreOpen}
+            aria-haspopup="dialog"
+            aria-controls="more-sheet"
+            aria-current={proActive ? "page" : undefined}
+            className={cn(
+              "group mt-1 flex w-full flex-col items-center gap-1 rounded-2xl px-1 py-1.5 text-[10.5px] font-medium transition",
+              proActive || moreOpen ? "text-ink" : "text-ink-dim hover:text-ink-soft",
+            )}
+          >
+            <NavIcon icon={LayoutGrid} tone="neutral" active={proActive || moreOpen} />
+            <span className={cn("w-full truncate text-center leading-tight", (proActive || moreOpen) && "font-semibold")}>{t("nav.more")}</span>
+          </button>
+        </nav>
+        <div className="flex min-w-0 flex-1 flex-col pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-0">
           <TopBar onOpenSearch={() => setSearchOpen(true)} />
           <main id="main-content" tabIndex={-1} className="flex-1 px-4 pb-8 outline-none sm:px-6">
             <PageTransition>{children}</PageTransition>
@@ -172,7 +217,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
           name still announced via aria-label) and surface from `min-[480px]`. */}
       <nav
         aria-label={t("aria.navPrimaryMobile")}
-        className="fixed inset-x-3 bottom-3 z-40 flex items-center justify-around rounded-3xl glass-strong px-1.5 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:hidden"
+        className="fixed inset-x-3 bottom-3 z-40 flex items-center justify-around rounded-3xl glass-strong px-1.5 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
         style={{ "--accent-now": accentNow } as CSSProperties}
       >
         {PRIMARY_NAV.map(({ href, shortKey, icon: Icon }) => {
@@ -281,7 +326,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
               role="dialog"
               aria-modal="true"
               aria-label={t("nav.more")}
-              className="absolute inset-x-2 bottom-2 flex max-h-[calc(100%-1rem)] flex-col rounded-3xl glass-strong px-3 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]"
+              className="absolute inset-x-2 bottom-2 flex max-h-[calc(100%-1rem)] flex-col rounded-3xl glass-strong px-3 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:inset-x-auto md:start-[92px] md:bottom-4 md:w-[26rem] md:max-h-[calc(100%-2rem)]"
               initial={{ y: 40, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 40, opacity: 0 }}
