@@ -728,7 +728,7 @@ export const ui: Record<string, string> = {
  "nav.more": "더 보기",
  "nav.proGroup": "전문",
  "navg.forecast": "예보",
- "navg.past": "과거와 기후",
+ "navg.past": "과거 및 기후",
  "navg.health": "건강 및 경보",
  "navg.outdoor": "아웃도어",
  "navg.explore": "탐색 및 비교",

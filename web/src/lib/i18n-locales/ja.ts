@@ -731,7 +731,7 @@ export const ui: Record<string, string> = {
  "navg.past": "過去と気候",
  "navg.health": "健康と警報",
  "navg.outdoor": "アウトドア",
- "navg.explore": "探す・比べる",
+ "navg.explore": "探索と比較",
  "page.severeTitle": "荒天・気象警報",
  "page.severeDesc": "選択した地点のリアルタイム荒天監視デスク。対流の見通し、降雨ナウキャスト、マルチハザードのスコア、発令中の公式警報を表示します。",
  "outlook.countryTitle": "{country}の天気マップと予報",
