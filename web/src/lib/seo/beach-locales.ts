@@ -1082,7 +1082,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "wind": "Vėjas",
   },
   "lv": {
-    "season": "Uzticamākie pludmales mēneši pludmalē {name}: {from}–{to}.",
+    "season": "Uzticamākie peldsezonas mēneši pludmalē {name}: {from}–{to}.",
     "seasonYear": "{name} ir pludmales galamērķis visu gadu.",
     "blurbLead": "{name} ({country}) ir iecienīts pludmales galamērķis – {blurb}.",
     "bdAir": "Gaisa siltums",
@@ -1104,7 +1104,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA4": "Vispatīkamākās stundas pie pludmales {name} parasti ir vēlā priekšpusdienā un vēlā pēcpusdienā, abpus UV starojuma dienas maksimuma. Lai izvēlētos savu laika logu, apskatiet jūras temperatūru un šodienas UV vērtību iepriekš.",
     "faqA5": "Viļņi pie pludmales {name} ir aptuveni {wave} m. Līdz pusmetram peldēt ir viegli; ap metru ūdens ir viļņains, bet pieredzējušam peldētājam pa spēkam; virs tā ūdenī labāk neiet, un straumes pastiprinās. Viļņu augstums ir viena no četrām pludmales komforta vērtējuma daļām augstāk.",
     "faqQ1": "Kāda ir jūras temperatūra pludmalē {name}?",
-    "faqQ2": "Vai šodien pludmalē {name} ir laba pludmales diena?",
+    "faqQ2": "Vai šodien pludmalē {name} ir laba diena peldēm?",
     "faqQ3": "Kāds ir UV indekss pludmalē {name} šodien?",
     "faqQ4": "Kad ir labākais laiks doties uz pludmali {name}?",
     "faqQ5": "Cik augsti ir viļņi pie pludmales {name}?",

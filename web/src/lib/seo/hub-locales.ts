@@ -1805,9 +1805,9 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   },
   "lt": {
     "bt.regionMetaTitle": "Geriausias laikas aplankyti regioną {region} – klimatas mėnuo po mėnesio",
-    "bt.regionMetaDesc": "Kada aplankyti geriausias regiono {region} kryptis: temperatūra ir krituliai mėnuo po mėnesio bei idealus kelionės laikas kiekvienai. {count} kryptys.",
+    "bt.regionMetaDesc": "Kada aplankyti geriausias regiono {region} kryptis: temperatūra ir krituliai mėnuo po mėnesio bei idealus kelionės laikas kiekvienai. Krypčių: {count}.",
     "bt.regionH1": "Geriausias laikas aplankyti regioną {region}",
-    "bt.regionLead": "Kada vykti į populiariausias regiono {region} kryptis – kiekviena su klimato apžvalga mėnuo po mėnesio ir idealiu kelionės laiku. {count} kryptys.",
+    "bt.regionLead": "Kada vykti į populiariausias regiono {region} kryptis – kiekviena su klimato apžvalga mėnuo po mėnesio ir idealiu kelionės laiku. Krypčių: {count}.",
     "bt.regionExplore": "Naršyti kryptis pagal regioną",
     "bt.neighborHubs": "Kryptys kaimyninėse šalyse",
     "bt.europeHubs": "Kryptys Europos šalyse",

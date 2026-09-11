@@ -1946,7 +1946,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "wind": "Vânt",
   },
   "ru": {
-    "blurbLead": "Курорт {name} известен благодаря {blurb}.",
+    "blurbLead": "Курорт {name}: {blurb}.",
     "season": "Горнолыжный сезон на курорте {name} обычно длится: {from}–{to}.",
     "altAllSnow": "Снеговая линия ниже основы — всюду снег",
     "altBare": "голо",
@@ -2150,7 +2150,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "faqA1": "{name} ima podlago {base} cm, razmere pa so ocenjene kot {cond}. Prav debelina drži proge pokrite med odjugo: okoli 30 cm nosi urejeno progo, medtem ko zunaj proge običajno potrebujete meter ali več, da prekrije skale pod snegom.",
     "faqA1none": "Za smučišče {name} trenutno ni podatkov o višini snega, zato so razmere po temperaturi, vetru in nedavnem sneženju ocenjene kot {cond}. Podatek o debelini se vrne, takoj ko model spet objavi vrednosti za to nadmorsko višino.",
     "faqA2": "Za smučišče {name} je v naslednjih sedmih dneh napovedanih {fresh} cm svežega snega ob temperaturah med {tempmin} °C in {tempmax} °C. Mraz šteje enako kot količina: sneg, ki pada okoli ničle ali pod njo, ostane lahek in zdrži, medtem ko se tisti, ki pride nad ničlo, sesede v enem dnevu.",
-    "faqA3": "Ničta izoterma (snežna meja) na smučišču {name} je zdaj okoli {m} m – sneg se običajno obdrži nad to višino.",
+    "faqA3": "Ničelna izoterma (snežna meja) na smučišču {name} je zdaj okoli {m} m – sneg se običajno obdrži nad to višino.",
     "faqA3none": "Podatki o snežni meji za smučišče {name} trenutno niso na voljo.",
     "faqA4": "Odvisno je od svežega sneženja, snežne odeje, temperature in vetra – vse to je prikazano zgoraj. Najbolje ocenjen je svež sneg pri temperaturah pod ničlo in šibkem vetru. Pred odhodom vedno preverite uradno poročilo smučišča o snegu in plazovih.",
     "faqA5": "Glavna sezona na smučišču {name} običajno teče od {from} do {to}, določata pa jo zemljepisna širina in nadmorska višina smučišča, ne pa stalen datum. Robova tega okna sta odvisna od leta: topla jesen odrine odprtje, hladna pomlad pa drži zgornje proge odprte še dolgo potem, ko je v dolini snega zmanjkalo.",
@@ -2351,7 +2351,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "wind": "Rüzgâr",
   },
   "uk": {
-    "blurbLead": "Курорт {name} відомий завдяки {blurb}.",
+    "blurbLead": "Курорт {name}: {blurb}.",
     "season": "Гірськолижний сезон на курорті {name} зазвичай триває: {from}–{to}.",
     "altAllSnow": "Снігова лінія нижче основи — всюди сніг",
     "altBare": "голо",

@@ -304,7 +304,7 @@ export const CLIMATE_INTRO_DATA: Partial<Record<PageLang, ClimateIntroDict>> = {
     summer: { tropical: "vroča, vlažna in pogosto deževna", subtropical: "vroča in pogosto suha", temperate: "topla", cold: "kratka in mila", polar: "kratka in hladna" },
     winter: { tropical: "tople in nekoliko bolj suhe", subtropical: "mile", temperate: "hladne do mrzle", cold: "dolge in mrzle", polar: "dolge, temne in ledene" },
     monthsSummerN: "od junija do avgusta", monthsWinterN: "od decembra do februarja",
-    openings: ["V mestu {name} prevladuje {climate}", "{Climate} oblikuje vreme v kraju {name} ({country})", "{Climate} določa menjavo letnih časov v kraju {name}", "V kraju {name} ({country}) vlada {climate}"],
+    openings: ["V kraju {name} prevladuje {climate}", "{Climate} oblikuje vreme v kraju {name} ({country})", "{Climate} določa menjavo letnih časov v kraju {name}", "V kraju {name} ({country}) vlada {climate}"],
     seasons: "poletja ({summerMonths}) so {summer}, medtem ko so zime ({winterMonths}) {winter}",
     closing: "Spodnja napoved prikazuje, kako se današnje trenutne razmere v kraju {name} ujemajo s to sezonsko povprečno vrednostjo – uro za uro in v naslednjih 16 dneh.",
     seasonsAlt: ["poletja ({summerMonths}) so običajno {summer}, zime ({winterMonths}) pa {winter}", "poletja ({summerMonths}) so praviloma {summer}, zime ({winterMonths}) pa {winter}"],

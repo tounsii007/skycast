@@ -238,7 +238,7 @@ export const FAQ_CITY_LOCALES: Partial<Record<PageLang, Record<string, string>>>
     "metaDesc": `Algengar veðurspurningar fyrir borgina {city} ({country}), svarað út frá rauntímaspánni: veðrið í dag, hvort það rigni, hverju á að klæðast, UV-stuðullinn og áreiðanleiki spárinnar.`,
     "home": `Heim`,
     "crumb": `Algengar spurningar`,
-    "h1": `{city}: Veður – Algengar spurningar`,
+    "h1": `{city}: veður – algengar spurningar`,
     "intro": `Rauntímasvör við algengustu veðurspurningum fyrir borgina {city} ({country}) – uppfærð út frá núverandi spá.`,
     "fallbackH1": `{city}: algengar spurningar um veðrið`,
     "fallbackBody": `Rauntímagögn eru tímabundið ófáanleg. Endurhladdu síðuna eftir andartak.`,
@@ -691,7 +691,7 @@ export const FAQ_CITY_LOCALES: Partial<Record<PageLang, Record<string, string>>>
     "qSun": `О котрій сходить і заходить сонце в місті {city}?`,
     "aSun": `Сьогодні в місті {city} сонце сходить о {sunrise} і заходить о {sunset} — це {dh} годин і {dm} хвилин світлового дня.`,
     "qAccuracy": `Наскільки точний прогноз погоди для міста {city}?`,
-    "aAccuracy": `Weathervio поєднує провідні глобальні моделі (Open-Meteo / ECMWF & GFS). Прогнози для міста {city} дуже надійні на найближчі 1–3 дні, достатньо надійні приблизно до 7 днів, а далі мають орієнтовний характер — точність природно знижується що далі в майбутнє ви заглядаєте.`,
+    "aAccuracy": `Weathervio поєднує провідні глобальні моделі (Open-Meteo / ECMWF & GFS). Прогнози для міста {city} дуже надійні на найближчі 1–3 дні, достатньо надійні приблизно до 7 днів, а далі мають орієнтовний характер — точність природно знижується, що далі в майбутнє ви заглядаєте.`,
   },
   cs: {
     "metaTitle": `{city}: počasí – FAQ, odpovědi na vaše otázky`,
@@ -971,7 +971,7 @@ export const FAQ_CITY_LOCALES: Partial<Record<PageLang, Record<string, string>>>
   },
   lv: {
     "metaTitle": `Laikapstākļi pilsētā {city} – BUJ, atbildes uz jūsu jautājumiem`,
-    "metaDesc": `Biežāki jautājumi par laikapstākļiem pilsētā {city} ({country}), atbildēti pēc tiešraides prognozes: šodienas laiks, vai līs, ko vilkt, UV indekss un prognozes precizitāte.`,
+    "metaDesc": `Biežāk uzdotie jautājumi par laikapstākļiem pilsētā {city} ({country}), atbildēti pēc tiešraides prognozes: šodienas laiks, vai līs, ko vilkt, UV indekss un prognozes precizitāte.`,
     "home": `Sākums`,
     "crumb": `BUJ`,
     "h1": `Laikapstākļi pilsētā {city} – biežāk uzdotie jautājumi`,
@@ -1154,7 +1154,7 @@ export const FAQ_CITY_LOCALES: Partial<Record<PageLang, Record<string, string>>>
     "aAccuracy": `A Weathervio a vezető globális modelleket ötvözi (Open-Meteo / ECMWF & GFS). Az előrejelzések {city} városára a következő 1–3 napra rendkívül megbízhatók, körülbelül 7 napig megbízhatók, azon túl pedig tájékoztató jellegűek – a pontosság természetesen csökken, minél előrébb tekintünk.`,
   },
   el: {
-    "metaTitle": `Καιρός: {city} – Συχνές ερωτήσεις: οι απαντήσεις στις ερωτήσεις σας`,
+    "metaTitle": `Καιρός: {city} – απαντήσεις στις συχνές ερωτήσεις σας`,
     "metaDesc": `Συχνές ερωτήσεις για τον καιρό στην πόλη {city} ({country}) με απαντήσεις από τη ζωντανή πρόγνωση: ο καιρός σήμερα, θα βρέξει, τι να φορέσετε, ο δείκτης UV και η ακρίβεια της πρόγνωσης.`,
     "home": `Αρχική`,
     "crumb": `Συχνές ερωτήσεις`,

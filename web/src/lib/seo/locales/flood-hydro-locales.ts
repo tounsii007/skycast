@@ -712,7 +712,7 @@ export const FLOOD_HYDRO_LOCALES: Partial<Record<PageLang, Record<string, string
     "flood.riskSection": "Hooajaline üleujutusrisk",
     "flood.summary": "{risk} üleujutusrisk – {context}",
     "flood.faqQ1": "Milline on üleujutusrisk täna linnas {city}?",
-    "flood.faqA1": "GloFAS mudel hindab asukoha {city} lähedal oleva jõe üleujutusriski tasemele {risk}. Praegune simuleeritud vooluhulk on {flow} m³/s, {stand}. See on mudelipõhine suunis, mitte ametlik hoiatus – hoiatuste puhul järgi alati oma riiklikku üleujutusametit.",
+    "flood.faqA1": "GloFAS mudel hindab asukoha {city} lähedal oleva jõe üleujutusriski tasemeks {risk}. Praegune simuleeritud vooluhulk on {flow} m³/s, {stand}. See on mudelipõhine suunis, mitte ametlik hoiatus – hoiatuste puhul järgi alati oma riiklikku üleujutusametit.",
     "flood.faqQ2": "Kas see asendab ametlikke üleujutushoiatusi?",
     "flood.faqA2": "Ei. See leht näitab GloFAS hüdroloogiamudeli simuleeritud jõe vooluhulka taustaks ja varajaseks teadlikkuseks. Ametlikud üleujutushoiatused, evakuatsioonikorraldused ja ohutusotsused tulevad sinu riiklikult üleujutusametilt ja päästeteenistuselt ning on alati ülimuslikud.",
     "flood.faqQ3": "Kust üleujutusandmed pärinevad?",

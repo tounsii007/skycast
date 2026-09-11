@@ -1448,7 +1448,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqTomorrowQ: (c) => `Kakšno bo jutri vreme v kraju ${c}?`,
     faqTomorrowA: (c, cond, tmin, tmax, p) => `Jutri bo v kraju ${c} ${cond}, od ${tmin} do ${tmax} °C, ob ${p} % verjetnosti padavin. Napoved za naslednji dan je najzanesljivejša, kar jih model da, zato se po njej splača načrtovati; 16-dnevni pogled spodaj pokaže, kako dolgo se trend drži.`,
     faqSourceQ: (c) => `Od kod prihajajo vremenski podatki za kraj ${c}?`,
-    faqSourceA: (c) => `Napoved za kraj ${c} združuje vodilne globalne vremenske modele – med njimi ECMWF in GFS – prek Open-Meteo, z MET Norway tam, kjer njegov model z višjo ločljivostjo pokriva območje. Nič od tega ni odčitek ene same postaje: vrednosti se izračunajo za koordinate samega mesta ${c} in se osvežijo z vsakim novim zagonom modela.`,
+    faqSourceA: (c) => `Napoved za kraj ${c} združuje vodilne globalne vremenske modele – med njimi ECMWF in GFS – prek Open-Meteo, z MET Norway tam, kjer njegov model z višjo ločljivostjo pokriva območje. Nič od tega ni odčitek ene same postaje: vrednosti se izračunajo za koordinate samega kraja ${c} in se osvežijo z vsakim novim zagonom modela.`,
   },
   lt: {
     home: "Pradžia",

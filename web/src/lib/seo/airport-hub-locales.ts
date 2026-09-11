@@ -66,7 +66,7 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "Tempo em direto nos aeroportos do mundo: categoria de voo (VFR/MVFR/IFR/LIFR), tecto, visibilidade, vento e o METAR mais recente, por país.",
     countryMetaTitle: "{country}: aeroportos — categoria de voo",
     countryMetaDesc:
-      "{country}: tempo em direto em todos os aeroportos — categoria de voo (VFR/MVFR/IFR/LIFR), tecto, visibilidade, vento e o METAR mais recente.",
+      "{country}: tempo em direto em todos os aeroportos — categoria de voo (VFR/MVFR/IFR/LIFR), teto, visibilidade, vento e o METAR mais recente.",
   },
   nl: {
     hubMetaTitle: "Luchthavenweer – vluchtcategorie en METAR",

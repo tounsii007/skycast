@@ -784,7 +784,7 @@ export const OUTDOOR_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "outdoor.faq.weekA": `Depèn de l'activitat, i per això cadascuna es puntua per als set dies: a {city}, {top} arriba al màxim el {bestDay}. Les puntuacions a més de tres dies vista segueixen la previsió diària en lloc de les condicions actuals, així que els dies llunyans es concreten a mesura que s'acosten.`,
   },
   is: {
-    "outdoor.metaTitle": `{city}: útivistarstig – Gönguferðir, Hlaup & Hjólreiðar`,
+    "outdoor.metaTitle": `{city}: útivistarstig – gönguferðir, hlaup og hjólreiðar`,
     "outdoor.metaDesc": `Er gott veður til að vera úti í borginni {city} ({country})? Rauntímastig fyrir gönguferðir, hlaup, hjólreiðar, útilegu og grillun, ásamt besta degi vikunnar.`,
     "outdoor.home": `Heim`,
     "outdoor.crumb": `Útivist`,

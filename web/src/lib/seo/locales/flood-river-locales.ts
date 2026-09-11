@@ -34,7 +34,7 @@ export const FLOOD_RIVER_LOCALES: Partial<Record<PageLang, Record<string, string
     "river.faqA1River": "El {river} porta un cabal d'uns {flow} m³/s, {stand}. L'estat del cabal és {risk}. Les xifres estan simulades pel model hidrològic GloFAS i s'actualitzen diàriament.",
   },
   cs: {
-    "flood.metaTitleRiver": "{river}: riziko povodní – Průtok řeky a výhled",
+    "flood.metaTitleRiver": "{river}: riziko povodní – průtok řeky a výhled",
     "flood.h1River": "Riziko povodní pro řeku {river}",
     "flood.faqQ1River": "Jaké je riziko povodní na řece {river}?",
     "flood.faqA1River": "Model GloFAS uvádí pro řeku {river} {risk} riziko povodní. Aktuální simulovaný průtok je {flow} m³/s, {stand}. Jde o odhad modelu, nikoli o oficiální výstrahu – při varováních se vždy řiďte národním úřadem pro povodně.",
@@ -94,7 +94,7 @@ export const FLOOD_RIVER_LOCALES: Partial<Record<PageLang, Record<string, string
     "river.faqA1River": "{river} با دبی حدود {flow} m³/s در جریان است، {stand}. وضعیت جریان {risk} است. این ارقام توسط مدل هیدرولوژیک GloFAS شبیه‌سازی شده و روزانه به‌روزرسانی می‌شوند.",
   },
   fi: {
-    "flood.metaTitleRiver": "{river}: tulvariski – Virtaama ja ennuste",
+    "flood.metaTitleRiver": "{river}: tulvariski – virtaama ja ennuste",
     "flood.h1River": "{river}-joen tulvariski",
     "flood.faqQ1River": "Mikä on tulvariski {river}-joella?",
     "flood.faqA1River": "GloFAS-mallin mukaan {river}-joen tulvariski on {risk}. Nykyinen simuloitu virtaama on {flow} m³/s, {stand}. Tämä on mallin arvio, ei virallinen varoitus – seuraa varoitusten osalta aina kansallista tulvaviranomaista.",
@@ -254,7 +254,7 @@ export const FLOOD_RIVER_LOCALES: Partial<Record<PageLang, Record<string, string
     "river.faqA1River": "Расход воды в реке {river} составляет около {flow} м³/с, {stand}. Состояние стока — {risk}. Значения смоделированы гидрологической моделью GloFAS и обновляются ежедневно.",
   },
   sk: {
-    "flood.metaTitleRiver": "{river}: riziko povodní – Prietok rieky a výhľad",
+    "flood.metaTitleRiver": "{river}: riziko povodní – prietok rieky a výhľad",
     "flood.h1River": "Riziko povodní pre rieku {river}",
     "flood.faqQ1River": "Aké je riziko povodní na rieke {river}?",
     "flood.faqA1River": "Model GloFAS uvádza pre rieku {river} {risk} riziko povodní. Aktuálny simulovaný prietok je {flow} m³/s, {stand}. Ide o odhad modelu, nie o oficiálne varovanie – pri výstrahách sa vždy riaďte národným úradom pre povodne.",

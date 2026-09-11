@@ -273,7 +273,7 @@ export const WIND_SITE_FACT_DATA: Record<string, Entry> = {
     elevationHigh: "{city} yra {elev} virš jūros lygio, tad {height} stebulė pakyla į srautą dar tiek pat – bet retesnis oras aukštyje esant tam pačiam greičiui neša mažiau energijos kubiniame metre.",
     elevationLow: "{elev} virš jūros lygio {city} stovi praktiškai oro stulpo papėdėje, o {height} stebulė yra visas jo pranašumas.",
     oneDirection: "Savaitės vėjas pučia iš vienos pusės – {dir}, {spread}° ribose per prognozės dienas. Vietą su vyraujančia kryptimi galima suplanuoti.",
-    shiftingDirections: "Vėjas mieste {city} šią savaitę nenusistovi ties kryptimi: paros vyraujančios kryptys išsibarsto per {spread}°, vadinasi srautą valdo praeinančios sistemos, o ne vienas režimas.",
+    shiftingDirections: "Vėjas mieste {city} šią savaitę nenusistovi ties kryptimi: paros vyraujančios kryptys išsibarsto per {spread}°, vadinasi, srautą valdo praeinančios sistemos, o ne vienas režimas.",
     steadyWeek: "Gamyba per {days} prognozės dienas laikosi tolygiai – tarp {lo} ir {hi} vardinės galios; esant tokiam skirtumui savaitės nelaiko nė viena diena.",
     swingyWeek: "Savaitė yra viskas arba nieko: {hi} vardinės galios geriausią dieną prieš {lo} silpniausią, per {days} dienas. Kaupimas ir tinklo balansavimas egzistuoja būtent dėl tokio vaizdo.",
   },

@@ -2358,7 +2358,7 @@ registerPhrases({
     "a.week": "Oto najbliższe dni w miejscowości {place}:\n{days}",
     "a.weekDay": "{day}: {cond}, {min}–{max} ({prob} % deszcz)",
     "a.swimYes": "Świetna pora na kąpiel w miejscowości {place} – {temp} i spokojna woda.",
-    "a.swimNo": "Teraz niezbyt dobrze na pływanie w miejscowości {place} ({temp}).",
+    "a.swimNo": "Teraz to niezbyt dobra pora na pływanie w miejscowości {place} ({temp}).",
     "a.greeting": "Cześć! Jestem Twoim asystentem pogodowym WEATHERVIO dla lokalizacji {place}. Zapytaj o deszcz, ubranie, wędrówki, jakość powietrza lub indeks UV.",
     "a.fallback": "Nie do końca zrozumiałem – odpowiadam na pytania o pogodę w miejscowości {place}. Spróbuj: deszcz, ubranie, wędrówki, jakość powietrza lub UV. Inne miejsce? Wyszukaj u góry.",
     "r.cloth.heavy.t": "Gruba odzież zimowa", "r.cloth.heavy.d": "Ocieplany płaszcz, czapka i rękawice – jest mroźno.",
