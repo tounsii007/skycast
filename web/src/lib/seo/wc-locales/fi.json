@@ -212,7 +212,7 @@
     "label": "Viro",
     "metaTitle": "Viron pakkasaalto — kylmimmät kaupungit reaaliajassa",
     "metaDesc": "Haanjan ylänkö kärjessä, saarten rannikot viimeisenä: tämä sivu asettaa Viron kaupungit rinnakkain vallitsevan lämpötilan mukaan ja nimeää kylmimmän, päivittyy tunneittain.",
-    "leadCity": "Yhdessäkään Viron kaupungissa ei ole nyt kylmempää kuin {city}, jossa lämpötila on {value} °C. Pakkanen painuu sisämaan painanteisiin Jõgevan seudulla ja kaakon Haanjan ylängölle, kun taas Peipsijärvi ja avomeri hidastavat laskua kummallakin laidalla. Listalla on {count} kaupunkia, ja järjestys päivittyy tunneittain.",
+    "leadCity": "Yhdessäkään Viron kaupungissa ei ole nyt kylmempää kuin kaupungissa {city}, jossa lämpötila on {value} °C. Pakkanen painuu sisämaan painanteisiin Jõgevan seudulla ja kaakon Haanjan ylängölle, kun taas Peipsijärvi ja avomeri hidastavat laskua kummallakin laidalla. Listalla on {count} kaupunkia, ja järjestys päivittyy tunneittain.",
     "leadEmpty": "Viron matalimmat lukemat voivat löytyä syvältä mantereelta tai, harvemmin, saarilta. Heti kun mittaukset saapuvat, tämä lista järjestää Tarton, Narvan, Võrun, Kuressaaren ja Tallinnan kylmimmästä alkaen."
   },
   "cold-snap-finland": {
@@ -308,7 +308,7 @@
     "label": "Etelä-Korea",
     "metaTitle": "Pakkasaalto Etelä-Koreassa — kylmimmät kaupungit",
     "metaDesc": "Seuraa Siperian korkeapainetta sen valuessa pohjoiseen sisämaahan ja Taebaek-vuoristoon: Etelä-Korean kylmimmät kaupungit lämpötilan mukaan, tunneittain koottuna.",
-    "leadCity": "Juuri nyt missään Etelä-Koreassa ei ole kylmempää kuin {city}: {value} °C. Talvi etenee täällä samhan sa-on -rytmissä, jossa noin kolmea pakkaspäivää seuraa neljä leudompaa, ja kireimpinä öinä kylmä ilma valuu Gangwonin Taebaek-laaksoihin; tässä luetellut {count} kaupunkia vaihtavat paikkaa aina uusien tuntilukemien myötä.",
+    "leadCity": "Juuri nyt missään Etelä-Koreassa ei ole kylmempää kuin kaupungissa {city}: {value} °C. Talvi etenee täällä samhan sa-on -rytmissä, jossa noin kolmea pakkaspäivää seuraa neljä leudompaa, ja kireimpinä öinä kylmä ilma valuu Gangwonin Taebaek-laaksoihin; tässä luetellut {count} kaupunkia vaihtavat paikkaa aina uusien tuntilukemien myötä.",
     "leadEmpty": "Kuinka pitkälle etelään siperialainen ilma on tänään työntynyt? Kun mittaukset alkavat saapua, tämä reaaliaikainen lista järjestää Chuncheonin, Wonjun, Uijeongbun, Pajun ja muut lämpötilan mukaan kylmin ensin."
   },
   "cold-snap-sweden": {
@@ -1196,7 +1196,7 @@
     "label": "Puola",
     "metaTitle": "Helleaalto Puolassa — kuumimmat kaupungit juuri nyt",
     "metaDesc": "Puolan helle reaaliajassa: suurimmat kaupungit lämpötilan mukaan järjestettynä, kuumin ensin, läntisiltä alangoilta Masoviaan, ja järjestys uusitaan joka tunti.",
-    "leadCity": "Missään Puolassa ei ole juuri nyt lämpimämpää kuin {city}, jossa mitataan {value} °C. Helle kertyy ensin Wielkopolskan alangoille ja Veikselin keskijuoksulle, missä avoin tasanko ei tarjoa auringolle mitään vastusta; tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
+    "leadCity": "Missään Puolassa ei ole juuri nyt lämpimämpää kuin kaupungissa {city}, jossa mitataan {value} °C. Helle kertyy ensin Wielkopolskan alangoille ja Veikselin keskijuoksulle, missä avoin tasanko ei tarjoa auringolle mitään vastusta; tämä reaaliaikainen lista kokoaa maan {count} kuuminta kaupunkia ja päivittyy tunneittain.",
     "leadEmpty": "Mikä puolalaiskaupunki on tänään kuumin — jokin Wartan tasangolta vai jokin alhaalta Veikselin laaksosta? Heti kun ensimmäiset lukemat saapuvat, tämä reaaliaikainen lista järjestää Poznańin, Wrocławin, Varsovan, Zielona Góran ja muut lämpötilan mukaan."
   },
   "heatwave-portugal": {
@@ -1804,7 +1804,7 @@
     "label": "Vietnam",
     "metaTitle": "Tunkkaisuus Vietnamissa — kastepisteet etelässä",
     "metaDesc": "Vietnamin kastepistelista: raskain ilma lepää yleensä Mekongin suistolla ja Thaimaanlahdelle avautuvalla rannikolla, ja tämä sivu näyttää, missä se juuri nyt on.",
-    "leadCity": "Missään Vietnamissa ei tunnu juuri nyt raskaammalta kuin {city}, jonka kastepiste on {value} °C. Kun lounaismonsuuni kuljettaa Thaimaanlahden ilmaa Mekongin suiston ylle, kaikki yli 24 °C:n lukemat tuntuvat tukalilta eivätkä vain lämpimiltä, joten tämä {count} kaupungin listaus päivittyy tunneittain.",
+    "leadCity": "Missään Vietnamissa ei tunnu juuri nyt raskaammalta kuin kaupungissa {city}, jonka kastepiste on {value} °C. Kun lounaismonsuuni kuljettaa Thaimaanlahden ilmaa Mekongin suiston ylle, kaikki yli 24 °C:n lukemat tuntuvat tukalilta eivätkä vain lämpimiltä, joten tämä {count} kaupungin listaus päivittyy tunneittain.",
     "leadEmpty": "Kuinka sakeaa ilma on Mekongin suistolla tänä iltapäivänä? Kun ensimmäiset kastepistelukemat saapuvat, tämä reaaliaikainen listaus asettaa Ho Chi Minhin kaupungin, Biên Hòan, Cần Thơn ja Cà Maun sekä muut järjestykseen sen mukaan, kuinka tukalalta ilma tuntuu."
   },
   "pollen-belgium": {

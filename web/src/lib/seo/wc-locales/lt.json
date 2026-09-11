@@ -212,7 +212,7 @@
     "label": "Estija",
     "metaTitle": "Šalčio banga Estijoje — šalčiausi miestai tiesiogiai",
     "metaDesc": "Pirma Hanjos aukštumos, paskutinės salų pakrantės: šis puslapis sugretina Estijos miestus pagal dabartinę temperatūrą ir įvardija šalčiausią, atnaujinama kas valandą.",
-    "leadCity": "Šiuo metu Estijoje nėra šaltesnės vietos už {city}, kur oras atvėsęs iki {value} °C. Šalna telkiasi vidaus duburiuose ties Jygeva ir pietryčių Hanjos aukštumose, o Peipaus ežeras bei atvira jūra iš abiejų pusių kritimą pristabdo. Surikiuoti {count} miestai, o eilė perbraižoma kas valandą.",
+    "leadCity": "Šiuo metu Estijoje nėra šaltesnės vietos nei {city}, kur oras atvėsęs iki {value} °C. Šalna telkiasi vidaus duburiuose ties Jygeva ir pietryčių Hanjos aukštumose, o Peipaus ežeras bei atvira jūra iš abiejų pusių kritimą pristabdo. Surikiuoti {count} miestai, o eilė perbraižoma kas valandą.",
     "leadEmpty": "Žemiausi Estijos rodmenys gali pasitaikyti giliai žemyne arba, rečiau, salose. Vos atėjus matavimams, šis reitingas surikiuos Tartu, Narvą, Verą, Kuresarę ir Taliną, šalčiausi pirma."
   },
   "cold-snap-finland": {
@@ -228,7 +228,7 @@
     "label": "Islandija",
     "metaTitle": "Šalčio banga Islandijoje — šalčiausi taškai tiesiogiai",
     "metaDesc": "Tiesioginė šalčio rikiuotė Islandijai: kur oras šalčiausias dabar, nuo negyvenamos gilumos iki pakrantės, kurią jūros srovė laiko švelnią, atnaujinama kas valandą.",
-    "leadCity": "Šalčiausias Islandijos oras dabar yra virš {city}, {value} °C. Islandija siekia 66° šiaurės platumos ir turėtų būti kur kas šaltesnė, nei yra: Irmingerio srovė laiko pakrantę neprotingai švelnią, tad tikrasis šaltis gyvena salos gilumoje, toli nuo vandens. {count} taškų pagal temperatūrą.",
+    "leadCity": "Šalčiausias Islandijos oras dabar yra virš vietovės {city}, {value} °C. Islandija siekia 66° šiaurės platumos ir turėtų būti kur kas šaltesnė, nei yra: Irmingerio srovė laiko pakrantę neprotingai švelnią, tad tikrasis šaltis gyvena salos gilumoje, toli nuo vandens. {count} taškų pagal temperatūrą.",
     "leadEmpty": "Reikjaviko sausio vidurkis švelnesnis nei Varšuvos, o Varšuva guli dvylika platumos laipsnių piečiau — tai vandenyno darbas. Toliau nuo pakrantės skaičiavimas atrodo visai kitaip, ir rikiuotė parodys kiek, kai tik ateis matavimai."
   },
   "cold-snap-iran": {
@@ -308,7 +308,7 @@
     "label": "Pietų Korėja",
     "metaTitle": "Šalčio banga Pietų Korėjoje — šalčiausi miestai dabar",
     "metaDesc": "Sekite Sibiro anticikloną, kai jis užplūsta šiaurės gilumą ir Tebeko kalnus: šalčiausi Pietų Korėjos miestai pagal oro temperatūrą, perbraižoma kas valandą.",
-    "leadCity": "Šiuo metu niekur Pietų Korėjoje nėra šalčiau nei {city} — {value} °C. Žiema čia ateina samhan saon ritmu: maždaug trys šaltos dienos ir keturios švelnesnės, o aštriausiomis naktimis oras susigula Kangvono Tebeko slėniuose; šie {count} miestai keičiasi vietomis su kiekvienos valandos matavimais.",
+    "leadCity": "Šiuo metu niekur Pietų Korėjoje nėra šalčiau nei mieste {city} — {value} °C. Žiema čia ateina samhan saon ritmu: maždaug trys šaltos dienos ir keturios švelnesnės, o aštriausiomis naktimis oras susigula Kangvono Tebeko slėniuose; šie {count} miestai keičiasi vietomis su kiekvienos valandos matavimais.",
     "leadEmpty": "Kaip toli į pietus šiandien nusileido Sibiro oras? Kai ims plaukti matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Čunčoną, Vondžu, Idžongbu, Padžu ir kitus — nuo šalčiausio."
   },
   "cold-snap-sweden": {
@@ -428,7 +428,7 @@
     "label": "Kinija",
     "metaTitle": "Smėlio audros Kinijoje — kur dulkės tirščiausios, tiesiogiai",
     "metaDesc": "Tiesioginė dykumos dulkių rikiuotė Kinijai: kur oras neša daugiausia smėlio, kai pavasario vėjai kelia Gobį, nuo Vidinės Mongolijos iki Pekino, atnaujinama kas valandą.",
-    "leadCity": "Tirščiausios dulkės Kinijoje dabar stovi virš {city}, ties {value} µg/m³. Pavasaris — smėlio audrų metas: šaltasis frontas, einantis per Gobį ir Taklamakaną, pakelia paviršių ir neša jį į rytus, o Pekinas balandį ne kartą nubudo po oranžiniu dangumi. {count} miestų pagal dykumos dulkių koncentraciją.",
+    "leadCity": "Tirščiausios dulkės Kinijoje dabar stovi virš miesto {city}, ties {value} µg/m³. Pavasaris — smėlio audrų metas: šaltasis frontas, einantis per Gobį ir Taklamakaną, pakelia paviršių ir neša jį į rytus, o Pekinas balandį ne kartą nubudo po oranžiniu dangumi. {count} miestų pagal dykumos dulkių koncentraciją.",
     "leadEmpty": "Čia rikiuojamas pats smėlis, o ne tarša apskritai — CAMS dykumos dulkių laukas, kad pavasario audra nuo Gobio pasirodytų tokia, kokia yra, o ne ištirptų AQI. Skaičiai ateis kartu su modelio paleidimu."
   },
   "dust-storm-iran": {
@@ -444,7 +444,7 @@
     "label": "Sudanas",
     "metaTitle": "Habubo dulkės virš Sudano — didžiausi kiekiai dabar",
     "metaDesc": "Sudano dulkės — vasaros, o ne žiemos reikalas: šis tiesioginis reitingas rodo, kur habubų sezonu dykumos dulkių koncentracija didžiausia; kas valandą.",
-    "leadCity": "Sunkiausios dykumos dulkės Sudane tvyro virš {city} — {value} µg/m³. Tai habubo oras: nuo gegužės iki rugsėjo prieš vasaros audras lekia smėlio siena, pakelta nuo Bajudos ir Kordofano kozo kopų, ir dienos šviesa valandai kitai tampa oranžinė. {count} miestai, atnaujinama kiekvieną valandą.",
+    "leadCity": "Sunkiausios dykumos dulkės Sudane tvyro virš miesto {city} — {value} µg/m³. Tai habubo oras: nuo gegužės iki rugsėjo prieš vasaros audras lekia smėlio siena, pakelta nuo Bajudos ir Kordofano kozo kopų, ir dienos šviesa valandai kitai tampa oranžinė. {count} miestai, atnaujinama kiekvieną valandą.",
     "leadEmpty": "Kol nėra pirmųjų dulkių reikšmių, rikiuoti nėra ko. Vos joms pasirodžius, Chartumas, Omdurmanas, Port Sudanas, El Fašeras ir Njala išsirikiuos pagal ore virš jų kabančio dykumos smėlio kiekį."
   },
   "feels-like-egypt": {
@@ -692,7 +692,7 @@
     "label": "Nigerija",
     "metaTitle": "Harmatano dulkės Nigerijoje — kur migla tirščiausia",
     "metaDesc": "Dykumos dulkių reitingas Nigerijos šiaurei harmatano sezonu: kur nuo gruodžio iki vasario Sacharos migla tvyro tirščiausiai, atnaujinama kas valandą.",
-    "leadCity": "Tirščiausios harmatano dulkės Nigerijoje šiuo metu tvyro virš {city} — {value} µg/m³. Nuo gruodžio iki vasario į pietus nuo Sacharos nešama migla ištisas dienas gali blukinti saulę virš Katsinos, Čado ežero baseino ir Joso plynaukštės. Šis tiesioginis reitingas valanda po valandos rikiuoja {count} miestus pagal dulkių kiekį ore.",
+    "leadCity": "Tirščiausios harmatano dulkės Nigerijoje šiuo metu tvyro virš miesto {city} — {value} µg/m³. Nuo gruodžio iki vasario į pietus nuo Sacharos nešama migla ištisas dienas gali blukinti saulę virš Katsinos, Čado ežero baseino ir Joso plynaukštės. Šis tiesioginis reitingas valanda po valandos rikiuoja {count} miestus pagal dulkių kiekį ore.",
     "leadEmpty": "Harmatanas Nigerijos šiaurę ne vieną dieną iš eilės laiko po pilku dangumi. Kai pasirodys modelio duomenys, šis puslapis pagal dykumos dulkių kiekį ore surikiuos Kaną, Maidugurį, Josą ir Zariją."
   },
   "harmattan-dust-senegal": {
@@ -1028,7 +1028,7 @@
     "label": "Kenija",
     "metaTitle": "Karščio banga Kenijoje — kur šalyje dabar karščiausia",
     "metaDesc": "Tiesioginis didžiausių Kenijos miestų temperatūros reitingas: kraštutinumai paprastai tenka sausai šiaurei ir Tanos upės žemumoms, atnaujinama kas valandą.",
-    "leadCity": "Nė vienas Kenijos miestas šiuo metu nėra karštesnis už {city} — {value} °C. Karštis telkiasi sausrų nukamuotose žemėse aplink Turkanos ežerą ir Čalbio dykumą, o paskui slenka Tanos upės lygumomis, toli nuo vėsių aukštumų; šis reitingas apima {count} karščiausius miestus ir atnaujinamas kas valandą.",
+    "leadCity": "Nė vienas Kenijos miestas šiuo metu nėra karštesnis nei {city} — {value} °C. Karštis telkiasi sausrų nukamuotose žemėse aplink Turkanos ežerą ir Čalbio dykumą, o paskui slenka Tanos upės lygumomis, toli nuo vėsių aukštumų; šis reitingas apima {count} karščiausius miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Ar Kenijos karštis šiandien tolimojoje šiaurėje, ar rytų lygumose? Vos gavus matavimus šis tiesioginis reitingas pagal oro temperatūrą surikiuos Lodvarą, Garisą, Vadžirą, Isiolą ir Malindį."
   },
   "heatwave-kuwait": {
@@ -1116,7 +1116,7 @@
     "label": "Mozambikas",
     "metaTitle": "Mozambiko karščio reitingas — nuo Tetės iki Maputo kranto",
     "metaDesc": "Tiesioginis žvilgsnis, kuriuose Mozambiko miestuose šią valandą karščiausia — nuo Niasos aukštumų ir Nampulos plynaukštės iki Indijos vandenyno kranto.",
-    "leadCity": "Pagal oro temperatūrą surikiuoti didieji Mozambiko miestai šią valandą priekyje stato {city} — {value} °C. Nuožmiausias karštis paprastai kaupiasi Zambezės slėnyje žemiau Kaora Basos ir žemoje Gazos Limpopo lygumoje, toli nuo sąsiaurio vėjo. Šis tiesioginis reitingas apima {count} miestus ir persirikiuoja kas valandą.",
+    "leadCity": "Pagal oro temperatūrą surikiuoti didieji Mozambiko miestai šią valandą priekyje stato miestą {city} — {value} °C. Nuožmiausias karštis paprastai kaupiasi Zambezės slėnyje žemiau Kaora Basos ir žemoje Gazos Limpopo lygumoje, toli nuo sąsiaurio vėjo. Šis tiesioginis reitingas apima {count} miestus ir persirikiuoja kas valandą.",
     "leadEmpty": "Kur Mozambiko karštis aštresnis — giliai sausumoje ar palei Indijos vandenyno krantą? Kai pasirodys pirmieji stebėjimai, šis reitingas pagal temperatūrą sustatys Tetę, Nampulą, Maputą, Matolą ir Šai Šai."
   },
   "heatwave-myanmar": {
@@ -1196,7 +1196,7 @@
     "label": "Lenkija",
     "metaTitle": "Karščio banga Lenkijoje — karščiausi miestai dabar",
     "metaDesc": "Stebėkite, kaip karštis rieda per Lenkiją: didieji miestai surikiuoti pagal oro temperatūrą, karščiausi pirma, nuo vakarų žemumų iki Mazovijos, perrikiuojama kas valandą.",
-    "leadCity": "Niekur Lenkijoje dabar nėra šilčiau nei {city} — {value} °C. Karštis pirmiausia kaupiasi Didžiosios Lenkijos žemumoje ir Vyslos vidurupyje, kur atviroje lygumoje saulei niekas nesipriešina; šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
+    "leadCity": "Niekur Lenkijoje dabar nėra šilčiau nei mieste {city} — {value} °C. Karštis pirmiausia kaupiasi Didžiosios Lenkijos žemumoje ir Vyslos vidurupyje, kur atviroje lygumoje saulei niekas nesipriešina; šis tiesioginis reitingas išvardija {count} karščiausius šalies miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Lenkijos karščiausio miesto vardas šiandien atiteks Vartos lygumai ar Vyslos slėniui? Kai tik pasirodys pirmieji matavimai, šis tiesioginis reitingas pagal temperatūrą surikiuos Poznanę, Vroclavą, Varšuvą, Zeleną Gurą ir kitus."
   },
   "heatwave-portugal": {
@@ -1348,7 +1348,7 @@
     "label": "Tanzanija",
     "metaTitle": "Karščiausi Tanzanijos miestai dabar — karščio reitingas",
     "metaDesc": "Tiesioginis didžiausių Tanzanijos miestų temperatūros reitingas: kur aštriausias karštis — nuo masajų stepės iki Rufidžio žemumų; atnaujinama kas valandą.",
-    "leadCity": "Niekur Tanzanijoje dabar nėra šilčiau nei {city} — {value} °C. Nuo drėgnos suahilių pakrantės, kur kaskazi musonas sulaiko šilumą, iki sausos Dodomos ir Singidos plynaukštės bei žemo Tanganikos ežero kranto šis tiesioginis reitingas valanda po valandos seka {count} karščiausius šalies miestus.",
+    "leadCity": "Niekur Tanzanijoje dabar nėra šilčiau nei mieste {city} — {value} °C. Nuo drėgnos suahilių pakrantės, kur kaskazi musonas sulaiko šilumą, iki sausos Dodomos ir Singidos plynaukštės bei žemo Tanganikos ežero kranto šis tiesioginis reitingas valanda po valandos seka {count} karščiausius šalies miestus.",
     "leadEmpty": "Kur Tanzanijos karštis kandesnis — pakrantėje ar centrinėje plynaukštėje? Kai pasirodys pirmieji matavimai, šis reitingas pagal oro temperatūrą surikiuos Dar es Salamą, Dodomą, Taborą, Kigomą ir Mtvarą."
   },
   "heatwave-thailand": {
@@ -1484,7 +1484,7 @@
     "label": "Kamerūnas",
     "metaTitle": "Lietingiausi Kamerūno miestai — tiesioginis reitingas",
     "metaDesc": "Tiesioginis Kamerūno kritulių reitingas, apimantis pietų miškų juostą, Bamilekės aukštumas ir tolimosios šiaurės Sahelį ties Marua; atnaujinama kas valandą.",
-    "leadCity": "Lietus virš {city} kaupiasi sparčiau nei bet kur kitur Kamerūne — artimiausiomis dviem valandomis laukiama {value} mm. Musoninis oras nuo Gvinėjos įlankos guldo lietų ant jūrinio Kamerūno kalno šlaito, o audros slenka Adamavos plynaukšte ir Benuės slėniu. Visi {count} čia esantys miestai perrikiuojami kas valandą.",
+    "leadCity": "Lietus virš miesto {city} kaupiasi sparčiau nei bet kur kitur Kamerūne — artimiausiomis dviem valandomis laukiama {value} mm. Musoninis oras nuo Gvinėjos įlankos guldo lietų ant jūrinio Kamerūno kalno šlaito, o audros slenka Adamavos plynaukšte ir Benuės slėniu. Visi {count} čia esantys miestai perrikiuojami kas valandą.",
     "leadEmpty": "Kur šią valandą Kamerūne lyja smarkiausiai? Vos prognozei pateikus skaičius, šis puslapis pagal laukiamus milimetrus surikiuos Dualą, Kribį, Bamendą, Jaundę ir Ngaunderę."
   },
   "heavy-rain-china": {
@@ -1492,7 +1492,7 @@
     "label": "Kinija",
     "metaTitle": "Smarkus lietus Kinijoje — šlapiausi miestai tiesiogiai",
     "metaDesc": "Tiesioginė kritulių rikiuotė Kinijai: kur artimiausios dvi valandos duos daugiausia lietaus, nuo Jangdzės baseino po meiju frontu iki pietinės pakrantės, atnaujinama kas valandą.",
-    "leadCity": "Smarkiausiai Kinijoje dabar lyja virš {city}, {value} mm per dvi valandas. Nuo birželio meiju frontas sustoja virš Jangdzės: lietaus juosta, gebanti savaites gulėti virš tų pačių provincijų, todėl blogiausi šalies potvyniai yra vasaros istorija. {count} miestų, perrikiuojamų kas valandą.",
+    "leadCity": "Smarkiausiai Kinijoje dabar lyja virš miesto {city}, {value} mm per dvi valandas. Nuo birželio meiju frontas sustoja virš Jangdzės: lietaus juosta, gebanti savaites gulėti virš tų pačių provincijų, todėl blogiausi šalies potvyniai yra vasaros istorija. {count} miestų, perrikiuojamų kas valandą.",
     "leadEmpty": "Slyvų lietų frontas kas birželį pastato palei Jangdzę ir beveik nejuda, o tolimieji pietūs jau taifūnų sezone. Kai tik ateis artimiausių valandų prognozė, rikiuotė surikiuos Šanchajų, Uhaną, Čongčingą, Guangdžou ir kitus pagal milimetrus."
   },
   "heavy-rain-colombia": {
@@ -1500,7 +1500,7 @@
     "label": "Kolumbija",
     "metaTitle": "Smarkus lietus Kolumbijoje — kur pila smarkiausiai",
     "metaDesc": "Krituliai didžiausiuose Kolumbijos miestuose, surikiuoti nuo lietingiausio artimiausioms valandoms: greitas atsakymas, kur pila; atnaujinama kas valandą.",
-    "leadCity": "Smarkiausias Kolumbijos lietus dabar — virš {city}, kur artimiausioms dviem valandoms prognozuojama {value} mm. Nuo Čoko, kur Kibdas yra tarp lietingiausių apgyvendintų vietų pasaulyje, iki audrų maitinamų krašto gilumos slėnių šis tiesioginis reitingas išvardija {count} lietingiausius šalies miestus ir atnaujinamas kas valandą.",
+    "leadCity": "Smarkiausias Kolumbijos lietus dabar — virš miesto {city}, kur artimiausioms dviem valandoms prognozuojama {value} mm. Nuo Čoko, kur Kibdas yra tarp lietingiausių apgyvendintų vietų pasaulyje, iki audrų maitinamų krašto gilumos slėnių šis tiesioginis reitingas išvardija {count} lietingiausius šalies miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kolumbijoje būna du lietaus sezonai — po vieną abipus tarpatogrąžinės konvergencijos zonos. Šis tiesioginis reitingas pagal prognozuojamą lietų sustatys Kibdą, Buenaventūrą, Kalį, Medeljiną ir Viljavisensiją."
   },
   "heavy-rain-costa-rica": {
@@ -1508,7 +1508,7 @@
     "label": "Kosta Rika",
     "metaTitle": "Smarkus lietus Kosta Rikoje — lietingiausi miestai",
     "metaDesc": "Kosta Rikos miestas, kuriam artimiausioms poroms valandų žadama daugiausia lietaus, stovi čia viršuje, o už jo — visas reitingas; nauja eilė kas valandą.",
-    "leadCity": "{value} mm lietaus per artimiausias dvi valandas atslinks į {city} — didžiausias skaičius Kosta Rikoje. Gausiausi krituliai krenta pietiniame Ramiojo vandenyno pakraštyje, ties Osos pusiasaliu ir Dulsės įlanka, kur temporalas gali užsitęsti kelias dienas, o Centrinis slėnis slepiasi Talamankos priedangoje. {count} miestų lentelė persirikiuoja kartą per valandą.",
+    "leadCity": "{value} mm lietaus per artimiausias dvi valandas atslinks į miestą {city} — didžiausias skaičius Kosta Rikoje. Gausiausi krituliai krenta pietiniame Ramiojo vandenyno pakraštyje, ties Osos pusiasaliu ir Dulsės įlanka, kur temporalas gali užsitęsti kelias dienas, o Centrinis slėnis slepiasi Talamankos priedangoje. {count} miestų lentelė persirikiuoja kartą per valandą.",
     "leadEmpty": "Kosta Rika keliuose šimtuose kalnuotų kilometrų sutalpina du kritulių režimus, todėl San Chosė, Alachuela, Eredija, Puntarenasas ir Peres Seledonas čia gali atsidurti bet kokia eile. Lentelė prasideda kartu su duomenimis."
   },
   "heavy-rain-denmark": {
@@ -1524,7 +1524,7 @@
     "label": "Ekvadoras",
     "metaTitle": "Smarkus lietus Ekvadore — lietingiausi miestai dabar",
     "metaDesc": "Tiesioginis Ekvadoro kritulių reitingas: kuriuose miestuose šiuo metu smarkiausios liūtys — nuo Gvajaso lygumos iki Orientės; atnaujinama kas valandą.",
-    "leadCity": "Ekvadoro liūtis stipriausiai krinta ant {city}: prognozės lange {value} mm. Pakrantės lygumos šlapieji mėnesiai išsidėstę abipus Naujųjų metų, o Orientės amazoninis šlaitas drėgnas ištisus metus, tad abu šonai retai permirksta vienu metu. {count} lietingiausi miestai perrikiuojami kas valandą.",
+    "leadCity": "Ekvadoro liūtis stipriausiai krinta ant miesto {city}: prognozės lange {value} mm. Pakrantės lygumos šlapieji mėnesiai išsidėstę abipus Naujųjų metų, o Orientės amazoninis šlaitas drėgnas ištisus metus, tad abu šonai retai permirksta vienu metu. {count} lietingiausi miestai perrikiuojami kas valandą.",
     "leadEmpty": "Pakrantė ar Amazonija — kur pila smarkiausiai? Kai prognozė užsipildys, šis puslapis pagal artimiausius laukiamus kritulius surikiuos Gvajakilį, Esmeraldasą, Santo Domingą, Mačalą, Nueva Lochą ir kitus miestus."
   },
   "heavy-rain-ethiopia": {
@@ -1540,7 +1540,7 @@
     "label": "Gvatemala",
     "metaTitle": "Smarkus lietus Gvatemaloje — artimiausios valandos",
     "metaDesc": "Tiems, kas netrukus ruošiasi išeiti: Gvatemalos miestai pagal prognozuojamą lietų, lietingiausias viršuje, o reitingas perrikiuojamas kas valandą.",
-    "leadCity": "Prognozė virš {city} guldo {value} mm — daugiau nei bet kur kitur Gvatemaloje. Nuo gegužės iki spalio lietaus sezonas krauna vandenį ant Ramiojo vandenyno papėdžių virš Eskvintlos ir Karibų šlaito už Isabalio, o popietinės audros telkiasi palei Siera Madrę. {count} miestai, ir reitingas sudaromas iš naujo kas valandą.",
+    "leadCity": "Prognozė virš miesto {city} guldo {value} mm — daugiau nei bet kur kitur Gvatemaloje. Nuo gegužės iki spalio lietaus sezonas krauna vandenį ant Ramiojo vandenyno papėdžių virš Eskvintlos ir Karibų šlaito už Isabalio, o popietinės audros telkiasi palei Siera Madrę. {count} miestai, ir reitingas sudaromas iš naujo kas valandą.",
     "leadEmpty": "Gvatemalos liūtys trunka nuo gegužės iki spalio, sezono viduryje stabtelėdamos per kanikulą. Kai prognozė užsipildys, Gvatemalos miestas, Miskas, Kecaltenangas, Kobanas ir Puerto Barjosas bus surikiuoti pagal laukiamus milimetrus."
   },
   "heavy-rain-honduras": {
@@ -1556,7 +1556,7 @@
     "label": "Islandija",
     "metaTitle": "Smarkus lietus Islandijoje — šlapiausi taškai tiesiogiai",
     "metaDesc": "Tiesioginė kritulių rikiuotė Islandijai: kur artimiausios dvi valandos duos daugiausia lietaus, nuo pietinės pakrantės po ledynais iki sausesnės šiaurės, atnaujinama kas valandą.",
-    "leadCity": "Dabar smarkiausiai lyja prie {city} Islandijoje — {value} mm per dvi valandas. Pietinė pakrantė sugauna beveik viską: Atlanto oras eina tiesiai į Mirdalsjokudlį ir Vatnajokudlį ir kildamas praranda vandenį, palikdamas šiaurę lietaus šešėlyje už jų. {count} taškų, atnaujinama kas valandą.",
+    "leadCity": "Dabar smarkiausiai lyja prie vietovės {city} Islandijoje — {value} mm per dvi valandas. Pietinė pakrantė sugauna beveik viską: Atlanto oras eina tiesiai į Mirdalsjokudlį ir Vatnajokudlį ir kildamas praranda vandenį, palikdamas šiaurę lietaus šešėlyje už jų. {count} taškų, atnaujinama kas valandą.",
     "leadEmpty": "Vikas i Mirdalis gauna gerokai daugiau nei 2000 mm per metus, o Akurėjris, pora šimtų kilometrų šiauriau už ledynų, sugauna dalelę to. Kai tik ateis artimiausių valandų prognozė, rikiuotė parodys šiandienos pasiskirstymą."
   },
   "heavy-rain-india": {
@@ -1596,7 +1596,7 @@
     "label": "Malaizija",
     "metaTitle": "Smarkus lietus Malaizijoje — lietingiausi miestai",
     "metaDesc": "Tiesioginis kritulių reitingas Malaizijai tiems, kas seka tengkujuh liūtis rytinėje pakrantėje ar popietines audras Saravake, perrikiuojamas kas valandą.",
-    "leadCity": "Nė viename Malaizijos mieste dabar nelyja smarkiau nei {city} — artimiausiame prognozės lange laukiama {value} mm. Nuo šiaurės rytų musono spaudžiamos Kelantano pakrantės iki Saravako upių miestelių šis tiesioginis reitingas rikiuoja {count} lietingiausius šalies miestus ir atnaujinamas kas valandą.",
+    "leadCity": "Niekur Malaizijoje dabar nelyja smarkiau nei mieste {city} — artimiausiame prognozės lange laukiama {value} mm. Nuo šiaurės rytų musono spaudžiamos Kelantano pakrantės iki Saravako upių miestelių šis tiesioginis reitingas rikiuoja {count} lietingiausius šalies miestus ir atnaujinamas kas valandą.",
     "leadEmpty": "Kuriai šalies pusei šią akimirką tenka lietus — tengkujuh permerktai rytinei pakrantei ar tolimajam Pietų Kinijos jūros krantui? Vos gavus matavimus, šis reitingas pagal kritulius surikiuos Kuantaną, Kota Bharu, Kučingą, Sandakaną ir kitus."
   },
   "heavy-rain-mexico": {
@@ -1612,7 +1612,7 @@
     "label": "Mozambikas",
     "metaTitle": "Lietus Mozambike — tiesioginė didmiesčių prognozė",
     "metaDesc": "Mozambiko didžiųjų miestų lietaus prognozė, sekanti audras nuo Ruvumos tolimojoje šiaurėje iki Savės slėnio pietuose; nauji rodmenys kas valandą.",
-    "leadCity": "Gausiausias lietus Mozambike krenta ant {city} — prognozės lange laukiama {value} mm. Lietus krantą pasiekia nuo Mozambiko sąsiaurio, kur ciklonų sezonas trunka maždaug nuo lapkričio iki balandžio, o paskui plinta į sausumą virš Zambezės deltos ir Pungvės salpos. Surikiuoti {count} miestai, nauja eilė kas valandą.",
+    "leadCity": "Gausiausias lietus Mozambike krenta ant miesto {city} — prognozės lange laukiama {value} mm. Lietus krantą pasiekia nuo Mozambiko sąsiaurio, kur ciklonų sezonas trunka maždaug nuo lapkričio iki balandžio, o paskui plinta į sausumą virš Zambezės deltos ir Pungvės salpos. Surikiuoti {count} miestai, nauja eilė kas valandą.",
     "leadEmpty": "Kiek lietaus artimiausiomis valandomis atslinks prie Mozambiko sąsiaurio kranto? Kai prognozė užsipildys, šis tiesioginis puslapis pagal laukiamus kritulius sustatys Beirą, Kelimanę, Nakalą, Pembą ir Injambanę."
   },
   "heavy-rain-nigeria": {
@@ -1700,7 +1700,7 @@
     "label": "Uganda",
     "metaTitle": "Smarkus lietus Ugandoje — lietingiausi miestai prie ežero",
     "metaDesc": "Ugandos lietaus reitingas abiem lietaus sezonams — kovo–gegužės ir rugsėjo–lapkričio: kuriuos miestus užklumpa artimiausia audra; nauja eilė kas valandą.",
-    "leadCity": "Nakties audros Viktorijos ežere krantą pasiekia po aušros ir šią valandą Ugandos lietaus sąrašo priekyje pastato {city} su {value} mm prognozės lange. Ruvenzorio šlaitai ir Elgono kalnas per abu lietaus sezonus išspaudžia savų liūčių, o visi {count} čia esantys miestai atnaujinami kartą per valandą.",
+    "leadCity": "Nakties audros Viktorijos ežere krantą pasiekia po aušros ir šią valandą Ugandos lietaus sąrašo priekyje pastato miestą {city} su {value} mm prognozės lange. Ruvenzorio šlaitai ir Elgono kalnas per abu lietaus sezonus išspaudžia savų liūčių, o visi {count} čia esantys miestai atnaujinami kartą per valandą.",
     "leadEmpty": "Ugandos lietus ateina dviem sezonais — maždaug nuo kovo iki gegužės ir vėl nuo rugsėjo iki lapkričio, o šiaurė ties Karamodža nuo gruodžio džiūsta. Pirmosios prognozės reikšmės pagal kritulius sustatys šiuos miestus: Kampala, Entebė, Džindža, Mbalė ir Gulu."
   },
   "heavy-rain-uk": {
@@ -1804,7 +1804,7 @@
     "label": "Vietnamas",
     "metaTitle": "Tvankumas Vietname — rasos taškas šalies pietuose",
     "metaDesc": "Rasos taško reitingas Vietnamui: sunkiausias oras paprastai laikosi Mekongo deltoje ir Tailando įlankos pakrantėje, o šis puslapis rodo, kur jis dabar.",
-    "leadCity": "Niekur Vietname oras neslegia labiau nei {city}, kur rasos taškas pakilęs iki {value} °C. Kai pietvakarių musonas užneša Tailando įlankos orą ant Mekongo deltos, viskas, kas viršija 24 °C, jaučiasi nebe kaip šiluma, o kaip tvankuma, todėl šis {count} miestų reitingas atnaujinamas kas valandą.",
+    "leadCity": "Niekur Vietname oras neslegia labiau nei mieste {city}, kur rasos taškas pakilęs iki {value} °C. Kai pietvakarių musonas užneša Tailando įlankos orą ant Mekongo deltos, viskas, kas viršija 24 °C, jaučiasi nebe kaip šiluma, o kaip tvankuma, todėl šis {count} miestų reitingas atnaujinamas kas valandą.",
     "leadEmpty": "Koks tirštas oras šią popietę virš Mekongo deltos? Kai ateis pirmieji rasos taško matavimai, šis tiesioginis reitingas pagal oro slėgumą išrikiuos Hošiminą, Bien Hoa, Kantho, Kamau ir kitus."
   },
   "pollen-belgium": {
@@ -1828,7 +1828,7 @@
     "label": "Suomija",
     "metaTitle": "Žiedadulkės Suomijoje — kur beržas pasiekia viršūnę",
     "metaDesc": "Tiesioginis žiedadulkių reitingas Suomijai: trumpas ir staigus šiaurės sezonas ir naštos, kurias vėjas atneša iš pietryčių, atnaujinama kas valandą.",
-    "leadCity": "Sunkiausios Suomijos žiedadulkės dabar kabo virš {city} — {value} žiedadulkių/m³. Šiaurės sezonas prasideda vėlai ir paskui susispaudžia: kai tirpsmas praeina, alksnis ir beržas per kelias dienas gali nuo nieko pakilti iki viršūnės, be to ilgo, švelnaus kilimo, kuris toliau į pietus palieka laiko pasiruošti. Tolimoji pernaša čia sveria daugiau nei bemaž bet kur — pietų srautas gali pakelti beržo žiedadulkes iš Baltijos šalių ar iš Rusijos dienomis anksčiau, nei suomių medžiai apskritai atsiveria. {count} aukščiausios reikšmės atnaujinamos kas valandą.",
+    "leadCity": "Sunkiausios Suomijos žiedadulkės dabar kabo virš miesto {city} — {value} žiedadulkių/m³. Šiaurės sezonas prasideda vėlai ir paskui susispaudžia: kai tirpsmas praeina, alksnis ir beržas per kelias dienas gali nuo nieko pakilti iki viršūnės, be to ilgo, švelnaus kilimo, kuris toliau į pietus palieka laiko pasiruošti. Tolimoji pernaša čia sveria daugiau nei bemaž bet kur — pietų srautas gali pakelti beržo žiedadulkes iš Baltijos šalių ar iš Rusijos dienomis anksčiau, nei suomių medžiai apskritai atsiveria. {count} aukščiausios reikšmės atnaujinamos kas valandą.",
     "leadEmpty": "Trumpas šiaurės pavasaris duoda Suomijai trumpą ir atšiaurų žiedadulkių sezoną — o kai kuriais metais jis atkeliauja su vėju anksčiau, nei pasiruošę pačios šalies medžiai. Vos tik ateis matavimai, Helsinkis, Espas, Tamperė, Turku, Jiveskiulė, Kuopijas ir Ulu bus čia išrikiuoti nuo didžiausios naštos žemyn."
   },
   "pollen-france": {
@@ -1868,7 +1868,7 @@
     "label": "Lenkija",
     "metaTitle": "Žiedadulkės Lenkijoje — didžiausios koncentracijos miestas po miesto",
     "metaDesc": "Tiesioginis žiedadulkių reitingas Lenkijai: beržas, žolės ir žemyninis vėjas, kuris prideda abiem, miestas po miesto ir atnaujinama kas valandą.",
-    "leadCity": "Sunkiausios Lenkijos žiedadulkės dabar kabo virš {city} — {value} žiedadulkių/m³. Tai žemumų sezonas ir eina jis greitai: lazdynas ir alksnis atsiveria vasarį, beržas per dvi balandžio savaites paima visą šalį, o žolės laiko Mazovijos ir Didžiosios Lenkijos lygumas iki birželio pabaigos. Kadangi rytuose niekas nestovi kelyje, žemyninis srautas gali užkloti iš anapus sienos atneštas beržo žiedadulkes ant to, ką vietiniai medžiai ir taip išleidžia. {count} aukščiausios reikšmės atnaujinamos kas valandą.",
+    "leadCity": "Sunkiausios Lenkijos žiedadulkės dabar kabo virš miesto {city} — {value} žiedadulkių/m³. Tai žemumų sezonas ir eina jis greitai: lazdynas ir alksnis atsiveria vasarį, beržas per dvi balandžio savaites paima visą šalį, o žolės laiko Mazovijos ir Didžiosios Lenkijos lygumas iki birželio pabaigos. Kadangi rytuose niekas nestovi kelyje, žemyninis srautas gali užkloti iš anapus sienos atneštas beržo žiedadulkes ant to, ką vietiniai medžiai ir taip išleidžia. {count} aukščiausios reikšmės atnaujinamos kas valandą.",
     "leadEmpty": "Lenkijos pavasaris ateina staiga, o beržas ateina kartu su juo. Vos tik ateis matavimai, Varšuva, Krokuva, Lodzė, Vroclavas, Poznanė, Gdanskas ir Liublinas bus čia išrikiuoti nuo didžiausios žiedadulkių naštos žemyn."
   },
   "pollen-sweden": {
@@ -1948,7 +1948,7 @@
     "label": "Libanas",
     "metaTitle": "Jūros temperatūra Libane — šilčiausias vanduo šiandien",
     "metaDesc": "Maudymosi vandens temperatūros palei Libano Viduržemio jūros krantą, surikiuotos nuo šilčiausios besimaudantiems nuo Tripolio iki Tyro; atnaujinama kas valandą.",
-    "leadCity": "Šilčiausias maudymosi vanduo Libane — ties {city}, {value} °C. Tai Levanto baseinas, tolimiausias rytinis Viduržemio jūros kampas, kur jūra pavasarį šyla lėtai, o paskui šilumą išlaiko giliai į rudenį. Jūros paviršiaus temperatūros {count} pajūrio miestams, nauja eilė kas valandą.",
+    "leadCity": "Šilčiausias maudymosi vanduo Libane — ties miestu {city}, {value} °C. Tai Levanto baseinas, tolimiausias rytinis Viduržemio jūros kampas, kur jūra pavasarį šyla lėtai, o paskui šilumą išlaiko giliai į rudenį. Jūros paviršiaus temperatūros {count} pajūrio miestams, nauja eilė kas valandą.",
     "leadEmpty": "Maudymosi sąlygos pakrantės keliu iš šiaurės į pietus keičiasi. Kai pasirodys jūros paviršiaus matavimai, šis puslapis pagal vandens temperatūrą nuo šilčiausio surikiuos Batrūną, Biblą, Džuniją, Damūrą ir Sidoną; tikrinama kas valandą."
   },
   "sea-temperature-spain": {
@@ -1996,7 +1996,7 @@
     "label": "Danija",
     "metaTitle": "Sniegas Danijoje — sniegingiausios vietovės tiesiogiai",
     "metaDesc": "Tiesioginė sniego rikiuotė Danijai: kur pusto daugiausia šviežio sniego, nuo Bornholmo Baltijos viduryje iki atvirų Jutlandijos laukų, atnaujinama kas valandą.",
-    "leadCity": "Didžioji dalis šviežio sniego Danijoje krinta ant {city} — {value} cm per ateinančią savaitę. Atviruose daniškuose laukuose storis tėra pusė istorijos: be priedangos vėjas supusto pusnis maždaug taip pat greitai, kaip valytuvai jas nukasa. {count} vietovių pagal snygį.",
+    "leadCity": "Didžioji dalis šviežio sniego Danijoje krinta ant vietovės {city} — {value} cm per ateinančią savaitę. Atviruose daniškuose laukuose storis tėra pusė istorijos: be priedangos vėjas supusto pusnis maždaug taip pat greitai, kaip valytuvai jas nukasa. {count} vietovių pagal snygį.",
     "leadEmpty": "Bornholmas guli pakankamai toli Baltijoje, kad gautų visą rytų snygio jėgą — 2010-ųjų pradžioje pusnys atkirto salą kelioms dienoms — o Jutlandija paprastai gauna švelnesnį atlantinį variantą. Sumos surikiuos vietoves, kai tik bus žinomos."
   },
   "snow-finland": {
@@ -2012,7 +2012,7 @@
     "label": "Islandija",
     "metaTitle": "Sniegas Islandijoje — sniegingiausi taškai tiesiogiai",
     "metaDesc": "Tiesioginė sniego rikiuotė Islandijai: kur sninga daugiausia šviežio sniego, nuo Tredlaskaijo pusiasalio šiaurėje iki kalnų perėjų, atnaujinama kas valandą.",
-    "leadCity": "Stipriausias snygis Islandijoje yra prie {city} — {value} cm per ateinančią savaitę. Šiaurė paima beveik viską: Tredlaskaijo fiordai laiko sniegą iki pat vasaros, o Reikjavikas švelnioje pietvakarių pakrantėje žiemą praleidžia tarp lietaus ir šlapdribos. {count} taškų pagal snygį.",
+    "leadCity": "Stipriausias snygis Islandijoje yra prie vietovės {city} — {value} cm per ateinančią savaitę. Šiaurė paima beveik viską: Tredlaskaijo fiordai laiko sniegą iki pat vasaros, o Reikjavikas švelnioje pietvakarių pakrantėje žiemą praleidžia tarp lietaus ir šlapdribos. {count} taškų pagal snygį.",
     "leadEmpty": "Islandijoje klausimas retai būna, koks gilus sniegas, o kurį kelią jis uždaro — Echsnadalsheidis ir šiaurės perėjos užsidaro nuo snygio, kurio sostinė vos pastebėtų. Sumos surikiuos taškus, kai tik bus žinomos."
   },
   "snow-japan": {
@@ -2044,7 +2044,7 @@
     "label": "Rumunija",
     "metaTitle": "Šviežias sniegas Rumunijoje — gausiausi savaitės krituliai",
     "metaDesc": "Septynių dienų šviežio sniego apžvalga Rumunijai: surikiuoti miestai, kuriuos pasieks storiausias sluoksnis, nuo Karpatų pakraščio iki Moldovos plynaukštės, atnaujinama kas valandą.",
-    "leadCity": "Gausiausias ateinančios savaitės sniegas Rumunijoje krypsta į {city} — {value} cm. Nuo Fagarašo ir Rodnos kalnagūbrių iki Bukovinos kalvų ir Transilvanijos baseino ši apžvalga surikiuoja {count} miestus, kuriems žadama daugiausia šviežio sniego, ir atnaujinama kas valandą.",
+    "leadCity": "Gausiausias ateinančios savaitės sniegas Rumunijoje krypsta į miestą {city} — {value} cm. Nuo Fagarašo ir Rodnos kalnagūbrių iki Bukovinos kalvų ir Transilvanijos baseino ši apžvalga surikiuoja {count} miestus, kuriems žadama daugiausia šviežio sniego, ir atnaujinama kas valandą.",
     "leadEmpty": "Šis puslapis užsipildys, kai tik bus įkeltos septynių dienų prognozės, ir pagal ateinančią savaitę laukiamo šviežio sniego storį surikiuos Brašovą, Mierkurea Čiuką, Sibijų, Sučavą ir Baja Marę."
   },
   "snow-russia": {
@@ -2452,7 +2452,7 @@
     "label": "Australija",
     "metaTitle": "UV indeksas Australijoje — kur saulė degina stipriausiai",
     "metaDesc": "Tiesioginis UV reitingas Australijai: kodėl pietų vasaros saulė rodo aukščiau nei europinė ir kurie miestai stovi po stipriausia spinduliuote.",
-    "leadCity": "Aštriausia Australijos ultravioletinė spinduliuotė šiuo metu yra virš {city} — UV {value}. Čia susikloja trys dalykai: pietų vasara patenka į tas savaites, kai Žemė yra arčiausiai Saulės, ozono sluoksnis virš šio pusrutulio yra plonesnis nei virš Europos, o oras, ateinantis iš vidaus žemių, beveik neneša pramoninės miglos, kuri išsklaidytų spindulį. {count} aukščiausios reikšmės kas valandą pertvarkomos iš naujo.",
+    "leadCity": "Aštriausia Australijos ultravioletinė spinduliuotė šiuo metu yra virš miesto {city} — UV {value}. Čia susikloja trys dalykai: pietų vasara patenka į tas savaites, kai Žemė yra arčiausiai Saulės, ozono sluoksnis virš šio pusrutulio yra plonesnis nei virš Europos, o oras, ateinantis iš vidaus žemių, beveik neneša pramoninės miglos, kuri išsklaidytų spindulį. {count} aukščiausios reikšmės kas valandą pertvarkomos iš naujo.",
     "leadEmpty": "Australija savo saulę matuoja minutėmis iki nudegimo, o ne saulės valandomis. Vos tik ateis matavimai, Darvinas, Kernsas, Brisbenas, Pertas, Alis Springsas ir kiti bus čia išrikiuoti pagal UV indeksą, pradedant atšiauriausia."
   },
   "uv-index-bolivia": {
@@ -2492,7 +2492,7 @@
     "label": "Peru",
     "metaTitle": "UV indeksas Peru — sjeros saulė tiesioginiame reitinge",
     "metaDesc": "Tiesioginis UV reitingas Peru: kiek sunkiau dirba saulė virš 3000 m nei rūku apklotoje pakrantėje, miestas po miesto, tikrinama kas valandą.",
-    "leadCity": "Stipriausia Peru ultravioletinė spinduliuotė šiuo metu yra virš {city} — UV {value}. Šalis yra pakankamai arti pusiaujo, kad vidudienio saulė kiekvieną metų mėnesį stovėtų beveik statmenai, o sjera dar atima trečdalį atmosferos: Cusco, Juliaca ir Puno yra virš 3300 m retame, sausame ore, o sniegynai spinduliuotę meta atgal aukštyn. Pakrantėje vienintelis dalykas, patikimai atbukinantis jos ašmenis, yra garúa — stratų sluoksnis, mėnesius laikantis Limą pilką. {count} aukščiausios reikšmės kas valandą pertvarkomos iš naujo.",
+    "leadCity": "Stipriausia Peru ultravioletinė spinduliuotė šiuo metu yra virš miesto {city} — UV {value}. Šalis yra pakankamai arti pusiaujo, kad vidudienio saulė kiekvieną metų mėnesį stovėtų beveik statmenai, o sjera dar atima trečdalį atmosferos: Cusco, Juliaca ir Puno yra virš 3300 m retame, sausame ore, o sniegynai spinduliuotę meta atgal aukštyn. Pakrantėje vienintelis dalykas, patikimai atbukinantis jos ašmenis, yra garúa — stratų sluoksnis, mėnesius laikantis Limą pilką. {count} aukščiausios reikšmės kas valandą pertvarkomos iš naujo.",
     "leadEmpty": "Peru telpa trys skirtingos saulės: pakrantė po debesimis, sjera, kur baigiasi oras, ir Amazonija rytuose. Vos tik ateis matavimai, Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima ir Iquitos bus čia išrikiuoti pagal UV indeksą, pradedant stipriausia."
   },
   "uv-index-south-africa": {

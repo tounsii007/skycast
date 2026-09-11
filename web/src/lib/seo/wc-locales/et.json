@@ -228,7 +228,7 @@
     "label": "Island",
     "metaTitle": "Külmalaine Islandil — kõige külmemad punktid otse",
     "metaDesc": "Külma otsepingerida Islandi kohta: kus on õhk praegu kõige külmem, asustamata sisemaalt rannikuni, mida hoiab pehmena merehoovus, uueneb iga tund.",
-    "leadCity": "Islandi kõige külmem õhk on praegu {city} kohal, {value} °C. Island ulatub 66. laiuskraadini ja peaks olema palju külmem, kui ta on: Irmingeri hoovus hoiab rannikut ebamõistlikult pehmena, nii et päris külm elab sisemaal, veest eemal. {count} punkti temperatuuri järgi.",
+    "leadCity": "Islandi kõige külmem õhk on praegu asula {city} kohal, {value} °C. Island ulatub 66. laiuskraadini ja peaks olema palju külmem, kui ta on: Irmingeri hoovus hoiab rannikut ebamõistlikult pehmena, nii et päris külm elab sisemaal, veest eemal. {count} punkti temperatuuri järgi.",
     "leadEmpty": "Reykjavíki jaanuari keskmine on pehmem kui Varssavi oma, ehkki Varssavi asub kaksteist laiuskraadi lõuna pool — see on ookeani töö. Rannikust eemal näeb arvutus hoopis teistsugune välja ja pingerida näitab, kui palju, niipea kui mõõtmised saabuvad."
   },
   "cold-snap-iran": {
@@ -428,7 +428,7 @@
     "label": "Hiina",
     "metaTitle": "Liivatormid Hiinas — kus tolm on kõige tihedam, otse",
     "metaDesc": "Kõrbetolmu otsepingerida Hiina kohta: kus õhk kannab kõige rohkem liiva, kui kevadtuuled tõstavad Gobi, Sise-Mongooliast Pekingini, uueneb iga tund.",
-    "leadCity": "Hiina kõige tihedam tolm seisab praegu {city} kohal, väärtusel {value} µg/m³. Kevad on liivatormide hooaeg: Gobi ja Taklamakani ületav külmafront tõstab pinna üles ja kannab selle itta, ning Peking on aprillis rohkem kui korra ärganud oranži taeva all. {count} linna kõrbetolmu kontsentratsiooni järgi.",
+    "leadCity": "Hiina kõige tihedam tolm seisab praegu linna {city} kohal, väärtusel {value} µg/m³. Kevad on liivatormide hooaeg: Gobi ja Taklamakani ületav külmafront tõstab pinna üles ja kannab selle itta, ning Peking on aprillis rohkem kui korra ärganud oranži taeva all. {count} linna kõrbetolmu kontsentratsiooni järgi.",
     "leadEmpty": "Siin järjestatakse liiv ise, mitte üldine saaste — CAMSi kõrbetolmu väli, et Gobilt tulev kevadtorm ilmuks sellisena, nagu ta on, mitte ei sulaks AQI sisse. Numbrid tulevad koos mudeli käivitusega."
   },
   "dust-storm-iran": {
@@ -844,7 +844,7 @@
     "label": "Horvaatia",
     "metaTitle": "Kuumalaine Horvaatias — kuumimad linnad otse",
     "metaDesc": "Horvaatia reaalajas kuumuse edetabel: kõige palavamad linnad Slavoonia Pannoonia tasandikust Dalmaatsia rannikuni, järjestatud temperatuuri järgi ja uuendatud iga tund.",
-    "leadCity": "Horvaatias küünib temperatuur kõrgeimale {city} kohal, {value} °C. Slavoonia Pannoonia tasandikust Dalmaatsia rannikuni koondab see reaalajas edetabel riigi {count} kuumimat linna, mida värskendatakse iga tunni järel.",
+    "leadCity": "Horvaatias küünib temperatuur kõrgeimale linna {city} kohal, {value} °C. Slavoonia Pannoonia tasandikust Dalmaatsia rannikuni koondab see reaalajas edetabel riigi {count} kuumimat linna, mida värskendatakse iga tunni järel.",
     "leadEmpty": "Kus on Horvaatias praegu kõige palavam — sisemaa Slavoonias või Dalmaatsia rannikul? Kui näidud saabuvad, järjestab see reaalajas edetabel Zagrebi, Spliti, Osijeki ja teised temperatuuri järgi."
   },
   "heatwave-cuba": {
@@ -1196,7 +1196,7 @@
     "label": "Poola",
     "metaTitle": "Kuumalaine Poolas — kuumimad linnad praegu",
     "metaDesc": "Poola kuumus reaalajas: suuremad linnad on järjestatud õhutemperatuuri järgi, kuumimad eespool, lääne madalikest Masooviani, ümber reastatud iga tunni tagant.",
-    "leadCity": "Kusagil Poolas pole praegu soojem kui {city}, kus on {value} °C. Kuumus koguneb esimesena Suur-Poola madalikule ja Visla keskjooksule, kus lage tasandik ei paku päikesele mingit takistust; see reaalajas tabel järjestab riigi {count} kuumimat linna ja koostatakse uuesti iga tunni tagant.",
+    "leadCity": "Kusagil Poolas pole praegu soojem kui linnas {city}, kus on {value} °C. Kuumus koguneb esimesena Suur-Poola madalikule ja Visla keskjooksule, kus lage tasandik ei paku päikesele mingit takistust; see reaalajas tabel järjestab riigi {count} kuumimat linna ja koostatakse uuesti iga tunni tagant.",
     "leadEmpty": "Kus on täna Poola kuumim linn — Warta tasandikul või Visla orus? Kohe kui esimesed näidud saabuvad, järjestab see reaalajas tabel temperatuuri järgi Poznańi, Wrocławi, Varssavi, Zielona Góra ja teised."
   },
   "heatwave-portugal": {
@@ -1204,7 +1204,7 @@
     "label": "Portugal",
     "metaTitle": "Kuumalaine Portugalis — kuumimad linnad otse",
     "metaDesc": "Portugali reaalajas kuumuse edetabel: kõige palavamad linnad Alentejo tasandikelt Algarveni ja sisemaani, järjestatud temperatuuri järgi ja uuendatud iga tund.",
-    "leadCity": "Portugalis on soojarekord praegu {city} käes — {value} °C. Kõrvetavalt kuumadelt Alentejo tasandikelt Algarveni ja sisemaani loetleb see reaalajas edetabel riigi {count} kuumimat linna, mida uuendatakse tunnis korra.",
+    "leadCity": "Portugalis on soojarekord praegu linna {city} käes — {value} °C. Kõrvetavalt kuumadelt Alentejo tasandikelt Algarveni ja sisemaani loetleb see reaalajas edetabel riigi {count} kuumimat linna, mida uuendatakse tunnis korra.",
     "leadEmpty": "Kus on Portugalis praegu kõige kuumem — Alentejo sisemaal või Algarves? Kui näidud saabuvad, järjestab see reaalajas edetabel Lissaboni, Évora, Beja, Faro ja teised temperatuuri järgi."
   },
   "heatwave-qatar": {
@@ -1492,7 +1492,7 @@
     "label": "Hiina",
     "metaTitle": "Paduvihm Hiinas — kõige märjemad linnad otse",
     "metaDesc": "Sademete otsepingerida Hiina kohta: kus toovad lähimad kaks tundi kõige rohkem vihma, Jangtse vesikonnast meiyu-frondi all lõunarannikuni, uueneb iga tund.",
-    "leadCity": "Kõige tugevamalt sajab Hiinas praegu {city} kohal, {value} mm kahe tunni jooksul. Juunist peatub meiyu-front Jangtse kohal: vihmavöönd, mis võib nädalaid samade provintside kohal lebada, ja seepärast on riigi hullemad üleujutused suvine lugu. {count} linna, järjestus uueneb iga tund.",
+    "leadCity": "Kõige tugevamalt sajab Hiinas praegu linna {city} kohal, {value} mm kahe tunni jooksul. Juunist peatub meiyu-front Jangtse kohal: vihmavöönd, mis võib nädalaid samade provintside kohal lebada, ja seepärast on riigi hullemad üleujutused suvine lugu. {count} linna, järjestus uueneb iga tund.",
     "leadEmpty": "Ploomivihmade front pargib igal juunil Jangtse äärde ega liigu peaaegu üldse, samal ajal kui kaugem lõuna on juba taifuunihooajal. Niipea kui lühiajaline prognoos saabub, järjestab pingerida Shanghai, Wuhani, Chongqingi, Kantoni ja ülejäänud millimeetrite järgi."
   },
   "heavy-rain-colombia": {
@@ -1556,7 +1556,7 @@
     "label": "Island",
     "metaTitle": "Paduvihm Islandil — kõige märjemad punktid otse",
     "metaDesc": "Sademete otsepingerida Islandi kohta: kus toovad lähimad kaks tundi kõige rohkem vihma, liustikukilpide all olevast lõunarannikust kuivema põhjani, uueneb iga tund.",
-    "leadCity": "Praegu sajab kõige tugevamalt {city} juures Islandil — {value} mm kahe tunni jooksul. Lõunarannik püüab peaaegu kõik kinni: Atlandi õhk läheb otse Mýrdalsjökullisse ja Vatnajökullisse ning kaotab tõustes oma vee, mis jätab põhja nende taha vihmavarju. {count} punkti, uuendatud iga tund.",
+    "leadCity": "Praegu sajab kõige tugevamalt asula {city} juures Islandil — {value} mm kahe tunni jooksul. Lõunarannik püüab peaaegu kõik kinni: Atlandi õhk läheb otse Mýrdalsjökullisse ja Vatnajökullisse ning kaotab tõustes oma vee, mis jätab põhja nende taha vihmavarju. {count} punkti, uuendatud iga tund.",
     "leadEmpty": "Vík í Mýrdal saab kõvasti üle 2000 mm aastas, samal ajal kui Akureyri paarsada kilomeetrit põhja pool liustike taga püüab murdosa. Niipea kui lühiajaline prognoos saabub, näitab pingerida tänast jaotust."
   },
   "heavy-rain-india": {
@@ -1676,7 +1676,7 @@
     "label": "Rootsi",
     "metaTitle": "Paduvihm Rootsis — kõige märjemad kohad otse",
     "metaDesc": "Sademete otsepingerida Rootsi kohta: kus toovad lähimad kaks tundi kõige rohkem vihma, sisemaa paigale jäänud suvisest äikesest lääneranniku Atlandi frontideni, uueneb iga tund.",
-    "leadCity": "Lühiajaline prognoos paneb Rootsi kõige tugevama vihma {city} peale: {value} mm kahe tunni jooksul. Rootsi halvim vihm ei ole see frondiga käiv, mis leotab läänerannikut terve päeva — see on suvine äike, mis jääb ühe koha kohale seisma, nagu Gävle sai kogeda 2021. aasta augustis, üle 160 mm ühe ööga. {count} kohta, järjestus uueneb iga tund.",
+    "leadCity": "Lühiajaline prognoos paneb Rootsi kõige tugevama vihma asula {city} peale: {value} mm kahe tunni jooksul. Rootsi halvim vihm ei ole see frondiga käiv, mis leotab läänerannikut terve päeva — see on suvine äike, mis jääb ühe koha kohale seisma, nagu Gävle sai kogeda 2021. aasta augustis, üle 160 mm ühe ööga. {count} kohta, järjestus uueneb iga tund.",
     "leadEmpty": "Paigale jäänud äike suudab ühele Rootsi kohale valada kuu sademed, samal ajal kui naaberkoht jääb kuivaks — sellepärast järjestatakse siin koht kohalt, mitte lääni kaupa. Numbrid tulevad koos prognoosiga."
   },
   "heavy-rain-taiwan": {
@@ -1828,7 +1828,7 @@
     "label": "Soome",
     "metaTitle": "Õietolm Soomes — kus kask tipneb",
     "metaDesc": "Otse-õietolmuedetabel Soomele: lühike ja järsk põhjamaine hooaeg ning koormused, mis tuul kagust toob, uuendatud iga tund.",
-    "leadCity": "Soome raskeim õietolm on praegu {city} kohal, näiduga {value} õietolmutera/m³. Põhjamaine hooaeg algab hilja ja surub end siis kokku: kui sulamine on möödas, võivad lepp ja kask mõne päevaga nullist tippu jõuda, ilma selle pika ja laugja tõusuta, mis lõuna pool annab aega valmistuda. Kaugkanne kaalub siin rohkem kui peaaegu kusagil mujal — lõunavool võib tuua kaseõietolmu Balti riikidest või Venemaalt päevi enne, kui Soome puud üldse avanevad. {count} kõrgeimat näitu uuendatakse iga tund.",
+    "leadCity": "Soome raskeim õietolm on praegu linna {city} kohal, näiduga {value} õietolmutera/m³. Põhjamaine hooaeg algab hilja ja surub end siis kokku: kui sulamine on möödas, võivad lepp ja kask mõne päevaga nullist tippu jõuda, ilma selle pika ja laugja tõusuta, mis lõuna pool annab aega valmistuda. Kaugkanne kaalub siin rohkem kui peaaegu kusagil mujal — lõunavool võib tuua kaseõietolmu Balti riikidest või Venemaalt päevi enne, kui Soome puud üldse avanevad. {count} kõrgeimat näitu uuendatakse iga tund.",
     "leadEmpty": "Lühike põhjamaine kevad annab Soomele lühikese ja karmi õietolmuhooaja — ja mõnel aastal saabub see tuulega enne, kui riigi enda puud valmis on. Niipea kui mõõtmised saabuvad, järjestatakse siin Helsingi, Espoo, Tampere, Turu, Jyväskylä, Kuopio ja Oulu raskeimast koormusest allapoole."
   },
   "pollen-france": {
@@ -1868,7 +1868,7 @@
     "label": "Poola",
     "metaTitle": "Õietolm Poolas — kõrgeimad näidud linn linna haaval",
     "metaDesc": "Otse-õietolmuedetabel Poolale: kask, kõrrelised ja mandrituul, mis mõlemale lisab, linn linna haaval ja uuendatud iga tund.",
-    "leadCity": "Poola raskeim õietolm on praegu {city} kohal, näiduga {value} õietolmutera/m³. See on madaliku hooaeg ja läheb kiiresti: sarapuu ja lepp avanevad veebruaris, kask võtab kogu riigi kahe aprillinädalaga ja kõrrelised hoiavad Masoovia ja Suur-Poola tasandikke juuni lõpuni. Kuna ida pool ei seisa miski ees, võib mandrivool laotada üle piiri kantud kaseõietolmu sellele, mida kohalikud puud niigi vabastavad. {count} kõrgeimat näitu uuendatakse iga tund.",
+    "leadCity": "Poola raskeim õietolm on praegu linna {city} kohal, näiduga {value} õietolmutera/m³. See on madaliku hooaeg ja läheb kiiresti: sarapuu ja lepp avanevad veebruaris, kask võtab kogu riigi kahe aprillinädalaga ja kõrrelised hoiavad Masoovia ja Suur-Poola tasandikke juuni lõpuni. Kuna ida pool ei seisa miski ees, võib mandrivool laotada üle piiri kantud kaseõietolmu sellele, mida kohalikud puud niigi vabastavad. {count} kõrgeimat näitu uuendatakse iga tund.",
     "leadEmpty": "Poola kevad tuleb ühe hooga ja kask tuleb koos sellega. Niipea kui mõõtmised läbi jõuavad, järjestatakse siin Varssavi, Krakov, Łódź, Wrocław, Poznań, Gdańsk ja Lublin raskeimast õietolmukoormusest allapoole."
   },
   "pollen-sweden": {
@@ -1948,7 +1948,7 @@
     "label": "Liibanon",
     "metaTitle": "Mereveetemperatuur Liibanonis — soojeim vesi täna",
     "metaDesc": "Suplusvee temperatuurid Liibanoni Vahemere rannikul, järjestatud soojeimast alates ujujatele Tripolist Tüüroseni, uuendatuna iga tunni tagant.",
-    "leadCity": "Liibanoni soojeim suplusvesi on {city} juures, {value} °C. See on Levandi meri, Vahemere kaugeim idaots, kus vesi soojeneb kevadel aeglaselt ja hoiab seejärel oma soojust sügavale sügisesse. Mereveetemperatuurid {count} rannikulinna kohta, uue järjestusega iga tunni tagant.",
+    "leadCity": "Liibanoni soojeim suplusvesi on linna {city} juures, {value} °C. See on Levandi meri, Vahemere kaugeim idaots, kus vesi soojeneb kevadel aeglaselt ja hoiab seejärel oma soojust sügavale sügisesse. Mereveetemperatuurid {count} rannikulinna kohta, uue järjestusega iga tunni tagant.",
     "leadEmpty": "Ujumistingimused muutuvad mööda rannikuteed põhjast lõunasse. Kui mereveenäidud saabuvad, reastab see leht veetemperatuuri järgi Batrouni, Byblose, Jounieh, Damouri ja Sidoni, soojeim ees, kontrollituna iga tunni tagant."
   },
   "sea-temperature-spain": {
@@ -1996,7 +1996,7 @@
     "label": "Taani",
     "metaTitle": "Lumi Taanis — kõige lumisemad kohad otse",
     "metaDesc": "Lume otsepingerida Taani kohta: kus sajab kõige rohkem värsket lund, Läänemere keskel asuvalt Bornholmilt Jüütimaa lagedatele põldudele, uueneb iga tund.",
-    "leadCity": "Enamik Taani värskest lumest sajab {city} peale — {value} cm tuleval nädalal. Lagedatel Taani põldudel on paksus vaid pool lugu: varjuta ehitab tuul hanged umbes sama kiiresti üles, kui sahad need lahti lükkavad. {count} kohta lumesaju järgi.",
+    "leadCity": "Enamik Taani värskest lumest sajab asula {city} peale — {value} cm tuleval nädalal. Lagedatel Taani põldudel on paksus vaid pool lugu: varjuta ehitab tuul hanged umbes sama kiiresti üles, kui sahad need lahti lükkavad. {count} kohta lumesaju järgi.",
     "leadEmpty": "Bornholm asub Läänemerel piisavalt kaugel, et saada idast tuleva lumesaju täies jõus — 2010. aasta alguses lõikasid hanged saare päevadeks ära — Jüütimaa saab aga tavaliselt pehmema atlandi variandi. Summad järjestavad kohad niipea, kui need on olemas."
   },
   "snow-finland": {
@@ -2012,7 +2012,7 @@
     "label": "Island",
     "metaTitle": "Lumi Islandil — kõige lumisemad punktid otse",
     "metaDesc": "Lume otsepingerida Islandi kohta: kus sajab kõige rohkem värsket lund, põhjapoolselt Tröllaskagi poolsaarelt mäekurudeni, uueneb iga tund.",
-    "leadCity": "Islandi tugevaim lumesadu on {city} juures — {value} cm tuleval nädalal. Põhi saab sellest peaaegu kõik: Tröllaskagi fjordid hoiavad lund suveni, samal ajal kui Reykjavík pehmel edelarannikul veedab talve vihma ja lörtsi vahel. {count} punkti lumesaju järgi.",
+    "leadCity": "Islandi tugevaim lumesadu on asula {city} juures — {value} cm tuleval nädalal. Põhi saab sellest peaaegu kõik: Tröllaskagi fjordid hoiavad lund suveni, samal ajal kui Reykjavík pehmel edelarannikul veedab talve vihma ja lörtsi vahel. {count} punkti lumesaju järgi.",
     "leadEmpty": "Islandil ei ole küsimus harva selles, kui sügav on lumi, vaid selles, millise tee ta sulgeb — Öxnadalsheiði ja põhja kurud lähevad kinni lumesajuga, mida pealinn vaevu märkaks. Summad järjestavad punktid niipea, kui need on olemas."
   },
   "snow-japan": {
@@ -2132,7 +2132,7 @@
     "label": "Hiina",
     "metaTitle": "Taifuunid ja tormid Hiinas — kõige tuulisemad linnad otse",
     "metaDesc": "Tuule otsepingerida Hiina kohta: millised linnad saavad kõige kõvema tuule, kui taifuunid jõuavad maale kagurannikul, Hainanist Jangtse deltani, uueneb iga tund.",
-    "leadCity": "Kõige kõvemini puhub Hiinas praegu {city} juures, {value} km/h. Keskmisel aastal jõuab kagurannikule maale seitse või kaheksa taifuuni, ja soe vesi, mis neid toidab, ulatub Hainanist kuni Jangtse deltani. {count} linna, järjestatud tuule kiiruse järgi.",
+    "leadCity": "Kõige kõvemini puhub Hiinas praegu linna {city} juures, {value} km/h. Keskmisel aastal jõuab kagurannikule maale seitse või kaheksa taifuuni, ja soe vesi, mis neid toidab, ulatub Hainanist kuni Jangtse deltani. {count} linna, järjestatud tuule kiiruse järgi.",
     "leadEmpty": "Guangdong, Fujian ja Zhejiang vaatavad avatud Vaiksele ookeanile ja võtavad vastu enamiku sellest, mida hooaeg saadab; Hainan on kõige kaugemal sees. Mõõtmised järjestavad nad tuule kiiruse järgi niipea, kui saabuvad."
   },
   "storm-cuba": {
@@ -2156,7 +2156,7 @@
     "label": "Taani",
     "metaTitle": "Torm Taanis — kõige tuulisemad kohad otse",
     "metaDesc": "Tuule otsepingerida Taani kohta: kus puhub kõige kõvemini, kui madalrõhkkonnad liiguvad üle Põhjamere, Jüütimaa luidetest Sundini, uueneb iga tund.",
-    "leadCity": "Kõige kõvemini puhub Taanis praegu {city} juures — {value} km/h. Sellel rannikul ei katkesta miski tuule hoovõttu: Põhjamere kohal olev madalrõhkkond tabab Jüütimaa luiteid otse ja jätkab takistamatult Sundini välja. {count} kohta, järjestus uueneb iga tund.",
+    "leadCity": "Kõige kõvemini puhub Taanis praegu asula {city} juures — {value} km/h. Sellel rannikul ei katkesta miski tuule hoovõttu: Põhjamere kohal olev madalrõhkkond tabab Jüütimaa luiteid otse ja jätkab takistamatult Sundini välja. {count} kohta, järjestus uueneb iga tund.",
     "leadEmpty": "Skagen, kus Skagerrak kohtub Kattegatiga, võidab Taani tormi enamasti, aga läänetuul jõuab enne Esbjergi ja Hvide Sandeni. Niipea kui mõõtmised saabuvad, järjestab pingerida need tuule kiiruse järgi."
   },
   "storm-dominican-republic": {
@@ -2452,7 +2452,7 @@
     "label": "Austraalia",
     "metaTitle": "UV-indeks Austraalias — kus päike kõige kõvemini kõrvetab",
     "metaDesc": "Otse-UV-edetabel Austraaliale: miks lõunapoolkera suve päike mõõdab kõrgemale kui Euroopa oma ja millised linnad seisavad tugevaima kiirguse all.",
-    "leadCity": "Austraalia teravaim ultraviolettkiirgus on praegu {city} kohal, UV {value}. Siin laotub kokku kolm asja: lõunapoolkera suvi langeb nendele nädalatele, mil Maa on Päikesele kõige lähemal, osoonisammas selle poolkera kohal on õhem kui see Euroopa kohal, ja sisemaalt tulev õhk ei kanna peaaegu üldse tööstusudu, mis kiirt hajutaks. {count} kõrgeimat näitu järjestatakse iga tund uuesti.",
+    "leadCity": "Austraalia teravaim ultraviolettkiirgus on praegu linna {city} kohal, UV {value}. Siin laotub kokku kolm asja: lõunapoolkera suvi langeb nendele nädalatele, mil Maa on Päikesele kõige lähemal, osoonisammas selle poolkera kohal on õhem kui see Euroopa kohal, ja sisemaalt tulev õhk ei kanna peaaegu üldse tööstusudu, mis kiirt hajutaks. {count} kõrgeimat näitu järjestatakse iga tund uuesti.",
     "leadEmpty": "Austraalia mõõdab oma päikest põletuseni jäävates minutites, mitte päikesetundides. Niipea kui mõõtmised saabuvad, järjestatakse siin Darwin, Cairns, Brisbane, Perth, Alice Springs ja ülejäänud UV-indeksi järgi, karmim ees."
   },
   "uv-index-bolivia": {
@@ -2492,7 +2492,7 @@
     "label": "Peruu",
     "metaTitle": "UV-indeks Peruus — sierra päike otse-edetabelis",
     "metaDesc": "Otse-UV-edetabel Peruule: kui palju kõvemini teeb päike tööd üle 3000 meetri kui uduga kaetud rannikul, linn linna haaval, üle kontrollitud iga tund.",
-    "leadCity": "Peruu tugevaim ultraviolettkiirgus on praegu {city} kohal, näiduga UV {value}. Riik asub ekvaatorile piisavalt lähedal, et keskpäevane päike seisaks aasta igal kuul peaaegu püstloodis, ja sierra võtab sellele lisaks veel kolmandiku atmosfäärist: Cusco, Juliaca ja Puno asuvad üle 3300 meetri hõredas kuivas õhus ning lumeväljad peegeldavad kiirguse tagasi üles. Rannikul on ainus, mis sellel usaldusväärselt tera murrab, garúa — stratusekiht, mis hoiab Limat kuude kaupa halli. {count} kõrgeimat näitu järjestatakse iga tund uuesti.",
+    "leadCity": "Peruu tugevaim ultraviolettkiirgus on praegu linna {city} kohal, näiduga UV {value}. Riik asub ekvaatorile piisavalt lähedal, et keskpäevane päike seisaks aasta igal kuul peaaegu püstloodis, ja sierra võtab sellele lisaks veel kolmandiku atmosfäärist: Cusco, Juliaca ja Puno asuvad üle 3300 meetri hõredas kuivas õhus ning lumeväljad peegeldavad kiirguse tagasi üles. Rannikul on ainus, mis sellel usaldusväärselt tera murrab, garúa — stratusekiht, mis hoiab Limat kuude kaupa halli. {count} kõrgeimat näitu järjestatakse iga tund uuesti.",
     "leadEmpty": "Peruus mahub kolm eri päikest: pilve all rannik, sierra, kus õhk otsa saab, ja idas Amazonas. Niipea kui mõõtmised saabuvad, järjestatakse siin Cusco, Juliaca, Puno, Arequipa, Huancayo, Lima ja Iquitos UV-indeksi järgi, tugevaim ees."
   },
   "uv-index-south-africa": {

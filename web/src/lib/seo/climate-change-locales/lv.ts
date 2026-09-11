@@ -30,7 +30,7 @@ export const lv: ClimateChangeDict = {
     summary: "Rādītāji salīdzina 2031.–2050. gada periodu ar 1991.–2020. gada PMO bāzlīniju, izmantojot {models} lejupmērogotu CMIP6 klimata modeļu ansambli. Prognozes apraksta ticamu gadsimta vidus klimatu, nevis prognozi kādam konkrētam gadam.",
     readMore: "Pilnā metodika",
   },
-  explore: { title: "Iepazīsti {city}", currentClimate: "Pašreizējais klimats un rekordi", forecast: "Laika prognoze", bestTime: "Labākais apmeklējuma laiks" },
+  explore: { title: "Iepazīsti pilsētu {city}", currentClimate: "Pašreizējais klimats un rekordi", forecast: "Laika prognoze", bestTime: "Labākais apmeklējuma laiks" },
   footer: {
     sources: "Prognozes no {models} lejupmērogotu CMIP6 klimata modeļu ansambļa · Dati: Open-Meteo Climate API (HighResMIP / CMIP6)",
     computed: "aprēķināts {when}",
@@ -72,7 +72,7 @@ export const lv: ClimateChangeDict = {
     seasonTitle: "Kura sezona sasilst visvairāk",
     faq: [
       { q: "Vai {city} līdz 2050. gadam kļūs karstāka?", a: "Jā. Līdz 2031.–2050. gadam prognozēts, ka gada vidējā temperatūra pilsētā {city} pieaugs par aptuveni {delta} °C salīdzinājumā ar 1991.–2020. gada bāzlīniju (modeļu diapazons no {low} līdz {high} °C), balstoties uz {models} modeļu klimata ansambli – {category} sasilšana." },
-      { q: "Cik daudz vairāk karsto dienu būs pilsētā {city}?", a: "Prognozēts, ka {city} līdz 2031.–2050. gadam būs aptuveni {hotDelta} karsto dienu (virs 30 °C) gadā, pieaugot no aptuveni {hotBase} līdz {hotFut} gadā. Tropiskās naktis (virs 20 °C) mainās par aptuveni {tropDelta} gadā." },
+      { q: "Cik daudz vairāk karsto dienu būs pilsētā {city}?", a: "Prognozēts, ka pilsētā {city} līdz 2031.–2050. gadam būs aptuveni {hotDelta} karsto dienu (virs 30 °C) gadā, pieaugot no aptuveni {hotBase} līdz {hotFut} gadā. Tropiskās naktis (virs 20 °C) mainās par aptuveni {tropDelta} gadā." },
       { q: "Vai {city} kļūs mitrāka vai sausāka?", a: "Prognozēts, ka gada nokrišņi pilsētā {city} līdz 2031.–2050. gadam mainīsies par aptuveni {precipPct} (no aptuveni {precipBase} mm līdz {precipFut} mm gadā). Sezonālais līdzsvars mainās pat tur, kur gada kopsumma gandrīz nemainās." },
       { q: "Cik uzticamas ir šīs prognozes?", a: "Tās nāk no {models} neatkarīgiem augstas izšķirtspējas klimata modeļiem. Katrs rādītājs tiek aprēķināts katram modelim un izmaiņas vidējotas, tāpēc atsevišķu modeļu nobīdes dzēšas; modeļu diapazons katrā rādītājā parāda atlikušo nenoteiktību. Prognozes apraksta ticamu gadsimta vidus klimatu, nevis prognozi konkrētam gadam." },
     ],

@@ -4,7 +4,7 @@
     "label": "Bangladeša",
     "metaTitle": "Gaisa kvalitāte Bangladešā — ASV AQI pa pilsētām",
     "metaDesc": "ASV AQI reitings Bangladešai tiešraidē ikvienam, kas sausās sezonas smogā izšķiras, vai likt masku un turēt logus ciet; atjaunots katrā pilnā stundā.",
-    "leadCity": "Pašlaik sliktākais gaiss Bangladešā ir virs {city} — ASV AQI {value}. Ķieģeļu cepļu dūmi ap Daku un sausās sezonas klusās, vēsās naktis, kas tos notur pie zemes, veido ziemas maksimumus; {count} pilsētu saraksts tiek pārbūvēts reizi stundā.",
+    "leadCity": "Pašlaik sliktākais gaiss Bangladešā ir virs pilsētas {city} — ASV AQI {value}. Ķieģeļu cepļu dūmi ap Daku un sausās sezonas klusās, vēsās naktis, kas tos notur pie zemes, veido ziemas maksimumus; {count} pilsētu saraksts tiek pārbūvēts reizi stundā.",
     "leadEmpty": "Sausās sezonas inversijas var noturēt dūmus virs Burigangas dienām ilgi, līdz tos aizpūš vējš. Kad dati pienāks, šis reitings sakārtos Daku, Narajangandžu, Gazipuru, Rangpuru un citas pilsētas pēc ASV AQI."
   },
   "air-quality-bosnia-herzegovina": {
@@ -132,7 +132,7 @@
     "label": "Dienvidkoreja",
     "metaTitle": "Gaisa kvalitāte Dienvidkorejā — kur putekļi ir biezākie",
     "metaDesc": "Tiem, kas pirms iziešanas pārbauda gaisu Dienvidkorejā: ASV AQI reitings, ko vada dzeltenie putekļi un pārrobežu smalkās daļiņas, ar svaigu secību ik stundu.",
-    "leadCity": "Ar ASV AQI {value} nevienā Dienvidkorejas pilsētā gaiss nav sliktāks nekā {city}. Pavasara dzeltenie putekļi no Gobi un smalkās daļiņas, ko atnes pāri Dzeltenajai jūrai, nosēžas šeit vispirms, un {count} pilsētas ar sliktāko gaisu tiek atjaunotas ik stundu.",
+    "leadCity": "Ar ASV AQI {value} nevienā Dienvidkorejas pilsētā gaiss nav sliktāks nekā pilsētā {city}. Pavasara dzeltenie putekļi no Gobi un smalkās daļiņas, ko atnes pāri Dzeltenajai jūrai, nosēžas šeit vispirms, un {count} pilsētas ar sliktāko gaisu tiek atjaunotas ik stundu.",
     "leadEmpty": "Galvaspilsētas reģions vai Dzeltenās jūras piekraste — kur šodien gaiss ir sliktāks? Tiklīdz pienāks mērījumi, šis tiešraides reitings sakārtos Seulu, Inčhonu, Suvonu, Phjontheku un citas pilsētas pēc ASV AQI."
   },
   "air-quality-thailand": {
@@ -228,7 +228,7 @@
     "label": "Islande",
     "metaTitle": "Auksta gaisa iebrukums Islandē — aukstākie punkti tiešsaistē",
     "metaDesc": "Tiešsaistes aukstuma reitings Islandei: kur gaiss ir visaukstākais šobrīd, no neapdzīvotās iekšzemes līdz piekrastei, ko silta jūras straume tur maigu, atjaunināts katru stundu.",
-    "leadCity": "Islandes aukstākais gaiss šobrīd ir virs {city}, {value} °C. Islande sniedzas līdz 66° ziemeļu platuma un tai vajadzētu būt daudz aukstākai, nekā tā ir: Irmingera straume tur piekrasti nesaprātīgi maigu, tāpēc īstais aukstums mājo iekšzemē, tālāk no ūdens. {count} punkti pēc temperatūras.",
+    "leadCity": "Islandes aukstākais gaiss šobrīd ir virs apdzīvotās vietas {city}, {value} °C. Islande sniedzas līdz 66° ziemeļu platuma un tai vajadzētu būt daudz aukstākai, nekā tā ir: Irmingera straume tur piekrasti nesaprātīgi maigu, tāpēc īstais aukstums mājo iekšzemē, tālāk no ūdens. {count} punkti pēc temperatūras.",
     "leadEmpty": "Reikjavīkas janvāra vidējais rādītājs ir maigāks nekā Varšavas, pilsētas divpadsmit platuma grādus tālāk uz dienvidiem — tas ir okeāna darbs. Tālāk no piekrastes rēķins izskatās pavisam citāds, un reitings parādīs, cik daudz, tiklīdz pienāks mērījumi."
   },
   "cold-snap-iran": {
@@ -308,7 +308,7 @@
     "label": "Dienvidkoreja",
     "metaTitle": "Aukstuma vilnis Dienvidkorejā — aukstākās pilsētas",
     "metaDesc": "Sibīrijas antciklons pārlīst pār ziemeļu iekšzemi un Tebekas kalniem: Dienvidkorejas aukstākās pilsētas pēc gaisa temperatūras, pārrēķinātas ik stundu.",
-    "leadCity": "Pašlaik nekur Dienvidkorejā nav aukstāk nekā {city} — {value} °C. Ziema šeit nāk samhan sa-on ritmā: aptuveni trīs aukstas dienas un četras maigākas, un asākajās naktīs gaiss sakrājas Kanvonas provinces Tebekas kalnu ielejās; šeit uzskaitītās {count} pilsētas mainās vietām ar katras stundas mērījumiem.",
+    "leadCity": "Pašlaik nekur Dienvidkorejā nav aukstāk nekā pilsētā {city} — {value} °C. Ziema šeit nāk samhan sa-on ritmā: aptuveni trīs aukstas dienas un četras maigākas, un asākajās naktīs gaiss sakrājas Kanvonas provinces Tebekas kalnu ielejās; šeit uzskaitītās {count} pilsētas mainās vietām ar katras stundas mērījumiem.",
     "leadEmpty": "Cik tālu uz dienvidiem šodien virzījies Sibīrijas gaiss? Kad sāks pienākt mērījumi, šis tiešraides reitings sakārtos Čhunčhonu, Vondžu, Idžongbu, Padžu un citas pilsētas pēc temperatūras, aukstākās vispirms."
   },
   "cold-snap-sweden": {
@@ -428,7 +428,7 @@
     "label": "Ķīna",
     "metaTitle": "Smilšu vētras Ķīnā — kur putekļi ir visblīvākie, tiešsaistē",
     "metaDesc": "Tiešsaistes tuksneša putekļu reitings Ķīnai: kur gaiss nes visvairāk smilšu, kad pavasara vēji paceļ Gobi, no Iekšējās Mongolijas līdz Pekinai, atjaunināts katru stundu.",
-    "leadCity": "Visblīvākie putekļi Ķīnā šobrīd stāv virs {city}, pie {value} µg/m³. Pavasaris ir smilšu vētru sezona: aukstā fronte, kas šķērso Gobi un Taklamakanu, paceļ virsmu un nes to uz austrumiem, un Pekina aprīlī ne reizi vien ir pamodusies zem oranžām debesīm. {count} pilsētas pēc tuksneša putekļu koncentrācijas.",
+    "leadCity": "Visblīvākie putekļi Ķīnā šobrīd stāv virs pilsētas {city}, pie {value} µg/m³. Pavasaris ir smilšu vētru sezona: aukstā fronte, kas šķērso Gobi un Taklamakanu, paceļ virsmu un nes to uz austrumiem, un Pekina aprīlī ne reizi vien ir pamodusies zem oranžām debesīm. {count} pilsētas pēc tuksneša putekļu koncentrācijas.",
     "leadEmpty": "Šeit tiek kārtotas pašas smiltis, nevis piesārņojums vispār — CAMS tuksneša putekļu lauks, lai pavasara vētra no Gobi parādītos kā tāda, kāda tā ir, nevis izšķīstu AQI. Skaitļi nāks kopā ar modeļa palaidienu."
   },
   "dust-storm-iran": {
@@ -708,7 +708,7 @@
     "label": "Afganistāna",
     "metaTitle": "Karstums Afganistānā — karstākās pilsētas ik stundu",
     "metaDesc": "Afganistānas pilsētu temperatūra tiešraidē: cik tālu priekšā zemieņu dienvidi ir kalnu pilsētām pēcpusdienas gaitā, ar atjauninājumu ik stundu.",
-    "leadCity": "Afganistānas augstākais rādījums šajā stundā nāk no {city} — {value} °C. Karstums sakrājas dienvidu tuksnešos: Helmandas baseinā, Registānā un Sistānas līdzenumos, kur vasarā pūš 120 dienu vējš, kamēr Hindukušā ir daudz vēsāk. {count} pilsētu tabula tiek pārbūvēta ik stundu.",
+    "leadCity": "Afganistānas augstākais rādījums šajā stundā nāk no pilsētas {city} — {value} °C. Karstums sakrājas dienvidu tuksnešos: Helmandas baseinā, Registānā un Sistānas līdzenumos, kur vasarā pūš 120 dienu vējš, kamēr Hindukušā ir daudz vēsāk. {count} pilsētu tabula tiek pārbūvēta ik stundu.",
     "leadEmpty": "Kamēr nav pienākuši pirmie mērījumi, nav ko kārtot. Kad tie būs klāt, šī lapa sarindos Kandahāru, Laškargāhu, Herātu, Džalālābādu un Kabulu pēc pašreizējās gaisa temperatūras, karstāko augšgalā."
   },
   "heatwave-albania": {
@@ -916,7 +916,7 @@
     "label": "Gana",
     "metaTitle": "Karstuma vilnis Ganā — temperatūra pilsētās tiešraidē",
     "metaDesc": "Ganas temperatūras tabula tiešraidē, kur asākais karstums parasti noguļas savannā virs Baltās Voltas, un secība tiek pārbūvēta ik stundu.",
-    "leadCity": "Ganā pašlaik nav siltākas pilsētas par {city} — {value} °C. Augšaustrumu un Augšrietumu apgabala atklātā savanna sasilst visātrāk, kamēr mežu josla un Voltas ezera krasti notur grādu vai divus. Šī tiešraides tabula sakārto valsts {count} karstākās pilsētas un pārkārtojas katras stundas sākumā.",
+    "leadCity": "Ganā pašlaik nav siltākas pilsētas nekā {city} — {value} °C. Augšaustrumu un Augšrietumu apgabala atklātā savanna sasilst visātrāk, kamēr mežu josla un Voltas ezera krasti notur grādu vai divus. Šī tiešraides tabula sakārto valsts {count} karstākās pilsētas un pārkārtojas katras stundas sākumā.",
     "leadEmpty": "Vai Ganas karstums ir stiprākais augšā savannā, vai iekšzemē aiz mežu joslas? Tiklīdz mērījumi pienāks, šī tabula sakārtos Bolgatangu, Vu, Sunjani un Tečimanu pēc pašreizējās temperatūras."
   },
   "heatwave-greece": {
@@ -988,7 +988,7 @@
     "label": "Izraēla",
     "metaTitle": "Karstuma vilnis Izraēlā — šaravs un ielejas dibens",
     "metaDesc": "Temperatūras reitings Izraēlai tiešraidē, sekojot karstumam, kas sakrājas Jordānas ielejā, Nāves jūras baseinā un Aravā, atjaunots ik stundu.",
-    "leadCity": "Šobrīd Izraēlā nekas nepārspēj {city} — {value} °C. Karstums vispirms sakrājas grābena dibenā — Jordānas ielejā, Nāves jūras baseinā un Aravā —, un, kad iestājas šaravs, tas izplatās uz rietumiem pār pakalniem. Šis tiešraides reitings aptver valsts {count} karstākās pilsētas un tiek atjaunots ik stundu.",
+    "leadCity": "Šobrīd Izraēlā nekas nepārspēj pilsētu {city} — {value} °C. Karstums vispirms sakrājas grābena dibenā — Jordānas ielejā, Nāves jūras baseinā un Aravā —, un, kad iestājas šaravs, tas izplatās uz rietumiem pār pakalniem. Šis tiešraides reitings aptver valsts {count} karstākās pilsētas un tiek atjaunots ik stundu.",
     "leadEmpty": "Arava un Jordānas ieleja dienas maksimumu mēdz dalīt savā starpā, un tuvu aiz tām ir Negevas ziemeļi — kuram tas pieder tagad? Kad novērojumi pienāks, šī tabula sarindos Eilatu, Tiberiādu, Bētšeanu un Bērševu pēc gaisa temperatūras."
   },
   "heatwave-italy": {
@@ -1028,7 +1028,7 @@
     "label": "Kenija",
     "metaTitle": "Karstuma vilnis Kenijā — kur valstī tagad karstākais",
     "metaDesc": "Kenijas lielāko pilsētu temperatūras reitings tiešraidē, kur galējības parasti pieder sausajiem ziemeļiem un Tanas upes zemienei, atjaunots ik stundu.",
-    "leadCity": "Neviena Kenijas pilsēta šobrīd nav karstāka par {city} — {value} °C. Karstums sakrājas sausajās zemēs ap Turkanas ezeru un Čalbi tuksnesī un pēc tam izplatās lejup pa Tanas upes līdzenumiem, tālu no vēsajām augstienēm; šis reitings aptver {count} karstākās pilsētas un atjaunojas ik stundu.",
+    "leadCity": "Neviena Kenijas pilsēta šobrīd nav karstāka nekā {city} — {value} °C. Karstums sakrājas sausajās zemēs ap Turkanas ezeru un Čalbi tuksnesī un pēc tam izplatās lejup pa Tanas upes līdzenumiem, tālu no vēsajām augstienēm; šis reitings aptver {count} karstākās pilsētas un atjaunojas ik stundu.",
     "leadEmpty": "Vai Kenijas karstums mīt tālajos ziemeļos vai austrumu līdzenumos? Tiklīdz mērījumi pienāks, šis tiešraides reitings sakārtos Lodvaru, Garisu, Vadžīru, Isiolo un Malindi pēc gaisa temperatūras."
   },
   "heatwave-kuwait": {
@@ -1196,7 +1196,7 @@
     "label": "Polija",
     "metaTitle": "Karstuma vilnis Polijā — karstākās pilsētas tiešraidē",
     "metaDesc": "Karstums Polijā tiešraidē: lielākās pilsētas sakārtotas pēc gaisa temperatūras, karstākā pirmā, no rietumu zemienēm līdz Mazovijai, pārkārtotas ik stundu.",
-    "leadCity": "Šobrīd neviena Polijas pilsēta nav siltāka par {city}, kur gaiss sakarsis līdz {value} °C. Karstums vispirms uzkrājas Lielpolijas zemienēs un gar Vislas vidusteci, kur atklātajā līdzenumā saulei nekas nestājas ceļā; šis tiešraides reitings uzskaita valsts {count} karstākās pilsētas un tiek pārkārtots ik stundu.",
+    "leadCity": "Šobrīd neviena Polijas pilsēta nav siltāka nekā {city}, kur gaiss sakarsis līdz {value} °C. Karstums vispirms uzkrājas Lielpolijas zemienēs un gar Vislas vidusteci, kur atklātajā līdzenumā saulei nekas nestājas ceļā; šis tiešraides reitings uzskaita valsts {count} karstākās pilsētas un tiek pārkārtots ik stundu.",
     "leadEmpty": "Kura Polijas pilsēta šodien ir karstākā — kāda Vartas līdzenumā vai kāda Vislas ielejā? Tiklīdz pienāks pirmie mērījumi, šis tiešraides reitings sakārtos Poznaņu, Vroclavu, Varšavu, Zeļona Guru un citas pilsētas pēc temperatūras."
   },
   "heatwave-portugal": {
@@ -1348,7 +1348,7 @@
     "label": "Tanzānija",
     "metaTitle": "Tanzānijas karstākās pilsētas tagad — reitings tiešraidē",
     "metaDesc": "Tanzānijas lielāko pilsētu temperatūras reitings tiešraidē: kur mīt asākais karstums, no Masaju stepes līdz Rufidži zemienei, atjaunots ik stundu.",
-    "leadCity": "Nekur Tanzānijā pašlaik nav siltāk kā {city} — {value} °C. No sutīgās svahili piekrastes, kur kaskazi musons notur karstumu, līdz sausajam plato ap Dodomu un Singidu un līdz zemajam Tanganjikas ezera krastam šis tiešraides reitings seko valsts {count} karstākajām pilsētām stundu pēc stundas.",
+    "leadCity": "Nekur Tanzānijā pašlaik nav siltāk kā pilsētā {city} — {value} °C. No sutīgās svahili piekrastes, kur kaskazi musons notur karstumu, līdz sausajam plato ap Dodomu un Singidu un līdz zemajam Tanganjikas ezera krastam šis tiešraides reitings seko valsts {count} karstākajām pilsētām stundu pēc stundas.",
     "leadEmpty": "Vai Tanzānijas karstums kož asāk piekrastē vai centrālajā plato? Kad pienāks pirmie mērījumi, šis reitings sakārtos Daresalāmu, Dodomu, Taboru, Kigomu un Mtvaru pēc gaisa temperatūras."
   },
   "heatwave-thailand": {
@@ -1492,7 +1492,7 @@
     "label": "Ķīna",
     "metaTitle": "Stiprs lietus Ķīnā — mitrākās pilsētas tiešsaistē",
     "metaDesc": "Tiešsaistes nokrišņu reitings Ķīnai: kur tuvākās divas stundas dos visvairāk lietus, no Jandzi baseina zem meiju frontes līdz dienvidu piekrastei, atjaunināts katru stundu.",
-    "leadCity": "Visstiprāk Ķīnā šobrīd līst virs {city}, ar {value} mm divu stundu laikā. No jūnija meiju fronte apstājas virs Jandzi: lietus josla, kas spēj nedēļām gulēt virs tām pašām provincēm, un tāpēc valsts smagākie plūdi ir vasaras stāsts. {count} pilsētas, pārkārtotas ik stundu.",
+    "leadCity": "Visstiprāk Ķīnā šobrīd līst virs pilsētas {city}, ar {value} mm divu stundu laikā. No jūnija meiju fronte apstājas virs Jandzi: lietus josla, kas spēj nedēļām gulēt virs tām pašām provincēm, un tāpēc valsts smagākie plūdi ir vasaras stāsts. {count} pilsētas, pārkārtotas ik stundu.",
     "leadEmpty": "Plūmju lietus fronte katru jūniju nostājas gar Jandzi un gandrīz nekustas, kamēr tālie dienvidi jau ir taifūnu sezonā. Tiklīdz pienāks īstermiņa prognoze, reitings sakārtos Šanhaju, Uhaņu, Čuncjinu, Guandžou un pārējās pēc milimetriem."
   },
   "heavy-rain-colombia": {
@@ -1556,7 +1556,7 @@
     "label": "Islande",
     "metaTitle": "Stiprs lietus Islandē — mitrākie punkti tiešsaistē",
     "metaDesc": "Tiešsaistes nokrišņu reitings Islandei: kur tuvākās divas stundas dos visvairāk lietus, no dienvidu piekrastes zem ledus cepurēm līdz sausākiem ziemeļiem, atjaunināts katru stundu.",
-    "leadCity": "Šobrīd visstiprāk līst pie {city} Islandē — {value} mm divu stundu laikā. Dienvidu piekraste noķer gandrīz visu: Atlantijas gaiss iet taisni Mīrdalsjēkidlā un Vatnajēkidlā un, kāpjot pāri, zaudē savu ūdeni, atstājot ziemeļus lietus ēnā aiz tiem. {count} punkti, atjaunināti ik stundu.",
+    "leadCity": "Šobrīd visstiprāk līst pie apdzīvotās vietas {city} Islandē — {value} mm divu stundu laikā. Dienvidu piekraste noķer gandrīz visu: Atlantijas gaiss iet taisni Mīrdalsjēkidlā un Vatnajēkidlā un, kāpjot pāri, zaudē savu ūdeni, atstājot ziemeļus lietus ēnā aiz tiem. {count} punkti, atjaunināti ik stundu.",
     "leadEmpty": "Vīka i Mīrdala saņem krietni vairāk nekā 2000 mm gadā, kamēr Akureiri, pāris simtu kilometru tālāk uz ziemeļiem aiz ledus cepurēm, noķer nelielu daļu. Tiklīdz pienāks īstermiņa prognoze, reitings parādīs šodienas sadalījumu."
   },
   "heavy-rain-india": {
@@ -1596,7 +1596,7 @@
     "label": "Malaizija",
     "metaTitle": "Spēcīgs lietus Malaizijā — lietainākās pilsētas",
     "metaDesc": "Nokrišņu reitings Malaizijai tiešraidē tiem, kas seko tengkujuh lietavām austrumu piekrastē vai pēcpusdienas negaisiem Saravakā; pārkārtots ik stundu.",
-    "leadCity": "Neviena pilsēta Malaizijā pašlaik nav slapjāka par {city}, kur nowcast logā gaidāmi {value} mm. No Kelantanas piekrastes ziemeļaustrumu musona varā līdz Saravakas upju pilsētām šis tiešraides reitings sakārto valsts {count} lietainākās pilsētas, atjaunojot tās ik stundu.",
+    "leadCity": "Neviena pilsēta Malaizijā pašlaik nav slapjāka nekā {city}, kur nowcast logā gaidāmi {value} mm. No Kelantanas piekrastes ziemeļaustrumu musona varā līdz Saravakas upju pilsētām šis tiešraides reitings sakārto valsts {count} lietainākās pilsētas, atjaunojot tās ik stundu.",
     "leadEmpty": "Kurā valsts pusē šobrīd līst — tengkujuh izmirkušajā austrumu piekrastē vai Dienvidķīnas jūras tālākajā krastā? Tiklīdz pienāks dati, šis reitings sakārtos Kuantanu, Kotabaru, Kučingu, Sandakanu un citas pilsētas pēc nokrišņu daudzuma."
   },
   "heavy-rain-mexico": {
@@ -1660,7 +1660,7 @@
     "label": "Singapūra",
     "metaTitle": "Spēcīgs lietus Singapūrā — slapjākie rajoni tagad",
     "metaDesc": "Lietus nowcast Singapūras rajoniem tiešraidē: ātrs ieskats, kurus kvartālus skar brāzma, kamēr pārējā sala paliek sausa; atjaunots ik stundu.",
-    "leadCity": "Singapūrā visstiprāk līst virs {city} — {value} mm nowcast logā. Pirmsrītausmas Sumatras brāzma no Malakas šauruma var izmērcēt vienu kvartālu un otru atstāt neskartu, tāpēc katrs no {count} rajoniem šeit ir sarindots pēc kārtas un atjaunots ik stundu.",
+    "leadCity": "Singapūrā visstiprāk līst virs rajona {city} — {value} mm nowcast logā. Pirmsrītausmas Sumatras brāzma no Malakas šauruma var izmērcēt vienu kvartālu un otru atstāt neskartu, tāpēc katrs no {count} rajoniem šeit ir sarindots pēc kārtas un atjaunots ik stundu.",
     "leadEmpty": "Lietus šeit krīt lāsumiem: centrālajā ūdens sateces baseinā var gāzt kā ar spaiņiem, kamēr austrumu kvartāli paliek sausi. Kad nowcast sniegs pirmos datus, šis reitings sakārtos Bukittimu, Angmokio, Klementi, Čangi un citus pēc nokrišņiem."
   },
   "heavy-rain-sri-lanka": {
@@ -1676,7 +1676,7 @@
     "label": "Zviedrija",
     "metaTitle": "Stiprs lietus Zviedrijā — mitrākās vietas tiešsaistē",
     "metaDesc": "Tiešsaistes nokrišņu reitings Zviedrijai: kur tuvākās divas stundas dos visvairāk lietus, no iekšzemē apstājušās vasaras pērkona negaisa līdz Atlantijas frontēm rietumu piekrastē, atjaunināts katru stundu.",
-    "leadCity": "Īstermiņa prognoze noliek Zviedrijas stiprāko lietu uz {city}: {value} mm divu stundu laikā. Sliktākais zviedru lietus nav tas frontālais, kas rietumu piekrasti mērcē visu dienu — tas ir vasaras negaiss, kas pārstāj kustēties virs vienas vienīgas vietas, kā Jēvle piedzīvoja 2021. gada augustā ar vairāk nekā 160 mm vienā naktī. {count} vietas, pārkārtotas ik stundu.",
+    "leadCity": "Īstermiņa prognoze noliek Zviedrijas stiprāko lietu uz apdzīvoto vietu {city}: {value} mm divu stundu laikā. Sliktākais zviedru lietus nav tas frontālais, kas rietumu piekrasti mērcē visu dienu — tas ir vasaras negaiss, kas pārstāj kustēties virs vienas vienīgas vietas, kā Jēvle piedzīvoja 2021. gada augustā ar vairāk nekā 160 mm vienā naktī. {count} vietas, pārkārtotas ik stundu.",
     "leadEmpty": "Apstājies negaiss spēj uz vienu zviedru pilsētiņu izliet mēneša nokrišņus, kamēr kaimiņu vieta paliek sausa — tāpēc šeit kārto vietu pēc vietas, nevis pa lēņiem. Skaitļi nāks kopā ar prognozi."
   },
   "heavy-rain-taiwan": {
@@ -1684,7 +1684,7 @@
     "label": "Taivāna",
     "metaTitle": "Lietusgāzes Taivānā — lietus reitings salai tiešraidē",
     "metaDesc": "Lietus nowcast Taivānas lielākajām pilsētām, sekojot plūmju lietiem, vasaras taifūniem un ziemeļaustrumu musonam; pārbūvēts ik stundu no jauniem mērījumiem.",
-    "leadCity": "Taivānā visstiprākais lietus ir virs {city}, kur nowcast logā gaidāmi {value} mm. Vai to nes agrās vasaras plūmju lieti, garām ejošs taifūns vai ziemeļaustrumu musons, kas mākoņus uzstumj pret kalniem aiz Lanjanas līdzenuma — {count} lietainākās pilsētas tiek atjaunotas katras stundas sākumā.",
+    "leadCity": "Taivānā visstiprākais lietus ir virs pilsētas {city}, kur nowcast logā gaidāmi {value} mm. Vai to nes agrās vasaras plūmju lieti, garām ejošs taifūns vai ziemeļaustrumu musons, kas mākoņus uzstumj pret kalniem aiz Lanjanas līdzenuma — {count} lietainākās pilsētas tiek atjaunotas katras stundas sākumā.",
     "leadEmpty": "Dzilona un Lanjanas līdzenums salas slapjāko laiku pieredz biežāk nekā jebkura cita vieta. Kad nowcast dati pienāks, šis tablo sakārtos Dzilonu, Iļaņu, Hualjaņu, Pindonu un citas pilsētas pēc gaidāmā lietus."
   },
   "heavy-rain-tanzania": {
@@ -1804,7 +1804,7 @@
     "label": "Vjetnama",
     "metaTitle": "Sutīgums Vjetnamā — rasas punkti valsts dienvidos",
     "metaDesc": "Rasas punkta reitings Vjetnamai: vissmagākais gaiss parasti turas Mekongas deltā un piekrastē pret Taizemes līci, un šī lapa rāda, kur tas atrodas tagad.",
-    "leadCity": "Nekur Vjetnamā gaiss nav smagāks kā {city}, kur rasas punkts ir {value} °C. Kad dienvidrietumu musons pārnes Taizemes līča gaisu pāri Mekongas deltai, viss, kas pārsniedz 24 °C, vairs nav tikai silts, bet smacīgs, tāpēc šis {count} pilsētu reitings tiek atjaunots ik stundu.",
+    "leadCity": "Nekur Vjetnamā gaiss nav smagāks kā pilsētā {city}, kur rasas punkts ir {value} °C. Kad dienvidrietumu musons pārnes Taizemes līča gaisu pāri Mekongas deltai, viss, kas pārsniedz 24 °C, vairs nav tikai silts, bet smacīgs, tāpēc šis {count} pilsētu reitings tiek atjaunots ik stundu.",
     "leadEmpty": "Cik biezs šodien pēcpusdienā ir gaiss virs Mekongas deltas? Kad pienāks pirmie rasas punkta mērījumi, šis tiešraides reitings sarindos Hošiminu, Bjenhoa, Kanto, Kamau un citas pilsētas pēc tā, cik smacīgs ir gaiss."
   },
   "pollen-belgium": {
@@ -1828,7 +1828,7 @@
     "label": "Somija",
     "metaTitle": "Putekšņi Somijā — kur bērzs sasniedz maksimumu",
     "metaDesc": "Putekšņu reitings tiešraidē Somijai: īsā un asā ziemeļu sezona un slodzes, ko vējš atnes no dienvidaustrumiem, atjaunots ik stundu.",
-    "leadCity": "Somijas smagākie putekšņi šobrīd ir virs {city} — {value} graudi/m³. Ziemeļu sezona sākas vēlu un pēc tam saspiežas: kad kušana ir garām, alksnis un bērzs var dažās dienās aiziet no nekā līdz maksimumam, bez tā garā, lēzenā kāpuma, kas tālāk uz dienvidiem dod laiku sagatavoties. Tālpārnese šeit sver vairāk nekā gandrīz jebkur citur — dienvidu plūsma var pacelt bērza putekšņus no Baltijas valstīm vai no Krievijas dienas pirms tam, kad somu koki vispār atveras. {count} augstākie rādījumi tiek atjaunoti ik stundu.",
+    "leadCity": "Somijas smagākie putekšņi šobrīd ir virs pilsētas {city} — {value} graudi/m³. Ziemeļu sezona sākas vēlu un pēc tam saspiežas: kad kušana ir garām, alksnis un bērzs var dažās dienās aiziet no nekā līdz maksimumam, bez tā garā, lēzenā kāpuma, kas tālāk uz dienvidiem dod laiku sagatavoties. Tālpārnese šeit sver vairāk nekā gandrīz jebkur citur — dienvidu plūsma var pacelt bērza putekšņus no Baltijas valstīm vai no Krievijas dienas pirms tam, kad somu koki vispār atveras. {count} augstākie rādījumi tiek atjaunoti ik stundu.",
     "leadEmpty": "Īsais ziemeļu pavasaris dod Somijai īsu un skarbu putekšņu sezonu — un dažos gados tā pienāk ar vēju, pirms valsts pašas koki ir gatavi. Tiklīdz pienāks mērījumi, Helsinki, Espo, Tampere, Turku, Jiveskile, Kuopio un Oulu tiks sakārtotas šeit no smagākās slodzes uz leju."
   },
   "pollen-france": {
@@ -1868,7 +1868,7 @@
     "label": "Polija",
     "metaTitle": "Putekšņi Polijā — augstākās koncentrācijas pilsētu pa pilsētai",
     "metaDesc": "Putekšņu reitings tiešraidē Polijai: bērzs, graudzāles un kontinentālais vējš, kas pieliek abiem, pilsētu pa pilsētai un atjaunots ik stundu.",
-    "leadCity": "Polijas smagākie putekšņi šobrīd ir virs {city} — {value} graudi/m³. Šī ir zemienes sezona, un tā iet ātri: lazda un alksnis atveras februārī, bērzs paņem visu valsti divās aprīļa nedēļās, un graudzāles tur Mazovijas un Lielpolijas līdzenumus līdz pat jūnija beigām. Tā kā austrumos nekas nestāv ceļā, kontinentāla plūsma var uzlikt pāri robežai atnesto bērza putekšņu kārtu tam, ko vietējie koki jau tā izlaiž. {count} augstākie rādījumi tiek atjaunoti ik stundu.",
+    "leadCity": "Polijas smagākie putekšņi šobrīd ir virs pilsētas {city} — {value} graudi/m³. Šī ir zemienes sezona, un tā iet ātri: lazda un alksnis atveras februārī, bērzs paņem visu valsti divās aprīļa nedēļās, un graudzāles tur Mazovijas un Lielpolijas līdzenumus līdz pat jūnija beigām. Tā kā austrumos nekas nestāv ceļā, kontinentāla plūsma var uzlikt pāri robežai atnesto bērza putekšņu kārtu tam, ko vietējie koki jau tā izlaiž. {count} augstākie rādījumi tiek atjaunoti ik stundu.",
     "leadEmpty": "Polijas pavasaris pienāk uzreiz, un bērzs nāk tam līdzi. Tiklīdz pienāks mērījumi, Varšava, Krakova, Lodza, Vroclava, Poznaņa, Gdaņska un Ļubļina tiks sakārtotas šeit no smagākās putekšņu slodzes uz leju."
   },
   "pollen-sweden": {
@@ -1996,7 +1996,7 @@
     "label": "Dānija",
     "metaTitle": "Sniegs Dānijā — sniegotākās vietas tiešsaistē",
     "metaDesc": "Tiešsaistes sniega reitings Dānijai: kur snieg visvairāk svaiga sniega, no Bornholmas Baltijas jūras vidū līdz Jitlandes atklātajiem laukiem, atjaunināts katru stundu.",
-    "leadCity": "Lielākā daļa Dānijas svaigā sniega krīt uz {city} — {value} cm nākamajā nedēļā. Atklātos dāņu laukos biezums ir tikai puse stāsta: bez aizsega vējš sanes kupenas apmēram tikpat ātri, cik ātri tās notīra arkli. {count} vietas pēc snigšanas.",
+    "leadCity": "Lielākā daļa Dānijas svaigā sniega krīt uz apdzīvoto vietu {city} — {value} cm nākamajā nedēļā. Atklātos dāņu laukos biezums ir tikai puse stāsta: bez aizsega vējš sanes kupenas apmēram tikpat ātri, cik ātri tās notīra arkli. {count} vietas pēc snigšanas.",
     "leadEmpty": "Bornholma atrodas pietiekami tālu Baltijas jūrā, lai saņemtu austrumu snigšanu pilnā spēkā — 2010. gada sākumā kupenas to nogrieza uz vairākām dienām — kamēr Jitlande parasti saņem maigāko Atlantijas variantu. Summas ierindos vietas, tiklīdz tās būs pieejamas."
   },
   "snow-finland": {
@@ -2012,7 +2012,7 @@
     "label": "Islande",
     "metaTitle": "Sniegs Islandē — sniegotākie punkti tiešsaistē",
     "metaDesc": "Tiešsaistes sniega reitings Islandei: kur snieg visvairāk svaiga sniega, no Trœdlaskāgi pussalas ziemeļos līdz kalnu pārejām, atjaunināts katru stundu.",
-    "leadCity": "Islandes spēcīgākā snigšana ir pie {city} — {value} cm nākamajā nedēļā. Ziemeļi paņem gandrīz visu: Trœdlaskāgi fjordi tur sniegu līdz pat vasarai, kamēr Reikjavīka maigajā dienvidrietumu piekrastē pavada ziemu starp lietu un šķīdoni. {count} punkti pēc snigšanas.",
+    "leadCity": "Islandes spēcīgākā snigšana ir pie apdzīvotās vietas {city} — {value} cm nākamajā nedēļā. Ziemeļi paņem gandrīz visu: Trœdlaskāgi fjordi tur sniegu līdz pat vasarai, kamēr Reikjavīka maigajā dienvidrietumu piekrastē pavada ziemu starp lietu un šķīdoni. {count} punkti pēc snigšanas.",
     "leadEmpty": "Islandē jautājums reti ir par sniega dziļumu, bet gan par to, kuru ceļu tas aizver — Ehsnadalshaidi un ziemeļu pārejas aizveras pie snigšanas, ko galvaspilsēta gandrīz nepamanītu. Summas ierindos punktus, tiklīdz tās būs pieejamas."
   },
   "snow-japan": {
@@ -2044,7 +2044,7 @@
     "label": "Rumānija",
     "metaTitle": "Svaigs sniegs Rumānijā — nedēļas lielākā snigšana",
     "metaDesc": "Septiņu dienu svaigā sniega prognoze Rumānijai: pilsētas, kurām gaidāma dziļākā kārta, no Karpatu malas līdz Moldovas plato, sakārtotas un atjaunotas ik stundu.",
-    "leadCity": "Rumānijas biezākā nākamās nedēļas snigšana virzās uz {city} — {value} cm. No Fagarašas un Rodnas grēdām līdz Bukovinas pakalniem un Transilvānijas ieplakai šī prognoze sakārto {count} pilsētas, kurām gaidāms visvairāk svaiga sniega, atjaunota ik stundu.",
+    "leadCity": "Rumānijas biezākā nākamās nedēļas snigšana virzās uz pilsētu {city} — {value} cm. No Fagarašas un Rodnas grēdām līdz Bukovinas pakalniem un Transilvānijas ieplakai šī prognoze sakārto {count} pilsētas, kurām gaidāms visvairāk svaiga sniega, atjaunota ik stundu.",
     "leadEmpty": "Šī lapa aizpildīsies, tiklīdz ielādēsies septiņu dienu prognozes, sakārtojot Brašovu, Mierkureu Čuku, Sibiu, Sučavu un Baja Mari pēc nākamajā nedēļā gaidāmā svaigā sniega dziļuma."
   },
   "snow-russia": {
@@ -2116,7 +2116,7 @@
     "label": "Beļģija",
     "metaTitle": "Vētras Beļģijā — kur vējš pašlaik ir visstiprākais",
     "metaDesc": "Vējš Beļģijā kā mērījums, nevis prognoze: pašreizējais ātrums katrā sarindotajā pilsētā, no stiprākā līdz klusākajam, ar atjaunojumu ik stundu.",
-    "leadCity": "Sakārtotas pēc vēja ātruma, Beļģijas {count} pilsētas sākas ar {city} un {value} km/h. Vissmagākās brāzmas atnes cikloni, kas slīd lejup pa Ziemeļjūras dienvidiem; tālāk vējš skrien iekšzemē augšup pa Šeldu, un kailajā Augsto purvu plato tam nekas nestājas pretī. Ik stundu saraksts tiek veidots no jauna.",
+    "leadCity": "Beļģijas {count} pilsētu sarakstu pēc vēja ātruma atklāj {city} ar {value} km/h. Vissmagākās brāzmas atnes cikloni, kas slīd lejup pa Ziemeļjūras dienvidiem; tālāk vējš skrien iekšzemē augšup pa Šeldu, un kailajā Augsto purvu plato tam nekas nestājas pretī. Ik stundu saraksts tiek veidots no jauna.",
     "leadEmpty": "Šis reitings gaida pirmos vēja mērījumus. Kad tie pienāks, Ostende, Brige, Gente un Brisele ieņems savas vietas pēc vēja ātruma, un atklātā Ziemeļjūras piekraste parasti būs priekšā aizvējā esošajai iekšzemei."
   },
   "storm-brazil": {
@@ -2308,7 +2308,7 @@
     "label": "Ukraina",
     "metaTitle": "Vētras Ukrainā — kurās pilsētās vējš ir stiprākais",
     "metaDesc": "Vēja reitings Ukrainai tiešraidē: kurās pilsētās vējš ir visstiprākais, no Azovas piekrastes līdz Harkivas līdzenumam, ar vējainākajām saraksta augšgalā.",
-    "leadCity": "Vējš {value} km/h izvirza {city} Ukrainas vētras reitinga priekšgalā. Ceļā tam stājas maz kas: atklātā stepe, plašās Dņepras ūdenskrātuves un zemā Azovas jūras krastmala ļauj tam brīvi skriet, un rudens brāzmas sagāž ūdeni Azovas seklumos; {count} pilsētas, atjaunots reizi stundā.",
+    "leadCity": "Vējš {value} km/h izvirza pilsētu {city} Ukrainas vētras reitinga priekšgalā. Ceļā tam stājas maz kas: atklātā stepe, plašās Dņepras ūdenskrātuves un zemā Azovas jūras krastmala ļauj tam brīvi skriet, un rudens brāzmas sagāž ūdeni Azovas seklumos; {count} pilsētas, atjaunots reizi stundā.",
     "leadEmpty": "Vētras brāzmas Ukrainā skrien netraucēti pār atklāto stepi, pār Dņepras ūdenskrātuvēm un gar zemo Azovas jūras krastu. Tiklīdz anemometri sniegs datus, šī tabula sarindos Harkivu, Dņipro, Poltavu un Vinnicu pēc vēja ātruma."
   },
   "sunshine-hours-australia": {
@@ -2452,7 +2452,7 @@
     "label": "Austrālija",
     "metaTitle": "UV indekss Austrālijā — kur saule dedzina vissmagāk",
     "metaDesc": "UV reitings tiešraidē Austrālijai: kāpēc dienvidu vasaras saule rāda augstāk nekā Eiropas un kuras pilsētas stāv zem spēcīgākā starojuma.",
-    "leadCity": "Austrālijas asākais ultravioletais starojums šobrīd ir virs {city} — UV {value}. Šeit sakrājas trīs lietas: dienvidu vasara iekrīt tajās nedēļās, kad Zeme ir vistuvāk Saulei, ozona slānis virs šīs puslodes ir plānāks nekā virs Eiropas, un gaiss, kas nāk no iekšzemes, gandrīz nenes rūpniecisko dūmaku, kas staru izkliedētu. {count} augstākie rādījumi tiek pārkārtoti ik stundu.",
+    "leadCity": "Austrālijas asākais ultravioletais starojums šobrīd ir virs pilsētas {city} — UV {value}. Šeit sakrājas trīs lietas: dienvidu vasara iekrīt tajās nedēļās, kad Zeme ir vistuvāk Saulei, ozona slānis virs šīs puslodes ir plānāks nekā virs Eiropas, un gaiss, kas nāk no iekšzemes, gandrīz nenes rūpniecisko dūmaku, kas staru izkliedētu. {count} augstākie rādījumi tiek pārkārtoti ik stundu.",
     "leadEmpty": "Austrālija mēra savu sauli minūtēs līdz apdegumam, nevis saules stundās. Tiklīdz pienāks mērījumi, Darwin, Cairns, Brisbane, Perth, Alice Springs un pārējās tiks sakārtotas šeit pēc UV indeksa, sākot ar skarbāko."
   },
   "uv-index-bolivia": {
@@ -2492,7 +2492,7 @@
     "label": "Peru",
     "metaTitle": "UV indekss Peru — sjeras saule reitingā tiešraidē",
     "metaDesc": "UV reitings tiešraidē Peru: cik daudz smagāk saule strādā virs 3000 m nekā miglā tītajā piekrastē, pilsētu pa pilsētai, pārbaudīts ik stundu.",
-    "leadCity": "Peru spēcīgākais ultravioletais starojums šobrīd ir virs {city} — UV {value}. Valsts atrodas pietiekami tuvu ekvatoram, lai pusdienlaika saule ikvienā gada mēnesī stāvētu gandrīz vertikāli, un sjera atņem tam vēl trešdaļu atmosfēras: Kusko, Huljaka un Puno atrodas virs 3300 m plānā, sausā gaisā, un sniega lauki met starojumu atpakaļ augšup. Piekrastē vienīgais, kas tam ticami notrulina asmeni, ir garúa — stratu slānis, kas mēnešiem ilgi tur Limu pelēku. {count} augstākie rādījumi tiek pārkārtoti ik stundu.",
+    "leadCity": "Peru spēcīgākais ultravioletais starojums šobrīd ir virs pilsētas {city} — UV {value}. Valsts atrodas pietiekami tuvu ekvatoram, lai pusdienlaika saule ikvienā gada mēnesī stāvētu gandrīz vertikāli, un sjera atņem tam vēl trešdaļu atmosfēras: Kusko, Huljaka un Puno atrodas virs 3300 m plānā, sausā gaisā, un sniega lauki met starojumu atpakaļ augšup. Piekrastē vienīgais, kas tam ticami notrulina asmeni, ir garúa — stratu slānis, kas mēnešiem ilgi tur Limu pelēku. {count} augstākie rādījumi tiek pārkārtoti ik stundu.",
     "leadEmpty": "Peru ietilpst trīs dažādas saules: piekraste zem mākoņiem, sjera, kur beidzas gaiss, un Amazone austrumos. Tiklīdz pienāks mērījumi, Kusko, Huljaka, Puno, Arekipa, Huankajo, Lima un Ikitosa tiks sakārtotas šeit pēc UV indeksa, sākot ar spēcīgāko."
   },
   "uv-index-south-africa": {

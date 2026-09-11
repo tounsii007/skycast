@@ -228,7 +228,7 @@
     "label": "Islandia",
     "metaTitle": "Fala chłodu na Islandii — najzimniejsze punkty na żywo",
     "metaDesc": "Ranking chłodu na żywo dla Islandii: gdzie powietrze jest w tej chwili najzimniejsze, od niezamieszkanego wnętrza po wybrzeże, które łagodzi prąd morski, aktualizowany co godzinę.",
-    "leadCity": "Najzimniejsze powietrze Islandii leży teraz nad {city} — {value} °C. Islandia sięga 66° szerokości północnej i powinna być o wiele zimniejsza, niż jest: Prąd Irmingera utrzymuje wybrzeże nierozsądnie łagodne, więc prawdziwe zimno mieszka w głębi wyspy, z dala od wody. {count} punktów według temperatury.",
+    "leadCity": "Najzimniejsze powietrze Islandii leży teraz nad miejscowością {city} — {value} °C. Islandia sięga 66° szerokości północnej i powinna być o wiele zimniejsza, niż jest: Prąd Irmingera utrzymuje wybrzeże nierozsądnie łagodne, więc prawdziwe zimno mieszka w głębi wyspy, z dala od wody. {count} punktów według temperatury.",
     "leadEmpty": "Styczniowa średnia Reykjavíku jest łagodniejsza niż warszawska, a Warszawa leży dwanaście stopni szerokości dalej na południe — to dzieło oceanu. Z dala od wybrzeża rachunek wygląda zupełnie inaczej, a ranking pokaże o ile, gdy tylko spłyną pomiary."
   },
   "cold-snap-iran": {
@@ -428,7 +428,7 @@
     "label": "Chiny",
     "metaTitle": "Burze piaskowe w Chinach — gdzie pył jest najgęstszy, na żywo",
     "metaDesc": "Ranking pyłu pustynnego na żywo dla Chin: gdzie powietrze niesie najwięcej piasku, gdy wiosenne wiatry podnoszą Gobi, od Mongolii Wewnętrznej po Pekin, aktualizowany co godzinę.",
-    "leadCity": "Najgęstszy pył w Chinach wisi teraz nad {city}, przy {value} µg/m³. Wiosna to sezon burz piaskowych: chłodny front przechodzący nad Gobi i Takla Makan podrywa powierzchnię i niesie ją na wschód, a Pekin nieraz budził się w kwietniu pod pomarańczowym niebem. {count} miast według stężenia pyłu pustynnego.",
+    "leadCity": "Najgęstszy pył w Chinach wisi teraz nad miastem {city}, przy {value} µg/m³. Wiosna to sezon burz piaskowych: chłodny front przechodzący nad Gobi i Takla Makan podrywa powierzchnię i niesie ją na wschód, a Pekin nieraz budził się w kwietniu pod pomarańczowym niebem. {count} miast według stężenia pyłu pustynnego.",
     "leadEmpty": "Rankingowany jest tu sam piasek, a nie ogólne zanieczyszczenie — pole pyłu pustynnego CAMS, żeby wiosenna burza znad Gobi pojawiła się jako to, czym jest, zamiast rozpłynąć się w AQI. Liczby pojawią się razem z przebiegiem modelu."
   },
   "dust-storm-iran": {
@@ -572,7 +572,7 @@
     "label": "Indie",
     "metaTitle": "Mgła w Indiach — najmniejsza widzialność w tej chwili",
     "metaDesc": "Gdzie w Indiach zalega teraz mgła: ranking widzialności na żywo od Niziny Hindustańskiej po dolinę Brahmaputry, przeliczany co godzinę.",
-    "leadCity": "Widzialność spadła w {city} do {valueKm} km — najmniej w całych Indiach w tej chwili. Od grudnia do lutego inwersja przykrywa Nizinę Hindustańską i zatrzymuje chłodne, wilgotne powietrze, które dym i pył czynią nieprzeniknionym; najpierw stają pasy startowe Delhi i rozkład Northern Railway. Poniżej uszeregowano {count} najbardziej zamglonych miejsc, przeliczanych co godzinę.",
+    "leadCity": "Widzialność spadła w miejscowości {city} do {valueKm} km — najmniej w całych Indiach w tej chwili. Od grudnia do lutego inwersja przykrywa Nizinę Hindustańską i zatrzymuje chłodne, wilgotne powietrze, które dym i pył czynią nieprzeniknionym; najpierw stają pasy startowe Delhi i rozkład Northern Railway. Poniżej uszeregowano {count} najbardziej zamglonych miejsc, przeliczanych co godzinę.",
     "leadEmpty": "Czy najgęstsza mgła leży dziś nad równiną Pendżabu, czy sięgnęła już Biharu i Asamu? Gdy napłyną pomiary widzialności, ten ranking uszereguje Delhi, Lucknow, Kanpur, Patnę i Amritsar, od najbardziej zamglonego."
   },
   "fog-italy": {
@@ -588,7 +588,7 @@
     "label": "Namibia",
     "metaTitle": "Mgła w Namibii — najmniejsza widzialność w tej chwili",
     "metaDesc": "Gdzie w Namibii zalega teraz mgła: ranking widzialności na żywo od Zatoki Wielorybiej po Wybrzeże Szkieletowe, przeliczany co godzinę.",
-    "leadCity": "Widzialność spadła w {city} do {valueKm} km — najmniej w całej Namibii w tej chwili. Zimny Prąd Benguelski chłodzi powietrze nad Namibem, aż para się skrapla, a powstała ława mgły wchodzi nocą dziesiątki kilometrów w głąb lądu; to jedyna woda, na jaką wydmy mogą liczyć, i powód, dla którego tutejsze chrząszcze piją z własnych grzbietów. Poniżej uszeregowano {count} najbardziej zamglonych miejsc, przeliczanych co godzinę.",
+    "leadCity": "Widzialność spadła w miejscowości {city} do {valueKm} km — najmniej w całej Namibii w tej chwili. Zimny Prąd Benguelski chłodzi powietrze nad Namibem, aż para się skrapla, a powstała ława mgły wchodzi nocą dziesiątki kilometrów w głąb lądu; to jedyna woda, na jaką wydmy mogą liczyć, i powód, dla którego tutejsze chrząszcze piją z własnych grzbietów. Poniżej uszeregowano {count} najbardziej zamglonych miejsc, przeliczanych co godzinę.",
     "leadEmpty": "Czy mgła trzyma się dziś wybrzeża pod Walvis Bay i Swakopmund, czy weszła w głąb lądu nad wydmy? Gdy napłyną pomiary widzialności, ten ranking uszereguje Walvis Bay, Swakopmund, Lüderitz, Henties Bay i Windhuk, od najbardziej zamglonego."
   },
   "fog-peru": {
@@ -596,7 +596,7 @@
     "label": "Peru",
     "metaTitle": "Mgła w Peru — najmniejsza widzialność w tej chwili",
     "metaDesc": "Gdzie w Peru zalega teraz mgła: ranking widzialności na żywo od Limy po pustynię na północy, przeliczany co godzinę.",
-    "leadCity": "Widzialność spadła w {city} do {valueKm} km — najmniej w całym Peru w tej chwili. Od maja do listopada zimny Prąd Humboldta trzyma nad wybrzeżem pokrywę stratusów: to garúa, która na wiele miesięcy szarzy Limę i podlewa wzgórza lomas, choć deszcz właściwie nie pada. Poniżej uszeregowano {count} najbardziej zamglonych miejsc, przeliczanych co godzinę.",
+    "leadCity": "Widzialność spadła w miejscowości {city} do {valueKm} km — najmniej w całym Peru w tej chwili. Od maja do listopada zimny Prąd Humboldta trzyma nad wybrzeżem pokrywę stratusów: to garúa, która na wiele miesięcy szarzy Limę i podlewa wzgórza lomas, choć deszcz właściwie nie pada. Poniżej uszeregowano {count} najbardziej zamglonych miejsc, przeliczanych co godzinę.",
     "leadEmpty": "Czy garúa leży dziś nad Limą, czy przesunęła się na północ ku Trujillo i Chiclayo? Gdy napłyną pomiary widzialności, ten ranking uszereguje Limę, Callao, Trujillo, Chimbote i Ikę, od najbardziej zamglonego."
   },
   "fog-uae": {
@@ -604,7 +604,7 @@
     "label": "Zjednoczone Emiraty Arabskie",
     "metaTitle": "Mgła w Emiratach — najmniejsza widzialność w tej chwili",
     "metaDesc": "Gdzie w Emiratach zalega teraz mgła: ranking widzialności na żywo od wybrzeża Zatoki po Al Ajn i głąb kraju, przeliczany co godzinę.",
-    "leadCity": "Widzialność spadła w {city} do {valueKm} km — najmniej w całych Emiratach w tej chwili. Powietrze, które w dzień nasyca się wilgocią nad Zatoką, po północy szybko wychładza się nad pustynią, a od października do marca powstająca z tego mgła potrafi zamknąć Sheikh Zayed Road i unieruchomić pasy startowe Abu Zabi oraz Dubaju, dopóki nie wypali jej słońce. Poniżej uszeregowano {count} najbardziej zamglonych miejsc, przeliczanych co godzinę.",
+    "leadCity": "Widzialność spadła w miejscowości {city} do {valueKm} km — najmniej w całych Emiratach w tej chwili. Powietrze, które w dzień nasyca się wilgocią nad Zatoką, po północy szybko wychładza się nad pustynią, a od października do marca powstająca z tego mgła potrafi zamknąć Sheikh Zayed Road i unieruchomić pasy startowe Abu Zabi oraz Dubaju, dopóki nie wypali jej słońce. Poniżej uszeregowano {count} najbardziej zamglonych miejsc, przeliczanych co godzinę.",
     "leadEmpty": "Czy mgła dosięgnie dziś rano miast wybrzeża, czy utrzyma się w głębi kraju wokół Al Ajn? Gdy napłyną pomiary widzialności, ten ranking uszereguje Abu Zabi, Dubaj, Szardżę, Al Ajn i Ras al-Chajma, od najbardziej zamglonego."
   },
   "fog-uk": {
@@ -652,7 +652,7 @@
     "label": "Norwegia",
     "metaTitle": "Mróz w Norwegii — najzimniejsze noce na żywo",
     "metaDesc": "Ranking mrozu na żywo dla Norwegii: gdzie nocne minimum spada najniżej, od śródlądowych dolin, w których zbiera się zimne powietrze, po wysoczyzny północy, aktualizowany co godzinę.",
-    "leadCity": "Najtęższy mróz w Norwegii tej nocy jest w {city}, gdzie minimum sięga {value} °C. Zimne powietrze jest ciężkie, a Norwegia zbudowana jest z dolin: w pogodną, bezwietrzną noc spływa po zboczach i osiada na dnie — dlatego rekordy stoją w głębi lądu, a nigdy na wybrzeżu. {count} miejscowości według nocnego minimum.",
+    "leadCity": "Najtęższy mróz w Norwegii tej nocy jest w miejscowości {city}, gdzie minimum sięga {value} °C. Zimne powietrze jest ciężkie, a Norwegia zbudowana jest z dolin: w pogodną, bezwietrzną noc spływa po zboczach i osiada na dnie — dlatego rekordy stoją w głębi lądu, a nigdy na wybrzeżu. {count} miejscowości według nocnego minimum.",
     "leadEmpty": "Norweski rekord zimna, −51,4 °C, padł w Karasjok w Nowy Rok 1886 dokładnie w ten sposób — pogodna noc, bezwietrznie i dno doliny, w którym chłód mógł się zebrać. Nocne minima zostaną uszeregowane, gdy tylko spłyną prognozy."
   },
   "frost-spain": {
@@ -1492,7 +1492,7 @@
     "label": "Chiny",
     "metaTitle": "Ulewy w Chinach — najbardziej mokre miasta na żywo",
     "metaDesc": "Ranking opadów na żywo dla Chin: gdzie najbliższe dwie godziny przyniosą najwięcej deszczu, od dorzecza Jangcy pod frontem meiyu po południowe wybrzeże, aktualizowany co godzinę.",
-    "leadCity": "Najsilniejszy deszcz w Chinach pada teraz nad {city} — {value} mm w ciągu dwóch godzin. Od czerwca front meiyu zatrzymuje się nad Jangcy: pas deszczu, który potrafi tygodniami leżeć nad tymi samymi prowincjami, i dlatego najgorsze powodzie w kraju to historia letnia. {count} miast, przestawianych co godzinę.",
+    "leadCity": "Najsilniejszy deszcz w Chinach pada teraz nad miastem {city} — {value} mm w ciągu dwóch godzin. Od czerwca front meiyu zatrzymuje się nad Jangcy: pas deszczu, który potrafi tygodniami leżeć nad tymi samymi prowincjami, i dlatego najgorsze powodzie w kraju to historia letnia. {count} miast, przestawianych co godzinę.",
     "leadEmpty": "Front śliwkowych deszczów parkuje co czerwiec wzdłuż Jangcy i prawie się nie rusza, podczas gdy daleki południe jest już w sezonie tajfunów. Gdy tylko pojawi się prognoza krótkoterminowa, ranking ustawi Szanghaj, Wuhan, Chongqing, Kanton i resztę według milimetrów."
   },
   "heavy-rain-colombia": {
@@ -1556,7 +1556,7 @@
     "label": "Islandia",
     "metaTitle": "Ulewy na Islandii — najbardziej mokre punkty na żywo",
     "metaDesc": "Ranking opadów na żywo dla Islandii: gdzie najbliższe dwie godziny przyniosą najwięcej deszczu, od południowego wybrzeża pod czapami lodowymi po suchszą północ, aktualizowany co godzinę.",
-    "leadCity": "Najmocniej pada teraz przy {city} na Islandii — {value} mm w ciągu dwóch godzin. Południowe wybrzeże przechwytuje niemal wszystko: powietrze atlantyckie wchodzi prosto w Mýrdalsjökull i Vatnajökull i gubi wodę przy wznoszeniu, co zostawia północ w cieniu opadowym za nimi. {count} punktów, odświeżanych co godzinę.",
+    "leadCity": "Najmocniej pada teraz w pobliżu miejscowości {city} na Islandii — {value} mm w ciągu dwóch godzin. Południowe wybrzeże przechwytuje niemal wszystko: powietrze atlantyckie wchodzi prosto w Mýrdalsjökull i Vatnajökull i gubi wodę przy wznoszeniu, co zostawia północ w cieniu opadowym za nimi. {count} punktów, odświeżanych co godzinę.",
     "leadEmpty": "Vík í Mýrdal dostaje grubo ponad 2000 mm rocznie, podczas gdy Akureyri, kilkaset kilometrów dalej na północ za czapami lodowymi, łapie ułamek tego. Gdy tylko pojawi się prognoza krótkoterminowa, ranking pokaże dzisiejszy podział."
   },
   "heavy-rain-india": {
@@ -1676,7 +1676,7 @@
     "label": "Szwecja",
     "metaTitle": "Ulewy w Szwecji — najbardziej mokre miejscowości na żywo",
     "metaDesc": "Ranking opadów na żywo dla Szwecji: gdzie najbliższe dwie godziny przyniosą najwięcej deszczu, od stojącej burzy letniej w głębi kraju po atlantyckie fronty na zachodnim wybrzeżu, aktualizowany co godzinę.",
-    "leadCity": "Prognoza krótkoterminowa kładzie najmocniejszy deszcz Szwecji na {city}: {value} mm w ciągu dwóch godzin. Najgorszy szwedzki deszcz to nie ten frontowy, który moczy zachodnie wybrzeże przez cały dzień — to letnia burza, która przestaje się przesuwać nad jedną miejscowością, jak przekonało się Gävle w sierpniu 2021 z ponad 160 mm w ciągu nocy. {count} miejscowości, przestawianych co godzinę.",
+    "leadCity": "Prognoza krótkoterminowa kładzie najmocniejszy deszcz Szwecji na miejscowość {city}: {value} mm w ciągu dwóch godzin. Najgorszy szwedzki deszcz to nie ten frontowy, który moczy zachodnie wybrzeże przez cały dzień — to letnia burza, która przestaje się przesuwać nad jedną miejscowością, jak przekonało się Gävle w sierpniu 2021 z ponad 160 mm w ciągu nocy. {count} miejscowości, przestawianych co godzinę.",
     "leadEmpty": "Stojąca burza potrafi wylać na jedną szwedzką miejscowość miesięczny opad, podczas gdy sąsiednia zostaje sucha — dlatego ranking idzie miejscowość po miejscowości, a nie po prowincjach. Liczby pojawią się razem z prognozą."
   },
   "heavy-rain-taiwan": {
@@ -1828,7 +1828,7 @@
     "label": "Finlandia",
     "metaTitle": "Pyłki w Finlandii — gdzie brzoza osiąga szczyt",
     "metaDesc": "Ranking pyłków na żywo dla Finlandii: krótki i ostry sezon północny oraz ładunki nadciągające z południowego wschodu, aktualizowany co godzinę.",
-    "leadCity": "Najcięższy pyłek w Finlandii wisi teraz nad {city}, przy {value} ziaren/m³. Północny sezon zaczyna się późno, a potem się ściska: gdy roztopy przejdą, olsza i brzoza potrafią pójść od zera do szczytu w ciągu kilku dni, bez tego długiego, łagodnego narastania, które dalej na południe daje czas na przygotowanie. Transport na duże odległości waży tu więcej niż niemal gdziekolwiek — napływ z południa potrafi przynieść pyłek brzozy znad krajów bałtyckich albo z Rosji na wiele dni przed tym, nim fińskie drzewa w ogóle się otworzą. {count} najwyższych wyników jest odświeżanych co godzinę.",
+    "leadCity": "Najcięższy pyłek w Finlandii wisi teraz nad miastem {city}, przy {value} ziaren/m³. Północny sezon zaczyna się późno, a potem się ściska: gdy roztopy przejdą, olsza i brzoza potrafią pójść od zera do szczytu w ciągu kilku dni, bez tego długiego, łagodnego narastania, które dalej na południe daje czas na przygotowanie. Transport na duże odległości waży tu więcej niż niemal gdziekolwiek — napływ z południa potrafi przynieść pyłek brzozy znad krajów bałtyckich albo z Rosji na wiele dni przed tym, nim fińskie drzewa w ogóle się otworzą. {count} najwyższych wyników jest odświeżanych co godzinę.",
     "leadEmpty": "Krótka północna wiosna daje Finlandii krótki i ostry sezon pyłkowy — a w niektórych latach przychodzi on z wiatrem, zanim własne drzewa kraju będą gotowe. Gdy tylko napłyną pomiary, Helsinki, Espoo, Tampere, Turku, Jyväskylä, Kuopio i Oulu zostaną tu uszeregowane od największego obciążenia w dół."
   },
   "pollen-france": {
@@ -1868,7 +1868,7 @@
     "label": "Polska",
     "metaTitle": "Pyłki w Polsce — najwyższe stężenia miasto po mieście",
     "metaDesc": "Ranking pyłków na żywo dla Polski: brzoza, trawy i kontynentalny wiatr, który dokłada do jednego i drugiego, miasto po mieście, aktualizowany co godzinę.",
-    "leadCity": "Najcięższy pyłek w Polsce wisi teraz nad {city}, przy {value} ziaren/m³. To sezon nizinny i idzie szybko: leszczyna i olsza otwierają się w lutym, brzoza bierze cały kraj w ciągu dwóch tygodni kwietnia, a trawy trzymają Mazowsze i Wielkopolskę do końca czerwca. Ponieważ na wschodzie nic nie stoi na drodze, napływ kontynentalny potrafi położyć pyłek brzozy przyniesiony zza granicy na to, co i tak uwalniają miejscowe drzewa. {count} najwyższych wyników jest odświeżanych co godzinę.",
+    "leadCity": "Najcięższy pyłek w Polsce wisi teraz nad miastem {city}, przy {value} ziaren/m³. To sezon nizinny i idzie szybko: leszczyna i olsza otwierają się w lutym, brzoza bierze cały kraj w ciągu dwóch tygodni kwietnia, a trawy trzymają Mazowsze i Wielkopolskę do końca czerwca. Ponieważ na wschodzie nic nie stoi na drodze, napływ kontynentalny potrafi położyć pyłek brzozy przyniesiony zza granicy na to, co i tak uwalniają miejscowe drzewa. {count} najwyższych wyników jest odświeżanych co godzinę.",
     "leadEmpty": "Polska wiosna przychodzi zrywem, a brzoza przychodzi razem z nią. Gdy tylko napłyną pomiary, Warszawa, Kraków, Łódź, Wrocław, Poznań, Gdańsk i Lublin zostaną tu uszeregowane od największego obciążenia pyłkowego w dół."
   },
   "pollen-sweden": {
@@ -1996,7 +1996,7 @@
     "label": "Dania",
     "metaTitle": "Śnieg w Danii — najbardziej ośnieżone miejscowości na żywo",
     "metaDesc": "Ranking śniegu na żywo dla Danii: gdzie sypie najwięcej świeżego śniegu, od Bornholmu na środku Bałtyku po otwarte pola Jutlandii, aktualizowany co godzinę.",
-    "leadCity": "Największa część świeżego śniegu w Danii sypie na {city} — {value} cm w nadchodzącym tygodniu. Na otwartych duńskich polach grubość to tylko połowa sprawy, bo bez osłony wiatr odbudowuje zaspy mniej więcej tak szybko, jak pługi je usuwają. {count} miejscowości według opadu śniegu.",
+    "leadCity": "Największa część świeżego śniegu w Danii sypie na miejscowość {city} — {value} cm w nadchodzącym tygodniu. Na otwartych duńskich polach grubość to tylko połowa sprawy, bo bez osłony wiatr odbudowuje zaspy mniej więcej tak szybko, jak pługi je usuwają. {count} miejscowości według opadu śniegu.",
     "leadEmpty": "Bornholm leży dostatecznie daleko na Bałtyku, by dostać pełną siłę śniegu ze wschodu — na początku 2010 zaspy odcięły wyspę na wiele dni — podczas gdy Jutlandia dostaje zwykle łagodniejszą wersję atlantycką. Sumy uszeregują miejscowości, gdy tylko spłyną."
   },
   "snow-finland": {
@@ -2012,7 +2012,7 @@
     "label": "Islandia",
     "metaTitle": "Śnieg na Islandii — najbardziej ośnieżone punkty na żywo",
     "metaDesc": "Ranking śniegu na żywo dla Islandii: gdzie sypie najwięcej świeżego śniegu, od półwyspu Tröllaskagi na północy po przełęcze górskie, aktualizowany co godzinę.",
-    "leadCity": "Najmocniejszy opad śniegu na Islandii jest przy {city} — {value} cm w nadchodzącym tygodniu. Północ bierze prawie wszystko: fiordy Tröllaskagi trzymają śnieg aż do lata, podczas gdy Reykjavík na łagodnym południowo-zachodnim wybrzeżu spędza zimę między deszczem a breją. {count} punktów według opadu śniegu.",
+    "leadCity": "Najmocniejszy opad śniegu na Islandii jest w pobliżu miejscowości {city} — {value} cm w nadchodzącym tygodniu. Północ bierze prawie wszystko: fiordy Tröllaskagi trzymają śnieg aż do lata, podczas gdy Reykjavík na łagodnym południowo-zachodnim wybrzeżu spędza zimę między deszczem a breją. {count} punktów według opadu śniegu.",
     "leadEmpty": "Na Islandii pytanie rzadko brzmi, jak głęboki jest śnieg, tylko którą drogę zamyka — Öxnadalsheiði i przełęcze północy zamykają się przy opadzie, którego stolica ledwie by zauważyła. Sumy uszeregują punkty, gdy tylko spłyną."
   },
   "snow-japan": {
@@ -2132,7 +2132,7 @@
     "label": "Chiny",
     "metaTitle": "Tajfuny i wichury w Chinach — najbardziej wietrzne miasta na żywo",
     "metaDesc": "Ranking wiatru na żywo dla Chin: które miasta dostają najmocniejszy wiatr, gdy tajfuny wychodzą na ląd na południowo-wschodnim wybrzeżu, od Hainanu po deltę Jangcy, aktualizowany co godzinę.",
-    "leadCity": "Najmocniej wieje w Chinach w tej chwili w {city} — {value} km/h. W przeciętnym roku południowo-wschodnie wybrzeże przyjmuje siedem lub osiem tajfunów wchodzących na ląd, a ciepła woda, która je karmi, ciągnie się od Hainanu aż po deltę Jangcy. {count} miast, uszeregowanych według prędkości wiatru.",
+    "leadCity": "Najmocniej wieje w Chinach w tej chwili w mieście {city} — {value} km/h. W przeciętnym roku południowo-wschodnie wybrzeże przyjmuje siedem lub osiem tajfunów wchodzących na ląd, a ciepła woda, która je karmi, ciągnie się od Hainanu aż po deltę Jangcy. {count} miast, uszeregowanych według prędkości wiatru.",
     "leadEmpty": "Guangdong, Fujian i Zhejiang są otwarte na Pacyfik i przyjmują większość tego, co przynosi sezon; Hainan leży najdalej w nim. Pomiary uszeregują je według prędkości wiatru, gdy tylko spłyną."
   },
   "storm-cuba": {
@@ -2156,7 +2156,7 @@
     "label": "Dania",
     "metaTitle": "Wichura w Danii — najbardziej wietrzne miejscowości na żywo",
     "metaDesc": "Ranking wiatru na żywo dla Danii: gdzie wieje najmocniej, gdy niże przechodzą nad Morzem Północnym, od wydm Jutlandii po Sund, aktualizowany co godzinę.",
-    "leadCity": "Najmocniej wieje w Danii w tej chwili w {city} — {value} km/h. Na tym wybrzeżu nic nie przerywa rozbiegu fali: niż nad Morzem Północnym uderza w jutlandzkie wydmy czołowo i bez przeszkód idzie dalej aż po Sund. {count} miejscowości, przestawianych co godzinę.",
+    "leadCity": "Najmocniej wieje w Danii w tej chwili w miejscowości {city} — {value} km/h. Na tym wybrzeżu nic nie przerywa rozbiegu fali: niż nad Morzem Północnym uderza w jutlandzkie wydmy czołowo i bez przeszkód idzie dalej aż po Sund. {count} miejscowości, przestawianych co godzinę.",
     "leadEmpty": "Skagen, gdzie Skagerrak spotyka się z Kattegatem, zwykle wygrywa duńską wichurę, ale wiatr z zachodu dociera najpierw do Esbjerg i Hvide Sande. Gdy tylko spłyną pomiary, ranking ustawi je według prędkości wiatru."
   },
   "storm-dominican-republic": {
@@ -2452,7 +2452,7 @@
     "label": "Australia",
     "metaTitle": "Indeks UV w Australii — gdzie słońce pali najmocniej",
     "metaDesc": "Ranking UV na żywo dla Australii: dlaczego słońce australnego lata mierzy wyżej niż europejskie i które miasta stoją pod najsilniejszym promieniowaniem.",
-    "leadCity": "Najostrzejszy ultrafiolet Australii stoi w tej chwili nad {city}, UV {value}. Nakładają się tu trzy rzeczy: australne lato przypada na tygodnie, w których Ziemia jest najbliżej Słońca, kolumna ozonu nad tą półkulą jest cieńsza niż ta nad Europą, a powietrze napływające z interioru niemal nie niesie przemysłowej mgiełki, która mogłaby rozproszyć wiązkę. {count} najwyższych odczytów jest sortowanych na nowo co godzinę.",
+    "leadCity": "Najostrzejszy ultrafiolet Australii stoi w tej chwili nad miastem {city}, UV {value}. Nakładają się tu trzy rzeczy: australne lato przypada na tygodnie, w których Ziemia jest najbliżej Słońca, kolumna ozonu nad tą półkulą jest cieńsza niż ta nad Europą, a powietrze napływające z interioru niemal nie niesie przemysłowej mgiełki, która mogłaby rozproszyć wiązkę. {count} najwyższych odczytów jest sortowanych na nowo co godzinę.",
     "leadEmpty": "Australia mierzy swoje słońce w minutach do poparzenia, a nie w godzinach usłonecznienia. Gdy tylko napłyną odczyty, Darwin, Cairns, Brisbane, Perth, Alice Springs i reszta zostaną tu uszeregowane według indeksu UV, od najostrzejszego."
   },
   "uv-index-bolivia": {
@@ -2564,7 +2564,7 @@
     "label": "Szwecja",
     "metaTitle": "Odczuwalna temperatura w Szwecji — najzimniejsze wartości na żywo",
     "metaDesc": "Ranking odczuwalnej temperatury na żywo dla Szwecji: gdzie jest najzimniej, gdy doliczy się wiatr, od wnętrza Norrlandu po otwarte wybrzeże Zatoki Botnickiej, aktualizowany co godzinę.",
-    "leadCity": "Najzimniej odczuwalnie jest w Szwecji w tej chwili w {city} — {value} °C z doliczonym wiatrem. Niskie liczby daje wnętrze Norrlandu, ale to otwarte wybrzeże Zatoki Botnickiej zamienia dzień po prostu zimny w taki, w którym nie da się stać w miejscu. {count} miejscowości według odczuwalnej.",
+    "leadCity": "Najzimniej odczuwalnie jest w Szwecji w tej chwili w miejscowości {city} — {value} °C z doliczonym wiatrem. Niskie liczby daje wnętrze Norrlandu, ale to otwarte wybrzeże Zatoki Botnickiej zamienia dzień po prostu zimny w taki, w którym nie da się stać w miejscu. {count} miejscowości według odczuwalnej.",
     "leadEmpty": "Szwedzka zima ma dwie zupełnie różne twarze: suche, bezwietrzne i bardzo głębokie zimno wnętrza kraju oraz wiatr znad Zatoki Botnickiej, przez który łagodniejszy pomiar wydaje się o wiele gorszy. Ten ranking mierzy to drugie, gdy tylko wiatr i temperatura spłyną razem."
   },
   "wind-chill-ukraine": {

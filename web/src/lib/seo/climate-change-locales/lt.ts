@@ -30,7 +30,7 @@ export const lt: ClimateChangeDict = {
     summary: "Skaičiai lygina 2031–2050 m. laikotarpį su 1991–2020 m. PMO baziniu laikotarpiu, naudojant {models} detalizuotų CMIP6 klimato modelių ansamblį. Projekcijos apibūdina tikėtiną amžiaus vidurio klimatą, o ne konkrečių metų prognozę.",
     readMore: "Visa metodika",
   },
-  explore: { title: "Susipažinkite su {city}", currentClimate: "Dabartinis klimatas ir rekordai", forecast: "Orų prognozė", bestTime: "Geriausias laikas apsilankyti" },
+  explore: { title: "Susipažinkite su miestu {city}", currentClimate: "Dabartinis klimatas ir rekordai", forecast: "Orų prognozė", bestTime: "Geriausias laikas apsilankyti" },
   footer: {
     sources: "Projekcijos iš {models} detalizuotų CMIP6 klimato modelių ansamblio · Duomenys: Open-Meteo klimato API (HighResMIP / CMIP6)",
     computed: "apskaičiuota {when}",
