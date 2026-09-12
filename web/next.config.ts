@@ -101,6 +101,9 @@ const AD_FRAME_SRC = [
 ];
 const AD_CONNECT_SRC = [
   "https://fundingchoicesmessages.google.com", // CMP config + consent-state requests
+  // AdSense's client-side performance beacon ("csi_pagead"). Refused on every ad page once the
+  // CMP could load (console, 12.09.2026) — harmless to the ad itself, but a CSP error per view.
+  "https://csi.gstatic.com",
   "https://pagead2.googlesyndication.com",
   "https://googleads.g.doubleclick.net",
   "https://tpc.googlesyndication.com",

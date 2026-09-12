@@ -38,7 +38,7 @@ function PeakChip({ href, cc, name, meta }: { href: string; cc: string; name: st
       href={href}
       className="group chip-lead"
     >
-      <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-veil-strong transition group-hover:ring-brand/30">
+      <span className="flag-dot transition group-hover:ring-brand/30">
         <Flag code={cc} />
       </span>
       <span className="font-medium">{name}</span>
@@ -120,7 +120,7 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
             <div className="flex flex-wrap gap-2 suggest-row">
               {countries.map((c) => (
                 <Link key={c.slug} href={`${prefix}/mountains/country/${c.slug}`} className="group chip-lead">
-                  <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-veil-strong"><Flag code={c.cc} /></span>
+                  <span className="flag-dot"><Flag code={c.cc} /></span>
                   {c.label} <span className="text-ink-dim">{fmtNum(c.count, bcp)}</span>
                 </Link>
               ))}

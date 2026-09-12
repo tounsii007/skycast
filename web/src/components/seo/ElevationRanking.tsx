@@ -29,7 +29,7 @@ export function ElevationRanking({ rows, max, ariaLabel }: { rows: PeakRow[]; ma
         <li key={r.href}>
           <Link href={r.href} className="group flex items-center gap-2.5 rounded-lg px-1.5 py-1.5 transition hover:bg-veil">
             <span className="w-4 shrink-0 text-center text-[11px] tnum text-ink-dim">{r.rankLabel}</span>
-            <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-veil-strong"><Flag code={r.cc} /></span>
+            <span className="flag-dot"><Flag code={r.cc} /></span>
             <span className="w-24 shrink-0 truncate text-sm text-ink group-hover:text-brand sm:w-36">{r.name}</span>
             <span className="relative h-4 flex-1 overflow-hidden rounded-full bg-veil-strong">
               <motion.span

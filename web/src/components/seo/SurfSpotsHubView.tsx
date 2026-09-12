@@ -104,7 +104,7 @@ export function SurfSpotsHubView({ lang }: { lang: PageLang }) {
               <div className="flex flex-wrap gap-2 suggest-row">
                 {countries.map((c) => (
                   <Link key={c.slug} href={`${prefix}${HUB_PATH}/country/${c.slug}`} className="group chip-lead">
-                    <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-veil-strong"><Flag code={c.cc} /></span>
+                    <span className="flag-dot"><Flag code={c.cc} /></span>
                     {c.label} <span className="text-ink-dim">{c.count}</span>
                   </Link>
                 ))}

@@ -7,6 +7,7 @@
 import { Fragment, useMemo, useState } from "react";
 import Link from "next/link";
 import { m as motion, useReducedMotion, type Variants } from "framer-motion";
+import { SpriteIcon, CALENDAR_DAYS_ID, MUSIC_ID } from "@/components/ui/SpriteIcon";
 import { CalendarDays, PartyPopper, Music, TreePine, Sparkles, Snowflake, Flag, Bike, Footprints, Trophy, Waves, Flame, Flower2, Drama, Goal, Search } from "lucide-react";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { useLocale, localeTag } from "@/lib/i18n";
@@ -281,21 +282,27 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
       <motion.li key={c.slug} variants={item}>
         <Link
           href={`${langPrefix}/event-weather/${c.slug}`}
-          className="group flex h-full items-center gap-3 overflow-hidden rounded-2xl glass py-3.5 pl-0 pr-4 transition hover:ring-1 hover:ring-brand/30"
+          // Short utility classes and sprite icons: this card repeats 722 times, and its long class
+          // strings plus two inline lucide SVGs were a third of the page (see globals.css / SpriteIcon).
+          className="group event-card"
         >
           {/* Accent bar + themed icon chip */}
           <span className="h-full w-1 shrink-0 self-stretch" style={{ backgroundColor: ui.accent }} aria-hidden="true" />
           <span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ backgroundColor: `${ui.accent}22` }} aria-hidden="true">
-            <ui.Icon className="size-5" style={{ color: ui.accent }} />
+            {c.theme === "music" ? (
+              <SpriteIcon id={MUSIC_ID} className="size-5" style={{ color: ui.accent }} />
+            ) : (
+              <ui.Icon className="size-5" style={{ color: ui.accent }} />
+            )}
           </span>
           <div className="min-w-0 flex-1">
             <div className="truncate text-sm font-semibold text-ink">{/\b\d{4}\b/.test(c.name) ? c.name : `${c.name} ${c.year}`}</div>
-            <div className="mt-0.5 flex items-center gap-1.5 text-xs text-ink-dim">
-              <CalendarDays className="size-3.5 shrink-0 text-brand" aria-hidden="true" />
+            <div className="event-meta">
+              <SpriteIcon id={CALENDAR_DAYS_ID} className="size-3.5 text-brand" />
               <span suppressHydrationWarning className="truncate">{dateLabel(c)} · {localizedCity(c.city, code)}, {localizedCountry(c.countryCode, code, c.country)}</span>
             </div>
           </div>
-          <span className="shrink-0 rounded-full bg-brand/15 px-2.5 py-1 text-[11px] font-semibold text-brand">{badge(c)}</span>
+          <span className="event-badge">{badge(c)}</span>
         </Link>
       </motion.li>
     );

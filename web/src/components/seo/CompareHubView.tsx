@@ -142,7 +142,7 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
               {g.pairs.map((p) => (
                 <Link key={p.slug} href={localePath(`/weather-compare/${p.slug}`, code)} className="group chip-icon">
                   {localizedCity(p.a, code)} <span className="text-ink-dim">vs</span> {localizedCity(p.b, code)}
-                  <HoverArrow className="size-3 text-ink-dim opacity-0 transition group-hover:opacity-100" />
+                  <HoverArrow className="hover-arrow" />
                 </Link>
               ))}
             </div>

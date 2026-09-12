@@ -950,6 +950,40 @@ button:is(.chip, .chip-icon, .chip-lead):focus-visible {
    Three shapes, deliberately standalone rather than composed: each is complete,
    so no call site depends on which utility Tailwind emits first. Sizes that are
    genuinely different (text-sm/text-[13px] rows) keep their own classes. */
+/* ── Hundredfold repeats, one class each ──────────────────────────────────────────────────────
+   These class strings were written out on every row of the big hubs and dominated their HTML
+   (measured on the dev build, 12.09.2026): /beach-weather carried the 150-character link-chip
+   string 2.405 times (~350 KB) plus 2.405 hover-arrow strings, /mountains the flag-dot string
+   1.722 times, /event-weather six card strings 722 times each. The string also rides into the
+   RSC payload, so every byte counted twice. One short class per shape; the looks are unchanged. */
+@utility link-chip {
+  @apply inset-surface flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] text-ink-soft transition duration-200;
+  &:hover {
+    @apply -translate-y-0.5 bg-veil text-ink ring-1 ring-brand/30;
+  }
+}
+@utility hover-arrow {
+  @apply size-3 text-ink-dim opacity-0 transition;
+  :where(.group):hover & {
+    opacity: 1;
+  }
+}
+@utility flag-dot {
+  @apply grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-veil-strong;
+}
+@utility event-card {
+  @apply flex h-full items-center gap-3 overflow-hidden rounded-2xl glass py-3.5 ps-0 pe-4 transition;
+  &:hover {
+    @apply ring-1 ring-brand/30;
+  }
+}
+@utility event-meta {
+  @apply mt-0.5 flex items-center gap-1.5 text-xs text-ink-dim;
+}
+@utility event-badge {
+  @apply shrink-0 rounded-full bg-brand/15 px-2.5 py-1 text-[11px] font-semibold text-brand;
+}
+
 @utility chip {
   display: inline-block;
   background: var(--color-panel-inset);
