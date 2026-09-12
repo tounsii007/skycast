@@ -7,6 +7,7 @@ import { MA } from "@/lib/warnings/sources/meteoalarm";
 import { getCountryWarningsCached } from "@/lib/seo/severe-country-server";
 import { severeStr, hasSevereLocale } from "@/lib/seo/severe-locales";
 import type { Severity } from "@/lib/warnings/types";
+import { localizeWarning } from "@/lib/warn-i18n";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
@@ -85,7 +86,10 @@ export async function CountryWarningsView({ slug, lang }: { slug: string; lang: 
   const boardCounts = presentSev.map((sev) => ({ key: sev, label: SEV_LABEL[sev], color: SEV_COLOR[sev], n: bySev[sev].length, nLabel: num(bySev[sev].length) }));
   const boardGroups = presentSev.map((sev) => ({
     key: sev, label: SEV_LABEL[sev], color: SEV_COLOR[sev], countLabel: num(bySev[sev].length),
-    items: bySev[sev].map((w) => ({ id: w.id, icon: w.icon, title: w.title, area: w.area })),
+    // localizeWarning, not the feed title: Meteoalarm writes English ("Yellow Wind Warning"), and
+    // /de/severe-weather/germany showed exactly that (check of 13.09.2026). "<kind> · <level>" in
+    // the page language; unknown kinds keep the feed title.
+    items: bySev[sev].map((w) => ({ id: w.id, icon: w.icon, title: localizeWarning(w, lang).title, area: w.area })),
   }));
 
   return (
