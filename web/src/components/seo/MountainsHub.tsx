@@ -21,6 +21,7 @@ import { nationalPeaks, highestMountains, mountainsByContinentGroups } from "@/l
 import { regionHubLinks } from "@/lib/seo/mountains-region";
 import { localizedMountainName } from "@/lib/seo/mountains-l10n";
 import { MOUNTAIN_COUNT } from "@/lib/mountains-data";
+import { SuggestRow } from "@/components/ui/SuggestRow";
 
 const CONTINENT_KEY: Record<string, string> = {
   Europe: "europe", Asia: "asia", "North America": "northAmerica", "South America": "southAmerica",
@@ -92,22 +93,22 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
           <section className="rounded-3xl glass p-5">
             <SectionHead title={p("regionExplore")} />
             <p className="mb-3 mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("byContinent")}</p>
-            <div className="flex flex-wrap gap-2 suggest-row">
+            <SuggestRow className="flex flex-wrap gap-2">
               {continents.map((c) => (
                 <Link key={c.slug} href={`${prefix}/mountains/continent/${c.slug}`} className="chip">
                   {c.label} <span className="text-ink-dim">{fmtNum(c.count, bcp)}</span>
                 </Link>
               ))}
-            </div>
+            </SuggestRow>
             <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("byCountry")}</p>
-            <div className="flex flex-wrap gap-2 suggest-row">
+            <SuggestRow className="flex flex-wrap gap-2">
               {countries.map((c) => (
                 <Link key={c.slug} href={`${prefix}/mountains/country/${c.slug}`} className="group chip-lead">
                   <span className="flag-dot"><Flag code={c.cc} /></span>
                   {c.label} <span className="text-ink-dim">{fmtNum(c.count, bcp)}</span>
                 </Link>
               ))}
-            </div>
+            </SuggestRow>
           </section>
         );
       })()}
@@ -115,12 +116,11 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
       {/* National highpoints */}
       <section className="rounded-3xl glass p-5">
         <SectionHead title={p("hubNational")} note={p("hubNationalNote")} />
-        <div className="flex flex-wrap gap-2 suggest-row">
-          <PeakChipList
-            base={path}
-            rows={national.map((mt) => [mt.slug, mt.countryCode, localizedMountainName(mt.slug, mt.name, lang), `${localizedCountry(mt.countryCode, lang, countryName(mt.countryCode))} · ${m(mt.summitM)}`])}
-          />
-        </div>
+        <PeakChipList
+          className="flex flex-wrap gap-2"
+          base={path}
+          rows={national.map((mt) => [mt.slug, mt.countryCode, localizedMountainName(mt.slug, mt.name, lang), `${localizedCountry(mt.countryCode, lang, countryName(mt.countryCode))} · ${m(mt.summitM)}`])}
+        />
       </section>
 
       {/* Highest summits — ranked by elevation with an altitude-tinted bar chart. */}
@@ -146,9 +146,7 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
       {groups.map((g) => (
         <section key={g.continent} className="rounded-3xl glass p-5 [content-visibility:auto] [contain-intrinsic-size:auto_480px]">
           <SectionHead title={p(`continent.${CONTINENT_KEY[g.continent] ?? "europe"}`)} />
-          <div className="mt-3 flex flex-wrap gap-2 suggest-row">
-            <PeakChipList base={path} rows={g.peaks.map((mt) => [mt.slug, mt.countryCode, localizedMountainName(mt.slug, mt.name, lang), m(mt.summitM)])} />
-          </div>
+          <PeakChipList className="mt-3 flex flex-wrap gap-2" base={path} rows={g.peaks.map((mt) => [mt.slug, mt.countryCode, localizedMountainName(mt.slug, mt.name, lang), m(mt.summitM)])} />
         </section>
       ))}
 

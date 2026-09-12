@@ -408,7 +408,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
                   />
                 </div>
                 <span className="text-[10px] font-medium capitalize text-ink-soft">{dayName(d.date)}</span>
-                <span className="tnum text-[9px] text-ink-dim">{n1(d.sunshineHours)} h</span>
+                <span className="tnum text-[10px] text-ink-dim">{n1(d.sunshineHours)} h</span>
               </div>
             ))}
           </div>
@@ -451,7 +451,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
                     style={{ height: `${Math.max(4, (y / climoMax) * 100)}%`, background: i === monthIdx ? ACCENTS.hot : tint(ACCENTS.hot, 55) }}
                   />
                 </div>
-                <span className="text-[9px] uppercase text-ink-dim">{monthNarrowFmt.format(mDate(i))}</span>
+                <span className="text-[10px] uppercase text-ink-dim">{monthNarrowFmt.format(mDate(i))}</span>
               </div>
             ))}
           </div>

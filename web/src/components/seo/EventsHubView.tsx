@@ -25,7 +25,8 @@ import { FaqList } from "@/components/seo/FaqList";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { isSeoLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { showLessLabel } from "@/lib/disclosure-labels";
-import { regionHubLd } from "@/lib/seo/jsonld";
+import { regionHubLd } from "@/lib/seo/jsonld";
+import { SuggestRow } from "@/components/ui/SuggestRow";
 
 // Theme → a representative icon + accent colour, so every hub card carries a small visual cue
 // matching its event page's hero scene. Purely presentational (no i18n).
@@ -374,26 +375,26 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
           {continentLinks.length > 0 && (
             <>
               <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("evh.byContinent")}</p>
-              <div className="flex flex-wrap gap-2 suggest-row">
+              <SuggestRow className="flex flex-wrap gap-2">
                 {continentLinks.map((c) => (
                   <Link key={c.slug} href={`${langPrefix}/event-weather/continent/${c.slug}`} className="chip">
                     <span suppressHydrationWarning>{c.label}</span> <span className="text-ink-dim">{fmtNum(c.count, tag)}</span>
                   </Link>
                 ))}
-              </div>
+              </SuggestRow>
             </>
           )}
           {countryLinks.length > 0 && (
             <>
               <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("evh.byCountry")}</p>
-              <div className="flex flex-wrap gap-2 suggest-row">
+              <SuggestRow className="flex flex-wrap gap-2">
                 {countryLinks.map((c) => (
                   <Link key={c.slug} href={`${langPrefix}/event-weather/country/${c.slug}`} className="group chip-lead">
                     <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><CountryFlag code={c.cc} /></span>
                     <span suppressHydrationWarning>{c.label}</span> <span className="text-ink-dim">{fmtNum(c.count, tag)}</span>
                   </Link>
                 ))}
-              </div>
+              </SuggestRow>
             </>
           )}
         </motion.section>
@@ -401,7 +402,9 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
 
       {/* Region jump-nav — anchors to each continent section. */}
       {groups.length > 1 && (
-        <motion.nav variants={item} className="flex flex-wrap gap-2 suggest-row" aria-label={t("evh.heading")}>
+        // No `suggest-row` cap: a jump-nav of ~6 continent anchors must show every target (it hid
+        // all but three on a phone, with nothing to open it).
+        <motion.nav variants={item} className="flex flex-wrap gap-2" aria-label={t("evh.heading")}>
           {groups.map((g) => (
             <a key={g.region} href={`#reg-${g.region}`} className="rounded-full glass px-3 py-1.5 text-xs font-medium text-ink-soft transition hover:text-ink hover:ring-1 hover:ring-brand/30">
               {t(`evh.reg.${g.region}`)} <span className="text-ink-dim">{g.items.length}</span>
@@ -452,41 +455,41 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
           {related.neighbors.length > 0 && (
             <>
               <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("evh.neighborHubs")}</p>
-              <div className="flex flex-wrap gap-2 suggest-row">
+              <SuggestRow className="flex flex-wrap gap-2">
                 {related.neighbors.map((c) => (
                   <Link key={c.slug} href={`${langPrefix}/event-weather/country/${c.slug}`} className="group chip-lead">
                     <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><CountryFlag code={c.cc} /></span>
                     <span suppressHydrationWarning>{localizedCountry(c.cc, code, c.name)}</span> <span className="text-ink-dim">{fmtNum(c.count, tag)}</span>
                   </Link>
                 ))}
-              </div>
+              </SuggestRow>
             </>
           )}
 
           {related.european.length > 0 && (
             <>
               <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("evh.europeHubs")}</p>
-              <div className="flex flex-wrap gap-2 suggest-row">
+              <SuggestRow className="flex flex-wrap gap-2">
                 {related.european.map((c) => (
                   <Link key={c.slug} href={`${langPrefix}/event-weather/country/${c.slug}`} className="group chip-lead">
                     <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><CountryFlag code={c.cc} /></span>
                     <span suppressHydrationWarning>{localizedCountry(c.cc, code, c.name)}</span> <span className="text-ink-dim">{fmtNum(c.count, tag)}</span>
                   </Link>
                 ))}
-              </div>
+              </SuggestRow>
             </>
           )}
 
           {related.continents.length > 0 && (
             <>
               <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("evh.byContinent")}</p>
-              <div className="flex flex-wrap gap-2 suggest-row">
+              <SuggestRow className="flex flex-wrap gap-2">
                 {related.continents.map((c) => (
                   <Link key={c.slug} href={`${langPrefix}/event-weather/continent/${c.slug}`} className="chip">
                     {t(`evh.reg.${c.key}`)} <span className="text-ink-dim">{fmtNum(c.count, tag)}</span>
                   </Link>
                 ))}
-              </div>
+              </SuggestRow>
             </>
           )}
         </motion.section>

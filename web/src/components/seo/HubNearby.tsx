@@ -33,6 +33,7 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { ACCENTS } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
 import { BCP47, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
+import { SuggestRow } from "@/components/ui/SuggestRow";
 
 export type HubKind = "summit" | "beach" | "ski";
 
@@ -143,13 +144,15 @@ export function HubNearby({
           <span>{myLocationLabel(lang)}</span>
         </button>
       ) : items == null ? (
+        // Placeholders keep the plain capped row: a "Mehr" button over grey skeletons would promise
+        // content that is still loading.
         <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <Skeleton key={i} className="h-8 w-36 rounded-full" />
           ))}
         </div>
       ) : (
-        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
+        <SuggestRow className="mt-3 flex flex-wrap gap-2">
           {items.map((it) => (
             <Link
               key={`${it.slug}-${it.km}`}
@@ -172,7 +175,7 @@ export function HubNearby({
               </span>
             </Link>
           ))}
-        </div>
+        </SuggestRow>
       )}
     </section>
   );

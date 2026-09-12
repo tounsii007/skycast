@@ -56,7 +56,7 @@ export function HourlyBarStrip({ heading, bars }: { heading: string; bars: HourB
           ))}
         </div>
       </div>
-      <div className="mt-1 flex justify-between text-[9px] tnum text-ink-dim" dir="ltr">
+      <div className="mt-1 flex justify-between text-[10px] tnum text-ink-dim" dir="ltr">
         <span>{bars[0].t.slice(11, 16)}</span>
         <span>{bars[Math.floor(bars.length / 2)].t.slice(11, 16)}</span>
         <span>{bars[bars.length - 1].t.slice(11, 16)}</span>

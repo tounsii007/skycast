@@ -56,15 +56,15 @@ export function EventDaysGrid({ days, sessions }: { days: FestDay[]; sessions?: 
                   <div className="min-w-0">
                     <div className="text-xs font-semibold uppercase tracking-wide text-ink-dim">{dfWeekday.format(D(d.date))}</div>
                     <div className="text-sm font-semibold text-ink">{dfDay.format(D(d.date))}</div>
-                    {sessions?.[d.date] && <div className="mt-1 inline-flex w-fit rounded-full bg-brand/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-brand">{sessions[d.date]}</div>}
+                    {sessions?.[d.date] && <div className="mt-1 inline-flex w-fit rounded-full bg-brand/15 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-brand">{sessions[d.date]}</div>}
                   </div>
-                  <span className={`shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide ${d.source === "forecast" ? "bg-brand/20 text-brand" : "bg-veil-strong text-ink-dim"}`}>
+                  <span className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${d.source === "forecast" ? "bg-brand/20 text-brand" : "bg-veil-strong text-ink-dim"}`}>
                     {d.source === "forecast" ? t("okt.badgeForecast") : t("okt.badgeTypical")}
                   </span>
                     <SummaryChevron rotateClass="group-open/day:rotate-180" />
                   </div>
                 {(isWarmest || isWettest) && (
-                  <span className={`inline-flex w-fit items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-semibold ${isWarmest ? "bg-hot/15 text-hot" : "bg-brand/15 text-brand"}`}>
+                  <span className={`inline-flex w-fit items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${isWarmest ? "bg-hot/15 text-hot" : "bg-brand/15 text-brand"}`}>
                     {isWarmest ? t("okt.dayWarmest") : t("okt.dayWettest")}
                   </span>
                 )}
@@ -125,10 +125,10 @@ export function EventDaysGrid({ days, sessions }: { days: FestDay[]; sessions?: 
                   <div className="flex gap-1 overflow-x-auto pb-1">
                     {d.hours.map((h) => (
                       <div key={h.t} className="flex shrink-0 flex-col items-center gap-0.5 rounded-lg bg-white/5 px-1.5 py-1">
-                        <span className="text-[9px] text-ink-dim">{h.t.slice(11, 16)}</span>
+                        <span className="text-[10px] text-ink-dim">{h.t.slice(11, 16)}</span>
                         <WeatherIcon code={h.weatherCode} className="size-3.5 text-ink-soft" />
                         <span className="tnum text-[10px] font-medium text-ink">{fmtTemp(h.temp, units, false, tag)}°</span>
-                        <span className="tnum text-[9px] text-brand">{fmtNum(h.precipProb, tag)}%</span>
+                        <span className="tnum text-[10px] text-brand">{fmtNum(h.precipProb, tag)}%</span>
                       </div>
                     ))}
                   </div>

@@ -7,6 +7,7 @@ import { localizedCountry } from "@/lib/place-i18n";
 import { countrySlugFromCode } from "@/lib/slug";
 import { trailLd, faqLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
+import { SuggestRow } from "@/components/ui/SuggestRow";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { apStr, airportKindLabel } from "@/lib/seo/airport-locales";
 import { airportLabel } from "@/lib/seo/airport-label";
@@ -156,18 +157,21 @@ export function AirportHubView({ lang }: { lang: PageLang }) {
 
       <section className="space-y-2">
         <h2 className="text-sm font-semibold text-ink">{hub("beach.byCountry")}</h2>
-        <ul className="flex flex-wrap gap-1.5 suggest-row">
+        {/* SuggestRow, not a bare `suggest-row`: the bare class capped this list — the hub's only
+            content — at three countries on a phone with no way to open it (235 of 238 unreachable,
+            live check 12.09.2026). The count reads ink-dim, not opacity-60 (2.8:1 on the chip). */}
+        <SuggestRow className="flex flex-wrap gap-1.5">
           {groups.map((g) => (
-            <li key={g.cc}>
-              <Link
-                href={`${prefix}/airport-weather/country/${countrySlugFromCode(g.cc)}`}
-                className="chip"
-              >
-                {g.heading} <span className="font-mono opacity-60">{g.airports.length}</span>
-              </Link>
-            </li>
+            <Link
+              key={g.cc}
+              href={`${prefix}/airport-weather/country/${countrySlugFromCode(g.cc)}`}
+              className="chip"
+            >
+              {g.heading}
+              <span className="ms-1.5 font-mono text-ink-dim">{g.airports.length}</span>
+            </Link>
           ))}
-        </ul>
+        </SuggestRow>
       </section>
 
       <AdInArticle />
@@ -231,23 +235,24 @@ export function AirportCountryView({ lang, cc }: { lang: PageLang; cc: string })
         <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{description}</p>
       </header>
 
-      <ul className="flex flex-wrap gap-1.5 suggest-row">
+      {/* SuggestRow: the bare `suggest-row` showed three of a country's airports (the United
+          States holds ~1,800) and nothing to open the rest. */}
+      <SuggestRow className="flex flex-wrap gap-1.5">
         {airports.map((a) => (
-          <li key={a.iata}>
-            <Link
-              href={`${prefix}/airport-weather/${a.iata.toLowerCase()}`}
-              className="chip"
-            >
-              {airportLabel(a, lang)} <span className="font-mono opacity-70">{a.iata}</span>
-              {a.kind ? (
-                <span className="ms-1.5 rounded-sm bg-veil px-1 py-0.5 text-[0.625rem] font-semibold uppercase tracking-wide text-ink-dim">
-                  {airportKindLabel(lang, a.kind)?.label}
-                </span>
-              ) : null}
-            </Link>
-          </li>
+          <Link
+            key={a.iata}
+            href={`${prefix}/airport-weather/${a.iata.toLowerCase()}`}
+            className="chip"
+          >
+            {airportLabel(a, lang)} <span className="font-mono text-ink-dim">{a.iata}</span>
+            {a.kind ? (
+              <span className="ms-1.5 rounded-sm bg-veil px-1 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-wide text-ink-dim">
+                {airportKindLabel(lang, a.kind)?.label}
+              </span>
+            ) : null}
+          </Link>
         ))}
-      </ul>
+      </SuggestRow>
 
       {/* Back up to the country weather hub — its airport tier links down here too. */}
       <p className="text-xs text-ink-dim">

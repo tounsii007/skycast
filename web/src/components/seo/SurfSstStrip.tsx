@@ -16,7 +16,7 @@ export function SurfSstStrip({ monthly, minM, maxM, bcp, ariaLabel }: { monthly:
           const h = Math.max(8, ((t - lo) / span) * 100);
           return (
             <div key={i} className="flex flex-1 flex-col items-center justify-end" style={{ minWidth: 0 }}>
-              <span className="tnum mb-1 text-[9px] font-semibold text-ink-soft">{fmtNum(Math.round(t), bcp)}°</span>
+              <span className="tnum mb-1 text-[10px] font-semibold text-ink-soft">{fmtNum(Math.round(t), bcp)}°</span>
               <div
                 className="w-full rounded-t"
                 style={{ height: `${h}%`, background: `color-mix(in srgb, var(--color-hot) ${Math.round(warmth * 100)}%, var(--color-cold))` }}

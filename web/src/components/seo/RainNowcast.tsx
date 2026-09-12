@@ -279,8 +279,8 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
                       )}
                       <div className="w-full max-w-[1.75rem] rounded-t-md" style={{ height: `${Math.max(3, (val / maxStep) * 100)}%`, background: val > 0 ? `linear-gradient(to top, ${col}, ${tint(col, 55)})` : tint(ACCENTS.info, 22) }} />
                     </div>
-                    <span className="tnum text-[9px] text-ink-dim">{val > 0 ? nMm(s.precipMm) : "·"}</span>
-                    {i % 2 === 0 && <span className="tnum text-[9px] font-medium text-ink-soft">{clock(s.time)}</span>}
+                    <span className="tnum text-[10px] text-ink-dim">{val > 0 ? nMm(s.precipMm) : "·"}</span>
+                    {i % 2 === 0 && <span className="tnum text-[10px] font-medium text-ink-soft">{clock(s.time)}</span>}
                   </div>
                 );
               })}
@@ -315,11 +315,11 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
                 const prob = hr.probabilityPct ?? 0;
                 return (
                   <div key={hr.time} className="flex flex-1 flex-col items-center gap-1.5">
-                    <span className="tnum text-[9px] font-semibold text-ink">{hr.probabilityPct != null ? `${n(prob)}%` : "—"}</span>
+                    <span className="tnum text-[10px] font-semibold text-ink">{hr.probabilityPct != null ? `${n(prob)}%` : "—"}</span>
                     <div className="flex h-20 w-full items-end justify-center">
                       <div className="w-full max-w-[1.75rem] rounded-t-md" style={{ height: `${Math.max(3, (prob / maxProb) * 100)}%`, background: prob > 0 ? `linear-gradient(to top, ${ACCENTS.info}, ${tint(ACCENTS.info, 55)})` : tint(ACCENTS.info, 20) }} />
                     </div>
-                    <span className="tnum text-[9px] font-medium text-ink-soft">{hourClock(hr.time)}</span>
+                    <span className="tnum text-[10px] font-medium text-ink-soft">{hourClock(hr.time)}</span>
                   </div>
                 );
               })}

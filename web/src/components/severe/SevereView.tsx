@@ -243,7 +243,7 @@ function SeverityScale({ active, t }: { active: number; t: T }) {
             </div>
             <div
               className={cn(
-                "mt-1 truncate text-center text-[9px] font-medium transition",
+                "mt-1 truncate text-center text-[10px] font-medium transition",
                 i === active ? "text-ink" : "text-ink-dim",
               )}
             >
@@ -329,7 +329,7 @@ function PrecipNowcast({ sv, t, tag, units }: { sv: Severe; t: T; tag: string; u
             aria-hidden="true"
           >
             <div className="h-[72px] w-px bg-gradient-to-b from-ink/0 via-ink/50 to-ink/0" />
-            <span className="absolute -top-2 left-1/2 -translate-x-1/2 rounded bg-bg-soft/85 px-1 text-[9px] font-semibold uppercase tracking-wide text-ink-soft ring-1 ring-white/10">
+            <span className="absolute -top-2 left-1/2 -translate-x-1/2 rounded bg-bg-soft/85 px-1 text-[10px] font-semibold uppercase tracking-wide text-ink-soft ring-1 ring-white/10">
               {t("lbl.now")}
             </span>
           </div>

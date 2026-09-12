@@ -166,15 +166,15 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{t("beach.regionExplore")}</h2>
         <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byContinent")}</p>
-        <div className="flex flex-wrap gap-2 suggest-row">
+        <SuggestRow className="flex flex-wrap gap-2">
           {continentLinks.map((c) => (
             <Link key={c.slug} href={`${prefix}/beach-weather/continent/${c.slug}`} className="chip">
               {c.label} <span className="text-ink-dim">{c.count}</span>
             </Link>
           ))}
-        </div>
+        </SuggestRow>
         <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byCountry")}</p>
-        <div className="flex flex-wrap gap-2 suggest-row">
+        <SuggestRow className="flex flex-wrap gap-2">
           {countryLinks.map((c) => (
             <Link key={c.slug} href={`${prefix}/beach-weather/country/${c.slug}`} className="group chip-lead">
               <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
@@ -186,7 +186,7 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
               <span suppressHydrationWarning>{c.label}</span> <span className="text-ink-dim">{c.count}</span>
             </Link>
           ))}
-        </div>
+        </SuggestRow>
       </section>
 
       {/* ── Filter: search box + A–Z country jump bar ─────────────────────── */}

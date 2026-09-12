@@ -18,6 +18,7 @@ import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import type { GeoPlace } from "@/lib/types";
 import { FaqList } from "@/components/seo/FaqList";
+import { SuggestRow } from "@/components/ui/SuggestRow";
 
 const EURO_CAPITALS: Array<[string, string]> = [
   ["Paris", "FR"], ["Rome", "IT"], ["Madrid", "ES"], ["Vienna", "AT"], ["Amsterdam", "NL"],
@@ -138,14 +139,14 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
         {COMPARE_GROUPS.map((g) => (
           <div key={g.key} className="rounded-3xl glass p-5">
             <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-dim">{t(CAT_LABEL[g.key])}</h3>
-            <div className="mt-3 flex flex-wrap gap-2 suggest-row">
+            <SuggestRow className="mt-3 flex flex-wrap gap-2">
               {g.pairs.map((p) => (
                 <Link key={p.slug} href={localePath(`/weather-compare/${p.slug}`, code)} className="group chip-icon">
                   {localizedCity(p.a, code)} <span className="text-ink-dim">vs</span> {localizedCity(p.b, code)}
                   <HoverArrow className="hover-arrow" />
                 </Link>
               ))}
-            </div>
+            </SuggestRow>
           </div>
         ))}
       </section>

@@ -196,7 +196,7 @@ export function TooltipCard({ content }: { content: TipContent }) {
       {content.sub && <div className="mt-0.5 text-[10px] font-medium leading-tight text-ink-soft">{content.sub}</div>}
       {content.delta && (
         <div
-          className="tnum mt-1 inline-block rounded px-1 py-px text-[9px] font-semibold leading-none"
+          className="tnum mt-1 inline-block rounded px-1 py-px text-[10px] font-semibold leading-none"
           style={{ background: `${content.deltaColor ?? accent ?? "#94a8d6"}22`, color: content.deltaColor ?? accent }}
         >
           {content.delta}

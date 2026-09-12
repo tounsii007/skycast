@@ -80,7 +80,7 @@ export function DayRangeChart({ days, ariaLabel, colLabels }: { days: RangeDay[]
                 </span>
               )}
               <span className="mt-1 text-center text-[10px] font-medium leading-tight text-ink-soft">{d.label}</span>
-              {d.sublabel && <span className="text-center text-[9px] leading-tight text-ink-dim">{d.sublabel}</span>}
+              {d.sublabel && <span className="text-center text-[10px] leading-tight text-ink-dim">{d.sublabel}</span>}
             </div>
           );
         })}

@@ -66,7 +66,7 @@ export function OutdoorBoard({ items, bestDayLabel = "Best day:" }: { items: Out
                           transition={{ delay: Math.min(idx * 0.07 + di * 0.03, 0.7), duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
                         />
                       </div>
-                      <span className="text-[9px] text-ink-dim">{d.label}</span>
+                      <span className="text-[10px] text-ink-dim">{d.label}</span>
                     </div>
                   ))}
                 </div>

@@ -246,7 +246,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
                   tip={{ label: `${b.heightM} m`, value: kmh(b.windKmh), sub: b.windDir != null ? `${p("direction")} ${compass(b.windDir)}${isHub ? ` · ${p("hubShort")}` : ""}` : undefined, accent }}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-16 shrink-0 text-right text-[11px] font-semibold tabular-nums text-ink-soft">{b.heightM} m{isHub && <span className="ms-1 text-[9px] font-normal text-ink-dim">·{p("hubShort")}</span>}</div>
+                    <div className="w-16 shrink-0 text-right text-[11px] font-semibold tabular-nums text-ink-soft">{b.heightM} m{isHub && <span className="ms-1 text-[10px] font-normal text-ink-dim">·{p("hubShort")}</span>}</div>
                     <div className="h-6 flex-1 overflow-hidden rounded-md" style={{ background: tint(accent, 10) }}>
                       <div className="flex h-full items-center rounded-md px-2" style={{ width: `${widthPct}%`, background: `linear-gradient(to right, ${tint(accent, 40)}, ${accent})` }}>
                         <span className="tnum text-[11px] font-bold text-white/95 [text-shadow:0_1px_2px_rgba(0,0,0,0.4)]">{n(b.windKmh)}</span>
@@ -322,7 +322,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
                       <div className="w-full max-w-[2.25rem] rounded-t-md" style={{ height: `${Math.max(4, cf * 100)}%`, background: `linear-gradient(to top, ${r?.accent ?? ACCENTS.teal}, ${tint(r?.accent ?? ACCENTS.teal, 55)})` }} />
                     </div>
                     <span className="text-[10px] font-medium capitalize text-ink-soft">{new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`))}</span>
-                    <span className="tnum text-[9px] text-ink-dim">{n(d.hubWindMeanKmh)}</span>
+                    <span className="tnum text-[10px] text-ink-dim">{n(d.hubWindMeanKmh)}</span>
                   </div>
                 );
               })}

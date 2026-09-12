@@ -23,6 +23,7 @@ import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import type { Dest } from "@/lib/seo/travel-destinations";
 import { FaqList } from "@/components/seo/FaqList";
 import { PLACE_GRID } from "@/lib/place-grid";
+import { SuggestRow } from "@/components/ui/SuggestRow";
 
 /** Continent-region → URL slug, for the "explore by region" sub-hub links. Gate mirrors
  *  BT_COUNTRY_MIN / BT_CONTINENT_MIN in besttime-region.ts so every link resolves to a built hub. */
@@ -106,26 +107,26 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
           {continentLinks.length > 0 && (
             <>
               <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byContinent")}</p>
-              <div className="flex flex-wrap gap-2 suggest-row">
+              <SuggestRow className="flex flex-wrap gap-2">
                 {continentLinks.map((c) => (
                   <Link key={c.slug} href={`${prefix}/best-time-to-visit/continent/${c.slug}`} className="chip">
                     {c.label} <span className="text-ink-dim">{c.count}</span>
                   </Link>
                 ))}
-              </div>
+              </SuggestRow>
             </>
           )}
           {countryLinks.length > 0 && (
             <>
               <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byCountry")}</p>
-              <div className="flex flex-wrap gap-2 suggest-row">
+              <SuggestRow className="flex flex-wrap gap-2">
                 {countryLinks.map((c) => (
                   <Link key={c.slug} href={`${prefix}/best-time-to-visit/country/${c.slug}`} className="group chip-lead">
                     <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
                     {c.label} <span className="text-ink-dim">{c.count}</span>
                   </Link>
                 ))}
-              </div>
+              </SuggestRow>
             </>
           )}
         </section>

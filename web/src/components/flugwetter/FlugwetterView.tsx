@@ -620,7 +620,7 @@ function AloftRow({ lvl, t, tag, index, shearBand }: { lvl: AloftLevel; t: T; ta
         <span className="tnum text-xs text-ink-soft">{Math.round(lvl.tempC) > 0 ? "+" : ""}{n0(lvl.tempC, tag)}°</span>
         {lvl.icing !== "none" && (
           <span
-            className="rounded-md px-1.5 py-0.5 text-[9px] font-semibold"
+            className="rounded-md px-1.5 py-0.5 text-[10px] font-semibold"
             style={{ background: `${lvl.icing === "likely" ? ACCENTS.bad : ACCENTS.warn}22`, color: lvl.icing === "likely" ? ACCENTS.bad : ACCENTS.warn }}
             aria-hidden="true"
           >

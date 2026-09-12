@@ -320,7 +320,7 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
               </motion.div>
             )}
           </AnimatePresence>
-          <div className="mt-1 flex text-[9px] text-ink-dim">
+          <div className="mt-1 flex text-[10px] text-ink-dim">
             {monthLabels.slice(0, visibleMonths).map((l, m) => (
               <span key={m} className={`flex-1 truncate text-center transition ${hover === m ? "font-semibold text-ink-soft" : ""}`}>{l}</span>
             ))}

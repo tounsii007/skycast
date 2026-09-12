@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useLocale } from "@/lib/i18n";
+import { useLocaleOptional } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import {
   ADS_ENABLED,
@@ -49,7 +49,10 @@ export function AdUnit({ format, className, visibilityClassName }: Props) {
   const slot = ADSENSE_SLOTS[meta.slotKey];
   const isPremium = usePremium();
   const adsAllowed = useAdsAllowed();
-  const { code: localeCode } = useLocale();
+  // Optional, not useLocale(): the 404 view renders outside the LocaleProvider, and an ad unit
+  // there threw "useLocale must be used within LocaleProvider" (dev log, 12.09.2026). The label
+  // falls back to English in that one place instead of taking the page down.
+  const localeCode = useLocaleOptional()?.code ?? "en";
   const pushed = useRef(false);
   const containerRef = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);

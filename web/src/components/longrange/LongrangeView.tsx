@@ -393,7 +393,7 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
           )}
         </AnimatePresence>
       </div>
-      <div className="mt-1 flex justify-between text-[9px] text-ink-dim">
+      <div className="mt-1 flex justify-between text-[10px] text-ink-dim">
         {ticks.map((i) => (
           <span key={i} className="tnum">{fmtDay(cone[i].date)}</span>
         ))}

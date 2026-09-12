@@ -26,6 +26,7 @@ import { countryName } from "@/lib/seo/place-format";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import { useLocationGate } from "@/lib/location-gate";
 import { FaqList } from "@/components/seo/FaqList";
+import { SuggestRow } from "@/components/ui/SuggestRow";
 
 export interface DirCity {
   name: string;
@@ -230,7 +231,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
           {results.length === 0 ? (
             <p className="py-10 text-center text-sm text-ink-dim">{h("dir.none")}</p>
           ) : (
-            <div className="flex flex-wrap gap-2 suggest-row">
+            <SuggestRow className="flex flex-wrap gap-2" forceOpen>
               {results.map((c) => (
                 <Link
                   key={`${c.cc}-${c.slug}`}
@@ -241,7 +242,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
                   {localizedCity(c.name, code, c.cc)}
                 </Link>
               ))}
-            </div>
+            </SuggestRow>
           )}
         </section>
       ) : (
@@ -278,21 +279,21 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
           {favLinks.length > 0 && (
             <section className="rounded-3xl glass p-5" aria-label={t("nav.favorites")}>
               <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><Star className="size-4" style={{ color: "var(--color-mod)" }} aria-hidden="true" />{t("nav.favorites")}</h2>
-              <div className="mt-3 flex flex-wrap gap-2 suggest-row">
+              <SuggestRow className="mt-3 flex flex-wrap gap-2">
                 {favLinks.map((l) => (
                   <Link key={l.key} href={l.href} className="chip">{l.label}</Link>
                 ))}
-              </div>
+              </SuggestRow>
             </section>
           )}
           {recentLinks.length > 0 && (
             <section className="rounded-3xl glass p-5" aria-label={h("dir.recent")}>
               <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><Clock className="size-4" style={{ color: "var(--color-accent)" }} aria-hidden="true" />{h("dir.recent")}</h2>
-              <div className="mt-3 flex flex-wrap gap-2 suggest-row">
+              <SuggestRow className="mt-3 flex flex-wrap gap-2">
                 {recentLinks.map((l) => (
                   <Link key={l.key} href={l.href} className="chip">{l.label}</Link>
                 ))}
-              </div>
+              </SuggestRow>
             </section>
           )}
 
@@ -302,7 +303,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
           {/* Popular cities */}
           <section className="rounded-3xl glass p-5" aria-label={h("dir.popular")}>
             <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><Star className="size-4" style={{ color: "var(--color-hot)" }} aria-hidden="true" />{h("dir.popular")}</h2>
-            <div className="mt-3 flex flex-wrap gap-2 suggest-row">
+            <SuggestRow className="mt-3 flex flex-wrap gap-2">
               {popular.map((c) => (
                 <Link
                   key={`pop-${c.cc}-${c.slug}`}
@@ -313,7 +314,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
                   {localizedCity(c.name, code, c.cc)}
                 </Link>
               ))}
-            </div>
+            </SuggestRow>
           </section>
 
           {/* Ad zone 2 — tablet/desktop rectangle between the popular cities and the A–Z list. */}

@@ -310,7 +310,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
                 {i % 3 === 0 && hh.weatherCode != null ? (
                   <>
                     <WeatherIcon code={hh.weatherCode} isDay={hh.isDay} className="size-3.5 text-ink-soft" strokeWidth={1.6} />
-                    <span className="tnum text-[9px] text-ink-dim">{new Intl.DateTimeFormat(bcp, { hour: "2-digit" }).format(new Date(hh.time))}</span>
+                    <span className="tnum text-[10px] text-ink-dim">{new Intl.DateTimeFormat(bcp, { hour: "2-digit" }).format(new Date(hh.time))}</span>
                   </>
                 ) : null}
               </div>
@@ -356,7 +356,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
                       <div className="w-full max-w-[2.25rem] rounded-t-md" style={{ height: `${Math.max(6, (app / maxApp) * 100)}%`, background: `linear-gradient(to top, ${acc}, ${tint(acc, 45)})` }} />
                     </div>
                     <span className="text-[10px] font-medium capitalize text-ink-soft">{new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`))}</span>
-                    <span className="text-[9px]" style={{ color: acc }}>{levelName(d.level)}</span>
+                    <span className="text-[10px]" style={{ color: acc }}>{levelName(d.level)}</span>
                   </div>
                 );
               })}

@@ -61,7 +61,7 @@ export function RingGauge({ value, max, color, size = 38, label }: { value: numb
           style={{ transition: "stroke-dashoffset 0.9s cubic-bezier(0.2,0.8,0.2,1)" }}
         />
       </svg>
-      {label != null && <span className="absolute text-[9px] font-semibold text-ink-soft">{label}</span>}
+      {label != null && <span className="absolute text-[10px] font-semibold text-ink-soft">{label}</span>}
     </span>
   );
 }

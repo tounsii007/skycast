@@ -213,7 +213,7 @@ export function ProBoard() {
                     {fmtTemp(v, units, false, tag)}°
                   </span>
                   {(hi || lo) && (
-                    <span className={cn("text-[9px] font-semibold uppercase leading-none tracking-wide", hi ? "text-warn" : "text-cold")}>
+                    <span className={cn("text-[10px] font-semibold uppercase leading-none tracking-wide", hi ? "text-warn" : "text-cold")}>
                       {hi ? t("chart.high") : t("chart.low")}
                     </span>
                   )}

@@ -256,7 +256,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
             return <div key={n} className="flex-1 rounded-t-md transition" style={{ height: `${14 + n * 9}px`, background: active ? AV_COLORS[n] : `${AV_COLORS[n]}2e`, boxShadow: active ? `0 0 14px ${AV_COLORS[n]}80` : undefined, outline: active ? `1.5px solid ${AV_COLORS[n]}` : undefined }} />;
           })}
         </div>
-        <div className="mt-1 flex justify-between text-[9px] uppercase tracking-wide text-ink-dim">
+        <div className="mt-1 flex justify-between text-[10px] uppercase tracking-wide text-ink-dim">
           <span>{t("av.label.1")}</span><span>{t("av.label.2")}</span><span>{t("av.label.3")}</span><span>{t("av.label.4")}</span><span>{t("av.label.5")}</span>
         </div>
         <p className="mt-3 text-sm text-ink-soft">{avCause}</p>

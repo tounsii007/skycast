@@ -192,7 +192,7 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
               {/* marker */}
               <div className="absolute -top-1 h-5 w-[3px] -translate-x-1/2 rounded-full bg-white shadow-[0_0_0_1.5px_rgba(0,0,0,0.35)]" style={{ left: `${Math.max(1, Math.min(99, score))}%` }} />
             </div>
-            <div className="mt-1.5 flex justify-between text-[9px] font-medium uppercase tracking-wide text-ink-dim" dir="ltr">
+            <div className="mt-1.5 flex justify-between text-[10px] font-medium uppercase tracking-wide text-ink-dim" dir="ltr">
               <span>{p("danger.low")}</span>
               <span>{p("danger.moderate")}</span>
               <span>{p("danger.high")}</span>

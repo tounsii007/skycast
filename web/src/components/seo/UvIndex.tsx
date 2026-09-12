@@ -234,7 +234,7 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
               <div className="h-3 w-full rounded-full" style={{ background: barGradient }} />
               <div className="absolute -top-1 h-5 w-[3px] -translate-x-1/2 rounded-full bg-white shadow-[0_0_0_1.5px_rgba(0,0,0,0.35)]" style={{ left: `${markerPct}%` }} />
             </div>
-            <div className="mt-1.5 flex justify-between text-[9px] font-medium uppercase tracking-wide text-ink-dim" dir="ltr">
+            <div className="mt-1.5 flex justify-between text-[10px] font-medium uppercase tracking-wide text-ink-dim" dir="ltr">
               <span>{p("band.low")}</span>
               <span>{p("band.moderate")}</span>
               <span>{p("band.high")}</span>
@@ -294,7 +294,7 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
               {curvePts && <polyline points={curvePts} fill="none" stroke={ACCENTS.extreme} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />}
             </svg>
           </ScrubOverlay>
-          <div className="mt-1 flex justify-between text-[9px] text-ink-dim" dir="ltr">
+          <div className="mt-1 flex justify-between text-[10px] text-ink-dim" dir="ltr">
             <span>{hrs[0]?.time.slice(11, 16)}</span>
             <span>{hrs[Math.floor(hrs.length / 2)]?.time.slice(11, 16)}</span>
             <span>{hrs[hrs.length - 1]?.time.slice(11, 16)}</span>

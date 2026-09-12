@@ -22,6 +22,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { FaqList } from "@/components/seo/FaqList";
 import type { ResortSeed } from "@/components/seo/SkiHubView";
 import type { RelatedHubs } from "@/lib/seo/region-related";
+import { SuggestRow } from "@/components/ui/SuggestRow";
 
 export function SkiRegionHub({
   lang,
@@ -128,7 +129,7 @@ export function SkiRegionHub({
         <p className="py-12 text-center text-sm text-ink-dim">{t("ski.none")}</p>
       ) : (
         <section className="rounded-3xl glass p-5">
-          <div className="flex flex-wrap gap-2 suggest-row">
+          <SuggestRow className="flex flex-wrap gap-2" forceOpen={query.trim() !== ""}>
             {filtered.map((r) => (
               <Link
                 key={r.slug}
@@ -142,7 +143,7 @@ export function SkiRegionHub({
                 {showCountry && <span suppressHydrationWarning className="text-ink-dim">· {r.countryLabel}</span>}
               </Link>
             ))}
-          </div>
+          </SuggestRow>
         </section>
       )}
 
@@ -155,41 +156,41 @@ export function SkiRegionHub({
           {related.neighbors.length > 0 && (
             <>
               <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("ski.neighborHubs")}</p>
-              <div className="flex flex-wrap gap-2 suggest-row">
+              <SuggestRow className="flex flex-wrap gap-2">
                 {related.neighbors.map((c) => (
                   <Link key={c.slug} href={`${prefix}/ski-weather/country/${c.slug}`} className="group chip-lead">
                     <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
                     <span suppressHydrationWarning>{localizedCountry(c.cc, lang, c.name)}</span> <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
                   </Link>
                 ))}
-              </div>
+              </SuggestRow>
             </>
           )}
 
           {related.european.length > 0 && (
             <>
               <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("ski.europeHubs")}</p>
-              <div className="flex flex-wrap gap-2 suggest-row">
+              <SuggestRow className="flex flex-wrap gap-2">
                 {related.european.map((c) => (
                   <Link key={c.slug} href={`${prefix}/ski-weather/country/${c.slug}`} className="group chip-lead">
                     <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
                     <span suppressHydrationWarning>{localizedCountry(c.cc, lang, c.name)}</span> <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
                   </Link>
                 ))}
-              </div>
+              </SuggestRow>
             </>
           )}
 
           {related.continents.length > 0 && (
             <>
               <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byContinent")}</p>
-              <div className="flex flex-wrap gap-2 suggest-row">
+              <SuggestRow className="flex flex-wrap gap-2">
                 {related.continents.map((c) => (
                   <Link key={c.slug} href={`${prefix}/ski-weather/continent/${c.slug}`} className="chip">
                     {t(`beach.continent.${c.key}`)} <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
                   </Link>
                 ))}
-              </div>
+              </SuggestRow>
             </>
           )}
         </section>

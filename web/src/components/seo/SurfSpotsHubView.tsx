@@ -18,6 +18,7 @@ import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { OG_LOCALE, isRtlLang, localizedHreflang, type PageLang } from "@/lib/seo/i18n-seo";
 import { hasSurfSpotLocale } from "@/lib/seo/surfspot-i18n";
 import { localizedSurfSpotName } from "@/lib/seo/surf-names-l10n";
+import { SuggestRow } from "@/components/ui/SuggestRow";
 
 const HUB_PATH = "/surf-spots";
 
@@ -89,26 +90,26 @@ export function SurfSpotsHubView({ lang }: { lang: PageLang }) {
           {continents.length > 0 && (
             <>
               <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("summit.byContinent")}</p>
-              <div className="flex flex-wrap gap-2 suggest-row">
+              <SuggestRow className="flex flex-wrap gap-2">
                 {continents.map((c) => (
                   <Link key={c.slug} href={`${prefix}${HUB_PATH}/continent/${c.slug}`} className="chip">
                     {c.label} <span className="text-ink-dim">{c.count}</span>
                   </Link>
                 ))}
-              </div>
+              </SuggestRow>
             </>
           )}
           {countries.length > 0 && (
             <>
               <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("summit.byCountry")}</p>
-              <div className="flex flex-wrap gap-2 suggest-row">
+              <SuggestRow className="flex flex-wrap gap-2">
                 {countries.map((c) => (
                   <Link key={c.slug} href={`${prefix}${HUB_PATH}/country/${c.slug}`} className="group chip-lead">
                     <span className="flag-dot"><Flag code={c.cc} /></span>
                     {c.label} <span className="text-ink-dim">{c.count}</span>
                   </Link>
                 ))}
-              </div>
+              </SuggestRow>
             </>
           )}
         </section>

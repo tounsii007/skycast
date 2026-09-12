@@ -1233,7 +1233,7 @@ export function WeatherMap() {
               />
             )}
             <o.icon className="size-4 shrink-0 md:size-[18px]" />
-            <span className="max-w-full truncate whitespace-nowrap text-[9px] font-medium leading-none tracking-tight md:text-[10px] md:tracking-normal">{t(o.labelKey)}</span>
+            <span className="max-w-full truncate whitespace-nowrap text-[10px] font-medium leading-none tracking-tight md:text-[10px] md:tracking-normal">{t(o.labelKey)}</span>
           </button>
         ))}
       </div>
@@ -1480,7 +1480,7 @@ function MapPinnedIcon() {
 function PointMetric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-lg bg-veil/60 px-2 py-1.5">
-      <div className="truncate text-[9px] font-medium uppercase tracking-wide text-ink-dim">{label}</div>
+      <div className="truncate text-[10px] font-medium uppercase tracking-wide text-ink-dim">{label}</div>
       <div className="tnum text-sm font-semibold text-ink">{value}</div>
     </div>
   );
@@ -1505,7 +1505,7 @@ function Legend({ title, stops, ticks, unit, anchors, wide }: { title: string; s
         className={`${wide ? "h-2.5" : "h-2"} ${barW} rounded-full ring-1 ring-white/15`}
         style={{ background: `linear-gradient(90deg, ${stops.join(",")})` }}
       />
-      <div className={`mt-1 flex ${barW} justify-between tnum ${wide ? "text-[9px]" : "text-[10px]"} text-ink-dim`}>
+      <div className={`mt-1 flex ${barW} justify-between tnum ${wide ? "text-[10px]" : "text-[10px]"} text-ink-dim`}>
         {ticks.map((tk, i) => (
           <span key={i}>{tk}</span>
         ))}

@@ -10,6 +10,7 @@ import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { MapLayerPreview } from "@/components/seo/MapLayerPreview";
 import { FaqList } from "@/components/seo/FaqList";
+import { SuggestRow } from "@/components/ui/SuggestRow";
 
 /** STRUCTURAL layer data (no human copy — that lives in maps-i18n). `overlay` is
  *  the WeatherMap ?overlay= key the CTA deep-links to. */
@@ -154,11 +155,11 @@ export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{t("otherMaps")}</h2>
-        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
+        <SuggestRow className="mt-3 flex flex-wrap gap-2">
           {Object.keys(STRUCT).filter((k) => k !== layer).map((k) => (
             <Link key={k} href={`${prefix}/weather-maps/${k}`} className="chip capitalize">{t(`${k}.name`)}</Link>
           ))}
-        </div>
+        </SuggestRow>
       </section>
     </div>
   );

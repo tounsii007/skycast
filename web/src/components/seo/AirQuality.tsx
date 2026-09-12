@@ -242,7 +242,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
             </div>
             <div className="h-2.5 rounded-full" style={{ background: `linear-gradient(to right, ${ACCENTS.good}, ${ACCENTS.mod}, ${ACCENTS.warn}, ${ACCENTS.bad}, ${ACCENTS.extreme})` }} />
           </div>
-          <div className="mt-1 flex justify-between text-[9px] text-ink-dim tnum"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>300+</span></div>
+          <div className="mt-1 flex justify-between text-[10px] text-ink-dim tnum"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>300+</span></div>
         </div>
 
         {/* 24-hour US-AQI trend — hourly bars coloured by band, with a hover/focus tooltip that
@@ -273,7 +273,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
                 <dd className="relative tnum mt-1.5 text-base font-semibold" style={{ color }}>{fmtNum(round(pl.value), bcp)} <span className="text-[11px] font-normal text-ink-dim">µg/m³</span></dd>
                 <div className="relative"><LevelBar level={lvl} color={color} /></div>
                 {peak != null && peak > pl.value * 1.05 && (
-                  <div className="relative mt-1.5 flex items-center gap-1 text-[9px] tnum text-ink-dim">
+                  <div className="relative mt-1.5 flex items-center gap-1 text-[10px] tnum text-ink-dim">
                     <span aria-hidden="true">▲</span>{fmtNum(round(peak), bcp)}<span className="opacity-70"> · {aqiUi(lang, "peak")}</span>
                   </div>
                 )}

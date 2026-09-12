@@ -267,7 +267,7 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
                       />
                     </div>
                     <span className="text-[10px] font-medium capitalize text-ink-soft">{new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`))}</span>
-                    <span className="tnum text-[9px] text-ink-dim">{sec(d.wavePeriodMaxS)}</span>
+                    <span className="tnum text-[10px] text-ink-dim">{sec(d.wavePeriodMaxS)}</span>
                   </div>
                 );
               })}

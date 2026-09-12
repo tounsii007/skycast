@@ -218,7 +218,7 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
               <RingGauge value={Math.min(pm25, 50)} max={50} color={vd.color} size={96} />
               <span className="absolute flex flex-col items-center leading-none">
                 <span className="tnum text-2xl font-bold tracking-tight" style={{ color: vd.color }}>{fmtNum(round1(pm25), bcp)}</span>
-                <span className="mt-0.5 text-[9px] text-ink-dim">µg/m³ PM2.5</span>
+                <span className="mt-0.5 text-[10px] text-ink-dim">µg/m³ PM2.5</span>
               </span>
             </HoverTip>
             <div className="min-w-0 flex-1">
@@ -277,7 +277,7 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
                   ))}
                 </div>
                 </HoverTip>
-                <div className="mt-1 flex gap-4 text-[9px] text-ink-dim tnum">
+                <div className="mt-1 flex gap-4 text-[10px] text-ink-dim tnum">
                   <span><span className="me-1 inline-block size-2 rounded-full align-middle" style={{ background: ACCENTS.good }} />{aht(lang, "lWho")} {g.who}</span>
                   <span><span className="me-1 inline-block size-2 rounded-full align-middle" style={{ background: ACCENTS.bad }} />{aht(lang, "lEu")} {g.eu}</span>
                   <span className="opacity-70">{aht(lang, "lEu2030")} {g.eu2030}</span>
@@ -323,7 +323,7 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
             <tbody>
               {h.yearly.map((y) => (
                 <tr key={y.year} className="border-t border-white/5">
-                  <td className="py-1.5 text-ink-soft">{y.year}{!y.complete && <span className="ms-1 text-[9px] text-ink-dim">({aht(lang, "lYtd")})</span>}</td>
+                  <td className="py-1.5 text-ink-soft">{y.year}{!y.complete && <span className="ms-1 text-[10px] text-ink-dim">({aht(lang, "lYtd")})</span>}</td>
                   <td className="py-1.5 text-end tnum font-medium" style={{ color: pmColor(y.pm25) }}>{y.pm25 == null ? "—" : fmtNum(round1(y.pm25), bcp)}</td>
                   <td className="py-1.5 text-end tnum text-ink-soft">{y.usAqi == null ? "—" : fmtNum(round(y.usAqi), bcp)}</td>
                   <td className="py-1.5 text-end tnum text-ink-dim">{fmtNum(y.samples, bcp)}</td>
@@ -463,7 +463,7 @@ function TrendSpark({ yearly, trend, lang }: { yearly: AirHistory["yearly"]; tre
         ))}
       </svg>
       </ScrubOverlay>
-      <div className="mt-1 flex justify-between text-[9px] text-ink-dim tnum">
+      <div className="mt-1 flex justify-between text-[10px] text-ink-dim tnum">
         <span>{minX}</span>
         <span>{fmtNum(Math.round(minY), bcp)}–{fmtNum(Math.round(maxY), bcp)} µg/m³</span>
         <span>{maxX}</span>
@@ -499,7 +499,7 @@ function AirCalendar({ days, lang }: { days: AirHistory["calendar"]; lang: PageL
   return (
     <div className="mt-3 overflow-x-auto" dir="ltr">
       <div style={{ width: numCols * STEP }}>
-        <div className="relative h-3.5 text-[9px] text-ink-dim">
+        <div className="relative h-3.5 text-[10px] text-ink-dim">
           {labels.map((l) => (
             <span key={`${l.col}-${l.text}`} className="absolute top-0 tnum" style={{ left: l.col * STEP }}>{l.text}</span>
           ))}
@@ -525,7 +525,7 @@ function AirCalendar({ days, lang }: { days: AirHistory["calendar"]; lang: PageL
           })}
         </div>
       </div>
-      <div className="mt-3 flex items-center gap-1.5 text-[9px] text-ink-dim">
+      <div className="mt-3 flex items-center gap-1.5 text-[10px] text-ink-dim">
         <span>{aqiBand(20, lang).label}</span>
         {[20, 75, 125, 175, 250].map((a) => <span key={a} className="rounded-sm" style={{ width: CELL, height: CELL, background: aqiBand(a, lang).color }} aria-hidden="true" />)}
         <span>{aqiBand(250, lang).label}</span>

@@ -240,7 +240,7 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
                   <div className="flex h-20 w-full items-end justify-center">
                     <div className="w-full max-w-[1.75rem] rounded-t-md" style={{ height: `${Math.max(3, prob * 100)}%`, background: `linear-gradient(to top, ${strong ? ACCENTS.info : tint(ACCENTS.info, 45)}, ${tint(ACCENTS.info, 70)})` }} />
                   </div>
-                  <span className="text-[9px] font-medium capitalize text-ink-soft">{wd(d.date)}</span>
+                  <span className="text-[10px] font-medium capitalize text-ink-soft">{wd(d.date)}</span>
                 </div>
               );
             })}

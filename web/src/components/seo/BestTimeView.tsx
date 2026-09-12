@@ -290,7 +290,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
                     <AnimatedWeatherIcon code={d.code} isDay temp={d.hi} label={cond} className="size-7" />
                     <span className="text-xs font-semibold text-ink tnum"><span className={hotCls("", d.hi)} style={hotStyle(d.hi)}>{d.hi}°</span></span>
                     <span className="text-[10px] text-ink-dim tnum">{d.lo}°</span>
-                    <span className="inline-flex items-center gap-0.5 text-[9px] text-cold tnum"><Droplets className="size-2.5" aria-hidden="true" />{d.pop}%</span>
+                    <span className="inline-flex items-center gap-0.5 text-[10px] text-cold tnum"><Droplets className="size-2.5" aria-hidden="true" />{d.pop}%</span>
                   </div>
                 );
               })}
@@ -428,7 +428,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
                   <AnimatedWeatherIcon code={d.code} isDay temp={d.hi} label={cond} className="size-7" />
                   <span className="text-xs font-semibold text-ink tnum"><span className={hotCls("", d.hi)} style={hotStyle(d.hi)}>{d.hi}°</span></span>
                   <span className="text-[10px] text-ink-dim tnum">{d.lo}°</span>
-                  <span className="inline-flex items-center gap-0.5 text-[9px] text-cold tnum"><Droplets className="size-2.5" aria-hidden="true" />{d.pop}%</span>
+                  <span className="inline-flex items-center gap-0.5 text-[10px] text-cold tnum"><Droplets className="size-2.5" aria-hidden="true" />{d.pop}%</span>
                 </div>
               );
             })}
@@ -448,7 +448,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
                 style={{ background: nn(e.temp) ? BAND_COLOR[e.band] : "var(--color-veil)" }}
                 title={`${MONTHS_LONG[e.m]} · ${t(`band.${e.band}`)}`}
               />
-              <span className="text-[9px] font-medium text-ink-dim">{MONTHS_SHORT[e.m].slice(0, 1)}</span>
+              <span className="text-[10px] font-medium text-ink-dim">{MONTHS_SHORT[e.m].slice(0, 1)}</span>
             </div>
           ))}
         </div>

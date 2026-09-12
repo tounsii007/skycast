@@ -775,7 +775,7 @@ export function CountryMap({
               >
               {accent && (
                 <span
-                  className="absolute -top-1.5 -end-1.5 grid size-4 place-items-center rounded-full text-[9px] font-black leading-none text-on-brand shadow-sm"
+                  className="absolute -top-1.5 -end-1.5 grid size-4 place-items-center rounded-full text-[10px] font-black leading-none text-on-brand shadow-sm"
                   style={{ background: accent }}
                   title={isHot ? t("outlook.hottest") : t("outlook.coldest")}
                   aria-hidden

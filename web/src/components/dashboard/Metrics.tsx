@@ -683,7 +683,7 @@ export function WindCard() {
           <div className="tnum text-[28px] font-bold leading-none" style={{ color, textShadow: `0 0 14px ${tint(color, 33)}` }}>
             <WindSpeedNumber speed={c.windSpeed} system={units} tag={tag} reduce={reduce} />
           </div>
-          <div className="mt-0.5 text-[9px] font-semibold uppercase tracking-wide text-ink-dim">{spd}</div>
+          <div className="mt-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{spd}</div>
         </div>
       </div>
       <div className="mt-2 flex items-center gap-2 text-xs text-ink-soft">

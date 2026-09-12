@@ -9,13 +9,16 @@
 // crawlers see the same links.
 import Link from "next/link";
 import { Flag } from "@/components/ui/Flag";
+import { SuggestRow } from "@/components/ui/SuggestRow";
 
 /** [slug, countryCode, localized name, dim meta line]. */
 export type PeakRow = [string, string, string, string];
 
-export function PeakChipList({ rows, base }: { rows: PeakRow[]; base: string }) {
+/** The row is a SuggestRow of its OWN links: wrapped from outside, SuggestRow would count one
+ *  child (this component) and never show its button while the CSS still hid chip 4 onwards. */
+export function PeakChipList({ rows, base, className }: { rows: PeakRow[]; base: string; className: string }) {
   return (
-    <>
+    <SuggestRow className={className}>
       {rows.map(([slug, cc, name, meta]) => (
         <Link key={slug} href={`${base}/${slug}`} className="group chip-lead">
           <span className="flag-dot">
@@ -25,6 +28,6 @@ export function PeakChipList({ rows, base }: { rows: PeakRow[]; base: string }) 
           <span className="text-ink-dim">· {meta}</span>
         </Link>
       ))}
-    </>
+    </SuggestRow>
   );
 }

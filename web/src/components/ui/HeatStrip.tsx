@@ -127,7 +127,7 @@ export function HeatStrip({
       </div>
 
       {tickEvery && tickLabel && (
-        <div className="mt-1 flex text-[9px] text-ink-dim">
+        <div className="mt-1 flex text-[10px] text-ink-dim">
           {values.map((_, i) =>
             i % tickEvery === 0 ? (
               <span key={i} className="tnum" style={{ flex: tickEvery, minWidth: 0 }}>

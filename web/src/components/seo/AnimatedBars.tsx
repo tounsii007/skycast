@@ -52,7 +52,7 @@ export function AnimatedBars({ bars, height = 60, unit = "", tipUnit }: { bars: 
               transition={{ delay: Math.min(i * 0.05, 0.5), duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
             />
           </div>
-          <span className="w-full truncate text-center text-[9px] text-ink-dim transition group-hover:text-ink-soft">{b.label}</span>
+          <span className="w-full truncate text-center text-[10px] text-ink-dim transition group-hover:text-ink-soft">{b.label}</span>
         </HoverTip>
       ))}
     </div>
