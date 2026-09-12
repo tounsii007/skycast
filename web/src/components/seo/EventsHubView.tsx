@@ -285,21 +285,20 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
           // Short utility classes and sprite icons: this card repeats 722 times, and its long class
           // strings plus two inline lucide SVGs were a third of the page (see globals.css / SpriteIcon).
           className="group event-card"
+          // The theme colour once, as a custom property: event-stripe / event-tile read it.
+          style={{ ["--a" as string]: ui.accent }}
         >
-          {/* Accent bar + themed icon chip */}
-          <span className="h-full w-1 shrink-0 self-stretch" style={{ backgroundColor: ui.accent }} aria-hidden="true" />
-          <span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ backgroundColor: `${ui.accent}22` }} aria-hidden="true">
-            {c.theme === "music" ? (
-              <SpriteIcon id={MUSIC_ID} className="size-5" style={{ color: ui.accent }} />
-            ) : (
-              <ui.Icon className="size-5" style={{ color: ui.accent }} />
-            )}
+          {/* Accent bar + themed icon chip (the icon inherits the tile's colour) */}
+          <span className="event-stripe" aria-hidden="true" />
+          <span className="event-tile" aria-hidden="true">
+            {c.theme === "music" ? <SpriteIcon id={MUSIC_ID} className="size-5" /> : <ui.Icon className="size-5" />}
           </span>
           <div className="min-w-0 flex-1">
-            <div className="truncate text-sm font-semibold text-ink">{/\b\d{4}\b/.test(c.name) ? c.name : `${c.name} ${c.year}`}</div>
+            <div className="event-title">{/\b\d{4}\b/.test(c.name) ? c.name : `${c.name} ${c.year}`}</div>
             <div className="event-meta">
               <SpriteIcon id={CALENDAR_DAYS_ID} className="size-3.5 text-brand" />
-              <span suppressHydrationWarning className="truncate">{dateLabel(c)} · {localizedCity(c.city, code)}, {localizedCountry(c.countryCode, code, c.country)}</span>
+              {/* One string, not four JSX pieces: React separates adjacent text with <!-- -->. */}
+              <span suppressHydrationWarning className="truncate">{`${dateLabel(c)} · ${localizedCity(c.city, code)}, ${localizedCountry(c.countryCode, code, c.country)}`}</span>
             </div>
           </div>
           <span className="event-badge">{badge(c)}</span>

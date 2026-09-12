@@ -12,7 +12,6 @@ import { Globe2, Newspaper } from "lucide-react";
 import { CardGrid } from "@/components/ui/CardGrid";
 import { SuggestRow } from "@/components/ui/SuggestRow";
 import { Flag } from "@/components/ui/Flag";
-import { HoverArrow } from "@/components/ui/HoverArrow";
 import { tint } from "@/lib/colors";
 
 /** [heading, ISO-2 or null for the worldwide card, accent colour, [slug, label][]]. */
@@ -59,9 +58,7 @@ export function NewsCards({
           <SuggestRow className="relative flex flex-wrap gap-2" tight labelMore={labelMore} labelLess={labelLess} tag={tag}>
             {topics.map(([slug, label]) => (
               <Link key={slug} href={`${base}/${slug}`} className="group link-chip">
-                {label}
-                <HoverArrow className="hover-arrow" />
-              </Link>
+                {label}              </Link>
             ))}
           </SuggestRow>
         </section>

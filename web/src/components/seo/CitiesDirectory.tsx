@@ -11,7 +11,6 @@ import { tint } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
 import Link from "next/link";
 import { Building2, Search, MapPin, Clock, Star, ArrowRight } from "lucide-react";
-import { HoverArrow } from "@/components/ui/HoverArrow";
 import { useLocale, localeTag } from "@/lib/i18n";
 import { useRouteDict } from "@/components/i18n/RouteDictProvider";
 import { useLocation } from "@/lib/location-context";
@@ -95,9 +94,7 @@ function CityChip({ city, code, prefix }: { city: DirCity; code: string; prefix:
       href={`${prefix}${city.path}`}
       className="group link-chip"
     >
-      {localizedCity(city.name, code, city.cc)}
-      <HoverArrow className="hover-arrow" />
-    </Link>
+      {localizedCity(city.name, code, city.cc)}    </Link>
   );
 }
 

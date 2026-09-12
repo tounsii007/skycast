@@ -10,7 +10,6 @@ import { useEffect, useMemo, useState } from "react";
 import { tint } from "@/lib/colors";
 import Link from "next/link";
 import { Search, Waves } from "lucide-react";
-import { HoverArrow } from "@/components/ui/HoverArrow";
 import { useLocale } from "@/lib/i18n";
 import { CardGrid } from "@/components/ui/CardGrid";
 import { SuggestRow } from "@/components/ui/SuggestRow";
@@ -269,9 +268,7 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
               <SuggestRow className="relative flex flex-wrap gap-2" tight labelMore={tApp("nav.more")} labelLess={showLessLabel(code)} tag={tag}>
                 {g.items.map((it) => (
                   <Link key={it.slug} href={`${prefix}/beach-weather/${it.slug}`} className="group link-chip">
-                    {it.name}
-                    <HoverArrow className="hover-arrow" />
-                  </Link>
+                    {it.name}                  </Link>
                 ))}
               </SuggestRow>
             </section>

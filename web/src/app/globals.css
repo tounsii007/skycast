@@ -956,10 +956,23 @@ button:is(.chip, .chip-icon, .chip-lead):focus-visible {
    string 2.405 times (~350 KB) plus 2.405 hover-arrow strings, /mountains the flag-dot string
    1.722 times, /event-weather six card strings 722 times each. The string also rides into the
    RSC payload, so every byte counted twice. One short class per shape; the looks are unchanged. */
+/* The "opens a page" arrow is drawn by the chip itself (::after + a mask of lucide's arrow-up-right)
+   instead of an <svg><use/></svg> in every chip: that element was 94 of a beach chip's 177 bytes,
+   2.405 times on /beach-weather, for a glyph that is invisible until hover. Same size, colour
+   (currentColor = ink-dim) and fade as the old `hover-arrow`. */
 @utility link-chip {
   @apply inset-surface flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[13px] text-ink-soft transition duration-200;
+  &::after {
+    content: "";
+    @apply size-3 shrink-0 bg-current text-ink-dim opacity-0 transition;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
   &:hover {
     @apply -translate-y-0.5 bg-veil text-ink ring-1 ring-brand/30;
+  }
+  &:hover::after {
+    opacity: 1;
   }
 }
 @utility hover-arrow {
@@ -997,6 +1010,21 @@ button:is(.chip, .chip-icon, .chip-lead):focus-visible {
 }
 @utility event-badge {
   @apply shrink-0 rounded-full bg-brand/15 px-2.5 py-1 text-[11px] font-semibold text-brand;
+}
+/* The card's theme colour arrives ONCE, as `--a` on the <a>; stripe, tile and icon read it. Before,
+   three inline styles per card carried the same hex (722 cards on /event-weather). The tile's
+   13 % equals the old `${accent}22` hex alpha (0x22 / 255). */
+@utility event-stripe {
+  @apply h-full w-1 shrink-0 self-stretch;
+  background-color: var(--a);
+}
+@utility event-tile {
+  @apply grid size-9 shrink-0 place-items-center rounded-xl;
+  background-color: color-mix(in srgb, var(--a) 13%, transparent);
+  color: var(--a);
+}
+@utility event-title {
+  @apply truncate text-sm font-semibold text-ink;
 }
 
 @utility chip {
