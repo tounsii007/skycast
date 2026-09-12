@@ -57,9 +57,22 @@ function maFeedUrl(slug: string): string {
  * the data behind the per-country /severe-weather/<country> page. Pure (xml + now in) so it
  * unit-tests without a network. Deduped by area+event; onset/expiry window matches meteoalarm().
  */
+/** One CAP alert (one `cap:identifier`) can cover several areas, and the feed lists it once per
+ *  area — correctly kept as separate entries (deduped by area|event), but all carrying the same
+ *  identifier. Used as the React key on /severe-weather/<country>, that gave "two children with
+ *  the same key" (DWD alert, check of 12.09.2026). A repeat identifier gets its area appended;
+ *  a unique one stays exactly as the feed wrote it. */
+function uniqueId(identifier: string, area: string, fallback: string, used: Set<string>): string {
+  const base = identifier || fallback;
+  const id = used.has(base) ? `${base}|${area}` : base;
+  used.add(id);
+  return id;
+}
+
 export function parseMeteoalarmCountry(xml: string, now: number): Warn[] {
   const out: Warn[] = [];
   const seen = new Set<string>();
+  const usedIds = new Set<string>();
   for (const e of xml.split("<entry>").slice(1)) {
     const expires = Date.parse(grab(e, /<cap:expires>([^<]*)</));
     const onset = Date.parse(grab(e, /<cap:onset>([^<]*)</));
@@ -72,7 +85,7 @@ export function parseMeteoalarmCountry(xml: string, now: number): Warn[] {
     seen.add(key);
     const title = grab(e, /<title>([^<]*)</);
     out.push({
-      id: grab(e, /<cap:identifier>([^<]*)</) || key,
+      id: uniqueId(grab(e, /<cap:identifier>([^<]*)</), area, key, usedIds),
       severity: sevFromColor(title) ?? sevFromWord(grab(e, /<cap:severity>([^<]*)</)),
       icon: iconFor(`${event} ${title}`),
       title: title.replace(/\s+issued for[\s\S]*$/i, "").trim() || event,
@@ -112,6 +125,7 @@ export async function meteoalarm(ctx: WarnCtx): Promise<Warn[]> {
 
   const out: Warn[] = [];
   const seen = new Set<string>();
+  const usedIds = new Set<string>();
   for (const e of xml.split("<entry>").slice(1)) {
     const area = grab(e, /<cap:areaDesc>([^<]*)</);
     const areaWords = new Set(words(area));
@@ -133,7 +147,7 @@ export async function meteoalarm(ctx: WarnCtx): Promise<Warn[]> {
 
     const title = grab(e, /<title>([^<]*)</);
     out.push({
-      id: grab(e, /<cap:identifier>([^<]*)</) || key,
+      id: uniqueId(grab(e, /<cap:identifier>([^<]*)</), area, key, usedIds),
       severity: sevFromColor(title) ?? sevFromWord(grab(e, /<cap:severity>([^<]*)</)),
       icon: iconFor(`${event} ${title}`),
       title: title.replace(/\s+issued for[\s\S]*$/i, "").trim() || event,

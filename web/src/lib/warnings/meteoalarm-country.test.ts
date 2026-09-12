@@ -27,6 +27,20 @@ describe("parseMeteoalarmCountry", () => {
     expect(w.some((x) => x.area === "Corse")).toBe(false);
   });
 
+  it("gives every warning a unique id when one CAP alert covers several areas", () => {
+    // One identifier, two areas — the feed lists the alert once per area (DWD, 12.09.2026). Both
+    // stay (different areas), but they are React keys on the country board, so they must differ.
+    const feed =
+      `<feed>` +
+      entry({ area: "Kreis Marburg-Biedenkopf", event: "Gewitter", sev: "Moderate", title: "Orange thunderstorm warning", expires: "2025-07-15T20:00:00Z", id: "dwd-1" }) +
+      entry({ area: "Kreis Gießen", event: "Gewitter", sev: "Moderate", title: "Orange thunderstorm warning", expires: "2025-07-15T20:00:00Z", id: "dwd-1" }) +
+      `</feed>`;
+    const w = parseMeteoalarmCountry(feed, NOW);
+    expect(w.length).toBe(2);
+    expect(new Set(w.map((x) => x.id)).size).toBe(2);
+    expect(w.map((x) => x.id)).toContain("dwd-1"); // the first keeps the feed's identifier as-is
+  });
+
   it("returns [] for an empty or entry-less feed", () => {
     expect(parseMeteoalarmCountry("<feed></feed>", NOW)).toEqual([]);
     expect(parseMeteoalarmCountry("", NOW)).toEqual([]);
