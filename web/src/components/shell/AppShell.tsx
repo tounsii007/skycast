@@ -129,6 +129,18 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
   // than always-cyan. Purely a CSS variable; no per-frame state.
   const accentNow = ACCENT_FOR_KIND(kind, isDay);
 
+  // A tap on the search field BEFORE hydration used to do nothing — on a heavy city page that is
+  // the first 3–4 s (live, 12.09.2026). The early-click script in the root layout records it; the
+  // moment this shell is interactive we honour it.
+  useEffect(() => {
+    const w = window as Window & { __wvSearchPending?: boolean; __wvHydrated?: boolean };
+    w.__wvHydrated = true;
+    if (w.__wvSearchPending) {
+      w.__wvSearchPending = false;
+      setSearchOpen(true);
+    }
+  }, []);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {

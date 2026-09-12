@@ -1,37 +1,35 @@
 "use client";
 
 import { type ReactNode } from "react";
-import { AnimatePresence, m as motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 
 /**
- * Coherent route-change transition for the seven views. Keyed on the pathname
- * so each navigation crossfades + slides the new page in, giving the app a
- * "these are pages in one product" feel instead of an instant content swap.
+ * Route-change transition for the views: the new page (or its loading skeleton) fades in quickly.
  *
- * Transform/opacity only (compositor-friendly), and the global
- * `<MotionConfig reducedMotion="user">` in AppShell + the reduced-motion CSS
- * guard collapse it to an instant swap for users who prefer reduced motion.
+ * There is deliberately NO exit phase any more. It was `AnimatePresence mode="wait"`: the old page
+ * faded out for 250 ms, and only THEN did the new tree mount — starting at opacity 0. So every
+ * navigation opened with an empty content area, exactly where the ViewSkeleton (loading.tsx) was
+ * supposed to be standing (measured live on 12.09.2026: a blank main area right after the click).
+ * Keyed on the pathname, the new tree now replaces the old one in the same commit and only fades
+ * in from 0.4 — the skeleton is visible from the first frame.
  *
- * Heavy WebGL views (/map radar, /cities country map) are exempted from the
- * vertical exit/enter offset — they keep an opacity-only fade so a re-mounting
- * canvas doesn't repaint mid-translate.
+ * Transform/opacity only (compositor-friendly); the global `<MotionConfig reducedMotion="user">`
+ * in AppShell collapses it for users who prefer reduced motion. Heavy WebGL views keep an
+ * opacity-only fade so a re-mounting canvas doesn't repaint mid-translate.
  */
 export function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const heavy = pathname.startsWith("/weather-map") || pathname.startsWith("/weather-cities");
+  const heavy = pathname.startsWith("/weather-map") || pathname.startsWith("/weather-cities") || /^\/[a-z]{2}\/weather-map/.test(pathname);
 
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div
-        key={pathname}
-        initial={heavy ? { opacity: 0 } : { opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={heavy ? { opacity: 0 } : { opacity: 0, y: -6 }}
-        transition={{ duration: 0.25, ease: [0.2, 0.8, 0.2, 1] }}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
+    <motion.div
+      key={pathname}
+      initial={heavy ? { opacity: 0.4 } : { opacity: 0.4, y: 4 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.18, ease: [0.2, 0.8, 0.2, 1] }}
+    >
+      {children}
+    </motion.div>
   );
 }

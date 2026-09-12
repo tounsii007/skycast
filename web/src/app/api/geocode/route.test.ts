@@ -22,7 +22,10 @@ describe("GET /api/geocode", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it("proxies the upstream search JSON verbatim with a 1h cache", async () => {
-    const upstream = { results: [{ id: 1, name: "Vienna", latitude: 48.2, longitude: 16.37 }] };
+    // A name no alias table and no big-city index knows, so nothing is added to the upstream rows.
+    // ("Vienna" used to be the example; with lang=de the route now ALSO asks for "Wien" and adds
+    // the Austrian capital — the exact gap measured live on 12.09.2026.)
+    const upstream = { results: [{ id: 1, name: "Zwackelsdorf", latitude: 48.2, longitude: 16.37 }] };
     let calledUrl = "";
     vi.stubGlobal(
       "fetch",
@@ -32,15 +35,15 @@ describe("GET /api/geocode", () => {
       }),
     );
 
-    const res = await GET(get("q=Vienna&lang=de"));
+    const res = await GET(get("q=Zwackelsdorf&lang=de"));
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual(upstream);
     expect(res.headers.get("cache-control")).toBe("public, max-age=3600, s-maxage=3600");
     expect(calledUrl).toContain(GEO_URL);
-    expect(calledUrl).toContain("name=Vienna");
+    expect(calledUrl).toContain("name=Zwackelsdorf");
     expect(calledUrl).toContain("language=de");
     // The browser must never see the upstream URL.
-    const body = await GET(get("q=Vienna")).then((r) => r.text());
+    const body = await GET(get("q=Zwackelsdorf")).then((r) => r.text());
     expect(body).not.toContain(GEO_URL);
   });
 

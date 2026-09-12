@@ -77,8 +77,15 @@ const AD_SCRIPT_SRC = [
   "https://adservice.google.com", // ad selection
   "https://www.googletagservices.com", // legacy tag services
   "https://ep2.adtrafficquality.google", // Google's invalid-traffic / spam signals
+  // Google's consent platform ("Funding Choices"): the CMP loader that shows the EU/UK consent
+  // message and issues the Consent Mode 'update'. It was missing, and the browser refused it on
+  // every page — console, live 12.09.2026: "Loading the script 'https://fundingchoicesmessages.
+  // google.com/i/ca-pub-…' violates … script-src". No CMP means no consent message, so AdSense
+  // in the EEA stayed on the Consent Mode defaults (denied) indefinitely.
+  "https://fundingchoicesmessages.google.com",
 ];
 const AD_FRAME_SRC = [
+  "https://fundingchoicesmessages.google.com", // the CMP renders its message in an iframe
   // AdSense renders EVERY creative into a cross-origin iframe from one of these. pagead2 is
   // easy to miss because it is also the script host: besides serving adsbygoogle.js, the
   // loader immediately opens a hidden same-host iframe of its own, and leaving it out logs
@@ -93,6 +100,7 @@ const AD_FRAME_SRC = [
   "https://ep2.adtrafficquality.google",
 ];
 const AD_CONNECT_SRC = [
+  "https://fundingchoicesmessages.google.com", // CMP config + consent-state requests
   "https://pagead2.googlesyndication.com",
   "https://googleads.g.doubleclick.net",
   "https://tpc.googlesyndication.com",

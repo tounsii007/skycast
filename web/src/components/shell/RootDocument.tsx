@@ -116,6 +116,16 @@ export function RootDocument({
             script string lives in lib/theme.ts next to the provider that owns
             the same rules (ADR-0005). */}
         <script dangerouslySetInnerHTML={{ __html: THEME_NO_FLASH_SCRIPT }} />
+        {/* Early-click capture for the search field. Before hydration the search trigger is a
+            dead button — on a heavy city page that was the first 3–4 s (live, 12.09.2026). This
+            records the tap; AppShell opens the dialog the moment it hydrates. Capture phase, and
+            a no-op once __wvHydrated is set, so it never competes with React's own handler. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.addEventListener('click',function(e){if(window.__wvHydrated)return;var t=e.target;t=t&&t.closest&&t.closest('[data-open-search]');if(t)window.__wvSearchPending=true},true)",
+          }}
+        />
         {/* Google Consent Mode v2 defaults — MUST run before the AdSense loader, so nothing
             is stored or sent until Google's CMP has collected a choice and issued the
             'update'. A PLAIN inline script, like the theme one above, NOT next/script: in the App

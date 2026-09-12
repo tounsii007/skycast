@@ -7,6 +7,7 @@
 
 import { describe, expect, it } from "vitest";
 import {
+  dedupeNearby,
   distanceKm,
   matchTier,
   matchTierFor,
@@ -103,6 +104,21 @@ describe("Ortssuche — Reihenfolge", () => {
     expect(rankGeoResults(rows, ["Ab"], null).map((r) => r.id)).toEqual([0, 1, 2]);
   });
 
+  it("setzt Berlin auf „Berl“ vor gleich kurze Dörfer (live 12.09.2026: Berlin auf Platz 4)", () => {
+    const rows: RankableGeo[] = [
+      { name: "Berl", latitude: 31.43, longitude: 77.33, countryCode: "IN", effectivePopulation: 0 },
+      { name: "Berl", latitude: 51.9, longitude: 7.72, countryCode: "DE", effectivePopulation: 0 },
+      { name: "Berlin", latitude: 52.52, longitude: 13.4, countryCode: "DE", effectivePopulation: 3_426_354 },
+    ];
+    expect(rankGeoResults(rows, ["Berl"], null)[0].name).toBe("Berlin");
+    // Der exakte Treffer behält einen Vorsprung unter gleich Großen.
+    const same: RankableGeo[] = [
+      { name: "Ulmen", effectivePopulation: 3000 },
+      { name: "Ulm", effectivePopulation: 3000 },
+    ];
+    expect(rankGeoResults(same, ["Ulm"], null)[0].name).toBe("Ulm");
+  });
+
   it("bevorzugt bei gleichem Namen das Land, in dem der Suchende steht", () => {
     const rows: RankableGeo[] = [
       { name: "San José", latitude: 9.93, longitude: -84.08, countryCode: "CR", effectivePopulation: 335007 },
@@ -145,6 +161,25 @@ describe("Treffergüte-Stufen", () => {
   it("behandelt eine leere Eingabe als schlechtesten Treffer statt als Volltreffer", () => {
     expect(matchTierFor("Marburg", "")).toBe(3);
     expect(matchTierFor("Marburg", "   ")).toBe(3);
+  });
+});
+
+describe("dedupeNearby — gleich aussehende Zeilen", () => {
+  it("legt gleichnamige Nachbarn in derselben Region zusammen (live: „Berl, Himachal Pradesh“ zweimal)", () => {
+    const rows = [
+      { name: "Berl", latitude: 31.43, longitude: 77.33, countryCode: "IN", admin1: "Himachal Pradesh" },
+      { name: "Berl", latitude: 31.33, longitude: 76.94, countryCode: "IN", admin1: "Himachal Pradesh" },
+      { name: "Berl", latitude: 51.9, longitude: 7.72, countryCode: "DE", admin1: "Nordrhein-Westfalen" },
+    ];
+    expect(dedupeNearby(rows)).toHaveLength(2);
+  });
+
+  it("lässt gleichnamige Orte weit auseinander stehen", () => {
+    const rows = [
+      { name: "Frankfurt", latitude: 50.11, longitude: 8.68, countryCode: "DE" },
+      { name: "Frankfurt", latitude: 52.34, longitude: 14.55, countryCode: "DE" },
+    ];
+    expect(dedupeNearby(rows)).toHaveLength(2);
   });
 });
 

@@ -138,8 +138,19 @@ export function proximityScore(row: RankableGeo, near?: NearPoint | null): numbe
   return score;
 }
 
+/** Zuschlag für einen EXAKTEN Namenstreffer innerhalb der Namensanfangs-Stufe. Eine
+ *  Zehnerpotenz Einwohner: das exakte „Roma“ in Lesotho (14.000) schlägt damit einen
+ *  gleich großen Präfixtreffer, aber nicht Berlin (3,4 Mio.) auf die Eingabe „Berl“. */
+const EXACT_BONUS = 1;
+
 /**
  * Die Treffer in die Reihenfolge bringen, die ein Mensch erwartet.
+ *
+ * Exakter Treffer (Stufe 0) und Namensanfang (Stufe 1) bilden EINE Stufe; der exakte Treffer
+ * bekommt nur {@link EXACT_BONUS}. Als harte Stufen standen „Berl“ (ein Dorf in NRW) und zwei
+ * gleichnamige indische Weiler auf die Eingabe „Berl“ VOR Berlin — gemessen live am 12.09.2026.
+ * Wer vier Buchstaben tippt, hat das Wort noch nicht zu Ende geschrieben; ein zufällig gleich
+ * kurzer Ortsname ist kein Beleg dafür, dass er gemeint ist.
  *
  * Stabil: bei gleicher Stufe UND gleicher Punktzahl bleibt die Reihenfolge des Geokodierers
  * erhalten (der ursprüngliche Index ist der letzte Vergleich). Ohne diesen Anker wechselte
@@ -152,9 +163,55 @@ export function rankGeoResults<T extends RankableGeo>(
   near?: NearPoint | null,
 ): T[] {
   return rows
-    .map((row, i) => ({ row, i, tier: matchTier(row.name, terms), score: proximityScore(row, near) }))
+    .map((row, i) => {
+      const tier = matchTier(row.name, terms);
+      return {
+        row,
+        i,
+        tier: tier <= 1 ? 1 : tier,
+        score: proximityScore(row, near) + (tier === 0 ? EXACT_BONUS : 0),
+      };
+    })
     .sort((a, b) => a.tier - b.tier || b.score - a.score || a.i - b.i)
     .map((x) => x.row);
+}
+
+/** Ein Treffer, so weit das Zusammenlegen von Dubletten ihn kennen muss. */
+export interface DedupableGeo {
+  name: string;
+  latitude?: number;
+  longitude?: number;
+  countryCode?: string;
+  admin1?: string;
+}
+
+/** Wie nah zwei gleichnamige Treffer derselben Region liegen dürfen, um als DERSELBE Ort zu
+ *  gelten. 50 km: die beiden „Berl“ in Himachal Pradesh, die live untereinander standen, liegen
+ *  38 km auseinander; Frankfurt am Main und Frankfurt (Oder) 440 km. */
+const SAME_PLACE_KM = 50;
+
+/**
+ * Gleichnamige Treffer im selben Land und derselben Region, die weniger als
+ * {@link SAME_PLACE_KM} auseinander liegen, auf den ersten (= besser gerankten) zusammenlegen.
+ *
+ * Der Geokodierer führt Ortsteile und Nachbarweiler oft als eigene Zeilen mit identischem Namen:
+ * „Berl, Himachal Pradesh, Indien“ stand live zweimal untereinander, ebenso „St. Moritz-Bad“.
+ * Für den Suchenden sind das zwei gleich aussehende Zeilen, von denen er keine unterscheiden kann.
+ */
+export function dedupeNearby<T extends DedupableGeo>(rows: readonly T[]): T[] {
+  const kept: T[] = [];
+  for (const row of rows) {
+    const n = normalizeName(row.name);
+    const dup = kept.some((k) => {
+      if (normalizeName(k.name) !== n) return false;
+      if ((k.countryCode || "").toUpperCase() !== (row.countryCode || "").toUpperCase()) return false;
+      if ((k.admin1 || "") !== (row.admin1 || "") && k.admin1 && row.admin1) return false;
+      if (k.latitude == null || k.longitude == null || row.latitude == null || row.longitude == null) return false;
+      return distanceKm(k.latitude, k.longitude, row.latitude, row.longitude) < SAME_PLACE_KM;
+    });
+    if (!dup) kept.push(row);
+  }
+  return kept;
 }
 
 /** `near=52.1,8.7` → Punkt, oder null bei fehlendem/unsinnigem Wert. Der Ländercode kommt

@@ -76,7 +76,16 @@ export function PageHeading({
             zum Titel davor — ohne die Regel stand er am Zeilenende allein. */}
         <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">
           {tr(titleKey)}
-          {placeName && <span className="whitespace-nowrap text-ink-soft"> · {placeName}</span>}
+          {/* Phones: the place on its own line, WITHOUT the middle dot. As one nowrap unit
+              " · Marburg an der Lahn" wrapped whole and the new line began with "·"
+              ("Stündliche Vorhersage / · Marburg an der Lahn", live 12.09.2026). From sm up
+              the title and the place share a line again, joined by the dot. */}
+          {placeName && (
+            <span className="block text-ink-soft sm:inline sm:whitespace-nowrap">
+              <span className="hidden sm:inline"> · </span>
+              {placeName}
+            </span>
+          )}
         </h1>
         <p className="mt-1 text-sm leading-relaxed text-ink-soft text-pretty">{tr(descKey)}</p>
       </div>

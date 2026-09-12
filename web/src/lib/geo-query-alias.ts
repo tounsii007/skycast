@@ -26,7 +26,7 @@
  * Deliberately NOT a third hand-maintained list: every entry returned traces back to a
  * table that is already reviewed and tested elsewhere.
  */
-import { canonicalEnglishName } from "./place-i18n";
+import { canonicalEnglishName, localizedCity } from "./place-i18n";
 import { SEARCH_ALIASES } from "./seo/search-aliases";
 import { slugify } from "./slug";
 
@@ -47,12 +47,32 @@ function sameName(a: string, b: string): boolean {
 }
 
 /**
- * Up to two alternative names worth querying alongside the user's own words, best first.
+ * "Muenchen" → "München", "Ruegen" → "Rügen", "Bad Toelz" → "Bad Tölz": the ae/oe/ue spelling
+ * people type on a keyboard without umlauts. Only ever an EXTRA lookup next to the user's own
+ * words — a false expansion ("Queens" → "Qüns") finds nothing and costs one request, while the
+ * real one was a guaranteed miss before (live, 12.09.2026: "Ruegen" and "Bad Toelz" → 0 results,
+ * "Muenchen" → Munich, North Dakota).
+ */
+export function umlautVariant(query: string): string | undefined {
+  if (!/[aou]e/i.test(query)) return undefined;
+  const v = query
+    .replace(/Ae/g, "Ä").replace(/Oe/g, "Ö").replace(/Ue/g, "Ü")
+    .replace(/ae/g, "ä").replace(/oe/g, "ö").replace(/ue/g, "ü");
+  return v === query ? undefined : v;
+}
+
+/**
+ * Up to three alternative names worth querying alongside the user's own words, best first.
  * Empty (the overwhelmingly common case) when the query is already the canonical name or
  * is a place neither table knows — then the caller does exactly one upstream lookup, as
  * before.
+ *
+ * `lang` adds the name in the READER's language. The backend geocoder answers in that language
+ * and matches on it, so "Munich" with lang=de found Munich, North Dakota and not München — the
+ * German row is called "München" (live, 12.09.2026; "Vienna" likewise returned only US towns).
+ * Asking for {@link localizedCity} of the canonical name closes that gap for every curated city.
  */
-export function geoQueryAliases(query: string): string[] {
+export function geoQueryAliases(query: string, lang?: string): string[] {
   const q = (query || "").trim();
   if (!q) return [];
   const out: string[] = [];
@@ -63,10 +83,14 @@ export function geoQueryAliases(query: string): string[] {
     out.push(v);
   };
 
-  push(canonicalEnglishName(q));
+  const canonical = canonicalEnglishName(q);
+  push(canonical);
+  if (lang) push(localizedCity(canonical ?? q, lang));
 
   const aliasSlug = SEARCH_ALIASES[slugify(q)];
   if (aliasSlug) push(unslug(aliasSlug));
 
-  return out;
+  push(umlautVariant(q));
+
+  return out.slice(0, 3);
 }

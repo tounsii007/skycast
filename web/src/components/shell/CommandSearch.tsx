@@ -101,11 +101,13 @@ export function CommandSearch({ open, onClose }: Props) {
     }
     // Remember what was focused so we can return focus when the dialog closes.
     restoreRef.current = document.activeElement as HTMLElement | null;
-    // Seed the focus-trap cache once the dialog has mounted.
-    const focusTimer = window.setTimeout(() => {
-      inputRef.current?.focus();
-      refreshFocusables();
-    }, 60);
+    // Focus NOW, not after a timer. It used to wait 60 ms for the dialog to mount, and every key
+    // typed in that window landed on <body>: click the search, type "Berl" straight away, and the
+    // field stayed empty (reproduced live on 12.09.2026). The input also carries autoFocus, so it
+    // is focused in the same commit that mounts it; this call covers a reopen of a mounted input.
+    inputRef.current?.focus();
+    // The focus-trap cache still waits one frame for the rows to exist.
+    const focusTimer = window.setTimeout(refreshFocusables, 60);
     return () => window.clearTimeout(focusTimer);
   }, [open]);
 
@@ -529,7 +531,9 @@ export function CommandSearch({ open, onClose }: Props) {
               {!loading && settledNow && !settledNow.failed && rows.length === 0 && (
                 <div className="px-3 py-8 text-center text-sm text-ink-dim">
                   <MapPin className="mx-auto mb-2 size-5 opacity-60" />
-                  {t("lbl.noPlaces")} “{q}”.
+                  {/* The query in bold rather than in quotes: the English “…” pair was wrong in every
+                      language that quotes differently („…“, «…», 「…」) — bold reads right in all 34. */}
+                  {t("lbl.noPlaces")} <strong className="font-semibold text-ink">{q}</strong>
                 </div>
               )}
             </div>

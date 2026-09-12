@@ -128,6 +128,7 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
       <div className="ms-auto flex shrink-0 items-center gap-2">
         <button
           onClick={onOpenSearch}
+          data-open-search=""
           aria-label={t("act.search")}
           className="glass group hidden h-[38px] items-center gap-2 rounded-2xl px-3.5 text-sm text-ink-soft transition hover:text-ink active:scale-[0.98] lg:flex lg:w-80"
         >
@@ -164,6 +165,7 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
           target on its own row instead of crowding the header and truncating the city. */}
       <button
         onClick={onOpenSearch}
+        data-open-search=""
         aria-label={t("act.search")}
         className="glass group flex h-[38px] w-full items-center gap-2 rounded-2xl px-3.5 text-sm text-ink-soft transition hover:text-ink active:scale-[0.99] lg:hidden pointer-coarse:h-11"
       >

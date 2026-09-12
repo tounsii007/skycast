@@ -21,7 +21,10 @@ import { withApiCounter } from "@/lib/api-stats";
 import { OM, jsonError, proxyJson, safeLang } from "../_upstream";
 import { INTERNAL_ACCEPT_HEADERS, INTERNAL_API_CONFIGURED } from "@/lib/api/internal-auth";
 import { geoQueryAliases } from "@/lib/geo-query-alias";
-import { parseNear, rankGeoResults, type NearPoint, type RankableGeo } from "@/lib/geo-rank";
+import { dedupeNearby, normalizeName, parseNear, rankGeoResults, type NearPoint, type RankableGeo } from "@/lib/geo-rank";
+import { fuzzyMajorRows, majorPrefixRows } from "@/lib/geo-major-index";
+import { airportByIata } from "@/lib/seo/airports";
+import { localizedCountry } from "@/lib/place-i18n";
 
 const MAX_Q = 120; // cap the query length (CWE-1284) before any upstream work.
 /** Wie viele Zeilen wir uns zum Sortieren holen, wenn der Aufrufer nur die üblichen zehn will.
@@ -201,10 +204,11 @@ function mergeRanked(sets: OmResult[][], count: number, terms: readonly string[]
 
 /** One Open-Meteo lookup, parsed. Returns [] on any upstream failure so a broken alias lookup
  *  can never take down the user's own query — the merged path degrades to whichever half worked. */
-async function omRows(q: string, count: number, lang: string, signal?: AbortSignal): Promise<OmResult[]> {
+async function omRows(q: string, count: number, lang: string, signal?: AbortSignal, countryCode?: string): Promise<OmResult[]> {
   const upstream =
     `${OM.geocode}?name=${encodeURIComponent(q)}&count=${count}` +
-    `&language=${encodeURIComponent(lang)}&format=json`;
+    `&language=${encodeURIComponent(lang)}&format=json` +
+    (countryCode ? `&countryCode=${encodeURIComponent(countryCode)}` : "");
   const res = await proxyJson(upstream, CACHE_1H, signal);
   if (!res.ok) return [];
   try {
@@ -221,6 +225,109 @@ async function rowsFor(q: string, count: number, lang: string, signal?: AbortSig
   const backend = await backendRows(q, lang, count, signal);
   if (backend) return backend.map(toOmResult);
   return omRows(q, count, lang, signal);
+}
+
+/** The country a reader of this UI language most likely lives in — the tie-breaker for a postcode
+ *  when the client sent no location. "10115" is Berlin-Mitte AND a Manhattan ZIP; ranked by
+ *  population, New York won for a German reader (live, 12.09.2026). */
+const LANG_COUNTRY: Record<string, string> = {
+  de: "DE", fr: "FR", it: "IT", es: "ES", pt: "PT", nl: "NL", pl: "PL", ru: "RU", uk: "UA", ro: "RO",
+  el: "GR", cs: "CZ", sk: "SK", hu: "HU", sv: "SE", da: "DK", fi: "FI", nb: "NO", bg: "BG", hr: "HR",
+  sl: "SI", lt: "LT", lv: "LV", et: "EE", ca: "ES", is: "IS", tr: "TR", ar: "SA", fa: "IR", ja: "JP",
+  zh: "CN", ko: "KR", vi: "VN",
+};
+const POSTCODE = /^\d{4,5}$/;
+const IATA = /^[A-Za-z]{3}$/;
+
+/** Rank Open-Meteo-shaped rows with the shared rule (lib/geo-rank). */
+function rankOm(rows: OmResult[], terms: readonly string[], near?: NearPoint | null): OmResult[] {
+  const paired = rows.map((r) => ({ r, k: toRankableOm(r) }));
+  const back = new Map(paired.map(({ r, k }) => [k, r]));
+  return rankGeoResults(paired.map((x) => x.k), terms, near).map((k) => back.get(k)!);
+}
+
+/** "FRA" / "jfk" → the airport, as a result row. Only civil fields (plain or shared with an air
+ *  force); a heliport or an air base is not what someone typing a code means. Live the codes found
+ *  "Frankreich" and a dam in New York. */
+function airportRow(q: string, lang: string): OmResult | null {
+  const a = airportByIata(q);
+  if (!a || (a.kind && a.kind !== "mixed")) return null;
+  return {
+    id: undefined,
+    name: `${a.name} (${a.iata})`,
+    latitude: a.lat,
+    longitude: a.lon,
+    country: localizedCountry(a.countryCode, lang, a.countryCode),
+    country_code: a.countryCode,
+    admin1: undefined,
+    timezone: undefined,
+    population: undefined,
+    feature_code: "AIRP",
+  };
+}
+
+/** "Marburg Hessen" / "Paris, Texas": the last word as a region or country filter. Live the
+ *  whole string went to the geocoder as one name and found nothing; "Marburg, Deutschland"
+ *  happened to work only because the geocoder itself understood the comma form. */
+async function regionQualifiedRows(q: string, lang: string, count: number, near: NearPoint | null, signal?: AbortSignal): Promise<OmResult[]> {
+  const parts = q.split(/[\s,]+/).filter(Boolean);
+  if (parts.length < 2) return [];
+  const last = parts.pop()!;
+  // Only a real word can be a region: "Hessen", "Texas", "DE" — not "Paulo&count=999".
+  if (!/^[\p{L}\p{M}.'-]+$/u.test(last)) return [];
+  const qualifier = normalizeName(last);
+  const head = parts.join(" ");
+  if (head.length < 2 || qualifier.length < 2) return [];
+  const rows = await rowsFor(head, RANK_POOL, lang, signal);
+  const hit = rows.filter((r) => {
+    const admin = normalizeName(r.admin1 || "");
+    const country = normalizeName(r.country || "");
+    return admin.startsWith(qualifier) || country.startsWith(qualifier) || (r.country_code || "").toLowerCase() === qualifier;
+  });
+  return dedupeNearby(rankOm(hit, [head], near)).slice(0, count);
+}
+
+/**
+ * The one post-processing step every path goes through, so which source answered can never change
+ * what the reader sees:
+ *   1. big cities whose name starts with the query are added from the local index (lib/geo-major-
+ *      index) — the geocoder alone never delivered Paris for "Pari";
+ *   2. one ranking rule (lib/geo-rank) and one duplicate merge;
+ *   3. if that is still empty: the "Ort Region" split, then the closest big-city names (typos);
+ *   4. a three-letter IATA code puts its airport in front.
+ */
+async function finalize(
+  rows: OmResult[],
+  ctx: { q: string; terms: readonly string[]; near: NearPoint | null; lang: string; count: number; signal?: AbortSignal },
+): Promise<OmResult[]> {
+  const { q, terms, near, lang, count, signal } = ctx;
+  let pool = rows;
+  if (!POSTCODE.test(q)) {
+    const extra = terms.flatMap((t, i) => majorPrefixRows(t, lang, i === 0 ? 4 : 2));
+    // Existing rows first: a geocoder row carries the region and the geoname id, the index row
+    // does not — so the index only ever ADDS a city the geocoder did not deliver.
+    pool = dedupeNearby([...rows, ...extra]);
+  }
+  let out = dedupeNearby(rankOm(pool, terms, near)).slice(0, count);
+  if (out.length === 0) out = await regionQualifiedRows(q, lang, count, near, signal);
+  if (out.length === 0) out = fuzzyMajorRows(q, lang, Math.min(count, 5));
+  if (POSTCODE.test(q)) {
+    // A postcode the reader's own country does not have is almost never meant elsewhere: "10115"
+    // for a German reader is Berlin-Mitte, not the Manhattan ZIP the global lookup returns. When
+    // the country-scoped lookup found nothing, "no result" is the honest answer.
+    const cc = near?.countryCode || LANG_COUNTRY[lang];
+    if (cc) out = out.filter((r) => (r.country_code || "").toUpperCase() === cc.toUpperCase());
+  }
+  if (IATA.test(q)) {
+    const airport = airportRow(q, lang);
+    if (airport) {
+      // Typed in capitals ("FRA") it is almost certainly the code; in lower case ("fra") it may
+      // just be the start of a name, so the airport goes second.
+      const at = q === q.toUpperCase() ? 0 : Math.min(1, out.length);
+      out = [...out.slice(0, at), airport, ...out.slice(at)].slice(0, count);
+    }
+  }
+  return out;
 }
 
 async function __GET(req: Request): Promise<Response> {
@@ -249,14 +356,32 @@ async function __GET(req: Request): Promise<Response> {
   // The user may have typed their OWN language's name for a foreign city ("Roma", "Firenze",
   // "東京", "Москва"). The upstream geocoder matches on the `name` column alone, so those either
   // find the wrong place or nothing at all — ask for the canonical spelling too and merge.
-  const aliases = geoQueryAliases(q);
+  const ctx = { q, near, lang, count, signal: req.signal };
+
+  // A postcode is searched in the reader's own country first (their location, else the country
+  // of the UI language). The backend rejects digits, so this is the Open-Meteo path.
+  if (POSTCODE.test(q)) {
+    const cc = near?.countryCode || LANG_COUNTRY[lang];
+    if (cc) {
+      const local = await omRows(q, pool, lang, req.signal, cc);
+      if (local.length > 0) {
+        return Response.json(
+          { results: await finalize(local, { ...ctx, terms: [q] }) },
+          { headers: { "cache-control": CACHE_1H } },
+        );
+      }
+    }
+  }
+
+  const aliases = geoQueryAliases(q, lang);
   if (aliases.length > 0) {
     const terms = [q, ...aliases];
     const sets = await Promise.all(
       terms.map((term) => rowsFor(term, pool, lang, req.signal)),
     );
+    const merged = mergeRanked(sets, pool, terms, near);
     return Response.json(
-      { results: mergeRanked(sets, count, terms, near) },
+      { results: await finalize(merged, { ...ctx, terms }) },
       { headers: { "cache-control": CACHE_1H } },
     );
   }
@@ -265,7 +390,7 @@ async function __GET(req: Request): Promise<Response> {
   const backend = await backendRows(q, lang, pool, req.signal);
   if (backend) {
     return Response.json(
-      { results: rankBackendGeo(backend, [q], near).slice(0, count).map(toOmResult) },
+      { results: await finalize(rankBackendGeo(backend, [q], near).map(toOmResult), { ...ctx, terms: [q] }) },
       { headers: { "cache-control": CACHE_1H } },
     );
   }
@@ -285,9 +410,9 @@ async function __GET(req: Request): Promise<Response> {
   const text = await res.text();
   try {
     const body = JSON.parse(text) as { results?: OmResult[] };
-    if (Array.isArray(body.results)) {
+    if (Array.isArray(body.results) || body.results === undefined) {
       return Response.json(
-        { ...body, results: mergeRanked([body.results], count, [q], near) },
+        { ...body, results: await finalize(mergeRanked([body.results ?? []], pool, [q], near), { ...ctx, terms: [q] }) },
         { headers: { "cache-control": CACHE_1H } },
       );
     }
