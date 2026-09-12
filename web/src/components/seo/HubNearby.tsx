@@ -156,7 +156,7 @@ export function HubNearby({
               href={`${prefix}/${SEGMENT[kind]}/${it.slug}`}
               className="group chip-lead min-h-8"
             >
-              <span className="flag-dot transition group-hover:ring-brand/30">
+              <span className="flag-dot">
                 <Flag code={it.countryCode} />
               </span>
               <span className="font-medium">{label(it)}</span>

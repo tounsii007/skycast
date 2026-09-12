@@ -38,7 +38,7 @@ function PeakChip({ href, cc, name, meta }: { href: string; cc: string; name: st
       href={href}
       className="group chip-lead"
     >
-      <span className="flag-dot transition group-hover:ring-brand/30">
+      <span className="flag-dot">
         <Flag code={cc} />
       </span>
       <span className="font-medium">{name}</span>

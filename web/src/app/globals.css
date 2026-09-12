@@ -968,8 +968,23 @@ button:is(.chip, .chip-icon, .chip-lead):focus-visible {
     opacity: 1;
   }
 }
+/* The flag <img> itself (components/ui/Flag): /mountains renders it 1.819 times, and each carried
+   an 80-character class string plus an inline width/height style — twice, HTML and RSC. */
+@utility flag-img {
+  @apply inline-block shrink-0 rounded-[3px] object-cover align-middle ring-1 ring-white/15;
+  width: 1.36em;
+  height: 1.02em;
+}
+/* The hover ring used to be written out as `transition group-hover:ring-brand/30` next to it —
+   another 1.722 × 40 characters on /mountains (~76 KB of RSC). Folded in: inside a linked chip
+   (.group) the medallion lights up with it; anywhere else nothing changes. */
 @utility flag-dot {
-  @apply grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-veil-strong;
+  @apply grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-veil-strong transition;
+  @media (hover: hover) {
+    :where(.group):hover & {
+      @apply ring-brand/30;
+    }
+  }
 }
 @utility event-card {
   @apply flex h-full items-center gap-3 overflow-hidden rounded-2xl glass py-3.5 ps-0 pe-4 transition;

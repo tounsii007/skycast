@@ -106,8 +106,9 @@ export function Flag({
       loading="lazy"
       decoding="async"
       onError={handleError}
-      className={`inline-block shrink-0 rounded-[3px] object-cover align-middle ring-1 ring-white/15 ${className}`}
-      style={{ width: "1.36em", height: "1.02em" }}
+      // One utility (globals.css `flag-img`) instead of the class string + inline size style:
+      // /mountains draws 1.819 flags, and both rode into the HTML and the RSC payload each time.
+      className={`flag-img ${className}`}
     />
   );
 }
