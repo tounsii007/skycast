@@ -1,7 +1,7 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { CHEVRON_DOWN_ID, SpriteIcon } from "@/components/ui/SpriteIcon";
 
 /**
  * Der eine Auf-/Zuklapper der App.
@@ -57,8 +57,10 @@ export function DisclosureButton({
       type="button"
       onClick={onToggle}
       aria-expanded={open}
+      // `disclosure-btn` / `disclosure-knob` (globals.css) instead of the long class strings: every
+      // chip row and card grid carries one of these, 178 on /beach-weather alone.
       className={cn(
-        "group inline-flex items-center gap-1.5 font-medium text-ink-soft transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 pointer-coarse:min-h-11",
+        "group disclosure-btn",
         variant === "pill"
           ? "min-h-9 rounded-xl bg-veil px-3 text-xs hover:bg-veil-strong"
           : "w-full justify-center rounded-2xl glass py-2.5 text-sm hover:bg-veil active:scale-[0.99]",
@@ -66,11 +68,11 @@ export function DisclosureButton({
       )}
     >
       <span
-        className="grid size-6 shrink-0 place-items-center rounded-full bg-veil-strong text-ink-dim transition duration-300 group-hover:text-ink"
+        className="disclosure-knob"
         style={open ? { transform: "rotate(180deg)" } : undefined}
         aria-hidden="true"
       >
-        <ChevronDown className="size-3.5" />
+        <SpriteIcon id={CHEVRON_DOWN_ID} className="size-3.5" />
       </span>
       {open ? labelLess : labelMore}
       {!open && count && <span className="tnum text-ink-dim">· {count}</span>}

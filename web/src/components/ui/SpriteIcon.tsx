@@ -9,6 +9,10 @@
  */
 export const CALENDAR_DAYS_ID = "wv-calendar-days";
 export const MUSIC_ID = "wv-music";
+/** The "Mehr" button of every chip row / card grid (DisclosureButton) — 178× on /beach-weather. */
+export const CHEVRON_DOWN_ID = "wv-chevron-down";
+/** The beach-count badge of every country card on /beach-weather (177×). */
+export const WAVES_ID = "wv-waves";
 
 export function SpriteIcon({ id, className = "", style }: { id: string; className?: string; style?: React.CSSProperties }) {
   // `shrink-0`: a bare <svg><use/></svg> has no intrinsic size and gets squeezed in a flex row

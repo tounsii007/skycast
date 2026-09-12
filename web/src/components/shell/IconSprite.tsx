@@ -1,5 +1,5 @@
 import { ARROW_UP_RIGHT_ID } from "@/components/ui/HoverArrow";
-import { CALENDAR_DAYS_ID, MUSIC_ID } from "@/components/ui/SpriteIcon";
+import { CALENDAR_DAYS_ID, CHEVRON_DOWN_ID, MUSIC_ID, WAVES_ID } from "@/components/ui/SpriteIcon";
 
 /**
  * The one-per-document <symbol> definitions the repeated icons reference.
@@ -48,6 +48,16 @@ export function IconSprite() {
         <path d="M9 18V5l12-2v13" />
         <circle cx="6" cy="18" r="3" />
         <circle cx="18" cy="16" r="3" />
+      </symbol>
+      {/* lucide `chevron-down` (the "Mehr" button, one per chip row / card grid) and
+          `waves-horizontal` (beach-count badge), verbatim — ~178 each on /beach-weather. */}
+      <symbol id={CHEVRON_DOWN_ID} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+        <path d="m6 9 6 6 6-6" />
+      </symbol>
+      <symbol id={WAVES_ID} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M2 12q2.5 2 5 0t5 0 5 0 5 0" />
+        <path d="M2 19q2.5 2 5 0t5 0 5 0 5 0" />
+        <path d="M2 5q2.5 2 5 0t5 0 5 0 5 0" />
       </symbol>
     </svg>
   );

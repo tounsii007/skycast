@@ -10,6 +10,7 @@ import { useEffect, useMemo, useState } from "react";
 import { tint } from "@/lib/colors";
 import Link from "next/link";
 import { Search, Waves } from "lucide-react";
+import { SpriteIcon, WAVES_ID } from "@/components/ui/SpriteIcon";
 import { useLocale } from "@/lib/i18n";
 import { CardGrid } from "@/components/ui/CardGrid";
 import { SuggestRow } from "@/components/ui/SuggestRow";
@@ -254,7 +255,7 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
                   <span className="truncate text-base font-semibold tracking-tight text-ink sm:text-lg">{g.country}</span>
                 </h2>
                 <span className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold tabular-nums" style={{ background: `${tint(accent, 10)}`, color: accent }}>
-                  <Waves className="size-3" aria-hidden="true" />
+                  <SpriteIcon id={WAVES_ID} className="size-3" />
                   {g.items.length}
                 </span>
               </div>

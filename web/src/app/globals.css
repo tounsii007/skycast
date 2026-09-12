@@ -1026,6 +1026,16 @@ button:is(.chip, .chip-icon, .chip-lead):focus-visible {
 @utility event-title {
   @apply truncate text-sm font-semibold text-ink;
 }
+/* components/ui/DisclosureButton — the "Mehr" button under every chip row and card grid. */
+@utility disclosure-btn {
+  @apply inline-flex items-center gap-1.5 font-medium text-ink-soft transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 pointer-coarse:min-h-11;
+}
+@utility disclosure-knob {
+  @apply grid size-6 shrink-0 place-items-center rounded-full bg-veil-strong text-ink-dim transition duration-300;
+  :where(.group):hover & {
+    @apply text-ink;
+  }
+}
 
 @utility chip {
   display: inline-block;
