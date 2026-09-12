@@ -59,8 +59,11 @@ export default async function LocalizedProPage({ params }: { params: Promise<{ l
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqLdScript }} />
       <ViewBreadcrumb titleKey="page.proTitle" className="mb-2" lang={lang} />
       <PageHeading titleKey="page.proTitle" descKey="page.proDesc" lang={lang} withPlace />
-      <ProIntro lang={lang} />
+      {/* Data first, the explanatory intro after it and before the FAQ — the same order as every
+          other secondary view (v1.26.11). It used to open the page, a screen of text on a phone
+          before the first reading (live, 12.09.2026). */}
       <ProBoard />
+      <ProIntro lang={lang} />
       <ProFaq lang={lang} />
       <ViewExplore view="pro" lang={lang} />
     </div>

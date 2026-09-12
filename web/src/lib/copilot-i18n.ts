@@ -600,6 +600,31 @@ const POLLEN_TYPES: Record<string, Dict> = {
   vi: { grass: "Cỏ", birch: "Bạch dương", mugwort: "Ngải cứu", ragweed: "Cỏ phấn hương", olive: "Ô liu", alder: "Tống quá sủ" },
 };
 
+/**
+ * The strongest pollen type right now, with its localized name and level word — for the one-line
+ * reading on the /pollen hub (components/seo/LocalCityCta). Same thresholds as the copilot's
+ * allergy card (> 50 grains/m³ high, > 20 moderate), same 34-language tables. Null when no type
+ * carries a value.
+ */
+export function pollenHeadline(code: string, pollen: Record<string, number | undefined> | undefined): { name: string; level: string; value: number; severity: 0 | 1 | 2 } | null {
+  if (!pollen) return null;
+  let bestKey = "";
+  let best = -1;
+  for (const [k, v] of Object.entries(pollen)) {
+    if (typeof v === "number" && Number.isFinite(v) && v > best) {
+      best = v;
+      bestKey = k;
+    }
+  }
+  if (!bestKey || best < 0) return null;
+  const lang = SUPPORTED.has(code) ? code : "en";
+  const names = POLLEN_TYPES[lang] ?? POLLEN_TYPES.en;
+  const words = POLLEN[lang] ?? POLLEN.en;
+  const severity: 0 | 1 | 2 = best > 50 ? 2 : best > 20 ? 1 : 0;
+  const level = severity === 2 ? words.High : severity === 1 ? words.Moderate : words.Low;
+  return { name: names[bestKey] ?? POLLEN_TYPES.en[bestKey] ?? bestKey, level, value: Math.round(best), severity };
+}
+
 export class CopilotL10n {
   readonly lang: string;
   /** Active BCP-47 tag, used to render raw numbers in the locale's native

@@ -37,27 +37,27 @@ describe("NotFoundView — overview is the default landing for invalid paths / 4
     expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("404");
   });
 
-  it("redirects to the language overview route after the beat", () => {
+  it("STAYS on the 404 — no automatic redirect to the overview", () => {
+    // It used to router.replace() to the overview after 2.5 s. An unknown or mistyped place
+    // ("/de/weather/germany/xyzqwertz-dorf") then silently became the home page of the visitor's
+    // own city, without a word that the place was not found (live, 12.09.2026).
     renderNF();
-    expect(replace).not.toHaveBeenCalled(); // not immediate — the 404 is shown first
-    act(() => vi.advanceTimersByTime(2500));
-    expect(replace).toHaveBeenCalledTimes(1);
-    // English is the UN-PREFIXED tree, so its overview is "/" and not "/en". A /en/… URL
-    // answers 200 and cross-canonicalises, i.e. it is a crawlable duplicate of the canonical
-    // one — localePath stopped emitting them site-wide, and this is the 404 shell's share of it.
-    expect(replace).toHaveBeenCalledWith("/");
+    act(() => vi.advanceTimersByTime(10_000));
+    expect(replace).not.toHaveBeenCalled();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("404");
   });
 
   it("offers the overview as the first onward link, at the canonical URL for the locale", () => {
+    // English is the UN-PREFIXED tree, so its overview is "/" and not "/en". A /en/… URL answers
+    // 200 and cross-canonicalises, i.e. it is a crawlable duplicate of the canonical one.
     renderNF();
     const overview = screen.getByRole("link", { name: /overview|dashboard/i });
     expect(overview.getAttribute("href")).toBe("/");
   });
 
-  it("does not redirect if it unmounts before the timer fires (no stray navigation)", () => {
-    const { unmount } = renderNF();
-    unmount();
-    act(() => vi.advanceTimersByTime(5000));
-    expect(replace).not.toHaveBeenCalled();
+  it("offers the search as an onward link", () => {
+    renderNF();
+    const links = screen.getAllByRole("link").map((a) => a.getAttribute("href"));
+    expect(links).toContain("/search");
   });
 });

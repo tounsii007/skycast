@@ -14,6 +14,7 @@ import { SITE_NAME } from "@/lib/site";
  */
 const DISMISS_KEY = "weathervio.install.dismissed";
 const VISITS_KEY = "weathervio.visits";
+const SESSION_KEY = "weathervio.visit-counted";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -38,13 +39,21 @@ export function InstallPrompt() {
     } catch {
       /* storage blocked — fine, just show */
     }
-    // Count visits; only surface from the 2nd visit on so the first run stays calm.
+    // Count VISITS (browser sessions), not page loads; surface only from the 2nd visit on so the
+    // first run stays calm. It counted every full page load, so the second page of the very first
+    // session already raised the banner (live, 12.09.2026: the bar covered the bottom of the page
+    // on the second view of a first visit). A sessionStorage flag makes one session one visit.
     let visits = 2;
     try {
-      visits = (parseInt(localStorage.getItem(VISITS_KEY) || "0", 10) || 0) + 1;
-      localStorage.setItem(VISITS_KEY, String(visits));
+      visits = parseInt(localStorage.getItem(VISITS_KEY) || "0", 10) || 0;
+      if (sessionStorage.getItem(SESSION_KEY) !== "1") {
+        sessionStorage.setItem(SESSION_KEY, "1");
+        visits += 1;
+        localStorage.setItem(VISITS_KEY, String(visits));
+      }
     } catch {
       /* storage blocked — treat as a returning visitor so the prompt can still appear */
+      visits = 2;
     }
     const onBip = (e: Event) => {
       e.preventDefault(); // keep the browser's mini-infobar; we render our own UI

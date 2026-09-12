@@ -5,9 +5,9 @@
 // 30-locale UI. SSR/static prerender renders the default 'en'; the client localizes after
 // mount. All motion is reduced-motion-safe via the global block (.animate-rise / .animate-float
 // / the `flash` keyframe collapse under prefers-reduced-motion).
-import { useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { SHELL_DICT, shellString } from "@/lib/i18n-shell";
 import { CloudOff, Globe2, Home, Plane, Search } from "lucide-react";
 import { useLocaleOptional } from "@/lib/i18n";
 import { localePath } from "@/lib/seo-url";
@@ -36,19 +36,23 @@ export function NotFoundView() {
   // English and keeps rendering. Where a provider IS present — /<lang>/ 404s, and every
   // notFound() inside the app shell — nothing changes and the copy stays localized.
   const loc = useLocaleOptional();
-  const t = loc?.t ?? ((key: string) => NF_FALLBACK_EN[key] ?? key);
-  const code = loc?.code ?? "en";
-  const router = useRouter();
-  // The Overview (dashboard) is the default landing for any invalid path / 404:
-  // an unmatched URL or a bad link still ends up somewhere useful instead of a dead
-  // end. After a short beat (so the 404 + its status are visible to the user and to
-  // crawlers) we send them to this language's overview route (/<lang>). Use replace —
-  // no history entry — so Back doesn't bounce between the bad URL and the dashboard.
+  // Without a provider the language still stands in the URL: /de/weather/… is German. It used to
+  // fall straight to English — a German visitor on a mistyped German URL read "This forecast
+  // drifted off the map" (live, 12.09.2026). The five strings come from the shell slice, which is
+  // client-safe and carries them in all 34 languages.
+  const pathname = usePathname() || "";
+  const pathLang = pathname.split("/")[1] || "";
+  // Checked against the shell slice itself rather than SEO_LANGS: lib/seo/i18n-seo is 130 KB and
+  // would ride into the 404's client bundle for a one-line membership test.
+  const fallbackCode = /^[a-z]{2}$/.test(pathLang) && SHELL_DICT[pathLang] ? pathLang : "en";
+  const t = loc?.t ?? ((key: string) => shellString(fallbackCode, key) ?? NF_FALLBACK_EN[key] ?? key);
+  const code = loc?.code ?? fallbackCode;
+  // NO automatic redirect any more. It sent every 404 to the overview after 2.5 s — so a mistyped
+  // or unknown place ("/de/weather/germany/xyzqwertz-dorf") silently became the home page of the
+  // visitor's OWN city, with no word that the place was not found (live, 12.09.2026). The visitor
+  // could not tell a typo from a working link. The page now stays: it says what happened and
+  // offers the search and the overview as the next step.
   const overview = localePath("/", code);
-  useEffect(() => {
-    const id = window.setTimeout(() => router.replace(overview), 2500);
-    return () => window.clearTimeout(id);
-  }, [router, overview]);
 
   const links = [
     { href: overview, label: t("nav.overview"), Icon: Home, accent: ACCENTS.info },

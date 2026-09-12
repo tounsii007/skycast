@@ -23,6 +23,8 @@ interface Chip {
   color: string;
   label: string;
   value: string;
+  /** Extra classes for the chip — the sun times hide from lg up, see below. */
+  className?: string;
 }
 
 export function TodayInsights() {
@@ -52,8 +54,12 @@ export function TodayInsights() {
   );
 
   const chips: Chip[] = [];
-  if (d0.sunrise) chips.push({ icon: Sunrise, color: ACCENTS.warn, label: t("m.sunrise"), value: hhmm(d0.sunrise) });
-  if (d0.sunset) chips.push({ icon: Sunset, color: ACCENTS.hot, label: t("m.sunset"), value: hhmm(d0.sunset) });
+  // Sun times only below lg. From lg up (the useLargeViewport breakpoint, 1024 px) the sidebar's
+  // SunriseSunsetCard shows both times on its arc, and the hero already counts down to sunset — the
+  // desktop overview carried the same two times three times (live, 12.09.2026). On phones the arc
+  // card is not rendered, so these chips stay the only place for the times there.
+  if (d0.sunrise) chips.push({ icon: Sunrise, color: ACCENTS.warn, label: t("m.sunrise"), value: hhmm(d0.sunrise), className: "lg:hidden" });
+  if (d0.sunset) chips.push({ icon: Sunset, color: ACCENTS.hot, label: t("m.sunset"), value: hhmm(d0.sunset), className: "lg:hidden" });
   if (uvPeak && uvPeak.uvIndex >= 3)
     chips.push({ icon: SunMedium, color: METRIC.uv, label: t("m.uvIndex"), value: `${fmtNum(round(uvPeak.uvIndex), tag)} · ${hh(uvPeak.time)}` });
   if (rain)
@@ -69,7 +75,7 @@ export function TodayInsights() {
       </div>
       <div className="flex flex-wrap gap-2">
         {chips.map((c) => (
-          <div key={c.label} className="metric-tile flex items-center gap-2.5 px-3 py-2">
+          <div key={c.label} className={`metric-tile flex items-center gap-2.5 px-3 py-2 ${c.className ?? ""}`}>
             <span className="grid size-8 shrink-0 place-items-center rounded-xl" style={{ background: `${tint(c.color, 12)}`, boxShadow: `inset 0 0 0 1px ${tint(c.color, 20)}` }}>
               <c.icon className="size-4" style={{ color: c.color }} aria-hidden="true" />
             </span>

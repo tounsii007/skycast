@@ -20,6 +20,7 @@
 // MY_LOCATION_LABEL table the header button uses.
 import { LocateFixed, Loader2 } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
+import { useForecastDataOptional } from "@/lib/forecast-context";
 import { useLocale } from "@/lib/i18n";
 import { useGeolocate } from "@/lib/use-geolocate";
 import { myLocationLabel } from "@/lib/my-location-label";
@@ -69,12 +70,21 @@ export function ViewMyPlace({
         : place.seoPath.replace("/weather/", `/${segment}/`)
       : null;
   const prefix = lang === "en" ? "" : `/${lang}`;
+  // The UV hub showed a link and no number — "UV-Index weltweit", then an FAQ (live, 12.09.2026).
+  // The visitor's current UV is already in the app-wide forecast context, so the card can carry it.
+  const forecast = useForecastDataOptional()?.forecast;
+  const uvNow = view === "uv" && forecast?.current?.uvIndex != null ? Math.round(forecast.current.uvIndex) : null;
 
   return (
     <div className="mt-3">
       {target ? (
         <PlaceCtaCard href={`${prefix}${target}`} accent={t.accent} eyebrow={here}>
           {label} · {place.name}
+          {uvNow != null && (
+            <span className="ms-2 inline-flex items-baseline gap-1 rounded-full px-2 py-0.5 text-xs tnum" style={{ background: tint(t.accent, 14), color: t.accent }}>
+              UV {uvNow}
+            </span>
+          )}
         </PlaceCtaCard>
       ) : (
         // Same footprint as the card, so nothing jumps when the link replaces it.

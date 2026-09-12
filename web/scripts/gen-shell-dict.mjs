@@ -29,6 +29,9 @@ const SHELL_GLOBS = [join(SRC, "components", "shell")];
 const SHELL_FILES = [
   join(SRC, "components", "seo", "SeoFooter.tsx"),
   join(SRC, "components", "seo", "LegalLinks.tsx"),
+  // The branded 404 renders with NO LocaleProvider above it on a localized URL; it reads its five
+  // strings from this slice by the path's language (see NotFoundView).
+  join(SRC, "components", "seo", "NotFoundView.tsx"),
 ];
 
 async function walk(dir) {

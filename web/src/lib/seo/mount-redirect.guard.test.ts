@@ -46,9 +46,6 @@ const ALLOWED: Record<string, string> = {
     "Language handoff, not a destination change: it only fires when the visitor's SAVED language " +
     "differs from the un-prefixed route they opened. A crawler carries no such preference, so the " +
     "effect returns before touching the router and the head stays single.",
-  "components/seo/NotFoundView.tsx":
-    "404s only. The status line is already sent and the route is non-indexable by definition; the " +
-    "2.5 s delay exists so the message is readable first.",
 };
 
 function walk(dir: string, out: string[] = []): string[] {

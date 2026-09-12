@@ -41,8 +41,9 @@ export default function ProPage() {
       <PageHeading titleKey="page.proTitle" descKey="page.proDesc" withPlace />
       {/* Crawlable lead + metric-group cards (SSR): real content above the
           client/geolocation-gated board, which only renders skeletons server-side. */}
-      <ProIntro />
+      {/* Data first, intro after it (same order as the other secondary views). */}
       <ProBoard />
+      <ProIntro />
       {/* Crawlable FAQ (SSR EN for indexing; re-localizes to the app language on the
           client). Moved out of ProBoard so it is never hidden behind the load gate. */}
       <ProFaq />

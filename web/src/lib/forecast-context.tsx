@@ -94,6 +94,12 @@ export function useForecastData(): ForecastState {
   return ctx;
 }
 
+/** Non-throwing read for components that only DECORATE with the forecast (e.g. the UV reading in
+ *  ViewMyPlace) and must keep rendering where no provider sits above them. */
+export function useForecastDataOptional(): ForecastState | null {
+  return useContext(Ctx);
+}
+
 /**
  * Overrides the forecast context for its subtree to render a stale (last-known-
  * good) forecast as the active data while the live fetch is errored. Child
