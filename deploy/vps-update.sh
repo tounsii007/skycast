@@ -261,7 +261,6 @@ run bash "$COMPOSE_DIR/deploy/rolling-frontend.sh"
 # persists after the call in POSIX mode and does not in default bash. $SERVICE is read again
 # below, so the ambiguity is not academic — `env` removes it.
 run env SERVICE=backend bash "$COMPOSE_DIR/deploy/rolling-frontend.sh"
-run $COMPOSE up -d --force-recreate warmer
 
 # nginx.conf is bind-mounted as a SINGLE FILE. `git pull` gives it a new inode, so the running
 # container keeps reading the old one and `nginx -s reload` re-reads that same stale inode.
@@ -279,7 +278,16 @@ fi
 # Not optional: the ISR cache survives the deploy by design, and a cached body references
 # /_next/static/chunks/* of the OLD build. See the script header for the v1.20.64 measurement.
 step "Post-deploy cache"
-run bash "$COMPOSE_DIR/deploy/post-deploy-cache.sh"
+purge_ok=1
+run bash "$COMPOSE_DIR/deploy/post-deploy-cache.sh" || purge_ok=0
+# The warmer starts only NOW. Recreated before the purge (as it was until v1.26.36), its first sweep
+# begins 20 s after start and could fill the cache moments before post-deploy-cache dropped every
+# page entry again — whenever the proxy recreate above took longer than that — and the next sweep
+# is WARM_INTERVAL (240 s) plus a full run away. Started here, the first sweep lands on the purged
+# cache and refills it for the new build. Restarted even when the purge failed (it was stopped for
+# the build), and only then does a failed purge abort.
+run $COMPOSE up -d --force-recreate warmer
+[ "$purge_ok" = 1 ] || die "post-deploy-cache failed — the old build's pages may still be cached; see its log above"
 
 # ── verify ──────────────────────────────────────────────────────────────────────────────────
 step "Verify"

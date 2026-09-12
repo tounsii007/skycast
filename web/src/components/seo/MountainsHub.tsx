@@ -11,6 +11,7 @@ import { ViewHero } from "@/components/seo/ViewHero";
 import { Flag } from "@/components/ui/Flag";
 import { ElevationRanking } from "@/components/seo/ElevationRanking";
 import { HubNearby } from "@/components/seo/HubNearby";
+import { PeakChipList } from "@/components/seo/PeakChipList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
@@ -26,27 +27,9 @@ const CONTINENT_KEY: Record<string, string> = {
   Africa: "africa", Oceania: "oceania", Antarctica: "antarctica",
 };
 
-// Both of these are defined at module scope rather than inside the hub. A component created during
-// render is a fresh type on every pass, so React tears the subtree down and rebuilds it instead of
-// updating in place — pure waste here (neither closes over anything but its props), and the kind of
-// thing that only shows up later as lost state or a dropped focus ring.
-
-/** A peak chip: country flag + localized mountain name + a dim meta line (country/elevation). */
-function PeakChip({ href, cc, name, meta }: { href: string; cc: string; name: string; meta: string }) {
-  return (
-    <Link
-      href={href}
-      className="group chip-lead"
-    >
-      <span className="flag-dot">
-        <Flag code={cc} />
-      </span>
-      <span className="font-medium">{name}</span>
-      <span className="text-ink-dim">· {meta}</span>
-    </Link>
-  );
-}
-
+// Defined at module scope rather than inside the hub. A component created during render is a fresh
+// type on every pass, so React tears the subtree down and rebuilds it instead of updating in place.
+// The peak chips themselves live in PeakChipList (compact rows instead of ~1.800 element trees).
 function SectionHead({ title, note }: { title: string; note?: string }) {
   return (
     <>
@@ -133,9 +116,10 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
       <section className="rounded-3xl glass p-5">
         <SectionHead title={p("hubNational")} note={p("hubNationalNote")} />
         <div className="flex flex-wrap gap-2 suggest-row">
-          {national.map((mt) => (
-            <PeakChip key={mt.slug} href={`${prefix}/mountains/${mt.slug}`} cc={mt.countryCode} name={localizedMountainName(mt.slug, mt.name, lang)} meta={`${localizedCountry(mt.countryCode, lang, countryName(mt.countryCode))} · ${m(mt.summitM)}`} />
-          ))}
+          <PeakChipList
+            base={path}
+            rows={national.map((mt) => [mt.slug, mt.countryCode, localizedMountainName(mt.slug, mt.name, lang), `${localizedCountry(mt.countryCode, lang, countryName(mt.countryCode))} · ${m(mt.summitM)}`])}
+          />
         </div>
       </section>
 
@@ -163,9 +147,7 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
         <section key={g.continent} className="rounded-3xl glass p-5 [content-visibility:auto] [contain-intrinsic-size:auto_480px]">
           <SectionHead title={p(`continent.${CONTINENT_KEY[g.continent] ?? "europe"}`)} />
           <div className="mt-3 flex flex-wrap gap-2 suggest-row">
-            {g.peaks.map((mt) => (
-              <PeakChip key={mt.slug} href={`${prefix}/mountains/${mt.slug}`} cc={mt.countryCode} name={localizedMountainName(mt.slug, mt.name, lang)} meta={m(mt.summitM)} />
-            ))}
+            <PeakChipList base={path} rows={g.peaks.map((mt) => [mt.slug, mt.countryCode, localizedMountainName(mt.slug, mt.name, lang), m(mt.summitM)])} />
           </div>
         </section>
       ))}

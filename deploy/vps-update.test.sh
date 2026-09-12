@@ -128,6 +128,10 @@ ok "scale target is still frontend after the backend roll"
 before 'rolling-frontend SERVICE=backend' 'post-deploy-cache'
 ok "drops the ISR cache only after every replica is on the new image"
 
+# Started before the purge, the warmer's first sweep could be dropped by it moments later.
+before 'post-deploy-cache' 'force-recreate warmer'
+ok "restarts the warmer only after the purge, so its first sweep fills the new build's cache"
+
 # Both prunes must be the non-destructive variants: `image prune -a` and `system prune` delete
 # tagged images no container runs, and skycast-app:prev is exactly that.
 grep -qE 'system prune|image prune -a' "$WORK/trace" \

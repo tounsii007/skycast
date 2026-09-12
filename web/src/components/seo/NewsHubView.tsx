@@ -2,14 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
 import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
-import { Globe2, Newspaper } from "lucide-react";
-import { CardGrid } from "@/components/ui/CardGrid";
 import { showLessLabel } from "@/lib/disclosure-labels";
-import { SuggestRow } from "@/components/ui/SuggestRow";
-import { Flag } from "@/components/ui/Flag";
-import { HoverArrow } from "@/components/ui/HoverArrow";
 import { continentAccent } from "@/lib/seo/continent-accent";
-import { tint } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
 import { STRINGS } from "@/lib/i18n-strings";
 import { EXTRA } from "@/lib/i18n-extra";
@@ -20,6 +14,7 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { localizedCountry } from "@/lib/place-i18n";
 import { trailLd, faqLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
+import { NewsCards } from "@/components/seo/NewsCards";
 import { BUNDESLAND_TOPICS, bundeslandCopy, bundeslandCountry } from "@/lib/seo/bundesland-news";
 import { regionChipLabel } from "@/lib/seo/news-region-chip";
 import { NEWS_DEFS, TOPIC_KEY, type NewsTopic } from "@/components/seo/WeatherNewsView";
@@ -258,53 +253,22 @@ export function NewsHubView({ lang }: { lang: PageLang }) {
           Flaggenkachel, Themenzaehler, Kontinent-Akzent. Ein Ueberschriftstext von 13 Pixeln
           ueber einer Chipreihe gab 119 Laendern dieselbe Flaeche; die Flagge ist das einzige
           Merkmal, das ein Leser im Vorbeiscrollen ohne Lesen erkennt. */}
-      <CardGrid className="grid gap-3 lg:grid-cols-2" labelMore={wort("nav.more")} labelLess={showLessLabel(lang)} tag={BCP47[lang] ?? "en"}>
-        {groups.map((g) => {
-          // Die Weltweit-Karte hat kein Land und damit keinen Kontinent — sie bekommt den
-          // Markenton, sonst faerbte `continentAccent`s Rueckfallwert sie wie Europa ein.
-          const accent = g.cc ? continentAccent(g.cc) : "var(--color-brand)";
-          return (
-          <section key={g.heading} className={`relative overflow-hidden rounded-3xl glass p-5 [content-visibility:auto] [contain-intrinsic-size:auto_320px] ${g.cc ? "" : "lg:col-span-2"}`}>
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-20 rounded-t-3xl" style={{ background: `linear-gradient(to bottom, ${tint(accent, 12)}, transparent)` }} aria-hidden="true" />
-
-            <div className="relative flex items-center justify-between gap-3">
-              <h2 className="flex min-w-0 items-center gap-3">
-                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-veil text-lg ring-1 ring-white/10" style={{ boxShadow: `inset 0 0 0 1px ${tint(accent, 20)}` }}>
-                  {g.cc ? <Flag code={g.cc} /> : <Globe2 className="size-4.5" style={{ color: accent }} aria-hidden="true" />}
-                </span>
-                <span className="truncate text-base font-semibold tracking-tight text-ink sm:text-lg">{g.heading}</span>
-              </h2>
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold tabular-nums" style={{ background: tint(accent, 10), color: accent }}>
-                <Newspaper className="size-3" aria-hidden="true" />
-                {g.topics.length}
-              </span>
-            </div>
-
-            <div className="relative my-4 h-px w-full" style={{ background: `linear-gradient(to right, ${tint(accent, 33)}, transparent)` }} />
-
-            {/* Beim ersten Durchgang als „Themenfilter" uebersprungen — es ist keiner: jede
-                Zeile fuehrt in die Themen EINES Landes, und Deutschland allein hat 34. Mit
-                eigenem Knopf, weil auch diese Reihe ihr Land vollstaendig fuehrt. */}
-            <SuggestRow className="relative flex flex-wrap gap-2" tight labelMore={wort("nav.more")} labelLess={showLessLabel(lang)} tag={BCP47[lang] ?? "en"}>
-              {/* KEIN <li>: SuggestRow rendert ein <div>, kein <ul>. Die alten <li> standen
-                  damit ausserhalb einer Liste — ungueltiges Markup, das der Browser trotzdem
-                  als Listenelement anzeigte: der Aufzaehlungspunkt links neben jeder Chipreihe
-                  war genau das, in allen 34 Sprachen. */}
-              {g.topics.map((t) => (
-                <Link
-                  key={t.slug}
-                  href={`${prefix}/weather-news/${t.slug}`}
-                  className="group link-chip"
-                >
-                  {t.label}
-                  <HoverArrow className="hover-arrow" />
-                </Link>
-              ))}
-            </SuggestRow>
-          </section>
-          );
-        })}
-      </CardGrid>
+      {/* Als kompakte Zeilen an eine Client-Komponente (NewsCards): 120 Karten und 444 Chips
+          standen sonst als komplette Elementbaeume zusaetzlich im RSC-Payload. Die Weltweit-Karte
+          hat kein Land und damit keinen Kontinent — sie bekommt den Markenton, sonst faerbte
+          `continentAccent`s Rueckfallwert sie wie Europa ein. */}
+      <NewsCards
+        base={`${prefix}/weather-news`}
+        labelMore={wort("nav.more")}
+        labelLess={showLessLabel(lang)}
+        tag={BCP47[lang] ?? "en"}
+        rows={groups.map((g) => [
+          g.heading,
+          g.cc,
+          g.cc ? continentAccent(g.cc) : "var(--color-brand)",
+          g.topics.map((t) => [t.slug, t.label]),
+        ])}
+      />
 
       <AdInArticle />
       <FaqList faqs={faqs} lang={lang} />
