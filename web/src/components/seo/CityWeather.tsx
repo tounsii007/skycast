@@ -1204,8 +1204,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 <dt className="relative text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{f.label}</dt>
                 <dd className="relative mt-2 flex items-center gap-2.5">
                   {Icon && accent && (
-                    <span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ background: `${tint(accent, 12)}`, boxShadow: `inset 0 0 0 1px ${tint(accent, 20)}` }}>
-                      <Icon className="size-5" strokeWidth={1.9} style={{ color: accent }} />
+                    // size-7 on phones: at 375 px the 36 px tile left the value ~70 px, so "1021 hPa" and
+                    // "12 km/h W" broke onto two lines (live, 12.09.2026). 8 px more keeps them on one.
+                    <span className="grid size-7 shrink-0 place-items-center rounded-lg sm:size-9 sm:rounded-xl" style={{ background: `${tint(accent, 12)}`, boxShadow: `inset 0 0 0 1px ${tint(accent, 20)}` }}>
+                      <Icon className="size-4 sm:size-5" strokeWidth={1.9} style={{ color: accent }} />
                     </span>
                   )}
                   {/* Wraps rather than truncates. At 375px the tile gives the value ~70px, and
@@ -1213,7 +1215,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                       30.08.2026 the wind tile rendered "16 km…" and dropped the compass bearing
                       entirely, and "1013 hPa" lost its unit by three pixels. Two tight lines cost
                       one row of height and keep the number, its unit and its direction. */}
-                  <span className="tnum min-w-0 text-base font-semibold leading-tight [overflow-wrap:anywhere]" style={accent ? { color: accent } : undefined}>{f.value}</span>
+                  <span className="tnum min-w-0 text-[15px] font-semibold leading-tight [overflow-wrap:anywhere] sm:text-base" style={accent ? { color: accent } : undefined}>{f.value}</span>
                 </dd>
                 {badge && (
                   <span

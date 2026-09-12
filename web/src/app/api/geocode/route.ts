@@ -65,6 +65,11 @@ const ADMIN_POP_FLOOR: Record<string, number> = {
   PPLA2: 20_000, // second-order admin seat (district / county seat)
   PPLA3: 8_000, // third-order admin seat
   PPLA4: 3_000, // fourth-order admin seat
+  // Islands carry no population in GeoNames, so "Rügen" (Germany's largest island, typed as
+  // "Ruegen") ranked below the 13k town of Rügenwalde in Poland (live, 12.09.2026). An island a
+  // person searches for by name is a destination, not a hamlet.
+  ISL: 20_000, // island
+  ISLS: 20_000, // islands (archipelago)
 };
 
 /** Effective population used for ranking: the real population, or an admin-seat importance floor

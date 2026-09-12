@@ -366,7 +366,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
                       {t(g.key)}
                     </h2>
                     <div className="grid grid-cols-2 gap-1.5">
-                      {g.items.map(({ href, key, icon }, i) => {
+                      {g.items.map(({ href, shortKey, icon }, i) => {
                         const active = isActive(pathname, href);
                         return (
                           <Link
@@ -385,7 +385,10 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
                             style={{ animationDelay: `${(offsets[gi] + i) * 0.025}s` }}
                           >
                             <NavIcon icon={icon} tone={g.tone} active={active} size="sm" />
-                            <span className="line-clamp-3 min-w-0 break-words leading-tight hyphens-auto">{t(key)}</span>
+                            {/* The SHORT label in this two-column sheet: ~110 px per label on a phone,
+                                and the full "Unwetterwarnungen" was hyphenated as "Unwetterwarnung-en"
+                                (live, 12.09.2026). The sidebar keeps the full names. */}
+                            <span className="line-clamp-3 min-w-0 break-words leading-tight hyphens-auto">{t(shortKey)}</span>
                           </Link>
                         );
                       })}

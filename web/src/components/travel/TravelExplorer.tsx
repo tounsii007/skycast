@@ -624,7 +624,10 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
                       setPlace(gp);
                       router.push("/");
                     }}
-                    className="flex w-full flex-1 cursor-pointer flex-col p-5 text-start"
+                    // p-4 on phones: with 119 destinations each card was nearly a screen tall there
+                    // (live, 12.09.2026) — one card per swipe. Tighter padding, a smaller temperature
+                    // and icon below sm; the desktop grid is unchanged.
+                    className="flex w-full flex-1 cursor-pointer flex-col p-4 text-start sm:p-5"
                   >
                   {/* pe-8 reserves the top-right corner for the absolute favourite
                       star so the name/badges never slide under it. */}
@@ -686,11 +689,11 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
                   {/* The temp + score + footer block is pinned to the card bottom (mt-auto)
                       so it aligns across every card regardless of how tall the header grew
                       (Top-pick / Warning badges, or a wrapped 2-line city name). */}
-                  <div className="mt-auto flex items-end justify-between pt-4">
+                  <div className="mt-auto flex items-end justify-between pt-3 sm:pt-4">
                     <div>
                       <div className="flex items-center gap-2">
-                        <AnimatedWeatherIcon code={r.brief.weatherCode} isDay={r.brief.isDay} temp={r.brief.temperature} windSpeed={r.brief.windSpeed} label={localizedCondition(r.brief.weatherCode, code)} className="size-10" />
-                        <span className={hotCls("text-4xl font-light text-ink", r.brief.temperature)} style={hotStyle(r.brief.temperature)}>{fmtTemp(r.brief.temperature, units, true, tag)}</span>
+                        <AnimatedWeatherIcon code={r.brief.weatherCode} isDay={r.brief.isDay} temp={r.brief.temperature} windSpeed={r.brief.windSpeed} label={localizedCondition(r.brief.weatherCode, code)} className="size-8 sm:size-10" />
+                        <span className={hotCls("text-3xl font-light text-ink sm:text-4xl", r.brief.temperature)} style={hotStyle(r.brief.temperature)}>{fmtTemp(r.brief.temperature, units, true, tag)}</span>
                       </div>
                       <div className="mt-1 text-xs text-ink-soft">
                         {localizedCondition(r.brief.weatherCode, code)} · {fmtTemp(r.brief.tempMin, units, true, tag)}/{fmtTemp(r.brief.tempMax, units, true, tag)}
