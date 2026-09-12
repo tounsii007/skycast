@@ -25,7 +25,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { isSeoLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { showLessLabel } from "@/lib/disclosure-labels";
-import { regionHubLd } from "@/lib/seo/jsonld";
+import { regionHubLd } from "@/lib/seo/jsonld";
 import { SuggestRow } from "@/components/ui/SuggestRow";
 
 // Theme → a representative icon + accent colour, so every hub card carries a small visual cue
@@ -362,7 +362,8 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
               onClick={() => setFilter(f.key)}
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${active ? "bg-brand text-on-brand shadow-sm" : "glass text-ink-soft hover:text-ink hover:ring-1 hover:ring-brand/30"}`}
             >
-              {f.label} <span className={active ? "opacity-70" : "text-ink-dim"}>{fmtNum(filterCount(f.key), tag)}</span>
+              {/* opacity-80, not -70: on the brand fill the count sat at 4.48:1 (ui-audit 12.09.2026). */}
+              {f.label} <span className={active ? "opacity-80" : "text-ink-dim"}>{fmtNum(filterCount(f.key), tag)}</span>
             </button>
           );
         })}

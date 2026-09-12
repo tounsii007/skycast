@@ -418,19 +418,20 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
               accent: ACCENTS.info,
               content: {
                 label: new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
-                value: `${n(d.tMaxC, 0)}° / ${n(d.tMinC, 0)}°`,
+                value: `${d.tMaxC == null ? "—" : `${n(d.tMaxC, 0)}°`} / ${d.tMinC == null ? "—" : `${n(d.tMinC, 0)}°`}`,
                 sub: d.snowfallCm != null && d.snowfallCm > 0 ? `${p("snowfall")}: ${n(d.snowfallCm, 1)} cm` : d.precipSumMm != null && d.precipSumMm > 0 ? `${n(d.precipSumMm, 1)} mm` : undefined,
                 accent: ACCENTS.info,
               },
             }))}
           >
-            <div className="flex items-end justify-between gap-1.5" dir="ltr">
+            <div className={`flex items-end justify-between gap-1.5${data.days.length > 10 ? " dense-cols" : ""}`} dir="ltr">
               {data.days.map((d) => {
                 const snow = d.snowfallCm ?? 0;
                 const maxSnow = Math.max(1, ...data.days.map((x) => x.snowfallCm ?? 0));
                 return (
                   <div key={d.date} className="flex flex-1 flex-col items-center gap-1.5">
-                    <span className="tnum text-[10px] font-semibold text-ink">{n(d.tMaxC, 0)}°</span>
+                    {/* "—", not "—°": a day without a value is not a temperature. */}
+                    <span className="col-val tnum text-[10px] font-semibold text-ink">{d.tMaxC == null ? "—" : `${n(d.tMaxC, 0)}°`}</span>
                     <div className="flex h-24 w-full items-end justify-center">
                       <div className="w-full max-w-[2rem] rounded-t-md" style={{ height: `${Math.max(4, (snow / maxSnow) * 100)}%`, background: snow > 0 ? "linear-gradient(to top, #7fb2ff, #dbe7ff)" : tint(ACCENTS.info, 30) }} />
                     </div>

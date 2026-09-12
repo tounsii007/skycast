@@ -356,13 +356,17 @@ export function CountriesExplorer({ countries, temps, lang, ssr }: { countries: 
                 // outside the viewport, so the initial render + load event no longer
                 // wait on ~220 offscreen cards. contain-intrinsic-size reserves each
                 // card's height so the scrollbar stays stable and find-in-page works.
-                className="group inset-surface flex flex-col items-start gap-1 rounded-2xl px-2.5 py-2 transition duration-200 [content-visibility:auto] [contain-intrinsic-size:auto_66px] hover:-translate-y-0.5 hover:bg-veil hover:shadow-[0_10px_28px_-16px_rgba(0,0,0,0.7)] hover:ring-1 hover:ring-brand/40 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:[contain-intrinsic-size:auto_44px]"
+                className="group inset-surface flex flex-col items-start gap-1 rounded-2xl px-2.5 py-2 transition duration-200 [content-visibility:auto] [contain-intrinsic-size:auto_66px] hover:-translate-y-0.5 hover:bg-veil hover:shadow-[0_10px_28px_-16px_rgba(0,0,0,0.7)] hover:ring-1 hover:ring-brand/40"
               >
-                <span className="flex w-full min-w-0 items-center gap-2.5 sm:w-auto">
+                {/* Stacked at EVERY width (name, then the temperatures) — the phone layout. Side by side
+                    from `sm` the temperatures took ~110 px of a 237 px desktop tile and left the name
+                    38–92 px: "Vereinigte Arabische Emirate" was cut to "Vereinigte…" (check of
+                    12.09.2026). Stacked, the name has the tile's full width and two lines. */}
+                <span className="flex w-full min-w-0 items-center gap-2.5">
                   <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-veil text-base ring-1 ring-veil-strong transition group-hover:scale-105 group-hover:ring-brand/30">
                     <Flag code={c.cc} />
                   </span>
-                  <span suppressHydrationWarning className="line-clamp-2 text-sm font-medium text-ink-soft transition group-hover:text-ink sm:truncate">{c.label}</span>
+                  <span suppressHydrationWarning className="line-clamp-2 hyphens-auto text-sm font-medium leading-tight text-ink-soft transition group-hover:text-ink">{c.label}</span>
                 </span>
                 {temp && (
                   <span className="flex shrink-0 items-center gap-1.5">

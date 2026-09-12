@@ -115,7 +115,8 @@ export function OutdoorHubView({ lang }: { lang: PageLang }) {
           return (
             <li key={a.key} className="rounded-3xl glass p-4 space-y-1.5">
               <h2 className="text-sm font-semibold text-ink">
-                <Link href={`${prefix}${a.path}`} className="transition hover:text-brand">{act}</Link>
+                {/* min-h-6: an 18 px heading link is under the 24 px WCAG 2.2 target (ui-audit 12.09.2026). */}
+                <Link href={`${prefix}${a.path}`} className="inline-flex min-h-6 items-center transition hover:text-brand">{act}</Link>
               </h2>
               <p className="text-sm leading-relaxed text-ink-soft">
                 {sub(G.lead, { act, ...band, factor: G[`f.${d.dominant}`] ?? d.dominant })}

@@ -42,7 +42,7 @@ export default async function LocalizedCitiesDirectoryPage({ params }: { params:
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: citiesHubLd(seed, groups) }} />
       <CitiesDirectory groups={groups} popular={popular} lang={seed} />
       <p className="mt-5 text-sm text-ink-soft">
-        <Link href={`${prefix}/weather-countries`} className="font-medium text-brand hover:underline">{tstr(seed, "ctry.title")}</Link>
+        <Link href={`${prefix}/weather-countries`} className="inline-flex min-h-6 items-center font-medium text-brand hover:underline">{tstr(seed, "ctry.title")}</Link>
       </p>
     </>
   );

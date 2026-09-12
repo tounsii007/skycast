@@ -301,6 +301,9 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
           <AdMobileBanner />
 
           {/* Popular cities */}
+          {/* Only with content: without the city tier the list is empty, and the card stood there as
+              a heading over nothing (check of 12.09.2026). */}
+          {popular.length > 0 && (
           <section className="rounded-3xl glass p-5" aria-label={h("dir.popular")}>
             <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><Star className="size-4" style={{ color: "var(--color-hot)" }} aria-hidden="true" />{h("dir.popular")}</h2>
             <SuggestRow className="mt-3 flex flex-wrap gap-2">
@@ -316,6 +319,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
               ))}
             </SuggestRow>
           </section>
+          )}
 
           {/* Ad zone 2 — tablet/desktop rectangle between the popular cities and the A–Z list. */}
           <AdRectangle />
@@ -326,7 +330,9 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
           separates two sections instead of interrupting either. */}
       <AdMobileBanner />
 
-          {/* Browse by country — the main crawl bridge */}
+          {/* Browse by country — the main crawl bridge. Only with groups: an empty one left a heading
+              and an A–Z rail over nothing. */}
+          {visibleGroups.length > 0 && (
           <section aria-label={h("dir.byCountry")} className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-sm font-semibold text-ink">{h("dir.byCountry")}</h2>
@@ -403,6 +409,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
               })}
             </div>
           </section>
+          )}
 
           {/* What this directory covers — the page was a link grid with a one-line intro, which
               left the obvious question ("why isn't my town here?") unanswered and gave the URL

@@ -160,7 +160,9 @@ export async function getFestWeather(
       day.tempMax = round(live.tempMax);
       day.tempMin = round(live.tempMin);
       day.rainMm = round(live.precipitationSum, 1);
-      day.rainProb = round(live.precipitationProbability);
+      // A 0 % probability beside ≥ 1 mm of forecast rain is the model's horizon, not a reading
+      // (see event-weather-server.ts) — "—" instead of a contradicted "0 %".
+      day.rainProb = (live.precipitationSum ?? 0) >= 1 && !((live.precipitationProbability ?? 0) > 0) ? null : round(live.precipitationProbability);
       day.windMax = round(live.windSpeedMax);
       day.windGustMax = round(live.windGustsMax) || day.windGustMax;
       day.weatherCode = live.weatherCode;

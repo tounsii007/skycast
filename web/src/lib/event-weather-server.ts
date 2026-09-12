@@ -209,7 +209,10 @@ export async function getEventDays(
       day.tempMax = round(live.tempMax);
       day.tempMin = round(live.tempMin);
       day.rainMm = round(live.precipitationSum, 1);
-      day.rainProb = round(live.precipitationProbability);
+      // Past the model's probability horizon the daily probability arrives as 0 even on a day with
+      // real rain — the grid showed "0 %" beside "≈ 15 mm" (check of 12.09.2026). A 0 next to ≥ 1 mm
+      // is not a reading; show "—" rather than a claim the page's own rainfall contradicts.
+      day.rainProb = (live.precipitationSum ?? 0) >= 1 && !((live.precipitationProbability ?? 0) > 0) ? null : round(live.precipitationProbability);
       day.windMax = round(live.windSpeedMax);
       day.windGustMax = round(live.windGustsMax) || day.windGustMax;
       day.weatherCode = live.weatherCode;

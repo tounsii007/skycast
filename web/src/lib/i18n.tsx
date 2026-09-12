@@ -12,6 +12,7 @@ import {
 import { usePathname } from "next/navigation";
 import { RouteDictCtx } from "@/components/i18n/RouteDictProvider";
 import { shellString } from "./i18n-shell";
+import { APP_VERSION } from "./version";
 
 // Runs BEFORE the browser paints on the client (so a locale flip is never visible),
 // but degrades to useEffect on the server where useLayoutEffect would warn.
@@ -260,7 +261,12 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     const base = code.split("-")[0];
     if (dicts[code] || dicts[base]) return;
     let alive = true;
-    fetch(`/api/i18n/${encodeURIComponent(code)}`)
+    // `?v=` = the app version. The route answers `immutable, max-age=86400` on a URL that did NOT
+    // change between releases, so after a deploy a browser kept the previous dictionary for up to a
+    // day — and a fetched dict outranks the route dict the server rendered with, so visitors saw
+    // yesterday's copy (the event templates of 12.09.2026 stayed old in the browser while the SSR
+    // HTML was already new). The version makes each release's dictionary its own URL.
+    fetch(`/api/i18n/${encodeURIComponent(code)}?v=${APP_VERSION}`)
       .then((r) => (r.ok ? (r.json() as Promise<Dict>) : Promise.reject(r.status)))
       .then((d) => { if (alive) setDicts((prev) => ({ ...prev, [code]: d })); })
       .catch(() => { /* offline / 404 → static + en fallback in t() */ });

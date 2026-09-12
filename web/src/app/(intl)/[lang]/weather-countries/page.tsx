@@ -45,7 +45,7 @@ export default async function LocalizedCountriesPage({ params }: { params: Promi
         <FaqList faqs={s.faq} lang={seed} />
       </div>
       <p className="mt-5 text-sm text-ink-soft">
-        <Link href={`${prefix}/weather-cities`} className="font-medium text-brand hover:underline">{hubStrings(seed)("dir.crumb")}</Link>
+        <Link href={`${prefix}/weather-cities`} className="inline-flex min-h-6 items-center font-medium text-brand hover:underline">{hubStrings(seed)("dir.crumb")}</Link>
       </p>
     </>
   );

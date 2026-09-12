@@ -132,11 +132,16 @@ export async function WeatherRecordsHub({ lang }: { lang: string }) {
                 <Link
                   key={c.slug}
                   href={`${prefix}${PATH}/${c.slug}`}
-                  className="group relative flex items-center gap-2.5 overflow-hidden rounded-2xl bg-veil py-2.5 pe-3 ps-3.5 transition duration-200 hover:-translate-y-0.5 hover:bg-veil-strong hover:ring-1 hover:ring-veil-strong"
+                  className="group relative flex items-center gap-2 overflow-hidden rounded-2xl bg-veil py-2.5 pe-2.5 ps-3.5 transition duration-200 hover:-translate-y-0.5 hover:bg-veil-strong hover:ring-1 hover:ring-veil-strong"
                 >
-                  <span className="absolute inset-y-0 start-0 w-1 rounded-e" style={{ background: accent }} aria-hidden="true" />
-                  <span className="grid size-7 shrink-0 place-items-center overflow-hidden rounded-lg bg-veil text-base ring-1 ring-veil-strong"><Flag code={c.cc} /></span>
-                  <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink-soft transition group-hover:text-ink">{c.name}</span>
+                  {/* Inset pill, not an edge-to-edge bar: clipped by the chip's rounded-2xl corners the
+                      full-height stripe read as a "(" before every flag. The name gets more room (13 px,
+                      a 24 px flag tile, tighter gaps) and wraps with real hyphenation instead of
+                      truncating — "Deutschland" and "Griechenland" fit a 375 px phone on one line,
+                      "Bosnien und Herzegowina" on two (check of 12.09.2026). */}
+                  <span className="absolute inset-y-2.5 start-1 w-1 rounded-full" style={{ background: accent }} aria-hidden="true" />
+                  <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-md bg-veil text-sm ring-1 ring-veil-strong"><Flag code={c.cc} /></span>
+                  <span className="line-clamp-2 min-w-0 flex-1 hyphens-auto text-[13px] font-medium leading-tight text-ink-soft transition group-hover:text-ink">{c.name}</span>
                 </Link>
               );
             })}

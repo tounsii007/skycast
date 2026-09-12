@@ -1166,6 +1166,20 @@ button:is(.chip, .chip-icon, .chip-lead):focus-visible {
   display: none !important;
 }
 
+/* DICHTE TAGESSAEULEN — 16 Tagessaeulen mit Werten wie „-23°" passen auf 375 px nicht nebeneinander:
+   jede `flex-1`-Saeule wuchs auf die Breite ihres Werts, und die Reihe lief 78 px aus der Karte
+   (/mountains/everest, Pruefung 12.09.2026). `min-width:0` laesst die Saeulen schrumpfen; auf dem
+   Telefon traegt nur jede zweite ihren Wert — die Balken und die Wochentage bleiben vollstaendig,
+   und der Scrubber zeigt jeden Tag beim Antippen. */
+.dense-cols > * {
+  min-width: 0;
+}
+@media (max-width: 39.9375rem) {
+  .dense-cols > :nth-child(even) .col-val {
+    visibility: hidden;
+  }
+}
+
 /* The one live difference between the two drifted forms, now the whole family's:
    a 2px lift on hover. Unlayered like the surface rules it belongs with, and
    eased by the `translate` entry added to the transition list above. */
