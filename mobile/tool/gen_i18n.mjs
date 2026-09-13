@@ -167,7 +167,10 @@ for (const loc of LOCALES) {
 }
 dart += '};\n';
 
-fs.mkdirSync('lib/core/l10n', { recursive: true });
-fs.writeFileSync('lib/core/l10n/strings_generated.dart', dart);
+// Relativ zum Skript, nicht zum Arbeitsverzeichnis: vom Repo-Wurzelverzeichnis aus
+// aufgerufen (node mobile/tool/gen_i18n.mjs) schrieb es sonst still nach <root>/lib/.
+const OUT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'lib', 'core', 'l10n');
+fs.mkdirSync(OUT_DIR, { recursive: true });
+fs.writeFileSync(path.join(OUT_DIR, 'strings_generated.dart'), dart);
 console.log(`locales: ${LOCALES.length}; keys found: ${found.length}; missing: ${missing.length}`);
 if (missing.length) console.log('MISSING (kept as en/de in _strings):\n  ' + missing.join('\n  '));
