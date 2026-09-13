@@ -1617,7 +1617,7 @@ export const HISTORY_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
   },
   ja: {
     "metaTitle": `{city}の天気の履歴：過去12か月と記録`,
-    "metaDesc": `{country}の{city}の過去の天気：この1年間の月ごとの平均最高・最低気温と降水量、観測史上最も暑い日・寒い日・雨の多かった日、さらに直近3週間の日ごとの振り返り。`,
+    "metaDesc": `{country}の{city}の過去の天気：直近12か月の月別平均最高・最低気温と降水量、この1年で最も暑い日・寒い日・雨の多かった日・風の強かった日、直近3週間の日ごとの振り返り。ERA5再解析データに基づきます。`,
     "home": `ホーム`,
     "crumb": `履歴`,
     "h1": `{city}の天気の履歴：過去12か月`,
@@ -1679,7 +1679,7 @@ export const HISTORY_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
   },
   zh: {
     "metaTitle": `{city}天气历史——过去12个月及历史记录`,
-    "metaDesc": `{country}{city}的历史天气：过去一年逐月的平均最高气温、最低气温和降水量，有记录以来最热、最冷和降水最多的日子，以及最近三周的逐日回顾。`,
+    "metaDesc": `{country}{city}的历史天气：过去12个完整月份的逐月平均最高、最低气温和降水量，过去一年最热、最冷、降水最多和风最大的日子，以及最近三周的逐日最高最低气温与值得关注的天气，基于ERA5再分析数据。`,
     "home": `首页`,
     "crumb": `历史`,
     "h1": `{city}天气历史——过去12个月`,
@@ -1741,7 +1741,7 @@ export const HISTORY_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
   },
   ko: {
     "metaTitle": `{city} 날씨 기록: 지난 12개월과 극값`,
-    "metaDesc": `{country} {city}의 과거 날씨: 지난 1년간 월별 평균 최고·최저 기온과 강수량, 관측 사상 가장 덥고 춥고 비가 많이 내린 날, 그리고 최근 3주간의 일별 요약.`,
+    "metaDesc": `{country} {city}의 과거 날씨: 최근 12개월의 월별 평균 최고·최저 기온과 강수량, 지난 1년 중 가장 더웠던 날·추웠던 날·비가 많았던 날·바람이 강했던 날, 최근 3주간의 일별 기온과 특이한 날. ERA5 재분석 자료 기반.`,
     "home": `홈`,
     "crumb": `날씨 기록`,
     "h1": `{city} 날씨 기록: 지난 12개월`,

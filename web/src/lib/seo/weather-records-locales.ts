@@ -659,7 +659,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
   },
   ja: {
     "records.metaTitle": `{country}の気象極値：最も暑い街・寒い街`,
-    "records.metaDesc": `{country}全域のリアルタイム気象極値。今この瞬間、最も暑い・寒い・風が強い・雨が多いのはどこか、主要都市をランキングで表示します。`,
+    "records.metaDesc": `{country}で人口の多い順に選んだ最大50都市から、今この瞬間に最も暑い・寒い・風が強い・降水確率が高い都市を表示。気温トップ20のランキングを毎時更新し、過去の気候記録もあわせて確認できます。`,
     "records.home": `ホーム`,
     "records.crumb": `気象極値`,
     "records.h1": `現在の{country}の気象極値`,
@@ -684,7 +684,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
   },
   zh: {
     "records.metaTitle": `{country}天气极值——最热与最冷的城市`,
-    "records.metaDesc": `{country}各地的实时天气极值：此刻哪里最热、最冷、风最大、雨最多，按主要城市排名呈现。`,
+    "records.metaDesc": `{country}各地的实时天气极值：在人口最多的50座城市中，此刻哪里最热、最冷、风最大、降雨概率最高，另有气温前20名排行，并链接各城市的历史极值，每小时更新。`,
     "records.home": `首页`,
     "records.crumb": `天气极值`,
     "records.h1": `{country}现在的天气极值`,
@@ -709,7 +709,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
   },
   ko: {
     "records.metaTitle": `{country} 기상 극값: 가장 덥고 추운 도시`,
-    "records.metaDesc": `{country} 전역의 실시간 기상 극값: 지금 어디가 가장 덥고, 춥고, 바람이 강하고, 비가 많은지 주요 도시별로 순위를 매겨 보여줍니다.`,
+    "records.metaDesc": `{country} 전역의 실시간 기상 극값: 인구 상위 50개 도시 중 지금 가장 더운 곳과 추운 곳, 바람이 가장 강한 곳, 강수 확률이 가장 높은 곳, 기온 상위 20개 도시 순위를 매시간 업데이트합니다. 역대 기후 기록으로도 이어집니다.`,
     "records.home": `홈`,
     "records.crumb": `기상 극값`,
     "records.h1": `현재 {country}의 기상 극값`,

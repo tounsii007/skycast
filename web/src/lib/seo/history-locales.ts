@@ -12,7 +12,7 @@ import { maybeClampTitle, entityOf } from "./title-clamp";
 export const HISTORY_EN: Record<string, string> = {
   // ── year + recent recap view ──
   metaTitle: "{city} Weather History — Past 12 Months & Records",
-  metaDesc: "Historical weather for {city}, {country}: month-by-month average highs, lows and rainfall over the past year, the warmest, coldest and wettest days on record, plus a day-by-day recap of the last three weeks.",
+  metaDesc: "Historical weather for {city}, {country}: month-by-month average highs, lows and rainfall over the past year, the warmest, coldest and wettest days of that year, plus a day-by-day recap of the last three weeks.",
   home: "Home",
   crumb: "History",
   h1: "{city} Weather History — Past 12 Months",

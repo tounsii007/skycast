@@ -744,7 +744,7 @@ const EN: Record<string, string> = {
   "news.weather.metaDesc": "The latest live weather across the world — current extremes, rankings and interactive maps from Weathervio.",
   "news.weather.label": "Weather News",
   "news.heat.metaTitle": "Heatwave in Europe — Live Temperatures",
-  "news.heat.metaDesc": "Tracking the current heat across Europe: the hottest cities right now, live and updated hourly.",
+  "news.heat.metaDesc": "Tracking the heat across Europe: 30 major cities ranked live by current temperature, the hottest one right now and what counts as a heatwave — updated hourly.",
   "news.heat.label": "Heatwave in Europe",
   "news.heat.lead": "Europe's hottest major city right now is {city} at {value} °C. Here is the live heat ranking across {count} European cities, updated hourly.",
   "news.storm.metaTitle": "Storms in Germany — Live Wind & Rain",
