@@ -323,11 +323,56 @@ export const PARENT_ALIAS: Record<string, string> = {
   faq: "weather-cities",
 };
 
+/**
+ * A first segment shaped like a BCP-47 tag (th, hi, id, pt-BR, zh-Hant, zh-Hant-TW) that we do
+ * NOT publish — i.e. a foreign language prefix, not a page.
+ *
+ * `app/(intl)/[lang]` is a ROOT dynamic segment, so it matches any first segment the (en) tree has
+ * no static route for. /th/country/france therefore rendered the localized country page with
+ * lang="th", which called notFound() — under loading.tsx's Suspense boundary, after the shell had
+ * streamed, so the answer was HTTP 200 + noindex + English root metadata. Measured live 13.09.2026
+ * on /th, /th/country/france, /hi/country/germany, /id/country/germany: a soft-404 family that any
+ * scraper or hand-typed URL can mint by the hundred thousand (every route × every ISO 639 code).
+ *
+ * The [lang] layout now calls notFound() itself (above the boundary → a real 404), but a notFound()
+ * thrown from a ROOT layout has no boundary to render into and comes out as Next's bare error
+ * document. Answering here instead routes the request onto a path no route matches, which Next
+ * serves with app/global-not-found.tsx — the branded 404, status 404, before any rendering.
+ * 404, not a 301 to the bare path: none of these languages was ever published, so there are no
+ * signals to move, and a redirect would advertise a URL family we never want crawled.
+ *
+ * Top-level routes that happen to fit the pattern are excluded explicitly; the guard test
+ * (proxy-unsupported-locale.test.ts) lists app/ and app/(en)/ and fails on any new one.
+ */
+const LOCALE_SHAPED = /^[a-z]{2,3}(?:-[a-z]{4})?(?:-(?:[a-z]{2}|\d{3}))?$/i;
+export const RESERVED_TOP = new Set(["api", "og"]);
+export function isUnsupportedLocalePrefix(seg1: string): boolean {
+  return (
+    LOCALE_SHAPED.test(seg1) &&
+    !LOCALES.has(seg1) &&
+    !RESERVED_TOP.has(seg1) &&
+    !APP_VIEWS.has(seg1) &&
+    !SEO_NATIVE.has(seg1) &&
+    !SEO_NATIVE_SUBPAGE_ONLY.has(seg1)
+  );
+}
+/** Two segments, and no app/(intl)/[lang]/<child> named like the second — matches NO route. */
+export const UNSUPPORTED_LOCALE_TARGET = "/_unsupported-locale/404";
+
 function route(req: NextRequest): NextResponse {
   const url = req.nextUrl;
   const parts = url.pathname.split("/"); // ["", seg1, seg2, …]
   const seg1 = parts[1] ?? "";
   const seg2 = parts[2] ?? "";
+
+  // A language prefix we don't publish → the branded 404 (see isUnsupportedLocalePrefix). First,
+  // so no later rule can turn a foreign prefix into a redirect or a rendered page.
+  if (isUnsupportedLocalePrefix(seg1)) {
+    const dest = url.clone();
+    dest.pathname = UNSUPPORTED_LOCALE_TARGET;
+    dest.search = "";
+    return NextResponse.rewrite(dest);
+  }
 
   // Renamed place slug and/or a country's non-canonical slug → ONE 301 to the current URL,
   // before any language handling: both moves are orthogonal to the locale, and settling them
