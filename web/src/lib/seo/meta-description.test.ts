@@ -7,7 +7,7 @@
 // A regression in either direction is silent: nobody notices a description that got shorter, and
 // nobody notices one that lost the words the query matches.
 import { describe, it, expect } from "vitest";
-import { clampMeta, composeMetaDesc } from "./meta-description";
+import { clampMeta, composeMetaDesc, fitMetaDesc } from "./meta-description";
 import { surfDescOverride, SURF_DESC_OVERRIDE_SLUGS } from "./surf-desc-overrides";
 import { skiDescOverride, SKI_DESC_OVERRIDE_SLUGS } from "./ski-desc-overrides";
 import { TRANSLATION_LANGS } from "./i18n-seo";
@@ -33,6 +33,45 @@ describe("clampMeta", () => {
     const out = clampMeta("東".repeat(200), 60);
     expect(out.length).toBeLessThanOrEqual(60);
     expect(out.length).toBeGreaterThan(50);
+  });
+});
+
+describe("fitMetaDesc", () => {
+  // The real /climate-risk subtitle shape: two sentences, the whole thing far past 160.
+  const LONG_EN =
+    "Explore the long-term climate risks for any place on Earth: heat, tropical nights, drought, flooding, wildfire and sea-level rise. " +
+    "Each hazard is scored for today and projected to 2050 using regionally downscaled CMIP6 climate models.";
+
+  it("leaves a description that fits alone", () => {
+    expect(fitMetaDesc("A short subtitle.", 160)).toBe("A short subtitle.");
+  });
+
+  it("ends on the last whole sentence that fits, without an ellipsis", () => {
+    const out = fitMetaDesc(LONG_EN, 160);
+    expect(out.length).toBeLessThanOrEqual(160);
+    expect(out.endsWith("sea-level rise.")).toBe(true);
+  });
+
+  it("falls back to a clause break with an ellipsis when no sentence fits", () => {
+    const s = `Live weather maps for ${"every region, ".repeat(12)}updated hourly`;
+    const out = fitMetaDesc(s, 160);
+    expect(out.length).toBeLessThanOrEqual(160);
+    expect(out.endsWith("…")).toBe(true);
+    expect(out).not.toMatch(/[,\s]…$/);
+  });
+
+  it("uses the CJK full stop as a sentence end", () => {
+    const s = `${"気".repeat(120)}。${"候".repeat(100)}。`;
+    const out = fitMetaDesc(s, 160);
+    expect(out).toBe(`${"気".repeat(120)}。`);
+  });
+
+  it("never returns a stub: a boundary before 70 % of the budget is not used", () => {
+    // A whole sentence of ~100 characters would fit — and would be flagged "too short" by Bing.
+    const s = `${"A fairly ordinary opening sentence about the weather map. ".repeat(2).trim()} ${"word ".repeat(40)}`;
+    const out = fitMetaDesc(s, 160);
+    expect(out.length).toBeGreaterThanOrEqual(112);
+    expect(out.length).toBeLessThanOrEqual(160);
   });
 });
 

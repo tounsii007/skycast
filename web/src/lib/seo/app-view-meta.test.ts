@@ -3,6 +3,7 @@ import { localizedViewMetadata } from "./app-view-meta";
 import { isViewTranslated } from "./view-seo";
 import { SEO_LANGS } from "./i18n-seo";
 import { SITE_URL } from "@/lib/site";
+import { tstr } from "@/lib/i18n-server";
 
 // The app-views migrated to localized SSR + reciprocal hreflang (app/(intl)/[lang]/<view>).
 const MIGRATED = ["hourly", "longrange", "severe", "aviation", "travel", "copilot", "map"] as const;
@@ -82,5 +83,44 @@ describe("localizedViewMetadata — localized title/description", () => {
     expect(de.title).not.toBe(en.title); // DE title differs from EN
     expect(de.openGraph!.url).toBe(`${SITE_URL}/de/hourly-weather`);
     expect(en.openGraph!.url).toBe(`${SITE_URL}/hourly-weather`);
+  });
+});
+
+// The page.<view>Desc keys are ALSO the visible subtitle (PageHeading reads them itself), so their
+// length is chosen for the page. A live audit measured 169–271 characters on these hubs; the META
+// copy must fit 160 in every language while the subtitle keeps every word.
+const SUBTITLE_KEYS = [
+  "page.outlookDesc", "page.climateDesc", "page.travelDesc", "page.longrangeDesc", "page.flightDesc",
+  "page.severeDesc", "page.airQualityDesc", "page.floodRiskDesc", "page.riverWeatherDesc",
+  "page.historyDesc", "page.mapDesc", "page.hourlyDesc", "page.copilotDesc", "page.proDesc",
+] as const;
+
+describe("localizedViewMetadata — the meta description fits, the subtitle does not change", () => {
+  it("every hub description is at most 160 characters in every language", () => {
+    for (const key of SUBTITLE_KEYS) {
+      for (const lang of ["en", ...SEO_LANGS]) {
+        const m = localizedViewMetadata({ view: "x", lang, titleKey: "page.mapTitle", descKey: key, path: "/x", isTranslated: () => true });
+        const d = m.description as string;
+        expect(d.length, `${lang} ${key}`).toBeLessThanOrEqual(160);
+        expect(m.openGraph!.description, `${lang} ${key} og`).toBe(d);
+      }
+    }
+  });
+
+  it("a description that fits is passed through untouched", () => {
+    for (const lang of ["en", ...SEO_LANGS]) {
+      const raw = tstr(lang, "page.hourlyDesc");
+      if (raw.length > 160) continue;
+      const m = localizedViewMetadata({ view: "x", lang, titleKey: "page.hourlyTitle", descKey: "page.hourlyDesc", path: "/x", isTranslated: () => true });
+      expect(m.description, lang).toBe(raw);
+    }
+  });
+
+  it("fits a long dynamic description (descFor) at a sentence boundary, never mid-word", () => {
+    const long =
+      "Long-term climate risk for any place on Earth: heat, tropical nights, drought, flooding, wildfire and sea-level rise, each scored for today. " +
+      "Every hazard is projected to 2050 with regionally downscaled CMIP6 climate models.";
+    const m = localizedViewMetadata({ view: "x", lang: "en", titleFor: () => "T", descFor: () => long, path: "/x" });
+    expect(m.description).toBe(long.slice(0, long.indexOf("today.") + "today.".length));
   });
 });

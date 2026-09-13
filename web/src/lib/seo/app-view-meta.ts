@@ -6,6 +6,7 @@ import { tstr } from "@/lib/i18n-server";
 import { viewMetaTitle } from "@/lib/seo/view-meta-titles";
 import { viewOgKind } from "@/lib/seo/view-og-kind";
 import { titleWidth, TITLE_BODY_BUDGET } from "@/lib/seo/title-clamp";
+import { fitMetaDesc } from "@/lib/seo/meta-description";
 import type { OgKind } from "@/lib/seo/og-kind";
 
 /**
@@ -63,7 +64,11 @@ export function localizedViewMetadata(opts: {
   const translated = lang !== "en" && lang !== "en-US" && nativelyTranslated(lang);
   const effLang = translated ? lang : "en";
   const title = opts.titleFor ? opts.titleFor(effLang) : tstr(effLang, titleKey ?? "");
-  const description = opts.descFor ? opts.descFor(effLang) : tstr(effLang, descKey ?? "");
+  // The description key is usually ALSO the visible subtitle under the H1 (PageHeading reads the
+  // same key itself, client-side), so its length is chosen for the page — and 190–270 characters
+  // were measured live on /climate-risk, /weather-map-forecast, /climate and /travel-weather. Fit
+  // the META copy only, at a sentence boundary; the subtitle on the page is untouched.
+  const description = fitMetaDesc(opts.descFor ? opts.descFor(effLang) : tstr(effLang, descKey ?? ""));
   const canonical = translated ? `${SITE_URL}/${lang}${path}` : `${SITE_URL}${path}`;
 
   const languages: Record<string, string> = { "x-default": `${SITE_URL}${path}`, en: `${SITE_URL}${path}` };

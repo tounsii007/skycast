@@ -645,7 +645,7 @@ export const ui: Record<string, string> = {
  "nav.trends": "過去の天気",
  "nav.trendsShort": "トレンド",
  "page.historyTitle": "気象トレンド",
- "page.historyDesc": "この場所の最近の天気をひと目で。過去14〜30日間の日ごとの最高・最低気温と降水量、最も暖かい日・寒い日・雨の多かった日を、再解析データ（モデルによる推定値）で振り返ります。",
+ "page.historyDesc": "この場所の最近の天気をひと目で。過去14〜30日間の日ごとの最高・最低気温と最大風速・最大瞬間風速、期間中の降水量、最も暖かかった日・寒かった日・雨の多かった日・風の強かった日を、気象モデルのデータで振り返ります。",
  "hist.overview": "概要",
  "hist.highlights": "ハイライト",
  "hist.temperature": "気温",

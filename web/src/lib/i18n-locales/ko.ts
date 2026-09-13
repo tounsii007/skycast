@@ -645,7 +645,7 @@ export const ui: Record<string, string> = {
  "nav.trends": "날씨 기록",
  "nav.trendsShort": "추세",
  "page.historyTitle": "날씨 추세",
- "page.historyDesc": "지난 14~30일을 한눈에. 이곳의 일별 최고·최저 기온과 기간 중 강수량, 가장 따뜻했던 날·추웠던 날·비가 많았던 날을 보여줍니다. 관측소 실측이 아닌 재분석 모델 자료입니다.",
+ "page.historyDesc": "지난 14~30일을 한눈에. 이곳의 일별 최고·최저 기온과 최대 풍속·최대 순간 풍속, 기간 중 강수량, 가장 따뜻했던 날·추웠던 날·비가 많았던 날·바람이 강했던 날을 모델 자료로 보여줍니다.",
  "hist.overview": "개요",
  "hist.highlights": "하이라이트",
  "hist.temperature": "기온",

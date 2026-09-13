@@ -60,6 +60,55 @@ export function clampMeta(s: string, max = 160): string {
   return `${cut.replace(/[\s,;:.–—-]+$/u, "")}…`;
 }
 
+/** A sentence end: a full stop, question or exclamation mark before whitespace (or the end) in
+ *  spaced scripts; CJK and Arabic stops anywhere. The semicolon is deliberately NOT here — a cut
+ *  after it would leave the snippet ending on ";". */
+const SENTENCE_END = /[.!?](?=\s|$)|[。！？؟]/gu;
+/** A clause break: a spaced dash, colon, semicolon or comma (Latin and Arabic), or the CJK marks. */
+const CLAUSE_BREAK = /\s[—–]\s|[:;,،]\s|[，、；：]/gu;
+
+/**
+ * Fit a description to `max` characters for the META TAG ONLY, cutting where a reader expects a
+ * sentence to end.
+ *
+ * Exists for the hub pages whose meta description is the same string as the visible subtitle under
+ * the H1 (page.<view>Desc). There the length is chosen for the page, not the snippet: a subtitle of
+ * 190–270 characters reads fine on the page and gets cut mid-word in the results — measured live
+ * on /climate-risk in all 31 languages (up to 271) and on /weather-map-forecast in 23. Shortening
+ * the subtitle would lose page copy to fix a snippet, so the meta tag gets its own fit instead.
+ *
+ * Preference order, never shorter than 70 % of the budget (112 of 160). The floor is not cosmetic:
+ * at 55 % the fitted copy of /long-range-forecast came out at 92 characters in it and fr — back
+ * under the ~100 at which Bing reports "meta description too short", i.e. fixing one warning by
+ * raising the other. Below the floor a longer word-boundary cut is the better snippet:
+ *   1. the last whole sentence that fits — ends on its own punctuation, no ellipsis;
+ *   2. the last clause break that fits — cut before it, with an ellipsis;
+ *   3. clampMeta's word-boundary (or, for CJK, hard) cut.
+ */
+export function fitMetaDesc(s: string, max = 160): string {
+  const t = s.trim();
+  if (t.length <= max) return t;
+  const floor = Math.floor(max * 0.7);
+
+  let sentence = -1;
+  for (const m of t.matchAll(SENTENCE_END)) {
+    const end = (m.index ?? 0) + m[0].length;
+    if (end > max) break;
+    if (end >= floor) sentence = end;
+  }
+  if (sentence > 0) return t.slice(0, sentence).trim();
+
+  let clause = -1;
+  for (const m of t.matchAll(CLAUSE_BREAK)) {
+    const i = m.index ?? 0;
+    if (i > max - 1) break; // one character is reserved for the ellipsis
+    if (i >= floor) clause = i;
+  }
+  if (clause > 0) return `${t.slice(0, clause).replace(TRAILING, "")}…`;
+
+  return clampMeta(t, max);
+}
+
 /** Every clause boundary up to `limit`, in order, flagged weak (comma) or not. */
 function boundaries(s: string, limit: number): Array<{ i: number; weak: boolean }> {
   const out: Array<{ i: number; weak: boolean }> = [];

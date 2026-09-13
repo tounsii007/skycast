@@ -645,7 +645,7 @@ export const ui: Record<string, string> = {
  "nav.trends": "历史天气",
  "nav.trendsShort": "趋势",
  "page.historyTitle": "天气趋势",
- "page.historyDesc": "回顾您所在地过去 14–30 天的天气：逐日最高与最低气温、这段时间的累计降雨量，以及最暖、最冷和降雨最多的日子；数据基于再分析资料（模型计算），并非气象站实测。",
+ "page.historyDesc": "回顾您所在地过去 14–30 天的天气：逐日最高与最低气温、最大风速与最大阵风、这段时间的累计降雨量，以及最暖、最冷、降雨最多和风力最强的日子；数据由天气模型计算得出。",
  "hist.overview": "概览",
  "hist.highlights": "亮点",
  "hist.temperature": "气温",

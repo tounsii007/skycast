@@ -28,6 +28,7 @@ import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { BCP47, localizedHreflang, OG_LOCALE, RTL_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { eventMetaStrings } from "@/lib/seo/event-meta-i18n";
 import { eventCopy } from "@/lib/seo/event-copy";
+import { fitMetaDesc } from "@/lib/seo/meta-description";
 import { eventGraphLd } from "@/lib/seo/jsonld";
 import { countryName, countrySlug, cityPath } from "@/lib/seo/place-format";
 import { nearestCityToCoord } from "@/lib/db/seo";
@@ -125,7 +126,7 @@ export async function eventMetadata(slug: string, lang: PageLang): Promise<Metad
     const ed = currentEdition();
     const dates = editionLabel({ start: ed.start, end: ed.end, year: ed.year, exact: true } as Edition, lang);
     const title = interp(m.oktTitleTpl, { year: String(ed.year), dates });
-    const description = interp(m.oktDescTpl, { year: String(ed.year), dates });
+    const description = fitMetaDesc(interp(m.oktDescTpl, { year: String(ed.year), dates }));
     const ogLang = ogLangFor(lang);
     const fmtShort = (iso: string) => new Intl.DateTimeFormat(BCP47[ogLang], { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
     const ogDates = ogLang === lang ? dates : editionLabel({ start: ed.start, end: ed.end, year: ed.year, exact: true } as Edition, "en");
@@ -155,7 +156,9 @@ export async function eventMetadata(slug: string, lang: PageLang): Promise<Metad
   // Event names are long ("Formula 1 Japanese Grand Prix 2027"), so the descriptive tail is
   // what has to give — measured at 87 characters live before the clamp. See title-clamp.ts.
   const title = clampTitle(interp(m.titleTpl, { name, city, country, dates }));
-  const description = interp(m.descTpl, { name, city, country, dates });
+  // Same budget on the description: a long native event name plus city and dates ran to 178
+  // characters live (es). Fitted at a sentence/clause boundary, never mid-word.
+  const description = fitMetaDesc(interp(m.descTpl, { name, city, country, dates }));
 
   const images = [{ url: eventOgImageUrl(e, ed, lang, name, city, country, dates), width: 1200, height: 630, alt: title }];
 
