@@ -72,7 +72,12 @@ services:
   redis:
     deploy:
       resources:
-        limits: { cpus: "0.3", memory: 1920M }
+        # 1920M → 1280M (2026-09-13), together with REDIS_MAXMEMORY 1536mb → 1024mb in the VPS .env.
+        # Measured live: redis full at 1.5 GB (allkeys-lru, 3.5 M evictions, 56 % hit rate) but only
+        # 388 MB of it in RAM — 1.1 GB sat in SWAP, and the host was swapping ~3 MB/s in and out. A
+        # cache that large does not fit this host; it only turned cold keys into swap traffic. 1 GB of
+        # data + allocator overhead fits 1280M; the freed budget goes to the frontend replicas.
+        limits: { cpus: "0.3", memory: 1280M }
         reservations: { memory: 96M }
   api:
     deploy:
@@ -102,8 +107,14 @@ services:
     #     result is the same restart the abort would have caused, just without the file.
     #   • deploy/frontend-recycle.sh (hourly cron) restarts the OLDEST replica gracefully once it has
     #     run 90 min, so the two never reach the ceiling together.
+    #
+    # 1344 → 1600, limit 1728M → 2000M (2026-09-13, same day): both replicas stood at 1.2 GB RSS ten
+    # minutes after a restart — ~150 MB under the old ceiling. The 400M gap between heap and limit is
+    # kept (non-heap part of Node, see the limit note below). Paid for by redis 1920M → 1280M and by
+    # restarting dockerd (live-restore), which had grown to 1.77 GB since 07.09. This buys headroom,
+    # not a cure: the heap snapshots still decide what fills the heap.
     environment:
-      NODE_OPTIONS: --max-old-space-size=1344 --heapsnapshot-near-heap-limit=1 --diagnostic-dir=/logs/heap
+      NODE_OPTIONS: --max-old-space-size=1600 --heapsnapshot-near-heap-limit=1 --diagnostic-dir=/logs/heap
     deploy:
       replicas: ${WEATHERVIO_FRONTEND_REPLICAS:-2}
       resources:
@@ -117,7 +128,8 @@ services:
         # part of a Node process (native, code, buffers), and the measured RSS at the moment of a
         # crash was 1326 MB against a 1152 MB heap. Raising the heap without raising the limit
         # would trade a V8 abort — which restarts cleanly — for a cgroup OOM kill mid-response.
-        limits: { cpus: "2.0", memory: 1728M }
+        # 1728M → 2000M (2026-09-13): heap 1344 → 1600, the 400M non-heap gap unchanged.
+        limits: { cpus: "2.0", memory: 2000M }
         reservations: { memory: 320M }
   backend:
     environment:
