@@ -372,7 +372,13 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
         </button>
       </header>
 
-      <div className="flex items-stretch gap-1 rounded-3xl glass p-2 sm:gap-3 sm:p-3">
+      {/* `relative z-20` IS THE FIX FOR A CUT-OFF SEARCH LIST, not decoration. The CityPicker popover
+          below is `absolute z-40`, but that z-index only counts INSIDE this card's stacking context,
+          and the next card (the metric table) is painted after it — so everything the popover drew
+          past this card's bottom edge was covered: one and a half results visible, reported
+          13.09.2026. Lifting the whole hero above its later siblings puts the popover on top again.
+          Not overflow-hidden either (see CityPicker) — both would clip the list. */}
+      <div className="relative z-20 flex items-stretch gap-1 rounded-3xl glass p-2 sm:gap-3 sm:p-3">
         {head(a, aLabel, winner === a, (p) => go(p.name, p.countryCode, b.name, b.countryCode))}
         {/* Swap the two sides — keeps both cities, flips which is left/right. */}
         <button
