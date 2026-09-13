@@ -58,12 +58,31 @@ const WEEK_S = 7 * 24 * 60 * 60;
 const MAX_ENTRIES = 500;
 const l1 = new Map<string, { data: TravelNormals; expires: number }>();
 
+// ── LOAD SHEDDING — this pull must never be the reason the site's forecasts fail ─────────────
+// The Java tier guards EVERY Open-Meteo call (archive, forecast, air quality, ensemble) with ONE
+// circuit breaker, `open-meteo`: 50 % failures over the last 20 calls open it for 30 s, and while
+// it is open the whole site's weather calls fail fast. Measured right after the v1.26.48 deploy
+// (13.09.2026, 22:20–22:35 UTC): 107 of these travel pulls failed — 10-s socket timeouts, then
+// instant 502s once the breaker had opened — while crawlers walked cities whose travel URL was not
+// cached anywhere yet. A pull that is merely nice to have may not compete with the pulls a page
+// cannot do without, so:
+//   • at most MAX_INFLIGHT travel pulls per replica; when that is full, SKIP (the page renders
+//     without the three columns) instead of queueing behind a slow upstream, and
+//   • a failed place is negative-cached for MISS_TTL_S, so an upstream outage costs one attempt per
+//     place per 15 minutes rather than one per render.
+// Neither affects the steady state: a successful pull is cached for 30 days here and forever in
+// the Java L2 (the window is immutable ERA5), so only first visits ever reach the upstream.
+export const MAX_INFLIGHT = 2;
+const MISS_TTL_S = 15 * 60;
+let inflight = 0;
+
 function remember(key: string, data: TravelNormals): void {
   if (l1.size >= MAX_ENTRIES) l1.delete(l1.keys().next().value as string);
   l1.set(key, { data, expires: Date.now() + TTL_MS });
 }
 
-async function loadTravelNormals(lat: number, lon: number, year: number): Promise<TravelNormals | null> {
+/** Exported for the load-shedding tests; pages use getTravelNormalsCached. Never throws. */
+export async function loadTravelNormals(lat: number, lon: number, year: number): Promise<TravelNormals | null> {
   const key = `clim-travel:${lat.toFixed(3)},${lon.toFixed(3)},${year}`;
   const hit = l1.get(key);
   if (hit && hit.expires > Date.now()) return hit.data;
@@ -72,20 +91,30 @@ async function loadTravelNormals(lat: number, lon: number, year: number): Promis
     remember(key, shared);
     return shared;
   }
+  if (await cacheGet<number>(`${key}:miss`).catch(() => null)) return null;
+  if (inflight >= MAX_INFLIGHT) return null; // shed — do NOT negative-cache, nothing failed
+  const miss = () => cacheSet(`${key}:miss`, 1, MISS_TTL_S).catch(() => {});
   const url = applyOpenMeteoKey(
     `${OM.archive}?latitude=${lat}&longitude=${lon}&start_date=${year - 10}-01-01&end_date=${year - 1}-12-31` +
       `&daily=${TRAVEL_DAILY.join(",")}&timezone=auto`,
   );
+  inflight++;
   try {
     const res = await ssrFetch(url, { revalidate: WEEK_S, timeoutMs: SSR_UPSTREAM_ARCHIVE_TIMEOUT_MS });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      await miss();
+      return null;
+    }
     const data = mapTravelNormals((await res.json()) as TravelArchive);
     if (!data) return null;
     remember(key, data);
     await cacheSet(key, data, REDIS_TTL_S).catch(() => {});
     return data;
   } catch {
+    await miss();
     return null;
+  } finally {
+    inflight--;
   }
 }
 
