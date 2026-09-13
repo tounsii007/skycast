@@ -110,8 +110,31 @@ describe("the nginx map parser sees real entries (guard against a vacuous suite)
       "Mozilla/5.0 (compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot)",
       "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
       "Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)",
+      // 13.09.2026 — der echte String aus dem Log.
+      "Mozilla/5.0 (compatible; ExaSearchBot/1.0; +https://crawler.exa.ai/)",
     ];
     for (const ua of gesperrt) expect(mapValue(blockUa, ua), `${ua} muesste 403 bekommen`).toBe("1");
+  });
+
+  // 13.09.2026: ExaSearchBot gesperrt — BEIDE Haelften, die er sieht. Die 403 greift sofort, die
+  // Disallow-Zeile ist das, was ein regelkonformer Crawler liest und was ihn dauerhaft fernhaelt.
+  // Eine allein reicht nicht: ohne 403 wirkt die Zeile erst nach bis zu 24 h (max-age=86400) und
+  // nur, wenn er sie befolgt; ohne die Zeile laeuft er ewig gegen die 403 an.
+  it("ExaSearchBot steht in beiden robots.txt-Kopien unter Disallow: /", () => {
+    const src = conf();
+    const at = src.indexOf("location = /robots.txt");
+    const open = src.indexOf("return 200 '", at) + "return 200 '".length;
+    const edge = src.slice(open, src.indexOf("';", open));
+    const edgeGroup = edge.split(/\n\s*\n/).find((g) => /^User-agent:\s*ExaSearchBot\s*$/m.test(g));
+    expect(edgeGroup, "ExaSearchBot fehlt in der AUSGELIEFERTEN robots.txt (nginx)").toBeTruthy();
+    expect(edgeGroup!).toMatch(/^Disallow:\s*\/\s*$/m);
+
+    const rules = robots().rules;
+    const list = Array.isArray(rules) ? rules : [rules];
+    const blocked = list
+      .filter((r) => (Array.isArray(r.disallow) ? r.disallow.includes("/") : r.disallow === "/"))
+      .flatMap((r) => (Array.isArray(r.userAgent) ? r.userAgent : r.userAgent ? [r.userAgent] : []));
+    expect(blocked, "ExaSearchBot fehlt in app/robots.ts").toContain("ExaSearchBot");
   });
 
   it("die SUCH-Agenten derselben Anbieter bleiben offen und tragen einen Drossel-Schluessel", () => {

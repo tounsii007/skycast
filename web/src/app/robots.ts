@@ -70,6 +70,10 @@ const AI_CRAWLERS = [
   "Amazonbot",
   "PerplexityBot",
   "AhrefsBot",
+  // 13.09.2026, Betreiberentscheidung: ExaSearchBot (crawler.exa.ai). Er stand nie auf einer Liste
+  // und holte am 12.09. 18.317 Seiten — mehr als Bing am selben Tag. Die SUCH-Agenten von OpenAI,
+  // Anthropic, Amazon und Perplexity bleiben am selben Tag erneut bewusst offen.
+  "ExaSearchBot",
 ];
 
 // Applebot — Apple's SEARCH crawler (Siri, Spotlight, Safari suggestions). WIEDER GEOEFFNET am
