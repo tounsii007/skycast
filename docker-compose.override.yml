@@ -92,8 +92,18 @@ services:
     #     for that; the process simply reaches its working set at once.
     # So the app's working set is ~1050–1170 MB and it was living permanently within 100 MB of a
     # 1152 MB ceiling. Every burst — 373 external requests in a minute, or a warmer run — tipped it.
+    #
+    # 2026-09-13: at 1344 the aborts came back, every 2.5–4.3 h per replica (10 on the day of the
+    # v1.26.42 deploy), three times with BOTH replicas within the same minute. Two measures:
+    #   • --heapsnapshot-near-heap-limit=1 writes ONE heap snapshot per process as it approaches the
+    #     ceiling, into /logs/heap (./logs is already mounted; ./logs/heap on the host, 0777, kept to
+    #     the newest 2 by deploy/frontend-recycle.sh). That is the evidence for what fills the last
+    #     200 MB. Writing it needs memory of its own: if the cgroup limit is hit while it writes, the
+    #     result is the same restart the abort would have caused, just without the file.
+    #   • deploy/frontend-recycle.sh (hourly cron) restarts the OLDEST replica gracefully once it has
+    #     run 90 min, so the two never reach the ceiling together.
     environment:
-      NODE_OPTIONS: --max-old-space-size=1344
+      NODE_OPTIONS: --max-old-space-size=1344 --heapsnapshot-near-heap-limit=1 --diagnostic-dir=/logs/heap
     deploy:
       replicas: ${WEATHERVIO_FRONTEND_REPLICAS:-2}
       resources:
