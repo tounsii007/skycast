@@ -1,6 +1,10 @@
-// IndexNow submit endpoint (token-gated). Lets an ops cron push freshly (re)generated
-// URLs to IndexNow so Bing/Yandex crawl them immediately instead of waiting for the next
-// sitemap pull:
+// IndexNow submit endpoint (token-gated), for AD-HOC pushes of freshly (re)generated URLs so
+// Bing/Yandex crawl them immediately instead of waiting for the next sitemap pull.
+//
+// The DAILY push is NOT this route: deploy/indexnow-push.py (root cron on the VPS) walks the
+// sitemap chunks and submits straight to api.indexnow.org with the container's key, with a daily
+// limit and a state DB. This route stays inert (404) until STATS_TOKEN is set — it is unset in
+// production as of 13.09.2026. Manual use once it is:
 //
 //   curl -XPOST -H "Authorization: Bearer $STATS_TOKEN" \
 //        -H "Content-Type: application/json" \

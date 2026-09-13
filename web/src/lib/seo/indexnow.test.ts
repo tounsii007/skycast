@@ -132,6 +132,21 @@ describe("submitIndexNow", () => {
     expect((await m.submitIndexNow(["https://weathervio.com/a"])).ok).toBe(false);
   });
 
+  it("logs every outcome: info on accept, warn with the response body on rejection", async () => {
+    const m = await load(VALID);
+    const info = vi.spyOn(console, "info").mockImplementation(() => {});
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(null, { status: 202 })));
+    await m.submitIndexNow(["https://weathervio.com/a", "https://weathervio.com/b"]);
+    expect(info).toHaveBeenCalledWith("[indexnow] status=202 submitted=2 host=weathervio.com");
+
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("Key not valid", { status: 403 })));
+    await m.submitIndexNow(["https://weathervio.com/a"]);
+    expect(warn).toHaveBeenCalledWith('[indexnow] status=403 submitted=1 host=weathervio.com body="Key not valid"');
+    info.mockRestore();
+    warn.mockRestore();
+  });
+
   it("rejects a http URL when the site is https (protocol must match)", async () => {
     const m = await load(VALID);
     const fetchSpy = vi.fn(async () => new Response(null, { status: 200 }));

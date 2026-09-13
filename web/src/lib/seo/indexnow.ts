@@ -50,5 +50,16 @@ export async function submitIndexNow(urls: string[]): Promise<IndexNowResult> {
     body: JSON.stringify({ host, key: INDEXNOW_KEY, keyLocation: indexNowKeyLocation(), urlList }),
   });
   // 200 = accepted, 202 = accepted (async). Anything else is a failure worth surfacing.
-  return { ok: res.status === 200 || res.status === 202, status: res.status, submitted: urlList.length };
+  const ok = res.status === 200 || res.status === 202;
+  // Every outcome is logged, successes included: until 13.09.2026 only thrown errors reached the
+  // log, so "no IndexNow line" could not tell "never called" from "called and accepted".
+  // 400 malformed · 403 key not valid · 422 URL not on host · 429 too many submissions.
+  const line = `[indexnow] status=${res.status} submitted=${urlList.length} host=${host}`;
+  if (ok) {
+    console.info(line);
+  } else {
+    const body = (await res.text().catch(() => "")).trim().slice(0, 300);
+    console.warn(body ? `${line} body=${JSON.stringify(body)}` : line);
+  }
+  return { ok, status: res.status, submitted: urlList.length };
 }
