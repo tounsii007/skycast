@@ -32,7 +32,8 @@ import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { CitySuggestions } from "@/components/seo/CitySuggestions";
 import { ShuffledDestinations } from "@/components/seo/ShuffledDestinations";
-import { worldDestinations } from "@/lib/seo/travel-destinations";
+// The per-place strip shows the CURATED pool (operator decision 13.09.2026); the hub keeps the full one.
+import { popularDestinations } from "@/lib/seo/travel-destinations";
 import { ComfortGauge } from "@/components/seo/ComfortGauge";
 import { InfoTip } from "@/components/ui/InfoTip";
 import { FaqList } from "@/components/seo/FaqList";
@@ -46,6 +47,13 @@ import { AnimatedBars } from "@/components/seo/AnimatedBars";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryLabel } from "@/lib/seo/ld-place-labels";
+import { MonthStrip, MonthTable, type MonthRow, type MonthLabels } from "@/components/seo/BestTimeMonths";
+import { getTravelNormalsCached } from "@/lib/seo/travel-normals";
+// Column labels are BORROWED from verticals that already carry them in every language — the
+// history view (avg high / avg low / rainfall), the beach view (wind / humidity / sunshine) and the
+// climate-change view (wet days) — so the new columns needed no new translations at all.
+import { histStr } from "@/lib/seo/history-locales";
+import { getClimateDict } from "@/lib/seo/climate-change-i18n";
 
 const round = (n: number) => Math.round(n);
 const mean = (a: number[]) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0);
@@ -253,9 +261,11 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   const listMonths = (names: string[]) => { try { return new Intl.ListFormat(lang, { type: "conjunction" }).format(names); } catch { return names.join(", "); } };
 
   const year = new Date().getUTCFullYear();
-  const [clim, forecast] = await Promise.all([
+  const [clim, forecast, travel] = await Promise.all([
     getClimateDirectCached(p.lat, p.lon, year),
     getForecastDirect(p.lat, p.lon, 1800, await timezoneForCoords(p.lat, p.lon)).catch(() => null),
+    // Optional wind / sunshine / humidity normals — never throws, null hides those columns.
+    getTravelNormalsCached(p.lat, p.lon, year),
   ]);
 
   if (!clim || !hasClimateData(clim)) {
@@ -270,7 +280,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
     // popular destinations — instead of a near-empty "unavailable" shell, so no city/island/country
     // ever shows a blank best-time page.
     const fbOutlook = (forecast?.daily ?? []).slice(0, 16).map((d) => ({ date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), pop: round(d.precipitationProbability) }));
-    const fbDests = await worldDestinations(lang);
+    const fbDests = await popularDestinations(lang);
     return (
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
@@ -350,6 +360,42 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   });
 
   const tempBars = temps.map((tm, m) => ({ label: MONTHS_SHORT[m], value: nn(tm) ? Math.max(0, round(tm)) : 0, color: BAND_COLOR[evals[m].band] }));
+  // Month-by-month block (BestTimeMonths). Highs, lows and wet days come from the brief — absent on
+  // a brief cached before 13.09.2026, in which case the table falls back to the 24-h mean — and wind,
+  // sunshine and humidity from the separate, optional travel pull. The comfort rating itself is
+  // unchanged (evalMonth), so which months count as "best" does not move with this redesign.
+  const daysIn = (m: number) => new Date(Date.UTC(2001, m + 1, 0)).getUTCDate();
+  const monthRows: MonthRow[] = evals.map((e) => ({
+    m: e.m,
+    short: MONTHS_SHORT[e.m],
+    long: MONTHS_LONG[e.m],
+    mean: e.temp,
+    high: clim.monthlyMaxNormal?.[e.m] ?? null,
+    low: clim.monthlyMinNormal?.[e.m] ?? null,
+    rain: e.rain,
+    wetDays: clim.monthlyWetDays?.[e.m] ?? null,
+    daysInMonth: daysIn(e.m),
+    wind: travel?.windMax[e.m] ?? null,
+    sun: travel?.sunHours[e.m] ?? null,
+    humidity: travel?.humidity[e.m] ?? null,
+    bandColor: BAND_COLOR[e.band],
+    bandLabel: t(`band.${e.band}`),
+    tagLabel: t(`tag.${e.tag}`),
+    tagColor: TAG_COLOR[e.tag] ?? BAND_COLOR[e.band],
+    best: bestMonths.includes(e.m),
+  }));
+  const beachT = beachStrings(lang);
+  const monthLabels: MonthLabels = {
+    bestWindow: t("bestWindow"),
+    low: histStr(lang, "thLow"),
+    high: histStr(lang, "thHigh"),
+    rain: histStr(lang, "thRain"),
+    wetDays: getClimateDict(lang).metrics.wetDays,
+    wind: beachT("wind"),
+    sun: beachT("bdSun"),
+    humidity: beachT("humidity"),
+    legend: (["ideal", "good", "fair", "avoid"] as Band[]).map((b) => ({ label: t(`band.${b}`), color: BAND_COLOR[b] })),
+  };
   const rainBars = precs.map((r, m) => ({ label: MONTHS_SHORT[m], value: nn(r) ? Math.max(0, round(r)) : 0, color: ACCENTS.info }));
 
   const outlook = (forecast?.daily ?? []).slice(0, 16).map((d) => ({ date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), pop: round(d.precipitationProbability) }));
@@ -372,7 +418,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
     faqLd(faqs),
   ]);
 
-  const destinations = await worldDestinations(lang);
+  const destinations = await popularDestinations(lang);
 
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
@@ -439,36 +485,10 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
       <section className="rounded-3xl glass p-5">
         <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink">{t("monthByMonth")}<InfoTip label={t("monthTip")} /></h2>
         <p className="mt-1 text-[11px] text-ink-dim">{t("monthByMonthSub", { baseline: clim.baseline })}</p>
-        {/* One-glance 12-month comfort heat-strip (band-coloured; the best months ringed). */}
-        <div className="mt-3 flex gap-1">
-          {evals.map((e) => (
-            <div key={e.m} className="flex flex-1 flex-col items-center gap-1">
-              <span
-                className={`h-9 w-full rounded-md ${bestMonths.includes(e.m) ? "ring-2 ring-ink/60" : "ring-1 ring-inset ring-veil-strong"}`}
-                style={{ background: nn(e.temp) ? BAND_COLOR[e.band] : "var(--color-veil)" }}
-                title={`${MONTHS_LONG[e.m]} · ${t(`band.${e.band}`)}`}
-              />
-              <span className="text-[10px] font-medium text-ink-dim">{MONTHS_SHORT[e.m].slice(0, 1)}</span>
-            </div>
-          ))}
-        </div>
-        <ol className="mt-3 space-y-1.5">
-          {evals.map((e) => {
-            const bar = BAND_COLOR[e.band];
-            const tagCol = TAG_COLOR[e.tag] ?? bar;
-            return (
-              <li key={e.m} className="flex items-center gap-3 rounded-xl bg-veil px-3 py-2 transition hover:bg-veil">
-                <span className="w-9 shrink-0 text-xs font-semibold text-ink-soft">{MONTHS_SHORT[e.m]}</span>
-                <span className="w-14 shrink-0 text-sm font-semibold tnum" style={hotStyle(e.temp ?? 0)}>{nn(e.temp) ? `${round(e.temp)}°` : "—"}</span>
-                <span className="hidden w-16 shrink-0 items-center gap-1 text-xs text-cold tnum sm:inline-flex"><Droplets className="size-3" aria-hidden="true" />{nn(e.rain) ? `${round(e.rain)}mm` : "—"}</span>
-                <span className="hidden h-1.5 flex-1 overflow-hidden rounded-full bg-veil-strong sm:block" aria-hidden="true">
-                  <span className="block h-full rounded-full" style={{ width: `${e.score}%`, background: bar }} />
-                </span>
-                <span className="ms-auto shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold sm:ms-0" style={{ background: `${tint(tagCol, 12)}`, color: tagCol }}>{t(`tag.${e.tag}`)}</span>
-              </li>
-            );
-          })}
-        </ol>
+        {/* 12 comfort tiles (6×2 on phones, one row from sm) + a month table that is a card list
+            on phones and a real grid with a header row from md — see BestTimeMonths.tsx. */}
+        <MonthStrip rows={monthRows} labels={monthLabels} lang={lang} />
+        <MonthTable rows={monthRows} labels={monthLabels} lang={lang} />
       </section>
 
       {/* Temperature (half) + a fitting rectangle ad exactly where rainfall used to sit

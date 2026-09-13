@@ -71,6 +71,26 @@ export function monthlyPrecipNormal(dates: string[], precip: Array<number | null
   return sums.map((s, m) => (present[m] ? round1(s / ny) : null));
 }
 
+/** Per-calendar-month mean number of WET days — daily precipitation ≥ `threshold` mm (the WMO
+ *  1 mm convention) — = (count over the window) / #years. Divided by the days of the month this is
+ *  the chance that a given day is wet, which is what a traveller means by "chance of rain". null
+ *  for a month with no data, so an incomplete baseline shows a gap rather than a wrong 0. */
+export function monthlyWetDays(dates: string[], precip: Array<number | null>, threshold = 1): Array<number | null> {
+  const counts = Array.from({ length: 12 }, () => 0);
+  const present = Array.from({ length: 12 }, () => false);
+  const years = new Set<number>();
+  for (let i = 0; i < dates.length; i++) {
+    const v = precip[i];
+    years.add(yearOf(dates[i]));
+    if (v == null || !Number.isFinite(Number(v))) continue;
+    const m = monthOf(dates[i]);
+    present[m] = true;
+    if (Number(v) >= threshold) counts[m]++;
+  }
+  const ny = Math.max(1, years.size);
+  return counts.map((c, m) => (present[m] ? round1(c / ny) : null));
+}
+
 export interface DegreeDays {
   hdd: number; // heating degree days, base 18
   cdd: number; // cooling degree days, base 18
@@ -198,6 +218,13 @@ export interface Climate {
   refYearDays: number; // N of days present for the reference year (partial-year guard)
   monthlyTempNormal: Array<number | null>;
   monthlyPrecipNormal: Array<number | null>;
+  /** Mean daily HIGH / LOW per calendar month over the baseline. OPTIONAL on the type although
+   *  mapClimate always sets them: briefs cached before 13.09.2026 (Redis, up to 12 h for the current
+   *  year, a year for past ones) do not carry them, and every reader must degrade to the mean. */
+  monthlyMaxNormal?: Array<number | null>;
+  monthlyMinNormal?: Array<number | null>;
+  /** Mean number of days with ≥ 1 mm per calendar month (see monthlyWetDays). Same caveat. */
+  monthlyWetDays?: Array<number | null>;
   monthlyTempThisYear: Array<number | null>;
   monthlyAnomaly: Array<number | null>;
   annualAnomaly: number; // refYear annual mean − baseline annual mean
@@ -417,6 +444,10 @@ export function mapClimate(
     refYearDays: nums(yMean).length, // days that actually have data (ERA5 lags ~5d)
     monthlyTempNormal,
     monthlyPrecipNormal: monthlyPrecipNorm,
+    // Travel figures from series that were already fetched for the records below — no extra pull.
+    monthlyMaxNormal: monthlyMeans(nDates, nMax),
+    monthlyMinNormal: monthlyMeans(nDates, nMin),
+    monthlyWetDays: monthlyWetDays(nDates, nPrecip),
     monthlyTempThisYear,
     monthlyAnomaly,
     annualAnomaly,
