@@ -81,7 +81,9 @@ function Moon() {
       <motion.path
         d="M40 22 a13 13 0 1 0 0 22 a10 10 0 0 1 0 -22 z"
         fill={ICON.moon}
-        style={{ filter: "drop-shadow(0 0 8px rgba(190,205,255,0.55))" }}
+        // The glow lives in globals.css (.wx-moon), not inline: an inline style would outrank the
+        // light-theme override, and the pale moon + blue halo vanish on a white card.
+        className="wx-moon"
         animate={{ opacity: [0.9, 1, 0.9] }}
         transition={loop(4)}
       />
@@ -92,6 +94,7 @@ function Moon() {
           cy={y}
           r={1.4}
           fill={ICON.star}
+          className="wx-star"
           animate={{ opacity: [0.2, 1, 0.2], scale: [0.8, 1.2, 0.8] }}
           transition={loop(2 + i * 0.6, i * 0.4)}
         />
@@ -149,6 +152,7 @@ function Snow({ heavy = false }: { heavy?: boolean }) {
           cy={47}
           r={heavy ? 2.1 : 1.9}
           fill={ICON.snow}
+          className="wx-snow"
           animate={{ y: [0, 13], x: [0, 2.5, -2.5, 0], opacity: [0, 1, 1, 0] }}
           transition={{ duration: heavy ? 1.8 : 2.4, delay: i * (heavy ? 0.26 : 0.45), repeat: Infinity, ease: "linear" }}
         />
@@ -183,6 +187,7 @@ function Sleet() {
           cy={47}
           r={1.7}
           fill={ICON.snow}
+          className="wx-snow"
           animate={{ y: [0, 12], x: [0, 2, -2, 0], opacity: [0, 1, 1, 0] }}
           transition={{ duration: 2.2, delay: 0.2 + i * 0.5, repeat: Infinity, ease: "linear" }}
         />
@@ -224,7 +229,7 @@ function Fog() {
 
 function WindStreaks() {
   return (
-    <g fill="none" stroke={ICON.wind} strokeWidth={2.6} strokeLinecap="round">
+    <g className="wx-wind" fill="none" stroke={ICON.wind} strokeWidth={2.6} strokeLinecap="round">
       {[[24, 18], [16, 30]].map(([x, y], i) => (
         <motion.path
           key={i}

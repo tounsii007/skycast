@@ -453,6 +453,31 @@ body {
   z-index: 0;
 }
 
+/* ── Wetter-Icons auf hellen Karten (14.09.2026) ──────────────────────────────────────────────
+   ICON.moon / star / snow / wind (lib/colors.ts) sind für DUNKLE Karten gebaut — #dfe7ff, #cdd9ff,
+   #dcebff, #bcd6ff — und verschwinden auf Weiß; gemeldet am Mond der Stundenleiste. Hier wird nur der
+   helle Modus überschrieben: CSS `fill`/`stroke` schlagen die SVG-Präsentationsattribute, die Palette
+   und das dunkle Design bleiben unberührt. Der Mond-Schein steht deshalb HIER statt inline — ein
+   Inline-Stil hätte die helle Regel überstimmt. Kontrast gegen Weiß ≥ 3:1 (Grafik-Mindestwert). */
+.wx-moon {
+  filter: drop-shadow(0 0 8px rgba(190, 205, 255, 0.55));
+}
+html[data-theme="light"] .wx-moon {
+  fill: #7d8fc4;
+  stroke: #5f71a8;
+  stroke-width: 0.8px;
+  filter: drop-shadow(0 1px 2px rgba(31, 51, 92, 0.3));
+}
+html[data-theme="light"] .wx-star {
+  fill: #8497cc;
+}
+html[data-theme="light"] .wx-snow {
+  fill: #7fa6de;
+}
+html[data-theme="light"] .wx-wind {
+  stroke: #7a9ad0;
+}
+
 /* Subtle top highlight used on hero cards. Tinted by the live weather accent
    via `--accent-now` so the very top edge of every card glows with the current
    condition's color (gold/cyan/cold/violet) instead of a flat white line. */
