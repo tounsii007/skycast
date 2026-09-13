@@ -31,7 +31,13 @@ POLL_INTERVAL=${POLL_INTERVAL:-3}
 STOP_TIMEOUT=${STOP_TIMEOUT:-30}
 HEAP_DIR=${HEAP_DIR:-$COMPOSE_DIR/logs/heap}
 HEAP_KEEP=${HEAP_KEEP:-2}
-BUSY_CHECK=${BUSY_CHECK:-pgrep -f "deploy/(vps-update|rolling-frontend)\.sh"}
+# Anchored at the START of the command line: an unanchored `pgrep -f "deploy/vps-update.sh"` also
+# matches every shell whose command line merely MENTIONS the script — e.g. a
+# `bash -c 'while pgrep -f deploy/vps-update.sh …'` wait loop, which then matches itself forever.
+# Three such stale loops were found on the VPS on 2026-09-13; unanchored, this check would have
+# skipped every hour. The real runs are `bash deploy/vps-update.sh` and
+# `bash /opt/weathervio/deploy/rolling-frontend.sh` (also via `env SERVICE=… bash …`).
+BUSY_CHECK=${BUSY_CHECK:-pgrep -f "^(/usr/bin/|/bin/)?bash (/opt/weathervio/)?deploy/(vps-update|rolling-frontend)\.sh"}
 DOCKER=${DOCKER:-docker}
 COMPOSE=${COMPOSE:-$DOCKER compose}
 
