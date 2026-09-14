@@ -3,6 +3,7 @@
 // short-range "is it raining now, when does it start, when does it stop?" nowcast for roughly the
 // next two hours, with an hourly rain-probability outlook underneath. Degrades to the hourly series
 // where the 15-minute data is unavailable. All copy localized via ps(lang, "nowcast.…").
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -13,7 +14,8 @@ import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getNowcastCached } from "@/lib/seo/nowcast-cached";
 import { hasNowcastData } from "@/lib/seo/data-quality";
-import type { RainIntensity, PrecipPhase } from "@/lib/nowcast-server";
+import type { RainIntensity, PrecipPhase, NowcastStep } from "@/lib/nowcast-server";
+import { CloudHail, CloudRain, CloudSnow, Droplets, Thermometer, Umbrella, UmbrellaOff, type LucideIcon } from "lucide-react";
 import { fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { HoverTip } from "@/components/ui/chart-tooltip";
@@ -106,7 +108,20 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
   }
 
   const maxStep = Math.max(0.2, ...steps.map((s) => s.precipMm ?? 0));
-  const maxProb = Math.max(1, ...hours.map((hr) => hr.probabilityPct ?? 0));
+  // Probability bars use the absolute 0–100 % scale: scaling to the day's maximum made a 10 % hour
+  // look exactly like a certain one.
+  const peakProb = Math.max(0, ...hours.map((hr) => hr.probabilityPct ?? 0));
+
+  // One colour rule per 15-minute step, shared by the bars, the scrub tooltip and the status strip.
+  const stepLook = (s: NowcastStep) => {
+    const rate = s.precipMm != null ? (s.precipMm / stepUnit) * 60 : null;
+    const active = (s.precipMm != null && s.precipMm > 0) || s.phase !== "none";
+    const col = !active ? INTENSITY_COLOR.none : isFrozen(s.phase) ? PHASE_COLOR[s.phase] : INTENSITY_COLOR[intensityOf(rate)];
+    return { rate, active, col };
+  };
+  const anyActive = steps.some((s) => stepLook(s).active);
+  // Exactly the condition under which the status tile says "dry for at least the next two hours".
+  const allDry = !cur.rainingNow && data.startsInMin == null && !anyActive;
 
   // Cross-links: this country's other cities' rain-nowcast pages.
   // Only link siblings/cross-verticals that are indexable (50k gate); wider fetch keeps the
@@ -154,9 +169,7 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
 
   // Scrub columns for the 15-minute timeline.
   const stepCols: ScrubCol[] = steps.map((s, i) => {
-    const rate = s.precipMm != null ? (s.precipMm / stepUnit) * 60 : null;
-    const active = (s.precipMm != null && s.precipMm > 0) || s.phase !== "none";
-    const accent = !active ? INTENSITY_COLOR.none : isFrozen(s.phase) ? PHASE_COLOR[s.phase] : INTENSITY_COLOR[intensityOf(rate)];
+    const { rate, active, col: accent } = stepLook(s);
     const bandLabel = !active ? intensityLabel("none") : isFrozen(s.phase) ? phaseLabel(s.phase) : intensityLabel(intensityOf(rate));
     return {
       xPct: steps.length > 1 ? ((i + 0.5) / steps.length) * 100 : 50,
@@ -175,10 +188,23 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
 
   const statusColor = cur.rainingNow
     ? (isFrozen(cur.phase) ? PHASE_COLOR[cur.phase] : INTENSITY_COLOR[cur.intensity === "none" ? "light" : cur.intensity])
-    : ACCENTS.good;
+    : data.startsInMin != null ? ACCENTS.info : ACCENTS.good;
+  const StatusIcon: LucideIcon = cur.rainingNow
+    ? cur.phase === "snow" ? CloudSnow : cur.phase === "sleet" ? CloudHail : CloudRain
+    : data.startsInMin != null ? Umbrella : UmbrellaOff;
   // Phase-aware wording: "Raining" / "Snowing" / "Wintry mix" and a matching headline word.
   const precipStatusLabel = cur.phase === "snow" ? p("statusSnowing") : cur.phase === "sleet" ? p("statusSleet") : p("statusRaining");
   const precipHeadline = isFrozen(cur.phase) ? phaseLabel(cur.phase) : intensityLabel(cur.intensity);
+  const outlookLine = cur.rainingNow
+    ? data.stopsInMin != null ? p("stopsIn", { min: data.stopsInMin }) : p("summaryContinues")
+    : data.startsInMin != null ? p("startsIn", { min: data.startsInMin }) : p("dryWindow");
+  // The same outlook, short enough for the pill beside the timeline heading.
+  const outlookPill = cur.rainingNow
+    ? data.stopsInMin != null ? p("stopsIn", { min: data.stopsInMin }) : precipHeadline
+    : data.startsInMin != null ? p("startsIn", { min: data.startsInMin }) : p("statusDryHeadline");
+  const tempColor = cur.tempC == null ? ACCENTS.info : cur.tempC <= 0 ? ACCENTS.cold : cur.tempC >= 25 ? ACCENTS.hot : ACCENTS.teal;
+  const humidityPct = cur.humidity != null ? Math.max(0, Math.min(100, cur.humidity)) : null;
+  const gaugePct = rateGaugePct(cur.precipMm);
 
   // What is true of THIS place rather than of nowcast pages in general — the state of the layer
   // under the cloud, whether the wet minutes come as cells or as a band, what the amount behind
@@ -228,28 +254,64 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
             ariaLabel={cur.rainingNow ? precipStatusLabel : p("statusDry")}
             tip={{ label: cur.rainingNow ? precipStatusLabel : p("statusDry"), value: cur.rainingNow ? precipHeadline : p("statusDry"), sub: cur.rainingNow ? p("precipNow", { mm: nMm(cur.precipMm) }) : p("dryNote"), accent: statusColor }}
           >
-            <div className="metric-tile flex items-center gap-3 px-4 py-4" style={{ borderColor: tint(statusColor, 40) }}>
-              <span className="size-3 shrink-0 rounded-full" style={{ background: statusColor, boxShadow: `0 0 10px 1px ${statusColor}` }} />
-              <div>
+            <div className="metric-tile flex h-full items-center gap-4 px-4 py-4 sm:px-5" style={{ borderColor: tint(statusColor, 35) }}>
+              {/* Soft glow in the status colour — decoration only. */}
+              <span aria-hidden className="pointer-events-none absolute -end-12 -top-16 size-44 rounded-full blur-3xl" style={{ background: tint(statusColor, 20) }} />
+              <IconChip icon={StatusIcon} color={statusColor} large />
+              <div className="relative min-w-0 flex-1">
                 <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{cur.rainingNow ? precipStatusLabel : p("statusDry")}</div>
-                <div className="mt-0.5 text-2xl font-semibold text-ink">{cur.rainingNow ? precipHeadline : p("statusDryHeadline")}</div>
-                <div className="mt-0.5 text-[11px] text-ink-dim">
-                  {cur.rainingNow
-                    ? data.stopsInMin != null ? p("stopsIn", { min: data.stopsInMin }) : p("summaryContinues")
-                    : data.startsInMin != null ? p("startsIn", { min: data.startsInMin }) : p("dryWindow")}
-                </div>
+                <div className="mt-0.5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{cur.rainingNow ? precipHeadline : p("statusDryHeadline")}</div>
+                <div className="mt-0.5 text-[12px] text-ink-soft">{outlookLine}</div>
+                {/* The next two hours at a glance: one segment per step, dry steps in the calm colour. */}
+                {steps.length >= 2 && (
+                  <div className="mt-3" dir="ltr" aria-hidden>
+                    <div className="flex gap-1">
+                      {steps.map((s) => {
+                        const { active, col } = stepLook(s);
+                        return <span key={s.time} className="h-1.5 flex-1 rounded-full" style={{ background: active ? col : tint(ACCENTS.good, 40) }} />;
+                      })}
+                    </div>
+                    <div className="tnum mt-1 flex justify-between text-[10px] text-ink-dim">
+                      <span>{clock(steps[0].time)}</span>
+                      <span>{clock(steps[steps.length - 1].time)}</span>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </HoverTip>
-          <div className="metric-tile px-3.5 py-3">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("precipRate")}</div>
-            <div className="tnum mt-1 text-2xl font-semibold text-ink">{nMm(cur.precipMm)} <span className="text-xs font-normal text-ink-dim">{p("mmPerH")}</span></div>
-            <div className="mt-0.5 text-[11px] text-ink-dim">{p("peakLabel")}: {nMm(data.peakRateMmH)} {p("mmPerH")}</div>
+          <div className="metric-tile flex flex-col px-4 py-3.5">
+            <div className="flex items-center gap-2">
+              <IconChip icon={Droplets} color={INTENSITY_COLOR.moderate} />
+              <span className="min-w-0 truncate text-[10px] font-semibold uppercase tracking-wide text-ink-dim" title={p("precipRate")}>{p("precipRate")}</span>
+            </div>
+            <div className="tnum mt-2 text-2xl font-semibold text-ink" dir="ltr">{nMm(cur.precipMm)} <span className="text-xs font-normal text-ink-dim">{p("mmPerH")}</span></div>
+            {/* Intensity gauge: none / light / moderate / heavy as four equal bands, the marker on the current rate. */}
+            <div className="relative mt-auto pt-3" dir="ltr" aria-hidden>
+              <div className="flex h-1.5 gap-0.5 overflow-hidden rounded-full">
+                {(["none", "light", "moderate", "heavy"] as const).map((band) => (
+                  <span key={band} className="flex-1" style={{ background: tint(INTENSITY_COLOR[band], band === "none" ? 35 : 75) }} />
+                ))}
+              </div>
+              <span className="absolute top-3 size-2.5 -translate-x-1/2 -translate-y-0.5 rounded-full border-2 border-white shadow" style={{ left: `${gaugePct}%`, background: statusColor }} />
+            </div>
+            <div className="mt-2 text-[11px] text-ink-dim">{p("peakLabel")}: <span className="tnum font-medium text-ink-soft" dir="ltr">{nMm(data.peakRateMmH)} {p("mmPerH")}</span></div>
           </div>
-          <div className="metric-tile px-3.5 py-3">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("temperature")}</div>
-            <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.tempC, 0)}<span className="text-sm">°</span></div>
-            <div className="mt-0.5 text-[11px] text-ink-dim">{p("humidity")}: {cur.humidity != null ? `${n(cur.humidity)} %` : "—"}</div>
+          <div className="metric-tile flex flex-col px-4 py-3.5">
+            <div className="flex items-center gap-2">
+              <IconChip icon={Thermometer} color={tempColor} />
+              <span className="min-w-0 truncate text-[10px] font-semibold uppercase tracking-wide text-ink-dim" title={p("temperature")}>{p("temperature")}</span>
+            </div>
+            <div className="tnum mt-2 text-2xl font-semibold text-ink">{n(cur.tempC, 0)}<span className="text-sm">°</span></div>
+            <div className="mt-auto pt-3">
+              <div className="flex items-baseline justify-between gap-2 text-[11px] text-ink-dim">
+                <span className="min-w-0 truncate">{p("humidity")}</span>
+                <span className="tnum font-medium text-ink-soft" dir="ltr">{cur.humidity != null ? `${n(cur.humidity)} %` : "—"}</span>
+              </div>
+              <div className="mt-1.5 h-1.5 overflow-hidden rounded-full" style={{ background: tint(ACCENTS.info, 14) }} aria-hidden>
+                {humidityPct != null && <div className="h-full rounded-full" style={{ width: `${humidityPct}%`, background: `linear-gradient(90deg, ${tint(ACCENTS.teal, 70)}, ${ACCENTS.info})` }} />}
+              </div>
+            </div>
           </div>
         </div>
         {data.degraded && <p className="mt-3 text-[12px] text-ink-dim">{p("degradedNote")}</p>}
@@ -258,32 +320,68 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
       {/* ── Nowcast timeline (the hero) ─────────────────────────────────────── */}
       {steps.length >= 2 && (
         <section className="rounded-3xl glass p-5" aria-label={p("timelineHeading")}>
-          <h2 className="mb-1 text-sm font-semibold text-ink">{p("timelineHeading")}</h2>
+          <div className="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+            <h2 className="text-sm font-semibold text-ink">{p("timelineHeading")}</h2>
+            <StatusPill color={statusColor}>{outlookPill}</StatusPill>
+          </div>
           <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{data.degraded ? p("timelineNoteHourly") : p("timelineNote")}</p>
           <ScrubOverlay ariaLabel={p("timelineHeading")} cols={stepCols}>
-            <div className="flex items-end justify-between gap-1" dir="ltr">
-              {steps.map((s, i) => {
-                const val = s.precipMm ?? 0;
-                const rate = s.precipMm != null ? (s.precipMm / stepUnit) * 60 : null;
-                const active = val > 0 || s.phase !== "none";
-                const col = !active ? INTENSITY_COLOR.none : isFrozen(s.phase) ? PHASE_COLOR[s.phase] : INTENSITY_COLOR[intensityOf(rate)];
-                const isStart = i === startIdx;
-                const isStop = i === stopIdx;
-                return (
-                  <div key={s.time} className="flex flex-1 flex-col items-center gap-1.5">
-                    <div className="relative flex h-28 w-full items-end justify-center">
-                      {(isStart || isStop) && (
-                        <span className="absolute -top-0.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-1.5 py-px text-[10px] font-bold uppercase tracking-wide" style={{ background: tint(isStart ? ACCENTS.info : ACCENTS.good, 22), color: isStart ? ACCENTS.info : ACCENTS.good }}>
-                          {isStart ? p("startMarker") : p("stopMarker")}
-                        </span>
-                      )}
-                      <div className="w-full max-w-[1.75rem] rounded-t-md" style={{ height: `${Math.max(3, (val / maxStep) * 100)}%`, background: val > 0 ? `linear-gradient(to top, ${col}, ${tint(col, 55)})` : tint(ACCENTS.info, 22) }} />
-                    </div>
-                    <span className="tnum text-[10px] text-ink-dim">{val > 0 ? nMm(s.precipMm) : "·"}</span>
-                    {i % 2 === 0 && <span className="tnum text-[10px] font-medium text-ink-soft">{clock(s.time)}</span>}
+            <div dir="ltr">
+              {(startIdx >= 0 || stopIdx >= 0) && (
+                <div className="mb-1.5 flex h-5 gap-1 sm:gap-1.5">
+                  {steps.map((s, i) => {
+                    const mark = i === startIdx ? "start" : i === stopIdx ? "stop" : null;
+                    const c = mark === "start" ? ACCENTS.info : ACCENTS.good;
+                    return (
+                      <div key={s.time} className="relative flex flex-1 justify-center">
+                        {mark && (
+                          <span className="absolute whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide" style={{ background: tint(c, 16), color: c, boxShadow: `inset 0 0 0 1px ${tint(c, 30)}` }}>
+                            {mark === "start" ? p("startMarker") : p("stopMarker")}
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+              <div className="relative">
+                <div className="flex h-32 gap-1 sm:gap-1.5">
+                  {steps.map((s, i) => {
+                    const val = s.precipMm ?? 0;
+                    const { active, col } = stepLook(s);
+                    const mark = i === startIdx || i === stopIdx;
+                    // A wet step with a trace amount still gets a visible pill; a dry step shows only its track.
+                    const h = val > 0 ? Math.max(10, (val / maxStep) * 100) : active ? 10 : 0;
+                    return (
+                      <div key={s.time} className="flex flex-1 justify-center">
+                        <div className="relative h-full w-full max-w-9 overflow-hidden rounded-full" style={{ background: tint(ACCENTS.info, mark ? 14 : 8), boxShadow: `inset 0 0 0 1px ${tint(mark ? col : ACCENTS.info, mark ? 40 : 10)}` }}>
+                          {h > 0 && <div className="absolute inset-x-0 bottom-0 rounded-full" style={{ height: `${h}%`, background: `linear-gradient(to top, ${col}, ${tint(col, 60)})` }} />}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                {allDry && (
+                  <div className="pointer-events-none absolute inset-0 grid place-items-center px-3">
+                    <span className="inline-flex max-w-full items-center gap-2 rounded-2xl px-3.5 py-2 text-center text-[12px] font-semibold text-balance backdrop-blur-md" style={{ color: ACCENTS.good, background: tint(ACCENTS.good, 12), boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.good, 30)}` }}>
+                      <UmbrellaOff className="size-4 shrink-0" aria-hidden />
+                      {p("dryWindow")}
+                    </span>
                   </div>
-                );
-              })}
+                )}
+              </div>
+              {anyActive && (
+                <div className="mt-1.5 flex gap-1 sm:gap-1.5">
+                  {steps.map((s) => (
+                    <span key={s.time} className="tnum min-w-0 flex-1 whitespace-nowrap text-center text-[10px] font-medium text-ink-soft">{s.precipMm != null && s.precipMm > 0 ? nMm(s.precipMm) : ""}</span>
+                  ))}
+                </div>
+              )}
+              <div className="mt-2 flex gap-1 sm:gap-1.5">
+                {steps.map((s, i) => (
+                  <span key={s.time} className="tnum min-w-0 flex-1 whitespace-nowrap text-center text-[10px] font-medium text-ink-soft">{i % 2 === 0 ? clock(s.time) : ""}</span>
+                ))}
+              </div>
             </div>
           </ScrubOverlay>
           <div className="mt-2 text-[10px] text-ink-dim">{p("mm")} {data.degraded ? p("perHour") : p("perStep", { min: stepUnit })}</div>
@@ -295,34 +393,60 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
       {/* ── Hourly rain probability ─────────────────────────────────────────── */}
       {hours.length >= 3 && (
         <section className="rounded-3xl glass p-5" aria-label={p("probHeading")}>
-          <h2 className="mb-1 text-sm font-semibold text-ink">{p("probHeading")}</h2>
+          <div className="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+            <h2 className="text-sm font-semibold text-ink">{p("probHeading")}</h2>
+            <StatusPill color={peakProb > 0 ? probColor(peakProb) : ACCENTS.good}>
+              {p("peakLabel")} <span className="tnum" dir="ltr">{n(peakProb)} %</span>
+            </StatusPill>
+          </div>
           <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("probNote")}</p>
           <ScrubOverlay
             ariaLabel={p("probHeading")}
             cols={hours.map((hr, i) => ({
               xPct: ((i + 0.5) / hours.length) * 100,
-              accent: ACCENTS.info,
+              accent: probColor(hr.probabilityPct ?? 0),
               content: {
                 label: hourClock(hr.time),
                 value: `${hr.probabilityPct != null ? n(hr.probabilityPct) : "—"} %`,
                 sub: hr.precipMm != null && hr.precipMm > 0 ? `${nMm(hr.precipMm)} ${p("mm")}` : p("intensity_none"),
-                accent: ACCENTS.info,
+                accent: probColor(hr.probabilityPct ?? 0),
               },
             }))}
           >
-            <div className="flex items-end justify-between gap-1.5" dir="ltr">
-              {hours.map((hr) => {
-                const prob = hr.probabilityPct ?? 0;
-                return (
-                  <div key={hr.time} className="flex flex-1 flex-col items-center gap-1.5">
-                    <span className="tnum text-[10px] font-semibold text-ink">{hr.probabilityPct != null ? `${n(prob)}%` : "—"}</span>
-                    <div className="flex h-20 w-full items-end justify-center">
-                      <div className="w-full max-w-[1.75rem] rounded-t-md" style={{ height: `${Math.max(3, (prob / maxProb) * 100)}%`, background: prob > 0 ? `linear-gradient(to top, ${ACCENTS.info}, ${tint(ACCENTS.info, 55)})` : tint(ACCENTS.info, 20) }} />
-                    </div>
-                    <span className="tnum text-[10px] font-medium text-ink-soft">{hourClock(hr.time)}</span>
-                  </div>
-                );
-              })}
+            <div dir="ltr">
+              <div className="flex gap-1 sm:gap-1.5">
+                {hours.map((hr) => {
+                  const prob = hr.probabilityPct ?? 0;
+                  return (
+                    <span key={hr.time} className={`tnum min-w-0 flex-1 whitespace-nowrap text-center text-[10px] ${prob > 0 ? "font-semibold text-ink" : "text-ink-dim"}`}>
+                      {hr.probabilityPct != null ? `${n(prob)}%` : "—"}
+                    </span>
+                  );
+                })}
+              </div>
+              <div className="relative mt-1.5">
+                {[25, 50, 75].map((g) => (
+                  <div key={g} aria-hidden className="pointer-events-none absolute inset-x-0 border-t border-dashed" style={{ bottom: `${g}%`, borderColor: tint(ACCENTS.info, 16) }} />
+                ))}
+                <div className="relative flex h-24 gap-1 sm:gap-1.5">
+                  {hours.map((hr) => {
+                    const prob = hr.probabilityPct ?? 0;
+                    const col = probColor(prob);
+                    return (
+                      <div key={hr.time} className="flex flex-1 justify-center">
+                        <div className="relative h-full w-full max-w-9 overflow-hidden rounded-full" style={{ background: tint(ACCENTS.info, 8), boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.info, 10)}` }}>
+                          {prob > 0 && <div className="absolute inset-x-0 bottom-0 rounded-full" style={{ height: `${Math.max(8, prob)}%`, background: `linear-gradient(to top, ${col}, ${tint(col, 60)})` }} />}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+              <div className="mt-2 flex gap-1 sm:gap-1.5">
+                {hours.map((hr, i) => (
+                  <span key={hr.time} className={`tnum min-w-0 flex-1 whitespace-nowrap text-center text-[10px] font-medium text-ink-soft ${i % 2 === 1 ? "max-sm:invisible" : ""}`}>{hourClock(hr.time)}</span>
+                ))}
+              </div>
             </div>
           </ScrubOverlay>
           <div className="mt-2 text-[10px] text-ink-dim">{p("probAxis")}</div>
@@ -365,6 +489,44 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
     </div>
     </AdsAllowedProvider>
   );
+}
+
+/** Rounded icon square tinted in the tile's accent. */
+function IconChip({ icon: Icon, color, large = false }: { icon: LucideIcon; color: string; large?: boolean }) {
+  return (
+    <span
+      className={large ? "relative grid size-14 shrink-0 place-items-center rounded-2xl" : "grid size-7 shrink-0 place-items-center rounded-lg"}
+      style={{ color, background: `linear-gradient(135deg, ${tint(color, 26)}, ${tint(color, 8)})`, boxShadow: `inset 0 0 0 1px ${tint(color, 30)}` }}
+    >
+      <Icon className={large ? "size-7" : "size-4"} strokeWidth={1.9} aria-hidden />
+    </span>
+  );
+}
+
+/** Small outlook pill beside a chart heading. */
+function StatusPill({ color, children }: { color: string; children: ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ color, background: tint(color, 13), boxShadow: `inset 0 0 0 1px ${tint(color, 28)}` }}>
+      <span className="size-1.5 rounded-full" style={{ background: color }} aria-hidden />
+      {children}
+    </span>
+  );
+}
+
+/** Where a rate sits on the gauge: the four intensity bands (see intensityOf) get a quarter each,
+ *  so a light shower is not squashed against zero by a 20 mm/h downpour scale. */
+function rateGaugePct(mmPerHour: number | null): number {
+  if (mmPerHour == null || mmPerHour <= 0) return 0;
+  const edges = [0, 0.1, 2.5, 7.6, 20];
+  for (let b = 0; b < 4; b++) {
+    if (mmPerHour < edges[b + 1]) return (b + (mmPerHour - edges[b]) / (edges[b + 1] - edges[b])) * 25;
+  }
+  return 100;
+}
+
+/** Probability → bar colour, deepening with the chance. */
+function probColor(pct: number): string {
+  return pct >= 60 ? INTENSITY_COLOR.heavy : pct >= 30 ? INTENSITY_COLOR.moderate : INTENSITY_COLOR.light;
 }
 
 /** Local mirror of the data layer's rate → band mapping, for per-bar colouring on the client-free
