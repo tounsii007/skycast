@@ -1183,6 +1183,31 @@ button:is(.chip, .chip-icon, .chip-lead):focus-visible {
   display: none !important;
 }
 
+/* SECHSER-VARIANTE — 3 / 4 / 5 / 6 an den Kanten `sm` / `lg` / `xl`, ohne Umschalter (14.09.2026).
+   Fuer Reihen, die bewusst nur eine AUSWAHL von hoechstens sechs rendern: die Top-Vergleiche, die
+   Staedte des Landes und die Urlaubsvergleiche der Vergleichsansicht — Betreiberwunsch „3 bis 6
+   je nach Bildschirmgroesse". Eine eigene Klasse statt eines Zusatzes zu `suggest-row`: deren
+   n+6-Regel gilt in JEDER Breite und liesse sich ab `xl` nur mit einem gesetzten display-Wert
+   zuruecknehmen — genau das, was diese Regeln nie tun. Auch diese hier blendet nur aus. */
+.suggest-row-6 > :nth-child(n + 7) {
+  display: none !important;
+}
+@media (max-width: 79.9375rem) {
+  .suggest-row-6 > :nth-child(n + 6) {
+    display: none !important;
+  }
+}
+@media (max-width: 63.9375rem) {
+  .suggest-row-6 > :nth-child(n + 5) {
+    display: none !important;
+  }
+}
+@media (max-width: 39.9375rem) {
+  .suggest-row-6 > :nth-child(n + 4) {
+    display: none !important;
+  }
+}
+
 /* KARTENRASTER — sechs Karten, der Rest hinter einem Umschalter (siehe components/ui/CardGrid).
    Dieselbe Bauart wie `suggest-row` eine Regel weiter oben, nur eine Ebene groesser: dort Chips
    in einer Zeile, hier ganze Karten. `:not(.hub-grid-open)` ist hier kein Vorrat fuer spaeter,

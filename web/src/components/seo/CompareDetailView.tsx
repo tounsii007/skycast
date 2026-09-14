@@ -16,13 +16,14 @@ import { localizedCondition } from "@/lib/weather-codes";
 import { weatherScore } from "@/lib/seo/weather-score";
 import type { City } from "@/lib/world-cities";
 import { SITE_URL } from "@/lib/site";
-import { isSeoLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
+import { isSeoLang, localizedHreflang, OG_LOCALE, TRANSLATION_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
+import { hubStrings } from "@/lib/seo/hub-i18n";
 import { tstr } from "@/lib/i18n-server";
 import { trailLd, faqLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { compareBetterAnswer, compareFaq, compareHowAnswer, compareTempAnswer } from "@/lib/seo/compare-faq-i18n";
 import { clockGap, formatHours, utcOffsetHours } from "@/lib/seo/tz-offset";
 import { compareQaItems } from "@/lib/seo/compare-qa-i18n";
-import { SHOWCASE_PAIRS, SHOWCASE_CANONICAL, isIndexableComparePair, holidayComparePool, sampleHolidayCompare, holidayLabel, isrRotationSeed } from "@/lib/seo/compare-pairs";
+import { SHOWCASE_PAIRS, SHOWCASE_CANONICAL, isIndexableComparePair, holidayTopPool, sampleHolidayCompare, holidayLabel, isrRotationSeed } from "@/lib/seo/compare-pairs";
 import { getClimateDirectCached } from "@/lib/seo/climate-cached";
 import { hasClimateData } from "@/lib/seo/climate-quality";
 import { countryCcsFromSlug } from "@/lib/seo/country-slug";
@@ -348,8 +349,12 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   // on 26.08.2026, all 123 sampled pages shipped one and the same link set — 20 identical
   // outbound links on 30,000 URLs. Mixing in the pair keeps the per-bucket rotation (Google
   // still discovers the whole ≤150 pool over time) while making the block differ page by page.
-  const holidayPool = await holidayComparePool();
-  const holidayInitial = sampleHolidayCompare(holidayPool, 20, stableHash(slug) + isrRotationSeed());
+  const holidayPool = holidayTopPool();
+  const holidayInitial = sampleHolidayCompare(holidayPool, 6, stableHash(slug) + isrRotationSeed());
+  // The "Top comparisons" heading, per language, computed HERE and handed down: the hub dictionary
+  // it lives in carries all 34 languages (~350 KB) and must not ride into the client bundle for one
+  // short string. CompareView picks the entry for the locale it actually renders in.
+  const popularLabels = Object.fromEntries(["en", ...TRANSLATION_LANGS].map((l) => [l, hubStrings(l)("cmp.popularTitle")]));
 
   // The one thing a comparison can say that neither city page can, and that no live reading can
   // change: how the two places sit relative to each other and to the sun. See compare-context.ts.
@@ -375,7 +380,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
           swing that follows from them — followed by what the two climate normals say about each
           other. Computed here on the server and handed to CompareView, which renders it as the
           prose card right before the FAQ (it used to open the page, above the breadcrumb). */}
-      <CompareView a={mkSide(a, ba, sa, parentOf(a, ra))} b={mkSide(b, bb, sb, parentOf(b, rb))} countryCities={countryCities} lang={viewLang} holidayPool={holidayPool} holidayInitial={holidayInitial} monthly={monthly} prose={[compareGeometry, climateStory]} />
+      <CompareView a={mkSide(a, ba, sa, parentOf(a, ra))} b={mkSide(b, bb, sb, parentOf(b, rb))} countryCities={countryCities} lang={viewLang} holidayPool={holidayPool} holidayInitial={holidayInitial} popularLabels={popularLabels} monthly={monthly} prose={[compareGeometry, climateStory]} />
       <FreshnessNote lang={inLanguage} />
     </>
     </AdsAllowedProvider>

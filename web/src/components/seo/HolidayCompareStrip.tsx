@@ -15,7 +15,6 @@ import { Flag } from "@/components/ui/Flag";
 import { compareSuggestLabels } from "@/lib/seo/compare-suggest-i18n";
 import { localizeHolidayLabel } from "@/lib/seo/holiday-labels";
 import type { HolidayComparePair } from "@/lib/seo/compare-pairs";
-import { SuggestRow } from "@/components/ui/SuggestRow";
 
 /** Fisher–Yates sample of `count` items — client-only (Math.random), fresh per mount/visit. */
 function clientSample<T>(pool: T[], count: number): T[] {
@@ -31,7 +30,7 @@ function clientSample<T>(pool: T[], count: number): T[] {
 export function HolidayCompareStrip({
   pool,
   initial,
-  count = 20,
+  count = 6,
   lang,
 }: {
   pool: HolidayComparePair[];
@@ -46,13 +45,16 @@ export function HolidayCompareStrip({
   // is drawn in a lazy initializer so Math.random runs once per mount rather than on every render,
   // and only replaces the SSR sample once hydration is past.
   const [shuffled] = useState(() => clientSample(pool, count));
-  const items = useHydrated() ? shuffled : initial;
+  // At most `count` — the server still hands over a larger seeded sample on older call sites.
+  const items = (useHydrated() ? shuffled : initial).slice(0, count);
 
   if (items.length === 0) return null;
   return (
     <section className="rounded-3xl glass p-5" aria-label={label}>
       <h2 className="text-sm font-semibold text-ink">{label}</h2>
-      <SuggestRow className="mt-3 flex flex-wrap gap-2">
+      {/* Six rendered, 3 / 4 / 5 / 6 shown by width (`.suggest-row-6`), no "more" toggle: the strip is a
+          pick of top holiday pairs, not a list someone needs to see in full (14.09.2026). */}
+      <div className="suggest-row-6 mt-3 flex flex-wrap gap-2">
         {items.map(({ pair, a, aLabel, aCc, b, bLabel, bCc }) => (
           <Link
             key={pair}
@@ -66,7 +68,7 @@ export function HolidayCompareStrip({
             {localizeHolidayLabel(b, bLabel, code)}
           </Link>
         ))}
-      </SuggestRow>
+      </div>
     </section>
   );
 }

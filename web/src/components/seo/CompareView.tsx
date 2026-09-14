@@ -32,8 +32,7 @@ import { CityPicker } from "@/components/seo/CityPicker";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { Flag } from "@/components/ui/Flag";
 import { HolidayCompareStrip } from "@/components/seo/HolidayCompareStrip";
-import { continentOf, type Continent } from "@/lib/continents";
-import { CONTINENT_CITIES, CONTINENT_TOP, continentHeading, pairSeed, ringPick } from "@/lib/seo/compare-continent-suggest";
+import { POPULAR_COUNT, pairSeed, popularPicks } from "@/lib/seo/compare-popular-suggest";
 import type { HolidayComparePair } from "@/lib/seo/compare-pairs";
 import type { GeoPlace } from "@/lib/types";
 import { FaqList } from "@/components/seo/FaqList";
@@ -74,9 +73,9 @@ const scoreColorOf = (s: number) => (s >= 80 ? ACCENTS.good : s >= 65 ? ACCENTS.
 type Better = "a" | "b" | "none";
 
 // Heading for the "more cities in <country>" suggestion block, localized via a local table (no
-// app-i18n coverage gate), the same pattern as BestWeatherRanking TITLES. The continent blocks
-// below it carry their own headings + pools in lib/seo/compare-continent-suggest — a fixed
-// Europe-only list used to be rendered there, on every pair on earth.
+// app-i18n coverage gate), the same pattern as BestWeatherRanking TITLES. The "Top
+// comparisons" block below takes its heading from the server (popularLabels, see
+// CompareDetailView) and its pool from lib/seo/compare-popular-suggest.
 const SUGGEST_LABELS: Record<string, { country: string }> = {
   en: { country: "More cities in {country}" },
   de: { country: "Weitere Städte in {country}" },
@@ -137,7 +136,7 @@ const SHARE_I18N: Record<string, { share: string; copied: string }> = {
 };
 
 export type CompareMonthly = { aTemp: (number | null)[]; aPrecip: (number | null)[]; bTemp: (number | null)[]; bPrecip: (number | null)[] };
-export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], holidayInitial = [], monthly = null, prose = [] }: { a: CompareSide; b: CompareSide; countryCities?: Array<[string, string]>; lang?: string; holidayPool?: HolidayComparePair[]; holidayInitial?: HolidayComparePair[]; monthly?: CompareMonthly | null; prose?: Array<string | null> }) {
+export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], holidayInitial = [], popularLabels = {}, monthly = null, prose = [] }: { a: CompareSide; b: CompareSide; countryCities?: Array<[string, string]>; lang?: string; holidayPool?: HolidayComparePair[]; holidayInitial?: HolidayComparePair[]; popularLabels?: Record<string, string>; monthly?: CompareMonthly | null; prose?: Array<string | null> }) {
   // On the /<lang>/ SEO twin a `lang` is forced so the comparison SSRs in that language
   // (labels, verdict, table, FAQ) — matching the localized metadata + JSON-LD — instead of
   // the client-locale default. `tstr(lang, …)` is the one language-explicit lookup that
@@ -519,12 +518,12 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
       <AdBanner />
 
       {/* Suggested comparisons: the primary city's own country (major cities, population-ranked)
-          FIRST, then one block per CONTINENT the pair touches — A's, plus B's when the two sit on
-          different ones, so a Berlin–Bangkok page offers both Europe and Asia. Each links to the
-          country-scoped compare route. The current two cities are always skipped, and a city
-          shown in the country list is NOT repeated below (so Berlin appears once, under Germany).
-          Which slice of a continent pool is shown rotates with the pair hash — a fixed slice is
-          what left 82 of 123 sampled pages with a byte-identical 33-city list. */}
+          FIRST, then ONE "Top comparisons" block of popular destinations — Western Europe, North
+          America, Turkey, Japan, Dubai (operator decision 14.09.2026; it used to be one block per
+          continent the pair touches, with up to 30 links). Each links to the country-scoped compare
+          route; the current two cities are always skipped, and a city shown in the country list is
+          NOT repeated below. Both rows render at most six and `.suggest-row-6` shows 3 / 4 / 5 / 6 by
+          width. Which picks appear rotates with the pair hash, so pages do not share one link set. */}
       {(() => {
         const labels = SUGGEST_LABELS[code] ?? SUGGEST_LABELS.en;
         const aTok = tok(a.name, a.countryCode, a.slug);
@@ -548,15 +547,15 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
             </Link>
           );
         };
-        const countryPills = countryCities.map(([n, c]) => pill(n, c)).filter(Boolean);
+        const countryPills = countryCities.map(([n, c]) => pill(n, c)).filter(Boolean).slice(0, POPULAR_COUNT);
         const countryLabel = interp(labels.country, { country: localizedCountry(a.countryCode, code, a.country) });
-        const contA = continentOf(a.countryCode);
-        const contB = continentOf(b.countryCode);
-        const continents: Continent[] = contA === contB ? [contA] : [contA, contB];
-        // One wide block for a same-continent pair, two narrower ones for a cross-continent pair,
-        // so the page keeps roughly the link count it had rather than doubling it.
-        const perBlock = continents.length === 1 ? 30 : 16;
         const seed = pairSeed(aTok, bTok);
+        const popularLabel = popularLabels[code] ?? popularLabels.en ?? "Popular comparisons";
+        // `keep` is the pill test itself (skips the pair and the country block's cities), so a
+        // skipped pick is replaced from the same region and the mix survives.
+        const popularPills = popularPicks(seed, ([n, c]) => pill(n, c, true) != null)
+          .map(([n, c]) => pill(n, c, true))
+          .filter(Boolean);
         return (
           <>
             {countryPills.length > 0 && (
@@ -565,31 +564,18 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
                   <Flag code={a.countryCode} className="text-base shrink-0" />
                   {countryLabel}
                 </h2>
-                <div className="mt-3 flex flex-wrap gap-2 suggest-row">{countryPills}</div>
+                <div className="mt-3 flex flex-wrap gap-2 suggest-row-6">{countryPills}</div>
               </section>
             )}
-            {continents.map((cont, i) => {
-              const heading = continentHeading(t, cont);
-              // Over-draw, then trim: `pill` drops the two compared cities and anything the
-              // country block already showed, so a plain slice would come back short.
-              // A curated top list (Europe) keeps its order and its own cap instead of rotating.
-              const top = CONTINENT_TOP[cont];
-              const drawn = top ? CONTINENT_CITIES[cont] : ringPick(CONTINENT_CITIES[cont], perBlock + 6, seed + i * 7919);
-              const pills = drawn
-                .map(([n, c]) => pill(n, c, true))
-                .filter(Boolean)
-                .slice(0, top ?? perBlock);
-              if (pills.length === 0) return null;
-              return (
-                <section key={cont} className="rounded-3xl glass p-5" aria-label={heading}>
-                  <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
-                    <Globe2 className="size-4 shrink-0 text-brand" aria-hidden="true" />
-                    {heading}
-                  </h2>
-                  <div className="mt-3 flex flex-wrap gap-2">{pills}</div>
-                </section>
-              );
-            })}
+            {popularPills.length > 0 && (
+              <section className="rounded-3xl glass p-5" aria-label={popularLabel}>
+                <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
+                  <Globe2 className="size-4 shrink-0 text-brand" aria-hidden="true" />
+                  {popularLabel}
+                </h2>
+                <div className="mt-3 flex flex-wrap gap-2 suggest-row-6">{popularPills}</div>
+              </section>
+            )}
           </>
         );
       })()}

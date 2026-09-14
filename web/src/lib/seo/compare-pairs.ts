@@ -1011,6 +1011,27 @@ export async function holidayComparePool(): Promise<HolidayComparePair[]> {
   return out;
 }
 
+/** The DISPLAY pool of the "Urlaubsvergleiche" strip — operator decision 14.09.2026: only the
+ *  curated HOLIDAY_MARQUEE alternatives, i.e. top resorts and top holiday islands, and none of the
+ *  algorithmic fill up to 150 (that fill is what put "Brisbane vs Pattaya" and "Barbados vs Las
+ *  Vegas" in the strip). holidayComparePool() stays as it is: the pair logic further down reads it,
+ *  and narrowing it would change which comparisons exist, not just which ones a strip shows. */
+let holidayTopCache: HolidayComparePair[] | null = null;
+export function holidayTopPool(): HolidayComparePair[] {
+  if (holidayTopCache) return holidayTopCache;
+  const out: HolidayComparePair[] = [];
+  const seen = new Set<string>();
+  for (const [as, bs] of HOLIDAY_MARQUEE) {
+    const a = HOLIDAY_BY_SLUG.get(as), b = HOLIDAY_BY_SLUG.get(bs);
+    const k = [as, bs].sort().join("|");
+    if (!a || !b || seen.has(k)) continue;
+    seen.add(k);
+    out.push({ pair: `${a.slug}-vs-${b.slug}`, a: a.slug, aLabel: a.label, aCc: a.cc, b: b.slug, bLabel: b.label, bCc: b.cc });
+  }
+  holidayTopCache = out;
+  return out;
+}
+
 // Deterministic seeded PRNG (mulberry32) — server-side sample only; the client re-samples with
 // Math.random per visit (no Date.now/Math.random on the server keeps SSR/ISR deterministic).
 function mulberry32(seed: number): () => number {
