@@ -162,6 +162,31 @@ describe("mapLongrange", () => {
     expect(lr.cone[30].p10).toBeGreaterThan(8);
     expect(lr.cone[30].p50).toBeGreaterThan(8);
   });
+  it("ENDS the cone where the model stops (no flat 0 °C tail, no zero-spread confidence)", () => {
+    // icon_seamless, 14.09.2026: all members report to day 7 of 35, every later day is null.
+    const ens = ensemble(35, 20);
+    for (const [k, series] of Object.entries(ens.daily)) {
+      if (k === "time") continue;
+      for (let d = 7; d < 35; d++) (series as Array<number | null>)[d] = null;
+    }
+    const lr = mapLongrange(forecast(), ens);
+    expect(lr.cone).toHaveLength(7);
+    expect(lr.precipProb).toHaveLength(7);
+    expect(lr.cone.every((c) => c.p50 > 8)).toBe(true);
+    expect(lr.meanSpreadK).toBeGreaterThan(0);
+    expect(lr.members).toBe(21); // control + 20 members
+  });
+  it("reports no members and zero confidence when no day has enough members", () => {
+    const ens = ensemble(35, 20);
+    for (const [k, series] of Object.entries(ens.daily)) {
+      if (k === "time") continue;
+      (series as Array<number | null>).fill(null);
+    }
+    const lr = mapLongrange(forecast(), ens);
+    expect(lr.cone).toEqual([]);
+    expect(lr.members).toBe(0);
+    expect(lr.confidence).toBe(0);
+  });
 });
 
 describe("getLongrange — fetch orchestration (mocked)", () => {

@@ -17,14 +17,14 @@ describe("GET /api/longrange-ensemble", () => {
     __clearUpstreamCache();
   });
 
-  it("proxies the upstream ensemble with a 1h cache and the ICON model", async () => {
+  it("proxies the upstream ensemble with a 1h cache and the GEFS model (the one that reaches 35 days)", async () => {
     let calledUrl = "";
     vi.stubGlobal("fetch", vi.fn(async (i: string | URL | Request) => { calledUrl = String(i); return ok({ daily: {} }); }));
     const res = await GET(get("lat=35.68&lon=139.69"));
     expect(res.status).toBe(200);
     expect(res.headers.get("cache-control")).toBe("public, max-age=3600, s-maxage=3600");
     expect(calledUrl).toContain("ensemble");
-    expect(calledUrl).toContain("models=icon_seamless");
+    expect(calledUrl).toContain("models=gfs_seamless");
     expect(calledUrl).toContain("latitude=35.68");
     expect(calledUrl).toContain("forecast_days=35");
   });

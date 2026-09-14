@@ -20335,6 +20335,45 @@ for (const [loc, dict] of Object.entries(LR_VS_EXTRA)) {
   EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
 }
 
+// Plain-language labels for the longrange confidence cone (v1.26.56): what P50 and the P10–P90
+// band MEAN, and how many ensemble runs stand behind them. {n} stays verbatim; languages whose
+// noun would have to agree with the number use a "label: {n}" form instead.
+const LR_CONE_EXTRA: Record<string, Dict> = {
+  en: { "lr.likely": "Most likely", "lr.range80": "8 in 10 scenarios", "lr.members": "{n} ensemble runs" },
+  de: { "lr.likely": "Wahrscheinlichster Wert", "lr.range80": "8 von 10 Szenarien", "lr.members": "{n} Ensemble-Läufe" },
+  fr: { "lr.likely": "Valeur la plus probable", "lr.range80": "8 scénarios sur 10", "lr.members": "{n} membres de l'ensemble" },
+  es: { "lr.likely": "Valor más probable", "lr.range80": "8 de cada 10 escenarios", "lr.members": "{n} miembros del conjunto" },
+  it: { "lr.likely": "Valore più probabile", "lr.range80": "8 scenari su 10", "lr.members": "{n} membri dell'ensemble" },
+  pt: { "lr.likely": "Valor mais provável", "lr.range80": "8 em cada 10 cenários", "lr.members": "{n} membros do ensemble" },
+  ca: { "lr.likely": "Valor més probable", "lr.range80": "8 de cada 10 escenaris", "lr.members": "{n} membres del conjunt" },
+  ro: { "lr.likely": "Valoarea cea mai probabilă", "lr.range80": "8 din 10 scenarii", "lr.members": "Membri ai ansamblului: {n}" },
+  nl: { "lr.likely": "Meest waarschijnlijk", "lr.range80": "8 op 10 scenario's", "lr.members": "{n} ensembleleden" },
+  sv: { "lr.likely": "Mest sannolikt", "lr.range80": "8 av 10 scenarier", "lr.members": "{n} ensemblemedlemmar" },
+  da: { "lr.likely": "Mest sandsynligt", "lr.range80": "8 ud af 10 scenarier", "lr.members": "{n} ensemblemedlemmer" },
+  fi: { "lr.likely": "Todennäköisin", "lr.range80": "8 skenaariota 10:stä", "lr.members": "Parviennusteen jäseniä: {n}" },
+  nb: { "lr.likely": "Mest sannsynlig", "lr.range80": "8 av 10 scenarier", "lr.members": "{n} ensemblemedlemmer" },
+  is: { "lr.likely": "Líklegast", "lr.range80": "8 af hverjum 10 sviðsmyndum", "lr.members": "Keyrslur safnspár: {n}" },
+  pl: { "lr.likely": "Najbardziej prawdopodobne", "lr.range80": "8 na 10 scenariuszy", "lr.members": "Członkowie ensemble: {n}" },
+  ru: { "lr.likely": "Наиболее вероятное", "lr.range80": "8 из 10 сценариев", "lr.members": "Членов ансамбля: {n}" },
+  uk: { "lr.likely": "Найімовірніше", "lr.range80": "8 з 10 сценаріїв", "lr.members": "Членів ансамблю: {n}" },
+  cs: { "lr.likely": "Nejpravděpodobnější", "lr.range80": "8 z 10 scénářů", "lr.members": "Členové ansámblu: {n}" },
+  sk: { "lr.likely": "Najpravdepodobnejšie", "lr.range80": "8 z 10 scenárov", "lr.members": "Členovia ansámblu: {n}" },
+  bg: { "lr.likely": "Най-вероятно", "lr.range80": "8 от 10 сценария", "lr.members": "Членове на ансамбъла: {n}" },
+  hr: { "lr.likely": "Najvjerojatnije", "lr.range80": "8 od 10 scenarija", "lr.members": "Članovi ansambla: {n}" },
+  sl: { "lr.likely": "Najverjetneje", "lr.range80": "8 od 10 scenarijev", "lr.members": "Člani ansambla: {n}" },
+  lt: { "lr.likely": "Labiausiai tikėtina", "lr.range80": "8 iš 10 scenarijų", "lr.members": "Ansamblio narių: {n}" },
+  lv: { "lr.likely": "Visticamāk", "lr.range80": "8 no 10 scenārijiem", "lr.members": "Ansambļa locekļi: {n}" },
+  et: { "lr.likely": "Kõige tõenäolisem", "lr.range80": "8 stsenaariumit 10-st", "lr.members": "Ansambli liikmeid: {n}" },
+  hu: { "lr.likely": "Legvalószínűbb", "lr.range80": "10-ből 8 forgatókönyv", "lr.members": "{n} ensemble-tag" },
+  el: { "lr.likely": "Πιθανότερη τιμή", "lr.range80": "8 στα 10 σενάρια", "lr.members": "Μέλη συνόλου: {n}" },
+  tr: { "lr.likely": "En olası değer", "lr.range80": "10 senaryodan 8'i", "lr.members": "{n} topluluk üyesi" },
+  ar: { "lr.likely": "القيمة الأرجح", "lr.range80": "8 من كل 10 سيناريوهات", "lr.members": "أعضاء المجموعة: {n}" },
+  fa: { "lr.likely": "محتمل‌ترین مقدار", "lr.range80": "۸ از هر ۱۰ سناریو", "lr.members": "اعضای همادی: {n}" },
+};
+for (const [loc, dict] of Object.entries(LR_CONE_EXTRA)) {
+  EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
+}
+
 // 'Calculated {time}' freshness pill for the /climate brief (server precompute).
 const CLIM_CALC_EXTRA: Record<string, Dict> = {
   en: { "clim.calculated": "Calculated {time}" },

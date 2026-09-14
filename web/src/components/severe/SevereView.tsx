@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, m as motion, useReducedMotion } from "framer-motion";
-import { AlertTriangle, CloudRain, Droplets, Flame, Snowflake, Wind, Zap } from "lucide-react";
+import { m as motion, useReducedMotion } from "framer-motion";
+import { AlertTriangle, CloudRain, Droplets, Flame, Navigation, ShieldCheck, Snowflake, UmbrellaOff, Wind, Zap } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useSevere } from "@/lib/hooks";
@@ -23,8 +23,8 @@ import { cn } from "@/lib/cn";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Gauge } from "@/components/ui/Gauge";
 import { HeatStrip } from "@/components/ui/HeatStrip";
-import { BarSeries } from "@/components/ui/BarSeries";
-import { TOOLTIP_BOX, TooltipCard } from "@/components/ui/chart-tooltip";
+import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
+import { dtf } from "@/lib/intl-cache";
 import { CountUp } from "@/components/ui/CountUp";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
@@ -124,9 +124,11 @@ export function SevereView() {
       )}
       <ConvectiveOutlook sv={sv} t={t} tag={tag} />
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <PrecipNowcast sv={sv} t={t} tag={tag} units={units} />
-        <StormMotion sv={sv} t={t} tag={tag} units={units} />
+      {/* A calm steering wind has no direction to draw: the compass card is dropped and the
+          nowcast takes the full row, instead of a dial reading "n/a". */}
+      <div className={cn("grid grid-cols-1 gap-4", sv.storm.speedKmh > 0 && "lg:grid-cols-3")}>
+        <PrecipNowcast sv={sv} t={t} tag={tag} units={units} wide={!(sv.storm.speedKmh > 0)} />
+        {sv.storm.speedKmh > 0 && <StormMotion sv={sv} t={t} tag={tag} units={units} />}
       </div>
 
       <HazardMatrix sv={sv} t={t} tag={tag} />
@@ -150,6 +152,9 @@ const CHIP_VARIANT = {
   show: { opacity: 1, y: 0, transition: { duration: 0.3, ease: [0.2, 0.8, 0.2, 1] } },
 } as const;
 
+const capeNorm = (cape: number) => Math.min(100, (cape / 3500) * 100);
+const PILL = "tnum inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold";
+
 function ConvectiveOutlook({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
   const reduce = useReducedMotion();
   const o = sv.outlook;
@@ -157,48 +162,50 @@ function ConvectiveOutlook({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
   const driverText = o.drivers
     .map((d) => (d === "shear" ? t("sev.driverShear") : d === "lowTrigger" ? t("sev.driverLowTrigger") : t("sev.driverPulse")))
     .join(" · ");
+  // The 12-h CAPE ribbon only earns its row when at least one hour leaves the "none" band — twelve
+  // identical green cells (the usual picture outside a convective day) say nothing the gauge doesn't.
+  const capeWorthShowing = sv.capeSeries.some((c) => hazardTier(capeNorm(c)) > 0);
   return (
     <GlassCard edge="spotlight" edgeColor={color}>
       <CardLabel>{t("sev.outlook")}</CardLabel>
       <div className="mt-2 grid grid-cols-1 items-center gap-4 sm:grid-cols-[150px_1fr]">
         <div className="mx-auto sm:mx-0">
-          <Gauge value={o.score} max={100} color={color} size={140} label={n0(o.score, tag)} labelNode={<CountUp value={o.score} format={(v) => n0(v, tag)} />} sublabel={t(`sev.tier.${o.tier}`)} name={t("sev.outlook")} tip={{ label: t("sev.outlook"), value: `${n0(o.score, tag)} · ${t(`sev.tier.${o.tier}`)}`, sub: `CAPE ${n0(o.capePeak, tag)} J/kg · ${t("sev.shear")} ${sv.shearKnown ? `${n0(o.shearMs, tag)} m/s` : t("sev.naData")}`, accent: color }} />
+          <Gauge value={o.score} max={100} color={color} size={140} label={n0(o.score, tag)} labelNode={<CountUp value={o.score} format={(v) => n0(v, tag)} />} sublabel={t(`sev.tier.${o.tier}`)} name={t("sev.outlook")} tip={{ label: t("sev.outlook"), value: `${n0(o.score, tag)} · ${t(`sev.tier.${o.tier}`)}`, sub: `CAPE ${n0(o.capePeak, tag)} J/kg${sv.shearKnown ? ` · ${t("sev.shear")} ${n0(o.shearMs, tag)} m/s` : ""}`, accent: color }} />
         </div>
         <div className="min-w-0">
           {/* SPC-style categorical ladder. */}
           <SeverityScale active={o.tierIdx} t={t} />
           <motion.div
-            className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-dim"
+            className="mt-4 flex flex-wrap items-center gap-2"
             initial={reduce ? false : "hidden"}
             animate="show"
             variants={{ hidden: {}, show: { transition: { staggerChildren: reduce ? 0 : 0.08, delayChildren: 0.1 } } }}
           >
-            <motion.span className="tnum" variants={CHIP_VARIANT}>CAPE <span className="font-semibold text-ink-soft">{n0(o.capePeak, tag)}</span> J/kg</motion.span>
-            <motion.span className="tnum" variants={CHIP_VARIANT}>
-              {t("sev.shear")}{" "}
-              <span className="font-semibold text-ink-soft">{sv.shearKnown ? n0(o.shearMs, tag) : t("sev.naData")}</span>
-              {sv.shearKnown ? " m/s" : ""}
+            <motion.span className={cn(PILL, "font-medium text-ink-soft")} style={{ background: tint(ACCENTS.info, 10), boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.info, 22)}` }} variants={CHIP_VARIANT}>
+              <Zap className="size-3.5" style={{ color: ACCENTS.info }} aria-hidden="true" />
+              CAPE <span className="font-semibold text-ink">{n0(o.capePeak, tag)}</span> J/kg
             </motion.span>
+            {/* Shear only where the 500 hPa level exists — an "n/a" chip is not information. */}
+            {sv.shearKnown && (
+              <motion.span className={cn(PILL, "font-medium text-ink-soft")} style={{ background: tint(ACCENTS.info, 10), boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.info, 22)}` }} variants={CHIP_VARIANT}>
+                <Wind className="size-3.5" style={{ color: ACCENTS.info }} aria-hidden="true" />
+                {t("sev.shear")} <span className="font-semibold text-ink">{n0(o.shearMs, tag)}</span> m/s
+              </motion.span>
+            )}
+            {driverText && (
+              <motion.span className={PILL} style={{ color, background: tint(color, 12), boxShadow: `inset 0 0 0 1px ${tint(color, 28)}` }} variants={CHIP_VARIANT}>
+                {driverText}
+              </motion.span>
+            )}
           </motion.div>
-          {driverText && (
-            <motion.div
-              className="mt-1.5 text-xs font-medium"
-              style={{ color }}
-              initial={reduce ? false : { opacity: 0, y: 3 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: reduce ? 0 : 0.3, duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
-            >
-              {driverText}
-            </motion.div>
-          )}
         </div>
       </div>
-      {sv.capeSeries.some((c) => c > 0) && (
-        <div className="mt-3 border-t border-white/[0.06] pt-3">
-          <div className="mb-1 text-[11px] text-ink-dim">CAPE · 12 h</div>
+      {capeWorthShowing && (
+        <div className="mt-4 border-t border-veil-strong pt-3">
+          <div className="mb-1.5 text-[11px] font-medium text-ink-dim">CAPE · 12 h</div>
           <HeatStrip
             values={sv.capeSeries}
-            colorFor={(v) => sevColor(Math.min(100, (v / 3500) * 100))}
+            colorFor={(v) => sevColor(capeNorm(v))}
             times={sv.capeTimes.map((x) => x.slice(11, 16))}
             height={28}
             tickEvery={3}
@@ -206,7 +213,7 @@ function ConvectiveOutlook({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
             formatValue={(v) => `${n0(v, tag)} J/kg`}
             tip={(i) => {
               const cape = sv.capeSeries[i];
-              const norm = Math.min(100, (cape / 3500) * 100);
+              const norm = capeNorm(cape);
               return {
                 label: sv.capeTimes[i]?.slice(11, 16),
                 value: `${n0(cape, tag)} J/kg`,
@@ -230,8 +237,8 @@ function SeverityScale({ active, t }: { active: number; t: T }) {
       {CONVECTIVE_TIERS.map((tier, i) => {
         const on = i <= active;
         return (
-          <div key={tier} className="flex-1">
-            <div className="h-1.5 overflow-hidden rounded-full" style={{ background: "rgba(148,168,214,0.16)" }}>
+          <div key={tier} className="min-w-0 flex-1">
+            <div className="h-2 overflow-hidden rounded-full" style={{ background: tint(TIER_COLOR[tier], 16) }}>
               {/* The active ladder fills in left-to-right with a short stagger. */}
               <motion.div
                 className="h-full origin-left rounded-full"
@@ -241,12 +248,7 @@ function SeverityScale({ active, t }: { active: number; t: T }) {
                 transition={{ duration: 0.4, delay: reduce ? 0 : i * 0.07, ease: [0.2, 0.8, 0.2, 1] }}
               />
             </div>
-            <div
-              className={cn(
-                "mt-1 truncate text-center text-[10px] font-medium transition",
-                i === active ? "text-ink" : "text-ink-dim",
-              )}
-            >
+            <div className={cn("mt-1.5 truncate text-center text-[10px] font-medium transition", i === active ? "font-semibold text-ink" : "text-ink-dim")}>
               {t(`sev.tier.${tier}`)}
             </div>
           </div>
@@ -258,9 +260,14 @@ function SeverityScale({ active, t }: { active: number; t: T }) {
 
 /* ------------------------------ precip nowcast ----------------------------- */
 
-function PrecipNowcast({ sv, t, tag, units }: { sv: Severe; t: T; tag: string; units: UnitSystem }) {
+const rateColor = (v: number) => (v < 2.5 ? ACCENTS.info : v < 10 ? ACCENTS.warn : ACCENTS.bad);
+
+function PrecipNowcast({ sv, t, tag, units, wide }: { sv: Severe; t: T; tag: string; units: UnitSystem; wide: boolean }) {
   const reduce = useReducedMotion();
   const nc = sv.nowcast;
+  const rates = nc.ratesMmH;
+  const n = rates.length;
+  const hhmm = (i: number) => sv.nowcastTimes[i]?.slice(11, 16) ?? "";
   const headline =
     nc.rainingNow && nc.stopsInMin != null
       ? t("sev.rainStopsIn").replace("{n}", fmtNum(nc.stopsInMin, tag))
@@ -274,144 +281,156 @@ function PrecipNowcast({ sv, t, tag, units }: { sv: Severe; t: T; tag: string; u
             ? t("sev.rainStoppedAgo").replace("{n}", fmtNum(nc.stoppedMinAgo, tag))
             : t("sev.noRain");
   const catColor = nc.category === "violent" ? ACCENTS.extreme : nc.category === "heavy" ? ACCENTS.bad : nc.category === "moderate" ? ACCENTS.warn : nc.category === "light" ? ACCENTS.info : ACCENTS.good;
+  // A window without a single wet step gets a statement, not an empty chart of flat stubs.
+  const anyRain = rates.some((r) => r > 0);
+  const maxR = Math.max(1, ...rates);
+  const tickEvery = Math.max(2, Math.round(n / 4));
+  const nowPct = n > 0 ? (nc.nowIndex / n) * 100 : 0;
+  const showNow = nc.nowIndex > 0 && nc.nowIndex < n;
   return (
-    <GlassCard edge="ring" className="lg:col-span-2">
+    <GlassCard edge="ring" className={cn("flex flex-col", !wide && "lg:col-span-2")}>
       <CardLabel>{t("sev.nowcast")}</CardLabel>
-      <div className="mt-2 flex items-baseline gap-2">
-        <CloudRain className="size-5 self-center" style={{ color: catColor }} aria-hidden="true" />
-        <motion.div
-          key={headline}
-          className="text-lg font-semibold text-ink"
-          initial={reduce ? false : { opacity: 0, y: 4 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.32, ease: [0.2, 0.8, 0.2, 1] }}
-        >
-          {headline}
-        </motion.div>
-      </div>
-      {nc.peakRateMmH > 0 && (
-        <div className="tnum mt-0.5 text-xs text-ink-dim">
-          {t(`sev.rain.${nc.category}`)} · {fmtRate(nc.peakRateMmH, units, tag)}
-        </div>
-      )}
-      {/* Observed past (solid) → NOW divider → forecast future (muted), so a
-          shower that already passed is visible and clearly separated from the
-          forecast half. */}
-      <div className="relative mt-3">
-        <BarSeries
-          values={nc.ratesMmH}
-          color={(v, i) => {
-            const base = v <= 0 ? "rgba(120,150,210,0.18)" : v < 2.5 ? ACCENTS.info : v < 10 ? ACCENTS.warn : ACCENTS.bad;
-            // Forecast (future) bars are muted so the observed past reads as real.
-            return i >= nc.nowIndex && v > 0 ? `color-mix(in srgb, ${base} 50 %, transparent)` : base;
-          }}
-          times={sv.nowcastTimes.map((x) => x.slice(11, 16))}
-          height={72}
-          tickEvery={Math.max(2, Math.round(nc.ratesMmH.length / 4))}
-          tickLabel={(i) => sv.nowcastTimes[i]?.slice(11, 16) ?? ""}
-          formatValue={(v) => fmtRate(v, units, tag)}
-          tip={(i) => {
-            const r = nc.ratesMmH[i];
-            const cat = rainCategory(r);
-            return {
-              label: `${sv.nowcastTimes[i]?.slice(11, 16) ?? ""}${i < nc.nowIndex ? ` · ${t("lbl.recent")}` : ""}`,
-              value: fmtRate(r, units, tag),
-              sub: cat === "none" ? t("sev.noRain") : t(`sev.rain.${cat}`),
-              accent: r <= 0 ? "rgba(140,165,220,0.7)" : r < 2.5 ? ACCENTS.info : r < 10 ? ACCENTS.warn : ACCENTS.bad,
-            };
-          }}
-          ariaLabel={t("sev.nowcast")}
-        />
-        {nc.nowIndex > 0 && nc.nowIndex < nc.ratesMmH.length && (
-          <div
-            className="pointer-events-none absolute top-0 z-10 -translate-x-1/2"
-            style={{ left: `${(nc.nowIndex / nc.ratesMmH.length) * 100} %` }}
-            aria-hidden="true"
-          >
-            <div className="h-[72px] w-px bg-gradient-to-b from-ink/0 via-ink/50 to-ink/0" />
-            <span className="absolute -top-2 left-1/2 -translate-x-1/2 rounded bg-bg-soft/85 px-1 text-[10px] font-semibold uppercase tracking-wide text-ink-soft ring-1 ring-white/10">
-              {t("lbl.now")}
-            </span>
+      {!anyRain ? (
+        <div className="mt-3 flex flex-1 items-center gap-3 rounded-2xl px-4 py-4" style={{ background: tint(ACCENTS.good, 10), boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.good, 26)}` }}>
+          <span className="grid size-11 shrink-0 place-items-center rounded-xl" style={{ background: tint(ACCENTS.good, 16), color: ACCENTS.good }}>
+            <UmbrellaOff className="size-5" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <div className="text-base font-semibold" style={{ color: ACCENTS.good }}>{headline}</div>
+            {n > 1 && <div className="tnum mt-0.5 text-[11px] text-ink-dim" dir="ltr">{hhmm(0)} – {hhmm(n - 1)}</div>}
           </div>
-        )}
-      </div>
+        </div>
+      ) : (
+        <>
+          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+            <CloudRain className="size-5 shrink-0" style={{ color: catColor }} aria-hidden="true" />
+            <motion.div
+              key={headline}
+              className="text-lg font-semibold text-ink"
+              initial={reduce ? false : { opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.32, ease: [0.2, 0.8, 0.2, 1] }}
+            >
+              {headline}
+            </motion.div>
+            {nc.peakRateMmH > 0 && (
+              <span className={PILL} style={{ color: catColor, background: tint(catColor, 12), boxShadow: `inset 0 0 0 1px ${tint(catColor, 28)}` }}>
+                {t(`sev.rain.${nc.category}`)} · <span dir="ltr">{fmtRate(nc.peakRateMmH, units, tag)}</span>
+              </span>
+            )}
+          </div>
+          {/* Observed past (solid) → NOW divider → forecast future (muted), so a shower that already
+              passed is visible and clearly separated from the forecast half. */}
+          <ScrubOverlay
+            className="mt-4"
+            ariaLabel={t("sev.nowcast")}
+            cols={rates.map((r, i) => {
+              const cat = rainCategory(r);
+              const accent = r > 0 ? rateColor(r) : "#94a8d6";
+              return {
+                xPct: ((i + 0.5) / n) * 100,
+                accent,
+                content: {
+                  label: `${hhmm(i)}${i < nc.nowIndex ? ` · ${t("lbl.recent")}` : ""}`,
+                  value: fmtRate(r, units, tag),
+                  sub: cat === "none" ? t("sev.noRain") : t(`sev.rain.${cat}`),
+                  accent,
+                },
+              };
+            })}
+          >
+            <div dir="ltr">
+              <div className="relative h-5">
+                {showNow && (
+                  <span className="absolute -translate-x-1/2 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide" style={{ left: `${nowPct}%`, color: ACCENTS.info, background: tint(ACCENTS.info, 14), boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.info, 30)}` }}>
+                    {t("lbl.now")}
+                  </span>
+                )}
+              </div>
+              <div className="relative mt-1 flex h-24 gap-1">
+                {rates.map((r, i) => {
+                  const future = i >= nc.nowIndex;
+                  const h = r > 0 ? Math.max(10, (r / maxR) * 100) : 0;
+                  const c = rateColor(r);
+                  return (
+                    <div key={i} className="flex flex-1 justify-center">
+                      <div className="relative h-full w-full max-w-6 overflow-hidden rounded-full" style={{ background: tint(ACCENTS.info, future ? 6 : 10) }}>
+                        {h > 0 && <div className="absolute inset-x-0 bottom-0 rounded-full" style={{ height: `${h}%`, background: `linear-gradient(to top, ${c}, ${tint(c, 55)})`, opacity: future ? 0.6 : 1 }} />}
+                      </div>
+                    </div>
+                  );
+                })}
+                {showNow && <div className="pointer-events-none absolute -top-1 bottom-0 border-l-2 border-dashed" style={{ left: `${nowPct}%`, borderColor: tint(ACCENTS.info, 55) }} aria-hidden="true" />}
+              </div>
+              <div className="mt-2 flex gap-1">
+                {rates.map((_, i) => (
+                  <span key={i} className="tnum min-w-0 flex-1 whitespace-nowrap text-center text-[10px] font-medium text-ink-soft">{i % tickEvery === 0 ? hhmm(i) : ""}</span>
+                ))}
+              </div>
+            </div>
+          </ScrubOverlay>
+        </>
+      )}
     </GlassCard>
   );
 }
 
 /* ------------------------------- storm motion ------------------------------ */
 
+/** Only rendered with a real steering wind — a calm one has no direction to draw (see SevereView). */
 function StormMotion({ sv, t, tag, units }: { sv: Severe; t: T; tag: string; units: UnitSystem }) {
   const reduce = useReducedMotion();
-  const [hover, setHover] = useState(false);
   const { bearingDeg, speedKmh } = sv.storm;
-  // A near-calm steering wind has no meaningful direction — show n/a, not a
-  // confident arrow at 0 km/h on an arbitrary bearing.
-  const indeterminate = speedKmh <= 0;
+  const C = 60;
+  const pt = (deg: number, r: number) => {
+    const a = (deg * Math.PI) / 180;
+    return { x: C + r * Math.sin(a), y: C - r * Math.cos(a) };
+  };
   return (
-    <GlassCard edge="aurora" edgeColor={ACCENTS.info}>
+    <GlassCard edge="aurora" edgeColor={ACCENTS.info} className="flex flex-col">
       <CardLabel>{t("sev.stormMotion")}</CardLabel>
-      <div className="mt-3 flex flex-col items-center gap-2">
-        <div
-          className="relative rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-          tabIndex={indeterminate ? undefined : 0}
-          role={indeterminate ? undefined : "img"}
-          aria-label={indeterminate ? undefined : `${t("sev.stormMotion")}: ${compass(bearingDeg)} ${Math.round(bearingDeg)}° · ${fmtWind(speedKmh, units, tag)}`}
-          onPointerEnter={() => setHover(true)}
-          onPointerLeave={() => setHover(false)}
-          onFocus={() => setHover(true)}
-          onBlur={() => setHover(false)}
-        >
-          <AnimatePresence>
-            {hover && !indeterminate && (
-              <motion.div
-                // BELOW the dial (translate-y-full from the bottom): the card clips
-                // (overflow-hidden) and the dial sits just under the card label, so
-                // anchoring the tip above would cut it off at the card's top edge.
-                className={`${TOOLTIP_BOX} -bottom-1 left-1/2 -translate-x-1/2 translate-y-full`}
-                initial={reduce ? false : { opacity: 0, y: -4, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.14, ease: [0.2, 0.8, 0.2, 1] }}
-              >
-                <TooltipCard
-                  content={{
-                    label: t("sev.stormMotion"),
-                    value: `${compass(bearingDeg)} ${Math.round(bearingDeg)}°`,
-                    sub: `${fmtWind(speedKmh, units, tag)} · ${t("sev.estimated")}`,
-                    accent: ACCENTS.info,
-                  }}
-                />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        <svg viewBox="0 0 120 120" width={120} height={120} aria-hidden="true">
-          <circle cx={60} cy={60} r={54} fill="none" stroke="var(--color-border)" strokeWidth={1} />
-          {[0, 90, 180, 270].map((a) => {
-            const r = (a * Math.PI) / 180;
-            return <line key={a} x1={60 + 48 * Math.sin(r)} y1={60 - 48 * Math.cos(r)} x2={60 + 54 * Math.sin(r)} y2={60 - 54 * Math.cos(r)} stroke="var(--color-border-strong)" strokeWidth={1} />;
+      <div className="mt-3 flex flex-1 flex-wrap items-center justify-center gap-x-6 gap-y-3">
+        <svg viewBox="0 0 120 120" width={128} height={128} role="img" aria-label={`${t("sev.stormMotion")}: ${compass(bearingDeg)} ${Math.round(bearingDeg)}° · ${fmtWind(speedKmh, units, tag)}`}>
+          <defs>
+            <radialGradient id="stormDial" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor={ACCENTS.info} stopOpacity="0.16" />
+              <stop offset="100%" stopColor={ACCENTS.info} stopOpacity="0.02" />
+            </radialGradient>
+          </defs>
+          <circle cx={C} cy={C} r={54} fill="url(#stormDial)" stroke="var(--color-border)" strokeWidth={1} />
+          {Array.from({ length: 12 }, (_, k) => k * 30).map((a) => {
+            const p1 = pt(a, a % 90 === 0 ? 45 : 49);
+            const p2 = pt(a, 54);
+            return <line key={a} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke="var(--color-border-strong)" strokeWidth={a % 90 === 0 ? 1.5 : 1} />;
           })}
-          {!indeterminate && (
-            // Snaps in on mount, then rotates smoothly to the new steering bearing
-            // whenever the storm motion updates (no teleporting needle).
-            <motion.g
-              initial={false}
-              animate={{ rotate: bearingDeg }}
-              transition={reduce ? { duration: 0 } : { duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
-              style={{ transformBox: "view-box", transformOrigin: "center" }}
-            >
-              {/* the storm-motion vector draws in (shaft sweeps, head pops). */}
-              <motion.line x1={60} y1={88} x2={60} y2={32} stroke={ACCENTS.info} strokeWidth={3} strokeLinecap="round" initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }} />
-              <motion.path d="M60,26 l-6,11 l12,0 z" fill={ACCENTS.info} style={{ transformOrigin: "60px 30px" }} initial={reduce ? false : { opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: reduce ? 0 : 0.5, duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }} />
-            </motion.g>
-          )}
+          {[0, 90, 180, 270].map((a) => {
+            const p = pt(a, 36);
+            return (
+              <text key={a} x={p.x} y={p.y} textAnchor="middle" dominantBaseline="central" fontSize={9} fontWeight={600} fill="currentColor" className="text-ink-dim">
+                {compass(a)}
+              </text>
+            );
+          })}
+          <motion.g
+            initial={false}
+            animate={{ rotate: bearingDeg }}
+            transition={reduce ? { duration: 0 } : { duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
+            style={{ transformBox: "view-box", transformOrigin: "center" }}
+          >
+            <motion.line x1={C} y1={86} x2={C} y2={30} stroke={ACCENTS.info} strokeWidth={3} strokeLinecap="round" initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }} />
+            <motion.path d="M60,22 l-7,12 l14,0 z" fill={ACCENTS.info} style={{ transformOrigin: "60px 28px" }} initial={reduce ? false : { opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: reduce ? 0 : 0.5, duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }} />
+          </motion.g>
+          <circle cx={C} cy={C} r={4} fill={ACCENTS.info} />
         </svg>
-        </div>
-        <div className="text-center">
-          <div className="text-sm font-semibold text-ink">
-            {indeterminate ? t("sev.naData") : `${compass(bearingDeg)} · ${fmtWind(speedKmh, units, tag)}`}
+        <div className="text-center sm:text-start">
+          <div className="tnum text-3xl font-semibold leading-none text-ink" dir="ltr">
+            {fmtSpeed(speedKmh, units, tag)} <span className="text-sm font-medium text-ink-dim">{speedUnit(units, tag)}</span>
           </div>
-          <div className="text-[11px] text-ink-dim">{t("sev.estimated")}</div>
+          <div className="tnum mt-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ color: ACCENTS.info, background: tint(ACCENTS.info, 12), boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.info, 28)}` }}>
+            <Navigation className="size-3" style={{ transform: `rotate(${bearingDeg - 45}deg)` }} aria-hidden="true" />
+            {compass(bearingDeg)} · {n0(bearingDeg, tag)}°
+          </div>
+          <div className="mt-1.5 text-[11px] text-ink-dim">{t("sev.estimated")}</div>
         </div>
       </div>
     </GlassCard>
@@ -423,47 +442,85 @@ function StormMotion({ sv, t, tag, units }: { sv: Severe; t: T; tag: string; uni
 function HazardMatrix({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
   const reduce = useReducedMotion();
   const tierLabel = (s: number) => [t("sev.lvlNone"), t("sev.lvlLow"), t("sev.lvlElevated"), t("sev.lvlHigh")][hazardTier(s)];
+  // Only hazards with a value HERE get a gauge. A 0 means "no risk", n/a means this place has no
+  // data for it (lightning needs a lightning-potential field most regions lack) — a gauge reading
+  // "0" or "n/a" says neither. Zero-risk hazards collapse into one "none" tile that fills the rest
+  // of the last tile row; n/a ones are dropped.
+  const active = sv.hazards.filter((h) => h.score != null && h.score > 0);
+  const quiet = sv.hazards.filter((h) => h.score === 0);
+  if (active.length === 0 && quiet.length === 0) return null;
   return (
     <div>
       <CardLabel as="h2" className="mb-3 text-[11px]">{t("sev.hazards")}</CardLabel>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {sv.hazards.map((h, i) => {
-          const Icon = HAZARD_ICON[h.key];
-          const na = h.score == null;
-          const score = h.score ?? 0;
-          const color = na ? "rgba(148,168,214,0.4)" : sevColor(score);
-          return (
-            <motion.div
-              key={h.key}
-              initial={reduce ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: reduce ? 0 : i * 0.05, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
-              whileHover={reduce ? undefined : { y: -3 }}
-            >
-              <GlassCard padded={false} className="p-3" edge={!na && score >= 70 ? "spin" : undefined} edgeColor={color}>
-                <div className="flex items-center gap-1.5">
-                  <Icon className="size-3.5 shrink-0" style={{ color }} aria-hidden="true" />
-                  <span className="truncate text-[11px] font-medium text-ink-dim">{t(`sev.haz.${h.key}`)}</span>
-                </div>
-                <div className="mt-1.5 grid place-items-center">
-                  <Gauge value={na ? 0 : score} max={100} color={color} size={76} thickness={7} label={na ? t("sev.naData") : n0(score, tag)} labelNode={na ? undefined : <CountUp value={score} format={(v) => n0(v, tag)} />} name={t(`sev.haz.${h.key}`)} tip={{ label: t(`sev.haz.${h.key}`), value: na ? t("sev.naData") : `${n0(score, tag)} / 100`, sub: na ? undefined : tierLabel(score), accent: color }} />
-                </div>
-                <motion.div
-                  className="mt-1 truncate text-center text-[10px] font-medium"
-                  style={{ color }}
-                  animate={!na && score >= 70 && !reduce ? { opacity: [1, 0.5, 1] } : undefined}
-                  transition={!na && score >= 70 && !reduce ? { repeat: Infinity, duration: 1.8, ease: "easeInOut" } : undefined}
-                >
-                  {na ? t("sev.naData") : tierLabel(score)}
-                </motion.div>
-              </GlassCard>
-            </motion.div>
-          );
-        })}
+          {active.map((h, i) => {
+            const Icon = HAZARD_ICON[h.key];
+            const score = h.score ?? 0;
+            const color = sevColor(score);
+            const hot = score >= 70;
+            return (
+              <motion.div
+                key={h.key}
+                initial={reduce ? false : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: reduce ? 0 : i * 0.05, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
+                whileHover={reduce ? undefined : { y: -3 }}
+              >
+                <GlassCard padded={false} className="h-full p-3" edge={hot ? "spin" : undefined} edgeColor={color}>
+                  <div className="flex items-center gap-2">
+                    <span className="grid size-6 shrink-0 place-items-center rounded-lg" style={{ background: tint(color, 16), color }}>
+                      <Icon className="size-3.5" aria-hidden="true" />
+                    </span>
+                    <span className="truncate text-[11px] font-semibold text-ink-soft">{t(`sev.haz.${h.key}`)}</span>
+                  </div>
+                  <div className="mt-2 grid place-items-center">
+                    <Gauge value={score} max={100} color={color} size={76} thickness={7} label={n0(score, tag)} labelNode={<CountUp value={score} format={(v) => n0(v, tag)} />} name={t(`sev.haz.${h.key}`)} tip={{ label: t(`sev.haz.${h.key}`), value: `${n0(score, tag)} / 100`, sub: tierLabel(score), accent: color }} />
+                  </div>
+                  <div className="mt-1.5 flex justify-center">
+                    <motion.span
+                      className="truncate rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                      style={{ color, background: tint(color, 14) }}
+                      animate={hot && !reduce ? { opacity: [1, 0.5, 1] } : undefined}
+                      transition={hot && !reduce ? { repeat: Infinity, duration: 1.8, ease: "easeInOut" } : undefined}
+                    >
+                      {tierLabel(score)}
+                    </motion.span>
+                  </div>
+                </GlassCard>
+              </motion.div>
+            );
+          })}
+        {quiet.length > 0 && (
+          <GlassCard padded={false} className={cn("h-full p-3", QUIET_SPAN_BASE[active.length % 2], QUIET_SPAN_SM[active.length % 3], QUIET_SPAN_LG[active.length % 6])}>
+            <div className="flex items-center gap-2">
+              <span className="grid size-6 shrink-0 place-items-center rounded-lg" style={{ background: tint(ACCENTS.good, 16), color: ACCENTS.good }}>
+                <ShieldCheck className="size-3.5" aria-hidden="true" />
+              </span>
+              <span className="truncate text-[11px] font-semibold text-ink-soft">{t("sev.lvlNone")}</span>
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {quiet.map((h) => {
+                const Icon = HAZARD_ICON[h.key];
+                return (
+                  <span key={h.key} className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium text-ink-soft" style={{ background: tint(ACCENTS.good, 9), boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.good, 22)}` }}>
+                    <Icon className="size-3.5" style={{ color: ACCENTS.good }} aria-hidden="true" />
+                    {t(`sev.haz.${h.key}`)}
+                  </span>
+                );
+              })}
+            </div>
+          </GlassCard>
+        )}
       </div>
     </div>
   );
 }
+
+/** Column span of the zero-risk tile = what is left of the last tile row (indexed by active % cols;
+ *  0 → the full row). Literal class names so Tailwind generates them. */
+const QUIET_SPAN_BASE = ["col-span-2", "col-span-1"];
+const QUIET_SPAN_SM = ["sm:col-span-3", "sm:col-span-2", "sm:col-span-1"];
+const QUIET_SPAN_LG = ["lg:col-span-6", "lg:col-span-5", "lg:col-span-4", "lg:col-span-3", "lg:col-span-2", "lg:col-span-1"];
 
 /* ----------------------------- severity timeline --------------------------- */
 
@@ -471,15 +528,26 @@ function SeverityTimeline({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
   const reduce = useReducedMotion();
   const hours = sv.timeline;
   const labels = hours.map((h) => h.time.slice(11, 16));
-  // Mark when severity peaks (only if it's actually elevated) so the worst
-  // window jumps out of the strip.
+  const lvl = [t("sev.lvlNone"), t("sev.lvlLow"), t("sev.lvlElevated"), t("sev.lvlHigh")];
+  // Mark when severity peaks so the worst window jumps out of the strip.
   const peakIdx = hours.reduce((best, h, i, arr) => (h.composite > arr[best].composite ? i : best), 0);
   const peak = hours[peakIdx]?.composite ?? 0;
+  // 48 calm hours are one statement, already made by the hazard line above — no strip of green.
+  if (hours.length === 0 || hazardTier(peak) === 0) return null;
   const peakColor = sevColor(peak);
+  const peakDay = dtf(tag, { weekday: "short" }).format(new Date(hours[peakIdx].time));
+  const leading = hours[peakIdx].leading;
   return (
     <GlassCard edge="breathe">
-      <CardLabel>{t("sev.timeline")}</CardLabel>
-      <div className="relative mt-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <CardLabel>{t("sev.timeline")}</CardLabel>
+        <span className={PILL} style={{ color: peakColor, background: tint(peakColor, 12), boxShadow: `inset 0 0 0 1px ${tint(peakColor, 28)}` }}>
+          <span className="size-1.5 rounded-full" style={{ background: peakColor }} aria-hidden="true" />
+          {lvl[hazardTier(peak)]} · {peakDay} {labels[peakIdx]}
+          {leading ? ` · ${t(`sev.haz.${leading}`)}` : ""}
+        </span>
+      </div>
+      <div className="relative mt-4">
         <HeatStrip
           values={hours.map((h) => h.composite)}
           colorFor={sevColor}
@@ -490,22 +558,28 @@ function SeverityTimeline({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
           formatValue={(v) => n0(v, tag)}
           tip={(i) => ({
             label: labels[i],
-            value: `${n0(hours[i].composite, tag)} · ${[t("sev.lvlNone"), t("sev.lvlLow"), t("sev.lvlElevated"), t("sev.lvlHigh")][hazardTier(hours[i].composite)]}`,
+            value: `${n0(hours[i].composite, tag)} · ${lvl[hazardTier(hours[i].composite)]}`,
             sub: hours[i].leading ? t(`sev.haz.${hours[i].leading}`) : undefined,
             accent: sevColor(hours[i].composite),
           })}
           ariaLabel={t("sev.timeline")}
         />
-        {hours.length > 0 && peak >= 40 && (
-          <motion.span
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-1 z-10 size-2 -translate-x-1/2 rounded-full"
-            style={{ left: `${((peakIdx + 0.5) / hours.length) * 100}%`, background: peakColor, boxShadow: `0 0 8px ${peakColor}` }}
-            initial={reduce ? false : { scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.4, delay: reduce ? 0 : 0.3, ease: [0.2, 0.8, 0.2, 1] }}
-          />
-        )}
+        <motion.span
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-1 z-10 size-2 -translate-x-1/2 rounded-full"
+          style={{ left: `${((peakIdx + 0.5) / hours.length) * 100}%`, background: peakColor, boxShadow: `0 0 8px ${peakColor}` }}
+          initial={reduce ? false : { scale: 0, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.4, delay: reduce ? 0 : 0.3, ease: [0.2, 0.8, 0.2, 1] }}
+        />
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-ink-soft">
+        {[0, 15, 40, 70].map((s, k) => (
+          <span key={s} className="inline-flex items-center gap-1.5">
+            <span className="size-2.5 rounded-sm" style={{ background: sevColor(s) }} aria-hidden="true" />
+            {lvl[k]}
+          </span>
+        ))}
       </div>
     </GlassCard>
   );
@@ -521,7 +595,7 @@ function Warnings({ warnings, t, tag }: { warnings: WeatherAlert[]; t: T; tag: s
         <CardLabel>{t("sev.warnings")}</CardLabel>
         {warnings.length > 0 && (
           <motion.span
-            className="tnum rounded-md px-1.5 py-0.5 text-[10px] font-semibold"
+            className="tnum rounded-full px-2 py-0.5 text-[11px] font-semibold"
             style={{ background: tint(ACCENTS.bad, 13), color: ACCENTS.bad }}
             initial={reduce ? false : { scale: 0 }}
             animate={{ scale: 1 }}
@@ -532,13 +606,19 @@ function Warnings({ warnings, t, tag }: { warnings: WeatherAlert[]; t: T; tag: s
         )}
       </div>
       {warnings.length === 0 ? (
-        <p className="mt-3 text-sm text-ink-dim">{t("sev.noWarnings")}</p>
+        <div className="mt-3 flex items-center gap-3">
+          <span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ background: tint(ACCENTS.good, 14), color: ACCENTS.good }}>
+            <ShieldCheck className="size-5" aria-hidden="true" />
+          </span>
+          <p className="text-sm font-medium text-ink-soft">{t("sev.noWarnings")}</p>
+        </div>
       ) : (
         <div className="mt-3 flex flex-col gap-2" aria-live="polite">
           {warnings.map((w, i) => (
             <motion.div
               key={w.id}
               className="metric-tile flex items-start gap-3 p-3"
+              style={{ borderInlineStart: `3px solid ${alertSeverityColor[w.severity]}` }}
               initial={reduce ? false : { opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: reduce ? 0 : i * 0.06, duration: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
@@ -546,13 +626,13 @@ function Warnings({ warnings, t, tag }: { warnings: WeatherAlert[]; t: T; tag: s
               <span aria-hidden="true" className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-30 blur-2xl" style={{ background: alertSeverityColor[w.severity] }} />
               <span className="relative text-lg" aria-hidden="true">{w.icon}</span>
               <div className="relative min-w-0 flex-1">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="text-sm font-semibold text-ink">{w.title}</span>
                   {/* `??` griff nur bei null/undefined — seit die selbst berechneten
                       Meldungen einen LEEREN Herkunftsnamen tragen (statt der internen
                       Kennung "weathervio-backend") waere daraus ein leeres Abzeichen
                       geworden. Truthiness statt Nullish, und 10 px statt 9. */}
-                  <span className="rounded-md px-1.5 py-0.5 text-[10px] font-semibold" style={{ background: `${alertSeverityColor[w.severity]}22`, color: alertSeverityColor[w.severity] }}>
+                  <span className="rounded-md px-1.5 py-0.5 text-[10px] font-semibold" style={{ background: tint(alertSeverityColor[w.severity], 13), color: alertSeverityColor[w.severity] }}>
                     {w.source || t("sev.derived")}
                   </span>
                 </div>

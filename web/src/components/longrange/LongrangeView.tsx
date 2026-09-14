@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, m as motion, useReducedMotion } from "framer-motion";
 import { area as d3area, curveMonotoneX, line as d3line } from "d3-shape";
-import { Info, Sparkles } from "lucide-react";
+import { Droplet, Info, Layers, Sparkles } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useLongrange } from "@/lib/hooks";
@@ -79,23 +79,64 @@ function SkillBanner({ lr, t, tag }: { lr: Longrange; t: T; tag: string }) {
   const reduce = useReducedMotion();
   const band = confidenceBand(lr.confidence);
   const color = band === "high" ? ACCENTS.good : band === "mid" ? ACCENTS.mod : ACCENTS.warn;
+  const bandWord = t(`lr.conf${band === "high" ? "High" : band === "mid" ? "Mid" : "Low"}`);
+  const pct = Math.round(lr.confidence * 100);
   const pulse = (delay: number) => (reduce ? undefined : { animate: { opacity: [1, 0.45, 1], scale: [1, 1.3, 1] }, transition: { repeat: Infinity, duration: 2.4, delay, ease: "easeInOut" as const } });
+  const fmtDay = (iso: string) => dtf(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  // One shared day scale for both sources: the deterministic run to its last day, the ensemble to
+  // its last day with real members (the mapper cuts the empty tail), the skill horizon marked on it.
+  const total = Math.max(lr.days.length, lr.cone.length, 1);
+  const detPct = (lr.days.length / total) * 100;
+  const ensPct = (lr.cone.length / total) * 100;
+  const skillPct = Math.min(100, (lr.skillHorizonDay / total) * 100);
+  const firstDate = lr.days[0]?.date ?? lr.cone[0]?.date;
+  const skillDate = lr.days[lr.skillHorizonDay]?.date ?? lr.cone[lr.skillHorizonDay]?.date;
+  const lastDet = lr.days[lr.days.length - 1]?.date;
+  const lastDate = lr.cone.length > lr.days.length ? lr.cone[lr.cone.length - 1]?.date : lastDet;
   return (
-    <GlassCard padded={false} className="flex flex-col items-center gap-3 p-4 sm:flex-row sm:justify-between">
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-        <span className="inline-flex items-center gap-1.5">
-          <motion.span className="size-2 rounded-full" style={{ background: ACCENTS.good }} {...pulse(0)} />
-          <span className="text-ink-soft">{t("lr.deterministic")}</span>
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <motion.span className="size-2 rounded-full" style={{ background: BRAND }} {...pulse(1.2)} />
-          <span className="text-ink-soft">{t("lr.ensemble")}</span>
-        </span>
+    <GlassCard padded={false} className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:gap-6 sm:p-5">
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1" style={{ background: tint(ACCENTS.good, 12), boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.good, 28)}` }}>
+            <motion.span className="size-2 rounded-full" style={{ background: ACCENTS.good }} {...pulse(0)} />
+            <span className="font-medium text-ink-soft">{t("lr.deterministic")}</span>
+          </span>
+          {lr.cone.length > 0 && (
+            <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1" style={{ background: tint(BRAND, 12), boxShadow: `inset 0 0 0 1px ${tint(BRAND, 28)}` }}>
+              <motion.span className="size-2 rounded-full" style={{ background: BRAND }} {...pulse(1.2)} />
+              <span className="font-medium text-ink-soft">{t("lr.ensemble")}</span>
+            </span>
+          )}
+        </div>
+        <div className="mt-4" dir="ltr" aria-hidden="true">
+          <div className="relative h-2.5 rounded-full" style={{ background: tint(BRAND, 8) }}>
+            {lr.cone.length > 0 && (
+              <div className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${ensPct}%`, background: `linear-gradient(90deg, ${tint(BRAND, 55)}, ${tint(BRAND, 22)})` }} />
+            )}
+            <div className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${detPct}%`, background: `linear-gradient(90deg, ${ACCENTS.good}, ${tint(ACCENTS.good, 40)})` }} />
+            <div className="absolute -inset-y-1 w-0.5 -translate-x-1/2 rounded-full" style={{ left: `${skillPct}%`, background: BRAND }} />
+          </div>
+          <div className="tnum relative mt-1.5 h-3.5 text-[10px] text-ink-dim">
+            {firstDate && <span className="absolute left-0">{fmtDay(firstDate)}</span>}
+            {skillDate && (
+              <span className="absolute -translate-x-1/2 whitespace-nowrap font-semibold" style={{ left: `${skillPct}%`, color: BRAND }}>{fmtDay(skillDate)}</span>
+            )}
+            {lastDet && lr.cone.length > lr.days.length + 4 && (
+              <span className="absolute hidden -translate-x-1/2 whitespace-nowrap sm:inline" style={{ left: `${detPct}%` }}>{fmtDay(lastDet)}</span>
+            )}
+            {lastDate && <span className="absolute right-0 whitespace-nowrap">{fmtDay(lastDate)}</span>}
+          </div>
+        </div>
       </div>
       {lr.cone.length > 0 && (
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-ink-dim">{t("lr.confidence")}</span>
-          <Gauge value={Math.round(lr.confidence * 100)} max={100} color={color} size={72} thickness={7} label={fmtNum(Math.round(lr.confidence * 100), tag)} labelNode={<CountUp value={Math.round(lr.confidence * 100)} format={(v) => fmtNum(Math.round(v), tag)} />} sublabel={t(`lr.conf${band === "high" ? "High" : band === "mid" ? "Mid" : "Low"}`)} name={t("lr.confidence")} tip={{ label: t("lr.confidence"), value: `${fmtNum(Math.round(lr.confidence * 100), tag)} % · ${t(`lr.conf${band === "high" ? "High" : band === "mid" ? "Mid" : "Low"}`)}`, sub: `${t("lr.spread")} ${n0(lr.meanSpreadK, tag)} K`, accent: color }} />
+        <div className="flex items-center gap-3 sm:border-s sm:border-veil-strong sm:ps-6">
+          <Gauge value={pct} max={100} color={color} size={72} thickness={7} label={fmtNum(pct, tag)} labelNode={<CountUp value={pct} format={(v) => fmtNum(Math.round(v), tag)} />} sublabel={bandWord} name={t("lr.confidence")} tip={{ label: t("lr.confidence"), value: `${fmtNum(pct, tag)} % · ${bandWord}`, sub: `${t("lr.spread")} ${n0(lr.meanSpreadK, tag)} K`, accent: color }} />
+          <div className="min-w-0 text-xs leading-relaxed">
+            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{t("lr.confidence")}</div>
+            <div className="font-semibold" style={{ color }}>{bandWord}</div>
+            <div className="tnum text-ink-dim">⌀ {t("lr.spread")} {n0(lr.meanSpreadK, tag)} K</div>
+            {lr.members > 0 && <div className="tnum text-ink-dim">{t("lr.members").replace("{n}", fmtNum(lr.members, tag))}</div>}
+          </div>
         </div>
       )}
     </GlassCard>
@@ -114,293 +155,413 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
   const span = hi - lo || 1;
   const height = 150;
   const yFrac = (v: number) => Math.max(0, Math.min(1, (v - lo) / span));
-  const fmtDay = (iso: string) => dtf(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
-  const skillFrac = lr.skillHorizonDay / days.length;
+  const at = (iso: string) => new Date(`${iso}T00:00:00Z`);
+  const fmtDay = (iso: string) => dtf(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(at(iso));
+  const fmtWd = (iso: string) => dtf(tag, { weekday: "short", timeZone: "UTC" }).format(at(iso));
+  const fmtDn = (iso: string) => dtf(tag, { day: "numeric", timeZone: "UTC" }).format(at(iso));
+  const skillFrac = Math.min(1, lr.skillHorizonDay / days.length);
 
-  // Achse und Extrempunkte. Der Balken trug bis v1.24.13 eine Hoehe und einen Farbverlauf,
-  // aber keine Skala: weder Achse noch Werte noch eine Erklaerung der Farbe. Man sah, DASS es
-  // waermer wird, ablesen liess sich nichts (Befund vom 31.08.2026). Drei Marken links plus
-  // die beiden Extremwerte am Balken machen das Diagramm lesbar, ohne es zu ueberladen.
+  // Achse und Extrempunkte (Befund vom 31.08.2026: ohne Skala liess sich nichts ablesen). Ab sm
+  // traegt jeder Balken seine beiden Werte; auf dem Handy nur die Extreme, sonst waere es unlesbar.
   const ticks = [hi, lo + span / 2, lo];
   const warmestIdx = days.reduce((best, d, i) => (d.tmax > days[best].tmax ? i : best), 0);
   const coldestIdx = days.reduce((best, d, i) => (d.tmin < days[best].tmin ? i : best), 0);
+  const pick = (e: { clientX: number; currentTarget: Element }) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const frac = Math.max(0, Math.min(0.9999, (e.clientX - r.left) / r.width));
+    setHover(Math.floor(frac * days.length));
+  };
 
   return (
     <GlassCard edge="ring">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <CardLabel>{t("lr.spine")}</CardLabel>
-        <span className="tnum text-xs text-ink-dim">{fmtTemp(lo, units, true, tag)} · {fmtTemp(hi, units, true, tag)}</span>
+        <span className="tnum inline-flex items-center gap-2 rounded-full bg-veil px-2.5 py-1 text-[11px] font-semibold" dir="ltr">
+          <span style={{ color: tempInk(lo) }}>↓ {fmtTemp(lo, units, true, tag)}</span>
+          <span style={{ color: tempInk(hi) }}>↑ {fmtTemp(hi, units, true, tag)}</span>
+        </span>
       </div>
-      <div className="mt-3 flex items-stretch gap-1.5">
-      {/* Y-Achse. Ausserhalb des Diagramm-Elements, damit die Zeiger-Rechnung darin
-          (clientX - left) / width unveraendert auf die Tage abbildet. */}
-      <div className="relative w-9 shrink-0" aria-hidden="true" style={{ height }}>
-        {ticks.map((v, i) => (
-          <span
-            key={i}
-            className="tnum absolute end-0 -translate-y-1/2 text-[10px] leading-none text-ink-dim"
-            style={{ top: `${(i / (ticks.length - 1)) * 100}%` }}
-          >
-            {fmtTemp(v, units, true, tag)}
-          </span>
-        ))}
-      </div>
-      <div
-        className="relative flex flex-1 cursor-crosshair items-end gap-px outline-none focus-visible:ring-2 focus-visible:ring-white/30"
-        style={{ height, touchAction: "pan-y" }}
-        role="img"
-        aria-label={t("lr.spine")}
-        tabIndex={0}
-        onPointerMove={(e) => {
-          const r = e.currentTarget.getBoundingClientRect();
-          const frac = Math.max(0, Math.min(0.9999, (e.clientX - r.left) / r.width));
-          setHover(Math.floor(frac * days.length));
-        }}
-        onPointerDown={(e) => {
-          const r = e.currentTarget.getBoundingClientRect();
-          const frac = Math.max(0, Math.min(0.9999, (e.clientX - r.left) / r.width));
-          setHover(Math.floor(frac * days.length));
-        }}
-        onPointerLeave={() => setHover(null)}
-        onBlur={() => setHover(null)}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowRight" || e.key === "ArrowUp") { setHover((h) => Math.min(days.length - 1, (h ?? -1) + 1)); e.preventDefault(); }
-          else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setHover((h) => Math.max(0, (h ?? days.length) - 1)); e.preventDefault(); }
-          else if (e.key === "Home") { setHover(0); e.preventDefault(); }
-          else if (e.key === "End") { setHover(days.length - 1); e.preventDefault(); }
-          else if (e.key === "Escape") setHover(null);
-        }}
-      >
-        {/* Gitterlinien zu den drei Achsenmarken — sonst schwebt die Beschriftung ohne Bezug. */}
-        {ticks.map((_, i) => (
-          <div
-            key={`grid-${i}`}
-            className="pointer-events-none absolute inset-x-0 border-t border-veil-strong"
-            style={{ top: `${(i / (ticks.length - 1)) * 100}%` }}
-            aria-hidden="true"
-          />
-        ))}
-        {/* skill-horizon marker */}
-        <div className="pointer-events-none absolute inset-y-0 border-l border-dashed border-white/25" style={{ left: `${skillFrac * 100}%` }} aria-hidden="true" />
-        {days.map((d, i) => {
-          const top = (1 - yFrac(d.tmax)) * 100;
-          const bottom = (1 - yFrac(d.tmin)) * 100;
-          const active = hover === i;
-          return (
-            <div key={d.date} className="relative h-full flex-1">
-              <motion.div
-                className="absolute left-1/2 w-[64%] -translate-x-1/2 rounded-full"
-                style={{
-                  top: `${top}%`,
-                  bottom: `${100 - bottom}%`,
-                  transformOrigin: "bottom",
-                  background: `linear-gradient(180deg, ${tempColor(d.tmax)}, ${tempColor(d.tmin)})`,
-                  // de-emphasise past the skill horizon; lift the hovered bar.
-                  opacity: hover !== null && !active ? 0.4 : d.beyondSkill ? 0.42 : 1,
-                  boxShadow: active ? `0 0 10px ${tempColor(d.tmean)}88` : undefined,
-                }}
-                initial={reduce ? false : { scaleY: 0 }}
-                animate={{ scaleY: 1 }}
-                transition={{ duration: 0.5, delay: reduce ? 0 : Math.min(i * 0.02, 0.3), ease: EASE }}
-              />
-              {/* Zahl an den beiden Extrempunkten. Nur dort — an jedem Balken waere es
-                  bei 16 Tagen auf einem Handy unlesbar, und die Spanne dazwischen liest
-                  man an der Achse ab. */}
-              {i === warmestIdx && (
+      <div className="mt-6 flex items-stretch gap-1.5" dir="ltr">
+        {/* Y-Achse. Ausserhalb des Diagramm-Elements, damit die Zeiger-Rechnung darin
+            (clientX - left) / width unveraendert auf die Tage abbildet. */}
+        <div className="relative w-9 shrink-0" aria-hidden="true" style={{ height }}>
+          {ticks.map((v, i) => (
+            <span key={i} className="tnum absolute end-0 -translate-y-1/2 text-[10px] leading-none text-ink-dim" style={{ top: `${(i / (ticks.length - 1)) * 100}%` }}>
+              {fmtTemp(v, units, true, tag)}
+            </span>
+          ))}
+        </div>
+        <div
+          className="relative flex flex-1 cursor-crosshair items-end gap-px outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+          style={{ height, touchAction: "pan-y" }}
+          role="img"
+          aria-label={t("lr.spine")}
+          tabIndex={0}
+          onPointerMove={pick}
+          onPointerDown={pick}
+          onPointerLeave={() => setHover(null)}
+          onBlur={() => setHover(null)}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight" || e.key === "ArrowUp") { setHover((h) => Math.min(days.length - 1, (h ?? -1) + 1)); e.preventDefault(); }
+            else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setHover((h) => Math.max(0, (h ?? days.length) - 1)); e.preventDefault(); }
+            else if (e.key === "Home") { setHover(0); e.preventDefault(); }
+            else if (e.key === "End") { setHover(days.length - 1); e.preventDefault(); }
+            else if (e.key === "Escape") setHover(null);
+          }}
+        >
+          {ticks.map((_, i) => (
+            <div key={`grid-${i}`} className="pointer-events-none absolute inset-x-0 border-t border-veil-strong" style={{ top: `${(i / (ticks.length - 1)) * 100}%` }} aria-hidden="true" />
+          ))}
+          {/* Past the skill horizon: a hatched zone behind the bars and a dashed line in both themes. */}
+          {skillFrac < 1 && (
+            <>
+              <div className="pointer-events-none absolute -inset-y-2 right-0 rounded-e-lg" style={{ left: `${skillFrac * 100}%`, background: `repeating-linear-gradient(135deg, ${tint(BRAND, 10)} 0 1px, transparent 1px 7px)` }} aria-hidden="true" />
+              <div className="pointer-events-none absolute -inset-y-2 border-l border-dashed" style={{ left: `${skillFrac * 100}%`, borderColor: tint(BRAND, 60) }} aria-hidden="true" />
+            </>
+          )}
+          {days.map((d, i) => {
+            const top = (1 - yFrac(d.tmax)) * 100;
+            const bottom = (1 - yFrac(d.tmin)) * 100;
+            const active = hover === i;
+            return (
+              <div key={d.date} className="relative h-full flex-1">
+                <motion.div
+                  className="absolute left-1/2 w-[62%] max-w-7 -translate-x-1/2 rounded-full"
+                  style={{
+                    top: `${top}%`,
+                    bottom: `${100 - bottom}%`,
+                    transformOrigin: "bottom",
+                    background: `linear-gradient(180deg, ${tempColor(d.tmax)}, ${tempColor(d.tmin)})`,
+                    opacity: hover !== null && !active ? 0.4 : d.beyondSkill ? 0.55 : 1,
+                    boxShadow: active ? `0 0 0 2px ${tint(tempColor(d.tmean), 45)}, 0 8px 18px -8px ${tempColor(d.tmean)}` : undefined,
+                  }}
+                  initial={reduce ? false : { scaleY: 0 }}
+                  animate={{ scaleY: 1 }}
+                  transition={{ duration: 0.5, delay: reduce ? 0 : Math.min(i * 0.02, 0.3), ease: EASE }}
+                />
                 <span
-                  className="tnum pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold leading-none text-ink"
-                  style={{ top: `calc(${top}% - 12px)` }}
+                  className={cn("tnum pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] leading-none", i === warmestIdx ? "font-semibold text-ink" : "hidden font-medium text-ink-dim sm:block")}
+                  style={{ top: `calc(${top}% - 13px)` }}
                 >
                   {fmtTemp(d.tmax, units, true, tag)}
                 </span>
-              )}
-              {i === coldestIdx && (
                 <span
-                  className="tnum pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-semibold leading-none text-ink"
+                  className={cn("tnum pointer-events-none absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] leading-none", i === coldestIdx ? "font-semibold text-ink" : "hidden font-medium text-ink-dim sm:block")}
                   style={{ top: `calc(${bottom}% + 4px)` }}
                 >
                   {fmtTemp(d.tmin, units, true, tag)}
                 </span>
-              )}
+              </div>
+            );
+          })}
+          <AnimatePresence>
+            {hover !== null && days[hover] && (
+              <motion.div
+                key="spine-tip"
+                className={cn(TOOLTIP_BOX, "top-0 -translate-x-1/2")}
+                style={{ left: `${Math.max(12, Math.min(88, ((hover + 0.5) / days.length) * 100))}%` }}
+                initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.14, ease: EASE }}
+                aria-hidden="true"
+              >
+                <div className="flex items-center gap-1.5">
+                  <span className="size-1.5 shrink-0 rounded-full" style={{ background: tempColor(days[hover].tmax), boxShadow: `0 0 6px ${tempColor(days[hover].tmax)}` }} />
+                  <span className="text-[10px] font-medium tabular-nums leading-none text-ink-dim">{fmtWd(days[hover].date)} {fmtDay(days[hover].date)}</span>
+                </div>
+                <div className="tnum mt-0.5 flex items-center gap-2 text-[12px] font-semibold leading-tight">
+                  <span style={{ color: tempInk(days[hover].tmax) }}>↑{fmtTemp(days[hover].tmax, units, true, tag)}</span>
+                  <span style={{ color: tempInk(days[hover].tmin) }}>↓{fmtTemp(days[hover].tmin, units, true, tag)}</span>
+                </div>
+                <div className="tnum mt-0.5 flex items-center gap-1 text-[10px] font-medium leading-tight text-ink-soft">
+                  <Droplet className="size-3" style={{ color: ACCENTS.info }} aria-hidden="true" />
+                  {fmtNum(Math.round(days[hover].precipProb), tag)} %
+                </div>
+                {days[hover].beyondSkill && <div className="mt-0.5 text-[10px] font-medium leading-tight text-ink-soft">{t("lr.ensemble")}</div>}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+      {/* Tagesachse: ab sm Wochentag + Tag je Balken, auf dem Handy jeder dritte Tag. */}
+      <div className="mt-5 flex gap-1.5" dir="ltr">
+        <div className="w-9 shrink-0" />
+        {/* min-w-0: without it this row grows to the width of sixteen unwrapped date labels and
+            runs off the card on a phone (measured 14.09.2026 at 375 px). */}
+        <div className="flex min-w-0 flex-1 gap-px">
+          {days.map((d, i) => (
+            <div key={d.date} className={cn("min-w-0 flex-1 whitespace-nowrap text-center leading-tight", (i % 3 !== 0 || i > days.length - 3) && "max-sm:invisible")}>
+              <div className={cn("hidden text-[10px] sm:block", hover === i ? "text-ink" : "text-ink-dim")}>{fmtWd(d.date)}</div>
+              <div className={cn("tnum text-[10px] font-medium", hover === i ? "text-ink" : "text-ink-soft")}>
+                <span className="sm:hidden">{fmtDay(d.date)}</span>
+                <span className="hidden sm:inline lg:hidden">{fmtDn(d.date)}</span>
+                <span className="hidden lg:inline">{i === 0 || d.date.endsWith("-01") ? fmtDay(d.date) : fmtDn(d.date)}</span>
+              </div>
             </div>
-          );
-        })}
-        <AnimatePresence>
-          {hover !== null && days[hover] && (
-            <motion.div
-              key="spine-tip"
-              className={cn(TOOLTIP_BOX, "top-0 -translate-x-1/2")}
-              style={{ left: `${Math.max(12, Math.min(88, ((hover + 0.5) / days.length) * 100))}%` }}
-              initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.14, ease: EASE }}
-              aria-hidden="true"
-            >
-              <div className="flex items-center gap-1.5">
-                <span className="size-1.5 shrink-0 rounded-full" style={{ background: tempColor(days[hover].tmax), boxShadow: `0 0 6px ${tempColor(days[hover].tmax)}` }} />
-                <span className="text-[10px] font-medium tabular-nums leading-none text-ink-dim">{fmtDay(days[hover].date)}</span>
+          ))}
+        </div>
+      </div>
+      {/* Regenwahrscheinlichkeit je Tag: ab sm als Zahl, auf dem Handy als Mini-Balken. */}
+      <div className="mt-2 flex items-center gap-1.5" dir="ltr" aria-hidden="true">
+        <div className="flex w-9 shrink-0 justify-end" title={t("lr.precipProb")}>
+          <Droplet className="size-3" style={{ color: ACCENTS.info }} />
+        </div>
+        <div className="flex min-w-0 flex-1 items-center gap-px">
+          {days.map((d) => {
+            const p = Math.max(0, Math.min(100, d.precipProb));
+            const c = p >= 60 ? BRAND : p >= 30 ? ACCENTS.info : tint(ACCENTS.info, 45);
+            return (
+              <div key={d.date} className="flex min-w-0 flex-1 justify-center">
+                <span className={cn("tnum hidden text-[10px] sm:block", p >= 30 ? "font-semibold" : "text-ink-dim")} style={p >= 30 ? { color: c } : undefined}>{fmtNum(Math.round(p), tag)}%</span>
+                <span className="block h-1 w-[62%] overflow-hidden rounded-full sm:hidden" style={{ background: tint(ACCENTS.info, 14) }}>
+                  <span className="block h-full rounded-full" style={{ width: `${p}%`, background: c }} />
+                </span>
               </div>
-              <div className="tnum mt-0.5 flex items-center gap-2 text-[12px] font-semibold leading-tight">
-                <span style={{ color: tempInk(days[hover].tmax) }}>↑{fmtTemp(days[hover].tmax, units, true, tag)}</span>
-                <span style={{ color: tempInk(days[hover].tmin) }}>↓{fmtTemp(days[hover].tmin, units, true, tag)}</span>
-              </div>
-              {days[hover].beyondSkill && <div className="mt-0.5 text-[10px] font-medium leading-tight text-ink-soft">{t("lr.ensemble")}</div>}
-            </motion.div>
-          )}
-        </AnimatePresence>
+            );
+          })}
+        </div>
       </div>
+      <div className="mt-3 flex items-center gap-2 text-[11px] text-ink-dim">
+        <span className="h-3 w-4 shrink-0 rounded-sm border border-dashed" style={{ borderColor: tint(BRAND, 60), background: `repeating-linear-gradient(135deg, ${tint(BRAND, 18)} 0 1px, transparent 1px 4px)` }} aria-hidden="true" />
+        {t("lr.skillHorizon").replace("{d}", fmtNum(lr.skillHorizonDay, tag))}
       </div>
-      {/* Die Tagesachse startet hinter der Y-Achse (36 px + 6 px Abstand), damit die
-          Datumsangaben unter ihren Balken stehen. */}
-      <div className="ms-[42px] mt-1.5 flex text-[10px] text-ink-dim">
-        {days.map((d, i) => (i % 3 === 0 ? <span key={d.date} className="tnum" style={{ flex: 3, minWidth: 0 }}>{fmtDay(d.date)}</span> : null))}
-      </div>
-      <div className="mt-1 text-[10px] text-ink-dim">{t("lr.skillHorizon").replace("{d}", fmtNum(lr.skillHorizonDay, tag))}</div>
     </GlassCard>
   );
 }
 
 /* ----------------------------- confidence cone ----------------------------- */
 
+/** Axis step for a temperature span: a handful of round gridlines, never a crowd. */
+const niceStep = (span: number) => (span <= 8 ? 2 : span <= 20 ? 5 : 10);
+
 function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperial"; t: T; tag: string }) {
   const reduce = useReducedMotion();
   const [hover, setHover] = useState<number | null>(null);
-  const W = 700;
-  const H = 200;
-  const PAD = 6;
+  const W = 1000;
+  const H = 240;
+  const PAD = 10;
   const cone = lr.cone;
+  const N = cone.length;
   const conv = (c: number) => (units === "imperial" ? c * 1.8 + 32 : c);
   const all = cone.flatMap((c) => [conv(c.p10), conv(c.p90)]);
-  const lo = Math.min(...all);
-  const hi = Math.max(...all);
-  const span = hi - lo || 1;
-  const x = (i: number) => PAD + (i / (cone.length - 1 || 1)) * (W - PAD * 2);
+  const step = niceStep(Math.max(...all) - Math.min(...all));
+  const lo = Math.floor(Math.min(...all) / step) * step;
+  const hi = Math.max(lo + step, Math.ceil(Math.max(...all) / step) * step);
+  const span = hi - lo;
+  const xFrac = (i: number) => (N > 1 ? i / (N - 1) : 0.5);
+  const x = (i: number) => xFrac(i) * W;
   const y = (v: number) => PAD + (1 - (v - lo) / span) * (H - PAD * 2);
+  const yPct = (v: number) => (y(v) / H) * 100;
+  const yTicks: number[] = [];
+  for (let v = lo; v <= hi + 1e-9; v += step) yTicks.push(v);
 
+  // The SVG stretches to the box (preserveAspectRatio="none", non-scaling strokes); every label,
+  // dot and gridline is HTML positioned by the same percentages, so nothing distorts on a phone.
   const bandPts = cone.map((c, i) => ({ i, lo: conv(c.p10), hi: conv(c.p90) }));
   const areaGen = d3area<{ i: number; lo: number; hi: number }>().x((d) => x(d.i)).y0((d) => y(d.lo)).y1((d) => y(d.hi)).curve(curveMonotoneX);
-  const lineGen = d3line<ConeDay>().x((_, i) => x(i)).y((c) => y(conv(c.p50))).curve(curveMonotoneX);
+  const lineOf = (k: "p10" | "p50" | "p90") => d3line<ConeDay>().x((_, i) => x(i)).y((c) => y(conv(c[k]))).curve(curveMonotoneX)(cone) ?? "";
   const bandPath = areaGen(bandPts) ?? "";
-  const medianPath = lineGen(cone) ?? "";
 
   const fmtDay = (iso: string) => dtf(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
-  // De-dup so a 1- or 2-day cone doesn't emit duplicate React keys / labels.
-  const ticks = [...new Set([0, Math.floor(cone.length / 2), cone.length - 1])];
-  const last = cone[cone.length - 1];
+  // Weekly date ticks plus the last day (a weekly tick too close to it is dropped).
+  const xTicks = [...new Set([0, 7, 14, 21, 28].filter((i) => i === 0 || i < N - 3).concat(N - 1))];
+  const skillIdx = lr.skillHorizonDay < N - 1 ? lr.skillHorizonDay : null;
+  const last = cone[N - 1];
   const ariaLabel =
-    `${t("lr.cone")}: P50 ${n0(conv(cone[0].p50), tag)}° → ${n0(conv(last.p50), tag)}°, ` +
-    `P10–P90 ${n0(conv(last.p10), tag)}–${n0(conv(last.p90), tag)}°, ⌀ ${t("lr.spread")} ${n0(lr.meanSpreadK, tag)} K`;
+    `${t("lr.cone")}: ${t("lr.likely")} ${n0(conv(cone[0].p50), tag)}° → ${n0(conv(last.p50), tag)}°, ` +
+    `${t("lr.range80")} ${n0(conv(last.p10), tag)}–${n0(conv(last.p90), tag)}°, ⌀ ${t("lr.spread")} ${n0(lr.meanSpreadK, tag)} K`;
+
+  // Week-by-week read-out of the cone: the real numbers behind the shape.
+  const avg = (a: number[]) => a.reduce((s, v) => s + v, 0) / a.length;
+  const gLo = Math.min(...cone.map((c) => c.p10));
+  const gHi = Math.max(...cone.map((c) => c.p90));
+  const gPct = (v: number) => ((v - gLo) / (gHi - gLo || 1)) * 100;
+  const weeks: Array<{ from: string; to: string; med: number; lo: number; hi: number; spread: number }> = [];
+  for (let s = 0; s < N; s += 7) {
+    const seg = cone.slice(s, s + 7);
+    weeks.push({
+      from: seg[0].date,
+      to: seg[seg.length - 1].date,
+      med: avg(seg.map((c) => c.p50)),
+      lo: Math.min(...seg.map((c) => c.p10)),
+      hi: Math.max(...seg.map((c) => c.p90)),
+      spread: avg(seg.map((c) => c.p90 - c.p10)),
+    });
+  }
+
+  const pick = (e: { clientX: number; currentTarget: Element }) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const frac = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    setHover(Math.round(frac * (N - 1)));
+  };
+  const chip = "tnum inline-flex items-center gap-1.5 rounded-full bg-veil px-2.5 py-1 text-[11px] font-medium text-ink-soft";
 
   return (
     <GlassCard edge="aurora" edgeColor={BRAND}>
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <CardLabel>{t("lr.cone")}</CardLabel>
-        <span className="tnum text-xs text-ink-dim">⌀ {t("lr.spread")} {n0(lr.meanSpreadK, tag)} K</span>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {lr.members > 0 && (
+            <span className={chip}>
+              <Layers className="size-3.5" style={{ color: BRAND }} aria-hidden="true" />
+              {t("lr.members").replace("{n}", fmtNum(lr.members, tag))}
+            </span>
+          )}
+          <span className={chip}>⌀ {t("lr.spread")} {n0(lr.meanSpreadK, tag)} K</span>
+        </div>
       </div>
       <p className="mt-1 text-[11px] text-ink-dim">{t("lr.coneCaption")}</p>
-      {/* Responsive: viewBox + width:100% + matching aspect-ratio scales the cone
-          proportionally instead of stretching it vertically on a narrow phone.
-          A crosshair scrub reveals the exact P10/P50/P90 + date for any lead day. */}
-      <div
-        className="relative mt-2 cursor-crosshair outline-none focus-visible:ring-2 focus-visible:ring-white/30"
-        style={{ touchAction: "pan-y" }}
-        role="img"
-        aria-label={ariaLabel}
-        tabIndex={0}
-        onPointerMove={(e) => {
-          const r = e.currentTarget.getBoundingClientRect();
-          const frac = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-          setHover(Math.round(frac * (cone.length - 1)));
-        }}
-        onPointerDown={(e) => {
-          const r = e.currentTarget.getBoundingClientRect();
-          const frac = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-          setHover(Math.round(frac * (cone.length - 1)));
-        }}
-        onPointerLeave={() => setHover(null)}
-        onBlur={() => setHover(null)}
-        onKeyDown={(e) => {
-          const last = cone.length - 1;
-          if (e.key === "ArrowRight" || e.key === "ArrowUp") { setHover((h) => Math.min(last, (h ?? -1) + 1)); e.preventDefault(); }
-          else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setHover((h) => Math.max(0, (h ?? cone.length) - 1)); e.preventDefault(); }
-          else if (e.key === "Home") { setHover(0); e.preventDefault(); }
-          else if (e.key === "End") { setHover(last); e.preventDefault(); }
-          else if (e.key === "Escape") setHover(null);
-        }}
-      >
-        <svg viewBox={`0 0 ${W} ${H}`} className="block w-full overflow-visible" style={{ aspectRatio: `${W} / ${H}` }} aria-hidden="true">
-          <defs>
-            <linearGradient id="coneFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={BRAND} stopOpacity="0.28" />
-              <stop offset="100%" stopColor={BRAND} stopOpacity="0.08" />
-            </linearGradient>
-          </defs>
-          <motion.path
-            d={bandPath}
-            fill="url(#coneFill)"
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.2, 0.8, 0.2, 1] }}
-          />
-          <motion.path
-            d={medianPath}
-            fill="none"
-            stroke={BRAND}
-            strokeWidth={2}
-            strokeLinecap="round"
-            style={{ filter: `drop-shadow(0 0 2px ${BRAND})` }}
-            initial={reduce ? false : { pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 1, ease: [0.2, 0.8, 0.2, 1] }}
-          />
-          {hover !== null && cone[hover] && (
-            <g>
-              <line x1={x(hover)} y1={0} x2={x(hover)} y2={H} stroke={BRAND} strokeOpacity={0.4} strokeWidth={1} />
-              <circle cx={x(hover)} cy={y(conv(cone[hover].p90))} r={2.5} fill={BRAND} fillOpacity={0.7} />
-              <circle cx={x(hover)} cy={y(conv(cone[hover].p10))} r={2.5} fill={BRAND} fillOpacity={0.7} />
-              <circle cx={x(hover)} cy={y(conv(cone[hover].p50))} r={3.5} fill={BRAND} stroke="#0b1220" strokeWidth={1.5} />
-            </g>
+      <div className="mt-4 flex items-stretch gap-1.5" dir="ltr">
+        <div className="relative h-52 w-9 shrink-0 sm:h-60" aria-hidden="true">
+          {yTicks.map((v) => (
+            <span key={v} className="tnum absolute end-0 -translate-y-1/2 text-[10px] leading-none text-ink-dim" style={{ top: `${yPct(v)}%` }}>
+              {n0(v, tag)}°
+            </span>
+          ))}
+        </div>
+        <div
+          className="relative h-52 flex-1 cursor-crosshair outline-none focus-visible:ring-2 focus-visible:ring-white/30 sm:h-60"
+          style={{ touchAction: "pan-y" }}
+          role="img"
+          aria-label={ariaLabel}
+          tabIndex={0}
+          onPointerMove={pick}
+          onPointerDown={pick}
+          onPointerLeave={() => setHover(null)}
+          onBlur={() => setHover(null)}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight" || e.key === "ArrowUp") { setHover((h) => Math.min(N - 1, (h ?? -1) + 1)); e.preventDefault(); }
+            else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setHover((h) => Math.max(0, (h ?? N) - 1)); e.preventDefault(); }
+            else if (e.key === "Home") { setHover(0); e.preventDefault(); }
+            else if (e.key === "End") { setHover(N - 1); e.preventDefault(); }
+            else if (e.key === "Escape") setHover(null);
+          }}
+        >
+          {yTicks.map((v) => (
+            <div key={v} className="pointer-events-none absolute inset-x-0 border-t border-veil-strong" style={{ top: `${yPct(v)}%` }} aria-hidden="true" />
+          ))}
+          {xTicks.slice(1, -1).map((i) => (
+            <div key={i} className="pointer-events-none absolute inset-y-0 border-l border-dashed border-veil-strong" style={{ left: `${xFrac(i) * 100}%` }} aria-hidden="true" />
+          ))}
+          {skillIdx != null && (
+            <>
+              <div className="pointer-events-none absolute inset-y-0 right-0" style={{ left: `${xFrac(skillIdx) * 100}%`, background: `linear-gradient(90deg, ${tint(BRAND, 8)}, transparent 70%)` }} aria-hidden="true" />
+              <div className="pointer-events-none absolute inset-y-0 border-l-2 border-dashed" style={{ left: `${xFrac(skillIdx) * 100}%`, borderColor: tint(BRAND, 55) }} aria-hidden="true" />
+            </>
           )}
-        </svg>
-        <AnimatePresence>
+          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible" aria-hidden="true">
+            <defs>
+              <linearGradient id="coneFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={BRAND} stopOpacity="0.32" />
+                <stop offset="100%" stopColor={BRAND} stopOpacity="0.1" />
+              </linearGradient>
+            </defs>
+            <motion.g initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.7, delay: 0.1, ease: EASE }}>
+              <path d={bandPath} fill="url(#coneFill)" />
+              <path d={lineOf("p90")} fill="none" stroke={BRAND} strokeOpacity={0.4} strokeWidth={1} vectorEffect="non-scaling-stroke" />
+              <path d={lineOf("p10")} fill="none" stroke={BRAND} strokeOpacity={0.4} strokeWidth={1} vectorEffect="non-scaling-stroke" />
+              <path d={lineOf("p50")} fill="none" stroke={BRAND} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+            </motion.g>
+          </svg>
+          {/* End value: where the most likely temperature lands on the last day. */}
+          <span
+            className="tnum pointer-events-none absolute right-0 -translate-y-1/2 rounded-full px-1.5 py-0.5 text-[10px] font-semibold text-white shadow-sm"
+            style={{ top: `${yPct(conv(last.p50))}%`, background: BRAND }}
+            aria-hidden="true"
+          >
+            {n0(conv(last.p50), tag)}°
+          </span>
           {hover !== null && cone[hover] && (
-            <motion.div
-              key="cone-tip"
-              className={cn(TOOLTIP_BOX, "top-0 -translate-x-1/2")}
-              style={{ left: `${Math.max(14, Math.min(86, (hover / (cone.length - 1 || 1)) * 100))}%` }}
-              initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.14, ease: [0.2, 0.8, 0.2, 1] }}
+            <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+              <div className="absolute inset-y-0 w-px" style={{ left: `${xFrac(hover) * 100}%`, background: tint(BRAND, 50) }} />
+              {(["p90", "p10"] as const).map((k) => (
+                <span key={k} className="absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ left: `${xFrac(hover) * 100}%`, top: `${yPct(conv(cone[hover][k]))}%`, background: BRAND, opacity: 0.7 }} />
+              ))}
+              <span className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow" style={{ left: `${xFrac(hover) * 100}%`, top: `${yPct(conv(cone[hover].p50))}%`, background: BRAND }} />
+            </div>
+          )}
+          <AnimatePresence>
+            {hover !== null && cone[hover] && (
+              <motion.div
+                key="cone-tip"
+                className={cn(TOOLTIP_BOX, "top-0 -translate-x-1/2")}
+                style={{ left: `${Math.max(14, Math.min(86, xFrac(hover) * 100))}%` }}
+                initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.14, ease: EASE }}
+              >
+                {(() => {
+                  const c = cone[hover];
+                  const dd = conv(c.p50) - conv(cone[0].p50);
+                  return (
+                    <TooltipCard
+                      content={{
+                        label: fmtDay(c.date),
+                        value: `${n0(conv(c.p50), tag)}°`,
+                        sub: `${t("lr.range80")}: ${n0(conv(c.p10), tag)}–${n0(conv(c.p90), tag)}°`,
+                        delta: hover > 0 ? `${dd >= 0 ? "+" : ""}${n0(dd, tag)}° ${t("lr.vsDay")} ${fmtDay(cone[0].date)}` : undefined,
+                        deltaColor: dd >= 0 ? tempColor(28) : tempColor(0),
+                        accent: tempColor(c.p50),
+                      }}
+                    />
+                  );
+                })()}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+      <div className="mt-1.5 flex gap-1.5" dir="ltr">
+        <div className="w-9 shrink-0" />
+        <div className="relative h-4 flex-1 text-[10px] text-ink-dim">
+          {xTicks.map((i, k) => (
+            <span
+              key={i}
+              // On a phone a week is ~60 px, narrower than a date label: keep the first, day 14 and the last.
+              className={cn("tnum absolute whitespace-nowrap", k === 0 ? "" : k === xTicks.length - 1 ? "-translate-x-full" : "-translate-x-1/2", k > 0 && k < xTicks.length - 1 && i !== 14 && "max-sm:hidden")}
+              style={{ left: `${xFrac(i) * 100}%` }}
             >
-              {(() => {
-                const dd = conv(cone[hover].p50) - conv(cone[0].p50);
-                return (
-                  <TooltipCard
-                    content={{
-                      label: fmtDay(cone[hover].date),
-                      value: `${n0(conv(cone[hover].p50), tag)}°`,
-                      sub: `${n0(conv(cone[hover].p10), tag)}–${n0(conv(cone[hover].p90), tag)}° · ${t("lr.spread")} ${n0(cone[hover].p90 - cone[hover].p10, tag)} K`,
-                      delta: hover > 0 ? `${dd >= 0 ? "+" : ""}${n0(dd, tag)}° ${t("lr.vsDay")} ${fmtDay(cone[0].date)}` : undefined,
-                      deltaColor: dd >= 0 ? tempColor(28) : tempColor(0),
-                      accent: tempColor(cone[hover].p50),
-                    }}
-                  />
-                );
-              })()}
-            </motion.div>
-          )}
-        </AnimatePresence>
+              {fmtDay(cone[i].date)}
+            </span>
+          ))}
+        </div>
       </div>
-      <div className="mt-1 flex justify-between text-[10px] text-ink-dim">
-        {ticks.map((i) => (
-          <span key={i} className="tnum">{fmtDay(cone[i].date)}</span>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-ink-soft">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-[3px] w-4 rounded-full" style={{ background: BRAND }} aria-hidden="true" />
+          {t("lr.likely")} <span className="text-ink-dim">(P50)</span>
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-2.5 w-4 rounded-sm" style={{ background: tint(BRAND, 27), boxShadow: `inset 0 0 0 1px ${tint(BRAND, 40)}` }} aria-hidden="true" />
+          {t("lr.range80")} <span className="text-ink-dim">(P10–P90)</span>
+        </span>
+        {skillIdx != null && (
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-3 border-l-2 border-dashed" style={{ borderColor: tint(BRAND, 55) }} aria-hidden="true" />
+            {t("lr.skillHorizon").replace("{d}", fmtNum(lr.skillHorizonDay, tag))}
+          </span>
+        )}
+      </div>
+      <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+        {weeks.map((w) => (
+          <div key={w.from} className="metric-tile px-3 py-2.5">
+            <div className="tnum truncate text-[10px] font-medium text-ink-dim">{fmtDay(w.from)} – {fmtDay(w.to)}</div>
+            <div className="mt-1 flex items-baseline gap-1.5" title={t("lr.likely")}>
+              <span className="tnum text-xl font-semibold leading-tight" style={{ color: tempInk(w.med) }}>{fmtTemp(w.med, units, true, tag)}</span>
+              <span className="text-[10px] font-medium text-ink-dim">P50</span>
+            </div>
+            <div className="relative mt-2 h-1.5 rounded-full" style={{ background: tint(BRAND, 10) }} dir="ltr" aria-hidden="true">
+              <div className="absolute inset-y-0 rounded-full" style={{ left: `${gPct(w.lo)}%`, right: `${100 - gPct(w.hi)}%`, background: `linear-gradient(90deg, ${tempColor(w.lo)}, ${tempColor(w.hi)})` }} />
+              <span className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-sm" style={{ left: `${gPct(w.med)}%`, background: tempColor(w.med) }} />
+            </div>
+            <div className="tnum mt-1.5 text-[10px] text-ink-soft" title={t("lr.range80")}>
+              <span dir="ltr">{fmtTemp(w.lo, units, true, tag)}–{fmtTemp(w.hi, units, true, tag)}</span>
+              <span className="text-ink-dim"> · {t("lr.spread")} {n0(w.spread, tag)} K</span>
+            </div>
+          </div>
         ))}
-      </div>
-      <div className="mt-1 flex items-center gap-3 text-[10px] text-ink-dim">
-        <span className="inline-flex items-center gap-1"><span className="h-0.5 w-3" style={{ background: BRAND }} /> P50</span>
-        <span className="inline-flex items-center gap-1"><span className="size-2 rounded-sm" style={{ background: `${tint(BRAND, 27)}` }} /> P10–P90</span>
       </div>
     </GlassCard>
   );

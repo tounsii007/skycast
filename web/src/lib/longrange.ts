@@ -83,6 +83,7 @@ export interface Longrange {
   skillHorizonDay: number;
   confidence: number; // 0..1 mean ensemble agreement over the cone
   meanSpreadK: number;
+  members: number; // ensemble member count behind the cone (0 without an ensemble)
   trend16: number; // °C: recent-half − earlier-half of the 16-day mean temp
 }
 
@@ -143,6 +144,7 @@ export function mapLongrange(forecastRaw: LrForecastResponse, ensembleRaw: LrEns
   let precipProb: number[] = [];
   let confidence = 0;
   let meanSpreadK = 0;
+  let members = 0;
   if (ensembleRaw?.daily) {
     const ed = ensembleRaw.daily as Record<string, unknown>;
     const eTimes = (ed.time as string[] | undefined) ?? [];
@@ -153,12 +155,22 @@ export function mapLongrange(forecastRaw: LrForecastResponse, ensembleRaw: LrEns
       const meanPerDay: number[][] = eTimes.map((_, d) =>
         maxM.map((s, m) => (s[d] + (minM[m]?.[d] ?? s[d])) / 2).filter((v) => Number.isFinite(v)),
       );
-      const q = ensembleQuantiles(meanPerDay);
+      // Members are ragged, and a whole model can end long before the requested window: icon_seamless
+      // reported to day 7 of 35 (14.09.2026) and every later day came back empty. quantile() of
+      // nothing is 0, so the cone drew a flat 0 °C line for four weeks, and those zero-width days
+      // pulled the mean spread to 0 K and the confidence to "97 · high". The cone now ENDS at the
+      // first day on which fewer than half the members (at least 3) still report.
+      const need = Math.max(3, Math.ceil(maxM.length / 2));
+      const cut = meanPerDay.findIndex((vals) => vals.length < need);
+      const len = cut < 0 ? meanPerDay.length : cut;
+      const q = ensembleQuantiles(meanPerDay.slice(0, len));
       cone = q.map((qq, d) => ({ date: String(eTimes[d]), p10: qq.p10, p50: qq.p50, p90: qq.p90 }));
-      precipProb = ensembleProbPrecip(precM.length ? eTimes.map((_, d) => precM.map((s) => s[d])) : [], 0.2);
-      const spreads = q.map(spreadK);
-      meanSpreadK = round1(half(spreads));
-      confidence = confidenceScore(meanSpreadK);
+      precipProb = ensembleProbPrecip(precM.length ? eTimes.slice(0, len).map((_, d) => precM.map((s) => s[d])) : [], 0.2);
+      if (q.length) {
+        members = maxM.length;
+        meanSpreadK = round1(half(q.map(spreadK)));
+        confidence = confidenceScore(meanSpreadK);
+      }
     }
   }
 
@@ -172,6 +184,7 @@ export function mapLongrange(forecastRaw: LrForecastResponse, ensembleRaw: LrEns
     skillHorizonDay: SKILL_HORIZON_DAY,
     confidence,
     meanSpreadK,
+    members,
     trend16,
   };
 }
