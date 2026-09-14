@@ -71,6 +71,19 @@ describe("ssrFetch — upstream hardening", () => {
     expect(res.status).toBe(200);
   });
 
+  it("gives an optional pull its own breaker bucket via breakerKey (travel vs climate brief)", async () => {
+    const fetchMock = vi.fn(R429);
+    vi.stubGlobal("fetch", fetchMock);
+    const travel = "http://api:8080/api/v1/om/archive?daily=wind_speed_10m_max";
+    for (let i = 0; i < 5; i++) await ssrFetch(travel, { breakerKey: "travel" });
+    // The travel bucket is open…
+    await expect(ssrFetch(travel, { breakerKey: "travel" })).rejects.toBeInstanceOf(UpstreamUnavailableError);
+    // …but the plain /archive bucket the climate brief uses never saw those failures.
+    fetchMock.mockImplementation(OK);
+    const res = await ssrFetch("http://api:8080/api/v1/om/archive?daily=temperature_2m_mean");
+    expect(res.status).toBe(200);
+  });
+
   it("records a network throw as a failure and rethrows it", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => { throw new DOMException("timed out", "TimeoutError"); }));
     await expect(ssrFetch("https://api.open-meteo.com/v1/forecast?t=1")).rejects.toBeTruthy();

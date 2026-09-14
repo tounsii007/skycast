@@ -82,6 +82,14 @@ skycast:
     # hung provider can't tie up a pooled connection indefinitely. Kept tighter than the old 12s.
     connect-timeout: 5s
     socket-timeout: 10s
+    # The ERA5 archive host (customer-archive-api / archive-api) only. Its tail latency is far above
+    # every other route: 14.09.2026, 00:00–07:00 UTC, 44 of its logged successes took >= 9 s and 166
+    # calls died at the 10 s above; a probe from the VPS took 3.5 / 7.3 / 17 s for the best-time
+    # travel fields where the free host took 1–2.3 s. Its ranges are immutable and persisted in the
+    # Postgres L2, so a pull that finishes after the web page gave up (SSR budget 6 s) still fills the
+    # cache for good, whereas a timeout is repeated on every later visit. The per-route cap above
+    # (max-per-route) bounds how many of these slow calls can ever hold connections at once.
+    archive-socket-timeout: 30s
   # Per-cache freshness: geocode is effectively immutable, forecast/air change slowly, radar fast.
   # geocode-empty is a short-TTL NEGATIVE cache: an empty result (typo / not-yet-indexed place)
   # is held only briefly so a retry-storm is absorbed but a corrected query isn't pinned for 24h.
@@ -176,6 +184,21 @@ resilience4j:
   circuitbreaker:
     instances:
       open-meteo:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 3
+        register-health-indicator: true
+        record-exceptions:
+          - org.springframework.web.client.ResourceAccessException
+          - org.springframework.web.client.HttpServerErrorException
+          - com.weathervio.api.exception.UpstreamException
+      # ERA5 archive only (UpstreamProxyService.fetchArchive). Same thresholds as open-meteo, but its
+      # own window: the archive host's timeouts and 502 pages must never open the breaker every
+      # forecast on the site goes through. No retry on this path (see fetchArchive).
+      open-meteo-archive:
         sliding-window-type: COUNT_BASED
         sliding-window-size: 20
         minimum-number-of-calls: 10

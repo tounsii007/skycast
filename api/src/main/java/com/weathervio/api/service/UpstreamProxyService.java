@@ -121,15 +121,21 @@ public class UpstreamProxyService {
      * across ALL frontend replicas and survives frontend redeploys — the frontend's own in-memory
      * brief cache is per-replica and lost on restart, which is why a cold archive pull (~5–6 s each)
      * was showing up on every deploy. Keyed by the raw query; only 2xx bodies are cached (a 429/5xx
-     * must not be pinned). Same resilience wrappers as {@link #fetch}. */
+     * must not be pinned). Its own breaker and no retry — see the note on {@link #fetchArchive}. */
     /** An archive end_date older than this is treated as immutable ERA5 (safe to persist forever). */
     private static final long IMMUTABLE_BEFORE_DAYS = 30;
     private static final Pattern END_DATE = Pattern.compile("(?:^|&)end_date=(\\d{4}-\\d{2}-\\d{2})");
 
+    /** The archive's OWN breaker (application.yml). Every other Open-Meteo call shares "open-meteo";
+     *  the archive host fails in its own way — measured 14.09.2026: 10-s read timeouts from its tail
+     *  latency and instant nginx 502 pages, neither of which the forecast host shows — so a bad hour
+     *  on the archive must never open the breaker the site's forecasts run through. Deliberately NO
+     *  {@code @Retry}: a ten-year pull that timed out is not re-sent (it would only hold a pooled
+     *  connection for another full budget), and an upstream 502 is forwarded as a status, which the
+     *  retry never sees anyway. The web caller negative-caches the place instead. */
     @Cacheable(cacheNames = "om-archive", key = "#query == null ? '' : #query",
             unless = "#result == null || !#result.getStatusCode().is2xxSuccessful()")
-    @Retry(name = "upstream")
-    @CircuitBreaker(name = "open-meteo")
+    @CircuitBreaker(name = "open-meteo-archive")
     public ResponseEntity<String> fetchArchive(String query) {
         // #3 two-level cache: Caffeine L1 (this @Cacheable) → durable Postgres L2 → Open-Meteo. Only
         // IMMUTABLE ranges (end_date well in the past) are persisted; recent/incomplete ranges keep the

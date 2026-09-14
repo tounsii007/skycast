@@ -39,6 +39,8 @@ class WeathervioPropertiesBindingTest {
         // Explicit, externalized upstream timeouts (no magic constants in HttpClientConfig).
         assertThat(p.httpPool().connectTimeout()).isEqualTo(Duration.ofSeconds(5));
         assertThat(p.httpPool().socketTimeout()).isEqualTo(Duration.ofSeconds(10));
+        // The ERA5 archive host alone gets a longer read budget (immutable, persisted bodies).
+        assertThat(p.httpPool().archiveSocketTimeout()).isEqualTo(Duration.ofSeconds(30));
 
         // Geocoding is effectively immutable -> long TTL; radar is fast-moving -> short TTL.
         assertThat(p.cache().geocode().ttl()).isEqualTo(Duration.ofHours(24));

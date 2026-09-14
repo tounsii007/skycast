@@ -32,7 +32,10 @@ public record WeathervioProperties(
             Duration idleEvict,
             Duration leaseTimeout,
             Duration connectTimeout,
-            Duration socketTimeout
+            Duration socketTimeout,
+            /** Socket timeout for the ERA5 archive host only (longer: its bodies are immutable and
+             *  persisted, so a slow success is worth waiting for). Null → {@code socketTimeout}. */
+            Duration archiveSocketTimeout
     ) {}
 
     /** Per-cache TTLs and sizes — different upstreams change at very different rates. */

@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
-// The travel pull shares the Java tier's single `open-meteo` circuit breaker with every forecast on
-// the site. These tests pin the two brakes that keep an optional pull from tripping it: a per-replica
-// concurrency cap that SKIPS instead of queueing, and a negative cache after a failure.
+// The travel pull is optional; the climate brief on the same page calls the same /archive endpoint
+// and is not. These tests pin the brakes that keep the optional pull from hurting it: a per-replica
+// concurrency cap that SKIPS instead of queueing, a negative cache after a failure, and an ssrFetch
+// breaker bucket of its own.
 const kv = new Map<string, unknown>();
 vi.mock("@/lib/server/kv-cache", () => ({
   cacheGet: vi.fn(async (k: string) => (kv.has(k) ? kv.get(k) : null)),
@@ -46,6 +47,14 @@ describe("travel normals — load shedding", () => {
     expect(ssrFetch).toHaveBeenCalledTimes(1);
     expect(await loadTravelNormals(1.5, 2.5, 2026)).toBeNull();
     expect(ssrFetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("fetches through its own breaker bucket, never the climate brief's plain /archive one", async () => {
+    const { loadTravelNormals, TRAVEL_BREAKER } = await import("./travel-normals");
+    ssrFetch.mockResolvedValue(okRes());
+    expect(await loadTravelNormals(7.5, 8.5, 2026)).not.toBeNull();
+    expect(ssrFetch).toHaveBeenCalledTimes(1);
+    expect(ssrFetch.mock.calls[0][1]).toMatchObject({ breakerKey: TRAVEL_BREAKER });
   });
 
   it("negative-caches a thrown fetch (timeout) the same way", async () => {

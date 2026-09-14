@@ -154,6 +154,10 @@ export interface SsrFetchOpts {
   accept?: string;
   /** Extra request headers (e.g. MET Norway's required user-agent), merged over accept. */
   headers?: Record<string, string>;
+  /** Own breaker bucket for an OPTIONAL pull that shares its endpoint with a required one — the
+   *  best-time travel normals and the climate brief both end in /archive, so without this a run of
+   *  failed travel pulls would open the breaker the page's temperatures and rainfall depend on. */
+  breakerKey?: string;
 }
 
 /**
@@ -164,7 +168,7 @@ export interface SsrFetchOpts {
  * `revalidate`; a cache HIT still counts against concurrency only for the brief resolve.
  */
 export async function ssrFetch(url: string, opts: SsrFetchOpts = {}): Promise<Response> {
-  const key = endpointKey(url);
+  const key = opts.breakerKey ? `${endpointKey(url)}#${opts.breakerKey}` : endpointKey(url);
   if (breakerOpen(key)) throw new UpstreamUnavailableError(key, "circuit_open");
 
   const timeoutMs = opts.timeoutMs ?? SSR_UPSTREAM_TIMEOUT_MS;

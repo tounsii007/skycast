@@ -10,6 +10,8 @@ import com.weathervio.api.observability.UpstreamLatencyInterceptor;
 import org.apache.hc.core5.util.TimeValue;
 import org.apache.hc.core5.util.Timeout;
 import org.springframework.boot.web.client.RestClientCustomizer;
+
+import java.time.Duration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpHeaders;
@@ -37,10 +39,10 @@ public class HttpClientConfig {
                 .setMaxConnPerRoute(pool.maxPerRoute())
                 // Explicit, externalized connect + socket(read) timeouts so a hung provider can't
                 // pin a pooled connection indefinitely. No magic constants — both come from config.
-                .setDefaultConnectionConfig(ConnectionConfig.custom()
-                        .setConnectTimeout(Timeout.of(pool.connectTimeout()))
-                        .setSocketTimeout(Timeout.of(pool.socketTimeout()))
-                        .build())
+                // Resolved per route (= per upstream host): the ERA5 archive host gets its own, longer
+                // socket budget, every other host keeps socket-timeout. See application.yml.
+                .setConnectionConfigResolver(route -> connectionConfig(pool,
+                        socketTimeoutFor(route.getTargetHost().getHostName(), pool)))
                 .build();
 
         RequestConfig requestConfig = RequestConfig.custom()
@@ -63,5 +65,19 @@ public class HttpClientConfig {
                 .requestFactory(factory)
                 .requestInterceptor(latencyInterceptor)
                 .defaultHeader(HttpHeaders.USER_AGENT, props.userAgent());
+    }
+
+    private static ConnectionConfig connectionConfig(WeathervioProperties.HttpPool pool, Duration socketTimeout) {
+        return ConnectionConfig.custom()
+                .setConnectTimeout(Timeout.of(pool.connectTimeout()))
+                .setSocketTimeout(Timeout.of(socketTimeout))
+                .build();
+    }
+
+    /** Socket (read) timeout for one upstream host: the ERA5 archive host (customer-archive-api or
+     *  archive-api) gets {@code archive-socket-timeout} when set, every other host socket-timeout. */
+    static Duration socketTimeoutFor(String host, WeathervioProperties.HttpPool pool) {
+        boolean archive = host != null && host.endsWith("archive-api.open-meteo.com");
+        return archive && pool.archiveSocketTimeout() != null ? pool.archiveSocketTimeout() : pool.socketTimeout();
     }
 }

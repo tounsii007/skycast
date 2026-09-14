@@ -1,10 +1,18 @@
 package com.weathervio.api.service;
 
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import io.github.resilience4j.retry.annotation.Retry;
 import org.junit.jupiter.api.Test;
+import org.springframework.boot.env.YamlPropertySourceLoader;
+import org.springframework.core.env.PropertySource;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
+
+import java.lang.reflect.Method;
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
@@ -79,5 +87,35 @@ class UpstreamProxyServiceTest {
         assertThat(res.getStatusCode().value()).isEqualTo(400);
         assertThat(res.getBody()).contains("reserved_parameter");
         server.verify();
+    }
+
+    /**
+     * The ERA5 archive must not share the breaker every forecast goes through: its read timeouts and
+     * nginx 502 pages (measured 14.09.2026) are its own. Pinned on the annotations, because a stray
+     * copy-paste back to "open-meteo" would compile and pass every behavioural test.
+     */
+    @Test
+    void archiveRunsOnItsOwnBreakerWithoutRetry() throws Exception {
+        Method archive = UpstreamProxyService.class.getMethod("fetchArchive", String.class);
+        assertThat(archive.getAnnotation(CircuitBreaker.class).name()).isEqualTo("open-meteo-archive");
+        assertThat(archive.getAnnotation(Retry.class)).isNull();
+
+        Method forecast = UpstreamProxyService.class.getMethod("fetchForecastPass", String.class);
+        assertThat(forecast.getAnnotation(CircuitBreaker.class).name()).isEqualTo("open-meteo");
+    }
+
+    /** Without a yml instance resilience4j would silently fall back to its defaults (100-call window,
+     *  60 s open) — declare it explicitly, with the same thresholds as the shared breaker. */
+    @Test
+    void archiveBreakerIsConfiguredLikeTheSharedOne() throws Exception {
+        List<PropertySource<?>> yml = new YamlPropertySourceLoader()
+                .load("application", new ClassPathResource("application.yml"));
+        String base = "resilience4j.circuitbreaker.instances.";
+        for (String key : List.of("sliding-window-size", "minimum-number-of-calls",
+                "failure-rate-threshold", "wait-duration-in-open-state")) {
+            Object archive = yml.get(0).getProperty(base + "open-meteo-archive." + key);
+            assertThat(archive).as(key).isNotNull();
+            assertThat(archive).as(key).hasToString(String.valueOf(yml.get(0).getProperty(base + "open-meteo." + key)));
+        }
     }
 }
