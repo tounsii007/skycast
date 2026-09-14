@@ -27,9 +27,10 @@ const systemDark = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches;
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  // SSR rendert mit der Vorgabe HELL (seit 03.09.2026, siehe lib/theme.ts); auf dem Client
-  // wird die gespeicherte Praeferenz SYNCHRON gelesen — sonst wuerde ein Klick in den ersten
-  // Frames nach dem Laden gegen den veralteten Startwert kippen. Frueher stand hier "dark".
+  // SSR rendert mit der Vorgabe `system` (seit 14.09.2026, siehe lib/theme.ts) — auf dem Server
+  // ohne Systemwissen, also hell, wie der SSR-Stempel in RootDocument. Auf dem Client wird die
+  // gespeicherte Praeferenz SYNCHRON gelesen — sonst wuerde ein Klick in den ersten Frames nach
+  // dem Laden gegen den veralteten Startwert kippen.
   // on the client the stored preference is
   // read SYNCHRONOUSLY in the initializer — otherwise a click that lands in
   // the first frames after load would toggle off the stale "dark" default and
@@ -38,7 +39,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   // mount-guards its icon, so the server/client state difference never
   // reaches SSR markup.)
   const [theme, setThemeState] = useState<ThemePreference>(() =>
-    typeof window === "undefined" ? "light" : readStoredTheme(window.localStorage),
+    typeof window === "undefined" ? "system" : readStoredTheme(window.localStorage),
   );
   // Auf dem Server `false`, nicht `true`: der SSR-Baum muss dieselbe Vorgabe tragen wie
   // RootDocument und das No-Flash-Skript, sonst rechnet der Provider im ersten Frame gegen ein
@@ -73,7 +74,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   const toggleTheme = useCallback(() => {
     setThemeState((prev) => {
-      const next: ThemePreference = resolveTheme(prev, systemDark()) === "dark" ? "light" : "dark";
+      const sysDark = systemDark();
+      const target: ResolvedTheme = resolveTheme(prev, sysDark) === "dark" ? "light" : "dark";
+      // Wer mit dem Klick wieder beim Systemzustand ankommt, will nichts uebersteuern: dann wird
+      // `system` gespeichert, und die App folgt dem Geraet wieder automatisch. Sonst bliebe nach
+      // einmal hin und zurueck eine feste Wahl haengen, die den Dunkelmodus des Systems ignoriert.
+      const next: ThemePreference = target === (sysDark ? "dark" : "light") ? "system" : target;
       try {
         window.localStorage.setItem(THEME_STORAGE_KEY, next);
       } catch {

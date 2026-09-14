@@ -37,17 +37,20 @@ test.describe("theme preference", () => {
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   });
 
-  test("ohne gespeicherte Wahl ist der erste Anstrich HELL", async ({ page }) => {
-    // Der Kern der Aenderung vom 03.09.2026, und der einzige Test, der ihn am LAUFENDEN
-    // Server prueft: kein localStorage-Eintrag, trotzdem hell.
-    await seedApp(page);
-    await mockWeatherApis(page);
-    await page.goto("/");
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-    await expect
-      .poll(async () => page.evaluate(() => localStorage.getItem("weathervio.theme")))
-      .toBeNull();
-  });
+  // Betreiberentscheidung 14.09.2026: ohne gespeicherte Wahl folgt der erste Anstrich dem
+  // Dunkelmodus des Geraets. Der einzige Test, der das am LAUFENDEN Server prueft.
+  for (const scheme of ["light", "dark"] as const) {
+    test(`ohne gespeicherte Wahl folgt der erste Anstrich dem System (${scheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme });
+      await seedApp(page);
+      await mockWeatherApis(page);
+      await page.goto("/");
+      await expect(page.locator("html")).toHaveAttribute("data-theme", scheme);
+      await expect
+        .poll(async () => page.evaluate(() => localStorage.getItem("weathervio.theme")))
+        .toBeNull();
+    });
+  }
 
   test("a seeded light preference paints light on first load", async ({ page }) => {
     await seedApp(page, { theme: "light" });

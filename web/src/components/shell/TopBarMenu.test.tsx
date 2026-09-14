@@ -79,13 +79,35 @@ describe("TopBarMenu — ein Menü für die ganze Kopfleiste", () => {
   });
 
   // ── Übernommen aus dem früheren ThemeToggle-Test ──────────────────────────────────
-  // Betreiberentscheidung 03.09.2026: ohne gespeicherte Wahl startet die Seite HELL. Vorher war
-  // der Markenwert dunkel — dieser Test hat die alte Vorgabe festgenagelt und musste mitwandern.
-  it("startet ohne gespeicherte Wahl auf HELL und stempelt data-theme + theme-color", async () => {
+  // Betreiberentscheidung 14.09.2026: ohne gespeicherte Wahl folgt die Seite dem Dunkelmodus des
+  // Geraets (vorher, seit 03.09.2026, immer hell). jsdom meldet ein helles System.
+  it("startet ohne gespeicherte Wahl im Systemzustand (hier hell) und stempelt data-theme + theme-color", async () => {
     const c = wrap();
     await openMenu(c);
     expect(document.documentElement.dataset.theme).toBe("light");
     expect(document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.content).toBe(THEME_COLORS.light);
+  });
+
+  it("folgt ohne gespeicherte Wahl einem DUNKLEN System", async () => {
+    const orig = window.matchMedia;
+    window.matchMedia = ((q: string) => ({
+      matches: q.includes("dark"),
+      media: q,
+      onchange: null,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+      dispatchEvent: () => false,
+    })) as unknown as typeof window.matchMedia;
+    try {
+      const c = wrap();
+      await openMenu(c);
+      expect(document.documentElement.dataset.theme).toBe("dark");
+      expect(document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.content).toBe(THEME_COLORS.dark);
+    } finally {
+      window.matchMedia = orig;
+    }
   });
 
   it("schaltet auf dunkel und wieder zurueck: DOM-Attribut, Meta-Farbe, Speicher und ARIA ziehen mit", async () => {
@@ -105,7 +127,8 @@ describe("TopBarMenu — ein Menü für die ganze Kopfleiste", () => {
       fireEvent.click(themeRow);
     });
     expect(document.documentElement.dataset.theme).toBe("light");
-    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("light");
+    // Zurueck beim Systemzustand (hell) → wieder automatisch, keine feste Wahl mehr.
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("system");
   });
 
   // Die Gegenprobe zur neuen Vorgabe: eine gespeicherte DUNKEL-Wahl muss sie schlagen, sonst

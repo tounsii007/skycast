@@ -89,16 +89,17 @@ export function RootDocument({
     <html
       lang={lang}
       dir={dir}
-      // Die Vorgabe steht SCHON IM SSR-MARKUP, nicht erst im No-Flash-Skript (03.09.2026).
+      // Rueckfall im SSR-Markup fuer Besucher, bei denen das No-Flash-Skript nicht laeuft.
       //
       // Die CSS ist dark-first: die dunklen Werte stehen auf `:root`, hell ist die
-      // Ueberschreibung unter html[data-theme="light"]. Ohne dieses Attribut sieht also jeder
-      // dunkel, bei dem das Skript nicht laeuft — abgeschaltetes JavaScript, ein CSP-Fehler,
-      // ein Textbrowser. Das waere genau das Gegenteil der Vorgabe, und zwar still.
+      // Ueberschreibung unter html[data-theme="light"]. Ohne dieses Attribut saehe jeder dunkel,
+      // bei dem das Skript nicht laeuft — abgeschaltetes JavaScript, ein CSP-Fehler, ein
+      // Textbrowser. Der Server kennt den Systemzustand nicht, also hell.
       //
-      // Das Skript weiter unten korrigiert es auf "dark", wenn der Besucher das gespeichert hat;
-      // es laeuft im <head> und damit vor dem ersten Anstrich. `suppressHydrationWarning` deckt
-      // die Abweichung ab, die dabei zwischen Server- und Client-Markup entsteht.
+      // Das Skript weiter unten setzt den echten Wert: seit 14.09.2026 folgt es ohne gespeicherte
+      // Wahl dem Dunkelmodus des Geraets (lib/theme.ts). Es laeuft im <head> und damit vor dem
+      // ersten Anstrich. `suppressHydrationWarning` deckt die Abweichung ab, die dabei zwischen
+      // Server- und Client-Markup entsteht.
       data-theme="light"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
