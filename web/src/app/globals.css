@@ -824,6 +824,24 @@ html[data-theme="light"] .wx-wind {
 @utility eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.1em;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* ---------- Kicker labels in narrow tiles ----------
+   Small uppercase + tracked labels sit in tiles as narrow as 67 px on a phone, and long compounds
+   ran out of them — measured 15.09.2026: REGENWAHRSCHEINLICHKEIT 150 px in 129 (event stats),
+   WINDGESCHWINDIGKEIT 124 in 67 (surf spot), AUSRICHTUNG 75 in 69 (solar). They may now hyphenate
+   (the page's <html lang> picks the dictionary) and, failing that, break. `break-word`, NOT
+   `anywhere`: it only acts on a word that would otherwise overflow and leaves the min-content size
+   of flex/grid items alone, so no label that fits today changes. */
+@layer utilities {
+  .uppercase.tracking-wide,
+  .uppercase.tracking-wider,
+  .uppercase.tracking-widest {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
 }
 
 /* ---------- On-glass small-text scrim ----------
@@ -1227,6 +1245,11 @@ button:is(.chip, .chip-icon, .chip-lead):focus-visible {
 @media (max-width: 39.9375rem) {
   .dense-cols > :nth-child(even) .col-val {
     visibility: hidden;
+  }
+  /* 16 columns × a 6 px gap left 14 px per column on a 375 px phone, and a weekday like "Mi" is
+     wider: the Everest row still ran 3 px out (15.09.2026). A 4 px gap gives each column ~16 px. */
+  .dense-cols {
+    column-gap: 0.25rem;
   }
 }
 

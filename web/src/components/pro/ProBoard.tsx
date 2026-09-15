@@ -436,7 +436,7 @@ export function ProBoard() {
             </span>
             <span className="text-xs text-ink-dim">{t("pro.aviation.category")}</span>
           </div>
-          <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs text-ink-dim">
+          <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs text-ink-dim hyphens-auto [overflow-wrap:break-word]">
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(visibility), tag)} {distLabel}</div>{t("pro.aviation.visibility")}</div>
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(aviation.windSpeed, units, tag)} {compass(aviation.windDir)}</div>{t("pro.aviation.wind")}</div>
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(aviation.cloudCover, tag)}%</div>{t("pro.aviation.cloud")}</div>
@@ -590,7 +590,7 @@ export function ProBoard() {
             <Pill ok={!agri.frostRisk} okText={t("pro.agri.noFrost")} badText={`${t("pro.agri.frostRisk")} · ${fmtNum(Math.round(agri.minTonight), tag)}°`} />
             <Pill ok={agri.sprayOk} okText={t("pro.agri.sprayOk")} badText={t("pro.agri.sprayPoor")} />
           </div>
-          <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs text-ink-dim">
+          <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs text-ink-dim hyphens-auto [overflow-wrap:break-word]">
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(agri.et0Today, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm</div>{t("pro.agri.et0")}</div>
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(agri.gdd, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</div>{t("pro.agri.gdd")}</div>
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(agri.rainNext6h, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm</div>{t("pro.agri.rain6h")}</div>

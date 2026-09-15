@@ -243,7 +243,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
                       <div className="flex items-center gap-3">
                         <div className="w-14 shrink-0 text-right text-[11px] font-semibold tabular-nums text-ink-soft">{depth(l.depthCm)}</div>
                         <div className="h-6 flex-1 overflow-hidden rounded-md" style={{ background: tint(c, 10) }}>
-                          <div className="flex h-full items-center rounded-md px-2" style={{ width: `${widthPct}%`, background: `linear-gradient(to right, ${tint(c, 40)}, ${c})` }}>
+                          <div className="flex h-full min-w-fit items-center rounded-md px-2" style={{ width: `${widthPct}%`, background: `linear-gradient(to right, ${tint(c, 40)}, ${c})` }}>
                             <span className="tnum text-[11px] font-bold text-white/95 [text-shadow:0_1px_2px_rgba(0,0,0,0.4)]">{n(l.tempC, 1)}°</span>
                           </div>
                         </div>
@@ -268,7 +268,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
                       <div className="flex items-center gap-3">
                         <div className="w-16 shrink-0 text-right text-[11px] font-semibold tabular-nums text-ink-soft">{band(l.topCm, l.bottomCm)}</div>
                         <div className="h-6 flex-1 overflow-hidden rounded-md" style={{ background: tint(WATER, 10) }}>
-                          <div className="flex h-full items-center rounded-md px-2" style={{ width: `${widthPct}%`, background: `linear-gradient(to right, ${tint(WATER, 40)}, ${WATER})` }}>
+                          <div className="flex h-full min-w-fit items-center rounded-md px-2" style={{ width: `${widthPct}%`, background: `linear-gradient(to right, ${tint(WATER, 40)}, ${WATER})` }}>
                             <span className="tnum text-[11px] font-bold text-white/95 [text-shadow:0_1px_2px_rgba(0,0,0,0.4)]">{vwc(l.value)}</span>
                           </div>
                         </div>

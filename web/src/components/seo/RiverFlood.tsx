@@ -342,7 +342,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
           <div className="min-w-0">
             <div className="text-sm font-semibold text-ink">{h("disclaimerTitle")}</div>
             <p className="mt-1 text-[13px] leading-relaxed text-ink-soft">{h("disclaimer")}</p>
-            <Link href={`${prefix}/severe-weather`} className="mt-2 inline-block text-[13px] font-medium text-accent transition hover:underline">{h("officialCta")} →</Link>
+            <Link href={`${prefix}/severe-weather`} className="mt-2 inline-flex min-h-6 items-center text-[13px] font-medium text-accent transition hover:underline">{h("officialCta")} →</Link>
           </div>
         </div>
       </aside>

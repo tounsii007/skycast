@@ -108,10 +108,14 @@ function collapseBlock(block: Record<string, unknown>, spreadFor?: string[]): vo
         block[base] = arrays[0];
       } else {
         const n = Math.min(...arrays.map((a) => a.length));
-        const out: number[] = new Array(n);
+        const out: Array<number | null> = new Array(n);
         for (let i = 0; i < n; i++) {
           const v = blendValues(base, arrays.map((a) => a[i]));
-          out[i] = Number.isFinite(v as number) ? (v as number) : 0;
+          // A slot NO model filled stays null — "missing", exactly as a single-model body reports
+          // it. It was 0: on the last day of a 16-day run every model is empty, so temperature
+          // became 0 °C and weather_code 0 = clear sky, and the two-week strips ended in a sunny
+          // "0° / 0°" day (15.09.2026). mapRawForecast drops such a day; hourly num(null) is 0 as before.
+          out[i] = Number.isFinite(v as number) ? (v as number) : null;
         }
         block[base] = out;
       }

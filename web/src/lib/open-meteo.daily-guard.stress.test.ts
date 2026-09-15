@@ -346,3 +346,49 @@ describe("FIXED: getForecast degrades gracefully (daily: []) on a daily-less bod
     expect(fc.daily).toEqual([]);
   });
 });
+
+/* ========================================================================== *
+ *  5. A DAY WITHOUT TEMPERATURES — dropped, not zero-filled (15.09.2026).       *
+ *     num(null) is 0, so the unfilled last day of a 16-day run showed as a       *
+ *     sunny "0° / 0°" tile at the end of the Bali two-week strip. A day needs    *
+ *     BOTH a max and a min; a genuine 0 °C day must survive untouched.           *
+ * ========================================================================== */
+
+describe("a forecast day without temperatures is dropped, a real 0 °C day is kept", () => {
+  it("keeps the 0 °C day, drops the unfilled last day (Bali -8.4/115.2)", async () => {
+    stubBody({
+      latitude: -8.4,
+      longitude: 115.2,
+      timezone: "Asia/Makassar",
+      ...validCurrentHourly(),
+      daily: {
+        time: ["2026-09-28", "2026-09-29", "2026-09-30"],
+        temperature_2m_max: [29, 0, null],
+        temperature_2m_min: [20, 0, null],
+        weather_code: [3, 0, null],
+        precipitation_probability_max: [21, 15, null],
+      },
+    });
+    const fc = await getForecast(-8.4, 115.2, undefined, "Asia/Makassar");
+    expect(fc.daily.map((x) => x.date)).toEqual(["2026-09-28", "2026-09-29"]);
+    expect(fc.daily[1].tempMax).toBe(0);
+    expect(fc.daily[1].tempMin).toBe(0);
+    assertForecastClean(fc);
+  });
+
+  it("a day with only one of the two temperatures is not a forecast day either", async () => {
+    stubBody({
+      latitude: 52.52,
+      longitude: 13.41,
+      timezone: "Europe/Berlin",
+      ...validCurrentHourly(),
+      daily: {
+        time: ["2026-09-15", "2026-09-16"],
+        temperature_2m_max: [22, 19],
+        temperature_2m_min: [12, null],
+      },
+    });
+    const fc = await getForecast(52.52, 13.41, undefined, "Europe/Berlin");
+    expect(fc.daily.map((x) => x.date)).toEqual(["2026-09-15"]);
+  });
+});

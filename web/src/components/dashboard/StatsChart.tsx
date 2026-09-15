@@ -345,7 +345,10 @@ export function StatsChart() {
                   const h = heights[i];
                   return (
                     <g key={i}>
-                      <rect x={x(i) - bw / 2} y={plotBottom - h} width={bw} height={h} rx="3" fill={v >= 50 ? ACCENTS.warn : "url(#pbar)"} />
+                      {/* A likely-wet day (≥ 50 %) stands out by SATURATION, in the rain colour. It
+                          used ACCENTS.warn — the same orange-brown as the max-temperature line one
+                          tab over — so the wettest day read as the warmest one. */}
+                      <rect x={x(i) - bw / 2} y={plotBottom - h} width={bw} height={h} rx="3" fill={v >= 50 ? "url(#pbarHi)" : "url(#pbar)"} />
                     </g>
                   );
                 })}
@@ -353,6 +356,10 @@ export function StatsChart() {
                   <linearGradient id="pbar" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor={BRAND} />
                     <stop offset="100%" stopColor={BRAND} stopOpacity="0.25" />
+                  </linearGradient>
+                  <linearGradient id="pbarHi" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor={BRAND} />
+                    <stop offset="100%" stopColor={BRAND} stopOpacity="0.8" />
                   </linearGradient>
                 </defs>
               </g>

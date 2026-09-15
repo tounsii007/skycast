@@ -224,10 +224,15 @@ function QuietGroups({ groups, accent, spanClass = "" }: { groups: Array<{ key: 
     <GlassCard edge="breathe" edgeColor={accent} className={`group ${spanClass}`}>
       <div className="flex flex-col gap-1.5">
         {groups.map((g) => (
+          // One running line: the group name as a kicker, then the advice, wrapping under itself.
+          // The advice used to be `truncate`d behind a shrink-0 title, so on a phone the part worth
+          // reading was the part cut off ("GESUNDHEIT & SICHERHEIT Keine Gesundheitswarn…").
           <div key={g.key} className="flex items-baseline gap-2">
             <span className="text-sm leading-none">{g.recs[0].icon}</span>
-            <span className="shrink-0 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{g.title}</span>
-            <span className="truncate text-xs text-ink-soft">{g.recs[0].title}</span>
+            <p className="min-w-0 text-xs leading-snug text-ink-soft">
+              <span className="me-1.5 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{g.title}</span>
+              {g.recs[0].title}
+            </p>
           </div>
         ))}
       </div>

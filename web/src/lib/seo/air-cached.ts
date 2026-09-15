@@ -3,6 +3,7 @@ import { getAirQualityExtended, getAirHistoryDirect, getForecastDirect, getHisto
 import { getFloodData, getFloodMembers, getFloodDrivers } from "@/lib/flood-server";
 import { resolveWarnings } from "@/lib/warnings/dispatch";
 import type { Warn } from "@/lib/warnings/types";
+import { cachedJson } from "@/lib/server/kv-cache";
 
 // Per-request-memoised upstream fetches (React cache), shared by a page's generateMetadata
 // (to decide indexability) and its render, so a single request fetches the upstream at most
@@ -20,10 +21,18 @@ export const getAirExtCached = cache(async (lat: number, lon: number) => {
 });
 
 /** Multi-year historical air-quality climatology (/air-quality-history page). Long ISR window —
- *  reanalysis data is effectively static — shared by generateMetadata (index gate) and render. */
+ *  reanalysis data is effectively static — shared by generateMetadata (index gate) and render.
+ *
+ *  Plus a SHARED cache of the AGGREGATED result (Redis, in-memory without it): the raw window is
+ *  ~5 years of hourly values — 2.7 MB for Berlin — which is over Next's 2 MB fetch-cache limit
+ *  ("items over 2MB can not be cached", dev log 15.09.2026). So every ISR regeneration of every
+ *  history page downloaded it from Open-Meteo again. The aggregate is a few dozen KB. An empty
+ *  aggregate is not stored, so a transient upstream gap does not stick for the whole TTL. */
+const AIR_HISTORY_TTL_S = 7 * 24 * 3600;
+export const airHistoryKey = (lat: number, lon: number) => `airhist:v1:${lat.toFixed(3)},${lon.toFixed(3)}`;
 export const getAirHistoryCached = cache(async (lat: number, lon: number) => {
   try {
-    return await getAirHistoryDirect(lat, lon);
+    return await cachedJson(airHistoryKey(lat, lon), AIR_HISTORY_TTL_S, () => getAirHistoryDirect(lat, lon), (h) => h.hoursSampled > 0);
   } catch {
     return null;
   }

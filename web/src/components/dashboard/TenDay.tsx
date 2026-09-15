@@ -110,11 +110,11 @@ export function TenDay() {
                       Symbol — auf einem Telefon gibt es kein Hover, dort war er nur durch
                       Aufklappen der Zeile zu erreichen. Ein Wettersymbol allein unterscheidet
                       „bewoelkt" nicht zuverlaessig von „bedeckt". */}
-                  <div className="truncate text-xs text-ink-dim">
-                    {fmtZoned(d.date, tag, { month: "short", day: "numeric" }, forecast.timezone)}
-                    {" · "}
-                    {localizedCondition(d.weatherCode, code)}
-                  </div>
+                  {/* Two lines, not one truncated one: in the ~83 px first column of a phone the
+                      shared line showed "16. Sept. · Ni…" — the condition this line exists for was
+                      the part cut off (15.09.2026). */}
+                  <div className="tnum text-xs text-ink-dim">{fmtZoned(d.date, tag, { month: "short", day: "numeric" }, forecast.timezone)}</div>
+                  <div className="line-clamp-2 text-[11px] leading-snug text-ink-dim hyphens-auto">{localizedCondition(d.weatherCode, code)}</div>
                 </div>
                 {/* Condition surfaced on hover via the modern styled Tip (replaces
                     the bare native title=); the icon keeps its own a11y label. */}

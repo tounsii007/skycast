@@ -435,11 +435,20 @@ export function Sparkline({
         // Two series put both maxima on the top edge (each on its own scale) — when two labels on
         // the same side would overprint, the later one steps one row further out.
         const width = (m: Mark) => ((m.word ? m.word.length + 1 : 0) + m.text.length + (m.time ? m.time.length + 3 : 0)) * LABEL_CH;
-        const spanOf = (m: Mark) => {
+        // Where a label starts, in px: centred on its point (near an end: mostly to the inward
+        // side), then CLAMPED into the chart box. The old percentage translate put 8 % of an edge
+        // label past the last point — which sits 4.5 px from the edge — so "Max. 22 °C · 20:00"
+        // stuck 3–4 px out of every city page's 24-hour card (measured 15.09.2026). The width is
+        // the glyph estimate plus 8 %, erring towards staying inside.
+        const leftOf = (m: Mark) => {
           const f = m.x / w;
-          const wd = width(m);
-          const left = f < 0.12 ? m.x - wd * 0.08 : f > 0.88 ? m.x - wd * 0.92 : m.x - wd / 2;
-          return [left, left + wd] as const;
+          const wd = width(m) * 1.08;
+          const anchor = f < 0.12 ? 0.08 : f > 0.88 ? 0.92 : 0.5;
+          return clamp(m.x - wd * anchor, 0, Math.max(0, w - wd));
+        };
+        const spanOf = (m: Mark) => {
+          const left = leftOf(m);
+          return [left, left + width(m) * 1.08] as const;
         };
         for (let a = 0; a < marks.length; a++) {
           for (let b = 0; b < a; b++) {
@@ -459,10 +468,11 @@ export function Sparkline({
               />
               <span
                 className="pointer-events-none absolute whitespace-nowrap text-[11px] font-semibold tabular-nums leading-none"
+                data-extreme={m.key}
                 style={{
-                  left: `${(m.x / w) * 100}%`,
+                  left: `${(leftOf(m) / w) * 100}%`,
                   top: `${m.y}px`,
-                  translate: `${m.x / w < 0.12 ? "-8%" : m.x / w > 0.88 ? "-92%" : "-50%"} ${m.above ? `calc(-100% - ${off}px)` : `${off}px`}`,
+                  translate: `0 ${m.above ? `calc(-100% - ${off}px)` : `${off}px`}`,
                   color: m.c,
                 }}
               >

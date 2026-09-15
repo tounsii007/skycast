@@ -230,13 +230,18 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
             },
           }))}
         >
-          <div className="flex items-end justify-between gap-1.5" dir="ltr">
+          {/* 16 columns on a phone leave ~14 px each; "90%" needs ~20 and a flex item never shrinks
+              below its content, so the strip ran 26 px out of the card (342 in 316, 15.09.2026).
+              Same cure as the mountain outlook: `dense-cols` (globals.css) lets columns shrink and,
+              below sm, prints every other day's `col-val` only — every value stays one tap away in
+              the scrub tooltip. */}
+          <div className={`flex items-end justify-between gap-1.5${days.length > 10 ? " dense-cols" : ""}`} dir="ltr">
             {days.map((d) => {
               const prob = d.rainProb ?? 0;
               const strong = prob >= 0.6;
               return (
                 <div key={d.date} className="flex flex-1 flex-col items-center gap-1.5">
-                  <span className="tnum text-[10px] font-semibold text-ink">{pctOf(d.rainProb)}</span>
+                  <span className="col-val tnum whitespace-nowrap text-[10px] font-semibold text-ink">{pctOf(d.rainProb)}</span>
                   <div className="flex h-20 w-full items-end justify-center">
                     <div className="w-full max-w-[1.75rem] rounded-t-md" style={{ height: `${Math.max(3, prob * 100)}%`, background: `linear-gradient(to top, ${strong ? ACCENTS.info : tint(ACCENTS.info, 45)}, ${tint(ACCENTS.info, 70)})` }} />
                   </div>

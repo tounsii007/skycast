@@ -63,7 +63,8 @@ export function AirportConditions({
 
       {/* headline: pulsing category badge + label */}
       <div className="relative flex items-center gap-4">
-        <div className="relative grid size-16 shrink-0 place-items-center rounded-2xl text-2xl font-extrabold tracking-tight"
+        {/* MVFR / LIFR do not fit the 64 px badge at text-2xl — one step smaller for four letters. */}
+        <div className={`relative grid size-16 shrink-0 place-items-center rounded-2xl font-extrabold tracking-tight ${String(category).length > 3 ? "text-xl" : "text-2xl"}`}
           style={{ background: tint(categoryColor, 14), color: categoryColor }}>
           {!reduce && (
             <motion.span className="absolute inset-0 rounded-2xl" style={{ boxShadow: `0 0 0 2px ${categoryColor}` }}

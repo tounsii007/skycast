@@ -248,7 +248,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
                   <div className="flex items-center gap-3">
                     <div className="w-16 shrink-0 text-right text-[11px] font-semibold tabular-nums text-ink-soft">{b.heightM} m{isHub && <span className="ms-1 text-[10px] font-normal text-ink-dim">·{p("hubShort")}</span>}</div>
                     <div className="h-6 flex-1 overflow-hidden rounded-md" style={{ background: tint(accent, 10) }}>
-                      <div className="flex h-full items-center rounded-md px-2" style={{ width: `${widthPct}%`, background: `linear-gradient(to right, ${tint(accent, 40)}, ${accent})` }}>
+                      <div className="flex h-full min-w-fit items-center rounded-md px-2" style={{ width: `${widthPct}%`, background: `linear-gradient(to right, ${tint(accent, 40)}, ${accent})` }}>
                         <span className="tnum text-[11px] font-bold text-white/95 [text-shadow:0_1px_2px_rgba(0,0,0,0.4)]">{n(b.windKmh)}</span>
                       </div>
                     </div>

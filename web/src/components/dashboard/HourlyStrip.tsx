@@ -152,7 +152,9 @@ function Stat({ icon: Icon, caption, value }: { icon: typeof Wind; caption: stri
       <Icon className="size-4 shrink-0 text-brand/80" />
       <div className="min-w-0">
         <div className="tnum font-semibold leading-tight text-ink">{value}</div>
-        <div className="tnum text-[10px] leading-tight text-ink-dim [overflow-wrap:anywhere]">{caption}</div>
+        {/* hyphens first, `anywhere` only as the last resort that lets the 3-column grid shrink:
+            alone it broke "Luftfeuchtigke|it" mid-syllable with no hyphen (15.09.2026). */}
+        <div className="tnum text-[10px] leading-tight text-ink-dim hyphens-auto [overflow-wrap:anywhere]">{caption}</div>
       </div>
     </div>
   );

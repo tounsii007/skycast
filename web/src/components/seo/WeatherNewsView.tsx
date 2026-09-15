@@ -535,7 +535,13 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
         />
       )}
 
-      {metric && ranked.length > 0 && <NewsRanking rows={ranked.slice(0, 30)} metric={metric} lang={heroLang} />}
+      {/* Every name in the table goes through the exonym table too, not just the winner in the lead:
+          the German heatwave page listed "Seville" under "Sevilla" (15.09.2026). Done HERE on the
+          server — NewsRanking is a client component, and importing localizedCity there would ship
+          the whole exonym table to every news reader. The href keeps its canonical slug. */}
+      {metric && ranked.length > 0 && (
+        <NewsRanking rows={ranked.slice(0, 30).map((r) => ({ ...r, name: localizedCity(r.name, lang) }))} metric={metric} lang={heroLang} />
+      )}
 
       {hasExplainer && (
         <section className="rounded-3xl glass p-5">

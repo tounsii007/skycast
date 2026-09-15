@@ -403,10 +403,13 @@ describe("getForecast: adversarial full-forecast payloads", () => {
           cloud_cover: [NaN, null],
         },
         daily: {
-          time: ["2026-12-21", "2026-12-22"],
-          temperature_2m_max: [null, NaN],
-          temperature_2m_min: [Infinity, "bad"],
-          sunrise: [null, undefined], // String(null/undefined) handled by ?? ""
+          time: ["2026-12-21", "2026-12-22", "2026-12-23"],
+          // Days 1–2 carry no usable temperature at all; day 3 is a real day whose sun times are
+          // missing. Since v1.26.63 a day without BOTH temperatures is dropped (it used to render
+          // as a sunny 0°/0° tile), so only day 3 survives — and its strings must still default.
+          temperature_2m_max: [null, NaN, -30],
+          temperature_2m_min: [Infinity, "bad", -41],
+          sunrise: [null, undefined, null], // String(null/undefined) handled by ?? ""
           sunset: [undefined],
         },
       }),
@@ -415,9 +418,10 @@ describe("getForecast: adversarial full-forecast payloads", () => {
     assertForecastFinite(fc);
     expect(fc.current.temperature).toBe(0);
     expect(fc.current.isDay).toBe(false); // num(null) !== 1
+    expect(fc.daily.map((d) => d.date)).toEqual(["2026-12-23"]);
     // sunrise/sunset are STRINGS via `String(... ?? "")` — must never be "null"/"undefined" leaking as numbers
-    expect(typeof fc.daily[0].sunrise).toBe("string");
-    expect(fc.daily[1].sunset).toBe(""); // missing → "" default
+    expect(fc.daily[0].sunrise).toBe("");
+    expect(fc.daily[0].sunset).toBe(""); // missing → "" default
   });
 
   it("current.time has NO exact hourly match → nearestHourIndex falls back to 0", async () => {

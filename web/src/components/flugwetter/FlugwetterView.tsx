@@ -268,7 +268,9 @@ function CategoryBanner({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
           <motion.span
             role="img"
             aria-label={`${t("fw.category")}: ${fw.category} — ${decode}`}
-            className="grid size-16 shrink-0 place-items-center rounded-2xl text-2xl font-bold tracking-tight sm:size-20 sm:text-3xl"
+            // Four-letter categories (MVFR, LIFR) are wider than the badge at text-2xl/3xl — "MVFR"
+            // measured 67 px in a 64 px box, 83 in 80 (15.09.2026) — so they get one step smaller.
+            className={`grid size-16 shrink-0 place-items-center rounded-2xl font-bold tracking-tight sm:size-20 ${fw.category.length > 3 ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"}`}
             style={{ background: `${tint(color, 12)}`, color }}
             animate={reduce ? { boxShadow: `0 0 24px ${tint(color, 27)}` } : { boxShadow: [`0 0 18px ${tint(color, 20)}`, `0 0 32px ${tint(color, 40)}`, `0 0 18px ${tint(color, 20)}`] }}
             transition={reduce ? undefined : { repeat: Infinity, duration: 3.2, ease: "easeInOut" }}

@@ -63,6 +63,26 @@ describe("blendForecastBody", () => {
     expect(body.current.wind_speed_10m).toBe(12);
   });
 
+  // 15.09.2026: on the last day of a 16-day run no model is filled. The blend turned that slot into
+  // 0 — temperature 0 °C, weather_code 0 = clear sky — and every two-week strip ended in a sunny
+  // "0° / 0°" day. A slot no model filled now stays null, which mapRawForecast treats as missing.
+  it("leaves a series slot that NO model filled as null, not 0", () => {
+    const body = blendForecastBody({
+      daily: {
+        time: ["d15", "d16"],
+        temperature_2m_max_best_match: [29, null],
+        temperature_2m_max_ecmwf_ifs025: [31, null],
+        weather_code_best_match: [3, null],
+        weather_code_ecmwf_ifs025: [3, null],
+        precipitation_probability_max_best_match: [20, 15],
+        precipitation_probability_max_ecmwf_ifs025: [30, null],
+      },
+    }) as { daily: Record<string, unknown> };
+    expect(body.daily.temperature_2m_max).toEqual([30, null]);
+    expect(body.daily.weather_code).toEqual([3, null]); // not 0 = "clear"
+    expect(body.daily.precipitation_probability_max).toEqual([25, 15]); // one model is still a value
+  });
+
   it("blends wind direction CIRCULARLY (350° and 10° → 0°, not 180°)", () => {
     const body = blendForecastBody({
       current: { wind_direction_10m_ecmwf_ifs025: 350, wind_direction_10m_icon_seamless: 10 },

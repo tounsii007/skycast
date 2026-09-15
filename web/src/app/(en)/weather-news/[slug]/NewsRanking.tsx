@@ -143,7 +143,8 @@ export function NewsRanking({ rows, metric, lang }: { rows: NewsRow[]; metric: N
               <tr key={r.name} className="border-t border-veil-strong transition hover:bg-veil">
                 <th scope="row" className={`py-2.5 pl-5 pr-2 text-left text-xs font-normal tnum ${medal ? "font-bold" : "text-ink-dim"}`} style={medal ? { color: medal } : undefined}>{i + 1}</th>
                 <td className="px-2 py-2.5 font-medium text-ink">
-                  {r.href ? <Link href={r.href} className="transition hover:underline">{r.name}</Link> : r.name}
+                  {/* min-h-6: 30 bare text links of ~17 px height were the page's whole tap surface. */}
+                  {r.href ? <Link href={r.href} className="inline-flex min-h-6 items-center transition hover:underline">{r.name}</Link> : r.name}
                 </td>
                 {showCond && <td className="hidden px-2 py-2.5 text-ink-dim sm:table-cell">{r.code != null ? conditionLabel(weatherInfo(r.code).kind, lc) : "—"}</td>}
                 {showHilo && <td className="hidden px-2 py-2.5 text-right tnum text-ink-soft md:table-cell">{r.tempMax != null ? `${round(r.tempMax)}° / ${round(r.tempMin ?? r.tempMax)}°` : "—"}</td>}

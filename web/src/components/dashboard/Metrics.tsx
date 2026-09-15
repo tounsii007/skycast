@@ -102,13 +102,16 @@ function Sun({ cx, cy, reduce }: { cx: number; cy: number; reduce: boolean }) {
       transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
       style={{ transformOrigin: `${cx}px ${cy}px` }}
     >
-      {/* Soft corona — breathes in/out to keep the sun alive at a steady position. */}
+      {/* Soft corona — breathes in/out to keep the sun alive at a steady position. Breathes via
+          `scale` about its own centre, NOT by animating the `r` attribute: motion wrote r="undefined"
+          while the animation target switched, a console error on every desktop dashboard. */}
       <motion.circle
         cx={cx}
         cy={cy}
         r={10}
         fill="url(#sunCorona)"
-        animate={reduce ? undefined : { r: [9, 12.5, 9], opacity: [0.7, 0.32, 0.7] }}
+        style={{ transformBox: "fill-box", transformOrigin: "center" }}
+        animate={reduce ? undefined : { scale: [0.9, 1.25, 0.9], opacity: [0.7, 0.32, 0.7] }}
         transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
       />
       {/* Ray crown — slowly rotates around the core (about the sun's own centre). */}
@@ -148,12 +151,14 @@ function MoonMarker({ reduce }: { reduce: boolean }) {
   const cy = 20;
   return (
     <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }}>
+      {/* Halo pulse via `scale` (6.5 → 9 = ×1.385), for the same reason as the sun's corona. */}
       <motion.circle
         cx={cx}
         cy={cy}
         r={6.5}
         fill="rgba(180,200,255,0.16)"
-        animate={reduce ? undefined : { r: [6.5, 9, 6.5], opacity: [0.5, 0.14, 0.5] }}
+        style={{ transformBox: "fill-box", transformOrigin: "center" }}
+        animate={reduce ? undefined : { scale: [1, 1.385, 1], opacity: [0.5, 0.14, 0.5] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.g animate={reduce ? undefined : { y: [0, -1.4, 0] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}>

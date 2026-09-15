@@ -367,7 +367,14 @@ export function mapRawForecast(d: RawForecast): Forecast {
   // so a valid-but-daily-less body (or daily:null) must degrade to daily:[] rather
   // than crash — matching how mapBrief/mapDaily already treat the same shape.
   const days = (d.daily?.time as string[]) ?? [];
-  const daily: DayPoint[] = days.map((t, i) => ({
+  // A day the upstream has not filled (no max or no min — typically the last day of a 16-day run)
+  // is not a forecast day and is DROPPED, not zero-filled: `num(null)` is 0, so it rendered as a
+  // sunny "0° / 0°" day at the end of every two-week strip (Bali, 15.09.2026) — and in the city,
+  // beach, ski and long-range day lists that round the same field. Only MISSING values count, so a
+  // real 0 °C day keeps its numbers.
+  const hasTemps = (i: number) =>
+    maybe(d.daily?.temperature_2m_max?.[i]) !== undefined && maybe(d.daily?.temperature_2m_min?.[i]) !== undefined;
+  const daily: DayPoint[] = days.flatMap((t, i) => (hasTemps(i) ? [{
     date: t,
     weatherCode: num(d.daily?.weather_code?.[i]),
     tempMax: num(d.daily?.temperature_2m_max?.[i]),
@@ -379,7 +386,7 @@ export function mapRawForecast(d: RawForecast): Forecast {
     uvIndexMax: num(d.daily?.uv_index_max?.[i]),
     windSpeedMax: num(d.daily?.wind_speed_10m_max?.[i]),
     windGustsMax: num(d.daily?.wind_gusts_10m_max?.[i]),
-  }));
+  }] : []));
 
   return {
     latitude: d.latitude,

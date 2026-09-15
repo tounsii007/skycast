@@ -97,6 +97,35 @@ describe("Sparkline", () => {
       expect(texts(container)).toEqual([]);
     });
 
+    // 15.09.2026: an extreme on the last hour hung 3–4 px out of every city page's 24-hour card —
+    // the label was shifted by a percentage of itself past a point 4.5 px from the edge. It is
+    // now clamped into the box in px. jsdom has no ResizeObserver, so the box is the 240 px
+    // fallback and the clamp can be recomputed exactly: "Max. 22 °C · 20:00" = 18 chars × 6.4 px
+    // × 1.08 ≈ 124.4 px, so it may start no later than 240 − 124.4 = 115.6 px = 48.2 %.
+    const leftPct = (c: HTMLElement, key: string) =>
+      Number((c.querySelector(`[data-extreme="${key}"]`) as HTMLElement).style.left.replace("%", ""));
+    const extT = { ...ext, format: (n: number) => `${n} °C` };
+    const hours = ["08:00", "12:00", "16:00", "20:00"];
+
+    it("keeps an extreme on the LAST point inside the box", () => {
+      const { container } = render(<Sparkline values={[17, 18, 19, 22]} times={hours} extremes={extT} />);
+      const left = leftPct(container, "max");
+      expect(left).toBeGreaterThanOrEqual(0);
+      expect(left).toBeCloseTo(48.17, 1);
+      expect((container.querySelector('[data-extreme="max"]') as HTMLElement).style.translate.startsWith("0 ")).toBe(true);
+    });
+
+    it("keeps an extreme on the FIRST point inside the box too", () => {
+      const { container } = render(<Sparkline values={[12, 18, 19, 20]} times={hours} extremes={extT} />);
+      expect(leftPct(container, "min")).toBe(0);
+    });
+
+    it("still centres a label on a point in the middle", () => {
+      const { container } = render(<Sparkline values={[10, 11, 20, 11, 10]} extremes={{ ...ext, format: (n: number) => `${n}` }} />);
+      // "Max. 20" = 7 chars → 48.4 px; the peak sits at x = 120, so the label starts at 120 − 24.2.
+      expect(leftPct(container, "max")).toBeCloseTo(((120 - 24.19) / 240) * 100, 0);
+    });
+
     it("adds the label bands AROUND the requested height, so the curve keeps its size", () => {
       const box = (el: HTMLElement) => (el.firstElementChild as HTMLElement).style.height;
       expect(box(render(<Sparkline values={[1, 5, 3]} height={48} />).container)).toBe("48px");
