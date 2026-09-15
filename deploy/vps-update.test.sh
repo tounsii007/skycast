@@ -14,9 +14,12 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
-mkdir -p "$WORK/repo/deploy" "$WORK/repo/web" "$WORK/bin"
+mkdir -p "$WORK/repo/deploy" "$WORK/repo/web" "$WORK/repo/api" "$WORK/bin"
 cp "$HERE/vps-update.sh" "$WORK/repo/deploy/"
 echo '{"version":"9.9.9"}' > "$WORK/repo/web/package.json"
+# The parent's <version> comes first in the real pom; the check must read the api's own.
+printf '<project>\n  <parent>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>3.5.16</version>\n  </parent>\n  <artifactId>weathervio-api</artifactId>\n  <version>9.9.9</version>\n</project>\n' \
+  > "$WORK/repo/api/pom.xml"
 : > "$WORK/repo/deploy/nginx.conf"
 # The two delegates have their own tests; here they need only leave a mark.
 for s in rolling-frontend post-deploy-cache; do
@@ -43,6 +46,7 @@ case "$1 ${2:-}" in
   "info --format")  echo "$STUB_DIR/dockerroot" ;;
   "compose ps")     cat "$STUB_DIR/replicas" ;;
   "compose config") exit 0 ;;
+  "compose exec")   cat "$STUB_DIR/api_info" ;;
   "compose build")  sleep "$(cat "$STUB_DIR/build_secs" 2>/dev/null || echo 0)"
                     code="$(cat "$STUB_DIR/build_exit" 2>/dev/null || echo 0)"
                     if [ "$code" = 0 ]; then
@@ -114,6 +118,8 @@ reset_state() {
   echo 2026-09-14T00:00:00Z > "$WORK/api_created"
   date -d 2026-09-10T00:00:00Z +%s > "$WORK/api_last_commit"
   echo sha256:current       > "$WORK/running_img"
+  # java.version FIRST: a naive `"version"` grep would read 25.0.1 instead of the build version.
+  echo '{"java":{"version":"25.0.1"},"build":{"artifact":"weathervio-api","version":"9.9.9"}}' > "$WORK/api_info"
   : > "$WORK/dirty"
   echo 50000 > "$WORK/free_mb"
   echo 0     > "$WORK/build_exit"
@@ -258,6 +264,27 @@ run_deploy && fail "verify accepted containers on a stale image" || true
 grep -q 'does not run the current image' "$WORK/out" || fail "no per-container mismatch warning"
 grep -q 'does not match the checkout' "$WORK/out" || fail "no final mismatch verdict"
 ok "fails the run when a container does not run the current image"
+
+echo
+echo "verify: the api's version"
+reset_state; run_deploy || fail "run exited non-zero"
+grep -q 'api version — api/pom.xml: 9.9.9 · served: 9.9.9' "$WORK/out" \
+  || fail "did not read the api's build version (pom: the project's, info: the build object's)"
+ok "reads the api's version from build-info, not java.version, and the pom's own, not the parent's"
+
+echo
+echo "verify: the api reports another version than api/pom.xml"
+reset_state; echo '{"java":{"version":"25.0.1"},"build":{"version":"9.9.8"}}' > "$WORK/api_info"
+run_deploy && fail "verify accepted an api that reports another version" || true
+grep -q 'api reports version 9.9.8, api/pom.xml says 9.9.9' "$WORK/out" || fail "no api version warning"
+ok "fails the run when the api reports another version than its pom"
+
+echo
+echo "verify: an api without build-info (image from before it existed)"
+reset_state; echo '{"java":{"version":"25.0.1"}}' > "$WORK/api_info"
+run_deploy && fail "verify accepted an api without a build version" || true
+grep -q 'api reports version <none>' "$WORK/out" || fail "no warning for a missing build version"
+ok "fails the run when the api reports no build version at all"
 
 echo
 echo "nginx.conf unchanged"

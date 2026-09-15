@@ -323,7 +323,13 @@ liegt: mit Stempel entscheidet ein `git diff` unter `api/` seit dem Stempel-Comm
 vergessen: am 14.08. (Region-Breadcrumb fehlte), am 29.08. (Tiers Wochen auseinander) und bis zum
 15.09.2026 (Sitemap-Boden noch 2.000 → ~61.000 noindex-Städteseiten beworben). Der Verify-Schritt
 bricht jetzt ab, wenn ein Container nicht auf dem aktuellen Image läuft oder ein Image nicht zum
-Checkout passt.
+Checkout passt — und seit api 1.3.2, wenn die api über `/actuator/info` (build-info) eine andere
+Version meldet als `api/pom.xml`.
+
+Zusätzlich schützt sich die Sitemap selbst: `/api/v1/places/sitemap/count` meldet seit api 1.3.2
+auch den angewandten Boden (`minPop`). Liegt er unter dem Seitenboden des Webs, lässt die
+Web-Sitemap die Städte-Chunks weg und loggt `[sitemap] city chunks omitted — the tiers disagree`,
+statt noindex-Seiten zu bewerben.
 
 ### Sitemap-Wächter
 

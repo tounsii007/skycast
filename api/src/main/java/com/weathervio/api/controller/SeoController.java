@@ -251,9 +251,9 @@ public class SeoController {
     }
 
     @GetMapping("/sitemap/count")
-    @Operation(summary = "Count of distinct indexable city pages (population >= floor)")
-    public LongValue sitemapCount() {
-        return new LongValue(seo.indexableCityPathCount());
+    @Operation(summary = "Count of distinct indexable city pages (population >= floor), and that floor")
+    public SitemapCount sitemapCount() {
+        return new SitemapCount(seo.indexableCityPathCount(), seo.sitemapMinPop());
     }
 
     @GetMapping("/sitemap/chunk-count")
@@ -331,6 +331,15 @@ public class SeoController {
 
     /** {count} wrapper (long indexable-path count). */
     public record LongValue(long count) {}
+
+    /**
+     * The city-sitemap count AND the population floor it was computed with. The web tier compares
+     * {@code minPop} with its own page index floor and refuses to list city chunks when this one is
+     * lower: from 07.09. to 15.09.2026 an api image that was never rebuilt kept the 2.000 floor
+     * against the pages' 20.000, and the sitemap advertised ~61.000 noindex URLs. {@code count} keeps
+     * its name and meaning, so a client that reads only it is unaffected.
+     */
+    public record SitemapCount(long count, long minPop) {}
 
     /** SEO inventory country breakdown: distinct-country total + the top-N by indexable count. */
     public record CountryCoverage(int total, List<CountryCoverageDto> top) {}

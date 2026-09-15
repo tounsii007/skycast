@@ -267,13 +267,45 @@ export function sitemapMinPop(): number {
   return Number.isFinite(v) ? Math.max(PRIMARY_CITY_MIN_POP, Math.floor(v)) : PRIMARY_CITY_MIN_POP;
 }
 
+/** The api's sitemap floor is below this tier's page index floor. */
+export class SitemapFloorMismatchError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "SitemapFloorMismatchError";
+  }
+}
+
+let warnedUnknownFloor = false;
+
+/** The api decides WHICH cities the sitemap lists; this tier decides whether a city PAGE is
+ *  indexable. With the api's floor below ours, every city between the two floors is advertised
+ *  while its own page says noindex. Not hypothetical: from 07.09. to 15.09.2026 the api image was
+ *  never rebuilt, kept the old 2.000 floor against our 20.000, and the sitemap offered ~61.000 such
+ *  URLs. Refuse instead of advertise — the caller omits the city chunks and logs an error.
+ *  An api older than 1.3.2 does not report its floor (null): warned once, not refused, because
+ *  dropping every city chunk would also drop the indexable ones. */
+export function assertSitemapFloor(apiMinPop: number | null): void {
+  const ours = sitemapMinPop();
+  if (apiMinPop == null) {
+    if (!warnedUnknownFloor) {
+      warnedUnknownFloor = true;
+      console.warn(`[sitemap] the api does not report its sitemap floor (older than api 1.3.2) — cannot check it against ${ours}`);
+    }
+    return;
+  }
+  if (apiMinPop < ours) {
+    throw new SitemapFloorMismatchError(`api sitemap floor ${apiMinPop} is below the page index floor ${ours}`);
+  }
+}
+
 /** How many distinct INDEXABLE city pages exist — primary (non-shadowed) places at/above the
- *  sitemap floor. Throws when the backend is unavailable so cityChunkCountSafe can omit city
- *  chunks (rather than pinning a wrong count). */
+ *  sitemap floor. Throws when the backend is unavailable, or when its floor is below the page
+ *  floor, so cityChunkCountSafe can omit city chunks (rather than pinning a wrong count). */
 export async function indexableCityPathCount(): Promise<number> {
-  const n = await placesApi.indexableCityPathCount();
-  if (n == null) throw new Error("places backend unavailable");
-  return n;
+  const r = await placesApi.sitemapCount();
+  if (r == null) throw new Error("places backend unavailable");
+  assertSitemapFloor(r.minPop);
+  return r.count;
 }
 
 /** A KEYSET cursor into the indexable-places ordering (population DESC, id ASC). */
@@ -306,6 +338,11 @@ export async function cityChunkCountSafe(chunkSize: number): Promise<number> {
   try {
     return await cityChunkCount(chunkSize);
   } catch (e) {
+    if (e instanceof SitemapFloorMismatchError) {
+      // Not an outage: a deploy left the tiers on different rules. An error, so it is seen.
+      console.error("[sitemap] city chunks omitted — the tiers disagree on the population floor:", e.message);
+      return 0;
+    }
     console.warn(
       "[sitemap] place backend unavailable — city chunks omitted:",
       e instanceof Error ? e.message : e,

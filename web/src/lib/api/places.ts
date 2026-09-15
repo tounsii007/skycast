@@ -295,9 +295,15 @@ export function cityPathsAbovePop(minPop: number, cap: number, strict = false): 
 export function shadowedCityPaths(minPop: number): Promise<string[] | null> {
   return get<string[]>("/shadowed-paths", { minPop }, 86_400, BULK_TIMEOUT_MS);
 }
+/** The api's city-sitemap count AND the population floor it applied to reach it. `minPop` is null
+ *  from an api older than 1.3.2, which answered `{ count }` only. */
+export async function sitemapCount(): Promise<{ count: number; minPop: number | null } | null> {
+  const r = await get<{ count: number; minPop?: number }>("/sitemap/count", undefined, 86_400, BULK_TIMEOUT_MS);
+  if (!r || typeof r.count !== "number") return null;
+  return { count: r.count, minPop: typeof r.minPop === "number" ? r.minPop : null };
+}
 export async function indexableCityPathCount(): Promise<number | null> {
-  const r = await get<{ count: number }>("/sitemap/count", undefined, 86_400, BULK_TIMEOUT_MS);
-  return r?.count ?? null;
+  return (await sitemapCount())?.count ?? null;
 }
 export function cityChunkBoundaries(chunkSize: number): Promise<CityCursorJson[] | null> {
   return get<CityCursorJson[]>("/sitemap/boundaries", { chunkSize }, 86_400, BULK_TIMEOUT_MS);

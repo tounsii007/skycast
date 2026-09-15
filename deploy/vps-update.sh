@@ -413,6 +413,22 @@ if [ -z "$DRY_RUN" ]; then
   else
     log "api image current — $api_reason"
   fi
+  # The api's OWN word on its version (build-info → /actuator/info) against api/pom.xml: the image
+  # checks above prove the container runs skycast-api:latest, this proves the JVM inside is that
+  # build. Read from the "build" object — /actuator/info also carries java.version.
+  api_expected="$(sed -n '/<artifactId>weathervio-api<\/artifactId>/{n;s/.*<version>\([^<]*\)<\/version>.*/\1/p;q;}' "$COMPOSE_DIR/api/pom.xml" 2>/dev/null || true)"
+  api_info="$($COMPOSE exec -T api wget --timeout=6 -qO- http://127.0.0.1:8080/actuator/info 2>/dev/null || true)"
+  api_served="$(printf '%s' "$api_info" | grep -o '"build":{[^}]*}' | grep -o '"version":"[^"]*"' | head -1 | cut -d'"' -f4 || true)"
+  if [ -n "$api_expected" ] && [ "$api_served" != "$api_expected" ]; then
+    if [ -n "$SKIP_API" ]; then
+      warn "api reports version ${api_served:-<none>}, api/pom.xml says $api_expected (SKIP_API set)"
+    else
+      warn "api reports version ${api_served:-<none>}, api/pom.xml says $api_expected"
+      mismatch=1
+    fi
+  else
+    log "api version — api/pom.xml: ${api_expected:-?} · served: ${api_served:-?}"
+  fi
   [ "$mismatch" = 0 ] || die "the running stack does not match the checkout ${GIT_REVISION:0:12} — see the warnings above"
   log "every app container runs the image built for ${GIT_REVISION:0:12}"
   $COMPOSE ps
