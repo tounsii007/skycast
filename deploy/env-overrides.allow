@@ -1,0 +1,11 @@
+# Server-.env-Schluessel, die einen NICHT-LEEREN Default aus den Compose-Dateien bewusst
+# ueberschreiben. deploy/env-drift.py (Preflight von deploy/vps-update.sh) warnt fuer jeden anderen.
+#
+# Regel: ein Eintrag nur mit Begruendung, und nur, wenn die Abweichung belegt gewollt ist. Eine Liste,
+# die alles erlaubt, versteckt genau das, was sie sichtbar machen soll — SITEMAP_MIN_POP=2000 stand
+# bis 15.09.2026 unbemerkt unter dem Repo-Default 20000. Werte stehen hier nie, nur Namen.
+
+FRONTEND_PORT                  # Produktion: der Proxy publiziert direkt 443 (TLS am Host), Default 8080 ist Dev
+PG_SHARED_BUFFERS              # an die 2.304-MB-Containergrenze von postgres angepasst (Default 2GB passt nicht)
+PG_EFFECTIVE_CACHE             # dito, 7,7-GB-Host statt des Default 6GB
+WEATHERVIO_WARM_TLS_INSECURE   # 0: sonst lehnt der Warmer das selbstsignierte Proxy-Zertifikat ab (05.08.2026: 0/1063 ok)

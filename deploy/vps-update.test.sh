@@ -15,7 +15,11 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
 mkdir -p "$WORK/repo/deploy" "$WORK/repo/web" "$WORK/repo/api" "$WORK/bin"
-cp "$HERE/vps-update.sh" "$WORK/repo/deploy/"
+cp "$HERE/vps-update.sh" "$HERE/env-drift.py" "$WORK/repo/deploy/"
+# The real env-drift.py runs against a two-line compose file; its own suite covers the parsing.
+printf 'services:\n  api:\n    environment:\n      SKYCAST_SITEMAP_MIN_POP: ${SITEMAP_MIN_POP:-20000}\n      OPEN_METEO_API_KEY: ${OPEN_METEO_API_KEY:-}\n' \
+  > "$WORK/repo/docker-compose.yml"
+PY="$(command -v python3 || command -v python)"
 echo '{"version":"9.9.9"}' > "$WORK/repo/web/package.json"
 # The parent's <version> comes first in the real pom; the check must read the api's own.
 printf '<project>\n  <parent>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>3.5.16</version>\n  </parent>\n  <artifactId>weathervio-api</artifactId>\n  <version>9.9.9</version>\n</project>\n' \
@@ -120,6 +124,8 @@ reset_state() {
   echo sha256:current       > "$WORK/running_img"
   # java.version FIRST: a naive `"version"` grep would read 25.0.1 instead of the build version.
   echo '{"java":{"version":"25.0.1"},"build":{"artifact":"weathervio-api","version":"9.9.9"}}' > "$WORK/api_info"
+  printf 'OPEN_METEO_API_KEY=hunter2\nSITEMAP_MIN_POP=20000\n' > "$WORK/repo/.env"   # no drift
+  T_STRICT_ENV=""
   : > "$WORK/dirty"
   echo 50000 > "$WORK/free_mb"
   echo 0     > "$WORK/build_exit"
@@ -132,6 +138,7 @@ run_deploy() {
   TRACE="$WORK/trace" STUB_DIR="$WORK" PATH="$WORK/bin:$PATH" \
   COMPOSE_DIR="$WORK/repo" DOCKER="$WORK/bin/docker" COMPOSE="$WORK/bin/docker compose" \
   GIT="$WORK/bin/git" WATCH_INTERVAL=1 BUILD_TIMEOUT=60 FLEET_TIMEOUT=5 \
+  PYTHON="$PY" STRICT_ENV="$T_STRICT_ENV" \
     bash "$WORK/repo/deploy/vps-update.sh" > "$WORK/out" 2>&1
 }
 
@@ -285,6 +292,24 @@ reset_state; echo '{"java":{"version":"25.0.1"}}' > "$WORK/api_info"
 run_deploy && fail "verify accepted an api without a build version" || true
 grep -q 'api reports version <none>' "$WORK/out" || fail "no warning for a missing build version"
 ok "fails the run when the api reports no build version at all"
+
+echo
+echo "server .env overrides a compose default (the SITEMAP_MIN_POP=2000 of 15.09.2026)"
+reset_state
+run_deploy || fail "run exited non-zero"
+grep -q 'no unlisted override of a compose default' "$WORK/out" || fail "the clean .env was not checked"
+reset_state; printf 'OPEN_METEO_API_KEY=hunter2\nSITEMAP_MIN_POP=2000\n' > "$WORK/repo/.env"
+run_deploy || fail "a warning must not stop the run"
+grep -q "WARN SITEMAP_MIN_POP: the .env overrides the compose default '20000'" "$WORK/out" \
+  || fail "the drifting .env value was not reported"
+grep -q 'hunter2' "$WORK/out" && fail "printed a value from the .env" || true
+grep -q 'compose build backend' "$WORK/trace" || fail "a warning stopped the build"
+ok "reports an .env value that beats a compose default, without printing .env values"
+reset_state; printf 'SITEMAP_MIN_POP=2000\n' > "$WORK/repo/.env"; T_STRICT_ENV=1
+run_deploy && fail "STRICT_ENV did not stop the run" || true
+grep -q 'deploy/env-overrides.allow does not list' "$WORK/out" || fail "no STRICT_ENV abort message"
+absent 'compose build' "built despite STRICT_ENV and a drifting .env"
+ok "STRICT_ENV stops before anything is built"
 
 echo
 echo "nginx.conf unchanged"

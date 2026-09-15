@@ -23,8 +23,9 @@
 # Tunables (env): COMPOSE_DIR (default /opt/weathervio), WATCH_INTERVAL (s between telemetry
 # lines, default 120), DISK_WARN_MB / DISK_ABORT_MB (free-space floors during the build,
 # default 5120 / 2048), BUILD_TIMEOUT (s, default 5400), SKIP_PRUNE=1, SKIP_PROXY=1,
-# FORCE_API=1 / SKIP_API=1 (override the api rebuild decision), DOCKER / COMPOSE / GIT
-# (binaries, overridable for tests).
+# FORCE_API=1 / SKIP_API=1 (override the api rebuild decision), STRICT_ENV=1 (abort when the
+# server .env overrides a compose default without an allow-list entry), DOCKER / COMPOSE / GIT /
+# PYTHON (binaries, overridable for tests).
 set -euo pipefail
 
 COMPOSE_DIR="${COMPOSE_DIR:-/opt/weathervio}"
@@ -41,6 +42,8 @@ SKIP_PRUNE="${SKIP_PRUNE:-}"
 SKIP_PROXY="${SKIP_PROXY:-}"
 FORCE_API="${FORCE_API:-}"
 SKIP_API="${SKIP_API:-}"
+STRICT_ENV="${STRICT_ENV:-}"
+PYTHON="${PYTHON:-python3}"
 
 ts()   { date -Is; }
 log()  { echo "$(ts) [deploy] $*"; }
@@ -237,6 +240,19 @@ run $DOCKER run --rm \
   -v "$COMPOSE_DIR/deploy/certs:/etc/nginx/certs:ro" \
   --entrypoint nginx nginx:1.30.4-alpine -t ||
   die "nginx.conf does not parse — NOT recreating the proxy (a syntax error takes the whole site offline)"
+
+# ── server .env vs compose defaults ─────────────────────────────────────────────────────────
+# A value in the server's .env silently beats `${NAME:-default}` in the compose files being rolled
+# out. SITEMAP_MIN_POP=2000 sat under the repo's 20000 that way until 15.09.2026. After the pull on
+# purpose: the defaults that matter are the ones this run deploys. Names only, never values — the
+# .env holds the secrets. A warning by default; STRICT_ENV=1 stops here, before anything is built.
+if [ -f "$COMPOSE_DIR/.env" ] && [ -f "$COMPOSE_DIR/deploy/env-drift.py" ]; then
+  step "Server .env vs compose defaults"
+  if ! $PYTHON "$COMPOSE_DIR/deploy/env-drift.py" --env "$COMPOSE_DIR/.env" \
+        --allow "$COMPOSE_DIR/deploy/env-overrides.allow" ${STRICT_ENV:+--strict}; then
+    die "the server .env overrides compose defaults that deploy/env-overrides.allow does not list (STRICT_ENV is set) — nothing was built"
+  fi
+fi
 
 # ── free RAM for the build ──────────────────────────────────────────────────────────────────
 # The host is structurally overbooked (~130 % of the limits). A build alongside the full fleet

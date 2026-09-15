@@ -331,6 +331,12 @@ auch den angewandten Boden (`minPop`). Liegt er unter dem Seitenboden des Webs, 
 Web-Sitemap die Städte-Chunks weg und loggt `[sitemap] city chunks omitted — the tiers disagree`,
 statt noindex-Seiten zu bewerben.
 
+**Server-`.env` gegen Compose-Defaults:** Nach dem Pull vergleicht `deploy/env-drift.py` die
+`.env` mit jedem nicht-leeren `${NAME:-default}` der Compose-Dateien, die gerade ausgerollt werden,
+und warnt für jeden Schlüssel, der abweicht und nicht in `deploy/env-overrides.allow` steht (dort nur
+mit Begründung). Es gibt **nur Namen** aus, nie Werte. Standard: Warnung; `STRICT_ENV=1` bricht vor
+dem Build ab. Von Hand: `python3 deploy/env-drift.py --env /opt/weathervio/.env --allow deploy/env-overrides.allow`.
+
 ### Sitemap-Wächter
 
 Jeder Tier kann für sich korrekt sein, während ihre Kombination im Betrieb kippt — so bewarb die
