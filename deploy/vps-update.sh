@@ -419,3 +419,5 @@ if [ -z "$DRY_RUN" ]; then
 fi
 
 log "done. Rollback if needed: docker tag skycast-app:prev skycast-app:latest && bash deploy/rolling-frontend.sh"
+# Not run here on purpose: straight after a roll it would measure its own load on cold containers.
+log "in ~10 min, once the warmer has been round: python3 deploy/sitemap-watch.py — does the live sitemap still only offer indexable, self-canonical 200s?"

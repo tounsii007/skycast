@@ -325,6 +325,26 @@ vergessen: am 14.08. (Region-Breadcrumb fehlte), am 29.08. (Tiers Wochen auseina
 bricht jetzt ab, wenn ein Container nicht auf dem aktuellen Image läuft oder ein Image nicht zum
 Checkout passt.
 
+### Sitemap-Wächter
+
+Jeder Tier kann für sich korrekt sein, während ihre Kombination im Betrieb kippt — so bewarb die
+Sitemap vom 07. bis 15.09.2026 ~61.000 Städteseiten, die selbst `noindex` trugen, und kein Test sah
+es. `deploy/sitemap-watch.py` prüft die Kombination: eine Stichprobe aus der **Live**-Sitemap (ein
+Chunk je Familie, `cities` immer dabei), jede URL muss direkt 200 liefern, darf kein `noindex`
+tragen (Meta oder `X-Robots-Tag`) und muss auf sich selbst kanonisieren.
+
+```bash
+python3 deploy/sitemap-watch.py                      # 200 URLs, Schwelle 2 %, Exit 1 = Alarm
+python3 deploy/sitemap-watch.py --sample 400 --json /tmp/sitemap-watch.json
+```
+
+Nach einem Deploy erst **~10 Minuten** warten (Warmer, Kaltstart) — direkt danach misst er den
+eigenen Lasttest. Vorgesehen als täglicher Cron (noch nicht eingerichtet, braucht Freigabe):
+
+```cron
+20 5 * * * cd /opt/weathervio && python3 deploy/sitemap-watch.py --json logs/sitemap-watch-latest.json >> logs/sitemap-watch.log 2>&1
+```
+
 ---
 
 ## Crawler-Auswertung aus dem nginx-Log

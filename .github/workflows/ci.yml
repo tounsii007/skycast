@@ -207,7 +207,12 @@ jobs:
             echo "::endgroup::"
           done
       - name: Python tests
-        run: python3 deploy/indexnow-push.test.py
+        run: |
+          for t in deploy/*.test.py; do
+            echo "::group::$t"
+            python3 "$t"
+            echo "::endgroup::"
+          done
 
   drift:
     name: Shared-i18n drift gate
