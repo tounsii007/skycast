@@ -10,11 +10,23 @@
 // lange am Rand zwischenspeichern. Die Koordinaten kommen vom Client bereits gerundet
 // (drei Nachkommastellen ≈ 100 m); das genügt für „was ist in der Nähe" und hält die Zahl
 // der Cache-Schlüssel klein.
+//
+// Der Name kommt FERTIG in der Sprache der Seite (`lang`), aus denselben Tabellen, aus denen die
+// Zielseite ihre H1 bildet. Der Block hatte Strände und Skigebiete nur über localizedCity benannt,
+// und das kennt die Namenstabellen der Vertikalen nicht: auf /ar/beach-weather stand für einen
+// Besucher in Hessen „Wangerooge · Katwijk · Noordwijk", obwohl alle drei eine arabische Zeile
+// haben. Im Browser nachzuschlagen hiesse, die Strand-, Ski- und Gipfeltabellen jedem Hub
+// mitzuschicken — dieselbe Rechnung wie oben beim Abstandsvergleich.
 import { withApiCounter } from "@/lib/api-stats";
 import { nearbyMountains } from "@/lib/seo/mountains";
 import { nearbyDestinations } from "@/lib/seo/curated";
 import { curatedSlug } from "@/lib/seo/curated";
 import { distanceKm } from "@/lib/travel";
+import { localizedCity } from "@/lib/place-i18n";
+import { localizedMountainName } from "@/lib/seo/mountains-l10n";
+import { localizedBeachName } from "@/lib/seo/beach-names-l10n";
+import { localizedSkiName } from "@/lib/seo/ski-names-l10n";
+import { SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { finiteNum, jsonError } from "../../_upstream";
 
 const CACHE = "public, max-age=600, s-maxage=86400, stale-while-revalidate=86400";
@@ -23,6 +35,7 @@ const MAX_N = 12;
 /** Was der Block anzeigt — bewusst nicht der ganze Datensatz-Eintrag. */
 interface NearItem {
   slug: string;
+  /** Anzeigename in der angefragten Sprache (`lang`, sonst Englisch). */
   name: string;
   countryCode: string;
   km: number;
@@ -44,12 +57,15 @@ async function __GET(req: Request): Promise<Response> {
   }
   const nRaw = Number(u.searchParams.get("n"));
   const n = Number.isFinite(nRaw) && nRaw >= 1 ? Math.min(MAX_N, Math.round(nRaw)) : 8;
+  // Unbekanntes faellt auf Englisch zurueck — dieselbe Regel wie in HubNearby.
+  const langRaw = (u.searchParams.get("lang") ?? "").trim();
+  const lang: PageLang = (SEO_LANGS as readonly string[]).includes(langRaw) ? (langRaw as PageLang) : "en";
 
   let items: NearItem[];
   if (kind === "summit") {
     items = nearbyMountains(lat, lon, n).map((m) => ({
       slug: m.slug,
-      name: m.name,
+      name: localizedMountainName(m.slug, m.name, lang),
       countryCode: m.countryCode,
       km: m.km,
       elevationM: m.summitM,
@@ -57,12 +73,17 @@ async function __GET(req: Request): Promise<Response> {
   } else {
     // nearbyDestinations liefert die Ziele bereits nach Abstand sortiert, aber ohne die
     // Zahl — die rechnen wir hier nach, damit der Block sie anzeigen kann.
-    items = nearbyDestinations(kind as "beach" | "ski", lat, lon, n).map((d) => ({
-      slug: curatedSlug(d.name),
-      name: d.name,
-      countryCode: d.countryCode,
-      km: Math.round(distanceKm(lat, lon, d.lat, d.lon)),
-    }));
+    items = nearbyDestinations(kind as "beach" | "ski", lat, lon, n).map((d) => {
+      const slug = curatedSlug(d.name);
+      // Wie BeachView/SkiView ihre eigene H1 bilden: Vertikalen-Tabelle, dann die Ortstabelle.
+      const city = localizedCity(d.name, lang, d.countryCode);
+      return {
+        slug,
+        name: kind === "ski" ? localizedSkiName(slug, city, lang) : localizedBeachName(slug, city, lang),
+        countryCode: d.countryCode,
+        km: Math.round(distanceKm(lat, lon, d.lat, d.lon)),
+      };
+    });
   }
 
   return Response.json({ items }, { headers: { "cache-control": CACHE } });

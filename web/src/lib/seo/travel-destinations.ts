@@ -6,6 +6,7 @@
 // slice for crawlers).
 import { topWorldCities, looseCitySlug } from "@/lib/db/seo";
 import { localizedCity } from "@/lib/place-i18n";
+import { localizedDestinationName } from "@/lib/seo/destination-name";
 
 export interface Dest { slug: string; name: string; cc: string }
 
@@ -25,6 +26,9 @@ const FAMOUS_ORDER = [
 ];
 
 // Famous vacation islands / beach spots. Slugs resolve via vacation aliases or curated beaches.
+// Named through localizedDestinationName, not localizedCity: most of these are not settlements,
+// and on /ar the city table alone left Koh Samui, Maui, Amalfi and Punta Cana in Latin although
+// their own beach pages name them natively.
 const ISLANDS: Array<{ slug: string; en: string; cc: string }> = [
   { slug: "bali", en: "Bali", cc: "ID" }, { slug: "maldives", en: "Maldives", cc: "MV" }, { slug: "tenerife", en: "Tenerife", cc: "ES" },
   { slug: "mallorca", en: "Mallorca", cc: "ES" }, { slug: "ibiza", en: "Ibiza", cc: "ES" }, { slug: "gran-canaria", en: "Gran Canaria", cc: "ES" },
@@ -77,7 +81,7 @@ async function buildWorldDestinations(lang: string): Promise<Dest[]> {
   const famous = FAMOUS_ORDER.map((nm) => byName.get(nm)).filter((c): c is NonNullable<typeof c> => Boolean(c));
   // looseCitySlug is a per-place DB lookup — resolve the marquee + fill slices in parallel.
   const cities = await Promise.all(famous.map(async (c) => ({ slug: await looseCitySlug(c), name: localizedCity(c.name, lang, c.countryCode), cc: c.countryCode })));
-  const islands = ISLANDS.map((i) => ({ slug: i.slug, name: localizedCity(i.en, lang), cc: i.cc }));
+  const islands = ISLANDS.map((i) => ({ slug: i.slug, name: localizedDestinationName(i.en, i.cc, lang, i.slug), cc: i.cc }));
   // Interleave famous cities + holiday islands so even the deterministic SSR slice mixes both.
   for (let k = 0; k < Math.max(cities.length, islands.length); k++) {
     if (cities[k]) add(cities[k].slug, cities[k].name, cities[k].cc);
@@ -144,7 +148,7 @@ async function buildPopularDestinations(lang: string): Promise<{ data: Dest[]; c
     .map((nm) => byName.get(nm))
     .filter((c): c is NonNullable<typeof c> => c != null && isPopularPick(c.name, c.countryCode));
   const cities = await Promise.all(picked.map(async (c) => ({ slug: await looseCitySlug(c), name: localizedCity(c.name, lang, c.countryCode), cc: c.countryCode })));
-  const islands = ISLANDS.filter((i) => POPULAR_CC.has(i.cc)).map((i) => ({ slug: i.slug, name: localizedCity(i.en, lang), cc: i.cc }));
+  const islands = ISLANDS.filter((i) => POPULAR_CC.has(i.cc)).map((i) => ({ slug: i.slug, name: localizedDestinationName(i.en, i.cc, lang, i.slug), cc: i.cc }));
   // Two cities per island keeps the deterministic SSR slice city-led while still mixing both.
   let ii = 0;
   cities.forEach((c, k) => {

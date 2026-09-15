@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
 import { skiSlugs, resolveSki, curatedSlug, type Destination } from "@/lib/seo/curated";
 import { localizedCity } from "@/lib/place-i18n";
+import { localizedSkiName } from "@/lib/seo/ski-names-l10n";
 import { hubStrings, hasHubLocale } from "@/lib/seo/hub-i18n";
 import { localizedHreflang, OG_LOCALE, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { trailLd, itemListLd, collectionPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
@@ -43,7 +44,9 @@ export function skiHubLd(lang: string): string {
   const t = hubStrings(lang);
   const translated = lang !== "en" && hasHubLocale(lang);
   const prefix = translated ? `/${lang}` : "";
-  const allItems = skiResortSeeds().map((r) => ({ name: localizedCity(r.name, lang, r.cc), url: `${prefix}/ski-weather/${r.slug}` }));
+  // The same name the visible list (SkiHubView) and the resort page's own H1 carry: the ski table
+  // first. localizedCity alone left 535 of the 546 ItemList names Latin in the Arabic JSON-LD.
+  const allItems = skiResortSeeds().map((r) => ({ name: localizedSkiName(r.slug, localizedCity(r.name, lang, r.cc), lang as PageLang), url: `${prefix}/ski-weather/${r.slug}` }));
   return jsonLdScript([
     trailLd([{ name: t("home"), url: prefix ? `${prefix}/` : "/" }, { name: t("ski.crumb"), url: `${prefix}/ski-weather` }]),
     itemListLd(t("ski.h1"), allItems),

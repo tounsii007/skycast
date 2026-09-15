@@ -26,6 +26,7 @@ import { sunGeometry } from "./place-sun-geometry";
 import { localizedLatitude } from "./city-page-locales";
 import { BCP47, type PageLang } from "./i18n-seo";
 import { latinNumber } from "./latin-number";
+import { rangePhraseIn, isSingleMountainRange } from "./range-locatives";
 import { SUMMIT_CONTEXT_DATA } from "./summit-context-locales";
 
 /** Standard atmospheric lapse rate, °C per 1,000 m — the textbook figure the prose names. */
@@ -34,7 +35,9 @@ export const LAPSE_RATE_C_PER_KM = 6.5;
 export interface SummitContextDict {
   /** Needs a valley height. Placeholders: {name} {summitM} {valleyM} {relief} {lapse}. */
   relief: [string, string];
-  /** Needs a prominence. Placeholders: {name} {prominenceM} {summitM} {range}. */
+  /** Needs a prominence. Placeholders: {name} {prominenceM} {summitM} {range} {rangePhrase}.
+   *  {range} is the ENGLISH range name; {rangePhrase} is the range with its preposition in the
+   *  page's language (range-locatives), for a language whose prose must not carry a Latin name. */
   prominence: [string, string];
   /** Always available. Placeholders: {name} {lat} {maxDay} {minDay}. */
   daylight: [string, string];
@@ -74,10 +77,14 @@ export function summitContext(lang: PageLang, m: SummitLike, localizedName?: str
   if (!d || !Number.isFinite(m.summitM)) return null;
   const g = sunGeometry(m.lat);
   const relief = m.valleyM != null && Number.isFinite(m.valleyM) ? m.summitM - m.valleyM : null;
+  const rangePhrase = m.range ? rangePhraseIn(m.range, lang) : null;
   const vars: Record<string, string> = {
     name: localizedName ?? m.name,
     country: localizedCountry ?? m.country,
     range: m.range ?? "",
+    // The Arabic and Persian sentences printed "في سلسلة Himalaya" / "در رشته‌کوه Himalaya": a bare
+    // English name after a hard-coded head word. The phrase table already says it natively.
+    rangePhrase: rangePhrase ?? "",
     lat: localizedLatitude(lang, m.lat),
     summitM: num(lang, Math.round(m.summitM), 0),
     valleyM: m.valleyM != null ? num(lang, Math.round(m.valleyM), 0) : "",
@@ -92,7 +99,12 @@ export function summitContext(lang: PageLang, m: SummitLike, localizedName?: str
   // of a gap to be worth a sentence; prominence needs a real figure and a range to name.
   const pool: string[] = [];
   if (relief != null && relief >= 300) pool.push(...d.relief);
-  if (m.prominenceM != null && m.prominenceM >= 100 && m.range) pool.push(...d.prominence);
+  // A language whose sentence takes the phrase gets it only where the table has one — 304 of the
+  // 621 ranges have none — and not where the "range" is the peak's own mountain (Ben Lomond); it
+  // then tells the relief or the daylight fact instead.
+  const needsPhrase = d.prominence.some((t) => t.includes("{rangePhrase}"));
+  const phraseFits = !!rangePhrase && !(m.range && isSingleMountainRange(m.range));
+  if (m.prominenceM != null && m.prominenceM >= 100 && m.range && (!needsPhrase || phraseFits)) pool.push(...d.prominence);
   pool.push(...d.daylight);
 
   const chosen = fill(pool[hash(`${m.name}|${m.summitM}`) % pool.length], vars);

@@ -23,7 +23,7 @@ import { trailLd, faqLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { compareBetterAnswer, compareFaq, compareHowAnswer, compareTempAnswer } from "@/lib/seo/compare-faq-i18n";
 import { clockGap, formatHours, utcOffsetHours } from "@/lib/seo/tz-offset";
 import { compareQaItems } from "@/lib/seo/compare-qa-i18n";
-import { SHOWCASE_PAIRS, SHOWCASE_CANONICAL, isIndexableComparePair, holidayTopPool, sampleHolidayCompare, holidayLabel, isrRotationSeed } from "@/lib/seo/compare-pairs";
+import { SHOWCASE_PAIRS, SHOWCASE_CANONICAL, isIndexableComparePair, holidayTopPool, sampleHolidayCompare, holidayLabel, isrRotationSeed, localizeHolidayPairs } from "@/lib/seo/compare-pairs";
 import { getClimateDirectCached } from "@/lib/seo/climate-cached";
 import { hasClimateData } from "@/lib/seo/climate-quality";
 import { countryCcsFromSlug } from "@/lib/seo/country-slug";
@@ -349,7 +349,9 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   // on 26.08.2026, all 123 sampled pages shipped one and the same link set — 20 identical
   // outbound links on 30,000 URLs. Mixing in the pair keeps the per-bucket rotation (Google
   // still discovers the whole ≤150 pool over time) while making the block differ page by page.
-  const holidayPool = holidayTopPool();
+  // Labels localized here when the page renders a fixed language; the untranslated (EN base) form
+  // follows the client locale, which only the client knows, and keeps the registry labels.
+  const holidayPool = viewLang ? localizeHolidayPairs(holidayTopPool(), viewLang) : holidayTopPool();
   const holidayInitial = sampleHolidayCompare(holidayPool, 6, stableHash(slug) + isrRotationSeed());
   // The "Top comparisons" heading, per language, computed HERE and handed down: the hub dictionary
   // it lives in carries all 34 languages (~350 KB) and must not ride into the client bundle for one

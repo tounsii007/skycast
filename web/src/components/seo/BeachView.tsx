@@ -26,7 +26,7 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { FaqList } from "@/components/seo/FaqList";
-import { holidayTopPool, sampleHolidayCompare, isrRotationSeed } from "@/lib/seo/compare-pairs";
+import { holidayTopPool, sampleHolidayCompare, isrRotationSeed, localizeHolidayPairs } from "@/lib/seo/compare-pairs";
 import { HolidayCompareStrip } from "@/components/seo/HolidayCompareStrip";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
@@ -102,7 +102,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   // "Urlaubsvergleiche" — hybrid holiday-comparison strip (flags per place). SSR seeded 20 for
   // crawlable links that rotate per ISR bucket (Google keeps discovering the ≤150 pool); the
   // client re-shuffles a fresh 20 on each visit from this high-intent destination surface.
-  const holidayPool = holidayTopPool();
+  const holidayPool = localizeHolidayPairs(holidayTopPool(), lang);
   const holidayInitial = sampleHolidayCompare(holidayPool, 6, isrRotationSeed());
   // Localized display name/country (r stays English for slug + nearby-list matching).
   const name = localizedBeachName(slug, localizedCity(r.name, lang, r.countryCode), lang as never);

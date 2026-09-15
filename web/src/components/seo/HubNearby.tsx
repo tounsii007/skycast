@@ -25,9 +25,8 @@ import { useLocation } from "@/lib/location-context";
 import { useGeolocate } from "@/lib/use-geolocate";
 import { myLocationLabel } from "@/lib/my-location-label";
 import { coarsenCoord } from "@/lib/geo-relocalize";
-import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { localizedCountry } from "@/lib/place-i18n";
 import { countryName } from "@/lib/seo/place-format";
-import { localizedMountainName } from "@/lib/seo/mountains-l10n";
 import { Flag } from "@/components/ui/Flag";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ACCENTS } from "@/lib/colors";
@@ -103,10 +102,15 @@ export function HubNearby({
   useEffect(() => {
     if (lat == null || lon == null) return;
     const ctrl = new AbortController();
-    setFailed(false);
-    fetch(`/api/hubs/nearby?kind=${kind}&lat=${coarsenCoord(lat)}&lon=${coarsenCoord(lon)}&n=8`, { signal: ctrl.signal })
+    // `lang`: die Route liefert den Namen fertig lokalisiert, aus den Tabellen der Zielseiten.
+    fetch(`/api/hubs/nearby?kind=${kind}&lat=${coarsenCoord(lat)}&lon=${coarsenCoord(lon)}&n=8&lang=${lang}`, { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((j: { items?: NearItem[] }) => setItems(Array.isArray(j.items) ? j.items : []))
+      .then((j: { items?: NearItem[] }) => {
+        // Ein früherer Fehlschlag wird erst mit der nächsten Antwort zurückgenommen, nicht
+        // synchron im Effekt (react-hooks/set-state-in-effect).
+        setFailed(false);
+        setItems(Array.isArray(j.items) ? j.items : []);
+      })
       .catch((err) => {
         if ((err as { name?: string })?.name === "AbortError") return;
         // Ein Fehlschlag darf den Hub nicht beschädigen: der Block verschwindet still,
@@ -114,16 +118,13 @@ export function HubNearby({
         setFailed(true);
       });
     return () => ctrl.abort();
-  }, [kind, lat, lon]);
+  }, [kind, lat, lon, lang]);
 
   if (failed) return null;
   // Ein leeres Ergebnis heißt: in erreichbarer Nähe liegt nichts Kuratiertes (ein Ski-Hub
   // für jemanden in Tunesien). Dann ist das Verzeichnis die richtige Antwort — der Block
   // verschwindet, statt eine leere Überschrift stehen zu lassen.
   if (items != null && items.length === 0) return null;
-
-  const label = (it: NearItem) =>
-    kind === "summit" ? localizedMountainName(it.slug, it.name, lang) : localizedCity(it.name, lang, it.countryCode);
 
   return (
     <section className="rounded-3xl glass p-5" aria-label={title}>
@@ -162,7 +163,7 @@ export function HubNearby({
               <span className="flag-dot">
                 <Flag code={it.countryCode} />
               </span>
-              <span className="font-medium">{label(it)}</span>
+              <span className="font-medium">{it.name}</span>
               <span className="tnum text-ink-dim">
                 · {fmtNum(it.km, bcp, { maximumFractionDigits: 0 })} km
                 {it.elevationM != null ? ` · ${fmtNum(it.elevationM, bcp, { maximumFractionDigits: 0 })} m` : ""}

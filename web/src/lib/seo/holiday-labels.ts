@@ -27,7 +27,7 @@ export const HOLIDAY_LABEL_I18N: Record<string, Record<string, string>> = {
   "valletta": { fr: "Malte", ru: "Мальта", uk: "Мальта", el: "Μάλτα", hu: "Málta", bg: "Малта", ar: "مالطا", fa: "مالت", ja: "マルタ", zh: "马耳他", ko: "몰타" },
   "funchal": { fr: "Madère", pl: "Madera", ru: "Мадейра", uk: "Мадейра", el: "Μαδέρα", bg: "Мадейра", ar: "ماديرا", fa: "مادیرا", ja: "マデイラ諸島", zh: "马德拉群岛", ko: "마데이라제도" },
   "ponta-delgada": { de: "Azoren", fr: "Açores", it: "Azzorre", pt: "Açores", nl: "Azoren", pl: "Azory", ru: "Азорские острова", uk: "Азорські острови", ro: "Azore", el: "Αζόρες", cs: "Azory", sk: "Azory", hu: "Azori-szigetek", sv: "Azorerna", da: "Azorerne", fi: "Azorit", nb: "Asorene", bg: "Азорски острови", hr: "Azori", sl: "Azori", lt: "Azorų salos", lv: "Azoru salas", et: "Assoorid", ca: "Açores", is: "Asoreyjar", ar: "الأزور", fa: "آزور", ja: "アゾレス諸島", zh: "亚速尔群岛", ko: "아조레스제도" },
-  "faro": { ru: "Алгарве", uk: "Алгарве", el: "Αλγκάρβε", bg: "Алгарве", lt: "Algarvė", ar: "الغارف", fa: "آلگارو", ja: "アルガルヴェ", zh: "阿尔加维", ko: "알가르브" },
+  "faro": { ru: "Алгарве", uk: "Алгарве", el: "Αλγκάρβε", bg: "Алгарве", lt: "Algarvė", ar: "الغارف", fa: "آلگاروه", ja: "アルガルヴェ", zh: "阿尔加维", ko: "알가르브" },
   "houmt-souk": { pl: "Dżerba", ru: "Джерба", uk: "Джерба", el: "Τζέρμπα", cs: "Džerba", sk: "Džerba", hu: "Dzerba", bg: "Джерба", sl: "Džerba", lt: "Džerba", lv: "Džerba", tr: "Cerbe", ar: "جربة", fa: "جربه", ja: "ジェルバ島", zh: "杰尔巴岛", ko: "제르바섬" },
   "denpasar": { ru: "Бали", uk: "Балі", el: "Μπαλί", bg: "Бали", lt: "Balis", is: "Balí", ar: "بالي", fa: "بالی", ja: "バリ島", zh: "巴厘岛", ko: "발리섬" },
   "mataram": { ru: "Ломбок", uk: "Ломбок", el: "Λομπόκ", bg: "Ломбок", lt: "Lombokas", lv: "Lomboka", ar: "لومبوك", fa: "لومبوک", ja: "ロンボク島", zh: "龙目岛", ko: "롬복섬" },

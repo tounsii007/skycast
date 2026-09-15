@@ -10,7 +10,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName } from "@/lib/seo/place-format";
 import { localizedCountry } from "@/lib/place-i18n";
-import { localizedRangePhrase } from "@/lib/seo/range-locatives";
+import { rangePhraseIn, localizedRangeName } from "@/lib/seo/range-locatives";
 import { getSummitCached } from "@/lib/seo/summit-cached";
 import { hasSummitData } from "@/lib/seo/data-quality";
 import { compass, fmtNum, speedUnit } from "@/lib/units";
@@ -60,6 +60,9 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   const country = localizedCountry(mt.countryCode, lang, countryName(mt.countryCode));
   const displayName = localizedMountainName(mt.slug, mt.name, lang);
   const displayBlurb = mountainDescOverride(mt.slug, lang, displayName) ?? localizedMountainBlurb(mt.slug, mt.blurb, lang);
+  // The range as the page prints it on its own (meta line, summary, "more in …" heading). The JSON-LD
+  // keeps the English name beside the Mountain's English `name`.
+  const rangeName = mt.range ? localizedRangeName(mt.range, lang) : null;
   // Evergreen paragraph from the peak's own record (relief / prominence / daylight) — the 1,430
   // summits without a hand-written description would otherwise carry no per-peak prose at all.
   const summitPara = summitContext(lang as never, mt, displayName, country);
@@ -110,7 +113,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   const summary = p("summary", {
     mountain: displayName,
     height: m(mt.summitM),
-    range: mt.range ?? country,
+    range: rangeName ?? country,
     summitTemp: `${n(now.summitTempC, 0)} °C`,
     freezing: m(now.freezingLevelM),
   });
@@ -131,7 +134,9 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
     const vi = (count: number, salt: number) => ((seed ^ Math.imul(salt, 0x9e3779b1)) >>> 0) % count;
     // Range as a fully localized locative phrase ("in den Anden", "en los Andes", "アンデス山脈で")
     // carrying its own preposition/article/case — so the geography reads native, not as raw English.
-    const rangePhrase = mt.range ? localizedRangePhrase(mt.range, lang) : null;
+    // null where the language has no phrase for this range: the sentence is then left out, rather
+    // than printing the English fallback "in the Alaska Range" inside the page's own language.
+    const rangePhrase = mt.range ? rangePhraseIn(mt.range, lang) : null;
     if (rangePhrase) parts.push(p(`auto.range.v${vi(5, 2)}`, { mountain: displayName, height: m(mt.summitM), rangePhrase, country }));
     else if (mt.nationalPeak) parts.push(p("auto.baseNat", { mountain: displayName, height: m(mt.summitM), country }));
     else parts.push(p("auto.base", { mountain: displayName, height: m(mt.summitM), country }));
@@ -264,7 +269,9 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
 
   return (
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
-      <SetPagePlace name={mt.name} countryCode={mt.countryCode} />
+      {/* The localized name: the top bar looks it up in the CITY table, which has no peaks, so the
+          English one stood there ("Mount Everest") above an Arabic H1. */}
+      <SetPagePlace name={displayName} countryCode={mt.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
@@ -278,7 +285,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
       <ViewHero view="summit" eyebrow={p("breadcrumb")} title={p("h1", { mountain: displayName })} summary={displayBlurb ? `${displayBlurb} ${summary}` : autoLead} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
       <p className="px-1 text-[13px] text-ink-soft" dir="ltr">
         <span className="tnum font-semibold">{m(mt.summitM)}</span>
-        {mt.range ? <> · {mt.range}</> : null} · {country}
+        {rangeName ? <> · {rangeName}</> : null} · {country}
         {mt.prominenceM ? <> · {p("prominence")} {m(mt.prominenceM)}</> : null}
         <> · {n(mt.lat, 3)}°, {n(mt.lon, 3)}°</>
       </p>
@@ -478,7 +485,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
         nearby={nearbyCards}
         countryTitle={p("inCountry", { country })}
         country={countryChips}
-        rangeTitle={p("inRange", { range: mt.range ?? "" })}
+        rangeTitle={p("inRange", { range: rangeName ?? "" })}
         range={rangeChips}
         continents={continentPools}
         show={{ nearby: 6, country: 8, range: 8, continent: 8 }}

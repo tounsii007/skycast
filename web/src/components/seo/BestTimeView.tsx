@@ -38,7 +38,8 @@ import { ComfortGauge } from "@/components/seo/ComfortGauge";
 import { InfoTip } from "@/components/ui/InfoTip";
 import { FaqList } from "@/components/seo/FaqList";
 import { ViewProse } from "@/components/seo/ViewProse";
-import { holidayTopPool, sampleHolidayCompare, isrRotationSeed } from "@/lib/seo/compare-pairs";
+import { holidayTopPool, sampleHolidayCompare, isrRotationSeed, localizeHolidayPairs } from "@/lib/seo/compare-pairs";
+import { localizedDestinationName } from "@/lib/seo/destination-name";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { HolidayCompareStrip } from "@/components/seo/HolidayCompareStrip";
 import { AdBanner, AdInArticle, AdMobileBanner, AdRectangle } from "@/components/ads";
@@ -111,7 +112,18 @@ export async function resolveBestTime(segments: string[]): Promise<ResolvedPlace
  *  not "Spain"; city → its exonym where one exists). Mutates the freshly-resolved object
  *  (never a shared dataset entry), leaving p.slug/coords untouched for canonical URLs. */
 function localizeName(p: ResolvedPlace, lang: string): void {
-  p.name = p.isCountry ? localizedCountry(p.countryCode, lang, p.name) : localizedCity(p.name, lang, p.countryCode);
+  if (p.isCountry) {
+    p.name = localizedCountry(p.countryCode, lang, p.name);
+    return;
+  }
+  // A curated holiday destination (an island, a resort, a region, a country-sized alias) is named
+  // by the chain its own beach/ski page uses — see lib/seo/destination-name. /ar/best-time-to-visit/
+  // koh-samui was headed "Koh Samui" while /ar/beach-weather/koh-samui said "كو ساموي". A settlement
+  // from the place store keeps the city table alone, exactly as before.
+  const curated = vacationAlias(p.slug) ?? resolveVacation(p.slug) ?? resolveBeach(p.slug) ?? resolveSki(p.slug);
+  p.name = curated && curated.countryCode === p.countryCode
+    ? localizedDestinationName(p.name, p.countryCode, lang, p.slug)
+    : localizedCity(p.name, lang, p.countryCode);
 }
 
 /** Localized metadata for a best-time page (shared by the bare + /<lang>/ routes). */
@@ -223,7 +235,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   // "Urlaubsvergleiche" — hybrid holiday-comparison strip (flags per place). SSR seeded 20 for
   // crawlable links that rotate per ISR bucket (Google keeps discovering the ≤150 pool); the
   // client re-shuffles a fresh 20 on each visit from this high-intent decision surface.
-  const holidayPool = holidayTopPool();
+  const holidayPool = localizeHolidayPairs(holidayTopPool(), lang);
   const holidayInitial = sampleHolidayCompare(holidayPool, 6, isrRotationSeed());
   // The same-city /climate link shares the 50k gate with this page — link it only where indexable
   // (below the gate both are noindex, so linking just chains one noindex page to another).

@@ -792,6 +792,27 @@ const EXONYM_CC: Record<string, string> = {
   "The Hague": "NL", Thessaloniki: "GR", Tokyo: "JP", Toronto: "CA", Tripoli: "LY",
   Tunis: "TN", Turin: "IT", Venice: "IT", Vienna: "AT", Vilnius: "LT",
   Warsaw: "PL", Washington: "US", Yerevan: "AM", Zagreb: "HR", Zurich: "CH",
+  // Holiday destinations given an Arabic/Persian name on 15.09.2026 (place-major-exonyms), each
+  // under its home — including the few MENA towns among them (Petra, Aqaba, …), so a namesake
+  // elsewhere (Petra on Mallorca) keeps its own name rather than the Jordanian one.
+  Bali: "ID", Mallorca: "ES", "Koh Samui": "TH", Krabi: "TH", Sicily: "IT",
+  Hammamet: "TN", "Punta Cana": "DO", Malta: "MT", Maui: "US", Waikiki: "US",
+  Algarve: "PT", Amalfi: "IT", Bodrum: "TR", "Sharm El Sheikh": "EG", Boracay: "PH",
+  "Quebec City": "CA", "Québec": "CA", Lombok: "ID", Cappadocia: "TR", "Lake Como": "IT",
+  Tuscany: "IT", Puglia: "IT", "Turks and Caicos": "TC", "Koh Phi Phi": "TH", Palawan: "PH",
+  "El Nido": "PH", "Gili Islands": "ID", Oahu: "US", "Big Island": "US", "Los Cabos": "MX",
+  Yellowstone: "US", Yosemite: "US", "Grand Canyon": "US", Zion: "US", Sedona: "US",
+  "Napa Valley": "US", "Big Sur": "US", "Glacier National Park": "US", "Bryce Canyon": "US", Serengeti: "TZ",
+  "Masai Mara": "KE", "Kruger National Park": "ZA", "Okavango Delta": "BW", Ngorongoro: "TZ", Provence: "FR",
+  Andalusia: "ES", Dolomites: "IT", "Swiss Alps": "CH", "Scottish Highlands": "GB", "Lake District": "GB",
+  Cornwall: "GB", Lapland: "FI", "French Riviera": "FR", Cotswolds: "GB", Patagonia: "AR",
+  "Galápagos": "EC", "Machu Picchu": "PE", "Torres del Paine": "CL", "Iguazú": "AR", Atacama: "CL",
+  "Halong Bay": "VN", Ubud: "ID", Bohol: "PH", Petra: "JO", "Wadi Rum": "JO",
+  "Dead Sea": "JO", "St. Barts": "BL", Tobago: "TT", "La Palma": "ES", Providenciales: "TC",
+  "Amalfi Coast": "IT", Tozeur: "TN", "Sidi Bou Saïd": "TN", Chefchaouen: "MA", Merzouga: "MA",
+  Ouarzazate: "MA", Ifrane: "MA", Siwa: "EG", Fethiye: "TR", Pamukkale: "TR",
+  "Ölüdeniz": "TR", Aqaba: "JO", Nizwa: "OM", Musandam: "OM", AlUla: "SA",
+  Podgorica: "ME", Kutaisi: "GE", Cairns: "AU",
 };
 
 /** Does this entry's exonym apply in `cc`? A caller without a country gets the old behaviour. */

@@ -18,6 +18,7 @@ import { citySlug } from "@/lib/seo/place-format";
 import { getBriefsSparse } from "@/lib/forecast-server";
 import { comparePairSlug } from "@/lib/slug";
 import { ISLAND_REGION_SLUGS, localizeHolidayLabel } from "@/lib/seo/holiday-labels";
+import { localizedDestinationName } from "@/lib/seo/destination-name";
 import type { City } from "@/lib/world-cities";
 
 // Established, already-known comparison URLs — kept as the canonical form for their pair.
@@ -1030,6 +1031,24 @@ export function holidayTopPool(): HolidayComparePair[] {
   }
   holidayTopCache = out;
   return out;
+}
+
+/** The strip's pairs with BOTH labels in `lang`, resolved here on the server — the strip is a
+ *  client component, and the curated datasets behind a destination's name must not follow it.
+ *
+ *  The label table (holiday-labels) names islands and regions only; city destinations, its own
+ *  comment says, "localize via the normal place-i18n". Nothing on the way called it, though: on
+ *  /ar the strip printed "Dubai vs Hurghada" and "Cancún vs Punta Cana" in Latin beside
+ *  "مايوركا vs كريت" (probe of 15.09.2026). Now the table answers first, and a label it does not
+ *  carry takes the name its own page uses (lib/seo/destination-name). English keeps the
+ *  registry's labels as written. */
+export function localizeHolidayPairs(pairs: HolidayComparePair[], lang: string): HolidayComparePair[] {
+  if (lang === "en") return pairs;
+  const label = (slug: string, base: string, cc: string) => {
+    const own = localizeHolidayLabel(slug, base, lang);
+    return own !== base ? own : localizedDestinationName(base, cc, lang);
+  };
+  return pairs.map((p) => ({ ...p, aLabel: label(p.a, p.aLabel, p.aCc), bLabel: label(p.b, p.bLabel, p.bCc) }));
 }
 
 // Deterministic seeded PRNG (mulberry32) — server-side sample only; the client re-samples with

@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
 import { beachSlugs, resolveBeach, curatedSlug, type Destination } from "@/lib/seo/curated";
 import { localizedCity } from "@/lib/place-i18n";
+import { localizedBeachName } from "@/lib/seo/beach-names-l10n";
 import { hubStrings, hasHubLocale } from "@/lib/seo/hub-i18n";
 import { localizedHreflang, OG_LOCALE, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { trailLd, itemListLd, collectionPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
@@ -44,7 +45,9 @@ export function beachHubLd(lang: string): string {
   const t = hubStrings(lang);
   const translated = lang !== "en" && hasHubLocale(lang);
   const prefix = translated ? `/${lang}` : "";
-  const allItems = beachSeeds().map((b) => ({ name: localizedCity(b.name, lang, b.cc), url: `${prefix}/beach-weather/${b.slug}` }));
+  // The same name the visible list (BeachHubView) and the beach page's own H1 carry: the beach table
+  // first. localizedCity alone left 2,302 of the 2,405 ItemList names Latin in the Arabic JSON-LD.
+  const allItems = beachSeeds().map((b) => ({ name: localizedBeachName(b.slug, localizedCity(b.name, lang, b.cc), lang as PageLang), url: `${prefix}/beach-weather/${b.slug}` }));
   return jsonLdScript([
     trailLd([{ name: t("home"), url: prefix ? `${prefix}/` : "/" }, { name: t("beach.crumb"), url: `${prefix}/beach-weather` }]),
     itemListLd(t("beach.h1"), allItems),

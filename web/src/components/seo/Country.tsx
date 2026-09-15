@@ -7,6 +7,7 @@ import { topCitiesOf, regionsOf } from "@/lib/db/seo";
 import { getBriefsSparse } from "@/lib/forecast-server";
 import { cachedJson, RANK_BRIEFS_TTL } from "@/lib/server/kv-cache";
 import { airportsOf, airportPath } from "@/lib/seo/airports";
+import { localizedAirportName } from "@/lib/seo/airport-label";
 import { trailLd, countryLd, itemListLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { localizedCity, localizedCountry, localizedRegion } from "@/lib/place-i18n";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -132,13 +133,14 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
           <h2 className="text-sm font-semibold text-ink">{ps(lang, "country.airports", { country })}</h2>
           <div className="mt-3 flex flex-wrap gap-2 suggest-row">
             {/* Der Flughafendatensatz ist englisch: auf /de/country/germany stand "Munich (MUC)".
-                localizedCity trifft nur den eindeutigen Fall — Munich -> München, Nuremberg ->
-                Nürnberg, Vienna -> Wien — und laesst zusammengesetzte Namen ("Frankfurt Main",
-                "Leipzig–Altenburg") unberuehrt, weil sie in keiner Ortstabelle stehen. Kein
-                Ratespiel also, sondern derselbe kuratierte Abgleich wie bei den Staedtelisten. */}
+                localizedAirportName ist der kuratierte Abgleich, mit dem die Flughafenseite ihre
+                eigene H1 bildet: ganzer Name, sonst der Stadtteil VORN, Trennzeichen unveraendert.
+                localizedCity allein liess zusammengesetzte Namen ganz lateinisch — auf /ar stand
+                "Frankfurt Main" und "Aachen-Merzbrück", obwohl Frankfurt und Aachen eine arabische
+                Zeile haben. Was in keiner Tabelle steht (Main, Merzbrück), bleibt, wie es ist. */}
             {airports.map((a) => (
               <Link key={a.iata} href={`${prefix}${airportPath(a)}`} className="chip">
-                {localizedCity(a.name, lang, a.countryCode)} ({a.iata})
+                {localizedAirportName(a.name, lang, a.countryCode)} ({a.iata})
               </Link>
             ))}
           </div>

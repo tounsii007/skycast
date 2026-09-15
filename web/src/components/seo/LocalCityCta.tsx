@@ -17,12 +17,13 @@ import { useLocation, PLACE_KEY } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 import { countrySlugFromCode, slugify } from "@/lib/slug";
+import { localizedCity } from "@/lib/place-i18n";
 import type { GeoPlace } from "@/lib/types";
 
 export function LocalCityCta({ kind, labelKey }: { kind: "pollen" | "air-quality" | "flood-risk" | "river-weather"; labelKey: string }) {
   const { place } = useLocation();
   const { code, t } = useLocale();
-  const [target, setTarget] = useState<{ href: string; name: string } | null>(null);
+  const [target, setTarget] = useState<{ href: string; name: string; cc: string } | null>(null);
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -36,7 +37,7 @@ export function LocalCityCta({ kind, labelKey }: { kind: "pollen" | "air-quality
       const prefix = (SEO_LANGS as readonly string[]).includes(code) ? `/${code}` : "";
       const country = countrySlugFromCode(p.countryCode) || slugify(p.country || "");
       const city = slugify(p.name || "");
-      if (country && city) setTarget({ href: `${prefix}/${kind}/${country}/${city}`, name: p.name });
+      if (country && city) setTarget({ href: `${prefix}/${kind}/${country}/${city}`, name: p.name, cc: p.countryCode });
     });
     return () => cancelAnimationFrame(frame);
   }, [kind, place, code]);
@@ -45,7 +46,9 @@ export function LocalCityCta({ kind, labelKey }: { kind: "pollen" | "air-quality
   // Drawn by the shared PlaceCtaCard (v1.25.99), the same card the other view hubs use.
   return (
     <PlaceCtaCard href={target.href} accent={BRAND} className="mb-4">
-      {t(labelKey)}: {target.name}
+      {/* The stored place carries the geocoder's name ("Marburg"); on /ar/pollen that stood in Latin
+          after an Arabic label. Same lookup the page heading uses for the same place. */}
+      {t(labelKey)}: {localizedCity(target.name, code, target.cc)}
       {kind === "air-quality" && <LiveAqi lat={place.latitude} lon={place.longitude} locale={code} />}
       {kind === "pollen" && <LivePollen lat={place.latitude} lon={place.longitude} locale={code} />}
     </PlaceCtaCard>

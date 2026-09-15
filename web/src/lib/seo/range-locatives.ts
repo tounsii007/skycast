@@ -10859,3 +10859,36 @@ export const RANGE_LOCATIVE: Partial<Record<PageLang, Record<string, string>>> =
 export function localizedRangePhrase(range: string, lang: PageLang): string {
   return RANGE_LOCATIVE[lang]?.[range] ?? RANGE_LOCATIVE.en?.[range] ?? `in the ${range}`;
 }
+
+// The bare range NAME, for the places a page prints it on its own ("8,849 m · Himalaya · Nepal",
+// "More in the {range}"). There is no name table — there is this one. Arabic and Persian build the
+// locative as a plain preposition in front of the unchanged name (ar "في" / "على", fa "در"), so the
+// name is the phrase minus that word: "في جبال الهيمالايا" → "جبال الهيمالايا". Elsewhere the name
+// is inflected inside the phrase (ru "в Гималаях") and cannot be read off it; there the English
+// name stays, as it always has. /ar/mountains/everest printed "Himalaya" twice inside Arabic copy.
+const BARE_NAME_PREFIXES: Partial<Record<PageLang, readonly string[]>> = { ar: ["في ", "على "], fa: ["در "] };
+
+/** The range's own name in `lang` where the locative table yields it (ar, fa); otherwise the
+ *  English name unchanged. */
+export function localizedRangeName(range: string, lang: PageLang): string {
+  const phrase = RANGE_LOCATIVE[lang]?.[range];
+  const prefix = phrase ? BARE_NAME_PREFIXES[lang]?.find((p) => phrase.startsWith(p)) : undefined;
+  return phrase && prefix ? phrase.slice(prefix.length) : range;
+}
+
+/** The locative phrase in `lang` when the table has one — and NULL for a language that has none,
+ *  instead of localizedRangePhrase's English fallback. The table covers 317 ranges; the mountain
+ *  dataset names 621 (measured 15.09.2026), so for the other 304 the fallback printed "in the
+ *  Alaska Range" inside Arabic, Persian, German or Chinese copy. A caller that gets null leaves
+ *  the range out of the sentence. English keeps its generic "in the <range>". */
+export function rangePhraseIn(range: string, lang: PageLang): string | null {
+  return RANGE_LOCATIVE[lang]?.[range] ?? (lang === "en" ? localizedRangePhrase(range, "en") : null);
+}
+
+/** A "range" that is really ONE mountain (Ben Lomond, Palgong). The Arabic column marks those
+ *  itself: "على جبل …" (on the mountain) where every real range reads "في …" (in). A sentence about
+ *  "higher ground in the range" turns into a tautology there — "Ben Lomond … on Mount Ben Lomond"
+ *  — which the Arabic reviewers of 15.09.2026 would not publish. */
+export function isSingleMountainRange(range: string): boolean {
+  return RANGE_LOCATIVE.ar?.[range]?.startsWith("على ") ?? false;
+}
