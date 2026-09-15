@@ -4,7 +4,7 @@
 // keyword list — so the "information gain" is in the crawlable HTML, not behind hydration.
 // Renders nothing when there are no visible insights (keeps thin days clean).
 import type { WeatherInsight } from "@/lib/weather/insights/types";
-import { insightCopy } from "@/lib/weather/insights/messages";
+import { insightCopy, INSIGHT_NATIVE_LANGS } from "@/lib/weather/insights/messages";
 
 const CATEGORY_ACCENT: Record<string, string> = {
   temperature: "border-s-rose-400/70",
@@ -17,6 +17,10 @@ const CATEGORY_ACCENT: Record<string, string> = {
 };
 
 export function WeatherInsights({ insights, lang }: { insights: WeatherInsight[]; lang: string }) {
+  // Native copy exists for en + de only; every other language fell back to English, so the
+  // Arabic, French, Japanese … city pages carried an English "What stands out in today's
+  // weather" block (15.09.2026). Until the copy is translated the section stays off there.
+  if (!INSIGHT_NATIVE_LANGS.includes(lang)) return null;
   const visible = insights.filter((i) => i.visible);
   if (visible.length === 0) return null;
   const section = insightCopy(lang, "insight.section", {}) ?? { title: "Weather insights", body: "" };

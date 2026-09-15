@@ -205,14 +205,17 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
         {/* Visible H2 over the AQI block — the section previously led straight into the
             gauge with only an aria-label, so the outline had no heading here (K6). */}
         <h2 className="mb-4 text-sm font-semibold text-ink">{ps(lang, "aqi.indexSection")}</h2>
-        <div className="flex items-center gap-4">
+        {/* Wraps: ring, text and the EU box in one fixed row left the text ~110 px on a phone, and
+            the Russian "Умеренное" / "чувствительным" ran out of it (15.09.2026). The text keeps
+            at least 11rem beside the ring; the EU box drops to its own line when it would not fit. */}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
           {/* AQI as a radial gauge (value centred) on the 0–300 health scale — the
               same metric-ring language as the overview page. */}
           <span className="relative grid size-16 shrink-0 place-items-center">
             <RingGauge value={air.aqi} max={300} color={band.color} size={64} />
             <span className="absolute text-xl font-bold tracking-tight tnum" style={{ color: band.color }}>{fmtNum(round(air.aqi), bcp)}</span>
           </span>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1 basis-44 hyphens-auto [overflow-wrap:break-word]">
             <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{ps(lang, "aqi.usAqi")}</div>
             <div className="text-lg font-semibold text-ink">{band.label}</div>
             <div className="text-sm text-ink-dim">{advice}</div>

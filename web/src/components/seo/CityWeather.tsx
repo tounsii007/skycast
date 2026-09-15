@@ -348,7 +348,11 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     const m = Math.round(ms / 60000);
     return `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`;
   };
-  const appS = (STRINGS[lang] ?? STRINGS.en) as Record<string, string>;
+  // Every key through tstr (STRINGS → EXTRA → base language → en). `STRINGS[lang] ?? STRINGS.en`
+  // skipped EXTRA — where ja/ko/vi/zh keep their app strings — so the Japanese 14-day and hourly
+  // pages read "Sunrise", "Sunset" and "Weather overview" (15.09.2026). Lookups only: never pass
+  // this object on as a prop (a Proxy has no keys to serialise).
+  const appS = new Proxy({} as Record<string, string>, { get: (_t, k) => tstr(lang, String(k)) });
   const dayLabels: DayLabels = {
     feelsLike: t.facts.feelsLike,
     wind: t.facts.wind,
@@ -359,11 +363,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     sunset: appS["m.sunset"],
     daylight: appS["m.daylight"],
     expand: t.details,
-    // NICHT ueber appS: `nav.more` und `act.close` stehen in EXTRA, nicht in STRINGS — der
-    // Knopf trug dadurch gar keine Beschriftung. Dieselbe Kette wie appStr weiter unten, die
-    // beide Tabellen und das englische Rueckfallnetz kennt.
-    more: STRINGS[lang]?.["nav.more"] ?? EXTRA[lang]?.["nav.more"] ?? EXTRA.en["nav.more"],
-    close: STRINGS[lang]?.["act.close"] ?? EXTRA[lang]?.["act.close"] ?? EXTRA.en["act.close"],
+    // `nav.more` and `act.close` live in EXTRA only — fine now that appS goes through tstr.
+    more: appS["nav.more"],
+    close: appS["act.close"],
   };
   const forecastDays: DayDetail[] = fc.daily.map((d) => {
     const w = windByDay.get(d.date);

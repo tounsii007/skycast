@@ -69,7 +69,10 @@ const LEVEL_COLOR: Record<"high" | "medium" | "low", string> = {
 export function ForecastConfidenceCard({ consensus, lang }: { consensus: ForecastConsensus; lang: string }) {
   if (consensus.level === "unknown") return null;
   const level = consensus.level as "high" | "medium" | "low";
-  const t = BUNDLES[lang] ?? EN;
+  // en + de only: every other language got this card in English on the city page (15.09.2026),
+  // so it stays off there until the copy is translated — the same rule as WeatherInsights.
+  const t = BUNDLES[lang];
+  if (!t) return null;
 
   return (
     <section aria-labelledby="forecast-confidence-title" className="mt-6 rounded-xl border border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] p-4">

@@ -319,18 +319,18 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
             >
               <details className="group/day">
                 <summary className="group flex cursor-pointer list-none flex-col gap-2 marker:hidden [&::-webkit-details-marker]:hidden">
+                  {/* Badge UNDER the date, as EventDaysGrid does since 12.09.2026: beside it, badge and
+                      chevron left "19. Sept." ~20 px too little on a 390 px phone (15.09.2026). */}
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <div className="text-xs font-semibold uppercase tracking-wide text-ink-dim">{dfWeekday.format(D(d.date))}</div>
-                      <div className="text-sm font-semibold text-ink">{dfDay.format(D(d.date))}</div>
+                      <div className="whitespace-nowrap text-sm font-semibold text-ink">{dfDay.format(D(d.date))}</div>
+                      <span className={`mt-1 inline-flex w-fit rounded-full px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${d.source === "forecast" ? "bg-brand/20 text-brand" : "bg-veil-strong text-ink-dim"}`}>
+                        {d.source === "forecast" ? t("okt.badgeForecast") : t("okt.badgeTypical")}
+                      </span>
                     </div>
-                    <span
-                      className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${d.source === "forecast" ? "bg-brand/20 text-brand" : "bg-veil-strong text-ink-dim"}`}
-                    >
-                      {d.source === "forecast" ? t("okt.badgeForecast") : t("okt.badgeTypical")}
-                    </span>
-                      <SummaryChevron rotateClass="group-open/day:rotate-180" />
-                    </div>
+                    <SummaryChevron rotateClass="group-open/day:rotate-180" />
+                  </div>
                   {(isWarmest || isWettest) && (
                     <span className={`inline-flex w-fit items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${isWarmest ? "bg-hot/15 text-hot" : "bg-brand/15 text-brand"}`}>
                       {isWarmest ? t("okt.dayWarmest") : t("okt.dayWettest")}

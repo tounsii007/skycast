@@ -124,13 +124,13 @@ export function NewsRanking({ rows, metric, lang }: { rows: NewsRow[]; metric: N
       <h2 className="px-5 pb-1 pt-5 text-sm font-semibold text-ink">{section}</h2>
       <table className="w-full text-sm">
         <thead>
-          <tr className="text-left text-[10px] uppercase tracking-wide text-ink-dim">
-            <th scope="col" className="py-2 pl-5 pr-2 font-semibold">{h.rank}</th>
+          <tr className="text-start text-[10px] uppercase tracking-wide text-ink-dim">
+            <th scope="col" className="py-2 ps-5 pe-2 font-semibold">{h.rank}</th>
             <th scope="col" className="px-2 py-2 font-semibold">{h.city}</th>
             {showCond && <th scope="col" className="hidden px-2 py-2 font-semibold sm:table-cell">{h.cond}</th>}
-            {showHilo && <th scope="col" className="hidden px-2 py-2 text-right font-semibold md:table-cell">{h.hilo}</th>}
-            {showWind && <th scope="col" className="hidden px-2 py-2 text-right font-semibold sm:table-cell">{h.wind}</th>}
-            <th scope="col" className="py-2 pl-2 pr-5 text-right font-semibold">{valueHead}</th>
+            {showHilo && <th scope="col" className="hidden px-2 py-2 text-end font-semibold md:table-cell">{h.hilo}</th>}
+            {showWind && <th scope="col" className="hidden px-2 py-2 text-end font-semibold sm:table-cell">{h.wind}</th>}
+            <th scope="col" className="py-2 ps-2 pe-5 text-end font-semibold">{valueHead}</th>
           </tr>
         </thead>
         <tbody>
@@ -141,21 +141,21 @@ export function NewsRanking({ rows, metric, lang }: { rows: NewsRow[]; metric: N
             const medal = i === 0 ? "var(--color-medal-gold)" : i === 1 ? "var(--color-medal-silver)" : i === 2 ? "var(--color-medal-bronze)" : null;
             return (
               <tr key={r.name} className="border-t border-veil-strong transition hover:bg-veil">
-                <th scope="row" className={`py-2.5 pl-5 pr-2 text-left text-xs font-normal tnum ${medal ? "font-bold" : "text-ink-dim"}`} style={medal ? { color: medal } : undefined}>{i + 1}</th>
+                <th scope="row" className={`py-2.5 ps-5 pe-2 text-start text-xs font-normal tnum ${medal ? "font-bold" : "text-ink-dim"}`} style={medal ? { color: medal } : undefined}>{i + 1}</th>
                 <td className="px-2 py-2.5 font-medium text-ink">
                   {/* min-h-6: 30 bare text links of ~17 px height were the page's whole tap surface. */}
-                  {r.href ? <Link href={r.href} className="inline-flex min-h-6 items-center transition hover:underline">{r.name}</Link> : r.name}
+                  {r.href ? <Link href={r.href} className="inline-flex min-h-6 min-w-6 items-center transition hover:underline">{r.name}</Link> : r.name}
                 </td>
                 {showCond && <td className="hidden px-2 py-2.5 text-ink-dim sm:table-cell">{r.code != null ? conditionLabel(weatherInfo(r.code).kind, lc) : "—"}</td>}
-                {showHilo && <td className="hidden px-2 py-2.5 text-right tnum text-ink-soft md:table-cell">{r.tempMax != null ? `${round(r.tempMax)}° / ${round(r.tempMin ?? r.tempMax)}°` : "—"}</td>}
-                {showWind && <td className="hidden px-2 py-2.5 text-right tnum text-ink-dim sm:table-cell">{r.wind != null ? `${round(r.wind)} km/h` : "—"}</td>}
-                <td className="py-2.5 pl-2 pr-5">
+                {showHilo && <td className="hidden px-2 py-2.5 text-end tnum text-ink-soft md:table-cell">{r.tempMax != null ? `${round(r.tempMax)}° / ${round(r.tempMin ?? r.tempMax)}°` : "—"}</td>}
+                {showWind && <td className="hidden px-2 py-2.5 text-end tnum text-ink-dim sm:table-cell">{r.wind != null ? `${round(r.wind)} km/h` : "—"}</td>}
+                <td className="py-2.5 ps-2 pe-5">
                   <div className="flex items-center justify-end gap-2">
                     <span className="relative block h-2 w-9 shrink-0 overflow-hidden rounded-full bg-veil-strong sm:w-14 lg:w-20">
                       <span className="news-bar absolute inset-y-0 left-0 rounded-full" style={{ width: `${barPct(r.value)}%`, background: cfg.color(r.value), animationDelay: `${Math.min(i * 25, 600)}ms` }} />
                     </span>
                     <span
-                      className={`tnum w-16 text-right font-semibold ${isAlarm ? "weathervio-alarm" : ""}`}
+                      className={`tnum w-16 text-end font-semibold ${isAlarm ? "weathervio-alarm" : ""}`}
                       style={{ color: isAlarm ? ACCENTS.bad : i === 0 ? cfg.color(r.value) : undefined }}
                     >
                       {lead}

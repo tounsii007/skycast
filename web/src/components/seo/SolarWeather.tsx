@@ -59,7 +59,9 @@ function Tile({ label, value, unit, color, big }: { label: string; value: string
   return (
     <div className="metric-tile px-3.5 py-3">
       <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label}</div>
-      <div className={`tnum mt-1 font-semibold ${big ? "text-2xl" : "text-base"}`} style={color ? { color } : undefined}>
+      {/* Long words break instead of being cut by the tile: the Russian "Ориентация на юг" lost
+          14 px in the three-up system row on a phone (15.09.2026). */}
+      <div className={`tnum mt-1 font-semibold hyphens-auto [overflow-wrap:break-word] ${big ? "text-2xl" : "text-base"}`} style={color ? { color } : undefined}>
         {value}
         {unit && <span className="ms-1 text-[11px] font-normal text-ink-dim">{unit}</span>}
       </div>
@@ -327,7 +329,10 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
               </div>
             )}
           </div>
-          <div className="grid flex-1 grid-cols-2 gap-2.5 sm:grid-cols-4">
+          {/* basis-64: with flex-1 alone (basis 0) the grid always "fit" beside the yield block and
+              took what was left — 34 px on an Arabic phone, where the tiles cut "4.4 kWh/kWp" off
+              (15.09.2026). Now it wraps under the block when there is no room for 16rem. */}
+          <div className="grid flex-1 basis-64 grid-cols-2 gap-2.5 sm:grid-cols-4">
             <Tile label={ps(lang, "solar.clearSkyPotential")} value={n1(clearSky)} unit="kWh/kWp" />
             <Tile label={ps(lang, "solar.cloudLoss")} value={`${loss}%`} color={loss > 25 ? ACCENTS.warn : ACCENTS.good} />
             <Tile label={ps(lang, "solar.sunshine")} value={n1(a.today.sunshineHours)} unit="h" />
