@@ -17,9 +17,10 @@ const CATEGORY_ACCENT: Record<string, string> = {
 };
 
 export function WeatherInsights({ insights, lang }: { insights: WeatherInsight[]; lang: string }) {
-  // Native copy exists for en + de only; every other language fell back to English, so the
-  // Arabic, French, Japanese … city pages carried an English "What stands out in today's
-  // weather" block (15.09.2026). Until the copy is translated the section stays off there.
+  // Every page language carries native copy since 15.09.2026 (lib/weather/insights/messages,
+  // translated and read by a second native reviewer). The gate stays for anything else: a
+  // language without copy would only get the English fallback, and an English block on a
+  // localized page is exactly what had to be switched off before the translation existed.
   if (!INSIGHT_NATIVE_LANGS.includes(lang)) return null;
   const visible = insights.filter((i) => i.visible);
   if (visible.length === 0) return null;

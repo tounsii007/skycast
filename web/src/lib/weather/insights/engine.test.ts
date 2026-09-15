@@ -1,7 +1,8 @@
 import { describe, it, expect } from "vitest";
 import type { Forecast, HourPoint, DayPoint, CurrentWeather } from "@/lib/types";
+import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 import { computeInsights, buildWeatherInsights } from "./engine";
-import { insightCopy } from "./messages";
+import { insightCopy, INSIGHT_MESSAGE_KEYS, INSIGHT_NATIVE_LANGS } from "./messages";
 import type { WeatherInsight } from "./types";
 
 const BASE = new Date("2026-07-14T12:00:00Z").getTime();
@@ -154,10 +155,32 @@ describe("optional insights — gated on supplied baselines (no fabrication)", (
     expect(computeInsights(fc, { models: MODELS }).some((i) => i.category === "climate")).toBe(false);
     const ins = computeInsights(fc, {
       models: MODELS,
-      climate: { dailyMeanMax: 26.8, forecastMaxPercentile: 95, periodLabel: "mid-July", since: "since 1991" },
+      climate: { dailyMeanMax: 26.8, forecastMaxPercentile: 95, sinceYear: 1991 },
     });
     expect(byId(ins, "temp-anomaly")!.values.delta).toBe(4.2);
     expect(byId(ins, "percentile-warm")!.values.top).toBe(5);
+  });
+
+  it("hands the forecast day and the record's first year over as data, never as English prose", () => {
+    const fc = makeForecast({ daily: [{ tempMax: 31 }] });
+    const ins = computeInsights(fc, {
+      models: MODELS,
+      climate: { dailyMeanMax: 26.8, forecastMaxPercentile: 95, sinceYear: 1991 },
+    });
+    expect(byId(ins, "temp-anomaly")!.values.period).toBe(fc.daily[0].date);
+    expect(byId(ins, "percentile-warm")!.values).toMatchObject({ period: fc.daily[0].date, since: 1991 });
+    // A rank without the span it was measured over is a claim without its basis.
+    const noSpan = computeInsights(fc, { models: MODELS, climate: { dailyMeanMax: 26.8, forecastMaxPercentile: 95 } });
+    expect(byId(noSpan, "percentile-warm")).toBeUndefined();
+    expect(byId(noSpan, "temp-anomaly")).toBeTruthy();
+  });
+
+  it("never ranks a day among the warmest or coolest 0 %", () => {
+    const fc = makeForecast({ daily: [{ tempMax: 31 }] });
+    const warm = computeInsights(fc, { models: MODELS, climate: { forecastMaxPercentile: 99.7, sinceYear: 1991 } });
+    expect(byId(warm, "percentile-warm")!.values.top).toBe(1);
+    const cold = computeInsights(fc, { models: MODELS, climate: { forecastMaxPercentile: 0.2, sinceYear: 1991 } });
+    expect(byId(cold, "percentile-cold")!.values.bottom).toBe(1);
   });
 });
 
@@ -172,7 +195,7 @@ describe("selection — ranking, per-category cap, overall cap", () => {
     const all = buildWeatherInsights(fc, {
       models: MODELS,
       yesterdayMax: 25,
-      climate: { dailyMeanMax: 26, forecastMaxPercentile: 95, periodLabel: "mid-July", since: "since 1991" },
+      climate: { dailyMeanMax: 26, forecastMaxPercentile: 95, sinceYear: 1991 },
     });
     const visible = all.filter((i) => i.visible);
     expect(visible.length).toBeLessThanOrEqual(5);
@@ -195,22 +218,104 @@ describe("selection — ranking, per-category cap, overall cap", () => {
 });
 
 describe("messages — localization + fallback", () => {
-  it("resolves EN + DE natively and falls back to EN for other languages", () => {
-    const values = { delta: 4, feels: 24, temp: 20 };
-    expect(insightCopy("en", "insight.feelsWarmer", values)!.body).toContain("4 °C warmer");
-    expect(insightCopy("de", "insight.feelsWarmer", values)!.body).toContain("4 °C wärmer");
-    expect(insightCopy("fr", "insight.feelsWarmer", values)!.title).toBe(insightCopy("en", "insight.feelsWarmer", values)!.title);
+  const PAGE_LANGS = ["en", ...SEO_LANGS];
+  // One value per placeholder, in the shapes the engine emits: numbers (a decimal and a negative
+  // among them), "HH:MM" clock times, a "YYYY-MM-DD" day and a bare year.
+  const ALL = {
+    delta: 4.2, feels: -12, temp: 31, min: 22, gust: 52, prob: 70, total: 2.4, spread: 0.8,
+    top: 5, bottom: 10, time: "14:00", start: "09:00", end: "12:00", period: "2026-07-15", since: 1991,
+  };
+
+  it("carries native copy for every page language — en plus every SEO language", () => {
+    expect([...INSIGHT_NATIVE_LANGS].sort()).toEqual([...PAGE_LANGS].sort());
+    expect(INSIGHT_MESSAGE_KEYS).toHaveLength(19);
+  });
+
+  it("resolves every key in every page language, with no {placeholder} left over", () => {
+    for (const lang of PAGE_LANGS) {
+      for (const key of INSIGHT_MESSAGE_KEYS) {
+        const copy = insightCopy(lang, key, ALL);
+        expect(copy, `${lang} ${key}`).not.toBeNull();
+        expect(`${copy!.title} ${copy!.body}`, `${lang} ${key}`).not.toMatch(/[{}]|undefined|NaN/);
+        if (lang !== "en") {
+          expect(copy!.body, `${lang} ${key} is still the English text`).not.toBe(insightCopy("en", key, ALL)!.body);
+        }
+      }
+    }
+  });
+
+  it("keeps exactly the placeholders of the English template, field by field", () => {
+    // A value that IS its placeholder text is neither a number nor a clock/date shape, so it
+    // passes through untouched and the rendered copy is the template itself.
+    const ident = Object.fromEntries(Object.keys(ALL).map((k) => [k, `{${k}}`]));
+    const names = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
+    for (const key of INSIGHT_MESSAGE_KEYS) {
+      const en = insightCopy("en", key, ident)!;
+      for (const lang of PAGE_LANGS) {
+        const copy = insightCopy(lang, key, ident)!;
+        expect(names(copy.title), `${lang} ${key} title`).toEqual(names(en.title));
+        expect(names(copy.body), `${lang} ${key} body`).toEqual(names(en.body));
+      }
+    }
+  });
+
+  it("renders numbers, clock times and the calendar day the way the page does", () => {
+    const anomaly = { delta: 4.2, temp: 31, period: "2026-07-15" };
+    expect(insightCopy("en", "insight.tempAnomalyAbove", anomaly)!.body).toContain("4.2 °C above the long-term average for 15 July"); // British
+    expect(insightCopy("de", "insight.tempAnomalyAbove", anomaly)!.body).toContain("4,2 °C über dem langjährigen Mittel für den 15. Juli");
+    expect(insightCopy("de", "insight.windPeak", { time: "14:00", gust: 52 })!.title).toBe("Am windigsten gegen 14:00 Uhr");
+    expect(insightCopy("fi", "insight.windPeak", { time: "14:00", gust: 52 })!.body).toContain("14.00"); // Finnish clock
+    expect(insightCopy("sv", "insight.coldNight", { min: -12 })!.body).toContain("−12"); // the locale's minus sign
+    expect(insightCopy("ar", "insight.windPeak", { time: "14:00", gust: 52 })!.body).toContain("52"); // Latin digits
+    expect(insightCopy("en", "insight.feelsColder", { delta: 3, feels: -0, temp: 3 })!.body).not.toContain("-0");
+  });
+
+  it("keeps the no-break space in front of the percent sign where the language sets one", () => {
+    const v = { time: "16:00", prob: 70, total: 2.4 };
+    expect(insightCopy("de", "insight.rainOnset", v)!.body).toContain("70\u00a0%");
+    expect(insightCopy("en", "insight.rainOnset", v)!.body).toContain("70% chance");
+  });
+
+  it("fixes what neither Intl nor a template can: the French 1er, the article before 01:00", () => {
+    const anomaly = (period: string) => insightCopy("fr", "insight.tempAnomalyAbove", { temp: 18, delta: 3.1, period })!.body;
+    expect(anomaly("2026-04-01")).toContain("1er avril");
+    expect(anomaly("2026-04-02")).toContain("2 avril");
+    for (const [lang, plural, singular] of [["es", "las", "la"], ["ca", "les", "la"], ["pt", "das", "da"]]) {
+      const one = insightCopy(lang, "insight.windPeak", { time: "01:00", gust: 52 })!;
+      expect(`${one.title} ${one.body}`, lang).not.toContain(`${plural} 01:00`);
+      expect(`${one.title} ${one.body}`, lang).toContain(`${singular} 01:00`);
+      const two = insightCopy(lang, "insight.windPeak", { time: "14:00", gust: 52 })!;
+      expect(`${two.title} ${two.body}`, lang).toContain(`${plural} 14:00`);
+    }
+  });
+
+  it("falls back to English, with English number formatting, for a language without copy", () => {
+    const values = { delta: 4.2, feels: 24, temp: 20 };
+    expect(insightCopy("xx", "insight.feelsWarmer", values)).toEqual(insightCopy("en", "insight.feelsWarmer", values));
   });
 
   it("returns null for an unknown key (never throws)", () => {
     expect(insightCopy("en", "insight.does-not-exist", {})).toBeNull();
   });
 
-  it("leaves no unfilled {placeholders} in rendered copy", () => {
-    const fc = makeForecast({ current: { apparentTemperature: 26 }, tempSpread: 5, hourly: Array.from({ length: 24 }, (_, i) => hour(i, { windGusts: i === 2 ? 55 : 15 })) });
-    for (const ins of computeInsights(fc, { models: MODELS })) {
-      const copy = insightCopy("en", ins.messageKey, ins.values)!;
-      expect(copy.title + copy.body).not.toMatch(/\{[a-z]+\}/i);
+  it("leaves no unfilled {placeholders} in copy rendered from computed insights, in any language", () => {
+    const fc = makeForecast({
+      current: { apparentTemperature: 26 },
+      daily: [{ tempMax: 31 }],
+      tempSpread: 5,
+      hourly: Array.from({ length: 24 }, (_, i) => hour(i, { windGusts: i === 2 ? 55 : 15 })),
+    });
+    const all = computeInsights(fc, {
+      models: MODELS,
+      yesterdayMax: 25,
+      climate: { dailyMeanMax: 26, forecastMaxPercentile: 95, sinceYear: 1991 },
+    });
+    expect(all.length).toBeGreaterThanOrEqual(6);
+    for (const lang of PAGE_LANGS) {
+      for (const ins of all) {
+        const copy = insightCopy(lang, ins.messageKey, ins.values)!;
+        expect(copy.title + copy.body, `${lang} ${ins.messageKey}`).not.toMatch(/\{[a-z]+\}/i);
+      }
     }
   });
 });

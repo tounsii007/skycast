@@ -1,10 +1,14 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { WeatherInsights } from "./WeatherInsights";
+import { insightCopy } from "@/lib/weather/insights/messages";
+import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 import type { WeatherInsight } from "@/lib/weather/insights/types";
 
-// The insight copy is native in en + de only; the other languages used to fall back to English,
-// which put an English block on every Arabic, French, Japanese … city page (15.09.2026).
+// Until 15.09.2026 the insight copy was native in en + de only and every other language fell back
+// to English, which put an English block on the Arabic, French, Japanese … city pages, so the
+// section was switched off there. Every page language now carries its own copy: the block is back
+// on all of them — and stays off for anything that would still only get English.
 const insight = {
   id: "feels",
   category: "temperature",
@@ -17,15 +21,31 @@ const insight = {
   visible: true,
 } as unknown as WeatherInsight;
 
+const render = (lang: string) => renderToStaticMarkup(<WeatherInsights insights={[insight]} lang={lang} />);
+// renderToStaticMarkup escapes text content; compare against the escaped form.
+const esc = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;");
+
 describe("WeatherInsights", () => {
-  it("renders in the languages with native copy", () => {
-    expect(renderToStaticMarkup(<WeatherInsights insights={[insight]} lang="de" />)).toContain("Was heute beim Wetter auffällt");
-    expect(renderToStaticMarkup(<WeatherInsights insights={[insight]} lang="en" />)).toContain("What stands out in today");
+  it("renders in English and German", () => {
+    expect(render("de")).toContain("Was heute beim Wetter auffällt");
+    expect(render("en")).toContain("What stands out in today");
   });
 
-  it("stays off where it could only show English", () => {
-    for (const lang of ["ar", "fr", "ja", "fa"]) {
-      expect(renderToStaticMarkup(<WeatherInsights insights={[insight]} lang={lang} />), lang).toBe("");
+  it("renders in every page language, in that language's own words", () => {
+    const english = insightCopy("en", "insight.section", {})!.title;
+    for (const lang of SEO_LANGS) {
+      const own = insightCopy(lang, "insight.section", {})!;
+      const card = insightCopy(lang, insight.messageKey, insight.values)!;
+      expect(own.title, lang).not.toBe(english);
+      const html = render(lang);
+      expect(html, lang).toContain(esc(own.title));
+      expect(html, lang).toContain(esc(card.body));
+      expect(html, lang).not.toContain("What stands out in today");
     }
+  });
+
+  it("stays off for a language without native copy", () => {
+    expect(render("xx")).toBe("");
   });
 });

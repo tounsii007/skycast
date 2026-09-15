@@ -3,8 +3,9 @@
 // doesn't warrant it (no fabrication, no false precision). buildWeatherInsights() runs all
 // generators, then ranks, dedups per category and caps the visible set.
 //
-// Pure module: no React, no server-only import, no network. Numbers are pre-rounded here so
-// the message layer only interpolates strings (Western digits, matching variant-locales).
+// Pure module: no React, no server-only import, no network. Values stay language-NEUTRAL:
+// numbers pre-rounded, clock times as "HH:MM", calendar days as "YYYY-MM-DD". messages.ts
+// renders all three in the page language, so never hand English prose into a value.
 
 import type { Forecast, HourPoint } from "@/lib/types";
 import { confidenceFromSpread } from "@/lib/forecast-confidence";
@@ -114,6 +115,9 @@ function nightComfort(fc: Forecast, models: string[]): WeatherInsight | null {
   const src = overnight.length ? overnight.map((h) => h.temperature) : [fc.daily[0]?.tempMin ?? NaN];
   const min = Math.min(...src.filter(Number.isFinite));
   if (!Number.isFinite(min)) return null;
+  // ja, zh, ko and vi write this threshold into the tropical-night title as a literal "20 °C"
+  // (熱帯夜 / 열대야 are defined at 25 °C there, so the copy states the fact instead). Moving
+  // the threshold means editing those four titles in messages.ts as well.
   if (min >= 20)
     return {
       id: "warm-night",
@@ -217,11 +221,19 @@ function vsYesterday(fc: Forecast, input: InsightInput): WeatherInsight | null {
   };
 }
 
+/** Today's forecast date as "YYYY-MM-DD" (the calendar day a climate normal refers to), or
+ *  null. It travels as data; the message layer renders it as day + month per language. */
+function forecastDay(fc: Forecast): string | null {
+  const d = fc.daily[0]?.date;
+  return d && /^\d{4}-\d{2}-\d{2}/.test(d) ? d.slice(0, 10) : null;
+}
+
 /** Temperature anomaly vs the climatological normal (needs a baseline). */
 function tempAnomaly(fc: Forecast, climate: ClimatologyBaseline, models: string[]): WeatherInsight | null {
   const todayMax = fc.daily[0]?.tempMax;
   const mean = climate.dailyMeanMax;
-  if (todayMax == null || mean == null || !Number.isFinite(todayMax) || !Number.isFinite(mean)) return null;
+  const day = forecastDay(fc);
+  if (todayMax == null || mean == null || !Number.isFinite(todayMax) || !Number.isFinite(mean) || !day) return null;
   const anomaly = todayMax - mean;
   if (Math.abs(anomaly) < 3) return null; // within normal variability → not an insight
   return {
@@ -233,7 +245,7 @@ function tempAnomaly(fc: Forecast, climate: ClimatologyBaseline, models: string[
     values: {
       delta: r1(Math.abs(anomaly)),
       temp: r0(todayMax),
-      period: climate.periodLabel ?? "",
+      period: day,
     },
     sourceModels: models,
     sourceTimestamp: fc.current.time,
@@ -241,10 +253,14 @@ function tempAnomaly(fc: Forecast, climate: ClimatologyBaseline, models: string[
   };
 }
 
-/** Percentile of today's forecast max vs the historical distribution (needs a baseline). */
+/** Percentile of today's forecast max vs the historical distribution (needs a baseline,
+ *  including the first year of the record — the copy says what the rank is measured over). */
 function percentile(fc: Forecast, climate: ClimatologyBaseline, models: string[]): WeatherInsight | null {
   const p = climate.forecastMaxPercentile;
-  if (p == null || !Number.isFinite(p)) return null;
+  const since = climate.sinceYear;
+  const day = forecastDay(fc);
+  if (p == null || !Number.isFinite(p) || since == null || !Number.isInteger(since) || !day) return null;
+  // Floor of 1: a percentile of 99.6 would otherwise round to "the warmest 0 %".
   if (p >= 90)
     return {
       id: "percentile-warm",
@@ -252,7 +268,7 @@ function percentile(fc: Forecast, climate: ClimatologyBaseline, models: string[]
       priority: 78,
       confidence: "high",
       messageKey: "insight.percentileWarm",
-      values: { top: r0(100 - p), period: climate.periodLabel ?? "", since: climate.since ?? "" },
+      values: { top: Math.max(1, r0(100 - p)), period: day, since },
       sourceModels: models,
       sourceTimestamp: fc.current.time,
       visible: false,
@@ -264,7 +280,7 @@ function percentile(fc: Forecast, climate: ClimatologyBaseline, models: string[]
       priority: 78,
       confidence: "high",
       messageKey: "insight.percentileCold",
-      values: { bottom: r0(p), period: climate.periodLabel ?? "", since: climate.since ?? "" },
+      values: { bottom: Math.max(1, r0(p)), period: day, since },
       sourceModels: models,
       sourceTimestamp: fc.current.time,
       visible: false,

@@ -38,17 +38,22 @@ export interface WeatherInsight {
 }
 
 /** Optional climatology baseline for a place+date (enables anomaly / percentile insights).
- *  Absent by default → those insights simply don't render (no fabrication). */
+ *  Absent by default → those insights simply don't render (no fabrication).
+ *
+ *  Numbers only, on purpose. The copy names the calendar day itself — today's forecast date,
+ *  which the engine takes from the forecast and the message layer renders per language
+ *  ("July 15", "15. Juli", "15 июля"). A free-text label such as "mid-July" / "since 1991"
+ *  would land verbatim in 34 languages, and no single wording fits every grammar. */
 export interface ClimatologyBaseline {
-  /** Long-term mean daily MAX temperature (°C) for this location and calendar window. */
+  /** Long-term mean daily MAX temperature (°C) for this location around today's date. */
   dailyMeanMax?: number;
   /** Percentile (0–100) that today's forecast max falls at vs the historical distribution
-   *  for comparable days — precomputed by the caller from ERA5 (lib/climate). */
+   *  for comparable days around today's date — precomputed by the caller from ERA5
+   *  (lib/climate). */
   forecastMaxPercentile?: number;
-  /** Human label of the baseline period, e.g. "mid-July" — passed straight into copy. */
-  periodLabel?: string;
-  /** Baseline reference span, e.g. "since 1991" — for the message. */
-  since?: string;
+  /** First year of the record that percentile is ranked against, e.g. 1991 — the copy reads
+   *  "… since 1991". The percentile insight needs it; without it, it stays silent. */
+  sinceYear?: number;
 }
 
 export interface InsightInput {
