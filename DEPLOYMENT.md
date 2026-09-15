@@ -258,6 +258,9 @@ cd /opt/weathervio
 git status --porcelain          # deploy/nginx.conf darf NICHT lokal modifiziert sein (sonst kein ff-Pull)
 docker tag skycast-app:latest skycast-app:prev   # Rollback-Punkt VOR dem Überschreiben von :latest
 git pull --ff-only
+# Stempelt beide Images mit dem Commit, aus dem sie gebaut werden (Label
+# org.opencontainers.image.revision in docker-compose.yml). Ohne das steht dort "unknown".
+export GIT_REVISION="$(git rev-parse HEAD)"
 
 # nginx.conf VOR dem Recreate testen — ein Syntaxfehler nimmt sonst die ganze Seite offline.
 # Ohne den certs-Mount schlägt der Test IMMER fehl und verdeckt echte Fehler.
@@ -272,8 +275,17 @@ docker stop weathervio-frontend-<n>
 
 # Bauen und den Build VOLLSTÄNDIG abwarten. NIE ein Recreate starten, während der Build läuft —
 # genau das hat den Host am 07.08.2026 drei Stunden eingefroren.
+# Die api (eigenes Image skycast-api) nur, wenn sich unter api/ seit dem Commit ihres LAUFENDEN
+# Images etwas geändert hat — nicht seit dem letzten Pull: gepullt heißt nicht gebaut.
+#   git diff --stat "$(docker image inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' skycast-api:latest)" HEAD -- api/
+# Dann ZUERST und nacheinander (parallel frisst Maven + Next den RAM):
+#   docker tag skycast-api:latest skycast-api:prev
+#   setsid nohup bash -c 'docker compose build api && docker compose build backend' > build.log 2>&1 < /dev/null &
 setsid nohup bash -c 'docker compose build backend' > build.log 2>&1 < /dev/null &
 # ... auf "BUILD_EXIT=0" warten ...
+
+# Die api VOR dem Web-Roll (sonst bewirbt die Sitemap Seiten, die das Web schon noindex setzt).
+docker compose up -d --no-deps api
 
 # Rollierend ausrollen: nie null bedienende Replicas.
 docker rm weathervio-frontend-<n>
@@ -304,9 +316,14 @@ curl -s https://weathervio.com/ | grep -o 'name="version" content="[^"]*"'   # =
 curl -s https://weathervio.com/de/weather/germany/marburg | grep -o '<html[^>]*>'  # lang/dir korrekt?
 ```
 
-Java-Änderung dabei? Dann zusätzlich `docker compose build api && docker compose up -d api` —
-`api` (Spring) ist ein EIGENES Image; ein reiner Frontend-Deploy lässt Backend-Features still
-ausfallen.
+**Die api baut `vps-update.sh` seit v1.26.58 selbst**, wenn ihr laufendes Image hinter dem Checkout
+liegt: mit Stempel entscheidet ein `git diff` unter `api/` seit dem Stempel-Commit, ohne Stempel
+(Handbau, altes Image) das Image-Alter gegen den letzten `api/`-Commit. `FORCE_API=1` bzw.
+`SKIP_API=1` übersteuern das. Vorher war „Java-Änderung → api bauen" Handarbeit und wurde dreimal
+vergessen: am 14.08. (Region-Breadcrumb fehlte), am 29.08. (Tiers Wochen auseinander) und bis zum
+15.09.2026 (Sitemap-Boden noch 2.000 → ~61.000 noindex-Städteseiten beworben). Der Verify-Schritt
+bricht jetzt ab, wenn ein Container nicht auf dem aktuellen Image läuft oder ein Image nicht zum
+Checkout passt.
 
 ---
 

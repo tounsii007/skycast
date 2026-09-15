@@ -126,6 +126,13 @@ services:
     build:
       context: ./api
       dockerfile: Dockerfile
+      # The commit this image was built from. deploy/vps-update.sh compares it with the checkout
+      # to decide whether the api needs a rebuild: comparing against the PREVIOUS checkout is not
+      # enough, because commits can be pulled without ever being built (15.09.2026: the running
+      # api dated from 06.09., three Java releases behind, and the sitemap still used the old
+      # 2.000 population floor). Set by the deploy script; "unknown" for hand builds.
+      labels:
+        org.opencontainers.image.revision: ${GIT_REVISION:-unknown}
     image: skycast-api:latest
     logging: *default-logging
     # tini als PID 1 vor die JVM schieben, damit Waisen geerntet werden.
@@ -182,6 +189,9 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      # Same stamp as the api image; the deploy's verify step checks every running container.
+      labels:
+        org.opencontainers.image.revision: ${GIT_REVISION:-unknown}
       args:
         # PUBLIC backend URL baked into the browser bundle (empty = backend off).
         # Prod example: NEXT_PUBLIC_WEATHERVIO_API=https://weathervio.example/api/v1

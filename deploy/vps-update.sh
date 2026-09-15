@@ -23,7 +23,8 @@
 # Tunables (env): COMPOSE_DIR (default /opt/weathervio), WATCH_INTERVAL (s between telemetry
 # lines, default 120), DISK_WARN_MB / DISK_ABORT_MB (free-space floors during the build,
 # default 5120 / 2048), BUILD_TIMEOUT (s, default 5400), SKIP_PRUNE=1, SKIP_PROXY=1,
-# DOCKER / COMPOSE / GIT (binaries, overridable for tests).
+# FORCE_API=1 / SKIP_API=1 (override the api rebuild decision), DOCKER / COMPOSE / GIT
+# (binaries, overridable for tests).
 set -euo pipefail
 
 COMPOSE_DIR="${COMPOSE_DIR:-/opt/weathervio}"
@@ -38,6 +39,8 @@ GIT="${GIT:-git}"
 DRY_RUN="${DRY_RUN:-}"
 SKIP_PRUNE="${SKIP_PRUNE:-}"
 SKIP_PROXY="${SKIP_PROXY:-}"
+FORCE_API="${FORCE_API:-}"
+SKIP_API="${SKIP_API:-}"
 
 ts()   { date -Is; }
 log()  { echo "$(ts) [deploy] $*"; }
@@ -90,6 +93,48 @@ wait_fleet_healthy() { # <service> <expected> — block until that many replicas
     fi
     sleep 3
   done
+}
+
+# ── image revisions ─────────────────────────────────────────────────────────────────────────
+# docker-compose.yml stamps both images with the commit they were built from (GIT_REVISION, set
+# below). That stamp — not the previous checkout — is what the api decision and the verify step
+# compare against: commits can be pulled without ever being built, and then before..after of the
+# checkout shows nothing. That is exactly how the api stayed on 06.09. until 15.09.2026.
+REV_LABEL="org.opencontainers.image.revision"
+image_label_rev() { # <image> — the commit the image was built from; empty when unlabelled
+  local rev
+  rev="$($DOCKER image inspect -f "{{index .Config.Labels \"$REV_LABEL\"}}" "$1" 2>/dev/null | tr -d '\r' || true)"
+  case "$rev" in "<no value>"|unknown) rev="" ;; esac
+  echo "$rev"
+}
+# Is skycast-api:latest current for the checkout? Sets api_reason and returns 0 when it is NOT, i.e.
+# when a build is needed. With a known stamp: any change under api/ since that commit. Without one
+# (hand build, a commit this clone lacks, or an image from before the stamp existed): the last api/
+# commit is newer than the image.
+api_decide() {
+  local rev created built_at last_api
+  rev="$(image_label_rev skycast-api:latest)"
+  if [ -n "$rev" ] && $GIT cat-file -e "${rev}^{commit}" 2>/dev/null; then
+    if $GIT diff --quiet "$rev" HEAD -- api/ 2>/dev/null; then
+      api_reason="image built from ${rev:0:12}, no api/ change since"; return 1
+    fi
+    api_reason="api/ changed since the image's commit ${rev:0:12}"; return 0
+  fi
+  created="$($DOCKER image inspect -f '{{.Created}}' skycast-api:latest 2>/dev/null | tr -d '\r' || true)"
+  [ -n "$created" ] || { api_reason="no skycast-api:latest image yet"; return 0; }
+  built_at="$(date -d "$created" +%s 2>/dev/null || echo 0)"
+  last_api="$($GIT log -1 --format=%ct -- api/ 2>/dev/null | tr -d '\r' || true)"
+  if [ "${last_api:-0}" -gt "$built_at" ]; then
+    api_reason="image from $created without a known revision is older than the last api/ commit"
+    return 0
+  fi
+  api_reason="image from $created without a known revision is not older than the last api/ commit"
+  return 1
+}
+api_needs_build() {
+  if [ -n "$SKIP_API" ]; then api_reason="SKIP_API set"; return 1; fi
+  if [ -n "$FORCE_API" ]; then api_reason="FORCE_API set"; return 0; fi
+  api_decide
 }
 
 cd "$COMPOSE_DIR" 2>/dev/null || die "compose dir not found: $COMPOSE_DIR"
@@ -167,6 +212,22 @@ run $GIT pull --ff-only || die "ff-only pull failed — the checkout has diverge
 after_sha="$($GIT rev-parse --short HEAD)"
 log "HEAD ${before_sha} → ${after_sha}"
 
+# ── api image vs checkout ───────────────────────────────────────────────────────────────────
+# The api is its own image (skycast-api, built from ./api), and until v1.26.58 this script never
+# built it: "Java change → build the api" was left to the operator and was forgotten three times —
+# 14.08. (region breadcrumb never rendered), 29.08. (tiers on commits weeks apart), 15.09.2026 (the
+# sitemap kept the 2.000 population floor and advertised ~61.000 noindex city pages).
+step "api image vs checkout"
+GIT_REVISION="$($GIT rev-parse HEAD | tr -d '\r')"
+export GIT_REVISION
+api_build=""
+if api_needs_build; then
+  api_build=1
+  log "api: REBUILD — $api_reason"
+else
+  log "api: keep the image — $api_reason"
+fi
+
 # ── nginx config gate ───────────────────────────────────────────────────────────────────────
 # Without the certs mount this test fails ALWAYS, which trains the operator to ignore it — so
 # the mount is not optional here either.
@@ -199,14 +260,23 @@ telemetry
 # ── build ───────────────────────────────────────────────────────────────────────────────────
 # Detached via setsid+nohup so a dropped SSH session does not take the build with it, and awaited
 # in full: no recreate may start while this runs.
-step "Build (image skycast-app:latest via the backend service)"
+step "Build (image skycast-app:latest via the backend service${api_build:+, skycast-api first})"
 BUILD_LOG="$COMPOSE_DIR/build.log"
+# The api FIRST and one after the other: compose builds services in parallel by default, and a
+# Maven build next to a Next build is exactly the RAM overbooking the step above exists to avoid.
+# The api build is the short one (3-6 min), so a broken Java build stops the run before the long
+# one starts — and `&&` makes sure the web image is not built on top of a failed api.
+build_cmd="$COMPOSE build backend"
+if [ -n "$api_build" ]; then
+  run $DOCKER tag skycast-api:latest skycast-api:prev || warn "no skycast-api:latest to tag — first api build?"
+  build_cmd="$COMPOSE build api && $COMPOSE build backend"
+fi
 if [ -n "$DRY_RUN" ]; then
-  echo "$(ts) [dry-run] setsid nohup bash -c '$COMPOSE build backend' > $BUILD_LOG"
+  echo "$(ts) [dry-run] setsid nohup bash -c '$build_cmd' > $BUILD_LOG"
   build_pid=""
 else
   : > "$BUILD_LOG"
-  setsid nohup bash -c "$COMPOSE build backend; echo BUILD_EXIT=\$? >> '$BUILD_LOG'" \
+  setsid nohup bash -c "$build_cmd; echo BUILD_EXIT=\$? >> '$BUILD_LOG'" \
     >> "$BUILD_LOG" 2>&1 < /dev/null &
   build_pid=$!
   log "build started (pid $build_pid), log: $BUILD_LOG"
@@ -248,6 +318,17 @@ fi
 
 # ── roll out ────────────────────────────────────────────────────────────────────────────────
 step "Roll out"
+# The api FIRST. The web tier's page gate and the api's sitemap gate have to move together, and the
+# only order that never advertises a page the web tier marks noindex is "api, then web"
+# (sitemap-floor-raised-20k). It is a single replica, so a recreate is a short hard gap for place
+# lookups (~20-60 s) that the frontends ride out on their caches. Run unconditionally: `up -d` is a
+# no-op when neither the image nor the service config changed, and it does pick up a config change.
+run $COMPOSE up -d --no-deps api
+wait_fleet_healthy api 1
+if [ -z "$DRY_RUN" ] && [ "$(serving_count api)" -lt 1 ]; then
+  die "the api is not healthy after the update — NOT rolling the web fleet onto it. Inspect: $COMPOSE logs --tail 100 api${api_build:+ · api rollback: $DOCKER tag skycast-api:prev skycast-api:latest && $COMPOSE up -d --no-deps api} · restore the stopped replica: $COMPOSE up -d --no-deps --no-recreate --scale $SERVICE=2 $SERVICE"
+fi
+
 # The replica we stopped must be REMOVED, not started: it would come back on the old image and
 # rolling-frontend.sh would then consider the fleet already at scale.
 if [ -n "$stopped_replica" ]; then
@@ -300,6 +381,40 @@ if [ -z "$DRY_RUN" ]; then
   log "version — package.json: ${expected:-?} · served: ${served:-<not read>}"
   [ -n "$served" ] && [ "$served" = "$expected" ] ||
     warn "served version does not match the checkout yet — a cached edge response can lag; re-check in a minute"
+
+  # Every app container must run the image this deploy left behind, and each image must be current
+  # for the checkout: skycast-app carries exactly its revision (it is rebuilt on every run), the api
+  # has no api/ change since its stamp. Unlike the served version this cannot lag behind a cache,
+  # so a mismatch fails the run. Run on any day between 07.09. and 15.09.2026, it would have failed.
+  mismatch=0
+  app_id="$($DOCKER image inspect -f '{{.Id}}' skycast-app:latest 2>/dev/null | tr -d '\r' || true)"
+  api_id="$($DOCKER image inspect -f '{{.Id}}' skycast-api:latest 2>/dev/null | tr -d '\r' || true)"
+  app_rev="$(image_label_rev skycast-app:latest)"
+  if [ "$app_rev" != "$GIT_REVISION" ]; then
+    warn "skycast-app:latest carries revision ${app_rev:-<none>}, the checkout is $GIT_REVISION"
+    mismatch=1
+  fi
+  for svc in api backend frontend warmer; do
+    want="$app_id"; [ "$svc" = api ] && want="$api_id"
+    for id in $($COMPOSE ps -q "$svc" 2>/dev/null | tr -d '\r'); do
+      if [ "$($DOCKER inspect -f '{{.Image}}' "$id" 2>/dev/null | tr -d '\r')" != "$want" ]; then
+        warn "$svc ${id:0:12} does not run the current image"
+        mismatch=1
+      fi
+    done
+  done
+  if api_decide; then
+    if [ -n "$SKIP_API" ]; then
+      warn "the api image is behind the checkout (SKIP_API set) — $api_reason"
+    else
+      warn "the api image is behind the checkout — $api_reason"
+      mismatch=1
+    fi
+  else
+    log "api image current — $api_reason"
+  fi
+  [ "$mismatch" = 0 ] || die "the running stack does not match the checkout ${GIT_REVISION:0:12} — see the warnings above"
+  log "every app container runs the image built for ${GIT_REVISION:0:12}"
   $COMPOSE ps
 fi
 

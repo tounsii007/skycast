@@ -25,15 +25,41 @@ for s in rolling-frontend post-deploy-cache; do
   chmod +x "$WORK/repo/deploy/$s.sh"
 done
 
+HEAD_SHA="abc1234f00dfeed00000000000000000000000000"
+
+# `inspect` answers "healthy" for every container. Without that answer the script's fleet wait
+# found zero serving replicas and sat out FLEET_TIMEOUT (180 s) on every run — the suite took
+# ~18 minutes and hung CI-less for weeks before anyone noticed (15.09.2026).
+#
+# A successful `compose build <svc>` stamps its image with the GIT_REVISION it was handed, the way
+# the label in docker-compose.yml does, so the verify step sees what a real build leaves behind.
 cat > "$WORK/bin/docker" <<'STUB'
 #!/usr/bin/env bash
-echo "docker $*" >> "$TRACE"
+case "$1 ${2:-}" in
+  "compose build") echo "docker $* rev=${GIT_REVISION:-}" >> "$TRACE" ;;
+  *)               echo "docker $*" >> "$TRACE" ;;
+esac
 case "$1 ${2:-}" in
   "info --format")  echo "$STUB_DIR/dockerroot" ;;
   "compose ps")     cat "$STUB_DIR/replicas" ;;
   "compose config") exit 0 ;;
   "compose build")  sleep "$(cat "$STUB_DIR/build_secs" 2>/dev/null || echo 0)"
-                    exit "$(cat "$STUB_DIR/build_exit" 2>/dev/null || echo 0)" ;;
+                    code="$(cat "$STUB_DIR/build_exit" 2>/dev/null || echo 0)"
+                    if [ "$code" = 0 ]; then
+                      [ "${3:-}" = api ]     && echo "${GIT_REVISION:-}" > "$STUB_DIR/api_rev"
+                      [ "${3:-}" = backend ] && echo "${GIT_REVISION:-}" > "$STUB_DIR/app_rev"
+                    fi
+                    exit "$code" ;;
+  "image inspect")  case "$*" in
+                      *revision*skycast-api*) cat "$STUB_DIR/api_rev" ;;
+                      *revision*skycast-app*) cat "$STUB_DIR/app_rev" ;;
+                      *Created*)              cat "$STUB_DIR/api_created" ;;
+                      *.Id*)                  echo sha256:current ;;
+                    esac ;;
+  "inspect -f")     case "$*" in
+                      *Health*) echo healthy ;;
+                      *.Image*) cat "$STUB_DIR/running_img" ;;
+                    esac ;;
 esac
 exit 0
 STUB
@@ -43,7 +69,15 @@ echo "git $*" >> "$TRACE"
 case "$1 ${2:-}" in
   "status --porcelain") cat "$STUB_DIR/dirty" 2>/dev/null || true ;;
   "rev-parse --short")  cat "$STUB_DIR/sha" ;;
-  "diff --quiet")       exit "$(cat "$STUB_DIR/nginx_changed" 2>/dev/null || echo 1)" ;;
+  "rev-parse HEAD")     cat "$STUB_DIR/head_sha" ;;
+  "cat-file -e")        exit 0 ;;
+  "log -1")             cat "$STUB_DIR/api_last_commit" ;;
+  "diff --quiet")       case "$*" in
+                          # api/ diff between the image's stamp and HEAD: none when the stamp IS HEAD.
+                          *" api/"*) [ "$3" = "$(cat "$STUB_DIR/head_sha")" ] && exit 0
+                                     exit "$(cat "$STUB_DIR/api_changed" 2>/dev/null || echo 0)" ;;
+                          *)         exit "$(cat "$STUB_DIR/nginx_changed" 2>/dev/null || echo 1)" ;;
+                        esac ;;
 esac
 exit 0
 STUB
@@ -58,12 +92,28 @@ cat > "$WORK/bin/curl" <<'STUB'
 #!/usr/bin/env bash
 echo '<meta name="version" content="9.9.9">'
 STUB
+# Stand-ins only where the host lacks the real tool (Git Bash on Windows has neither). On Linux the
+# real setsid runs, so the process-group kill on the disk floor is exercised as in production.
+if ! command -v setsid >/dev/null 2>&1; then
+  printf '#!/usr/bin/env bash\nexec "$@"\n' > "$WORK/bin/setsid"
+fi
+if ! command -v free >/dev/null 2>&1; then
+  printf '#!/usr/bin/env bash\necho "Mem: 7860 6000 300 10 1500 1500"\necho "Swap: 8191 4000 4191"\n' \
+    > "$WORK/bin/free"
+fi
 chmod +x "$WORK/bin"/*
 mkdir -p "$WORK/dockerroot"
 
 reset_state() {
   printf 'aaa111\nbbb222\n' > "$WORK/replicas"
   printf 'abc1234\n'        > "$WORK/sha"
+  echo "$HEAD_SHA"          > "$WORK/head_sha"
+  echo "$HEAD_SHA"          > "$WORK/api_rev"      # api image built from the checkout
+  echo "$HEAD_SHA"          > "$WORK/app_rev"
+  echo 0                    > "$WORK/api_changed"
+  echo 2026-09-14T00:00:00Z > "$WORK/api_created"
+  date -d 2026-09-10T00:00:00Z +%s > "$WORK/api_last_commit"
+  echo sha256:current       > "$WORK/running_img"
   : > "$WORK/dirty"
   echo 50000 > "$WORK/free_mb"
   echo 0     > "$WORK/build_exit"
@@ -75,7 +125,7 @@ reset_state() {
 run_deploy() {
   TRACE="$WORK/trace" STUB_DIR="$WORK" PATH="$WORK/bin:$PATH" \
   COMPOSE_DIR="$WORK/repo" DOCKER="$WORK/bin/docker" COMPOSE="$WORK/bin/docker compose" \
-  GIT="$WORK/bin/git" WATCH_INTERVAL=1 BUILD_TIMEOUT=60 \
+  GIT="$WORK/bin/git" WATCH_INTERVAL=1 BUILD_TIMEOUT=60 FLEET_TIMEOUT=5 \
     bash "$WORK/repo/deploy/vps-update.sh" > "$WORK/out" 2>&1
 }
 
@@ -89,6 +139,7 @@ at() {
   echo "$n"
 }
 before() { [ "$(at "$1")" -lt "$(at "$2")" ] || fail "'$1' should come before '$2'"; }
+absent() { ! grep -q -- "$1" "$WORK/trace" || fail "$2"; }
 
 echo "happy path"
 reset_state; run_deploy || fail "the happy path exited non-zero"
@@ -113,7 +164,7 @@ grep -q '^docker stop bbb222$' "$WORK/trace" || fail "stopped the wrong replica"
 ok "stops exactly one replica, and it is the last — the first keeps serving"
 
 # The stopped replica must be REMOVED: restarting it would bring back the old image.
-before 'docker rm bbb222' 'compose up -d --no-deps'
+before 'docker rm bbb222' 'compose up -d --no-deps --no-recreate'
 ok "removes the stale replica before scaling back up"
 
 grep -q 'rolling-frontend SERVICE=frontend' "$WORK/trace" || fail "frontend never rolled"
@@ -143,6 +194,70 @@ grep -q 'RAM .*MiB used' "$WORK/out" || fail "no RAM telemetry"
 grep -q 'load '          "$WORK/out" || fail "no load telemetry"
 grep -q 'top: '          "$WORK/out" || fail "no per-process telemetry"
 ok "reports RAM, load and top processes"
+
+# ── api image (P1, 15.09.2026) ───────────────────────────────────────────────────────────────
+# The happy path's api image was built from the checkout: nothing to build, but `up -d api` still
+# runs first so a changed service config is picked up before the web fleet rolls.
+absent 'compose build api' "rebuilt an api whose image is current"
+ok "keeps the api image when nothing under api/ changed since its stamp"
+before 'compose up -d --no-deps api' 'rolling-frontend SERVICE=frontend'
+ok "brings the api up to date before the web fleet rolls"
+grep -q "compose build backend rev=$HEAD_SHA" "$WORK/trace" || fail "the build never received GIT_REVISION"
+ok "stamps the build with the checkout's revision"
+grep -q 'every app container runs the image built for' "$WORK/out" || fail "verify did not confirm the stack"
+ok "verify confirms every container against the checkout"
+
+echo
+echo "api changed since the image's commit"
+reset_state; echo "0ld0000000000000000000000000000000000000" > "$WORK/api_rev"; echo 1 > "$WORK/api_changed"
+run_deploy || fail "run exited non-zero"
+before 'docker tag skycast-api:latest skycast-api:prev' 'compose build api'
+ok "tags the api rollback point before rebuilding it"
+# Sequential and api first: a parallel Maven + Next build is the RAM overbooking of 07.08.2026.
+before 'compose build api' 'compose build backend'
+ok "builds the api first, then the web image"
+before 'compose build backend' 'compose up -d --no-deps api'
+before 'compose up -d --no-deps api' 'rolling-frontend SERVICE=frontend'
+ok "rolls the new api out only after both builds, and before the web fleet"
+grep -q 'api: REBUILD — api/ changed since' "$WORK/out" || fail "does not say why it rebuilds the api"
+ok "names the reason for the rebuild"
+
+echo
+echo "the 15.09.2026 case: unlabelled api image older than the last api/ commit"
+reset_state; : > "$WORK/api_rev"
+echo 2026-09-06T14:34:01Z > "$WORK/api_created"
+date -d 2026-09-14T07:40:32Z +%s > "$WORK/api_last_commit"
+run_deploy || fail "run exited non-zero"
+grep -q 'compose build api' "$WORK/trace" || fail "kept an api image that is older than the last Java commit"
+grep -q 'older than the last api/ commit' "$WORK/out" || fail "does not explain the time-based decision"
+ok "rebuilds an unlabelled api image that predates the last api/ commit"
+
+echo
+echo "unlabelled api image newer than the last api/ commit"
+reset_state; : > "$WORK/api_rev"
+echo 2026-09-15T00:00:00Z > "$WORK/api_created"
+date -d 2026-09-14T00:00:00Z +%s > "$WORK/api_last_commit"
+run_deploy || fail "run exited non-zero"
+absent 'compose build api' "rebuilt an unlabelled api that is newer than every api/ commit"
+ok "keeps an unlabelled api image that is newer than every api/ commit"
+
+echo
+echo "api build fails"
+reset_state; echo "0ld0000000000000000000000000000000000000" > "$WORK/api_rev"
+echo 1 > "$WORK/api_changed"; echo 1 > "$WORK/build_exit"
+run_deploy && fail "a failed api build did not stop the run" || true
+absent 'compose build backend' "built the web image on top of a failed api build"
+absent 'compose up -d --no-deps api' "rolled out an api whose build failed"
+absent 'rolling-frontend' "rolled the web fleet after a failed api build"
+ok "a failed api build stops before the web build and rolls nothing out"
+
+echo
+echo "verify: a container left on an old image"
+reset_state; echo sha256:stale > "$WORK/running_img"
+run_deploy && fail "verify accepted containers on a stale image" || true
+grep -q 'does not run the current image' "$WORK/out" || fail "no per-container mismatch warning"
+grep -q 'does not match the checkout' "$WORK/out" || fail "no final mismatch verdict"
+ok "fails the run when a container does not run the current image"
 
 echo
 echo "nginx.conf unchanged"
