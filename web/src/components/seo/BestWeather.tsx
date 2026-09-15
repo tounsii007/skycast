@@ -153,7 +153,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
             <div className="relative flex items-center gap-4">
               <div className="relative shrink-0">
                 <AnimatedWeatherIcon code={r.code} isDay={r.isDay} temp={r.temp} windSpeed={r.windSpeed} label={cond} className="size-16" />
-                <span className="absolute -left-1.5 -top-1.5 grid size-6 place-items-center rounded-full text-[11px] font-bold tnum" style={{ background: "var(--color-medal-gold)", color: "var(--color-on-gold)", boxShadow: "0 0 12px color-mix(in srgb, var(--color-medal-gold) 53%, transparent)" }}>1</span>
+                <span className="absolute -start-1.5 -top-1.5 grid size-6 place-items-center rounded-full text-[11px] font-bold tnum" style={{ background: "var(--color-medal-gold)", color: "var(--color-on-gold)", boxShadow: "0 0 12px color-mix(in srgb, var(--color-medal-gold) 53%, transparent)" }}>1</span>
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">

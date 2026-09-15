@@ -64,7 +64,7 @@ export function ForecastFeedback({ slug, cc, city }: { slug: string; cc?: string
         </>
       )}
       {pct != null && (
-        <span className="w-full text-right text-[11px] text-ink-dim sm:w-auto">{t("feedback.score").replace("{pct}", String(pct))}</span>
+        <span className="w-full text-end text-[11px] text-ink-dim sm:w-auto">{t("feedback.score").replace("{pct}", String(pct))}</span>
       )}
     </div>
   );

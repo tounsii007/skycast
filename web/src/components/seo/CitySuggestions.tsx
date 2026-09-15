@@ -54,7 +54,7 @@ export async function CitySuggestions({ lat, lon, basePath, heading, lang = "en"
               <span className="block truncate text-sm font-medium text-ink">{localizedCity(c.name, lang, c.countryCode)}</span>
               <span className="block truncate text-[11px] text-ink-dim">{localizedCountry(c.countryCode, lang, countryName(c.countryCode))}</span>
             </span>
-            <ArrowRight className="size-3.5 shrink-0 text-ink-dim opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" aria-hidden="true" />
+            <ArrowRight className="size-3.5 shrink-0 text-ink-dim opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
           </Link>
         ))}
       </div>

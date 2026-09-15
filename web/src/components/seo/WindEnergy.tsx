@@ -30,6 +30,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { dayColumnLabel } from "@/lib/day-column";
 import { windSiteParagraph } from "@/lib/seo/wind-site-facts";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
@@ -321,7 +322,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
                     <div className="flex h-24 w-full items-end justify-center">
                       <div className="w-full max-w-[2.25rem] rounded-t-md" style={{ height: `${Math.max(4, cf * 100)}%`, background: `linear-gradient(to top, ${r?.accent ?? ACCENTS.teal}, ${tint(r?.accent ?? ACCENTS.teal, 55)})` }} />
                     </div>
-                    <span className="text-[10px] font-medium capitalize text-ink-soft">{new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`))}</span>
+                    <span className="text-[10px] font-medium capitalize text-ink-soft">{dayColumnLabel(d.date, bcp)}</span>
                     <span className="tnum text-[10px] text-ink-dim">{n(d.hubWindMeanKmh)}</span>
                   </div>
                 );
@@ -367,7 +368,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
       <AdBanner />
       <AdMobileBanner />
       <p className="px-1 text-[11px] leading-relaxed text-ink-dim">{p("source")}</p>
-      <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
+      <Link href={`${prefix}/about`} className="block px-1 py-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
     </AdsAllowedProvider>
   );

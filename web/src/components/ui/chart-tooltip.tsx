@@ -73,7 +73,7 @@ export interface TipContent {
 /** The tooltip's VISUAL surface (no positioning) — shared by the in-flow boxes
  *  and the portal so they look identical. */
 export const TOOLTIP_SURFACE =
-  "min-w-[58px] whitespace-nowrap rounded-xl border border-border-strong bg-menu px-2.5 py-1.5 text-left shadow-xl shadow-black/40 backdrop-blur-md";
+  "min-w-[58px] whitespace-nowrap rounded-xl border border-border-strong bg-menu px-2.5 py-1.5 text-start shadow-xl shadow-black/40 backdrop-blur-md";
 
 /** Positioned-box classes shared by every chart tooltip (translate added per-use). */
 export const TOOLTIP_BOX = `pointer-events-none absolute z-20 ${TOOLTIP_SURFACE}`;

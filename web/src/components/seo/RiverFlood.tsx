@@ -522,7 +522,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
       <AdBanner />
       <AdMobileBanner />
       <p className="px-1 text-[11px] leading-relaxed text-ink-dim">{h("source")}</p>
-      <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
+      <Link href={`${prefix}/about`} className="block px-1 py-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
     </AdsAllowedProvider>
   );

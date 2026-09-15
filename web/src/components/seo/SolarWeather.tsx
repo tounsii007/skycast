@@ -545,7 +545,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
       <AdBanner />
       <AdMobileBanner />
       <p className="px-1 text-[11px] text-ink-dim">{ps(lang, "solar.source", { pr: prPct })}</p>
-      <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
+      <Link href="/about" className="block px-1 py-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
     </AdsAllowedProvider>
   );

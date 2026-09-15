@@ -215,14 +215,14 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
 
       {/* Search */}
       <div className="relative">
-        <Search className="absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
+        <Search className="absolute start-4 top-1/2 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
         <input
           suppressHydrationWarning
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={h("dir.search")}
           aria-label={h("dir.search")}
-          className="w-full rounded-2xl glass py-4 pl-12 pr-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
+          className="w-full rounded-2xl glass py-4 ps-12 pe-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
         />
       </div>
 
@@ -401,7 +401,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
                         style={{ background: `${tint(accent, 12)}`, color: accent }}
                       >
                         {h("dir.viewAll")}
-                        <ArrowRight className="size-3.5 transition group-hover/card:translate-x-0.5" aria-hidden="true" />
+                        <ArrowRight className="size-3.5 transition group-hover/card:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover/card:-translate-x-0.5" aria-hidden="true" />
                       </Link>
                     </div>
                   </div>

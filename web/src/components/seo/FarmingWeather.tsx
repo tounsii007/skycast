@@ -30,6 +30,7 @@ import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { farmingSiteParagraph } from "@/lib/seo/farming-site-facts";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { dayColumnLabel } from "@/lib/day-column";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 
@@ -315,7 +316,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
                       <div className="w-1/2 max-w-[1.1rem] rounded-t-md" title={p("rainShort")} style={{ height: `${rainH}%`, background: `linear-gradient(to top, ${WATER}, ${tint(WATER, 55)})` }} />
                       <div className="w-1/2 max-w-[1.1rem] rounded-t-md" title={p("et0Short")} style={{ height: `${et0H}%`, background: `linear-gradient(to top, ${ACCENTS.hot}, ${tint(ACCENTS.hot, 55)})` }} />
                     </div>
-                    <span className="text-[10px] font-medium capitalize text-ink-soft">{new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${dgc.date}T12:00:00`))}</span>
+                    <span className="text-[10px] font-medium capitalize text-ink-soft">{dayColumnLabel(dgc.date, bcp)}</span>
                   </div>
                 );
               })}
@@ -360,7 +361,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
       <AdBanner />
       <AdMobileBanner />
       <p className="px-1 text-[11px] leading-relaxed text-ink-dim">{p("source")}</p>
-      <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
+      <Link href={`${prefix}/about`} className="block px-1 py-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
     </AdsAllowedProvider>
   );

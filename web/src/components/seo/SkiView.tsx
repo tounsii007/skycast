@@ -311,7 +311,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
               <span className="h-2 flex-1 overflow-hidden rounded-full bg-veil-strong">
                 <span className="block h-full rounded-full" style={{ width: `${b.v}%`, background: scoreColor(b.v) }} />
               </span>
-              <span className="w-8 shrink-0 text-right text-xs font-semibold tnum text-ink">{b.v}</span>
+              <span className="w-8 shrink-0 text-end text-xs font-semibold tnum text-ink">{b.v}</span>
             </div>
           ))}
         </div>

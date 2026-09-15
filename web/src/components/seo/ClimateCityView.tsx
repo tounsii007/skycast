@@ -371,7 +371,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
             {dayStats.map((d) => (
               <div key={d.label} className="inset-surface rounded-2xl p-3">
                 <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{d.label}</dt>
-                <dd className="tnum mt-0.5 text-xl font-bold text-ink">{num(Math.round(d.n))}<span className="ml-1 text-xs font-normal text-ink-dim">{p("climate.city.perYear")}</span></dd>
+                <dd className="tnum mt-0.5 text-xl font-bold text-ink">{num(Math.round(d.n))}<span className="ms-1 text-xs font-normal text-ink-dim">{p("climate.city.perYear")}</span></dd>
                 <dd className="text-[11px] text-ink-soft">{d.sub}</dd>
               </div>
             ))}
@@ -434,7 +434,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
-      <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{p("climate.city.footer")}</Link>
+      <Link href={`${prefix}/about`} className="block px-1 py-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{p("climate.city.footer")}</Link>
     </div>
     </AdsAllowedProvider>
   );

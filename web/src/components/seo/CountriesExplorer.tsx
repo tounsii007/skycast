@@ -245,13 +245,13 @@ export function CountriesExplorer({ countries, temps, lang, ssr }: { countries: 
       </header>
 
       <div className="relative">
-        <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
+        <Search className="absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
         <input suppressHydrationWarning
           value={query}
           onChange={(e) => { setQuery(e.target.value); if (e.target.value) setLetter(null); }}
           placeholder={t("ctry.search")}
           aria-label={t("ctry.search")}
-          className="w-full rounded-full glass py-3 pl-11 pr-4 text-sm text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
+          className="w-full rounded-full glass py-3 ps-11 pe-4 text-sm text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
         />
       </div>
 

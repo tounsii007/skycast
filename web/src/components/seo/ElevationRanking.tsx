@@ -33,14 +33,14 @@ export function ElevationRanking({ rows, max, ariaLabel }: { rows: PeakRow[]; ma
             <span className="w-24 shrink-0 truncate text-sm text-ink group-hover:text-brand sm:w-36">{r.name}</span>
             <span className="relative h-4 flex-1 overflow-hidden rounded-full bg-veil-strong">
               <motion.span
-                className="absolute inset-y-0 left-0 rounded-full"
+                className="absolute inset-y-0 start-0 rounded-full rtl:-scale-x-100"
                 style={{ background: `linear-gradient(90deg, #6b788f66, ${altColor(r.elevM)})` }}
                 {...(reduce
                   ? { style: { width: `${pct(r.elevM)}%`, background: `linear-gradient(90deg, #6b788f66, ${altColor(r.elevM)})` } }
                   : { initial: { width: 0 }, whileInView: { width: `${pct(r.elevM)}%` }, viewport: { once: true }, transition: { duration: 0.6, delay: Math.min(i * 0.04, 0.5), ease: "easeOut" } })}
               />
             </span>
-            <span className="tnum w-16 shrink-0 text-right text-xs font-semibold text-ink">{r.elevLabel}</span>
+            <span className="tnum w-16 shrink-0 text-end text-xs font-semibold text-ink">{r.elevLabel}</span>
           </Link>
         </li>
       ))}

@@ -67,7 +67,7 @@ const FootLink = ({ href, label, className = "" }: { href: string; label: string
         die groesste Gruppe unter der 24x24-px-Grenze aus WCAG 2.2 (2.5.8) -- 62 von 180
         Bedienelementen der Seite, gemessen am 31.08.2026. Der Listenabstand darunter faellt
         im Gegenzug von 1.5 auf 0.5, damit die Fusszeile nicht laenger wird. */}
-    <Link href={href} className="inline-flex min-h-6 items-center py-0.5 text-ink-soft transition duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{label}</Link>
+    <Link href={href} className="inline-flex min-h-6 min-w-6 items-center py-0.5 text-ink-soft transition duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{label}</Link>
   </li>
 );
 
@@ -104,7 +104,7 @@ export function SeoFooterView({ data }: { data: SeoFooterData }) {
       </div>
       <div className="mx-auto mt-8 flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-1 border-t border-white/5 pt-4 text-xs text-ink-dim">
         {data.bottom.map((x) => (
-          <Link key={x.h} href={x.h} className="inline-flex min-h-6 items-center py-0.5 transition duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{x.l}</Link>
+          <Link key={x.h} href={x.h} className="inline-flex min-h-6 min-w-6 items-center py-0.5 transition duration-200 hover:translate-x-1 rtl:hover:-translate-x-1 hover:text-ink">{x.l}</Link>
         ))}
         {/* Fassungsnummer am Fuss JEDER Ansicht. Sie stand bisher nur in der Seitenleiste,
             und die ist unterhalb von lg ausgeblendet — auf Tablet und Handy war die

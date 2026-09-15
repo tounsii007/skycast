@@ -82,7 +82,7 @@ export function HourlyTable() {
     fmtZoned(iso, tag, { weekday: "long", day: "numeric", month: "long" }, forecast.timezone);
 
   const th = (label: string, content: React.ReactNode, extra = "") => (
-    <th className={`py-2 pr-3 font-medium ${extra}`}>
+    <th className={`py-2 pe-3 font-medium ${extra}`}>
       <Tip label={label}><span className="cursor-help">{content}</span></Tip>
     </th>
   );
@@ -95,7 +95,7 @@ export function HourlyTable() {
         <HourlyExportMenu hours={hours} csvHeader={csvHeader} csvRows={csvRows} place={place.name} title={t("sec.hourly")} />
       </div>
       <div className="-mx-1 overflow-x-auto px-1">
-        <table className="w-full text-left text-sm tabular-nums">
+        <table className="w-full text-start text-sm tabular-nums">
           <thead>
             <tr className="border-b border-strong text-[11px] uppercase tracking-wide text-ink-dim">
               {th(ht.time, ht.time)}
@@ -126,22 +126,22 @@ export function HourlyTable() {
                     </tr>
                   )}
                   <tr className={`border-b border-white/5 ${isNow ? "bg-brand/5" : ""}`}>
-                    <td className="py-1.5 pr-3 font-medium text-ink">{timeCell(h.time, isNow)}</td>
-                    <td className="py-1.5 pr-3">
+                    <td className="py-1.5 pe-3 font-medium text-ink">{timeCell(h.time, isNow)}</td>
+                    <td className="py-1.5 pe-3">
                       <span className="inline-flex items-center gap-1.5">
                         <WeatherIcon code={h.weatherCode} isDay={h.isDay} className="size-4" />
                         <span className="font-semibold text-ink">{fmtTemp(h.temperature, units, true, tag)}</span>
                       </span>
                     </td>
-                    <td className={`py-1.5 pr-3 text-ink-soft ${COL.feels}`}>{fmtTemp(h.apparentTemperature, units, true, tag)}</td>
-                    <td className="py-1.5 pr-3 text-brand">{fmtNum(Math.round(effectivePop(h.precipitationProbability, h.weatherCode, h.precipitation)), tag)}%</td>
-                    <td className="py-1.5 pr-3 text-ink-soft">{h.precipitation >= 0.1 ? h.precipitation.toFixed(1) : "–"}</td>
-                    <td className={`py-1.5 pr-3 text-ink-soft ${COL.wind}`}>{fmtSpeed(h.windSpeed, units, tag)}</td>
-                    <td className={`py-1.5 pr-3 text-ink-soft ${COL.gusts}`}>{fmtSpeed(h.windGusts, units, tag)}</td>
-                    <td className={`py-1.5 pr-3 text-ink-soft ${COL.pressure}`}>{h.pressure ? fmtNum(Math.round(h.pressure), tag) : "–"}</td>
-                    <td className={`py-1.5 pr-3 text-ink-soft ${COL.humidity}`}>{fmtNum(Math.round(h.humidity), tag)}%</td>
-                    <td className={`py-1.5 pr-3 text-ink-soft ${COL.cloud}`}>{fmtNum(Math.round(h.cloudCover), tag)}%</td>
-                    <td className={`py-1.5 pr-3 text-ink-soft ${COL.vis}`}>{h.visibility == null ? "–" : `${Math.round(h.visibility / 1000)} km`}</td>
+                    <td className={`py-1.5 pe-3 text-ink-soft ${COL.feels}`}>{fmtTemp(h.apparentTemperature, units, true, tag)}</td>
+                    <td className="py-1.5 pe-3 text-brand">{fmtNum(Math.round(effectivePop(h.precipitationProbability, h.weatherCode, h.precipitation)), tag)}%</td>
+                    <td className="py-1.5 pe-3 text-ink-soft">{h.precipitation >= 0.1 ? h.precipitation.toFixed(1) : "–"}</td>
+                    <td className={`py-1.5 pe-3 text-ink-soft ${COL.wind}`}>{fmtSpeed(h.windSpeed, units, tag)}</td>
+                    <td className={`py-1.5 pe-3 text-ink-soft ${COL.gusts}`}>{fmtSpeed(h.windGusts, units, tag)}</td>
+                    <td className={`py-1.5 pe-3 text-ink-soft ${COL.pressure}`}>{h.pressure ? fmtNum(Math.round(h.pressure), tag) : "–"}</td>
+                    <td className={`py-1.5 pe-3 text-ink-soft ${COL.humidity}`}>{fmtNum(Math.round(h.humidity), tag)}%</td>
+                    <td className={`py-1.5 pe-3 text-ink-soft ${COL.cloud}`}>{fmtNum(Math.round(h.cloudCover), tag)}%</td>
+                    <td className={`py-1.5 pe-3 text-ink-soft ${COL.vis}`}>{h.visibility == null ? "–" : `${Math.round(h.visibility / 1000)} km`}</td>
                     <td className="py-1.5 text-ink-soft">{Math.round(h.uvIndex)}</td>
                   </tr>
                 </Fragment>

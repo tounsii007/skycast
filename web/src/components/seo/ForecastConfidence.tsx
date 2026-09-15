@@ -29,6 +29,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { dayColumnLabel } from "@/lib/day-column";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 
@@ -245,7 +246,7 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
                   <div className="flex h-20 w-full items-end justify-center">
                     <div className="w-full max-w-[1.75rem] rounded-t-md" style={{ height: `${Math.max(3, prob * 100)}%`, background: `linear-gradient(to top, ${strong ? ACCENTS.info : tint(ACCENTS.info, 45)}, ${tint(ACCENTS.info, 70)})` }} />
                   </div>
-                  <span className="text-[10px] font-medium capitalize text-ink-soft">{wd(d.date)}</span>
+                  <span className="text-[10px] font-medium capitalize text-ink-soft">{dayColumnLabel(d.date, bcp)}</span>
                 </div>
               );
             })}
@@ -258,7 +259,7 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
       <section className="rounded-3xl glass p-5" aria-label={p("tableHeading")}>
         <h2 className="mb-4 text-sm font-semibold text-ink">{p("tableHeading")}</h2>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[30rem] text-left text-[12px]">
+          <table className="w-full min-w-[30rem] text-start text-[12px]">
             <thead>
               <tr className="text-[10px] uppercase tracking-wide text-ink-dim">
                 <th className="pb-2 pe-3 font-semibold">{p("colDay")}</th>
@@ -321,7 +322,7 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
       <AdBanner />
       <AdMobileBanner />
       <p className="px-1 text-[11px] leading-relaxed text-ink-dim">{p("source")}</p>
-      <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
+      <Link href={`${prefix}/about`} className="block px-1 py-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
     </AdsAllowedProvider>
   );

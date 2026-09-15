@@ -235,7 +235,10 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
               className="absolute bottom-full z-10 mb-1 flex -translate-x-1/2 flex-col items-center"
               style={{ left: `${Math.max(3, Math.min(97, (air.aqi / 300) * 100))}%` }}
             >
-              <span className="tnum rounded-md px-1.5 py-0.5 text-[11px] font-bold text-white shadow-md" style={{ background: band.color }}>
+              {/* on-brand, not white: the band colours are bright in the dark theme — white on the
+                  green/amber bands measured 1.7:1 and 1.4:1 (15.09.2026). on-brand is the dark ink
+                  there and white in the light theme, whose band colours are dark. */}
+              <span className="tnum rounded-md px-1.5 py-0.5 text-[11px] font-bold text-on-brand shadow-md" style={{ background: band.color }}>
                 {fmtNum(round(air.aqi), bcp)}
               </span>
               <span className="size-0 border-x-[5px] border-t-[5px] border-x-transparent" style={{ borderTopColor: band.color }} aria-hidden="true" />
@@ -332,7 +335,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
       <AdMobileBanner />
       {/* Source/standard attribution (US-EPA + CAMS) — an E-E-A-T trust cue (K25). */}
       <p className="px-1 text-[11px] text-ink-dim">{ps(lang, "aqi.source")}</p>
-      <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
+      <Link href="/about" className="block px-1 py-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
     </AdsAllowedProvider>
   );

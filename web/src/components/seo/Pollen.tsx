@@ -298,21 +298,21 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
             {/* Current reading of the dominant allergen. */}
             <div className="metric-tile px-3 py-2.5">
               <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{pp(lang, "currentLoad")}</dt>
-              <dd className="mt-0.5"><span className="tnum text-base font-semibold text-ink">{fmtGrains(worstCurrent)}</span><span className="ml-0.5 text-[11px] text-ink-dim">/m³</span></dd>
+              <dd className="mt-0.5"><span className="tnum text-base font-semibold text-ink">{fmtGrains(worstCurrent)}</span><span className="ms-0.5 text-[11px] text-ink-dim">/m³</span></dd>
             </div>
             {/* Today's forecast peak for that allergen. */}
             <div className="metric-tile px-3 py-2.5">
               <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{pp(lang, "dailyMax")}</dt>
               <dd className="mt-0.5">
                 {worstDailyMax != null
-                  ? <><span className="tnum text-base font-semibold text-ink">{fmtGrains(worstDailyMax)}</span><span className="ml-0.5 text-[11px] text-ink-dim">/m³</span></>
+                  ? <><span className="tnum text-base font-semibold text-ink">{fmtGrains(worstDailyMax)}</span><span className="ms-0.5 text-[11px] text-ink-dim">/m³</span></>
                   : <span className="text-base text-ink-dim">—</span>}
               </dd>
             </div>
             {/* How many of the six allergens are active (rank ≥ Low) — now clearly a count. */}
             <div className="metric-tile px-3 py-2.5">
               <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{pp(lang, "activeTypes")}</dt>
-              <dd className="mt-0.5"><span className="tnum text-base font-semibold text-ink">{fmtNum(activeCount, bcp)}</span><span className="ml-0.5 text-[11px] text-ink-dim">/ {fmtNum(TYPES.length, bcp)}</span></dd>
+              <dd className="mt-0.5"><span className="tnum text-base font-semibold text-ink">{fmtNum(activeCount, bcp)}</span><span className="ms-0.5 text-[11px] text-ink-dim">/ {fmtNum(TYPES.length, bcp)}</span></dd>
             </div>
           </dl>
 
@@ -456,7 +456,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
       )}
       {/* Source/methodology attribution (CAMS Europe) — an E-E-A-T trust cue (K25). */}
       <p className="px-1 text-[11px] text-ink-dim">{ps(lang, "pollen.source")}</p>
-      <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
+      <Link href="/about" className="block px-1 py-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
     </AdsAllowedProvider>
   );

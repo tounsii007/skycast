@@ -181,11 +181,11 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
             </div>
             <div className="flex gap-5">
               <div>
-                <p className="tnum text-3xl font-bold text-ink">{round(proj.hotDays.future)}<span className="ml-1 text-sm font-normal text-ink-dim">d</span></p>
+                <p className="tnum text-3xl font-bold text-ink">{round(proj.hotDays.future)}<span className="ms-1 text-sm font-normal text-ink-dim">d</span></p>
                 <p className="text-[11px] text-ink-soft">{d.heatRisk.hotDaysUnit} <span className="text-ink-dim">({signed(proj.hotDays.delta, 0)})</span></p>
               </div>
               <div>
-                <p className="tnum text-3xl font-bold text-ink">{round(proj.tropicalNights.future)}<span className="ml-1 text-sm font-normal text-ink-dim">n</span></p>
+                <p className="tnum text-3xl font-bold text-ink">{round(proj.tropicalNights.future)}<span className="ms-1 text-sm font-normal text-ink-dim">n</span></p>
                 <p className="text-[11px] text-ink-soft">{d.heatRisk.nightsUnit} <span className="text-ink-dim">({signed(proj.tropicalNights.delta, 0)})</span></p>
               </div>
             </div>

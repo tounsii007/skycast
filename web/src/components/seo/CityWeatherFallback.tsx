@@ -191,7 +191,7 @@ export function CityWeatherFallback({
                   {d.precipitationProbability > 0 && (
                     <span className="tnum flex items-center gap-1 text-xs text-brand"><Droplets className="size-3" aria-hidden="true" />{localizeDigits(String(round(d.precipitationProbability)), lang as never)}%</span>
                   )}
-                  <span className="tnum w-16 shrink-0 text-right font-semibold">
+                  <span className="tnum w-16 shrink-0 text-end font-semibold">
                     <span style={{ color: tempInk(d.tempMax) }}>{round(d.tempMax)}°</span>
                     <span className="text-ink-dim"> / {round(d.tempMin)}°</span>
                   </span>

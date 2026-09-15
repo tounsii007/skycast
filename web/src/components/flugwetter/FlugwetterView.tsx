@@ -873,7 +873,7 @@ function CloudDecks({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
             <span className="w-14 shrink-0 text-xs font-medium text-ink-dim">{d.label}</span>
             <div className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-veil">
               <motion.div
-                className="absolute inset-y-0 left-0 rounded-full"
+                className="absolute inset-y-0 start-0 rounded-full rtl:-scale-x-100"
                 style={{ background: `linear-gradient(90deg, ${tint(ACCENTS.info, 60)}, ${ACCENTS.info})` }}
                 initial={reduce ? false : { width: 0 }}
                 animate={{ width: `${Math.max(0, Math.min(100, d.cover))}%` }}

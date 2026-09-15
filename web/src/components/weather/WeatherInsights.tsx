@@ -7,13 +7,13 @@ import type { WeatherInsight } from "@/lib/weather/insights/types";
 import { insightCopy } from "@/lib/weather/insights/messages";
 
 const CATEGORY_ACCENT: Record<string, string> = {
-  temperature: "border-l-rose-400/70",
-  precipitation: "border-l-sky-400/70",
-  wind: "border-l-teal-400/70",
-  comfort: "border-l-amber-400/70",
-  climate: "border-l-violet-400/70",
-  "model-consensus": "border-l-slate-400/70",
-  activity: "border-l-emerald-400/70",
+  temperature: "border-s-rose-400/70",
+  precipitation: "border-s-sky-400/70",
+  wind: "border-s-teal-400/70",
+  comfort: "border-s-amber-400/70",
+  climate: "border-s-violet-400/70",
+  "model-consensus": "border-s-slate-400/70",
+  activity: "border-s-emerald-400/70",
 };
 
 export function WeatherInsights({ insights, lang }: { insights: WeatherInsight[]; lang: string }) {
@@ -31,11 +31,11 @@ export function WeatherInsights({ insights, lang }: { insights: WeatherInsight[]
         {visible.map((ins) => {
           const copy = insightCopy(lang, ins.messageKey, ins.values);
           if (!copy) return null;
-          const accent = CATEGORY_ACCENT[ins.category] ?? "border-l-slate-400/70";
+          const accent = CATEGORY_ACCENT[ins.category] ?? "border-s-slate-400/70";
           return (
             <article
               key={ins.id}
-              className={`rounded-xl glass border-l-4 ${accent} p-4`}
+              className={`rounded-xl glass border-s-4 ${accent} p-4`}
             >
               <h3 className="text-sm font-semibold text-ink">{copy.title}</h3>
               <p className="mt-1 text-sm leading-relaxed text-ink-soft">{copy.body}</p>

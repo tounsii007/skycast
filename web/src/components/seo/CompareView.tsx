@@ -420,7 +420,7 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
                   {r.label}
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <span className={`${valCls(r.aHot, r.better === "a")} text-right`} style={valColor(r.aHot, r.better === "a") ? { color: valColor(r.aHot, r.better === "a") } : undefined}>{r.a}</span>
+                  <span className={`${valCls(r.aHot, r.better === "a")} text-end`} style={valColor(r.aHot, r.better === "a") ? { color: valColor(r.aHot, r.better === "a") } : undefined}>{r.a}</span>
                   {hasBar ? (
                     <span className="relative h-2 flex-1 rounded-full bg-veil" aria-hidden="true">
                       <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/15" />
@@ -428,7 +428,7 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
                           side with the HIGHER value gets the full, glowing colour; the
                           lower side is muted — so the difference reads at a glance. */}
                       <motion.span
-                        className="absolute right-1/2 top-1/2 h-1.5 -translate-y-1/2 rounded-l-full"
+                        className="absolute end-1/2 top-1/2 h-1.5 -translate-y-1/2 rounded-s-full"
                         style={{ background: r.color, opacity: r.va! >= r.vb! ? 1 : 0.3, boxShadow: r.va! > r.vb! ? `0 0 8px ${tint(r.color ?? "transparent", 67)}` : "none" }}
                         initial={reduce ? false : { width: 0 }}
                         whileInView={{ width: `${frac(r.va!) * 50}%` }}
@@ -436,7 +436,7 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
                         transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1], delay: reduce ? 0 : 0.1 }}
                       />
                       <motion.span
-                        className="absolute left-1/2 top-1/2 h-1.5 -translate-y-1/2 rounded-r-full"
+                        className="absolute start-1/2 top-1/2 h-1.5 -translate-y-1/2 rounded-e-full"
                         style={{ background: r.color, opacity: r.vb! >= r.va! ? 1 : 0.3, boxShadow: r.vb! > r.va! ? `0 0 8px ${tint(r.color ?? "transparent", 67)}` : "none" }}
                         initial={reduce ? false : { width: 0 }}
                         whileInView={{ width: `${frac(r.vb!) * 50}%` }}
@@ -496,14 +496,14 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
               ))}
             </div>
             <div className="mt-4 flex items-center gap-2 px-1 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">
-              <span className="w-20 text-right"><Flag code={a.countryCode} className="text-sm" /></span>
+              <span className="w-20 text-end"><Flag code={a.countryCode} className="text-sm" /></span>
               <span className="flex-1" />
               <span className="w-20"><Flag code={b.countryCode} className="text-sm" /></span>
             </div>
             <div className="mt-1 space-y-2">
               {rows.map((r) => (
                 <div key={r.label} className="flex items-center gap-2 text-sm">
-                  <span className={`w-20 text-right tnum ${r.aw ? "font-semibold text-good" : "text-ink-soft"}`}>{r.av}</span>
+                  <span className={`w-20 text-end tnum ${r.aw ? "font-semibold text-good" : "text-ink-soft"}`}>{r.av}</span>
                   <span className="flex-1 text-center text-[10px] uppercase tracking-wide text-ink-dim">{r.label}</span>
                   <span className={`w-20 tnum ${r.bw ? "font-semibold text-good" : "text-ink-soft"}`}>{r.bv}</span>
                 </div>

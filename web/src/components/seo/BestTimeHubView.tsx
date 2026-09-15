@@ -140,9 +140,9 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
               <Link
                 key={d.slug}
                 href={`${prefix}/best-time-to-visit/${d.slug}`}
-                className="group relative flex items-center gap-2.5 overflow-hidden rounded-2xl bg-veil py-2.5 pl-3.5 pr-3 transition duration-200 [content-visibility:auto] [contain-intrinsic-size:auto_48px] hover:-translate-y-0.5 hover:bg-veil hover:ring-1 hover:ring-white/15"
+                className="group relative flex items-center gap-2.5 overflow-hidden rounded-2xl bg-veil py-2.5 ps-3.5 pe-3 transition duration-200 [content-visibility:auto] [contain-intrinsic-size:auto_48px] hover:-translate-y-0.5 hover:bg-veil hover:ring-1 hover:ring-white/15"
               >
-                <span className="absolute inset-y-0 left-0 w-1 rounded-r" style={{ background: accent }} aria-hidden="true" />
+                <span className="absolute inset-y-0 start-0 w-1 rounded-e" style={{ background: accent }} aria-hidden="true" />
                 <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-veil text-base ring-1 ring-white/10"><Flag code={d.cc} /></span>
                 <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{localizedCity(d.name, loc, d.cc)}</span>
                 <HoverArrow className="size-3.5 shrink-0 text-ink-dim opacity-0 transition group-hover:opacity-100" />

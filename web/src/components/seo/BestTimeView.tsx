@@ -590,7 +590,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
           <Link href={`${prefix}/ski-weather/${p.slug}`} className="chip">{skiStrings(lang)("crumb", { name: p.name })}</Link>
         )}
       </div>
-      <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t("sourceNote")}</Link>
+      <Link href={`${prefix}/about`} className="block px-1 py-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t("sourceNote")}</Link>
     </>
     </AdsAllowedProvider>
   );

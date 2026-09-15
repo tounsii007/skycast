@@ -435,16 +435,18 @@ export function Sparkline({
         // Two series put both maxima on the top edge (each on its own scale) — when two labels on
         // the same side would overprint, the later one steps one row further out.
         const width = (m: Mark) => ((m.word ? m.word.length + 1 : 0) + m.text.length + (m.time ? m.time.length + 3 : 0)) * LABEL_CH;
-        // Where a label starts, in px: centred on its point (near an end: mostly to the inward
-        // side), then CLAMPED into the chart box. The old percentage translate put 8 % of an edge
-        // label past the last point — which sits 4.5 px from the edge — so "Max. 22 °C · 20:00"
-        // stuck 3–4 px out of every city page's 24-hour card (measured 15.09.2026). The width is
-        // the glyph estimate plus 8 %, erring towards staying inside.
+        // Near an end a label hangs mostly to the inward side; in the middle it is centred.
+        const anchorPct = (m: Mark) => (m.x / w < 0.12 ? 8 : m.x / w > 0.88 ? 92 : 50);
+        // Where the browser puts a label: ON its point, slid left by that share of its OWN width
+        // and clamped between "left edge at 0" and "right edge at the box". Percentages in
+        // `translate` are the label's own width, so the clamp works with the real glyphs. It was a
+        // px clamp on the glyph ESTIMATE below, which counts characters — Arabic or CJK labels and
+        // wide digits are wider than it thinks (15.09.2026).
+        const slide = (m: Mark) => `clamp(${-m.x}px, ${-anchorPct(m)}%, calc(${w - m.x}px - 100%))`;
+        // The estimate (glyph count plus 8 %) now only decides whether two labels collide.
         const leftOf = (m: Mark) => {
-          const f = m.x / w;
           const wd = width(m) * 1.08;
-          const anchor = f < 0.12 ? 0.08 : f > 0.88 ? 0.92 : 0.5;
-          return clamp(m.x - wd * anchor, 0, Math.max(0, w - wd));
+          return clamp(m.x - (wd * anchorPct(m)) / 100, 0, Math.max(0, w - wd));
         };
         const spanOf = (m: Mark) => {
           const left = leftOf(m);
@@ -470,9 +472,11 @@ export function Sparkline({
                 className="pointer-events-none absolute whitespace-nowrap text-[11px] font-semibold tabular-nums leading-none"
                 data-extreme={m.key}
                 style={{
-                  left: `${(leftOf(m) / w) * 100}%`,
+                  left: `${(m.x / w) * 100}%`,
                   top: `${m.y}px`,
-                  translate: `0 ${m.above ? `calc(-100% - ${off}px)` : `${off}px`}`,
+                  // calc() on both sides: jsdom's style parser drops "clamp(…) 7px" (browsers take it),
+                  // which would leave the tests below with no translate to read.
+                  translate: `${slide(m)} ${m.above ? `calc(-100% - ${off}px)` : `calc(${off}px)`}`,
                   color: m.c,
                 }}
               >

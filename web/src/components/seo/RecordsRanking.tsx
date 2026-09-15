@@ -32,15 +32,15 @@ export function RecordsRanking({ rows, min, max, ariaLabel }: { rows: RankRow[];
               </span>
               <span className="relative h-5 flex-1 overflow-hidden rounded-full bg-veil-strong">
                 <motion.span
-                  className="absolute inset-y-0 left-0 rounded-full"
+                  className="absolute inset-y-0 start-0 rounded-full rtl:-scale-x-100"
                   style={{ background: `linear-gradient(90deg, ${tempColor(min)}55, ${tempColor(r.temp)})` }}
                   {...(reduce
                     ? { style: { width: `${pct(r.temp)}%`, background: `linear-gradient(90deg, ${tempColor(min)}55, ${tempColor(r.temp)})` } }
                     : { initial: { width: 0 }, animate: { width: `${pct(r.temp)}%` }, transition: { duration: 0.6, delay: Math.min(i * 0.03, 0.5), ease: "easeOut" } })}
                 />
               </span>
-              <span className="hidden w-24 shrink-0 truncate text-right text-xs text-ink-dim sm:inline">{r.cond}</span>
-              <span className="tnum w-12 shrink-0 text-right text-sm font-semibold" style={{ color: tempInk(r.temp) }}>{r.tempLabel}</span>
+              <span className="hidden w-24 shrink-0 truncate text-end text-xs text-ink-dim sm:inline">{r.cond}</span>
+              <span className="tnum w-12 shrink-0 text-end text-sm font-semibold" style={{ color: tempInk(r.temp) }}>{r.tempLabel}</span>
             </Link>
           </li>
         );

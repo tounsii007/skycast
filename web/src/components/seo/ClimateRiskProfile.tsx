@@ -276,7 +276,7 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
-      <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t.footer}</Link>
+      <Link href={`${prefix}/about`} className="block px-1 py-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t.footer}</Link>
     </div>
     </AdsAllowedProvider>
   );
@@ -375,7 +375,7 @@ function WarmingHero({ brief, t, lang, nAdverse, nBenign, cityName }: { brief: C
           </div>
           <div className="mt-1 text-xs text-ink-soft">
             {fillCr(t.heroSub, { b1: brief.baselinePeriod.start, b2: brief.baselinePeriod.end, f1: brief.futurePeriod.start, f2: brief.futurePeriod.end })}
-            {brief.models.length > 1 && <span className="ml-1 text-ink-dim">· {fillCr(t.consensusInline, { n: brief.models.length })}</span>}
+            {brief.models.length > 1 && <span className="ms-1 text-ink-dim">· {fillCr(t.consensusInline, { n: brief.models.length })}</span>}
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -415,7 +415,7 @@ function MetricCard({ m, t, lang, nModels }: { m: RiskMetric; t: CrStrings; lang
         <span className="tnum text-lg font-bold text-ink" style={{ color }}>{fmtMetric(m.key, m.future, lang)}</span>
         <span className="text-[11px] text-ink-dim">{fillCr(t.fromLabel, { v: fmtMetric(m.key, m.baseline, lang) })}</span>
         {m.deltaPct != null && Math.abs(m.deltaPct) >= 1 && (
-          <span className="tnum ml-auto text-[11px] font-medium" style={{ color }}>{signed(m.deltaPct, 0)}%</span>
+          <span className="tnum ms-auto text-[11px] font-medium" style={{ color }}>{signed(m.deltaPct, 0)}%</span>
         )}
       </div>
 

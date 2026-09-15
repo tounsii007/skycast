@@ -124,7 +124,7 @@ export function CityForecastDays({ days, labels, kmh, tag }: { days: DayDetail[]
                   style={{ left: `${left}%`, width: `${width}%`, background: `linear-gradient(90deg, ${tempColor(d.tempMin)}, ${tempColor(d.tempMax)})` }}
                 />
               </span>
-              <span className="tnum w-16 shrink-0 text-right font-medium sm:w-20">
+              <span className="tnum w-16 shrink-0 text-end font-medium sm:w-20">
                 <span className="text-ink">{fmtNum(round(d.tempMin), tag)}°</span>
                 <span className="text-ink-dim"> / </span>
                 <span className={d.tempMax >= HOT_C ? "weathervio-alarm" : "text-ink"} style={d.tempMax >= HOT_C ? { color: ACCENTS.bad } : undefined}>{fmtNum(round(d.tempMax), tag)}°</span>

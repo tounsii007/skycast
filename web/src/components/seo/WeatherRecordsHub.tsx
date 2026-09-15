@@ -115,8 +115,11 @@ export async function WeatherRecordsHub({ lang }: { lang: string }) {
         </div>
       </header>
 
-      {/* SSR live example so the hub carries real forecast DATA (non-thin), like the severe hub. */}
-      <ViewExampleForecast variant="conditions" heading={title} />
+      {/* SSR live example so the hub carries real forecast DATA (non-thin), like the severe hub.
+          English only: ViewExampleForecast is written in English ("Example for Berlin …", "Day",
+          "Conditions", English weekdays), and the 34 localized hubs showed it verbatim (15.09.2026).
+          The localized severe hub has no example either. */}
+      {lang === "en" && <ViewExampleForecast variant="conditions" heading={title} />}
 
       <AdBanner />
       <AdMobileBanner />

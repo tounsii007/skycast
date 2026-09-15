@@ -256,7 +256,7 @@ export function SeasonWarmingBars({ seasons, labels }: { seasons: SeasonChange[]
               style={{ width: `${(Math.abs(s.tempDelta) / maxDelta) * 100}%`, background: anomalyColor(s.tempDelta) }}
             />
           </HoverTip>
-          <span className="tnum w-12 shrink-0 text-right text-xs font-semibold text-ink">{signed(s.tempDelta)}°</span>
+          <span className="tnum w-12 shrink-0 text-end text-xs font-semibold text-ink">{signed(s.tempDelta)}°</span>
         </div>
       ))}
     </div>
@@ -381,7 +381,7 @@ export function SeasonPrecipBars({ seasons, labels }: { seasons: SeasonChange[];
                 }}
               />
             </HoverTip>
-            <span className="tnum w-12 shrink-0 text-right text-xs font-semibold text-ink">{pct > 0 ? "+" : ""}{pct}%</span>
+            <span className="tnum w-12 shrink-0 text-end text-xs font-semibold text-ink">{pct > 0 ? "+" : ""}{pct}%</span>
           </div>
         );
       })}

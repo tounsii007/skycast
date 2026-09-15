@@ -76,7 +76,7 @@ export function WarningsBoard({ clear, statusColor, statusIcon, statusTitle, sta
               {counts.map((c, i) => (
                 <motion.div
                   key={c.key}
-                  className="h-full first:rounded-l-full last:rounded-r-full"
+                  className="h-full first:rounded-s-full last:rounded-e-full"
                   style={{ background: c.color }}
                   {...(reduce
                     ? { style: { background: c.color, width: `${(c.n / total) * 100}%` } }

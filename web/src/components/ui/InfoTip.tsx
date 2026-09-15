@@ -42,10 +42,18 @@ export function InfoTip({ label, place = "top", children, className = "" }: { la
     const r = el.getBoundingClientRect();
     el.style.marginLeft = prev;
     const pad = 8;
-    const vw = document.documentElement.clientWidth;
+    // Against the page's own box, not [0, clientWidth]: in RTL an overflow to the LEFT is
+    // scrollable, so on a phone the layout viewport grows to swallow it and client x = 0 is no
+    // longer the page's left edge. On /ar/beach-weather/<spot> the html box started at 48 px and
+    // the bubbles near the left edge at 0 — "inside" by the old test — while they kept the whole
+    // page 48 px too wide and pushed the bottom bar off the screen (15.09.2026).
+    const doc = document.documentElement;
+    const left = doc.getBoundingClientRect().left;
+    const lo = left + pad;
+    const hi = left + doc.clientWidth - pad;
     const next =
-      r.right > vw - pad ? Math.round(vw - pad - r.right)
-      : r.left < pad ? Math.round(pad - r.left)
+      r.right > hi ? Math.round(hi - r.right)
+      : r.left < lo ? Math.round(lo - r.left)
       : 0;
     setShift((s) => (s === next ? s : next));
   }, []);
@@ -83,7 +91,7 @@ export function InfoTip({ label, place = "top", children, className = "" }: { la
         // No style attribute at all while shift is 0, so the server render and the
         // first client render agree.
         style={shift ? { marginLeft: `${shift}px` } : undefined}
-        className={`pointer-events-none absolute left-1/2 z-30 w-56 max-w-[calc(100vw-2rem)] -translate-x-1/2 ${pos} translate-y-1 rounded-xl border border-white/10 bg-[#0c1424]/95 px-3 py-2 text-left text-[11px] font-normal leading-relaxed text-ink-soft opacity-0 shadow-[0_12px_36px_-12px_rgba(0,0,0,0.85)] backdrop-blur-md transition duration-150 group-hover/tip:translate-y-0 group-hover/tip:opacity-100 group-focus-within/tip:translate-y-0 group-focus-within/tip:opacity-100`}
+        className={`pointer-events-none absolute left-1/2 z-30 w-56 max-w-[calc(100vw-2rem)] -translate-x-1/2 ${pos} translate-y-1 rounded-xl border border-white/10 bg-[#0c1424]/95 px-3 py-2 text-start text-[11px] font-normal leading-relaxed text-ink-soft opacity-0 shadow-[0_12px_36px_-12px_rgba(0,0,0,0.85)] backdrop-blur-md transition duration-150 group-hover/tip:translate-y-0 group-hover/tip:opacity-100 group-focus-within/tip:translate-y-0 group-focus-within/tip:opacity-100`}
       >
         {label}
         {/* Counter-shifted so it still points at the glyph after the bubble moves. */}

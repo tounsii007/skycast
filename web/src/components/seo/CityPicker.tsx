@@ -168,7 +168,7 @@ export function CityPicker({ label, flagCode, onSelect }: { label: string; flagC
       {open && (
         <div
           onKeyDown={onKey}
-          className="absolute left-1/2 top-full z-40 mt-2 w-72 max-w-[82vw] -translate-x-1/2 rounded-2xl glass-strong p-2.5 text-left shadow-[0_24px_60px_-20px_rgba(2,6,16,0.9)] ring-1 ring-white/10"
+          className="absolute left-1/2 top-full z-40 mt-2 w-72 max-w-[82vw] -translate-x-1/2 rounded-2xl glass-strong p-2.5 text-start shadow-[0_24px_60px_-20px_rgba(2,6,16,0.9)] ring-1 ring-white/10"
         >
           {/* Search field */}
           <div className="flex items-center gap-2 rounded-xl bg-veil px-3 py-2.5 ring-1 ring-white/10 transition focus-within:ring-brand/50">
@@ -231,7 +231,7 @@ export function CityPicker({ label, flagCode, onSelect }: { label: string; flagC
                     aria-selected={i === active}
                     onMouseEnter={() => setActive(i)}
                     onClick={() => choose(p)}
-                    className={`flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-left transition ${
+                    className={`flex w-full items-center gap-2.5 rounded-xl px-2 py-2 text-start transition ${
                       i === active ? "bg-veil ring-1 ring-white/10" : "hover:bg-veil hover:ring-1 hover:ring-white/10"
                     }`}
                   >

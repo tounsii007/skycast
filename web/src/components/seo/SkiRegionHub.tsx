@@ -114,14 +114,14 @@ export function SkiRegionHub({
       <ViewHero view="ski" eyebrow={t("ski.crumb")} title={tv("ski.regionH1", { region: regionName })} summary={tv("ski.regionLead", { region: regionName, count: resorts.length })} dir={rtl ? "rtl" : "ltr"} />
 
       <div className="relative">
-        <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
+        <Search className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
         <input
           suppressHydrationWarning
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("ski.search")}
           aria-label={t("ski.search")}
-          className="w-full rounded-2xl glass py-3.5 pl-12 pr-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
+          className="w-full rounded-2xl glass py-3.5 ps-12 pe-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
         />
       </div>
 

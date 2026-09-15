@@ -1045,7 +1045,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               <table className="w-full text-sm">
                 <thead className="sticky top-0 z-10 bg-[--color-surface] backdrop-blur">
                   <tr className="text-ink-dim">
-                    <th className="py-2 pl-3 text-start"><span className="sr-only">{t.hourlyForecast}</span></th>
+                    <th className="py-2 ps-3 text-start"><span className="sr-only">{t.hourlyForecast}</span></th>
                     <th className="py-2 text-center"><Thermometer className="mx-auto size-4" aria-label={tempLabel} /></th>
                     <th className="py-2 text-center"><Droplets className="mx-auto size-4" aria-label={precipLabel} /></th>
                     <th className="py-2 pe-3 text-center"><Wind className="mx-auto size-4" aria-label={t.facts.wind} /></th>
@@ -1054,7 +1054,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 <tbody>
                   {hourly48.map((h) => (
                     <tr key={h.time} className="border-t border-white/[0.06]">
-                      <td className="py-1.5 pl-3 text-start tnum text-ink-soft">{hLabel(h.time)}</td>
+                      <td className="py-1.5 ps-3 text-start tnum text-ink-soft">{hLabel(h.time)}</td>
                       <td className="py-1.5 text-center tnum"><span className="font-semibold text-ink">{round(h.temperature)}°</span> <span className="text-ink-dim">({round(h.apparentTemperature)}°)</span></td>
                       <td className="py-1.5 text-center tnum text-ink-soft">{round(h.precipitationProbability)}%</td>
                       <td className="py-1.5 pe-3 text-center tnum text-ink-soft">{round(h.windSpeed)}{Number.isFinite(h.windDirection) ? ` ${compass(h.windDirection as number)}` : ""}</td>
@@ -1115,7 +1115,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <FaqList faqs={vFaqs} lang={lang} />
         <AdBanner />
         <AdMobileBanner />
-        <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t.freshness}</Link>
+        <Link href="/about" className="block px-1 py-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t.freshness}</Link>
       </div>
     );
   }
@@ -1506,7 +1506,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           unit above + this mobile banner). */}
       <AdBanner />
       <AdMobileBanner />
-      <Link href="/about" className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t.freshness}</Link>
+      <Link href="/about" className="block px-1 py-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t.freshness}</Link>
     </div>
   );
 }

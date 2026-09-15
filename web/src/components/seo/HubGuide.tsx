@@ -173,8 +173,8 @@ export function HubGuide({ view }: { view: HubView }) {
               <tbody>
                 {c.bands.map((b) => (
                   <tr key={b.label} className="border-b border-ink/10 last:border-0">
-                    <th scope="row" className="whitespace-nowrap py-2 pr-4 text-left font-medium text-ink">{b.label}</th>
-                    <td className="whitespace-nowrap py-2 pr-4 text-ink-soft">{b.range}</td>
+                    <th scope="row" className="whitespace-nowrap py-2 pe-4 text-start font-medium text-ink">{b.label}</th>
+                    <td className="whitespace-nowrap py-2 pe-4 text-ink-soft">{b.range}</td>
                     <td className="py-2 text-ink-dim">{b.note}</td>
                   </tr>
                 ))}

@@ -34,6 +34,7 @@ import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { heatStressSiteParagraph } from "@/lib/seo/heatstress-site-facts";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { dayColumnLabel } from "@/lib/day-column";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 
@@ -355,7 +356,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
                     <div className="flex h-24 w-full items-end justify-center">
                       <div className="w-full max-w-[2.25rem] rounded-t-md" style={{ height: `${Math.max(6, (app / maxApp) * 100)}%`, background: `linear-gradient(to top, ${acc}, ${tint(acc, 45)})` }} />
                     </div>
-                    <span className="text-[10px] font-medium capitalize text-ink-soft">{new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`))}</span>
+                    <span className="text-[10px] font-medium capitalize text-ink-soft">{dayColumnLabel(d.date, bcp)}</span>
                     <span className="text-[10px]" style={{ color: acc }}>{levelName(d.level)}</span>
                   </div>
                 );
@@ -398,7 +399,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
       <AdBanner />
       <AdMobileBanner />
       <p className="px-1 text-[11px] leading-relaxed text-ink-dim">{p("source")}</p>
-      <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
+      <Link href={`${prefix}/about`} className="block px-1 py-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
     </AdsAllowedProvider>
   );

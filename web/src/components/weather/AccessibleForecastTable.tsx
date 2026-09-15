@@ -40,21 +40,21 @@ export function AccessibleForecastTable(props: Props) {
       <table className="w-full border-collapse text-sm" dir={dir}>
         <caption className="sr-only">{caption}</caption>
         <thead>
-          <tr className="text-left text-xs text-black/60 dark:text-white/60">
+          <tr className="text-start text-xs text-black/60 dark:text-white/60">
             {kind === "hourly" ? (
               <>
-                <th scope="col" className="py-1 pr-3 font-medium">{t.hourly.time}</th>
-                <th scope="col" className="py-1 pr-3 font-medium">{t.hourly.temp}</th>
-                <th scope="col" className="py-1 pr-3 font-medium">{t.hourly.rainChance}</th>
-                <th scope="col" className="py-1 pr-3 font-medium">{t.hourly.rain}</th>
+                <th scope="col" className="py-1 pe-3 font-medium">{t.hourly.time}</th>
+                <th scope="col" className="py-1 pe-3 font-medium">{t.hourly.temp}</th>
+                <th scope="col" className="py-1 pe-3 font-medium">{t.hourly.rainChance}</th>
+                <th scope="col" className="py-1 pe-3 font-medium">{t.hourly.rain}</th>
                 <th scope="col" className="py-1 font-medium">{t.hourly.wind}</th>
               </>
             ) : (
               <>
-                <th scope="col" className="py-1 pr-3 font-medium">{t.daily.date}</th>
-                <th scope="col" className="py-1 pr-3 font-medium">{t.daily.high}</th>
-                <th scope="col" className="py-1 pr-3 font-medium">{t.daily.low}</th>
-                <th scope="col" className="py-1 pr-3 font-medium">{t.daily.rainChance}</th>
+                <th scope="col" className="py-1 pe-3 font-medium">{t.daily.date}</th>
+                <th scope="col" className="py-1 pe-3 font-medium">{t.daily.high}</th>
+                <th scope="col" className="py-1 pe-3 font-medium">{t.daily.low}</th>
+                <th scope="col" className="py-1 pe-3 font-medium">{t.daily.rainChance}</th>
                 <th scope="col" className="py-1 font-medium">{t.daily.wind}</th>
               </>
             )}
@@ -64,19 +64,19 @@ export function AccessibleForecastTable(props: Props) {
           {kind === "hourly"
             ? props.rows.map((r) => (
                 <tr key={r.time} className="border-t border-black/5 dark:border-white/5">
-                  <th scope="row" className="py-1 pr-3 font-normal">{r.time}</th>
-                  <td className="py-1 pr-3">{r.temp}</td>
-                  <td className="py-1 pr-3">{r.precipProb}</td>
-                  <td className="py-1 pr-3">{r.precip}</td>
+                  <th scope="row" className="py-1 pe-3 font-normal">{r.time}</th>
+                  <td className="py-1 pe-3">{r.temp}</td>
+                  <td className="py-1 pe-3">{r.precipProb}</td>
+                  <td className="py-1 pe-3">{r.precip}</td>
                   <td className="py-1">{r.wind}</td>
                 </tr>
               ))
             : props.rows.map((r) => (
                 <tr key={r.date} className="border-t border-black/5 dark:border-white/5">
-                  <th scope="row" className="py-1 pr-3 font-normal">{r.date}</th>
-                  <td className="py-1 pr-3">{r.tempMax}</td>
-                  <td className="py-1 pr-3">{r.tempMin}</td>
-                  <td className="py-1 pr-3">{r.precipProb}</td>
+                  <th scope="row" className="py-1 pe-3 font-normal">{r.date}</th>
+                  <td className="py-1 pe-3">{r.tempMax}</td>
+                  <td className="py-1 pe-3">{r.tempMin}</td>
+                  <td className="py-1 pe-3">{r.precipProb}</td>
                   <td className="py-1">{r.wind}</td>
                 </tr>
               ))}
@@ -102,7 +102,7 @@ export function AccessibleForecastTable(props: Props) {
 
   return (
     <figure className="mt-4">
-      <figcaption className="text-sm font-semibold">{caption}{summary ? <span className="ml-1 font-normal text-black/60 dark:text-white/60">— {summary}</span> : null}</figcaption>
+      <figcaption className="text-sm font-semibold">{caption}{summary ? <span className="ms-1 font-normal text-black/60 dark:text-white/60">— {summary}</span> : null}</figcaption>
       <div className="mt-2">{table}</div>
     </figure>
   );

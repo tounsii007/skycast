@@ -42,6 +42,7 @@ import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { SurfWaveHero } from "@/components/seo/SurfWaveHero";
 import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
+import { dayColumnLabel } from "@/lib/day-column";
 import { hasSurfSpotLocale } from "@/lib/seo/surfspot-i18n";
 import { SITE_URL } from "@/lib/site";
 
@@ -444,7 +445,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
                         }}
                       />
                     </div>
-                    <span className="text-[10px] font-medium capitalize text-ink-soft">{new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`))}</span>
+                    <span className="text-[10px] font-medium capitalize text-ink-soft">{dayColumnLabel(d.date, bcp)}</span>
                     <span className="tnum text-[10px] text-ink-dim">{sec(d.wavePeriodMaxS)}</span>
                   </div>
                 );
@@ -476,7 +477,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
       <AdBanner />
       <AdMobileBanner />
       <p className="px-1 text-[11px] leading-relaxed text-ink-dim">{s("source")}</p>
-      <Link href={`${prefix}/about`} className="block px-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
+      <Link href={`${prefix}/about`} className="block px-1 py-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
   );
 }

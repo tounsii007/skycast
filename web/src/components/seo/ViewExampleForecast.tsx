@@ -83,19 +83,19 @@ export async function ViewExampleForecast({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[420px] border-collapse text-sm">
             <thead>
-              <tr className="text-left text-xs uppercase tracking-wide text-ink-dim">
-                <th className="py-1.5 pr-3 font-semibold">Day</th>
+              <tr className="text-start text-xs uppercase tracking-wide text-ink-dim">
+                <th className="py-1.5 pe-3 font-semibold">Day</th>
                 {cols.map((c) => (
-                  <th key={c.key} className="py-1.5 pr-3 font-semibold">{c.label}</th>
+                  <th key={c.key} className="py-1.5 pe-3 font-semibold">{c.label}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {rows.map((d, i) => (
                 <tr key={d.date} className={i > 0 ? "border-t border-white/[0.06]" : ""}>
-                  <td className="py-1.5 pr-3 font-medium text-ink">{dow(d.date)}</td>
+                  <td className="py-1.5 pe-3 font-medium text-ink">{dow(d.date)}</td>
                   {cols.map((c) => (
-                    <td key={c.key} className="py-1.5 pr-3 tnum text-ink-soft">{c.cell(d)}</td>
+                    <td key={c.key} className="py-1.5 pe-3 tnum text-ink-soft">{c.cell(d)}</td>
                   ))}
                 </tr>
               ))}
