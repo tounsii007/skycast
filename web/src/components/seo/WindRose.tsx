@@ -2,6 +2,7 @@
 
 import { m as motion, useReducedMotion } from "framer-motion";
 import { ACCENTS } from "@/lib/colors";
+import { svgCoord } from "@/lib/svg-coord";
 
 // Iteration 2 — an animated wind compass for the airport-weather view. The needle points INTO the
 // wind (meteorological "from" convention), springs to the current bearing on mount, and the hub
@@ -34,10 +35,11 @@ export function WindRose({ deg, speedText, gustText, unit, dirAbbr, calm, labels
     { a: 180, t: labels.s },
     { a: 270, t: labels.w },
   ];
-  // Point on the ring at a bearing (0° = up/North, clockwise).
+  // Point on the ring at a bearing (0° = up/North, clockwise), rounded so the SSR HTML and the
+  // hydrating browser agree (lib/svg-coord).
   const pt = (bearing: number, r: number) => {
     const rad = ((bearing - 90) * Math.PI) / 180;
-    return [C + r * Math.cos(rad), C + r * Math.sin(rad)];
+    return [svgCoord(C + r * Math.cos(rad)), svgCoord(C + r * Math.sin(rad))];
   };
 
   return (

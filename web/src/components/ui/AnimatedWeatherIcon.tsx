@@ -4,6 +4,7 @@ import { useId } from "react";
 import { m as motion, MotionConfig } from "framer-motion";
 import { weatherKind } from "@/lib/weather-codes";
 import { ICON } from "@/lib/colors";
+import { svgCoord } from "@/lib/svg-coord";
 
 interface Props {
   code: number;
@@ -41,10 +42,10 @@ function Sun({ hot = false }: { hot?: boolean }) {
           return (
             <line
               key={i}
-              x1={32 + Math.cos(a) * 14}
-              y1={30 + Math.sin(a) * 14}
-              x2={32 + Math.cos(a) * 20}
-              y2={30 + Math.sin(a) * 20}
+              x1={svgCoord(32 + Math.cos(a) * 14)}
+              y1={svgCoord(30 + Math.sin(a) * 14)}
+              x2={svgCoord(32 + Math.cos(a) * 20)}
+              y2={svgCoord(30 + Math.sin(a) * 20)}
             />
           );
         })}

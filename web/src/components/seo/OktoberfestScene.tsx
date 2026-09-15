@@ -6,6 +6,7 @@
 // CSS keyframes so it costs nothing on the JS main thread, and it fully stills under
 // prefers-reduced-motion. `night` swaps the palette for the evening/dark variant.
 import { useReducedMotion } from "framer-motion";
+import { svgCoord } from "@/lib/svg-coord";
 
 export function OktoberfestScene({ night = false }: { night?: boolean }) {
   const reduce = useReducedMotion() ?? false;
@@ -65,7 +66,7 @@ export function OktoberfestScene({ night = false }: { night?: boolean }) {
           <path d="M0 26 Q 400 66 800 26" stroke={night ? "#4a5f95" : "#ffffff"} strokeWidth="2" fill="none" opacity="0.7" />
           {Array.from({ length: 20 }).map((_, i) => {
             const x = i * 42 + 8;
-            const y = 30 + Math.sin(i / 3) * 6;
+            const y = svgCoord(30 + Math.sin(i / 3) * 6);
             return (
               <polygon
                 key={i}

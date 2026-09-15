@@ -8,6 +8,7 @@
 import { useReducedMotion } from "framer-motion";
 import type { EventTheme } from "@/lib/seo/event-theme";
 import { NIGHT_THEMES } from "@/lib/seo/event-theme";
+import { svgCoord } from "@/lib/svg-coord";
 
 // Per-theme sky gradient stops [top, bottom]. Day themes get an airy blue; the accent colour
 // tints the foreground motif.
@@ -161,7 +162,7 @@ function Bunting({ accent }: { accent: string }) {
       <path d="M0 24 Q 400 60 800 24" stroke="#ffffff" strokeWidth="2" fill="none" opacity="0.6" />
       {Array.from({ length: 20 }).map((_, i) => {
         const x = i * 42 + 8;
-        const y = 28 + Math.sin(i / 3) * 6;
+        const y = svgCoord(28 + Math.sin(i / 3) * 6);
         return <polygon key={i} points={`${x},${y} ${x + 24},${y} ${x + 12},${y + 20}`} fill={i % 2 === 0 ? accent : "#ffffff"} opacity="0.9" />;
       })}
     </g>
@@ -303,7 +304,7 @@ function Motif({ theme, accent, night, reduce, A }: { theme: EventTheme; accent:
             <g key={i} transform={`translate(${cx} ${cy})`} style={{ animation: A(`evFirework ${2.2 + i * 0.4}s ease-out infinite`), animationDelay: `${-i * 0.7}s`, transformOrigin: `0px 0px` }}>
               {Array.from({ length: 14 }).map((_, k) => {
                 const a = (k / 14) * Math.PI * 2;
-                return <line key={k} x1="0" y1="0" x2={Math.cos(a) * 36} y2={Math.sin(a) * 36} stroke={col as string} strokeWidth="2.4" strokeLinecap="round" />;
+                return <line key={k} x1="0" y1="0" x2={svgCoord(Math.cos(a) * 36)} y2={svgCoord(Math.sin(a) * 36)} stroke={col as string} strokeWidth="2.4" strokeLinecap="round" />;
               })}
               <circle r="3" fill="#ffffff" />
             </g>
@@ -383,7 +384,7 @@ function Motif({ theme, accent, night, reduce, A }: { theme: EventTheme; accent:
                   <circle r="18" fill="#0b0f1a" />
                   <g style={{ animation: A("evSpin 0.35s linear infinite"), transformOrigin: "0px 0px" }}>
                     <circle r="8" fill="#334155" />
-                    {Array.from({ length: 5 }).map((_, k) => { const a = (k / 5) * Math.PI * 2; return <line key={k} x1="0" y1="0" x2={Math.cos(a) * 8} y2={Math.sin(a) * 8} stroke="#94a3b8" strokeWidth="1.6" />; })}
+                    {Array.from({ length: 5 }).map((_, k) => { const a = (k / 5) * Math.PI * 2; return <line key={k} x1="0" y1="0" x2={svgCoord(Math.cos(a) * 8)} y2={svgCoord(Math.sin(a) * 8)} stroke="#94a3b8" strokeWidth="1.6" />; })}
                   </g>
                 </g>
               ))}
@@ -406,7 +407,7 @@ function Motif({ theme, accent, night, reduce, A }: { theme: EventTheme; accent:
               <g key={w} transform={`translate(${dx} 0)`}>
                 <circle r="34" fill="none" stroke="#1f2937" strokeWidth="4" />
                 <g style={{ animation: A("evSpin 0.7s linear infinite"), transformOrigin: "0px 0px" }}>
-                  {Array.from({ length: 8 }).map((_, k) => { const a = (k / 8) * Math.PI * 2; return <line key={k} x1="0" y1="0" x2={Math.cos(a) * 32} y2={Math.sin(a) * 32} stroke="#9ca3af" strokeWidth="1.4" />; })}
+                  {Array.from({ length: 8 }).map((_, k) => { const a = (k / 8) * Math.PI * 2; return <line key={k} x1="0" y1="0" x2={svgCoord(Math.cos(a) * 32)} y2={svgCoord(Math.sin(a) * 32)} stroke="#9ca3af" strokeWidth="1.4" />; })}
                 </g>
                 <circle r="4" fill="#334155" />
               </g>

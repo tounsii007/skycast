@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/cn";
+import { svgCoord } from "@/lib/svg-coord";
 import { ChartTip, type TipContent } from "./chart-tooltip";
 
 interface Props {
@@ -42,10 +43,11 @@ export function WindRose({ rose, colorFor, size = 132, className, label, tip }: 
   const n = rose.length || 16;
   const step = 360 / n;
 
-  // Compass bearing (0 = up/North, clockwise) → SVG point.
+  // Compass bearing (0 = up/North, clockwise) → SVG point, rounded so the SSR HTML and the
+  // hydrating browser agree (lib/svg-coord).
   const polar = (bearingDeg: number, r: number): [number, number] => {
     const a = (bearingDeg * Math.PI) / 180;
-    return [cx + r * Math.sin(a), cy - r * Math.cos(a)];
+    return [svgCoord(cx + r * Math.sin(a)), svgCoord(cy - r * Math.cos(a))];
   };
 
   // Highlight a petal AND anchor the body-portal chip at the petal's tip (mapped

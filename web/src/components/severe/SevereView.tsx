@@ -19,6 +19,7 @@ import {
 import { compass, fmtNum, fmtSpeed, speedUnit } from "@/lib/units";
 import type { UnitSystem } from "@/lib/types";
 import { ACCENTS, tint } from "@/lib/colors";
+import { svgCoord } from "@/lib/svg-coord";
 import { cn } from "@/lib/cn";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Gauge } from "@/components/ui/Gauge";
@@ -384,7 +385,7 @@ function StormMotion({ sv, t, tag, units }: { sv: Severe; t: T; tag: string; uni
   const C = 60;
   const pt = (deg: number, r: number) => {
     const a = (deg * Math.PI) / 180;
-    return { x: C + r * Math.sin(a), y: C - r * Math.cos(a) };
+    return { x: svgCoord(C + r * Math.sin(a)), y: svgCoord(C - r * Math.cos(a)) };
   };
   return (
     <GlassCard edge="aurora" edgeColor={ACCENTS.info} className="flex flex-col">

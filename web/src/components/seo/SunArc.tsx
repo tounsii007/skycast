@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { minutesOfDayInZone } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
+import { svgCoord } from "@/lib/svg-coord";
 
 // Iteration 4 (modernised) — the live daylight arc. A flat, width-capped sunrise→sunset curve with
 // a warm sky-fill beneath it, subtle hour ticks along the path, and the sun (or moon at night)
@@ -26,9 +27,11 @@ export function SunArc({ sunriseMin, sunsetMin, tz, riseLabel, setLabel, dayligh
   }, [tz]);
 
   const W = 320, H = 104, cx = 160, base = 74, rx = 150, ry = 50;
+  // Rounded: the hour ticks hydrate, and sin/cos differ in the last bit between Node and the
+  // browser — the tick at FRA on 15.09.2026 logged a hydration mismatch (see svg-coord.ts).
   const at = (frac: number) => {
     const th = Math.PI * Math.min(1, Math.max(0, frac));
-    return [cx - rx * Math.cos(th), base - ry * Math.sin(th)];
+    return [svgCoord(cx - rx * Math.cos(th)), svgCoord(base - ry * Math.sin(th))];
   };
   const span = Math.max(1, sunsetMin - sunriseMin);
   const frac = nowMin == null ? null : (nowMin - sunriseMin) / span;

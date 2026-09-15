@@ -30,6 +30,7 @@ import {
 } from "@/lib/flugwetter";
 import { compass, fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
+import { svgCoord } from "@/lib/svg-coord";
 import { cn } from "@/lib/cn";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Sparkline } from "@/components/ui/Sparkline";
@@ -499,7 +500,7 @@ function RunwayDiagram({ heading, windDir, windColor }: { heading: number; windD
       {/* compass ticks */}
       {[0, 90, 180, 270].map((a) => {
         const r = (a * Math.PI) / 180;
-        return <line key={a} x1={c + (c - 10) * Math.sin(r)} y1={c - (c - 10) * Math.cos(r)} x2={c + (c - 4) * Math.sin(r)} y2={c - (c - 4) * Math.cos(r)} stroke="var(--color-border-strong)" strokeWidth={1} />;
+        return <line key={a} x1={svgCoord(c + (c - 10) * Math.sin(r))} y1={svgCoord(c - (c - 10) * Math.cos(r))} x2={svgCoord(c + (c - 4) * Math.sin(r))} y2={svgCoord(c - (c - 4) * Math.cos(r))} stroke="var(--color-border-strong)" strokeWidth={1} />;
       })}
       {/* runway, rotated so heading points up — smoothly rotates when the user
           steps the heading (CSS transform around the viewBox centre). */}

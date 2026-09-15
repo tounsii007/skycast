@@ -203,7 +203,10 @@ export function MonthTable({ rows, labels, lang }: { rows: MonthRow[]; labels: M
   const highs = rows.map((r) => r.high).filter(nn);
   const min = lows.length ? Math.min(...lows) : 0;
   const max = highs.length ? Math.max(...highs) : 1;
-  const head = "truncate text-end text-[10px] font-semibold uppercase tracking-wide text-ink-dim";
+  // Wraps with hyphens instead of truncating: at xl the columns are narrow and the header read
+  // "NIEDERSCH…", "SONNENSCHE…" (15.09.2026). The row is items-end, so a two-line header sits on
+  // the same baseline as its one-line neighbours.
+  const head = "text-end text-[10px] font-semibold uppercase leading-tight tracking-wide text-ink-dim hyphens-auto [overflow-wrap:break-word]";
   return (
     <div className="mt-5">
       <div className={`hidden items-end gap-x-3 px-3 pb-2 xl:grid ${grid}`} aria-hidden="true">

@@ -16,22 +16,9 @@ import { Tip } from "@/components/ui/chart-tooltip";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { ACCENTS, tint } from "@/lib/colors";
+import { svgCoord } from "@/lib/svg-coord";
 
 /* ------------------------------ Air quality ------------------------------ */
-/**
- * Round a trig-derived SVG coordinate before it becomes an attribute.
- *
- * React logged a hydration mismatch on every dashboard render — the wind dial's tick marks came
- * back as `x1="18.43078061834695"` from the server and `x1={18.430780618346958}` in the browser.
- * `60 + 48 * Math.sin(a)` is not guaranteed to produce a bit-identical double on both sides once
- * the bundler has had a go at constant-folding it, and React compares the SERIALISED attribute.
- * Three decimals is far finer than a 120-unit viewBox can resolve, and identical on both sides.
- * Reproduced in an extension-free browser, so this was never a browser-extension artefact.
- */
-function svgCoord(n: number): number {
-  return Math.round(n * 1000) / 1000;
-}
-
 export function AirQualityCard() {
   const { place } = useLocation();
   const { t, code, tag } = useLocale();
