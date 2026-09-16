@@ -198,7 +198,7 @@ export function SkiRegionHub({
 
       <FaqList faqs={faqs} lang={lang} />
 
-      <Link href={`${prefix}/ski-weather`} className="inline-block px-1 text-[12px] text-ink-dim transition hover:text-ink-soft">← {t("ski.h1")}</Link>
+      <Link href={`${prefix}/ski-weather`} className="inline-flex min-h-6 items-center px-1 text-[12px] text-ink-dim transition hover:text-ink-soft">← {t("ski.h1")}</Link>
     </div>
   );
 }

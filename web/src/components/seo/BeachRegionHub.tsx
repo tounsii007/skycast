@@ -206,7 +206,7 @@ export function BeachRegionHub({
 
       <FaqList faqs={faqs} lang={lang} />
 
-      <Link href={`${prefix}/beach-weather`} className="inline-block px-1 text-[12px] text-ink-dim transition hover:text-ink-soft">← {t("beach.h1")}</Link>
+      <Link href={`${prefix}/beach-weather`} className="inline-flex min-h-6 items-center px-1 text-[12px] text-ink-dim transition hover:text-ink-soft">← {t("beach.h1")}</Link>
     </div>
   );
 }

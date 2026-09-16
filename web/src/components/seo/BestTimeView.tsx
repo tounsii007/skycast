@@ -505,8 +505,11 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
 
       {/* Temperature (half) + a fitting rectangle ad exactly where rainfall used to sit
           (md+ only; on mobile the grid is one column and the ad is hidden). */}
-      <div className="grid gap-4 md:grid-cols-2 md:items-start">
-        <section className="rounded-3xl glass p-5">
+      {/* grid-cols-1, not the implicit auto column: the twelve temperature bars counted their full
+          width as the column minimum and pushed a 320 px page 13 px sideways (live probe 17.09.2026),
+          while the same bars in the rainfall card below — outside a grid — fit. */}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-start">
+        <section className="min-w-0 rounded-3xl glass p-5">
           <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink"><Thermometer className="size-4 text-hot" aria-hidden="true" />{t("avgTemperature")}</h2>
           <div className="mt-3"><AnimatedBars bars={tempBars} unit="°" height={72} /></div>
           <p className="mt-3 text-[11px] text-ink-dim">{t("tempNote")}</p>

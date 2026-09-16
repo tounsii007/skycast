@@ -127,7 +127,7 @@ export function SurfRegionHub({
 
       <FaqList faqs={faqs} lang={lang} />
 
-      <Link href={`${prefix}${HUB_PATH}`} className="inline-block px-1 text-[12px] text-ink-dim transition hover:text-ink-soft">← {p("surfspot.hubH1")}</Link>
+      <Link href={`${prefix}${HUB_PATH}`} className="inline-flex min-h-6 items-center px-1 text-[12px] text-ink-dim transition hover:text-ink-soft">← {p("surfspot.hubH1")}</Link>
     </div>
   );
 }

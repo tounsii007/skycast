@@ -345,7 +345,10 @@ export function CountriesExplorer({ countries, temps, lang, ssr }: { countries: 
                   (this used to be a 3-ad cluster with no content between them). Full-width
                   row via col-span so it doesn't sit inside a 2/3/4-col cell. */}
               {i === (visible.length >> 1) && visible.length >= 12 && (
-                <div className="col-span-2 sm:col-span-3 lg:col-span-4">
+                // col-span-full, not col-span-2: below 480 px PLACE_GRID is ONE column, and a span of
+                // two created an implicit second auto column — tiles in two unequal columns with names
+                // cut to "Greec" / "Niger" (live probe 17.09.2026, 320-414 px).
+                <div className="col-span-full">
                   <AdInArticle />
                 </div>
               )}

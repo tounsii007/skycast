@@ -836,17 +836,17 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <SetPagePlace name={city.name} countryCode={city.countryCode} weatherCode={c.weatherCode} isDay={c.isDay} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: vLd }} />
         <nav className="text-xs text-ink-dim" aria-label={t.breadcrumb}>
-          <Link href={weatherPrefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{t.home}</Link>
+          <Link href={weatherPrefix || "/"} className="inline-flex min-h-6 min-w-6 items-center justify-center transition hover:text-ink">{t.home}</Link>
           <span className="mx-1.5">/</span>
-          <Link href={`${weatherPrefix}/country/${countrySlug(city.countryCode)}`} className="inline-flex min-h-6 items-center transition hover:text-ink">{countryLoc}</Link>
+          <Link href={`${weatherPrefix}/country/${countrySlug(city.countryCode)}`} className="inline-flex min-h-6 min-w-6 items-center justify-center transition hover:text-ink">{countryLoc}</Link>
           <span className="mx-1.5">/</span>
           {showRegionCrumb && (
             <>
-              <Link href={`${weatherPrefix}/weather/${countrySlug(city.countryCode)}/${city.region}`} className="inline-flex min-h-6 items-center transition hover:text-ink">{regionLoc}</Link>
+              <Link href={`${weatherPrefix}/weather/${countrySlug(city.countryCode)}/${city.region}`} className="inline-flex min-h-6 min-w-6 items-center justify-center transition hover:text-ink">{regionLoc}</Link>
               <span className="mx-1.5">/</span>
             </>
           )}
-          <Link href={weatherHref} className="inline-flex min-h-6 items-center transition hover:text-ink">{cityLoc}</Link>
+          <Link href={weatherHref} className="inline-flex min-h-6 min-w-6 items-center justify-center transition hover:text-ink">{cityLoc}</Link>
         </nav>
 
         <header>
@@ -880,10 +880,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               <div className="flex items-end gap-4">
                 <AnimatedWeatherIcon code={tomorrow.weatherCode} isDay temp={tomorrow.tempMax} glow label={tomorrow.condLabel} className="size-16 shrink-0 self-center text-ink sm:size-20" />
                 <span className="tnum text-6xl font-light leading-none text-ink">{round(tomorrow.tempMax)}°</span>
-                <div className="pb-1">
+                <div className="min-w-0 flex-1 pb-1 hyphens-auto break-words">
                   <div className="text-lg font-medium text-ink">{tomorrow.condLabel}</div>
                   <div className="text-sm text-ink-soft tnum">{round(tomorrow.tempMin)}° / {round(tomorrow.tempMax)}° · {tomorrow.dayLabel}</div>
-                  {tmFeels != null && <div className="text-xs text-ink-dim tnum">{t.feelsLike} {round(tmFeels)} °C</div>}
+                  {tmFeels != null && <div className="text-xs text-ink-dim tnum">{t.feelsLike} {round(tmFeels)}&nbsp;°C</div>}
                 </div>
               </div>
               <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -1129,13 +1129,13 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       <SetPagePlace name={city.name} countryCode={city.countryCode} weatherCode={c.weatherCode} isDay={c.isDay} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label={t.breadcrumb}>
-        <Link href={weatherPrefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{t.home}</Link>
+        <Link href={weatherPrefix || "/"} className="inline-flex min-h-6 min-w-6 items-center justify-center transition hover:text-ink">{t.home}</Link>
         <span className="mx-1.5">/</span>
-        <Link href={`${weatherPrefix}/country/${countrySlug(city.countryCode)}`} className="inline-flex min-h-6 items-center transition hover:text-ink">{countryLoc}</Link>
+        <Link href={`${weatherPrefix}/country/${countrySlug(city.countryCode)}`} className="inline-flex min-h-6 min-w-6 items-center justify-center transition hover:text-ink">{countryLoc}</Link>
         <span className="mx-1.5">/</span>
         {showRegionCrumb && (
           <>
-            <Link href={`${weatherPrefix}/weather/${countrySlug(city.countryCode)}/${city.region}`} className="inline-flex min-h-6 items-center transition hover:text-ink">{regionLoc}</Link>
+            <Link href={`${weatherPrefix}/weather/${countrySlug(city.countryCode)}/${city.region}`} className="inline-flex min-h-6 min-w-6 items-center justify-center transition hover:text-ink">{regionLoc}</Link>
             <span className="mx-1.5">/</span>
           </>
         )}
@@ -1174,9 +1174,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             className="size-16 shrink-0 self-center text-ink sm:size-20"
           />
           <span className={hotCls("tnum text-6xl font-light leading-none text-ink", c.temperature)} style={hotStyle(c.temperature)}>{round(c.temperature)}°</span>
-          <div className="pb-1">
+          {/* min-w-0 + hyphenation: at 320 px the icon and the 6xl temperature leave ~120 px, and a
+              one-word label ("Gevoelstemperatuur", nl) pushed the page 39 px sideways (live probe
+              17.09.2026). The word now breaks at a hyphen in the page language instead. */}
+          <div className="min-w-0 flex-1 pb-1 hyphens-auto break-words">
             <div className="text-lg font-medium text-ink">{cond}</div>
-            <div className="text-sm text-ink-soft">{t.feelsLike} {round(c.apparentTemperature)} °C</div>
+            <div className="text-sm text-ink-soft">{t.feelsLike} {round(c.apparentTemperature)}&nbsp;°C</div>
           </div>
         </div>
         <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -1339,7 +1342,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 gate that page is noindex, so the live AQI tile stays (UX) but we don't invite
                 a crawl into the noindex secondary vertical. */}
             {secondaryIndexable && (
-              <Link href={aqiHref} className="text-xs text-ink-dim transition hover:text-ink">{t.details}</Link>
+              <Link href={aqiHref} className="-my-1 inline-flex min-h-6 items-center text-xs text-ink-dim transition hover:text-ink">{t.details}</Link>
             )}
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -1362,7 +1365,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
       {/* "Best weather today" — worldwide, Europe and near this city (one combined briefs
           batch, ranked by weatherScore). Each section self-hides if its briefs are empty. */}
-      <div className="grid gap-4 lg:grid-cols-3">
+      {/* grid-cols-1 (minmax(0,1fr)), not the implicit auto column: a truncated city name still
+          counts its full width as the column minimum, and the three cards grew 8-60 px past a
+          320 px screen (fr already at 375) — live probe 17.09.2026. Three columns only from xl: at
+          1024 px, beside the sidebar, each card was ~300 px wide, the score "88/100" sat on the
+          "↓ 21°" line and names shrank to "Bei…" (same probe; 1280 px and up were clean). */}
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
         <BestWeatherRanking cities={bwWorld} briefs={bwWorldBriefs} lang={lang} pool="world" />
         <BestWeatherRanking cities={bwEurope} briefs={bwEuropeBriefs} lang={lang} pool="europe" />
         <BestWeatherRanking cities={near} briefs={bwNearBriefs} lang={lang} pool="nearby" />

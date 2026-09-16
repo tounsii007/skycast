@@ -207,7 +207,7 @@ export function MountainRegionHub({
 
       <FaqList faqs={faqs} lang={lang} />
 
-      <Link href={`${prefix}/mountains`} className="inline-block px-1 text-[12px] text-ink-dim transition hover:text-ink-soft">← {p("hubH1")}</Link>
+      <Link href={`${prefix}/mountains`} className="inline-flex min-h-6 items-center px-1 text-[12px] text-ink-dim transition hover:text-ink-soft">← {p("hubH1")}</Link>
     </div>
   );
 }

@@ -101,7 +101,7 @@ export function BestWeatherRanking({
   if (!ranked.length) return null;
 
   return (
-    <section className="rounded-3xl glass p-5" aria-label={title}>
+    <section className="min-w-0 rounded-3xl glass p-5" aria-label={title}>
       <h2 className="mb-3 text-sm font-semibold text-ink">{title}</h2>
       <ol className="space-y-2">
         {ranked.map((r, i) => {

@@ -181,7 +181,7 @@ export function BestTimeRegionHub({
 
       <FaqList faqs={faqs} lang={lang} />
 
-      <Link href={`${prefix}/best-time-to-visit`} className="inline-block px-1 text-[12px] text-ink-dim transition hover:text-ink-soft">← {t("bt.crumb")}</Link>
+      <Link href={`${prefix}/best-time-to-visit`} className="inline-flex min-h-6 items-center px-1 text-[12px] text-ink-dim transition hover:text-ink-soft">← {t("bt.crumb")}</Link>
     </div>
   );
 }

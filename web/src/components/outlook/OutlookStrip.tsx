@@ -53,9 +53,13 @@ function MiniStat({
   return (
     <div className="flex min-w-0 flex-col items-center gap-1" title={label}>
       <Icon className="size-3.5 shrink-0" style={{ color: tone }} aria-hidden />
-      <span className="on-glass tnum whitespace-nowrap text-[11px] font-semibold text-ink-soft">
-        <CountUp value={value} delay={delay} />
-        {suffix}
+      {/* Value and unit may wrap onto two lines. whitespace-nowrap ran "63%23 mph90%" into one
+          another in the three ~90 px columns of a phone card (live probe 17.09.2026, 320-414 px). */}
+      <span className={`on-glass tnum flex flex-wrap items-baseline justify-center text-center text-[11px] font-semibold leading-tight text-ink-soft ${suffix.startsWith(" ") ? "gap-x-0.5" : ""}`}>
+        <span>
+          <CountUp value={value} delay={delay} />
+        </span>
+        <span>{suffix.trim()}</span>
       </span>
       <span className="h-1 w-full overflow-hidden rounded-full bg-veil-strong" aria-hidden>
         <motion.span

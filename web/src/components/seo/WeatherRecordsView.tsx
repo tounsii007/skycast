@@ -153,7 +153,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
   });
   const faqs = [
     { q: p("records.faq.extremeQ", { country }), a: p("records.faq.extremeA", { summary, windy: localizedCity(windiest.name, lang), windT: num(windiest.wind), wet: localizedCity(wettest.name, lang), wetT: num(wettest.precip) }) },
-    { q: p("records.faq.measuredQ"), a: p("records.faq.measuredA", { country }) },
+    { q: p("records.faq.measuredQ", { country }), a: p("records.faq.measuredA", { country }) },
     { q: p("records.faq.updateQ"), a: p("records.faq.updateA") },
     { q: p("records.faq.allTimeQ", { country }), a: p("records.faq.allTimeA", { country }) },
   ];

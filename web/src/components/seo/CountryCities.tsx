@@ -91,7 +91,9 @@ export function CountryCities({
   return (
     <div className="space-y-3">
       {/* Search — this country only. */}
-      <div className="flex items-center gap-2 rounded-xl bg-veil px-3 py-2 ring-1 ring-white/10 transition focus-within:ring-brand/50">
+      {/* The vertical padding sits on the input, not the wrapper: the field itself was 20 px tall
+          and a tap on the wrapper's padding did not focus it (live probe 17.09.2026). */}
+      <div className="flex items-center gap-2 rounded-xl bg-veil px-3 ring-1 ring-white/10 transition focus-within:ring-brand/50">
         <Search className="size-4 shrink-0 text-ink-dim" aria-hidden="true" />
         <input suppressHydrationWarning
           ref={inputRef}
@@ -99,7 +101,7 @@ export function CountryCities({
           onChange={(e) => setQ(e.target.value)}
           placeholder={t("search.placeholder")}
           aria-label={t("act.search")}
-          className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-dim"
+          className="w-full bg-transparent py-2 text-sm text-ink outline-none placeholder:text-ink-dim"
         />
         {loading && <Loader2 className="size-4 shrink-0 animate-spin text-brand" aria-hidden="true" />}
       </div>
