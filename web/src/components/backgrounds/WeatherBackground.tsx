@@ -19,7 +19,7 @@ interface Props {
 // pinned by contrast.test.ts). Night variants stay deep + moody.
 const BASE = "var(--color-bg-soft)";
 const ANCHOR = "var(--color-bg)";
-const GRADIENTS: Record<WeatherKind, { day: string; night: string }> = {
+export const GRADIENTS: Record<WeatherKind, { day: string; night: string }> = {
   clear: {
     day: `radial-gradient(135% 100% at 72% -16%, #7cb4f5 0%, #4f8be6 20%, #2c5bb0 40%, #14224c 60%, ${BASE} 80%, ${ANCHOR} 100%)`,
     night: `radial-gradient(120% 90% at 80% -10%, #18234d 0%, #0b1430 44%, ${BASE} 74%, ${ANCHOR} 100%)`,
@@ -53,6 +53,36 @@ const GRADIENTS: Record<WeatherKind, { day: string; night: string }> = {
     night: `linear-gradient(180deg, #0f1430 0%, #090e22 48%, ${BASE} 78%, ${ANCHOR} 100%)`,
   },
 };
+
+// Lese-Schleier fuer das DUNKLE Thema (16.09.2026). Der Himmel oben ist hell (Schnee #aebfde,
+// klar #7cb4f5), und weil er `fixed` ist, liegt dieses helle Band immer im oberen Teil des
+// Fensters — unter jedem Text, der dorthin scrollt. Gemessen mit Playwright auf der Stadtseite
+// (Berlin, alle Lagen Tag + Nacht, Pixel hinter echtem Text): ohne Schleier fielen bei 375 und
+// 1280 px in fuenf Lagen 742 Textstellen unter AA, die auf ruhigem Grund bestehen — Brotkrumen 1,02 : 1,
+// Kacheln und Zeilen IN den Glaskarten bis 2,5 : 1, weil das 0,70-Glas den Himmel durchlaesst,
+// und nachts die Wolken. Der Schleier liegt UEBER Wolken, Sonne und Nebel (die sind die hellsten
+// Flecken) und unter der Vignette; er dunkelt nur so weit ab, wie `ink-dim` auf Glas und auf
+// blankem Grund 4,5 : 1 braucht. Werte je Lage: Deckkraft bei 0 / 35 / 60 % der Fensterhoehe,
+// bei 100 % null. Im hellen Thema ausgeblendet (globals.css). Gehalten von
+// WeatherBackground.test.tsx („Lese-Schleier").
+export type VeilAlphas = readonly [top: number, mid: number, low: number];
+export const DARK_VEIL_STOPS = [0, 35, 60, 100] as const;
+export const DARK_VEIL: Record<WeatherKind, { day: VeilAlphas; night: VeilAlphas }> = {
+  clear: { day: [0.9, 0.86, 0.02], night: [0.76, 0.72, 0.02] },
+  partly: { day: [0.9, 0.86, 0.62], night: [0.82, 0.8, 0.56] },
+  cloudy: { day: [0.82, 0.74, 0.66], night: [0.72, 0.68, 0.58] },
+  fog: { day: [0.78, 0.76, 0.54], night: [0.5, 0.4, 0.38] },
+  drizzle: { day: [0.8, 0.74, 0.64], night: [0.72, 0.68, 0.58] },
+  rain: { day: [0.78, 0.72, 0.64], night: [0.72, 0.68, 0.58] },
+  snow: { day: [0.92, 0.82, 0.6], night: [0.18, 0.02, 0.02] },
+  thunder: { day: [0.74, 0.66, 0.58], night: [0.7, 0.66, 0.56] },
+};
+
+/** Der Schleier als CSS-Verlauf in der Farbe von --color-bg (#060914). */
+export function darkVeil([top, mid, low]: VeilAlphas): string {
+  const [s0, s1, s2, s3] = DARK_VEIL_STOPS;
+  return `linear-gradient(180deg, rgba(6, 9, 20, ${top}) ${s0}%, rgba(6, 9, 20, ${mid}) ${s1}%, rgba(6, 9, 20, ${low}) ${s2}%, rgba(6, 9, 20, 0) ${s3}%)`;
+}
 
 export default function WeatherBackground({ kind, isDay }: Props) {
   const grad = GRADIENTS[kind][isDay ? "day" : "night"];
@@ -114,6 +144,13 @@ export default function WeatherBackground({ kind, isDay }: Props) {
       {snow && <Precipitation snow heavy={false} />}
       {kind === "fog" && <Fog />}
       {kind === "thunder" && <Lightning />}
+
+      {/* DARK-THEME readability veil — see DARK_VEIL above. Above every bright layer, below the
+          vignette; hidden in light mode via globals.css. */}
+      <div
+        className="wb-dark-scrim absolute inset-0"
+        style={{ background: darkVeil(DARK_VEIL[kind][isDay ? "day" : "night"]) }}
+      />
 
       {/* Vignette to anchor the UI — fades the edges toward the app's OWN base
           token (not an off-palette black) so the frame stays colour-cohesive with

@@ -237,6 +237,12 @@ html[data-theme="light"] .wb-light-scrim {
   );
 }
 
+/* Dark-theme counterpart (DARK_VEIL in WeatherBackground.tsx): darkens the bright top band of
+   the sky under dark-theme text. The light theme has its own veil above, so this one is off there. */
+html[data-theme="light"] .wb-dark-scrim {
+  display: none;
+}
+
 /* Light glass material: the white top-light gradient that sells "glass" on
    dark panels is invisible on white — swap to a soft white core + a cool
    ambient drop shadow, and flip the inset edge pair (bright top, soft dark
