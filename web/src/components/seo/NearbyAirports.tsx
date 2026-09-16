@@ -9,14 +9,18 @@
 // Ranking, radius and which kinds qualify are decided (and justified, with the measurements)
 // in lib/seo/airports → cityAirports. This component only renders what it returns.
 import Link from "next/link";
-import { cityAirports, cityAirportLimit, airportPath } from "@/lib/seo/airports";
+import { cityAirports, cityAirportLimit, airportPath, isIndexableAirport } from "@/lib/seo/airports";
 import { airportLabel } from "@/lib/seo/airport-label";
 import { seoDict, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { fmtNum } from "@/lib/units";
 
 export function NearbyAirports({ lat, lon, pop, lang, prefix = "" }: { lat: number; lon: number; pop?: number; lang: PageLang; prefix?: string }) {
   // A metropolis lists more, because it HAS more — see cityAirportLimit.
-  const list = cityAirports(lat, lon, { limit: cityAirportLimit(pop) });
+  // Only airports whose own page is indexable (isIndexableAirport): every chip here is a crawl path
+  // from a city page in 34 languages, and the small fields' pages answer noindex since 16.09.2026.
+  const list = cityAirports(lat, lon, { limit: cityAirportLimit(pop) + 6 })
+    .filter(({ airport }) => isIndexableAirport(airport))
+    .slice(0, cityAirportLimit(pop));
   if (!list.length) return null;
   const heading = seoDict(lang).nearbyAirports;
   const bcp = BCP47[lang];

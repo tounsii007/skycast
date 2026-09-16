@@ -6,7 +6,7 @@ import { countryName, countrySlug, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf, regionsOf } from "@/lib/db/seo";
 import { getBriefsSparse } from "@/lib/forecast-server";
 import { cachedJson, RANK_BRIEFS_TTL } from "@/lib/server/kv-cache";
-import { airportsOf, airportPath } from "@/lib/seo/airports";
+import { airportsOf, airportPath, isIndexableAirport } from "@/lib/seo/airports";
 import { localizedAirportName } from "@/lib/seo/airport-label";
 import { trailLd, countryLd, itemListLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { localizedCity, localizedCountry, localizedRegion } from "@/lib/place-i18n";
@@ -43,7 +43,8 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
   // etc., orphaning the rest of the region hubs). The country hub is the primary discovery path
   // for the region tier, so link the whole set. 64 covers every country's admin1 count.
   const regions = await regionsOf(countryCode, 64);
-  const airports = airportsOf(countryCode, 6); // EN-only family; shown on the EN hub
+  // Indexable airports only (isIndexableAirport) — a chip is a crawl path.
+  const airports = airportsOf(countryCode, 60).filter(isIndexableAirport).slice(0, 6); // EN-only family; shown on the EN hub
   const prefix = lang === "en" ? "" : `/${lang}`;
   const faqs = [1, 2, 3].map((n) => ({ q: ps(lang, `country.faqQ${n}`, { country }), a: ps(lang, `country.faqA${n}`, { country }) }));
   const ld = jsonLdScript([

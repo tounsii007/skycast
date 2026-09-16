@@ -12,7 +12,7 @@ import { hubStrings } from "@/lib/seo/hub-i18n";
 import { apStr, airportKindLabel } from "@/lib/seo/airport-locales";
 import { airportLabel } from "@/lib/seo/airport-label";
 import { airportHubStr, hasAirportHubLocale } from "@/lib/seo/airport-hub-locales";
-import { allAirports, type Airport } from "@/lib/seo/airports";
+import { allAirports, isIndexableAirport, type Airport } from "@/lib/seo/airports";
 import { AdInArticle } from "@/components/ads";
 
 /**
@@ -212,7 +212,7 @@ export function AirportCountryView({ lang, cc }: { lang: PageLang; cc: string })
     // counts the members it actually lists, so it is a sample rather than a claim about the page.
     itemListLd(
       title,
-      airports.slice(0, LD_ITEM_CAP).map((a) => ({ name: `${airportLabel(a, lang)} (${a.iata})`, url: `/airport-weather/${a.iata.toLowerCase()}` })),
+      airports.filter(isIndexableAirport).slice(0, LD_ITEM_CAP).map((a) =>({ name: `${airportLabel(a, lang)} (${a.iata})`, url: `/airport-weather/${a.iata.toLowerCase()}` })),
       prefix,
     ),
     ...(faqs.length ? [faqLd(faqs)] : []),
@@ -242,6 +242,9 @@ export function AirportCountryView({ lang, cc }: { lang: PageLang; cc: string })
           <Link
             key={a.iata}
             href={`${prefix}/airport-weather/${a.iata.toLowerCase()}`}
+            // The directory stays complete for visitors, but only an indexable airport's page is a
+            // crawl path worth following; the rest answer noindex since 16.09.2026 (isIndexableAirport).
+            rel={isIndexableAirport(a) ? undefined : "nofollow"}
             className="chip"
           >
             {airportLabel(a, lang)} <span className="font-mono text-ink-dim">{a.iata}</span>

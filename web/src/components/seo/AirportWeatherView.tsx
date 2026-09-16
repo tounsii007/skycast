@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { clampTitle } from "@/lib/seo/title-clamp";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { airportByIata, airportPath, nearbyAirports } from "@/lib/seo/airports";
+import { airportByIata, airportPath, nearbyAirports, isIndexableAirport } from "@/lib/seo/airports";
 import { countryName, countrySlug, cityPath } from "@/lib/seo/place-format";
 import { nearestCityToCoord } from "@/lib/db/seo";
 import { getForecastCached, timezoneForCoords } from "@/lib/seo/air-cached";
@@ -95,8 +95,8 @@ export async function airportWeatherMetadata(iata: string, lang: PageLang): Prom
   return {
     title,
     description,
-    robots: hasData ? undefined : { index: false, follow: true },
-    alternates: hasData ? { canonical, languages: localizedHreflang(enPath, SITE_URL, hasAirportLocale) } : { canonical },
+    robots: hasData && isIndexableAirport(a) ? undefined : { index: false, follow: true },
+    alternates: hasData && isIndexableAirport(a) ? { canonical, languages: localizedHreflang(enPath, SITE_URL, hasAirportLocale) } : { canonical },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
   };
@@ -114,7 +114,8 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
   const label = airportLabel(a, lang);
   const num = (n: number) => fmtNum(n, bcp, { maximumFractionDigits: 0 });
   const country = localizedCountry(a.countryCode, lang, countryName(a.countryCode));
-  const near = nearbyAirports(a.lat, a.lon, 6, a.iata);
+  // Only airports whose own page is indexable get a crawlable chip (isIndexableAirport).
+  const near = nearbyAirports(a.lat, a.lon, 24, a.iata).filter(isIndexableAirport).slice(0, 6);
   const nearCity = await nearestCityToCoord(a.lat, a.lon);
   const apath = `${prefix}${airportPath(a)}`;
   const kindLabel = airportKindLabel(lang, a.kind);

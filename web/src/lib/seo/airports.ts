@@ -103,6 +103,23 @@ export function airportByIata(code: string): Airport | null {
   return byIata!.get(code.toLowerCase()) ?? null;
 }
 
+/**
+ * Whether an airport's own page is in the SEARCH surface: index, sitemap, crawlable links.
+ *
+ * GSC 06.08.–14.09.2026: the whole /airport-weather detail family — 8,601 pages, 8,839 sitemap
+ * URLs with 309,365 hreflang alternates — earned 1 click and 134 impressions. Nearly all of the
+ * dataset is grass strips, air bases and heliports nobody looks up by name. Kept: the curated HUBS
+ * (they stand in for the traffic figures the data lacks, and O'Hare has no runway row) and every
+ * bookable field of size class 2 or 3 (runway >= 1,800 m) — 3,552 airports. Class 3 alone (1,267)
+ * dropped Luton, LaGuardia, Nuremberg and Salzburg. Known gap: a field with NO runway record (Nice)
+ * falls out; add it to HUBS if it matters. Operator decision 16.09.2026.
+ * The other pages stay for visitors and answer noindex,follow; see lib/seo/retired-views.ts.
+ */
+export function isIndexableAirport(a: Airport): boolean {
+  if (HUBS.includes(a.iata.toLowerCase())) return true;
+  return (a.sizeClass ?? 0) >= 2 && (a.kind === undefined || a.kind === "mixed");
+}
+
 export function airportPath(a: Airport): string {
   return `/airport-weather/${a.iata.toLowerCase()}`;
 }

@@ -16,7 +16,7 @@ import { cityPath, citySlug, REGION_HUB_MIN_CITIES } from "@/lib/seo/place-forma
 import { SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP, LOCALIZED_SECONDARY_MIN_POP, citySecondaryIndexable } from "@/lib/seo/robots";
 import { isPollenCoverage } from "@/lib/pollen-region";
 import { surfCoveragePaths } from "@/lib/seo/surf-coverage";
-import { allAirportPaths } from "@/lib/seo/airports";
+import { allAirports, airportPath, isIndexableAirport } from "@/lib/seo/airports";
 import { skiSlugs, beachSlugs, vacationSlugs } from "@/lib/seo/curated";
 import { surfSpotSlugs } from "@/lib/seo/surf-spots";
 import { hasSurfSpotLocale } from "@/lib/seo/surfspot-i18n";
@@ -294,7 +294,7 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   for (const p of shadowedTwins) localizable.add(p);
 
   // Airports (⭐⭐⭐⭐⭐).
-  const airports = allAirportPaths();
+  const airports = allAirports().filter(isIndexableAirport).map(airportPath);
   // The directory tier above them: /airport-weather/country/<slug>, one page per country that
   // actually has an airport. Without it the ~8,600 detail URLs were sitemap-only for all but the
   // six per country the country hub lists.
