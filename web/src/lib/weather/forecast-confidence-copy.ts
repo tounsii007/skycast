@@ -7,15 +7,18 @@
 // Until 16.09.2026 the card had en + de only, and from v1.26.66 it stayed off in the other 32
 // languages rather than render English there. Before translating, the English went through two
 // independent fact-checks against what the code measures (16.09.2026):
-//   • the spreads come from Open-Meteo's `current` block — the present moment — so no sentence
-//     speaks of "today's forecast", and nothing is compared with a "usual" value;
-//   • only temperature, wind speed and precipitation are compared, and the level is a WEIGHTED
-//     mean (dry weather pins precipitation at 100), so "high" says the models agree "taken
-//     together", not closely on every variable;
+//   • the spreads describe the present moment — the models' values for the current hour (see
+//     lib/forecast-blend) — so no sentence speaks of "today's forecast", and nothing is compared
+//     with a "usual" value;
+//   • only temperature, wind speed and precipitation are compared. The level was a WEIGHTED mean
+//     then (dry weather pins precipitation at 100), hence "taken together" rather than "closely
+//     on every variable". Since 16.09.2026 the weakest variable sets it (lib/weather/
+//     model-consensus), which only makes "high" stricter, so the sentence still holds;
 //   • best_match is a fifth blend member (Open-Meteo's highest-resolution model for the place,
 //     e.g. ICON-D2 in Central Europe, HRRR in North America) and the *_seamless members switch
 //     to regional models at short range: not "independent global" models, and the four names
-//     are models the blend INCLUDES, not the complete set.
+//     are models the blend INCLUDES, not the complete set. The spread itself compares the four,
+//     with the one farthest from the rest set aside.
 // The translations then went through two gates: a native translator per language, and an
 // independent native reviewer who saw the rendered card.
 //

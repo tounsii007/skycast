@@ -97,33 +97,123 @@ describe("blendForecastBody", () => {
     expect(body.current.wind_speed_10m).toBe(15);
   });
 
-  it("exposes the current-temperature model spread (max−min) as confidence", () => {
-    const body = blendForecastBody({
-      current: { temperature_2m_best_match: 10, temperature_2m_ecmwf_ifs025: 14, temperature_2m_icon_seamless: 11 },
-    }) as { current: Record<string, number> };
-    expect(body.current.temperature_2m).toBeCloseTo(11.667, 2);
-    expect(body.current.temperature_2m_spread).toBe(4); // 14 − 10
+  // Until 16.09.2026 the spreads were read from per-model keys in `current`. Open-Meteo never sends
+  // those — with `&models=…` only hourly/daily are suffixed — so no spread ever existed and the
+  // confidence card stayed hidden on every city page. The shape below is a live Berlin response
+  // of that day (current.time 12:15), cut to three hours.
+  const berlin = () => ({
+    current: { time: "2026-09-16T12:15", interval: 900, temperature_2m: 17.8, wind_speed_10m: 5.6, precipitation: 0.4 },
+    hourly: {
+      time: ["2026-09-16T11:00", "2026-09-16T12:00", "2026-09-16T13:00"],
+      temperature_2m_best_match: [17.6, 17.7, 17.8],
+      wind_speed_10m_best_match: [1.9, 5.5, 5.9],
+      precipitation_best_match: [3.3, 1.7, 1.4],
+      temperature_2m_ecmwf_ifs025: [18.7, 18.6, 18.3],
+      wind_speed_10m_ecmwf_ifs025: [5.5, 6.8, 11.2],
+      precipitation_ecmwf_ifs025: [1.3, 0.2, 0.2],
+      temperature_2m_icon_seamless: [17.6, 17.7, 17.8],
+      wind_speed_10m_icon_seamless: [1.9, 5.5, 5.9],
+      precipitation_icon_seamless: [3.3, 1.7, 1.4],
+      temperature_2m_gfs_seamless: [19, 18.8, 16],
+      wind_speed_10m_gfs_seamless: [11.4, 17, 18.6],
+      precipitation_gfs_seamless: [0.1, 0.2, 0.2],
+      temperature_2m_gem_seamless: [17.8, 17.5, 17.9],
+      wind_speed_10m_gem_seamless: [7.2, 6.1, 7.2],
+      precipitation_gem_seamless: [3.9, 2.7, 0.2],
+    },
   });
 
-  it("also exposes current wind + precipitation model spreads (additive confidence)", () => {
-    const body = blendForecastBody({
-      current: {
-        wind_speed_10m_ecmwf_ifs025: 10,
-        wind_speed_10m_icon_seamless: 22,
-        precipitation_ecmwf_ifs025: 0,
-        precipitation_icon_seamless: 3,
-      },
-    }) as { current: Record<string, number> };
-    expect(body.current.wind_speed_10m_spread).toBe(12);
-    expect(body.current.precipitation_spread).toBe(3);
-  });
-
-  it("emits the spreads ONLY for the current block, not hourly/daily", () => {
-    const body = blendForecastBody({
-      hourly: { wind_speed_10m_ecmwf_ifs025: [10, 20], wind_speed_10m_icon_seamless: [12, 22] },
-    }) as { hourly: Record<string, unknown> };
-    expect(body.hourly.wind_speed_10m).toEqual([11, 21]);
+  it("reads the model spreads for the current hour from the per-model HOURLY series", () => {
+    const body = blendForecastBody(berlin()) as { current: Record<string, unknown>; hourly: Record<string, unknown> };
+    // The 12:00 slot, the hour 12:15 falls in: wind reads 1.3 there, 5.3 at 11:00 and at 13:00.
+    expect(body.current.wind_speed_10m_spread).toBe(1.3); // 6.8 − 5.5, with GFS's 17 set aside
+    expect(body.current.temperature_2m_spread).toBe(1.1); // 18.6 − 17.5, not 1.1000000000000014
+    expect(body.current.precipitation_spread).toBe(1.5);
+    expect(body.current.spread_models).toEqual(["ecmwf_ifs025", "icon_seamless", "gfs_seamless", "gem_seamless"]);
+    // The current values themselves stay as Open-Meteo sent them; the hourly series still collapse,
+    // best_match included.
+    expect(body.current.temperature_2m).toBe(17.8);
+    expect(body.hourly.temperature_2m_best_match).toBeUndefined();
+    expect((body.hourly.temperature_2m as number[])[1]).toBeCloseTo(18.06, 2);
+    // Spreads describe the current hour only — none are written into the series.
+    expect(body.hourly.temperature_2m_spread).toBeUndefined();
     expect(body.hourly.wind_speed_10m_spread).toBeUndefined();
+  });
+
+  // best_match is ICON in Europe and GFS in North America, value for value; counted along, one
+  // model would be in the spread twice.
+  it("compares ECMWF, ICON, GFS and GEM only — best_match stays out of the spread", () => {
+    const body = blendForecastBody({
+      current: { time: "2026-09-16T12:00" },
+      hourly: {
+        time: ["2026-09-16T12:00"],
+        temperature_2m_best_match: [30],
+        temperature_2m_ecmwf_ifs025: [20],
+        temperature_2m_icon_seamless: [20.5],
+      },
+    }) as { current: Record<string, unknown>; hourly: Record<string, unknown> };
+    expect(body.current.temperature_2m_spread).toBe(0.5);
+    expect(body.current.spread_models).toEqual(["ecmwf_ifs025", "icon_seamless"]);
+    expect((body.hourly.temperature_2m as number[])[0]).toBeCloseTo(23.5, 5); // the blend keeps it
+  });
+
+  // At the current hour a coarse grid cell on a coast or in the mountains often decides the whole
+  // range; the card's "largely agree" allows one model to stand apart.
+  it("sets the single farthest model aside from four models on, not with three", () => {
+    const at = (values: Array<number | null>) =>
+      (blendForecastBody({
+        current: { time: "2026-09-16T12:00" },
+        hourly: {
+          time: ["2026-09-16T12:00"],
+          temperature_2m_ecmwf_ifs025: [values[0]],
+          temperature_2m_icon_seamless: [values[1]],
+          temperature_2m_gfs_seamless: [values[2]],
+          temperature_2m_gem_seamless: [values[3]],
+        },
+      }) as { current: Record<string, unknown> }).current.temperature_2m_spread;
+    expect(at([10, 10.5, 11, 16])).toBe(1); // GFS aside
+    expect(at([4, 10, 10.5, 11])).toBe(1); // ECMWF aside, from the low end
+    expect(at([10, 10, 14, 14])).toBe(4); // two against two: nobody stands apart
+    expect(at([10, 11, 16, null])).toBe(6); // three models: the full range
+  });
+
+  it("writes 0 when the models agree exactly, and lists only the models that had a value", () => {
+    const body = blendForecastBody({
+      current: { time: "2026-09-16T08:40" },
+      hourly: {
+        time: ["2026-09-16T08:00"],
+        temperature_2m_ecmwf_ifs025: [12.4],
+        temperature_2m_icon_seamless: [12.4],
+        temperature_2m_gem_seamless: [null],
+      },
+    }) as { current: Record<string, unknown> };
+    expect(body.current.temperature_2m_spread).toBe(0); // a reading, not a missing value
+    expect(body.current.spread_models).toEqual(["ecmwf_ifs025", "icon_seamless"]);
+    expect(body.current.wind_speed_10m_spread).toBeUndefined();
+  });
+
+  it("leaves the spreads out without a matching hour or with fewer than two models", () => {
+    // current.time outside the series: no spread borrowed from another hour.
+    const offRange = blendForecastBody({
+      current: { time: "2026-09-17T00:15" },
+      hourly: { time: ["2026-09-16T23:00"], temperature_2m_ecmwf_ifs025: [10], temperature_2m_icon_seamless: [12] },
+    }) as { current: Record<string, unknown> };
+    expect(offRange.current.temperature_2m_spread).toBeUndefined();
+    expect(offRange.current.spread_models).toBeUndefined();
+
+    const oneModel = blendForecastBody({
+      current: { time: "2026-09-16T23:30" },
+      hourly: { time: ["2026-09-16T23:00"], wind_speed_10m_ecmwf_ifs025: [10], wind_speed_10m_icon_seamless: [null] },
+    }) as { current: Record<string, unknown> };
+    expect(oneModel.current.wind_speed_10m_spread).toBeUndefined();
+    expect(oneModel.current.spread_models).toBeUndefined();
+
+    // No hourly block at all (the /api/brief body): nothing to read, nothing written.
+    const brief = blendForecastBody({ current: { time: "t", temperature_2m_best_match: 9, temperature_2m_ecmwf_ifs025: 11 } }) as {
+      current: Record<string, unknown>;
+    };
+    expect(brief.current.temperature_2m).toBe(10);
+    expect(brief.current.temperature_2m_spread).toBeUndefined();
   });
 
   it("collapses minutely_15 per-model precip (for the nowcast blend)", () => {

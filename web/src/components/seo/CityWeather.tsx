@@ -46,9 +46,9 @@ import { citySecondaryIndexable, SECONDARY_CITY_MIN_POP } from "@/lib/seo/robots
 import { cityVerticalLinks } from "@/lib/seo/city-vertical-links";
 import { NearbyAirports } from "@/components/seo/NearbyAirports";
 import { LevelBar } from "@/components/seo/LevelBar";
-import { buildWeatherInsights } from "@/lib/weather/insights/engine";
+import { computeInsights, selectInsights } from "@/lib/weather/insights/engine";
 import { WeatherInsights } from "@/components/weather/WeatherInsights";
-import { classifyConsensus } from "@/lib/weather/model-consensus";
+import { consensusFromForecast, modelLabels } from "@/lib/weather/model-consensus";
 import { ForecastConfidenceCard } from "@/components/weather/ForecastConfidenceCard";
 import { METRIC, ACCENTS, tint } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
@@ -588,23 +588,23 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       });
 
   // Data-driven "information gain": concrete, location-specific insights computed purely
-  // from the already-loaded forecast (no extra fetch → CWV-safe). A defined tempSpread means
-  // a multi-model blend ran (ICON/GFS/ECMWF…), which we surface as the provenance for the
-  // model-consensus insight; otherwise the single provider is credited. Climatology/yesterday
-  // baselines are optional and wired in a later iteration — absent → those insights just skip.
-  const insightModels = fc.tempSpread ? ["ICON", "GFS", "ECMWF"] : ["Open-Meteo"];
-  const weatherInsights = variant ? [] : buildWeatherInsights(fc, { models: insightModels });
-  // Multi-model agreement for the current conditions (horizon ≈ now). Renders a transparent
-  // "model agreement N/100" card — never a fake probability. Hidden on single-model fallback.
-  const consensus = variant
-    ? null
-    : classifyConsensus({
-        tempSpread: fc.tempSpread,
-        windSpread: fc.windSpread,
-        precipSpread: fc.precipSpread,
-        horizonHours: 0,
-        models: fc.tempSpread ? ["ECMWF", "ICON", "GFS", "GEM"] : ["Open-Meteo"],
-      });
+  // from the already-loaded forecast (no extra fetch → CWV-safe). The models behind the blend's
+  // spreads are the provenance for the model-consensus insight; without them the single provider
+  // is credited. Climatology/yesterday baselines are optional and wired in a later iteration —
+  // absent → those insights just skip.
+  const blendModels = modelLabels(fc.spreadModels);
+  const insightModels = blendModels.length >= 2 ? blendModels : ["Open-Meteo"];
+  // Without the model-consensus insight: the forecast-confidence card below is the one place that
+  // speaks about model agreement (decision 16.09.2026). The insight judges by temperature alone,
+  // so the page would carry two verdicts by two rules, and its copy speaks of "today's forecast"
+  // and "less certain than usual" — the spread covers the current hour, and there is no "usual"
+  // to compare with. Filtered before selection, so its slot goes to another insight.
+  const weatherInsights = variant
+    ? []
+    : selectInsights(computeInsights(fc, { models: insightModels }).filter((i) => i.category !== "model-consensus"));
+  // Multi-model agreement for the current hour. Renders a transparent "model agreement N/100"
+  // card — never a fake probability. Hidden without at least two models (MET Norway fallback).
+  const consensus = variant ? null : consensusFromForecast(fc);
 
   // Localized strings for the client "Worldwide" strip, resolved SERVER-SIDE from the app
   // dicts (same fallback order as the client `t`), so the strip never has to read the

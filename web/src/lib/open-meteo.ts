@@ -212,9 +212,12 @@ interface ForecastCurrent {
   pressure_msl?: number;
   precipitation?: number;
   cloud_cover?: number;
-  temperature_2m_spread?: number; // injected by the multi-model blend (confidence)
-  wind_speed_10m_spread?: number; // injected by the multi-model blend (confidence)
-  precipitation_spread?: number; // injected by the multi-model blend (confidence)
+  // Injected by the multi-model blend: model spreads at the current hour (confidence), and the
+  // models they were taken from. Absent where fewer than two models had a value.
+  temperature_2m_spread?: number;
+  wind_speed_10m_spread?: number;
+  precipitation_spread?: number;
+  spread_models?: string[];
 }
 interface ForecastHourly {
   time?: string[];
@@ -396,9 +399,14 @@ export function mapRawForecast(d: RawForecast): Forecast {
     hourly,
     daily,
     nowcast: Array.isArray(d.nowcast) && d.nowcast.length ? d.nowcast : undefined,
-    tempSpread: num(d.current.temperature_2m_spread),
-    windSpread: num(d.current.wind_speed_10m_spread),
-    precipSpread: num(d.current.precipitation_spread),
+    // `maybe`, not `num`: an absent spread stays absent. num() made it 0, and 0 is a real reading
+    // (the models agree exactly), so "no multi-model data" and "full agreement" were one value.
+    tempSpread: maybe(c.temperature_2m_spread),
+    windSpread: maybe(c.wind_speed_10m_spread),
+    precipSpread: maybe(c.precipitation_spread),
+    spreadModels: Array.isArray(c.spread_models)
+      ? c.spread_models.filter((m): m is string => typeof m === "string")
+      : undefined,
   };
 }
 

@@ -110,13 +110,17 @@ export interface Forecast {
   /** Next ~2h at 15-min resolution (radar-nowcast). Absent where Open-Meteo has no
    *  minutely coverage or on the MET Norway fallback — the card hides itself then. */
   nowcast?: NowcastPoint[];
-  /** Spread (°C) of the blended models' current temperature — a confidence signal
-   *  (small = models agree). Absent/0 when unknown (single-model / MET Norway fallback). */
+  /** Spread (°C) of the blended models' temperature at the current hour — a confidence signal
+   *  (small = models agree). Absent when unknown (fewer than two models, MET Norway fallback);
+   *  0 means the models agree exactly. On the Weathervio-backend path: the Open-Meteo vs
+   *  MET Norway difference instead (lib/weathervio-api). */
   tempSpread?: number;
-  /** Spread (km/h) of the blended models' current wind speed — confidence signal. */
+  /** Spread (km/h) of the blended models' wind speed at the current hour — confidence signal. */
   windSpread?: number;
-  /** Spread (mm) of the blended models' current precipitation — confidence signal. */
+  /** Spread (mm) of the blended models' hourly precipitation at the current hour — confidence signal. */
   precipSpread?: number;
+  /** Open-Meteo ids of the models behind the spreads ("ecmwf_ifs025", …). Absent without spreads. */
+  spreadModels?: string[];
 }
 
 export interface AirQuality {

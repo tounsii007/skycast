@@ -1,7 +1,9 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ForecastConfidenceCard } from "./ForecastConfidenceCard";
-import type { ForecastConsensus } from "@/lib/weather/model-consensus";
+import { consensusFromForecast, type ForecastConsensus } from "@/lib/weather/model-consensus";
+import { blendForecastBody } from "@/lib/forecast-blend";
+import { mapRawForecast, type RawForecast } from "@/lib/open-meteo";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 import {
   EXPLAIN_ORDER,
@@ -131,5 +133,64 @@ describe("ForecastConfidenceCard", () => {
   it("stays off when the agreement cannot be measured", () => {
     const unknown = { level: "unknown", overallScore: 0, horizonPenalty: 0, availableModels: ["Open-Meteo"], metrics: [] } as ForecastConsensus;
     expect(renderToStaticMarkup(<ForecastConfidenceCard consensus={unknown} lang="de" />)).toBe("");
+  });
+});
+
+// The whole path of the city page, from the Open-Meteo body to the markup. Every piece above was
+// green while the card rendered on no page at all (16.09.2026): the spreads were read from a
+// block Open-Meteo never suffixes. This test starts where production starts — an unsuffixed
+// `current` and a per-model `hourly` — so that break cannot come back unnoticed.
+describe("ForecastConfidenceCard on the city-page path", () => {
+  const MEMBERS = ["best_match", "ecmwf_ifs025", "icon_seamless", "gfs_seamless", "gem_seamless"];
+  const body = (perModel: Record<string, [number, number, number]>) => ({
+    latitude: 52.52,
+    longitude: 13.41,
+    timezone: "Europe/Berlin",
+    current: { time: "2026-09-16T12:15", interval: 900, temperature_2m: 17.8, wind_speed_10m: 5.6, precipitation: 0.4 },
+    hourly: {
+      time: ["2026-09-16T12:00"],
+      ...Object.fromEntries(
+        MEMBERS.flatMap((m) => {
+          const [t, w, p] = perModel[m];
+          return [[`temperature_2m_${m}`, [t]], [`wind_speed_10m_${m}`, [w]], [`precipitation_${m}`, [p]]];
+        }),
+      ),
+    },
+  });
+  const render = (b: unknown, lang = "en") => {
+    const fc = mapRawForecast(blendForecastBody(b) as RawForecast);
+    return renderToStaticMarkup(<ForecastConfidenceCard consensus={consensusFromForecast(fc)} lang={lang} />);
+  };
+
+  it("renders from a real-shaped Open-Meteo body", () => {
+    const html = render(
+      body({
+        best_match: [17.7, 5.5, 1.7],
+        ecmwf_ifs025: [18.6, 6.8, 0.2],
+        icon_seamless: [17.7, 5.5, 1.7],
+        gfs_seamless: [18.8, 17, 0.2],
+        gem_seamless: [17.5, 6.1, 2.7],
+      }),
+    );
+    expect(html).toContain('id="forecast-confidence-title"');
+    expect(html).toContain(esc("Models include ECMWF, ICON, GFS and GEM."));
+  });
+
+  it("renders when the models agree exactly (spread 0)", () => {
+    const same: [number, number, number] = [12.4, 8, 0];
+    const html = render(body(Object.fromEntries(MEMBERS.map((m) => [m, same])) as Record<string, [number, number, number]>), "de");
+    expect(html).toContain('id="forecast-confidence-title"');
+    expect(html).toContain(esc("Modellübereinstimmung 100/100"));
+  });
+
+  it("stays off for the MET Norway fallback, which carries no per-model series", () => {
+    const metno = {
+      latitude: 52.52,
+      longitude: 13.41,
+      timezone: "Europe/Berlin",
+      current: { time: "2026-09-16T12:15", temperature_2m: 17.8, wind_speed_10m: 5.6, precipitation: 0.4 },
+      hourly: { time: ["2026-09-16T12:00"], temperature_2m: [17.8], wind_speed_10m: [5.6], precipitation: [0.4] },
+    };
+    expect(render(metno)).toBe("");
   });
 });

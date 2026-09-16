@@ -203,8 +203,14 @@ function precipitation(fc: Forecast, models: string[]): WeatherInsight | null {
   };
 }
 
-/** Multi-model agreement from the blended temperature spread (the one model signal we
- *  surface today). Only when the spread is known (multi-model run). */
+/** Multi-model agreement from the blended temperature spread. Only when the spread is known
+ *  (multi-model run).
+ *
+ *  Not shown anywhere since 16.09.2026: the city page filters it out and leaves model agreement to
+ *  the forecast-confidence card. Its copy (messages.ts, insight.consensus.*) failed the fact-check
+ *  — "today's forecast is relatively reliable / less certain than usual", while the spread covers
+ *  the current hour and nothing supplies a "usual". Re-text it, through both native gates, before
+ *  showing it again. */
 function modelConsensus(fc: Forecast, models: string[]): WeatherInsight | null {
   const level = confidenceFromSpread(fc.tempSpread);
   if (level === "unknown") return null;
