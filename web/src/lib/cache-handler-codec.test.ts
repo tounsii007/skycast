@@ -115,4 +115,28 @@ describe("ISR cache codec", () => {
     expect(back.s).toBeInstanceOf(Set);
     expect([...back.s]).toEqual(["a", "b"]);
   });
+
+  it("writes format 2 (WVB2 + brotli) and still reads format-1 gzip entries", async () => {
+    const entry = sampleEntry();
+    const v2 = await __codec.encode(entry);
+    expect(v2.subarray(0, 4).toString("latin1")).toBe("WVB2");
+    const { gzipSync } = await import("node:zlib");
+    const v1 = gzipSync(JSON.stringify(__codec.pack(entry)), { level: 1 });
+    const back = (await __codec.decode(v1)) as ReturnType<typeof sampleEntry>;
+    expect(back.value.html.equals(entry.value.html)).toBe(true);
+    expect(back.value.segmentData.get("/_tree")!.equals(entry.value.segmentData.get("/_tree")!)).toBe(true);
+  });
+
+  it("sees the flight payload repeated across html, rscData and segments (brotli window, not gzip's 32 KB)", async () => {
+    // Non-repetitive text, so only the CROSS-field repeat can be exploited.
+    let t = "";
+    for (let i = 0; t.length < 300_000; i++) t += `{"h":${i},"temp":${(i * 7.31) % 40},"code":${(i * 13) % 99}},`;
+    const rsc = Buffer.from(t);
+    const html = Buffer.from("<html><body>" + t + "</body></html>");
+    const entry = { value: { kind: "APP_PAGE", html, rscData: rsc, segmentData: new Map([["/", rsc]]) } };
+    const { gzipSync } = await import("node:zlib");
+    const v1 = gzipSync(JSON.stringify(__codec.pack(entry)), { level: 1 }).length;
+    const v2 = (await __codec.encode(entry)).length;
+    expect(v2 * 2).toBeLessThan(v1);
+  });
 });

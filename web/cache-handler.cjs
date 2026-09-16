@@ -11,9 +11,8 @@
 // Wired in next.config.ts only when REDIS_URL is set (with cacheMaxMemorySize: 0). See docker-compose
 // `redis` service. Buffers (RSC payloads) survive the JSON round-trip via the type:'Buffer' reviver.
 
-const { gzip, gunzip } = require("node:zlib");
+const { gunzip, brotliCompress, brotliDecompress, constants: zlibConstants } = require("node:zlib");
 const { promisify } = require("node:util");
-const gzipAsync = promisify(gzip);
 const gunzipAsync = promisify(gunzip);
 
 const KEY_PREFIX = process.env.ISR_CACHE_PREFIX || "weathervio:isr:";
@@ -126,8 +125,80 @@ function unpack(v) {
 const GZIP_MAGIC_0 = 0x1f;
 const GZIP_MAGIC_1 = 0x8b;
 
-const encode = (entry) => gzipAsync(JSON.stringify(pack(entry)), { level: 1 });
+// ── Format 2 (16.09.2026): raw Buffers + brotli with a 4 MB window ──────────────────────────────
+// Measured on the live /de/weather/germany/munich entry (HTML 638 KB + RSC 350 KB + segmentData):
+//
+//   base64 JSON → gzip -1   (format 1)   417 KB   11 ms
+//   raw bytes   → gzip -1                271 KB    7 ms
+//   raw bytes   → brotli q5, lgwin 22    112 KB   18 ms   decode 5 ms
+//
+// An APP_PAGE entry holds the same flight payload up to three times (inlined in the HTML, as
+// rscData, and again per segment). gzip's 32 KB window cannot see those repeats; brotli's 4 MB
+// window can, and base64 hides them from both. 3.7× smaller means ~3.7× more pages fit into the
+// 1 GB Redis budget — which is what decides whether a Googlebot fetch is a 0.1 s STALE answer or a
+// 1–6 s cold render (Google p50 0.16 s → 0.48 s between 19.–25.08. and 09.–16.09.). brotli runs on
+// the libuv threadpool like gzip did.
+//
+// Layout: "WVB2" | brotli( u32 jsonLen | json | buf0 | buf1 | … ), the JSON carrying
+// { m: <pack with Buffers as {__t:"R",i}>, l: [len0, len1, …] }. Readers of format 1 (gzip magic)
+// and format 0 (plain JSON) stay in decode(), so no key-prefix bump and no cold start.
+const brotliCompressAsync = promisify(brotliCompress);
+const brotliDecompressAsync = promisify(brotliDecompress);
+const V2_MAGIC = Buffer.from("WVB2", "latin1");
+
+/** pack(), but Buffers become references into a side list instead of base64 strings. */
+function packRef(v, bufs) {
+  if (Buffer.isBuffer(v)) { bufs.push(v); return { __t: "R", i: bufs.length - 1 }; }
+  if (v instanceof Date) return v.toISOString();
+  if (v instanceof Map) return { __t: "Map", e: Array.from(v, ([k, x]) => [packRef(k, bufs), packRef(x, bufs)]) };
+  if (v instanceof Set) return { __t: "Set", e: Array.from(v, (x) => packRef(x, bufs)) };
+  if (Array.isArray(v)) return v.map((x) => packRef(x, bufs));
+  if (v && typeof v === "object") {
+    const out = {};
+    for (const k of Object.keys(v)) out[k] = packRef(v[k], bufs);
+    return out;
+  }
+  return v;
+}
+
+function unpackRef(v, bufs) {
+  if (!v || typeof v !== "object") return v;
+  if (Array.isArray(v)) return v.map((x) => unpackRef(x, bufs));
+  if (v.__t === "R" && Number.isInteger(v.i)) return bufs[v.i];
+  if (v.__t === "Map" && Array.isArray(v.e)) return new Map(v.e.map(([k, x]) => [unpackRef(k, bufs), unpackRef(x, bufs)]));
+  if (v.__t === "Set" && Array.isArray(v.e)) return new Set(v.e.map((x) => unpackRef(x, bufs)));
+  const out = {};
+  for (const k of Object.keys(v)) out[k] = unpackRef(v[k], bufs);
+  return out;
+}
+
+const encode = async (entry) => {
+  const bufs = [];
+  const json = Buffer.from(JSON.stringify({ m: packRef(entry, bufs), l: bufs.map((b) => b.length) }), "utf8");
+  const len = Buffer.alloc(4);
+  len.writeUInt32LE(json.length, 0);
+  const body = await brotliCompressAsync(Buffer.concat([len, json, ...bufs]), {
+    params: {
+      [zlibConstants.BROTLI_PARAM_QUALITY]: 5,
+      [zlibConstants.BROTLI_PARAM_LGWIN]: 22,
+      [zlibConstants.BROTLI_PARAM_MODE]: zlibConstants.BROTLI_MODE_TEXT,
+    },
+  });
+  return Buffer.concat([V2_MAGIC, body]);
+};
+
 const decode = async (buf) => {
+  if (buf.length > 4 && buf.subarray(0, 4).equals(V2_MAGIC)) {
+    const raw = await brotliDecompressAsync(buf.subarray(4));
+    const jsonLen = raw.readUInt32LE(0);
+    const head = JSON.parse(raw.toString("utf8", 4, 4 + jsonLen));
+    const bufs = [];
+    let off = 4 + jsonLen;
+    // Copies, not views: a view would pin the whole decompressed block for as long as Next keeps
+    // any one segment Buffer alive.
+    for (const l of head.l) { bufs.push(Buffer.from(raw.subarray(off, off + l))); off += l; }
+    return unpackRef(head.m, bufs);
+  }
   const json =
     buf.length > 1 && buf[0] === GZIP_MAGIC_0 && buf[1] === GZIP_MAGIC_1
       ? (await gunzipAsync(buf)).toString("utf8")
