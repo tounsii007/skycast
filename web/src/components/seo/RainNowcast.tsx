@@ -30,6 +30,7 @@ import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ViewHero } from "@/components/seo/ViewHero";
+import { CityRadarMap } from "@/components/seo/CityRadarMap";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { nowcastSiteParagraph } from "@/lib/seo/nowcast-site-facts";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
@@ -74,6 +75,30 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
 
   const data = await getNowcastCached(city.lat, city.lon);
 
+  // City-centred radar: a light client shell whose map chunk loads only near the viewport (see
+  // CityRadarMap). Independent of the Open-Meteo series, so it also stands on the "unavailable" page.
+  const radar = (
+    <CityRadarMap
+      lat={city.lat}
+      lon={city.lon}
+      cityName={cityName}
+      bcp={bcp}
+      dir={isRtlLang(lang) ? "rtl" : "ltr"}
+      heading={p("radarHeading", { city: cityLabel })}
+      intro={p("radarIntro", { city: cityName })}
+      labels={{
+        play: p("radarPlay"),
+        pause: p("radarPause"),
+        timeline: p("radarTimeline"),
+        // Filled per frame on the client; the placeholder survives interpolation on purpose.
+        updated: p("radarUpdated", { time: "{time}" }),
+        legendLight: p("radarLegendLight"),
+        legendHeavy: p("radarLegendHeavy"),
+        unavailable: p("radarUnavailable"),
+      }}
+    />
+  );
+
   // ONE canonical path per render, built from the RESOLVED place: the breadcrumb leaf, the WebPage
   // @id/url and the Dataset url below all reuse this value. It was assembled from the REQUEST
   // segments before, so a superseded or mis-cased slug declared ITSELF canonical while the city
@@ -86,6 +111,7 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
         <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p("h1", { city: cityLabel, country })}</h1>
         <p className="mt-3 text-sm text-ink-dim">{p("unavailable")}</p>
+        <div className="mt-5">{radar}</div>
       </div>
     );
   }
@@ -316,6 +342,9 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
         </div>
         {data.degraded && <p className="mt-3 text-[12px] text-ink-dim">{p("degradedNote")}</p>}
       </section>
+
+      {/* ── Rain radar around the city (map loads lazily near the viewport) ─── */}
+      {radar}
 
       {/* ── Nowcast timeline (the hero) ─────────────────────────────────────── */}
       {steps.length >= 2 && (
