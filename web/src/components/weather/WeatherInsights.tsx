@@ -6,14 +6,17 @@
 import type { WeatherInsight } from "@/lib/weather/insights/types";
 import { insightCopy, INSIGHT_NATIVE_LANGS } from "@/lib/weather/insights/messages";
 
+// The stripe needs `!`: .glass sets the `border` shorthand and comes later in the cascade, so a
+// plain border-s-4 / border-s-* lost to it and every card showed the neutral 1px edge instead
+// (measured 16.09.2026: border-inline-start 1px, rgba(24,45,94,.14)).
 const CATEGORY_ACCENT: Record<string, string> = {
-  temperature: "border-s-rose-400/70",
-  precipitation: "border-s-sky-400/70",
-  wind: "border-s-teal-400/70",
-  comfort: "border-s-amber-400/70",
-  climate: "border-s-violet-400/70",
-  "model-consensus": "border-s-slate-400/70",
-  activity: "border-s-emerald-400/70",
+  temperature: "!border-s-rose-400/70",
+  precipitation: "!border-s-sky-400/70",
+  wind: "!border-s-teal-400/70",
+  comfort: "!border-s-amber-400/70",
+  climate: "!border-s-violet-400/70",
+  "model-consensus": "!border-s-slate-400/70",
+  activity: "!border-s-emerald-400/70",
 };
 
 export function WeatherInsights({ insights, lang }: { insights: WeatherInsight[]; lang: string }) {
@@ -36,11 +39,11 @@ export function WeatherInsights({ insights, lang }: { insights: WeatherInsight[]
         {visible.map((ins) => {
           const copy = insightCopy(lang, ins.messageKey, ins.values);
           if (!copy) return null;
-          const accent = CATEGORY_ACCENT[ins.category] ?? "border-s-slate-400/70";
+          const accent = CATEGORY_ACCENT[ins.category] ?? "!border-s-slate-400/70";
           return (
             <article
               key={ins.id}
-              className={`rounded-xl glass border-s-4 ${accent} p-4`}
+              className={`rounded-xl glass !border-s-4 ${accent} p-4`}
             >
               <h3 className="text-sm font-semibold text-ink">{copy.title}</h3>
               <p className="mt-1 text-sm leading-relaxed text-ink-soft">{copy.body}</p>

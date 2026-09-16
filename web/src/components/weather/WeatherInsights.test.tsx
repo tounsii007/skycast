@@ -45,6 +45,13 @@ describe("WeatherInsights", () => {
     }
   });
 
+  it("marks the category stripe important — .glass sets the border shorthand and won without it", () => {
+    const html = render("de");
+    expect(html).toContain("!border-s-4");
+    expect(html).toContain("!border-s-rose-400/70"); // the fixture's category: temperature
+    expect(html).not.toMatch(/[" ]border-s-4[" ]/);
+  });
+
   it("stays off for a language without native copy", () => {
     expect(render("xx")).toBe("");
   });
