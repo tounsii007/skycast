@@ -1,6 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { SolarData, SolarHour } from "@/lib/solar";
+import type { PageLang } from "@/lib/seo/i18n-seo";
+import { ps } from "@/lib/seo/i18n-seo-pages";
 
 // Server-render the whole solar city page (an async server component) with mocked upstream data,
 // so a rendering regression in the page composition — not just the pure engine — is caught without
@@ -73,7 +75,7 @@ function data(withSatellite: boolean): SolarData {
   };
 }
 
-async function render(props: { withSatellite?: boolean; lang?: "en" | "de" }) {
+async function render(props: { withSatellite?: boolean; lang?: PageLang }) {
   getSolarCached.mockResolvedValue(data(props.withSatellite ?? true));
   // A full 12-month GHI climatology so the "typical output & annual yield" panel renders.
   getSolarClimoCached.mockResolvedValue({ years: 3, monthlyGhiKwh: [1.2, 2.1, 3.4, 4.8, 6.0, 6.6, 6.4, 5.6, 4.2, 2.7, 1.5, 1.0] });
@@ -96,6 +98,7 @@ describe("SolarWeather page (SSR)", () => {
     expect(html).toContain("Hamburg");
     expect(html).toContain("Solar power worldwide");
     expect(html).toContain("How much solar power will Berlin generate today?"); // FAQ
+    expect(html).toContain("Performance ratio"); // modelled-array row
     expect(html).not.toContain("NaN");
     expect(html).not.toContain("{city}"); // no unresolved placeholders
     expect(html).not.toContain("solar."); // no raw i18n keys leaked
@@ -112,7 +115,18 @@ describe("SolarWeather page (SSR)", () => {
     expect(html).toContain("Solar-Prognose für Berlin");
     expect(html).toContain("Wolkenverlust");
     expect(html).toContain("Bestes Fenster für Eigenverbrauch");
+    expect(html).toContain("Performance Ratio"); // German PV usage keeps the English term, capitalised
     expect(html).not.toContain("solar.");
+  });
+
+  // The performance-ratio tile was a string literal until v1.26.75 and said "Performance ratio" on all
+  // 34 language pages (seen on /ar/solar-weather/germany/berlin, 15.09.2026).
+  it.each(["ar", "ja", "ru", "pl"] as const)("names the performance ratio in the page language (%s)", async (lang) => {
+    const html = await render({ withSatellite: true, lang });
+    const label = ps(lang, "solar.performanceRatio");
+    expect(label).not.toBe(ps("en", "solar.performanceRatio"));
+    expect(html).toContain(label);
+    expect(html).not.toContain("Performance ratio");
   });
 
   it("shows the graceful fallback when data is unavailable", async () => {

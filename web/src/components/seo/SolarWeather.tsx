@@ -55,10 +55,12 @@ const hm = (iso: string | null): string => (iso ? iso.slice(11, 16) : "—");
 /** One metric tile. At module scope, not inside the view: a component created during render is a
  *  new type every pass, so React rebuilds all thirteen tiles instead of updating their text. It
  *  closes over nothing — every value it shows arrives as a prop. */
-function Tile({ label, value, unit, color, big }: { label: string; value: string; unit?: string; color?: string; big?: boolean }) {
+function Tile({ label, value, unit, color, big, className }: { label: string; value: string; unit?: string; color?: string; big?: boolean; className?: string }) {
   return (
-    <div className="metric-tile px-3.5 py-3">
-      <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label}</div>
+    <div className={`metric-tile px-3.5 py-3${className ? ` ${className}` : ""}`}>
+      {/* The label breaks like the value: in the three-up system row on a 375-px phone it has 64 px,
+          and even the English "PERFORMANCE" is 79 px wide (measured 16.09.2026). */}
+      <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim hyphens-auto [overflow-wrap:break-word]">{label}</div>
       {/* Long words break instead of being cut by the tile: the Russian "Ориентация на юг" lost
           14 px in the three-up system row on a phone (15.09.2026). */}
       <div className={`tnum mt-1 font-semibold hyphens-auto [overflow-wrap:break-word] ${big ? "text-2xl" : "text-base"}`} style={color ? { color } : undefined}>
@@ -505,10 +507,13 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
       {/* ── Modelled array + cross-links ─────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5">
         <h2 className="mb-3 text-sm font-semibold text-ink">{ps(lang, "solar.systemHeading")}</h2>
-        <dl className="grid grid-cols-3 gap-2.5">
+        {/* Two plus one on a phone: three tiles leave each label 64 px, and the localized name of the
+            performance ratio runs to "Коэффициент производительности" — broken into five lines there.
+            Side by side from sm up, where every label fits on at most two lines. */}
+        <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
           <Tile label={ps(lang, "solar.tilt")} value={`${sys.tilt}°`} />
           <Tile label={ps(lang, "solar.orientation")} value={ps(lang, sys.azimuth === 0 ? "solar.orientation.south" : "solar.orientation.north")} />
-          <Tile label="Performance ratio" value={prPct} />
+          <Tile label={ps(lang, "solar.performanceRatio")} value={prPct} className="col-span-2 sm:col-span-1" />
         </dl>
       </section>
 

@@ -68,7 +68,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Quelle quantité d'électricité mes panneaux solaires produiront-ils aujourd'hui\u00a0?",
-        "a": "La page affiche la production attendue aujourd'hui en kWh par kWc de puissance installée — le chiffre standard du «\u00a0productible spécifique\u00a0». Multipliez-le par la taille de votre installation (par exemple un toit de 6 kWc) pour estimer vos kWh. Il est modélisé à partir de l'irradiance en direct pour une installation fixe orientée de façon optimale à un performance ratio typique\u00a0; considérez-le donc comme une estimation bien fondée, et non comme un relevé de compteur."
+        "a": "La page affiche la production attendue aujourd'hui en kWh par kWc de puissance installée — le chiffre standard du «\u00a0productible spécifique\u00a0». Multipliez-le par la taille de votre installation (par exemple un toit de 6 kWc) pour estimer vos kWh. Il est modélisé à partir de l'irradiance en direct pour une installation fixe orientée de façon optimale avec un ratio de performance typique\u00a0; considérez-le donc comme une estimation bien fondée, et non comme un relevé de compteur."
       },
       {
         "q": "Qu'est-ce que l'indice de ciel clair et la perte due aux nuages\u00a0?",
@@ -179,7 +179,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Quanta electricitat produiran avui els meus panells solars?",
-        "a": "La pàgina mostra la producció prevista avui en kWh per kWp de potència instal·lada — la xifra estàndard de «producció específica». Multiplica-la per la mida de la teva instal·lació (per exemple, una teulada de 6 kWp) per estimar els teus kWh. Es modela a partir de la irradiància en directe per a una instal·lació fixa amb orientació òptima amb un coeficient de rendiment típic, així que tracta-la com una estimació ben fonamentada, no com una lectura del comptador."
+        "a": "La pàgina mostra la producció prevista avui en kWh per kWp de potència instal·lada — la xifra estàndard de «producció específica». Multiplica-la per la mida de la teva instal·lació (per exemple, una teulada de 6 kWp) per estimar els teus kWh. Es modela a partir de la irradiància en directe per a una instal·lació fixa amb orientació òptima i un performance ratio típic, així que tracta-la com una estimació ben fonamentada, no com una lectura del comptador."
       },
       {
         "q": "Què són l'índex de cel serè i la pèrdua per núvols?",
@@ -253,7 +253,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Hoeveel elektriciteit wekken mijn zonnepanelen vandaag op?",
-        "a": "De pagina toont de verwachte opbrengst van vandaag als kWh per kWp geïnstalleerd vermogen – het standaardcijfer voor de “specifieke opbrengst”. Vermenigvuldig het met de grootte van je installatie (bijv. een dak van 6 kWp) om je kWh te schatten. Het is gemodelleerd op basis van live instraling voor een optimaal georiënteerde vaste installatie bij een typische prestatieverhouding, dus beschouw het als een goed onderbouwde schatting, niet als een meterstand."
+        "a": "De pagina toont de verwachte opbrengst van vandaag als kWh per kWp geïnstalleerd vermogen – het standaardcijfer voor de “specifieke opbrengst”. Vermenigvuldig het met de grootte van je installatie (bijv. een dak van 6 kWp) om je kWh te schatten. Het is gemodelleerd op basis van live instraling voor een optimaal georiënteerde vaste installatie bij een typische performance ratio, dus beschouw het als een goed onderbouwde schatting, niet als een meterstand."
       },
       {
         "q": "Wat is de helderhemelindex en het wolkenverlies?",
@@ -327,7 +327,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Hvor meget strøm producerer mine solpaneler i dag?",
-        "a": "Siden viser dagens forventede udbytte som kWh per kWp installeret kapacitet – standardtallet „specifikt udbytte“. Gang det med dit anlægs størrelse (f.eks. et tag på 6 kWp) for at estimere dine kWh. Det modelleres ud fra indstråling i realtid for et optimalt orienteret fast anlæg ved et typisk ydelsesforhold, så betragt det som et velunderbygget estimat, ikke en måleraflæsning."
+        "a": "Siden viser dagens forventede udbytte som kWh per kWp installeret kapacitet – standardtallet „specifikt udbytte“. Gang det med dit anlægs størrelse (f.eks. et tag på 6 kWp) for at estimere dine kWh. Det modelleres ud fra indstråling i realtid for et optimalt orienteret fast anlæg ved en typisk performance ratio, så betragt det som et velunderbygget estimat, ikke en måleraflæsning."
       },
       {
         "q": "Hvad er klarhimmelsindeks og skytab?",
@@ -364,7 +364,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Hvor mye strøm produserer solcellepanelene mine i dag?",
-        "a": "Siden viser dagens forventede produksjon som kWh per kWp installert kapasitet – standardtallet «spesifikk produksjon». Multipliser det med størrelsen på anlegget ditt (f.eks. et tak på 6 kWp) for å estimere dine kWh. Det modelleres fra innstråling i sanntid for et optimalt orientert fast anlegg ved et typisk ytelsesforhold, så betrakt det som et godt fundert estimat, ikke en måleravlesning."
+        "a": "Siden viser dagens forventede produksjon som kWh per kWp installert kapasitet – standardtallet «spesifikk produksjon». Multipliser det med størrelsen på anlegget ditt (f.eks. et tak på 6 kWp) for å estimere dine kWh. Det modelleres fra innstråling i sanntid for et optimalt orientert fast anlegg ved en typisk ytelsesfaktor, så betrakt det som et godt fundert estimat, ikke en måleravlesning."
       },
       {
         "q": "Hva er klarhimmelindeks og skytap?",
@@ -401,7 +401,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Hversu mikið rafmagn framleiða sólarrafhlöðurnar mínar í dag?",
-        "a": "Síðan sýnir væntanlega framleiðslu dagsins sem kWh á hvert kWp uppsetts afls – stöðluðu „sértæku framleiðslu“ töluna. Margfaldaðu hana með stærð kerfisins þíns (t.d. 6 kWp þak) til að áætla þínar kWh. Hún er líkanuð út frá rauntímageislun fyrir fasta einingu með ákjósanlega stefnu við dæmigert nýtnihlutfall, svo líttu á hana sem vel rökstutt mat, ekki mælaálestur."
+        "a": "Síðan sýnir væntanlega framleiðslu dagsins sem kWh á hvert kWp uppsetts afls – stöðluðu „sértæku framleiðslu“ töluna. Margfaldaðu hana með stærð kerfisins þíns (t.d. 6 kWp þak) til að áætla þínar kWh. Hún er líkanuð út frá rauntímageislun fyrir fasta einingu með ákjósanlega stefnu við dæmigert nýtingarhlutfall, svo líttu á hana sem vel rökstutt mat, ekki mælaálestur."
       },
       {
         "q": "Hvað er heiðskírsstuðull og skýjatap?",
@@ -438,7 +438,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Kuinka paljon sähköä aurinkopaneelini tuottavat tänään?",
-        "a": "Sivu näyttää päivän odotetun tuoton muodossa kWh asennettua kWp:tä kohti – vakiomuotoinen ”ominaistuotto”-luku. Kerro se järjestelmäsi koolla (esim. 6 kWp:n katto) arvioidaksesi kWh-määräsi. Se on mallinnettu reaaliaikaisesta säteilystä optimaalisesti suunnatulle kiinteälle järjestelmälle tyypillisellä suoritussuhteella, joten pidä sitä hyvin perusteltuna arviona, ei mittarilukemana."
+        "a": "Sivu näyttää päivän odotetun tuoton muodossa kWh asennettua kWp:tä kohti – vakiomuotoinen ”ominaistuotto”-luku. Kerro se järjestelmäsi koolla (esim. 6 kWp:n katto) arvioidaksesi kWh-määräsi. Se on mallinnettu reaaliaikaisesta säteilystä optimaalisesti suunnatulle kiinteälle järjestelmälle tyypillisellä suorituskykysuhteella, joten pidä sitä hyvin perusteltuna arviona, ei mittarilukemana."
       },
       {
         "q": "Mitä ovat selkeän taivaan indeksi ja pilvihäviö?",
@@ -660,7 +660,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Koliko električne energije bodo moji sončni paneli proizvedli danes?",
-        "a": "Stran prikazuje današnji pričakovani donos kot kWh na kWp nazivne moči – standardni podatek „specifičnega donosa“. Pomnožite ga z velikostjo svoje naprave (npr. streha 6 kWp), da ocenite svoje kWh. Modeliran je iz obsevanosti v realnem času za optimalno usmerjeno fiksno napravo pri značilnem faktorju učinkovitosti, zato ga obravnavajte kot dobro utemeljeno oceno in ne kot odčitek števca."
+        "a": "Stran prikazuje današnji pričakovani donos kot kWh na kWp nazivne moči – standardni podatek „specifičnega donosa“. Pomnožite ga z velikostjo svoje naprave (npr. streha 6 kWp), da ocenite svoje kWh. Modeliran je iz obsevanosti v realnem času za optimalno usmerjeno fiksno napravo pri značilnem zmogljivostnem razmerju, zato ga obravnavajte kot dobro utemeljeno oceno in ne kot odčitek števca."
       },
       {
         "q": "Kaj sta indeks jasnega neba in izguba zaradi oblačnosti?",
@@ -808,7 +808,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Kui palju elektrit toodavad mu päikesepaneelid täna?",
-        "a": "Leht näitab tänast oodatavat saagist kWh-des iga paigaldatud kWp kohta – standardne „spetsiifilise saagise“ näitaja. Korruta see oma süsteemi suurusega (nt 6 kWp katus), et hinnata oma kWh. See on modelleeritud reaalajas kiirgusest optimaalselt suunatud fikseeritud süsteemi jaoks tüüpilise jõudlusteguriga, seega käsitle seda hästi põhjendatud hinnanguna, mitte arvesti näiduna."
+        "a": "Leht näitab tänast oodatavat saagist kWh-des iga paigaldatud kWp kohta – standardne „spetsiifilise saagise“ näitaja. Korruta see oma süsteemi suurusega (nt 6 kWp katus), et hinnata oma kWh. See on modelleeritud reaalajas kiirgusest optimaalselt suunatud fikseeritud süsteemi jaoks tüüpilise jõudlussuhtega, seega käsitle seda hästi põhjendatud hinnanguna, mitte arvesti näiduna."
       },
       {
         "q": "Mis on selge taeva indeks ja pilvekadu?",
@@ -1178,7 +1178,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Hôm nay các tấm pin mặt trời của tôi sẽ tạo ra bao nhiêu điện?",
-        "a": "Trang này hiển thị sản lượng dự kiến hôm nay theo kWh trên mỗi kWp công suất lắp đặt — con số \"sản lượng riêng\" tiêu chuẩn. Nhân nó với quy mô hệ của bạn (ví dụ mái 6 kWp) để ước tính số kWh của bạn. Nó được mô hình hóa từ bức xạ theo thời gian thực cho một hệ cố định định hướng tối ưu ở tỷ số hiệu suất điển hình, nên hãy xem đó là một ước tính có cơ sở, không phải số đọc trên công tơ điện."
+        "a": "Trang này hiển thị sản lượng dự kiến hôm nay theo kWh trên mỗi kWp công suất lắp đặt — con số \"sản lượng riêng\" tiêu chuẩn. Nhân nó với quy mô hệ của bạn (ví dụ mái 6 kWp) để ước tính số kWh của bạn. Nó được mô hình hóa từ bức xạ theo thời gian thực cho một hệ cố định định hướng tối ưu với tỷ lệ hiệu suất điển hình, nên hãy xem đó là một ước tính có cơ sở, không phải số đọc trên công tơ điện."
       },
       {
         "q": "Chỉ số trời quang và tổn thất do mây là gì?",
