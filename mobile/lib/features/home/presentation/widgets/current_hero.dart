@@ -192,8 +192,8 @@ class CurrentHero extends StatelessWidget {
             const SizedBox(height: 12),
             ConfidenceChip(
               level: confidenceFromSpread(forecast.tempSpread),
-              label: '${context.l10n.t('conf.modelAgreement')} · '
-                  '${context.l10n.t(confidenceLabelKey(confidenceFromSpread(forecast.tempSpread)))}',
+              title: context.l10n.t('conf.modelAgreement'),
+              label: context.l10n.t(confidenceLabelKey(confidenceFromSpread(forecast.tempSpread))),
             ),
           ],
         ],

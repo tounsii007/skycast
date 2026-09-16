@@ -258,10 +258,14 @@ export function CurrentHero() {
   const today = forecast.daily[0];
   // Multi-model agreement → forecast confidence (hidden when single-model).
   const confidence = confidenceFromSpread(forecast.tempSpread);
+  // Die Pille war nur fuers dunkle Thema gebaut: -400 auf -400/15 ergab im hellen 1,70 / 1,56 /
+  // 2,41 : 1 (gemessen 16.09.2026). Hell traegt jetzt -800 (min. 5,5 : 1), dunkel bleibt -400 —
+  // ausser Rose: Scheint ein heller Himmel (Klar-/Schneetag) durchs Glas, fiel rose-400 auf 3,57 : 1,
+  // rose-300 haelt dort 5,48. Den Kontrast rechnet CurrentHero.test.tsx fuer beide Themen nach.
   const confCls = {
-    high: "text-emerald-400 bg-emerald-400/15",
-    medium: "text-amber-400 bg-amber-400/15",
-    low: "text-rose-400 bg-rose-400/15",
+    high: "text-emerald-800 bg-emerald-800/15 dark:text-emerald-400 dark:bg-emerald-400/15",
+    medium: "text-amber-800 bg-amber-800/15 dark:text-amber-400 dark:bg-amber-400/15",
+    low: "text-rose-800 bg-rose-800/15 dark:text-rose-300 dark:bg-rose-400/15",
     unknown: "",
   }[confidence];
   const u = units === "imperial" ? "°F" : "°C";
@@ -522,7 +526,8 @@ export function CurrentHero() {
           />
         </motion.div>
 
-        <div className="mt-2 flex flex-wrap items-end gap-x-6 gap-y-2">
+        {/* @container: die Modell-Pille darunter entscheidet nach DIESER Breite, ob sie einzeilig passt. */}
+        <div className="@container mt-2 flex flex-wrap items-end gap-x-6 gap-y-2">
           <motion.div
             initial={reduce ? false : { scale: 0.97 }}
             animate={{ scale: 1 }}
@@ -562,12 +567,32 @@ export function CurrentHero() {
               )}
             </div>
             {confidence !== "unknown" && (
+              // Einzeilig war die Pille bis zu 315 px breit (vi; sv 296, de 294), die Zeile auf einem
+              // 360-px-Telefon hat 286 — die Pille brach MITTEN im Ausdruck um ("… · Mittlere" /
+              // "Zuverlässigkeit"). Jetzt:
+              //  - Unter 24rem Zeilenbreite stehen Titel und Stufe untereinander, ohne Trennpunkt;
+              //    die Pille ist dann so breit wie der laengere Teil (vi 206 px).
+              //  - Darueber einzeilig. Bricht sie dort doch um (Textzoom, Mindestschriftgroesse), dann
+              //    am Trennpunkt: Er sitzt im Negativrand der Stufe und wird am Zeilenanfang von
+              //    overflow-x-clip abgeschnitten.
+              //  - rounded-[11px] ist einzeilig eine volle Kapsel (Hoehe ~20 px), zweizeilig ein
+              //    abgerundetes Rechteck statt eines Stadions; der Punkt bleibt auf der ersten Zeile.
               <div
-                className={`mt-1.5 inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold ${confCls}`}
+                className={`mt-1.5 inline-flex max-w-full items-start gap-1.5 rounded-[11px] px-2 py-0.5 text-[11px] font-semibold ${confCls}`}
                 title={t("conf.modelAgreement")}
               >
-                <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
-                {t("conf.modelAgreement")} · {t(confidenceLabelKey(confidence))}
+                <span className="flex h-[1lh] shrink-0 items-center" aria-hidden="true">
+                  <span className="size-1.5 rounded-full bg-current" />
+                </span>
+                <span className="flex min-w-0 flex-wrap gap-x-[0.9em] overflow-x-clip @max-sm:flex-col">
+                  <span>{t("conf.modelAgreement")}</span>
+                  <span className="-ms-[0.9em] flex @max-sm:ms-0">
+                    <span className="w-[0.9em] shrink-0 text-center @max-sm:hidden" aria-hidden="true">
+                      ·
+                    </span>
+                    <span>{t(confidenceLabelKey(confidence))}</span>
+                  </span>
+                </span>
               </div>
             )}
             {today && (
