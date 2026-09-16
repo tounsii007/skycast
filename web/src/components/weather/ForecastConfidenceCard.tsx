@@ -9,10 +9,14 @@ import type { ForecastConsensus } from "@/lib/weather/model-consensus";
 import { EXPLAIN_ORDER, forecastConfidenceCopy, modelsLine } from "@/lib/weather/forecast-confidence-copy";
 import { SUMMARY_ROW, SummaryChevron } from "@/components/ui/summary";
 
+// WCAG AA for the 14 px level line (16.09.2026; ratchet in the test). Light: -600 gave 2.75–4.34 : 1,
+// -700 still left amber at 4.32 on the page. Dark: the card is not glass, so the fixed weather sky
+// shows through — the shades hold wherever the card's own white/70 body text holds, up to the
+// cloudy-day sky top #46506a (emerald-400 3.83, rose-300 3.87 there).
 const LEVEL_COLOR: Record<"high" | "medium" | "low", string> = {
-  high: "text-emerald-600 dark:text-emerald-400",
-  medium: "text-amber-600 dark:text-amber-400",
-  low: "text-rose-600 dark:text-rose-400",
+  high: "text-emerald-800 dark:text-emerald-300",
+  medium: "text-amber-800 dark:text-amber-300",
+  low: "text-rose-800 dark:text-rose-200",
 };
 
 export function ForecastConfidenceCard({ consensus, lang }: { consensus: ForecastConsensus; lang: string }) {

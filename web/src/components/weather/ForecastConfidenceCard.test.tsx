@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
+import colors from "tailwindcss/colors";
 import { ForecastConfidenceCard } from "./ForecastConfidenceCard";
 import { consensusFromForecast, type ForecastConsensus } from "@/lib/weather/model-consensus";
 import { blendForecastBody } from "@/lib/forecast-blend";
@@ -192,5 +193,117 @@ describe("ForecastConfidenceCard on the city-page path", () => {
       hourly: { time: ["2026-09-16T12:00"], temperature_2m: [17.8], wind_speed_10m: [5.6], precipitation: [0.4] },
     };
     expect(render(metno)).toBe("");
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+// Die Stufenzeile ("High confidence") — 14 px, font-medium, also Fliesstext: WCAG AA 4,5 : 1.
+// Bis v1.26.81 lag sie im hellen Thema bei 2,75–4,34 : 1 (text-*-600).
+// ---------------------------------------------------------------------------------------------
+
+type RGB = [number, number, number];
+
+/** oklch() so, wie ein sRGB-Schirm ihn zeigt: umgerechnet und je Kanal abgeschnitten
+ *  (dieselbe Rechnung wie in CurrentHero.test.tsx, dort gegen Chromium geprueft). */
+function oklchToRgb(css: string): RGB {
+  const m = css.match(/oklch\(([\d.]+)%\s+([\d.]+)\s+([\d.]+)\)/);
+  if (!m) throw new Error(`kein oklch(): ${css}`);
+  const L = Number(m[1]) / 100;
+  const h = (Number(m[3]) * Math.PI) / 180;
+  const a = Number(m[2]) * Math.cos(h);
+  const b = Number(m[2]) * Math.sin(h);
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const mi = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const linear = [
+    4.0767416621 * l - 3.3077115913 * mi + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * mi - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * mi + 1.707614701 * s,
+  ];
+  return linear.map((c) => {
+    const v = c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
+    return Math.round(Math.min(1, Math.max(0, v)) * 255);
+  }) as RGB;
+}
+
+const over = (src: RGB, alpha: number, dst: RGB): RGB =>
+  src.map((c, i) => Math.round(c * alpha + dst[i] * (1 - alpha))) as RGB;
+const linear8 = (c8: number) => {
+  const c = c8 / 255;
+  return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+};
+const luminance = ([r, g, b]: RGB) => 0.2126 * linear8(r) + 0.7152 * linear8(g) + 0.0722 * linear8(b);
+const contrast = (x: RGB, y: RGB) => {
+  const [hi, lo] = [luminance(x), luminance(y)].sort((p, q) => q - p);
+  return (hi + 0.05) / (lo + 0.05);
+};
+
+const WEISS: RGB = [255, 255, 255];
+const SCHWARZ: RGB = [0, 0, 0];
+
+// Die Karte ist KEIN Glas: bg-black/[0.02] bzw. dark:bg-white/[0.03] direkt ueber dem, was dahinter
+// liegt — im hellen Thema der Seitengrund oder der Lesbarkeitsschleier ueber der Wetterszene, im
+// dunklen der fixierte Wetterhimmel selbst (WeatherBackground, kein Schleier).
+//  - hell: Seitengrund #eef3fb, reines Weiss, und der dunkelste Schleierstand (#eef3fb mit 0.87
+//    ueber schwarzer Szene) — wie bei der Modell-Pille.
+//  - dunkel: Seitengrund #060914 und der hellste Himmel, auf dem der Fliesstext der Karte selbst
+//    (white/70) noch AA haelt: das Kopfende des Wolkig-Tag-Verlaufs #46506a. Klar-/Schneehimmel
+//    oben (#7cb4f5, #aebfde) nimmt auch dem Fliesstext die Lesbarkeit — das ist Seitensache,
+//    keine Farbe der Stufenzeile rettet es. Der zweite Test haelt fest, dass die Flaechen nicht
+//    heller gewaehlt sind, als der Fliesstext traegt.
+const KARTEN_FLAECHEN = {
+  hell: {
+    Seitengrund: over(SCHWARZ, 0.02, [238, 243, 251]),
+    Weiss: over(SCHWARZ, 0.02, WEISS),
+    Schleier: over(SCHWARZ, 0.02, over([238, 243, 251], 0.87, SCHWARZ)),
+  },
+  dunkel: {
+    Seitengrund: over(WEISS, 0.03, [6, 9, 20]),
+    Wolkenhimmel: over(WEISS, 0.03, [0x46, 0x50, 0x6a]),
+  },
+} satisfies Record<string, Record<string, RGB>>;
+
+const PALETTE = colors as unknown as Record<string, Record<string, string> | undefined>;
+
+/** Die EINE Textfarbe eines Themas, z. B. `dark:text-rose-200`. */
+function textFarbe(klassen: string[], praefix: "" | "dark:") {
+  const treffer = klassen.flatMap((k) => {
+    if (!k.startsWith(`${praefix}text-`)) return [];
+    const name = k.slice(praefix.length + "text-".length);
+    const m = name.match(/^([a-z]+)-(\d+)$/);
+    const wert = m ? PALETTE[m[1]]?.[m[2]] : undefined;
+    return m && wert ? [{ name, rgb: oklchToRgb(wert) }] : [];
+  });
+  // Genau eine je Thema: fehlt die helle Fassung, gilt die dunkle in beiden Themen.
+  expect(treffer.map((t) => t.name), `${praefix}text-*`).toHaveLength(1);
+  return treffer[0];
+}
+
+describe("ForecastConfidenceCard · Stufenzeile", () => {
+  for (const level of LEVELS) {
+    it(`holds WCAG AA for "${level}" in the light and the dark theme`, () => {
+      const t = forecastConfidenceCopy("en")!;
+      const html = renderToStaticMarkup(<ForecastConfidenceCard consensus={consensus(level)} lang="en" />);
+      const zeile = [...html.matchAll(/<p class="([^"]*)">([^<]*)<\/p>/g)].find((m) => m[2] === esc(t.levels[level]));
+      expect(zeile, `${level}: Stufenzeile`).toBeDefined();
+      const klassen = zeile![1].split(/\s+/);
+      for (const [thema, praefix] of [["hell", ""], ["dunkel", "dark:"]] as const) {
+        const text = textFarbe(klassen, praefix);
+        for (const [name, flaeche] of Object.entries(KARTEN_FLAECHEN[thema])) {
+          const ratio = contrast(text.rgb, flaeche);
+          expect(ratio, `${thema}: text-${text.name} (${name}) = ${ratio.toFixed(2)} : 1`).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+    });
+  }
+
+  it("measures on surfaces where the card's own body text still holds AA", () => {
+    const html = renderToStaticMarkup(<ForecastConfidenceCard consensus={consensus("high")} lang="en" />);
+    expect(html).toContain("text-black/70 dark:text-white/70");
+    for (const [thema, tinte] of [["hell", SCHWARZ], ["dunkel", WEISS]] as const) {
+      for (const [name, flaeche] of Object.entries(KARTEN_FLAECHEN[thema])) {
+        expect(contrast(over(tinte, 0.7, flaeche), flaeche), `${thema}: Fliesstext (${name})`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
   });
 });
