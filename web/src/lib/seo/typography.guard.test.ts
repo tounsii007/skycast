@@ -80,8 +80,8 @@ function walk(dir: string, out: string[] = [], withTests = false): string[] {
   return out;
 }
 
-/** End of a `{…}` block, skipping over strings and comments. */
-function blockEnd(src: string, open: number): number {
+/** End of a `{…}` block (or, with `[`/`]`, of an array), skipping over strings and comments. */
+function blockEnd(src: string, open: number, o = "{", cl = "}"): number {
   let depth = 0, quote: string | null = null, esc = false;
   for (let i = open; i < src.length; i++) {
     const c = src[i];
@@ -94,11 +94,14 @@ function blockEnd(src: string, open: number): number {
     if (c === "/" && src[i + 1] === "/") { while (i < src.length && src[i] !== "\n") i++; continue; }
     if (c === "/" && src[i + 1] === "*") { const e = src.indexOf("*/", i + 2); i = e === -1 ? src.length : e + 1; continue; }
     if (c === '"' || c === "'" || c === "`") { quote = c; continue; }
-    if (c === "{") depth++;
-    else if (c === "}") { depth--; if (!depth) return i + 1; }
+    if (c === o) depth++;
+    else if (c === cl) { depth--; if (!depth) return i + 1; }
   }
   return src.length;
 }
+
+/** End of a `[…]` array — FAQ copy is written as `de: [ { q: "…", a: "…" }, … ]`. */
+const arrayEnd = (src: string, open: number) => blockEnd(src, open, "[", "]");
 
 function stringEnd(src: string, open: number): number {
   const q = src[open];
@@ -140,6 +143,16 @@ function valuesOnly(text: string): string {
   }).join("\n");
 }
 
+/** Comment lines out, and the value half of any `"English key": "value"` row. */
+function commentsOut(text: string): string {
+  return text.split("\n").map((l) => {
+    const s = l.trimStart();
+    if (s.startsWith("//") || s.startsWith("*") || s.startsWith("/*")) return "";
+    const i = l.indexOf('": "');
+    return i < 0 ? l : l.slice(i + 4);
+  }).join("\n");
+}
+
 /** Every (language, text) segment a file carries — with the English key half stripped.
  *  A `de: { … }` block holds `"Jaws — Maui tow-in": "Jaws – Maui-Tow-in"`: English key,
  *  German value, two different dashes, and only the second one is German. */
@@ -155,6 +168,11 @@ function segments(path: string, src: string, strip = true): [string, string][] {
     if (!LANGS.has(lang)) continue;
     const after = re.lastIndex, c = src[after];
     if (c === "{") out.push([lang, cut(src.slice(after, blockEnd(src, after)))]);
+    // An array of `{ q: "…", a: "…" }` rows. Its property names are bare identifiers, so
+    // there is no English key half to cut — and valuesOnly() would be WRONG here: it drops
+    // every line that starts with a quote, which in an array is the wrapped answer text.
+    // Only comments go.
+    else if (c === "[") out.push([lang, strip ? commentsOut(src.slice(after, arrayEnd(src, after))) : src.slice(after, arrayEnd(src, after))]);
     else if (c === '"' || c === "'" || c === "`") out.push([lang, src.slice(after, stringEnd(src, after))]);
   }
   return out;
@@ -191,6 +209,12 @@ describe("localisation typography", () => {
       expect(FILES.some((f) => f.includes("/mobile/store/"))).toBe(true);
       expect(FILES.some((f) => f.includes("/mobile/lib/core/l10n/"))).toBe(true);
     }
+    // Sprachtexte als ARRAY (`de: [ { q, a }, … ]`) blieben bis v1.26.72 ungelesen — die
+    // FAQ von pro-faq, climate-risk-hub-l10n und view-seo lief an allen Regeln vorbei.
+    let arrays = 0;
+    for (const p of FILES)
+      arrays += segments(p, readFileSync(p, "utf8"), false).filter(([, t]) => t.startsWith("[")).length;
+    expect(arrays).toBeGreaterThan(50);
   });
 
   it("sets the parenthetical dash the way each language does", () => {

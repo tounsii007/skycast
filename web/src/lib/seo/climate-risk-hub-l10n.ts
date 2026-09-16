@@ -573,7 +573,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "bg": [
     {
       "q": "Какво показва профилът за климатичен риск?",
-      "a": "Той сравнява два 30-годишни климатични прозореца за дадено място — референтен период 1991–2020 г. и проекция за 2021–2050 г. — и оценява как ключови показатели (топлина, тропически нощи, засуха, проливен дъжд, мраз, потребност от охлаждане и отопление, вегетационен период и почвена влажност) се очаква да се изместят до средата на века."
+      "a": "Той сравнява два 30-годишни климатични прозореца за дадено място – референтен период 1991–2020 г. и проекция за 2021–2050 г. – и оценява как ключови показатели (топлина, тропически нощи, засуха, проливен дъжд, мраз, потребност от охлаждане и отопление, вегетационен период и почвена влажност) се очаква да се изместят до средата на века."
     },
     {
       "q": "Това прогноза ли е?",
@@ -581,7 +581,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Откъде идват данните?",
-      "a": "От регионализирания CMIP6 климатичен API на Open-Meteo — регионални климатични модели с висока разделителна способност (~20 km), обхващащи периода от 1950 до 2050 г. Показателите следват утвърдените дефиниции на ETCCDI за прагови дни и на WMO за градусо-дни."
+      "a": "От регионализирания CMIP6 климатичен API на Open-Meteo – регионални климатични модели с висока разделителна способност (~20 km), обхващащи периода от 1950 до 2050 г. Показателите следват утвърдените дефиниции на ETCCDI за прагови дни и на WMO за градусо-дни."
     },
     {
       "q": "За кого е полезно това?",
@@ -609,7 +609,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "cs": [
     {
       "q": "Co profil klimatického rizika ukazuje?",
-      "a": "Porovnává dvě třicetiletá klimatická období daného místa — referenční období 1991–2020 a projekci 2021–2050 — a hodnotí, jak se klíčové ukazatele (horko, tropické noci, sucho, přívalové srážky, mráz, potřeba chlazení a vytápění, vegetační období a vlhkost půdy) mají do poloviny století posunout."
+      "a": "Porovnává dvě třicetiletá klimatická období daného místa – referenční období 1991–2020 a projekci 2021–2050 – a hodnotí, jak se klíčové ukazatele (horko, tropické noci, sucho, přívalové srážky, mráz, potřeba chlazení a vytápění, vegetační období a vlhkost půdy) mají do poloviny století posunout."
     },
     {
       "q": "Jde o předpověď?",
@@ -617,7 +617,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Odkud data pocházejí?",
-      "a": "Z downscalovaného klimatického rozhraní CMIP6 od Open-Meteo — regionálních klimatických modelů s vysokým rozlišením (~20 km) běžících od roku 1950 do roku 2050. Ukazatele vycházejí ze standardních definic prahových dnů podle ETCCDI a denostupňů podle WMO."
+      "a": "Z downscalovaného klimatického rozhraní CMIP6 od Open-Meteo – regionálních klimatických modelů s vysokým rozlišením (~20 km) běžících od roku 1950 do roku 2050. Ukazatele vycházejí ze standardních definic prahových dnů podle ETCCDI a denostupňů podle WMO."
     },
     {
       "q": "Komu je to užitečné?",
@@ -627,7 +627,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "da": [
     {
       "q": "Hvad viser klimarisiko-profilen?",
-      "a": "Den sammenligner to 30-års klimavinduer for et sted — en referenceperiode 1991–2020 og en fremskrivning 2021–2050 — og vurderer, hvordan centrale indikatorer (varme, tropenætter, tørke, kraftig regn, frost, køle- og varmebehov, vækstsæson og jordfugtighed) forventes at forskyde sig frem mod midten af århundredet."
+      "a": "Den sammenligner to 30-års klimavinduer for et sted – en referenceperiode 1991–2020 og en fremskrivning 2021–2050 – og vurderer, hvordan centrale indikatorer (varme, tropenætter, tørke, kraftig regn, frost, køle- og varmebehov, vækstsæson og jordfugtighed) forventes at forskyde sig frem mod midten af århundredet."
     },
     {
       "q": "Er dette en vejrudsigt?",
@@ -635,7 +635,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Hvor kommer dataene fra?",
-      "a": "Fra Open-Meteos nedskalerede CMIP6-klima-API — regionale klimamodeller i høj opløsning (~20 km), der kører fra 1950 til 2050. Indikatorerne følger de etablerede ETCCDI-tærskeldags- og WMO-graddagsdefinitioner."
+      "a": "Fra Open-Meteos nedskalerede CMIP6-klima-API – regionale klimamodeller i høj opløsning (~20 km), der kører fra 1950 til 2050. Indikatorerne følger de etablerede ETCCDI-tærskeldags- og WMO-graddagsdefinitioner."
     },
     {
       "q": "Hvem er dette nyttigt for?",
@@ -681,7 +681,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "et": [
     {
       "q": "Mida kliimariski profiil näitab?",
-      "a": "See võrdleb koha kahte 30-aastast kliimaakent — võrdlusperioodi 1991–2020 ja projektsiooni 2021–2050 — ning hindab, kuidas põhinäitajad (kuumus, troopilised ööd, põud, paduvihm, külm, jahutus- ja kütmisvajadus, kasvuperiood ja pinnaseniiskus) sajandi keskpaigaks nihkuvad."
+      "a": "See võrdleb koha kahte 30-aastast kliimaakent – võrdlusperioodi 1991–2020 ja projektsiooni 2021–2050 – ning hindab, kuidas põhinäitajad (kuumus, troopilised ööd, põud, paduvihm, külm, jahutus- ja kütmisvajadus, kasvuperiood ja pinnaseniiskus) sajandi keskpaigaks nihkuvad."
     },
     {
       "q": "Kas see on prognoos?",
@@ -689,7 +689,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Kust andmed pärinevad?",
-      "a": "Open-Meteo allamastaabitud CMIP6 kliima-API-st — suure lahutusvõimega (~20 km) piirkondlikud kliimamudelid, mis hõlmavad aastaid 1950 kuni 2050. Näitajad järgivad standardseid ETCCDI läviväärtuspäevade ja WMO kraadipäevade definitsioone."
+      "a": "Open-Meteo allamastaabitud CMIP6 kliima-API-st – suure lahutusvõimega (~20 km) piirkondlikud kliimamudelid, mis hõlmavad aastaid 1950 kuni 2050. Näitajad järgivad standardseid ETCCDI läviväärtuspäevade ja WMO kraadipäevade definitsioone."
     },
     {
       "q": "Kellele on see kasulik?",
@@ -717,7 +717,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "fi": [
     {
       "q": "Mitä ilmastoriskiprofiili näyttää?",
-      "a": "Se vertaa paikan kahta 30-vuotista ilmastojaksoa — vertailujaksoa 1991–2020 ja projektiota 2021–2050 — ja arvioi, miten keskeiset indikaattorit (helle, trooppiset yöt, kuivuus, rankkasateet, halla, jäähdytys- ja lämmitystarve, kasvukausi ja maaperän kosteus) siirtyvät vuosisadan puoliväliin mennessä."
+      "a": "Se vertaa paikan kahta 30-vuotista ilmastojaksoa – vertailujaksoa 1991–2020 ja projektiota 2021–2050 – ja arvioi, miten keskeiset indikaattorit (helle, trooppiset yöt, kuivuus, rankkasateet, halla, jäähdytys- ja lämmitystarve, kasvukausi ja maaperän kosteus) siirtyvät vuosisadan puoliväliin mennessä."
     },
     {
       "q": "Onko tämä ennuste?",
@@ -725,7 +725,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Mistä tiedot ovat peräisin?",
-      "a": "Open-Meteon alaskaalatusta CMIP6-ilmastorajapinnasta — korkean erotuskyvyn (~20 km) alueellisista ilmastomalleista vuosilta 1950–2050. Indikaattorit noudattavat vakiintuneita ETCCDI-kynnyspäivä- ja WMO-astepäivämääritelmiä."
+      "a": "Open-Meteon alaskaalatusta CMIP6-ilmastorajapinnasta – korkean erotuskyvyn (~20 km) alueellisista ilmastomalleista vuosilta 1950–2050. Indikaattorit noudattavat vakiintuneita ETCCDI-kynnyspäivä- ja WMO-astepäivämääritelmiä."
     },
     {
       "q": "Kenelle tästä on hyötyä?",
@@ -734,26 +734,26 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   ],
   "fr": [
     {
-      "q": "Que montre le profil de risque climatique ?",
+      "q": "Que montre le profil de risque climatique\u00a0?",
       "a": "Il compare deux fenêtres climatiques de 30 ans pour un lieu — une période de référence 1991–2020 et une projection 2021–2050 — et évalue comment les indicateurs clés (chaleur, nuits tropicales, sécheresse, fortes pluies, gel, besoins de climatisation et de chauffage, saison de végétation et humidité du sol) devraient évoluer d'ici le milieu du siècle."
     },
     {
-      "q": "S'agit-il d'une prévision ?",
-      "a": "Non. Il s'agit d'une projection climatique, et non d'une prévision météorologique. Elle présente un scénario plausible du milieu du siècle issu d'un modèle climatique physique ; lisez la direction et l'intensité relative de chaque évolution comme le signal, et non le chiffre exact d'une année donnée."
+      "q": "S'agit-il d'une prévision\u00a0?",
+      "a": "Non. Il s'agit d'une projection climatique, et non d'une prévision météorologique. Elle présente un scénario plausible du milieu du siècle issu d'un modèle climatique physique\u00a0; lisez la direction et l'intensité relative de chaque évolution comme le signal, et non le chiffre exact d'une année donnée."
     },
     {
-      "q": "D'où proviennent les données ?",
+      "q": "D'où proviennent les données\u00a0?",
       "a": "De l'API climatique CMIP6 régionalisée d'Open-Meteo — des modèles climatiques régionaux à haute résolution (~20 km) couvrant la période de 1950 à 2050. Les indicateurs suivent les définitions établies des jours-seuils ETCCDI et des degrés-jours de l'OMM."
     },
     {
-      "q": "À qui cela est-il utile ?",
+      "q": "À qui cela est-il utile\u00a0?",
       "a": "Aux voyageurs qui évaluent les étés futurs d'une destination, aux acquéreurs et locataires appréciant un emplacement, aux jardiniers et cultivateurs qui anticipent une saison plus longue, et à quiconque dimensionne un chauffage ou une climatisation pour les décennies à venir."
     }
   ],
   "hr": [
     {
       "q": "Što prikazuje profil klimatskog rizika?",
-      "a": "Uspoređuje dva 30-godišnja klimatska razdoblja za neko mjesto — referentno razdoblje 1991.–2020. i projekciju 2021.–2050. — te ocjenjuje kako će se ključni pokazatelji (toplina, tropske noći, suša, obilna kiša, mraz, potreba za hlađenjem i grijanjem, vegetacijsko razdoblje i vlažnost tla) pomaknuti do sredine stoljeća."
+      "a": "Uspoređuje dva 30-godišnja klimatska razdoblja za neko mjesto – referentno razdoblje 1991.–2020. i projekciju 2021.–2050. – te ocjenjuje kako će se ključni pokazatelji (toplina, tropske noći, suša, obilna kiša, mraz, potreba za hlađenjem i grijanjem, vegetacijsko razdoblje i vlažnost tla) pomaknuti do sredine stoljeća."
     },
     {
       "q": "Je li ovo prognoza?",
@@ -761,7 +761,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Odakle potječu podaci?",
-      "a": "Iz razmjerno smanjenog CMIP6 klimatskog API-ja Open-Meteo — visokorezolucijskih (~20 km) regionalnih klimatskih modela koji obuhvaćaju razdoblje od 1950. do 2050. Pokazatelji slijede standardne ETCCDI definicije pragova dana i WMO definicije stupanj-dana."
+      "a": "Iz razmjerno smanjenog CMIP6 klimatskog API-ja Open-Meteo – visokorezolucijskih (~20 km) regionalnih klimatskih modela koji obuhvaćaju razdoblje od 1950. do 2050. Pokazatelji slijede standardne ETCCDI definicije pragova dana i WMO definicije stupanj-dana."
     },
     {
       "q": "Kome je ovo korisno?",
@@ -771,7 +771,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "hu": [
     {
       "q": "Mit mutat a klímakockázati profil?",
-      "a": "Egy hely két 30 éves éghajlati időablakát hasonlítja össze — egy 1991–2020-as referencia-időszakot és egy 2021–2050-es projekciót —, és osztályozza, hogyan tolódnak el a század közepére a kulcsfontosságú mutatók (hőség, trópusi éjszakák, aszály, heves esőzés, fagy, hűtési és fűtési igény, vegetációs időszak és talajnedvesség)."
+      "a": "Egy hely két 30 éves éghajlati időablakát hasonlítja össze – egy 1991–2020-as referencia-időszakot és egy 2021–2050-es projekciót —, és osztályozza, hogyan tolódnak el a század közepére a kulcsfontosságú mutatók (hőség, trópusi éjszakák, aszály, heves esőzés, fagy, hűtési és fűtési igény, vegetációs időszak és talajnedvesség)."
     },
     {
       "q": "Előrejelzés ez?",
@@ -779,7 +779,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Honnan származnak az adatok?",
-      "a": "Az Open-Meteo leskálázott CMIP6 klíma-API-jából — nagy felbontású (~20 km), 1950-től 2050-ig futó regionális klímamodellekből. A mutatók a szabványos ETCCDI küszöbnap- és WMO fokszám-nap-definíciókat követik."
+      "a": "Az Open-Meteo leskálázott CMIP6 klíma-API-jából – nagy felbontású (~20 km), 1950-től 2050-ig futó regionális klímamodellekből. A mutatók a szabványos ETCCDI küszöbnap- és WMO fokszám-nap-definíciókat követik."
     },
     {
       "q": "Kinek hasznos ez?",
@@ -789,7 +789,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "is": [
     {
       "q": "Hvað sýnir loftslagsáhættu-sniðið?",
-      "a": "Það ber saman tvö 30 ára loftslagstímabil fyrir stað — viðmiðunartímabilið 1991–2020 og spá fyrir 2021–2050 — og gefur einkunn fyrir hvernig lykilmælikvarðar (hiti, hitabeltisnætur, þurrkar, ákafarigning, frost, kæli- og kyndiþörf, sprettutími og jarðvegsraki) munu breytast fram að miðri öld."
+      "a": "Það ber saman tvö 30 ára loftslagstímabil fyrir stað – viðmiðunartímabilið 1991–2020 og spá fyrir 2021–2050 – og gefur einkunn fyrir hvernig lykilmælikvarðar (hiti, hitabeltisnætur, þurrkar, ákafarigning, frost, kæli- og kyndiþörf, sprettutími og jarðvegsraki) munu breytast fram að miðri öld."
     },
     {
       "q": "Er þetta veðurspá?",
@@ -797,7 +797,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Hvaðan koma gögnin?",
-      "a": "Úr niðurkvörðuðu CMIP6-loftslags-API frá Open-Meteo — háupplausnar (~20 km) svæðisbundnum loftslagslíkönum sem ná frá 1950 til 2050. Mælikvarðarnir fylgja stöðluðum ETCCDI-viðmiðunardaga- og WMO-gráðudagaskilgreiningum."
+      "a": "Úr niðurkvörðuðu CMIP6-loftslags-API frá Open-Meteo – háupplausnar (~20 km) svæðisbundnum loftslagslíkönum sem ná frá 1950 til 2050. Mælikvarðarnir fylgja stöðluðum ETCCDI-viðmiðunardaga- og WMO-gráðudagaskilgreiningum."
     },
     {
       "q": "Fyrir hverja gagnast þetta?",
@@ -861,7 +861,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "lt": [
     {
       "q": "Ką rodo klimato rizikos profilis?",
-      "a": "Jis palygina du 30 metų klimato laikotarpius konkrečioje vietoje — 1991–2020 m. bazinį laikotarpį ir 2021–2050 m. projekciją — ir įvertina, kaip pagrindiniai rodikliai (karštis, tropinės naktys, sausra, gausios liūtys, šalna, vėsinimo ir šildymo poreikis, vegetacijos sezonas ir dirvožemio drėgmė) keisis iki amžiaus vidurio."
+      "a": "Jis palygina du 30 metų klimato laikotarpius konkrečioje vietoje – 1991–2020 m. bazinį laikotarpį ir 2021–2050 m. projekciją – ir įvertina, kaip pagrindiniai rodikliai (karštis, tropinės naktys, sausra, gausios liūtys, šalna, vėsinimo ir šildymo poreikis, vegetacijos sezonas ir dirvožemio drėgmė) keisis iki amžiaus vidurio."
     },
     {
       "q": "Ar tai prognozė?",
@@ -869,7 +869,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Iš kur gaunami duomenys?",
-      "a": "Iš Open-Meteo detalizuotos CMIP6 klimato API — didelės skiriamosios gebos (~20 km) regioninių klimato modelių, veikiančių nuo 1950 iki 2050 m. Rodikliai atitinka standartines ETCCDI slenkstinių dienų ir WMO laipsnių-dienų apibrėžtis."
+      "a": "Iš Open-Meteo detalizuotos CMIP6 klimato API – didelės skiriamosios gebos (~20 km) regioninių klimato modelių, veikiančių nuo 1950 iki 2050 m. Rodikliai atitinka standartines ETCCDI slenkstinių dienų ir WMO laipsnių-dienų apibrėžtis."
     },
     {
       "q": "Kam tai naudinga?",
@@ -879,7 +879,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "lv": [
     {
       "q": "Ko rāda klimata riska profils?",
-      "a": "Tas salīdzina divus vietas 30 gadu klimata logus — 1991.–2020. gada atsauces periodu un 2021.–2050. gada projekciju — un novērtē, kā galvenie rādītāji (karstums, tropiskās naktis, sausums, stipras lietavas, salna, dzesēšanas un apkures pieprasījums, veģetācijas periods un augsnes mitrums) mainīsies līdz gadsimta vidum."
+      "a": "Tas salīdzina divus vietas 30 gadu klimata logus – 1991.–2020. gada atsauces periodu un 2021.–2050. gada projekciju – un novērtē, kā galvenie rādītāji (karstums, tropiskās naktis, sausums, stipras lietavas, salna, dzesēšanas un apkures pieprasījums, veģetācijas periods un augsnes mitrums) mainīsies līdz gadsimta vidum."
     },
     {
       "q": "Vai tā ir prognoze?",
@@ -887,7 +887,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "No kurienes nāk dati?",
-      "a": "No Open-Meteo lejupmērogotās CMIP6 klimata API — augstas izšķirtspējas (~20 km) reģionālajiem klimata modeļiem, kas aptver laiku no 1950. līdz 2050. gadam. Rādītāji atbilst standarta ETCCDI sliekšņa dienu un WMO grādu dienu definīcijām."
+      "a": "No Open-Meteo lejupmērogotās CMIP6 klimata API – augstas izšķirtspējas (~20 km) reģionālajiem klimata modeļiem, kas aptver laiku no 1950. līdz 2050. gadam. Rādītāji atbilst standarta ETCCDI sliekšņa dienu un WMO grādu dienu definīcijām."
     },
     {
       "q": "Kam tas ir noderīgs?",
@@ -915,7 +915,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "nl": [
     {
       "q": "Wat toont het klimaatrisicoprofiel?",
-      "a": "Het vergelijkt twee klimaatvensters van 30 jaar voor een plaats — een referentieperiode 1991–2020 en een projectie 2021–2050 — en beoordeelt hoe centrale indicatoren (hitte, tropennachten, droogte, zware regen, vorst, koel- en verwarmingsbehoefte, groeiseizoen en bodemvocht) zich tegen het midden van de eeuw verschuiven."
+      "a": "Het vergelijkt twee klimaatvensters van 30 jaar voor een plaats – een referentieperiode 1991–2020 en een projectie 2021–2050 – en beoordeelt hoe centrale indicatoren (hitte, tropennachten, droogte, zware regen, vorst, koel- en verwarmingsbehoefte, groeiseizoen en bodemvocht) zich tegen het midden van de eeuw verschuiven."
     },
     {
       "q": "Is dit een voorspelling?",
@@ -923,7 +923,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Waar komen de gegevens vandaan?",
-      "a": "Uit de neergeschaalde CMIP6-klimaat-API van Open-Meteo — hoge-resolutie (~20 km) regionale klimaatmodellen die van 1950 tot 2050 lopen. De indicatoren volgen de gangbare ETCCDI-drempeldag- en WMO-graaddagdefinities."
+      "a": "Uit de neergeschaalde CMIP6-klimaat-API van Open-Meteo – hoge-resolutie (~20 km) regionale klimaatmodellen die van 1950 tot 2050 lopen. De indicatoren volgen de gangbare ETCCDI-drempeldag- en WMO-graaddagdefinities."
     },
     {
       "q": "Voor wie is dit nuttig?",
@@ -933,7 +933,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "pl": [
     {
       "q": "Co pokazuje profil ryzyka klimatycznego?",
-      "a": "Porównuje dwa 30-letnie okna klimatyczne danego miejsca — okres bazowy 1991–2020 i projekcję 2021–2050 — i ocenia, jak kluczowe wskaźniki (upał, noce tropikalne, susza, ulewne deszcze, mróz, zapotrzebowanie na chłodzenie i ogrzewanie, okres wegetacyjny oraz wilgotność gleby) mają się zmienić do połowy stulecia."
+      "a": "Porównuje dwa 30-letnie okna klimatyczne danego miejsca – okres bazowy 1991–2020 i projekcję 2021–2050 – i ocenia, jak kluczowe wskaźniki (upał, noce tropikalne, susza, ulewne deszcze, mróz, zapotrzebowanie na chłodzenie i ogrzewanie, okres wegetacyjny oraz wilgotność gleby) mają się zmienić do połowy stulecia."
     },
     {
       "q": "Czy to prognoza?",
@@ -941,7 +941,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Skąd pochodzą dane?",
-      "a": "Z regionalnie zdynamizowanego API klimatycznego CMIP6 od Open-Meteo — wysokorozdzielczych (~20 km) regionalnych modeli klimatycznych obejmujących lata 1950–2050. Wskaźniki opierają się na standardowych definicjach dni progowych ETCCDI oraz stopniodni według WMO."
+      "a": "Z regionalnie zdynamizowanego API klimatycznego CMIP6 od Open-Meteo – wysokorozdzielczych (~20 km) regionalnych modeli klimatycznych obejmujących lata 1950–2050. Wskaźniki opierają się na standardowych definicjach dni progowych ETCCDI oraz stopniodni według WMO."
     },
     {
       "q": "Komu się to przyda?",
@@ -1005,7 +1005,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "sk": [
     {
       "q": "Čo ukazuje profil klimatického rizika?",
-      "a": "Porovnáva dve 30-ročné klimatické okná pre dané miesto — referenčné obdobie 1991 – 2020 a projekciu 2021 – 2050 — a hodnotí, ako sa majú do polovice storočia posunúť kľúčové ukazovatele (horúčava, tropické noci, sucho, prívalový dážď, mráz, potreba chladenia a vykurovania, vegetačné obdobie a vlhkosť pôdy)."
+      "a": "Porovnáva dve 30-ročné klimatické okná pre dané miesto – referenčné obdobie 1991 – 2020 a projekciu 2021 – 2050 – a hodnotí, ako sa majú do polovice storočia posunúť kľúčové ukazovatele (horúčava, tropické noci, sucho, prívalový dážď, mráz, potreba chladenia a vykurovania, vegetačné obdobie a vlhkosť pôdy)."
     },
     {
       "q": "Je to predpoveď?",
@@ -1013,7 +1013,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Odkiaľ pochádzajú údaje?",
-      "a": "Zo štatisticky spresneného klimatického rozhrania CMIP6 od Open-Meteo — regionálnych klimatických modelov s vysokým rozlíšením (~20 km), ktoré prebiehajú od roku 1950 do roku 2050. Ukazovatele sa riadia štandardnými definíciami prahových dní podľa ETCCDI a stupňodní podľa WMO."
+      "a": "Zo štatisticky spresneného klimatického rozhrania CMIP6 od Open-Meteo – regionálnych klimatických modelov s vysokým rozlíšením (~20 km), ktoré prebiehajú od roku 1950 do roku 2050. Ukazovatele sa riadia štandardnými definíciami prahových dní podľa ETCCDI a stupňodní podľa WMO."
     },
     {
       "q": "Pre koho je to užitočné?",
@@ -1023,7 +1023,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "sl": [
     {
       "q": "Kaj prikazuje profil podnebnega tveganja?",
-      "a": "Primerja dve 30-letni podnebni obdobji za kraj — referenčno obdobje 1991–2020 in projekcijo 2021–2050 — ter oceni, kako naj bi se ključni kazalniki (vročina, tropske noči, suša, močan dež, zmrzal, potreba po hlajenju in ogrevanju, rastna doba in vlažnost tal) premaknili do sredine stoletja."
+      "a": "Primerja dve 30-letni podnebni obdobji za kraj – referenčno obdobje 1991–2020 in projekcijo 2021–2050 – ter oceni, kako naj bi se ključni kazalniki (vročina, tropske noči, suša, močan dež, zmrzal, potreba po hlajenju in ogrevanju, rastna doba in vlažnost tal) premaknili do sredine stoletja."
     },
     {
       "q": "Ali je to napoved?",
@@ -1031,7 +1031,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Od kod izvirajo podatki?",
-      "a": "Iz razmerno prilagojenega (downscaled) podnebnega API-ja CMIP6 podjetja Open-Meteo — visokoločljivih (~20 km) regionalnih podnebnih modelov, ki tečejo od leta 1950 do 2050. Kazalniki sledijo uveljavljenim definicijam pragovnih dni ETCCDI in stopinjskih dni WMO."
+      "a": "Iz razmerno prilagojenega (downscaled) podnebnega API-ja CMIP6 podjetja Open-Meteo – visokoločljivih (~20 km) regionalnih podnebnih modelov, ki tečejo od leta 1950 do 2050. Kazalniki sledijo uveljavljenim definicijam pragovnih dni ETCCDI in stopinjskih dni WMO."
     },
     {
       "q": "Komu je to koristno?",
@@ -1041,7 +1041,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "sv": [
     {
       "q": "Vad visar klimatriskprofilen?",
-      "a": "Den jämför två 30-årsperioder för en plats — en referensperiod 1991–2020 och en projektion 2021–2050 — och betygsätter hur centrala indikatorer (värme, tropiska nätter, torka, skyfall, frost, kyl- och värmebehov, växtsäsong och markfuktighet) väntas förskjutas fram till mitten av seklet."
+      "a": "Den jämför två 30-årsperioder för en plats – en referensperiod 1991–2020 och en projektion 2021–2050 – och betygsätter hur centrala indikatorer (värme, tropiska nätter, torka, skyfall, frost, kyl- och värmebehov, växtsäsong och markfuktighet) väntas förskjutas fram till mitten av seklet."
     },
     {
       "q": "Är detta en prognos?",
@@ -1049,7 +1049,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Varifrån kommer datan?",
-      "a": "Från Open-Meteos nedskalade CMIP6-klimat-API — högupplösta (~20 km) regionala klimatmodeller som körs från 1950 till 2050. Indikatorerna följer etablerade definitioner för ETCCDI-tröskeldagar och WMO-graddagar."
+      "a": "Från Open-Meteos nedskalade CMIP6-klimat-API – högupplösta (~20 km) regionala klimatmodeller som körs från 1950 till 2050. Indikatorerna följer etablerade definitioner för ETCCDI-tröskeldagar och WMO-graddagar."
     },
     {
       "q": "Vem har nytta av detta?",
@@ -1059,7 +1059,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "tr": [
     {
       "q": "İklim riski profili neyi gösterir?",
-      "a": "Bir yer için iki adet 30 yıllık iklim penceresini — 1991–2020 referans dönemi ile 2021–2050 projeksiyonunu — karşılaştırır ve temel göstergelerin (sıcaklık, tropikal geceler, kuraklık, şiddetli yağış, don, soğutma ile ısıtma talebi, yetişme mevsimi ve toprak nemi) yüzyıl ortasına kadar nasıl kayacağını notlandırır."
+      "a": "Bir yer için iki adet 30 yıllık iklim penceresini – 1991–2020 referans dönemi ile 2021–2050 projeksiyonunu – karşılaştırır ve temel göstergelerin (sıcaklık, tropikal geceler, kuraklık, şiddetli yağış, don, soğutma ile ısıtma talebi, yetişme mevsimi ve toprak nemi) yüzyıl ortasına kadar nasıl kayacağını notlandırır."
     },
     {
       "q": "Bu bir tahmin mi?",
@@ -1067,7 +1067,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Veriler nereden geliyor?",
-      "a": "Open-Meteo'nun aşağı ölçeklendirilmiş CMIP6 iklim API'sinden — 1950'den 2050'ye kadar çalışan yüksek çözünürlüklü (~20 km) bölgesel iklim modelleri. Göstergeler, standart ETCCDI eşik gün ve WMO derece-gün tanımlarını izler."
+      "a": "Open-Meteo'nun aşağı ölçeklendirilmiş CMIP6 iklim API'sinden – 1950'den 2050'ye kadar çalışan yüksek çözünürlüklü (~20 km) bölgesel iklim modelleri. Göstergeler, standart ETCCDI eşik gün ve WMO derece-gün tanımlarını izler."
     },
     {
       "q": "Bu kimler için yararlı?",
