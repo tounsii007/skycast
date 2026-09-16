@@ -28,7 +28,7 @@ import { localeTag } from "@/lib/i18n";
 import { localizedCity } from "@/lib/place-i18n";
 import { fmtTemp } from "@/lib/units";
 import { cityWeatherPath } from "@/lib/slug";
-import { CITIES, type Destination } from "@/lib/travel-data";
+import { LINKABLE_CITIES, type Destination } from "@/lib/travel-data";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { Tip } from "@/components/ui/chart-tooltip";
 
@@ -57,7 +57,7 @@ const WEST: ReadonlySet<string> = new Set([
   "GB",                                                                   // Grossbritannien
   "US", "CA",                                                             // Nordamerika
 ]);
-const WEST_CITIES = CITIES.filter((c) => WEST.has(c.countryCode));
+const WEST_CITIES = LINKABLE_CITIES.filter((c) => WEST.has(c.countryCode));
 const coordKey = (lat: number, lon: number) => `${lat.toFixed(3)},${lon.toFixed(3)}`;
 
 // Fisher–Yates pick — plain Math.random, client-only (in the mount effect) so it never

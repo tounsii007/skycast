@@ -40,4 +40,16 @@ describe("localized link gate", () => {
     }
     expect(hits, hits.join("\n")).toEqual([]);
   });
+
+  // The "Worldwide" strips linked the alias rows of CITIES (/fire-weather/indonesia/bali-denpasar,
+  // /weather/portugal/lisbon-sintra) — both noindex live on 16.09.2026.
+  it("world strips link the alias-free pool only", async () => {
+    const { LINKABLE_CITIES, CITIES } = await import("@/lib/travel-data");
+    expect(LINKABLE_CITIES.some((c) => c.name.includes("("))).toBe(false);
+    expect(LINKABLE_CITIES.length).toBeGreaterThan(CITIES.length - 5);
+    for (const f of ["WorldViewStrip.tsx", "SeoWorldStrip.tsx"]) {
+      const src = readFileSync(resolve(ROOTS[0], f), "utf8");
+      expect(src, f).not.toMatch(/import \{[^}]*\bCITIES\b[^}]*\} from "@\/lib\/travel-data"/);
+    }
+  });
 });

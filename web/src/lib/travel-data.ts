@@ -137,6 +137,15 @@ export const CITIES: Destination[] = [
   { name: "Rio de Janeiro", country: "Brazil", countryCode: "BR", lat: -22.9068, lon: -43.1729 },
 ];
 
+/**
+ * CITIES without the alias rows ("Lisbon (Sintra)", "Bali (Denpasar)") — what a crawlable strip may
+ * LINK to. An alias duplicates a city under a second name, and its slug (/weather/indonesia/bali-denpasar)
+ * is a noindex page: measured 16.09.2026, the "Worldwide" strip on /fire-weather/italy/rome linked
+ * /fire-weather/indonesia/bali-denpasar, and the same strip runs on fifteen views in 34 languages.
+ * CITIES itself keeps the rows, because resolution still needs them (see air-city-pool.ts).
+ */
+export const LINKABLE_CITIES: Destination[] = CITIES.filter((c) => !c.name.includes("("));
+
 export const BEACHES: Destination[] = [
   { name: "Maldives", country: "Maldives", countryCode: "MV", lat: 3.2028, lon: 73.2207, blurb: "Turquoise atolls" },
   { name: "Bora Bora", country: "French Polynesia", countryCode: "PF", lat: -16.5004, lon: -151.7415, blurb: "Lagoon paradise" },

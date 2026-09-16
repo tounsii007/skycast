@@ -10,7 +10,7 @@ import { Globe2 } from "lucide-react";
 import { Flag } from "@/components/ui/Flag";
 import { localizedCity } from "@/lib/place-i18n";
 import { cityWeatherPath } from "@/lib/slug";
-import { CITIES } from "@/lib/travel-data";
+import { LINKABLE_CITIES } from "@/lib/travel-data";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 
 const SHOW = 12;
@@ -37,7 +37,7 @@ export function WorldViewStrip({
   /** "" on the EN route, "/de" etc. on a localized route — prefixes the link hrefs. */
   prefix?: string;
 }) {
-  const picks = spread(CITIES, SHOW);
+  const picks = spread(LINKABLE_CITIES, SHOW);
   return (
     <section className="rounded-3xl glass p-5" aria-label={heading}>
       <div className="flex items-center gap-2">
