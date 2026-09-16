@@ -4206,7 +4206,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "mountain.faqQ3": "Onko tämä huippuennuste paikalle {city}?",
     "mountain.faqA3": "Se on korkeusprofiili paikan {city} yläpuolella: olosuhteet paikan omalla korkeudella sekä kullakin ylemmällä vyöhykkeellä. Tietylle huipulle valitse sen korkeutta lähinnä oleva vyöhyke. Luvut ovat malliohjeistusta, joka päivittyy päivän mittaan.",
     "nowcast.metaTitle": "Sadetutka – {city}: seuraavat 2 tuntia",
-    "nowcast.metaTitle_noradar": "{city}: sadetutka – sataako seuraavan 2 tunnin aikana?",
+    "nowcast.metaTitle_noradar": "{city}: sadeennuste – sataako seuraavan 2 tunnin aikana?",
     "nowcast.metaDesc": "Sadetutka ja minuuttitason sadeennuste kohteelle {city}, {country}: sataako nyt, milloin sade alkaa ja loppuu, huippuvoimakkuus ja tunnittainen sateen todennäköisyys.",
     "nowcast.metaDesc_noradar": "Minuuttitason sadeennuste kohteelle {city}, {country}: sataako nyt, milloin sade alkaa ja loppuu, huippuvoimakkuus ja tunnittainen sateen todennäköisyys.",
     "nowcast.h1": "Sadetutka – {city}, {country}",

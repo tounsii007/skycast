@@ -29,10 +29,14 @@ describe("rain-nowcast titles promise a radar only where one is shown", () => {
   });
   it("fi", () => {
     expect(title("fi", HELSINKI, "Helsinki")).toMatch(/^Sadetutka – Helsinki/);
-    expect(title("fi", PARIS, "Pariisi")).toMatch(/^Pariisi: sadetutka/); // pre-radar fi wording, restored as it was
+    expect(title("fi", PARIS, "Pariisi")).toMatch(/^Pariisi: sadeennuste/); // no radar shown, so no "sadetutka" promise
     expect(h1("fi", HELSINKI, "Helsinki", "Suomi")).toBe("Sadetutka – Helsinki, Suomi");
     expect(h1("fi", PARIS, "Pariisi", "Ranska")).toBe("Sadeennuste – Pariisi, Ranska");
   });
+  it("never promises a radar (tutka) in a title without one, in Finnish", () => {
+    expect(title("fi", PARIS, "Pariisi").toLowerCase()).not.toContain("tutka");
+  });
+
   it("uses the clamp-recognised key suffix for the non-radar variants", () => {
     expect(nowcastTitleKey("metaTitle", true)).toBe("nowcast.metaTitle");
     expect(nowcastTitleKey("metaTitle", false)).toBe("nowcast.metaTitle_noradar");
