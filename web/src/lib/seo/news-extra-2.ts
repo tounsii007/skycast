@@ -16,7 +16,7 @@ export const NEWS_EXTRA_2_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.dust.label": "Saharastof boven Europa",
     "news.dust.lead": "De stoffigste grote stad van Europa is op dit moment {city}, met {value} µg/m³ woestijnstof. Dit is de live-ranglijst van het Saharastof in {count} Europese steden, elk uur bijgewerkt.",
     "news.dust.explainTitle": "Waar Saharastof vandaan komt",
-    "news.dust.explainBody": "Saharastof is fijn zand dat boven Noord-Afrika hoog de lucht in wordt gewerveld en door de wind naar het noorden wordt gedragen, waardoor de hemel soms melkachtig kleurt en er als „bloedregen\" een laagje op auto's achterblijft. Behalve de rommel verhoogt dik stof de fijnstofwaarden en kan het de ogen, luchtwegen en longen irriteren, vooral bij astma of allergieën. Op dagen met veel stof kunnen gevoelige groepen beter minder buiten zijn en het stof daarna van huid en oppervlakken spoelen.",
+    "news.dust.explainBody": "Saharastof is fijn zand dat boven Noord-Afrika hoog de lucht in wordt gewerveld en door de wind naar het noorden wordt gedragen, waardoor de hemel soms melkachtig kleurt en er als “bloedregen” een laagje op auto's achterblijft. Behalve de rommel verhoogt dik stof de fijnstofwaarden en kan het de ogen, luchtwegen en longen irriteren, vooral bij astma of allergieën. Op dagen met veel stof kunnen gevoelige groepen beter minder buiten zijn en het stof daarna van huid en oppervlakken spoelen.",
   },
   sv: {
     "news.aqi.metaTitle": "Luftkvalitet i Europa – live-AQI-ranking",
@@ -44,7 +44,7 @@ export const NEWS_EXTRA_2_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.dust.label": "Saharastøv over Europa",
     "news.dust.lead": "Europas mest støvede storby lige nu er {city} med {value} µg/m³ ørkenstøv. Her er live-ranglisten over saharastøvet i {count} europæiske byer, opdateret hver time.",
     "news.dust.explainTitle": "Hvor saharastøvet kommer fra",
-    "news.dust.explainBody": "Saharastøv er fint sand, der hvirvles højt op i luften over Nordafrika og bæres nordpå af vinden, så himlen nogle gange bliver mælket og efterlader en hinde på biler som „blodregn\". Ud over snavset hæver tæt støv partikelniveauerne og kan irritere øjne, luftveje og lunger, især ved astma eller allergi. På støvfyldte dage bør følsomme grupper opholde sig mindre udendørs og skylle støvet af hud og overflader bagefter.",
+    "news.dust.explainBody": "Saharastøv er fint sand, der hvirvles højt op i luften over Nordafrika og bæres nordpå af vinden, så himlen nogle gange bliver mælket og efterlader en hinde på biler som „blodregn“. Ud over snavset hæver tæt støv partikelniveauerne og kan irritere øjne, luftveje og lunger, især ved astma eller allergi. På støvfyldte dage bør følsomme grupper opholde sig mindre udendørs og skylle støvet af hud og overflader bagefter.",
   },
   nb: {
     "news.aqi.metaTitle": "Luftkvalitet i Europa – live-AQI-rangering",

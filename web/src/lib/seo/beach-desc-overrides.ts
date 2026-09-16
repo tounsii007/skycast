@@ -21983,7 +21983,7 @@ const OVERRIDES: Record<string, DescMap> = {
     da: "På Timor-Lestes nordkyst er {name} hovedstadens 'hvide sand'-strand, en rolig palmekranset bugt under en Kristusstatue på bakketoppen.",
     nb: "På Timor-Lestes nordkyst er {name} hovedstadens 'hvitsand'-strand, en rolig palmekranset bukt under en Kristus-statue på åstoppen.",
     sv: "På Timor-Lestes nordkust är {name} huvudstadens 'vitsands'-strand, en lugn palmkantad vik under en Kristusstaty på kullens topp.",
-    is: "Á norðurströnd Tímor-Leste er {name} „hvítasands\"-strönd höfuðborgarinnar, kyrrlát pálmavaxin vík undir Kristslíkneski á hæðartoppi.",
+    is: "Á norðurströnd Tímor-Leste er {name} „hvítasands“-strönd höfuðborgarinnar, kyrrlát pálmavaxin vík undir Kristslíkneski á hæðartoppi.",
     fi: "Timor-Lesten pohjoisrannikolla {name} on pääkaupungin ”valkohiekkaranta”, tyyni palmujen reunustama lahti kukkulalla kohoavan Kristus-patsaan alla.",
     et: "Timor-Leste põhjarannikul on {name} pealinna „valge liiva“ rand, vaikne palmidega ääristatud laht künkal kõrguva Kristuse kuju all.",
     pl: "Na północnym wybrzeżu Timoru Wschodniego {name} to stołeczna plaża „białego piasku”, spokojna, obsadzona palmami zatoka pod wzgórzem z posągiem Chrystusa.",

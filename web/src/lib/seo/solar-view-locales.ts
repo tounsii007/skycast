@@ -586,11 +586,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Kolik elektřiny dnes moje solární panely vyrobí?",
-        "a": "Stránka ukazuje dnešní očekávaný výnos jako kWh na kWp instalovaného výkonu – standardní údaj „měrného výnosu\". Vynásobte jej velikostí své instalace (např. střecha 6 kWp) pro odhad svých kWh. Je modelován z ozáření v reálném čase pro optimálně orientovanou pevnou instalaci při typickém výkonnostním poměru, berte jej tedy jako dobře podložený odhad, nikoli odečet z elektroměru."
+        "a": "Stránka ukazuje dnešní očekávaný výnos jako kWh na kWp instalovaného výkonu – standardní údaj „měrného výnosu“. Vynásobte jej velikostí své instalace (např. střecha 6 kWp) pro odhad svých kWh. Je modelován z ozáření v reálném čase pro optimálně orientovanou pevnou instalaci při typickém výkonnostním poměru, berte jej tedy jako dobře podložený odhad, nikoli odečet z elektroměru."
       },
       {
         "q": "Co je index jasné oblohy a ztráta oblačností?",
-        "a": "Index jasné oblohy porovnává skutečné ozáření s tím, co by ve stejném okamžiku dodala zcela jasná obloha. „Ztráta oblačností\" je jeho odvrácená strana v měřítku dne: procento potenciálního výnosu, které oblačnost odebírá. Nízká ztráta oblačností znamená silný solární den."
+        "a": "Index jasné oblohy porovnává skutečné ozáření s tím, co by ve stejném okamžiku dodala zcela jasná obloha. „Ztráta oblačností“ je jeho odvrácená strana v měřítku dne: procento potenciálního výnosu, které oblačnost odebírá. Nízká ztráta oblačností znamená silný solární den."
       },
       {
         "q": "Kdy je dnes nejlepší čas využívat solární energii?",

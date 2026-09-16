@@ -254,6 +254,23 @@ describe("localisation typography", () => {
     expect(bad.slice(0, 12).join("\n")).toBe("");
   });
 
+  it("never closes a low opening quote with the typewriter mark", () => {
+    // The rule above only sees a WRONG PAIR — „…“ against „…”. It is blind to half a pair:
+    // „bloedregen\" opens correctly and then closes with the escaped ASCII quote, because the
+    // draft was written with straight quotes inside a double-quoted literal and only the
+    // opener got converted. Sixteen of these shipped (lv, is, bg, cs, hr, sl, nl, da) until
+    // v1.26.78, including „Kölle Alaaf\" in four event-copy files at once.
+    // Measured on the RAW segment: the escaped quote is exactly what valuesOnly() would cut at.
+    const bad: string[] = [];
+    for (const p of FILES) {
+      for (const [lang, text] of segments(p, readFileSync(p, "utf8"), false)) {
+        for (const m of text.matchAll(/„[^“”"\n]{1,60}\\"/gu))
+          bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")} wants ${QUOTE[lang] ?? "its own pair"}: ${m[0]}`);
+      }
+    }
+    expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
+  });
+
   it("keeps the space in front of the degree sign", () => {
     const bad: string[] = [];
     for (const p of FILES) {
