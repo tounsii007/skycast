@@ -99,7 +99,7 @@ function speedColor(s: number, lut: string[]): string {
 /**
  * Renders the temperature/cloud color field and the animated wind-particle flow
  * on a canvas glued to the MapLibre viewport. Precipitation is handled by the
- * map's RainViewer raster tiles, so this canvas hides for that layer.
+ * map's national-radar raster tiles, so this canvas hides for that layer.
  */
 export function WeatherCanvas({ map, layer, points, gridN, bounds, opacity, lightBase, isotherms }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);

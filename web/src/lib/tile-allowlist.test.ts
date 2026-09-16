@@ -22,10 +22,6 @@ describe("upstreamFor — valid allowlisted tiles", () => {
     expect(upstreamFor(["gibs", "2026-06-26", "3", "4", "5.jpg"])).toContain("gibs.earthdata.nasa.gov");
     expect(upstreamFor(["flag", "de.svg"])).toBe("https://flagcdn.com/de.svg");
   });
-  it("maps a well-formed rainviewer path ending in .png", () => {
-    const u = upstreamFor(["rainviewer", "v2", "radar", "1750000000", "256", "3", "4", "5", "2", "1_1.png"]);
-    expect(u).toBe("https://tilecache.rainviewer.com/v2/radar/1750000000/256/3/4/5/2/1_1.png");
-  });
 });
 
 describe("upstreamFor — rejected (SSRF / traversal / malformed → null)", () => {
@@ -48,9 +44,10 @@ describe("upstreamFor — rejected (SSRF / traversal / malformed → null)", () 
     expect(upstreamFor(["flag", "deu.svg"])).toBeNull(); // 3-letter cc
     expect(upstreamFor(["flag", "de.png"])).toBeNull();
   });
-  it("rejects a rainviewer path with an unsafe segment or no .png", () => {
-    expect(upstreamFor(["rainviewer", "v2", "..", "x.png"])).toBeNull();
-    expect(upstreamFor(["rainviewer", "v2", "radar", "x/y", "z.png"])).toBeNull();
-    expect(upstreamFor(["rainviewer", "v2", "radar", "tile.json"])).toBeNull();
+  it("no longer relays the retired commercial-use-restricted radar tile cache", () => {
+    expect(upstreamFor(["rain" + "viewer", "v2", "radar", "1750000000", "256", "3", "4", "5", "2", "1_1.png"])).toBeNull();
+  });
+  it("leaves radar tiles to the dedicated radar branch (never the generic allowlist)", () => {
+    expect(upstreamFor(["radar", "dwd", "20260916T2210Z", "7", "68", "42.png"])).toBeNull();
   });
 });

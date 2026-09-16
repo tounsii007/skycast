@@ -1,6 +1,10 @@
 "use client";
 // City-centred RAIN RADAR block for the rain-nowcast pages ("Regenradar Berlin", "sadetutka Tampere").
 //
+// Only rendered where a licence-safe national radar covers the city (lib/radar/coverage.ts resolves
+// the provider on the server: DWD, NOAA/NWS MRMS, ECCC/MSC, FMI). No provider → no block at all, and
+// the page keeps its non-radar title (see nowcastTitleKey).
+//
 // Performance contract (server response time and CWV are live problems):
 //  • The server renders only this light shell — heading, one sentence, a FIXED-HEIGHT frame and
 //    the attribution line. No data fetch, no maplibre on the server, nothing awaited.
@@ -13,10 +17,15 @@
 // no language table travels to the client.
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import type { CityRadarLabels } from "./CityRadarMapCanvas";
+import { RADAR_PROVIDERS, type RadarProviderId } from "@/lib/radar/providers";
 
 const RadarCanvas = lazy(() => import("./CityRadarMapCanvas"));
 
 export interface CityRadarMapProps {
+  /** Radar covering the city, resolved on the server; null renders nothing. */
+  provider: RadarProviderId | null;
+  /** Source note in the page language (radarAttribution). */
+  attribution: string;
   lat: number;
   lon: number;
   cityName: string;
@@ -31,7 +40,12 @@ export interface CityRadarMapProps {
 /** Reserved frame height — kept in one place so the placeholder and the map can never disagree. */
 export const RADAR_FRAME_CLASS = "relative h-[340px] overflow-hidden rounded-2xl sm:h-[420px]";
 
-export function CityRadarMap({ lat, lon, cityName, bcp, heading, intro, labels, dir }: CityRadarMapProps) {
+export function CityRadarMap(props: CityRadarMapProps) {
+  if (!props.provider) return null;
+  return <CityRadarMapShell {...props} provider={props.provider} />;
+}
+
+function CityRadarMapShell({ provider, attribution, lat, lon, cityName, bcp, heading, intro, labels, dir }: CityRadarMapProps & { provider: RadarProviderId }) {
   const frameRef = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
 
@@ -63,16 +77,18 @@ export function CityRadarMap({ lat, lon, cityName, bcp, heading, intro, labels, 
       <div ref={frameRef} className={RADAR_FRAME_CLASS} data-testid="city-radar-frame" style={{ background: "var(--color-bg-soft)" }}>
         {near && (
           <Suspense fallback={null}>
-            <RadarCanvas lat={lat} lon={lon} cityName={cityName} bcp={bcp} labels={labels} />
+            <RadarCanvas provider={provider} lat={lat} lon={lon} cityName={cityName} bcp={bcp} labels={labels} />
           </Suspense>
         )}
       </div>
       <p className="mt-2 text-[10px] leading-relaxed text-ink-dim">
-        Radar:{" "}
-        <a href="https://www.rainviewer.com/" target="_blank" rel="noopener nofollow" className="underline decoration-dotted underline-offset-2 hover:text-ink-soft">
-          RainViewer
-        </a>{" "}
-        · © OpenStreetMap, © CARTO
+        {/* Latin agency names stay a left-to-right island on RTL pages. */}
+        <bdi dir="ltr">
+          <a href={RADAR_PROVIDERS[provider].href} target="_blank" rel="noopener nofollow" className="underline decoration-dotted underline-offset-2 hover:text-ink-soft">
+            {attribution}
+          </a>{" "}
+          · © OpenStreetMap, © CARTO
+        </bdi>
       </p>
     </section>
   );

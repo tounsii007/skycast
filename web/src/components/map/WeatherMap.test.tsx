@@ -104,9 +104,8 @@ vi.mock("maplibre-gl", () => {
 });
 vi.mock("maplibre-gl/dist/maplibre-gl.css", () => ({}));
 
-vi.mock("@/lib/rainviewer", () => ({
-  getRainViewer: vi.fn().mockResolvedValue({ host: "", radar: [], satellite: [] }),
-  radarTileUrl: () => "",
+vi.mock("@/lib/radar/client", () => ({
+  fetchRadarFrames: vi.fn().mockResolvedValue([]),
 }));
 vi.mock("@/lib/open-meteo", () => ({
   getGridSample: vi.fn().mockResolvedValue([]),

@@ -6,7 +6,7 @@ import { cityDataRobotsLang } from "@/lib/seo/robots";
 import { getNowcastCached } from "@/lib/seo/nowcast-cached";
 import { hasNowcastData } from "@/lib/seo/data-quality";
 import { SITE_URL } from "@/lib/site";
-import { ps } from "@/lib/seo/i18n-seo-pages";
+import { nowcastRadarProvider, nowcastTitle } from "@/lib/seo/nowcast-title";
 import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { ogCityImage } from "@/lib/seo/og-url";
@@ -43,10 +43,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // The heading carries the region for same-name places (place-disambiguation.ts); the <title>
   // has to match it, or the SERP row stays as ambiguous as the page used to be.
   const cityTitle = cityLabelWithRegion(cityLoc, city, lang);
-  const title = ps(lang, "nowcast.metaTitle", { city: cityTitle });
+  // "Rain radar" wording only where the page really shows a radar (nowcast-title.ts).
+  const hasRadar = nowcastRadarProvider(city) != null;
+  const title = nowcastTitle(lang, "metaTitle", hasRadar, { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
-  const description = cityVerticalDescription("rain", lang, city, ps(lang, "nowcast.metaDesc", { city: cityLoc, country: countryLoc }));
+  const description = cityVerticalDescription("rain", lang, city, nowcastTitle(lang, "metaDesc", hasRadar, { city: cityLoc, country: countryLoc }));
   const path = cityPath(city).replace("/weather/", "/rain-nowcast/");
   const canonical = `${SITE_URL}/${lang}${path}`;
   const data = await getNowcastCached(city.lat, city.lon);

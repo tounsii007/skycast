@@ -31,6 +31,8 @@ import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { CityRadarMap } from "@/components/seo/CityRadarMap";
+import { radarAttribution } from "@/lib/radar/providers";
+import { nowcastRadarProvider, nowcastTitleKey } from "@/lib/seo/nowcast-title";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { nowcastSiteParagraph } from "@/lib/seo/nowcast-site-facts";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
@@ -77,8 +79,15 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
 
   // City-centred radar: a light client shell whose map chunk loads only near the viewport (see
   // CityRadarMap). Independent of the Open-Meteo series, so it also stands on the "unavailable" page.
-  const radar = (
+  // Only where a licence-safe national radar covers the city — and only then do the title, H1 and
+  // description say "rain radar" (nowcast-title.ts).
+  const radarProvider = nowcastRadarProvider(city);
+  const hasRadar = radarProvider != null;
+  const tk = (field: "metaTitle" | "metaDesc" | "h1") => nowcastTitleKey(field, hasRadar).slice("nowcast.".length);
+  const radar = radarProvider && (
     <CityRadarMap
+      provider={radarProvider.id}
+      attribution={radarAttribution(radarProvider.id, lang)}
       lat={city.lat}
       lon={city.lon}
       cityName={cityName}
@@ -109,9 +118,9 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
   if (!data || !hasNowcastData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p("h1", { city: cityLabel, country })}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p(tk("h1"), { city: cityLabel, country })}</h1>
         <p className="mt-3 text-sm text-ink-dim">{p("unavailable")}</p>
-        <div className="mt-5">{radar}</div>
+        {radar && <div className="mt-5">{radar}</div>}
       </div>
     );
   }
@@ -181,10 +190,10 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
       { name: p("breadcrumb"), url: path },
     ]),
     placeLd(city, prefix, placeLabels(city, lang)),
-    path ? webPageLd({ path, name: p("h1", { city: cityLabel, country }), description: p("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
+    path ? webPageLd({ path, name: p(tk("h1"), { city: cityLabel, country }), description: p(tk("metaDesc"), { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
     path ? datasetLd({
-      name: p("metaTitle", { city: cityLabel }),
-      description: p("metaDesc", { city: cityName, country }),
+      name: p(tk("metaTitle"), { city: cityLabel }),
+      description: p(tk("metaDesc"), { city: cityName, country }),
       path,
       variables: dsVars(lang, ["Precipitation (mm/15 min)", "Rain intensity", "Rain start / stop time", "Hourly rain probability (%)"]),
       dateModified: updatedIso,
@@ -269,7 +278,7 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
         <span className="text-ink-soft">{p("breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="nowcast" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      <ViewHero view="nowcast" eyebrow={p("breadcrumb")} title={p(tk("h1"), { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
 
       {/* ── Big status tile: is it raining NOW? ─────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>

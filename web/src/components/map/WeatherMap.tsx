@@ -14,7 +14,11 @@ import {
   type GridPoint,
   type PointNow,
 } from "@/lib/open-meteo";
-import { getRainViewer, radarTileUrl, type RainViewerData } from "@/lib/rainviewer";
+import { RADAR_PROVIDERS, RADAR_PROVIDER_IDS, radarAttribution, type RadarProviderId } from "@/lib/radar/providers";
+import { fetchRadarFrames } from "@/lib/radar/client";
+import { buildRadarTimeline, radarProviderInView, type RadarSlot } from "@/lib/radar/timeline";
+import { radarProviderIdFor } from "@/lib/radar/coverage";
+import { RADAR_MIN_ZOOM } from "@/lib/radar/tile-request";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useGeolocate } from "@/lib/use-geolocate";
@@ -261,7 +265,6 @@ export function WeatherMap() {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
   const markerRef = useRef<Marker | null>(null);
-  const rvRef = useRef<RainViewerData | null>(null);
   const sampleRef = useRef<() => void>(() => {});
   const refreshRef = useRef<() => void>(() => {});
   const repositionRef = useRef<() => void>(() => {});
@@ -296,12 +299,16 @@ export function WeatherMap() {
     return true;
   });
 
-  // Radar overlay state.
-  const [rv, setRv] = useState<RainViewerData | null>(null);
+  // Radar overlay state: one shared timeline over the licence-safe national composites
+  // (DWD, NOAA/NWS MRMS, ECCC/MSC, FMI — lib/radar). Outside their coverage there is no radar layer;
+  // the other overlays are unaffected.
+  const [radar, setRadar] = useState<RadarSlot[] | null>(null);
+  // The composite the legend describes (the one under the view centre / in view), or null.
+  const [radarFocus, setRadarFocus] = useState<RadarProviderId | null>(null);
   const [frame, setFrame] = useState(0);
   const [playing, setPlaying] = useState(() => !prefersReducedMotion());
   // Playback speed (1×/2×/4×) and whether the loop wraps at the end or stops on the
-  // newest nowcast frame. Premium radar-player controls (Windy/Ventusky feel).
+  // newest frame. Premium radar-player controls (Windy/Ventusky feel).
   const [speed, setSpeed] = useState<1 | 2 | 4>(1);
   const [loop, setLoop] = useState(true);
   const [opacity] = useState(0.78);
@@ -360,9 +367,10 @@ export function WeatherMap() {
   const baseSeqRef = useRef<number>(0);
   const baseFadeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Radar double-buffer bookkeeping.
-  const radarFrontRef = useRef<0 | 1>(0);
-  const radarFrameRef = useRef<[number, number]>([-1, -1]);
+  // Radar double-buffer bookkeeping, per provider: which buffer is in front, and which frame
+  // time each buffer currently holds.
+  const radarFrontRef = useRef<Partial<Record<RadarProviderId, 0 | 1>>>({});
+  const radarFrameRef = useRef<Partial<Record<RadarProviderId, [number, number]>>>({});
 
   // City pill + place-label DOM refs (positioned imperatively each map move).
   // `pill` ranks markers in the overlap pass: weather pills always win over plain
@@ -463,10 +471,19 @@ export function WeatherMap() {
       map.on("zoomstart", () => setZooming(true));
       map.on("zoomend", () => setZooming(false));
 
+      const updateRadarFocus = () => {
+        const c = map.getCenter();
+        const b = map.getBounds();
+        setRadarFocus(
+          radarProviderInView({ lat: c.lat, lon: c.lng }, { west: b.getWest(), south: b.getSouth(), east: b.getEast(), north: b.getNorth() }, radarProviderIdFor),
+        );
+      };
+
       map.on("load", () => {
         if (disposed) return;
         map.resize();
         setZoom(map.getZoom());
+        updateRadarFocus();
         setReady(true);
       });
 
@@ -477,6 +494,7 @@ export function WeatherMap() {
           const m = mapRef.current;
           if (!m) return;
           setZoom(m.getZoom());
+          updateRadarFocus();
           sampleRef.current();
           refreshRef.current();
           computeLabelsRef.current();
@@ -577,18 +595,22 @@ export function WeatherMap() {
     window.history.replaceState(null, "", window.location.pathname + (qs ? `?${qs}` : ""));
   }, [basemap, overlay, showCities]);
 
-  /* ---- fetch radar frames (retried via rvReload) ---- */
+  /* ---- fetch radar frames of every provider (retried via rvReload) ---- */
+  // Four small same-origin JSON lists (cached 60 s server-side). One failing service only drops
+  // its own composite; the toast appears only when none answers.
   useEffect(() => {
     const ctrl = new AbortController();
-    getRainViewer(ctrl.signal)
-      .then((d) => {
-        rvRef.current = d;
-        setRv(d);
-        setFrame(Math.max(0, d.radar.length - 4));
-      })
-      .catch((e) => {
-        if ((e as { name?: string })?.name !== "AbortError") setRvError(true);
-      });
+    Promise.allSettled(RADAR_PROVIDER_IDS.map((id) => fetchRadarFrames(id, ctrl.signal))).then((results) => {
+      if (ctrl.signal.aborted) return;
+      const lists = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
+      const slots = buildRadarTimeline(lists);
+      if (!slots.length) {
+        setRvError(true);
+        return;
+      }
+      setRadar(slots);
+      setFrame(slots.length - 1);
+    });
     return () => ctrl.abort();
   }, [rvReload]);
 
@@ -620,36 +642,47 @@ export function WeatherMap() {
     pendingZoomRef.current = null;
   }, [place, ready]);
 
-  /* ---- build the two double-buffered radar raster layers once data is ready ---- */
+  /* ---- build two double-buffered radar raster layers PER provider once data is ready ---- */
+  // Each source is fenced to its composite's box (MapLibre never requests a tile outside it) and
+  // capped at the provider's native depth; its attribution shows while it is on screen.
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !ready || !rv) return;
-    radarFrontRef.current = 0;
-    radarFrameRef.current = [-1, -1];
-    RADAR_BUFFERS.forEach((b) => {
-      const sid = `radar-${b}`;
-      if (!map.getSource(sid)) {
-        map.addSource(sid, {
-          type: "raster",
-          tiles: [radarTileUrl(rv.host, rv.radar[0]?.path ?? "")],
-          tileSize: 256,
-          maxzoom: 7,
-        });
-      }
-      if (!map.getLayer(`radar-l-${b}`)) {
-        map.addLayer(
-          {
-            id: `radar-l-${b}`,
+    if (!map || !ready || !radar) return;
+    radarFrontRef.current = {};
+    radarFrameRef.current = {};
+    for (const id of RADAR_PROVIDER_IDS) {
+      const first = radar.find((sl) => sl.frames[id])?.frames[id];
+      if (!first) continue;
+      const meta = RADAR_PROVIDERS[id];
+      RADAR_BUFFERS.forEach((b) => {
+        const sid = `radar-${id}-${b}`;
+        if (!map.getSource(sid)) {
+          map.addSource(sid, {
             type: "raster",
-            source: sid,
-            layout: { visibility: "none" },
-            paint: { "raster-opacity": 0, "raster-opacity-transition": { duration: 220 } },
-          },
-          map.getLayer("labels") ? "labels" : undefined,
-        );
-      }
-    });
-  }, [ready, rv]);
+            tiles: [first.tiles],
+            tileSize: 256,
+            minzoom: RADAR_MIN_ZOOM,
+            maxzoom: meta.maxZoom,
+            bounds: [...meta.bounds],
+            attribution: radarAttribution(id, code),
+          });
+        }
+        if (!map.getLayer(`radar-l-${id}-${b}`)) {
+          map.addLayer(
+            {
+              id: `radar-l-${id}-${b}`,
+              type: "raster",
+              source: sid,
+              layout: { visibility: "none" },
+              paint: { "raster-opacity": 0, "raster-opacity-transition": { duration: 220 } },
+            },
+            map.getLayer("labels") ? "labels" : undefined,
+          );
+        }
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, radar]);
 
   /* ---- sampler for temp / clouds / wind fields ---- */
   useEffect(() => {
@@ -687,9 +720,11 @@ export function WeatherMap() {
     const map = mapRef.current;
     if (!map) return;
     if (ready) {
-      RADAR_BUFFERS.forEach(
-        (b) => map.getLayer(`radar-l-${b}`) && map.setLayoutProperty(`radar-l-${b}`, "visibility", "none"),
-      );
+      for (const id of RADAR_PROVIDER_IDS) {
+        RADAR_BUFFERS.forEach(
+          (b) => map.getLayer(`radar-l-${id}-${b}`) && map.setLayoutProperty(`radar-l-${id}-${b}`, "visibility", "none"),
+        );
+      }
     }
     if (overlay !== "precip" && overlay !== "none") sampleRef.current();
     else {
@@ -710,34 +745,50 @@ export function WeatherMap() {
     return () => window.clearTimeout(id);
   }, [sampleError, overlay]);
 
-  /* ---- active radar frame (double-buffered cross-fade) ---- */
+  /* ---- active radar frame (double-buffered cross-fade, per provider) ---- */
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !ready || overlay !== "precip" || !rv) return;
-    const f = rv.radar[frame];
-    const backIdx = (radarFrontRef.current ^ 1) as 0 | 1;
-    const backB = RADAR_BUFFERS[backIdx];
-    const frontB = RADAR_BUFFERS[radarFrontRef.current];
-    const backLayer = `radar-l-${backB}`;
-    const frontLayer = `radar-l-${frontB}`;
-    if (!f || !map.getLayer(backLayer) || !map.getLayer(frontLayer)) return;
-    if (radarFrameRef.current[backIdx] !== frame) {
-      const src = map.getSource(`radar-${backB}`) as { setTiles?: (t: string[]) => void } | undefined;
-      src?.setTiles?.([radarTileUrl(rv.host, f.path)]);
-      radarFrameRef.current[backIdx] = frame;
+    if (!map || !ready || overlay !== "precip" || !radar) return;
+    const slot = radar[frame];
+    if (!slot) return;
+    for (const id of RADAR_PROVIDER_IDS) {
+      const front = radarFrontRef.current[id] ?? 0;
+      const back = (front ^ 1) as 0 | 1;
+      const held = (radarFrameRef.current[id] ??= [-1, -1]);
+      const backLayer = `radar-l-${id}-${RADAR_BUFFERS[back]}`;
+      const frontLayer = `radar-l-${id}-${RADAR_BUFFERS[front]}`;
+      if (!map.getLayer(backLayer) || !map.getLayer(frontLayer)) continue;
+      const f = slot.frames[id];
+      if (!f) {
+        // This service has no recent frame for this step: show nothing rather than a stale image.
+        map.setPaintProperty(backLayer, "raster-opacity", 0);
+        map.setPaintProperty(frontLayer, "raster-opacity", 0);
+        continue;
+      }
+      map.setLayoutProperty(backLayer, "visibility", "visible");
+      map.setLayoutProperty(frontLayer, "visibility", "visible");
+      if (held[front] === f.time) {
+        // Same frame as the step before (slower service) — keep it, no reload.
+        map.setPaintProperty(frontLayer, "raster-opacity", PRECIP_OPACITY);
+        continue;
+      }
+      if (held[back] !== f.time) {
+        const src = map.getSource(`radar-${id}-${RADAR_BUFFERS[back]}`) as { setTiles?: (t: string[]) => void } | undefined;
+        src?.setTiles?.([f.tiles]);
+        held[back] = f.time;
+      }
+      map.setPaintProperty(backLayer, "raster-opacity", PRECIP_OPACITY);
+      map.setPaintProperty(frontLayer, "raster-opacity", 0);
+      radarFrontRef.current[id] = back;
     }
-    map.setLayoutProperty(backLayer, "visibility", "visible");
-    map.setPaintProperty(backLayer, "raster-opacity", PRECIP_OPACITY);
-    map.setPaintProperty(frontLayer, "raster-opacity", 0);
-    radarFrontRef.current = backIdx;
-  }, [frame, overlay, ready, rv]);
+  }, [frame, overlay, ready, radar]);
 
   /* ---- animation loop ---- */
   useEffect(() => {
-    if (!playing || overlay !== "precip" || !rv || rv.radar.length === 0) return;
+    if (!playing || overlay !== "precip" || !radar || radar.length === 0) return;
     if (prefersReducedMotion()) return;
     let id: ReturnType<typeof setInterval> | undefined;
-    const last = rv.radar.length - 1;
+    const last = radar.length - 1;
     const tick = () =>
       setFrame((f) => {
         if (f >= last) {
@@ -764,7 +815,7 @@ export function WeatherMap() {
       stop();
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [playing, overlay, rv, speed, loop]);
+  }, [playing, overlay, radar, speed, loop]);
 
   /* ---- city pills data refresh ---- */
   useEffect(() => {
@@ -970,13 +1021,14 @@ export function WeatherMap() {
   const spdU = spd;
   const tempU = units === "imperial" ? "°F" : "°C";
 
-  const activeFrame = rv?.radar[frame];
-  const frameTime = activeFrame ? fmtClock(activeFrame.time) : "";
-  const spanStart = rv?.radar.length ? fmtClock(rv.radar[0].time) : "";
-  const spanEnd = rv?.radar.length ? fmtClock(rv.radar[rv.radar.length - 1].time) : "";
-  // "Live" = the newest real observation: the last past frame (everything after it
-  // is nowcast/forecast). Used by the Live button + its lit-when-current state.
-  const liveFrame = rv ? Math.max(0, rv.radar.filter((f) => f.kind === "past").length - 1) : 0;
+  const activeFrame = radar?.[frame];
+  const slotClock = (ms: number) => fmtClock(Math.round(ms / 1000));
+  const frameTime = activeFrame ? slotClock(activeFrame.time) : "";
+  const spanStart = radar?.length ? slotClock(radar[0].time) : "";
+  const spanEnd = radar?.length ? slotClock(radar[radar.length - 1].time) : "";
+  // "Live" = the newest real observation (every frame is observed; the services' forecast steps
+  // are never listed). Used by the Live button + its lit-when-current state.
+  const liveFrame = radar ? Math.max(0, radar.length - 1) : 0;
   const atLive = !!activeFrame && frame === liveFrame;
   const jumpToLive = () => {
     setFrame(liveFrame);
@@ -989,7 +1041,15 @@ export function WeatherMap() {
   const mapLabel = `${t("nav.map")} — ${place.name} — ${activeBasemapLabel} — ${activeOverlayLabel} — ${zoomLabel}`;
 
   const legendFor = {
-    precip: { title: t("map.legPrecip"), unit: "mm/h", stops: ["#3fb6ff", "#39e0d0", "#7ee06a", "#ffd24c", "#ff5d6c", "#b69cff"], ticks: [0.2, 1, 5, 25].map((v) => fmtNum(v, tag, { maximumFractionDigits: 1 })) },
+    // The ramp of the composite in view, exactly as its tiles paint it; no composite in view → no legend.
+    precip: radarFocus
+      ? {
+          title: t("map.legPrecip"),
+          unit: RADAR_PROVIDERS[radarFocus].legendUnit,
+          stops: [...RADAR_PROVIDERS[radarFocus].legend],
+          ticks: RADAR_PROVIDERS[radarFocus].legendTicks.map((v) => fmtNum(v, tag, { maximumFractionDigits: 2 })),
+        }
+      : null,
     clouds: { title: t("map.legClouds"), unit: "%", stops: ["#0b1020", "#3a4a6a", "#8aa0c0", "#e2ecff"], ticks: [0, 50, 100].map((v) => fmtNum(v, tag)) },
     temp: { title: t("map.layerTemp"), unit: tempU, stops: tempLegendStops.map((s) => `${s.hex} ${s.pos}%`), ticks: [-30, -20, -10, 0, 10, 20, 30, 40, 50].map((c) => fmtTemp(c, units, true, tag)), wide: true },
     wind: { title: t("map.legWind"), unit: spdU, stops: ["#78beff", "#78e6c8", "#ffd24c", "#ff5d6c"], ticks: [0, 20, 40, 60].map((k) => fmtSpeed(k, units, tag)) },
@@ -1239,14 +1299,14 @@ export function WeatherMap() {
       </div>
 
       {/* Legend (top-right) — only for weather overlays */}
-      {overlay !== "none" && (
+      {overlay !== "none" && !(overlay === "precip" && !legendFor.precip) && (
         <motion.div
           key={overlay}
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.22, ease: "easeOut" }}
           className="absolute end-3 top-[4.25rem] z-10 max-w-[52%] rounded-2xl glass px-2.5 py-1.5 text-[10px] text-ink-soft md:end-4 md:top-4 md:max-w-none md:px-3 md:py-2 md:text-xs">
-          {overlay === "precip" && <Legend {...legendFor.precip} anchors={[t("map.scLight"), t("map.scHeavy")]} />}
+          {overlay === "precip" && legendFor.precip && <Legend {...legendFor.precip} anchors={[t("map.scLight"), t("map.scHeavy")]} />}
           {overlay === "clouds" && <Legend {...legendFor.clouds} />}
           {overlay === "temp" && <Legend {...legendFor.temp} />}
           {overlay === "wind" && <Legend {...legendFor.wind} />}
@@ -1333,7 +1393,7 @@ export function WeatherMap() {
 
       {/* Radar timeline (precip) — sits ABOVE the basemap swatch row, and always stops
           short of the right-side nav cluster (it used to run under it from sm up). */}
-      {overlay === "precip" && rv && rv.radar.length > 0 && (
+      {overlay === "precip" && radar && radar.length > 0 && (
         <div className="absolute start-3 end-[3.75rem] bottom-3 z-10 flex items-center gap-1.5 rounded-2xl glass-strong px-2 py-1.5 md:start-4 md:end-20 md:gap-3 md:px-3 md:py-2.5">
           <button onClick={() => setPlaying((p) => !p)} aria-label={playing ? t("map.pauseRadar") : t("map.playRadar")} title={playing ? t("map.pauseRadar") : t("map.playRadar")} className="grid size-8 shrink-0 place-items-center rounded-xl bg-brand/20 text-brand transition hover:bg-brand/30 active:scale-95 md:size-9">
             {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
@@ -1353,7 +1413,7 @@ export function WeatherMap() {
             <input
               type="range"
               min={0}
-              max={rv.radar.length - 1}
+              max={radar.length - 1}
               value={frame}
               onChange={(e) => { setPlaying(false); setFrame(Number(e.target.value)); }}
               aria-label={t("map.radarTime")}
@@ -1385,8 +1445,8 @@ export function WeatherMap() {
           >
             {speed}×
           </button>
-          <span className={`hidden shrink-0 rounded-lg px-2 py-1 font-mono text-xs sm:inline ${activeFrame?.kind === "nowcast" ? "bg-accent/20 text-accent" : "bg-veil-strong text-ink-soft"}`}>
-            {activeFrame?.kind === "nowcast" ? "+" : ""}{frameTime}
+          <span className="hidden shrink-0 rounded-lg bg-veil-strong px-2 py-1 font-mono text-xs text-ink-soft sm:inline">
+            {frameTime}
           </span>
         </div>
       )}

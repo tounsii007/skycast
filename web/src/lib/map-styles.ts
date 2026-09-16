@@ -45,8 +45,8 @@ export interface Basemap {
 const carto = (layer: string): string[] => [`/api/tiles/carto/${layer}/{z}/{x}/{y}.png`];
 const esri = (service: string): string[] => [`/api/tiles/arcgis/${service}/{z}/{y}/{x}`];
 
-const ATTR_ESRI = "Tiles © Esri · Data: Open-Meteo · Radar: RainViewer";
-const ATTR_CARTO = "© OpenStreetMap, © CARTO · Data: Open-Meteo · Radar: RainViewer";
+const ATTR_ESRI = "Tiles © Esri · Data: Open-Meteo";
+const ATTR_CARTO = "© OpenStreetMap, © CARTO · Data: Open-Meteo";
 const ATTR_NASA = "Satellite: NASA EOSDIS GIBS · Data: Open-Meteo";
 
 /**

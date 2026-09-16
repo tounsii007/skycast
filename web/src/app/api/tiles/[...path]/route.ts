@@ -9,14 +9,17 @@
 //   /api/tiles/carto/<layer>/<z>/<x>/<y>.png[@2x]  → *.basemaps.cartocdn.com
 //   /api/tiles/arcgis/<z>/<y>/<x>                  → server.arcgisonline.com
 //   /api/tiles/gibs/<date>/<z>/<y>/<x>.jpg         → gibs.earthdata.nasa.gov
-//   /api/tiles/rainviewer/<rest...>               → tilecache.rainviewer.com
+//   /api/tiles/radar/<provider>/<time>/<z>/<x>/<y>.png → national radar WMS (lib/radar/providers.ts)
 //   /api/tiles/flag/<cc>.svg                       → flagcdn.com (country flags)
 
 import { withApiCounter } from "@/lib/api-stats";
 import { BACKEND } from "../../_upstream";
 import { upstreamFor } from "@/lib/tile-allowlist";
+import { parseRadarTilePath } from "@/lib/radar/tile-request";
+import { stripCoverageMask } from "@/lib/radar/tile-mask";
+import { RADAR_UA } from "@/lib/radar/frames-server";
 
-// Cache hard: a tile for a given path never changes (rainviewer paths are
+// Cache hard: a tile for a given path never changes (radar paths are
 // timestamped, carto/arcgis/gibs are spatially fixed).
 const TILE_CACHE = "public, max-age=86400, s-maxage=86400, immutable";
 // Country flags are TRULY immutable (the image at /flag/<cc>.svg never changes) and are
@@ -50,6 +53,7 @@ async function __GET(
 ): Promise<Response> {
   const { path } = await ctx.params;
   const parts = Array.isArray(path) ? path : [path];
+  if (parts[0] === "radar") return radarTile(parts.slice(1));
   const upstream = upstreamFor(parts);
   if (!upstream) {
     return new Response("not_found", { status: 404, headers: { "cache-control": "no-store" } });
@@ -72,8 +76,8 @@ async function __GET(
     try {
       const r = await fetch(fetchUrl, {
         signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
-        // A couple of upstreams (notably RainViewer/jsDelivr-style CDNs) are picky
-        // about a missing/odd UA; send a stable identifying one.
+        // A couple of upstreams (jsDelivr-style CDNs) are picky about a missing/odd
+        // UA; send a stable identifying one.
         headers: { "user-agent": "weathervio-suite (open-source weather app)" },
       });
       if (r.ok && r.body) {
@@ -110,6 +114,40 @@ async function __GET(
       "content-type": res.headers.get("content-type") ?? "image/png",
       "cache-control": isFlag ? FLAG_CACHE : TILE_CACHE,
     },
+  });
+}
+
+// Radar frames from the national services (DWD, NOAA/NWS, ECCC, FMI) — licence-safe replacements
+// for the former commercial-use-restricted source. Validated against the registry (provider, time
+// window/step, zoom, tile inside the radar box) and fetched straight from the service's WMS: the
+// Java tile streamer's host allow-list is for basemaps, and its circuit breaker is shared with
+// Open-Meteo. The grey no-coverage mask is removed. Time-stamped URL → immutable; nginx's
+// tiles_cache keeps upstream load at one GetMap per tile URL (MSC policy: no bulk retrieval, no
+// no-cache headers).
+async function radarTile(parts: string[]): Promise<Response> {
+  const t = parseRadarTilePath(parts);
+  if (!t) return new Response("not_found", { status: 404, headers: { "cache-control": "no-store" } });
+  try {
+    const r = await fetch(t.upstream, {
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+      headers: { "user-agent": RADAR_UA, accept: "image/png" },
+      cache: "no-store",
+    });
+    const type = r.headers.get("content-type") ?? "";
+    // WMS errors come back as 200 + XML ServiceException — only a PNG is a tile.
+    if (r.ok && type.startsWith("image/png")) {
+      let body: Buffer = Buffer.from(await r.arrayBuffer());
+      if (t.provider.maskRgba) body = await stripCoverageMask(body, t.provider.maskRgba);
+      return new Response(new Uint8Array(body), { status: 200, headers: { "content-type": "image/png", "cache-control": TILE_CACHE } });
+    }
+  } catch {
+    /* fall through to the transparent tile */
+  }
+  // Upstream error/timeout: a transparent tile keeps MapLibre quiet, but only for a minute so a
+  // transient failure is never frozen into the edge cache as "no rain".
+  return new Response(new Uint8Array(TRANSPARENT_PNG), {
+    status: 200,
+    headers: { "content-type": "image/png", "cache-control": "public, max-age=60, s-maxage=60", "x-radar-fallback": "1" },
   });
 }
 

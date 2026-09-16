@@ -90,7 +90,7 @@ describe("Kartenkacheln haengen nicht am Seitenbudget", () => {
   });
 
   it("sie werden an der Kante gecacht und bei einem Ausfall des Fremddienstes ALT ausgeliefert", () => {
-    // Das ist der Teil, der die 84 gemessenen 504er nimmt: antwortet RainViewer nicht, bekommt der
+    // Das ist der Teil, der die 84 gemessenen 504er nimmt: antwortet der Radar- oder Kartendienst nicht, bekommt der
     // Besucher die gespeicherte Kachel statt eines grauen Lochs.
     const body = tiles().body;
     expect(body).toContain("proxy_cache tiles_cache");

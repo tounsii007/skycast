@@ -22,17 +22,11 @@ vi.mock("maplibre-gl", () => {
   }
   return { default: { Map: FakeMap, Marker: FakeMarker } };
 });
-vi.mock("@/lib/rainviewer", () => ({
-  getRainViewer: vi.fn(async () => ({
-    host: "/api/tiles/rainviewer",
-    radar: [
-      { time: 1789586400, path: "/v2/radar/a", kind: "past" },
-      { time: 1789587000, path: "/v2/radar/b", kind: "past" },
-    ],
-    satellite: [],
-  })),
-  radarTileUrl: (h: string, p: string) => `${h}${p}`,
-}));
+const fetchRadarFrames = vi.fn(async (provider: string) => [
+  { provider, time: 1789586400000, tiles: `/api/tiles/radar/${provider}/20260916T2200Z/{z}/{x}/{y}.png` },
+  { provider, time: 1789587000000, tiles: `/api/tiles/radar/${provider}/20260916T2210Z/{z}/{x}/{y}.png` },
+]);
+vi.mock("@/lib/radar/client", () => ({ fetchRadarFrames: (p: string) => fetchRadarFrames(p) }));
 
 import CityRadarMapCanvas from "./CityRadarMapCanvas";
 
@@ -51,8 +45,9 @@ afterEach(() => {
 describe("CityRadarMapCanvas autoplay", () => {
   it("does not autoplay under prefers-reduced-motion", async () => {
     stubReducedMotion(true);
-    render(<div><CityRadarMapCanvas lat={52.5} lon={13.4} cityName="Berlin" bcp="en-GB" labels={LABELS} /></div>);
+    render(<div><CityRadarMapCanvas provider="dwd" lat={52.5} lon={13.4} cityName="Berlin" bcp="en-GB" labels={LABELS} /></div>);
     const btn = await waitFor(() => screen.getByRole("button", { name: "Play" }));
+    expect(fetchRadarFrames).toHaveBeenCalledWith("dwd");
     expect(btn.getAttribute("aria-pressed")).toBe("false");
     // Rests on the newest observed frame.
     expect((screen.getByRole("slider", { name: "Time" }) as HTMLInputElement).value).toBe("1");
@@ -60,7 +55,7 @@ describe("CityRadarMapCanvas autoplay", () => {
 
   it("autoplays otherwise", async () => {
     stubReducedMotion(false);
-    render(<div><CityRadarMapCanvas lat={52.5} lon={13.4} cityName="Berlin" bcp="en-GB" labels={LABELS} /></div>);
+    render(<div><CityRadarMapCanvas provider="noaa" lat={41.88} lon={-87.63} cityName="Chicago" bcp="en-US" labels={LABELS} /></div>);
     const btn = await waitFor(() => screen.getByRole("button", { name: "Pause" }));
     expect(btn.getAttribute("aria-pressed")).toBe("true");
   });

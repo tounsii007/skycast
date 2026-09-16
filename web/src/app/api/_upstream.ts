@@ -1,5 +1,5 @@
 // Shared helpers for the same-origin DATA proxy routes (/api/forecast, /api/air,
-// /api/geocode, /api/brief, /api/marine, /api/grid, /api/revgeo, /api/radar,
+// /api/geocode, /api/brief, /api/marine, /api/grid, /api/revgeo,
 // /api/atlas). Every external data origin the browser used to hit directly is
 // now reached SERVER-SIDE through these routes, so the page CSP collapses to
 // 'self'. Each route validates/clamps its inputs, forwards an upstream timeout,
@@ -60,15 +60,14 @@ export const OM = BACKEND
       climate: "https://climate-api.open-meteo.com/v1/climate",
     };
 
-// Radar tile index (RainViewer) — also routed through the backend passthrough when
-// WEATHERVIO_BACKEND_ORIGIN is set, so no provider is hit directly.
+// Radar frames are not proxied from here: /api/radar reads the national services' WMS
+// capabilities itself (lib/radar/frames-server.ts).
 //
 // There is deliberately NO reverse-geocode constant here any more. BigDataCloud's keyless
 // endpoint is client-only and our server IP is banned from it, so every server-side call answers
 // 400; the backend's /ext/revgeo passthrough inherits that. Reverse geocoding is local now —
 // import `localReverseGeocode` from lib/revgeo-local.ts instead. A URL constant sitting here is
 // how the SSR path went on calling the banned endpoint long after the route itself was fixed.
-export const RADAR = BACKEND ? `${BACKEND}/api/v1/ext/radar` : "https://api.rainviewer.com/public/weather-maps.json";
 export const ATLAS = BACKEND ? `${BACKEND}/api/v1/ext/atlas` : "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
 
 /** Route an allow-listed external JSON URL (the keyless IP-geo providers and the national

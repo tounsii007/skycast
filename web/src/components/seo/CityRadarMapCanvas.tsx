@@ -3,16 +3,18 @@
 // maplibre-gl and its stylesheet — is only ever reached through the lazy import in CityRadarMap,
 // after the block has scrolled near the viewport. Nothing here runs on the server.
 //
-// Frames: RainViewer's public index via the same-origin /api/radar proxy, tiles via
-// /api/tiles/rainviewer. Since 01.01.2026 the free API serves only the past ~2 h (13 frames, 10 min
-// apart), no nowcast frames, only the "Universal Blue" colour scheme and native tiles up to z7 —
-// the source is capped at maxzoom 7 so deeper zooms overzoom instead of requesting tiles that do
-// not exist. Nowcast frames are still shown if the index ever carries them again.
+// Frames: the OBSERVED frames of the last ~2 h of the national radar covering the city (DWD, NOAA/NWS
+// MRMS, ECCC/MSC or FMI — lib/radar/providers.ts), listed by the same-origin /api/radar?provider=…
+// and streamed as WMS tiles through /api/tiles/radar/<provider>/<time>/{z}/{x}/{y}.png. The sources
+// are capped at the provider's maxZoom (1-km composites) and its radar box, so deeper zooms overzoom
+// and MapLibre never asks for a tile outside the composite.
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Map as MLMap, RasterTileSource, StyleSpecification } from "maplibre-gl";
 import { Pause, Play } from "lucide-react";
-import { getRainViewer, radarTileUrl, type RainViewerData } from "@/lib/rainviewer";
+import { RADAR_PROVIDERS, type RadarProviderId } from "@/lib/radar/providers";
+import { RADAR_MIN_ZOOM } from "@/lib/radar/tile-request";
+import { fetchRadarFrames, type RadarFrame } from "@/lib/radar/client";
 
 export interface CityRadarLabels {
   play: string;
@@ -26,6 +28,7 @@ export interface CityRadarLabels {
 }
 
 interface Props {
+  provider: RadarProviderId;
   lat: number;
   lon: number;
   cityName: string;
@@ -33,17 +36,10 @@ interface Props {
   labels: CityRadarLabels;
 }
 
-/** RainViewer's only remaining free scheme (2 = Universal Blue); older ids render the same tiles. */
-const RADAR_COLOR = 2;
-/** Native RainViewer tile depth on the free API. */
-const RADAR_MAX_ZOOM = 7;
 const BUFFERS = ["a", "b"] as const;
 const FRAME_MS = 700;
 const HOLD_LAST_MS = 1800;
 const RADAR_OPACITY = 0.85;
-
-/** The Universal Blue ramp as the tiles actually paint it (sampled 16.09.2026). */
-export const RADAR_LEGEND_STOPS = ["#88ddee", "#00a3e0", "#005588", "#ffee00", "#ffaa00", "#ff4400"];
 
 export function prefersReducedMotion(): boolean {
   return typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -70,13 +66,14 @@ function initialStyle(t: Theme): StyleSpecification {
   };
 }
 
-export default function CityRadarMapCanvas({ lat, lon, cityName, bcp, labels }: Props) {
+export default function CityRadarMapCanvas({ provider, lat, lon, cityName, bcp, labels }: Props) {
+  const meta = RADAR_PROVIDERS[provider];
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
   const frontRef = useRef<0 | 1>(0);
   const loadedRef = useRef<[number, number]>([-1, -1]);
   const [ready, setReady] = useState(false);
-  const [rv, setRv] = useState<RainViewerData | null>(null);
+  const [frames, setFrames] = useState<RadarFrame[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [frame, setFrame] = useState(0);
   // No autoplay under prefers-reduced-motion: the newest frame rests until the reader presses play.
@@ -141,31 +138,32 @@ export default function CityRadarMapCanvas({ lat, lon, cityName, bcp, labels }: 
   /* ---- frame index ---- */
   useEffect(() => {
     const ctrl = new AbortController();
-    getRainViewer(ctrl.signal)
-      .then((d) => {
-        if (d.radar.length === 0) return setFailed(true);
-        setRv(d);
-        // Rest on the newest OBSERVED frame (not a nowcast one) until the loop starts.
-        const lastPast = d.radar.map((f) => f.kind).lastIndexOf("past");
-        setFrame(lastPast >= 0 ? lastPast : d.radar.length - 1);
+    fetchRadarFrames(provider, ctrl.signal)
+      .then((list) => {
+        if (list.length === 0) return setFailed(true);
+        setFrames(list);
+        // Rest on the newest observation until the loop starts (every listed frame is observed).
+        setFrame(list.length - 1);
       })
       .catch((e) => {
         if ((e as { name?: string })?.name !== "AbortError") setFailed(true);
       });
     return () => ctrl.abort();
-  }, []);
+  }, [provider]);
 
   /* ---- two raster buffers, inserted below the place labels ---- */
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !ready || !rv) return;
+    if (!map || !ready || !frames) return;
     for (const b of BUFFERS) {
       if (!map.getSource(`radar-${b}`)) {
         map.addSource(`radar-${b}`, {
           type: "raster",
-          tiles: [radarTileUrl(rv.host, rv.radar[0].path, RADAR_COLOR)],
+          tiles: [frames[0].tiles],
           tileSize: 256,
-          maxzoom: RADAR_MAX_ZOOM,
+          minzoom: RADAR_MIN_ZOOM,
+          maxzoom: meta.maxZoom,
+          bounds: [...meta.bounds],
         });
       }
       if (!map.getLayer(`radar-l-${b}`)) {
@@ -175,25 +173,25 @@ export default function CityRadarMapCanvas({ lat, lon, cityName, bcp, labels }: 
         );
       }
     }
-  }, [ready, rv]);
+  }, [ready, frames, meta]);
 
   /* ---- show the active frame: load it into the back buffer, then cross-fade ---- */
   useEffect(() => {
     const map = mapRef.current;
-    const f = rv?.radar[frame];
-    if (!map || !ready || !rv || !f) return;
+    const f = frames?.[frame];
+    if (!map || !ready || !frames || !f) return;
     const back = (frontRef.current ^ 1) as 0 | 1;
     const backLayer = `radar-l-${BUFFERS[back]}`;
     const frontLayer = `radar-l-${BUFFERS[frontRef.current]}`;
     if (!map.getLayer(backLayer) || !map.getLayer(frontLayer)) return;
     if (loadedRef.current[back] !== frame) {
-      (map.getSource(`radar-${BUFFERS[back]}`) as RasterTileSource | undefined)?.setTiles([radarTileUrl(rv.host, f.path, RADAR_COLOR)]);
+      (map.getSource(`radar-${BUFFERS[back]}`) as RasterTileSource | undefined)?.setTiles([f.tiles]);
       loadedRef.current[back] = frame;
     }
     map.setPaintProperty(backLayer, "raster-opacity", RADAR_OPACITY);
     map.setPaintProperty(frontLayer, "raster-opacity", 0);
     frontRef.current = back;
-  }, [frame, ready, rv]);
+  }, [frame, ready, frames]);
 
   /* ---- loop: pauses in a hidden tab, holds briefly on the newest frame ---- */
   const frameRef = useRef(frame);
@@ -201,9 +199,9 @@ export default function CityRadarMapCanvas({ lat, lon, cityName, bcp, labels }: 
     frameRef.current = frame;
   }, [frame]);
   useEffect(() => {
-    if (!playing || !rv || rv.radar.length < 2) return;
+    if (!playing || !frames || frames.length < 2) return;
     let id: ReturnType<typeof setTimeout> | undefined;
-    const last = rv.radar.length - 1;
+    const last = frames.length - 1;
     const schedule = (ms: number) => {
       id = setTimeout(() => {
         if (document.hidden) return schedule(FRAME_MS);
@@ -215,11 +213,11 @@ export default function CityRadarMapCanvas({ lat, lon, cityName, bcp, labels }: 
     };
     schedule(FRAME_MS);
     return () => clearTimeout(id);
-  }, [playing, rv]);
+  }, [playing, frames]);
 
   const clock = useMemo(() => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }), [bcp]);
-  const current = rv?.radar[frame];
-  const stamp = current ? labels.updated.replace("{time}", clock.format(new Date(current.time * 1000))) : "";
+  const current = frames?.[frame];
+  const stamp = current ? labels.updated.replace("{time}", clock.format(new Date(current.time))) : "";
 
   return (
     <div className="absolute inset-0">
@@ -232,7 +230,7 @@ export default function CityRadarMapCanvas({ lat, lon, cityName, bcp, labels }: 
 
       {/* Legend — the colour ramp reads left to right in every script. */}
       <div dir="ltr" className="pointer-events-none absolute end-2 top-2 rounded-xl bg-bg/80 px-2.5 py-1.5 text-[10px] text-ink-soft shadow backdrop-blur-sm">
-        <div aria-hidden className="h-1.5 w-24 rounded-full" style={{ background: `linear-gradient(90deg, ${RADAR_LEGEND_STOPS.join(",")})` }} />
+        <div aria-hidden className="h-1.5 w-24 rounded-full" style={{ background: `linear-gradient(90deg, ${meta.legend.join(",")})` }} />
         <div className="mt-0.5 flex w-24 justify-between">
           <span>{labels.legendLight}</span>
           <span>{labels.legendHeavy}</span>
@@ -241,7 +239,7 @@ export default function CityRadarMapCanvas({ lat, lon, cityName, bcp, labels }: 
 
       {failed ? (
         <div className="absolute inset-x-2 bottom-2 rounded-xl bg-bg/85 px-3 py-2 text-[12px] text-ink-soft backdrop-blur-sm">{labels.unavailable}</div>
-      ) : rv && rv.radar.length > 0 ? (
+      ) : frames && frames.length > 0 ? (
         <div className="absolute inset-x-2 bottom-2 flex items-center gap-2 rounded-xl bg-bg/85 px-2 py-1.5 shadow backdrop-blur-sm">
           <button
             type="button"
@@ -256,7 +254,7 @@ export default function CityRadarMapCanvas({ lat, lon, cityName, bcp, labels }: 
             type="range"
             dir="ltr"
             min={0}
-            max={rv.radar.length - 1}
+            max={frames.length - 1}
             step={1}
             value={frame}
             aria-label={labels.timeline}

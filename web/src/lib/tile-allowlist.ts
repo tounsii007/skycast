@@ -87,20 +87,6 @@ export function upstreamFor(parts: string[]): string | null {
     return `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/${date}/GoogleMapsCompatible_Level9/${z}/${y}/${x}.jpg`;
   }
 
-  if (provider === "rainviewer") {
-    // rainviewer/<rest...> — RainViewer's own opaque path. Validate that every
-    // segment is a safe token and that it ends in .png so this can't be coerced
-    // into fetching an arbitrary upstream resource.
-    if (rest.length < 3) return null;
-    for (const seg of rest) {
-      // Reject "."/".." and any embedded ".." so a token can't path-traverse out of
-      // the tile namespace (e.g. v2/../secret) even within the fixed rainviewer host.
-      if (seg === "." || seg.includes("..") || !/^[A-Za-z0-9_.-]+$/.test(seg)) return null;
-    }
-    if (!rest[rest.length - 1].endsWith(".png")) return null;
-    return `https://tilecache.rainviewer.com/${rest.join("/")}`;
-  }
-
   if (provider === "flag") {
     // flag/<cc>.svg → flagcdn country flag
     if (rest.length !== 1) return null;
