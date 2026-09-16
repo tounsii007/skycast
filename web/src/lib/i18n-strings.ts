@@ -495,7 +495,7 @@ export const STRINGS: Record<string, Dict> = {
     "conf.high": "Hoge betrouwbaarheid",
     "conf.medium": "Matige betrouwbaarheid",
     "conf.low": "Lage betrouwbaarheid",
-    "conf.modelAgreement": "Modelovereenkomst",
+    "conf.modelAgreement": "Modelvergelijking",
     "search.placeholder": "Zoek een stad, dorp of plaats…",
     "search.h1": "Weer zoeken",
     "search.intro": "Vind het live weer en de 16-daagse voorspelling voor elke stad ter wereld.",

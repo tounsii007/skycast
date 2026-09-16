@@ -1641,7 +1641,7 @@ const Map<String, Map<String, String>> _strings = {
     'conf.high': 'Hoge betrouwbaarheid',
     'conf.medium': 'Matige betrouwbaarheid',
     'conf.low': 'Lage betrouwbaarheid',
-    'conf.modelAgreement': 'Modelovereenkomst',
+    'conf.modelAgreement': 'Modelvergelijking',
     'set.addWidget': 'Weerwidget toevoegen',
     'widget.addManual': 'Voeg toe via het widgetmenu.',
     'sec.officialWarnings': 'Officiële waarschuwingen',
