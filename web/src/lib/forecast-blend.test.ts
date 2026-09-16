@@ -1,12 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { blendForecastBody, FORECAST_MODELS } from "./forecast-blend";
+import { blendForecastBody, currentVarsFromBlend, FORECAST_MODELS } from "./forecast-blend";
+import { BRIEF_CURRENT_VARS, FORECAST_CURRENT_VARS, FORECAST_HOURLY_VARS } from "./open-meteo-fields";
 
 // Server-side multi-model blend: collapses per-model suffixed keys into base keys
 // (mean for continuous, consensus for codes, first for deterministic), transparently
 // so downstream mappers see normal base keys.
 
 describe("blendForecastBody", () => {
-  it("collapses per-model current scalars to their mean", () => {
+  // Open-Meteo does not suffix `current` (checked 16.09.2026). Should it ever, its own per-model
+  // values for "now" are collapsed like any other block — over the blend read from the hourly series.
+  it("collapses per-model current scalars to their mean, should Open-Meteo ever send them", () => {
     const body = blendForecastBody({
       current: {
         time: "2026-06-29T09:00",
@@ -14,6 +17,7 @@ describe("blendForecastBody", () => {
         temperature_2m_ecmwf_ifs025: 12,
         temperature_2m_icon_seamless: 14,
       },
+      hourly: { time: ["2026-06-29T09:00"], temperature_2m_ecmwf_ifs025: [20], temperature_2m_icon_seamless: [22] },
     }) as { current: Record<string, unknown> };
     expect(body.current.temperature_2m).toBe(12);
     expect(body.current.time).toBe("2026-06-29T09:00"); // shared key untouched
@@ -130,9 +134,11 @@ describe("blendForecastBody", () => {
     expect(body.current.temperature_2m_spread).toBe(1.1); // 18.6 − 17.5, not 1.1000000000000014
     expect(body.current.precipitation_spread).toBe(1.5);
     expect(body.current.spread_models).toEqual(["ecmwf_ifs025", "icon_seamless", "gfs_seamless", "gem_seamless"]);
-    // The current values themselves stay as Open-Meteo sent them; the hourly series still collapse,
-    // best_match included.
-    expect(body.current.temperature_2m).toBe(17.8);
+    // The current temperature comes from the same hours: a quarter of the way from the 12:00 blend
+    // (18.06) to 13:00 (17.56) — not best_match's 17.8. The hourly series still collapse, best_match
+    // included.
+    expect(body.current.temperature_2m).toBeCloseTo(17.935, 3);
+    expect(body.current.precipitation).toBe(0.4); // a 15-minute sum, delivered as it is
     expect(body.hourly.temperature_2m_best_match).toBeUndefined();
     expect((body.hourly.temperature_2m as number[])[1]).toBeCloseTo(18.06, 2);
     // Spreads describe the current hour only — none are written into the series.
@@ -214,6 +220,143 @@ describe("blendForecastBody", () => {
     };
     expect(brief.current.temperature_2m).toBe(10);
     expect(brief.current.temperature_2m_spread).toBeUndefined();
+  });
+
+  // `current` is best_match alone. On 16.09.2026 at 13:00 it gave Munich 26.2 °C while the five models
+  // averaged 24.4 °C for that hour and 25.0 °C for the day's high, so the city page wrote "26 °C …
+  // today between 14 and 25 °C". A live Munich response of that hour, cut to two hours and the day.
+  const MODELS = ["best_match", "ecmwf_ifs025", "icon_seamless", "gfs_seamless", "gem_seamless"];
+  /** The per-model keys of one variable, from one row per model in MODELS order. */
+  const perModel = (base: string, rows: Array<Array<number | null>>) =>
+    Object.fromEntries(MODELS.map((m, k) => [`${base}_${m}`, rows[k]]));
+  const munich = () => ({
+    current: {
+      time: "2026-09-16T13:00",
+      interval: 900,
+      temperature_2m: 26.2,
+      relative_humidity_2m: 48,
+      apparent_temperature: 25.7,
+      is_day: 1,
+      precipitation: 0,
+      weather_code: 3,
+      cloud_cover: 100,
+      pressure_msl: 1012.9,
+      wind_speed_10m: 13.8,
+      wind_direction_10m: 277,
+      wind_gusts_10m: 32,
+    },
+    hourly: {
+      time: ["2026-09-16T13:00", "2026-09-16T14:00"],
+      ...perModel("temperature_2m", [[26.2, 24.9], [21.3, 20], [26.2, 24.9], [22.9, 23.7], [25.5, 25.3]]),
+      ...perModel("relative_humidity_2m", [[48, 52], [76, 83], [48, 52], [58, 58], [51, 53]]),
+      ...perModel("apparent_temperature", [[25.7, 24.2], [22, 20.5], [25.7, 24.2], [22.3, 23.7], [25.4, 25.2]]),
+      ...perModel("precipitation", [[0, 0], [1, 1], [0, 0], [0, 0.1], [0, 0]]),
+      ...perModel("weather_code", [[3, 3], [55, 55], [3, 3], [3, 51], [0, 0]]),
+      ...perModel("cloud_cover", [[100, 84], [95, 98], [100, 84], [100, 98], [12, 8]]),
+      ...perModel("pressure_msl", [[1012.9, 1013.2], [1013.7, 1013.9], [1012.9, 1013.2], [1012.9, 1012.5], [1013.2, 1012.8]]),
+      ...perModel("wind_speed_10m", [[13.8, 15], [12.2, 14.1], [13.8, 15], [13.2, 13.2], [14, 14]]),
+      ...perModel("wind_direction_10m", [[277, 305], [270, 276], [277, 305], [296, 305], [298, 312]]),
+      ...perModel("wind_gusts_10m", [[32, 37.1], [28.4, 31.7], [32, 37.1], [19.1, 18], [24.1, 21.2]]),
+      ...perModel("is_day", [[1, 1], [1, 1], [1, 1], [1, 1], [1, 1]]),
+    },
+    daily: {
+      time: ["2026-09-16"],
+      ...perModel("temperature_2m_max", [[26.2], [23.2], [26.2], [23.7], [25.5]]),
+      ...perModel("temperature_2m_min", [[14.6], [14.5], [14.6], [12.2], [13.3]]),
+    },
+  });
+
+  it("takes the current values from the blend of the current hour, not from best_match alone", () => {
+    const body = blendForecastBody(munich()) as { current: Record<string, number>; daily: Record<string, number[]> };
+    expect(body.current.temperature_2m).toBeCloseTo(24.42, 2);
+    expect(body.current.apparent_temperature).toBeCloseTo(24.22, 2);
+    expect(body.current.relative_humidity_2m).toBeCloseTo(56.2, 2);
+    expect(body.current.wind_speed_10m).toBeCloseTo(13.4, 2);
+    expect(body.current.wind_gusts_10m).toBeCloseTo(27.12, 2);
+    expect(body.current.wind_direction_10m).toBeCloseTo(283.58, 2);
+    expect(body.current.pressure_msl).toBeCloseTo(1013.12, 2);
+    expect(body.current.cloud_cover).toBeCloseTo(81.4, 2);
+    // As the page prints it: "24 °C … today between 14 and 25 °C" — "now" inside its own day again.
+    const printed = [body.daily.temperature_2m_min[0], body.current.temperature_2m, body.daily.temperature_2m_max[0]].map(Math.round);
+    expect(printed).toEqual([14, 24, 25]);
+  });
+
+  it("keeps precipitation (a 15-minute sum in current, an hourly sum in the series), is_day and the time", () => {
+    const body = blendForecastBody(munich()) as { current: Record<string, unknown> };
+    expect(body.current.precipitation).toBe(0); // not ECMWF's 1 mm of the hour, averaged to 0.2
+    expect(body.current.is_day).toBe(1);
+    expect(body.current.time).toBe("2026-09-16T13:00");
+    expect(body.current.interval).toBe(900);
+  });
+
+  it("moves the value toward the next hour by the minutes past, a bearing the short way round", () => {
+    const at = (time: string) =>
+      (
+        blendForecastBody({
+          current: { time, temperature_2m: 99, wind_direction_10m: 99 },
+          hourly: {
+            time: ["2026-09-16T12:00", "2026-09-16T13:00"],
+            temperature_2m_ecmwf_ifs025: [10, 14],
+            temperature_2m_icon_seamless: [12, 16],
+            wind_direction_10m_ecmwf_ifs025: [340, 20],
+            wind_direction_10m_icon_seamless: [0, 20],
+          },
+        }) as { current: Record<string, number> }
+      ).current;
+    expect(at("2026-09-16T12:00").temperature_2m).toBe(11);
+    expect(at("2026-09-16T12:15").temperature_2m).toBe(12);
+    expect(at("2026-09-16T12:45").temperature_2m).toBe(14);
+    // 350° at 12:00 (the circular mean of 340° and 0°), 20° at 13:00: half past is 5°, not 185°.
+    expect(at("2026-09-16T12:30").wind_direction_10m).toBeCloseTo(5, 5);
+    expect(at("2026-09-16T13:00").wind_direction_10m).toBeCloseTo(20, 5);
+  });
+
+  it("keeps the delivered value where the blend has none, and the hour itself where the next is missing", () => {
+    const body = blendForecastBody({
+      current: { time: "2026-09-16T23:30", temperature_2m: 9, cloud_cover: 40, pressure_msl: 1010 },
+      hourly: {
+        time: ["2026-09-16T23:00"], // the end of the series
+        temperature_2m_ecmwf_ifs025: [11],
+        temperature_2m_icon_seamless: [13],
+        cloud_cover_ecmwf_ifs025: [null],
+        cloud_cover_icon_seamless: [null],
+      },
+    }) as { current: Record<string, number> };
+    expect(body.current.temperature_2m).toBe(12); // 23:00 as it is: no next hour to move toward
+    expect(body.current.cloud_cover).toBe(40); // no model had a value for the hour
+    expect(body.current.pressure_msl).toBe(1010); // no per-model series at all
+
+    // current.time outside the series: no value borrowed from another hour.
+    const offRange = blendForecastBody({
+      current: { time: "2026-09-17T00:15", temperature_2m: 9 },
+      hourly: { time: ["2026-09-16T23:00"], temperature_2m_ecmwf_ifs025: [10], temperature_2m_icon_seamless: [12] },
+    }) as { current: Record<string, number> };
+    expect(offRange.current.temperature_2m).toBe(9);
+  });
+
+  it("leaves current as delivered when the hourly series are not per model (MET Norway, one model)", () => {
+    const input = {
+      current: { time: "2026-09-16T12:15", temperature_2m: 17.8, relative_humidity_2m: 70 },
+      hourly: { time: ["2026-09-16T12:00", "2026-09-16T13:00"], temperature_2m: [17, 19], relative_humidity_2m: [60, 80] },
+    };
+    expect(blendForecastBody(structuredClone(input))).toEqual(input);
+  });
+
+  it("names the current values it blends, and the requests carry an hourly series for each", () => {
+    const cityPage = currentVarsFromBlend(FORECAST_CURRENT_VARS).split(",");
+    expect(cityPage).toEqual([
+      "temperature_2m",
+      "relative_humidity_2m",
+      "apparent_temperature",
+      "cloud_cover",
+      "pressure_msl",
+      "wind_speed_10m",
+      "wind_direction_10m",
+      "wind_gusts_10m",
+    ]);
+    // A series missing from the city-page request would silently leave that value at best_match.
+    for (const v of cityPage) expect(FORECAST_HOURLY_VARS.split(","), v).toContain(v);
+    expect(currentVarsFromBlend(BRIEF_CURRENT_VARS)).toBe("temperature_2m,apparent_temperature,wind_speed_10m,relative_humidity_2m,cloud_cover");
   });
 
   it("collapses minutely_15 per-model precip (for the nowcast blend)", () => {

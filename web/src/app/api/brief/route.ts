@@ -24,10 +24,14 @@ import {
 import { fetchMetNoForecast } from "../_metno";
 import { guardPaidRoute } from "@/lib/paid-guard";
 import { BRIEF_CURRENT_VARS, BRIEF_DAILY_VARS } from "@/lib/open-meteo-fields";
-import { blendForecastBody, FORECAST_MODELS } from "@/lib/forecast-blend";
+import { blendForecastBody, currentVarsFromBlend, FORECAST_MODELS } from "@/lib/forecast-blend";
 
 // Live weather → 15 min (see CACHE.WEATHER). met.no fallback responses below reuse it.
 const CACHE_CONTROL = CACHE.WEATHER;
+/** Open-Meteo sends `current` as best_match alone even with `&models=…`; its values are blended from
+ *  the hourly series at the current hour (lib/forecast-blend). The brief fetches those series for
+ *  two hours only — the hour now falls in and the next — and strips them from the response. */
+const BRIEF_HOURLY_VARS = currentVarsFromBlend(BRIEF_CURRENT_VARS);
 
 /** Result of the Open-Meteo leg: either a passthrough body, or a signal to fall
  *  back (transient failure), or a hard 429 we must surface verbatim. */
@@ -89,16 +93,20 @@ async function __GET(req: Request): Promise<Response> {
   const upstream =
     `${OM.forecast}?latitude=${lat}&longitude=${lon}` +
     `&current=${BRIEF_CURRENT_VARS}&daily=${BRIEF_DAILY_VARS}` +
+    `&hourly=${BRIEF_HOURLY_VARS}&forecast_hours=2` +
     `&models=${FORECAST_MODELS}` + // single-location brief → multi-model blend (cheap)
     `&timezone=auto&forecast_days=1`;
 
   // --- primary: Open-Meteo (unchanged success path) ---
   const om = await fetchOpenMeteo(upstream, req.signal);
   if (om.kind === "ok") {
-    // Collapse per-model keys → blended base keys (transparent to mapBrief).
+    // Collapse per-model keys → blended base keys (transparent to mapBrief), current values
+    // included; then drop the two hours fetched for that, so the response keeps its shape.
     let body = om.body;
     try {
-      body = JSON.stringify(blendForecastBody(JSON.parse(om.body)));
+      const parsed = blendForecastBody(JSON.parse(om.body)) as Record<string, unknown>;
+      delete parsed.hourly;
+      body = JSON.stringify(parsed);
     } catch {
       /* keep raw body */
     }

@@ -1,11 +1,11 @@
-// Server-side multi-model ENSEMBLE BLENDING for the /api/forecast proxy.
+// Server-side multi-model ENSEMBLE BLENDING for the forecast bodies of the city pages
+// (lib/forecast-server), /api/forecast and /api/brief.
 //
-// A single model (Open-Meteo best_match) is a commodity; the mean of several
-// independent global models (ECMWF/ICON/GFS/GEM) reliably beats any one of them.
-// We request `&models=…`, which returns every variable suffixed per model
-// (temperature_2m_ecmwf_ifs025, …). This collapses those per-model keys back into
-// the plain base key (temperature_2m), so EVERY downstream consumer — the client
-// mapper, assertForecastShape, the SEO loader — is untouched and sees blended values.
+// A single model (Open-Meteo best_match) is a commodity; the mean of several models
+// (best_match, ECMWF, ICON, GFS, GEM) usually beats any one of them. We request
+// `&models=…`, which returns every variable suffixed per model (temperature_2m_ecmwf_ifs025, …).
+// This collapses those per-model keys back into the plain base key (temperature_2m), so the
+// downstream consumers — the client mapper, assertForecastShape, the SEO loader — are untouched.
 //
 // Continuous variables → mean. Categorical weather_code → model CONSENSUS (mode).
 // Deterministic fields (is_day/sunrise/sunset) → first model (all models agree).
@@ -13,10 +13,12 @@
 // fallback) passes through unchanged.
 //
 // Open-Meteo suffixes per model ONLY in hourly/daily (and minutely_15). `current` comes back
-// unsuffixed even with `&models=…` — checked 16.09.2026: current carried time, interval,
-// temperature_2m, …, hourly temperature_2m_best_match, temperature_2m_ecmwf_ifs025, … So
-// the model spreads for "now" are read from the hourly series at the current hour; see
-// addCurrentHourSpreads.
+// unsuffixed even with `&models=…`, and its values are those of models=best_match alone —
+// checked 16.09.2026: Munich 26.3 °C / 12.6 km/h / 47 % with and without the other models, ECMWF
+// alone 21.7 / 11.5 / 73; New York and Tokyo likewise. Until then "now" was one model next to an
+// hourly strip and a day range from five. So both the model spreads for "now" and the current
+// values themselves are read from the per-model hourly series at the current hour; see
+// addCurrentHourSpreads and addCurrentFromBlend.
 
 export const FORECAST_MODELS = "best_match,ecmwf_ifs025,icon_seamless,gfs_seamless,gem_seamless";
 const MODELS = ["best_match", "ecmwf_ifs025", "icon_seamless", "gfs_seamless", "gem_seamless"];
@@ -28,6 +30,34 @@ const SPREAD_VARS = ["temperature_2m", "wind_speed_10m", "precipitation"];
  *  value for value, in North America the gfs_seamless run (48 % of 8,085 hours in 45 cities,
  *  16.09.2026). Counted twice, that model could never be set aside as the outlier (robustSpread). */
 const SPREAD_MODELS = ["ecmwf_ifs025", "icon_seamless", "gfs_seamless", "gem_seamless"];
+/** Current values taken from the blend of the hourly series at current.time instead of from the
+ *  unsuffixed `current` block (best_match alone). Measured 16.09.2026 over 8,040 hours in 45 cities:
+ *  best_match's rounded "now" lay outside the day range printed in the same sentence ("26 °C …
+ *  today between 14 and 25 °C", Munich that noon) in 4.8 % of the hours, and differed by 2° or more
+ *  from the first hour of the strip in 9.8 % — a single-model page would show 2.1 %; from the blend,
+ *  0 % and 1.4 %. Against 144 airport observations (METAR) the blend was also the closer "now":
+ *  temperature off by 0.95 °C on average against 1.12 °C, humidity and wind likewise.
+ *  Not taken from the blend: `precipitation` — in `current` it is the sum of the preceding
+ *  15 minutes, in the hourly series the sum of the hour (Tokyo 0.2 mm against 0.6 mm), not the same
+ *  quantity — and `is_day`, which the delivered block has exact to the quarter hour. */
+const CURRENT_FROM_BLEND = [
+  "temperature_2m",
+  "apparent_temperature",
+  "relative_humidity_2m",
+  "wind_speed_10m",
+  "wind_gusts_10m",
+  "wind_direction_10m",
+  "pressure_msl",
+  "cloud_cover",
+];
+/** The variables of a `current=` list that addCurrentFromBlend takes from the blend: the hourly
+ *  series a request needs so its current values are blended (/api/brief asks for exactly these). */
+export function currentVarsFromBlend(currentVars: string): string {
+  return currentVars
+    .split(",")
+    .filter((v) => CURRENT_FROM_BLEND.includes(v))
+    .join(",");
+}
 const CODE_VARS = new Set(["weather_code"]);
 const DETERMINISTIC = new Set(["is_day", "sunrise", "sunset"]);
 /** Bearing variables must use a CIRCULAR mean (averaging 350° and 10° is 0°, not 180°). */
@@ -150,6 +180,44 @@ function addCurrentHourSpreads(current: Record<string, unknown>, hourly: Record<
   if (used.size > 0) current.spread_models = SPREAD_MODELS.filter((m) => used.has(m));
 }
 
+/** The blend of `base` at hourly slot `i` from its per-model series; undefined where no model has a
+ *  value there, or where the body carries no per-model series for `base` at all. */
+function blendedAt(hourly: Record<string, unknown>, base: string, i: number): number | undefined {
+  const values = MODELS.map((model) => {
+    const series = hourly[`${base}_${model}`];
+    return Array.isArray(series) ? series[i] : undefined;
+  });
+  const v = blendValues(base, values);
+  return isNum(v) ? v : undefined;
+}
+
+/** A bearing interpolated the short way round: from 350° to 10°, halfway is 0°, not 180°. */
+function lerpBearing(a: number, b: number, f: number): number {
+  const turn = ((b - a + 540) % 360) - 180;
+  return (a + turn * f + 360) % 360;
+}
+
+/** Replace the current values in CURRENT_FROM_BLEND with the blend at current.time: the blended
+ *  hour current.time falls in, moved toward the next hour by the minutes past — as Open-Meteo's own
+ *  current value moves between two hours (Munich 13:45: 25.2 °C between 26.2 and 24.9). Where the
+ *  hour is missing or no model has a value, the delivered value stays: best_match is a degraded
+ *  "now", not a wrong one. Where only the next hour is missing (the end of a series — /api/brief
+ *  fetches two hours) the hour itself is used. Must run before the hourly per-model keys are
+ *  collapsed; a body without them (single model, MET Norway) keeps its current block as it is. */
+function addCurrentFromBlend(current: Record<string, unknown>, hourly: Record<string, unknown>): void {
+  const i = currentHourIndex(hourly.time, current.time);
+  if (i < 0) return;
+  const minutes = Number(String(current.time).slice(14, 16));
+  const f = minutes > 0 && minutes < 60 ? minutes / 60 : 0;
+  for (const base of CURRENT_FROM_BLEND) {
+    const here = blendedAt(hourly, base, i);
+    if (here === undefined) continue;
+    const next = f > 0 ? blendedAt(hourly, base, i + 1) : undefined;
+    current[base] =
+      next === undefined ? here : isDirection(base) ? lerpBearing(here, next, f) : here + (next - here) * f;
+  }
+}
+
 function collapseBlock(block: Record<string, unknown>): void {
   for (const [base, keys] of groupByBase(block)) {
     const series = keys.map((k) => block[k]);
@@ -193,11 +261,16 @@ export function blendForecastBody(body: unknown): unknown {
   const b = body as Record<string, unknown>;
   const block = (v: unknown) =>
     v && typeof v === "object" && !Array.isArray(v) ? (v as Record<string, unknown>) : null;
-  // The model spreads for the current hour → forecast confidence. Additive: consumers that don't
-  // read the *_spread keys are unaffected. Before the collapse, which deletes the per-model keys.
+  // The model spreads for the current hour → forecast confidence (additive: consumers that don't
+  // read the *_spread keys are unaffected), and the current values from the blend of that hour.
+  // Before the collapse, which deletes the per-model keys. Should Open-Meteo ever suffix `current`
+  // itself, collapsing it below puts its own per-model "now" over these.
   const current = block(b.current);
   const hourly = block(b.hourly);
-  if (current && hourly) addCurrentHourSpreads(current, hourly);
+  if (current && hourly) {
+    addCurrentHourSpreads(current, hourly);
+    addCurrentFromBlend(current, hourly);
+  }
   for (const blk of ["current", "hourly", "daily", "minutely_15"]) {
     const target = block(b[blk]);
     if (target) collapseBlock(target);

@@ -80,6 +80,41 @@ describe("GET /api/brief — Open-Meteo primary path", () => {
     expect(calledUrl).toContain(FORECAST_URL);
     expect(calledUrl).toContain("latitude=52.52");
     expect(calledUrl).toContain("forecast_days=1");
+    // The hour now falls in and the next, for the blended current values (lib/forecast-blend).
+    expect(calledUrl).toContain("&hourly=temperature_2m,apparent_temperature,wind_speed_10m,relative_humidity_2m,cloud_cover&forecast_hours=2");
+  });
+
+  // Open-Meteo's `current` is best_match alone even with `&models=…`. A live Munich response of
+  // 16.09.2026, 13:45: best_match 25.2 °C, the five models 24.7 °C at 13:00 and 23.94 °C at 14:00.
+  it("blends the current values from the hour now falls in, then drops the hours fetched for that", async () => {
+    const upstream = {
+      current: { time: "2026-09-16T13:45", interval: 900, temperature_2m: 25.2, weather_code: 3, is_day: 1 },
+      hourly: {
+        time: ["2026-09-16T13:00", "2026-09-16T14:00"],
+        temperature_2m_best_match: [26.2, 24.9],
+        temperature_2m_ecmwf_ifs025: [21.3, 20],
+        temperature_2m_icon_seamless: [26.2, 24.9],
+        temperature_2m_gfs_seamless: [24.3, 24.6],
+        temperature_2m_gem_seamless: [25.5, 25.3],
+      },
+      daily: {
+        time: ["2026-09-16"],
+        temperature_2m_max_best_match: [26.2],
+        temperature_2m_max_ecmwf_ifs025: [23.2],
+        temperature_2m_max_icon_seamless: [26.2],
+        temperature_2m_max_gfs_seamless: [24.6],
+        temperature_2m_max_gem_seamless: [25.5],
+      },
+    };
+    vi.stubGlobal("fetch", vi.fn(async () => upstreamJson(upstream)));
+
+    const res = await GET(get("lat=48.14&lon=11.58"));
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { current: Record<string, number>; daily: Record<string, number[]>; hourly?: unknown };
+    expect(body.current.temperature_2m).toBeCloseTo(24.13, 2); // three quarters of the way to 14:00, not 25.2
+    expect(body.current.weather_code).toBe(3);
+    expect(body.daily.temperature_2m_max[0]).toBeCloseTo(25.14, 2);
+    expect(body.hourly).toBeUndefined(); // the brief keeps its current + daily shape
   });
 
   it("returns 400 bad_coords for missing/invalid coordinates", async () => {
