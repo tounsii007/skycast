@@ -42,6 +42,16 @@ export const POPULAR_REGIONS: ReadonlyArray<{ id: string; cities: readonly Sugge
   { id: "dubai", cities: [["Dubai", "AE"]] },
 ];
 
+/** Lookup key for a suggestion in the server-resolved target map (compare-suggest-targets.ts). */
+export function suggestKey(name: string, countryCode: string): string {
+  return `${name}|${countryCode}`;
+}
+
+/** Every city the "Top comparisons" block can ever pick, for resolving their targets up front. */
+export function allPopularCities(): SuggestCity[] {
+  return POPULAR_REGIONS.flatMap((r) => r.cities);
+}
+
 /** How many pills the block renders; `.suggest-row-6` shows 3 / 4 / 5 / 6 of them by width. */
 export const POPULAR_COUNT = 6;
 

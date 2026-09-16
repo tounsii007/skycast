@@ -11,7 +11,7 @@ import { countryName, cityPath } from "@/lib/seo/place-format";
 import { viewPath, riverViewPath } from "@/lib/seo/view-path";
 import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { topCitiesOf } from "@/lib/db/seo";
-import { citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
+import { citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { localizedRiverName } from "@/lib/seo/flood-rivers";
 import { getFloodCached, getWarningsCached, getFloodMembersCached, getFloodDriversCached } from "@/lib/seo/air-cached";
@@ -139,7 +139,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
   // Only link siblings/cross-verticals that are indexable (50k gate); wider fetch keeps the
   // country strip full for small countries. Same predicate gates the same-city cross-vertical chips.
   const secondaryIndexable = citySecondaryIndexableLang(city, lang);
-  const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter(citySecondaryIndexable).slice(0, 12);
+  const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter((c) => citySecondaryIndexableLang(c, lang)).slice(0, 12);
   // Resolve each sibling's path here rather than in the JSX: viewPath composes the string in one
   // template literal, where cityPath(c).replace("/weather/", …) built a throwaway /weather/ string
   // per chip and then scanned it. Siblings without a publishable URL drop out of the row instead

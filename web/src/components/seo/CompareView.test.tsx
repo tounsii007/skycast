@@ -60,13 +60,29 @@ describe("CompareView — core content is server-rendered (crawlable)", () => {
   });
 
   it("renders crawlable suggested-comparison links (country cities) in static HTML", () => {
+    const html = renderToStaticMarkup(
+      <CompareView a={a} b={b} countryCities={[["Braga", "PT"], ["Faro", "PT"]]} suggestTargets={{ "Braga|PT": "braga-vs-lisbon" }} />,
+    );
+    // Suggested pairs are anchor links, not client-only buttons. The href goes through localePath,
+    // and /weather-compare is not one of the SEO_FAMILIES that carry their own prefix scheme — so
+    // it may take the active locale prefix; the assertion allows it rather than pinning one spelling.
+    expect(html).toMatch(/href="(\/[a-z]{2})?\/weather-compare\/braga-vs-lisbon"/);
+  });
+
+  // GSC 16.09.2026: 26 of 180 "Excluded by noindex" samples were pills of this block. They linked
+  // the country-scoped form (portugal_lisbon-vs-portugal_faro), which the page noindexes by design.
+  it("never links a country-scoped pair, and drops a suggestion without an indexed page", () => {
+    const html = renderToStaticMarkup(
+      <CompareView a={a} b={b} countryCities={[["Braga", "PT"], ["Faro", "PT"]]} suggestTargets={{ "Braga|PT": "braga-vs-lisbon" }} />,
+    );
+    const hrefs = [...html.matchAll(/href="([^"]*\/weather-compare\/[^"]*)"/g)].map((m) => m[1]);
+    for (const h of hrefs) expect(h, h).not.toMatch(/_[a-z0-9-]+-vs-|-vs-[a-z0-9-]+_/);
+    expect(hrefs.some((h) => h.includes("faro"))).toBe(false);
+  });
+
+  it("renders no suggestion block at all when the server resolved no indexed pair", () => {
     const html = renderToStaticMarkup(<CompareView a={a} b={b} countryCities={[["Braga", "PT"], ["Faro", "PT"]]} />);
-    // Suggested pairs are anchor links to /weather-compare/<token>-vs-<token>, not client-only
-    // buttons. The href goes through localePath, and /weather-compare is not one of the
-    // SEO_FAMILIES that carry their own prefix scheme — so it takes the active locale prefix
-    // ("/en/weather-compare/…" here). Both forms serve the page and consolidate onto the bare
-    // canonical, so the assertion allows the prefix rather than pinning one spelling.
-    expect(html).toMatch(/href="(\/[a-z]{2})?\/weather-compare\/[^"]*-vs-[^"]*"/);
+    expect(html).not.toMatch(/href="[^"]*\/weather-compare\/[^"]*-vs-[^"]*"/);
   });
 });
 

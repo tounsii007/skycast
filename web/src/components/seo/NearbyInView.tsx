@@ -6,7 +6,7 @@
 // straight into the SSR HTML at zero client cost. Copy comes from the 34-language nearby table.
 import Link from "next/link";
 import { nearbyCities } from "@/lib/db/seo";
-import { citySecondaryIndexable, SECONDARY_CITY_MIN_POP } from "@/lib/seo/robots";
+import { SECONDARY_CITY_MIN_POP, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { localizedCity } from "@/lib/place-i18n";
 import { Flag } from "@/components/ui/Flag";
 import { nearbyStrings } from "@/lib/seo/nearby-i18n";
@@ -26,7 +26,7 @@ export async function NearbyInView({
   lang,
   hrefFor,
   count = 8,
-  indexable = citySecondaryIndexable,
+  indexable = (c: City) => citySecondaryIndexableLang(c, lang),
 }: {
   city: City;
   lang: PageLang;

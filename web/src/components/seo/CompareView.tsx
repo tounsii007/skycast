@@ -32,7 +32,7 @@ import { CityPicker } from "@/components/seo/CityPicker";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { Flag } from "@/components/ui/Flag";
 import { HolidayCompareStrip } from "@/components/seo/HolidayCompareStrip";
-import { POPULAR_COUNT, pairSeed, popularPicks } from "@/lib/seo/compare-popular-suggest";
+import { POPULAR_COUNT, pairSeed, popularPicks, suggestKey } from "@/lib/seo/compare-popular-suggest";
 import type { HolidayComparePair } from "@/lib/seo/compare-pairs";
 import type { GeoPlace } from "@/lib/types";
 import { FaqList } from "@/components/seo/FaqList";
@@ -136,7 +136,7 @@ const SHARE_I18N: Record<string, { share: string; copied: string }> = {
 };
 
 export type CompareMonthly = { aTemp: (number | null)[]; aPrecip: (number | null)[]; bTemp: (number | null)[]; bPrecip: (number | null)[] };
-export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], holidayInitial = [], popularLabels = {}, monthly = null, prose = [] }: { a: CompareSide; b: CompareSide; countryCities?: Array<[string, string]>; lang?: string; holidayPool?: HolidayComparePair[]; holidayInitial?: HolidayComparePair[]; popularLabels?: Record<string, string>; monthly?: CompareMonthly | null; prose?: Array<string | null> }) {
+export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lang, holidayPool = [], holidayInitial = [], popularLabels = {}, monthly = null, prose = [] }: { a: CompareSide; b: CompareSide; countryCities?: Array<[string, string]>; suggestTargets?: Record<string, string>; lang?: string; holidayPool?: HolidayComparePair[]; holidayInitial?: HolidayComparePair[]; popularLabels?: Record<string, string>; monthly?: CompareMonthly | null; prose?: Array<string | null> }) {
   // On the /<lang>/ SEO twin a `lang` is forced so the comparison SSRs in that language
   // (labels, verdict, table, FAQ) — matching the localized metadata + JSON-LD — instead of
   // the client-locale default. `tstr(lang, …)` is the one language-explicit lookup that
@@ -536,10 +536,15 @@ export function CompareView({ a, b, countryCities = [], lang, holidayPool = [], 
           // side is exactly what produced the "/weather-compare/-vs-…" 500s.
           if (!tk || !aTok || tk === aTok || tk === bTok) return null;
           if (skipCountryDupes && countrySet.has(tk)) return null;
+          // Only a pair with an INDEXED page gets a pill, and it links that page's own slug. The
+          // country-scoped `${aTok}-vs-${tk}` form it used to build is noindex by construction, so
+          // every pill on every comparison page fed Googlebot a noindex URL (GSC, 16.09.2026).
+          const target = suggestTargets[suggestKey(name, cc)];
+          if (!target) return null;
           return (
             <Link
               key={`${name}-${cc}`}
-              href={localePath(`/weather-compare/${aTok}-vs-${tk}`, code)}
+              href={localePath(`/weather-compare/${target}`, code)}
               className="chip-icon"
             >
               <Flag code={cc} className="text-sm" />

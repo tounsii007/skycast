@@ -10,7 +10,7 @@ import { countryName, cityPath, countrySlug } from "@/lib/seo/place-format";
 import { tstr } from "@/lib/i18n-server";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { topCitiesOf } from "@/lib/db/seo";
-import { citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
+import { citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getSurfCached } from "@/lib/seo/surf-cached";
@@ -139,7 +139,7 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
   // Only link siblings/cross-verticals that are indexable (50k gate); wider fetch keeps the
   // country strip full for small countries. Same predicate gates the same-city cross-vertical chips.
   const secondaryIndexable = citySecondaryIndexableLang(city, lang);
-  const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter(citySecondaryIndexable).slice(0, 12);
+  const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter((c) => citySecondaryIndexableLang(c, lang)).slice(0, 12);
   const updatedIso = new Date().toISOString();
 
   const faqs = [

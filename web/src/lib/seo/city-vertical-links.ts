@@ -28,7 +28,7 @@ import { tstr } from "@/lib/i18n-server";
 import { cityPath } from "./place-format";
 import { viewCityTarget } from "./internal-links";
 import { viewPath, withLangPrefix } from "./view-path";
-import { citySecondaryIndexable, cityMicroNicheIndexable } from "./robots";
+import { citySecondaryIndexable, citySecondaryIndexableLang, cityMicroNicheIndexableLang } from "./robots";
 
 /** view key (as used by viewCityTarget + the "<key>.breadcrumb" label, translated in all 34
  *  languages) → which population gate its per-city page applies. Ordered most- to least-universal;
@@ -58,8 +58,8 @@ export interface CityVerticalLink {
  * emission stays in lockstep with the robots meta (never fanning Googlebot into the noindex tail).
  */
 export function cityVerticalLinks(city: City, lang: PageLang): CityVerticalLink[] {
-  const secondary = citySecondaryIndexable(city);
-  const micro = cityMicroNicheIndexable(city);
+  const secondary = citySecondaryIndexableLang(city, lang);
+  const micro = cityMicroNicheIndexableLang(city, lang);
   const prefix = withLangPrefix("", lang);
   const base = cityPath(city);
   return CITY_VERTICALS.filter((v) => (v.tier === "secondary" ? secondary : micro)).map((v) => ({
@@ -85,15 +85,14 @@ export function cityVerticalLinks(city: City, lang: PageLang): CityVerticalLink[
 // one list they all render, so a vertical can never again silently carry a thinner cluster than
 // its neighbour, and adding a view here reaches every surface at once.
 //
-// GATE. `secondary` uses citySecondaryIndexable — the 50k population gate WITHOUT the
-// language-aware LOCALIZED_SECONDARY_MIN_POP floor — which is deliberately the same gate
-// CityWeather has always used, so a vertical page shows exactly the cluster its own city page
-// shows. That does mean a localized page below the 500k localized floor links siblings that render
-// `noindex, follow` in that language. It costs no crawl budget: those same URLs are already linked
-// from the city page, which IS indexable in every language, so no URL becomes discoverable that
-// was not already — while the visitor stops hitting a three-chip dead end. Switch the two
-// `citySecondaryIndexable` calls to `citySecondaryIndexableLang(city, lang)` to tighten it to
-// "indexable in THIS language" instead.
+// GATE. Both tiers ask "indexable in THIS language" (citySecondaryIndexableLang /
+// cityMicroNicheIndexableLang), the same gate CityWeather uses, so a vertical page still shows
+// exactly the cluster its own city page shows. This used to be the ENGLISH gate, on the theory that
+// linking a localized noindex sibling costs no crawl budget because the city page already links it.
+// GSC refuted that on 16.09.2026: 60,721 URLs "Excluded by noindex", 169 of 180 samples localized
+// twins crawled on 14.–15.09. — the city page linked them with the same English gate, so both
+// surfaces were feeding the tail. A localized page of a city below the 500k floor now simply
+// carries fewer chips.
 interface MoreForEntry {
   /** Stable key — also what a caller passes as `exclude` to drop its own view. */
   key: string;
@@ -162,8 +161,8 @@ export function cityMoreForLinks(
   exclude: string | readonly string[] = [],
 ): CityVerticalLink[] {
   const skip = new Set(typeof exclude === "string" ? [exclude] : exclude);
-  const secondary = citySecondaryIndexable(city);
-  const micro = cityMicroNicheIndexable(city);
+  const secondary = citySecondaryIndexableLang(city, lang);
+  const micro = cityMicroNicheIndexableLang(city, lang);
   // withLangPrefix, not a local `lang === "en"` test: it is the one rule that also knows "en-US"
   // (climate-risk still carries that code), which a hand-rolled test turns into "/en-US/…".
   const prefix = withLangPrefix("", lang);

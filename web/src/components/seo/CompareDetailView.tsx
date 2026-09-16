@@ -31,6 +31,8 @@ import { compareContext } from "@/lib/seo/compare-context";
 import { compareClimateParagraph } from "@/lib/seo/compare-climate-facts";
 import { fmtPercent } from "@/lib/units";
 import { stableHash } from "@/lib/seo/stable-hash";
+import { compareSuggestTargets } from "@/lib/seo/compare-suggest-targets";
+import { allPopularCities } from "@/lib/seo/compare-popular-suggest";
 import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { CompareView, type CompareSide } from "@/components/seo/CompareView";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
@@ -328,6 +330,11 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
     countryCities.push([c.name, c.countryCode]);
     if (countryCities.length >= 14) break;
   }
+  // Where each suggestion pill may link: the pair's INDEXED slug, resolved with the same rule the
+  // target page applies to itself. Pairs without one are left out and their pill does not render —
+  // the country-scoped links CompareView used to build were noindex on every page. See
+  // lib/seo/compare-suggest-targets.ts.
+  const suggestTargets = await compareSuggestTargets(a, [...countryCities, ...allPopularCities()]);
 
   // Ad monetizability mirrors the page's own index decision (compareDetailMetadata):
   // only the canonical showcase/indexable pair carries ads; the reverse direction,
@@ -382,7 +389,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
           swing that follows from them — followed by what the two climate normals say about each
           other. Computed here on the server and handed to CompareView, which renders it as the
           prose card right before the FAQ (it used to open the page, above the breadcrumb). */}
-      <CompareView a={mkSide(a, ba, sa, parentOf(a, ra))} b={mkSide(b, bb, sb, parentOf(b, rb))} countryCities={countryCities} lang={viewLang} holidayPool={holidayPool} holidayInitial={holidayInitial} popularLabels={popularLabels} monthly={monthly} prose={[compareGeometry, climateStory]} />
+      <CompareView a={mkSide(a, ba, sa, parentOf(a, ra))} b={mkSide(b, bb, sb, parentOf(b, rb))} countryCities={countryCities} suggestTargets={suggestTargets} lang={viewLang} holidayPool={holidayPool} holidayInitial={holidayInitial} popularLabels={popularLabels} monthly={monthly} prose={[compareGeometry, climateStory]} />
       <FreshnessNote lang={inLanguage} />
     </>
     </AdsAllowedProvider>

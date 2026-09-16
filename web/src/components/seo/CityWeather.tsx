@@ -42,7 +42,7 @@ import { ForecastFeedback } from "@/components/seo/ForecastFeedback";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { AirportPlanes } from "./AirportPlanes";
 import { factLevel, factDescriptor, type FactMetric } from "@/lib/seo/fact-levels";
-import { citySecondaryIndexable, SECONDARY_CITY_MIN_POP } from "@/lib/seo/robots";
+import { citySecondaryIndexable, SECONDARY_CITY_MIN_POP, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { cityVerticalLinks } from "@/lib/seo/city-vertical-links";
 import { NearbyAirports } from "@/components/seo/NearbyAirports";
 import { LevelBar } from "@/components/seo/LevelBar";
@@ -546,7 +546,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // currently not indexed"). citySecondaryIndexable mirrors the exact gate those pages use (incl.
   // the admin-seat exemption + shadow rule), so no indexable page ever loses a link — shared helper
   // so every fan-out component gates identically.
-  const secondaryIndexable = citySecondaryIndexable(city);
+  const secondaryIndexable = citySecondaryIndexableLang(city, lang);
   // Only surface the pollen link where the air source actually returns pollen (e.g.
   // Europe). Mirrors the Pollen page's own hasData check (grains != null), so we
   // never link to a page that would just show "no data".

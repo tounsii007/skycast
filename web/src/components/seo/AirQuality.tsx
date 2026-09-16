@@ -8,7 +8,7 @@ import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { topCitiesOf } from "@/lib/db/seo";
-import { citySecondaryIndexableLang, cityMicroNicheIndexable } from "@/lib/seo/robots";
+import { citySecondaryIndexableLang, cityMicroNicheIndexable, cityMicroNicheIndexableLang } from "@/lib/seo/robots";
 import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { aht, isAirHistoryTranslated } from "@/lib/seo/air-history-i18n";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
@@ -313,7 +313,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
               language — untranslated locales canonicalise back to the English URL anyway.
               Vorgezogen, seit die Reihe auf drei bis fuenf Chips deckelt: sonst
               verschwaende genau der kuratierte Ausgang als erster. */}
-          {airHistoryHref && cityMicroNicheIndexable(city) && isAirHistoryTranslated(lang) && (
+          {airHistoryHref && cityMicroNicheIndexableLang(city, lang) && isAirHistoryTranslated(lang) && (
             <Link href={airHistoryHref} className="chip">{aht(lang, "breadcrumb")}</Link>
           )}
           {cityMoreForLinks(city, lang, "air-quality").map((l) => (

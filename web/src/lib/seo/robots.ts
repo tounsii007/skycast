@@ -325,3 +325,17 @@ export function citySecondaryIndexable(
 export function cityMicroNicheIndexable(city: { pop: number; shadowed?: boolean }): boolean {
   return microNicheRobots(city, true) === undefined;
 }
+
+/**
+ * Language-aware mirror of cityMicroNicheIndexable — "is the micro-niche page indexable in THIS
+ * language?". Every link that carries a language prefix has to ask this, not the English gate.
+ *
+ * Measured 16.09.2026: GSC listed 60,721 URLs as "Excluded by noindex", and 169 of 180 samples were
+ * localized twins last crawled 14.–15.09. The sibling strips on every vertical filtered their
+ * neighbours with the ENGLISH gates (50k / 300k) and then linked the LOCALIZED page, which answers
+ * noindex below 500k — /de/outdoor-weather/germany/munich linked eight such pages (Augsburg,
+ * Regensburg, Ingolstadt, …), each of which linked the next eight.
+ */
+export function cityMicroNicheIndexableLang(city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string }, lang: string): boolean {
+  return microNicheRobots(city, true, lang) === undefined;
+}

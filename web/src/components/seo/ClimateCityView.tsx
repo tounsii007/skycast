@@ -18,7 +18,7 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
-import { cityDataRobotsLang, citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
+import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { climateCityParagraph } from "@/lib/seo/climate-city-facts";
@@ -425,7 +425,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       <NearbyInView
         city={city}
         lang={lang}
-        indexable={(c) => citySecondaryIndexable(c) && viewPath("climate", c) !== null}
+        indexable={(c) => citySecondaryIndexableLang(c, lang) && viewPath("climate", c) !== null}
         hrefFor={(c) => pathIn("climate", c, lang)!}
       />
       <AdInArticle />

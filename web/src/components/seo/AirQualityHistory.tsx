@@ -8,7 +8,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { topCitiesOf } from "@/lib/db/seo";
-import { citySecondaryIndexable, cityMicroNicheIndexable } from "@/lib/seo/robots";
+import { citySecondaryIndexableLang, cityMicroNicheIndexableLang } from "@/lib/seo/robots";
 import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getAirAnnualMeans, type AirHistory } from "@/lib/forecast-server";
@@ -77,7 +77,7 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
   // secondary predicate (the full page's cluster carries its own per-entry gates); the sibling
   // comparison mesh (other cities' air-quality-history, a micro-niche vertical) is filtered with
   // the 300k micro-niche gate below.
-  const secondaryIndexable = citySecondaryIndexable(city);
+  const secondaryIndexable = citySecondaryIndexableLang(city, lang);
   const dir = isRtlLang(lang) ? "rtl" : "ltr";
   const monthShort = (m: number) => new Intl.DateTimeFormat(bcp, { month: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2021, m - 1, 1)));
   const monthLong = (m: number) => new Intl.DateTimeFormat(bcp, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2021, m - 1, 1)));
@@ -134,7 +134,7 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
   const thisMean = (compareYear && h.yearly.find((y) => y.year === compareYear)?.pm25) || pm25;
   let compareRows: Array<{ name: string; value: number; self: boolean; href?: string }> = [];
   if (compareYear) {
-    const nearby = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter(cityMicroNicheIndexable).slice(0, 6);
+    const nearby = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter((c) => cityMicroNicheIndexableLang(c, lang)).slice(0, 6);
     const means = await getAirAnnualMeans(nearby.map((c) => ({ lat: c.lat, lon: c.lon })), compareYear);
     const others = nearby.map((c, i) => ({
       name: localizedCity(c.name, lang, c.countryCode),
@@ -186,7 +186,7 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
   );
 
   return (
-    <AdsAllowedProvider value={cityMicroNicheIndexable(city)}>
+    <AdsAllowedProvider value={cityMicroNicheIndexableLang(city, lang)}>
     <div dir={dir} className="space-y-4 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />

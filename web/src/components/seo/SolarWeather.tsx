@@ -10,7 +10,7 @@ import { countryName, cityPath } from "@/lib/seo/place-format";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { topCitiesOf } from "@/lib/db/seo";
-import { citySecondaryIndexable, citySecondaryIndexableLang } from "@/lib/seo/robots";
+import { citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { AIR_LINK_POOL, spreadPool } from "@/lib/air-city-pool";
 import { cityWeatherPath } from "@/lib/slug";
@@ -131,7 +131,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
     const tops = await topCitiesOf(city.countryCode, 24);
     countryCities = tops
       .filter((c) => c.name.toLowerCase() !== city.name.toLowerCase())
-      .filter(citySecondaryIndexable)
+      .filter((c) => citySecondaryIndexableLang(c, lang))
       .slice(0, 12)
       .map((c) => ({ name: localizedCity(c.name, lang, c.countryCode), href: linkFor(cityPath(c)), cc: city.countryCode }));
   } catch {

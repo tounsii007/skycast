@@ -23,7 +23,7 @@ const village: City = { ...marburg, name: "Wetter", slug: "wetter", pop: 8_000, 
 
 describe("cityVerticalLinks", () => {
   it("links the secondary verticals for a city above the 50k gate", () => {
-    const views = cityVerticalLinks(marburg, "de").map((v) => v.view);
+    const views = cityVerticalLinks(marburg, "en").map((v) => v.view);
     expect(views).toEqual(["uv", "heatstress", "nowcast", "fire", "mountain", "solar", "farming", "windenergy"]);
   });
 
@@ -40,15 +40,24 @@ describe("cityVerticalLinks", () => {
     expect(cityVerticalLinks(village, "de")).toEqual([]);
   });
 
+  // GSC 16.09.2026: 60,721 URLs "Excluded by noindex", 169 of 180 samples localized twins. A 77k
+  // town's German vertical pages answer noindex (localized floor 500k), so a German page must not
+  // link them — while its English page, which IS indexable, keeps every chip.
+  it("gates by the page LANGUAGE: a 77k town gets no localized vertical links, its English page does", () => {
+    expect(cityVerticalLinks(marburg, "de")).toEqual([]);
+    expect(cityVerticalLinks(marburg, "en").length).toBeGreaterThan(0);
+    expect(cityVerticalLinks(metro, "de").length).toBeGreaterThan(0);
+  });
+
   it("targets the vertical route, not /weather, and keeps the language prefix", () => {
-    const heat = cityVerticalLinks(marburg, "de").find((v) => v.view === "heatstress");
-    expect(heat?.href).toBe("/de/heat-stress/germany/marburg-an-der-lahn");
+    const heat = cityVerticalLinks(metro, "de").find((v) => v.view === "heatstress");
+    expect(heat?.href).toBe("/de/heat-stress/germany/berlin");
     const heatEn = cityVerticalLinks(marburg, "en").find((v) => v.view === "heatstress");
     expect(heatEn?.href).toBe("/heat-stress/germany/marburg-an-der-lahn");
   });
 
   it("labels natively — a German page must never show an English chip", () => {
-    const byView = Object.fromEntries(cityVerticalLinks(marburg, "de").map((v) => [v.view, v.label]));
+    const byView = Object.fromEntries(cityVerticalLinks(metro, "de").map((v) => [v.view, v.label]));
     expect(byView.heatstress).toBe("Hitzestress");
     expect(byView.fire).toBe("Waldbrandwetter");
     expect(byView.nowcast).toBe("Regen-Nowcast");
@@ -66,9 +75,10 @@ describe("cityVerticalLinks", () => {
 
 describe("cityMoreForLinks", () => {
   it("gives a vertical page the same cluster its city page has, minus itself", () => {
-    const keys = cityMoreForLinks(marburg, "de", "nowcast").map((l) => l.view);
+    const keys = cityMoreForLinks(metro, "de", "nowcast").map((l) => l.view);
     // The gap this closes: /de/rain-nowcast/germany/marburg-an-der-lahn shipped THREE chips
     // (weather · mountain · solar) while /de/weather/germany/marburg-an-der-lahn shipped 14.
+    // (Measured on Marburg; asserted on Berlin, since a 77k town's German verticals are noindex.)
     expect(keys).toContain("hourly");
     expect(keys).toContain("pollen");
     expect(keys).toContain("air-quality");
@@ -80,6 +90,10 @@ describe("cityMoreForLinks", () => {
     expect(keys.length).toBeGreaterThan(10);
     // Never a self-link — that is the whole job of the exclude argument.
     expect(keys).not.toContain("nowcast");
+  });
+
+  it("keeps only the PRIMARY-tier exits on a localized page below the 500k floor", () => {
+    expect(cityMoreForLinks(marburg, "de", "nowcast").map((l) => l.view)).toEqual(["weather", "hourly"]);
   });
 
   it("keeps the PRIMARY-tier exits on a place below every secondary gate", () => {
@@ -99,15 +113,15 @@ describe("cityMoreForLinks", () => {
   });
 
   it("builds each href from the canonical view path, with the language prefix", () => {
-    const byView = Object.fromEntries(cityMoreForLinks(marburg, "de").map((l) => [l.view, l.href]));
-    expect(byView.weather).toBe("/de/weather/germany/marburg-an-der-lahn");
-    expect(byView.hourly).toBe("/de/weather/germany/marburg-an-der-lahn/hourly");
-    expect(byView.pollen).toBe("/de/pollen/germany/marburg-an-der-lahn");
-    expect(byView.farming).toBe("/de/farming-weather/germany/marburg-an-der-lahn");
+    const byView = Object.fromEntries(cityMoreForLinks(metro, "de").map((l) => [l.view, l.href]));
+    expect(byView.weather).toBe("/de/weather/germany/berlin");
+    expect(byView.hourly).toBe("/de/weather/germany/berlin/hourly");
+    expect(byView.pollen).toBe("/de/pollen/germany/berlin");
+    expect(byView.farming).toBe("/de/farming-weather/germany/berlin");
     // The two BARE-SLUG views carry no country segment — see BARE_SLUG_VIEWS.
-    expect(byView.climate).toBe("/de/climate/marburg-an-der-lahn");
-    expect(byView["best-time"]).toBe("/de/best-time-to-visit/marburg-an-der-lahn");
-    expect(byView.longrange).toBe("/de/long-range-forecast/germany/marburg-an-der-lahn");
+    expect(byView.climate).toBe("/de/climate/berlin");
+    expect(byView["best-time"]).toBe("/de/best-time-to-visit/berlin");
+    expect(byView.longrange).toBe("/de/long-range-forecast/germany/berlin");
   });
 
   it("maps en-US to the BARE prefix, like every other URL rule in the app", () => {

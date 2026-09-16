@@ -8,7 +8,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { topCitiesOf } from "@/lib/db/seo";
-import { cityMicroNicheIndexable } from "@/lib/seo/robots";
+import { cityMicroNicheIndexableLang } from "@/lib/seo/robots";
 import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getSoaringCached } from "@/lib/seo/soaring-cached";
@@ -99,7 +99,7 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
   // The sibling mesh is a micro-niche vertical (300k gate). The same-city cross-vertical chips
   // live in cityMoreForLinks now, where each entry carries its own target's gate. Wider fetch
   // keeps the country strip full for small countries.
-  const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter(cityMicroNicheIndexable).slice(0, 12);
+  const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter((c) => cityMicroNicheIndexableLang(c, lang)).slice(0, 12);
   // Built ONCE and reused by the breadcrumb crumb below, which rebuilt it: cityPath() costs
   // 13.1 us per call (a fresh Intl.DisplayNames per country slug; node 25, measured 30.08.2026).
   const weatherHref = `${prefix}${cityPath(city)}`;
@@ -169,7 +169,7 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
   // Evergreen, per-place context (place-sun-geometry.ts) — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("soaring", lang as never, city);
   return (
-    <AdsAllowedProvider value={cityMicroNicheIndexable(city)}>
+    <AdsAllowedProvider value={cityMicroNicheIndexableLang(city, lang)}>
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
