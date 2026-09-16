@@ -16,6 +16,7 @@ import { SuggestRow } from "@/components/ui/SuggestRow";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { localizedSkiName } from "@/lib/seo/ski-names-l10n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
+import { indexBucket, indexLetters } from "@/lib/letter-index";
 import { HubNearby } from "@/components/seo/HubNearby";
 import { seoDict, isRtlLang, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { showLessLabel } from "@/lib/disclosure-labels";
@@ -27,16 +28,10 @@ import { Flag } from "@/components/ui/Flag";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import { FaqList } from "@/components/seo/FaqList";
 
-const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 /** Continent-region → URL slug, for the "explore by region" sub-hub links. Gate mirrors
  *  SKI_COUNTRY_MIN / SKI_CONTINENT_MIN in ski-region.ts so every link resolves to a built hub. */
 const REGION_SLUG: Record<"EU" | "AS" | "AF" | "AMER" | "OC", string> = { EU: "europe", AS: "asia", AF: "africa", AMER: "americas", OC: "oceania" };
 const REGION_MIN = 3;
-/** First letter of a name as an A–Z bucket ("#" for anything non-Latin). */
-const initialOf = (s: string): string => {
-  const ch = s.trim().charAt(0).toUpperCase();
-  return ch >= "A" && ch <= "Z" ? ch : "#";
-};
 
 /** English-name seed for one curated resort — the server resolves these; the client localizes. */
 export interface ResortSeed {
@@ -82,12 +77,18 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
   const q = query.trim().toLowerCase();
   const availableLetters = useMemo(() => {
     const set = new Set<string>();
-    for (const g of groups) set.add(initialOf(g.country));
+    for (const g of groups) set.add(indexBucket(g.country, loc));
     return set;
-  }, [groups]);
+  }, [groups, loc]);
+  // The bar in the reader's own alphabet (lib/letter-index) — none for Chinese, and "#" only when
+  // a country actually files there.
+  const barLetters = useMemo(() => {
+    const letters = indexLetters(loc);
+    return letters ? [...letters, ...(availableLetters.has("#") ? ["#"] : [])] : [];
+  }, [loc, availableLetters]);
   const filtered = useMemo(() => {
     let gs = groups;
-    if (letter) gs = gs.filter((g) => initialOf(g.country) === letter);
+    if (letter) gs = gs.filter((g) => indexBucket(g.country, loc) === letter);
     if (q) {
       gs = gs
         .map((g) => {
@@ -98,7 +99,7 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
         .filter((g): g is (typeof groups)[number] => g != null);
     }
     return gs;
-  }, [groups, letter, q]);
+  }, [groups, letter, q, loc]);
   const totalResorts = filtered.reduce((n, g) => n + g.items.length, 0);
 
   // ── "Explore by region" sub-hub links, computed client-side from the seeds (no server-only
@@ -207,6 +208,7 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
             className="w-full rounded-2xl glass py-3.5 ps-12 pe-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
           />
         </div>
+        {barLetters.length > 0 && (
         <div className="flex flex-wrap gap-1" role="group" aria-label={t("ski.crumb")}>
           <button
             type="button"
@@ -216,7 +218,7 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
           >
             {t("beach.all")}
           </button>
-          {ALPHABET.map((L) => {
+          {barLetters.map((L) => {
             const has = availableLetters.has(L);
             const sel = letter === L;
             return (
@@ -233,6 +235,7 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
             );
           })}
         </div>
+        )}
         <p className="text-xs text-ink-dim tabular-nums">{t("ski.countCountries").replace("{countries}", String(filtered.length)).replace("{resorts}", String(totalResorts))}</p>
       </div>
 

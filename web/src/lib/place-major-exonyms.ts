@@ -1607,8 +1607,8 @@ const HOLIDAY_DESTINATION_ROWS: Record<string, string>[] = [
   { en: "Bodrum", ar: "بودروم", fa: "بدروم" },
   { en: "Sharm El Sheikh", fa: "شرم‌الشیخ" },
   { en: "Boracay", ar: "بوراكاي", fa: "بوراکای" },
-  { en: "Quebec City", fa: "شهر کبک" },
-  { en: "Québec", fa: "شهر کبک" },
+  { en: "Quebec City", ar: "مدينة كيبيك", fa: "شهر کبک" },
+  { en: "Québec", ar: "مدينة كيبيك", fa: "شهر کبک" },
   { en: "Bordeaux", fa: "بوردو" },
   { en: "Lombok", ar: "لومبوك", fa: "لومبوک" },
   { en: "Cappadocia", ar: "كابادوكيا", fa: "کاپادوکیه" },
@@ -1616,10 +1616,10 @@ const HOLIDAY_DESTINATION_ROWS: Record<string, string>[] = [
   { en: "Tuscany", ar: "توسكانا", fa: "توسکانی" },
   { en: "Puglia", ar: "بوليا", fa: "پولیا" },
   { en: "Turks and Caicos", ar: "جزر توركس وكايكوس", fa: "جزایر تورکس و کایکوس" },
-  { en: "Koh Phi Phi", fa: "جزیره فی فی" },
+  { en: "Koh Phi Phi", ar: "كو بي بي", fa: "جزیره فی فی" },
   { en: "Palawan", ar: "بالاوان", fa: "پالاوان" },
   { en: "El Nido", ar: "إل نيدو", fa: "ال نیدو" },
-  { en: "Gili Islands", fa: "جزایر گیلی" },
+  { en: "Gili Islands", ar: "جزر غيلي", fa: "جزایر گیلی" },
   { en: "Oahu", ar: "أواهو", fa: "اوآهو" },
   { en: "Big Island", ar: "جزيرة هاواي الكبرى", fa: "جزیره هاوایی" },
   { en: "Los Cabos", ar: "لوس كابوس", fa: "لوس کابوس" },
@@ -1641,14 +1641,14 @@ const HOLIDAY_DESTINATION_ROWS: Record<string, string>[] = [
   { en: "Andalusia", ar: "الأندلس", fa: "اندلس" },
   { en: "Dolomites", ar: "الدولوميت", fa: "دولومیت‌ها" },
   { en: "Swiss Alps", ar: "الألب السويسرية", fa: "آلپ سوئیس" },
-  { en: "Scottish Highlands", fa: "ارتفاعات اسکاتلند" },
+  { en: "Scottish Highlands", ar: "المرتفعات الاسكتلندية", fa: "ارتفاعات اسکاتلند" },
   { en: "Lake District", ar: "منطقة البحيرات", fa: "لیک دیستریکت" },
   { en: "Cornwall", ar: "كورنوال", fa: "کورنوال" },
   { en: "Lapland", ar: "لابلاند", fa: "لاپلند" },
   { en: "French Riviera", ar: "الريفييرا الفرنسية", fa: "ریویرای فرانسه" },
-  { en: "Cotswolds", ar: "كوتسوولدز" },
+  { en: "Cotswolds", ar: "كوتسوولدز", fa: "کاتسوولدز" },
   { en: "Patagonia", ar: "باتاغونيا", fa: "پاتاگونیا" },
-  { en: "Galápagos", fa: "گالاپاگوس" },
+  { en: "Galápagos", ar: "غالاباغوس", fa: "گالاپاگوس" },
   { en: "Machu Picchu", ar: "ماتشو بيتشو", fa: "ماچوپیچو" },
   { en: "Torres del Paine", ar: "توريس ديل باينه", fa: "تورس دل پاینه" },
   { en: "Iguazú", ar: "إغوازو", fa: "ایگواسو" },
@@ -1659,10 +1659,10 @@ const HOLIDAY_DESTINATION_ROWS: Record<string, string>[] = [
   { en: "Petra", fa: "پترا" },
   { en: "Wadi Rum", ar: "وادي رم", fa: "وادی رم" },
   { en: "Dead Sea", ar: "البحر الميت", fa: "دریای مرده" },
-  { en: "St. Barts", fa: "سن بارتلمی" },
+  { en: "St. Barts", ar: "سان بارتليمي", fa: "سن بارتلمی" },
   { en: "Tobago", ar: "توباغو", fa: "توباگو" },
   { en: "La Palma", ar: "لا بالما", fa: "لا پالما" },
-  { en: "Providenciales", ar: "بروفيدنسياليس" },
+  { en: "Providenciales", ar: "بروفيدنسياليس", fa: "پروویدنسیالس" },
   { en: "Amalfi Coast", ar: "ساحل أمالفي", fa: "ساحل آمالفی" },
   { en: "Tozeur", fa: "توزر" },
   { en: "Sidi Bou Saïd", ar: "سيدي بوسعيد", fa: "سیدی بوسعید" },
@@ -1673,7 +1673,7 @@ const HOLIDAY_DESTINATION_ROWS: Record<string, string>[] = [
   { en: "Siwa", ar: "سيوة", fa: "سیوه" },
   { en: "Fethiye", ar: "فتحية", fa: "فتحیه" },
   { en: "Pamukkale", ar: "باموكالي", fa: "پاموکاله" },
-  { en: "Ölüdeniz", fa: "اولودنیز" },
+  { en: "Ölüdeniz", ar: "أولودينيز", fa: "اولودنیز" },
   { en: "Aqaba", fa: "عقبه" },
   { en: "Nizwa", fa: "نزوی" },
   { en: "Musandam", ar: "مسندم", fa: "مسندم" },
@@ -1684,3 +1684,21 @@ const HOLIDAY_DESTINATION_ROWS: Record<string, string>[] = [
   { en: "Cairns", ar: "كيرنز", fa: "کرنز" },
 ];
 MAJOR_EXONYMS.push(...HOLIDAY_DESTINATION_ROWS);
+
+// ── Full names whose qualifier cannot ride along ─────────────────────────────────────────────────
+//
+// localizedCity builds a qualified German name from the base row plus the qualifier. That is right in
+// a Latin script (fr "Francfort am Main") and wrong outside one: the probe of 16.09.2026 found ar
+// "فرانكفورت am Main", ru "Франкфурт am Main", ja "フランクフルト am Main" — for every such name in the
+// static corpora (outlook-cities, nearby-pool) whose base has a row. Lithuanian and Latvian doubled it
+// instead, their base row already reading "prie Maino", and so gave Frankfurt (Oder) the other
+// Frankfurt's name. A language listed here takes the whole name; every other one builds it as before.
+// Each cell was checked against that language's Wikipedia title by two independent readers.
+export const QUALIFIED_NAME_EXONYMS: Record<string, Record<string, string>> = {
+  "Frankfurt am Main": { zh: "美因河畔法兰克福", ja: "フランクフルト・アム・マイン", ko: "프랑크푸르트", ar: "فرانكفورت", fa: "فرانکفورت", el: "Φρανκφούρτη", ru: "Франкфурт-на-Майне", uk: "Франкфурт-на-Майні", bg: "Франкфурт на Майн", lt: "Frankfurtas prie Maino", lv: "Frankfurte pie Mainas" },
+  "Frankfurt (Oder)": { zh: "奥得河畔法兰克福", ja: "フランクフルト（オーダー）", ko: "프랑크푸르트(오데르)", ar: "فرانكفورت (أودر)", fa: "فرانکفورت (اودر)", el: "Φρανκφούρτη (Όντερ)", ru: "Франкфурт-на-Одере", uk: "Франкфурт-на-Одері", bg: "Франкфурт на Одер", lt: "Frankfurtas prie Oderio", lv: "Frankfurte pie Oderas" },
+  "Ludwigshafen am Rhein": { zh: "路德维希港", ja: "ルートヴィヒスハーフェン・アム・ライン", ko: "루트비히스하펜", ar: "لودفيغسهافن", fa: "لودویگسهافن", el: "Λούντβιχσχαφεν", ru: "Людвигсхафен-ам-Райн", uk: "Людвігсгафен-на-Рейні", bg: "Лудвигсхафен" },
+  "Klagenfurt am Wörthersee": { zh: "克拉根福", ja: "クラーゲンフルト", ko: "클라겐푸르트", ar: "كلاغنفورت", fa: "کلاگنفورت", el: "Κλάγκενφουρτ", ru: "Клагенфурт-ам-Вёртерзе", uk: "Клагенфурт-ам-Вертерзее", bg: "Клагенфурт ам Вьортерзе" },
+  "Marburg an der Lahn": { zh: "马尔堡", ja: "マールブルク", ko: "마르부르크", ar: "ماربورغ", fa: "ماربورگ", el: "Μάρμπουργκ", ru: "Марбург", uk: "Марбург", bg: "Марбург" },
+  "Kempten (Allgäu)": { zh: "肯普滕", ja: "ケンプテン（アルゴイ）", ko: "켐프텐", ar: "كمبتن", fa: "کمپتن", el: "Κέμπτεν", ru: "Кемптен (Алльгой)", uk: "Кемптен", bg: "Кемптен" },
+};

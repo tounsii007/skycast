@@ -12,7 +12,7 @@
 
 import { MENA_EXONYMS } from "./place-mena-exonyms";
 import { DEST_EXONYMS } from "./place-dest-exonyms";
-import { MAJOR_EXONYMS } from "./place-major-exonyms";
+import { MAJOR_EXONYMS, QUALIFIED_NAME_EXONYMS } from "./place-major-exonyms";
 import { EU_REGION_EXONYMS } from "./place-region-exonyms";
 import { pinnedRegionName } from "./region-names";
 
@@ -665,6 +665,10 @@ for (const entry of MAJOR_EXONYMS) {
 // so it still localizes when the dataset/geocoder returns the long form.
 const LOCATIVE = /\s+(?:\(.*\)|(?:am|an der|an dem|an|ob der|im|in der|auf|bei)\s+\S.*)$/i;
 
+// The whole qualified name, for the languages that cannot build it from base + qualifier
+// (place-major-exonyms → QUALIFIED_NAME_EXONYMS). Keyed case-insensitively like CITY_LOOKUP.
+const QUALIFIED = new Map(Object.entries(QUALIFIED_NAME_EXONYMS).map(([name, byLang]) => [name.toLowerCase(), byLang]));
+
 // Transliteration-insensitive key: different data sources spell the same place with
 // different diacritics / glottal marks ("Ḥadāʾiq al Qubbah" vs "Ḩadā'iq al Qubbah",
 // "Béja" vs "Beja"). Fold to a bare ASCII-ish form so an exact-miss can still match a
@@ -834,8 +838,10 @@ function appliesIn(entry: Names, cc: string | undefined): boolean {
  * A resolved place often carries the FULL canonical name ("Frankfurt am Main"),
  * which the exonym table keys by its base ("Frankfurt"). So on an exact miss we
  * retry with the locative qualifier stripped — "Frankfurt am Main" → "Francfort"
- * in French — while a base with no entry (e.g. "Marburg an der Lahn") is returned
- * unchanged. Only curated cities are affected; everything else is untouched.
+ * in French — while a base with no entry is returned unchanged. Only curated cities
+ * are affected; everything else is untouched. A script the German qualifier cannot
+ * ride along in takes the whole name from QUALIFIED_NAME_EXONYMS instead (ru
+ * "Франкфурт-на-Майне", ar "فرانكفورت"), where that table has one.
  */
 export function localizedCity(name: string | undefined, locale: string, cc?: string): string {
   const raw = (name || "").trim();
@@ -846,6 +852,8 @@ export function localizedCity(name: string | undefined, locale: string, cc?: str
   if (base && base.toLowerCase() !== raw.toLowerCase()) {
     const baseEntry = CITY_LOOKUP.get(base.toLowerCase());
     if (baseEntry && appliesIn(baseEntry, cc)) {
+      const whole = QUALIFIED.get(raw.toLowerCase())?.[locale];
+      if (whole) return whole;
       const localizedBase = baseEntry[locale] ?? baseEntry.en ?? base;
       // PRESERVE the disambiguating locative qualifier that was stripped to find the
       // exonym, so "Frankfurt am Main" stays "Frankfurt am Main" (NOT shortened to

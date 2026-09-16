@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { localizedCity, canonicalEnglishName } from "./place-i18n";
+import { localizedCity, localizedCountry, localizedRegion, canonicalEnglishName } from "./place-i18n";
 import { BEACH_NAMES } from "./seo/beach-names-l10n";
 
 // Probe of 15.09.2026 (dev server, 390 px, ar-SA): /ar/best-time-to-visit/bali was headed "أفضل وقت
@@ -43,12 +43,21 @@ describe("holiday destinations in Arabic and Persian (15.09.2026)", () => {
     expect(localizedCity("Zion", "ar", "US")).toBe("زايون"); // the national park, never صهيون
   });
 
-  it("leaves a name in Latin while its two reviewers disagree", () => {
-    // Two gates: a spelling ships only when both independent readers accept it letter for letter.
-    // These split (كيبك/كيبيك, with or without جزر, ZWNJ or not) and stay Latin until they agree.
-    for (const [name, lang] of [["Quebec City", "ar"], ["Galápagos", "ar"], ["St. Barts", "ar"], ["Cotswolds", "fa"], ["Providenciales", "fa"]] as const) {
-      expect(localizedCity(name, lang), `${name} [${lang}]`).toBe(name);
-    }
+  it("settles a split between the readers by the spelling the page already shows (16.09.2026)", () => {
+    // The ten names the two readers split on stayed Latin for a day. The tie went to what the site
+    // already printed, so one page never names a place two ways: St. Barts takes the CLDR country
+    // label that stands beside it, Koh Phi Phi, the Gili Islands and Ölüdeniz their beach pages'
+    // spelling, Cotswolds and Providenciales the Persian running text's.
+    expect(localizedCity("St. Barts", "ar", "BL")).toBe(localizedCountry("BL", "ar"));
+    expect(localizedCity("Koh Phi Phi", "ar", "TH")).toContain(BEACH_NAMES["phi-phi"]?.ar);
+    expect(localizedCity("Gili Islands", "ar", "ID")).toContain(BEACH_NAMES["gili-trawangan"]?.ar?.split(" ")[0]);
+    expect(`(${localizedCity("Ölüdeniz", "ar", "TR")})`).toBe(BEACH_NAMES["fethiye-oludeniz"]?.ar?.match(/\(.+\)/)?.[0]);
+    expect(localizedCity("Providenciales", "fa", "TC")).toBe("پروویدنسیالس");
+    expect(localizedCity("Cotswolds", "fa", "GB")).toBe("کاتسوولدز");
+    // Where the site itself was split — the region label كيبك against كيبيك in the running text —
+    // Arabic media usage decided, and the region label followed.
+    expect(localizedCity("Quebec City", "ar", "CA")).toBe("مدينة كيبيك");
+    expect(localizedRegion("Quebec", "ar")).toBe("كيبيك");
   });
 
   it("makes the new spellings findable in the search box (reverse lookup)", () => {

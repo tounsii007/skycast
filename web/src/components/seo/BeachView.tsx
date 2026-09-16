@@ -13,6 +13,7 @@ import { hotStyle } from "@/lib/hot";
 import { SITE_URL } from "@/lib/site";
 import { localizedHreflang, OG_LOCALE, seoDict, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { beachStrings, hasBeachLocale } from "@/lib/seo/beach-i18n";
+import { dropRepeatedCountry } from "@/lib/seo/repeated-country";
 import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
 import { localizedBlurb } from "@/lib/seo/blurb-i18n";
 import { beachDescOverride } from "@/lib/seo/beach-desc-overrides";
@@ -70,7 +71,8 @@ export async function beachMetadata(slug: string, lang: string): Promise<Metadat
   // The beach table wins over the city exonym; both fall back to the English name.
   const metaName = localizedBeachName(slug, localizedCity(r.name, lang, r.countryCode), lang as never);
   const title = t("metaTitle", { name: metaName });
-  const baseDesc = t("metaDesc", { name: metaName, country: localizedCountry(r.countryCode, lang, r.country) });
+  const metaCountry = localizedCountry(r.countryCode, lang, r.country);
+  const baseDesc = dropRepeatedCountry(t("metaDesc", { name: metaName, country: metaCountry }), metaName, metaCountry);
   // Prepend the curated per-beach characterisation so every beach's meta description carries a
   // unique lead fragment. Same precedence as the body lead (below): the hand-written sentence
   // wins over the two-word blurb, which is a language-neutral placeholder identical in all langs.
@@ -182,7 +184,9 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
     { label: t("bdWaves"), v: Math.round(waveScore) },
   ];
 
-  const summary = t("summary", { name, country, air: round(c.temperature), feels: round(c.apparentTemperature), uv: round(uvMax), uvlabel: uv.label.toLowerCase(), score, cond });
+  // The nine beaches that ARE their country (Maldives, Mauritius, St. Barts …) would read
+  // "Maldives, Maldives" here and "Maldives (Maldives)" in the lead — see lib/seo/repeated-country.
+  const summary = dropRepeatedCountry(t("summary", { name, country, air: round(c.temperature), feels: round(c.apparentTemperature), uv: round(uvMax), uvlabel: uv.label.toLowerCase(), score, cond }), name, country);
   // Latitude-derived "best beach months" line — localized month names come from Intl (no manual
   // per-language month translation); the surrounding template is the localized season/seasonYear key.
   const sw = seasonWindow(r.lat);
@@ -206,9 +210,9 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   // Evergreen, per-beach context: sun angle, daylight — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("beach", lang as never, { name, lat: r.lat, countryCode: r.countryCode });
   const descOverride = beachDescOverride(slug, lang, name);
-  const leadSentence = descOverride ?? (r.blurb ? t("blurbLead", { name, blurb: locBlurb, country }) : undefined);
+  const leadSentence = descOverride ?? (r.blurb ? dropRepeatedCountry(t("blurbLead", { name, blurb: locBlurb, country }), name, country) : undefined);
   const placeDesc = leadSentence;
-  const metaDescription = t("metaDesc", { name, country });
+  const metaDescription = dropRepeatedCountry(t("metaDesc", { name, country }), name, country);
   const pageDesc = r.blurb ? `${locBlurb} — ${metaDescription}` : metaDescription;
   const ld = jsonLdScript([
     trailLd([{ name: t("crumbHome"), url: prefix || "/" }, { name: hubStrings(lang)("beach.crumb"), url: `${prefix}/beach-weather` }, { name: t("crumb", { name }), url: `${prefix}/beach-weather/${slug}` }]),

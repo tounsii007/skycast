@@ -28,6 +28,7 @@ import { BCP47, type PageLang } from "./i18n-seo";
 import { latinNumber } from "./latin-number";
 import { rangePhraseIn, isSingleMountainRange } from "./range-locatives";
 import { SUMMIT_CONTEXT_DATA } from "./summit-context-locales";
+import { MOUNTAINS } from "../mountains-data";
 
 /** Standard atmospheric lapse rate, °C per 1,000 m — the textbook figure the prose names. */
 export const LAPSE_RATE_C_PER_KM = 6.5;
@@ -65,6 +66,22 @@ export interface SummitLike {
   range?: string;
   country: string;
   nationalPeak?: boolean;
+}
+
+// The first prominence sentence says the col links the peak "to anything taller in the {range}".
+// For the highest summit of its range there is nothing taller in it: Everest's page claimed a taller
+// Himalayan peak, K2's a taller Karakoram one, Mont Blanc's a taller one in the Alps. 546 of the 1,550
+// summits top their range in the dataset (16.09.2026) — most ranges are curated with few peaks. A range
+// the dataset does not know (test fixtures) counts as not topped, which is what the sentence assumed.
+let rangeTops: Map<string, number> | null = null;
+function topsItsRange(m: SummitLike): boolean {
+  if (!m.range) return false;
+  if (!rangeTops) {
+    rangeTops = new Map();
+    for (const x of MOUNTAINS) if (x.range) rangeTops.set(x.range, Math.max(rangeTops.get(x.range) ?? -Infinity, x.summitM));
+  }
+  const top = rangeTops.get(m.range);
+  return top != null && m.summitM >= top;
 }
 
 /**
@@ -107,6 +124,10 @@ export function summitContext(lang: PageLang, m: SummitLike, localizedName?: str
   if (m.prominenceM != null && m.prominenceM >= 100 && m.range && (!needsPhrase || phraseFits)) pool.push(...d.prominence);
   pool.push(...d.daylight);
 
-  const chosen = fill(pool[hash(`${m.name}|${m.summitM}`) % pool.length], vars);
+  let template = pool[hash(`${m.name}|${m.summitM}`) % pool.length];
+  // The top of a range takes the second prominence sentence, which only says the peak stands clear
+  // of its neighbours. Swapping the pick instead of shrinking the pool leaves every other page as it was.
+  if (template === d.prominence[0] && topsItsRange(m)) template = d.prominence[1];
+  const chosen = fill(template, vars);
   return m.nationalPeak ? `${chosen} ${fill(d.nationalPeak, vars)}` : chosen;
 }

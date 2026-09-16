@@ -1082,7 +1082,7 @@ const d: BlurbDict = {
   "Geothermal lake": "بحيرة حرارية أرضية",
   "Giant-atoll lagoon": "بحيرة جزيرة مرجانية عملاقة",
   "Giant-wave coast": "ساحل الأمواج العملاقة",
-  "Gili snorkeling": "غطس جيلي",
+  "Gili snorkeling": "غطس غيلي",
   "Girl-from-Ipanema sand": "رمال فتاة إيبانيما",
   "Glacial alpine lake": "بحيرة ألبية جليدية",
   "Glacial mountain lake": "بحيرة جبلية جليدية",

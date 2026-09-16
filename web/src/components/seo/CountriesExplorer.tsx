@@ -10,6 +10,7 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Search, ArrowDownAZ, Thermometer, Globe } from "lucide-react";
 import { useLocale, localeTag } from "@/lib/i18n";
+import { indexBucket, indexLetters } from "@/lib/letter-index";
 import { useRouteDict } from "@/components/i18n/RouteDictProvider";
 import { useLocation } from "@/lib/location-context";
 import { inRegion, type TravelRegion } from "@/lib/travel";
@@ -60,13 +61,6 @@ const POP_RANK = new Map(POPULAR_CC.map((cc, i) => [cc, i]));
 // Israel is pinned to the MIDDLE of the browse list (always visible, never last) — see the
 // centering splice in `filtered` below. Per request.
 const CENTER_CC = "IL";
-
-const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-/** First letter of a name as an A–Z bucket ("#" for anything non-Latin). */
-const initialOf = (s: string): string => {
-  const ch = s.trim().charAt(0).toUpperCase();
-  return ch >= "A" && ch <= "Z" ? ch : "#";
-};
 
 // Stable-per-render pseudo-random key, reshuffled whenever `seed` changes (i.e. on each page
 // open). Drives the alternating order of BOTH the popular block and the long tail so the list
@@ -212,12 +206,18 @@ export function CountriesExplorer({ countries, temps, lang, ssr }: { countries: 
   // letter-filtered list. Disabled while searching (results are already relevance-ordered).
   const availableLetters = useMemo(() => {
     const set = new Set<string>();
-    for (const c of filtered) set.add(initialOf(c.label));
+    for (const c of filtered) set.add(indexBucket(c.label, code));
     return set;
-  }, [filtered]);
+  }, [filtered, code]);
+  // The bar in the reader's own alphabet (lib/letter-index) — none for Chinese, and "#" only when
+  // a country actually files there.
+  const barLetters = useMemo(() => {
+    const letters = indexLetters(code);
+    return letters ? [...letters, ...(availableLetters.has("#") ? ["#"] : [])] : [];
+  }, [code, availableLetters]);
   const visible = useMemo(
-    () => (searching || !letter ? displayed : displayed.filter((c) => initialOf(c.label) === letter)),
-    [displayed, letter, searching],
+    () => (searching || !letter ? displayed : displayed.filter((c) => indexBucket(c.label, code) === letter)),
+    [displayed, letter, searching, code],
   );
 
   return (
@@ -274,7 +274,7 @@ export function CountriesExplorer({ countries, temps, lang, ssr }: { countries: 
 
       {/* A–Z jump bar — filter the grid to countries whose localized name starts with a letter.
           Hidden while searching; letters with no country in the current region are disabled. */}
-      {!searching && (
+      {!searching && barLetters.length > 0 && (
         <div className="flex flex-wrap gap-1" role="group" aria-label={t("ctry.title")}>
           <button
             type="button"
@@ -284,7 +284,7 @@ export function CountriesExplorer({ countries, temps, lang, ssr }: { countries: 
           >
             {t("evh.filterAll")}
           </button>
-          {ALPHABET.map((L) => {
+          {barLetters.map((L) => {
             const has = availableLetters.has(L);
             const sel = letter === L;
             return (

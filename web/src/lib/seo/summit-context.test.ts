@@ -87,6 +87,29 @@ describe("summit context", () => {
     expect(leaks.slice(0, 8)).toEqual([]);
   });
 
+  it("never tells the highest summit of a range that something taller stands in it", () => {
+    // The first prominence sentence links the peak "to anything taller in the {range}". Everest, K2,
+    // Mont Blanc and Aconcagua top their ranges, and their pages said so anyway (16.09.2026).
+    const top = new Map<string, number>();
+    for (const m of MOUNTAINS) if (m.range) top.set(m.range, Math.max(top.get(m.range) ?? -Infinity, m.summitM));
+    const wrong: string[] = [];
+    let elsewhere = 0;
+    for (const lang of LANGS) {
+      const d = SUMMIT_CONTEXT_DATA[lang];
+      if (!d) continue;
+      // The template's longest literal run, placeholders cut out, identifies it in the output.
+      const marker = d.prominence[0].split(/\{\w+\}/).map((s) => s.trim()).sort((a, b) => b.length - a.length)[0];
+      for (const m of MOUNTAINS) {
+        if (!m.range || !(summitContext(lang, m) ?? "").includes(marker)) continue;
+        if (m.summitM >= top.get(m.range)!) wrong.push(`${lang} ${m.slug}`);
+        else elsewhere++;
+      }
+    }
+    expect(wrong.slice(0, 8)).toEqual([]);
+    // Still said where a taller peak does stand in the range — the check is not vacuous.
+    expect(elsewhere).toBeGreaterThan(0);
+  });
+
   it("keeps Latin digits in Arabic and Persian", () => {
     for (const lang of ["ar", "fa"] as const) {
       if (!SUMMIT_CONTEXT_DATA[lang]) continue;

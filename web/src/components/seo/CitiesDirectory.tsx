@@ -12,6 +12,7 @@ import { fmtNum } from "@/lib/units";
 import Link from "next/link";
 import { Building2, Search, MapPin, Clock, Star, ArrowRight } from "lucide-react";
 import { useLocale, localeTag } from "@/lib/i18n";
+import { indexBucket, sortBuckets } from "@/lib/letter-index";
 import { useRouteDict } from "@/components/i18n/RouteDictProvider";
 import { useLocation } from "@/lib/location-context";
 import { inRegion, type TravelRegion } from "@/lib/travel";
@@ -76,12 +77,6 @@ function haversine(aLat: number, aLon: number, bLat: number, bLon: number): numb
     Math.sin(dLat / 2) ** 2 +
     Math.cos((aLat * Math.PI) / 180) * Math.cos((bLat * Math.PI) / 180) * Math.sin(dLon / 2) ** 2;
   return 2 * R * Math.asin(Math.min(1, Math.sqrt(s)));
-}
-
-// First display letter for the A–Z rail (uppercased, non-letters bucketed under "#").
-function initialOf(s: string): string {
-  const c = (s.trim()[0] ?? "").toUpperCase();
-  return /[A-Z]/.test(c) ? c : "#";
 }
 
 // `prefix` is the route's language prefix ("/de", or "" on the English route). city.path is the
@@ -184,16 +179,14 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
   const recentLinks = mounted ? personalLinks(recents) : [];
   const favLinks = mounted ? personalLinks(favorites) : [];
 
-  // A–Z rail letters present among the visible country groups.
-  const letters = useMemo(() => {
-    const set = new Set(visibleGroups.map((g) => initialOf(g.label)));
-    return Array.from(set).sort();
-  }, [visibleGroups]);
+  // Rail letters present among the visible country groups, in the reader's own alphabet
+  // (lib/letter-index). A Chinese list files everything under "#", which the rail's length gate hides.
+  const letters = useMemo(() => sortBuckets(visibleGroups.map((g) => indexBucket(g.label, code)), code), [visibleGroups, code]);
   const groupRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const [activeLetter, setActiveLetter] = useState<string | null>(null);
   const jumpTo = (letter: string) => {
     setActiveLetter(letter);
-    const g = visibleGroups.find((x) => initialOf(x.label) === letter);
+    const g = visibleGroups.find((x) => indexBucket(x.label, code) === letter);
     if (g) groupRefs.current[g.cc]?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 

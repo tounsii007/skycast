@@ -17,6 +17,7 @@ import { SuggestRow } from "@/components/ui/SuggestRow";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { localizedBeachName } from "@/lib/seo/beach-names-l10n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
+import { indexBucket, indexLetters } from "@/lib/letter-index";
 import { HubNearby } from "@/components/seo/HubNearby";
 import { seoDict, isRtlLang, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { showLessLabel } from "@/lib/disclosure-labels";
@@ -28,15 +29,9 @@ import { Flag } from "@/components/ui/Flag";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import { FaqList } from "@/components/seo/FaqList";
 
-const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 /** Continent-region → URL slug + label key, for the "explore by region" sub-hub links. */
 const REGION_SLUG: Record<"EU" | "AS" | "AF" | "AMER" | "OC", string> = { EU: "europe", AS: "asia", AF: "africa", AMER: "americas", OC: "oceania" };
 const REGION_MIN = 4;
-/** First letter of a name as an A–Z bucket ("#" for anything non-Latin). */
-const initialOf = (s: string): string => {
-  const ch = s.trim().charAt(0).toUpperCase();
-  return ch >= "A" && ch <= "Z" ? ch : "#";
-};
 
 /** English-name seed for one curated beach/island — the server resolves these; client localizes. */
 export interface PlaceSeed {
@@ -81,14 +76,20 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
   const q = query.trim().toLowerCase();
   const availableLetters = useMemo(() => {
     const set = new Set<string>();
-    for (const g of groups) set.add(initialOf(g.country));
+    for (const g of groups) set.add(indexBucket(g.country, loc));
     return set;
-  }, [groups]);
+  }, [groups, loc]);
+  // The bar in the reader's own alphabet (lib/letter-index) — none for Chinese, and "#" only when
+  // a country actually files there.
+  const barLetters = useMemo(() => {
+    const letters = indexLetters(loc);
+    return letters ? [...letters, ...(availableLetters.has("#") ? ["#"] : [])] : [];
+  }, [loc, availableLetters]);
   // A letter filters to countries whose (localized) name starts with it; the search box matches a
   // beach OR a country name — a country hit keeps all its beaches, else only the matching beaches.
   const filtered = useMemo(() => {
     let gs = groups;
-    if (letter) gs = gs.filter((g) => initialOf(g.country) === letter);
+    if (letter) gs = gs.filter((g) => indexBucket(g.country, loc) === letter);
     if (q) {
       gs = gs
         .map((g) => {
@@ -99,7 +100,7 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
         .filter((g): g is (typeof groups)[number] => g != null);
     }
     return gs;
-  }, [groups, letter, q]);
+  }, [groups, letter, q, loc]);
   const totalBeaches = filtered.reduce((n, g) => n + g.items.length, 0);
 
   // Region sub-hub links (top beaches by continent / by country), computed from the seeds.
@@ -202,6 +203,7 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
             className="w-full rounded-2xl glass py-3.5 ps-12 pe-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
           />
         </div>
+        {barLetters.length > 0 && (
         <div className="flex flex-wrap gap-1" role="group" aria-label={t("beach.crumb")}>
           <button
             type="button"
@@ -211,7 +213,7 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
           >
             {t("beach.all")}
           </button>
-          {ALPHABET.map((L) => {
+          {barLetters.map((L) => {
             const has = availableLetters.has(L);
             const sel = letter === L;
             return (
@@ -228,6 +230,7 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
             );
           })}
         </div>
+        )}
         <p className="text-xs text-ink-dim tabular-nums">{t("beach.countCountries").replace("{countries}", String(filtered.length)).replace("{beaches}", String(totalBeaches))}</p>
       </div>
 

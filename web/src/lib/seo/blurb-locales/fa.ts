@@ -2392,7 +2392,7 @@ const d: BlurbDict = {
   "Salvation-islands main isle": "جزیره اصلی جزایر رستگاری",
   "Salzkammergut lake": "دریاچه زالتسکامرگوت",
   "Samaná palm coast": "ساحل نخل سامانا",
-  "Samui's main beach": "ساحل اصلی سامویی",
+  "Samui's main beach": "ساحل اصلی ساموئی",
   "San Diego island beach": "ساحل جزیره سن دیگو",
   "San Juan box canyon": "دره بسته سن خوان",
   "San Martín de los Andes": "سان مارتین د لوس آندس",
