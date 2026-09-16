@@ -79,7 +79,7 @@ const BUDGET: Record<string, [words: number, sharePct: number]> = {
   // put in it. It is kept because it answers "does this apply to my point?" for the reader — but
   // it buys that by making the half of the pool that gets it seventeen words more alike, and the
   // ledger says so out loud rather than scoring it as a win.
-  nowcast: [90, 69],
+  nowcast: [90, 58],
   surf: [74, 50],
   // NEW ON 29.08.2026, and it had never been in this ledger at all — see the three blind spots
   // above. /climate measured the worst gap on the whole site (0.603) while being, to this test,

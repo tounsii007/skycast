@@ -64,7 +64,7 @@ describe("cityVerticalLinks", () => {
     const byView = Object.fromEntries(cityVerticalLinks(metro, "de").map((v) => [v.view, v.label]));
     expect(byView.heatstress).toBe("Hitzestress");
     expect(byView.fire).toBe("Waldbrandwetter");
-    expect(byView.nowcast).toBe("Regen-Nowcast");
+    expect(byView.nowcast).toBe("Regenradar");
   });
 
   it("never emits a raw i18n key as a label, in any SEO language", () => {
