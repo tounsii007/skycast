@@ -101,6 +101,15 @@ describe("insight generators — only fire on real data", () => {
     expect(dw.values.hours).toBe(2);
   });
 
+  it("driest-window never joins this evening to tomorrow morning across the night", () => {
+    // From 15:00 the daylight hours are 15–19 today and 06–14 tomorrow, with rain only at 10:00
+    // tomorrow. Dropping the night hours before looking for a run glued both halves into one
+    // nine-hour "daytime window" of 15:00–09:00.
+    const hours = Array.from({ length: 36 }, (_, i) => hour(i, i === 22 ? { precipitationProbability: 80, precipitation: 1 } : {}));
+    const ins = computeInsights(makeForecast({ current: { time: iso(3) }, hourly: hours }), { models: MODELS });
+    expect(byId(ins, "driest-window")!.values).toEqual({ start: "15:00", end: "19:00", hours: 5 });
+  });
+
   it("dry-all-day when no daytime hour has rain", () => {
     const ins = computeInsights(makeForecast({}), { models: MODELS });
     expect(byId(ins, "dry-all-day")).toBeTruthy();
@@ -124,12 +133,54 @@ describe("insight generators — only fire on real data", () => {
     expect(byId(ins, "warm-night")?.values.min).toBe(22);
   });
 
+  it("warm-night reads the whole coming night, down to the hours before dawn", () => {
+    // Seen from 08:00, an 18-hour window ended at 01:00 — before the coldest hours. 22 °C until
+    // midnight then read as a tropical night although the night fell to 18 °C before dawn.
+    const temp = (h: number) => (h >= 6 && h < 20 ? 30 : h >= 20 || h <= 1 ? 22 : 18);
+    const hours = Array.from({ length: 48 }, (_, i) => hour(i - 4, { temperature: temp(Number(iso(i - 4).slice(11, 13))) }));
+    const ins = computeInsights(makeForecast({ current: { time: iso(-4) }, hourly: hours }), { models: MODELS });
+    expect(byId(ins, "warm-night")).toBeUndefined();
+  });
+
   it("rain-onset fires when dry now but rain later, with expected total", () => {
     const hours = Array.from({ length: 24 }, (_, i) => hour(i, i >= 4 ? { precipitationProbability: 70, precipitation: 1 } : {}));
     const ins = computeInsights(makeForecast({ current: { precipitation: 0 }, hourly: hours }), { models: MODELS });
     const ro = byId(ins, "rain-onset")!;
     expect(ro.values.time).toBe(iso(4).slice(11, 16));
     expect(Number(ro.values.total)).toBeGreaterThan(0);
+  });
+
+  it("rain-onset calls rain likely only from a ≥ 50 % chance on", () => {
+    // Wet by amount alone — a blended 0.4 mm at a 30 % chance — printed "rain becomes likely …
+    // (30% chance)", and a source without probabilities printed "(0% chance)".
+    for (const precipitationProbability of [30, 0]) {
+      const hours = Array.from({ length: 24 }, (_, i) => hour(i, i >= 4 ? { precipitationProbability, precipitation: 0.4 } : {}));
+      const ins = computeInsights(makeForecast({ hourly: hours }), { models: MODELS });
+      expect(byId(ins, "rain-onset"), `${precipitationProbability} %`).toBeUndefined();
+    }
+    // A low-chance amount ahead of the rain does not move the onset: "likely" starts at 70 %.
+    const ramp = Array.from({ length: 24 }, (_, i) =>
+      hour(i, i === 3 ? { precipitationProbability: 40, precipitation: 0.3 } : i >= 5 ? { precipitationProbability: 70, precipitation: 1 } : {}),
+    );
+    const ro = byId(computeInsights(makeForecast({ hourly: ramp }), { models: MODELS }), "rain-onset")!;
+    expect(ro.values).toMatchObject({ time: iso(5).slice(11, 16), prob: 70 });
+  });
+
+  it("rain-break: raining now, easing at the first hour that is neither likely nor measurable", () => {
+    const hours = Array.from({ length: 24 }, (_, i) => hour(i, i < 3 ? { precipitationProbability: 80, precipitation: 1 } : {}));
+    const ins = computeInsights(makeForecast({ current: { precipitation: 0.6 }, hourly: hours }), { models: MODELS });
+    expect(byId(ins, "rain-break")!.values).toEqual({ time: iso(3).slice(11, 16), total: 3 });
+  });
+
+  it("no rain card when the next 24 hours hold no measurable total — never 'around 0 mm'", () => {
+    // Likely rain that the models put at 0 mm: "(60% chance). Around 0 mm is expected …".
+    const likelyDry = Array.from({ length: 24 }, (_, i) => hour(i, i >= 4 ? { precipitationProbability: 60, precipitation: 0 } : {}));
+    expect(byId(computeInsights(makeForecast({ hourly: likelyDry }), { models: MODELS }), "rain-onset")).toBeUndefined();
+    // Raining right now with nothing to follow: "Around 0 mm is still expected …".
+    expect(byId(computeInsights(makeForecast({ current: { precipitation: 0.6 } }), { models: MODELS }), "rain-break")).toBeUndefined();
+    // 0.1 mm is measurable and is said as such.
+    const trace = Array.from({ length: 24 }, (_, i) => hour(i, i === 4 ? { precipitationProbability: 60, precipitation: 0.1 } : {}));
+    expect(byId(computeInsights(makeForecast({ hourly: trace }), { models: MODELS }), "rain-onset")!.values.total).toBe(0.1);
   });
 
   it("model-consensus maps tempSpread through the shared classifier; absent when unknown", () => {

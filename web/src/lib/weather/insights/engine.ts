@@ -50,7 +50,8 @@ function feelsLike(fc: Forecast, models: string[]): WeatherInsight | null {
 
 /** Driest daytime window in the next 24 h (longest contiguous run of low rain chance). */
 function driestWindow(fc: Forecast, models: string[]): WeatherInsight | null {
-  const hours = upcomingHours(fc).filter((h) => h.isDay);
+  const ahead = upcomingHours(fc);
+  const hours = ahead.filter((h) => h.isDay);
   if (hours.length < 3) return null;
   const dry = (h: HourPoint) => (h.precipitationProbability ?? 0) <= 20 && (h.precipitation ?? 0) < 0.2;
   if (hours.every(dry)) {
@@ -66,10 +67,12 @@ function driestWindow(fc: Forecast, models: string[]): WeatherInsight | null {
       visible: false,
     };
   }
+  // Runs are built over ALL the hours ahead, so a night hour ends one. Built over the daylight
+  // hours alone, this evening and tomorrow morning ran together into "15:00–09:00".
   let best: HourPoint[] = [];
   let run: HourPoint[] = [];
-  for (const h of hours) {
-    if (dry(h)) {
+  for (const h of ahead) {
+    if (h.isDay && dry(h)) {
       run.push(h);
       if (run.length > best.length) best = run;
     } else run = [];
@@ -109,11 +112,18 @@ function windPeak(fc: Forecast, models: string[]): WeatherInsight | null {
   };
 }
 
-/** Overnight comfort — only when notably warm (min ≥ 20 °C) or cold (min ≤ −10 °C). */
+/** Overnight comfort — only when notably warm (min ≥ 20 °C) or cold (min ≤ −10 °C), read over
+ *  the WHOLE coming night (the rest of it when it is night already). The minimum falls near dawn:
+ *  a fixed 18-hour window seen from the morning ended around 01:00, before the coldest hours, and
+ *  called a night tropical that fell below 20 °C by 04:00. No night ahead (midnight sun, no hourly
+ *  data) → nothing to say; today's daily minimum is last night's, not tonight's. */
 function nightComfort(fc: Forecast, models: string[]): WeatherInsight | null {
-  const overnight = upcomingHours(fc, 18).filter((h) => !h.isDay);
-  const src = overnight.length ? overnight.map((h) => h.temperature) : [fc.daily[0]?.tempMin ?? NaN];
-  const min = Math.min(...src.filter(Number.isFinite));
+  const ahead = upcomingHours(fc, 48);
+  const start = ahead.findIndex((h) => !h.isDay);
+  if (start < 0) return null;
+  const end = ahead.findIndex((h, i) => i > start && h.isDay);
+  const night = ahead.slice(start, end < 0 ? undefined : end);
+  const min = Math.min(...night.map((h) => h.temperature).filter(Number.isFinite));
   if (!Number.isFinite(min)) return null;
   // ja, zh, ko and vi write this threshold into the tropical-night title as a literal "20 °C"
   // (熱帯夜 / 열대야 are defined at 25 °C there, so the copy states the fact instead). Moving
@@ -145,16 +155,26 @@ function nightComfort(fc: Forecast, models: string[]): WeatherInsight | null {
   return null;
 }
 
-/** Rain onset (dry now → rain later) or break (raining now → clears), plus expected total. */
+/** Rain onset (dry now → rain later) or break (raining now → eases), plus the expected 24-h
+ *  total. Both cards print their claims as numbers, so each claim has to hold for the numbers. */
 function precipitation(fc: Forecast, models: string[]): WeatherInsight | null {
   const hours = upcomingHours(fc);
   if (hours.length < 3) return null;
   const total = r1(hours.reduce((s, h) => s + (h.precipitation ?? 0), 0));
+  // Both cards end on "around {total} mm over the next 24 hours". Under a rain headline that
+  // amount has to be measurable (at least 0.1 mm, the precision it is printed with), never
+  // "around 0 mm".
+  if (!(total >= 0.1)) return null;
+  // A missing probability arrives as 0 (lib/weathervio-api num), never as a gap.
+  const chance = (h: HourPoint) => h.precipitationProbability ?? 0;
   const rainingNow = (fc.current.precipitation ?? 0) > 0.1;
-  const wet = (h: HourPoint) => (h.precipitationProbability ?? 0) >= 50 || (h.precipitation ?? 0) >= 0.2;
+  const wet = (h: HourPoint) => chance(h) >= 50 || (h.precipitation ?? 0) >= 0.2;
 
   if (!rainingNow) {
-    const onset = hours.find(wet);
+    // "Rain becomes likely from {time} ({prob} %)" speaks about the chance, so the onset is the
+    // first hour of at least 50 %. Taking the first hour wet by amount alone printed "likely …
+    // (30 %)" for a blended 0.4 mm at 30 %, and "(0 %)" for a source without probabilities.
+    const onset = hours.find((h) => chance(h) >= 50);
     if (!onset) return null;
     return {
       id: "rain-onset",
@@ -162,7 +182,7 @@ function precipitation(fc: Forecast, models: string[]): WeatherInsight | null {
       priority: 70,
       confidence: "medium",
       messageKey: "insight.rainOnset",
-      values: { time: hhmm(onset.time), prob: r0(onset.precipitationProbability ?? 0), total },
+      values: { time: hhmm(onset.time), prob: r0(chance(onset)), total },
       sourceModels: models,
       sourceTimestamp: fc.current.time,
       visible: false,
