@@ -7,7 +7,7 @@ import {
   LEGAL_EXPLORE,
   homeExploreItems,
   homeExploreCities,
-  EXPLORE_CITY_COUNT,
+  HOME_EXPLORE_CITIES,
   type LinkItem,
 } from "./internal-links";
 
@@ -105,9 +105,14 @@ describe("homeExploreItems / homeExploreCities", () => {
     const urls = new Set((await homeExploreItems()).map((i) => i.url));
     for (const h of HOME_HUBS) expect(urls.has(h.href)).toBe(true);
   });
-  it("returns de-duplicated popular cities (≤ requested count) as /weather deep links", async () => {
-    const cities = await homeExploreCities();
-    expect(cities.length).toBeGreaterThan(0);
-    expect(cities.length).toBeLessThanOrEqual(EXPLORE_CITY_COUNT);
+  it("serves the curated city list: unique /weather paths, no China, only the agreed regions", () => {
+    const cities = homeExploreCities();
+    expect(cities.length).toBeGreaterThanOrEqual(12);
+    expect(cities.every((c) => /^\/weather\/[a-z-]+\/[a-z-]+$/.test(c.path))).toBe(true);
+    expect(unique(cities.map((c) => c.path))).toBe(true);
+    // Vorgabe 16.09.2026: Westeuropa, USA, Japan, Kanada + London, Dubai, Rio, Mexiko-Stadt.
+    const allowed = new Set(["GB", "FR", "DE", "ES", "IT", "NL", "AT", "PT", "CH", "BE", "IE", "LU", "US", "JP", "CA", "AE", "BR", "MX"]);
+    for (const c of HOME_EXPLORE_CITIES) expect(allowed.has(c.countryCode), c.name).toBe(true);
+    expect(cities.some((c) => c.countryCode === "CN")).toBe(false);
   });
 });

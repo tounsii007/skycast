@@ -6,7 +6,7 @@
 // depth and content without costing the homepage any LCP/TTFB. Link inventory lives
 // in lib/seo/internal-links (unit-tested); this file only attaches icons + markup.
 import Link from "next/link";
-import { countryName, cityPath } from "@/lib/seo/place-format";
+import { countryName } from "@/lib/seo/place-format";
 import { homeExploreCities } from "@/lib/seo/internal-links";
 import { tstr } from "@/lib/i18n-server";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -22,7 +22,7 @@ export { homeExploreItems } from "@/lib/seo/internal-links";
 // every hub label/description under an hreflang claiming otherwise. Headings + descriptions resolve
 // through keys in all 34 languages; labels reuse the same LINK_LABEL_KEY chain as ViewExplore.
 export async function HomeExplore({ lang }: { lang?: string } = {}) {
-  const cities = await homeExploreCities();
+  const cities = homeExploreCities();
   const l = (lang && (SEO_LANGS as readonly string[]).includes(lang) ? lang : "en") as PageLang;
   const prefix = l === "en" ? "" : `/${l}`;
   // NICHT `foot.popularCities`. Genau dieser Text steht eine Bildschirmhoehe tiefer noch
@@ -40,26 +40,28 @@ export async function HomeExplore({ lang }: { lang?: string } = {}) {
         <p className="text-sm leading-relaxed text-muted">{ps(l, "home.intro")}</p>
       </div>
 
-      {/* Popular cities — deep links into the /weather tree.
+      {/* Popular cities — deep links into the /weather tree (kuratiert, siehe HOME_EXPLORE_CITIES).
           NUR MIT INHALT. `homeExploreCities()` kann leer zurueckkommen — der Ortsspeicher
           antwortet nicht, oder die Liste wurde zur Bauzeit leer eingebacken (ein Fall, den
           dieses Haus schon einmal hatte). Dann stand hier eine Ueberschrift ueber einer
           leeren Flaeche: das Schlimmste von beidem, denn sie verspricht etwas und liefert
           nichts. */}
       {cities.length > 0 && (
-      <nav aria-label={citiesLabel} className="grid gap-2">
+      // NUR AUF DESKTOP (Vorgabe 16.09.2026): Handy und Tablet sehen das Raster nicht.
+      // `hidden` statt Nicht-Rendern — die Links bleiben im SSR-HTML und damit fuer Crawler
+      // (Google indexiert mobil) sichtbar; ausgeblendet wird nur die Darstellung. Desktop =
+      // ab lg (1024px) UND feiner Zeiger: ein iPad quer ist 1024-1366px breit, hat aber einen
+      // groben Zeiger und bleibt deshalb aussen vor.
+      <nav aria-label={citiesLabel} className="hidden gap-2 lg:pointer-fine:grid">
         <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">{citiesLabel}</h3>
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-3 lg:grid-cols-4">
+        <ul className="grid grid-cols-4 gap-x-4 gap-y-1.5">
           {cities.map((c) => (
-            <li key={`${c.countryCode}/${c.name}/${c.lat}`}>
+            <li key={c.path}>
               <Link
-                href={`${prefix}${cityPath(c)}`}
-                // py-0.5 leaves these 24px tall — WCAG 2.2 AA (24x24) is met, but they are
-                // standalone nav targets in a grid, not links inside a sentence, so the 44px
-                // guidance applies. Grown via padding rather than min-h so items-baseline keeps
-                // aligning the city against its country label, and only on coarse pointers so the
-                // desktop list stays compact.
-                className="group flex items-baseline justify-between gap-2 rounded-lg px-1 py-0.5 text-sm transition hover:bg-veil pointer-coarse:py-3"
+                href={`${prefix}${c.path}`}
+                // py-0.5 leaves these 24px tall — WCAG 2.2 AA (24x24) is met. The former
+                // pointer-coarse:py-3 is gone: the grid only renders for fine pointers now.
+                className="group flex items-baseline justify-between gap-2 rounded-lg px-1 py-0.5 text-sm transition hover:bg-veil"
               >
                 <span className="truncate font-medium text-ink group-hover:underline">{localizedCity(c.name, l, c.countryCode)}</span>
                 <span className="shrink-0 text-xs text-muted">{localizedCountry(c.countryCode, l, countryName(c.countryCode))}</span>

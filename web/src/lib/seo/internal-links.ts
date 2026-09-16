@@ -2,9 +2,6 @@
 // LegalLinks). Kept FREE of React / next / lucide imports so the whole link inventory is
 // unit-testable in the node env and can't silently drift (self-links, dead views, dupes).
 // The presentational components import these and attach their own icons/markup.
-import { cityPath } from "@/lib/seo/place-format";
-import { topWorldCities } from "@/lib/db/seo";
-
 export interface LinkItem {
   href: string;
   label: string;
@@ -13,8 +10,54 @@ export interface HubLink extends LinkItem {
   desc: string;
 }
 
-/** How many popular cities the explore grids surface. */
-export const EXPLORE_CITY_COUNT = 32;
+/** Eine Stadt im Startseiten-Raster: englischer Name (Schluessel fuer localizedCity), ISO-2, Pfad. */
+export interface ExploreCity {
+  name: string;
+  countryCode: string;
+  path: string;
+}
+
+/**
+ * Das Staedte-Raster der Startseite — KURATIERT, nicht nach Einwohnerzahl.
+ *
+ * Bis v1.26.70 kam es aus `topWorldCities(32)`: Schanghai, Kinshasa, Lahore, Dongguan, Foshan —
+ * die groessten Staedte der Welt, fuer die Leserschaft (Westeuropa, Nordamerika) belanglos.
+ * Vorgabe des Nutzers (16.09.2026): nur Westeuropa, USA, Japan, Kanada plus London, Dubai, Rio
+ * und Mexiko-Stadt; keine chinesischen Staedte, keine Staedte mit wenig Publikum.
+ * Jeder Pfad wurde am 16.09.2026 live geprueft: 200 und selbstkanonisch.
+ * Nebenwirkung, die gewollt ist: kein Datenabruf mehr, das Raster kann also nicht mehr leer
+ * eingebacken werden, wenn der Ortsspeicher zur Bauzeit nicht erreichbar ist.
+ */
+export const HOME_EXPLORE_CITIES: readonly ExploreCity[] = [
+  { name: "London", countryCode: "GB", path: "/weather/united-kingdom/london" },
+  { name: "Paris", countryCode: "FR", path: "/weather/france/paris" },
+  { name: "Berlin", countryCode: "DE", path: "/weather/germany/berlin" },
+  { name: "Madrid", countryCode: "ES", path: "/weather/spain/madrid" },
+  { name: "Rome", countryCode: "IT", path: "/weather/italy/rome" },
+  { name: "Barcelona", countryCode: "ES", path: "/weather/spain/barcelona" },
+  { name: "Amsterdam", countryCode: "NL", path: "/weather/netherlands/amsterdam" },
+  { name: "Vienna", countryCode: "AT", path: "/weather/austria/vienna" },
+  { name: "Munich", countryCode: "DE", path: "/weather/germany/munich" },
+  { name: "Hamburg", countryCode: "DE", path: "/weather/germany/hamburg" },
+  { name: "Lisbon", countryCode: "PT", path: "/weather/portugal/lisbon" },
+  { name: "Zurich", countryCode: "CH", path: "/weather/switzerland/zurich" },
+  { name: "Milan", countryCode: "IT", path: "/weather/italy/milan" },
+  { name: "New York", countryCode: "US", path: "/weather/united-states/new-york-city" },
+  { name: "Los Angeles", countryCode: "US", path: "/weather/united-states/los-angeles" },
+  { name: "Chicago", countryCode: "US", path: "/weather/united-states/chicago" },
+  { name: "Miami", countryCode: "US", path: "/weather/united-states/miami" },
+  { name: "San Francisco", countryCode: "US", path: "/weather/united-states/san-francisco" },
+  { name: "Las Vegas", countryCode: "US", path: "/weather/united-states/las-vegas" },
+  { name: "Tokyo", countryCode: "JP", path: "/weather/japan/tokyo" },
+  { name: "Osaka", countryCode: "JP", path: "/weather/japan/osaka" },
+  { name: "Kyoto", countryCode: "JP", path: "/weather/japan/kyoto" },
+  { name: "Toronto", countryCode: "CA", path: "/weather/canada/toronto" },
+  { name: "Vancouver", countryCode: "CA", path: "/weather/canada/vancouver" },
+  { name: "Montreal", countryCode: "CA", path: "/weather/canada/montreal" },
+  { name: "Dubai", countryCode: "AE", path: "/weather/united-arab-emirates/dubai" },
+  { name: "Rio de Janeiro", countryCode: "BR", path: "/weather/brazil/rio-de-janeiro" },
+  { name: "Mexico City", countryCode: "MX", path: "/weather/mexico/mexico-city" },
+];
 
 /** Homepage hub/tool grid — only indexable destinations (no noindex redirect shells). */
 export const HOME_HUBS: HubLink[] = [
@@ -277,11 +320,10 @@ export const LEGAL_EXPLORE: LinkItem[] = [
 export async function homeExploreItems(): Promise<{ name: string; url: string }[]> {
   const seen = new Set<string>();
   const items: { name: string; url: string }[] = [];
-  for (const c of await topWorldCities(EXPLORE_CITY_COUNT)) {
-    const url = cityPath(c);
-    if (seen.has(url)) continue;
-    seen.add(url);
-    items.push({ name: `${c.name} weather`, url });
+  for (const c of HOME_EXPLORE_CITIES) {
+    if (seen.has(c.path)) continue;
+    seen.add(c.path);
+    items.push({ name: `${c.name} weather`, url: c.path });
   }
   for (const h of HOME_HUBS) {
     if (seen.has(h.href)) continue;
@@ -291,15 +333,9 @@ export async function homeExploreItems(): Promise<{ name: string; url: string }[
   return items;
 }
 
-/** The de-duped popular cities the HomeExplore grid renders (as City objects). */
-export async function homeExploreCities() {
-  const seen = new Set<string>();
-  return (await topWorldCities(EXPLORE_CITY_COUNT)).filter((c) => {
-    const url = cityPath(c);
-    if (seen.has(url)) return false;
-    seen.add(url);
-    return true;
-  });
+/** The curated cities the HomeExplore grid renders. */
+export function homeExploreCities(): readonly ExploreCity[] {
+  return HOME_EXPLORE_CITIES;
 }
 
 /**
