@@ -224,7 +224,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "farming.faqA1": "À {city}, le sol de surface est actuellement à environ {temp} avec une humidité volumique de {moisture} m³/m³. Le profil complet jusqu'à 81 cm — et le degré de réchauffement et de charge de la zone racinaire — est présenté dans le profil du sol ci-dessus.",
     "farming.faqQ2": "Qu'est-ce que le bilan hydrique et pourquoi est-il important\u00a0?",
     "farming.faqA2": "Le bilan hydrique correspond aux précipitations totales moins l'évapotranspiration de référence (ET0, la demande en eau de la culture) sur la période de prévision. Un bilan négatif signifie que la culture perd plus d'eau que la pluie n'en apporte\u00a0: le sol s'assèche et l'irrigation peut être nécessaire\u00a0; un bilan positif signifie que les champs gagnent en eau.",
-    "farming.faqA2Site": "Sur la période prévue, cela donne ici {balance}\\u00a0: {rain} de pluie contre {et0} de besoin des cultures.",
+    "farming.faqA2Site": "Sur la période prévue, cela donne ici {balance}\u00a0: {rain} de pluie contre {et0} de besoin des cultures.",
     "farming.faqQ3": "Est-ce propre à une culture particulière à {city}\u00a0?",
     "farming.faqA3": "Non — c'est l'état agronomique général pour {city}\u00a0: température et humidité du sol par profondeur, ET0 de référence et bilan pluie-moins-demande. Les seuils propres à chaque culture (température de germination, point de flétrissement) varient\u00a0: lisez donc la profondeur la plus proche de la zone racinaire de votre culture. Ces valeurs sont des estimations issues du modèle, mises à jour au fil de la journée.",
     "surf.metaTitle": "Conditions de surf à {city} — vagues en direct, houle et état de la mer sur la côte",
