@@ -49,7 +49,7 @@ vi.mock("@/lib/db/seo", () => ({
   resolveBareSlug: async () => null,
 }));
 
-import { nonCityCategories } from "./sitemap-source";
+import { nonCityCategories, VARIANT_SITEMAP_MIN_POP } from "./sitemap-source";
 import { MICRO_NICHE_MIN_POP, SECONDARY_CITY_MIN_POP } from "./robots";
 import { VARIANT_MIN_POP } from "./forecast-variant";
 
@@ -81,7 +81,7 @@ describe("micro-niche sitemap families mirror their own page gate", () => {
     // four more URLs for tomorrow/weekend/14-days/hourly, which its own city page already shows.
     // Measured 06.09.2026: ~44,700 of the 56,911 entries per family sit below the floor the
     // exemption waived, ~178,600 URLs across the four variants.
-    const variantCall = calls.filter((c) => c.minPop === VARIANT_MIN_POP && c.cap === 500_000);
+    const variantCall = calls.filter((c) => c.minPop === VARIANT_SITEMAP_MIN_POP && c.cap === 500_000);
     expect(variantCall.length, "no call for the forecast variants").toBeGreaterThan(0);
     for (const c of variantCall) expect(c.strict, "forecast variants must drop the admin-seat exemption").toBe(true);
   });
@@ -93,6 +93,14 @@ describe("micro-niche sitemap families mirror their own page gate", () => {
       .not.toContain(`${ADMIN_SEAT}/tomorrow`);
   });
 
+  // GSC 06.08.–14.09.2026: /tomorrow + /hourly earned 658 impressions site-wide from a 96k-URL
+  // category. The sitemap lists variants for the largest cities only; the pages keep VARIANT_MIN_POP.
+  it("lists forecast variants only from the sitemap floor, not the page floor", async () => {
+    const variants = await pathsOf("variants");
+    expect(VARIANT_SITEMAP_MIN_POP).toBeGreaterThan(VARIANT_MIN_POP);
+    expect(variants, "a 200k city's variants are back in the sitemap").not.toContain(`${MID_CITY}/tomorrow`);
+  });
+
   it("holds faq / outdoor / history / long-range to the same floor", async () => {
     const variants = await pathsOf("variants");
     for (const fam of ["faq", "outdoor-weather", "weather-history", "long-range-forecast"]) {
@@ -102,22 +110,19 @@ describe("micro-niche sitemap families mirror their own page gate", () => {
     }
   });
 
-  it.each(MICRO_FAMILIES)("%s lists only cities above the micro floor", async (family) => {
-    const paths = await pathsOf(family);
-    expect(paths.length).toBeGreaterThan(0);
-    expect(paths).toContain(BIG_CITY.replace("/weather/", `/${family}/`));
-    expect(paths).not.toContain(MID_CITY.replace("/weather/", `/${family}/`));
-    // The regression itself: a 3,200-population admin seat in a sitemap whose pages noindex it.
-    expect(paths, "admin seat below the micro floor is back in the sitemap")
-      .not.toContain(ADMIN_SEAT.replace("/weather/", `/${family}/`));
+  // Retired 16.09.2026 (lib/seo/retired-views.ts): the whole category leaves the sitemap, so its
+  // chunk files 404 and Google stops fetching them.
+  it.each([...MICRO_FAMILIES, "wind-energy", "mountain-weather"])("%s is retired — no sitemap category at all", async (family) => {
+    const cats = await nonCityCategories();
+    expect(cats.find((c) => c.key === family), `${family} is back in the sitemap`).toBeUndefined();
   });
 
   // The nine secondary verticals used to keep the exemption. They no longer do: the argument for it
   // is about the page a place gets FIRST, and none of these is that page. Measured 06.09.2026,
   // ~44,700 of the 56,911 entries per family were below the 50k floor the exemption waived —
   // ~402,400 URLs across the nine, every one a template with a different name in it.
-  it.each(["air-quality", "solar", "mountain-weather", "rain-nowcast", "heat-stress",
-    "farming-weather", "wind-energy", "fire-weather", "uv-index"])(
+  it.each(["air-quality", "solar", "rain-nowcast", "heat-stress",
+    "farming-weather", "fire-weather", "uv-index"])(
     "%s holds its own 50k floor",
     async (family) => {
       const paths = await pathsOf(family);

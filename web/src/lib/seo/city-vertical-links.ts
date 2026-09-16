@@ -29,6 +29,7 @@ import { cityPath } from "./place-format";
 import { viewCityTarget } from "./internal-links";
 import { viewPath, withLangPrefix } from "./view-path";
 import { citySecondaryIndexable, citySecondaryIndexableLang, cityMicroNicheIndexableLang } from "./robots";
+import { isRetiredView } from "./retired-views";
 
 /** view key (as used by viewCityTarget + the "<key>.breadcrumb" label, translated in all 34
  *  languages) → which population gate its per-city page applies. Ordered most- to least-universal;
@@ -62,7 +63,7 @@ export function cityVerticalLinks(city: City, lang: PageLang): CityVerticalLink[
   const micro = cityMicroNicheIndexableLang(city, lang);
   const prefix = withLangPrefix("", lang);
   const base = cityPath(city);
-  return CITY_VERTICALS.filter((v) => (v.tier === "secondary" ? secondary : micro)).map((v) => ({
+  return CITY_VERTICALS.filter((v) => !isRetiredView(v.view) && (v.tier === "secondary" ? secondary : micro)).map((v) => ({
     view: v.view,
     href: `${prefix}${viewCityTarget(v.view, base)}`,
     label: ps(lang, `${v.view}.breadcrumb`),
@@ -168,7 +169,7 @@ export function cityMoreForLinks(
   const prefix = withLangPrefix("", lang);
   const out: CityVerticalLink[] = [];
   for (const e of MORE_FOR) {
-    if (skip.has(e.key)) continue;
+    if (skip.has(e.key) || isRetiredView(e.key)) continue;
     if (e.enOnly && lang !== "en") continue;
     if (e.tier === "secondary" && !secondary) continue;
     if (e.tier === "microNiche" && !micro) continue;

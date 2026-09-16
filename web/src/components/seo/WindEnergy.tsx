@@ -34,6 +34,7 @@ import { dayColumnLabel } from "@/lib/day-column";
 import { windSiteParagraph } from "@/lib/seo/wind-site-facts";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
+import { isRetiredView } from "@/lib/seo/retired-views";
 
 /** Capacity-factor → generation-rating key + accent colour. Storm shutdown (wind ≥ cut-out) is its
  *  own state because the capacity factor there is 0 for the opposite reason to a calm. */
@@ -141,7 +142,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
   // Only link siblings/cross-verticals that are indexable (50k gate); wider fetch keeps the
   // country strip full for small countries. Same predicate gates the same-city cross-vertical chips.
   const secondaryIndexable = citySecondaryIndexableLang(city, lang);
-  const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter((c) => citySecondaryIndexableLang(c, lang)).slice(0, 12);
+  const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter((c) => !isRetiredView("windenergy") && citySecondaryIndexableLang(c, lang)).slice(0, 12);
   // Built ONCE and reused by the breadcrumb crumb below, which rebuilt it: cityPath() costs
   // 13.1 us per call (a fresh Intl.DisplayNames per country slug; node 25, measured 30.08.2026).
   const weatherHref = `${prefix}${cityPath(city)}`;

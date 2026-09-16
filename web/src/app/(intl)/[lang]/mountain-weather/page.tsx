@@ -12,6 +12,7 @@ import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { isSeoLang, OG_LOCALE, altLocales, localizedHreflang } from "@/lib/seo/i18n-seo";
 import { isViewTranslated } from "@/lib/seo/view-seo";
+import { retireMetadata } from "@/lib/seo/retired-views";
 
 export const revalidate = 86400;
 
@@ -32,7 +33,7 @@ interface Props {
   params: Promise<{ lang: string }>;
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+async function hubMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   if (!isSeoLang(lang)) return { title: "Mountain weather — not found" };
   const title = ps(lang, "mountain.hubMetaTitle");
@@ -53,6 +54,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: { title, description, url: canonical, siteName: SITE_NAME, locale: OG_LOCALE[lang], alternateLocale: altLocales(lang), type: "website", images: ogImage },
     twitter: { card: "summary_large_image", title, description, images: ogImage },
   };
+}
+
+// Retired view (lib/seo/retired-views.ts): the hub stays for visitors, out of the index.
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  return retireMetadata(await hubMetadata(props));
 }
 
 export default async function LocalizedMountainHubPage({ params }: Props) {

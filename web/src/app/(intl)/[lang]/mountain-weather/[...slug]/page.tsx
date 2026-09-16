@@ -14,6 +14,7 @@ import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { MountainWeather } from "@/components/seo/MountainWeather";
+import { RETIRED_ROBOTS, isRetiredView } from "@/lib/seo/retired-views";
 
 export const revalidate = 1800;
 
@@ -50,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = cityPath(city).replace("/weather/", "/mountain-weather/");
   const canonical = `${SITE_URL}/${lang}${path}`;
   const data = await getMountainCached(city.lat, city.lon);
-  const robots = cityDataRobotsLang(city, hasMountainData(data), lang);
+  const robots = isRetiredView("mountain") ? RETIRED_ROBOTS : cityDataRobotsLang(city, hasMountainData(data), lang);
   return {
     robots,
     title,

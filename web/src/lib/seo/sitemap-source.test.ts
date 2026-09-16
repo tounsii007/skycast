@@ -455,14 +455,20 @@ describe("sitemapHreflang — localizable set branch (dataset)", () => {
 
 describe("secondary-vertical hub roots — emitted + correctly localized + globally unique", () => {
   const HUBS = [
-    "/mountain-weather", "/rain-nowcast", "/solar-weather", "/heat-stress", "/farming-weather",
-    "/surf-weather", "/wind-energy", "/fire-weather", "/uv-index", "/forecast-confidence",
-    "/soaring-weather", "/weather-records",
+    "/rain-nowcast", "/solar-weather", "/heat-stress", "/farming-weather",
+    "/surf-weather", "/fire-weather", "/uv-index", "/weather-records",
   ];
+  // Retired views (lib/seo/retired-views.ts, 16.09.2026): hub noindex, out of the sitemap.
+  const RETIRED_HUBS = ["/mountain-weather", "/wind-energy", "/forecast-confidence", "/soaring-weather"];
 
   it("every hub root is emitted in the STATIC (core) sitemap set", () => {
     const staticPaths = STATIC.map((s) => s.path);
     for (const h of HUBS) expect(staticPaths, `${h} hub is missing from the sitemap`).toContain(h);
+  });
+
+  it("no retired hub is emitted", () => {
+    const staticPaths = STATIC.map((s) => s.path);
+    for (const h of RETIRED_HUBS) expect(staticPaths, `${h} is retired`).not.toContain(h);
   });
 
   it("every hub root carries a self-referencing hreflang cluster mirroring its own gate", async () => {

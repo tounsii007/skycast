@@ -58,6 +58,7 @@ import { riverPaths } from "@/lib/seo/flood-rivers";
 import { countryCcFromSlug } from "@/lib/seo/country-slug";
 import { MA } from "@/lib/warnings/sources/meteoalarm";
 import { COUNTRY_CODES } from "@/lib/country-geo";
+import { isRetiredPath } from "@/lib/seo/retired-views";
 
 // Google caps a sitemap at 50 000 URLs AND 50 MB (uncompressed) per file. For the
 // hreflang-heavy categories the BYTE ceiling binds first, and it binds far more widely than
@@ -83,8 +84,10 @@ export const CHUNK = 4000;
 // promises daily freshness for a different 10 000 is making two claims about two different sets and
 // can defend neither. lastmod.guard.test.ts pins the two together.
 export const TOP_CITY_LOCALIZED = 10_000;
+/** Forecast variants in the sitemap only from this population on — see the variants block. */
+export const VARIANT_SITEMAP_MIN_POP = 500_000;
 
-export const STATIC: Array<{ path: string; priority: number }> = [
+const STATIC_ALL: Array<{ path: string; priority: number }> = [
   { path: "/", priority: 1 },
   { path: "/weather-map", priority: 0.8 },
   { path: "/weather-map-forecast", priority: 0.8 },
@@ -144,6 +147,9 @@ export const STATIC: Array<{ path: string; priority: number }> = [
   { path: "/imprint", priority: 0.3 },
   { path: "/contact", priority: 0.3 },
 ];
+
+/** STATIC minus the hubs of retired views (lib/seo/retired-views.ts). */
+export const STATIC = STATIC_ALL.filter((s) => !isRetiredPath(s.path));
 
 /**
  * A NAMED sitemap category. The sitemap is now segmented by category so Google
@@ -460,7 +466,12 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // does not carry is a SEPARATE URL for "tomorrow", "weekend", "14-days" and "hourly" in a village
   // of 300, whose own city page already shows all four. Four near-duplicate URLs each, ~178,600 in
   // total, all indexable and all reachable anyway through the city page and on-demand ISR.
-  const variantCities = await cityPathsAbovePop(VARIANT_MIN_POP, 500_000, true);
+  // The SITEMAP lists forecast variants only for the largest cities. GSC 06.08.–14.09.2026: the
+  // 96,488-URL `variants` category (with outdoor/faq/history/long-range) earned 658 impressions on
+  // /tomorrow + /hourly across the whole property. The pages keep their own VARIANT_MIN_POP robots
+  // gate and stay linked from every city page — listing 50k-town variants here added no discovery,
+  // only a second, louder invitation to crawl them.
+  const variantCities = await cityPathsAbovePop(VARIANT_SITEMAP_MIN_POP, 500_000, true);
   for (const p of variantCities) for (const v of FORECAST_VARIANTS) variants.push(`${p}/${v}`);
 
   // Weather maps (⭐⭐⭐), News (⭐⭐⭐), Events (⭐⭐⭐).
@@ -626,7 +637,9 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     // one rung under the curated set, which is what the curation is for.
     ["compare", 0.7, compare],
   ];
-  return defs.map(([key, priority, arr]) => {
+  // Retired views (lib/seo/retired-views.ts) leave the sitemap as whole categories: their chunk
+  // files then answer 404 via chunkCountFor, which is what tells Google to stop fetching them.
+  return defs.filter(([key]) => !isRetiredPath(`/${key}/`)).map(([key, priority, arr]) => {
     const list = uniq(arr);
     return { key, priority, build: () => list };
   });

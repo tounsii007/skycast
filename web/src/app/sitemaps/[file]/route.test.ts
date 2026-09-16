@@ -173,7 +173,7 @@ describe("sitemap chunk route", () => {
   it("emits the secondary-vertical hub roots in core-0 with their hreflang cluster", async () => {
     const { status, xml } = await body("core-0.xml");
     expect(status).toBe(200);
-    for (const hub of ["/mountain-weather", "/surf-weather", "/uv-index", "/weather-records"]) {
+    for (const hub of ["/rain-nowcast", "/surf-weather", "/uv-index", "/weather-records"]) {
       const block = xml.split("<url>").find((b) => b.includes(`<loc>https://weathervio.com${hub}</loc>`)) ?? "";
       expect(block, `${hub} hub must be present in core-0`).not.toBe("");
       // Always-present self-referencing x-default alternate proves the hreflang rule fired for the hub.

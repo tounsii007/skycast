@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { seoRobots, cityDataRobots, cityIndexRobots, microNicheRobots, SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP, primaryCityRobots, citySecondaryIndexable, isNumberedDistrictSlug } from "./robots";
+import { seoRobots, cityDataRobots, cityIndexRobots, microNicheRobots, microNicheGate, SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP, primaryCityRobots, citySecondaryIndexable, isNumberedDistrictSlug } from "./robots";
 import { PRIMARY_CITY_MIN_POP } from "./place-format";
 
 describe("seoRobots — population-aware noindex gate", () => {
@@ -79,62 +79,70 @@ describe("cityDataRobots — value plus substantive-data gate", () => {
   });
 });
 
-describe("microNicheRobots — hard crawl-budget floor for the thin-demand routes", () => {
+describe("microNicheRobots — the family is retired (retired-views.ts, 16.09.2026)", () => {
+  it("answers noindex,follow even for a top city with data, in every language", () => {
+    for (const lang of ["en", "de", "ja"]) {
+      expect(microNicheRobots({ pop: 5_000_000 }, true, lang)).toEqual({ index: false, follow: true });
+    }
+  });
+});
+
+describe("microNicheGate — hard crawl-budget floor for the thin-demand routes", () => {
   it("floor is much higher than the secondary route floor", () => {
     expect(MICRO_NICHE_MIN_POP).toBe(300_000);
     expect(MICRO_NICHE_MIN_POP).toBeGreaterThan(SECONDARY_CITY_MIN_POP);
   });
 
   it("indexes only a genuine top city that also has data", () => {
-    expect(microNicheRobots({ pop: 300_000 }, true)).toBeUndefined();
-    expect(microNicheRobots({ pop: 1_000_000 }, true)).toBeUndefined();
+    expect(microNicheGate({ pop: 300_000 }, true)).toBeUndefined();
+    expect(microNicheGate({ pop: 1_000_000 }, true)).toBeUndefined();
   });
 
   it("treats the population floor as INCLUSIVE (>=) and gates just below it", () => {
-    expect(microNicheRobots({ pop: 300_000 }, true)).toBeUndefined();
-    expect(microNicheRobots({ pop: 299_999 }, true)).toEqual({ index: false, follow: true });
+    expect(microNicheGate({ pop: 300_000 }, true)).toBeUndefined();
+    expect(microNicheGate({ pop: 299_999 }, true)).toEqual({ index: false, follow: true });
   });
 
   it("holds a LOCALIZED twin to the same 500k floor as the secondary verticals", () => {
     // Until 21.08.2026 the micro-niche twins were gated at 300k in every language — a LOWER bar
     // than the 500k the far broader secondary verticals apply to theirs, which is backwards.
     const midsize = { pop: 350_000 };
-    expect(microNicheRobots(midsize, true, "en"), "English is unchanged").toBeUndefined();
-    expect(microNicheRobots(midsize, true, "de")).toEqual({ index: false, follow: true });
-    expect(microNicheRobots(midsize, true, "ja")).toEqual({ index: false, follow: true });
+    expect(microNicheGate(midsize, true, "en"), "English is unchanged").toBeUndefined();
+    expect(microNicheGate(midsize, true, "de")).toEqual({ index: false, follow: true });
+    expect(microNicheGate(midsize, true, "ja")).toEqual({ index: false, follow: true });
     // Above the localized floor every language indexes again.
-    expect(microNicheRobots({ pop: 500_000 }, true, "de")).toBeUndefined();
+    expect(microNicheGate({ pop: 500_000 }, true, "de")).toBeUndefined();
     // The default stays English, so an un-migrated caller cannot silently de-index itself.
-    expect(microNicheRobots(midsize, true)).toBeUndefined();
+    expect(microNicheGate(midsize, true)).toBeUndefined();
   });
 
   it("still applies the English floor first, whatever the language", () => {
-    expect(microNicheRobots({ pop: 200_000 }, true, "de")).toEqual({ index: false, follow: true });
-    expect(microNicheRobots({ pop: 200_000 }, true, "en")).toEqual({ index: false, follow: true });
+    expect(microNicheGate({ pop: 200_000 }, true, "de")).toEqual({ index: false, follow: true });
+    expect(microNicheGate({ pop: 200_000 }, true, "en")).toEqual({ index: false, follow: true });
   });
 
   it("gates a substantial 50k+ city that the secondary routes WOULD index", () => {
     // Deliberately stricter: a city big enough for /air-quality is still too small for a
     // micro-niche page, so crawl equity stays on the strong pages.
     expect(cityDataRobots({ pop: 120_000 }, true)).toBeUndefined();
-    expect(microNicheRobots({ pop: 120_000 }, true)).toEqual({ index: false, follow: true });
+    expect(microNicheGate({ pop: 120_000 }, true)).toEqual({ index: false, follow: true });
   });
 
   it("does NOT grant the admin-seat exemption — a tiny district capital stays noindex", () => {
     // cityIndexRobots would index this by administrative STATUS; the micro-niche gate must not.
-    expect(microNicheRobots({ pop: 5_000 }, true)).toEqual({ index: false, follow: true });
+    expect(microNicheGate({ pop: 5_000 }, true)).toEqual({ index: false, follow: true });
   });
 
   it("forces noindex for a shadowed place regardless of population", () => {
-    expect(microNicheRobots({ pop: 2_000_000, shadowed: true }, true)).toEqual({ index: false, follow: true });
+    expect(microNicheGate({ pop: 2_000_000, shadowed: true }, true)).toEqual({ index: false, follow: true });
   });
 
   it("noindexes a qualifying top city when its page data is unavailable", () => {
-    expect(microNicheRobots({ pop: 1_000_000 }, false)).toEqual({ index: false, follow: true });
+    expect(microNicheGate({ pop: 1_000_000 }, false)).toEqual({ index: false, follow: true });
   });
 
   it("fails SAFE (noindex) for a NaN population", () => {
-    expect(microNicheRobots({ pop: Number.NaN }, true)).toEqual({ index: false, follow: true });
+    expect(microNicheGate({ pop: Number.NaN }, true)).toEqual({ index: false, follow: true });
   });
 });
 
@@ -207,16 +215,16 @@ describe("generic district labels are not places", () => {
   });
 });
 
-describe("microNicheRobots — the district rule reaches this family too", () => {
+describe("microNicheGate — the district rule reaches this family too", () => {
   it("noindexes a numbered district that clears the 300k floor", () => {
     // Bucharest Sector 3 (385,439) and Sector 6 (371,060) cleared MICRO_NICHE_MIN_POP and were
     // the only indexable district pages left on the site (measured 06.09.2026, 6 URLs).
-    expect(microNicheRobots({ pop: 385_439, slug: "sector-3" }, true)).toEqual({ index: false, follow: true });
-    expect(microNicheRobots({ pop: 371_060, slug: "sector-6", featureCode: "PPLX" }, true)).toEqual({ index: false, follow: true });
+    expect(microNicheGate({ pop: 385_439, slug: "sector-3" }, true)).toEqual({ index: false, follow: true });
+    expect(microNicheGate({ pop: 371_060, slug: "sector-6", featureCode: "PPLX" }, true)).toEqual({ index: false, follow: true });
   });
 
   it("leaves an ordinary top city untouched", () => {
-    expect(microNicheRobots({ pop: 385_439, slug: "bucuresti" }, true)).toBeUndefined();
+    expect(microNicheGate({ pop: 385_439, slug: "bucuresti" }, true)).toBeUndefined();
   });
 });
 

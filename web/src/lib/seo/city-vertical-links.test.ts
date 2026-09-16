@@ -24,13 +24,17 @@ const village: City = { ...marburg, name: "Wetter", slug: "wetter", pop: 8_000, 
 describe("cityVerticalLinks", () => {
   it("links the secondary verticals for a city above the 50k gate", () => {
     const views = cityVerticalLinks(marburg, "en").map((v) => v.view);
-    expect(views).toEqual(["uv", "heatstress", "nowcast", "fire", "mountain", "solar", "farming", "windenergy"]);
+    // mountain + windenergy are retired (retired-views.ts, 16.09.2026) and no longer linked.
+    expect(views).toEqual(["uv", "heatstress", "nowcast", "fire", "solar", "farming"]);
   });
 
-  it("adds the micro-niche verticals only above the 300k gate", () => {
-    const views = cityVerticalLinks(metro, "de").map((v) => v.view);
-    expect(views).toContain("soaring");
-    expect(views).toContain("confidence");
+  it("never links a retired view, not even for a metro (retired-views.ts, 16.09.2026)", () => {
+    for (const lang of ["en", "de"] as const) {
+      const views = cityVerticalLinks(metro, lang).map((v) => v.view);
+      for (const retired of ["soaring", "confidence", "mountain", "windenergy"]) expect(views, `${lang}/${retired}`).not.toContain(retired);
+      const more = cityMoreForLinks(metro, lang).map((l) => l.view);
+      for (const retired of ["soaring", "confidence", "mountain", "windenergy"]) expect(more, `${lang}/${retired}`).not.toContain(retired);
+    }
     expect(cityVerticalLinks(marburg, "de").map((v) => v.view)).not.toContain("soaring");
     expect(marburg.pop).toBeLessThan(MICRO_NICHE_MIN_POP);
     expect(marburg.pop).toBeGreaterThan(SECONDARY_CITY_MIN_POP);

@@ -12,6 +12,7 @@ import { localizedCity } from "@/lib/place-i18n";
 import { cityWeatherPath } from "@/lib/slug";
 import { LINKABLE_CITIES } from "@/lib/travel-data";
 import type { PageLang } from "@/lib/seo/i18n-seo";
+import { isRetiredPath } from "@/lib/seo/retired-views";
 
 const SHOW = 12;
 
@@ -37,6 +38,9 @@ export function WorldViewStrip({
   /** "" on the EN route, "/de" etc. on a localized route — prefixes the link hrefs. */
   prefix?: string;
 }) {
+  // A retired view (lib/seo/retired-views.ts) keeps its pages for visitors but emits no crawl paths
+  // into its own family — Google still holds ~18k of those URLs from before 16.09.2026.
+  if (isRetiredPath(`/${view}/`)) return null;
   const picks = spread(LINKABLE_CITIES, SHOW);
   return (
     <section className="rounded-3xl glass p-5" aria-label={heading}>

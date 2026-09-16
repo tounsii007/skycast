@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { indexDecision } from "./index-value-score";
 import { PRIMARY_CITY_MIN_POP, isAdminSeat } from "./place-format";
+import { RETIRED_ROBOTS, isRetiredView } from "./retired-views";
 
 /**
  * Population-aware index gate (noindex,follow below the threshold — kept out of the
@@ -206,7 +207,10 @@ export function primaryCityRobots(
  */
 export const MICRO_NICHE_MIN_POP = 300_000;
 
-export function microNicheRobots(
+/** The views microNicheRobots gates. */
+const MICRO_NICHE_VIEWS = ["soaring", "confidence", "air-history"];
+
+export function microNicheGate(
   city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string },
   hasData: boolean,
   /**
@@ -237,6 +241,21 @@ export function microNicheRobots(
   if (city.shadowed || !(city.pop >= MICRO_NICHE_MIN_POP)) return { index: false, follow: true };
   if (lang !== "en" && !(city.pop >= LOCALIZED_SECONDARY_MIN_POP)) return { index: false, follow: true };
   return hasData ? undefined : { index: false, follow: true };
+}
+
+/**
+ * Robots for the three micro-niche routes. All three are RETIRED (lib/seo/retired-views.ts,
+ * 16.09.2026: 17 impressions across 5,913 sitemap URLs in the site's whole life), so every page of
+ * the family answers noindex,follow and the link gates below (cityMicroNicheIndexable*) close with it.
+ * Un-retire a view there and microNicheGate — the population/language/data rule — applies again.
+ */
+export function microNicheRobots(
+  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string },
+  hasData: boolean,
+  lang = "en",
+): Metadata["robots"] {
+  if (MICRO_NICHE_VIEWS.every(isRetiredView)) return RETIRED_ROBOTS;
+  return microNicheGate(city, hasData, lang);
 }
 
 /** Combines the stable city-value gate with a page-specific data-availability gate. A route

@@ -11,6 +11,7 @@ import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { OG_LOCALE, altLocales, localizedHreflang } from "@/lib/seo/i18n-seo";
 import { isViewTranslated } from "@/lib/seo/view-seo";
+import { retireMetadata } from "@/lib/seo/retired-views";
 
 export const revalidate = 86400;
 
@@ -24,7 +25,7 @@ const ogImage = [
   },
 ];
 
-export function generateMetadata(): Metadata {
+function hubMetadata(): Metadata {
   const title = ps("en", "confidence.hubMetaTitle");
   const description = ps("en", "confidence.hubMetaDesc");
   const canonical = `${SITE_URL}${HUB_PATH}`;
@@ -35,6 +36,11 @@ export function generateMetadata(): Metadata {
     openGraph: { title, description, url: canonical, siteName: SITE_NAME, locale: OG_LOCALE.en, alternateLocale: altLocales("en"), type: "website", images: ogImage },
     twitter: { card: "summary_large_image", title, description, images: ogImage },
   };
+}
+
+// Retired view (lib/seo/retired-views.ts): the hub stays for visitors, out of the index.
+export function generateMetadata(): Metadata {
+  return retireMetadata(hubMetadata());
 }
 
 export default function ForecastConfidenceHubPage() {
