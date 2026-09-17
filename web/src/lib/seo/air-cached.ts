@@ -3,7 +3,7 @@ import { getAirQualityExtended, getAirHistoryDirect, getForecastDirect, getHisto
 import { getFloodData, getFloodMembers, getFloodDrivers } from "@/lib/flood-server";
 import { resolveWarnings } from "@/lib/warnings/dispatch";
 import type { Warn } from "@/lib/warnings/types";
-import { hasAirQualityData } from "@/lib/seo/data-quality";
+import { hasAirQualityData, hasForecastData } from "@/lib/seo/data-quality";
 import { cacheGet, cacheSet, cachedJson } from "@/lib/server/kv-cache";
 
 // Per-request-memoised upstream fetches (React cache), shared by a page's generateMetadata
@@ -138,13 +138,33 @@ export const timezoneForCoords = cache(async (lat: number, lon: number): Promise
 });
 
 /** Live forecast (airport / faq / outdoor pages), null on failure. */
+const FORECAST_STALE_TTL_S = 6 * 3600;
+const forecastKey = (lat: number, lon: number) => `fc:v1:${lat.toFixed(3)},${lon.toFixed(3)}`;
+
+/**
+ * The city forecast, with the same LAST-GOOD fallback as the air reading above — and for the same
+ * reason, on the family that matters most.
+ *
+ * `primaryCityRobots(city, hasForecastData(fc))` decides the index slot of every /weather page, so a
+ * throw here writes `noindex` into the ISR entry for the whole window. Live audit 17.09.2026 over
+ * 340 sampled /weather URLs: 31 answered noindex, among them Aix-en-Provence (140k), Tyler (Texas)
+ * and Deerfield Beach — cities whose page had been indexable minutes earlier. Both upstreams
+ * (Open-Meteo, then MET Norway) have to fail for the throw to happen, which is exactly the moment
+ * the page must NOT drop out of the index.
+ *
+ * A stale forecast is shown only in that failure window; the page's own freshness note carries the
+ * reading's time. A place that never produced a forecast still yields null.
+ */
 export const getForecastCached = cache(async (lat: number, lon: number, tz?: string) => {
+  const key = forecastKey(lat, lon);
   try {
     // tz = the place's IANA zone; keeps the local clock right when the MET Norway fallback
     // (which has no zone of its own) stands in for a throttled Open-Meteo.
-    return await getForecastDirect(lat, lon, 1800, tz);
+    const fresh = await getForecastDirect(lat, lon, 1800, tz);
+    if (hasForecastData(fresh)) await cacheSet(key, fresh, FORECAST_STALE_TTL_S);
+    return fresh;
   } catch {
-    return null;
+    return await cacheGet<Awaited<ReturnType<typeof getForecastDirect>>>(key);
   }
 });
 

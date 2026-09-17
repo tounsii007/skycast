@@ -8,7 +8,12 @@ const AIR_EXT_GOOD = {
   current: { aqi: 42, pm25: 8, pm10: 14 },
   hours: Array.from({ length: 12 }, (_, i) => ({ t: `2026-09-17T0${i % 10}:00`, usAqi: 40 + i, pm25: 7 })),
 };
-const up = vi.hoisted(() => ({ calls: 0, next: null as unknown, fail: false, extFail: false, ext: null as unknown }));
+const FC_GOOD = {
+  current: { temperature: 18, weatherCode: 1 },
+  hourly: Array.from({ length: 12 }, (_, i) => ({ time: `2026-09-17T0${i % 10}:00`, temperature: 15 + i, weatherCode: 1 })),
+  daily: Array.from({ length: 5 }, (_, i) => ({ date: `2026-09-1${i}`, tempMax: 20, tempMin: 10, weatherCode: 1 })),
+};
+const up = vi.hoisted(() => ({ calls: 0, next: null as unknown, fail: false, extFail: false, ext: null as unknown, fcFail: false, fc: null as unknown }));
 vi.mock("@/lib/forecast-server", () => ({
   getAirHistoryDirect: async () => {
     up.calls++;
@@ -19,15 +24,18 @@ vi.mock("@/lib/forecast-server", () => ({
     if (up.extFail) throw new Error("429");
     return up.ext;
   },
-  getForecastDirect: async () => null,
+  getForecastDirect: async () => {
+    if (up.fcFail) throw new Error("both upstreams down");
+    return up.fc;
+  },
   getHistoryDirect: async () => null,
   getSnowDirect: async () => null,
 }));
 vi.mock("@/lib/flood-server", () => ({ getFloodData: async () => null, getFloodMembers: async () => null, getFloodDrivers: async () => null }));
 vi.mock("@/lib/warnings/dispatch", () => ({ resolveWarnings: async () => [] }));
 
-import { getAirExtCached, getAirHistoryCached, airHistoryKey } from "./air-cached";
-import { hasAirQualityData } from "./data-quality";
+import { getAirExtCached, getForecastCached, getAirHistoryCached, airHistoryKey } from "./air-cached";
+import { hasAirQualityData, hasForecastData } from "./data-quality";
 import { __clearKvMem } from "@/lib/server/kv-cache";
 
 const full = { hoursSampled: 43_000, startDate: "2021-01-01", endDate: "2026-09-14" };
@@ -98,5 +106,30 @@ describe("getAirExtCached — an upstream blip must not de-index the city", () =
   it("returns null for a city that never produced a reading — the permanent no-coverage case", async () => {
     up.extFail = true;
     expect(await getAirExtCached(-70.5, 12.5)).toBeNull();
+  });
+});
+
+// The same rule on the family that matters most: live audit 17.09.2026 found 31 of 340 sampled
+// /weather URLs noindex — Aix-en-Provence, Tyler, Deerfield Beach — because both forecast upstreams
+// blipped while the page was regenerating.
+describe("getForecastCached — a blip must not de-index a city page", () => {
+  beforeEach(() => {
+    __clearKvMem();
+    up.fcFail = false;
+    up.fc = FC_GOOD;
+  });
+
+  it("serves the last good forecast when both upstreams fail", async () => {
+    expect(hasForecastData(await getForecastCached(48.1, 11.1))).toBe(true);
+    up.fcFail = true;
+    expect(await getForecastCached(48.2, 11.2), "nothing cached for these coordinates").toBeNull();
+    expect(hasForecastData(await getForecastCached(48.1, 11.1)), "a blip must not de-index the city").toBe(true);
+  });
+
+  it("never caches an incomplete forecast as the last good one", async () => {
+    up.fc = { current: { temperature: 18, weatherCode: 1 }, hourly: [], daily: [] };
+    expect(hasForecastData(await getForecastCached(49.5, 9.5))).toBe(false);
+    up.fcFail = true;
+    expect(await getForecastCached(49.5, 9.5)).toBeNull();
   });
 });
