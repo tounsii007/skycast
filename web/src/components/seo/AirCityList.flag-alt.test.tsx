@@ -47,7 +47,7 @@ describe("the flag on a city chip carries the country into the markup", () => {
   });
 
   it("and drops aria-hidden, which would otherwise hide the alt it just set", () => {
-    // Flag's default is `aria-hidden` + `alt=""`. Setting a label must turn BOTH off together;
+    // Flag's default is `aria-hidden` + the ISO code as alt. Setting a label must replace that alt AND drop aria-hidden;
     // an alt on an aria-hidden image is announced by nobody.
     const html = render([item({ name: "Shanghai", countryCode: "CN" })], "en");
     expect(flagImgs(html)[0]).not.toMatch(/aria-hidden/);

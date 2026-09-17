@@ -93,7 +93,13 @@ export function Flag({
       // Remount on every (stage, attempt) change so the browser re-attempts the load.
       key={`${cc}-${stage}-${attempt}`}
       src={src}
-      alt={label ?? ""}
+      // A decorative flag (no label) still carries a NON-empty alt: Bing Webmaster's
+      // "<img> has no ALT attribute" rule counts alt="" as missing and flagged every page
+      // with a flag list (17.09.2026, up to 60 per page). The ISO code is what the chip
+      // fallback shows too, and aria-hidden keeps screen readers from announcing it next
+      // to the country name, so accessibility is unchanged.
+      alt={label ?? cc.toUpperCase()}
+      aria-hidden={label ? undefined : true}
       // Lazy — NOT because the flags are expensive, but because React 19 emits a
       // <link rel="preload" as="image"> into <head> for every SSR-rendered <img> that is
       // neither loading="lazy" nor fetchPriority="low" (react-dom-server, case "img").

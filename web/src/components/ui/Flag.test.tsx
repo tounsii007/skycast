@@ -94,6 +94,9 @@ describe("Flag", () => {
 
     cleanup();
     render(<Flag code="it" />); // decorative (sits next to its own country name)
-    expect(img()?.getAttribute("alt")).toBe("");
+    // Never alt="": Bing Webmaster counts an empty alt as missing. The ISO code is the alt, and
+    // aria-hidden keeps it silent beside the country name.
+    expect(img()?.getAttribute("alt")).toBe("IT");
+    expect(img()?.getAttribute("aria-hidden")).toBe("true");
   });
 });

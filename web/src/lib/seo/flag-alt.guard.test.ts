@@ -24,8 +24,8 @@ import { readFileSync } from "node:fs";
  * screen-reader user got nothing. Those chips now pass `label`; everything else stays decorative.
  *
  * NOTE ON SEO: this is an accessibility fix, not an image-search one. Country flags are commodity
- * images and this site will not rank for them; the Ahrefs count will barely move, because the
- * decorative majority correctly keeps `alt=""`.
+ * images and this site will not rank for them; the Ahrefs count will barely move: the
+ * decorative majority stays aria-hidden (since 17.09.2026 with the ISO code as alt, see below).
  */
 
 /** The chip components measured to render a flag with no country name beside it. */
@@ -64,8 +64,15 @@ describe("the decorative majority stays decorative", () => {
   it("Flag still defaults to decorative", () => {
     // The default matters more than any call site: 100+ uses rely on it, and flipping it would
     // add 76.770 redundant announcements in one commit.
+    //
+    // 17.09.2026: the decorative alt is the ISO code, no longer "". Bing Webmaster's "<img> has
+    // no ALT attribute" rule counts alt="" as missing (19 pages, up to 60 flags each). aria-hidden
+    // is what makes a flag decorative for assistive tech, and it stays, so nothing is announced
+    // twice; the alt only speaks when the image itself fails to load, the same "DE" the chip
+    // fallback shows.
     const src = readFileSync("src/components/ui/Flag.tsx", "utf8");
-    expect(src).toMatch(/alt=\{label \?\? ""\}/);
+    expect(src).toMatch(/alt=\{label \?\? cc\.toUpperCase\(\)\}/);
+    expect(src).not.toMatch(/alt=\{label \?\? ""\}/);
     expect(src).toMatch(/aria-hidden=\{label \? undefined : true\}/);
   });
 });
