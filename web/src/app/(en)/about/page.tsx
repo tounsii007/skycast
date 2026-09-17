@@ -3,6 +3,7 @@
 // the client AboutView (localized to all UI languages); the <head> + JSON-LD stay English
 // for crawlers (this is a single English route).
 import type { Metadata } from "next";
+import Link from "next/link";
 import { legalHubMetadata } from "@/lib/seo/legal-hub";
 import { SITE_URL } from "@/lib/site";
 import { selfHreflang, LANGUAGE_CLAIM } from "@/lib/seo/i18n-seo";
@@ -36,6 +37,14 @@ export default function AboutPage() {
     <div className="space-y-5 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <AboutView />
+      {/* English-only route, so linked from the English page only (a /<lang>/ prefix would 404). */}
+      <p className="text-sm text-ink-soft">
+        Run a website? Show Weathervio forecasts on it with the{" "}
+        <Link href="/weather-widget" className="text-sky-300 underline-offset-2 hover:underline">
+          free weather widget
+        </Link>
+        .
+      </p>
       <LegalLinks current="about" />
     </div>
   );

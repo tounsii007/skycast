@@ -48,7 +48,7 @@ describe("Ahrefs Web Analytics: the CSP permits it", () => {
   /** The Content-Security-Policy the app actually sends, from next.config.ts itself. */
   const csp = async (): Promise<string> => {
     const rules = await nextConfig.headers!();
-    const global = rules.find((r) => r.source === "/:path*");
+    const global = rules.find((r) => r.source === "/:path((?!embed/).*)"); // every route except the framable widget
     expect(global, "no global header rule in next.config.ts").toBeTruthy();
     const header = global!.headers.find((h) => h.key === "Content-Security-Policy");
     expect(header, "no CSP header").toBeTruthy();

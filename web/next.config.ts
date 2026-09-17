@@ -127,7 +127,8 @@ function contentSecurityPolicy(): string {
     "object-src": ["'none'"],
     "frame-ancestors": ["'none'"], // mirrors X-Frame-Options: DENY (who may embed US)
     // The app itself embeds no iframes; the ONLY permitted ones are AdSense creatives.
-    "frame-src": AD_FRAME_SRC,
+    // 'self': the widget builder (/weather-widget) previews /embed/weather in an iframe.
+    "frame-src": ["'self'", ...AD_FRAME_SRC],
     "form-action": ["'self'"],
     "script-src": [
       "'self'",
@@ -175,6 +176,17 @@ const securityHeaders = [
   ...(process.env.NODE_ENV === "production"
     ? [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" }]
     : []),
+];
+
+/**
+ * Headers for the embeddable widget document (/embed/*, app/embed/weather/route.ts). It is the ONE
+ * route other sites may frame: no X-Frame-Options, frame-ancestors *. It runs no script and loads
+ * nothing, so its own policy can be far tighter than the site's.
+ */
+const EMBED_CSP = "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors *; base-uri 'none'; form-action 'none'";
+const embedHeaders = [
+  { key: "Content-Security-Policy", value: EMBED_CSP },
+  ...securityHeaders.filter((h) => h.key !== "Content-Security-Policy" && h.key !== "X-Frame-Options"),
 ];
 
 const nextConfig: NextConfig = {
@@ -273,7 +285,11 @@ const nextConfig: NextConfig = {
   // identical targets (pinned by proxy-slug-redirect.test.ts).
   async headers() {
     return [
-      { source: "/:path*", headers: securityHeaders },
+      // Everything except /embed/* keeps DENY; the widget gets its framable set. Next merges ALL
+      // matching entries, so the exclusion has to be in the pattern — a later /embed entry could
+      // override the CSP value but never remove X-Frame-Options.
+      { source: "/:path((?!embed/).*)", headers: securityHeaders },
+      { source: "/embed/:path*", headers: embedHeaders },
       {
         // Country-flag SVGs are IMMUTABLE bundled assets: the filename (cc) is stable and a
         // country's flag never changes for a given code. Next serves /public/* with the default

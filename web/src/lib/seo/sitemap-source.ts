@@ -148,6 +148,9 @@ const STATIC_ALL: Array<{ path: string; priority: number }> = [
   // The outdoor family index — five worldwide activity rankings under one roof. Its per-city
   // pages were already linked; the hub above them was the 404.
   { path: "/outdoor-weather", priority: 0.6 },
+  // The widget builder (17.09.2026). English only, so no hreflang cluster: hreflangCluster has no rule
+  // for it and returns null, matching the page's own canonical-only <head>.
+  { path: "/weather-widget", priority: 0.4 },
   { path: "/privacy", priority: 0.3 },
   { path: "/imprint", priority: 0.3 },
   { path: "/contact", priority: 0.3 },
