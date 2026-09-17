@@ -271,7 +271,7 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
   zh: {
     hubMetaTitle: "机场天气 — 飞行类别与METAR",
     hubMetaDesc:
-      "全球机场实时天气：飞行类别（VFR/MVFR/IFR/LIFR）、云底高度、能见度、风力以及最新METAR报文，可按国家浏览机场。",
+      "全球机场实时天气：飞行类别（VFR/MVFR/IFR/LIFR）、云底高度、能见度、风力以及最新METAR报文。收录230多个国家和地区的8000余座机场，可按国家浏览；每座机场页面另有风向罗盘、日出日落时间和附近机场。",
     countryMetaTitle: "{country}机场天气 — 飞行类别",
     countryMetaDesc:
       "{country}所有机场的实时天气：飞行类别（VFR/MVFR/IFR/LIFR）、云底高度、能见度、风力以及最新的METAR报文。",

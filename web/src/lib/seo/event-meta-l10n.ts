@@ -293,7 +293,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   zh: {
     titleTpl: "{name}天气：预报与往年气候参考",
-    descTpl: "{name}（{city}，{country}）{dates}天气：临近看预报，其余看往年气候。",
+    descTpl: "{name}（{city}，{country}）{dates}天气：活动临近时看实时预报，其余时间参考往年同期气候。另列出活动期间的平均最高与最低气温、降雨概率和风力，并附出行携带建议。",
     crumbTpl: "{name}天气",
     datasetTpl: "{name}每日天气",
     datasetDescTpl: "{name}（{city}，{country}）活动期间每一天的典型天气与预报数据：最高气温、最低气温、降水量、风力和云量。",

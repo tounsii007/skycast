@@ -176,7 +176,7 @@ export const OUTDOOR_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
   zh: {
     hubMetaTitle: "户外天气 — 徒步、跑步与骑行",
     hubMetaDesc:
-      "适合外出的天气吗？徒步、跑步、骑行、露营和烧烤的实时评分，附全球排行榜，也可查询任意城市。",
+      "适合外出的天气吗？徒步、跑步、骑行、露营和烧烤的实时评分，附全球排行榜，也可查询任意城市。每项活动都给出理想气温区间和最关键的天气条件，排行榜会对雷暴、降雪和降雨天气明显扣分。",
   },
   ko: {
     hubMetaTitle: "야외 활동 날씨 — 등산, 러닝, 자전거",

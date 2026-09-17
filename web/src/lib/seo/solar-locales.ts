@@ -2101,7 +2101,7 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.h1": "{city}（{country}）光伏发电预报",
     "solar.breadcrumb": "光伏",
     "solar.hubMetaTitle": "光伏发电预报——按城市查看发电量与辐照度",
-    "solar.hubMetaDesc": "任意城市的光伏发电预报：实时太阳辐照度、每kWp预期光伏发电量、云层损失、最佳自用时段以及7天发电展望。",
+    "solar.hubMetaDesc": "任意城市的光伏发电预报：实时太阳辐照度、每kWp预期光伏发电量、云层损失、最佳自用时段以及7天发电展望。数值按每kWp归一化，乘以装机容量即可估算发电量；欧洲、非洲、亚洲和大洋洲另有卫星观测辐照度与预报的对比。",
     "solar.hubH1": "全球光伏发电预报",
     "solar.hubTagline": "任意地点的实时辐照度、光伏发电量与自用时机。",
     "solar.unavailable": "实时太阳辐照度数据暂时不可用，请稍后刷新。",

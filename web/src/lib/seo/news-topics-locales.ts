@@ -621,7 +621,7 @@ export const NEWS_TOPICS_LOCALES: Partial<Record<PageLang, Record<string, string
     "news.link.bestRankings": `最佳天气城市排行`,
     "news.more": `更多天气资讯`,
     "news.weather.metaTitle": `天气资讯——实时天气状况与全球极值`,
-    "news.weather.metaDesc": `全球各地最新实时天气——来自Weathervio的当前极值、排行榜与交互式地图。`,
+    "news.weather.metaDesc": `全球各地最新实时天气——来自Weathervio的当前极值、排行榜与交互式地图。热浪、寒潮、风暴、暴雨、空气质量、撒哈拉沙尘、花粉、紫外线和热带夜等主题按城市实时排名，既有欧洲范围的榜单，也有一百多个国家的国别专题，随预报约每小时更新。`,
     "news.weather.label": `天气资讯`,
     "news.heat.metaTitle": `欧洲热浪——实时气温`,
     "news.heat.metaDesc": `追踪欧洲各地当前的高温：30座城市按实时气温排名，突出此刻最热的城市，附气温分布图，并解读怎样才算热浪，以及热夜与高温易感人群，每小时实时更新。`,

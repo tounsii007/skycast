@@ -2573,7 +2573,11 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "heroFresh": "新雪 {cm} cm",
     "heroNoBase": "无底雪",
     "liftNote": "缆车运营状况因运营商和日期而异——开放的缆车和雪道请查看雪场自己的报告。",
-    "metaDesc": "{name}（{country}）实时滑雪天气：积雪深度、本周新雪、气温以及雪道状况。",
+    "metaDesc": "{name}（{country}）实时滑雪天气：积雪深度、未来7天新雪、昼夜气温、雪线、风力与阵风，另有7天雪道展望、雪道评分和估算的雪崩危险等级（非官方），并汇总当前的雪道状况。",
+    // Nur fuer Skigebiete OHNE eigenen Einleitungssatz: mit Lead laesst composeMetaDesc der
+    // Vorlage nur ~48 Zeichen (gemessen ueber alle 115 zh-Leads: 78-97 von 115 endeten sonst
+    // auf "…"). Diese kuerzere Fassung — der bisherige Text — dient den Seiten MIT Lead.
+    "metaDescLead": "{name}（{country}）实时滑雪天气：积雪深度、未来7天新雪、气温以及雪道状况。",
     "metaTitle": "{name}积雪报告与滑雪天气——积雪深度与新雪",
     "offSeason": "{name} 目前处于淡季——雪道无雪，气温偏高。积雪深度与新雪预报将在冬季恢复；下方的实时气温和风力全年准确。",
     "outlookTitle": "7天雪道展望",

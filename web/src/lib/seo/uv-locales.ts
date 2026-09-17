@@ -1312,7 +1312,7 @@ export const UV_PS_LOCALES: Record<string, Record<string, string>> = {
     "uv.h1": "{city}（{country}）紫外线指数",
     "uv.breadcrumb": "紫外线指数",
     "uv.hubMetaTitle": "紫外线指数与防晒预报——峰值紫外线、防护时段与7天展望",
-    "uv.hubMetaDesc": "全球任意地点的紫外线指数预报：当前紫外线指数、今日峰值及时刻、防晒防护时段，以及依据WHO色带的7天每日最高值展望。",
+    "uv.hubMetaDesc": "全球任意地点的紫外线指数预报：当前紫外线指数、今日峰值及时刻、防晒防护时段，以及依据WHO色带的7天每日最高值展望。另给出晴空紫外线指数，显示云层削减了多少；按WHO建议，紫外线指数达到3及以上即需防护。",
     "uv.hubH1": "全球紫外线指数",
     "uv.hubTagline": "地球上任意一点的紫外线指数、峰值、防护时段与7天展望。",
     "uv.unavailable": "紫外线指数数据暂时不可用。请稍后刷新。",

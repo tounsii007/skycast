@@ -61,12 +61,18 @@ export async function skiMetadata(slug: string, lang: string): Promise<Metadata>
   // The resort table wins over the city exonym; both fall back to the English name.
   const metaName = localizedSkiName(slug, localizedCity(r.name, lang, r.countryCode), lang as never);
   const title = t("metaTitle", { name: metaName });
-  const baseDesc = t("metaDesc", { name: metaName, country: localizedCountry(r.countryCode, lang, r.country) });
+  const lead = skiDescOverride(slug, lang, metaName) ?? (r.blurb ? localizedBlurb(r.blurb, lang) : undefined);
+  // A language may ship a SHORTER tail for the lead case: composeMetaDesc guarantees the tail only
+  // MIN_TAIL characters, and a CJK lead is long enough to clamp a full-length template into an
+  // ellipsis (measured for zh: 78-97 of the 115 curated leads). "metaDescLead" is optional — where
+  // no language defines it, skiStrings returns the key itself and the normal template is used.
+  const leadKey = lead && t("metaDescLead") !== "metaDescLead" ? "metaDescLead" : "metaDesc";
+  const baseDesc = t(leadKey, { name: metaName, country: localizedCountry(r.countryCode, lang, r.country) });
   // Prepend the curated per-resort characterisation so every resort's meta description carries a
   // unique lead fragment. Same precedence as the body lead (below): the hand-written sentence
   // wins over the two-word blurb, which is a language-neutral placeholder identical in all langs.
   // The snippet a searcher reads and the sentence under the H1 are then the same sentence.
-  const description = composeMetaDesc(skiDescOverride(slug, lang, metaName) ?? (r.blurb ? localizedBlurb(r.blurb, lang) : undefined), baseDesc);
+  const description = composeMetaDesc(lead, baseDesc);
   const translated = lang !== "en" && hasSkiLocale(lang);
   const enPath = `/ski-weather/${curatedSlug(r.name)}`;
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;

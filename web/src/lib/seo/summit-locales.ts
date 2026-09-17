@@ -4290,7 +4290,7 @@ export const SUMMIT_LOCALES: Partial<Record<PageLang, Record<string, string>>> =
     "summit.h1": "{mountain}天气",
     "summit.breadcrumb": "山峰",
     "summit.regionMetaTitle": "{region}的主要山峰——峰顶预报",
-    "summit.regionMetaDesc": "{region}最高、最著名的山峰：以峰顶为基准的预报，包含峰顶的实际气温和风力、零度层高度、雪线以及活动评分。共 {count} 座山。",
+    "summit.regionMetaDesc": "{region}最高、最著名的山峰：以峰顶为基准的预报，包含峰顶的实际气温和风力、零度层高度、雪线以及活动评分。共 {count} 座山，均标注峰顶海拔并可搜索；每座山另有徒步、攀登和滑雪指数的最佳时段、危险指数与多日展望。",
     "summit.regionH1": "{region}的主要山峰",
     "summit.regionLead": "{region}最高、最著名的山峰——每座都提供以峰顶为基准的预报（峰顶实际海拔处的气温和风力）、零度层高度和雪线，以及徒步、攀登和滑雪评分。共 {count} 座山，按海拔排序。",
     "summit.search": "搜索山峰或国家…",

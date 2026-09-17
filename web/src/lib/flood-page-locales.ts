@@ -251,10 +251,10 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
   },
   "zh": {
     "page.floodRiskTitle": "洪水风险",
-    "page.floodRiskDesc": "全球任意地点的河流洪水风险：当前流量、与常年值的偏差、趋势、GloFAS 集合离散度及季节性洪水风险——模型参考信息，非官方预警。",
+    "page.floodRiskDesc": "全球任意地点的河流洪水风险：当前流量、与常年值的偏差、7 天、30 天和 90 天趋势、GloFAS 50 个成员的集合离散度，以及对照 2 年、5 年和 20 年一遇水位评估的季节性洪水风险——模型参考信息，非官方预警。",
     "page.floodRiskLocalCta": "查看您所在地的洪水风险",
     "page.riverWeatherTitle": "河流状况",
-    "page.riverWeatherDesc": "全球任意地点的河流状况：当前流量、流量与季节常年值对比、趋势、GloFAS 集合预报及月度流量模式。",
+    "page.riverWeatherDesc": "全球任意地点的河流状况：当前流量（立方米每秒）、流量与季节常年值对比、7 天、30 天和 90 天趋势、GloFAS 集合预报及月度流量模式。数据为水文模型模拟值，每日更新，并非水文站实测。",
     "page.riverWeatherLocalCta": "查看您附近的河流"
   }
 };

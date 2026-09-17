@@ -1283,7 +1283,7 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.h1": "{city}（{country}）的火险天气",
     "fire.breadcrumb": "火险天气",
     "fire.hubMetaTitle": "火险天气——野火危险评分、要素与展望",
-    "fire.hubMetaDesc": "适用于全球任意地点的野火危险天气：由高温、湿度、风力和距上次降雨天数得出的0–100火险评分，附7天展望。为模型参考，并非官方预警。",
+    "fire.hubMetaDesc": "适用于全球任意地点的野火危险天气：由高温、湿度、风力和距上次降雨天数得出的0–100火险评分，分为从低到极高的等级，并列出当日最低湿度、最大风速和饱和水汽压差等要素，附7天展望。为模型参考，并非官方预警。",
     "fire.hubH1": "全球火险天气",
     "fire.hubTagline": "面向地球上任意地点的野火危险衍生评分、其构成要素及7天展望。",
     "fire.unavailable": "火险天气数据暂时不可用，请稍后刷新。",
