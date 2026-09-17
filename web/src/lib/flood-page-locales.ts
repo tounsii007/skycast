@@ -134,7 +134,7 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
     "page.floodRiskDesc": "전 세계 모든 지점의 하천 홍수 위험: 현재 유량, 평년값 대비 편차, 추이, GloFAS 앙상블 분산 및 계절별 홍수 위험. 공식 경보가 아닌 모델 참고 정보입니다.",
     "page.floodRiskLocalCta": "내 위치의 홍수 위험 보기",
     "page.riverWeatherTitle": "하천 상황",
-    "page.riverWeatherDesc": "전 세계 모든 지점의 하천 상황: 현재 유량, 계절 평년값 대비 유량, 추이, GloFAS 앙상블 예측 및 월별 유량 패턴.",
+    "page.riverWeatherDesc": "전 세계 모든 지점의 하천 상황: 현재 유량(m³/s), 계절 평년값 대비 유량, 7·30·90일 추이, 50개 멤버 GloFAS 앙상블 예측 및 월별 유량 패턴. 실제 수위계가 아닌 모델 값으로 매일 갱신됩니다.",
     "page.riverWeatherLocalCta": "내 주변 하천 보기"
   },
   "lt": {

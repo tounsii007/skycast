@@ -1358,7 +1358,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "heroFresh": "신설 {cm} cm",
     "heroNoBase": "적설 없음",
     "liftNote": "리프트 운행 상태는 운영사와 날짜에 따라 다릅니다. 운영 중인 리프트와 슬로프는 리조트의 공식 안내를 확인하세요.",
-    "metaDesc": "{name}({country})의 실시간 스키 날씨: 적설량, 이번 주 신설, 기온, 슬로프 상태.",
+    "metaDesc": "{name}({country})의 실시간 스키 날씨: 적설량, 7일 신설, 주간·야간 기온, 설선 고도, 바람과 돌풍을 확인하고 일별 강설 예보로 다가오는 슬로프 상태를 미리 살펴보세요.",
     "metaTitle": "{name} 적설 정보 & 스키 날씨: 적설량과 신설",
     "offSeason": "현재 {name} 지역은 비수기입니다. 슬로프에 눈이 없고 기온이 높습니다. 적설량과 신설 예보는 겨울 시즌에 다시 제공됩니다. 아래의 실시간 기온과 바람은 연중 정확합니다.",
     "outlookTitle": "7일 슬로프 전망",

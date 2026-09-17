@@ -641,7 +641,7 @@ export const NEWS_TOPICS_LOCALES: Partial<Record<PageLang, Record<string, string
     "news.link.bestRankings": `날씨 좋은 도시 순위`,
     "news.more": `날씨 뉴스 더 보기`,
     "news.weather.metaTitle": `날씨 뉴스: 실시간 기상 상황과 세계 극값`,
-    "news.weather.metaDesc": `전 세계 최신 실시간 날씨: Weathervio가 전하는 현재 극값, 순위, 인터랙티브 지도.`,
+    "news.weather.metaDesc": `전 세계 최신 실시간 날씨: Weathervio가 전하는 현재 극값, 순위, 인터랙티브 지도. 나라별로 폭염, 호우, 대기질 같은 주제의 도시 순위를 매시간 새로 매겨 보여 드립니다.`,
     "news.weather.label": `날씨 뉴스`,
     "news.heat.metaTitle": `유럽 폭염: 실시간 기온`,
     "news.heat.metaDesc": `유럽 폭염 실시간 현황: 30개 도시의 현재 기온 순위와 지금 가장 더운 도시를 매시간 업데이트하고, 기온 분포 차트와 폭염의 기준, 열대야, 취약 계층을 다룬 해설도 제공합니다.`,

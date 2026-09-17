@@ -181,7 +181,7 @@ export const OUTDOOR_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
   ko: {
     hubMetaTitle: "야외 활동 날씨 — 등산, 러닝, 자전거",
     hubMetaDesc:
-      "밖에 나가기 좋은 날씨일까요? 등산, 러닝, 자전거, 캠핑, 바비큐의 실시간 점수와 세계 순위, 원하는 도시까지 확인하세요.",
+      "밖에 나가기 좋은 날씨일까요? 등산, 러닝, 자전거, 캠핑, 바비큐별로 기온, 비, 바람, 햇볕을 따져 매긴 실시간 점수와 세계 순위를 보고, 원하는 도시의 점수까지 확인하세요.",
   },
   vi: {
     hubMetaTitle: "Thời tiết ngoài trời — đi bộ, chạy và xe đạp",
