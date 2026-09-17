@@ -37,6 +37,8 @@ const CALLERS = [
   // through, and home-anchor resolves the anchor's zone via timezoneForCoords before fetching.
   "src/components/seo/Pollen.tsx",
   "src/lib/home-anchor.ts",
+  // The embeddable widget (v1.26.94) passes the resolved place's city.timezone.
+  "src/app/embed/weather/route.ts",
 ];
 
 const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8");
