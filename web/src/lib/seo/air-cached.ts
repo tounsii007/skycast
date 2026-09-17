@@ -3,7 +3,8 @@ import { getAirQualityExtended, getAirHistoryDirect, getForecastDirect, getHisto
 import { getFloodData, getFloodMembers, getFloodDrivers } from "@/lib/flood-server";
 import { resolveWarnings } from "@/lib/warnings/dispatch";
 import type { Warn } from "@/lib/warnings/types";
-import { cachedJson } from "@/lib/server/kv-cache";
+import { hasAirQualityData } from "@/lib/seo/data-quality";
+import { cacheGet, cacheSet, cachedJson } from "@/lib/server/kv-cache";
 
 // Per-request-memoised upstream fetches (React cache), shared by a page's generateMetadata
 // (to decide indexability) and its render, so a single request fetches the upstream at most
@@ -11,12 +12,34 @@ import { cachedJson } from "@/lib/server/kv-cache";
 // the same "unavailable" state and the metadata can noindex a transient thin fallback instead
 // of letting an Open-Meteo 429 land it in the index. Recovers to indexable on the next good ISR pass.
 
-/** AQI/pollen extended reading (air-quality + pollen pages). */
+/**
+ * AQI/pollen extended reading (air-quality + pollen pages), with a LAST-GOOD fallback.
+ *
+ * WHY THE FALLBACK. The index gate of both pages is `cityDataRobots(city, hasAirQualityData(ext))`,
+ * so a null here does not merely thin the page — it writes `noindex` into the ISR entry and keeps
+ * it there for the whole 30-minute window. Measured live on 17.09.2026, minutes apart:
+ *
+ *   79 of 80 sampled /air-quality/* URLs → noindex
+ *    4 of 12 sampled a few minutes later → noindex
+ *
+ * That is an upstream blip (Open-Meteo's air API is this family's only source and rate-limits
+ * easily), not a judgement about the city, and Google's guidance for a temporary outage is to keep
+ * the URL out of the noindex state. So a good reading is mirrored into the shared KV cache and
+ * re-used when the fetch fails: the page renders the last known hour (its freshness note dates it)
+ * and stays indexable. A city that has never produced a reading still yields null — the permanent
+ * "no CAMS coverage here" case the gate was written for.
+ */
+const AIR_EXT_STALE_TTL_S = 6 * 3600;
+const airExtKey = (lat: number, lon: number) => `airext:v1:${lat.toFixed(3)},${lon.toFixed(3)}`;
+
 export const getAirExtCached = cache(async (lat: number, lon: number) => {
+  const key = airExtKey(lat, lon);
   try {
-    return await getAirQualityExtended(lat, lon);
+    const fresh = await getAirQualityExtended(lat, lon);
+    if (hasAirQualityData(fresh)) await cacheSet(key, fresh, AIR_EXT_STALE_TTL_S);
+    return fresh;
   } catch {
-    return null;
+    return await cacheGet<Awaited<ReturnType<typeof getAirQualityExtended>>>(key);
   }
 });
 

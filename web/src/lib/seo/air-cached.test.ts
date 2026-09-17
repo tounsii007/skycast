@@ -4,14 +4,21 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 // 2 MB fetch-cache limit — so before v1.26.63 every ISR regeneration re-downloaded it. The
 // aggregate now sits in the shared kv cache. These tests go through that cache on purpose with
 // DIFFERENT arguments that round to the same key, so React's per-request `cache` cannot fake a hit.
-const up = vi.hoisted(() => ({ calls: 0, next: null as unknown, fail: false }));
+const AIR_EXT_GOOD = {
+  current: { aqi: 42, pm25: 8, pm10: 14 },
+  hours: Array.from({ length: 12 }, (_, i) => ({ t: `2026-09-17T0${i % 10}:00`, usAqi: 40 + i, pm25: 7 })),
+};
+const up = vi.hoisted(() => ({ calls: 0, next: null as unknown, fail: false, extFail: false, ext: null as unknown }));
 vi.mock("@/lib/forecast-server", () => ({
   getAirHistoryDirect: async () => {
     up.calls++;
     if (up.fail) throw new Error("429");
     return up.next;
   },
-  getAirQualityExtended: async () => null,
+  getAirQualityExtended: async () => {
+    if (up.extFail) throw new Error("429");
+    return up.ext;
+  },
   getForecastDirect: async () => null,
   getHistoryDirect: async () => null,
   getSnowDirect: async () => null,
@@ -19,7 +26,8 @@ vi.mock("@/lib/forecast-server", () => ({
 vi.mock("@/lib/flood-server", () => ({ getFloodData: async () => null, getFloodMembers: async () => null, getFloodDrivers: async () => null }));
 vi.mock("@/lib/warnings/dispatch", () => ({ resolveWarnings: async () => [] }));
 
-import { getAirHistoryCached, airHistoryKey } from "./air-cached";
+import { getAirExtCached, getAirHistoryCached, airHistoryKey } from "./air-cached";
+import { hasAirQualityData } from "./data-quality";
 import { __clearKvMem } from "@/lib/server/kv-cache";
 
 const full = { hoursSampled: 43_000, startDate: "2021-01-01", endDate: "2026-09-14" };
@@ -64,5 +72,31 @@ describe("getAirHistoryCached", () => {
     up.fail = false;
     expect(await getAirHistoryCached(30.10001, 10.10001)).toEqual(full);
     expect(up.calls).toBe(2);
+  });
+});
+
+// ── upstream blip must not de-index a city ──────────────────────────────────────────────────
+// Measured live 17.09.2026: 79 of 80 sampled /air-quality/* URLs answered noindex, and 4 of 12 a
+// few minutes later. The ISR entry freezes whatever the gate decided for 30 minutes, so a crawl
+// during an Open-Meteo blip costs the index slot. getAirExtCached therefore mirrors a good
+// reading into the kv cache and serves it when the fetch throws.
+describe("getAirExtCached — an upstream blip must not de-index the city", () => {
+  beforeEach(() => {
+    __clearKvMem();
+    up.extFail = false;
+    up.ext = AIR_EXT_GOOD;
+  });
+
+  it("serves the last good reading when the fetch throws, so the gate stays indexable", async () => {
+    expect(hasAirQualityData(await getAirExtCached(52.1, 13.1))).toBe(true);
+    up.extFail = true;
+    // Different coordinates → its own React-cache entry AND its own kv key: nothing to fall back on.
+    expect(await getAirExtCached(52.2, 13.2), "no last-good value for these coordinates yet").toBeNull();
+    expect(hasAirQualityData(await getAirExtCached(52.1, 13.1)), "a blip must not turn a known-good city thin").toBe(true);
+  });
+
+  it("returns null for a city that never produced a reading — the permanent no-coverage case", async () => {
+    up.extFail = true;
+    expect(await getAirExtCached(-70.5, 12.5)).toBeNull();
   });
 });
