@@ -20,7 +20,7 @@ import { localizedCity, localizedCountry, localizedRegion } from "@/lib/place-i1
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { windowVariantDescription } from "@/lib/seo/city-vertical-meta";
 import { cityDescOverride } from "@/lib/seo/city-desc-overrides";
-import { composeMetaDesc } from "@/lib/seo/meta-description";
+import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
 
 // Split a trailing time-variant (tomorrow/weekend/14-days/hourly) off the slug.
 // Variant pages are localized ONLY for languages in `hasVariantLocale` (ar/fa);
@@ -118,7 +118,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const path = `/weather/${reg.countrySlug}/${reg.regionSlug}`;
     const canonical = `${SITE_URL}/${lang}${path}`;
     const title = ps(lang, "region.metaTitle", vars);
-    const description = ps(lang, "region.metaDesc", vars);
+    const description = fitMetaDesc(ps(lang, "region.metaDesc", vars));
     const indexable = (await citiesInRegion(reg.countryCode, reg.regionSlug, 5)).length >= 5;
     return {
       title,

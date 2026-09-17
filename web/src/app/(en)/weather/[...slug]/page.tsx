@@ -18,7 +18,8 @@ import { primaryCityRobots } from "@/lib/seo/robots";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { windowVariantDescription } from "@/lib/seo/city-vertical-meta";
 import { cityDescOverride } from "@/lib/seo/city-desc-overrides";
-import { composeMetaDesc } from "@/lib/seo/meta-description";
+import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
+import { ps } from "@/lib/seo/i18n-seo-pages";
 
 // ISR: each city page is generated on first request and re-validated every 30 min.
 export const revalidate = 1800;
@@ -127,7 +128,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (reg) {
     const country = countryName(reg.countryCode);
     const title = clampTitle(`${reg.regionName} Weather — Forecasts for Every City`);
-    const description = `Weather across ${reg.regionName}, ${country}: current conditions and the 16-day forecast for every city in the region.`;
+    // The same dictionary entry the visible subtitle (RegionHub) and the /<lang>/ twins read — this
+    // used to be a hand-copied English string that drifted from it. fitMetaDesc: a long region name
+    // ("Mecklenburg-Western Pomerania") would otherwise push it past 160.
+    const description = fitMetaDesc(ps("en", "region.metaDesc", { region: reg.regionName, country }));
     const regPath = `/weather/${reg.countrySlug}/${reg.regionSlug}`;
     const canonical = `${SITE_URL}${regPath}`;
     const indexable =

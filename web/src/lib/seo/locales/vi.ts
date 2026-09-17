@@ -100,7 +100,7 @@ export const psStrings: Record<string, string> = {
  "country.cities": "Các thành phố ở {country}",
  "country.regions": "Các vùng ở {country}",
  "region.metaTitle": "Thời tiết {region} — dự báo cho mọi thành phố",
- "region.metaDesc": "Thời tiết khắp {region}, {country}: điều kiện hiện tại và dự báo 16 ngày cho mọi thành phố trong vùng.",
+ "region.metaDesc": "Thời tiết khắp {region}, {country}: nhiệt độ hiện tại của tối đa 80 thành phố trên một trang, mỗi thành phố đều có dự báo theo giờ và 16 ngày chỉ cách một cú nhấp.",
  "region.h1": "Thời tiết tại {region}, {country}",
  "region.cities": "Các thành phố ở {region}",
  "best.metaTitle": "Thời tiết đẹp nhất ở {country} ngay lúc này — xếp hạng thành phố trực tiếp",
