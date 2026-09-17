@@ -266,7 +266,7 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "世界各地の空港のリアルタイム気象：飛行カテゴリー（VFR/MVFR/IFR/LIFR）、雲底高度、視程、風、最新のMETAR。国別に空港を探せます。",
     countryMetaTitle: "{country}の空港の天気——飛行カテゴリー",
     countryMetaDesc:
-      "{country}のすべての空港のリアルタイム気象：飛行カテゴリー（VFR/MVFR/IFR/LIFR）、雲底高度、視程、風、最新のMETAR。",
+      "{country}のすべての空港をIATAコード付きで一覧にしています。各空港のページでは、飛行カテゴリー（VFR/MVFR/IFR/LIFR）、雲底高度、視程、風、最新のMETARをリアルタイムで確認でき、日の出・日の入りの時刻も表示します。",
   },
   zh: {
     hubMetaTitle: "机场天气 — 飞行类别与METAR",

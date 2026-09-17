@@ -356,7 +356,7 @@ export const NEWS_EXTRA_2_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   ja: {
     "news.aqi.metaTitle": "ヨーロッパの大気質：ライブAQIランキング",
-    "news.aqi.metaDesc": "ヨーロッパ各地の大気汚染をチェック。いま最も空気が汚れている都市を、ライブで1時間ごとに更新します。",
+    "news.aqi.metaDesc": "ヨーロッパ各地の大気汚染をチェック。主要都市をUS AQIの値でランキングし、いま最も空気が汚れている都市がわかります。ランキングは1時間ごとにライブで更新。値の分布グラフと、AQIの数値が健康にとって何を意味するかの解説も掲載しています。",
     "news.aqi.label": "ヨーロッパの大気質",
     "news.aqi.lead": "いまヨーロッパで最も大気汚染がひどい主要都市は{city}で、US AQIは{value}です。ヨーロッパ{count}都市の大気質ライブランキングを、1時間ごとに更新してお届けします。",
     "news.aqi.explainTitle": "AQIの数値が意味するもの",

@@ -601,7 +601,7 @@ export const NEWS_TOPICS_LOCALES: Partial<Record<PageLang, Record<string, string
     "news.link.bestRankings": `天気の良い都市ランキング`,
     "news.more": `天気ニュースをもっと見る`,
     "news.weather.metaTitle": `天気ニュース：ライブの気象状況と世界の極値`,
-    "news.weather.metaDesc": `世界各地の最新のライブ天気：Weathervioが伝える現在の極値、ランキング、インタラクティブマップ。`,
+    "news.weather.metaDesc": `世界各地の最新のライブ天気：暑さ、寒さ、雨、雪、強風、大気質、花粉などのテーマごとに、Weathervioが都市を最新の予報値でランキングし、約1時間ごとに更新します。現在の極値を国別にチェックできます。`,
     "news.weather.label": `天気ニュース`,
     "news.heat.metaTitle": `ヨーロッパの熱波：ライブ気温`,
     "news.heat.metaDesc": `ヨーロッパのいまの暑さを追跡：主要30都市を現在の気温でランキングし、いま最も暑い都市をひと目で。気温の分布グラフと、寝苦しい夜や暑さに弱い人への影響など熱波の解説も。1時間ごとに更新。`,

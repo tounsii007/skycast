@@ -2029,7 +2029,7 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.h1": "{city}（{country}）の太陽光発電予報",
     "solar.breadcrumb": "太陽光",
     "solar.hubMetaTitle": "太陽光発電予報：都市別のPV発電量と日射量",
-    "solar.hubMetaDesc": "あらゆる都市の太陽光発電予報：リアルタイムの日射量、kWpあたりの予想PV発電量、雲による損失、最適な自家消費時間帯、7日間の発電見通し。",
+    "solar.hubMetaDesc": "あらゆる都市の太陽光発電予報：リアルタイムの日射量、kWpあたりの予想PV発電量と晴天時の発電ポテンシャル、雲による損失、ピーク出力と自家消費に最適な時間帯、7日間の発電見通し。対応地域では衛星による観測値も表示します。",
     "solar.hubH1": "世界の太陽光発電予報",
     "solar.hubTagline": "あらゆる地点のリアルタイム日射量、PV発電量、自家消費のタイミング。",
     "solar.unavailable": "リアルタイムの日射量データを一時的に取得できません。しばらくしてから更新してください。",

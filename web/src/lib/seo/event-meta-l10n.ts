@@ -149,7 +149,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   ja: {
     titleTpl: "{name}の天気：予報と例年の傾向",
-    descTpl: "{name}（{city}・{country}）{dates}の予報。期間外は例年の気候。",
+    descTpl: "{city}（{country}）で開かれる{name}（{dates}）の天気。開催日が予報の範囲に入るとリアルタイムの予報を、それまでは例年の気候を表示し、最高・最低気温、降水量、風、雲量を日ごとに確認できます。",
     crumbTpl: "{name}の天気",
     datasetTpl: "{name}の日別天気",
     datasetDescTpl: "{city}（{country}）で開催される{name}の全日程について、日ごとの例年値と予報値（最高・最低気温、降水量、風、雲量）をまとめたデータ。",

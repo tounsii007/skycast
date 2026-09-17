@@ -126,7 +126,7 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
     "page.floodRiskDesc": "世界中のあらゆる地点の河川洪水リスク：現在の流量、平年値からの偏差、推移、GloFAS アンサンブルのばらつき、季節ごとの洪水リスク。公式の警報ではなく、モデルによる参考情報です。",
     "page.floodRiskLocalCta": "現在地の洪水リスクを見る",
     "page.riverWeatherTitle": "河川の状況",
-    "page.riverWeatherDesc": "世界中のあらゆる地点の河川の状況：現在の流量、季節平年値との比較、推移、GloFAS アンサンブル予測、月別の流量パターン。",
+    "page.riverWeatherDesc": "世界中のあらゆる地点の河川の状況：現在の流量（m³/s）、季節平年値との比較、7日・30日・90日の推移、50メンバーによる GloFAS アンサンブル予測、過去の記録から見た月別の流量パターン。",
     "page.riverWeatherLocalCta": "近くの河川を見る"
   },
   "ko": {
