@@ -20,7 +20,9 @@ import '../../../core/widgets/weather_glyph.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../../shell/nav_provider.dart';
-import '../../radar/data/rainviewer_api.dart';
+import '../../radar/data/radar_api.dart';
+import '../../radar/data/radar_coverage.dart';
+import '../../radar/data/radar_providers.dart';
 import '../data/world_cities.dart';
 import '../domain/map_field.dart';
 import '../domain/isotherms.dart';
@@ -29,11 +31,13 @@ import '../domain/isotherms.dart';
 const _countryZoom = 5.2;
 
 /// Weather overlay axis — orthogonal to the basemap style (mirrors the web
-/// unified WeatherMap: none / precip (radar) / clouds (satellite) / temp / wind).
+/// unified WeatherMap: none / precip (national radars) / clouds / temp / wind).
 enum MapOverlay { none, precip, clouds, temp, wind }
 
 extension on MapOverlay {
-  bool get isField => this == MapOverlay.temp || this == MapOverlay.wind;
+  /// Sampled IDW fields over the visible cities. Clouds is a cloud-cover field like on the
+  /// web map — the former satellite imagery came from a non-commercial source.
+  bool get isField => this == MapOverlay.temp || this == MapOverlay.wind || this == MapOverlay.clouds;
   String get labelKey => switch (this) {
         MapOverlay.none => 'map.overlayNone',
         MapOverlay.precip => 'map.layerPrecip',
@@ -127,8 +131,9 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
   Timer? _debounce;
   int _seq = 0;
 
-  // RainViewer (precip radar + satellite clouds).
-  RainViewerData? _rv;
+  // Licence-safe national radars (DWD, NOAA/NWS MRMS, ECCC/MSC, FMI) on one shared timeline.
+  List<RadarSlot>? _radar;
+  bool _radarLoading = false;
   int _frame = 0;
   bool _playing = true;
   Timer? _radarTimer;
@@ -141,23 +146,27 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     if (s != null && s >= 0 && s < _basemaps.length) _style = s;
     final o = prefs.getInt('skycast.map.overlay');
     if (o != null && o >= 0 && o < MapOverlay.values.length) _overlay = MapOverlay.values[o];
-    // Lazy: only fetch RainViewer when the active overlay actually needs it
-    // (precip radar / clouds satellite) — saves a network round-trip + timer
-    // for users who open the map on temp/wind/none.
-    if (_overlay == MapOverlay.precip || _overlay == MapOverlay.clouds) _loadRadar();
+    // Lazy: only fetch the radar frame lists when the precip overlay is active —
+    // saves four round-trips + a timer for users who open the map on another overlay.
+    if (_overlay == MapOverlay.precip) _loadRadar();
   }
 
   Future<void> _loadRadar() async {
+    if (_radarLoading) return;
+    _radarLoading = true;
     try {
-      final data = await RainViewerApi(ref.read(dioClientProvider)).fetch();
+      final slots = await RadarApi(ref.read(dioClientProvider)).timeline();
       if (!mounted) return;
       setState(() {
-        _rv = data;
-        _frame = (data.radar.length - 4).clamp(0, data.radar.isEmpty ? 0 : data.radar.length - 1);
+        _radar = slots;
+        // Observed frames only (no nowcast), so the loop starts on the newest observation.
+        _frame = slots.isEmpty ? 0 : slots.length - 1;
       });
       _manageTimer();
     } catch (e, st) {
       logError('cities', e, st);
+    } finally {
+      _radarLoading = false;
     }
   }
 
@@ -168,9 +177,9 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     _radarTimer?.cancel();
     if (_overlay != MapOverlay.precip) return;
     _radarTimer = Timer.periodic(Duration(milliseconds: (800 / _speed).round()), (_) {
-      final d = _rv;
-      if (!_playing || d == null || d.radar.isEmpty || _overlay != MapOverlay.precip) return;
-      setState(() => _frame = (_frame + 1) % d.radar.length);
+      final slots = _radar;
+      if (!_playing || slots == null || slots.isEmpty || _overlay != MapOverlay.precip) return;
+      setState(() => _frame = (_frame + 1) % slots.length);
     });
   }
 
@@ -189,8 +198,8 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     } else {
       setState(() => _field = null);
     }
-    // Fetch RainViewer on first switch to a layer that needs it.
-    if ((o == MapOverlay.precip || o == MapOverlay.clouds) && _rv == null) _loadRadar();
+    // Fetch the radar frame lists on first switch to the precip overlay.
+    if (o == MapOverlay.precip && _radar == null) _loadRadar();
     _manageTimer();
   }
 
@@ -201,6 +210,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     final cam = _map.camera;
     final z = cam.zoom;
     final b = cam.visibleBounds;
+    _updateRadarInView(cam.center, b);
     final floor = popFloor(z);
     final visible = cities
         .where((c) => c.pop >= floor &&
@@ -267,7 +277,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
   String _fieldKeyOf(List<_CityMark> ms, LatLngBounds b) {
     var sig = 0;
     for (final m in ms) {
-      sig = sig * 31 + m.brief.temperature.round() + m.brief.windSpeed.round() * 7;
+      sig = sig * 31 + m.brief.temperature.round() + m.brief.windSpeed.round() * 7 + m.brief.cloudCover * 13;
     }
     return '${_overlay.index}|${b.north.toStringAsFixed(2)}/${b.south.toStringAsFixed(2)}'
         '/${b.west.toStringAsFixed(2)}/${b.east.toStringAsFixed(2)}|${ms.length}|$sig';
@@ -277,8 +287,16 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
   // bounds — temperature or wind depending on the active field overlay.
   Future<ui.Image?> _buildField(List<_CityMark> marks, LatLngBounds b, MapOverlay ov) async {
     if (marks.length < 3) return null;
-    double valOf(_CityMark m) => ov == MapOverlay.wind ? m.brief.windSpeed : m.brief.temperature;
-    Color colOf(double v) => ov == MapOverlay.wind ? windColor(v) : broadcastTempColor(v);
+    double valOf(_CityMark m) => switch (ov) {
+          MapOverlay.wind => m.brief.windSpeed,
+          MapOverlay.clouds => m.brief.cloudCover.toDouble(),
+          _ => m.brief.temperature,
+        };
+    Color colOf(double v) => switch (ov) {
+          MapOverlay.wind => windColor(v),
+          MapOverlay.clouds => cloudColor(v),
+          _ => broadcastTempColor(v),
+        };
     final pts = [for (final m in marks) (lat: m.city.lat, lon: m.city.lon, t: valOf(m))];
     const gw = 56, gh = 56;
     final px = buildFieldPixels(
@@ -302,6 +320,44 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     if (ov != MapOverlay.temp || marks.length < 3) return const [];
     final pts = [for (final m in marks) (lat: m.city.lat, lon: m.city.lon, t: m.brief.temperature)];
     return buildIsotherms(pts, north: b.north, south: b.south, west: b.west, east: b.east);
+  }
+
+  // The composite whose legend the precip overlay shows (web radarProviderInView), and every
+  // composite whose box reaches into the view — each of those owes its source note.
+  RadarProviderId? _radarInView;
+  Set<RadarProviderId> _radarBoxesInView = const {};
+
+  static LatLngBounds _radarBounds(RadarProviderId id) {
+    final (w, s, e, n) = radarProviders[id]!.bounds;
+    return LatLngBounds(LatLng(s, w), LatLng(n, e));
+  }
+
+  /// Source notes of the composites painted in [slot] that reach into the view, or null.
+  String? _radarSources(RadarSlot slot, String lang) {
+    final notes = [
+      for (final id in RadarProviderId.values)
+        if (_radarBoxesInView.contains(id) && slot.frames.containsKey(id)) radarAttribution(id, lang),
+    ];
+    return notes.isEmpty ? null : notes.join(' · ');
+  }
+
+  void _updateRadarInView(LatLng c, LatLngBounds b) {
+    final id = radarProviderInView(
+      (lat: c.latitude, lon: c.longitude),
+      (west: b.west, south: b.south, east: b.east, north: b.north),
+      radarProviderFor,
+    );
+    final boxes = {
+      for (final p in radarProviders.values)
+        if (p.bounds.$1 < b.east && p.bounds.$3 > b.west && p.bounds.$2 < b.north && p.bounds.$4 > b.south) p.id,
+    };
+    final same = boxes.length == _radarBoxesInView.length && boxes.containsAll(_radarBoxesInView);
+    if ((id != _radarInView || !same) && mounted) {
+      setState(() {
+        _radarInView = id;
+        _radarBoxesInView = boxes;
+      });
+    }
   }
 
   void _scheduleRefresh() {
@@ -355,8 +411,9 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     final showCountries = _zoom < _countryZoom;
     final bm = _basemaps[_style];
     final pad = MediaQuery.of(context).padding;
-    final d = _rv;
-    final activeFrame = (d != null && d.radar.isNotEmpty) ? d.radar[_frame.clamp(0, d.radar.length - 1)] : null;
+    final slots = _radar ?? const <RadarSlot>[];
+    final activeSlot = slots.isEmpty ? null : slots[_frame.clamp(0, slots.length - 1)];
+    final radarOn = _overlay == MapOverlay.precip && activeSlot != null;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -404,23 +461,20 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                     tileDisplay: const TileDisplay.fadeIn(),
                     userAgentPackageName: 'com.weathervio.weathervio_mobile',
                   ),
-                // Precip radar overlay (animated frame).
-                if (_overlay == MapOverlay.precip && d != null && activeFrame != null)
-                  TileLayer(
-                    key: ValueKey('radar-${activeFrame.time}'),
-                    urlTemplate: RainViewerApi.radarTile(d.host, activeFrame.path),
-                    tileDisplay: const TileDisplay.fadeIn(),
-                    userAgentPackageName: 'com.weathervio.weathervio_mobile',
-                  ),
-                // Clouds overlay (latest infrared satellite frame).
-                if (_overlay == MapOverlay.clouds && d != null && d.satellite.isNotEmpty)
-                  TileLayer(
-                    key: ValueKey('sat-${d.satellite.last.time}'),
-                    urlTemplate: RainViewerApi.satelliteTile(d.host, d.satellite.last.path),
-                    tileDisplay: const TileDisplay.fadeIn(),
-                    userAgentPackageName: 'com.weathervio.weathervio_mobile',
-                  ),
-                // Field overlay (temp / wind IDW raster).
+                // Precip overlay: one layer per national radar in the active slot, fenced to its
+                // composite box and native depth (the proxy refuses anything else).
+                if (_overlay == MapOverlay.precip && activeSlot != null)
+                  for (final f in activeSlot.frames.values)
+                    TileLayer(
+                      key: ValueKey('radar-${f.provider.name}-${f.time}'),
+                      urlTemplate: RadarApi.tileTemplate(f),
+                      minNativeZoom: radarMinZoom,
+                      maxNativeZoom: radarProviders[f.provider]!.maxZoom,
+                      tileBounds: _radarBounds(f.provider),
+                      tileDisplay: const TileDisplay.fadeIn(),
+                      userAgentPackageName: 'com.weathervio.weathervio_mobile',
+                    ),
+                // Field overlay (temp / wind / clouds IDW raster).
                 if (_overlay.isField && _field != null && _fieldBounds != null)
                   _FieldLayer(_field!, _fieldBounds!),
                 // Isotherm contour lines on top of the temperature raster.
@@ -472,17 +526,17 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
               ),
 
             // Radar timeline (precip)
-            if (_overlay == MapOverlay.precip && d != null && d.radar.isNotEmpty)
+            if (_overlay == MapOverlay.precip && activeSlot != null)
               Positioned(
                 left: 16,
                 right: 16,
                 bottom: 162,
                 child: _Timeline(
                   playing: _playing,
-                  frame: _frame.clamp(0, d.radar.length - 1),
-                  count: d.radar.length,
-                  label: activeFrame == null ? '' : DateFormat.jm().format(DateTime.fromMillisecondsSinceEpoch(activeFrame.time * 1000)),
-                  nowcast: activeFrame?.nowcast ?? false,
+                  frame: _frame.clamp(0, slots.length - 1),
+                  count: slots.length,
+                  label: DateFormat.jm().format(DateTime.fromMillisecondsSinceEpoch(activeSlot.time)),
+                  source: _radarSources(activeSlot, l.code),
                   speed: _speed,
                   onPlay: () => setState(() => _playing = !_playing),
                   onSpeed: _cycleSpeed,
@@ -510,7 +564,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
               Positioned(
                 left: 16,
                 right: 16,
-                bottom: (_overlay == MapOverlay.precip && d != null && d.radar.isNotEmpty) ? 234 : 162,
+                bottom: radarOn ? 250 : 162,
                 child: _tapCard(context, _tap!, units),
               ),
           ],
@@ -598,11 +652,17 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
           [windColor(0), windColor(20), windColor(40), windColor(60)],
           [fmtSpeed(0, units), fmtSpeed(30, units), fmtSpeed(60, units)],
         ),
-      MapOverlay.precip => (
-          l.t('map.legPrecip'),
-          const [Color(0xFF3FB6FF), Color(0xFF39E0D0), Color(0xFF7EE06A), Color(0xFFFFD24C), Color(0xFFFF5D6C), Color(0xFFB69CFF)],
-          [l.t('map.scLight'), l.t('map.scHeavy')],
-        ),
+      // Only where a national radar is on screen, in that service's own colour scale.
+      MapOverlay.precip => switch (_radarInView) {
+          null => ('', <Color>[], <String>[]),
+          final id => (
+              '${l.t('map.legPrecip')} · ${radarProviders[id]!.legendUnit}',
+              radarProviders[id]!.legend,
+              [radarProviders[id]!.legendTicks.first, radarProviders[id]!.legendTicks.last]
+                  .map((v) => NumberFormat.decimalPattern(l.code).format(v))
+                  .toList(),
+            ),
+        },
       MapOverlay.clouds => (
           l.t('map.legClouds'),
           const [Color(0xFF0B1020), Color(0xFF3A4A6A), Color(0xFF8AA0C0), Color(0xFFE2ECFF)],
@@ -819,7 +879,9 @@ class _Timeline extends StatelessWidget {
   final int frame;
   final int count;
   final String label;
-  final bool nowcast;
+
+  /// Source note of the radar on screen (licence attribution), null when none is in view.
+  final String? source;
   final int speed;
   final VoidCallback onPlay;
   final VoidCallback onSpeed;
@@ -829,7 +891,7 @@ class _Timeline extends StatelessWidget {
     required this.frame,
     required this.count,
     required this.label,
-    required this.nowcast,
+    required this.source,
     required this.speed,
     required this.onPlay,
     required this.onSpeed,
@@ -841,39 +903,55 @@ class _Timeline extends StatelessWidget {
     return _GlassPanel(
       radius: 18,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-      child: Row(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          GestureDetector(
-            onTap: onPlay,
-            child: Container(
-              width: 38,
-              height: 38,
-              decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(12)),
-              child: Icon(playing ? Icons.pause_rounded : Icons.play_arrow_rounded, color: AppColors.primary),
+          Row(
+            children: [
+              GestureDetector(
+                onTap: onPlay,
+                child: Container(
+                  width: 38,
+                  height: 38,
+                  decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(12)),
+                  child: Icon(playing ? Icons.pause_rounded : Icons.play_arrow_rounded, color: AppColors.primary),
+                ),
+              ),
+              Expanded(
+                child: Slider(
+                  value: frame.toDouble(),
+                  min: 0,
+                  max: (count - 1).toDouble(),
+                  onChanged: (v) => onSeek(v.round()),
+                ),
+              ),
+              GestureDetector(
+                onTap: onSpeed,
+                child: Container(
+                  margin: const EdgeInsets.only(right: 6),
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                  decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(9)),
+                  child: Text('$speed×', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.primary)),
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(9)),
+                child: Text(label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.inkSoft)),
+              ),
+            ],
+          ),
+          if (source != null)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(start: 4, end: 4, bottom: 2),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(source!,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 10, color: AppColors.inkDim)),
+              ),
             ),
-          ),
-          Expanded(
-            child: Slider(
-              value: frame.toDouble(),
-              min: 0,
-              max: (count - 1).toDouble(),
-              onChanged: (v) => onSeek(v.round()),
-            ),
-          ),
-          GestureDetector(
-            onTap: onSpeed,
-            child: Container(
-              margin: const EdgeInsets.only(right: 6),
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-              decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(9)),
-              child: Text('$speed×', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.primary)),
-            ),
-          ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-            decoration: BoxDecoration(color: nowcast ? AppColors.accent.withValues(alpha: 0.2) : AppColors.border, borderRadius: BorderRadius.circular(9)),
-            child: Text('${nowcast ? '+' : ''}$label', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: nowcast ? AppColors.accent : AppColors.inkSoft)),
-          ),
         ],
       ),
     );

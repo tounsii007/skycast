@@ -31,7 +31,7 @@ class RateLimitFilterTest {
 
     private static WeathervioProperties props(boolean enabled, int perMin, int burst) {
         return new WeathervioProperties(
-                "ua", "*", null, null, null, null,
+                "ua", "*", null, null, null,
                 new WeathervioProperties.RateLimit(enabled, perMin, burst));
     }
 

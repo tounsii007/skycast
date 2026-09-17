@@ -31,7 +31,7 @@ class HttpClientConfigTest {
         var p = pool(Duration.ofSeconds(30));
         for (String host : new String[] {"customer-api.open-meteo.com", "api.open-meteo.com",
                 "customer-satellite-api.open-meteo.com", "customer-climate-api.open-meteo.com",
-                "api.met.no", "api.rainviewer.com"}) {
+                "api.met.no", "server.arcgisonline.com"}) {
             assertThat(HttpClientConfig.socketTimeoutFor(host, p)).as(host).isEqualTo(Duration.ofSeconds(10));
         }
     }

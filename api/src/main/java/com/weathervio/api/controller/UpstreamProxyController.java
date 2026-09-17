@@ -95,12 +95,6 @@ public class UpstreamProxyController {
         return json(proxy.fetch(Host.MET_NO, request.getQueryString()));
     }
 
-    @GetMapping("/ext/radar")
-    @Operation(summary = "RainViewer weather-maps passthrough (radar tile index)")
-    public ResponseEntity<String> radar(HttpServletRequest request) {
-        return json(proxy.fetch(Host.RAINVIEWER, request.getQueryString()));
-    }
-
     @GetMapping("/ext/revgeo")
     @Operation(summary = "BigDataCloud reverse-geocode passthrough")
     public ResponseEntity<String> revgeo(HttpServletRequest request) {
@@ -128,7 +122,7 @@ public class UpstreamProxyController {
     }
 
     @GetMapping("/tiles")
-    @Operation(summary = "Map/radar tile stream (allow-listed hosts only)")
+    @Operation(summary = "Map tile stream (allow-listed basemap/flag hosts only)")
     public ResponseEntity<byte[]> tiles(@RequestParam String url) {
         ResponseEntity<byte[]> upstream = proxy.fetchTile(url);
         MediaType ct = upstream.getHeaders().getContentType();

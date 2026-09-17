@@ -1,7 +1,7 @@
 # WEATHERVIO Spring-Boot-Backend (api/) — Multi-Stage-Build auf ein schlankes
 # Alpine-JRE-Laufzeitimage. Build-Kontext ist api/ (siehe docker-compose.yml).
 # Das Backend ist ein zustandsloser Wetter-Aggregator: KEIN Postgres-Zugriff,
-# nur ausgehende Calls zu Open-Meteo / MET Norway / RainViewer.
+# nur ausgehende Calls zu Open-Meteo / MET Norway.
 # syntax=docker/dockerfile:1
 
 # --- build: Maven + supported JDK 25 (matches pom and CI) --------------------

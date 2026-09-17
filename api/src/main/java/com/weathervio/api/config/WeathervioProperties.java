@@ -12,7 +12,6 @@ public record WeathervioProperties(
         Upstream upstream,
         HttpPool httpPool,
         Cache cache,
-        Radar radar,
         RateLimit rateLimit
 ) {
     /** Upstream provider base URLs plus the optional server-side Open-Meteo customer key. */
@@ -21,7 +20,6 @@ public record WeathervioProperties(
             String geocoding,
             String airQuality,
             String metNo,
-            String rainviewer,
             String apiKey
     ) {}
 
@@ -45,20 +43,12 @@ public record WeathervioProperties(
             CacheSpec forecast,
             CacheSpec airQuality,
             CacheSpec metCurrent,
-            CacheSpec rainviewer,
             CacheSpec archive,
             CacheSpec forecastPass,
             CacheSpec airPass
     ) {
         public record CacheSpec(Duration ttl, int maxSize) {}
     }
-
-    /** RainViewer tile-rendering options + fallback host, externalized from RadarService. */
-    public record Radar(
-            String fallbackHost,
-            String radarTileSuffix,
-            String satelliteTileSuffix
-    ) {}
 
     /**
      * Per-IP rate limit on the public read API (see {@code RateLimitFilter}). A client may make a

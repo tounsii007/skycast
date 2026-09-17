@@ -22,10 +22,9 @@ public class OpenApiConfig {
                         Fuses multiple keyless providers into one rich surface:
                         • **Open-Meteo** — 15-day forecast, air quality + pollen
                         • **MET Norway** — a second forecast model for cross-model consensus
-                        • **RainViewer** — live precipitation radar & satellite frames
 
                         Upstream responses are cached per data type (Caffeine, geocoding hours vs
-                        radar minutes) and every endpoint is CORS-enabled. Errors return a consistent
+                        forecast minutes) and every endpoint is CORS-enabled. Errors return a consistent
                         JSON body; pass `X-Correlation-Id` to thread a request through the logs.""")
                 .contact(new Contact().name("Weathervio").url("https://weathervio.com"))
                 .license(new License().name("MIT")));

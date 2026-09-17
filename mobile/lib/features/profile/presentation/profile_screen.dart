@@ -163,7 +163,7 @@ class ProfileScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 18),
             Center(
-              child: Text('WEATHERVIO · Weather Intelligence\nData by Open-Meteo · MET Norway · RainViewer',
+              child: Text('WEATHERVIO · Weather Intelligence\nData by Open-Meteo · MET Norway · DWD · NOAA · ECCC · FMI',
                   textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: AppColors.inkDim.withValues(alpha: 0.8), height: 1.5)),
             ),
           ],

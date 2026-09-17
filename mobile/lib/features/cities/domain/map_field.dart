@@ -32,6 +32,22 @@ Color windColor(double kmh) {
   return stops.last.$2;
 }
 
+/// Cloud-cover colour ramp (%) — mirrors the web clouds legend (#0b1020 → #e2ecff).
+Color cloudColor(double pct) {
+  const stops = [
+    (0.0, Color(0xFF0B1020)),
+    (33.0, Color(0xFF3A4A6A)),
+    (67.0, Color(0xFF8AA0C0)),
+    (100.0, Color(0xFFE2ECFF)),
+  ];
+  final v = pct.clamp(0.0, 100.0);
+  for (var i = 0; i < stops.length - 1; i++) {
+    final a = stops[i], b = stops[i + 1];
+    if (v <= b.$1) return Color.lerp(a.$2, b.$2, (v - a.$1) / (b.$1 - a.$1))!;
+  }
+  return stops.last.$2;
+}
+
 /// Builds the RGBA pixel buffer (length gw*gh*4) for an IDW field over the
 /// lat/lon bounds, colouring each cell via [colorFor]. Pure + GPU-free, so it
 /// is unit-testable; the screen decodes the buffer into a `ui.Image` separately.

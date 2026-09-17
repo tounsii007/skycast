@@ -1,7 +1,7 @@
 name: weathervio_mobile
 description: "Weathervio — AI-powered Weather Intelligence Platform."
 publish_to: 'none'
-version: 1.53.0+113
+version: 1.54.0+114
 
 environment:
   sdk: ^3.11.5
@@ -20,7 +20,7 @@ dependencies:
   # Networking
   dio: ^5.7.0
 
-  # Maps (keyless — flutter_map + RainViewer/CARTO; swappable for Mapbox SDK)
+  # Maps (keyless — flutter_map + CARTO/Esri, national radars via the web proxy; swappable for Mapbox SDK)
   flutter_map: ^8.3.0
   latlong2: ^0.9.1
   flutter_map_animations: ^0.10.0

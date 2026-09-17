@@ -35,7 +35,7 @@ import java.util.regex.Pattern;
 @Service
 public class UpstreamProxyService {
 
-    /** Upstream endpoints the clients build requests from (mirrors web `OM`/`RADAR`/`REVGEO`/met.no). */
+    /** Upstream endpoints the clients build requests from (mirrors web `OM`/`REVGEO`/met.no). */
     public enum Host {
         // Open-Meteo family
         FORECAST("https://api.open-meteo.com/v1/forecast", true),
@@ -49,7 +49,6 @@ public class UpstreamProxyService {
         GEOCODING("https://geocoding-api.open-meteo.com/v1/search", true),
         // Other keyless providers
         MET_NO("https://api.met.no/weatherapi/locationforecast/2.0/compact"),
-        RAINVIEWER("https://api.rainviewer.com/public/weather-maps.json"),
         REVGEO("https://api.bigdatacloud.net/data/reverse-geocode-client"),
         ATLAS("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json");
 
@@ -435,19 +434,20 @@ public class UpstreamProxyService {
         }
     }
 
-    /** Hostnames the tile proxy may stream from — map basemaps + the RainViewer radar
-     *  tile cache. A strict host allow-list keeps the {@code ?url=} streamer from ever
-     *  becoming an open relay (no SSRF to arbitrary hosts). */
-    private static boolean tileHostAllowed(String host) {
+    /** Hostnames the tile proxy may stream from — map basemaps and flags. A strict host
+     *  allow-list keeps the {@code ?url=} streamer from ever becoming an open relay (no SSRF
+     *  to arbitrary hosts). No radar host: RainViewer forbids commercial use, and the rain
+     *  radar (DWD, NOAA/NWS, ECCC/MSC, FMI) is served by the web origin's own validated proxy
+     *  (web/src/lib/radar, /api/tiles/radar/…), which the mobile app calls too. */
+    static boolean tileHostAllowed(String host) {
         if (host == null) return false;
         return host.endsWith(".basemaps.cartocdn.com")
                 || host.equals("server.arcgisonline.com")
                 || host.endsWith(".earthdata.nasa.gov")
-                || host.equals("tilecache.rainviewer.com")
                 || host.equals("flagcdn.com");
     }
 
-    /** Streams a single map/radar tile from an allow-listed host, body + content type forwarded. */
+    /** Streams a single map tile from an allow-listed host, body + content type forwarded. */
     @Retry(name = "upstream")
     @CircuitBreaker(name = "open-meteo")
     public ResponseEntity<byte[]> fetchTile(String url) {

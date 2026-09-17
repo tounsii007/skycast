@@ -21,7 +21,6 @@ class Upstream {
   static const flood = '$_b/om/flood'; // GloFAS river discharge
 
   // Other keyless providers — /ext/*.
-  static const radarIndex = '$_b/ext/radar';
   static const revgeo = '$_b/ext/revgeo';
 
   /// Per-place forecast-accuracy feedback — the SAME community tally the web app
@@ -30,6 +29,12 @@ class Upstream {
   /// `/api/v1/(places|push|seo|stats|vitals|feedback)` so those Spring-internal
   /// surfaces are unreachable from outside the compose network (deploy/nginx.conf).
   static const feedback = '${AppConfig.webBase}/api/feedback';
+
+  /// Licence-safe rain radar (DWD, NOAA/NWS MRMS, ECCC/MSC, FMI) — served by the Next origin
+  /// exactly as on weathervio.com: `/api/radar?provider=` lists the OBSERVED frames, tiles stream
+  /// through its validated WMS proxy (web/src/lib/radar). No third-party radar host is contacted.
+  static const radarFrames = '${AppConfig.webBase}/api/radar';
+  static const radarTiles = '${AppConfig.webBase}/api/tiles/radar';
 
   /// Backend tile-streamer base. For flutter_map url templates, encode the fixed
   /// host+path PREFIX and append the raw `{z}/{x}/{y}…` so the placeholders survive

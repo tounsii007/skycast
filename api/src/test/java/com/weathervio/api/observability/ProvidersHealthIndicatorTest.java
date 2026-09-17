@@ -21,7 +21,7 @@ class ProvidersHealthIndicatorTest {
     @Test
     void allClosedIsUp() {
         registry.circuitBreaker("open-meteo");
-        registry.circuitBreaker("rainviewer");
+        registry.circuitBreaker("open-meteo-archive");
         Health h = indicator.health();
         assertThat(h.getStatus()).isEqualTo(Status.UP);
         assertThat(h.getDetails()).containsEntry("open-meteo", "CLOSED");
@@ -30,7 +30,7 @@ class ProvidersHealthIndicatorTest {
     @Test
     void someOpenIsDegraded() {
         registry.circuitBreaker("open-meteo").transitionToOpenState();
-        registry.circuitBreaker("rainviewer"); // stays closed
+        registry.circuitBreaker("open-meteo-archive"); // stays closed
         Health h = indicator.health();
         assertThat(h.getStatus()).isEqualTo(ProvidersHealthIndicator.DEGRADED);
         assertThat(h.getDetails()).containsEntry("open-meteo", "OPEN");
@@ -39,7 +39,7 @@ class ProvidersHealthIndicatorTest {
     @Test
     void allOpenIsDown() {
         registry.circuitBreaker("open-meteo").transitionToOpenState();
-        registry.circuitBreaker("rainviewer").transitionToOpenState();
+        registry.circuitBreaker("open-meteo-archive").transitionToOpenState();
         assertThat(indicator.health().getStatus()).isEqualTo(Status.DOWN);
     }
 

@@ -81,7 +81,7 @@ void main() {
     test('provider traffic is routed through the backend, never a provider directly', () {
       for (final url in [Upstream.forecast, Upstream.airQuality, Upstream.geocoding,
                          Upstream.marine, Upstream.archive, Upstream.ensemble,
-                         Upstream.radarIndex, Upstream.revgeo, Upstream.tileBase]) {
+                         Upstream.revgeo, Upstream.tileBase]) {
         expect(url, startsWith(WeathervioApi.base),
             reason: '$url bypasses the backend passthrough');
       }
@@ -94,6 +94,12 @@ void main() {
       // — those are Spring-internal. The community tally lives on the Next origin.
       expect(Upstream.feedback, '${WarningsApi.webBase}/api/feedback');
       expect(Upstream.feedback, isNot(contains('/api/v1/')));
+    });
+
+    test('rain radar comes from the licence-safe proxy on the web origin, never a radar host', () {
+      // web/src/lib/radar: DWD, NOAA/NWS MRMS, ECCC/MSC, FMI — frame list + validated tile proxy.
+      expect(Upstream.radarFrames, '${WarningsApi.webBase}/api/radar');
+      expect(Upstream.radarTiles, '${WarningsApi.webBase}/api/tiles/radar');
     });
   });
 }

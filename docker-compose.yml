@@ -117,7 +117,7 @@ services:
 
   # API — shared Spring-Boot backend (/api/v1): the MANDATORY, SOLE data tier for BOTH
   # frontends. It owns the Postgres place store (JdbcTemplate) AND is the weather aggregator
-  # over Open-Meteo / MET Norway / RainViewer. The Next.js tiers hold no DB connection and route
+  # over Open-Meteo / MET Norway. The Next.js tiers hold no DB connection and route
   # EVERY place/SEO/app-state/weather request through it, so this container must always be up —
   # the SSR apps depend_on it (service_healthy). edge: reachable via the nginx proxy + the SSR
   # apps (http://api:8080). internal: reaches postgres.

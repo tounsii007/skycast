@@ -18,7 +18,7 @@ production build. Audited 2026-06.
 
 ## Network
 - **All production upstreams are HTTPS** (Open-Meteo, CARTO, Esri, NASA GIBS,
-  RainViewer, BigDataCloud, the Weathervio backend, the optional Copilot proxy).
+  BigDataCloud, the Weathervio backend, the optional Copilot proxy).
 - **Cleartext HTTP is blocked app-wide** via
   `android/app/src/main/res/xml/network_security_config.xml`, permitted only for
   local dev hosts (`localhost`, `127.0.0.1`, `10.0.2.2`).

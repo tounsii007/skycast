@@ -67,7 +67,6 @@ skycast:
     geocoding: https://geocoding-api.open-meteo.com/v1/search
     air-quality: https://air-quality-api.open-meteo.com/v1/air-quality
     met-no: https://api.met.no/weatherapi/locationforecast/2.0/compact
-    rainviewer: https://api.rainviewer.com/public/weather-maps.json
     # Optional commercial key: switches every Open-Meteo family host to customer-* and
     # appends apikey server-side. Never pass this value to either browser bundle.
     api-key: ${OPEN_METEO_API_KEY:}
@@ -90,7 +89,7 @@ skycast:
     # cache for good, whereas a timeout is repeated on every later visit. The per-route cap above
     # (max-per-route) bounds how many of these slow calls can ever hold connections at once.
     archive-socket-timeout: 30s
-  # Per-cache freshness: geocode is effectively immutable, forecast/air change slowly, radar fast.
+  # Per-cache freshness: geocode is effectively immutable, forecast/air change in minutes.
   # geocode-empty is a short-TTL NEGATIVE cache: an empty result (typo / not-yet-indexed place)
   # is held only briefly so a retry-storm is absorbed but a corrected query isn't pinned for 24h.
   cache:
@@ -99,7 +98,6 @@ skycast:
     forecast: { ttl: 15m, max-size: 5000 }
     air-quality: { ttl: 15m, max-size: 5000 }
     met-current: { ttl: 15m, max-size: 5000 }
-    rainviewer: { ttl: 5m, max-size: 16 }
     # ERA5 archive passthrough (/om/archive). The climatology date ranges used by the SEO
     # climate + best-time pages are FIXED and immutable, so a long TTL keeps them warm across
     # all frontend replicas and survives frontend redeploys (the frontend's in-memory brief
@@ -119,11 +117,6 @@ skycast:
     # hit Open-Meteo's easily-throttled air-quality quota (429 → empty pollen page). The warmer's
     # pollen sweep pre-fills this for the popular cities.
     air-pass: { ttl: 15m, max-size: 500 }
-  # RainViewer tile-rendering options + fallback host (size/{z}/{x}/{y}/color/options.png).
-  radar:
-    fallback-host: https://tilecache.rainviewer.com
-    radar-tile-suffix: "/256/{z}/{x}/{y}/4/1_1.png"
-    satellite-tile-suffix: "/256/{z}/{x}/{y}/0/0_0.png"
   internal-api:
     token: ${SKYCAST_INTERNAL_API_TOKEN:}
   # Per-IP token-bucket rate limit on /api/v1/** (RateLimitFilter). A client may burst up to
@@ -169,7 +162,7 @@ copilot:
 resilience4j:
   retry:
     instances:
-      # Used by every primary Open-Meteo + RainViewer client method.
+      # Used by every primary Open-Meteo client method.
       upstream:
         max-attempts: 3
         wait-duration: 200ms
@@ -199,18 +192,6 @@ resilience4j:
       # own window: the archive host's timeouts and 502 pages must never open the breaker every
       # forecast on the site goes through. No retry on this path (see fetchArchive).
       open-meteo-archive:
-        sliding-window-type: COUNT_BASED
-        sliding-window-size: 20
-        minimum-number-of-calls: 10
-        failure-rate-threshold: 50
-        wait-duration-in-open-state: 30s
-        permitted-number-of-calls-in-half-open-state: 3
-        register-health-indicator: true
-        record-exceptions:
-          - org.springframework.web.client.ResourceAccessException
-          - org.springframework.web.client.HttpServerErrorException
-          - com.weathervio.api.exception.UpstreamException
-      rainviewer:
         sliding-window-type: COUNT_BASED
         sliding-window-size: 20
         minimum-number-of-calls: 10

@@ -118,4 +118,14 @@ class UpstreamProxyServiceTest {
             assertThat(archive).as(key).hasToString(String.valueOf(yml.get(0).getProperty(base + "open-meteo." + key)));
         }
     }
+
+    @Test
+    void tileProxyServesBasemapsButNoNonCommercialRadarHost() {
+        assertThat(UpstreamProxyService.tileHostAllowed("server.arcgisonline.com")).isTrue();
+        assertThat(UpstreamProxyService.tileHostAllowed("a.basemaps.cartocdn.com")).isTrue();
+        // RainViewer forbids commercial use; the rain radar lives on the web origin's own proxy.
+        assertThat(UpstreamProxyService.tileHostAllowed("tilecache.rainviewer.com")).isFalse();
+        assertThat(UpstreamProxyService.tileHostAllowed("api.rainviewer.com")).isFalse();
+        assertThat(UpstreamProxyService.tileHostAllowed(null)).isFalse();
+    }
 }

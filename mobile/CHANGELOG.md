@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.54.0
+- **Rain radar from the national weather services instead of RainViewer.** RainViewer's API
+  is now for personal/educational use only, and Weathervio is ad-funded. The precip overlay
+  uses the same licence-safe composites as weathervio.com (web v1.26.91): DWD, NOAA/NWS MRMS,
+  ECCC/MSC and FMI, listed by `/api/radar?provider=` (observed frames only, last ~2 h) and
+  streamed through the web origin's validated tile proxy `/api/tiles/radar/…`. The requests
+  carry only the provider id — no location.
+- **One shared 10-minute timeline** over all four services (`buildRadarTimeline`, ported from
+  the web): a lagging service is hidden for a slot instead of frozen. Each layer is fenced to
+  its composite box and native zoom.
+- **Legend and source note follow the radar on screen** — that service's own colour scale and
+  unit (mm/h or dBZ) and its licence attribution under the timeline; outside coverage there
+  is no radar legend. Coverage is generated from the web registry
+  (`tool/gen_radar_coverage.mjs`), guarded row-for-row against `web/src/lib/radar`.
+- **Clouds is now a cloud-cover field** like the web map (the infrared satellite frames came
+  from RainViewer too). The old "+nowcast" frames are gone: the radar shows observations only.
+- `radar_providers_test.dart` mirrors the web coverage/timeline cases and fails if the word
+  RainViewer comes back into `lib/`.
+
 ## 1.53.0
 - **The same lazy ticker as v1.52.0, in the map's weather overlay.** Fixing the outlook
   heatmap named a shape rather than a bug, so the shape was worth grepping for:

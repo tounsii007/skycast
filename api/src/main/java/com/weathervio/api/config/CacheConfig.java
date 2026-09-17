@@ -10,9 +10,9 @@ import java.time.Duration;
 
 /**
  * Per-cache Caffeine TTLs, because the upstreams change at very different rates: geocoding is
- * effectively immutable (a city never moves) while radar frames go stale in minutes. A single
+ * effectively immutable (a city never moves) while forecasts go stale in minutes. A single
  * global 300s spec was both too short for geocode/forecast (needless upstream load + rate-limit
- * exposure) and accidental for radar. Null values are never cached so a transient upstream failure
+ * exposure) and too long for the passthrough forecasts. Null values are never cached so a transient upstream failure
  * isn't pinned for the TTL (the {@code @Cacheable(unless="#result==null")} guards reinforce this).
  */
 @Configuration
@@ -30,7 +30,6 @@ public class CacheConfig {
         register(mgr, "om-brief", c.forecast());
         register(mgr, "om-air", c.airQuality());
         register(mgr, "met-current", c.metCurrent());
-        register(mgr, "rainviewer", c.rainviewer());
         // ERA5 archive passthrough — long TTL, bounded size (immutable climatology ranges).
         register(mgr, "om-archive", c.archive());
         // Forecast passthrough — short TTL (weather changes), bounded size; de-dupes bursty renders.

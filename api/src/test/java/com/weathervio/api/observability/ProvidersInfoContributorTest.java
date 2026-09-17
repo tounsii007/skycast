@@ -34,7 +34,7 @@ class ProvidersInfoContributorTest {
     void exposesProvidersAndBreakerStatesOnly() {
         CircuitBreakerRegistry registry = CircuitBreakerRegistry.ofDefaults();
         registry.circuitBreaker("open-meteo");
-        registry.circuitBreaker("rainviewer").transitionToOpenState();
+        registry.circuitBreaker("open-meteo-archive").transitionToOpenState();
 
         var contributor = new ProvidersInfoContributor(List.of(PRIMARY), List.of(SECONDARY), registry);
         Info.Builder builder = new Info.Builder();
@@ -46,7 +46,7 @@ class ProvidersInfoContributorTest {
         assertThat((List<String>) providers.get("consensus")).containsExactly("MET Norway");
 
         Map<String, String> breakers = (Map<String, String>) info.getDetails().get("circuitBreakers");
-        assertThat(breakers).containsEntry("open-meteo", "CLOSED").containsEntry("rainviewer", "OPEN");
+        assertThat(breakers).containsEntry("open-meteo", "CLOSED").containsEntry("open-meteo-archive", "OPEN");
 
         // No URL / user-agent / env leakage.
         assertThat(info.getDetails().toString()).doesNotContain("http", "weathervio-api/", "User-Agent");

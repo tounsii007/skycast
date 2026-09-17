@@ -3,7 +3,7 @@
 Weather-intelligence aggregation backend for the SKYCAST web + mobile apps.
 
 - **Stack:** Spring Boot 3 (Java 21+ virtual threads), Apache HttpClient 5, Caffeine cache, SpringDoc/OpenAPI.
-- **Upstreams (all keyless):** Open-Meteo (forecast / geocoding / air-quality / marine / flood), MET Norway, RainViewer.
+- **Upstreams (all keyless):** Open-Meteo (forecast / geocoding / air-quality / marine / flood), MET Norway. (No radar: the rain radar is served by the web origin from DWD / NOAA / ECCC / FMI — RainViewer forbids commercial use.)
 - **Port:** `8080`, base path `/api/v1` — e.g. `GET /api/v1/forecast?lat=…&lon=…`.
 
 The apps call this as a **best-effort** source and **fall back to the public APIs
