@@ -12,8 +12,8 @@ import {
   regionHubPaths,
   shadowedCityPaths,
 } from "@/lib/db/seo";
-import { cityPath, citySlug, REGION_HUB_MIN_CITIES } from "@/lib/seo/place-format";
-import { SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP, LOCALIZED_SECONDARY_MIN_POP, citySecondaryIndexable } from "@/lib/seo/robots";
+import { cityPath, citySlug, REGION_HUB_MIN_CITIES, PRIMARY_CITY_MIN_POP } from "@/lib/seo/place-format";
+import { SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP, LOCALIZED_SECONDARY_MIN_POP, SHADOWED_TWIN_MIN_POP, citySecondaryIndexable } from "@/lib/seo/robots";
 import { isPollenCoverage } from "@/lib/pollen-region";
 import { surfCoveragePaths } from "@/lib/seo/surf-coverage";
 import { allAirports, airportPath, isIndexableAirport } from "@/lib/seo/airports";
@@ -86,6 +86,11 @@ export const CHUNK = 4000;
 export const TOP_CITY_LOCALIZED = 10_000;
 /** Forecast variants in the sitemap only from this population on — see the variants block. */
 export const VARIANT_SITEMAP_MIN_POP = 500_000;
+
+/** The population a shadowed twin needs before its page can be indexable — the higher of the twin and primary floors. */
+export function shadowedTwinSitemapMinPop(): number {
+  return Math.max(SHADOWED_TWIN_MIN_POP, PRIMARY_CITY_MIN_POP);
+}
 
 const STATIC_ALL: Array<{ path: string; priority: number }> = [
   { path: "/", priority: 1 },
@@ -290,7 +295,11 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // A twin's bare URL belongs to the bigger place, so this three-level path is the ONLY page it
   // has — and until now it was in no sitemap at all: the query existed but nothing called it.
   // Localizable, because the page renders in every language exactly like any other city page.
-  const shadowedTwins = await shadowedCityPaths();
+  // A twin's page indexes only above BOTH floors: primaryCityRobots admits it from
+  // SHADOWED_TWIN_MIN_POP and then applies the ordinary PRIMARY_CITY_MIN_POP gate, which rose from
+  // 2,000 to 20,000 in v1.25.67 while the twin floor stayed at 10,000. Live audit 17.09.2026: 12 of
+  // 20 sampled shadowed-cities entries (Richmond TX, Dover NJ, Takahama …) answered noindex.
+  const shadowedTwins = await shadowedCityPaths(shadowedTwinSitemapMinPop());
   for (const p of shadowedTwins) localizable.add(p);
 
   // Airports (⭐⭐⭐⭐⭐).
