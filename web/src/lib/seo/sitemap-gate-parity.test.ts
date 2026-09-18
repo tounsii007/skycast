@@ -1,0 +1,83 @@
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+/**
+ * RATCHET — every sitemap category must declare WHICH page gate it mirrors.
+ *
+ * The sitemap and the page decide the same question twice: may this URL be indexed? When the two
+ * answers drift, the sitemap advertises a `noindex` page, which is the single most common defect
+ * this property has produced. Measured live:
+ *
+ *   17.09.2026  shadowed-cities  12 of 20 sampled entries noindex (sitemap floor 10k, page 20k)
+ *   17.09.2026  airports          1 click on 8,839 advertised URLs, most of them tiny fields
+ *   18.09.2026  pollen            8 of 20 sampled entries noindex (backend breaker, api 1.3.4)
+ *
+ * This test cannot fetch a page, so it does not prove parity. What it does is make the claim
+ * EXPLICIT and force a new category to state it: add a category to `defs` in sitemap-source.ts
+ * without listing it here and this test fails. The empirical half is the live sweep
+ * (scratchpad/fullsweep.py), whose result belongs in the note next to each entry.
+ */
+const SRC = resolve(__dirname, "sitemap-source.ts");
+
+/** category key → the gate the PAGE applies, i.e. what the builder has to mirror. */
+const DECLARED_GATE: Record<string, string> = {
+  countries: "country hub renders a list; indexable whenever the country has cities",
+  "region-hubs": "REGION_HUB_MIN_CITIES — the hub needs ≥10 cities, same test the page runs",
+  "shadowed-cities": "shadowedTwinSitemapMinPop() = max(SHADOWED_TWIN_MIN_POP, PRIMARY_CITY_MIN_POP) — primaryCityRobots",
+  "compare-picks": "curatedComparePairs() + pairsWithLiveData — isIndexableComparePair + compareDataAvailable",
+  airports: "isIndexableAirport (curated hubs + bookable size class ≥2) — AirportWeatherView robots",
+  climate: "cityPathsAbovePop(SECONDARY_CITY_MIN_POP, strict) — cityDataRobots + hasClimateData",
+  "climate-risk": "same city floor as /climate; the risk profile derives from the same normals",
+  "climate-change": "same city floor; projections exist wherever the normals do",
+  "best-weather": "curated ranking pages, no per-city fan-out",
+  "air-quality": "cityPathsAbovePop(SECONDARY_CITY_MIN_POP, strict) — cityDataRobots + hasAirQualityData",
+  solar: "cityPathsAbovePop(SECONDARY_CITY_MIN_POP, strict) — cityDataRobots + hasSolarData",
+  mountains: "one page per curated summit — MountainPage robots",
+  "rain-nowcast": "cityPathsAbovePop(SECONDARY_CITY_MIN_POP, strict) — cityDataRobots + hasNowcastData",
+  "heat-stress": "cityPathsAbovePop(SECONDARY_CITY_MIN_POP, strict) — cityDataRobots + hasHeatStressData",
+  "farming-weather": "cityPathsAbovePop(SECONDARY_CITY_MIN_POP, strict) — cityDataRobots + hasFarmingData",
+  "surf-weather": "coastal-proximity set ∩ city floor — cityDataRobots + hasSurfData",
+  "fire-weather": "cityPathsAbovePop(SECONDARY_CITY_MIN_POP, strict) — cityDataRobots + hasFireData",
+  "uv-index": "cityPathsAbovePop(SECONDARY_CITY_MIN_POP, strict) — cityDataRobots + hasUvData",
+  pollen: "POLLEN_CC coverage ∩ city floor — cityDataRobots + isPollenCoverage + hasPollenData",
+  "flood-risk": "river cities — cityDataRobots + hasFloodData",
+  travel: "curated destinations + best-time cities — cityDataRobotsLang",
+  maps: "static map hubs",
+  variants: "VARIANT_SITEMAP_MIN_POP (sitemap) over VARIANT_MIN_POP (page) — deliberately stricter",
+  news: "hasLastGood(topic) — the ranking page indexes only with a last-good ranking",
+  events: "curated events with live copy",
+  compare: "budgetedComparePairs + pairsWithLiveData — isIndexableComparePair",
+};
+
+/** Retired views (lib/seo/retired-views.ts) must NOT appear as categories at all. */
+const RETIRED_KEYS = ["wind-energy", "soaring-weather", "forecast-confidence", "air-quality-history", "mountain-weather"];
+
+function categoryKeys(): string[] {
+  const src = readFileSync(SRC, "utf8");
+  const start = src.indexOf("const defs: Array<[string, number, string[]]> = [");
+  expect(start, "the category table moved — update this test").toBeGreaterThan(0);
+  const end = src.indexOf("\n  ];", start);
+  return [...src.slice(start, end).matchAll(/^\s*\["([a-z-]+)",/gm)].map((m) => m[1]);
+}
+
+describe("sitemap categories declare the page gate they mirror", () => {
+  it("every category in sitemap-source has a declared gate here", () => {
+    const undeclared = categoryKeys().filter((k) => !(k in DECLARED_GATE) && !RETIRED_KEYS.includes(k));
+    expect(undeclared, `add these to DECLARED_GATE with the page gate they mirror: ${undeclared.join(", ")}`).toEqual([]);
+  });
+
+  // The table still HOLDS the retired keys; the builder drops them at runtime, which
+  // sitemap-micro-niche-floor.test.ts asserts against the built categories. What must never
+  // disappear is the filter itself, so pin it here.
+  it("the builder filters retired views out of the category table", () => {
+    const src = readFileSync(SRC, "utf8");
+    expect(src).toContain("defs.filter(([key]) => !isRetiredPath(`/${key}/`))");
+  });
+
+  it("every declared gate still matches a real category (no stale entries)", () => {
+    const keys = new Set(categoryKeys());
+    const stale = Object.keys(DECLARED_GATE).filter((k) => !keys.has(k));
+    expect(stale, `these categories no longer exist: ${stale.join(", ")}`).toEqual([]);
+  });
+});
