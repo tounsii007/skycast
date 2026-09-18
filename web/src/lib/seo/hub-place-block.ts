@@ -27,6 +27,7 @@ import { aqiBand, fmtNum } from "@/lib/units";
 import { pollutantLevel, aqLevelLabel, AQ_COLORS, type Pollutant } from "@/lib/seo/fact-levels";
 import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import type { AirHour } from "@/lib/forecast-server";
+import type { HourBar } from "@/components/seo/HourlyBarStrip";
 
 const round = (n: number) => Math.round(n);
 const TYPES = ["grass", "birch", "mugwort", "ragweed", "olive", "alder"] as const;
@@ -69,6 +70,9 @@ export interface HubAirBlock {
   dominant: { label: string; value: string; level: string; color: string };
   pollutantsTitle: string;
   pollutants: HubTile[];
+  /** Der 24-Stunden-Verlauf des US-AQI — dieselben Balken wie auf der Ortsseite, hier
+   *  serverseitig gerechnet und beschriftet (der Block selbst ist ein Client). */
+  trend: { heading: string; bars: HourBar[] } | null;
 }
 
 /**
@@ -250,6 +254,24 @@ export async function airHubBlock(lat: number, lon: number, lang: PageLang, city
     ps(lang, `aqi.advice.${bandIndex(air.aqi)}`),
   ];
 
+  // ── Der 24-Stunden-Verlauf ──────────────────────────────────────────────────────────────
+  // Exakt die Rechnung der Ortsseite (components/seo/AirQuality.tsx): Hoehe gegen das Maximum
+  // des Fensters, mindestens 100, damit ein ruhiger Tag keine Gebirgskette zeichnet; Farbe aus
+  // dem Band des Stundenwerts; die Beschriftung fertig lokalisiert, weil der Block im Browser
+  // keine Tabelle hat.
+  const trendMax = Math.max(100, ...ext.hours.map((h) => h.usAqi ?? 0));
+  const bars: HourBar[] = ext.hours.flatMap((h) => {
+    const v = h.usAqi;
+    if (v == null) return [];
+    return [{
+      t: h.t,
+      pct: Math.max(6, Math.round((v / trendMax) * 100)),
+      color: aqiBand(v, lang).color,
+      label: `${h.t.slice(11, 16)} · ${ps(lang, "aqi.usAqi")} ${fmtNum(round(v), bcp)}`,
+    }];
+  });
+  const trend = bars.length >= 2 ? { heading: aqiUi(lang, "next24h"), bars } : null;
+
   return {
     kind: "air-quality",
     title: airHubCopy(lang, "nowTitle"),
@@ -269,6 +291,7 @@ export async function airHubBlock(lat: number, lon: number, lang: PageLang, city
       level: aqLevelLabel(lang, pollutantLevel(dominant.p, dominant.value)),
       color: AQ_COLORS[pollutantLevel(dominant.p, dominant.value)],
     },
+    trend,
     pollutantsTitle: aqiUi(lang, "pollutants"),
     pollutants: pollutants.map((pl) => {
       const level = pollutantLevel(pl.p, pl.value);

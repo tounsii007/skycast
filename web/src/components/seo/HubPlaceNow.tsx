@@ -24,6 +24,7 @@ import { myLocationLabel } from "@/lib/my-location-label";
 import { coarsenCoord } from "@/lib/geo-relocalize";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { LevelBar } from "@/components/seo/LevelBar";
+import { HourlyBarStrip } from "@/components/seo/HourlyBarStrip";
 import { RANK_COLOR } from "@/lib/seo/pollen-rank";
 import { viewTheme } from "@/lib/seo/view-theme";
 import { tint } from "@/lib/colors";
@@ -201,6 +202,11 @@ function AirBody({ block }: { block: HubAirBlock }) {
           {block.headline.label}
         </span>
       </div>
+
+      {/* Der 24-Stunden-Verlauf, dieselbe Leiste wie auf der Ortsseite: der Momentanwert
+          allein sagt nicht, ob die Luft sich gerade bessert oder ob die Spitze noch kommt.
+          Balken und Beschriftungen kommen fertig aus der Route. */}
+      {block.trend && <div className="mt-4"><HourlyBarStrip heading={block.trend.heading} bars={block.trend.bars} /></div>}
 
       <h3 className="mt-4 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{block.pollutantsTitle}</h3>
       <Tiles tiles={block.pollutants} />

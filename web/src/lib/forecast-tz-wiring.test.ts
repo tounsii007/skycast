@@ -41,7 +41,7 @@ const CALLERS = [
   "src/app/embed/weather/route.ts",
   // 18.09.2026: die Live-Reihe des Flughafen-Hubs und der Ortsblock der Hubs /pollen und
   // /air-quality. Beide loesen die Zone ueber timezoneForCoords auf, bevor sie holen.
-  "src/components/seo/AirportHubBoard.tsx",
+  "src/lib/seo/airport-tiles.ts",
   "src/lib/seo/hub-place-block.ts",
 ];
 

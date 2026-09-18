@@ -33,6 +33,8 @@ import { ACCENTS } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
 import { BCP47, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { SuggestRow } from "@/components/ui/SuggestRow";
+import { AirportTileGrid } from "@/components/seo/AirportTileGrid";
+import type { AirportTile } from "@/lib/seo/airport-tiles";
 
 export type HubKind = "summit" | "beach" | "ski" | "airport";
 
@@ -99,6 +101,10 @@ export function HubNearby({
   const locating = status === "locating";
 
   const [items, setItems] = useState<NearItem[] | null>(null);
+  // Nur der Flughafen-Hub: dieselben Kacheln wie die Reihe darueber, fertig gerechnet und
+  // fertig uebersetzt von der Route. Bleibt `null`, wenn die Vorhersagen ausfallen — dann
+  // stehen die Chips, statt dass der Block verschwindet.
+  const [tiles, setTiles] = useState<AirportTile[] | null>(null);
   const [failed, setFailed] = useState(false);
 
   const lat = resolved ? place?.latitude : undefined;
@@ -108,13 +114,18 @@ export function HubNearby({
     if (lat == null || lon == null) return;
     const ctrl = new AbortController();
     // `lang`: die Route liefert den Namen fertig lokalisiert, aus den Tabellen der Zielseiten.
-    fetch(`/api/hubs/nearby?kind=${kind}&lat=${coarsenCoord(lat)}&lon=${coarsenCoord(lon)}&n=8&lang=${lang}`, { signal: ctrl.signal })
+    // `live=1` nur fuer Flughaefen: dort zeigt der Block Sicht, Wind und Bewoelkung, wie die
+    // Reihe darueber. Fuer Gipfel, Straende und Skigebiete bleibt es beim Chip — und bei der
+    // langen Zwischenspeicherung, die ein reines Namens-und-Abstand-Ergebnis erlaubt.
+    const live = kind === "airport" ? "&live=1" : "";
+    fetch(`/api/hubs/nearby?kind=${kind}&lat=${coarsenCoord(lat)}&lon=${coarsenCoord(lon)}&n=${kind === "airport" ? 6 : 8}&lang=${lang}${live}`, { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((j: { items?: NearItem[] }) => {
+      .then((j: { items?: NearItem[]; tiles?: AirportTile[] }) => {
         // Ein früherer Fehlschlag wird erst mit der nächsten Antwort zurückgenommen, nicht
         // synchron im Effekt (react-hooks/set-state-in-effect).
         setFailed(false);
         setItems(Array.isArray(j.items) ? j.items : []);
+        setTiles(Array.isArray(j.tiles) && j.tiles.length ? j.tiles : null);
       })
       .catch((err) => {
         if ((err as { name?: string })?.name === "AbortError") return;
@@ -157,6 +168,8 @@ export function HubNearby({
             <Skeleton key={i} className="h-8 w-36 rounded-full" />
           ))}
         </div>
+      ) : tiles ? (
+        <AirportTileGrid tiles={tiles} />
       ) : (
         <SuggestRow className="mt-3 flex flex-wrap gap-2">
           {items.map((it) => (

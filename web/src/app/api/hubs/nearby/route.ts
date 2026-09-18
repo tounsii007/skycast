@@ -18,6 +18,7 @@
 // haben. Im Browser nachzuschlagen hiesse, die Strand-, Ski- und Gipfeltabellen jedem Hub
 // mitzuschicken — dieselbe Rechnung wie oben beim Abstandsvergleich.
 import { withApiCounter } from "@/lib/api-stats";
+import { airportTiles, type AirportTile } from "@/lib/seo/airport-tiles";
 import { nearbyMountains } from "@/lib/seo/mountains";
 import { nearbyAirports, isIndexableAirport } from "@/lib/seo/airports";
 import { airportLabel } from "@/lib/seo/airport-label";
@@ -32,6 +33,10 @@ import { SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { finiteNum, jsonError } from "../../_upstream";
 
 const CACHE = "public, max-age=600, s-maxage=86400, stale-while-revalidate=86400";
+// Mit Live-Werten darf NICHT einen Tag lang zwischengespeichert werden: die Kacheln des
+// Flughafen-Hubs tragen Sicht, Wind und Bewoelkung, und die Flugkategorie kippt binnen einer
+// Stunde von VFR auf IFR. Dieselbe Groessenordnung wie revalidate 1800 auf der Hub-Route.
+const CACHE_LIVE = "public, max-age=300, s-maxage=900, stale-while-revalidate=1800";
 const MAX_N = 12;
 
 /** Was der Block anzeigt — bewusst nicht der ganze Datensatz-Eintrag. */
@@ -64,15 +69,21 @@ async function __GET(req: Request): Promise<Response> {
   const lang: PageLang = (SEO_LANGS as readonly string[]).includes(langRaw) ? (langRaw as PageLang) : "en";
 
   let items: NearItem[];
+  // Nur im Flughafen-Zweig belegt: der Live-Zweig unten baut daraus die Kacheln.
+  let nearby: ReturnType<typeof nearbyAirports> = [];
+  // Das Sprach-Praefix wird aus `lang` ABGELEITET, nicht aus der Anfrage uebernommen: ein
+  // Parameter, der ungeprueft in ein href wandert, ist eine offene Weiterleitung.
+  const prefix = lang === "en" ? "" : `/${lang}`;
   if (kind === "airport") {
     // Mehr holen, als gezeigt wird, und dann auf die indexierbaren Plaetze filtern: die
     // naechsten acht Flugplaetze an einer deutschen Mittelstadt sind zur Haelfte Segelflug-
     // und Landeplaetze, deren eigene Seite seit 16.09.2026 noindex antwortet. Der Block des
     // Hubs darf nicht auf sie zeigen — und „in der Naehe" meint hier ohnehin den Flughafen,
     // von dem man fliegt, nicht die naechste Graspiste.
-    items = nearbyAirports(lat, lon, n * 6)
+    nearby = nearbyAirports(lat, lon, n * 6)
       .filter(isIndexableAirport)
-      .slice(0, n)
+      .slice(0, n);
+    items = nearby
       .map((a) => ({
         slug: a.iata.toLowerCase(),
         name: `${airportLabel(a, lang)} (${a.iata})`,
@@ -101,6 +112,21 @@ async function __GET(req: Request): Promise<Response> {
         km: Math.round(distanceKm(lat, lon, d.lat, d.lon)),
       };
     });
+  }
+
+  // Der Flughafen-Hub will die Kacheln MIT Messwerten — „Flughaefen in deiner Naehe" stand
+  // bis 18.09.2026 als nackte Namensliste unter einer Reihe, die Sicht, Wind und
+  // Bewoelkung zeigte. Gerechnet wird hier, damit im Browser-Bundle keine Schwelle und kein
+  // Etikett landet; die Vorhersagen sind je Flughafen zwischengespeichert, also teilen sich
+  // alle Besucher derselben Region dieselben Abrufe.
+  if (kind === "airport" && u.searchParams.get("live") === "1" && nearby.length) {
+    const tiles: AirportTile[] = await airportTiles(
+      nearby,
+      lang,
+      prefix,
+      nearby.map((a) => Math.round(distanceKm(lat, lon, a.lat, a.lon))),
+    );
+    return Response.json({ items, tiles }, { headers: { "cache-control": CACHE_LIVE } });
   }
 
   return Response.json({ items }, { headers: { "cache-control": CACHE } });
