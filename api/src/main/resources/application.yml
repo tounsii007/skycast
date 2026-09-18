@@ -188,6 +188,131 @@ resilience4j:
           - org.springframework.web.client.ResourceAccessException
           - org.springframework.web.client.HttpServerErrorException
           - com.weathervio.api.exception.UpstreamException
+      # ONE BREAKER PER UPSTREAM FAMILY — measured 18.09.2026.
+      #
+      # `open-meteo` used to gate twenty call sites across five different HOSTS. On 18.09. the
+      # breaker sat HALF_OPEN because api.met.no was failing, and every /om/air-quality call was
+      # refused with it: 8 of 20 sampled /pollen URLs answered noindex while the air-quality API
+      # itself returned pollen for the same coordinate when called directly from the same
+      # container. A page's index slot must not depend on an unrelated provider's health, so each
+      # family now trips on its own evidence. Same thresholds; only the window is separate.
+      # air-quality + pollen (/om/air-quality)
+      open-meteo-air:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 3
+        register-health-indicator: true
+        record-exceptions:
+          - org.springframework.web.client.ResourceAccessException
+          - org.springframework.web.client.HttpServerErrorException
+          - com.weathervio.api.exception.UpstreamException
+      # ensemble spread (/om/ensemble)
+      open-meteo-ensemble:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 3
+        register-health-indicator: true
+        record-exceptions:
+          - org.springframework.web.client.ResourceAccessException
+          - org.springframework.web.client.HttpServerErrorException
+          - com.weathervio.api.exception.UpstreamException
+      # marine / surf (/om/marine)
+      open-meteo-marine:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 3
+        register-health-indicator: true
+        record-exceptions:
+          - org.springframework.web.client.ResourceAccessException
+          - org.springframework.web.client.HttpServerErrorException
+          - com.weathervio.api.exception.UpstreamException
+      # GloFAS flood (/om/flood)
+      open-meteo-flood:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 3
+        register-health-indicator: true
+        record-exceptions:
+          - org.springframework.web.client.ResourceAccessException
+          - org.springframework.web.client.HttpServerErrorException
+          - com.weathervio.api.exception.UpstreamException
+      # CMIP6 climate projections (/om/climate)
+      open-meteo-climate:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 3
+        register-health-indicator: true
+        record-exceptions:
+          - org.springframework.web.client.ResourceAccessException
+          - org.springframework.web.client.HttpServerErrorException
+          - com.weathervio.api.exception.UpstreamException
+      # satellite irradiance (/om/satellite)
+      open-meteo-satellite:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 3
+        register-health-indicator: true
+        record-exceptions:
+          - org.springframework.web.client.ResourceAccessException
+          - org.springframework.web.client.HttpServerErrorException
+          - com.weathervio.api.exception.UpstreamException
+      # Meteoalarm official warnings
+      meteoalarm:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 3
+        register-health-indicator: true
+        record-exceptions:
+          - org.springframework.web.client.ResourceAccessException
+          - org.springframework.web.client.HttpServerErrorException
+          - com.weathervio.api.exception.UpstreamException
+      # third-party JSON passthroughs (MET Norway, …)
+      ext-json:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 3
+        register-health-indicator: true
+        record-exceptions:
+          - org.springframework.web.client.ResourceAccessException
+          - org.springframework.web.client.HttpServerErrorException
+          - com.weathervio.api.exception.UpstreamException
+      # third-party raster tiles
+      ext-tile:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 20
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 30s
+        permitted-number-of-calls-in-half-open-state: 3
+        register-health-indicator: true
+        record-exceptions:
+          - org.springframework.web.client.ResourceAccessException
+          - org.springframework.web.client.HttpServerErrorException
+          - com.weathervio.api.exception.UpstreamException
       # ERA5 archive only (UpstreamProxyService.fetchArchive). Same thresholds as open-meteo, but its
       # own window: the archive host's timeouts and 502 pages must never open the breaker every
       # forecast on the site goes through. No retry on this path (see fetchArchive).

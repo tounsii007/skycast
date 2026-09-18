@@ -218,7 +218,7 @@ public class UpstreamProxyService {
     @Cacheable(cacheNames = "om-air-pass", key = "#query == null ? '' : #query",
             unless = "#result == null || !#result.getStatusCode().is2xxSuccessful()")
     @Retry(name = "upstream")
-    @CircuitBreaker(name = "open-meteo")
+    @CircuitBreaker(name = "open-meteo-air")
     public ResponseEntity<String> fetchAirPass(String query) {
         return doFetch(Host.AIR_QUALITY, query);
     }
@@ -233,7 +233,7 @@ public class UpstreamProxyService {
     @Cacheable(cacheNames = "om-ensemble", key = "#query == null ? '' : #query",
             unless = "#result == null || !#result.getStatusCode().is2xxSuccessful()")
     @Retry(name = "upstream")
-    @CircuitBreaker(name = "open-meteo")
+    @CircuitBreaker(name = "open-meteo-ensemble")
     public ResponseEntity<String> fetchEnsemble(String query) {
         boolean acquired;
         try {
@@ -259,7 +259,7 @@ public class UpstreamProxyService {
     @Cacheable(cacheNames = "om-marine", key = "#query == null ? '' : #query",
             unless = "#result == null || !#result.getStatusCode().is2xxSuccessful()")
     @Retry(name = "upstream")
-    @CircuitBreaker(name = "open-meteo")
+    @CircuitBreaker(name = "open-meteo-marine")
     public ResponseEntity<String> fetchMarine(String query) {
         return doFetch(Host.MARINE, query);
     }
@@ -273,7 +273,7 @@ public class UpstreamProxyService {
     @Cacheable(cacheNames = "om-flood", key = "#query == null ? '' : #query",
             unless = "#result == null || !#result.getStatusCode().is2xxSuccessful()")
     @Retry(name = "upstream")
-    @CircuitBreaker(name = "open-meteo")
+    @CircuitBreaker(name = "open-meteo-flood")
     public ResponseEntity<String> fetchFlood(String query) {
         boolean immutable = upstreamCache != null && isImmutableArchive(query) && !hasForecastParams(query);
         String hash = immutable ? sha256(query) : null;
@@ -312,7 +312,7 @@ public class UpstreamProxyService {
     @Cacheable(cacheNames = "om-climate", key = "#query == null ? '' : #query",
             unless = "#result == null || !#result.getStatusCode().is2xxSuccessful()")
     @Retry(name = "upstream")
-    @CircuitBreaker(name = "open-meteo")
+    @CircuitBreaker(name = "open-meteo-climate")
     public ResponseEntity<String> fetchClimate(String query) {
         boolean immutable = upstreamCache != null && query != null && !query.isBlank();
         return l2("climate", query, immutable, Host.CLIMATE);
@@ -323,7 +323,7 @@ public class UpstreamProxyService {
     @Cacheable(cacheNames = "om-satellite", key = "#query == null ? '' : #query",
             unless = "#result == null || !#result.getStatusCode().is2xxSuccessful()")
     @Retry(name = "upstream")
-    @CircuitBreaker(name = "open-meteo")
+    @CircuitBreaker(name = "open-meteo-satellite")
     public ResponseEntity<String> fetchSatellite(String query) {
         return doFetch(Host.SATELLITE, query);
     }
@@ -365,7 +365,7 @@ public class UpstreamProxyService {
 
     /** MeteoAlarm legacy ATOM feed — the country slug is part of the path (no query). */
     @Retry(name = "upstream")
-    @CircuitBreaker(name = "open-meteo")
+    @CircuitBreaker(name = "meteoalarm")
     public ResponseEntity<String> fetchMeteoalarm(String slug) {
         if (slug == null || !slug.matches("[a-z-]{2,40}")) {
             return ResponseEntity.notFound().build();
@@ -409,7 +409,7 @@ public class UpstreamProxyService {
      * — validate one parsed URI and fetch that exact object; scheme+host allow-list enforced.
      */
     @Retry(name = "upstream")
-    @CircuitBreaker(name = "open-meteo")
+    @CircuitBreaker(name = "ext-json")
     public ResponseEntity<String> fetchExtJson(String url) {
         if (url == null || url.length() > MAX_EXT_URL_LEN) {
             return ResponseEntity.badRequest().body("{\"error\":\"bad_url\"}");
@@ -449,7 +449,7 @@ public class UpstreamProxyService {
 
     /** Streams a single map tile from an allow-listed host, body + content type forwarded. */
     @Retry(name = "upstream")
-    @CircuitBreaker(name = "open-meteo")
+    @CircuitBreaker(name = "ext-tile")
     public ResponseEntity<byte[]> fetchTile(String url) {
         java.net.URI u;
         try {
