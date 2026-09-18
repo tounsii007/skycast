@@ -990,7 +990,7 @@ export const legal: Record<string, string> = {
  "contact.widgetH": "Widget và truy cập dữ liệu",
  "contact.widgetBody": "Bạn muốn hiển thị dự báo của Weathervio trên trang của mình hoặc dùng dữ liệu trong dự án riêng? Hãy mô tả nhu cầu, chúng tôi sẽ cho biết điều gì khả thi.",
  "contact.pressH": "Báo chí và yêu cầu dữ liệu",
- "contact.pressBody": "Với các toà soạn, chúng tôi chuẩn bị phân tích từ kho lưu trữ: chuỗi dài hạn, kỷ lục, so sánh vùng miền. Hãy nêu câu hỏi và hạn chót.",
+ "contact.pressBody": "Với các tòa soạn, chúng tôi chuẩn bị phân tích từ kho lưu trữ: chuỗi dài hạn, kỷ lục, so sánh vùng miền. Hãy nêu câu hỏi và hạn chót.",
  "privacy.h1": "Chính sách Quyền riêng tư",
  "privacy.intro": "Chính sách này giải thích Weathervio xử lý những dữ liệu nào khi bạn dùng trang web này, vì mục đích gì, và bạn có những quyền nào. Chúng tôi thiết kế Weathervio để cần càng ít dữ liệu cá nhân càng tốt.",
  "privacy.controllerH": "Bên kiểm soát dữ liệu",
