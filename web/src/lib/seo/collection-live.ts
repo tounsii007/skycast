@@ -83,8 +83,28 @@ export async function collectionLive(opts: {
     seaTempC: seaOf(i),
   }));
 
-  const facts = collectionFacts(withLive, {
-    sea: wantsSea && anySea,
+  return {
+    chips,
+    chipLabel: anySea ? ps(lang, "surf.waterTemp") : ps(lang, "nowcast.temperature"),
+    prose: collectionProse(withLive, { lang, vertical, region, seedKey, sea: wantsSea && anySea, total: entries.length }),
+  };
+}
+
+/**
+ * Nur der Absatz — fuer Seiten, die ihre Werte SCHON geholt haben.
+ *
+ * /best-weather/<land> ist der Fall, fuer den es das gibt: die Rangliste holt die Briefs ihrer
+ * Staedte ohnehin, und ein zweiter Abruf fuer denselben Satz waere schlicht Verschwendung.
+ */
+export function collectionProse(
+  entries: CollectionEntry[],
+  o: { lang: PageLang; vertical: CollectionVertical; region: string; seedKey: string; sea?: boolean; total?: number },
+): string {
+  const { lang, vertical, region, seedKey } = o;
+  const tag = BCP47[lang];
+  const dict = collectionTemplates(lang);
+  const facts = collectionFacts(entries, {
+    sea: o.sea ?? false,
     temp: (c) => fmtTemp(c, "metric", true, tag),
     len: (m) => `${fmtNum(m, tag, { maximumFractionDigits: 0, useGrouping: true })} m`,
     wind: (k) => `${fmtNum(k, tag, { maximumFractionDigits: 0 })} ${speedUnit("metric", lang)}`,
@@ -98,14 +118,9 @@ export async function collectionLive(opts: {
   const countTpl = pickPhrasing(dict, `${vertical}.count`, seedKey);
   const lead = countTpl
     ? countTpl
-        .replace(/\{n\}/g, fmtNum(entries.length, tag, { maximumFractionDigits: 0, useGrouping: true }))
+        .replace(/\{n\}/g, fmtNum(o.total ?? entries.length, tag, { maximumFractionDigits: 0, useGrouping: true }))
         .replace(/\{region\}/g, region)
     : "";
 
-  const body = composeCollectionProse(dict, facts, seedKey, 3);
-  return {
-    chips,
-    chipLabel: anySea ? ps(lang, "surf.waterTemp") : ps(lang, "nowcast.temperature"),
-    prose: [lead, body].filter(Boolean).join(" "),
-  };
+  return [lead, composeCollectionProse(dict, facts, seedKey, 3)].filter(Boolean).join(" ");
 }

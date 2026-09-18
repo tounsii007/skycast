@@ -1,0 +1,107 @@
+// Der Faktenmotor der Sammel- und Ansichts-Hubs, gegen erfundene, aber realistische Werte.
+//
+// Warum als Test und nicht am Bildschirm geprueft: /best-weather/<land> und die Staedtelisten
+// haengen am Java-Ortsspeicher. Steht der nicht (Entwicklungsrechner, Erstbau), rendern die
+// Seiten ihre Rangliste gar nicht, und der Absatz ist dort nicht zu sehen — die Rechnung
+// dahinter aber sehr wohl pruefbar.
+import { describe, it, expect } from "vitest";
+import { collectionFacts, composeCollectionProse, pickPhrasing } from "./collection-facts";
+import { collectionTemplates } from "./collection-facts-locales";
+import type { CurrentBrief } from "@/lib/open-meteo";
+
+const brief = (temperature: number, over: Partial<CurrentBrief> = {}): CurrentBrief => ({
+  temperature,
+  apparentTemperature: temperature,
+  weatherCode: 0,
+  isDay: true,
+  windSpeed: 8,
+  humidity: 60,
+  cloudCover: 20,
+  uvIndexMax: 3,
+  precipProbMax: 5,
+  tempMax: temperature + 3,
+  tempMin: temperature - 5,
+  timezone: "Europe/Berlin",
+  ...over,
+});
+
+const O = {
+  sea: false,
+  temp: (c: number) => `${Math.round(c)}°`,
+  len: (m: number) => `${m} m`,
+  wind: (k: number) => `${k} km/h`,
+  num: (n: number) => String(n),
+  pct: (n: number) => `${n} %`,
+};
+
+/** Eine Streuung ueber halb Europa, wie sie eine Landesliste wirklich hat. */
+const SPREAD = [
+  { name: "Oslo", lat: 59.91, lon: 10.75, brief: brief(9) },
+  { name: "Berlin", lat: 52.52, lon: 13.4, brief: brief(17) },
+  { name: "Rom", lat: 41.9, lon: 12.5, brief: brief(24, { uvIndexMax: 7 }) },
+  { name: "Palermo", lat: 38.12, lon: 13.36, brief: brief(27, { windSpeed: 31 }) },
+  { name: "Valletta", lat: 35.9, lon: 14.51, brief: brief(28, { precipProbMax: 80 }) },
+];
+
+describe("collectionFacts", () => {
+  it("names both ends of the temperature spread, with their places", () => {
+    const facts = collectionFacts(SPREAD, O);
+    const spread = facts.find((f) => f.kind === "spread");
+    expect(spread).toBeTruthy();
+    expect(spread!.vars.warm).toBe("Valletta");
+    expect(spread!.vars.cool).toBe("Oslo");
+    expect(spread!.vars.delta).toBe("19°");
+  });
+
+  it("says nothing about a spread that is only noise", () => {
+    const flat = SPREAD.map((e, i) => ({ ...e, brief: brief(20 + i * 0.4) }));
+    const facts = collectionFacts(flat, O);
+    expect(facts.some((f) => f.kind === "spread")).toBe(false);
+    // Statt dessen der schwaechere, aber wahre Satz.
+    expect(facts.some((f) => f.kind === "warmest")).toBe(true);
+  });
+
+  it("reports the one wet place in an otherwise dry list", () => {
+    const wet = collectionFacts(SPREAD, O).find((f) => f.kind === "wetOne");
+    expect(wet?.vars.name).toBe("Valletta");
+    expect(wet?.vars.prob).toBe("80 %");
+  });
+
+  it("leads the SEA temperature where the page is about the sea", () => {
+    const sea = SPREAD.map((e, i) => ({ ...e, seaTempC: 18 + i * 2 }));
+    const facts = collectionFacts(sea, { ...O, sea: true });
+    const s = facts.find((f) => f.kind === "seaSpread");
+    expect(s, "die Seeseite fuehrt seaSpread, nicht spread").toBeTruthy();
+    expect(facts.some((f) => f.kind === "spread")).toBe(false);
+    expect(s!.vars.warm).toBe("Valletta");
+  });
+
+  it("keeps one sentence per family, so no paragraph says the same thing twice", () => {
+    const dict = collectionTemplates("de");
+    const facts = collectionFacts(SPREAD, O);
+    const out = composeCollectionProse(dict, facts, "beach:country:italy", 3);
+    expect(out.split(". ").length).toBeLessThanOrEqual(4);
+    // Beide Temperatur-Saetze zugleich waeren eine Wiederholung.
+    expect(out.includes("Am wärmsten") && out.includes("zerfällt")).toBe(false);
+  });
+
+  it("gives neighbouring pages DIFFERENT phrasings of the same fact", () => {
+    const dict = collectionTemplates("de");
+    const keys = ["beach:country:spain", "beach:country:greece", "beach:country:italy", "beach:country:croatia"];
+    const forms = new Set(keys.map((k) => pickPhrasing(dict, "spanNS", k)));
+    expect(forms.size, "vier Laender, aber nur eine Formulierung").toBeGreaterThan(1);
+  });
+
+  it("gives the SAME page the same phrasing on every call", () => {
+    const dict = collectionTemplates("de");
+    const a = pickPhrasing(dict, "spread", "beach:country:spain");
+    const b = pickPhrasing(dict, "spread", "beach:country:spain");
+    expect(a).toBe(b);
+  });
+
+  it("stays silent instead of inventing when there is nothing to measure", () => {
+    const bare = [{ name: "A", lat: 10, lon: 10 }, { name: "B", lat: 10.1, lon: 10.1 }];
+    expect(collectionFacts(bare, O)).toEqual([]);
+    expect(composeCollectionProse(collectionTemplates("de"), [], "x", 3)).toBe("");
+  });
+});

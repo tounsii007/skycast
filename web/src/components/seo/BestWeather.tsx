@@ -6,6 +6,8 @@ import { ArrowDown, ArrowUp, Droplet, Trophy, Wind } from "lucide-react";
 import { countryName, countrySlug, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf } from "@/lib/db/seo";
 import { getBriefsSparse } from "@/lib/forecast-server";
+import { collectionProse } from "@/lib/seo/collection-live";
+import type { CollectionEntry } from "@/lib/seo/collection-facts";
 import { cachedJson, RANK_BRIEFS_TTL } from "@/lib/server/kv-cache";
 import { weatherScore } from "@/lib/seo/weather-score";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
@@ -40,6 +42,10 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
   const bcp = BCP47[lang];
   const cities = await topCitiesOf(countryCode, N);
 
+  // Dieselben Briefs tragen ZWEI Dinge: die Rangliste und den Absatz darunter. Ein zweiter
+  // Abruf fuer denselben Satz waere Verschwendung — die Fakten entstehen aus dem, was hier
+  // ohnehin schon geholt wurde.
+  let factEntries: CollectionEntry[] = [];
   let ranked: Array<{
     city: (typeof cities)[number];
     temp: number; tempMin: number; tempMax: number; code: number; isDay: boolean; windSpeed: number; precip: number; score: number;
@@ -57,6 +63,12 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
     const briefs = await cachedJson(`rank:${countryCode}:${N}`, RANK_BRIEFS_TTL, () =>
       getBriefsSparse(cities.map((c) => ({ lat: c.lat, lon: c.lon })), { metnoCap: N }),
     );
+    factEntries = cities.map((c, i) => ({
+      name: localizedCity(c.name, lang, c.countryCode),
+      lat: c.lat,
+      lon: c.lon,
+      brief: briefs[i] ?? null,
+    }));
     ranked = cities
       .map((city, i) => {
         const b = briefs[i];
@@ -110,6 +122,17 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
       a: n === 1 && spread >= 2 ? `${a} ${ps(lang, "best.faqA1Site", { span: fmtNum(spread, bcp) })}` : a,
     };
   });
+  // Der eigene Absatz dieser Seite. Bis 18.09.2026 trug /best-weather/<land> 119 Woerter
+  // Fliesstext — und zwar dieselben 119 auf Deutschland, Spanien und Frankreich. Jetzt spricht
+  // er die Werte DIESER Rangliste aus: wo es am waermsten ist, wie weit Nord und Sued
+  // auseinanderliegen, wer trocken bleibt.
+  const siteProse = collectionProse(factEntries, {
+    lang,
+    vertical: "city",
+    region: country,
+    seedKey: `best:${countryCode}`,
+  });
+
   const ld = jsonLdScript([
     trailLd([
       { name: ps(lang, "common.weatherForecast"), url: prefix || "/" },
@@ -131,6 +154,12 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
         <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{ps(lang, "best.h1", { country })}</h1>
         <p className="mt-2 text-sm text-ink-soft">{ps(lang, "best.metaDesc", { country })}</p>
       </header>
+
+      {siteProse && (
+        <section className="rounded-3xl glass p-5">
+          <p className="text-sm leading-relaxed text-ink-soft">{siteProse}</p>
+        </section>
+      )}
 
       {/* Mid-content ad — this content page shows 2 ads on small/medium. */}
       <AdInArticle />
