@@ -39,6 +39,10 @@ const CALLERS = [
   "src/lib/home-anchor.ts",
   // The embeddable widget (v1.26.94) passes the resolved place's city.timezone.
   "src/app/embed/weather/route.ts",
+  // 18.09.2026: die Live-Reihe des Flughafen-Hubs und der Ortsblock der Hubs /pollen und
+  // /air-quality. Beide loesen die Zone ueber timezoneForCoords auf, bevor sie holen.
+  "src/components/seo/AirportHubBoard.tsx",
+  "src/lib/seo/hub-place-block.ts",
 ];
 
 const read = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf8");

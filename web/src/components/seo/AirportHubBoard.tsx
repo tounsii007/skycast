@@ -14,7 +14,7 @@
 // nicht anders bewerten als die Seite dahinter.
 import Link from "next/link";
 import { Plane } from "lucide-react";
-import { getForecastCached } from "@/lib/seo/air-cached";
+import { getForecastCached, timezoneForCoords } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { estimateCeilingFt, flightCategory, categoryColor } from "@/lib/flugwetter";
 import { featuredAirports } from "@/lib/seo/airport-hub-featured";
@@ -49,10 +49,13 @@ export async function AirportHubBoard({ lang, prefix, heading }: { lang: PageLan
   const airports = featuredAirports(lang, 6);
 
   const tiles: Tile[] = [];
-  // Ohne Zeitzonen-Nachschlag: den braucht nur die Ortsuhr, und die zeigt diese Kachel nicht.
-  // Eine DB-Abfrage je Flughafen für einen Wert, den niemand liest, wäre sechs Abfragen je
-  // Hub-Aufbau in 34 Sprachen.
-  const forecasts = await Promise.all(airports.map((a) => getForecastCached(a.lat, a.lon)));
+  // MIT Zeitzone, obwohl die Kachel keine Uhr zeigt: faellt Open-Meteo aus, antwortet MET
+  // Norway, und deren Produkt traegt keine Zone — der Mapper raet sie dann aus dem
+  // Laengengrad und bucht die Tageswerte um bis zu einen ganzen Tag falsch ein (siehe
+  // forecast-tz-wiring.test.ts). Der Nachschlag ist je Koordinate React-memoisiert.
+  const forecasts = await Promise.all(
+    airports.map(async (a) => getForecastCached(a.lat, a.lon, await timezoneForCoords(a.lat, a.lon))),
+  );
 
   for (let i = 0; i < airports.length; i++) {
     const a = airports[i];

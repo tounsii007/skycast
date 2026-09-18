@@ -13,7 +13,7 @@
 // Warum die Strings hier und nicht im Client entstehen: ps()/pp() ziehen die SEO-Tabellen
 // aller 34 Sprachen herein — die gehoeren nicht in ein Browser-Bundle. Ausserdem ist das die
 // einzige Stelle, an der Hub und Ortsseite garantiert DIESELBEN Woerter benutzen.
-import { getAirExtCached, getForecastCached } from "@/lib/seo/air-cached";
+import { getAirExtCached, getForecastCached, timezoneForCoords } from "@/lib/seo/air-cached";
 import { hasAirQualityData } from "@/lib/seo/data-quality";
 import { hasPollenData, isPollenCoverage } from "@/lib/pollen-region";
 import { pollenRank, RANK_COLOR } from "@/lib/seo/pollen-rank";
@@ -120,7 +120,10 @@ export async function pollenHubBlock(lat: number, lon: number, lang: PageLang, c
   // Regen waescht Pollen aus der Luft — die Wetter-x-Pollen-Verbindung, die diese Seite von
   // einer Konzentrationstabelle unterscheidet. Bester Aufwand: faellt die Vorhersage aus,
   // steht dort „nicht erwartet", und die Zeile im Fliesstext entfaellt.
-  const fc = await getForecastCached(lat, lon);
+  // Mit der echten Zone: „ab 09:00" ist eine ORTSZEIT. Ohne sie raet der MET-Norway-Pfad die
+  // Zone aus dem Laengengrad, und die Entlastungsstunde stuende um Stunden daneben.
+  const tz = await timezoneForCoords(lat, lon);
+  const fc = await getForecastCached(lat, lon, tz);
   const rainHours: RainHour[] = (fc?.hourly ?? []).map((h) => ({ time: h.time, precipitation: h.precipitation, precipitationProbability: h.precipitationProbability }));
   const rainReliefIso = loads[0] ? firstRainRelief(rainHours, loads[0].t) : null;
 
