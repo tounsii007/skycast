@@ -745,6 +745,53 @@ export async function getBriefsSparse(
   return out;
 }
 
+/**
+ * Meereszustand fuer VIELE Koordinaten in EINER Anfrage — index-gleich, luecken-tolerant.
+ *
+ * Die Meeres-Schnittstelle nimmt dieselbe Mehrpunkt-Form wie die Vorhersage (komma-getrennte
+ * latitude/longitude, Antwort als Array). Das ist der Unterschied zwischen „ein Aufruf je
+ * Laender-Hub" und „einer je Strand": die Sammel-Hubs zeigen bis zu 65 Straende, und einzeln
+ * geholt waeren das 65 Anfragen je Seite und Zwischenspeicher-Fenster.
+ *
+ * Wirft NIE: ein Punkt ohne Meeresgitter ist der Normalfall (Binnenland, Gitterrand), und
+ * eine tote Quelle darf die Liste nicht mitnehmen — dann steht eben die Lufttemperatur.
+ */
+export interface MarineBrief {
+  waterTemp: number | null;
+  waveHeight: number | null;
+}
+
+export async function getMarineSparse(
+  points: Array<{ lat: number; lon: number }>,
+  revalidate = 1800,
+): Promise<Array<MarineBrief | null>> {
+  if (SKIP_DETAIL_PRERENDER) return points.map(() => null);
+  if (!points.length) return [];
+  const CHUNK = 200;
+  const finite = (v: number | undefined) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+  const out: Array<MarineBrief | null> = [];
+  for (let i = 0; i < points.length; i += CHUNK) {
+    const slice = points.slice(i, i + CHUNK);
+    const url = applyOpenMeteoKey(
+      `${OM.marine}?latitude=${slice.map((p) => p.lat).join(",")}&longitude=${slice.map((p) => p.lon).join(",")}` +
+        `&current=sea_surface_temperature,wave_height&timezone=auto`,
+    );
+    try {
+      const res = await ssrFetch(url, { revalidate });
+      if (!res.ok) { for (const _ of slice) out.push(null); continue; }
+      const data = (await res.json()) as unknown;
+      const arr = Array.isArray(data) ? data : [data];
+      for (let k = 0; k < slice.length; k++) {
+        const c = (arr[k] as { current?: { sea_surface_temperature?: number; wave_height?: number } } | undefined)?.current;
+        out.push(c ? { waterTemp: finite(c.sea_surface_temperature), waveHeight: finite(c.wave_height) } : null);
+      }
+    } catch {
+      for (const _ of slice) out.push(null);
+    }
+  }
+  return out;
+}
+
 export interface MarineNowDirect {
   waterTemp: number | null;
   waveHeight: number | null;

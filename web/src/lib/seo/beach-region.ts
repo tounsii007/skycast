@@ -24,7 +24,7 @@ const REGION_SLUG: Record<Region, string> = { EU: "europe", AS: "asia", AF: "afr
 const SLUG_REGION: Record<string, Region> = Object.fromEntries(Object.entries(REGION_SLUG).map(([r, s]) => [s, r as Region])) as Record<string, Region>;
 const REGION_KEY: Record<Region, string> = { EU: "europe", AS: "asia", AF: "africa", AMER: "americas", OC: "oceania" };
 
-const toSeed = (b: { slug: string; cc: string; name: string; country: string; lat: number }): BeachSeed => ({ slug: b.slug, cc: b.cc, name: b.name, country: b.country, lat: b.lat });
+const toSeed = (b: { slug: string; cc: string; name: string; country: string; lat: number; lon: number }): BeachSeed => ({ slug: b.slug, cc: b.cc, name: b.name, country: b.country, lat: b.lat, lon: b.lon });
 
 export interface BeachRegionData {
   regionName: string;

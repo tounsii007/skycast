@@ -32,6 +32,7 @@ import { SOLAR_SITE_FACT_DATA } from "./solar-site-facts-locales";
 import { UV_SITE_FACT_DATA } from "./uv-site-facts-locales";
 import { CLIMATE_CITY_FACT_DATA } from "./climate-city-facts-locales";
 import { CITY_SITE_FACT_DATA } from "./city-site-facts-locales";
+import { COLLECTION_FACT_TEMPLATES } from "./collection-facts-locales";
 
 /** Languages whose weekday and month names change form after a preposition. Same set as
  *  month-placeholder.guard.test.ts — Bulgarian is deliberately absent from both: it has lost the
@@ -63,6 +64,9 @@ const ENGINES: Record<string, Record<string, Record<string, unknown>>> = {
   "uv-site-facts-locales.ts": UV_SITE_FACT_DATA,
   "climate-city-facts-locales.ts": CLIMATE_CITY_FACT_DATA,
   "city-site-facts-locales.ts": CITY_SITE_FACT_DATA,
+  // Die Sammel-Hubs nennen bisher keinen Wochentag und keinen Monat — aber der Waechter
+  // haelt die Tuer zu, falls ein kuenftiger Fakt („waermster Tag der Woche") es tut.
+  "collection-facts-locales.ts": COLLECTION_FACT_TEMPLATES,
 };
 
 describe("weekday and month placeholders in the fact engines", () => {

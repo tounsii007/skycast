@@ -1,0 +1,259 @@
+// Der Fliesstext der SAMMEL-Hubs — Straende, Skigebiete, Gipfel, Surfspots je Land und je
+// Kontinent.
+//
+// Warum es das gibt (gemessen 18.09.2026, live): die Laender-Hubs trugen auf ALLEN Laendern
+// byte-gleiche Prosa. /de/beach-weather/country/spain 187 Woerter Fliesstext,
+// /country/greece 187, /ski-weather/country/austria 144, /country/switzerland 144,
+// /surf-spots/country/portugal 118, /country/france 118 — dieselbe Zahl heisst dieselben
+// Saetze mit getauschtem Ländernamen. Das ist die Bauform, die eine Anzeigen-Pruefung als
+// „skalierte Inhalte" liest, und sie ist auch schlicht nutzlos: wer /country/greece oeffnet,
+// erfaehrt nichts ueber Griechenland.
+//
+// Die Antwort ist NICHT „mehr Text", sondern Text aus den Daten DIESER Seite: wie weit die
+// Liste reicht, wo es heute am waermsten ist, wie gross der Unterschied innerhalb des Landes
+// ist, wie viele Orte trocken bleiben. Das variiert je Land (andere Orte), je Werte (andere
+// Zahlen, andere Fakten schlagen an) und stuendlich — und es beschreibt DIESE Seite, nicht
+// die Detailseite dahinter.
+//
+// ── Warum die Vorlagen GETEILT sind ─────────────────────────────────────────────────────
+// Die wertgetriebenen Saetze nennen ORTE, nicht die Gattung: „Am waermsten ist es gerade in
+// {name} mit {temp}" funktioniert fuer einen Strand wie fuer einen Gipfel. Damit teilen sich
+// alle vier Vertikalen eine Tabelle, und die Falle aus der Stadtnamen-Kampagne bleibt zu:
+// eine Gattung („Straende") in eine Vorlage zu SETZEN heisst, sie in 34 Sprachen ungebeugt
+// zu setzen, und das geht in den slawischen und semitischen Sprachen schief. Die wenigen
+// Saetze, die die Gattung WIRKLICH brauchen (die Zaehlung), stehen deshalb je Vertikale in
+// ihrer eigenen Tabelle, wo sie fertig gebeugt geschrieben werden koennen.
+import { stableHash } from "./stable-hash";
+import type { CurrentBrief } from "@/lib/open-meteo";
+
+/** Ein Eintrag der Sammlung — so viel, wie alle vier Vertikalen gemeinsam haben. */
+export interface CollectionEntry {
+  /** Bereits in der Seitensprache. */
+  name: string;
+  lat: number;
+  lon: number;
+  /** Live-Werte, index-gleich geholt (getBriefsSparse); `null`, wo die Quelle nichts lieferte. */
+  brief?: CurrentBrief | null;
+  /** Nur Gipfel und Skigebiete: Hoehe in Metern. */
+  elevationM?: number;
+  /** Nur Straende und Surfspots: Wassertemperatur in °C, wo gemessen. */
+  seaTempC?: number | null;
+}
+
+export interface CollFact {
+  /** Schluessel in die Vorlagentabelle. */
+  kind: string;
+  /** Wie viel dieser Satz ueber DIESE Seite verraet — hoeher gewinnt. */
+  salience: number;
+  /** Nur EIN Satz je Familie: zwei Temperatur-Saetze nebeneinander sind eine Wiederholung. */
+  family: string;
+  vars: Record<string, string>;
+}
+
+/** Die Familien, aus denen je hoechstens ein Satz in den Absatz kommt. */
+const FAMILY: Record<string, string> = {
+  spanNS: "geo",
+  highest: "geo",
+  spread: "temp",
+  warmest: "temp",
+  seaSpread: "temp",
+  dryCount: "rain",
+  wetOne: "rain",
+  uvTop: "uv",
+  windTop: "wind",
+  seaTop: "sea",
+};
+
+/** Ab hier lohnt der Satz. Unter diesen Schwellen sagt die Zahl nichts, was der Leser nicht
+ *  ohnehin annimmt — „1 K Unterschied zwischen zwei Straenden" ist kein Fakt, sondern Rauschen. */
+const MIN_SPREAD_K = 4;
+const HIGH_UV = 6;
+const STRONG_WIND_KMH = 25;
+const WET_PROB = 60;
+const DRY_PROB = 20;
+
+export interface FactOptions {
+  /**
+   * Welche Temperatur DIESE Seite fuehrt. Eine Seite fuehrt genau EINE: am Strand das Wasser,
+   * am Berg die Luft.
+   *
+   * Der Grund ist ein Lesefehler, der beim Nachlesen der ersten Fassung auffiel — „Das
+   * waermste Wasser meldet Palma mit 27°. Wer heute die Waerme sucht, ist in Almería mit 25°
+   * richtig" mischte in zwei aufeinanderfolgenden Saetzen Wasser und Luft, ohne die zweite
+   * Zahl zu benennen. Zwei Temperaturen ohne Etikett nebeneinander sind schlechter als eine.
+   */
+  sea: boolean;
+  /** Formatierer der aufrufenden Seite — Zahlen kommen fertig mit Einheit herein. */
+  temp: (c: number) => string;
+  len: (m: number) => string;
+  wind: (kmh: number) => string;
+  num: (n: number) => string;
+  pct: (n: number) => string;
+}
+
+/**
+ * Die Fakten dieser Sammlung, ungeordnet und ungefiltert. Was die Daten nicht hergeben,
+ * entsteht hier auch nicht: jeder Fakt haengt an einem Wert, den die Seite wirklich hat.
+ */
+export function collectionFacts(entries: CollectionEntry[], o: FactOptions): CollFact[] {
+  const out: CollFact[] = [];
+  if (entries.length < 2) return out;
+
+  // ── Geografie (immer da, auch ohne Live-Werte) ─────────────────────────────────────────
+  const byLat = [...entries].sort((a, b) => b.lat - a.lat);
+  const north = byLat[0];
+  const south = byLat[byLat.length - 1];
+  // Erst ab einem echten Abstand: bei zwei Straenden derselben Bucht ist „von … bis" albern.
+  const latKm = Math.round((north.lat - south.lat) * 111);
+  if (latKm >= 120 && north.name !== south.name) {
+    out.push({
+      kind: "spanNS",
+      salience: Math.min(1, 0.45 + latKm / 4000),
+      family: FAMILY.spanNS,
+      vars: { north: north.name, south: south.name, km: o.num(latKm) },
+    });
+  }
+
+  const withEl = entries.filter((e) => typeof e.elevationM === "number") as Array<CollectionEntry & { elevationM: number }>;
+  if (withEl.length >= 2) {
+    const top = withEl.reduce((a, b) => (b.elevationM > a.elevationM ? b : a));
+    out.push({
+      kind: "highest",
+      salience: 0.62,
+      family: FAMILY.highest,
+      vars: { name: top.name, m: o.len(top.elevationM) },
+    });
+  }
+
+  // ── Live ──────────────────────────────────────────────────────────────────────────────
+  const live = entries.filter((e) => e.brief) as Array<CollectionEntry & { brief: CurrentBrief }>;
+
+  // Die gefuehrte Temperatur: Wasser, wo die Seite vom Wasser handelt, sonst Luft.
+  const tempPool = o.sea
+    ? (entries.filter((e) => typeof e.seaTempC === "number") as Array<CollectionEntry & { seaTempC: number }>)
+        .map((e) => ({ name: e.name, t: e.seaTempC }))
+    : live.map((e) => ({ name: e.name, t: e.brief.temperature }));
+
+  if (tempPool.length >= 2) {
+    const warm = tempPool.reduce((a, b) => (b.t > a.t ? b : a));
+    const cool = tempPool.reduce((a, b) => (b.t < a.t ? b : a));
+    const delta = Math.round(warm.t - cool.t);
+
+    if (delta >= MIN_SPREAD_K && warm.name !== cool.name) {
+      // Der Spannungs-Satz ist der staerkste, den eine Landesliste hat: er sagt etwas, das auf
+      // KEINER Ortsseite steht — dass das Land heute in zwei Lagen zerfaellt.
+      out.push({
+        kind: o.sea ? "seaSpread" : "spread",
+        salience: Math.min(1, 0.6 + delta / 40),
+        family: FAMILY.spread,
+        vars: {
+          warm: warm.name, warmT: o.temp(warm.t),
+          cool: cool.name, coolT: o.temp(cool.t),
+          delta: o.temp(delta),
+        },
+      });
+    } else {
+      out.push({
+        kind: o.sea ? "seaTop" : "warmest",
+        salience: 0.5,
+        family: FAMILY.warmest,
+        vars: { name: warm.name, temp: o.temp(warm.t), sea: o.temp(warm.t) },
+      });
+    }
+  }
+
+  if (live.length >= 2) {
+
+    const dry = live.filter((e) => e.brief.precipProbMax <= DRY_PROB).length;
+    const wet = live.filter((e) => e.brief.precipProbMax >= WET_PROB);
+    if (wet.length && wet.length <= Math.max(1, Math.round(live.length / 3))) {
+      // Wenige nasse Orte in einer sonst trockenen Liste — das ist die brauchbare Auskunft.
+      const worst = wet.reduce((a, b) => (b.brief.precipProbMax > a.brief.precipProbMax ? b : a));
+      out.push({
+        kind: "wetOne",
+        salience: 0.58,
+        family: FAMILY.wetOne,
+        vars: { name: worst.name, prob: o.pct(Math.round(worst.brief.precipProbMax)) },
+      });
+    } else if (dry >= Math.ceil(live.length * 0.6)) {
+      out.push({
+        kind: "dryCount",
+        salience: 0.44,
+        family: FAMILY.dryCount,
+        vars: { dry: o.num(dry), total: o.num(live.length) },
+      });
+    }
+
+    const uv = live.reduce((a, b) => (b.brief.uvIndexMax > a.brief.uvIndexMax ? b : a));
+    if (uv.brief.uvIndexMax >= HIGH_UV) {
+      out.push({
+        kind: "uvTop",
+        salience: Math.min(0.75, 0.4 + uv.brief.uvIndexMax / 20),
+        family: FAMILY.uvTop,
+        vars: { name: uv.name, uv: o.num(Math.round(uv.brief.uvIndexMax)) },
+      });
+    }
+
+    const windy = live.reduce((a, b) => (b.brief.windSpeed > a.brief.windSpeed ? b : a));
+    if (windy.brief.windSpeed >= STRONG_WIND_KMH) {
+      out.push({
+        kind: "windTop",
+        salience: Math.min(0.72, 0.35 + windy.brief.windSpeed / 90),
+        family: FAMILY.windTop,
+        vars: { name: windy.name, wind: o.wind(Math.round(windy.brief.windSpeed)) },
+      });
+    }
+  }
+
+  return out;
+}
+
+const fill = (tpl: string, vars: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+
+/**
+ * Waehlt unter den Formulierungen EINER Aussage. Vorlagen heissen `kind`, `kind.2`, `kind.3`;
+ * der Startwert kommt vom Seitenschluessel, also bekommt Spanien eine andere Fassung als
+ * Griechenland — und behaelt sie ueber jeden Abruf hinweg, weil nichts an der Uhr haengt.
+ */
+export function pickPhrasing(dict: Record<string, string>, kind: string, seedKey: string): string | null {
+  const forms = [dict[kind], dict[`${kind}.2`], dict[`${kind}.3`]].filter(Boolean) as string[];
+  if (!forms.length) return null;
+  return forms[stableHash(seedKey, kind) % forms.length];
+}
+
+/**
+ * Der Absatz: die `limit` aussagekraeftigsten Fakten, hoechstens einer je Familie, in einer
+ * Reihenfolge, die je Seite leicht anders ausfaellt.
+ *
+ * Das Zittern (`jitter`) ist bewusst KLEINER als die Abstaende zwischen den Aussagekraeften:
+ * es tauscht benachbarte Fakten, aber es stellt keinen Nebensatz vor die Hauptaussage.
+ */
+export function composeCollectionProse(
+  dict: Record<string, string>,
+  facts: CollFact[],
+  seedKey: string,
+  limit = 3,
+): string {
+  const usable = facts.filter((f) => dict[f.kind] || dict[`${f.kind}.2`]);
+  if (!usable.length) return "";
+  const seed = stableHash(seedKey);
+  const ranked = usable
+    .map((f, i) => ({ f, jitter: ((seed >>> (i % 8)) & 0xff) / 4096 }))
+    .sort((x, y) => y.f.salience + y.jitter - (x.f.salience + x.jitter));
+
+  const picked: CollFact[] = [];
+  const families = new Set<string>();
+  for (const { f } of ranked) {
+    if (picked.length >= limit) break;
+    if (families.has(f.family)) continue;
+    families.add(f.family);
+    picked.push(f);
+  }
+  return picked
+    .map((f) => {
+      const tpl = pickPhrasing(dict, f.kind, seedKey);
+      return tpl ? fill(tpl, f.vars) : "";
+    })
+    .filter(Boolean)
+    .join(" ");
+}

@@ -42,6 +42,9 @@ export interface PlaceSeed {
   /** Latitude of the beach. Carried because the region sub-hubs answer a question about
    *  latitude and had no way to answer it — see BeachRegionHub. */
   lat: number;
+  /** Laengengrad — gebraucht fuer den gebuendelten Live-Abruf der Sammel-Hubs
+   *  (seo/collection-live.ts). Die Listenansicht selbst zeichnet ihn nicht. */
+  lon: number;
 }
 
 export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed[] }) {

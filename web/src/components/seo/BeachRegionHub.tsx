@@ -30,6 +30,8 @@ export interface BeachSeed {
   country: string;
   /** Latitude, for the one thing a hub can say about its own list — see the FAQ below. */
   lat: number;
+  /** Longitude — nur fuer den serverseitigen Live-Abruf (seo/collection-live.ts). */
+  lon: number;
 }
 
 export function BeachRegionHub({
@@ -39,6 +41,9 @@ export function BeachRegionHub({
   showCountry = false,
   related,
   latSpan = null,
+  live,
+  liveLabel,
+  prose,
 }: {
   lang: PageLang;
   regionName: string;
@@ -47,6 +52,14 @@ export function BeachRegionHub({
   related?: RelatedHubs;
   /** Formatted on the server — see BeachRegionData.latSpan for why it is not computed here. */
   latSpan?: { south: string; north: string } | null;
+  /** Index-gleich zu `beaches`: der fertig formatierte Live-Wert, serverseitig geholt
+   *  (seo/collection-live.ts). Bis 18.09.2026 trug diese Liste NUR Namen — die FAQ versprach
+   *  „jeder Strand traegt einen Live-Score", und auf der Seite stand keine einzige Zahl. */
+  live?: Array<string | null>;
+  /** Wofuer der Wert im Chip steht, fertig uebersetzt — nur fuer Screenreader sichtbar. */
+  liveLabel?: string;
+  /** Der Absatz aus den Werten DIESER Seite, serverseitig formuliert und variiert. */
+  prose?: string;
 }) {
   const rtl = isRtlLang(lang);
   const bcp = BCP47[lang];
@@ -70,12 +83,13 @@ export function BeachRegionHub({
 
   const rows = useMemo(
     () =>
-      beaches.map((b) => ({
+      beaches.map((b, i) => ({
         ...b,
         label: localizedBeachName(b.slug, localizedCity(b.name, lang, b.cc), lang),
         countryLabel: localizedCountry(b.cc, lang, b.country),
+        now: live?.[i] ?? null,
       })),
-    [beaches, lang],
+    [beaches, lang, live],
   );
   const filtered = q ? rows.filter((r) => r.label.toLowerCase().includes(q) || r.countryLabel.toLowerCase().includes(q)) : rows;
 
@@ -121,6 +135,12 @@ export function BeachRegionHub({
 
       <ViewHero view="beach" eyebrow={t("beach.crumb")} title={tv("beach.regionH1", { region: regionName })} summary={tv("beach.regionLead", { region: regionName, count: beaches.length })} dir={rtl ? "rtl" : "ltr"} />
 
+      {prose && (
+        <section className="rounded-3xl glass p-5">
+          <p className="text-sm leading-relaxed text-ink-soft">{prose}</p>
+        </section>
+      )}
+
       <div className="relative">
         <Search className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
         <input
@@ -149,6 +169,12 @@ export function BeachRegionHub({
                 </span>
                 <span className="font-medium">{r.label}</span>
                 {showCountry && <span suppressHydrationWarning className="text-ink-dim">· {r.countryLabel}</span>}
+                {r.now && (
+                  <span className="tnum text-ink-dim">
+                    · {r.now}
+                    {liveLabel && <span className="sr-only"> {liveLabel}</span>}
+                  </span>
+                )}
               </Link>
             ))}
           </SuggestRow>

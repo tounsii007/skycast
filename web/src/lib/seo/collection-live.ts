@@ -1,0 +1,111 @@
+// SERVER-ONLY — holt die Live-Werte einer Sammel-Seite und baut ihren Absatz.
+//
+// Ein Aufruf je Seite, EIN Netzabruf: getBriefsSparse buendelt bis zu 200 Koordinaten in eine
+// Anfrage und traegt Luecken, statt zu werfen. Der Schluessel der Anfrage sind die
+// Koordinaten — also teilen sich alle 34 Sprachfassungen derselben Laenderseite denselben
+// Abruf, und die Kosten sind eine Anfrage je Land und Zwischenspeicher-Fenster, nicht eine je
+// Sprache.
+//
+// Straende und Surfspots holen zusaetzlich den Meereszustand — ebenfalls in EINER Anfrage
+// (getMarineSparse). Das war zuerst als zu teuer verworfen, unter der Annahme, die
+// Meeres-Schnittstelle koenne keine Mehrpunkt-Abrufe; sie kann es. Der Unterschied ist nicht
+// kosmetisch: der Vorspann dieser Seiten VERSPRICHT „Live-Wassertemperatur" je Strand, und bis
+// zum 18.09.2026 trug die Liste nicht eine einzige Zahl. Jetzt traegt sie die versprochene.
+import { getBriefsSparse, getMarineSparse } from "@/lib/forecast-server";
+import { fmtNum, fmtPercent, fmtTemp, speedUnit } from "@/lib/units";
+import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { collectionFacts, composeCollectionProse, pickPhrasing, type CollectionEntry } from "./collection-facts";
+import { collectionTemplates } from "./collection-facts-locales";
+
+export type CollectionVertical = "beach" | "ski" | "mountain" | "surf";
+
+export interface CollectionLive {
+  /** Index-gleich zur Eingabe: der fertig formatierte Wert je Eintrag, `null` ohne Messung.
+   *  Geht als Prop in die Listen-Ansicht, damit die Werte im GECRAWLTEN HTML stehen. */
+  chips: Array<string | null>;
+  /** Was in den Chips steht — „Wassertemperatur" bei Straenden und Surfspots, sonst die
+   *  Lufttemperatur. Geht als sr-only-Wort mit, sonst ist „24 °C" neben einem Ortsnamen
+   *  fuer einen Screenreader eine Zahl ohne Gegenstand. */
+  chipLabel: string;
+  /** Der Absatz dieser Seite — Zaehlsatz plus bis zu drei Fakten aus den Werten. */
+  prose: string;
+}
+
+/** Mehr Punkte holt keine Landesliste; darueber schneidet die Seite ohnehin ab. */
+const MAX_POINTS = 120;
+
+export async function collectionLive(opts: {
+  entries: Array<{ name: string; lat: number; lon: number; elevationM?: number }>;
+  lang: PageLang;
+  vertical: CollectionVertical;
+  /** Der Landes- oder Kontinentname, bereits in der Seitensprache. */
+  region: string;
+  /** Startwert der Formulierungswahl — stabil je Seite, z. B. "beach:country:spain". */
+  seedKey: string;
+}): Promise<CollectionLive> {
+  const { entries, lang, vertical, region, seedKey } = opts;
+  const tag = BCP47[lang];
+  const dict = collectionTemplates(lang);
+  const points = entries.slice(0, MAX_POINTS);
+
+  const coords = points.map((p) => ({ lat: p.lat, lon: p.lon }));
+  // Meer nur dort, wo es die Frage der Seite ist. Ein Gipfel-Hub braucht keine Brandung.
+  const wantsSea = vertical === "beach" || vertical === "surf";
+  // Nebeneinander, nicht nacheinander: zwei Fremdaufrufe hintereinander verdoppeln die Zeit
+  // bis zum ersten Byte einer Seite, die vorher gar keine hatte.
+  // Nie fatal: die Seite trug bis heute ueberhaupt keine Werte, sie darf an ihnen nicht
+  // sterben. Ohne Briefs bleibt der Zaehlsatz, und der stimmt immer.
+  const [marine, briefs] = await Promise.all([
+    wantsSea ? getMarineSparse(coords) : Promise.resolve([] as Array<{ waterTemp: number | null } | null>),
+    getBriefsSparse(coords).catch(() => [] as Awaited<ReturnType<typeof getBriefsSparse>>),
+  ]);
+
+  // Der Chip zeigt die Zahl, die der Seitentitel meint: am Strand das Wasser, am Berg die
+  // Luft. Faellt das Meeresgitter aus, tritt die Lufttemperatur ein, statt dass die Zeile leer
+  // bleibt — dann stimmt allerdings auch das sr-only-Wort nicht mehr, weshalb die Beschriftung
+  // dem GEWAEHLTEN Wert folgt und nicht der Vertikale.
+  const seaOf = (i: number) => (wantsSea ? marine[i]?.waterTemp ?? null : null);
+  const chips: Array<string | null> = entries.map((_, i) => {
+    const sea = seaOf(i);
+    if (sea != null) return fmtTemp(sea, "metric", true, tag);
+    const b = briefs[i];
+    return b ? fmtTemp(b.temperature, "metric", true, tag) : null;
+  });
+  const anySea = entries.some((_, i) => seaOf(i) != null);
+
+  const withLive: CollectionEntry[] = points.map((p, i) => ({
+    name: p.name,
+    lat: p.lat,
+    lon: p.lon,
+    elevationM: p.elevationM,
+    brief: briefs[i] ?? null,
+    seaTempC: seaOf(i),
+  }));
+
+  const facts = collectionFacts(withLive, {
+    sea: wantsSea && anySea,
+    temp: (c) => fmtTemp(c, "metric", true, tag),
+    len: (m) => `${fmtNum(m, tag, { maximumFractionDigits: 0, useGrouping: true })} m`,
+    wind: (k) => `${fmtNum(k, tag, { maximumFractionDigits: 0 })} ${speedUnit("metric", lang)}`,
+    num: (n) => fmtNum(n, tag, { maximumFractionDigits: 0, useGrouping: true }),
+    pct: (n) => fmtPercent(n, tag),
+  });
+
+  // Der Zaehlsatz fuehrt: er sagt, WAS diese Seite ist, bevor die Werte kommen. Er ist der
+  // einzige Satz, der die Gattung nennt, und steht deshalb je Vertikale in seiner eigenen,
+  // fertig gebeugten Zeile.
+  const countTpl = pickPhrasing(dict, `${vertical}.count`, seedKey);
+  const lead = countTpl
+    ? countTpl
+        .replace(/\{n\}/g, fmtNum(entries.length, tag, { maximumFractionDigits: 0, useGrouping: true }))
+        .replace(/\{region\}/g, region)
+    : "";
+
+  const body = composeCollectionProse(dict, facts, seedKey, 3);
+  return {
+    chips,
+    chipLabel: anySea ? ps(lang, "surf.waterTemp") : ps(lang, "nowcast.temperature"),
+    prose: [lead, body].filter(Boolean).join(" "),
+  };
+}

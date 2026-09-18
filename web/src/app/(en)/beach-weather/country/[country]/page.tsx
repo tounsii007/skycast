@@ -4,9 +4,10 @@ import { SITE_URL } from "@/lib/site";
 import { pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { countryBeachHub, beachCountryParams, beachRegionMeta } from "@/lib/seo/beach-region";
 import { BeachRegionHub } from "@/components/seo/BeachRegionHub";
+import { collectionLive } from "@/lib/seo/collection-live";
 import { ogCityImage } from "@/lib/seo/og-url";
 
-export const revalidate = 86400;
+export const revalidate = 1800;
 
 interface Props {
   params: Promise<{ country: string }>;
@@ -40,5 +41,9 @@ export default async function BeachCountryPage({ params }: Props) {
   const { country } = await params;
   const data = countryBeachHub(country, "en");
   if (!data) notFound();
-  return <BeachRegionHub lang="en" regionName={data.regionName} beaches={data.beaches} showCountry={data.showCountry} related={data.related} latSpan={data.latSpan} />;
+    const live = await collectionLive({
+    entries: data.beaches.map((b) => ({ name: b.name, lat: b.lat, lon: b.lon })),
+    lang: "en", vertical: "beach", region: data.regionName, seedKey: `beach:country:${country}`,
+  });
+  return <BeachRegionHub lang="en" regionName={data.regionName} beaches={data.beaches} showCountry={data.showCountry} related={data.related} latSpan={data.latSpan} live={live.chips} liveLabel={live.chipLabel} prose={live.prose} />;
 }

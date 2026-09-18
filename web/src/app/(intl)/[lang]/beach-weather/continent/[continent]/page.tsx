@@ -4,9 +4,10 @@ import { SITE_URL } from "@/lib/site";
 import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { continentBeachHub, beachRegionMeta } from "@/lib/seo/beach-region";
 import { BeachRegionHub } from "@/components/seo/BeachRegionHub";
+import { collectionLive } from "@/lib/seo/collection-live";
 import { ogCityImage } from "@/lib/seo/og-url";
 
-export const revalidate = 86400;
+export const revalidate = 1800;
 
 // ISR switch. Behind the [lang] segment a route WITHOUT this export renders ON REQUEST:
 // the `revalidate` above is then decoration, nothing reaches the ISR cache, and the streamed
@@ -49,5 +50,9 @@ export default async function LocalizedBeachContinentPage({ params }: Props) {
   if (!isSeoLang(lang)) notFound();
   const data = continentBeachHub(continent, lang);
   if (!data) notFound();
-  return <BeachRegionHub lang={lang} regionName={data.regionName} beaches={data.beaches} showCountry={data.showCountry} related={data.related} latSpan={data.latSpan} />;
+    const live = await collectionLive({
+    entries: data.beaches.map((b) => ({ name: b.name, lat: b.lat, lon: b.lon })),
+    lang: lang, vertical: "beach", region: data.regionName, seedKey: `beach:continent:${continent}`,
+  });
+  return <BeachRegionHub lang={lang} regionName={data.regionName} beaches={data.beaches} showCountry={data.showCountry} related={data.related} latSpan={data.latSpan} live={live.chips} liveLabel={live.chipLabel} prose={live.prose} />;
 }

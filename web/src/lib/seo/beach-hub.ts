@@ -19,7 +19,7 @@ export function beachSeeds(): PlaceSeed[] {
   return beachSlugs()
     .map((s) => resolveBeach(s))
     .filter((b): b is Destination => b != null)
-    .map((b) => ({ cc: b.countryCode, name: b.name, country: b.country, slug: curatedSlug(b.name), lat: b.lat }));
+    .map((b) => ({ cc: b.countryCode, name: b.name, country: b.country, slug: curatedSlug(b.name), lat: b.lat, lon: b.lon }));
 }
 
 /** Localized <head> for the /beach index hub (shared by the bare + /<lang>/ routes). */
