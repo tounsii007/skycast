@@ -12,7 +12,8 @@ import { WeatherWidgetBuilder, type BuilderCity } from "@/components/seo/Weather
 
 const TITLE = "Free Weather Widget for Your Website";
 const DESCRIPTION =
-  "Add a free weather widget to your website: current conditions and a 5-day forecast for any city, in 30+ languages, °C or °F, light or dark. Copy one iframe line.";
+  // 160 characters is the snippet budget; the first version rendered 161 live.
+  "Add a free weather widget to your website: current conditions and a 5-day forecast for any city, in 30+ languages, °C or °F, light or dark. One iframe line.";
 const CANONICAL = `${SITE_URL}/weather-widget`;
 
 export const metadata: Metadata = {
