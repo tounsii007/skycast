@@ -60,13 +60,15 @@ export default async function LocalizedAirQualityHubPage({ params }: { params: P
       <LocalCityCta kind="air-quality" labelKey="page.airQualityLocalCta" />
       <div className="space-y-5">
         <HubPlaceNow kind="air-quality" lang={lang} />
-        <AirLimitsTable lang={lang} />
         <HubAirCities kind="air-quality" lang={lang} prefix={`/${lang}`} />
       </div>
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="air-quality" lang={lang} />
       <ViewIntro view="air-quality" lang={lang} />
+      {/* Unten, bei der uebrigen Prosa (Nutzerwunsch 18.09.2026): oben gehoert der Platz
+          den Messwerten. */}
+      <AirLimitsTable lang={lang} />
       <ViewExplore view="air-quality" lang={lang} />
     </div>
   );

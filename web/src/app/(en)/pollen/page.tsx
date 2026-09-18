@@ -32,7 +32,6 @@ export default function PollenIndexPage() {
           die Erklaerkaertchen und die FAQ ruecken hinter den Inhalt, den sie erklaeren. */}
       <div className="space-y-5">
         <HubPlaceNow kind="pollen" lang="en" />
-        <PollenSeasonCalendar lang="en" />
         <HubAirCities kind="pollen" lang="en" prefix="" />
       </div>
       <HubGuide view="pollen" />
@@ -40,6 +39,9 @@ export default function PollenIndexPage() {
       <AdMobileBanner />
       <ViewFaq view="pollen" />
       <ViewIntro view="pollen" />
+      {/* Unten, bei der uebrigen Prosa (Nutzerwunsch 18.09.2026): oben gehoert der Platz
+          den Messwerten. */}
+      <PollenSeasonCalendar lang="en" />
       <ViewExplore view="pollen" />
     </div>
   );

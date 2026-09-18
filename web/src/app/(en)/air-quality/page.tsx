@@ -30,7 +30,6 @@ export default function AirQualityIndexPage() {
       <LocalCityCta kind="air-quality" labelKey="page.airQualityLocalCta" />
       <div className="space-y-5">
         <HubPlaceNow kind="air-quality" lang="en" />
-        <AirLimitsTable lang="en" />
         <HubAirCities kind="air-quality" lang="en" prefix="" />
       </div>
       <HubGuide view="air-quality" />
@@ -38,6 +37,9 @@ export default function AirQualityIndexPage() {
       <AdMobileBanner />
       <ViewFaq view="air-quality" />
       <ViewIntro view="air-quality" />
+      {/* Unten, bei der uebrigen Prosa (Nutzerwunsch 18.09.2026): oben gehoert der Platz
+          den Messwerten. */}
+      <AirLimitsTable lang="en" />
       <ViewExplore view="air-quality" />
     </div>
   );

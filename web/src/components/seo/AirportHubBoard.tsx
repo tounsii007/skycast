@@ -118,13 +118,14 @@ export async function AirportHubBoard({ lang, prefix, heading }: { lang: PageLan
                 {t.cat}
               </span>
               <span className="sr-only">{t.country}</span>
-              <span className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1">
+              {/* Etikett OBEN, Wert darunter — nicht nebeneinander: auf 375 px teilen sich zwei
+                  Spalten rund 150 px, und „Wolkenuntergrenze" neben „Unbegrenzt" lief dort
+                  ineinander (Nutzerbefund 18.09.2026). Gestapelt hat jede Zeile die volle
+                  Spaltenbreite, und der Wert bleibt einzeilig. */}
+              <span className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5">
                 {t.facts.map((f) => (
-                  <span key={f.label} className="flex items-baseline justify-between gap-2 text-[13px]">
-                    {/* NICHT truncate: „Wolkenuntergrenze" ist in der Zwei-Spalten-Kachel auf
-                        375 px breiter als die Spalte und stand als „Wolkenu…" da. Der Wert darf
-                        nicht umbrechen, das Etikett schon. */}
-                    <span className="text-ink-dim">{f.label}</span>
+                  <span key={f.label} className="flex flex-col gap-0.5 text-[13px]">
+                    <span className="text-[11px] leading-tight text-ink-dim">{f.label}</span>
                     <span className="tnum whitespace-nowrap text-ink-soft">{f.value}</span>
                   </span>
                 ))}

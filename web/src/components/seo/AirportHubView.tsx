@@ -190,13 +190,6 @@ export function AirportHubView({ lang }: { lang: PageLang }) {
         <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{description}</p>
       </header>
 
-      {/* Fließtext in voller Lesebreite, nicht in einer Karte: das ist der Absatz, den die
-          Seite bisher überhaupt nicht hatte. */}
-      <section className="max-w-3xl space-y-3 text-sm leading-relaxed text-ink-soft">
-        <p data-speakable>{co("intro1")}</p>
-        <p>{co("intro2")}</p>
-      </section>
-
       {/* Die Live-Reihe — SSR, also im gecrawlten HTML, und unabhängig vom Standort. */}
       <AirportHubBoard lang={lang} prefix={prefix} heading={co("popularTitle")} />
 
@@ -246,6 +239,14 @@ export function AirportHubView({ lang }: { lang: PageLang }) {
       </details>
 
       {faqs.length > 0 && <FaqList faqs={faqs} lang={lang} />}
+
+      {/* Der erklärende Fließtext steht UNTEN, nicht unter der H1 (Nutzerwunsch 18.09.2026):
+          oben gehört der Platz den Messwerten. Dieselbe Reihenfolge, die die Ansichten der
+          Website ohnehin fahren — erst die Antwort, dann die FAQ, dann die Erklärung. */}
+      <section className="max-w-3xl space-y-3 text-sm leading-relaxed text-ink-soft">
+        <p data-speakable>{co("intro1")}</p>
+        <p>{co("intro2")}</p>
+      </section>
     </div>
   );
 }
@@ -335,6 +336,7 @@ export function AirportCountryView({ lang, cc }: { lang: PageLang; cc: string })
 
       <AdInArticle />
       {faqs.length > 0 && <FaqList faqs={faqs} lang={lang} />}
+
     </div>
   );
 }

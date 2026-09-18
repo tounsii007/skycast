@@ -65,13 +65,15 @@ export default async function LocalizedPollenHubPage({ params }: { params: Promi
           die Ortsseite zeigt, und zeigte selbst keinen Messwert. */}
       <div className="space-y-5">
         <HubPlaceNow kind="pollen" lang={lang} />
-        <PollenSeasonCalendar lang={lang} />
         <HubAirCities kind="pollen" lang={lang} prefix={`/${lang}`} />
       </div>
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="pollen" lang={lang} />
       <ViewIntro view="pollen" lang={lang} />
+      {/* Unten, bei der uebrigen Prosa (Nutzerwunsch 18.09.2026): oben gehoert der Platz
+          den Messwerten. */}
+      <PollenSeasonCalendar lang={lang} />
       <ViewExplore view="pollen" lang={lang} />
     </div>
   );
