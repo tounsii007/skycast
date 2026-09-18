@@ -4,9 +4,10 @@ import { SITE_URL } from "@/lib/site";
 import { pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { countrySkiHub, skiCountryParams, skiRegionMeta } from "@/lib/seo/ski-region";
 import { SkiRegionHub } from "@/components/seo/SkiRegionHub";
+import { collectionLive } from "@/lib/seo/collection-live";
 import { ogCityImage } from "@/lib/seo/og-url";
 
-export const revalidate = 86400;
+export const revalidate = 1800;
 
 interface Props {
   params: Promise<{ country: string }>;
@@ -40,5 +41,9 @@ export default async function SkiCountryPage({ params }: Props) {
   const { country } = await params;
   const data = countrySkiHub(country, "en");
   if (!data) notFound();
-  return <SkiRegionHub lang="en" regionName={data.regionName} resorts={data.resorts} showCountry={data.showCountry} related={data.related} latSpan={data.latSpan} />;
+    const live = await collectionLive({
+    entries: data.resorts.map((e) => ({ name: e.name, lat: e.lat, lon: e.lon })),
+    lang: "en", vertical: "ski", region: data.regionName, seedKey: `ski:country:${country}`,
+  });
+  return <SkiRegionHub lang="en" regionName={data.regionName} resorts={data.resorts} showCountry={data.showCountry} related={data.related} latSpan={data.latSpan} live={live.chips} liveLabel={live.chipLabel} prose={live.prose} />;
 }

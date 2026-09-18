@@ -24,6 +24,8 @@ export interface SurfSearchItem {
   cc: string;
   /** Static English country name — safe to render on SSR without Intl. */
   country: string;
+  /** Serverseitig gesetzter, fertig formatierter Live-Wert (Wassertemperatur am Break). */
+  now?: string | null;
 }
 
 const HUB_PATH = "/surf-spots";
@@ -33,6 +35,7 @@ export function SurfSpotSearch({
   spots,
   grouped = false,
   showCountry = false,
+  liveLabel,
 }: {
   lang: PageLang;
   spots: SurfSearchItem[];
@@ -40,6 +43,8 @@ export function SurfSpotSearch({
   grouped?: boolean;
   /** flat mode only → append the country to each chip (continent sub-hubs span many countries). */
   showCountry?: boolean;
+  /** Wofuer der Live-Wert im Chip steht, fertig uebersetzt — nur fuer Screenreader. */
+  liveLabel?: string;
 }) {
   const prefix = lang === "en" ? "" : `/${lang}`;
   // Country names are localized on the SERVER. They used to be gated on a mount effect, to hide
@@ -84,6 +89,12 @@ export function SurfSpotSearch({
       </span>
       <span className="font-medium">{r.name}</span>
       {showCountry && <span suppressHydrationWarning className="text-ink-dim">· {r.countryLabel}</span>}
+      {r.now && (
+        <span className="tnum text-ink-dim">
+          · {r.now}
+          {liveLabel && <span className="sr-only"> {liveLabel}</span>}
+        </span>
+      )}
     </Link>
   );
 

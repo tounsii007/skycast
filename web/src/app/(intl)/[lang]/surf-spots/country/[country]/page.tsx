@@ -7,7 +7,7 @@ import { countrySurfHub, surfRegionMeta } from "@/lib/seo/surf-region";
 import { SurfRegionHub } from "@/components/seo/SurfRegionHub";
 import { ogCityImage } from "@/lib/seo/og-url";
 
-export const revalidate = 86400;
+export const revalidate = 1800;
 
 // ISR switch. Behind the [lang] segment a route WITHOUT this export renders ON REQUEST:
 // the `revalidate` above is then decoration, nothing reaches the ISR cache, and the streamed

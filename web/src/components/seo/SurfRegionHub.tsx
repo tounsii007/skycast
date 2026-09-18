@@ -15,13 +15,14 @@ import { FaqList } from "@/components/seo/FaqList";
 import { isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { localizedCountry } from "@/lib/place-i18n";
 import type { SurfSeed } from "@/lib/seo/surf-region";
+import { collectionLive } from "@/lib/seo/collection-live";
 import type { RelatedHubs } from "@/lib/seo/region-related";
 import { localizedSurfSpotName } from "@/lib/seo/surf-names-l10n";
 import { SuggestRow } from "@/components/ui/SuggestRow";
 
 const HUB_PATH = "/surf-spots";
 
-export function SurfRegionHub({
+export async function SurfRegionHub({
   lang,
   regionName,
   spots,
@@ -58,6 +59,17 @@ export function SurfRegionHub({
     faqs,
   });
 
+  // Die Werte DIESER Seite, serverseitig: bis 18.09.2026 trug der Surf-Hub Namen und sonst
+  // nichts — kein Messwert im gecrawlten HTML, und die Prosa war auf jedem Land dieselbe.
+  const live = await collectionLive({
+    entries: spots.map((s) => ({ name: s.name, lat: s.lat, lon: s.lon })),
+    lang,
+    vertical: "surf",
+    region: regionName,
+    seedKey: `surf:${regionName}`,
+  });
+  const spotsWithNow = spots.map((s, i) => ({ ...s, now: live.chips[i] ?? null }));
+
   return (
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
@@ -71,10 +83,16 @@ export function SurfRegionHub({
 
       <ViewHero view="surf" eyebrow={p("surfspot.breadcrumb")} title={p("surfspot.regionH1", { region: regionName })} summary={p("surfspot.regionLead", { region: regionName, count: spots.length })} dir={rtl ? "rtl" : "ltr"} />
 
+      {live.prose && (
+        <section className="rounded-3xl glass p-5">
+          <p className="text-sm leading-relaxed text-ink-soft">{live.prose}</p>
+        </section>
+      )}
+
       <AdBanner />
       <AdMobileBanner />
 
-      <SurfSpotSearch lang={lang} spots={spots} showCountry={showCountry} />
+      <SurfSpotSearch lang={lang} spots={spotsWithNow} showCountry={showCountry} liveLabel={live.chipLabel} />
 
       {/* Related surf hubs — foot-of-page internal linking: neighbouring countries (non-European
           hubs only), European country hubs, and the continent hubs. */}

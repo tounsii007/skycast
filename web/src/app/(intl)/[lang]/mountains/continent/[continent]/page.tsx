@@ -5,9 +5,10 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { continentHub } from "@/lib/seo/mountains-region";
 import { MountainRegionHub } from "@/components/seo/MountainRegionHub";
+import { collectionLive } from "@/lib/seo/collection-live";
 import { ogCityImage } from "@/lib/seo/og-url";
 
-export const revalidate = 86400;
+export const revalidate = 1800;
 
 // ISR switch. Behind the [lang] segment a route WITHOUT this export renders ON REQUEST:
 // the `revalidate` above is then decoration, nothing reaches the ISR cache, and the streamed
@@ -51,5 +52,9 @@ export default async function LocalizedMountainsContinentPage({ params }: Props)
   if (!isSeoLang(lang)) notFound();
   const data = continentHub(continent, lang);
   if (!data) notFound();
-  return <MountainRegionHub lang={lang} regionName={data.regionName} peaks={data.peaks} showCountry={data.showCountry} related={data.related} />;
+    const live = await collectionLive({
+    entries: data.peaks.map((e) => ({ name: e.name, lat: e.lat, lon: e.lon, elevationM: e.summitM })),
+    lang: lang, vertical: "mountain", region: data.regionName, seedKey: `mountain:continent:${continent}`,
+  });
+  return <MountainRegionHub lang={lang} regionName={data.regionName} peaks={data.peaks} showCountry={data.showCountry} related={data.related} live={live.chips} liveLabel={live.chipLabel} prose={live.prose} />;
 }

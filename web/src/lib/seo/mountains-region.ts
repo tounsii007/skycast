@@ -34,7 +34,7 @@ const CONTINENT_KEY: Record<Mountain["continent"], string> = {
   Antarctica: "antarctica",
 };
 
-const toSeed = (m: Mountain): PeakSeed => ({ slug: m.slug, cc: m.countryCode, name: m.name, country: m.country, summitM: m.summitM });
+const toSeed = (m: Mountain): PeakSeed => ({ slug: m.slug, cc: m.countryCode, name: m.name, country: m.country, summitM: m.summitM, lat: m.lat, lon: m.lon });
 
 export interface RegionHubData {
   regionName: string;

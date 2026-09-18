@@ -42,6 +42,8 @@ export interface ResortSeed {
   /** Latitude of the resort — the region sub-hub answers a question about latitude and had
    *  no way to answer it. See SkiRegionHub. */
   lat: number;
+  /** Laengengrad — nur fuer den gebuendelten Live-Abruf der Sammel-Hubs. */
+  lon: number;
 }
 
 export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSeed[] }) {

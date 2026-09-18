@@ -28,6 +28,9 @@ export interface PeakSeed {
   /** Static English country name (from the dataset) — safe to render on SSR without Intl. */
   country: string;
   summitM: number;
+  /** Koordinate — nur fuer den gebuendelten Live-Abruf der Sammel-Hubs. */
+  lat: number;
+  lon: number;
 }
 
 export function MountainRegionHub({
@@ -36,12 +39,21 @@ export function MountainRegionHub({
   peaks,
   showCountry = false,
   related,
+  live,
+  liveLabel,
+  prose,
 }: {
   lang: PageLang;
   regionName: string;
   peaks: PeakSeed[];
   showCountry?: boolean;
   related?: RelatedHubs;
+  /** Index-gleich zur Liste: der fertig formatierte Live-Wert, serverseitig geholt. */
+  live?: Array<string | null>;
+  /** Wofuer der Wert steht, fertig uebersetzt — nur fuer Screenreader. */
+  liveLabel?: string;
+  /** Der Absatz aus den Werten DIESER Seite, serverseitig formuliert und variiert. */
+  prose?: string;
 }) {
   const bcp = BCP47[lang];
   const rtl = isRtlLang(lang);
@@ -60,12 +72,13 @@ export function MountainRegionHub({
 
   const rows = useMemo(
     () =>
-      peaks.map((pk) => ({
+      peaks.map((pk, __i) => ({
         ...pk,
         label: localizedMountainName(pk.slug, pk.name, lang),
+        now: live?.[__i] ?? null,
         countryLabel: localizedCountry(pk.cc, lang, pk.country),
       })),
-    [peaks, lang],
+    [peaks, lang, live],
   );
   const filtered = q ? rows.filter((r) => r.label.toLowerCase().includes(q) || r.countryLabel.toLowerCase().includes(q)) : rows;
 
@@ -122,6 +135,12 @@ export function MountainRegionHub({
 
       <ViewHero view="summit" eyebrow={p("breadcrumb")} title={p("regionH1", { region: regionName })} summary={p("regionLead", { region: regionName, count: peaks.length })} dir={rtl ? "rtl" : "ltr"} />
 
+      {prose && (
+        <section className="rounded-3xl glass p-5">
+          <p className="text-sm leading-relaxed text-ink-soft">{prose}</p>
+        </section>
+      )}
+
       <div className="relative">
         <Search className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
         <input
@@ -150,6 +169,12 @@ export function MountainRegionHub({
                 </span>
                 <span className="font-medium">{r.label}</span>
                 <span suppressHydrationWarning className="text-ink-dim">· {showCountry ? `${r.countryLabel} · ${m(r.summitM)}` : m(r.summitM)}</span>
+                {r.now && (
+                  <span className="tnum text-ink-dim">
+                    · {r.now}
+                    {liveLabel && <span className="sr-only"> {liveLabel}</span>}
+                  </span>
+                )}
               </Link>
             ))}
           </SuggestRow>

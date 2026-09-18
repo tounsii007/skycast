@@ -7,7 +7,7 @@ import { continentSurfHub, surfContinentParams, surfRegionMeta } from "@/lib/seo
 import { SurfRegionHub } from "@/components/seo/SurfRegionHub";
 import { ogCityImage } from "@/lib/seo/og-url";
 
-export const revalidate = 86400;
+export const revalidate = 1800;
 
 interface Props {
   params: Promise<{ continent: string }>;

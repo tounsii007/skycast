@@ -4,9 +4,10 @@ import { SITE_URL } from "@/lib/site";
 import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { countrySkiHub, skiRegionMeta } from "@/lib/seo/ski-region";
 import { SkiRegionHub } from "@/components/seo/SkiRegionHub";
+import { collectionLive } from "@/lib/seo/collection-live";
 import { ogCityImage } from "@/lib/seo/og-url";
 
-export const revalidate = 86400;
+export const revalidate = 1800;
 
 // ISR switch. Behind the [lang] segment a route WITHOUT this export renders ON REQUEST:
 // the `revalidate` above is then decoration, nothing reaches the ISR cache, and the streamed
@@ -49,5 +50,9 @@ export default async function LocalizedSkiCountryPage({ params }: Props) {
   if (!isSeoLang(lang)) notFound();
   const data = countrySkiHub(country, lang);
   if (!data) notFound();
-  return <SkiRegionHub lang={lang} regionName={data.regionName} resorts={data.resorts} showCountry={data.showCountry} related={data.related} latSpan={data.latSpan} />;
+    const live = await collectionLive({
+    entries: data.resorts.map((e) => ({ name: e.name, lat: e.lat, lon: e.lon })),
+    lang: lang, vertical: "ski", region: data.regionName, seedKey: `ski:country:${country}`,
+  });
+  return <SkiRegionHub lang={lang} regionName={data.regionName} resorts={data.resorts} showCountry={data.showCountry} related={data.related} latSpan={data.latSpan} live={live.chips} liveLabel={live.chipLabel} prose={live.prose} />;
 }

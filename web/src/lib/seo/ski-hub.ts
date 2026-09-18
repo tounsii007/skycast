@@ -18,7 +18,7 @@ export function skiResortSeeds(): ResortSeed[] {
   return skiSlugs()
     .map((s) => resolveSki(s))
     .filter((r): r is Destination => r != null)
-    .map((r) => ({ cc: r.countryCode, name: r.name, country: r.country, slug: curatedSlug(r.name), lat: r.lat }));
+    .map((r) => ({ cc: r.countryCode, name: r.name, country: r.country, slug: curatedSlug(r.name), lat: r.lat, lon: r.lon }));
 }
 
 /** Localized <head> for the /ski index hub (shared by the bare + /<lang>/ routes). */

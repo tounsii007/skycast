@@ -5,9 +5,10 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { continentHub, continentParams } from "@/lib/seo/mountains-region";
 import { MountainRegionHub } from "@/components/seo/MountainRegionHub";
+import { collectionLive } from "@/lib/seo/collection-live";
 import { ogCityImage } from "@/lib/seo/og-url";
 
-export const revalidate = 86400;
+export const revalidate = 1800;
 
 interface Props {
   params: Promise<{ continent: string }>;
@@ -42,5 +43,9 @@ export default async function MountainsContinentPage({ params }: Props) {
   const { continent } = await params;
   const data = continentHub(continent, "en");
   if (!data) notFound();
-  return <MountainRegionHub lang="en" regionName={data.regionName} peaks={data.peaks} showCountry={data.showCountry} related={data.related} />;
+    const live = await collectionLive({
+    entries: data.peaks.map((e) => ({ name: e.name, lat: e.lat, lon: e.lon, elevationM: e.summitM })),
+    lang: "en", vertical: "mountain", region: data.regionName, seedKey: `mountain:continent:${continent}`,
+  });
+  return <MountainRegionHub lang="en" regionName={data.regionName} peaks={data.peaks} showCountry={data.showCountry} related={data.related} live={live.chips} liveLabel={live.chipLabel} prose={live.prose} />;
 }

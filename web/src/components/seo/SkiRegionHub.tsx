@@ -31,12 +31,21 @@ export function SkiRegionHub({
   showCountry = false,
   related,
   latSpan = null,
+  live,
+  liveLabel,
+  prose,
 }: {
   lang: PageLang;
   regionName: string;
   resorts: ResortSeed[];
   showCountry?: boolean;
   related?: RelatedHubs;
+  /** Index-gleich zur Liste: der fertig formatierte Live-Wert, serverseitig geholt. */
+  live?: Array<string | null>;
+  /** Wofuer der Wert steht, fertig uebersetzt — nur fuer Screenreader. */
+  liveLabel?: string;
+  /** Der Absatz aus den Werten DIESER Seite, serverseitig formuliert und variiert. */
+  prose?: string;
   /** Formatted on the server — localizedLatitude drags the 34-language climate-prose module in,
    *  and this is a client component. See ski-region.ts. */
   latSpan?: { south: string; north: string } | null;
@@ -63,12 +72,13 @@ export function SkiRegionHub({
 
   const rows = useMemo(
     () =>
-      resorts.map((r) => ({
+      resorts.map((r, __i) => ({
         ...r,
         label: localizedSkiName(r.slug, localizedCity(r.name, lang, r.cc), lang),
+        now: live?.[__i] ?? null,
         countryLabel: localizedCountry(r.cc, lang, r.country),
       })),
-    [resorts, lang],
+    [resorts, lang, live],
   );
   const filtered = q ? rows.filter((r) => r.label.toLowerCase().includes(q) || r.countryLabel.toLowerCase().includes(q)) : rows;
 
@@ -113,6 +123,12 @@ export function SkiRegionHub({
 
       <ViewHero view="ski" eyebrow={t("ski.crumb")} title={tv("ski.regionH1", { region: regionName })} summary={tv("ski.regionLead", { region: regionName, count: resorts.length })} dir={rtl ? "rtl" : "ltr"} />
 
+      {prose && (
+        <section className="rounded-3xl glass p-5">
+          <p className="text-sm leading-relaxed text-ink-soft">{prose}</p>
+        </section>
+      )}
+
       <div className="relative">
         <Search className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
         <input
@@ -141,6 +157,12 @@ export function SkiRegionHub({
                 </span>
                 <span className="font-medium">{r.label}</span>
                 {showCountry && <span suppressHydrationWarning className="text-ink-dim">· {r.countryLabel}</span>}
+                {r.now && (
+                  <span className="tnum text-ink-dim">
+                    · {r.now}
+                    {liveLabel && <span className="sr-only"> {liveLabel}</span>}
+                  </span>
+                )}
               </Link>
             ))}
           </SuggestRow>

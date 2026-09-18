@@ -20,6 +20,11 @@ export interface SurfSeed {
   name: string;
   /** Static English country name (from the dataset) — safe to render on SSR without Intl. */
   country: string;
+  /** Koordinate des Breaks — fuer den gebuendelten Live-Abruf der Sammel-Hubs. */
+  lat: number;
+  lon: number;
+  /** Serverseitig gesetzter, fertig formatierter Live-Wert (Wassertemperatur). */
+  now?: string | null;
 }
 
 /** Minimum breaks for a COUNTRY sub-hub (quality gate — no thin pages). */
@@ -32,7 +37,7 @@ const REGION_SLUG: Record<Region, string> = { EU: "europe", AS: "asia", AF: "afr
 const SLUG_REGION: Record<string, Region> = Object.fromEntries(Object.entries(REGION_SLUG).map(([r, s]) => [s, r as Region])) as Record<string, Region>;
 const REGION_KEY: Record<Region, string> = { EU: "europe", AS: "asia", AF: "africa", AMER: "americas", OC: "oceania" };
 
-const toSeed = (s: { name: string; countryCode: string; country: string }): SurfSeed => ({ slug: slugify(s.name), cc: s.countryCode, name: s.name, country: s.country });
+const toSeed = (s: { name: string; countryCode: string; country: string; lat: number; lon: number }): SurfSeed => ({ slug: slugify(s.name), cc: s.countryCode, name: s.name, country: s.country, lat: s.lat, lon: s.lon });
 
 export interface SurfRegionData {
   regionName: string;
