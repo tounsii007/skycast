@@ -3,8 +3,9 @@ import { getAirQualityExtended, getAirHistoryDirect, getForecastDirect, getHisto
 import { getFloodData, getFloodMembers, getFloodDrivers } from "@/lib/flood-server";
 import { resolveWarnings } from "@/lib/warnings/dispatch";
 import type { Warn } from "@/lib/warnings/types";
-import { hasAirQualityData, hasForecastData } from "@/lib/seo/data-quality";
+import { hasAirQualityData, hasForecastData, hasFloodData } from "@/lib/seo/data-quality";
 import { cacheGet, cacheSet, cachedJson } from "@/lib/server/kv-cache";
+import { withLastGood } from "@/lib/seo/last-good";
 
 // Per-request-memoised upstream fetches (React cache), shared by a page's generateMetadata
 // (to decide indexability) and its render, so a single request fetches the upstream at most
@@ -65,13 +66,11 @@ export const getAirHistoryCached = cache(async (lat: number, lon: number) => {
  *  shared by generateMetadata's index gate and the render so a cell with no real river is
  *  noindexed rather than thin-indexed. Snapping + climatology make this heavier than the others,
  *  so the per-request memo matters more here. */
-export const getFloodCached = cache(async (lat: number, lon: number) => {
-  try {
-    return await getFloodData(lat, lon);
-  } catch {
-    return null;
-  }
-});
+export const getFloodCached = cache(async (lat: number, lon: number) =>
+  // Same last-good rule as the forecast above: /flood-risk and /river-weather gate their index slot
+  // on hasFloodData(data), so a GloFAS blip would otherwise noindex a river town for 30 minutes.
+  withLastGood("flood", lat, lon, () => getFloodData(lat, lon), hasFloodData),
+);
 
 /** Official severe-weather warnings for a coordinate (flood-risk / river-weather pages), keyed
  *  by primitives so React can memoise across the metadata + render passes. Best-effort with a

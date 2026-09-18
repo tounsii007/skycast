@@ -103,3 +103,43 @@ export async function lastGoodJson<T>(
 export async function hasLastGood<T>(key: string): Promise<boolean> {
   return (await cacheGet<Stamped<T>>(`lg:${key}`)) !== null;
 }
+
+/**
+ * ── Dasselbe Prinzip fuer die PUNKT-Abrufe einer Stadtseite ───────────────────────────────
+ *
+ * `lastGoodJson` oben sichert die Ranglisten-Seiten. Die per-Stadt-Vertikalen brauchen dieselbe
+ * Zusage, kommen aber ohne Frisch-Cache aus (ISR haelt die gerenderte Seite bereits): sie holen
+ * eine Messung und entscheiden damit ihren Index-Platz, `cityDataRobots(city, hasXData(data))`.
+ * Wirft der Abruf, steht `noindex` im ISR-Eintrag und wird das ganze Fenster ausgeliefert.
+ *
+ * Live gemessen, im Minutenabstand:
+ *   17.09.  /air-quality/*   79 von 80 Stichproben noindex, wenig spaeter 4 von 12
+ *   17.09.  /weather/*       31 von 340 Stichproben (Aix-en-Provence, Tyler, Deerfield Beach)
+ *   18.09.  /solar-weather/* 11 von 80 Stichproben (Calgary, Guadalajara, Dewas)
+ *
+ * `isComplete` MUSS dieselbe Pruefung sein, die das robots-Tor der Seite benutzt (hasSolarData,
+ * hasUvData, …) — sonst landet eine Messung im Cache, die das Tor ohnehin ablehnt.
+ */
+export const POINT_LAST_GOOD_TTL_S = 6 * 3600;
+
+export function pointLastGoodKey(prefix: string, lat: number, lon: number): string {
+  return `${prefix}:v1:${lat.toFixed(3)},${lon.toFixed(3)}`;
+}
+
+export async function withLastGood<T>(
+  prefix: string,
+  lat: number,
+  lon: number,
+  fetchFresh: () => Promise<T>,
+  isComplete: (v: T) => boolean,
+  ttlSeconds = POINT_LAST_GOOD_TTL_S,
+): Promise<T | null> {
+  const key = pointLastGoodKey(prefix, lat, lon);
+  try {
+    const fresh = await fetchFresh();
+    if (isComplete(fresh)) await cacheSet(key, fresh, ttlSeconds);
+    return fresh;
+  } catch {
+    return await cacheGet<T>(key);
+  }
+}
