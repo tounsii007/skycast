@@ -9,6 +9,9 @@ import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { LocalCityCta } from "@/components/seo/LocalCityCta";
+import { HubPlaceNow } from "@/components/seo/HubPlaceNow";
+import { AirLimitsTable } from "@/components/seo/AirLimitsTable";
+import { HubAirCities } from "@/components/seo/HubAirCities";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 // Localized air-quality hub — the /<lang>/ twin of /air-quality.
@@ -55,6 +58,11 @@ export default async function LocalizedAirQualityHubPage({ params }: { params: P
       <ViewBreadcrumb titleKey="page.airQualityTitle" className="mb-2" lang={lang} />
       <PageHeading view="air-quality" titleKey="page.airQualityTitle" descKey="page.airQualityDesc" lang={lang} withPlace />
       <LocalCityCta kind="air-quality" labelKey="page.airQualityLocalCta" />
+      <div className="space-y-5">
+        <HubPlaceNow kind="air-quality" lang={lang} />
+        <AirLimitsTable lang={lang} />
+        <HubAirCities kind="air-quality" lang={lang} prefix={`/${lang}`} />
+      </div>
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="air-quality" lang={lang} />

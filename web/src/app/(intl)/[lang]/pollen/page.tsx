@@ -9,6 +9,9 @@ import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { LocalCityCta } from "@/components/seo/LocalCityCta";
+import { HubPlaceNow } from "@/components/seo/HubPlaceNow";
+import { PollenSeasonCalendar } from "@/components/seo/PollenSeasonCalendar";
+import { HubAirCities } from "@/components/seo/HubAirCities";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 // Localized pollen hub — the /<lang>/ twin of /pollen.
@@ -58,6 +61,13 @@ export default async function LocalizedPollenHubPage({ params }: { params: Promi
       <ViewBreadcrumb titleKey="page.pollenTitle" className="mb-2" lang={lang} />
       <PageHeading view="pollen" titleKey="page.pollenTitle" descKey="page.pollenDesc" lang={lang} withPlace />
       <LocalCityCta kind="pollen" labelKey="page.pollenLocalCta" />
+      {/* Bis zum 18.09.2026 folgte hier direkt die FAQ: der lokalisierte Hub beschrieb, was
+          die Ortsseite zeigt, und zeigte selbst keinen Messwert. */}
+      <div className="space-y-5">
+        <HubPlaceNow kind="pollen" lang={lang} />
+        <PollenSeasonCalendar lang={lang} />
+        <HubAirCities kind="pollen" lang={lang} prefix={`/${lang}`} />
+      </div>
       <AdBanner />
       <AdMobileBanner />
       <ViewFaq view="pollen" lang={lang} />
