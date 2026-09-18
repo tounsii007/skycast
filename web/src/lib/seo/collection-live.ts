@@ -106,7 +106,10 @@ export function collectionProse(
   const facts = collectionFacts(entries, {
     sea: o.sea ?? false,
     temp: (c) => fmtTemp(c, "metric", true, tag),
-    len: (m) => `${fmtNum(m, tag, { maximumFractionDigits: 0, useGrouping: true })} m`,
+    // OHNE Einheit: „m" steht in der Vorlage, weil es in kyrillischer, griechischer und
+    // arabischer Schrift anders heisst (м, μ, م) — und die Vorlagen schrieben ihre Kilometer
+    // laengst richtig, waehrend der Formatierer daneben ein lateinisches „m" setzte.
+    len: (m) => fmtNum(m, tag, { maximumFractionDigits: 0, useGrouping: true }),
     wind: (k) => `${fmtNum(k, tag, { maximumFractionDigits: 0 })} ${speedUnit("metric", lang)}`,
     num: (n) => fmtNum(n, tag, { maximumFractionDigits: 0, useGrouping: true }),
     pct: (n) => fmtPercent(n, tag),
