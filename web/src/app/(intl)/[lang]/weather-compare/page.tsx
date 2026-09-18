@@ -4,8 +4,9 @@ import { SEO_LANGS, isSeoLang } from "@/lib/seo/i18n-seo";
 import { hasHubLocale } from "@/lib/seo/hub-i18n";
 import { compareHubMetadata, compareHubLd } from "@/lib/seo/compare-hub";
 import { CompareHubView } from "@/components/seo/CompareHubView";
+import { ViewHubLive } from "@/components/seo/ViewHubLive";
 
-export const revalidate = 86400;
+export const revalidate = 1800;
 
 // ISR switch. Behind the [lang] segment a route WITHOUT this export renders ON REQUEST:
 // the `revalidate` above is then decoration, nothing reaches the ISR cache, and the streamed
@@ -34,6 +35,7 @@ export default async function LocalizedCompareHubPage({ params }: { params: Prom
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: compareHubLd(seed) }} />
       <CompareHubView lang={seed} />
+      <ViewHubLive view="compare" lang={seed} />
     </>
   );
 }

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
+import { ViewHubLive } from "@/components/seo/ViewHubLive";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { ViewMyPlace } from "@/components/seo/ViewMyPlace";
@@ -12,7 +13,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { OG_LOCALE, altLocales, localizedHreflang } from "@/lib/seo/i18n-seo";
 import { isViewTranslated } from "@/lib/seo/view-seo";
 
-export const revalidate = 86400;
+export const revalidate = 1800;
 
 const HUB_PATH = "/rain-nowcast";
 const ogImage = [
@@ -37,7 +38,7 @@ export function generateMetadata(): Metadata {
   };
 }
 
-export default function MountainHubPage() {
+export default async function MountainHubPage() {
   return (
     <div className="pb-6">
       <ViewJsonLd view="nowcast" />
@@ -55,6 +56,7 @@ export default function MountainHubPage() {
       <ViewMyPlace view="nowcast" segment="rain-nowcast" label={ps("en", "nowcast.breadcrumb")} lang="en" />
       <AdBanner />
       <AdMobileBanner />
+      <ViewHubLive view="nowcast" lang="en" />
       <ViewFaq view="nowcast" lang="en" />
       <ViewIntro view="nowcast" lang="en" />
       <ViewExplore view="nowcast" lang="en" />

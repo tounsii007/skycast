@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
+import { ViewHubLive } from "@/components/seo/ViewHubLive";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { ViewMyPlace } from "@/components/seo/ViewMyPlace";
@@ -13,7 +14,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { isSeoLang, OG_LOCALE, altLocales, localizedHreflang } from "@/lib/seo/i18n-seo";
 import { isViewTranslated } from "@/lib/seo/view-seo";
 
-export const revalidate = 86400;
+export const revalidate = 1800;
 
 // ISR switch. Behind the [lang] segment a route WITHOUT this export renders ON REQUEST:
 // the `revalidate` above is then decoration, nothing reaches the ISR cache, and the streamed
@@ -75,6 +76,7 @@ export default async function LocalizedMountainHubPage({ params }: Props) {
       <ViewMyPlace view="nowcast" segment="rain-nowcast" label={ps(lang, "nowcast.breadcrumb")} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
+      <ViewHubLive view="nowcast" lang={lang} />
       <ViewFaq view="nowcast" lang={lang} />
       <ViewIntro view="nowcast" lang={lang} />
       <ViewExplore view="nowcast" lang={lang} />

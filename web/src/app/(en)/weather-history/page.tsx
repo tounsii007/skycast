@@ -3,11 +3,12 @@ import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
+import { ViewHubLive } from "@/components/seo/ViewHubLive";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 
-export default function HistoryPage() {
+export default async function HistoryPage() {
   return (
     <div className="pb-6">
       <ViewJsonLd view="history" />
@@ -18,6 +19,7 @@ export default function HistoryPage() {
           (phone shows the mobile banner, sm+ the leaderboard). Never over data. */}
       <AdBanner />
       <AdMobileBanner />
+      <ViewHubLive view="history" lang="en" />
       <ViewFaq view="history" />
       <ViewIntro view="history" />
       {/* Ad zone 2 — tablet/desktop rectangle between FAQ and explore links, plus a

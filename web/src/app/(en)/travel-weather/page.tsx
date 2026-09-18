@@ -3,12 +3,13 @@ import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
+import { ViewHubLive } from "@/components/seo/ViewHubLive";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { CityDistributor } from "@/components/seo/CityDistributor";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
-export default function TravelPage() {
+export default async function TravelPage() {
   return (
     <div className="pb-6">
       <ViewJsonLd view="travel" />
@@ -21,6 +22,7 @@ export default function TravelPage() {
       {/* Ad — below the travel ranking grid, before the footer. */}
       <AdBanner />
       <AdMobileBanner />
+      <ViewHubLive view="travel" lang="en" />
       <ViewFaq view="travel" />
       <ViewIntro view="travel" />
       <ViewExplore view="travel" />

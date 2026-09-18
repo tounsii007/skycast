@@ -7,6 +7,7 @@ import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
+import { ViewHubLive } from "@/components/seo/ViewHubLive";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
@@ -29,6 +30,7 @@ export default async function LocalizedHistoryPage({ params }: { params: Promise
       <HistoryView />
       <AdBanner />
       <AdMobileBanner />
+      <ViewHubLive view="history" lang={lang} />
       <ViewFaq view="history" lang={lang} />
       <ViewIntro view="history" lang={lang} />
       <AdRectangle />

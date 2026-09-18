@@ -7,6 +7,7 @@ import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
+import { ViewHubLive } from "@/components/seo/ViewHubLive";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
@@ -30,6 +31,7 @@ export default async function LocalizedLongrangePage({ params }: { params: Promi
       <LongrangeView />
       <AdBanner />
       <AdMobileBanner />
+      <ViewHubLive view="longrange" lang={lang} />
       <ViewFaq view="longrange" lang={lang} />
       <ViewIntro view="longrange" lang={lang} />
       <ViewExplore view="longrange" lang={lang} />

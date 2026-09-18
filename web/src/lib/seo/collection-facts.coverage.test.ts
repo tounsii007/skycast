@@ -87,7 +87,7 @@ describe("collection fact templates", () => {
     // Zaehlsatz und Nord-Sued-Spanne stehen auf praktisch jeder Sammel-Seite. Haetten sie nur
     // EINE Fassung, laesen sich zweihundert Laender-Hubs wieder gleich an — genau der Befund,
     // der diese Kampagne ausgeloest hat.
-    const always = ["spanNS", "beach.count", "ski.count", "mountain.count", "surf.count"];
+    const always = ["spanNS", "beach.count", "ski.count", "mountain.count", "surf.count", "city.count"];
     const thin: string[] = [];
     for (const lang of ["en", ...SEO_LANGS]) {
       const dict = COLLECTION_FACT_TEMPLATES[lang];

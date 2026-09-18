@@ -7,6 +7,7 @@ import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
+import { ViewHubLive } from "@/components/seo/ViewHubLive";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { CityDistributor } from "@/components/seo/CityDistributor";
@@ -37,6 +38,7 @@ export default async function LocalizedTravelPage({ params }: { params: Promise<
       <CityDistributor lang={lang} kind="travel" />
       <AdBanner />
       <AdMobileBanner />
+      <ViewHubLive view="travel" lang={lang} />
       <ViewFaq view="travel" lang={lang} />
       <ViewIntro view="travel" lang={lang} />
       <ViewExplore view="travel" lang={lang} />

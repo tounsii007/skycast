@@ -6,6 +6,7 @@ import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewExampleForecast } from "@/components/seo/ViewExampleForecast";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
+import { ViewHubLive } from "@/components/seo/ViewHubLive";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
@@ -44,6 +45,7 @@ export default async function LongrangePage() {
       {/* Ad — below the 16-day trend + confidence cone, before the footer. */}
       <AdBanner />
       <AdMobileBanner />
+      <ViewHubLive view="longrange" lang="en" />
       <ViewFaq view="longrange" />
       <ViewIntro view="longrange" />
       <ViewExplore view="longrange" />

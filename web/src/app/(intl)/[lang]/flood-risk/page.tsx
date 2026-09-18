@@ -6,13 +6,14 @@ import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
+import { ViewHubLive } from "@/components/seo/ViewHubLive";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { LocalCityCta } from "@/components/seo/LocalCityCta";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 
 // Localized flood-risk hub — the /<lang>/ twin of /flood-risk.
-export const revalidate = 3600;
+export const revalidate = 1800;
 
 // ISR switch. Behind the [lang] segment a route WITHOUT this export renders ON REQUEST:
 // the `revalidate` above is then decoration, nothing reaches the ISR cache, and the streamed
@@ -52,6 +53,7 @@ export default async function LocalizedFloodRiskHubPage({ params }: { params: Pr
           /climate hub does. Until v1.25.98 it put an English section on all 33 language pages. */}
       <AdBanner />
       <AdMobileBanner />
+      <ViewHubLive view="flood-risk" lang={lang} />
       <ViewFaq view="flood-risk" lang={lang} />
       <ViewIntro view="flood-risk" lang={lang} />
       <ViewExplore view="flood-risk" lang={lang} />

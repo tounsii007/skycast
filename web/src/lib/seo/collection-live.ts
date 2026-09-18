@@ -18,7 +18,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { collectionFacts, composeCollectionProse, pickPhrasing, type CollectionEntry } from "./collection-facts";
 import { collectionTemplates } from "./collection-facts-locales";
 
-export type CollectionVertical = "beach" | "ski" | "mountain" | "surf";
+export type CollectionVertical = "beach" | "ski" | "mountain" | "surf" | "city";
 
 export interface CollectionLive {
   /** Index-gleich zur Eingabe: der fertig formatierte Wert je Eintrag, `null` ohne Messung.

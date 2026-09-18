@@ -54,6 +54,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region}: {n} surf spots on this page.",
     "surf.count.2": "{n} surf breaks are gathered here.",
     "surf.count.3": "This page follows {n} surf spots.",
+    "city.count": "{region}: {n} cities on this page.",
+    "city.count.2": "{n} cities are gathered here.",
+    "city.count.3": "This page follows {n} cities.",
   },
   de: {
     spanNS: "Die Liste reicht von {north} im Norden bis {south} im Süden, rund {km} km Luftlinie.",
@@ -90,6 +93,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region}: {n} Surfspots auf dieser Seite.",
     "surf.count.2": "{n} Surfspots sind hier versammelt.",
     "surf.count.3": "Diese Seite führt {n} Surfspots.",
+    "city.count": "{region}: {n} Städte auf dieser Seite.",
+    "city.count.2": "{n} Städte sind hier versammelt.",
+    "city.count.3": "Diese Seite führt {n} Städte.",
   },
   es: {
     spanNS: "La lista va de {north}, al norte, a {south}, al sur: unos {km} km de distancia.",
@@ -126,6 +132,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region}: {n} spots de surf en esta página.",
     "surf.count.2": "{n} picos de surf reunidos aquí.",
     "surf.count.3": "Esta página recoge {n} spots de surf.",
+    "city.count": "{region}: {n} ciudades en esta página.",
+    "city.count.2": "{n} ciudades reunidas aquí.",
+    "city.count.3": "Esta página recoge {n} ciudades.",
   },
   fr: {
     spanNS: "La liste s'étend de {north}, au nord, à {south}, au sud, soit environ {km} km.",
@@ -162,6 +171,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region} : {n} spots de surf sur cette page.",
     "surf.count.2": "{n} spots de surf réunis ici.",
     "surf.count.3": "Cette page recense {n} spots de surf.",
+    "city.count": "{region} : {n} villes sur cette page.",
+    "city.count.2": "{n} villes réunies ici.",
+    "city.count.3": "Cette page recense {n} villes.",
   },
   it: {
     spanNS: "L'elenco va da {north}, a nord, fino a {south}, a sud: circa {km} km di distanza.",
@@ -198,6 +210,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region}: {n} spot di surf in questa pagina.",
     "surf.count.2": "{n} spot di surf raccolti qui.",
     "surf.count.3": "Questa pagina raccoglie {n} spot di surf.",
+    "city.count": "{region}: {n} città in questa pagina.",
+    "city.count.2": "{n} città raccolte qui.",
+    "city.count.3": "Questa pagina raccoglie {n} città.",
   },
   pt: {
     spanNS: "A lista vai de {north}, a norte, até {south}, a sul: cerca de {km} km de distância.",
@@ -234,6 +249,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region}: {n} spots de surf nesta página.",
     "surf.count.2": "{n} spots de surf reunidos aqui.",
     "surf.count.3": "Esta página reúne {n} spots de surf.",
+    "city.count": "{region}: {n} cidades nesta página.",
+    "city.count.2": "{n} cidades reunidas aqui.",
+    "city.count.3": "Esta página reúne {n} cidades.",
   },
   ca: {
     spanNS: "La llista va de {north}, al nord, a {south}, al sud: uns {km} km de distància.",
@@ -270,6 +288,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region}: {n} spots de surf en aquesta pàgina.",
     "surf.count.2": "{n} spots de surf reunits aquí.",
     "surf.count.3": "Aquesta pàgina recull {n} spots de surf.",
+    "city.count": "{region}: {n} ciutats en aquesta pàgina.",
+    "city.count.2": "{n} ciutats reunides aquí.",
+    "city.count.3": "Aquesta pàgina recull {n} ciutats.",
   },
   ro: {
     spanNS: "Lista merge de la {north}, în nord, până la {south}, în sud: circa {km} km distanță.",
@@ -306,6 +327,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region}: {n} spoturi de surf pe această pagină.",
     "surf.count.2": "{n} spoturi de surf adunate aici.",
     "surf.count.3": "Pagina adună {n} spoturi de surf.",
+    "city.count": "{region}: {n} orașe pe această pagină.",
+    "city.count.2": "{n} orașe adunate aici.",
+    "city.count.3": "Pagina adună {n} orașe.",
   },
   nl: {
     spanNS: "De lijst loopt van {north} in het noorden tot {south} in het zuiden, ruim {km} km uit elkaar.",
@@ -342,6 +366,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region}: {n} surfspots op deze pagina.",
     "surf.count.2": "{n} surfspots staan hier bij elkaar.",
     "surf.count.3": "Deze pagina volgt {n} surfspots.",
+    "city.count": "{region}: {n} steden op deze pagina.",
+    "city.count.2": "{n} steden staan hier bij elkaar.",
+    "city.count.3": "Deze pagina volgt {n} steden.",
   },
   sv: {
     spanNS: "Listan sträcker sig från {north} i norr till {south} i söder, ungefär {km} km isär.",
@@ -378,6 +405,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region}: {n} surfspots på den här sidan.",
     "surf.count.2": "{n} surfspots är samlade här.",
     "surf.count.3": "Sidan följer {n} surfspots.",
+    "city.count": "{region}: {n} städer på den här sidan.",
+    "city.count.2": "{n} städer är samlade här.",
+    "city.count.3": "Sidan följer {n} städer.",
   },
   da: {
     spanNS: "Listen går fra {north} i nord til {south} i syd, omkring {km} km fra hinanden.",
@@ -414,6 +444,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region}: {n} surfspots på denne side.",
     "surf.count.2": "{n} surfspots er samlet her.",
     "surf.count.3": "Siden følger {n} surfspots.",
+    "city.count": "{region}: {n} byer på denne side.",
+    "city.count.2": "{n} byer er samlet her.",
+    "city.count.3": "Siden følger {n} byer.",
   },
   nb: {
     spanNS: "Listen går fra {north} i nord til {south} i sør, rundt {km} km fra hverandre.",
@@ -450,6 +483,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region}: {n} surfespots på denne siden.",
     "surf.count.2": "{n} surfespots er samlet her.",
     "surf.count.3": "Siden følger {n} surfespots.",
+    "city.count": "{region}: {n} byer på denne siden.",
+    "city.count.2": "{n} byer er samlet her.",
+    "city.count.3": "Siden følger {n} byer.",
   },
   is: {
     spanNS: "Listinn nær frá {north} í norðri til {south} í suðri, um {km} km á milli.",
@@ -486,6 +522,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region}: {n} brimstaðir á þessari síðu.",
     "surf.count.2": "{n} brimstaðir eru saman komnir hér.",
     "surf.count.3": "Síðan fylgir {n} brimstöðum.",
+    "city.count": "{region}: {n} borgir á þessari síðu.",
+    "city.count.2": "{n} borgir eru saman komnar hér.",
+    "city.count.3": "Síðan fylgir {n} borgum.",
   },
   // ── Slawisch und baltisch ───────────────────────────────────────────────────────────────
   // Hier zaehlt eine Regel mehr: das Zahlwort REGIERT den Kasus des Substantivs, und {n} ist
@@ -528,6 +567,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region} – spotów surfingowych na tej stronie: {n}.",
     "surf.count.2": "Spotów surfingowych zebranych tutaj: {n}.",
     "surf.count.3": "Liczba spotów surfingowych na tej stronie: {n}.",
+    "city.count": "{region} – miast na tej stronie: {n}.",
+    "city.count.2": "Miast zebranych tutaj: {n}.",
+    "city.count.3": "Liczba miast na tej stronie: {n}.",
   },
   cs: {
     spanNS: "Seznam sahá od {north} na severu po {south} na jihu – asi {km} km.",
@@ -564,6 +606,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region} – surfových spotů na této stránce: {n}.",
     "surf.count.2": "Surfových spotů shromážděných zde: {n}.",
     "surf.count.3": "Počet surfových spotů na této stránce: {n}.",
+    "city.count": "{region} – měst na této stránce: {n}.",
+    "city.count.2": "Měst shromážděných zde: {n}.",
+    "city.count.3": "Počet měst na této stránce: {n}.",
   },
   sk: {
     spanNS: "Zoznam siaha od {north} na severe po {south} na juhu – asi {km} km.",
@@ -600,6 +645,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region} – surfových spotov na tejto stránke: {n}.",
     "surf.count.2": "Surfových spotov zhromaždených tu: {n}.",
     "surf.count.3": "Počet surfových spotov na tejto stránke: {n}.",
+    "city.count": "{region} – miest na tejto stránke: {n}.",
+    "city.count.2": "Miest zhromaždených tu: {n}.",
+    "city.count.3": "Počet miest na tejto stránke: {n}.",
   },
   sl: {
     spanNS: "Seznam sega od {north} na severu do {south} na jugu – približno {km} km.",
@@ -636,6 +684,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region} – surfarskih spotov na tej strani: {n}.",
     "surf.count.2": "Surfarskih spotov, zbranih tukaj: {n}.",
     "surf.count.3": "Število surfarskih spotov na tej strani: {n}.",
+    "city.count": "{region} – mest na tej strani: {n}.",
+    "city.count.2": "Mest, zbranih tukaj: {n}.",
+    "city.count.3": "Število mest na tej strani: {n}.",
   },
   hr: {
     spanNS: "Popis se proteže od {north} na sjeveru do {south} na jugu – oko {km} km.",
@@ -672,6 +723,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region} – surferskih spotova na ovoj stranici: {n}.",
     "surf.count.2": "Surferskih spotova okupljenih ovdje: {n}.",
     "surf.count.3": "Broj surferskih spotova na ovoj stranici: {n}.",
+    "city.count": "{region} – gradova na ovoj stranici: {n}.",
+    "city.count.2": "Gradova okupljenih ovdje: {n}.",
+    "city.count.3": "Broj gradova na ovoj stranici: {n}.",
   },
   bg: {
     spanNS: "Списъкът се простира от {north} на север до {south} на юг – около {km} km.",
@@ -708,6 +762,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region} – сърф спотове на тази страница: {n}.",
     "surf.count.2": "Събрани тук сърф спотове: {n}.",
     "surf.count.3": "Брой сърф спотове на тази страница: {n}.",
+    "city.count": "{region} – градове на тази страница: {n}.",
+    "city.count.2": "Събрани тук градове: {n}.",
+    "city.count.3": "Брой градове на тази страница: {n}.",
   },
   ru: {
     spanNS: "Список тянется от {north} на севере до {south} на юге — около {km} км.",
@@ -744,6 +801,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region} — сёрф-спотов на этой странице: {n}.",
     "surf.count.2": "Сёрф-спотов собрано здесь: {n}.",
     "surf.count.3": "Число сёрф-спотов на этой странице: {n}.",
+    "city.count": "{region} — городов на этой странице: {n}.",
+    "city.count.2": "Городов собрано здесь: {n}.",
+    "city.count.3": "Число городов на этой странице: {n}.",
   },
   uk: {
     spanNS: "Список тягнеться від {north} на півночі до {south} на півдні — близько {km} км.",
@@ -780,6 +840,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region} — серф-спотів на цій сторінці: {n}.",
     "surf.count.2": "Серф-спотів зібрано тут: {n}.",
     "surf.count.3": "Кількість серф-спотів на цій сторінці: {n}.",
+    "city.count": "{region} — міст на цій сторінці: {n}.",
+    "city.count.2": "Міст зібрано тут: {n}.",
+    "city.count.3": "Кількість міст на цій сторінці: {n}.",
   },
   lv: {
     spanNS: "Saraksts stiepjas no {north} ziemeļos līdz {south} dienvidos – aptuveni {km} km.",
@@ -816,6 +879,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region} – sērfa vietu šajā lapā: {n}.",
     "surf.count.2": "Šeit apkopoto sērfa vietu skaits: {n}.",
     "surf.count.3": "Sērfa vietu skaits šajā lapā: {n}.",
+    "city.count": "{region} – pilsētu šajā lapā: {n}.",
+    "city.count.2": "Šeit apkopoto pilsētu skaits: {n}.",
+    "city.count.3": "Pilsētu skaits šajā lapā: {n}.",
   },
   lt: {
     spanNS: "Sąrašas driekiasi nuo {north} šiaurėje iki {south} pietuose – apie {km} km.",
@@ -852,6 +918,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region} – banglenčių vietų šiame puslapyje: {n}.",
     "surf.count.2": "Čia surinktų banglenčių vietų: {n}.",
     "surf.count.3": "Banglenčių vietų skaičius šiame puslapyje: {n}.",
+    "city.count": "{region} – miestų šiame puslapyje: {n}.",
+    "city.count.2": "Čia surinktų miestų: {n}.",
+    "city.count.3": "Miestų skaičius šiame puslapyje: {n}.",
   },
   et: {
     spanNS: "Nimekiri ulatub {north} põhjas kuni {south} lõunas – umbes {km} km.",
@@ -888,6 +957,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region} – surfikohti sellel lehel: {n}.",
     "surf.count.2": "Siia koondatud surfikohti: {n}.",
     "surf.count.3": "Surfikohtade arv sellel lehel: {n}.",
+    "city.count": "{region} – linnu sellel lehel: {n}.",
+    "city.count.2": "Siia koondatud linnu: {n}.",
+    "city.count.3": "Linnade arv sellel lehel: {n}.",
   },
   fi: {
     spanNS: "Lista ulottuu {north} pohjoisessa {south} etelässä – noin {km} km.",
@@ -924,6 +996,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region} – surffipaikkoja tällä sivulla: {n}.",
     "surf.count.2": "Tänne koottuja surffipaikkoja: {n}.",
     "surf.count.3": "Surffipaikkojen määrä tällä sivulla: {n}.",
+    "city.count": "{region} – kaupunkeja tällä sivulla: {n}.",
+    "city.count.2": "Tänne koottuja kaupunkeja: {n}.",
+    "city.count.3": "Kaupunkien määrä tällä sivulla: {n}.",
   },
   hu: {
     spanNS: "A lista {north} északi pontjától {south} déli pontjáig tart – nagyjából {km} km.",
@@ -960,6 +1035,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region} – szörfhelyek száma ezen az oldalon: {n}.",
     "surf.count.2": "Ide gyűjtött szörfhelyek száma: {n}.",
     "surf.count.3": "Az oldalon szereplő szörfhelyek száma: {n}.",
+    "city.count": "{region} – városok száma ezen az oldalon: {n}.",
+    "city.count.2": "Ide gyűjtött városok száma: {n}.",
+    "city.count.3": "Az oldalon szereplő városok száma: {n}.",
   },
   tr: {
     spanNS: "Liste kuzeyde {north} ile güneyde {south} arasında uzanıyor – yaklaşık {km} km.",
@@ -996,6 +1074,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region} – bu sayfadaki sörf noktası sayısı: {n}.",
     "surf.count.2": "Burada toplanan sörf noktası sayısı: {n}.",
     "surf.count.3": "Bu sayfadaki sörf noktalarının sayısı: {n}.",
+    "city.count": "{region} – bu sayfadaki şehir sayısı: {n}.",
+    "city.count.2": "Burada toplanan şehir sayısı: {n}.",
+    "city.count.3": "Bu sayfadaki şehirlerin sayısı: {n}.",
   },
   el: {
     spanNS: "Η λίστα εκτείνεται από {north} στον βορρά έως {south} στον νότο — περίπου {km} χλμ.",
@@ -1032,6 +1113,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region} — σημεία σέρφινγκ σε αυτή τη σελίδα: {n}.",
     "surf.count.2": "Σημεία σέρφινγκ συγκεντρωμένα εδώ: {n}.",
     "surf.count.3": "Αριθμός σημείων σέρφινγκ σε αυτή τη σελίδα: {n}.",
+    "city.count": "{region} — πόλεις σε αυτή τη σελίδα: {n}.",
+    "city.count.2": "Πόλεις συγκεντρωμένες εδώ: {n}.",
+    "city.count.3": "Αριθμός πόλεων σε αυτή τη σελίδα: {n}.",
   },
   ar: {
     spanNS: "تمتد القائمة من {north} في الشمال إلى {south} في الجنوب — نحو {km} كم.",
@@ -1068,6 +1152,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region} — عدد مواقع ركوب الأمواج في هذه الصفحة: {n}.",
     "surf.count.2": "عدد مواقع ركوب الأمواج المجمَّعة هنا: {n}.",
     "surf.count.3": "عدد مواقع ركوب الأمواج المدرجة في هذه الصفحة: {n}.",
+    "city.count": "{region} — عدد المدن في هذه الصفحة: {n}.",
+    "city.count.2": "عدد المدن المجمَّعة هنا: {n}.",
+    "city.count.3": "عدد المدن المدرجة في هذه الصفحة: {n}.",
   },
   fa: {
     spanNS: "فهرست از {north} در شمال تا {south} در جنوب کشیده شده است — حدود {km} کیلومتر.",
@@ -1104,6 +1191,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region} — شمار نقاط موج‌سواری این صفحه: {n}.",
     "surf.count.2": "شمار نقاط موج‌سواری گردآمده در اینجا: {n}.",
     "surf.count.3": "شمار نقاط موج‌سواری فهرست‌شده در این صفحه: {n}.",
+    "city.count": "{region} — شمار شهرهای این صفحه: {n}.",
+    "city.count.2": "شمار شهرهای گردآمده در اینجا: {n}.",
+    "city.count.3": "شمار شهرهای فهرست‌شده در این صفحه: {n}.",
   },
   ja: {
     spanNS: "このリストは北の{north}から南の{south}まで、およそ{km}kmに及びます。",
@@ -1140,6 +1230,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region}——このページのサーフスポット数：{n}。",
     "surf.count.2": "ここにまとめたサーフスポット数：{n}。",
     "surf.count.3": "このページに載るサーフスポットの数：{n}。",
+    "city.count": "{region}——このページの都市数：{n}。",
+    "city.count.2": "ここにまとめた都市数：{n}。",
+    "city.count.3": "このページに載る都市の数：{n}。",
   },
   zh: {
     spanNS: "这份名单从北端的{north}延伸到南端的{south}，相距约 {km} 公里。",
@@ -1176,6 +1269,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region}——本页冲浪点数：{n}。",
     "surf.count.2": "此处汇集的冲浪点数：{n}。",
     "surf.count.3": "本页收录的冲浪点数量：{n}。",
+    "city.count": "{region}——本页城市数：{n}。",
+    "city.count.2": "此处汇集的城市数：{n}。",
+    "city.count.3": "本页收录的城市数量：{n}。",
   },
   ko: {
     spanNS: "이 목록은 북쪽 {north}에서 남쪽 {south}까지, 약 {km}km에 걸쳐 있습니다.",
@@ -1212,6 +1308,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region} — 이 페이지의 서핑 포인트 수: {n}.",
     "surf.count.2": "여기에 모은 서핑 포인트 수: {n}.",
     "surf.count.3": "이 페이지에 실린 서핑 포인트의 수: {n}.",
+    "city.count": "{region} — 이 페이지의 도시 수: {n}.",
+    "city.count.2": "여기에 모은 도시 수: {n}.",
+    "city.count.3": "이 페이지에 실린 도시의 수: {n}.",
   },
   vi: {
     spanNS: "Danh sách trải từ {north} ở phía bắc tới {south} ở phía nam — khoảng {km} km.",
@@ -1248,6 +1347,9 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "surf.count": "{region} — số điểm lướt sóng trên trang này: {n}.",
     "surf.count.2": "Số điểm lướt sóng tập hợp ở đây: {n}.",
     "surf.count.3": "Số điểm lướt sóng có trên trang này: {n}.",
+    "city.count": "{region} — số thành phố trên trang này: {n}.",
+    "city.count.2": "Số thành phố tập hợp ở đây: {n}.",
+    "city.count.3": "Số thành phố có trên trang này: {n}.",
   },
 };
 

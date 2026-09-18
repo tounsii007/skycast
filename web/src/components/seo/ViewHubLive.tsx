@@ -1,0 +1,140 @@
+// SERVER-ONLY — die Live-Zeile und der eigene Absatz der ANSICHTS-Hubs.
+//
+// Befund vom 18.09.2026, live gemessen: /de/hourly-weather trug 129 Woerter Fliesstext,
+// /de/weather-compare 125, /de/rain-nowcast 174 — und von sechzehn geprueften Hubs trugen
+// VIERZEHN keinen einzigen Messwert im gecrawlten HTML. Der Text beschrieb ausserdem, was die
+// STADTSEITE zeigt („Sie umfasst die naechsten 48 Stunden in Ein-Stunden-Schritten…"), nicht
+// diese Seite — dieselbe Bauform, die /pollen und /air-quality hatten.
+//
+// Dieser Block dreht beides um: er zeigt zwoelf Staedte MIT ihrem aktuellen Wert, verlinkt
+// jede in genau diese Ansicht, und schreibt darueber einen Absatz aus eben diesen Zahlen. Der
+// Satz „Zwischen Kairo mit 34° und Oslo mit 9° liegen heute 25°" steht auf keiner Stadtseite
+// und kann auf keiner stehen — er ist die Auskunft, die nur eine Uebersichtsseite geben kann.
+//
+// Die Staedtemenge kommt aus `discoveryCitiesFor(view, …)`, ist also je Ansicht eine andere:
+// /rain-nowcast und /heat-stress zeigen nicht dieselben zwoelf Staedte und darum auch nicht
+// dieselben Saetze. Innerhalb einer Ansicht ist sie stabil (der Crawler sieht dieselbe Liste).
+//
+// Bewusst NICHT hinter `hidden lg:grid` wie das Verweis-Raster darunter: das hier ist Inhalt,
+// kein Verzeichnis — auf dem Telefon soll er lesbar sein.
+import Link from "next/link";
+import { cityPath, countrySlug } from "@/lib/seo/place-format";
+import { topWorldCities } from "@/lib/db/seo";
+import { discoveryCitiesFor } from "@/lib/seo/discovery-links";
+import { CITIES } from "@/lib/travel-data";
+import { curatedSlug } from "@/lib/seo/curated";
+import { stableHash } from "@/lib/seo/stable-hash";
+import { viewCityTarget } from "@/lib/seo/internal-links";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { countryName } from "@/lib/seo/place-format";
+import { Flag } from "@/components/ui/Flag";
+import { collectionLive } from "@/lib/seo/collection-live";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
+
+/** Zwoelf ist der Kompromiss: genug Streuung, dass die Spanne etwas aussagt, und wenig genug,
+ *  dass die Zeile auf 375 px kein Verzeichnis wird. */
+const N = 12;
+
+/**
+ * Die Staedte dieser Ansicht, mit Koordinaten — und ZWEI Quellen, weil die erste ausfallen darf.
+ *
+ * Der erste Entwurf hing allein an `topWorldCities` (Java-Ortsspeicher). Faellt der aus, gibt er
+ * eine LEERE Liste zurueck, und der Block verschwand wortlos — genau so ist er beim ersten
+ * Durchlauf nie erschienen, waehrend das Verweis-Raster daneben unverdaechtig 24 Staedte zeigte:
+ * das fuellt sich still aus der kuratierten Reserve, die keine Koordinaten traegt.
+ *
+ * Also: bevorzugt der Ortsspeicher (mehr Staedte, nach Einwohnerzahl), sonst die kuratierte
+ * Weltliste aus travel-data — statisch, global gestreut, und beim Bauen wie im Betrieb da.
+ * Der Startpunkt haengt an der Ansicht, damit /rain-nowcast und /flood-risk nicht dieselben
+ * zwoelf Staedte und damit nicht dieselben Saetze zeigen.
+ */
+function curatedFallback(view: string, n: number) {
+  const start = stableHash(view) % CITIES.length;
+  // SCHRITTWEITE statt am Stueck: die kuratierte Liste ist nach Laendern gruppiert, und zwoelf
+  // aufeinanderfolgende Eintraege waren deshalb zwoelf europaeische Staedte — „von Edinburgh im
+  // Norden bis Genf im Sueden, 1.082 km" ist auf einer WELT-Ansicht eine armselige Spanne. Eine
+  // Primzahl als Schritt laeuft einmal quer durch die ganze Liste, bevor sie sich wiederholt.
+  // Die Schrittweite muss TEILERFREMD zur Listenlaenge sein, sonst laeuft sie im Kreis: 17 auf
+  // 119 Staedten (= 7 x 17) trifft genau sieben Indizes, und die Zeile hatte statt zwoelf nur
+  // sieben Staedte. Also hochzaehlen, bis der groesste gemeinsame Teiler 1 ist.
+  const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+  let STEP = 17;
+  while (gcd(STEP, CITIES.length) !== 1) STEP++;
+  const out: Array<{ name: string; countryCode: string; lat: number; lon: number; path: string }> = [];
+  const perCountry = new Map<string, number>();
+  for (let i = 0; i < CITIES.length && out.length < n; i++) {
+    const c = CITIES[(start + i * STEP) % CITIES.length];
+    if (out.some((o) => o.name === c.name)) continue;
+    // Hoechstens zwei je Land: eine Zeile aus zwoelf spanischen Staedten sagt ueber die
+    // Spanne der Werte nichts.
+    const k = perCountry.get(c.countryCode) ?? 0;
+    if (k >= 2) continue;
+    perCountry.set(c.countryCode, k + 1);
+    out.push({
+      name: c.name,
+      countryCode: c.countryCode,
+      lat: c.lat,
+      lon: c.lon,
+      path: `/weather/${countrySlug(c.countryCode)}/${curatedSlug(c.name)}`,
+    });
+  }
+  return out;
+}
+
+export async function ViewHubLive({ view, lang: langProp }: { view: string; lang?: string }) {
+  const lang: PageLang = langProp && (SEO_LANGS as readonly string[]).includes(langProp)
+    ? (langProp as PageLang)
+    : "en";
+  const prefix = lang === "en" ? "" : `/${lang}`;
+
+  const pool = (await topWorldCities(72)).filter((c) => Number.isFinite(c.lat) && Number.isFinite(c.lon));
+  const picked: Array<{ name: string; countryCode: string; lat: number; lon: number; path: string }> =
+    pool.length >= N
+      ? discoveryCitiesFor(view, pool, N).map((c) => ({
+          name: c.name, countryCode: c.countryCode, lat: c.lat, lon: c.lon, path: cityPath(c),
+        }))
+      : curatedFallback(view, N);
+  if (picked.length < 4) return null;
+
+  const live = await collectionLive({
+    entries: picked.map((c) => ({ name: localizedCity(c.name, lang, c.countryCode), lat: c.lat, lon: c.lon })),
+    lang,
+    vertical: "city",
+    region: ps(lang, "common.worldwide"),
+    seedKey: `view:${view}`,
+  });
+
+  const rows = picked.map((c, i) => ({
+    href: `${prefix}${viewCityTarget(view, c.path)}`,
+    label: localizedCity(c.name, lang, c.countryCode),
+    country: localizedCountry(c.countryCode, lang, countryName(c.countryCode)),
+    cc: c.countryCode,
+    now: live.chips[i] ?? null,
+  }));
+  // Alle zwoelf Abrufe tot → nur Namen zeigen waere das, was die Seite vorher schon tat.
+  if (!rows.some((r) => r.now)) return null;
+
+  const heading = ps(lang, "common.bestWeatherNow");
+  return (
+    <section className="mt-4 rounded-3xl glass p-5" aria-label={heading}>
+      {live.prose && <p className="text-sm leading-relaxed text-ink-soft">{live.prose}</p>}
+      <ul className="mt-3 flex flex-wrap gap-2">
+        {rows.map((r) => (
+          <li key={r.href}>
+            <Link href={r.href} className="group chip-lead min-h-8">
+              <span className="flag-dot">
+                <Flag code={r.cc} />
+              </span>
+              <span className="font-medium">{r.label}</span>
+              {r.now && <span className="tnum text-ink-dim">· {r.now}</span>}
+              {/* Das Land traegt die Flagge visuell; ein Screenreader braucht es ausgeschrieben,
+                  sonst sind zwei gleichnamige Staedte nicht auseinanderzuhalten. */}
+              <span className="sr-only">{r.country}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
