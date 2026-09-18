@@ -32,7 +32,7 @@ export const SITE_NAME = "Weathervio";
 // Single source of truth for the legal pages. Override per deployment via env so
 // the real, legally-required details can be set without code changes. The address
 // is intentionally empty by default — set NEXT_PUBLIC_SITE_ADDRESS to a real postal
-// address before going live (a German §5 TMG imprint legally requires one).
+// address before going live (a German §5 DDG imprint legally requires one).
 export const SITE_OPERATOR = configured(process.env.NEXT_PUBLIC_SITE_OPERATOR) ?? "Weathervio";
 export const SITE_CONTACT_EMAIL = configured(process.env.NEXT_PUBLIC_CONTACT_EMAIL) ?? "contact@weathervio.com";
 export const SITE_ADDRESS = configured(process.env.NEXT_PUBLIC_SITE_ADDRESS) ?? "";

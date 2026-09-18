@@ -35,9 +35,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "La vue climat présente les moyennes de longue durée d'un lieu — à quoi ressemble un mois typique, et pas seulement les prochains jours. C'est la toile de fond qui indique si aujourd'hui est anormalement chaud, humide ou calme, construite à partir de décennies de données de réanalyse. Trois thèmes\u00a0:",
       groups: [
-        { label: "Normales de température", text: "Températures maximales et minimales moyennes mois par mois sur l'année, pour saisir d'un coup d'œil la forme saisonnière d'un lieu." },
-        { label: "Précipitations et mois humides", text: "Précipitations typiques par mois et les mois les plus secs et les plus humides — essentiel pour planifier voyages et travaux en extérieur." },
-        { label: "Meilleurs mois", text: "Les mois les plus chauds, les plus froids et les plus pluvieux mis en avant directement, pour que les extrêmes de l'année sautent aux yeux sans lire un graphique." },
+        { label: "Normales de température", text: "La température moyenne de chaque mois sur l'année, pour saisir d'un coup d'œil la forme saisonnière d'un lieu." },
+        { label: "Précipitations et mois humides", text: "Précipitations typiques mois par mois, pour que la partie humide et la partie sèche de l'année ressortent — essentiel pour planifier voyages et travaux en extérieur." },
+        { label: "Records et jours caractéristiques", text: "La journée la plus chaude, la plus froide et la plus pluvieuse de la période de référence, et combien de jours de forte chaleur, de jours de gel et de nuits tropicales compte une année typique." },
       ],
     },
     history: {
@@ -53,7 +53,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Température par heure", text: "Température réelle et ressentie pour chacune des 48 prochaines heures, pour voir exactement quand il se réchauffe ou se rafraîchit." },
         { label: "Moment de la pluie", text: "Probabilité et quantité de pluie heure par heure — la différence entre se faire surprendre et attendre dix minutes." },
-        { label: "Vent et export", text: "Vitesse du vent, rafales et direction par heure, ainsi qu'un export CSV du tableau complet pour vos propres analyses." },
+        { label: "Vent et export", text: "Vitesse du vent et rafales par heure, ainsi que la pression, l'humidité, les nuages, la visibilité et l'indice UV dans le tableau complet — exportable en CSV, JSON, XML ou PDF pour vos propres analyses." },
       ],
     },
     longrange: {
@@ -133,9 +133,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "La vista de clima muestra los promedios de largo plazo de un lugar: cómo es un mes típico, y no solo los próximos días. Es el telón de fondo que indica si hoy es inusualmente cálido, húmedo o tranquilo, y se construye a partir de décadas de datos de reanálisis. Tres temas:",
       groups: [
-        { label: "Normales de temperatura", text: "Temperaturas máximas y mínimas medias mes a mes a lo largo del año, para captar de un vistazo la forma estacional de un lugar." },
-        { label: "Lluvia y meses húmedos", text: "Precipitación típica por mes y qué meses son los más secos y los más húmedos: clave para planificar viajes y trabajos al aire libre." },
-        { label: "Mejores meses", text: "Los meses más cálidos, más fríos y más lluviosos destacados directamente, para que los extremos del año salten a la vista sin leer un gráfico." },
+        { label: "Normales de temperatura", text: "La temperatura media de cada mes a lo largo del año, para captar de un vistazo la forma estacional de un lugar." },
+        { label: "Lluvia y meses húmedos", text: "Precipitación típica mes a mes, para que la parte húmeda y la seca del año destaquen: clave para planificar viajes y trabajos al aire libre." },
+        { label: "Récords y días característicos", text: "El día más cálido, el más frío y el más lluvioso del periodo de referencia, y cuántos días cálidos, días de helada y noches tropicales registra un año típico." },
       ],
     },
     history: {
@@ -151,7 +151,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Temperatura por hora", text: "Temperatura real y sensación térmica para cada una de las próximas 48 horas, para ver exactamente cuándo sube o baja." },
         { label: "Momento de la lluvia", text: "Probabilidad y cantidad de lluvia hora a hora: la diferencia entre que te pille fuera y esperar diez minutos." },
-        { label: "Viento y exportación", text: "Velocidad del viento, rachas y dirección por hora, además de una exportación CSV de la tabla completa para tus propios análisis." },
+        { label: "Viento y exportación", text: "Velocidad del viento y rachas por hora, además de presión, humedad, nubes, visibilidad e índice UV en la tabla completa: exportable a CSV, JSON, XML o PDF para tus propios análisis." },
       ],
     },
     longrange: {
@@ -231,9 +231,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "La vista clima mostra le medie di lungo periodo di un luogo: com'è un mese tipico, non solo i prossimi giorni. È lo sfondo che indica se oggi è insolitamente caldo, piovoso o calmo, ed è costruita su decenni di dati di rianalisi. Tre temi:",
       groups: [
-        { label: "Normali di temperatura", text: "Temperature massime e minime medie mese per mese lungo l'anno, per cogliere a colpo d'occhio la forma stagionale di un luogo." },
-        { label: "Pioggia e mesi umidi", text: "Precipitazioni tipiche per mese e quali mesi sono i più secchi e i più piovosi: fondamentale per pianificare viaggi e lavori all'aperto." },
-        { label: "Mesi migliori", text: "I mesi più caldi, più freddi e più piovosi messi in evidenza direttamente, così gli estremi dell'anno saltano all'occhio senza leggere un grafico." },
+        { label: "Normali di temperatura", text: "La temperatura media di ogni mese lungo l'anno, per cogliere a colpo d'occhio la forma stagionale di un luogo." },
+        { label: "Pioggia e mesi umidi", text: "Precipitazioni tipiche per ogni mese, così da far risaltare la parte umida e quella secca dell'anno: fondamentale per pianificare viaggi e lavori all'aperto." },
+        { label: "Record e giorni caratteristici", text: "Il giorno più caldo, più freddo e più piovoso del periodo di riferimento, e quanti giorni caldi, giorni di gelo e notti tropicali conta un anno tipico." },
       ],
     },
     history: {
@@ -249,7 +249,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Temperatura per ora", text: "Temperatura reale e percepita per ciascuna delle prossime 48 ore, per vedere esattamente quando si scalda o si raffredda." },
         { label: "Tempistica della pioggia", text: "Probabilità e quantità di pioggia ora per ora: la differenza tra farsi cogliere impreparati e aspettare dieci minuti." },
-        { label: "Vento ed esportazione", text: "Velocità del vento, raffiche e direzione per ora, oltre a un'esportazione CSV della tabella completa per le tue analisi." },
+        { label: "Vento ed esportazione", text: "Velocità del vento e raffiche per ora, oltre a pressione, umidità, nuvolosità, visibilità e indice UV nella tabella completa: esportabile in CSV, JSON, XML o PDF per le tue analisi." },
       ],
     },
     longrange: {
@@ -329,9 +329,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "A vista de clima mostra as médias de longo prazo de um local: como é um mês típico, e não apenas os próximos dias. É o pano de fundo que indica se hoje está invulgarmente quente, húmido ou calmo, e assenta em décadas de dados de reanálise. Três temas:",
       groups: [
-        { label: "Normais de temperatura", text: "Temperaturas máximas e mínimas médias mês a mês ao longo do ano, para perceber num relance a forma sazonal de um local." },
-        { label: "Chuva e meses húmidos", text: "Precipitação típica por mês e quais os meses mais secos e mais húmidos — essencial para planear viagens e trabalhos ao ar livre." },
-        { label: "Melhores meses", text: "Os meses mais quentes, mais frios e mais chuvosos destacados diretamente, para que os extremos do ano saltem à vista sem ler um gráfico." },
+        { label: "Normais de temperatura", text: "A temperatura média de cada mês ao longo do ano, para perceber num relance a forma sazonal de um local." },
+        { label: "Chuva e meses húmidos", text: "Precipitação típica para cada mês, para que a parte húmida e a parte seca do ano se destaquem — essencial para planear viagens e trabalhos ao ar livre." },
+        { label: "Recordes e dias característicos", text: "O dia mais quente, o mais frio e o mais chuvoso do período de referência, e quantos dias quentes, dias de geada e noites tropicais regista um ano típico." },
       ],
     },
     history: {
@@ -347,7 +347,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Temperatura por hora", text: "Temperatura real e sensação térmica para cada uma das próximas 48 horas, para ver exatamente quando aquece ou arrefece." },
         { label: "Momento da chuva", text: "Probabilidade e quantidade de chuva hora a hora — a diferença entre ser apanhado e esperar dez minutos." },
-        { label: "Vento e exportação", text: "Velocidade do vento, rajadas e direção por hora, além de uma exportação CSV da tabela completa para as suas análises." },
+        { label: "Vento e exportação", text: "Velocidade do vento e rajadas por hora, além de pressão, humidade, nuvens, visibilidade e índice UV na tabela completa — exportável em CSV, JSON, XML ou PDF para as suas análises." },
       ],
     },
     longrange: {
@@ -427,9 +427,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "De klimaatweergave toont de langjarige gemiddelden van een plaats: hoe een typische maand eruitziet, niet alleen de komende dagen. Het is de achtergrond die aangeeft of vandaag ongewoon warm, nat of rustig is, opgebouwd uit decennia aan heranalysegegevens. Drie thema's:",
       groups: [
-        { label: "Temperatuurnormalen", text: "Gemiddelde maximum- en minimumtemperaturen maand voor maand over het jaar, om in één oogopslag de seizoensvorm van een plaats te zien." },
-        { label: "Regen en natte maanden", text: "Typische neerslag per maand en welke maanden het droogst en natst zijn – essentieel voor het plannen van reizen en werk buiten." },
-        { label: "Beste maanden", text: "De warmste, koudste en natste maanden rechtstreeks uitgelicht, zodat de uitersten van het jaar opvallen zonder een grafiek te lezen." },
+        { label: "Temperatuurnormalen", text: "De gemiddelde temperatuur van elke maand over het jaar, om in één oogopslag de seizoensvorm van een plaats te zien." },
+        { label: "Regen en natte maanden", text: "Typische neerslag voor elke maand, zodat het natte en het droge deel van het jaar opvallen – essentieel voor het plannen van reizen en werk buiten." },
+        { label: "Records en karakteristieke dagen", text: "De warmste, koudste en natste afzonderlijke dagen van de referentieperiode, plus hoeveel tropische dagen, vorstdagen en tropische nachten een gemiddeld jaar telt." },
       ],
     },
     history: {
@@ -445,7 +445,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Temperatuur per uur", text: "Werkelijke en gevoelstemperatuur voor elk van de komende 48 uur, om precies te zien wanneer het warmer of kouder wordt." },
         { label: "Timing van de regen", text: "Regenkans en -hoeveelheid uur voor uur – het verschil tussen verrast worden en tien minuten wachten." },
-        { label: "Wind en export", text: "Windsnelheid, windstoten en richting per uur, plus een CSV-export van de volledige tabel voor je eigen analyses." },
+        { label: "Wind en export", text: "Windsnelheid en vlagen per uur, plus luchtdruk, vochtigheid, bewolking, zicht en UV in de volledige tabel – te exporteren als CSV, JSON, XML of PDF voor je eigen analyses." },
       ],
     },
     longrange: {
@@ -525,9 +525,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "Widok klimatu pokazuje wieloletnie średnie danego miejsca: jak wygląda typowy miesiąc, a nie tylko najbliższe dni. To tło, które podpowiada, czy dziś jest nietypowo ciepło, mokro czy spokojnie, zbudowane na dekadach danych reanalizy. Trzy tematy:",
       groups: [
-        { label: "Normy temperatury", text: "Średnie temperatury maksymalne i minimalne miesiąc po miesiącu w ciągu roku, aby jednym spojrzeniem uchwycić sezonowy kształt miejsca." },
-        { label: "Opady i miesiące mokre", text: "Typowe opady w poszczególnych miesiącach oraz które miesiące są najsuchsze i najmokrsze – kluczowe przy planowaniu podróży i prac na zewnątrz." },
-        { label: "Najlepsze miesiące", text: "Najcieplejsze, najchłodniejsze i najbardziej deszczowe miesiące wyróżnione wprost, aby skrajności roku rzucały się w oczy bez czytania wykresu." },
+        { label: "Normy temperatury", text: "Średnia temperatura każdego miesiąca w ciągu roku, aby jednym spojrzeniem uchwycić sezonowy kształt miejsca." },
+        { label: "Opady i miesiące mokre", text: "Typowe opady w poszczególnych miesiącach, dzięki czemu mokra i sucha część roku od razu się wyróżniają – kluczowe przy planowaniu podróży i prac na zewnątrz." },
+        { label: "Rekordy i dni charakterystyczne", text: "Najcieplejszy, najzimniejszy i najbardziej deszczowy pojedynczy dzień okresu referencyjnego, a do tego, ile dni upalnych, dni z przymrozkiem i nocy tropikalnych przynosi typowy rok." },
       ],
     },
     history: {
@@ -543,7 +543,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Temperatura co godzinę", text: "Temperatura rzeczywista i odczuwalna dla każdej z najbliższych 48 godzin, aby dokładnie zobaczyć, kiedy się ociepla lub ochładza." },
         { label: "Moment deszczu", text: "Prawdopodobieństwo i ilość deszczu godzina po godzinie – różnica między zaskoczeniem a odczekaniem dziesięciu minut." },
-        { label: "Wiatr i eksport", text: "Prędkość wiatru, porywy i kierunek co godzinę, a także eksport CSV pełnej tabeli do własnych analiz." },
+        { label: "Wiatr i eksport", text: "Prędkość wiatru i porywy co godzinę, a w pełnej tabeli także ciśnienie, wilgotność, zachmurzenie, widoczność i indeks UV – z eksportem do CSV, JSON, XML lub PDF na potrzeby własnych analiz." },
       ],
     },
     longrange: {
@@ -623,9 +623,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "Представление климата показывает многолетние средние места: каким выглядит типичный месяц, а не только ближайшие дни. Это фон, который подсказывает, необычно ли сегодня тепло, влажно или спокойно, и строится на десятилетиях данных реанализа. Три темы:",
       groups: [
-        { label: "Нормы температуры", text: "Средние максимальные и минимальные температуры месяц за месяцем в течение года, чтобы одним взглядом уловить сезонную форму места." },
-        { label: "Дожди и влажные месяцы", text: "Типичные осадки по месяцам и какие месяцы самые сухие и самые влажные — ключ к планированию поездок и работ на открытом воздухе." },
-        { label: "Лучшие месяцы", text: "Самые тёплые, самые холодные и самые дождливые месяцы выделены напрямую, чтобы крайности года бросались в глаза без чтения графика." },
+        { label: "Нормы температуры", text: "Средняя температура каждого месяца в течение года, чтобы одним взглядом уловить сезонную форму места." },
+        { label: "Дожди и влажные месяцы", text: "Типичные осадки для каждого месяца, так что влажная и сухая части года сразу заметны — ключ к планированию поездок и работ на открытом воздухе." },
+        { label: "Рекорды и характерные дни", text: "Самый тёплый, самый холодный и самый дождливый день базового периода, а также сколько жарких дней, морозных дней и тропических ночей бывает в типичном году." },
       ],
     },
     history: {
@@ -641,7 +641,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Температура по часам", text: "Фактическая и ощущаемая температура для каждого из ближайших 48 часов, чтобы точно видеть, когда теплеет или холодает." },
         { label: "Время дождя", text: "Вероятность и количество дождя час за часом — разница между тем, чтобы попасть под дождь и подождать десять минут." },
-        { label: "Ветер и экспорт", text: "Скорость ветра, порывы и направление по часам, а также экспорт CSV полной таблицы для собственного анализа." },
+        { label: "Ветер и экспорт", text: "Скорость ветра и порывы по часам, а также давление, влажность, облачность, видимость и УФ-индекс в полной таблице — с экспортом в CSV, JSON, XML или PDF для собственного анализа." },
       ],
     },
     longrange: {
@@ -721,9 +721,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "Подання клімату показує багаторічні середні місця: яким є типовий місяць, а не лише найближчі дні. Це тло, що підказує, чи сьогодні незвично тепло, волого чи спокійно, і будується на десятиліттях даних реаналізу. Три теми:",
       groups: [
-        { label: "Норми температури", text: "Середні максимальні й мінімальні температури місяць за місяцем протягом року, щоб одним поглядом уловити сезонну форму місця." },
-        { label: "Дощі та вологі місяці", text: "Типові опади за місяцями та які місяці найсухіші й найвологіші — ключ до планування подорожей і робіт надворі." },
-        { label: "Найкращі місяці", text: "Найтепліші, найхолодніші та найдощовіші місяці виділені прямо, щоб крайнощі року впадали в око без читання графіка." },
+        { label: "Норми температури", text: "Середня температура кожного місяця протягом року, щоб одним поглядом уловити сезонну форму місця." },
+        { label: "Дощі та вологі місяці", text: "Типові опади для кожного місяця, тож вологий і сухий періоди року помітні одразу — ключ до планування подорожей і робіт надворі." },
+        { label: "Рекорди та характерні дні", text: "Найтепліший, найхолодніший і найдощовіший день базового періоду, а також скільки спекотних днів, морозних днів і тропічних ночей буває у типовому році." },
       ],
     },
     history: {
@@ -739,7 +739,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Температура за годинами", text: "Фактична й відчутна температура для кожної з найближчих 48 годин, щоб точно бачити, коли теплішає або холоднішає." },
         { label: "Час дощу", text: "Імовірність і кількість дощу година за годиною — різниця між тим, щоб потрапити під дощ і зачекати десять хвилин." },
-        { label: "Вітер та експорт", text: "Швидкість вітру, пориви й напрямок за годинами, а також експорт CSV повної таблиці для власного аналізу." },
+        { label: "Вітер та експорт", text: "Швидкість вітру та пориви за годинами, а також тиск, вологість, хмарність, видимість і УФ-індекс у повній таблиці — з експортом у CSV, JSON, XML або PDF для власного аналізу." },
       ],
     },
     longrange: {
@@ -819,9 +819,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "Vederea climă arată mediile de lungă durată ale unui loc: cum arată o lună tipică, nu doar zilele următoare. Este fundalul care indică dacă azi este neobișnuit de cald, umed sau calm și se bazează pe decenii de date de reanaliză. Trei teme:",
       groups: [
-        { label: "Normale de temperatură", text: "Temperaturile maxime și minime medii lună de lună de-a lungul anului, pentru a surprinde dintr-o privire forma sezonieră a unui loc." },
-        { label: "Ploaie și luni umede", text: "Precipitațiile tipice pe fiecare lună și care luni sunt cele mai secetoase și cele mai umede — esențial pentru planificarea călătoriilor și a lucrărilor în aer liber." },
-        { label: "Cele mai bune luni", text: "Cele mai calde, mai reci și mai ploioase luni evidențiate direct, astfel încât extremele anului să sară în ochi fără a citi un grafic." },
+        { label: "Normale de temperatură", text: "Temperatura medie a fiecărei luni de-a lungul anului, pentru a surprinde dintr-o privire forma sezonieră a unui loc." },
+        { label: "Ploaie și luni umede", text: "Precipitațiile tipice pentru fiecare lună, astfel încât partea umedă și cea secetoasă a anului să iasă în evidență — esențial pentru planificarea călătoriilor și a lucrărilor în aer liber." },
+        { label: "Recorduri și zile caracteristice", text: "Cea mai caldă, cea mai rece și cea mai ploioasă zi din perioada de referință, plus câte zile caniculare, zile cu îngheț și nopți tropicale are un an obișnuit." },
       ],
     },
     history: {
@@ -837,7 +837,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Temperatura pe ore", text: "Temperatura reală și cea resimțită pentru fiecare dintre următoarele 48 de ore, pentru a vedea exact când se încălzește sau se răcește." },
         { label: "Momentul ploii", text: "Probabilitatea și cantitatea de ploaie oră cu oră — diferența dintre a fi prins pe nepregătite și a aștepta zece minute." },
-        { label: "Vânt și export", text: "Viteza vântului, rafalele și direcția pe ore, plus un export CSV al tabelului complet pentru propriile analize." },
+        { label: "Vânt și export", text: "Viteza vântului și rafalele pe ore, plus presiune, umiditate, nori, vizibilitate și indice UV în tabelul complet — exportabil ca CSV, JSON, XML sau PDF pentru propriile analize." },
       ],
     },
     longrange: {
@@ -917,9 +917,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "Klimatvyn visar en plats långsiktiga medelvärden: hur en typisk månad ser ut, inte bara de närmaste dagarna. Det är bakgrunden som talar om ifall det är ovanligt varmt, blött eller lugnt idag, och den bygger på decennier av reanalysdata. Tre teman:",
       groups: [
-        { label: "Temperaturnormaler", text: "Genomsnittliga max- och mintemperaturer månad för månad över året, för att med en blick fånga en plats säsongsform." },
-        { label: "Regn och blöta månader", text: "Typisk nederbörd per månad och vilka månader som är torrast och blötast – avgörande för att planera resor och arbete utomhus." },
-        { label: "Bästa månaderna", text: "De varmaste, kallaste och regnigaste månaderna lyfts fram direkt, så att årets ytterligheter syns utan att läsa ett diagram." },
+        { label: "Temperaturnormaler", text: "Varje månads medeltemperatur över året, så att du med en blick fångar en plats säsongsform." },
+        { label: "Regn och blöta månader", text: "Typisk nederbörd för varje månad, så att årets blöta och torra del framträder – avgörande för att planera resor och arbete utomhus." },
+        { label: "Rekord och tröskeldagar", text: "De varmaste, kallaste och blötaste enskilda dagarna i referensperioden, plus hur många varma dagar, frostdagar och tropiska nätter ett typiskt år ger." },
       ],
     },
     history: {
@@ -935,7 +935,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Temperatur per timme", text: "Verklig och upplevd temperatur för var och en av de kommande 48 timmarna, för att exakt se när det blir varmare eller kallare." },
         { label: "Regnets tajmning", text: "Regnsannolikhet och -mängd timme för timme – skillnaden mellan att bli överraskad och att vänta tio minuter." },
-        { label: "Vind och export", text: "Vindhastighet, byar och riktning per timme, plus en CSV-export av hela tabellen för egna analyser." },
+        { label: "Vind och export", text: "Vindhastighet och vindbyar per timme, plus lufttryck, luftfuktighet, moln, sikt och UV i hela tabellen – exporterbar som CSV, JSON, XML eller PDF för egna analyser." },
       ],
     },
     longrange: {
@@ -1015,9 +1015,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "Η προβολή κλίματος δείχνει τους μακροχρόνιους μέσους όρους ενός τόπου: πώς μοιάζει ένας τυπικός μήνας, όχι μόνο οι επόμενες μέρες. Είναι το υπόβαθρο που δείχνει αν σήμερα είναι ασυνήθιστα ζεστά, υγρά ή ήρεμα, και βασίζεται σε δεκαετίες δεδομένων επανανάλυσης. Τρία θέματα:",
       groups: [
-        { label: "Κανονικές τιμές θερμοκρασίας", text: "Μέσες μέγιστες και ελάχιστες θερμοκρασίες μήνα με τον μήνα μέσα στο έτος, για να συλλάβετε με μια ματιά την εποχική μορφή ενός τόπου." },
-        { label: "Βροχή και υγροί μήνες", text: "Τυπικές βροχοπτώσεις ανά μήνα και ποιοι μήνες είναι οι πιο ξηροί και οι πιο υγροί — καθοριστικό για τον σχεδιασμό ταξιδιών και εργασιών σε εξωτερικό χώρο." },
-        { label: "Καλύτεροι μήνες", text: "Οι πιο ζεστοί, πιο ψυχροί και πιο βροχεροί μήνες αναδεικνύονται απευθείας, ώστε τα άκρα του έτους να ξεχωρίζουν χωρίς ανάγνωση γραφήματος." },
+        { label: "Κανονικές τιμές θερμοκρασίας", text: "Η μέση θερμοκρασία κάθε μήνα μέσα στο έτος, για να συλλάβετε με μια ματιά την εποχική μορφή ενός τόπου." },
+        { label: "Βροχή και υγροί μήνες", text: "Τυπικές βροχοπτώσεις για κάθε μήνα, ώστε να ξεχωρίζει το υγρό και το ξηρό κομμάτι του έτους — καθοριστικό για τον σχεδιασμό ταξιδιών και εργασιών σε εξωτερικό χώρο." },
+        { label: "Ρεκόρ και χαρακτηριστικές ημέρες", text: "Η θερμότερη, η ψυχρότερη και η βροχερότερη μεμονωμένη ημέρα της περιόδου αναφοράς, καθώς και πόσες θερμές ημέρες, ημέρες παγετού και τροπικές νύχτες φέρνει ένα τυπικό έτος." },
       ],
     },
     history: {
@@ -1033,7 +1033,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Θερμοκρασία ανά ώρα", text: "Πραγματική και αισθητή θερμοκρασία για καθεμία από τις επόμενες 48 ώρες, για να δείτε ακριβώς πότε ζεσταίνει ή κρυώνει." },
         { label: "Χρονισμός της βροχής", text: "Πιθανότητα και ποσότητα βροχής ώρα με την ώρα — η διαφορά ανάμεσα στο να σας πιάσει απροετοίμαστους και στο να περιμένετε δέκα λεπτά." },
-        { label: "Άνεμος και εξαγωγή", text: "Ταχύτητα ανέμου, ριπές και διεύθυνση ανά ώρα, καθώς και εξαγωγή CSV ολόκληρου του πίνακα για τις δικές σας αναλύσεις." },
+        { label: "Άνεμος και εξαγωγή", text: "Ταχύτητα ανέμου και ριπές ανά ώρα, μαζί με πίεση, υγρασία, νέφωση, ορατότητα και δείκτη UV στον πλήρη πίνακα — με εξαγωγή σε CSV, JSON, XML ή PDF για τις δικές σας αναλύσεις." },
       ],
     },
     longrange: {
@@ -1113,9 +1113,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "Zobrazenie klímy ukazuje dlhodobé priemery miesta: ako vyzerá typický mesiac, nielen najbližšie dni. Je to pozadie, ktoré naznačuje, či je dnes nezvyčajne teplo, vlhko alebo pokojne, a stavia na desaťročiach reanalyzovaných údajov. Tri témy:",
       groups: [
-        { label: "Teplotné normály", text: "Priemerné maximálne a minimálne teploty mesiac po mesiaci počas roka, aby ste jedným pohľadom zachytili sezónny tvar miesta." },
-        { label: "Dážď a vlhké mesiace", text: "Typické zrážky v jednotlivých mesiacoch a ktoré mesiace sú najsuchšie a najvlhkejšie – kľúčové pri plánovaní ciest a prác vonku." },
-        { label: "Najlepšie mesiace", text: "Najteplejšie, najchladnejšie a najdaždivejšie mesiace priamo zvýraznené, aby extrémy roka udreli do očí bez čítania grafu." },
+        { label: "Teplotné normály", text: "Priemerná teplota každého mesiaca počas roka, aby ste jedným pohľadom zachytili sezónny tvar miesta." },
+        { label: "Dážď a vlhké mesiace", text: "Typické zrážky pre každý mesiac, takže jasne vynikne vlhká aj suchá časť roka – kľúčové pri plánovaní ciest a prác vonku." },
+        { label: "Rekordy a charakteristické dni", text: "Najteplejší, najchladnejší a najdaždivejší deň celého referenčného obdobia, k tomu koľko horúcich dní, mrazových dní a tropických nocí prinesie bežný rok." },
       ],
     },
     history: {
@@ -1131,7 +1131,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Teplota po hodinách", text: "Skutočná a pocitová teplota pre každú z najbližších 48 hodín, aby ste presne videli, kedy sa otepľuje alebo ochladzuje." },
         { label: "Načasovanie dažďa", text: "Pravdepodobnosť a množstvo dažďa hodinu po hodine – rozdiel medzi tým, či vás zaskočí, a čakaním desať minút." },
-        { label: "Vietor a export", text: "Rýchlosť vetra, nárazy a smer po hodinách, ako aj export CSV celej tabuľky pre vlastné analýzy." },
+        { label: "Vietor a export", text: "Rýchlosť vetra a nárazy po hodinách, k tomu tlak, vlhkosť, oblačnosť, dohľadnosť a UV index v celej tabuľke – s exportom do CSV, JSON, XML alebo PDF pre vlastné analýzy." },
       ],
     },
     longrange: {
@@ -1211,9 +1211,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "Zobrazení klimatu ukazuje dlouhodobé průměry místa: jak vypadá typický měsíc, nejen nejbližší dny. Je to pozadí, které naznačuje, zda je dnes neobvykle teplo, vlhko nebo klidno, a staví na desetiletích reanalyzovaných dat. Tři témata:",
       groups: [
-        { label: "Teplotní normály", text: "Průměrné maximální a minimální teploty měsíc po měsíci během roku, abyste jedním pohledem zachytili sezonní tvar místa." },
-        { label: "Déšť a vlhké měsíce", text: "Typické srážky v jednotlivých měsících a které měsíce jsou nejsušší a nejvlhčí – klíčové při plánování cest a prací venku." },
-        { label: "Nejlepší měsíce", text: "Nejteplejší, nejchladnější a nejdeštivější měsíce přímo zvýrazněné, aby extrémy roku udeřily do očí bez čtení grafu." },
+        { label: "Teplotní normály", text: "Průměrná teplota každého měsíce v průběhu roku, abyste jedním pohledem zachytili sezonní tvar místa." },
+        { label: "Déšť a vlhké měsíce", text: "Typické srážky pro každý měsíc, takže jasně vynikne vlhká i suchá část roku – klíčové při plánování cest a prací venku." },
+        { label: "Rekordy a charakteristické dny", text: "Nejteplejší, nejchladnější a nejdeštivější den celého referenčního období, k tomu kolik tropických dnů, mrazových dnů a tropických nocí přinese běžný rok." },
       ],
     },
     history: {
@@ -1229,7 +1229,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Teplota po hodinách", text: "Skutečná a pocitová teplota pro každou z nejbližších 48 hodin, abyste přesně viděli, kdy se otepluje nebo ochlazuje." },
         { label: "Načasování deště", text: "Pravděpodobnost a množství deště hodinu po hodině – rozdíl mezi tím, zda vás zaskočí, a čekáním deset minut." },
-        { label: "Vítr a export", text: "Rychlost větru, nárazy a směr po hodinách, a také export CSV celé tabulky pro vlastní analýzy." },
+        { label: "Vítr a export", text: "Rychlost větru a nárazy po hodinách, k tomu tlak, vlhkost, oblačnost, dohlednost a UV index v celé tabulce – s exportem do CSV, JSON, XML nebo PDF pro vlastní analýzy." },
       ],
     },
     longrange: {
@@ -1309,9 +1309,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "Klimavisningen viser et steds langsigtede gennemsnit: hvordan en typisk måned ser ud, ikke kun de nærmeste dage. Det er baggrunden, der antyder, om det er usædvanligt varmt, vådt eller roligt i dag, og den bygger på årtiers reanalysedata. Tre temaer:",
       groups: [
-        { label: "Temperaturnormaler", text: "Gennemsnitlige maksimum- og minimumtemperaturer måned for måned hen over året, så du med et blik fanger et steds sæsonform." },
-        { label: "Regn og våde måneder", text: "Typisk nedbør pr. måned, og hvilke måneder der er tørrest og vådest – afgørende for at planlægge rejser og arbejde udendørs." },
-        { label: "Bedste måneder", text: "De varmeste, koldeste og mest regnfulde måneder fremhæves direkte, så årets yderpunkter springer i øjnene uden at læse en graf." },
+        { label: "Temperaturnormaler", text: "Gennemsnitstemperaturen for hver måned hen over året, så du med et blik fanger et steds sæsonform." },
+        { label: "Regn og våde måneder", text: "Typisk nedbør for hver måned, så årets våde og tørre del træder frem – afgørende for at planlægge rejser og arbejde udendørs." },
+        { label: "Rekorder og tærskeldage", text: "De varmeste, koldeste og vådeste enkeltdage i referenceperioden, samt hvor mange varme dage, frostdage og tropenætter et typisk år giver." },
       ],
     },
     history: {
@@ -1327,7 +1327,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Temperatur pr. time", text: "Faktisk og følt temperatur for hver af de kommende 48 timer, så du præcist ser, hvornår det bliver varmere eller koldere." },
         { label: "Regnens timing", text: "Regnsandsynlighed og -mængde time for time – forskellen mellem at blive overrasket og at vente ti minutter." },
-        { label: "Vind og eksport", text: "Vindhastighed, vindstød og retning pr. time, samt en CSV-eksport af hele tabellen til dine egne analyser." },
+        { label: "Vind og eksport", text: "Vindhastighed og vindstød pr. time samt lufttryk, luftfugtighed, skydække, sigtbarhed og UV – hele tabellen kan eksporteres som CSV, JSON, XML eller PDF til dine egne analyser." },
       ],
     },
     longrange: {
@@ -1407,9 +1407,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "Klimavisningen viser et steds langsiktige gjennomsnitt: hvordan en typisk måned ser ut, ikke bare de nærmeste dagene. Det er bakgrunnen som antyder om det er uvanlig varmt, vått eller rolig i dag, og den bygger på tiår med reanalysedata. Tre temaer:",
       groups: [
-        { label: "Temperaturnormaler", text: "Gjennomsnittlige maksimums- og minimumstemperaturer måned for måned gjennom året, så du med et blikk fanger et steds sesongform." },
-        { label: "Regn og våte måneder", text: "Typisk nedbør per måned og hvilke måneder som er tørrest og våtest – avgjørende for å planlegge reiser og arbeid utendørs." },
-        { label: "Beste måneder", text: "De varmeste, kaldeste og mest regnfulle månedene løftes fram direkte, så årets ytterpunkter faller i øynene uten å lese en graf." },
+        { label: "Temperaturnormaler", text: "Gjennomsnittstemperaturen for hver måned gjennom året, så du med et blikk fanger et steds sesongform." },
+        { label: "Regn og våte måneder", text: "Typisk nedbør for hver måned, slik at årets våte og tørre del trer fram – avgjørende for å planlegge reiser og arbeid utendørs." },
+        { label: "Rekorder og terskeldager", text: "De varmeste, kaldeste og våteste enkeltdagene i referanseperioden, i tillegg til hvor mange varme dager, frostdager og tropenetter et typisk år gir." },
       ],
     },
     history: {
@@ -1425,7 +1425,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Temperatur per time", text: "Faktisk og følt temperatur for hver av de kommende 48 timene, så du nøyaktig ser når det blir varmere eller kaldere." },
         { label: "Regnets timing", text: "Regnsannsynlighet og -mengde time for time – forskjellen mellom å bli overrasket og å vente ti minutter." },
-        { label: "Vind og eksport", text: "Vindhastighet, vindkast og retning per time, samt en CSV-eksport av hele tabellen til dine egne analyser." },
+        { label: "Vind og eksport", text: "Vindhastighet og vindkast per time, i tillegg til lufttrykk, luftfuktighet, skyer, sikt og UV – hele tabellen kan eksporteres som CSV, JSON, XML eller PDF til dine egne analyser." },
       ],
     },
     longrange: {
@@ -1505,9 +1505,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "Ilmastonäkymä näyttää paikan pitkän aikavälin keskiarvot: miltä tyypillinen kuukausi näyttää, ei vain lähipäiviä. Se on tausta, joka kertoo, onko tänään epätavallisen lämmintä, märkää vai tyyntä, ja perustuu vuosikymmenten uusinta-analyysidataan. Kolme teemaa:",
       groups: [
-        { label: "Lämpötilan normaalit", text: "Keskimääräiset ylä- ja alalämpötilat kuukausi kuukaudelta vuoden mittaan, jotta hahmotat yhdellä silmäyksellä paikan kausiluonteen." },
-        { label: "Sade ja märät kuukaudet", text: "Tyypilliset sademäärät kuukausittain sekä mitkä kuukaudet ovat kuivimpia ja märimpiä – olennaista matkojen ja ulkotöiden suunnittelussa." },
-        { label: "Parhaat kuukaudet", text: "Lämpimimmät, kylmimmät ja sateisimmat kuukaudet nostetaan esiin suoraan, jotta vuoden ääripäät erottuvat ilman kaavion lukemista." },
+        { label: "Lämpötilan normaalit", text: "Kunkin kuukauden keskilämpötila vuoden mittaan, jotta hahmotat yhdellä silmäyksellä paikan kausiluonteen." },
+        { label: "Sade ja märät kuukaudet", text: "Tyypillinen sademäärä kuukausittain, niin että vuoden märkä ja kuiva jakso erottuvat selvästi – olennaista matkojen ja ulkotöiden suunnittelussa." },
+        { label: "Ennätykset ja kynnyspäivät", text: "Viitejakson lämpimin, kylmin ja sateisin yksittäinen päivä sekä se, kuinka monta hellepäivää, pakkaspäivää ja trooppista yötä tyypilliseen vuoteen mahtuu." },
       ],
     },
     history: {
@@ -1523,7 +1523,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Lämpötila tunneittain", text: "Todellinen ja tuntuva lämpötila jokaiselle seuraavalle 48 tunnille, jotta näet tarkalleen, milloin lämpenee tai viilenee." },
         { label: "Sateen ajoitus", text: "Sateen todennäköisyys ja määrä tunti tunnilta – ero sen välillä, että jäät sateeseen, ja että odotat kymmenen minuuttia." },
-        { label: "Tuuli ja vienti", text: "Tuulen nopeus, puuskat ja suunta tunneittain sekä koko taulukon CSV-vienti omia analyysejäsi varten." },
+        { label: "Tuuli ja vienti", text: "Tuulen nopeus ja puuskat tunneittain sekä ilmanpaine, kosteus, pilvisyys, näkyvyys ja UV-indeksi koko taulukossa – vietävissä CSV-, JSON-, XML- tai PDF-muotoon omia analyysejäsi varten." },
       ],
     },
     longrange: {
@@ -1603,9 +1603,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "Az éghajlat nézet egy hely hosszú távú átlagait mutatja: hogy néz ki egy tipikus hónap, nem csak a következő napok. Ez az a háttér, amely elárulja, hogy ma szokatlanul meleg, nedves vagy nyugodt van-e, és évtizedes reanalízis-adatokra épül. Három téma:",
       groups: [
-        { label: "Hőmérsékleti normálértékek", text: "Átlagos maximum- és minimumhőmérsékletek hónapról hónapra az év során, hogy egy pillantással megragadd egy hely szezonális alakját." },
-        { label: "Eső és nedves hónapok", text: "Jellemző csapadék havonta, és hogy mely hónapok a legszárazabbak és legnedvesebbek – kulcsfontosságú utazások és kültéri munkák tervezéséhez." },
-        { label: "Legjobb hónapok", text: "A legmelegebb, leghidegebb és legesősebb hónapok közvetlenül kiemelve, hogy az év szélsőségei grafikon olvasása nélkül is szembeötlőek legyenek." },
+        { label: "Hőmérsékleti normálértékek", text: "Minden hónap átlaghőmérséklete az év során, hogy egy pillantással megragadd egy hely szezonális alakját." },
+        { label: "Eső és nedves hónapok", text: "Jellemző csapadék minden hónapra, így kirajzolódik az év nedves és száraz szakasza – kulcsfontosságú utazások és kültéri munkák tervezéséhez." },
+        { label: "Rekordok és jellemző napok", text: "A bázisidőszak legmelegebb, leghidegebb és legcsapadékosabb egy-egy napja, valamint hogy hány hőségnapot, fagyos napot és trópusi éjszakát hoz egy átlagos év." },
       ],
     },
     history: {
@@ -1621,7 +1621,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Hőmérséklet óránként", text: "Tényleges és hőérzet szerinti hőmérséklet a következő 48 óra mindegyikére, hogy pontosan lásd, mikor melegszik vagy hűl." },
         { label: "Az eső időzítése", text: "Esővalószínűség és -mennyiség óráról órára – a különbség aközött, hogy meglep-e, és hogy tíz percet vársz." },
-        { label: "Szél és exportálás", text: "Szélsebesség, széllökések és irány óránként, valamint a teljes táblázat CSV-exportja a saját elemzéseidhez." },
+        { label: "Szél és exportálás", text: "Óránkénti szélsebesség és széllökések, mellettük légnyomás, páratartalom, felhőzet, látótávolság és UV-index a teljes táblázatban – CSV-, JSON-, XML- vagy PDF-exporttal a saját elemzéseidhez." },
       ],
     },
     longrange: {
@@ -1701,9 +1701,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "Изгледът за климат показва дългосрочните средни стойности на дадено място: как изглежда типичен месец, а не само следващите дни. Това е фонът, който подсказва дали днес е необичайно топло, влажно или спокойно, и се основава на десетилетия данни от реанализ. Три теми:",
       groups: [
-        { label: "Температурни норми", text: "Средни максимални и минимални температури месец по месец през годината, за да уловите с един поглед сезонната форма на едно място." },
-        { label: "Дъжд и влажни месеци", text: "Типични валежи по месеци и кои месеци са най-сухи и най-влажни – ключово за планиране на пътувания и работа на открито." },
-        { label: "Най-добри месеци", text: "Най-топлите, най-студените и най-дъждовните месеци, изведени директно, така че крайностите на годината да се набиват на очи без четене на графика." },
+        { label: "Температурни норми", text: "Средната температура на всеки месец през годината, за да уловите с един поглед сезонната форма на едно място." },
+        { label: "Дъжд и влажни месеци", text: "Типични валежи за всеки месец, така че влажната и сухата част от годината да изпъкват – ключово за планиране на пътувания и работа на открито." },
+        { label: "Рекорди и характерни дни", text: "Най-топлият, най-студеният и най-дъждовният ден от базовия период, както и колко горещи дни, мразовити дни и тропически нощи носи една типична година." },
       ],
     },
     history: {
@@ -1719,7 +1719,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Температура по часове", text: "Реална и усетена температура за всеки от следващите 48 часа, за да видите точно кога се затопля или застудява." },
         { label: "Момент на дъжда", text: "Вероятност и количество на дъжда час по час – разликата между това да ви завари неподготвени и да изчакате десет минути." },
-        { label: "Вятър и експорт", text: "Скорост на вятъра, пориви и посока по часове, както и CSV експорт на цялата таблица за собствените ви анализи." },
+        { label: "Вятър и експорт", text: "Скорост на вятъра и пориви по часове, както и налягане, влажност, облачност, видимост и UV индекс в цялата таблица – с експорт в CSV, JSON, XML или PDF за собствените ви анализи." },
       ],
     },
     longrange: {
@@ -1799,9 +1799,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "Prikaz klime pokazuje dugoročne prosjeke mjesta: kako izgleda tipičan mjesec, a ne samo idući dani. To je pozadina koja govori je li danas neobično toplo, vlažno ili mirno, a temelji se na desetljećima podataka reanalize. Tri teme:",
       groups: [
-        { label: "Temperaturne norme", text: "Prosječne najviše i najniže temperature iz mjeseca u mjesec tijekom godine, da jednim pogledom uhvatite sezonski oblik mjesta." },
-        { label: "Kiša i vlažni mjeseci", text: "Tipične oborine po mjesecima te koji su mjeseci najsuši i najvlažniji – ključno za planiranje putovanja i radova na otvorenom." },
-        { label: "Najbolji mjeseci", text: "Najtopliji, najhladniji i najkišovitiji mjeseci istaknuti izravno, da krajnosti godine upadaju u oči bez čitanja grafikona." },
+        { label: "Temperaturne norme", text: "Prosječna temperatura svakog mjeseca tijekom godine, da jednim pogledom uhvatite sezonski oblik mjesta." },
+        { label: "Kiša i vlažni mjeseci", text: "Tipične oborine za svaki mjesec, tako da se kišni i suhi dio godine jasno izdvajaju – ključno za planiranje putovanja i radova na otvorenom." },
+        { label: "Rekordi i karakteristični dani", text: "Najtopliji, najhladniji i najkišovitiji pojedinačni dan referentnog razdoblja, uz to koliko vrućih dana, mraznih dana i tropskih noći donosi tipična godina." },
       ],
     },
     history: {
@@ -1817,7 +1817,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Temperatura po satu", text: "Stvarna i osjetna temperatura za svaki od idućih 48 sati, da točno vidite kada se zagrijava ili hladi." },
         { label: "Vrijeme kiše", text: "Vjerojatnost i količina kiše sat po sat – razlika između toga da vas zatekne i da pričekate deset minuta." },
-        { label: "Vjetar i izvoz", text: "Brzina vjetra, udari i smjer po satu, kao i CSV izvoz cijele tablice za vlastite analize." },
+        { label: "Vjetar i izvoz", text: "Brzina vjetra i udari po satu, uz tlak, vlažnost, naoblaku, vidljivost i UV indeks u cijeloj tablici – s izvozom u CSV, JSON, XML ili PDF za vlastite analize." },
       ],
     },
     longrange: {
@@ -1897,9 +1897,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "Prikaz podnebja prikazuje dolgoročna povprečja kraja: kako je videti tipičen mesec, ne le prihodnji dnevi. To je ozadje, ki pove, ali je danes nenavadno toplo, mokro ali mirno, in temelji na desetletjih podatkov ponovne analize. Tri teme:",
       groups: [
-        { label: "Temperaturne norme", text: "Povprečne najvišje in najnižje temperature iz meseca v mesec skozi leto, da z enim pogledom ujamete sezonsko obliko kraja." },
-        { label: "Dež in mokri meseci", text: "Značilne padavine po mesecih ter kateri meseci so najbolj suhi in najbolj mokri – ključno za načrtovanje potovanj in dela na prostem." },
-        { label: "Najboljši meseci", text: "Najtoplejši, najhladnejši in najbolj deževni meseci neposredno izpostavljeni, da skrajnosti leta izstopajo brez branja grafa." },
+        { label: "Temperaturne norme", text: "Povprečna temperatura vsakega meseca skozi leto, da z enim pogledom ujamete sezonsko obliko kraja." },
+        { label: "Dež in mokri meseci", text: "Značilne padavine za vsak mesec, tako da mokri in suhi del leta jasno izstopata – ključno za načrtovanje potovanj in dela na prostem." },
+        { label: "Rekordi in značilni dnevi", text: "Najtoplejši, najhladnejši in najbolj deževni dan celotnega referenčnega obdobja, poleg tega koliko vročih dni, mrzlih dni in tropskih noči prinese običajno leto." },
       ],
     },
     history: {
@@ -1915,7 +1915,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Temperatura po urah", text: "Dejanska in občutena temperatura za vsako od naslednjih 48 ur, da natančno vidite, kdaj se ogreje ali ohladi." },
         { label: "Čas dežja", text: "Verjetnost in količina dežja uro za uro – razlika med tem, da vas ujame, in tem, da počakate deset minut." },
-        { label: "Veter in izvoz", text: "Hitrost vetra, sunki in smer po urah ter izvoz CSV celotne tabele za lastne analize." },
+        { label: "Veter in izvoz", text: "Hitrost vetra in sunki po urah, poleg tega tlak, vlažnost, oblačnost, vidnost in UV indeks v celotni tabeli – z izvozom v CSV, JSON, XML ali PDF za lastne analize." },
       ],
     },
     longrange: {
@@ -1995,9 +1995,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "Kliimavaade näitab koha pikaajalisi keskmisi: milline näeb välja tüüpiline kuu, mitte ainult lähipäevad. See on taust, mis annab teada, kas täna on ebatavaliselt soe, märg või vaikne, ja tugineb aastakümnete taasanalüüsi andmetele. Kolm teemat:",
       groups: [
-        { label: "Temperatuuri normid", text: "Keskmised maksimum- ja miinimumtemperatuurid kuu kaupa läbi aasta, et haarata ühe pilguga koha hooajaline kuju." },
-        { label: "Vihm ja märjad kuud", text: "Tüüpilised sademed kuude kaupa ning millised kuud on kõige kuivemad ja märjemad – oluline reiside ja väliste tööde planeerimisel." },
-        { label: "Parimad kuud", text: "Kõige soojemad, külmemad ja vihmasemad kuud otse esile tõstetud, et aasta äärmused paistaksid silma ilma graafikut lugemata." },
+        { label: "Temperatuuri normid", text: "Iga kuu keskmine temperatuur läbi aasta, et haarata ühe pilguga koha hooajaline kuju." },
+        { label: "Vihm ja märjad kuud", text: "Tüüpilised sademed iga kuu kohta, nii et aasta märg ja kuiv osa tulevad selgelt esile – oluline reiside ja väliste tööde planeerimisel." },
+        { label: "Rekordid ja iseloomulikud päevad", text: "Võrdlusperioodi soojeim, külmim ja vihmasim üksikpäev, lisaks see, mitu kuumapäeva, külmapäeva ja troopilist ööd tüüpiline aasta toob." },
       ],
     },
     history: {
@@ -2013,7 +2013,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Temperatuur tundide kaupa", text: "Tegelik ja tajutav temperatuur igaks järgmiseks 48 tunniks, et näha täpselt, millal läheb soojemaks või jahedamaks." },
         { label: "Vihma ajastus", text: "Vihma tõenäosus ja kogus tund tunni haaval – vahe selle vahel, kas jääte vihma kätte või ootate kümme minutit." },
-        { label: "Tuul ja eksport", text: "Tuule kiirus, puhangud ja suund tundide kaupa ning kogu tabeli CSV-eksport oma analüüsideks." },
+        { label: "Tuul ja eksport", text: "Tuule kiirus ja puhangud tundide kaupa, lisaks rõhk, niiskus, pilvisus, nähtavus ja UV-indeks kogu tabelis, mille saab oma analüüsideks eksportida CSV-, JSON-, XML- või PDF-failina." },
       ],
     },
     longrange: {
@@ -2093,9 +2093,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "Klimata skats rāda vietas ilgtermiņa vidējos rādītājus: kā izskatās tipisks mēnesis, ne tikai tuvākās dienas. Tas ir fons, kas norāda, vai šodien ir neparasti silti, mitri vai mierīgi, un balstās uz gadu desmitiem ilgiem atkārtotas analīzes datiem. Trīs tēmas:",
       groups: [
-        { label: "Temperatūras normas", text: "Vidējās maksimālās un minimālās temperatūras mēnesi pēc mēneša cauri gadam, lai ar vienu skatienu uztvertu vietas sezonālo formu." },
-        { label: "Lietus un mitrie mēneši", text: "Tipiskais nokrišņu daudzums pa mēnešiem un kuri mēneši ir vissausākie un vismitrākie – būtiski, plānojot ceļojumus un darbus ārā." },
-        { label: "Labākie mēneši", text: "Vissiltākie, visaukstākie un vislietainākie mēneši tieši izcelti, lai gada galējības krīt acīs bez grafika lasīšanas." },
+        { label: "Temperatūras normas", text: "Katra mēneša vidējā temperatūra cauri gadam, lai ar vienu skatienu uztvertu vietas sezonālo formu." },
+        { label: "Lietus un mitrie mēneši", text: "Tipiskais nokrišņu daudzums katram mēnesim, lai skaidri iezīmētos gada mitrā un sausā daļa – būtiski, plānojot ceļojumus un darbus ārā." },
+        { label: "Rekordi un raksturīgās dienas", text: "Atskaites perioda siltākā, aukstākā un lietainākā atsevišķā diena, kā arī tas, cik karsto dienu, salnas dienu un tropisko nakšu ir tipiskā gadā." },
       ],
     },
     history: {
@@ -2111,7 +2111,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Temperatūra pa stundām", text: "Faktiskā un sajustā temperatūra katrai no nākamajām 48 stundām, lai precīzi redzētu, kad kļūst siltāks vai vēsāks." },
         { label: "Lietus laiks", text: "Lietus varbūtība un daudzums stundu pa stundai – atšķirība starp to, ka jūs pārsteidz, un desmit minūšu gaidīšanu." },
-        { label: "Vējš un eksports", text: "Vēja ātrums, brāzmas un virziens pa stundām, kā arī visas tabulas CSV eksports jūsu pašu analīzēm." },
+        { label: "Vējš un eksports", text: "Vēja ātrums un brāzmas pa stundām, turklāt visā tabulā arī spiediens, mitrums, mākoņainums, redzamība un UV indekss – visu tabulu var eksportēt CSV, JSON, XML vai PDF formātā jūsu pašu analīzēm." },
       ],
     },
     longrange: {
@@ -2191,9 +2191,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "Klimato vaizdas rodo vietos ilgalaikius vidurkius: kaip atrodo tipiškas mėnuo, o ne tik artimiausios dienos. Tai fonas, kuris pasako, ar šiandien neįprastai šilta, drėgna ar ramu, ir remiasi dešimtmečių pakartotinės analizės duomenimis. Trys temos:",
       groups: [
-        { label: "Temperatūros normos", text: "Vidutinės aukščiausios ir žemiausios temperatūros mėnuo po mėnesio per metus, kad vienu žvilgsniu suvoktumėte vietos sezoninę formą." },
-        { label: "Lietus ir drėgni mėnesiai", text: "Tipiški krituliai pagal mėnesius ir kurie mėnesiai sausiausi bei drėgniausi – svarbu planuojant keliones ir darbus lauke." },
-        { label: "Geriausi mėnesiai", text: "Šilčiausi, šalčiausi ir lietingiausi mėnesiai išskirti tiesiogiai, kad metų kraštutinumai kristų į akis be grafiko skaitymo." },
+        { label: "Temperatūros normos", text: "Kiekvieno mėnesio vidutinė temperatūra per metus, kad vienu žvilgsniu suvoktumėte vietos sezoninę formą." },
+        { label: "Lietus ir drėgni mėnesiai", text: "Tipiški krituliai kiekvienam mėnesiui, kad ryškiai išsiskirtų drėgnoji ir sausoji metų dalis – svarbu planuojant keliones ir darbus lauke." },
+        { label: "Rekordai ir būdingos dienos", text: "Bazinio laikotarpio šilčiausia, šalčiausia ir lietingiausia atskira diena, taip pat kiek karštų dienų, šalnų dienų ir tropinių naktų būna tipiškais metais." },
       ],
     },
     history: {
@@ -2209,7 +2209,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Temperatūra pagal valandas", text: "Tikroji ir juntamoji temperatūra kiekvienai iš artimiausių 48 valandų, kad tiksliai matytumėte, kada šyla ar vėsta." },
         { label: "Lietaus laikas", text: "Lietaus tikimybė ir kiekis valanda po valandos – skirtumas tarp to, kad jus užklups, ir dešimties minučių laukimo." },
-        { label: "Vėjas ir eksportas", text: "Vėjo greitis, gūsiai ir kryptis pagal valandas bei visos lentelės CSV eksportas jūsų pačių analizėms." },
+        { label: "Vėjas ir eksportas", text: "Vėjo greitis ir gūsiai pagal valandas, o visoje lentelėje dar slėgis, drėgmė, debesuotumas, matomumas ir UV indeksas – ją galima eksportuoti CSV, JSON, XML ar PDF formatu jūsų pačių analizėms." },
       ],
     },
     longrange: {
@@ -2289,9 +2289,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "La vista de clima mostra les mitjanes a llarg termini d'un lloc: com és un mes típic, no només els dies vinents. És el rerefons que indica si avui fa una calor, humitat o calma inusuals, i es basa en dècades de dades de reanàlisi. Tres temes:",
       groups: [
-        { label: "Normals de temperatura", text: "Temperatures màximes i mínimes mitjanes mes a mes al llarg de l'any, per captar d'un cop d'ull la forma estacional d'un lloc." },
-        { label: "Pluja i mesos humits", text: "Precipitació típica per mes i quins mesos són els més secs i els més humits — clau per planificar viatges i feines a l'aire lliure." },
-        { label: "Millors mesos", text: "Els mesos més càlids, més freds i més plujosos destacats directament, perquè els extrems de l'any saltin a la vista sense llegir un gràfic." },
+        { label: "Normals de temperatura", text: "La temperatura mitjana de cada mes al llarg de l'any, per captar d'un cop d'ull la forma estacional d'un lloc." },
+        { label: "Pluja i mesos humits", text: "Precipitació típica per a cada mes, perquè la part humida i la seca de l'any destaquin — clau per planificar viatges i feines a l'aire lliure." },
+        { label: "Rècords i dies característics", text: "El dia més càlid, el més fred i el més plujós del període de referència, i quants dies calorosos, dies de glaçada i nits tropicals té un any típic." },
       ],
     },
     history: {
@@ -2307,7 +2307,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Temperatura per hora", text: "Temperatura real i de sensació per a cadascuna de les properes 48 hores, per veure exactament quan s'escalfa o es refreda." },
         { label: "Moment de la pluja", text: "Probabilitat i quantitat de pluja hora a hora — la diferència entre quedar sorprès i esperar deu minuts." },
-        { label: "Vent i exportació", text: "Velocitat del vent, ratxes i direcció per hora, a més d'una exportació CSV de la taula completa per a les teves anàlisis." },
+        { label: "Vent i exportació", text: "Velocitat del vent i ratxes per hora, a més de pressió, humitat, nuvolositat, visibilitat i índex UV a la taula completa — exportable en CSV, JSON, XML o PDF per a les teves anàlisis." },
       ],
     },
     longrange: {
@@ -2387,9 +2387,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "Loftslagssýnin sýnir langtímameðaltöl staðar: hvernig dæmigerður mánuður lítur út, ekki bara næstu daga. Það er bakgrunnurinn sem gefur til kynna hvort í dag sé óvenju hlýtt, blautt eða kyrrt, og byggir á áratuga endurgreiningargögnum. Þrjú þemu:",
       groups: [
-        { label: "Hitanormar", text: "Meðalhámarks- og lágmarkshiti mánuð fyrir mánuð yfir árið, til að grípa með einu augnabliki árstíðabundna lögun staðar." },
-        { label: "Rigning og blautir mánuðir", text: "Dæmigerð úrkoma eftir mánuðum og hvaða mánuðir eru þurrastir og blautastir – lykilatriði við skipulagningu ferða og útivinnu." },
-        { label: "Bestu mánuðir", text: "Hlýjustu, köldustu og rigningarsömustu mánuðirnir dregnir fram beint, svo öfgar ársins stökkvi í augun án þess að lesa graf." },
+        { label: "Hitanormar", text: "Meðalhiti hvers mánaðar yfir árið, svo árstíðabundin lögun staðarins sjáist í einni svipan." },
+        { label: "Rigning og blautir mánuðir", text: "Dæmigerð úrkoma fyrir hvern mánuð, svo blauti og þurri hluti ársins komi skýrt fram – lykilatriði við skipulagningu ferða og útivinnu." },
+        { label: "Met og einkennisdagar", text: "Hlýjasti, kaldasti og blautasti dagur viðmiðunartímabilsins, ásamt því hversu margir hitadagar, frostdagar og hitabeltisnætur eru á dæmigerðu ári." },
       ],
     },
     history: {
@@ -2405,7 +2405,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Hiti eftir klukkustundum", text: "Raunverulegur og upplifaður hiti fyrir hverja af næstu 48 klukkustundum, til að sjá nákvæmlega hvenær hlýnar eða kólnar." },
         { label: "Tímasetning rigningar", text: "Rigningarlíkur og magn klukkustund fyrir klukkustund – munurinn á því að vera gripin og að bíða í tíu mínútur." },
-        { label: "Vindur og útflutningur", text: "Vindhraði, hviður og stefna eftir klukkustundum, ásamt CSV-útflutningi allrar töflunnar fyrir eigin greiningar." },
+        { label: "Vindur og útflutningur", text: "Vindhraði og hviður eftir klukkustundum, ásamt þrýstingi, raka, skýjum, skyggni og UV í allri töflunni – hana má flytja út sem CSV, JSON, XML eða PDF fyrir eigin greiningar." },
       ],
     },
     longrange: {
@@ -2485,9 +2485,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "İklim görünümü bir yerin uzun vadeli ortalamalarını gösterir: tipik bir ayın nasıl göründüğünü, yalnızca önümüzdeki günleri değil. Bugünün alışılmadık ölçüde sıcak, yağışlı veya sakin olup olmadığını gösteren arka plandır ve on yıllarca süren yeniden analiz verilerine dayanır. Üç tema:",
       groups: [
-        { label: "Sıcaklık normalleri", text: "Yıl boyunca aydan aya ortalama en yüksek ve en düşük sıcaklıklar; bir yerin mevsimsel şeklini tek bakışta kavramak için." },
-        { label: "Yağmur ve nemli aylar", text: "Aylara göre tipik yağış ve hangi ayların en kuru ve en nemli olduğu – seyahat ve açık hava işleri planlamada anahtar." },
-        { label: "En iyi aylar", text: "En sıcak, en soğuk ve en yağmurlu aylar doğrudan öne çıkarılır; böylece yılın uç noktaları grafik okumadan göze çarpar." },
+        { label: "Sıcaklık normalleri", text: "Yıl boyunca her ayın ortalama sıcaklığı; bir yerin mevsimsel şeklini tek bakışta kavramak için." },
+        { label: "Yağmur ve nemli aylar", text: "Her ay için tipik yağış; böylece yılın yağışlı ve kurak bölümü öne çıkar – seyahat ve açık hava işleri planlamada anahtar." },
+        { label: "Rekorlar ve eşik günleri", text: "Referans döneminin en sıcak, en soğuk ve en yağışlı tek günleri; ayrıca tipik bir yılın kaç sıcak gün, don günü ve tropik gece getirdiği." },
       ],
     },
     history: {
@@ -2503,7 +2503,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Saatlik sıcaklık", text: "Önümüzdeki 48 saatin her biri için gerçek ve hissedilen sıcaklık; tam olarak ne zaman ısındığını veya soğuduğunu görmek için." },
         { label: "Yağmurun zamanlaması", text: "Saat saat yağmur olasılığı ve miktarı – yakalanmakla on dakika beklemek arasındaki fark." },
-        { label: "Rüzgâr ve dışa aktarma", text: "Saatlik rüzgâr hızı, hamleler ve yön, ayrıca kendi analizleriniz için tüm tablonun CSV dışa aktarımı." },
+        { label: "Rüzgâr ve dışa aktarma", text: "Saatlik rüzgâr hızı ve hamleler, ayrıca tam tabloda hava basıncı, nem, bulut, görüş mesafesi ve UV indeksi; tüm tablo kendi analizleriniz için CSV, JSON, XML veya PDF olarak dışa aktarılabilir." },
       ],
     },
     longrange: {
@@ -2583,9 +2583,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "Chế độ xem khí hậu cho thấy trung bình dài hạn của một địa điểm: một tháng điển hình trông như thế nào, không chỉ những ngày sắp tới. Đó là nền tảng cho biết hôm nay có ấm, ẩm hay yên tĩnh bất thường không, và dựa trên hàng chục năm dữ liệu tái phân tích. Ba chủ đề:",
       groups: [
-        { label: "Chuẩn nhiệt độ", text: "Nhiệt độ cao và thấp trung bình từng tháng trong năm, để nắm bắt hình dạng mùa của một địa điểm chỉ trong một cái nhìn." },
-        { label: "Mưa và tháng ẩm", text: "Lượng mưa điển hình theo tháng và những tháng nào khô nhất và ẩm nhất — then chốt khi lập kế hoạch chuyến đi và công việc ngoài trời." },
-        { label: "Tháng tốt nhất", text: "Những tháng ấm nhất, lạnh nhất và mưa nhiều nhất được làm nổi bật trực tiếp, để các cực trị của năm đập vào mắt mà không cần đọc biểu đồ." },
+        { label: "Chuẩn nhiệt độ", text: "Nhiệt độ trung bình của từng tháng trong năm, để nắm bắt hình dạng mùa của một địa điểm chỉ trong một cái nhìn." },
+        { label: "Mưa và tháng ẩm", text: "Lượng mưa điển hình cho từng tháng, để thời kỳ mưa nhiều và thời kỳ khô của năm nổi rõ — then chốt khi lập kế hoạch chuyến đi và công việc ngoài trời." },
+        { label: "Kỷ lục và số ngày", text: "Những ngày ấm nhất, lạnh nhất và mưa nhiều nhất của thời kỳ chuẩn, cùng số ngày nóng, ngày sương giá và đêm nhiệt đới trong một năm điển hình." },
       ],
     },
     history: {
@@ -2601,7 +2601,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Nhiệt độ theo giờ", text: "Nhiệt độ thực và cảm nhận cho từng giờ trong 48 giờ tới, để thấy chính xác khi nào ấm lên hay mát đi." },
         { label: "Thời điểm mưa", text: "Xác suất và lượng mưa từng giờ — khác biệt giữa bị mắc mưa và chờ mười phút." },
-        { label: "Gió và xuất", text: "Tốc độ gió, giật và hướng theo giờ, cùng xuất CSV toàn bảng cho phân tích riêng của bạn." },
+        { label: "Gió và xuất", text: "Tốc độ gió và gió giật theo giờ, cùng áp suất, độ ẩm, mây, tầm nhìn và chỉ số UV trong bảng đầy đủ — có thể xuất ra CSV, JSON, XML hoặc PDF cho phân tích riêng của bạn." },
       ],
     },
     longrange: {
@@ -2681,9 +2681,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "気候ビューは、その地点の長期平均を示します。今後数日だけでなく、典型的な 1 か月がどのようなものかです。今日が異常に暖かい・湿っている・穏やかかを示す背景であり、数十年分の再解析データに基づきます。3 つのテーマ：",
       groups: [
-        { label: "気温の平年値", text: "1 年を通じた月ごとの平均最高・最低気温。地点の季節的な形を一目でつかめます。" },
-        { label: "雨と多雨月", text: "月ごとの典型的な降水量、そしてどの月が最も乾燥し最も多雨か。旅行や屋外作業の計画に不可欠です。" },
-        { label: "ベストな月", text: "最も暖かい・寒い・雨の多い月を直接強調。グラフを読まなくても年間の両極が目に飛び込みます。" },
+        { label: "気温の平年値", text: "1 年を通じた月ごとの平均気温。地点の季節的な形を一目でつかめます。" },
+        { label: "雨と多雨月", text: "月ごとの典型的な降水量。1 年のうち雨の多い時期と乾いた時期が浮かび上がり、旅行や屋外作業の計画に不可欠です。" },
+        { label: "記録と日数", text: "基準期間で最も暖かい日・最も寒い日・最も雨が多い日、そして真夏日・冬日・熱帯夜が典型的な 1 年に何日あるか。" },
       ],
     },
     history: {
@@ -2699,7 +2699,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "時間別気温", text: "今後 48 時間の各時間の実際の気温と体感温度。いつ暖まり、いつ冷えるかを正確に把握できます。" },
         { label: "雨のタイミング", text: "1 時間ごとの降水確率と量。降られるか、10 分待つかの違いです。" },
-        { label: "風とエクスポート", text: "時間別の風速・突風・風向、そして自分の分析用に表全体を CSV エクスポート。" },
+        { label: "風とエクスポート", text: "表全体には時間ごとの風速と突風に加え、気圧・湿度・雲量・視程・UV指数も。CSV・JSON・XML・PDF でエクスポートして自分の分析に使えます。" },
       ],
     },
     longrange: {
@@ -2779,9 +2779,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "气候视图展示一个地点的长期平均：典型的一个月是什么样，而不仅是未来几天。它是判断今天是否异常温暖、潮湿或平静的背景，基于数十年的再分析数据。三个主题：",
       groups: [
-        { label: "气温平均值", text: "全年逐月的平均最高与最低气温，让你一眼把握一个地点的季节形态。" },
-        { label: "降雨与潮湿月份", text: "各月的典型降水，以及哪些月份最干、最湿——对规划出行和户外作业至关重要。" },
-        { label: "最佳月份", text: "直接突出最暖、最冷和最多雨的月份，让全年的极端无需读图即可一目了然。" },
+        { label: "气温平均值", text: "全年逐月的平均气温，让你一眼把握一个地点的季节形态。" },
+        { label: "降雨与潮湿月份", text: "各月的典型降水，让一年中多雨与少雨的时段一目了然——对规划出行和户外作业至关重要。" },
+        { label: "记录与天数", text: "基准期内最暖、最冷和最湿的单日，以及典型的一年里有多少炎热日、霜冻日和热带夜。" },
       ],
     },
     history: {
@@ -2797,7 +2797,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "逐时气温", text: "未来 48 小时每一小时的实际气温与体感温度，让你准确看到何时变暖或变凉。" },
         { label: "降雨时机", text: "逐小时的降雨概率和雨量——被淋到与等十分钟之间的差别。" },
-        { label: "风与导出", text: "逐小时的风速、阵风和风向，以及供你自行分析的整表 CSV 导出。" },
+        { label: "风与导出", text: "逐小时的风速和阵风，以及整张表中的气压、湿度、云量、能见度和紫外线指数——可导出为 CSV、JSON、XML 或 PDF 供你自行分析。" },
       ],
     },
     longrange: {
@@ -2877,9 +2877,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "기후 보기는 한 장소의 장기 평균을 보여줍니다. 앞으로 며칠뿐 아니라 전형적인 한 달이 어떤지를요. 오늘이 유난히 따뜻하거나 습하거나 잔잔한지 알려 주는 배경이며, 수십 년의 재분석 데이터에 기반합니다. 세 가지 주제:",
       groups: [
-        { label: "기온 평년값", text: "한 해에 걸친 월별 평균 최고·최저 기온으로, 한 장소의 계절적 형태를 한눈에 파악합니다." },
-        { label: "비와 습한 달", text: "월별 전형적 강수량과 어느 달이 가장 건조하고 습한지: 여행과 야외 작업 계획에 핵심입니다." },
-        { label: "가장 좋은 달", text: "가장 따뜻하고 춥고 비가 많은 달을 직접 부각하여, 그래프를 읽지 않아도 한 해의 극단이 눈에 들어옵니다." },
+        { label: "기온 평년값", text: "한 해에 걸친 월별 평균 기온으로, 한 장소의 계절적 형태를 한눈에 파악합니다." },
+        { label: "비와 습한 달", text: "월별 전형적 강수량으로 한 해에서 비가 많은 시기와 건조한 시기가 드러납니다. 여행과 야외 작업 계획에 핵심입니다." },
+        { label: "기록과 일수", text: "기준 기간 중 가장 따뜻한 날, 가장 추운 날, 비가 가장 많은 날, 그리고 전형적인 한 해의 폭염 일수, 서리 일수, 열대야 일수를 보여 줍니다." },
       ],
     },
     history: {
@@ -2895,7 +2895,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "시간별 기온", text: "앞으로 48시간 각 시간의 실제 기온과 체감 온도로, 언제 따뜻해지고 서늘해지는지 정확히 볼 수 있습니다." },
         { label: "비의 타이밍", text: "시간별 강수 확률과 양: 비를 맞는 것과 10분 기다리는 것의 차이입니다." },
-        { label: "바람과 내보내기", text: "시간별 풍속·돌풍·풍향, 그리고 직접 분석하기 위한 전체 표의 CSV 내보내기." },
+        { label: "바람과 내보내기", text: "시간별 풍속·돌풍에 더해 전체 표의 기압, 습도, 구름량, 가시거리, 자외선 지수, 그리고 직접 분석하기 위한 CSV, JSON, XML, PDF 내보내기." },
       ],
     },
     longrange: {
@@ -2975,9 +2975,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "يقدّم عرض المناخ المتوسطات طويلة الأمد لمكان ما: كيف يبدو شهر نموذجي، لا الأيام القليلة القادمة فحسب. إنه الخلفية التي تدل على ما إذا كان اليوم دافئًا أو رطبًا أو هادئًا بشكل غير معتاد، ويستند إلى عقود من بيانات إعادة التحليل. ثلاثة محاور:",
       groups: [
-        { label: "المعدلات المناخية للحرارة", text: "متوسط درجات الحرارة العظمى والصغرى شهرًا بشهر على مدار السنة، لتدرك الشكل الموسمي لمكان ما بنظرة واحدة." },
-        { label: "المطر والأشهر الرطبة", text: "الهطول النموذجي حسب الشهر وأي الأشهر أكثر جفافًا ورطوبةً — أساسي لتخطيط الرحلات والأعمال في الهواء الطلق." },
-        { label: "أفضل الأشهر", text: "أدفأ الأشهر وأبردها وأكثرها مطرًا مُبرَزة مباشرةً، بحيث تقفز حدود العام القصوى إلى العين دون قراءة رسم بياني." },
+        { label: "المعدلات المناخية للحرارة", text: "متوسط درجة الحرارة لكل شهر على مدار السنة، لتدرك الشكل الموسمي لمكان ما بنظرة واحدة." },
+        { label: "المطر والأشهر الرطبة", text: "الهطول النموذجي لكل شهر، بحيث يبرز القسم الرطب والقسم الجاف من السنة — أساسي لتخطيط الرحلات والأعمال في الهواء الطلق." },
+        { label: "السجلات القياسية وعدد الأيام", text: "أدفأ يوم في فترة الأساس وأبرده وأكثره مطرًا، إضافةً إلى عدد الأيام الحارة وأيام الصقيع والليالي المدارية في سنة نموذجية." },
       ],
     },
     history: {
@@ -2993,7 +2993,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "الحرارة بالساعة", text: "درجة الحرارة الفعلية والمحسوسة لكل ساعة من الساعات الـ48 القادمة، لترى بدقة متى يدفأ الجو أو يبرد." },
         { label: "توقيت المطر", text: "احتمال المطر وكميته ساعةً بساعة — الفرق بين أن تُفاجأ وأن تنتظر عشر دقائق." },
-        { label: "الرياح والتصدير", text: "سرعة الرياح والهبّات والاتجاه بالساعة، بالإضافة إلى تصدير CSV للجدول كامل لتحليلاتك الخاصة." },
+        { label: "الرياح والتصدير", text: "سرعة الرياح والهبّات لكل ساعة، مع الضغط الجوي والرطوبة والغيوم والرؤية ومؤشر الأشعة فوق البنفسجية في الجدول الكامل — قابل للتصدير بصيغة CSV أو JSON أو XML أو PDF لتحليلاتك الخاصة." },
       ],
     },
     longrange: {
@@ -3073,9 +3073,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "نمای اقلیم میانگین‌های بلندمدت یک مکان را نشان می‌دهد: یک ماه معمولی چگونه است، نه فقط چند روز آینده. این زمینه‌ای است که نشان می‌دهد آیا امروز به‌طور غیرعادی گرم، مرطوب یا آرام است، و بر دهه‌ها داده بازتحلیل استوار است. سه محور:",
       groups: [
-        { label: "نُرمال‌های دما", text: "میانگین دمای بیشینه و کمینه ماه‌به‌ماه در طول سال، تا شکل فصلی یک مکان را با یک نگاه دریابید." },
-        { label: "باران و ماه‌های مرطوب", text: "بارش معمول به‌تفکیک ماه و اینکه کدام ماه‌ها خشک‌ترین و مرطوب‌ترین‌اند — کلیدی برای برنامه‌ریزی سفر و کار در فضای باز." },
-        { label: "بهترین ماه‌ها", text: "گرم‌ترین، سردترین و پرباران‌ترین ماه‌ها به‌طور مستقیم برجسته می‌شوند تا حدهای نهایی سال بدون خواندن نمودار به چشم آیند." },
+        { label: "نُرمال‌های دما", text: "میانگین دمای هر ماه در طول سال، تا شکل فصلی یک مکان را با یک نگاه دریابید." },
+        { label: "باران و ماه‌های مرطوب", text: "بارش معمول هر ماه، تا بخش مرطوب و بخش خشک سال از هم جدا شوند — کلیدی برای برنامه‌ریزی سفر و کار در فضای باز." },
+        { label: "رکوردها و شمار روزها", text: "گرم‌ترین، سردترین و بارانی‌ترین روزِ دورهٔ مبنا، به‌همراه اینکه یک سال معمول چند روز گرم، روز یخبندان و شب حاره‌ای دارد." },
       ],
     },
     history: {
@@ -3091,7 +3091,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "دمای ساعتی", text: "دمای واقعی و محسوس برای هر یک از 48 ساعت آینده، تا دقیقاً ببینید کِی گرم یا خنک می‌شود." },
         { label: "زمان‌بندی باران", text: "احتمال و مقدار باران ساعت‌به‌ساعت — تفاوت میان غافلگیر شدن و ده دقیقه صبر کردن." },
-        { label: "باد و خروجی", text: "سرعت باد، تندبادها و جهت به‌تفکیک ساعت، و نیز خروجی CSV کل جدول برای تحلیل‌های خودتان." },
+        { label: "باد و خروجی", text: "سرعت باد و وزش‌های ناگهانی برای هر ساعت، به‌همراه فشار هوا، رطوبت، ابر، دید افقی و شاخص فرابنفش در جدول کامل — با قابلیت برون‌بری به‌صورت CSV، JSON، XML یا PDF برای تحلیل‌های خودتان." },
       ],
     },
     longrange: {
@@ -3174,8 +3174,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "D'où proviennent les données\u00a0?", a: "Les valeurs historiques sont fournies via l'archive de réanalyse d'Open-Meteo pour votre position exacte." },
     ],
     hourly: [
-      { q: "Combien d'heures la prévision horaire couvre-t-elle\u00a0?", a: "Elle couvre les 48 prochaines heures par pas d'une heure, avec la température, le ressenti, la probabilité et la quantité de pluie, le vent, les rafales et la direction pour chaque heure." },
-      { q: "Puis-je exporter les données horaires\u00a0?", a: "Oui. Le tableau horaire complet propose un export CSV pour ouvrir les valeurs dans un tableur ou les intégrer à vos propres analyses." },
+      { q: "Combien d'heures la prévision horaire couvre-t-elle\u00a0?", a: "Elle couvre les 48 prochaines heures par pas d'une heure, avec la température, le ressenti, la probabilité et la quantité de pluie, le vent, les rafales, la pression, l'humidité, les nuages, la visibilité et l'indice UV pour chaque heure." },
+      { q: "Puis-je exporter les données horaires\u00a0?", a: "Oui. Le tableau horaire complet s'exporte en CSV, JSON, XML ou PDF, pour ouvrir les valeurs dans un tableur, les intégrer à vos propres analyses ou les imprimer." },
       { q: "À quelle fréquence est-ce mis à jour\u00a0?", a: "La vue se met à jour automatiquement à partir du dernier cycle de modèle météo numérique via Open-Meteo pour votre position exacte." },
     ],
     longrange: [
@@ -3237,8 +3237,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "¿De dónde proceden los datos?", a: "Los valores históricos se proporcionan a través del archivo de reanálisis de Open-Meteo para tu ubicación exacta." },
     ],
     hourly: [
-      { q: "¿Cuántas horas cubre el pronóstico por horas?", a: "Cubre las próximas 48 horas en pasos de una hora, con temperatura, sensación térmica, probabilidad y cantidad de lluvia, viento, rachas y dirección para cada hora." },
-      { q: "¿Puedo exportar los datos por horas?", a: "Sí. La tabla horaria completa incluye una exportación CSV para abrir los valores en una hoja de cálculo o incorporarlos a tus propios análisis." },
+      { q: "¿Cuántas horas cubre el pronóstico por horas?", a: "Cubre las próximas 48 horas en pasos de una hora, con temperatura, sensación térmica, probabilidad y cantidad de lluvia, viento, rachas, presión, humedad, nubes, visibilidad e índice UV para cada hora." },
+      { q: "¿Puedo exportar los datos por horas?", a: "Sí. La tabla horaria completa se exporta a CSV, JSON, XML o PDF, para abrir los valores en una hoja de cálculo, incorporarlos a tus propios análisis o imprimirlos." },
       { q: "¿Con qué frecuencia se actualiza?", a: "Se actualiza automáticamente a partir de la última pasada de modelo meteorológico numérico vía Open-Meteo para tu ubicación exacta." },
     ],
     longrange: [
@@ -3300,8 +3300,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Da dove provengono i dati?", a: "I valori storici sono forniti tramite l'archivio di rianalisi di Open-Meteo per la tua posizione esatta." },
     ],
     hourly: [
-      { q: "Quante ore copre la previsione oraria?", a: "Copre le prossime 48 ore a passi di un'ora, con temperatura, percepita, probabilità e quantità di pioggia, vento, raffiche e direzione per ogni ora." },
-      { q: "Posso esportare i dati orari?", a: "Sì. La tabella oraria completa include un'esportazione CSV per aprire i valori in un foglio di calcolo o inserirli nelle tue analisi." },
+      { q: "Quante ore copre la previsione oraria?", a: "Copre le prossime 48 ore a passi di un'ora, con temperatura, percepita, probabilità e quantità di pioggia, vento, raffiche, pressione, umidità, nuvolosità, visibilità e indice UV per ogni ora." },
+      { q: "Posso esportare i dati orari?", a: "Sì. La tabella oraria completa si esporta in CSV, JSON, XML o PDF, per aprire i valori in un foglio di calcolo, inserirli nelle tue analisi o stamparli." },
       { q: "Con quale frequenza si aggiorna?", a: "Si aggiorna automaticamente dall'ultima corsa del modello meteo numerico via Open-Meteo per la tua posizione esatta." },
     ],
     longrange: [
@@ -3363,8 +3363,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "De onde vêm os dados?", a: "Os valores históricos são fornecidos através do arquivo de reanálise da Open-Meteo para a sua localização exata." },
     ],
     hourly: [
-      { q: "Quantas horas cobre a previsão horária?", a: "Cobre as próximas 48 horas em passos de uma hora, com temperatura, sensação térmica, probabilidade e quantidade de chuva, vento, rajadas e direção para cada hora." },
-      { q: "Posso exportar os dados horários?", a: "Sim. A tabela horária completa inclui uma exportação CSV para abrir os valores numa folha de cálculo ou integrá-los nas suas análises." },
+      { q: "Quantas horas cobre a previsão horária?", a: "Cobre as próximas 48 horas em passos de uma hora, com temperatura, sensação térmica, probabilidade e quantidade de chuva, vento, rajadas, pressão, humidade, nuvens, visibilidade e índice UV para cada hora." },
+      { q: "Posso exportar os dados horários?", a: "Sim. A tabela horária completa exporta-se em CSV, JSON, XML ou PDF, para abrir os valores numa folha de cálculo, integrá-los nas suas análises ou imprimi-los." },
       { q: "Com que frequência é atualizada?", a: "Atualiza-se automaticamente a partir da última execução do modelo meteorológico numérico via Open-Meteo para a sua localização exata." },
     ],
     longrange: [
@@ -3426,8 +3426,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Waar komen de gegevens vandaan?", a: "De historische waarden worden geleverd via het heranalysearchief van Open-Meteo voor jouw exacte locatie." },
     ],
     hourly: [
-      { q: "Hoeveel uur beslaat de uurverwachting?", a: "Ze beslaat de komende 48 uur in stappen van een uur, met temperatuur, gevoelstemperatuur, regenkans en -hoeveelheid, wind, windstoten en richting voor elk uur." },
-      { q: "Kan ik de uurgegevens exporteren?", a: "Ja. De volledige uurtabel bevat een CSV-export om de waarden in een spreadsheet te openen of in je eigen analyses te verwerken." },
+      { q: "Hoeveel uur beslaat de uurverwachting?", a: "Ze beslaat de komende 48 uur in stappen van een uur, met temperatuur, gevoelstemperatuur, regenkans en -hoeveelheid, wind, vlagen, luchtdruk, vochtigheid, bewolking, zicht en de UV-index voor elk uur." },
+      { q: "Kan ik de uurgegevens exporteren?", a: "Ja. De volledige uurtabel exporteer je als CSV, JSON, XML of PDF, om de waarden in een spreadsheet te openen, in je eigen analyses te verwerken of af te drukken." },
       { q: "Hoe vaak wordt ze bijgewerkt?", a: "Ze werkt automatisch bij vanuit de nieuwste numerieke weermodelrun via Open-Meteo voor jouw exacte locatie." },
     ],
     longrange: [
@@ -3489,8 +3489,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Skąd pochodzą dane?", a: "Wartości historyczne pochodzą z archiwum reanalizy Open-Meteo dla twojej dokładnej lokalizacji." },
     ],
     hourly: [
-      { q: "Ile godzin obejmuje prognoza godzinowa?", a: "Obejmuje najbliższe 48 godzin w krokach jednogodzinnych, z temperaturą, temperaturą odczuwalną, prawdopodobieństwem i ilością deszczu, wiatrem, porywami i kierunkiem dla każdej godziny." },
-      { q: "Czy mogę wyeksportować dane godzinowe?", a: "Tak. Pełna tabela godzinowa zawiera eksport CSV, aby otworzyć wartości w arkuszu kalkulacyjnym lub włączyć je do własnych analiz." },
+      { q: "Ile godzin obejmuje prognoza godzinowa?", a: "Obejmuje najbliższe 48 godzin w krokach jednogodzinnych, z temperaturą, temperaturą odczuwalną, prawdopodobieństwem i ilością deszczu, wiatrem, porywami, ciśnieniem, wilgotnością, zachmurzeniem, widocznością i indeksem UV dla każdej godziny." },
+      { q: "Czy mogę wyeksportować dane godzinowe?", a: "Tak. Pełną tabelę godzinową można wyeksportować jako CSV, JSON, XML lub PDF – aby otworzyć wartości w arkuszu kalkulacyjnym, włączyć je do własnych analiz lub wydrukować." },
       { q: "Jak często jest aktualizowana?", a: "Aktualizuje się automatycznie z najnowszego przebiegu numerycznego modelu pogody przez Open-Meteo dla twojej dokładnej lokalizacji." },
     ],
     longrange: [
@@ -3552,8 +3552,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Откуда берутся данные?", a: "Исторические значения предоставляются через архив реанализа Open-Meteo для вашего точного местоположения." },
     ],
     hourly: [
-      { q: "Сколько часов охватывает почасовой прогноз?", a: "Он охватывает ближайшие 48 часов с шагом в один час, с температурой, ощущаемой температурой, вероятностью и количеством дождя, ветром, порывами и направлением для каждого часа." },
-      { q: "Могу ли я экспортировать почасовые данные?", a: "Да. Полная почасовая таблица включает экспорт CSV, чтобы открыть значения в таблице или включить их в собственный анализ." },
+      { q: "Сколько часов охватывает почасовой прогноз?", a: "Он охватывает ближайшие 48 часов с шагом в один час, с температурой, ощущаемой температурой, вероятностью и количеством дождя, ветром, порывами, давлением, влажностью, облачностью, видимостью и УФ-индексом для каждого часа." },
+      { q: "Могу ли я экспортировать почасовые данные?", a: "Да. Полную почасовую таблицу можно экспортировать в CSV, JSON, XML или PDF — чтобы открыть значения в табличном редакторе, включить их в собственный анализ или распечатать." },
       { q: "Как часто она обновляется?", a: "Она обновляется автоматически по последнему прогону численной модели погоды через Open-Meteo для вашего точного местоположения." },
     ],
     longrange: [
@@ -3615,8 +3615,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Звідки беруться дані?", a: "Історичні значення надаються через архів реаналізу Open-Meteo для вашого точного розташування." },
     ],
     hourly: [
-      { q: "Скільки годин охоплює погодинний прогноз?", a: "Він охоплює найближчі 48 годин із кроком в одну годину, з температурою, відчутною температурою, імовірністю та кількістю дощу, вітром, поривами й напрямком для кожної години." },
-      { q: "Чи можу я експортувати погодинні дані?", a: "Так. Повна погодинна таблиця містить експорт CSV, щоб відкрити значення в таблиці або включити їх до власного аналізу." },
+      { q: "Скільки годин охоплює погодинний прогноз?", a: "Він охоплює найближчі 48 годин із кроком в одну годину, з температурою, відчутною температурою, імовірністю та кількістю дощу, вітром, поривами, тиском, вологістю, хмарністю, видимістю та УФ-індексом для кожної години." },
+      { q: "Чи можу я експортувати погодинні дані?", a: "Так. Повну погодинну таблицю можна експортувати в CSV, JSON, XML або PDF — щоб відкрити значення в табличному редакторі, включити їх до власного аналізу або роздрукувати." },
       { q: "Як часто вона оновлюється?", a: "Вона оновлюється автоматично за останнім прогоном чисельної моделі погоди через Open-Meteo для вашого точного розташування." },
     ],
     longrange: [
@@ -3678,8 +3678,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "De unde provin datele?", a: "Valorile istorice sunt furnizate prin arhiva de reanaliză Open-Meteo pentru locația ta exactă." },
     ],
     hourly: [
-      { q: "Câte ore acoperă prognoza orară?", a: "Acoperă următoarele 48 de ore în pași de o oră, cu temperatură, temperatură resimțită, probabilitatea și cantitatea de ploaie, vânt, rafale și direcție pentru fiecare oră." },
-      { q: "Pot exporta datele orare?", a: "Da. Tabelul orar complet include un export CSV pentru a deschide valorile într-o foaie de calcul sau a le integra în propriile analize." },
+      { q: "Câte ore acoperă prognoza orară?", a: "Acoperă următoarele 48 de ore în pași de o oră, cu temperatură, temperatură resimțită, probabilitatea și cantitatea de ploaie, vânt, rafale, presiune, umiditate, nori, vizibilitate și indice UV pentru fiecare oră." },
+      { q: "Pot exporta datele orare?", a: "Da. Tabelul orar complet se exportă ca CSV, JSON, XML sau PDF, pentru a deschide valorile într-o foaie de calcul, a le integra în propriile analize sau a le tipări." },
       { q: "Cât de des se actualizează?", a: "Se actualizează automat din cea mai recentă rulare a modelului meteo numeric prin Open-Meteo pentru locația ta exactă." },
     ],
     longrange: [
@@ -3741,8 +3741,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Var kommer data ifrån?", a: "De historiska värdena tillhandahålls via Open-Meteos reanalysarkiv för din exakta plats." },
     ],
     hourly: [
-      { q: "Hur många timmar täcker timprognosen?", a: "Den täcker de kommande 48 timmarna i steg om en timme, med temperatur, känns-som, regnsannolikhet och -mängd, vind, byar och riktning för varje timme." },
-      { q: "Kan jag exportera timdata?", a: "Ja. Den fullständiga timtabellen innehåller en CSV-export för att öppna värdena i ett kalkylark eller mata in dem i dina egna analyser." },
+      { q: "Hur många timmar täcker timprognosen?", a: "Den täcker de kommande 48 timmarna i steg om en timme, med temperatur, känns-som, regnsannolikhet och -mängd, vind, vindbyar, lufttryck, luftfuktighet, moln, sikt och UV-index för varje timme." },
+      { q: "Kan jag exportera timdata?", a: "Ja. Hela timtabellen kan exporteras som CSV, JSON, XML eller PDF, så att du kan öppna värdena i ett kalkylark, mata in dem i dina egna analyser eller skriva ut dem." },
       { q: "Hur ofta uppdateras den?", a: "Den uppdateras automatiskt från den senaste numeriska vädermodellkörningen via Open-Meteo för din exakta plats." },
     ],
     longrange: [
@@ -3804,8 +3804,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Από πού προέρχονται τα δεδομένα;", a: "Οι ιστορικές τιμές παρέχονται μέσω του αρχείου επανανάλυσης του Open-Meteo για την ακριβή σας τοποθεσία." },
     ],
     hourly: [
-      { q: "Πόσες ώρες καλύπτει η ωριαία πρόγνωση;", a: "Καλύπτει τις επόμενες 48 ώρες σε βήματα μίας ώρας, με θερμοκρασία, αισθητή θερμοκρασία, πιθανότητα και ποσότητα βροχής, άνεμο, ριπές και διεύθυνση για κάθε ώρα." },
-      { q: "Μπορώ να εξαγάγω τα ωριαία δεδομένα;", a: "Ναι. Ο πλήρης ωριαίος πίνακας περιλαμβάνει εξαγωγή CSV για να ανοίξετε τις τιμές σε υπολογιστικό φύλλο ή να τις εντάξετε στις δικές σας αναλύσεις." },
+      { q: "Πόσες ώρες καλύπτει η ωριαία πρόγνωση;", a: "Καλύπτει τις επόμενες 48 ώρες σε βήματα μίας ώρας, με θερμοκρασία, αισθητή θερμοκρασία, πιθανότητα και ποσότητα βροχής, άνεμο, ριπές, πίεση, υγρασία, νέφωση, ορατότητα και δείκτη UV για κάθε ώρα." },
+      { q: "Μπορώ να εξαγάγω τα ωριαία δεδομένα;", a: "Ναι. Ο πλήρης ωριαίος πίνακας εξάγεται σε CSV, JSON, XML ή PDF, ώστε να ανοίξετε τις τιμές σε υπολογιστικό φύλλο, να τις εντάξετε στις δικές σας αναλύσεις ή να τις εκτυπώσετε." },
       { q: "Πόσο συχνά ενημερώνεται;", a: "Ενημερώνεται αυτόματα από την πιο πρόσφατη εκτέλεση του αριθμητικού μοντέλου καιρού μέσω Open-Meteo για την ακριβή σας τοποθεσία." },
     ],
     longrange: [
@@ -3867,8 +3867,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Odkiaľ pochádzajú údaje?", a: "Historické hodnoty sa poskytujú cez reanalyzačný archív Open-Meteo pre vašu presnú polohu." },
     ],
     hourly: [
-      { q: "Koľko hodín pokrýva hodinová predpoveď?", a: "Pokrýva najbližších 48 hodín v hodinových krokoch, s teplotou, pocitovou teplotou, pravdepodobnosťou a množstvom dažďa, vetrom, nárazmi a smerom pre každú hodinu." },
-      { q: "Môžem exportovať hodinové údaje?", a: "Áno. Úplná hodinová tabuľka obsahuje export CSV, aby ste hodnoty otvorili v tabuľkovom procesore alebo ich zapojili do vlastných analýz." },
+      { q: "Koľko hodín pokrýva hodinová predpoveď?", a: "Pokrýva najbližších 48 hodín v hodinových krokoch, s teplotou, pocitovou teplotou, pravdepodobnosťou a množstvom dažďa, vetrom, nárazmi, tlakom, vlhkosťou, oblačnosťou, dohľadnosťou a UV indexom pre každú hodinu." },
+      { q: "Môžem exportovať hodinové údaje?", a: "Áno. Úplnú hodinovú tabuľku možno exportovať do CSV, JSON, XML alebo PDF – hodnoty tak otvoríte v tabuľkovom procesore, zapojíte do vlastných analýz alebo vytlačíte." },
       { q: "Ako často sa aktualizuje?", a: "Aktualizuje sa automaticky z najnovšieho behu numerického modelu počasia cez Open-Meteo pre vašu presnú polohu." },
     ],
     longrange: [
@@ -3930,8 +3930,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Odkud data pocházejí?", a: "Historické hodnoty se poskytují přes reanalyzační archiv Open-Meteo pro vaši přesnou polohu." },
     ],
     hourly: [
-      { q: "Kolik hodin pokrývá hodinová předpověď?", a: "Pokrývá nejbližších 48 hodin v hodinových krocích, s teplotou, pocitovou teplotou, pravděpodobností a množstvím deště, větrem, nárazy a směrem pro každou hodinu." },
-      { q: "Mohu exportovat hodinová data?", a: "Ano. Úplná hodinová tabulka obsahuje export CSV, abyste hodnoty otevřeli v tabulkovém procesoru nebo je zapojili do vlastních analýz." },
+      { q: "Kolik hodin pokrývá hodinová předpověď?", a: "Pokrývá nejbližších 48 hodin v hodinových krocích, s teplotou, pocitovou teplotou, pravděpodobností a množstvím deště, větrem, nárazy, tlakem, vlhkostí, oblačností, dohledností a UV indexem pro každou hodinu." },
+      { q: "Mohu exportovat hodinová data?", a: "Ano. Úplnou hodinovou tabulku lze exportovat do CSV, JSON, XML nebo PDF – hodnoty tak otevřete v tabulkovém procesoru, zapojíte do vlastních analýz nebo vytisknete." },
       { q: "Jak často se aktualizuje?", a: "Aktualizuje se automaticky z nejnovějšího běhu numerického modelu počasí přes Open-Meteo pro vaši přesnou polohu." },
     ],
     longrange: [
@@ -3993,8 +3993,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Hvor kommer data fra?", a: "De historiske værdier leveres via Open-Meteos reanalysearkiv for din nøjagtige placering." },
     ],
     hourly: [
-      { q: "Hvor mange timer dækker timeprognosen?", a: "Den dækker de kommende 48 timer i trin på en time, med temperatur, følt temperatur, regnsandsynlighed og -mængde, vind, vindstød og retning for hver time." },
-      { q: "Kan jeg eksportere timedata?", a: "Ja. Den fuldstændige timetabel indeholder en CSV-eksport, så du kan åbne værdierne i et regneark eller føre dem ind i dine egne analyser." },
+      { q: "Hvor mange timer dækker timeprognosen?", a: "Den dækker de kommende 48 timer i trin på en time, med temperatur, følt temperatur, regnsandsynlighed og -mængde, vind, vindstød, lufttryk, luftfugtighed, skydække, sigtbarhed og UV-indeks for hver time." },
+      { q: "Kan jeg eksportere timedata?", a: "Ja. Hele timetabellen kan eksporteres som CSV, JSON, XML eller PDF, så du kan åbne værdierne i et regneark, føre dem ind i dine egne analyser eller printe dem." },
       { q: "Hvor ofte opdateres den?", a: "Den opdateres automatisk fra den nyeste numeriske vejrmodelkørsel via Open-Meteo for din nøjagtige placering." },
     ],
     longrange: [
@@ -4056,8 +4056,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Hvor kommer dataene fra?", a: "De historiske verdiene leveres via Open-Meteos reanalysearkiv for din nøyaktige plassering." },
     ],
     hourly: [
-      { q: "Hvor mange timer dekker timeprognosen?", a: "Den dekker de kommende 48 timene i steg på én time, med temperatur, følt temperatur, regnsannsynlighet og -mengde, vind, vindkast og retning for hver time." },
-      { q: "Kan jeg eksportere timedata?", a: "Ja. Den fullstendige timetabellen inneholder en CSV-eksport, så du kan åpne verdiene i et regneark eller føre dem inn i dine egne analyser." },
+      { q: "Hvor mange timer dekker timeprognosen?", a: "Den dekker de kommende 48 timene i steg på én time, med temperatur, følt temperatur, regnsannsynlighet og -mengde, vind, vindkast, lufttrykk, luftfuktighet, skyer, sikt og UV-indeks for hver time." },
+      { q: "Kan jeg eksportere timedata?", a: "Ja. Hele timetabellen kan eksporteres som CSV, JSON, XML eller PDF, så du kan åpne verdiene i et regneark, føre dem inn i dine egne analyser eller skrive dem ut." },
       { q: "Hvor ofte oppdateres den?", a: "Den oppdateres automatisk fra den nyeste numeriske værmodellkjøringen via Open-Meteo for din nøyaktige plassering." },
     ],
     longrange: [
@@ -4119,8 +4119,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Mistä tiedot ovat peräisin?", a: "Historialliset arvot toimitetaan Open-Meteon uusinta-analyysiarkiston kautta tarkalle sijainnillesi." },
     ],
     hourly: [
-      { q: "Kuinka monta tuntia tuntiennuste kattaa?", a: "Se kattaa seuraavat 48 tuntia tunnin askelin, sisältäen lämpötilan, tuntuvan lämpötilan, sateen todennäköisyyden ja määrän, tuulen, puuskat ja suunnan kullekin tunnille." },
-      { q: "Voinko viedä tuntidatan?", a: "Kyllä. Täydellinen tuntitaulukko sisältää CSV-viennin, jotta voit avata arvot taulukkolaskennassa tai syöttää ne omiin analyyseihisi." },
+      { q: "Kuinka monta tuntia tuntiennuste kattaa?", a: "Se kattaa seuraavat 48 tuntia tunnin askelin, sisältäen lämpötilan, tuntuvan lämpötilan, sateen todennäköisyyden ja määrän, tuulen, puuskat, ilmanpaineen, kosteuden, pilvisyyden, näkyvyyden ja UV-indeksin kullekin tunnille." },
+      { q: "Voinko viedä tuntidatan?", a: "Kyllä. Koko tuntitaulukon voi viedä CSV-, JSON-, XML- tai PDF-muotoon, joten voit avata arvot taulukkolaskennassa, syöttää ne omiin analyyseihisi tai tulostaa ne." },
       { q: "Kuinka usein se päivittyy?", a: "Se päivittyy automaattisesti uusimmasta numeerisesta säämalliajosta Open-Meteon kautta tarkalle sijainnillesi." },
     ],
     longrange: [
@@ -4182,8 +4182,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Honnan származnak az adatok?", a: "A történeti értékeket az Open-Meteo reanalízis-archívuma szolgáltatja a pontos helyedhez." },
     ],
     hourly: [
-      { q: "Hány órát fed le az óránkénti előrejelzés?", a: "A következő 48 órát fedi le egyórás lépésekben, hőmérséklettel, hőérzettel, esővalószínűséggel és -mennyiséggel, széllel, széllökésekkel és iránnyal minden órára." },
-      { q: "Exportálhatom az óránkénti adatokat?", a: "Igen. A teljes óránkénti táblázat CSV-exportot tartalmaz, hogy megnyisd az értékeket táblázatkezelőben, vagy beépítsd a saját elemzéseidbe." },
+      { q: "Hány órát fed le az óránkénti előrejelzés?", a: "A következő 48 órát fedi le egyórás lépésekben, hőmérséklettel, hőérzettel, esővalószínűséggel és -mennyiséggel, széllel, széllökésekkel, légnyomással, páratartalommal, felhőzettel, látótávolsággal és UV-indexszel minden órára." },
+      { q: "Exportálhatom az óránkénti adatokat?", a: "Igen. A teljes óránkénti táblázat CSV-, JSON-, XML- vagy PDF-formátumban exportálható, így megnyithatod az értékeket táblázatkezelőben, beépítheted a saját elemzéseidbe vagy kinyomtathatod." },
       { q: "Milyen gyakran frissül?", a: "Automatikusan frissül a legfrissebb numerikus időjárási modellfutásból az Open-Meteón keresztül a pontos helyedhez." },
     ],
     longrange: [
@@ -4245,8 +4245,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Откъде идват данните?", a: "Историческите стойности се предоставят чрез архива за реанализ на Open-Meteo за точното ви местоположение." },
     ],
     hourly: [
-      { q: "Колко часа обхваща часовата прогноза?", a: "Обхваща следващите 48 часа на стъпки от един час, с температура, усетена температура, вероятност и количество на дъжда, вятър, пориви и посока за всеки час." },
-      { q: "Мога ли да експортирам часовите данни?", a: "Да. Пълната часова таблица включва CSV експорт, за да отворите стойностите в електронна таблица или да ги включите в собствените си анализи." },
+      { q: "Колко часа обхваща часовата прогноза?", a: "Обхваща следващите 48 часа на стъпки от един час, с температура, усетена температура, вероятност и количество на дъжда, вятър, пориви, налягане, влажност, облачност, видимост и UV индекс за всеки час." },
+      { q: "Мога ли да експортирам часовите данни?", a: "Да. Пълната часова таблица се експортира като CSV, JSON, XML или PDF, за да отворите стойностите в електронна таблица, да ги включите в собствените си анализи или да ги отпечатате." },
       { q: "Колко често се обновява?", a: "Обновява се автоматично от най-новото изпълнение на числен метеорологичен модел през Open-Meteo за точното ви местоположение." },
     ],
     longrange: [
@@ -4308,8 +4308,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Odakle dolaze podaci?", a: "Povijesne vrijednosti pružaju se putem arhive reanalize Open-Meteo za vašu točnu lokaciju." },
     ],
     hourly: [
-      { q: "Koliko sati pokriva satna prognoza?", a: "Pokriva idućih 48 sati u koracima od jednog sata, s temperaturom, osjetnom temperaturom, vjerojatnošću i količinom kiše, vjetrom, udarima i smjerom za svaki sat." },
-      { q: "Mogu li izvesti satne podatke?", a: "Da. Potpuna satna tablica uključuje CSV izvoz, da vrijednosti otvorite u proračunskoj tablici ili ih uključite u vlastite analize." },
+      { q: "Koliko sati pokriva satna prognoza?", a: "Pokriva idućih 48 sati u koracima od jednog sata, s temperaturom, osjetnom temperaturom, vjerojatnošću i količinom kiše, vjetrom, udarima, tlakom, vlažnošću, naoblakom, vidljivošću i UV indeksom za svaki sat." },
+      { q: "Mogu li izvesti satne podatke?", a: "Da. Cijelu satnu tablicu možete izvesti u CSV, JSON, XML ili PDF – vrijednosti tako otvorite u proračunskoj tablici, uključite u vlastite analize ili ispišete." },
       { q: "Koliko se često ažurira?", a: "Ažurira se automatski iz najnovijeg izvođenja numeričkog vremenskog modela putem Open-Meteo za vašu točnu lokaciju." },
     ],
     longrange: [
@@ -4371,8 +4371,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Od kod prihajajo podatki?", a: "Zgodovinske vrednosti so na voljo prek arhiva ponovne analize Open-Meteo za vašo natančno lokacijo." },
     ],
     hourly: [
-      { q: "Koliko ur pokriva urna napoved?", a: "Pokriva naslednjih 48 ur v korakih po eno uro, s temperaturo, občuteno temperaturo, verjetnostjo in količino dežja, vetrom, sunki in smerjo za vsako uro." },
-      { q: "Ali lahko izvozim urne podatke?", a: "Da. Popolna urna tabela vključuje izvoz CSV, da vrednosti odprete v preglednici ali jih vključite v lastne analize." },
+      { q: "Koliko ur pokriva urna napoved?", a: "Pokriva naslednjih 48 ur v korakih po eno uro, s temperaturo, občuteno temperaturo, verjetnostjo in količino dežja, vetrom, sunki, tlakom, vlažnostjo, oblačnostjo, vidnostjo in UV indeksom za vsako uro." },
+      { q: "Ali lahko izvozim urne podatke?", a: "Da. Celotno urno tabelo lahko izvozite v CSV, JSON, XML ali PDF – vrednosti tako odprete v preglednici, jih vključite v lastne analize ali natisnete." },
       { q: "Kako pogosto se posodablja?", a: "Samodejno se posodablja iz najnovejšega zagona numeričnega vremenskega modela prek Open-Meteo za vašo natančno lokacijo." },
     ],
     longrange: [
@@ -4434,8 +4434,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Kust andmed pärinevad?", a: "Ajaloolised väärtused pakutakse Open-Meteo taasanalüüsi arhiivi kaudu teie täpse asukoha jaoks." },
     ],
     hourly: [
-      { q: "Mitu tundi hõlmab tunniprognoos?", a: "See hõlmab järgmisi 48 tundi ühetunniste sammudega, temperatuuri, tajutava temperatuuri, vihma tõenäosuse ja koguse, tuule, puhangute ja suunaga iga tunni kohta." },
-      { q: "Kas ma saan tunniandmeid eksportida?", a: "Jah. Täielik tunnitabel sisaldab CSV-eksporti, et avada väärtused arvutustabelis või lisada need oma analüüsidesse." },
+      { q: "Mitu tundi hõlmab tunniprognoos?", a: "See hõlmab järgmisi 48 tundi ühetunniste sammudega, temperatuuri, tajutava temperatuuri, vihma tõenäosuse ja koguse, tuule, puhangute, rõhu, niiskuse, pilvisuse, nähtavuse ja UV-indeksiga iga tunni kohta." },
+      { q: "Kas ma saan tunniandmeid eksportida?", a: "Jah. Kogu tunnitabeli saab eksportida CSV-, JSON-, XML- või PDF-failina, et avada väärtused arvutustabelis, lisada need oma analüüsidesse või välja printida." },
       { q: "Kui sageli seda uuendatakse?", a: "See uueneb automaatselt uusimast numbrilise ilmamudeli jooksust Open-Meteo kaudu teie täpse asukoha jaoks." },
     ],
     longrange: [
@@ -4497,8 +4497,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "No kurienes nāk dati?", a: "Vēsturiskās vērtības tiek nodrošinātas, izmantojot Open-Meteo atkārtotas analīzes arhīvu jūsu precīzajai atrašanās vietai." },
     ],
     hourly: [
-      { q: "Cik stundu aptver stundu prognoze?", a: "Tā aptver nākamās 48 stundas ar vienas stundas soli, ar temperatūru, sajusto temperatūru, lietus varbūtību un daudzumu, vēju, brāzmām un virzienu katrai stundai." },
-      { q: "Vai es varu eksportēt stundu datus?", a: "Jā. Pilnā stundu tabula ietver CSV eksportu, lai atvērtu vērtības izklājlapā vai iekļautu tās savās analīzēs." },
+      { q: "Cik stundu aptver stundu prognoze?", a: "Tā aptver nākamās 48 stundas ar vienas stundas soli, ar temperatūru, sajusto temperatūru, lietus varbūtību un daudzumu, vēju, brāzmām, spiedienu, mitrumu, mākoņainumu, redzamību un UV indeksu katrai stundai." },
+      { q: "Vai es varu eksportēt stundu datus?", a: "Jā. Pilno stundu tabulu var eksportēt CSV, JSON, XML vai PDF formātā, lai atvērtu vērtības izklājlapā, iekļautu tās savās analīzēs vai izdrukātu." },
       { q: "Cik bieži tā tiek atjaunināta?", a: "Tā tiek atjaunināta automātiski no jaunākā skaitliskā laika modeļa palaidiena, izmantojot Open-Meteo, jūsu precīzajai atrašanās vietai." },
     ],
     longrange: [
@@ -4560,8 +4560,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Iš kur gaunami duomenys?", a: "Istorinės vertės teikiamos per Open-Meteo pakartotinės analizės archyvą jūsų tiksliai vietai." },
     ],
     hourly: [
-      { q: "Kiek valandų apima valandinė prognozė?", a: "Ji apima artimiausias 48 valandas vienos valandos žingsniais, su temperatūra, juntamąja temperatūra, lietaus tikimybe ir kiekiu, vėju, gūsiais ir kryptimi kiekvienai valandai." },
-      { q: "Ar galiu eksportuoti valandinius duomenis?", a: "Taip. Pilna valandinė lentelė apima CSV eksportą, kad atvertumėte vertes skaičiuoklėje ar įtrauktumėte jas į savo analizes." },
+      { q: "Kiek valandų apima valandinė prognozė?", a: "Ji apima artimiausias 48 valandas vienos valandos žingsniais, su temperatūra, juntamąja temperatūra, lietaus tikimybe ir kiekiu, vėju, gūsiais, slėgiu, drėgme, debesuotumu, matomumu ir UV indeksu kiekvienai valandai." },
+      { q: "Ar galiu eksportuoti valandinius duomenis?", a: "Taip. Visą valandinę lentelę galima eksportuoti CSV, JSON, XML ar PDF formatu, kad atvertumėte vertes skaičiuoklėje, įtrauktumėte jas į savo analizes arba atsispausdintumėte." },
       { q: "Kaip dažnai ji atnaujinama?", a: "Ji atnaujinama automatiškai iš naujausio skaitinio orų modelio paleidimo per Open-Meteo jūsų tiksliai vietai." },
     ],
     longrange: [
@@ -4623,8 +4623,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "D'on provenen les dades?", a: "Els valors històrics es proporcionen mitjançant l'arxiu de reanàlisi d'Open-Meteo per a la teva ubicació exacta." },
     ],
     hourly: [
-      { q: "Quantes hores cobreix la previsió horària?", a: "Cobreix les properes 48 hores en passos d'una hora, amb temperatura, sensació tèrmica, probabilitat i quantitat de pluja, vent, ratxes i direcció per a cada hora." },
-      { q: "Puc exportar les dades horàries?", a: "Sí. La taula horària completa inclou una exportació CSV per obrir els valors en un full de càlcul o incorporar-los a les teves anàlisis." },
+      { q: "Quantes hores cobreix la previsió horària?", a: "Cobreix les properes 48 hores en passos d'una hora, amb temperatura, sensació tèrmica, probabilitat i quantitat de pluja, vent, ratxes, pressió, humitat, nuvolositat, visibilitat i índex UV per a cada hora." },
+      { q: "Puc exportar les dades horàries?", a: "Sí. La taula horària completa s'exporta en CSV, JSON, XML o PDF, per obrir els valors en un full de càlcul, incorporar-los a les teves anàlisis o imprimir-los." },
       { q: "Amb quina freqüència s'actualitza?", a: "S'actualitza automàticament a partir de l'última execució del model meteorològic numèric mitjançant Open-Meteo per a la teva ubicació exacta." },
     ],
     longrange: [
@@ -4686,8 +4686,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Hvaðan koma gögnin?", a: "Söguleg gildi eru veitt gegnum endurgreiningarskjalasafn Open-Meteo fyrir nákvæma staðsetningu þína." },
     ],
     hourly: [
-      { q: "Hversu margar klukkustundir nær klukkustundaspáin yfir?", a: "Hún nær yfir næstu 48 klukkustundir í eins klukkustundar skrefum, með hita, upplifuðum hita, rigningarlíkum og magni, vindi, hviðum og stefnu fyrir hverja klukkustund." },
-      { q: "Get ég flutt út klukkustundagögnin?", a: "Já. Heildstæða klukkustundataflan inniheldur CSV-útflutning til að opna gildin í töflureikni eða fella þau inn í eigin greiningar." },
+      { q: "Hversu margar klukkustundir nær klukkustundaspáin yfir?", a: "Hún nær yfir næstu 48 klukkustundir í eins klukkustundar skrefum, með hita, upplifuðum hita, rigningarlíkum og magni, vindi, hviðum, þrýstingi, raka, skýjum, skyggni og UV-stuðli fyrir hverja klukkustund." },
+      { q: "Get ég flutt út klukkustundagögnin?", a: "Já. Heildstæðu klukkustundatöfluna má flytja út sem CSV, JSON, XML eða PDF, til að opna gildin í töflureikni, fella þau inn í eigin greiningar eða prenta þau." },
       { q: "Hversu oft er hún uppfærð?", a: "Hún uppfærist sjálfkrafa úr nýjustu keyrslu tölulegs veðurlíkans gegnum Open-Meteo fyrir nákvæma staðsetningu þína." },
     ],
     longrange: [
@@ -4749,8 +4749,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Veriler nereden gelir?", a: "Geçmiş değerler, tam konumunuz için Open-Meteo yeniden analiz arşivi aracılığıyla sağlanır." },
     ],
     hourly: [
-      { q: "Saatlik tahmin kaç saati kapsar?", a: "Önümüzdeki 48 saati bir saatlik adımlarla kapsar; her saat için sıcaklık, hissedilen sıcaklık, yağmur olasılığı ve miktarı, rüzgâr, hamleler ve yön içerir." },
-      { q: "Saatlik verileri dışa aktarabilir miyim?", a: "Evet. Tam saatlik tablo, değerleri bir elektronik tabloda açmanız veya kendi analizlerinize eklemeniz için bir CSV dışa aktarımı içerir." },
+      { q: "Saatlik tahmin kaç saati kapsar?", a: "Önümüzdeki 48 saati bir saatlik adımlarla kapsar; her saat için sıcaklık, hissedilen sıcaklık, yağmur olasılığı ve miktarı, rüzgâr, hamleler, hava basıncı, nem, bulut, görüş mesafesi ve UV indeksi içerir." },
+      { q: "Saatlik verileri dışa aktarabilir miyim?", a: "Evet. Tam saatlik tablo CSV, JSON, XML veya PDF olarak dışa aktarılır; değerleri bir elektronik tabloda açabilir, kendi analizlerinize ekleyebilir veya yazdırabilirsiniz." },
       { q: "Ne sıklıkla güncellenir?", a: "Tam konumunuz için Open-Meteo aracılığıyla en son sayısal hava modeli çalıştırmasından otomatik olarak güncellenir." },
     ],
     longrange: [
@@ -4812,8 +4812,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Dữ liệu đến từ đâu?", a: "Các giá trị lịch sử được cung cấp qua kho lưu trữ tái phân tích của Open-Meteo cho vị trí chính xác của bạn." },
     ],
     hourly: [
-      { q: "Dự báo theo giờ bao trùm bao nhiêu giờ?", a: "Nó bao trùm 48 giờ tới theo bước một giờ, với nhiệt độ, cảm giác, xác suất và lượng mưa, gió, giật và hướng cho mỗi giờ." },
-      { q: "Tôi có thể xuất dữ liệu theo giờ không?", a: "Có. Bảng theo giờ đầy đủ bao gồm xuất CSV để mở các giá trị trong bảng tính hoặc đưa vào phân tích riêng của bạn." },
+      { q: "Dự báo theo giờ bao trùm bao nhiêu giờ?", a: "Nó bao trùm 48 giờ tới theo bước một giờ, với nhiệt độ, nhiệt độ cảm nhận, xác suất và lượng mưa, gió, gió giật, áp suất, độ ẩm, mây, tầm nhìn và chỉ số UV cho mỗi giờ." },
+      { q: "Tôi có thể xuất dữ liệu theo giờ không?", a: "Có. Bảng theo giờ đầy đủ có thể xuất ra CSV, JSON, XML hoặc PDF, để bạn mở các giá trị trong bảng tính, đưa vào phân tích riêng hoặc in ra." },
       { q: "Nó cập nhật bao lâu một lần?", a: "Nó tự động cập nhật từ lần chạy mô hình thời tiết số mới nhất qua Open-Meteo cho vị trí chính xác của bạn." },
     ],
     longrange: [
@@ -4875,8 +4875,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "データはどこから来ますか？", a: "履歴の値は、現在地について Open-Meteo の再解析アーカイブ経由で提供されます。" },
     ],
     hourly: [
-      { q: "毎時予報は何時間をカバーしますか？", a: "今後 48 時間を 1 時間刻みでカバーし、各時間の気温・体感温度・降水確率と量・風・突風・風向を含みます。" },
-      { q: "毎時データをエクスポートできますか？", a: "はい。完全な毎時の表には CSV エクスポートが含まれ、値を表計算ソフトで開いたり、自分の分析に取り込んだりできます。" },
+      { q: "毎時予報は何時間をカバーしますか？", a: "今後 48 時間を 1 時間刻みでカバーし、各時間の気温・体感温度・降水確率と量・風・突風・気圧・湿度・雲量・視程・UV指数を含みます。" },
+      { q: "毎時データをエクスポートできますか？", a: "はい。完全な毎時の表は CSV・JSON・XML・PDF でエクスポートでき、値を表計算ソフトで開いたり、自分の分析に取り込んだり、印刷したりできます。" },
       { q: "どのくらいの頻度で更新されますか？", a: "現在地について、Open-Meteo 経由の最新の数値気象モデル実行から自動的に更新されます。" },
     ],
     longrange: [
@@ -4938,8 +4938,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "数据来自哪里？", a: "历史数值通过 Open-Meteo 的再分析存档，针对你的精确位置提供。" },
     ],
     hourly: [
-      { q: "逐时预报涵盖多少小时？", a: "涵盖未来 48 小时，以一小时为步长，每小时包含气温、体感温度、降雨概率与雨量、风、阵风和风向。" },
-      { q: "我可以导出逐时数据吗？", a: "可以。完整的逐时表格包含 CSV 导出，可在电子表格中打开数值，或纳入你自己的分析。" },
+      { q: "逐时预报涵盖多少小时？", a: "涵盖未来 48 小时，以一小时为步长，每小时包含气温、体感温度、降雨概率与雨量、风、阵风、气压、湿度、云量、能见度和紫外线指数。" },
+      { q: "我可以导出逐时数据吗？", a: "可以。完整的逐时表格可导出为 CSV、JSON、XML 或 PDF，便于在电子表格中打开数值、纳入你自己的分析或打印出来。" },
       { q: "多久更新一次？", a: "针对你的精确位置，从通过 Open-Meteo 的最新数值天气模式运行自动更新。" },
     ],
     longrange: [
@@ -5001,8 +5001,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "데이터는 어디에서 오나요?", a: "과거 값은 정확한 위치에 대해 Open-Meteo의 재분석 아카이브를 통해 제공됩니다." },
     ],
     hourly: [
-      { q: "시간별 예보는 몇 시간을 다루나요?", a: "앞으로 48시간을 1시간 단위로 다루며, 각 시간에 대해 기온, 체감 온도, 강수 확률과 양, 바람, 돌풍, 풍향을 포함합니다." },
-      { q: "시간별 데이터를 내보낼 수 있나요?", a: "네. 전체 시간별 표에는 CSV 내보내기가 포함되어, 값을 스프레드시트에서 열거나 자신의 분석에 넣을 수 있습니다." },
+      { q: "시간별 예보는 몇 시간을 다루나요?", a: "앞으로 48시간을 1시간 단위로 다루며, 각 시간에 대해 기온, 체감온도, 강수 확률과 양, 바람, 돌풍, 기압, 습도, 구름량, 가시거리, 자외선 지수를 포함합니다." },
+      { q: "시간별 데이터를 내보낼 수 있나요?", a: "네. 전체 시간별 표를 CSV, JSON, XML 또는 PDF로 내보낼 수 있어, 값을 스프레드시트에서 열거나 자신의 분석에 넣거나 인쇄할 수 있습니다." },
       { q: "얼마나 자주 갱신되나요?", a: "정확한 위치에 대해 Open-Meteo를 통한 최신 수치예보모델 실행에서 자동으로 갱신됩니다." },
     ],
     longrange: [
@@ -5064,8 +5064,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "من أين تأتي البيانات؟", a: "تُوفَّر القيم التاريخية عبر أرشيف إعادة التحليل من Open-Meteo لموقعك الدقيق." },
     ],
     hourly: [
-      { q: "كم ساعة تغطي التوقعات بالساعة؟", a: "تغطي الساعات الـ48 القادمة بخطوات ساعة واحدة، بالحرارة والحرارة المحسوسة واحتمال المطر وكميته والرياح والهبّات والاتجاه لكل ساعة." },
-      { q: "هل يمكنني تصدير بيانات الساعة؟", a: "نعم. يتضمن الجدول الكامل بالساعة تصدير CSV لفتح القيم في جدول بيانات أو إدخالها في تحليلاتك الخاصة." },
+      { q: "كم ساعة تغطي التوقعات بالساعة؟", a: "تغطي الساعات الـ48 القادمة بخطوات ساعة واحدة، بدرجة الحرارة والإحساس الحراري واحتمال المطر وكميته والرياح والهبّات والضغط الجوي والرطوبة والغيوم والرؤية ومؤشر الأشعة فوق البنفسجية لكل ساعة." },
+      { q: "هل يمكنني تصدير بيانات الساعة؟", a: "نعم. يُصدَّر الجدول الكامل بالساعة بصيغة CSV أو JSON أو XML أو PDF، لتفتح القيم في جدول بيانات أو تُدخلها في تحليلاتك الخاصة أو تطبعها." },
       { q: "كم مرة تُحدَّث؟", a: "تُحدَّث تلقائيًا من أحدث تشغيل لنموذج الطقس العددي عبر Open-Meteo لموقعك الدقيق." },
     ],
     longrange: [
@@ -5127,8 +5127,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "داده‌ها از کجا می‌آیند؟", a: "مقادیر تاریخی از طریق آرشیو بازتحلیل Open-Meteo برای مکان دقیق شما فراهم می‌شوند." },
     ],
     hourly: [
-      { q: "پیش‌بینی ساعتی چند ساعت را پوشش می‌دهد؟", a: "48 ساعت آینده را با گام‌های یک‌ساعته پوشش می‌دهد، با دما، دمای محسوس، احتمال و مقدار باران، باد، تندبادها و جهت برای هر ساعت." },
-      { q: "آیا می‌توانم داده‌های ساعتی را خروجی بگیرم؟", a: "بله. جدول ساعتیِ کامل شامل خروجی CSV است تا مقادیر را در یک صفحه‌گسترده باز کنید یا به تحلیل‌های خودتان بیفزایید." },
+      { q: "پیش‌بینی ساعتی چند ساعت را پوشش می‌دهد؟", a: "48 ساعت آینده را با گام‌های یک‌ساعته پوشش می‌دهد، با دما، دمای محسوس، احتمال و مقدار باران، باد، وزش‌های ناگهانی، فشار هوا، رطوبت، ابر، دید افقی و شاخص فرابنفش برای هر ساعت." },
+      { q: "آیا می‌توانم داده‌های ساعتی را خروجی بگیرم؟", a: "بله. جدول ساعتیِ کامل به‌صورت CSV، JSON، XML یا PDF برون‌بری می‌شود تا مقادیر را در صفحه‌گسترده باز کنید، به تحلیل‌های خودتان بیفزایید یا چاپشان کنید." },
       { q: "هر چند وقت به‌روزرسانی می‌شود؟", a: "برای مکان دقیق شما به‌طور خودکار از آخرین اجرای مدل عددی هواشناسی از طریق Open-Meteo به‌روز می‌شود." },
     ],
     longrange: [

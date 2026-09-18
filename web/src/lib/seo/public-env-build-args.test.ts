@@ -11,7 +11,7 @@ import { resolve, join } from "node:path";
  * fails, logs or warns.
  *
  * This is not hypothetical. Found on 25.08.2026, live: `Organization.sameAs` shipped empty on
- * all ~1.15M pages (the single strongest lever for a Knowledge Panel), the §5 TMG imprint
+ * all ~1.15M pages (the single strongest lever for a Knowledge Panel), the §5 DDG imprint
  * shipped without a postal address, and the Bing verification tag was never emitted — because
  * NEXT_PUBLIC_SITE_SAMEAS / _SITE_ADDRESS / _BING_SITE_VERIFICATION had no `ARG` in the
  * Dockerfile and no `build.args` entry in docker-compose.yml. The code that read them was

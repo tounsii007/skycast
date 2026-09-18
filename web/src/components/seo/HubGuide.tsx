@@ -88,8 +88,8 @@ const CONTENT: Record<HubView, GuideContent> = {
     ],
     scaleTitle: "What each climate figure means",
     bands: [
-      { label: "Monthly normal", range: "per month", note: "The average high, low and rainfall for that month across the baseline period." },
-      { label: "All-time record", range: "decade", note: "The hottest and coldest readings observed in the reanalysis window." },
+      { label: "Monthly normal", range: "per month", note: "The average temperature and rainfall for that month across the baseline period." },
+      { label: "All-time record", range: "decade", note: "The hottest, coldest and wettest days — and the warmest night — observed in the reanalysis window." },
       { label: "Hot days", range: "≥30 °C", note: "Count of days reaching at least 30 °C — a measure of summer heat." },
       { label: "Frost days", range: "<0 °C", note: "Days dropping below freezing — a measure of winter cold." },
       { label: "Tropical nights", range: "≥20 °C", note: "Nights that stay at or above 20 °C — they signal uncomfortable, muggy heat." },

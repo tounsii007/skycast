@@ -589,11 +589,11 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
     app: {
       name: "Climate & Averages",
       description:
-        "Climate averages for any place: monthly normal highs and lows, typical rainfall and the warmest, coldest and wettest months — the long-term backdrop behind today's forecast.",
+        "Climate averages for any place: the mean temperature and rainfall of every month, the warming trend, how many hot days and frost days a typical year brings, and the warmest, coldest and wettest single days on record — the long-term backdrop behind today's forecast.",
       features: [
-        "Monthly normal high & low temperatures",
+        "Monthly mean temperature normals",
         "Typical monthly rainfall",
-        "Warmest, coldest & wettest months",
+        "Warmest, coldest & wettest days on record",
         "Long-term climate context vs today",
       ],
     },
@@ -601,17 +601,17 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       en: {
         lead: "The climate view shows the long-term averages for a place — what a typical month looks like, not just the next few days. It is the backdrop that tells you whether today is unusually warm, wet or calm, and it is built from decades of reanalysis data. Three themes:",
         groups: [
-          { label: "Temperature normals", text: "Average monthly high and low temperatures across the year, so you can see the seasonal shape of a place at a glance." },
-          { label: "Rainfall & wet months", text: "Typical precipitation per month and which months are driest and wettest — key for planning trips and outdoor work." },
-          { label: "Best months", text: "The warmest, coldest and rainiest months surfaced directly, so the year's extremes are obvious without reading a chart." },
+          { label: "Temperature normals", text: "The mean temperature of every month across the year, so you can see the seasonal shape of a place at a glance." },
+          { label: "Rainfall & wet months", text: "Typical precipitation for every month, so the wet and the dry part of the year stand out — key for planning trips and outdoor work." },
+          { label: "Records & threshold days", text: "The warmest, coldest and wettest single days of the baseline period, plus how many hot days, frost days and tropical nights a typical year brings." },
         ],
       },
       de: {
         lead: "Die Klima-Ansicht zeigt die langfristigen Mittelwerte eines Orts – wie ein typischer Monat aussieht, nicht nur die nächsten Tage. Sie ist der Hintergrund, der verrät, ob es heute ungewöhnlich warm, nass oder ruhig ist, und beruht auf Jahrzehnten von Reanalyse-Daten. Drei Themen:",
         groups: [
-          { label: "Temperatur-Normalwerte", text: "Durchschnittliche monatliche Höchst- und Tiefsttemperaturen übers Jahr – die saisonale Form eines Orts auf einen Blick." },
-          { label: "Niederschlag & nasse Monate", text: "Typischer Niederschlag pro Monat und welche Monate am trockensten bzw. nassesten sind – wichtig für Reisen und Arbeiten im Freien." },
-          { label: "Beste Monate", text: "Wärmster, kältester und nassester Monat direkt hervorgehoben, damit die Extreme des Jahres ohne Diagramm ersichtlich sind." },
+          { label: "Temperatur-Normalwerte", text: "Die mittlere Temperatur jedes Monats übers Jahr – die saisonale Form eines Orts auf einen Blick." },
+          { label: "Niederschlag & nasse Monate", text: "Typischer Niederschlag für jeden Monat, sodass der nasse und der trockene Abschnitt des Jahres hervortreten – wichtig für Reisen und Arbeiten im Freien." },
+          { label: "Rekorde & Kenntage", text: "Der wärmste, kälteste und nasseste einzelne Tag des Referenzzeitraums, dazu wie viele heiße Tage, Frosttage und Tropennächte ein typisches Jahr bringt." },
         ],
       },
     },
@@ -722,12 +722,12 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
     app: {
       name: "Hourly Forecast",
       description:
-        "48-hour hourly weather: temperature, feels-like, rain probability and amount, wind and gusts for every hour, with a full table and CSV export.",
+        "48-hour hourly weather: temperature, feels-like, rain probability and amount, wind, gusts, pressure, humidity, cloud cover, visibility and UV for every hour, with a full table and CSV, JSON, XML or PDF export.",
       features: [
         "48 hours of temperature & feels-like",
         "Hourly rain probability & amount",
-        "Wind, gusts & direction each hour",
-        "Full table with CSV export",
+        "Wind, gusts, pressure, humidity & UV each hour",
+        "Full table with CSV, JSON, XML & PDF export",
       ],
     },
     intro: {
@@ -736,7 +736,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         groups: [
           { label: "Temperature by hour", text: "Actual and feels-like temperature for each of the next 48 hours, so you can see exactly when it warms up or cools off." },
           { label: "Rain timing", text: "Hour-by-hour rain probability and amount — the difference between getting caught out and waiting ten minutes." },
-          { label: "Wind & export", text: "Wind speed, gusts and direction per hour, plus a CSV export of the full table for your own analysis." },
+          { label: "Wind & export", text: "Wind speed and gusts per hour, plus pressure, humidity, cloud cover, visibility and UV in the full table — exportable as CSV, JSON, XML or PDF for your own analysis." },
         ],
       },
       de: {
@@ -744,19 +744,19 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         groups: [
           { label: "Temperatur je Stunde", text: "Tatsächliche und gefühlte Temperatur für jede der nächsten 48 Stunden – so siehst du genau, wann es wärmer oder kühler wird." },
           { label: "Regen-Timing", text: "Regenwahrscheinlichkeit und -menge Stunde für Stunde – der Unterschied zwischen Nasswerden und zehn Minuten warten." },
-          { label: "Wind & Export", text: "Windgeschwindigkeit, Böen und Richtung pro Stunde, dazu ein CSV-Export der vollständigen Tabelle für eigene Auswertungen." },
+          { label: "Wind & Export", text: "Windgeschwindigkeit und Böen pro Stunde, dazu Luftdruck, Luftfeuchte, Bewölkung, Sichtweite und UV in der vollständigen Tabelle – exportierbar als CSV, JSON, XML oder PDF für eigene Auswertungen." },
         ],
       },
     },
     faq: {
       en: [
-        { q: "How many hours does the hourly forecast cover?", a: "It covers the next 48 hours in one-hour steps, with temperature, feels-like, rain probability and amount, wind, gusts and direction for each hour." },
-        { q: "Can I export the hourly data?", a: "Yes. The full hourly table includes a CSV export so you can open the values in a spreadsheet or feed them into your own analysis." },
+        { q: "How many hours does the hourly forecast cover?", a: "It covers the next 48 hours in one-hour steps, with temperature, feels-like, rain probability and amount, wind, gusts, pressure, humidity, cloud cover, visibility and the UV index for each hour." },
+        { q: "Can I export the hourly data?", a: "Yes. The full hourly table exports as CSV, JSON, XML or PDF, so you can open the values in a spreadsheet, feed them into your own analysis or print them." },
         { q: "How often does it update?", a: "It refreshes automatically from the latest numerical weather-model run via Open-Meteo for your exact location." },
       ],
       de: [
-        { q: "Wie viele Stunden umfasst die Stundenvorhersage?", a: "Sie umfasst die nächsten 48 Stunden in Ein-Stunden-Schritten, mit Temperatur, gefühlter Temperatur, Regenwahrscheinlichkeit und -menge, Wind, Böen und Richtung je Stunde." },
-        { q: "Kann ich die Stundendaten exportieren?", a: "Ja. Die vollständige Stundentabelle bietet einen CSV-Export, sodass du die Werte in einer Tabellenkalkulation öffnen oder in eigene Auswertungen einspeisen kannst." },
+        { q: "Wie viele Stunden umfasst die Stundenvorhersage?", a: "Sie umfasst die nächsten 48 Stunden in Ein-Stunden-Schritten, mit Temperatur, gefühlter Temperatur, Regenwahrscheinlichkeit und -menge, Wind, Böen, Luftdruck, Luftfeuchte, Bewölkung, Sichtweite und UV-Index je Stunde." },
+        { q: "Kann ich die Stundendaten exportieren?", a: "Ja. Die vollständige Stundentabelle lässt sich als CSV, JSON, XML oder PDF exportieren – zum Öffnen in einer Tabellenkalkulation, für eigene Auswertungen oder zum Ausdrucken." },
         { q: "Wie oft wird aktualisiert?", a: "Sie aktualisiert sich automatisch aus dem neuesten numerischen Wettermodell-Lauf über Open-Meteo für deinen genauen Ort." },
       ],
     },

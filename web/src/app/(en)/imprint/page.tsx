@@ -1,4 +1,4 @@
-// Imprint / legal notice (§ 5 TMG). Single English route for crawlers; the visible body
+// Imprint / legal notice (§ 5 DDG, formerly § 5 TMG). Single English route for crawlers; the visible body
 // (ImprintView) localizes to the app language. Required for ad-network / provider approval.
 import type { Metadata } from "next";
 import { legalHubMetadata } from "@/lib/seo/legal-hub";

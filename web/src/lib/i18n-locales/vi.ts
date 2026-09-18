@@ -962,7 +962,7 @@ export const legal: Record<string, string> = {
  "foot.contact": "Liên hệ",
  "foot.legal": "Pháp lý",
  "imprint.h1": "Thông tin pháp lý",
- "imprint.intro": "Thông tin theo § 5 của Luật Truyền thông Điện tử Đức (TMG) và nghĩa vụ nhận diện nhà cung cấp của các khu vực pháp lý khác.",
+ "imprint.intro": "Thông tin theo § 5 của Luật Dịch vụ Số Đức (DDG) và nghĩa vụ nhận diện nhà cung cấp của các khu vực pháp lý khác.",
  "imprint.operatorH": "Đơn vị vận hành",
  "imprint.contactH": "Liên hệ",
  "imprint.email": "Email",

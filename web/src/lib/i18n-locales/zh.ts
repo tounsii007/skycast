@@ -962,7 +962,7 @@ export const legal: Record<string, string> = {
  "foot.contact": "联系我们",
  "foot.legal": "法律",
  "imprint.h1": "法律声明",
- "imprint.intro": "依据德国《电信媒体法》(TMG) 第 5 条以及其他司法管辖区的提供者标识义务所提供的信息。",
+ "imprint.intro": "依据德国《数字服务法》(DDG) 第 5 条以及其他司法管辖区的提供者标识义务所提供的信息。",
  "imprint.operatorH": "运营方",
  "imprint.contactH": "联系方式",
  "imprint.email": "电子邮件",
