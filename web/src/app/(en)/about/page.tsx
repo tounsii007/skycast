@@ -10,6 +10,7 @@ import { selfHreflang, LANGUAGE_CLAIM } from "@/lib/seo/i18n-seo";
 import { jsonLdScript, trailLd } from "@/lib/seo/jsonld";
 import { CONTENT_EPOCH } from "@/lib/seo/lastmod";
 import { AboutView } from "@/components/seo/AboutView";
+import { AboutExtra } from "@/components/seo/AboutExtra";
 import { LegalLinks } from "@/components/seo/LegalLinks";
 
 // Page-specific branded OG card (was the generic site card) via the /og/view generator.
@@ -37,6 +38,8 @@ export default function AboutPage() {
     <div className="space-y-5 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <AboutView />
+      {/* SSR und in der Sprache der URL — siehe AboutExtra. */}
+      <AboutExtra lang="en" />
       {/* English-only route, so linked from the English page only (a /<lang>/ prefix would 404). */}
       <p className="text-sm text-ink-soft">
         Run a website? Show Weathervio forecasts on it with the{" "}

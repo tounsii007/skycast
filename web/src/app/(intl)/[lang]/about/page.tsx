@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { isSeoLang } from "@/lib/seo/i18n-seo";
 import { legalHubMetadata } from "@/lib/seo/legal-hub";
 import { AboutView } from "@/components/seo/AboutView";
+import { AboutExtra } from "@/components/seo/AboutExtra";
 import { LegalLinks } from "@/components/seo/LegalLinks";
 
 // Localized twin of /about. Single page (no sub-routes), so it safely gets a native title, a
@@ -20,6 +21,7 @@ export default async function LocalizedAboutViewPage({ params }: { params: Promi
   return (
     <div className="space-y-5 pb-6">
       <AboutView />
+      <AboutExtra lang={lang} />
       <LegalLinks current="about" lang={lang} />
     </div>
   );

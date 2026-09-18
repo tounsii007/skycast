@@ -81,9 +81,21 @@ export function ImprintView() {
   );
 }
 
+/**
+ * Kontakt, nach ANLIEGEN gegliedert (18.09.2026).
+ *
+ * Vorher: 74 Woerter — Adresse, Antwortzeit, Datenschutzhinweis. Formal in Ordnung, aber so
+ * duenn, dass die Seite nur belegt, DASS es eine Adresse gibt, und nicht, wofuer man sie
+ * benutzt. Jetzt vier Anliegen mit je einem vorbereiteten Betreff, damit eine Meldung schon
+ * sortiert ankommt — und die Antwortzeit ist eine Zusage („48 Stunden") statt „wenige
+ * Werktage".
+ */
 export function ContactView() {
   const { code } = useLocale();
   const tt = (k: string) => legalT(code, k);
+  // Vorbereiteter Betreff je Anliegen: der Betreff ist lokalisiert, der Ortsplatzhalter
+  // bleibt leer und wird vom Absender ausgefuellt ("Datenfehler [Ort]").
+  const subject = (k: string) => `${mailto}?subject=${encodeURIComponent(tt(k))}`;
   return (
     <div className="space-y-4 pb-6">
       <Crumb here={tt("contact.h1")} />
@@ -92,10 +104,34 @@ export function ContactView() {
         <p>{tt("contact.emailBody")}</p>
         <p className="mt-2 text-base"><EmailLink /></p>
       </Card>
-      <Card title={tt("contact.responseH")} delay={2}>
+      <Card title={tt("contact.dataH")} delay={2}>
+        <p>{tt("contact.dataBody")}</p>
+        <p className="mt-2">
+          <a href={subject("contact.dataSubject")} className="font-medium text-accent underline-offset-2 hover:underline">
+            {tt("contact.dataH")} →
+          </a>
+        </p>
+      </Card>
+      <Card title={tt("contact.widgetH")} delay={3}>
+        <p>{tt("contact.widgetBody")}</p>
+        <p className="mt-2">
+          <Link href={localePath("/weather-widget", code)} className="font-medium text-accent underline-offset-2 hover:underline">
+            {tt("contact.widgetH")} →
+          </Link>
+        </p>
+      </Card>
+      <Card title={tt("contact.pressH")} delay={4}>
+        <p>{tt("contact.pressBody")}</p>
+        <p className="mt-2">
+          <a href={subject("contact.pressH")} className="font-medium text-accent underline-offset-2 hover:underline">
+            {tt("contact.pressH")} →
+          </a>
+        </p>
+      </Card>
+      <Card title={tt("contact.responseH")} delay={5}>
         <p>{tt("contact.responseBody")}</p>
       </Card>
-      <Card title={tt("contact.privacyH")} delay={3}>
+      <Card title={tt("contact.privacyH")} delay={6}>
         <p>{tt("contact.privacyBody")} <Link href={localePath("/privacy", code)} className="text-accent hover:underline">{tt("foot.privacy")}</Link>.</p>
       </Card>
     </div>
