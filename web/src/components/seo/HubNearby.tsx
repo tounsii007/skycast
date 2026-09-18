@@ -20,7 +20,7 @@
 // eigenen, bereits übersetzten Tabelle herein.
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { LocateFixed, Loader2, Mountain, Snowflake, Umbrella, type LucideIcon } from "lucide-react";
+import { LocateFixed, Loader2, Mountain, Plane, Snowflake, Umbrella, type LucideIcon } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useGeolocate } from "@/lib/use-geolocate";
 import { myLocationLabel } from "@/lib/my-location-label";
@@ -34,7 +34,7 @@ import { fmtNum } from "@/lib/units";
 import { BCP47, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { SuggestRow } from "@/components/ui/SuggestRow";
 
-export type HubKind = "summit" | "beach" | "ski";
+export type HubKind = "summit" | "beach" | "ski" | "airport";
 
 interface NearItem {
   slug: string;
@@ -49,6 +49,10 @@ const SEGMENT: Record<HubKind, string> = {
   summit: "mountains",
   beach: "beach-weather",
   ski: "ski-weather",
+  // Der Flughafen-Hub kam am 18.09.2026 dazu: er trug bis dahin nur eine Laenderliste und
+  // beantwortete die naechstliegende Frage — „welcher Flugplatz ist hier in der Naehe" —
+  // ueberhaupt nicht.
+  airport: "airport-weather",
 };
 
 /**
@@ -64,6 +68,7 @@ const ICON: Record<HubKind, LucideIcon> = {
   summit: Mountain,
   beach: Umbrella,
   ski: Snowflake,
+  airport: Plane,
 };
 
 export function HubNearby({

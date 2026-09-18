@@ -19,6 +19,8 @@
 // mitzuschicken — dieselbe Rechnung wie oben beim Abstandsvergleich.
 import { withApiCounter } from "@/lib/api-stats";
 import { nearbyMountains } from "@/lib/seo/mountains";
+import { nearbyAirports, isIndexableAirport } from "@/lib/seo/airports";
+import { airportLabel } from "@/lib/seo/airport-label";
 import { nearbyDestinations } from "@/lib/seo/curated";
 import { curatedSlug } from "@/lib/seo/curated";
 import { distanceKm } from "@/lib/travel";
@@ -43,7 +45,7 @@ interface NearItem {
   elevationM?: number;
 }
 
-const KINDS = new Set(["summit", "beach", "ski"]);
+const KINDS = new Set(["summit", "beach", "ski", "airport"]);
 
 async function __GET(req: Request): Promise<Response> {
   const u = new URL(req.url);
@@ -62,7 +64,22 @@ async function __GET(req: Request): Promise<Response> {
   const lang: PageLang = (SEO_LANGS as readonly string[]).includes(langRaw) ? (langRaw as PageLang) : "en";
 
   let items: NearItem[];
-  if (kind === "summit") {
+  if (kind === "airport") {
+    // Mehr holen, als gezeigt wird, und dann auf die indexierbaren Plaetze filtern: die
+    // naechsten acht Flugplaetze an einer deutschen Mittelstadt sind zur Haelfte Segelflug-
+    // und Landeplaetze, deren eigene Seite seit 16.09.2026 noindex antwortet. Der Block des
+    // Hubs darf nicht auf sie zeigen — und „in der Naehe" meint hier ohnehin den Flughafen,
+    // von dem man fliegt, nicht die naechste Graspiste.
+    items = nearbyAirports(lat, lon, n * 6)
+      .filter(isIndexableAirport)
+      .slice(0, n)
+      .map((a) => ({
+        slug: a.iata.toLowerCase(),
+        name: `${airportLabel(a, lang)} (${a.iata})`,
+        countryCode: a.countryCode,
+        km: Math.round(distanceKm(lat, lon, a.lat, a.lon)),
+      }));
+  } else if (kind === "summit") {
     items = nearbyMountains(lat, lon, n).map((m) => ({
       slug: m.slug,
       name: localizedMountainName(m.slug, m.name, lang),

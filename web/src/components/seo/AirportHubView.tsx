@@ -12,6 +12,11 @@ import { hubStrings } from "@/lib/seo/hub-i18n";
 import { apStr, airportKindLabel } from "@/lib/seo/airport-locales";
 import { airportLabel } from "@/lib/seo/airport-label";
 import { airportHubStr, hasAirportHubLocale } from "@/lib/seo/airport-hub-locales";
+import { airportHubCopy } from "@/lib/seo/airport-hub-copy";
+import { AirportHubBoard } from "@/components/seo/AirportHubBoard";
+import { HubNearby } from "@/components/seo/HubNearby";
+import { SUMMARY_ROW, SummaryChevron } from "@/components/ui/summary";
+import { fmtNum } from "@/lib/units";
 import { allAirports, isIndexableAirport, type Airport } from "@/lib/seo/airports";
 import { AdInArticle } from "@/components/ads";
 
@@ -121,6 +126,22 @@ export function airportHubMetadata(lang: PageLang): Metadata {
   };
 }
 
+/**
+ * ── Der Hub, neu gebaut (18.09.2026) ───────────────────────────────────────────────────────
+ *
+ * Vorher, live gemessen: 78 Wörter — und das ist keine Untertreibung, sondern der GESAMTE
+ * Seiteninhalt. „Nach Land · Afghanistan 33 · Ägypten 26 · … · Deutschland 120". Kein
+ * Einleitungsabsatz, kein Messwert, keine Frage beantwortet, und das alles auf einer Seite,
+ * die in der Hauptnavigation steht. Die schwächste Seite der Website.
+ *
+ * Jetzt, von oben: erklärender Einstieg (was Flugwetter ist, wen es betrifft, woher die Daten
+ * kommen) → die meistgesuchten Flughäfen der Seitensprache mit LIVE-Werten → die Flughäfen am
+ * Standort des Besuchers → erst danach das Verzeichnis, und das in einem <details>, weil eine
+ * Liste aus 238 Ländern ein Nachschlagewerk ist und kein Seitenanfang → FAQ.
+ *
+ * Die Reihenfolge ist die Aussage: erst die Antwort, dann das Verzeichnis — dieselbe Lehre,
+ * die die Berg-, Strand- und Ski-Hubs am 31.08.2026 gezogen haben (HubNearby).
+ */
 export function AirportHubView({ lang }: { lang: PageLang }) {
   const prefix = lang === "en" ? "" : `/${lang}`;
   const rtl = isRtlLang(lang);
@@ -129,6 +150,19 @@ export function AirportHubView({ lang }: { lang: PageLang }) {
   const description = airportHubStr(lang, "hubMetaDesc");
   const hub = hubStrings(lang);
   const ap = (k: string) => apStr(lang, k);
+  const co = (k: string, v?: Record<string, string>) => airportHubCopy(lang, k, v);
+  const bcp = BCP47[lang];
+  const airportTotal = groups.reduce((n, g) => n + g.airports.length, 0);
+
+  // Vier Fragen: zwei, die die Flughafenseiten selbst schon in 34 Sprachen beantworten (die
+  // Kategorien und METAR/TAF — ohne Platzhalter, also ohne einen bestimmten Flughafen), und
+  // zwei neue, die der Hub stellt, weil sie die ganze Vertikale betreffen.
+  const faqs = [
+    { q: ap("faqCatsQ"), a: ap("faqCatsA") },
+    { q: co("faqCeilQ"), a: co("faqCeilA") },
+    { q: co("faqXwindQ"), a: co("faqXwindA") },
+    { q: ap("faqMetarQ"), a: ap("faqMetarA") },
+  ].filter((f) => f.q && f.a && !/\{[a-zA-Z]+\}/.test(f.q) && !/\{[a-zA-Z]+\}/.test(f.a));
 
   const items = groups.map((g) => ({ name: g.heading, url: `/airport-weather/country/${countrySlugFromCode(g.cc)}` }));
   const ld = jsonLdScript([
@@ -138,6 +172,7 @@ export function AirportHubView({ lang }: { lang: PageLang }) {
     ]),
     webPageLd({ path: `${prefix}/airport-weather`, name: title, description, inLanguage: BCP47[lang], speakable: ["[data-speakable]"] }),
     itemListLd(title, items, prefix),
+    ...(faqs.length ? [faqLd(faqs)] : []),
   ]);
 
   return (
@@ -155,26 +190,62 @@ export function AirportHubView({ lang }: { lang: PageLang }) {
         <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{description}</p>
       </header>
 
-      <section className="space-y-2">
-        <h2 className="text-sm font-semibold text-ink">{hub("beach.byCountry")}</h2>
-        {/* SuggestRow, not a bare `suggest-row`: the bare class capped this list — the hub's only
-            content — at three countries on a phone with no way to open it (235 of 238 unreachable,
-            live check 12.09.2026). The count reads ink-dim, not opacity-60 (2.8:1 on the chip). */}
-        <SuggestRow className="flex flex-wrap gap-1.5">
-          {groups.map((g) => (
-            <Link
-              key={g.cc}
-              href={`${prefix}/airport-weather/country/${countrySlugFromCode(g.cc)}`}
-              className="chip"
-            >
-              {g.heading}
-              <span className="ms-1.5 font-mono text-ink-dim">{g.airports.length}</span>
-            </Link>
-          ))}
-        </SuggestRow>
+      {/* Fließtext in voller Lesebreite, nicht in einer Karte: das ist der Absatz, den die
+          Seite bisher überhaupt nicht hatte. */}
+      <section className="max-w-3xl space-y-3 text-sm leading-relaxed text-ink-soft">
+        <p data-speakable>{co("intro1")}</p>
+        <p>{co("intro2")}</p>
       </section>
 
+      {/* Die Live-Reihe — SSR, also im gecrawlten HTML, und unabhängig vom Standort. */}
+      <AirportHubBoard lang={lang} prefix={prefix} heading={co("popularTitle")} />
+
+      {/* … und dieselbe Frage für den Ort des Besuchers. Client, weil das Ergebnis am Besucher
+          hängt und nicht an der URL (siehe HubNearby). */}
+      <HubNearby kind="airport" lang={lang} title={ap("nearbyAirports")} prefix={prefix} />
+
       <AdInArticle />
+
+      {/* Das Verzeichnis: unverändert vollständig, aber zugeklappt. 238 Länderchips waren der
+          Seitenanfang; jetzt sind sie das Nachschlagewerk am Fuß. <details> statt eines Knopfes
+          mit Zustand, damit der Inhalt auch ohne JavaScript in der SSR-Nutzlast steht (die
+          KI-Crawler führen keins aus — siehe components/ui/summary). */}
+      <details className="rounded-3xl glass p-5">
+        <summary className={SUMMARY_ROW}>
+          <span>
+            <span className="block text-sm font-semibold text-ink">{co("directoryTitle")}</span>
+            <span className="mt-0.5 block text-xs text-ink-dim">
+              {co("directoryNote", {
+                // useGrouping: true — fmtNum gruppiert von sich aus NICHT (units.ts), und
+                // „8601 Flughaefen" liest sich wie eine Artikelnummer.
+                airports: fmtNum(airportTotal, bcp, { maximumFractionDigits: 0, useGrouping: true }),
+                countries: fmtNum(groups.length, bcp, { maximumFractionDigits: 0, useGrouping: true }),
+              })}
+            </span>
+          </span>
+          <SummaryChevron />
+        </summary>
+        <div className="mt-3">
+          <h2 className="sr-only">{hub("beach.byCountry")}</h2>
+          {/* SuggestRow, not a bare `suggest-row`: the bare class capped this list — the hub's only
+              content — at three countries on a phone with no way to open it (235 of 238 unreachable,
+              live check 12.09.2026). The count reads ink-dim, not opacity-60 (2.8:1 on the chip). */}
+          <SuggestRow className="flex flex-wrap gap-1.5">
+            {groups.map((g) => (
+              <Link
+                key={g.cc}
+                href={`${prefix}/airport-weather/country/${countrySlugFromCode(g.cc)}`}
+                className="chip"
+              >
+                {g.heading}
+                <span className="ms-1.5 font-mono text-ink-dim">{g.airports.length}</span>
+              </Link>
+            ))}
+          </SuggestRow>
+        </div>
+      </details>
+
+      {faqs.length > 0 && <FaqList faqs={faqs} lang={lang} />}
     </div>
   );
 }
