@@ -108,33 +108,53 @@ describe("the nginx map parser sees real entries (guard against a vacuous suite)
       "Mozilla/5.0 (compatible; anthropic-ai/1.0)",
       "Mozilla/5.0 (compatible; Claude-Web/1.0)",
       "Mozilla/5.0 (compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot)",
-      "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
       "Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)",
-      // 13.09.2026 — der echte String aus dem Log.
-      "Mozilla/5.0 (compatible; ExaSearchBot/1.0; +https://crawler.exa.ai/)",
+      // PerplexityBot und ExaSearchBot standen hier bis zum 19.09.2026 und sind auf
+      // Betreiberentscheidung freigegeben — siehe den Test darunter, der ihre Bremse haelt.
     ];
     for (const ua of gesperrt) expect(mapValue(blockUa, ua), `${ua} muesste 403 bekommen`).toBe("1");
   });
 
-  // 13.09.2026: ExaSearchBot gesperrt — BEIDE Haelften, die er sieht. Die 403 greift sofort, die
-  // Disallow-Zeile ist das, was ein regelkonformer Crawler liest und was ihn dauerhaft fernhaelt.
-  // Eine allein reicht nicht: ohne 403 wirkt die Zeile erst nach bis zu 24 h (max-age=86400) und
-  // nur, wenn er sie befolgt; ohne die Zeile laeuft er ewig gegen die 403 an.
-  it("ExaSearchBot steht in beiden robots.txt-Kopien unter Disallow: /", () => {
+  // 19.09.2026, Betreiberentscheidung: PerplexityBot und ExaSearchBot sind SUCH-/Antwort-Agenten
+  // und wieder frei. Der Test stand hier vorher andersherum und hielt ihre Sperre fest — er bleibt
+  // stehen, weil die Freigabe genauso ZWEI Haelften hat wie die Sperre: die Disallow-Zeile, die
+  // der Crawler liest, und die 403 in $block_ua, die ihn auch dann aussperrt, wenn er sie nicht
+  // liest. Faellt nur eine weg, laeuft er entweder ewig gegen eine 403 an oder er bleibt nach
+  // einer entfernten 403 noch bis zu 24 Stunden (max-age=86400) weg.
+  //
+  // Und eine dritte Haelfte, die es bei der Sperre nicht gab: frei heisst nicht unbegrenzt. Beide
+  // tragen einen Drossel-Schluessel, sonst faellt ExaSearchBot ueber den Auffang-Ausdruck
+  // ("~*bot") in den geteilten `generic`-Eimer — mit 20.407 Seiten an einem Tag haette er ihn fuer
+  // jeden anderen Crawler leergetrunken.
+  it("PerplexityBot und ExaSearchBot sind frei — in beiden robots.txt-Kopien und im 403", () => {
     const src = conf();
     const at = src.indexOf("location = /robots.txt");
     const open = src.indexOf("return 200 '", at) + "return 200 '".length;
     const edge = src.slice(open, src.indexOf("';", open));
-    const edgeGroup = edge.split(/\n\s*\n/).find((g) => /^User-agent:\s*ExaSearchBot\s*$/m.test(g));
-    expect(edgeGroup, "ExaSearchBot fehlt in der AUSGELIEFERTEN robots.txt (nginx)").toBeTruthy();
-    expect(edgeGroup!).toMatch(/^Disallow:\s*\/\s*$/m);
-
     const rules = robots().rules;
     const list = Array.isArray(rules) ? rules : [rules];
-    const blocked = list
+    const blockedInApp = list
       .filter((r) => (Array.isArray(r.disallow) ? r.disallow.includes("/") : r.disallow === "/"))
       .flatMap((r) => (Array.isArray(r.userAgent) ? r.userAgent : r.userAgent ? [r.userAgent] : []));
-    expect(blocked, "ExaSearchBot fehlt in app/robots.ts").toContain("ExaSearchBot");
+    const blockUa = block("map $http_user_agent $block_ua");
+    const heavy = block("map $http_user_agent $heavy_bot");
+    const aiopen = block("map $heavy_bot $aiopen_key");
+
+    const FREI: Array<[string, string, string]> = [
+      ["PerplexityBot", "Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)", "perplexity"],
+      ["ExaSearchBot", "Mozilla/5.0 (compatible; ExaSearchBot/1.0; +https://crawler.exa.ai/)", "exa"],
+    ];
+    for (const [token, ua, key] of FREI) {
+      expect(edge, `${token} steht noch in der ausgelieferten robots.txt`).not.toMatch(
+        new RegExp(`^User-agent:\s*${token}\s*$`, "m"),
+      );
+      expect(blockedInApp, `${token} steht noch in app/robots.ts`).not.toContain(token);
+      expect(mapValue(blockUa, ua), `${token} bekommt noch 403`).not.toBe("1");
+      // Und er traegt seinen eigenen Eimer, nicht den geteilten Auffang-Eimer.
+      expect(mapValue(heavy, ua), `${token} ohne eigenen Drossel-Schluessel`).toBe(key);
+      // $aiopen_key bildet EXAKTE Werte ab, keine Ausdruecke — mapValue() taugt dafuer nicht.
+      expect(aiopen.replace(/\s+/g, " "), `${token} haengt nicht an zone=aiopen`).toContain(`"${key}" "${key}";`);
+    }
   });
 
   it("die SUCH-Agenten derselben Anbieter bleiben offen und tragen einen Drossel-Schluessel", () => {

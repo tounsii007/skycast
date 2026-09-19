@@ -32,13 +32,21 @@ describe("airport hub locale coverage", () => {
     }
   });
 
-  it("keeps the aviation acronyms verbatim — they are ICAO standards, not words", () => {
+  // VFR bleibt woertlich — es ist eine ICAO-Abkuerzung und kein Wort, das man uebersetzt.
+  //
+  // METAR stand hier bis zum 19.09.2026 in derselben Zeile und wird jetzt UMGEKEHRT geprueft:
+  // Titel und Beschreibung duerfen es nicht mehr tragen. Es ist eine amtliche BEOBACHTUNG, und
+  // diese Seiten rechnen ein Modell — die Fussnote sagte das immer („kein offizielles
+  // METAR/TAF"), die Ueberschrift darueber versprach das Gegenteil. Die Pruefung, dass der
+  // Einleitungstext das Wort weiterhin fuehrt (dort erklaert es die METAR-artige Codezeile),
+  // steht in airport-hub-copy.coverage.test.ts.
+  it("keeps VFR verbatim — an ICAO standard, not a word — and promises no METAR", () => {
     for (const lang of SEO_LANGS) {
       for (const k of ["hubMetaDesc", "countryMetaDesc"]) {
         expect(AIRPORT_HUB_LOCALES[lang]![k], `${lang}.${k} lost VFR`).toContain("VFR");
-        expect(AIRPORT_HUB_LOCALES[lang]![k], `${lang}.${k} lost METAR`).toContain("METAR");
+        expect(AIRPORT_HUB_LOCALES[lang]![k], `${lang}.${k} verspricht METAR`).not.toContain("METAR");
       }
-      expect(AIRPORT_HUB_LOCALES[lang]!.hubMetaTitle, `${lang} lost METAR`).toContain("METAR");
+      expect(AIRPORT_HUB_LOCALES[lang]!.hubMetaTitle, `${lang} verspricht METAR`).not.toContain("METAR");
     }
   });
 

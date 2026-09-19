@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { AIRPORT_HUB_COPY_EN, AIRPORT_HUB_COPY, airportHubCopy } from "./airport-hub-copy";
-import { SEO_LANGS } from "./i18n-seo";
+import { SEO_LANGS, type PageLang } from "./i18n-seo";
+import { airportHubStr } from "./airport-hub-locales";
 
 /**
  * Derselbe Vertrag wie nebenan in airport-hub-locales.coverage.test.ts, nur fuer die PROSA des
@@ -32,6 +33,31 @@ describe("airport hub prose coverage", () => {
       expect(AIRPORT_HUB_COPY[lang]!.intro2, `${lang}.intro2 lost VFR`).toContain("VFR");
       expect(AIRPORT_HUB_COPY[lang]!.intro2, `${lang}.intro2 lost METAR`).toContain("METAR");
       expect(AIRPORT_HUB_COPY[lang]!.faqCeilA, `${lang}.faqCeilA lost MVFR`).toContain("MVFR");
+    }
+  });
+
+  // Der TITEL darf METAR nicht versprechen — der Fliesstext darf es nennen.
+  //
+  // Bis zum 19.09.2026 stand ueber der Seite „Flughafenwetter – Flugkategorie & METAR", und
+  // vier Absaetze darunter die Fussnote „… geschaetzt – kein offizielles METAR/TAF". Beide
+  // Saetze waren fuer sich genommen gewollt; zusammen auf einem Bildschirm war es ein
+  // Versprechen und sein Widerruf. Ein METAR ist eine amtliche BEOBACHTUNG, diese Seite rechnet
+  // ein Modell — was sie zeigt, sind Flugkategorie, Sicht und Wind, und das steht jetzt da.
+  //
+  // Die Einleitung (intro2) behaelt das Wort ausdruecklich: sie sagt „METAR-artige Codezeile"
+  // und nennt die Luftfahrtbehoerde als verbindliche Quelle. Das ist keine Ausnahme von der
+  // Regel, sondern ihr Zweck — der Test darueber haelt genau das fest.
+  it("verspricht kein METAR mehr in Titel und Ueberschrift", () => {
+    for (const lang of ["en", ...SEO_LANGS]) {
+      for (const k of ["hubMetaTitle", "hubMetaDesc", "countryMetaTitle", "countryMetaDesc"]) {
+        const v = airportHubStr(lang as PageLang, k, { country: "X" });
+        expect(v, `${lang}.${k} verspricht METAR`).not.toContain("METAR");
+        expect(v.length, `${lang}.${k} ist leer`).toBeGreaterThan(10);
+      }
+      // Gegenprobe: das Versprechen ist nicht ueberall geloescht, sondern an der richtigen
+      // Stelle geblieben. Ohne diese Zeile wuerde der Test auch dann gruen bleiben, wenn
+      // jemand METAR aus der ganzen Datei entfernte.
+      expect(airportHubCopy(lang, "intro2"), `${lang}.intro2 ohne METAR`).toContain("METAR");
     }
   });
 

@@ -175,10 +175,18 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
   // Iteration 6 — the modernised conditions grid (icons + accents + mini-viz), localized + formatted
   // server-side; `raw` drives the animated compass/ring/scale in the client component.
   const conditionMetrics: AirportMetric[] = [
-    { key: "visibility", label: s("factVisibility"), value: visKm != null ? `${num(visKm)} km` : "—", raw: visKm != null ? Math.min(1, visKm / 20) : undefined },
+    // Kein nackter Strich mehr (19.09.2026): fehlt die Sicht, steht da, DASS sie fehlt — und
+    // warum das fuer die Flugkategorie zaehlt, sagt `visibilityNoneNote` an derselben Zelle.
+    // Dieselbe Behandlung wie in der Kachelreihe des Hubs (lib/seo/airport-tiles.ts).
+    visKm != null
+      ? { key: "visibility", label: s("factVisibility"), value: `${num(visKm)} km`, raw: Math.min(1, visKm / 20) }
+      : { key: "visibility", label: s("factVisibility"), value: s("factVisibilityNone"), note: s("visibilityNoneNote") },
     { key: "ceiling", label: s("factCeiling"), value: Number.isFinite(ceilingFt) ? `${num(ceilingFt)} ft` : s("ceilingUnlimited") },
     { key: "wind", label: s("factWind"), value: `${num(c.windSpeed)} ${speedUnit("metric", lang)} ${compass(c.windDirection)}`, raw: c.windDirection },
-    { key: "gusts", label: s("factGusts"), value: c.windGusts > c.windSpeed ? `${num(c.windGusts)} ${speedUnit("metric", lang)}` : "—" },
+    // „Böen —" hiess nicht „keine Meldung", sondern „keine Boeen ueber dem mittleren Wind".
+    // Das ist eine AUSSAGE und steht deshalb ausgeschrieben da, wie „Unbegrenzt" eine Zeile
+    // darueber.
+    { key: "gusts", label: s("factGusts"), value: c.windGusts > c.windSpeed ? `${num(c.windGusts)} ${speedUnit("metric", lang)}` : s("gustsNone") },
     { key: "cloud", label: s("factCloud"), value: `${num(c.cloudCover)} %`, raw: c.cloudCover },
     { key: "temp", label: s("factTemp"), value: `${num(c.temperature)} °C` },
     { key: "dew", label: s("factDew"), value: `${num(dew)} °C` },

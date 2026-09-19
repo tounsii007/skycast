@@ -35,6 +35,8 @@ export interface AirportMetric {
   value: string;
   /** Raw number driving the viz: wind → direction°, cloud → %, visibility → 0..1 fraction. */
   raw?: number;
+  /** Erklaert einen Wert, der FEHLT — als title-Attribut an der Zelle. */
+  note?: string;
 }
 
 export function AirportConditions({
@@ -93,6 +95,9 @@ export function AirportConditions({
               variants={reduce ? undefined : TILE_V}
               whileHover={reduce ? undefined : { y: -3, boxShadow: `0 16px 38px -18px ${tint(accent, 40)}` }}
               className="relative overflow-hidden rounded-2xl px-3.5 py-3"
+              // Nur gesetzt, wo ein Wert FEHLT: die Erklaerung, warum die Zelle keine Zahl
+              // traegt und was das fuer die Flugkategorie bedeutet.
+              title={m.note}
               style={{
                 background: "linear-gradient(180deg, var(--color-veil-strong), var(--color-veil) 46%)",
                 border: "1px solid var(--color-veil-strong)",

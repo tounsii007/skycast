@@ -19,7 +19,30 @@
  *   - cross-origin                → BYPASS (let the network handle it).
  */
 
-const VERSION = "v4";
+/*
+ * DIE VERSION KOMMT AUS DER REGISTRIERUNG, nicht aus dieser Datei (19.09.2026).
+ *
+ * Befund: Besucher bekamen v1.27.2 ausgeliefert, waehrend der Server v1.28.8 hielt, und erst ein
+ * `unregister()` von Hand brachte die neue Fassung. `skipWaiting` und `clients.claim` standen
+ * dabei die ganze Zeit hier — sie waren nicht die Ursache. Die Ursache waren zwei andere Dinge:
+ *
+ *   1. `VERSION` war eine Konstante, die ein Deploy nicht anfasst. Solange sie "v4" hiess,
+ *      ueberlebte JEDER Cache jeden Deploy, und `activate` loeschte nur, was nicht "v4" war —
+ *      also nichts. Jetzt steht die App-Version in der Registrierungs-URL (`/sw.js?v=1.28.10`),
+ *      und der Worker liest sie von dort. Ein Deploy aendert damit die Cache-Namen, und der
+ *      Aufraeumer unten wirft alles Alte weg, weil es einen anderen Namen traegt.
+ *
+ *   2. `navigationHandler` rief ein blankes `fetch(request)`. Das darf der Browser aus SEINEM
+ *      HTTP-Cache beantworten — dann war die Antwort „network-first" nur dem Namen nach, und das
+ *      alte Dokument kam aus einer Schicht, die dieser Worker gar nicht sieht.
+ */
+const VERSION = (() => {
+  try {
+    return new URL(self.location.href).searchParams.get("v") || "v4";
+  } catch {
+    return "v4";
+  }
+})();
 const PRECACHE = `weathervio-precache-${VERSION}`;
 const RUNTIME = `weathervio-runtime-${VERSION}`;
 
@@ -87,6 +110,9 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       // Drop caches from older versions so a deploy can't serve stale shells.
+      // ALLES weg, was nicht zu DIESEM Build gehoert. Die Namen tragen die App-Version, also
+      // trifft das nach jedem Deploy den kompletten alten Bestand — genau das, was vorher nie
+      // passierte, weil der Name fest "v4" war.
       const keys = await caches.keys();
       await Promise.all(
         keys
@@ -126,9 +152,17 @@ async function staleWhileRevalidate(request, cacheName) {
 async function navigationHandler(request) {
   const cache = await caches.open(PRECACHE);
   try {
-    const response = await fetch(request);
-    // Keep the latest top-level document warm for the next offline launch.
-    if (response && response.ok) cache.put("/", response.clone());
+    // `cache: "reload"` umgeht den HTTP-Cache des Browsers. Ohne das durfte der Browser die
+    // Antwort selbst liefern, und „network-first" holte in Wahrheit nichts — das ist der Weg,
+    // auf dem ein Dokument aus einem alten Build an diesem Worker vorbei ausgeliefert wurde.
+    const response = await fetch(request, { cache: "reload" });
+    if (response && response.ok) {
+      // Unter der EIGENEN Adresse ablegen, nicht unter "/": vorher ueberschrieb jede besuchte
+      // Seite die Hulle, und ein kalter Offline-Start auf "/" zeigte irgendeine Ortsseite.
+      cache.put(request, response.clone());
+      const path = new URL(request.url).pathname;
+      if (path === "/") cache.put("/", response.clone());
+    }
     return response;
   } catch {
     return (

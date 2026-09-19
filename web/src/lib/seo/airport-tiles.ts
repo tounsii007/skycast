@@ -32,7 +32,14 @@ export interface AirportTile {
   country: string;
   cat: string;
   catColor: string;
-  facts: Array<{ label: string; value: string }>;
+  facts: Array<{
+    label: string;
+    value: string;
+    /** Erklaert einen Wert, der FEHLT — als title-Attribut an der Zelle. */
+    note?: string;
+    /** true, wenn `value` kein Messwert ist, sondern die Auskunft, dass keiner vorliegt. */
+    missing?: boolean;
+  }>;
   /** Nur im Standort-Block: der Abstand, fertig formatiert („42 km"). */
   distance?: string;
 }
@@ -71,7 +78,13 @@ export async function airportTiles(
     const c = fc.current;
     const dew = dewPoint(c.temperature, c.humidity);
     const ceilingFt = estimateCeilingFt(c.temperature, dew, c.cloudCover);
-    const visSm = c.visibility > 0 ? c.visibility / 1609.34 : 10;
+    // KEIN Messwert, sondern eine Annahme: ohne Sicht rechnet flightCategory mit 10 Meilen
+    // weiter, die Kategorie beruht dann allein auf der Wolkenuntergrenze. Das war vorher
+    // unsichtbar — die Kachel zeigte einen Strich und daneben ein rundes „VFR". Der Leser
+    // erfaehrt es jetzt (`visibilityNoneNote`), und die Annahme steht hier weiterhin, weil die
+    // Alternative — gar keine Kategorie — die Reihe an den schwaechsten Datensatz koppelt.
+    const hasVis = c.visibility > 0;
+    const visSm = hasVis ? c.visibility / 1609.34 : 10;
     const cat = flightCategory(ceilingFt, visSm);
     const km = distancesKm?.[i];
     tiles.push({
@@ -83,7 +96,9 @@ export async function airportTiles(
       cat,
       catColor: categoryColor(cat),
       facts: [
-        { label: s("factVisibility"), value: c.visibility > 0 ? `${num(c.visibility / 1000)} km` : "—" },
+        hasVis
+          ? { label: s("factVisibility"), value: `${num(c.visibility / 1000)} km` }
+          : { label: s("factVisibility"), value: s("factVisibilityNone"), note: s("visibilityNoneNote"), missing: true },
         { label: s("factWind"), value: `${num(c.windSpeed)} ${speedUnit("metric", lang)} ${compass(c.windDirection)}` },
         { label: s("factCloud"), value: `${num(c.cloudCover)} %` },
         {

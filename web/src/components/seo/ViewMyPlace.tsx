@@ -24,6 +24,7 @@ import { useForecastDataOptional } from "@/lib/forecast-context";
 import { useLocale } from "@/lib/i18n";
 import { useGeolocate } from "@/lib/use-geolocate";
 import { myLocationLabel } from "@/lib/my-location-label";
+import { localizedCity } from "@/lib/place-i18n";
 import { viewTheme } from "@/lib/seo/view-theme";
 import { tint } from "@/lib/colors";
 import { PlaceCtaCard } from "./PlaceCtaCard";
@@ -79,7 +80,11 @@ export function ViewMyPlace({
     <div className="mt-3">
       {target ? (
         <PlaceCtaCard href={`${prefix}${target}`} accent={t.accent} eyebrow={here}>
-          {label} · {place.name}
+          {/* localizedCity, nicht place.name roh: die Ueberschrift derselben Seite bildet
+              genau diesen Ausdruck (components/shell/PageHeading), und auf /ar oder /ja
+              stand daneben sonst der lateinische Name. Ein Ort, zwei Schreibweisen auf
+              einem Bildschirm — dieselbe Klasse Fehler wie der Ortsname im Hub-Satz. */}
+          {label} · {localizedCity(place.name, code, place.countryCode)}
           {uvNow != null && (
             <span className="ms-2 inline-flex items-baseline gap-1 rounded-full px-2 py-0.5 text-xs tnum" style={{ background: tint(t.accent, 14), color: t.accent }}>
               UV {uvNow}

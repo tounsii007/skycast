@@ -1,0 +1,35 @@
+Budget 49
+en  44 ok | Airport Weather — Category, Visibility, Wind
+de  47 ok | Flughafenwetter – Flugkategorie, Sicht und Wind
+es  43 ok | Aeropuertos: categoría, visibilidad, viento
+fr  45 ok | Météo aéroports — catégorie, visibilité, vent
+it  46 ok | Meteo aeroporti — categoria, visibilità, vento
+pt  42 ok | Aeroportos: categoria, visibilidade, vento
+nl  47 ok | Luchthavenweer – vluchtcategorie, zicht en wind
+pl  45 ok | Lotniska – kategoria lotu, widzialność, wiatr
+ru  46 ok | Аэропорты — категория полёта, видимость, ветер
+uk  47 ok | Аеропорти — категорія польоту, видимість, вітер
+ro  42 ok | Aeroporturi: categorie, vizibilitate, vânt
+el  41 ok | Αεροδρόμια — κατηγορία, ορατότητα, άνεμος
+cs  42 ok | Letiště – kategorie letu, dohlednost, vítr
+sk  44 ok | Letiská – kategória letu, dohľadnosť, vietor
+hu  36 ok | Repülőterek – kategória, látás, szél
+sv  44 ok | Flygplatsväder – flygkategori, sikt och vind
+da  49 ok | Lufthavnsvejr – flyvekategori, sigtbarhed og vind
+fi  49 ok | Lentoasemien sää – lentoluokka, näkyvyys ja tuuli
+nb  39 ok | Flyplassvær – flykategori, sikt og vind
+is  47 ok | Flugvallaveður – flugflokkur, skyggni og vindur
+bg  35 ok | Летища – категория, видимост, вятър
+hr  41 ok | Aerodromi: kategorija, vidljivost, vjetar
+sl  41 ok | Letališča – kategorija, vidljivost, veter
+lt  41 ok | Oro uostai – kategorija, matomumas, vėjas
+lv  44 ok | Lidostu laiks: kategorija, redzamība un vējš
+et  40 ok | Lennujaamad – kategooria, nähtavus, tuul
+ca  39 ok | Aeroports: categoria, visibilitat, vent
+tr  39 ok | Havalimanları – kategori, görüş, rüzgâr
+ar  42 ok | طقس المطارات — فئة الطيران والرؤية والرياح
+fa  47 ok | آب‌وهوای فرودگاه‌ها — رده پرواز، دید افقی و باد
+ja  36 ok | 空港の天気——飛行カテゴリー・視程・風
+zh  33 ok | 机场天气 — 飞行类别、能见度与风力
+ko  33 ok | 공항 날씨 — 비행 등급, 시정, 바람
+vi  45 ok | Thời tiết sân bay — hạng bay, tầm nhìn và gió

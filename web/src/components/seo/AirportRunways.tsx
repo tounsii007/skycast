@@ -1,5 +1,5 @@
 import { ACCENTS, tint } from "@/lib/colors";
-import { apKindStr } from "@/lib/seo/airport-locales";
+import { apKindStr, apStr } from "@/lib/seo/airport-locales";
 import type { AirportKind } from "@/lib/seo/airports";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { BCP47 } from "@/lib/seo/i18n-seo";
@@ -73,7 +73,7 @@ export function AirportRunways({ lang, kind, iata, data, lat, lon, tzLabel, wind
             <div className="mt-3 rounded-2xl p-4" style={{ background: tint(ACCENTS.info, 8), boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.info, 18)}` }}>
               <div className="flex items-center gap-3">
                 <span className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{s("rwyActive")}</span>
-                <span className="rounded-lg bg-black/30 px-2.5 py-1 font-mono text-base font-bold text-ink" dir="ltr">{active.wind.endIdent ?? "—"}</span>
+                <span className="rounded-lg bg-black/30 px-2.5 py-1 font-mono text-base font-bold text-ink" dir="ltr">{active.wind.endIdent ?? apStr(lang, "factVisibilityNone")}</span>
               </div>
               <div className="mt-3 grid grid-cols-3 gap-2.5">
                 {(() => {

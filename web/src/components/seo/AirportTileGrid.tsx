@@ -36,9 +36,13 @@ export function AirportTileGrid({ tiles }: { tiles: AirportTile[] }) {
                 Spaltenbreite, und der Wert bleibt einzeilig. */}
             <span className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5">
               {t.facts.map((f) => (
-                <span key={f.label} className="flex flex-col gap-0.5 text-[13px]">
+                <span key={f.label} className="flex flex-col gap-0.5 text-[13px]" title={f.note}>
                   <span className="text-[11px] leading-tight text-ink-dim">{f.label}</span>
-                  <span className="tnum whitespace-nowrap text-ink-soft">{f.value}</span>
+                  {/* Ein fehlender Wert wird BENANNT, nicht durch einen Strich ersetzt — und er
+                      steht dann im Fliesstext-Stil, nicht im Ziffernsatz: „keine Meldung" in
+                      tnum neben „36 km" liest sich wie ein weiterer Messwert. Die Begruendung
+                      haengt als title an der Zelle (f.note). */}
+                  <span className={f.missing ? "text-ink-dim" : "tnum whitespace-nowrap text-ink-soft"}>{f.value}</span>
                 </span>
               ))}
             </span>

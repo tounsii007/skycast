@@ -68,12 +68,19 @@ const AI_CRAWLERS = [
   "anthropic-ai",
   "Claude-Web",
   "Amazonbot",
-  "PerplexityBot",
   "AhrefsBot",
-  // 13.09.2026, Betreiberentscheidung: ExaSearchBot (crawler.exa.ai). Er stand nie auf einer Liste
-  // und holte am 12.09. 18.317 Seiten — mehr als Bing am selben Tag. Die SUCH-Agenten von OpenAI,
-  // Anthropic, Amazon und Perplexity bleiben am selben Tag erneut bewusst offen.
-  "ExaSearchBot",
+  // AM 19.09.2026 AUS DIESER LISTE ENTFERNT, auf Betreiberentscheidung: PerplexityBot (stand hier
+  // seit dem 07.09.) und ExaSearchBot (seit dem 13.09.). Begruendung: beides sind SUCH- und
+  // Antwort-Agenten, keine Trainingssammler — sie schicken Besucher, und damit gilt fuer sie
+  // dieselbe Regel, nach der Claude-SearchBot, OAI-SearchBot, Amzn-SearchBot und Perplexity-User
+  // die ganze Zeit offen geblieben sind.
+  //
+  // Die Messung, die zur Sperre gefuehrt hatte, bleibt richtig — ExaSearchBot holte am 13.09.
+  // 20.407 Seiten, mehr als Bing an seinem Rekordtag. Deshalb ist die Freigabe keine offene Tuer,
+  // sondern eine Bremse: beide haengen in deploy/nginx.conf an `zone=aiopen` mit 30 r/min
+  // (`$aiopen_key`: "perplexity" bzw. neu "exa"). Wer hier eine Zeile wieder aufnimmt, muss die
+  // Gegenstuecke dort mitnehmen — die Sperre hat immer ZWEI Haelften: diese Datei ist die, die
+  // der Crawler LIEST, der 403 in nginx die, die durchgesetzt wird.
 ];
 
 // Applebot — Apple's SEARCH crawler (Siri, Spotlight, Safari suggestions). WIEDER GEOEFFNET am

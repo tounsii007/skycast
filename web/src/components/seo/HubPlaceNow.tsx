@@ -49,7 +49,18 @@ export function HubPlaceNow({ kind, lang: langProp }: { kind: "pollen" | "air-qu
   useEffect(() => {
     if (lat == null || lon == null) return;
     const ctrl = new AbortController();
-    fetch(`/api/hubs/place?kind=${kind}&lat=${coarsenCoord(lat)}&lon=${coarsenCoord(lon)}&lang=${lang}`, { signal: ctrl.signal })
+    // Name und Laenderkennung des GEWAEHLTEN Ortes gehen mit: ohne sie loeste die Route den
+    // Namen aus den Koordinaten auf und traf dabei den naechsten Datensatz statt den Ort der
+    // Ueberschrift — „Südviertel" statt „Marburg an der Lahn". Begruendung in der Route.
+    const q = new URLSearchParams({
+      kind,
+      lat: String(coarsenCoord(lat)),
+      lon: String(coarsenCoord(lon)),
+      lang,
+    });
+    if (place?.name) q.set("name", place.name);
+    if (place?.countryCode) q.set("cc", place.countryCode);
+    fetch(`/api/hubs/place?${q.toString()}`, { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((j: { block?: Block | null }) => {
         setFailed(!j.block);
@@ -62,7 +73,7 @@ export function HubPlaceNow({ kind, lang: langProp }: { kind: "pollen" | "air-qu
         setFailed(true);
       });
     return () => ctrl.abort();
-  }, [kind, lat, lon, lang]);
+  }, [kind, lat, lon, lang, place?.name, place?.countryCode]);
 
   if (failed) return null;
 

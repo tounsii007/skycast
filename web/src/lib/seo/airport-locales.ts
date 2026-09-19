@@ -35,6 +35,10 @@ export const AIRPORT_EN: Record<string, string> = {
   factDew: "Dew point",
   factPressure: "Pressure",
   ceilingUnlimited: "Unlimited",
+  factVisibilityNone: "not reported",
+  gustsNone: "none above wind",
+  visibilityNoneNote:
+    "The model run behind this airport carries no visibility. The flight category here rests on the cloud ceiling alone.",
   estimateNote: "Flight category is estimated from model temperature, dew point, cloud cover and visibility — not an official METAR/TAF.",
   nearbyAirports: "Nearby airports",
   weatherNear: "Weather near {airport} Airport",

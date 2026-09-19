@@ -489,8 +489,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Yıllık ortalama",
   },
   ar: {
-    sentAqi: "الهواء في {city} اليوم {band} — US AQI {aqi}، مؤشر جودة الهواء الأوروبي {eu} ({euBand}).",
-    sentAqiHere: "الهواء هنا اليوم {band} — US AQI {aqi}، مؤشر جودة الهواء الأوروبي {eu} ({euBand}).",
+    sentAqi: "الهواء في {city} اليوم: {band} — US AQI {aqi}، مؤشر جودة الهواء الأوروبي {eu} ({euBand}).",
+    sentAqiHere: "الهواء هنا اليوم: {band} — US AQI {aqi}، مؤشر جودة الهواء الأوروبي {eu} ({euBand}).",
     sentDominant: "أكبر حِمل يأتي من {pollutant} عند {value} ميكروغرام/م³ ({level}).",
     sentPm: "الجسيمات عند {pm25} ميكروغرام/م³ من PM2.5 و{pm10} من PM10 — {verdict}.",
     pmWho: "دون القيمة الإرشادية السنوية لمنظمة الصحة العالمية البالغة 5 ميكروغرام/م³",
