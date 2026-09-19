@@ -1,4 +1,5 @@
 import "server-only";
+import { CITY_SITEMAP_CAP } from "@/lib/seo/search-surface";
 import { SHADOWED_TWIN_MIN_POP } from "@/lib/seo/robots";
 // SEO data access — async reads over the Java places tier (/api/v1/places/*), which queries the
 // Postgres places/countries/regions/place_aliases tables server-side. Lets the SEO surface (sitemap,
@@ -325,9 +326,27 @@ export async function indexableCityPathsAfter(
   return page ? { paths: page.paths, next: page.next } : { paths: [], next: null };
 }
 
-/** Number of city sitemap chunks of `chunkSize` (ceil of the indexable count). */
+/**
+ * Number of city sitemap chunks of `chunkSize` — gedeckelt auf CITY_SITEMAP_CAP.
+ *
+ * Der Deckel (19.09.2026, Betreiberentscheidung) ist eine CRAWL-BUDGET-Entscheidung und keine
+ * Indexierungs-Entscheidung: die Stadtseiten unterhalb bleiben indexierbar, erreichbar und
+ * intern verlinkt, sie werden nur nicht mehr beworben. Googlebot holte seit dem 01.09. rund
+ * 1.300 Seiten am Tag; 67.268 beworbene Stadtseiten sind bei dieser Rate ein Durchlauf in 52
+ * Tagen, und das ist nur diese eine Gruppe von 28.
+ *
+ * Dass der Schnitt die GROESSTEN behaelt, ist keine Annahme, sondern die Sortierung: die
+ * Schnittstelle liefert nach Einwohnerzahl absteigend (population DESC, id ASC), also sind die
+ * ersten 25.000 die 25.000 groessten. Die 25.000. Stadt der Welt liegt bei rund 50.000
+ * Einwohnern — der Deckel trifft damit ungefaehr dieselbe Menge wie die Regel „ab 50.000".
+ *
+ * NICHT umgesetzt und bewusst vermerkt: die beiden anderen Zweige der Vorgabe („ODER
+ * Verwaltungssitz, ODER in DE/AT/CH") brauchen die Java-Abfrage selbst — hier ist nur die Zahl
+ * bekannt, nicht die Eigenschaft.
+ */
 export async function cityChunkCount(chunkSize: number): Promise<number> {
-  return Math.ceil((await indexableCityPathCount()) / chunkSize);
+  const n = Math.min(await indexableCityPathCount(), CITY_SITEMAP_CAP);
+  return Math.ceil(n / chunkSize);
 }
 
 /** cityChunkCount, degrading to 0 when the place backend is unreachable — the SEO surface

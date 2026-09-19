@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
+import { sitemapReady } from "@/lib/seo/sitemap-gate";
 
 // How many `cities` chunks the place store claims to have. Mutable because two different answers
 // are load-bearing here: 0 models "the store did not answer" (the 410 guard must not read that as
@@ -106,10 +107,18 @@ describe("sitemap chunk route", () => {
     expect(xml).not.toContain("/weather/turkey/tokat-province");
   });
 
+  // Die Zweitorte werden seit dem 19.09.2026 nicht mehr beworben (search-surface.ts), also gibt
+  // es die Datei nicht mehr. Das Umschluesseln des Laender-Alias in einem VIERSEGMENTIGEN Pfad
+  // bleibt trotzdem geprueft — an sitemapReady selbst, wo es entschieden wird, statt an einer
+  // Datei, die es nicht mehr gibt. Sonst waere mit der Kategorie auch die Zusicherung weg.
   it("re-keys the alias in a 4-segment shadowed-city path too", async () => {
-    const { xml } = await body("shadowed-cities-0.xml");
-    expect(xml).toContain("<loc>https://weathervio.com/weather/hong-kong/tai-po</loc>");
-    expect(xml).not.toContain("/weather/hong-kong-sar-china/tai-po");
+    const out = sitemapReady([{ path: "/weather/hong-kong-sar-china/tai-po", priority: 0.9 }]);
+    expect(out.map((e) => e.path)).toEqual(["/weather/hong-kong/tai-po"]);
+  });
+
+  it("bewirbt die Zweitorte nicht mehr", async () => {
+    const { status } = await body("shadowed-cities-0.xml");
+    expect(status, "die Kategorie steht noch im Verzeichnis").toBe(404);
   });
 
   it("leaves countries that need no re-keying untouched", async () => {
@@ -166,8 +175,10 @@ describe("sitemap chunk route", () => {
     const enOnly = urlBlock("https://weathervio.com/weather/germany/city0/tomorrow");
     expect(enOnly, "an EN-only forecast variant must be present in the chunk").not.toBe("");
     expect(enOnly, "an EN-only variant must carry no hreflang alternates").not.toContain("<xhtml:link");
-    const outdoor = urlBlock("https://weathervio.com/outdoor-weather/germany/city0");
-    expect(outdoor, "the localized outdoor-weather variant must carry a hreflang cluster").toContain("<xhtml:link");
+    // /outdoor-weather stand hier als das lokalisierte Gegenbeispiel. Die Familie ist seit dem
+    // 19.09.2026 im Ruhestand und steht in KEINER Sitemap mehr — die Gegenprobe braucht also
+    // eine Seite, die noch beworben wird.
+    expect(urlBlock("https://weathervio.com/outdoor-weather/germany/city0"), "eine stillgelegte Familie steht noch im Chunk").toBe("");
   });
 
   it("emits the secondary-vertical hub roots in core-0 with their hreflang cluster", async () => {

@@ -70,9 +70,15 @@ describe("sitemap categories declare the page gate they mirror", () => {
   // The table still HOLDS the retired keys; the builder drops them at runtime, which
   // sitemap-micro-niche-floor.test.ts asserts against the built categories. What must never
   // disappear is the filter itself, so pin it here.
+  //
+  // Seit dem 19.09.2026 sind es DREI Siebe und nicht mehr eines: Ruhestand (die Seite ist
+  // noindex), Stilllegung (die Seite bleibt, nur die Sitemap nicht) und die Pfadpruefung je
+  // Eintrag. Alle drei werden hier festgehalten — ein Sieb, das jemand herausnimmt, faellt auf.
   it("the builder filters retired views out of the category table", () => {
     const src = readFileSync(SRC, "utf8");
-    expect(src).toContain("defs.filter(([key]) => !isRetiredPath(`/${key}/`))");
+    expect(src).toContain("!isRetiredPath(`/${key}/`)");
+    expect(src).toContain("!SUPPRESSED_CATEGORIES.has(key)");
+    expect(src).toContain("isNoindexPath(path)");
   });
 
   it("every declared gate still matches a real category (no stale entries)", () => {

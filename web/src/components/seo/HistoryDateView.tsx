@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { retireMetadata } from "@/lib/seo/retired-views";
 import Link from "next/link";
 import type { City } from "@/lib/world-cities";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -50,14 +51,17 @@ export async function historyDateMetadata(city: City, date: string, lang: PageLa
   const day = cls.kind === "ok" ? await getDayHistoryCached(city.lat, city.lon, date) : null;
   const indexable = cls.kind === "ok" && cls.indexable && !!day && !cityDataRobotsLang(city, true, lang);
   const images = ogCityImage(city.name, country, (translated ? lang : "en"), title, { kind: "history", cc: city.countryCode });
-  return {
+  // RUHESTAND (19.09.2026): die Familie ist aus dem Index und aus der Sitemap. Die Seite bleibt
+  // vollstaendig, wer sie oeffnet bekommt alles — sie wird nur nicht mehr beworben.
+  // Begruendung und Zahlen: lib/seo/retired-views.ts.
+  return retireMetadata({
     title,
     description,
     robots: indexable ? undefined : { index: false, follow: true },
     alternates: indexable ? { canonical, languages: cityHreflang(localizedHreflang(enPath, SITE_URL, hasHistoryLocale), city) } : { canonical },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "article", images },
     twitter: { card: "summary_large_image", title, description, images },
-  };
+  });
 }
 
 export async function HistoryDateView({ city, date, lang }: { city: City; date: string; lang: PageLang }) {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 
 /**
  * Views taken OUT of the search surface on 16.09.2026 — out of the index, out of the sitemap and out
@@ -23,7 +24,28 @@ import type { Metadata } from "next";
  * Operator decision 16.09.2026 ("Tote Familien raus"). To bring a view back, remove it here — the
  * robots gate, the sitemap and the link builders all read this one set.
  */
-export const RETIRED_VIEWS = new Set(["windenergy", "soaring", "confidence", "air-history", "mountain"]);
+/*
+ * AM 19.09.2026 DAZUGEKOMMEN, auf Betreiberentscheidung („variants und /climate/*​/future:
+ * noindex, follow, raus aus der Sitemap"): die vier Varianten-Familien je Stadt.
+ *
+ *   /outdoor-weather/<land>/<ort>       13.238 URLs
+ *   /faq/<land>/<ort>                   13.238
+ *   /weather-history/<land>/<ort>       13.238
+ *   /long-range-forecast/<land>/<ort>   13.238
+ *
+ * Es sind vier weitere Vorlagenseiten hinter einer Vorhersage, bei der die Suche ohnehin selten
+ * ankommt — dieselbe Begruendung wie bei den fuenf Familien darueber, und dieselbe Folge: die
+ * Seiten bleiben erreichbar, wer sie oeffnet bekommt sie vollstaendig.
+ *
+ * NICHT hier, obwohl sie auch aus der Sitemap fliegen: /uv-index, /solar-weather, /heat-stress,
+ * /fire-weather, /farming-weather, /rain-nowcast, /air-quality und /surf-weather. Die bleiben
+ * INDEXIERBAR und verlinkt — sie werden nur nicht mehr beworben. Der Unterschied ist der ganze
+ * Punkt, und er steht in lib/seo/search-surface.ts.
+ */
+export const RETIRED_VIEWS = new Set([
+  "windenergy", "soaring", "confidence", "air-history", "mountain",
+  "outdoor", "faq", "history", "longrange",
+]);
 
 /** URL segment → view key, for the callers that only know the path. */
 export const RETIRED_SEGMENTS: Record<string, string> = {
@@ -32,6 +54,10 @@ export const RETIRED_SEGMENTS: Record<string, string> = {
   "forecast-confidence": "confidence",
   "air-quality-history": "air-history",
   "mountain-weather": "mountain",
+  "outdoor-weather": "outdoor",
+  faq: "faq",
+  "weather-history": "history",
+  "long-range-forecast": "longrange",
 };
 
 export function isRetiredView(view: string): boolean {
@@ -41,7 +67,10 @@ export function isRetiredView(view: string): boolean {
 /** True for any path under a retired view's segment, with or without a language prefix. */
 export function isRetiredPath(path: string): boolean {
   const segs = path.split("/").filter(Boolean);
-  const first = segs[0] && /^[a-z]{2,3}(-[A-Z]{2})?$/.test(segs[0]) && segs.length > 1 ? segs[1] : segs[0];
+  // Gegen die LISTE der Sprachen, nicht gegen ein Muster. Seit „faq" ein Ruhestandssegment ist,
+  // haette `[a-z]{2,3}` es fuer einen Sprachcode gehalten und /faq/china/shanghai als „china"
+  // gelesen — die Familie waere durch das eigene Sieb gefallen.
+  const first = segs.length > 1 && segs[0] && (SEO_LANGS as readonly string[]).includes(segs[0]) ? segs[1] : segs[0];
   return !!first && first in RETIRED_SEGMENTS;
 }
 

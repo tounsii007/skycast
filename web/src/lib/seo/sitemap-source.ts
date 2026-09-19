@@ -59,6 +59,7 @@ import { countryCcFromSlug } from "@/lib/seo/country-slug";
 import { MA } from "@/lib/warnings/sources/meteoalarm";
 import { COUNTRY_CODES } from "@/lib/country-geo";
 import { isRetiredPath } from "@/lib/seo/retired-views";
+import { SUPPRESSED_CATEGORIES, COMPARE_PICKS_SITEMAP_CAP, isNoindexPath } from "@/lib/seo/search-surface";
 
 // Google caps a sitemap at 50 000 URLs AND 50 MB (uncompressed) per file. For the
 // hreflang-heavy categories the BYTE ceiling binds first, and it binds far more widely than
@@ -649,12 +650,29 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     // one rung under the curated set, which is what the curation is for.
     ["compare", 0.7, compare],
   ];
-  // Retired views (lib/seo/retired-views.ts) leave the sitemap as whole categories: their chunk
-  // files then answer 404 via chunkCountFor, which is what tells Google to stop fetching them.
-  return defs.filter(([key]) => !isRetiredPath(`/${key}/`)).map(([key, priority, arr]) => {
-    const list = uniq(arr);
-    return { key, priority, build: () => list };
-  });
+  // ── Die Ausgangssperre, an EINER Stelle (19.09.2026) ────────────────────────────────────
+  //
+  // Drei Siebe, und sie tun Verschiedenes:
+  //
+  //   1. Ganze Kategorien im Ruhestand (retired-views) — ihre Chunk-Dateien antworten dann 404,
+  //      was Google sagt, dass es aufhoeren soll, sie zu holen.
+  //   2. Kategorien, die nur NICHT MEHR BEWORBEN werden (search-surface). Ihre Seiten bleiben
+  //      indexierbar und verlinkt; es geht allein um Crawl-Budget.
+  //   3. Je Eintrag: `isNoindexPath`. Das ist die Regel, die die Vorgabe verlangt — keine URL mit
+  //      noindex in einer Sitemap — und sie steht hier statt in jeder der 30 Kategorien einzeln.
+  //      Ein Waechter prueft sie ueber den ganzen Bestand.
+  //
+  // Danach die Deckel: 2.000 kuratierte Vergleichspaare statt 24.024. Der Rest bleibt erreichbar.
+  return defs
+    .filter(([key]) => !isRetiredPath(`/${key}/`) && !SUPPRESSED_CATEGORIES.has(key))
+    .map(([key, priority, arr]) => {
+      let list = uniq(arr).filter((path) => !isNoindexPath(path));
+      if (key === "compare-picks") list = list.slice(0, COMPARE_PICKS_SITEMAP_CAP);
+      return { key, priority, build: () => list };
+    })
+    // Eine Kategorie, von der nichts uebrig bleibt, gehoert nicht in den Index: sonst steht eine
+    // Datei darin, die 404 antwortet.
+    .filter((c) => c.build().length > 0);
 }
 
 /** All NON-CITY named categories (everything except the DB-streamed /weather city bulk). */

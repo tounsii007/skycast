@@ -52,6 +52,7 @@ vi.mock("@/lib/db/seo", () => ({
 import { nonCityCategories, VARIANT_SITEMAP_MIN_POP } from "./sitemap-source";
 import { MICRO_NICHE_MIN_POP, SECONDARY_CITY_MIN_POP } from "./robots";
 import { VARIANT_MIN_POP } from "./forecast-variant";
+import { isNoindexPath } from "./search-surface";
 
 const MICRO_FAMILIES = ["soaring-weather", "forecast-confidence", "air-quality-history"] as const;
 
@@ -93,6 +94,19 @@ describe("micro-niche sitemap families mirror their own page gate", () => {
       .not.toContain(`${ADMIN_SEAT}/tomorrow`);
   });
 
+  // 19.09.2026: /faq, /outdoor-weather, /weather-history und /long-range-forecast sind im
+  // RUHESTAND (retired-views) — noindex,follow und aus der Sitemap. Die Vorhersage-Varianten
+  // (/tomorrow, /weekend, /14-days, /hourly) bleiben in derselben Kategorie, also ist der Test
+  // darueber weiterhin der richtige; dieser haelt die Gegenrichtung.
+  it("bewirbt die vier Varianten-Familien nicht mehr", async () => {
+    const variants = await pathsOf("variants");
+    for (const fam of ["faq", "outdoor-weather", "weather-history", "long-range-forecast"]) {
+      expect(variants.filter((p) => p.startsWith(`/${fam}/`)).length, `${fam} steht noch drin`).toBe(0);
+    }
+    // Gegenprobe: die Kategorie ist nicht einfach leer.
+    expect(variants.length, "die Kategorie ist ganz verschwunden").toBeGreaterThan(0);
+  });
+
   // GSC 06.08.–14.09.2026: /tomorrow + /hourly earned 658 impressions site-wide from a 96k-URL
   // category. The sitemap lists variants for the largest cities only; the pages keep VARIANT_MIN_POP.
   it("lists forecast variants only from the sitemap floor, not the page floor", async () => {
@@ -101,14 +115,7 @@ describe("micro-niche sitemap families mirror their own page gate", () => {
     expect(variants, "a 200k city's variants are back in the sitemap").not.toContain(`${MID_CITY}/tomorrow`);
   });
 
-  it("holds faq / outdoor / history / long-range to the same floor", async () => {
-    const variants = await pathsOf("variants");
-    for (const fam of ["faq", "outdoor-weather", "weather-history", "long-range-forecast"]) {
-      expect(variants, `${fam} lost its big city`).toContain(BIG_CITY.replace("/weather/", `/${fam}/`));
-      expect(variants, `${fam} still lists a sub-floor admin seat`)
-        .not.toContain(ADMIN_SEAT.replace("/weather/", `/${fam}/`));
-    }
-  });
+
 
   // Retired 16.09.2026 (lib/seo/retired-views.ts): the whole category leaves the sitemap, so its
   // chunk files 404 and Google stops fetching them.
@@ -121,15 +128,21 @@ describe("micro-niche sitemap families mirror their own page gate", () => {
   // is about the page a place gets FIRST, and none of these is that page. Measured 06.09.2026,
   // ~44,700 of the 56,911 entries per family were below the 50k floor the exemption waived —
   // ~402,400 URLs across the nine, every one a template with a different name in it.
+  // 19.09.2026: diese sieben werden NICHT MEHR BEWORBEN (search-surface.ts). Der Unterschied zum
+  // Ruhestand darueber ist der ganze Punkt und steht deshalb hier als Zusicherung: die Seiten
+  // bleiben indexierbar und verlinkt, nur die Sitemap-Kategorie faellt weg. Der 50k-Boden, den
+  // dieser Test bisher hielt, gilt fuer die SEITEN unveraendert weiter — er wird jetzt dort
+  // geprueft, wo er entschieden wird (robots.test.ts), und nicht mehr an einer Kategorie, die
+  // es nicht mehr gibt.
   it.each(["air-quality", "solar", "rain-nowcast", "heat-stress",
-    "farming-weather", "fire-weather", "uv-index"])(
-    "%s holds its own 50k floor",
+    "farming-weather", "fire-weather", "uv-index", "surf-weather", "compare"])(
+    "%s wird nicht mehr beworben — aber nicht stillgelegt",
     async (family) => {
-      const paths = await pathsOf(family);
+      const cats = await nonCityCategories();
+      expect(cats.find((c) => c.key === family), `${family} steht noch im Verzeichnis`).toBeUndefined();
+      // Und die Seite bleibt indexierbar: isNoindexPath darf sie NICHT bejahen.
       const seg = family === "solar" ? "solar-weather" : family;
-      expect(paths, `${family} lost a city it should keep`).toContain(MID_CITY.replace("/weather/", `/${seg}/`));
-      expect(paths, `${family} still lists a 3,200-population admin seat`)
-        .not.toContain(ADMIN_SEAT.replace("/weather/", `/${seg}/`));
+      expect(isNoindexPath(`/${seg}/germany/munich`), `${family} wurde versehentlich stillgelegt`).toBe(false);
     },
   );
 });

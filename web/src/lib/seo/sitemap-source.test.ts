@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { cacheSet, __clearKvMem } from "@/lib/server/kv-cache";
 import { NEWS_MIN_ROWS, newsRankingKey } from "./news-ranking";
 import { surfCoveragePaths } from "./surf-coverage";
+import { SUPPRESSED_CATEGORIES, COMPARE_PICKS_SITEMAP_CAP, isNoindexPath } from "./search-surface";
 
 // sitemap-source now streams its category source arrays from the Java-primary lib/db/seo.
 // Mock it with small fixtures: these tests verify the category/chunk MATHS + hreflang routing,
@@ -522,5 +523,58 @@ describe("region hubs — wired into the sitemap with the page's index gate + lo
 
   it("region hubs are listed in nonCityPaths (and the global-uniqueness test guards against dupes)", async () => {
     expect(await nonCityPaths()).toContain("/weather/germany/bavaria");
+  });
+});
+
+// ── Die Ausgangssperre (19.09.2026) ─────────────────────────────────────────────────────────
+//
+// Hier statt in search-surface.guard.test.ts, weil der echte Kategoriebau den Java-Ortsspeicher
+// braucht — und der ist in dieser Datei schon nachgebildet. Eine zweite Nachbildung daneben
+// waere eine zweite Gelegenheit, sie auseinanderlaufen zu lassen.
+describe("die Sitemap bewirbt nichts, was noindex traegt", () => {
+  it("traegt keinen einzigen Pfad, den isNoindexPath bejaht", async () => {
+    __resetCategoryMemo();
+    const cats = await nonCityCategories();
+    expect(cats.length, "keine Kategorien — der Durchgang traegt nichts").toBeGreaterThan(5);
+    const bad: string[] = [];
+    let seen = 0;
+    for (const c of cats) {
+      for (const path of c.build()) {
+        seen++;
+        if (isNoindexPath(path)) bad.push(`${c.key}: ${path}`);
+      }
+    }
+    expect(seen, "keine Pfade — der Durchgang traegt nichts").toBeGreaterThan(100);
+    expect(bad.slice(0, 10).join(" | "), `${bad.length} noindex-Pfade`).toBe("");
+  });
+
+  it("bewirbt keine stillgelegte Kategorie mehr", async () => {
+    __resetCategoryMemo();
+    const keys = (await nonCityCategories()).map((c) => c.key);
+    for (const k of SUPPRESSED_CATEGORIES) expect(keys, `${k} steht noch im Verzeichnis`).not.toContain(k);
+    // Gegenprobe: ein leeres Verzeichnis waere der einfachste Weg, diesen Test zu bestehen.
+    for (const k of ["countries", "best-weather", "climate", "travel"]) expect(keys, `${k} fehlt`).toContain(k);
+  });
+
+  it("haelt den Deckel der kuratierten Vergleichspaare ein", async () => {
+    __resetCategoryMemo();
+    // Die Nachbildung oben liefert zu wenige Staedte, als dass kuratierte Paare entstuenden —
+    // die Kategorie faellt dann leer heraus, und das ist richtig so (eine leere Datei im Index
+    // antwortet 404). Geprueft wird der Deckel also da, wo es welche gibt.
+    const picks = (await nonCityCategories()).find((c) => c.key === "compare-picks");
+    if (picks) expect(picks.build().length).toBeLessThanOrEqual(COMPARE_PICKS_SITEMAP_CAP);
+    // Und unabhaengig von der Nachbildung: der Deckel selbst steht, wo die Vorgabe ihn setzte.
+    expect(COMPARE_PICKS_SITEMAP_CAP).toBeLessThanOrEqual(2_000);
+  });
+
+  it("bewirbt die Varianten-Familien und die Klimawandel-Unterseiten nicht mehr", async () => {
+    __resetCategoryMemo();
+    const all = (await nonCityCategories()).flatMap((c) => c.build());
+    for (const seg of ["/outdoor-weather/", "/faq/", "/weather-history/", "/long-range-forecast/"]) {
+      expect(all.filter((p) => p.startsWith(seg)).length, `${seg} steht noch drin`).toBe(0);
+    }
+    expect(all.filter((p) => /^\/climate\/[^/]+\/(future|heat-risk|temperature-change|rainfall-change)$/.test(p)).length).toBe(0);
+    // Gegenprobe: /climate/<ort> selbst ist noch da.
+    expect(all.some((p) => /^\/climate\/[^/]+$/.test(p)), "/climate/<ort> ist mit weggefallen").toBe(true);
   });
 });

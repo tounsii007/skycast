@@ -4,6 +4,7 @@
 // two functions — so the page logic, the prose (from the dictionary) and the SEO
 // all live in ONE place and can never drift between languages.
 import type { Metadata } from "next";
+import { retireMetadata } from "@/lib/seo/retired-views";
 import type { ReactElement } from "react";
 import { notFound } from "next/navigation";
 import { resolveCityLooseAny } from "@/lib/seo/resolve-city-server";
@@ -39,7 +40,14 @@ export async function climateChangeMetadata(seg: SubSeg, slug: string, lang: str
   const lead = has ? buildContent(seg, r.city, countryName(r.city.countryCode), proj!, d, lang).lead : undefined;
   // The LEAD uses `has` (there is nothing to write without data); the robots gate uses
   // gateHasData, so an outage cannot mark a real city thin. See lib/seo/data-probe.
-  return projectionMetadata(seg, r.city, has, lang, lead, gateHasData(has, projProbe));
+  // RUHESTAND (19.09.2026), Betreiberentscheidung: die vier Klimawandel-Unterseiten je Ort
+  // (/climate/<ort>/{future,temperature-change,rainfall-change,heat-risk}, zusammen 7.896 URLs)
+  // sind aus dem Index und aus der Sitemap. /climate/<ort> selbst BLEIBT — es ist die Seite, auf
+  // der die Suche ankommt; die vier darunter sind ihre Aufschluesselung.
+  //
+  // Nicht ueber RETIRED_VIEWS: das ist kein eigenes Wegsegment, sondern haengt unter /climate,
+  // und isRetiredPath() sieht nur das erste Segment. Die Liste steht in search-surface.ts.
+  return retireMetadata(await projectionMetadata(seg, r.city, has, lang, lead, gateHasData(has, projProbe)));
 }
 
 /** Render a sub-page in `lang`. Un-prefixed (en) and /<lang>/ routes both call this. */

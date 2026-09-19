@@ -1,4 +1,5 @@
 import { CHUNK, STATIC, nonCityCategories, categoryChunkCount } from "@/lib/seo/sitemap-source";
+import { CITY_SITEMAP_CAP } from "@/lib/seo/search-surface";
 import { cityChunkBoundaries, cityChunkCountSafe, indexableCityPathsAfter } from "@/lib/db/seo";
 import { sitemapReady } from "@/lib/seo/sitemap-gate";
 import { categorySitemapMeta } from "@/lib/seo/lastmod";
@@ -53,7 +54,11 @@ async function entriesFor(category: string, chunk: number): Promise<Entry[] | nu
     const boundaries = await cityChunkBoundaries(CHUNK);
     const cursor = chunk === 0 ? null : boundaries[chunk - 1] ?? null;
     const { paths } = await indexableCityPathsAfter(cursor, CHUNK);
-    return sitemapReady(paths.map((p) => ({ path: p, priority: 0.9 })));
+    // Der Deckel greift auch INNERHALB des letzten Chunks: 25.000 / 4.000 sind sieben Dateien,
+    // und die siebte truege ohne diese Zeile 28.000 statt 25.000 Eintraege. Begruendung des
+    // Deckels an cityChunkCount (lib/db/seo).
+    const room = Math.max(0, CITY_SITEMAP_CAP - chunk * CHUNK);
+    return sitemapReady(paths.slice(0, room).map((p) => ({ path: p, priority: 0.9 })));
   }
   const cat = (await nonCityCategories()).find((c) => c.key === category);
   if (!cat) return null;

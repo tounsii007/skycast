@@ -89,9 +89,12 @@ describe("cityMoreForLinks", () => {
     expect(keys).toContain("best-time");
     expect(keys).toContain("farming");
     expect(keys).toContain("climate");
-    expect(keys).toContain("history");
-    expect(keys).toContain("longrange");
-    expect(keys.length).toBeGreaterThan(10);
+    // history / longrange / outdoor / faq standen hier bis zum 19.09.2026. Sie sind im RUHESTAND
+    // (retired-views): noindex,follow, aus der Sitemap und aus den crawlbaren Verweisen. Dass der
+    // Verweisbauer sie nicht mehr emittiert, ist die Absicht und wird unten gegengeprueft.
+    expect(keys).not.toContain("history");
+    expect(keys).not.toContain("longrange");
+    expect(keys.length).toBeGreaterThan(8);
     // Never a self-link — that is the whole job of the exclude argument.
     expect(keys).not.toContain("nowcast");
   });
@@ -107,13 +110,19 @@ describe("cityMoreForLinks", () => {
     expect(keys).toEqual(["weather", "hourly"]);
   });
 
-  it("holds the EN-only pair (/outdoor-weather, /faq) off localized pages", () => {
-    const de = cityMoreForLinks(marburg, "de").map((l) => l.view);
-    expect(de).not.toContain("outdoor");
-    expect(de).not.toContain("faq");
-    const en = cityMoreForLinks(marburg, "en").map((l) => l.view);
-    expect(en).toContain("outdoor");
-    expect(en).toContain("faq");
+  // Das EN-Paar (/outdoor-weather, /faq) stand bis zum 19.09.2026 auf englischen Seiten und
+  // nicht auf lokalisierten. Beide sind jetzt im Ruhestand, also steht es NIRGENDS mehr — und
+  // das muss fuer beide Sprachen gelten: ein Verweis auf eine noindex-Seite hilft ihr nicht, er
+  // laedt Googlebot nur ein.
+  it("verweist in KEINER Sprache mehr auf die Familien im Ruhestand", () => {
+    for (const lang of ["de", "en"]) {
+      const keys = cityMoreForLinks(marburg, lang as never).map((l) => l.view);
+      for (const dead of ["outdoor", "faq", "history", "longrange", "windenergy", "mountain"]) {
+        expect(keys, `${lang} verweist noch auf ${dead}`).not.toContain(dead);
+      }
+    }
+    // Gegenprobe: der Verweisbau ist nicht einfach leer geworden.
+    expect(cityMoreForLinks(metro, "en").length, "gar keine Verweise mehr").toBeGreaterThan(5);
   });
 
   it("builds each href from the canonical view path, with the language prefix", () => {
@@ -125,7 +134,8 @@ describe("cityMoreForLinks", () => {
     // The two BARE-SLUG views carry no country segment — see BARE_SLUG_VIEWS.
     expect(byView.climate).toBe("/de/climate/berlin");
     expect(byView["best-time"]).toBe("/de/best-time-to-visit/berlin");
-    expect(byView.longrange).toBe("/de/long-range-forecast/germany/berlin");
+    // longrange stand hier — die Familie ist im Ruhestand und wird nicht mehr verlinkt.
+    expect(byView.longrange).toBeUndefined();
   });
 
   it("maps en-US to the BARE prefix, like every other URL rule in the app", () => {

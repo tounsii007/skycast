@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { retireMetadata } from "@/lib/seo/retired-views";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -39,14 +40,17 @@ export async function faqCityMetadata(slug: string[], lang: PageLang): Promise<M
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's snippet
   // stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("faq", lang, r.city, s("metaDesc", { city: cityLoc, country }));
-  return {
+  // RUHESTAND (19.09.2026): die Familie ist aus dem Index und aus der Sitemap. Die Seite bleibt
+  // vollstaendig, wer sie oeffnet bekommt alles — sie wird nur nicht mehr beworben.
+  // Begruendung und Zahlen: lib/seo/retired-views.ts.
+  return retireMetadata({
     robots,
     title,
     description,
     alternates: robots ? { canonical } : { canonical, languages: cityHreflang(localizedHreflang(enPath, SITE_URL, hasFaqCityLocale), r.city) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
-  };
+  });
 }
 
 export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLang }) {

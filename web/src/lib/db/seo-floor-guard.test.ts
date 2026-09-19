@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { CITY_SITEMAP_CAP } from "@/lib/seo/search-surface";
 
 // The guard between the two tiers' population floors. Java decides WHICH cities the sitemap lists,
 // this tier decides whether a city page is indexable. From 07.09. to 15.09.2026 the api image was
@@ -28,18 +29,29 @@ describe("sitemap floor guard", () => {
     vi.unstubAllEnvs();
   });
 
+  // Die Zahl geht durch — bis zum DECKEL (19.09.2026, CITY_SITEMAP_CAP = 25.000). Er ist eine
+  // Crawl-Budget-Entscheidung und keine Indexierungs-Entscheidung: die Staedte darunter bleiben
+  // indexierbar, sie werden nur nicht mehr beworben. Begruendung an cityChunkCount.
   it("passes the count through when the api uses the same floor", async () => {
     api.answer = { count: 67_273, minPop: PRIMARY_CITY_MIN_POP };
     const seo = await load();
-    expect(await seo.indexableCityPathCount()).toBe(67_273);
-    expect(await seo.cityChunkCountSafe(4000)).toBe(17);
+    expect(await seo.indexableCityPathCount(), "der ungedeckelte Bestand").toBe(67_273);
+    expect(await seo.cityChunkCountSafe(4000), "der Deckel greift nicht").toBe(Math.ceil(CITY_SITEMAP_CAP / 4000));
     expect(error).not.toHaveBeenCalled();
   });
 
   it("accepts a STRICTER api floor", async () => {
     api.answer = { count: 40_000, minPop: PRIMARY_CITY_MIN_POP + 10_000 };
     const seo = await load();
-    expect(await seo.cityChunkCountSafe(4000)).toBe(10);
+    expect(await seo.cityChunkCountSafe(4000)).toBe(Math.ceil(CITY_SITEMAP_CAP / 4000));
+  });
+
+  // Gegenprobe: unter dem Deckel entscheidet weiterhin die Schnittstelle, nicht der Deckel —
+  // sonst waere „17 -> 7" auch dann gruen, wenn cityChunkCount gar nicht mehr zaehlte.
+  it("laesst einen kleineren Bestand unangetastet", async () => {
+    api.answer = { count: 8_000, minPop: PRIMARY_CITY_MIN_POP };
+    const seo = await load();
+    expect(await seo.cityChunkCountSafe(4000)).toBe(2);
   });
 
   it("refuses a lower api floor — the 15.09.2026 state — and omits the city chunks loudly", async () => {
@@ -63,8 +75,8 @@ describe("sitemap floor guard", () => {
   it("an api that does not report its floor is warned about once, not refused", async () => {
     api.answer = { count: 67_273, minPop: null };
     const seo = await load();
-    expect(await seo.cityChunkCountSafe(4000)).toBe(17);
-    expect(await seo.cityChunkCountSafe(4000)).toBe(17);
+    expect(await seo.cityChunkCountSafe(4000)).toBe(Math.ceil(CITY_SITEMAP_CAP / 4000));
+    expect(await seo.cityChunkCountSafe(4000)).toBe(Math.ceil(CITY_SITEMAP_CAP / 4000));
     expect(error).not.toHaveBeenCalled();
     expect(warn.mock.calls.filter((c: unknown[]) => String(c[0]).includes("does not report its sitemap floor"))).toHaveLength(1);
   });

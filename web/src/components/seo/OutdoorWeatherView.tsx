@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { retireMetadata } from "@/lib/seo/retired-views";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ogCityImage } from "@/lib/seo/og-url";
@@ -60,14 +61,17 @@ export async function outdoorWeatherMetadata(slug: string[], lang: PageLang): Pr
   // of the population gate. Shared per-request fetch, reused by the page below.
   const fc = await getForecastCached(r.city.lat, r.city.lon, r.city.timezone);
   const robots = cityDataRobotsLang(r.city, hasForecastData(fc), lang);
-  return {
+  // RUHESTAND (19.09.2026): die Familie ist aus dem Index und aus der Sitemap. Die Seite bleibt
+  // vollstaendig, wer sie oeffnet bekommt alles — sie wird nur nicht mehr beworben.
+  // Begruendung und Zahlen: lib/seo/retired-views.ts.
+  return retireMetadata({
     robots,
     title,
     description,
     alternates: robots ? { canonical } : { canonical, languages: cityHreflang(localizedHreflang(enPath, SITE_URL, hasOutdoorLocale), r.city) },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[ogLang], type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
-  };
+  });
 }
 
 export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang: PageLang }) {
