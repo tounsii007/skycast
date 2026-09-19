@@ -259,19 +259,30 @@ describe("the heading is BORROWED, not re-translated", () => {
 
 describe("reach — what the edge is actually worth", () => {
   it("gives the airport family thousands of inbound links it did not have", () => {
-    // Sampled every 4th city of the worldwide pop>=30k pool; the full sweep reaches 4,532
-    // bookable airports. A regression that quietly empties the block shows up here first.
+    // Jede zwoelfte Stadt des weltweiten Bestands ab 30k Einwohnern — 1.614 Staedte gegen
+    // ~5.000 Flughaefen.
+    //
+    // Vorher lief die Schleife ueber jede VIERTE Stadt: 4,3 s in einer Datei, die unter Last
+    // ohnehin an die Zeitgrenze stiess. Teurer war sie, schaerfer nicht — sie erreichte 3.052
+    // Flughaefen gegen eine Schwelle von 3.000, also 1,7 % Luft. Eine Zusicherung, die bei der
+    // naechsten Datenpflege ohne Fehler rot wird, prueft nichts, sie kostet nur.
+    //
+    // Gemessen am 19.09.2026: Quote 0,978, erreicht 1.883. Die Schwellen liegen mit ~3 % und
+    // ~10 % Abstand darunter. (Die aeltere Randnotiz „der volle Durchlauf erreicht 4.532"
+    // stand hier ungeprueft und ist entfernt — gemessen ist, was hier steht.)
+    const STRIDE = 12;
     const reached = new Set<string>();
     let withBlock = 0;
-    for (let i = 0; i < NEARBY_POOL.length; i += 4) {
+    for (let i = 0; i < NEARBY_POOL.length; i += STRIDE) {
       const c = NEARBY_POOL[i];
       const list = cityAirports(c.lat, c.lon, { limit: cityAirportLimit(c.pop) });
       if (list.length) withBlock++;
       for (const { airport } of list) reached.add(airport.iata);
     }
-    const sampled = Math.ceil(NEARBY_POOL.length / 4);
+    const sampled = Math.ceil(NEARBY_POOL.length / STRIDE);
+    expect(sampled, "die Stichprobe ist zu klein, um etwas zu belegen").toBeGreaterThan(1000);
     expect(withBlock / sampled).toBeGreaterThan(0.95);
-    expect(reached.size).toBeGreaterThan(3000);
+    expect(reached.size).toBeGreaterThan(1700);
   });
 
   it("never links a closed field — the promise airport-kinds.test.ts already makes", () => {

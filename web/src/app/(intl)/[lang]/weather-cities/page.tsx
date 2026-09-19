@@ -6,8 +6,11 @@ import { hasHubLocale } from "@/lib/seo/hub-i18n";
 import { tstr } from "@/lib/i18n-server";
 import { citiesHubMetadata, citiesHubLd, buildCitiesGroups, buildPopularCities } from "@/lib/seo/cities-hub";
 import { CitiesDirectory } from "@/components/seo/CitiesDirectory";
+import { ViewHubLive } from "@/components/seo/ViewHubLive";
 
-export const revalidate = 86400;
+// 30 Minuten statt eines Tages: die Seite traegt seit v1.28.10 aktuelle Messwerte, und ein
+// ISR-Fenster von 24 Stunden haette gestern Abend neben heutige Ortsnamen gestellt.
+export const revalidate = 1800;
 
 // ISR switch. Behind the [lang] segment a route WITHOUT this export renders ON REQUEST:
 // the `revalidate` above is then decoration, nothing reaches the ISR cache, and the streamed
@@ -37,9 +40,19 @@ export default async function LocalizedCitiesDirectoryPage({ params }: { params:
   const seed = hasHubLocale(lang) ? lang : "en";
   const [groups, popular] = await Promise.all([buildCitiesGroups(), buildPopularCities()]);
   const prefix = seed !== "en" ? `/${seed}` : "";
+  const cityTotal = groups.reduce((s, g) => s + (g.count || 0), 0) || null;
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: citiesHubLd(seed, groups) }} />
+      {/* Ein Verzeichnis mit 1,15 Mio. Namen und keiner einzigen Zahl.
+          Am 19.09.2026 live nachgemessen trug /de/weather-cities 211 Woerter Fliesstext und
+          NULL Messwerte. Zwoelf Staedte mit ihrem aktuellen Wert, darueber ein Satz aus eben
+          diesen Zahlen — die Auskunft, die nur eine Uebersicht geben kann und keine der
+          verzeichneten Stadtseiten. */}
+      {/* Die Zahl ist die des VERZEICHNISSES, nicht die der zwoelf Chips: die Gruppen tragen je
+          Land den Bestand des Ortsspeichers. Steht der Speicher nicht, sind alle Zaehler 0 — dann
+          lieber gar kein Zaehlsatz als „0 Städte auf dieser Seite". */}
+      <ViewHubLive view="cities" lang={seed} total={cityTotal} />
       <CitiesDirectory groups={groups} popular={popular} lang={seed} />
       <p className="mt-5 text-sm text-ink-soft">
         <Link href={`${prefix}/weather-countries`} className="inline-flex min-h-6 items-center font-medium text-brand hover:underline">{tstr(seed, "ctry.title")}</Link>

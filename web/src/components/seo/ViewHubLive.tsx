@@ -82,7 +82,24 @@ function curatedFallback(view: string, n: number) {
   return out;
 }
 
-export async function ViewHubLive({ view, lang: langProp }: { view: string; lang?: string }) {
+export async function ViewHubLive({
+  view,
+  lang: langProp,
+  total,
+}: {
+  view: string;
+  lang?: string;
+  /**
+   * Was der Zaehlsatz nennen soll, wenn die zwoelf Chips NICHT die Seite sind.
+   *
+   * Voreinstellung (weggelassen): die zwoelf selbst — auf einem Ansichts-Hub ist die Zeile die
+   * Auswahl, und „12 Städte sind hier versammelt" steht unmittelbar ueber genau zwoelf Namen.
+   * Eine Zahl setzt stattdessen die Groesse der Seite: /weather-cities verzeichnet weit mehr.
+   * `null` laesst den Satz ganz weg — auf /weather-news (444 Themen) und /weather-records
+   * (119 Laender) waere nicht nur die Zahl falsch, sondern die Gattung.
+   */
+  total?: number | null;
+}) {
   const lang: PageLang = langProp && (SEO_LANGS as readonly string[]).includes(langProp)
     ? (langProp as PageLang)
     : "en";
@@ -103,6 +120,7 @@ export async function ViewHubLive({ view, lang: langProp }: { view: string; lang
     vertical: "city",
     region: ps(lang, "common.worldwide"),
     seedKey: `view:${view}`,
+    total,
   });
 
   const rows = picked.map((c, i) => ({

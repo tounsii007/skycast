@@ -15,6 +15,7 @@ import { continentOf } from "@/lib/travel";
 import { continentAccent } from "@/lib/seo/continent-accent";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { ViewExampleForecast } from "@/components/seo/ViewExampleForecast";
+import { ViewHubLive } from "@/components/seo/ViewHubLive";
 import { Flag } from "@/components/ui/Flag";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { ogCityImage } from "@/lib/seo/og-url";
@@ -120,6 +121,15 @@ export async function WeatherRecordsHub({ lang }: { lang: string }) {
           "Conditions", English weekdays), and the 34 localized hubs showed it verbatim (15.09.2026).
           The localized severe hub has no example either. */}
       {lang === "en" && <ViewExampleForecast variant="conditions" heading={title} />}
+
+      {/* Und fuer die anderen 33 Sprachen: derselbe Zweck, aber lokalisiert.
+          Am 19.09.2026 live nachgemessen trug /de/weather-records 126 Woerter Fliesstext und
+          NULL Messwerte — der englische Beispielblock darueber erscheint dort ja bewusst nicht,
+          und damit blieb von „die heissesten, kaeltesten, windigsten Staedte GERADE JETZT",
+          was die Seitenbeschreibung verspricht, genau nichts uebrig. ViewHubLive zeigt zwoelf
+          Staedte mit ihrem Wert und einen Absatz aus eben diesen Zahlen — auf einer Seite ueber
+          Extreme ist das nicht Beiwerk, sondern ihr Gegenstand. */}
+      <ViewHubLive view="records" lang={lang} total={null} />
 
       <AdBanner />
       <AdMobileBanner />

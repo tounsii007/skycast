@@ -985,7 +985,7 @@ export const legal: Record<string, string> = {
  "contact.privacyH": "データ保護に関するご要望",
  "contact.privacyBody": "データの開示、訂正、削除をご希望の場合は、件名を「Privacy」として上記のメールアドレスまでご連絡ください。詳しくは当方のプライバシーポリシーをご覧ください。",
  "contact.dataH": "データの誤りを知らせる",
- "contact.dataSubject": "データの誤り",
+ "contact.dataSubject": "データの誤り[地点]",
  "contact.dataBody": "値が違う、町の位置がずれている、地名の言語が違う——そんなときはご連絡ください。場所、確認した時刻、そして実際に観測した内容とページの表示の違い、この三つをお書き添えください。",
  "contact.widgetH": "ウィジェットとデータ利用",
  "contact.widgetBody": "自分のサイトにWeathervioの予報を表示したい、あるいはデータを自分のプロジェクトで使いたい場合は、必要な内容をお書きください。何ができるかお答えします。",

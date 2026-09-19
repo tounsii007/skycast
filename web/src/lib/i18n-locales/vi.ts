@@ -985,7 +985,7 @@ export const legal: Record<string, string> = {
  "contact.privacyH": "Yêu cầu về bảo vệ dữ liệu",
  "contact.privacyBody": "Để truy cập, đính chính hoặc xóa dữ liệu của bạn, vui lòng gửi email tới địa chỉ nêu trên với tiêu đề \"Quyền riêng tư\". Xem Chính sách Quyền riêng tư của chúng tôi để biết chi tiết.",
  "contact.dataH": "Báo lỗi dữ liệu",
- "contact.dataSubject": "Lỗi dữ liệu",
+ "contact.dataSubject": "Lỗi dữ liệu [địa điểm]",
  "contact.dataBody": "Một giá trị sai, một thị trấn đặt nhầm chỗ, một tên gọi sai ngôn ngữ? Hãy viết cho chúng tôi và nêu ba điều: địa điểm, thời điểm bạn xem, và điều bạn quan sát được so với điều trang hiển thị.",
  "contact.widgetH": "Widget và truy cập dữ liệu",
  "contact.widgetBody": "Bạn muốn hiển thị dự báo của Weathervio trên trang của mình hoặc dùng dữ liệu trong dự án riêng? Hãy mô tả nhu cầu, chúng tôi sẽ cho biết điều gì khả thi.",

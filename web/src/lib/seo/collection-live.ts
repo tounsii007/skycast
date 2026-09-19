@@ -50,8 +50,13 @@ export async function collectionLive(opts: {
    * ohne diese Angabe schrieb der Zaehlsatz „Weltweit: 12 Strände auf dieser Seite" unter eine
    * Liste mit 2.405 Namen. Beim Laender-Hub sind Stichprobe und Liste identisch, dort bleibt
    * das Feld leer.
+   *
+   * `null` laesst den Zaehlsatz GANZ weg. Fuer Seiten, deren Gegenstand keine Staedte sind:
+   * /weather-news verteilt auf 444 Themen, /weather-records auf 119 Laender — „12 Städte auf
+   * dieser Seite" nennt dort nicht nur die falsche Zahl, sondern die falsche Gattung. Die
+   * Fakten darunter tragen den Absatz dann allein.
    */
-  total?: number;
+  total?: number | null;
   /**
    * Die volle Liste der Seite, falls `entries` eine Stichprobe ist — nur fuer die Geometrie.
    *
@@ -61,7 +66,7 @@ export async function collectionLive(opts: {
   geoAll?: Array<{ name: string; lat: number; lon: number; elevationM?: number }>;
 }): Promise<CollectionLive> {
   const { entries, lang, vertical, region, seedKey } = opts;
-  const total = opts.total ?? entries.length;
+  const total = opts.total === null ? null : opts.total ?? entries.length;
   const tag = BCP47[lang];
   const dict = collectionTemplates(lang);
   const points = entries.slice(0, MAX_POINTS);
@@ -129,7 +134,7 @@ export function collectionProse(
     region: string;
     seedKey: string;
     sea?: boolean;
-    total?: number;
+    total?: number | null;
     geoAll?: Array<{ name: string; lat: number; lon: number; elevationM?: number }>;
   },
 ): string {
@@ -152,7 +157,7 @@ export function collectionProse(
   // Der Zaehlsatz fuehrt: er sagt, WAS diese Seite ist, bevor die Werte kommen. Er ist der
   // einzige Satz, der die Gattung nennt, und steht deshalb je Vertikale in seiner eigenen,
   // fertig gebeugten Zeile.
-  const countTpl = pickPhrasing(dict, `${vertical}.count`, seedKey);
+  const countTpl = o.total === null ? null : pickPhrasing(dict, `${vertical}.count`, seedKey);
   const lead = countTpl
     ? countTpl
         .replace(/\{n\}/g, fmtNum(o.total ?? entries.length, tag, { maximumFractionDigits: 0, useGrouping: true }))

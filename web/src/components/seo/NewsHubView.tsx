@@ -19,6 +19,7 @@ import { BUNDESLAND_TOPICS, bundeslandCopy, bundeslandCountry } from "@/lib/seo/
 import { regionChipLabel } from "@/lib/seo/news-region-chip";
 import { NEWS_DEFS, TOPIC_KEY, type NewsTopic } from "@/components/seo/WeatherNewsView";
 import { AdInArticle } from "@/components/ads";
+import { ViewHubLive } from "@/components/seo/ViewHubLive";
 
 /**
  * ── /weather-news — the hub the vertical never had ─────────────────────────────────────────
@@ -245,6 +246,14 @@ export function NewsHubView({ lang }: { lang: PageLang }) {
           ))}
         </dl>
       </header>
+
+      {/* Die Wetterlage selbst, nicht nur ihre Themen.
+          Am 19.09.2026 live nachgemessen: /de/weather-news trug NULL Messwerte — ein Verteiler
+          auf 444 Themenseiten, der ueber das Wetter kein einziges Wort in Zahlen sagte. Auf
+          einer Seite mit „News" im Namen ist genau das die naheliegendste Auskunft: zwoelf
+          Staedte mit ihrem aktuellen Wert und ein Satz ueber die Spanne dazwischen, der auf
+          keiner der 444 Themenseiten stehen kann. */}
+      <ViewHubLive view="news" lang={lang} total={null} />
 
       {/* Sechs Laenderkarten offen, der Rest hinter dem Knopf. 119 Laender mit je einer
           Themenzeile waren 20 Telefonbildschirme. Alle Verweise bleiben im HTML.

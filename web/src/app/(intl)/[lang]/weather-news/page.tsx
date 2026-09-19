@@ -4,7 +4,9 @@ import { isSeoLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { NewsHubView, newsHubMetadata } from "@/components/seo/NewsHubView";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 
-export const revalidate = 86400;
+// 30 Minuten statt eines Tages: die Seite traegt seit v1.28.10 aktuelle Messwerte, und ein
+// ISR-Fenster von 24 Stunden haette gestern Abend neben heutige Ortsnamen gestellt.
+export const revalidate = 1800;
 
 export function generateStaticParams(): Array<{ lang: string }> {
   return SEO_LANGS.map((lang) => ({ lang }));

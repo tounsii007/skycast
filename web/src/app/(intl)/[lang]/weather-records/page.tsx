@@ -5,7 +5,9 @@ import { WeatherRecordsHub, weatherRecordsHubMetadata } from "@/components/seo/W
 
 // Localized twin of /weather-records. The hub is localized with no new strings (nav.records +
 // localizedCountry), so every SEO language resolves instead of 404ing from the nav "records" link.
-export const revalidate = 3600;
+// 30 Minuten statt eines Tages: die Seite traegt seit v1.28.10 aktuelle Messwerte, und ein
+// ISR-Fenster von 24 Stunden haette gestern Abend neben heutige Ortsnamen gestellt.
+export const revalidate = 1800;
 
 // ISR switch. Behind the [lang] segment a route WITHOUT this export renders ON REQUEST:
 // the `revalidate` above is then decoration, nothing reaches the ISR cache, and the streamed

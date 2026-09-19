@@ -985,7 +985,7 @@ export const legal: Record<string, string> = {
  "contact.privacyH": "数据保护请求",
  "contact.privacyBody": "如需访问、更正或删除您的数据，请向上述邮箱发送主题为“隐私”的邮件。详情请参阅我们的隐私政策。",
  "contact.dataH": "报告数据错误",
- "contact.dataSubject": "数据错误",
+ "contact.dataSubject": "数据错误[地点]",
  "contact.dataBody": "数值不对、城镇位置有误、名称语言不对？请来信并写明三件事：地点、查看时间，以及你实际观察到的情况与页面显示的差别。",
  "contact.widgetH": "小组件与数据使用",
  "contact.widgetBody": "想在自己的网站上展示 Weathervio 的预报，或在自己的项目中使用这些数据？请说明需求，我们会告诉你可行的方式。",

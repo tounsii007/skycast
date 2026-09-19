@@ -66,6 +66,13 @@ export function AboutExtra({ lang }: { lang: PageLang }) {
       <Card title={c("blendH")}>
         <p>{c("blendBody1")}</p>
         <p>{c("blendBody2")}</p>
+        {/* Dritter Absatz (19.09.2026): die beiden darueber sagen DASS gemischt wird und was die
+            Streuung bedeutet — welche fuenf Laeufe es sind und WIE sie zusammengerechnet werden,
+            stand nirgends. Genau das ist aber die Frage, die ein Pruefer an eine Datenseite hat.
+            Jede Aussage im Absatz ist gegen lib/forecast-blend.ts belegt: die fuenf Namen aus
+            MODELS, das ungewichtete Mittel aus mean(), das Zirkularmittel aus circularMean(),
+            die Mehrheit beim weather_code — und dass es KEINE regionale Gewichtung gibt. */}
+        <p>{c("blendBody3")}</p>
       </Card>
 
       <Card title={c("limitsH")}>
