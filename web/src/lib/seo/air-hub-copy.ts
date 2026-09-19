@@ -71,7 +71,7 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
   es: {
     sentAqi: "El aire de {city} hoy: {band} — US AQI {aqi}, ICA europeo {eu} ({euBand}).",
     sentAqiHere: "El aire aquí hoy: {band} — US AQI {aqi}, ICA europeo {eu} ({euBand}).",
-    sentDominant: "La mayor carga procede de {pollutant}, con {value} µg/m³ ({level}).",
+    sentDominant: "La mayor carga — {pollutant}: {value} µg/m³ ({level}).",
     sentPm: "Las partículas están en {pm25} µg/m³ de PM2.5 y {pm10} µg/m³ de PM10: {verdict}.",
     pmWho: "por debajo del valor guía anual de la OMS de 5 µg/m³",
     pmEu: "entre el valor guía anual de la OMS de 5 µg/m³ y el límite de la UE de 25",
@@ -91,7 +91,7 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
   fr: {
     sentAqi: "L'air à {city} aujourd'hui : {band} — US AQI {aqi}, IQA européen {eu} ({euBand}).",
     sentAqiHere: "L'air ici aujourd'hui : {band} — US AQI {aqi}, IQA européen {eu} ({euBand}).",
-    sentDominant: "La charge la plus forte vient de {pollutant}, à {value} µg/m³ ({level}).",
+    sentDominant: "La charge la plus forte — {pollutant} : {value} µg/m³ ({level}).",
     sentPm: "Les particules sont à {pm25} µg/m³ de PM2.5 et {pm10} µg/m³ de PM10 — {verdict}.",
     pmWho: "sous la valeur guide annuelle de l'OMS de 5 µg/m³",
     pmEu: "entre la valeur guide annuelle de l'OMS de 5 µg/m³ et la limite européenne de 25",
@@ -111,7 +111,7 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
   it: {
     sentAqi: "L'aria a {city} oggi: {band} — US AQI {aqi}, IQA europeo {eu} ({euBand}).",
     sentAqiHere: "L'aria qui oggi: {band} — US AQI {aqi}, IQA europeo {eu} ({euBand}).",
-    sentDominant: "Il carico maggiore viene da {pollutant}, con {value} µg/m³ ({level}).",
+    sentDominant: "Il carico maggiore — {pollutant}: {value} µg/m³ ({level}).",
     sentPm: "Il particolato è a {pm25} µg/m³ di PM2.5 e {pm10} µg/m³ di PM10 — {verdict}.",
     pmWho: "sotto il valore guida annuale dell'OMS di 5 µg/m³",
     pmEu: "tra il valore guida annuale dell'OMS di 5 µg/m³ e il limite UE di 25",
@@ -131,7 +131,7 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
   pt: {
     sentAqi: "O ar em {city} hoje: {band} — US AQI {aqi}, IQA europeu {eu} ({euBand}).",
     sentAqiHere: "O ar aqui hoje: {band} — US AQI {aqi}, IQA europeu {eu} ({euBand}).",
-    sentDominant: "A maior carga vem de {pollutant}, com {value} µg/m³ ({level}).",
+    sentDominant: "A maior carga — {pollutant}: {value} µg/m³ ({level}).",
     sentPm: "As partículas estão em {pm25} µg/m³ de PM2.5 e {pm10} µg/m³ de PM10 — {verdict}.",
     pmWho: "abaixo do valor-guia anual da OMS de 5 µg/m³",
     pmEu: "entre o valor-guia anual da OMS de 5 µg/m³ e o limite da UE de 25",
@@ -431,7 +431,7 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
   ca: {
     sentAqi: "L'aire a {city} avui: {band} — US AQI {aqi}, ICA europeu {eu} ({euBand}).",
     sentAqiHere: "L'aire aquí avui: {band} — US AQI {aqi}, ICA europeu {eu} ({euBand}).",
-    sentDominant: "La càrrega més gran ve de {pollutant}, amb {value} µg/m³ ({level}).",
+    sentDominant: "La càrrega més gran — {pollutant}: {value} µg/m³ ({level}).",
     sentPm: "Les partícules són a {pm25} µg/m³ de PM2.5 i {pm10} µg/m³ de PM10 — {verdict}.",
     pmWho: "per sota del valor guia anual de l'OMS de 5 µg/m³",
     pmEu: "entre el valor guia anual de l'OMS de 5 µg/m³ i el límit de la UE de 25",
@@ -649,8 +649,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "年平均",
   },
   zh: {
-    sentAqi: "{city}今天的空气{band}——US AQI {aqi}，欧洲AQI {eu}（{euBand}）。",
-    sentAqiHere: "此地今天的空气{band}——US AQI {aqi}，欧洲AQI {eu}（{euBand}）。",
+    sentAqi: "{city}今天的空气质量：{band}——US AQI {aqi}，欧洲AQI {eu}（{euBand}）。",
+    sentAqiHere: "此地今天的空气质量：{band}——US AQI {aqi}，欧洲AQI {eu}（{euBand}）。",
     sentDominant: "负荷最大的是{pollutant}，为 {value} µg/m³（{level}）。",
     sentPm: "颗粒物为 PM2.5 {pm25} µg/m³、PM10 {pm10} µg/m³——{verdict}。",
     pmWho: "低于世卫组织 5 µg/m³ 的年均指导值",
@@ -689,8 +689,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "연평균",
   },
   vi: {
-    sentAqi: "Không khí ở {city} hôm nay {band} — US AQI {aqi}, AQI châu Âu {eu} ({euBand}).",
-    sentAqiHere: "Không khí ở đây hôm nay {band} — US AQI {aqi}, AQI châu Âu {eu} ({euBand}).",
+    sentAqi: "Không khí ở {city} hôm nay ở mức {band} — US AQI {aqi}, AQI châu Âu {eu} ({euBand}).",
+    sentAqiHere: "Không khí ở đây hôm nay ở mức {band} — US AQI {aqi}, AQI châu Âu {eu} ({euBand}).",
     sentDominant: "Gánh nặng lớn nhất đến từ {pollutant}, ở mức {value} µg/m³ ({level}).",
     sentPm: "Bụi mịn ở mức {pm25} µg/m³ PM2.5 và {pm10} µg/m³ PM10 — {verdict}.",
     pmWho: "dưới giá trị hướng dẫn năm của WHO là 5 µg/m³",

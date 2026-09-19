@@ -39,7 +39,7 @@ export const POLLEN_HUB_COPY_EN: Record<string, string> = {
 
 export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
   de: {
-    sentActive: "In {city} sind heute {active} von {total} erfassten Allergenen in der Luft.",
+    sentActive: "In {city}: heute {active} von {total} erfassten Allergenen in der Luft.",
     sentWorst: "Die stärkste Belastung geht von {type} aus ({value} Pollen/m³, Stufe {level}).",
     sentWorstNone: "Keines davon liegt derzeit über der Schwelle zur geringen Belastung.",
     sentRain: "Ab {t} wäscht Regen die Pollen aus der Luft.",
@@ -55,7 +55,7 @@ export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> 
   },
   es: {
     sentActive: "En {city} hay hoy {active} de {total} alérgenos registrados en el aire.",
-    sentWorst: "La mayor carga procede de {type} ({value} granos/m³, nivel {level}).",
+    sentWorst: "La mayor carga — {type}: {value} granos/m³, nivel {level}.",
     sentWorstNone: "Ninguno supera ahora mismo el umbral de carga baja.",
     sentRain: "A partir de las {t} la lluvia limpia el aire de polen.",
     sentPeak: "Las horas de mayor carga son {range}.",
@@ -69,7 +69,7 @@ export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> 
       "Las fechas se mueven con el año: un febrero suave adelanta quince días al aliso y al abedul, y una primavera fría retrasa las gramíneas. Por eso el calendario es el marco y la previsión en directo de cada ciudad es la respuesta para hoy.",
   },
   fr: {
-    sentActive: "À {city}, {active} des {total} allergènes suivis sont dans l'air aujourd'hui.",
+    sentActive: "À {city} : {active} des {total} allergènes suivis dans l'air aujourd'hui.",
     sentWorst: "La charge la plus forte vient du pollen de {type} ({value} grains/m³, niveau {level}).",
     sentWorstNone: "Aucun ne dépasse actuellement le seuil de charge faible.",
     sentRain: "À partir de {t}, la pluie lessive le pollen présent dans l'air.",
@@ -84,8 +84,8 @@ export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> 
       "Les dates bougent avec l'année : un février doux avance l'aulne et le bouleau de quinze jours, un printemps froid retient les graminées. Le calendrier donne le cadre ; la prévision en direct de chaque ville donne la réponse du jour.",
   },
   it: {
-    sentActive: "A {city} oggi {active} dei {total} allergeni monitorati sono nell'aria.",
-    sentWorst: "Il carico maggiore viene da {type} ({value} granuli/m³, livello {level}).",
+    sentActive: "A {city}: oggi {active} dei {total} allergeni monitorati nell'aria.",
+    sentWorst: "Il carico maggiore — {type}: {value} granuli/m³, livello {level}.",
     sentWorstNone: "Nessuno di essi supera al momento la soglia di carico basso.",
     sentRain: "Dalle {t} la pioggia ripulisce l'aria dai pollini.",
     sentPeak: "Le ore più cariche sono {range}.",
@@ -100,7 +100,7 @@ export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> 
   },
   pt: {
     sentActive: "Em {city} há hoje {active} de {total} alergénios monitorizados no ar.",
-    sentWorst: "A maior carga vem de {type} ({value} grãos/m³, nível {level}).",
+    sentWorst: "A maior carga — {type}: {value} grãos/m³, nível {level}.",
     sentWorstNone: "Nenhum deles está acima do limiar de carga baixa neste momento.",
     sentRain: "A partir das {t} a chuva lava o pólen do ar.",
     sentPeak: "As horas de maior carga são {range}.",
@@ -114,7 +114,7 @@ export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> 
       "As datas deslocam-se com o ano: um fevereiro ameno adianta amieiro e bétula em quinze dias, uma primavera fria atrasa as gramíneas. Por isso o calendário é o enquadramento e a previsão em direto de cada cidade é a resposta para hoje.",
   },
   nl: {
-    sentActive: "In {city} zijn vandaag {active} van de {total} gevolgde allergenen in de lucht.",
+    sentActive: "In {city}: vandaag {active} van de {total} gevolgde allergenen in de lucht.",
     sentWorst: "De zwaarste belasting komt van {type} ({value} korrels/m³, niveau {level}).",
     sentWorstNone: "Geen daarvan ligt op dit moment boven de drempel voor lichte belasting.",
     sentRain: "Vanaf {t} wast regen de pollen uit de lucht.",
@@ -174,7 +174,7 @@ export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> 
       "Дати зсуваються разом із погодою року: м'який лютий зсуває вільху й березу на два тижні вперед, холодна весна затримує трави. Тому календар — це рамка, а відповідь на сьогодні дає живий прогноз на сторінці конкретного міста.",
   },
   ro: {
-    sentActive: "În {city} sunt astăzi în aer {active} din {total} alergeni monitorizați.",
+    sentActive: "{city}: astăzi {active} din {total} alergeni monitorizați în aer.",
     sentWorst: "Cea mai mare încărcătură vine de la {type} ({value} granule/m³, nivel {level}).",
     sentWorstNone: "Niciunul dintre ei nu depășește acum pragul de încărcătură scăzută.",
     sentRain: "De la {t} ploaia spală polenul din aer.",
@@ -325,7 +325,7 @@ export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> 
   },
   ca: {
     sentActive: "A {city} hi ha avui {active} de {total} al·lèrgens registrats a l'aire.",
-    sentWorst: "La càrrega més forta ve de {type} ({value} grans/m³, nivell {level}).",
+    sentWorst: "La càrrega més forta — {type}: {value} grans/m³, nivell {level}.",
     sentWorstNone: "Cap d'ells no supera ara mateix el llindar de càrrega baixa.",
     sentRain: "A partir de les {t}, la pluja arrossega el pol·len de l'aire.",
     sentPeak: "Les hores de més càrrega són {range}.",
