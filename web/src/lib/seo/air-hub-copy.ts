@@ -25,10 +25,10 @@ import type { PageLang } from "@/lib/seo/i18n-seo";
  */
 
 export const AIR_HUB_COPY_EN: Record<string, string> = {
-  sentAqi: "The air in {city} is {band} today — US AQI {aqi}, European AQI {eu} ({euBand}).",
+  sentAqi: "Air in {city} today: {band} — US AQI {aqi}, European AQI {eu} ({euBand}).",
   // Ohne aufgeloesten Ortsnamen (Ortsverzeichnis nicht erreichbar): derselbe Satz ohne Namen,
   // statt eines Satzes mit einer Luecke darin.
-  sentAqiHere: "The air here is {band} today — US AQI {aqi}, European AQI {eu} ({euBand}).",
+  sentAqiHere: "Air here today: {band} — US AQI {aqi}, European AQI {eu} ({euBand}).",
   sentDominant: "The largest burden comes from {pollutant} at {value} µg/m³ ({level}).",
   sentPm: "Particulates stand at {pm25} µg/m³ PM2.5 and {pm10} µg/m³ PM10 — {verdict}.",
   pmWho: "below the WHO annual guideline of 5 µg/m³",
@@ -49,8 +49,8 @@ export const AIR_HUB_COPY_EN: Record<string, string> = {
 
 export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
   de: {
-    sentAqi: "Die Luft in {city} ist heute {band} – US AQI {aqi}, Europäischer AQI {eu} ({euBand}).",
-    sentAqiHere: "Die Luft ist hier heute {band} – US AQI {aqi}, Europäischer AQI {eu} ({euBand}).",
+    sentAqi: "Die Luft in {city} heute: {band} – US AQI {aqi}, Europäischer AQI {eu} ({euBand}).",
+    sentAqiHere: "Die Luft hier heute: {band} – US AQI {aqi}, Europäischer AQI {eu} ({euBand}).",
     sentDominant: "Die größte Belastung geht von {pollutant} aus, mit {value} µg/m³ ({level}).",
     sentPm: "Feinstaub liegt bei {pm25} µg/m³ PM2.5 und {pm10} µg/m³ PM10 – {verdict}.",
     pmWho: "unter dem WHO-Jahresrichtwert von 5 µg/m³",
@@ -69,8 +69,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Jahresmittel",
   },
   es: {
-    sentAqi: "El aire de {city} hoy es {band}: US AQI {aqi}, ICA europeo {eu} ({euBand}).",
-    sentAqiHere: "Aquí el aire hoy es {band}: US AQI {aqi}, ICA europeo {eu} ({euBand}).",
+    sentAqi: "El aire de {city} hoy: {band} — US AQI {aqi}, ICA europeo {eu} ({euBand}).",
+    sentAqiHere: "El aire aquí hoy: {band} — US AQI {aqi}, ICA europeo {eu} ({euBand}).",
     sentDominant: "La mayor carga procede de {pollutant}, con {value} µg/m³ ({level}).",
     sentPm: "Las partículas están en {pm25} µg/m³ de PM2.5 y {pm10} µg/m³ de PM10: {verdict}.",
     pmWho: "por debajo del valor guía anual de la OMS de 5 µg/m³",
@@ -89,8 +89,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Media anual",
   },
   fr: {
-    sentAqi: "L'air à {city} est {band} aujourd'hui — US AQI {aqi}, IQA européen {eu} ({euBand}).",
-    sentAqiHere: "L'air ici est {band} aujourd'hui — US AQI {aqi}, IQA européen {eu} ({euBand}).",
+    sentAqi: "L'air à {city} aujourd'hui : {band} — US AQI {aqi}, IQA européen {eu} ({euBand}).",
+    sentAqiHere: "L'air ici aujourd'hui : {band} — US AQI {aqi}, IQA européen {eu} ({euBand}).",
     sentDominant: "La charge la plus forte vient de {pollutant}, à {value} µg/m³ ({level}).",
     sentPm: "Les particules sont à {pm25} µg/m³ de PM2.5 et {pm10} µg/m³ de PM10 — {verdict}.",
     pmWho: "sous la valeur guide annuelle de l'OMS de 5 µg/m³",
@@ -109,8 +109,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Moyenne annuelle",
   },
   it: {
-    sentAqi: "L'aria a {city} oggi è {band} — US AQI {aqi}, IQA europeo {eu} ({euBand}).",
-    sentAqiHere: "L'aria qui oggi è {band} — US AQI {aqi}, IQA europeo {eu} ({euBand}).",
+    sentAqi: "L'aria a {city} oggi: {band} — US AQI {aqi}, IQA europeo {eu} ({euBand}).",
+    sentAqiHere: "L'aria qui oggi: {band} — US AQI {aqi}, IQA europeo {eu} ({euBand}).",
     sentDominant: "Il carico maggiore viene da {pollutant}, con {value} µg/m³ ({level}).",
     sentPm: "Il particolato è a {pm25} µg/m³ di PM2.5 e {pm10} µg/m³ di PM10 — {verdict}.",
     pmWho: "sotto il valore guida annuale dell'OMS di 5 µg/m³",
@@ -129,8 +129,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Media annua",
   },
   pt: {
-    sentAqi: "O ar em {city} hoje está {band} — US AQI {aqi}, IQA europeu {eu} ({euBand}).",
-    sentAqiHere: "O ar aqui hoje está {band} — US AQI {aqi}, IQA europeu {eu} ({euBand}).",
+    sentAqi: "O ar em {city} hoje: {band} — US AQI {aqi}, IQA europeu {eu} ({euBand}).",
+    sentAqiHere: "O ar aqui hoje: {band} — US AQI {aqi}, IQA europeu {eu} ({euBand}).",
     sentDominant: "A maior carga vem de {pollutant}, com {value} µg/m³ ({level}).",
     sentPm: "As partículas estão em {pm25} µg/m³ de PM2.5 e {pm10} µg/m³ de PM10 — {verdict}.",
     pmWho: "abaixo do valor-guia anual da OMS de 5 µg/m³",
@@ -149,8 +149,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Média anual",
   },
   nl: {
-    sentAqi: "De lucht in {city} is vandaag {band} – US AQI {aqi}, Europese LKI {eu} ({euBand}).",
-    sentAqiHere: "De lucht hier is vandaag {band} – US AQI {aqi}, Europese LKI {eu} ({euBand}).",
+    sentAqi: "De lucht in {city} vandaag: {band} – US AQI {aqi}, Europese LKI {eu} ({euBand}).",
+    sentAqiHere: "De lucht hier vandaag: {band} – US AQI {aqi}, Europese LKI {eu} ({euBand}).",
     sentDominant: "De grootste belasting komt van {pollutant}, met {value} µg/m³ ({level}).",
     sentPm: "Fijnstof staat op {pm25} µg/m³ PM2.5 en {pm10} µg/m³ PM10 – {verdict}.",
     pmWho: "onder de WHO-jaarrichtwaarde van 5 µg/m³",
@@ -169,8 +169,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Jaargemiddelde",
   },
   pl: {
-    sentAqi: "Powietrze w {city} jest dziś {band} – US AQI {aqi}, europejski AQI {eu} ({euBand}).",
-    sentAqiHere: "Powietrze tutaj jest dziś {band} – US AQI {aqi}, europejski AQI {eu} ({euBand}).",
+    sentAqi: "Powietrze w mieście {city} dziś: {band} – US AQI {aqi}, europejski AQI {eu} ({euBand}).",
+    sentAqiHere: "Powietrze tutaj dziś: {band} – US AQI {aqi}, europejski AQI {eu} ({euBand}).",
     sentDominant: "Największe obciążenie pochodzi od {pollutant}, przy {value} µg/m³ ({level}).",
     sentPm: "Pyły wynoszą {pm25} µg/m³ PM2.5 i {pm10} µg/m³ PM10 – {verdict}.",
     pmWho: "poniżej rocznej wartości wskaźnikowej WHO wynoszącej 5 µg/m³",
@@ -189,8 +189,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Średnia roczna",
   },
   ru: {
-    sentAqi: "Воздух в городе {city} сегодня {band} — US AQI {aqi}, европейский AQI {eu} ({euBand}).",
-    sentAqiHere: "Воздух здесь сегодня {band} — US AQI {aqi}, европейский AQI {eu} ({euBand}).",
+    sentAqi: "Воздух в городе {city} сегодня: {band} — US AQI {aqi}, европейский AQI {eu} ({euBand}).",
+    sentAqiHere: "Воздух здесь сегодня: {band} — US AQI {aqi}, европейский AQI {eu} ({euBand}).",
     sentDominant: "Наибольшая нагрузка приходится на {pollutant} — {value} мкг/м³ ({level}).",
     sentPm: "Взвешенные частицы: {pm25} мкг/м³ PM2.5 и {pm10} мкг/м³ PM10 — {verdict}.",
     pmWho: "ниже годового рекомендательного значения ВОЗ в 5 мкг/м³",
@@ -209,8 +209,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Среднегодовое",
   },
   uk: {
-    sentAqi: "Повітря в місті {city} сьогодні {band} — US AQI {aqi}, європейський AQI {eu} ({euBand}).",
-    sentAqiHere: "Повітря тут сьогодні {band} — US AQI {aqi}, європейський AQI {eu} ({euBand}).",
+    sentAqi: "Повітря в місті {city} сьогодні: {band} — US AQI {aqi}, європейський AQI {eu} ({euBand}).",
+    sentAqiHere: "Повітря тут сьогодні: {band} — US AQI {aqi}, європейський AQI {eu} ({euBand}).",
     sentDominant: "Найбільше навантаження дає {pollutant} — {value} мкг/м³ ({level}).",
     sentPm: "Завислі частинки: {pm25} мкг/м³ PM2.5 і {pm10} мкг/м³ PM10 — {verdict}.",
     pmWho: "нижче річного орієнтовного значення ВООЗ у 5 мкг/м³",
@@ -229,8 +229,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Середньорічне",
   },
   ro: {
-    sentAqi: "Aerul din {city} este astăzi {band} — US AQI {aqi}, ICA european {eu} ({euBand}).",
-    sentAqiHere: "Aerul de aici este astăzi {band} — US AQI {aqi}, ICA european {eu} ({euBand}).",
+    sentAqi: "Aerul din {city} astăzi: {band} — US AQI {aqi}, ICA european {eu} ({euBand}).",
+    sentAqiHere: "Aerul de aici astăzi: {band} — US AQI {aqi}, ICA european {eu} ({euBand}).",
     sentDominant: "Cea mai mare încărcătură vine de la {pollutant}, cu {value} µg/m³ ({level}).",
     sentPm: "Pulberile sunt la {pm25} µg/m³ PM2.5 și {pm10} µg/m³ PM10 — {verdict}.",
     pmWho: "sub valoarea-ghid anuală a OMS de 5 µg/m³",
@@ -249,8 +249,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Medie anuală",
   },
   el: {
-    sentAqi: "Ο αέρας σε {city} είναι σήμερα {band} — US AQI {aqi}, Ευρωπαϊκός AQI {eu} ({euBand}).",
-    sentAqiHere: "Ο αέρας εδώ είναι σήμερα {band} — US AQI {aqi}, Ευρωπαϊκός AQI {eu} ({euBand}).",
+    sentAqi: "Ο αέρας στην πόλη {city} σήμερα: {band} — US AQI {aqi}, Ευρωπαϊκός AQI {eu} ({euBand}).",
+    sentAqiHere: "Ο αέρας εδώ σήμερα: {band} — US AQI {aqi}, Ευρωπαϊκός AQI {eu} ({euBand}).",
     sentDominant: "Το μεγαλύτερο φορτίο προέρχεται από {pollutant}, στα {value} µg/m³ ({level}).",
     sentPm: "Τα αιωρούμενα σωματίδια είναι στα {pm25} µg/m³ PM2.5 και {pm10} µg/m³ PM10 — {verdict}.",
     pmWho: "κάτω από την ετήσια κατευθυντήρια τιμή του ΠΟΥ των 5 µg/m³",
@@ -269,8 +269,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Ετήσιος μέσος όρος",
   },
   sk: {
-    sentAqi: "Vzduch v meste {city} je dnes {band} – US AQI {aqi}, európsky AQI {eu} ({euBand}).",
-    sentAqiHere: "Vzduch tu je dnes {band} – US AQI {aqi}, európsky AQI {eu} ({euBand}).",
+    sentAqi: "Vzduch v meste {city} dnes: {band} – US AQI {aqi}, európsky AQI {eu} ({euBand}).",
+    sentAqiHere: "Vzduch tu dnes: {band} – US AQI {aqi}, európsky AQI {eu} ({euBand}).",
     sentDominant: "Najväčšiu záťaž spôsobuje {pollutant} pri {value} µg/m³ ({level}).",
     sentPm: "Prachové častice dosahujú {pm25} µg/m³ PM2.5 a {pm10} µg/m³ PM10 – {verdict}.",
     pmWho: "pod ročnou odporúčanou hodnotou WHO 5 µg/m³",
@@ -289,8 +289,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Ročný priemer",
   },
   sv: {
-    sentAqi: "Luften i {city} är i dag {band} – US AQI {aqi}, europeiskt AQI {eu} ({euBand}).",
-    sentAqiHere: "Luften här är i dag {band} – US AQI {aqi}, europeiskt AQI {eu} ({euBand}).",
+    sentAqi: "Luften i {city} i dag: {band} – US AQI {aqi}, europeiskt AQI {eu} ({euBand}).",
+    sentAqiHere: "Luften här i dag: {band} – US AQI {aqi}, europeiskt AQI {eu} ({euBand}).",
     sentDominant: "Den största belastningen kommer från {pollutant}, med {value} µg/m³ ({level}).",
     sentPm: "Partiklarna ligger på {pm25} µg/m³ PM2.5 och {pm10} µg/m³ PM10 – {verdict}.",
     pmWho: "under WHO:s årsriktvärde på 5 µg/m³",
@@ -309,8 +309,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Årsmedelvärde",
   },
   fi: {
-    sentAqi: "Ilma paikkakunnalla {city} on tänään {band} – US AQI {aqi}, Euroopan AQI {eu} ({euBand}).",
-    sentAqiHere: "Ilma täällä on tänään {band} – US AQI {aqi}, Euroopan AQI {eu} ({euBand}).",
+    sentAqi: "Ilma paikkakunnalla {city} tänään: {band} – US AQI {aqi}, Euroopan AQI {eu} ({euBand}).",
+    sentAqiHere: "Ilma täällä tänään: {band} – US AQI {aqi}, Euroopan AQI {eu} ({euBand}).",
     sentDominant: "Suurin kuormitus tulee epäpuhtaudesta {pollutant}, {value} µg/m³ ({level}).",
     sentPm: "Hiukkaspitoisuudet ovat {pm25} µg/m³ PM2.5 ja {pm10} µg/m³ PM10 – {verdict}.",
     pmWho: "alle WHO:n vuosiohjearvon 5 µg/m³",
@@ -329,8 +329,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Vuosikeskiarvo",
   },
   nb: {
-    sentAqi: "Lufta i {city} er i dag {band} – US AQI {aqi}, europeisk AQI {eu} ({euBand}).",
-    sentAqiHere: "Lufta her er i dag {band} – US AQI {aqi}, europeisk AQI {eu} ({euBand}).",
+    sentAqi: "Lufta i {city} i dag: {band} – US AQI {aqi}, europeisk AQI {eu} ({euBand}).",
+    sentAqiHere: "Lufta her i dag: {band} – US AQI {aqi}, europeisk AQI {eu} ({euBand}).",
     sentDominant: "Den største belastningen kommer fra {pollutant}, på {value} µg/m³ ({level}).",
     sentPm: "Partiklene ligger på {pm25} µg/m³ PM2.5 og {pm10} µg/m³ PM10 – {verdict}.",
     pmWho: "under WHOs veiledende årsverdi på 5 µg/m³",
@@ -349,8 +349,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Årsmiddel",
   },
   bg: {
-    sentAqi: "Качеството на въздуха в {city} днес е {band} – US AQI {aqi}, европейски AQI {eu} ({euBand}).",
-    sentAqiHere: "Качеството на въздуха тук днес е {band} – US AQI {aqi}, европейски AQI {eu} ({euBand}).",
+    sentAqi: "Качеството на въздуха в {city} днес: {band} – US AQI {aqi}, европейски AQI {eu} ({euBand}).",
+    sentAqiHere: "Качеството на въздуха тук днес: {band} – US AQI {aqi}, европейски AQI {eu} ({euBand}).",
     sentDominant: "Най-голямото натоварване идва от {pollutant} при {value} µg/m³ ({level}).",
     sentPm: "Праховите частици са {pm25} µg/m³ PM2.5 и {pm10} µg/m³ PM10 – {verdict}.",
     pmWho: "под годишната насочваща стойност на СЗО от 5 µg/m³",
@@ -369,8 +369,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Средногодишно",
   },
   hr: {
-    sentAqi: "Kvaliteta zraka u gradu {city} danas je {band} – US AQI {aqi}, europski AQI {eu} ({euBand}).",
-    sentAqiHere: "Kvaliteta zraka je ovdje danas {band} – US AQI {aqi}, europski AQI {eu} ({euBand}).",
+    sentAqi: "Kvaliteta zraka u gradu {city} danas: {band} – US AQI {aqi}, europski AQI {eu} ({euBand}).",
+    sentAqiHere: "Kvaliteta zraka ovdje danas: {band} – US AQI {aqi}, europski AQI {eu} ({euBand}).",
     sentDominant: "Najveće opterećenje dolazi od {pollutant} s {value} µg/m³ ({level}).",
     sentPm: "Lebdeće čestice iznose {pm25} µg/m³ PM2.5 i {pm10} µg/m³ PM10 – {verdict}.",
     pmWho: "ispod godišnje smjernice SZO-a od 5 µg/m³",
@@ -389,8 +389,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Godišnji prosjek",
   },
   lv: {
-    sentAqi: "Gaisa kvalitāte vietā {city} šodien ir {band} – US AQI {aqi}, Eiropas AQI {eu} ({euBand}).",
-    sentAqiHere: "Gaisa kvalitāte šeit šodien ir {band} – US AQI {aqi}, Eiropas AQI {eu} ({euBand}).",
+    sentAqi: "Gaisa kvalitāte vietā {city} šodien: {band} – US AQI {aqi}, Eiropas AQI {eu} ({euBand}).",
+    sentAqiHere: "Gaisa kvalitāte šeit šodien: {band} – US AQI {aqi}, Eiropas AQI {eu} ({euBand}).",
     sentDominant: "Lielāko slodzi rada {pollutant} ar {value} µg/m³ ({level}).",
     sentPm: "Daļiņu līmenis ir {pm25} µg/m³ PM2.5 un {pm10} µg/m³ PM10 – {verdict}.",
     pmWho: "zem PVO gada vadlīnijas 5 µg/m³",
@@ -409,8 +409,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Gada vidējais",
   },
   et: {
-    sentAqi: "Õhk kohas {city} on täna {band} – US AQI {aqi}, Euroopa AQI {eu} ({euBand}).",
-    sentAqiHere: "Õhk on siin täna {band} – US AQI {aqi}, Euroopa AQI {eu} ({euBand}).",
+    sentAqi: "Õhk kohas {city} täna: {band} – US AQI {aqi}, Euroopa AQI {eu} ({euBand}).",
+    sentAqiHere: "Õhk siin täna: {band} – US AQI {aqi}, Euroopa AQI {eu} ({euBand}).",
     sentDominant: "Suurima koormuse annab {pollutant} tasemel {value} µg/m³ ({level}).",
     sentPm: "Osakeste sisaldus on {pm25} µg/m³ PM2.5 ja {pm10} µg/m³ PM10 – {verdict}.",
     pmWho: "alla WHO aasta suunisväärtuse 5 µg/m³",
@@ -429,8 +429,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Aasta keskmine",
   },
   ca: {
-    sentAqi: "L'aire a {city} avui és {band} — US AQI {aqi}, ICA europeu {eu} ({euBand}).",
-    sentAqiHere: "L'aire aquí avui és {band} — US AQI {aqi}, ICA europeu {eu} ({euBand}).",
+    sentAqi: "L'aire a {city} avui: {band} — US AQI {aqi}, ICA europeu {eu} ({euBand}).",
+    sentAqiHere: "L'aire aquí avui: {band} — US AQI {aqi}, ICA europeu {eu} ({euBand}).",
     sentDominant: "La càrrega més gran ve de {pollutant}, amb {value} µg/m³ ({level}).",
     sentPm: "Les partícules són a {pm25} µg/m³ de PM2.5 i {pm10} µg/m³ de PM10 — {verdict}.",
     pmWho: "per sota del valor guia anual de l'OMS de 5 µg/m³",
@@ -449,8 +449,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Mitjana anual",
   },
   is: {
-    sentAqi: "Loftið í {city} er í dag {band} – US AQI {aqi}, evrópsk loftgæðavísitala {eu} ({euBand}).",
-    sentAqiHere: "Loftið hér er í dag {band} – US AQI {aqi}, evrópsk loftgæðavísitala {eu} ({euBand}).",
+    sentAqi: "Loftið í {city} í dag: {band} – US AQI {aqi}, evrópsk loftgæðavísitala {eu} ({euBand}).",
+    sentAqiHere: "Loftið hér í dag: {band} – US AQI {aqi}, evrópsk loftgæðavísitala {eu} ({euBand}).",
     sentDominant: "Mesta álagið kemur frá {pollutant}, við {value} µg/m³ ({level}).",
     sentPm: "Svifryk mælist {pm25} µg/m³ PM2.5 og {pm10} µg/m³ PM10 – {verdict}.",
     pmWho: "undir ársviðmiði WHO sem er 5 µg/m³",
@@ -509,8 +509,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "المتوسط السنوي",
   },
   cs: {
-    sentAqi: "Vzduch ve městě {city} je dnes {band} – US AQI {aqi}, evropský AQI {eu} ({euBand}).",
-    sentAqiHere: "Vzduch je tu dnes {band} – US AQI {aqi}, evropský AQI {eu} ({euBand}).",
+    sentAqi: "Vzduch ve městě {city} dnes: {band} – US AQI {aqi}, evropský AQI {eu} ({euBand}).",
+    sentAqiHere: "Vzduch tu dnes: {band} – US AQI {aqi}, evropský AQI {eu} ({euBand}).",
     sentDominant: "Největší zátěž způsobuje {pollutant} při {value} µg/m³ ({level}).",
     sentPm: "Prachové částice dosahují {pm25} µg/m³ PM2.5 a {pm10} µg/m³ PM10 – {verdict}.",
     pmWho: "pod roční doporučenou hodnotou WHO 5 µg/m³",
@@ -549,8 +549,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Éves átlag",
   },
   da: {
-    sentAqi: "Luften i {city} er i dag {band} – US AQI {aqi}, europæisk AQI {eu} ({euBand}).",
-    sentAqiHere: "Luften her er i dag {band} – US AQI {aqi}, europæisk AQI {eu} ({euBand}).",
+    sentAqi: "Luften i {city} i dag: {band} – US AQI {aqi}, europæisk AQI {eu} ({euBand}).",
+    sentAqiHere: "Luften her i dag: {band} – US AQI {aqi}, europæisk AQI {eu} ({euBand}).",
     sentDominant: "Den største belastning kommer fra {pollutant} med {value} µg/m³ ({level}).",
     sentPm: "Partiklerne ligger på {pm25} µg/m³ PM2.5 og {pm10} µg/m³ PM10 – {verdict}.",
     pmWho: "under WHO's årlige vejledende værdi på 5 µg/m³",
@@ -569,8 +569,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Årsgennemsnit",
   },
   sl: {
-    sentAqi: "Kakovost zraka v kraju {city} je danes {band} – US AQI {aqi}, evropski AQI {eu} ({euBand}).",
-    sentAqiHere: "Kakovost zraka je tu danes {band} – US AQI {aqi}, evropski AQI {eu} ({euBand}).",
+    sentAqi: "Kakovost zraka v kraju {city} danes: {band} – US AQI {aqi}, evropski AQI {eu} ({euBand}).",
+    sentAqiHere: "Kakovost zraka tu danes: {band} – US AQI {aqi}, evropski AQI {eu} ({euBand}).",
     sentDominant: "Največjo obremenitev povzroča {pollutant} pri {value} µg/m³ ({level}).",
     sentPm: "Delci dosegajo {pm25} µg/m³ PM2.5 in {pm10} µg/m³ PM10 – {verdict}.",
     pmWho: "pod letno smernico SZO (5 µg/m³)",
@@ -589,8 +589,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Letno povprečje",
   },
   lt: {
-    sentAqi: "Oro kokybė vietovėje {city} šiandien yra {band} – US AQI {aqi}, Europos AQI {eu} ({euBand}).",
-    sentAqiHere: "Oro kokybė čia šiandien yra {band} – US AQI {aqi}, Europos AQI {eu} ({euBand}).",
+    sentAqi: "Oro kokybė vietovėje {city} šiandien: {band} – US AQI {aqi}, Europos AQI {eu} ({euBand}).",
+    sentAqiHere: "Oro kokybė čia šiandien: {band} – US AQI {aqi}, Europos AQI {eu} ({euBand}).",
     sentDominant: "Didžiausią apkrovą sukelia {pollutant} – {value} µg/m³ ({level}).",
     sentPm: "Kietosios dalelės yra {pm25} µg/m³ KD2.5 ir {pm10} µg/m³ KD10 – {verdict}.",
     pmWho: "žemiau PSO metinės gairės 5 µg/m³",
