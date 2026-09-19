@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 import { SEO_LANGS, isSeoLang } from "@/lib/seo/i18n-seo";
 import { hasHubLocale } from "@/lib/seo/hub-i18n";
 import { BeachHubView } from "@/components/seo/BeachHubView";
+import { CollectionHubLive } from "@/components/seo/CollectionHubLive";
+import { hubEntries } from "@/lib/seo/collection-hub-entries";
 import { beachHubMetadata, beachHubLd, beachSeeds } from "@/lib/seo/beach-hub";
 
-export const revalidate = 86400;
+export const revalidate = 1800;
 
 // ISR switch. Behind the [lang] segment a route WITHOUT this export renders ON REQUEST:
 // the `revalidate` above is then decoration, nothing reaches the ISR cache, and the streamed
@@ -37,6 +39,7 @@ export default async function LocalizedBeachHubPage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: beachHubLd(seed) }} />
+      <CollectionHubLive vertical="beach" lang={lang} prefix={`/${lang}`} entries={hubEntries("beach", lang)} />
       <BeachHubView lang={seed} places={beachSeeds()} />
     </>
   );

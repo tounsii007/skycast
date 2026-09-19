@@ -43,8 +43,25 @@ export async function collectionLive(opts: {
   region: string;
   /** Startwert der Formulierungswahl — stabil je Seite, z. B. "beach:country:spain". */
   seedKey: string;
+  /**
+   * Wie viele Eintraege die SEITE fuehrt, falls `entries` nur eine Stichprobe ist.
+   *
+   * Die Einstiegsseiten holen Werte fuer zwoelf gestreute Eintraege, listen aber alle 2.405 —
+   * ohne diese Angabe schrieb der Zaehlsatz „Weltweit: 12 Strände auf dieser Seite" unter eine
+   * Liste mit 2.405 Namen. Beim Laender-Hub sind Stichprobe und Liste identisch, dort bleibt
+   * das Feld leer.
+   */
+  total?: number;
+  /**
+   * Die volle Liste der Seite, falls `entries` eine Stichprobe ist — nur fuer die Geometrie.
+   *
+   * Ohne sie nannte die Nord-Sued-Spanne „die beiden Enden dieser Seite" und meinte die Enden
+   * der zwoelf gemessenen Punkte. Werte braucht dieser Satz keine, nur Koordinaten und Hoehen.
+   */
+  geoAll?: Array<{ name: string; lat: number; lon: number; elevationM?: number }>;
 }): Promise<CollectionLive> {
   const { entries, lang, vertical, region, seedKey } = opts;
+  const total = opts.total ?? entries.length;
   const tag = BCP47[lang];
   const dict = collectionTemplates(lang);
   const points = entries.slice(0, MAX_POINTS);
@@ -86,7 +103,15 @@ export async function collectionLive(opts: {
   return {
     chips,
     chipLabel: anySea ? ps(lang, "surf.waterTemp") : ps(lang, "nowcast.temperature"),
-    prose: collectionProse(withLive, { lang, vertical, region, seedKey, sea: wantsSea && anySea, total: entries.length }),
+    prose: collectionProse(withLive, {
+      lang,
+      vertical,
+      region,
+      seedKey,
+      sea: wantsSea && anySea,
+      total,
+      geoAll: opts.geoAll,
+    }),
   };
 }
 
@@ -98,13 +123,22 @@ export async function collectionLive(opts: {
  */
 export function collectionProse(
   entries: CollectionEntry[],
-  o: { lang: PageLang; vertical: CollectionVertical; region: string; seedKey: string; sea?: boolean; total?: number },
+  o: {
+    lang: PageLang;
+    vertical: CollectionVertical;
+    region: string;
+    seedKey: string;
+    sea?: boolean;
+    total?: number;
+    geoAll?: Array<{ name: string; lat: number; lon: number; elevationM?: number }>;
+  },
 ): string {
   const { lang, vertical, region, seedKey } = o;
   const tag = BCP47[lang];
   const dict = collectionTemplates(lang);
   const facts = collectionFacts(entries, {
     sea: o.sea ?? false,
+    geoAll: o.geoAll,
     temp: (c) => fmtTemp(c, "metric", true, tag),
     // OHNE Einheit: „m" steht in der Vorlage, weil es in kyrillischer, griechischer und
     // arabischer Schrift anders heisst (м, μ, م) — und die Vorlagen schrieben ihre Kilometer
@@ -125,5 +159,7 @@ export function collectionProse(
         .replace(/\{region\}/g, region)
     : "";
 
-  return [lead, composeCollectionProse(dict, facts, seedKey, 3)].filter(Boolean).join(" ");
+  // Koreanisch setzt zwischen Saetzen sehr wohl ein Leerzeichen — nur ja und zh nicht.
+  const glue = lang === "ja" || lang === "zh" ? "" : " ";
+  return [lead, composeCollectionProse(dict, facts, seedKey, 3, glue)].filter(Boolean).join(glue);
 }

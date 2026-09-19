@@ -4,8 +4,10 @@ import { ps, summitLanguages } from "@/lib/seo/i18n-seo-pages";
 import { OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { MountainsHub } from "@/components/seo/MountainsHub";
+import { CollectionHubLive } from "@/components/seo/CollectionHubLive";
+import { hubEntries } from "@/lib/seo/collection-hub-entries";
 
-export const revalidate = 86400;
+export const revalidate = 1800;
 
 export function generateMetadata(): Metadata {
   const title = ps("en", "summit.hubMetaTitle");
@@ -22,6 +24,11 @@ export function generateMetadata(): Metadata {
   };
 }
 
-export default function MountainsHubPage() {
-  return <MountainsHub lang="en" />;
+export default async function MountainsHubPage() {
+  return (
+    <>
+      <CollectionHubLive vertical="mountain" lang={"en"} prefix={""} entries={hubEntries("mountain", "en")} />
+      <MountainsHub lang="en" />
+    </>
+  );
 }

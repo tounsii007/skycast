@@ -99,6 +99,45 @@ describe("collectionFacts", () => {
     expect(a).toBe(b);
   });
 
+  // Der Fehler, den das verhindert, stand auf der Entwicklungsfassung von /de/beach-weather:
+  // „María la Gorda und Castara Bay markieren die beiden Enden dieser Seite – rund 1.170 km"
+  // unter einer Liste von 2.405 Straenden rund um die Welt. Die Einstiegsseiten MESSEN zwoelf
+  // gestreute Eintraege, LISTEN aber alle; Spanne und hoechster Punkt kosten keinen Abruf und
+  // muessen deshalb ueber die volle Liste laufen.
+  it("measures the span over the WHOLE page, not over the sampled entries", () => {
+    const sample = [
+      { name: "Nizza", lat: 43.7, lon: 7.27, brief: brief(24), elevationM: 10 },
+      { name: "Palermo", lat: 38.12, lon: 13.36, brief: brief(27), elevationM: 20 },
+    ];
+    const all = [
+      ...sample,
+      { name: "Tromsø", lat: 69.65, lon: 18.96, elevationM: 5 },
+      { name: "Kapstadt", lat: -33.92, lon: 18.42, elevationM: 1086 },
+    ];
+    const withAll = collectionFacts(sample, { ...O, geoAll: all });
+    const span = withAll.find((f) => f.kind === "spanNS");
+    expect(span?.vars.north, "Norden kommt aus der Stichprobe statt aus der Liste").toBe("Tromsø");
+    expect(span?.vars.south).toBe("Kapstadt");
+    expect(withAll.find((f) => f.kind === "highest")?.vars.name).toBe("Kapstadt");
+
+    // Ohne `geoAll` bleibt alles wie zuvor: die Laenderseiten messen, was sie listen.
+    const plain = collectionFacts(sample, O);
+    expect(plain.find((f) => f.kind === "spanNS")?.vars.north).toBe("Nizza");
+  });
+
+  // Im Japanischen und Chinesischen traegt das „。" den Abstand schon; ein Leerzeichen dahinter
+  // ist sichtbarer Fremdkoerper. Koreanisch dagegen setzt eines und muss es behalten.
+  it("joins CJK sentences without a space, but keeps it for Korean", () => {
+    const dict = collectionTemplates("de");
+    const facts = collectionFacts(SPREAD, O);
+    const tight = composeCollectionProse(dict, facts, "x", 3, "");
+    const loose = composeCollectionProse(dict, facts, "x", 3);
+    // Selbstprobe: ohne mehrere Saetze wuerde der Vergleich nichts pruefen.
+    expect(loose, "zu wenige Fakten, der Vergleich traegt nichts").toContain(". ");
+    expect(tight).not.toContain(". ");
+    expect(loose.length - tight.length, "die Fuge ist nicht die einzige Differenz").toBeGreaterThan(0);
+  });
+
   it("stays silent instead of inventing when there is nothing to measure", () => {
     const bare = [{ name: "A", lat: 10, lon: 10 }, { name: "B", lat: 10.1, lon: 10.1 }];
     expect(collectionFacts(bare, O)).toEqual([]);

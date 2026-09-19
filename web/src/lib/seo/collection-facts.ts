@@ -83,6 +83,14 @@ export interface FactOptions {
    * Zahl zu benennen. Zwei Temperaturen ohne Etikett nebeneinander sind schlechter als eine.
    */
   sea: boolean;
+  /**
+   * Die VOLLE Liste der Seite, falls `entries` nur die gemessene Stichprobe ist.
+   *
+   * Nur die Geometrie nutzt sie (Nord-Sued-Spanne, hoechster Punkt) — die kostet keinen Abruf
+   * und darf deshalb nicht von zwoelf Stichproben abhaengen. Alles Uebrige bleibt auf den
+   * gemessenen Eintraegen.
+   */
+  geoAll?: CollectionEntry[];
   /** Formatierer der aufrufenden Seite — Zahlen kommen fertig mit Einheit herein. */
   temp: (c: number) => string;
   len: (m: number) => string;
@@ -100,7 +108,15 @@ export function collectionFacts(entries: CollectionEntry[], o: FactOptions): Col
   if (entries.length < 2) return out;
 
   // ── Geografie (immer da, auch ohne Live-Werte) ─────────────────────────────────────────
-  const byLat = [...entries].sort((a, b) => b.lat - a.lat);
+  //
+  // Bewusst ueber `o.geoAll`, wo vorhanden: die Einstiegsseiten MESSEN nur eine Stichprobe von
+  // zwoelf Eintraegen, LISTEN aber alle. Aus der Stichprobe gerechnet behauptete der Satz
+  // „María la Gorda und Castara Bay markieren die beiden Enden dieser Seite – rund 1.170 km",
+  // waehrend die Seite 2.405 Straende ueber die ganze Welt fuehrt. Nord-Sued-Spanne und
+  // groesste Hoehe sind reine Geometrie und kosten keinen Abruf — sie gehoeren ueber die
+  // VOLLE Liste gerechnet, auch wenn die Messwerte aus der Stichprobe kommen.
+  const geo = o.geoAll ?? entries;
+  const byLat = [...geo].sort((a, b) => b.lat - a.lat);
   const north = byLat[0];
   const south = byLat[byLat.length - 1];
   // Erst ab einem echten Abstand: bei zwei Straenden derselben Bucht ist „von … bis" albern.
@@ -114,7 +130,7 @@ export function collectionFacts(entries: CollectionEntry[], o: FactOptions): Col
     });
   }
 
-  const withEl = entries.filter((e) => typeof e.elevationM === "number") as Array<CollectionEntry & { elevationM: number }>;
+  const withEl = geo.filter((e) => typeof e.elevationM === "number") as Array<CollectionEntry & { elevationM: number }>;
   if (withEl.length >= 2) {
     const top = withEl.reduce((a, b) => (b.elevationM > a.elevationM ? b : a));
     out.push({
@@ -233,6 +249,12 @@ export function composeCollectionProse(
   facts: CollFact[],
   seedKey: string,
   limit = 3,
+  /**
+   * Was zwischen zwei Saetzen steht. Im Japanischen und Chinesischen NICHTS: das „。" traegt
+   * den Abstand schon in sich, ein Leerzeichen dahinter ist ein sichtbarer Fremdkoerper
+   * („546。 今日"). Dieselbe Unterscheidung macht wind-site-facts.ts seit jeher.
+   */
+  glue = " ",
 ): string {
   const usable = facts.filter((f) => dict[f.kind] || dict[`${f.kind}.2`]);
   if (!usable.length) return "";
@@ -255,5 +277,5 @@ export function composeCollectionProse(
       return tpl ? fill(tpl, f.vars) : "";
     })
     .filter(Boolean)
-    .join(" ");
+    .join(glue);
 }
