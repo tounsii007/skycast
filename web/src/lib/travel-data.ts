@@ -155,10 +155,10 @@ export const BEACHES: Destination[] = [
   { name: "Tulum", country: "Mexico", countryCode: "MX", lat: 20.2114, lon: -87.4654, blurb: "Caribbean white sand" },
   { name: "Playa del Carmen", country: "Mexico", countryCode: "MX", lat: 20.6296, lon: -87.0739, blurb: "Riviera Maya" },
   { name: "Punta Cana", country: "Dominican Rep.", countryCode: "DO", lat: 18.582, lon: -68.4055, blurb: "Coconut coast" },
-  { name: "Montego Bay", country: "Jamaica", countryCode: "JM", lat: 18.4762, lon: -77.8939, blurb: "Reggae shores" },
+  { name: "Montego Bay", country: "Jamaica", countryCode: "JM", lat: 18.493, lon: -77.92, blurb: "Reggae shores" },
   { name: "Nassau", country: "Bahamas", countryCode: "BS", lat: 25.0443, lon: -77.3504, blurb: "Cable Beach" },
   { name: "Varadero", country: "Cuba", countryCode: "CU", lat: 23.1394, lon: -81.2861, blurb: "Powder peninsula" },
-  { name: "Negril", country: "Jamaica", countryCode: "JM", lat: 18.2691, lon: -78.3489, blurb: "Seven Mile Beach" },
+  { name: "Negril", country: "Jamaica", countryCode: "JM", lat: 18.29, lon: -78.345, blurb: "Seven Mile Beach" },
   { name: "Aruba (Palm Beach)", country: "Aruba", countryCode: "AW", lat: 12.5571, lon: -70.0427, blurb: "Trade-wind sands" },
   { name: "Copacabana", country: "Brazil", countryCode: "BR", lat: -22.9711, lon: -43.1822, blurb: "Rio's icon" },
   { name: "Florianópolis", country: "Brazil", countryCode: "BR", lat: -27.5954, lon: -48.548, blurb: "Surf island" },
@@ -171,10 +171,10 @@ export const BEACHES: Destination[] = [
   { name: "Gran Canaria", country: "Spain", countryCode: "ES", lat: 28.143, lon: -15.435, blurb: "Maspalomas dunes" },
   { name: "Nice (Côte d'Azur)", country: "France", countryCode: "FR", lat: 43.7102, lon: 7.262, blurb: "Riviera pebble" },
   { name: "Saint-Tropez", country: "France", countryCode: "FR", lat: 43.2677, lon: 6.6407, blurb: "Pampelonne sand" },
-  { name: "Sardinia (Costa Smeralda)", country: "Italy", countryCode: "IT", lat: 41.1209, lon: 9.5212, blurb: "Emerald coast" },
+  { name: "Sardinia (Costa Smeralda)", country: "Italy", countryCode: "IT", lat: 41.08, lon: 9.54, blurb: "Emerald coast" },
   { name: "Amalfi", country: "Italy", countryCode: "IT", lat: 40.634, lon: 14.6027, blurb: "Cliffside coves" },
   { name: "Mykonos", country: "Greece", countryCode: "GR", lat: 37.4467, lon: 25.3289, blurb: "Aegean blue" },
-  { name: "Santorini", country: "Greece", countryCode: "GR", lat: 36.3932, lon: 25.4615, blurb: "Caldera beaches" },
+  { name: "Santorini", country: "Greece", countryCode: "GR", lat: 36.356, lon: 25.477, blurb: "Caldera beaches" },
   { name: "Crete", country: "Greece", countryCode: "GR", lat: 35.2717, lon: 23.54, blurb: "Elafonissi pink" },
   { name: "Rhodes", country: "Greece", countryCode: "GR", lat: 36.4349, lon: 28.2176, blurb: "Dodecanese sun" },
   { name: "Corfu", country: "Greece", countryCode: "GR", lat: 39.6243, lon: 19.9217, blurb: "Ionian green" },
@@ -187,7 +187,7 @@ export const BEACHES: Destination[] = [
   { name: "Djerba", country: "Tunisia", countryCode: "TN", lat: 33.8076, lon: 10.8451, blurb: "Mediterranean island" },
   { name: "Sousse", country: "Tunisia", countryCode: "TN", lat: 35.8256, lon: 10.6369, blurb: "Sahel golden sand" },
   { name: "Mahdia", country: "Tunisia", countryCode: "TN", lat: 35.5047, lon: 11.0622, blurb: "Quiet turquoise coast" },
-  { name: "Agadir", country: "Morocco", countryCode: "MA", lat: 30.4278, lon: -9.5981, blurb: "Atlantic crescent" },
+  { name: "Agadir", country: "Morocco", countryCode: "MA", lat: 30.413, lon: -9.615, blurb: "Atlantic crescent" },
   { name: "Sharm El Sheikh", country: "Egypt", countryCode: "EG", lat: 27.9158, lon: 34.33, blurb: "Red Sea reefs" },
   { name: "Hurghada", country: "Egypt", countryCode: "EG", lat: 27.2579, lon: 33.8116, blurb: "Coral diving" },
   { name: "Zanzibar", country: "Tanzania", countryCode: "TZ", lat: -6.1659, lon: 39.2026, blurb: "Spice island shores" },
@@ -206,12 +206,12 @@ export const BEACHES: Destination[] = [
   { name: "Lombok (Gili)", country: "Indonesia", countryCode: "ID", lat: -8.3508, lon: 116.0419, blurb: "Gili snorkeling" },
   { name: "Nha Trang", country: "Vietnam", countryCode: "VN", lat: 12.2388, lon: 109.1967, blurb: "South China Sea" },
   { name: "Da Nang", country: "Vietnam", countryCode: "VN", lat: 16.0544, lon: 108.2022, blurb: "My Khe beach" },
-  { name: "Goa", country: "India", countryCode: "IN", lat: 15.2993, lon: 74.124, blurb: "Arabian Sea sands" },
+  { name: "Goa", country: "India", countryCode: "IN", lat: 15.544, lon: 73.755, blurb: "Arabian Sea sands" },
   { name: "Bentota", country: "Sri Lanka", countryCode: "LK", lat: 6.4258, lon: 79.9956, blurb: "Palm-lined coast" },
   { name: "Gold Coast", country: "Australia", countryCode: "AU", lat: -28.0167, lon: 153.4, blurb: "Surfers paradise" },
   { name: "Byron Bay", country: "Australia", countryCode: "AU", lat: -28.6474, lon: 153.6, blurb: "Easternmost shore" },
   { name: "Bondi", country: "Australia", countryCode: "AU", lat: -33.8908, lon: 151.2743, blurb: "Sydney icon" },
-  { name: "Whitsundays", country: "Australia", countryCode: "AU", lat: -20.2875, lon: 148.9387, blurb: "Whitehaven silica" },
+  { name: "Whitsundays", country: "Australia", countryCode: "AU", lat: -20.283, lon: 149.043, blurb: "Whitehaven silica" },
   { name: "Bay of Islands", country: "New Zealand", countryCode: "NZ", lat: -35.2222, lon: 174.0814, blurb: "Subtropical north" },
   { name: "Fiji (Nadi)", country: "Fiji", countryCode: "FJ", lat: -17.7765, lon: 177.4356, blurb: "Coral coast" },
   { name: "Tahiti", country: "French Polynesia", countryCode: "PF", lat: -17.493, lon: -149.493, blurb: "Black-sand lagoons" },
@@ -225,8 +225,8 @@ export const BEACHES: Destination[] = [
   { name: "Cartagena", country: "Colombia", countryCode: "CO", lat: 10.391, lon: -75.4794, blurb: "Walled-city coast" },
   { name: "Máncora", country: "Peru", countryCode: "PE", lat: -4.1037, lon: -81.0488, blurb: "Endless summer" },
   { name: "Barbados", country: "Barbados", countryCode: "BB", lat: 13.074, lon: -59.59, blurb: "Platinum coast" },
-  { name: "St. Lucia", country: "St. Lucia", countryCode: "LC", lat: 13.9094, lon: -60.9789, blurb: "Piton beaches" },
-  { name: "Antigua", country: "Antigua & Barbuda", countryCode: "AG", lat: 17.0608, lon: -61.7964, blurb: "365 beaches" },
+  { name: "St. Lucia", country: "St. Lucia", countryCode: "LC", lat: 14.078, lon: -60.956, blurb: "Piton beaches" },
+  { name: "Antigua", country: "Antigua & Barbuda", countryCode: "AG", lat: 17.142, lon: -61.85, blurb: "365 beaches" },
   { name: "Curaçao", country: "Curaçao", countryCode: "CW", lat: 12.1696, lon: -68.99, blurb: "Caribbean cove" },
   { name: "Madeira", country: "Portugal", countryCode: "PT", lat: 32.634, lon: -16.948, blurb: "Atlantic island" },
   { name: "Azores (Ponta Delgada)", country: "Portugal", countryCode: "PT", lat: 37.7412, lon: -25.6756, blurb: "Mid-Atlantic green" },
@@ -237,21 +237,21 @@ export const BEACHES: Destination[] = [
   { name: "Boa Vista", country: "Cape Verde", countryCode: "CV", lat: 16.0833, lon: -22.8167, blurb: "Saharan dunes & sea" },
   { name: "Praia (Santa Maria)", country: "Cape Verde", countryCode: "CV", lat: 16.6, lon: -22.9, blurb: "Sal island sands" },
   { name: "Lamu", country: "Kenya", countryCode: "KE", lat: -2.2717, lon: 40.902, blurb: "Swahili dhows" },
-  { name: "Nosy Be", country: "Madagascar", countryCode: "MG", lat: -13.3167, lon: 48.2667, blurb: "Indian Ocean isle" },
+  { name: "Nosy Be", country: "Madagascar", countryCode: "MG", lat: -13.245, lon: 48.244, blurb: "Indian Ocean isle" },
   { name: "Pondicherry", country: "India", countryCode: "IN", lat: 11.9416, lon: 79.8083, blurb: "French Riviera of the East" },
   { name: "Pattaya", country: "Thailand", countryCode: "TH", lat: 12.9236, lon: 100.8824, blurb: "Gulf resort" },
   { name: "Hua Hin", country: "Thailand", countryCode: "TH", lat: 12.5684, lon: 99.9577, blurb: "Royal seaside" },
   { name: "Sanya", country: "China", countryCode: "CN", lat: 18.2528, lon: 109.5119, blurb: "Hainan tropics" },
   { name: "Okinawa", country: "Japan", countryCode: "JP", lat: 26.2124, lon: 127.6809, blurb: "Ryukyu reefs" },
-  { name: "Jeju", country: "South Korea", countryCode: "KR", lat: 33.4996, lon: 126.5312, blurb: "Volcanic isle" },
+  { name: "Jeju", country: "South Korea", countryCode: "KR", lat: 33.394, lon: 126.24, blurb: "Volcanic isle" },
   { name: "Mar del Plata", country: "Argentina", countryCode: "AR", lat: -38.0055, lon: -57.5426, blurb: "Atlantic resort" },
   { name: "Viña del Mar", country: "Chile", countryCode: "CL", lat: -33.0245, lon: -71.5518, blurb: "Garden by the sea" },
   { name: "Salvador (Bahia)", country: "Brazil", countryCode: "BR", lat: -12.9777, lon: -38.5016, blurb: "Tropical Atlantic" },
   { name: "Fortaleza", country: "Brazil", countryCode: "BR", lat: -3.7319, lon: -38.5267, blurb: "Northeast sun" },
   { name: "Natal", country: "Brazil", countryCode: "BR", lat: -5.7945, lon: -35.211, blurb: "Dune coast" },
-  { name: "Margarita Island", country: "Venezuela", countryCode: "VE", lat: 11.0, lon: -64.0, blurb: "Caribbean pearl" },
+  { name: "Margarita Island", country: "Venezuela", countryCode: "VE", lat: 11.15, lon: -63.85, blurb: "Caribbean pearl" },
   { name: "Roatán", country: "Honduras", countryCode: "HN", lat: 16.3, lon: -86.5, blurb: "Reef diving isle" },
-  { name: "Phi Phi", country: "Thailand", countryCode: "TH", lat: 7.7407, lon: 98.7784, blurb: "Maya Bay cliffs" },
+  { name: "Phi Phi", country: "Thailand", countryCode: "TH", lat: 7.725, lon: 98.772, blurb: "Maya Bay cliffs" },
   { name: "Bintan", country: "Indonesia", countryCode: "ID", lat: 1.0667, lon: 104.4167, blurb: "Riau white sand" },
   { name: "Cape Verde (Mindelo)", country: "Cape Verde", countryCode: "CV", lat: 16.8901, lon: -24.9804, blurb: "São Vicente bay" },
   // ——— Worldwide expansion (curated, most-popular-first within each country). The
@@ -262,7 +262,7 @@ export const BEACHES: Destination[] = [
   { name: "Benidorm", country: "Spain", countryCode: "ES", lat: 38.5411, lon: -0.1225, blurb: "Costa Blanca highrise bay" },
   { name: "Fuerteventura", country: "Spain", countryCode: "ES", lat: 28.718, lon: -13.833, blurb: "Canary dunes" },
   { name: "Lanzarote", country: "Spain", countryCode: "ES", lat: 28.9630, lon: -13.5477, blurb: "Volcanic Canary" },
-  { name: "Menorca", country: "Spain", countryCode: "ES", lat: 39.9496, lon: 4.1100, blurb: "Balearic calm" },
+  { name: "Menorca", country: "Spain", countryCode: "ES", lat: 39.935, lon: 3.936, blurb: "Balearic calm" },
   { name: "Costa Brava (Lloret de Mar)", country: "Spain", countryCode: "ES", lat: 41.6995, lon: 2.8455, blurb: "Catalan cove coast" },
   { name: "Sitges", country: "Spain", countryCode: "ES", lat: 41.2350, lon: 1.8117, blurb: "Barcelona seaside" },
   { name: "Valencia (Malvarrosa)", country: "Spain", countryCode: "ES", lat: 39.4699, lon: -0.3245, blurb: "City beach" },
@@ -273,7 +273,7 @@ export const BEACHES: Destination[] = [
   { name: "Albufeira", country: "Portugal", countryCode: "PT", lat: 37.0891, lon: -8.2475, blurb: "Algarve nightlife coast" },
   { name: "Cascais", country: "Portugal", countryCode: "PT", lat: 38.6979, lon: -9.4215, blurb: "Lisbon riviera" },
   { name: "Nazaré", country: "Portugal", countryCode: "PT", lat: 39.6010, lon: -9.0705, blurb: "Giant-wave coast" },
-  { name: "Porto Santo", country: "Portugal", countryCode: "PT", lat: 33.0700, lon: -16.3400, blurb: "Golden-sand island" },
+  { name: "Porto Santo", country: "Portugal", countryCode: "PT", lat: 33.05, lon: -16.332, blurb: "Golden-sand island" },
   // France
   { name: "Cannes", country: "France", countryCode: "FR", lat: 43.5528, lon: 7.0174, blurb: "Croisette sands" },
   { name: "Marseille (Prado)", country: "France", countryCode: "FR", lat: 43.2593, lon: 5.3820, blurb: "Calanques city coast" },
@@ -285,9 +285,9 @@ export const BEACHES: Destination[] = [
   { name: "Menton", country: "France", countryCode: "FR", lat: 43.7765, lon: 7.5049, blurb: "Riviera border town" },
   { name: "Arcachon", country: "France", countryCode: "FR", lat: 44.6588, lon: -1.1680, blurb: "Dune du Pilat bay" },
   // Italy
-  { name: "Positano", country: "Italy", countryCode: "IT", lat: 40.6281, lon: 14.4850, blurb: "Amalfi cliff village" },
+  { name: "Positano", country: "Italy", countryCode: "IT", lat: 40.627, lon: 14.488, blurb: "Amalfi cliff village" },
   { name: "Capri", country: "Italy", countryCode: "IT", lat: 40.54, lon: 14.236, blurb: "Tyrrhenian isle" },
-  { name: "Sicily (Taormina)", country: "Italy", countryCode: "IT", lat: 37.8526, lon: 15.2896, blurb: "Ionian balcony" },
+  { name: "Sicily (Taormina)", country: "Italy", countryCode: "IT", lat: 37.852, lon: 15.302, blurb: "Ionian balcony" },
   { name: "Cinque Terre", country: "Italy", countryCode: "IT", lat: 44.1461, lon: 9.6439, blurb: "Ligurian villages" },
   { name: "Portofino", country: "Italy", countryCode: "IT", lat: 44.3036, lon: 9.2097, blurb: "Riviera harbour" },
   { name: "Rimini", country: "Italy", countryCode: "IT", lat: 44.0678, lon: 12.5695, blurb: "Adriatic riviera" },
@@ -299,7 +299,7 @@ export const BEACHES: Destination[] = [
   { name: "Paros", country: "Greece", countryCode: "GR", lat: 37.0855, lon: 25.1500, blurb: "Cycladic blue" },
   { name: "Naxos", country: "Greece", countryCode: "GR", lat: 37.1036, lon: 25.3767, blurb: "Big-island beaches" },
   { name: "Halkidiki", country: "Greece", countryCode: "GR", lat: 40.2000, lon: 23.3333, blurb: "Three-finger coast" },
-  { name: "Milos", country: "Greece", countryCode: "GR", lat: 36.7420, lon: 24.4270, blurb: "Sarakiniko moonscape" },
+  { name: "Milos", country: "Greece", countryCode: "GR", lat: 36.754, lon: 24.447, blurb: "Sarakiniko moonscape" },
   // Croatia
   { name: "Hvar", country: "Croatia", countryCode: "HR", lat: 43.1729, lon: 16.4413, blurb: "Adriatic island chic" },
   { name: "Zadar", country: "Croatia", countryCode: "HR", lat: 44.1194, lon: 15.2314, blurb: "Sea-organ coast" },
@@ -315,11 +315,11 @@ export const BEACHES: Destination[] = [
   { name: "Kotor", country: "Montenegro", countryCode: "ME", lat: 42.4247, lon: 18.7712, blurb: "Fjord-like bay" },
   { name: "Sveti Stefan", country: "Montenegro", countryCode: "ME", lat: 42.2550, lon: 18.8917, blurb: "Islet resort" },
   // Cyprus
-  { name: "Paphos", country: "Cyprus", countryCode: "CY", lat: 34.7720, lon: 32.4297, blurb: "Aphrodite's coast" },
+  { name: "Paphos", country: "Cyprus", countryCode: "CY", lat: 34.753, lon: 32.406, blurb: "Aphrodite's coast" },
   { name: "Protaras", country: "Cyprus", countryCode: "CY", lat: 35.0125, lon: 34.0587, blurb: "Fig Tree Bay" },
-  { name: "Limassol", country: "Cyprus", countryCode: "CY", lat: 34.7071, lon: 33.0226, blurb: "Long seafront" },
+  { name: "Limassol", country: "Cyprus", countryCode: "CY", lat: 34.66, lon: 33.03, blurb: "Long seafront" },
   // Malta
-  { name: "Gozo", country: "Malta", countryCode: "MT", lat: 36.0443, lon: 14.2510, blurb: "Ramla red sand" },
+  { name: "Gozo", country: "Malta", countryCode: "MT", lat: 36.064, lon: 14.283, blurb: "Ramla red sand" },
   // Albania
   { name: "Ksamil", country: "Albania", countryCode: "AL", lat: 39.7667, lon: 20.0000, blurb: "Ionian islets" },
   { name: "Sarandë", country: "Albania", countryCode: "AL", lat: 39.8756, lon: 20.0053, blurb: "Albanian Riviera" },
@@ -358,7 +358,7 @@ export const BEACHES: Destination[] = [
   // Kenya
   { name: "Malindi", country: "Kenya", countryCode: "KE", lat: -3.2175, lon: 40.1191, blurb: "Marine-park coast" },
   // South Africa
-  { name: "Plettenberg Bay", country: "South Africa", countryCode: "ZA", lat: -34.0527, lon: 23.3716, blurb: "Garden Route sands" },
+  { name: "Plettenberg Bay", country: "South Africa", countryCode: "ZA", lat: -34.087, lon: 23.373, blurb: "Garden Route sands" },
   // United Arab Emirates
   { name: "Dubai (Jumeirah)", country: "United Arab Emirates", countryCode: "AE", lat: 25.2048, lon: 55.2385, blurb: "Skyline shore" },
   { name: "Abu Dhabi (Saadiyat)", country: "United Arab Emirates", countryCode: "AE", lat: 24.5460, lon: 54.4220, blurb: "Gulf white sand" },
@@ -366,23 +366,23 @@ export const BEACHES: Destination[] = [
   { name: "Muscat", country: "Oman", countryCode: "OM", lat: 23.5880, lon: 58.3829, blurb: "Gulf of Oman bays" },
   // Thailand
   { name: "Koh Phangan", country: "Thailand", countryCode: "TH", lat: 9.672, lon: 100.068, blurb: "Full-moon island" },
-  { name: "Koh Tao", country: "Thailand", countryCode: "TH", lat: 10.0956, lon: 99.8404, blurb: "Dive island" },
+  { name: "Koh Tao", country: "Thailand", countryCode: "TH", lat: 10.1, lon: 99.822, blurb: "Dive island" },
   { name: "Khao Lak", country: "Thailand", countryCode: "TH", lat: 8.6360, lon: 98.2440, blurb: "Andaman calm" },
   { name: "Koh Lipe", country: "Thailand", countryCode: "TH", lat: 6.4880, lon: 99.3040, blurb: "Andaman jewel" },
   // Indonesia
   { name: "Bali (Seminyak)", country: "Indonesia", countryCode: "ID", lat: -8.6910, lon: 115.1680, blurb: "Sunset beach clubs" },
   { name: "Bali (Nusa Dua)", country: "Indonesia", countryCode: "ID", lat: -8.8008, lon: 115.2320, blurb: "Resort lagoon" },
-  { name: "Nusa Penida", country: "Indonesia", countryCode: "ID", lat: -8.7278, lon: 115.5444, blurb: "Kelingking cliffs" },
+  { name: "Nusa Penida", country: "Indonesia", countryCode: "ID", lat: -8.718, lon: 115.453, blurb: "Kelingking cliffs" },
   // Vietnam
   { name: "Mui Ne", country: "Vietnam", countryCode: "VN", lat: 10.9330, lon: 108.2870, blurb: "Red-dune coast" },
   { name: "Hoi An (An Bang)", country: "Vietnam", countryCode: "VN", lat: 15.9130, lon: 108.3370, blurb: "Lantern-town shore" },
   // Philippines
-  { name: "Siargao", country: "Philippines", countryCode: "PH", lat: 9.8482, lon: 126.0458, blurb: "Cloud 9 surf" },
+  { name: "Siargao", country: "Philippines", countryCode: "PH", lat: 9.813, lon: 126.166, blurb: "Cloud 9 surf" },
   { name: "Cebu (Mactan)", country: "Philippines", countryCode: "PH", lat: 10.3100, lon: 123.9600, blurb: "Island-hop base" },
   { name: "Bohol (Panglao)", country: "Philippines", countryCode: "PH", lat: 9.5790, lon: 123.7740, blurb: "Alona white sand" },
   // Malaysia
   { name: "Penang (Batu Ferringhi)", country: "Malaysia", countryCode: "MY", lat: 5.4720, lon: 100.2440, blurb: "Strait resort strip" },
-  { name: "Redang", country: "Malaysia", countryCode: "MY", lat: 5.7833, lon: 103.0167, blurb: "Marine-park isle" },
+  { name: "Redang", country: "Malaysia", countryCode: "MY", lat: 5.81, lon: 103.04, blurb: "Marine-park isle" },
   // India
   { name: "Varkala", country: "India", countryCode: "IN", lat: 8.7333, lon: 76.7167, blurb: "Kerala cliff beach" },
   { name: "Kovalam", country: "India", countryCode: "IN", lat: 8.4004, lon: 76.9787, blurb: "Lighthouse crescent" },
@@ -404,7 +404,7 @@ export const BEACHES: Destination[] = [
   // New Zealand
   { name: "Coromandel (Hot Water Beach)", country: "New Zealand", countryCode: "NZ", lat: -36.8880, lon: 175.8280, blurb: "Dig-your-own spa sand" },
   // French Polynesia
-  { name: "Moorea", country: "French Polynesia", countryCode: "PF", lat: -17.5388, lon: -149.8295, blurb: "Heart-shaped isle" },
+  { name: "Moorea", country: "French Polynesia", countryCode: "PF", lat: -17.493, lon: -149.758, blurb: "Heart-shaped isle" },
   // United States
   { name: "Clearwater Beach", country: "USA", countryCode: "US", lat: 27.9776, lon: -82.8271, blurb: "Gulf-coast powder" },
   { name: "Key West", country: "USA", countryCode: "US", lat: 24.5551, lon: -81.7800, blurb: "Southernmost point" },
@@ -415,10 +415,10 @@ export const BEACHES: Destination[] = [
   { name: "Cabo San Lucas", country: "Mexico", countryCode: "MX", lat: 22.8905, lon: -109.9167, blurb: "Land's End arch" },
   { name: "Puerto Vallarta", country: "Mexico", countryCode: "MX", lat: 20.6534, lon: -105.2253, blurb: "Banderas Bay" },
   { name: "Cozumel", country: "Mexico", countryCode: "MX", lat: 20.4230, lon: -86.9223, blurb: "Reef island" },
-  { name: "Acapulco", country: "Mexico", countryCode: "MX", lat: 16.8531, lon: -99.8237, blurb: "Pacific bay classic" },
+  { name: "Acapulco", country: "Mexico", countryCode: "MX", lat: 16.86, lon: -99.883, blurb: "Pacific bay classic" },
   { name: "Mazatlán", country: "Mexico", countryCode: "MX", lat: 23.2494, lon: -106.4111, blurb: "Malecón sands" },
   // Costa Rica
-  { name: "Manuel Antonio", country: "Costa Rica", countryCode: "CR", lat: 9.3920, lon: -84.1370, blurb: "Rainforest-meets-sea" },
+  { name: "Manuel Antonio", country: "Costa Rica", countryCode: "CR", lat: 9.39, lon: -84.15, blurb: "Rainforest-meets-sea" },
   { name: "Jacó", country: "Costa Rica", countryCode: "CR", lat: 9.6140, lon: -84.6290, blurb: "Central Pacific surf" },
   // Dominican Republic
   { name: "Puerto Plata", country: "Dominican Rep.", countryCode: "DO", lat: 19.7934, lon: -70.6884, blurb: "Amber-coast resorts" },
@@ -473,19 +473,19 @@ export const BEACHES: Destination[] = [
   { name: "Saint-Jean-de-Luz", country: "France", countryCode: "FR", lat: 43.3880, lon: -1.6620, blurb: "Basque bay" },
   { name: "Étretat", country: "France", countryCode: "FR", lat: 49.7070, lon: 0.2050, blurb: "Chalk-arch cliffs" },
   // Italy
-  { name: "Sorrento", country: "Italy", countryCode: "IT", lat: 40.6263, lon: 14.3757, blurb: "Bay-of-Naples balcony" },
-  { name: "Tropea", country: "Italy", countryCode: "IT", lat: 38.6770, lon: 15.8980, blurb: "Calabrian cliff sands" },
+  { name: "Sorrento", country: "Italy", countryCode: "IT", lat: 40.63, lon: 14.369, blurb: "Bay-of-Naples balcony" },
+  { name: "Tropea", country: "Italy", countryCode: "IT", lat: 38.677, lon: 15.894, blurb: "Calabrian cliff sands" },
   { name: "San Vito lo Capo", country: "Italy", countryCode: "IT", lat: 38.1740, lon: 12.7360, blurb: "Sicilian white bay" },
   { name: "Alghero", country: "Italy", countryCode: "IT", lat: 40.5590, lon: 8.3190, blurb: "Catalan Sardinia" },
   { name: "Viareggio", country: "Italy", countryCode: "IT", lat: 43.8730, lon: 10.2450, blurb: "Versilia promenade" },
   { name: "Cefalù", country: "Italy", countryCode: "IT", lat: 38.0390, lon: 14.0230, blurb: "Norman-cathedral shore" },
   { name: "Jesolo", country: "Italy", countryCode: "IT", lat: 45.5350, lon: 12.6430, blurb: "Adriatic resort strip" },
   // Greece
-  { name: "Kefalonia", country: "Greece", countryCode: "GR", lat: 38.2000, lon: 20.5000, blurb: "Myrtos beach" },
+  { name: "Kefalonia", country: "Greece", countryCode: "GR", lat: 38.343, lon: 20.535, blurb: "Myrtos beach" },
   { name: "Lefkada", country: "Greece", countryCode: "GR", lat: 38.5556, lon: 20.552, blurb: "Ionian white cliffs" },
   { name: "Skiathos", country: "Greece", countryCode: "GR", lat: 39.1620, lon: 23.4900, blurb: "Sporades pines" },
-  { name: "Thassos", country: "Greece", countryCode: "GR", lat: 40.6900, lon: 24.6470, blurb: "Marble-sand isle" },
-  { name: "Ios", country: "Greece", countryCode: "GR", lat: 36.7230, lon: 25.2870, blurb: "Cycladic party isle" },
+  { name: "Thassos", country: "Greece", countryCode: "GR", lat: 40.607, lon: 24.766, blurb: "Marble-sand isle" },
+  { name: "Ios", country: "Greece", countryCode: "GR", lat: 36.715, lon: 25.29, blurb: "Cycladic party isle" },
   // Croatia
   { name: "Brač (Bol)", country: "Croatia", countryCode: "HR", lat: 43.2620, lon: 16.6540, blurb: "Zlatni Rat horn" },
   { name: "Korčula", country: "Croatia", countryCode: "HR", lat: 42.9600, lon: 17.1350, blurb: "Marco-Polo isle" },
@@ -530,12 +530,12 @@ export const BEACHES: Destination[] = [
   { name: "Ain Sokhna", country: "Egypt", countryCode: "EG", lat: 29.6000, lon: 32.3200, blurb: "Red Sea near Cairo" },
   { name: "Nuweiba", country: "Egypt", countryCode: "EG", lat: 29.0300, lon: 34.6700, blurb: "Sinai quiet gulf" },
   // Algeria
-  { name: "Oran", country: "Algeria", countryCode: "DZ", lat: 35.6970, lon: -0.6330, blurb: "Med port city" },
+  { name: "Oran", country: "Algeria", countryCode: "DZ", lat: 35.742, lon: -0.766, blurb: "Med port city" },
   { name: "Annaba", country: "Algeria", countryCode: "DZ", lat: 36.9000, lon: 7.7660, blurb: "Seybouse coast" },
   // Kenya
   { name: "Watamu", country: "Kenya", countryCode: "KE", lat: -3.3520, lon: 40.0170, blurb: "Marine-park lagoons" },
   // Tanzania
-  { name: "Dar es Salaam", country: "Tanzania", countryCode: "TZ", lat: -6.7924, lon: 39.2083, blurb: "Coco-beach coast" },
+  { name: "Dar es Salaam", country: "Tanzania", countryCode: "TZ", lat: -6.757, lon: 39.277, blurb: "Coco-beach coast" },
   // Mozambique
   { name: "Tofo", country: "Mozambique", countryCode: "MZ", lat: -23.8500, lon: 35.5470, blurb: "Whale-shark bay" },
   { name: "Bazaruto", country: "Mozambique", countryCode: "MZ", lat: -21.6670, lon: 35.4500, blurb: "Archipelago dunes" },
@@ -543,8 +543,8 @@ export const BEACHES: Destination[] = [
   { name: "Flic en Flac", country: "Mauritius", countryCode: "MU", lat: -20.2740, lon: 57.3690, blurb: "West-coast lagoon" },
   { name: "Le Morne", country: "Mauritius", countryCode: "MU", lat: -20.4560, lon: 57.3120, blurb: "Peninsula & mountain" },
   // Seychelles
-  { name: "Praslin", country: "Seychelles", countryCode: "SC", lat: -4.3180, lon: 55.7360, blurb: "Anse Lazio isle" },
-  { name: "La Digue", country: "Seychelles", countryCode: "SC", lat: -4.3560, lon: 55.8390, blurb: "Source d'Argent granite" },
+  { name: "Praslin", country: "Seychelles", countryCode: "SC", lat: -4.294, lon: 55.696, blurb: "Anse Lazio isle" },
+  { name: "La Digue", country: "Seychelles", countryCode: "SC", lat: -4.366, lon: 55.825, blurb: "Source d'Argent granite" },
   // South Africa
   { name: "Jeffreys Bay", country: "South Africa", countryCode: "ZA", lat: -34.0490, lon: 24.9080, blurb: "World-class point break" },
   { name: "Mossel Bay", country: "South Africa", countryCode: "ZA", lat: -34.1830, lon: 22.1460, blurb: "Garden Route start" },
@@ -569,23 +569,23 @@ export const BEACHES: Destination[] = [
   { name: "Batroun", country: "Lebanon", countryCode: "LB", lat: 34.2550, lon: 35.6580, blurb: "Phoenician sea-wall" },
   // Thailand
   { name: "Railay", country: "Thailand", countryCode: "TH", lat: 8.0110, lon: 98.8370, blurb: "Cliff-locked cove" },
-  { name: "Koh Lanta", country: "Thailand", countryCode: "TH", lat: 7.6280, lon: 99.0410, blurb: "Laid-back long beaches" },
+  { name: "Koh Lanta", country: "Thailand", countryCode: "TH", lat: 7.63, lon: 99.025, blurb: "Laid-back long beaches" },
   { name: "Koh Chang", country: "Thailand", countryCode: "TH", lat: 12.062, lon: 102.278, blurb: "Eastern-gulf jungle isle" },
   // Indonesia
   { name: "Bali (Uluwatu)", country: "Indonesia", countryCode: "ID", lat: -8.8150, lon: 115.0880, blurb: "Clifftop surf temple" },
   { name: "Bali (Canggu)", country: "Indonesia", countryCode: "ID", lat: -8.6478, lon: 115.1385, blurb: "Black-sand surf town" },
   { name: "Lombok (Kuta)", country: "Indonesia", countryCode: "ID", lat: -8.8820, lon: 116.2810, blurb: "South-coast bays" },
   { name: "Labuan Bajo (Komodo)", country: "Indonesia", countryCode: "ID", lat: -8.4960, lon: 119.8870, blurb: "Pink-beach gateway" },
-  { name: "Raja Ampat", country: "Indonesia", countryCode: "ID", lat: -0.2340, lon: 130.5070, blurb: "Coral-triangle islands" },
+  { name: "Raja Ampat", country: "Indonesia", countryCode: "ID", lat: -0.43, lon: 130.82, blurb: "Coral-triangle islands" },
   // Vietnam
   { name: "Vung Tau", country: "Vietnam", countryCode: "VN", lat: 10.3460, lon: 107.0840, blurb: "Weekend-escape coast" },
   { name: "Quy Nhon", country: "Vietnam", countryCode: "VN", lat: 13.7820, lon: 109.2190, blurb: "Quiet central bays" },
   // Philippines
-  { name: "Coron", country: "Philippines", countryCode: "PH", lat: 12.0050, lon: 120.2040, blurb: "Limestone lagoons" },
+  { name: "Coron", country: "Philippines", countryCode: "PH", lat: 11.99, lon: 120.19, blurb: "Limestone lagoons" },
   { name: "Puerto Galera", country: "Philippines", countryCode: "PH", lat: 13.5060, lon: 120.9540, blurb: "White-beach coves" },
   // Malaysia
-  { name: "Tioman", country: "Malaysia", countryCode: "MY", lat: 2.8180, lon: 104.1700, blurb: "South China Sea isle" },
-  { name: "Perhentian", country: "Malaysia", countryCode: "MY", lat: 5.9130, lon: 102.7220, blurb: "Turtle-reef islands" },
+  { name: "Tioman", country: "Malaysia", countryCode: "MY", lat: 2.873, lon: 104.14, blurb: "South China Sea isle" },
+  { name: "Perhentian", country: "Malaysia", countryCode: "MY", lat: 5.908, lon: 102.737, blurb: "Turtle-reef islands" },
   { name: "Kota Kinabalu", country: "Malaysia", countryCode: "MY", lat: 5.9804, lon: 116.0735, blurb: "Borneo sunset coast" },
   // India
   { name: "Havelock (Radhanagar)", country: "India", countryCode: "IN", lat: 12.0210, lon: 92.9760, blurb: "Andaman white sand" },
@@ -613,7 +613,7 @@ export const BEACHES: Destination[] = [
   { name: "Cox's Bazar", country: "Bangladesh", countryCode: "BD", lat: 21.4270, lon: 92.0050, blurb: "World's longest beach" },
   // Australia
   { name: "Manly", country: "Australia", countryCode: "AU", lat: -33.7969, lon: 151.2870, blurb: "Sydney ferry beach" },
-  { name: "Margaret River", country: "Australia", countryCode: "AU", lat: -33.9550, lon: 115.0750, blurb: "Wine & surf coast" },
+  { name: "Margaret River", country: "Australia", countryCode: "AU", lat: -33.977, lon: 114.993, blurb: "Wine & surf coast" },
   { name: "Airlie Beach", country: "Australia", countryCode: "AU", lat: -20.2680, lon: 148.7180, blurb: "Whitsundays gateway" },
   { name: "Broome (Cable Beach)", country: "Australia", countryCode: "AU", lat: -17.9610, lon: 122.2130, blurb: "22-km Indian-Ocean sand" },
   { name: "Port Douglas", country: "Australia", countryCode: "AU", lat: -16.4840, lon: 145.4650, blurb: "Four Mile Beach" },
@@ -626,7 +626,7 @@ export const BEACHES: Destination[] = [
   // French Polynesia
   { name: "Rangiroa", country: "French Polynesia", countryCode: "PF", lat: -15.1200, lon: -147.6600, blurb: "Giant-atoll lagoon" },
   // Cook Islands
-  { name: "Rarotonga", country: "Cook Islands", countryCode: "CK", lat: -21.2300, lon: -159.7770, blurb: "Muri-lagoon isle" },
+  { name: "Rarotonga", country: "Cook Islands", countryCode: "CK", lat: -21.203, lon: -159.82, blurb: "Muri-lagoon isle" },
   // New Caledonia
   { name: "Nouméa", country: "New Caledonia", countryCode: "NC", lat: -22.2760, lon: 166.4570, blurb: "Anse Vata lagoon" },
   // Vanuatu
@@ -675,23 +675,23 @@ export const BEACHES: Destination[] = [
   // Anguilla
   { name: "Shoal Bay", country: "Anguilla", countryCode: "AI", lat: 18.2700, lon: -63.0100, blurb: "Powder-white reef sand" },
   // Saint Kitts & Nevis
-  { name: "Frigate Bay", country: "St. Kitts & Nevis", countryCode: "KN", lat: 17.2800, lon: -62.6800, blurb: "Two-ocean isthmus" },
+  { name: "Frigate Bay", country: "St. Kitts & Nevis", countryCode: "KN", lat: 17.288, lon: -62.68, blurb: "Two-ocean isthmus" },
   // Grenada
   { name: "Grand Anse", country: "Grenada", countryCode: "GD", lat: 12.0000, lon: -61.7600, blurb: "Spice-isle two-mile beach" },
   // Martinique
   { name: "Les Salines", country: "Martinique", countryCode: "MQ", lat: 14.3870, lon: -60.8630, blurb: "Coconut-grove sand" },
   // Guadeloupe
-  { name: "Grande-Anse", country: "Guadeloupe", countryCode: "GP", lat: 16.3330, lon: -61.7830, blurb: "Deshaies golden bay" },
+  { name: "Grande-Anse", country: "Guadeloupe", countryCode: "GP", lat: 16.318, lon: -61.796, blurb: "Deshaies golden bay" },
   // Trinidad & Tobago
   { name: "Tobago (Pigeon Point)", country: "Trinidad & Tobago", countryCode: "TT", lat: 11.1670, lon: -60.8400, blurb: "Reef-lagoon jetty" },
   // Brazil
   { name: "Morro de São Paulo", country: "Brazil", countryCode: "BR", lat: -13.3830, lon: -38.9130, blurb: "Bahia car-free isle" },
   { name: "Arraial do Cabo", country: "Brazil", countryCode: "BR", lat: -22.9660, lon: -42.0270, blurb: "Brazilian-Caribbean water" },
-  { name: "Ilha Grande", country: "Brazil", countryCode: "BR", lat: -23.1430, lon: -44.1730, blurb: "Lopes Mendes jungle sand" },
+  { name: "Ilha Grande", country: "Brazil", countryCode: "BR", lat: -23.16, lon: -44.13, blurb: "Lopes Mendes jungle sand" },
   { name: "Maragogi", country: "Brazil", countryCode: "BR", lat: -9.0120, lon: -35.2220, blurb: "Natural-pool reefs" },
   { name: "Pipa", country: "Brazil", countryCode: "BR", lat: -6.2280, lon: -35.0480, blurb: "Dolphin-bay cliffs" },
   // Colombia
-  { name: "Tayrona", country: "Colombia", countryCode: "CO", lat: 11.3090, lon: -74.0300, blurb: "Jungle-meets-Caribbean" },
+  { name: "Tayrona", country: "Colombia", countryCode: "CO", lat: 11.32, lon: -73.92, blurb: "Jungle-meets-Caribbean" },
   // Peru
   { name: "Paracas", country: "Peru", countryCode: "PE", lat: -13.8340, lon: -76.2500, blurb: "Desert-bay reserve" },
   // Ecuador
@@ -706,20 +706,20 @@ export const BEACHES: Destination[] = [
   // Greece
   { name: "Skopelos", country: "Greece", countryCode: "GR", lat: 39.1220, lon: 23.7270, blurb: "Sporades pine coves" },
   { name: "Karpathos", country: "Greece", countryCode: "GR", lat: 35.5060, lon: 27.2130, blurb: "Wild Dodecanese" },
-  { name: "Sifnos", country: "Greece", countryCode: "GR", lat: 36.9770, lon: 24.7130, blurb: "Cycladic coves" },
-  { name: "Symi", country: "Greece", countryCode: "GR", lat: 36.6100, lon: 27.8400, blurb: "Neoclassical harbour" },
+  { name: "Sifnos", country: "Greece", countryCode: "GR", lat: 36.937, lon: 24.665, blurb: "Cycladic coves" },
+  { name: "Symi", country: "Greece", countryCode: "GR", lat: 36.625, lon: 27.821, blurb: "Neoclassical harbour" },
   { name: "Andros", country: "Greece", countryCode: "GR", lat: 37.8400, lon: 24.9400, blurb: "Green Cyclades" },
   { name: "Tinos", country: "Greece", countryCode: "GR", lat: 37.5390, lon: 25.1610, blurb: "Windswept beaches" },
   // Italy
-  { name: "Elba", country: "Italy", countryCode: "IT", lat: 42.7700, lon: 10.2500, blurb: "Tuscan-archipelago isle" },
-  { name: "Ischia", country: "Italy", countryCode: "IT", lat: 40.7300, lon: 13.9000, blurb: "Thermal-spring island" },
+  { name: "Elba", country: "Italy", countryCode: "IT", lat: 42.805, lon: 10.33, blurb: "Tuscan-archipelago isle" },
+  { name: "Ischia", country: "Italy", countryCode: "IT", lat: 40.7385, lon: 13.851, blurb: "Thermal-spring island" },
   { name: "Procida", country: "Italy", countryCode: "IT", lat: 40.7600, lon: 14.0200, blurb: "Pastel fishing isle" },
   { name: "Vieste (Gargano)", country: "Italy", countryCode: "IT", lat: 41.8820, lon: 16.1800, blurb: "Adriatic spur cliffs" },
   { name: "Otranto", country: "Italy", countryCode: "IT", lat: 40.1470, lon: 18.4910, blurb: "Salento's easternmost" },
-  { name: "Maratea", country: "Italy", countryCode: "IT", lat: 39.9930, lon: 15.7200, blurb: "Tyrrhenian pearl" },
+  { name: "Maratea", country: "Italy", countryCode: "IT", lat: 39.936, lon: 15.73, blurb: "Tyrrhenian pearl" },
   // Spain
   { name: "Almería", country: "Spain", countryCode: "ES", lat: 36.8400, lon: -2.4600, blurb: "Cabo de Gata coast" },
-  { name: "Mojácar", country: "Spain", countryCode: "ES", lat: 37.1400, lon: -1.8500, blurb: "Almería white village" },
+  { name: "Mojácar", country: "Spain", countryCode: "ES", lat: 37.12, lon: -1.84, blurb: "Almería white village" },
   { name: "Conil de la Frontera", country: "Spain", countryCode: "ES", lat: 36.2770, lon: -6.0890, blurb: "Costa de la Luz" },
   { name: "Dénia", country: "Spain", countryCode: "ES", lat: 38.8400, lon: 0.1100, blurb: "Costa Blanca marina" },
   { name: "A Coruña", country: "Spain", countryCode: "ES", lat: 43.3620, lon: -8.4110, blurb: "Galician Atlantic" },
@@ -734,7 +734,7 @@ export const BEACHES: Destination[] = [
   { name: "Cavalaire-sur-Mer", country: "France", countryCode: "FR", lat: 43.1720, lon: 6.5300, blurb: "Maures gulf sands" },
   // Croatia
   { name: "Vis", country: "Croatia", countryCode: "HR", lat: 43.0600, lon: 16.1800, blurb: "Blue-cave island" },
-  { name: "Mljet", country: "Croatia", countryCode: "HR", lat: 42.7400, lon: 17.5300, blurb: "Forested national-park isle" },
+  { name: "Mljet", country: "Croatia", countryCode: "HR", lat: 42.786, lon: 17.34, blurb: "Forested national-park isle" },
   { name: "Cavtat", country: "Croatia", countryCode: "HR", lat: 42.5800, lon: 18.2200, blurb: "Riviera near Dubrovnik" },
   // Türkiye
   { name: "Datça", country: "Türkiye", countryCode: "TR", lat: 36.7300, lon: 27.6900, blurb: "Unspoilt peninsula" },
@@ -746,7 +746,7 @@ export const BEACHES: Destination[] = [
   { name: "Larnaca", country: "Cyprus", countryCode: "CY", lat: 34.9180, lon: 33.6360, blurb: "Finikoudes palm front" },
   { name: "Coral Bay", country: "Cyprus", countryCode: "CY", lat: 34.8600, lon: 32.3700, blurb: "Paphos-area cove" },
   // Albania
-  { name: "Dhërmi", country: "Albania", countryCode: "AL", lat: 40.1500, lon: 19.6400, blurb: "Riviera pebble bays" },
+  { name: "Dhërmi", country: "Albania", countryCode: "AL", lat: 40.118, lon: 19.658, blurb: "Riviera pebble bays" },
   { name: "Vlorë", country: "Albania", countryCode: "AL", lat: 40.4670, lon: 19.4890, blurb: "Two-seas meeting" },
   // Bulgaria
   { name: "Nessebar", country: "Bulgaria", countryCode: "BG", lat: 42.6600, lon: 27.7300, blurb: "Old-town peninsula" },
@@ -764,7 +764,7 @@ export const BEACHES: Destination[] = [
   { name: "Texel", country: "Netherlands", countryCode: "NL", lat: 53.0500, lon: 4.8000, blurb: "Wadden-island dunes" },
   { name: "Domburg", country: "Netherlands", countryCode: "NL", lat: 51.5600, lon: 3.5000, blurb: "Zeeland seaside" },
   // Denmark
-  { name: "Bornholm", country: "Denmark", countryCode: "DK", lat: 55.1000, lon: 14.9000, blurb: "Baltic sunshine island" },
+  { name: "Bornholm", country: "Denmark", countryCode: "DK", lat: 54.995, lon: 15.08, blurb: "Baltic sunshine island" },
   { name: "Løkken", country: "Denmark", countryCode: "DK", lat: 57.3600, lon: 9.7200, blurb: "Jutland wide beach" },
   // Sweden
   { name: "Gotland (Visby)", country: "Sweden", countryCode: "SE", lat: 57.6400, lon: 18.3000, blurb: "Baltic Hanseatic isle" },
@@ -825,7 +825,7 @@ export const BEACHES: Destination[] = [
   { name: "Karachi (Clifton)", country: "Pakistan", countryCode: "PK", lat: 24.7900, lon: 66.9900, blurb: "Arabian-Sea city beach" },
   // Thailand
   { name: "Koh Samet", country: "Thailand", countryCode: "TH", lat: 12.5700, lon: 101.4500, blurb: "Weekend-gulf island" },
-  { name: "Koh Kood", country: "Thailand", countryCode: "TH", lat: 11.6600, lon: 102.5500, blurb: "Untouched eastern isle" },
+  { name: "Koh Kood", country: "Thailand", countryCode: "TH", lat: 11.657, lon: 102.529, blurb: "Untouched eastern isle" },
   // Indonesia
   { name: "Bali (Sanur)", country: "Indonesia", countryCode: "ID", lat: -8.6900, lon: 115.2600, blurb: "Sunrise-side reef" },
   { name: "Gili Trawangan", country: "Indonesia", countryCode: "ID", lat: -8.3500, lon: 116.0400, blurb: "Car-free party isle" },
@@ -837,7 +837,7 @@ export const BEACHES: Destination[] = [
   { name: "Camiguin", country: "Philippines", countryCode: "PH", lat: 9.26, lon: 124.705, blurb: "Volcano-island sands" },
   { name: "Pagudpud", country: "Philippines", countryCode: "PH", lat: 18.5600, lon: 120.7900, blurb: "Northern-Luzon coast" },
   // Malaysia
-  { name: "Pangkor", country: "Malaysia", countryCode: "MY", lat: 4.2200, lon: 100.5500, blurb: "Strait-of-Malacca isle" },
+  { name: "Pangkor", country: "Malaysia", countryCode: "MY", lat: 4.248, lon: 100.556, blurb: "Strait-of-Malacca isle" },
   { name: "Sipadan (Sabah)", country: "Malaysia", countryCode: "MY", lat: 4.1150, lon: 118.6290, blurb: "World-class dive isle" },
   // India
   { name: "Alibaug", country: "India", countryCode: "IN", lat: 18.6400, lon: 72.8720, blurb: "Mumbai-weekend coast" },
@@ -846,7 +846,7 @@ export const BEACHES: Destination[] = [
   { name: "Tangalle", country: "Sri Lanka", countryCode: "LK", lat: 6.0200, lon: 80.7900, blurb: "South-coast wide bays" },
   { name: "Kalpitiya", country: "Sri Lanka", countryCode: "LK", lat: 8.2300, lon: 79.7600, blurb: "Kite-surf lagoon" },
   // Myanmar
-  { name: "Ngapali", country: "Myanmar", countryCode: "MM", lat: 18.4500, lon: 94.3600, blurb: "Bay-of-Bengal palms" },
+  { name: "Ngapali", country: "Myanmar", countryCode: "MM", lat: 18.462, lon: 94.354, blurb: "Bay-of-Bengal palms" },
   // Japan
   { name: "Shirahama", country: "Japan", countryCode: "JP", lat: 33.6850, lon: 135.3390, blurb: "Kansai white sand" },
   { name: "Amami Ōshima", country: "Japan", countryCode: "JP", lat: 28.3780, lon: 129.4930, blurb: "Subtropical Ryukyu isle" },
@@ -858,16 +858,16 @@ export const BEACHES: Destination[] = [
   { name: "Jervis Bay", country: "Australia", countryCode: "AU", lat: -35.0700, lon: 150.7500, blurb: "Hyams white-sand bay" },
   { name: "Coffs Harbour", country: "Australia", countryCode: "AU", lat: -30.3000, lon: 153.1200, blurb: "Mid-north-coast surf" },
   { name: "Rottnest Island", country: "Australia", countryCode: "AU", lat: -32.0000, lon: 115.5200, blurb: "Quokka-island bays" },
-  { name: "Wineglass Bay (Tasmania)", country: "Australia", countryCode: "AU", lat: -42.1600, lon: 148.2900, blurb: "Freycinet crescent" },
+  { name: "Wineglass Bay (Tasmania)", country: "Australia", countryCode: "AU", lat: -42.125, lon: 148.283, blurb: "Freycinet crescent" },
   // New Zealand
   { name: "Gisborne", country: "New Zealand", countryCode: "NZ", lat: -38.6600, lon: 178.0200, blurb: "First-to-see-sun surf" },
   { name: "Raglan", country: "New Zealand", countryCode: "NZ", lat: -37.8000, lon: 174.8700, blurb: "Legendary left break" },
   // Fiji
-  { name: "Coral Coast", country: "Fiji", countryCode: "FJ", lat: -18.1900, lon: 177.6600, blurb: "Viti-Levu south shore" },
+  { name: "Coral Coast", country: "Fiji", countryCode: "FJ", lat: -18.21, lon: 177.71, blurb: "Viti-Levu south shore" },
   // French Polynesia
   { name: "Huahine", country: "French Polynesia", countryCode: "PF", lat: -16.7500, lon: -151.0000, blurb: "Garden-island lagoons" },
   // New Caledonia
-  { name: "Isle of Pines", country: "New Caledonia", countryCode: "NC", lat: -22.6200, lon: 167.4800, blurb: "Pine-fringed lagoon" },
+  { name: "Isle of Pines", country: "New Caledonia", countryCode: "NC", lat: -22.69, lon: 167.49, blurb: "Pine-fringed lagoon" },
   // Palau
   { name: "Koror", country: "Palau", countryCode: "PW", lat: 7.3400, lon: 134.4800, blurb: "Rock-islands lagoon" },
   // Tonga
@@ -910,7 +910,7 @@ export const BEACHES: Destination[] = [
   { name: "La Paloma", country: "Uruguay", countryCode: "UY", lat: -34.6600, lon: -54.1400, blurb: "Rocha-coast surf" },
   { name: "Cabo Polonio", country: "Uruguay", countryCode: "UY", lat: -34.4000, lon: -53.7800, blurb: "Off-grid dune village" },
   // Venezuela
-  { name: "Morrocoy", country: "Venezuela", countryCode: "VE", lat: 10.8700, lon: -68.2500, blurb: "Mangrove-cay national park" },
+  { name: "Morrocoy", country: "Venezuela", countryCode: "VE", lat: 10.798, lon: -68.323, blurb: "Mangrove-cay national park" },
   // Cuba
   { name: "Cayo Largo", country: "Cuba", countryCode: "CU", lat: 21.6100, lon: -81.5500, blurb: "Turquoise southern key" },
   // Dominican Republic
@@ -941,7 +941,7 @@ export const BEACHES: Destination[] = [
   { name: "Poipu (Kauai)", country: "USA", countryCode: "US", lat: 21.8740, lon: -159.4540, blurb: "South-shore sun coast" },
   { name: "Lanikai (Oahu)", country: "USA", countryCode: "US", lat: 21.3930, lon: -157.7150, blurb: "Turquoise windward bay" },
   { name: "Cape May", country: "USA", countryCode: "US", lat: 38.9351, lon: -74.9060, blurb: "Victorian Jersey shore" },
-  { name: "Carmel-by-the-Sea", country: "USA", countryCode: "US", lat: 36.5550, lon: -121.9230, blurb: "Big Sur gateway" },
+  { name: "Carmel-by-the-Sea", country: "USA", countryCode: "US", lat: 36.554, lon: -121.929, blurb: "Big Sur gateway" },
   { name: "Huntington Beach", country: "USA", countryCode: "US", lat: 33.6600, lon: -117.9990, blurb: "Surf City USA" },
   { name: "Tybee Island", country: "USA", countryCode: "US", lat: 32.0010, lon: -80.8450, blurb: "Savannah's beach" },
   // Mexico
@@ -954,12 +954,12 @@ export const BEACHES: Destination[] = [
   { name: "Praia dos Carneiros", country: "Brazil", countryCode: "BR", lat: -8.7200, lon: -35.0900, blurb: "Chapel-on-the-sand reef" },
   { name: "Ilha do Mel", country: "Brazil", countryCode: "BR", lat: -25.5100, lon: -48.3200, blurb: "Paraná car-free isle" },
   // Greece
-  { name: "Folegandros", country: "Greece", countryCode: "GR", lat: 36.6270, lon: 24.9130, blurb: "Cliff-top Cycladic calm" },
-  { name: "Amorgos", country: "Greece", countryCode: "GR", lat: 36.8300, lon: 25.9000, blurb: "Big-Blue diving isle" },
-  { name: "Nafplio (Tolo)", country: "Greece", countryCode: "GR", lat: 37.5200, lon: 22.8500, blurb: "Peloponnese bay" },
+  { name: "Folegandros", country: "Greece", countryCode: "GR", lat: 36.642, lon: 24.932, blurb: "Cliff-top Cycladic calm" },
+  { name: "Amorgos", country: "Greece", countryCode: "GR", lat: 36.808, lon: 25.778, blurb: "Big-Blue diving isle" },
+  { name: "Nafplio (Tolo)", country: "Greece", countryCode: "GR", lat: 37.517, lon: 22.87, blurb: "Peloponnese bay" },
   // Italy
   { name: "Sperlonga", country: "Italy", countryCode: "IT", lat: 41.2600, lon: 13.4300, blurb: "Whitewashed Lazio coast" },
-  { name: "San Teodoro", country: "Italy", countryCode: "IT", lat: 40.7500, lon: 9.6700, blurb: "Sardinia's La Cinta" },
+  { name: "San Teodoro", country: "Italy", countryCode: "IT", lat: 40.769, lon: 9.669, blurb: "Sardinia's La Cinta" },
   { name: "Gaeta", country: "Italy", countryCode: "IT", lat: 41.2130, lon: 13.5710, blurb: "Serapo golden bay" },
   // Spain
   { name: "Tossa de Mar", country: "Spain", countryCode: "ES", lat: 41.7200, lon: 2.9300, blurb: "Costa Brava walled cove" },
@@ -967,7 +967,7 @@ export const BEACHES: Destination[] = [
   { name: "Cala d'Or (Mallorca)", country: "Spain", countryCode: "ES", lat: 39.3700, lon: 3.2300, blurb: "Balearic calas" },
   // Portugal
   { name: "Carvoeiro", country: "Portugal", countryCode: "PT", lat: 37.1000, lon: -8.4700, blurb: "Algarve cliff cove" },
-  { name: "Odeceixe", country: "Portugal", countryCode: "PT", lat: 37.4400, lon: -8.7900, blurb: "River-meets-sea beach" },
+  { name: "Odeceixe", country: "Portugal", countryCode: "PT", lat: 37.437, lon: -8.806, blurb: "River-meets-sea beach" },
   // France
   { name: "Île de Ré (Saint-Martin)", country: "France", countryCode: "FR", lat: 46.2000, lon: -1.3700, blurb: "Atlantic cycling isle" },
   { name: "Porquerolles", country: "France", countryCode: "FR", lat: 43.0000, lon: 6.2100, blurb: "Îles d'Hyères jewel" },
@@ -977,7 +977,7 @@ export const BEACHES: Destination[] = [
   { name: "Baška (Krk)", country: "Croatia", countryCode: "HR", lat: 44.9700, lon: 14.7500, blurb: "Vela Plaža pebbles" },
   // Türkiye
   { name: "Patara", country: "Türkiye", countryCode: "TR", lat: 36.2600, lon: 29.3100, blurb: "18-km ancient sands" },
-  { name: "Olympos", country: "Türkiye", countryCode: "TR", lat: 36.4000, lon: 30.4700, blurb: "Ruins-and-Chimaera coast" },
+  { name: "Olympos", country: "Türkiye", countryCode: "TR", lat: 36.409, lon: 30.477, blurb: "Ruins-and-Chimaera coast" },
   // Thailand
   { name: "Koh Yao Noi", country: "Thailand", countryCode: "TH", lat: 8.1300, lon: 98.6000, blurb: "Phang-Nga-bay calm" },
   // Indonesia
