@@ -58,12 +58,20 @@ describe("HourlyStrip", () => {
     expect(screen.getByText("80%")).toBeInTheDocument(); // 13:00 humidity
   });
 
-  it("always shows each hour's precip probability (dry hours read 0%)", () => {
+  it("zeigt die Regenzahl nur, wo es etwas zu sagen gibt — trockene Stunden bleiben still", () => {
+    // GEAENDERT mit dem Redesign (§26). Vorher trug JEDE Kachel ihre Zahl, auch "0%". Auf
+    // einer 64 px schmalen Kachel kostet das eine ganze Zeile, um zu sagen, dass nichts
+    // passiert — und die Vorlagen zeigen in der Stundenleiste ueberhaupt keine Zahl, nur
+    // Uhrzeit, Symbol und Grad.
+    //
+    // Die Schwelle steht bei 20 %: darunter sagt die Zahl nichts, was das Wettersymbol nicht
+    // schon sagt. Darueber faellt sie auf, WEIL die stillen Stunden daneben keine tragen.
     renderStrip();
     const chips = within(screen.getByRole("group")).getAllByRole("button");
-    // the two dry hours both surface 0% on their chips
-    expect(within(chips[0]).getByText("0%")).toBeInTheDocument();
-    expect(within(chips[2]).getByText("0%")).toBeInTheDocument();
+    expect(within(chips[0]).queryByText(/%/)).toBeNull();
+    expect(within(chips[2]).queryByText(/%/)).toBeNull();
+    // Die nasse Stunde traegt sie sehr wohl.
+    expect(within(chips[1]).getByText(/%/)).toBeInTheDocument();
   });
 
   it("falls back to a skeleton while loading", () => {

@@ -487,6 +487,7 @@ export const ui: Record<string, string> = {
  "aria.outlookMap": "Bản đồ nhiệt độ",
  "aria.windFrom": "Gió từ",
  "act.close": "Đóng",
+ "warn.advisory": "Lưu ý",
  "img.photoCredit": "Ảnh: {name} · {provider}",
  "home.exploreTitle": "Khám phá thời tiết toàn cầu",
  "home.everything": "Mọi thứ Weathervio cung cấp",

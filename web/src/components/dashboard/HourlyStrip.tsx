@@ -1,7 +1,7 @@
 "use client";
 
 import { m as motion } from "framer-motion";
-import { ArrowDown, ArrowUp, Cloud, CloudRain, Droplet, Droplets, SunMedium, Thermometer, Wind } from "lucide-react";
+import { ArrowDown, ArrowUp, Cloud, CloudRain, Droplets, SunMedium, Thermometer, Wind } from "lucide-react";
 import { useState } from "react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
@@ -11,7 +11,7 @@ import { fmtNum, fmtPercent, fmtSpeed, fmtTemp, fmtZoned, speedUnit } from "@/li
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition, effectivePop } from "@/lib/weather-codes";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
-import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
+import { HourlyForecast, type HourCell } from "@/components/weather/HourlyForecast";
 import { Skeleton } from "@/components/ui/Skeleton";
 
 export function HourlyStrip() {
@@ -37,13 +37,55 @@ export function HourlyStrip() {
   const sh = hours[Math.min(sel, hours.length - 1)] ?? hours[0];
   const selTime = sh ? fmtZoned(sh.time, tag, { hour: "2-digit", minute: "2-digit" }, forecast.timezone) : "";
 
+  /**
+   * Die Stunden als Zellen des GEMEINSAMEN Bauteils (components/weather/HourlyForecast).
+   *
+   * Was die Uebersicht voraus hat, bleibt: jede Stunde ist ein Knopf, der die Detailtafel
+   * darunter umschaltet. Was sie NICHT mehr selbst baut, ist die Leiste — die ist auf der
+   * Ortsseite dieselbe (§43).
+   *
+   * Die Wind-Zeile der alten Kachel faellt weg. Sie stand als vierte Zeile auf einer 62 px
+   * schmalen Kachel unter Uhrzeit, Symbol, Grad und Regen; der Wert der ausgewaehlten Stunde
+   * steht eine Handbreit darunter in der Detailtafel, mit Boe und Einheit.
+   */
+  const zellen: HourCell[] = hours.map((h, idx) => {
+    const label = idx === 0 ? t("lbl.now") : fmtZoned(h.time, tag, { hour: "numeric" }, forecast.timezone);
+    const pp = Math.round(effectivePop(h.precipitationProbability, h.weatherCode, h.precipitation));
+    return {
+      key: h.time,
+      label,
+      temp: fmtTemp(h.temperature, units, true, tag),
+      icon: (
+        <AnimatedWeatherIcon
+          code={h.weatherCode}
+          isDay={h.isDay}
+          temp={h.temperature}
+          windSpeed={h.windSpeed}
+          label={localizedCondition(h.weatherCode, code)}
+          className="size-8"
+        />
+      ),
+      // fmtPercent, nicht das Zeichen von Hand anhaengen: achtundzwanzig der vierunddreissig
+      // Sprachen setzen ein geschuetztes Leerzeichen davor, sechs nicht. Wer es selbst
+      // anhaengt, schreibt auf einer franzoesischen Seite "96%" neben ein "Humidité 60 %" aus
+      // der Prosa. units.percent.guard.test.ts haelt das fest — und hat es hier gefangen.
+      // (Der Waechter liest den Quelltext, Kommentare eingeschlossen: das Muster darf hier
+      // also auch nicht als Beispiel stehen.)
+      pop: pp >= 20 ? fmtPercent(pp, tag) : undefined,
+      active: idx === sel,
+      ariaLabel: `${label}, ${fmtTemp(h.temperature, units, true, tag)}, ${localizedCondition(h.weatherCode, code)}`,
+      onSelect: () => setSel(idx),
+    };
+  });
+
   return (
-    <GlassCard edge="ring">
-      <div className="flex items-center justify-between gap-2">
-        <CardLabel>{t("sec.hourly")}</CardLabel>
-        {today && (
+    <HourlyForecast
+      label={t("sec.hourly")}
+      hours={zellen}
+      headerExtra={
+        today ? (
           <div
-            className="flex items-center gap-3 text-xs text-ink-soft"
+            className="ms-auto flex items-center gap-3 text-xs text-ink-soft"
             role="img"
             aria-label={`${t("chart.low")} ${fmtTemp(today.tempMin, units, true, tag)}, ${t("chart.high")} ${fmtTemp(today.tempMax, units, true, tag)}`}
           >
@@ -56,63 +98,9 @@ export function HourlyStrip() {
               {fmtTemp(today.tempMax, units, true, tag)}
             </span>
           </div>
-        )}
-      </div>
-      {/* Labelled group: the hour chips are honest aria-pressed toggle buttons
-          (each re-renders the ONE shared detail panel below, no per-hour
-          tabpanel), so role="group" + a localized name — mirroring DaySelector /
-          OutlookStrip — names the set without promising a tablist. */}
-      <div
-        role="group"
-        aria-label={t("sec.hourly")}
-        // py-1 (not just pb-1): overflow-x-auto makes overflow-y clip too, so the
-        // active tile's `ring` needs vertical breathing room on BOTH edges or its
-        // top hairline gets shaved off against the container.
-        className="-mx-2 mt-3 flex gap-1 overflow-x-auto px-2 py-1 no-scrollbar"
-      >
-        {hours.map((h, idx) => {
-          const label = idx === 0 ? t("lbl.now") : fmtZoned(h.time, tag, { hour: "numeric" }, forecast.timezone);
-          const active = idx === sel;
-          return (
-            <motion.button
-              key={h.time}
-              type="button"
-              onClick={() => setSel(idx)}
-              aria-pressed={active}
-              aria-label={`${label}, ${fmtTemp(h.temperature, units, true, tag)}, ${localizedCondition(h.weatherCode, code)}`}
-              whileTap={{ scale: 0.94 }}
-              className={`flex min-w-[62px] flex-col items-center gap-1.5 rounded-2xl px-2 py-2.5 outline-none transition focus-visible:ring-2 focus-visible:ring-brand/70 ${
-                active ? "bg-brand/15 ring-1 ring-brand/40" : "ring-1 ring-transparent hover:bg-veil hover:ring-white/10"
-              }`}
-            >
-              <span className="text-xs font-medium text-ink-soft">{label}</span>
-              <AnimatedWeatherIcon
-                code={h.weatherCode}
-                isDay={h.isDay}
-                temp={h.temperature}
-                windSpeed={h.windSpeed}
-                label={localizedCondition(h.weatherCode, code)}
-                className="size-8"
-              />
-              <span className={hotCls("tnum text-sm font-semibold text-ink", h.temperature)} style={hotStyle(h.temperature)}>{fmtTemp(h.temperature, units, true, tag)}</span>
-              {(() => {
-                const pp = effectivePop(h.precipitationProbability, h.weatherCode, h.precipitation);
-                return (
-                  <span className={`tnum flex items-center gap-0.5 text-xs ${pp >= 30 ? "text-brand" : "text-ink-dim"}`}>
-                    <Droplet className="size-2.5" />
-                    {fmtNum(Math.round(pp), tag)}%
-                  </span>
-                );
-              })()}
-              <span className="tnum flex items-center gap-0.5 text-[10px] text-ink-dim">
-                <Wind className="size-2.5" />
-                {fmtSpeed(h.windSpeed, units, tag)}
-              </span>
-            </motion.button>
-          );
-        })}
-      </div>
-
+        ) : undefined
+      }
+    >
       {/* Selecting an hour swaps this panel's contents silently for SR users.
           A STABLE polite live region (it persists across selections — only the
           inner motion.div remounts, keyed on the hour) announces the newly
@@ -143,7 +131,7 @@ export function HourlyStrip() {
           </motion.div>
         )}
       </div>
-    </GlassCard>
+    </HourlyForecast>
   );
 }
 

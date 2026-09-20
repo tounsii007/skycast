@@ -7,7 +7,7 @@ import { TenDay } from "@/components/dashboard/TenDay";
 import {
   AirQualityCard,
 } from "@/components/dashboard/Metrics";
-import { AlertsCard } from "@/components/dashboard/AlertsCard";
+import { OverviewAlerts } from "@/components/home/OverviewAlerts";
 import { WeatherAlertsOptIn } from "@/components/shell/WeatherAlertsOptIn";
 import { DashboardGate } from "@/components/dashboard/DashboardGate";
 import { OverviewMotion } from "@/components/home/OverviewMotion";
@@ -51,6 +51,17 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
           fills the width instead of stretching to one tall column. */}
       <div className="grid content-start gap-3 sm:gap-4 lg:col-span-2">
         <CurrentHero />
+        {/* WARNUNGEN direkt unter dem Hero (§28), in der HAUPTspalte.
+
+            Sie standen in der Seitenspalte. Auf dem Desktop war das eine gute Stelle; auf dem
+            Telefon kommt die Seitenspalte hinter der ganzen Hauptspalte, also nach Hero,
+            Stundenleiste, Anzeige, 16 Tagen und drei weiteren Karten — die Warnung stand dort
+            rund zweitausend Pixel unter der Temperatur.
+
+            Die frueher hier stehende Entwarnungskarte ("keine aktiven Warnungen") faellt damit
+            weg. §28 verlangt sie nicht, und eine Karte, die an jedem ruhigen Tag nichts sagt,
+            ist die Art Flaeche, die dieses Haus sonst ausraeumt. */}
+        <OverviewAlerts />
         <TodayInsights />
         {/* Compact, interactive hourly glance. The detailed 48-hour TABLE now lives
             on its own /hourly view (nav: "Hourly forecast") so the overview stays
@@ -115,7 +126,6 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
           activities; sunrise/sunset omitted — its own card follows), then sun
           times, then the travel ranking. */}
       <div className="grid content-start gap-3 sm:gap-4">
-        <AlertsCard />
         <WeatherAlertsOptIn />
         <CopilotRecommendationsLazy showSun={false} />
         <SunriseSunsetCardDesktop />

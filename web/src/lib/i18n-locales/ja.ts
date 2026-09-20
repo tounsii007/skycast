@@ -487,6 +487,7 @@ export const ui: Record<string, string> = {
  "aria.outlookMap": "気温マップ",
  "aria.windFrom": "風向",
  "act.close": "閉じる",
+ "warn.advisory": "注意報",
  "img.photoCredit": "写真：{name}・{provider}",
  "home.exploreTitle": "世界の天気を探索",
  "home.everything": "Weathervioのすべての機能",

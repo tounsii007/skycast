@@ -76,6 +76,10 @@ export function WeatherHeroPhoto({ src, srcSet, sizes, objectPosition, filter, a
   if (failed) return null;
 
   return (
+    /* Kein next/image, mit Absicht: die Breitenvarianten rechnet der Anbieter
+       (lib/images/variants), ausgeliefert wird durch den eigenen Proxy, und dieses Projekt
+       hat keinen `images`-Block in next.config. Siehe den Docblock oben. */
+    // eslint-disable-next-line @next/next/no-img-element
     <img
       ref={ref}
       src={src}

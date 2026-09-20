@@ -41,11 +41,9 @@ import { provenanceText, climateIntroLocalized } from "@/lib/seo/city-page-local
 import { ForecastFeedback } from "@/components/seo/ForecastFeedback";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { AirportPlanes } from "./AirportPlanes";
-import { factLevel, factDescriptor, type FactMetric } from "@/lib/seo/fact-levels";
 import { citySecondaryIndexable, SECONDARY_CITY_MIN_POP, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { cityVerticalLinks } from "@/lib/seo/city-vertical-links";
 import { NearbyAirports } from "@/components/seo/NearbyAirports";
-import { LevelBar } from "@/components/seo/LevelBar";
 import { computeInsights, selectInsights } from "@/lib/weather/insights/engine";
 import { WeatherInsights } from "@/components/weather/WeatherInsights";
 import { consensusFromForecast, modelLabels } from "@/lib/weather/model-consensus";
@@ -57,17 +55,11 @@ import { Flag } from "@/components/ui/Flag";
 import { WeatherHero, type HeroMetric } from "@/components/weather/WeatherHero";
 import { weatherTheme } from "@/lib/weather/themes";
 import { resolveLocationHero } from "@/lib/images/resolver";
+import { HourlyForecast, type HourCell } from "@/components/weather/HourlyForecast";
+import { TodayConditions, type TodayItem } from "@/components/weather/TodayConditions";
+import { WeatherIcon } from "@/components/ui/WeatherIcon";
+import { WeatherAlerts } from "@/components/weather/WeatherAlerts";
 
-// Per-metric category colour + icon — shared language so the city-page facts read
-// identically to the home hero tiles (uniform across the app).
-const METRIC_COLOR: Record<FactMetric, string> = {
-  temp: METRIC.temp, humidity: METRIC.humidity, pressure: METRIC.pressure,
-  wind: METRIC.wind, cloud: METRIC.cloud, uv: METRIC.uv, visibility: METRIC.visibility,
-};
-const METRIC_ICON: Record<FactMetric, typeof Wind> = {
-  temp: Thermometer, humidity: Droplets, pressure: GaugeIcon,
-  wind: Wind, cloud: Cloud, uv: SunMedium, visibility: Eye,
-};
 import { type ForecastVariant, variantStrings, variantNavLabels } from "@/lib/seo/forecast-variant";
 import type { City } from "@/lib/world-cities";
 import type { GeoPlace } from "@/lib/types";
@@ -368,18 +360,6 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       icon: <GaugeIcon className="size-3.5" aria-hidden="true" />,
     },
   ].filter((m) => m.value !== "");
-  // Each fact carries its metric + raw value so the card can colour-code the value
-  // by interval (low / normal / high / very high) via fact-levels.
-  const facts: Array<{ label: string; value: string; metric?: FactMetric; raw?: number }> = [
-    { label: t.facts.temperature, value: `${fmtNum(round(c.temperature), bcp)} °C`, metric: "temp", raw: c.temperature },
-    { label: t.facts.feelsLike, value: `${fmtNum(round(c.apparentTemperature), bcp)} °C`, metric: "temp", raw: c.apparentTemperature },
-    { label: t.facts.humidity, value: fmtPercent(round(c.humidity), bcp), metric: "humidity", raw: c.humidity },
-    { label: t.facts.pressure, value: `${fmtNum(round(c.pressure), bcp)} hPa`, metric: "pressure", raw: c.pressure },
-    { label: t.facts.wind, value: `${fmtNum(round(c.windSpeed), bcp)} ${kmh} ${compass(c.windDirection, lang)}`, metric: "wind", raw: c.windSpeed },
-    { label: t.facts.cloud, value: fmtPercent(round(c.cloudCover), bcp), metric: "cloud", raw: c.cloudCover },
-    { label: t.facts.uv, value: `${fmtNum(round(c.uvIndex), bcp)}`, metric: "uv", raw: c.uvIndex },
-    { label: t.facts.visibility, value: c.visibility > 0 ? `${fmtNum(round(c.visibility / 1000), bcp)} km` : "—", ...(c.visibility > 0 ? { metric: "visibility" as const, raw: c.visibility / 1000 } : {}) },
-  ];
   // Airport / airfield places get the ambient flying-aircraft hero animation.
   const isAirport = /flughafen|airport|a[ée]roport|aeropuerto|aeroporto|luchthaven|lufthavn|flygplats|airfield/i.test(city.name);
 
@@ -419,6 +399,57 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // pages read "Sunrise", "Sunset" and "Weather overview" (15.09.2026). Lookups only: never pass
   // this object on as a prop (a Proxy has no keys to serialise).
   const appS = new Proxy({} as Record<string, string>, { get: (_t, k) => tstr(lang, String(k)) });
+
+  /**
+   * Die Stundenleiste (§26) — dieselbe, die die Uebersicht zeigt.
+   *
+   * Das Symbol ist hier das STATISCHE (components/ui/WeatherIcon), nicht das animierte.
+   * `AnimatedWeatherIcon` traegt "use client"; vierundzwanzig davon waeren vierundzwanzig
+   * Client-Inseln in einer serverseitig gerenderten Seite, jede mit eigener Hydration, fuer
+   * eine Flaeche von 32 Pixeln. Im Hero steht das animierte — dort ist es EINES und es traegt
+   * die Lage.
+   */
+  const heroHours: HourCell[] = hours.slice(0, 24).map((h, i) => {
+    const hLabel = i === 0 ? appS["lbl.now"] : fmtZoned(h.time, bcp, { hour: "numeric" }, fc.timezone);
+    const pop = round(h.precipitationProbability);
+    return {
+      key: h.time,
+      label: hLabel,
+      temp: `${fmtNum(round(h.temperature), bcp)}°`,
+      icon: <WeatherIcon code={h.weatherCode} isDay={h.isDay} className="size-8 text-ink-soft" aria-hidden="true" />,
+      // Erst ab 20 %: darunter sagt die Zahl nichts, was der Wetterzustand nicht schon sagt,
+      // und sie kostet auf einer 64 px schmalen Kachel eine ganze Zeile.
+      pop: pop >= 20 ? fmtPercent(pop, bcp) : undefined,
+      ariaLabel: `${hLabel}, ${fmtNum(round(h.temperature), bcp)} °C, ${condOf(h.weatherCode)}`,
+    };
+  });
+
+  /**
+   * Die Heute-Karte (§27). Vier Werte, und das UV steht auch dann da, wenn es nichts zu tun
+   * gibt — mit seinem Band daneben, siehe den Docblock von TodayConditions.
+   */
+  const heuteItems: TodayItem[] = today
+    ? [
+        { key: "sunrise", label: appS["m.sunrise"], value: fmtClock(today.sunrise), icon: <Sunrise className="size-4" aria-hidden="true" />, accent: ACCENTS.warn },
+        { key: "sunset", label: appS["m.sunset"], value: fmtClock(today.sunset), icon: <Sunset className="size-4" aria-hidden="true" />, accent: ACCENTS.hot },
+        {
+          key: "uv",
+          label: t.facts.uv,
+          value: fmtNum(round(today.uvIndexMax), bcp),
+          note: uvBand(today.uvIndexMax, lang).label,
+          noteColor: uvBand(today.uvIndexMax, lang).color,
+          icon: <SunMedium className="size-4" aria-hidden="true" />,
+          accent: METRIC.uv,
+        },
+        {
+          key: "rain",
+          label: appS["m.rain"],
+          value: fmtPercent(round(today.precipitationProbability), bcp),
+          icon: <Droplets className="size-4" aria-hidden="true" />,
+          accent: METRIC.precip,
+        },
+      ]
+    : [];
   const dayLabels: DayLabels = {
     feelsLike: t.facts.feelsLike,
     wind: t.facts.wind,
@@ -1272,22 +1303,56 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         metrics={heroMetrics}
       />
 
-      {/* Die beiden Werte, die nicht in die vier Felder der Glasleiste passen. Bewusst klein
-          und unter dem Hero: sie sind zweitrangig (§1 — "Sekundäre Daten sollen weiterhin
-          verfügbar bleiben, dürfen aber die erste Ansicht nicht überladen"), aber sie bleiben
-          im serverseitigen Dokument, weil sie dort auch vorher standen. */}
+
+      {/* DIE VORHERSAGE DIREKT UNTER DEM HERO (§24/§26).
+          "Der Nutzer darf nicht 700-900 px scrollen muessen, bevor die eigentliche Vorhersage
+          beginnt." Bis hierher stand zwischen dem Hero und der ersten Stundenangabe der
+          Fliesstext, das Stadtportraet, die Namensvetter-Navigation, die Zuverlaessigkeits-
+          karte und die Zeitraum-Chips. Alle bleiben - sie stehen jetzt darunter. */}
+      <HourlyForecast
+        label={t.hourlyForecast}
+        hours={heroHours}
+        moreHref={`${weatherHref}/hourly`}
+        moreLabel={t.details.replace(/\s*[\u2192\u2190]\s*$/, "")}
+      />
+
+      {/* WARNUNGEN direkt unter der Vorhersage (§28).
+
+          Sie standen bisher am ENDE der Seite, in CityLiveCards — auf dem Telefon also nach
+          dem Fliesstext, dem Stadtportraet, den 14 Tagen, der FAQ und den Vergleichs-Chips.
+          Eine Unwetterwarnung, die man erst nach zwei Minuten Scrollen findet, ist keine.
+
+          Der Kasten rendert NICHTS, wenn es nichts zu melden gibt — §28 verlangt keine
+          Entwarnungskarte, und eine Karte, die an jedem ruhigen Tag "keine Warnungen" sagt,
+          ist die Art Flaeche, die dieses Haus sonst ausraeumt. */}
+      <WeatherAlerts
+        place={cityPlace}
+        forecast={fc}
+        t={(k) => tstr(lang, k)}
+        lang={lang}
+        label={appS["sec.severe"]}
+        tierLabels={{ info: appS["warn.advisory"], elevated: appS["warn.moderate"], severe: appS["warn.critical"] }}
+      />
+
+      <TodayConditions label={appS["lbl.today"]} items={heuteItems} />
+
+      {/* DER EINE WERT, den weder der Hero noch die Heute-Karte zeigt.
+
+          Hier standen bis eben drei: Bewoelkung, UV und Temperatur. Zwei davon sind seit der
+          Heute-Karte (§27) und dem Hero DOPPELT — das UV steht dort mit seinem Band, die
+          Temperatur gross im Hero. Eine Zeile, die zwei bereits gezeigte Werte wiederholt,
+          kostet nicht nur Platz: sie schob die Stundenleiste auf 785 px hinunter, und §24
+          nennt 700-900 px ausdruecklich als das, was ein Besucher NICHT scrollen soll, bevor
+          die Vorhersage beginnt.
+
+          Die Bewoelkung bleibt, weil sie sonst nirgends steht. Sie steht jetzt UNTER der
+          Vorhersage statt davor. */}
       <section className="flex flex-wrap gap-x-5 gap-y-2 rounded-2xl glass px-4 py-3 text-sm" aria-label={t.currentConditions}>
-        {[
-          { label: t.facts.cloud, value: fmtPercent(round(c.cloudCover), bcp), Icon: Cloud, color: METRIC.cloud },
-          { label: t.facts.uv, value: fmtNum(round(c.uvIndex), bcp), Icon: SunMedium, color: METRIC.uv },
-          { label: t.facts.temperature, value: `${fmtNum(round(c.temperature), bcp)} °C`, Icon: Thermometer, color: METRIC.temp },
-        ].map((f) => (
-          <div key={f.label} className="flex items-center gap-2">
-            <f.Icon className="size-4 shrink-0" style={{ color: f.color }} aria-hidden="true" />
-            <span className="text-ink-dim">{f.label}</span>
-            <span className="tnum font-semibold text-ink">{f.value}</span>
-          </div>
-        ))}
+        <div className="flex items-center gap-2">
+          <Cloud className="size-4 shrink-0" style={{ color: METRIC.cloud }} aria-hidden="true" />
+          <span className="text-ink-dim">{t.facts.cloud}</span>
+          <span className="tnum font-semibold text-ink">{fmtPercent(round(c.cloudCover), bcp)}</span>
+        </div>
       </section>
 
       {/* The page's lead paragraph. Still `data-speakable` and still the first prose after the

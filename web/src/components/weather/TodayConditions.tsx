@@ -1,0 +1,92 @@
+/**
+ * DIE HEUTE-KARTE (§27) — Sonnenaufgang, Sonnenuntergang, UV, Regenwahrscheinlichkeit.
+ *
+ * Vier Werte, vier Spalten auf dem Desktop, 2x2 auf dem Telefon. Praesentational wie der Hero
+ * und die Stundenleiste: fertige Beschriftungen, fertige Werte, damit Server- und Client-Baum
+ * dasselbe Bauteil benutzen koennen.
+ *
+ * EINE ABWEICHUNG VOM BESTAND, die offen ausgesprochen gehoert. Die Uebersicht zeigte den
+ * UV-Wert bisher NUR ab Index 3, mit einer ausdruecklichen Begruendung im Quelltext: "Eine
+ * ganze Kachelzeile, um zu sagen, dass nichts zu tun ist." Das ist ein gutes Argument, und
+ * §27 sagt trotzdem, die vier Werte gehoeren in die Karte — die Vorlagen zeigen "UV 2 ·
+ * Niedrig" ausdruecklich auch dann, wenn nichts zu tun ist.
+ *
+ * Der Kompromiss steht im BAND, nicht in der Sichtbarkeit: der Wert steht immer, aber mit
+ * seinem Wort daneben ("Niedrig", "Faible"). Wer hinsieht, liest in einem Blick, dass nichts
+ * zu tun ist — statt es aus einer Zahl zu erschliessen oder aus einer Luecke zu raten. Ein
+ * fehlendes Feld ist keine Entwarnung, es ist eine offene Frage.
+ */
+import type { ReactNode } from "react";
+
+export interface TodayItem {
+  key: string;
+  /** "Sonnenaufgang", "UV-Index" — fertig lokalisiert. */
+  label: string;
+  /** "06:55", "2", "10 %" — fertig formatiert. */
+  value: string;
+  /** Das Band dazu ("Niedrig", "Gering") — optional, aber der Grund fuer §27, siehe Docblock. */
+  note?: string;
+  /** Die Farbe des Bandes. Ohne sie steht die Notiz in der gedaempften Schrift. */
+  noteColor?: string;
+  icon: ReactNode;
+  /** Die Farbe des Symbols. */
+  accent: string;
+}
+
+interface Props {
+  /** "Heute" / "Aujourd'hui". */
+  label: string;
+  items: TodayItem[];
+  /** "Details" — Ziel und Beschriftung. */
+  moreHref?: string;
+  moreLabel?: string;
+}
+
+export function TodayConditions({ label, items, moreHref, moreLabel }: Props) {
+  if (items.length === 0) return null;
+
+  return (
+    <section className="rounded-3xl glass p-5" aria-label={label}>
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-sm font-semibold text-ink">{label}</h2>
+        {moreHref && moreLabel && (
+          <a href={moreHref} className="shrink-0 text-xs font-medium text-brand transition hover:underline">
+            {moreLabel}
+          </a>
+        )}
+      </div>
+
+      {/* 2x2 auf dem Telefon, vier Spalten ab `sm` (§27). Bei einer UNGERADEN Zahl fuellt das
+          letzte Feld beide Spalten — dieselbe Regel wie in der Glasleiste des Hero, und aus
+          demselben Grund: ein Raster, das in einem Loch endet, sieht nach Fehler aus. */}
+      <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+        {items.map((it, i) => (
+          <div
+            key={it.key}
+            className={`metric-tile px-3.5 py-3${items.length % 2 === 1 && i === items.length - 1 ? " col-span-2 sm:col-span-1" : ""}`}
+          >
+            <dt className="relative text-[10px] font-semibold uppercase leading-tight tracking-wide text-ink-dim hyphens-auto break-words">
+              {it.label}
+            </dt>
+            <dd className="relative mt-2 flex items-center gap-2">
+              <span className="shrink-0" style={{ color: it.accent }} aria-hidden="true">
+                {it.icon}
+              </span>
+              <span className="tnum min-w-0 text-[15px] font-semibold leading-tight text-ink sm:text-base">
+                {it.value}
+              </span>
+            </dd>
+            {it.note && (
+              <dd
+                className="relative mt-1.5 text-[11px] font-medium leading-tight"
+                style={{ color: it.noteColor ?? "var(--color-ink-dim)" }}
+              >
+                {it.note}
+              </dd>
+            )}
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}

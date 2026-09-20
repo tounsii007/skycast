@@ -1,0 +1,160 @@
+/**
+ * DIE STUENDLICHE VORHERSAGE (§26) — dieselbe Leiste auf beiden Flaechen.
+ *
+ * Bis hierher gab es sie zweimal und verschieden: die Uebersicht hatte einen Streifen aus
+ * anklickbaren Stundenkacheln mit einer Detailtafel darunter, die Ortsseite eine gescrubbte
+ * Temperaturkurve. Zwei Bauteile, zwei Formensprachen, dieselbe Frage. §43 nennt das "zwei
+ * verschiedene Apps"; dieses Bauteil ist die gemeinsame Leiste.
+ *
+ * PRAESENTATIONAL wie der Hero, und aus demselben Grund: die Ortsseite ist ein Server-Baum mit
+ * `seoDict(lang)`, die Uebersicht ein Client-Baum mit `useLocale()`. Ein Bauteil, das sich
+ * selbst uebersetzt, muesste eine der beiden Welten waehlen — und die andere bekaeme
+ * englischen SSR-Text. Es bekommt fertige Zeichenketten und fertige Werte.
+ *
+ * WAS DIE UEBERSICHT BEHAELT: ihre Detailtafel. Sie haengt an einer Auswahl, also an einem
+ * Zustand, den nur ein Client-Bauteil haben kann — sie steht weiterhin UNTER dieser Leiste,
+ * als `children`. Die Leiste selbst ist auf beiden Flaechen dieselbe.
+ */
+import type { ReactNode } from "react";
+
+/** Eine Stunde in der Leiste. Alles fertig formatiert (siehe Docblock). */
+export interface HourCell {
+  key: string;
+  /** "Jetzt", "23 Uhr", "01h" — fertig lokalisiert. */
+  label: string;
+  /** "16°" — fertig formatiert, mit oder ohne Einheit. */
+  temp: string;
+  /** Das Wettersymbol. Als Knoten, damit die Ortsseite ein serverseitiges und die
+   *  Uebersicht ihr animiertes einsetzen kann. */
+  icon: ReactNode;
+  /** Niederschlagswahrscheinlichkeit, fertig ("10 %"). Faellt weg, wenn sie unter der
+   *  Schwelle liegt — eine Spalte mit "0 %" in jeder Stunde ist Rauschen. */
+  pop?: string;
+  /** Ist diese Stunde die ausgewaehlte? Nur die Uebersicht kennt eine Auswahl. */
+  active?: boolean;
+  /** Vollstaendige Beschreibung fuer den Screenreader ("23 Uhr, 15 Grad, bewölkt"). */
+  ariaLabel: string;
+  /** Klick — nur die Uebersicht reicht einen herein. Ohne ihn wird die Zelle ein `div`. */
+  onSelect?: () => void;
+}
+
+interface Props {
+  /** Die Ueberschrift der Karte ("Stündliche Vorhersage"). */
+  label: string;
+  hours: HourCell[];
+  /** "Voir plus" — Ziel und Beschriftung, beide optional. */
+  moreHref?: string;
+  moreLabel?: string;
+  /** Rechts in der Kopfzeile, z. B. die Tagesspanne der Uebersicht. */
+  headerExtra?: ReactNode;
+  /** Unter der Leiste — die Detailtafel der Uebersicht. */
+  children?: ReactNode;
+}
+
+export function HourlyForecast({ label, hours, moreHref, moreLabel, headerExtra, children }: Props) {
+  if (hours.length === 0) return null;
+
+  /**
+   * Die Rolle des Behaelters haengt daran, ob die Stunden BEDIENBAR sind.
+   *
+   * Auf der Uebersicht sind sie Knoepfe (jeder schaltet die Detailtafel darunter um) — das ist
+   * eine `group`, wie sie die Tagesauswahl und der Ausblicksstreifen auch tragen. Auf der
+   * Ortsseite sind sie reine Angaben, also eine `list` mit `listitem`-Kindern.
+   *
+   * Nicht beliebig: ein `listitem` UNTER einer `group` ist ungueltiges ARIA — ein Listeneintrag
+   * braucht eine Liste als Elternrolle, sonst faellt er aus der Vorlesereihenfolge. Die erste
+   * Fassung dieser Datei setzte fest `group` und gab den nicht bedienbaren Zellen trotzdem
+   * `listitem`.
+   */
+  const bedienbar = hours.some((h) => h.onSelect);
+
+  return (
+    <section className="rounded-3xl glass p-5" aria-label={label}>
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-sm font-semibold text-ink">{label}</h2>
+        {headerExtra}
+        {moreHref && moreLabel && (
+          <a href={moreHref} className="shrink-0 text-xs font-medium text-brand transition hover:underline">
+            {moreLabel}
+          </a>
+        )}
+      </div>
+
+      {/*
+        SCROLL-SNAP (§26). Ohne ihn bleibt die Leiste nach einer Wischbewegung mitten in einer
+        Stunde stehen und zeigt eine halbe Kachel — auf dem Telefon der Normalfall, weil
+        niemand auf eine Kachelbreite genau wischt. `x mandatory` plus `snap-start` je Zelle
+        laesst sie immer auf einer Stundengrenze einrasten.
+
+        `py-1`, nicht nur `pb-1`: `overflow-x-auto` macht auch `overflow-y` zu `auto`, und der
+        Ring der aktiven Kachel braucht an BEIDEN Kanten Luft, sonst wird seine obere Haarlinie
+        am Rand abgeschnitten. (Derselbe Grund wie in der frueheren HourlyStrip — dort steht er
+        seit einer Durchsicht so.)
+
+        `no-scrollbar`: die Leiste traegt ihre eigene Rollanzeige nicht, sie ist sichtbar
+        abgeschnitten und damit als rollbar erkennbar (§26: "Scrollbar visuell dezent/versteckt").
+      */}
+      <div
+        role={bedienbar ? "group" : "list"}
+        aria-label={label}
+        className="no-scrollbar -mx-2 mt-3 flex snap-x snap-mandatory gap-1 overflow-x-auto px-2 py-1"
+      >
+        {hours.map((h) => {
+          const inhalt = (
+            <>
+              <span className="text-xs font-medium text-ink-soft">{h.label}</span>
+              {h.icon}
+              <span className="tnum text-sm font-semibold text-ink">{h.temp}</span>
+              {/* Die Regenzeile steht nur, wenn es etwas zu sagen gibt. Eine Spalte, die in
+                  jeder Stunde "0 %" zeigt, ist keine Information, sondern Rauschen — und auf
+                  einer 64 px schmalen Kachel kostet sie eine ganze Zeile. */}
+              {h.pop && (
+                <span className="tnum flex items-center gap-0.5 text-xs text-brand">
+                  <RainDrop />
+                  {h.pop}
+                </span>
+              )}
+            </>
+          );
+          // 64 px Mindestbreite: bei 320 px Fensterbreite bleiben der Leiste rund 290, also
+          // gut vier Kacheln — §25 verlangt "3-4 Stunden gleichzeitig sichtbar". Bei 390 px
+          // sind es fuenf bis sechs (§26).
+          const klasse =
+            "flex min-w-[64px] shrink-0 snap-start flex-col items-center gap-1.5 rounded-2xl px-2 py-2.5 transition";
+          const aktiv = h.active
+            ? " bg-brand/15 ring-1 ring-brand/40"
+            : " ring-1 ring-transparent";
+
+          return h.onSelect ? (
+            <button
+              key={h.key}
+              type="button"
+              onClick={h.onSelect}
+              aria-pressed={h.active}
+              aria-label={h.ariaLabel}
+              className={`${klasse}${aktiv} outline-none hover:bg-veil hover:ring-white/10 focus-visible:ring-2 focus-visible:ring-brand/70`}
+            >
+              {inhalt}
+            </button>
+          ) : (
+            <div key={h.key} className={`${klasse}${aktiv}`} aria-label={h.ariaLabel} role="listitem">
+              {inhalt}
+            </div>
+          );
+        })}
+      </div>
+
+      {children}
+    </section>
+  );
+}
+
+/** Ein Tropfen, inline statt als lucide-Import: er steht in jeder Stundenkachel, also bis zu
+ *  24-mal je Seite, und ist reine Dekoration neben einer Zahl, die alles sagt. */
+function RainDrop() {
+  return (
+    <svg viewBox="0 0 12 12" aria-hidden className="size-2.5 shrink-0" fill="currentColor">
+      <path d="M6 1c1.8 2.2 3.2 4 3.2 5.5A3.2 3.2 0 0 1 6 9.7 3.2 3.2 0 0 1 2.8 6.5C2.8 5 4.2 3.2 6 1Z" />
+    </svg>
+  );
+}

@@ -23,6 +23,7 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { BRAND, METRIC, ACCENTS, tint } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { WeatherHero, type HeroMetric } from "@/components/weather/WeatherHero";
+import { Flag } from "@/components/ui/Flag";
 import { weatherTheme } from "@/lib/weather/themes";
 import { useHeroImage } from "@/lib/images/use-hero";
 
@@ -252,6 +253,34 @@ export function CurrentHero() {
     };
   }, []);
 
+  /**
+   * Das Ortsfoto. Anders als auf der Ortsseite steht der Ort hier erst im Browser fest
+   * (Geolokalisierung oder Suche), also holt der Haken die Auflösung von /api/hero. Sein
+   * Rueckfallwert ist der Wetterverlauf, nicht "laedt noch" — der Hero hat damit vom ersten
+   * Anstrich an eine fertige Flaeche und springt nie (§37).
+   *
+   * ER STEHT HIER OBEN, vor jedem fruehen `return`, und das ist keine Stilfrage: weiter unten
+   * stuende er HINTER dem Skelett-Return fuer den Ladezustand. Eine Komponente, die in einem
+   * Durchlauf vier und im naechsten fuenf Haken aufruft, bricht Reacts Reihenfolge —
+   * react-hooks/rules-of-hooks faengt genau das, und es hat es gefangen.
+   */
+  const heroImage = useHeroImage(
+    place.seoPath
+      ? {
+          countryCode: place.countryCode,
+          // Der Slug, unter dem die Ortsseite denselben Ort fuehrt — damit beide Flaechen
+          // DENSELBEN Ablageschluessel benutzen und ein einmal gefundenes Foto auf beiden steht.
+          slug: place.seoPath.split("/").filter(Boolean).pop() ?? "",
+          name: place.name,
+          country: place.country,
+          region: place.admin1,
+          lat: place.latitude,
+          lon: place.longitude,
+          population: place.population,
+        }
+      : null,
+  );
+
   if (loading || !forecast) {
     return <Skeleton className="h-[260px] rounded-3xl glass-strong" />;
   }
@@ -390,32 +419,9 @@ export function CurrentHero() {
     hasVis && visLo != null && visHi != null && visHi > visLo
       ? [`${t("chart.low")} ${fmtNum(Math.round(toDistance(visLo, units)), tag)} · ${t("chart.high")} ${fmtNum(Math.round(toDistance(visHi, units)), tag)} ${dist}`]
       : undefined;
-  // Intraday pressure trend for the pressure card's mini chart (hourly pressure is
-  // provider-optional, so filter to the finite points and anchor at the live read).
-  const pSeries = [c.pressure, ...hSlice.map((h) => h.pressure)].filter(
-    (p): p is number => typeof p === "number" && Number.isFinite(p),
-  );
-  // Wind und Luftfeuchtigkeit stehen benannt da, weil auf kleinen Ansichten EINE Kachel
-  // beide traegt — dort ist die Reihenfolge im Raster nicht das, was sie zusammenhaelt.
-  const windChip: Chip = { icon: Wind, label: t("m.wind"), value: `${fmtSpeed(c.windSpeed, units, tag)} ${spd}`, accent: METRIC.wind, subs: windSubs, level: factLevel("wind", c.windSpeed), desc: "wind", viz: "compass", dir: c.windDirection, wide: true };
-  const feuchteChip: Chip = { icon: Droplets, label: t("m.humidity"), value: fmtPercent(c.humidity, tag), accent: METRIC.humidity, level: factLevel("humidity", c.humidity), desc: "humidity", viz: "ring", ringVal: c.humidity };
   // Das zweite Paar. Beide sind zweitrangig, stehen also erst hinter "Mehr" — und auf kleinen
   // Ansichten dann gemeinsam in einer Karte statt als zwei halbe.
   const taupunktChip: Chip = { icon: Droplet, label: t("m.dewPt"), value: fmtTemp(dew, units, true, tag), accent: METRIC.dew, level: factLevel("temp", dew), desc: "dew", sekundaer: true };
-  const sichtChip: Chip = {
-    icon: Eye,
-    label: t("m.visibility"),
-    value: hasVis ? `${fmtNum(Math.round(toDistance(visKm, units)), tag)} ${dist}` : t("lbl.unavailable"),
-    accent: METRIC.visibility,
-    subs: visSubs,
-    level: hasVis ? factLevel("visibility", visKm) : undefined,
-    desc: hasVis ? "visibility" : undefined,
-    viz: hasVis ? "scale" : undefined,
-    frac: hasVis ? Math.min(1, visKm / 20) : 0,
-    fallback: !hasVis,
-    sekundaer: true,
-    stillesBand: true,
-  };
   /**
    * Die Bewoelkung — die einzige der frueheren sieben Kacheln, die weder im Hero noch in der
    * Zusatzzeile steht.
@@ -468,26 +474,6 @@ export function CurrentHero() {
   // Ortsseite duerfen nicht wie zwei verschiedene Apps aussehen.
   const heroTheme = weatherTheme({ code: c.weatherCode, kind: info.kind, isDay: c.isDay, temperature: c.temperature });
 
-  // Das Ortsfoto. Anders als auf der Ortsseite steht der Ort hier erst im Browser fest
-  // (Geolokalisierung oder Suche), also holt der Haken die Auflösung von /api/hero. Sein
-  // ANFANGSWERT ist der Wetterverlauf, nicht "laedt noch" — der Hero hat damit vom ersten
-  // Anstrich an eine fertige Flaeche und springt nie (§37).
-  const heroImage = useHeroImage(
-    place.seoPath
-      ? {
-          countryCode: place.countryCode,
-          // Der Slug, unter dem die Ortsseite denselben Ort fuehrt — damit beide Flaechen
-          // DENSELBEN Ablageschluessel benutzen und ein einmal gefundenes Foto auf beiden steht.
-          slug: place.seoPath.split("/").filter(Boolean).pop() ?? "",
-          name: place.name,
-          country: place.country,
-          region: place.admin1,
-          lat: place.latitude,
-          lon: place.longitude,
-          population: place.population,
-        }
-      : null,
-  );
 
   // Die vier Werte der Glasleiste. Fertig formatiert — der Hero rechnet keine Einheiten um,
   // und HIER kennt der Aufrufer die Einheitenwahl des Besuchers (die Ortsseite rechnet metrisch).
@@ -530,6 +516,9 @@ export function CurrentHero() {
           Fachansichten weiter zur Verfuegung. */}
       <WeatherHero
         as="h2"
+        // Die Flagge steht auf der Ortsseite vor dem Namen; ohne sie saehen die beiden
+        // Flaechen an genau der Stelle verschieden aus, an der §43 sie gleich haben will.
+        flag={<Flag code={place.countryCode} className="size-5 shrink-0 rounded-[3px]" />}
         place={[heroCity, placeContext(place)].filter(Boolean).join(", ")}
         placeContext={[regionIfNotCity(place.admin1, heroCity, code), localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ")}
         timeLabel={`${dateStr} · ${timeStr} ${t("lbl.local")}`}

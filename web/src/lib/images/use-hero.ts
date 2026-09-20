@@ -6,14 +6,20 @@
  * Die Uebersicht kennt ihren Ort erst im Browser — nach der Geolokalisierung oder einer Suche.
  * Dieser Haken holt die Auflösung dazu von `/api/hero/<cc>/<slug>`.
  *
- * DER ANFANGSWERT IST DER WETTERVERLAUF, nicht "laedt noch". Das ist der ganze Kniff gegen den
+ * DER RUECKFALLWERT IST DER WETTERVERLAUF, nicht "laedt noch". Das ist der Kniff gegen den
  * Layout-Sprung (§37): der Hero hat vom ersten Anstrich an eine fertige Flaeche, und ein Foto
  * legt sich spaeter darueber, falls es eines gibt. Es gibt keinen Zustand, in dem die Seite
  * auf etwas wartet.
  *
  * `seed` ist die serverseitig aufgeloeste Antwort fuer den Ankerort, den HomeBody mitliefert.
- * Solange der Besucher bei diesem Ort bleibt — das ist der Normalfall auf der Startseite —
- * wird gar nichts geholt, und das serverseitig gerenderte Foto steht schon im HTML.
+ * Sie steht OHNE Zustand direkt im Rueckgabewert — nicht als Anfangswert eines `useState`.
+ * Der Unterschied ist nicht kosmetisch: als Anfangswert braeuchte es einen Effekt, der ihn bei
+ * einem Ortswechsel zurueck zum Ankerort wieder einsetzt, und ein `setState` unmittelbar im
+ * Effekt loest Folgerenderdurchlaeufe aus (react-hooks/set-state-in-effect faengt genau das).
+ * Abgeleitet statt gespeichert gibt es das Problem nicht.
+ *
+ * Der geholte Wert traegt SEINEN Schluessel mit sich. Ohne ihn stuende nach einem Ortswechsel
+ * das Foto des alten Ortes ueber dem Wetter des neuen, bis die neue Antwort da ist.
  */
 import { useEffect, useState } from "react";
 import type { HeroResolution } from "./types";
@@ -34,18 +40,15 @@ export interface HeroPlace {
 
 export function useHeroImage(place: HeroPlace | null, seed?: { key: string; hero: HeroResolution }): HeroResolution {
   const key = place ? `${place.countryCode.toLowerCase()}:${place.slug}` : "";
-  const [hero, setHero] = useState<HeroResolution>(seed && seed.key === key ? seed.hero : FALLBACK);
+  const seedTrifft = !!seed && !!key && seed.key === key;
+  const [geholt, setGeholt] = useState<{ key: string; hero: HeroResolution } | null>(null);
 
   useEffect(() => {
-    if (!place || !key) return;
-    // Der Ankerort ist schon aufgeloest — keine Anfrage.
-    if (seed && seed.key === key) {
-      setHero(seed.hero);
-      return;
-    }
+    // Der Ankerort ist serverseitig schon aufgeloest — nichts zu holen.
+    if (!place || !key || seedTrifft) return;
 
     // Ein Ortswechsel waehrend der Anfrage darf die Antwort des ALTEN Ortes nicht mehr
-    // einsetzen — sonst stuende das Foto von Marburg ueber dem Wetter von Hamburg.
+    // einsetzen.
     let aktuell = true;
     const ctl = new AbortController();
     const q = new URLSearchParams({
@@ -62,20 +65,20 @@ export function useHeroImage(place: HeroPlace | null, seed?: { key: string; hero
     })
       .then((r) => (r.ok ? r.json() : FALLBACK))
       .then((j: HeroResolution) => {
-        if (aktuell) setHero(j?.type === "photo" ? j : FALLBACK);
+        if (aktuell) setGeholt({ key, hero: j?.type === "photo" ? j : FALLBACK });
       })
       .catch(() => {
         // Jeder Fehlerweg endet im Wetterverlauf — und der ist gestaltet, kein Fehlerzustand.
-        if (aktuell) setHero(FALLBACK);
+        if (aktuell) setGeholt({ key, hero: FALLBACK });
       });
 
     return () => {
       aktuell = false;
       ctl.abort();
     };
-    // `seed` ist ueber die ganze Lebensdauer derselbe Wert (er kommt als Prop vom Server).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, place?.lat, place?.lon]);
+  }, [key, seedTrifft, place?.lat, place?.lon]);
 
-  return hero;
+  if (seedTrifft) return seed!.hero;
+  return geholt?.key === key ? geholt.hero : FALLBACK;
 }
