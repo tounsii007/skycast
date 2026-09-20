@@ -8,6 +8,7 @@ import {
   AirQualityCard,
 } from "@/components/dashboard/Metrics";
 import { OverviewAlerts } from "@/components/home/OverviewAlerts";
+import { OverviewRadar } from "@/components/home/OverviewRadar";
 import { WeatherAlertsOptIn } from "@/components/shell/WeatherAlertsOptIn";
 import { DashboardGate } from "@/components/dashboard/DashboardGate";
 import { OverviewMotion } from "@/components/home/OverviewMotion";
@@ -67,6 +68,11 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
             on its own /hourly view (nav: "Hourly forecast") so the overview stays
             scannable. */}
         <HourlyStrip />
+        {/* Das Niederschlagsmodul (§29) — und zwar NUR, wenn es etwas zu sehen gibt. Die
+            Entscheidung faellt in lib/weather/precip-context: es regnet jetzt, es faengt in
+            den naechsten drei Stunden an, oder es gewittert. An einem klaren Tag rendert es
+            nichts. */}
+        <OverviewRadar />
         {/* Ad — between the hourly forecast and the 10-day/metrics block. Never
             over the hero or live weather data; hidden on mobile (see the inline
             mobile banner before the footer instead). */}

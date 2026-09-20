@@ -59,6 +59,8 @@ import { HourlyForecast, type HourCell } from "@/components/weather/HourlyForeca
 import { TodayConditions, type TodayItem } from "@/components/weather/TodayConditions";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { WeatherAlerts } from "@/components/weather/WeatherAlerts";
+import { WeatherRadarPreview } from "@/components/weather/WeatherRadarPreview";
+import { precipContext } from "@/lib/weather/precip-context";
 
 import { type ForecastVariant, variantStrings, variantNavLabels } from "@/lib/seo/forecast-variant";
 import type { City } from "@/lib/world-cities";
@@ -428,6 +430,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
    * Die Heute-Karte (§27). Vier Werte, und das UV steht auch dann da, wenn es nichts zu tun
    * gibt — mit seinem Band daneben, siehe den Docblock von TodayConditions.
    */
+  /** Ist Niederschlag hier gerade das Thema? Siehe lib/weather/precip-context. */
+  const nass = precipContext(fc);
+
   const heuteItems: TodayItem[] = today
     ? [
         { key: "sunrise", label: appS["m.sunrise"], value: fmtClock(today.sunrise), icon: <Sunrise className="size-4" aria-hidden="true" />, accent: ACCENTS.warn },
@@ -1335,6 +1340,21 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       />
 
       <TodayConditions label={appS["lbl.today"]} items={heuteItems} />
+
+      {/* Das Niederschlagsmodul (§29). Serverseitig gegated: an einem klaren Tag steht hier
+          nichts im HTML, nicht einmal ein verborgener Kasten. */}
+      {nass.show && (
+        <WeatherRadarPreview
+          label={appS["chart.precip"]}
+          detail={nass.peakPop ? `${appS["m.rain"]} ${fmtPercent(nass.peakPop, bcp)}` : undefined}
+          place={cityLoc}
+          lat={city.lat}
+          lon={city.lon}
+          href={`${weatherPrefix}${enWeatherPath.replace("/weather/", "/rain-nowcast/")}`}
+          linkLabel={appS["nav.nowcast"]}
+          scheme={c.isDay ? "light" : "dark"}
+        />
+      )}
 
       {/* DER EINE WERT, den weder der Hero noch die Heute-Karte zeigt.
 
