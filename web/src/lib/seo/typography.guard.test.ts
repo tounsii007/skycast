@@ -541,7 +541,11 @@ describe("localisation typography", () => {
       }
     }
     expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
-  });
+    // Eigene Frist: Diese Regel laeuft mit einem Zeichen-Regex ueber JEDE Datei und ist die
+    // teuerste im Waechter — auf einem unbelasteten Rechner 5 s, neben anderen Testdateien
+    // ueber 20 s. Mit der Standardfrist faellt sie dann aus Zeitgruenden und nicht wegen
+    // eines Befundes, was schlimmer ist als eine langsame Regel.
+  }, 120_000);
   it("keeps the Turkish apostrophe between a proper noun and its case ending", () => {
     // Turkish writes "Avrupa'nın", "ABD'de", "La Paz'ın" — but NOT before a derivational
     // suffix ("Faslı" = Moroccan, correctly bare). No word list can decide that, and two
