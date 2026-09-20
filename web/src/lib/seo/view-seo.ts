@@ -72,8 +72,8 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
     },
     faq: {
       en: [
-        { q: "How much electricity will my solar panels produce today?", a: "The page shows today's expected yield as kWh per kWp of installed capacity — the standard \"specific yield\" figure. Multiply it by your array size (e.g. a 6 kWp roof) to estimate your kWh. It is modelled from live irradiance for an optimally oriented fixed array at a typical performance ratio, so treat it as a well-grounded estimate, not a meter reading." },
-        { q: "What is the clear-sky index and cloud loss?", a: "The clear-sky index compares the actual solar irradiance with what a completely clear sky would deliver at the same moment. \"Cloud loss\" is the flip side over the day: the percentage of potential yield the clouds are removing. A low cloud loss means a strong solar day." },
+        { q: "How much electricity will my solar panels produce today?", a: "The page shows today's expected yield as kWh per kWp of installed capacity — the standard “specific yield” figure. Multiply it by your array size (e.g. a 6 kWp roof) to estimate your kWh. It is modelled from live irradiance for an optimally oriented fixed array at a typical performance ratio, so treat it as a well-grounded estimate, not a meter reading." },
+        { q: "What is the clear-sky index and cloud loss?", a: "The clear-sky index compares the actual solar irradiance with what a completely clear sky would deliver at the same moment. “Cloud loss” is the flip side over the day: the percentage of potential yield the clouds are removing. A low cloud loss means a strong solar day." },
         { q: "When is the best time to use solar power today?", a: "The best-window figure highlights the contiguous hours of peak output — the stretch to run an EV charger, dishwasher, washing machine or hot-water heater directly off your panels and maximise self-consumption instead of drawing from the grid." },
         { q: "Where does the solar data come from?", a: "Irradiance and the PV estimates are computed from numerical weather models via Open-Meteo, worldwide. Where satellite coverage exists (Europe, Africa, Asia and Oceania) an observed EUMETSAT/JMA irradiance nowcast is layered on for an observed-versus-forecast read; North America currently has no satellite radiation coverage, so it uses the forecast models only." },
       ],
@@ -1133,7 +1133,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       en: {
         lead: "The travel view answers a different question from a normal forecast: not what the weather is here, but where it is good right now. It ranks cities, beaches and ski resorts by live conditions and lets you compare candidates, so the destination comes to you. Three themes:",
         groups: [
-          { label: "Best right now", text: "Live \"best weather today\" quick picks across cities, beaches and ski resorts, so a great-weather destination surfaces instantly." },
+          { label: "Best right now", text: "Live “best weather today” quick picks across cities, beaches and ski resorts, so a great-weather destination surfaces instantly." },
           { label: "Compare", text: "Put candidate destinations side by side on the conditions that matter for a trip — warmth, sunshine and rain." },
           { label: "Nearby & explore", text: "Discover places near a point of interest, ranked by how pleasant the weather is for being outdoors." },
         ],
@@ -1175,7 +1175,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
     },
     intro: {
       en: {
-        lead: "The weather copilot lets you ask about the forecast in plain language — \"do I need an umbrella this afternoon?\", \"best day to paint the fence this week?\" — and answers from live model data instead of making you read a chart. Alongside answers it surfaces practical recommendations for your day. Three themes:",
+        lead: "The weather copilot lets you ask about the forecast in plain language — “do I need an umbrella this afternoon?”, “best day to paint the fence this week?” — and answers from live model data instead of making you read a chart. Alongside answers it surfaces practical recommendations for your day. Three themes:",
         groups: [
           { label: "Ask anything", text: "Natural-language questions about temperature, rain, wind or the best time for an activity, answered directly." },
           { label: "Grounded answers", text: "Responses are based on the same live numerical weather-model data as the rest of the app, not guesswork." },

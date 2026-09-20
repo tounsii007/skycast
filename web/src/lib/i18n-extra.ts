@@ -24655,7 +24655,7 @@ const LONGRANGE_EXTRA: Record<string, Dict> = {
     "lr.cooling": "cooling",
     "lr.steady": "steady",
     "lr.fallback": "The next 16 days trend {trend} ({delta} K vs the start). Uncertainty grows after day {horizon} (spread {spread} K). Confidence: {conf}.",
-    "lr.disclaimer": "Long-range guidance — beyond ~2 weeks only the ensemble probabilities are skillful, not the deterministic line. Not an official forecast.",
+    "lr.disclaimer": "Long-range guidance — beyond ~2 weeks only the ensemble probabilities are skilful, not the deterministic line. Not an official forecast.",
   },
   "de": {
     "nav.longrange": "Langfristprognose",

@@ -11,10 +11,10 @@ import { join, resolve } from "node:path";
 // the British form elsewhere: airport-profiles.ts wrote "metres" 62 times and "meters" 18,
 // "de-icing" 43 times and "deicing" 5, "wind shear" 19 times and "windshear" 4.
 //
-// Four rules, each measured before it was turned on:
+// Six rule groups, each measured before it was turned on:
 //
 //   SPELLING   The -our / -re / -ise / -ll- forms, plus the handful of individual words the
-//              corpus had already voted on (autumn, film, cosy, sledging, wind chill).
+//              corpus had already voted on (autumn, film, cosy, sledging, wind chill, skilful).
 //   COMPASS    British English hyphenates a half-cardinal: "north-east", not "northeast".
 //              236 places already did; 261 did not, in the same paragraphs. Only the
 //              LOWERCASE direction is gated — "the Pacific Northwest", "the Desert Southwest"
@@ -23,6 +23,10 @@ import { join, resolve } from "node:path";
 //              night-time (not nighttime) — each measured, each a near-even split before.
 //   PLANET     "the driest desert on Earth" is the planet and takes a capital. Four sentences
 //              wrote it lowercase.
+//   APOSTROPHE 1,226 English strings write the straight ', and 44 had drifted to U+2019 —
+//              all of them inside seven city-desc batches, i.e. one editing session.
+//   RANGE      "June to September" (400) against "June through September" (13), the American
+//              inclusive form.
 //
 // WHAT IS DELIBERATELY EXEMPT — do not "fix" these:
 //   • Proper names that carry the American spelling because that IS the name: Boston Harbor,
@@ -117,6 +121,18 @@ function englishStrings(path: string, src: string): { line: number; text: string
       re.lastIndex = e;
     }
   }
+  // Not every English table is keyed `en:`. Where the other languages live in their own
+  // file, the English half is a plain `const EN = { … }` — and that is where the ~1,200
+  // secondary-page strings of i18n-seo-pages.ts sit. A sweep that only knows `en:` reads
+  // none of them and is green for the wrong reason.
+  const re2 = /(?:^|\n)\s*(?:export\s+)?const\s+(?:EN|EN_[A-Z]+|ENGLISH[A-Z_]*)\s*(?::[^=]*)?=\s*\{/g;
+  let m2: RegExpExecArray | null;
+  while ((m2 = re2.exec(src))) {
+    const open = src.indexOf("{", m2.index + m2[0].length - 1);
+    const e = blockEnd(src, open);
+    collect(open + 1, e - 1);
+    re2.lastIndex = e;
+  }
   return out;
 }
 
@@ -135,13 +151,24 @@ const RULES: Rule[] = [
   { name: "metres", re: /\bmeters\b/i, fix: "metres (the device is a 'meter'; the unit is a 'metre')" },
   { name: "-ise", re: /\b\w*(?:organiz|realiz|recogniz|normaliz|analyz|summariz|specializ|categoriz|localiz|characteriz|stabiliz|penaliz|apologiz|memoriz|emphasiz|criticiz)\w*\b/i, fix: "British -ise" },
   { name: "-ll-", re: /\b(?:traveled|traveling|traveler|canceled|canceling|labeled|labeling|modeling|modeled|signaling|signaled|fueled|leveled|snorkeling|totaled)\b/i, fix: "British doubled l" },
-  { name: "single words", re: /\b(?:gray|cozy|sledding|deicing|windchill|windshear|nighttime|takeoffs?|minimums|movies?|airplane|sidewalk|aluminum|defense|license|catalog|dialog)\b/i, fix: "the form the rest of the corpus uses" },
+  { name: "single words", re: /\b(?:gray|cozy|sledding|deicing|windchill|windshear|nighttime|takeoffs?|minimums|movies?|airplane|sidewalk|aluminum|defense|license|catalog|dialog|skillful|fulfill)\b/i, fix: "the form the rest of the corpus uses" },
+  // 1,226 English strings write the straight apostrophe and 44 had drifted to U+2019 —
+  // all of them in seven city-desc batches, i.e. one editing session, not a house style.
+  // (The quotation MARKS are a separate question and are gated in typography.guard.)
+  { name: "apostrophe", re: /[A-Za-z]’/, fix: "English here writes the straight apostrophe" },
   { name: "toward", re: /\btoward\b/, fix: "towards" },
   { name: "compass", re: /(?<![-\w])(?:north|south)(?:east|west)(?:ern|erly|erlies)?(?![-\w])/, fix: "hyphenate it: north-east, south-westerly, …" },
   { name: "planet Earth", re: /\bon earth\b/, fix: "the planet takes a capital E" },
+  // "June through September" is the American inclusive range; this corpus writes
+  // "June to September" 400 times against 13 of the other form.
+  { name: "month range", re: /\b(?:January|February|March|April|May|June|July|August|September|October|November|December) through (?:January|February|March|April|May|June|July|August|September|October|November|December)\b/, fix: "\"June to September\", the form the other 400 ranges use" },
 ];
 
-const FILES = walk(SRC);
+// Name tables are not prose. Their `en` value is a PLACE NAME, and the mark inside
+// Hawaiʻi or Sanʻa is an ʻokina or a hamza — a letter, not an apostrophe, and rightly
+// a typographic character. Spelling rules have nothing to say about a proper noun either.
+const NAME_TABLES = /(?:place-major-exonyms|place-region-exonyms|place-i18n|beach-names-l10n|river-names-locales|mountains-l10n|summit-locales)\.ts$/;
+const FILES = walk(SRC).filter((f) => !NAME_TABLES.test(f));
 // Read once: the sweep is ~4 MB of source, and doing it per rule cost 110 s.
 const CORPUS: { where: string; text: string }[] = FILES.flatMap((f) =>
   englishStrings(f, readFileSync(f, "utf8")).map(({ line, text }) => ({ where: `${f.split("/src/")[1]}:${line}`, text })),
@@ -151,6 +178,11 @@ describe("the English source table keeps one house spelling", () => {
   it("actually reads the corpus it claims to guard", () => {
     expect(FILES.length, "src tree moved?").toBeGreaterThan(400);
     expect(CORPUS.length, "no English blocks found — did the `en:` shape change?").toBeGreaterThan(5000);
+    // i18n-seo-pages keeps its ~1,200 secondary-page strings in a bare `const EN`, not
+    // under an `en:` key. It was invisible to the first version of this sweep, so the
+    // count is asserted per file: a future refactor that hides it again goes red here.
+    const pages = CORPUS.filter((c) => c.where.startsWith("lib/seo/i18n-seo-pages.ts"));
+    expect(pages.length, "the `const EN` table of i18n-seo-pages is not being read").toBeGreaterThan(800);
   });
 
   it("still recognises the shapes it is meant to catch", () => {
@@ -165,6 +197,8 @@ describe("the English source table keeps one house spelling", () => {
       ["toward", "drifting toward the coast"],
       ["compass", "the northeast coast"],
       ["planet Earth", "the driest desert on earth"],
+      ["apostrophe", "the capital’s climate"],
+      ["month range", "storms from June through September"],
     ];
     for (const [name, sample] of samples) {
       const rule = RULES.find((r) => r.name === name)!;

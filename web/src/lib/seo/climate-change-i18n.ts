@@ -166,7 +166,7 @@ export const EN_DICT: ClimateChangeDict = {
     veryHot: "Extreme-heat days", veryHotSub: "Days above 35 °C, per year",
     summerDays: "Summer days", summerDaysSub: "Days above 25 °C, per year",
     tropicalNights: "Tropical nights", tropicalNightsSub: "Nights above 20 °C, per year",
-    humidHeat: "Heat-stress days", humidHeatSub: "Above 30 °C with ≥ 60 % humidity, per year",
+    humidHeat: "Heat-stress days", humidHeatSub: "Above 30 °C with ≥ 60% humidity, per year",
     frostDays: "Frost days", frostDaysSub: "Nights below 0 °C, per year",
     iceDays: "Ice days", iceDaysSub: "Days below 0 °C, per year",
     annualRain: "Annual rainfall", annualRainSub: "Total per year",

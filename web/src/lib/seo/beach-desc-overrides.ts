@@ -22368,7 +22368,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}位于大开曼岛北岸，是一片浅缓平静的海岸，因清澈碧绿的浅滩上点缀着红色海星而闻名。",
   },
   "cayman-brac": {
-    en: "In the Sister Islands, {name} rises to a limestone bluff above quiet coves, dive walls and a caved-riddled shore.",
+    en: "In the Sister Islands, {name} rises to a limestone bluff above quiet coves, dive walls and a cave-riddled shore.",
     de: "Auf den Sister Islands erhebt sich {name} zu einer Kalksteinklippe über stillen Buchten, Tauchwänden und einer höhlendurchzogenen Küste.",
     fr: "Dans les Sister Islands, {name} s'élève en une falaise calcaire au-dessus de criques tranquilles, de murs de plongée et d'un littoral criblé de grottes.",
     es: "En las Sister Islands, {name} se alza en un risco calizo sobre calas apacibles, paredes de buceo y una costa horadada de cuevas.",
