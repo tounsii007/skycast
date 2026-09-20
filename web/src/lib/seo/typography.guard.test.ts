@@ -358,6 +358,55 @@ describe("localisation typography", () => {
     expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
   });
 
+  it("writes the French protected space as U+00A0, not the narrow U+202F", () => {
+    // The rule above accepts either no-break space, because both protect the colon from a
+    // line break and both were already in the corpus. That tolerance is what let a second
+    // convention grow: the city-profile campaign drafted batches 01–18 with the NARROW
+    // no-break space U+202F while the other 160 French tables used U+00A0 — 2'775 against
+    // 417, and nothing on screen tells the two apart.
+    //
+    // U+00A0 is the house form for the same reason it is everywhere else: scripts/lib/
+    // wc-typography.mjs inserts it, so every wc-locales batch that ships from now on
+    // carries it, and a hand-written table that carries the other one can only drift.
+    const bad: string[] = [];
+    for (const p of FILES) {
+      const src = readFileSync(p, "utf8").split("\\u202f").join("\u202f");
+      for (const [lang, text] of segments(p, src, false)) {
+        if (lang !== "fr") continue;
+        for (const [body] of valueLiterals(text)) {
+          const i = body.indexOf("\u202f");
+          if (i >= 0) bad.push(`[fr] ${p.split("/").slice(-2).join("/")}: …${body.slice(Math.max(0, i - 40), i + 18).replace(/\s+/g, " ")}…`);
+        }
+      }
+    }
+    expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
+  });
+
+  it("writes the French in-word apostrophe straight", () => {
+    // "l'été" and "l’été" render almost identically and sort differently, and the same city
+    // profile page carried both: batches 01–15 of the city-profile campaign were drafted with
+    // the typographic ’ (3'348 of them) while the rest of the French surface — and batches 17
+    // and 18 of the SAME campaign — used the straight one (13'607).
+    //
+    // Straight is the house form, and not by a vote: scripts/lib/wc-typography.mjs already
+    // normalises ’ → ' between two letters for every language on the way out of the assembler,
+    // so the only tables that could hold a curly one are those the assembler never touches.
+    //
+    // In-word only. A ’ used as a closing quotation mark has a space or a punctuation mark on
+    // one side of it, and French quotes with « » anyway — that is the rule two above.
+    const bad: string[] = [];
+    for (const p of FILES) {
+      for (const [lang, text] of segments(p, readFileSync(p, "utf8"), false)) {
+        if (lang !== "fr") continue;
+        for (const [body] of valueLiterals(text)) {
+          const m = /\p{L}\u2019\p{L}/u.exec(body);
+          if (m) bad.push(`[fr] ${p.split("/").slice(-2).join("/")}: …${body.slice(Math.max(0, m.index - 40), m.index + 18).replace(/\s+/g, " ")}…`);
+        }
+      }
+    }
+    expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
+  });
+
   it("sets a bracket in Japanese and Chinese prose full-width", () => {
     // Japanese and Chinese set a parenthetical with the FULL-WIDTH bracket （）; the half-width
     // pair leaves a visible gap in a run of CJK glyphs, which are all one em wide.
