@@ -45,7 +45,7 @@ export const LOC_CJK: Record<string, Record<string, string>> = {
     trendImproving: "改善している",
     trendWorsening: "悪化している",
     trendSteady: "おおむね横ばい",
-    trendTpl: "PM2.5は{dir}: {span}年間で{change} µg/m³({pct})。",
+    trendTpl: "PM2.5は{dir}：{span}年間で{change} µg/m³（{pct}）。",
     guideIntro: "長期の年間平均をWHO 2021大気質ガイドラインおよびEU基準値と照合します。緑はガイドライン以内、黄または赤はそれを上回ることを意味します。",
     guideWithin: "ガイドライン以内",
     guideAbove: "ガイドライン超過",

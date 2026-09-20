@@ -460,7 +460,7 @@ export const CLIMATE_INTRO_DATA: Partial<Record<PageLang, ClimateIntroDict>> = {
     climate: { tropical: "熱帯気候", subtropical: "温暖な亜熱帯気候", temperate: "温帯気候", cold: "寒冷な大陸性気候", polar: "寒帯気候" },
     summer: { tropical: "高温多湿で雨が多く", subtropical: "暑く乾燥しがちで", temperate: "温暖で", cold: "短く穏やかで", polar: "短く涼しく" },
     winter: { tropical: "温暖でやや乾燥します", subtropical: "穏やかです", temperate: "涼しく、時に寒くなります", cold: "長くて寒いです", polar: "長く暗く、凍てつく寒さです" },
-    monthsSummerN: "6月～8月", monthsWinterN: "12月～2月",
+    monthsSummerN: "6月〜8月", monthsWinterN: "12月〜2月",
     openings: ["{name}は{climate}です", "{Climate}が{country}・{name}の天気を形づくっています", "{Climate}が{name}の四季を特徴づけています", "{country}の{name}では{climate}が広がっています"],
     seasons: "夏（{summerMonths}）は{summer}、冬（{winterMonths}）は{winter}",
     closing: "以下の予報は、{name}の今日のリアルタイムの状況が、その季節の平均とどう比較されるかを、1時間ごとに、そして今後16日間にわたって示しています。",

@@ -2079,7 +2079,7 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.performanceRatio": "性能比",
     "solar.source": "日射量とPVの推定値は Open-Meteo をもとにモデル化しています。世界の予報モデルに加え、利用可能な地域では EUMETSAT/JMA の衛星日射量を使用。発電量は、性能比{pr}で最適に方位を合わせた固定式システムを前提とします。実際の出力はお使いのシステムによって異なります。",
     "solar.climoHeading": "標準的な発電量と年間発電量",
-    "solar.climoNote": "この地点の標準的な1年間の日射資源を、{years}年分の記録から示したもの：そして方位を適切に合わせたアレイに期待できる発電量。",
+    "solar.climoNote": "この地点の標準的な1年間の日射資源を{years}年分の記録から示したものと、方位を適切に合わせたアレイに期待できる発電量。",
     "solar.annualYield": "推定年間発電量",
     "solar.typicalMonth": "{month}の平年並みの日",
     "solar.monthlyResource": "月別の標準的な日間発電量",

@@ -317,7 +317,13 @@ describe("localisation typography", () => {
     const bad: string[] = [];
     for (const p of FILES) {
       for (const [lang, text] of segments(p, readFileSync(p, "utf8"))) {
-        const m = /[0-9}]°C/u.exec(text);
+        // U+2103 ℃ is a single codepoint for the whole unit, so it slips past a rule that looks
+        // for a digit followed by "°C": four Japanese strings shipped as 「約6.5℃」 against 451
+        // house-form 「 °C」. It is a legitimate Japanese unit block (JIS X 0208), so this is a
+        // house-form rule, not a correctness one — which is why it is gated for JAPANESE ONLY.
+        // Chinese and Korean still carry it (pro-faq.ts), and turning the gate on for them would
+        // mean editing two languages that no native reader has looked at. Their turn, their gate.
+        const m = (lang === "ja" ? /[0-9}](?:°C|℃)|℃/u : /[0-9}]°C/u).exec(text);
         if (m) bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")}: …${text.slice(Math.max(0, m.index - 26), m.index + 12).replace(/\s+/g, " ")}…`);
       }
     }
