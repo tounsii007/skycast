@@ -21,6 +21,7 @@ import { hubStrings } from "@/lib/seo/hub-i18n";
 import { airportHubStr } from "@/lib/seo/airport-hub-locales";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 import { SeoFooterView, type FooterLink, type SeoFooterData } from "./SeoFooterView";
+import { frInterpolate } from "@/lib/seo/fr-liaison";
 
 // City pool — {English name (for localizedCity), canonical EN path}. Rotated 10-at-a-time,
 // so a bigger pool means more of the tree surfaces across refreshes/crawls.
@@ -77,7 +78,8 @@ const COMPARE_POOL: Array<[string, string, string]> = [
   ["Berlin", "Munich", "berlin-vs-munich"], ["Los Angeles", "Miami", "los-angeles-vs-miami"],
 ];
 
-const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
+const interp = (s: string, p: Record<string, string>, lang?: string) =>
+  lang === "fr" ? frInterpolate(s, p, false) : s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
 
 /** How many entries each column shows — the Explore column's length, which the others match. */
 const EXPLORE_STATIC = 8;
@@ -140,7 +142,7 @@ export function seoFooterData(code: string, off = 0): SeoFooterData {
   // slice on the next crawl — the client half re-picks the offset after mount.
   const colCount = explore.length;
   const cities: FooterLink[] = CITY_POOL.map(([name, path]) => ({
-    l: interp(cityWeather, { city: localizedCity(name, code) }),
+    l: interp(cityWeather, { city: localizedCity(name, code) }, code),
     h: `${seoPrefix}${path}`,
   }));
   const countries: FooterLink[] = COUNTRY_POOL.map(([cc, name, slug]) => ({

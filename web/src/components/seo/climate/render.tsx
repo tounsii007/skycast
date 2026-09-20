@@ -62,8 +62,8 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
 
   if (!hasProjectionData(proj)) {
     const page = seg === "future" ? d.future : seg === "temperature-change" ? d.temperature : seg === "heat-risk" ? d.heatRisk : d.rainfall;
-    const h1 = fmt(page.h1, { city: city.name });
-    const lead = fmt(d.explore.title, { city: city.name });
+    const h1 = fmt(page.h1, { city: city.name }, lang);
+    const lead = fmt(d.explore.title, { city: city.name }, lang);
     return <ClimateChangeFallback city={city} active={seg} h1={h1} lead={lead} d={d} lang={lang} />;
   }
 
@@ -89,16 +89,16 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
                 <span className="tnum text-5xl font-bold" style={{ color: "var(--color-hot)" }}>{signed(proj.meanTemp.delta)} °C</span>
                 <span className="text-sm text-ink-soft">{d.future.vsBaseline}</span>
               </p>
-              <p className="mt-1 text-xs text-ink-dim">{fmt(d.future.modelRangeLine, { low: signed(proj.meanTemp.deltaLow), high: signed(proj.meanTemp.deltaHigh), pct: Math.round(proj.meanTemp.agreement * 100), models, category: d.warming[cat.key] })}</p>
+              <p className="mt-1 text-xs text-ink-dim">{fmt(d.future.modelRangeLine, { low: signed(proj.meanTemp.deltaLow), high: signed(proj.meanTemp.deltaHigh), pct: Math.round(proj.meanTemp.agreement * 100), models, category: d.warming[cat.key] }, lang)}</p>
             </div>
             <div className="min-w-[220px] flex-1">
               <WarmingStripes trajectory={proj.trajectory} baselineMean={proj.meanTemp.baseline} />
-              <p className="mt-1 text-[10px] text-ink-dim">{fmt(d.ui.stripesCaption, { baseline: proj.baselineLabel })}</p>
+              <p className="mt-1 text-[10px] text-ink-dim">{fmt(d.ui.stripesCaption, { baseline: proj.baselineLabel }, lang)}</p>
             </div>
           </div>
         </section>
 
-        <Panel title={fmt(d.future.whatChanges, { city: city.name })}>
+        <Panel title={fmt(d.future.whatChanges, { city: city.name }, lang)}>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             <ChangeCard label={d.metrics.meanTemp} sub={d.metrics.meanTempSub} metric={proj.meanTemp} unit="°C" tone="hot" models={models} format={oneDp} d={d} />
             <ChangeCard label={d.metrics.hotDays} sub={d.metrics.hotDaysSub} metric={proj.hotDays} unit=" d" tone="hot" models={models} format={round} d={d} />
@@ -111,10 +111,10 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
 
         <Panel title={d.future.trajectoryTitle} aside={<span className="text-[11px] text-ink-dim">{d.ui.ensembleMean}</span>}>
           <TrajectoryChart trajectory={proj.trajectory} baselineMean={proj.meanTemp.baseline} futureMean={proj.meanTemp.future} d={d} />
-          <p className="mt-2 text-xs text-ink-soft">{fmt(d.future.trajectoryNote, { city: city.name, baseline: oneDp(proj.meanTemp.baseline), future: oneDp(proj.meanTemp.future), delta: signed(proj.meanTemp.delta) })}</p>
+          <p className="mt-2 text-xs text-ink-soft">{fmt(d.future.trajectoryNote, { city: city.name, baseline: oneDp(proj.meanTemp.baseline), future: oneDp(proj.meanTemp.future), delta: signed(proj.meanTemp.delta) }, lang)}</p>
         </Panel>
 
-        <Panel title={fmt(d.future.seasonTitle, { city: city.name })} aside={<span className="text-[11px] text-ink-dim">{d.ui.degChange}</span>}>
+        <Panel title={fmt(d.future.seasonTitle, { city: city.name }, lang)} aside={<span className="text-[11px] text-ink-dim">{d.ui.degChange}</span>}>
           <SeasonWarmingBars seasons={proj.seasons} labels={labels} />
         </Panel>
       </ClimateChangeShell>
@@ -133,7 +133,7 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
                 <span className="tnum text-5xl font-bold" style={{ color: "var(--color-hot)" }}>{signed(proj.meanTemp.delta)} °C</span>
                 <span className="text-sm text-ink-soft">{oneDp(proj.meanTemp.baseline)}° → {oneDp(proj.meanTemp.future)}°</span>
               </p>
-              <p className="mt-1 text-xs text-ink-dim">{fmt(d.temperature.agreeLine, { pct: Math.round(proj.meanTemp.agreement * 100), models, category: d.warming[cat.key] })}</p>
+              <p className="mt-1 text-xs text-ink-dim">{fmt(d.temperature.agreeLine, { pct: Math.round(proj.meanTemp.agreement * 100), models, category: d.warming[cat.key] }, lang)}</p>
             </div>
             <div className="min-w-[220px] flex-1">
               <WarmingStripes trajectory={proj.trajectory} baselineMean={proj.meanTemp.baseline} />
@@ -160,7 +160,7 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
         </Panel>
 
         <Panel title={d.temperature.agreeTitle}>
-          <p className="mb-3 text-sm text-ink-soft">{fmt(d.temperature.agreeBody, { city: city.name, low: signed(proj.meanTemp.deltaLow), high: signed(proj.meanTemp.deltaHigh) })}</p>
+          <p className="mb-3 text-sm text-ink-soft">{fmt(d.temperature.agreeBody, { city: city.name, low: signed(proj.meanTemp.deltaLow), high: signed(proj.meanTemp.deltaHigh) }, lang)}</p>
           <ModelRangeBar metric={proj.meanTemp} unit="°C" d={d} />
         </Panel>
 
@@ -185,7 +185,7 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{d.heatRisk.exposureLabel}</p>
               <p className="mt-1 text-3xl font-bold" style={{ color: "var(--color-hot)" }}>{d.heat[hk]}</p>
-              <p className="mt-1 max-w-md text-xs text-ink-soft">{fmt(d.heatRisk.exposureIn, { city: city.name, note: d.heat[noteKey] })}</p>
+              <p className="mt-1 max-w-md text-xs text-ink-soft">{fmt(d.heatRisk.exposureIn, { city: city.name, note: d.heat[noteKey] }, lang)}</p>
             </div>
             <div className="flex gap-5">
               <div>
@@ -200,7 +200,7 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
           </div>
         </section>
 
-        <Panel title={fmt(d.heatRisk.typicalYear, { city: city.name })}>
+        <Panel title={fmt(d.heatRisk.typicalYear, { city: city.name }, lang)}>
           <CompareBars
             tone="hot"
             d={d}
@@ -226,7 +226,7 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
         </Panel>
 
         <Panel title={d.heatRisk.agreeTitle}>
-          <p className="mb-3 text-sm text-ink-soft">{fmt(d.heatRisk.agreeBody, { models, city: city.name, low: signed(proj.hotDays.deltaLow, 0), high: signed(proj.hotDays.deltaHigh, 0), hotDelta: signed(proj.hotDays.delta, 0) })}</p>
+          <p className="mb-3 text-sm text-ink-soft">{fmt(d.heatRisk.agreeBody, { models, city: city.name, low: signed(proj.hotDays.deltaLow, 0), high: signed(proj.hotDays.deltaHigh, 0), hotDelta: signed(proj.hotDays.delta, 0) }, lang)}</p>
           <ModelRangeBar metric={proj.hotDays} unit=" d" d={d} />
         </Panel>
       </ClimateChangeShell>
@@ -250,14 +250,14 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
               <span className="tnum text-5xl font-bold" style={{ color: annPct >= 0 ? "var(--color-info)" : "var(--color-warn)" }}>{pctStr(annPct)}</span>
               <span className="text-sm text-ink-soft">{round(proj.annualPrecip.baseline)} → {round(proj.annualPrecip.future)} mm/yr</span>
             </p>
-            <p className="mt-1 text-xs text-ink-dim">{fmt(d.rainfall.directionLine, { direction, pct: Math.round(proj.annualPrecip.agreement * 100), models })}</p>
+            <p className="mt-1 text-xs text-ink-dim">{fmt(d.rainfall.directionLine, { direction, pct: Math.round(proj.annualPrecip.agreement * 100), models }, lang)}</p>
           </div>
         </div>
       </section>
 
       <Panel title={d.rainfall.seasonShift} aside={<span className="text-[11px] text-ink-dim">{d.ui.pctChange}</span>}>
         <SeasonPrecipBars seasons={proj.seasons} labels={labels} />
-        <p className="mt-3 text-xs text-ink-soft">{fmt(d.rainfall.seasonShiftNote, { city: city.name, shiftSeason: labels[biggestShift.season], shiftPct: pctStr(biggestShift.precipPct ?? 0), annPct: pctStr(annPct) })}</p>
+        <p className="mt-3 text-xs text-ink-soft">{fmt(d.rainfall.seasonShiftNote, { city: city.name, shiftSeason: labels[biggestShift.season], shiftPct: pctStr(biggestShift.precipPct ?? 0), annPct: pctStr(annPct) }, lang)}</p>
       </Panel>
 
       <Panel title={d.rainfall.indicators}>
@@ -266,15 +266,15 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
           <ChangeCard label={d.metrics.heavyRain} sub={d.metrics.heavyRainSub} metric={proj.heavyRainDays} unit=" d" tone="wet" models={models} format={round} d={d} />
           <ChangeCard label={d.metrics.wetDays} sub={d.metrics.wetDaysSub} metric={proj.wetDays} unit=" d" tone="wet" models={models} format={round} d={d} />
           <ChangeCard label={d.metrics.wettestDay} sub={d.metrics.wettestDaySub} metric={proj.maxDailyPrecip} unit=" mm" tone="wet" models={models} format={round} d={d} />
-          <ChangeCard label={d.metrics.warmSeasonRain} sub={fmt(d.metrics.seasonTotal, { months: labels[proj.hemisphere === "N" ? "JJA" : "DJF"] })} metric={proj.warmSeasonPrecip} unit=" mm" tone="wet" models={models} pct format={round} d={d} />
-          <ChangeCard label={d.metrics.coldSeasonRain} sub={fmt(d.metrics.seasonTotal, { months: labels[proj.hemisphere === "N" ? "DJF" : "JJA"] })} metric={proj.coldSeasonPrecip} unit=" mm" tone="wet" models={models} pct format={round} d={d} />
+          <ChangeCard label={d.metrics.warmSeasonRain} sub={fmt(d.metrics.seasonTotal, { months: labels[proj.hemisphere === "N" ? "JJA" : "DJF"] }, lang)} metric={proj.warmSeasonPrecip} unit=" mm" tone="wet" models={models} pct format={round} d={d} />
+          <ChangeCard label={d.metrics.coldSeasonRain} sub={fmt(d.metrics.seasonTotal, { months: labels[proj.hemisphere === "N" ? "DJF" : "JJA"] }, lang)} metric={proj.coldSeasonPrecip} unit=" mm" tone="wet" models={models} pct format={round} d={d} />
           {proj.waterBalance && <ChangeCard label={d.metrics.waterBalance} sub={d.metrics.waterBalanceSub} metric={proj.waterBalance} unit=" mm" tone="dry" models={models} format={round} d={d} />}
           {proj.fireWeatherDays && <ChangeCard label={d.metrics.fireWeather} sub={d.metrics.fireWeatherSub} metric={proj.fireWeatherDays} unit=" d" tone="dry" models={models} format={round} d={d} />}
         </div>
       </Panel>
 
       <Panel title={d.rainfall.totalVsIntensity}>
-        <p className="mb-3 text-sm text-ink-soft">{fmt(d.rainfall.totalVsIntensityNote, { city: city.name, base: round(proj.annualPrecip.baseline), fut: round(proj.annualPrecip.future), rxDelta: signed(proj.maxDailyPrecip.delta) })}</p>
+        <p className="mb-3 text-sm text-ink-soft">{fmt(d.rainfall.totalVsIntensityNote, { city: city.name, base: round(proj.annualPrecip.baseline), fut: round(proj.annualPrecip.future), rxDelta: signed(proj.maxDailyPrecip.delta) }, lang)}</p>
         <CompareBars
           tone="wet"
           d={d}

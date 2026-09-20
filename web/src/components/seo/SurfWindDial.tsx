@@ -36,6 +36,7 @@ export function SurfWindDial({
   swellColor,
   windLabel,
   swellLabel,
+  lang,
 }: {
   windFrom: number;
   swellFrom: number;
@@ -43,11 +44,14 @@ export function SurfWindDial({
   swellColor: string;
   windLabel: string;
   swellLabel: string;
+  /** French names the west point "ouest" — its cardinal is O, not W. */
+  lang?: string;
 }) {
   const ticks = [0, 90, 180, 270];
-  const labels: Record<number, string> = { 0: "N", 90: "E", 180: "S", 270: "W" };
+  const west = lang?.slice(0, 2) === "fr" ? "O" : "W";
+  const labels: Record<number, string> = { 0: "N", 90: "E", 180: "S", 270: west };
   return (
-    <svg viewBox="0 0 200 200" className="h-40 w-40 shrink-0" role="img" aria-label={`${windLabel} ${compass(windFrom)} · ${swellLabel} ${compass(swellFrom)}`}>
+    <svg viewBox="0 0 200 200" className="h-40 w-40 shrink-0" role="img" aria-label={`${windLabel} ${compass(windFrom, lang)} · ${swellLabel} ${compass(swellFrom, lang)}`}>
       {/* dial */}
       <circle cx="100" cy="100" r="84" fill="none" stroke="currentColor" strokeOpacity="0.14" strokeWidth="1.5" />
       <circle cx="100" cy="100" r="60" fill="none" stroke="currentColor" strokeOpacity="0.08" strokeWidth="1" />

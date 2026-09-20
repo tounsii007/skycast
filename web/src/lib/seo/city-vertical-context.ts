@@ -26,6 +26,7 @@ import { BCP47, type PageLang } from "./i18n-seo";
 import { latinNumber } from "./latin-number";
 import { localizedCity } from "@/lib/place-i18n";
 import { VERTICAL_CONTEXT_DATA } from "./city-vertical-context-locales";
+import { frInterpolate } from "./fr-liaison";
 
 /** The views this paragraph is written for. The last three are CURATED-ENTITY pages rather than
  *  city pages — a ski resort, a beach, a surf break — but they take the same input (a name and a
@@ -138,7 +139,12 @@ function hash(s: string): number {
 /** Latin-digit number formatter for `lang` — cached; see latin-number.ts. */
 const num = (lang: PageLang, value: number, digits: number) => latinNumber(BCP47[lang] ?? "en", value, digits);
 
-const fill = (tpl: string, vars: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+const fill = (tpl: string, vars: Record<string, string>, lang?: string) =>
+  // French contracts the word in front of the slot with the name that lands in it —
+  // "au-dessus de {city}" has to come out "au-dessus d'Amsterdam". See fr-liaison.
+  lang === "fr"
+    ? frInterpolate(tpl, vars, false)
+    : tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 
 /**
  * The evergreen sun-geometry paragraph for a place, or null when the language has no native copy
@@ -197,5 +203,5 @@ export function cityVerticalContext(
   // Hashed on the RAW name on purpose: the variant a place gets must be the same in all 34
   // languages, and localizedCity would otherwise hand German and English different sentences for
   // the same city.
-  return fill(pool[hash(`${place.name}|${place.countryCode ?? ""}|${view}`) % pool.length], vars);
+  return fill(pool[hash(`${place.name}|${place.countryCode ?? ""}|${view}`) % pool.length], vars, lang);
 }

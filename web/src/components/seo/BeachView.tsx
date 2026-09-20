@@ -42,8 +42,12 @@ import { countryLabel } from "@/lib/seo/ld-place-labels";
 
 const round = (n: number) => Math.round(n);
 const band = (v: number, lo: number, hi: number, f: number) => (v >= lo && v <= hi ? 100 : Math.max(0, 100 - (v < lo ? lo - v : v - hi) * f));
+// Eight points here rather than the sixteen of lib/units — a beach card does not need the
+// half-quarters. French names the west point "ouest", so its rose reads O/SO/NO.
 const COMPASS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
-const compass = (deg: number) => COMPASS[Math.round(((deg % 360) / 45)) % 8];
+const COMPASS_FR = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
+const compass = (deg: number, lang?: string) =>
+  (lang?.slice(0, 2) === "fr" ? COMPASS_FR : COMPASS)[Math.round(((deg % 360) / 45)) % 8];
 const hhmm = (iso?: string) => (iso && iso.length >= 16 ? iso.slice(11, 16) : "—");
 const minsOfDay = (iso?: string) => { const t = hhmm(iso); if (t === "—") return null; const [h, m] = t.split(":").map(Number); return h * 60 + m; };
 const scoreColor = (s: number) => (s >= 80 ? ACCENTS.good : s >= 60 ? ACCENTS.mod : s >= 40 ? ACCENTS.warn : ACCENTS.bad);
@@ -145,7 +149,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
     { label: t("feelsLike"), value: `${round(c.apparentTemperature)} °C`, icon: <Thermometer className="size-3.5" aria-hidden="true" />, accent: ACCENTS.hot, tip: t("tipFeels") },
     { label: t("uvIndex"), value: `${round(uvMax)} · ${uv.label}`, icon: <Sun className="size-3.5" aria-hidden="true" />, accent: uv.color, tip: t("tipUv") },
     { label: t("waves"), value: marine?.waveHeight != null ? `${marine.waveHeight.toFixed(1)} m${marine.wavePeriod != null ? ` · ${round(marine.wavePeriod)}s` : ""}` : "—", icon: <Waves className="size-3.5" aria-hidden="true" />, accent: "var(--color-cold)", tip: t("tipWaves") },
-    { label: t("wind"), value: `${round(c.windSpeed)} ${speedUnit("metric", lang)} ${compass(c.windDirection)}`, icon: <Wind className="size-3.5" aria-hidden="true" />, accent: ACCENTS.teal, tip: t("tipWind") },
+    { label: t("wind"), value: `${round(c.windSpeed)} ${speedUnit("metric", lang)} ${compass(c.windDirection, lang)}`, icon: <Wind className="size-3.5" aria-hidden="true" />, accent: ACCENTS.teal, tip: t("tipWind") },
     { label: t("humidity"), value: `${round(c.humidity)}%`, icon: <Droplets className="size-3.5" aria-hidden="true" />, accent: ACCENTS.info },
     { label: t("sunrise"), value: hhmm(day0?.sunrise), icon: <Sunrise className="size-3.5" aria-hidden="true" />, accent: ACCENTS.mod },
     { label: t("sunset"), value: hhmm(day0?.sunset), icon: <Sunset className="size-3.5" aria-hidden="true" />, accent: ACCENTS.warn },

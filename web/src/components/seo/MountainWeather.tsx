@@ -162,7 +162,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
     content: {
       label: b.altitudeM != null ? m(b.altitudeM) : "—",
       value: `${n(b.tempC, 1)} °C`,
-      sub: b.windKmh != null ? `${p("wind")}: ${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir) : ""}`.trim() : undefined,
+      sub: b.windKmh != null ? `${p("wind")}: ${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir, lang) : ""}`.trim() : undefined,
       accent: ACCENTS.info,
     },
   }));
@@ -210,7 +210,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
           <div className="metric-tile px-3.5 py-3">
             <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("wind")}</div>
             <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.windKmh)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
-            <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windDir != null ? compass(cur.windDir) : "—"} · {p("gusts")} {n(cur.gustKmh)}</div>
+            <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windDir != null ? compass(cur.windDir, lang) : "—"} · {p("gusts")} {n(cur.gustKmh)}</div>
           </div>
         </div>
         {cur.snowDepthCm != null && cur.snowDepthCm > 0 && (
@@ -231,7 +231,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
                 <HoverTip
                   className="block"
                   ariaLabel={`${m(b.altitudeM)} · ${n(b.tempC, 1)} °C`}
-                  tip={{ label: m(b.altitudeM), value: `${n(b.tempC, 1)} °C`, sub: b.windKmh != null ? `${p("wind")} ${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir) : ""}`.trim() : undefined, accent: cold ? "#7fb2ff" : ACCENTS.info }}
+                  tip={{ label: m(b.altitudeM), value: `${n(b.tempC, 1)} °C`, sub: b.windKmh != null ? `${p("wind")} ${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir, lang) : ""}`.trim() : undefined, accent: cold ? "#7fb2ff" : ACCENTS.info }}
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-16 shrink-0 text-right text-[11px] font-semibold tabular-nums text-ink-soft">{m(b.altitudeM)}{b.base && <span className="ms-1 text-[10px] font-normal text-ink-dim">·{p("baseShort")}</span>}</div>
@@ -240,7 +240,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
                         <span className="tnum text-[11px] font-bold text-white/95 [text-shadow:0_1px_2px_rgba(0,0,0,0.4)]">{n(b.tempC, 1)}°</span>
                       </div>
                     </div>
-                    <div className="w-24 shrink-0 text-[11px] tabular-nums text-ink-dim">{b.windKmh != null ? `${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir) : ""}` : "—"}</div>
+                    <div className="w-24 shrink-0 text-[11px] tabular-nums text-ink-dim">{b.windKmh != null ? `${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir, lang) : ""}` : "—"}</div>
                   </div>
                 </HoverTip>
               </li>

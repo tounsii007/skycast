@@ -16,6 +16,7 @@
 // news-faq.test.ts fixtures pin the claims that are cheapest to get wrong (unit, cadence, source).
 import type { NewsMetric } from "@/lib/seo/news-metrics";
 import { NEWS_FAQ_GENERATED } from "@/lib/seo/news-faq-locales";
+import { frInterpolate } from "./fr-liaison";
 
 export interface NewsFaqEntry {
   q1: string; a1: string;
@@ -186,7 +187,8 @@ export const NEWS_FAQ_METRICS = Object.keys(NEWS_FAQ_EN) as NewsMetric[];
  *  A language may be partial — a metric it does not carry falls back to the localized generic FAQ. */
 export const NEWS_FAQ_LOCALES: Partial<Record<string, Partial<Record<NewsMetric, NewsFaqEntry>>>> = NEWS_FAQ_GENERATED;
 
-const interp = (s: string, vars: Record<string, string>) => s.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);
+const interp = (s: string, vars: Record<string, string>, lang?: string) =>
+  lang === "fr" ? frInterpolate(s, vars) : s.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);
 
 export interface FaqPair { q: string; a: string }
 
@@ -207,8 +209,8 @@ export function newsFaq(
   const entry = metric ? (lang === "en" ? NEWS_FAQ_EN[metric] : NEWS_FAQ_LOCALES[lang]?.[metric]) : undefined;
   if (!entry) return [generic(1), generic(2), generic(3)];
   return [
-    { q: interp(entry.q1, vars), a: interp(entry.a1, vars) },
-    { q: interp(entry.q2, vars), a: interp(entry.a2, vars) },
-    { q: interp(entry.q3, vars), a: interp(entry.a3, vars) },
+    { q: interp(entry.q1, vars, lang), a: interp(entry.a1, vars, lang) },
+    { q: interp(entry.q2, vars, lang), a: interp(entry.a2, vars, lang) },
+    { q: interp(entry.q3, vars, lang), a: interp(entry.a3, vars, lang) },
   ];
 }

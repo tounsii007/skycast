@@ -34,7 +34,7 @@ export function generateCityFaqs(cityName: string, country: string, fc: Forecast
   out.push({
     q: s("qToday"),
     a: s("aToday", {
-      temp: n(c.temperature), cond, feels: n(c.apparentTemperature), hum: n(c.humidity), wind: n(c.windSpeed), dir: compass(c.windDirection),
+      temp: n(c.temperature), cond, feels: n(c.apparentTemperature), hum: n(c.humidity), wind: n(c.windSpeed), dir: compass(c.windDirection, lang),
       range: today ? s("aTodayRange", { min: n(today.tempMin), max: n(today.tempMax) }) : "",
     }),
   });
@@ -64,7 +64,7 @@ export function generateCityFaqs(cityName: string, country: string, fc: Forecast
 
   out.push({
     q: s("qWindy"),
-    a: c.windSpeed >= 30 ? s("aWindyYes", { wind: n(c.windSpeed), dir: compass(c.windDirection), gust: n(c.windGusts) }) : s("aWindyNo", { wind: n(c.windSpeed), dir: compass(c.windDirection) }),
+    a: c.windSpeed >= 30 ? s("aWindyYes", { wind: n(c.windSpeed), dir: compass(c.windDirection, lang), gust: n(c.windGusts) }) : s("aWindyNo", { wind: n(c.windSpeed), dir: compass(c.windDirection, lang) }),
   });
 
   const uvMax = today?.uvIndexMax;

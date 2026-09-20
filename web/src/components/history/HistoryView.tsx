@@ -219,11 +219,11 @@ export function HistoryView() {
               rose={rose}
               colorFor={windColor}
               size={150}
-              label={`${t("hist.prevailing")}: ${compass(prevailingDeg)}, ${fmtSpeed(prevailing?.speed ?? 0, units, tag)} ${spdUnit}`}
+              label={`${t("hist.prevailing")}: ${compass(prevailingDeg, tag)}, ${fmtSpeed(prevailing?.speed ?? 0, units, tag)} ${spdUnit}`}
               tip={(i) => {
                 const total = rose.reduce((s, r) => s + r.freq, 0) || 1;
                 return {
-                  label: `${compass(i * 22.5)} · ${t("hist.prevailing")}`,
+                  label: `${compass(i * 22.5, tag)} · ${t("hist.prevailing")}`,
                   value: `${fmtSpeed(rose[i].speed, units, tag)} ${spdUnit}`,
                   sub: `${fmtNum(Math.round((rose[i].freq / total) * 100), tag)} %`,
                   accent: windColor(rose[i].speed),
@@ -232,7 +232,7 @@ export function HistoryView() {
             />
             <div className="text-center">
               <div className="text-sm font-semibold text-ink">
-                {t("hist.prevailing")} {compass(prevailingDeg)}
+                {t("hist.prevailing")} {compass(prevailingDeg, tag)}
               </div>
               <div className="tnum text-xs text-ink-dim">
                 ⌀ {fmtSpeed(prevailing?.speed ?? 0, units, tag)} {spdUnit}

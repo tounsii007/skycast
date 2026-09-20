@@ -5,6 +5,7 @@
 import type { PageLang } from "./i18n-seo";
 import { TRANSLATION_LANGS } from "./i18n-seo";
 import { HOME_LOCALES } from "./home-locales";
+import { frInterpolate } from "./fr-liaison";
 import { psStrings as jaPs } from "./locales/ja";
 import { psStrings as zhPs } from "./locales/zh";
 import { psStrings as koPs } from "./locales/ko";
@@ -4056,9 +4057,15 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
  *  call sites is what makes it impossible to forget on the next vertical. See title-clamp.ts for
  *  what it drops (the descriptive tail) and what it never touches (the entity). */
 export function ps(lang: PageLang, key: string, vars?: Record<string, string | number>): string {
-  let s = LOCALES[lang]?.[key] ?? EN[key] ?? key;
+  const tpl = LOCALES[lang]?.[key] ?? EN[key] ?? key;
+  // French contracts the word in FRONT of the slot with the name that lands in it — "Climat de
+  // {city}" has to come out "Climat d'Amsterdam" and "en {country}" has to come out "au
+  // Portugal". Only the code that joins the two knows both, so it happens here rather than in
+  // the template. See fr-liaison.ts; every other language substitutes plainly.
+  let s = tpl;
   if (vars) {
-    for (const k in vars) s = s.split(`{${k}}`).join(String(vars[k]));
+    if (lang === "fr") s = frInterpolate(tpl, vars);
+    else for (const k in vars) s = s.split(`{${k}}`).join(String(vars[k]));
   }
   return maybeClampTitle(key, s, entityOf(vars));
 }

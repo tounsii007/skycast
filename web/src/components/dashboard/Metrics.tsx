@@ -683,7 +683,7 @@ export function WindCard() {
         {/* Gusts only shown when they exceed the mean wind; the met.no fallback
             has none and floors gusts at the wind, so it reads "—" there. */}
         <span>
-          {t("wind.from")} <span className="font-semibold text-ink">{compass(c.windDirection)}</span> · {t("wind.gusts")}{" "}
+          {t("wind.from")} <span className="font-semibold text-ink">{compass(c.windDirection, tag)}</span> · {t("wind.gusts")}{" "}
           {hasGust ? `${fmtSpeed(c.windGusts, units, tag)} ${spd}` : "—"}
         </span>
       </div>

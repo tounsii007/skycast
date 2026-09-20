@@ -1,4 +1,5 @@
 import type { PageLang } from "@/lib/seo/i18n-seo";
+import { frInterpolate } from "./fr-liaison";
 
 /**
  * ── Prosa fuer den /airport-weather HUB ────────────────────────────────────────────────────
@@ -574,6 +575,7 @@ export const AIRPORT_HUB_COPY: Partial<Record<PageLang, Record<string, string>>>
 /** Lokalisierte Hub-Prosa mit `{platzhalter}`-Einsetzung; Englisch, wo keine Uebersetzung steht. */
 export function airportHubCopy(lang: string, key: string, vars?: Record<string, string>): string {
   let out = AIRPORT_HUB_COPY[lang as PageLang]?.[key] ?? AIRPORT_HUB_COPY_EN[key] ?? "";
-  if (vars) for (const [k, v] of Object.entries(vars)) out = out.split(`{${k}}`).join(v);
+  if (vars && lang === "fr") out = frInterpolate(out, vars);
+  else if (vars) for (const [k, v] of Object.entries(vars)) out = out.split(`{${k}}`).join(v);
   return out;
 }
