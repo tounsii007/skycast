@@ -70,6 +70,7 @@ function fakeDocument() {
     },
     querySelector: (sel: string) =>
       sel === 'meta[name="theme-color"]' ? (metas[0] ?? null) : null,
+    querySelectorAll: (sel: string) => (sel === 'meta[name="theme-color"]' ? metas.slice() : []),
     createElement: () => ({ name: "", content: "" }),
   } as unknown as Document;
   return { doc, metas };
@@ -91,6 +92,19 @@ describe("applyTheme", () => {
     expect(metas).toHaveLength(1); // reused, not duplicated
     expect(metas[0].content).toBe(THEME_COLORS.dark);
     expect(doc.documentElement.dataset.theme).toBe("dark");
+  });
+  it("stamps the WHOLE media-scoped pair the document ships", () => {
+    // The served <head> carries two: one under (prefers-color-scheme: dark), one under
+    // (prefers-color-scheme: light). The browser reads the one matching the OS, so a choice that
+    // reaches only the first tag is a choice the browser never sees.
+    const { doc, metas } = fakeDocument();
+    metas.push({ name: "theme-color", content: THEME_COLORS.dark });
+    metas.push({ name: "theme-color", content: THEME_COLORS.light });
+    applyTheme(doc, "dark");
+    expect(metas.map((m) => m.content)).toEqual([THEME_COLORS.dark, THEME_COLORS.dark]);
+    applyTheme(doc, "light");
+    expect(metas.map((m) => m.content)).toEqual([THEME_COLORS.light, THEME_COLORS.light]);
+    expect(metas).toHaveLength(2); // never appends when tags already exist
   });
 });
 

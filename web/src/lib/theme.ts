@@ -59,13 +59,22 @@ export function resolveTheme(pref: ThemePreference, systemPrefersDark: boolean):
  *  sync. Idempotent — safe to call on every preference/system change. */
 export function applyTheme(doc: Document, resolved: ResolvedTheme): void {
   doc.documentElement.dataset.theme = resolved;
-  let meta = doc.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-  if (!meta) {
-    meta = doc.createElement("meta");
+  // EVERY theme-color meta, not just the first. The document ships the standard media-scoped
+  // PAIR — `(prefers-color-scheme: dark)` → #060914, `(prefers-color-scheme: light)` → #eef3fb —
+  // and the browser uses the one whose media query MATCHES THE OS, not the one this function
+  // happened to write. Writing only the first therefore did nothing whenever the chosen theme and
+  // the operating system disagreed (a light OS with the app switched to dark kept light browser
+  // chrome), and in the mirror case it wrote the LIGHT colour into the DARK-scoped tag — a value
+  // that is wrong for the query it sits under. Stamping them all makes the visitor's choice win
+  // whichever one the browser consults, which is the whole point of the meta.
+  const metas = Array.from(doc.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]'));
+  if (metas.length === 0) {
+    const meta = doc.createElement("meta");
     meta.name = "theme-color";
     doc.head.appendChild(meta);
+    metas.push(meta);
   }
-  meta.content = THEME_COLORS[resolved];
+  for (const meta of metas) meta.content = THEME_COLORS[resolved];
 }
 
 /** The pre-hydration script (inlined into <head> by RootDocument) — kept here so the logic
