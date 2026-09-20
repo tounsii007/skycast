@@ -31,7 +31,7 @@ import type { CurrentBrief } from "@/lib/open-meteo";
 import type { GeoPlace } from "@/lib/types";
 import { ACCENTS, tint } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
-import { fmtNum, fmtSpeed, fmtTemp, speedUnit, tempInk } from "@/lib/units";
+import { fmtNum, fmtPercent, fmtSpeed, fmtTemp, speedUnit, tempInk } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -664,7 +664,7 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
                                       ? fmtTemp(r.brief.tempMax, units, true, tag)
                                       : warn.reason === "cold"
                                         ? fmtTemp(r.brief.apparentTemperature, units, true, tag)
-                                        : `${fmtNum(r.brief.precipProbMax, tag)}%`
+                                        : fmtPercent(r.brief.precipProbMax, tag)
                               }`}
                             >
                               <span

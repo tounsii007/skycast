@@ -10,7 +10,7 @@ import type { ComponentType } from "react";
 import { CloudRain, Sparkles, Sunrise, Sunset, SunMedium } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocale } from "@/lib/i18n";
-import { fmtNum, fmtZoned } from "@/lib/units";
+import { fmtNum, fmtPercent, fmtZoned } from "@/lib/units";
 import { ACCENTS, METRIC, tint } from "@/lib/colors";
 import { effectivePop } from "@/lib/weather-codes";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
@@ -63,7 +63,7 @@ export function TodayInsights() {
   if (uvPeak && uvPeak.uvIndex >= 3)
     chips.push({ icon: SunMedium, color: METRIC.uv, label: t("m.uvIndex"), value: `${fmtNum(round(uvPeak.uvIndex), tag)} · ${hh(uvPeak.time)}` });
   if (rain)
-    chips.push({ icon: CloudRain, color: METRIC.precip, label: t("m.rain"), value: `${fmtNum(round(rainChance(rain)), tag)}% · ${hh(rain.time)}` });
+    chips.push({ icon: CloudRain, color: METRIC.precip, label: t("m.rain"), value: `${fmtPercent(round(rainChance(rain)), tag)} · ${hh(rain.time)}` });
 
   if (chips.length === 0) return null;
 

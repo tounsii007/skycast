@@ -616,7 +616,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}铺展在一道被 19 世纪银矿巷道掏空如蜂窝的沃萨奇山脊上；2015 年一条缆车把它与相邻的 Canyons 雪区连成一片，而旧矿镇的主街上至今仍有一条索道发车。",
   },
   "lake-louise": {
-    en: "{name} spreads over Mount Whitehorn inside Banff National Park, skied on several separate faces: the front side drops toward the Bow Valley, opposite Mount Temple and the Victoria Glacier, while the open back bowls and the Larch area lie out of sight behind the top.",
+    en: "{name} spreads over Mount Whitehorn inside Banff National Park, skied on several separate faces: the front side drops towards the Bow Valley, opposite Mount Temple and the Victoria Glacier, while the open back bowls and the Larch area lie out of sight behind the top.",
     de: "{name} erstreckt sich im Banff-Nationalpark über den Mount Whitehorn und wird auf mehreren voneinander getrennten Flanken befahren: Die Vorderseite fällt zum Bow Valley hin ab, gegenüber dem Mount Temple und dem Victoria-Gletscher, während die offenen Back Bowls und das Larch-Gebiet hinter der Kuppe außer Sicht liegen.",
     fr: "{name} s'étale sur le mont Whitehorn, à l'intérieur du parc national de Banff, et se skie sur plusieurs faces distinctes : la face avant plonge vers la vallée de la Bow, en vis-à-vis du mont Temple et du glacier Victoria, tandis que les combes dégagées du versant arrière et le secteur Larch restent cachés derrière le sommet.",
     es: "{name} se despliega sobre el monte Whitehorn, dentro del parque nacional de Banff, y se esquía en varias vertientes separadas: la cara delantera cae hacia el valle del Bow, frente al monte Temple y el glaciar Victoria, mientras que los circos abiertos de la cara posterior y la zona de Larch quedan ocultos tras la cima.",
@@ -724,7 +724,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}不是一座山头，而是上信越高原国立公园内共用一张缆车票的一整片高原雪场，规模属日本最大的几个之一，索道升到海拔2,000 米以上，1998年冬奥会的大回转就在它的雪坡上进行。",
   },
   "chongli": {
-    en: "{name} was one of the two mountain clusters of the Beijing 2022 Games, holding the cross-country and ski-jumping venues while the alpine races ran at Yanqing; its resorts sit on the cold, dry uplands where the Mongolian plateau breaks toward the North China plain, and the season is built on machine-made snow.",
+    en: "{name} was one of the two mountain clusters of the Beijing 2022 Games, holding the cross-country and ski-jumping venues while the alpine races ran at Yanqing; its resorts sit on the cold, dry uplands where the Mongolian plateau breaks towards the North China plain, and the season is built on machine-made snow.",
     de: "{name} war einer der beiden Bergcluster der Spiele von Peking 2022 und trug die Wettkämpfe im Skilanglauf und im Skispringen aus, während die alpinen Rennen in Yanqing liefen; seine Skigebiete liegen auf dem kalten, trockenen Hochland, wo die Mongolische Hochebene zur Nordchinesischen Tiefebene hin abbricht, und die Saison beruht auf Kunstschnee.",
     fr: "{name} formait l'un des deux pôles de montagne des Jeux de Pékin 2022, accueillant les sites de ski de fond et de saut à ski tandis que les épreuves alpines se disputaient à Yanqing ; ses stations occupent les hauts plateaux froids et secs où le plateau mongol s'abaisse vers la plaine de Chine du Nord, et la saison y repose sur la neige de culture.",
     es: "{name} fue uno de los dos núcleos de montaña de los Juegos de Pekín 2022, con las sedes de esquí de fondo y de saltos, mientras que las pruebas alpinas se corrieron en Yanqing; sus estaciones se asientan en las tierras altas, frías y secas, donde la meseta de Mongolia desciende hacia la llanura del norte de China, y la temporada se sostiene sobre nieve artificial.",
@@ -1372,7 +1372,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}坐落在小科顿伍德峡谷谷头，海拔2,600 米，太平洋来的风暴在这里顺着瓦萨奇这道屏障爬升、卸雪——所以这里一季的雪是用米、而不是用厘米来数的。自1984年12月起，单板就被挡在它的索道之外。",
   },
   "mont-tremblant": {
-    en: "{name} rises to 875 m in the Laurentians northwest of Montreal, a worn Precambrian dome of the Canadian Shield whose north side holds shade through the short winter day, while the south side runs down to the pedestrian village at its foot.",
+    en: "{name} rises to 875 m in the Laurentians north-west of Montreal, a worn Precambrian dome of the Canadian Shield whose north side holds shade through the short winter day, while the south side runs down to the pedestrian village at its foot.",
     de: "{name} erreicht 875 m in den Laurentides nordwestlich von Montreal, eine abgetragene präkambrische Kuppe des Kanadischen Schilds, deren Nordseite den kurzen Wintertag über im Schatten bleibt, während die Südseite zum autofreien Dorf an ihrem Fuß hinunterläuft.",
     fr: "{name} culmine à 875 m dans les Laurentides, au nord-ouest de Montréal\u00a0: un dôme précambrien usé du Bouclier canadien dont le versant nord garde l'ombre tout au long de la courte journée d'hiver, tandis que le versant sud descend jusqu'au village piétonnier à son pied.",
     es: "{name} se eleva hasta los 875 m en los montes Laurentinos, al noroeste de Montreal: un domo precámbrico desgastado del Escudo Canadiense cuya cara norte conserva la sombra durante el corto día invernal, mientras la sur desciende hasta el pueblo peatonal a sus pies.",
@@ -1444,7 +1444,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}坐落在北海道中部的内陆盆地里——镇上人称自己是这座岛的“肚脐”——西面有夕张山地挡开那些把雪都卸在沿海的日本海暴雪，因此落到这里的雪要少些，而盆地积着冷空气，把落下的雪一直存得干爽。",
   },
   "zao-onsen": {
-    en: "{name} grows juhyo, the snow monsters: supercooled droplets on the northwest wind off the Sea of Japan freeze onto the firs of its upper slopes, and later snow buries the rimed trees. The pistes below fall down the volcano's flank toward Yamagata.",
+    en: "{name} grows juhyo, the snow monsters: supercooled droplets on the north-west wind off the Sea of Japan freeze onto the firs of its upper slopes, and later snow buries the rimed trees. The pistes below fall down the volcano's flank towards Yamagata.",
     de: "In {name} wachsen die Juhyo, die Schneemonster: unterkühlte Tröpfchen im Nordwestwind vom Japanischen Meer gefrieren an den Tannen der oberen Hänge, später begräbt Neuschnee die vereisten Bäume. Die Pisten darunter fallen über die Flanke des Vulkans nach Yamagata hin ab.",
     fr: "{name} fait pousser les juhyō, ces «\u00a0monstres de neige\u00a0»\u00a0: portées par le vent de nord-ouest venu de la mer du Japon, des gouttelettes surfondues givrent les sapins des pentes hautes, que la neige finit par ensevelir. En dessous, les pistes dévalent le flanc du volcan vers Yamagata.",
     es: "En {name} crecen los juhyo, los monstruos de nieve: las gotas subfundidas que trae el viento del noroeste desde el mar de Japón se hielan sobre los abetos de las cotas altas y la nieve posterior sepulta los árboles escarchados. Las pistas caen por el flanco del volcán hacia Yamagata.",
@@ -1480,7 +1480,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}孕育出被称作雪怪的树冰：日本海吹来的西北风带着过冷水滴，冻结在上部雪坡的冷杉上，随后的降雪又把这些挂满雾凇的树木埋住。下方的雪道顺着火山侧坡朝山形方向滑落。",
   },
   "yabuli": {
-    en: "{name} is one of China's largest ski areas, in the Zhangguangcai range southeast of Harbin, where the winter Siberian high holds the air far below freezing and stretches a long season out of modest snowfall; it held the alpine races of the 1996 and 2025 Asian Winter Games.",
+    en: "{name} is one of China's largest ski areas, in the Zhangguangcai range south-east of Harbin, where the winter Siberian high holds the air far below freezing and stretches a long season out of modest snowfall; it held the alpine races of the 1996 and 2025 Asian Winter Games.",
     de: "{name} ist eines der größten Skigebiete Chinas und liegt im Zhangguangcai-Gebirge südöstlich von Harbin, wo das sibirische Winterhoch die Luft weit unter den Gefrierpunkt drückt und aus mäßigen Schneemengen eine lange Saison macht; hier wurden die alpinen Rennen der Asiatischen Winterspiele 1996 und 2025 ausgetragen.",
     fr: "{name} est l'un des plus vastes domaines skiables de Chine, dans les monts Zhangguangcai au sud-est de Harbin, où l'anticyclone sibérien d'hiver maintient l'air bien au-dessous de zéro et tire une longue saison de chutes de neige pourtant modestes ; les épreuves alpines des Jeux asiatiques d'hiver de 1996 et de 2025 s'y sont courues.",
     es: "{name} es una de las mayores áreas esquiables de China, en la cordillera de Zhangguangcai al sureste de Harbin, donde el anticiclón siberiano de invierno mantiene el aire muy por debajo de cero y estira una temporada larga a partir de nevadas modestas; allí se corrieron las pruebas alpinas de los Juegos Asiáticos de Invierno de 1996 y 2025.",
@@ -1624,7 +1624,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}位于北纬68 度以北的挪威边界上，雪季要等光线：要到二月、白昼回来之后才开门，一直开到仲夏，那时太阳不再落下，索道到午夜仍在转。通往纳尔维克的铁矿铁路所走的那道低矮山口，也把大西洋的空气放了进来。",
   },
   "las-lenas": {
-    en: "{name} lies in a treeless high valley in Mendoza province northwest of Malargüe, and concentrates its steep terrain on a single lift — the Marte chair, whose top station opens onto a fan of couloirs and long faces above the marked pistes.",
+    en: "{name} lies in a treeless high valley in Mendoza province north-west of Malargüe, and concentrates its steep terrain on a single lift — the Marte chair, whose top station opens onto a fan of couloirs and long faces above the marked pistes.",
     de: "{name} liegt in einem baumlosen Hochtal der Provinz Mendoza nordwestlich von Malargüe und bündelt sein steiles Gelände an einem einzigen Lift – dem Sessellift Marte, dessen Bergstation einen Fächer aus Couloirs und langen Flanken oberhalb der markierten Pisten öffnet.",
     fr: "{name} s'étire dans une haute vallée sans arbres de la province de Mendoza, au nord-ouest de Malargüe, et concentre son terrain raide sur une seule remontée — le télésiège Marte, dont la gare d'arrivée ouvre sur un éventail de couloirs et de grandes faces au-dessus des pistes balisées.",
     es: "{name} se extiende por un valle alto y sin árboles de la provincia de Mendoza, al noroeste de Malargüe, y concentra su terreno más inclinado en un solo remonte — la telesilla Marte, cuya estación superior da a un abanico de couloirs y grandes caras por encima de las pistas balizadas.",
@@ -1876,7 +1876,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}海拔1,560 米，是欧洲地势最高的城镇之一，就在帕森山脚下；山上魏斯弗卢约赫的积雪观测场自1936年起一直记录着雪层。经典的帕森下坡雪道从山背后一路滑进普雷蒂高，终点在屈布利斯。",
   },
   "kitzbuhel": {
-    en: "{name} sits at 762 m, low for a major Alpine resort, and its home mountain the Hahnenkamm, 1,712 m, carries the Streif, a World Cup downhill where the Mausefalle drops away at a gradient of up to 85 percent.",
+    en: "{name} sits at 762 m, low for a major Alpine resort, and its home mountain the Hahnenkamm, 1,712 m, carries the Streif, a World Cup downhill where the Mausefalle drops away at a gradient of up to 85%.",
     de: "{name} liegt auf 762 m und damit tief für ein großes Alpenziel; sein Hausberg, der Hahnenkamm mit 1.712 m, trägt die Streif, eine Weltcup-Abfahrt, deren Mausefalle mit bis zu 85 Prozent Gefälle wegbricht.",
     fr: "{name} n'est qu'à 762 m, une altitude basse pour une grande station alpine, et sa montagne emblématique, le Hahnenkamm, 1 712 m, porte la Streif, descente de Coupe du monde dont la Mausefalle plonge jusqu'à 85 % de pente.",
     es: "{name} se asienta a 762 m, una cota baja para un gran centro alpino, y su montaña emblemática, el Hahnenkamm, de 1712 m, alberga la Streif, un descenso de la Copa del Mundo donde la Mausefalle cae con una pendiente de hasta el 85 por ciento.",
@@ -1912,7 +1912,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}海拔762 米，就阿尔卑斯的大牌雪场而言算低的，而它的主山哈嫩卡姆高1,712 米，山上挂着世界杯速降赛道施特赖夫——其中毛斯法勒一段的坡度最陡可达85%。",
   },
   "lech": {
-    en: "{name} sits at 1,450 m on the north side of the Arlberg, where Atlantic air from the northwest is forced up against the range and unloads, making this corner of Vorarlberg one of the snowiest in the Eastern Alps; the White Ring circuit runs 22 km.",
+    en: "{name} sits at 1,450 m on the north side of the Arlberg, where Atlantic air from the north-west is forced up against the range and unloads, making this corner of Vorarlberg one of the snowiest in the Eastern Alps; the White Ring circuit runs 22 km.",
     de: "{name} liegt auf 1.450 m an der Nordseite des Arlbergs, wo Atlantikluft aus Nordwesten gegen den Gebirgszug gehoben wird und sich ausschneit; das macht diesen Winkel Vorarlbergs zu einem der schneereichsten der Ostalpen. Die Runde Weißer Ring misst 22 km.",
     fr: "{name}, à 1 450 m sur le versant nord de l'Arlberg, prend de plein fouet l'air atlantique de nord-ouest que la chaîne soulève et vide de sa neige\u00a0: ce coin du Vorarlberg est l'un des plus enneigés des Alpes orientales, et le circuit du Weißer Ring fait 22 km.",
     es: "{name} se asienta a 1450 m en la vertiente norte del Arlberg, donde el aire atlántico del noroeste choca contra la sierra y descarga, lo que hace de este rincón de Vorarlberg uno de los más nevados de los Alpes orientales; el circuito Weißer Ring recorre 22 km.",
@@ -2164,7 +2164,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}的各处雪场沿飞驒山脉中的一条长野山谷一字排开：村子上方的八方尾根举办过1998年冬奥会速降赛，而背后山脊最高的白马岳海拔2932米，山上留有日本为数不多的万年雪之一。",
   },
   "rusutsu": {
-    en: "{name} spreads over three linked mountains in southwest Hokkaido, and its signature is the forest rather than the pistes: stands of birch spaced wide enough to ski between, sheltering the snow underneath from wind and sun.",
+    en: "{name} spreads over three linked mountains in south-west Hokkaido, and its signature is the forest rather than the pistes: stands of birch spaced wide enough to ski between, sheltering the snow underneath from wind and sun.",
     de: "{name} erstreckt sich über drei verbundene Berge im Südwesten Hokkaidos, und sein Kennzeichen ist der Wald, nicht die Piste: Birkenbestände stehen weit genug auseinander, um dazwischen zu fahren, und schützen den Schnee darunter vor Wind und Sonne.",
     fr: "{name} s'étend sur trois montagnes reliées du sud-ouest de Hokkaido, et sa signature tient moins aux pistes qu'à la forêt\u00a0: des bouleaux assez espacés pour se faufiler entre les troncs, qui abritent du vent et du soleil la neige déposée dessous.",
     es: "{name} se reparte entre tres montañas enlazadas del suroeste de Hokkaido, y su seña de identidad es el bosque más que las pistas: abedules lo bastante separados como para esquiar entre ellos, que resguardan del viento y del sol la nieve de debajo.",
@@ -2596,7 +2596,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}距黑海岸线约40 公里，沿姆济姆塔河谷向内陆而上；艾布加山脊在这里从约600 米升到2,300 米以上，把海上气流撞向西高加索时带来的水汽拦了下来，2014年奥运会的高山滑雪比赛就在它的北坡举行。",
   },
   "mavrovo": {
-    en: "{name} skis the Bistra massif above an artificial lake in western North Macedonia, inside the country's largest national park, with runs dropping from around 1,860 m toward the water below.",
+    en: "{name} skis the Bistra massif above an artificial lake in western North Macedonia, inside the country's largest national park, with runs dropping from around 1,860 m towards the water below.",
     de: "{name} erschließt das Bistra-Massiv über einem Stausee im Westen Nordmazedoniens, im größten Nationalpark des Landes; seine Abfahrten fallen von rund 1.860 m zum Wasser hinab.",
     fr: "{name} déroule ses pistes sur le massif de Bistra, au-dessus d'un lac de barrage dans l'ouest de la Macédoine du Nord et à l'intérieur du plus grand parc national du pays ; elles plongent depuis environ 1 860 m vers l'eau en contrebas.",
     es: "{name} se despliega por el macizo de Bistra, sobre un lago artificial del oeste de Macedonia del Norte y dentro del mayor parque nacional del país, con pistas que descienden desde unos 1860 m hacia el agua.",
@@ -2704,7 +2704,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}沿海拔 1,650 米、正对米泽勒峰的一道台地铺开，滑雪是往上走而不是往下走：其冰川高达 3,600 米，使峰下的落差成为法国最长的落差之一，也让夏季雪季得以维持。",
   },
   "crans-montana": {
-    en: "{name} sits on a sunny terrace above the Rhône valley at about 1,500 m, looking straight across at the Valais four-thousanders, and the Plaine Morte glacier at its top feeds a long descent back toward the plateau.",
+    en: "{name} sits on a sunny terrace above the Rhône valley at about 1,500 m, looking straight across at the Valais four-thousanders, and the Plaine Morte glacier at its top feeds a long descent back towards the plateau.",
     de: "{name} liegt auf einer sonnigen Terrasse über dem Rhonetal auf rund 1.500 m, direkt gegenüber den Walliser Viertausendern, und der Gletscher Plaine Morte an seinem oberen Ende speist eine lange Abfahrt zurück zum Plateau.",
     fr: "{name} occupe une terrasse ensoleillée au-dessus de la vallée du Rhône, à environ 1 500 m, juste en face des quatre mille valaisans, et le glacier de la Plaine Morte, à son sommet, alimente une longue descente vers le plateau.",
     es: "{name} se asienta en una terraza soleada sobre el valle del Ródano, a unos 1500 m, justo enfrente de los cuatromiles del Valais, y el glaciar de la Plaine Morte, en su parte alta, alimenta un largo descenso de regreso hacia la meseta.",
@@ -2740,7 +2740,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}坐落在罗讷河谷上方海拔约 1,500 米的向阳台地上，正对瓦莱州的四千米级群峰，而顶部的普莱纳莫特冰川供给一条长长的下坡雪道，一路滑回台地。",
   },
   "mayrhofen": {
-    en: "{name} sits at 630 m at the point where four side valleys meet the Zillertal, so its skiing begins with a gondola rather than a slope; the Harakiri on the Penken is the steepest prepared piste in Austria at 78 percent.",
+    en: "{name} sits at 630 m at the point where four side valleys meet the Zillertal, so its skiing begins with a gondola rather than a slope; the Harakiri on the Penken is the steepest prepared piste in Austria at 78%.",
     de: "{name} liegt auf 630 m dort, wo vier Seitentäler auf das Zillertal treffen, und der Skitag beginnt deshalb mit einer Gondel statt mit einem Hang; die Harakiri am Penken ist mit 78 % die steilste präparierte Piste Österreichs.",
     fr: "{name} se tient à 630 m au point où quatre vallées latérales rejoignent le Zillertal, si bien que le ski y commence par une télécabine et non par une pente ; sur le Penken, la Harakiri est la piste damée la plus raide d'Autriche, avec 78 %.",
     es: "{name} está a 630 m en el punto donde cuatro valles laterales confluyen en el Zillertal, de modo que aquí el esquí empieza con una telecabina y no con una ladera; la Harakiri, en el Penken, es la pista preparada más empinada de Austria, con un 78 %.",

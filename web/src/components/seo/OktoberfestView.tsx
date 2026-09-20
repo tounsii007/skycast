@@ -13,7 +13,7 @@ import { useLocale } from "@/lib/i18n";
 import { localePath } from "@/lib/seo-url";
 import { useLocation } from "@/lib/location-context";
 import { dtf } from "@/lib/intl-cache";
-import { compass, fmtNum, fmtSpeed, fmtTemp, speedUnit } from "@/lib/units";
+import { compass, fmtNum, fmtPercent, fmtSpeed, fmtTemp, speedUnit } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition, weatherKind, kindAccent } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -238,7 +238,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
             {([
               [Sun, t("okt.avgHigh"), avgMax != null ? fmtTemp(avgMax, units, true, tag) : "—"],
               [Moon, t("okt.avgLow"), avgMin != null ? fmtTemp(avgMin, units, true, tag) : "—"],
-              [Droplets, t("okt.rainChance"), avgRainProb != null ? `${fmtNum(round(avgRainProb), tag)}%` : "—"],
+              [Droplets, t("okt.rainChance"), avgRainProb != null ? fmtPercent(round(avgRainProb), tag) : "—"],
               [Wind, t("okt.avgWind"), avgWind != null ? `${fmtSpeed(avgWind, units, tag)} ${speedUnit(units, tag)}` : "—"],
             ] as const).map(([Icon, k, v]) => (
               <div key={k} className="inset-surface rounded-2xl px-3 py-2.5">
@@ -273,7 +273,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-ink-soft">
                     <Droplets className="size-4 text-brand" aria-hidden="true" />
-                    <span className="tnum">{s.rain != null ? `${fmtNum(round(s.rain), tag)}%` : "—"}</span>
+                    <span className="tnum">{s.rain != null ? fmtPercent(round(s.rain), tag) : "—"}</span>
                   </span>
                 </div>
               </div>
@@ -299,7 +299,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
             <span className="text-ink">{dfWeekday.format(D(bestDay.date))} {dfDay.format(D(bestDay.date))}</span>
             <span className="text-ink-dim">·</span>
             <span className="tnum text-ink-soft">{bestDay.tempMax != null ? fmtTemp(bestDay.tempMax, units, true, tag) : "—"}</span>
-            <span className="tnum text-ink-soft">· {bestDay.rainProb != null ? `${fmtNum(round(bestDay.rainProb), tag)}%` : "—"} {t("okt.rainChance")}</span>
+            <span className="tnum text-ink-soft">· {bestDay.rainProb != null ? fmtPercent(round(bestDay.rainProb), tag) : "—"} {t("okt.rainChance")}</span>
           </div>
         )}
         <motion.div
@@ -363,7 +363,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
                   <dl className="mt-0.5 grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] text-ink-soft">
                     <div className="flex items-center gap-1" title={t("okt.metricRain")}>
                       <Droplets className="size-3.5 text-brand" aria-hidden="true" />
-                      <span className="tnum">{d.rainProb != null ? `${fmtNum(round(d.rainProb), tag)}%` : "—"}</span>
+                      <span className="tnum">{d.rainProb != null ? fmtPercent(round(d.rainProb), tag) : "—"}</span>
                     </div>
                     <div className="flex items-center gap-1" title={t("okt.metricWind")}>
                       <Wind className="size-3.5 text-brand" aria-hidden="true" />
@@ -374,7 +374,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
                     </div>
                     <div className="flex items-center gap-1" title={t("okt.metricClouds")}>
                       <Cloud className="size-3.5 text-brand" aria-hidden="true" />
-                      <span className="tnum">{d.cloudCover != null ? `${fmtNum(round(d.cloudCover), tag)}%` : "—"}</span>
+                      <span className="tnum">{d.cloudCover != null ? fmtPercent(round(d.cloudCover), tag) : "—"}</span>
                     </div>
                     <div className="flex items-center gap-1" title={t("okt.metricRainMm")}>
                       <span className="text-brand" aria-hidden="true">≈</span>

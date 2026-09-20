@@ -110,6 +110,8 @@ const COUNTRY: Record<string, Art> = {
 /** Continents and the macro-regions the hubs group by, same classification. */
 const REGION: Record<string, Art> = {
   "Europe": "f", "Afrique": "f", "Asie": "f", "Océanie": "f", "Antarctique": "m",
+  // The ski and beach hubs group the New World as one plural continent: "aux Amériques".
+  "Amériques": "p",
   "Amérique du Nord": "f", "Amérique du Sud": "f", "Amérique centrale": "f",
   "Moyen-Orient": "m", "Proche-Orient": "m", "Caraïbes": "p", "Balkans": "p",
   "Scandinavie": "f", "Asie du Sud-Est": "f", "Asie centrale": "f", "Asie de l’Est": "f",

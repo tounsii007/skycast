@@ -1504,7 +1504,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Live heat ranking for California: the hottest cities from the Central Valley to the inland deserts, sorted by temperature and updated hourly.",
         lead: (d) => d.city
           ? `The hottest place in California right now is ${d.city} at ${round(d.value!)} °C. From the Central Valley to the inland deserts, this live ranking lists the state's ${d.count} warmest cities, updated hourly.`
-          : "Where does California bake hottest — the Central Valley or the desert southeast? Once readings arrive, this live ranking sorts the cities by temperature.",
+          : "Where does California bake hottest — the Central Valley or the desert south-east? Once readings arrive, this live ranking sorts the cities by temperature.",
       },
     },
   },
@@ -1617,9 +1617,9 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         title: "Heatwave in Pennsylvania — Live Temperatures",
         label: "Pennsylvania",
         metaTitle: "Heatwave in Pennsylvania — the hottest cities live",
-        metaDesc: "Live heat ranking for Pennsylvania: the hottest cities from the southeast lowlands to the Allegheny plateau, sorted by temperature and updated hourly.",
+        metaDesc: "Live heat ranking for Pennsylvania: the hottest cities from the south-east lowlands to the Allegheny plateau, sorted by temperature and updated hourly.",
         lead: (d) => d.city
-          ? `The hottest place in Pennsylvania right now is ${d.city} at ${round(d.value!)} °C. From the southeast lowlands to the Allegheny plateau, this live ranking lists the state's ${d.count} warmest cities, updated hourly.`
+          ? `The hottest place in Pennsylvania right now is ${d.city} at ${round(d.value!)} °C. From the south-east lowlands to the Allegheny plateau, this live ranking lists the state's ${d.count} warmest cities, updated hourly.`
           : "Where is Pennsylvania hottest — Philadelphia or the western valleys? Once readings arrive, this live ranking sorts the cities by temperature.",
       },
     },
@@ -2433,9 +2433,9 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         title: "Heatwave in France — Live Temperatures",
         label: "France",
         metaTitle: "Heatwave in France — the hottest cities live",
-        metaDesc: "Live heat ranking for France: the hottest cities from the Rhône valley to the Mediterranean south and the southwest, sorted by temperature and updated hourly.",
+        metaDesc: "Live heat ranking for France: the hottest cities from the Rhône valley to the Mediterranean south and the south-west, sorted by temperature and updated hourly.",
         lead: (d) => d.city
-          ? `The hottest place in France right now is ${d.city} at ${round(d.value!)} °C. From the Rhône valley to the Mediterranean south and the southwestern plains, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          ? `The hottest place in France right now is ${d.city} at ${round(d.value!)} °C. From the Rhône valley to the Mediterranean south and the south-western plains, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
           : "Where is France hottest right now — the Rhône valley or the Mediterranean south? Once readings arrive, this live ranking sorts Paris, Marseille, Lyon, Toulouse and more by temperature.",
       },
       fr: {
@@ -2670,10 +2670,10 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         title: "Heatwave in Brazil — Live Temperatures",
         label: "Brazil",
         metaTitle: "Heatwave in Brazil — the hottest cities live",
-        metaDesc: "Live heat ranking for Brazil: the hottest cities from the northeastern sertão to the Central-West, sorted by temperature and updated hourly.",
+        metaDesc: "Live heat ranking for Brazil: the hottest cities from the north-eastern sertão to the Central-West, sorted by temperature and updated hourly.",
         lead: (d) => d.city
-          ? `The hottest place in Brazil right now is ${d.city} at ${round(d.value!)} °C. From the semi-arid northeastern sertão to the Central-West plateau, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
-          : "Where is Brazil hottest right now — the northeastern sertão or the Central-West? Once readings arrive, this live ranking sorts São Paulo, Rio de Janeiro, Cuiabá, Teresina and more by temperature.",
+          ? `The hottest place in Brazil right now is ${d.city} at ${round(d.value!)} °C. From the semi-arid north-eastern sertão to the Central-West plateau, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          : "Where is Brazil hottest right now — the north-eastern sertão or the Central-West? Once readings arrive, this live ranking sorts São Paulo, Rio de Janeiro, Cuiabá, Teresina and more by temperature.",
       },
       pt: {
         title: "Onda de calor no Brasil — temperaturas ao vivo",
@@ -2922,9 +2922,9 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         title: "Heatwave in India — Live Temperatures",
         label: "India",
         metaTitle: "Heatwave in India — the hottest cities live",
-        metaDesc: "Live heat ranking for India: the hottest cities from the arid northwest of Rajasthan across the Indo-Gangetic plains, sorted by temperature and updated hourly.",
+        metaDesc: "Live heat ranking for India: the hottest cities from the arid north-west of Rajasthan across the Indo-Gangetic plains, sorted by temperature and updated hourly.",
         lead: (d) => d.city
-          ? `The hottest place in India right now is ${d.city} at ${round(d.value!)} °C. From the arid northwest of Rajasthan across the Indo-Gangetic plains, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
+          ? `The hottest place in India right now is ${d.city} at ${round(d.value!)} °C. From the arid north-west of Rajasthan across the Indo-Gangetic plains, this live ranking lists the country's ${d.count} hottest cities, updated hourly.`
           : "Where is India hottest right now — the Rajasthan desert or the central plains? Once readings arrive, this live ranking sorts Delhi, Jaipur, Nagpur, Hyderabad and more by temperature.",
       },
     },
@@ -3315,10 +3315,10 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         title: "Heavy Rain in India — Live Tracker",
         label: "India",
         metaTitle: "Heavy rain in India — where it's pouring hardest live",
-        metaDesc: "Live rain ranking for India: where the monsoon is pouring hardest right now, from the Western Ghats to the northeast, updated hourly.",
+        metaDesc: "Live rain ranking for India: where the monsoon is pouring hardest right now, from the Western Ghats to the north-east, updated hourly.",
         lead: (d) => d.city
-          ? `The heaviest rain in India right now is in ${d.city}, at ${round(d.value!)} mm in the nowcast window. From the Western Ghats to the monsoon-soaked northeast, this live ranking lists the country's ${d.count} wettest cities, updated hourly.`
-          : "Where is India's rain heaviest right now — the Western Ghats or the northeast? Once readings arrive, this live ranking sorts Mumbai, Kochi, Guwahati, Kolkata and more by rainfall.",
+          ? `The heaviest rain in India right now is in ${d.city}, at ${round(d.value!)} mm in the nowcast window. From the Western Ghats to the monsoon-soaked north-east, this live ranking lists the country's ${d.count} wettest cities, updated hourly.`
+          : "Where is India's rain heaviest right now — the Western Ghats or the north-east? Once readings arrive, this live ranking sorts Mumbai, Kochi, Guwahati, Kolkata and more by rainfall.",
       },
     },
   },
@@ -4670,7 +4670,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Mugginess in Thailand — where the air feels heaviest",
         metaDesc: "Live dew point ranking for Thailand: where the air is most oppressive right now, from the peninsula that never dries out to the northern cool season, updated hourly.",
         lead: (d) => d.city
-          ? `Nowhere in Thailand feels heavier than ${d.city} right now, with a dew point of ${round(d.value!)} °C. The country stacks two humidity climates on one map: from November the northeast monsoon draws dry continental air over the north, and Chiang Mai and Udon Thani cool off properly after dark, while the peninsula sits between two warm seas and never gets that break. ${d.count} cities, re-sorted every hour.`
+          ? `Nowhere in Thailand feels heavier than ${d.city} right now, with a dew point of ${round(d.value!)} °C. The country stacks two humidity climates on one map: from November the north-east monsoon draws dry continental air over the north, and Chiang Mai and Udon Thani cool off properly after dark, while the peninsula sits between two warm seas and never gets that break. ${d.count} cities, re-sorted every hour.`
           : "Bangkok's hardest hours are not its hottest ones. The heat peaks in the early afternoon, but the dew point holds through the evening, and the inner districts give back after dark what their concrete took in all day. Once readings come in, this live ranking places Bangkok, Nonthaburi, Hat Yai, Pattaya and more in order of how oppressive the air feels.",
       },
     },
@@ -5997,8 +5997,8 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Storms in Hungary — the windiest cities hour by hour",
         metaDesc: "Where the wind bites hardest in Hungary: every major city ranked by current wind speed, from the Mátra ridges to the Danube, reordered each hour.",
         lead: (d) => d.city
-          ? `${round(d.value!)} km/h at ${d.city} — nowhere in Hungary is windier this hour. The northwesterlies pour through the Danube gap onto the Kisalföld, and Lake Balaton's storm-warning lamps go on when squall lines cross the Bakony. All ${d.count} cities are checked and re-ranked every hour.`
-          : "Empty for now: the anemometers have not reported. Once they do, Győr, Sopron, Siófok, Budapest and others line up by wind speed, and the flat northwest of the country usually takes the top places.",
+          ? `${round(d.value!)} km/h at ${d.city} — nowhere in Hungary is windier this hour. The north-westerlies pour through the Danube gap onto the Kisalföld, and Lake Balaton's storm-warning lamps go on when squall lines cross the Bakony. All ${d.count} cities are checked and re-ranked every hour.`
+          : "Empty for now: the anemometers have not reported. Once they do, Győr, Sopron, Siófok, Budapest and others line up by wind speed, and the flat north-west of the country usually takes the top places.",
       },
     },
   },
@@ -7197,7 +7197,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Heavy rain in Colombia — where it is falling hardest",
         metaDesc: "Rainfall across Colombia's largest cities, ranked wettest first for the hours ahead: a quick read on where the downpours are landing, with hourly updates.",
         lead: (d) => d.city
-          ? `Colombia's heaviest rain right now is over ${d.city}, where ${round(d.value!)} mm is forecast for the next couple of hours. Between the Chocó, where Quibdó ranks among the wettest inhabited places on earth, and the storm-fed valleys of the interior, this live ranking lists the country's ${d.count} wettest cities, refreshed each hour.`
+          ? `Colombia's heaviest rain right now is over ${d.city}, where ${round(d.value!)} mm is forecast for the next couple of hours. Between the Chocó, where Quibdó ranks among the wettest inhabited places on Earth, and the storm-fed valleys of the interior, this live ranking lists the country's ${d.count} wettest cities, refreshed each hour.`
           : "Rain in Colombia comes in two wet seasons either side of the Intertropical Convergence Zone. This live ranking will order Quibdó, Buenaventura, Cali, Medellín and Villavicencio by the rain the nowcast expects.",
       },
     },
@@ -7864,9 +7864,9 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         title: "Typhoons and Storms in China — Live Wind Ranking",
         label: "China",
         metaTitle: "Typhoons and storms in China — the windiest cities live",
-        metaDesc: "Live wind ranking for China: which cities are taking the strongest wind as typhoons come ashore on the southeast coast, from Hainan to the Yangtze delta, updated hourly.",
+        metaDesc: "Live wind ranking for China: which cities are taking the strongest wind as typhoons come ashore on the south-east coast, from Hainan to the Yangtze delta, updated hourly.",
         lead: (d) => d.city
-          ? `China's strongest wind right now is at ${d.city}, ${round(d.value!)} km/h. The southeast coast takes seven or eight landfalling typhoons in an average year, and the warm water that feeds them runs the whole way from Hainan up to the Yangtze delta. ${d.count} cities, sorted by wind speed.`
+          ? `China's strongest wind right now is at ${d.city}, ${round(d.value!)} km/h. The south-east coast takes seven or eight landfalling typhoons in an average year, and the warm water that feeds them runs the whole way from Hainan up to the Yangtze delta. ${d.count} cities, sorted by wind speed.`
           : "Guangdong, Fujian and Zhejiang face the open Pacific and take most of what a season sends; Hainan sits furthest out in it. Readings will rank them by wind speed as soon as they arrive.",
       },
       zh: {
@@ -8029,7 +8029,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Live rain ranking for Pakistan: where the next two hours bring the most rain, from the Punjab plains to the Sindh delta under the summer monsoon, updated hourly.",
         lead: (d) => d.city
           ? `The heaviest rain in Pakistan right now is over ${d.city}, with ${round(d.value!)} mm due inside two hours. The monsoon reaches here in July and leaves in September, and what falls in those weeks decides the year — in 2022 it put a third of the country under water. ${d.count} cities, re-sorted every hour.`
-          : "Rain in Pakistan is a matter of weeks, not months: the monsoon arrives from the southeast, breaks against the Himalayan foothills, and leaves Balochistan almost untouched. The ranking sorts Karachi, Lahore, Islamabad, Peshawar and more by millimetres once the nowcast lands.",
+          : "Rain in Pakistan is a matter of weeks, not months: the monsoon arrives from the south-east, breaks against the Himalayan foothills, and leaves Balochistan almost untouched. The ranking sorts Karachi, Lahore, Islamabad, Peshawar and more by millimetres once the nowcast lands.",
       },
     },
   },
@@ -8043,7 +8043,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Cold snap in Pakistan — the coldest places live",
         metaDesc: "Live cold ranking for Pakistan: the coldest places right now, from the Karakoram valleys and the Quetta plateau to the winter fog of the Punjab, updated hourly.",
         lead: (d) => d.city
-          ? `The coldest place in Pakistan right now is ${d.city} at ${round(d.value!)} °C. A country better known for its heat also holds some of the highest inhabited valleys on earth: Skardu and Gilgit spend the winter well below freezing while Karachi, a thousand kilometres south, never has. ${d.count} places ranked by temperature.`
+          ? `The coldest place in Pakistan right now is ${d.city} at ${round(d.value!)} °C. A country better known for its heat also holds some of the highest inhabited valleys on Earth: Skardu and Gilgit spend the winter well below freezing while Karachi, a thousand kilometres south, never has. ${d.count} places ranked by temperature.`
           : "Winter in Pakistan is a question of altitude, not latitude. The Karakoram valleys and the Quetta plateau go hard below zero; the Indus plain gets fog and a chill that rarely reaches frost. Figures follow as soon as readings arrive.",
       },
     },
@@ -8095,9 +8095,9 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         title: "Cold Snap in Iran — Live Ranking",
         label: "Iran",
         metaTitle: "Cold snap in Iran — the coldest places live",
-        metaDesc: "Live cold ranking for Iran: the coldest places right now, from the Ardabil highlands and the Zagros to the northeastern plateau, updated hourly.",
+        metaDesc: "Live cold ranking for Iran: the coldest places right now, from the Ardabil highlands and the Zagros to the north-eastern plateau, updated hourly.",
         lead: (d) => d.city
-          ? `The coldest place in Iran right now is ${d.city} at ${round(d.value!)} °C. The northwest is the country's cold pole — Ardabil and the Sabalan foothills sit above 1,500 metres and take air straight off the Armenian highlands. ${d.count} places ranked by temperature.`
+          ? `The coldest place in Iran right now is ${d.city} at ${round(d.value!)} °C. The north-west is the country's cold pole — Ardabil and the Sabalan foothills sit above 1,500 metres and take air straight off the Armenian highlands. ${d.count} places ranked by temperature.`
           : "Iran is a high country before it is a hot one: the plateau averages well over 1,000 metres, and the Zagros and Alborz ranges keep snow into spring. Once readings arrive, this ranking sorts Iran's places by temperature.",
       },
       fa: {
@@ -8145,7 +8145,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Storms in Argentina — the windiest cities live",
         metaDesc: "Live wind ranking for Argentina: which cities are taking the strongest wind, from the Patagonian steppe to the Pampas storm belt, updated hourly.",
         lead: (d) => d.city
-          ? `Argentina's strongest wind right now is at ${d.city}, ${round(d.value!)} km/h. The country runs two different kinds of wind: Patagonia blows hard almost as a baseline, while the Pampas get their violence in short bursts from some of the tallest thunderstorms measured anywhere on earth. ${d.count} cities, sorted by wind speed.`
+          ? `Argentina's strongest wind right now is at ${d.city}, ${round(d.value!)} km/h. The country runs two different kinds of wind: Patagonia blows hard almost as a baseline, while the Pampas get their violence in short bursts from some of the tallest thunderstorms measured anywhere on Earth. ${d.count} cities, sorted by wind speed.`
           : "The pampero arrives behind a cold front and can drop the temperature by fifteen degrees in an hour; the sudestada pushes the Río de la Plata back up against Buenos Aires. The ranking sorts Argentina's cities by wind speed once readings arrive.",
       },
       es: {
@@ -8169,7 +8169,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Heavy rain in Argentina — the wettest cities live",
         metaDesc: "Live rain ranking for Argentina: where the next two hours bring the most rain, from the Litoral and the Pampas to the dry Cuyo, updated hourly.",
         lead: (d) => d.city
-          ? `The heaviest rain in Argentina right now is over ${d.city}, with ${round(d.value!)} mm due inside two hours. Rainfall falls away from northeast to southwest across the country: Misiones takes nearly two metres a year, Mendoza barely a fifth of a metre. ${d.count} cities, re-sorted every hour.`
+          ? `The heaviest rain in Argentina right now is over ${d.city}, with ${round(d.value!)} mm due inside two hours. Rainfall falls away from north-east to south-west across the country: Misiones takes nearly two metres a year, Mendoza barely a fifth of a metre. ${d.count} cities, re-sorted every hour.`
           : "The Pampas produce rain in quantity rather than in frequency — a summer storm line can deliver a hundred millimetres to one town and leave the next one dry. The ranking sorts Buenos Aires, Rosario, Córdoba, Posadas and more by millimetres once the nowcast lands.",
       },
       es: {
@@ -8487,7 +8487,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Wind chill in Kazakhstan — where it feels coldest live",
         metaDesc: "Live wind-chill ranking for Kazakhstan: where the air bites hardest on exposed skin right now, from the northern steppe to the south, updated hourly.",
         lead: (d) => d.city
-          ? `The bitterest air in Kazakhstan right now is at ${d.city}, feeling like ${round(d.value!)} °C. Nothing between the Arctic and the northern steppe stands high enough to slow the wind down, which is why Astana ranks among the coldest capitals on earth on a measure the thermometer alone never shows. ${d.count} cities, updated hourly.`
+          ? `The bitterest air in Kazakhstan right now is at ${d.city}, feeling like ${round(d.value!)} °C. Nothing between the Arctic and the northern steppe stands high enough to slow the wind down, which is why Astana ranks among the coldest capitals on Earth on a measure the thermometer alone never shows. ${d.count} cities, updated hourly.`
           : "Kazakhstan's cold is a wind problem more than a temperature one: the steppe offers no shelter, so an ordinary −20 °C night in Astana can strip heat from skin like −35 °C would in still air. The ranking sorts Almaty, Astana, Shymkent, Karaganda and more by apparent temperature once readings arrive.",
       },
       ru: {
@@ -8526,8 +8526,8 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Wind chill in Ukraine — where it feels coldest live",
         metaDesc: "Live wind-chill ranking for Ukraine: where the air bites hardest on exposed skin right now, from the eastern steppe to the Black Sea coast, updated hourly.",
         lead: (d) => d.city
-          ? `The bitterest air in Ukraine right now is at ${d.city}, feeling like ${round(d.value!)} °C. Ukraine's hard cold arrives on a northeasterly, and the eastern steppe has nothing to break it — while the Black Sea coast, only a few degrees milder on the thermometer, can sit far further down this list because the wind there is doing less. ${d.count} cities, updated hourly.`
-          : "The same winter night is a different night in Kharkiv and in Odesa: the cold arrives from the northeast across open steppe, and how much of it reaches skin depends on the wind rather than the reading. The ranking sorts Kyiv, Kharkiv, Odesa, Lviv and more by apparent temperature once readings arrive.",
+          ? `The bitterest air in Ukraine right now is at ${d.city}, feeling like ${round(d.value!)} °C. Ukraine's hard cold arrives on a north-easterly, and the eastern steppe has nothing to break it — while the Black Sea coast, only a few degrees milder on the thermometer, can sit far further down this list because the wind there is doing less. ${d.count} cities, updated hourly.`
+          : "The same winter night is a different night in Kharkiv and in Odesa: the cold arrives from the north-east across open steppe, and how much of it reaches skin depends on the wind rather than the reading. The ranking sorts Kyiv, Kharkiv, Odesa, Lviv and more by apparent temperature once readings arrive.",
       },
     },
   },

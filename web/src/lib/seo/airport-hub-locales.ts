@@ -270,10 +270,10 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "{country}のすべての空港をIATAコード付きで一覧にしています。各空港のページでは、飛行カテゴリー（VFR/MVFR/IFR/LIFR）、雲底高度、視程、風をリアルタイムで確認でき、日の出・日の入りの時刻も表示します。",
   },
   zh: {
-    hubMetaTitle: "机场天气 — 飞行类别、能见度与风力",
+    hubMetaTitle: "机场天气——飞行类别、能见度与风力",
     hubMetaDesc:
       "全球机场实时天气：飞行类别（VFR/MVFR/IFR/LIFR）、云底高度、能见度、风力。收录230多个国家和地区的8000余座机场，可按国家浏览；每座机场页面另有风向罗盘、日出日落时间和附近机场。",
-    countryMetaTitle: "{country}机场天气 — 飞行类别",
+    countryMetaTitle: "{country}机场天气——飞行类别",
     countryMetaDesc:
       "{country}所有机场的实时天气：飞行类别（VFR/MVFR/IFR/LIFR）、云底高度、能见度、风力。",
   },

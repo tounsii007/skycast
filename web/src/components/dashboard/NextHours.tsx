@@ -4,7 +4,7 @@ import { CloudRain, Thermometer } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { fmtNum, fmtTemp, fmtZoned, tempInk } from "@/lib/units";
+import { fmtNum, fmtPercent, fmtTemp, fmtZoned, tempInk } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition, effectivePop } from "@/lib/weather-codes";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
@@ -150,11 +150,11 @@ export function NextHoursPrecipCard() {
         times={labels}
         height={40}
         className="mt-2"
-        formatValue={(v) => `${fmtNum(Math.round(v), tag)}%`}
+        formatValue={(v) => fmtPercent(Math.round(v), tag)}
         // Enriched tooltip: time + rain-chance% + the hour's condition (localized, no new i18n).
         tip={(i) => ({
           label: labels[i],
-          value: `${fmtNum(Math.round(pop[i]), tag)}%`,
+          value: fmtPercent(Math.round(pop[i]), tag),
           sub: localizedCondition(hours[i].weatherCode, code),
           accent: "#4cc9ff",
         })}

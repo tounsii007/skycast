@@ -6,7 +6,7 @@ import { smoothPath } from "@/lib/smooth";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { fmtNum, fmtPrecip, fmtZoned, speedUnit, toSpeed, toTemp } from "@/lib/units";
+import { fmtNum, fmtPercent, fmtPrecip, fmtZoned, speedUnit, toSpeed, toTemp } from "@/lib/units";
 import { pluralFrom } from "@/lib/plural";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { cn } from "@/lib/cn";
@@ -165,16 +165,16 @@ export function StatsChart() {
       }));
     } else if (tab === "precip") {
       const hi = Math.max(...days.map((d) => (d.precipitationProbability > 0 ? d.precipitationProbability : popForCode(d.weatherCode))));
-      svgLabel = `${t("chart.precip")}: ${t("chart.peak")} ${fmtNum(hi, tag)}%`;
+      svgLabel = `${t("chart.precip")}: ${t("chart.peak")} ${fmtPercent(hi, tag)}`;
       srRows = days.map((d, i) => {
         const pp = d.precipitationProbability > 0 ? d.precipitationProbability : popForCode(d.weatherCode);
-        return { day: labels[i], value: `${fmtNum(pp, tag)}% · ${fmtPrecip(d.precipitationSum, units, tag)}` };
+        return { day: labels[i], value: `${fmtPercent(pp, tag)} · ${fmtPrecip(d.precipitationSum, units, tag)}` };
       });
       tips = days.map((d) => {
         const pp = d.precipitationProbability > 0 ? d.precipitationProbability : popForCode(d.weatherCode);
         return {
           label: fmtZoned(d.date, tag, { weekday: "long" }),
-          value: `${fmtNum(pp, tag)}%`,
+          value: fmtPercent(pp, tag),
           sub: fmtPrecip(d.precipitationSum, units, tag),
           accent: BRAND,
         };

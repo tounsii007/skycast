@@ -47,8 +47,8 @@ export const FIRE_SITE_FACT_DATA: Record<string, FireSiteFactDict> = {
     outlookEasing: "The week eases — the quietest day is {day}, {delta} points below today, though not far enough to leave the present band. The direction is down; the category is not.",
     gustErratic: "The wind here is gusting to {ratio} times its mean rather than blowing steadily. That is the mixing regime in which spots throw ahead of the head and the run direction shifts, which makes for a harder fire to predict than a stronger but steadier one.",
     gustSteady: "The air is running smoothly over {city}: gusts reach only {ratio} times the mean. A fire in this regime travels with the wind rather than jumping ahead of itself, so the direction of spread is the reliable part.",
-    fuelsCured: "The air is currently drying fine dead fuels toward about {emc} moisture, and cured grass and litter at that level take a spark readily. It is an equilibrium rather than a reading of the fuel itself — it carries no memory of the last rain.",
-    fuelsDamp: "Fine dead fuels sit at an equilibrium near {emc} moisture, above the level at which grass and litter will carry a fire, largely regardless of what the wind does. The figure is what the air is pulling them toward, not what the last rain left behind.",
+    fuelsCured: "The air is currently drying fine dead fuels towards about {emc} moisture, and cured grass and litter at that level take a spark readily. It is an equilibrium rather than a reading of the fuel itself — it carries no memory of the last rain.",
+    fuelsDamp: "Fine dead fuels sit at an equilibrium near {emc} moisture, above the level at which grass and litter will carry a fire, largely regardless of what the wind does. The figure is what the air is pulling them towards, not what the last rain left behind.",
   },
   de: {
     breakSoaking: "Eine echte Unterbrechung steht bevor: {day} bringt {mm} – genug, um die Trockenheitsuhr neu zu starten, an der die gesamte Bewertung hängt, und um die Feinbrennstoffe auch nach dem Abzug des Regens noch tagelang feucht zu halten.",

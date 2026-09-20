@@ -16,7 +16,7 @@ import { showLessLabel } from "@/lib/disclosure-labels";
 import { AUFKLAPP_ZEILE, RowChevron } from "@/components/ui/summary";
 import { Sparkline } from "@/components/ui/Sparkline";
 import { BarSeries } from "@/components/ui/BarSeries";
-import { tempColor, fmtNum } from "@/lib/units";
+import { tempColor, fmtNum, fmtPercent } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 
 // At/above this daily high (°C) the temperature turns red and pulses like a heat alarm —
@@ -210,8 +210,8 @@ function DayPanel({ d, labels, kmh, tag, left, width }: { d: DayDetail; labels: 
                   max={100}
                   height={28}
                   color="var(--brand)"
-                  ariaLabel={`${fmtNum(round(d.precipProb), tag)}%`}
-                  tip={(i) => ({ label: h.labels[i], value: `${fmtNum(round(h.precipProb[i]), tag)}%`, accent: "var(--brand)" })}
+                  ariaLabel={fmtPercent(round(d.precipProb), tag)}
+                  tip={(i) => ({ label: h.labels[i], value: fmtPercent(round(h.precipProb[i]), tag), accent: "var(--brand)" })}
                 />
               </div>
             </div>
@@ -224,11 +224,11 @@ function DayPanel({ d, labels, kmh, tag, left, width }: { d: DayDetail; labels: 
         {feelsLo !== null && feelsHi !== null && (
           <Stat icon={SunMedium} value={feelsLo === feelsHi ? `${fmtNum(feelsLo, tag)}°` : `${fmtNum(feelsLo, tag)}–${fmtNum(feelsHi, tag)}°`} caption={labels.feelsLike} />
         )}
-        <Stat icon={Droplets} value={`${fmtNum(d.precipSum, tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} mm`} caption={`${fmtNum(round(d.precipProb), tag)}%`} />
+        <Stat icon={Droplets} value={`${fmtNum(d.precipSum, tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} mm`} caption={fmtPercent(round(d.precipProb), tag)} />
         <Stat icon={Wind} value={`${fmtNum(round(d.windMin), tag)}–${fmtNum(round(d.windMax), tag)} ${kmh}`} caption={labels.wind} />
         <Stat icon={SunMedium} value={`${fmtNum(round(d.uvMax), tag)}`} caption={labels.uv} />
-        {humAvg !== null && <Stat icon={Droplet} value={`${fmtNum(humAvg, tag)}%`} caption={labels.humidity} />}
-        {cloudAvg !== null && <Stat icon={Cloud} value={`${fmtNum(cloudAvg, tag)}%`} caption={labels.cloud} />}
+        {humAvg !== null && <Stat icon={Droplet} value={fmtPercent(humAvg, tag)} caption={labels.humidity} />}
+        {cloudAvg !== null && <Stat icon={Cloud} value={fmtPercent(cloudAvg, tag)} caption={labels.cloud} />}
         <Stat icon={Sunrise} value={d.sunrise} caption={labels.sunrise} />
         <Stat icon={Sunset} value={d.sunset} caption={labels.sunset} />
         <Stat icon={Clock} value={d.daylight} caption={labels.daylight} />

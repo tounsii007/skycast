@@ -14,7 +14,7 @@ import { RefreshCw } from "lucide-react";
 import { getForecast } from "@/lib/open-meteo";
 import type { Forecast } from "@/lib/types";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
-import { compass, fmtNum, fmtZoned, localizeDigits, speedUnit, tempColor, tempInk } from "@/lib/units";
+import { compass, fmtNum, fmtPercent, fmtZoned, localizeDigits, speedUnit, tempColor, tempInk } from "@/lib/units";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { CityHourly } from "@/app/(en)/weather/[...slug]/CityHourly";
 import { Cloud, Droplets, Eye, Gauge, SunMedium, Thermometer, Wind } from "lucide-react";
@@ -130,10 +130,10 @@ export function CityWeatherFallback({
 
   const facts: Array<{ icon: typeof Wind; label: string; value: string }> = [
     { icon: Droplets, label: labels.feelsLike, value: `${fmtNum(round(c.apparentTemperature), bcp)} °C` },
-    { icon: Droplets, label: labels.humidity, value: `${fmtNum(round(c.humidity), bcp)}%` },
+    { icon: Droplets, label: labels.humidity, value: fmtPercent(round(c.humidity), bcp) },
     { icon: Wind, label: labels.wind, value: `${fmtNum(round(c.windSpeed), bcp)} ${kmh} ${compass(c.windDirection, lang)}` },
     { icon: Gauge, label: labels.pressure, value: `${fmtNum(round(c.pressure), bcp)} hPa` },
-    { icon: Cloud, label: labels.cloud, value: `${fmtNum(round(c.cloudCover), bcp)}%` },
+    { icon: Cloud, label: labels.cloud, value: fmtPercent(round(c.cloudCover), bcp) },
     { icon: SunMedium, label: labels.uv, value: `${fmtNum(round(c.uvIndex), bcp)}` },
     { icon: Eye, label: labels.visibility, value: c.visibility > 0 ? `${fmtNum(round(c.visibility / 1000), bcp)} km` : "—" },
     { icon: Thermometer, label: "Min · Max", value: today ? `${round(today.tempMin)}° / ${round(today.tempMax)}°` : "—" },
