@@ -9,8 +9,17 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.33.6 — 2026-09-21
+
+- Tests: **e2e:** die Suite fragte nach Seiten, die es seit dem URL-Umzug nicht gibt (b411e44)
+
+## v1.33.5 — 2026-09-21
+
+- Fixed: **theme:** die Farbwahl erreichte nur eines von zwei theme-color-Etiketten (71b89c9)
+
 ## v1.33.4 — 2026-09-21
 
+- Maintenance: Changelog neu erzeugt (b9206c3)
 - Fixed: **images:** die Aufloesung wurde am Vorschaubild gemessen, nicht am Original (456a4c3)
 
 ## v1.33.3 — 2026-09-21
