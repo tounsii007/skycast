@@ -676,7 +676,7 @@ export const SEVERE_LOCALES: Partial<Record<PageLang, Record<string, string>>> =
     "faqQ2": `{country}の公式気象警報は誰が発表しますか？`,
     "faqA2": `{country}の公式警報は、EUMETNETのMeteoalarmを通じて発表されます。これは各国の気象機関からの情報を集約した欧州の連携システムです。本ページはそのフィードを反映しています。`,
     "faqQ3": `警報レベルは何を意味しますか？`,
-    "faqA3": `警報は、気象情報（黄色＝注意）から注意報（橙色＝準備）、警報（赤色＝行動）へと段階的に引き上げられます。色分けはMeteoalarmの基準に従っています。`,
+    "faqA3": `警報のレベルは、気象情報（黄色＝注意）から注意報（橙色＝準備）、警報（赤色＝行動）へと段階的に引き上げられます。色分けはMeteoalarmの基準に従っています。`,
   },
   zh: {
     "metaTitle": `{country}天气预警——发布中的官方警报`,
