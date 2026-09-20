@@ -10,8 +10,8 @@ import { join, resolve } from "node:path";
 // Seven rules, each measured over the whole shipped corpus before it was turned on:
 //
 //   DASH       18 languages set the parenthetical break with the EN dash " – " (de nl sv da nb
-//              is fi hu tr bg cs sk pl sl hr lv lt et); Japanese uses the doubled 2連ダーシ
-//              "——" without spaces; everyone else keeps " — ".
+//              is fi hu tr bg cs sk pl sl hr lv lt et); Japanese (2連ダーシ) and Chinese
+//              (破折号) use the doubled "——" without spaces; everyone else keeps " — ".
 //   QUOTES     Each language its own pair. The table below is the majority form measured in
 //              this repo, which matches the national norm in every case.
 //   STRAIGHT   … and never the typewriter apostrophe around a nickname. English is the one
@@ -221,20 +221,36 @@ describe("localisation typography", () => {
     const bad: string[] = [];
     for (const p of FILES) {
       for (const [lang, text] of segments(p, readFileSync(p, "utf8"))) {
-        const want = EN_DASH.has(lang) ? " – " : lang === "ja" ? "——" : " — ";
-        // Japanese has TWO ways to get this wrong, and only the first was ever gated. The
-        // second — the doubled dash with a half-width space still clinging to it — is what a
-        // draft looks like when " — " was hand-replaced by "——" and the trailing space stayed:
-        // 42 whole-country titles shipped as 「中国の寒波—— リアルタイムランキング」 while 323
-        // siblings under the SAME key had no space (Chinese: 532 clean to 15). The rule above
-        // could not see them, because "—— " does not contain " — ".
+        const CJK_DASH = lang === "ja" || lang === "zh";
+        const want = EN_DASH.has(lang) ? " – " : CJK_DASH ? "——" : " — ";
+        // The doubled-dash languages have TWO ways to get this wrong, and only the first was
+        // ever gated. The second — the doubled dash with a half-width space still clinging to
+        // it — is what a draft looks like when " — " was hand-replaced by "——" and the
+        // trailing space stayed: 42 Japanese whole-country titles shipped as
+        // 「中国の寒波—— リアルタイムランキング」 while 323 siblings under the SAME key had no
+        // space. The rule above could not see them, because "—— " does not contain " — ".
+        //
+        // Chinese sat at 532 clean to 15 and was fixed the same way (v1.28.21: 巴西的霜冻——实时排行).
+        // GB/T 15834 sets the 破折号 two ems wide — the width IS the gap — and allows nothing
+        // between it and the following text, so the space is a setting error, not a variant.
+        // Turning zh on cost 35 further places OUTSIDE wc-locales, which the assembler never
+        // sees: the hub titles, the AQI and pollen bands, three city portraits and all 17
+        // feature lines of the Chinese store listing.
+        //
+        // Note WHAT is matched: a dash WITH A SPACE beside it, never a bare U+2014. A tight
+        // single dash is the 连接号 (北京—上海, 2026—2027) and must stay single — widening one
+        // of those to "——" would be a new error, not a fix.
+        //
         // U+2015 HORIZONTAL BAR renders like the em dash but is a different codepoint, so the
         // rule below could not see it: four Japanese news titles shipped as 「露点 ― …」 with
         // half-width spaces, the Latin shape, against 1'243 house-form 「——」. It is listed only
         // for ja — the doubled 「――」 that the beach prose uses is the same glyph pair as 「——」
-        // and reads correctly, so only the SPACED single bar counts as the defect.
+        // and reads correctly, so only the SPACED single bar counts as the defect. Chinese is
+        // left out of it on a count, not on a hunch: U+2015 appears 30 times under lib/seo and
+        // mobile/store, and NOT ONCE inside a zh segment.
         const wrong = EN_DASH.has(lang) ? [" — "]
-          : lang === "ja" ? [" — ", "—— ", " ——", " ― "] : [];
+          : lang === "ja" ? [" — ", "—— ", " ——", " ― "]
+          : lang === "zh" ? [" — ", "—— ", " ——"] : [];
         for (const w of wrong) {
           const i = text.indexOf(w);
           if (i < 0) continue;
