@@ -65,7 +65,14 @@ export function TodayConditions({ label, items, moreHref, moreLabel }: Props) {
             key={it.key}
             className={`metric-tile px-3.5 py-3${items.length % 2 === 1 && i === items.length - 1 ? " col-span-2 sm:col-span-1" : ""}`}
           >
-            <dt className="relative text-[10px] font-semibold uppercase leading-tight tracking-wide text-ink-dim hyphens-auto break-words">
+            {/* NICHT versalisiert, und das ist eine Messung, keine Vorliebe. In Versalien mit
+                `tracking-wide` brauchte "Sonnenuntergang" bei 320 px mehr als die 105 px der
+                Kachel und brach auf zwei Zeilen — mitten im Wort, denn es IST ein Wort. Die
+                Glasleiste des Hero traegt dieselbe Art Beschriftung seit ihrer Korrektur
+                gemischtschriftlich und bringt dort sogar "Luftfeuchtigkeit" (sechzehn Zeichen)
+                in 95 px unter. Dass die beiden Karten damit dieselbe Typografie haben, ist der
+                zweite Gewinn — §43 will sie ohnehin gleich. */}
+            <dt className="relative text-[11px] font-medium leading-tight text-ink-dim hyphens-auto break-words">
               {it.label}
             </dt>
             <dd className="relative mt-2 flex items-center gap-2">
