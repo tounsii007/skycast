@@ -47,8 +47,8 @@ export const FIRE_SITE_FACT_DATA: Record<string, FireSiteFactDict> = {
     outlookEasing: "The week eases — the quietest day is {day}, {delta} points below today, though not far enough to leave the present band. The direction is down; the category is not.",
     gustErratic: "The wind here is gusting to {ratio} times its mean rather than blowing steadily. That is the mixing regime in which spots throw ahead of the head and the run direction shifts, which makes for a harder fire to predict than a stronger but steadier one.",
     gustSteady: "The air is running smoothly over {city}: gusts reach only {ratio} times the mean. A fire in this regime travels with the wind rather than jumping ahead of itself, so the direction of spread is the reliable part.",
-    fuelsCured: "The air is currently drying fine dead fuels toward about {emc} moisture, and cured grass and litter at that level take a spark readily. It is an equilibrium rather than a reading of the fuel itself — it carries no memory of the last rain.",
-    fuelsDamp: "Fine dead fuels sit at an equilibrium near {emc} moisture, above the level at which grass and litter will carry a fire, largely regardless of what the wind does. The figure is what the air is pulling them toward, not what the last rain left behind.",
+    fuelsCured: "The air is currently drying fine dead fuels towards about {emc} moisture, and cured grass and litter at that level take a spark readily. It is an equilibrium rather than a reading of the fuel itself — it carries no memory of the last rain.",
+    fuelsDamp: "Fine dead fuels sit at an equilibrium near {emc} moisture, above the level at which grass and litter will carry a fire, largely regardless of what the wind does. The figure is what the air is pulling them towards, not what the last rain left behind.",
   },
   de: {
     breakSoaking: "Eine echte Unterbrechung steht bevor: {day} bringt {mm} – genug, um die Trockenheitsuhr neu zu starten, an der die gesamte Bewertung hängt, und um die Feinbrennstoffe auch nach dem Abzug des Regens noch tagelang feucht zu halten.",
@@ -487,7 +487,7 @@ export const FIRE_SITE_FACT_DATA: Record<string, FireSiteFactDict> = {
   },
   ja: {
     breakSoaking: "乾燥に本格的な切れ目が入ります。雨を降らせるのは{day}で、その量は{mm}です。指数全体が依存している乾燥期間のカウントをゼロに戻すには十分で、雨が上がったあとも数日は細かい枯死可燃物を湿らせたままにします。",
-    breakLight: "先にある切れ目はわずかなものです——雨が降るのは{day}で、量は{mm}にとどまります。乾燥日数を数え直させるには足りますが、深部の落葉層を濡らすには足りず、危険が緩む時間は雲が居座る時間とほぼ同じです。",
+    breakLight: "先にある切れ目はわずかなものです——雨が降るのは{day}で、量は{mm}にとどまります。乾燥日数のカウントをゼロに戻すには足りますが、深部の落葉層を濡らすには足りず、危険が緩む時間は雲が居座る時間とほぼ同じです。",
     breakNone: "予報期間のうちに乾燥を断ち切るものはありません。この先で最も雨の多い日でも{mm}どまりです。期間の終わりには、{city}でまとまった雨のない日が{days}日に達し、ほかの条件はそこから上積みされていきます。",
     driverWind: "ここで危険を運んでいるのは風です。指数に占める割合は風が{share}、地表の状態が寄与する分をすべて合わせて{fuel}です。この数値のうち、季節単位ではなく一時間のうちに変わりうるのは風の側です。",
     driverFuel: "これは風ではなく可燃物が押し上げている指数です——大気の動きの寄与は{share}にとどまり、残りの{fuel}は地表の状態です。風の収まった日が来ても、この値は下がりません。",

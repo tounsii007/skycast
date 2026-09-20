@@ -72,7 +72,7 @@ function pageTitle(seg: SubSeg, city: City, lang: string): string {
   // Raw store name inside otherwise localized copy — "Ashgabat未来的高温风险". This title feeds
   // the <title>, the OG card, the WebPage node AND the Dataset name, so it was the single point
   // where the untranslated name reached all four.
-  return fmt(page.h1, { city: localizedCity(city.name, lang, city.countryCode) });
+  return fmt(page.h1, { city: localizedCity(city.name, lang, city.countryCode) }, lang);
 }
 
 /**

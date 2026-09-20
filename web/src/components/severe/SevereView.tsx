@@ -391,7 +391,7 @@ function StormMotion({ sv, t, tag, units }: { sv: Severe; t: T; tag: string; uni
     <GlassCard edge="aurora" edgeColor={ACCENTS.info} className="flex flex-col">
       <CardLabel>{t("sev.stormMotion")}</CardLabel>
       <div className="mt-3 flex flex-1 flex-wrap items-center justify-center gap-x-6 gap-y-3">
-        <svg viewBox="0 0 120 120" width={128} height={128} role="img" aria-label={`${t("sev.stormMotion")}: ${compass(bearingDeg)} ${Math.round(bearingDeg)}° · ${fmtWind(speedKmh, units, tag)}`}>
+        <svg viewBox="0 0 120 120" width={128} height={128} role="img" aria-label={`${t("sev.stormMotion")}: ${compass(bearingDeg, tag)} ${Math.round(bearingDeg)}° · ${fmtWind(speedKmh, units, tag)}`}>
           <defs>
             <radialGradient id="stormDial" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor={ACCENTS.info} stopOpacity="0.16" />
@@ -408,7 +408,7 @@ function StormMotion({ sv, t, tag, units }: { sv: Severe; t: T; tag: string; uni
             const p = pt(a, 36);
             return (
               <text key={a} x={p.x} y={p.y} textAnchor="middle" dominantBaseline="central" fontSize={9} fontWeight={600} fill="currentColor" className="text-ink-dim">
-                {compass(a)}
+                {compass(a, tag)}
               </text>
             );
           })}
@@ -429,7 +429,7 @@ function StormMotion({ sv, t, tag, units }: { sv: Severe; t: T; tag: string; uni
           </div>
           <div className="tnum mt-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ color: ACCENTS.info, background: tint(ACCENTS.info, 12), boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.info, 28)}` }}>
             <Navigation className="size-3" style={{ transform: `rotate(${bearingDeg - 45}deg)` }} aria-hidden="true" />
-            {compass(bearingDeg)} · {n0(bearingDeg, tag)}°
+            {compass(bearingDeg, tag)} · {n0(bearingDeg, tag)}°
           </div>
           <div className="mt-1.5 text-[11px] text-ink-dim">{t("sev.estimated")}</div>
         </div>

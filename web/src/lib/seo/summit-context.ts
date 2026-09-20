@@ -29,6 +29,7 @@ import { latinNumber } from "./latin-number";
 import { rangePhraseIn, isSingleMountainRange } from "./range-locatives";
 import { SUMMIT_CONTEXT_DATA } from "./summit-context-locales";
 import { MOUNTAINS } from "../mountains-data";
+import { frInterpolate } from "./fr-liaison";
 
 /** Standard atmospheric lapse rate, °C per 1,000 m — the textbook figure the prose names. */
 export const LAPSE_RATE_C_PER_KM = 6.5;
@@ -55,7 +56,12 @@ function hash(s: string): number {
 /** Latin-digit number formatter for `lang` — cached; see latin-number.ts. */
 const num = (lang: PageLang, value: number, digits: number) => latinNumber(BCP47[lang] ?? "en", value, digits);
 
-const fill = (tpl: string, vars: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+const fill = (tpl: string, vars: Record<string, string>, lang?: string) =>
+  // French contracts the word in front of the slot with the name that lands in it —
+  // "au-dessus de {city}" has to come out "au-dessus d'Amsterdam". See fr-liaison.
+  lang === "fr"
+    ? frInterpolate(tpl, vars, false)
+    : tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 
 export interface SummitLike {
   name: string;
@@ -128,6 +134,6 @@ export function summitContext(lang: PageLang, m: SummitLike, localizedName?: str
   // The top of a range takes the second prominence sentence, which only says the peak stands clear
   // of its neighbours. Swapping the pick instead of shrinking the pool leaves every other page as it was.
   if (template === d.prominence[0] && topsItsRange(m)) template = d.prominence[1];
-  const chosen = fill(template, vars);
-  return m.nationalPeak ? `${chosen} ${fill(d.nationalPeak, vars)}` : chosen;
+  const chosen = fill(template, vars, lang);
+  return m.nationalPeak ? `${chosen} ${fill(d.nationalPeak, vars, lang)}` : chosen;
 }

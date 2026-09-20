@@ -26,7 +26,7 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     highest: "{name} is the highest point on this page at {m} m.",
     "highest.2": "The greatest height here belongs to {name} at {m} m.",
     spread: "Today the picture splits: {warm} reports {warmT} while {cool} sits at {coolT} — a gap of {delta}.",
-    "spread.2": "Between {warm} at {warmT} and {cool} at {coolT} there are {delta} today.",
+    "spread.2": "{warm} at {warmT} and {cool} at {coolT} are {delta} apart today.",
     "spread.3": "Anyone chasing warmth today wants {warm} at {warmT}; {cool} manages {coolT}.",
     warmest: "The warmest reading right now is {name} at {temp}.",
     "warmest.2": "{name} leads the page today at {temp}.",

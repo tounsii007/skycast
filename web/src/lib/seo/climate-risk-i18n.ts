@@ -7,6 +7,7 @@
 // only when it has its own entry here; missing languages fall back to English via crt().
 import type { MetricKey, TrendClass } from "@/lib/climate-projection";
 import { CR_L10N } from "@/lib/seo/climate-risk-i18n-locales";
+import { frInterpolate } from "./fr-liaison";
 
 export interface CrStrings {
   crumb: string;
@@ -140,7 +141,7 @@ export const CR_I18N: Record<string, CrStrings> = {
     fromLabel: "from {v}",
     agreeLabel: "{n} of {m} models agree on the direction",
     howTitle: "How these figures are calculated",
-    howBody: "Two 30-year windows are pulled for {city} from Open-Meteo's downscaled CMIP6 climate models ({models}), at about 20 km resolution: a {b1}–{b2} baseline and a {f1}–{f2} projection. Each indicator is computed per year and averaged over its window{consensus} — the threshold-day counts follow the standard ETCCDI definitions (a “hot day” is a daily maximum of 30 °C or more; a “tropical night” a daily minimum of 20 °C or more), and cooling / heating demand use degree-days about an 18 °C base. A climate projection is a plausible scenario, not a forecast: treat the direction and relative strength of each shift as the signal, not the exact figure.",
+    howBody: "Two 30-year windows are pulled for {city} from Open-Meteo's downscaled CMIP6 climate models ({models}), at about 20 km resolution: a {b1}–{b2} baseline and a {f1}–{f2} projection. Each indicator is computed per year and averaged over its window{consensus} — the threshold-day counts follow the standard ETCCDI definitions (a “hot day” is a daily maximum of 30 °C or more; a “tropical night” a daily minimum of 20 °C or more), and cooling and heating demand use degree-days relative to an 18 °C base. A climate projection is a plausible scenario, not a forecast: treat the direction and relative strength of each shift as the signal, not the exact figure.",
     howConsensus: ", then averaged across the models to a consensus",
     moreTitle: "More for {city}",
     linkForecast: "Weather forecast",
@@ -260,8 +261,13 @@ export function crt(lang: string | undefined): CrStrings {
   return CR_I18N[lang] ?? CR_I18N[lang.split("-")[0]] ?? CR_I18N.en;
 }
 
-/** Fill `{placeholder}`s in a template. Unknown placeholders are left untouched. */
-export function fillCr(tpl: string, vars: Record<string, string | number>): string {
+/** Fill `{placeholder}`s in a template. Unknown placeholders are left untouched.
+ *
+ *  `lang` is optional only because 27 call sites predate it; pass it. French contracts the word
+ *  in front of the slot with the name that lands in it — without it the title of every
+ *  vowel-initial city reads "Risque climatique de Amsterdam". See fr-liaison. */
+export function fillCr(tpl: string, vars: Record<string, string | number>, lang?: string): string {
+  if (lang === "fr") return frInterpolate(tpl, vars);
   return tpl.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 }
 

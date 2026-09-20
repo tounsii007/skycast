@@ -2,6 +2,7 @@
 // ski / best-time / event verticals). Same {key → template} pattern as the other vertical
 // i18n modules. EN + DE inline; the rest merge in from nearby-locales.ts (generated).
 import { EXTRA_LOCALES } from "./nearby-locales";
+import { frInterpolate } from "./fr-liaison";
 
 const BASE: Record<string, Record<string, string>> = {
   en: { heading: "Nearby weather", aria: "Nearby city weather", cityWeather: "{city} weather", allCities: "All {country} cities" },
@@ -21,6 +22,7 @@ export function nearbyStrings(lang: string) {
   const EN = T.en;
   return (key: string, vars?: Record<string, string | number>): string => {
     const tpl = M[key] ?? EN[key] ?? key;
-    return vars ? sub(tpl, vars) : tpl;
+    if (!vars) return tpl;
+    return lang === "fr" ? frInterpolate(tpl, vars, false) : sub(tpl, vars);
   };
 }

@@ -27,7 +27,7 @@ const EN: HourlyStrings = {
 export const HOURLY_I18N: Record<string, HourlyStrings> = {
   de: {
     title: "Stündlich & Minutengenau",
-    sub: "Minute für Minute und Stunde für Stunde — alle Wetterdaten im Detail.",
+    sub: "Minute für Minute und Stunde für Stunde – alle Wetterdaten im Detail.",
     minutes: "Minutengenau", minutesSub: "Nächste 2 Stunden",
     hours: "Stunde für Stunde", hoursSub: "Nächste 48 Stunden",
     trends: "Verläufe", details: "Alle Werte", dry: "In den nächsten 2 Stunden bleibt es trocken.",

@@ -212,7 +212,7 @@ export function answer(question: string, ctx: CopilotContext): string {
     return recommendations(ctx).allergy.map((r) => `${r.icon} ${r.title} — ${r.detail}`).join("  ");
   }
   if (has("wind")) {
-    return l.fmt("a.wind", { wind: fmtSpeed(c.windSpeed, units, tag), spd, dir: compass(c.windDirection), gust: fmtSpeed(c.windGusts, units, tag) });
+    return l.fmt("a.wind", { wind: fmtSpeed(c.windSpeed, units, tag), spd, dir: compass(c.windDirection, tag), gust: fmtSpeed(c.windGusts, units, tag) });
   }
   if (has("tomorrow") && f.daily.length > 1) {
     const d = f.daily[1];

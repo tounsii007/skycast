@@ -26,6 +26,7 @@ import { BCP47, type PageLang } from "./i18n-seo";
 import { latinNumber } from "./latin-number";
 import { COMPARE_CONTEXT_DATA } from "./compare-context-locales";
 import { stableHash } from "./stable-hash";
+import { frInterpolate } from "./fr-liaison";
 
 export interface CompareContextDict {
   /** Opposite hemispheres. Placeholders: {a} {b} {km}. */
@@ -90,7 +91,12 @@ export function daylightSwingHours(lat: number): number {
 /** Latin-digit number formatter for `lang` — cached; see latin-number.ts. */
 const num = (lang: PageLang, value: number, digits: number) => latinNumber(BCP47[lang] ?? "en", value, digits);
 
-const fill = (tpl: string, vars: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+const fill = (tpl: string, vars: Record<string, string>, lang?: string) =>
+  // French contracts the word in front of the slot with the name that lands in it —
+  // "au-dessus de {city}" has to come out "au-dessus d'Amsterdam". See fr-liaison.
+  lang === "fr"
+    ? frInterpolate(tpl, vars, false)
+    : tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 
 export interface ComparePlace {
   name: string;
@@ -145,5 +151,5 @@ export function compareContext(lang: PageLang, a: ComparePlace, b: ComparePlace)
   // the eligible set, so neighbouring pairs keep opening differently wherever both variants hold.
   const eligible = pool.filter((_, i) => (guards[i] ?? (() => true))(facts));
   const choices = eligible.length > 0 ? eligible : [pool[0]];
-  return fill(choices[stableHash(a.name, b.name) % choices.length], vars);
+  return fill(choices[stableHash(a.name, b.name) % choices.length], vars, lang);
 }

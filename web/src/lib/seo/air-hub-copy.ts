@@ -1,4 +1,5 @@
 import type { PageLang } from "@/lib/seo/i18n-seo";
+import { frInterpolate } from "./fr-liaison";
 
 /**
  * ── Prosa fuer den /air-quality HUB ────────────────────────────────────────────────────────
@@ -52,7 +53,7 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     sentAqi: "Die Luft in {city} heute: {band} – US AQI {aqi}, Europäischer AQI {eu} ({euBand}).",
     sentAqiHere: "Die Luft hier heute: {band} – US AQI {aqi}, Europäischer AQI {eu} ({euBand}).",
     sentDominant: "Die größte Belastung geht von {pollutant} aus, mit {value} µg/m³ ({level}).",
-    sentPm: "Feinstaub liegt bei {pm25} µg/m³ PM2.5 und {pm10} µg/m³ PM10 – {verdict}.",
+    sentPm: "Feinstaub liegt bei {pm25} µg/m³ PM2,5 und {pm10} µg/m³ PM10 – {verdict}.",
     pmWho: "unter dem WHO-Jahresrichtwert von 5 µg/m³",
     pmEu: "zwischen dem WHO-Jahresrichtwert von 5 µg/m³ und dem EU-Grenzwert von 25",
     pmOver: "über dem EU-Grenzwert von 25 µg/m³",
@@ -713,7 +714,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
 /** Lokalisierte Hub-Prosa mit `{platzhalter}`-Einsetzung; Englisch, wo keine Uebersetzung steht. */
 export function airHubCopy(lang: string, key: string, vars?: Record<string, string>): string {
   let out = AIR_HUB_COPY[lang as PageLang]?.[key] ?? AIR_HUB_COPY_EN[key] ?? "";
-  if (vars) for (const [k, v] of Object.entries(vars)) out = out.split(`{${k}}`).join(v);
+  if (vars && lang === "fr") out = frInterpolate(out, vars);
+  else if (vars) for (const [k, v] of Object.entries(vars)) out = out.split(`{${k}}`).join(v);
   return out;
 }
 

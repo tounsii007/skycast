@@ -148,9 +148,9 @@
   "faqHeatQ": "Több hőségnap lesz {city} városában?",
   "faqHeatA": "A hőségnapok (napi maximum legalább 30 °C) várhatóan a referencia-időszaki évi mintegy {base} értékről {fut} értékre nőnek a század közepére – {word}.",
   "faqTropQ": "Növekszik a trópusi éjszakák száma {city} városában?",
-  "faqTropA": "A trópusi éjszakák (amikor a hőmérséklet 20 °C-on vagy afelett marad) évente mintegy {base} értékről {fut} értékre tolódnak – {word} —, ami fontos az alvás, az egészség és az éjszakai lehűlés szempontjából.",
+  "faqTropA": "A trópusi éjszakák (amikor a hőmérséklet 20 °C-on vagy afelett marad) évente mintegy {base} értékről {fut} értékre tolódnak – {word} –, ami fontos az alvás, az egészség és az éjszakai lehűlés szempontjából.",
   "faqCoolQ": "Hogyan változik a hűtési energiaigény {city} városában?",
-  "faqCoolA": "A hűtési foknapok (a légkondicionálási igény közelítő mutatója) mintegy {base} értékről {fut} értékre változnak – {word} —, miközben a fűtési igény csökken.",
+  "faqCoolA": "A hűtési foknapok (a légkondicionálási igény közelítő mutatója) mintegy {base} értékről {fut} értékre változnak – {word} –, miközben a fűtési igény csökken.",
   "faqSrcQ": "Honnan származnak ezek a klímakockázati adatok?",
   "faqSrcA": "Két 30 éves időablakot hasonlít össze az Open-Meteo leskálázott CMIP6 klíma-API-jából ({model}, ~20 km felbontás): egy {b1}–{b2} referencia-időszakot és egy {f1}–{f2} projekciót. A mutatók a szabványos ETCCDI küszöbnap- és WMO foknap-definíciókat követik."
 }

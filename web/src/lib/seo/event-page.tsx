@@ -43,9 +43,11 @@ import { currentEdition, THERESIENWIESE, OKTOBERFEST_FACTS, BAVARIA_PLACES, type
 import { getFestWeather } from "@/lib/oktoberfest-server";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { clampTitle } from "./title-clamp";
+import { frInterpolate } from "./fr-liaison";
 
 const round = (n: number) => Math.round(n);
-const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
+const interp = (s: string, p: Record<string, string>, lang?: string) =>
+  lang === "fr" ? frInterpolate(s, p, false) : s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
 
 /** UI string in `lang`, falling back per key to English (EXTRA is complete, but a locale that
  *  ever lost a key must degrade to English rather than render "undefined"). */
@@ -125,8 +127,8 @@ export async function eventMetadata(slug: string, lang: PageLang): Promise<Metad
   if (slug === "oktoberfest") {
     const ed = currentEdition();
     const dates = editionLabel({ start: ed.start, end: ed.end, year: ed.year, exact: true } as Edition, lang);
-    const title = interp(m.oktTitleTpl, { year: String(ed.year), dates });
-    const description = fitMetaDesc(interp(m.oktDescTpl, { year: String(ed.year), dates }));
+    const title = interp(m.oktTitleTpl, { year: String(ed.year), dates }, lang);
+    const description = fitMetaDesc(interp(m.oktDescTpl, { year: String(ed.year), dates }, lang));
     const ogLang = ogLangFor(lang);
     const fmtShort = (iso: string) => new Intl.DateTimeFormat(BCP47[ogLang], { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
     const ogDates = ogLang === lang ? dates : editionLabel({ start: ed.start, end: ed.end, year: ed.year, exact: true } as Edition, "en");
@@ -155,10 +157,10 @@ export async function eventMetadata(slug: string, lang: PageLang): Promise<Metad
   const dates = editionLabel(ed, lang);
   // Event names are long ("Formula 1 Japanese Grand Prix 2027"), so the descriptive tail is
   // what has to give — measured at 87 characters live before the clamp. See title-clamp.ts.
-  const title = clampTitle(interp(m.titleTpl, { name, city, country, dates }));
+  const title = clampTitle(interp(m.titleTpl, { name, city, country, dates }, lang));
   // Same budget on the description: a long native event name plus city and dates ran to 178
   // characters live (es). Fitted at a sentence/clause boundary, never mid-word.
-  const description = fitMetaDesc(interp(m.descTpl, { name, city, country, dates }));
+  const description = fitMetaDesc(interp(m.descTpl, { name, city, country, dates }, lang));
 
   const images = [{ url: eventOgImageUrl(e, ed, lang, name, city, country, dates), width: 1200, height: 630, alt: title }];
 
@@ -305,9 +307,9 @@ export async function EventPageBody({ slug, lang }: { slug: string; lang: PageLa
     rainProb: String(rainProb),
   };
   const faqs = [
-    { q: interp(tr(lang, "ev.faqQ1"), fp), a: interp(tr(lang, "ev.faqA1"), fp) },
-    { q: interp(tr(lang, "ev.faqQ2"), fp), a: interp(tr(lang, "ev.faqA2"), fp) },
-    ...(days.length > 0 && dRainProbs.length ? [{ q: interp(tr(lang, "ev.faqQ3"), fp), a: interp(tr(lang, "ev.faqA3"), fp) }] : []),
+    { q: interp(tr(lang, "ev.faqQ1"), fp, lang), a: interp(tr(lang, "ev.faqA1"), fp, lang) },
+    { q: interp(tr(lang, "ev.faqQ2"), fp, lang), a: interp(tr(lang, "ev.faqA2"), fp, lang) },
+    ...(days.length > 0 && dRainProbs.length ? [{ q: interp(tr(lang, "ev.faqQ3"), fp, lang), a: interp(tr(lang, "ev.faqA3"), fp, lang) }] : []),
   ];
   // One CONNECTED entity graph (WebPage → about Event, mainEntity Dataset; Dataset → about
   // Event, spatialCoverage Place; Event → location the SAME Place, image the OG card). This
@@ -322,7 +324,7 @@ export async function EventPageBody({ slug, lang }: { slug: string; lang: PageLa
     eventName: name,
     startDate: edition.start,
     endDate: edition.end,
-    eventDescription: interp(tr(lang, "ev.datedLead"), fp),
+    eventDescription: interp(tr(lang, "ev.datedLead"), fp, lang),
     // The Place is the HOST CITY (localized) — never the event's own name. A Festival is not a Place.
     placeName: lCity,
     countryCode: e.countryCode,
@@ -333,23 +335,23 @@ export async function EventPageBody({ slug, lang }: { slug: string; lang: PageLa
     // A truthful organizer only where the curated data names a stable organizing body; else omitted.
     organizer: e.organizer,
     image: { url: eventOgImageUrl(e, edition, lang, name, lCity, lCountry, dates), width: 1200, height: 630 },
-    webPageName: interp(m.crumbTpl, { name }),
+    webPageName: interp(m.crumbTpl, { name }, lang),
     // The WebPage node says what the PAGE is, and the page's own meta description already says
     // it in this language — the same string, from the same template, rather than a second one
     // that could drift away from what the SERP shows.
-    webPageDescription: interp(m.descTpl, fp),
+    webPageDescription: interp(m.descTpl, fp, lang),
     inLanguage: BCP47[lang],
     dateModified: nowIso,
     breadcrumb: [
       { name: tr(lang, "ev.home"), url: lang === "en" ? "" : `/${lang}` },
       { name: lCountry || countryName(e.countryCode), url: lang === "en" ? `/country/${countrySlug(e.countryCode)}` : `/${lang}/country/${countrySlug(e.countryCode)}` },
-      { name: interp(m.crumbTpl, { name }), url: path },
+      { name: interp(m.crumbTpl, { name }, lang), url: path },
     ],
     // Per-day weather series → a Dataset node, only when the series is actually present.
     dataset: days.length > 0
       ? {
-          name: interp(m.datasetTpl, { name }),
-          description: interp(m.datasetDescTpl, { name, city: lCity, country: lCountry }),
+          name: interp(m.datasetTpl, { name }, lang),
+          description: interp(m.datasetDescTpl, { name, city: lCity, country: lCountry }, lang),
           temporalCoverage: `${edition.start}/${edition.end}`,
           variables: dsVars(lang, ["Daily maximum temperature (°C)", "Daily minimum temperature (°C)", "Daily precipitation (mm)", "Maximum wind speed (km/h)", "Cloud cover"]),
         }
@@ -443,14 +445,14 @@ async function OktoberfestPage({ lang }: { lang: PageLang }) {
     wet: String(wetDays), total: String(days.length),
   };
   const faqs = [
-    { q: interp(tr(lang, "okt.faqQ1"), P), a: interp(tr(lang, "okt.faqA1"), P) },
-    { q: interp(tr(lang, "okt.faqQ2"), P), a: interp(tr(lang, "okt.faqA2"), P) },
-    { q: interp(tr(lang, "okt.faqQ3"), P), a: interp(tr(lang, "okt.faqA3"), P) },
+    { q: interp(tr(lang, "okt.faqQ1"), P, lang), a: interp(tr(lang, "okt.faqA1"), P, lang) },
+    { q: interp(tr(lang, "okt.faqQ2"), P, lang), a: interp(tr(lang, "okt.faqA2"), P, lang) },
+    { q: interp(tr(lang, "okt.faqQ3"), P, lang), a: interp(tr(lang, "okt.faqA3"), P, lang) },
   ];
 
   const dates = `${fmtDayY(ed.start)} – ${fmtDayY(ed.end)}`;
   const name = `Oktoberfest ${ed.year}`;
-  const description = interp(m.oktDescTpl, { year: String(ed.year), dates });
+  const description = interp(m.oktDescTpl, { year: String(ed.year), dates }, lang);
   const ogLang = ogLangFor(lang);
   const ogTag = BCP47[ogLang];
   const ogDay = (iso: string) => new Intl.DateTimeFormat(ogTag, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
@@ -480,19 +482,19 @@ async function OktoberfestPage({ lang }: { lang: PageLang }) {
     lat,
     lon,
     image: { url: ogImage, width: 1200, height: 630 },
-    webPageName: interp(m.crumbTpl, { name }),
+    webPageName: interp(m.crumbTpl, { name }, lang),
     webPageDescription: description,
     inLanguage: tag,
     dateModified: nowIso,
     breadcrumb: [
       { name: tr(lang, "ev.home"), url: lang === "en" ? "" : `/${lang}` },
       { name: lCountry || countryName(countryCode), url: lang === "en" ? `/country/${countrySlug(countryCode)}` : `/${lang}/country/${countrySlug(countryCode)}` },
-      { name: interp(m.crumbTpl, { name }), url: path },
+      { name: interp(m.crumbTpl, { name }, lang), url: path },
     ],
     dataset: days.length > 0
       ? {
-          name: interp(m.datasetTpl, { name }),
-          description: interp(m.datasetDescTpl, { name, city: lCity, country: lCountry }),
+          name: interp(m.datasetTpl, { name }, lang),
+          description: interp(m.datasetDescTpl, { name, city: lCity, country: lCountry }, lang),
           temporalCoverage: `${ed.start}/${ed.end}`,
           variables: dsVars(lang, ["Daily maximum temperature (°C)", "Daily minimum temperature (°C)", "Daily precipitation (mm)", "Maximum wind speed (km/h)", "Cloud cover"]),
         }

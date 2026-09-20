@@ -7,6 +7,7 @@
  */
 
 import { fmtNum } from "./units";
+import { frInterpolate } from "@/lib/seo/fr-liaison";
 
 type Dict = Record<string, string>;
 
@@ -133,8 +134,8 @@ const AQIB: Record<string, Dict> = {
 /* Pollen level words + "pollen" noun + grain-count template ({n}). */
 const POLLEN: Record<string, Dict> = {
   en: { High: "High", Moderate: "Moderate", Low: "Low", pollen: "pollen", grain: "Grain count ≈ {n}/m³." },
-  de: { High: "Hoch", Moderate: "Mäßig", Low: "Niedrig", pollen: "Pollen", grain: "Pollenzahl ≈ {n}/m³." },
-  fr: { High: "Élevé", Moderate: "Modéré", Low: "Faible", pollen: "pollen", grain: "Comptage ≈ {n}/m³." },
+  de: { High: "Hoch", Moderate: "Mäßig", Low: "Niedrig", pollen: "Pollen", grain: "Pollenkonzentration ≈ {n}/m³." },
+  fr: { High: "Élevé", Moderate: "Modéré", Low: "Faible", pollen: "pollen", grain: "Concentration ≈ {n} grains/m³." },
   es: { High: "Alto", Moderate: "Moderado", Low: "Bajo", pollen: "polen", grain: "Recuento ≈ {n}/m³." },
   it: { High: "Alto", Moderate: "Moderato", Low: "Basso", pollen: "polline", grain: "Conteggio ≈ {n}/m³." },
   pt: { High: "Alto", Moderate: "Moderado", Low: "Baixo", pollen: "pólen", grain: "Contagem ≈ {n}/m³." },
@@ -485,7 +486,7 @@ const PHRASES: Record<string, Dict> = {
     "s.condTemp": "{cond} and {temp} in {place}.",
     "s.feels": "It feels closer to {feels}.",
     "s.rain": "{prob}% chance of {label} around {when} — keep an umbrella handy.",
-    "s.noRain": "No rain expected in the next several hours.",
+    "s.noRain": "No rain is expected in the next few hours.",
     "s.today": "Today tops out near {max} with a low of {min}.",
     "s.uv": "UV is {band} — sun protection recommended.",
     "a.umbrellaYes": "Yes — the chance of {label} around {when} in {place} is {prob}%, so bring an umbrella.",
@@ -503,7 +504,7 @@ const PHRASES: Record<string, Dict> = {
     "a.temp": "It's currently {temp} in {place} (feels like {feels}), {cond}.",
     "a.tomorrow": "Tomorrow in {place}: {cond}, {min} to {max}, with rain {prob}% likely.",
     "a.location": "I'm answering for your selected location, {place}. To get the weather for another place, tap the search at the top and pick a city — then ask me again.",
-    "a.week": "Here's the next few days in {place}:\n{days}",
+    "a.week": "Here are the next few days in {place}:\n{days}",
     "a.weekDay": "{day}: {cond}, {min}–{max} ({prob}% rain)",
     "a.swimYes": "Great for a swim in {place} — it's {temp} and calm.",
     "a.swimNo": "Not ideal for swimming in {place} right now ({temp}).",
@@ -520,14 +521,14 @@ const PHRASES: Record<string, Dict> = {
     "r.act.decent.t": "Decent outdoor window", "r.act.decent.d": "Fine for a walk — watch the sky.",
     "r.act.indoor.t": "Better indoors", "r.act.indoor.d": "Conditions favour indoor plans.",
     "r.act2.museum.t": "Visit a museum", "r.act2.museum.d": "A dry, calm way to ride out the storm.",
-    "r.act2.cafe.t": "Cozy up in a café", "r.act2.cafe.d": "Warm drink, good book, watch it pass.",
-    "r.act2.movie.t": "Catch a movie", "r.act2.movie.d": "Perfect weather to stay in and watch.",
+    "r.act2.cafe.t": "Cosy up in a café", "r.act2.cafe.d": "Warm drink, good book, watch it pass.",
+    "r.act2.movie.t": "Catch a film", "r.act2.movie.d": "Perfect weather for staying in with a film.",
     "r.act2.gallery.t": "Browse a gallery", "r.act2.gallery.d": "Stay dry among art and exhibits.",
     "r.act2.shop.t": "Go shopping", "r.act2.shop.d": "An indoor stroll while the rain falls.",
     "r.act2.cook.t": "Cook something new", "r.act2.cook.d": "A rainy afternoon is made for the kitchen.",
     "r.act2.briskwalk.t": "Brisk umbrella walk", "r.act2.briskwalk.d": "Light drizzle is fine with a brolly.",
     "r.act2.library.t": "Visit the library", "r.act2.library.d": "Quiet, dry and full of good reads.",
-    "r.act2.ski.t": "Skiing or sledding", "r.act2.ski.d": "Fresh snow — make the most of it.",
+    "r.act2.ski.t": "Skiing or sledging", "r.act2.ski.d": "Fresh snow — make the most of it.",
     "r.act2.snowman.t": "Build a snowman", "r.act2.snowman.d": "Classic fun while the snow sticks.",
     "r.act2.cocoa.t": "Hot cocoa indoors", "r.act2.cocoa.d": "Warm up after the cold outside.",
     "r.act2.snowwalk.t": "Snowy walk", "r.act2.snowwalk.d": "Wrap up and enjoy the white scenery.",
@@ -549,9 +550,9 @@ const PHRASES: Record<string, Dict> = {
     "r.act2.walk.t": "Go for a walk", "r.act2.walk.d": "Mild and grey — pleasant for a stroll.",
     "r.act2.run.t": "Go for a run", "r.act2.run.d": "Great conditions to get moving outdoors.",
     "r.act2.picnic.t": "Have a picnic", "r.act2.picnic.d": "Lovely weather to eat outside.",
-    "r.hlth.uv.t": "UV {band}", "r.hlth.uv.d": "Apply SPF 30+ and seek shade midday.",
+    "r.hlth.uv.t": "UV {band}", "r.hlth.uv.d": "Apply SPF 30+ and seek shade at midday.",
     "r.hlth.heat.t": "Heat caution", "r.hlth.heat.d": "Hydrate often and avoid peak-sun exertion.",
-    "r.hlth.cold.t": "Cold caution", "r.hlth.cold.d": "Limit exposure; watch for windchill.",
+    "r.hlth.cold.t": "Cold caution", "r.hlth.cold.d": "Limit exposure and watch for wind chill.",
     "r.hlth.air.t": "Air quality {cat}", "r.hlth.air.d": "AQI {aqi} — sensitive groups take care.",
     "r.hlth.none.t": "No health flags", "r.hlth.none.d": "No notable UV, heat, cold or air concerns.",
     "r.alg.low.t": "Low pollen", "r.alg.low.d": "Pollen levels are low here.",
@@ -653,11 +654,15 @@ export class CopilotL10n {
    * localized upstream, e.g. fmtTemp/fmtSpeed output) pass through untouched.
    */
   fmt(key: string, vars: Record<string, string | number>): string {
-    let s = this.p(key);
-    for (const [k, v] of Object.entries(vars)) {
-      const out = typeof v === "number" ? fmtNum(v, this.tag) : v;
-      s = s.split(`{${k}}`).join(out);
-    }
+    const tpl = this.p(key);
+    const values: Record<string, string> = {};
+    for (const [k, v] of Object.entries(vars)) values[k] = typeof v === "number" ? fmtNum(v, this.tag) : v;
+    // French contracts the word in front of the slot with the value that lands in it:
+    // "{prob} % de risque de {label}" has to come out "… de risque d'averses". See
+    // seo/fr-liaison; every other language substitutes plainly, as before.
+    if (this.lang === "fr") return frInterpolate(tpl, values, false);
+    let s = tpl;
+    for (const [k, out] of Object.entries(values)) s = s.split(`{${k}}`).join(out);
     return s;
   }
   condition(kind: string): string {
@@ -2514,18 +2519,18 @@ registerPhrases({
   de: {
     "s.condTemp": "{cond} und {temp} in {place}.",
     "s.feels": "Gefühlt eher {feels}.",
-    "s.rain": "{prob} % Chance auf {label} gegen {when} – Regenschirm bereithalten.",
+    "s.rain": "{prob} % Wahrscheinlichkeit für {label} gegen {when} – Regenschirm bereithalten.",
     "s.noRain": "In den nächsten Stunden ist kein Regen zu erwarten.",
     "s.today": "Heute bis etwa {max}, Tiefstwert {min}.",
     "s.uv": "UV ist {band} – Sonnenschutz empfohlen.",
-    "a.umbrellaYes": "Ja – {prob} % Chance auf {label} gegen {when} in {place}, nimm einen Regenschirm mit.",
+    "a.umbrellaYes": "Ja – {prob} % Wahrscheinlichkeit für {label} gegen {when} in {place}, nimm einen Regenschirm mit.",
     "a.umbrellaNo": "Ohne Regenschirm bist du gut dran – in {place} ist mehrere Stunden kein nennenswerter Regen zu erwarten.",
     "a.outdoor": "Outdoor-Bedingungen sind gerade {verdict} (Wert {score}/100): {cond}, {temp}, Wind {wind} {spd}.",
     "v.great": "super", "v.okay": "okay", "v.poor": "schlecht",
     "a.uv": "Der UV-Index ist {uv} ({band}). {advice}",
     "a.uvHigh": "LSF 30+, Sonnenbrille und Hut tragen und mittags Schatten suchen.",
     "a.uvLow": "Geringes Risiko, aber leichter Schutz schadet nie.",
-    "a.air": "Die Luftqualität ist {cat} – US AQI {aqi}, PM2.5 {pm} µg/m³. {note}",
+    "a.air": "Die Luftqualität ist {cat} – US AQI {aqi}, PM2,5 {pm} µg/m³. {note}",
     "a.airNoData": "Für diesen Ort liegen mir gerade keine Luftqualitätsdaten vor.",
     "a.airHigh": "Empfindliche Personen sollten anstrengende Aktivitäten im Freien reduzieren.",
     "a.airOk": "Für Aktivitäten im Freien ist es in Ordnung.",
@@ -2548,7 +2553,7 @@ registerPhrases({
     "r.cloth.rain.t": "Regensachen mitnehmen", "r.cloth.rain.d": "Eine wasserdichte Schicht oder ein Schirm hält dich trocken.",
     "r.act.great.t": "Ideal für draußen", "r.act.great.d": "Perfekt für Laufen, Wandern oder Radfahren.",
     "r.act.decent.t": "Brauchbares Outdoor-Fenster", "r.act.decent.d": "Gut für einen Spaziergang – Himmel im Blick behalten.",
-    "r.act.indoor.t": "Besser drinnen", "r.act.indoor.d": "Die Bedingungen sprechen für Indoor-Pläne.",
+    "r.act.indoor.t": "Besser drinnen", "r.act.indoor.d": "Heute spricht alles für drinnen.",
     "r.act2.museum.t": "Ins Museum gehen", "r.act2.museum.d": "Trocken und entspannt das Unwetter aussitzen.",
     "r.act2.cafe.t": "Ab ins Café", "r.act2.cafe.d": "Heißes Getränk, gutes Buch, einfach zuschauen.",
     "r.act2.movie.t": "Film schauen", "r.act2.movie.d": "Perfektes Wetter, um es sich drinnen gemütlich zu machen.",
@@ -2580,8 +2585,8 @@ registerPhrases({
     "r.act2.run.t": "Laufen gehen", "r.act2.run.d": "Beste Bedingungen, um draußen in Bewegung zu kommen.",
     "r.act2.picnic.t": "Picknick machen", "r.act2.picnic.d": "Herrliches Wetter, um draußen zu essen.",
     "r.hlth.uv.t": "UV {band}", "r.hlth.uv.d": "LSF 30+ auftragen und mittags Schatten suchen.",
-    "r.hlth.heat.t": "Hitze-Vorsicht", "r.hlth.heat.d": "Viel trinken und Anstrengung in der Mittagssonne meiden.",
-    "r.hlth.cold.t": "Kälte-Vorsicht", "r.hlth.cold.d": "Exposition begrenzen; auf Windchill achten.",
+    "r.hlth.heat.t": "Vorsicht bei Hitze", "r.hlth.heat.d": "Viel trinken und Anstrengung in der Mittagssonne meiden.",
+    "r.hlth.cold.t": "Vorsicht bei Kälte", "r.hlth.cold.d": "Nicht zu lange draußen bleiben; auf den Windchill achten.",
     "r.hlth.air.t": "Luftqualität {cat}", "r.hlth.air.d": "AQI {aqi} – empfindliche Gruppen aufpassen.",
     "r.hlth.none.t": "Keine Gesundheitswarnungen", "r.hlth.none.d": "Keine besonderen UV-, Hitze-, Kälte- oder Luftprobleme.",
     "r.alg.low.t": "Wenig Pollen", "r.alg.low.d": "Die Pollenbelastung ist hier gering.",
@@ -2592,7 +2597,7 @@ registerPhrases({
     "s.rain": "{prob} % de risque de {label} vers {when} — gardez un parapluie.",
     "s.noRain": "Aucune pluie prévue dans les prochaines heures.",
     "s.today": "Aujourd'hui jusqu'à {max}, minimum {min}.",
-    "s.uv": "L'UV est {band} — protection solaire recommandée.",
+    "s.uv": "L'indice UV est {band} — protection solaire recommandée.",
     "a.umbrellaYes": "Oui — {prob} % de risque de {label} vers {when} à {place}, prenez un parapluie.",
     "a.umbrellaNo": "Pas besoin de parapluie — aucune pluie notable n'est prévue à {place} avant plusieurs heures.",
     "a.outdoor": "Les conditions extérieures sont {verdict} (score {score}/100)\u00a0: {cond}, {temp}, vent {wind} {spd}.",
@@ -2604,7 +2609,7 @@ registerPhrases({
     "a.airNoData": "Je n'ai pas de données de qualité de l'air pour ce lieu pour le moment.",
     "a.airHigh": "Les personnes sensibles devraient limiter les efforts intenses en extérieur.",
     "a.airOk": "C'est bon pour les activités en extérieur.",
-    "a.wind": "Le vent souffle à {wind} {spd} du {dir}, rafales jusqu'à {gust}.",
+    "a.wind": "Le vent souffle à {wind} {spd} de secteur {dir}, rafales jusqu'à {gust}.",
     "a.temp": "Actuellement {temp} à {place} (ressenti {feels}), {cond}.",
     "a.tomorrow": "Demain à {place}\u00a0: {cond}, {min} à {max}, {prob} % de risque de pluie.",
     "a.location": "Je réponds pour votre lieu sélectionné, {place}. Pour un autre lieu, touchez la recherche en haut et choisissez une ville — puis redemandez-moi.",

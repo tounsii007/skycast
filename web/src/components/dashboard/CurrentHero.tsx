@@ -325,7 +325,7 @@ export function CurrentHero() {
 
   // Wind chip carries direction always + gusts only when they exceed the mean
   // (the MET Norway fallback floors gusts at the wind, so it never shows a dash).
-  const windSubs = [`${t("wind.from")} ${compass(c.windDirection)}`];
+  const windSubs = [`${t("wind.from")} ${compass(c.windDirection, code)}`];
   if (c.windGusts > c.windSpeed) windSubs.push(`${t("wind.gusts")} ${fmtSpeed(c.windGusts, units, tag)} ${spd}`);
   // Die Wind-Spanne des TAGES. Sie stand bisher nur in der separaten Wind-Tachokarte
   // weiter unten — und die zeigte ansonsten exakt dieselben Werte wie diese Kachel

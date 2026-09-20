@@ -5,6 +5,7 @@
 import type { PageLang } from "./i18n-seo";
 import { TRANSLATION_LANGS } from "./i18n-seo";
 import { HOME_LOCALES } from "./home-locales";
+import { frInterpolate } from "./fr-liaison";
 import { psStrings as jaPs } from "./locales/ja";
 import { psStrings as zhPs } from "./locales/zh";
 import { psStrings as koPs } from "./locales/ko";
@@ -128,7 +129,7 @@ const EN: Record<string, string> = {
   "solar.orientation.south": "South-facing",
   "solar.orientation.north": "North-facing",
   "solar.performanceRatio": "Performance ratio",
-  "solar.source": "Irradiance and PV estimates are modelled from Open-Meteo — forecast models worldwide, plus EUMETSAT/JMA satellite irradiance where available. Yields assume an optimally-oriented fixed array at a performance ratio of {pr}; your real output depends on your own system.",
+  "solar.source": "Irradiance and PV estimates are modelled from Open-Meteo — forecast models worldwide, plus EUMETSAT/JMA satellite irradiance where available. Yields assume an optimally oriented fixed array at a performance ratio of {pr}; your real output depends on your own system.",
   "solar.climoHeading": "Typical output & annual yield",
   "solar.climoNote": "The solar resource here across a typical year, from a {years}-year record — and the yield a well-oriented array can expect.",
   "solar.annualYield": "Est. annual yield",
@@ -437,7 +438,7 @@ const EN: Record<string, string> = {
   "soaring.faqA2": "It is the height of the convective boundary layer — the depth of air that is being stirred by rising thermals. In practice it is the ceiling a thermal can carry you to before the lift dies out, so a higher boundary layer means higher climbs and more room to glide between thermals.",
   "soaring.faqA2Site": "Here the layer starts the day near {morning} and deepens by about {gain} before it tops out.",
   "soaring.faqQ3": "When is the best time to fly in {city}?",
-  "soaring.faqA3": "Thermals build after the ground warms and fade toward evening, so the best window is usually the middle of the day. The page highlights today's best thermal window for {city} from the hours with the deepest boundary layer. It is model guidance from Open-Meteo — always check the official site and aviation forecast before launching.",
+  "soaring.faqA3": "Thermals build after the ground warms and fade towards evening, so the best window is usually the middle of the day. The page highlights today's best thermal window for {city} from the hours with the deepest boundary layer. It is model guidance from Open-Meteo — always check the official site and aviation forecast before launching.",
   "heatstress.metaTitle": "{city} Heat Stress — Feels-Like & Wet-Bulb Forecast",
   "heatstress.metaDesc": "Heat-stress forecast for {city}, {country}: apparent (feels-like) temperature, wet-bulb temperature, humidity and an hour-by-hour heat-stress level with health advice.",
   "heatstress.h1": "Heat Stress in {city}, {country}",
@@ -462,7 +463,7 @@ const EN: Record<string, string> = {
   "heatstress.timelineNote": "Feels-like and wet-bulb temperature hour by hour over the next 24 hours. The coloured bands mark rising heat-stress levels; hover for the reading and level at any hour.",
   "heatstress.outlookHeading": "5-day heat-stress outlook",
   "heatstress.outlookNote": "Daily peak feels-like temperature and the heat-stress level it reaches.",
-  "heatstress.source": "Feels-like and wet-bulb temperatures are computed from numerical weather models via Open-Meteo; the heat-stress level is a WBGT-near scale derived from wet-bulb temperature (or feels-like where wet-bulb is unavailable).",
+  "heatstress.source": "Feels-like and wet-bulb temperatures are computed from numerical weather models via Open-Meteo; the heat-stress level is a near-WBGT scale derived from wet-bulb temperature (or feels-like where wet-bulb is unavailable).",
   "heatstress.level.0": "None",
   "heatstress.levelPhrase.0": "negligible",
   "heatstress.level.1": "Moderate",
@@ -480,7 +481,7 @@ const EN: Record<string, string> = {
   "heatstress.faqA2": "The wet-bulb temperature is the lowest temperature the body can reach by sweating in the current humidity. The higher it climbs, the less evaporation can cool you — which is why humid heat is far more dangerous than dry heat at the same air temperature. Around 35 °C it marks the limit of human survivability.",
   "heatstress.faqA2Site": "Today's highest reading in {city} is {wet}, {gap} short of that mark.",
   "heatstress.faqQ3": "How is the heat-stress level calculated for {city}?",
-  "heatstress.faqA3": "The level is a WBGT-near scale derived mainly from the wet-bulb temperature (with the feels-like temperature as a fallback), so it reflects the humidity that makes heat dangerous rather than the air temperature alone. It runs from none through moderate, high and very high to extreme, and is model guidance from Open-Meteo, updated through the day.",
+  "heatstress.faqA3": "The level is a near-WBGT scale derived mainly from the wet-bulb temperature (with the feels-like temperature as a fallback), so it reflects the humidity that makes heat dangerous rather than the air temperature alone. It runs from none through moderate, high and very high to extreme, and is model guidance from Open-Meteo, updated through the day.",
   "heatstress.faqA3Site": "Over the window shown here it reaches {level} at most, and stays there for {hours}.",
   "farming.metaTitle": "{city} Farming Weather — Soil Temperature, Moisture & Water Balance",
   "farming.metaDesc": "Agricultural weather for {city}, {country}: soil temperature and moisture by depth, reference ET0, and a 7-day rain-minus-demand water balance, plus a frost watch.",
@@ -693,7 +694,7 @@ const EN: Record<string, string> = {
   "records.allTime": "All-time records by city",
   "records.allTimeIntro": "The ranking above is live. For the hottest, coldest and wettest days ever recorded, open a city's climate page — each lists its historical extremes drawn from decades of ERA5 reanalysis.",
   "records.faq.extremeQ": "Which city in {country} has the most extreme weather right now?",
-  "records.faq.extremeA": "{summary} {windy} is the windiest at {windT} km/h and {wet} has the highest rain chance at {wetT} %.",
+  "records.faq.extremeA": "{summary} {windy} is the windiest at {windT} km/h and {wet} has the highest rain chance at {wetT}%.",
   "records.faq.measuredQ": "How are the weather extremes in {country} measured?",
   "records.faq.measuredA": "The hottest, coldest, windiest and wettest cities are picked live from the current conditions across {country}'s major cities, computed from numerical weather models via Open-Meteo and MET Norway.",
   "records.faq.updateQ": "How often do the records update?",
@@ -791,7 +792,7 @@ const EN: Record<string, string> = {
   "news.dust.label": "Saharan Dust over Europe",
   "news.dust.lead": "The dustiest major city in Europe right now is {city}, at {value} µg/m³ of desert dust. Here is the live Saharan-dust ranking across {count} European cities, updated hourly.",
   "news.dust.explainTitle": "Where Saharan dust comes from",
-  "news.dust.explainBody": "Saharan dust is fine sand lifted high over North Africa and carried north by the wind, sometimes turning the sky milky and leaving a film on cars as \"blood rain\". Beyond the mess, thick dust raises particulate levels and can irritate the eyes, airways and lungs, especially for people with asthma or allergies. On heavy-dust days, sensitive groups should limit time outdoors and rinse dust off skin and surfaces afterwards.",
+  "news.dust.explainBody": "Saharan dust is fine sand lifted high over North Africa and carried north by the wind, sometimes turning the sky milky and leaving a film on cars as “blood rain”. Beyond the mess, thick dust raises particulate levels and can irritate the eyes, airways and lungs, especially for people with asthma or allergies. On heavy-dust days, sensitive groups should limit time outdoors and rinse dust off skin and surfaces afterwards.",
   // Pollen (Germany) — live allergy-load ranking.
   "news.pollen.metaTitle": "Pollen in Germany — Live Allergy Ranking",
   "news.pollen.metaDesc": "Tracking the pollen count across Germany: where the allergy load is highest right now, live and updated hourly.",
@@ -810,7 +811,7 @@ const EN: Record<string, string> = {
   "news.snow.metaTitle": "Fresh Snow in the Alps — Live Ranking",
   "news.snow.metaDesc": "Tracking fresh snow across the Alps: which resorts are getting the most snow right now, live and updated hourly.",
   "news.snow.label": "Fresh Snow in the Alps",
-  "news.snow.lead": "The most fresh snow in the Alps right now is at {city}, with {value} cm expected over the coming week. Here is the live snow ranking across {count} Alpine resorts, updated hourly.",
+  "news.snow.lead": "The deepest fresh snow in the Alps right now is at {city}, with {value} cm expected over the coming week. Here is the live snow ranking across {count} Alpine resorts, updated hourly.",
   "news.snow.explainTitle": "Fresh snow and why it matters",
   "news.snow.explainBody": "Fresh snow is the snowfall expected over the days ahead — the number skiers and boarders watch most closely for powder days. Heavy new snow also resets the mountain, though, temporarily raising the avalanche risk on and off the marked pistes until it settles and bonds. Check the local avalanche bulletin, stick to open runs after a big dump and carry the right gear if you head off-piste.",
   // UV index (Europe) — live UV ranking.
@@ -1137,7 +1138,7 @@ const EN: Record<string, string> = {
   "hydro.noHydro": "No flood or rain warnings are in effect right now.",
   "hydro.current": "Current discharge",
   "hydro.currentSection": "Current river discharge",
-  "hydro.deviation": "vs. seasonal normal",
+  "hydro.deviation": "vs seasonal normal",
   "hydro.seasonalNormal": "Seasonal normal",
   "hydro.aboveNormal": "{pct}% above the seasonal normal",
   "hydro.belowNormal": "{pct}% below the seasonal normal",
@@ -1164,7 +1165,7 @@ const EN: Record<string, string> = {
   "hydro.monthlyMean": "Monthly average",
   "hydro.monthlyHigh": "High-water (90th pct)",
   "hydro.returnSection": "Flood return levels",
-  "hydro.returnNote": "Estimated from the annual peak flows in the {start}–{end} record. A \"2-year flood\" is a level exceeded on average once every two years. These are statistical estimates from model data, not official design thresholds.",
+  "hydro.returnNote": "Estimated from the annual peak flows in the {start}–{end} record. A “2-year flood” is a level exceeded on average once every two years. These are statistical estimates from model data, not official design thresholds.",
   "hydro.return2": "2-year flood",
   "hydro.return5": "5-year flood",
   "hydro.return20": "20-year flood",
@@ -1213,7 +1214,7 @@ const EN: Record<string, string> = {
 
   // ── /river-weather page identity ─────────────────────────────────────────────
   "river.metaTitle": "{city} River Weather — Discharge & Flow Outlook",
-  "river.metaDesc": "River conditions for {city}, {country}: current discharge, flow vs. the seasonal normal, 7/30/90-day trend, the GloFAS ensemble forecast and monthly flow pattern — updated daily.",
+  "river.metaDesc": "River conditions for {city}, {country}: current discharge, flow vs the seasonal normal, 7/30/90-day trend, the GloFAS ensemble forecast and monthly flow pattern — updated daily.",
   "river.h1": "River Weather for {city}, {country}",
   "river.breadcrumb": "River weather",
   "river.riskSection": "Flow status",
@@ -1262,7 +1263,7 @@ const EN: Record<string, string> = {
   "rhub.mountain.faqQ1": "Which mountains in {region} are listed here?",
   "rhub.mountain.faqA1": "This page lists the named summits in {region} that the forecast resolves at altitude — a model grid point high enough to describe the peak rather than the valley below it. It is a curated list, not every named top in the range.",
   "rhub.mountain.faqQ2": "How is a summit forecast in {region} different from the valley forecast?",
-  "rhub.mountain.faqA2": "Temperature falls roughly 6 °C for every 1,000 m of ascent, and wind strengthens sharply above the ridge line. A summit page estimates conditions at the top rather than at the nearest town, which is where the two forecasts usually part company.",
+  "rhub.mountain.faqA2": "Temperature falls roughly 6.5 °C for every 1,000 m of ascent, and wind strengthens sharply above the ridge line. A summit page estimates conditions at the top rather than at the nearest town, which is where the two forecasts usually part company.",
   "rhub.mountain.faqA2Site": "The list for {region} runs from {low} to {high}, so on that rule alone the two ends sit about {delta} apart.",
   "rhub.mountain.faqQ3": "Can I use the {region} mountain pages to plan a climb?",
   "rhub.mountain.faqA3": "Use them to see the weather, not to judge the mountain. They carry no avalanche bulletin, no route condition and no local knowledge — always read the official mountain-safety report for the range before setting out.",
@@ -1313,8 +1314,8 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "common.bestWeatherNow": "Bestes Wetter gerade jetzt",
     "common.details": "Details",
     "common.freshness": "Laufend aktualisiert. Daten: Open-Meteo (CAMS Luftqualität & Pollen).",
-    "aqi.metaTitle": "Luftqualität {city} – AQI, PM2.5 & Pollen",
-    "aqi.metaDesc": "Aktuelle Luftqualität in {city}, {country}: US AQI, PM2.5, PM10, Ozon, NO₂ und Gesundheitsempfehlungen, stündlich aktualisiert.",
+    "aqi.metaTitle": "Luftqualität {city} – AQI, PM2,5 & Pollen",
+    "aqi.metaDesc": "Aktuelle Luftqualität in {city}, {country}: US AQI, PM2,5, PM10, Ozon, NO₂ und Gesundheitsempfehlungen, stündlich aktualisiert.",
     "aqi.h1": "Luftqualität in {city}, {country}",
     "aqi.breadcrumb": "Luftqualität",
     "aqi.unavailable": "Aktuelle Luftqualitätsdaten sind vorübergehend nicht verfügbar. Bitte in Kürze erneut laden.",
@@ -1405,7 +1406,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "solar.faqQ3": "Woher stammt diese Solar-Prognose?",
     "solar.faqA3": "Einstrahlung und PV-Schätzungen werden aus numerischen Wettermodellen über Open-Meteo berechnet. Wo Satelliten die Region abdecken, wird ein beobachteter EUMETSAT/JMA-Einstrahlungs-Nowcast ergänzt; sonst werden die Vorhersagemodelle genutzt.",
     "solar.faqA3Sat": "In {city} ist diese Abdeckung vorhanden: Der jüngste beobachtete Wert liegt bei {obs}, das Modell erwartete für dieselbe Stunde {fc}.",
-    "solar.faqA3Cover": "In {city} besteht diese Deckung: der zuletzt gemessene Wert liegt bei {obs}.",
+    "solar.faqA3Cover": "In {city} ist diese Abdeckung vorhanden: Der zuletzt gemessene Wert liegt bei {obs}.",
     "mountain.metaTitle": "Bergwetter {city} – Nullgradgrenze & Schneefallgrenze",
     "mountain.metaDesc": "Höhenwetter für {city}, {country}: Nullgradgrenze, Schneefallgrenze sowie Temperatur und Wind je Höhenband, plus 7-Tage-Schneefall-Ausblick.",
     "mountain.h1": "Bergwetter für {city}, {country}",
@@ -1475,7 +1476,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "summit.auto.weather.v0": "Auf die reale Gipfelhöhe bezogen liegt der Gipfel derzeit bei etwa {summitTemp}, die Nullgradgrenze nahe {freezing}; darunter folgen Aktivitäts-Scores, Höhenprofil und Mehrtages-Ausblick.",
     "summit.auto.weather.v1": "Aktuell liegt der Gipfel auf seiner realen Höhe nahe {summitTemp}, die Nullgradgrenze um {freezing}; darunter folgen die vollständigen Aktivitäts-Scores, das Höhenprofil und eine Mehrtagesprognose.",
     "summit.auto.weather.v2": "Auf realer Gipfelhöhe beträgt die Temperatur etwa {summitTemp} und die Nullgradgrenze liegt nahe {freezing}; Aktivitäts-Scores, Höhenprofil und Mehrtages-Ausblick stehen unten.",
-    "summit.prominence": "Prominenz",
+    "summit.prominence": "Schartenhöhe",
     "summit.nowHeading": "Aktuelle Gipfelbedingungen",
     "summit.summitTemp": "Gipfeltemperatur",
     "summit.valleyTemp": "Taltemperatur",
@@ -1550,7 +1551,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "summit.hubMetaDesc": "Gipfelwetter für die höchsten und bekanntesten Berge der Welt: Temperatur und Wind auf echter Gipfelhöhe, Nullgradgrenze, Schneefallgrenze und präzise Wander-, Kletter-, Ski- und Gefahren-Scores. Everest, Mont Blanc, Matterhorn, Zugspitze, Fuji und mehr.",
     "summit.hubH1": "Bergwetter & Gipfelprognosen",
     "summit.hubTagline": "Gipfelprognosen · Wander-Scores · Gefahrenindex",
-    "summit.hubLead": "Wähle einen Gipfel für seine gipfelbezogene Prognose: Temperatur und Wind auf echter Gipfelhöhe, Nullgrad- und Schneefallgrenze sowie präzise Aktivitäts-Scores – Wandern, Klettern, Trailrunning, Ski, Powder, Fotografie und Sternensicht – jeweils mit Bestfenster und Gefahrenindex. {count} der höchsten und berühmtesten Berge weltweit.",
+    "summit.hubLead": "Wähle einen Gipfel für seine gipfelbezogene Prognose: Temperatur und Wind auf echter Gipfelhöhe, Nullgrad- und Schneefallgrenze sowie präzise Aktivitäts-Scores – Wandern, Klettern, Trailrunning, Ski, Powder, Fotografie und Sternenbeobachtung – jeweils mit Bestfenster und Gefahrenindex. {count} der höchsten und berühmtesten Berge weltweit.",
     "summit.regionMetaTitle": "Top-Berge in {region} – Gipfelprognosen",
     "summit.regionMetaDesc": "Die höchsten und berühmtesten Gipfel in {region}: gipfelbezogene Prognosen mit echter Gipfeltemperatur und -wind, Nullgrad- und Schneefallgrenze sowie Aktivitäts-Scores. {count} Berge.",
     "summit.regionH1": "Top-Berge in {region}",
@@ -4056,9 +4057,15 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
  *  call sites is what makes it impossible to forget on the next vertical. See title-clamp.ts for
  *  what it drops (the descriptive tail) and what it never touches (the entity). */
 export function ps(lang: PageLang, key: string, vars?: Record<string, string | number>): string {
-  let s = LOCALES[lang]?.[key] ?? EN[key] ?? key;
+  const tpl = LOCALES[lang]?.[key] ?? EN[key] ?? key;
+  // French contracts the word in FRONT of the slot with the name that lands in it — "Climat de
+  // {city}" has to come out "Climat d'Amsterdam" and "en {country}" has to come out "au
+  // Portugal". Only the code that joins the two knows both, so it happens here rather than in
+  // the template. See fr-liaison.ts; every other language substitutes plainly.
+  let s = tpl;
   if (vars) {
-    for (const k in vars) s = s.split(`{${k}}`).join(String(vars[k]));
+    if (lang === "fr") s = frInterpolate(tpl, vars);
+    else for (const k in vars) s = s.split(`{${k}}`).join(String(vars[k]));
   }
   return maybeClampTitle(key, s, entityOf(vars));
 }

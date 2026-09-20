@@ -4,12 +4,12 @@ import type { PageLang } from "@/lib/seo/i18n-seo";
 // severe-weather chrome (severe-locales.ts SEVERE_EN). Placeholders ({country}/{n}) kept verbatim.
 export const HISTORY_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   de: {
-    "metaTitle": `{city} Wetterrückblick – letzte 12 Monate & Rekorde`,
+    "metaTitle": `Wetterrückblick {city} – letzte 12 Monate & Rekorde`,
     "metaDesc": `Historisches Wetter für {city}, {country}: monatliche Durchschnittshöchst- und -tiefstwerte sowie Niederschlag im vergangenen Jahr, die wärmsten, kältesten und nassesten Rekordtage sowie ein Tag-für-Tag-Rückblick der letzten drei Wochen.`,
     "home": `Startseite`,
     "crumb": `Rückblick`,
-    "h1": `{city} Wetterrückblick – letzte 12 Monate`,
-    "fallbackH1": `{city} Wetterrückblick`,
+    "h1": `Wetterrückblick {city} – letzte 12 Monate`,
+    "fallbackH1": `Wetterrückblick {city}`,
     "fallbackBody": `Der Wetterrückblick ist vorübergehend nicht verfügbar. Bitte in einem Moment aktualisieren.`,
     "yearSummary": `In den letzten 12 Monaten in {city}, {country} lagen die Tageshöchstwerte im Schnitt bei {avgMax} °C und die Tiefstwerte bei {avgMin} °C, bei insgesamt rund {precip} mm Regen. Der heißeste Tag erreichte {hotV} °C ({hotD}) und der kälteste sank auf {coldV} °C ({coldD}).`,
     "recentSummary": `In den letzten {n} Tagen betrug die Durchschnittstemperatur {mean} °C bei {precip} mm Regen, und der Trend war zuletzt {trend}.`,
@@ -46,9 +46,9 @@ export const HISTORY_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "dateLead": `Am {date} verzeichnete {city}, {country} einen Höchstwert von {max} °C und einen Tiefstwert von {min} °C{cond}. Rund {precip} mm Niederschlag fielen{wind}.`,
     "dateLeadCond": ` bei {condition}`,
     "dateLeadWind": `, und der Wind erreichte bis zu {w} km/h`,
-    "dateNoteTooRecent": `Dieses Datum liegt innerhalb der letzten Tage – das Reanalyse-Archiv deckt es noch nicht ab. Siehe den aktuellen Tag-für-Tag-Rückblick auf der {city} Wetterrückblick-Seite.`,
-    "dateNoteMissing": `Das archivierte Wetter für {city} am {date} ist derzeit nicht verfügbar. Siehe den vollständigen {city} Wetterrückblick.`,
-    "dateBackLink": `{city} Wetterrückblick →`,
+    "dateNoteTooRecent": `Dieses Datum liegt innerhalb der letzten Tage – das Reanalyse-Archiv deckt es noch nicht ab. Siehe den aktuellen Tag-für-Tag-Rückblick im Wetterrückblick für {city}.`,
+    "dateNoteMissing": `Das archivierte Wetter für {city} am {date} ist derzeit nicht verfügbar. Siehe den vollständigen Wetterrückblick für {city}.`,
+    "dateBackLink": `Wetterrückblick {city} →`,
     "dateHigh": `Höchst`,
     "dateLow": `Tiefst`,
     "dateRain": `Niederschlag`,
@@ -63,7 +63,7 @@ export const HISTORY_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "dateFaqQ2": `Hat es am {date} in {city} geregnet?`,
     "dateFaqA2": `In {city} fielen am {date} {precip} mm Niederschlag, bei durchschnittlich {wind} km/h Wind. Eine Tagessumme unter 1 mm bedeutet meist einen durchziehenden Schauer und keinen nassen Tag; über 10 mm ändert Pläne. Die Monatsansicht weiter unten ordnet den Tag in seine Jahreszeit ein.`,
     "dateFaqQ3": `Wo kann ich mehr Wetterrückblick für {city} sehen?`,
-    "dateFaqA3": `Die {city} Wetterrückblick-Seite zeigt die letzten 12 Monate Monat für Monat sowie die letzten drei Wochen Tag für Tag; die Klimaseite bietet 10-Jahres-Durchschnittswerte und Allzeitrekorde.`,
+    "dateFaqA3": `Die Seite zum Wetterrückblick für {city} zeigt die letzten 12 Monate Monat für Monat sowie die letzten drei Wochen Tag für Tag; die Klimaseite bietet 10-Jahres-Durchschnittswerte und Allzeitrekorde.`,
   },
   nl: {
     "metaTitle": `Weerhistorie {city} – afgelopen 12 maanden & records`,
@@ -435,7 +435,7 @@ export const HISTORY_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "dateFaqQ2": `A-t-il plu à {city} le {date}\u00a0?`,
     "dateFaqA2": `Il est tombé {precip} mm de précipitations à {city} le {date}, avec un vent moyen de {wind} km/h. Un cumul quotidien inférieur à 1 mm correspond généralement à une averse passagère plutôt qu'à une journée pluvieuse\u00a0; au-delà de 10 mm, cela change les plans. La vue mois par mois ci-dessous replace la journée dans sa saison.`,
     "dateFaqQ3": `Où puis-je voir plus d'historique météo pour {city}\u00a0?`,
-    "dateFaqA3": `La page d'historique météo de {city} présente les 12 derniers mois mois par mois ainsi que les trois dernières semaines jour par jour\u00a0; la page climat propose les moyennes sur 10 ans et les records absolus.`,
+    "dateFaqA3": `La page d'historique météo de {city} présente les 12 derniers mois en vue mensuelle ainsi que les trois dernières semaines jour par jour\u00a0; la page climat propose les moyennes sur 10 ans et les records absolus.`,
   },
   es: {
     "metaTitle": `Historial del tiempo de {city} — Últimos 12 meses y récords`,

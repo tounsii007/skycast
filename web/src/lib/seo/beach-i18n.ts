@@ -4,6 +4,7 @@
 // beach-locales.ts (generated). Any language present is treated as fully localized.
 import { EXTRA_LOCALES } from "./beach-locales";
 import { maybeClampTitle, entityOf } from "./title-clamp";
+import { frInterpolate } from "./fr-liaison";
 
 export type BeachLang = string;
 
@@ -11,7 +12,7 @@ const BASE: Record<string, Record<string, string>> = {
   en: {
     metaTitle: "{name} Beach Weather — Water Temperature, UV & Waves",
     metaDesc: "Live beach weather for {name}, {country}: sea temperature, air temperature, UV index, wave height and conditions for a day at the beach.",
-    blurbLead: "{name} ({country}) is a popular beach destination – {blurb}.",
+    blurbLead: "{name} ({country}) is a popular beach destination — {blurb}.",
     season: "The most reliable beach months at {name} run from {from} to {to}.",
     seasonYear: "{name} works as a beach destination year-round.",
     crumbHome: "Home",
@@ -96,7 +97,7 @@ const BASE: Record<string, Record<string, string>> = {
     noMarineNote: "Wassertemperatur- und Wellendaten decken Küstenpunkte ab; manche Orte haben kein Meeresgitter – der Score nutzt dann die Lufttemperatur als Näherung.",
     tideTitle: "Wassertemperatur & Gezeiten – nächste 24 h",
     hourly: "stündlich",
-    tideTip: "Die Gezeiten sind das Steigen und Fallen des Meeresspiegels durch die Anziehungskraft des Mondes. Grüne Punkte sind Hochwasser (am tiefsten), gelbe Niedrigwasser – praktisch zum Schwimmen, Schnorcheln und für Felsenbecken.",
+    tideTip: "Die Gezeiten sind das Steigen und Fallen des Meeresspiegels durch die Anziehungskraft des Mondes. Grüne Punkte sind Hochwasser (größte Wassertiefe), gelbe Niedrigwasser – praktisch zum Schwimmen, Schnorcheln und für Gezeitentümpel.",
     tideNoteHigh: "Grüne Punkte markieren Hochwasser, gelbe Niedrigwasser.",
     tideNoteNone: "Kein Gezeitenmodell an dieser Küste – nur Wassertemperatur-Kurve.",
     sunTitle: "Sonne & beste Strandzeiten",
@@ -143,6 +144,7 @@ export function beachStrings(lang: string) {
   const EN = T.en;
   return (key: string, vars?: Record<string, string | number>): string => {
     const tpl = M[key] ?? EN[key] ?? key;
-    return maybeClampTitle(key, vars ? sub(tpl, vars) : tpl, entityOf(vars));
+    const filled = !vars ? tpl : lang === "fr" ? frInterpolate(tpl, vars, false) : sub(tpl, vars);
+    return maybeClampTitle(key, filled, entityOf(vars));
   };
 }

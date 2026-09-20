@@ -32,6 +32,7 @@ import { BCP47, type PageLang } from "./i18n-seo";
 import { latinNumber } from "./latin-number";
 import { stableHash } from "./stable-hash";
 import { MOUNTAIN_SITE_FACT_DATA } from "./mountain-site-facts-locales";
+import { frInterpolate } from "./fr-liaison";
 
 /** What the view already has when it renders. `bands` is the ladder it builds itself: the
  *  location's own elevation as the base row, then each pressure level above it. */
@@ -233,7 +234,12 @@ export function mountainSiteFacts(lang: PageLang, s: MountainSite): Fact[] {
   return out;
 }
 
-const fill = (tpl: string, vars: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+const fill = (tpl: string, vars: Record<string, string>, lang?: string) =>
+  // French contracts the word in front of the slot with the name that lands in it —
+  // "au-dessus de {city}" has to come out "au-dessus d'Amsterdam". See fr-liaison.
+  lang === "fr"
+    ? frInterpolate(tpl, vars, false)
+    : tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 
 /**
  * The site paragraph: the `limit` most telling facts about THIS site, at most one per family, or
@@ -259,5 +265,5 @@ export function mountainSiteParagraph(lang: PageLang, s: MountainSite, limit = 3
     picked.push(f);
   }
 
-  return picked.map((f) => fill(dict[f.kind] as string, f.vars)).join(" ");
+  return picked.map((f) => fill(dict[f.kind] as string, f.vars, lang)).join(" ");
 }

@@ -6,6 +6,7 @@
 // any unfilled locale renders the English source rather than a missing key.
 import type { PageLang } from "./i18n-seo";
 import { POLLEN_PROD_L10N } from "./pollen-product-l10n";
+import { frInterpolate } from "./fr-liaison";
 
 export type PollenProdKey =
   // ── Summary panel (labelled headline stats) ──
@@ -68,9 +69,9 @@ const EN: Table = {
   fromTime: "from {t}",
   rainNone: "none expected",
   doJog: "Jogging",
-  doWindows: "Open the windows",
+  doWindows: "Opening the windows",
   doLaundry: "Laundry outside",
-  doOutdoor: "Long time outdoors",
+  doOutdoor: "A long spell outdoors",
   lvlGood: "Good",
   lvlMod: "Fair",
   lvlPoor: "Poor",
@@ -132,5 +133,6 @@ const LOCALES: Partial<Record<PageLang, Partial<Table>>> = {
  *  English fallback for any unfilled locale/key. */
 export function pp(lang: PageLang, key: PollenProdKey, vars?: Record<string, string | number>): string {
   const s = LOCALES[lang]?.[key] ?? EN[key];
-  return vars ? s.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : `{${k}}`)) : s;
+  if (!vars) return s;
+  return lang === "fr" ? frInterpolate(s, vars) : s.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : `{${k}}`));
 }

@@ -194,7 +194,7 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.label": "Heves eső Európában",
     "news.rain.lead": "A legerősebb eső Európában jelenleg {city} városában hullik, {value} mm a nowcast-időszakban. Íme az élő esőrangsor {count} európai város között, óránként frissítve.",
     "news.rain.explainTitle": "Hogyan mérik a heves esőt",
-    "news.rain.explainBody": "A csapadékot milliméterben mérik – ez az a vízmélység, amelyet a víz sík talajon elérne —, és egy rövid, 10 mm-es vagy annál hevesebb zápor gyorsan eláraszthatja a csatornákat, és patakká változtathatja az utakat. Ez a rangsor a rövid távú nowcastot olvassa, így az éppen zajló zuhét mutatja, nem a napi összeget. Heves eső idején számoljon több utazási idővel, kerülje a gázlókat és az aluljárókat, és tartson távolságot a gyorsan áradó patakoktól.",
+    "news.rain.explainBody": "A csapadékot milliméterben mérik – ez az a vízmélység, amelyet a víz sík talajon elérne –, és egy rövid, 10 mm-es vagy annál hevesebb zápor gyorsan eláraszthatja a csatornákat, és patakká változtathatja az utakat. Ez a rangsor a rövid távú nowcastot olvassa, így az éppen zajló zuhét mutatja, nem a napi összeget. Heves eső idején számoljon több utazási idővel, kerülje a gázlókat és az aluljárókat, és tartson távolságot a gyorsan áradó patakoktól.",
   },
   el: {
     "news.rain.metaTitle": "Έντονη βροχή στην Ευρώπη — ζωντανή παρακολούθηση",
@@ -210,7 +210,7 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.label": "ヨーロッパの豪雨",
     "news.rain.lead": "いまヨーロッパで最も激しく雨が降っているのは{city}で、直近予測の時間帯に{value}mmです。ヨーロッパ{count}都市の降雨ライブランキングを、1時間ごとに更新してお届けします。",
     "news.rain.explainTitle": "豪雨はどう測るのか",
-    "news.rain.explainBody": "雨量はミリメートルで測られ、これは平らな地面に水がたまる深さを表します。10mm以上の短時間の集中豪雨は、排水路をたちまち飽和させ、道路を川に変えてしまうことがあります。このランキングは短期の直近予測（ナウキャスト）を読み取るため、一日の合計ではなく、いま起きている降り方をとらえます。雨が激しいときは、移動に余裕を持ち、冠水しやすい浅瀬やアンダーパスを避け、急に増水する川には近づかないようにしましょう。",
+    "news.rain.explainBody": "雨量はミリメートルで測られ、これは平らな地面に水がたまる深さを表します。10mm以上の短時間の集中豪雨は、排水路の処理能力をたちまち超え、道路を川に変えてしまうことがあります。このランキングは短期の直近予測（ナウキャスト）を読み取るため、一日の合計ではなく、いま起きている降り方をとらえます。雨が激しいときは、移動に余裕を持ち、冠水しやすい浅瀬やアンダーパスを避け、急に増水する川には近づかないようにしましょう。",
   },
   zh: {
     "news.rain.metaTitle": "欧洲强降雨——实时追踪",

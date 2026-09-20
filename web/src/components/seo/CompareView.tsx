@@ -37,6 +37,7 @@ import type { HolidayComparePair } from "@/lib/seo/compare-pairs";
 import type { GeoPlace } from "@/lib/types";
 import { FaqList } from "@/components/seo/FaqList";
 import { ViewProse } from "@/components/seo/ViewProse";
+import { frInterpolate } from "@/lib/seo/fr-liaison";
 
 export interface CompareSide {
   name: string;
@@ -67,7 +68,8 @@ export interface CompareSide {
 }
 
 const round = (n: number) => Math.round(n);
-const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
+const interp = (s: string, p: Record<string, string>, lang?: string) =>
+  lang === "fr" ? frInterpolate(s, p, false) : s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
 const scoreColorOf = (s: number) => (s >= 80 ? ACCENTS.good : s >= 65 ? ACCENTS.mod : s >= 50 ? ACCENTS.warn : ACCENTS.bad);
 
 type Better = "a" | "b" | "none";
@@ -226,9 +228,9 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
   const tie = Math.abs(a.score - b.score) < 4;
   const winner = tie ? null : a.score > b.score ? a : b;
   const verdict = winner
-    ? interp(t("cmp.verdict"), { winner: localizedCity(winner.name, code, winner.countryCode), sw: fmtNum(Math.max(a.score, b.score), tag), sl: fmtNum(Math.min(a.score, b.score), tag) })
-    : interp(t("cmp.tie"), { a: aName, b: bName, sa: fmtNum(a.score, tag), sb: fmtNum(b.score, tag) });
-  const summary = `${interp(t("cmp.summary"), { a: aName, b: bName })} ${verdict}`;
+    ? interp(t("cmp.verdict"), { winner: localizedCity(winner.name, code, winner.countryCode), sw: fmtNum(Math.max(a.score, b.score), tag), sl: fmtNum(Math.min(a.score, b.score), tag) }, code)
+    : interp(t("cmp.tie"), { a: aName, b: bName, sa: fmtNum(a.score, tag), sb: fmtNum(b.score, tag) }, code);
+  const summary = `${interp(t("cmp.summary"), { a: aName, b: bName }, code)} ${verdict}`;
 
   // FAQ — four questions from the compare-detail table (compare-faq-i18n). It deliberately
   // steers clear of the "key questions" block below (warmer / drier / calmer / lower UV /
@@ -241,7 +243,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
   const howClock = gapRaw ? { ...gapRaw, hours: formatHours(gapRaw.hours, tag) } : null;
   const faqs = [
     {
-      q: interp(fq.qBetter, { a: aName, b: bName }),
+      q: interp(fq.qBetter, { a: aName, b: bName }, code),
       // Shared builder: the answer closes with what the sky is doing on both sides, which is the
       // most varied fact the live data carries and was nowhere in the prose. See compare-faq-i18n.
       a: compareBetterAnswer(
@@ -252,7 +254,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
       ),
     },
     {
-      q: interp(fq.qTemp, { a: aName, b: bName }),
+      q: interp(fq.qTemp, { a: aName, b: bName }, code),
       a: compareTempAnswer(
         t,
         { label: aName, temp: a.temp, apparent: a.apparent },
@@ -261,7 +263,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
       ),
     },
     {
-      q: interp(fq.qHow, { a: aName, b: bName }),
+      q: interp(fq.qHow, { a: aName, b: bName }, code),
       // The methodology is the same for every pair — the two closing sentences are not. See
       // compareHowAnswer: which measure the two actually differ on, and whether "the same
       // moment" is the same time of day in both.
@@ -274,7 +276,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
         howClock,
       ),
     },
-    { q: interp(fq.qWhen, { a: aName, b: bName }), a: interp(fq.aWhen, { a: aName, b: bName }) },
+    { q: interp(fq.qWhen, { a: aName, b: bName }, code), a: interp(fq.aWhen, { a: aName, b: bName }, code) },
   ];
 
   // "Key questions" enrichment — ONE page answers several related intents (warmer? less rain?
@@ -288,13 +290,13 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
   // The recommendation says how the five measures SPLIT rather than repeating the comfort score
   // the verdict above and the first FAQ answer both already give. See compare-qa-i18n's header.
   const qaRecommend = tie
-    ? interp(qaT.recommendTie, { a: aName, b: bName, na: fmtNum(aWins, tag), nb: fmtNum(bWins, tag) })
+    ? interp(qaT.recommendTie, { a: aName, b: bName, na: fmtNum(aWins, tag), nb: fmtNum(bWins, tag) }, code)
     : interp(qaT.recommend, {
         w: localizedCity(winner!.name, code),
         l: localizedCity((winner === a ? b : a).name, code),
         nw: fmtNum(winner === a ? aWins : bWins, tag),
         nl: fmtNum(winner === a ? bWins : aWins, tag),
-      });
+      }, code);
 
   // "When to go?" — month-by-month climate comparison. SSR renders a stable month (January) to
   // avoid a hydration mismatch; the client selects the current month on mount.
@@ -356,7 +358,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
 
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{interp(t("cmp.title"), { a: aName, b: bName })}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{interp(t("cmp.title"), { a: aName, b: bName }, code)}</h1>
           <p className="mt-2 text-sm text-ink-soft">{summary}</p>
         </div>
         <button
@@ -391,7 +393,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
         {head(b, bLabel, winner === b, (p) => go(a.name, a.countryCode, p.name, p.countryCode))}
       </div>
 
-      <section className="rounded-3xl glass p-4 sm:p-5" aria-label={interp(t("cmp.title"), { a: aName, b: bName })}>
+      <section className="rounded-3xl glass p-4 sm:p-5" aria-label={interp(t("cmp.title"), { a: aName, b: bName }, code)}>
         {/* Column orientation: which flag is the left value vs the right value. */}
         <div className="mb-2 flex items-center gap-2.5 px-1 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">
           <span className="flex-1">{t("cmp.metric")}</span>
@@ -472,8 +474,8 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
         const warmA = ta >= tb, dryA = pa <= pb;
         const monthTie = Math.abs(monthScore(ta, pa) - monthScore(tb, pb)) < 1.5;
         const pick = monthTie
-          ? interp(monthT.pickTie, { a: aName, b: bName, month: monthLabel(m, "long") })
-          : interp(monthT.pick, { w: monthScore(ta, pa) >= monthScore(tb, pb) ? aName : bName, month: monthLabel(m, "long") });
+          ? interp(monthT.pickTie, { a: aName, b: bName, month: monthLabel(m, "long") }, code)
+          : interp(monthT.pick, { w: monthScore(ta, pa) >= monthScore(tb, pb) ? aName : bName, month: monthLabel(m, "long") }, code);
         const rows = [
           { label: monthT.avgTemp, av: tmp(ta), bv: tmp(tb), aw: warmA, bw: !warmA },
           { label: monthT.rainfall, av: `${fmtNum(round(pa), tag)} mm`, bv: `${fmtNum(round(pb), tag)} mm`, aw: dryA, bw: !dryA },
@@ -553,7 +555,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
           );
         };
         const countryPills = countryCities.map(([n, c]) => pill(n, c)).filter(Boolean).slice(0, POPULAR_COUNT);
-        const countryLabel = interp(labels.country, { country: localizedCountry(a.countryCode, code, a.country) });
+        const countryLabel = interp(labels.country, { country: localizedCountry(a.countryCode, code, a.country) }, code);
         const seed = pairSeed(aTok, bTok);
         const popularLabel = popularLabels[code] ?? popularLabels.en ?? "Popular comparisons";
         // `keep` is the pill test itself (skips the pair and the country block's cities), so a

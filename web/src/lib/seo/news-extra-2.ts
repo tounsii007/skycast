@@ -361,7 +361,7 @@ export const NEWS_EXTRA_2_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.aqi.lead": "いまヨーロッパで最も大気汚染がひどい主要都市は{city}で、US AQIは{value}です。ヨーロッパ{count}都市の大気質ライブランキングを、1時間ごとに更新してお届けします。",
     "news.aqi.explainTitle": "AQIの数値が意味するもの",
     "news.aqi.explainBody": "大気質指数（AQI）は、微小粒子・オゾン・二酸化窒素などの複数の汚染物質を0〜500超の一つの尺度にまとめたもので、数値が高いほど状態は悪くなります。100を超えると敏感な人に影響が出はじめ、150を超えると誰にとっても健康に有害で、都市部では微小粒子状物質（PM2.5）が主な要因になるのが一般的です。指数が上がったら、屋外での激しい運動を控え、窓を閉め、顔にしっかり合ったマスクの着用を検討しましょう。",
-    "news.dust.metaTitle": "ヨーロッパの黄砂（サハラ砂塵）：ライブトラッカー",
+    "news.dust.metaTitle": "ヨーロッパのサハラ砂塵：ライブトラッカー",
     "news.dust.metaDesc": "ヨーロッパ各地のサハラ砂塵をチェック。いま砂ぼこりが最も濃い場所を、ライブで1時間ごとに更新します。",
     "news.dust.label": "ヨーロッパのサハラ砂塵",
     "news.dust.lead": "いまヨーロッパで最も砂ぼこりが多い主要都市は{city}で、砂漠由来の砂塵は{value}µg/m³です。ヨーロッパ{count}都市のサハラ砂塵ライブランキングを、1時間ごとに更新してお届けします。",
@@ -408,7 +408,7 @@ export const NEWS_EXTRA_2_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.dust.label": "Bụi Sahara trên châu Âu",
     "news.dust.lead": "Thành phố lớn nhiều bụi nhất châu Âu ngay lúc này là {city}, với {value} µg/m³ bụi sa mạc. Dưới đây là bảng xếp hạng bụi Sahara trực tiếp trên {count} thành phố châu Âu, cập nhật mỗi giờ.",
     "news.dust.explainTitle": "Bụi Sahara đến từ đâu",
-    "news.dust.explainBody": "Bụi Sahara là cát mịn bị cuốn lên cao trên bầu trời Bắc Phi rồi theo gió đưa về phía bắc, đôi khi khiến bầu trời trắng đục và để lại lớp màng trên xe cộ như một trận \"mưa máu\". Không chỉ gây bẩn, bụi dày còn làm tăng nồng độ hạt mịn và có thể kích ứng mắt, đường thở và phổi, nhất là với người bị hen suyễn hay dị ứng. Vào những ngày bụi nhiều, nhóm nhạy cảm nên hạn chế ra ngoài và rửa sạch bụi khỏi da cùng các bề mặt sau đó.",
+    "news.dust.explainBody": "Bụi Sahara là cát mịn bị cuốn lên cao trên bầu trời Bắc Phi rồi theo gió đưa về phía bắc, đôi khi khiến bầu trời trắng đục và để lại lớp màng trên xe cộ như một trận “mưa máu”. Không chỉ gây bẩn, bụi dày còn làm tăng nồng độ hạt mịn và có thể kích ứng mắt, đường thở và phổi, nhất là với người bị hen suyễn hay dị ứng. Vào những ngày bụi nhiều, nhóm nhạy cảm nên hạn chế ra ngoài và rửa sạch bụi khỏi da cùng các bề mặt sau đó.",
   },
   ar: {
     "news.aqi.metaTitle": "جودة الهواء في أوروبا — تصنيف مباشر لمؤشر AQI",

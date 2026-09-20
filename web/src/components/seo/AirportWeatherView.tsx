@@ -182,7 +182,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
       ? { key: "visibility", label: s("factVisibility"), value: `${num(visKm)} km`, raw: Math.min(1, visKm / 20) }
       : { key: "visibility", label: s("factVisibility"), value: s("factVisibilityNone"), note: s("visibilityNoneNote") },
     { key: "ceiling", label: s("factCeiling"), value: Number.isFinite(ceilingFt) ? `${num(ceilingFt)} ft` : s("ceilingUnlimited") },
-    { key: "wind", label: s("factWind"), value: `${num(c.windSpeed)} ${speedUnit("metric", lang)} ${compass(c.windDirection)}`, raw: c.windDirection },
+    { key: "wind", label: s("factWind"), value: `${num(c.windSpeed)} ${speedUnit("metric", lang)} ${compass(c.windDirection, lang)}`, raw: c.windDirection },
     // „Böen —" hiess nicht „keine Meldung", sondern „keine Boeen ueber dem mittleren Wind".
     // Das ist eine AUSSAGE und steht deshalb ausgeschrieben da, wie „Unbegrenzt" eine Zeile
     // darueber.
@@ -195,7 +195,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
 
   const summary = s("summary", {
     airport: a.name, iata: a.iata, country, temp: num(c.temperature), cond: cond.toLowerCase(),
-    wind: num(c.windSpeed), dir: compass(c.windDirection),
+    wind: num(c.windSpeed), dir: compass(c.windDirection, lang),
     vis: visKm != null ? s("visClause", { visKm: num(visKm) }) : "", catDesc,
   });
 
@@ -203,7 +203,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
     { q: s("faqCatQ", { airport: a.name, iata: a.iata }), a: s("faqCatA", { cat, catDesc }) },
     // The weather answer used to be the page lead verbatim; it now reads the same values in
     // its own words and ties them back to the flight category, which is why a visitor is here.
-    { q: s("faqWeatherQ", { airport: a.name }), a: s("faqWeatherA", { airport: a.name, temp: num(c.temperature), cond: inlineCondition(c.weatherCode, lang), wind: num(c.windSpeed), dir: compass(c.windDirection), cat }) },
+    { q: s("faqWeatherQ", { airport: a.name }), a: s("faqWeatherA", { airport: a.name, temp: num(c.temperature), cond: inlineCondition(c.weatherCode, lang), wind: num(c.windSpeed), dir: compass(c.windDirection, lang), cat }) },
     { q: s("faqLocQ", { airport: a.name }), a: s("faqLocA", { airport: a.name, iata: a.iata, country, nearClause: nearCity ? s("faqLocNear", { city: localizedCity(nearCity.name, lang, nearCity.countryCode) }) : "" }) },
     { q: s("faqCatsQ"), a: s("faqCatsA") },
     { q: s("faqMetarQ"), a: s("faqMetarA") },
@@ -287,7 +287,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
             speedText={num(c.windSpeed)}
             gustText={c.windGusts > c.windSpeed ? num(c.windGusts) : null}
             unit={speedUnit("metric", lang)}
-            dirAbbr={compass(c.windDirection)}
+            dirAbbr={compass(c.windDirection, lang)}
             calm={windCalm}
             labels={windLabels}
           />

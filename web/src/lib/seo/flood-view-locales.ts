@@ -273,7 +273,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
       ]
     },
     "river-weather": {
-      "lead": "Jõeilma vaade näitab, kui täis voolab kohast läbiv jõgi ja kuidas see võrdub tema tavapärase rütmiga aasta jooksul. See loeb GloFAS-i hüdroloogilist mudelit – samu andmeid, mis on üleujutusvaate taga —, kuid käsitleb neid igapäevase voolu, mitte üleujutusohu kontekstis. Kolm asja, mida kontrollida:",
+      "lead": "Jõeilma vaade näitab, kui täis voolab kohast läbiv jõgi ja kuidas see võrdub tema tavapärase rütmiga aasta jooksul. See loeb GloFAS-i hüdroloogilist mudelit – samu andmeid, mis on üleujutusvaate taga –, kuid käsitleb neid igapäevase voolu, mitte üleujutusohu kontekstis. Kolm asja, mida kontrollida:",
       "groups": [
         {
           "label": "Kui täis see voolab",
@@ -453,7 +453,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
       ]
     },
     "river-weather": {
-      "lead": "A folyó állapota nézet megmutatja, mennyire telten folyik egy adott helyen átfolyó folyó, és ez hogyan viszonyul az év során megszokott ritmusához. A GloFAS hidrológiai modellt olvassa – ugyanazokat az adatokat, amelyeken az árvíznézet alapul —, de az árvízkockázat helyett a hétköznapi áramlás köré rendezve. Három dolgot érdemes ellenőrizni:",
+      "lead": "A folyó állapota nézet megmutatja, mennyire telten folyik egy adott helyen átfolyó folyó, és ez hogyan viszonyul az év során megszokott ritmusához. A GloFAS hidrológiai modellt olvassa – ugyanazokat az adatokat, amelyeken az árvíznézet alapul –, de az árvízkockázat helyett a hétköznapi áramlás köré rendezve. Három dolgot érdemes ellenőrizni:",
       "groups": [
         {
           "label": "Mennyire telten folyik",
@@ -669,7 +669,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
       ]
     },
     "river-weather": {
-      "lead": "Upes laikapstākļu skats parāda, cik pilna plūst upe, kas tek cauri vietai, un kā tas salīdzinās ar tās parasto ritmu gada gaitā. Tas nolasa GloFAS hidroloģisko modeli – tos pašus datus, kas ir plūdu skata pamatā —, bet skata to ikdienas plūsmas, nevis plūdu riska kontekstā. Trīs lietas, kas jāpārbauda:",
+      "lead": "Upes laikapstākļu skats parāda, cik pilna plūst upe, kas tek cauri vietai, un kā tas salīdzinās ar tās parasto ritmu gada gaitā. Tas nolasa GloFAS hidroloģisko modeli – tos pašus datus, kas ir plūdu skata pamatā –, bet skata to ikdienas plūsmas, nevis plūdu riska kontekstā. Trīs lietas, kas jāpārbauda:",
       "groups": [
         {
           "label": "Cik pilna tā plūst",

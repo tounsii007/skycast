@@ -628,7 +628,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
     "records.faq.measuredQ": `Hogyan mérik az időjárási szélsőségeket {country} esetében?`,
     "records.faq.measuredA": `A legmelegebb, leghidegebb, legszelesebb és legcsapadékosabb várost élőben választjuk ki {country} nagyvárosainak aktuális időjárási viszonyaiból, amelyeket numerikus időjárási modellekből számítunk ki az Open-Meteo és a MET Norway segítségével.`,
     "records.faq.updateQ": `Milyen gyakran frissülnek a rekordok?`,
-    "records.faq.updateA": `A rangsor az élő előrejelzés ütemében frissül – nagyjából óránként —, így mindig az ország aktuális helyzetét tükrözi, nem a minden idők történelmi rekordjait.`,
+    "records.faq.updateA": `A rangsor az élő előrejelzés ütemében frissül – nagyjából óránként –, így mindig az ország aktuális helyzetét tükrözi, nem a minden idők történelmi rekordjait.`,
     "records.faq.allTimeQ": `Hol találom {country} minden idők időjárási rekordjait?`,
     "records.faq.allTimeA": `Ez az oldal {country} városainak élő szélsőségeit rangsorolja éppen most. A minden idők rekordjaiért – a valaha mért legmelegebb, leghidegebb és legcsapadékosabb napokért – nyissa meg bármelyik alábbi város éghajlati oldalát: mindegyik felsorolja a történelmi szélsőségeit, amelyek évtizedek ERA5-újraelemzési adatain alapulnak.`,
   },

@@ -1,6 +1,7 @@
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { FAQ_CITY_LOCALES } from "@/lib/seo/faq-city-locales-data";
 import { maybeClampTitle, entityOf } from "./title-clamp";
+import { frInterpolate } from "./fr-liaison";
 
 // SELF-CONTAINED i18n for the per-city weather FAQ (/faq/<city>) — both the page chrome and the
 // GENERATED question/answer templates (faq-gen.ts). Own module (not shared i18n-seo-pages) so it
@@ -66,6 +67,7 @@ export function hasFaqCityLocale(lang: string): boolean {
 export function fqStr(lang: string, key: string, vars?: Record<string, string | number>): string {
   const dict = FAQ_CITY_LOCALES[lang as PageLang] ?? FAQ_CITY_EN;
   let s = dict[key] ?? FAQ_CITY_EN[key] ?? "";
-  if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace(new RegExp(`\\{${k}\\}`, "g"), String(v));
+  if (vars && lang === "fr") s = frInterpolate(s, vars);
+  else if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace(new RegExp(`\\{${k}\\}`, "g"), String(v));
   return maybeClampTitle(key, s, entityOf(vars));
 }

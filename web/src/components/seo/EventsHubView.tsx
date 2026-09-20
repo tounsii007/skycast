@@ -27,6 +27,7 @@ import { isSeoLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { showLessLabel } from "@/lib/disclosure-labels";
 import { regionHubLd } from "@/lib/seo/jsonld";
 import { SuggestRow } from "@/components/ui/SuggestRow";
+import { frInterpolate } from "@/lib/seo/fr-liaison";
 
 // Theme → a representative icon + accent colour, so every hub card carries a small visual cue
 // matching its event page's hero scene. Purely presentational (no i18n).
@@ -92,7 +93,8 @@ export interface RelatedEventHubs {
 // Fixed continent order for the grouped sections + jump-nav.
 const REGION_ORDER = ["europe", "africa", "northAmerica", "southAmerica", "asia", "oceania", "other"] as const;
 
-const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
+const interp = (s: string, p: Record<string, string>, lang?: string) =>
+  lang === "fr" ? frInterpolate(s, p, false) : s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
 const atUTC = (iso: string) => new Date(`${iso}T00:00:00Z`);
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
@@ -193,7 +195,7 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
         ? t("ev.startsToday")
         : c.daysUntil === 1
           ? t("ev.startsTomorrow")
-          : interp(t("ev.countdown"), { days: fmtNum(c.daysUntil, tag) });
+          : interp(t("ev.countdown"), { days: fmtNum(c.daysUntil, tag) }, code);
 
   // Category filter (client-side): All / Sport / Music / Festivals. Only categories that
   // actually have events get a chip.
@@ -252,7 +254,7 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
         hubLabel: t("evh.heading"),
         hubUrl: `${langPrefix}/event-weather`,
         regionName,
-        listName: interp(t("evh.regionH1"), { region: regionName }),
+        listName: interp(t("evh.regionH1"), { region: regionName }, code),
         items: cards.map((c) => ({ name: c.name, url: `${langPrefix}/event-weather/${c.slug}` })),
         faqs: regionFaqs,
       })
@@ -329,8 +331,8 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
         <ViewHero
           view="events"
           eyebrow={regionName ? t("evh.heading") : undefined}
-          title={regionName ? interp(t("evh.regionH1"), { region: regionName }) : t("evh.heading")}
-          summary={regionName ? interp(t("evh.regionLead"), { region: regionName, count: String(cards.length) }) : t("evh.intro")}
+          title={regionName ? interp(t("evh.regionH1"), { region: regionName }, code) : t("evh.heading")}
+          summary={regionName ? interp(t("evh.regionLead"), { region: regionName, count: String(cards.length) }, code) : t("evh.intro")}
         />
       </motion.div>
 

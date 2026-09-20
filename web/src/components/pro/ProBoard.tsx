@@ -142,7 +142,7 @@ export function ProBoard() {
   const popPeak = pop24.length ? Math.max(...pop24) : 0;
   // Wind-rose prevailing direction (the sector the wind blew from most often).
   const prevailingIdx = wind.rose.reduce((b, r, i, a) => (r.freq > a[b].freq ? i : b), 0);
-  const prevailingDir = compass(prevailingIdx * 22.5);
+  const prevailingDir = compass(prevailingIdx * 22.5, tag);
   const prevailingSpeed = wind.rose[prevailingIdx]?.speed ?? 0;
   const u = unitsFor(units, tag);
   const spd = u.speed;      // "km/h" | "км/ч" | "km/t" | … | "mph"
@@ -359,7 +359,7 @@ export function ProBoard() {
               tip={(i) => {
                 const total = wind.rose.reduce((s, r) => s + r.freq, 0) || 1;
                 return {
-                  label: `${compass(i * 22.5)} · ${t("wind.from")}`,
+                  label: `${compass(i * 22.5, tag)} · ${t("wind.from")}`,
                   value: `${fmtSpeed(wind.rose[i].speed, units, tag)} ${spd}`,
                   sub: `${fmtNum(Math.round((wind.rose[i].freq / total) * 100), tag)} %`,
                   accent: windColor(wind.rose[i].speed),
@@ -438,7 +438,7 @@ export function ProBoard() {
           </div>
           <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs text-ink-dim hyphens-auto [overflow-wrap:break-word]">
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(visibility), tag)} {distLabel}</div>{t("pro.aviation.visibility")}</div>
-            <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(aviation.windSpeed, units, tag)} {compass(aviation.windDir)}</div>{t("pro.aviation.wind")}</div>
+            <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(aviation.windSpeed, units, tag)} {compass(aviation.windDir, tag)}</div>{t("pro.aviation.wind")}</div>
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(aviation.cloudCover, tag)}%</div>{t("pro.aviation.cloud")}</div>
           </div>
           {/* 12h visibility trend — the deterioration story pilots actually fly by
@@ -710,7 +710,7 @@ export function ProBoard() {
             </div>
             <div className="mt-4 grid grid-cols-2 gap-2 text-center text-xs text-ink-dim">
               <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(marine.wavePeriod), tag)} s</div>{t("pro.marine.period")}</div>
-              <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{compass(marine.waveDirection)}</div>{t("pro.marine.direction")}</div>
+              <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{compass(marine.waveDirection, tag)}</div>{t("pro.marine.direction")}</div>
             </div>
           </GlassCard>
         </motion.div>

@@ -211,7 +211,7 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
           <div className="metric-tile px-3.5 py-3">
             <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("wind")}</div>
             <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.wind10)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
-            <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windDir != null ? compass(cur.windDir) : "—"}</div>
+            <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windDir != null ? compass(cur.windDir, lang) : "—"}</div>
           </div>
         </div>
         {win && (

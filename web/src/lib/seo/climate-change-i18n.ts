@@ -12,9 +12,13 @@
 // prose + word order, never a number format.
 import type { SeoLang } from "@/lib/seo/i18n-seo";
 import { CLIMATE_CHANGE_LOCALES } from "@/lib/seo/climate-change-locales";
+import { frInterpolate } from "@/lib/seo/fr-liaison";
 
 /** Fill {tokens} in a template from a values map. Unknown tokens are left as-is. */
-export function fmt(template: string, vars: Record<string, string | number>): string {
+export function fmt(template: string, vars: Record<string, string | number>, lang?: string): string {
+  // French contracts the word in front of the slot with the name that lands in it — see
+  // fr-liaison. `lang` is optional only because the call sites predate it; pass it.
+  if (lang === "fr") return frInterpolate(template, vars);
   return template.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 }
 
@@ -166,7 +170,7 @@ export const EN_DICT: ClimateChangeDict = {
     veryHot: "Extreme-heat days", veryHotSub: "Days above 35 °C, per year",
     summerDays: "Summer days", summerDaysSub: "Days above 25 °C, per year",
     tropicalNights: "Tropical nights", tropicalNightsSub: "Nights above 20 °C, per year",
-    humidHeat: "Heat-stress days", humidHeatSub: "Above 30 °C with ≥ 60 % humidity, per year",
+    humidHeat: "Heat-stress days", humidHeatSub: "Above 30 °C with ≥ 60% humidity, per year",
     frostDays: "Frost days", frostDaysSub: "Nights below 0 °C, per year",
     iceDays: "Ice days", iceDaysSub: "Days below 0 °C, per year",
     annualRain: "Annual rainfall", annualRainSub: "Total per year",

@@ -1178,11 +1178,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Hôm nay các tấm pin mặt trời của tôi sẽ tạo ra bao nhiêu điện?",
-        "a": "Trang này hiển thị sản lượng dự kiến hôm nay theo kWh trên mỗi kWp công suất lắp đặt — con số \"sản lượng riêng\" tiêu chuẩn. Nhân nó với quy mô hệ của bạn (ví dụ mái 6 kWp) để ước tính số kWh của bạn. Nó được mô hình hóa từ bức xạ theo thời gian thực cho một hệ cố định định hướng tối ưu với tỷ lệ hiệu suất điển hình, nên hãy xem đó là một ước tính có cơ sở, không phải số đọc trên công tơ điện."
+        "a": "Trang này hiển thị sản lượng dự kiến hôm nay theo kWh trên mỗi kWp công suất lắp đặt — con số “sản lượng riêng” tiêu chuẩn. Nhân nó với quy mô hệ của bạn (ví dụ mái 6 kWp) để ước tính số kWh của bạn. Nó được mô hình hóa từ bức xạ theo thời gian thực cho một hệ cố định định hướng tối ưu với tỷ lệ hiệu suất điển hình, nên hãy xem đó là một ước tính có cơ sở, không phải số đọc trên công tơ điện."
       },
       {
         "q": "Chỉ số trời quang và tổn thất do mây là gì?",
-        "a": "Chỉ số trời quang so sánh bức xạ mặt trời thực tế với mức mà một bầu trời hoàn toàn quang đãng sẽ mang lại tại cùng thời điểm. \"Tổn thất do mây\" là mặt còn lại xét trong cả ngày: tỷ lệ phần trăm sản lượng tiềm năng mà mây lấy đi. Tổn thất do mây thấp nghĩa là một ngày nắng mạnh cho điện mặt trời."
+        "a": "Chỉ số trời quang so sánh bức xạ mặt trời thực tế với mức mà một bầu trời hoàn toàn quang đãng sẽ mang lại tại cùng thời điểm. “Tổn thất do mây” là mặt còn lại xét trong cả ngày: tỷ lệ phần trăm sản lượng tiềm năng mà mây lấy đi. Tổn thất do mây thấp nghĩa là một ngày nắng mạnh cho điện mặt trời."
       },
       {
         "q": "Thời điểm tốt nhất để dùng điện mặt trời hôm nay là khi nào?",

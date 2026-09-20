@@ -295,7 +295,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     feels,
     humidity: c.humidity,
     wind: c.windSpeed,
-    compass: compass(c.windDirection),
+    compass: compass(c.windDirection, lang),
     tMin: today ? today.tempMin : null,
     tMax: today ? today.tempMax : null,
     precipProb: today ? today.precipitationProbability : null,
@@ -309,7 +309,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     { label: t.facts.feelsLike, value: `${fmtNum(round(c.apparentTemperature), bcp)} °C`, metric: "temp", raw: c.apparentTemperature },
     { label: t.facts.humidity, value: `${fmtNum(round(c.humidity), bcp)}%`, metric: "humidity", raw: c.humidity },
     { label: t.facts.pressure, value: `${fmtNum(round(c.pressure), bcp)} hPa`, metric: "pressure", raw: c.pressure },
-    { label: t.facts.wind, value: `${fmtNum(round(c.windSpeed), bcp)} ${kmh} ${compass(c.windDirection)}`, metric: "wind", raw: c.windSpeed },
+    { label: t.facts.wind, value: `${fmtNum(round(c.windSpeed), bcp)} ${kmh} ${compass(c.windDirection, lang)}`, metric: "wind", raw: c.windSpeed },
     { label: t.facts.cloud, value: `${fmtNum(round(c.cloudCover), bcp)}%`, metric: "cloud", raw: c.cloudCover },
     { label: t.facts.uv, value: `${fmtNum(round(c.uvIndex), bcp)}`, metric: "uv", raw: c.uvIndex },
     { label: t.facts.visibility, value: c.visibility > 0 ? `${fmtNum(round(c.visibility / 1000), bcp)} km` : "—", ...(c.visibility > 0 ? { metric: "visibility" as const, raw: c.visibility / 1000 } : {}) },
@@ -812,7 +812,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     // Tomorrow's prevailing wind direction (at the windiest hour) + peak feels-like
     // — the daily payload carries neither, so both come from tomorrow's hourly slice.
     const tmWindiest = tmHours.length ? tmHours.reduce((w, h) => (h.windSpeed > w.windSpeed ? h : w)) : null;
-    const tmWindDir = tmWindiest && Number.isFinite(tmWindiest.windDirection) ? compass(tmWindiest.windDirection as number) : null;
+    const tmWindDir = tmWindiest && Number.isFinite(tmWindiest.windDirection) ? compass(tmWindiest.windDirection as number, lang) : null;
     const tmFeels = tmHours.length ? Math.max(...tmHours.map((h) => h.apparentTemperature)) : null;
 
     // A highlight tile: icon in a tile tinted with the metric's colour, a small label, the value
@@ -1065,7 +1065,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                       <td className="py-1.5 ps-3 text-start tnum text-ink-soft">{hLabel(h.time)}</td>
                       <td className="py-1.5 text-center tnum"><span className="font-semibold text-ink">{round(h.temperature)}°</span> <span className="text-ink-dim">({round(h.apparentTemperature)}°)</span></td>
                       <td className="py-1.5 text-center tnum text-ink-soft">{round(h.precipitationProbability)}%</td>
-                      <td className="py-1.5 pe-3 text-center tnum text-ink-soft">{round(h.windSpeed)}{Number.isFinite(h.windDirection) ? ` ${compass(h.windDirection as number)}` : ""}</td>
+                      <td className="py-1.5 pe-3 text-center tnum text-ink-soft">{round(h.windSpeed)}{Number.isFinite(h.windDirection) ? ` ${compass(h.windDirection as number, lang)}` : ""}</td>
                     </tr>
                   ))}
                 </tbody>

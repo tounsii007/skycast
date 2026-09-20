@@ -207,7 +207,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("hubWind", { height: `${data.hubHeightM} m` })}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.hubWindKmh)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
-              <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windDir != null ? compass(cur.windDir) : "—"} · {p("surface")} {n(cur.surfaceWindKmh)}</div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windDir != null ? compass(cur.windDir, lang) : "—"} · {p("surface")} {n(cur.surfaceWindKmh)}</div>
             </div>
           </HoverTip>
           <HoverTip className="block" ariaLabel={p("capacityFactor")} tip={{ label: p("capacityFactor"), value: pct(cur.capacityFactor), sub: p("capacityFactorNote"), accent: rating?.accent ?? ACCENTS.teal }}>
@@ -226,7 +226,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
           <div className="metric-tile px-3.5 py-3">
             <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("direction")}</div>
             <div className="tnum mt-1 text-2xl font-semibold text-ink">{cur.windDir != null ? `${n(cur.windDir)}°` : "—"}</div>
-            <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windDir != null ? compass(cur.windDir) : "—"}</div>
+            <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windDir != null ? compass(cur.windDir, lang) : "—"}</div>
           </div>
         </div>
       </section>
@@ -245,7 +245,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
                 <HoverTip
                   className="block"
                   ariaLabel={`${b.heightM} m · ${kmh(b.windKmh)}`}
-                  tip={{ label: `${b.heightM} m`, value: kmh(b.windKmh), sub: b.windDir != null ? `${p("direction")} ${compass(b.windDir)}${isHub ? ` · ${p("hubShort")}` : ""}` : undefined, accent }}
+                  tip={{ label: `${b.heightM} m`, value: kmh(b.windKmh), sub: b.windDir != null ? `${p("direction")} ${compass(b.windDir, lang)}${isHub ? ` · ${p("hubShort")}` : ""}` : undefined, accent }}
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-16 shrink-0 text-right text-[11px] font-semibold tabular-nums text-ink-soft">{b.heightM} m{isHub && <span className="ms-1 text-[10px] font-normal text-ink-dim">·{p("hubShort")}</span>}</div>
@@ -254,7 +254,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
                         <span className="tnum text-[11px] font-bold text-white/95 [text-shadow:0_1px_2px_rgba(0,0,0,0.4)]">{n(b.windKmh)}</span>
                       </div>
                     </div>
-                    <div className="w-20 shrink-0 text-[11px] tabular-nums text-ink-dim">{b.windDir != null ? compass(b.windDir) : "—"}</div>
+                    <div className="w-20 shrink-0 text-[11px] tabular-nums text-ink-dim">{b.windDir != null ? compass(b.windDir, lang) : "—"}</div>
                   </div>
                 </HoverTip>
               </li>
@@ -308,7 +308,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
               content: {
                 label: new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
                 value: pct(d.capacityFactorMean),
-                sub: `${p("meanWind")}: ${kmh(d.hubWindMeanKmh)}${d.windDirDominant != null ? ` ${compass(d.windDirDominant)}` : ""}`,
+                sub: `${p("meanWind")}: ${kmh(d.hubWindMeanKmh)}${d.windDirDominant != null ? ` ${compass(d.windDirDominant, lang)}` : ""}`,
                 accent: ACCENTS.teal,
               },
             }))}

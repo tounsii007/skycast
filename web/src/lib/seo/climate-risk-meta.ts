@@ -52,9 +52,9 @@ export async function climateRiskCityMetadata(city: City, lang: string): Promise
   // file was the one that did not. The country argument is what keeps Munich apart from a
   // same-named place elsewhere (see place-i18n's EXONYM_CC).
   const cityLabel = localizedCity(city.name, effLang, city.countryCode);
-  const title = clampTitle(fillCr(t.metaTitle, { city: cityLabel, country }), undefined, cityLabel);
+  const title = clampTitle(fillCr(t.metaTitle, { city: cityLabel, country }, effLang), undefined, cityLabel);
   // 246 characters live before this — Google shows ~160 and cuts the rest mid-word.
-  const description = clampMeta(fillCr(t.metaDesc, { city: cityLabel, country }));
+  const description = clampMeta(fillCr(t.metaDesc, { city: cityLabel, country }, effLang));
 
   const { brief, upstreamOk } = await getClimateRiskOutcomeCached(city.lat, city.lon);
   // Key the localized floor off the EFFECTIVE (rendered) language: a translated twin is a

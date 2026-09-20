@@ -7,6 +7,7 @@
 import { EXTRA_LOCALES } from "./hub-locales";
 import { HUB_FAQ_LOCALES } from "./hub-faq-locales";
 import { maybeClampTitle, entityOf } from "./title-clamp";
+import { frInterpolate } from "./fr-liaison";
 
 const BASE: Record<string, Record<string, string>> = {
   en: {
@@ -90,7 +91,7 @@ const BASE: Record<string, Record<string, string>> = {
     "bt.f2L": "Then rainfall",
     "bt.f2": "The month's average rainfall total makes up the remaining 40%: a dry month keeps its score, a monsoon month loses most of it. That is what separates two equally warm months in the tropics.",
     "bt.f3L": "Sorted into four bands",
-    "bt.f3": "Each month lands in ideal, good, fair or best-avoided, so a year is readable at a glance instead of as twelve numbers — and the ideal months are the ones we recommend.",
+    "bt.f3": "Each month lands in ideal, good, fair or off-season, so a year is readable at a glance instead of as twelve numbers — and the ideal months are the ones we recommend.",
     "bt.limits": "What the score does not include: crowds, prices, school holidays or local events, and — because monthly normals cannot capture them — humidity, wind and short-lived extremes. Treat it as the climate half of your planning, and check the live forecast before you book.",
     "bt.faqQ4": "Is the ideal window the same every year?",
     "bt.faqA4": "The recommendation moves only slowly, because it comes from a ten-year average rather than a single season. Individual years still differ — a wet June or an early heatwave is normal — so the live forecast is the one to check close to your trip.",
@@ -159,7 +160,7 @@ const BASE: Record<string, Record<string, string>> = {
     "dir.statCities": "Cities in the shortlist",
     "dir.statSearch": "Reachable by search",
     "dir.faqQ4": "Why is my town not listed here?",
-    "dir.faqA4": "Because this page shows only a shortlist per country. Type the name into the search box — nearly every populated place on earth has its own page, including villages of a few hundred people.",
+    "dir.faqA4": "Because this page shows only a shortlist per country. Type the name into the search box — nearly every populated place on Earth has its own page, including villages of a few hundred people.",
     "dir.faqQ5": "What if two places share a name?",
     "dir.faqA5": "Search results show the region and country next to each name, and every URL carries its country, so /weather/united-states/springfield and /weather/germany/springe never collide.",
     "home": "Home",
@@ -197,9 +198,9 @@ const BASE: Record<string, Record<string, string>> = {
     "beach.faqQ3": "Wie oft wird das Strandwetter aktualisiert?",
     "beach.faqA3": "Die Bedingungen aktualisieren sich laufend aus den neuesten Wetter- und Meeresmodell-Läufen (Open-Meteo & MET Norway), sodass Wassertemperatur, Wellen und UV die aktuelle Lage widerspiegeln, nicht saisonale Mittelwerte.",
     "ski.metaTitle": "Skiwetter – Schneebericht, Schneehöhe & Pisten-Vorhersage",
-    "ski.metaDesc": "Live-Skiwetter für die Top-Skigebiete der Welt: Schneehöhe, Neuschnee, Wind, Temperatur und Schneegrenze. Plane deinen Skiurlaub.",
+    "ski.metaDesc": "Live-Skiwetter für die Top-Skigebiete der Welt: Schneehöhe, Neuschnee, Wind, Temperatur und Schneefallgrenze. Plane deinen Skiurlaub.",
     "ski.h1": "Skigebiets-Wetter & Schneeberichte",
-    "ski.intro": "Live-Bergwetter für die besten Skigebiete der Welt – Schneehöhe, Neuschnee, Wind, Temperatur und Schneegrenze.",
+    "ski.intro": "Live-Bergwetter für die besten Skigebiete der Welt – Schneehöhe, Neuschnee, Wind, Temperatur und Schneefallgrenze.",
     "ski.crumb": "Skigebiete",
     "ski.nearby": "Skigebiete in deiner Nähe",
     "ski.search": "Skigebiete oder Länder suchen…",
@@ -207,15 +208,15 @@ const BASE: Record<string, Record<string, string>> = {
     "ski.countCountries": "{countries} Länder · {resorts} Skigebiete",
     "ski.faqTitle": "Häufige Fragen",
     "ski.faqQ1": "Welches Skigebiet hat gerade den besten Schnee?",
-    "ski.faqA1": "Jedes Skigebiet zeigt Live-Schneehöhe, Neuschnee, Wind und Temperatur – so vergleichst du die Top-Skigebiete der Welt auf einen Blick und öffnest jedes für die vollständige Bergvorhersage und die Schneegrenze.",
+    "ski.faqA1": "Jedes Skigebiet zeigt Live-Schneehöhe, Neuschnee, Wind und Temperatur – so vergleichst du die Top-Skigebiete der Welt auf einen Blick und öffnest jedes für die vollständige Bergvorhersage und die Schneefallgrenze.",
     "ski.faqQ2": "Welche Schnee-Informationen zeigen die Skigebiets-Seiten?",
-    "ski.faqA2": "Jede Skigebiets-Seite nennt Schneehöhe, jüngsten und vorhergesagten Neuschnee, Wind, Temperatur und die Höhe der Schneegrenze, sodass du Pisten- und Tiefschnee-Bedingungen schon vor der Anreise einschätzen kannst.",
+    "ski.faqA2": "Jede Skigebiets-Seite nennt Schneehöhe, jüngsten und vorhergesagten Neuschnee, Wind, Temperatur und die Höhe der Schneefallgrenze, sodass du Pisten- und Tiefschnee-Bedingungen schon vor der Anreise einschätzen kannst.",
     "ski.faqQ3": "Wie aktuell ist das Skiwetter?",
     "ski.faqA3": "Schnee- und Bergbedingungen aktualisieren sich laufend aus den neuesten Wettermodell-Läufen und spiegeln die aktuelle Lage wider, nicht langjährige Mittelwerte.",
     "ski.regionMetaTitle": "Skiwetter in {region} – Schneehöhe, Neuschnee & Pisten-Vorhersage",
-    "ski.regionMetaDesc": "Die besten Skigebiete in {region}: Live-Schneehöhe, Neuschnee, Wind, Temperatur und Schneegrenze. {count} Skigebiete.",
+    "ski.regionMetaDesc": "Die besten Skigebiete in {region}: Live-Schneehöhe, Neuschnee, Wind, Temperatur und Schneefallgrenze. {count} Skigebiete.",
     "ski.regionH1": "Skigebiete in {region}",
-    "ski.regionLead": "Die Top-Skigebiete in {region} – jedes mit Live-Schneehöhe, Neuschnee, Wind, Temperatur und Schneegrenze. {count} Skigebiete.",
+    "ski.regionLead": "Die Top-Skigebiete in {region} – jedes mit Live-Schneehöhe, Neuschnee, Wind, Temperatur und Schneefallgrenze. {count} Skigebiete.",
     "ski.regionExplore": "Skigebiete nach Region entdecken",
     "ski.neighborHubs": "Skigebiete in Nachbarländern",
     "ski.europeHubs": "Skigebiete in europäischen Ländern",
@@ -248,7 +249,7 @@ const BASE: Record<string, Record<string, string>> = {
     "bt.f3": "Jeder Monat landet in „ideal“, „gut“, „mittel“ oder „eher meiden“ – so ist ein ganzes Jahr auf einen Blick lesbar statt als zwölf Zahlen, und die idealen Monate sind unsere Empfehlung.",
     "bt.limits": "Was die Bewertung nicht enthält: Menschenmengen, Preise, Schulferien oder örtliche Veranstaltungen – und, weil Monatsmittel sie nicht abbilden können, Schwüle, Wind und kurzlebige Extreme. Sieh sie als die klimatische Hälfte deiner Planung und prüfe vor der Buchung die aktuelle Vorhersage.",
     "bt.faqQ4": "Ist das ideale Reisefenster jedes Jahr dasselbe?",
-    "bt.faqA4": "Die Empfehlung verschiebt sich nur langsam, denn sie beruht auf einem Zehnjahresmittel und nicht auf einer einzelnen Saison. Einzelne Jahre weichen trotzdem ab – ein verregneter Juni oder eine frühe Hitzewelle sind normal —, deshalb ist kurz vor der Reise die aktuelle Vorhersage maßgeblich.",
+    "bt.faqA4": "Die Empfehlung verschiebt sich nur langsam, denn sie beruht auf einem Zehnjahresmittel und nicht auf einer einzelnen Saison. Einzelne Jahre weichen trotzdem ab – ein verregneter Juni oder eine frühe Hitzewelle sind normal –, deshalb ist kurz vor der Reise die aktuelle Vorhersage maßgeblich.",
     "bt.faqQ5": "Warum schneidet ein heißes Reiseziel im Sommer manchmal schlecht ab?",
     "bt.faqA5": "Weil die Bewertung bei gut 20 bis 25 °C ihr Maximum hat und nicht bei größter Hitze. Ein Ort mit 38 °C Höchstwerten gilt als anstrengender als derselbe Ort bei 25 °C – deshalb empfehlen viele tropische Ziele und Wüstenregionen ihre Wintermonate.",
     "cmp.metaTitle": "Wetter vergleichen – zwei Städte nebeneinander, Monat für Monat",
@@ -397,7 +398,8 @@ export function hubStrings(lang: string) {
   const EN = T.en;
   return (key: string, vars?: Record<string, string | number>): string => {
     let s = M[key] ?? EN[key] ?? key;
-    if (vars) for (const k in vars) s = s.split(`{${k}}`).join(String(vars[k]));
+    if (vars && lang === "fr") s = frInterpolate(s, vars);
+    else if (vars) for (const k in vars) s = s.split(`{${k}}`).join(String(vars[k]));
     return maybeClampTitle(key, s, entityOf(vars));
   };
 }

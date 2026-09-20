@@ -3,6 +3,7 @@
 // the rest merge in from ski-locales.ts (generated).
 import { EXTRA_LOCALES } from "./ski-locales";
 import { maybeClampTitle, entityOf } from "./title-clamp";
+import { frInterpolate } from "./fr-liaison";
 
 export type SkiLang = string;
 
@@ -48,8 +49,8 @@ const BASE: Record<string, Record<string, string>> = {
     avNotOfficial: "not an official bulletin",
     avDisclaimerPost: ". Always check your local avalanche service (e.g. an EAWS member) before heading into the backcountry.",
     altTitle: "Conditions by altitude",
-    altSub: "Snow settles above the snow line; temperature falls ~6.5 °C per 1000 m of ascent.",
-    altFootnote: "*Summit is an estimate (base + ~1400 m of typical vertical); the base elevation is the forecast grid point.",
+    altSub: "Snow settles above the snow line; temperature falls ~6.5 °C per 1,000 m of ascent.",
+    altFootnote: "*Summit is an estimate (base + ~1,400 m of typical vertical); the base elevation is the forecast grid point.",
     altSummit: "Summit", altMid: "Mid-mountain", altBase: "Base", altSnow: "snow", altBare: "bare",
     altSnowLine: "Snow line {m} m", altAllSnow: "Snow line below base — all snow", altNoSnow: "Snow line above summit — bare",
     freshTitle: "Fresh snow — next 7 days",
@@ -73,7 +74,7 @@ const BASE: Record<string, Record<string, string>> = {
     faqA1: "{name} has a base of {base} cm — currently {cond}. Depth is what keeps the pistes covered through a thaw: roughly 30 cm carries a groomed run, while off-piste generally wants a metre or more to bury the rocks underneath.",
     faqA1none: "Snow-depth data is not available for {name} right now, so the rating comes from temperature, wind and recent snowfall instead — currently {cond}. The depth reading returns as soon as the model reports again for this altitude.",
     faqQ5: "When is the ski season at {name}?",
-    faqA5: "The main season at {name} usually runs from {from} to {to}, set by the resort's latitude and altitude rather than by a fixed date. The edges of that window depend on the year: a warm autumn pushes the opening back, and a cold spring holds the upper pistes open well past the point the base has gone.",
+    faqA5: "The main season at {name} usually runs from {from} to {to}, set by the resort's latitude and altitude rather than by a fixed date. The edges of that window depend on the year: a warm autumn pushes the opening back, and a cold spring holds the upper pistes open well past the point where the base has gone.",
   },
   de: {
     metaTitle: "Schneebericht & Skiwetter {name} – Schneehöhe & Neuschnee",
@@ -91,15 +92,15 @@ const BASE: Record<string, Record<string, string>> = {
     offSeason: "In {name} ist derzeit Nebensaison – kein Schnee auf den Pisten und warme Temperaturen. Schneehöhe und Neuschnee-Prognosen kehren in der Wintersaison zurück; die Live-Temperatur und der Wind unten bleiben ganzjährig korrekt.",
     snowDepth: "Schneehöhe",
     freshSnow7d: "Neuschnee (7 Tage)",
-    dayNightTemp: "Tag / Nacht Temp.",
-    snowLine: "Schneegrenze",
+    dayNightTemp: "Tag/Nacht-Temp.",
+    snowLine: "Schneefallgrenze",
     wind: "Wind",
     conditions: "Bedingungen",
     gustSuffix: "{n} Böen",
     tipDepth: "Aktuell am Boden liegender Schnee an der Talstation. Für eine gute Pistenauflage sind etwa 30 cm+ nötig; mehr bedeutet mehr offene Abfahrten und Tiefschnee.",
     tipFresh: "Gesamter Neuschnee, der für die kommende Woche erwartet wird. Große Mengen bedeuten Powder-Tage; die tägliche Aufteilung zeigt das Diagramm unten.",
     tipTemp: "Heutiger Höchst- und Tiefstwert auf Talhöhe. Temperaturen unter null halten den Schnee fest und trocken; über dem Gefrierpunkt wird er sulzig.",
-    tipSnowLine: "Die Höhe der Frostgrenze: darüber schneit es, darunter regnet es. Eine Schneegrenze unterhalb der Talstation bedeutet Schnee bis ganz unten.",
+    tipSnowLine: "Die Höhe der Nullgradgrenze: darüber fällt Schnee, darunter Regen. Liegt die Schneefallgrenze unter der Talstation, schneit es bis ganz ins Tal.",
     tipWind: "Wind an der Talstation und heutige Spitzenböe. Starker Wind schließt hohe Lifte und verfrachtet Schnee zu Triebschnee – ein wichtiger Lawinenfaktor.",
     avTitle: "Lawinengefahr",
     avEstimated: "geschätzt",
@@ -116,10 +117,10 @@ const BASE: Record<string, Record<string, string>> = {
     avNotOfficial: "kein offizieller Lagebericht",
     avDisclaimerPost: ". Prüfe vor Touren im Gelände immer deinen lokalen Lawinenwarndienst (z. B. ein EAWS-Mitglied).",
     altTitle: "Bedingungen nach Höhe",
-    altSub: "Schnee bleibt oberhalb der Schneegrenze liegen; die Temperatur sinkt um ~6,5 °C je 1000 m Anstieg.",
+    altSub: "Schnee bleibt oberhalb der Schneefallgrenze liegen; die Temperatur sinkt um ~6,5 °C je 1000 m Anstieg.",
     altFootnote: "*Der Gipfel ist eine Schätzung (Basis + ~1400 m typischer Höhenunterschied); die Basishöhe ist der Prognose-Gitterpunkt.",
     altSummit: "Gipfel", altMid: "Mittelstation", altBase: "Talstation", altSnow: "Schnee", altBare: "aper",
-    altSnowLine: "Schneegrenze {m} m", altAllSnow: "Schneegrenze unter der Basis – komplett Schnee", altNoSnow: "Schneegrenze über dem Gipfel – aper",
+    altSnowLine: "Schneefallgrenze {m} m", altAllSnow: "Schneefallgrenze unter der Talstation – durchgehend Schnee", altNoSnow: "Schneefallgrenze über dem Gipfel – aper",
     freshTitle: "Neuschnee – nächste 7 Tage",
     freshTotal: "{cm} cm gesamt",
     powderAlert: "Powder-Alarm – {cm} cm Neuschnee diese Woche erwartet",
@@ -133,9 +134,9 @@ const BASE: Record<string, Record<string, string>> = {
     faqQ1: "Wie viel Schnee liegt in {name}?",
     faqQ2: "Kommt Neuschnee nach {name}?",
     faqA2: "Für {name} sind in den nächsten sieben Tagen {fresh} cm Neuschnee vorhergesagt, bei Temperaturen zwischen {tempmin} °C und {tempmax} °C. Die Kälte zählt dabei so viel wie die Menge: Schnee, der um den Gefrierpunkt oder darunter fällt, bleibt locker und hält, während Schnee bei Plusgraden binnen eines Tages zusammensackt.",
-    faqQ3: "Wo liegt die Schneegrenze in {name}?",
-    faqA3: "Die Frostgrenze (Schneegrenze) in {name} liegt derzeit bei etwa {m} m – Schnee bleibt tendenziell oberhalb dieser Höhe liegen.",
-    faqA3none: "Für {name} liegen derzeit keine Schneegrenzen-Daten vor.",
+    faqQ3: "Wo liegt die Schneefallgrenze in {name}?",
+    faqA3: "Die Schneefallgrenze in {name} liegt derzeit bei etwa {m} m – Schnee bleibt tendenziell oberhalb dieser Höhe liegen.",
+    faqA3none: "Für {name} liegen derzeit keine Daten zur Schneefallgrenze vor.",
     faqQ4: "Sind die Bedingungen zum Skifahren an {name} gerade gut?",
     faqA4: "Das hängt von Neuschnee, Schneehöhe, Temperatur und Wind ab – alle oben zu sehen. Frischer Schnee bei Minusgraden und wenig Wind ist am besten. Prüfe vor der Abfahrt stets den offiziellen Schnee- und Lawinenbericht des Resorts.",
     faqA1: "{name} hat eine Schneehöhe von {base} cm, die Bedingungen gelten als {cond}. Die Höhe entscheidet, ob die Pisten ein Tauwetter überstehen: Rund 30 cm tragen eine präparierte Abfahrt, abseits der Piste sollten es eher ein Meter oder mehr sein, damit die Felsen darunter zugedeckt sind.",
@@ -158,6 +159,7 @@ export function skiStrings(lang: string) {
   const EN = T.en;
   return (key: string, vars?: Record<string, string | number>): string => {
     const tpl = M[key] ?? EN[key] ?? key;
-    return maybeClampTitle(key, vars ? sub(tpl, vars) : tpl, entityOf(vars));
+    const filled = !vars ? tpl : lang === "fr" ? frInterpolate(tpl, vars, false) : sub(tpl, vars);
+    return maybeClampTitle(key, filled, entityOf(vars));
   };
 }

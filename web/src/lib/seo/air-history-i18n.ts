@@ -5,6 +5,7 @@
 import type { PageLang } from "./i18n-seo";
 import { AIR_HISTORY_LOCALES } from "./air-history-locales";
 import { maybeClampTitle, entityOf } from "./title-clamp";
+import { frInterpolate } from "./fr-liaison";
 
 export type AirHistoryDict = Record<string, string>;
 type Dict = AirHistoryDict;
@@ -108,6 +109,8 @@ export function airHistoryLanguages(path: string, siteUrl: string): Record<strin
 /** Localised string with `{placeholder}` interpolation; English fallback for untranslated keys. */
 export function aht(lang: PageLang, key: string, vars?: Record<string, string | number>): string {
   const raw = TABLES[lang]?.[key] ?? EN[key] ?? key;
-  const out = vars ? raw.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : `{${k}}`)) : raw;
+  const out = !vars ? raw
+    : lang === "fr" ? frInterpolate(raw, vars)
+    : raw.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : `{${k}}`));
   return maybeClampTitle(key, out, entityOf(vars));
 }

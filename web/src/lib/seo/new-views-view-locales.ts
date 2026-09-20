@@ -2471,7 +2471,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "soaring": {
       "intro": {
-        "lead": "A vitorlázórepülés a felszálló levegőről szól. Ez a nézet leolvassa a konvektív határréteg magasságát – hogy milyen magasra vihetik a termikek egy vitorlázógépet vagy siklóernyőt, mielőtt a felhajtóerő megszűnik —, valamint azt, hogy mennyire instabil a levegő (CAPE és az emelt index), a gomolyfelhő-alapot, amely lezárja a hasznos sávot, és a szelet azokon a szinteken, ahol ténylegesen repül. Minden élőben számítódik az Open-Meteótól, világszerte. Három dolgot érdemes megnézni:",
+        "lead": "A vitorlázórepülés a felszálló levegőről szól. Ez a nézet leolvassa a konvektív határréteg magasságát – hogy milyen magasra vihetik a termikek egy vitorlázógépet vagy siklóernyőt, mielőtt a felhajtóerő megszűnik –, valamint azt, hogy mennyire instabil a levegő (CAPE és az emelt index), a gomolyfelhő-alapot, amely lezárja a hasznos sávot, és a szelet azokon a szinteken, ahol ténylegesen repül. Minden élőben számítódik az Open-Meteótól, világszerte. Három dolgot érdemes megnézni:",
         "groups": [
           {
             "label": "Termikcsúcs és erősség",
@@ -5609,7 +5609,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         "groups": [
           {
             "label": "0 °C高度と雪線",
-            "text": "0 °C高度の高さと、降水が雪に変わる高度：高所で雨か雪かを決める2つの数値と、今日の雪線がどこにあるかがわかります。"
+            "text": "0 °C高度と、降水が雪に変わる高度：高所で雨か雪かを決める2つの数値と、今日の雪線がどこにあるかがわかります。"
           },
           {
             "label": "高度別の状況",
@@ -5642,7 +5642,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         "groups": [
           {
             "label": "今、雨は降っている？",
-            "text": "現在の状態を明確に示し、現在の強度、弱い・並・強い、と降水強度をmm/hで表します。"
+            "text": "現在の状態を明確に示し、現在の強度（弱い・並・強い）と降水強度をmm/hで表します。"
           },
           {
             "label": "降り始めと止むタイミング",
@@ -5671,7 +5671,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "soaring": {
       "intro": {
-        "lead": "ソアリングは上昇する空気がすべてです。このビューは対流境界層高度、上昇風が消える前にグライダーやパラグライダーをどこまで運べるか、に加え、大気の不安定さ（CAPEと持ち上げ指数）、有効な帯に蓋をする積雲の雲底、そして実際に飛ぶ高度の風を読み取ります。すべてOpen-Meteoからリアルタイムで計算し、世界中に対応します。確認すべき3点：",
+        "lead": "ソアリングは上昇する空気がすべてです。このビューは対流境界層高度（上昇風が消える前にグライダーやパラグライダーをどこまで運べるか）に加え、大気の不安定さ（CAPEと持ち上げ指数）、有効な帯に蓋をする積雲の雲底、そして実際に飛ぶ高度の風を読み取ります。すべてOpen-Meteoからリアルタイムで計算し、世界中に対応します。確認すべき3点：",
         "groups": [
           {
             "label": "サーマル上限と強さ",

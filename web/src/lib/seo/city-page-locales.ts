@@ -23,6 +23,7 @@ import { climateZone, type ClimateZone } from "./city-climate-intro";
 import { BCP47, type PageLang } from "./i18n-seo";
 import { latinNumber } from "./latin-number";
 import { PROVENANCE_DATA, CLIMATE_INTRO_DATA } from "./city-page-locales-data";
+import { frInterpolate } from "./fr-liaison";
 
 // ── Quick-facts labels ───────────────────────────────────────────────────────────
 // ── Climate intro ────────────────────────────────────────────────────────────────
@@ -74,7 +75,10 @@ export interface ClimateIntroDict {
   coordFormat?: string;
 }
 
-function fill(tpl: string, vars: Record<string, string>): string {
+function fill(tpl: string, vars: Record<string, string>, lang?: PageLang): string {
+  // French contracts the word in front of the slot with the name that lands in it —
+  // "Le climat de {name}" has to come out "Le climat d'Amsterdam". See fr-liaison.
+  if (lang === "fr") return frInterpolate(tpl, vars, false);
   return tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 }
 const cap = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
@@ -106,7 +110,7 @@ const CLIMATE_INTRO = CLIMATE_INTRO_DATA;
 /** Localized E-E-A-T provenance sentence, or null if not translated yet. */
 export function provenanceText(lang: PageLang, city: string): string | null {
   const tpl = PROVENANCE[lang];
-  return tpl ? fill(tpl, { city }) : null;
+  return tpl ? fill(tpl, { city }, lang) : null;
 }
 
 /** Localized evergreen climate intro, or null if not translated yet. English is served
@@ -129,21 +133,21 @@ export function climateIntroLocalized(lang: PageLang, name: string, country: str
     winterMonths,
     coord: lon == null ? "" : formatCoord(lang, lat, lon, d),
   };
-  const opening = fill(d.openings[hash(name + country) % 4], vars);
+  const opening = fill(d.openings[hash(name + country) % 4], vars, lang);
   // Three INDEPENDENT pools, each seeded from a different hash of the place — the same design
   // the English builder uses (city-climate-intro.ts). Before this the localized surface had ONE
   // seasons clause and ONE closing, so 33 languages x every city in a climate band shared four
   // wordings between them; English had 81. Measured 21.08.2026 across 500 names.
   const seasonsPool = [d.seasons, ...(d.seasonsAlt ?? [])];
   const closingPool = [d.closing, ...(d.closingAlt ?? [])];
-  const seasons = fill(seasonsPool[hash(country + "|" + name) % seasonsPool.length], vars);
-  const closing = fill(closingPool[hash(name + "|" + Math.round(lat * 10)) % closingPool.length], vars);
+  const seasons = fill(seasonsPool[hash(country + "|" + name) % seasonsPool.length], vars, lang);
+  const closing = fill(closingPool[hash(name + "|" + Math.round(lat * 10)) % closingPool.length], vars, lang);
   // The geography sentence is the only per-CITY unique text in the paragraph (it names the exact
   // forecast coordinate), which is why English carries one and the localized twins did not. It is
   // skipped when the caller has no longitude, so an older call site degrades instead of breaking.
   const geoPool = lon == null || !d.geography ? [] : [...d.geography, ...(d.hemisphere ? [d.hemisphere[south ? 1 : 0]] : [])];
   const geography = geoPool.length
-    ? fill(geoPool[hash(`${name}|${Math.round(lat * 10)}|${Math.round(lon! * 10)}`) % geoPool.length], vars)
+    ? fill(geoPool[hash(`${name}|${Math.round(lat * 10)}|${Math.round(lon! * 10)}`) % geoPool.length], vars, lang)
     : "";
   // Script-appropriate joiners: Japanese & Chinese use full-width colon/period so the
   // three clauses don't read as machine output stitched with ASCII "." <-> ": "/". ". The
