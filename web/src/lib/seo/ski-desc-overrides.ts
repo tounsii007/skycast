@@ -1876,7 +1876,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}海拔1,560 米，是欧洲地势最高的城镇之一，就在帕森山脚下；山上魏斯弗卢约赫的积雪观测场自1936年起一直记录着雪层。经典的帕森下坡雪道从山背后一路滑进普雷蒂高，终点在屈布利斯。",
   },
   "kitzbuhel": {
-    en: "{name} sits at 762 m, low for a major Alpine resort, and its home mountain the Hahnenkamm, 1,712 m, carries the Streif, a World Cup downhill where the Mausefalle drops away at a gradient of up to 85 percent.",
+    en: "{name} sits at 762 m, low for a major Alpine resort, and its home mountain the Hahnenkamm, 1,712 m, carries the Streif, a World Cup downhill where the Mausefalle drops away at a gradient of up to 85%.",
     de: "{name} liegt auf 762 m und damit tief für ein großes Alpenziel; sein Hausberg, der Hahnenkamm mit 1.712 m, trägt die Streif, eine Weltcup-Abfahrt, deren Mausefalle mit bis zu 85 Prozent Gefälle wegbricht.",
     fr: "{name} n'est qu'à 762 m, une altitude basse pour une grande station alpine, et sa montagne emblématique, le Hahnenkamm, 1 712 m, porte la Streif, descente de Coupe du monde dont la Mausefalle plonge jusqu'à 85 % de pente.",
     es: "{name} se asienta a 762 m, una cota baja para un gran centro alpino, y su montaña emblemática, el Hahnenkamm, de 1712 m, alberga la Streif, un descenso de la Copa del Mundo donde la Mausefalle cae con una pendiente de hasta el 85 por ciento.",
@@ -2740,7 +2740,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}坐落在罗讷河谷上方海拔约 1,500 米的向阳台地上，正对瓦莱州的四千米级群峰，而顶部的普莱纳莫特冰川供给一条长长的下坡雪道，一路滑回台地。",
   },
   "mayrhofen": {
-    en: "{name} sits at 630 m at the point where four side valleys meet the Zillertal, so its skiing begins with a gondola rather than a slope; the Harakiri on the Penken is the steepest prepared piste in Austria at 78 percent.",
+    en: "{name} sits at 630 m at the point where four side valleys meet the Zillertal, so its skiing begins with a gondola rather than a slope; the Harakiri on the Penken is the steepest prepared piste in Austria at 78%.",
     de: "{name} liegt auf 630 m dort, wo vier Seitentäler auf das Zillertal treffen, und der Skitag beginnt deshalb mit einer Gondel statt mit einem Hang; die Harakiri am Penken ist mit 78 % die steilste präparierte Piste Österreichs.",
     fr: "{name} se tient à 630 m au point où quatre vallées latérales rejoignent le Zillertal, si bien que le ski y commence par une télécabine et non par une pente ; sur le Penken, la Harakiri est la piste damée la plus raide d'Autriche, avec 78 %.",
     es: "{name} está a 630 m en el punto donde cuatro valles laterales confluyen en el Zillertal, de modo que aquí el esquí empieza con una telecabina y no con una ladera; la Harakiri, en el Penken, es la pista preparada más empinada de Austria, con un 78 %.",

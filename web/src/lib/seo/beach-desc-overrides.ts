@@ -12,7 +12,7 @@ type DescMap = Record<string, string>;
 
 const OVERRIDES: Record<string, DescMap> = {
   "malcolms-road-beach": {
-    en: "{name} lies secluded on the west coast of Providenciales, prized for its clear water and snorkeling on the offshore reef.",
+    en: "{name} lies secluded on the west coast of Providenciales, prized for its clear water and snorkelling on the offshore reef.",
     de: "Abgeschieden an der Westküste von Providenciales gelegen, überzeugt {name} mit klarem Wasser und einem vorgelagerten Riff zum Schnorcheln.",
     fr: "{name} s'étend à l'écart sur la côte ouest de Providenciales, appréciée pour ses eaux claires et le snorkeling sur le récif au large.",
     es: "{name} se encuentra apartada en la costa oeste de Providenciales, apreciada por sus aguas cristalinas y el esnórquel en el arrecife cercano a la costa.",
@@ -1704,7 +1704,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}以其绵长的金色海滩和热闹的海滨长廊闻名，坐落在摩洛哥南部一片开阔的大西洋海湾之畔。",
   },
   "hurghada": {
-    en: "{name} is a Red Sea resort on Egypt's coast, renowned for its coral reefs and year-round diving and snorkeling.",
+    en: "{name} is a Red Sea resort on Egypt's coast, renowned for its coral reefs and year-round diving and snorkelling.",
     de: "Der Ferienort {name} an Ägyptens Küste am Roten Meer ist bekannt für seine Korallenriffe und ganzjähriges Tauchen und Schnorcheln.",
     fr: "{name} est une station de la mer Rouge sur la côte de l'Égypte, réputée pour ses récifs coralliens et sa plongée et son snorkeling toute l'année.",
     es: "{name} es un centro turístico del mar Rojo en la costa de Egipto, célebre por sus arrecifes de coral y su buceo y esnórquel durante todo el año.",
@@ -3756,7 +3756,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}以白沙海滩、温暖的海水和众多避风海湾著称，坐落在委内瑞拉加勒比海岸的近海。",
   },
   "roatan": {
-    en: "{name} is a Honduran island on the Mesoamerican Reef, renowned for world-class diving and snorkeling.",
+    en: "{name} is a Honduran island on the Mesoamerican Reef, renowned for world-class diving and snorkelling.",
     de: "{name} ist eine honduranische Insel am mesoamerikanischen Riff mit erstklassigen Tauch- und Schnorchelrevieren.",
     fr: "{name} est une île hondurienne du récif mésoaméricain, réputée pour sa plongée et son snorkeling de classe mondiale.",
     es: "{name} es una isla hondureña en el arrecife mesoamericano, célebre por su buceo y su snorkel de talla mundial.",
@@ -9516,7 +9516,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}坐落于哥伦比亚加勒比海岸，是一处国家公园，丛林覆盖的群山直落而下，直抵棕榈环绕的金色海湾。",
   },
   "jeffreys-bay": {
-    en: "On South Africa's Eastern Cape, {name} is a surfing pilgrimage site, home to Supertubes — one of the finest right-hand point breaks on earth.",
+    en: "On South Africa's Eastern Cape, {name} is a surfing pilgrimage site, home to Supertubes — one of the finest right-hand point breaks on Earth.",
     de: "Am Ostkap Südafrikas ist {name} ein Wallfahrtsort für Surfer – hier bricht sich in Supertubes einer der besten rechtshändigen Point-Breaks der Welt.",
     fr: "Dans la province du Cap-Oriental, en Afrique du Sud, {name} est un lieu de pèlerinage pour les surfeurs, patrie de Supertubes, l'un des plus beaux point breaks droitiers de la planète.",
     es: "En la provincia sudafricana del Cabo Oriental, {name} es un lugar de peregrinación para los surfistas, cuna de Supertubes, uno de los mejores point breaks de derecha del planeta.",
@@ -10020,7 +10020,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}位于德国北海岸，以辽阔的潮汐沙滩、桩基木屋和常年不息的海风闻名，是风筝冲浪与沙滩帆车的胜地。",
   },
   "coxs-bazar": {
-    en: "On the Bay of Bengal, {name} is renowned as one of the longest unbroken sand beaches on earth, running mile after mile down Bangladesh's south-east coast.",
+    en: "On the Bay of Bengal, {name} is renowned as one of the longest unbroken sand beaches on Earth, running mile after mile down Bangladesh's south-east coast.",
     de: "Am Golf von Bengalen gilt {name} als einer der längsten zusammenhängenden Sandstrände der Erde und zieht sich Kilometer um Kilometer die Südostküste Bangladeschs entlang.",
     fr: "Sur le golfe du Bengale, {name} est réputée pour l'une des plus longues plages de sable ininterrompues au monde, qui s'étire kilomètre après kilomètre le long de la côte sud-est du Bangladesh.",
     es: "En el golfo de Bengala, {name} es célebre por una de las playas de arena continuas más largas del planeta, que se extiende kilómetro tras kilómetro por la costa sureste de Bangladés.",
@@ -11676,7 +11676,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}坐落在瓦伦西亚与阿利坎特之间，以山顶城堡和蒙戈山地为背景，用绵长的海滩点缀着白色海岸。",
   },
   "skopelos": {
-    en: "Blanketed in pine forest, {name} is a Sporades island of pebble coves and clifftop chapels made famous by the film Mamma Mia!.",
+    en: "Blanketed in pine forest, {name} is a Sporades island of pebble coves and clifftop chapels made famous by the film 'Mamma Mia!'.",
     de: "In Pinienwald gehüllt, ist {name} eine Sporaden-Insel mit Kieselbuchten und Klippenkapellen, die der Film Mamma Mia! berühmt machte.",
     fr: "Enveloppée de forêts de pins, {name} est une île des Sporades aux criques de galets et aux chapelles perchées, rendue célèbre par le film Mamma Mia !.",
     es: "Cubierta de bosques de pinos, {name} es una isla de las Espóradas de calas de guijarros y capillas encaramadas, que hizo famosa la película Mamma Mia!.",
@@ -18408,7 +18408,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}坐落于塔斯马尼亚的菲欣纳国家公园，在粉色花岗岩峰峦之间勾勒出一弯无瑕的白沙新月。",
   },
   "gisborne": {
-    en: "On New Zealand's East Cape, {name} is among the first cities on earth to greet the sunrise, backing surf beaches with vineyards.",
+    en: "On New Zealand's East Cape, {name} is among the first cities on Earth to greet the sunrise, backing surf beaches with vineyards.",
     de: "Am East Cape Neuseelands gehört {name} zu den ersten Städten der Erde, die den Sonnenaufgang begrüßen, und säumt Surfstrände mit Weinbergen.",
     fr: "Sur l'East Cape néo-zélandais, {name} compte parmi les premières villes du monde à saluer le lever du soleil, adossant ses plages de surf à des vignobles.",
     es: "En el East Cape de Nueva Zelanda, {name} figura entre las primeras ciudades del mundo en recibir el amanecer, con playas de surf respaldadas por viñedos.",
