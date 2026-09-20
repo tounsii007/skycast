@@ -170,11 +170,17 @@ export function WeatherHero({
         className="relative flex min-h-[430px] flex-col justify-between gap-6 p-5 sm:min-h-[470px] sm:p-7 lg:min-h-[440px] xl:min-h-[500px]"
         style={{ color: surface.primaryText }}
       >
-        <div className="flex items-start justify-between gap-4">
+        {/* Unter 360 px stehen Ort und Zeit UNTEREINANDER. Nebeneinander nimmt die Zeitangabe
+            rund 100 der 280 nutzbaren Pixel, und der Ortsname bekommt den Rest: gemessen am
+            20.09.2026 bei 320 px brach "Marburg" dadurch zu "Marbur / g". Ein Ortsname, der
+            mitten im Wort umbricht, ist kein Platzproblem mehr, sondern sieht nach Fehler aus. */}
+        <div className="flex items-start justify-between gap-4 max-[359px]:flex-col max-[359px]:gap-1">
           <div className="min-w-0">
             <div className="flex items-center gap-2.5">
               {flag}
-              <HeadingTag className="min-w-0 text-[22px] font-semibold leading-tight tracking-tight text-balance hyphens-auto break-words sm:text-[26px] lg:text-[30px]">
+              {/* `hyphens-auto` statt `break-words`: der Browser trennt dann an den Fugen der
+                  Seitensprache ("Fried-richs-hafen") statt an einer beliebigen Stelle. */}
+              <HeadingTag className="min-w-0 text-[22px] font-semibold leading-tight tracking-tight text-balance hyphens-auto sm:text-[26px] lg:text-[30px]">
                 {place}
               </HeadingTag>
             </div>
@@ -186,7 +192,7 @@ export function WeatherHero({
           </div>
           {timeLabel && (
             <p
-              className="shrink-0 text-right text-[13px] leading-tight sm:text-sm"
+              className="shrink-0 text-right text-[13px] leading-tight max-[359px]:text-left sm:text-sm"
               style={{ color: surface.secondaryText }}
               suppressHydrationWarning
             >
@@ -272,14 +278,27 @@ export function WeatherHero({
                   className={`px-3.5 py-3${metrics.length % 2 === 1 && i === metrics.length - 1 ? " col-span-2" : ""}`}
                   style={{ background: surface.glassBackground }}
                 >
-                  <dt className="flex items-center gap-1.5 text-[11px] font-medium leading-tight" style={{ color: surface.secondaryText }}>
+                  {/* SYMBOL IN DER WERTZEILE, nicht in der Beschriftungszeile.
+                      Das ist kein Geschmack, sondern Platz: bei 320 px ist eine Kachel 123 px
+                      breit, abzueglich Polsterung bleiben 95 fuer den Inhalt. Steht das Symbol
+                      mit seinem Abstand in derselben Zeile wie die Beschriftung, bleiben davon
+                      75 — und "Luftfeuchtigkeit" braucht mehr.
+
+                      Auf die Silbentrennung ist dabei kein Verlass. Mit lang="de",
+                      hyphens:auto UND break-words am Element brach das Wort am 20.09.2026
+                      trotzdem zu "Luftfeuchtigk / eit": die Trennmuster sind nicht in jeder
+                      Browser-Auslieferung vorhanden, und wo sie fehlen, bricht der Browser
+                      stumm irgendwo. Volle Breite ist die Loesung, die nicht davon abhaengt. */}
+                  <dt className="text-[11px] font-medium leading-tight hyphens-auto break-words" style={{ color: surface.secondaryText }}>
+                    {m.label}
+                  </dt>
+                  <dd className="mt-1 flex items-center gap-1.5">
                     <span className="shrink-0" style={{ color: surface.accent }} aria-hidden>
                       {m.icon}
                     </span>
-                    <span className="min-w-0 [overflow-wrap:anywhere]">{m.label}</span>
-                  </dt>
-                  <dd className="tnum mt-1 text-[17px] font-semibold leading-tight sm:text-lg [overflow-wrap:anywhere]">
-                    {m.value}
+                    <span className="tnum text-[17px] font-semibold leading-tight sm:text-lg [overflow-wrap:anywhere]">
+                      {m.value}
+                    </span>
                   </dd>
                   {m.note && (
                     <dd className="mt-0.5 hidden text-[11px] leading-tight sm:block" style={{ color: surface.secondaryText }}>
