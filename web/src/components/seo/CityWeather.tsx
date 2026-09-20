@@ -59,6 +59,7 @@ import { HourlyForecast, type HourCell } from "@/components/weather/HourlyForeca
 import { TodayConditions, type TodayItem } from "@/components/weather/TodayConditions";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { WeatherAlerts } from "@/components/weather/WeatherAlerts";
+import { deriveAlerts } from "@/lib/alerts";
 import { WeatherRadarPreview } from "@/components/weather/WeatherRadarPreview";
 import { precipContext } from "@/lib/weather/precip-context";
 
@@ -430,6 +431,15 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
    * Die Heute-Karte (§27). Vier Werte, und das UV steht auch dann da, wenn es nichts zu tun
    * gibt — mit seinem Band daneben, siehe den Docblock von TodayConditions.
    */
+  /**
+   * Die abgeleiteten Wettermeldungen (§28), serverseitig gerechnet.
+   *
+   * `deriveAlerts` ist rein und braucht nur die Vorhersage, die Luftqualitaet und eine
+   * Nachschlagefunktion — alles drei liegt hier vor. Das Ergebnis sind reine Objekte, die
+   * eine Client-Komponente entgegennehmen darf.
+   */
+  const derivedAlerts = deriveAlerts(fc, air, (k) => tstr(lang, k));
+
   /** Ist Niederschlag hier gerade das Thema? Siehe lib/weather/precip-context. */
   const nass = precipContext(fc);
 
@@ -1332,8 +1342,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           ist die Art Flaeche, die dieses Haus sonst ausraeumt. */}
       <WeatherAlerts
         place={cityPlace}
-        forecast={fc}
-        t={(k) => tstr(lang, k)}
+        // SERVERSEITIG abgeleitet und als reine Objekte weitergereicht. Eine Funktion als
+        // Eigenschaft ginge hier nicht: React laesst keine Funktion von einer Server- an eine
+        // Client-Komponente, und der Versuch hat die ganze Seite geworfen. Nebenbei ist das
+        // die bessere Form — die abgeleiteten Meldungen stehen damit im ausgelieferten HTML
+        // statt erst nach der Hydration (§2).
+        initial={derivedAlerts}
         lang={lang}
         label={appS["sec.severe"]}
         tierLabels={{ info: appS["warn.advisory"], elevated: appS["warn.moderate"], severe: appS["warn.critical"] }}

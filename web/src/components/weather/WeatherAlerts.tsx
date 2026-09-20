@@ -9,33 +9,45 @@
  * Ortsseite ganz am Ende, in CityLiveCards.
  *
  * ZWEI QUELLEN, IN ZWEI SCHRITTEN. Die abgeleiteten Meldungen rechnet `deriveAlerts` aus der
- * Vorhersage, die ohnehin schon da ist — sie koennen also SOFORT stehen, auf der Ortsseite
- * sogar serverseitig gerendert (`initial`). Die amtlichen Warnungen brauchen einen Abruf; sie
- * kommen nach und werden ueber `mergeAlerts` eingemischt, das je Warnart genau einen Eintrag
- * stehen laesst (sonst stuende dieselbe Gewitterlage zweimal in der Karte — der Befund vom
- * 31.08.2026, siehe AlertsCard).
+ * Vorhersage, die ohnehin schon da ist — sie kommen fertig als `initial` herein und stehen
+ * damit SOFORT, auf der Ortsseite serverseitig gerendert. Die amtlichen Warnungen brauchen
+ * einen Abruf; sie kommen nach und werden ueber `mergeAlerts` eingemischt, das je Warnart
+ * genau einen Eintrag stehen laesst (sonst stuende dieselbe Gewitterlage zweimal in der Karte
+ * — der Befund vom 31.08.2026, siehe AlertsCard).
  *
- * Erst dann kann ein Eintrag ROT werden: `tierOf` deckelt jede abgeleitete Meldung bei Orange.
- * Die Reihenfolge ist also nicht nur schneller, sie ist auch richtig — was sofort steht, ist
- * das, was wir selbst gerechnet haben, und es gibt sich nicht als amtlich aus.
+ * KEINE FUNKTION ALS EIGENSCHAFT, und das ist hier kein Stilpunkt, sondern die Korrektur eines
+ * Fehlers, der die ganze Ortsseite geworfen hat. Die erste Fassung nahm ein `t: (key) => string`
+ * entgegen und rechnete `deriveAlerts` selbst. Auf der Ortsseite ist der Aufrufer aber eine
+ * SERVER-Komponente, und React sagt dazu:
+ *
+ *     Functions cannot be passed directly to Client Components unless you explicitly expose
+ *     it by marking it with "use server".
+ *
+ * Der Renderdurchlauf brach ab, die Fehlergrenze fing ihn auf — und die Seite antwortete
+ * trotzdem mit HTTP 200, weshalb eine Statuspruefung nichts davon sah. Jetzt kommt alles
+ * SERIALISIERBAR herein: fertige Meldungen, fertige Beschriftungen. Die amtlichen Warnungen
+ * bringt die Route bereits lokalisiert mit (sie bekommt `lang`), also braucht dieses Bauteil
+ * ueberhaupt keine Uebersetzungsfunktion.
  */
 import { useEffect, useMemo, useState } from "react";
-import { deriveAlerts, mergeAlerts, type WeatherAlert as AlertModel } from "@/lib/alerts";
+import { mergeAlerts, type WeatherAlert as AlertModel } from "@/lib/alerts";
 import { fetchOfficialWarnings } from "@/lib/warnings";
 import { useLocationGate } from "@/lib/location-gate";
 import { WeatherAlertBanner, type AlertBannerItem, type AlertTier } from "./WeatherAlertBanner";
-import type { Forecast, GeoPlace, UnitSystem, AirQuality } from "@/lib/types";
+import type { GeoPlace } from "@/lib/types";
 
 interface Props {
   place: GeoPlace;
-  forecast: Forecast | null;
-  air?: AirQuality | null;
-  units?: UnitSystem;
-  /** Lokalisierte Nachschlagefunktion — `t()` auf dem Client, `tstr(lang, …)` auf dem Server. */
-  t: (key: string) => string;
-  /** Die Sprache fuer den Warnungsabruf (die amtlichen Texte kommen lokalisiert). */
+  /**
+   * Die bereits abgeleiteten Meldungen — reine Objekte, keine Funktion.
+   *
+   * Die Ortsseite rechnet sie serverseitig (sie hat Vorhersage, Luftqualitaet und die volle
+   * Sprachtabelle), die Uebersicht in ihrem eigenen Client-Zubringer.
+   */
+  initial: AlertModel[];
+  /** Die Sprache fuer den Warnungsabruf — die amtlichen Texte kommen lokalisiert zurueck. */
   lang: string;
-  /** "Wetterwarnung" — die Ueberschrift. */
+  /** "Unwetter" — die Ueberschrift. */
   label: string;
   /** Je Stufe ein Wort. */
   tierLabels: Record<AlertTier, string>;
@@ -51,14 +63,14 @@ function toItems(alerts: AlertModel[]): AlertBannerItem[] {
     severity: a.severity,
     // `derived` ist im Modell optional; hier ist die Frage aber binaer, und die Vorgabe ist
     // die VORSICHTIGE: was sich nicht als amtlich ausweist, gilt als abgeleitet. Eine
-    // fehlende Angabe darf nie zu Rot fuehren.
+    // fehlende Angabe darf nie zu Rot fuehren (§18/§28, siehe tierOf).
     derived: a.derived ?? !a.source,
     source: a.source,
     icon: a.icon,
   }));
 }
 
-export function WeatherAlerts({ place, forecast, air, units = "metric", t, lang, label, tierLabels, moreHref, moreLabel }: Props) {
+export function WeatherAlerts({ place, initial, lang, label, tierLabels, moreHref, moreLabel }: Props) {
   const [official, setOfficial] = useState<AlertModel[]>([]);
   // Nie fuer den Platzhalterort abrufen — erst wenn der echte Ort feststeht.
   const deferred = useLocationGate(place.latitude, place.longitude);
@@ -66,7 +78,7 @@ export function WeatherAlerts({ place, forecast, air, units = "metric", t, lang,
   useEffect(() => {
     if (deferred) return;
     const ctrl = new AbortController();
-    // `true`: die abgeleiteten Meldungen rechnet dieses Bauteil selbst, das Backend braucht
+    // `true`: die abgeleiteten Meldungen bringt der Aufrufer schon mit, das Backend braucht
     // seinen Weg dafuer nicht zu gehen.
     fetchOfficialWarnings(place, lang, ctrl.signal, true)
       .then(setOfficial)
@@ -75,13 +87,7 @@ export function WeatherAlerts({ place, forecast, air, units = "metric", t, lang,
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [place.id, place.latitude, place.longitude, lang, deferred]);
 
-  // useMemo, weil deriveAlerts die ganze Stundenreihe mehrfach durchlaeuft (Gewitter, Regen,
-  // Boeen, Hitze, Kaelte, UV) und dieses Bauteil bei jedem Vorhersage-Tick neu rendert.
-  const items = useMemo(() => {
-    if (!forecast) return [];
-    return toItems(mergeAlerts(official, deriveAlerts(forecast, air, t, units)));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [forecast, official, air, units]);
+  const items = useMemo(() => toItems(mergeAlerts(official, initial)), [official, initial]);
 
   if (items.length === 0) return null;
 
@@ -91,8 +97,7 @@ export function WeatherAlerts({ place, forecast, air, units = "metric", t, lang,
         Die Ansage laeuft ueber einen EIGENEN, knappen Live-Bereich, nicht ueber den Kasten.
         Eine ganze Region als `aria-live` zu setzen heisst, bei jedem Neuzeichnen den ganzen
         Kasten vorgelesen zu bekommen — und die Vorhersagezahlen ticken staendig, waehrend
-        dieselbe Warnung steht. Der Text haengt deshalb an der Warnungs-SIGNATUR, nicht an der
-        Renderzahl. `assertive`, weil eine Unwetterwarnung unterbrechen darf.
+        dieselbe Warnung steht. `assertive`, weil eine Unwetterwarnung unterbrechen darf.
       */}
       <div className="sr-only" role="alert" aria-live="assertive">
         {`${label}: ${items[0].title}`}
