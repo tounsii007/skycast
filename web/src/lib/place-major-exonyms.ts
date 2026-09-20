@@ -260,7 +260,7 @@ export const MAJOR_EXONYMS: Record<string, string>[] = [
 
   /* ---- Middle East & North Africa: the audit's remaining gaps on rows MENA_EXONYMS
          already covers for ar (so only the other scripts are filled here) ---- */
-  { en: "Makkah", zh: "麦加", ja: "マッカ", ko: "메카", fa: "مکه", el: "Μέκκα", ru: "Мекка", uk: "Мекка", bg: "Мека" },
+  { en: "Makkah", zh: "麦加", ja: "メッカ", ko: "메카", fa: "مکه", el: "Μέκκα", ru: "Мекка", uk: "Мекка", bg: "Мека" },
   { en: "Erbil", zh: "埃尔比勒", ja: "アルビール", ko: "아르빌", fa: "اربیل", el: "Ερμπίλ", ru: "Эрбиль", uk: "Ербіль", bg: "Ербил" },
   { en: "Omdurman", zh: "恩图曼", ja: "オムドゥルマン", ko: "옴두르만", fa: "ام‌درمان", el: "Ομντουρμάν", ru: "Омдурман", uk: "Омдурман", bg: "Омдурман" },
   { en: "Al Mawşil al Jadīdah", zh: "新摩苏尔", ja: "新モスル", ko: "신모술", fa: "موصل جدید", el: "Νέα Μοσούλη", ru: "Эль-Мосул-эль-Джадида", uk: "Ель-Мосул-ель-Джадіда", bg: "Ел Мосул ел Джадида" },
