@@ -25,3 +25,4 @@ the commits/files that embody it.
 | [0005](0005-css-variable-design-system-dark-first.md) | CSS-variable design system, dark-first with a light theme | accepted |
 | [0006](0006-test-pyramid-vitest-owns-logic.md) | Test pyramid: vitest owns logic, Playwright proves the app | accepted |
 | [0007](0007-java-sole-data-tier.md) | The Java `api` is the sole, mandatory data tier (node-postgres removed) | accepted |
+| [0008](0008-weather-hero-and-location-images.md) | Der Wetter-Hero und die Ortsbilder | accepted |
