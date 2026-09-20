@@ -408,7 +408,7 @@ export const NEWS_EXTRA_2_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.dust.label": "Bụi Sahara trên châu Âu",
     "news.dust.lead": "Thành phố lớn nhiều bụi nhất châu Âu ngay lúc này là {city}, với {value} µg/m³ bụi sa mạc. Dưới đây là bảng xếp hạng bụi Sahara trực tiếp trên {count} thành phố châu Âu, cập nhật mỗi giờ.",
     "news.dust.explainTitle": "Bụi Sahara đến từ đâu",
-    "news.dust.explainBody": "Bụi Sahara là cát mịn bị cuốn lên cao trên bầu trời Bắc Phi rồi theo gió đưa về phía bắc, đôi khi khiến bầu trời trắng đục và để lại lớp màng trên xe cộ như một trận \"mưa máu\". Không chỉ gây bẩn, bụi dày còn làm tăng nồng độ hạt mịn và có thể kích ứng mắt, đường thở và phổi, nhất là với người bị hen suyễn hay dị ứng. Vào những ngày bụi nhiều, nhóm nhạy cảm nên hạn chế ra ngoài và rửa sạch bụi khỏi da cùng các bề mặt sau đó.",
+    "news.dust.explainBody": "Bụi Sahara là cát mịn bị cuốn lên cao trên bầu trời Bắc Phi rồi theo gió đưa về phía bắc, đôi khi khiến bầu trời trắng đục và để lại lớp màng trên xe cộ như một trận “mưa máu”. Không chỉ gây bẩn, bụi dày còn làm tăng nồng độ hạt mịn và có thể kích ứng mắt, đường thở và phổi, nhất là với người bị hen suyễn hay dị ứng. Vào những ngày bụi nhiều, nhóm nhạy cảm nên hạn chế ra ngoài và rửa sạch bụi khỏi da cùng các bề mặt sau đó.",
   },
   ar: {
     "news.aqi.metaTitle": "جودة الهواء في أوروبا — تصنيف مباشر لمؤشر AQI",

@@ -29,7 +29,7 @@
   "q2": "Milyen gyakran változik a(z) {topic}?",
   "a2": "A csúcs napi szám, amelyet az órás előrejelzési ciklus frissít, ahogy a modell felhőzete változik. Napról napra az évszakkal és a napmagassággal mozdul, így a rangsor sokkal nyugodtabb, mint a szél- vagy esőlisták.",
   "q3": "Honnan származik a(z) {topic} mögötti UV-index?",
-  "a3": "Az előrejelzési modellekből az Open-Meteón át, amelyek a napmagasságból, az ózonoszlopból és a modellezett felhőzetből vezetik le. A tengerszint feletti magasság érezhetően emeli – nagyjából egytizeddel ezer méterenként —, és ezért állnak a hegyi települések a tengerpartiak fölött azonos szélességen."
+  "a3": "Az előrejelzési modellekből az Open-Meteón át, amelyek a napmagasságból, az ózonoszlopból és a modellezett felhőzetből vezetik le. A tengerszint feletti magasság érezhetően emeli – nagyjából egytizeddel ezer méterenként –, és ezért állnak a hegyi települések a tengerpartiak fölött azonos szélességen."
  },
  "aqi": {
   "q1": "Mit mér a(z) {topic} rangsor?",
@@ -41,7 +41,7 @@
  },
  "pollen": {
   "q1": "Mit mér a(z) {topic} rangsor?",
-  "a1": "A levegő pollenkoncentrációját a CAMS pollenmodelljéből, a legmagasabbtól. Lefedi a szezon fő allergén taxonjait – nyírt és más fákat tavasszal, füveket kora nyáron, parlagfüvet és ürmöt későn —, így az élen álló város nemcsak mennyiségben változik, hanem abban is, melyik pollen teszi oda.",
+  "a1": "A levegő pollenkoncentrációját a CAMS pollenmodelljéből, a legmagasabbtól. Lefedi a szezon fő allergén taxonjait – nyírt és más fákat tavasszal, füveket kora nyáron, parlagfüvet és ürmöt későn –, így az élen álló város nemcsak mennyiségben változik, hanem abban is, melyik pollen teszi oda.",
   "q2": "Milyen gyakran változik a(z) {topic}?",
   "a2": "Óránként az előrejelzési ciklusban, bár alatta szezonális ritmus fut. Egy napon belül a száraz meleg délutánok enyhe szellővel hordják a legtöbbet; az eső egy óra alatt kimossa a levegőt, és több hellyel lejjebb vihet egy várost.",
   "q3": "Honnan származnak a(z) {topic} mögötti pollenadatok?",
@@ -117,11 +117,11 @@
   "q2": "Milyen gyakran változik a(z) {topic}?",
   "a2": "Óránként az előrejelzési ciklusban, de emlékezettel: mivel az eső óta eltelt napok belemennek a mutatóba, egy hetek óta száradó táj csendes napon is fent marad, és egyetlen nedves nap élesen lehúzza a mutatót.",
   "q3": "Honnan származnak a(z) {topic} mögötti bemenetek?",
-  "a3": "Mind a négy az előrejelzési modellekből jön az Open-Meteón át, és a mutatóvá itt állnak össze, nem feljebb a láncban. A sávok rögzítettek – 20 mérsékelt, 40 magas, 60 nagyon magas, 80 szélsőséges —, így egy érték két ország között összehasonlítható, amit egy nemzeti tűzindex nem tesz lehetővé."
+  "a3": "Mind a négy az előrejelzési modellekből jön az Open-Meteón át, és a mutatóvá itt állnak össze, nem feljebb a láncban. A sávok rögzítettek – 20 mérsékelt, 40 magas, 60 nagyon magas, 80 szélsőséges –, így egy érték két ország között összehasonlítható, amit egy nemzeti tűzindex nem tesz lehetővé."
  },
  "drought": {
   "q1": "Mit mér a(z) {topic} rangsor?",
-  "a1": "Az utolsó számottevő eső óta eltelt napok számát – legalább egy milliméter —, mostantól visszaszámolva és a leghosszabbtól rendezve. Egy szitálás, amely megnedvesíti a járdát, nem nullázza a számlálót, mert a gyökérzónát az sem éri el.",
+  "a1": "Az utolsó számottevő eső óta eltelt napok számát – legalább egy milliméter –, mostantól visszaszámolva és a leghosszabbtól rendezve. Egy szitálás, amely megnedvesíti a járdát, nem nullázza a számlálót, mert a gyökérzónát az sem éri el.",
   "q2": "Milyen gyakran változik a(z) {topic}?",
   "a2": "Óránként, jóllehet egy szárazságrangsor természeténél fogva lassú: egy város naponta egyet lép fölfelé rajta, és egyetlen délután alatt hagyja el. A sorrend ezért gyakran hetekig tart, aztán hirtelen átrendeződik, amikor végre átvonul egy front.",
   "q3": "Honnan származik a(z) {topic} mögötti csapadéktörténet?",
@@ -149,6 +149,6 @@
   "q2": "Milyen gyakran változik a(z) {topic}?",
   "a2": "Óránként, és a köd ebben szokatlanul hirtelen: egy folyóvölgy napnyugta után egy órán belül derültből 100 méterre válthat, és a délelőtt közepén ugyanolyan gyorsan fel is szállhat. Egy 08:00-kor és egy 11:00-kor olvasott rangsornak alig lehet közös városa.",
   "q3": "Honnan származik a(z) {topic} mögötti látótávolság?",
-  "a3": "Az előrejelzési modellek látótávolság-mezőjéből az Open-Meteón át, minden város saját koordinátáin. A köd erősen helyi – egy völgytalp lehet 50 méteren, miközben a fölötte lévő lejtő derült —, így egy modellezett rácsérték a környékre ad támpontot, és nem repülőtéri leolvasás."
+  "a3": "Az előrejelzési modellek látótávolság-mezőjéből az Open-Meteón át, minden város saját koordinátáin. A köd erősen helyi – egy völgytalp lehet 50 méteren, miközben a fölötte lévő lejtő derült –, így egy modellezett rácsérték a környékre ad támpontot, és nem repülőtéri leolvasás."
  }
 }

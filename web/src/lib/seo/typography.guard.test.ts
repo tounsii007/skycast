@@ -240,6 +240,23 @@ describe("localisation typography", () => {
     expect(bad.slice(0, 12).join("\n")).toBe("");
   });
 
+  it("closes a parenthetical break with the dash the language opened it with", () => {
+    // Die Regel darueber sucht " — " mit Leerzeichen auf BEIDEN Seiten. Der haeufigste
+    // Rest-Befund sieht anders aus: der Einschub wird mit „ – " geoeffnet und mit „ —, "
+    // geschlossen — Geviertstrich direkt vor dem Komma, also ohne Leerzeichen danach. Elf
+    // Stellen standen so im deutschen Korpus (i18n-extra, view-seo, hub-i18n, drei
+    // Stadtportraets …), und keine davon hat die Regel oben je gesehen.
+    const bad: string[] = [];
+    for (const p of FILES) {
+      for (const [lang, text] of segments(p, readFileSync(p, "utf8"))) {
+        if (!EN_DASH.has(lang)) continue;
+        const m = /\s—[,.;:!?)]/u.exec(text);
+        if (m) bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")} wants "–": …${text.slice(Math.max(0, m.index - 40), m.index + 20).replace(/\s+/g, " ")}…`);
+      }
+    }
+    expect(bad.slice(0, 12).join("\n")).toBe("");
+  });
+
   it("uses the quotation marks of the language, not of the source it was drafted from", () => {
     const bad: string[] = [];
     for (const p of FILES) {
@@ -271,7 +288,19 @@ describe("localisation typography", () => {
     const bad: string[] = [];
     for (const p of FILES) {
       for (const [lang, text] of segments(p, readFileSync(p, "utf8"), false)) {
-        for (const m of text.matchAll(/„[^“”"\n]{1,60}\\"/gu))
+        // Der ESCAPE `\"` ist nur die eine Haelfte des Befundes. In einem TEMPLATE-Literal
+        // (Backtick) steht die Schreibmaschinen-Anfuehrung ROH mitten im Satz, und dieselbe
+        // Regel lief daran vorbei: „Blutregen" und „gefuehlt" standen so in
+        // news-topics-locales.ts, bis das hier im September 2026 gemessen wurde.
+        for (const m of text.matchAll(/„[^“”"\n]{1,60}(?:\\")/gu))
+          bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")} wants ${QUOTE[lang] ?? "its own pair"}: ${m[0]}`);
+        // …und das GANZ gerade Paar, das gar nicht erst mit „ anfaengt. In event-copy/de.ts
+        // standen \"Staedtlein aus Holz und Tuch\" und \"Koelle Alaaf\" so im Fliesstext.
+        // Englisch ist ausgenommen: dort ist das gerade Paar die Hausform (39 Stueck).
+        if (lang !== "en" && QUOTE[lang])
+          for (const m of text.matchAll(/\\"[^"\n]{1,60}\\"/gu))
+            bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")} wants ${QUOTE[lang]}: ${m[0].slice(0, 44)}`);
+        for (const m of text.matchAll(/„[^“”"\n]{1,60}"/gu))
           bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")} wants ${QUOTE[lang] ?? "its own pair"}: ${m[0]}`);
       }
     }
@@ -512,7 +541,11 @@ describe("localisation typography", () => {
       }
     }
     expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
-  });
+    // Eigene Frist: Diese Regel laeuft mit einem Zeichen-Regex ueber JEDE Datei und ist die
+    // teuerste im Waechter — auf einem unbelasteten Rechner 5 s, neben anderen Testdateien
+    // ueber 20 s. Mit der Standardfrist faellt sie dann aus Zeitgruenden und nicht wegen
+    // eines Befundes, was schlimmer ist als eine langsame Regel.
+  }, 120_000);
   it("keeps the Turkish apostrophe between a proper noun and its case ending", () => {
     // Turkish writes "Avrupa'nın", "ABD'de", "La Paz'ın" — but NOT before a derivational
     // suffix ("Faslı" = Moroccan, correctly bare). No word list can decide that, and two

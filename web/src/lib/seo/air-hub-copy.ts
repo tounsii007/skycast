@@ -53,7 +53,7 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     sentAqi: "Die Luft in {city} heute: {band} – US AQI {aqi}, Europäischer AQI {eu} ({euBand}).",
     sentAqiHere: "Die Luft hier heute: {band} – US AQI {aqi}, Europäischer AQI {eu} ({euBand}).",
     sentDominant: "Die größte Belastung geht von {pollutant} aus, mit {value} µg/m³ ({level}).",
-    sentPm: "Feinstaub liegt bei {pm25} µg/m³ PM2.5 und {pm10} µg/m³ PM10 – {verdict}.",
+    sentPm: "Feinstaub liegt bei {pm25} µg/m³ PM2,5 und {pm10} µg/m³ PM10 – {verdict}.",
     pmWho: "unter dem WHO-Jahresrichtwert von 5 µg/m³",
     pmEu: "zwischen dem WHO-Jahresrichtwert von 5 µg/m³ und dem EU-Grenzwert von 25",
     pmOver: "über dem EU-Grenzwert von 25 µg/m³",

@@ -97,7 +97,7 @@ const BASE: Record<string, Record<string, string>> = {
     noMarineNote: "Wassertemperatur- und Wellendaten decken Küstenpunkte ab; manche Orte haben kein Meeresgitter – der Score nutzt dann die Lufttemperatur als Näherung.",
     tideTitle: "Wassertemperatur & Gezeiten – nächste 24 h",
     hourly: "stündlich",
-    tideTip: "Die Gezeiten sind das Steigen und Fallen des Meeresspiegels durch die Anziehungskraft des Mondes. Grüne Punkte sind Hochwasser (am tiefsten), gelbe Niedrigwasser – praktisch zum Schwimmen, Schnorcheln und für Felsenbecken.",
+    tideTip: "Die Gezeiten sind das Steigen und Fallen des Meeresspiegels durch die Anziehungskraft des Mondes. Grüne Punkte sind Hochwasser (größte Wassertiefe), gelbe Niedrigwasser – praktisch zum Schwimmen, Schnorcheln und für Gezeitentümpel.",
     tideNoteHigh: "Grüne Punkte markieren Hochwasser, gelbe Niedrigwasser.",
     tideNoteNone: "Kein Gezeitenmodell an dieser Küste – nur Wassertemperatur-Kurve.",
     sunTitle: "Sonne & beste Strandzeiten",

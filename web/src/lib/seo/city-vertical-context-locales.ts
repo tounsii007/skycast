@@ -161,7 +161,7 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
     mountain: [
       "{city} liegt bei {lat}, wo ein Sommertag {maxDay} Stunden Licht für einen frühen Aufbruch bietet und ein Wintertag {minDay} Stunden – die Planungsgröße, die noch über jeder Nullgradgrenze steht.",
       "Bei {lat} erreicht die Mittagssonne {maxElev}°, was einen sonnenzugewandten Hang weit stärker erwärmt, als die Lufttemperatur vermuten lässt; das Tageslicht reicht im Jahresverlauf von {minDay} bis {maxDay} Stunden.",
-      "Die Kühlung besorgt die Höhe – rund 6,5 °C je 1.000 m —, die Planung aber die Tageslänge: {maxDay} Stunden über {city} zur Sommersonnenwende, {minDay} zur Wintersonnenwende.",
+      "Die Kühlung besorgt die Höhe – rund 6,5 °C je 1.000 m –, die Planung aber die Tageslänge: {maxDay} Stunden über {city} zur Sommersonnenwende, {minDay} zur Wintersonnenwende.",
     ],
     soaring: [
       "Der Motor der Thermik ist die Sonne: Bei {lat} steigt die Mittagssonne über {city} zur Sonnenwende im {solsticeMonth} auf {maxElev}°, und der Tag dauert {maxDay} Stunden – das ist die Obergrenze dafür, wie viel Wärme ein Thermiktag hier überhaupt bekommen kann.",
@@ -186,7 +186,7 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
     ],
     longrange: [
       "Bei {lat} schwankt die Tageslänge im Jahresverlauf um {swing} Stunden, und in einem Fenster von 35 Tagen misst jedes Langfristsignal diese jahreszeitliche Drift immer mit.",
-      "{city} liegt bei {lat}. Eine Vorhersage über 35 Tage setzt dort auf einem jahreszeitlichen Gang auf – {maxDay} Stunden Tageslicht zur Sommersonnenwende, {minDay} zur Wintersonnenwende —, den die Modelle exakt kennen.",
+      "{city} liegt bei {lat}. Eine Vorhersage über 35 Tage setzt dort auf einem jahreszeitlichen Gang auf – {maxDay} Stunden Tageslicht zur Sommersonnenwende, {minDay} zur Wintersonnenwende –, den die Modelle exakt kennen.",
       "Je weiter eine Prognose reicht, desto mehr von ihr ist Jahreszeit und nicht Wetter: In {city} bewegt sich die Tageslänge zwischen {minDay} und {maxDay} Stunden, und diese Kurve ist der Teil, den niemand vorhersagen muss.",
       "Die Tageslänge in {city} ist mit rund {maxDay} Stunden nahezu konstant. Damit fällt der jahreszeitliche Gang, den eine Langfristprognose vor allem misst, hier kaum ins Gewicht – was sich in diesen Breiten bewegt, ist der Regen.",
     ],
@@ -2980,13 +2980,13 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "{city} elég közel fekszik az Egyenlítőhöz ahhoz, hogy a nappal hossza alig változzon: egész évben {maxDay} óra körül marad. A hónap megválasztása itt az eső és a páratartalom kérdése, nem a nappali fényé.",
     ],
     flood: [
-      "{city} fölött az uralkodó rendszer {belt}. Hogy egy folyó itt mennyi vizet visz, azt elsősorban ez a rendszer szabja meg – a csapadékrezsim, amely a folyót táplálja —, és csak azután az elmúlt néhány nap időjárása.",
+      "{city} fölött az uralkodó rendszer {belt}. Hogy egy folyó itt mennyi vizet visz, azt elsősorban ez a rendszer szabja meg – a csapadékrezsim, amely a folyót táplálja –, és csak azután az elmúlt néhány nap időjárása.",
       "{lat} szélességen az uralkodó cirkuláció {belt}; a fenti vízhozamadatok egy olyan folyó e heti leolvasatát adják, amelyet ez a mintázat táplál.",
       "{city} vízállása lassú válasz egy gyors kérdésre: {belt} – az az öv, amelybe a szélességi foka helyezi – dönti el, hogyan érkezik meg a víz egy éven át.",
     ],
     longrange: [
       "{lat} szélességen a nappali fény hossza az év során {swing} órát ingadozik, és egy 35 napos ablakban ez az évszakos sodródás is része annak, amit bármilyen hosszú távú jelzés mér.",
-      "{city} a(z) {lat} szélességen fekszik. Egy 35 napos kitekintés ott évszakos menetre ül rá – nyár derekán {maxDay} óra nappali fény, tél derekán {minDay} óra —, és ezt a menetet a modellek pontosan ismerik.",
+      "{city} a(z) {lat} szélességen fekszik. Egy 35 napos kitekintés ott évszakos menetre ül rá – nyár derekán {maxDay} óra nappali fény, tél derekán {minDay} óra –, és ezt a menetet a modellek pontosan ismerik.",
       "Minél távolabbra nyúlik egy előrejelzés, annál inkább évszak és annál kevésbé időjárás: {city} nappali fénye {minDay} és {maxDay} óra között mozog, és éppen ez a görbe az a rész, amelyet senkinek sem kell megjósolnia.",
       "A nappal hossza {city} esetében jóformán állandó, nagyjából {maxDay} óra, így alig van itt évszakos menet – márpedig egy hosszú távú kitekintés jórészt éppen azt méri. Ezen a szélességen az eső az, ami mozog.",
     ],

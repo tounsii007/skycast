@@ -2471,7 +2471,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "soaring": {
       "intro": {
-        "lead": "A vitorlázórepülés a felszálló levegőről szól. Ez a nézet leolvassa a konvektív határréteg magasságát – hogy milyen magasra vihetik a termikek egy vitorlázógépet vagy siklóernyőt, mielőtt a felhajtóerő megszűnik —, valamint azt, hogy mennyire instabil a levegő (CAPE és az emelt index), a gomolyfelhő-alapot, amely lezárja a hasznos sávot, és a szelet azokon a szinteken, ahol ténylegesen repül. Minden élőben számítódik az Open-Meteótól, világszerte. Három dolgot érdemes megnézni:",
+        "lead": "A vitorlázórepülés a felszálló levegőről szól. Ez a nézet leolvassa a konvektív határréteg magasságát – hogy milyen magasra vihetik a termikek egy vitorlázógépet vagy siklóernyőt, mielőtt a felhajtóerő megszűnik –, valamint azt, hogy mennyire instabil a levegő (CAPE és az emelt index), a gomolyfelhő-alapot, amely lezárja a hasznos sávot, és a szelet azokon a szinteken, ahol ténylegesen repül. Minden élőben számítódik az Open-Meteótól, világszerte. Három dolgot érdemes megnézni:",
         "groups": [
           {
             "label": "Termikcsúcs és erősség",
