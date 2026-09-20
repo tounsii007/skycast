@@ -1392,7 +1392,7 @@ export const CLIMATE_CITY_LOCALES: Partial<Record<PageLang, Record<string, strin
     "climate.city.crumb": `気候`,
     "climate.city.h1": `{country}・{city}の気候`,
     "climate.city.summary": `{country}・{city}の気候：最も暖かい月は{warmMonth}（平均{warmT} °C）、最も涼しい月は{coolMonth}（平均{coolT} °C）です。{anomaly}以下の月別平年値と観測史上の記録は、{baseline}のERA5再解析データから算出しています。`,
-    "climate.city.anomaly": `{year}はこれまで{baseline}の平年値を{val} °C{dir}で推移しています。`,
+    "climate.city.anomaly": `{year}年はこれまで{baseline}の平年値を{val} °C{dir}で推移しています。`,
     "climate.city.above": `上回る形`,
     "climate.city.below": `下回る形`,
     "climate.city.precipHeading": `降水量（平年比）`,

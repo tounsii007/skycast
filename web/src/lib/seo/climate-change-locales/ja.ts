@@ -68,7 +68,7 @@ export const ja: ClimateChangeDict = {
     modelRangeLine: "モデル範囲 {low} °C〜{high} °C · {models}モデル中{pct}%が一致 · {category}な昇温",
     whatChanges: "{city}で変わること",
     trajectoryTitle: "年間気温、1991 → 2050",
-    trajectoryNote: "破線は{city}の1991–2020年の基準平均（{baseline} °C）と2031–2050年の予測平均（{future} °C）を示し、その差の{delta} °Cがこのページの主題です。比較を基準期間対将来のクリーンな対比とするため、2021–2030年の10年間は省いています。",
+    trajectoryNote: "破線は{city}の1991–2020年の基準平均（{baseline} °C）と2031–2050年の予測平均（{future} °C）を示し、その差の{delta} °Cがこのページの主題です。基準期間と将来を明確に対比できるようにするため、2021–2030年の10年間は省いています。",
     seasonTitle: "最も昇温する季節",
     faq: [
       { q: "{city}は2050年までに暑くなりますか？", a: "はい。2031–2050年までに、{city}の年平均気温は1991–2020年の基準期間と比べて約{delta} °C上昇すると予測されます（モデル範囲{low}〜{high} °C）。{models}個のモデルによる気候アンサンブルに基づき、{category}な昇温です。" },

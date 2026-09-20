@@ -3694,7 +3694,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "ceilingUnlimited": `無制限`,
     "factVisibilityNone": `報告なし`,
     "gustsNone": `平均風以上なし`,
-    "visibilityNoneNote": `この空港の計算には視程が含まれていません。飛行カテゴリーはここでは雲底高度だけに基づいています。`,
+    "visibilityNoneNote": `この空港の計算には視程が含まれていません。飛行カテゴリはここでは雲底高度だけに基づいています。`,
     "estimateNote": `飛行カテゴリはモデルの気温、露点、雲量、視程から推定したもので、公式のMETAR/TAFではありません。`,
     "nearbyAirports": `近隣の空港`,
     "weatherNear": `{airport}空港周辺の天気`,

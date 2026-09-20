@@ -230,7 +230,9 @@ describe("CommandSearch overlay", () => {
     expect(screen.getByRole("status")).toHaveTextContent("");
 
     await screen.findByText("Berlin");
-    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("1 places found"));
+    // ONE result reads "1 place found": search.resultCount is an ICU plural and the call
+    // site fills it through icuFormat(), so the live region no longer announces "1 places".
+    await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("1 place found"));
   });
 
   it("gives the search field a real accessible name and input hygiene (U9)", () => {

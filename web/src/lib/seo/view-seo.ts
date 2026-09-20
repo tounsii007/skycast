@@ -72,8 +72,8 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
     },
     faq: {
       en: [
-        { q: "How much electricity will my solar panels produce today?", a: "The page shows today's expected yield as kWh per kWp of installed capacity — the standard \"specific yield\" figure. Multiply it by your array size (e.g. a 6 kWp roof) to estimate your kWh. It is modelled from live irradiance for an optimally-oriented fixed array at a typical performance ratio, so treat it as a well-grounded estimate, not a meter reading." },
-        { q: "What is the clear-sky index and cloud loss?", a: "The clear-sky index compares the actual solar irradiance with what a completely clear sky would deliver at the same moment. \"Cloud loss\" is the flip side over the day: the percentage of potential yield the clouds are removing. A low cloud loss means a strong solar day." },
+        { q: "How much electricity will my solar panels produce today?", a: "The page shows today's expected yield as kWh per kWp of installed capacity — the standard “specific yield” figure. Multiply it by your array size (e.g. a 6 kWp roof) to estimate your kWh. It is modelled from live irradiance for an optimally oriented fixed array at a typical performance ratio, so treat it as a well-grounded estimate, not a meter reading." },
+        { q: "What is the clear-sky index and cloud loss?", a: "The clear-sky index compares the actual solar irradiance with what a completely clear sky would deliver at the same moment. “Cloud loss” is the flip side over the day: the percentage of potential yield the clouds are removing. A low cloud loss means a strong solar day." },
         { q: "When is the best time to use solar power today?", a: "The best-window figure highlights the contiguous hours of peak output — the stretch to run an EV charger, dishwasher, washing machine or hot-water heater directly off your panels and maximise self-consumption instead of drawing from the grid." },
         { q: "Where does the solar data come from?", a: "Irradiance and the PV estimates are computed from numerical weather models via Open-Meteo, worldwide. Where satellite coverage exists (Europe, Africa, Asia and Oceania) an observed EUMETSAT/JMA irradiance nowcast is layered on for an observed-versus-forecast read; North America currently has no satellite radiation coverage, so it uses the forecast models only." },
       ],
@@ -194,7 +194,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         lead: "Soaring is all about the air that rises. This view reads the convective boundary-layer height — how high thermals can carry a glider or paraglider before the lift dies out — together with how unstable the air is (CAPE and the lifted index), the cumulus cloud base that caps the useful band, and the wind at the levels you actually fly. Everything is computed live from Open-Meteo, worldwide. Three things to check:",
         groups: [
           { label: "Thermal top & strength", text: "The boundary-layer height is the ceiling thermals climb to; paired with instability it gives a quick weak-to-strong read on how high and how punchy the lift will be today." },
-          { label: "Best window", text: "Thermals build as the ground warms and fade toward evening — the page picks out the best contiguous window of the day and its peak height so you can plan when to launch." },
+          { label: "Best window", text: "Thermals build as the ground warms and fade towards evening — the page picks out the best contiguous window of the day and its peak height so you can plan when to launch." },
           { label: "Wind aloft", text: "Wind at the surface and at the 925 and 850 hPa levels, so you can judge drift and whether the day is workable or blown out at height." },
         ],
       },
@@ -236,7 +236,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
     },
     intro: {
       en: {
-        lead: "Heat is dangerous less because of the number on the thermometer than because of what it does to the body — and that depends on humidity. This view reads the apparent (feels-like) temperature and the wet-bulb temperature, the figure that decides how well sweating can still cool you, and fuses them into a WBGT-near heat-stress level from none to extreme. All from Open-Meteo, worldwide. Three things to check:",
+        lead: "Heat is dangerous less because of the number on the thermometer than because of what it does to the body — and that depends on humidity. This view reads the apparent (feels-like) temperature and the wet-bulb temperature, the figure that decides how well sweating can still cool you, and fuses them into a near-WBGT heat-stress level from none to extreme. All from Open-Meteo, worldwide. Three things to check:",
         groups: [
           { label: "Feels-like vs wet-bulb", text: "The apparent temperature folds in humidity, wind and sun; the wet-bulb temperature is the hard physiological limit — the point past which sweating can no longer cool the body. Together they say how the heat actually feels and how risky it is." },
           { label: "Hour-by-hour level", text: "A colour-coded heat-stress level for every hour of the day, so you can see when it crosses from moderate into high or extreme and time activity around the cooler windows." },
@@ -255,7 +255,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
     faq: {
       en: [
         { q: "What is the difference between feels-like and wet-bulb temperature?", a: "The feels-like (apparent) temperature is how hot it seems once humidity, wind and sun are folded in — a comfort figure. The wet-bulb temperature is a physical limit: the coolest the body can get by sweating in the current humidity. High humidity pushes the wet-bulb up and cripples sweat cooling, which is why it, not the air temperature, drives real heat danger." },
-        { q: "What does the heat-stress level mean?", a: "It is a WBGT-near scale from none through moderate, high and very high to extreme, derived mainly from the wet-bulb temperature (or the feels-like temperature where wet-bulb is unavailable). Higher levels mean the body sheds heat less effectively, so exertion becomes risky sooner — each level comes with matching health advice." },
+        { q: "What does the heat-stress level mean?", a: "It is a near-WBGT scale from none through moderate, high and very high to extreme, derived mainly from the wet-bulb temperature (or the feels-like temperature where wet-bulb is unavailable). Higher levels mean the body sheds heat less effectively, so exertion becomes risky sooner — each level comes with matching health advice." },
         { q: "Where does the heat-stress data come from?", a: "Apparent and wet-bulb temperatures, humidity and UV are computed from numerical weather models via Open-Meteo, worldwide, and the heat-stress level is derived from them. Everything is model guidance updated through the day, not a substitute for official heat warnings." },
       ],
       de: [
@@ -619,7 +619,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       en: [
         { q: "What are climate normals?", a: "Climate normals are long-term averages — typically over about 30 years — of temperature, rainfall and other variables for a place. They describe the usual conditions for each month, as opposed to a specific forecast." },
         { q: "How is this different from the forecast?", a: "The forecast predicts the actual weather for the coming days; the climate view shows the typical, averaged conditions for each month. Use the climate view to plan months ahead and the forecast for the days ahead." },
-        { q: "Where does the climate data come from?", a: "It is derived from reanalysis data (ERA5) via Open-Meteo, which combines decades of observations and model output into a consistent long-term record for any coordinate." },
+        { q: "Where does the climate data come from?", a: "It is derived from ERA5 reanalysis data via Open-Meteo — a record that combines decades of observations and model output into a consistent long-term series for any coordinate." },
       ],
       de: [
         { q: "Was sind Klima-Normalwerte?", a: "Klima-Normalwerte sind langfristige Mittelwerte – typischerweise über rund 30 Jahre – von Temperatur, Niederschlag und weiteren Größen für einen Ort. Sie beschreiben die üblichen Bedingungen jedes Monats, nicht eine konkrete Vorhersage." },
@@ -645,7 +645,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       en: {
         lead: "The climate-risk view is a forward-looking profile for a city: instead of the last few decades, it shows how the everyday climate is projected to change by 2050. It compares a 1991–2020 baseline against a 2021–2050 projection from a downscaled CMIP6 climate model and grades each indicator — for travellers, home-buyers, gardeners, energy planning and city comparisons. Three themes:",
         groups: [
-          { label: "Heat & comfort", text: "Hot days, tropical nights and cooling-versus-heating demand — how much hotter, and how the seasonal energy balance tips from heating toward cooling." },
+          { label: "Heat & comfort", text: "Hot days, tropical nights and cooling-versus-heating demand — how much hotter, and how the seasonal energy balance tips from heating towards cooling." },
           { label: "Water & drought", text: "Annual precipitation, the longest dry spell, heavy-rain days and topsoil moisture — the swing between too little and too much water." },
           { label: "Frost & growing season", text: "Frost days and the length of the growing season, the two shifts that most change gardening, agriculture and pests." },
         ],
@@ -794,7 +794,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
     },
     faq: {
       en: [
-        { q: "How reliable is a 35-day forecast?", a: "The first several days are the most reliable; accuracy decreases with lead time. That is why the view shows an ensemble with a confidence cone that widens toward day 35 — treat the far end as a trend, not a precise prediction." },
+        { q: "How reliable is a 35-day forecast?", a: "The first several days are the most reliable; accuracy decreases with lead time. That is why the view shows an ensemble with a confidence cone that widens towards day 35 — treat the far end as a trend, not a precise prediction." },
         { q: "What does the confidence cone mean?", a: "It visualises forecast uncertainty: a narrow band means the ensemble members largely agree, a wide band means they diverge. The band naturally widens the further out the outlook reaches." },
         { q: "Where does the data come from?", a: "The ensemble trend is computed from numerical weather-model data via Open-Meteo and refreshes automatically for your exact location." },
       ],
@@ -908,7 +908,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
     },
     intro: {
       en: {
-        lead: "The flood-risk view turns the GloFAS hydrological model into a plain read on the river running through a place: how high it is flowing right now, how that compares with its own history, and whether the ensemble forecast is heading toward flood levels. It is model guidance for early awareness — never a substitute for an official warning. Three things to check:",
+        lead: "The flood-risk view turns the GloFAS hydrological model into a plain read on the river running through a place: how high it is flowing right now, how that compares with its own history, and whether the ensemble forecast is heading towards flood levels. It is model guidance for early awareness — never a substitute for an official warning. Three things to check:",
         groups: [
           { label: "Where the river stands", text: "The current simulated discharge against the seasonal normal and its full historical range, so you can see at a glance whether the river is low, normal or running high." },
           { label: "Where it is heading", text: "The 7-, 30- and 90-day trend plus the 50-member ensemble spread, so a rising river and a widening band of uncertainty are both visible." },
@@ -1133,7 +1133,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       en: {
         lead: "The travel view answers a different question from a normal forecast: not what the weather is here, but where it is good right now. It ranks cities, beaches and ski resorts by live conditions and lets you compare candidates, so the destination comes to you. Three themes:",
         groups: [
-          { label: "Best right now", text: "Live \"best weather today\" quick picks across cities, beaches and ski resorts, so a great-weather destination surfaces instantly." },
+          { label: "Best right now", text: "Live “best weather today” quick picks across cities, beaches and ski resorts, so a great-weather destination surfaces instantly." },
           { label: "Compare", text: "Put candidate destinations side by side on the conditions that matter for a trip — warmth, sunshine and rain." },
           { label: "Nearby & explore", text: "Discover places near a point of interest, ranked by how pleasant the weather is for being outdoors." },
         ],
@@ -1175,7 +1175,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
     },
     intro: {
       en: {
-        lead: "The weather copilot lets you ask about the forecast in plain language — \"do I need an umbrella this afternoon?\", \"best day to paint the fence this week?\" — and answers from live model data instead of making you read a chart. Alongside answers it surfaces practical recommendations for your day. Three themes:",
+        lead: "The weather copilot lets you ask about the forecast in plain language — “do I need an umbrella this afternoon?”, “best day to paint the fence this week?” — and answers from live model data instead of making you read a chart. Alongside answers it surfaces practical recommendations for your day. Three themes:",
         groups: [
           { label: "Ask anything", text: "Natural-language questions about temperature, rain, wind or the best time for an activity, answered directly." },
           { label: "Grounded answers", text: "Responses are based on the same live numerical weather-model data as the rest of the app, not guesswork." },

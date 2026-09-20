@@ -1257,7 +1257,7 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.humidityNote": "低いほど乾燥",
     "fire.humidityTip": "相対湿度：乾いた空気は燃料をより速く発火・燃焼させます",
     "fire.wind": "風",
-    "fire.windTip": "最大風：風は炎をあおり、火災の拡大を促します",
+    "fire.windTip": "最大風速：風は炎をあおり、火災の拡大を促します",
     "fire.gusts": "突風",
     "fire.daysSinceRain": "降雨からの経過日数",
     "fire.daysSinceRainNote": "≥1 mm降ってから",

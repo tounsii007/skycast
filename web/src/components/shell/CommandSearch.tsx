@@ -8,6 +8,7 @@ import type { RevGeoResponse } from "@/lib/types";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { coarsenCoord } from "@/lib/geo-relocalize";
+import { icuFormat } from "@/lib/i18n-plural";
 import { localizedCity, localizedCountry, localizedRegion, placeContext } from "@/lib/place-i18n";
 import { Flag } from "@/components/ui/Flag";
 import { FavoriteStar } from "@/components/ui/FavoriteStar";
@@ -261,7 +262,7 @@ export function CommandSearch({ open, onClose }: Props) {
   const announce =
     !pending && settledNow && !settledNow.failed
       ? rows.length > 0
-        ? t("search.resultCount").replace("{n}", String(rows.length))
+        ? icuFormat(t("search.resultCount"), { n: rows.length }, lang)
         : `${t("lbl.noPlaces")} ${q}`
       : "";
 
