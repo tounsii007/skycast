@@ -7,7 +7,8 @@
 // waere die erste Ausnahme davon — und wuerde jedem Besucher der Ortsseite eine Anfrage an einen
 // Dritten mit Referer und IP schicken.
 //
-// WARUM ER KEIN OFFENES RELAIS IST. Die Adresse traegt NICHT das Ziel, sondern die ORTS-ID. Was
+// WARUM ER KEIN OFFENES RELAIS IST. Die Adresse traegt NICHT das Ziel, sondern den ORTSSCHLUESSEL
+// (`/api/photo/de/marburg`). Was
 // geholt wird, entscheidet allein die eigene Ablage: nur eine Adresse, die der Resolver selbst
 // gefunden, bewertet und gespeichert hat, kann hier ueberhaupt abgerufen werden. Die
 // Host-Pruefung darunter ist die zweite Sperre fuer den Fall, dass je ein Eintrag mit fremder
@@ -30,6 +31,12 @@ const UPSTREAM_TIMEOUT_MS = 8000;
  */
 const ALLOWED_HOSTS = new Set([
   "images.pexels.com",
+  // Wikimedia liefert Bilder ueber ZWEI Hosts, und welchen, entscheidet die API selbst: ein
+  // skaliertes Vorschaubild kommt von `thumb.`, ein unskaliert durchgereichtes Original von
+  // `upload.`. Gemessen am 20.09.2026 an der Geosuche fuer Marburg — in derselben Antwort
+  // standen beide. Nur `upload.` zu erlauben hiess: jedes skalierte Bild, also der Regelfall,
+  // scheiterte am eigenen Proxy mit 502 (`forbidden_upstream`).
+  "thumb.wikimedia.org",
   "upload.wikimedia.org",
 ]);
 
@@ -50,14 +57,25 @@ function requestedWidth(url: string): number {
   return isHeroWidth(w) ? w : 1280;
 }
 
-async function __GET(req: Request, ctx: { params: Promise<{ id: string }> }): Promise<Response> {
-  const { id } = await ctx.params;
-  const locationId = Number(id);
-  if (!Number.isInteger(locationId) || locationId <= 0) {
+/** Der Ortsschluessel aus den beiden Pfadsegmenten. Siehe PlaceKey in lib/images/types. */
+function placeKeyOf(cc: string, slug: string): string | null {
+  const a = decodeURIComponent(cc ?? "").trim().toLowerCase();
+  const b = decodeURIComponent(slug ?? "").trim().toLowerCase();
+  // Eng gefasst: ein Laendercode sind zwei Buchstaben, ein Slug ist das, was die URL der
+  // Seite auch traegt. Alles andere ist kein Schluessel, den dieses Haus je vergeben hat.
+  if (!/^[a-z]{2}$/.test(a)) return null;
+  if (!/^[a-z0-9-]{1,120}$/.test(b)) return null;
+  return `${a}:${b}`;
+}
+
+async function __GET(req: Request, ctx: { params: Promise<{ cc: string; slug: string }> }): Promise<Response> {
+  const { cc, slug } = await ctx.params;
+  const placeKey = placeKeyOf(cc, slug);
+  if (!placeKey) {
     return new Response("bad_request", { status: 400, headers: { "cache-control": "no-store" } });
   }
 
-  const { image } = await getHeroImage(locationId);
+  const { image } = await getHeroImage(placeKey);
   if (!image) {
     // Kein Bild heisst hier wirklich "kein Bild" — der Hero zeigt dann den Wetterverlauf und
     // fragt gar nicht erst. Ein 404 ist die ehrliche Antwort; er darf kurz gecacht werden,
@@ -88,7 +106,7 @@ async function __GET(req: Request, ctx: { params: Promise<{ id: string }> }): Pr
 
   if (res.status === 404 || res.status === 410) {
     // "Wenn Bild URL nicht mehr gueltig ist: invalid markieren und spaeter neu aufloesen" (§36).
-    await invalidateHeroImage(locationId);
+    await invalidateHeroImage(placeKey);
     return new Response("gone", { status: 404, headers: { "cache-control": "no-store" } });
   }
   if (!res.ok || !res.body) {

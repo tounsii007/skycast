@@ -487,6 +487,7 @@ export const ui: Record<string, string> = {
  "aria.outlookMap": "气温图",
  "aria.windFrom": "风来自",
  "act.close": "关闭",
+ "img.photoCredit": "图片：{name} · {provider}",
  "home.exploreTitle": "探索全球天气",
  "home.everything": "Weathervio 的全部功能",
  "nav.mountains": "山地天气",

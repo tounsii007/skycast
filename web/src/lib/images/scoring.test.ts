@@ -18,7 +18,7 @@ function cand(over: Partial<ImageCandidate> = {}): ImageCandidate {
 }
 
 function req(over: Partial<ImageRequest> = {}): ImageRequest {
-  return { name: "Marburg", country: "Germany", countryCode: "DE", lat: 50.81, lon: 8.77, ...over };
+  return { placeKey: "de:marburg", name: "Marburg", country: "Germany", countryCode: "DE", lat: 50.81, lon: 8.77, ...over };
 }
 
 describe("scoreCandidate — die harten Ausschluesse (§9)", () => {

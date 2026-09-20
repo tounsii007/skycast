@@ -1531,3 +1531,35 @@ button:is(.chip, .chip-icon, .chip-lead):focus-visible {
     display: none !important;
   }
 }
+
+/* --- Wetter-Hero: Deko-Ebenen -------------------------------------------
+   Die Animationen der Hero-Deko (components/weather/WeatherHeroDecor). Alle drei sind
+   compositor-freundlich: `heroFall` und `heroDrift` bewegen ausschliesslich `transform`,
+   `heroFlash` ausschliesslich `opacity` — kein Layout, kein Neuzeichnen.
+
+   Ein GLOBALER prefers-reduced-motion-Block steht hier bewusst nicht. Jede Verwendung haengt
+   an Tailwinds `motion-safe:`-Variante, die Animation wird unter reduzierter Bewegung also
+   gar nicht erst gesetzt. Die Ebene selbst bleibt sichtbar — sie steht dann still, statt zu
+   verschwinden.
+
+   `heroFall` verschiebt um GENAU eine Kachelhoehe (--hero-tile-h, am Element gesetzt). Damit
+   ist die Schleife nahtlos: nach einer Kachelhoehe ist das gekachelte Muster wieder
+   deckungsgleich. Ein fester Wert hier waere falsch — Regen (60px) und die beiden
+   Schneeebenen (72px / 54px) haben verschiedene Perioden. */
+@keyframes heroFall {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, var(--hero-tile-h, 60px), 0); }
+}
+@keyframes heroDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(18%, 0, 0); }
+}
+/* Selten und kurz: 92 % der Zeit dunkel, dann ein Doppelschlag wie bei einem echten Blitz.
+   Eine gezeichnete Blitzfigur an fester Stelle wird nach dem zweiten Mal zur Schleife. */
+@keyframes heroFlash {
+  0%, 91% { opacity: 0; }
+  92% { opacity: 0.55; }
+  93% { opacity: 0.1; }
+  94.5% { opacity: 0.4; }
+  97%, 100% { opacity: 0; }
+}

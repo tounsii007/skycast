@@ -17,12 +17,12 @@
  */
 import type { LocationHeroImage } from "./types";
 
-/** Schluessel: GeoNames-Id (places.id) — derselbe stabile Schluessel wie in der Ortsdatenbank. */
-export const CURATED_HERO_IMAGES: Record<number, LocationHeroImage> = {
+/** Schluessel: `<cc>:<slug>` — siehe PlaceKey in types.ts. */
+export const CURATED_HERO_IMAGES: Record<string, LocationHeroImage> = {
   // Beispiel fuer die Form (auskommentiert, weil das Foto noch nicht ausgesucht ist):
   //
-  // 2874225: {
-  //   locationId: 2874225,            // Marburg
+  // "de:marburg": {
+  //   placeKey: "de:marburg",
   //   provider: "curated",
   //   providerImageId: "marburg-schloss",
   //   imageUrl: "https://…",
@@ -41,7 +41,7 @@ export const CURATED_HERO_IMAGES: Record<number, LocationHeroImage> = {
 };
 
 /** Das kuratierte Bild eines Ortes, falls eines gepflegt ist. */
-export function curatedHero(locationId: number | undefined): LocationHeroImage | null {
-  if (!locationId) return null;
-  return CURATED_HERO_IMAGES[locationId] ?? null;
+export function curatedHero(placeKey: string | undefined): LocationHeroImage | null {
+  if (!placeKey) return null;
+  return CURATED_HERO_IMAGES[placeKey] ?? null;
 }

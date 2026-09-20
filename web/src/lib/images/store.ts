@@ -38,33 +38,58 @@ const HIT_TTL_S = clampInt(process.env.HERO_IMAGE_TTL_S, 180 * DAY_S, DAY_S, 400
 /** Wie lange ein "kein Bild gefunden" gilt, bevor erneut gesucht werden darf. */
 const MISS_TTL_S = clampInt(process.env.HERO_IMAGE_MISS_TTL_S, 30 * DAY_S, 3600, 400 * DAY_S);
 
-const KEY = (id: number) => `img:hero:${id}`;
+const KEY = (key: string) => `img:hero:${key}`;
 
 /** Der gespeicherte Eintrag. `null` im Wert heisst "nachgesehen, nichts gefunden". */
 type Entry = { image: LocationHeroImage | null };
 
-// L1: ein kleiner, beschraenkter Prozessspeicher. Die Ortsseiten sind ISR-gecacht, also
-// trifft derselbe Ort denselben Prozess oft mehrmals kurz hintereinander.
-const L1 = new Map<number, { entry: Entry; exp: number }>();
+/**
+ * L1 — ein kleiner, beschraenkter Prozessspeicher. Die Ortsseiten sind ISR-gecacht, also
+ * trifft derselbe Ort denselben Prozess oft mehrmals kurz hintereinander.
+ *
+ * AM `globalThis` VERANKERT, und das ist kein Dev-Kniff, sondern eine Korrektur. Next buendelt
+ * Server-Komponenten und Route-Handler getrennt; dieselbe Moduldatei kann damit ZWEIMAL
+ * instanziiert werden, einmal im Baum der Seite und einmal im Baum der Route. Eine Map als
+ * Modulvariable ist dann zwei Maps.
+ *
+ * Gemessen am 20.09.2026 im laufenden Dev-Server: die Ortsseite rendert
+ * `<img src="/api/photo/de/marburg">`, weil IHRE Instanz das gefundene Bild kennt — und
+ * derselbe Proxy antwortet auf genau diese Adresse 404, weil SEINE es nicht kennt. Mit Redis
+ * faellt das nicht auf (beide lesen dieselbe Ablage), ohne Redis ist jedes Hero-Foto ein
+ * toter Verweis. Die Auslieferung eines Bildes darf nicht davon abhaengen, ob ein
+ * Zwischenspeicher konfiguriert ist.
+ */
+type HeroL1 = Map<string, { entry: Entry; exp: number }>;
+const GLOBAL_L1 = Symbol.for("weathervio.images.heroL1");
+const g = globalThis as unknown as Record<symbol, HeroL1 | undefined>;
+const L1: HeroL1 = (g[GLOBAL_L1] ??= new Map());
 const L1_MAX = 5_000;
-const L1_TTL_MS = 10 * 60_000;
+/**
+ * Wie lange ein L1-Eintrag gilt.
+ *
+ * Mit Redis ist L1 nur die schnelle Vorstufe — zehn Minuten reichen, danach liefert Redis
+ * denselben Wert. OHNE Redis ist L1 die EINZIGE Ablage; dann muss es so lange halten wie der
+ * Eintrag selbst, sonst sucht ein Ort alle zehn Minuten neu und das Anfragebudget ist weg.
+ */
+const HAS_REDIS = (process.env.REDIS_URL ?? "").trim().length > 0;
 
-function l1Get(id: number): Entry | undefined {
-  const hit = L1.get(id);
+function l1Get(key: string): Entry | undefined {
+  const hit = L1.get(key);
   if (!hit) return undefined;
   if (hit.exp <= Date.now()) {
-    L1.delete(id);
+    L1.delete(key);
     return undefined;
   }
   return hit.entry;
 }
 
-function l1Set(id: number, entry: Entry): void {
+function l1Set(key: string, entry: Entry, ttlS: number): void {
   if (L1.size >= L1_MAX) {
     const oldest = L1.keys().next().value;
     if (oldest !== undefined) L1.delete(oldest);
   }
-  L1.set(id, { entry, exp: Date.now() + L1_TTL_MS });
+  const ms = (HAS_REDIS ? Math.min(ttlS, 600) : ttlS) * 1000;
+  L1.set(key, { entry, exp: Date.now() + ms });
 }
 
 /**
@@ -77,18 +102,18 @@ function l1Set(id: number, entry: Entry): void {
  *   - `null` + `!known`   → noch nie nachgesehen. Suche anstossen (im Hintergrund).
  */
 export async function getHeroImage(
-  locationId: number | undefined,
+  placeKey: string | undefined,
 ): Promise<{ image: LocationHeroImage | null; known: boolean }> {
-  const curated = curatedHero(locationId);
+  const curated = curatedHero(placeKey);
   if (curated) return { image: curated, known: true };
-  if (!locationId) return { image: null, known: true }; // ohne Id kein Eintrag, kein Suchen
+  if (!placeKey) return { image: null, known: true }; // ohne Schluessel kein Eintrag, kein Suchen
 
-  const l1 = l1Get(locationId);
+  const l1 = l1Get(placeKey);
   if (l1) return { image: l1.image, known: true };
 
-  const l2 = await cacheGet<Entry>(KEY(locationId));
+  const l2 = await cacheGet<Entry>(KEY(placeKey));
   if (l2) {
-    l1Set(locationId, l2);
+    l1Set(placeKey, l2, l2.image ? HIT_TTL_S : MISS_TTL_S);
     return { image: l2.image, known: true };
   }
   return { image: null, known: false };
@@ -97,15 +122,15 @@ export async function getHeroImage(
 /** Ein gefundenes Bild ablegen. */
 export async function putHeroImage(image: LocationHeroImage): Promise<void> {
   const entry: Entry = { image };
-  l1Set(image.locationId, entry);
-  await cacheSet(KEY(image.locationId), entry, HIT_TTL_S);
+  l1Set(image.placeKey, entry, HIT_TTL_S);
+  await cacheSet(KEY(image.placeKey), entry, HIT_TTL_S);
 }
 
 /** Merken, dass fuer diesen Ort nichts Brauchbares gefunden wurde. */
-export async function putHeroMiss(locationId: number): Promise<void> {
+export async function putHeroMiss(placeKey: string): Promise<void> {
   const entry: Entry = { image: null };
-  l1Set(locationId, entry);
-  await cacheSet(KEY(locationId), entry, MISS_TTL_S);
+  l1Set(placeKey, entry, MISS_TTL_S);
+  await cacheSet(KEY(placeKey), entry, MISS_TTL_S);
 }
 
 /**
@@ -113,11 +138,12 @@ export async function putHeroMiss(locationId: number): Promise<void> {
  * markieren und spaeter neu aufloesen" (§36). Der Bildproxy ruft das, wenn der Anbieter 404
  * auf eine gespeicherte Adresse antwortet.
  */
-export async function invalidateHeroImage(locationId: number): Promise<void> {
-  L1.delete(locationId);
+export async function invalidateHeroImage(placeKey: string): Promise<void> {
+  L1.delete(placeKey);
+  l1Set(placeKey, { image: null }, 3600);
   // Als KURZEN Fehltreffer ablegen, nicht loeschen: sonst sucht der naechste Aufruf sofort
   // wieder, und wenn der Anbieter gerade Adressen umstellt, laeuft das Budget leer.
-  await cacheSet(KEY(locationId), { image: null } satisfies Entry, 3600);
+  await cacheSet(KEY(placeKey), { image: null } satisfies Entry, 3600);
 }
 
 /** TEST ONLY. */

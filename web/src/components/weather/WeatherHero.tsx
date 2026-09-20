@@ -1,0 +1,326 @@
+/**
+ * DER WETTER-HERO (§3) — eine Flaeche, die Ort, Wetter und Atmosphaere zusammen zeigt, statt
+ * sieben gleichwertiger Datenkarten nebeneinander.
+ *
+ * SERVER-KOMPONENTE, und das ist keine Stilfrage. Auf der Ortsseite ist die Temperatur das
+ * LCP-Element und der H1 steht daneben; beides muss im ausgelieferten HTML stehen, nicht nach
+ * der Hydration erscheinen. §2 sagt es ausdruecklich: keine Wetterinformation, die heute
+ * serverseitig da ist, darf clientseitig nachgeladen werden. Die einzige Client-Insel ist das
+ * Foto (Einblenden + Fehlerfall) und das animierte Wettersymbol, das schon vorher eine war.
+ *
+ * BESCHRIFTUNGSGETRIEBEN. Der Hero uebersetzt nichts selbst und formatiert keine Einheiten. Er
+ * bekommt fertige Zeichenketten. Der Grund steht in der Projektgeschichte: die Uebersicht ist
+ * ein Client-Baum mit `useLocale()`, die Ortsseite ein Server-Baum mit `seoDict(lang)` — eine
+ * Komponente, die sich selbst uebersetzt, muesste eine von beiden Welten waehlen, und die
+ * andere bekaeme englischen SSR-Text. Dass der Aufrufer auch die WERTE formatiert, faellt
+ * dabei mit ab: die Uebersicht kennt die Einheitenwahl des Besuchers, die Ortsseite rechnet
+ * metrisch, und keine der beiden Regeln muss hier noch einmal stehen.
+ *
+ * SCHICHTEN, von unten nach oben (§4/§5):
+ *   1. Wetterverlauf        — immer da, sofort, ohne Netz
+ *   2. Foto                 — optional, blendet darueber ein
+ *   3. Deko-Ebene           — Sonne/Mond/Regen/Blitz, rein dekorativ
+ *   4. Schutzverlauf        — macht die Grundflaeche unter dem Text lesbar
+ *   5. Inhalt               — Ort, Temperatur, Zustand, Glas-Metriken, Quellenangabe
+ */
+import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
+import { WeatherHeroPhoto } from "./WeatherHeroPhoto";
+import { WeatherHeroDecor } from "./WeatherHeroDecor";
+import { LocationImageCredit } from "@/components/location/LocationImageCredit";
+import { heroSurface, type WeatherTheme } from "@/lib/weather/themes";
+import { HERO_SIZES } from "@/lib/images/variants";
+import type { HeroResolution } from "@/lib/images/types";
+import type { ReactNode } from "react";
+
+/** Eine Kennzahl in der Glasleiste. Wert und Beschriftung kommen fertig vom Aufrufer. */
+export interface HeroMetric {
+  key: string;
+  label: string;
+  value: string;
+  /** Eine Zeile darunter ("Ruhig", "Schwül") — optional, faellt auf schmalen Ansichten weg. */
+  note?: string;
+  icon: ReactNode;
+}
+
+export interface WeatherHeroProps {
+  /** Der Ortsname, gross und zuerst. */
+  place: string;
+  /** "Hessen, Deutschland" — bereits zusammengesetzt und lokalisiert. */
+  placeContext?: string;
+  /** Datum + Ortszeit, fertig formatiert. */
+  timeLabel?: string;
+  /** Vor dem Ortsnamen, z. B. eine Flagge. */
+  flag?: ReactNode;
+
+  /** Die Temperatur, fertig formatiert ("16°"). */
+  temperature: string;
+  /** Lokalisierter Wetterzustand ("Bewölkt"). */
+  condition: string;
+  /** "Gefühlt 16°" — komplett, inklusive Beschriftung. */
+  feelsLike?: string;
+  /** Tageshoechstwert, fertig ("22°"). */
+  high?: string;
+  low?: string;
+  /** Zugaengliche Namen fuer die beiden Pfeile — sonst liest ein Screenreader "Pfeil hoch 22". */
+  highLabel?: string;
+  lowLabel?: string;
+
+  /** WMO-Code + Tageszeit fuer das animierte Symbol. */
+  weatherCode: number;
+  isDay: boolean;
+  /** Nur fuer die Symbolvariante (heisse Sonne, wehende Streifen). */
+  rawTemperature?: number;
+  windSpeed?: number;
+
+  theme: WeatherTheme;
+  hero: HeroResolution;
+  metrics: HeroMetric[];
+
+  /** "Blick auf Marburg, Deutschland" — der ALT-Text des Fotos (§39). */
+  photoAlt?: string;
+  /** Lokalisierte Quellenangabe: "Foto: {name} · {provider}". */
+  creditLabel?: (photographer: string, provider: string) => string;
+
+  /**
+   * Steht dieser Hero oberhalb des Falzes? Dann laedt das Foto mit Vorrang und ohne
+   * Einblenden. Auf beiden heutigen Einsatzstellen ist das so — der Schalter existiert fuer
+   * kuenftige, tiefer stehende Heroes.
+   */
+  priority?: boolean;
+
+  /** Warnung, Radar-Vorschau o. ae. — direkt unter den Metriken, noch im Hero. */
+  children?: ReactNode;
+
+  /**
+   * Die Ueberschriftsebene des Ortsnamens.
+   *
+   * Die Ortsseite hat ihren H1 bereits (aus `t.h1`, derselbe String, der in webPageLd, placeLd,
+   * der OG-Karte und dem speakable-Graphen steht) — dort ist der Ortsname im Hero ein `div`,
+   * kein zweiter H1. Die Uebersicht traegt ihren H1 sr-only im HomeBody, dort ist es ein `h2`.
+   * §41: "Nicht mehrere konkurrierende H1 erzeugen."
+   */
+  as?: "h1" | "h2" | "div";
+}
+
+export function WeatherHero({
+  place,
+  placeContext,
+  timeLabel,
+  flag,
+  temperature,
+  condition,
+  feelsLike,
+  high,
+  low,
+  highLabel,
+  lowLabel,
+  weatherCode,
+  isDay,
+  rawTemperature,
+  windSpeed,
+  theme,
+  hero,
+  metrics,
+  photoAlt,
+  creditLabel,
+  priority = true,
+  children,
+  as: HeadingTag = "h2",
+}: WeatherHeroProps) {
+  const hasPhoto = hero.type === "photo" && !!hero.src;
+  const surface = heroSurface(theme, hasPhoto);
+
+  return (
+    <section
+      // `isolate` macht den Hero zu einem eigenen Stapelkontext — sonst kann ein Popover aus
+      // einer benachbarten Glaskarte darunter verschwinden (der Befund hinter
+      // glass-stacking-context-popover).
+      className="relative isolate overflow-hidden rounded-[28px] min-h-[430px] sm:min-h-[470px] lg:min-h-[440px] xl:min-h-[500px]"
+      style={{
+        // Der Verlauf steht IM style, nicht als Klasse: er kommt aus einer Datentabelle und
+        // Tailwind kann achtzehn Verlaeufe nicht statisch kennen.
+        background: theme.background,
+        // Platzhalterfarbe des Fotos, solange es laedt — kein Aufblitzen von Grau.
+        backgroundColor: hero.dominantColor || undefined,
+      }}
+    >
+      {/* 1 — der Verlauf liegt schon auf der Sektion selbst (siehe style). */}
+
+      {/* 2 — das Foto. */}
+      {hasPhoto && (
+        <WeatherHeroPhoto
+          src={hero.src!}
+          srcSet={hero.srcSet ?? ""}
+          sizes={HERO_SIZES}
+          objectPosition={hero.objectPosition ?? "center"}
+          filter={theme.photoFilter}
+          alt={photoAlt ?? ""}
+          priority={priority}
+        />
+      )}
+
+      {/* 3 — die Wetter-Deko. Rein dekorativ, also aus dem Screenreader heraus. */}
+      <WeatherHeroDecor asset={theme.asset} accent={surface.accent} hasPhoto={hasPhoto} />
+
+      {/* 4 — der Schutzverlauf. Ohne ihn saesse der Text bei clearDay auf #71D2FF: 1,54 : 1. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: surface.overlay }} />
+
+      {/* 5 — der Inhalt. */}
+      <div
+        className="relative flex min-h-[430px] flex-col justify-between gap-6 p-5 sm:min-h-[470px] sm:p-7 lg:min-h-[440px] xl:min-h-[500px]"
+        style={{ color: surface.primaryText }}
+      >
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2.5">
+              {flag}
+              <HeadingTag className="min-w-0 text-[22px] font-semibold leading-tight tracking-tight text-balance hyphens-auto break-words sm:text-[26px] lg:text-[30px]">
+                {place}
+              </HeadingTag>
+            </div>
+            {placeContext && (
+              <p className="mt-0.5 text-[13px] sm:text-sm" style={{ color: surface.secondaryText }}>
+                {placeContext}
+              </p>
+            )}
+          </div>
+          {timeLabel && (
+            <p
+              className="shrink-0 text-right text-[13px] leading-tight sm:text-sm"
+              style={{ color: surface.secondaryText }}
+              suppressHydrationWarning
+            >
+              {timeLabel}
+            </p>
+          )}
+        </div>
+
+        {/* Temperatur + Zustand links, Symbol rechts — die Anordnung der Vorlage. */}
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <div
+              // 320 px: bei 96 px Schriftgrad und einem dreistelligen Wert ("-12°") reicht die
+              // Breite nicht mehr. `max-[359px]` faengt genau die Klasse Geraete ab, die §25
+              // meint, ohne die uebrigen kleiner zu machen.
+              className="tnum text-[76px] font-light leading-[0.9] tracking-tight max-[359px]:text-[64px] sm:text-[88px] lg:text-[84px] xl:text-[96px]"
+            >
+              {temperature}
+            </div>
+            <div className="mt-2 text-[19px] font-medium leading-tight sm:text-[22px]">{condition}</div>
+            {feelsLike && (
+              <div className="mt-0.5 text-[13px] sm:text-sm" style={{ color: surface.secondaryText }}>
+                {feelsLike}
+              </div>
+            )}
+            {(high || low) && (
+              <div className="mt-2 flex items-center gap-3 text-[15px] font-medium sm:text-base">
+                {high && (
+                  <span className="inline-flex items-center gap-1">
+                    {/* Der Pfeil ist Dekoration; die Bedeutung traegt das sr-only-Wort, sonst
+                        liest ein Screenreader "Pfeil nach oben 22 Grad". §39: wichtige
+                        Informationen nicht ausschliesslich ueber Form/Farbe. */}
+                    <ArrowUp />
+                    {highLabel && <span className="sr-only">{highLabel}</span>}
+                    <span className="tnum">{high}</span>
+                  </span>
+                )}
+                {low && (
+                  <span className="inline-flex items-center gap-1" style={{ color: surface.secondaryText }}>
+                    <ArrowDown />
+                    {lowLabel && <span className="sr-only">{lowLabel}</span>}
+                    <span className="tnum">{low}</span>
+                  </span>
+                )}
+              </div>
+            )}
+          </div>
+
+          <AnimatedWeatherIcon
+            code={weatherCode}
+            isDay={isDay}
+            temp={rawTemperature}
+            windSpeed={windSpeed}
+            glow
+            label={condition}
+            className="size-24 shrink-0 max-[359px]:size-20 sm:size-32 lg:size-28 xl:size-36"
+          />
+        </div>
+
+        <div className="space-y-3">
+          {/* Die Glasleiste: 2x2 auf dem Telefon (§23), vier Spalten ab Tablet (§3). */}
+          {metrics.length > 0 && (
+            <dl
+              className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border sm:grid-cols-4"
+              style={{
+                // Ein Pixel Abstand plus die Randfarbe als Grund ergibt die Trennlinien
+                // ZWISCHEN den Feldern, ohne dass jedes Feld einen eigenen Rahmen braucht.
+                backgroundColor: surface.glassBorder,
+                borderColor: surface.glassBorder,
+                backdropFilter: "blur(16px)",
+                WebkitBackdropFilter: "blur(16px)",
+              }}
+            >
+              {metrics.map((m, i) => (
+                <div
+                  key={m.key}
+                  // Eine UNGERADE Zahl von Werten laesst das letzte Feld beide Spalten fuellen.
+                  // Ohne das endet die Leiste in einem Loch: das Raster traegt die Randfarbe als
+                  // Grund (das ist der Trick, der die Trennlinien macht), und wo keine Kachel
+                  // liegt, steht diese Farbe als leerer dunkler Block. Gesehen am 20.09.2026 in
+                  // Marburg — der Anbieter lieferte keine Sichtweite, also drei Werte in vier
+                  // Feldern. Dieselbe Regel hatte die fruehere Faktenkarte schon.
+                  className={`px-3.5 py-3${metrics.length % 2 === 1 && i === metrics.length - 1 ? " col-span-2" : ""}`}
+                  style={{ background: surface.glassBackground }}
+                >
+                  <dt className="flex items-center gap-1.5 text-[11px] font-medium leading-tight" style={{ color: surface.secondaryText }}>
+                    <span className="shrink-0" style={{ color: surface.accent }} aria-hidden>
+                      {m.icon}
+                    </span>
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{m.label}</span>
+                  </dt>
+                  <dd className="tnum mt-1 text-[17px] font-semibold leading-tight sm:text-lg [overflow-wrap:anywhere]">
+                    {m.value}
+                  </dd>
+                  {m.note && (
+                    <dd className="mt-0.5 hidden text-[11px] leading-tight sm:block" style={{ color: surface.secondaryText }}>
+                      {m.note}
+                    </dd>
+                  )}
+                </div>
+              ))}
+            </dl>
+          )}
+
+          {children}
+
+          {hero.attribution && creditLabel && (
+            <LocationImageCredit
+              attribution={hero.attribution}
+              label={creditLabel}
+              color={surface.secondaryText}
+            />
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* Zwei winzige Inline-SVG statt zweier lucide-Importe: sie sind hier rein dekorativ
+   (die Bedeutung traegt der sr-only-Text daneben) und sparen dem Server-Bundel den
+   Barrel-Import. */
+function ArrowUp() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M8 13V3M4 7l4-4 4 4" />
+    </svg>
+  );
+}
+
+function ArrowDown() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M8 3v10M4 9l4 4 4-4" />
+    </svg>
+  );
+}

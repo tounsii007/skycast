@@ -15,14 +15,54 @@
  */
 import type { ImageProviderId } from "./types";
 
-/** Die Breiten, die der Hero anbietet. Deckt 320 px bis 2x-Desktop ab. */
+/**
+ * Die Breiten, die der Hero anbietet — JE ANBIETER, und das ist keine Feinheit.
+ *
+ * Pexels rendert jede Breite, die man ihm nennt. WIKIMEDIA NICHT: es liefert nur einen festen
+ * Satz und beantwortet jede andere Breite mit HTTP 400. Gemessen am 20.09.2026 ueber drei
+ * verschiedene Commons-Dateien und beide Bildhosts, mit identischem Ergebnis:
+ *
+ *   320 400 480 512 600 640 700 768 800 900 1024 1600 2048  →  400
+ *   960 1280 1920                                            →  200
+ *
+ * Das ist also eine Regel des Dienstes, kein Zufall einzelner Dateien. Die erste Fassung
+ * dieser Datei schrieb die Breite einfach in den Pfad und nahm an, der Dienst erzeuge sie —
+ * mit der Folge, dass ausgerechnet die KLEINSTE Variante (640, die fuer das Telefon) auf jedem
+ * Commons-Bild mit 502 endete, waehrend die grosse funktionierte.
+ *
+ * Fuer Commons faengt die Leiter damit bei 960 an. Auf einem 390-px-Telefon mit doppelter
+ * Pixeldichte werden 780 gebraucht — 960 ist die naechste Stufe darueber und damit vertretbar;
+ * eine Stufe darunter GIBT es bei diesem Anbieter nicht, und selbst skalieren hiesse, das
+ * Bild in unserem eigenen Prozess neu zu kodieren (§35 sagt ausdruecklich, die Umrechnung
+ * gehoert zum Anbieter).
+ */
+const PEXELS_WIDTHS = [640, 960, 1280, 1600, 1920] as const;
+const COMMONS_WIDTHS = [960, 1280, 1920] as const;
+
+/** Alle je angebotenen Breiten — was der Bildproxy ueberhaupt durchlaesst. */
 export const HERO_WIDTHS = [640, 960, 1280, 1600, 1920] as const;
 export type HeroWidth = (typeof HERO_WIDTHS)[number];
+
+/** Die Breitenleiter dieses Anbieters. */
+export function heroWidthsFor(provider: ImageProviderId): readonly number[] {
+  return provider === "wikimedia" ? COMMONS_WIDTHS : PEXELS_WIDTHS;
+}
 
 /** Ist `w` eine der angebotenen Breiten? Der Bildproxy laesst nur diese durch — sonst waere
  *  jede beliebige Breite ein eigener Cache-Eintrag und ein kostenloser Rechenauftrag. */
 export function isHeroWidth(w: number): w is HeroWidth {
   return (HERO_WIDTHS as readonly number[]).includes(w);
+}
+
+/**
+ * Die Breite, die dieser Anbieter fuer eine gewuenschte Breite tatsaechlich liefern kann.
+ *
+ * Die naechstgroessere Stufe, nie eine kleinere: ein zu grosses Bild ist unscharf in keiner
+ * Richtung, ein zu kleines schon. Gibt es keine groessere, gilt die groesste.
+ */
+export function nearestWidth(provider: ImageProviderId, want: number): number {
+  const ladder = heroWidthsFor(provider);
+  return ladder.find((w) => w >= want) ?? ladder[ladder.length - 1];
 }
 
 /**
@@ -37,7 +77,7 @@ export function widthVariant(provider: ImageProviderId, url: string, width: numb
       case "pexels":
         return pexelsWidth(url, width);
       case "wikimedia":
-        return commonsWidth(url, width);
+        return commonsWidth(url, nearestWidth("wikimedia", width));
       default:
         return url;
     }
@@ -68,19 +108,37 @@ function pexelsWidth(url: string, width: number): string {
  * Commons-Vorschaubilder stehen unter
  * `…/commons/thumb/a/ab/Name.jpg/1880px-Name.jpg` — die Breite steht im letzten Segment.
  *
- * Eine Adresse OHNE `/thumb/` ist die Originaldatei; fuer die gibt es keine Umrechnung ueber
- * den Pfad, und sie wird unveraendert zurueckgegeben. Der Resolver fragt die Schnittstelle
- * ohnehin mit `iiurlwidth` an, bekommt also fast immer eine Vorschauadresse.
+ * ZWEI FORMEN, und die zweite ist der Grund, warum diese Funktion mehr tut als eine Zahl zu
+ * ersetzen. Die API liefert auf `iiurlwidth` nicht immer eine Vorschauadresse: ist das
+ * Original schmaler als die gewuenschte Breite, reicht sie die ORIGINALADRESSE durch
+ * (`…/commons/e/e8/Name.jpg`, von der API als "thumbnail_unscaled" markiert). Gaebe man die
+ * unveraendert weiter, lieferte der Proxy einem 390-px-Telefon die Originaldatei — genau das,
+ * was §35 verbietet. Aus der Originaladresse laesst sich die Vorschauadresse aber bilden: es
+ * ist derselbe Pfad mit `thumb/` vor den beiden Hash-Segmenten und dem Breitensegment hinten.
  */
 function commonsWidth(url: string, width: number): string {
   const u = new URL(url);
-  if (!u.pathname.includes("/thumb/")) return url;
   const segs = u.pathname.split("/");
   const last = segs[segs.length - 1];
-  const m = /^(\d+)px-(.+)$/.exec(last);
-  if (!m) return url;
-  segs[segs.length - 1] = `${width}px-${m[2]}`;
-  u.pathname = segs.join("/");
+
+  if (u.pathname.includes("/thumb/")) {
+    const m = /^(\d+)px-(.+)$/.exec(last);
+    if (!m) return url;
+    segs[segs.length - 1] = `${width}px-${m[2]}`;
+    u.pathname = segs.join("/");
+    return u.toString();
+  }
+
+  // Original → Vorschau. `/wikipedia/commons/e/e8/Name.jpg`
+  //            → `/wikipedia/commons/thumb/e/e8/Name.jpg/<w>px-Name.jpg`
+  // Die beiden Segmente vor dem Dateinamen sind die Hash-Praefixe (ein Zeichen, zwei Zeichen);
+  // passt das Muster nicht, bleibt die Adresse unangetastet — lieber ein zu grosses Bild als
+  // eine erfundene Adresse.
+  const i = segs.indexOf("commons");
+  if (i < 0 || segs.length !== i + 4) return url;
+  const [a, ab] = [segs[i + 1], segs[i + 2]];
+  if (!/^[0-9a-f]$/.test(a) || !/^[0-9a-f]{2}$/.test(ab)) return url;
+  u.pathname = [...segs.slice(0, i + 1), "thumb", a, ab, last, `${width}px-${last}`].join("/");
   return u.toString();
 }
 
@@ -90,8 +148,10 @@ function commonsWidth(url: string, width: number): string {
  * Alle Breiten zeigen auf den EIGENEN Bildproxy (§48: keine Drittanbieter-Anfrage aus dem
  * Browser), der die Umrechnung oben serverseitig anwendet.
  */
-export function heroSrcSet(proxyBase: string): string {
-  return HERO_WIDTHS.map((w) => `${proxyBase}?w=${w} ${w}w`).join(", ");
+export function heroSrcSet(proxyBase: string, provider: ImageProviderId): string {
+  return heroWidthsFor(provider)
+    .map((w) => `${proxyBase}?w=${w} ${w}w`)
+    .join(", ");
 }
 
 /**

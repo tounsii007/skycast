@@ -487,6 +487,7 @@ export const ui: Record<string, string> = {
  "aria.outlookMap": "기온 지도",
  "aria.windFrom": "바람 방향",
  "act.close": "닫기",
+ "img.photoCredit": "사진: {name} · {provider}",
  "home.exploreTitle": "전 세계 날씨 살펴보기",
  "home.everything": "Weathervio의 모든 기능",
  "nav.mountains": "산악 날씨",

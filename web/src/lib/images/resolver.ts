@@ -20,7 +20,7 @@ import { takeBudget } from "./budget";
 import { PexelsProvider } from "./pexels";
 import { WikimediaProvider } from "./wikimedia";
 import { pickBest } from "./scoring";
-import { HERO_SIZES, heroSrcSet } from "./variants";
+import { HERO_SIZES, heroSrcSet, nearestWidth } from "./variants";
 import type {
   HeroResolution,
   ImageAttribution,
@@ -42,9 +42,17 @@ const PROVIDER_NAME: Record<string, string> = {
   curated: "Weathervio",
 };
 
-/** Same-origin-Adresse des Bildproxys (§48 — der Browser fragt nie den Anbieter). */
-export function heroProxyPath(locationId: number): string {
-  return `/api/photo/${locationId}`;
+/**
+  * Same-origin-Adresse des Bildproxys (§48 — der Browser fragt nie den Anbieter).
+  *
+  * Der Schluessel `de:marburg` wird zu `/api/photo/de/marburg`: ein Doppelpunkt im Pfad ist
+  * zwar erlaubt, aber im ERSTEN Segment einer relativen Adresse liest der Browser ihn als
+  * Schema-Trenner — und eine Zwischenschicht, die Pfade normalisiert, darf ihn kodieren oder
+  * auch nicht. Zwei Segmente sind hier schlicht die Form, ueber die niemand nachdenken muss.
+  */
+export function heroProxyPath(placeKey: string): string {
+  const [cc, ...rest] = placeKey.split(":");
+  return `/api/photo/${encodeURIComponent(cc)}/${encodeURIComponent(rest.join(":"))}`;
 }
 
 function attributionOf(img: LocationHeroImage): ImageAttribution {
@@ -58,11 +66,13 @@ function attributionOf(img: LocationHeroImage): ImageAttribution {
 }
 
 function toResolution(img: LocationHeroImage): HeroResolution {
-  const base = heroProxyPath(img.locationId);
+  const base = heroProxyPath(img.placeKey);
   return {
     type: "photo",
-    src: `${base}?w=1280`,
-    srcSet: heroSrcSet(base),
+    // Die Standardbreite ist die, die der Anbieter fuer 1280 tatsaechlich liefert — bei
+    // Commons ist die Leiter kuerzer als bei Pexels (siehe variants.ts).
+    src: `${base}?w=${nearestWidth(img.provider, 1280)}`,
+    srcSet: heroSrcSet(base, img.provider),
     objectPosition: img.objectPosition || "center",
     dominantColor: img.dominantColor || undefined,
     attribution: attributionOf(img),
@@ -82,10 +92,10 @@ export { HERO_SIZES };
  */
 export async function resolveLocationHero(req: ImageRequest): Promise<HeroResolution> {
   try {
-    const { image, known } = await getHeroImage(req.locationId);
+    const { image, known } = await getHeroImage(req.placeKey);
     if (image) return toResolution(image);
     // Noch nie nachgesehen: die Suche anstossen und OHNE sie zu erwarten antworten.
-    if (!known && req.locationId) void scheduleLookup(req);
+    if (!known && req.placeKey) void scheduleLookup(req);
     return FALLBACK;
   } catch {
     return FALLBACK;
@@ -101,7 +111,7 @@ export async function resolveLocationHero(req: ImageRequest): Promise<HeroResolu
  * an — bei einem ISR-Renderburst also ein Dutzend Anbieteranfragen fuer einen Ort. Die Menge
  * ist prozesslokal und das reicht: das Budget in budget.ts ist geteilt und faengt den Rest.
  */
-const inFlight = new Set<number>();
+const inFlight = new Set<string>();
 
 /**
  * Die Suche im Hintergrund.
@@ -113,15 +123,15 @@ const inFlight = new Set<number>();
  * und die Suche beginnt erneut.
  */
 async function scheduleLookup(req: ImageRequest): Promise<void> {
-  const id = req.locationId;
-  if (!id || inFlight.has(id)) return;
-  inFlight.add(id);
+  const key = req.placeKey;
+  if (!key || inFlight.has(key)) return;
+  inFlight.add(key);
   try {
-    await lookup(req, id);
+    await lookup(req, key);
   } catch {
     /* eine gescheiterte Hintergrundsuche ist kein Fehler der Seite */
   } finally {
-    inFlight.delete(id);
+    inFlight.delete(key);
   }
 }
 
@@ -132,7 +142,7 @@ async function scheduleLookup(req: ImageRequest): Promise<void> {
  * das ist die Bedingung dafuer, dass das Anfragebudget nicht von den bildlosen Orten
  * aufgefressen wird.
  */
-async function lookup(req: ImageRequest, locationId: number): Promise<void> {
+async function lookup(req: ImageRequest, placeKey: string): Promise<void> {
   for (const provider of PROVIDERS) {
     if (!provider.available()) continue;
     // Budget und Rueckzug gelten je ANBIETER: ist Pexels ausgeschoepft, darf Commons noch.
@@ -144,7 +154,7 @@ async function lookup(req: ImageRequest, locationId: number): Promise<void> {
 
     const { candidate, score } = best;
     await putHeroImage({
-      locationId,
+      placeKey,
       provider: candidate.provider,
       providerImageId: candidate.providerImageId,
       imageUrl: candidate.imageUrl,
@@ -165,15 +175,15 @@ async function lookup(req: ImageRequest, locationId: number): Promise<void> {
     });
     return;
   }
-  await putHeroMiss(locationId);
+  await putHeroMiss(placeKey);
 }
 
 /** Nur fuer den Wartungslauf / Tests: dieselbe Aufloesung, aber mit Warten. */
 export async function resolveNow(req: ImageRequest): Promise<HeroResolution> {
-  if (req.locationId) {
-    const curated = curatedHero(req.locationId);
+  if (req.placeKey) {
+    const curated = curatedHero(req.placeKey);
     if (curated) return toResolution(curated);
-    await lookup(req, req.locationId);
+    await lookup(req, req.placeKey);
   }
   return resolveLocationHero(req);
 }

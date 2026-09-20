@@ -10,15 +10,23 @@
 export type ImageProviderId = "curated" | "pexels" | "wikimedia";
 
 /**
- * Ein gespeichertes Hero-Bild — das Modell aus §8.
+ * Der Schluessel, unter dem ein Ortsbild abgelegt ist: `<laendercode>:<slug>`, klein
+ * geschrieben — also `de:marburg`.
  *
- * `locationId` ist die GeoNames-Id des Ortes (places.id), also derselbe stabile Schluessel, den
- * die Ortsdatenbank fuehrt. Ein Ort ohne Id (ein reiner Geocode-Treffer) bekommt kein
- * gespeichertes Bild — er faellt auf den Wetterverlauf, und das ist richtig: fuer eine Stelle,
- * die wir nicht benennen koennen, haben wir auch kein Foto zu verantworten.
+ * NICHT die GeoNames-Id, obwohl die naeher laege. Zwei Gruende, beide praktisch: die `City`,
+ * mit der die Ortsseite arbeitet, TRAEGT keine Id (sie kommt aus der Java-Ortsdatenbank ohne),
+ * und ein live geokodierter Ort hat ueberhaupt keine. Das Paar aus Laendercode und
+ * URL-Slug dagegen steht auf jedem Weg zur Verfuegung, ist dasselbe Paar, das die URL der
+ * Seite bildet, und ueberlebt einen Neuaufbau des Verzeichnisses, bei dem sich Ids
+ * verschieben koennen.
+ */
+export type PlaceKey = string;
+
+/**
+ * Ein gespeichertes Hero-Bild — das Modell aus §8.
  */
 export interface LocationHeroImage {
-  locationId: number;
+  placeKey: PlaceKey;
   provider: ImageProviderId;
   /** Die Id BEIM Anbieter (Pexels-Foto-Id, Commons-Dateiname). */
   providerImageId: string;
@@ -81,8 +89,8 @@ export interface LocationImageProvider {
 
 /** Was der Resolver ueber den Ort weiss. */
 export interface ImageRequest {
-  /** GeoNames-Id, falls vorhanden. */
-  locationId?: number;
+  /** `<cc>:<slug>` — siehe {@link PlaceKey}. */
+  placeKey: PlaceKey;
   /** Ortsname in der QUELLSPRACHE der Anbieter, also Englisch/lateinisch. */
   name: string;
   /** Englischer Landesname ("Germany") — Pexels indexiert englisch. */

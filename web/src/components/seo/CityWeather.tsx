@@ -54,6 +54,9 @@ import { METRIC, ACCENTS, tint } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { Cloud, Droplets, Eye, Gauge as GaugeIcon, Hourglass, SunMedium, Sunrise, Sunset, Thermometer, Wind } from "lucide-react";
 import { Flag } from "@/components/ui/Flag";
+import { WeatherHero, type HeroMetric } from "@/components/weather/WeatherHero";
+import { weatherTheme } from "@/lib/weather/themes";
+import { resolveLocationHero } from "@/lib/images/resolver";
 
 // Per-metric category colour + icon — shared language so the city-page facts read
 // identically to the home hero tiles (uniform across the app).
@@ -253,6 +256,27 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
   const cond = conditionLabel(weatherInfo(c.weatherCode).kind, lang);
   const condInline = inlineCondition(c.weatherCode, lang);
+
+  // Die Farbwelt des Hero: Wettercode + Tageszeit + Temperatur (lib/weather/themes). Sie
+  // ersetzt die frueheren `kind === "rain" ? … :`-Ketten und ist dieselbe Tabelle, aus der
+  // auch die Uebersicht liest — Startseite und Ortsseite duerfen nicht wie zwei Apps
+  // aussehen (§43).
+  const heroTheme = weatherTheme({ code: c.weatherCode, kind: weatherInfo(c.weatherCode).kind, isDay: c.isDay, temperature: c.temperature });
+  // Das Ortsfoto. Dieser Aufruf geht NIE ans Netz: er liest die eigene Ablage und antwortet
+  // sofort — mit dem gespeicherten Bild oder mit "Wetterverlauf". Ist ueber den Ort noch
+  // nichts bekannt, stoesst er die Suche im Hintergrund an und antwortet trotzdem sofort.
+  // Diese Seite ist ISR-gerendert; ein blockierender Anbieteraufruf laege hier vor dem
+  // ersten Byte (§8/§36).
+  const heroImage = await resolveLocationHero({
+    placeKey: `${city.countryCode.toLowerCase()}:${citySlug(city)}`,
+    name: city.name,
+    country,
+    countryCode: city.countryCode,
+    region: city.regionName,
+    lat: city.lat,
+    lon: city.lon,
+    population: city.pop,
+  });
   const today = fc.daily[0];
 
   // A GeoPlace for THIS city so the seeded dashboard cards (air-quality, copilot,
@@ -303,6 +327,47 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   }), lang);
 
   const kmh = speedUnit("metric", lang); // Dutch uses km/u
+
+  /**
+   * Die vier Werte der Glasleiste im Hero (§3).
+   *
+   * Vier, nicht acht: das ist der ganze Punkt des Umbaus. Welche vier, sagt die Vorlage —
+   * Wind, Luftfeuchtigkeit, Sicht, Luftdruck —, und das sind auch die vier, die eine Frage
+   * beantworten, mit der jemand eine Wetterseite oeffnet. Bewoelkung und UV stehen in der
+   * Zusatzzeile unter dem Hero, Temperatur und gefuehlte Temperatur im Hero selbst.
+   *
+   * Die Werte kommen FERTIG formatiert: der Hero uebersetzt nichts und rechnet keine
+   * Einheiten um (siehe seinen Docblock).
+   */
+  const heroMetrics: HeroMetric[] = [
+    {
+      key: "wind",
+      label: t.facts.wind,
+      value: `${fmtNum(round(c.windSpeed), bcp)} ${kmh}`,
+      note: compass(c.windDirection, lang),
+      icon: <Wind className="size-3.5" aria-hidden="true" />,
+    },
+    {
+      key: "humidity",
+      label: t.facts.humidity,
+      value: fmtPercent(round(c.humidity), bcp),
+      icon: <Droplets className="size-3.5" aria-hidden="true" />,
+    },
+    {
+      key: "visibility",
+      // Ein Wert, den der Anbieter nicht liefert (met.no-Rueckfall), wird NICHT als "—"
+      // gezeichnet: das Feld faellt weg, und die Leiste hat dann drei statt vier Feldern.
+      label: t.facts.visibility,
+      value: c.visibility > 0 ? `${fmtNum(round(c.visibility / 1000), bcp)} km` : "",
+      icon: <Eye className="size-3.5" aria-hidden="true" />,
+    },
+    {
+      key: "pressure",
+      label: t.facts.pressure,
+      value: `${fmtNum(round(c.pressure), bcp)} hPa`,
+      icon: <GaugeIcon className="size-3.5" aria-hidden="true" />,
+    },
+  ].filter((m) => m.value !== "");
   // Each fact carries its metric + raw value so the card can colour-code the value
   // by interval (low / normal / high / very high) via fact-levels.
   const facts: Array<{ label: string; value: string; metric?: FactMetric; raw?: number }> = [
@@ -1166,85 +1231,63 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           follows it (now under the hero), and the BreadcrumbList / FAQ / hreflang / speakable
           graph is untouched. A CSS `order` swap was rejected: these blocks contain links, and
           visual order diverging from DOM order breaks the focus sequence (WCAG 2.4.3). */}
-      <section className="rounded-3xl glass p-5" aria-label={t.currentConditions}>
-        <div className="flex items-end gap-4">
-          {/* Live animated condition icon (sun rays / drifting clouds / falling rain or
-              snow / lightning), matching the dashboard hero. Client component; reduced-
-              motion-safe. */}
-          <AnimatedWeatherIcon
-            code={c.weatherCode}
-            isDay={c.isDay}
-            temp={c.temperature}
-            windSpeed={c.windSpeed}
-            glow
-            label={cond}
-            className="size-16 shrink-0 self-center text-ink sm:size-20"
-          />
-          <span className={hotCls("tnum text-6xl font-light leading-none text-ink", c.temperature)} style={hotStyle(c.temperature)}>{round(c.temperature)}°</span>
-          {/* min-w-0 + hyphenation: at 320 px the icon and the 6xl temperature leave ~120 px, and a
-              one-word label ("Gevoelstemperatuur", nl) pushed the page 39 px sideways (live probe
-              17.09.2026). The word now breaks at a hyphen in the page language instead. */}
-          <div className="min-w-0 flex-1 pb-1 hyphens-auto break-words">
-            <div className="text-lg font-medium text-ink">{cond}</div>
-            <div className="text-sm text-ink-soft">{t.feelsLike} {round(c.apparentTemperature)}&nbsp;°C</div>
+      {/* DER WETTER-HERO. Er ersetzt die fruehere Glaskarte mit ihrem acht Kacheln breiten
+          Faktenraster (§3: "NICHT sieben grosse Karten nebeneinander darstellen").
+
+          SERVERSEITIG, wie vorher. §2 verbietet ausdruecklich, Wetterdaten clientseitig
+          nachzuladen, die heute im HTML stehen — und die Temperatur ist hier das LCP-Element.
+          Was sich aendert, ist die FORM, nicht die Herkunft: dieselben Werte, dieselbe
+          Render-Zeit, dasselbe Markup-Budget.
+
+          NICHT VERLOREN GEGANGEN sind die vier Fakten, die nicht in die Glasleiste passen.
+          Temperatur und gefuehlte Temperatur stehen jetzt gross im Hero selbst; Bewoelkung
+          und UV stehen in der Zusatzzeile direkt darunter. Alle acht Werte des frueheren
+          Rasters sind weiterhin serverseitig im Dokument.
+
+          DER ALT-TEXT IST DER ORT, nicht die Seitenueberschrift. `t.h1` heisst "Wetter in
+          Marburg, Deutschland" — das beschreibt die Seite, nicht das Bild, und ein Stadtfoto
+          ist kein Bild des Wetters. §39 nennt genau diesen Fehler ("weather background
+          image123") als das, was ein ALT-Text nicht sein darf. */}
+      <WeatherHero
+        as="div"
+        place={cityLoc}
+        placeContext={[showRegionCrumb ? regionLoc : null, countryLoc].filter(Boolean).join(", ")}
+        flag={<Flag code={city.countryCode} className="size-5 shrink-0 rounded-[3px]" />}
+        timeLabel={fmtZoned(c.time, bcp, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }, city.timezone)}
+        temperature={`${fmtNum(round(c.temperature), bcp)}°`}
+        condition={cond}
+        feelsLike={`${t.facts.feelsLike} ${fmtNum(round(c.apparentTemperature), bcp)}°`}
+        high={today ? `${fmtNum(round(today.tempMax), bcp)}°` : undefined}
+        low={today ? `${fmtNum(round(today.tempMin), bcp)}°` : undefined}
+        highLabel={appS["chart.high"]}
+        lowLabel={appS["chart.low"]}
+        weatherCode={c.weatherCode}
+        isDay={c.isDay}
+        rawTemperature={c.temperature}
+        windSpeed={c.windSpeed}
+        theme={heroTheme}
+        hero={heroImage}
+        photoAlt={heroImage.type === "photo" ? [cityLoc, countryLoc].filter(Boolean).join(", ") : ""}
+        creditLabel={(name, provider) => tstr(lang, "img.photoCredit").replace("{name}", name).replace("{provider}", provider)}
+        metrics={heroMetrics}
+      />
+
+      {/* Die beiden Werte, die nicht in die vier Felder der Glasleiste passen. Bewusst klein
+          und unter dem Hero: sie sind zweitrangig (§1 — "Sekundäre Daten sollen weiterhin
+          verfügbar bleiben, dürfen aber die erste Ansicht nicht überladen"), aber sie bleiben
+          im serverseitigen Dokument, weil sie dort auch vorher standen. */}
+      <section className="flex flex-wrap gap-x-5 gap-y-2 rounded-2xl glass px-4 py-3 text-sm" aria-label={t.currentConditions}>
+        {[
+          { label: t.facts.cloud, value: fmtPercent(round(c.cloudCover), bcp), Icon: Cloud, color: METRIC.cloud },
+          { label: t.facts.uv, value: fmtNum(round(c.uvIndex), bcp), Icon: SunMedium, color: METRIC.uv },
+          { label: t.facts.temperature, value: `${fmtNum(round(c.temperature), bcp)} °C`, Icon: Thermometer, color: METRIC.temp },
+        ].map((f) => (
+          <div key={f.label} className="flex items-center gap-2">
+            <f.Icon className="size-4 shrink-0" style={{ color: f.color }} aria-hidden="true" />
+            <span className="text-ink-dim">{f.label}</span>
+            <span className="tnum font-semibold text-ink">{f.value}</span>
           </div>
-        </div>
-        <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-          {/* A fact without a reading (visibility is 0 when the provider has none) is left out
-              instead of drawn as a tile holding "—". An odd count then lets the LAST tile span two
-              columns, so neither the 2-column phone grid nor the 4-column one ends in a hole. */}
-          {facts.filter((f) => f.value !== "—").map((f, i, shown) => {
-            const lvl = f.metric != null && f.raw != null ? factLevel(f.metric, f.raw) : null;
-            const accent = f.metric ? METRIC_COLOR[f.metric] : null;
-            const Icon = f.metric ? METRIC_ICON[f.metric] : null;
-            // UV's badge comes from the WHO label table, not from the four-step descriptor row:
-            // the WHO scale has a fifth band ("Extreme", 11+) that the four-step row cannot say,
-            // and this tile must read identically to the UV gauge and the /uv-index page.
-            const badge =
-              f.metric === "uv" && f.raw != null
-                ? uvBand(f.raw, lang).label
-                : f.metric != null && lvl != null
-                  ? factDescriptor(f.metric, lang, lvl)
-                  : null;
-            // Calm badge palette — neutral for low/normal, amber high, red very-high.
-            const badgeColor = lvl === 3 ? ACCENTS.bad : lvl === 2 ? ACCENTS.warn : null;
-            return (
-              <div key={f.label} className={`metric-tile px-3.5 py-3${shown.length % 2 === 1 && i === shown.length - 1 ? " col-span-2" : ""}`}>
-                {accent && (
-                  <span aria-hidden className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-40 blur-2xl" style={{ background: accent }} />
-                )}
-                <dt className="relative text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{f.label}</dt>
-                <dd className="relative mt-2 flex items-center gap-2.5">
-                  {Icon && accent && (
-                    // size-7 on phones: at 375 px the 36 px tile left the value ~70 px, so "1021 hPa" and
-                    // "12 km/h W" broke onto two lines (live, 12.09.2026). 8 px more keeps them on one.
-                    <span className="grid size-7 shrink-0 place-items-center rounded-lg sm:size-9 sm:rounded-xl" style={{ background: `${tint(accent, 12)}`, boxShadow: `inset 0 0 0 1px ${tint(accent, 20)}` }}>
-                      <Icon className="size-4 sm:size-5" strokeWidth={1.9} style={{ color: accent }} />
-                    </span>
-                  )}
-                  {/* Wraps rather than truncates. At 375px the tile gives the value ~70px, and
-                      `truncate` spent that on an ellipsis instead of the reading: measured
-                      30.08.2026 the wind tile rendered "16 km…" and dropped the compass bearing
-                      entirely, and "1013 hPa" lost its unit by three pixels. Two tight lines cost
-                      one row of height and keep the number, its unit and its direction. */}
-                  <span className="tnum min-w-0 text-[15px] font-semibold leading-tight [overflow-wrap:anywhere] sm:text-base" style={accent ? { color: accent } : undefined}>{f.value}</span>
-                </dd>
-                {badge && (
-                  <span
-                    className={`relative mt-2 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${lvl === 3 ? "weathervio-alarm" : ""}`}
-                    style={badgeColor ? { background: `${tint(badgeColor, 13)}`, color: badgeColor } : { background: "rgba(255,255,255,0.06)", color: "var(--color-ink-soft)" }}
-                  >
-                    {badge}
-                  </span>
-                )}
-                {/* Where the value sits in its band — matches the AQI + Pollen sibling cards. */}
-                {lvl != null && accent && (
-                  <div className="relative mt-2"><LevelBar level={Math.min(3, lvl) as 0 | 1 | 2 | 3} color={accent} /></div>
-                )}
-              </div>
-            );
-          })}
-        </dl>
+        ))}
       </section>
 
       {/* The page's lead paragraph. Still `data-speakable` and still the first prose after the
