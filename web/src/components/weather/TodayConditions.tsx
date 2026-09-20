@@ -49,8 +49,12 @@ export function TodayConditions({ label, items, moreHref, moreLabel }: Props) {
     <section className="rounded-3xl glass p-5" aria-label={label}>
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-sm font-semibold text-ink">{label}</h2>
+        {/* §25: "Minimum Touch Target: ca. 44px." Als blosse Textzeile war dieser Link
+            39 x 16 px — mit dem Daumen auf einem Telefon nicht sicher zu treffen. Die
+            Trefferflaeche waechst ueber Polsterung (min-h-11), der negative Rand haelt die
+            Kopfzeile dabei auf ihrer Hoehe, und sichtbar aendert sich nichts. */}
         {moreHref && moreLabel && (
-          <a href={moreHref} className="shrink-0 text-xs font-medium text-brand transition hover:underline">
+          <a href={moreHref} className="-mx-2 -my-3 inline-flex min-h-11 shrink-0 items-center px-2 text-xs font-medium text-brand transition hover:underline">
             {moreLabel}
           </a>
         )}

@@ -242,7 +242,8 @@ export function WeatherHero({
                 </span>
               )}
             </div>
-            <div className="mt-2 text-[19px] font-medium leading-tight sm:text-[22px]">{condition}</div>
+            {/* §33: Zustand 20-26 px. 19 lag knapp darunter. */}
+            <div className="mt-2 text-[20px] font-medium leading-tight sm:text-[23px]">{condition}</div>
             {feelsLike && (
               <div className="mt-0.5 text-[13px] sm:text-sm" style={{ color: surface.secondaryText }}>
                 {feelsLike}
@@ -326,7 +327,8 @@ export function WeatherHero({
                     <span className="shrink-0" style={{ color: surface.accent }} aria-hidden>
                       {m.icon}
                     </span>
-                    <span className="tnum text-[17px] font-semibold leading-tight sm:text-lg [overflow-wrap:anywhere]">
+                    {/* §33: Metrikwert 18-22 px. 17 lag knapp darunter. */}
+                    <span className="tnum text-[18px] font-semibold leading-tight sm:text-[20px] [overflow-wrap:anywhere]">
                       {m.value}
                     </span>
                   </dd>

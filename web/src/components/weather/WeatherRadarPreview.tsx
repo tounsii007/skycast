@@ -75,7 +75,11 @@ export function WeatherRadarPreview({ label, detail, place, lat, lon, href, link
           <h2 className="text-sm font-semibold text-ink">{label}</h2>
           {detail && <p className="mt-0.5 text-xs text-ink-soft">{detail}</p>}
         </div>
-        <a href={href} className="shrink-0 text-xs font-medium text-brand transition hover:underline">
+        {/* §25: "Minimum Touch Target: ca. 44px." Als blosse Textzeile war dieser Link
+            39 x 16 px — mit dem Daumen auf einem Telefon nicht sicher zu treffen. Die
+            Trefferflaeche waechst ueber Polsterung, der negative Rand haelt die Kopfzeile
+            dabei auf ihrer Hoehe, und sichtbar aendert sich nichts. */}
+          <a href={href} className="-mx-2 -my-3 inline-flex min-h-11 shrink-0 items-center px-2 text-xs font-medium text-brand transition hover:underline">
           {linkLabel}
         </a>
       </div>
