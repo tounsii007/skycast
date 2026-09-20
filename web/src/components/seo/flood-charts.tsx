@@ -6,6 +6,7 @@ import { ACCENTS, tint } from "@/lib/colors";
 import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import type { FloodForecastDay } from "@/lib/flood-server";
+import { numRange } from "@/lib/i18n-punctuation";
 
 const num = (v: number, bcp: string) =>
   fmtNum(v, bcp, v >= 100 ? { maximumFractionDigits: 0 } : { maximumFractionDigits: v >= 10 ? 1 : 2 });
@@ -104,8 +105,8 @@ export function EnsembleChart({
     const lo = typeof d.min === "number" ? d.min : null;
     const up = typeof d.max === "number" ? d.max : null;
     const subParts: string[] = [];
-    if (p25 != null && p75 != null) subParts.push(`${num(p25, bcp)}–${num(p75, bcp)} ${unit}`);
-    if (lo != null && up != null) subParts.push(`${rangeLabel} ${num(lo, bcp)}–${num(up, bcp)}`);
+    if (p25 != null && p75 != null) subParts.push(`${numRange(num(p25, bcp), num(p75, bcp), bcp)} ${unit}`);
+    if (lo != null && up != null) subParts.push(`${rangeLabel} ${numRange(num(lo, bcp), num(up, bcp), bcp)}`);
     return {
       xPct: (x(i) / W) * 100,
       accent: ACCENTS.info,
@@ -450,7 +451,7 @@ export function EnsembleFanChart({
   for (let i = 0; i < n; i++) {
     if (!Number.isFinite(med[i])) continue;
     const parts: string[] = [];
-    if (Number.isFinite(lo[i]) && Number.isFinite(hi[i])) parts.push(`${rangeLabel} ${num(lo[i], bcp)}–${num(hi[i], bcp)}`);
+    if (Number.isFinite(lo[i]) && Number.isFinite(hi[i])) parts.push(`${rangeLabel} ${numRange(num(lo[i], bcp), num(hi[i], bcp), bcp)}`);
     parts.push(membersLabel);
     cols.push({
       xPct: (x(i) / W) * 100,

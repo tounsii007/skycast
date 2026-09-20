@@ -4,6 +4,7 @@ import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { localizedCondition } from "@/lib/weather-codes";
 import { fmtTemp } from "@/lib/units";
 import { useLocale } from "@/lib/i18n";
+import { numRange } from "@/lib/i18n-punctuation";
 import type { UnitSystem } from "@/lib/types";
 import type { OutlookDay } from "./OutlookStrip";
 
@@ -18,7 +19,7 @@ export function OutlookSummary({ day, units }: { day: OutlookDay | null; units: 
   const { code, tag } = useLocale();
   if (!day) return null;
   const condition = localizedCondition(day.weatherCode, code);
-  const range = `${fmtTemp(day.tempMin, units, true, tag)}–${fmtTemp(day.tempMax, units, true, tag)}`;
+  const range = numRange(fmtTemp(day.tempMin, units, true, tag), fmtTemp(day.tempMax, units, true, tag), tag);
   return (
     <span
       className="inline-flex items-center gap-2 rounded-2xl glass px-3 py-1.5"

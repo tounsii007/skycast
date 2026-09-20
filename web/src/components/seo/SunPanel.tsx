@@ -5,6 +5,7 @@ import { clockMinutes, uvBand } from "@/lib/units";
 import { sunWindows } from "@/lib/seo/aviation-ops";
 import { SunArc } from "@/components/seo/SunArc";
 import { Sunrise, Sunset, Sun, Moon, Eye } from "lucide-react";
+import { numRange } from "@/lib/i18n-punctuation";
 
 const hhmm = (min: number) => {
   const m = ((Math.round(min) % 1440) + 1440) % 1440;
@@ -38,8 +39,8 @@ export function SunPanel({ lang, sunriseIso, sunsetIso, uvMax, tz }: {
   const rows: Array<{ Icon: typeof Sun; label: string; value: string; color: string }> = [
     { Icon: Sunrise, label: s("sunriseLabel"), value: riseStr, color: ACCENTS.mod },
     { Icon: Sunset, label: s("sunsetLabel"), value: setStr, color: ACCENTS.hot },
-    { Icon: Sun, label: s("sunGolden"), value: `${hhmm(w.goldenAM[0])}–${hhmm(w.goldenAM[1])} · ${hhmm(w.goldenPM[0])}–${hhmm(w.goldenPM[1])}`, color: ACCENTS.warn },
-    { Icon: Moon, label: s("sunBlue"), value: `${hhmm(w.blueAM[0])}–${hhmm(w.blueAM[1])} · ${hhmm(w.bluePM[0])}–${hhmm(w.bluePM[1])}`, color: ACCENTS.info },
+    { Icon: Sun, label: s("sunGolden"), value: `${numRange(hhmm(w.goldenAM[0]), hhmm(w.goldenAM[1]), lang)} · ${numRange(hhmm(w.goldenPM[0]), hhmm(w.goldenPM[1]), lang)}`, color: ACCENTS.warn },
+    { Icon: Moon, label: s("sunBlue"), value: `${numRange(hhmm(w.blueAM[0]), hhmm(w.blueAM[1]), lang)} · ${numRange(hhmm(w.bluePM[0]), hhmm(w.bluePM[1]), lang)}`, color: ACCENTS.info },
   ];
 
   return (

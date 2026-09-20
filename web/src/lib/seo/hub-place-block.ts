@@ -1,3 +1,4 @@
+import { numRange } from "@/lib/i18n-punctuation";
 // SERVER-ONLY. Der Ortsblock, den die Hubs /pollen und /air-quality ueber ihrem Verzeichnis
 // zeigen — fertig gerechnet und FERTIG UEBERSETZT, damit der Browser nur noch zeichnen muss.
 //
@@ -119,8 +120,8 @@ export async function pollenHubBlock(lat: number, lon: number, lang: PageLang, c
   const loads = hourLoads(ext.pollenHours ?? []);
   const insights = pollenInsights(loads);
   const hm = (iso: string) => iso.slice(11, 16);
-  const peakRange = insights.peak ? `${hm(insights.peak.from)}–${hm(insights.peak.to)}` : null;
-  const lowRange = insights.low ? `${hm(insights.low.from)}–${hm(insights.low.to)}` : null;
+  const peakRange = insights.peak ? numRange(hm(insights.peak.from), hm(insights.peak.to), lang) : null;
+  const lowRange = insights.low ? numRange(hm(insights.low.from), hm(insights.low.to), lang) : null;
   // Regen waescht Pollen aus der Luft — die Wetter-x-Pollen-Verbindung, die diese Seite von
   // einer Konzentrationstabelle unterscheidet. Bester Aufwand: faellt die Vorhersage aus,
   // steht dort „nicht erwartet", und die Zeile im Fliesstext entfaellt.

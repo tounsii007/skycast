@@ -12,6 +12,7 @@ import { layerSpec, type OutlookLayer } from "@/lib/outlook-layers";
 import { localizedCondition } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { useLocale } from "@/lib/i18n";
+import { wideRange } from "@/lib/i18n-punctuation";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { WindStreaks } from "./WindStreaks";
 import { AmbientFx } from "./AmbientFx";
@@ -283,7 +284,9 @@ export function CountryMap({
     const parts: string[] = [`${localizedCountry(cc, code, cc)} — ${dayLabel}`];
     if (fieldStats) {
       parts.push(
-        `${t(spec.labelKey)}: ${spec.fmt(fieldStats.min, units, tag)} – ${spec.fmt(fieldStats.mean, units, tag)} – ${spec.fmt(fieldStats.max, units, tag)}`,
+        // min – Mittel – max: zweimal geschachtelt, damit die Kette im Japanischen die enge
+        // Wellenlinie bekommt und lateinisch den Strich mit Luft auf beiden Seiten.
+        `${t(spec.labelKey)}: ${wideRange(spec.fmt(fieldStats.min, units, tag), wideRange(spec.fmt(fieldStats.mean, units, tag), spec.fmt(fieldStats.max, units, tag), tag), tag)}`,
       );
     }
     // Warmest/coldest CITY only frames the temperature layer (the others already
@@ -713,7 +716,9 @@ export function CountryMap({
         <div
           className="pointer-events-none absolute bottom-3 left-3 z-[4] flex items-center gap-2 rounded-xl glass px-2.5 py-1.5"
           role="img"
-          aria-label={`${t(spec.labelKey)}: ${spec.fmt(tMin, units, tag)} – ${fieldStats ? `${spec.fmt(fieldStats.mean, units, tag)} – ` : ""}${spec.fmt(tMax, units, tag)}`}
+          aria-label={`${t(spec.labelKey)}: ${fieldStats
+            ? wideRange(spec.fmt(tMin, units, tag), wideRange(spec.fmt(fieldStats.mean, units, tag), spec.fmt(tMax, units, tag), tag), tag)
+            : wideRange(spec.fmt(tMin, units, tag), spec.fmt(tMax, units, tag), tag)}`}
         >
           <span className="on-glass text-[11px] font-bold tnum text-ink">{spec.fmt(tMin, units, tag)}</span>
           {/* Gradient with a dot marking where the national MEAN sits on the ramp,

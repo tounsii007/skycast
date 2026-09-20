@@ -69,6 +69,7 @@ import { type ForecastVariant, variantStrings, variantNavLabels } from "@/lib/se
 import type { City } from "@/lib/world-cities";
 import type { GeoPlace } from "@/lib/types";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
+import { numRange } from "@/lib/i18n-punctuation";
 
 const round = (n: number) => Math.round(n);
 
@@ -417,7 +418,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     // German keeps it: its labels are partly nouns ("Regen", "Nebel"), which stay capitalised.
     // Caseless scripts (ar/fa/ja/zh/ko) pass through unchanged. Until v1.26.14 only English did this.
     const cnd = (s: string) => (lang === "de" ? s : s.toLocaleLowerCase(bcp));
-    const range = (lo: number, hi: number) => `${round(lo)}–${round(hi)} °C`;
+    const range = (lo: number, hi: number) => `${numRange(round(lo), round(hi), lang)} °C`;
     if (variant === "tomorrow") {
       const d = fc.daily[1];
       vH1 = vt.h1.tomorrow(cityLabel);
@@ -896,7 +897,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 {/* Same highlight tiles as the 14-day view (v1.26.8): every tile named — the rain,
                     wind and UV tiles had no label at all — each in its metric's colour. */}
                 {highlightTile(Droplets, ACCENTS.info, precipLabel, `${round(tomorrow.precipProb)}%`, `${round(tomorrow.precipSum ?? 0)} mm`, "p")}
-                {highlightTile(Wind, ACCENTS.teal, t.facts.wind, `${round(tomorrow.windMax)} ${kmh}`, `${round(tomorrow.windMin)}–${round(tomorrow.windMax)} ${kmh}${tmWindDir ? ` · ${tmWindDir}` : ""}`, "w")}
+                {highlightTile(Wind, ACCENTS.teal, t.facts.wind, `${round(tomorrow.windMax)} ${kmh}`, `${numRange(round(tomorrow.windMin), round(tomorrow.windMax), lang)} ${kmh}${tmWindDir ? ` · ${tmWindDir}` : ""}`, "w")}
                 {highlightTile(SunMedium, ACCENTS.extreme, t.facts.uv, `${round(tomorrow.uvMax)}`, null, "u")}
                 {/* Only with a value: when the forecast carried no sun times these three tiles
                     rendered a bare "—" each — half the card saying nothing (11.09.2026). */}

@@ -13,6 +13,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pollenHubCopy, POLLEN_SEASON } from "@/lib/seo/pollen-hub-copy";
 import { RANK_COLOR } from "@/lib/seo/pollen-rank";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { wideRange } from "@/lib/i18n-punctuation";
 
 export function PollenSeasonCalendar({ lang }: { lang: PageLang }) {
   const bcp = BCP47[lang];
@@ -31,7 +32,7 @@ export function PollenSeasonCalendar({ lang }: { lang: PageLang }) {
           <li key={row.key} className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="w-28 shrink-0 text-sm font-medium text-ink">{ps(lang, `pollen.type.${row.key}`)}</span>
             <span className="tnum order-last w-full text-xs text-ink-dim sm:order-none sm:w-36">
-              {monthName(row.from)} – {monthName(row.to)}
+              {wideRange(monthName(row.from), monthName(row.to), lang)}
             </span>
             {/* Zwoelf Spalten = zwoelf Monate. Die Spanne ist eingefaerbt, der Rest bleibt die
                 leere Flaeche der Karte; das liest sich auf 375 px genauso wie auf dem Schirm. */}

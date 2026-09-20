@@ -21,6 +21,7 @@ import { radarProviderIdFor } from "@/lib/radar/coverage";
 import { RADAR_MIN_ZOOM } from "@/lib/radar/tile-request";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
+import { numRange } from "@/lib/i18n-punctuation";
 import { useGeolocate } from "@/lib/use-geolocate";
 import { legendAriaLabel } from "@/lib/legend";
 import { localizedCondition, weatherKind } from "@/lib/weather-codes";
@@ -1347,7 +1348,7 @@ export function WeatherMap() {
         <div className="pointer-events-none absolute left-1/2 top-4 z-10 hidden -translate-x-1/2 items-center gap-3 rounded-2xl glass px-3.5 py-2 text-xs lg:flex">
           <span className="flex items-center gap-1.5">
             <Thermometer className="size-3.5 text-warn" aria-hidden="true" />
-            <span className="tnum font-semibold text-ink">{fmtTemp(vp.tMin, units, true, tag)}–{fmtTemp(vp.tMax, units, true, tag)}</span>
+            <span className="tnum font-semibold text-ink">{numRange(fmtTemp(vp.tMin, units, true, tag), fmtTemp(vp.tMax, units, true, tag), tag)}</span>
           </span>
           <span className="flex items-center gap-1.5">
             <WindIcon className="size-3.5 text-brand" aria-hidden="true" />
@@ -1547,6 +1548,7 @@ function PointMetric({ label, value }: { label: string; value: string }) {
 }
 
 function Legend({ title, stops, ticks, unit, anchors, wide }: { title: string; stops: string[]; ticks: string[]; unit?: string; anchors?: [string, string]; wide?: boolean }) {
+  const { tag } = useLocale();
   // Pinned LTR: the colour ramp is a fixed `linear-gradient(90deg, …)`, so its
   // tick / anchor rows must lay out left-to-right too, or they desync in RTL.
   // `wide` is the premium temperature legend — a large horizontal colour bar
@@ -1561,7 +1563,7 @@ function Legend({ title, stops, ticks, unit, anchors, wide }: { title: string; s
       </div>
       <div
         role="img"
-        aria-label={legendAriaLabel(title, ticks, unit)}
+        aria-label={legendAriaLabel(title, ticks, unit, tag)}
         className={`${wide ? "h-2.5" : "h-2"} ${barW} rounded-full ring-1 ring-white/15`}
         style={{ background: `linear-gradient(90deg, ${stops.join(",")})` }}
       />

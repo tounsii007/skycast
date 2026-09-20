@@ -8,6 +8,7 @@
 // archive and frames everything against a fixed 1991-2020 baseline (CLINO).
 import { num } from "./weathervio-api";
 import type { ArchiveResponse, ClimateSet } from "./climate-fields";
+import { numRange } from "./i18n-punctuation";
 
 /* ------------------------------ pure helpers ------------------------------- */
 
@@ -213,7 +214,17 @@ export interface Climate {
   /** ISO timestamp of when this brief was computed server-side (set by the
    *  /api/climate-brief route + its cache). Absent for a direct client compute. */
   computedAt?: string;
-  baseline: string; // "1991–2020"
+  /** Das Etikett des Basiszeitraums, wie es VOR v1.28.28 gebaut wurde ("2016–2025").
+   *  Nur noch der Rueckfall: der Strich darin ist sprachlos, und im Japanischen ist er falsch.
+   *  Lies es ueber `baselineLabel(c, lang)`, nie direkt. Bleibt liegen, weil Briefs aus dem
+   *  Redis-Cache (bis zu einem Jahr) die beiden Jahresfelder darunter noch nicht tragen. */
+  baseline: string;
+  /** Die Jahre des Basiszeitraums als ZAHLEN, damit das Etikett erst beim Rendern entsteht.
+   *  OPTIONAL, obwohl mapClimate sie immer setzt — dieselbe Cache-Vorsicht wie bei
+   *  monthlyMaxNormal: ein aelterer Brief hat sie nicht, und der Leser faellt dann auf
+   *  `baseline` zurueck statt "undefined〜undefined" zu drucken. */
+  baselineFrom?: number;
+  baselineTo?: number;
   refYear: number;
   refYearDays: number; // N of days present for the reference year (partial-year guard)
   monthlyTempNormal: Array<number | null>;
@@ -256,6 +267,13 @@ const nums = (a: Array<number | null>): number[] => a.map((x) => num(x)).filter(
 /** The most-extreme value (argmax/argmin) plus up to `n` DISTINCT record events
  *  (≥ `gapDays` apart) most-extreme first — so a record carries several dates
  *  across the window, not consecutive days of one heatwave. */
+/** Das Etikett des Basiszeitraums in der Schreibweise der Seitensprache — 「2016〜2025」 im
+ *  Japanischen, „2016–2025“ sonst. Ein Brief aus dem Cache, der die Jahresfelder noch nicht
+ *  traegt, faellt auf das mitgelieferte Etikett zurueck. */
+export function baselineLabel(c: Pick<Climate, "baseline" | "baselineFrom" | "baselineTo">, lang: string): string {
+  return c.baselineFrom != null && c.baselineTo != null ? numRange(c.baselineFrom, c.baselineTo, lang) : c.baseline;
+}
+
 function extreme(
   dates: string[],
   values: Array<number | null>,
@@ -352,9 +370,12 @@ export function mapClimate(
   const baseYearNums = [...new Set(nDates.map(yearOf))].sort((a, b) => a - b);
   const baseYears = Math.max(1, baseYearNums.length);
   // Label the actual fetched window (e.g. "2016–2025") rather than a fixed CLINO.
-  const baselineLabel = baseYearNums.length
-    ? `${baseYearNums[0]}–${baseYearNums[baseYearNums.length - 1]}`
-    : `${refYear - 10}–${refYear - 1}`;
+  const baseFrom = baseYearNums.length ? baseYearNums[0] : refYear - 10;
+  const baseTo = baseYearNums.length ? baseYearNums[baseYearNums.length - 1] : refYear - 1;
+  // Das Rueckfall-Etikett im Brief: bewusst die LATEINISCHE Form, weil die Datenschicht keine
+  // Seitensprache kennt. Gelesen wird es nur, wenn ein alter Cache-Eintrag die beiden Jahre
+  // nicht traegt — `baselineLabel(c, lang)` setzt es sonst in der Sprache der Seite.
+  const baseSpan = numRange(baseFrom, baseTo, "en");
 
   // Records over the BASELINE window only (the last 10 complete years) — not the
   // partial reference year — so "records" means exactly "in the last 10 years".
@@ -439,7 +460,9 @@ export function mapClimate(
     latitude: num(normalsRaw?.latitude),
     longitude: num(normalsRaw?.longitude),
     timezone: normalsRaw?.timezone ?? "UTC",
-    baseline: baselineLabel,
+    baseline: baseSpan,
+    baselineFrom: baseFrom,
+    baselineTo: baseTo,
     refYear,
     refYearDays: nums(yMean).length, // days that actually have data (ERA5 lags ~5d)
     monthlyTempNormal,

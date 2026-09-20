@@ -5,6 +5,7 @@
 // from the forecast payload) so it unit-tests without a network.
 import type { Forecast } from "@/lib/types";
 import type { Climate } from "@/lib/climate";
+import { numRange, wideRange } from "./i18n-punctuation";
 
 export interface LongRangeDay {
   date: string;
@@ -39,7 +40,12 @@ const fmtRange = (from: string, to: string) => {
   const t = new Date(`${to}T00:00:00Z`);
   const day = (d: Date) => d.getUTCDate();
   const mon = (d: Date) => d.toLocaleDateString("en", { month: "short", timeZone: "UTC" });
-  return f.getUTCMonth() === t.getUTCMonth() ? `${day(f)}–${day(t)} ${mon(t)}` : `${day(f)} ${mon(f)} – ${day(t)} ${mon(t)}`;
+  // Der Monatsname kommt hier aus `toLocaleDateString("en")`: dieses Etikett ist englisch,
+  // und der Bereichsstrich deshalb ausdrücklich der lateinische. Wer das Etikett je
+  // lokalisiert, reicht die Sprache an beide Stellen durch — nicht nur an den Monat.
+  return f.getUTCMonth() === t.getUTCMonth()
+    ? `${numRange(day(f), day(t), "en")} ${mon(t)}`
+    : wideRange(`${day(f)} ${mon(f)}`, `${day(t)} ${mon(t)}`, "en");
 };
 const num = (x: number | null | undefined): number => (x == null ? NaN : Number(x));
 

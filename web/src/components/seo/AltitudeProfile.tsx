@@ -1,5 +1,6 @@
 import { Snowflake } from "lucide-react";
 import { ACCENTS, tint } from "@/lib/colors";
+import { wideRange } from "@/lib/i18n-punctuation";
 
 /**
  * Mountain cross-section for the /ski page: shows how conditions change with altitude — the snow
@@ -29,7 +30,7 @@ const SNOW_DOT = ACCENTS.info;
 const BARE_DOT = ACCENTS.mod;
 const PILL = "rounded-full bg-[#0b1220]/80 text-white shadow-sm backdrop-blur-sm";
 
-export function AltitudeProfile({ baseM, snowLineM, baseTemp, labels = EN_ALT }: { baseM: number; snowLineM: number | null; baseTemp: number; labels?: AltitudeLabels }) {
+export function AltitudeProfile({ baseM, snowLineM, baseTemp, labels = EN_ALT, lang = "en" }: { baseM: number; snowLineM: number | null; baseTemp: number; labels?: AltitudeLabels; lang?: string }) {
   const summitM = baseM + 1400;
   const span = summitM - baseM;
   const LAPSE = 6.5; // °C per 1000 m
@@ -61,7 +62,7 @@ export function AltitudeProfile({ baseM, snowLineM, baseTemp, labels = EN_ALT }:
     <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_12.5rem]">
       <div
         role="group"
-        aria-label={`${labels.base} – ${labels.summit}`}
+        aria-label={wideRange(labels.base, labels.summit, lang)}
         className="relative h-52 overflow-hidden rounded-2xl sm:h-60 lg:h-auto lg:min-h-60"
         style={{ background: `linear-gradient(to bottom, ${tint(ACCENTS.info, 16)}, ${tint(ACCENTS.info, 4)})` }}
       >

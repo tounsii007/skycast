@@ -44,6 +44,7 @@ import { getFestWeather } from "@/lib/oktoberfest-server";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { clampTitle } from "./title-clamp";
 import { frInterpolate } from "./fr-liaison";
+import { wideRange } from "@/lib/i18n-punctuation";
 
 const round = (n: number) => Math.round(n);
 const interp = (s: string, p: Record<string, string>, lang?: string) =>
@@ -71,7 +72,7 @@ function editionLabel(ed: Edition, lang: PageLang): string {
   const dm = { day: "numeric", month: "long", timeZone: "UTC" } as const;
   const s = new Intl.DateTimeFormat(tag, dm).format(new Date(`${ed.start}T00:00:00Z`));
   const e = new Intl.DateTimeFormat(tag, { ...dm, year: "numeric" }).format(new Date(`${ed.end}T00:00:00Z`));
-  return ed.start === ed.end ? e : `${s} – ${e}`;
+  return ed.start === ed.end ? e : wideRange(s, e, lang);
 }
 
 /**
@@ -133,7 +134,7 @@ export async function eventMetadata(slug: string, lang: PageLang): Promise<Metad
     const fmtShort = (iso: string) => new Intl.DateTimeFormat(BCP47[ogLang], { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
     const ogDates = ogLang === lang ? dates : editionLabel({ start: ed.start, end: ed.end, year: ed.year, exact: true } as Edition, "en");
     const venue = `Theresienwiese · ${localizedCity("Munich", ogLang)}, ${localizedCountry("DE", ogLang, "Germany")}`;
-    const ogParams = new URLSearchParams({ y: String(ed.year), d: `${fmtShort(ed.start)} – ${ogDates}`, v: venue });
+    const ogParams = new URLSearchParams({ y: String(ed.year), d: wideRange(fmtShort(ed.start), ogDates, ogLang), v: venue });
     const images = [{ url: `${SITE_URL}/og/oktoberfest?${ogParams.toString()}`, width: 1200, height: 630, alt: title }];
     return {
       title,
@@ -450,14 +451,14 @@ async function OktoberfestPage({ lang }: { lang: PageLang }) {
     { q: interp(tr(lang, "okt.faqQ3"), P, lang), a: interp(tr(lang, "okt.faqA3"), P, lang) },
   ];
 
-  const dates = `${fmtDayY(ed.start)} – ${fmtDayY(ed.end)}`;
+  const dates = wideRange(fmtDayY(ed.start), fmtDayY(ed.end), lang);
   const name = `Oktoberfest ${ed.year}`;
   const description = interp(m.oktDescTpl, { year: String(ed.year), dates }, lang);
   const ogLang = ogLangFor(lang);
   const ogTag = BCP47[ogLang];
   const ogDay = (iso: string) => new Intl.DateTimeFormat(ogTag, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
   const ogDayY = (iso: string) => new Intl.DateTimeFormat(ogTag, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
-  const ogImage = `${SITE_URL}/og/oktoberfest?${new URLSearchParams({ y: String(ed.year), d: `${ogDay(ed.start)} – ${ogDayY(ed.end)}`, v: `${venueName} · ${localizedCity(city, ogLang)}, ${localizedCountry(countryCode, ogLang, country)}` }).toString()}`;
+  const ogImage = `${SITE_URL}/og/oktoberfest?${new URLSearchParams({ y: String(ed.year), d: wideRange(ogDay(ed.start), ogDayY(ed.end), ogLang), v: `${venueName} · ${localizedCity(city, ogLang)}, ${localizedCountry(countryCode, ogLang, country)}` }).toString()}`;
   // Same connected @graph as the generic event pages, but with Oktoberfest's real specifics
   // kept: the Place is the fixed VENUE (Theresienwiese, full street address), the Festival
   // carries its genuine organizer (the City of Munich) and free-admission fact. All entities

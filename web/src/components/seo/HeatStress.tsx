@@ -37,6 +37,7 @@ import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { dayColumnLabel } from "@/lib/day-column";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
+import { wideRange } from "@/lib/i18n-punctuation";
 
 /** Level → accent (good → extreme), mirroring the status ramp in colors.ts. */
 const LEVEL_ACCENT: Record<HeatStressLevel, string> = {
@@ -321,7 +322,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
             <span className="inline-flex items-center gap-1.5"><span className="h-0.5 w-4 rounded" style={{ background: ACCENTS.hot }} /> {p("apparent")}</span>
             <span className="inline-flex items-center gap-1.5"><span className="h-0.5 w-4 rounded" style={{ background: ACCENTS.info }} /> {p("wetBulb")}</span>
             <span className="inline-flex items-center gap-1.5"><WeatherIcon code={0} isDay className="size-3 text-ink-dim" strokeWidth={1.6} /> {p("skyLabel")}</span>
-            <span className="tnum">{deg(yMin, 0)} – {deg(yMax, 0)}</span>
+            <span className="tnum">{wideRange(deg(yMin, 0), deg(yMax, 0), lang)}</span>
           </div>
         </section>
       )}

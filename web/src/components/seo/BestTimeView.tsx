@@ -26,6 +26,7 @@ import { hotCls, hotStyle } from "@/lib/hot";
 import { trailLd, geoPlaceLd, webPageLd, faqLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
+import { baselineLabel } from "@/lib/climate";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
@@ -496,7 +497,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
 
       <section className="rounded-3xl glass p-5">
         <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink">{t("monthByMonth")}<InfoTip label={t("monthTip")} /></h2>
-        <p className="mt-1 text-[11px] text-ink-dim">{t("monthByMonthSub", { baseline: clim.baseline })}</p>
+        <p className="mt-1 text-[11px] text-ink-dim">{t("monthByMonthSub", { baseline: baselineLabel(clim, lang) })}</p>
         {/* 12 comfort tiles (6×2 on phones, one row from sm) + a month table that is a card list
             on phones and a real grid with a header row from md — see BestTimeMonths.tsx. */}
         <MonthStrip rows={monthRows} labels={monthLabels} lang={lang} />

@@ -30,6 +30,7 @@ import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
+import { numRange, wideRange } from "@/lib/i18n-punctuation";
 
 const round = (n: number) => Math.round(n);
 const dShort = (iso: string, bcp: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { day: "numeric", month: "short", timeZone: "UTC" });
@@ -38,7 +39,9 @@ const weekRange = (from: string, to: string, bcp: string) => {
   const f = new Date(`${from}T00:00:00Z`), t = new Date(`${to}T00:00:00Z`);
   const day = (d: Date) => d.getUTCDate();
   const mon = (d: Date) => d.toLocaleDateString(bcp, { month: "short", timeZone: "UTC" });
-  return f.getUTCMonth() === t.getUTCMonth() ? `${day(f)}–${day(t)} ${mon(t)}` : `${day(f)} ${mon(f)} – ${day(t)} ${mon(t)}`;
+  return f.getUTCMonth() === t.getUTCMonth()
+    ? `${numRange(day(f), day(t), bcp)} ${mon(t)}`
+    : wideRange(`${day(f)} ${mon(f)}`, `${day(t)} ${mon(t)}`, bcp);
 };
 
 const resolve = async (segs: string[]) => (await resolveCityLoose(segs))?.city ?? (await resolveCityServer(segs));

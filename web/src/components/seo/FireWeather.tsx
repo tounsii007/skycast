@@ -23,6 +23,7 @@ import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
+import { numRange } from "@/lib/i18n-punctuation";
 import { FaqList } from "@/components/seo/FaqList";
 import { ViewProse } from "@/components/seo/ViewProse";
 import { Flag } from "@/components/ui/Flag";
@@ -250,7 +251,7 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
               })}
             </div>
           </ScrubOverlay>
-          <div className="mt-2 text-[10px] text-ink-dim">{p("scoreLabel")} 0–100</div>
+          <div className="mt-2 text-[10px] text-ink-dim">{p("scoreLabel")} {numRange(0, 100, lang)}</div>
         </section>
       )}
 

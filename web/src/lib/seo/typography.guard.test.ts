@@ -346,6 +346,46 @@ describe("localisation typography", () => {
     expect(bad.slice(0, 12).join("\n")).toBe("");
   });
 
+  it("draws a Japanese number range with the wave dash, not the en dash", () => {
+    // Ein Bereich zwischen zwei Zahlen wird im Japanischen mit der Wellenlinie 〜 (U+301C)
+    // gezogen: die JMA schreibt ihre Normalperiode 「1991〜2020年」, und der Bestand dieses
+    // Hauses schreibt es genauso. Gemessen am 20.09.2026 über alle 33'809 japanischen Werte:
+    // Skalen und Messbereiche 66 mit 〜 gegen 15 mit –; und `i18n-locales/ja.ts` trug
+    // 「1991〜2020年平年比」 wörtlich neben dem 「1991–2020年比」 aus
+    // `climate-change-locales/ja.ts`. Die – Formen standen in zh.ts, ko.ts, de.ts und fr.ts auf
+    // DENSELBEN Zeilennummern — Vorlagenrest, keine Wahl. Zwei japanische Gegenleser haben die
+    // 35 vorgeschlagenen Werte unabhängig geprüft und 35 getragen.
+    //
+    // NUR ja, wie die ℃-Regel darüber. Chinesisch (波浪号 ～, U+FF5E) und Koreanisch führen
+    // dieselbe Konvention, aber kein Muttersprachler hat sie hier gelesen — ihre Reihe, ihr Tor.
+    //
+    // Der Strich mit ZWEI ENDEN, nie ein Gedankenstrich: links eine Ziffer oder ein
+    // Platzhalter-Ende, rechts eine Ziffer oder ein Platzhalter-Anfang. Deshalb ist
+    // 「p10–p90」 automatisch ausgenommen (rechts steht ein Buchstabe) — beide Leser halten das
+    // Quantil-Etikett für richtig, es ist ein Paar von NAMEN, kein Zahlenbereich.
+    //
+    // Und die Stelle, die der CODE baut, sieht diese Regel NICHT: 34 Stellen in 22 Dateien
+    // setzten den Strich beim Rendern zusammen. Dafür gibt es `numRange`/`wideRange` in
+    // lib/i18n-punctuation.ts; der Wächter dazu steht in i18n-punctuation.test.ts.
+    const RANGE = /(?<=[0-9])[  ]?–[  ]?(?=[0-9{])|(?<=\})[  ]?–[  ]?(?=[{0-9])|(?<=月)–(?=[0-9])/u;
+    // Ausgenommen: ein rein LATEINISCHES Quellen-Token. 「（ERA5 1991–2020）」 nennt den Namen
+    // eines Datensatzes so, wie ECMWF ihn schreibt; beide Leser haben diesen einen Wert
+    // ausdrücklich verworfen. Der Strich gehört dort zum Token, nicht zum japanischen Satz.
+    const LATIN_SOURCE = /ERA5 1991–2020/u;
+    const bad: string[] = [];
+    for (const p of FILES) {
+      for (const [lang, text] of segments(p, readFileSync(p, "utf8"), false)) {
+        if (lang !== "ja") continue;
+        for (const [body] of valueLiterals(text)) {
+          const probe = body.replace(LATIN_SOURCE, "");
+          const m = RANGE.exec(probe);
+          if (m) bad.push(`[ja] ${p.split("/").slice(-2).join("/")} wants 〜: …${probe.slice(Math.max(0, m.index - 24), m.index + 22)}…`);
+        }
+      }
+    }
+    expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
+  });
+
   it("never writes a temperature without the degree sign at all", () => {
     // The rule above catches "24°C" — the missing SPACE. It does not catch "40 C", the missing
     // SIGN, because that is not a temperature expression as far as it is concerned. One of the

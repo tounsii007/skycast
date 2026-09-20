@@ -31,6 +31,7 @@ import { aht } from "@/lib/seo/air-history-i18n";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
+import { numRange } from "@/lib/i18n-punctuation";
 
 const round = (n: number) => Math.round(n);
 const round1 = (n: number) => Math.round(n * 10) / 10;
@@ -447,7 +448,7 @@ function TrendSpark({ yearly, trend, lang }: { yearly: AirHistory["yearly"]; tre
   }));
   return (
     <div dir="ltr">
-      <ScrubOverlay cols={cols} ariaLabel={`PM2.5 ${minX}–${maxX}`}>
+      <ScrubOverlay cols={cols} ariaLabel={`PM2.5 ${numRange(minX, maxX, bcp)}`}>
       <svg viewBox={`0 0 ${W} ${H}`} className="block h-24 w-full" aria-hidden="true" preserveAspectRatio="none">
         <defs>
           <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
@@ -465,7 +466,7 @@ function TrendSpark({ yearly, trend, lang }: { yearly: AirHistory["yearly"]; tre
       </ScrubOverlay>
       <div className="mt-1 flex justify-between text-[10px] text-ink-dim tnum">
         <span>{minX}</span>
-        <span>{fmtNum(Math.round(minY), bcp)}–{fmtNum(Math.round(maxY), bcp)} µg/m³</span>
+        <span>{numRange(fmtNum(Math.round(minY), bcp), fmtNum(Math.round(maxY), bcp), bcp)} µg/m³</span>
         <span>{maxX}</span>
       </div>
     </div>

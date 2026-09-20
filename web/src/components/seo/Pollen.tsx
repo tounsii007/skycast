@@ -36,7 +36,7 @@ import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
-import { listJoin, nameJoin, labelColon } from "@/lib/i18n-punctuation";
+import { listJoin, nameJoin, labelColon, numRange } from "@/lib/i18n-punctuation";
 
 const round = (n: number) => Math.round(n);
 
@@ -131,9 +131,9 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
   // crawlable, screen-reader-friendly info beyond the bar chart alone.
   const loads = hourLoads(ext?.pollenHours ?? []);
   const insights = pollenInsights(loads);
-  const peakRange = insights.peak ? `${hm(insights.peak.from)}–${hm(insights.peak.to)}` : null;
+  const peakRange = insights.peak ? numRange(hm(insights.peak.from), hm(insights.peak.to), lang) : null;
   const peakTypeLabel = insights.peak ? ps(lang, `pollen.type.${insights.peak.topKey}`) : null;
-  const lowRange = insights.low ? `${hm(insights.low.from)}–${hm(insights.low.to)}` : null;
+  const lowRange = insights.low ? numRange(hm(insights.low.from), hm(insights.low.to), lang) : null;
 
   // Rain relief (the pollen × weather combination that sets this page apart): the first upcoming
   // hour with meaningful rain washes pollen out of the air. Best-effort weather fetch — the whole

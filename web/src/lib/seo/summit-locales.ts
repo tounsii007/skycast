@@ -2151,7 +2151,7 @@ export const SUMMIT_LOCALES: Partial<Record<PageLang, Record<string, string>>> =
     "summit.act.stargazing": "星空観察",
     "summit.hazard": "危険指数",
     "summit.hazardLow": "重大な危険なし",
-    "summit.bestWindow": "最適 {start}–{end}",
+    "summit.bestWindow": "最適 {start}〜{end}",
     "summit.noWindow": "翌日は不良",
     "summit.band.0": "不良",
     "summit.band.1": "やや良",

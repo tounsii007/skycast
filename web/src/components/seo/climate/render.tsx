@@ -12,7 +12,7 @@ import { countryName } from "@/lib/seo/place-format";
 import { citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { getClimateProjectionCached, getClimateProjectionProbeCached } from "@/lib/seo/climate-projection-cached";
 import { gateHasData } from "@/lib/seo/data-probe";
-import { hasProjectionData } from "@/lib/climate-change-projection";
+import { hasProjectionData, periodLabel, BASELINE_PERIOD } from "@/lib/climate-change-projection";
 import { projectionMetadata, projectionLd, warmingCategory, heatClassKey, type SubSeg } from "@/lib/seo/climate-change";
 import { getClimateDict, fmt } from "@/lib/seo/climate-change-i18n";
 import { buildContent, signed, round, oneDp, pctStr } from "@/lib/seo/climate-change-content";
@@ -93,7 +93,7 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
             </div>
             <div className="min-w-[220px] flex-1">
               <WarmingStripes trajectory={proj.trajectory} baselineMean={proj.meanTemp.baseline} />
-              <p className="mt-1 text-[10px] text-ink-dim">{fmt(d.ui.stripesCaption, { baseline: proj.baselineLabel }, lang)}</p>
+              <p className="mt-1 text-[10px] text-ink-dim">{fmt(d.ui.stripesCaption, { baseline: periodLabel(BASELINE_PERIOD, lang) }, lang)}</p>
             </div>
           </div>
         </section>

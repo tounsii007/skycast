@@ -27,6 +27,7 @@ import { OktoberfestTrend } from "@/components/seo/OktoberfestTrend";
 import type { FestDay, FestPlaceLink, FestPlaceGroup } from "@/lib/seo/oktoberfest";
 import { FaqList } from "@/components/seo/FaqList";
 import { frInterpolate } from "@/lib/seo/fr-liaison";
+import { numRange, wideRange } from "@/lib/i18n-punctuation";
 
 export interface OktoberfestFacts {
   firstHeld: number;
@@ -189,7 +190,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
             {interp(t("okt.title"), { year }, code)}
           </h1>
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-white/90">
-            <span className="inline-flex items-center gap-1.5"><CalendarDays className="size-4" aria-hidden="true" />{dfRange.format(D(start))} – {dfLong.format(D(end))}</span>
+            <span className="inline-flex items-center gap-1.5"><CalendarDays className="size-4" aria-hidden="true" />{wideRange(dfRange.format(D(start)), dfLong.format(D(end)), tag)}</span>
             <span className="inline-flex items-center gap-1.5"><MapPin className="size-4" aria-hidden="true" />{venue.name}, {lCity}</span>
           </p>
           <span className="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
@@ -205,7 +206,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
       {/* Facts strip */}
       <motion.dl variants={item} className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         {([
-          [CalendarDays, t("okt.factDates"), `${dfDay.format(D(start))} – ${dfDay.format(D(end))}`],
+          [CalendarDays, t("okt.factDates"), wideRange(dfDay.format(D(start)), dfDay.format(D(end)), tag)],
           [Clock, t("okt.factDuration"), interp(t("okt.daysVal"), { n: durationDays }, code)],
           [MapPin, t("okt.factVenue"), `${venue.name}, ${lCity}`],
           [Users, t("okt.factVisitors"), interp(t("okt.visitorsVal"), { n: facts.visitorsMillions }, code)],
@@ -459,7 +460,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
         <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           {([
             [Beer, t("okt.knowTapping"), `„O'zapft is!" · ${facts.tappingHour}:00`],
-            [Clock, t("okt.knowHours"), `${facts.tentOpenWeekday}–${facts.tentCloseWeekday}`],
+            [Clock, t("okt.knowHours"), numRange(facts.tentOpenWeekday, facts.tentCloseWeekday, tag)],
             [Beer, t("okt.knowBeer"), `${fmtNum(facts.litresPerStein, tag)} L · Maß`],
             [Users, t("okt.knowAdmission"), t("okt.knowFree")],
           ] as const).map(([Icon, k, v]) => (

@@ -6,6 +6,7 @@ import { area as d3area, curveMonotoneX, line as d3line } from "d3-shape";
 import { Droplet, Info, Layers, Sparkles } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
+import { numRange, wideRange } from "@/lib/i18n-punctuation";
 import { useLongrange } from "@/lib/hooks";
 import { confidenceBand, trendWord, trimToSentence, type ConeDay, type Longrange } from "@/lib/longrange";
 import { fmtNum, fmtTemp, tempColor, tempInk } from "@/lib/units";
@@ -370,7 +371,7 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
   const last = cone[N - 1];
   const ariaLabel =
     `${t("lr.cone")}: ${t("lr.likely")} ${n0(conv(cone[0].p50), tag)}° → ${n0(conv(last.p50), tag)}°, ` +
-    `${t("lr.range80")} ${n0(conv(last.p10), tag)}–${n0(conv(last.p90), tag)}°, ⌀ ${t("lr.spread")} ${n0(lr.meanSpreadK, tag)} K`;
+    `${t("lr.range80")} ${numRange(n0(conv(last.p10), tag), n0(conv(last.p90), tag), tag)}°, ⌀ ${t("lr.spread")} ${n0(lr.meanSpreadK, tag)} K`;
 
   // Week-by-week read-out of the cone: the real numbers behind the shape.
   const avg = (a: number[]) => a.reduce((s, v) => s + v, 0) / a.length;
@@ -500,7 +501,7 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
                       content={{
                         label: fmtDay(c.date),
                         value: `${n0(conv(c.p50), tag)}°`,
-                        sub: `${t("lr.range80")}: ${n0(conv(c.p10), tag)}–${n0(conv(c.p90), tag)}°`,
+                        sub: `${t("lr.range80")}: ${numRange(n0(conv(c.p10), tag), n0(conv(c.p90), tag), tag)}°`,
                         delta: hover > 0 ? `${dd >= 0 ? "+" : ""}${n0(dd, tag)}° ${t("lr.vsDay")} ${fmtDay(cone[0].date)}` : undefined,
                         deltaColor: dd >= 0 ? tempColor(28) : tempColor(0),
                         accent: tempColor(c.p50),
@@ -547,7 +548,7 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {weeks.map((w) => (
           <div key={w.from} className="metric-tile px-3 py-2.5">
-            <div className="tnum truncate text-[10px] font-medium text-ink-dim">{fmtDay(w.from)} – {fmtDay(w.to)}</div>
+            <div className="tnum truncate text-[10px] font-medium text-ink-dim">{wideRange(fmtDay(w.from), fmtDay(w.to), tag)}</div>
             <div className="mt-1 flex items-baseline gap-1.5" title={t("lr.likely")}>
               <span className="tnum text-xl font-semibold leading-tight" style={{ color: tempInk(w.med) }}>{fmtTemp(w.med, units, true, tag)}</span>
               <span className="text-[10px] font-medium text-ink-dim">P50</span>
@@ -557,7 +558,7 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
               <span className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-sm" style={{ left: `${gPct(w.med)}%`, background: tempColor(w.med) }} />
             </div>
             <div className="tnum mt-1.5 text-[10px] text-ink-soft" title={t("lr.range80")}>
-              <span dir="ltr">{fmtTemp(w.lo, units, true, tag)}–{fmtTemp(w.hi, units, true, tag)}</span>
+              <span dir="ltr">{numRange(fmtTemp(w.lo, units, true, tag), fmtTemp(w.hi, units, true, tag), tag)}</span>
               <span className="text-ink-dim"> · {t("lr.spread")} {n0(w.spread, tag)} K</span>
             </div>
           </div>

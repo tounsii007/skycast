@@ -18,6 +18,7 @@ import {
 import { useLocation } from "@/lib/location-context";
 import { dtf } from "@/lib/intl-cache";
 import { useLocale } from "@/lib/i18n";
+import { wideRange } from "@/lib/i18n-punctuation";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { useHistory } from "@/lib/hooks";
 import { historyTrends, windRose, type HistoryDay } from "@/lib/history";
@@ -209,7 +210,7 @@ export function HistoryView() {
               {fmtTemp(trends.warmest?.tempMax ?? 0, units, true, tag)}
             </span>
           </div>
-          <TempRangeChart days={d} units={units} tag={tag} labels={dayLabels} tickEvery={tickEvery} tickLabel={tickLabel} ariaLabel={`${t("hist.temperature")}: ${fmtTemp(trends.coldest?.tempMin ?? 0, units, true, tag)} – ${fmtTemp(trends.warmest?.tempMax ?? 0, units, true, tag)}`} />
+          <TempRangeChart days={d} units={units} tag={tag} labels={dayLabels} tickEvery={tickEvery} tickLabel={tickLabel} ariaLabel={`${t("hist.temperature")}: ${wideRange(fmtTemp(trends.coldest?.tempMin ?? 0, units, true, tag), fmtTemp(trends.warmest?.tempMax ?? 0, units, true, tag), tag)}`} />
         </GlassCard>
 
         <GlassCard edge="aurora" edgeColor={windColor(prevailing?.speed ?? 0)}>

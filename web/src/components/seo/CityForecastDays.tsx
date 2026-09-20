@@ -18,6 +18,7 @@ import { Sparkline } from "@/components/ui/Sparkline";
 import { BarSeries } from "@/components/ui/BarSeries";
 import { tempColor, fmtNum, fmtPercent } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
+import { numRange } from "@/lib/i18n-punctuation";
 
 // At/above this daily high (°C) the temperature turns red and pulses like a heat alarm —
 // same threshold as the news heat ranking. Reduced-motion users keep the red, lose the blink.
@@ -107,7 +108,7 @@ export function CityForecastDays({ days, labels, kmh, tag }: { days: DayDetail[]
               <span className="order-last w-full truncate ps-[6.5rem] text-xs text-ink-dim sm:order-none sm:w-auto sm:min-w-0 sm:flex-1 sm:ps-0 sm:text-sm lg:w-48 lg:flex-none">{d.condLabel}</span>
               <span className="hidden items-center gap-1 tnum text-xs text-ink-dim sm:flex">
                 <Wind className="size-3 shrink-0" aria-hidden="true" />
-                {fmtNum(round(d.windMin), tag)}–{fmtNum(round(d.windMax), tag)} {kmh}
+                {numRange(fmtNum(round(d.windMin), tag), fmtNum(round(d.windMax), tag), tag)} {kmh}
               </span>
               <span className={`tnum ms-auto inline-flex w-11 shrink-0 items-center justify-end gap-0.5 text-xs sm:ms-0 ${d.precipProb >= 30 ? "text-brand" : "text-ink-dim"}`}>
                 <Droplet className="size-3 shrink-0" aria-hidden="true" />
@@ -197,7 +198,7 @@ function DayPanel({ d, labels, kmh, tag, left, width }: { d: DayDetail; labels: 
               // overlay stays unlabelled — it is context, not the reading).
               formatValue={(n) => `${fmtNum(round(n), tag)}°`}
               times={h.labels}
-              ariaLabel={`${d.dayLabel}: ${fmtNum(round(d.tempMin), tag)}–${fmtNum(round(d.tempMax), tag)}°`}
+              ariaLabel={`${d.dayLabel}: ${numRange(fmtNum(round(d.tempMin), tag), fmtNum(round(d.tempMax), tag), tag)}°`}
               tip={(i) => ({ label: h.labels[i], value: `${fmtNum(round(h.temps[i]), tag)}°`, sub: `${labels.feelsLike} ${fmtNum(round(h.feels[i]), tag)}°`, accent: tempColor(h.temps[i]) })}
             />
           </div>
@@ -222,10 +223,10 @@ function DayPanel({ d, labels, kmh, tag, left, width }: { d: DayDetail; labels: 
       {/* Full stat grid — every detail the daily payload (and hourly, where present) carries. */}
       <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 text-xs sm:grid-cols-3">
         {feelsLo !== null && feelsHi !== null && (
-          <Stat icon={SunMedium} value={feelsLo === feelsHi ? `${fmtNum(feelsLo, tag)}°` : `${fmtNum(feelsLo, tag)}–${fmtNum(feelsHi, tag)}°`} caption={labels.feelsLike} />
+          <Stat icon={SunMedium} value={feelsLo === feelsHi ? `${fmtNum(feelsLo, tag)}°` : `${numRange(fmtNum(feelsLo, tag), fmtNum(feelsHi, tag), tag)}°`} caption={labels.feelsLike} />
         )}
         <Stat icon={Droplets} value={`${fmtNum(d.precipSum, tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} mm`} caption={fmtPercent(round(d.precipProb), tag)} />
-        <Stat icon={Wind} value={`${fmtNum(round(d.windMin), tag)}–${fmtNum(round(d.windMax), tag)} ${kmh}`} caption={labels.wind} />
+        <Stat icon={Wind} value={`${numRange(fmtNum(round(d.windMin), tag), fmtNum(round(d.windMax), tag), tag)} ${kmh}`} caption={labels.wind} />
         <Stat icon={SunMedium} value={`${fmtNum(round(d.uvMax), tag)}`} caption={labels.uv} />
         {humAvg !== null && <Stat icon={Droplet} value={fmtPercent(humAvg, tag)} caption={labels.humidity} />}
         {cloudAvg !== null && <Stat icon={Cloud} value={fmtPercent(cloudAvg, tag)} caption={labels.cloud} />}

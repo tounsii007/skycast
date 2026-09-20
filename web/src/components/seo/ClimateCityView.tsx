@@ -7,7 +7,7 @@ import { resolveCityLooseAny } from "@/lib/seo/resolve-city-server";
 import { getClimateCached, getClimateProbeCached } from "@/lib/seo/climate-cached";
 import { gateHasData } from "@/lib/seo/data-probe";
 import { hasClimateData } from "@/lib/seo/climate-quality";
-import type { ClimateRecord } from "@/lib/climate";
+import { baselineLabel, type ClimateRecord } from "@/lib/climate";
 import type { City } from "@/lib/world-cities";
 import { tempColor, fmtNum } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
@@ -174,6 +174,9 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
     );
   }
 
+  // Das Etikett des Basiszeitraums steht auf dieser Seite elfmal — einmal gebaut, in der
+  // Schreibweise der Seitensprache.
+  const baseline = baselineLabel(clim, lang);
   const temps = clim.monthlyTempNormal;
   const valid = temps.map((t, m) => ({ t, m })).filter((x): x is { t: number; m: number } => x.t != null);
   const warmest = valid.reduce((a, b) => (b.t > a.t ? b : a), valid[0]);
@@ -182,7 +185,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
 
   const anomaly = clim.annualAnomaly;
   const anomalyText = Number.isFinite(anomaly)
-    ? p("climate.city.anomaly", { year, val: num(Math.abs(anomaly), 1), dir: anomaly >= 0 ? p("climate.city.above") : p("climate.city.below"), baseline: clim.baseline })
+    ? p("climate.city.anomaly", { year, val: num(Math.abs(anomaly), 1), dir: anomaly >= 0 ? p("climate.city.above") : p("climate.city.below"), baseline })
     : "";
 
   // Reference-year PRECIPITATION anomaly vs the baseline annual total (only for a ~complete year).
@@ -190,7 +193,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   const precipAnomalyText = precipPct != null && clim.refYearPrecip != null
     ? p("climate.city.precipAnomaly", {
         year, mm: num(clim.refYearPrecip), val: num(Math.abs(precipPct)),
-        dir: precipPct >= 0 ? p("climate.city.wetter") : p("climate.city.drier"), baseline: clim.baseline,
+        dir: precipPct >= 0 ? p("climate.city.wetter") : p("climate.city.drier"), baseline,
       })
     : "";
   const precipAccent = precipPct != null && precipPct < 0 ? ACCENTS.warn : ACCENTS.info;
@@ -198,7 +201,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
     city: cityLoc, country,
     warmMonth: MONTHS_LONG[warmest.m], warmT: num(warmest.t),
     coolMonth: MONTHS_LONG[coolest.m], coolT: num(coolest.t),
-    anomaly: anomalyText, baseline: clim.baseline,
+    anomaly: anomalyText, baseline,
   });
 
   const records: Array<{ label: string; rec: ClimateRecord | null; unit: string; accent: string }> = [
@@ -246,32 +249,32 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       a: p("climate.city.faq.climateA", {
         city: cityLoc, coolMonth: MONTHS_LONG[coolest.m], coolT: num(coolest.t),
         warmMonth: MONTHS_LONG[warmest.m], warmT: num(warmest.t),
-        swing: num(Math.abs(warmest.t - coolest.t), 1), baseline: clim.baseline,
+        swing: num(Math.abs(warmest.t - coolest.t), 1), baseline,
       }),
     },
     {
       q: p("climate.city.faq.hottestQ", { city: cityLoc }),
       a: p("climate.city.faq.hottestA", {
         city: cityLoc, month: MONTHS_LONG[warmest.m], t: num(warmest.t),
-        coolMonth: MONTHS_LONG[coolest.m], coolT: num(coolest.t), baseline: clim.baseline,
+        coolMonth: MONTHS_LONG[coolest.m], coolT: num(coolest.t), baseline,
       }),
     },
     ...(hasRain ? [{
       q: p("climate.city.faq.rainQ", { city: cityLoc }),
       a: p("climate.city.faq.rainA", {
-        city: cityLoc, precip: num(clim.baselinePrecip as number), baseline: clim.baseline,
+        city: cityLoc, precip: num(clim.baselinePrecip as number), baseline,
         wetMonth: MONTHS_LONG[wetIdx as number], wetMm: num(clim.monthlyPrecipNormal[wetIdx as number] as number),
         dryMonth: MONTHS_LONG[dryIdx as number], dryMm: num(clim.monthlyPrecipNormal[dryIdx as number] as number),
       }),
     }] : []),
     ...(td.hot >= 1 ? [{
       q: p("climate.city.faq.hotDaysQ", { city: cityLoc }),
-      a: p("climate.city.faq.hotDaysA", { city: cityLoc, n: num(Math.round(td.hot)), summer: num(Math.round(td.summer)), baseline: clim.baseline }),
+      a: p("climate.city.faq.hotDaysA", { city: cityLoc, n: num(Math.round(td.hot)), summer: num(Math.round(td.summer)), baseline }),
     }] : []),
     ...(clim.warmest && clim.coldest ? [{
       q: p("climate.city.faq.recordQ", { city: cityLoc }),
       a: p("climate.city.faq.recordA", {
-        city: cityLoc, baseline: clim.baseline,
+        city: cityLoc, baseline,
         hot: num(clim.warmest.value, 1), hotDate: fmtDateLoc(clim.warmest.date, bcp),
         cold: num(clim.coldest.value, 1), coldDate: fmtDateLoc(clim.coldest.date, bcp),
       }),
@@ -339,7 +342,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
             <div className="min-w-0">
               <p className="text-sm text-ink-soft">{precipAnomalyText}</p>
               {clim.baselinePrecip != null && (
-                <p className="mt-0.5 text-[11px] text-ink-dim">{p("climate.city.precipNormal", { baseline: clim.baseline, mm: num(clim.baselinePrecip) })}</p>
+                <p className="mt-0.5 text-[11px] text-ink-dim">{p("climate.city.precipNormal", { baseline, mm: num(clim.baselinePrecip) })}</p>
               )}
             </div>
           </div>
@@ -366,7 +369,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       {dayStats.length > 0 && (
         <section className="rounded-3xl glass p-5" aria-label={p("climate.city.typicalYear", { city: cityLoc })}>
           <h2 className="text-sm font-semibold text-ink">{p("climate.city.typicalYear", { city: cityLoc })}</h2>
-          <p className="mt-1 text-sm text-ink-soft">{p("climate.city.typicalIntro", { baseline: clim.baseline })}</p>
+          <p className="mt-1 text-sm text-ink-soft">{p("climate.city.typicalIntro", { baseline })}</p>
           <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
             {dayStats.map((d) => (
               <div key={d.label} className="inset-surface rounded-2xl p-3">
@@ -400,7 +403,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
 
       <section className="rounded-3xl glass p-5" aria-label={p("climate.city.howCalc")}>
         <h2 className="text-sm font-semibold text-ink">{p("climate.city.howCalc")}</h2>
-        <p className="mt-1 text-sm text-ink-soft">{p("climate.city.methodology", { baseline: clim.baseline })}</p>
+        <p className="mt-1 text-sm text-ink-soft">{p("climate.city.methodology", { baseline })}</p>
       </section>
 
       <section className="rounded-3xl glass p-5">

@@ -7,7 +7,8 @@ import { useLocation } from "@/lib/location-context";
 import { dtf } from "@/lib/intl-cache";
 import { useLocale } from "@/lib/i18n";
 import { useClimate } from "@/lib/hooks";
-import type { Climate, ClimateRecord, PercentileClass } from "@/lib/climate";
+import { baselineLabel, type Climate, type ClimateRecord, type PercentileClass } from "@/lib/climate";
+import { numRange } from "@/lib/i18n-punctuation";
 import { fmtNum, fmtPrecip, fmtTemp, tempColor } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
@@ -102,11 +103,15 @@ export function ClimateView() {
     [tag],
   );
 
+  // Das Etikett des Basiszeitraums in der Schreibweise der Seitensprache. Vor dem Laden gibt es
+  // noch keinen Brief — dann steht der CLINO da, und zwar in derselben Schreibweise.
+  const baseline = c ? baselineLabel(c, tag) : numRange(1991, 2020, tag);
+
   const header = (
     <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
       <div className="flex flex-wrap items-center gap-2">
         <span className="rounded-xl inset-surface px-3 py-1.5 text-[11px] font-medium text-ink-dim">
-          {t("clim.source")} · {c?.baseline ?? "1991–2020"}
+          {t("clim.source")} · {baseline}
           {c && c.refYear === years[0] && c.refYearDays > 0 && c.refYearDays < 360 ? ` · ${t("clim.ytd").replace("{n}", fmtNum(c.refYearDays, tag))}` : ""}
         </span>
         {c?.computedAt && <Freshness iso={c.computedAt} t={t} tag={tag} />}
@@ -206,6 +211,7 @@ export function ClimateView() {
 /* ------------------------------- anomaly hero ------------------------------ */
 
 function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; units: "metric" | "imperial"; t: T; tag: string; monthLabels: string[]; monthLong: string[] }) {
+  const baseline = baselineLabel(c, tag);
   const reduce = useReducedMotion();
   const [hover, setHover] = useState<number | null>(null);
   const noData = c.refYearDays === 0; // empty-but-200 reference year → no-data state
@@ -239,7 +245,7 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
                 <CountUp value={anomDisp} format={(v) => fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })} />°
               </div>
               <div className="mt-1.5 text-xs font-medium" style={{ color: CLASS_COLOR[c.anomalyClass] }}>
-                {t(`clim.${c.anomalyClass}`)} · {t("clim.vsAvg")} {c.baseline}
+                {t(`clim.${c.anomalyClass}`)} · {t("clim.vsAvg")} {baseline}
               </div>
             </>
           )}
@@ -312,7 +318,7 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
                       : {
                           label: monthLong[hover],
                           value: `${conv(c.monthlyAnomaly[hover] as number) >= 0 ? "+" : ""}${fmtNum(Math.round(conv(c.monthlyAnomaly[hover] as number) * 10) / 10, tag, { maximumFractionDigits: 1 })}°`,
-                          sub: `${t("clim.vsAvg")} ${c.baseline}`,
+                          sub: `${t("clim.vsAvg")} ${baseline}`,
                           accent: (c.monthlyAnomaly[hover] as number) >= 0 ? WARM : COLD,
                         }
                   }
@@ -334,6 +340,7 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
 /* --------------------------------- normals --------------------------------- */
 
 function Normals({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; units: "metric" | "imperial"; t: T; tag: string; monthLabels: string[]; monthLong: string[] }) {
+  const baseline = baselineLabel(c, tag);
   const temps = c.monthlyTempNormal.map((v) => v ?? 0);
   const precip = c.monthlyPrecipNormal.map((v) => v ?? 0);
   const meanTemp = temps.reduce((s, v) => s + v, 0) / (temps.length || 1);
@@ -347,7 +354,7 @@ function Normals({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; uni
   const nowLeft = nowMonth != null ? `${((nowMonth + 0.5) / 12) * 100}%` : null;
   return (
     <GlassCard edge="ring">
-      <CardLabel>{t("clim.normals")} · {c.baseline}</CardLabel>
+      <CardLabel>{t("clim.normals")} · {baseline}</CardLabel>
       <div className="mt-3">
         <div className="mb-1 flex items-center justify-between text-[11px] text-ink-dim">
           <span>{t("hist.temperature")}</span>
@@ -440,7 +447,7 @@ function Trend({ c, units, t, tag, trendPending }: { c: Climate; units: "metric"
             <span className="text-xs text-ink-dim">{t("clim.perDecade")}</span>
           </div>
           <div className="tnum mt-0.5 text-[11px] text-ink-dim">
-            {t("clim.totalChange")} {tr.totalChange >= 0 ? "+" : ""}{fmtNum(Math.round((units === "imperial" ? tr.totalChange * 1.8 : tr.totalChange) * 10) / 10, tag, { maximumFractionDigits: 1 })}° · {fmtNum(tr.firstYear, tag, { useGrouping: false })}–{fmtNum(tr.lastYear, tag, { useGrouping: false })} · R²&nbsp;{fmtNum(tr.r2, tag, { maximumFractionDigits: 2 })}
+            {t("clim.totalChange")} {tr.totalChange >= 0 ? "+" : ""}{fmtNum(Math.round((units === "imperial" ? tr.totalChange * 1.8 : tr.totalChange) * 10) / 10, tag, { maximumFractionDigits: 1 })}° · {numRange(fmtNum(tr.firstYear, tag, { useGrouping: false }), fmtNum(tr.lastYear, tag, { useGrouping: false }), tag)} · R²&nbsp;{fmtNum(tr.r2, tag, { maximumFractionDigits: 2 })}
           </div>
           <div className="mt-3">
             <Sparkline
@@ -636,6 +643,7 @@ function ThresholdDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
 /* --------------------------------- records --------------------------------- */
 
 function Records({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial"; t: T; tag: string }) {
+  const baseline = baselineLabel(c, tag);
   const reduce = useReducedMotion();
   const fmtDate = (iso: string) => dtf(tag, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
   const tiles: Array<{ key: string; icon: typeof Flame; color: string; rec: ClimateRecord | null; fmt: (v: number) => string }> = [
@@ -651,7 +659,7 @@ function Records({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial
     <GlassCard edge="spin" edgeColor={WARM}>
       {/* Records are scanned over the baseline window only (the last 10 complete
           years), so the label is exactly that window. */}
-      <CardLabel>{t("clim.records")} · {c.baseline}</CardLabel>
+      <CardLabel>{t("clim.records")} · {baseline}</CardLabel>
       <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
         {tiles.map((tile, i) => {
           const Icon = tile.icon;

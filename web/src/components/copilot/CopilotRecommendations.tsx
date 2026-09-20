@@ -4,6 +4,7 @@ import { Sunrise, Sunset } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
+import { numRange } from "@/lib/i18n-punctuation";
 import { useAirQuality } from "@/lib/hooks";
 import {
   bestOutdoorWindow,
@@ -135,7 +136,7 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
             wann es heute am besten ist. */}
         {best && (
           <p className="mt-2 text-center text-[11px] text-ink-dim">
-            {t("sec.bestToday")} · <span className="tnum">{fmtH(best.startTime)}–{fmtH(best.endTime)}</span> ·{" "}
+            {t("sec.bestToday")} · <span className="tnum">{numRange(fmtH(best.startTime), fmtH(best.endTime), tag)}</span> ·{" "}
             <span className="font-semibold" style={{ color: scoreHue(best.score) }}>{best.score}</span>
             <span className="text-ink-dim">/100</span>
           </p>

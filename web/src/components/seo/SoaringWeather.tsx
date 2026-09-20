@@ -32,6 +32,7 @@ import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 import type { SoaringHour } from "@/lib/soaring-server";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
+import { numRange } from "@/lib/i18n-punctuation";
 
 const SOAR = "#f0a04b"; // warm thermal accent
 
@@ -92,7 +93,7 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
   const summary = p("summary", {
     top: cur.thermalTopM != null ? m(cur.thermalTopM) : "—",
     strength: strengthLabel(cur.strength),
-    window: win ? `${hhmm(win.startTime)}–${hhmm(win.endTime)}` : "—",
+    window: win ? numRange(hhmm(win.startTime), hhmm(win.endTime), lang) : "—",
   });
 
   // Cross-links: this country's other cities' soaring-weather pages.
@@ -216,7 +217,7 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
         </div>
         {win && (
           <p className="mt-3 text-[12px] text-ink-dim">
-            {p("bestWindowLead", { window: `${hhmm(win.startTime)}–${hhmm(win.endTime)}`, peak: m(win.peakM), peakTime: hhmm(win.peakTime) })}
+            {p("bestWindowLead", { window: numRange(hhmm(win.startTime), hhmm(win.endTime), lang), peak: m(win.peakM), peakTime: hhmm(win.peakTime) })}
           </p>
         )}
       </section>

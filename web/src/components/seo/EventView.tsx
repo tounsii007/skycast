@@ -32,6 +32,7 @@ import type { EventPhase } from "@/lib/seo/event-schedule";
 import type { FestDay } from "@/lib/seo/oktoberfest";
 import { FaqList } from "@/components/seo/FaqList";
 import { frInterpolate } from "@/lib/seo/fr-liaison";
+import { numRange, wideRange } from "@/lib/i18n-punctuation";
 
 export interface ClimMonth {
   month: number; // 1-12
@@ -118,7 +119,7 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
   const dayMonth = { day: "numeric", month: "long", timeZone: "UTC" } as const;
   const fmtStart = dtf(tag, dayMonth).format(atUTC(edition.start));
   const fmtEndY = dtf(tag, { ...dayMonth, year: "numeric" }).format(atUTC(edition.end));
-  const datesLabel = edition.start === edition.end ? fmtEndY : `${fmtStart} – ${fmtEndY}`;
+  const datesLabel = edition.start === edition.end ? fmtEndY : wideRange(fmtStart, fmtEndY, tag);
 
   const temps = climate.map((c) => c.temp).filter((x): x is number => x != null);
   const precs = climate.map((c) => c.precip).filter((x): x is number => x != null);
@@ -265,7 +266,7 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
           </div>
           <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {([
-              [t("ev.today"), `${fmtTemp(live.tempMin, units, false, tag)}–${fmtTemp(live.tempMax, units, true, tag)}`],
+              [t("ev.today"), numRange(fmtTemp(live.tempMin, units, false, tag), fmtTemp(live.tempMax, units, true, tag), tag)],
               [t("ev.rainChance"), fmtPercent(round(live.precipProb), tag)],
               [t("ev.wind"), `${fmtSpeed(live.windSpeed, units, tag)} ${speedUnit(units, tag)} ${compass(live.windDir, code)}`],
               [t("ev.uvIndex"), `${fmtNum(round(live.uv), tag)}`],

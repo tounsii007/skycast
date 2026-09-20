@@ -33,6 +33,7 @@ import { mountainDescOverride } from "@/lib/seo/mountain-desc-overrides";
 import { summitContext } from "@/lib/seo/summit-context";
 import { MountainSuggestions, type SuggestCard, type SuggestItem, type ContinentGroup } from "@/components/seo/MountainSuggestions";
 import type { Mountain } from "@/lib/mountains-data";
+import { numRange } from "@/lib/i18n-punctuation";
 
 const ACTIVITY_ORDER: ActivityKey[] = ["hiking", "climbing", "trailRunning", "skiing", "powder", "photography", "stargazing"];
 
@@ -210,7 +211,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
 
   const faqs = [
     { q: p("faqQ1", { mountain: displayName }), a: p("faqA1", { mountain: displayName, height: m(mt.summitM), summitTemp: `${n(now.summitTempC, 0)} °C`, valleyTemp: `${n(now.valleyTempC, 0)} °C` }) },
-    { q: p("faqQ2", { mountain: displayName }), a: p("faqA2", { mountain: displayName, score: n(scores.hiking.score), window: scores.hiking.best ? `${scores.hiking.best.start}–${scores.hiking.best.end}` : "—" }) },
+    { q: p("faqQ2", { mountain: displayName }), a: p("faqA2", { mountain: displayName, score: n(scores.hiking.score), window: scores.hiking.best ? numRange(scores.hiking.best.start, scores.hiking.best.end, lang) : "—" }) },
     { q: p("faqQ3"), a: p("faqA3") },
   ];
 

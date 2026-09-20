@@ -23,6 +23,7 @@ import "server-only";
 import { OM, applyOpenMeteoKey } from "@/app/api/_upstream";
 import { ssrFetch } from "@/lib/server/upstream";
 import { cacheGet, cacheSet } from "@/lib/server/kv-cache";
+import { numRange } from "@/lib/i18n-punctuation";
 
 /** The 7 high-resolution CMIP6/HighResMIP models Open-Meteo exposes (exact identifiers). */
 export const CLIMATE_MODELS = [
@@ -37,9 +38,19 @@ export const CLIMATE_MODELS = [
 export type ClimateModel = (typeof CLIMATE_MODELS)[number];
 
 /** WMO-style reference period (the "normal" everything is measured against). */
-export const BASELINE_PERIOD = { start: "1991-01-01", end: "2020-12-31", startYear: 1991, endYear: 2020, label: "1991–2020" } as const;
+export const BASELINE_PERIOD = { start: "1991-01-01", end: "2020-12-31", startYear: 1991, endYear: 2020 } as const;
 /** Mid-century future period (the user-facing "2031–2050 vs 1991–2020" comparison). */
-export const FUTURE_PERIOD = { start: "2031-01-01", end: "2050-12-31", startYear: 2031, endYear: 2050, label: "2031–2050" } as const;
+export const FUTURE_PERIOD = { start: "2031-01-01", end: "2050-12-31", startYear: 2031, endYear: 2050 } as const;
+
+/** The period as a user-facing year span, in the range notation of the page language —
+ *  「1991〜2020」 in Japanese, "1991–2020" everywhere else.
+ *
+ *  Both constants carried a ready-made `label` string before, and a constant has no language:
+ *  the Japanese page printed 「1991–2020年」 next to the very sentences this campaign was
+ *  fixing. The years stay data; the DASH is a rendering decision and belongs to the caller. */
+export function periodLabel(p: { startYear: number; endYear: number }, lang: string): string {
+  return numRange(p.startYear, p.endYear, lang);
+}
 
 /** Daily variables requested from every model. The last three power the extended hazard
  *  indicators (heat-stress, water balance, fire weather) and ride along in the SAME batched
@@ -260,8 +271,6 @@ export interface ClimateProjection {
   latitude: number;
   longitude: number;
   hemisphere: "N" | "S";
-  baselineLabel: string;
-  futureLabel: string;
   models: ClimateModel[]; // the models that actually returned usable data
   computedAt: string; // ISO — when this projection was computed server-side
   meanTemp: ProjMetric;
@@ -382,8 +391,6 @@ export function buildProjection(
     latitude: lat,
     longitude: lon,
     hemisphere,
-    baselineLabel: BASELINE_PERIOD.label,
-    futureLabel: FUTURE_PERIOD.label,
     models: usable.map((m) => m.model),
     computedAt: new Date().toISOString(),
     meanTemp: pick((p) => p.meanTemp),

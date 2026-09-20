@@ -274,7 +274,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
           <h2 className="text-sm font-semibold text-ink">{t("altTitle")}</h2>
           <p className="mt-1 text-[11px] text-ink-dim">{t("altSub")}</p>
           <div className="mt-3">
-            <AltitudeProfile baseM={snow.elevationM} snowLineM={snow.freezingLevelM} baseTemp={snow.tempMax} labels={altLabels} />
+            <AltitudeProfile baseM={snow.elevationM} snowLineM={snow.freezingLevelM} baseTemp={snow.tempMax} labels={altLabels} lang={lang} />
           </div>
           <p className="mt-3 text-[11px] text-ink-dim">{t("altFootnote")}</p>
         </section>

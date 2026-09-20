@@ -15,6 +15,7 @@ import { getFarmingCached } from "@/lib/seo/farming-cached";
 import { hasFarmingData } from "@/lib/seo/data-quality";
 import { fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
+import { numRange } from "@/lib/i18n-punctuation";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
@@ -53,7 +54,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
   const mm = (v: number | null | undefined) => (v == null ? "—" : `${n(v, 1)} mm`);
   const vwc = (v: number | null | undefined) => (v == null ? "—" : n(v, 3)); // m³/m³
   const depth = (cm: number) => `${n(cm)} cm`;
-  const band = (top: number, bottom: number) => `${n(top)}–${n(bottom)} cm`;
+  const band = (top: number, bottom: number) => `${numRange(n(top), n(bottom), lang)} cm`;
 
   const data = await getFarmingCached(city.lat, city.lon);
 

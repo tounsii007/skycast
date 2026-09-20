@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
+import { numRange } from "@/lib/i18n-punctuation";
 import { fmtNum, fmtPercent, fmtSpeed, fmtTemp, fmtZoned, speedUnit } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition, effectivePop } from "@/lib/weather-codes";
@@ -133,7 +134,7 @@ export function HourlyStrip() {
             </div>
             <div className="grid grid-cols-3 gap-3 gap-y-3 text-xs sm:grid-cols-6">
               <Stat icon={Thermometer} caption={t("lbl.feelsLike")} value={fmtTemp(sh.apparentTemperature, units, true, tag)} />
-              <Stat icon={Wind} caption={t("m.wind")} value={sh.windGusts > sh.windSpeed ? `${fmtSpeed(sh.windSpeed, units, tag)}–${fmtSpeed(sh.windGusts, units, tag)} ${spd}` : `${fmtSpeed(sh.windSpeed, units, tag)} ${spd}`} />
+              <Stat icon={Wind} caption={t("m.wind")} value={sh.windGusts > sh.windSpeed ? `${numRange(fmtSpeed(sh.windSpeed, units, tag), fmtSpeed(sh.windGusts, units, tag), tag)} ${spd}` : `${fmtSpeed(sh.windSpeed, units, tag)} ${spd}`} />
               <Stat icon={CloudRain} caption={`${sh.precipitation.toFixed(1)} mm`} value={fmtPercent(sh.precipitationProbability, tag)} />
               <Stat icon={Droplets} caption={t("m.humidity")} value={fmtPercent(sh.humidity, tag)} />
               <Stat icon={SunMedium} caption={t("m.uvIndex")} value={fmtNum(Math.round(sh.uvIndex), tag)} />

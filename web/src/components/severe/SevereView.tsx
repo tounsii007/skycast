@@ -5,6 +5,7 @@ import { m as motion, useReducedMotion } from "framer-motion";
 import { AlertTriangle, CloudRain, Droplets, Flame, Navigation, ShieldCheck, Snowflake, UmbrellaOff, Wind, Zap } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
+import { wideRange } from "@/lib/i18n-punctuation";
 import { useSevere } from "@/lib/hooks";
 import { fetchOfficialWarnings } from "@/lib/warnings";
 import { severityColor as alertSeverityColor, type WeatherAlert } from "@/lib/alerts";
@@ -298,7 +299,7 @@ function PrecipNowcast({ sv, t, tag, units, wide }: { sv: Severe; t: T; tag: str
           </span>
           <div className="min-w-0">
             <div className="text-base font-semibold" style={{ color: ACCENTS.good }}>{headline}</div>
-            {n > 1 && <div className="tnum mt-0.5 text-[11px] text-ink-dim" dir="ltr">{hhmm(0)} – {hhmm(n - 1)}</div>}
+            {n > 1 && <div className="tnum mt-0.5 text-[11px] text-ink-dim" dir="ltr">{wideRange(hhmm(0), hhmm(n - 1), tag)}</div>}
           </div>
         </div>
       ) : (

@@ -45,6 +45,7 @@ import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@
 import { dayColumnLabel } from "@/lib/day-column";
 import { hasSurfSpotLocale } from "@/lib/seo/surfspot-i18n";
 import { SITE_URL } from "@/lib/site";
+import { wideRange } from "@/lib/i18n-punctuation";
 
 const SEA = ACCENTS.teal;
 const SWELL = ACCENTS.info;
@@ -158,7 +159,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   const season = peakSeason(slug);
   const arc = season ? seasonArc(season) : null;
   const monShort = (m: number) => new Intl.DateTimeFormat(bcp, { month: "short" }).format(new Date(2020, m - 1, 1));
-  const seasonLabel = arc ? `${monShort(arc.start)} – ${monShort(arc.end)}` : null;
+  const seasonLabel = arc ? wideRange(monShort(arc.start), monShort(arc.end), lang) : null;
 
   // Evergreen, per-break context: the swell-generating belt — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("surf", lang as never, { name: spotName, lat: spot.lat, countryCode: spot.countryCode });

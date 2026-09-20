@@ -28,6 +28,7 @@ import { showLessLabel } from "@/lib/disclosure-labels";
 import { regionHubLd } from "@/lib/seo/jsonld";
 import { SuggestRow } from "@/components/ui/SuggestRow";
 import { frInterpolate } from "@/lib/seo/fr-liaison";
+import { wideRange } from "@/lib/i18n-punctuation";
 
 // Theme → a representative icon + accent colour, so every hub card carries a small visual cue
 // matching its event page's hero scene. Purely presentational (no i18n).
@@ -186,7 +187,7 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
   const dateLabel = (c: HubCard) => {
     const s = dtf(tag, dayMonth).format(atUTC(c.start));
     const e = dtf(tag, { ...dayMonth, year: "numeric" }).format(atUTC(c.end));
-    return c.start === c.end ? e : `${s} – ${e}`;
+    return c.start === c.end ? e : wideRange(s, e, tag);
   };
   const badge = (c: HubCard) =>
     c.phase === "running"

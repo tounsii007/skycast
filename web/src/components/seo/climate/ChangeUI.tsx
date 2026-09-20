@@ -10,6 +10,7 @@ import { anomalyColor, type ProjMetric, type SeasonChange, type Season } from "@
 import { EN_DICT, fmt, type ClimateChangeDict } from "@/lib/seo/climate-change-i18n";
 import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
 import { HoverTip } from "@/components/ui/chart-tooltip";
+import { numRange } from "@/lib/i18n-punctuation";
 
 export { anomalyColor };
 
@@ -235,7 +236,8 @@ export function TrajectoryChart({
  *  no per-language translation of month abbreviations is needed. */
 export function seasonLabels(lang: string): Record<Season, string> {
   const mon = (m0: number) => new Date(Date.UTC(2001, m0, 1)).toLocaleDateString(lang, { month: "short", timeZone: "UTC" });
-  return { DJF: `${mon(11)}–${mon(1)}`, MAM: `${mon(2)}–${mon(4)}`, JJA: `${mon(5)}–${mon(7)}`, SON: `${mon(8)}–${mon(10)}` };
+  const r = (a: number, b: number) => numRange(mon(a), mon(b), lang);
+  return { DJF: r(11, 1), MAM: r(2, 4), JJA: r(5, 7), SON: r(8, 10) };
 }
 
 /** Horizontal bars of per-season warming (°C) — a compact "when does the warming land". */

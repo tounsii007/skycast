@@ -35,6 +35,7 @@ import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { dayColumnLabel } from "@/lib/day-column";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
+import { numRange } from "@/lib/i18n-punctuation";
 
 const UV_COLOR: Record<UvBand, string> = {
   low: ACCENTS.good,
@@ -265,7 +266,7 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
             <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("protection")}</div>
             {data.protectStart ? (
               <>
-                <div className="tnum mt-1 text-2xl font-semibold text-ink">{data.protectStart}–{data.protectEnd}</div>
+                <div className="tnum mt-1 text-2xl font-semibold text-ink">{numRange(data.protectStart, data.protectEnd ?? "", bcp)}</div>
                 <div className="mt-0.5 text-[11px] text-ink-dim">{p("protectionWindowNote")}</div>
               </>
             ) : (

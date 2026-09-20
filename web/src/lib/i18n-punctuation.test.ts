@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
-import { listJoin, nameJoin, paren, labelColon } from "./i18n-punctuation";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { resolve, join } from "node:path";
+import { listJoin, nameJoin, paren, labelColon, numRange, wideRange, rangeDash } from "./i18n-punctuation";
 import { CR_L10N } from "./seo/climate-risk-i18n-locales";
 import { POLLEN_PROD_L10N } from "./seo/pollen-product-l10n";
 
@@ -109,5 +109,93 @@ describe("Satzzeichen, die der Code setzt", () => {
       .filter(([, v]) => typeof v === "string" && /^[ \t]/.test(v as string))
       .map(([k, v]) => `${k}: ${JSON.stringify((v as string).slice(0, 40))}`);
     expect(bad.join("\n")).toBe("");
+  });
+});
+
+// ── Zahlenbereiche ──────────────────────────────────────────────────────────
+//
+// Der japanische Bereich wird mit der Wellenlinie 〜 (U+301C) gezogen, nicht mit dem
+// Halbgeviertstrich. `seo/typography.guard.test.ts` prüft das für die ausgelieferten WERTE;
+// was es nicht sehen kann, ist der Bereich, den der CODE erst beim Rendern zusammensetzt —
+// 34 solcher Stellen in 22 Dateien schrieben `${lo}–${hi}` sprachunabhängig, und auf dem
+// japanischen Schirm stand das Etikett dann neben dem geänderten Satz in der alten Form.
+// Die zweite Hälfte dieses Wächters ist deshalb ein Lauf über den Quelltext selbst.
+
+describe("Zahlenbereiche", () => {
+  it("zieht einen japanischen Zahlenbereich mit der Wellenlinie", () => {
+    expect(numRange(0, 100, "ja")).toBe("0〜100");
+    expect(numRange(1991, 2020, "ja")).toBe("1991〜2020");
+    expect(numRange(0, 100, "en")).toBe("0–100");
+    expect(numRange(1991, 2020, "de")).toBe("1991–2020");
+    // Eine unbekannte Sprache bekommt die lateinische Form, nicht die japanische.
+    expect(numRange("a", "b", "xx")).toBe("a–b");
+  });
+
+  it("nimmt auch ein BCP-47-Tag, weil die Diagramm-Bauteile nur `bcp` durchreichen", () => {
+    expect(numRange(25, 75, "ja-JP")).toBe("25〜75");
+    expect(numRange(25, 75, "de-AT")).toBe("25–75");
+    expect(rangeDash("ja-JP")).toBe("〜");
+    expect(rangeDash("zh-Hans")).toBe("–"); // zh ist bewusst NICHT freigeschaltet
+  });
+
+  it("lässt einem langen Etikettenpaar lateinisch Luft, im Japanischen nicht", () => {
+    expect(wideRange("5 Sep", "2 Okt", "de")).toBe("5 Sep – 2 Okt");
+    expect(wideRange("9月5日", "10月2日", "ja")).toBe("9月5日〜10月2日");
+    // Kein halbbreites Leerzeichen zwischen CJK-Glyphen — dieselbe Regel wie bei `paren`.
+    expect(wideRange("9月5日", "10月2日", "ja")).not.toContain(" ");
+  });
+
+  // Der eigentliche Befund: der Bereich, den der CODE baut. Ein Lauf über den Quelltext,
+  // weil es diese Zeichenketten als Literal nirgends gibt — sie entstehen erst beim Rendern.
+  //
+  // Was hier NICHT zählt und warum:
+  //   • Kommentare und JSDoc — dort ist der Strich englische Prosa.
+  //   • `HubGuide.tsx` — eine rein englische Tabelle, die nur die (en)-Routen rendern; ihre
+  //     lokalisierten Zwillinge lassen den Block ausdrücklich weg.
+  //   • Die englischen Nachschlage-SCHLÜSSEL in `dataset-var-loc-*.ts` / `dsVars(...)`.
+  //     Verliert der Schlüssel seinen Strich, fällt die Übersetzung STUMM aus — genau die
+  //     Falle, an der die Kampagne vom 20.09. beinahe hängengeblieben wäre.
+  //   • Die Sprachtabellen selbst: dort ist der Wert pro Sprache geschrieben, und den prüft
+  //     `seo/typography.guard.test.ts`.
+  it("baut keinen Zahlenbereich mehr ohne die Seitensprache", () => {
+    const EXEMPT = [
+      /\/HubGuide\.tsx$/,      // englische Hub-Tabelle, nur auf (en)-Routen gerendert
+      /\/dataset-var-loc-/,     // englische Nachschlage-Schluessel
+      /\/(?:i18n-seo|seo-locales-extra)\.ts$/, // Sprachtabellen, die ihre Saetze als FUNKTIONEN schreiben:
+                                // `faqTodayA: (c, t) => \`…\`` — je Sprache eine eigene, also ein
+                                // WERT und nicht Code. Den japanischen prueft typography.guard.
+      /\.test\.tsx?$/,
+    ];
+    const SRC = resolve(__dirname, "..");
+    const files: string[] = [];
+    const walk = (d: string) => {
+      for (const e of readdirSync(d)) {
+        const p = join(d, e).replace(/\\/g, "/");
+        if (statSync(p).isDirectory()) walk(p);
+        else if (/\.tsx?$/.test(e)) files.push(p);
+      }
+    };
+    walk(join(SRC, "lib"));
+    walk(join(SRC, "components"));
+    // Ein Wächter, der nichts mehr liest, ist grün und wertlos.
+    expect(files.length).toBeGreaterThan(400);
+
+    // Ein Bereich, den der CODE setzt — erkennbar an zwei Dingen zugleich. Erstens an der
+    // echten Interpolation `${…}`, die eine Sprachtabelle nie hat (die schreibt `{min}` ohne
+    // Dollar). Zweitens am ENGEN Strich: ein Bereich wird ohne Luft gesetzt, während
+    // `${city} – ${wert} km/h` in der Bundesland-Prosa ein Gedankenstrich ist und bleiben soll.
+    const CODE_RANGE = /\$\{[^}]*\}–(?:\$\{|[0-9])|[0-9]–\$\{/;
+    const bad: string[] = [];
+    for (const p of files) {
+      if (EXEMPT.some((re) => re.test(p))) continue;
+      const src = readFileSync(p, "utf8");
+      if (!src.includes("–")) continue;
+      src.split("\n").forEach((l, i) => {
+        const s = l.trimStart();
+        if (s.startsWith("//") || s.startsWith("*") || s.startsWith("/*")) return;
+        if (CODE_RANGE.test(l)) bad.push(`${p.split("/").slice(-2).join("/")}:${i + 1} ${l.trim().slice(0, 90)}`);
+      });
+    }
+    expect(bad.slice(0, 12).join("\n")).toBe("");
   });
 });

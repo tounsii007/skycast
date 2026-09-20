@@ -32,6 +32,7 @@ import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { dayColumnLabel } from "@/lib/day-column";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
+import { numRange } from "@/lib/i18n-punctuation";
 
 const CONF_ACCENT: Record<ConfidenceLevel, string> = { high: ACCENTS.good, medium: ACCENTS.mod, low: ACCENTS.bad };
 
@@ -107,7 +108,7 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
     content: {
       label: wd(d.date),
       value: `${deg(d.tHighMedian)} / ${deg(d.tLowMedian)}`,
-      sub: `${p("range")} ${deg(d.tHighP10)}–${deg(d.tHighP90)} · ${p("spread")} ${n(d.tSpread, 1)} °C`,
+      sub: `${p("range")} ${numRange(deg(d.tHighP10), deg(d.tHighP90), lang)} · ${p("spread")} ${n(d.tSpread, 1)} °C`,
       accent: d.confidence ? CONF_ACCENT[d.confidence] : ACCENTS.info,
     },
   }));
