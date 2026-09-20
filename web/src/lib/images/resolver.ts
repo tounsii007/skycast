@@ -1,0 +1,179 @@
+import "server-only";
+/**
+ * DER RESOLVER — die eine Stelle, die entscheidet, ob ein Hero ein Foto oder einen
+ * Wetterverlauf bekommt (§47).
+ *
+ * Die wichtigste Eigenschaft steht in §8 und §36 und ist eine NEGATIVE: hier wird auf dem
+ * Renderpfad NIE ein externer Anbieter gefragt. `resolveLocationHero` liest die Ablage und
+ * antwortet — entweder mit dem gespeicherten Bild oder mit "Wetterverlauf". Ist ueber den Ort
+ * noch nichts bekannt, stoesst es die Suche im HINTERGRUND an und antwortet trotzdem sofort.
+ *
+ * Der Unterschied ist nicht akademisch. Die Ortsseite ist ISR-gerendert; ein blockierender
+ * Anbieteraufruf darin wuerde bei jedem kalten Aufruf 200 bis 6000 ms vor das erste Byte legen
+ * — fuer ein Foto, das nur Schmuck ist. §51 sortiert die Prioritaeten ausdruecklich so:
+ * Wetterinformation, Lesbarkeit, Vorhersage, Warnungen, Atmosphaere, Foto. Das Foto ist
+ * letztes.
+ */
+import { curatedHero } from "./curated";
+import { getHeroImage, putHeroImage, putHeroMiss } from "./store";
+import { takeBudget } from "./budget";
+import { PexelsProvider } from "./pexels";
+import { WikimediaProvider } from "./wikimedia";
+import { pickBest } from "./scoring";
+import { HERO_SIZES, heroSrcSet } from "./variants";
+import type {
+  HeroResolution,
+  ImageAttribution,
+  ImageRequest,
+  LocationHeroImage,
+  LocationImageProvider,
+} from "./types";
+
+/** Die Reihenfolge aus §6: kuratiert (in der Ablage), dann Pexels, dann Wikimedia. */
+const PROVIDERS: LocationImageProvider[] = [PexelsProvider, WikimediaProvider];
+
+/** Der Wetterverlauf — die Antwort, wenn es kein Foto gibt, geben darf oder geben kann. */
+const FALLBACK: HeroResolution = { type: "weather-fallback" };
+
+/** Anzeigenamen der Anbieter fuer die Quellenangabe. */
+const PROVIDER_NAME: Record<string, string> = {
+  pexels: "Pexels",
+  wikimedia: "Wikimedia Commons",
+  curated: "Weathervio",
+};
+
+/** Same-origin-Adresse des Bildproxys (§48 — der Browser fragt nie den Anbieter). */
+export function heroProxyPath(locationId: number): string {
+  return `/api/photo/${locationId}`;
+}
+
+function attributionOf(img: LocationHeroImage): ImageAttribution {
+  return {
+    provider: img.provider,
+    providerName: PROVIDER_NAME[img.provider] ?? img.provider,
+    providerUrl: img.providerUrl,
+    photographer: img.photographer,
+    photographerUrl: img.photographerUrl,
+  };
+}
+
+function toResolution(img: LocationHeroImage): HeroResolution {
+  const base = heroProxyPath(img.locationId);
+  return {
+    type: "photo",
+    src: `${base}?w=1280`,
+    srcSet: heroSrcSet(base),
+    objectPosition: img.objectPosition || "center",
+    dominantColor: img.dominantColor || undefined,
+    attribution: attributionOf(img),
+    place: img.place,
+  };
+}
+
+/** `sizes` gehoert zum Bild, nicht zum Aufrufer — hier exportiert, damit beide Heroes
+ *  denselben Wert benutzen. */
+export { HERO_SIZES };
+
+/**
+ * Die Funktion aus §47.
+ *
+ * Wirft nie. Jeder Fehlerweg endet im Wetterverlauf, und der ist gestaltet, kein
+ * Fehlerzustand (§12).
+ */
+export async function resolveLocationHero(req: ImageRequest): Promise<HeroResolution> {
+  try {
+    const { image, known } = await getHeroImage(req.locationId);
+    if (image) return toResolution(image);
+    // Noch nie nachgesehen: die Suche anstossen und OHNE sie zu erwarten antworten.
+    if (!known && req.locationId) void scheduleLookup(req);
+    return FALLBACK;
+  } catch {
+    return FALLBACK;
+  }
+}
+
+// ── Hintergrundsuche ──────────────────────────────────────────────────────────
+
+/**
+ * Was gerade schon gesucht wird.
+ *
+ * Ohne diese Menge stoesst jeder gleichzeitige Aufruf derselben Ortsseite eine eigene Suche
+ * an — bei einem ISR-Renderburst also ein Dutzend Anbieteranfragen fuer einen Ort. Die Menge
+ * ist prozesslokal und das reicht: das Budget in budget.ts ist geteilt und faengt den Rest.
+ */
+const inFlight = new Set<number>();
+
+/**
+ * Die Suche im Hintergrund.
+ *
+ * Bewusst KEIN `await` beim Aufrufer. Next beendet eine Serverless-Antwort nicht, bevor
+ * offene Arbeit fertig ist, aber auf dem eigenen Node-Server (dieser hier laeuft als
+ * `output: "standalone"`) laeuft die Zusage einfach weiter — und wenn der Prozess vorher
+ * endet, ist nichts verloren: beim naechsten Aufruf steht der Ort wieder auf "unbekannt"
+ * und die Suche beginnt erneut.
+ */
+async function scheduleLookup(req: ImageRequest): Promise<void> {
+  const id = req.locationId;
+  if (!id || inFlight.has(id)) return;
+  inFlight.add(id);
+  try {
+    await lookup(req, id);
+  } catch {
+    /* eine gescheiterte Hintergrundsuche ist kein Fehler der Seite */
+  } finally {
+    inFlight.delete(id);
+  }
+}
+
+/**
+ * Einen Ort tatsaechlich aufloesen: Anbieter der Reihe nach, bewerten, bestes speichern.
+ *
+ * Findet kein Anbieter etwas Brauchbares, wird der FEHLTREFFER gespeichert — siehe store.ts,
+ * das ist die Bedingung dafuer, dass das Anfragebudget nicht von den bildlosen Orten
+ * aufgefressen wird.
+ */
+async function lookup(req: ImageRequest, locationId: number): Promise<void> {
+  for (const provider of PROVIDERS) {
+    if (!provider.available()) continue;
+    // Budget und Rueckzug gelten je ANBIETER: ist Pexels ausgeschoepft, darf Commons noch.
+    if (!(await takeBudget(provider.id))) continue;
+
+    const candidates = await provider.search(req);
+    const best = pickBest(candidates);
+    if (!best) continue;
+
+    const { candidate, score } = best;
+    await putHeroImage({
+      locationId,
+      provider: candidate.provider,
+      providerImageId: candidate.providerImageId,
+      imageUrl: candidate.imageUrl,
+      photographer: candidate.photographer,
+      photographerUrl: candidate.photographerUrl,
+      providerUrl: candidate.providerUrl,
+      width: candidate.width,
+      height: candidate.height,
+      dominantColor: candidate.dominantColor ?? "",
+      // Ohne menschliches Urteil bleibt es bei der Mitte. `objectPosition` von Hand zu setzen
+      // ist genau der Fall, fuer den es curated.ts gibt (§4).
+      objectPosition: "center",
+      queryUsed: candidate.queryUsed ?? "",
+      qualityScore: score.value,
+      verified: false,
+      lastCheckedAt: new Date().toISOString(),
+      place: req.country ? `${req.name}, ${req.country}` : req.name,
+    });
+    return;
+  }
+  await putHeroMiss(locationId);
+}
+
+/** Nur fuer den Wartungslauf / Tests: dieselbe Aufloesung, aber mit Warten. */
+export async function resolveNow(req: ImageRequest): Promise<HeroResolution> {
+  if (req.locationId) {
+    const curated = curatedHero(req.locationId);
+    if (curated) return toResolution(curated);
+    await lookup(req, req.locationId);
+  }
+  return resolveLocationHero(req);
+}

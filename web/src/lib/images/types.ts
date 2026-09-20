@@ -66,6 +66,8 @@ export interface ImageCandidate {
   title?: string;
   /** Entfernung zum Ort in Metern. Nur Wikimedia liefert das (Geosuche). */
   distanceM?: number;
+  /** Der Suchbegriff, der diesen Kandidaten gefunden hat — wandert in den Datensatz. */
+  queryUsed?: string;
 }
 
 /** Was ein Anbieter koennen muss. */
