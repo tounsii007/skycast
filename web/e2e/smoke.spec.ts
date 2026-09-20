@@ -26,19 +26,20 @@ test.describe("SkyCast smoke", () => {
   test("sidebar navigation routes to the Travel page", async ({ page }) => {
     await page.goto("/");
 
-    // Follow the persistent left-sidebar link to /travel by its href (copy-proof;
-    // href$= because in-app views carry the /<lang>/ prefix since locale routing).
-    const travelLink = page.locator('aside a[href$="/travel"]').first();
+    // Follow the persistent left-sidebar link to the travel view by its href (copy-proof;
+    // href$= because in-app views carry the /<lang>/ prefix since locale routing). The bare
+    // /travel segment was renamed to /travel-weather with the descriptive-URL move.
+    const travelLink = page.locator('aside a[href$="/travel-weather"]').first();
     await expect(travelLink).toBeVisible();
     await travelLink.click();
 
-    await expect(page).toHaveURL(/\/travel$/);
+    await expect(page).toHaveURL(/\/travel-weather$/);
     // The Travel view renders its category tablist (the Segmented control).
     await expect(page.getByRole("tablist").first()).toBeVisible();
   });
 
   test("travel category tabs switch the active panel", async ({ page }) => {
-    await page.goto("/travel");
+    await page.goto("/travel-weather");
 
     // Exclude the live-data Warnings tab: with zero active warnings it is a
     // no-op target and selecting it is legitimately refused.

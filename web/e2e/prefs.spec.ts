@@ -4,6 +4,24 @@ import { seedApp, mockWeatherApis, BERLIN } from "./helpers";
 // User preference journeys: theme + units toggles must apply immediately AND
 // survive a reload (the no-flash script must stamp the stored theme before
 // first paint). These are the retention-critical settings paths.
+//
+// BOTH CONTROLS LIVE IN THE TOP-BAR MENU (TopBarMenu), not on the bar itself: appearance is a
+// `menuitemcheckbox` (checked = light), units a `menuitemradio` (checked = imperial). This spec
+// used to reach for a `theme-toggle` test id and a bare `header button[aria-pressed]` with "°C"
+// — neither has existed since the menu was introduced, so all three tests were failing on the
+// SELECTOR while the preferences themselves worked. The roles are the durable handle.
+
+/** Open the top-bar menu and return its panel. Retried: a click that lands before hydration is
+ *  swallowed by the SSR markup, exactly as in smoke.spec.ts. */
+async function openMenu(page: import("@playwright/test").Page) {
+  const trigger = page.locator('header button[aria-haspopup="menu"]').first();
+  await expect(trigger).toBeVisible();
+  await expect(async () => {
+    if ((await trigger.getAttribute("aria-expanded")) !== "true") await trigger.click();
+    expect(await trigger.getAttribute("aria-expanded")).toBe("true");
+  }).toPass({ timeout: 20_000 });
+  return page.getByRole("menu").first();
+}
 
 test.describe("theme preference", () => {
   test("toggle flips to light, syncs meta theme-color, survives reload", async ({ page }) => {
@@ -12,9 +30,11 @@ test.describe("theme preference", () => {
     await page.goto("/");
     await expect(page.locator("header").getByText(BERLIN.name).first()).toBeVisible();
 
-    const toggle = page.getByTestId("theme-toggle");
-    await expect(toggle).toBeVisible();
-    await toggle.click();
+    const menu = await openMenu(page);
+    const themeRow = menu.getByRole("menuitemcheckbox");
+    // checked = LIGHT is active — the default since 03.09.2026.
+    await expect(themeRow).toHaveAttribute("aria-checked", "true");
+    await themeRow.click();
 
     // Seit 03.09.2026 ist HELL die Vorgabe — der erste Klick fuehrt also nach DUNKEL,
     // nicht mehr nach hell. Vorher stand hier die umgekehrte Reihenfolge.
@@ -22,8 +42,15 @@ test.describe("theme preference", () => {
     await expect
       .poll(async () => page.evaluate(() => localStorage.getItem("weathervio.theme")))
       .toBe("dark");
-    const meta = page.locator('meta[name="theme-color"]');
-    await expect(meta).toHaveAttribute("content", "#060914");
+    // The head ships the media-scoped PAIR; the browser reads whichever matches the OS, so the
+    // choice has to reach both (lib/theme.ts::applyTheme). Assert the set, not the first tag.
+    await expect
+      .poll(async () =>
+        page
+          .locator('meta[name="theme-color"]')
+          .evaluateAll((els) => els.map((e) => (e as HTMLMetaElement).content)),
+      )
+      .toEqual(["#060914", "#060914"]);
 
     // Neu laden: das No-Flash-Skript muss die gespeicherte Wahl stempeln, BEVOR React mountet.
     await page.reload();
@@ -31,9 +58,10 @@ test.describe("theme preference", () => {
 
     // Und zurueck nach hell — erst warten, bis der Schalter den gemounteten Zustand zeigt,
     // damit der Klick die echte Praeferenz trifft und nicht die SSR-Vorgabe.
-    const toggleAfter = page.getByTestId("theme-toggle");
-    await expect(toggleAfter).toHaveAttribute("aria-pressed", "false");
-    await toggleAfter.click();
+    const menuAfter = await openMenu(page);
+    const themeRowAfter = menuAfter.getByRole("menuitemcheckbox");
+    await expect(themeRowAfter).toHaveAttribute("aria-checked", "false");
+    await themeRowAfter.click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   });
 
@@ -57,8 +85,9 @@ test.describe("theme preference", () => {
     await mockWeatherApis(page);
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-    // aria-pressed mirrors the state on the toggle (pressed = light active).
-    await expect(page.getByTestId("theme-toggle")).toHaveAttribute("aria-pressed", "true");
+    // aria-checked mirrors the state on the menu row (checked = light active).
+    const menu = await openMenu(page);
+    await expect(menu.getByRole("menuitemcheckbox")).toHaveAttribute("aria-checked", "true");
   });
 });
 
@@ -69,19 +98,19 @@ test.describe("units preference", () => {
     await page.goto("/");
     await expect(page.locator("header").getByText(BERLIN.name).first()).toBeVisible();
 
-    // The units button exposes aria-pressed (pressed = imperial).
-    const unitsBtn = page.locator('header button[aria-pressed]').filter({ hasText: "°C" }).first();
-    await expect(unitsBtn).toBeVisible();
-    await expect(unitsBtn).toHaveAttribute("aria-pressed", "false");
-    await unitsBtn.click();
-    await expect(unitsBtn).toHaveAttribute("aria-pressed", "true");
+    // The units row exposes aria-checked (checked = imperial).
+    const menu = await openMenu(page);
+    const unitsRow = menu.getByRole("menuitemradio");
+    await expect(unitsRow).toBeVisible();
+    await expect(unitsRow).toHaveAttribute("aria-checked", "false");
+    await unitsRow.click();
+    await expect(unitsRow).toHaveAttribute("aria-checked", "true");
     await expect
       .poll(async () => page.evaluate(() => localStorage.getItem("weathervio.units")))
       .toBe("imperial");
 
     await page.reload();
-    await expect(
-      page.locator('header button[aria-pressed]').filter({ hasText: "°C" }).first(),
-    ).toHaveAttribute("aria-pressed", "true");
+    const menuAfter = await openMenu(page);
+    await expect(menuAfter.getByRole("menuitemradio")).toHaveAttribute("aria-checked", "true");
   });
 });

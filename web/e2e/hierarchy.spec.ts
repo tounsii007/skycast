@@ -31,15 +31,17 @@ test.describe("city page information hierarchy", () => {
     await page.waitForSelector("h1");
 
     const h1 = await topOf(page, "h1");
-    const hero = await topOf(page, '[aria-label]:has(> div > .tnum)');
     const lead = await topOf(page, "p[data-speakable]");
     expect(h1).not.toBeNull();
     expect(lead).not.toBeNull();
 
-    // The big current-conditions number: the only 6xl/tnum span on the page.
+    // The big current-conditions number: the first leaf element on the page whose text is set
+    // at display size. Deliberately NOT tied to a tag — it was a <span> before the 21.09.2026
+    // hero rebuild and is a <div> after it, and neither is the property this test exists for.
+    // The property is WHERE the number sits, which the three assertions below state.
     const heroTop = await page.evaluate(() => {
-      const el = [...document.querySelectorAll<HTMLElement>("span")].find(
-        (e) => !e.children.length && parseFloat(getComputedStyle(e).fontSize) >= 48,
+      const el = [...document.querySelectorAll<HTMLElement>("div, span")].find(
+        (e) => !e.children.length && !!e.textContent?.trim() && parseFloat(getComputedStyle(e).fontSize) >= 48,
       );
       return el ? Math.round(el.getBoundingClientRect().top + window.scrollY) : null;
     });
@@ -49,7 +51,6 @@ test.describe("city page information hierarchy", () => {
     expect(heroTop!, "hero must precede the lead paragraph").toBeLessThan(lead!);
     // …and it must be reachable without a full screen of scrolling on a 4.7" phone.
     expect(heroTop!, "hero pushed below the fold again").toBeLessThan(500);
-    void hero;
   });
 
   test("exactly one H1, on the city page and on the homepage", async ({ page }) => {
@@ -87,27 +88,33 @@ test.describe("city page information hierarchy", () => {
 });
 
 test.describe("UV reads the same on every surface", () => {
-  test("the fact tile's band matches the UV card's band for the same value", async ({ page }) => {
+  test("the printed band matches the printed value", async ({ page }) => {
     await seedApp(page);
     await mockWeatherApis(page);
     await page.goto("/weather/germany/berlin");
     await page.waitForSelector("h1");
 
     // Both surfaces print Math.round(uv); the WHO band of THAT integer is the one truth.
-    // Read the tile's number + badge straight out of the <dl>, then band it here.
+    // Read the tile's number + band straight out of the <dl>, then band it here.
     const tile = await page.evaluate(() => {
       const dt = [...document.querySelectorAll("dt")].find((d) => /^UV/i.test(d.textContent?.trim() ?? ""));
       if (!dt) return null;
       const cell = dt.parentElement!;
-      const value = cell.querySelector("dd")?.textContent?.trim() ?? "";
-      // The badge is the tile's own trailing <span> — not one inside the <dd>, which holds the
-      // number, and not the decorative blurred glow, which carries no text.
-      const badge = [...cell.children]
-        .filter((e): e is HTMLElement => e.tagName === "SPAN" && !!e.textContent?.trim())
-        .pop()?.textContent?.trim() ?? "";
+      // The number is the tile's FIRST <dd>. The band is whatever carries text after it: a
+      // second <dd> in the Today card (21.09.2026 rebuild), a trailing <span> in the older
+      // fact tile. Both spellings are read here so this test measures the AGREEMENT of value
+      // and band, not the markup that happens to express it.
+      const dds = [...cell.querySelectorAll("dd")].filter((d) => !!d.textContent?.trim());
+      const value = dds[0]?.textContent?.trim() ?? "";
+      const badge =
+        dds.length > 1
+          ? dds[dds.length - 1]!.textContent!.trim()
+          : ([...cell.children]
+              .filter((e): e is HTMLElement => e.tagName === "SPAN" && !!e.textContent?.trim())
+              .pop()?.textContent?.trim() ?? "");
       return { value, badge };
     });
-    expect(tile, "no UV fact tile on the page").not.toBeNull();
+    expect(tile, "no UV tile on the page").not.toBeNull();
 
     const shown = Number(tile!.value.replace(/[^\d.]/g, ""));
     expect(Number.isFinite(shown), `unparseable UV value "${tile!.value}"`).toBe(true);

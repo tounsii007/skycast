@@ -37,7 +37,7 @@ test.describe("crawl plumbing", () => {
 });
 
 test.describe("page-level SEO", () => {
-  test("city page emits canonical + a full hreflang set + JSON-LD", async ({ page }) => {
+  test("city page emits canonical + JSON-LD", async ({ page }) => {
     await seedApp(page);
     await mockWeatherApis(page);
     await page.goto("/weather/germany/berlin");
@@ -45,15 +45,29 @@ test.describe("page-level SEO", () => {
     const canonical = page.locator('link[rel="canonical"]');
     await expect(canonical).toHaveAttribute("href", /\/weather\/germany\/berlin$/);
 
-    // hreflang alternates: all SEO languages + x-default (30+ links).
-    const alternates = page.locator('link[rel="alternate"][hreflang]');
-    expect(await alternates.count()).toBeGreaterThan(25);
-    expect(await page.locator('link[rel="alternate"][hreflang="x-default"]').count()).toBe(1);
-
     // Structured data: at least one JSON-LD block naming the City/BreadcrumbList.
     const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
     expect(ld.length).toBeGreaterThan(0);
     expect(ld.join(" ")).toMatch(/"@type":\s*"(City|BreadcrumbList|WebPage)"/);
+  });
+
+  test("city page emits a full hreflang set", async ({ page }) => {
+    // Needs the Postgres place store, for the same reason as the sitemap spec above — and the
+    // chain is worth naming, because the failure looks like an SEO regression and is not one.
+    // Without the store `resolveCityLoose` and `resolveCityDbSafe` both answer null, so the page
+    // falls back to the live geocode, which returns a COORDINATE STUB: name + lat/lon, population
+    // 0, no slug (see lib/seo/resolve-city-server.ts). Population 0 is index tier D, so the route
+    // ships `noindex, follow` — correctly — and `alternates.languages` is dropped with it. The
+    // page still renders the full forecast, which is why the body-level specs pass alongside this.
+    test.skip(process.env.E2E_DB !== "1", "requires the Postgres place store");
+    await seedApp(page);
+    await mockWeatherApis(page);
+    await page.goto("/weather/germany/berlin");
+
+    // hreflang alternates: all SEO languages + x-default (30+ links).
+    const alternates = page.locator('link[rel="alternate"][hreflang]');
+    expect(await alternates.count()).toBeGreaterThan(25);
+    expect(await page.locator('link[rel="alternate"][hreflang="x-default"]').count()).toBe(1);
   });
 
   test("an unknown city 404s (no soft-200 doorway)", async ({ page }) => {

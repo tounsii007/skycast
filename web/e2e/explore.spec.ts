@@ -15,21 +15,21 @@ test.describe("SSR explore sections (crawl-facing HTML)", () => {
     expect(html).toContain("Everything Weathervio covers");
     // Deep links into the /weather tree + the hub backbone.
     expect(html).toMatch(/href="\/weather\/[a-z-]+\/[a-z-]+"/);
-    for (const hub of ["/countries", "/cities", "/compare", "/map", "/beach", "/ski"]) {
+    for (const hub of ["/weather-countries", "/weather-cities", "/weather-compare", "/weather-map", "/beach-weather", "/ski-weather"]) {
       expect(html, `missing hub link ${hub}`).toContain(`href="${hub}"`);
     }
     expect(html).toContain('"@type":"ItemList"');
   });
 
   test("an app-view page carries ViewExplore (popular cities + related pills)", async ({ request }) => {
-    const res = await request.get("/en/hourly");
+    const res = await request.get("/en/hourly-weather");
     expect(res.status()).toBe(200);
     const html = await res.text();
     expect(html).toContain("Popular cities");
     // hourly links deep into the per-city hourly variant.
     expect(html).toMatch(/href="\/weather\/[a-z-]+\/[a-z-]+\/hourly"/);
     // view-specific related pills.
-    expect(html).toContain('href="/outlook"');
+    expect(html).toContain('href="/weather-map-forecast"');
   });
 
   test("a legal page carries the LegalLinks trust cluster", async ({ request }) => {
@@ -53,10 +53,15 @@ test.describe("explore section in a real (hydrated) browser", () => {
     const heading = page.getByRole("heading", { name: "Explore the weather worldwide" });
     await heading.scrollIntoViewIfNeeded();
     await expect(heading).toBeVisible();
-    await expect(page.getByRole("navigation", { name: "Popular cities" })).toBeVisible();
+    // "Popular cities" is a COLUMN HEADING inside the Explore section, with its cities as the
+    // list beneath it — not a landmark of its own. (It is a <nav> on the app-view pages, which is
+    // the shape this assertion was written against; the homepage block is the other one.)
+    const popular = page.getByRole("heading", { name: "Popular cities" });
+    await expect(popular).toBeVisible();
+    await expect(popular.locator("xpath=following-sibling::ul[1]").getByRole("link").first()).toBeVisible();
 
-    const countriesLink = page.locator('a[href="/countries"]').first();
+    const countriesLink = page.locator('a[href="/weather-countries"]').first();
     await expect(countriesLink).toBeVisible();
-    await expect(countriesLink).toHaveAttribute("href", "/countries");
+    await expect(countriesLink).toHaveAttribute("href", "/weather-countries");
   });
 });

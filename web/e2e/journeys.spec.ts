@@ -75,6 +75,11 @@ test.describe("city SEO page (deep link)", () => {
   });
 
   test("region-qualified variant resolves too (/weather/usa/california/fresno)", async ({ page }) => {
+    // The THREE-segment form is resolved by the region half of the city resolver, which lives in
+    // the Postgres place store; the live-geocode fallback only understands <country>/<city>. With
+    // no store the route therefore renders its 404 body (under a streaming boundary, so the status
+    // stays 200 — which is why the status assertion below passed while the H1 read "404").
+    test.skip(process.env.E2E_DB !== "1", "requires the Postgres place store");
     await seedApp(page);
     await mockWeatherApis(page);
     const res = await page.goto("/weather/usa/california/fresno");
@@ -92,7 +97,7 @@ test.describe("map", () => {
     await page.route("**/api/radar**", (route) =>
       route.fulfill({ json: { frames: [], host: "", satellite: [] } }),
     );
-    await page.goto("/map");
+    await page.goto("/weather-map");
 
     await expect(page.locator("#main-content")).toBeVisible();
     // Layer switcher / map controls: at least a handful of buttons on main.
@@ -107,7 +112,7 @@ test.describe("travel", () => {
   test("travel grid renders ranked cards from the mocked briefs batch", async ({ page }) => {
     await seedApp(page);
     await mockWeatherApis(page);
-    await page.goto("/travel");
+    await page.goto("/travel-weather");
 
     await expect(page.getByRole("tablist").first()).toBeVisible();
     // The briefs mock answers every batch → the grid materializes cards
@@ -123,9 +128,13 @@ test.describe("copilot", () => {
   test("chat shell renders: log region, input, send control", async ({ page }) => {
     await seedApp(page);
     await mockWeatherApis(page);
-    await page.goto("/copilot");
+    await page.goto("/weather-copilot");
 
     await expect(page.getByRole("log")).toBeVisible({ timeout: 20_000 });
+    // The send control needs BOTH text and a weather context; the context arrives with the
+    // forecast fetch, and the greeting is what announces it. Waiting for the greeting instead of
+    // typing straight away is what keeps this from racing a dev server that is still compiling.
+    await expect(page.getByRole("log")).not.toBeEmpty({ timeout: 20_000 });
     const input = page.locator("textarea");
     await expect(input.first()).toBeVisible();
     // Type → the send control becomes actionable (structural, no LLM call).

@@ -9,20 +9,25 @@ import { seedApp, mockWeatherApis, expectNoErrorOverlay } from "./helpers";
 // wide net that catches broken imports, crashed server components and
 // route-level regressions on every surface at once.
 
+// The DESCRIPTIVE paths the app-view URLs were moved to. The bare segments this list used to
+// name (/map, /travel, /pro, …) 404 BY DESIGN: the rename shipped 301s, then dropped them again
+// because the app had never been published, so there were no indexed old URLs to preserve.
+// The matrix kept asking for them regardless — thirteen red tests that were reading a decision,
+// not a defect.
 const APP_VIEWS = [
   "/",
-  "/map",
-  "/outlook",
-  "/travel",
-  "/pro",
-  "/copilot",
+  "/weather-map",
+  "/weather-map-forecast",
+  "/travel-weather",
+  "/professional-weather",
+  "/weather-copilot",
   "/climate",
-  "/history",
-  "/aviation",
-  "/severe",
-  "/longrange",
-  "/countries",
-  "/compare",
+  "/weather-history",
+  "/aviation-weather",
+  "/severe-weather",
+  "/long-range-forecast",
+  "/weather-countries",
+  "/weather-compare",
   "/air-quality",
   "/best-weather",
 ];
@@ -47,10 +52,10 @@ const SEO_PAGES = [
 // Server-side heavyweights: these rank/aggregate MANY cities against live
 // upstreams during SSR, so they get Playwright's slow-test allowance (3×)
 // instead of dragging the whole matrix's timeout up.
-// (/news has no index route — the live topic feeds are slug-only and rank
-// many cities server-side, hence heavy. Airport: BER, not TXL — Tegel closed
-// and its IATA code 404s by design.)
-const HEAVY_SEO_PAGES = ["/country/germany", "/airport/ber", "/news/weather"];
+// (Airport: BER, not TXL — Tegel closed and its IATA code 404s by design.
+// /weather-news is the news hub: it ranks many cities server-side, hence heavy.
+// Its "weather" topic folds into the hub with a 301, so the hub is the honest URL to name.)
+const HEAVY_SEO_PAGES = ["/country/germany", "/airport-weather/ber", "/weather-news"];
 
 test.describe("route boot matrix", () => {
   test.beforeEach(async ({ page }) => {
