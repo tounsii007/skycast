@@ -110,7 +110,14 @@ export function Sidebar() {
   };
 
   return (
-    <aside className="hidden w-[248px] shrink-0 flex-col gap-6 p-5 lg:flex">
+    <aside
+      // §22: "etwas kompakter, subtiler, weniger visuelles Gewicht, Hero muss Hauptfokus
+      // sein." 224 statt 248 Pixel und p-4 statt p-5 geben dem Inhalt 32 Pixel zurueck — auf
+      // einem 1440er Schirm ist das genau die Breite, um die der Hero waechst. Die Leiste
+      // verliert dabei nichts: die laengste Beschriftung brauchte schon vorher einen Umbruch,
+      // und die Zeilen selbst sind unveraendert hoch.
+      className="hidden w-[224px] shrink-0 flex-col gap-5 p-4 lg:flex"
+    >
       <Link href={localePath("/", code)} className="flex items-center gap-2.5 px-2 pt-1">
         <BrandMark id="sidebar-logo" className="size-9 rounded-2xl shadow-lg shadow-brand/30" />
         <span className="text-lg font-semibold tracking-tight text-ink">
@@ -148,7 +155,13 @@ export function Sidebar() {
               aria-current={active ? "page" : undefined}
               className={cn(
                 "group animate-rise relative flex items-center gap-3 rounded-2xl px-2.5 py-1.5 text-sm font-medium transition",
-                active ? "glass text-ink" : "text-ink-soft hover:bg-veil hover:text-ink",
+                // Die aktive Zeile trug eine volle GLASKARTE — Verlauf, Rand, Innenkante und
+                // ein 50-px-Schatten, also dasselbe Material wie der Hero daneben. Auf einer
+                // Navigationsleiste ist das zu viel Gewicht fuer die Aussage "du bist hier",
+                // und §22 will genau dieses Gewicht weg. Ein Schleier plus die Akzentschiene
+                // links sagen dasselbe leiser; `aria-current` sagt es ohnehin unabhaengig von
+                // der Farbe.
+                active ? "bg-veil-strong text-ink" : "text-ink-soft hover:bg-veil hover:text-ink",
               )}
               style={{ animationDelay: `${i * 0.03}s` }}
             >

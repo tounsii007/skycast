@@ -7,13 +7,20 @@ import "server-only";
  *   L0  kuratiert  — von Hand gepflegt, im Quelltext, schlaegt alles (curated.ts)
  *   L1  Prozess    — eine Map je Instanz, Millisekunden, ueberlebt keinen Neustart
  *   L2  Redis      — geteilt ueber alle Replikate, 180 Tage
- *   L3  Postgres   — ueber die Java-`api`, dauerhaft (siehe hero-store.ts)
+ *   L3  Postgres   — ueber die Java-`api`, dauerhaft (lib/api/hero-images)
  *
  * WARUM NICHT DIREKT POSTGRES. ADR-0007: Next.js hat keine Datenbankverbindung, jede Abfrage
  * laeuft ueber die Java-`api`. Ein Zugriff dorthin kostet auf dem Renderpfad dieselbe
  * Groessenordnung wie die Wetterabfrage selbst — fuer einen Wert, der sich pro Ort einmal im
  * Jahr aendert. Redis davor ist deshalb nicht Bequemlichkeit, sondern die Bedingung dafuer,
  * dass der Hero die Seite nicht verlangsamt.
+ *
+ * WARUM L3 TROTZDEM. Redis ist ein Zwischenspeicher, kein Gedaechtnis: ein Neustart mit leerem
+ * Datentraeger, ein FLUSHALL oder ein Instanzwechsel loescht alles. Ohne dauerhafte Stufe
+ * saehe das so aus: ~232.000 Orte sind wieder unbekannt, und das Kontingent von 200 Anfragen
+ * je Stunde braucht rechnerisch ueber einen Monat, um sie noch einmal durchzugehen. Die
+ * Java-Tabelle ist der Boden; sie wird NUR bei einem Redis-Fehltreffer gelesen, also im
+ * Normalbetrieb nie.
  *
  * Ein NEGATIVES Ergebnis wird ebenfalls gespeichert, und das ist der wichtigste Teil. Ohne es
  * fragt jeder Aufruf einer bildlosen Ortsseite erneut den Anbieter — bei ~232.000 Ortsseiten
@@ -22,6 +29,7 @@ import "server-only";
  * kuerzer als die positive (ein Ort kann spaeter ein Foto bekommen), aber sie ist da.
  */
 import { cacheGet, cacheSet } from "@/lib/server/kv-cache";
+import { deleteHeroImageRow, fetchHeroImage, putHeroImageRow, HERO_STORE_CONFIGURED } from "@/lib/api/hero-images";
 import { curatedHero } from "./curated";
 import type { LocationHeroImage } from "./types";
 
@@ -116,6 +124,23 @@ export async function getHeroImage(
     l1Set(placeKey, l2, l2.image ? HIT_TTL_S : MISS_TTL_S);
     return { image: l2.image, known: true };
   }
+
+  // L3 — nur beim Redis-Fehltreffer, also nach einem Neustart oder einem geleerten
+  // Zwischenspeicher. Im Normalbetrieb wird dieser Zweig nie erreicht.
+  if (HERO_STORE_CONFIGURED) {
+    const row = await fetchHeroImage(placeKey);
+    if (row) {
+      // Eine Zeile OHNE Bildadresse ist der gemerkte Fehltreffer, kein Fehler: sie heisst
+      // "nachgesehen, nichts gefunden" und muss genauso nach oben durchgereicht werden wie
+      // ein Treffer. Sonst sucht die Anwendung nach jedem Neustart genau die Orte neu, fuer
+      // die es ohnehin nichts gibt — und das ist die Mehrheit.
+      const entry: Entry = { image: row.imageUrl ? row : null };
+      l1Set(placeKey, entry, entry.image ? HIT_TTL_S : MISS_TTL_S);
+      await cacheSet(KEY(placeKey), entry, entry.image ? HIT_TTL_S : MISS_TTL_S);
+      return { image: entry.image, known: true };
+    }
+  }
+
   return { image: null, known: false };
 }
 
@@ -124,6 +149,10 @@ export async function putHeroImage(image: LocationHeroImage): Promise<void> {
   const entry: Entry = { image };
   l1Set(image.placeKey, entry, HIT_TTL_S);
   await cacheSet(KEY(image.placeKey), entry, HIT_TTL_S);
+  // Dauerhaft, damit ein geleerter Zwischenspeicher die Suche nicht von vorn beginnen laesst.
+  // `void`: der Schreibweg laeuft ohnehin im Hintergrund und darf den Aufrufer nicht warten
+  // lassen; ein Fehlschlag kostet nur den naechsten Kaltstart.
+  if (HERO_STORE_CONFIGURED) void putHeroImageRow(image);
 }
 
 /** Merken, dass fuer diesen Ort nichts Brauchbares gefunden wurde. */
@@ -131,6 +160,29 @@ export async function putHeroMiss(placeKey: string): Promise<void> {
   const entry: Entry = { image: null };
   l1Set(placeKey, entry, MISS_TTL_S);
   await cacheSet(KEY(placeKey), entry, MISS_TTL_S);
+  // Der Fehltreffer wird ebenfalls dauerhaft gemerkt — als Zeile mit leerer Bildadresse.
+  // Das ist der wichtigere der beiden Schreibwege: die Orte OHNE Bild sind die Mehrheit, und
+  // sie sind es, die das Anfragebudget aufbrauchen wuerden.
+  if (HERO_STORE_CONFIGURED) {
+    void putHeroImageRow({
+      placeKey,
+      provider: "pexels",
+      providerImageId: "",
+      imageUrl: "",
+      photographer: "",
+      photographerUrl: "",
+      providerUrl: "",
+      width: 0,
+      height: 0,
+      dominantColor: "",
+      objectPosition: "center",
+      queryUsed: "",
+      qualityScore: 0,
+      verified: false,
+      lastCheckedAt: new Date().toISOString(),
+      place: "",
+    });
+  }
 }
 
 /**
@@ -144,6 +196,10 @@ export async function invalidateHeroImage(placeKey: string): Promise<void> {
   // Als KURZEN Fehltreffer ablegen, nicht loeschen: sonst sucht der naechste Aufruf sofort
   // wieder, und wenn der Anbieter gerade Adressen umstellt, laeuft das Budget leer.
   await cacheSet(KEY(placeKey), { image: null } satisfies Entry, 3600);
+  // In der dauerhaften Ablage dagegen GELOESCHT, nicht als Fehltreffer gemerkt: der Ort hat
+  // ja moeglicherweise ein Bild, nur diese Adresse trug es nicht mehr. Ein gemerkter
+  // Fehltreffer wuerde ihn fuer dreissig Tage von jeder neuen Suche ausschliessen.
+  if (HERO_STORE_CONFIGURED) void deleteHeroImageRow(placeKey);
 }
 
 /** TEST ONLY. */
