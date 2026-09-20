@@ -28,9 +28,14 @@ import { ViewHero } from "@/components/seo/ViewHero";
 import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
+import { listJoin, paren } from "@/lib/i18n-punctuation";
 
 const signed = (n: number, digits = 0) => `${n >= 0 ? "+" : "−"}${Math.abs(n).toFixed(digits)}`;
 const inLang = (lang: string) => (BCP47 as Record<string, string>)[lang] ?? lang ?? "en";
+
+/** "Hot days sharply up" — label and trend word, glued the way the page language glues them. */
+const moverPhrase = (label: string, word: string, lang: string) =>
+  lang === "ja" ? `${label}が${word}` : `${label} ${word}`;
 
 /**
  * The publishable chips of a place list: each place with THE one URL of it in this view,
@@ -117,15 +122,21 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
     .slice(0, 3)
     // Keep the indicator label verbatim (no lower-casing): German and many other languages
     // capitalise common nouns, so an English-style lower-case transform would be ungrammatical.
-    .map((m) => `${t.metrics[m.key].label} ${t.trend[m.trend].word}`);
+    //
+    // The glue between label and trend word is a half-width space everywhere except Japanese.
+    // There the trend word is a PREDICATE (大幅に増加, ほぼ横ばい), so a bare space reads as a
+    // newspaper headline and is wrong inside a sentence that ends in 。 — it wants the subject
+    // particle. Both native reviewers arrived at が independently, each having checked it
+    // against all fifteen metric labels and all nine trend words.
+    .map((m) => moverPhrase(t.metrics[m.key].label, t.trend[m.trend].word, lang));
   const summary =
     fillCr(t.summaryLead, { city: cityLoc, country, warming: signed(warming, 1), b1: brief.baselinePeriod.start, b2: brief.baselinePeriod.end, f1: brief.futurePeriod.start, f2: brief.futurePeriod.end, model: modelPhrase(t, brief) }) +
-    (movers.length ? fillCr(t.summaryShifts, { movers: movers.join(", ") }) : "");
+    (movers.length ? fillCr(t.summaryShifts, { movers: listJoin(movers, lang) }) : "");
 
   // Dynamic assessment: a data-driven synthesis that names the sharpest RISING hazards and any
   // EASING indicators, composed entirely from already-localized labels + trend words. Rendered
   // only when there is at least one notable adverse mover, so it never states the obvious-empty.
-  const namedMover = (m: RiskMetric) => `${t.metrics[m.key].label} (${t.trend[m.trend].word})`;
+  const namedMover = (m: RiskMetric) => `${t.metrics[m.key].label}${paren(t.trend[m.trend].word, lang)}`;
   const adverseMovers = grid
     .filter((m) => m.sense === "adverse" && trendMagnitude(m.trend) >= 2)
     .sort((a, b) => trendMagnitude(b.trend) - trendMagnitude(a.trend))
@@ -139,8 +150,8 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
   const assessment = adverseMovers.length
     ? fillCr(t.assessBody, {
         city: cityLoc,
-        hazards: adverseMovers.join(", "),
-        easing: benignMovers.length ? fillCr(t.assessEasing, { easing: benignMovers.join(", ") }) : "",
+        hazards: listJoin(adverseMovers, lang),
+        easing: benignMovers.length ? fillCr(t.assessEasing, { easing: listJoin(benignMovers, lang) }) : "",
       })
     : null;
 
@@ -220,7 +231,7 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
         <p className="mt-1 text-sm text-ink-soft">
           {fillCr(t.howBody, {
             city: cityLoc,
-            models: brief.models.join(", "),
+            models: listJoin(brief.models, lang),
             b1: brief.baselinePeriod.start,
             b2: brief.baselinePeriod.end,
             f1: brief.futurePeriod.start,

@@ -433,7 +433,13 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       }).slice(0, 2);
       vH1 = vt.h1.weekend(cityLabel);
       if (we.length) {
-        const days = we.map((d) => vt.weekendDay(fmtDay(d.date), range(d.tempMin, d.tempMax), cnd(condOf(d.weatherCode)))).join("; ");
+        // Two day clauses in one sentence. The semicolon is a Latin mark that Japanese prose
+        // does not use; and 、 would be worse here than the semicolon, because the Japanese
+        // `weekendDay` template already reads 「{day} {range}、{cond}」 — joining with 、 would
+        // flatten two days into one four-item list. Both native reviewers landed on the
+        // full-width solidus, which separates the pair one level up.
+        const daySep = lang === "ja" ? "／" : "; ";
+        const days = we.map((d) => vt.weekendDay(fmtDay(d.date), range(d.tempMin, d.tempMax), cnd(condOf(d.weatherCode)))).join(daySep);
         vLead = vt.weekendLead(cityLoc, countryLoc, days);
         vFaqA = vt.faqA.weekend(cityLoc, days);
         vDays = we;
