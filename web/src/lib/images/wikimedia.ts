@@ -104,9 +104,19 @@ function toCandidate(page: CommonsPage, req: ImageRequest): ImageCandidate | nul
     photographer: stripHtml(meta.Artist?.value) || "Wikimedia Commons",
     photographerUrl: info.descriptionurl ?? "",
     providerUrl: info.descriptionurl ?? `https://commons.wikimedia.org/wiki/${encodeURIComponent(title)}`,
-    // Bei einem Vorschaubild sind thumbwidth/-height die Masse, die ankommen.
-    width: Number(info.thumbwidth ?? info.width) || 0,
-    height: Number(info.thumbheight ?? info.height) || 0,
+    // DIE MASSE DER ORIGINALDATEI, nicht die des Vorschaubildes.
+    //
+    // `iiurlwidth=1880` heisst, dass JEDES Vorschaubild 1880 breit zurueckkommt — die
+    // Bewertung sah damit bei jedem Commons-Treffer dieselbe Aufloesung und vergab
+    // durchgehend 0,57 von 1,0 fuer dieses Merkmal. Ein 2560 px breites Original und ein
+    // 1300 px breites waren ununterscheidbar, und in der Summe fiel dadurch fast jeder
+    // Kandidat unter die Schwelle (gemessen am 21.09.2026 fuer Marburg: 28 Kandidaten,
+    // keiner darueber).
+    //
+    // Das Seitenverhaeltnis ist bei beiden dasselbe, es bleibt also unveraendert; was sich
+    // aendert, ist die Frage "wie gross ist das Bild WIRKLICH".
+    width: Number(info.width ?? info.thumbwidth) || 0,
+    height: Number(info.height ?? info.thumbheight) || 0,
     // Der Dateiname IST bei Commons die Beschreibung ("Marburg Schloss von Süden.jpg").
     // Unterstriche raus, sonst greift kein einziges Wort der Titelregeln.
     title: stripHtml(meta.ImageDescription?.value) || file.replace(/[_-]+/g, " ").replace(OK_EXT, ""),

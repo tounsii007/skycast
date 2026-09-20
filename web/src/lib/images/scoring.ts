@@ -38,8 +38,13 @@ export const MIN_QUALITY = 0.55;
  *
  * 1 — Ausgangsstand (Format, Aufloesung, Titel, Entfernung).
  * 2 — Ortssignal fuer die Geosuche + Veto statt Abwertung fuer die Bildart.
+ * 3 — Die Aufloesung wird am ORIGINAL gemessen, nicht am Vorschaubild. Bis dahin sah die
+ *     Bewertung bei jedem Commons-Treffer dieselben 1880 px (weil wir genau die anfordern)
+ *     und vergab durchgehend 0,57 von 1,0 — ein 2560er Original und ein 1300er waren
+ *     ununterscheidbar. Das verschiebt Bewertungen nach OBEN, also muessen frueher
+ *     abgelehnte Orte neu geprueft werden.
  */
-export const SCORING_RULES_VERSION = 2;
+export const SCORING_RULES_VERSION = 3;
 
 /** Hero-Seitenverhaeltnis: von 16:9 bis etwa 2,4:1 ist ideal (§9). */
 const IDEAL_AR_MIN = 16 / 9; // 1.778
