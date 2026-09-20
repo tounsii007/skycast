@@ -1580,7 +1580,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       lead: "A levegőminőségi nézet a nyers szennyezőanyag-értékeket egyetlen, egészségre szabott indexszé alakítja, hogy egy pillantással eldönthesse, szellőztet-e, elmegy-e futni, vagy bent tartja-e az érzékeny családtagokat. Az összesített indexszel kezd, majd a meghatározó szennyezővel folytatja. Három dolog, amit érdemes megnézni:",
       groups: [
         { label: "Az összesített index", text: "Az Európai Levegőminőségi Index jótól rendkívül rosszig sorolja be a levegőt, a fő szennyezőket egyetlen használható számba vonva össze." },
-        { label: "A meghatározó szennyező", text: "Az a szennyező, amely a leginkább felviszi az indexet – általában PM2,5, ózon vagy nitrogén-dioxid —, hogy tudja, mit lélegzik be valójában." },
+        { label: "A meghatározó szennyező", text: "Az a szennyező, amely a leginkább felviszi az indexet – általában PM2,5, ózon vagy nitrogén-dioxid –, hogy tudja, mit lélegzik be valójában." },
         { label: "A 24 órás trend", text: "Hogyan változott a levegő az elmúlt napban, hogy megkülönböztesse a javulást a romlástól." },
       ],
     },
@@ -1625,7 +1625,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     longrange: {
-      lead: "A hosszú távú nézet 35 napra nyújtja a kilátást a helyedhez egy sokaság (ensemble) segítségével – sok modellfutás egyszerre —, és ami a legfontosabb, megmutatja, mennyire biztos. A szélesedő megbízhatósági kúp világossá teszi, hogy a távoli horizont jelzés, nem ígéret, hogy tervezhess anélkül, hogy túlzottan az utolsó hetekre támaszkodnál. Három téma:",
+      lead: "A hosszú távú nézet 35 napra nyújtja a kilátást a helyedhez egy sokaság (ensemble) segítségével – sok modellfutás egyszerre –, és ami a legfontosabb, megmutatja, mennyire biztos. A szélesedő megbízhatósági kúp világossá teszi, hogy a távoli horizont jelzés, nem ígéret, hogy tervezhess anélkül, hogy túlzottan az utolsó hetekre támaszkodnál. Három téma:",
       groups: [
         { label: "35 napos trend", text: "A sokaság hőmérsékleti trendje 35 napig, hogy a következő hetek alakját ragadd meg egyetlen determinisztikus görbe helyett." },
         { label: "Csapadékkilátás", text: "A nedves/száraz tendencia az időszak során, hogy időben észrevedd az elhúzódó esős vagy stabil szakaszokat." },
@@ -1665,11 +1665,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Az időjárási másodpilóta lehetővé teszi, hogy az előrejelzésről hétköznapi nyelven kérdezz – „kell ma délután esernyő?”, „melyik a hét legjobb napja a kerítés lefestésére?” —, és valós idejű modelladatokból válaszol, ahelyett, hogy grafikont kellene olvasnod. A válaszok mellett gyakorlati ajánlásokat kínál a napodhoz. Három téma:",
+      lead: "Az időjárási másodpilóta lehetővé teszi, hogy az előrejelzésről hétköznapi nyelven kérdezz – „kell ma délután esernyő?”, „melyik a hét legjobb napja a kerítés lefestésére?” –, és valós idejű modelladatokból válaszol, ahelyett, hogy grafikont kellene olvasnod. A válaszok mellett gyakorlati ajánlásokat kínál a napodhoz. Három téma:",
       groups: [
         { label: "Kérdezz bármit", text: "Hétköznapi nyelvű kérdések hőmérsékletről, esőről, szélről vagy egy tevékenység legjobb időpontjáról, közvetlen válasszal." },
         { label: "Megalapozott válaszok", text: "A válaszok ugyanazokon a valós idejű időjárási modelladatokon alapulnak, mint az alkalmazás többi része, nem találgatáson." },
-        { label: "Ajánlások", text: "Gyakorlati javaslatok a naphoz – mikor indulj el, mit vigyél magaddal —, a jelenlegi előrejelzésből levezetve." },
+        { label: "Ajánlások", text: "Gyakorlati javaslatok a naphoz – mikor indulj el, mit vigyél magaddal –, a jelenlegi előrejelzésből levezetve." },
       ],
     },
   },
@@ -2070,7 +2070,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       lead: "Gaisa kvalitātes skats pārvērš neapstrādātus piesārņotāju rādījumus vienā uz veselību vērstā indeksā, lai ar vienu skatienu izlemtu, vai vēdināt, doties skriet vai paturēt mājās jutīgos ģimenes locekļus. Vispirms kopējais indekss, tad piesārņotājs, kas to nosaka. Trīs lietas, ko pārbaudīt:",
       groups: [
         { label: "Kopējais indekss", text: "Eiropas gaisa kvalitātes indekss iedala gaisu no laba līdz ārkārtīgi sliktam, apvienojot galvenos piesārņotājus vienā izmantojamā skaitlī." },
-        { label: "Dominējošais piesārņotājs", text: "Piesārņotājs, kas indeksu ceļ visaugstāk – parasti PM2,5, ozons vai slāpekļa dioksīds —, lai zinātu, ko patiesībā ieelpojat." },
+        { label: "Dominējošais piesārņotājs", text: "Piesārņotājs, kas indeksu ceļ visaugstāk – parasti PM2,5, ozons vai slāpekļa dioksīds –, lai zinātu, ko patiesībā ieelpojat." },
         { label: "24 stundu tendence", text: "Kā gaiss mainījies pēdējā diennaktī, lai atšķirtu uzlabošanos no pasliktināšanās." },
       ],
     },
@@ -2168,7 +2168,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       lead: "Oro kokybės rodinys neapdorotus teršalų duomenis paverčia vienu sveikatai skirtu indeksu, kad iš karto nuspręstumėte, ar vėdinti, eiti bėgioti, ar palikti namie jautrius šeimos narius. Pirmiausia bendras indeksas, tada jį lemiantis teršalas. Trys dalykai, kuriuos verta patikrinti:",
       groups: [
         { label: "Bendras indeksas", text: "Europos oro kokybės indeksas skirsto orą nuo gero iki itin blogo, sujungdamas pagrindinius teršalus į vieną naudingą skaičių." },
-        { label: "Vyraujantis teršalas", text: "Teršalas, labiausiai keliantis indeksą – dažniausiai KD2,5, ozonas arba azoto dioksidas —, kad žinotumėte, kuo iš tikrųjų kvėpuojate." },
+        { label: "Vyraujantis teršalas", text: "Teršalas, labiausiai keliantis indeksą – dažniausiai KD2,5, ozonas arba azoto dioksidas –, kad žinotumėte, kuo iš tikrųjų kvėpuojate." },
         { label: "24 valandų tendencija", text: "Kaip oras pasikeitė per pastarąją parą, kad atskirtumėte gerėjimą nuo blogėjimo." },
       ],
     },
@@ -4161,7 +4161,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Honnan származnak a levegőminőségi adatok?", a: "Az európai CAMS levegőminőségi modellből az Open-Meteón keresztül, amely következetes, globális modellbecsléseket ad ahelyett, hogy egyetlen közeli mérőállomásra támaszkodna." },
     ],
     pollen: [
-      { q: "Mely pollentípusokat fedi le az előrejelzés?", a: "A fő allergén polleneket követi – fűfélék, nyír, éger, üröm, parlagfű és olajfa —, mindegyiket saját koncentrációval és kockázati szinttel, mert mindenki más növényre reagál." },
+      { q: "Mely pollentípusokat fedi le az előrejelzés?", a: "A fő allergén polleneket követi – fűfélék, nyír, éger, üröm, parlagfű és olajfa –, mindegyiket saját koncentrációval és kockázati szinttel, mert mindenki más növényre reagál." },
       { q: "Hogyan számítják a pollen kockázati szintjét?", a: "Az európai CAMS-modell pollenkoncentrációit alacsony, mérsékelt, magas és nagyon magas kategóriákba sorolják, így használható kockázatot kap a nehezen értelmezhető nyers szám helyett." },
       { q: "Hol érhető el a pollenelőrejelzés?", a: "Az adatok az európai CAMS-együttesből származnak, ezért a lefedettség Európában a legerősebb; azon kívül az előrejelzés inkább nem jelenik meg, mintsem hogy találgatnánk." },
     ],
@@ -4197,12 +4197,12 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Honnan származnak a térkép adatai?", a: "Az időjárási rétegeket és a városok viszonyait a numerikus időjárási modellek adataiból számítjuk az Open-Meteón keresztül; az alaptérkép egy szabványos vektortérkép." },
     ],
     outlook: [
-      { q: "Mit mutat ez a nézet?", a: "Országos léptékű időjárási térképet mutat, amelyen válthatsz a hőmérséklet, a csapadék, a felhőzet és a szél között, valamint egy háromnapos előrejelzést – ma, holnap és holnapután —, minden nap maximumaival, minimumaival, viszonyaival és esőesélyével az egész országra." },
+      { q: "Mit mutat ez a nézet?", a: "Országos léptékű időjárási térképet mutat, amelyen válthatsz a hőmérséklet, a csapadék, a felhőzet és a szél között, valamint egy háromnapos előrejelzést – ma, holnap és holnapután –, minden nap maximumaival, minimumaival, viszonyaival és esőesélyével az egész országra." },
       { q: "Létrehozhatok linket egy adott országhoz és naphoz?", a: "Igen. A térkép megosztható URL-eket használ, mint a /weather-map-forecast/<ország> és a /weather-map-forecast/<ország>/tomorrow, így bármely ország-és-nap nézet menthető vagy megosztható." },
       { q: "Meddig tart előre az előrejelzés?", a: "A térkép és a kártyák a következő három napot fedik le – ma, holnap és holnapután. Hosszabb időtávhoz használd a hosszú távú előrejelzést, élő esőradarhoz pedig az időjárási térképet." },
     ],
     severe: [
-      { q: "Honnan származnak a hivatalos időjárási figyelmeztetések?", a: "A figyelmeztetések nemzeti szolgálatoktól származnak – DWD (Németország), NWS (USA), JMA (Japán) és MeteoAlarm Európa-szerte —, máshol származtatott jelzésekkel. Minden figyelmeztetés mutatja a súlyosságát és az általa lefedett időablakot." },
+      { q: "Honnan származnak a hivatalos időjárási figyelmeztetések?", a: "A figyelmeztetések nemzeti szolgálatoktól származnak – DWD (Németország), NWS (USA), JMA (Japán) és MeteoAlarm Európa-szerte –, máshol származtatott jelzésekkel. Minden figyelmeztetés mutatja a súlyosságát és az általa lefedett időablakot." },
       { q: "Ez egy hivatalos figyelmeztető szolgálat?", a: "A kényelem kedvéért összegyűjti és megjeleníti a hivatalos figyelmeztetéseket egy modellalapú kockázatolvasat mellett, de életbe vágó döntéseknél mindig kövesd a nemzeti meteorológiai szolgálatod és a helyi hatóságok útmutatását." },
       { q: "Milyen gyakran frissül?", a: "Automatikusan frissül a helyedhez, lekéri a legfrissebb figyelmeztetéseket, és újraszámítja a modellalapú kockázatot a legfrissebb modellfutásból." },
     ],
@@ -4212,9 +4212,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Honnan származnak az adatok?", a: "Minden viszonyt és rangsort a numerikus időjárási modellek adataiból számítunk az Open-Meteón keresztül, és automatikusan frissülnek." },
     ],
     copilot: [
-      { q: "Mit kérdezhetek az időjárási másodpilótától?", a: "Kérdezz bármit az előrejelzésről hétköznapi nyelven – kell-e esernyő, melyik a legjobb nap egy kültéri munkához, mikor csillapodik a szél —, és közvetlenül válaszol valós idejű modelladatokból a helyedhez." },
+      { q: "Mit kérdezhetek az időjárási másodpilótától?", a: "Kérdezz bármit az előrejelzésről hétköznapi nyelven – kell-e esernyő, melyik a legjobb nap egy kültéri munkához, mikor csillapodik a szél –, és közvetlenül válaszol valós idejű modelladatokból a helyedhez." },
       { q: "Valódi előrejelzési adatokon alapulnak a válaszok?", a: "Igen. A másodpilóta ugyanazokra a numerikus időjárási modelladatokra (az Open-Meteón keresztül) támaszkodik, mint az alkalmazás többi része, így a válaszok a valódi jelenlegi előrejelzést tükrözik, nem általános találgatásokat." },
-      { q: "Ad ajánlásokat is?", a: "A közvetlen válaszok mellett gyakorlati ajánlásokat kínál a napodhoz – például a legjobb időablakot az indulásra —, a jelenlegi előrejelzésből levezetve." },
+      { q: "Ad ajánlásokat is?", a: "A közvetlen válaszok mellett gyakorlati ajánlásokat kínál a napodhoz – például a legjobb időablakot az indulásra –, a jelenlegi előrejelzésből levezetve." },
     ],
   },
   bg: {
@@ -4728,7 +4728,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Hava kalitesi verileri nereden geliyor?", a: "Open-Meteo üzerinden Avrupa CAMS hava kalitesi modelinden; tek bir yakın ölçüm istasyonuna dayanmak yerine tutarlı, küresel model tahminleri sunar." },
     ],
     pollen: [
-      { q: "Tahmin hangi polen türlerini kapsıyor?", a: "Başlıca alerjen polenleri izler – çayır, huş, kızılağaç, pelin, ambrozya ve zeytin —, her biri kendi yoğunluğu ve risk düzeyiyle; çünkü herkes farklı bitkilere tepki verir." },
+      { q: "Tahmin hangi polen türlerini kapsıyor?", a: "Başlıca alerjen polenleri izler – çayır, huş, kızılağaç, pelin, ambrozya ve zeytin –, her biri kendi yoğunluğu ve risk düzeyiyle; çünkü herkes farklı bitkilere tepki verir." },
       { q: "Polen risk düzeyi nasıl belirlenir?", a: "Avrupa CAMS modelinden gelen tane yoğunlukları düşük, orta, yüksek ve çok yüksek olarak gruplanır; böylece yorumlaması zor ham sayı yerine uygulanabilir bir risk elde edersiniz." },
       { q: "Polen tahmini nerede kullanılabilir?", a: "Veriler Avrupa CAMS topluluğundan gelir, bu yüzden kapsama Avrupa'da en güçlüdür; bu alan dışında ise tahmin, kestirilmek yerine hiç gösterilmez." },
     ],

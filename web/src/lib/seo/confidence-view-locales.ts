@@ -400,7 +400,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "hu": {
     "intro": {
-      "lead": "Minden előrejelzés egy megalapozott tipp, és egyes napokon biztosabb, mint máskor. Egyetlen modellfuttatás helyett ez a nézet egy egész ensemble-t olvas be tagokból – kissé eltérő kiindulási pontokat párhuzamosan futtatva —, és megméri, mennyire értenek egyet. Amikor a tagok szorosan összetömörülnek, az előrejelzés megbízható; amikor szétterülnek, kezelje óvatosan. Mindezt az Open-Meteo GEFS ensemble-ből, világszerte. Három dolgot érdemes megnézni:",
+      "lead": "Minden előrejelzés egy megalapozott tipp, és egyes napokon biztosabb, mint máskor. Egyetlen modellfuttatás helyett ez a nézet egy egész ensemble-t olvas be tagokból – kissé eltérő kiindulási pontokat párhuzamosan futtatva –, és megméri, mennyire értenek egyet. Amikor a tagok szorosan összetömörülnek, az előrejelzés megbízható; amikor szétterülnek, kezelje óvatosan. Mindezt az Open-Meteo GEFS ensemble-ből, világszerte. Három dolgot érdemes megnézni:",
       "groups": [
         {
           "label": "Megbízhatóság és szórás",

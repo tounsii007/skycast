@@ -4,13 +4,13 @@ import type { PageLang } from "@/lib/seo/i18n-seo";
 // severe-weather chrome (severe-locales.ts SEVERE_EN). Placeholders ({country}/{n}) kept verbatim.
 export const FAQ_CITY_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   de: {
-    "metaTitle": `{city} Wetter FAQ – deine Fragen beantwortet`,
+    "metaTitle": `Wetter {city} – FAQ: deine Fragen beantwortet`,
     "metaDesc": `Häufige Wetterfragen für {city}, {country}, beantwortet aus der Live-Vorhersage: Wetter heute, Regen, was anziehen, UV-Index und Vorhersagegenauigkeit.`,
     "home": `Startseite`,
     "crumb": `FAQ`,
-    "h1": `{city} Wetter – Häufig gestellte Fragen`,
+    "h1": `Wetter {city} – häufig gestellte Fragen`,
     "intro": `Live-Antworten auf die häufigsten Wetterfragen für {city}, {country} – aktualisiert aus der aktuellen Vorhersage.`,
-    "fallbackH1": `{city} Wetter FAQ`,
+    "fallbackH1": `Wetter {city} – FAQ`,
     "fallbackBody": `Live-Daten sind vorübergehend nicht verfügbar. Bitte lade die Seite in einem Moment neu.`,
     "moreTitle": `Mehr für {city}`,
     "linkForecast": `Wettervorhersage`,

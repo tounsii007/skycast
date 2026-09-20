@@ -121,7 +121,7 @@ const STRINGS: Record<string, AdblockStrings> = {
     title: "Anzeigen halten {brand} kostenlos",
     body: "Es sieht so aus, als würde ein Adblocker unsere Anzeigen verbergen. Sie sind schlank und stören nie – wenn du sie für diese Seite zulässt, bleibt die App für alle kostenlos.",
     dismiss: "Verstanden",
-    how: "Anzeigen zulassen – so geht's",
+    how: "Anzeigen zulassen – so geht’s",
     howBody: "Klicke auf das Symbol deines Adblockers in der Symbolleiste, wähle „Pausieren“ oder „Anzeigen auf dieser Seite erlauben“ und lade die Seite neu.",
   },
   fr: {

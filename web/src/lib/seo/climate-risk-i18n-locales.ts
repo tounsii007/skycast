@@ -1246,9 +1246,9 @@ export const CR_L10N: Record<string, CrStrings> = {
     "faqHeatQ": "Kas {city} saab rohkem kuumapäevi?",
     "faqHeatA": "Kuumapäevade (päeva maksimum 30 °C või rohkem) arv liigub prognoosi kohaselt umbes {base}-lt aastas võrdlusperioodil {fut}-le sajandi keskpaigaks – {word}.",
     "faqTropQ": "Kas troopilised ööd linnas {city} sagenevad?",
-    "faqTropA": "Troopilised ööd (kui temperatuur püsib 20 °C või kõrgemal) nihkuvad umbes {base}-lt {fut}-le aastas – {word} —, mis on oluline une, tervise ja öise jahtumise seisukohalt.",
+    "faqTropA": "Troopilised ööd (kui temperatuur püsib 20 °C või kõrgemal) nihkuvad umbes {base}-lt {fut}-le aastas – {word} –, mis on oluline une, tervise ja öise jahtumise seisukohalt.",
     "faqCoolQ": "Kuidas muutub jahutusenergia vajadus linnas {city}?",
-    "faqCoolA": "Jahutuskraadpäevad (kliimaseadmete vajaduse ligikaudne näitaja) liiguvad umbes {base}-lt {fut}-le – {word} —, samal ajal kui küttevajadus väheneb.",
+    "faqCoolA": "Jahutuskraadpäevad (kliimaseadmete vajaduse ligikaudne näitaja) liiguvad umbes {base}-lt {fut}-le – {word} –, samal ajal kui küttevajadus väheneb.",
     "faqSrcQ": "Kust need kliimariski andmed pärinevad?",
     "faqSrcA": "Võrreldakse kahte 30-aastast akent Open-Meteo allamastaabitud CMIP6-kliima-API-st ({model}, ~20 km lahutus): võrdlusperiood {b1}–{b2} ja projektsioon {f1}–{f2}. Näitajad järgivad standardseid ETCCDI läviväärtuspäeva ja WMO kraadpäeva määratlusi."
   },
@@ -2026,9 +2026,9 @@ export const CR_L10N: Record<string, CrStrings> = {
     "faqHeatQ": "Több hőségnap lesz {city} városában?",
     "faqHeatA": "A hőségnapok (napi maximum legalább 30 °C) várhatóan a referencia-időszaki évi mintegy {base} értékről {fut} értékre nőnek a század közepére – {word}.",
     "faqTropQ": "Növekszik a trópusi éjszakák száma {city} városában?",
-    "faqTropA": "A trópusi éjszakák (amikor a hőmérséklet 20 °C-on vagy afelett marad) évente mintegy {base} értékről {fut} értékre tolódnak – {word} —, ami fontos az alvás, az egészség és az éjszakai lehűlés szempontjából.",
+    "faqTropA": "A trópusi éjszakák (amikor a hőmérséklet 20 °C-on vagy afelett marad) évente mintegy {base} értékről {fut} értékre tolódnak – {word} –, ami fontos az alvás, az egészség és az éjszakai lehűlés szempontjából.",
     "faqCoolQ": "Hogyan változik a hűtési energiaigény {city} városában?",
-    "faqCoolA": "A hűtési foknapok (a légkondicionálási igény közelítő mutatója) mintegy {base} értékről {fut} értékre változnak – {word} —, miközben a fűtési igény csökken.",
+    "faqCoolA": "A hűtési foknapok (a légkondicionálási igény közelítő mutatója) mintegy {base} értékről {fut} értékre változnak – {word} –, miközben a fűtési igény csökken.",
     "faqSrcQ": "Honnan származnak ezek a klímakockázati adatok?",
     "faqSrcA": "Két 30 éves időablakot hasonlít össze az Open-Meteo leskálázott CMIP6 klíma-API-jából ({model}, ~20 km felbontás): egy {b1}–{b2} referencia-időszakot és egy {f1}–{f2} projekciót. A mutatók a szabványos ETCCDI küszöbnap- és WMO foknap-definíciókat követik."
   },

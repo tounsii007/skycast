@@ -148,9 +148,9 @@
   "faqHeatQ": "Kas {city} saab rohkem kuumapäevi?",
   "faqHeatA": "Kuumapäevade (päeva maksimum 30 °C või rohkem) arv liigub prognoosi kohaselt umbes {base}-lt aastas võrdlusperioodil {fut}-le sajandi keskpaigaks – {word}.",
   "faqTropQ": "Kas troopilised ööd linnas {city} sagenevad?",
-  "faqTropA": "Troopilised ööd (kui temperatuur püsib 20 °C või kõrgemal) nihkuvad umbes {base}-lt {fut}-le aastas – {word} —, mis on oluline une, tervise ja öise jahtumise seisukohalt.",
+  "faqTropA": "Troopilised ööd (kui temperatuur püsib 20 °C või kõrgemal) nihkuvad umbes {base}-lt {fut}-le aastas – {word} –, mis on oluline une, tervise ja öise jahtumise seisukohalt.",
   "faqCoolQ": "Kuidas muutub jahutusenergia vajadus linnas {city}?",
-  "faqCoolA": "Jahutuskraadpäevad (kliimaseadmete vajaduse ligikaudne näitaja) liiguvad umbes {base}-lt {fut}-le – {word} —, samal ajal kui küttevajadus väheneb.",
+  "faqCoolA": "Jahutuskraadpäevad (kliimaseadmete vajaduse ligikaudne näitaja) liiguvad umbes {base}-lt {fut}-le – {word} –, samal ajal kui küttevajadus väheneb.",
   "faqSrcQ": "Kust need kliimariski andmed pärinevad?",
   "faqSrcA": "Võrreldakse kahte 30-aastast akent Open-Meteo allamastaabitud CMIP6-kliima-API-st ({model}, ~20 km lahutus): võrdlusperiood {b1}–{b2} ja projektsioon {f1}–{f2}. Näitajad järgivad standardseid ETCCDI läviväärtuspäeva ja WMO kraadpäeva määratlusi."
 }

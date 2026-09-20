@@ -27,7 +27,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "factPressure": `Luftdruck`,
     "ceilingUnlimited": `Unbegrenzt`,
     "factVisibilityNone": `keine Meldung`,
-    "gustsNone": `keine über Wind`,
+    "gustsNone": `keine Böen`,
     "visibilityNoneNote": `Der Modelllauf hinter diesem Flughafen führt keine Sicht. Die Flugkategorie beruht hier allein auf der Wolkenuntergrenze.`,
     "estimateNote": `Die Flugkategorie wird aus Modelltemperatur, Taupunkt, Bewölkung und Sicht geschätzt – kein offizielles METAR/TAF.`,
     "nearbyAirports": `Flughäfen in der Nähe`,

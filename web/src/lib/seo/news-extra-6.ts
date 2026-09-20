@@ -575,7 +575,7 @@ export const NEWS_EXTRA_6_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.feels.metaDesc": "Theo dõi nhiệt độ cảm nhận của châu Âu: nơi cảm thấy nóng nhất ngay lúc này, trực tiếp và cập nhật hằng giờ.",
     "news.feels.label": "Nhiệt độ cảm nhận ở châu Âu",
     "news.feels.lead": "Châu Âu cảm thấy nóng nhất ngay lúc này là ở {city}, với nhiệt độ cảm nhận {value} °C. Dưới đây là bảng xếp hạng nhiệt độ cảm nhận trực tiếp trên {count} thành phố châu Âu, cập nhật hằng giờ.",
-    "news.feels.explainTitle": "Vì sao \"cảm nhận\" khác với nhiệt kế",
+    "news.feels.explainTitle": "Vì sao “cảm nhận” khác với nhiệt kế",
     "news.feels.explainBody": "Nhiệt độ cảm nhận kết hợp nhiệt độ không khí với độ ẩm, gió và nắng để ước tính mức nóng mà cơ thể bạn thực sự cảm thấy. Độ ẩm cao khiến mồ hôi không bay hơi được, nên 30 °C trong không khí oi bức có thể cảm thấy như 38 °C, trong khi một làn gió khô làm cùng con số đó dịu hơn. Hãy đánh giá nguy cơ nóng theo nhiệt độ cảm nhận chứ không theo nhiệt kế, và nghỉ giải lao khi nó tăng cao.",
     "news.mug.metaTitle": "Oi bức ở châu Âu — Bảng xếp hạng độ ẩm trực tiếp",
     "news.mug.metaDesc": "Theo dõi mức oi bức khắp châu Âu: nơi không khí ngột ngạt nhất ngay lúc này, trực tiếp và cập nhật hằng giờ.",
