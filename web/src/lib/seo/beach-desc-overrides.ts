@@ -20138,7 +20138,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "canoa-quebrada": {
     en: "On the Ceará coast, {name} sets a bohemian village above red sea-cliffs, dunes and steady kitesurf wind.",
     de: "An der Küste von Ceará thront {name} als bohemienhaftes Dorf über roten Steilküsten, Dünen und beständigem Kitesurf-Wind.",
-    fr: "Sur la côte du Ceará, {name} perche un village bohème au-dessus de falaises rouges, de dunes et d'un vent de kitesurf régulier.",
+    fr: "Sur la côte du Ceará, {name} juche un village bohème au-dessus de falaises rouges et de dunes, dans un vent de kitesurf régulier.",
     es: "En la costa de Ceará, {name} encarama un pueblo bohemio sobre acantilados rojos, dunas y un viento de kitesurf constante.",
     it: "Sulla costa del Ceará, {name} appollaia un villaggio bohémien sopra falesie rosse, dune e un vento costante da kitesurf.",
     pt: "No litoral do Ceará, {name} empoleira uma vila boêmia sobre falésias vermelhas, dunas e um vento constante para o kitesurf.",
