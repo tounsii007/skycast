@@ -36,6 +36,7 @@ import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
+import { listJoin, nameJoin, labelColon } from "@/lib/i18n-punctuation";
 
 const round = (n: number) => Math.round(n);
 
@@ -206,13 +207,18 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
           {
             q: pp(lang, "q4", { city: cityName }),
             a: activeRows.length
-              ? pp(lang, "a4", { city: cityName, types: activeRows.map((r) => r.label).join(", "), type: worst.label, count: fmtGrains(worstCurrent), risk: worst.riskLabel })
+              ? pp(lang, "a4", { city: cityName, types: listJoin(activeRows.map((r) => r.label), lang), type: worst.label, count: fmtGrains(worstCurrent), risk: worst.riskLabel })
               : pp(lang, "a4None", { city: cityName }),
           },
         ];
         // Multi-day trend — a compact "Mon: Low · Tue: Moderate · …" list from the outlook.
+        // Both the inner colon and the separator are script-dependent: Japanese takes the
+        // full-width ：and the nakaguro ・, because the ASCII colon and the Latin middle dot
+        // U+00B7 render at Latin metrics against kana and read as machine output. The answer
+        // template already opens the list with ：, so 、 would blur the two levels — both
+        // native reviewers named ・ for the outer separator and rejected 、.
         if (outlook.length > 1) {
-          const trend = outlook.map((d) => `${weekday(d.date)}: ${d.label}`).join(" · ");
+          const trend = nameJoin(outlook.map((d) => labelColon(weekday(d.date), d.label, lang)), lang);
           list.push({ q: pp(lang, "q5", { city: cityName }), a: pp(lang, "a5", { city: cityName, list: trend }) });
         }
         // Best time of day — only when there is a real best-vs-worst contrast; add the rain clause.

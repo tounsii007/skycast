@@ -961,7 +961,7 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.outlookNote": "Ugunsbīstamības rādītājs, prognozēts visai nedēļai, pārnesot sausumu uz priekšu, lai augošs ugunsbīstamu laikapstākļu periods būtu redzams pirms tā maksimuma.",
     "fire.disclaimerLabel": "Nav oficiāls brīdinājums.",
     "fire.disclaimer": "Šī ir no prognozes datiem atvasināta modeļa norāde, kas palīdz izprast apstākļus. Oficiālos ugunsbīstamības novērtējumus un ugunskuru kurināšanas aizliegumus izdod valsts iestādes, un tiem vienmēr ir priekšroka.",
-    "fire.source": "Ugunsbīstamības rādītājs ir atvasināts no Open-Meteo prognozes laukiem – temperatūras, relatīvā mitruma, vēja un nokrišņiem —, apvienojot tos interpretējamā indeksā. Tas nav oficiāls iestādes ugunsbīstamības novērtējums.",
+    "fire.source": "Ugunsbīstamības rādītājs ir atvasināts no Open-Meteo prognozes laukiem – temperatūras, relatīvā mitruma, vēja un nokrišņiem –, apvienojot tos interpretējamā indeksā. Tas nav oficiāls iestādes ugunsbīstamības novērtējums.",
     "fire.faqQ1": "Cik augsta šodien ir ugunsbīstamība vietā {city}?",
     "fire.faqA1": "Pašreizējais ugunsbīstamības rādītājs vietai {city} ierindo apstākļus {level} joslā. Kopš nozīmīga lietus pagājušas aptuveni {days} dienas, un iepriekš minētās sastāvdaļas – mitrums, vējš, karstums un sausums – parāda, kas to virza. Tā ir norāde, nevis oficiāls brīdinājums.",
     "fire.faqQ2": "Vai šis ir oficiāls ugunsgrēka brīdinājums?",

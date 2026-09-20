@@ -70,7 +70,7 @@ export const CONTENT = {
     features: [
       'Live-Wetterradar – animierter Regen, Wolken, Temperatur & Wind auf 8 Kartenstilen',
       'Stunden- & 15-Tage-Vorhersage – präzise, hyperlokal, mit gefühlter Temperatur & Regenwahrscheinlichkeit',
-      'Minutengenauer Nowcast – „Regen beginnt in 12 Min." genau an deinem Standort',
+      'Minutengenauer Nowcast – „Regen beginnt in 12 Min.“ genau an deinem Standort',
       'KI-Wetter-Copilot – frag alles, erhalte eine klare, menschliche Antwort',
       'Luftqualität & Pollen – EU-AQI, 24-Stunden-Trend und 4-Tage-Pollenausblick',
       'Unwetterwarnungen – amtliche Warnungen + smarte Push-Benachrichtigungen',
@@ -304,7 +304,7 @@ export const CONTENT = {
     features: [
       'Radar pogody na żywo – animowany deszcz, chmury, temperatura i wiatr na 8 stylach mapy',
       'Prognoza godzinowa i 15-dniowa – precyzyjna, hiperlokalna, z temperaturą odczuwalną i szansą deszczu',
-      'Nowcast co do minuty – „deszcz za 12 min", dokładnie tam, gdzie jesteś',
+      'Nowcast co do minuty – „deszcz za 12 min”, dokładnie tam, gdzie jesteś',
       'Asystent pogodowy AI – zapytaj o cokolwiek i uzyskaj jasną odpowiedź',
       'Jakość powietrza i pyłki – AQI (UE), trend 24-godzinny i 4-dniowa prognoza pyłków',
       'Ostrzeżenia o groźnej pogodzie – oficjalne alerty + inteligentne powiadomienia push',
@@ -811,7 +811,7 @@ export const CONTENT = {
     features: [
       'Živý radar počasí – animované srážky, oblačnost, teplota a vítr v 8 stylech mapy',
       'Hodinová a 15denní předpověď – přesná, hyperlokální, s pocitovou teplotou a pravděpodobností deště',
-      'Nowcast po minutách – „déšť za 12 min" přesně tam, kde stojíte',
+      'Nowcast po minutách – „déšť za 12 min“ přesně tam, kde stojíte',
       'AI kopilot počasí – zeptejte se na cokoli a dostanete srozumitelnou odpověď',
       'Kvalita ovzduší a pyly – AQI (EU), 24hodinový trend a 4denní pylová předpověď',
       'Výstrahy před nebezpečným počasím – oficiální výstrahy + chytrá oznámení',
@@ -850,7 +850,7 @@ export const CONTENT = {
     features: [
       'Živý radar počasia – animované zrážky, oblačnosť, teplota a vietor v 8 štýloch mapy',
       'Hodinová a 15-dňová predpoveď – presná, hyperlokálna, s pocitovou teplotou a pravdepodobnosťou dažďa',
-      'Nowcast po minútach – „dážď o 12 min" presne tam, kde stojíte',
+      'Nowcast po minútach – „dážď o 12 min“ presne tam, kde stojíte',
       'AI kopilot počasia – spýtajte sa na čokoľvek a dostanete zrozumiteľnú odpoveď',
       'Kvalita ovzdušia a peľ – AQI (EÚ), 24-hodinový trend a 4-dňová peľová predpoveď',
       'Výstrahy pred nebezpečným počasím – oficiálne výstrahy + inteligentné upozornenia',
@@ -889,7 +889,7 @@ export const CONTENT = {
     features: [
       'Élő időjárás-radar – animált csapadék, felhőzet, hőmérséklet és szél 8 térképstíluson',
       'Órás és 15 napos előrejelzés – pontos, hiperlokális, hőérzettel és esővalószínűséggel',
-      'Percről percre nowcast – „eső 12 perc múlva" pontosan ott, ahol állsz',
+      'Percről percre nowcast – „eső 12 perc múlva” pontosan ott, ahol állsz',
       'MI időjárás-kopilot – kérdezz bármit, és világos választ kapsz',
       'Levegőminőség és pollen – EU-AQI, 24 órás trend és 4 napos pollen-előrejelzés',
       'Viharriasztások – hivatalos figyelmeztetések + okos push-értesítések',
@@ -928,7 +928,7 @@ export const CONTENT = {
     features: [
       'Radar meteo live — ploaie, nori, temperatură și vânt animate pe 8 stiluri de hartă',
       'Prognoză pe ore și 15 zile — precisă, hiperlocală, cu temperatura resimțită și șansa de ploaie',
-      'Nowcast minut cu minut — „ploaie în 12 min", exact acolo unde ești',
+      'Nowcast minut cu minut — „ploaie în 12 min”, exact acolo unde ești',
       'Copilot meteo AI — întreabă orice și primești un răspuns clar',
       'Calitatea aerului și polen — AQI (UE), tendință pe 24 h și prognoză polen pe 4 zile',
       'Alerte de vreme severă — avertizări oficiale + notificări inteligente',

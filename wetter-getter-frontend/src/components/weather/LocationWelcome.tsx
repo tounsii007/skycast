@@ -9,7 +9,7 @@ import { isLocale, type Locale } from "@/i18n/config";
 // GeolocateOnLoad auto-detects on mount and redirects; this hero is the professional
 // placeholder for that moment and the manual fallback if geolocation is denied.
 const TEXTS: Record<Locale, { title: string; subtitle: string; detect: string; search: string; denied: string }> = {
-  de: { title: "Dein lokales Wetter", subtitle: "Erlaube den Standortzugriff für dein genaues Wetter — oder suche direkt eine Stadt.", detect: "Standort erkennen", search: "Stadt suchen", denied: "Standort nicht verfügbar — bitte oben eine Stadt suchen." },
+  de: { title: "Dein lokales Wetter", subtitle: "Erlaube den Standortzugriff für dein genaues Wetter – oder suche direkt eine Stadt.", detect: "Standort erkennen", search: "Stadt suchen", denied: "Standort nicht verfügbar – bitte oben eine Stadt suchen." },
   en: { title: "Your local weather", subtitle: "Allow location access for your exact weather — or just search for a city.", detect: "Detect location", search: "Search a city", denied: "Location unavailable — please search for a city above." },
   fr: { title: "Votre météo locale", subtitle: "Autorisez la localisation pour votre météo exacte — ou recherchez une ville.", detect: "Détecter ma position", search: "Rechercher une ville", denied: "Position indisponible — recherchez une ville ci-dessus." },
   es: { title: "Tu tiempo local", subtitle: "Permite el acceso a tu ubicación para tu tiempo exacto — o busca una ciudad.", detect: "Detectar ubicación", search: "Buscar una ciudad", denied: "Ubicación no disponible — busca una ciudad arriba." },

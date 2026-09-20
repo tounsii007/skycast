@@ -748,7 +748,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Sturm in Saarland – Wind & Regen live",
+        title: "Sturm im Saarland – Wind & Regen live",
         label: "Saarland",
         metaTitle: "Sturm im Saarland – die windigsten Städte live",
         metaDesc: "Live-Wind-Ranking für das Saarland: die windigsten Städte im kleinsten Flächenland, entlang der Saar und an der französischen Grenze, nach Böen sortiert und stündlich aktualisiert.",
@@ -775,7 +775,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Hitze in Saarland – Live-Temperaturen",
+        title: "Hitze im Saarland – Live-Temperaturen",
         label: "Saarland",
         metaTitle: "Hitze im Saarland – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für das Saarland: die heißesten Städte im Saartal und an der französischen Grenze, nach Temperatur sortiert und stündlich aktualisiert.",
@@ -8345,7 +8345,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Nuits tropicales en France — où les nuits restent les plus chaudes en direct",
         metaDesc: "Classement des nuits tropicales en direct pour la France : où la température minimale nocturne reste la plus élevée en ce moment, du littoral méditerranéen au centre de Paris, actualisé toutes les heures.",
         lead: (d) => d.city
-          ? `La nuit la plus chaude en France en ce moment est à ${d.city}, où le minimum ne descend qu'à ${round(d.value!)} °C. On parle de nuit tropicale lorsque la température ne passe jamais sous 20 °C, et c'est autant un problème parisien que méditerranéen : la pierre et le zinc restituent toute la nuit la chaleur emmagasinée dans la journée. Voici les ${d.count} endroits les plus chauds, actualisés toutes les heures.`
+          ? `La nuit la plus chaude en France en ce moment est à ${d.city}, où le minimum ne descend qu'à ${round(d.value!)} °C. On parle de nuit tropicale lorsque la température ne passe jamais sous 20 °C, et c'est autant un problème parisien que méditerranéen : la pierre et le zinc restituent toute la nuit la chaleur emmagasinée dans la journée. Voici les ${d.count} endroits les plus chauds, actualisés toutes les heures.`
           : "Où les nuits sont-elles les plus chaudes en France en ce moment — sur le littoral méditerranéen ou dans le centre de Paris ? Dès que les relevés arrivent, ce classement en direct trie Paris, Marseille, Lyon, Nice et d'autres selon le minimum nocturne.",
       },
     },
@@ -8612,7 +8612,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Gel en France — les nuits les plus froides en direct",
         metaDesc: "Classement du gel en direct pour la France : où le minimum de cette nuit descend le plus bas, des vallées de l'est aux vignobles, actualisé toutes les heures.",
         lead: (d) => d.city
-          ? `La nuit la plus froide en France en ce moment est à ${d.city}, avec un minimum de ${round(d.value!)} °C. Le gel qui compte vraiment ici est le gel tardif : une nuit d'avril sous zéro, après le débourrement, coûte plus cher qu'un hiver entier de fortes gelées, et c'est pourquoi les vignerons allument des bougies entre les rangs quand une nuit claire et calme est annoncée. ${d.count} villes, actualisé toutes les heures.`
+          ? `La nuit la plus froide en France en ce moment est à ${d.city}, avec un minimum de ${round(d.value!)} °C. Le gel qui compte vraiment ici est le gel tardif : une nuit d'avril sous zéro, après le débourrement, coûte plus cher qu'un hiver entier de fortes gelées, et c'est pourquoi les vignerons allument des bougies entre les rangs quand une nuit claire et calme est annoncée. ${d.count} villes, actualisé toutes les heures.`
           : "Une gelée française se juge à sa date, pas à son intensité. Un janvier sous zéro n'a rien d'exceptionnel ; le même relevé en avril, après le débourrement, fait la différence entre un millésime et une perte sèche. Dès que les relevés arrivent, le classement trie Paris, Lyon, Strasbourg, Clermont-Ferrand et d'autres selon le minimum nocturne.",
       },
     },

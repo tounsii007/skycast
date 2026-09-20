@@ -402,7 +402,7 @@ export const NEWS_EXTRA_5_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.snow.label": "Tuyết mới ở dãy Alps",
     "news.snow.lead": "Nơi có nhiều tuyết mới nhất ở dãy Alps ngay lúc này là {city}, với {value} cm dự kiến trong tuần tới. Dưới đây là bảng xếp hạng tuyết trực tiếp trên {count} khu nghỉ dưỡng trên dãy Alps, cập nhật mỗi giờ.",
     "news.snow.explainTitle": "Tuyết mới và vì sao nó quan trọng",
-    "news.snow.explainBody": "Tuyết mới là lượng tuyết dự kiến rơi trong những ngày tới — con số mà dân trượt tuyết và trượt ván theo dõi sát sao nhất để săn ngày tuyết bột. Tuy nhiên, tuyết mới dày cũng làm \"tái lập\" ngọn núi, tạm thời làm tăng nguy cơ lở tuyết trên và ngoài các đường trượt được đánh dấu cho đến khi tuyết lắng lại và kết dính. Hãy xem bản tin lở tuyết địa phương, chỉ trượt trên các đường đang mở sau một đợt tuyết lớn, và mang theo trang bị phù hợp nếu ra ngoài đường trượt.",
+    "news.snow.explainBody": "Tuyết mới là lượng tuyết dự kiến rơi trong những ngày tới — con số mà dân trượt tuyết và trượt ván theo dõi sát sao nhất để săn ngày tuyết bột. Tuy nhiên, tuyết mới dày cũng làm “tái lập” ngọn núi, tạm thời làm tăng nguy cơ lở tuyết trên và ngoài các đường trượt được đánh dấu cho đến khi tuyết lắng lại và kết dính. Hãy xem bản tin lở tuyết địa phương, chỉ trượt trên các đường đang mở sau một đợt tuyết lớn, và mang theo trang bị phù hợp nếu ra ngoài đường trượt.",
     "news.uv.metaTitle": "Chỉ số UV ở châu Âu — Bảng xếp hạng trực tiếp",
     "news.uv.metaDesc": "Theo dõi chỉ số UV khắp châu Âu: nơi nắng gắt nhất ngay lúc này, trực tiếp và cập nhật mỗi giờ.",
     "news.uv.label": "Chỉ số UV ở châu Âu",

@@ -990,7 +990,7 @@ export const POLLEN_PROD_L10N: Partial<Record<PageLang, Record<PollenProdKey, st
     a5: "今後数日間の{city}の花粉予報：{list}。",
     q6: "{city}で花粉症の方に一日で最適な時間帯はいつですか？",
     a6: "{city}では本日、花粉の飛散量は{best}ごろに最も少なく、{worst}ごろに最も多くなります。",
-    a6rain: " {t}から雨により緩和される見込みです。",
+    a6rain: "{t}から雨により緩和される見込みです。",
   },
   zh: {
     strongestToday: "今日最强花粉",

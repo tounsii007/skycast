@@ -222,12 +222,36 @@ describe("localisation typography", () => {
     for (const p of FILES) {
       for (const [lang, text] of segments(p, readFileSync(p, "utf8"))) {
         const want = EN_DASH.has(lang) ? " – " : lang === "ja" ? "——" : " — ";
-        const wrong = EN_DASH.has(lang) || lang === "ja" ? " — " : null;
-        if (!wrong) continue;
-        const i = text.indexOf(wrong);
-        if (i < 0) continue;
-        // Only a value counts — the key half of a whole-language file is English.
-        bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")} wants "${want.trim()}": …${text.slice(Math.max(0, i - 34), i + 34).replace(/\s+/g, " ")}…`);
+        // Japanese has TWO ways to get this wrong, and only the first was ever gated. The
+        // second — the doubled dash with a half-width space still clinging to it — is what a
+        // draft looks like when " — " was hand-replaced by "——" and the trailing space stayed:
+        // 42 whole-country titles shipped as 「中国の寒波—— リアルタイムランキング」 while 323
+        // siblings under the SAME key had no space (Chinese: 532 clean to 15). The rule above
+        // could not see them, because "—— " does not contain " — ".
+        const wrong = EN_DASH.has(lang) ? [" — "] : lang === "ja" ? [" — ", "—— ", " ——"] : [];
+        for (const w of wrong) {
+          const i = text.indexOf(w);
+          if (i < 0) continue;
+          // Only a value counts — the key half of a whole-language file is English.
+          bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")} wants "${want.trim()}": …${text.slice(Math.max(0, i - 34), i + 34).replace(/\s+/g, " ")}…`);
+        }
+      }
+    }
+    expect(bad.slice(0, 12).join("\n")).toBe("");
+  });
+
+  it("closes a parenthetical break with the dash the language opened it with", () => {
+    // Die Regel darueber sucht " — " mit Leerzeichen auf BEIDEN Seiten. Der haeufigste
+    // Rest-Befund sieht anders aus: der Einschub wird mit „ – " geoeffnet und mit „ —, "
+    // geschlossen — Geviertstrich direkt vor dem Komma, also ohne Leerzeichen danach. Elf
+    // Stellen standen so im deutschen Korpus (i18n-extra, view-seo, hub-i18n, drei
+    // Stadtportraets …), und keine davon hat die Regel oben je gesehen.
+    const bad: string[] = [];
+    for (const p of FILES) {
+      for (const [lang, text] of segments(p, readFileSync(p, "utf8"))) {
+        if (!EN_DASH.has(lang)) continue;
+        const m = /\s—[,.;:!?)]/u.exec(text);
+        if (m) bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")} wants "–": …${text.slice(Math.max(0, m.index - 40), m.index + 20).replace(/\s+/g, " ")}…`);
       }
     }
     expect(bad.slice(0, 12).join("\n")).toBe("");
@@ -264,7 +288,19 @@ describe("localisation typography", () => {
     const bad: string[] = [];
     for (const p of FILES) {
       for (const [lang, text] of segments(p, readFileSync(p, "utf8"), false)) {
-        for (const m of text.matchAll(/„[^“”"\n]{1,60}\\"/gu))
+        // Der ESCAPE `\"` ist nur die eine Haelfte des Befundes. In einem TEMPLATE-Literal
+        // (Backtick) steht die Schreibmaschinen-Anfuehrung ROH mitten im Satz, und dieselbe
+        // Regel lief daran vorbei: „Blutregen" und „gefuehlt" standen so in
+        // news-topics-locales.ts, bis das hier im September 2026 gemessen wurde.
+        for (const m of text.matchAll(/„[^“”"\n]{1,60}(?:\\")/gu))
+          bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")} wants ${QUOTE[lang] ?? "its own pair"}: ${m[0]}`);
+        // …und das GANZ gerade Paar, das gar nicht erst mit „ anfaengt. In event-copy/de.ts
+        // standen \"Staedtlein aus Holz und Tuch\" und \"Koelle Alaaf\" so im Fliesstext.
+        // Englisch ist ausgenommen: dort ist das gerade Paar die Hausform (39 Stueck).
+        if (lang !== "en" && QUOTE[lang])
+          for (const m of text.matchAll(/\\"[^"\n]{1,60}\\"/gu))
+            bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")} wants ${QUOTE[lang]}: ${m[0].slice(0, 44)}`);
+        for (const m of text.matchAll(/„[^“”"\n]{1,60}"/gu))
           bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")} wants ${QUOTE[lang] ?? "its own pair"}: ${m[0]}`);
       }
     }
@@ -322,6 +358,55 @@ describe("localisation typography", () => {
         if (lang !== "fr") continue;
         for (const [body] of valueLiterals(text)) {
           const m = OFFENDING.exec(body);
+          if (m) bad.push(`[fr] ${p.split("/").slice(-2).join("/")}: …${body.slice(Math.max(0, m.index - 40), m.index + 18).replace(/\s+/g, " ")}…`);
+        }
+      }
+    }
+    expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
+  });
+
+  it("writes the French protected space as U+00A0, not the narrow U+202F", () => {
+    // The rule above accepts either no-break space, because both protect the colon from a
+    // line break and both were already in the corpus. That tolerance is what let a second
+    // convention grow: the city-profile campaign drafted batches 01–18 with the NARROW
+    // no-break space U+202F while the other 160 French tables used U+00A0 — 2'775 against
+    // 417, and nothing on screen tells the two apart.
+    //
+    // U+00A0 is the house form for the same reason it is everywhere else: scripts/lib/
+    // wc-typography.mjs inserts it, so every wc-locales batch that ships from now on
+    // carries it, and a hand-written table that carries the other one can only drift.
+    const bad: string[] = [];
+    for (const p of FILES) {
+      const src = readFileSync(p, "utf8").split("\\u202f").join("\u202f");
+      for (const [lang, text] of segments(p, src, false)) {
+        if (lang !== "fr") continue;
+        for (const [body] of valueLiterals(text)) {
+          const i = body.indexOf("\u202f");
+          if (i >= 0) bad.push(`[fr] ${p.split("/").slice(-2).join("/")}: …${body.slice(Math.max(0, i - 40), i + 18).replace(/\s+/g, " ")}…`);
+        }
+      }
+    }
+    expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
+  });
+
+  it("writes the French in-word apostrophe straight", () => {
+    // "l'été" and "l’été" render almost identically and sort differently, and the same city
+    // profile page carried both: batches 01–15 of the city-profile campaign were drafted with
+    // the typographic ’ (3'348 of them) while the rest of the French surface — and batches 17
+    // and 18 of the SAME campaign — used the straight one (13'607).
+    //
+    // Straight is the house form, and not by a vote: scripts/lib/wc-typography.mjs already
+    // normalises ’ → ' between two letters for every language on the way out of the assembler,
+    // so the only tables that could hold a curly one are those the assembler never touches.
+    //
+    // In-word only. A ’ used as a closing quotation mark has a space or a punctuation mark on
+    // one side of it, and French quotes with « » anyway — that is the rule two above.
+    const bad: string[] = [];
+    for (const p of FILES) {
+      for (const [lang, text] of segments(p, readFileSync(p, "utf8"), false)) {
+        if (lang !== "fr") continue;
+        for (const [body] of valueLiterals(text)) {
+          const m = /\p{L}\u2019\p{L}/u.exec(body);
           if (m) bad.push(`[fr] ${p.split("/").slice(-2).join("/")}: …${body.slice(Math.max(0, m.index - 40), m.index + 18).replace(/\s+/g, " ")}…`);
         }
       }
@@ -456,7 +541,11 @@ describe("localisation typography", () => {
       }
     }
     expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
-  });
+    // Eigene Frist: Diese Regel laeuft mit einem Zeichen-Regex ueber JEDE Datei und ist die
+    // teuerste im Waechter — auf einem unbelasteten Rechner 5 s, neben anderen Testdateien
+    // ueber 20 s. Mit der Standardfrist faellt sie dann aus Zeitgruenden und nicht wegen
+    // eines Befundes, was schlimmer ist als eine langsame Regel.
+  }, 120_000);
   it("keeps the Turkish apostrophe between a proper noun and its case ending", () => {
     // Turkish writes "Avrupa'nın", "ABD'de", "La Paz'ın" — but NOT before a derivational
     // suffix ("Faslı" = Moroccan, correctly bare). No word list can decide that, and two

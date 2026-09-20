@@ -16,7 +16,7 @@ export const fr: ClimateChangeDict = {
     baselineTag: "référence {value}",
     agreeTitle: "{n} modèles sur {total} concordent sur le sens de l'évolution",
     ensembleMean: "moyenne d'ensemble",
-    pctChange: "variation en %",
+    pctChange: "variation en %",
     degChange: "variation en °C",
     stripesCaption: "Chaque bande = une année par rapport à la moyenne {baseline}",
     trajektorieAria: "Température moyenne annuelle de {from} à {to}, passant d'environ {a} à {b} degrés Celsius",
