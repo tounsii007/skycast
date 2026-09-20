@@ -11,7 +11,7 @@
     "Moderate": "Mäßig",
     "Low": "Niedrig",
     "pollen": "Pollen",
-    "grain": "Pollenzahl ≈ {n}/m³."
+    "grain": "Pollenkonzentration ≈ {n}/m³."
   },
   "fr": {
     "High": "Élevé",

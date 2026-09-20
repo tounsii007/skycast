@@ -91,7 +91,7 @@ const BASE: Record<string, Record<string, string>> = {
     offSeason: "In {name} ist derzeit Nebensaison – kein Schnee auf den Pisten und warme Temperaturen. Schneehöhe und Neuschnee-Prognosen kehren in der Wintersaison zurück; die Live-Temperatur und der Wind unten bleiben ganzjährig korrekt.",
     snowDepth: "Schneehöhe",
     freshSnow7d: "Neuschnee (7 Tage)",
-    dayNightTemp: "Tag / Nacht Temp.",
+    dayNightTemp: "Tag/Nacht-Temp.",
     snowLine: "Schneefallgrenze",
     wind: "Wind",
     conditions: "Bedingungen",

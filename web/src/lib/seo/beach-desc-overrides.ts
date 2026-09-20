@@ -15997,7 +15997,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "placencia": {
     en: "On a slender Belizean peninsula, {name} strings sixteen miles of sand between the Caribbean and a mangrove lagoon.",
-    de: "Auf einer schmalen belizischen Halbinsel reiht {name} sechzehn Meilen Sand zwischen Karibik und einer Mangrovenlagune aneinander.",
+    de: "Auf einer schmalen belizischen Halbinsel reiht {name} 26 Kilometer Sand zwischen Karibik und einer Mangrovenlagune aneinander.",
     fr: "Sur une étroite péninsule bélizienne, {name} égrène seize milles de sable entre les Caraïbes et une lagune de mangrove.",
     es: "En una estrecha península beliceña, {name} hilvana veintiséis kilómetros de arena entre el Caribe y una laguna de manglar.",
     it: "Su una stretta penisola del Belize, {name} allinea sedici miglia di sabbia tra i Caraibi e una laguna di mangrovie.",
@@ -38821,7 +38821,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "woolacombe": {
     en: "On the north Devon coast, {name} is three miles of golden surf sand between grassy headlands, a long-standing favourite for family surfing.",
-    de: "An der Küste von Nord-Devon ist {name} ein drei Meilen langer Streifen goldenen Surfsands zwischen grasbewachsenen Landzungen – seit Langem ein Liebling für Familien-Surfen.",
+    de: "An der Küste von Nord-Devon ist {name} ein fünf Kilometer langer Streifen goldenen Surfsands zwischen grasbewachsenen Landzungen – seit Langem ein Liebling für Familien-Surfen.",
     fr: "Sur la côte nord du Devon, {name} déroule cinq kilomètres de sable doré propice au surf entre des promontoires herbeux, favori de longue date du surf en famille.",
     es: "En la costa norte de Devon, {name} despliega cinco kilómetros de arena dorada ideal para el surf entre promontorios cubiertos de hierba, favorito de siempre para el surf en familia.",
     it: "Sulla costa settentrionale del Devon, {name} si stende per cinque chilometri di sabbia dorata da surf tra promontori erbosi, favorito di lunga data per il surf in famiglia.",
@@ -38857,7 +38857,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "rhossili-bay": {
     en: "On the Gower peninsula in Wales, {name} is a three-mile sweep of golden sand facing the tidal island of Worm's Head, often voted Britain's best beach.",
-    de: "Auf der Halbinsel Gower in Wales ist {name} ein drei Meilen langer Bogen goldenen Sands gegenüber der Gezeiteninsel Worm's Head – oft zu Großbritanniens bestem Strand gewählt.",
+    de: "Auf der Halbinsel Gower in Wales ist {name} ein fünf Kilometer langer Bogen goldenen Sands gegenüber der Gezeiteninsel Worm's Head – oft zu Großbritanniens bestem Strand gewählt.",
     fr: "Sur la péninsule de Gower, au pays de Galles, {name} est une courbe de cinq kilomètres de sable doré face à l'île à marée de Worm's Head, souvent élue plus belle plage de Grande-Bretagne.",
     es: "En la península de Gower, en Gales, {name} es una curva de cinco kilómetros de arena dorada frente a la isla mareal de Worm's Head, a menudo elegida la mejor playa de Gran Bretaña.",
     it: "Sulla penisola di Gower, in Galles, {name} è un arco di cinque chilometri di sabbia dorata di fronte all'isola di marea di Worm's Head, spesso votata la più bella spiaggia della Gran Bretagna.",
@@ -38929,7 +38929,7 @@ const OVERRIDES: Record<string, DescMap> = {
   },
   "perranporth": {
     en: "On Cornwall's north coast, {name} runs three miles of surf sand and dunes, with a beach bar built into the rocks at one end.",
-    de: "An Cornwalls Nordküste zieht sich {name} über drei Meilen Surfsand und Dünen, mit einer in die Felsen gebauten Strandbar an einem Ende.",
+    de: "An Cornwalls Nordküste zieht sich {name} über fünf Kilometer Surfsand und Dünen, mit einer in die Felsen gebauten Strandbar an einem Ende.",
     fr: "Sur la côte nord de Cornouailles, {name} aligne cinq kilomètres de sable battu par les vagues et de dunes, avec un bar de plage niché dans les rochers à l'une de ses extrémités.",
     es: "En la costa norte de Cornualles, {name} recorre cinco kilómetros de arena batida por el oleaje y dunas, con un bar de playa encajado en las rocas en uno de sus extremos.",
     it: "Sulla costa settentrionale della Cornovaglia, {name} si stende per cinque chilometri di sabbia battuta dalle onde e dune, con un bar sulla spiaggia incastonato nella roccia a un'estremità.",

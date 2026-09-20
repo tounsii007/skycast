@@ -4,12 +4,12 @@ import type { PageLang } from "@/lib/seo/i18n-seo";
 // severe-weather chrome (severe-locales.ts SEVERE_EN). Placeholders ({country}/{n}) kept verbatim.
 export const LONGRANGE_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   de: {
-    "metaTitle": `{city} Langfristwetter – die nächsten 6 Wochen`,
+    "metaTitle": `Langfristwetter {city} – die nächsten 6 Wochen`,
     "metaDesc": `Langfristiger Wetterausblick für {city}, {country}: eine detaillierte 16-Tage-Vorhersage plus die typischen Bedingungen für die Wochen 3–6 aus der ERA5-Klimatologie.`,
     "home": `Startseite`,
     "crumb": `Langfristvorhersage`,
-    "h1": `{city} Langfristwetter – die nächsten 6 Wochen`,
-    "fallbackH1": `{city} Langfristwetter`,
+    "h1": `Langfristwetter {city} – die nächsten 6 Wochen`,
+    "fallbackH1": `Langfristwetter {city}`,
     "fallbackBody": `Der Langfristausblick ist vorübergehend nicht verfügbar. Bitte lade die Seite in Kürze neu.`,
     "summaryBase": `Die 16-Tage-Vorhersage für {city}, {country} reicht bis zum {forecastTo}.`,
     "summaryOutlook": `Darüber hinaus, bis {outlookTo}, liegen die Bedingungen für die Jahreszeit typischerweise bei rund {mean} °C – unten als klimatologischer Ausblick dargestellt, nicht als tagesgenaue Vorhersage.`,

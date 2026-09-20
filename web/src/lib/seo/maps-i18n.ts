@@ -179,11 +179,11 @@ const BASE: Record<string, Record<string, string>> = {
     "faqTitle": "Häufige Fragen",
     "faqShowsQ": "Was zeigt die Karte {name}?",
     "faqLiveQ": "Ist die {name}-Karte live?",
-    "faqLiveA": "Ja. Der Layer {name} wird aus dem jeweils neuesten globalen Modelllauf aufgebaut und vorwärts animiert – du siehst also das aktuelle Feld und kein gespeichertes Bild. Öffne die interaktive Karte, um überall auf der Erde zu navigieren, durch die Einzelbilder zu gehen und den Wert unter dem Mauszeiger abzulesen.",
+    "faqLiveA": "Ja. Die {name}-Ebene wird aus dem jeweils neuesten globalen Modelllauf aufgebaut und vorwärts animiert – du siehst also das aktuelle Feld und kein gespeichertes Bild. Öffne die interaktive Karte, um überall auf der Erde zu navigieren, durch die Einzelbilder zu gehen und den Wert unter dem Mauszeiger abzulesen.",
     "faqAccuracyQ": "Wie genau ist die {name}-Karte?",
     "faqAccuracyA": "Sie gibt den neuesten Lauf globaler Wettermodelle wieder, die für das Gesamtbild und den kurzfristigen Trend zuverlässig sind. Für punktgenaue, minütliche Details vor Ort öffne die Live-Karte kurz, bevor du losgehst, und gleiche nahe Stationen ab.",
     "faqUpdateQ": "Wie oft wird die {name}-Karte aktualisiert?",
-    "faqUpdateA": "Die Daten hinter dem Layer {name} werden stündlich erneuert, sobald neue Modellläufe eintreffen, und die Live-Karte animiert die jüngsten Einzelbilder fortlaufend. Kurzfrist-Layer bewegen sich am schnellsten – es lohnt sich also, direkt vor dem Aufbruch neu zu laden, statt sich auf eine vor einer Stunde geöffnete Ansicht zu verlassen.",
+    "faqUpdateA": "Die Daten hinter der {name}-Ebene werden stündlich erneuert, sobald neue Modellläufe eintreffen, und die Live-Karte animiert die jüngsten Einzelbilder fortlaufend. Kurzfrist-Ebenen bewegen sich am schnellsten – es lohnt sich also, direkt vor dem Aufbruch neu zu laden, statt sich auf eine vor einer Stunde geöffnete Ansicht zu verlassen.",
   },
 };
 

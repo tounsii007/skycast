@@ -748,7 +748,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Sturm in Saarland – Wind & Regen live",
+        title: "Sturm im Saarland – Wind & Regen live",
         label: "Saarland",
         metaTitle: "Sturm im Saarland – die windigsten Städte live",
         metaDesc: "Live-Wind-Ranking für das Saarland: die windigsten Städte im kleinsten Flächenland, entlang der Saar und an der französischen Grenze, nach Böen sortiert und stündlich aktualisiert.",
@@ -775,7 +775,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
     inSitemap: true,
     copy: {
       de: {
-        title: "Hitze in Saarland – Live-Temperaturen",
+        title: "Hitze im Saarland – Live-Temperaturen",
         label: "Saarland",
         metaTitle: "Hitze im Saarland – die heißesten Städte live",
         metaDesc: "Live-Hitze-Ranking für das Saarland: die heißesten Städte im Saartal und an der französischen Grenze, nach Temperatur sortiert und stündlich aktualisiert.",
