@@ -33,6 +33,7 @@ import { latinNumber } from "./latin-number";
 import { fmtPercent } from "@/lib/units";
 import { stableHash } from "./stable-hash";
 import { SOLAR_SITE_FACT_DATA } from "./solar-site-facts-locales";
+import { frInterpolate } from "./fr-liaison";
 
 /** What the view already has when it renders. */
 export interface SolarSite {
@@ -296,7 +297,12 @@ export function solarSiteFacts(lang: PageLang, s: SolarSite): Fact[] {
   return out;
 }
 
-const fill = (tpl: string, vars: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+const fill = (tpl: string, vars: Record<string, string>, lang?: string) =>
+  // French contracts the word in front of the slot with the name that lands in it —
+  // "au-dessus de {city}" has to come out "au-dessus d'Amsterdam". See fr-liaison.
+  lang === "fr"
+    ? frInterpolate(tpl, vars, false)
+    : tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 
 /**
  * The site paragraph: the `limit` most telling facts about THIS site, at most one per family, or
@@ -322,5 +328,5 @@ export function solarSiteParagraph(lang: PageLang, s: SolarSite, limit = 3): str
     picked.push(f);
   }
 
-  return picked.map((f) => fill(dict[f.kind] as string, f.vars)).join(" ");
+  return picked.map((f) => fill(dict[f.kind] as string, f.vars, lang)).join(" ");
 }

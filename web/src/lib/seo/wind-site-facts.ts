@@ -29,6 +29,7 @@ import { latinNumber } from "./latin-number";
 import { fmtPercent, speedUnit } from "@/lib/units";
 import { stableHash } from "./stable-hash";
 import { WIND_SITE_FACT_DATA } from "./wind-site-facts-locales";
+import { frInterpolate } from "./fr-liaison";
 
 /** What the view already has when it renders. Metric units, as the page computes them. */
 export interface WindSite {
@@ -173,7 +174,12 @@ export function windSiteFacts(lang: PageLang, s: WindSite): Fact[] {
   return out;
 }
 
-const fill = (tpl: string, vars: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+const fill = (tpl: string, vars: Record<string, string>, lang?: string) =>
+  // French contracts the word in front of the slot with the name that lands in it —
+  // "au-dessus de {city}" has to come out "au-dessus d'Amsterdam". See fr-liaison.
+  lang === "fr"
+    ? frInterpolate(tpl, vars, false)
+    : tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 
 /**
  * The site paragraph: the `limit` most telling facts about THIS site, at most one per family, or
@@ -201,5 +207,5 @@ export function windSiteParagraph(lang: PageLang, s: WindSite, limit = 3): strin
     picked.push(f);
   }
   const glue = lang === "ja" || lang === "zh" ? "" : " ";
-  return picked.map((f) => fill(dict[f.kind]!, f.vars)).join(glue);
+  return picked.map((f) => fill(dict[f.kind]!, f.vars, lang)).join(glue);
 }

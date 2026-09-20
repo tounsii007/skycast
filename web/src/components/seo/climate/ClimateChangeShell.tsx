@@ -203,14 +203,14 @@ export function ClimateChangeShell({
             here. Repeating it verbatim on every city × sub-page was the largest single block of
             duplicate text on the site; the summary keeps the E-E-A-T signal on the page. */}
         <p className="mt-1 text-sm text-ink-soft">
-          {fmt(d.method.summary, { models: modelCount })}{" "}
+          {fmt(d.method.summary, { models: modelCount }, lang)}{" "}
           {/* The /climate HUB, not a place URL — no slug involved, so it is stateable always. */}
           <Link href={`${withLangPrefix("/climate", lang)}#methodology`} className="underline decoration-white/25 underline-offset-2 transition hover:text-ink">{d.method.readMore}</Link>
         </p>
       </section>
 
       <section className="rounded-3xl glass p-5">
-        <h2 className="text-sm font-semibold text-ink">{fmt(d.explore.title, { city: city.name })}</h2>
+        <h2 className="text-sm font-semibold text-ink">{fmt(d.explore.title, { city: city.name }, lang)}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {indexable && base !== null && (
             <Link href={base} className="chip">{d.explore.currentClimate}</Link>
@@ -226,7 +226,7 @@ export function ClimateChangeShell({
       <AdBanner />
       <AdMobileBanner />
       <p className="px-1 text-[11px] text-ink-dim">
-        {fmt(d.footer.sources, { models: modelCount })}{when ? ` · ${fmt(d.footer.computed, { when })}` : ""}.
+        {fmt(d.footer.sources, { models: modelCount }, lang)}{when ? ` · ${fmt(d.footer.computed, { when }, lang)}` : ""}.
       </p>
     </div>
     </AdsAllowedProvider>

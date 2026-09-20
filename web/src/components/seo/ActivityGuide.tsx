@@ -7,6 +7,7 @@
 // language via activity-guide-locales, so the /<lang>/ variants get it in their own language.
 import type { Activity } from "@/lib/seo/activity-score";
 import { ACTIVITY_GUIDE_TEMPLATES } from "@/lib/seo/activity-guide-locales";
+import { frInterpolate } from "@/lib/seo/fr-liaison";
 
 type FactorKey = "temp" | "dry" | "wind" | "sun";
 
@@ -21,7 +22,8 @@ export const GUIDE_DATA: Record<Activity, { lo: number; hi: number; factors: Fac
   grilling: { lo: 19, hi: 30, factors: ["dry", "temp", "sun", "wind"], dominant: "dry" },
 };
 
-const sub = (t: string, v: Record<string, string>) => (t ?? "").replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
+const sub = (t: string, v: Record<string, string>, lang?: string) =>
+  lang === "fr" ? frInterpolate(t ?? "", v, false) : (t ?? "").replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
 const strings = (lang: string): Record<string, string> =>
   ACTIVITY_GUIDE_TEMPLATES[lang] ?? ACTIVITY_GUIDE_TEMPLATES.en;
 
@@ -34,15 +36,15 @@ export function ActivityGuide({ activity, lang = "en", act }: { activity: Activi
   const d = GUIDE_DATA[activity];
   const band = { lo: String(d.lo), hi: String(d.hi) };
   const factorNoun = (f: FactorKey) => M[`f.${f}`] ?? f;
-  const factorDesc = (f: FactorKey) => (f === "temp" ? sub(M["desc.temp"], band) : M[`desc.${f}`]);
+  const factorDesc = (f: FactorKey) => (f === "temp" ? sub(M["desc.temp"], band, lang) : M[`desc.${f}`]);
 
   return (
     <section aria-labelledby={`actguide-${activity}`} className="rounded-3xl glass p-5 space-y-3">
       <h2 id={`actguide-${activity}`} className="text-sm font-semibold text-ink">
-        {sub(M.heading, { act })}
+        {sub(M.heading, { act }, lang)}
       </h2>
       <p className="text-sm leading-relaxed text-ink-soft">
-        {sub(M.lead, { act, ...band, factor: factorNoun(d.dominant) })}
+        {sub(M.lead, { act, ...band, factor: factorNoun(d.dominant) }, lang)}
       </p>
       {M[`nuance.${activity}`] && (
         <p className="text-sm leading-relaxed text-ink-dim">{M[`nuance.${activity}`]}</p>
@@ -55,7 +57,7 @@ export function ActivityGuide({ activity, lang = "en", act }: { activity: Activi
           </li>
         ))}
       </ul>
-      <p className="text-[11px] leading-relaxed text-ink-dim">{sub(M.method, { act })}</p>
+      <p className="text-[11px] leading-relaxed text-ink-dim">{sub(M.method, { act }, lang)}</p>
     </section>
   );
 }

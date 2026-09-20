@@ -12,9 +12,13 @@
 // prose + word order, never a number format.
 import type { SeoLang } from "@/lib/seo/i18n-seo";
 import { CLIMATE_CHANGE_LOCALES } from "@/lib/seo/climate-change-locales";
+import { frInterpolate } from "@/lib/seo/fr-liaison";
 
 /** Fill {tokens} in a template from a values map. Unknown tokens are left as-is. */
-export function fmt(template: string, vars: Record<string, string | number>): string {
+export function fmt(template: string, vars: Record<string, string | number>, lang?: string): string {
+  // French contracts the word in front of the slot with the name that lands in it — see
+  // fr-liaison. `lang` is optional only because the call sites predate it; pass it.
+  if (lang === "fr") return frInterpolate(template, vars);
   return template.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 }
 

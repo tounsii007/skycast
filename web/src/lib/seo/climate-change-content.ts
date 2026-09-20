@@ -66,8 +66,8 @@ export function buildContent(seg: SubSeg, city: City, country: string, proj: Cli
         cddPct: pctStr(proj.cdd.pctChange ?? 0), hddPct: pctStr(proj.hdd.pctChange ?? 0),
       };
       return {
-        h1: fmt(d.future.h1, v), lead: fmt(d.future.lead, v), context: fmt(pickContext(d.future.context, city, seg), v),
-        faqs: d.future.faq.map((f) => ({ q: fmt(f.q, v), a: fmt(f.a, v) })),
+        h1: fmt(d.future.h1, v, lang), lead: fmt(d.future.lead, v, lang), context: fmt(pickContext(d.future.context, city, seg), v, lang),
+        faqs: d.future.faq.map((f) => ({ q: fmt(f.q, v, lang), a: fmt(f.a, v, lang) })),
         variables: dsVars(lang, ["Annual mean temperature change (°C)", "Hot days (≥30 °C)", "Tropical nights (≥20 °C)", "Annual precipitation change (%)"]),
       };
     }
@@ -84,8 +84,8 @@ export function buildContent(seg: SubSeg, city: City, country: string, proj: Cli
         baseAbs: oneDp(proj.meanTemp.baseline), futAbs: oneDp(proj.meanTemp.future), iceDelta: signed(proj.iceDays.delta, 0),
       };
       return {
-        h1: fmt(d.temperature.h1, v), lead: fmt(d.temperature.lead, v), context: fmt(pickContext(d.temperature.context, city, seg), v),
-        faqs: d.temperature.faq.map((f) => ({ q: fmt(f.q, v), a: fmt(f.a, v) })),
+        h1: fmt(d.temperature.h1, v, lang), lead: fmt(d.temperature.lead, v, lang), context: fmt(pickContext(d.temperature.context, city, seg), v, lang),
+        faqs: d.temperature.faq.map((f) => ({ q: fmt(f.q, v, lang), a: fmt(f.a, v, lang) })),
         variables: dsVars(lang, ["Annual mean temperature change (°C)", "Seasonal temperature change (°C)"]),
       };
     }
@@ -101,8 +101,8 @@ export function buildContent(seg: SubSeg, city: City, country: string, proj: Cli
         frostDelta: signed(proj.frostDays.delta, 0), iceDelta: signed(proj.iceDays.delta, 0),
       };
       return {
-        h1: fmt(d.heatRisk.h1, v), lead: fmt(d.heatRisk.lead, v), context: fmt(pickContext(d.heatRisk.context, city, seg), v),
-        faqs: d.heatRisk.faq.map((f) => ({ q: fmt(f.q, v), a: fmt(f.a, v) })),
+        h1: fmt(d.heatRisk.h1, v, lang), lead: fmt(d.heatRisk.lead, v, lang), context: fmt(pickContext(d.heatRisk.context, city, seg), v, lang),
+        faqs: d.heatRisk.faq.map((f) => ({ q: fmt(f.q, v, lang), a: fmt(f.a, v, lang) })),
         variables: dsVars(lang, ["Hot days (≥30 °C)", "Tropical nights (≥20 °C)", "Cooling degree-days change (%)"]),
       };
     }
@@ -117,8 +117,8 @@ export function buildContent(seg: SubSeg, city: City, country: string, proj: Cli
         heavyDelta: signed(proj.heavyRainDays.delta, 0), rxDelta: signed(proj.maxDailyPrecip.delta),
       };
       return {
-        h1: fmt(d.rainfall.h1, v), lead: fmt(d.rainfall.lead, v), context: fmt(pickContext(d.rainfall.context, city, seg), v),
-        faqs: d.rainfall.faq.map((f) => ({ q: fmt(f.q, v), a: fmt(f.a, v) })),
+        h1: fmt(d.rainfall.h1, v, lang), lead: fmt(d.rainfall.lead, v, lang), context: fmt(pickContext(d.rainfall.context, city, seg), v, lang),
+        faqs: d.rainfall.faq.map((f) => ({ q: fmt(f.q, v, lang), a: fmt(f.a, v, lang) })),
         variables: dsVars(lang, ["Annual precipitation change (%)", "Seasonal precipitation change (%)", "Heavy-rain days (≥20mm)", "Wettest-day precipitation (mm)"]),
       };
     }

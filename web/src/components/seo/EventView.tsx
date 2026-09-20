@@ -31,6 +31,7 @@ import type { EventTheme } from "@/lib/seo/event-theme";
 import type { EventPhase } from "@/lib/seo/event-schedule";
 import type { FestDay } from "@/lib/seo/oktoberfest";
 import { FaqList } from "@/components/seo/FaqList";
+import { frInterpolate } from "@/lib/seo/fr-liaison";
 
 export interface ClimMonth {
   month: number; // 1-12
@@ -89,7 +90,10 @@ export interface EventViewProps {
 const round = (n: number) => Math.round(n);
 // The app's t() returns the raw template; {param} placeholders are interpolated by the
 // caller (same convention as StaleBadge).
-const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
+const interp = (s: string, p: Record<string, string>, lang?: string) =>
+  // French contracts the word in front of the slot — "se déroule à {city}, en {country}"
+  // has to come out "…au Portugal". See lib/seo/fr-liaison.
+  lang === "fr" ? frInterpolate(s, p, false) : s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
 const atUTC = (iso: string) => new Date(`${iso}T00:00:00Z`);
 
 // Staggered entrance: each block fades up as the view mounts (reduced-motion safe).
@@ -171,11 +175,11 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
     }
   }
 
-  const lead = interp(t("ev.datedLead"), { name: displayName, dates: datesLabel, city: lCity, country: lCountry });
+  const lead = interp(t("ev.datedLead"), { name: displayName, dates: datesLabel, city: lCity, country: lCountry }, code);
   // Genre-specific "why weather matters" line (music → jazz/classical/rock/electronic/folk),
   // inferred from the English name + blurb so two same-city events don't read identically.
   const mattersKey = mattersKeyFor(category, theme, name, blurb);
-  const matters = interp(t(mattersKey), { name: displayName });
+  const matters = interp(t(mattersKey), { name: displayName }, code);
 
   // Per-event UNIQUE prose (the differentiators beyond the templated sentences above): the
   // descriptive blurb + an optional venue/character/history context line. Already native for
@@ -192,22 +196,22 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
         ? t("ev.startsToday")
         : daysUntil === 1
           ? t("ev.startsTomorrow")
-          : interp(t("ev.countdown"), { days: fmtNum(daysUntil, tag) });
+          : interp(t("ev.countdown"), { days: fmtNum(daysUntil, tag) }, code);
 
   // Data-basis note: inside the window the numbers are a live forecast; outside it they are
   // climate normals, said plainly (the core freshness signal).
   const showLive = live != null || hosts.length > 0;
   const basisNote = showLive
-    ? interp(t("ev.forecastNote"), { city: lCity })
-    : interp(t("ev.climateNote"), { city: lCity, days: fmtNum(Math.max(daysUntil, 0), tag) });
+    ? interp(t("ev.forecastNote"), { city: lCity }, code)
+    : interp(t("ev.climateNote"), { city: lCity, days: fmtNum(Math.max(daysUntil, 0), tag) }, code);
 
   const faqs = [
-    { q: interp(t("ev.faqQ1"), { name: displayName }), a: interp(t("ev.faqA1"), { name: displayName, city: lCity, country: lCountry, months: monthsLabel, dates: datesLabel, temp: tempStr, rain: rainStr }) },
-    { q: interp(t("ev.faqQ2"), { name: displayName }), a: interp(t("ev.faqA2"), { name: displayName, city: lCity, country: lCountry, months: monthsLabel, dates: datesLabel }) },
+    { q: interp(t("ev.faqQ1"), { name: displayName }, code), a: interp(t("ev.faqA1"), { name: displayName, city: lCity, country: lCountry, months: monthsLabel, dates: datesLabel, temp: tempStr, rain: rainStr }, code) },
+    { q: interp(t("ev.faqQ2"), { name: displayName }, code), a: interp(t("ev.faqA2"), { name: displayName, city: lCity, country: lCountry, months: monthsLabel, dates: datesLabel }, code) },
   ];
   // Data-driven rain FAQ — unique numbers per event, so it's substance not boilerplate.
   if (days.length > 0 && avgRainProb != null) {
-    faqs.push({ q: interp(t("ev.faqQ3"), { name: displayName }), a: interp(t("ev.faqA3"), { name: displayName, wet: fmtNum(wetDays, tag), total: fmtNum(days.length, tag), rainProb: fmtNum(round(avgRainProb), tag) }) });
+    faqs.push({ q: interp(t("ev.faqQ3"), { name: displayName }, code), a: interp(t("ev.faqA3"), { name: displayName, wet: fmtNum(wetDays, tag), total: fmtNum(days.length, tag), rainProb: fmtNum(round(avgRainProb), tag) }, code) });
   }
 
   return (
@@ -240,7 +244,7 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
           <p className="mt-2 text-sm leading-relaxed text-ink-soft">{locContext}</p>
         )}
         {!edition.exact && (
-          <p className="mt-1 text-xs text-ink-dim">{interp(t("ev.approxDates"), { year: String(edition.year) })}</p>
+          <p className="mt-1 text-xs text-ink-dim">{interp(t("ev.approxDates"), { year: String(edition.year) }, code)}</p>
         )}
       </motion.header>
 
@@ -251,12 +255,12 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
       <motion.p variants={item} className="rounded-2xl bg-brand/5 px-4 py-3 text-xs leading-relaxed text-ink-soft ring-1 ring-brand/10">{basisNote}</motion.p>
 
       {live && (
-        <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={interp(t("ev.live"), { city: lCity })}>
+        <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={interp(t("ev.live"), { city: lCity }, code)}>
           <div className="flex items-end gap-4">
             <span className={hotCls("tnum text-6xl font-light leading-none text-ink", live.temp)} style={hotStyle(live.temp)}>{fmtTemp(live.temp, units, false, tag)}°</span>
             <div className="pb-1">
               <div className="text-lg font-medium text-ink">{localizedCondition(weatherCodeFromKind(live.kind), code)}</div>
-              <div className="text-sm text-ink-soft">{lCity} · {interp(t("ev.feels"), { temp: fmtTemp(live.apparent, units, true, tag) })}</div>
+              <div className="text-sm text-ink-soft">{lCity} · {interp(t("ev.feels"), { temp: fmtTemp(live.apparent, units, true, tag) }, code)}</div>
             </div>
           </div>
           <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -332,9 +336,9 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
           present, so the page has substance even months out (and framed as climate, not a
           forecast, by the note above). */}
       {(days.length > 0 || climate.length > 0) && (
-        <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={interp(t("ev.typicalDated"), { dates: datesLabel })}>
-          <h2 className="text-sm font-semibold text-ink">{interp(t("ev.typicalDated"), { dates: datesLabel })}</h2>
-          <p className="mt-1 text-xs text-ink-dim">{interp(t("ev.typicalDatedSub"), { city: lCity, baseline: baseline ? ` · ${baseline}` : "" })}</p>
+        <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={interp(t("ev.typicalDated"), { dates: datesLabel }, code)}>
+          <h2 className="text-sm font-semibold text-ink">{interp(t("ev.typicalDated"), { dates: datesLabel }, code)}</h2>
+          <p className="mt-1 text-xs text-ink-dim">{interp(t("ev.typicalDatedSub"), { city: lCity, baseline: baseline ? ` · ${baseline}` : "" }, code)}</p>
           {days.length > 0 ? (
             // Day-by-day series for the whole edition (the Oktoberfest treatment, generalised).
             <div className="mt-3"><EventDaysGrid days={days} sessions={sessions} /></div>

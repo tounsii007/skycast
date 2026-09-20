@@ -7,6 +7,7 @@
 import { EXTRA_LOCALES } from "./hub-locales";
 import { HUB_FAQ_LOCALES } from "./hub-faq-locales";
 import { maybeClampTitle, entityOf } from "./title-clamp";
+import { frInterpolate } from "./fr-liaison";
 
 const BASE: Record<string, Record<string, string>> = {
   en: {
@@ -397,7 +398,8 @@ export function hubStrings(lang: string) {
   const EN = T.en;
   return (key: string, vars?: Record<string, string | number>): string => {
     let s = M[key] ?? EN[key] ?? key;
-    if (vars) for (const k in vars) s = s.split(`{${k}}`).join(String(vars[k]));
+    if (vars && lang === "fr") s = frInterpolate(s, vars);
+    else if (vars) for (const k in vars) s = s.split(`{${k}}`).join(String(vars[k]));
     return maybeClampTitle(key, s, entityOf(vars));
   };
 }

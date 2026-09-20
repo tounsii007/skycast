@@ -10,6 +10,7 @@ import { AdInArticle } from "@/components/ads";
 import { GUIDE_DATA } from "@/components/seo/ActivityGuide";
 import { ACTIVITY_GUIDE_TEMPLATES } from "@/lib/seo/activity-guide-locales";
 import type { Activity } from "@/lib/seo/activity-score";
+import { frInterpolate } from "@/lib/seo/fr-liaison";
 
 /**
  * ── /outdoor-weather — the family had no page saying what it is ────────────────────────────
@@ -48,7 +49,8 @@ const ACTIVITIES: Array<{ key: Activity; path: string }> = [
  * in activity-score.ts. So the hub says something true and different about each of its five
  * children instead of listing their names, and it says it in the reader's language.
  */
-const sub = (t: string, v: Record<string, string>) => (t ?? "").replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
+const sub = (t: string, v: Record<string, string>, lang?: string) =>
+  lang === "fr" ? frInterpolate(t ?? "", v, false) : (t ?? "").replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
 
 export function outdoorHubMetadata(lang: PageLang): Metadata {
   const title = outdoorHubStr(lang, "hubMetaTitle");
@@ -119,7 +121,7 @@ export function OutdoorHubView({ lang }: { lang: PageLang }) {
                 <Link href={`${prefix}${a.path}`} className="inline-flex min-h-6 items-center transition hover:text-brand">{act}</Link>
               </h2>
               <p className="text-sm leading-relaxed text-ink-soft">
-                {sub(G.lead, { act, ...band, factor: G[`f.${d.dominant}`] ?? d.dominant })}
+                {sub(G.lead, { act, ...band, factor: G[`f.${d.dominant}`] ?? d.dominant }, lang)}
               </p>
               {G[`nuance.${a.key}`] && (
                 <p className="text-sm leading-relaxed text-ink-dim">{G[`nuance.${a.key}`]}</p>
@@ -130,7 +132,7 @@ export function OutdoorHubView({ lang }: { lang: PageLang }) {
       </ul>
 
       <p className="max-w-3xl text-xs leading-relaxed text-ink-dim">
-        {sub(G.method, { act: crumb.toLocaleLowerCase(BCP47[lang]) })}
+        {sub(G.method, { act: crumb.toLocaleLowerCase(BCP47[lang]) }, lang)}
       </p>
 
       {/* The visitor&apos;s own town. Client-rendered on purpose: the target is per-visitor and,

@@ -81,8 +81,8 @@ export const ACTIVITY_GUIDE_TEMPLATES: Record<string, Record<string, string>> = 
     method: "Das Live-Ranking oben verbindet Temperatur, Regen, Wind und Sonne mit aktivitätsspezifischen Gewichtungen und zieht dann harte Abzüge für Gewitter, Schnee und Regen ab – so spiegelt es wider, worauf es beim {act} wirklich ankommt, und nicht nur die reine Temperatur.",
   },
   fr: {
-    heading: "Qu'est-ce qu'une bonne météo pour la {act}\u00a0?",
-    lead: "La plage idéale pour la {act} se situe entre {lo} et {hi} °C. Le facteur qui compte le plus ici\u00a0: {factor}.",
+    heading: "Qu'est-ce qu'une bonne météo pour {act}\u00a0?",
+    lead: "La plage idéale pour {act} se situe entre {lo} et {hi} °C. Le facteur qui compte le plus ici\u00a0: {factor}.",
     "nuance.hiking": "Au fil des heures sur le sentier, un confort régulier vaut mieux qu'une seule heure parfaite – c'est pourquoi une plage de température douce et un sol sec comptent le plus.",
     "nuance.running": "Un corps en pleine course produit beaucoup de chaleur et l'évacue mal dans un air chaud et lourd, si bien que le bas de la fourchette l'emporte sur une journée chaude et sans vent.",
     "nuance.cycling": "Un vent de face coûte au cycliste bien plus d'efforts que quelques degrés – d'où le poids du vent devant la température ici.",

@@ -166,5 +166,5 @@ export function collectionProse(
 
   // Koreanisch setzt zwischen Saetzen sehr wohl ein Leerzeichen — nur ja und zh nicht.
   const glue = lang === "ja" || lang === "zh" ? "" : " ";
-  return [lead, composeCollectionProse(dict, facts, seedKey, 3, glue)].filter(Boolean).join(glue);
+  return [lead, composeCollectionProse(dict, facts, seedKey, 3, glue, lang)].filter(Boolean).join(glue);
 }

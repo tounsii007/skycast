@@ -3,6 +3,7 @@
 // the rest merge in from ski-locales.ts (generated).
 import { EXTRA_LOCALES } from "./ski-locales";
 import { maybeClampTitle, entityOf } from "./title-clamp";
+import { frInterpolate } from "./fr-liaison";
 
 export type SkiLang = string;
 
@@ -158,6 +159,7 @@ export function skiStrings(lang: string) {
   const EN = T.en;
   return (key: string, vars?: Record<string, string | number>): string => {
     const tpl = M[key] ?? EN[key] ?? key;
-    return maybeClampTitle(key, vars ? sub(tpl, vars) : tpl, entityOf(vars));
+    const filled = !vars ? tpl : lang === "fr" ? frInterpolate(tpl, vars, false) : sub(tpl, vars);
+    return maybeClampTitle(key, filled, entityOf(vars));
   };
 }

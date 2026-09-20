@@ -37,6 +37,7 @@ import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { CompareView, type CompareSide } from "@/components/seo/CompareView";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
+import { frInterpolate } from "@/lib/seo/fr-liaison";
 
 // Every comparison detail is localizable in all SEO languages — the `cmp.*` copy
 // (metaTitle/metaDesc/verdict/tie/faq…) already ships in every language (i18n-extra),
@@ -46,7 +47,8 @@ import { FreshnessNote } from "@/components/seo/FreshnessNote";
 export const hasCompareLocale = (l: string): boolean => l !== "en" && isSeoLang(l);
 
 const round = (n: number) => Math.round(n);
-const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
+const interp = (s: string, p: Record<string, string>, lang?: string) =>
+  lang === "fr" ? frInterpolate(s, p, false) : s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
 
 // A compare token is either a legacy single city slug ("london") or a country-scoped
 // "<countrySlug>_<citySlug>" ("germany_marburg") — the latter disambiguates same-name
@@ -131,13 +133,13 @@ export async function compareDetailMetadata(slug: string, lang: PageLang): Promi
     // built by interpolating a place name into a template, and a long place name is exactly what
     // pushes them over. Measured live 01.09.2026 on a 330-URL sample: 13 titles over 70 characters,
     // 6 of them region-qualified city pages. See lib/seo/title-clamp.
-    const title = clampTitle(interp(tstr(lang, "cmp.metaTitle"), { a: aLoc, b: bLoc }));
+    const title = clampTitle(interp(tstr(lang, "cmp.metaTitle"), { a: aLoc, b: bLoc }, lang));
   // Lead with the pair's own geometry — the same paragraph the body renders, and the one thing a
   // comparison can say that no live reading can change (compare-context.ts). Without it every
   // comparison shipped the identical template with two names swapped.
   const description = composeMetaDesc(
     compareContext(lang, { name: aLoc, lat: a.lat, lon: a.lon }, { name: bLoc, lat: b.lat, lon: b.lon }),
-    interp(tstr(lang, "cmp.metaDesc"), { a: aLoc, b: bLoc }),
+    interp(tstr(lang, "cmp.metaDesc"), { a: aLoc, b: bLoc }, lang),
   );
   const cmpImages = ogCityImage(`${aLoc} vs ${bLoc}`, "", translated ? lang : "en", title, { kind: "compare" });
   // Canonicalize EVERY form of an indexable comparison (either order, bare or country-
@@ -217,7 +219,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdScript([
             trailLd([{ name: home, url: `${prefix}/` }, { name: `${aLoc} vs ${bLoc}`, url: `${prefix}/weather-compare/${slug}` }]),
-            webPageLd({ path: `${prefix}/weather-compare/${slug}`, name: `${aLoc} vs ${bLoc}`, description: interp(tstr(lang, "cmp.metaDesc"), { a: aLoc, b: bLoc }), dateModified: new Date().toISOString(), inLanguage }),
+            webPageLd({ path: `${prefix}/weather-compare/${slug}`, name: `${aLoc} vs ${bLoc}`, description: interp(tstr(lang, "cmp.metaDesc"), { a: aLoc, b: bLoc }, lang), dateModified: new Date().toISOString(), inLanguage }),
           ]) }}
         />
         <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
@@ -271,7 +273,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   const howClock = clockRaw ? { ...clockRaw, hours: formatHours(clockRaw.hours, inLanguage) } : null;
   const faqs = [
     {
-      q: interp(fq.qBetter, { a: aLoc, b: bLoc }),
+      q: interp(fq.qBetter, { a: aLoc, b: bLoc }, lang),
       // Same builders as the rendered page — the FAQPage node may only list what the page shows.
       a: compareBetterAnswer(
         tr,
@@ -281,7 +283,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
       ),
     },
     {
-      q: interp(fq.qTemp, { a: aLoc, b: bLoc }),
+      q: interp(fq.qTemp, { a: aLoc, b: bLoc }, lang),
       a: compareTempAnswer(
         tr,
         { label: aLoc, temp: ba.temperature, apparent: ba.apparentTemperature },
@@ -290,7 +292,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
       ),
     },
     {
-      q: interp(fq.qHow, { a: aLoc, b: bLoc }),
+      q: interp(fq.qHow, { a: aLoc, b: bLoc }, lang),
       // Same builder as the rendered page, so the FAQPage node cannot state a different method —
       // or a different "widest gap" — from the paragraph the reader sees.
       a: compareHowAnswer(
@@ -302,7 +304,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
         howClock,
       ),
     },
-    { q: interp(fq.qWhen, { a: aLoc, b: bLoc }), a: interp(fq.aWhen, { a: aLoc, b: bLoc }) },
+    { q: interp(fq.qWhen, { a: aLoc, b: bLoc }, lang), a: interp(fq.aWhen, { a: aLoc, b: bLoc }, lang) },
     // The "key questions" block, which the page has always rendered and the FAQPage node has
     // always omitted: four questions were advertised where nine were shown. Same builder as
     // CompareView, so the two cannot describe different pages. Metric units, like degC above —
@@ -314,7 +316,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   ];
   const ld = jsonLdScript([
     trailLd([{ name: tstr(lang, "nav.home"), url: `${prefix}/` }, { name: `${aLoc} vs ${bLoc}`, url: `${prefix}/weather-compare/${slug}` }]),
-    webPageLd({ path: `${prefix}/weather-compare/${slug}`, name: `${aLoc} vs ${bLoc}`, description: interp(tstr(lang, "cmp.metaDesc"), { a: aLoc, b: bLoc }), dateModified: new Date().toISOString(), inLanguage }),
+    webPageLd({ path: `${prefix}/weather-compare/${slug}`, name: `${aLoc} vs ${bLoc}`, description: interp(tstr(lang, "cmp.metaDesc"), { a: aLoc, b: bLoc }, lang), dateModified: new Date().toISOString(), inLanguage }),
     faqLd(faqs),
   ]);
 

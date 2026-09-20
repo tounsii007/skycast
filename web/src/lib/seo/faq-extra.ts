@@ -3,6 +3,7 @@
 // {city} {band} {aqi} {pollutant} {level} {type} {risk} {count} are filled server-side with
 // already-localized values. Compact table (like seo-page-labels); English is the fallback.
 import type { PageLang } from "./i18n-seo";
+import { frInterpolate } from "./fr-liaison";
 
 export type FaqXKey = "aqiA1" | "aqiQ3" | "aqiA3" | "pollenA1" | "pollenQ3" | "pollenA3";
 
@@ -46,5 +47,6 @@ const FAQ_X: Record<PageLang, Record<FaqXKey, string>> = {
 /** Localized FAQ string with {placeholder} interpolation (falls back to English). */
 export function faqx(lang: PageLang, key: FaqXKey, vars?: Record<string, string | number>): string {
   const s = (FAQ_X[lang] ?? FAQ_X.en)[key];
-  return vars ? s.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : `{${k}}`)) : s;
+  if (!vars) return s;
+  return lang === "fr" ? frInterpolate(s, vars) : s.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : `{${k}}`));
 }

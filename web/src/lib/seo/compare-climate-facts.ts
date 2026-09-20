@@ -32,6 +32,7 @@ import { fmtPercent, precipUnit } from "@/lib/units";
 import { monthName } from "./month-name";
 import { stableHash } from "./stable-hash";
 import { CLIMATE_FACT_DATA } from "./compare-climate-facts-locales";
+import { frInterpolate } from "./fr-liaison";
 
 /** One place's monthly normals, January first. `null` where a month has no data. */
 export interface ClimateSeries {
@@ -261,7 +262,12 @@ export function climateFacts(lang: PageLang, a: ClimateSeries, b: ClimateSeries)
   return out;
 }
 
-const fill = (tpl: string, vars: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+const fill = (tpl: string, vars: Record<string, string>, lang?: string) =>
+  // French contracts the word in front of the slot with the name that lands in it —
+  // "au-dessus de {city}" has to come out "au-dessus d'Amsterdam". See fr-liaison.
+  lang === "fr"
+    ? frInterpolate(tpl, vars, false)
+    : tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 
 /**
  * The climate paragraph: the `limit` most telling facts about THIS pair, one per family, or null
@@ -300,5 +306,5 @@ export function compareClimateParagraph(
   // Japanese and Chinese end a sentence with 。 and take no space after it; a Latin space there
   // is a visible defect in CJK typesetting. Every other language separates with one space.
   const glue = lang === "ja" || lang === "zh" ? "" : " ";
-  return picked.map((f) => fill(dict[f.kind]!, f.vars)).join(glue);
+  return picked.map((f) => fill(dict[f.kind]!, f.vars, lang)).join(glue);
 }

@@ -26,6 +26,7 @@ import { OktoberfestScene } from "@/components/seo/OktoberfestScene";
 import { OktoberfestTrend } from "@/components/seo/OktoberfestTrend";
 import type { FestDay, FestPlaceLink, FestPlaceGroup } from "@/lib/seo/oktoberfest";
 import { FaqList } from "@/components/seo/FaqList";
+import { frInterpolate } from "@/lib/seo/fr-liaison";
 
 export interface OktoberfestFacts {
   firstHeld: number;
@@ -60,8 +61,9 @@ export interface OktoberfestViewProps {
 }
 
 const round = (n: number) => Math.round(n);
-const interp = (s: string, p: Record<string, string | number>) =>
-  s.replace(/\{(\w+)\}/g, (_, k) => String(p[k] ?? ""));
+const interp = (s: string, p: Record<string, string | number>, lang?: string) =>
+  // French contracts the word in front of the slot — see lib/seo/fr-liaison.
+  lang === "fr" ? frInterpolate(s, p, false) : s.replace(/\{(\w+)\}/g, (_, k) => String(p[k] ?? ""));
 const epochDay = (iso: string) => Math.floor(Date.parse(`${iso}T00:00:00Z`) / 86_400_000);
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.05 } } };
@@ -162,9 +164,9 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
     total: days.length,
   };
   const faqs = [
-    { q: interp(t("okt.faqQ1"), fp), a: interp(t("okt.faqA1"), fp) },
-    { q: interp(t("okt.faqQ2"), fp), a: interp(t("okt.faqA2"), fp) },
-    { q: interp(t("okt.faqQ3"), fp), a: interp(t("okt.faqA3"), fp) },
+    { q: interp(t("okt.faqQ1"), fp, code), a: interp(t("okt.faqA1"), fp, code) },
+    { q: interp(t("okt.faqQ2"), fp, code), a: interp(t("okt.faqA2"), fp, code) },
+    { q: interp(t("okt.faqQ3"), fp, code), a: interp(t("okt.faqA3"), fp, code) },
   ];
 
   const night = false;
@@ -184,7 +186,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
         <OktoberfestScene night={night} />
         <div className="pointer-events-none absolute inset-0 flex flex-col justify-end rounded-3xl bg-gradient-to-t from-black/55 via-black/10 to-transparent p-5">
           <h1 className="text-2xl font-bold tracking-tight text-white drop-shadow text-balance hyphens-auto break-words sm:text-4xl">
-            {interp(t("okt.title"), { year })}
+            {interp(t("okt.title"), { year }, code)}
           </h1>
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-white/90">
             <span className="inline-flex items-center gap-1.5"><CalendarDays className="size-4" aria-hidden="true" />{dfRange.format(D(start))} – {dfLong.format(D(end))}</span>
@@ -197,16 +199,16 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
       </motion.header>
 
       <motion.p variants={item} className="text-sm leading-relaxed text-ink-soft">
-        {interp(t("okt.lead"), { year, city: lCity, country: lCountry, first: facts.firstHeld })}
+        {interp(t("okt.lead"), { year, city: lCity, country: lCountry, first: facts.firstHeld }, code)}
       </motion.p>
 
       {/* Facts strip */}
       <motion.dl variants={item} className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         {([
           [CalendarDays, t("okt.factDates"), `${dfDay.format(D(start))} – ${dfDay.format(D(end))}`],
-          [Clock, t("okt.factDuration"), interp(t("okt.daysVal"), { n: durationDays })],
+          [Clock, t("okt.factDuration"), interp(t("okt.daysVal"), { n: durationDays }, code)],
           [MapPin, t("okt.factVenue"), `${venue.name}, ${lCity}`],
-          [Users, t("okt.factVisitors"), interp(t("okt.visitorsVal"), { n: facts.visitorsMillions })],
+          [Users, t("okt.factVisitors"), interp(t("okt.visitorsVal"), { n: facts.visitorsMillions }, code)],
         ] as const).map(([Icon, k, v]) => (
           <div key={k} className="inset-surface rounded-2xl px-3.5 py-3">
             <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">
@@ -230,7 +232,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
               min: avgMin != null ? fmtTemp(avgMin, units, true, tag) : "—",
               wet: wetDays,
               total: days.length,
-            })}
+            }, code)}
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {([
@@ -282,13 +284,13 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
 
       {/* Animated temperature + rain trend across the whole fest */}
       <motion.div variants={item}>
-        <OktoberfestTrend days={days} title={interp(t("okt.trendTitle"), { year })} labelTemp={t("okt.tempRange")} labelRain={t("okt.rainChance")} />
+        <OktoberfestTrend days={days} title={interp(t("okt.trendTitle"), { year }, code)} labelTemp={t("okt.tempRange")} labelRain={t("okt.rainChance")} />
       </motion.div>
 
       {/* Day-by-day weather grid — one card per fest day */}
-      <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={interp(t("okt.gridTitle"), { year })}>
+      <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={interp(t("okt.gridTitle"), { year }, code)}>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-sm font-semibold text-ink">{interp(t("okt.gridTitle"), { year })}</h2>
+          <h2 className="text-sm font-semibold text-ink">{interp(t("okt.gridTitle"), { year }, code)}</h2>
           <span className="text-[11px] text-ink-dim">{anyLive ? t("okt.gridSubLive") : t("okt.gridSubTypical")}</span>
         </div>
         {bestDay && (
@@ -435,7 +437,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
       <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("okt.whereTitle")}>
         <h2 className="text-sm font-semibold text-ink">{t("okt.whereTitle")}</h2>
         <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
-          {interp(t("okt.whereBody"), { venue: venue.name, area: facts.areaHectares, city: lCity, country: lCountry, tents: facts.bigTents })}
+          {interp(t("okt.whereBody"), { venue: venue.name, area: facts.areaHectares, city: lCity, country: lCountry, tents: facts.bigTents }, code)}
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/8 px-3 py-1.5 text-ink-soft">
@@ -443,7 +445,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
           </span>
           {cityHref && (
             <Link href={cityHref} className="inline-flex items-center gap-1.5 rounded-full bg-brand/15 px-3 py-1.5 font-medium text-brand transition hover:bg-brand/25">
-              <Beer className="size-3.5" aria-hidden="true" />{interp(t("okt.cityWeatherLink"), { city: lCity })}
+              <Beer className="size-3.5" aria-hidden="true" />{interp(t("okt.cityWeatherLink"), { city: lCity }, code)}
             </Link>
           )}
         </div>

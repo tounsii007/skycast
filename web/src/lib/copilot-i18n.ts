@@ -7,6 +7,7 @@
  */
 
 import { fmtNum } from "./units";
+import { frInterpolate } from "@/lib/seo/fr-liaison";
 
 type Dict = Record<string, string>;
 
@@ -653,11 +654,15 @@ export class CopilotL10n {
    * localized upstream, e.g. fmtTemp/fmtSpeed output) pass through untouched.
    */
   fmt(key: string, vars: Record<string, string | number>): string {
-    let s = this.p(key);
-    for (const [k, v] of Object.entries(vars)) {
-      const out = typeof v === "number" ? fmtNum(v, this.tag) : v;
-      s = s.split(`{${k}}`).join(out);
-    }
+    const tpl = this.p(key);
+    const values: Record<string, string> = {};
+    for (const [k, v] of Object.entries(vars)) values[k] = typeof v === "number" ? fmtNum(v, this.tag) : v;
+    // French contracts the word in front of the slot with the value that lands in it:
+    // "{prob} % de risque de {label}" has to come out "… de risque d'averses". See
+    // seo/fr-liaison; every other language substitutes plainly, as before.
+    if (this.lang === "fr") return frInterpolate(tpl, values, false);
+    let s = tpl;
+    for (const [k, out] of Object.entries(values)) s = s.split(`{${k}}`).join(out);
     return s;
   }
   condition(kind: string): string {
