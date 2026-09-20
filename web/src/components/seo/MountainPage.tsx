@@ -313,7 +313,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
           <div className="metric-tile px-3.5 py-3">
             <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("wind")}</div>
             <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(now.summitWindKmh)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
-            <div className="mt-0.5 text-[11px] text-ink-dim">{now.windDir != null ? compass(now.windDir) : "—"} · {p("gusts")} {n(now.summitGustKmh)}</div>
+            <div className="mt-0.5 text-[11px] text-ink-dim">{now.windDir != null ? compass(now.windDir, lang) : "—"} · {p("gusts")} {n(now.summitGustKmh)}</div>
           </div>
           <HoverTip className="block" ariaLabel={p("freezingLevel")} tip={{ label: p("freezingLevel"), value: m(now.freezingLevelM), sub: `${p("snowLine")}: ${m(now.snowLineM)}`, accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
@@ -397,7 +397,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
                 <HoverTip
                   className="block"
                   ariaLabel={`${m(b.altitudeM)} · ${n(b.tempC, 1)} °C`}
-                  tip={{ label: m(b.altitudeM), value: `${n(b.tempC, 1)} °C`, sub: b.windKmh != null ? `${p("wind")} ${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir) : ""}`.trim() : undefined, accent: cold ? "#7fb2ff" : ACCENTS.info }}
+                  tip={{ label: m(b.altitudeM), value: `${n(b.tempC, 1)} °C`, sub: b.windKmh != null ? `${p("wind")} ${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir, lang) : ""}`.trim() : undefined, accent: cold ? "#7fb2ff" : ACCENTS.info }}
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-20 shrink-0 text-right text-[11px] font-semibold tabular-nums text-ink-soft">{m(b.altitudeM)}{label && <span className="ms-1 text-[10px] font-normal text-ink-dim">·{label}</span>}</div>
@@ -406,7 +406,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
                         <span className="tnum text-[11px] font-bold text-white/95 [text-shadow:0_1px_2px_rgba(0,0,0,0.4)]">{n(b.tempC, 1)}°</span>
                       </div>
                     </div>
-                    <div className="w-24 shrink-0 text-[11px] tabular-nums text-ink-dim">{b.windKmh != null ? `${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir) : ""}` : "—"}</div>
+                    <div className="w-24 shrink-0 text-[11px] tabular-nums text-ink-dim">{b.windKmh != null ? `${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir, lang) : ""}` : "—"}</div>
                   </div>
                 </HoverTip>
               </li>

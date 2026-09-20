@@ -99,7 +99,7 @@ export async function airportTiles(
         hasVis
           ? { label: s("factVisibility"), value: `${num(c.visibility / 1000)} km` }
           : { label: s("factVisibility"), value: s("factVisibilityNone"), note: s("visibilityNoneNote"), missing: true },
-        { label: s("factWind"), value: `${num(c.windSpeed)} ${speedUnit("metric", lang)} ${compass(c.windDirection)}` },
+        { label: s("factWind"), value: `${num(c.windSpeed)} ${speedUnit("metric", lang)} ${compass(c.windDirection, lang)}` },
         { label: s("factCloud"), value: `${num(c.cloudCover)} %` },
         {
           label: s("factCeiling"),

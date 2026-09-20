@@ -57,7 +57,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     longrange: {
-      lead: "La vue long terme prolonge les perspectives à 35 jours pour votre lieu à l'aide d'un ensemble — de nombreux cycles de modèle à la fois — et, surtout, indique son degré de confiance. Un cône de confiance qui s'élargit montre clairement que l'échéance lointaine est un signal, pas une promesse, pour planifier sans trop se fier aux dernières semaines. Trois thèmes\u00a0:",
+      lead: "La vue à long terme prolonge les perspectives à 35 jours pour votre lieu à l'aide d'un ensemble — de nombreux cycles de modèle à la fois — et, surtout, indique son degré de confiance. Un cône de confiance qui s'élargit montre clairement que l'échéance lointaine est un signal, pas une promesse, pour planifier sans trop se fier aux dernières semaines. Trois thèmes\u00a0:",
       groups: [
         { label: "Tendance à 35 jours", text: "Tendance de température d'ensemble jusqu'à 35 jours, pour saisir la forme des semaines à venir plutôt qu'une seule courbe déterministe." },
         { label: "Perspectives de précipitations", text: "La tendance humide/sèche sur la période, pour repérer tôt les épisodes pluvieux ou calmes prolongés." },
@@ -81,7 +81,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     severe: {
-      lead: "La vue phénomènes violents réunit les avertissements officiels des services météorologiques nationaux et une lecture du risque fondée sur les modèles pour votre lieu, de sorte qu'un seul coup d'œil indique si les heures à venir demandent de l'attention. Elle ouvre sur les alertes actives, puis le risque sous-jacent d'orage, de vent et de chaleur. Trois thèmes\u00a0:",
+      lead: "La vue phénomènes dangereux réunit les avertissements officiels des services météorologiques nationaux et une lecture du risque fondée sur les modèles pour votre lieu, de sorte qu'un seul coup d'œil indique si les heures à venir demandent de l'attention. Elle ouvre sur les alertes actives, puis le risque sous-jacent d'orage, de vent et de chaleur. Trois thèmes\u00a0:",
       groups: [
         { label: "Alertes officielles", text: "Avertissements actifs issus des services nationaux (DWD, NWS, JMA et MeteoAlarm à travers l'Europe), avec leur gravité et la fenêtre temporelle qu'ils couvrent." },
         { label: "Risque d'orage et de vent", text: "Une lecture, fondée sur les modèles, de l'énergie orageuse et du potentiel de vents dommageables, pour voir le risque grandir avant l'émission d'un avertissement." },

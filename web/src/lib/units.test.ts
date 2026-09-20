@@ -304,3 +304,25 @@ describe("clockMinutes / minutesOfDayInZone", () => {
     expect(minutesOfDayInZone(epoch, "America/New_York")).toBe(8 * 60);
   });
 });
+
+describe("compass rose per language", () => {
+  it("names the west point O in French and W everywhere else", () => {
+    // "vent 13 km/h WNW" was on the French Paris page in September 2026, in the on-page
+    // summary and in the meta description. Météo-France writes O / SO / NO / OSO / ONO.
+    expect(compass(270)).toBe("W");
+    expect(compass(270, "fr")).toBe("O");
+    expect(compass(292.5, "fr")).toBe("ONO");
+    expect(compass(225, "fr")).toBe("SO");
+    expect(compass(315, "fr")).toBe("NO");
+    expect(compass(202.5, "fr")).toBe("SSO");
+    // A BCP-47 tag names the same language.
+    expect(compass(270, "fr-FR")).toBe("O");
+    // The points that carry no W are identical in both roses.
+    for (const deg of [0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5, 180]) {
+      expect(compass(deg, "fr")).toBe(compass(deg));
+    }
+    // Any other language keeps the English abbreviation it had.
+    expect(compass(270, "de")).toBe("W");
+    expect(compass(270, "es")).toBe("W");
+  });
+});

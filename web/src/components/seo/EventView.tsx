@@ -267,7 +267,7 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
             {([
               [t("ev.today"), `${fmtTemp(live.tempMin, units, false, tag)}–${fmtTemp(live.tempMax, units, true, tag)}`],
               [t("ev.rainChance"), `${fmtNum(round(live.precipProb), tag)}%`],
-              [t("ev.wind"), `${fmtSpeed(live.windSpeed, units, tag)} ${speedUnit(units, tag)} ${compass(live.windDir)}`],
+              [t("ev.wind"), `${fmtSpeed(live.windSpeed, units, tag)} ${speedUnit(units, tag)} ${compass(live.windDir, code)}`],
               [t("ev.uvIndex"), `${fmtNum(round(live.uv), tag)}`],
             ] as const).map(([k, v]) => (
               <div key={k} className="inset-surface rounded-2xl px-3 py-2.5">

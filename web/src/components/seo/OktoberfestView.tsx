@@ -369,7 +369,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
                       <Wind className="size-3.5 text-brand" aria-hidden="true" />
                       <span className="tnum">
                         {d.windMax != null ? fmtSpeed(d.windMax, units, tag) : "—"}
-                        {d.windDir != null ? ` ${compass(d.windDir)}` : ""}
+                        {d.windDir != null ? ` ${compass(d.windDir, code)}` : ""}
                       </span>
                     </div>
                     <div className="flex items-center gap-1" title={t("okt.metricClouds")}>

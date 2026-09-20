@@ -131,7 +131,7 @@ export function CityWeatherFallback({
   const facts: Array<{ icon: typeof Wind; label: string; value: string }> = [
     { icon: Droplets, label: labels.feelsLike, value: `${fmtNum(round(c.apparentTemperature), bcp)} °C` },
     { icon: Droplets, label: labels.humidity, value: `${fmtNum(round(c.humidity), bcp)}%` },
-    { icon: Wind, label: labels.wind, value: `${fmtNum(round(c.windSpeed), bcp)} ${kmh} ${compass(c.windDirection)}` },
+    { icon: Wind, label: labels.wind, value: `${fmtNum(round(c.windSpeed), bcp)} ${kmh} ${compass(c.windDirection, lang)}` },
     { icon: Gauge, label: labels.pressure, value: `${fmtNum(round(c.pressure), bcp)} hPa` },
     { icon: Cloud, label: labels.cloud, value: `${fmtNum(round(c.cloudCover), bcp)}%` },
     { icon: SunMedium, label: labels.uv, value: `${fmtNum(round(c.uvIndex), bcp)}` },

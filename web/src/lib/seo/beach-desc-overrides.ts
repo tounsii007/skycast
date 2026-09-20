@@ -22874,7 +22874,7 @@ const OVERRIDES: Record<string, DescMap> = {
   "sorobon-beach": {
     en: "On Bonaire's Lac Bay, {name} spreads shallow, flat turquoise water that has made it a world-famous windsurfing spot.",
     de: "An Bonaires Lac Bay breitet {name} flaches, ebenes türkisfarbenes Wasser aus, das ihn zu einem weltberühmten Windsurf-Spot gemacht hat.",
-    fr: "Sur la Lac Bay de Bonaire, {name} étale une eau turquoise peu profonde et plane qui en a fait un spot de planche à voile de renommée mondiale.",
+    fr: "Sur Lac Bay, à Bonaire, {name} étale une eau turquoise peu profonde et plane qui en a fait un spot de planche à voile de renommée mondiale.",
     es: "En Lac Bay, en Bonaire, {name} despliega aguas turquesas poco profundas y planas que lo han convertido en un spot de windsurf de fama mundial.",
     it: "Sulla Lac Bay di Bonaire, {name} stende acque turchesi basse e piatte che ne hanno fatto uno spot di windsurf di fama mondiale.",
     pt: "Na Lac Bay de Bonaire, {name} espraia águas turquesa rasas e planas que fizeram dela um spot de windsurf de fama mundial.",

@@ -292,11 +292,23 @@ const COMPASS = [
   "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW",
 ];
 
-export function compass(deg: number): string {
+/** The rose is not the same letters in every language. French names the west point *ouest*, so
+ *  it writes O, SO, NO, OSO, ONO, SSO — Météo-France and the marine bulletins alike — and a W
+ *  in a French sentence is simply the English abbreviation left in place. "vent 13 km/h WNW"
+ *  was on the French Paris page in September 2026, in the on-page summary and the meta
+ *  description. Only French is listed: the other roses need a reader of that language. */
+const COMPASS_FR = [
+  "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
+  "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO",
+];
+
+export function compass(deg: number, lang?: string): string {
   // The modulo is normalised before indexing: JS `%` keeps the sign of the dividend, so a
   // bearing of -90 rounds to -4 and COMPASS[-4] is undefined, not "W". Bearings from the
   // marine and aviation feeds render straight into a label, so that reads as "undefined".
-  return COMPASS[((Math.round(deg / 22.5) % 16) + 16) % 16];
+  const i = ((Math.round(deg / 22.5) % 16) + 16) % 16;
+  // Callers hand in whatever they have: a bare code ("fr") or a BCP-47 tag ("fr-FR").
+  return (lang?.slice(0, 2) === "fr" ? COMPASS_FR : COMPASS)[i];
 }
 
 // Magnus-formula dew point (°C) from temperature (°C) and relative humidity (%).
