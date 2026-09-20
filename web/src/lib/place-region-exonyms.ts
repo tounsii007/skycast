@@ -2650,7 +2650,15 @@ const REGION_BLOCK_5: Record<string, string>[] = [
   { en: "Kwanza Sul", de: "Kwanza Sul", zh: "南宽扎", ja: "クワンザ・スル", ko: "콴자술", ar: "كوانزا سول", fa: "کوانزا سول", el: "Κουάνζα Σουλ", ru: "Кванза-Сул", uk: "Кванза-Сул", bg: "Кванза Сул" },
   { en: "Malanje", de: "Malanje", zh: "马兰热", ja: "マランジェ", ko: "말란즈", ar: "مالانجي", fa: "مالانژه", el: "Μαλάνζε", ru: "Маланже", uk: "Маланже", bg: "Маланже" },
   { en: "Bíe", de: "Bíe", zh: "比耶", ja: "ビエ", ko: "비에", ar: "بييه", fa: "بیه", el: "Μπιέ", ru: "Бие", uk: "Біє", bg: "Бие" },
-  { en: "Luanda Norte", de: "Luanda Norte", zh: "北隆达", ja: "ルンダ・ノルテ", ko: "룬다노르트", ar: "لواندا نورتي", fa: "لواندا نورته", el: "Λουάντα Νόρτε", ru: "Лунда-Норте", uk: "Лунда-Норте", bg: "Луанда Норте" },
+  // Die Ortsdatenbank (GeoNames admin1, AO.LNO) fuehrt diese Provinz als "Luanda Norte" — ein
+  // Tippfehler der QUELLE: die Provinz heisst "Lunda Norte", "Luanda" ist die Hauptstadt und eine
+  // ANDERE Provinz (beide stehen in dieser Tabelle). Darum `en` kuratiert richtig und die
+  // Fehlschreibung als `db`: ohne den Alias verliert die Zeile die 8 Staedte, die unter der
+  // Datenbank-Schreibweise haengen. ar/fa/el/bg/de waren aus dem Tippfehler uebersetzt und lasen
+  // "Luanda" — korrigiert 20.09.2026 mit zwei Muttersprachler-Gegenlesern. NICHT "korrigieren":
+  // ko "룬다노르트" ist richtig (외래어 표기법: europaeisch-portugiesisches Auslaut-e → 으, nicht 이),
+  // und zh uebersetzt die Himmelsrichtung (北), waehrend ja/ko/ru/uk sie transliterieren.
+  { en: "Lunda Norte", db: "Luanda Norte", de: "Lunda Norte", zh: "北隆达", ja: "ルンダ・ノルテ", ko: "룬다노르트", ar: "لوندا نورتي", fa: "لوندا نورته", el: "Λούντα Νόρτε", ru: "Лунда-Норте", uk: "Лунда-Норте", bg: "Лунда Норте" },
   { en: "Uíge", de: "Uíge", zh: "威热", ja: "ウイジェ", ko: "위즈", ar: "أويجي", fa: "اویژه", el: "Ουίζε", ru: "Уиже", uk: "Уїже", bg: "Уиже" },
   { en: "Cuanza Norte", de: "Cuanza Norte", zh: "北宽扎", ja: "クワンザ・ノルテ", ko: "콴자노르트", ar: "كوانزا نورتي", fa: "کوانزا نورته", el: "Κουάνζα Νόρτε", ru: "Кванза-Норте", uk: "Кванза-Норте", bg: "Кванза Норте" },
   { en: "Moxico", de: "Moxico", zh: "莫希科", ja: "モシコ", ko: "모시쿠", ar: "موكسيكو", fa: "موشیکو", el: "Μοσίκο", ru: "Мошико", uk: "Мошико", bg: "Мошико" },
