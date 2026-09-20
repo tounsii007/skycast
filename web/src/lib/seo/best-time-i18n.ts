@@ -28,7 +28,7 @@ const BASE: Record<string, Record<string, string>> = {
     liveForecast: "Live forecast",
     monthByMonth: "Month-by-month weather",
     monthByMonthSub: "Average temperature and rainfall for each month, rated for travel comfort. Based on the {baseline} climate normals.",
-    monthTip: "Each month's average temperature and rainfall, rated for travel: Ideal (comfortable & dry), Pleasant, Mild, Hot, Cold or Rainy. Built from the last 10 years of climate data.",
+    monthTip: "Each month's average temperature and rainfall, rated for travel: Ideal (comfortable and dry), Pleasant, Mild, Cool, Hot, Cold or Rainy. Built from the last 10 years of climate data.",
     avgTemperature: "Average temperature",
     tempNote: "Green months are the most comfortable to visit.",
     avgRainfall: "Average rainfall",

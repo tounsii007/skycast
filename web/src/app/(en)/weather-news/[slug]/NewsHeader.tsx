@@ -157,7 +157,7 @@ Object.assign(NEWS_I18N, {
     de: { title: "Starkregen in Europa – Live-Tracker", lead: (d: NewsLead) => d.city ? `Der stärkste Regen in Europa fällt derzeit in ${d.city} mit ${round(d.value!)} mm im Nowcast-Zeitraum. Hier ist die Live-Regen-Rangliste über ${d.count} europäische Städte, stündlich aktualisiert.` : "Starkregen in Europa im Blick – wo es gerade am heftigsten schüttet, live und stündlich aktualisiert." },
   },
   "snow-alps": {
-    en: { title: "Fresh Snow in the Alps — Live Ranking", lead: (d: NewsLead) => d.city ? `The most fresh snow in the Alps right now is at ${d.city}, with ${round(d.value!)} cm expected over the coming week. Here is the live snow ranking across ${d.count} Alpine resorts, updated hourly.` : "Tracking fresh snow across the Alps — which resorts are getting the most snow right now, live and updated hourly." },
+    en: { title: "Fresh Snow in the Alps — Live Ranking", lead: (d: NewsLead) => d.city ? `The deepest fresh snow in the Alps right now is at ${d.city}, with ${round(d.value!)} cm expected over the coming week. Here is the live snow ranking across ${d.count} Alpine resorts, updated hourly.` : "Tracking fresh snow across the Alps — which resorts are getting the most snow right now, live and updated hourly." },
     de: { title: "Neuschnee in den Alpen – Live-Rangliste", lead: (d: NewsLead) => d.city ? `Den meisten Neuschnee in den Alpen gibt es derzeit in ${d.city} mit ${round(d.value!)} cm in der kommenden Woche. Hier ist die Live-Schnee-Rangliste über ${d.count} Alpenorte, stündlich aktualisiert.` : "Neuschnee in den Alpen im Blick – welche Orte gerade am meisten Schnee bekommen, live und stündlich aktualisiert." },
   },
   "uv-index-europe": {
