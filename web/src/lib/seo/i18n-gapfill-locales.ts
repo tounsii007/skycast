@@ -231,7 +231,7 @@ export const I18N_GAPFILL_LOCALES: Partial<Record<PageLang, Record<string, strin
   "ja": {
     "hydro.officialInEffect": "{city}に発表中の公式警報",
     "hydro.officialParamount": "これらの公式警報は、以下のモデル予測より優先されます。",
-    "hydro.officialSource": "出典: {source}",
+    "hydro.officialSource": "出典：{source}",
     "hydro.filterHydro": "洪水・雨",
     "hydro.filterAll": "すべて",
     "hydro.noHydro": "現在、発表中の洪水または大雨の警報はありません。",
