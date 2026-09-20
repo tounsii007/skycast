@@ -22,6 +22,9 @@ import { GlassCard } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { BRAND, METRIC, ACCENTS, tint } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
+import { WeatherHero, type HeroMetric } from "@/components/weather/WeatherHero";
+import { weatherTheme } from "@/lib/weather/themes";
+import { useHeroImage } from "@/lib/images/use-hero";
 
 // Chip-grid stagger: tiles fade/rise in just after the headline scale-in settles.
 // Variant-based so it sidesteps the react-compiler manual-memo rule.
@@ -273,9 +276,12 @@ export function CurrentHero() {
   const dist = units === "imperial" ? "mi" : "km";
 
   const stamp = now == null ? new Date() : new Date(now);
+  // KURZE Wochentag- und Monatsform. Lang gesetzt ergab das auf Deutsch "Sonntag,
+  // 20. September" und mit Uhrzeit und "Ortszeit" eine Zeile, die im Hero neben dem
+  // Ortsnamen keinen Platz mehr liess. Die Ortsseite setzt dieselbe Angabe seit jeher kurz.
   const dateStr = dtf(tag, {
-    weekday: "long",
-    month: "long",
+    weekday: "short",
+    month: "short",
     day: "numeric",
     timeZone: forecast.timezone,
   }).format(stamp);
@@ -410,32 +416,25 @@ export function CurrentHero() {
     sekundaer: true,
     stillesBand: true,
   };
-  const chips: Chip[] = [
-    windChip,
-    feuchteChip,
-    taupunktChip,
-    { icon: GaugeIcon, label: t("m.pressure"), value: `${fmtNum(Math.round(c.pressure), tag)} hPa`, accent: METRIC.pressure, subs: pressureSubs, level: factLevel("pressure", c.pressure), desc: "pressure", viz: pSeries.length >= 2 ? "sparkline" : undefined, series: pSeries, wide: true, sekundaer: true, stillesBand: true },
-    sichtChip,
-    // Die Bewoelkung faellt auf kleinen Ansichten ganz weg, nicht nur hinter "Mehr". Sie ist
-    // die einzige Kachel, deren WERT dort nicht mehr hineinpasst: neben dem Ring blieb von
-    // "100 %" ein "100…" uebrig, und eine Kachel, die ihre eigene Zahl abschneidet, ist keine.
-    // Verloren geht dabei nichts — der Wetterzustand ueber dem Raster sagt "Bedeckt", und das
-    // ist dieselbe Auskunft in Worten. Auf grossen Ansichten bleibt sie hinter "Mehr" stehen,
-    // dort ist die Kachel breit genug.
-    { icon: Cloud, label: t("m.cloud"), value: fmtPercent(c.cloudCover, tag), accent: METRIC.cloud, level: factLevel("cloud", c.cloudCover), desc: "cloud", viz: "ring", ringVal: c.cloudCover, sekundaer: true, nurGross: true, stillesBand: true },
-    // KEINE UV-Kachel mehr. Sie war die breiteste des Rasters — eigene Zeile, Farbverlaufs-
-    // skala, Band-Pille und Schutzhinweis — und stand an den meisten Tagen fuer einen Wert,
-    // der nichts verlangt: am 04.09.2026 zeigte /de "UV-INDEX 1 · Niedrig · Geringes Risiko
-    // fuer die meisten Hauttypen". Eine ganze Kachelzeile, um zu sagen, dass nichts zu tun ist.
-    //
-    // Die Information ist nicht weg, sie ist bedingt geworden: TodayInsights ("HEUTE") fuehrt
-    // den UV-HOECHSTWERT des Tages samt Uhrzeit, aber erst ab Index 3 — also genau dann, wenn
-    // er eine Entscheidung beeinflusst. Wer mehr will, hat /uv-index in der Navigation.
-    //
-    // Der Schutzhinweis (uv.adviceHigh/Low) faellt damit von der Uebersicht weg. Bei Index 1
-    // sagte er ohnehin nur "geringes Risiko"; ab 3 steht der Wert in HEUTE und die volle
-    // Empfehlung auf der UV-Ansicht.
-  ];
+  /**
+   * Die Bewoelkung — die einzige der frueheren sieben Kacheln, die weder im Hero noch in der
+   * Zusatzzeile steht.
+   *
+   * Sie behaelt ihren Ring: anders als in der Glasleiste ist hier Platz dafuer, und ein Ring
+   * sagt "fast bedeckt" schneller als die Zahl daneben.
+   */
+  const wolkenChip: Chip = {
+    icon: Cloud,
+    label: t("m.cloud"),
+    value: fmtPercent(c.cloudCover, tag),
+    accent: METRIC.cloud,
+    level: factLevel("cloud", c.cloudCover),
+    desc: "cloud",
+    viz: "ring",
+    ringVal: c.cloudCover,
+    stillesBand: true,
+  };
+
 
   // „Hier ist alles, was wir haben" gegen „hier ist, was du jetzt brauchst". Wind und
   // Luftfeuchtigkeit beantworten die Frage, mit der jemand die Seite oeffnet; Taupunkt,
@@ -446,8 +445,6 @@ export function CurrentHero() {
   // Shell-Schluessel in allen 34 Sprachen (nav.more / act.close), also kein erfundener Text.
   // Der Kopfbereich ist eine Client-Komponente und laeuft nur auf der geolocation-gegateten
   // Uebersicht — hier verschwindet nichts aus einem indexierten Dokument.
-  const sichtbareChips = detailsOffen ? chips : chips.filter((ch) => !ch.sekundaer);
-  const versteckte = chips.length - sichtbareChips.length;
 
   // Auf grossen Ansichten fuellen Wind (zwei Spalten) und Luftfeuchtigkeit (eine) drei der
   // vier Spalten. Die vierte stand leer. Sie bekommt eine der eingeklappten Metriken —
@@ -462,123 +459,117 @@ export function CurrentHero() {
   //
   // Nur solange die Details ZU sind: offen steht sie ohnehin im Raster und stuende sonst
   // zweimal da.
-  const zusatzChip = detailsOffen
-    ? undefined
-    : chips.find((ch) => ch.sekundaer && !ch.wide && ch.desc === "visibility") ??
-      chips.find((ch) => ch.sekundaer && !ch.wide && !ch.fallback);
 
   // The displayed city name (localized + canonical) — reused for the heading and to
   // decide whether the region line would just repeat it (city-states).
   const heroCity = localizedCity(canonicalCityName(place.name, { admin1: place.admin1, countryCode: place.countryCode, lon: place.longitude }), code);
 
+  // Die Farbwelt — dieselbe Tabelle, aus der die Ortsseite liest. §43: Startseite und
+  // Ortsseite duerfen nicht wie zwei verschiedene Apps aussehen.
+  const heroTheme = weatherTheme({ code: c.weatherCode, kind: info.kind, isDay: c.isDay, temperature: c.temperature });
+
+  // Das Ortsfoto. Anders als auf der Ortsseite steht der Ort hier erst im Browser fest
+  // (Geolokalisierung oder Suche), also holt der Haken die Auflösung von /api/hero. Sein
+  // ANFANGSWERT ist der Wetterverlauf, nicht "laedt noch" — der Hero hat damit vom ersten
+  // Anstrich an eine fertige Flaeche und springt nie (§37).
+  const heroImage = useHeroImage(
+    place.seoPath
+      ? {
+          countryCode: place.countryCode,
+          // Der Slug, unter dem die Ortsseite denselben Ort fuehrt — damit beide Flaechen
+          // DENSELBEN Ablageschluessel benutzen und ein einmal gefundenes Foto auf beiden steht.
+          slug: place.seoPath.split("/").filter(Boolean).pop() ?? "",
+          name: place.name,
+          country: place.country,
+          region: place.admin1,
+          lat: place.latitude,
+          lon: place.longitude,
+          population: place.population,
+        }
+      : null,
+  );
+
+  // Die vier Werte der Glasleiste. Fertig formatiert — der Hero rechnet keine Einheiten um,
+  // und HIER kennt der Aufrufer die Einheitenwahl des Besuchers (die Ortsseite rechnet metrisch).
+  const heroMetrics: HeroMetric[] = [
+    {
+      key: "wind",
+      label: t("m.wind"),
+      value: `${fmtSpeed(c.windSpeed, units, tag)} ${spd}`,
+      // Richtung immer, Boe nur wenn sie den Mittelwind uebersteigt — der MET-Norway-
+      // Rueckfall setzt sie gleich, dann stuende dort eine Wiederholung. Beim ersten Umbau
+      // war die Boe ganz verschwunden; eine Windangabe ohne sie ist bei Sturm die halbe
+      // Auskunft (siehe das Unwetter-Mockup: "Rafales 36 km/h" unter dem Wind).
+      note: [
+        compass(c.windDirection, code),
+        c.windGusts > c.windSpeed ? `${t("wind.gusts")} ${fmtSpeed(c.windGusts, units, tag)}` : null,
+      ]
+        .filter(Boolean)
+        .join(" · "),
+      icon: <Wind className="size-3.5" aria-hidden="true" />,
+    },
+    { key: "humidity", label: t("m.humidity"), value: fmtPercent(c.humidity, tag), icon: <Droplets className="size-3.5" aria-hidden="true" /> },
+    { key: "visibility", label: t("m.visibility"), value: hasVis ? `${fmtNum(Math.round(toDistance(visKm, units)), tag)} ${dist}` : "", icon: <Eye className="size-3.5" aria-hidden="true" /> },
+    { key: "pressure", label: t("m.pressure"), value: `${fmtNum(Math.round(c.pressure), tag)} hPa`, icon: <GaugeIcon className="size-3.5" aria-hidden="true" /> },
+  ].filter((m) => m.value !== "");
+
   return (
-    <GlassCard strong edge="aurora" className="overflow-hidden" padded={false}>
-      <div className="relative p-5 sm:p-7">
-        <motion.div
-          initial={reduce ? false : { y: 10 }}
-          animate={{ y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="flex items-start justify-between gap-4"
-        >
-          <div className="min-w-0">
-            {/* The visible city name is the hero's section heading (h2), NOT the page h1 — the
-                semantic page h1 is the keyword-rich sr-only intro in HomeBody. Keeping this an h2
-                gives a sequential h1 (page) → h2 (city) → h3 (card labels) hierarchy and a single
-                h1, fixing the a11y "non-sequential headings" flag without changing the visual. */}
-            <h2 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-              {heroCity}
-              {placeContext(place) && (
-                // Parent city / locality for a district or surrounding (e.g. "Enkheim,
-                // Frankfurt am Main") — lighter weight, wraps to its own line when long.
-                <span className="font-normal text-ink-soft">, {placeContext(place)}</span>
-              )}
-            </h2>
-            <p className="mt-0.5 text-sm text-ink-soft">
-              {/* Region is dropped when it just repeats the city (Berlin/Hamburg/Bremen). */}
-              {[regionIfNotCity(place.admin1, heroCity, code), localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ")}
-            </p>
-            <p className="mt-0.5 text-xs text-ink-dim" suppressHydrationWarning>
-              {dateStr} · {timeStr} {t("lbl.local")}
-            </p>
-            {/* Reserve the sun-countdown line's height whether or not it is present:
-                it is mount-gated (needs the client wall clock, so `sunNext` is null on
-                the SSR + first client render), and without a reserved slot it pops in
-                after hydration and pushes the hero — including the LCP temperature just
-                below — down. That is a small but GUARANTEED above-the-fold layout shift
-                on every visit. The fixed min-height keeps SSR, first paint and the
-                post-mount state dimensionally identical. */}
-            <div className="mt-1 min-h-[1.25rem]">
-              {sunNext && (
-                <p className="flex items-center gap-1.5 text-xs text-ink-dim" suppressHydrationWarning>
-                  <sunNext.Icon className={`size-3.5 shrink-0 ${sunNext.cls}`} aria-hidden="true" />
-                  <span className="tnum">{sunNext.label} · {sunNext.dur}</span>
-                </p>
-              )}
-            </div>
-          </div>
-          <AnimatedWeatherIcon
-            code={c.weatherCode}
-            isDay={c.isDay}
-            temp={c.temperature}
-            windSpeed={c.windSpeed}
-            label={conditionLabel(info.kind, code)}
-            className="accent-glow size-20 shrink-0 text-ink sm:size-24"
-          />
-        </motion.div>
+    <div className="space-y-3 sm:space-y-4">
+      {/* DERSELBE HERO WIE AUF DER ORTSSEITE (§43). Was hier frueher stand, war eine
+          Glaskarte mit Ueberschrift, Symbol, Temperatur und einem Raster aus bis zu sieben
+          Kacheln — dieselbe Information, aber in einer anderen Formensprache als die
+          Ortsseite. Genau das nennt §43 "zwei verschiedene Apps".
 
-        {/* @container: die Modell-Pille darunter entscheidet nach DIESER Breite, ob sie einzeilig passt. */}
-        <div className="@container mt-2 flex flex-wrap items-end gap-x-6 gap-y-2">
-          <motion.div
-            initial={reduce ? false : { scale: 0.97 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.05 }}
-            // dir=ltr keeps the number-then-unit order (23 °C) so the unit sits to the
-            // RIGHT of the value even on ar/fa (RTL) — otherwise flex reverses it to the left.
-            dir="ltr"
-            className="flex items-start"
-          >
-            {/* PROPORTIONAL figures here (no tnum): tabular digits pad a thin "1" to a full
-                cell, so "11" left a big gap before the unit while "22" hugged it — the °C/°F
-                looked randomly placed per value. Proportional lets the unit sit right against
-                the real digits for ANY number (11, 22, 100, -5). ms-1 gives it a hair of air. */}
-            <span className={hotCls("text-[5.5rem] font-light leading-[0.85] tracking-tighter text-ink sm:text-[6.5rem]", c.temperature)} style={hotStyle(c.temperature)}>
-              {/* immediate: this is the LCP element — on the server-seeded first paint it must show
-                  the real temperature, not tween up from 0°. It still counts up when the value
-                  CHANGES (anchor → the visitor's city). */}
-              {/* animateChange={false}: the anchor → visitor's-city swap must NOT run the 0.9 s
-                  count-up tween on the LCP element — it churned the biggest text (72 → 70 → 60 in
-                  the filmstrip) and added main-thread work during the late mobile swap. The number
-                  snaps to each value; `immediate` still gives a meaningful SSR value. */}
-              <CountUp value={c.temperature} format={(n) => fmtTemp(n, units, false, tag)} duration={0.9} immediate animateChange={false} />
-            </span>
-            <span className="ms-1 mt-3 text-xl font-medium text-ink-soft">{u}</span>
-          </motion.div>
-
-          <div className="pb-2">
-            <div className="text-xl font-medium text-ink">{conditionLabel(info.kind, code)}</div>
-            <div className="flex items-center gap-2 text-sm text-ink-soft">
-              <span>
-                {t("lbl.feelsLike")} <span className="tnum">{fmtTemp(c.apparentTemperature, units, true, tag)}</span>
+          WAS DABEI WEGFAELLT, und das ist eine Abwaegung, keine Auslassung: die Kacheln
+          trugen je eine eigene VISUALISIERUNG (Kompass fuer die Windrichtung, Ring fuer
+          Feuchte und Bewoelkung, Sparkline fuer den Luftdruckverlauf, Skala fuer die Sicht).
+          Sie sind sorgfaeltig gebaut und sie sind gut. Sie passen aber nicht in eine
+          Glasleiste, deren ganzer Zweck es ist, vier Werte auf einen Blick zu geben, ohne die
+          erste Ansicht zu ueberladen (§1/§3). Die Werte selbst bleiben alle da; nur ihre
+          Bilder nicht. Die Visualisierungen leben in MetricViz weiter und stehen den
+          Fachansichten weiter zur Verfuegung. */}
+      <WeatherHero
+        as="h2"
+        place={[heroCity, placeContext(place)].filter(Boolean).join(", ")}
+        placeContext={[regionIfNotCity(place.admin1, heroCity, code), localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ")}
+        timeLabel={`${dateStr} · ${timeStr} ${t("lbl.local")}`}
+        temperature={fmtTemp(c.temperature, units, false, tag)}
+        temperatureUnit={u}
+        condition={conditionLabel(info.kind, code)}
+        feelsLike={`${t("lbl.feelsLike")} ${fmtTemp(c.apparentTemperature, units, true, tag)}`}
+        high={today ? fmtTemp(today.tempMax, units, true, tag) : undefined}
+        low={today ? fmtTemp(today.tempMin, units, true, tag) : undefined}
+        highLabel={t("chart.high")}
+        lowLabel={t("chart.low")}
+        weatherCode={c.weatherCode}
+        isDay={c.isDay}
+        rawTemperature={c.temperature}
+        windSpeed={c.windSpeed}
+        theme={heroTheme}
+        hero={heroImage}
+        metrics={heroMetrics}
+        photoAlt={heroImage.type === "photo" ? [heroCity, localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ") : ""}
+        creditLabel={(name, provider) => t("img.photoCredit").replace("{name}", name).replace("{provider}", provider)}
+      >
+        {/* Die Sonnen-Restzeit und die Modell-Pille sind Zusaetze der Uebersicht, die die
+            Ortsseite nicht hat — sie stehen im Hero unter den Metriken. */}
+        {(sunNext || confidence !== "unknown") && (
+          <div className="@container flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+            {sunNext && (
+              <span className="inline-flex items-center gap-1.5 opacity-80" suppressHydrationWarning>
+                <sunNext.Icon className="size-3.5 shrink-0" aria-hidden="true" />
+                <span className="tnum">{sunNext.label} · {sunNext.dur}</span>
               </span>
-              {Math.abs(feelsDeltaC) >= 1 && (
-                <span className={`tnum text-xs font-semibold ${feelsDeltaC > 0 ? "text-hot" : "text-cold"}`}>
-                  {feelsDeltaDisp > 0 ? "+" : ""}{fmtNum(feelsDeltaDisp, tag)}°
-                </span>
-              )}
-            </div>
+            )}
             {confidence !== "unknown" && (
-              // Einzeilig war die Pille bis zu 315 px breit (vi; sv 296, de 294), die Zeile auf einem
-              // 360-px-Telefon hat 286 — die Pille brach MITTEN im Ausdruck um ("… · Mittlere" /
-              // "Zuverlässigkeit"). Jetzt:
-              //  - Unter 24rem Zeilenbreite stehen Titel und Stufe untereinander, ohne Trennpunkt;
-              //    die Pille ist dann so breit wie der laengere Teil (vi 206 px).
-              //  - Darueber einzeilig. Bricht sie dort doch um (Textzoom, Mindestschriftgroesse), dann
-              //    am Trennpunkt: Er sitzt im Negativrand der Stufe und wird am Zeilenanfang von
-              //    overflow-x-clip abgeschnitten.
-              //  - rounded-[11px] ist einzeilig eine volle Kapsel (Hoehe ~20 px), zweizeilig ein
-              //    abgerundetes Rechteck statt eines Stadions; der Punkt bleibt auf der ersten Zeile.
+              // Einzeilig war die Pille bis zu 315 px breit (vi; sv 296, de 294), die Zeile auf
+              // einem 360-px-Telefon hat 286 — einzeilig brach sie MITTEN im Ausdruck um
+              // ("… · Mittlere" / "Zuverlässigkeit"). Deshalb: unter 24rem Zeilenbreite stehen
+              // Titel und Stufe untereinander, ohne Trennpunkt; darueber einzeilig, und bricht
+              // sie dort doch, dann am Trennpunkt (der sitzt im Negativrand der Stufe und wird
+              // am Zeilenanfang von overflow-x-clip abgeschnitten).
               <div
-                className={`mt-1.5 inline-flex max-w-full items-start gap-1.5 rounded-[11px] px-2 py-0.5 text-[11px] font-semibold ${confCls}`}
+                className={`inline-flex max-w-full items-start gap-1.5 rounded-[11px] px-2 py-0.5 text-[11px] font-semibold ${confCls}`}
                 title={t("conf.modelAgreement")}
               >
                 <span className="flex h-[1lh] shrink-0 items-center" aria-hidden="true">
@@ -595,34 +586,12 @@ export function CurrentHero() {
                 </span>
               </div>
             )}
-            {today && (
-              <>
-                <div className="mt-1 flex items-center gap-3 text-sm text-ink-soft">
-                  <span className={hotCls("tnum flex items-center gap-1", today.tempMax)} style={hotStyle(today.tempMax)}>
-                    <ArrowUp className="size-3.5 text-hot" />
-                    {fmtTemp(today.tempMax, units, true, tag)}
-                  </span>
-                  <span className="tnum flex items-center gap-1">
-                    <ArrowDown className="size-3.5 text-cold" />
-                    {fmtTemp(today.tempMin, units, true, tag)}
-                  </span>
-                </div>
-                {today.tempMax > today.tempMin && (
-                  <div className="relative mt-1.5 h-1 w-full max-w-[150px] overflow-hidden rounded-full bg-veil" aria-hidden="true">
-                    {/* Static position (was an animated `left` — a NON-composited layout
-                        animation flagged by Lighthouse; #6.1). The dot lands at exactly the
-                        same spot, only the slide-in is dropped. */}
-                    <span
-                      className="absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
-                      style={{ background: BRAND, boxShadow: `0 0 6px ${BRAND}`, left: `${hiLoFrac * 100}%` }}
-                    />
-                  </div>
-                )}
-              </>
-            )}
           </div>
-        </div>
+        )}
+      </WeatherHero>
 
+      <GlassCard strong edge="aurora" className="overflow-hidden" padded={false}>
+        <div className="relative p-5 sm:p-7">
         {/* KEIN 12-Stunden-Temperaturverlauf mehr. Er war eine 40 px hohe Linie ohne Achse,
             ohne Beschriftung und ohne Zahlen — zwei Kurven, die auf der Uebersicht fast immer
             flach nebeneinander lagen, plus eine zweizeilige Legende, um zu erklaeren, welche
@@ -632,53 +601,33 @@ export function CurrentHero() {
             findet, und den geraeumten Platz braucht der Kopfbereich besser fuer das, was ohne
             Erklaerung lesbar ist.) */}
 
-        {/* Auto-fit columns: each tile is at least wide enough for a long metric
-            label (e.g. German "Luftfeuchtigkeit"), so the panel is never narrower
-            than its text — it just packs fewer columns on smaller screens. The
-            label sits on its OWN row (full tile width, not competing with the
-            icon) with compact tracking, and wraps (never clips) as a final
-            safeguard at any width / in any language. */}
+        {/* NUR NOCH, WAS NICHT IM HERO STEHT.
+
+            Wind, Luftfeuchtigkeit, Sichtweite und Luftdruck sind in die Glasleiste des Hero
+            gewandert. Sie hier ein zweites Mal als Kachel zu zeigen waere genau die Dopplung,
+            die dieses Haus schon einmal ausgeraeumt hat — die Tachokarten unter dem Hero
+            zeigten dieselben Werte wie die Kachelreihe darueber, und der Befund dazu steht
+            woertlich in HomeBody: "die Flaeche ist trotzdem zweimal ausgegeben".
+
+            Uebrig bleiben die beiden, die der Hero NICHT traegt: der Taupunkt und die
+            Bewoelkung. Beide behalten ihre eigene Visualisierung, und weil es nur noch zwei
+            sind, braucht es auch kein "Mehr" mehr — es gaebe nichts zu verbergen. */}
         <motion.div
-          className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-6 sm:grid-cols-4 sm:gap-3 [grid-auto-flow:row_dense]"
+          className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3"
           variants={GRID_V}
           initial={reduce ? false : "hidden"}
           animate="show"
         >
-          {/* KLEINE ANSICHTEN: je zwei Metriken in einer Karte. Einzeln gestellt lief der
-              Wind ueber die volle Breite und die Luftfeuchtigkeit darunter fuellte eine halbe
-              Zeile — die andere Haelfte blieb leer, auf einer Seite, die ohnehin zu lang war.
-              Dasselbe galt fuer Taupunkt und Sichtweite, sobald jemand "Mehr" antippte.
-              Gewechselt wird per CSS, nicht per JavaScript: beide Fassungen stehen im HTML,
-              also stimmt schon der erste Anstrich und nichts springt nach der Hydration. */}
-          <PaarKarte links={windChip} rechts={feuchteChip} code={code} reduce={reduce} />
-          {detailsOffen && <PaarKarte links={taupunktChip} rechts={sichtChip} code={code} reduce={reduce} />}
-          {sichtbareChips.map((chip) => (
-            <Kachel
-              key={chip.label}
-              chip={chip}
-              code={code}
-              reduce={reduce}
-              // Was auf dem Telefon in einer Paarkarte steckt, gibt es hier nicht noch einmal;
-              // was `nurGross` traegt, dort ueberhaupt nicht.
-              className={
-                chip === windChip || chip === feuchteChip || chip === taupunktChip || chip === sichtChip || chip.nurGross
-                  ? "max-sm:hidden"
-                  : ""
-              }
-            />
-          ))}
-          {zusatzChip && <Kachel chip={zusatzChip} code={code} reduce={reduce} className="max-sm:hidden" />}
+          {/* Auf dem Telefon beide in EINER Karte (sonst fuellt jede eine halbe Zeile und
+              laesst die andere Haelfte leer), ab `sm` nebeneinander. Gewechselt per CSS, nicht
+              per JavaScript: beide Fassungen stehen im HTML, also stimmt schon der erste
+              Anstrich und nichts springt nach der Hydration. */}
+          <PaarKarte links={taupunktChip} rechts={wolkenChip} code={code} reduce={reduce} />
+          <Kachel chip={taupunktChip} code={code} reduce={reduce} className="max-sm:hidden" />
+          <Kachel chip={wolkenChip} code={code} reduce={reduce} className="max-sm:hidden" />
         </motion.div>
-        {versteckte > 0 || detailsOffen ? (
-          <DisclosureButton
-            open={detailsOffen}
-            onToggle={() => setDetailsOffen((v) => !v)}
-            labelMore={t("nav.more")}
-            labelLess={showLessLabel(code)}
-            className="mt-2.5 self-start"
-          />
-        ) : null}
       </div>
     </GlassCard>
+    </div>
   );
 }

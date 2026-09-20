@@ -52,8 +52,16 @@ export interface WeatherHeroProps {
   /** Vor dem Ortsnamen, z. B. eine Flagge. */
   flag?: ReactNode;
 
-  /** Die Temperatur, fertig formatiert ("16°"). */
+  /** Die Temperatur, fertig formatiert ("16°" oder "16"). */
   temperature: string;
+  /**
+   * Die Einheit als EIGENER, kleinerer Zusatz ("°C").
+   *
+   * Getrennt von der Zahl, weil sie nicht in derselben Groesse stehen soll: 96 px "°C" neben
+   * 96 px "16" liest sich als Teil der Zahl. Wer die Einheit lieber an der Zahl haengen hat
+   * (die Ortsseite tut das, sie schreibt "16°"), laesst das Feld weg.
+   */
+  temperatureUnit?: string;
   /** Lokalisierter Wetterzustand ("Bewölkt"). */
   condition: string;
   /** "Gefühlt 16°" — komplett, inklusive Beschriftung. */
@@ -108,6 +116,7 @@ export function WeatherHero({
   timeLabel,
   flag,
   temperature,
+  temperatureUnit,
   condition,
   feelsLike,
   high,
@@ -139,8 +148,16 @@ export function WeatherHero({
       style={{
         // Der Verlauf steht IM style, nicht als Klasse: er kommt aus einer Datentabelle und
         // Tailwind kann achtzehn Verlaeufe nicht statisch kennen.
-        background: theme.background,
-        // Platzhalterfarbe des Fotos, solange es laedt — kein Aufblitzen von Grau.
+        //
+        // `backgroundImage`, NICHT `background`. Die Kurzform neben `backgroundColor` am
+        // selben Element ist ein Mischmasch aus Kurz- und Langform, und React warnt zu Recht
+        // davor ("mixing shorthand and non-shorthand properties … can lead to styling bugs"):
+        // aendert sich beim Neuzeichnen nur eine der beiden, kann die andere mit
+        // zurueckgesetzt werden. Ein Verlauf IST ein Hintergrundbild, also ist die Langform
+        // hier ohnehin die richtige Angabe.
+        backgroundImage: theme.background,
+        // Platzhalterfarbe des Fotos, solange es laedt — sie liegt UNTER dem Verlauf und
+        // traegt nur, wo er durchscheint.
         backgroundColor: hero.dominantColor || undefined,
       }}
     >
@@ -192,7 +209,12 @@ export function WeatherHero({
           </div>
           {timeLabel && (
             <p
-              className="shrink-0 text-right text-[13px] leading-tight max-[359px]:text-left sm:text-sm"
+              // KEIN `shrink-0` mehr. Mit einer langen Zeitangabe ("Sonntag, 20. September ·
+              // 22:04 Ortszeit") nahm sie sich ihre volle Breite und schob dem Ortsnamen den
+              // Rest zu — gemessen am 20.09.2026 auf der Uebersicht bei 390 px, wo "Marburg"
+              // und die Zeit einander ueberlappten. Jetzt darf sie schrumpfen und umbrechen,
+              // und sie nimmt hoechstens 45 % der Zeile: der Ort ist die wichtigere Angabe.
+              className="max-w-[45%] shrink text-right text-[13px] leading-tight max-[359px]:max-w-full max-[359px]:text-left sm:text-sm"
               style={{ color: surface.secondaryText }}
               suppressHydrationWarning
             >
@@ -209,8 +231,16 @@ export function WeatherHero({
               // Breite nicht mehr. `max-[359px]` faengt genau die Klasse Geraete ab, die §25
               // meint, ohne die uebrigen kleiner zu machen.
               className="tnum text-[76px] font-light leading-[0.9] tracking-tight max-[359px]:text-[64px] sm:text-[88px] lg:text-[84px] xl:text-[96px]"
+              dir="ltr"
             >
               {temperature}
+              {temperatureUnit && (
+                // `dir="ltr"` am Kasten: sonst dreht Flex die Reihenfolge auf ar/fa um und die
+                // Einheit stuende LINKS von der Zahl.
+                <span className="ms-1 align-top text-xl font-medium" style={{ color: surface.secondaryText }}>
+                  {temperatureUnit}
+                </span>
+              )}
             </div>
             <div className="mt-2 text-[19px] font-medium leading-tight sm:text-[22px]">{condition}</div>
             {feelsLike && (

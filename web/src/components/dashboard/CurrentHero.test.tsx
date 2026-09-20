@@ -123,67 +123,48 @@ describe("CurrentHero", () => {
     expect(screen.getAllByText("Partly cloudy").length).toBeGreaterThan(0);
   });
 
-  it("leads with wind, humidity and 'Feels like' — the rest waits behind a click", () => {
-    // The hero used to open with six tiles plus a full-width UV row. Wind and humidity answer
-    // the question someone arrives with; dew point, pressure and cloud cover answer one they
-    // rarely ask — and the condition word above ("Partly cloudy") already tells the cloud
-    // story. They are collapsed, not deleted.
+  it("fuehrt mit den vier Werten, die man beim Oeffnen sucht — je genau EINMAL", () => {
+    // Die Kachelreihe von frueher ist die Glasleiste des Hero geworden. Vier Werte, jeder
+    // einmal: Wind, Feuchte, Sicht, Luftdruck. "Je einmal" ist hier die eigentliche Probe —
+    // die Leiste hat KEINE zwei Fassungen fuer schmal und breit (sie ist 2x2 bzw. 1x4 aus
+    // demselben Markup), und eine Dopplung waere genau das, was der Umbau ausraeumen sollte.
     renderHero();
-    // Twice each: once in the single card that small views get, once as the tile that large
-    // views get. Only one of the two is ever displayed — see the layout test below.
-    expect(screen.getAllByText("Wind")).toHaveLength(2);
-    expect(screen.getAllByText("Humidity")).toHaveLength(2);
-    // "Feels like" shares its parent <div> with the temperature value, so the
-    // text is split across nodes — match the leading substring.
+    for (const wert of ["Wind", "Humidity", "Visibility", "Pressure"]) {
+      expect(screen.getAllByText(wert), wert).toHaveLength(1);
+    }
+    // "Feels like" teilt sich seinen <div> mit dem Wert — deshalb ueber den Anfang gematcht.
     expect(screen.getByText(/Feels like/)).toBeInTheDocument();
-    expect(screen.queryByText("Pressure")).toBeNull();
-    expect(screen.queryByText("Dew pt")).toBeNull();
-    expect(screen.queryByText("Cloud")).toBeNull();
-    // Visibility is the exception: on large views wind + humidity leave one grid column
-    // empty, and it fills it. Exactly once — it must not also sit in the small-view card.
-    expect(screen.getAllByText("Visibility")).toHaveLength(1);
+  });
+
+  it("die zweitrangigen Werte stehen unter dem Hero — ohne Klick, aber auch ohne Gedraenge", () => {
+    // Frueher lagen sie hinter "Mehr". Das war richtig, solange sieben Kacheln um dieselbe
+    // Flaeche stritten; jetzt sind es zwei, und ein Aufklapper, der zwei Kacheln verbirgt,
+    // ist mehr Bedienung als Ersparnis. Wichtig bleibt: sie sind DA.
+    renderHero();
+    expect(screen.getAllByText("Dew pt").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Cloud").length).toBeGreaterThan(0);
+    // Und es gibt nichts mehr zu klappen.
+    expect(screen.queryByRole("button", { expanded: false })).toBeNull();
+    expect(screen.queryByRole("button", { expanded: true })).toBeNull();
   });
 
   it("keeps the two layouts from ever showing at once", () => {
-    // Wind and humidity exist twice in the document: merged into ONE card for small views,
-    // and as two separate tiles for large ones. jsdom applies no media queries, so what keeps
-    // them apart is the pair of classes — and nothing else. If one of them were dropped, both
-    // layouts would render on top of each other on a real screen.
+    // Taupunkt und Bewoelkung stehen zweimal im Dokument: zu EINER Karte verschmolzen fuer
+    // schmale Ansichten, als zwei getrennte Kacheln fuer breite. jsdom wertet keine
+    // Medienabfragen aus — was die beiden auseinanderhaelt, ist allein dieses Klassenpaar.
+    // Faellt eine der beiden Klassen weg, liegen auf einem echten Schirm beide Fassungen
+    // uebereinander.
     renderHero();
-    const [imKlein, alsKachel] = screen.getAllByText("Wind");
-    expect(imKlein.closest("div.col-span-2")).toHaveClass("sm:hidden");
-    expect(alsKachel.closest("div.rounded-2xl")).toHaveClass("max-sm:hidden");
-    // Und die Fuellkachel gehoert nur den grossen Ansichten.
-    expect(screen.getByText("Visibility").closest("div.rounded-2xl")).toHaveClass("max-sm:hidden");
-  });
-
-  it("holds the second pair to the same rule", () => {
-    // Taupunkt und Sichtweite bekommen dieselbe Behandlung, sobald die Details offen sind.
-    // Ohne die zweite Probe koennte das Paar unbemerkt beide Fassungen gleichzeitig zeigen.
-    renderHero();
-    fireEvent.click(screen.getByRole("button", { expanded: false }));
     const [imKlein, alsKachel] = screen.getAllByText("Dew pt");
     expect(imKlein.closest("div.col-span-2")).toHaveClass("sm:hidden");
     expect(alsKachel.closest("div.rounded-2xl")).toHaveClass("max-sm:hidden");
   });
 
-  it("hands the secondary metrics back on demand, and says so to a screen reader", () => {
-    // A disclosure that hides data has to be reachable and announce its state, or the values
-    // are simply gone for anyone not using a mouse.
+  it("holds the second of the pair to the same rule", () => {
     renderHero();
-    const knopf = screen.getByRole("button", { expanded: false });
-    fireEvent.click(knopf);
-    // Dew point und Sichtweite sind das ZWEITE Paar: auf kleinen Ansichten eine gemeinsame
-    // Karte, auf grossen zwei Kacheln — also zweimal im Dokument, wie Wind und Feuchte.
-    expect(screen.getAllByText("Dew pt")).toHaveLength(2);
-    expect(screen.getAllByText("Visibility")).toHaveLength(2);
-    // Der Luftdruck hat keinen Partner (er ist zwei Spalten breit) und steht genau einmal da.
-    expect(screen.getAllByText("Pressure")).toHaveLength(1);
-    // Cloud cover comes back on large views only: in a phone-width tile its own value was
-    // clipped to "100…", and the condition word above the grid already says "Overcast".
-    expect(screen.getByText("Cloud").closest("div.rounded-2xl")).toHaveClass("max-sm:hidden");
-    expect(screen.getByText("Pressure").closest("div.rounded-2xl")).not.toHaveClass("max-sm:hidden");
-    expect(screen.getByRole("button", { expanded: true })).toBeInTheDocument();
+    const [imKlein, alsKachel] = screen.getAllByText("Cloud");
+    expect(imKlein.closest("div.col-span-2")).toHaveClass("sm:hidden");
+    expect(alsKachel.closest("div.rounded-2xl")).toHaveClass("max-sm:hidden");
   });
 
   it("exposes the animated weather icon as an accessible image with a label", () => {
@@ -196,7 +177,10 @@ describe("CurrentHero", () => {
     renderHero();
     // fixture: wind 14.2 < gusts 28.6 → the Wind chip gains a "gusts …" sub-line,
     // and nothing in the grid renders the unavailable dash (visibility 24 km, uv 4…).
-    expect(screen.getAllByText(/gusts/i)).toHaveLength(2); // beide Fassungen, siehe oben
+    // Der Wind steht jetzt EINMAL da (in der Glasleiste des Hero), und die Boe ist seine
+    // Nebenzeile. Beim Umbau war sie zwischenzeitlich ganz verschwunden — eine Windangabe
+    // ohne Boe ist bei Sturm die halbe Auskunft.
+    expect(screen.getAllByText(/gusts/i)).toHaveLength(1);
     expect(screen.queryByText("—")).toBeNull();
   });
 
@@ -322,7 +306,9 @@ describe("CurrentHero · Modell-Pille", () => {
     expect(text).toHaveClass("flex-wrap", "overflow-x-clip");
     expect(stufe).toHaveClass("-ms-[0.9em]");
     // Gemessen wird die Zeile des Heros — die Spalte der Pille ist so breit wie ihr Inhalt.
-    expect(pille.closest('[class~="@container"]')).toHaveClass("flex-wrap", "items-end");
+    // Der Container ist die ZEILE, nicht die Pille selbst: die Abfrage muss die verfuegbare
+    // Breite messen, nicht die eigene Inhaltsbreite (das waere zirkulaer).
+    expect(pille.closest('[class~="@container"]')).toHaveClass("flex-wrap");
     expect(pille).toHaveClass("max-w-full", "items-start");
   });
 

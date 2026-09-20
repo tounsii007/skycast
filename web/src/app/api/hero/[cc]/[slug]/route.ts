@@ -1,0 +1,71 @@
+// DIE HERO-AUFLOESUNG ALS JSON — fuer die Flaechen, die ihren Ort erst im Browser kennen.
+//
+// Die Ortsseite braucht diese Route nicht: dort steht der Ort in der URL, und `CityWeather`
+// loest ihn serverseitig auf. Die UEBERSICHT dagegen zeigt den Ort des Besuchers, und den
+// kennt erst der Client — nach der Geolokalisierung oder nach einer Suche. Sie holt sich die
+// Auflösung also hier.
+//
+// Was hier NICHT passiert, ist eine Anbietersuche. Diese Route liest dieselbe Ablage wie der
+// Server und antwortet in Millisekunden; kennt sie den Ort noch nicht, stoesst sie die Suche
+// im Hintergrund an und antwortet "Wetterverlauf". Ein Besucher wartet nie auf Pexels (§8/§36).
+//
+// KEINE Bildadresse eines Dritten in der Antwort. `HeroResolution.src` zeigt immer auf den
+// eigenen Bildproxy — der Browser erfaehrt gar nicht, wo das Foto herkommt (§48). Die
+// Quellenangabe nennt Fotograf und Dienst, denn die MUSS sichtbar sein (§10); das ist ein
+// Name und ein Link, keine Anfrage an einen Dritten.
+import { withApiCounter } from "@/lib/api-stats";
+import { resolveLocationHero } from "@/lib/images/resolver";
+import type { PlaceHint } from "@/lib/images/types";
+
+/**
+ * Kurz zwischenspeichern, nicht lang.
+ *
+ * Die Antwort aendert sich genau einmal: wenn die Hintergrundsuche fuer diesen Ort fertig ist.
+ * Fuenf Minuten heisst, dass ein Besucher, der einen noch unbekannten Ort als erster oeffnet,
+ * das Foto beim naechsten Besuch sieht statt erst in einem halben Tag — und dass die Route
+ * trotzdem nicht bei jedem Seitenwechsel neu gerechnet wird.
+ */
+const CACHE = "public, max-age=60, s-maxage=300, stale-while-revalidate=3600";
+
+const HINTS = new Set<PlaceHint>(["beach", "coast", "mountain", "ski", "island", "desert", "lake"]);
+
+function clean(raw: string | null, max: number): string {
+  return (raw ?? "").trim().slice(0, max);
+}
+
+async function __GET(req: Request, ctx: { params: Promise<{ cc: string; slug: string }> }): Promise<Response> {
+  const { cc, slug } = await ctx.params;
+  const a = decodeURIComponent(cc ?? "").trim().toLowerCase();
+  const b = decodeURIComponent(slug ?? "").trim().toLowerCase();
+  // Dieselbe enge Pruefung wie im Bildproxy: ein Laendercode sind zwei Buchstaben, ein Slug
+  // ist das, was auch die URL der Seite traegt.
+  if (!/^[a-z]{2}$/.test(a) || !/^[a-z0-9-]{1,120}$/.test(b)) {
+    return Response.json({ type: "weather-fallback" }, { status: 400, headers: { "cache-control": "no-store" } });
+  }
+
+  const url = new URL(req.url);
+  const lat = Number(url.searchParams.get("lat"));
+  const lon = Number(url.searchParams.get("lon"));
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+    // Ohne Koordinaten kann die Geosuche nicht laufen. Das ist kein Fehler — es heisst nur,
+    // dass fuer einen noch unbekannten Ort nichts gefunden werden kann.
+    return Response.json({ type: "weather-fallback" }, { headers: { "cache-control": CACHE } });
+  }
+
+  const hintRaw = clean(url.searchParams.get("hint"), 12) as PlaceHint;
+  const hero = await resolveLocationHero({
+    placeKey: `${a}:${b}`,
+    name: clean(url.searchParams.get("name"), 120) || b,
+    country: clean(url.searchParams.get("country"), 80),
+    countryCode: a.toUpperCase(),
+    region: clean(url.searchParams.get("region"), 80) || undefined,
+    lat,
+    lon,
+    population: Number(url.searchParams.get("pop")) || undefined,
+    hint: HINTS.has(hintRaw) ? hintRaw : undefined,
+  });
+
+  return Response.json(hero, { headers: { "cache-control": CACHE } });
+}
+
+export const GET = withApiCounter("hero", "GET", __GET);
