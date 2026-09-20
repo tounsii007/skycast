@@ -1775,7 +1775,7 @@ export const EXTRA: Record<string, Dict> = {
     "aria.outlookMap": "Carte des températures",
     "aria.windFrom": "Vent de",
     "act.close": "Fermer",
-    "img.photoCredit": "Photo : {name} · {provider}",
+    "img.photoCredit": "Photo\u00a0: {name} · {provider}",
     "home.exploreTitle": "Explorez la météo mondiale",
     "home.everything": "Tout ce que couvre Weathervio",
     "nav.mountains": "Météo montagne",

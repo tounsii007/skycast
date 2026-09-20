@@ -21,6 +21,8 @@ import { pickBest } from "./scoring";
 
 const API = "https://api.pexels.com/v1/search";
 const TIMEOUT_MS = 6000;
+/** Wie lange eine Suchantwort gilt. Siehe die Begruendung am fetch. */
+const SEARCH_REVALIDATE_S = 3600;
 /** Wie viele Treffer je Begriff bewertet werden. 15 ist der Anbieter-Standard und reicht:
  *  wenn unter fuenfzehn Treffern kein brauchbarer ist, ist der Begriff falsch, nicht die Menge. */
 const PER_PAGE = 15;
@@ -88,7 +90,13 @@ async function searchOnce(query: string): Promise<{ candidates: ImageCandidate[]
       // Der Next-fetch-Cache darf hier NICHT greifen: die Antwort wird ohnehin dauerhaft in
       // der eigenen Ablage gespeichert, und ein zweiter Zwischenspeicher ueber einem Ergebnis,
       // das einmal im Jahr abgefragt wird, bringt nichts als Speicher.
-      cache: "no-store",
+      // NICHT `cache: "no-store"`. Dieser Aufruf startet zwar im Hintergrund, aber er startet
+      // INNERHALB des Renderdurchlaufs der Ortsseite — und ein no-store-fetch in diesem
+      // Zusammenhang nimmt die ganze Route aus der ISR heraus. Genau das haelt
+      // lib/api/render-path-caching.test.ts fest. Eine Stunde Gueltigkeit ist hier ohnehin
+      // richtig: dieselbe Suche liefert in dieser Zeit dasselbe Ergebnis, und ein gecachter
+      // Fehlschlag kostet nichts, weil der Rueckzug ebenfalls eine Stunde laeuft.
+      next: { revalidate: SEARCH_REVALIDATE_S },
     });
     if (!res.ok) {
       await noteFailure("pexels", res.status);

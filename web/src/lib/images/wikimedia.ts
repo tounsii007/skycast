@@ -25,6 +25,8 @@ import { pickBest } from "./scoring";
 
 const API = "https://commons.wikimedia.org/w/api.php";
 const TIMEOUT_MS = 6000;
+/** Wie lange eine Suchantwort gilt. Siehe die Begruendung am fetch. */
+const SEARCH_REVALIDATE_S = 3600;
 
 /** Format: <Name>/<Version> (<Kontakt>). Siehe Docblock. */
 const COMMONS_UA = "WeathervioBot/1.0 (https://weathervio.com/contact; info@weathervio.com)";
@@ -137,7 +139,13 @@ async function geoSearch(req: ImageRequest, radius: number): Promise<{ candidate
     const res = await fetch(`${API}?${params}`, {
       headers: { "user-agent": COMMONS_UA, accept: "application/json" },
       signal: ctl.signal,
-      cache: "no-store",
+      // NICHT `cache: "no-store"`. Dieser Aufruf startet zwar im Hintergrund, aber er startet
+      // INNERHALB des Renderdurchlaufs der Ortsseite — und ein no-store-fetch in diesem
+      // Zusammenhang nimmt die ganze Route aus der ISR heraus. Genau das haelt
+      // lib/api/render-path-caching.test.ts fest. Eine Stunde Gueltigkeit ist hier ohnehin
+      // richtig: dieselbe Suche liefert in dieser Zeit dasselbe Ergebnis, und ein gecachter
+      // Fehlschlag kostet nichts, weil der Rueckzug ebenfalls eine Stunde laeuft.
+      next: { revalidate: SEARCH_REVALIDATE_S },
     });
     if (!res.ok) {
       await noteFailure("wikimedia", res.status);
