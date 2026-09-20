@@ -12,7 +12,7 @@ import { useLocation } from "@/lib/location-context";
 import { tint } from "@/lib/colors";
 import { SummaryChevron } from "@/components/ui/summary";
 import { dtf } from "@/lib/intl-cache";
-import { compass, fmtNum, fmtSpeed, fmtTemp, speedUnit } from "@/lib/units";
+import { compass, fmtNum, fmtPercent, fmtSpeed, fmtTemp, speedUnit } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition, weatherKind, kindAccent } from "@/lib/weather-codes";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
@@ -92,7 +92,7 @@ export function EventDaysGrid({ days, sessions }: { days: FestDay[]; sessions?: 
                 <dl className="mt-0.5 grid grid-cols-2 gap-x-2 gap-y-1 text-[11px] text-ink-soft">
                   <div className="flex items-center gap-1" title={t("okt.metricRain")}>
                     <Droplets className="size-3.5 text-brand" aria-hidden="true" />
-                    <span className="tnum">{d.rainProb != null ? `${fmtNum(round(d.rainProb), tag)}%` : "—"}</span>
+                    <span className="tnum">{d.rainProb != null ? fmtPercent(round(d.rainProb), tag) : "—"}</span>
                   </div>
                   <div className="flex items-center gap-1" title={t("okt.metricWind")}>
                     <Wind className="size-3.5 text-brand" aria-hidden="true" />
@@ -100,7 +100,7 @@ export function EventDaysGrid({ days, sessions }: { days: FestDay[]; sessions?: 
                   </div>
                   <div className="flex items-center gap-1" title={t("okt.metricClouds")}>
                     <Cloud className="size-3.5 text-brand" aria-hidden="true" />
-                    <span className="tnum">{d.cloudCover != null ? `${fmtNum(round(d.cloudCover), tag)}%` : "—"}</span>
+                    <span className="tnum">{d.cloudCover != null ? fmtPercent(round(d.cloudCover), tag) : "—"}</span>
                   </div>
                   <div className="flex items-center gap-1" title={t("okt.metricRainMm")}>
                     <span className="text-brand" aria-hidden="true">≈</span>

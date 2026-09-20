@@ -27,7 +27,7 @@ import {
 import { getProfessional, BAND, type ProInsights } from "@/lib/professional";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { compass, fmtClock, fmtNum, fmtSpeed, fmtTemp, tempColor, tempInk, toDistance, unitsFor } from "@/lib/units";
+import { compass, fmtClock, fmtNum, fmtPercent, fmtSpeed, fmtTemp, tempColor, tempInk, toDistance, unitsFor } from "@/lib/units";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { CardEdge, type CardEdgeVariant } from "@/components/ui/CardEdge";
 import { Gauge } from "@/components/ui/Gauge";
@@ -550,7 +550,7 @@ export function ProBoard() {
               max={100}
               color={garden.soilMoistureColor}
               size={104}
-              label={garden.soilAvailable ? `${fmtNum(garden.soilMoisture, tag)}%` : "—"}
+              label={garden.soilAvailable ? fmtPercent(garden.soilMoisture, tag) : "—"}
               sublabel={garden.soilAvailable ? t(garden.soilMoistureBandKey) : t("pro.garden.soilMoisture")}
               name={t("pro.garden.soilMoisture")}
             />
@@ -573,7 +573,7 @@ export function ProBoard() {
             </div>
           </div>
           {garden.soilAvailable && (
-            <Sparkline values={garden.soilMoistureSeries.length ? garden.soilMoistureSeries : [0, 0]} color={garden.soilMoistureColor} height={40} interactive ariaLabel={t("pro.garden.soilMoisture")} times={hourLabels} zeroBaseline band={{ from: 15, to: 35, color: BAND.good }} className="mt-3" formatValue={(n) => `${fmtNum(Math.round(n), tag)}%`} />
+            <Sparkline values={garden.soilMoistureSeries.length ? garden.soilMoistureSeries : [0, 0]} color={garden.soilMoistureColor} height={40} interactive ariaLabel={t("pro.garden.soilMoisture")} times={hourLabels} zeroBaseline band={{ from: 15, to: 35, color: BAND.good }} className="mt-3" formatValue={(n) => fmtPercent(Math.round(n), tag)} />
           )}
         </GlassCard>
       </motion.div>
@@ -678,7 +678,7 @@ export function ProBoard() {
             times={outlookLabels}
             height={48}
             className="mt-3"
-            formatValue={(v) => `${fmtNum(Math.round(v), tag)}%`}
+            formatValue={(v) => fmtPercent(Math.round(v), tag)}
             tickEvery={6}
             tickLabel={(i) => outlookLabels[i] ?? ""}
             ariaLabel={t("chart.precip")}

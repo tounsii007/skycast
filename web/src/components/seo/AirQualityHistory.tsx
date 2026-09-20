@@ -18,7 +18,7 @@ import { AnimatedBars, type BarDatum } from "@/components/seo/AnimatedBars";
 import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
 import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
 import { HoverTip } from "@/components/ui/chart-tooltip";
-import { aqiBand, fmtNum } from "@/lib/units";
+import { aqiBand, fmtNum, fmtPercent } from "@/lib/units";
 import { pollutantLevel, AQ_COLORS } from "@/lib/seo/fact-levels";
 import { ACCENTS, tint } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
@@ -114,7 +114,7 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
         dir: aht(lang, `trend${trendDirKey(h.trend.direction)}`),
         change: fmtNum(round1(Math.abs(h.trend.totalChange)), bcp),
         span: (h.lastYear ?? 0) - (h.firstYear ?? 0),
-        pct: `${h.trend.pctChange > 0 ? "+" : ""}${fmtNum(round(h.trend.pctChange), bcp)}%`,
+        pct: `${h.trend.pctChange > 0 ? "+" : ""}${fmtPercent(round(h.trend.pctChange), bcp)}`,
       })
     : null;
 

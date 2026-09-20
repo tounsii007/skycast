@@ -26,7 +26,7 @@ import { legendAriaLabel } from "@/lib/legend";
 import { localizedCondition, weatherKind } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { prunePillOverlaps } from "@/lib/pill-overlap";
-import { fmtNum, fmtSpeed, fmtTemp, fmtUnixClock, speedUnit } from "@/lib/units";
+import { fmtNum, fmtPercent, fmtSpeed, fmtTemp, fmtUnixClock, speedUnit } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { tempLegendStops } from "@/lib/outlook-layers";
 import type { City } from "@/lib/world-cities";
@@ -1236,7 +1236,7 @@ export function WeatherMap() {
               </div>
               <div className="mt-2.5 grid grid-cols-2 gap-1.5">
                 <PointMetric label={t("lbl.feelsLike")} value={fmtTemp(inspect.brief.apparentTemperature, units, true, tag)} />
-                <PointMetric label={t("m.humidity")} value={`${fmtNum(Math.round(inspect.brief.humidity), tag)}%`} />
+                <PointMetric label={t("m.humidity")} value={fmtPercent(Math.round(inspect.brief.humidity), tag)} />
                 <PointMetric label={t("m.wind")} value={`${fmtSpeed(inspect.brief.windSpeed, units, tag)} ${spd}`} />
                 <PointMetric label="UV" value={fmtNum(Math.round(inspect.brief.uvIndexMax), tag)} />
               </div>

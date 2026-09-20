@@ -18,7 +18,7 @@ import { localePath } from "@/lib/seo-url";
 import { useLocation } from "@/lib/location-context";
 import { Tip } from "@/components/ui/chart-tooltip";
 import { dtf } from "@/lib/intl-cache";
-import { compass, fmtNum, fmtSpeed, fmtTemp, speedUnit } from "@/lib/units";
+import { compass, fmtNum, fmtPercent, fmtSpeed, fmtTemp, speedUnit } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -266,7 +266,7 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
           <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {([
               [t("ev.today"), `${fmtTemp(live.tempMin, units, false, tag)}–${fmtTemp(live.tempMax, units, true, tag)}`],
-              [t("ev.rainChance"), `${fmtNum(round(live.precipProb), tag)}%`],
+              [t("ev.rainChance"), fmtPercent(round(live.precipProb), tag)],
               [t("ev.wind"), `${fmtSpeed(live.windSpeed, units, tag)} ${speedUnit(units, tag)} ${compass(live.windDir, code)}`],
               [t("ev.uvIndex"), `${fmtNum(round(live.uv), tag)}`],
             ] as const).map(([k, v]) => (
@@ -312,7 +312,7 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
             {([
               [Sun, t("okt.avgHigh"), avgMax != null ? fmtTemp(avgMax, units, true, tag) : "—"],
               [Moon, t("okt.avgLow"), avgMin != null ? fmtTemp(avgMin, units, true, tag) : "—"],
-              [Droplets, t("okt.rainChance"), avgRainProb != null ? `${fmtNum(round(avgRainProb), tag)}%` : "—"],
+              [Droplets, t("okt.rainChance"), avgRainProb != null ? fmtPercent(round(avgRainProb), tag) : "—"],
               [Wind, t("okt.avgWind"), avgWind != null ? `${fmtSpeed(avgWind, units, tag)} ${speedUnit(units, tag)}` : "—"],
             ] as const).map(([Icon, k, v]) => (
               <div key={k} className="inset-surface rounded-2xl px-3 py-2.5">
@@ -326,7 +326,7 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
               <CalendarCheck className="size-4 text-brand" aria-hidden="true" />
               <span className="text-sm font-semibold text-brand">{t("okt.bestDay")}</span>
               <span className="text-sm text-ink">{bestDayLabel}</span>
-              <span className="tnum text-sm text-ink-soft">· {bestDay.tempMax != null ? fmtTemp(bestDay.tempMax, units, true, tag) : "—"}{bestDay.rainProb != null ? ` · ${fmtNum(round(bestDay.rainProb), tag)}% ${t("okt.rainChance")}` : ""}</span>
+              <span className="tnum text-sm text-ink-soft">· {bestDay.tempMax != null ? fmtTemp(bestDay.tempMax, units, true, tag) : "—"}{bestDay.rainProb != null ? ` · ${fmtPercent(round(bestDay.rainProb), tag)} ${t("okt.rainChance")}` : ""}</span>
             </div>
           )}
         </motion.section>
@@ -386,7 +386,7 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
                     <div className="text-xs font-semibold text-ink">{lbl}</div>
                     <div className="mt-1.5 flex items-center gap-4 text-sm">
                       <Tip label={t("okt.avgHigh")} className="items-center gap-1.5 text-ink-soft"><Thermometer className="size-4 text-hot" aria-hidden="true" />{s.hi != null ? fmtTemp(s.hi, units, true, tag) : "—"}</Tip>
-                      <Tip label={t("okt.rainChance")} className="items-center gap-1.5 text-ink-soft"><Droplets className="size-4 text-brand" aria-hidden="true" />{s.rain != null ? `${fmtNum(round(s.rain), tag)}%` : "—"}</Tip>
+                      <Tip label={t("okt.rainChance")} className="items-center gap-1.5 text-ink-soft"><Droplets className="size-4 text-brand" aria-hidden="true" />{s.rain != null ? fmtPercent(round(s.rain), tag) : "—"}</Tip>
                     </div>
                   </div>
                 ))}

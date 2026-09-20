@@ -12,7 +12,7 @@ import { useLocale } from "@/lib/i18n";
 import { localizedCity, localizedCountry, regionIfNotCity, canonicalCityName, placeContext } from "@/lib/place-i18n";
 import { confidenceFromSpread, confidenceLabelKey } from "@/lib/forecast-confidence";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
-import { clockMinutes, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, minutesOfDayInZone, speedUnit, toDistance } from "@/lib/units";
+import { clockMinutes, compass, dewPoint, fmtNum, fmtPercent, fmtSpeed, fmtTemp, minutesOfDayInZone, speedUnit, toDistance } from "@/lib/units";
 import { factLevel, factDescriptor, type FactLevel, type FactDescriptorKey } from "@/lib/seo/fact-levels";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { CountUp } from "@/components/ui/CountUp";
@@ -392,7 +392,7 @@ export function CurrentHero() {
   // Wind und Luftfeuchtigkeit stehen benannt da, weil auf kleinen Ansichten EINE Kachel
   // beide traegt — dort ist die Reihenfolge im Raster nicht das, was sie zusammenhaelt.
   const windChip: Chip = { icon: Wind, label: t("m.wind"), value: `${fmtSpeed(c.windSpeed, units, tag)} ${spd}`, accent: METRIC.wind, subs: windSubs, level: factLevel("wind", c.windSpeed), desc: "wind", viz: "compass", dir: c.windDirection, wide: true };
-  const feuchteChip: Chip = { icon: Droplets, label: t("m.humidity"), value: `${fmtNum(c.humidity, tag)}%`, accent: METRIC.humidity, level: factLevel("humidity", c.humidity), desc: "humidity", viz: "ring", ringVal: c.humidity };
+  const feuchteChip: Chip = { icon: Droplets, label: t("m.humidity"), value: fmtPercent(c.humidity, tag), accent: METRIC.humidity, level: factLevel("humidity", c.humidity), desc: "humidity", viz: "ring", ringVal: c.humidity };
   // Das zweite Paar. Beide sind zweitrangig, stehen also erst hinter "Mehr" — und auf kleinen
   // Ansichten dann gemeinsam in einer Karte statt als zwei halbe.
   const taupunktChip: Chip = { icon: Droplet, label: t("m.dewPt"), value: fmtTemp(dew, units, true, tag), accent: METRIC.dew, level: factLevel("temp", dew), desc: "dew", sekundaer: true };
@@ -422,7 +422,7 @@ export function CurrentHero() {
     // Verloren geht dabei nichts — der Wetterzustand ueber dem Raster sagt "Bedeckt", und das
     // ist dieselbe Auskunft in Worten. Auf grossen Ansichten bleibt sie hinter "Mehr" stehen,
     // dort ist die Kachel breit genug.
-    { icon: Cloud, label: t("m.cloud"), value: `${fmtNum(c.cloudCover, tag)}%`, accent: METRIC.cloud, level: factLevel("cloud", c.cloudCover), desc: "cloud", viz: "ring", ringVal: c.cloudCover, sekundaer: true, nurGross: true, stillesBand: true },
+    { icon: Cloud, label: t("m.cloud"), value: fmtPercent(c.cloudCover, tag), accent: METRIC.cloud, level: factLevel("cloud", c.cloudCover), desc: "cloud", viz: "ring", ringVal: c.cloudCover, sekundaer: true, nurGross: true, stillesBand: true },
     // KEINE UV-Kachel mehr. Sie war die breiteste des Rasters — eigene Zeile, Farbverlaufs-
     // skala, Band-Pille und Schutzhinweis — und stand an den meisten Tagen fuer einen Wert,
     // der nichts verlangt: am 04.09.2026 zeigte /de "UV-INDEX 1 · Niedrig · Geringes Risiko

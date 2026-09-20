@@ -179,3 +179,15 @@ describe("the whole-country news leads", () => {
     // Loading bundesland-news pulls in the whole-country tables for 34 languages.
   }, 120_000);
 });
+
+describe("the continent labels the hubs group by", () => {
+  it("treats the plural New World as plural", () => {
+    // The ski and beach sub-hubs label that continent "Amériques"; "en Amériques" is not French.
+    expect(frInterpolate("Stations de ski en {region}", { region: "Amériques" })).toBe("Stations de ski aux Amériques");
+    expect(frInterpolate("Meilleures plages de {region}", { region: "Amériques" })).toBe("Meilleures plages des Amériques");
+    expect(frInterpolate("Stations de ski en {region}", { region: "Europe" })).toBe("Stations de ski en Europe");
+    expect(frInterpolate("Stations de ski en {region}", { region: "Océanie" })).toBe("Stations de ski en Océanie");
+    // A region the table does not know is left exactly as the template wrote it.
+    expect(frInterpolate("Stations de ski en {region}", { region: "Haute-Savoie" })).toBe("Stations de ski en Haute-Savoie");
+  });
+});

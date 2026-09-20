@@ -219,9 +219,9 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
     { icon: ThermometerSun, label: t("cmp.feelsLike"), a: tmp(a.apparent), b: tmp(b.apparent), better: "none", aHot: a.apparent >= 33, bHot: b.apparent >= 33, va: a.apparent, vb: b.apparent, lo: -15, hi: 45, color: METRIC.temp },
     { icon: Thermometer, label: t("cmp.highLow"), a: `${tmp(a.tempMax)} / ${tmp(a.tempMin)}`, b: `${tmp(b.tempMax)} / ${tmp(b.tempMin)}`, better: "none", aHot: a.tempMax >= 33, bHot: b.tempMax >= 33, va: a.tempMax, vb: b.tempMax, lo: -15, hi: 45, color: METRIC.temp },
     { icon: CloudSun, label: t("cmp.condition"), a: localizedCondition(a.code, code), b: localizedCondition(b.code, code), better: "none" },
-    { icon: Umbrella, label: t("cmp.rain"), a: `${fmtNum(round(a.precip), tag)}%`, b: `${fmtNum(round(b.precip), tag)}%`, better: cmp(a.precip, b.precip), va: a.precip, vb: b.precip, lo: 0, hi: 100, color: METRIC.precip },
+    { icon: Umbrella, label: t("cmp.rain"), a: fmtPercent(round(a.precip), tag), b: fmtPercent(round(b.precip), tag), better: cmp(a.precip, b.precip), va: a.precip, vb: b.precip, lo: 0, hi: 100, color: METRIC.precip },
     { icon: Wind, label: t("m.wind"), a: `${fmtSpeed(a.wind, units, tag)} ${spd}`, b: `${fmtSpeed(b.wind, units, tag)} ${spd}`, better: cmp(a.wind, b.wind), va: a.wind, vb: b.wind, lo: 0, hi: 50, color: METRIC.wind },
-    { icon: Droplets, label: t("m.humidity"), a: `${fmtNum(round(a.humidity), tag)}%`, b: `${fmtNum(round(b.humidity), tag)}%`, better: "none", va: a.humidity, vb: b.humidity, lo: 0, hi: 100, color: METRIC.humidity },
+    { icon: Droplets, label: t("m.humidity"), a: fmtPercent(round(a.humidity), tag), b: fmtPercent(round(b.humidity), tag), better: "none", va: a.humidity, vb: b.humidity, lo: 0, hi: 100, color: METRIC.humidity },
     { icon: SunMedium, label: t("m.uvIndex"), a: fmtNum(round(a.uv), tag), b: fmtNum(round(b.uv), tag), better: "none", va: a.uv, vb: b.uv, lo: 0, hi: 11, color: METRIC.uv },
   ];
 

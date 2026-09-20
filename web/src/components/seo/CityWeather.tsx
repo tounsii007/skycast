@@ -12,7 +12,7 @@ import { getForecastCached } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { BestWeatherRanking } from "@/components/seo/BestWeatherRanking";
 import { conditionLabel, inlineCondition, popForCode, weatherInfo } from "@/lib/weather-codes";
-import { aqiBand, compass, fmtNum, fmtZoned, localizeDigits, speedUnit, tempColor, tempInk, uvBand } from "@/lib/units";
+import { aqiBand, compass, fmtNum, fmtPercent, fmtZoned, localizeDigits, speedUnit, tempColor, tempInk, uvBand } from "@/lib/units";
 import { STRINGS } from "@/lib/i18n-strings";
 import { EXTRA } from "@/lib/i18n-extra";
 import { SeoWorldStrip } from "@/components/seo/SeoWorldStrip";
@@ -307,10 +307,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const facts: Array<{ label: string; value: string; metric?: FactMetric; raw?: number }> = [
     { label: t.facts.temperature, value: `${fmtNum(round(c.temperature), bcp)} °C`, metric: "temp", raw: c.temperature },
     { label: t.facts.feelsLike, value: `${fmtNum(round(c.apparentTemperature), bcp)} °C`, metric: "temp", raw: c.apparentTemperature },
-    { label: t.facts.humidity, value: `${fmtNum(round(c.humidity), bcp)}%`, metric: "humidity", raw: c.humidity },
+    { label: t.facts.humidity, value: fmtPercent(round(c.humidity), bcp), metric: "humidity", raw: c.humidity },
     { label: t.facts.pressure, value: `${fmtNum(round(c.pressure), bcp)} hPa`, metric: "pressure", raw: c.pressure },
     { label: t.facts.wind, value: `${fmtNum(round(c.windSpeed), bcp)} ${kmh} ${compass(c.windDirection, lang)}`, metric: "wind", raw: c.windSpeed },
-    { label: t.facts.cloud, value: `${fmtNum(round(c.cloudCover), bcp)}%`, metric: "cloud", raw: c.cloudCover },
+    { label: t.facts.cloud, value: fmtPercent(round(c.cloudCover), bcp), metric: "cloud", raw: c.cloudCover },
     { label: t.facts.uv, value: `${fmtNum(round(c.uvIndex), bcp)}`, metric: "uv", raw: c.uvIndex },
     { label: t.facts.visibility, value: c.visibility > 0 ? `${fmtNum(round(c.visibility / 1000), bcp)} km` : "—", ...(c.visibility > 0 ? { metric: "visibility" as const, raw: c.visibility / 1000 } : {}) },
   ];

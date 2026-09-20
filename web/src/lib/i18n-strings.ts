@@ -218,7 +218,7 @@ export const STRINGS: Record<string, Dict> = {
     "lbl.feelsLike": "Ressenti",
     "lbl.today": "Aujourd'hui",
     "lbl.now": "Maintenant",
-    "lbl.local": "locale",
+    "lbl.local": "heure locale",
     "lbl.breadcrumb": "Fil d'Ariane",
     "lbl.unavailable": "Indisponible",
     "lbl.online": "En ligne",

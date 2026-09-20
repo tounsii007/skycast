@@ -5,7 +5,7 @@
 // here. Cloud cover is derived from the daily weather code (Open-Meteo has no
 // daily cloud aggregate), so no extra request is needed for it.
 
-import { fmtNum, fmtSpeed, fmtTemp } from "./units";
+import { fmtPercent, fmtSpeed, fmtTemp } from "./units";
 import type { UnitSystem } from "./types";
 
 export type OutlookLayer = "temp" | "precip" | "clouds" | "wind";
@@ -161,7 +161,7 @@ const SPECS: Record<OutlookLayer, LayerSpec> = {
     labelKey: "map.layerPrecip",
     rgb: precipRamp,
     rampHex: PRECIP_STOPS.map((s) => toHex(s[1])),
-    fmt: (v, _u, tag) => `${fmtNum(Math.round(v), tag)}%`,
+    fmt: (v, _u, tag) => fmtPercent(Math.round(v), tag),
     step: 20, // 0/20/40/60/80/100 % PoP buckets
     quantize: snapper(20),
   },
@@ -170,7 +170,7 @@ const SPECS: Record<OutlookLayer, LayerSpec> = {
     labelKey: "map.layerClouds",
     rgb: cloudRamp,
     rampHex: CLOUD_STOPS.map((s) => toHex(s[1])),
-    fmt: (v, _u, tag) => `${fmtNum(Math.round(v), tag)}%`,
+    fmt: (v, _u, tag) => fmtPercent(Math.round(v), tag),
     step: 12.5, // 8-okta cloud bands
     quantize: snapper(12.5),
   },
