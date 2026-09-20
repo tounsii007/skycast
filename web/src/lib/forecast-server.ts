@@ -127,7 +127,27 @@ export async function geocodeDirect(query: string, language = "en", revalidate =
   for (let attempt = 0; attempt < GEOCODE_TRIES; attempt++) {
     if (attempt > 0) await sleep(200 * attempt + Math.floor(Math.random() * 120));
     try {
-      const res = await ssrFetch(url, { revalidate });
+      // JEDER VERSUCH BRAUCHT EINEN EIGENEN CACHE-SCHLUESSEL — sonst wiederholt die Schleife
+      // darueber nichts.
+      //
+      // `ssrFetch` reicht `next: { revalidate }` durch, und Next legt damit AUCH eine
+      // Fehlantwort ab: eine 429 wird fuer das ganze Fenster ausgeliefert, ohne dass noch
+      // eine Anfrage hinausgeht. Bei dieser Funktion sind das 86.400 Sekunden. Die drei
+      // Versuche unten trafen bisher alle dieselbe Adresse, also denselben Eintrag — nach dem
+      // ersten 429 holte keiner von ihnen mehr Daten, und `geocodeDirect` gab einen Tag lang
+      // [] zurueck. Fuer die Ortsseiten heisst das: notFound(), und die ISR legt diese 404
+      // ihrerseits ab.
+      //
+      // Gemessen am 20.09.2026 im Dev-Server: /api/geocode?q=marburg antwortete 200, waehrend
+      // /de/weather/germany/marburg ueber Stunden 404 blieb — zwei Wege zur selben Quelle,
+      // einer davon auf einer gespeicherten Absage festgefahren.
+      //
+      // `_retry` ist fuer Open-Meteo ein unbekannter Parameter und aendert an der Antwort
+      // nichts; es macht den Versuch nur zu einem eigenen Eintrag. Die kurze Frist verhindert,
+      // dass auch der Wiederholversuch fuer einen Tag festgeschrieben wird. Dasselbe Muster
+      // steht in lib/api/places.ts, dort aus demselben Anlass.
+      const tryUrl = attempt === 0 ? url : `${url}&_retry=${attempt}`;
+      const res = await ssrFetch(tryUrl, { revalidate: attempt === 0 ? revalidate : GEOCODE_RETRY_REVALIDATE_S });
       if (!res.ok) continue; // transient (429/5xx) → retry
       const data = (await res.json()) as {
         results?: Array<{ id?: number; name: string; latitude: number; longitude: number; country?: string; country_code?: string; admin1?: string; timezone?: string; population?: number; feature_code?: string }>;
@@ -154,6 +174,9 @@ export async function geocodeDirect(query: string, language = "en", revalidate =
 /** Retries for the SSR geocode fallback — a transient 429 must not 404 (and then ISR-cache
  *  that 404) a real place the Java tier didn't resolve by slug. Env-tunable. */
 const GEOCODE_TRIES = Number(process.env.GEOCODE_TRIES) > 0 ? Number(process.env.GEOCODE_TRIES) : 3;
+/** Wie lange die Antwort eines WIEDERHOLversuchs gilt. Kurz: sie existiert, weil die erste
+ *  Antwort ein Fehler war — nichts daran soll haften bleiben. */
+const GEOCODE_RETRY_REVALIDATE_S = 60;
 
 /** SERVER-ONLY reverse-geocode → the parent city / locality / region for a coordinate. Used to
  *  label a district with its parent city ("Höchst" → "Frankfurt am Main"). Returns null when the

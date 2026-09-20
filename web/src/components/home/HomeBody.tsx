@@ -63,11 +63,16 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
             weg. §28 verlangt sie nicht, und eine Karte, die an jedem ruhigen Tag nichts sagt,
             ist die Art Flaeche, die dieses Haus sonst ausraeumt. */}
         <OverviewAlerts />
-        <TodayInsights />
+        {/* REIHENFOLGE NACH §42: Hero, Warnungen, STUNDENLEISTE, dann Heute.
+            Bisher stand "Heute" vor der Stundenleiste — gemessen auf dem Telefon begann die
+            Vorhersage damit erst bei 931 px. §24 sagt dazu: "Der Nutzer darf nicht 700-900 px
+            scrollen muessen, bevor die eigentliche Vorhersage beginnt", und §42 listet die
+            Mobilreihenfolge ausdruecklich mit Hourly vor Today. */}
         {/* Compact, interactive hourly glance. The detailed 48-hour TABLE now lives
             on its own /hourly view (nav: "Hourly forecast") so the overview stays
             scannable. */}
         <HourlyStrip />
+        <TodayInsights />
         {/* Das Niederschlagsmodul (§29) — und zwar NUR, wenn es etwas zu sehen gibt. Die
             Entscheidung faellt in lib/weather/precip-context: es regnet jetzt, es faengt in
             den naechsten drei Stunden an, oder es gewittert. An einem klaren Tag rendert es
