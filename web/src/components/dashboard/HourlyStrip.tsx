@@ -10,7 +10,7 @@ import { numRange } from "@/lib/i18n-punctuation";
 import { fmtNum, fmtPercent, fmtSpeed, fmtTemp, fmtZoned, speedUnit } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition, effectivePop } from "@/lib/weather-codes";
-import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
+import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { HourlyForecast, type HourCell } from "@/components/weather/HourlyForecast";
 import { Skeleton } from "@/components/ui/Skeleton";
 
@@ -55,14 +55,23 @@ export function HourlyStrip() {
       key: h.time,
       label,
       temp: fmtTemp(h.temperature, units, true, tag),
+      // DASSELBE Symbol wie auf der Ortsseite — statisch, aus dem Haus-Symbolsatz.
+      //
+      // Hier stand das animierte, illustrative. Nebeneinander gelegt sahen die beiden
+      // Stundenleisten damit aus wie zwei Anwendungen: links Strichsymbole, rechts gemalte.
+      // §34 verbietet die Mischung ausdruecklich und zieht die Grenze genau dort, wo sie
+      // jetzt liegt: "Fuer Hauptwetterzustand darf ein hochwertiger illustrativer Weather
+      // Icon Style verwendet werden. UI Icons bleiben konsistent mit dem bestehenden
+      // Icon-System." Der Hero traegt also weiter das gemalte, die Leiste das der Anwendung.
+      //
+      // Nebenher fallen damit VIERUNDZWANZIG framer-motion-Instanzen aus der Uebersicht —
+      // eine je Stunde, jede mit eigener Animationsschleife, direkt unter dem LCP-Element.
       icon: (
-        <AnimatedWeatherIcon
+        <WeatherIcon
           code={h.weatherCode}
           isDay={h.isDay}
-          temp={h.temperature}
-          windSpeed={h.windSpeed}
-          label={localizedCondition(h.weatherCode, code)}
-          className="size-8"
+          className="size-8 text-ink-soft"
+          aria-hidden="true"
         />
       ),
       // fmtPercent, nicht das Zeichen von Hand anhaengen: achtundzwanzig der vierunddreissig
@@ -116,7 +125,7 @@ export function HourlyStrip() {
             className="inset-surface mt-3 rounded-2xl p-3"
           >
             <div className="mb-2.5 flex items-center gap-2">
-              <AnimatedWeatherIcon code={sh.weatherCode} isDay={sh.isDay} temp={sh.temperature} windSpeed={sh.windSpeed} label={localizedCondition(sh.weatherCode, code)} className="size-6" />
+              <WeatherIcon code={sh.weatherCode} isDay={sh.isDay} className="size-6 text-ink-soft" aria-hidden="true" />
               <span className="tnum text-sm font-semibold text-ink">{selTime}</span>
               <span className="truncate text-xs text-ink-soft">· {localizedCondition(sh.weatherCode, code)}</span>
             </div>
