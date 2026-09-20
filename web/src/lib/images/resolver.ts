@@ -19,7 +19,7 @@ import { getHeroImage, putHeroImage, putHeroMiss } from "./store";
 import { takeBudget } from "./budget";
 import { PexelsProvider } from "./pexels";
 import { WikimediaProvider } from "./wikimedia";
-import { pickBest } from "./scoring";
+import { pickBest, SCORING_RULES_VERSION } from "./scoring";
 import { HERO_SIZES, heroSrcSet, nearestWidth } from "./variants";
 import type {
   HeroResolution,
@@ -93,7 +93,15 @@ export { HERO_SIZES };
 export async function resolveLocationHero(req: ImageRequest): Promise<HeroResolution> {
   try {
     const { image, known } = await getHeroImage(req.placeKey);
-    if (image) return toResolution(image);
+    if (image) {
+      // Ein Bild aus einer AELTEREN Regelfassung wird weiter angezeigt — es ist besser als
+      // keines —, aber im Hintergrund nachgeprueft. Von Hand bestaetigte Bilder nie: ihr
+      // Urteil steht ueber dem des Automaten.
+      if (!image.verified && (image.rulesVersion ?? 0) < SCORING_RULES_VERSION) {
+        void scheduleLookup(req);
+      }
+      return toResolution(image);
+    }
     // Noch nie nachgesehen: die Suche anstossen und OHNE sie zu erwarten antworten.
     if (!known && req.placeKey) void scheduleLookup(req);
     return FALLBACK;
@@ -149,7 +157,7 @@ async function lookup(req: ImageRequest, placeKey: string): Promise<void> {
     if (!(await takeBudget(provider.id))) continue;
 
     const candidates = await provider.search(req);
-    const best = pickBest(candidates);
+    const best = pickBest(candidates, { place: req.name });
     if (!best) continue;
 
     const { candidate, score } = best;
@@ -168,7 +176,9 @@ async function lookup(req: ImageRequest, placeKey: string): Promise<void> {
       // ist genau der Fall, fuer den es curated.ts gibt (§4).
       objectPosition: "center",
       queryUsed: candidate.queryUsed ?? "",
+      title: candidate.title ?? "",
       qualityScore: score.value,
+      rulesVersion: SCORING_RULES_VERSION,
       verified: false,
       lastCheckedAt: new Date().toISOString(),
       place: req.country ? `${req.name}, ${req.country}` : req.name,

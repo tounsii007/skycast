@@ -80,6 +80,68 @@ describe("scoreCandidate — die weiche Bewertung", () => {
   });
 });
 
+describe("Ortssignal — die Geosuche braucht einen Grund (§9)", () => {
+  // Der Anlass ist gemessen: der Hero von Kairo war am 21.09.2026
+  // "2011 Egyptian Constitutional Referendum process in Arabic" — eine Ablaufgrafik zum
+  // Verfassungsreferendum, auf einer Wetterseite. Format und Aufloesung waren einwandfrei.
+  const geo = (title: string) => cand({ provider: "wikimedia", title, distanceM: 400, width: 3000, height: 1600 });
+
+  it("weist einen Commons-Treffer ohne Orts- oder Szenenbezug ab", () => {
+    const s = scoreCandidate(geo("2011 Egyptian Constitutional Referendum process in Arabic"), { place: "Cairo" });
+    expect(s.value).toBe(0);
+    expect(s.rejected).toContain("no-place-signal");
+  });
+
+  it("laesst ihn durch, wenn der ORTSNAME im Titel steht", () => {
+    expect(scoreCandidate(geo("Cairo from the citadel"), { place: "Cairo" }).rejected).not.toContain("no-place-signal");
+  });
+
+  it("laesst ihn durch, wenn eine SZENE benannt ist — auch ohne Ortsnamen", () => {
+    // Viele gute Commons-Bilder heissen nach dem Motiv, nicht nach der Stadt.
+    expect(scoreCandidate(geo("Blick ueber die Altstadt"), { place: "Marburg" }).rejected).not.toContain("no-place-signal");
+    expect(scoreCandidate(geo("Sunset over the harbour"), { place: "Bergen" }).rejected).not.toContain("no-place-signal");
+  });
+
+  it("vergleicht den Ortsnamen ohne Diakritika", () => {
+    expect(scoreCandidate(geo("Zurich Hauptbahnhof 1900"), { place: "Zürich" }).rejected).not.toContain("no-place-signal");
+  });
+
+  it("nimmt keine ZU KURZEN Namensteile als Signal", () => {
+    // "Bad" aus "Bad Nauheim" wuerde sonst in "Badminton" oder "Badge" treffen.
+    const s = scoreCandidate(geo("Badminton tournament 1998"), { place: "Bad Nauheim" });
+    expect(s.rejected).toContain("no-place-signal");
+  });
+
+  it("gilt NICHT fuer Pexels — dort steckt der Ort schon in der Anfrage", () => {
+    const s = scoreCandidate(cand({ provider: "pexels", title: "aerial of rooftops", width: 3000, height: 1600 }), { place: "Cairo" });
+    expect(s.rejected).not.toContain("no-place-signal");
+  });
+
+  it("ein Titel, der die BILDART nennt, ist ein Veto — keine Abwertung", () => {
+    // Technisch einwandfrei: 1,86 : 1 und 2600 px breit. Als blosse Abwertung kam derselbe
+    // Fall auf 0,69 und damit ueber die Schwelle — Format und Aufloesung wiegen zusammen
+    // 0,55 von 0,80, der Titel mit 0,25 kann sie rechnerisch nicht kippen. Er soll es auch
+    // nicht muessen: "infographic" ist keine Vermutung, sondern eine Aussage.
+    const doku = scoreCandidate(cand({ width: 2600, height: 1400, title: "Election results infographic" }));
+    expect(doku.value).toBe(0);
+    expect(doku.rejected.join()).toMatch(/^kind-/);
+  });
+
+  it("prueft die Veto-Woerter an WORTGRENZEN, nicht als Teilzeichenkette", () => {
+    // "photograph" enthaelt "graph", "context" enthaelt "text". Beide muessen durchkommen —
+    // "photograph" ist sogar genau das, was wir suchen.
+    expect(scoreCandidate(cand({ width: 2600, height: 1400, title: "Photograph of the old bridge" })).rejected).toEqual([]);
+    expect(scoreCandidate(cand({ width: 2600, height: 1400, title: "Castle in its urban context" })).rejected).toEqual([]);
+  });
+
+  it("eine weiche Abwertung bleibt eine Abwertung", () => {
+    // "people" schliesst nicht aus — ein Stadtbild darf Menschen enthalten.
+    const s = scoreCandidate(cand({ width: 2600, height: 1400, title: "people walking in the square" }));
+    expect(s.value).toBeGreaterThan(0);
+    expect(s.reasons.join()).toMatch(/title-penalty/);
+  });
+});
+
 describe("pickBest", () => {
   it("nimmt den besten Kandidaten, nicht den ersten", () => {
     const best = pickBest([

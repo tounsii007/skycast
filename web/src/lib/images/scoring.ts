@@ -20,11 +20,26 @@
  * 0,58 und damit ueber der Schwelle. Der Durchschnitt ueber die ANWENDBAREN Merkmale gibt
  * dieselbe Zahl nur dort, wo sie gemessen wurde: derselbe Fall faellt jetzt auf 0,48.
  */
-import { TITLE_BONUSES, TITLE_PENALTIES } from "./queries";
+import { SCENE_WORDS, TITLE_BONUSES, TITLE_PENALTIES, TITLE_VETO } from "./queries";
 import type { ImageCandidate } from "./types";
 
 /** Darunter wird ein Kandidat nicht ausgeliefert — dann gilt der Wetterverlauf. */
 export const MIN_QUALITY = 0.55;
+
+/**
+ * DIE VERSION DIESER REGELN. Hochzaehlen, wenn sich die Bewertung so aendert, dass ein frueher
+ * angenommenes Bild heute durchfallen wuerde.
+ *
+ * Ohne sie erreicht eine Verschaerfung nur Orte, die NOCH NICHT aufgeloest sind — und das sind
+ * die uninteressanten. Der Anlass: am 21.09.2026 stand als Hero von Kairo eine Ablaufgrafik
+ * zum Verfassungsreferendum. Die neue Ortssignal-Regel weist sie ab; der bereits gespeicherte
+ * Eintrag waere davon aber unberuehrt geblieben und haette weiter ausgeliefert, was die Regel
+ * gerade verboten hat.
+ *
+ * 1 — Ausgangsstand (Format, Aufloesung, Titel, Entfernung).
+ * 2 — Ortssignal fuer die Geosuche + Veto statt Abwertung fuer die Bildart.
+ */
+export const SCORING_RULES_VERSION = 2;
 
 /** Hero-Seitenverhaeltnis: von 16:9 bis etwa 2,4:1 ist ideal (§9). */
 const IDEAL_AR_MIN = 16 / 9; // 1.778
@@ -67,12 +82,53 @@ function clamp01(n: number): number {
 }
 
 /**
+ * Traegt der Titel ein Signal, das ihn an EINEN ORT bindet?
+ *
+ * Entweder der Ortsname selbst (diakritikafrei verglichen, damit "Zürich" auch "Zurich"
+ * trifft) oder ein Wort aus SCENE_WORDS. Ohne beides wissen wir nicht, was auf dem Bild ist.
+ */
+function hatOrtssignal(title: string, place: string | undefined): boolean {
+  const t = fold(title);
+  if (!t) return false;
+  if (place) {
+    // Nur Namensteile ab vier Zeichen: "Bad", "Sankt", "Le" treffen sonst beliebig.
+    for (const teil of fold(place).split(/[^a-z0-9]+/)) {
+      if (teil.length >= 4 && t.includes(teil)) return true;
+    }
+  }
+  return SCENE_WORDS.some((w) => t.includes(fold(w)));
+}
+
+/**
+ * Das erste Veto-Wort im Titel, an WORTGRENZEN geprueft.
+ *
+ * Teilzeichenketten waeren hier falsch: "text" traefe "context", und "graph" traefe
+ * "photograph" — also ausgerechnet ein Wort, das fuer einen Kandidaten spricht.
+ */
+function vetoWort(title: string): string | null {
+  const woerter = new Set(fold(title).split(/[^a-z0-9]+/).filter(Boolean));
+  for (const v of TITLE_VETO) if (woerter.has(v)) return v;
+  return null;
+}
+
+/** Kleinschreibung ohne Diakritika — "Zürich" und "Zurich" sollen sich treffen. */
+function fold(s: string): string {
+  return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+}
+
+/** Was der Bewerter ueber den gesuchten Ort weiss. */
+export interface ScoreContext {
+  /** Der Ortsname, lateinisch — fuer die Ortssignal-Pruefung. */
+  place?: string;
+}
+
+/**
  * Bewertet einen Kandidaten.
  *
- * Harte Ausschluesse zuerst (Hochformat, zu klein, zu weit weg) — die sind keine Abzuege,
- * sondern ein Nein. Danach der gewichtete Durchschnitt der anwendbaren Merkmale.
+ * Harte Ausschluesse zuerst (Hochformat, zu klein, zu weit weg, kein Ortssignal) — die sind
+ * keine Abzuege, sondern ein Nein. Danach der gewichtete Durchschnitt der anwendbaren Merkmale.
  */
-export function scoreCandidate(c: ImageCandidate): Score {
+export function scoreCandidate(c: ImageCandidate, ctx: ScoreContext = {}): Score {
   const reasons: string[] = [];
   const rejected: string[] = [];
 
@@ -90,6 +146,32 @@ export function scoreCandidate(c: ImageCandidate): Score {
   if (typeof c.distanceM === "number" && c.distanceM > DIST_ZERO_M) {
     rejected.push(`distance-${Math.round(c.distanceM)}m`);
   }
+  /**
+   * NUR fuer die Geosuche: ohne Ortssignal im Titel raus.
+   *
+   * Die Geosuche liefert alles, was in der Naehe hochgeladen wurde, und Commons ist ein
+   * Medienarchiv. Gemessen am 21.09.2026 stand als Hero von Kairo
+   * "2011 Egyptian Constitutional Referendum process in Arabic" — eine Ablaufgrafik zum
+   * Verfassungsreferendum, auf einer Wetterseite. Format (2,11 : 1) und Aufloesung waren
+   * einwandfrei, und kein Wort ihres Namens stand im Sieb.
+   *
+   * Eine Sperrliste allein bleibt dagegen Flickwerk: man kann nicht alle Dinge aufzaehlen,
+   * die ein Bild NICHT sein soll. Die positive Bedingung dreht es um — der Titel muss den
+   * Ort oder eine Szene benennen, sonst kommt das Bild nicht in Frage. Wo nichts qualifiziert,
+   * steht der Wetterverlauf, und §51 sagt genau das: "Wenn ein Bild qualitativ schlecht ist:
+   * Fallback verwenden."
+   *
+   * Bei Pexels gilt sie NICHT: dort wurde bereits nach "<Ort> <Land> <Bildart>" gesucht, der
+   * Ortsbezug steckt also schon in der Anfrage.
+   */
+  if (c.provider === "wikimedia" && !hatOrtssignal(c.title ?? "", ctx.place)) {
+    rejected.push("no-place-signal");
+  }
+  // Der Titel sagt, was das Bild IST — und es ist kein Ortsfoto. Siehe TITLE_VETO: eine
+  // Abwertung reicht hier nicht, weil Format und Aufloesung zusammen schwerer wiegen als der
+  // Titel je kann.
+  const veto = vetoWort(c.title ?? "");
+  if (veto) rejected.push(`kind-${veto}`);
   if (rejected.length) return { value: 0, reasons, rejected };
 
   // ── Seitenverhaeltnis ───────────────────────────────────────────────────────
@@ -158,10 +240,10 @@ export function scoreCandidate(c: ImageCandidate): Score {
  * "Keiner" ist ein gueltiges, gutes Ergebnis: dann steht der Wetterverlauf, und der ist
  * gestaltet, kein Fehlerzustand (§12).
  */
-export function pickBest(cands: ImageCandidate[]): { candidate: ImageCandidate; score: Score } | null {
+export function pickBest(cands: ImageCandidate[], ctx: ScoreContext = {}): { candidate: ImageCandidate; score: Score } | null {
   let best: { candidate: ImageCandidate; score: Score } | null = null;
   for (const c of cands) {
-    const score = scoreCandidate(c);
+    const score = scoreCandidate(c, ctx);
     if (score.value < MIN_QUALITY) continue;
     if (!best || score.value > best.score.value) best = { candidate: c, score };
   }

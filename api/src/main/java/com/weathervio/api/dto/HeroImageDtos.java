@@ -34,7 +34,12 @@ public final class HeroImageDtos {
             String dominantColor,
             String objectPosition,
             String queryUsed,
+            /** Der Titel beim Anbieter — Grundlage fuer eine spaetere Neubewertung ohne Netz. */
+            String title,
             double qualityScore,
+            /** Nach welchen Bewertungsregeln dieses Bild angenommen wurde. Siehe
+             *  SCORING_RULES_VERSION in web/src/lib/images/scoring.ts. */
+            int rulesVersion,
             boolean verified,
             String place,
             String lastCheckedAt) {}

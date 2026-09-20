@@ -146,7 +146,7 @@ export const PexelsProvider: LocationImageProvider = {
         all.push({ ...c, queryUsed: q });
       }
       // Genug: ein Treffer ueber der Schwelle beendet die Suche.
-      if (pickBest(all)) break;
+      if (pickBest(all, { place: req.name })) break;
     }
     return all;
   },

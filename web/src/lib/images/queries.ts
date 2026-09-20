@@ -88,11 +88,45 @@ export function searchQueries(req: ImageRequest): string[] {
 }
 
 /**
- * Woerter, die im Titel eines Kandidaten gegen ihn sprechen (§9).
+ * Woerter, die sagen, WAS DAS BILD IST — und damit, dass es kein Ortsfoto ist (§9).
  *
- * Bewusst englisch und bewusst kurz: das ist ein Sieb, kein Urteil. Ein Foto, das "portrait"
- * im Titel traegt, ist mit hoher Wahrscheinlichkeit kein Stadtbild; ein Foto ohne Titel ist
- * nicht automatisch schlecht.
+ * Diese Liste ist ein VETO, keine Abwertung, und das ist der Unterschied zur weichen Liste
+ * darunter. Der Anlass ist gemessen: ein technisch einwandfreies Bild — 1,86 : 1, 2600 px
+ * breit — kam mit dem Titel "Election results infographic" auf 0,69 und damit ueber die
+ * Schwelle, obwohl der Titel es voll abgestraft hatte. Format und Aufloesung wiegen zusammen
+ * 0,55 von 0,80; der Titel mit seinen 0,25 kann sie rechnerisch nicht kippen.
+ *
+ * Er soll es auch nicht muessen. "Infographic" ist keine Vermutung ueber den Inhalt, sondern
+ * eine Aussage ueber die Bildart: wenn der Titel sagt, es sei ein Diagramm, dann ist es eines,
+ * und die Aufloesung eines Diagramms macht es nicht zum Stadtbild.
+ *
+ * WORTGRENZEN, nicht Teilzeichenketten: "text" traefe sonst "context" und "textile", "graph"
+ * traefe "photograph" — also ausgerechnet das Wort, das FUER einen Kandidaten spricht.
+ */
+export const TITLE_VETO = [
+  // Bildart
+  "infographic", "infographics", "diagram", "diagrams", "chart", "charts", "graph",
+  "timeline", "poster", "leaflet", "document", "certificate", "schema", "statistics",
+  "logo", "logos", "collage", "illustration", "drawing", "sketch", "vector", "clipart",
+  "text", "banner", "mockup", "wallpaper", "screenshot", "scan",
+  // Ereignis statt Ort. Der Kairo-Fall vom 21.09.2026 lief hierueber.
+  "referendum", "election", "elections", "protest", "protests", "demonstration",
+  // Menschenansammlungen und Ungluecke. Ein Wetter-Hero soll einen ORT zeigen, nicht ein
+  // Ereignis an diesem Ort — und schon gar kein trauriges. Ebenfalls am 21.09.2026 gemessen:
+  // nachdem die Referendumsgrafik ausgeschlossen war, waehlte die Geosuche als naechstes ein
+  // Foto einer Versammlung auf dem Tahrir-Platz. Der Ort stimmte, das Bild nicht.
+  "crowd", "crowds", "rally", "march", "riot", "riots", "strike",
+  "funeral", "memorial", "cemetery", "grave", "graves",
+  "military", "soldier", "soldiers", "army", "war", "refugee", "refugees",
+  "accident", "crash", "wreck", "ruins", "damage", "destruction",
+] as const;
+
+/**
+ * Woerter, die einen Kandidaten ZWEIFELHAFT machen, ohne ihn auszuschliessen (§9).
+ *
+ * Ein Stadtbild darf Menschen enthalten; ein Bild, das "portrait" heisst, ist wahrscheinlich
+ * keines. Der Unterschied zur Liste darueber ist der zwischen "vermutlich das falsche Motiv"
+ * und "sicher die falsche Bildart".
  */
 export const TITLE_PENALTIES = [
   "portrait",
@@ -104,21 +138,34 @@ export const TITLE_PENALTIES = [
   "closeup",
   "close-up",
   "macro",
-  "logo",
-  "collage",
-  "illustration",
-  "drawing",
-  "sketch",
-  "vector",
-  "clipart",
-  "text",
-  "banner",
-  "mockup",
-  "wallpaper",
   "food",
   "dish",
   "interior",
   "indoor",
+] as const;
+
+/**
+ * Woerter, die einen Titel als ORTS- oder SZENENbild ausweisen.
+ *
+ * Sie sind mehr als ein Bonus: fuer einen Treffer aus der Commons-GEOSUCHE ist eines von
+ * ihnen (oder der Ortsname selbst) die Bedingung dafuer, ueberhaupt in Frage zu kommen — siehe
+ * `scoreCandidate`. Der Grund ist die Bauart der Quelle: die Geosuche liefert ALLES, was in
+ * der Naehe hochgeladen wurde, und Commons ist ein Medienarchiv. Ohne ein Wort, das den
+ * Bildinhalt an den Ort bindet, wissen wir nicht, was das Bild zeigt — und "nicht wissen" ist
+ * bei einem Hero dasselbe wie "falsch".
+ */
+export const SCENE_WORDS = [
+  "skyline", "cityscape", "aerial", "panorama", "panoramic", "view", "views",
+  "old town", "altstadt", "downtown", "centre", "center", "square", "platz",
+  "street", "strasse", "straße", "avenue", "boulevard", "promenade",
+  "landmark", "cathedral", "church", "kirche", "mosque", "temple", "castle", "schloss", "burg",
+  "bridge", "bruecke", "brücke", "tower", "turm", "gate", "tor",
+  "harbour", "harbor", "hafen", "port", "marina", "waterfront", "riverside",
+  "river", "fluss", "lake", "see", "coast", "beach", "bay", "island",
+  "mountain", "berg", "alps", "valley", "hill", "forest", "park", "garden",
+  "landscape", "countryside", "village", "town", "city", "stadt",
+  "sunset", "sunrise", "night", "winter", "summer", "autumn", "spring",
+  "rooftop", "roofs", "houses", "architecture",
 ] as const;
 
 /** Woerter, die FUER einen Kandidaten sprechen. */

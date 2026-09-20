@@ -45,8 +45,26 @@ export interface LocationHeroImage {
   objectPosition: string;
   /** Der Suchbegriff, der zu diesem Treffer gefuehrt hat. Reine Nachvollziehbarkeit. */
   queryUsed: string;
+  /**
+   * Der Titel beim Anbieter, so wie ihn die Bewertung gelesen hat.
+   *
+   * Er steht hier, damit eine spaetere Regelverschaerfung OHNE Netzabruf neu urteilen kann:
+   * die Bildart erkennt man am Titel, und den zweimal zu holen kostet aus einem Kontingent
+   * von 200 Anfragen je Stunde. Beim Kairo-Fall vom 21.09.2026 war genau das die Luecke —
+   * die neue Regel konnte den gespeicherten Eintrag nur verwerfen, nicht pruefen.
+   */
+  title?: string;
   /** 0..1 aus `scoreCandidate`. Unter der Schwelle wird das Bild nicht ausgeliefert. */
   qualityScore: number;
+  /**
+   * Nach WELCHEN Regeln dieses Bild angenommen wurde (SCORING_RULES_VERSION).
+   *
+   * Ein Eintrag aus einer aelteren Fassung wird weiter ANGEZEIGT — ein vorhandenes Bild ist
+   * besser als keines, und ein Neuaufloesen aller Orte auf einmal waere das Anfragebudget
+   * mehrerer Monate. Er wird aber im Hintergrund nachgeprueft, sobald Budget da ist. Fehlt
+   * das Feld (Eintraege von vor seiner Einfuehrung), gilt 0.
+   */
+  rulesVersion?: number;
   /** Von Hand bestaetigt? Ein bestaetigtes Bild wird nie durch einen Automaten ersetzt. */
   verified: boolean;
   /** ISO-Zeitpunkt der letzten Erreichbarkeitspruefung. */

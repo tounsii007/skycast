@@ -204,7 +204,7 @@ export const WikimediaProvider: LocationImageProvider = {
       }
       // Ein brauchbarer Treffer im KLEINEN Radius ist besser als zehn im grossen — also
       // aufhoeren, sobald einer ueber der Schwelle liegt, statt den Radius zu weiten.
-      if (pickBest(all)) break;
+      if (pickBest(all, { place: req.name })) break;
     }
     return all;
   },

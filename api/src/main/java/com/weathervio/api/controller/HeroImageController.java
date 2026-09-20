@@ -75,7 +75,7 @@ public class HeroImageController {
                 body.provider(), body.providerImageId(), body.imageUrl(),
                 body.photographer(), body.photographerUrl(), body.providerUrl(),
                 body.width(), body.height(), body.dominantColor(), body.objectPosition(),
-                body.queryUsed(), body.qualityScore(), body.verified(), body.place(),
+                body.queryUsed(), body.title(), body.qualityScore(), body.rulesVersion(), body.verified(), body.place(),
                 null));
     }
 

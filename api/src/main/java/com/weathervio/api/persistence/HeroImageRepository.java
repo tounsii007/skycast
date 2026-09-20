@@ -58,7 +58,9 @@ public class HeroImageRepository {
               dominant_color    TEXT        NOT NULL DEFAULT '',
               object_position   TEXT        NOT NULL DEFAULT 'center',
               query_used        TEXT        NOT NULL DEFAULT '',
+              title             TEXT        NOT NULL DEFAULT '',
               quality_score     DOUBLE PRECISION NOT NULL DEFAULT 0,
+              rules_version     INT         NOT NULL DEFAULT 0,
               verified          BOOLEAN     NOT NULL DEFAULT false,
               place             TEXT        NOT NULL DEFAULT '',
               last_checked_at   TIMESTAMPTZ NOT NULL DEFAULT now()
@@ -69,6 +71,13 @@ public class HeroImageRepository {
         jdbc.execute(
                 "CREATE INDEX IF NOT EXISTS hero_images_misses ON location_hero_images (last_checked_at)"
                         + " WHERE image_url = ''");
+        // Die Spalte kam spaeter dazu; eine bestehende Tabelle bekommt sie hier. ADD COLUMN IF
+        // NOT EXISTS ist idempotent, genau wie das CREATE darueber — eine frische Datenbank
+        // braucht weiterhin keinen Wanderungsschritt.
+        jdbc.execute("ALTER TABLE location_hero_images ADD COLUMN IF NOT EXISTS rules_version INT NOT NULL DEFAULT 0");
+        // Der Titel beim Anbieter. Er steht hier, damit eine spaetere Regelverschaerfung ohne
+        // Netzabruf neu urteilen kann — die Bildart erkennt man am Titel.
+        jdbc.execute("ALTER TABLE location_hero_images ADD COLUMN IF NOT EXISTS title TEXT NOT NULL DEFAULT ''");
         tableReady = true;
     }
 
@@ -85,7 +94,9 @@ public class HeroImageRepository {
             rs.getString("dominant_color"),
             rs.getString("object_position"),
             rs.getString("query_used"),
+            rs.getString("title"),
             rs.getDouble("quality_score"),
+            rs.getInt("rules_version"),
             rs.getBoolean("verified"),
             rs.getString("place"),
             rs.getTimestamp("last_checked_at").toInstant().toString());
@@ -112,8 +123,8 @@ public class HeroImageRepository {
                 INSERT INTO location_hero_images
                   (place_key, provider, provider_image_id, image_url, photographer, photographer_url,
                    provider_url, width, height, dominant_color, object_position, query_used,
-                   quality_score, verified, place, last_checked_at)
-                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?, now())
+                   title, quality_score, rules_version, verified, place, last_checked_at)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?, now())
                 ON CONFLICT (place_key) DO UPDATE SET
                   provider = EXCLUDED.provider,
                   provider_image_id = EXCLUDED.provider_image_id,
@@ -126,7 +137,9 @@ public class HeroImageRepository {
                   dominant_color = EXCLUDED.dominant_color,
                   object_position = EXCLUDED.object_position,
                   query_used = EXCLUDED.query_used,
+                  title = EXCLUDED.title,
                   quality_score = EXCLUDED.quality_score,
+                  rules_version = EXCLUDED.rules_version,
                   verified = EXCLUDED.verified,
                   place = EXCLUDED.place,
                   last_checked_at = now()
@@ -136,7 +149,7 @@ public class HeroImageRepository {
                 nz(r.photographer()), nz(r.photographerUrl()), nz(r.providerUrl()),
                 r.width(), r.height(), nz(r.dominantColor()),
                 r.objectPosition() == null || r.objectPosition().isBlank() ? "center" : r.objectPosition(),
-                nz(r.queryUsed()), r.qualityScore(), r.verified(), nz(r.place()));
+                nz(r.queryUsed()), nz(r.title()), r.qualityScore(), r.rulesVersion(), r.verified(), nz(r.place()));
     }
 
     /** Einen Eintrag loeschen — der Weg, einen ungueltig gewordenen Verweis loszuwerden. */
