@@ -222,12 +222,19 @@ describe("localisation typography", () => {
     for (const p of FILES) {
       for (const [lang, text] of segments(p, readFileSync(p, "utf8"))) {
         const want = EN_DASH.has(lang) ? " – " : lang === "ja" ? "——" : " — ";
-        const wrong = EN_DASH.has(lang) || lang === "ja" ? " — " : null;
-        if (!wrong) continue;
-        const i = text.indexOf(wrong);
-        if (i < 0) continue;
-        // Only a value counts — the key half of a whole-language file is English.
-        bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")} wants "${want.trim()}": …${text.slice(Math.max(0, i - 34), i + 34).replace(/\s+/g, " ")}…`);
+        // Japanese has TWO ways to get this wrong, and only the first was ever gated. The
+        // second — the doubled dash with a half-width space still clinging to it — is what a
+        // draft looks like when " — " was hand-replaced by "——" and the trailing space stayed:
+        // 42 whole-country titles shipped as 「中国の寒波—— リアルタイムランキング」 while 323
+        // siblings under the SAME key had no space (Chinese: 532 clean to 15). The rule above
+        // could not see them, because "—— " does not contain " — ".
+        const wrong = EN_DASH.has(lang) ? [" — "] : lang === "ja" ? [" — ", "—— ", " ——"] : [];
+        for (const w of wrong) {
+          const i = text.indexOf(w);
+          if (i < 0) continue;
+          // Only a value counts — the key half of a whole-language file is English.
+          bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")} wants "${want.trim()}": …${text.slice(Math.max(0, i - 34), i + 34).replace(/\s+/g, " ")}…`);
+        }
       }
     }
     expect(bad.slice(0, 12).join("\n")).toBe("");

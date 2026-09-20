@@ -7,6 +7,7 @@ import type { ClimateProjection } from "@/lib/climate-change-projection";
 import { warmingCategory, heatClassKey, type SubSeg } from "@/lib/seo/climate-change";
 import { fmt, type ClimateChangeDict } from "@/lib/seo/climate-change-i18n";
 import { dsVars } from "@/lib/seo/dataset-variables";
+import { listJoin } from "@/lib/i18n-punctuation";
 
 /** Signed number with the app's typographic minus (language-independent latn digits). */
 export const signed = (v: number, digits = 1): string => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(digits)}`;
@@ -109,7 +110,10 @@ export function buildContent(seg: SubSeg, city: City, country: string, proj: Cli
     case "rainfall-change": {
       const annPct = proj.annualPrecip.pctChange ?? 0;
       const direction = annPct > 3 ? d.rainfall.wetter : annPct < -3 ? d.rainfall.drier : d.rainfall.aboutSame;
-      const seasonList = proj.seasons.map((s) => `${sl[s.season]} ${pctStr(s.precipPct ?? 0)}`).join(", ");
+      // The space INSIDE an item stays — it separates a Japanese month span from a Latin
+      // number ("12月–2月 +8 %"), which is where Japanese typography wants one. Only the join
+      // between items is a sentence mark, and there Japanese takes 、.
+      const seasonList = listJoin(proj.seasons.map((s) => `${sl[s.season]} ${pctStr(s.precipPct ?? 0)}`), lang);
       const v = {
         city: city.name, country, models, direction, seasonList,
         annPct: pctStr(annPct), base: round(proj.annualPrecip.baseline), fut: round(proj.annualPrecip.future),
