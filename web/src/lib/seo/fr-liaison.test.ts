@@ -127,7 +127,8 @@ describe("the accessors that were shipping the wrong form", () => {
     // …and a consonant-initial name still reads exactly as before.
     expect(ps("fr", "climate.city.metaTitle", { city: "Paris" })).toMatch(/^Climat de Paris/);
     expect(airportHubStr("fr", "countryMetaTitle", { country: "France" })).toBe("Météo des aéroports en France");
-  });
+    // i18n-seo-pages is a multi-megabyte table; importing it is most of this test.
+  }, 120_000);
 
   it("changes nothing in the other 33 languages", async () => {
     const { ps } = await import("./i18n-seo-pages");
@@ -137,7 +138,7 @@ describe("the accessors that were shipping the wrong form", () => {
       expect(out).not.toContain("{city}");
       expect(out).not.toContain("d'Amsterdam");
     }
-  });
+  }, 120_000);
 });
 
 describe("what the rule must NOT touch", () => {
@@ -157,4 +158,24 @@ describe("what the rule must NOT touch", () => {
     expect(frInterpolate("{prob} % de risque de {label}", { prob: "40", label: "pluie" }))
       .toBe("40 % de risque de pluie");
   });
+});
+
+describe("the whole-country news leads", () => {
+  it("contracts in the two places the generated French leads need it", async () => {
+    const { getBundeslandTopic, bundeslandCopy } = await import("./bundesland-news");
+    const fr = (slug: string, city: string) => {
+      const t = getBundeslandTopic(slug)!;
+      return bundeslandCopy(t, "fr").lead({ city, value: 142, count: 20 });
+    };
+    // "…se trouve au-dessus de {city}"
+    expect(fr("air-quality-bangladesh", "Amsterdam")).toContain("au-dessus d'Amsterdam");
+    expect(fr("air-quality-bangladesh", "Dacca")).toContain("au-dessus de Dacca");
+    // "…ne respire un air plus mauvais que {city}"
+    expect(fr("air-quality-south-korea", "Ansan")).toContain("qu'Ansan");
+    expect(fr("air-quality-south-korea", "Séoul")).toContain("que Séoul");
+    // …and the other languages substitute as before.
+    const t = getBundeslandTopic("air-quality-bangladesh")!;
+    expect(bundeslandCopy(t, "de").lead({ city: "Amsterdam", value: 142, count: 20 })).toContain("Amsterdam");
+    // Loading bundesland-news pulls in the whole-country tables for 34 languages.
+  }, 120_000);
 });
