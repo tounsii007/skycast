@@ -9,6 +9,1125 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.33.4 — 2026-09-21
+
+- Fixed: **images:** die Aufloesung wurde am Vorschaubild gemessen, nicht am Original (456a4c3)
+
+## v1.33.3 — 2026-09-21
+
+- Docs: **adr:** 0008 - der Wetter-Hero und die Ortsbilder (1a362af)
+
+## v1.33.2 — 2026-09-21
+
+- Fixed: **hero:** §33-Schriftgroessen und §25-Trefferflaechen (549d8dc)
+
+## v1.33.1 — 2026-09-21
+
+- Fixed: **hero:** ein Symbolsatz in beiden Stundenleisten (§34) (5484335)
+
+## v1.33.0 — 2026-09-21
+
+- Fixed: **images:** der Hero von Kairo war eine Referendumsgrafik (f0f7852)
+
+## v1.32.2 — 2026-09-20
+
+- Fixed: **hero:** Phasen 11, 14 und 15 - gemessen statt behauptet (0a5105a)
+
+## 2026-09-20 (pre-versioning) — 2026-09-20
+
+- Fixed: **hero:** die Ortsseite warf bei JEDEM Aufruf - und der Statuscode sagte 200 (v1.32.1a) (e42f68b)
+- Maintenance: Version 1.28.27 - 1.28.26 war parallel belegt. (7e84a6d)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/japanese-localization-review-484733 (684d46e)
+- Fixed: **l10n:** japanische Durchsicht, Iteration 5 - sechs Stadtklima-Befunde, einstimmig; und die Zahlenbereiche bleiben liegen (c3b2344)
+- Maintenance: Version 1.28.24 (japanische Durchsicht, Iteration 4). (bae5994)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/japanese-localization-review-484733 (ccc40e1)
+- Fixed: **l10n:** japanische Durchsicht, Iteration 4 - vier Zeichenklassen auf null, und die zweite Extraktionsluecke (2fcdc0a)
+- Maintenance: Version auf 1.28.23 nach dem Merge. (e23ad79)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/french-localization-review-b895b3 (6b89a41)
+- Maintenance: Version auf 1.28.22 nach dem Merge (die parallelen Sitzungen hatten 1.28.19 bis 1.28.21 belegt). (0107981)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/french-localization-review-b895b3 (1faca6a)
+- Fixed: **l10n/fr:** das Prozentzeichen kam aus dem Code und kannte die Sprache nicht. (a52e58d)
+- Maintenance: Version auf 1.28.22 - 1.28.20 und 1.28.21 waren von den parallelen Sitzungen (b9c94526, 39b91bf3) schon belegt. (958f6a0)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/infallible-edison-1e0926 (a6f3c19)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/infallible-edison-1e0926 (d69aa10)
+- Changed: Merge origin/main (zweiter Durchlauf) — Version auf 1.28.20, Shell-Slice wieder schluesselweise (061f8a7)
+- Maintenance: Version auf 1.28.19 - 1.28.18 war von der parallelen Franzoesisch-Sitzung (91bf1056) belegt. (b9c9452)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/japanese-localization-review-484733 (16e06d7)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/japanese-localization-review-484733 (cf6a6fe)
+- Fixed: **l10n:** japanische Durchsicht, Iteration 3 - 55 von 87 Befunden, plus drei Klassen bis zum Rest von null (cf6dbf0)
+- Fixed: **l10n/fr:** die beiden Blurb-Tabellen sagen dasselbe auf Englisch und etwas anderes auf Franzoesisch - die Haelfte davon, die kein Geschmack ist. (821b34d)
+- Fixed: **l10n:** die Flaeche, die kein Prueflauf je gelesen hat - 34 Korrekturen in Werten, die in ARRAYS standen (ac27ae4)
+- Changed: Merge origin/main in die englische Durchsicht — drei Konflikte von Hand, zwei davon generiert (9eba27d)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/french-localization-review-b895b3 (af24f3d)
+- Fixed: **l10n:** japanische Durchsicht, Iteration 2 - 45 von 79 Befunden, die zwei Gegenleser tragen; der Register-Durchgang bleibt liegen, weil er halb waere (e789361)
+- Fixed: **i18n:** Englische Lokalisierung, Durchgang 5 und 6 — der Apostroph, und die Tabellen, die der Waechter gar nicht geoeffnet hatte (d0138ec)
+- Fixed: **l10n/fr:** das UI-Woerterbuch gegen die englische Vorlage gelesen, die Windrose auf Franzoesisch. (20ab542)
+- Fixed: **l10n/de:** Durchgang 3 - vier Spitznamen in geraden Anfuehrungszeichen, drei Ostsee-Orte im Baltikum, und der Waechter bekommt eine eigene Frist. (f7367cf)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/german-localization-review-28f25e (75c74cd)
+- Fixed: **l10n/de:** Durchgang 2 - drei veraltete Exonyme, englische Wortstellung in vier Seitentiteln und eine Klammer, die ihrem eigenen Satz widersprach. (5f7a39b)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/french-localization-review-b895b3 (cea6886)
+- Fixed: **l10n/fr:** das Wort VOR dem Platzhalter verschmilzt im Franzoesischen mit dem Namen, der hineinfaellt. (b45e64d)
+- Maintenance: Version auf 1.28.15 - 1.28.14 war von der parallelen Franzoesisch-Sitzung (b5fcec81) schon belegt. (2707f5d)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/japanese-localization-review-484733 (c0158be)
+- Fixed: **i18n:** Englische Lokalisierung, Durchgang 4 — eine Schreibung je Wort, und ein Waechter dafuer (37d1966)
+- Changed: Merge remote-tracking branch 'origin/main' into claude/german-localization-review-28f25e (2b36462)
+- Fixed: **l10n/de:** Durchgang 1 der deutschen Durchsicht - falsche Fachbegriffe, Lehnuebersetzungen und drei Typografie-Klassen, die der Waechter nicht sehen konnte. (ab7d627)
+- Fixed: **i18n:** Englische Lokalisierung, Durchgang 3 — die lange Prosa spricht wieder eine Variante (e736793)
+- Fixed: **i18n:** Englische Lokalisierung, Durchgang 2 — die SEO-Ansichtstexte (8956ebe)
+- Fixed: **l10n/fr:** zwei Apostroph- und zwei Leerzeichen-Formen im franzoesischen Korpus auf die Hausform. (b5fcec8)
+- Fixed: **i18n:** Englische Lokalisierung, Durchgang 1 — das UI-Woerterbuch spricht wieder britisches Englisch (e2ecb76)
+
+## v1.32.1 — 2026-09-20
+
+- Fixed: **geocode:** eine Wiederholung, die wirklich wiederholt - und §42-Reihenfolge (6ad66dd)
+
+## v1.32.0 — 2026-09-20
+
+- Added: **hero:** dauerhafte Ortsbilder-Ablage in der Java-api + schlankere Navigationsleiste (61fb280)
+
+## v1.31.1 — 2026-09-20
+
+- Added: **hero:** §29 - das Niederschlagsmodul, und zwar nur wenn es etwas zu sehen gibt (51c7b70)
+
+## v1.31.0 — 2026-09-20
+
+- Added: **hero:** Phase 9 - Stundenleiste, Heute-Karte und Warnungen, auf beiden Flaechen (556f7ea)
+
+## v1.30.0 — 2026-09-20
+
+- Added: **hero:** die Uebersicht traegt denselben Hero wie die Ortsseite (470e353)
+
+## v1.29.3 — 2026-09-20
+
+- Fixed: **hero:** drei Waechter des Hauses hatten recht (v1.29.3, Nachtrag) (cf40bd3)
+- Fixed: **hero:** drei Umbruchbefunde bei 320 px (9c95d57)
+
+## v1.29.2 — 2026-09-20
+
+- Added: **hero:** der Hero steht auf der Ortsseite - und vier Befunde aus dem Livelauf (ab5a6bb)
+
+## v1.29.1 — 2026-09-20
+
+- Added: **hero:** Bildaufloesung - Anbieter, Budget, Ablage, Same-Origin-Proxy (e155a1b)
+
+## v1.29.0 — 2026-09-20
+
+- Added: **hero:** Fundament des Wetter-Hero - Themen, Kontrast-Waechter, Bildbewertung (57a40fb)
+
+## v1.28.29 — 2026-09-20
+
+- Fixed: **l10n:** japanische Zahlenbereiche - die Wellenlinie, und der Code, der sie bisher umging (02e2502)
+
+## v1.28.28 — 2026-09-20
+
+- Fixed: **l10n:** zh-Wortlautbefunde aus dem Strich-Durchlauf - zwei von vier angenommen (1c909d4)
+
+## v1.28.26 — 2026-09-20
+
+- Fixed: **l10n:** Lunda Norte — der Tippfehler steckt in der QUELLE, nicht im Schluessel (f93da5c)
+
+## v1.28.25 — 2026-09-20
+
+- Fixed: **l10n:** cn/taizhou trug den Namen der falschen Stadt — 台州 → 泰州 (e7d76b9)
+
+## v1.28.21 — 2026-09-20
+
+- Fixed: **l10n/zh:** das 破折号 eng gesetzt — die 15 Titel und die 35 Stellen, die der Assembler nie sieht (39b91bf)
+
+## v1.28.20 — 2026-09-20
+
+- Fixed: **l10n/legal:** ko/vi/zh versprachen ein Cookie-Banner, wo die Quelle Widerruf und lokale Wahlmoeglichkeiten zusagt (fa2751e)
+
+## v1.28.18 — 2026-09-20
+
+- Fixed: **l10n/fr:** auch die Laender-Ranglisten verschmelzen jetzt, und die schweren franzoesischen Tests bekommen ihre eigene Frist (v1.28.18). (91bf105)
+- Fixed: **l10n/ja:** der vierte U+2015-Strich und die Waechterluecke, die ihn durchliess (d1e5bf1)
+
+## v1.28.14 — 2026-09-20
+
+- Fixed: **l10n:** japanische Durchsicht, Iteration 1 - 25 von 42 Befunden, die zwei Muttersprachler unabhaengig tragen, plus die Saetze, die erst der CODE zusammenbaut (56ae013)
+
+## 2026-09-19 (pre-versioning) — 2026-09-19
+
+- Maintenance: Versionsstand nachziehen - ddafd45a hat budget.txt entfernt, ohne die Version mitzunehmen. (ed4eb54)
+- Maintenance: budget.txt entfernen - eine Messdatei aus dem Scratchpad, die in 30955b51 mitgerutscht ist. (ddafd45)
+- Added: **seo:** Aufgabe 2 - die Sitemap von 266.540 auf rund 49.000 URLs, und die Regel „kein noindex in einer Sitemap" als Pruefung statt als Vorsatz. (e5d5c3c)
+- Fixed: **seo:** AdSense-Zweitpruefung, Aufgaben 1, 3, 4 und 5 - ein Ortsname je Seite, kein METAR-Versprechen, kein Strich ohne Erklaerung, kein alter Build beim Wiederkehrer. (30955b5)
+- Added: **seo:** Die vier letzten offenen Punkte - drei duenne Verteilerseiten, der fehlende dritte Absatz auf /about, der Betreff-Platzhalter und ein Test, der teuer war ohne scharf zu sein. (ff8a5a7)
+
+## v1.28.8 — 2026-09-19
+
+- Added: **seo:** Die vier EINSTIEGSSEITEN tragen jetzt auch eigene Messwerte - sie waren die letzte unbehandelte Stufe. Nach dem Deploy von v1.28.8 live nachgemessen: /de/beach-weather 105 Woerter Fliesstext und NULL Messwerte ueber 5.956 Woertern Namen, /de/ski-weather 86, /de/mountains 186, /de/surf-spots 145 - also genau das Muster, das eine Ebene tiefer schon behoben war, nur in der Hauptnavigation. CollectionHubLive holt zwoelf gestreute Eintraege in EINEM gebuendelten Abruf und setzt Absatz und Chipreihe darueber; /beach-weather 2.405 Straende zu messen waeren 13 Anfragen je Fenster fuer ein Dutzend sichtbarer Zeilen. (59ff6bd)
+- Fixed: **l10n:** Gegenlesung der Hub-Texte, Teil 2 - der ARTIKEL vor einem variablen Substantiv. Spanisch "procede de abedul" braucht "del abedul", italienisch "dalla betulla", portugiesisch "da bétula", katalanisch "del bedoll" - aber {type} wechselt zwischen sechs Pflanzen mit verschiedenem Genus (el abedul, la ambrosía, las gramíneas) und {pollutant} zwischen sechs Schadstoffen. Ein fester Artikel waere bei der Haelfte falsch, also dieselbe Loesung wie beim AQI-Band: Apposition statt Rektion. Zweite Klasse: das Verb bei {active} = 1. "2 des 6 allergènes ... sont" ist richtig, "1 des 6 allergènes ... sont" nicht; franzoesisch, italienisch und rumaenisch bekommen eine nominale Fuegung. Nicht betroffen und deshalb NICHT angefasst: spanisch, portugiesisch und katalanisch ("hay", "há", "hi ha" sind unveraenderlich), nordisch ("er"/"finns" gelten fuer jede Zahl), lettisch und litauisch ("ir", "yra"). Dazu zwei Kleinigkeiten aus dem Lesen: chinesisch stand "空气良", eine Tabellenzelle statt eines Satzes (jetzt "空气质量：良"), und vietnamesisch fehlte die Einstufung ("hôm nay Tốt" -\> "hôm nay ở mức Tốt"). Von 16 maschinellen Verdachtsstellen waren 14 FEHLALARME, jeder einzeln geprueft statt repariert: {range} ist eine Zeitspanne und kein Zaehler, "ir"/"yra" sind unveraenderlich, "— {verdict}" ist eine Praepositionalphrase - und das ungarische "a(z)" sah nach einer sichtbaren Kruecke aus, ist aber die etablierte Konvention bei variablem Anlaut und steht 370-mal im Bestand (519f02f)
+
+## v1.28.7 — 2026-09-19
+
+- Fixed: **l10n:** Gegenlesung der Hub-Texte, Teil 1 - das AQI-Band ist ein ADJEKTIV, das mit "Luftqualitaet" uebereinstimmt, und der Satz machte "die Luft" zum Subjekt. Spanisch "El aire ... es Buena" (aire m., Buena f.), franzoesisch "L'air ... est Bonne", portugiesisch "O ar ... está Boa", katalanisch "L'aire ... és Bona", polnisch "Powietrze ... jest Dobra" (n. gegen f.), russisch "Воздух ... Хорошее" (m. gegen n.), griechisch "Ο αέρας ... Καλή" (m. gegen f.); deutsch und niederlaendisch trugen "nur" das grossgeschriebene Adjektiv mitten im Satz. In 26 Sprachen steht das Band jetzt als Etikett hinter dem Doppelpunkt - dort ist jede Form richtig, und der Satz bleibt auch dann heil, wenn eine Bandbezeichnung spaeter geaendert wird. Zweite Klasse: im Slawischen regiert das Zahlwort auch das VERB ("są 2", aber "jest 5"), und {active} laeuft von 0 bis 6 - geschrieben war durchweg der Singular, also bei 2, 3 und 4 falsch; pl/cs/sk/sl/hr bekommen eine nominale Fuegung ohne Kopula. Dritte Klasse: Orts- und Gattungsname in regierter Stellung, die die aelteren Dateien noch trugen, weil sie VOR dem Fund vom 19.09. entstanden (pl "w {city}", el "σε {city}" ohne Artikel, pl/hr "od {type}"). Dazu ein echter SACHfehler aus dem Kontext-Durchgang ueber alle fuenf Seitentypen: wetOne sagte "Regenwahrscheinlichkeit", der Wert ist aber precipProbMax - auf /beach-weather eine harmlose Verkuerzung, auf /ski-weather neben "Corvatsch -1°" schlicht falsch; 30 Sprachen auf den genauen Begriff gezogen (ja/ko waren schon richtig, fi ebenfalls, vi bleibt mangels gaengigem Begriff bei "mưa"). Neuer Waechter hub-copy.inflection.guard mit drei von Hand geprueften Ausnahmen samt Begruendung und einer Pruefung, dass die Ausnahmeliste nicht veraltet (0c3621b)
+
+## v1.28.6 — 2026-09-19
+
+- Fixed: **data:** KORREKTUR einer eigenen Messung - "2.405 Straende, null ab 60 m" aus v1.28.5 war falsch. Das Pruefskript zaehlte ein Fehlerobjekt der Schnittstelle als EINE Zeile (\`Array.isArray(j) ? j : \[j\]\`), und weil Open-Meteo pro Minute drosselt, hat es bei 25 Bloecken zeitweise 25 statt 2.405 Orte gemessen und dann pflichtschuldig "null Befunde" gemeldet. Dieselbe Bauform hatte schon der erste Durchgang, mit dem ich die urspruenglichen "91" ermittelt habe - auch diese Zahl war zu klein. Die jetzt erzeugte Momentaufnahme misst mit Fehlererkennung, Abgleich der Zeilenzahl und Wiederholung nach Drosselung: 2.405 Straende, davon 229 ab 60 m. Die 91 korrigierten Faelle sind davon NICHT betroffen - alle 28 Stichproben liegen unter 60 m, jede Ersatzkoordinate war vor dem Setzen einzeln bestaetigt. Der Rest ist zum grossen Teil KEIN Fehler: "Sand Harbor (Tahoe)" liegt auf 1.906 m, weil der Lake Tahoe dort liegt, und auf kleinen Vulkaninseln (Komoren, Taveuni, Sokotra, Lofoten) traegt die ~11 km breite Gitterzelle die Inselmittelhoehe, was kein Verschieben aendert. Deshalb eine RATSCHE statt einer Schwelle: beach-coords.guard pinnt die 229 als bekannt, laesst die Liste schrumpfen, aber nicht wachsen - ein neu aufgenommener Strand ab 60 m faellt auf, ein korrigierter muss aus der Liste heraus. Dazu prueft sie, dass JEDER Strand des Datensatzes in der Momentaufnahme steht, und als Selbstprobe, dass ihr eigenes Muster ueberhaupt noch Straende findet - denn genau daran ist die vorige Messung gescheitert (fcecfda)
+
+## v1.28.5 — 2026-09-19
+
+- Fixed: **data:** Die restlichen 72 kuratierten "Straende" lagen im Landesinneren - damit sind alle 91 Faelle korrigiert. Ischia stand auf 688 m, Thassos auf 652, Nusa Penida auf 484; Margarita Island trug glatt 11.0/-64.0, also einen Inselschwerpunkt und keine Koordinate. Die Strandseite zeigte dort die Lufttemperatur des Hinterlands neben der Wassertemperatur der Kueste, und der Badekomfort-Wert verrechnet beides - auf Tenerife waren das im ersten Durchgang 7 Grad Luft gegen 24,6 Grad Wasser. Wo der Blurb den Strand benennt, ist genau der genommen: Kelingking, Anse Lazio, Whitehaven, Cloud 9, Myrtos, Sarakiniko, Source d'Argent, Seven Mile Beach, Ramla Bay, La Cinta, Lopes Mendes. VERFAHREN: jeder Vorschlag wurde VOR dem Setzen per Hoehenabfrage geprueft, nicht danach. Runde 1 bestaetigte 55 von 72 unter 40 m; fuer die harten 17 kam Runde 2 mit je zwei Alternativen derselben Insel, 16 davon landen bei 0 bis 8 m. Drei meiner Erstvorschlaege waren SCHLECHTER als der Bestand und sind verworfen worden (Mljet 190-\>219 m, Elba 66-\>491 m, Dhermi 177-\>250 m) - die Zweitvorschlaege liegen bei 8, 0 und 0 m. Einzige Restspanne ist Ios mit 44 m gegen vorher 153; mehr gibt die Insel nicht her, ihre Gitterzelle traegt die Inselmittelhoehe. Nachmessung ueber den ganzen Datensatz: 2.405 Straende, NULL ab 60 m. Das Messwerkzeug liegt jetzt im Repo (scripts/beach-elevation-snapshot.mjs) statt im Scratchpad, weil die Ratsche dagegen noch aussteht: sie braucht eine netzfreie Momentaufnahme aller 2.405 Hoehen, und der Erzeuger ist ins STUNDENLIMIT der Schnittstelle gelaufen (63f0825)
+
+## v1.28.4 — 2026-09-18
+
+- Fixed: **l10n:** Gegenlesung der neuen Sammel-Hub-Texte - 280 Zeilen in 14 Sprachen umgeschrieben, weil der Ortsname in einer REGIERTEN Stellung stand. localizedCity() antwortet den Nominativ, und meine Vorlagen setzten ihn hinter Praepositionen und in Kasusendungen: polnisch "trafi do {warm}" wird zu "do Berlin" statt "do Berlina", finnisch "{name} UV-indeksi" zu "Valletta UV-indeksi" statt "Valletan", ungarisch "{name} helyen", lettisch "pie {name}", griechisch "στο {name}" mit falschem Artikel bei femininen Namen. Oslo und Palermo TARNEN den Fehler, weil sie in diesen Sprachen unflektierbar sind - Berlin, Madryt und Rzym sind es nicht, und genau die stehen auf den Seiten. Der Name steht jetzt durchgehend im Nominativ: als Subjekt, als Apposition oder hinter Doppelpunkt/Gedankenstrich - dieselbe Disziplin, mit der schon {region} entschaerft wurde, und dieselbe, die weekday-placeholder.guard fuer Wochentage durchsetzt. Zweiter Befund: die Laengeneinheit stand lateinisch in jeder Schrift ("4.806 m" mitten im russischen Satz), waehrend dieselben Vorlagen ihre Kilometer laengst richtig schrieben; sie ist jetzt Teil der Sprache (м, μ, م, متر) und nicht mehr des Formatierers. Beide Pruefungen bleiben als WAECHTER: collection-facts.inflection.guard (fand 51 Stellen in 14 Sprachen) und .typography.guard mit einer SELBSTPROBE davor - denn der erste Durchgang meldete "keine Befunde" und hatte gar keine Zusicherung, der Einbau der expect-Zeile war stillschweigend fehlgeschlagen. Dabei fiel ein zweiter Werkzeugfehler auf: mein Sprachblock-Muster verschluckte das fuehrende Zeilenende und traf nur JEDE ZWEITE Sprache, weshalb Deutsch, Arabisch, Bulgarisch und Japanisch nach dem ersten Lauf ohne Einheit dastanden (f4b2745)
+
+## v1.28.3 — 2026-09-18
+
+- Added: **seo:** /best-weather/\<land\> trug 119 Woerter Fliesstext - und zwar dieselben 119 auf Deutschland, Spanien und Frankreich. Dabei ist das die Seite mit den besten Voraussetzungen der ganzen Website: sie holt die Messwerte ihrer Staedte ohnehin, um sie zu ranken. Der neue Absatz kostet deshalb KEINEN zusaetzlichen Abruf - collectionProse nimmt die Briefs, die die Rangliste schon hat, und spricht aus, was in ihnen steht: wo es am waermsten ist, wie weit Nord und Sued auseinanderliegen, wer trocken bleibt, wo der UV-Wert steht. Dafuer ist der Absatz-Teil aus collectionLive herausgeloest, damit ihn auch Seiten nutzen koennen, die ihre Werte schon haben. Eine Einordnung dazu korrigiert: /best-weather selbst (159 Woerter, null Prosa) ist KEIN duenner Inhalt, sondern ein absichtlicher Weiterleitungs-Rumpf mit noindex - die frueher gemessene Null war die richtige Zahl an der falschen Stelle. Dazu acht Faelle in collection-facts.test.ts gegen erfundene, aber realistische Werte, weil diese Seite am Java-Ortsspeicher haengt und auf dem Entwicklungsrechner ihre Rangliste gar nicht rendert - die Rechnung dahinter ist trotzdem pruefbar: dass der Spannungssatz beide Enden mit Namen nennt, dass er unter 4 K schweigt und der schwaechere Satz eintritt, dass eine Seeseite die WASSER-Temperatur fuehrt und nie beide nebeneinander, dass vier Nachbarlaender verschiedene Formulierungen bekommen und dieselbe Seite ihre behaelt, und dass der Motor ohne Daten schweigt statt zu erfinden (3df0406)
+
+## v1.28.2 — 2026-09-18
+
+- Added: **seo:** Die acht duennen Ansichts-Hubs tragen jetzt Messwerte und einen eigenen Absatz - vorher trugen von sechzehn geprueften Hubs VIERZEHN keine einzige Zahl im gecrawlten HTML, und der Text beschrieb, was die STADTSEITE zeigt ("Sie umfasst die naechsten 48 Stunden in Ein-Stunden-Schritten..."). ViewHubLive stellt zwoelf Staedte MIT ihrem aktuellen Wert ueber FAQ und Beschreibung, verlinkt jede in genau diese Ansicht und formuliert darueber einen Absatz aus eben diesen Zahlen - "Zwischen Havanna mit 29° und Moskau mit 12° liegen heute 17°" steht auf keiner Stadtseite und kann dort auch nicht stehen. Je Ansicht eine andere Staedtemenge, also andere Saetze: /hourly-weather spannt Oslo gegen Bangkok, /travel-weather Moskau gegen Sydney, /flood-risk Dakar gegen Johannesburg. Drei Fehler dabei gefunden und behoben, alle drei still: (1) der Block haing an topWorldCities, und faellt der Java-Ortsspeicher aus, ist die Liste LEER - der Block verschwand wortlos, waehrend das Verweis-Raster daneben unverdaechtig 24 Staedte zeigte, weil das sich aus der kuratierten Reserve fuellt, die keine Koordinaten traegt; jetzt mit Rueckfall auf travel-data. (2) Zwoelf aufeinanderfolgende Eintraege der kuratierten Liste sind zwoelf europaeische Staedte - "von Edinburgh im Norden bis Genf im Sueden, 1.082 km" ist auf einer Weltansicht eine armselige Spanne, also Abtastung mit Schrittweite. (3) Die Schrittweite 17 auf 119 Staedten traf genau SIEBEN Indizes, weil 119 = 7 x 17 - sie wird jetzt hochgezaehlt, bis sie teilerfremd ist. Dazu city.count in 34 Sprachen und revalidate 86400 -\> 1800 auf allen sechzehn Routen (d8db39c)
+
+## v1.28.1 — 2026-09-18
+
+- Added: **seo:** Derselbe Motor auf Ski, Gipfel und Surfspots - und damit tragen alle vier Sammel-Vertikalen eigene Texte statt einer Schablone mit getauschtem Ländernamen. Die Laender- und Kontinent-Hubs von /ski-weather, /mountains und /surf-spots holen ihre Eintragswerte jetzt gebuendelt (eine Anfrage je Seite, Schluessel sind die Koordinaten - also teilen sich alle 34 Sprachfassungen denselben Abruf) und formulieren daraus denselben variierenden Absatz wie die Strand-Hubs. Was dabei herauskommt, steht auf keiner Detailseite: /de/mountains/country/italy sagt "Stromboli meldet 21°, Mont Blanc nur -7° - 28° Unterschied", /de/ski-weather/country/switzerland nennt Savognin mit 11° gegen Corvatsch mit -1° und meldet St. Moritz mit 100 % Regenwahrscheinlichkeit als Ausnahme, /de/surf-spots/country/portugal spannt Jardim do Mar mit 25° Wasser gegen Supertubos mit 16°. Gipfel fuettern zusaetzlich den Hoehen-Fakt aus ihrem eigenen Saatgut ("Den hoechsten Punkt dieser Seite traegt Mont Blanc mit 4.806 m"). Dazu tragen die Listen selbst endlich Messwerte im gecrawlten HTML - Italien 66 Gradzeichen, Schweiz 49, vorher null. Plumbing: lat/lon durch die vier Saatgut-Typen (PlaceSeed, ResortSeed, PeakSeed, SurfSeed), SurfRegionHub von synchron auf async, revalidate 86400 -\> 1800 auf allen zwoelf Routen, weil ueber dem statischen Verzeichnis jetzt Messwerte stehen (27dbb92)
+
+## v1.28.0 — 2026-09-18
+
+- Added: **seo:** Die Laender-Hubs trugen auf JEDEM Land dieselben Saetze - Spanien 187 Woerter Fliesstext, Griechenland 187, Oesterreich 144, Schweiz 144, Portugal 118, Frankreich 118. Gleiche Zahl heisst byte-gleiche Prosa mit getauschtem Ländernamen, und wer /country/greece oeffnete, erfuhr nichts ueber Griechenland. Diese Iteration baut den Motor dagegen und setzt ihn auf die Strand-Hubs: seo/collection-facts.ts rechnet aus den Eintraegen DIESER Seite Fakten mit Aussagekraft (Nord-Sued-Spanne mit den Namen der beiden Enden, waermstes Wasser, Spanne zwischen waermstem und kaeltestem Ort, trockene gegen nasse, UV-Spitze, staerkster Wind), waehlt hoechstens einen je Familie und ordnet sie mit einem Startwert aus dem Seitenschluessel - Spanien bekommt eine andere Auswahl UND eine andere Formulierung als Griechenland, und beide behalten ihre ueber jeden Abruf hinweg. Die Vorlagen stehen in 34 Sprachen; die wertgetriebenen Saetze nennen ORTE statt Gattungen und sind deshalb ueber alle vier Vertikalen teilbar, ohne ein Substantiv ungebeugt in eine fremde Kasusform zu zwingen. Zwei Fallen dabei selbst gebaut und wieder ausgebaut: "… Straende in {region}" erzeugt "in Niederlande" und "in Türkei" (franzoesisch "en Espagne" richtig, "en Portugal" falsch) - der Ländername steht jetzt als Apposition vor dem Doppelpunkt; und im Slawischen regiert das Zahlwort den Kasus ("3 plaże", aber "5 plaż"), weshalb dort jede zaehlende Vorlage eine nominale Fuegung ist. Dazu traegt die Liste endlich die Werte, die ihr eigener Vorspann seit je verspricht: getMarineSparse holt die Wassertemperatur fuer bis zu 200 Koordinaten in EINER Anfrage (die Meeres-Schnittstelle kann Mehrpunkt-Abrufe - die erste Fassung hatte das Gegenteil angenommen und den Fakt deshalb weggelassen). 65 Messwerte im gecrawlten HTML von /beach-weather/country/spain statt null. Waechter: collection-facts.coverage prueft 34 Sprachen auf Vollstaendigkeit, erhaltene Platzhalter, mindestens zwei Formulierungen fuer die immer feuernden Saetze und fremde Schrift im Satz - Letzteres fand sofort ein koreanisches Zeichen mitten im chinesischen (7040a22)
+
+## v1.27.12 — 2026-09-18
+
+- Fixed: **l10n:** Zwei deutsche FAQ-Antworten der Hubs /beach-weather und /ski-weather waren halb von "Sie" auf "du" umgestellt worden und standen seither grammatisch falsch live: "so siehst du auf einen Blick, welcher Strand die besten Bedingungen hat, und OEFFNEN ihn" und "sodass du Pisten- und Tiefschnee-Bedingungen einschaetzen KOENNEN". Beide Male blieb die Sie-Verbform stehen, nachdem das Subjekt getauscht war - die englische Vorlage sagt "so you can ... then open any one", und genau diese Doppelstruktur ueberlebt eine Anrede-Umstellung nicht. Gefunden nicht von einem Leser, sondern beim Nachmessen der Hub-Seiten: ein Muster ueber die deutschen Zeichenketten, das " du " gegen eine folgende Plural-/Infinitivform stellt, findet die Klasse in Sekunden und meldete genau diese zwei (der dritte Treffer, "sodass du planen kannst", ist richtig). Beide Seiten stehen in der Hauptnavigation (d7376d6)
+
+## v1.27.11 — 2026-09-18
+
+- Fixed: **seo:** Zwei Punkte der AdSense-Liste standen nur halb - der 24-Stunden-Verlauf fehlte auf /air-quality, und "Flughaefen in deiner Naehe" war eine Namensliste unter einer Reihe voller Messwerte. Beim Nachmessen gegen die urspruengliche Vorgabe blieben genau diese zwei Luecken: der Luft-Hub zeigte Momentanwert, sechs Schadstoffe und den treibenden Schadstoff, aber nicht den Verlauf - und der Momentanwert allein sagt nicht, ob die Luft sich gerade bessert oder ob die Spitze erst kommt. Er traegt jetzt dieselbe Stundenleiste wie die Ortsseite (HourlyBarStrip, gerechnet und beschriftet in hub-place-block, weil der Block ein Client ist und keine Schwelle im Browser-Bundle tragen soll). Der Standort-Block des Flughafen-Hubs zeigte Name und Abstand, zwei Zentimeter unter Kacheln mit Sicht, Wind, Bewoelkung und Flugkategorie; er zeigt jetzt dieselben Kacheln, plus den Abstand. Damit Hub und Hub nicht auseinanderlaufen, ist der Kachelbau aus AirportHubBoard nach lib/seo/airport-tiles.ts gezogen - eine zweite Ableitung der Flugkategorie waere genau die Drift, die den Hub einen Platz anders bewerten laesst als die Seite dahinter - und die Darstellung in AirportTileGrid, eine Komponente ohne Hooks und ohne Direktive, die Server- und Client-Seite teilen. Die Route /api/hubs/nearby liefert die Kacheln nur auf live=1 und dann mit kurzer Zwischenspeicherung (900 s statt einem Tag): eine Flugkategorie kippt binnen einer Stunde von VFR auf IFR. Das Praefix der Ziel-URLs wird aus lang ABGELEITET und nicht aus der Anfrage uebernommen. Gemessen auf 360 px: kein waagerechter Ueberlauf; Frankfurt zeigt FRA/HHN/GHF mit 12/103/106 km (ff76fc8)
+
+## v1.27.10 — 2026-09-18
+
+- Fixed: **l10n:** Muttersprachler-Gegenlesung der neuen Texte in 34 Sprachen - zwei Tore, 435 geaenderte Zeilen. Verfahren wie in der Hausregel: zwoelf KALTLESER je Sprachfamilie bekamen nur den fertigen Anzeigetext, ohne Vorlage, ohne Zweck, ohne Befund (~410 Erstbefunde), danach zwoelf unabhaengige GEGENLESER mit Vorlage UND einem erzeugten Glossar der Etiketten, die auf denselben Seiten schon stehen. Der zweite Leser hat 69 Vorschlaege VERWORFEN und rund 40 abgeaendert - franzoesisch ist "lac d'air froid" der Fachterminus, islaendisch meint "kuldapollur" das Hoehenkaeltetief statt des Kaltluftsees im Tal, und das arabisch vorgeschlagene Tamyiz waere beim realen Wert 6 grammatisch umgekippt; Daenisch und Finnisch gingen ohne eine Verwerfung durch, Katalanisch mit 9 von 18. Vier Klassen fand vorher ein Skript: die Prosa ZITIERT Etiketten der Seite und nannte die "Modell-Uebereinstimmung" in 16 Sprachen anders als die Startseite (dazu vier AQI-Baender, ja stand 「良」 statt 「良好」); ps("aqi.usAqi") lautet in ALLEN Sprachen woertlich "US AQI", waehrend der Fliesstext 33 Eigenuebersetzungen erfunden hatte ("IQA américain", "ABD HKİ"); die Saisonnotiz nannte Pflanzen anders als die Kachel darueber, bulgarisch sogar "елха" (Tanne) statt "елша" (Erle) und arabisch "الجار" (Nachbar) statt der Erle; und ein estnisches "torми-" trug zwei kyrillische Buchstaben mitten im Wort. Acht Sprachen meldeten unabhaengig denselben unlogischen Satz - "berechnet die Koordinaten des Flugplatzes aus den Modellen" -, das war ein Fehler der englischen VORLAGE und ist dort behoben; dazu die portugiesische Rechtschreibung auf die Norm des Bestands gebracht (2318d1e)
+
+## v1.27.9 — 2026-09-18
+
+- Fixed: **ui:** Oben stand Prosa, wo Messwerte hingehoeren - und auf 375 px lief die Kachelzeile ineinander (Nutzerbefunde 18.09.). Die beiden Einleitungsabsaetze des Flughafen-Hubs standen direkt unter der H1 und schoben die Live-Reihe unter die Falz: wer die Seite auf dem Handy oeffnete, sah zwei Absaetze Text und keine einzige Zahl. Sie stehen jetzt am Fuss der Ansicht, dort, wo diese Website ihre Fliesstexte ohnehin fuehrt (erst die Antwort, dann die FAQ, dann die Erklaerung); dasselbe fuer den Saisonkalender auf /pollen und den Grenzwert-Kasten auf /air-quality. In der Flughafen-Kachel steht das Etikett jetzt UEBER dem Wert statt daneben: zwei Spalten teilen sich auf 375 px rund 150 px, und "Wolkenuntergrenze" neben "Unbegrenzt" passte dort nicht. Gemessen auf 360 px: kein waagerechter Ueberlauf mehr auf keiner der drei Seiten (77e65df)
+
+## v1.27.8 — 2026-09-18
+
+- Fixed: **seo:** Zwei neue Vorhersage-Aufrufstellen holten ohne Zeitzone - der Waechter forecast-tz-wiring hat sie gemeldet, und zwar zu Recht: faellt Open-Meteo aus, antwortet MET Norway, und dessen Produkt traegt keine Zone. Der Mapper raet sie dann aus dem Laengengrad, was die Tagesbuckets um bis zu einen vollen Tag verschiebt (Kiritimati liegt bei -157° und ist UTC+14). Die Live-Reihe des Flughafen-Hubs und der Ortsblock der Hubs /pollen und /air-quality loesen die Zone jetzt ueber timezoneForCoords auf, bevor sie holen - beim Ortsblock ist das nicht kosmetisch, denn "ab 09:00 waescht Regen die Pollen aus der Luft" ist eine ORTSZEIT. Beide stehen nun in der Waechterliste, damit die naechste Aufrufstelle wieder auffaellt (7c9a6d4)
+
+## v1.27.7 — 2026-09-18
+
+- Added: **seo:** /about hatte 258 Woerter und keinen Menschen dahinter, /contact 74 - beides zu duenn fuer eine Website mit 300.000 erzeugten Unterseiten. /about bekommt vier Bloecke, SSR und in der Sprache der URL (der AboutView darueber ist ein Client und rendert im SSR Englisch): wer dahintersteht (Name aus SITE\_OPERATOR, also aus derselben Quelle wie das Impressum - kein zweiter Name, der auseinanderlaufen koennte), die Datenquellen einzeln und verlinkt (Open-Meteo, MET Norway, DWD ICON, ECMWF/ERA5, Copernicus CAMS) mit je einem Satz, was daraus kommt, wie die Modelle kombiniert werden und wie die "Modell-Uebereinstimmung" der Startseite entsteht (zwei Absaetze fuer das staerkste Alleinstellungsmerkmal, das nirgends erklaert stand), und wo die Vorhersage schwach ist - Sommergewitter, Talnebel, Schneefallgrenze, Pollen ausserhalb Europas - mit dem Vorrang amtlicher Warnungen. /contact ist nach ANLIEGEN gegliedert: Datenfehler melden (mit vorbereitetem Betreff und den drei Angaben, die eine Meldung brauchbar machen), Widget und Datenzugang, Presse und Datenanfragen; die Antwortzeit ist von "wenige Werktage" auf 48 Stunden konkretisiert. 34 Sprachen; dabei die Anrede an die Rechtsseiten angeglichen (de/es/pt/nl/ro/el/hu/bg/hr/sl/lt/lv/et/ca/tr/fa siezen dort - der Kasten "Schreiben Sie uns" stand sonst direkt ueber "Schreib uns") (2dfcbc2)
+
+## v1.27.6 — 2026-09-18
+
+- Added: **seo:** Die Hubs /pollen und /air-quality beschrieben, was eine ANDERE Seite zeigt - woertlich stand auf /de/pollen "Drei Dinge zum Pruefen: Welcher Pollen ist hoch / Heutige Risikostufe / Die naechsten Tage", und keines dieser drei Dinge war auf der Seite; /de/air-quality versprach "Sie fuehrt mit dem Gesamtindex, dann dem treibenden Schadstoff" und zeigte weder das eine noch das andere. Rund 200 bzw. 217 Woerter, kein einziger Messwert. Jetzt traegt jeder Hub den Ortsblock der Stadtseite selbst: Allergiker-Ampel, Kacheln, 4-Tage-Ausblick und alle sechs Allergene - bzw. US-AQI, Europaeischer AQI, sechs Schadstoffe mit Tagesspitze und der treibende Schadstoff -, jeweils mit einer Fliesstext-Zeile darueber, die dieselben Zahlen ausspricht (fuer Pruefer, Snippet und Screenreader). Dazu je ein Absatz, den keine Ortsseite hat: der Saisonkalender der sechs gemessenen Allergene (Erle ab Januar bis Ambrosia im Oktober, mit Nord-Sued- und Hoehenversatz) und WHO-Richtwert gegen EU-Grenzwert (PM2,5 5 gegen 25 µg/m³, ab 2030 10) mit der Begruendung, warum "gut" nach EAQI nicht "gesund" heisst. Schliesslich die crawlbaren Staedtelisten mit Live-Plaketten, die die Ortsseiten laengst rendern. Gerechnet und uebersetzt wird serverseitig (/api/hubs/place + hub-place-block), der Client zeichnet nur - kein Wort und keine Schwelle im Browser-Bundle, und Hub und Ortsseite koennen nicht auseinanderlaufen. Neue Prosa in 34 Sprachen, Waechter in hub-copy.coverage.test.ts; Franzoesisch mit geschuetztem Leerzeichen, Nordeuropa mit Halbgeviertstrich, Japanisch mit doppeltem Gedankenstrich (typography.guard gruen). revalidate 1800 auf allen vier Routen, weil ueber dem statischen Text jetzt Messwerte stehen (f8aa648)
+
+## v1.27.5 — 2026-09-18
+
+- Added: **seo:** Die schwaechste Seite der Website trug 78 Woerter und keinen einzigen Messwert - /airport-weather war eine nackte Laenderliste ("Afghanistan 33 · Aegypten 26 · … · Deutschland 120"), ohne Einleitung, ohne Erklaerung, ohne Zahl, und stand so in der Hauptnavigation. Jetzt von oben: zwei erklaerende Absaetze (Sicht, Wolkenuntergrenze, Seitenwind, Vereisung; wen es betrifft; woher die Daten kommen) in 34 Sprachen, die sechs meistgesuchten Flughaefen der Seitensprache mit LIVEN Werten (Flugkategorie, Sicht, Wind, Bewoelkung, Wolkenuntergrenze - dieselbe Ableitung wie die Flughafenseite selbst), die Flughaefen am Standort des Besuchers (HubNearby kennt jetzt kind=airport und filtert auf indexierbare Plaetze, damit der Block nicht auf noindex-Seiten zeigt), und erst danach das Verzeichnis - aufklappbar, weil 238 Laenderchips ein Nachschlagewerk sind und kein Seitenanfang. FAQ mit vier Fragen inkl. FAQPage-LD: die beiden, die die Flughafenseiten schon in 34 Sprachen beantworten (Kategorien, METAR/TAF), plus Wolkenuntergrenze und Seitenwindkomponente. revalidate 86400 -\> 1800, weil ueber dem statischen Datensatz jetzt Messwerte stehen (bab37b8)
+
+## 2026-09-18 (pre-versioning) — 2026-09-18
+
+- Tests: **sitemap:** Ratsche - jede Sitemap-Kategorie muss das Index-Tor benennen, das sie spiegelt - eine neue Kategorie ohne Eintrag laesst den Test fehlschlagen; dazu bleibt der Retired-Filter gepinnt. Grund: Sitemap und Seite beantworten dieselbe Frage zweimal, und jedes Auseinanderlaufen bewirbt noindex-Seiten (17.09. Zweitorte 12 von 20, 18.09. Pollen 8 von 20) (6240a67)
+
+## v1.27.0 — 2026-09-18
+
+- Fixed: **seo:** Sieben weitere Datensperren nahmen bei Upstream-Aussetzern den Index-Platz - Solar, Regen-Nowcast, UV, Hitzestress, Waldbrand, Landwirtschaft und Hochwasser entscheiden ihre Indexierbarkeit an der gerade geholten Messung; ein Fehlschlag schrieb noindex fuer 30 Minuten in den ISR-Eintrag. Live 18.09. nach dem Deploy: 11 von 80 Solar-Stichproben noindex (Calgary, Guadalajara, Dewas), Luftqualitaet und Regen dank v1.26.98/v1.27.0 bereits 0. withLastGood in last-good.ts (neben lastGoodJson der Ranglisten): letzte VOLLSTAENDIGE Messung 6 h im KV-Cache, bei Fehlschlag wird sie geliefert; nie gemessene Orte bleiben null (ed77de5)
+
+## v1.27.2 — 2026-09-18
+
+- Fixed: **seo:** Stunden- und Klima-Copy versprach drei Dinge, die die Seite nicht zeigt - in 34 Sprachen (039d3d5)
+
+## v1.27.1 — 2026-09-18
+
+- Fixed: **seo:** Widget-Seite Meta-Beschreibung auf 156 Zeichen - live gemessen 161, also einen ueber dem Snippet-Budget (09f3f47)
+
+## 2026-09-17 (pre-versioning) — 2026-09-17
+
+- Fixed: **seo:** Prognose-Ausfall nahm Stadtseiten den Index-Platz - primaryCityRobots entscheidet an hasForecastData(fc); fallen beide Quellen (Open-Meteo, MET Norway) aus, schrieb der Fehlschlag noindex in den ISR-Eintrag fuer das ganze Fenster. Live-Audit 17.09.: 31 von 340 Stichproben aus den cities-Chunks noindex, darunter Aix-en-Provence (140k), Tyler und Deerfield Beach. getForecastCached spiegelt jede vollstaendige Prognose 6 h in den KV-Cache und liefert sie bei Fehlschlag; unvollstaendige werden nie gespiegelt (7122bb0)
+- Fixed: **seo:** Ausfall der Luftdaten nahm ganzen Familien den Index-Platz - /air-quality und /pollen entscheiden ihre Indexierbarkeit an hasAirQualityData(ext); ein Fehlschlag der einzigen Quelle (Open-Meteo, rate-limitet leicht) schrieb noindex in den ISR-Eintrag und hielt es 30 Minuten. Live gemessen 17.09. im Minutenabstand: 79 von 80 Stichproben noindex, wenig spaeter 4 von 12. getAirExtCached spiegelt jede gute Messung in den geteilten KV-Cache (6 h) und liefert sie bei Fehlschlag aus; nur ein Ort ohne je gemessene Daten bleibt null (echte fehlende Abdeckung) (c3c95cd)
+- Fixed: **radar:** Finnischer Titel ohne Radar versprach weiter 'sadetutka' - \_noradar-Titel jetzt 'sadeennuste' wie die gepruefte H1 ohne Radar; Test verbietet 'tutka' ohne Radar (cda07b6)
+- Added: **radar:** Regenradar auf lizenzsichere amtliche Quellen umgestellt, Radar-Titel nur bei echter Abdeckung - RainViewer verbietet kommerzielle Nutzung; Stadt-Radar (rain-nowcast) und /weather-map zeigen jetzt DWD (CC BY 4.0), NOAA/NWS MRMS (gemeinfrei), ECCC/MSC GeoMet und FMI (CC BY 4.0) als WMS-Kacheln ueber den eigenen Proxy. Neue Registry lib/radar: Abdeckung aus den Abdeckungsmasken der Dienste selbst abgeleitet (DWD/FMI graue Maske, MSC RADAR\_COVERAGE\_RRAI.INV, um eine Zelle erodiert; NOAA Umriss Lower 48), Laenderkennung entscheidet Grenzfaelle Richtung nationalem Dienst (Berlin/Muenchen dwd, Chicago noaa, Toronto msc, Helsinki fmi, Paris/London/Istanbul/Dubai/Tokio keins). /api/radar?provider= liest schichtbezogene GetCapabilities (DWD 18 KB statt 863 KB), nur beobachtete Zeiten (DWD: \<= neueste REFERENCE\_TIME), max. 13 Bilder ~10 min ueber 2 h, 60 s Prozess-Cache. /api/tiles/radar/\<provider\>/\<zeit\>/\<z\>/\<x\>/\<y\>.png prueft Anbieter, 3-h-Fenster + Schrittraster, Zoom 1..9 und Kachel im Radarkasten, GetMap mit expliziter TIME, graue Keine-Abdeckung-Maske (DWD/FMI) entfernt, immutable; bei Fehler transparente Kachel fuer 60 s. Stadtseite: ohne Anbieter kein Radarblock; metaTitle/metaDesc/H1 sagen nur mit Radar "Regenradar", sonst die frueheren geprueften Texte unter nowcast.\*\_noradar (byte-genau aus 1228151b, Suffixform wird geclampt); nowcast.breadcrumb wieder neutral (Chip-Label aller Staedte). radarIntro ohne "alle 10 Minuten" (Intervalle 2-6 min) in 34 Sprachen, zweiter Leser: 34x OK. /weather-map: gemeinsame Zeitleiste ueber alle vier Dienste, je Dienst Doppelpuffer-Quellen mit bounds/maxzoom/Quellenvermerk, Legende = Farbskala des Dienstes im Bild (mm/h bzw. dBZ), ausserhalb keine Radarebene und keine Legende. lib/rainviewer, RainViewer-Kachel-Allowlist und -Attribution entfernt; Waechter gegen Rueckkehr. (8171814)
+- Changed: Merge branch 'worktree-agent-a99d7037defdf2e2c' into radar-official-sources (418818a)
+- Changed: Merge branch 'worktree-agent-ac3ac043439aeac85' into radar-official-sources (f2b9da6)
+
+## v1.26.99 — 2026-09-17
+
+- Fixed: **seo:** 37 chinesische Meta-Beschreibungen verlaengert + Ski-Vorlage entzerrt - Bing 'zu kurz' (zh war mit 32-66 Zeichen die kuerzeste Sprache); jetzt 80-129. Entwurf, zwei Gegenleser, Abgleich, beide bestaetigt; Impressum bleibt (Gegenleser: die angehaengte Aufzaehlung haette Haftung und Datenschutz unter TMG Paragraf 5 gestellt). Fakten korrigiert: Leit-Index ist der US-AQI (EAQI nur als Zusatz), 24-Stunden-Verlauf ist die NAECHSTE Tageshaelfte, die Stundentabelle hat keine Windrichtung, Unwetterquellen auch ECCC/MetService/BoM/WMO SWIC, Laenderliste zeigt Tageshoechst-/Tiefstwert, METAR ist modellgerechnet (kein 'Beobachtung'). SKI: composeMetaDesc laesst der Vorlage nach einem eigenen Einleitungssatz nur ~48 Zeichen - selbst gemessen ueber alle 115 zh-Leads (78-97 endeten auf '…'). Neuer optionaler Schluessel metaDescLead (kurze Fassung, '未来7天新雪' statt des falschen '本周新雪') fuer Seiten MIT Lead, die lange metaDesc fuer die ~431 ohne; SkiView waehlt, andere Sprachen unveraendert. Mobile-Spiegel fuer 12 Schluessel (9afc809)
+
+## v1.26.97 — 2026-09-17
+
+- Fixed: **seo:** 27 japanische Meta-Beschreibungen verlaengert - Bing 'zu kurz' (43-69 Zeichen); jetzt 91-130 mit belegten Seiteninhalten. Entwurf, zwei Gegenleser, Abgleich, beide 27/27 bestaetigt. Fakten korrigiert statt uebernommen: Bodentemperatur nur bis 54 cm (Feuchte 81), 'Frostgrenze' wie auf der Seite, MeteoAlarm als Sammelplattform statt nationaler Dienst, Pollen 'Birke' und 5 Stufen ab 'keine', Solar zeigt Spitzenleistung statt Uhrzeit, Laenderliste zeigt Hoechst-/Tiefstwert statt aktueller Temperatur. Impressum (Rechtstext) und die erzeugte climate-city-locales bleiben unveraendert; event-meta .ts direkt + ja.json. Mobile-Spiegel fuer 8 geteilte Schluessel (7f455ce)
+
+## v1.26.96 — 2026-09-17
+
+- Fixed: **seo:** 26 koreanische Meta-Beschreibungen verlaengert - Bing 'zu kurz' (41-69 Zeichen, Bing zaehlt Zeichen); jetzt 95-133 mit echten Seiteninhalten (Hubs, page.\*Desc-Untertitel, Surf-/Ski-/Event-/News-Vorlagen). Entwurf, zwei Gegenleser (Fakten gegen Seitencode: z. B. kein Windrichtungs-Stundenwert, keine Duenung im Pro-Board, naechste statt vergangene 24 h), Abgleich, beide 26/26 bestaetigt; Impressum unveraendert. event-meta: .ts direkt + ko.json (Generator nicht neu gelaufen: die .ts ist den JSON-Quellen anderer Sprachen voraus). Mobile-Spiegel strings\_generated.dart fuer die 10 geteilten Schluessel (6783eab)
+
+## v1.26.94 — 2026-09-17
+
+- Tests: Einbett-Widget in die Zeitzonen-Aufruferliste - forecast-tz-wiring meldete /embed/weather als undeklarierten getForecastDirect-Aufrufer (seit v1.26.94 rot auf main); die Route reicht city.timezone durch (f5bf6d9)
+- Added: **seo:** kostenloses Wetter-Widget zum Einbetten als Backlink-Quelle - Bing Webmaster 17.09.: 1 verweisende Domain. /embed/weather ist ein Route-Handler (kein Seitenrahmen, keine Werbung, kein Skript) mit Aktuell + bis 5 Tagen in 34 Sprachen, °C/°F, hell/dunkel, noindex, und einem gefolgten Link auf die Stadtseite (Sprachversion nur wenn indexierbar). Nur /embed/\* ist framebar: next.config nimmt den Pfad aus der globalen Regel (eigene CSP frame-ancestors \*, ohne X-Frame-Options), nginx-map ebenso; Ruckfall resolveCityServer wie die Stadtseite. Generator /weather-widget (EN, Sitemap core, Link von /about) mit Vorschau und iframe-Code; Tests fuer Escaping, Parameter, Header beider Schichten (f30a0d4)
+
+## v1.26.95 — 2026-09-17
+
+- Fixed: **seo:** Regions-Hub-Beschreibung laenger und zutreffend in 31 Sprachen - Bing meldete 84-99 Zeichen (17 Sprachen), und 'Vorhersage fuer jede Stadt der Region' stimmte nicht: der Hub listet bis zu 80 Staedte mit aktueller Temperatur. Neuer EN-Text + 30 Uebersetzungen (Entwurf, zwei unabhaengige Gegenleser, Abgleich, beide bestaetigt 30/30; Rahmen vor dem Doppelpunkt unveraendert, da er mit ungebeugten Namen funktioniert). EN-Seite las eine handkopierte Zeichenkette statt des Woerterbuchs; beide Metadaten jetzt ueber fitMetaDesc (lange Regionsnamen). Ratsche: \>=100 (CJK 70) mit 'Sud, Haiti', \<=160 mit langem Namen (cf9c804)
+
+## v1.26.93 — 2026-09-17
+
+- Fixed: **seo:** Flaggen ohne leeres alt - Bing Webmaster zaehlt alt="" als fehlendes ALT-Attribut (19 Seiten, bis zu 60 Flaggen je Seite, 17.09.). Dekorative Flaggen tragen jetzt den ISO-Code als alt und bleiben aria-hidden, Screenreader hoeren also weiterhin nichts doppelt; Waechter flag-alt.guard und Flag-Test angepasst (d6f2681)
+
+## v1.26.92 — 2026-09-17
+
+- Fixed: **sitemap:** Zweitort-Chunk bewarb noindex-Seiten - shadowed-cities listete gleichnamige Zweitorte ab 10.000 Einwohnern, die Seite indexiert sie aber erst ab dem Stadt-Boden 20.000 (seit v1.25.67). Live-Audit 17.09.: 12 von 20 Stichproben noindex (Richmond TX, Dover NJ, Takahama ...). Sitemap fragt jetzt max(SHADOWED\_TWIN\_MIN\_POP, PRIMARY\_CITY\_MIN\_POP) ab; Ratsche gegen primaryCityRobots (61d50ca)
+
+## v1.26.91 — 2026-09-17
+
+- Maintenance: **release:** Regenradar auf amtlichen Quellen (DWD, NOAA/NWS, ECCC/MSC, FMI) statt RainViewer, Radar-Titel in 34 Sprachen nur bei echter Abdeckung, /weather-map umgestellt (a1d8433)
+
+## v1.26.90 — 2026-09-16
+
+- Fixed: **seo:** Flughafen-Detailseiten nur noch fuer buchbare Flughaefen ab 1.800 m Bahn plus kuratierte Drehkreuze im Suchbestand - 8.839 Sitemap-URLs (309k hreflang-Alternativen) brachten seit Start 1 Klick und 134 Impressionen. isIndexableAirport: 3.552 statt 8.601 Seiten; Rest noindex,follow, aus der Sitemap, keine Links von Stadt-, Land- und Nachbarflughafen-Leisten; Verzeichnis bleibt vollstaendig, nicht indexierbare Eintraege rel=nofollow. Bekannte Datenluecke: Flughaefen ohne Bahnlaenge (z. B. Nizza) (1228151)
+
+## 2026-09-16 (pre-versioning) — 2026-09-16
+
+- Added: **seo:** Regenradar-Karte auf den Stadt-Nowcast-Seiten - die Suche "Regenradar \<Stadt\>" bekommt eine echte, auf die Stadt zentrierte RainViewer-Schleife (letzte ~2 h, 10-min-Bilder, Abspielen/Pause, Zeitregler, Zeitstempel, Stadtmarker, Legende Universal Blue, Quellenzeile RainViewer + OSM/CARTO), direkt unter der Jetzt-Kachel in allen 34 Sprachen. Server rendert nur die Huelle (Ueberschrift, Satz, Rahmen mit fester Hoehe); maplibre-gl + CSS liegen hinter einem dynamischen import(), der erst 300 px vor dem Viewport feuert - kein maplibre im Start-JS, kein CLS. Kein Autoplay bei prefers-reduced-motion, Karte folgt dem Theme live, Quelle maxzoom 7 (Grenze der freien API). Neue Schluessel nowcast.radar\* (EN/DE + 32 Sprachen, Muttersprachler-Pruefung offen); Tests fuer Huelle, Lazy-Import und Reduced-Motion (7ae03f7)
+- Added: **seo:** Regen-Nowcast-Stadtseiten zielen auf "Regenradar \<Stadt\>" - Titel, H1, Meta-Description und Brotkrume (zugleich Chip-Label) in 34 Sprachen auf den muttersprachlichen Radar-Suchbegriff umgestellt (de Regenradar, en Rain Radar, nl Regenradar statt Marke Buienradar, fr Radar de pluie, es Radar de lluvia, it Radar pioggia, pl Radar opadów, fi Sadetutka, ja 雨雲レーダー, ko 비구름 레이더, zh 天气雷达 ...). "Nowcast" sucht niemand; einzige Klicks kamen ueber fi "sadetutka \<stadt\>". Stadtname ungebeugt (Bindestrich-/Doppelpunkt-Apposition), Kopf bis zur Stadt ueberlebt den Titel-Clamp. Zweites Tor: 4 Leser, 15 Aenderungen uebernommen (ro Radar meteo/ploaie, ca per a El -\> Stadt vorn, lt mieste {city} raus, fa-H1 Ezafe, sv/da/nb Titelnomen, nl buienverwachting, bg/el Artikel, zh-Chip 降雨雷达). Hub-Titel unveraendert (kein Radar auf dem Hub); Invariant-Budget nowcast 69 -\> 58 (1725588)
+
+## v1.26.89 — 2026-09-16
+
+- Fixed: **seo:** Fuenf Seitenfamilien ohne Nachfrage aus dem Suchbestand genommen - Windenergie (12.061 Sitemap-URLs, 1 Impression seit Start), Segelflug/Prognosesicherheit/Luftqualitaets-Verlauf (5.913 URLs, 17 Impressionen) und Bergwetter je Stadt (12.061 URLs, 276 Impressionen, 1 Klick): noindex,follow fuer Stadt- und Hubseiten, keine Sitemap-Kategorien mehr (Chunks 404), keine Links aus Cluster/Nachbar-/Weltleisten. Prognose-Varianten (/tomorrow, /hourly ...) in der Sitemap erst ab 500k statt 50k Einwohnern (96k-URL-Kategorie, 658 Impressionen); Seiten-Gate unveraendert. Zentrale Liste lib/seo/retired-views.ts, Nutzerentscheid 16.09. (3dbf2d6)
+
+## v1.26.88 — 2026-09-16
+
+- Performance: **cache:** ISR-Eintraege in Redis 3,3x kleiner - Rohbytes + brotli (Fenster 4 MB) statt base64-JSON + gzip; der Seiteninhalt steht in HTML, RSC und Segmenten mehrfach, das 32-KB-gzip-Fenster sah die Wiederholungen nicht. /de/weather/germany/munich 373 -\> 112 KB. 1 GB Redis fasste nur ~2.000-2.500 Seiten, Googlebot traf fast nur kalte Renders (p50 0,16 -\> 0,48 s). Alte gzip-/JSON-Eintraege bleiben lesbar (30107a7)
+
+## v1.26.87 — 2026-09-16
+
+- Fixed: **seo:** Weltleisten verlinkten Alias-Staedte als noindex-Seiten - WorldViewStrip (15 Ansichten, 34 Sprachen) und SeoWorldStrip zogen aus CITIES inklusive "Bali (Denpasar)" und "Lisbon (Sintra)"; deren Slugs (/fire-weather/indonesia/bali-denpasar, /weather/portugal/lisbon-sintra) sind live noindex. Neue alias-freie LINKABLE\_CITIES, Waechter erweitert (a8628aa)
+
+## v1.26.86 — 2026-09-16
+
+- Fixed: **seo:** Interne Links fuehrten Googlebot in den noindex-Schwanz - GSC 16.09.: 60.721 Seiten "durch noindex ausgeschlossen", 169 von 180 Beispielen Sprachversionen, zuletzt gecrawlt 14./15.09.; seit 25.08. Position ~14 -\> 60-75. Zwei Lecks: (1) Vergleichsseiten verlinkten jeden Vorschlag in der laenderpraefixierten Form (mali\_bamako-vs-france\_paris), die die Zielseite per Konstruktion noindext - jetzt loest der Server je Vorschlag den indexierten Slug auf, ohne indexierbares Paar keine Pille; (2) 20 Ansichten (Nachbar-/Landesleisten, Mehr-fuer-Cluster, Stadtseiten-Chips, Empfehlungen) filterten mit der ENGLISCHEN Schwelle (50k/300k) und verlinkten die Sprachversion, die unter 500k noindex ist (/de/outdoor-weather/germany/munich -\> 8 noindex-Nachbarn) - jetzt citySecondaryIndexableLang/cityMicroNicheIndexableLang, Werbe-Gate der Mikro-Nischen ebenso. Waechter localized-link-gate.guard (b5d8892)
+
+## v1.26.85 — 2026-09-16
+
+- Fixed: **ui:** Live-Rundgang ueber 97 Ansichten in 7 Breiten - Ueberbreiten, Ueberschneidungen, Platzhalter und Tippflaechen behoben (7d7301c)
+
+## v1.26.84 — 2026-09-16
+
+- Fixed: **a11y:** Lese-Schleier fuer das dunkle Thema - der feste Wetterhimmel ist oben hell (Schnee #aebfde, klar #7cb4f5, Wolken), Text darueber fiel unter AA: Brotkrumen 1,02 : 1, Zeilen in den 0,70-Glaskarten bis 2,9 : 1, Seitenleiste bei Schnee kaum lesbar. Playwright-Messung auf der Stadtseite (3 Breiten, 8 Lagen Tag/Nacht, 7 Scrolltiefen, Pixel hinter echtem Text): 1.883 himmelbedingte AA-Ausfaelle -\> 444, keiner mehr unter 4,23 und keiner mehr in Glas. Schleier je Lage ueber Wolken/Sonne/Nebel, unter der Vignette, im hellen Thema aus; Kontrast-Ratsche in WeatherBackground.test.tsx (c4255cd)
+
+## v1.26.83 — 2026-09-16
+
+- Fixed: **weather:** Aktuelle Werte der Stadtseite waren best\_match allein neben gemischten Stunden und Tagen - Temperatur, gefuehlt, Feuchte, Wind, Boeen, Richtung, Druck und Bewoelkung jetzt aus der Mischung der aktuellen Stunde (minutengenau interpoliert), Niederschlag (15-min-Summe) und is\_day bleiben; /api/brief holt dafuer zwei Stunden (forecast\_hours=2) und entfernt sie wieder (5cb13cd)
+
+## v1.26.82 — 2026-09-16
+
+- Fixed: **weather:** Stufenzeile der Prognosesicherheits-Karte im hellen und dunklen Thema lesbar - hell -800 statt -600 (2,75-4,34 -\> \>=4,54 : 1), dunkel emerald/amber-300 und rose-200, weil die Karte ohne Glas direkt ueber dem Wetterhimmel liegt; Kontrast-Ratsche im Karten-Test (79e0eab)
+
+## v1.26.81 — 2026-09-16
+
+- Fixed: **dashboard:** Modell-Pille im hellen Thema lesbar und auf schmalen Telefonen ohne Umbruch mitten im Ausdruck - Web und App (1693624)
+
+## v1.26.80 — 2026-09-16
+
+- Fixed: **weather:** Prognosesicherheits-Karte erschien auf keiner Stadtseite - Modell-Streuung jetzt aus den Stundenwerten der aktuellen Stunde, robuste Regel nach der schwaechsten Groesse, vier Modelle ohne best\_match, Konsens-Einsicht von der Stadtseite genommen (03afd58)
+
+## v1.26.79 — 2026-09-16
+
+- Fixed: **l10n:** nl-Badge "Modelovereenkomst" las sich als Mustervertrag - jetzt "Modelvergelijking" in Web und App, Zwei-Tore-Pruefung mit Gegencheck, Kurzform wegen Badge-Breite (ec86390)
+
+## v1.26.78 — 2026-09-16
+
+- Fixed: **l10n:** Tiefes Anfuehrungszeichen mit Schreibmaschinen-Zeichen geschlossen - 16 Stellen in lv/is/bg/cs/hr/sl/nl/da auf das Hauspaar gesetzt, neuer Waechter in typography.guard (a8485b7)
+
+## v1.26.77 — 2026-09-16
+
+- Added: **l10n:** Prognosesicherheits-Karte der Stadtseite in allen 34 Sprachen - Ausgangstext faktengeprueft, Zwei-Tore-Pruefung, Modellliste per Intl.ListFormat (63fad04)
+
+## v1.26.76 — 2026-09-16
+
+- Tests: **l10n:** Waechter gegen doppelt maskierte Leerzeichen-Escapes - zwei oder mehr Backslashes vor u00a0/u202f/u2009 in web/src/lib (4e09dd4)
+
+## v1.26.75 — 2026-09-16
+
+- Fixed: **l10n:** Solar-Kachel "Performance ratio" in allen 34 Sprachen - Fachbegriff je Sprache per Zwei-Tore-Pruefung, Fussnote/Hub angeglichen, Kachelreihe 2+1 auf dem Handy (b4f6cd5)
+
+## v1.26.74 — 2026-09-16
+
+- Fixed: **l10n:** Doppelt maskierte geschuetzte Leerzeichen - 45 Ski-Leads (uk/el/tr, Zahl vor Einheit) und fr farming.faqA2Site zeigten den Escape-Text statt des Zeichens (243f9f8)
+
+## v1.26.73 — 2026-09-16
+
+- Fixed: **l10n:** Buchstabenleiste im Alphabet der Seite, Ortsnamen mit Zusatz ausserhalb der Lateinschrift, strittige ar/fa-Namen, Gebirgssatz fuer den hoechsten Gipfel (a4c1704)
+
+## v1.26.72 — 2026-09-16
+
+- Fixed: **l10n:** Typografie-Waechter liest jetzt auch Sprach-Arrays (de: \[ { q, a } \]) - 162 Gedankenstriche, 16 franzoesische geschuetzte Leerzeichen, 2 deutsche Anfuehrungszeichen in pro-faq, climate-risk-hub-l10n und view-seo (505a895)
+
+## v1.26.71 — 2026-09-16
+
+- Added: **home:** Staedte-Raster der Startseite nur auf Desktop und kuratiert - Westeuropa, USA, Japan, Kanada, Dubai, Rio, Mexiko-Stadt statt Schanghai/Kinshasa/Lahore (c1feb58)
+
+## v1.26.70 — 2026-09-16
+
+- Fixed: **ui:** Kategorie-Streifen der Wetter-Einsichten war nie sichtbar - .glass-Rahmen schlug border-s-4 (7180a52)
+
+## v1.26.69 — 2026-09-16
+
+- Fixed: **insights:** Regenkarte erst ab 50 % und nie mit 0 mm, Trockenfenster nicht ueber die Nacht, Nachtminimum bis zum Morgengrauen (8c52a13)
+
+## v1.26.68 — 2026-09-15
+
+- Added: **l10n:** Wetter-Einsichten der Stadtseite in allen 34 Sprachen - Zahl/Uhr/Datum je Seitensprache, {period}/{since} als Daten, Zwei-Tore-Pruefung (f532446)
+
+## v1.26.67 — 2026-09-15
+
+- Fixed: **l10n:** Ortsnamen auf /ar und /fa - acht Darstellungswege ueber die vorhandenen Namenstabellen, 91 ar/fa-Exonyme per Zwei-Tore-Pruefung (6eb3f95)
+
+## v1.26.66 — 2026-09-15
+
+- Fixed: **ui:** Runde 3 ueber Haupt- und Spezialansichten - englische Bloecke, ja/ko/vi/zh-Texte, Solar-Kacheln, Oktoberfest, AQI-Kopf, RTL (6f83b31)
+
+## v1.26.65 — 2026-09-15
+
+- Fixed: **ui:** Nebenansichten dunkel + Arabisch - RTL-Spiegelung, InfoTip-Ueberbreite, AQI-Kontrast, Tagesstreifen, Sparkline-Rand (658633e)
+
+## v1.26.64 — 2026-09-15
+
+- Fixed: **ui:** sin/cos-Bitdrift Node/Browser machte die Flughafen-Hydration-Warnung - Trig-SVGs gerundet, Monatskoepfe umbrechend (e04828f)
+
+## v1.26.63 — 2026-09-15
+
+- Fixed: **ui:** UX-Rundgang ueber 68 Ansichten - Ueberlaeufe, Touch, Konsolenfehler, 0°-Geistertag, aeltere Dashboard-Elemente (64de7c3)
+
+## v1.26.62 — 2026-09-15
+
+- Added: **ski:** Hoehenprofil kompakt, Schneegrenze lesbar, Stationen im Bild (b72acaf)
+
+## v1.26.61 — 2026-09-15
+
+- Added: **deploy:** Preflight vergleicht die Server-.env mit den Compose-Defaults, nur Namen, nie Werte (34be1f9)
+
+## v1.26.60 — 2026-09-15
+
+- Added: **seo, deploy:** api meldet ihre Version und ihren Sitemap-Boden, die Sitemap verweigert sich bei abweichenden Boeden (v1.26.60, api 1.3.2) (0ba3eac)
+
+## v1.26.59 — 2026-09-15
+
+- Added: **deploy:** Sitemap-Waechter prueft die Live-Sitemap gegen die Seiten, mit Alarm je Familie (6057731)
+
+## v1.26.58 — 2026-09-15
+
+- Fixed: **deploy:** api wird mitgebaut, wenn ihr laufendes Image hinter dem Checkout liegt; Images tragen ihren Commit, Deploy-Tests laufen in CI (a7121d6)
+
+## v1.26.57 — 2026-09-14
+
+- Added: **theme:** Design folgt automatisch dem Dunkelmodus von Browser, Handy oder Windows (abdfab0)
+
+## v1.26.56 — 2026-09-14
+
+- Added: **longrange, severe:** Konfidenzkegel mit echten 35 Tagen und verstaendlicher Darstellung, Unwetter-Karten ohne Null-Werte (de80ffd)
+
+## v1.26.55 — 2026-09-14
+
+- Added: **nowcast:** Regen-Nowcast modernisiert - Statuskarten mit Icons und Anzeigen, Kapsel-Diagramme, klarer Trocken-Zustand (02199a9)
+
+## v1.26.54 — 2026-09-14
+
+- Fixed: **archive:** eigener Schalter und 30-s-Budget fuer den ERA5-Archivabruf, Reiseabruf mit eigenem Web-Schalter (v1.26.54, api 1.3.1) (8168f8f)
+
+## v1.26.53 — 2026-09-14
+
+- Added: **compare:** Top-Vergleiche statt Kontinent-Bloecken, Urlaubsvergleiche nur Top-Paare, 3 bis 6 je nach Breite (bdc9810)
+
+## v1.26.52 — 2026-09-14
+
+- Fixed: **ui:** Mond, Sterne, Schnee und Wind in den Wetter-Icons auf hellen Karten sichtbar (69afbf9)
+
+## v1.26.51 — 2026-09-14
+
+- Performance: **besttime:** Wind/Sonne-Abruf mit Lastabwurf, damit er den Open-Meteo-Schutzschalter nie oeffnet (4115005)
+
+## v1.26.50 — 2026-09-14
+
+- Fixed: **copilot:** Mobile und Kanon auf die geprueften Web-Formulierungen nachgezogen (131e5ef)
+
+## v1.26.49 — 2026-09-14
+
+- Fixed: **compare:** Suchliste der Ortsauswahl wird nicht mehr von der Kennzahl-Karte verdeckt (c244519)
+
+## v1.26.48 — 2026-09-13
+
+- Added: **besttime:** Monat fuer Monat mit Hoch/Tief, Regentagen, Wind, Sonne und Luftfeuchte (f743ee7)
+
+## v1.26.47 — 2026-09-13
+
+- Added: **seo:** IndexNow bekommt einen Aufrufer — deploy/indexnow-push.py mit Tageslimit (c9c91eb)
+
+## v1.26.46 — 2026-09-13
+
+- Performance: **crawler:** ExaSearchBot gesperrt, 403 und Disallow (17056fd)
+
+## v1.26.45 — 2026-09-13
+
+- Fixed: **seo:** kurze Hub-Descriptions in 31 Sprachen ausgebaut, zu lange satzgenau auf 160 gekuerzt (177ca43)
+
+## v1.26.44 — 2026-09-13
+
+- Fixed: **seo:** unveroeffentlichte Sprachpraefixe (/th, /hi, /id …) liefern echten 404 statt Soft-404 (3364c30)
+
+## v1.26.43 — 2026-09-13
+
+- Fixed: **seo:** zh/ja/ko-Meta-Descriptions ausgebaut — Bing-Warnung „zu kurz" auf 209 Seiten (6aca9e6)
+
+## v1.26.42 — 2026-09-13
+
+- Fixed: **i18n:** Laender-Warnungsseite zeigt Warnungstitel in der Seitensprache statt Meteoalarm-Englisch (a1459a7)
+
+## v1.26.41 — 2026-09-13
+
+- Fixed: **warnings:** eindeutige Warnungs-IDs, wenn eine CAP-Warnung mehrere Gebiete abdeckt (85ced0c)
+
+## v1.26.40 — 2026-09-12
+
+- Fixed: **ux:** Wörterbuch-Cache nach Deploy, Event-Datumssätze in 13 Sprachen, Gipfelleiste, Kacheln, Tippziele (79c2bf1)
+
+## v1.26.39 — 2026-09-12
+
+- Fixed: **ux:** 4.031 verborgene Eintraege wieder erreichbar — Verzeichnisreihen mit Mehr-Knopf; Mindestschrift 10 px (cac6601)
+
+## v1.26.38 — 2026-09-12
+
+- Performance: **ui:** Mehr-Knopf und Strand-Abzeichen aus dem Sprite — /beach-weather 1.257 -\> 1.124 KB (23a4aaf)
+
+## v1.26.37 — 2026-09-12
+
+- Performance: **hubs:** Hover-Pfeil als CSS, Event-Karte mit einer Farbvariable — /beach-weather -164 KB, /event-weather -134 KB (6aa7807)
+
+## v1.26.36 — 2026-09-12
+
+- Performance: **hubs:** Gipfel- und News-Karten als kompakte Daten — /mountains -52 %, /weather-news -44 %; Warmer erst nach dem Purge (f2d4550)
+
+## v1.26.35 — 2026-09-12
+
+- Performance: Flagge und Medaillon als Utility, /mountains 1,82 MB; Cache-Vorwaermskript nach Deploy (bacbfc5)
+
+## v1.26.34 — 2026-09-12
+
+- Performance: **hubs:** hundertfach wiederholte Klassen und Icons verdichtet — Hub-HTML bis -35 % (5967125)
+
+## v1.26.33 — 2026-09-12
+
+- Fixed: **mobile:** Kacheln, Mehr-Menue und Reisekarten kompakter; Inseln in der Suche (dd9b5d2)
+
+## v1.26.32 — 2026-09-12
+
+- Fixed: **ux:** 404 bleibt stehen, Live-Werte auf Luft-/Pollen-/UV-Hub, Sonnenzeiten nicht dreifach (f56a464)
+
+## v1.26.31 — 2026-09-12
+
+- Fixed: **search:** Ortssuche findet gemeinte Staedte, Fokus sofort, CSP fuer Google-CMP (524d181)
+
+## v1.26.30 — 2026-09-11
+
+- Fixed: **weather:** grosse Ansichten, Iteration 3 — leere Kacheln, Luecken, Chips im Dunkelmodus (00ba468)
+
+## v1.26.29 — 2026-09-11
+
+- Fixed: **weather:** grosse Ansichten, Iteration 2 — Zeilenlaenge, 16-Tage-Zeilen, Link-Karten (c2931fd)
+
+## v1.26.28 — 2026-09-11
+
+- Fixed: **weather:** grosse Ansichten, Iteration 1 — Diagramm vor Hydration, Copilot-Raster, kein Layout-Sprung (03ca836)
+
+## v1.26.27 — 2026-09-11
+
+- Maintenance: **l10n:** tote Event-Schluessel entfernt, hr-Wortstellung (14acc8f)
+
+## v1.26.26 — 2026-09-11
+
+- Fixed: **l10n:** Copilot ortsneutral, Monatsnamen beugungsfrei in 12 Sprachen (d6bafa1)
+
+## v1.26.25 — 2026-09-11
+
+- Fixed: **l10n:** 40 Befunde des zweiten Tors zur Welle 4 (61e6cae)
+
+## v1.26.24 — 2026-09-11
+
+- Fixed: **l10n:** Wetter-News-Leads und Klimawandel-Seiten beugungsfrei in 16 Sprachen (a68b14c)
+
+## v1.26.23 — 2026-09-11
+
+- Fixed: **l10n:** 103 Befunde des zweiten Tors zur Welle 3 (22b26be)
+
+## v1.26.22 — 2026-09-11
+
+- Fixed: **map:** sichtbarer Titel auf /weather-map, Tablet-Anordnung ohne Ueberlappung (904ec80)
+
+## v1.26.21 — 2026-09-11
+
+- Fixed: **map:** Bedienelemente der Wetterkarte verkleinert und entflochten (c6e3fe7)
+
+## v1.26.20 — 2026-09-11
+
+- Fixed: **l10n:** Laender-, Regions-, Orts- und Eventnamen beugungsfrei in 48 Dateien (55eeed4)
+
+## v1.26.19 — 2026-09-11
+
+- Added: **copilot:** Ratgeber-Spalte unter /weather-copilot entfernt; Abstand vor dem View-Intro (139e1b7)
+
+## v1.26.18 — 2026-09-11
+
+- Fixed: **l10n:** Ortsnamen in 36 weiteren Sprachdateien beugungsfrei in 14 Sprachen (e7d3826)
+
+## v1.26.17 — 2026-09-11
+
+- Added: **compare:** Europa-Vorschlaege auf 6 westeuropaeische, Sachtext vor die FAQ (9847ffb)
+
+## v1.26.16 — 2026-09-11
+
+- Added: **outlook:** aufklappbare Liste aller Laender unter /weather-map-forecast entfernt (fc35e4a)
+
+## v1.26.15 — 2026-09-11
+
+- Fixed: **l10n:** 688 Vorlagen der sekundaeren Ansichten beugungsfrei in 14 Sprachen (efd4569)
+
+## v1.26.14 — 2026-09-11
+
+- Fixed: **l10n:** 242 Satzvorlagen der Wetter-Varianten beugungsfrei in 13 Sprachen (7d395b6)
+
+## v1.26.13 — 2026-09-11
+
+- Tests: **news:** 9 rote WeatherNewsView-Tests an title.absolute angepasst (c2c5196)
+
+## v1.26.12 — 2026-09-11
+
+- Fixed: **l10n:** Varianten-Titel in 9 weiteren Sprachen beugungsfrei, fa Ozon (5a1064a)
+
+## v1.26.11 — 2026-09-11
+
+- Added: **views:** Fliesstext ans Ende vor die FAQ, Titel grammatisch in allen Sprachen, Tagesliste betitelt (d6a929c)
+
+## v1.26.10 — 2026-09-11
+
+- Fixed: **ui:** Aufklapper schliessen mit 'Weniger anzeigen' statt 'Schliessen' (e70d765)
+
+## v1.26.9 — 2026-09-11
+
+- Fixed: **ui:** Tagesliste zeigt das Datum in einer Zeile, Karte ohne Leerstreifen (1a7b56f)
+
+## v1.26.8 — 2026-09-11
+
+- Added: **ui:** Kennwert-Karten Runde 2 — Morgen-Ansicht im selben Stil, Symbol im Label, nichts abgeschnitten (b1d674f)
+
+## v1.26.7 — 2026-09-11
+
+- Added: **14-days:** Sonnenzeiten aufklappbar, Wind 6 Tage, Kennwert-Karten modern (17401dc)
+
+## v1.26.6 — 2026-09-11
+
+- Fixed: **ui:** Kennwert-Kacheln der Stadtseiten brechen um statt das Datum abzuschneiden (ed3d252)
+
+## v1.26.5 — 2026-09-11
+
+- Added: **charts:** Min/Max mit Uhrzeit auf allen Kurven, Profi-Temperatur 6 Stunden, Gradtage modern (fac4368)
+
+## v1.26.4 — 2026-09-11
+
+- Fixed: **views:** Audit sekundaere Ansichten — Hochwasser-Skala, Weltweit-Leisten, Ozon, doppelte IDs (bf6d107)
+
+## v1.26.3 — 2026-09-11
+
+- Fixed: **l10n:** Menue-Ueberschriften nach Zweitpruefung korrigiert (c7afac4)
+
+## v1.26.2 — 2026-09-11
+
+- Fixed: **l10n,ui:** "Hitzestress ist derzeit kein:" in 34 Sprachen, Brotkruemel ueber Wolken lesbar (271c7f3)
+
+## v1.26.1 — 2026-09-11
+
+- Fixed: **ui:** Event-Hub lief am Telefon seitlich ueber, Suche ohne Lupe, weiss auf Cyan (556b52e)
+
+## v1.26.0 — 2026-09-11
+
+- Added: **pro:** Themenkarten von Profi-Wetter mit Symbol statt Textkasten (e34c817)
+
+## v1.25.99 — 2026-09-11
+
+- Added: **ui:** eine Standortkarte fuer alle Ansichts-Hubs (040c2bb)
+
+## v1.25.98 — 2026-09-11
+
+- Fixed: **ui:** englischer Abschnitt auf 33 Sprachseiten entfernt, Strand-/Ski-Kopfkarte lesbar (7abbf8e)
+
+## v1.25.97 — 2026-09-11
+
+- Added: **nav:** Tablet-Navigationsleiste statt breiter unterer Leiste (0b1768f)
+
+## v1.25.96 — 2026-09-11
+
+- Added: **nav:** Desktop-Seitenleiste zeigt nur die wichtigen Punkte, Rest hinter "Mehr" (209d4e9)
+
+## v1.25.95 — 2026-09-11
+
+- Added: **nav:** Einstellungsmenue im selben Symbolstil (c607162)
+
+## v1.25.94 — 2026-09-11
+
+- Added: **nav:** Wetter-Motive statt Allerwelts-Symbole, aktive Pille in der unteren Leiste (7b24e03)
+
+## v1.25.93 — 2026-09-11
+
+- Added: **nav:** einheitliches Symbolsystem — eine Farbe pro Abschnitt, NavIcon-Kacheln (cd709aa)
+
+## v1.25.92 — 2026-09-11
+
+- Added: **nav:** Menue in fuenf benannte Abschnitte gegliedert, Mehr-Sheet als kompakte Zeilen (38c7ca7)
+
+## v1.25.91 — 2026-09-11
+
+- Added: **nav:** Profi-Menue entruempelt — 10 Spezialpunkte raus, Seiten bleiben (a150a2c)
+
+## v1.25.90 — 2026-09-11
+
+- Fixed: **ui:** Wetterstatistik - Tagesschrift scharf und lesbar, Reiter auf jeder Breite (a916bd3)
+
+## v1.25.89 — 2026-09-11
+
+- Added: **ui:** Wetterstatistik zeigt 4 Tage, 24-Stunden-Kurve traegt Min./Max. (405dd5d)
+
+## v1.25.88 — 2026-09-11
+
+- Maintenance: liegengebliebene Arbeit anderer Sitzungen uebernommen (0cc675a)
+
+## v1.25.87 — 2026-09-10
+
+- Added: **seo:** 89 suedamerikanische Staedte tragen ein Stadtportraet in 34 Sprachen (f3a17cd)
+
+## v1.25.86 — 2026-09-10
+
+- Added: **seo:** 44 tunesische Staedte tragen ein Stadtportraet in 34 Sprachen (00aa4ab)
+
+## v1.25.85 — 2026-09-10
+
+- Added: **seo:** 60 nordafrikanische Grossstaedte tragen ein Stadtportraet in 34 Sprachen (822368b)
+
+## v1.25.84 — 2026-09-10
+
+- Added: **seo:** 94 kanadische Staedte tragen ein Stadtportraet in 34 Sprachen (97d6381)
+
+## v1.25.83 — 2026-09-10
+
+- Added: **seo:** 88 weitere westeuropaeische Staedte tragen ein Stadtportraet in 34 Sprachen (ce14563)
+
+## v1.25.82 — 2026-09-09
+
+- Added: **seo:** 47 weitere US-Staedte tragen ein Stadtportraet in 34 Sprachen (c0a7a15)
+
+## v1.25.81 — 2026-09-09
+
+- Added: **seo:** 88 westeuropaeische Staedte tragen ein Stadtportraet in 34 Sprachen (bfa7a4b)
+
+## v1.25.80 — 2026-09-09
+
+- Added: **seo:** 50 grosse US-Staedte bekommen ein Stadtportraet in 34 Sprachen (5e12d02)
+
+## v1.25.79 — 2026-09-09
+
+- Fixed: **seo:** Social-Titel zahlen keine Markensteuer — und die Zahl von gestern war zu gut (45f727c)
+
+## v1.25.78 — 2026-09-09
+
+- Added: **seo:** 90 westeuropaeische Mittelstaedte tragen ein Stadtportraet in 34 Sprachen (826fa1c)
+
+## v1.25.77 — 2026-09-08
+
+- Fixed: **seo:** /weather-news/weather war ein Soft-404 auf 34 Adressen (018a238)
+
+## v1.25.76 — 2026-09-08
+
+- Fixed: **seo:** 6.076 weather-news-Titel bekommen ihre uebersetzte Haelfte zurueck (a309903)
+
+## v1.25.75 — 2026-09-08
+
+- Added: **seo:** Hongkong heisst wieder Hongkong (9eecbdd)
+
+## v1.25.74 — 2026-09-08
+
+- Added: **seo:** 52 europaeische Grossstaedte tragen ein Stadtportraet in 34 Sprachen (effc049)
+
+## v1.25.73 — 2026-09-08
+
+- Tests: **seo:** die Umleitungs-Ratsche sah zwei Dateien, gebraucht wird sie in vier (12bc075)
+
+## v1.25.72 — 2026-09-08
+
+- Fixed: **news:** die Regions-Chips im Hub sprechen die Sprache des Lesers (b704e19)
+
+## v1.25.71 — 2026-09-08
+
+- Added: **news:** /weather-news bekommt Länderkarten, Flaggen und eine Rangfolge (cad2bd3)
+
+## v1.25.70 — 2026-09-07
+
+- Performance: **crawler:** Yandex' Such-Crawler in die Suchmaschinen-Whitelist (0e7a5cb)
+
+## v1.25.69 — 2026-09-07
+
+- Performance: **crawler:** SeznamBot in die Suchmaschinen-Whitelist (5aa29e5)
+
+## v1.25.68 — 2026-09-07
+
+- Docs: **seo:** der Boden-Beleg nannte 90 Tage, gemessen war ein Monat (fba6e46)
+
+## v1.25.67 — 2026-09-07
+
+- Added: **seo:** der Einwohner-Boden steigt von 2.000 auf 20.000 (3d34484)
+
+## v1.25.66 — 2026-09-07
+
+- Fixed: **seo:** die Verwaltungssitz-Ausnahme galt fuer neun Ansichten, gedacht war sie fuer eine (11731dd)
+
+## v1.25.65 — 2026-09-07
+
+- Added: **seo:** Seznam-Token aus der Laufzeit-Umgebung, nicht mehr fest verdrahtet (8b63b14)
+
+## v1.25.64 — 2026-09-07
+
+- Fixed: **seo:** Seznam-Token nach siteVerification(), der Build brach am doppelten Schluessel (168c900)
+
+## v1.25.63 — 2026-09-07
+
+- Added: **seo:** Seznam-Eigentumsnachweis als Meta-Tag in ROOT\_METADATA (fa70469)
+
+## v1.25.62 — 2026-09-07
+
+- Added: **seo:** Seznam-Eigentumsnachweis am Edge, beide ausgegebenen Schluessel (7c69407)
+
+## v1.25.61 — 2026-09-07
+
+- Added: **seo:** Yandex-Eigentumsnachweis am Edge, YandexBot wieder frei (b3f6051)
+
+## v1.25.60 — 2026-09-07
+
+- Performance: **crawler:** die Index-Crawler wieder auf 403, ihre Such-Agenten bleiben offen (6f64e39)
+
+## v1.25.59 — 2026-09-07
+
+- Fixed: **seo:** 80 lokalisierte Routen standen ausserhalb von ISR, weil ihnen der Schalter fehlte (2577f22)
+
+## v1.25.58 — 2026-09-06
+
+- Fixed: **seo:** neun noindex-Seiten standen in der Sitemap, weil zwei Programme verschiedene Zeilen meinten (d3e1cf6)
+
+## v1.25.57 — 2026-09-06
+
+- Fixed: **seo:** die kuratierten Vergleichspaare laufen durch dieselbe Live-Sperre (2e17e57)
+
+## v1.25.56 — 2026-09-06
+
+- Fixed: **seo:** die neun Sekundaer-Vertikalen folgen ihrem 50k-Boden (2267912)
+
+## v1.25.55 — 2026-09-06
+
+- Fixed: **seo:** faq, outdoor, weather-history und long-range folgen dem 50k-Boden (1cf3065)
+
+## v1.25.54 — 2026-09-06
+
+- Fixed: **seo:** Prognose-Varianten folgen ihrem eigenen 50k-Boden (171d574)
+
+## v1.25.53 — 2026-09-06
+
+- Fixed: **seo:** /surf-weather listet gemessene Seegang-Abdeckung statt Strandnaehe (94cad98)
+
+## v1.25.52 — 2026-09-06
+
+- Added: **seo:** 68 deutsche Staedte tragen ein Stadtportraet, und die Chargen 07-09 werden endlich geladen (36566c2)
+
+## v1.25.51 — 2026-09-06
+
+- Fixed: **seo:** die Sitemap fuehrt nur noch URLs, die auf sich selbst zurueckfuehren (52f8459)
+
+## v1.25.50 — 2026-09-06
+
+- Added: **seo:** elf deutsche Grossstaedte tragen ein Stadtportraet in 34 Sprachen (8e3c6fd)
+
+## v1.25.49 — 2026-09-06
+
+- Added: **seo:** 96 weitere Grossstaedte tragen ein Stadtportraet in 34 Sprachen (ac8e1cb)
+
+## v1.25.48 — 2026-09-06
+
+- Added: **seo:** 96 Millionenstaedte Ostasiens und Suedasiens tragen ein Stadtportraet (81841c9)
+
+## v1.25.47 — 2026-09-06
+
+- Added: **seo:** 90 weitere Hauptstaedte tragen ein Stadtportraet in 34 Sprachen (5ad8f3b)
+
+## v1.25.46 — 2026-09-06
+
+- Added: **seo:** 92 nordamerikanische, europaeische und asiatische Grossstaedte tragen ein Stadtportraet (16a69d5)
+
+## v1.25.45 — 2026-09-05
+
+- Added: **seo:** 66 Inseln und Urlaubsziele tragen ein Stadtportraet in 34 Sprachen (b3efaf8)
+
+## v1.25.43 — 2026-09-05
+
+- Added: **seo:** 87 weitere Hauptstaedte und Millionenstaedte tragen ein Stadtportraet in 34 Sprachen (a0a1cf3)
+- Fixed: **warmer:** wer "Googlebot" in seinen User-Agent schrieb, fuellte unsere Warm-Liste (3d6b9c7)
+
+## v1.25.42 — 2026-09-05
+
+- Changed: **edge:** sieben Drosseln antworteten 503, und Kartenkacheln zaehlten als Seitenrender (7ba5c26)
+
+## v1.25.41 — 2026-09-05
+
+- Added: **seo:** 70 Hauptstaedte und Metropolen tragen ein handgeschriebenes Stadtportraet in 34 Sprachen (c53646d)
+
+## v1.25.40 — 2026-09-05
+
+- Added: **seo:** jedes Land klappt seine eigenen Straende auf (e474833)
+
+## v1.25.39 — 2026-09-05
+
+- Added: **seo:** die Hubs zeigen sechs Karten und legen den Rest hinter einen Knopf (d9976bc)
+
+## v1.25.38 — 2026-09-05
+
+- Added: **seo:** das lastmod stand auf dem 26.08., waehrend 54 Commits die Seiten umgebaut haben (b92ab79)
+
+## v1.25.37 — 2026-09-05
+
+- Added: **ui:** jede Vorschlagsreihe zeigt drei bis fuenf Chips — nicht sieben Zeilen (5b1d135)
+
+## v1.25.36 — 2026-09-05
+
+- Changed: **edge:** zwei cache-control-Zeilen auf jeder Flagge, weil add\_header nichts ersetzt (0a4dc4c)
+
+## v1.25.35 — 2026-09-05
+
+- Changed: **edge:** der Deckel lag ueber der Last, und Flaggen zaehlten als Renderings (674bc96)
+
+## v1.25.34 — 2026-09-05
+
+- Added: **seo:** die Stadtseite endet nicht mehr mit dem, womit sie anfing (73c6ddd)
+
+## v1.25.33 — 2026-09-05
+
+- Added: **ui:** auch die aufklappbaren ZEILEN gehoeren zur Familie (ffffa6f)
+
+## v1.25.32 — 2026-09-05
+
+- Added: **ui:** die drei Umbruch-Regeln gelten fuer jede Ueberschrift, nicht fuer eine (cbf095b)
+
+## v1.25.31 — 2026-09-05
+
+- Added: **ui:** die \<details\>-Familie bekommt eine einzige Bauart (89e2996)
+
+## v1.25.30 — 2026-09-05
+
+- Added: **ui:** ein Ausklapper fuer die ganze App, und drei Sachen daneben (71e9c75)
+
+## v1.25.29 — 2026-09-05
+
+- Added: **seo:** die FAQ steht zugeklappt, und ihr Umschalter ist einer (8a94bbe)
+
+## v1.25.28 — 2026-09-05
+
+- Added: **seo:** die Stadtseite sagt nichts mehr zweimal (01bb6d3)
+
+## v1.25.27 — 2026-09-05
+
+- Added: **hourly:** die Stundentabelle beginnt bei fuenf Zeilen und waechst in Fuenferschritten (60ed99b)
+
+## v1.25.26 — 2026-09-05
+
+- Added: **travel:** die Ergebnisliste kommt in Reihen, und drei Bloecke raeumen ab (25a7a53)
+
+## v1.25.25 — 2026-09-05
+
+- Added: **travel:** die Kategorienleiste beginnt mit "Beste Staedte heute" und passt aufs Telefon (a4a763f)
+
+## v1.25.24 — 2026-09-05
+
+- Added: **travel:** eine Zeile je Kategorie, und der Reise-Explorer wird schlanker (d2955f7)
+
+## v1.25.23 — 2026-09-05
+
+- Fixed: **seo:** die 33 uebersetzten Startseiten stellen ihre 32 Stadtlinks wieder ins Dokument (c2c93da)
+
+## v1.25.22 — 2026-09-05
+
+- Fixed: **dashboard:** die Kacheln waren nur fuers dunkle Thema gebaut (11cfd22)
+
+## v1.25.21 — 2026-09-04
+
+- Added: **seo:** die Stadtseite bekommt dieselbe Kur wie die Uebersicht (3bc6b56)
+
+## v1.25.20 — 2026-09-04
+
+- Added: **overview:** drei Karten werden bedingt, eine oeffnet nach dem Ort (5257d4c)
+
+## v1.25.19 — 2026-09-04
+
+- Added: **dashboard:** die Tagesliste zeigt drei Tage ab MORGEN und heisst danach (df94f1d)
+
+## v1.25.18 — 2026-09-04
+
+- Performance: **seo:** der Solstitium-Monatsname wird gemerkt — 5,4 s Test werden 0,6 s (c65ac67)
+
+## v1.25.17 — 2026-09-04
+
+- Added: **overview:** vier Diagramme raus, Wind und Feuchte in eine Karte (748ae88)
+
+## v1.25.16 — 2026-09-04
+
+- Added: **dashboard:** die Chip-Streifen nutzen die Breite, die da ist — aber nie mehr als eine Zeile (7f827fb)
+
+## v1.25.15 — 2026-09-04
+
+- Added: **seo:** die Fusszeile zeigt die wichtigsten Orte statt eines Zufallsausschnitts (d949385)
+
+## v1.25.14 — 2026-09-04
+
+- Added: **ui:** drei Vorschlaege je Liste, und die Hub-Kachelkarte verlaesst die Startseite (4c93a83)
+
+## v1.25.13 — 2026-09-04
+
+- Added: **ui:** drei Tage statt sechzehn, und die Reiseziel-Rangliste verlaesst die Startseite (79a2cd8)
+
+## v1.25.12 — 2026-09-04
+
+- Added: **ui:** die Uebersicht sagt jetzt zuerst, was man wissen muss (0436d21)
+
+## v1.25.11 — 2026-09-04
+
+- Tests: **ui:** die kompakte Entwarnung festnageln — und vier Befunde, die keine waren (116a0a0)
+
+## v1.25.10 — 2026-09-04
+
+- Fixed: **ui:** die Seitenspalte begruesste den Leser mit 363 px "nichts zu melden" (fdb35c1)
+
+## v1.25.9 — 2026-09-04
+
+- Fixed: **seo:** die LD-Bauer loesen keine Ortsnamen mehr selbst auf (4a85398)
+
+## v1.25.8 — 2026-09-04
+
+- Fixed: **l10n:** fuenf Bausteine, die ohne Sprache still auf Englisch zurueckfallen (f56dd59)
+
+## v1.25.7 — 2026-09-04
+
+- Fixed: **seo:** der Ortsknoten sagte etwas anderes als der Navigationspfad daneben (ddcf0fe)
+
+## v1.25.6 — 2026-09-04
+
+- Fixed: **seo:** die strukturierten Daten nannten den Flughafen anders als die Seite (5164699)
+
+## v1.25.5 — 2026-09-03
+
+- Fixed: **l10n:** acht weitere Sprachen, wieder je zwei Gegenleser (d7b3b1e)
+
+## v1.25.4 — 2026-09-03
+
+- Fixed: **l10n:** 22 Formulierungen, die je zwei Muttersprachler unabhaengig bestaetigt haben (17134e5)
+
+## v1.25.3 — 2026-09-03
+
+- Fixed: **l10n:** die Klammer um den Regionsnamen hat nie ein Uebersetzer gesehen (8e3efbc)
+
+## v1.25.2 — 2026-09-03
+
+- Fixed: **test:** die Zusicherung buchstabierte die Quelle der map aus, die sie gar nicht bewachen sollte (4dca482)
+
+## v1.25.1 — 2026-09-03
+
+- Fixed: **seo:** eine tschechische Konjunktion halbierte romanische Wendungen (c5a7f9a)
+
+## v1.25.0 — 2026-09-03
+
+- Fixed: **l10n:** der deutsche Titel stand in englischer Wortstellung — die Ueberschrift daneben nicht (29f4250)
+
+## v1.24.99 — 2026-09-03
+
+- Changed: **edge:** 64 von Googles 1.085 Praefixen fielen in den Deckel, den ich gerade geschaerft habe (ff7c09d)
+
+## v1.24.98 — 2026-09-03
+
+- Added: **seo:** vier Ansichten hatten dasselbe Problem noch — und die Langfrist war eine Waise (a2ebee6)
+
+## v1.24.97 — 2026-09-03
+
+- Changed: **edge:** 70 % der Renderzeit kamen aus drei Praefixen, die nur gedrosselt waren (3b464f4)
+
+## v1.24.96 — 2026-09-03
+
+- Added: **seo:** 29 Sprachen bekommen den langen Titel, den fuenf schon hatten (26e2c15)
+
+## v1.24.95 — 2026-09-03
+
+- Fixed: **seo:** vier Kuerzer-Regeln, die fuer lateinische Prosa geschrieben waren (da9150a)
+
+## v1.24.94 — 2026-09-03
+
+- Fixed: **seo:** der Kuerzer konnte den Ort immer schuetzen — nur fuetterte ihn niemand (cb31abe)
+
+## v1.24.93 — 2026-09-03
+
+- Added: **seo:** jede Vertikale zeigte drei Chips, wo die Stadtseite sechzehn hat (a5feb54)
+
+## v1.24.92 — 2026-09-03
+
+- Fixed: **seo:** neun Layouts nahmen ihren Stadtseiten die Marke — und der Deckel mass die falsche Groesse (bf8a93f)
+
+## v1.24.91 — 2026-09-03
+
+- Fixed: **seo:** drei lokalisierte Ansichten warfen die halbe SERP-Zeile weg (0c01732)
+
+## v1.24.90 — 2026-09-03
+
+- Added: **airports:** Venedig und Lyon — die Bahnlage folgt bei beiden dem Wetter (16abfec)
+
+## v1.24.89 — 2026-09-03
+
+- Added: **airports:** vier grosse europaeische Flughaefen bekommen ihren Wetterabsatz (a1b7595)
+
+## v1.24.88 — 2026-09-03
+
+- Added: **theme:** der erste Besuch ist hell, nicht dunkel (bf892a8)
+
+## v1.24.87 — 2026-09-03
+
+- Fixed: **airports:** der Flughafen hiess „Munich", auch auf Deutsch — 63 Namen uebersetzt (e3ac4bb)
+
+## v1.24.86 — 2026-09-03
+
+- Fixed: **l10n:** Athen lag in Georgia — Exonyme gehören einem Land, nicht einer Schreibweise (3a815f6)
+
+## v1.24.85 — 2026-09-03
+
+- Changed: **edge:** Ahrefs nahm 91 % der Renderzeit — Deckel bei 10 r/min (afe130e)
+
+## v1.24.84 — 2026-09-03
+
+- Changed: **logs:** Tageslogs werden aufgehoben statt geloescht — gepackt, sonst traegt die Platte es nicht (c38c29f)
+
+## v1.24.83 — 2026-09-03
+
+- Changed: **edge:** der Crawler-Waechter lud nginx im Minutentakt neu (6d22def)
+
+## v1.24.82 — 2026-09-03
+
+- Fixed: **l10n:** 49 halbbreite Klammern in japanischer und chinesischer Prosa (75b622a)
+
+## v1.24.81 — 2026-09-02
+
+- Added: **airports:** 21 nachgetragene Grossflughaefen — 124 Profile in 34 Sprachen (e2d8aef)
+
+## v1.24.80 — 2026-09-02
+
+- Fixed: **seo:** 3.772 Ganzland-Beschreibungen liefen am Clamp vorbei (b5358f3)
+
 ## v1.24.79 — 2026-09-02
 
 - Fixed: **test:** die HTML-Bremse ist bewusst aus — der Test zaehlte den Kommentar (986105f)
