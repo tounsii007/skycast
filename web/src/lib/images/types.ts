@@ -1,0 +1,132 @@
+/**
+ * ORTSBILDER — die Typen, die UI und Anbieter trennen.
+ *
+ * Die Leitregel aus §47: die Oberflaeche darf NICHT wissen, ob hinter einem Hero-Bild Pexels,
+ * Wikimedia oder gar nichts steckt. Sie bekommt `HeroResolution` und rendert. Alles darunter —
+ * Suchbegriffe, Bewertung, Zwischenspeicher, Backoff — ist Sache des Resolvers.
+ */
+
+/** Wer das Bild geliefert hat. Bestimmt Quellenangabe UND Bildadresse. */
+export type ImageProviderId = "curated" | "pexels" | "wikimedia";
+
+/**
+ * Ein gespeichertes Hero-Bild — das Modell aus §8.
+ *
+ * `locationId` ist die GeoNames-Id des Ortes (places.id), also derselbe stabile Schluessel, den
+ * die Ortsdatenbank fuehrt. Ein Ort ohne Id (ein reiner Geocode-Treffer) bekommt kein
+ * gespeichertes Bild — er faellt auf den Wetterverlauf, und das ist richtig: fuer eine Stelle,
+ * die wir nicht benennen koennen, haben wir auch kein Foto zu verantworten.
+ */
+export interface LocationHeroImage {
+  locationId: number;
+  provider: ImageProviderId;
+  /** Die Id BEIM Anbieter (Pexels-Foto-Id, Commons-Dateiname). */
+  providerImageId: string;
+  /** Die Bildadresse beim Anbieter. Wird NIE direkt an den Browser gegeben (§48) — der
+   *  Bildproxy holt sie serverseitig. */
+  imageUrl: string;
+  photographer: string;
+  photographerUrl: string;
+  /** Die Seite des Bildes beim Anbieter — das Ziel der Quellenangabe. */
+  providerUrl: string;
+  width: number;
+  height: number;
+  /** Mittlere Bildfarbe, als Platzhalter vor dem Laden (kein Layout-Sprung, §37). */
+  dominantColor: string;
+  /** `object-position`, z. B. "50% 42%" — damit eine Landmarke nicht abgeschnitten wird (§4). */
+  objectPosition: string;
+  /** Der Suchbegriff, der zu diesem Treffer gefuehrt hat. Reine Nachvollziehbarkeit. */
+  queryUsed: string;
+  /** 0..1 aus `scoreCandidate`. Unter der Schwelle wird das Bild nicht ausgeliefert. */
+  qualityScore: number;
+  /** Von Hand bestaetigt? Ein bestaetigtes Bild wird nie durch einen Automaten ersetzt. */
+  verified: boolean;
+  /** ISO-Zeitpunkt der letzten Erreichbarkeitspruefung. */
+  lastCheckedAt: string;
+  /**
+   * Der ALT-Text, sprachneutral gespeichert als Ortsbezeichnung. §39 verlangt "View of Marburg,
+   * Germany" statt "weather background image123" — die Einleitung ("Blick auf …") kommt aus dem
+   * i18n-System, hier steht nur der Ort.
+   */
+  place: string;
+}
+
+/** Ein Bewerbungsbild, bevor entschieden ist, ob es taugt. */
+export interface ImageCandidate {
+  provider: ImageProviderId;
+  providerImageId: string;
+  imageUrl: string;
+  photographer: string;
+  photographerUrl: string;
+  providerUrl: string;
+  width: number;
+  height: number;
+  dominantColor?: string;
+  /** Titel/Beschreibung beim Anbieter — die Textquelle fuer die Ausschlussregeln aus §9. */
+  title?: string;
+  /** Entfernung zum Ort in Metern. Nur Wikimedia liefert das (Geosuche). */
+  distanceM?: number;
+}
+
+/** Was ein Anbieter koennen muss. */
+export interface LocationImageProvider {
+  readonly id: ImageProviderId;
+  /** Ist der Anbieter ueberhaupt benutzbar (Schluessel gesetzt, kein Backoff)? */
+  available(): boolean;
+  /** Kandidaten fuer einen Ort. Wirft NIE — ein Fehler ist eine leere Liste. */
+  search(req: ImageRequest): Promise<ImageCandidate[]>;
+}
+
+/** Was der Resolver ueber den Ort weiss. */
+export interface ImageRequest {
+  /** GeoNames-Id, falls vorhanden. */
+  locationId?: number;
+  /** Ortsname in der QUELLSPRACHE der Anbieter, also Englisch/lateinisch. */
+  name: string;
+  /** Englischer Landesname ("Germany") — Pexels indexiert englisch. */
+  country: string;
+  countryCode: string;
+  /** Region/Bundesland, englisch. Nur zur Begriffsbildung. */
+  region?: string;
+  lat: number;
+  lon: number;
+  population?: number;
+  /** GeoNames feature_code (PPLC = Hauptstadt, PPLA = Verwaltungssitz …). */
+  featureCode?: string;
+  /**
+   * Was fuer ein Ort das ist, wenn die aufrufende Seite es besser weiss als die Einwohnerzahl.
+   * Die Strandseite weiss, dass ihr Ort ein Strand ist; die Ortsseite weiss es nicht.
+   */
+  hint?: PlaceHint;
+}
+
+export type PlaceHint = "beach" | "coast" | "mountain" | "ski" | "island" | "desert" | "lake";
+
+/** Das Ergebnis von `resolveLocationHero` (§47). */
+export interface HeroResolution {
+  type: "photo" | "weather-fallback";
+  /** Nur bei `photo`: die SAME-ORIGIN Adresse des Bildproxys. */
+  src?: string;
+  /** Nur bei `photo`: Breitenvarianten fuer `srcset` (§35). */
+  srcSet?: string;
+  objectPosition?: string;
+  /** Platzhalterfarbe, bis das Bild da ist. */
+  dominantColor?: string;
+  attribution?: ImageAttribution;
+  /** Der Ortsname fuer den ALT-Text. */
+  place?: string;
+}
+
+/** Die Quellenangabe (§10). Wird nie weggelassen, wenn ein Anbieter sie verlangt. */
+export interface ImageAttribution {
+  provider: ImageProviderId;
+  /** Anzeigename des Anbieters ("Pexels", "Wikimedia Commons"). */
+  providerName: string;
+  /** Die Seite des Bildes beim Anbieter. */
+  providerUrl: string;
+  photographer: string;
+  photographerUrl: string;
+  /** Lizenzkuerzel, wo der Anbieter eines fuehrt (Commons: "CC BY-SA 4.0"). */
+  license?: string;
+  licenseUrl?: string;
+}
