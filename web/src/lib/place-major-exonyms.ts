@@ -110,7 +110,20 @@ export const MAJOR_EXONYMS: Record<string, string>[] = [
   { en: "Huainan", zh: "淮南", ja: "淮南", ko: "화이난", ar: "هواينان", fa: "هواینان", el: "Χουαϊνάν", ru: "Хуайнань", uk: "Хуайнань", bg: "Хуайнан" },
   { en: "Lu’an", zh: "六安", ja: "六安", ko: "루안", ar: "لوآن", fa: "لوآن", el: "Λουάν", ru: "Луань", uk: "Луань", bg: "Луан" },
   { en: "Yancheng", zh: "盐城", ja: "塩城", ko: "옌청", ar: "يانتشنغ", fa: "یان‌چنگ", el: "Γιαντσένγκ", ru: "Яньчэн", uk: "Яньчен", bg: "Янчън" },
-  { en: "Taizhou", zh: "台州", ja: "台州", ko: "타이저우", ar: "تايتشو", fa: "تای‌ژو", el: "Ταϊτσόου", ru: "Тайчжоу", uk: "Тайчжоу", bg: "Тайджоу" },
+  // Taizhou is a TONE pair, and the name key cannot see tones: 台州 (Tāizhōu, Zhejiang,
+  // 28.66N/121.43E) and 泰州 (Tàizhōu, Jiangsu, 32.49N/119.91E) are two cities, and the store
+  // holds BOTH. Per the rule at the top of this file the row collapses to the more prominent
+  // place, and here that is Jiangsu: it is the larger row in our own store (1,607,108 vs
+  // 1,485,502), it holds the BARE /weather/cn/taizhou (ambiguous-slugs marks it primary), and
+  // it is the one with a hand-written profile — city-desc-overrides' "cn/taizhou" describes the
+  // Yangtze-Huai water country north of the river, which is Jiangsu and not Zhejiang.
+  // Shipped as 台州 until 20.09.2026, so every zh/ja page printed the wrong city's name over
+  // that text. Only zh and ja move: the other seven are toneless transcriptions of "Taizhou"
+  // and stay right for both cities (two native readers per language confirmed).
+  // The cost is explicit: the shadowed Zhejiang twin at /weather/cn/zhejiang/taizhou now prints
+  // 泰州 in zh/ja. A name-keyed table cannot separate them — EXONYM_CC gates by COUNTRY and both
+  // are CN. Fixing that needs localizedCity to resolve per place (id/coords), not per spelling.
+  { en: "Taizhou", zh: "泰州", ja: "泰州", ko: "타이저우", ar: "تايتشو", fa: "تای‌ژو", el: "Ταϊτσόου", ru: "Тайчжоу", uk: "Тайчжоу", bg: "Тайджоу" },
   { en: "Daqing", zh: "大庆", ja: "大慶", ko: "다칭", ar: "داتشينغ", fa: "داچینگ", el: "Νταντσίνγκ", ru: "Дацин", uk: "Дацін", bg: "Дацин" },
   { en: "Wuhu", zh: "芜湖", ja: "蕪湖", ko: "우후", ar: "ووهو", fa: "ووهو", el: "Ουχού", ru: "Уху", uk: "Уху", bg: "Уху" },
   { en: "Dazhou", zh: "达州", ja: "達州", ko: "다저우", ar: "داتشو", fa: "داژو", el: "Ντατσόου", ru: "Дачжоу", uk: "Дачжоу", bg: "Даджоу" },
