@@ -532,7 +532,7 @@ describe("recommendations — coherent, non-empty advice for each extreme", () =
 
   it("activity ideas are condition-specific across weather kinds (3 per condition)", () => {
     const snow = recommendations(ctx({ apparentTemperature: -5, weatherCode: 75, windSpeed: 8 }, { place: place() }));
-    expect(snow.activity[0].title).toBe("Skiing or sledding");
+    expect(snow.activity[0].title).toBe("Skiing or sledging");
     expect(snow.activity.length).toBe(3);
     const fog = recommendations(ctx({ apparentTemperature: 10, weatherCode: 45, windSpeed: 5 }, { place: place() }));
     expect(fog.activity[0].title).toBe("Atmospheric walk");

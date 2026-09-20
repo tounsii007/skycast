@@ -2208,7 +2208,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}以棕榈环绕的沙滩妆点着印度的阿拉伯海海岸，从北部热闹的海滩到南部宁静的海湾一路延展。",
   },
   "bentota": {
-    en: "{name} lines Sri Lanka's palm-fringed southwest coast, where a broad golden beach meets a calm river mouth ideal for watersports.",
+    en: "{name} lines Sri Lanka's palm-fringed south-west coast, where a broad golden beach meets a calm river mouth ideal for watersports.",
     de: "An Sri Lankas palmengesäumter Südwestküste trifft in {name} ein breiter goldener Strand auf eine ruhige Flussmündung, ideal für Wassersport.",
     fr: "{name} borde la côte sud-ouest du Sri Lanka bordée de palmiers, où une vaste plage dorée rencontre une embouchure de rivière paisible idéale pour les sports nautiques.",
     es: "{name} bordea la costa suroeste de Sri Lanka, orlada de palmeras, donde una amplia playa dorada se une a una tranquila desembocadura ideal para los deportes acuáticos.",
@@ -2316,7 +2316,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}以适合冲浪的海滩、悠闲的氛围以及拜伦角的灯塔著称，坐落在澳大利亚大陆最东端附近。",
   },
   "bondi": {
-    en: "{name} is Sydney's iconic crescent of golden sand, famed for its surf and the clifftop coastal walk toward Coogee.",
+    en: "{name} is Sydney's iconic crescent of golden sand, famed for its surf and the clifftop coastal walk towards Coogee.",
     de: "{name} ist Sydneys ikonischer goldener Sandbogen, berühmt für seine Brandung und den Küstenwanderweg auf den Klippen Richtung Coogee.",
     fr: "{name} est le célèbre croissant de sable doré de Sydney, réputé pour ses vagues et son sentier côtier au sommet des falaises menant vers Coogee.",
     es: "{name} es el emblemático arco de arena dorada de Sídney, famoso por su oleaje y por el sendero costero sobre los acantilados hacia Coogee.",
@@ -3036,7 +3036,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "蓬塔德尔加达一带的亚速尔群岛自大西洋中拔地而起，满目苍翠、火山遍布，以黑沙小湾和险峻峭壁著称。",
   },
   "malta-sliema": {
-    en: "Sliema lies on Malta's northeast coast, known for its rocky bathing spots, long waterfront promenade, and views across the harbour toward Valletta.",
+    en: "Sliema lies on Malta's north-east coast, known for its rocky bathing spots, long waterfront promenade, and views across the harbour towards Valletta.",
     de: "An Maltas Nordostküste ist Sliema bekannt für seine felsigen Badeplätze, die lange Uferpromenade und den Blick über den Hafen in Richtung Valletta.",
     fr: "Sliema borde la côte nord-est de Malte, connue pour ses zones de baignade rocheuses, sa longue promenade en bord de mer et sa vue sur le port en direction de La Valette.",
     es: "Sliema se sitúa en la costa noreste de Malta, conocida por sus zonas de baño rocosas, su largo paseo marítimo y sus vistas del puerto hacia La Valeta.",
@@ -3072,7 +3072,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "斯利马坐落在马耳他东北海岸，以其礁石海水浴场、绵长的海滨长廊，以及越过海港远眺瓦莱塔的景致而闻名。",
   },
   "cyprus-ayia-napa": {
-    en: "Ayia Napa in southeast Cyprus is famed for the golden sand of Nissi Beach, clear Mediterranean water, and its lively summer nightlife.",
+    en: "Ayia Napa in south-east Cyprus is famed for the golden sand of Nissi Beach, clear Mediterranean water, and its lively summer nightlife.",
     de: "Im Südosten Zyperns besticht Ayia Napa mit dem goldenen Sand des Nissi Beach, klarem Mittelmeerwasser und einem lebhaften Sommernachtleben.",
     fr: "Ayia Napa, dans le sud-est de Chypre, est célèbre pour le sable doré de Nissi Beach, l'eau claire de la Méditerranée et sa vie nocturne estivale animée.",
     es: "Ayia Napa, en el sureste de Chipre, es célebre por la arena dorada de Nissi Beach, las aguas cristalinas del Mediterráneo y su animada vida nocturna estival.",
@@ -3144,7 +3144,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}以泰国湾中越南最大岛屿的身份闻名，四周环绕着拜绍等白沙海滩。",
   },
   "hikkaduwa": {
-    en: "{name} draws snorkellers and surfers to Sri Lanka's southwest coast, where a shallow coral reef fringes the shore.",
+    en: "{name} draws snorkellers and surfers to Sri Lanka's south-west coast, where a shallow coral reef fringes the shore.",
     de: "An Sri Lankas Südwestküste zieht {name} Schnorchler und Surfer an, wo ein flaches Korallenriff die Küste säumt.",
     fr: "{name} attire plongeurs avec tuba et surfeurs sur la côte sud-ouest du Sri Lanka, où un récif corallien peu profond frange le rivage.",
     es: "{name} atrae a buceadores de superficie y surfistas a la costa suroeste de Sri Lanka, donde un arrecife de coral poco profundo bordea la orilla.",
@@ -3648,7 +3648,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}以非洲裔巴西文化与巴西巴伊亚海岸温暖的热带海滩相融合。",
   },
   "fortaleza": {
-    en: "{name} is a sun-soaked city on Brazil's northeast coast, lined with broad urban beaches and steady trade winds.",
+    en: "{name} is a sun-soaked city on Brazil's north-east coast, lined with broad urban beaches and steady trade winds.",
     de: "Breite Stadtstrände und stetige Passatwinde prägen {name} an Brasiliens sonniger Nordostküste.",
     fr: "{name} est une ville baignée de soleil sur la côte nord-est du Brésil, bordée de larges plages urbaines et balayée par des alizés réguliers.",
     es: "{name} es una ciudad bañada por el sol en la costa nordeste de Brasil, bordeada de amplias playas urbanas y de constantes vientos alisios.",
@@ -3684,7 +3684,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}以巴西东北海岸阳光充沛的城市著称，沿岸是宽阔的都市海滩和稳定的信风。",
   },
   "natal": {
-    en: "{name} is known for its expansive beaches, high sand dunes, and warm Atlantic waters on Brazil's sunny northeast coast.",
+    en: "{name} is known for its expansive beaches, high sand dunes, and warm Atlantic waters on Brazil's sunny north-east coast.",
     de: "Weitläufige Strände, hohe Sanddünen und warmes Atlantikwasser prägen {name} an Brasiliens sonnenreicher Nordostküste.",
     fr: "{name} est réputée pour ses plages étendues, ses hautes dunes de sable et les eaux chaudes de l'Atlantique sur la côte nord-est ensoleillée du Brésil.",
     es: "{name} es conocida por sus extensas playas, sus altas dunas de arena y las cálidas aguas del Atlántico en la soleada costa noreste de Brasil.",
@@ -4728,7 +4728,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}以温和的气候、卵石海滩和粉彩色的建筑外墙著称，是法国里维埃拉在通往意大利之前的最后一座主要城镇。",
   },
   "arcachon": {
-    en: "{name} sits on a sheltered Atlantic bay in southwest France, beside the towering Dune du Pilat, Europe's tallest sand dune.",
+    en: "{name} sits on a sheltered Atlantic bay in south-west France, beside the towering Dune du Pilat, Europe's tallest sand dune.",
     de: "{name} liegt an einer geschützten Atlantikbucht im Südwesten Frankreichs, neben der aufragenden Dune du Pilat, der höchsten Sanddüne Europas.",
     fr: "{name} s'étend sur une baie atlantique abritée du sud-ouest de la France, au pied de l'imposante Dune du Pilat, la plus haute dune de sable d'Europe.",
     es: "{name} se asienta en una resguardada bahía atlántica del suroeste de Francia, junto a la imponente Dune du Pilat, la duna de arena más alta de Europa.",
@@ -5664,7 +5664,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}是黑山海岸上一座标志性的小岛度假胜地，一座由狭长堤道与粉色沙滩相连的设防村庄。",
   },
   "paphos": {
-    en: "{name} lies on Cyprus's southwest coast, combining sandy and rocky bays with ancient mosaics and the mythology of Aphrodite.",
+    en: "{name} lies on Cyprus's south-west coast, combining sandy and rocky bays with ancient mosaics and the mythology of Aphrodite.",
     de: "An der Südwestküste Zyperns treffen in {name} sandige und felsige Buchten auf antike Mosaiken und die Mythologie um Aphrodite.",
     fr: "{name} se trouve sur la côte sud-ouest de Chypre et associe des baies de sable et de rochers à d'anciennes mosaïques et à la mythologie d'Aphrodite.",
     es: "{name} se encuentra en la costa suroeste de Chipre y combina bahías de arena y roca con antiguos mosaicos y la mitología de Afrodita.",
@@ -8796,7 +8796,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}是里约以东一座时尚的巴西度假半岛，四周环绕着二十多处海滩与海湾。",
   },
   "jericoacoara": {
-    en: "{name} lies behind the dunes of northeast Brazil, a car-free coastal town of sandy lanes, freshwater lagoons, and good conditions for kitesurfing.",
+    en: "{name} lies behind the dunes of north-east Brazil, a car-free coastal town of sandy lanes, freshwater lagoons, and good conditions for kitesurfing.",
     de: "{name} liegt hinter den Dünen im Nordosten Brasiliens und ist ein autofreier Küstenort mit sandigen Gassen, Süßwasserlagunen und guten Bedingungen zum Kitesurfen.",
     fr: "{name} se niche derrière les dunes du nord-est du Brésil, un village côtier sans voitures aux ruelles sablonneuses, aux lagunes d'eau douce et aux bonnes conditions pour le kitesurf.",
     es: "{name} se esconde tras las dunas del noreste de Brasil, un pueblo costero sin coches de callejuelas de arena, lagunas de agua dulce y buenas condiciones para el kitesurf.",
@@ -8832,7 +8832,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}位于巴西东北部沙丘之后，是一座没有汽车的海滨小镇，拥有沙径、淡水潟湖以及适合风筝冲浪的良好条件。",
   },
   "porto-de-galinhas": {
-    en: "On Brazil's northeast coast, {name} is known for the natural pools that form among offshore reefs at low tide.",
+    en: "On Brazil's north-east coast, {name} is known for the natural pools that form among offshore reefs at low tide.",
     de: "An Brasiliens Nordostküste ist {name} für die natürlichen Pools bekannt, die sich bei Ebbe zwischen vorgelagerten Riffen bilden.",
     fr: "Sur la côte nord-est du Brésil, {name} est connu pour les piscines naturelles qui se forment parmi les récifs au large à marée basse.",
     es: "En la costa noreste de Brasil, {name} es conocido por las piscinas naturales que se forman entre los arrecifes mar adentro con la marea baja.",
@@ -9192,7 +9192,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}是西班牙巴利阿里群岛中最小的岛屿，四周环绕着浅色沙滩和清浅的碧绿海水，许多人将其比作加勒比海。",
   },
   "sorrento": {
-    en: "Perched on tuff cliffs above the Bay of Naples, {name} looks out toward Vesuvius and serves as a classic gateway to the Amalfi Coast and Capri.",
+    en: "Perched on tuff cliffs above the Bay of Naples, {name} looks out towards Vesuvius and serves as a classic gateway to the Amalfi Coast and Capri.",
     de: "Hoch auf Tuffsteinklippen über dem Golf von Neapel gelegen, blickt {name} auf den Vesuv und gilt als klassisches Tor zur Amalfiküste und nach Capri.",
     fr: "Juchée sur des falaises de tuf au-dessus du golfe de Naples, {name} fait face au Vésuve et sert de porte d'entrée classique vers la côte amalfitaine et Capri.",
     es: "Encaramada sobre acantilados de toba frente al golfo de Nápoles, {name} mira hacia el Vesubio y funciona como puerta clásica de acceso a la costa Amalfitana y a Capri.",
@@ -11100,7 +11100,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}位于土耳其的利西亚海岸，是一座悠闲的港口小镇，以群山之下清澈的潜水海域与卵石海湾备受推崇。",
   },
   "pipa": {
-    en: "On Brazil's northeast coast, {name} is a cliff-backed beach town where dolphins patrol warm bays below red bluffs.",
+    en: "On Brazil's north-east coast, {name} is a cliff-backed beach town where dolphins patrol warm bays below red bluffs.",
     de: "An der Nordostküste Brasiliens ist {name} ein von Steilküsten gesäumtes Strandstädtchen, in dem Delfine die warmen Buchten unter roten Klippen durchstreifen.",
     fr: "Sur la côte nord-est du Brésil, {name} est une station balnéaire adossée aux falaises, où les dauphins sillonnent les baies chaudes sous les escarpements rouges.",
     es: "En la costa noreste de Brasil, {name} es un pueblo playero al pie de los acantilados, donde los delfines recorren las cálidas bahías bajo los barrancos rojos.",
@@ -13044,7 +13044,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}位于波罗的海中央，一座中世纪汉萨古城被石灰岩海蚀柱与沙滩环抱其间。",
   },
   "galway-salthill": {
-    en: "On Ireland's Atlantic west, {name} lines a breezy seaside promenade along Galway Bay toward the hills of the Burren.",
+    en: "On Ireland's Atlantic west, {name} lines a breezy seaside promenade along Galway Bay towards the hills of the Burren.",
     de: "Am atlantischen Westen Irlands säumt {name} eine luftige Strandpromenade entlang der Galway Bay in Richtung der Hügel des Burren.",
     fr: "Sur la façade atlantique de l'Irlande, {name} borde une promenade balnéaire venteuse le long de la baie de Galway, vers les collines du Burren.",
     es: "En el Atlántico occidental de Irlanda, {name} bordea un aireado paseo marítimo a lo largo de la bahía de Galway, hacia las colinas del Burren.",
@@ -29928,7 +29928,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "坐落于突尼斯湾畔的{name}是一处绿意盎然、殷实富庶的郊区，海滨步道与咖啡馆吸引着城中居民前来这片开阔的都市海滩。",
   },
   "raoued": {
-    en: "North of Tunis toward Gammarth, {name} runs a long, straight ribbon of sand popular with families on summer weekends.",
+    en: "North of Tunis towards Gammarth, {name} runs a long, straight ribbon of sand popular with families on summer weekends.",
     de: "Nördlich von Tunis Richtung Gammarth zieht sich {name} als langes, gerades Sandband, an Sommerwochenenden bei Familien beliebt.",
     fr: "Au nord de Tunis, en direction de Gammarth, {name} étire un long ruban de sable rectiligne, prisé des familles lors des week-ends d'été.",
     es: "Al norte de Túnez, camino de Gammarth, {name} traza una larga cinta de arena recta, muy frecuentada por las familias en los fines de semana de verano.",
@@ -30036,7 +30036,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "在拉斯泽比卜海岬之下，{name}勾勒出一弯细腻白沙的海湾，正对着近海一座金字塔般的小岛。",
   },
   "el-haouaria": {
-    en: "At the tip of Cap Bon, {name} is a fishing beach beside the Roman-era sea caves and cliffs where migrating raptors cross toward Sicily.",
+    en: "At the tip of Cap Bon, {name} is a fishing beach beside the Roman-era sea caves and cliffs where migrating raptors cross towards Sicily.",
     de: "An der Spitze von Cap Bon ist {name} ein Fischerstrand neben den römischen Meereshöhlen und Klippen, über die Greifvögel auf ihrem Zug nach Sizilien queren.",
     fr: "À la pointe du Cap Bon, {name} est une plage de pêcheurs bordant les grottes marines d'époque romaine et les falaises que les rapaces migrateurs franchissent vers la Sicile.",
     es: "En la punta de Cap Bon, {name} es una playa de pescadores junto a las cuevas marinas de época romana y los acantilados por donde las rapaces migratorias cruzan hacia Sicilia.",
@@ -37812,7 +37812,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "坐落于霍尔木兹海峡之滨的{name}是一座繁忙的港口城市，海岸线正是通往霍尔木兹岛与格什姆岛的门户。",
   },
   "ramsar": {
-    en: "On the Caspian coast, {name} is a green spa town where forested Alborz mountains drop steeply toward a mild, humid shore.",
+    en: "On the Caspian coast, {name} is a green spa town where forested Alborz mountains drop steeply towards a mild, humid shore.",
     de: "An der kaspischen Küste ist {name} ein grüner Kurort, in dem das bewaldete Alborz-Gebirge steil zu einer milden, feuchten Küste abfällt.",
     fr: "Posée sur la côte de la Caspienne, {name} est une verdoyante ville thermale où les montagnes boisées de l'Alborz plongent à pic vers un rivage doux et humide.",
     es: "En la costa del Caspio, {name} es un verde balneario donde las boscosas montañas del Alborz caen a pique hacia una orilla templada y húmeda.",

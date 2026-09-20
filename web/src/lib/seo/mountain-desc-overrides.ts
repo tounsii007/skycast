@@ -225,7 +225,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}海拔7,871米，位于尼泊尔的曼斯里喜马尔，是尼泊尔喜马拉雅山脉中马纳斯卢陡峭而鲜有人攀登的邻峰。",
   },
   "chomo-lonzo": {
-    en: "Rising to 7,804 m in the Himalaya, {name} is a massif immediately northeast of Makalu on the Tibetan side of the border, separated from it by a high glaciated saddle.",
+    en: "Rising to 7,804 m in the Himalaya, {name} is a massif immediately north-east of Makalu on the Tibetan side of the border, separated from it by a high glaciated saddle.",
     de: "{name} erhebt sich auf 7.804 m im Himalaya, ein Massiv unmittelbar nordöstlich des Makalu auf der tibetischen Seite der Grenze, von diesem durch einen hohen vergletscherten Sattel getrennt.",
     fr: "Culminant à 7 804 m dans l'Himalaya, {name} est un massif situé immédiatement au nord-est du Makalu, du côté tibétain de la frontière, dont il est séparé par un haut col englacé.",
     es: "Con sus 7.804 m en el Himalaya, {name} es un macizo situado inmediatamente al noreste del Makalu, en la vertiente tibetana de la frontera, del que lo separa un alto collado glaciar.",
@@ -369,7 +369,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}海拔7,703米，位于中国西藏的朗塘喜马尔，作为希夏邦马峰山块的东部前峰而耸立。",
   },
   "gurla-mandhata": {
-    en: "{name} rises to 7,694 m in the Nalakankar Himal of southwestern Tibet, overlooking Lake Manasarovar and the plains toward Mount Kailash, with a prominence of nearly 2,800 m.",
+    en: "{name} rises to 7,694 m in the Nalakankar Himal of south-western Tibet, overlooking Lake Manasarovar and the plains towards Mount Kailash, with a prominence of nearly 2,800 m.",
     de: "{name} erhebt sich auf 7.694 m im Nalakankar Himal im Südwesten Tibets, mit Blick über den Manasarovar-See und die Ebenen Richtung Kailash, mit einer Schartenhöhe von fast 2.800 m.",
     fr: "{name} culmine à 7 694 m dans le Nalakankar Himal, au sud-ouest du Tibet, dominant le lac Manasarovar et les plaines menant vers le mont Kailash, avec une proéminence de près de 2 800 m.",
     es: "{name} se eleva hasta los 7.694 m en el Nalakankar Himal, en el suroeste del Tíbet, dominando el lago Manasarovar y las llanuras que se extienden hacia el monte Kailash, con una prominencia de casi 2.800 m.",
@@ -405,7 +405,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}海拔7,694米，位于西藏西南部的纳拉坎卡喜马尔，俯瞰玛旁雍错以及通往冈仁波齐的平原，相对高度近2,800米。",
   },
   "chogolisa": {
-    en: "{name} reaches 7,665 m in the Karakoram southeast of Concordia in Pakistan, a snowy mountain of twin summits also known as Bride Peak for its graceful, rounded ridgeline.",
+    en: "{name} reaches 7,665 m in the Karakoram south-east of Concordia in Pakistan, a snowy mountain of twin summits also known as Bride Peak for its graceful, rounded ridgeline.",
     de: "{name} erreicht 7.665 m im Karakorum südöstlich von Concordia in Pakistan, ein schneebedeckter Berg mit zwei Gipfeln, auch Bride Peak genannt wegen seines anmutigen, gerundeten Grats.",
     fr: "{name} atteint 7 665 m dans le Karakoram, au sud-est de Concordia, au Pakistan, une montagne enneigée à double sommet également appelée Bride Peak en raison de sa gracieuse arête arrondie.",
     es: "{name} alcanza los 7.665 m en el Karakoram, al sureste de Concordia, en Pakistán, una montaña nevada de dos cumbres conocida también como Bride Peak por su grácil arista redondeada.",
@@ -945,7 +945,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}是印度北阿坎德邦加瓦尔喜马拉雅楠达德维双峰山群的东峰，海拔7434米，耸立在偏远的楠达德维圣域边缘。",
   },
   "ganesh-himal": {
-    en: "Rising to 7,422 m northwest of Kathmandu, {name} is the high point of its own range between the Budhi Gandaki and Trishuli valleys, with a prominence of over 2,350 m above the surrounding Nepalese hills.",
+    en: "Rising to 7,422 m north-west of Kathmandu, {name} is the high point of its own range between the Budhi Gandaki and Trishuli valleys, with a prominence of over 2,350 m above the surrounding Nepalese hills.",
     de: "{name} erhebt sich auf 7.422 m nordwestlich von Kathmandu und ist der höchste Punkt seiner eigenen Kette zwischen den Tälern von Budhi Gandaki und Trishuli, mit einer Schartenhöhe von über 2.350 m über den umliegenden Bergen Nepals.",
     fr: "S'élevant à 7 422 m au nord-ouest de Katmandou, {name} est le point culminant de sa propre chaîne, entre les vallées de la Budhi Gandaki et de la Trishuli, avec une proéminence de plus de 2 350 m au-dessus des collines népalaises environnantes.",
     es: "Con sus 7.422 m al noroeste de Katmandú, {name} es el punto culminante de su propia cordillera, entre los valles del Budhi Gandaki y del Trishuli, con una prominencia de más de 2.350 m sobre las montañas nepalíes circundantes.",
@@ -1521,7 +1521,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}在巴基斯坦喀喇昆仑巴图拉慕士塔格拔起至7329米，是罕萨谷地正上方紧邻乌尔塔尔萨尔的一座陡峭山峰。",
   },
   "baltoro-kangri": {
-    en: "Also called the Golden Throne, {name} reaches 7,312 m southeast of Concordia in the Pakistani Karakoram, a broad snowy massif near Chogolisa at the head of the Baltoro glacier.",
+    en: "Also called the Golden Throne, {name} reaches 7,312 m south-east of Concordia in the Pakistani Karakoram, a broad snowy massif near Chogolisa at the head of the Baltoro glacier.",
     de: "Auch Golden Throne genannt, erreicht {name} 7.312 m südöstlich von Concordia im pakistanischen Karakorum, ein breites, verschneites Massiv nahe der Chogolisa am oberen Ende des Baltoro-Gletschers.",
     fr: "Également appelé Golden Throne, {name} atteint 7 312 m au sud-est de Concordia, dans le Karakoram pakistanais ; c'est un vaste massif enneigé, proche du Chogolisa, à la naissance du glacier du Baltoro.",
     es: "Llamado también Golden Throne, {name} alcanza los 7.312 m al sureste de Concordia, en el Karakórum pakistaní; es un amplio macizo nevado próximo al Chogolisa, en la cabecera del glaciar del Baltoro.",
@@ -1557,7 +1557,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}又称黄金宝座，在巴基斯坦喀喇昆仑康科迪亚东南方高达7312米，是巴尔托洛冰川源头乔戈里萨附近一座宽阔而积雪的山块。",
   },
   "gyala-peri": {
-    en: "{name} rises to 7,294 m in southeastern Tibet, China, at the northern end of the great bend of the Yarlung Tsangpo, facing Namcha Barwa across the gorge with a prominence of nearly 2,950 m.",
+    en: "{name} rises to 7,294 m in south-eastern Tibet, China, at the northern end of the great bend of the Yarlung Tsangpo, facing Namcha Barwa across the gorge with a prominence of nearly 2,950 m.",
     de: "{name} erhebt sich auf 7.294 m im Südosten Tibets, China, am Nordende der großen Schleife des Yarlung Tsangpo, dem Namcha Barwa jenseits der Schlucht gegenüber, mit einer Schartenhöhe von fast 2.950 m.",
     fr: "{name} s'élève à 7 294 m dans le sud-est du Tibet, en Chine, à l'extrémité nord de la grande boucle du Yarlung Tsangpo ; il fait face au Namcha Barwa par-delà les gorges et présente une proéminence de près de 2 950 m.",
     es: "{name} se eleva hasta los 7.294 m en el sureste del Tíbet, China, en el extremo norte del gran meandro del Yarlung Tsangpo; se enfrenta al Namcha Barwa a través del desfiladero y presenta una prominencia de casi 2.950 m.",
@@ -2673,7 +2673,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}位于印度加瓦尔喜马拉雅，海拔7,075米，是巴德里纳特上方冈戈特里冰川源头、乔坎巴附近的一座金字塔形山峰。",
   },
   "dunagiri": {
-    en: "{name} stands 7,066 m high in the Garhwal Himalaya of Uttarakhand, India, a steep peak on the northwestern approaches to the Nanda Devi Sanctuary.",
+    en: "{name} stands 7,066 m high in the Garhwal Himalaya of Uttarakhand, India, a steep peak on the north-western approaches to the Nanda Devi Sanctuary.",
     de: "{name} ist 7.066 m hoch im Garhwal-Himalaya von Uttarakhand, Indien, ein steiler Gipfel an den nordwestlichen Zugängen zum Nanda-Devi-Heiligtum.",
     fr: "{name} s'élève à 7 066 m dans l'Himalaya du Garhwal, dans l'Uttarakhand, en Inde ; c'est un sommet escarpé situé sur les abords nord-ouest du sanctuaire de la Nanda Devi.",
     es: "{name} se eleva 7.066 m en el Himalaya de Garhwal, en Uttarakhand, India; es un pico escarpado en las estribaciones noroccidentales del santuario de Nanda Devi.",
@@ -2853,7 +2853,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}海拔7,041米，耸立于巴基斯坦喀喇昆仑的马夏布洛姆山群，是邻近凯6峰与凯7峰的一座陡峭山峰，直至2019年才首次登顶。",
   },
   "kohe-urgunt": {
-    en: "{name} rises to 7,038 m in the Hindu Kush of northeastern Afghanistan, a glaciated peak in the high mountains near the border with Pakistan.",
+    en: "{name} rises to 7,038 m in the Hindu Kush of north-eastern Afghanistan, a glaciated peak in the high mountains near the border with Pakistan.",
     de: "{name} erhebt sich auf 7.038 m im Hindukusch im Nordosten Afghanistans, ein vergletscherter Gipfel in den Hochbergen nahe der Grenze zu Pakistan.",
     fr: "{name} s'élève à 7 038 m dans l'Hindou Kouch, au nord-est de l'Afghanistan ; c'est un sommet englacé des hautes montagnes proches de la frontière avec le Pakistan.",
     es: "{name} se alza hasta los 7.038 m en el Hindú Kush, al noreste de Afganistán; es una cima glaciada de las altas montañas cercanas a la frontera con Pakistán.",
@@ -2925,7 +2925,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}海拔7,031米，为尼泊尔极西部赛帕尔喜马尔的最高点，以逾1,700米的地形突起度高出周围各山脉。",
   },
   "spantik": {
-    en: "Also called Golden Peak, {name} rises to 7,027 m in the Karakoram of Pakistan above the Nagar valley, well known among climbers for the elegant Golden Pillar on its northwest face.",
+    en: "Also called Golden Peak, {name} rises to 7,027 m in the Karakoram of Pakistan above the Nagar valley, well known among climbers for the elegant Golden Pillar on its north-west face.",
     de: "Auch Golden Peak genannt, erhebt sich {name} auf 7.027 m im Karakorum Pakistans über dem Nagar-Tal und ist bei Bergsteigern für den eleganten Golden Pillar an seiner Nordwestwand bekannt.",
     fr: "Aussi appelé Golden Peak, {name} s'élève à 7 027 m dans le Karakoram pakistanais, au-dessus de la vallée du Nagar ; il est renommé chez les alpinistes pour l'élégant Golden Pillar de sa face nord-ouest.",
     es: "Llamado también Golden Peak, {name} se alza hasta los 7.027 m en el Karakórum pakistaní, sobre el valle de Nagar, y es muy conocido entre los montañeros por el elegante Golden Pillar de su cara noroeste.",
@@ -3105,7 +3105,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}海拔6,973米，耸立于中国青藏高原北缘的昆仑山脉，地形突起度近2,700米，是地球上最偏远的高峰之一。",
   },
   "dorje-lakpa": {
-    en: "{name} reaches 6,966 m in the Jugal Himal northeast of Kathmandu, Nepal, a striking peak whose long ridge is clearly visible from the Kathmandu valley.",
+    en: "{name} reaches 6,966 m in the Jugal Himal north-east of Kathmandu, Nepal, a striking peak whose long ridge is clearly visible from the Kathmandu valley.",
     de: "{name} erreicht 6.966 m im Jugal Himal nordöstlich von Kathmandu, Nepal, ein markanter Gipfel, dessen langer Grat vom Kathmandu-Tal aus gut zu sehen ist.",
     fr: "{name} atteint 6 966 m dans le Jugal Himal, au nord-est de Katmandou, au Népal ; ce sommet remarquable présente une longue arête bien visible depuis la vallée de Katmandou.",
     es: "{name} alcanza los 6.966 m en el Jugal Himal, al noreste de Katmandú, Nepal; es un pico llamativo cuya larga arista se aprecia con claridad desde el valle de Katmandú.",
@@ -3933,7 +3933,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}海拔6,734米，位于尼泊尔的昆布地区，是一座冰川覆盖的山峰，坐落于珠穆朗玛山体以东、马卡鲁与巴伦孜之间。",
   },
   "karl-marx-peak": {
-    en: "{name} rises to 6,726 m in the Shakhdara Range of the southwestern Pamir in Tajikistan, a steep glaciated peak above the valleys of the Wakhan.",
+    en: "{name} rises to 6,726 m in the Shakhdara Range of the south-western Pamir in Tajikistan, a steep glaciated peak above the valleys of the Wakhan.",
     de: "{name} erhebt sich auf 6.726 m in der Schachdara-Kette des südwestlichen Pamir in Tadschikistan, ein steiler vergletscherter Gipfel über den Tälern des Wachan.",
     fr: "{name} s'élève à 6 726 m dans la chaîne du Chakhdara, dans le Pamir sud-occidental du Tadjikistan, sommet escarpé et englacé dominant les vallées du Wakhan.",
     es: "{name} se eleva a 6.726 m en la cordillera de Shajdara, en el Pamir suroccidental de Tayikistán, una cumbre escarpada y glaciada que domina los valles del Wakhan.",
@@ -4005,7 +4005,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}海拔6,717米，位于塔吉克斯坦与吉尔吉斯斯坦边界的外阿赖山脉，矗立于列宁峰不远处的高大冰川山脊之上。",
   },
   "jitchu-drake": {
-    en: "{name} rises to 6,714 m on the border between Bhutan and Tibet, a sharp, steep peak standing beside Chomolhari in the northwestern Bhutanese Himalaya.",
+    en: "{name} rises to 6,714 m on the border between Bhutan and Tibet, a sharp, steep peak standing beside Chomolhari in the north-western Bhutanese Himalaya.",
     de: "{name} erhebt sich auf 6.714 m auf der Grenze zwischen Bhutan und Tibet, ein spitzer, steiler Gipfel neben dem Chomolhari im nordwestlichen bhutanischen Himalaya.",
     fr: "{name} s'élève à 6 714 m sur la frontière entre le Bhoutan et le Tibet, sommet acéré et escarpé dressé aux côtés du Chomolhari, dans l'Himalaya bhoutanais du nord-ouest.",
     es: "{name} se eleva a 6.714 m en la frontera entre Bután y el Tíbet, una cumbre afilada y escarpada que se alza junto al Chomolhari, en el Himalaya butanés del noroeste.",
@@ -4257,7 +4257,7 @@ const OVERRIDES: Record<string, DescMap> = {
     zh: "{name}海拔6,614米，位于塔吉克斯坦与吉尔吉斯斯坦边界的外阿赖山脉，在山脉西端以超过1,600米的相对高度高耸而起。",
   },
   "thamserku": {
-    en: "{name} stands 6,608 m high in the Khumbu region of Nepal, a steep, elegant peak rising above Namche Bazaar on the trail toward Everest.",
+    en: "{name} stands 6,608 m high in the Khumbu region of Nepal, a steep, elegant peak rising above Namche Bazaar on the trail towards Everest.",
     de: "{name} ist 6.608 m hoch in der Khumbu-Region Nepals, ein steiler, eleganter Gipfel über Namche Bazaar am Weg zum Everest.",
     fr: "{name} s'élève à 6 608 m dans la région du Khumbu, au Népal, sommet escarpé et élégant qui domine Namche Bazar sur le sentier menant à l'Everest.",
     es: "{name} se alza a 6.608 m en la región del Khumbu, en Nepal, una cumbre escarpada y elegante que domina Namche Bazar en la ruta hacia el Everest.",

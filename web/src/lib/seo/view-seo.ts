@@ -194,7 +194,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         lead: "Soaring is all about the air that rises. This view reads the convective boundary-layer height — how high thermals can carry a glider or paraglider before the lift dies out — together with how unstable the air is (CAPE and the lifted index), the cumulus cloud base that caps the useful band, and the wind at the levels you actually fly. Everything is computed live from Open-Meteo, worldwide. Three things to check:",
         groups: [
           { label: "Thermal top & strength", text: "The boundary-layer height is the ceiling thermals climb to; paired with instability it gives a quick weak-to-strong read on how high and how punchy the lift will be today." },
-          { label: "Best window", text: "Thermals build as the ground warms and fade toward evening — the page picks out the best contiguous window of the day and its peak height so you can plan when to launch." },
+          { label: "Best window", text: "Thermals build as the ground warms and fade towards evening — the page picks out the best contiguous window of the day and its peak height so you can plan when to launch." },
           { label: "Wind aloft", text: "Wind at the surface and at the 925 and 850 hPa levels, so you can judge drift and whether the day is workable or blown out at height." },
         ],
       },
@@ -645,7 +645,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
       en: {
         lead: "The climate-risk view is a forward-looking profile for a city: instead of the last few decades, it shows how the everyday climate is projected to change by 2050. It compares a 1991–2020 baseline against a 2021–2050 projection from a downscaled CMIP6 climate model and grades each indicator — for travellers, home-buyers, gardeners, energy planning and city comparisons. Three themes:",
         groups: [
-          { label: "Heat & comfort", text: "Hot days, tropical nights and cooling-versus-heating demand — how much hotter, and how the seasonal energy balance tips from heating toward cooling." },
+          { label: "Heat & comfort", text: "Hot days, tropical nights and cooling-versus-heating demand — how much hotter, and how the seasonal energy balance tips from heating towards cooling." },
           { label: "Water & drought", text: "Annual precipitation, the longest dry spell, heavy-rain days and topsoil moisture — the swing between too little and too much water." },
           { label: "Frost & growing season", text: "Frost days and the length of the growing season, the two shifts that most change gardening, agriculture and pests." },
         ],
@@ -794,7 +794,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
     },
     faq: {
       en: [
-        { q: "How reliable is a 35-day forecast?", a: "The first several days are the most reliable; accuracy decreases with lead time. That is why the view shows an ensemble with a confidence cone that widens toward day 35 — treat the far end as a trend, not a precise prediction." },
+        { q: "How reliable is a 35-day forecast?", a: "The first several days are the most reliable; accuracy decreases with lead time. That is why the view shows an ensemble with a confidence cone that widens towards day 35 — treat the far end as a trend, not a precise prediction." },
         { q: "What does the confidence cone mean?", a: "It visualises forecast uncertainty: a narrow band means the ensemble members largely agree, a wide band means they diverge. The band naturally widens the further out the outlook reaches." },
         { q: "Where does the data come from?", a: "The ensemble trend is computed from numerical weather-model data via Open-Meteo and refreshes automatically for your exact location." },
       ],
@@ -908,7 +908,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
     },
     intro: {
       en: {
-        lead: "The flood-risk view turns the GloFAS hydrological model into a plain read on the river running through a place: how high it is flowing right now, how that compares with its own history, and whether the ensemble forecast is heading toward flood levels. It is model guidance for early awareness — never a substitute for an official warning. Three things to check:",
+        lead: "The flood-risk view turns the GloFAS hydrological model into a plain read on the river running through a place: how high it is flowing right now, how that compares with its own history, and whether the ensemble forecast is heading towards flood levels. It is model guidance for early awareness — never a substitute for an official warning. Three things to check:",
         groups: [
           { label: "Where the river stands", text: "The current simulated discharge against the seasonal normal and its full historical range, so you can see at a glance whether the river is low, normal or running high." },
           { label: "Where it is heading", text: "The 7-, 30- and 90-day trend plus the 50-member ensemble spread, so a rising river and a widening band of uncertainty are both visible." },
