@@ -86,7 +86,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
   const mtr = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 1 })} m`);
   const sec = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} s`);
-  const dir = (v: number | null) => (v == null ? "—" : compass(v));
+  const dir = (v: number | null) => (v == null ? "—" : compass(v, lang));
 
   const path = `${prefix}/surf-spots/${slug}`;
   const [data, wind, tide, current, climate, nearestCity] = await Promise.all([
@@ -322,7 +322,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
             {sh && swellFrom != null && windFrom != null && shMeta && (
               <div className="mx-auto text-ink-soft sm:mx-0" dir="ltr">
-                <SurfWindDial windFrom={windFrom} swellFrom={swellFrom} windColor={shMeta.color} swellColor={SEA} windLabel={p("surfspot.wind.windLabel")} swellLabel={p("surfspot.wind.swellLabel")} />
+                <SurfWindDial lang={lang} windFrom={windFrom} swellFrom={swellFrom} windColor={shMeta.color} swellColor={SEA} windLabel={p("surfspot.wind.windLabel")} swellLabel={p("surfspot.wind.swellLabel")} />
               </div>
             )}
             <div className="min-w-0 flex-1">
@@ -342,14 +342,14 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
                 </div>
                 <div className="metric-tile px-3.5 py-3">
                   <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.wind.direction")}</div>
-                  <div className="tnum mt-1 text-xl font-semibold text-ink">{windFrom != null ? compass(windFrom) : "—"}</div>
+                  <div className="tnum mt-1 text-xl font-semibold text-ink">{windFrom != null ? compass(windFrom, lang) : "—"}</div>
                 </div>
               </div>
               <p className="mt-3 text-[12px] leading-relaxed text-ink-dim">{shMeta ? p(`surfspot.wind.note.${shMeta.note}`) : p("surfspot.wind.none")}</p>
               {sh && windFrom != null && swellFrom != null && shMeta && (
                 <div className="mt-3 flex flex-wrap gap-4 text-[11px] text-ink-dim">
-                  <span className="inline-flex items-center gap-1.5"><span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: shMeta.color }} />{p("surfspot.wind.windLabel")} · {compass(windFrom)}</span>
-                  <span className="inline-flex items-center gap-1.5"><span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: SEA }} />{p("surfspot.wind.swellLabel")} · {compass(swellFrom)}</span>
+                  <span className="inline-flex items-center gap-1.5"><span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: shMeta.color }} />{p("surfspot.wind.windLabel")} · {compass(windFrom, lang)}</span>
+                  <span className="inline-flex items-center gap-1.5"><span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: SEA }} />{p("surfspot.wind.swellLabel")} · {compass(swellFrom, lang)}</span>
                 </div>
               )}
             </div>
@@ -414,7 +414,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
             </div>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.current.direction")}</div>
-              <div className="tnum mt-1 text-xl font-semibold text-ink">{current.dirTo != null ? compass(current.dirTo) : "—"}</div>
+              <div className="tnum mt-1 text-xl font-semibold text-ink">{current.dirTo != null ? compass(current.dirTo, lang) : "—"}</div>
             </div>
           </div>
           <p className="mt-3 text-[12px] leading-relaxed text-ink-dim">{p("surfspot.current.note")}</p>

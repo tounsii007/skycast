@@ -25,6 +25,7 @@
 // ihrer eigenen Tabelle, wo sie fertig gebeugt geschrieben werden koennen.
 import { stableHash } from "./stable-hash";
 import type { CurrentBrief } from "@/lib/open-meteo";
+import { frInterpolate } from "./fr-liaison";
 
 /** Ein Eintrag der Sammlung — so viel, wie alle vier Vertikalen gemeinsam haben. */
 export interface CollectionEntry {
@@ -224,7 +225,12 @@ export function collectionFacts(entries: CollectionEntry[], o: FactOptions): Col
   return out;
 }
 
-const fill = (tpl: string, vars: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+const fill = (tpl: string, vars: Record<string, string>, lang?: string) =>
+  // French contracts the word in front of the slot with the name that lands in it —
+  // "au-dessus de {city}" has to come out "au-dessus d'Amsterdam". See fr-liaison.
+  lang === "fr"
+    ? frInterpolate(tpl, vars, false)
+    : tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 
 /**
  * Waehlt unter den Formulierungen EINER Aussage. Vorlagen heissen `kind`, `kind.2`, `kind.3`;
@@ -255,6 +261,8 @@ export function composeCollectionProse(
    * („546。 今日"). Dieselbe Unterscheidung macht wind-site-facts.ts seit jeher.
    */
   glue = " ",
+  /** Nur fuer die franzoesische Verschmelzung vor dem Platzhalter noetig — siehe fr-liaison. */
+  lang = "en",
 ): string {
   const usable = facts.filter((f) => dict[f.kind] || dict[`${f.kind}.2`]);
   if (!usable.length) return "";
@@ -274,7 +282,7 @@ export function composeCollectionProse(
   return picked
     .map((f) => {
       const tpl = pickPhrasing(dict, f.kind, seedKey);
-      return tpl ? fill(tpl, f.vars) : "";
+      return tpl ? fill(tpl, f.vars, lang) : "";
     })
     .filter(Boolean)
     .join(glue);

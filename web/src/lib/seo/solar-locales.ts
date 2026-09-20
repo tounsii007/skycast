@@ -87,7 +87,7 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.hubMetaTitle": "Prévision solaire — Production PV & irradiance par ville",
     "solar.hubMetaDesc": "Prévision de production solaire pour n'importe quelle ville\u00a0: irradiance solaire en direct, production PV attendue par kWc, pertes dues aux nuages, meilleure plage d'autoconsommation et perspective de production à 7 jours.",
     "solar.hubH1": "Prévision de production solaire dans le monde entier",
-    "solar.hubTagline": "Irradiance en direct, production PV et timing d'autoconsommation pour n'importe quel lieu.",
+    "solar.hubTagline": "Irradiance en direct, production PV et meilleure plage d'autoconsommation pour n'importe quel lieu.",
     "solar.unavailable": "Les données d'irradiance solaire en direct sont momentanément indisponibles. Veuillez actualiser dans un instant.",
     "solar.nowHeading": "Rayonnement solaire maintenant",
     "solar.night": "Nuit — aucune production solaire pour le moment.",

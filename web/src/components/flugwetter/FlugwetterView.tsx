@@ -370,10 +370,10 @@ function RunwayWind({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
       <div className="mt-3 grid grid-cols-1 items-center gap-4 sm:grid-cols-[160px_1fr]">
         <HoverTip
           className="mx-auto w-fit rounded-2xl"
-          ariaLabel={`${t("fw.runway")} ${designator(heading)}/${designator(heading + 180)} · ${n0(windKt, tag)} kt ${compass(windDir)} · ${t("fw.crosswind")} ${n0(xw, tag)} · ${tail ? t("fw.tailwind") : t("fw.headwind")} ${n0(Math.abs(hw), tag)} kt`}
+          ariaLabel={`${t("fw.runway")} ${designator(heading)}/${designator(heading + 180)} · ${n0(windKt, tag)} kt ${compass(windDir, tag)} · ${t("fw.crosswind")} ${n0(xw, tag)} · ${tail ? t("fw.tailwind") : t("fw.headwind")} ${n0(Math.abs(hw), tag)} kt`}
           tip={{
             label: `${t("fw.runway")} ${designator(heading)}/${designator(heading + 180)}`,
-            value: `${n0(windKt, tag)} kt ${compass(windDir)}`,
+            value: `${n0(windKt, tag)} kt ${compass(windDir, tag)}`,
             sub: `${t("fw.crosswind")} ${n0(xw, tag)} · ${tail ? t("fw.tailwind") : t("fw.headwind")} ${n0(Math.abs(hw), tag)} kt`,
             accent: windColor(windKt),
           }}
@@ -393,7 +393,7 @@ function RunwayWind({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
             tip={{
               label: t("fw.crosswind"),
               value: `${n0(xw, tag)} kt`,
-              sub: side === "none" ? undefined : `${side === "left" ? "←" : "→"} ${compass(windDir)}`,
+              sub: side === "none" ? undefined : `${side === "left" ? "←" : "→"} ${compass(windDir, tag)}`,
               delta: xwGust > xw + 0.5 ? `G ${n0(xwGust, tag)} kt` : undefined,
               deltaColor: xw >= 15 ? ACCENTS.bad : xw >= 8 ? ACCENTS.warn : ACCENTS.good,
               accent: xw >= 15 ? ACCENTS.bad : xw >= 8 ? ACCENTS.warn : ACCENTS.good,
@@ -410,7 +410,7 @@ function RunwayWind({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
             tip={{
               label: tail ? t("fw.tailwind") : t("fw.headwind"),
               value: `${n0(Math.abs(hw), tag)} kt`,
-              sub: `${t("m.wind")} ${n0(windKt, tag)} kt ${compass(windDir)}`,
+              sub: `${t("m.wind")} ${n0(windKt, tag)} kt ${compass(windDir, tag)}`,
               delta: Math.abs(headwindKt(gustKt, windDir, heading)) > Math.abs(hw) + 0.5 ? `G ${n0(Math.abs(headwindKt(gustKt, windDir, heading)), tag)} kt` : undefined,
               deltaColor: tail ? ACCENTS.bad : ACCENTS.good,
               accent: tail ? ACCENTS.bad : ACCENTS.good,
@@ -570,7 +570,7 @@ function AloftRow({ lvl, t, tag, index, shearBand }: { lvl: AloftLevel; t: T; ta
       transition={{ duration: 0.35, delay: reduce ? 0 : index * 0.05, ease: [0.2, 0.8, 0.2, 1] }}
       tabIndex={0}
       role="group"
-      aria-label={`${lvl.hPa} hPa · ${n0(lvl.altitudeFt, tag)} ft · ${n0(lvl.windKt, tag)} kt ${compass(lvl.windDir)} · ${tempStr}${icingWord ? ` · ${icingWord}` : ""}`}
+      aria-label={`${lvl.hPa} hPa · ${n0(lvl.altitudeFt, tag)} ft · ${n0(lvl.windKt, tag)} kt ${compass(lvl.windDir, tag)} · ${tempStr}${icingWord ? ` · ${icingWord}` : ""}`}
       onPointerEnter={() => setHover(true)}
       onPointerLeave={() => setHover(false)}
       onFocus={() => setHover(true)}
@@ -589,7 +589,7 @@ function AloftRow({ lvl, t, tag, index, shearBand }: { lvl: AloftLevel; t: T; ta
             <TooltipCard
               content={{
                 label: `${lvl.hPa} hPa · ${n0(lvl.altitudeFt, tag)} ft`,
-                value: `${n0(lvl.windKt, tag)} kt ${compass(lvl.windDir)}`,
+                value: `${n0(lvl.windKt, tag)} kt ${compass(lvl.windDir, tag)}`,
                 sub: `${tempStr}${icingWord ? ` · ${icingWord}` : ""}`,
                 delta: shearWord ? `${t("fw.turbulence")}: ${shearWord}` : undefined,
                 deltaColor: shearBand === "strong" ? ACCENTS.bad : shearBand === "moderate" ? ACCENTS.warn : ACCENTS.info,
@@ -617,7 +617,7 @@ function AloftRow({ lvl, t, tag, index, shearBand }: { lvl: AloftLevel; t: T; ta
         </motion.g>
       </svg>
       <div className="tnum text-sm" style={{ color: col }}>
-        <span className="font-semibold">{n0(lvl.windKt, tag)}</span> <span className="text-[11px] text-ink-dim">kt {compass(lvl.windDir)}</span>
+        <span className="font-semibold">{n0(lvl.windKt, tag)}</span> <span className="text-[11px] text-ink-dim">kt {compass(lvl.windDir, tag)}</span>
       </div>
       <div className="flex items-center gap-2">
         <span className="tnum text-xs text-ink-soft">{Math.round(lvl.tempC) > 0 ? "+" : ""}{n0(lvl.tempC, tag)}°</span>

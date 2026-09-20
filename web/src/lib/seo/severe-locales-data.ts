@@ -169,7 +169,7 @@ export const SEVERE_LOCALES: Partial<Record<PageLang, Record<string, string>>> =
     "more": `Plus d'informations pour {country}`,
     "linkWeather": `Météo {country}`,
     "linkExtremes": `Extrêmes actuels`,
-    "linkGlobal": `Phénomènes violents dans le monde`,
+    "linkGlobal": `Phénomènes dangereux dans le monde`,
     "faqQ1": `Y a-t-il des alertes météo en cours pour {country} en ce moment\u00a0?`,
     "faqA1": `Oui — {n} alertes officielles sont actuellement en vigueur en {country}. Elles proviennent du service météorologique national via le dispositif Meteoalarm d'EUMETNET\u00a0; cette page reproduit ce flux et n'émet aucune alerte de son côté. Chaque entrée ci-dessous indique son niveau de gravité, la zone couverte et sa période de validité.`,
     "faqA1none": `Non — aucune alerte officielle n'est en vigueur en {country} en ce moment. Cette page reprend le flux du service météorologique national via EUMETNET/Meteoalarm et se met à jour en quelques minutes dès qu'une nouvelle alerte tempête, vent, pluie, neige, chaleur ou froid est émise\u00a0: une liste vide ici signifie donc une liste vide à la source.`,
@@ -676,7 +676,7 @@ export const SEVERE_LOCALES: Partial<Record<PageLang, Record<string, string>>> =
     "faqQ2": `{country}の公式気象警報は誰が発表しますか？`,
     "faqA2": `{country}の公式警報は、EUMETNETのMeteoalarmを通じて発表されます。これは各国の気象機関からの情報を集約した欧州の連携システムです。本ページはそのフィードを反映しています。`,
     "faqQ3": `警報レベルは何を意味しますか？`,
-    "faqA3": `警報は、気象情報（黄色＝注意）から注意報（橙色＝準備）、警報（赤色＝行動）へと段階的に引き上げられます。色分けはMeteoalarmの基準に従っています。`,
+    "faqA3": `警報のレベルは、気象情報（黄色＝注意）から注意報（橙色＝準備）、警報（赤色＝行動）へと段階的に引き上げられます。色分けはMeteoalarmの基準に従っています。`,
   },
   zh: {
     "metaTitle": `{country}天气预警——发布中的官方警报`,

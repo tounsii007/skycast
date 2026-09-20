@@ -53,7 +53,7 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
   const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
   const mtr = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 1 })} m`);
   const sec = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} s`);
-  const dir = (v: number | null) => (v == null ? "—" : compass(v));
+  const dir = (v: number | null) => (v == null ? "—" : compass(v, lang));
 
   const data = await getSurfCached(city.lat, city.lon);
   // Built ONCE and reused by the inland exit above, the breadcrumb crumb and the sibling chips,

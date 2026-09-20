@@ -435,7 +435,7 @@ export const HISTORY_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "dateFaqQ2": `A-t-il plu à {city} le {date}\u00a0?`,
     "dateFaqA2": `Il est tombé {precip} mm de précipitations à {city} le {date}, avec un vent moyen de {wind} km/h. Un cumul quotidien inférieur à 1 mm correspond généralement à une averse passagère plutôt qu'à une journée pluvieuse\u00a0; au-delà de 10 mm, cela change les plans. La vue mois par mois ci-dessous replace la journée dans sa saison.`,
     "dateFaqQ3": `Où puis-je voir plus d'historique météo pour {city}\u00a0?`,
-    "dateFaqA3": `La page d'historique météo de {city} présente les 12 derniers mois mois par mois ainsi que les trois dernières semaines jour par jour\u00a0; la page climat propose les moyennes sur 10 ans et les records absolus.`,
+    "dateFaqA3": `La page d'historique météo de {city} présente les 12 derniers mois en vue mensuelle ainsi que les trois dernières semaines jour par jour\u00a0; la page climat propose les moyennes sur 10 ans et les records absolus.`,
   },
   es: {
     "metaTitle": `Historial del tiempo de {city} — Últimos 12 meses y récords`,

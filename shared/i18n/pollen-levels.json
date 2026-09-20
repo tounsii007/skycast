@@ -18,7 +18,7 @@
     "Moderate": "Modéré",
     "Low": "Faible",
     "pollen": "pollen",
-    "grain": "Comptage ≈ {n}/m³."
+    "grain": "Concentration ≈ {n} grains/m³."
   },
   "es": {
     "High": "Alto",

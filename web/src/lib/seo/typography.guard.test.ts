@@ -228,7 +228,13 @@ describe("localisation typography", () => {
         // 42 whole-country titles shipped as 「中国の寒波—— リアルタイムランキング」 while 323
         // siblings under the SAME key had no space (Chinese: 532 clean to 15). The rule above
         // could not see them, because "—— " does not contain " — ".
-        const wrong = EN_DASH.has(lang) ? [" — "] : lang === "ja" ? [" — ", "—— ", " ——"] : [];
+        // U+2015 HORIZONTAL BAR renders like the em dash but is a different codepoint, so the
+        // rule below could not see it: four Japanese news titles shipped as 「露点 ― …」 with
+        // half-width spaces, the Latin shape, against 1'243 house-form 「——」. It is listed only
+        // for ja — the doubled 「――」 that the beach prose uses is the same glyph pair as 「——」
+        // and reads correctly, so only the SPACED single bar counts as the defect.
+        const wrong = EN_DASH.has(lang) ? [" — "]
+          : lang === "ja" ? [" — ", "—— ", " ——", " ― "] : [];
         for (const w of wrong) {
           const i = text.indexOf(w);
           if (i < 0) continue;

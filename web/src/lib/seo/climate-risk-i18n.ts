@@ -7,6 +7,7 @@
 // only when it has its own entry here; missing languages fall back to English via crt().
 import type { MetricKey, TrendClass } from "@/lib/climate-projection";
 import { CR_L10N } from "@/lib/seo/climate-risk-i18n-locales";
+import { frInterpolate } from "./fr-liaison";
 
 export interface CrStrings {
   crumb: string;
@@ -260,8 +261,13 @@ export function crt(lang: string | undefined): CrStrings {
   return CR_I18N[lang] ?? CR_I18N[lang.split("-")[0]] ?? CR_I18N.en;
 }
 
-/** Fill `{placeholder}`s in a template. Unknown placeholders are left untouched. */
-export function fillCr(tpl: string, vars: Record<string, string | number>): string {
+/** Fill `{placeholder}`s in a template. Unknown placeholders are left untouched.
+ *
+ *  `lang` is optional only because 27 call sites predate it; pass it. French contracts the word
+ *  in front of the slot with the name that lands in it — without it the title of every
+ *  vowel-initial city reads "Risque climatique de Amsterdam". See fr-liaison. */
+export function fillCr(tpl: string, vars: Record<string, string | number>, lang?: string): string {
+  if (lang === "fr") return frInterpolate(tpl, vars);
   return tpl.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 }
 

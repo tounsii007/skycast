@@ -1,6 +1,7 @@
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { SEVERE_LOCALES } from "@/lib/seo/severe-locales-data";
 import { maybeClampTitle, entityOf } from "./title-clamp";
+import { frInterpolate } from "./fr-liaison";
 
 // SELF-CONTAINED i18n for the per-country severe-weather page (/severe-weather/<country>). Kept in
 // its own module (not the shared i18n-seo-pages dictionary) so this localization can't collide with
@@ -48,6 +49,7 @@ export function hasSevereLocale(lang: string): boolean {
 export function severeStr(lang: string, key: string, vars?: Record<string, string | number>): string {
   const dict = SEVERE_LOCALES[lang as PageLang] ?? SEVERE_EN;
   let s = dict[key] ?? SEVERE_EN[key] ?? "";
-  if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace(new RegExp(`\\{${k}\\}`, "g"), String(v));
+  if (vars && lang === "fr") s = frInterpolate(s, vars);
+  else if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace(new RegExp(`\\{${k}\\}`, "g"), String(v));
   return maybeClampTitle(key, s, entityOf(vars));
 }

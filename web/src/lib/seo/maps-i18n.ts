@@ -8,6 +8,7 @@
 // STRUCTURAL data (overlay key, icon, accent colour) stays in the page — this
 // module carries only human copy so it can be translated to native quality.
 import { EXTRA_LOCALES } from "./maps-locales";
+import { frInterpolate } from "./fr-liaison";
 
 export const MAP_LAYERS = ["rain", "wind", "clouds", "temperature", "lightning"] as const;
 export type MapLayer = (typeof MAP_LAYERS)[number];
@@ -205,6 +206,7 @@ export function mapsStrings(lang: string) {
   const EN = T.en;
   return (key: string, vars?: Record<string, string | number>): string => {
     const tpl = M[key] ?? EN[key] ?? key;
-    return vars ? sub(tpl, vars) : tpl;
+    if (!vars) return tpl;
+    return lang === "fr" ? frInterpolate(tpl, vars, false) : sub(tpl, vars);
   };
 }

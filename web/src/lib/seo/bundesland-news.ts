@@ -28,6 +28,7 @@ import type { NewsMetric } from "./news-metrics";
 import { WHOLE_COUNTRY_EXTRA } from "./bundesland-news-extra-locales";
 import { clampTitle } from "./title-clamp";
 import { clampMeta } from "./meta-description";
+import { frInterpolate } from "./fr-liaison";
 
 export type BundeslandKind =
   | "heat" | "storm" | "aqi" | "cold" | "rain" | "snow" | "uv" | "pollen" | "mugginess" | "warmNight" | "feels"
@@ -8797,12 +8798,22 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
 // `{value}` prints the raw metric the ranking sorts on; `{valueKm}` prints it converted from metres
 // to kilometres to one decimal. The fog rankings need the second: their metric is visibility in
 // metres, but every language writes the lead in km, so a `{value}` template would read "850 km".
-function fillWcToken(s: string, d: BundeslandLead): string {
+function fillWcToken(s: string, d: BundeslandLead, lang?: string): string {
+  // Das Wort VOR {city} verschmilzt im Franzoesischen mit dem Namen: "au-dessus de
+  // {city}" muss "au-dessus d'Amsterdam" ergeben, "que {city}" -> "qu'Ankara".
+  // Siehe seo/fr-liaison; alle anderen Sprachen ersetzen unveraendert.
+  const v = {
+    city: d.city ?? "",
+    valueKm: String(Math.round((d.value ?? 0) / 100) / 10),
+    value: String(round(d.value ?? 0)),
+    count: String(d.count ?? 0),
+  };
+  if (lang === "fr") return frInterpolate(s, v, false);
   return s
-    .split("{city}").join(d.city ?? "")
-    .split("{valueKm}").join(String(Math.round((d.value ?? 0) / 100) / 10))
-    .split("{value}").join(String(round(d.value ?? 0)))
-    .split("{count}").join(String(d.count ?? 0));
+    .split("{city}").join(v.city)
+    .split("{valueKm}").join(v.valueKm)
+    .split("{value}").join(v.value)
+    .split("{count}").join(v.count);
 }
 for (const t of BUNDESLAND_TOPICS) {
   const extra = WHOLE_COUNTRY_EXTRA[t.slug];
@@ -8816,7 +8827,7 @@ for (const t of BUNDESLAND_TOPICS) {
       label: x.label,
       metaTitle: x.metaTitle,
       metaDesc: x.metaDesc,
-      lead: (d) => (d.city ? fillWcToken(x.leadCity, d) : x.leadEmpty),
+      lead: (d) => (d.city ? fillWcToken(x.leadCity, d, lang) : x.leadEmpty),
     };
   }
 }

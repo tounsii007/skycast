@@ -7,6 +7,7 @@
  */
 
 import { fmtNum } from "./units";
+import { frInterpolate } from "@/lib/seo/fr-liaison";
 
 type Dict = Record<string, string>;
 
@@ -134,7 +135,7 @@ const AQIB: Record<string, Dict> = {
 const POLLEN: Record<string, Dict> = {
   en: { High: "High", Moderate: "Moderate", Low: "Low", pollen: "pollen", grain: "Grain count ≈ {n}/m³." },
   de: { High: "Hoch", Moderate: "Mäßig", Low: "Niedrig", pollen: "Pollen", grain: "Pollenkonzentration ≈ {n}/m³." },
-  fr: { High: "Élevé", Moderate: "Modéré", Low: "Faible", pollen: "pollen", grain: "Comptage ≈ {n}/m³." },
+  fr: { High: "Élevé", Moderate: "Modéré", Low: "Faible", pollen: "pollen", grain: "Concentration ≈ {n} grains/m³." },
   es: { High: "Alto", Moderate: "Moderado", Low: "Bajo", pollen: "polen", grain: "Recuento ≈ {n}/m³." },
   it: { High: "Alto", Moderate: "Moderato", Low: "Basso", pollen: "polline", grain: "Conteggio ≈ {n}/m³." },
   pt: { High: "Alto", Moderate: "Moderado", Low: "Baixo", pollen: "pólen", grain: "Contagem ≈ {n}/m³." },
@@ -653,11 +654,15 @@ export class CopilotL10n {
    * localized upstream, e.g. fmtTemp/fmtSpeed output) pass through untouched.
    */
   fmt(key: string, vars: Record<string, string | number>): string {
-    let s = this.p(key);
-    for (const [k, v] of Object.entries(vars)) {
-      const out = typeof v === "number" ? fmtNum(v, this.tag) : v;
-      s = s.split(`{${k}}`).join(out);
-    }
+    const tpl = this.p(key);
+    const values: Record<string, string> = {};
+    for (const [k, v] of Object.entries(vars)) values[k] = typeof v === "number" ? fmtNum(v, this.tag) : v;
+    // French contracts the word in front of the slot with the value that lands in it:
+    // "{prob} % de risque de {label}" has to come out "… de risque d'averses". See
+    // seo/fr-liaison; every other language substitutes plainly, as before.
+    if (this.lang === "fr") return frInterpolate(tpl, values, false);
+    let s = tpl;
+    for (const [k, out] of Object.entries(values)) s = s.split(`{${k}}`).join(out);
     return s;
   }
   condition(kind: string): string {
@@ -2592,7 +2597,7 @@ registerPhrases({
     "s.rain": "{prob} % de risque de {label} vers {when} — gardez un parapluie.",
     "s.noRain": "Aucune pluie prévue dans les prochaines heures.",
     "s.today": "Aujourd'hui jusqu'à {max}, minimum {min}.",
-    "s.uv": "L'UV est {band} — protection solaire recommandée.",
+    "s.uv": "L'indice UV est {band} — protection solaire recommandée.",
     "a.umbrellaYes": "Oui — {prob} % de risque de {label} vers {when} à {place}, prenez un parapluie.",
     "a.umbrellaNo": "Pas besoin de parapluie — aucune pluie notable n'est prévue à {place} avant plusieurs heures.",
     "a.outdoor": "Les conditions extérieures sont {verdict} (score {score}/100)\u00a0: {cond}, {temp}, vent {wind} {spd}.",
@@ -2604,7 +2609,7 @@ registerPhrases({
     "a.airNoData": "Je n'ai pas de données de qualité de l'air pour ce lieu pour le moment.",
     "a.airHigh": "Les personnes sensibles devraient limiter les efforts intenses en extérieur.",
     "a.airOk": "C'est bon pour les activités en extérieur.",
-    "a.wind": "Le vent souffle à {wind} {spd} du {dir}, rafales jusqu'à {gust}.",
+    "a.wind": "Le vent souffle à {wind} {spd} de secteur {dir}, rafales jusqu'à {gust}.",
     "a.temp": "Actuellement {temp} à {place} (ressenti {feels}), {cond}.",
     "a.tomorrow": "Demain à {place}\u00a0: {cond}, {min} à {max}, {prob} % de risque de pluie.",
     "a.location": "Je réponds pour votre lieu sélectionné, {place}. Pour un autre lieu, touchez la recherche en haut et choisissez une ville — puis redemandez-moi.",

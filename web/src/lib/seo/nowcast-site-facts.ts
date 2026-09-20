@@ -34,6 +34,7 @@ import { latinNumber } from "./latin-number";
 import { precipUnit } from "@/lib/units";
 import { stableHash } from "./stable-hash";
 import { NOWCAST_SITE_FACT_DATA } from "./nowcast-site-facts-locales";
+import { frInterpolate } from "./fr-liaison";
 
 /** What the view already has when it renders. */
 export interface NowcastSite {
@@ -285,7 +286,12 @@ export function nowcastSiteFacts(lang: PageLang, s: NowcastSite): Fact[] {
   return out;
 }
 
-const fill = (tpl: string, vars: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+const fill = (tpl: string, vars: Record<string, string>, lang?: string) =>
+  // French contracts the word in front of the slot with the name that lands in it —
+  // "au-dessus de {city}" has to come out "au-dessus d'Amsterdam". See fr-liaison.
+  lang === "fr"
+    ? frInterpolate(tpl, vars, false)
+    : tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 
 /**
  * The site paragraph: the `limit` most telling facts about THIS site, at most one per family, or
@@ -311,5 +317,5 @@ export function nowcastSiteParagraph(lang: PageLang, s: NowcastSite, limit = 3):
     picked.push(f);
   }
 
-  return picked.map((f) => fill(dict[f.kind] as string, f.vars)).join(" ");
+  return picked.map((f) => fill(dict[f.kind] as string, f.vars, lang)).join(" ");
 }

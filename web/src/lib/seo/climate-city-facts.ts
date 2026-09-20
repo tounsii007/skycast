@@ -45,6 +45,7 @@ import { latinNumber } from "./latin-number";
 import { fmtPercent } from "@/lib/units";
 import { stableHash } from "./stable-hash";
 import { CLIMATE_CITY_FACT_DATA } from "./climate-city-facts-locales";
+import { frInterpolate } from "./fr-liaison";
 
 /** What the view already has in `clim` when it renders. */
 export interface ClimateSite {
@@ -231,7 +232,12 @@ export function climateCityFacts(lang: PageLang, s: ClimateSite): Fact[] {
   return out;
 }
 
-const fill = (tpl: string, vars: Record<string, string>) => tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
+const fill = (tpl: string, vars: Record<string, string>, lang?: string) =>
+  // French contracts the word in front of the slot with the name that lands in it —
+  // "au-dessus de {city}" has to come out "au-dessus d'Amsterdam". See fr-liaison.
+  lang === "fr"
+    ? frInterpolate(tpl, vars, false)
+    : tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 
 /**
  * The city paragraph: the `limit` most telling facts about THIS city, at most one per family, or
@@ -258,5 +264,5 @@ export function climateCityParagraph(lang: PageLang, s: ClimateSite, limit = 3):
     picked.push(f);
   }
 
-  return picked.map((f) => fill(dict[f.kind] as string, f.vars)).join(" ");
+  return picked.map((f) => fill(dict[f.kind] as string, f.vars, lang)).join(" ");
 }
