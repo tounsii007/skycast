@@ -285,7 +285,7 @@ const _phrases = {
     'a.uv': 'Der UV-Index ist {uv} ({band}). {advice}',
     'a.uvHigh': 'LSF 30+, Sonnenbrille und Hut tragen und mittags Schatten suchen.',
     'a.uvLow': 'Geringes Risiko, aber leichter Schutz schadet nie.',
-    'a.air': 'Die Luftqualität ist {cat} – US AQI {aqi}, PM2.5 {pm} µg/m³. {note}',
+    'a.air': 'Die Luftqualität ist {cat} – US AQI {aqi}, PM2,5 {pm} µg/m³. {note}',
     'a.airNoData': 'Für diesen Ort liegen mir gerade keine Luftqualitätsdaten vor.',
     'a.airHigh': 'Empfindliche Personen sollten anstrengende Aktivitäten im Freien reduzieren.',
     'a.airOk': 'Für Aktivitäten im Freien ist es in Ordnung.',

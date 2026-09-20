@@ -419,7 +419,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Hogyan számítjuk ki a tűzveszélyességi pontszámot?",
-        "a": "A vegetációtűz viselkedését hajtó összetevőket egyetlen 0–100 pontos pontszámmá vonja össze: alacsony relatív páratartalom, erős szél, magas hőmérséklet és megelőző szárazság (az érdemi eső óta eltelt napok), miközben egy csapadékos nap élesen csökkenti. Ez átlátható, értelmezhető mérőszám – nagyobb súllyal a páratartalmon és a szélen —, nem pedig hivatalos hatósági index."
+        "a": "A vegetációtűz viselkedését hajtó összetevőket egyetlen 0–100 pontos pontszámmá vonja össze: alacsony relatív páratartalom, erős szél, magas hőmérséklet és megelőző szárazság (az érdemi eső óta eltelt napok), miközben egy csapadékos nap élesen csökkenti. Ez átlátható, értelmezhető mérőszám – nagyobb súllyal a páratartalmon és a szélen –, nem pedig hivatalos hatósági index."
       },
       {
         "q": "Ez hivatalos tűzveszély-figyelmeztetés?",
@@ -716,7 +716,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Kā tiek aprēķināts ugunsbīstamības rādītājs?",
-        "a": "Tas apvieno sastāvdaļas, kas virza dabas ugunsgrēku uzvedību, vienā rādītājā 0–100: zems relatīvais mitrums, stiprs vējš, augsta temperatūra un iepriekšējais sausums (dienas kopš nozīmīga lietus), turklāt lietaina diena to strauji pazemina. Tas ir caurskatāms, interpretējams mērs – ar lielāku svaru mitrumam un vējam —, nevis oficiāls iestādes indekss."
+        "a": "Tas apvieno sastāvdaļas, kas virza dabas ugunsgrēku uzvedību, vienā rādītājā 0–100: zems relatīvais mitrums, stiprs vējš, augsta temperatūra un iepriekšējais sausums (dienas kopš nozīmīga lietus), turklāt lietaina diena to strauji pazemina. Tas ir caurskatāms, interpretējams mērs – ar lielāku svaru mitrumam un vējam –, nevis oficiāls iestādes indekss."
       },
       {
         "q": "Vai šis ir oficiāls ugunsgrēka brīdinājums?",

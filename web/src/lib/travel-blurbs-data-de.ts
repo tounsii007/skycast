@@ -1518,7 +1518,7 @@ export const BLURB_DE: Record<string, string> = {
   "Lagoon-side Simpson Bay strip": "Streifen an der Simpson-Bay-Lagune",
   "Lagoon-side resort coast": "Resortküste an der Lagune",
   "Lagoon-side spit village": "Nehrungsdorf an der Lagune",
-  "Lagoon-snorkel 'The Rip'": "Lagunen-Schnorcheln „The Rip",
+  "Lagoon-snorkel 'The Rip'": "Lagunen-Schnorcheln „The Rip“",
   "Laguna resort coast": "Resortküste von Laguna",
   "Lahemaa-park bay": "Bucht des Lahemaa-Parks",
   "Lahn cathedral town": "Domstadt an der Lahn",

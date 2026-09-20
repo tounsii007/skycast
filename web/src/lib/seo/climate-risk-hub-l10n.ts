@@ -771,7 +771,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "hu": [
     {
       "q": "Mit mutat a klímakockázati profil?",
-      "a": "Egy hely két 30 éves éghajlati időablakát hasonlítja össze – egy 1991–2020-as referencia-időszakot és egy 2021–2050-es projekciót —, és osztályozza, hogyan tolódnak el a század közepére a kulcsfontosságú mutatók (hőség, trópusi éjszakák, aszály, heves esőzés, fagy, hűtési és fűtési igény, vegetációs időszak és talajnedvesség)."
+      "a": "Egy hely két 30 éves éghajlati időablakát hasonlítja össze – egy 1991–2020-as referencia-időszakot és egy 2021–2050-es projekciót –, és osztályozza, hogyan tolódnak el a század közepére a kulcsfontosságú mutatók (hőség, trópusi éjszakák, aszály, heves esőzés, fagy, hűtési és fűtési igény, vegetációs időszak és talajnedvesség)."
     },
     {
       "q": "Előrejelzés ez?",

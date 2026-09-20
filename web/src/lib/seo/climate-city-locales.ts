@@ -58,7 +58,7 @@ export const CLIMATE_CITY_LOCALES: Partial<Record<PageLang, Record<string, strin
     "climate.city.faq.recordQ": `Was war die höchste je in {city} gemessene Temperatur?`,
     "climate.city.faq.recordA": `Der heißeste Tag im Zeitraum {baseline} erreichte in {city} {hot} °C am {hotDate}, der kälteste brachte {cold} °C am {coldDate}. Beide stammen aus der ERA5-Reanalyse für die Gitterzelle der Stadt, beschreiben also die Fläche und nicht eine einzelne offizielle Station, und decken den Bezugszeitraum ab, nicht die gesamte Messgeschichte.`,
     "climate.city.faq.warmerQ": `Wird es in {city} wärmer?`,
-    "climate.city.faq.warmerA": `Ja. Seit {firstYear} ist die Jahresmitteltemperatur in {city} um etwa {slope} °C pro Jahrzehnt gestiegen – insgesamt rund {total} °C —, ermittelt aus der ERA5-Reanalyse und nicht an einer einzelnen Station gemessen. Eine Verschiebung dieser Größe zeigt sich nicht als anderes Wetter, sondern als mehr heiße Tage, weniger Frostnächte und ein früherer Frühling.`,
+    "climate.city.faq.warmerA": `Ja. Seit {firstYear} ist die Jahresmitteltemperatur in {city} um etwa {slope} °C pro Jahrzehnt gestiegen – insgesamt rund {total} °C –, ermittelt aus der ERA5-Reanalyse und nicht an einer einzelnen Station gemessen. Eine Verschiebung dieser Größe zeigt sich nicht als anderes Wetter, sondern als mehr heiße Tage, weniger Frostnächte und ein früherer Frühling.`,
   },
   nl: {
     "climate.city.metaTitle": `Klimaat van {city} – maandgemiddelden, records & trends`,
@@ -1309,7 +1309,7 @@ export const CLIMATE_CITY_LOCALES: Partial<Record<PageLang, Record<string, strin
     "climate.city.day.ice": `Téli napok`,
     "climate.city.perYear": `/év`,
     "climate.city.warmingTrend": `Hosszú távú felmelegedési trend`,
-    "climate.city.trend": `{firstYear} óta {city} éves középhőmérséklete évtizedenként mintegy {slope} °C-kal változott – a(z) {lastYear}-ig tartó {years} év alatt összesen nagyjából {total} °C-kal —, az ERA5-reanalízis alapján.`,
+    "climate.city.trend": `{firstYear} óta {city} éves középhőmérséklete évtizedenként mintegy {slope} °C-kal változott – a(z) {lastYear}-ig tartó {years} év alatt összesen nagyjából {total} °C-kal –, az ERA5-reanalízis alapján.`,
     "climate.city.projected": `Nézze meg, hogyan alakul {city} éghajlata 2050-ig →`,
     "climate.city.howCalc": `Hogyan számítjuk ki ezeket az értékeket`,
     "climate.city.methodology": `A havi normálértékeket a(z) {baseline} referencia-időszak átlagaként számítjuk a WMO gyakorlata szerint; a minden idők rekordjai az utolsó 10 évet fedik le; a küszöbnapok számítása a szabványos ETCCDI-definíciókat követi (a „hőségnap” olyan nap, amelynek napi maximuma legalább 30 °C). Minden érték az ERA5-reanalízisből származik az Open-Meteón keresztül – egységes, hézagmentes adatsor, amely a megfigyeléseket fizikai modellel ötvözi a Föld bármely pontjára.`,
