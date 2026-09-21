@@ -141,7 +141,7 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
 
   return (
     <AdsAllowedProvider value={citySecondaryIndexableLang(city, lang)}>
-    <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+    <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       {crumb}
 

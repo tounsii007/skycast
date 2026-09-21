@@ -10,7 +10,7 @@ import { useLocale } from "@/lib/i18n";
 export function SearchView({ query, popular }: { query: string; popular: { name: string; href: string }[] }) {
   const { t } = useLocale();
   return (
-    <div className="space-y-5 pb-6">
+    <div className="space-y-4 pb-6">
       <header className="animate-rise">
         <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{t("search.h1")}</h1>
         <p className="mt-2 text-sm text-ink-soft">

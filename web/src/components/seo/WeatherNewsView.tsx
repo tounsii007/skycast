@@ -498,7 +498,7 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
   const moreLinks = buildMoreLinks(slug, bl, lang);
 
   return (
-    <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+    <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">

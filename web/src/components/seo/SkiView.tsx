@@ -185,7 +185,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   ]);
 
   return (
-    <div dir={dir} className="space-y-5 pb-6">
+    <div dir={dir} className="space-y-4 pb-6">
       <SetPagePlace name={name} countryCode={r.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 

@@ -271,7 +271,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
   const sunContext = cityVerticalContext("solar", lang as never, city);
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
-    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
@@ -429,7 +429,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
         <section className="rounded-3xl glass p-5" aria-label={ps(lang, "solar.climoHeading")}>
           <h2 className="mb-1 text-sm font-semibold text-ink">{ps(lang, "solar.climoHeading")}</h2>
           <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{ps(lang, "solar.climoNote", { years: climo.years })}</p>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-2.5 sm:grid-cols-2">
             <Tile label={ps(lang, "solar.annualYield")} value={fmtNum(climo.annualYieldKwhPerKwp, bcp, { maximumFractionDigits: 0 })} unit="kWh/kWp" color={ACCENTS.hot} big />
             {typicalToday != null && (
               <Tile label={ps(lang, "solar.typicalMonth", { month: monthName })} value={n1(typicalToday)} unit="kWh/kWp" big />

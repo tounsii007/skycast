@@ -153,7 +153,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   const sunContext = cityVerticalContext("longrange", lang as never, city);
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
-    <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+    <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">

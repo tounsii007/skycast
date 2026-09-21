@@ -74,7 +74,7 @@ export function ClimateChangeFallback({ city, active, h1, lead, d = EN_DICT, lan
         ],
   );
   return (
-    <div className="space-y-5 pb-6">
+    <div className="space-y-4 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
@@ -145,7 +145,7 @@ export function ClimateChangeShell({
   const when = computedAt ? fmtWhen(computedAt, lang) : "";
   return (
     <AdsAllowedProvider value={indexable}>
-    <div className="space-y-5 pb-6">
+    <div className="space-y-4 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 

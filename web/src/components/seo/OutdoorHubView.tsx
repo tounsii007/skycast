@@ -95,7 +95,7 @@ export function OutdoorHubView({ lang }: { lang: PageLang }) {
   ]);
 
   return (
-    <div dir={rtl ? "rtl" : "ltr"} className="space-y-6 pb-6">
+    <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
@@ -109,7 +109,7 @@ export function OutdoorHubView({ lang }: { lang: PageLang }) {
         <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{description}</p>
       </header>
 
-      <ul className="grid gap-3 sm:grid-cols-2">
+      <ul className="grid gap-4 sm:grid-cols-2">
         {ACTIVITIES.map((a) => {
           const act = ps(lang, `outdoor.act.${a.key}`);
           const d = GUIDE_DATA[a.key];

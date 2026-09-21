@@ -191,7 +191,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
   };
 
   return (
-    <div className="space-y-5 pb-6">
+    <div className="space-y-4 pb-6">
       <Breadcrumb ariaLabel={seoDict(code as PageLang).breadcrumb} items={[{ label: h("home"), href: "/" }, { label: h("dir.crumb") }]} />
 
       <header>

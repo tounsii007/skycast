@@ -60,7 +60,7 @@ export async function RegionHub({ region, lang }: { region: ResolvedRegion; lang
   ]);
 
   return (
-    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <SetPagePlace name={regionLoc} countryCode={region.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>

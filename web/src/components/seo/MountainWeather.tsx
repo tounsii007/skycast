@@ -172,7 +172,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
 
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
-    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 

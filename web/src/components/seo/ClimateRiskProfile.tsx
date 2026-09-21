@@ -188,7 +188,7 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
 
   return (
     <AdsAllowedProvider value={citySecondaryIndexableLang(city, lang)}>
-    <div className="space-y-5 pb-6">
+    <div className="space-y-4 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
@@ -317,7 +317,7 @@ export function ClimateRiskFallback({ city, lang = "en" }: { city: City; /** No 
         ],
   );
   return (
-    <div className="space-y-5 pb-6">
+    <div className="space-y-4 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">

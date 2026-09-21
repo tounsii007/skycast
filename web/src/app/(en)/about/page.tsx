@@ -35,7 +35,7 @@ export default function AboutPage() {
   ]);
 
   return (
-    <div className="space-y-5 pb-6">
+    <div className="space-y-4 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <AboutView />
       {/* SSR und in der Sprache der URL — siehe AboutExtra. */}

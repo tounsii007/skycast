@@ -75,7 +75,7 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
   };
 
   return (
-    <div className="space-y-5 pb-6">
+    <div className="space-y-4 pb-6">
       <Breadcrumb ariaLabel={seoDict(code as PageLang).breadcrumb} items={[
         { label: t("home"), href: "/" },
         { label: t("cmp.crumb") },

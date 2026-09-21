@@ -145,7 +145,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
   ]);
 
   return (
-    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <SetPagePlace name={countryEn} countryCode={countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       {breadcrumb}

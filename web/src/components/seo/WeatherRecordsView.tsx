@@ -177,7 +177,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
   ]);
 
   return (
-    <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+    <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <SetPagePlace name={countryName(cc)} countryCode={cc} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       {breadcrumb}

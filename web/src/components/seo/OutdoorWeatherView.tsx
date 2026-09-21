@@ -193,7 +193,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
 
   return (
     <AdsAllowedProvider value={citySecondaryIndexableLang(city, lang)}>
-    <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+    <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       {crumb}

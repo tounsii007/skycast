@@ -58,7 +58,7 @@ export default function WeatherWidgetPage() {
   ]);
 
   return (
-    <div className="space-y-5 pb-6">
+    <div className="space-y-4 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <header className="space-y-2">
         <h1 className="text-2xl font-semibold text-ink md:text-3xl">{TITLE}</h1>

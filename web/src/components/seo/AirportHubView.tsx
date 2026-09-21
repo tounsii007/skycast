@@ -176,7 +176,7 @@ export function AirportHubView({ lang }: { lang: PageLang }) {
   ]);
 
   return (
-    <div dir={rtl ? "rtl" : "ltr"} className="space-y-6 pb-6">
+    <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
@@ -291,7 +291,7 @@ export function AirportCountryView({ lang, cc }: { lang: PageLang; cc: string })
   ]);
 
   return (
-    <div dir={rtl ? "rtl" : "ltr"} className="space-y-6 pb-6">
+    <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">

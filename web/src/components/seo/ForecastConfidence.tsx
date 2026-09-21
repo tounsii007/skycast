@@ -152,7 +152,7 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
   const sunContext = cityVerticalContext("confidence", lang as never, city);
   return (
     <AdsAllowedProvider value={cityMicroNicheIndexableLang(city, lang)}>
-    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 

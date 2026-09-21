@@ -187,7 +187,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
 
   return (
     <AdsAllowedProvider value={citySecondaryIndexableLang(city, lang)}>
-    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 

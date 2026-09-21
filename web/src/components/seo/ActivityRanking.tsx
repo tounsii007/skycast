@@ -156,7 +156,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
     // page renders LTR (correct punctuation/number order) even when the app UI is
     // Arabic/Persian, and the /<lang>/ page renders RTL. Prevents the bidi artefacts
     // (dot on the wrong side, left-side name truncation) seen when EN text inherited rtl.
-    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label={S.breadcrumbAria}>

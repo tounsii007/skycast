@@ -94,7 +94,7 @@ export async function WeatherRecordsHub({ lang }: { lang: string }) {
   }));
 
   return (
-    <div className="space-y-5 pb-6">
+    <div className="space-y-4 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([faqLd(faqs)]) }} />
       <ViewBreadcrumb titleKey="nav.records" lang={lang === "en" ? undefined : lang} />
 

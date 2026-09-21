@@ -17,7 +17,7 @@ export default function ImprintPage() {
     webPageLd({ path: "/imprint", name: "Imprint — Weathervio", description: metadata.description ?? undefined, dateModified: LEGAL_UPDATED }),
   ]);
   return (
-    <div className="space-y-5 pb-6">
+    <div className="space-y-4 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <ImprintView />
       <LegalLinks current="imprint" />

@@ -123,7 +123,7 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
     .map(([cc, n]) => ({ cc, slug: countrySlugFromCode(cc), label: localizedCountry(cc, loc, ccEnName.get(cc) ?? cc), count: n }));
 
   return (
-    <div dir={dir} className="space-y-5 pb-6">
+    <div dir={dir} className="space-y-4 pb-6">
       <nav className="text-xs text-ink-dim" aria-label={seoDict(loc as PageLang).breadcrumb}>
         <Link href={prefix ? `${prefix}/` : "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{t("home")}</Link>
         <span className="mx-1.5">/</span>

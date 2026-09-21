@@ -269,7 +269,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   const today = data.days[0];
 
   return (
-    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
       {/* The localized name: the top bar looks it up in the CITY table, which has no peaks, so the
           English one stood there ("Mount Everest") above an Arabic H1. */}
       <SetPagePlace name={displayName} countryCode={mt.countryCode} />

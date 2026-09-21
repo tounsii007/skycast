@@ -19,7 +19,7 @@ export default async function LocalizedAboutViewPage({ params }: { params: Promi
   const { lang } = await params;
   if (!isSeoLang(lang)) notFound();
   return (
-    <div className="space-y-5 pb-6">
+    <div className="space-y-4 pb-6">
       <AboutView />
       <AboutExtra lang={lang} />
       <LegalLinks current="about" lang={lang} />

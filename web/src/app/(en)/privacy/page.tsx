@@ -17,7 +17,7 @@ export default function PrivacyPage() {
     webPageLd({ path: "/privacy", name: "Privacy Policy — Weathervio", description: metadata.description ?? undefined, dateModified: LEGAL_UPDATED }),
   ]);
   return (
-    <div className="space-y-5 pb-6">
+    <div className="space-y-4 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <PrivacyView />
       <LegalLinks current="privacy" />

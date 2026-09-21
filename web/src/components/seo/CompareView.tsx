@@ -349,7 +349,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
   };
 
   return (
-    <div className="space-y-5 pb-6">
+    <div className="space-y-4 pb-6">
       <nav className="text-xs text-ink-dim" aria-label={t("lbl.breadcrumb")}>
         <Link href="/" className="inline-flex min-h-6 items-center transition hover:text-ink">{t("ev.home")}</Link>
         <span className="mx-1.5">/</span>

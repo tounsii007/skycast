@@ -18,7 +18,7 @@ export default async function LocalizedPrivacyViewPage({ params }: { params: Pro
   const { lang } = await params;
   if (!isSeoLang(lang)) notFound();
   return (
-    <div className="space-y-5 pb-6">
+    <div className="space-y-4 pb-6">
       <PrivacyView />
       <LegalLinks current="privacy" lang={lang} />
     </div>

@@ -123,7 +123,7 @@ export function BeachRegionHub({
   });
 
   return (
-    <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+    <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label={seoDict(lang).breadcrumb}>
         <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{t("home")}</Link>

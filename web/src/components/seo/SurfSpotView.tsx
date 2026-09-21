@@ -119,7 +119,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   // plus the nearby list, rather than an empty page. The metadata gate noindexes this case.
   if (!data || !hasSurfData(data)) {
     return (
-      <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+      <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
         <SetPagePlace name={spotName} countryCode={spot.countryCode} />
         <SurfWaveHero eyebrow={p("surfspot.breadcrumb")} title={p("surfspot.h1", { spot: spotName })} summary={p("surfspot.unavailable", { spot: spotName })} dir={rtl ? "rtl" : "ltr"} />
         {nearby.length > 0 && (
@@ -205,7 +205,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   }));
 
   return (
-    <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+    <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <SetPagePlace name={spotName} countryCode={spot.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 

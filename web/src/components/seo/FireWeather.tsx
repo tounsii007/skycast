@@ -160,7 +160,7 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
 
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
-    <div dir={rtl ? "rtl" : "ltr"} className="space-y-5 pb-6">
+    <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 

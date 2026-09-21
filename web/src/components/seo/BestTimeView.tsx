@@ -189,7 +189,7 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
   // (SEO copy + JSON-LD intact); it just arrives as a later stream chunk. The place resolution above
   // is a fast indexed DB lookup (~5 ms), so the shell is cheap.
   return (
-    <div dir={dir} className="space-y-5 pb-6">
+    <div dir={dir} className="space-y-4 pb-6">
       <SetPagePlace name={p.name} countryCode={p.countryCode} />
       <Breadcrumb ariaLabel={seoDict(lang as PageLang).breadcrumb} items={[
         { label: t("crumbHome"), href: `${prefix}/` },
