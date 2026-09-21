@@ -9,6 +9,14 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.33.20 — 2026-09-21
+
+- Fixed: **images:** Commons sagt selbst, dass es ein Kupferstich ist (b35b93b)
+
+## v1.33.19 — 2026-09-21
+
+- Docs: **adr:** die drei neuen Qualitaetsregeln, Changelog neu erzeugt (f1db403)
+
 ## v1.33.18 — 2026-09-21
 
 - Fixed: **images:** eine Stichprobe ueber zwoelf Staedte, drei Befunde (d87cbea)
