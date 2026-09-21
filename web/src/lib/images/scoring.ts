@@ -45,7 +45,7 @@ export const MIN_QUALITY = 0.55;
  *     ununterscheidbar. Das verschiebt Bewertungen nach OBEN, also muessen frueher
  *     abgelehnte Orte neu geprueft werden.
  */
-export const SCORING_RULES_VERSION = 12;
+export const SCORING_RULES_VERSION = 16;
 
 /** Hero-Seitenverhaeltnis: von 16:9 bis etwa 2,4:1 ist ideal (§9). */
 const IDEAL_AR_MIN = 16 / 9; // 1.778
@@ -128,6 +128,22 @@ function clamp01(n: number): number {
  * Ein Treffer AM ANFANG ("Valencia, Comunidad Valenciana") bleibt gueltig: dort steht der Ort
  * zuerst und die Region nur als Zusatz.
  */
+/**
+ * Gelaendewoerter. "Mount Washington" ist ein Berg in Pittsburgh und nicht die Hauptstadt der
+ * Vereinigten Staaten — genau dieses Bild ("Pittsburgh Skyline from Mount Washington") kam
+ * am 21.09.2026 als Hero von Washington, D.C. heraus.
+ *
+ * Die Regel greift nur, wenn das Gelaendewort NICHT selbst zum Ortsnamen gehoert: "Port" vor
+ * "Moresby" ist Teil von "Port Moresby", "Mount" vor "Washington" ist es nicht.
+ *
+ * NUR VORANGESTELLTE Gelaendewoerter. Das englische Muster ist "Mount X", "Lake X", "Cape X",
+ * "Fort X" — aber "X River", "X Bay". Nimmt man die nachgestellten mit, faellt der Satz in die
+ * falsche Richtung: "Han River Seoul skyline" hat "river" unmittelbar vor "Seoul", und dieses
+ * "river" gehoert zum Han, nicht zu Seoul. Gemessen am 21.09.2026 — mit "river" in der Liste
+ * verlor Seoul sein bestes Bild (0,91) an ein schwaecheres (0,84).
+ */
+const GELAENDEWORT = new Set(["mount", "mt", "mont", "monte", "fort", "cape", "lake", "loch"]);
+
 const REGIONSWORT = new Set([
   "pais", "provincia", "province", "provinz", "provincie", "comunidad", "comunitat",
   "region", "regione", "county", "state", "staat", "district", "distrito", "departement",
@@ -146,6 +162,12 @@ function nenntOrt(text: string, place: string | undefined, aliases: readonly str
     .flatMap((n) => fold(n!).split(/[^a-z0-9]+/).filter((t) => t.length >= 4));
   if (teile.length === 0) return false;
 
+  // Woerter, die zum Ortsnamen selbst gehoeren — "Port" in "Port Moresby", "Mount" in
+  // "Mount Isa". Sie duerfen die Gelaendewort-Regel nicht ausloesen.
+  const eigene = new Set(
+    [place, ...aliases].filter(Boolean).flatMap((n) => fold(n!).split(/[^a-z0-9]+/)),
+  );
+
   for (let i = 0; i < woerter.length; i++) {
     // Nur Namensteile ab vier Zeichen: "Bad", "Sankt", "Le" treffen sonst beliebig.
     if (!teile.some((t) => woerter[i].includes(t))) continue;
@@ -155,9 +177,55 @@ function nenntOrt(text: string, place: string | undefined, aliases: readonly str
     const davor2 = i >= 2 ? woerter[i - 2] : "";
     const regional =
       REGIONSWORT.has(davor1) || (FUELLWORT.has(davor1) && REGIONSWORT.has(davor2));
-    if (!regional) return true;
+    // Oder ein Gelaendewort, das nicht zum Namen gehoert — dann benennt er einen Berg, einen
+    // See, eine Bucht, nicht den Ort.
+    const gelaende = GELAENDEWORT.has(davor1) && !eigene.has(davor1);
+    if (!regional && !gelaende) return true;
   }
   return false;
+}
+
+/**
+ * Steht unser Name nur als NACHGESTELLTES Adressglied im Dateinamen?
+ *
+ * Commons benennt Fotos oft als Adresse: "Vista de Seattle, Washington, Estados Unidos".
+ * Fuer Washington, D.C. ist "Washington" darin der BUNDESSTAAT hinter einer anderen Stadt —
+ * und genau dieses Bild kam am 21.09.2026 als Hero der US-Hauptstadt heraus, mit 0,91. Die
+ * Datei hat keine Koordinaten, also griff auch die Entfernungsregel nicht.
+ *
+ * Unterschieden wird an ZWEI Dingen.
+ *
+ * Am ERSTEN Glied: nennt es unseren Ort, ist alles gut ("Izmir, İzmir, Turkey"). Ist es
+ * allgemein — traegt es ein Szenenwort wie "old town", "skyline", "view" —, ebenfalls
+ * ("Old town, Bergen"). Nennt es etwas anderes Benanntes ("Vista de Seattle", "Cafe Thyme"),
+ * spricht das gegen den Treffer.
+ *
+ * Und am GLIED MIT UNSEREM NAMEN: es muss NACKT sein, also ausser dem Namen nichts Weiteres
+ * tragen. "Washington" allein ist eine Einordnung; "New York skyline" ist ein Motiv. Ohne
+ * diese zweite Bedingung verwirft die Regel "Statue of Liberty, New York skyline" — ein
+ * einwandfreies Bild von New York, an dem der Testfall sie auch gefangen hat.
+ */
+function nurAdressglied(fileName: string, place: string | undefined, aliases: readonly string[]): boolean {
+  const glieder = fileName.split(",").map((g) => g.trim()).filter(Boolean);
+  if (glieder.length < 2) return false;
+  if (nenntOrt(glieder[0], place, aliases)) return false;
+
+  const namensteile = new Set(
+    [place, ...aliases].filter(Boolean).flatMap((n) => fold(n!).split(/[^a-z0-9]+/).filter(Boolean)),
+  );
+  const nackt = (glied: string): boolean => {
+    const rest = fold(glied)
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w && !namensteile.has(w));
+    if (rest.some((w) => SCENE_WORDS.some((sz) => w.includes(fold(sz))))) return false;
+    return rest.length <= 1;
+  };
+  const traeger = glieder.slice(1).filter((g) => nenntOrt(g, place, aliases));
+  if (traeger.length === 0) return false;
+  if (!traeger.every(nackt)) return false;
+
+  const erst = fold(glieder[0]);
+  return !SCENE_WORDS.some((w) => erst.includes(fold(w)));
 }
 
 function hatOrtssignal(
@@ -166,7 +234,10 @@ function hatOrtssignal(
   aliases: readonly string[] = [],
 ): boolean {
   const ortsgebunden = Number.isFinite(c.distanceM);
-  if (!ortsgebunden) return nenntOrt(c.fileName ?? "", place, aliases);
+  if (!ortsgebunden) {
+    const datei = c.fileName ?? "";
+    return nenntOrt(datei, place, aliases) && !nurAdressglied(datei, place, aliases);
+  }
   if (nenntOrt(signalflaeche(c), place, aliases)) return true;
   const t = fold(signalflaeche(c));
   return !!t && SCENE_WORDS.some((w) => t.includes(fold(w)));
@@ -285,9 +356,21 @@ function fremdesLandDahinter(
  */
 const HERKUNFT_VETO = /pd-old|pd-art|\bpaintings?\b|\bengravings?\b|\betchings?\b|\bdrawings?\b|\blithographs?\b|\bwoodcuts?\b|\bartworks?\b|old photographs/i;
 
+/**
+ * NATUR-NAHAUFNAHMEN. Commons ist auch ein Artenarchiv, und die Belegfotos tragen
+ * Koordinaten — sie liegen also mitten im Radius und gelten damit als ortsgebunden.
+ * Gemessen am 21.09.2026: Port Moresby bekam "Euploea algea violetta (Long-branded Blue
+ * Crow)", einen Schmetterling.
+ *
+ * Erkennbar ist das an den KATEGORIEN, nicht am Titel: ein Artname sagt einer Wortliste
+ * nichts, "Butterflies of Papua New Guinea" sagt alles.
+ */
+const NATUR_VETO =
+  /\b(butterfl(?:y|ies)|insects?|beetles?|moths?|spiders?|birds?|reptiles?|amphibians?|mammals?|fish(?:es)?|fung[iu]s?|mushrooms?|lichens?|mosses|orchids?|wildlife)\b/i;
+
 function historischeHerkunft(provenance: string | undefined): string | null {
   if (!provenance) return null;
-  const treffer = HERKUNFT_VETO.exec(provenance);
+  const treffer = HERKUNFT_VETO.exec(provenance) ?? NATUR_VETO.exec(provenance);
   if (treffer) return treffer[0].toLowerCase().replace(/\s+/g, "-");
   // Ein Aufnahmedatum vor 1970 — dieselbe Grenze wie im Titel, nur aus dem Datenfeld.
   for (const m of provenance.matchAll(/\b(1[5-9]\d{2})\b/g)) {

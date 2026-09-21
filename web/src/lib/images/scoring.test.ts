@@ -353,6 +353,62 @@ describe("Ortssignal — die Geosuche braucht einen Grund (§9)", () => {
     ).toContain("no-place-signal");
   });
 
+  it("ein GELAENDEWORT vor dem Namen benennt einen Berg, keinen Ort", () => {
+    // Washington, D.C. bekam "Pittsburgh Skyline from Mount Washington" — ein Berg in
+    // Pittsburgh. Nur VORANGESTELLTE Gelaendewoerter zaehlen ("Mount X", "Lake X"); ein
+    // nachgestelltes gehoert zum vorigen Namen ("Han River Seoul" ist Seoul).
+    expect(
+      scoreCandidate(
+        cand({ provider: "wikimedia", title: "Pittsburgh Skyline from Mount Washington", width: 4000, height: 2250 }),
+        { place: "Washington", countryCode: "US" },
+      ).rejected,
+    ).toContain("no-place-signal");
+
+    expect(
+      scoreCandidate(
+        cand({ provider: "wikimedia", title: "Han River Seoul skyline", width: 4000, height: 2250 }),
+        { place: "Seoul", countryCode: "KR" },
+      ).rejected,
+    ).not.toContain("no-place-signal");
+
+    // Gehoert das Wort zum Namen selbst, greift die Regel nicht.
+    expect(
+      scoreCandidate(
+        cand({ provider: "wikimedia", title: "Sunset over Port Moresby", width: 4000, height: 2250 }),
+        { place: "Port Moresby", countryCode: "PG" },
+      ).rejected,
+    ).not.toContain("no-place-signal");
+  });
+
+  it("der Ortsname als nachgestelltes ADRESSGLIED bindet nicht", () => {
+    // "Vista de Seattle, Washington, Estados Unidos" — unser Name ist die Einordnung, nicht
+    // das Motiv. "Old town, Bergen" bleibt gueltig: das erste Glied ist allgemein.
+    expect(
+      scoreCandidate(
+        cand({ provider: "wikimedia", title: "Vista de Seattle, Washington, Estados Unidos, 2017", fileName: "Vista de Seattle, Washington, Estados Unidos, 2017", width: 4000, height: 2250 }),
+        { place: "Washington", countryCode: "US" },
+      ).rejected,
+    ).toContain("no-place-signal");
+
+    expect(
+      scoreCandidate(
+        cand({ provider: "wikimedia", title: "Old town, Bergen (35)", fileName: "Old town, Bergen (35)", width: 4000, height: 2250 }),
+        { place: "Bergen", countryCode: "NO" },
+      ).rejected,
+    ).not.toContain("no-place-signal");
+  });
+
+  it("weist eine GRAFIK ab, auch wenn sie nicht 'graph' heisst", () => {
+    // Die Klimastreifen-Grafik gibt es fuer Tausende von Orten; das Veto kannte nur "graph",
+    // und es prueft an Wortgrenzen — "graphic" ging durch.
+    const s = scoreCandidate(
+      cand({ provider: "wikimedia", title: "Show Your Stripes change in temperature graphic for Port Moresby", width: 2000, height: 1000, distanceM: 100 }),
+      { place: "Port Moresby", countryCode: "PG" },
+    );
+    expect(s.value).toBe(0);
+    expect(s.rejected.join()).toContain("kind-graphic");
+  });
+
   it("gilt NICHT fuer Pexels — dort steckt der Ort schon in der Anfrage", () => {
     const s = scoreCandidate(cand({ provider: "pexels", title: "aerial of rooftops", width: 3000, height: 1600 }), { place: "Cairo" });
     expect(s.rejected).not.toContain("no-place-signal");

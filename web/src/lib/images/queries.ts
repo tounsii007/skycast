@@ -124,7 +124,11 @@ export function searchQueries(req: ImageRequest): string[] {
  */
 export const TITLE_VETO = [
   // Bildart
-  "infographic", "infographics", "diagram", "diagrams", "chart", "charts", "graph",
+  // "graphic" stand hier NICHT, nur "graph" — und das Veto prueft an Wortgrenzen, also ging
+  // "graphic" durch. Gemessen am 21.09.2026: Port Moresby bekam
+  // "Show Your Stripes change in temperature graphic for Port Moresby.png", die bekannte
+  // Klimastreifen-Grafik. Von der gibt es Dateien fuer Tausende von Orten.
+  "infographic", "infographics", "graphic", "graphics", "diagram", "diagrams", "chart", "charts", "graph",
   "timeline", "poster", "leaflet", "document", "certificate", "schema", "statistics",
   "logo", "logos", "collage", "illustration", "drawing", "sketch", "vector", "clipart",
   "text", "banner", "mockup", "wallpaper", "screenshot", "scan",
@@ -136,7 +140,12 @@ export const TITLE_VETO = [
   // Foto einer Versammlung auf dem Tahrir-Platz. Der Ort stimmte, das Bild nicht.
   "crowd", "crowds", "rally", "march", "riot", "riots", "strike",
   "funeral", "memorial", "cemetery", "grave", "graves",
-  "military", "soldier", "soldiers", "army", "war", "refugee", "refugees",
+  "military", "soldier", "soldiers", "army", "navy", "guard", "patrol", "war", "refugee", "refugees",
+  // ANLAESSE MIT MENSCHEN. Dieselbe Familie wie Versammlung und Sportereignis: der Ort
+  // stimmt, das Motiv nicht. Gemessen am 21.09.2026 ueber 47 Orte: Port Moresby bekam
+  // "U S Coast Guard conducts subject matter exchange with Customs", Wellington
+  // "World Wearable Art (WOW) Reception at Wellington".
+  "reception", "ceremony", "conference", "summit", "delegation", "meeting", "exercise",
   "accident", "crash", "wreck", "ruins", "damage", "destruction",
   // REPRODUKTIONEN. Commons ist auch ein Kunstarchiv: zu jeder groesseren Stadt liegen dort
   // Gemaelde, Stiche und Postkarten des 19. Jahrhunderts, und sie tragen den Ortsnamen im
