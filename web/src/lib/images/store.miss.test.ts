@@ -57,6 +57,7 @@ async function frisch(budget: number) {
   vi.resetModules();
   kv.clear();
   process.env.IMAGE_LOOKUP_HOURLY_BUDGET = String(budget);
+  process.env.IMAGE_LOOKUP_HOURLY_BUDGET_WIKIMEDIA = String(budget);
   const budgetMod = await import("./budget");
   budgetMod.__clearLocalBudget();
   const store = await import("./store");

@@ -171,6 +171,15 @@ export interface HeroResolution {
   attribution?: ImageAttribution;
   /** Der Ortsname fuer den ALT-Text. */
   place?: string;
+  /**
+   * Nur beim Wetterverlauf: die Suche nach einem Bild LAEUFT GERADE.
+   *
+   * Der Unterschied zu einem endgueltigen "es gibt keins" ist der ganze Grund fuer dieses Feld.
+   * Eine vorlaeufige Antwort darf weder zwischengespeichert noch als letztes Wort genommen
+   * werden — sonst friert die Uebersicht beim ersten Besuch eines Ortes auf dem Verlauf ein,
+   * obwohl das Foto Sekunden spaeter bereitliegt (gemessen am 21.09.2026 an Rabat).
+   */
+  pending?: boolean;
 }
 
 /** Die Quellenangabe (§10). Wird nie weggelassen, wenn ein Anbieter sie verlangt. */

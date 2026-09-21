@@ -107,7 +107,12 @@ async function __GET(req: Request, ctx: { params: Promise<{ cc: string; slug: st
     hint: HINTS.has(hintRaw) ? hintRaw : undefined,
   });
 
-  return Response.json(hero, { headers: { "cache-control": CACHE } });
+  // EINE VORLAEUFIGE ANTWORT WIRD NICHT ZWISCHENGESPEICHERT. Mit dem langen Cache-Kopf lag
+  // "noch kein Bild" bis zu einer Stunde (stale-while-revalidate) in Browser und Zwischenspeicher,
+  // waehrend das Foto laengst gefunden war — gemessen am 21.09.2026: 54 s nach dem Oeffnen der
+  // Uebersicht antwortete die Route schon mit `photo`, die Seite zeigte weiter den Verlauf.
+  const kopf = hero.pending ? "no-store" : CACHE;
+  return Response.json(hero, { headers: { "cache-control": kopf } });
 }
 
 export const GET = withApiCounter("hero", "GET", __GET);

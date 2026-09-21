@@ -29,6 +29,7 @@ async function loadBudget(limit: number) {
   vi.resetModules();
   kv.clear();
   process.env.IMAGE_LOOKUP_HOURLY_BUDGET = String(limit);
+  process.env.IMAGE_LOOKUP_HOURLY_BUDGET_WIKIMEDIA = String(limit);
   const mod = await import("./budget");
   mod.__clearLocalBudget();
   return mod;

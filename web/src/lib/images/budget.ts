@@ -34,6 +34,26 @@ const clampInt = (raw: string | undefined, dflt: number, lo: number, hi: number)
  */
 export const HOURLY_BUDGET = clampInt(process.env.IMAGE_LOOKUP_HOURLY_BUDGET, 60, 0, 190);
 
+/**
+ * DAS BUDGET FUER WIKIMEDIA — ein eigenes, und ein anderes.
+ *
+ * Die 60 oben stammen aus dem Kontingent von PEXELS (200 je Stunde, vertraglich). Sie galten
+ * bis zum 21.09.2026 fuer ALLE Anbieter, also auch fuer Wikipedia und Commons — und die haben
+ * gar kein Stundenkontingent, sondern eine Hoeflichkeitsregel: sprechende Kennung, keine
+ * parallelen Anfragen, Rueckzug bei Fehlern (alles erfuellt, siehe wikimedia.ts). Mit 60 je
+ * Stunde brauchte ein kaltes System fuer die Hauptstaedte der Welt einen halben Tag, und bis
+ * dahin standen sie ohne Bild da.
+ *
+ * 600 je Stunde sind zehn Anfragen in der Minute — fuer die Wikimedia-API eine
+ * verschwindende Last. Einstellbar ueber IMAGE_LOOKUP_HOURLY_BUDGET_WIKIMEDIA.
+ */
+export const HOURLY_BUDGET_WIKIMEDIA = clampInt(process.env.IMAGE_LOOKUP_HOURLY_BUDGET_WIKIMEDIA, 600, 0, 3600);
+
+/** Das Stundenbudget eines Anbieters. */
+function budgetFuer(provider: ImageProviderId): number {
+  return provider === "wikimedia" ? HOURLY_BUDGET_WIKIMEDIA : HOURLY_BUDGET;
+}
+
 /** Wie lange nach einem 429 gar nicht mehr gefragt wird. */
 const BACKOFF_429_S = clampInt(process.env.IMAGE_BACKOFF_429_S, 3600, 60, 86_400);
 /** Wie lange nach einem 5xx / Netzfehler. Kuerzer — das ist meist voruebergehend. */
@@ -80,13 +100,14 @@ export async function noteFailure(provider: ImageProviderId, status: number, now
  * Redis-Schnittstelle fuer nichts.
  */
 export async function takeBudget(provider: ImageProviderId, now = Date.now()): Promise<boolean> {
-  if (HOURLY_BUDGET <= 0) return false;
+  const budget = budgetFuer(provider);
+  if (budget <= 0) return false;
   if (await inBackoff(provider, now)) return false;
 
   const slot = hourSlot(now);
   const key = BUDGET_KEY(provider, slot);
   const used = (await cacheGet<number>(key)) ?? localCount.get(key) ?? 0;
-  if (used >= HOURLY_BUDGET) return false;
+  if (used >= budget) return false;
 
   // Zwei Stunden Lebensdauer, damit ein Schlitz an der Stundengrenze nicht verschwindet,
   // bevor er abgelaufen ist.
@@ -105,11 +126,12 @@ export async function takeBudget(provider: ImageProviderId, now = Date.now()): P
  * gefragt". Nur das erste darf als Fehltreffer abgelegt werden — siehe resolver.ts.
  */
 export async function canAsk(provider: ImageProviderId, now = Date.now()): Promise<boolean> {
-  if (HOURLY_BUDGET <= 0) return false;
+  const budget = budgetFuer(provider);
+  if (budget <= 0) return false;
   if (await inBackoff(provider, now)) return false;
   const key = BUDGET_KEY(provider, hourSlot(now));
   const used = (await cacheGet<number>(key)) ?? localCount.get(key) ?? 0;
-  return used < HOURLY_BUDGET;
+  return used < budget;
 }
 
 /** TEST ONLY: den prozesslokalen Zaehler leeren. */

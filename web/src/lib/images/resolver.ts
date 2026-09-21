@@ -102,8 +102,13 @@ export async function resolveLocationHero(req: ImageRequest): Promise<HeroResolu
       }
       return toResolution(image);
     }
-    // Noch nie nachgesehen: die Suche anstossen und OHNE sie zu erwarten antworten.
-    if (!known && req.placeKey) void scheduleLookup(req);
+    // Noch nie nachgesehen: die Suche anstossen und OHNE sie zu erwarten antworten — aber
+    // als VORLAEUFIGE Antwort gekennzeichnet (siehe HeroResolution.pending).
+    if (!known && req.placeKey) {
+      void scheduleLookup(req);
+      return { ...FALLBACK, pending: true };
+    }
+    if (req.placeKey && inFlight.has(req.placeKey)) return { ...FALLBACK, pending: true };
     return FALLBACK;
   } catch {
     return FALLBACK;

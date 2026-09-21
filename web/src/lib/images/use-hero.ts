@@ -60,21 +60,50 @@ export function useHeroImage(place: HeroPlace | null, seed?: { key: string; hero
     if (place.region) q.set("region", place.region);
     if (place.population) q.set("pop", String(place.population));
 
-    fetch(`/api/hero/${encodeURIComponent(place.countryCode.toLowerCase())}/${encodeURIComponent(place.slug)}?${q}`, {
-      signal: ctl.signal,
-    })
-      .then((r) => (r.ok ? r.json() : FALLBACK))
-      .then((j: HeroResolution) => {
-        if (aktuell) setGeholt({ key, hero: j?.type === "photo" ? j : FALLBACK });
-      })
-      .catch(() => {
-        // Jeder Fehlerweg endet im Wetterverlauf — und der ist gestaltet, kein Fehlerzustand.
-        if (aktuell) setGeholt({ key, hero: FALLBACK });
-      });
+    const adresse = `/api/hero/${encodeURIComponent(place.countryCode.toLowerCase())}/${encodeURIComponent(place.slug)}?${q}`;
+
+    // NACHFRAGEN, SOLANGE GESUCHT WIRD. Beim ersten Besuch eines Ortes antwortet die Route
+    // sofort mit dem Wetterverlauf und sucht im Hintergrund; das Foto liegt ein paar Sekunden
+    // spaeter bereit. Frueher fragte der Haken genau EINMAL — und die Uebersicht blieb auf
+    // dem Verlauf stehen, solange man sie ansah (gemessen am 21.09.2026 an Rabat: nach 54 s
+    // antwortete die Route mit `photo`, die Seite zeigte weiter den Verlauf).
+    //
+    // Die Abstaende wachsen (2, 4, 8, 15, 30 s) und enden nach gut einer Minute: dauert die
+    // Suche laenger, ist sie gescheitert oder das Budget erschoepft, und dann ist der Verlauf
+    // die richtige Antwort. Ein Foto blendet ein, ohne dass etwas springt — der Hero hat
+    // seine Hoehe schon (siehe WeatherHeroPhoto).
+    const ABSTAENDE = [2_000, 4_000, 8_000, 15_000, 30_000];
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    const frage = (versuch: number) => {
+      // Kein `cache: "no-store"` hier: die ROUTE schickt fuer eine vorlaeufige Antwort selbst
+      // `Cache-Control: no-store`, und nur die darf nicht im Browser liegen bleiben. (Der
+      // Waechter lib/api/render-path-caching.test.ts duldet no-store in lib/ grundsaetzlich
+      // nicht — zu Recht, denn im Renderpfad nimmt es eine Route aus der ISR.)
+      fetch(adresse, { signal: ctl.signal })
+        .then((r) => (r.ok ? r.json() : FALLBACK))
+        .then((j: HeroResolution) => {
+          if (!aktuell) return;
+          if (j?.type === "photo") {
+            setGeholt({ key, hero: j });
+            return;
+          }
+          setGeholt({ key, hero: FALLBACK });
+          if (j?.pending && versuch < ABSTAENDE.length) {
+            timer = setTimeout(() => frage(versuch + 1), ABSTAENDE[versuch]);
+          }
+        })
+        .catch(() => {
+          // Jeder Fehlerweg endet im Wetterverlauf — und der ist gestaltet, kein Fehlerzustand.
+          if (aktuell) setGeholt({ key, hero: FALLBACK });
+        });
+    };
+    frage(0);
 
     return () => {
       aktuell = false;
       ctl.abort();
+      if (timer) clearTimeout(timer);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, seedTrifft, place?.lat, place?.lon]);
