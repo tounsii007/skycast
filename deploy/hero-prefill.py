@@ -16,13 +16,13 @@ deren `<link rel="canonical">`. Ein Bild unter einem Schluessel, den niemand abf
 verschenktes Budget.
 
 DAS BUDGET BLEIBT DIE BREMSE. Die Suche selbst laeuft in der App, unter demselben geteilten
-Stundenbudget wie jede andere (budget.ts). Bleibt ein Ort "pending", ist das Budget dieser
-Stunde erschoepft: das Skript legt ihn zurueck und versucht es in der naechsten Stunde erneut.
+Stundenbudget wie jede andere (budget.ts). Bleibt ein Ort "pending", ist das Budget erschoepft
+oder ein Rueckzug aktiv: das Skript legt ihn zurueck und versucht es zehn Minuten spaeter erneut.
 
 Aufruf (auf dem VPS, entkoppelt):
   setsid -f python3 deploy/hero-prefill.py > logs/hero-prefill.log 2>&1 < /dev/null
 Optionen per Umgebung: HERO_PREFILL_BASE (http://127.0.0.1:8081), HERO_PREFILL_HOST (localhost),
-HERO_PREFILL_PASSES (12), HERO_PREFILL_LIMIT (alle), HERO_PREFILL_DRY=1 (nur Schluessel ermitteln).
+HERO_PREFILL_PASSES (60), HERO_PREFILL_PAUSE_S (600), HERO_PREFILL_LIMIT (alle), HERO_PREFILL_DRY=1 (nur Schluessel ermitteln).
 """
 import json
 import os
@@ -36,7 +36,8 @@ import urllib.request
 HIER = os.path.dirname(os.path.abspath(__file__))
 BASE = os.environ.get("HERO_PREFILL_BASE", "http://127.0.0.1:8081").rstrip("/")
 HOST = os.environ.get("HERO_PREFILL_HOST", "localhost")
-PASSES = int(os.environ.get("HERO_PREFILL_PASSES", "12"))
+PASSES = int(os.environ.get("HERO_PREFILL_PASSES", "60"))
+PAUSE_S = int(os.environ.get("HERO_PREFILL_PAUSE_S", "600"))
 LIMIT = int(os.environ.get("HERO_PREFILL_LIMIT", "0") or 0)
 DRY = os.environ.get("HERO_PREFILL_DRY") == "1"
 ZUSTAND = os.path.join(HIER, "..", "logs", "hero-prefill.json")
@@ -161,10 +162,14 @@ def main():
         if DRY:
             break
         if offen and durchgang < PASSES:
-            # Bis kurz nach dem naechsten Stundenwechsel — dann ist das Budget wieder frei.
+            # Zehn Minuten, nicht bis zum Stundenwechsel. Gemessen im ersten Lauf (21.09.2026):
+            # die meisten "pending" waren kein erschoepftes Budget (434 von 1.800 verbraucht),
+            # sondern der FUENF-Minuten-Rueckzug nach einem Wikimedia-Timeout (budget.ts,
+            # BACKOFF_5XX_S) — das Skript wartete dafuer jeweils 45 Minuten. Ist das Budget
+            # wirklich aus, kostet ein frueher Versuch nur drei Proben ohne Anbieteranfrage.
             jetzt = time.time()
-            schlaf = 3600 - (jetzt % 3600) + 90
-            log(f"{len(offen)} noch offen (Budget dieser Stunde aus) — weiter um {time.strftime('%H:%M', time.gmtime(jetzt + schlaf))} UTC")
+            schlaf = PAUSE_S
+            log(f"{len(offen)} noch offen (Budget oder Rueckzug) — weiter um {time.strftime('%H:%M', time.gmtime(jetzt + schlaf))} UTC")
             time.sleep(schlaf)
 
     ergebnisse = {}
