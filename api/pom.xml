@@ -14,7 +14,7 @@
 
     <groupId>com.weathervio</groupId>
     <artifactId>weathervio-api</artifactId>
-    <version>1.3.4</version>
+    <version>1.3.5</version>
     <name>Weathervio API</name>
     <description>Weather-intelligence aggregation backend — Java 25, Spring Boot 3.5, RestClient, Caffeine, virtual threads. One API for the SKYCAST web &amp; mobile apps, fusing Open-Meteo and MET Norway.</description>
 

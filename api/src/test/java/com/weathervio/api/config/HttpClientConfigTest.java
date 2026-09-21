@@ -36,6 +36,24 @@ class HttpClientConfigTest {
         }
     }
 
+    /** 21.09.2026: ipapi.co 429 + Retry-After ~2,000 s parked 111 calls for half an hour each. */
+    @Test
+    void statusCodesAreNeverRetriedByTheClient() {
+        for (int code : new int[] {429, 503, 502}) {
+            var res = new org.apache.hc.core5.http.message.BasicHttpResponse(code);
+            res.setHeader("Retry-After", "1955");
+            assertThat(HttpClientConfig.IO_ONLY_RETRY.retryRequest(res, 1, null)).as("status " + code).isFalse();
+        }
+    }
+
+    @Test
+    void aStalePooledConnectionIsStillRetriedOnce() {
+        var get = new org.apache.hc.core5.http.message.BasicHttpRequest("GET", "/");
+        var stale = new org.apache.hc.core5.http.NoHttpResponseException("stale");
+        assertThat(HttpClientConfig.IO_ONLY_RETRY.retryRequest(get, stale, 1, null)).isTrue();
+        assertThat(HttpClientConfig.IO_ONLY_RETRY.retryRequest(get, stale, 2, null)).isFalse();
+    }
+
     @Test
     void unsetArchiveBudgetFallsBackToTheDefault() {
         assertThat(HttpClientConfig.socketTimeoutFor("customer-archive-api.open-meteo.com", pool(null)))

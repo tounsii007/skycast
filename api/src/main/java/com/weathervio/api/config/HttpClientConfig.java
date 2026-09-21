@@ -2,11 +2,14 @@ package com.weathervio.api.config;
 
 import org.apache.hc.client5.http.config.ConnectionConfig;
 import org.apache.hc.client5.http.config.RequestConfig;
+import org.apache.hc.client5.http.impl.DefaultHttpRequestRetryStrategy;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
 import org.apache.hc.client5.http.impl.classic.HttpClients;
 import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager;
 import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManagerBuilder;
 import com.weathervio.api.observability.UpstreamLatencyInterceptor;
+import org.apache.hc.core5.http.HttpResponse;
+import org.apache.hc.core5.http.protocol.HttpContext;
 import org.apache.hc.core5.util.TimeValue;
 import org.apache.hc.core5.util.Timeout;
 import org.springframework.boot.web.client.RestClientCustomizer;
@@ -55,6 +58,7 @@ public class HttpClientConfig {
                 .setDefaultRequestConfig(requestConfig)
                 .evictIdleConnections(TimeValue.of(pool.idleEvict()))
                 .evictExpiredConnections()
+                .setRetryStrategy(IO_ONLY_RETRY)
                 // A descriptive default User-Agent is required by MET Norway's ToS and polite for all.
                 .setUserAgent(props.userAgent())
                 .build();
@@ -66,6 +70,23 @@ public class HttpClientConfig {
                 .requestInterceptor(latencyInterceptor)
                 .defaultHeader(HttpHeaders.USER_AGENT, props.userAgent());
     }
+
+    /**
+     * HttpClient's DEFAULT retry strategy re-sends a 429/503 once and SLEEPS for the upstream's
+     * Retry-After first. Measured 21.09.2026: ipapi.co answered 429 with Retry-After ~2,000 s, and
+     * 111 calls in 40 min each parked for 33-41 minutes — the caller timed out long before, the
+     * circuit breaker never saw the 429 (the call had not finished), and every parked call hit
+     * ipapi.co again half an hour later. Status-code retries belong to resilience4j's
+     * {@code @Retry} (5xx only, short waits); the client keeps only its transport retry for a
+     * stale pooled connection (NoHttpResponse / connection reset on idempotent requests).
+     */
+    static final DefaultHttpRequestRetryStrategy IO_ONLY_RETRY =
+            new DefaultHttpRequestRetryStrategy(1, TimeValue.ofSeconds(1)) {
+                @Override
+                public boolean retryRequest(HttpResponse response, int execCount, HttpContext context) {
+                    return false;
+                }
+            };
 
     private static ConnectionConfig connectionConfig(WeathervioProperties.HttpPool pool, Duration socketTimeout) {
         return ConnectionConfig.custom()
