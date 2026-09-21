@@ -212,6 +212,10 @@ hat gewarnt", und wer beides gleich färbt, entwertet das erste.
   1.670 px breit, und gefunden wurde das erst im Vergleich mit der Live-Seite. Denselben
   Einsatz fuer die weniger prominente Tagesliste zu wiederholen, ist die schlechtere
   Wette — die Entscheidung steht hier, damit sie eine Entscheidung bleibt und kein
-  Versehen wird.
+  Versehen wird. Seit v1.33.36 teilen sie aber ihre TEILE (`weather/DayParts`): den
+  Temperaturbalken, die Detailkachel und die Hitzeregel aus `lib/hot`. Vorher stand jedes
+  davon zweimal da, mit kleinen Abweichungen — eine eigene 33-°C-Schwelle, zwei
+  Balkenhöhen, ein Symbol ohne `aria-hidden`. Zusammengelegt ist, was gleich aussehen muss;
+  getrennt bleibt, was sich verschieden verhält.
 - Die Quellenangabe ist Pflicht, nicht Zierde. Sie steht leise am unteren Rand des
   Hero, mit zwei Links — Fotograf und Dienst —, und darf nicht entfernt werden.

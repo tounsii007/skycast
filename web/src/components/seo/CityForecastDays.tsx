@@ -17,12 +17,9 @@ import { AUFKLAPP_ZEILE, RowChevron } from "@/components/ui/summary";
 import { Sparkline } from "@/components/ui/Sparkline";
 import { BarSeries } from "@/components/ui/BarSeries";
 import { tempColor, fmtNum, fmtPercent } from "@/lib/units";
-import { ACCENTS } from "@/lib/colors";
+import { hotCls, hotStyle } from "@/lib/hot";
 import { numRange } from "@/lib/i18n-punctuation";
-
-// At/above this daily high (°C) the temperature turns red and pulses like a heat alarm —
-// same threshold as the news heat ranking. Reduced-motion users keep the red, lose the blink.
-const HOT_C = 33;
+import { DayRangeBar, DayStat as Stat } from "@/components/weather/DayParts";
 
 export interface DayHours {
   labels: string[];
@@ -119,16 +116,17 @@ export function CityForecastDays({ days, labels, kmh, tag }: { days: DayDetail[]
                   From lg up the bar takes the row's free width — on a large screen the condition
                   text used to stretch instead, leaving 700–900 px of blank between it and the
                   numbers (measured 11.09.2026). */}
-              <span className="relative hidden h-1.5 w-20 shrink-0 rounded-full bg-veil-strong sm:block lg:w-auto lg:min-w-20 lg:flex-1" aria-hidden="true">
-                <span
-                  className="absolute inset-y-0 rounded-full"
-                  style={{ left: `${left}%`, width: `${width}%`, background: `linear-gradient(90deg, ${tempColor(d.tempMin)}, ${tempColor(d.tempMax)})` }}
-                />
-              </span>
+              <DayRangeBar
+                min={d.tempMin}
+                max={d.tempMax}
+                left={left}
+                width={width}
+                className="relative hidden h-1.5 w-20 shrink-0 rounded-full bg-veil-strong sm:block lg:w-auto lg:min-w-20 lg:flex-1"
+              />
               <span className="tnum w-16 shrink-0 text-end font-medium sm:w-20">
                 <span className="text-ink">{fmtNum(round(d.tempMin), tag)}°</span>
                 <span className="text-ink-dim"> / </span>
-                <span className={d.tempMax >= HOT_C ? "weathervio-alarm" : "text-ink"} style={d.tempMax >= HOT_C ? { color: ACCENTS.bad } : undefined}>{fmtNum(round(d.tempMax), tag)}°</span>
+                <span className={hotCls("text-ink", d.tempMax)} style={hotStyle(d.tempMax)}>{fmtNum(round(d.tempMax), tag)}°</span>
               </span>
               <RowChevron open={isOpen} />
             </button>
@@ -176,13 +174,8 @@ function DayPanel({ d, labels, kmh, tag, left, width }: { d: DayDetail; labels: 
       {/* Day temperature span, positioned within the 16-day min/max scale. */}
       <div className="flex items-center gap-2.5">
         <span className="tnum w-9 text-end text-xs text-ink-dim">{fmtNum(round(d.tempMin), tag)}°</span>
-        <div className="relative h-2 flex-1 rounded-full bg-veil">
-          <div
-            className="absolute h-full rounded-full"
-            style={{ left: `${left}%`, width: `${width}%`, background: `linear-gradient(90deg, ${tempColor(d.tempMin)}, ${tempColor(d.tempMax)})` }}
-          />
-        </div>
-        <span className={`tnum w-9 text-xs font-medium ${d.tempMax >= HOT_C ? "weathervio-alarm" : "text-ink"}`} style={d.tempMax >= HOT_C ? { color: ACCENTS.bad } : undefined}>{fmtNum(round(d.tempMax), tag)}°</span>
+        <DayRangeBar min={d.tempMin} max={d.tempMax} left={left} width={width} />
+        <span className={hotCls("tnum w-9 text-xs font-medium text-ink", d.tempMax)} style={hotStyle(d.tempMax)}>{fmtNum(round(d.tempMax), tag)}°</span>
       </div>
 
       {/* Intraday curves — only when the hourly window reaches this day. */}
@@ -233,18 +226,6 @@ function DayPanel({ d, labels, kmh, tag, left, width }: { d: DayDetail; labels: 
         <Stat icon={Sunrise} value={d.sunrise} caption={labels.sunrise} />
         <Stat icon={Sunset} value={d.sunset} caption={labels.sunset} />
         <Stat icon={Clock} value={d.daylight} caption={labels.daylight} />
-      </div>
-    </div>
-  );
-}
-
-function Stat({ icon: Icon, value, caption }: { icon: typeof Wind; value: string; caption: string }) {
-  return (
-    <div className="flex items-center gap-2">
-      <Icon className="size-4 shrink-0 text-brand/80" aria-hidden="true" />
-      <div className="min-w-0">
-        <div className="tnum font-semibold leading-tight text-ink">{value}</div>
-        <div className="text-[10px] leading-tight text-ink-dim [overflow-wrap:anywhere]">{caption}</div>
       </div>
     </div>
   );

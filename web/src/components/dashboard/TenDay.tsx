@@ -7,13 +7,14 @@ import { useState } from "react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { fmtNum, fmtPercent, fmtSpeed, fmtTemp, fmtZoned, speedUnit, tempColor } from "@/lib/units";
+import { fmtNum, fmtPercent, fmtSpeed, fmtTemp, fmtZoned, speedUnit } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Tip } from "@/components/ui/chart-tooltip";
+import { DayRangeBar, DayStat as Stat } from "@/components/weather/DayParts";
 
 export function TenDay() {
   const { forecast, loading } = useForecastData();
@@ -130,22 +131,9 @@ export function TenDay() {
                 </span>
                 <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
                   <span className="tnum w-7 shrink-0 text-end text-xs text-ink-dim">{fmtTemp(d.tempMin, units, true, tag)}</span>
-                  <div className="relative h-2 flex-1 rounded-full bg-veil">
-                    {/* Static bar + dot: they ride the row's single fade-in
-                        rather than each running its own draw / spring. */}
-                    <div
-                      className="absolute h-full rounded-full"
-                      style={{
-                        left: `${left}%`,
-                        width: `${Math.max(width, 6)}%`,
-                        background: `linear-gradient(90deg, ${tempColor(d.tempMin)}, ${tempColor(d.tempMax)})`,
-                        // Der helle Rand hebt die naechste Zeile heraus — frueher war das
-                        // "heute". Der Punkt fuer die AKTUELLE Temperatur ist mit der
-                        // Heute-Zeile weggefallen; er hatte nur dort einen Ort.
-                        boxShadow: i === 0 ? `0 0 10px ${tempColor(d.tempMax)}66` : undefined,
-                      }}
-                    />
-                  </div>
+                  {/* Der helle Rand hebt die naechste Zeile heraus — frueher war das "heute".
+                      Gemeinsamer Balken mit der Ortsseite (DayParts). */}
+                  <DayRangeBar min={d.tempMin} max={d.tempMax} left={left} width={width} glow={i === 0} />
                   <span className={hotCls("tnum w-7 shrink-0 text-xs font-medium text-ink", d.tempMax)} style={hotStyle(d.tempMax)}>{fmtTemp(d.tempMax, units, true, tag)}</span>
                   {/* Warmer / cooler than the previous day — a glanceable trend
                       column (fixed width so the bars stay aligned). Decorative, so
@@ -235,17 +223,5 @@ function TenDaySkeleton() {
         ))}
       </div>
     </GlassCard>
-  );
-}
-
-function Stat({ icon: Icon, caption, value }: { icon: typeof Wind; caption: string; value: string }) {
-  return (
-    <div className="flex items-center gap-2">
-      <Icon className="size-4 shrink-0 text-brand/80" />
-      <div className="min-w-0">
-        <div className="tnum font-semibold leading-tight text-ink">{value}</div>
-        <div className="tnum text-[10px] leading-tight text-ink-dim [overflow-wrap:anywhere]">{caption}</div>
-      </div>
-    </div>
   );
 }
