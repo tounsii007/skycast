@@ -127,11 +127,18 @@ export function HourlyForecast({ label, hours, moreHref, moreLabel, headerExtra,
               )}
             </>
           );
-          // 64 px Mindestbreite: bei 320 px Fensterbreite bleiben der Leiste rund 290, also
-          // gut vier Kacheln — §25 verlangt "3-4 Stunden gleichzeitig sichtbar". Bei 390 px
-          // sind es fuenf bis sechs (§26).
+          // 64 px Mindestbreite — aber NICHT auf dem schmalsten Geraet.
+          //
+          // Hier stand, bei 320 px blieben der Leiste "rund 290" Pixel. Es sind 248: die Karte
+          // hat `p-5`, das sind vierzig, und der negative Rand der Leiste (`-mx-2 px-2`) gibt
+          // nichts zurueck. Vier Kacheln zu 64 mit drei Luecken brauchen 268 — also waren bei
+          // 320 px DREI Stunden sichtbar, und §26 verlangt vier bis sechs. Gemessen am
+          // 21.09.2026 ueber zehn Breiten, hell und dunkel: 320 -> 3, ab 360 -> 4.
+          //
+          // 58 px unter 360: vier Kacheln zu 58 mit drei Luecken sind 244 und passen in 248.
+          // Die Beschriftung traegt das — "10 Uhr" braucht bei 12 px Schrift rund 42.
           const klasse =
-            "flex min-w-[64px] shrink-0 snap-start flex-col items-center gap-1.5 rounded-2xl px-2 py-2.5 transition";
+            "flex min-w-[58px] max-[359px]:px-1.5 shrink-0 snap-start flex-col items-center gap-1.5 rounded-2xl px-2 py-2.5 transition sm:min-w-[64px] min-[360px]:min-w-[64px]";
           const aktiv = h.active
             ? " bg-brand/15 ring-1 ring-brand/40"
             : " ring-1 ring-transparent";

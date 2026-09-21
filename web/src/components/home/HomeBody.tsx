@@ -46,11 +46,24 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
         <h1>{ps(lang, "home.h1")}</h1>
         <p>{ps(lang, "home.intro")}</p>
       </header>
-    <div className="grid gap-3 sm:gap-4 lg:grid-cols-3">
-      {/* Main column. Goes 2/3-wide beside the sidebar from `lg` (tablet
-          landscape, when the nav rail appears) — not `xl` — so the tablet range
-          fills the width instead of stretching to one tall column. */}
-      <div className="grid content-start gap-3 sm:gap-4 lg:col-span-2">
+    {/* DIE SEITENSPALTE IST 300 PX BREIT, NICHT EIN DRITTEL.
+ 
+        Sie war ein Drittel (`lg:grid-cols-3` + `lg:col-span-2`), und das ist die Breite, die
+        uebrig bleibt — nicht die, die hineinmuss. Bei 1024 px sind drei Spuren je 240 px, die
+        Anzeige in dieser Spalte ist aber eine feste 300x600-Einheit (lib/ads/adConfig:
+        `fixed: { width: 300, height: 600 }`, `fullWidthResponsive: false`). 300 in 240 laeuft
+        ueber: gemessen am 21.09.2026 ragte die Startseite bei 1024 px um 36 px aus dem Bild,
+        bei 1180 px noch in die Seitenpolsterung hinein, und erst ab rund 1190 px passte es.
+ 
+        `minmax(0,1fr) 300px` dreht die Reihenfolge um: die Anzeige bekommt ihre Breite, die
+        Hauptspalte den Rest — und der Rest ist groesser als zwei Drittel waren (bei 1440 px
+        868 statt 784 px), was §22 ohnehin will: der Hero ist die Hauptsache.
+ 
+        `minmax(0,...)` und nicht `1fr` allein: die automatische Mindestbreite eines
+        Rasterelements ist sonst seine min-content-Breite, und die Hauptspalte traegt die
+        Stundenleiste. Siehe HourlyForecast. */}
+    <div className="grid gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="grid content-start gap-3 sm:gap-4">
         <CurrentHero />
         {/* WARNUNGEN direkt unter dem Hero (§28), in der HAUPTspalte.
 
