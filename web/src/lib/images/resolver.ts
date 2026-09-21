@@ -62,6 +62,7 @@ function attributionOf(img: LocationHeroImage): ImageAttribution {
     providerUrl: img.providerUrl,
     photographer: img.photographer,
     photographerUrl: img.photographerUrl,
+    ...(img.license ? { license: img.license, licenseUrl: img.licenseUrl } : {}),
   };
 }
 

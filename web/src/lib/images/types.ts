@@ -37,6 +37,9 @@ export interface LocationHeroImage {
   photographerUrl: string;
   /** Die Seite des Bildes beim Anbieter — das Ziel der Quellenangabe. */
   providerUrl: string;
+  /** Lizenzkuerzel und -adresse ("CC BY-SA 4.0"), wo bekannt — CC BY-SA verlangt die Nennung. */
+  license?: string;
+  licenseUrl?: string;
   width: number;
   height: number;
   /** Mittlere Bildfarbe, als Platzhalter vor dem Laden (kein Layout-Sprung, §37). */

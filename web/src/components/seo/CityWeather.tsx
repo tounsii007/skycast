@@ -1329,9 +1329,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           timeLabel={
             <LiveClock
               tag={bcp}
-              timeZone={city.timezone}
+              timeZone={fc.timezone || city.timezone}
               parts={[{ opts: { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" } }]}
-              initial={fmtZoned(c.time, bcp, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }, city.timezone)}
+              initial={fmtZoned(c.time, bcp, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }, fc.timezone || city.timezone)}
             />
           }
           temperature={`${fmtNum(round(c.temperature), bcp)}°`}
@@ -1374,9 +1374,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           timeLabel={
             <LiveClock
               tag={bcp}
-              timeZone={city.timezone}
+              timeZone={fc.timezone || city.timezone}
               parts={[{ opts: { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" } }]}
-              initial={fmtZoned(c.time, bcp, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }, city.timezone)}
+              initial={fmtZoned(c.time, bcp, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }, fc.timezone || city.timezone)}
             />
           }
           temperature={`${fmtNum(round(c.temperature), bcp)}°`}

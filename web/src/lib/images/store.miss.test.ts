@@ -25,7 +25,7 @@ vi.mock("@/lib/server/kv-cache", () => ({
 }));
 
 const BILD: LocationHeroImage = {
-  placeKey: "de:marburg",
+  placeKey: "de:giessen",
   provider: "wikimedia",
   providerImageId: "Lahn.jpg",
   imageUrl: "https://upload.wikimedia.org/x/Lahn.jpg",
@@ -36,17 +36,17 @@ const BILD: LocationHeroImage = {
   height: 1688,
   dominantColor: "",
   objectPosition: "center",
-  queryUsed: "Marburg Germany old town",
+  queryUsed: "Giessen Germany old town",
   qualityScore: 0.8,
   rulesVersion: 6,
   verified: false,
   lastCheckedAt: new Date().toISOString(),
-  place: "Marburg, Germany",
+  place: "Giessen, Germany",
 };
 
 const REQ: ImageRequest = {
-  placeKey: "de:marburg",
-  name: "Marburg",
+  placeKey: "de:giessen",
+  name: "Giessen",
   country: "Germany",
   countryCode: "DE",
   lat: 50.8,
@@ -75,8 +75,8 @@ describe("putHeroMiss", () => {
   it("laesst ein vorhandenes Bild stehen", async () => {
     const { store } = await frisch(60);
     await store.putHeroImage(BILD);
-    await store.putHeroMiss("de:marburg");
-    const nachher = await store.getHeroImage("de:marburg");
+    await store.putHeroMiss("de:giessen");
+    const nachher = await store.getHeroImage("de:giessen");
     expect(nachher.image?.providerImageId).toBe("Lahn.jpg");
   });
 
@@ -108,7 +108,7 @@ describe("lookup", () => {
 
     expect(gerufen, "ohne Budget geht keine Anfrage hinaus").not.toHaveBeenCalled();
     expect(res.type).toBe("weather-fallback");
-    const nachher = await store.getHeroImage("de:marburg");
+    const nachher = await store.getHeroImage("de:giessen");
     expect(nachher.known, "noch nie nachgesehen — beim naechsten Mal wieder dran").toBe(false);
   });
 
@@ -125,7 +125,7 @@ describe("lookup", () => {
     const { resolveNow } = await import("./resolver");
     await resolveNow(REQ);
 
-    const nachher = await store.getHeroImage("de:marburg");
+    const nachher = await store.getHeroImage("de:giessen");
     expect(nachher.image).toBeNull();
     expect(nachher.known).toBe(true);
   });
