@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { upstreamFor } from "./tile-allowlist";
+import { upstreamFor, withCartoKey } from "./tile-allowlist";
 
 // The tile-proxy SSRF boundary: only allowlisted providers/layers/services with
 // fully numeric tile coords resolve; everything else returns null (→ the route 404s).
@@ -49,5 +49,23 @@ describe("upstreamFor — rejected (SSRF / traversal / malformed → null)", () 
   });
   it("leaves radar tiles to the dedicated radar branch (never the generic allowlist)", () => {
     expect(upstreamFor(["radar", "dwd", "20260916T2210Z", "7", "68", "42.png"])).toBeNull();
+  });
+});
+
+// CARTO verlangt seit 2026 einen Schluessel — ohne ihn traegt jede Kachel "API KEY REQUIRED".
+describe("withCartoKey", () => {
+  const carto = "https://a.basemaps.cartocdn.com/dark_nolabels/8/202/119.png";
+  it("haengt den Schluessel an eine Carto-Adresse", () => {
+    expect(withCartoKey(carto, "abc 123")).toBe(`${carto}?key=abc+123`);
+  });
+  it("laesst die Adresse ohne Schluessel unveraendert", () => {
+    expect(withCartoKey(carto, undefined)).toBe(carto);
+    expect(withCartoKey(carto, "  ")).toBe(carto);
+  });
+  it("gibt den Schluessel NIE an einen anderen Host", () => {
+    const esri = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/3/2/4";
+    expect(withCartoKey(esri, "abc")).toBe(esri);
+    expect(withCartoKey("https://flagcdn.com/de.svg", "abc")).toBe("https://flagcdn.com/de.svg");
+    expect(withCartoKey("https://basemaps.cartocdn.com.evil.example/x.png", "abc")).toBe("https://basemaps.cartocdn.com.evil.example/x.png");
   });
 });

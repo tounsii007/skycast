@@ -128,4 +128,19 @@ class UpstreamProxyServiceTest {
         assertThat(UpstreamProxyService.tileHostAllowed("api.rainviewer.com")).isFalse();
         assertThat(UpstreamProxyService.tileHostAllowed(null)).isFalse();
     }
+
+    @Test
+    void cartoKeyIsAppendedOnlyToCartoBasemaps() {
+        java.net.URI carto = java.net.URI.create("https://a.basemaps.cartocdn.com/dark_nolabels/8/202/119.png");
+        assertThat(UpstreamProxyService.withCartoKey(carto, "abc 123").toString())
+                .isEqualTo("https://a.basemaps.cartocdn.com/dark_nolabels/8/202/119.png?key=abc+123");
+        // Ohne Schluessel unveraendert — der Proxy laeuft weiter, nur mit Wasserzeichen.
+        assertThat(UpstreamProxyService.withCartoKey(carto, "")).isEqualTo(carto);
+        assertThat(UpstreamProxyService.withCartoKey(carto, null)).isEqualTo(carto);
+        // Fremde Hosts bekommen den Schluessel NIE.
+        java.net.URI esri = java.net.URI.create("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/3/2/4");
+        assertThat(UpstreamProxyService.withCartoKey(esri, "abc")).isEqualTo(esri);
+        java.net.URI flag = java.net.URI.create("https://flagcdn.com/de.svg");
+        assertThat(UpstreamProxyService.withCartoKey(flag, "abc")).isEqualTo(flag);
+    }
 }

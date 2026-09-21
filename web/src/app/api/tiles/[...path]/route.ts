@@ -14,7 +14,7 @@
 
 import { withApiCounter } from "@/lib/api-stats";
 import { BACKEND } from "../../_upstream";
-import { upstreamFor } from "@/lib/tile-allowlist";
+import { upstreamFor, withCartoKey } from "@/lib/tile-allowlist";
 import { parseRadarTilePath } from "@/lib/radar/tile-request";
 import { stripCoverageMask } from "@/lib/radar/tile-mask";
 import { RADAR_UA } from "@/lib/radar/frames-server";
@@ -62,7 +62,10 @@ async function __GET(
   // Route the tile fetch through the backend's allow-listed tile streamer when a
   // backend origin is configured, so no client (server included) touches a tile host
   // directly; else fetch the upstream tile directly (default).
-  const fetchUrl = BACKEND ? `${BACKEND}/api/v1/tiles?url=${encodeURIComponent(upstream)}` : upstream;
+  // Der CARTO-Schluessel: ueber das Backend haengt ihn der Java-Streamer an, direkt tun wir es.
+  const fetchUrl = BACKEND
+    ? `${BACKEND}/api/v1/tiles?url=${encodeURIComponent(upstream)}`
+    : withCartoKey(upstream, process.env.CARTO_BASEMAPS_KEY);
   // Flags are small + stable and a page like /travel requests dozens at once, so the
   // upstream occasionally drops one under that burst — retry a few times (with a short
   // backoff) so every country resolves. Map tiles fetch once (a retry storm there is worse

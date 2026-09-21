@@ -9,6 +9,7 @@ import io.github.resilience4j.retry.annotation.Retry;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -72,25 +73,30 @@ public class UpstreamProxyService {
 
     private final RestClient http;
     private final String openMeteoApiKey;
+    /** CARTO-Basemaps-Schluessel (seit 2026 Pflicht, sonst "API KEY REQUIRED" auf jeder Kachel).
+     *  Nur hier, serverseitig — er steht nie in einer Client-Adresse und nie in einem Log. */
+    private final String cartoKey;
     /** #3 durable L2 cache for immutable upstream bodies (archive/climate/flood); null in unit tests. */
     private final UpstreamCacheRepository upstreamCache;
 
     @Autowired
     public UpstreamProxyService(RestClient.Builder builder, WeathervioProperties props,
-                                UpstreamCacheRepository upstreamCache) {
-        this(builder, props.upstream() == null ? null : props.upstream().apiKey(), upstreamCache);
+                                UpstreamCacheRepository upstreamCache,
+                                @Value("${CARTO_BASEMAPS_KEY:}") String cartoKey) {
+        this(builder, props.upstream() == null ? null : props.upstream().apiKey(), upstreamCache, cartoKey);
     }
 
     /** Backwards-compatible constructor for focused unit tests (free-tier URLs, no L2 cache). */
     public UpstreamProxyService(RestClient.Builder builder) {
-        this(builder, (String) null, null);
+        this(builder, (String) null, null, null);
     }
 
     private UpstreamProxyService(RestClient.Builder builder, String openMeteoApiKey,
-                                 UpstreamCacheRepository upstreamCache) {
+                                 UpstreamCacheRepository upstreamCache, String cartoKey) {
         this.http = builder.build();
         this.openMeteoApiKey = openMeteoApiKey;
         this.upstreamCache = upstreamCache;
+        this.cartoKey = cartoKey;
     }
 
     /**
@@ -465,12 +471,29 @@ public class UpstreamProxyService {
                     // Fetch the VALIDATED URI object, not the raw string: validating one parse and
                     // fetching another is the classic SSRF-bypass shape. Passing the URI also skips
                     // RestClient's string-template expansion of any {..} in the value.
-                    .uri(u)
+                    .uri(withCartoKey(u, cartoKey))
                     .retrieve()
                     .onStatus(status -> true, (req, res) -> { })
                     .toEntity(byte[].class);
         } catch (RestClientException e) {
+            // Bewusst OHNE Adresse: die traegt bei Carto den Schluessel.
             throw new UpstreamException("tile proxy failed");
         }
+    }
+
+    /**
+     * Haengt den CARTO-Schluessel an eine Basemap-Adresse ({@code ?key=…}, so dokumentiert auf
+     * carto.com/basemaps/apikey). Seit CARTO den Schluessel verlangt, liefert jede Kachel ohne ihn
+     * ein Bild mit dem Aufdruck "API KEY REQUIRED" — mit Status 200, also ohne dass ein Fehler
+     * irgendwo auffaellt. Gemessen am 21.09.2026 auf weathervio.com: alle Grundkarten betroffen.
+     *
+     * Erst NACH der Host-Pruefung angewandt, auf das bereits validierte URI-Objekt; andere Hosts
+     * und eine schon vorhandene Abfrage bleiben unberuehrt. Ohne Schluessel: unveraendert.
+     */
+    static java.net.URI withCartoKey(java.net.URI u, String key) {
+        if (key == null || key.isBlank() || u.getHost() == null) return u;
+        if (!u.getHost().endsWith(".basemaps.cartocdn.com") || u.getRawQuery() != null) return u;
+        return java.net.URI.create(u.toString() + "?key="
+                + java.net.URLEncoder.encode(key.trim(), StandardCharsets.UTF_8));
     }
 }

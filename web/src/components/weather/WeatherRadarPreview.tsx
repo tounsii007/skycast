@@ -60,6 +60,10 @@ export function WeatherRadarPreview({ label, detail, place, lat, lon, href, link
   const { x, y } = tileXY(lat, lon, Z);
   const tx = Math.floor(x);
   const ty = Math.floor(y);
+  // Beide Ebenen brauchen den CARTO-Schluessel, den der Kachelproxy serverseitig anhaengt
+  // (tile-allowlist.withCartoKey / Java UpstreamProxyService.withCartoKey). Ohne ihn traegt
+  // jede Kachel den Aufdruck "API KEY REQUIRED" — gesehen am 21.09.2026 an Can Tho, bei
+  // echtem Regen, und danach auf allen Karten der Seite.
   const layer = scheme === "light" ? "voyager_nolabels" : "dark_nolabels";
 
   // Ein 3x3-Raster um die Kachel des Ortes, so verschoben, dass der Ort in der Mitte der
@@ -123,6 +127,9 @@ export function WeatherRadarPreview({ label, detail, place, lat, lon, href, link
           style={{ background: "linear-gradient(to bottom, transparent, rgba(5,15,35,0.82))" }}
         />
         <span className="absolute bottom-3 start-4 text-sm font-semibold text-white">{place}</span>
+        {/* Kartennachweis — Carto und OpenStreetMap verlangen ihn, auch auf einem Ausschnitt.
+            Auf dem Schutzverlauf, also in beiden Farbschemata lesbar. */}
+        <span className="absolute bottom-3 end-4 text-[10px] leading-tight text-white/75">© OpenStreetMap · © CARTO</span>
       </a>
 
       {children}

@@ -154,6 +154,9 @@ services:
       SKYCAST_INTERNAL_API_TOKEN: ${SKYCAST_INTERNAL_API_TOKEN:?required}
       SKYCAST_SITEMAP_MIN_POP: ${SITEMAP_MIN_POP:-20000}
       OPEN_METEO_API_KEY: ${OPEN_METEO_API_KEY:-}
+      # CARTO-Basemaps-Schluessel (kostenlos, carto.com/basemaps/apikey). Ohne ihn traegt jede
+      # Kartenkachel den Aufdruck "API KEY REQUIRED". Nur die api haengt ihn an (Tile-Streamer).
+      CARTO_BASEMAPS_KEY: ${CARTO_BASEMAPS_KEY:-}
       # Production hardening profile (Swagger off, CORS without localhost, XFF pinning).
       SPRING_PROFILES_ACTIVE: prod
       # Shared secret gating the keyed LLM relay (/api/v1/llm/**). UNSET → relay is 503.

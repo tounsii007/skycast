@@ -59,6 +59,7 @@ describe("WeatherRadarPreview", () => {
   it("waehlt die helle Kartenvariante am Tag und die dunkle in der Nacht", () => {
     const { container: hell } = render(<WeatherRadarPreview {...BASIS} scheme="light" />);
     expect(hell.querySelector("img")?.getAttribute("src")).toContain("voyager_nolabels");
+    expect(hell.textContent).toContain("© OpenStreetMap · © CARTO");
     cleanup();
     const { container: dunkel } = render(<WeatherRadarPreview {...BASIS} scheme="dark" />);
     expect(dunkel.querySelector("img")?.getAttribute("src")).toContain("dark_nolabels");

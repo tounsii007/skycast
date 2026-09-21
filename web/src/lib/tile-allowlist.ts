@@ -31,6 +31,30 @@ const ESRI_SERVICES: Record<string, string> = {
   graylight: "Canvas/World_Light_Gray_Base",
 };
 
+/**
+ * Haengt den CARTO-Basemaps-Schluessel an eine Carto-Adresse (`?key=…`, so dokumentiert auf
+ * carto.com/basemaps/apikey). Seit CARTO ihn verlangt, liefert jede Kachel ohne Schluessel ein
+ * Bild mit dem Aufdruck "API KEY REQUIRED" — mit Status 200, also ohne dass ein Fehler
+ * auffaellt. Gemessen am 21.09.2026 auf weathervio.com: alle Grundkarten betroffen.
+ *
+ * Nur fuer den DIREKTEN Abruf. Laeuft die Kachel ueber den Java-Tile-Streamer (Produktion),
+ * haengt DER den Schluessel an — sonst stuende er als `?url=`-Parameter in dessen Zugriffslog.
+ * Andere Hosts bekommen ihn nie. Der Schluessel ist serverseitig (`CARTO_BASEMAPS_KEY`, NIE
+ * `NEXT_PUBLIC_*`); die Adresse, die der Browser sieht, ist immer `/api/tiles/carto/…`.
+ */
+export function withCartoKey(upstream: string, key: string | undefined): string {
+  const k = (key ?? "").trim();
+  if (!k) return upstream;
+  try {
+    const u = new URL(upstream);
+    if (!u.hostname.endsWith(".basemaps.cartocdn.com") || u.search) return upstream;
+    u.searchParams.set("key", k);
+    return u.toString();
+  } catch {
+    return upstream;
+  }
+}
+
 const isInt = (s: string) => /^\d{1,3}$/.test(s);
 const isZ = (s: string) => /^\d{1,2}$/.test(s);
 const isDate = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s);
