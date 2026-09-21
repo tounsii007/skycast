@@ -103,16 +103,86 @@ describe("der Anbieter haelt sich an das Budget, nicht an die Zahl der Orte", ()
     expect((globalThis.fetch as ReturnType<typeof vi.fn>).mock.calls).toHaveLength(2);
   });
 
+  it("DAS LEITBILD wird vor jeder Suche gefragt — und spart sie, wenn es traegt", async () => {
+    await loadBudget(10);
+    // Erste Antwort: die Enzyklopaedie nennt Artikel, Bild und Koordinaten.
+    // Zweite: Commons liefert die Angaben zu genau dieser Datei.
+    const antworten = [
+      {
+        query: {
+          pages: [
+            { title: "Marburg", pageimage: "Marburg_Schloss.jpg", coordinates: [{ lat: 50.81, lon: 8.77 }] },
+          ],
+        },
+      },
+      {
+        query: {
+          pages: [
+            {
+              title: "File:Marburg_Schloss.jpg",
+              imageinfo: [
+                {
+                  url: "https://upload.wikimedia.org/x/Marburg_Schloss.jpg",
+                  descriptionurl: "https://commons.wikimedia.org/wiki/File:Marburg_Schloss.jpg",
+                  width: 2020,
+                  height: 1203,
+                  extmetadata: { Artist: { value: "Jemand" }, Categories: { value: "Marburger Schloss" } },
+                },
+              ],
+            },
+          ],
+        },
+      },
+    ];
+    let i = 0;
+    const urls: string[] = [];
+    globalThis.fetch = vi.fn(async (u: unknown) => {
+      urls.push(String(u));
+      const body = antworten[Math.min(i++, antworten.length - 1)];
+      return new Response(JSON.stringify(body), { status: 200, headers: { "content-type": "application/json" } });
+    }) as unknown as typeof fetch;
+
+    const { WikimediaProvider } = await import("./wikimedia");
+    const cands = await WikimediaProvider.search(REQ);
+
+    expect(urls[0], "zuerst die Enzyklopaedie").toContain("en.wikipedia.org");
+    expect(urls[1], "dann die Datei selbst").toContain("File%3AMarburg_Schloss.jpg");
+    expect(urls, "traegt das Leitbild, wird gar nicht gesucht").toHaveLength(2);
+    expect(cands[0]?.providerImageId).toBe("Marburg_Schloss.jpg");
+    expect(cands[0]?.distanceM, "die Enzyklopaedie bindet staerker als GPS").toBe(0);
+  });
+
+  it("ein Artikel WEIT WEG liefert kein Leitbild", async () => {
+    await loadBudget(10);
+    const urls: string[] = [];
+    globalThis.fetch = vi.fn(async (u: unknown) => {
+      urls.push(String(u));
+      // Der Artikel "Marburg" liegt hier in Australien — also nicht unser Ort.
+      const body = String(u).includes("wikipedia")
+        ? { query: { pages: [{ title: "Marburg", pageimage: "Anderswo.jpg", coordinates: [{ lat: -33, lon: 151 }] }] } }
+        : { query: { pages: [] } };
+      return new Response(JSON.stringify(body), { status: 200, headers: { "content-type": "application/json" } });
+    }) as unknown as typeof fetch;
+
+    const { WikimediaProvider } = await import("./wikimedia");
+    await WikimediaProvider.search(REQ);
+    expect(urls[0]).toContain("en.wikipedia.org");
+    expect(urls.slice(1).every((u) => u.includes("commons.wikimedia.org")), "danach die gewohnte Suche").toBe(true);
+    expect(urls.some((u) => u.includes("File%3AAnderswo")), "die Datei wird nie geholt").toBe(false);
+  });
+
   it("Commons fragt den TEXT zuerst und die Koordinaten danach", async () => {
     await loadBudget(10);
     const { WikimediaProvider } = await import("./wikimedia");
     await WikimediaProvider.search(REQ);
     const urls = (globalThis.fetch as ReturnType<typeof vi.fn>).mock.calls.map((c) => String(c[0]));
-    expect(urls).toHaveLength(5);
-    expect(urls.slice(0, 2).every((u) => u.includes("generator=search"))).toBe(true);
-    expect(urls.slice(2).every((u) => u.includes("generator=geosearch"))).toBe(true);
+    // Sechs: das Leitbild zuerst (es findet hier nichts), dann zwei Suchbegriffe, dann drei Radien.
+    expect(urls).toHaveLength(6);
+    expect(urls[0]).toContain("en.wikipedia.org");
+    expect(urls.slice(1, 3).every((u) => u.includes("generator=search"))).toBe(true);
+    expect(urls.slice(3).every((u) => u.includes("generator=geosearch"))).toBe(true);
     // Der Ortsname steht in der Textsuche — sonst sucht sie nach etwas anderem als dem Ort.
-    expect(urls[0]).toContain("Marburg");
+    expect(urls[1]).toContain("Marburg");
   });
 
   it("Commons hoert nach einem 429 sofort auf", async () => {

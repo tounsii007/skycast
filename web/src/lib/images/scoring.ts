@@ -45,7 +45,7 @@ export const MIN_QUALITY = 0.55;
  *     ununterscheidbar. Das verschiebt Bewertungen nach OBEN, also muessen frueher
  *     abgelehnte Orte neu geprueft werden.
  */
-export const SCORING_RULES_VERSION = 17;
+export const SCORING_RULES_VERSION = 18;
 
 /** Hero-Seitenverhaeltnis: von 16:9 bis etwa 2,4:1 ist ideal (§9). */
 const IDEAL_AR_MIN = 16 / 9; // 1.778
