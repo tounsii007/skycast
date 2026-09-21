@@ -283,11 +283,12 @@ export function WeatherHero({
           />
         </div>
 
-        <div className="space-y-3">
-          {/* Die Glasleiste: 2x2 auf dem Telefon (§23), vier Spalten ab Tablet (§3). */}
+        <div className="@container space-y-3">
+          {/* Die Glasleiste: zwei Spalten auf dem Telefon (§23), ab Tablet so viele, wie Werte da
+              sind — siehe `rasterAb` unten. */}
           {metrics.length > 0 && (
             <dl
-              className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border sm:grid-cols-4"
+              className={`grid grid-cols-2 gap-px overflow-hidden rounded-2xl border ${rasterAb(metrics.length)}`}
               style={{
                 // Ein Pixel Abstand plus die Randfarbe als Grund ergibt die Trennlinien
                 // ZWISCHEN den Feldern, ohne dass jedes Feld einen eigenen Rahmen braucht.
@@ -306,7 +307,7 @@ export function WeatherHero({
                   // liegt, steht diese Farbe als leerer dunkler Block. Gesehen am 20.09.2026 in
                   // Marburg — der Anbieter lieferte keine Sichtweite, also drei Werte in vier
                   // Feldern. Dieselbe Regel hatte die fruehere Faktenkarte schon.
-                  className={`px-3.5 py-3${metrics.length % 2 === 1 && i === metrics.length - 1 ? " col-span-2" : ""}`}
+                  className={`px-3.5 py-3${metrics.length % 2 === 1 && i === metrics.length - 1 ? " @max-lg:col-span-2" : ""} ${spanAb(metrics.length, i)}`}
                   style={{ background: surface.glassBackground }}
                 >
                   {/* SYMBOL IN DER WERTZEILE, nicht in der Beschriftungszeile.
@@ -374,4 +375,35 @@ function ArrowDown() {
       <path d="M8 3v10M4 9l4 4 4-4" />
     </svg>
   );
+}
+
+/**
+ * DIE SPALTENZAHL, abhaengig von der Anzahl der Werte — und von der Breite des HERO.
+ *
+ * Nicht von der Fensterbreite (`sm:`): derselbe Hero steht auf der Ortsseite ueber die ganze
+ * Breite und auf der Uebersicht in einer Spalte neben der Anzeige. Bei 1024 px war er dort
+ * rund 450 px breit, bekam als "Tablet" aber vier Spalten — und "Luftfeuchtigkeit" brach um
+ * (gemessen am 21.09.2026). Die Container-Abfrage `@lg` (32rem, 512 px) fragt den Hero selbst.
+ *
+ * Fest vier Spalten reichten, solange es hoechstens vier Werte gab. Seit die Bewoelkung im
+ * Hero steht (21.09.2026), sind es mit Sichtweite FUENF — und 4 + 1 laesst hinter der fuenften
+ * Kachel zwei leere Felder stehen, in der Randfarbe, als dunklen Block. Das ist dasselbe Loch,
+ * das die Regel fuer ungerade Zahlen auf dem Telefon schon einmal geschlossen hat.
+ *
+ * Fuenf in einer Reihe waeren bei 640 px je rund 115 px breit, zu schmal fuer
+ * "Luftfeuchtigkeit". Deshalb 3 + 2 auf einem Sechserraster: jede Kachel mindestens ein Drittel.
+ * Die Klassen stehen AUSGESCHRIEBEN da, damit Tailwind sie beim Bauen findet.
+ */
+function rasterAb(n: number): string {
+  if (n >= 5) return "@lg:grid-cols-6";
+  if (n === 4) return "@lg:grid-cols-4";
+  if (n === 3) return "@lg:grid-cols-3";
+  if (n === 2) return "@lg:grid-cols-2";
+  return "@lg:grid-cols-1";
+}
+
+/** Die Spannweite einer Kachel ab Tablet — nur beim Sechserraster fuer fuenf Werte noetig. */
+function spanAb(n: number, i: number): string {
+  if (n < 5) return "";
+  return i < 3 ? "@lg:col-span-2" : "@lg:col-span-3";
 }

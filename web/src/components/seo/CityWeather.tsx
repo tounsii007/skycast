@@ -366,6 +366,14 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       value: `${fmtNum(round(c.pressure), bcp)} hPa`,
       icon: <GaugeIcon className="size-3.5" aria-hidden="true" />,
     },
+    // Die Bewoelkung steht im Hero wie auf der Uebersicht (Wunsch des Betreibers, 21.09.2026),
+    // nicht mehr als eigene Zeile unter der Vorhersage.
+    {
+      key: "clouds",
+      label: t.facts.cloud,
+      value: Number.isFinite(c.cloudCover) ? fmtPercent(round(c.cloudCover), bcp) : "",
+      icon: <Cloud className="size-3.5" aria-hidden="true" />,
+    },
   ].filter((m) => m.value !== "");
   // Airport / airfield places get the ambient flying-aircraft hero animation.
   const isAirport = /flughafen|airport|a[ée]roport|aeropuerto|aeroporto|luchthaven|lufthavn|flygplats|airfield/i.test(city.name);
@@ -1379,29 +1387,6 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         />
       )}
 
-      {/* DER EINE WERT, den weder der Hero noch die Heute-Karte zeigt.
-
-          Hier standen bis eben drei: Bewoelkung, UV und Temperatur. Zwei davon sind seit der
-          Heute-Karte (§27) und dem Hero DOPPELT — das UV steht dort mit seinem Band, die
-          Temperatur gross im Hero. Eine Zeile, die zwei bereits gezeigte Werte wiederholt,
-          kostet nicht nur Platz: sie schob die Stundenleiste auf 785 px hinunter, und §24
-          nennt 700-900 px ausdruecklich als das, was ein Besucher NICHT scrollen soll, bevor
-          die Vorhersage beginnt.
-
-          Die Bewoelkung bleibt, weil sie sonst nirgends steht. Sie steht jetzt UNTER der
-          Vorhersage statt davor. */}
-      {/* KEIN `section aria-label` mehr. Als benannter Bereich hiess diese Zeile "Aktuelle
-          Bedingungen" und enthielt einen einzigen Wert — die Bewoelkung; alles andere, was
-          dieser Name versprach, steht seit dem Umbau im Hero und in der Heute-Karte. Ein
-          Bereich, dessen Name mehr ankuendigt als sein Inhalt haelt, ist in der Bereichsliste
-          eines Screenreaders eine falsche Faehrte. Eine Zeile mit einem Wert ist ein Absatz. */}
-      <div className="flex flex-wrap gap-x-5 gap-y-2 rounded-2xl glass px-4 py-3 text-sm">
-        <div className="flex items-center gap-2">
-          <Cloud className="size-4 shrink-0" style={{ color: METRIC.cloud }} aria-hidden="true" />
-          <span className="text-ink-dim">{t.facts.cloud}</span>
-          <span className="tnum font-semibold text-ink">{fmtPercent(round(c.cloudCover), bcp)}</span>
-        </div>
-      </div>
 
       {/* The page's lead paragraph. Still `data-speakable` and still the first prose after the
           H1 — it simply sits under the live numbers now instead of pushing them past the fold. */}
