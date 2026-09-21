@@ -153,6 +153,25 @@ describe("der Anbieter haelt sich an das Budget, nicht an die Zahl der Orte", ()
     expect(cands[0]?.distanceM, "die Enzyklopaedie bindet staerker als GPS").toBe(0);
   });
 
+  it("heisst der Ort wie sein Land, wird auch „<Ort> City“ gefragt", async () => {
+    // "Luxembourg" ist das LAND; die Stadt steht unter "Luxembourg City" (ebenso Djibouti,
+    // Kuwait, Panama). Ohne den dritten Titel bekam Luxemburg ein Haus in Differdange.
+    await loadBudget(10);
+    const urls: string[] = [];
+    globalThis.fetch = vi.fn(async (u: unknown) => {
+      urls.push(String(u));
+      return new Response(JSON.stringify({ query: { pages: [] } }), { status: 200, headers: { "content-type": "application/json" } });
+    }) as unknown as typeof fetch;
+    const { WikimediaProvider } = await import("./wikimedia");
+    await WikimediaProvider.search({ ...REQ, placeKey: "lu:luxembourg", name: "Luxembourg", country: "Luxembourg", countryCode: "LU", lat: 49.61, lon: 6.13 });
+    expect(decodeURIComponent(urls[0]).replace(/\+/g, " ")).toContain("Luxembourg City");
+
+    // Und NUR dann: "Marburg City" gibt es nicht und wird nicht gefragt.
+    urls.length = 0;
+    await WikimediaProvider.search(REQ);
+    expect(decodeURIComponent(urls[0]).replace(/\+/g, " ")).not.toContain("Marburg City");
+  });
+
   it("ein Artikel WEIT WEG liefert kein Leitbild", async () => {
     await loadBudget(10);
     const urls: string[] = [];

@@ -81,8 +81,14 @@ const LIMIT = 30;
 /** Breite, in der Commons das Vorschaubild rendert — dieselbe Ueberlegung wie bei Pexels. */
 const THUMB_W = 1880;
 
-/** Dateiendungen, die als Hero taugen. SVG, GIF, TIFF und Video fallen raus. */
-const OK_EXT = /\.(jpe?g|png|webp)$/i;
+/**
+ * Dateiendungen, die als Hero taugen. SVG, GIF, TIFF und Video fallen raus — und PNG. Ein Foto
+ * wird fast nie als PNG hochgeladen; auf Commons ist PNG die Endung der Karten, Grafiken und
+ * Bildschirmfotos. Gemessen am 21.09.2026 (Weltsonde, 444 Orte): Baise und Bijie bekamen
+ * "ChinaBaiseDebao.png", eine Lagekarte, Aden "Districts of Aden.png", Paramaribo eine
+ * Verwaltungsgrafik. Die Endung sagt es, bevor ein Titel es muss.
+ */
+const OK_EXT = /\.(jpe?g|webp)$/i;
 /**
  * Commons ist ein Medienarchiv, kein Bildarchiv: unter den georeferenzierten Dateien eines
  * Ortes stehen Wappen, Karten, Grundrisse, Diagramme und Portraits von Ortsvorstehern. Die
@@ -198,7 +204,15 @@ interface WikiSeite {
  * Leitbild — und die Suche geht ihren gewohnten Weg.
  */
 async function leitbildDatei(req: ImageRequest): Promise<{ datei: string; status: number }> {
-  const titel = [req.name, req.country ? `${req.name}, ${req.country}` : ""].filter(Boolean).join("|");
+  // DRITTER TITEL, wenn der Ort heisst wie sein Land. Der Artikel "Luxembourg" ist das LAND —
+  // seine Koordinate liegt im Landesinneren, mehr als 25 km von der Hauptstadt, und der Weg
+  // fiel zu Recht aus. Die Stadt steht unter "Luxembourg City"; ebenso Djibouti, Kuwait,
+  // Panama, Guatemala. Gemessen am 21.09.2026: Luxemburg bekam ohne diesen Titel ein
+  // Stadthaus in Differdange, einer anderen Stadt des Landes.
+  const gleichnamig = !!req.country && req.name.trim().toLowerCase() === req.country.trim().toLowerCase();
+  const titel = [req.name, req.country ? `${req.name}, ${req.country}` : "", gleichnamig ? `${req.name} City` : ""]
+    .filter(Boolean)
+    .join("|");
   const params = new URLSearchParams({
     action: "query",
     format: "json",

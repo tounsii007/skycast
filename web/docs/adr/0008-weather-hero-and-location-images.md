@@ -112,6 +112,22 @@ Bundesstaat, „Springfield" nach irgendwo. Der Artikel trägt Koordinaten; lieg
 25 km entfernt, wird der Weg gar nicht gegangen. Das Leitbild läuft danach durch dieselben
 Ausschlüsse wie jeder andere Kandidat — Format, Auflösung, Bildart, Herkunft.
 
+Heißt der Ort wie sein Land (Luxemburg, Dschibuti, Kuwait, Panama), wird zusätzlich
+`<Ort> City` gefragt — der Artikel „Luxembourg" ist das Land, seine Koordinate liegt zu weit weg.
+
+### Weltsonde (21.09.2026)
+
+Die Auswahl lief gegen **444 Orte**: alle 203 Hauptstädte (Wikidata) und 241 Städte über
+drei Millionen Einwohner. Ergebnis nach vier Korrekturrunden: 200 von 203 Hauptstädten und
+236 von 241 Großstädten mit Bild (Leitbild 52 %, Textsuche 39 %, Geosuche 4 %). Ohne Bild
+bleiben Orte, für die Commons nur Falsches hat (Ramallah, Ciudad de la Paz, Paramaribo, Qiqihar,
+Xiaogan, Dazhou, Guang'an, Cần Thơ) — dort
+ist der Wetterverlauf die richtige Antwort. Die Klassen, die die Sonde fand und die jetzt
+ausgeschlossen sind: Veranstaltungen, Notlager, Entwürfe, Aufnahmen aus dem All, Karten
+(auch als PNG — PNG ist ganz ausgeschlossen), Tiere, Gegenstände, Schriftstücke, Flugzeuge;
+Bahnhöfe und Schulen werden nur abgewertet. Szenenwörter zählen an Wortgrenzen („Imports"
+ist kein Hafen), der Pinyin-Trenner gehört zum Namen („Guang'an" ≠ „Fo Guang Shan").
+
 ### Qualität ist ein Veto, keine Abwertung
 
 Ein Kandidat wird über Seitenverhältnis, Auflösung, Titel und Entfernung **gewichtet

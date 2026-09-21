@@ -158,6 +158,36 @@ export const TITLE_VETO = [
   // "U S Coast Guard conducts subject matter exchange with Customs", Wellington
   // "World Wearable Art (WOW) Reception at Wellington".
   "reception", "ceremony", "conference", "summit", "delegation", "meeting", "exercise",
+  // Aus der Weltsonde vom 21.09.2026 (alle 203 Hauptstaedte), je Klasse ein gemessener Fall:
+  //   Ramallah       "WikiArabia 2016 Tech Meetup Ramallah"        — Veranstaltung
+  //   Port-au-Prince "Tent city in downtown Port-au-Prince 2010"   — Erdbeben-Notlager
+  //   San José (CR)  "Finalist … Government City Competition"      — ENTWURF, kein Foto
+  //   Bamako         "Timbuktu Manuscript"                         — Objekt, nicht der Ort
+  //   Ngerulmud      "ISS041-E-16053 - View of Earth"              — Aufnahme aus dem All
+  "meetup", "workshop", "hackathon",
+  "earthquake", "tsunami", "hurricane", "aftermath", "rubble", "disaster", "tent",
+  "competition", "finalist", "rendering", "render", "proposal", "visualization", "visualisation",
+  "manuscript", "manuscripts", "billboard", "billboards", "signage",
+  "earth", "satellite", "landsat",
+  // Zweite Runde derselben Sonde, die 241 Staedte ueber drei Millionen:
+  //   Handan/Bijie/Baise "Administrative Division Handan 2.png"   — Karte
+  //   New York           "New York City Area Municipalities.png"  — Karte
+  //   Fuzhou             "Sister City of Fuzhou, China"           — Schild einer Partnerstadt
+  //   Wuxi               "Consul General … on stage with officials" — Anlass
+  //   Buenos Aires       "Flight from Ushuaia to Buenos Aires …"  — ueber einem anderen Landesteil
+  "map", "maps", "locator", "administrative", "municipalities",
+  "sister", "consul", "officials", "ambassador", "flight",
+  //   Paramaribo "Red-faced spider monkey" — Tier; Guang'an "Cloth shoes by Pixian Shoe
+  //   Factory"; Wuxi "Donated Japanese Books at Wuxi Library" — Gegenstand
+  "monkey", "monkeys", "bird", "birds", "butterfly", "butterflies", "insect", "insects",
+  "spider", "lizard", "snake", "frog", "beetle", "moth",
+  "shoe", "shoes", "book", "books", "donation", "donations", "rotary",
+  //   Baise "Postgraduate admission letter …" — Schriftstueck; Linyi "The Fourth Hospital of
+  //   Linyi"; Yaren "VH-NLK touches down" — ein Flugzeug, nicht der Ort
+  "letter", "letters", "admission", "hospital",
+  "aircraft", "airplane", "aeroplane", "airliner", "landing", "takeoff",
+  //   Pretoria "Pretoria Zoo Avarium", Paramaribo "Paramaribo ZOo entrance"
+  "zoo", "aviary", "avarium",
   "accident", "crash", "wreck", "ruins", "damage", "destruction",
   // REPRODUKTIONEN. Commons ist auch ein Kunstarchiv: zu jeder groesseren Stadt liegen dort
   // Gemaelde, Stiche und Postkarten des 19. Jahrhunderts, und sie tragen den Ortsnamen im
@@ -198,6 +228,17 @@ export const TITLE_PENALTIES = [
   "dish",
   "interior",
   "indoor",
+  // Verkehrsbauten und Einrichtungen: kein falsches Motiv, aber selten das, was eine Stadt
+  // ausmacht. Aus der Weltsonde vom 21.09.2026: 14 chinesische Grossstaedte bekamen einen
+  // Bahnhof oder Bahnsteig, dazu Feuerwache, Post, Buchladen, Schule, Buslinie.
+  "railway",
+  "station",
+  "platform",
+  "bus ",
+  "school",
+  "post office",
+  "bookstore",
+  "altar",
 ] as const;
 
 /**

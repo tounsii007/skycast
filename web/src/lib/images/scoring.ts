@@ -45,7 +45,7 @@ export const MIN_QUALITY = 0.55;
  *     ununterscheidbar. Das verschiebt Bewertungen nach OBEN, also muessen frueher
  *     abgelehnte Orte neu geprueft werden.
  */
-export const SCORING_RULES_VERSION = 18;
+export const SCORING_RULES_VERSION = 19;
 
 /** Hero-Seitenverhaeltnis: von 16:9 bis etwa 2,4:1 ist ideal (§9). */
 const IDEAL_AR_MIN = 16 / 9; // 1.778
@@ -239,8 +239,14 @@ function hatOrtssignal(
     return nenntOrt(datei, place, aliases) && !nurAdressglied(datei, place, aliases);
   }
   if (nenntOrt(signalflaeche(c), place, aliases)) return true;
-  const t = fold(signalflaeche(c));
-  return !!t && SCENE_WORDS.some((w) => t.includes(fold(w)));
+  // An WORTGRENZEN. Als Teilzeichenkette traf "port" am 21.09.2026 "Imports - 192 of 449"
+  // — das wurde der Hero von Ciudad de la Paz. Die Mehrzahl zaehlt mit ("towers", "churches").
+  const t = ` ${fold(signalflaeche(c)).split(/[^a-z0-9]+/).filter(Boolean).join(" ")} `;
+  if (t.trim() === "") return false;
+  return SCENE_WORDS.some((w) => {
+    const f = fold(w);
+    return t.includes(` ${f} `) || t.includes(` ${f}s `) || t.includes(` ${f}es `);
+  });
 }
 
 /**
@@ -297,7 +303,13 @@ function signalflaeche(c: ImageCandidate): string {
 
 /** Kleinschreibung ohne Diakritika — "Zürich" und "Zurich" sollen sich treffen. */
 function fold(s: string): string {
-  return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  // Der Pinyin-Silbentrenner gehoert ZUM Wort: "Guang'an" ist ein Name, nicht "Guang" + "an".
+  // Getrennt traf der Namensteil "guang" am 21.09.2026 "Kaohsiung Fo Guang Shan" (ein Kloster
+  // in Taiwan), "huai" traf "Huai Nam Dang National Park, Thailand". Nur vor KLEINbuchstaben:
+  // die franzoesische Elision ("L'Aquila", "N'Djamena") bleibt getrennt.
+  return s
+    .replace(/(\p{L})['’ʼ](?=\p{Ll})/gu, "$1")
+    .toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 }
 
 /**

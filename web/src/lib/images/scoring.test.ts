@@ -409,6 +409,71 @@ describe("Ortssignal — die Geosuche braucht einen Grund (§9)", () => {
     expect(s.rejected.join()).toContain("kind-graphic");
   });
 
+  it("Weltsonde 21.09.2026: Veranstaltung, Notlager, Entwurf, Objekt, All — alles kein Ortsbild", () => {
+    const faelle: Array<[string, string]> = [
+      ["WikiArabia 2016 Tech Meetup Ramallah", "Ramallah"],
+      ["Tent city in downtown Port-au-Prince 2010-01-16", "Port-au-Prince"],
+      ["Finalist CIUAD GOBIERNO Government City Competition San Jose Costa Rica", "San Jose"],
+      ["Timbuktu Manuscript Bamako", "Bamako"],
+      ["ISS041-E-16053 - View of Earth Ngerulmud", "Ngerulmud"],
+    ];
+    for (const [titel, ort] of faelle) {
+      const s = scoreCandidate(cand({ provider: "wikimedia", title: titel, width: 4000, height: 2250, distanceM: 300 }), { place: ort });
+      expect(s.value, titel).toBe(0);
+      expect(s.rejected.join(), titel).toMatch(/kind-/);
+    }
+  });
+
+  it("Weltsonde, Grossstaedte: Karte, Partnerstadt-Schild, Anlass, Flug — kein Ortsbild", () => {
+    const faelle: Array<[string, string]> = [
+      ["Administrative Division Handan 2.png", "Handan"],
+      ["New York City Area Municipalities.png", "New York City"],
+      ["Sister City of Fuzhou, China 2770.jpg", "Fuzhou"],
+      ["Consul General Scott Walker on stage with other officials at Wuxi", "Wuxi"],
+      ["Flight from Ushuaia to Buenos Aires - over the beautiful Argentina", "Buenos Aires"],
+    ];
+    for (const [titel, ort] of faelle) {
+      const s = scoreCandidate(cand({ provider: "wikimedia", title: titel, width: 4000, height: 2250, distanceM: 300 }), { place: ort });
+      expect(s.value, titel).toBe(0);
+    }
+  });
+
+  it("ein Bahnhof ist kein falsches Motiv, aber schwaecher als die Stadtansicht", () => {
+    const bahnhof = scoreCandidate(cand({ provider: "wikimedia", title: "Qinzhou Railway Station", width: 4000, height: 2250, distanceM: 300 }), { place: "Qinzhou" });
+    const stadt = scoreCandidate(cand({ provider: "wikimedia", title: "Qinzhou city view", width: 4000, height: 2250, distanceM: 300 }), { place: "Qinzhou" });
+    expect(bahnhof.value).toBeGreaterThan(0);
+    expect(bahnhof.value).toBeLessThan(stadt.value);
+  });
+
+  it("Geosuche: ein Szenenwort zaehlt nur als WORT — „Imports“ ist kein Hafen", () => {
+    const imp = scoreCandidate(cand({ provider: "wikimedia", title: "Imports - 192 of 449", width: 4000, height: 2250, distanceM: 400 }), { place: "Ciudad de la Paz" });
+    expect(imp.rejected).toContain("no-place-signal");
+    const tuerme = scoreCandidate(cand({ provider: "wikimedia", title: "Twin towers at dusk", width: 4000, height: 2250, distanceM: 400 }), { place: "Ciudad de la Paz" });
+    expect(tuerme.rejected).not.toContain("no-place-signal");
+  });
+
+  it("Tier und Gegenstand sind kein Ortsbild", () => {
+    for (const [titel, ort] of [
+      ["Red-faced spider monkey (30683654493)", "Paramaribo"],
+      ["Section of Donated Japanese Books at Wuxi Library", "Wuxi"],
+      ["Postgraduate admission letter of Huang Wenxiu at Baise", "Baise"],
+      ["The Fourth Hospital of Linyi (Linyi Mental Hospital) 02", "Linyi"],
+    ]) {
+      const s = scoreCandidate(cand({ provider: "wikimedia", title: titel, width: 4000, height: 2250, distanceM: 300 }), { place: ort });
+      expect(s.value, titel).toBe(0);
+    }
+  });
+
+  it("der Pinyin-Trenner gehoert zum Namen: Guang'an ist nicht „Fo Guang Shan“", () => {
+    const fremd = scoreCandidate(cand({ provider: "wikimedia", title: "Kaohsiung Fo Guang Shan", width: 4000, height: 2250 }), { place: "Guang'an" });
+    expect(fremd.rejected).toContain("no-place-signal");
+    const eigen = scoreCandidate(cand({ provider: "wikimedia", title: "Guang'an skyline at night", width: 4000, height: 2250 }), { place: "Guang'an" });
+    expect(eigen.rejected).not.toContain("no-place-signal");
+    // Die franzoesische Elision bleibt getrennt: "Aquila" allein nennt L'Aquila weiter.
+    const aquila = scoreCandidate(cand({ provider: "wikimedia", title: "Aquila old town", width: 4000, height: 2250 }), { place: "L'Aquila" });
+    expect(aquila.rejected).not.toContain("no-place-signal");
+  });
+
   it("gilt NICHT fuer Pexels — dort steckt der Ort schon in der Anfrage", () => {
     const s = scoreCandidate(cand({ provider: "pexels", title: "aerial of rooftops", width: 3000, height: 1600 }), { place: "Cairo" });
     expect(s.rejected).not.toContain("no-place-signal");
