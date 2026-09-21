@@ -16,7 +16,7 @@ import "server-only";
  */
 import { curatedHero } from "./curated";
 import { getHeroImage, putHeroImage, putHeroMiss } from "./store";
-import { inBackoff } from "./budget";
+import { canAsk, inBackoff } from "./budget";
 import { PexelsProvider } from "./pexels";
 import { WikimediaProvider } from "./wikimedia";
 import { pickBest, SCORING_RULES_VERSION } from "./scoring";
@@ -151,6 +151,13 @@ async function scheduleLookup(req: ImageRequest): Promise<void> {
  * aufgefressen wird.
  */
 async function lookup(req: ImageRequest, placeKey: string): Promise<void> {
+  // Hat ueberhaupt EIN Anbieter fragen duerfen? Ohne diese Unterscheidung wird aus
+  // "das Budget ist alle" ein "fuer diesen Ort gibt es kein Bild" — und der Fehltreffer
+  // haelt MISS_TTL_S lang jede weitere Suche ab. Gemessen am 21.09.2026: Marburg hatte ein
+  // gutes Bild (die Lahn im Winter), die Regelstandserhoehung stiess eine Nachpruefung an,
+  // das Stundenbudget war von den Proben aufgebraucht — und die Uebersicht zeigte danach
+  // den Wetterverlauf statt des Fotos.
+  let gefragt = false;
   for (const provider of PROVIDERS) {
     if (!provider.available()) continue;
     // Rueckzug gilt je ANBIETER: liegt Pexels nach einem 429 still, darf Commons noch.
@@ -162,6 +169,7 @@ async function lookup(req: ImageRequest, placeKey: string): Promise<void> {
     // Ist das Budget erschoepft, antwortet der Anbieter mit einer leeren Liste — derselbe
     // Ausgang wie "nichts gefunden", nur ohne Anfrage.
     if (await inBackoff(provider.id)) continue;
+    if (await canAsk(provider.id)) gefragt = true;
 
     const candidates = await provider.search(req);
     const best = pickBest(candidates, { place: req.name });
@@ -192,7 +200,9 @@ async function lookup(req: ImageRequest, placeKey: string): Promise<void> {
     });
     return;
   }
-  await putHeroMiss(placeKey);
+  // Nur wenn wirklich gesucht wurde. Sonst bleibt der Ort "noch nie nachgesehen" und kommt
+  // beim naechsten Aufruf wieder dran — das ist der richtige Zustand, wenn niemand gefragt hat.
+  if (gefragt) await putHeroMiss(placeKey);
 }
 
 /** Nur fuer den Wartungslauf / Tests: dieselbe Aufloesung, aber mit Warten. */

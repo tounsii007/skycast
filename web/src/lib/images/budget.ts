@@ -97,6 +97,21 @@ export async function takeBudget(provider: ImageProviderId, now = Date.now()): P
   return true;
 }
 
+/**
+ * Duerfte dieser Anbieter jetzt UEBERHAUPT fragen? Lesend, verbraucht nichts.
+ *
+ * Der Unterschied zu `takeBudget` ist der Grund, warum es diese Funktion gibt: der Aufrufer
+ * muss unterscheiden koennen zwischen "gesucht und nichts gefunden" und "gar nicht erst
+ * gefragt". Nur das erste darf als Fehltreffer abgelegt werden — siehe resolver.ts.
+ */
+export async function canAsk(provider: ImageProviderId, now = Date.now()): Promise<boolean> {
+  if (HOURLY_BUDGET <= 0) return false;
+  if (await inBackoff(provider, now)) return false;
+  const key = BUDGET_KEY(provider, hourSlot(now));
+  const used = (await cacheGet<number>(key)) ?? localCount.get(key) ?? 0;
+  return used < HOURLY_BUDGET;
+}
+
 /** TEST ONLY: den prozesslokalen Zaehler leeren. */
 export function __clearLocalBudget(): void {
   localCount.clear();

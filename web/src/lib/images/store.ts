@@ -157,6 +157,20 @@ export async function putHeroImage(image: LocationHeroImage): Promise<void> {
 
 /** Merken, dass fuer diesen Ort nichts Brauchbares gefunden wurde. */
 export async function putHeroMiss(placeKey: string): Promise<void> {
+  // EIN VORHANDENES BILD WIRD NIE DURCH EINEN FEHLTREFFER ERSETZT.
+  //
+  // Der Fehltreffer entsteht auch bei einer NACHPRUEFUNG (Regelstand erhoeht), und eine
+  // Nachpruefung kann aus Gruenden leer ausgehen, die mit dem Ort nichts zu tun haben:
+  // Budget alle, Anbieter im Rueckzug, Netz weg. Ein Bild, das gestern gut war, ist heute
+  // nicht schlechter, nur weil niemand nachsehen konnte — und der Fehltreffer haelt
+  // MISS_TTL_S lang jede weitere Suche ab, macht sich also selbst dauerhaft.
+  //
+  // Der Aufrufer prueft das ebenfalls (resolver.ts: `gefragt`); hier steht die zweite,
+  // datennaehere Haelfte derselben Regel, weil `putHeroMiss` auch von anderen Wegen
+  // erreichbar ist.
+  const vorhanden = await getHeroImage(placeKey);
+  if (vorhanden.image) return;
+
   const entry: Entry = { image: null };
   l1Set(placeKey, entry, MISS_TTL_S);
   await cacheSet(KEY(placeKey), entry, MISS_TTL_S);
