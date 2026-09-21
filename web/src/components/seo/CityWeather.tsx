@@ -265,6 +265,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const heroImage = await resolveLocationHero({
     placeKey: `${city.countryCode.toLowerCase()}:${citySlug(city)}`,
     name: city.name,
+    // Die lokalisierte Schreibweise als ALIAS — nicht als Suchbegriff (die bleiben englisch),
+    // sondern fuer die Ortssignal-Pruefung: eine Commons-Datei heisst oft "Skyline von
+    // Nürnberg.jpg" oder "兵庫県" statt mit dem englischen Namen.
+    nameAliases: cityLoc && cityLoc !== city.name ? [cityLoc] : undefined,
     country,
     countryCode: city.countryCode,
     region: city.regionName,

@@ -225,6 +225,17 @@ describe("Ortssignal — die Geosuche braucht einen Grund (§9)", () => {
     ).not.toContain("no-place-signal");
   });
 
+  it("nimmt eine ANDERE SCHREIBWEISE des Ortes als Signal an", () => {
+    // Commons-Dateien heissen oft in der Landessprache. "Skyline von Nuernberg.jpg" traegt den
+    // englischen Namen nicht und wurde deshalb verworfen — ein gutes Bild, weggeworfen an
+    // einer Schreibweise. Der Endonym kommt als Alias herein, nicht als Suchbegriff.
+    const c = cand({ provider: "wikimedia", title: "Skyline von Nürnberg", width: 3000, height: 1600 });
+    expect(scoreCandidate(c, { place: "Nuremberg" }).rejected).toContain("no-place-signal");
+    expect(
+      scoreCandidate(c, { place: "Nuremberg", aliases: ["Nürnberg"] }).rejected,
+    ).not.toContain("no-place-signal");
+  });
+
   it("gilt NICHT fuer Pexels — dort steckt der Ort schon in der Anfrage", () => {
     const s = scoreCandidate(cand({ provider: "pexels", title: "aerial of rooftops", width: 3000, height: 1600 }), { place: "Cairo" });
     expect(s.rejected).not.toContain("no-place-signal");

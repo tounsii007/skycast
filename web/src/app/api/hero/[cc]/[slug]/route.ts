@@ -14,6 +14,7 @@
 // Quellenangabe nennt Fotograf und Dienst, denn die MUSS sichtbar sein (§10); das ist ein
 // Name und ein Link, keine Anfrage an einen Dritten.
 import { withApiCounter } from "@/lib/api-stats";
+import { countryName } from "@/lib/seo/country";
 import { resolveLocationHero } from "@/lib/images/resolver";
 import type { PlaceHint } from "@/lib/images/types";
 
@@ -28,6 +29,15 @@ import type { PlaceHint } from "@/lib/images/types";
 const CACHE = "public, max-age=60, s-maxage=300, stale-while-revalidate=3600";
 
 const HINTS = new Set<PlaceHint>(["beach", "coast", "mountain", "ski", "island", "desert", "lake"]);
+
+/** "sankt-poelten" → "Sankt Poelten". Der Slug ist die sprachunabhaengige Form des Namens. */
+function ausSlug(slug: string): string {
+  return slug
+    .split("-")
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
 
 function clean(raw: string | null, max: number): string {
   return (raw ?? "").trim().slice(0, max);
@@ -62,10 +72,33 @@ async function __GET(req: Request, ctx: { params: Promise<{ cc: string; slug: st
   }
 
   const hintRaw = clean(url.searchParams.get("hint"), 12) as PlaceHint;
+
+  // ORT UND LAND KOMMEN AUS DEM PFAD, nicht aus der Anfrage — und das ist der Punkt.
+  //
+  // Der Aufrufer ist die Uebersicht, und die kennt ihren Ort so, wie der Geokode ihn in der
+  // SPRACHE DES BESUCHERS geliefert hat: `/api/geocode?q=nurnberg&lang=de` antwortet mit
+  // "Nürnberg" und "Deutschland". Damit ging die Commons-Suche als "Nürnberg Deutschland
+  // skyline" hinaus statt als "Nuremberg Germany skyline" — gegen die ausdrueckliche Absicht
+  // aus queries.ts, dass die Begriffe in JEDER Sprachfassung englisch sind.
+  //
+  // Schlimmer als die Begriffe ist die FOLGE: das Ergebnis liegt unter dem Ortsschluessel,
+  // also entscheidet der ERSTE Besucher mit seiner Sprache, welches Foto alle anderen sehen.
+  // Zwei Besucher, zwei Sprachen, ein Ort — und das Bild haengt davon ab, wer zuerst kam.
+  //
+  // Der Pfad traegt beides sprachunabhaengig: `<cc>/<slug>` ist genau die Form, die auch die
+  // Ortsseite fuehrt. Was der Aufrufer schickt, wird zur ALIAS-Schreibweise: sie geht nicht in
+  // die Suchbegriffe, aber in die Ortssignal-Pruefung, damit "Skyline von Nürnberg.jpg" nicht
+  // an der Schreibweise scheitert.
+  const gesendeterName = clean(url.searchParams.get("name"), 120);
+  const gesendetesLand = clean(url.searchParams.get("country"), 80);
+  const kanonischerName = ausSlug(b);
+  const kanonischesLand = countryName(a.toUpperCase());
+
   const hero = await resolveLocationHero({
     placeKey: `${a}:${b}`,
-    name: clean(url.searchParams.get("name"), 120) || b,
-    country: clean(url.searchParams.get("country"), 80),
+    name: kanonischerName || gesendeterName || b,
+    nameAliases: gesendeterName && gesendeterName !== kanonischerName ? [gesendeterName] : undefined,
+    country: kanonischesLand || gesendetesLand,
     countryCode: a.toUpperCase(),
     region: clean(url.searchParams.get("region"), 80) || undefined,
     lat,

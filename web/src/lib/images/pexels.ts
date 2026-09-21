@@ -17,7 +17,7 @@ import "server-only";
 import { noteFailure, takeBudget } from "./budget";
 import type { ImageCandidate, ImageProviderId, LocationImageProvider, ImageRequest } from "./types";
 import { searchQueries } from "./queries";
-import { pickBest } from "./scoring";
+import { contextOf, pickBest } from "./scoring";
 
 const API = "https://api.pexels.com/v1/search";
 const TIMEOUT_MS = 6000;
@@ -151,7 +151,7 @@ export const PexelsProvider: LocationImageProvider = {
         all.push({ ...c, queryUsed: q });
       }
       // Genug: ein Treffer ueber der Schwelle beendet die Suche.
-      if (pickBest(all, { place: req.name })) break;
+      if (pickBest(all, contextOf(req))) break;
     }
     return all;
   },

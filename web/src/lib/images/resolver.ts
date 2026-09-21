@@ -19,7 +19,7 @@ import { getHeroImage, putHeroImage, putHeroMiss } from "./store";
 import { canAsk, inBackoff } from "./budget";
 import { PexelsProvider } from "./pexels";
 import { WikimediaProvider } from "./wikimedia";
-import { pickBest, SCORING_RULES_VERSION } from "./scoring";
+import { contextOf, pickBest, SCORING_RULES_VERSION } from "./scoring";
 import { HERO_SIZES, heroSrcSet, nearestWidth } from "./variants";
 import type {
   HeroResolution,
@@ -172,7 +172,7 @@ async function lookup(req: ImageRequest, placeKey: string): Promise<void> {
     if (await canAsk(provider.id)) gefragt = true;
 
     const candidates = await provider.search(req);
-    const best = pickBest(candidates, { place: req.name });
+    const best = pickBest(candidates, contextOf(req));
     if (!best) continue;
 
     const { candidate, score } = best;

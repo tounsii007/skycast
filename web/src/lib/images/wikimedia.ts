@@ -33,7 +33,7 @@ import "server-only";
  */
 import { noteFailure, takeBudget } from "./budget";
 import type { ImageCandidate, ImageProviderId, ImageRequest, LocationImageProvider } from "./types";
-import { pickBest } from "./scoring";
+import { contextOf, pickBest } from "./scoring";
 import { searchQueries } from "./queries";
 
 const API = "https://commons.wikimedia.org/w/api.php";
@@ -258,7 +258,7 @@ export const WikimediaProvider: LocationImageProvider = {
   async search(req: ImageRequest): Promise<ImageCandidate[]> {
     const seen = new Set<string>();
     const all: ImageCandidate[] = [];
-    const ctx = { place: req.name };
+    const ctx = contextOf(req);
 
     /** Ein Abruf, wenn das Budget ihn hergibt. `false` heisst: aufhoeren. */
     const versuch = async (

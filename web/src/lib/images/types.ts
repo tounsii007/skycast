@@ -122,6 +122,15 @@ export interface ImageRequest {
   placeKey: PlaceKey;
   /** Ortsname in der QUELLSPRACHE der Anbieter, also Englisch/lateinisch. */
   name: string;
+  /**
+   * WEITERE Schreibweisen desselben Ortes — der Endonym, die lokalisierte Form.
+   *
+   * Sie gehen NICHT in die Suchbegriffe (die bleiben englisch, siehe queries.ts), sondern nur
+   * in die Ortssignal-Pruefung: eine Commons-Datei heisst oft "Skyline von Nürnberg.jpg", und
+   * die wurde verworfen, weil der Titel den englischen Namen nicht traegt — ein gutes Bild,
+   * weggeworfen an einer Schreibweise.
+   */
+  nameAliases?: string[];
   /** Englischer Landesname ("Germany") — Pexels indexiert englisch. */
   country: string;
   countryCode: string;

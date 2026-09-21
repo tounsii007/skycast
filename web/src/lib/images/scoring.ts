@@ -44,7 +44,7 @@ export const MIN_QUALITY = 0.55;
  *     ununterscheidbar. Das verschiebt Bewertungen nach OBEN, also muessen frueher
  *     abgelehnte Orte neu geprueft werden.
  */
-export const SCORING_RULES_VERSION = 7;
+export const SCORING_RULES_VERSION = 8;
 
 /** Hero-Seitenverhaeltnis: von 16:9 bis etwa 2,4:1 ist ideal (§9). */
 const IDEAL_AR_MIN = 16 / 9; // 1.778
@@ -107,12 +107,18 @@ function clamp01(n: number): number {
  * dessen Datei GPS-Daten trägt — und der ist genauso zu Recht gebunden. Liegt er zu weit weg,
  * fängt ihn ohnehin die Entfernungsregel darunter.
  */
-function hatOrtssignal(title: string, place: string | undefined, ortsgebunden: boolean): boolean {
+function hatOrtssignal(
+  title: string,
+  place: string | undefined,
+  ortsgebunden: boolean,
+  aliases: readonly string[] = [],
+): boolean {
   const t = fold(title);
   if (!t) return false;
-  if (place) {
+  for (const name of [place, ...aliases]) {
+    if (!name) continue;
     // Nur Namensteile ab vier Zeichen: "Bad", "Sankt", "Le" treffen sonst beliebig.
-    for (const teil of fold(place).split(/[^a-z0-9]+/)) {
+    for (const teil of fold(name).split(/[^a-z0-9]+/)) {
       if (teil.length >= 4 && t.includes(teil)) return true;
     }
   }
@@ -180,6 +186,13 @@ function fold(s: string): string {
 export interface ScoreContext {
   /** Der Ortsname, lateinisch — fuer die Ortssignal-Pruefung. */
   place?: string;
+  /** Weitere Schreibweisen desselben Ortes (Endonym, lokalisierte Form). */
+  aliases?: string[];
+}
+
+/** Der Bewertungszusammenhang eines Ortes — damit Anbieter und Resolver denselben benutzen. */
+export function contextOf(req: { name: string; nameAliases?: string[] }): ScoreContext {
+  return { place: req.name, aliases: req.nameAliases };
 }
 
 /**
@@ -224,7 +237,10 @@ export function scoreCandidate(c: ImageCandidate, ctx: ScoreContext = {}): Score
    * Bei Pexels gilt sie NICHT: dort wurde bereits nach "<Ort> <Land> <Bildart>" gesucht, der
    * Ortsbezug steckt also schon in der Anfrage.
    */
-  if (c.provider === "wikimedia" && !hatOrtssignal(signalflaeche(c), ctx.place, Number.isFinite(c.distanceM))) {
+  if (
+    c.provider === "wikimedia" &&
+    !hatOrtssignal(signalflaeche(c), ctx.place, Number.isFinite(c.distanceM), ctx.aliases ?? [])
+  ) {
     rejected.push("no-place-signal");
   }
   // Der Titel sagt, was das Bild IST — und es ist kein Ortsfoto. Siehe TITLE_VETO: eine
