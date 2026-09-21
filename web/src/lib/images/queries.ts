@@ -56,11 +56,23 @@ function descriptors(req: ImageRequest): string[] {
   // ueber "old town"/"town" gesucht wird, liefert weiterhin Ortsbilder; eine Millionenstadt,
   // die ueber "village" gesucht wird, liefert etwas voellig anderes.
   //
-  // Die Reihenfolge ist eine andere als im Zweig darueber, und auch das ist gemessen: mit
-  // "old town" zuerst antwortete Commons fuer Kairo mit Buchillustrationen von 1899 bis 1914
-  // — die Altstadt ist genau das, was das 19. Jahrhundert gezeichnet hat. "city" zuerst
-  // fuehrt zur heutigen Stadt und bleibt fuer eine Kleinstadt brauchbar.
-  if (pop <= 0) return ["city", "cityscape", "old town", "town"];
+  // Die Reihenfolge ist eine andere als im Zweig darueber, und sie ist zweimal gemessen.
+  //
+  // Zuerst: mit "old town" vorn antwortete Commons fuer Kairo mit Buchillustrationen von 1899
+  // bis 1914 — die Altstadt ist genau das, was das 19. Jahrhundert gezeichnet hat.
+  //
+  // Dann, am 21.09.2026 ueber sechs Orte ohne Einwohnerzahl: "city" ist als Suchwort zu weit.
+  // Es traf alles, was in der Stadt liegt, und lieferte Buchstaende am Quai (Paris), das
+  // Rathaus (Bangkok) und ein Skateboard-Foto (Mexiko-Stadt). "cityscape" benennt die
+  // ANSICHT statt des Ortes:
+  //
+  //   Paris     0,82 Bouquinistes        →  0,93 "Paris cityscape at dusk"
+  //   Bangkok   0,84 Bangkok City Hall   →  0,88 "Bangkok Cityscape"
+  //   Oberhof   0,61 Schneekopf-Blick    →  0,88 "Christuskirche Oberhof" (ueber die Geosuche)
+  //
+  // Fuer einen kleinen Ort findet "cityscape" nichts — und das ist kein Verlust, sondern der
+  // kuerzeste Weg zur Geosuche, die fuer ihn ohnehin die richtige Quelle ist (§11).
+  if (pop <= 0) return ["cityscape", "skyline", "old town", "city"];
   return ["village", "town", "landscape", "countryside"];
 }
 
