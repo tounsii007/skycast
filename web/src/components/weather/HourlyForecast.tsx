@@ -138,7 +138,7 @@ export function HourlyForecast({ label, hours, moreHref, moreLabel, headerExtra,
           // 58 px unter 360: vier Kacheln zu 58 mit drei Luecken sind 244 und passen in 248.
           // Die Beschriftung traegt das — "10 Uhr" braucht bei 12 px Schrift rund 42.
           const klasse =
-            "flex min-w-[58px] max-[359px]:px-1.5 shrink-0 snap-start flex-col items-center gap-1.5 rounded-2xl px-2 py-2.5 transition sm:min-w-[64px] min-[360px]:min-w-[64px]";
+            "flex min-w-[58px] shrink-0 snap-start flex-col items-center gap-1.5 rounded-2xl px-2 py-2.5 transition max-[359px]:px-1.5 min-[360px]:min-w-[64px]";
           const aktiv = h.active
             ? " bg-brand/15 ring-1 ring-brand/40"
             : " ring-1 ring-transparent";

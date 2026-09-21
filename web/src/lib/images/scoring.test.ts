@@ -197,6 +197,34 @@ describe("Ortssignal — die Geosuche braucht einen Grund (§9)", () => {
     expect(s.rejected).toContain("no-place-signal");
   });
 
+  it("ein SZENENWORT allein reicht NUR bei einem ortsgebundenen Treffer", () => {
+    // Der Fund aus dem Produktionsbau (21.09.2026): Nuernberg bekam als Hero
+    // "Silent sunset over lake Champlain.jpg" — einen Sonnenuntergang in Vermont. Die
+    // Volltextsuche von Commons durchsucht auch Beschreibung und Kategorien, kann also alles
+    // zurueckgeben; "sunset" und "lake" sind beide Szenenwoerter, und damit galt das Bild als
+    // ortsgebunden. Ohne gemessene Entfernung bindet aber nichts.
+    const ohneKoordinate = cand({
+      provider: "wikimedia",
+      title: "Silent sunset over lake Champlain",
+      width: 3000,
+      height: 1600,
+    });
+    expect(scoreCandidate(ohneKoordinate, { place: "Nuremberg" }).rejected).toContain("no-place-signal");
+
+    // Derselbe Titel MIT Entfernung bleibt gueltig: die Koordinate bindet ihn.
+    expect(
+      scoreCandidate({ ...ohneKoordinate, distanceM: 400 }, { place: "Nuremberg" }).rejected,
+    ).not.toContain("no-place-signal");
+
+    // Und der ORTSNAME traegt auch ohne Koordinate.
+    expect(
+      scoreCandidate(
+        cand({ provider: "wikimedia", title: "Nuremberg castle in the evening", width: 3000, height: 1600 }),
+        { place: "Nuremberg" },
+      ).rejected,
+    ).not.toContain("no-place-signal");
+  });
+
   it("gilt NICHT fuer Pexels — dort steckt der Ort schon in der Anfrage", () => {
     const s = scoreCandidate(cand({ provider: "pexels", title: "aerial of rooftops", width: 3000, height: 1600 }), { place: "Cairo" });
     expect(s.rejected).not.toContain("no-place-signal");

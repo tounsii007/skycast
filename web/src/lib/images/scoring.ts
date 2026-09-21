@@ -44,7 +44,7 @@ export const MIN_QUALITY = 0.55;
  *     ununterscheidbar. Das verschiebt Bewertungen nach OBEN, also muessen frueher
  *     abgelehnte Orte neu geprueft werden.
  */
-export const SCORING_RULES_VERSION = 6;
+export const SCORING_RULES_VERSION = 7;
 
 /** Hero-Seitenverhaeltnis: von 16:9 bis etwa 2,4:1 ist ideal (§9). */
 const IDEAL_AR_MIN = 16 / 9; // 1.778
@@ -89,10 +89,25 @@ function clamp01(n: number): number {
 /**
  * Traegt der Titel ein Signal, das ihn an EINEN ORT bindet?
  *
- * Entweder der Ortsname selbst (diakritikafrei verglichen, damit "Zürich" auch "Zurich"
- * trifft) oder ein Wort aus SCENE_WORDS. Ohne beides wissen wir nicht, was auf dem Bild ist.
+ * Der Ortsname selbst zählt immer (diakritikafrei verglichen, damit "Zürich" auch "Zurich"
+ * trifft). Ein blosses SZENENWORT zaehlt nur bei einem Treffer aus der GEOSUCHE.
+ *
+ * Der Unterschied ist gemessen, und zwar am Produktionsbau (21.09.2026): Nürnberg bekam als
+ * Hero "Silent sunset over lake Champlain.jpg" — einen Sonnenuntergang in Vermont, 6.000 km
+ * entfernt. Die Volltextsuche von Commons durchsucht auch Beschreibung und Kategorien, kann
+ * also alles zurückgeben; "sunset" und "lake" sind beide Szenenwörter, und damit galt das
+ * Bild als ortsgebunden.
+ *
+ * Die Szenenwort-Regel stammt aus der Zeit, als die Geosuche der EINZIGE Commons-Weg war.
+ * Dort traegt sie: die KOORDINATE bindet das Bild an den Ort, das Szenenwort sagt nur, dass es
+ * eine Ansicht ist und kein Wappen. In der Textsuche bindet nichts — dort muss der Name fallen.
+ *
+ * Geprüft wird deshalb nicht der Suchweg, sondern die BINDUNG selbst: hat der Kandidat eine
+ * gemessene Entfernung? Das trifft jeden Geosuche-Treffer und zusätzlich jeden Textsuche-Treffer,
+ * dessen Datei GPS-Daten trägt — und der ist genauso zu Recht gebunden. Liegt er zu weit weg,
+ * fängt ihn ohnehin die Entfernungsregel darunter.
  */
-function hatOrtssignal(title: string, place: string | undefined): boolean {
+function hatOrtssignal(title: string, place: string | undefined, ortsgebunden: boolean): boolean {
   const t = fold(title);
   if (!t) return false;
   if (place) {
@@ -101,7 +116,7 @@ function hatOrtssignal(title: string, place: string | undefined): boolean {
       if (teil.length >= 4 && t.includes(teil)) return true;
     }
   }
-  return SCENE_WORDS.some((w) => t.includes(fold(w)));
+  return ortsgebunden && SCENE_WORDS.some((w) => t.includes(fold(w)));
 }
 
 /**
@@ -209,7 +224,7 @@ export function scoreCandidate(c: ImageCandidate, ctx: ScoreContext = {}): Score
    * Bei Pexels gilt sie NICHT: dort wurde bereits nach "<Ort> <Land> <Bildart>" gesucht, der
    * Ortsbezug steckt also schon in der Anfrage.
    */
-  if (c.provider === "wikimedia" && !hatOrtssignal(signalflaeche(c), ctx.place)) {
+  if (c.provider === "wikimedia" && !hatOrtssignal(signalflaeche(c), ctx.place, Number.isFinite(c.distanceM))) {
     rejected.push("no-place-signal");
   }
   // Der Titel sagt, was das Bild IST — und es ist kein Ortsfoto. Siehe TITLE_VETO: eine

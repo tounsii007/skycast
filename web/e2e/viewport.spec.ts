@@ -32,6 +32,41 @@ const SEITEN = [
   { name: "Ortsseite", url: "/weather/germany/berlin" },
 ] as const;
 
+/**
+ * §26: „4–6 Stunden gleichzeitig sichtbar" auf dem Telefon.
+ *
+ * Die Zahl war bei 320 px drei, und der Grund stand als SCHÄTZUNG im Quelltext: der Leiste
+ * blieben angeblich „rund 290" Pixel, tatsächlich sind es 248 — die Schätzung hatte den
+ * Kartenrand (`p-5`) vergessen. Eine Zahl, die niemand nachmisst, hält sich lange; deshalb
+ * misst sie jetzt ein Test.
+ */
+test.describe("genug Stunden auf einen Blick", () => {
+  for (const breite of BREITEN) {
+    for (const seite of SEITEN) {
+      test(`${seite.name} zeigt bei ${breite} px mindestens vier Stunden`, async ({ page }) => {
+        await page.setViewportSize({ width: breite, height: 780 });
+        await seedApp(page);
+        await mockWeatherApis(page);
+        await page.goto(seite.url);
+        await page.waitForSelector("#main-content");
+
+        const strip = page.locator("[class*='snap-x']").first();
+        await strip.waitFor({ state: "visible", timeout: 20_000 });
+
+        const sichtbar = await strip.evaluate((el) => {
+          const c = el.getBoundingClientRect();
+          return [...el.children].filter((k) => {
+            const b = k.getBoundingClientRect();
+            return b.left >= c.left - 0.5 && b.right <= c.right + 0.5;
+          }).length;
+        });
+
+        expect(sichtbar, `${seite.url} bei ${breite} px: nur ${sichtbar} Stunden sichtbar`).toBeGreaterThanOrEqual(4);
+      });
+    }
+  }
+});
+
 test.describe("kein waagerechtes Rollen auf schmalen Geräten", () => {
   for (const breite of BREITEN) {
     for (const seite of SEITEN) {

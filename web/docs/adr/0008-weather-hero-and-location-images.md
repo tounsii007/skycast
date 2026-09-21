@@ -162,5 +162,17 @@ hat gewarnt", und wer beides gleich färbt, entwertet das erste.
   fehlende Einwohnerzahl landet in der MITTE, nicht unten. Der Fall ist nicht exotisch:
   fällt der Ortsspeicher aus, antwortet der Geokode-Rückfall mit einem Stumpf, dessen
   Einwohnerzahl 0 ist — und dann suchte die Seite jeder Stadt nach einem Dorf.
+- **Die Tagesliste ist absichtlich NICHT zusammengelegt.** Hero, Stundenleiste,
+  Heute-Karte, Warnbanner und Niederschlagsmodul sind gemeinsame Bauteile (§43); die
+  16-Tage-Liste ist es nicht. `TenDay` (Übersicht) ist ein Client-Bauteil, das drei Tage
+  aus dem Kontext liest und beim Aufklappen mit framer-motion arbeitet;
+  `CityForecastDays` (Ortsseite) rendert serverseitig, crawlbar, beliebig viele Tage, mit
+  einer eigenen Stundentafel je Tag. Beide sind 251 Zeilen und teilen die Form, nicht das
+  Verhalten. Die Zusammenlegung der STUNDENleiste hat gezeigt, was das kostet: das
+  fehlende `overflow-hidden` der alten Karte machte die Startseite auf dem Telefon
+  1.670 px breit, und gefunden wurde das erst im Vergleich mit der Live-Seite. Denselben
+  Einsatz fuer die weniger prominente Tagesliste zu wiederholen, ist die schlechtere
+  Wette — die Entscheidung steht hier, damit sie eine Entscheidung bleibt und kein
+  Versehen wird.
 - Die Quellenangabe ist Pflicht, nicht Zierde. Sie steht leise am unteren Rand des
   Hero, mit zwei Links — Fotograf und Dienst —, und darf nicht entfernt werden.
