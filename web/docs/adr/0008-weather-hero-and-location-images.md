@@ -73,6 +73,23 @@ unbekannt — bei 200 Anfragen je Stunde über einen Monat Arbeit.
 einer bildlosen Ortsseite erneut an, und das Kontingent gehört dauerhaft den Orten,
 für die es ohnehin kein Bild gibt — der Mehrheit.
 
+**Aber nur nach einer echten Suche.** Ein Fehltreffer entsteht auch bei einer
+Nachprüfung, und die kann aus Gründen leer ausgehen, die mit dem Ort nichts zu tun
+haben: Budget alle, Anbieter im Rückzug, Netz weg. Weil der Fehltreffer jede weitere
+Suche für `MISS_TTL_S` abhält, macht er sich in diesem Fall selbst haltbar — gemessen
+am 21.09.2026 an Marburg, dessen gutes Bild dabei verschwand. Zwei Hälften halten das
+auseinander: `lookup` merkt sich über `canAsk` (lesend, verbraucht nichts), ob
+überhaupt ein Anbieter fragen durfte, und `putHeroMiss` ersetzt nie ein vorhandenes
+Bild.
+
+### Das Budget zählt Anfragen, nicht Orte
+
+Genommen wird es dort, wo die Anfrage entsteht — in den Anbietern, je Abruf. Der
+Resolver prüft nur noch den Rückzug. Eine Einheit je ORT war eine Fehlmessung: beide
+Anbieter stellen mehrere Abrufe je Auflösung (bis zu drei Suchbegriffe, bis zu drei
+Radien), sodass ein Budget von 60 bis zu 180 Anfragen gegen ein Kontingent von 200 je
+Stunde zuließ. Der Zähler hieß „Anfragen" und zählte etwas anderes.
+
 ### Der Browser sieht keinen Dritten
 
 Bilder laufen über `/api/photo/<cc>/<slug>`, den eigenen Proxy. Die Adresse trägt den
@@ -89,6 +106,11 @@ geschenkt, die nur die Geosuche verdienen kann.
 
 Zwei harte Regeln stehen davor:
 
+- Commons wird zuerst über den **Text** gefragt (`<Ort> <Land> skyline`), erst danach
+  über die Koordinaten. Für eine Metropole ist die Geosuche die schwache Quelle —
+  dieselbe Datenbank antwortet auf „Cairo Egypt skyline" mit 4000 px breiten
+  Stadtansichten. Die Geosuche bleibt der Weg für die kleinen Orte (§11), für die kein
+  Stockdienst etwas hat.
 - Ein Treffer aus der Commons-**Geosuche** muss den Ortsnamen oder ein Szenenwort im
   Titel tragen. Die Geosuche liefert alles, was in der Nähe hochgeladen wurde, und
   Commons ist ein Medienarchiv.
@@ -96,8 +118,21 @@ Zwei harte Regeln stehen davor:
   Veto. Format und Auflösung wiegen zusammen mehr als der Titel je kann; eine
   Abwertung reichte nicht.
 
-Beide Regeln haben einen gemessenen Anlass: der Hero von Kairo war am 21.09.2026 eine
-Ablaufgrafik zum Verfassungsreferendum, technisch einwandfrei.
+- Geprüft wird die Beschreibung **und der Dateiname**. Die Beschreibung steht in der
+  Sprache dessen, der sie geschrieben hat, und eine Sperrliste kann nicht in 300
+  Sprachen geführt werden; der Dateiname ist knapper, meist englisch und trägt die
+  Jahreszahl. Dazu ist jede Jahreszahl vor 1970 ein Veto: ein Bild von 1880 zeigt nicht
+  das Wetter von heute — ob es ein Gemälde ist oder eine echte Aufnahme, macht für einen
+  Wetter-Hero keinen Unterschied. NICHT im Veto: `statue`, `sculpture`, `portrait`. Die
+  Freiheitsstatue ist das beste Bild, das New York hat.
+
+Alle Regeln haben einen gemessenen Anlass, und sie sind in dieser Reihenfolge
+entstanden — jede Korrektur deckte die nächste auf. Der Hero von Kairo war am
+21.09.2026 nacheinander: eine Ablaufgrafik zum Verfassungsreferendum, ein Foto einer
+Versammlung auf dem Tahrir-Platz, ein Ölbild von 1880 (Beschreibung niederländisch,
+also an jeder englischen Liste vorbei), Garbage City (weil die Hero-Route keine
+Einwohnerzahl kannte und `?? 0` daraus ein Dorf machte) und schließlich „View of Cairo
+from Azhar Park".
 
 Damit eine spätere Verschärfung die bereits aufgelösten Orte erreicht, trägt jeder
 Eintrag eine **Regelversion**. Ein Eintrag aus einer älteren Fassung wird weiter
@@ -123,5 +158,9 @@ hat gewarnt", und wer beides gleich färbt, entwertet das erste.
   eine schwache Quelle. Für die wichtigsten Orte ist die **kuratierte Tabelle** die
   vorgesehene Antwort (`lib/images/curated.ts`), und sie ist absichtlich leer
   ausgeliefert: ein erfundener Eintrag wäre eine erfundene Quellenangabe.
+- **Unbekannt ist nicht null.** Die Suchbegriffe hängen an der Ortsgröße, und eine
+  fehlende Einwohnerzahl landet in der MITTE, nicht unten. Der Fall ist nicht exotisch:
+  fällt der Ortsspeicher aus, antwortet der Geokode-Rückfall mit einem Stumpf, dessen
+  Einwohnerzahl 0 ist — und dann suchte die Seite jeder Stadt nach einem Dorf.
 - Die Quellenangabe ist Pflicht, nicht Zierde. Sie steht leise am unteren Rand des
   Hero, mit zwei Links — Fotograf und Dienst —, und darf nicht entfernt werden.
