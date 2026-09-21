@@ -98,7 +98,7 @@ export async function resolveLocationHero(req: ImageRequest): Promise<HeroResolu
       // Ein Bild aus einer AELTEREN Regelfassung wird weiter angezeigt — es ist besser als
       // keines —, aber im Hintergrund nachgeprueft. Von Hand bestaetigte Bilder nie: ihr
       // Urteil steht ueber dem des Automaten.
-      if (!image.verified && (image.rulesVersion ?? 0) < SCORING_RULES_VERSION) {
+      if (!image.verified && (image.rulesVersion ?? 0) < SCORING_RULES_VERSION && (req.lookup ?? "allow") === "allow") {
         void scheduleLookup(req);
       }
       return toResolution(image);
@@ -106,7 +106,12 @@ export async function resolveLocationHero(req: ImageRequest): Promise<HeroResolu
     // Noch nie nachgesehen: die Suche anstossen und OHNE sie zu erwarten antworten — aber
     // als VORLAEUFIGE Antwort gekennzeichnet (siehe HeroResolution.pending).
     if (!known && req.placeKey) {
-      void scheduleLookup(req);
+      // Wer darf suchen lassen (lookup-gate.ts)? "defer": nicht jetzt, aber als offen melden,
+      // damit der Browser eines Menschen nachfragt. "never": ein Automat fragt nach einem
+      // kleinen Ort — Wetterverlauf, ohne Nachfrageschleife.
+      const politik = req.lookup ?? "allow";
+      if (politik === "never") return FALLBACK;
+      if (politik === "allow") void scheduleLookup(req);
       return { ...FALLBACK, pending: true };
     }
     if (req.placeKey && inFlight.has(req.placeKey)) return { ...FALLBACK, pending: true };

@@ -142,6 +142,11 @@ export interface ImageRequest {
    * weggeworfen an einer Schreibweise.
    */
   nameAliases?: string[];
+  /**
+   * Darf diese Anfrage eine Anbietersuche ausloesen? Siehe lookup-gate.ts. Fehlt das Feld, gilt
+   * "allow" — so verhalten sich alle Aufrufer, die die Regel nicht kennen, wie bisher.
+   */
+  lookup?: "allow" | "defer" | "never";
   /** Englischer Landesname ("Germany") — Pexels indexiert englisch. */
   country: string;
   countryCode: string;

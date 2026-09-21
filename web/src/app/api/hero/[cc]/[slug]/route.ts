@@ -17,6 +17,7 @@ import { withApiCounter } from "@/lib/api-stats";
 import { countryName } from "@/lib/seo/country";
 import { resolveLocationHero } from "@/lib/images/resolver";
 import type { PlaceHint } from "@/lib/images/types";
+import { isAutomatedAgent, lookupPolicy } from "@/lib/images/lookup-gate";
 
 /**
  * Kurz zwischenspeichern, nicht lang.
@@ -94,6 +95,10 @@ async function __GET(req: Request, ctx: { params: Promise<{ cc: string; slug: st
   const kanonischerName = ausSlug(b);
   const kanonischesLand = countryName(a.toUpperCase());
 
+  // Ein Crawler, der nach einem kleinen Ort fragt, loest keine Suche aus (lookup-gate.ts).
+  const population = Number(url.searchParams.get("pop")) || undefined;
+  const politik = lookupPolicy({ population, automated: isAutomatedAgent(req.headers.get("user-agent")) });
+
   const hero = await resolveLocationHero({
     placeKey: `${a}:${b}`,
     name: kanonischerName || gesendeterName || b,
@@ -103,15 +108,20 @@ async function __GET(req: Request, ctx: { params: Promise<{ cc: string; slug: st
     region: clean(url.searchParams.get("region"), 80) || undefined,
     lat,
     lon,
-    population: Number(url.searchParams.get("pop")) || undefined,
+    population,
     hint: HINTS.has(hintRaw) ? hintRaw : undefined,
+    lookup: politik,
   });
 
   // EINE VORLAEUFIGE ANTWORT WIRD NICHT ZWISCHENGESPEICHERT. Mit dem langen Cache-Kopf lag
   // "noch kein Bild" bis zu einer Stunde (stale-while-revalidate) in Browser und Zwischenspeicher,
   // waehrend das Foto laengst gefunden war — gemessen am 21.09.2026: 54 s nach dem Oeffnen der
   // Uebersicht antwortete die Route schon mit `photo`, die Seite zeigte weiter den Verlauf.
-  const kopf = hero.pending ? "no-store" : CACHE;
+  //
+  // Ebenso nicht die Absage an einen Automaten: die Antwort haengt am User-Agent, und ein
+  // Zwischenspeicher gaebe sie sonst fuenf Minuten lang auch einem Menschen, der suchen lassen
+  // duerfte.
+  const kopf = hero.pending || (politik === "never" && hero.type !== "photo") ? "no-store" : CACHE;
   return Response.json(hero, { headers: { "cache-control": kopf } });
 }
 

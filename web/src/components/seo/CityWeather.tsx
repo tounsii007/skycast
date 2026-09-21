@@ -56,6 +56,7 @@ import { WeatherHero, type HeroMetric } from "@/components/weather/WeatherHero";
 import { LiveWeatherHero } from "@/components/weather/LiveWeatherHero";
 import { weatherTheme } from "@/lib/weather/themes";
 import { resolveLocationHero } from "@/lib/images/resolver";
+import { lookupPolicy } from "@/lib/images/lookup-gate";
 import { HourlyForecast, type HourCell } from "@/components/weather/HourlyForecast";
 import { TodayConditions, type TodayItem } from "@/components/weather/TodayConditions";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
@@ -277,6 +278,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     lat: city.lat,
     lon: city.lon,
     population: city.pop,
+    // Der ISR-Render weiss nicht, wer fragt — meist ein Crawler. Kleine Orte werden hier nicht
+    // gesucht, sondern als "offen" ausgeliefert; der Browser eines Menschen fragt dann nach
+    // (LiveWeatherHero). Siehe lookup-gate.ts.
+    lookup: lookupPolicy({ population: city.pop, automated: null }),
   });
   const heroAlt = [cityLoc, countryLoc].filter(Boolean).join(", ");
   const today = fc.daily[0];

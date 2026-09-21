@@ -16,7 +16,10 @@ import { GET } from "./route";
 
 async function frage() {
   const res = await (GET as unknown as (r: Request, c: unknown) => Promise<Response>)(
-    new Request("http://localhost/api/hero/ma/rabat?lat=34.02&lon=-6.84&name=Rabat&country=Marokko"),
+    // Ein Browser: ohne User-Agent gilt die Anfrage als Automat (lookup-gate.ts).
+    new Request("http://localhost/api/hero/ma/rabat?lat=34.02&lon=-6.84&name=Rabat&country=Marokko", {
+      headers: { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36" },
+    }),
     { params: Promise.resolve({ cc: "ma", slug: "rabat" }) },
   );
   return res.headers.get("cache-control") ?? "";
@@ -35,6 +38,16 @@ describe("Cache-Kopf der Hero-Route", () => {
   it("ein Foto darf liegen bleiben", async () => {
     antwort.wert = { type: "photo", src: "/api/photo/ma/rabat?w=1280" };
     expect(await frage()).toContain("max-age");
+  });
+
+  it("die Absage an einen Crawler (kleiner Ort) liegt NICHT im Zwischenspeicher", async () => {
+    // Sonst bekaeme ein Mensch fuenf Minuten lang die Bot-Antwort, obwohl er suchen lassen duerfte.
+    antwort.wert = { type: "weather-fallback" };
+    const res = await (GET as unknown as (r: Request, c: unknown) => Promise<Response>)(
+      new Request("http://localhost/api/hero/xx/dorf?lat=1&lon=1&pop=800", { headers: { "user-agent": "Mozilla/5.0 (compatible; Googlebot/2.1)" } }),
+      { params: Promise.resolve({ cc: "xx", slug: "dorf" }) },
+    );
+    expect(res.headers.get("cache-control")).toBe("no-store");
   });
 
   it("ein endgueltiges „gibt keins“ darf ebenfalls liegen bleiben", async () => {
