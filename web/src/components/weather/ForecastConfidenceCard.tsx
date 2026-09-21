@@ -28,22 +28,22 @@ export function ForecastConfidenceCard({ consensus, lang }: { consensus: Forecas
   if (!t) return null;
 
   return (
-    <section aria-labelledby="forecast-confidence-title" className="mt-6 rounded-xl border border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] p-4">
+    <section aria-labelledby="forecast-confidence-title" className="mt-6 rounded-3xl glass p-5">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 id="forecast-confidence-title" className="text-sm font-semibold">{t.title}</h2>
-        <span className="text-xs text-black/60 dark:text-white/60">
+        <h2 id="forecast-confidence-title" className="text-sm font-semibold text-ink">{t.title}</h2>
+        <span className="text-xs text-ink-dim">
           {t.agreement} {consensus.overallScore}/100
         </span>
       </div>
       <p className={`mt-1 text-sm font-medium ${LEVEL_COLOR[level]}`}>{t.levels[level]}</p>
-      <p className="mt-0.5 text-sm text-black/70 dark:text-white/70">{t.levelBody[level]}</p>
+      <p className="mt-0.5 text-sm text-ink-soft">{t.levelBody[level]}</p>
 
       {consensus.metrics.length > 0 && (
         <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs sm:grid-cols-4">
           {consensus.metrics.map((m) => (
             <div key={m.key}>
-              <dt className="text-black/55 dark:text-white/55">{t.metricNames[m.key]}</dt>
-              <dd className="font-medium">{m.score}/100</dd>
+              <dt className="text-ink-dim">{t.metricNames[m.key]}</dt>
+              <dd className="font-medium text-ink">{m.score}/100</dd>
             </div>
           ))}
         </dl>
@@ -60,7 +60,7 @@ export function ForecastConfidenceCard({ consensus, lang }: { consensus: Forecas
             <p key={k}>{t.explain[k]}</p>
           ))}
           {consensus.availableModels.length > 0 && (
-            <p className="text-black/50 dark:text-white/50">{modelsLine(lang, t, consensus.availableModels)}</p>
+            <p className="text-ink-dim">{modelsLine(lang, t, consensus.availableModels)}</p>
           )}
         </div>
       </details>

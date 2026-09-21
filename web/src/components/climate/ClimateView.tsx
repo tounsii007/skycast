@@ -499,7 +499,7 @@ function DegreeDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
   ];
   return (
     <div>
-      <CardLabel as="h2" className="mb-3 text-[11px]">{t("clim.degreeDays")}</CardLabel>
+      <CardLabel as="h2" className="mb-3">{t("clim.degreeDays")}</CardLabel>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         {rows.map((r, i) => {
           const Icon = r.icon;
@@ -578,7 +578,7 @@ function ThresholdDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
   ];
   return (
     <div>
-      <CardLabel as="h2" className="mb-3 text-[11px]">{t("clim.thresholdDays")}</CardLabel>
+      <CardLabel as="h2" className="mb-3">{t("clim.thresholdDays")}</CardLabel>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {items.map((it, i) => {
           const Icon = it.icon;

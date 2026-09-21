@@ -278,7 +278,10 @@ export function StatsChart() {
       {/* Kopf: auf dem Telefon untereinander (Titel, darunter die Reiter ueber die volle Breite),
           ab sm in einer Zeile. Vorher lief alles in einem flex-wrap und die Reiter hingen je nach
           Kartenbreite mal rechts, mal links unter dem Titel — nie buendig. */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      {/* `sm:items-start`, nicht `center`: die Ueberschrift steht so auf derselben Hoehe wie in
+          jeder anderen Karte (21 px unter der Oberkante) statt mittig neben dem hoeheren Umschalter
+          (27 px) — gemessen am 21.09.2026 bei 1280 px. */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
           <CardLabel>{rangeLabel}</CardLabel>
           {/* High/Low legend — moved out of the plot so the two series read

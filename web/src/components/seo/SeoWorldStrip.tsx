@@ -20,7 +20,6 @@
 // every page refresh) and fills in live temperatures for the chip badge + tooltip.
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Globe2 } from "lucide-react";
 import { Flag } from "@/components/ui/Flag";
 import { useLocation } from "@/lib/location-context";
 import { useDestinationBriefs } from "@/lib/hooks";
@@ -112,10 +111,8 @@ export function SeoWorldStrip({
 
   return (
     <section className="rounded-3xl glass p-5" aria-label={heading}>
-      <div className="flex items-center gap-2">
-        <Globe2 className="size-3.5 text-ink-dim" aria-hidden="true" />
-        <h2 className="text-sm font-semibold text-ink">{heading}</h2>
-      </div>
+      {/* Ohne Globus: keine andere Kartenueberschrift traegt ein Symbol (wie WorldMetros). */}
+      <h2 className="text-sm font-semibold text-ink">{heading}</h2>
       {/* DREI AUF DEM TELEFON, zwoelf ab `sm` — und alle zwoelf bleiben im HTML.
           Der Streifen ist auf diesen Seiten kein Schmuck, sondern der Verweisblock, mit dem
           jede Stadtseite in den /weather-Baum zeigt; ihn zu kuerzen darf ihn nicht

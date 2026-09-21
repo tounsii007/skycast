@@ -25,7 +25,10 @@ export function GlassCard({
   children,
   className,
   strong = false,
-  sheen = true,
+  // Seit v1.33.39 ohne Glanzkante als Vorgabe: die Karten des Hero-Redesigns (Stundenleiste,
+  // Heute, Warnung, Niederschlag) sind schlichtes Glas, und daneben sahen die aelteren Karten
+  // mit Glanz und farbigem Dauerrand wie eine zweite App aus (§43).
+  sheen = false,
   padded = true,
   interactive = false,
   edge,
@@ -36,13 +39,16 @@ export function GlassCard({
     "relative overflow-hidden rounded-3xl",
     strong ? "glass-strong" : "glass",
     sheen && "sheen",
-    // Tighter padding on small screens to reclaim space, roomier from `sm` up.
-    padded && "p-4 sm:p-5",
+    // Derselbe Innenabstand wie die Karten des Hero-Redesigns — auf jeder Breite.
+    padded && "p-5",
     interactive && "card-interactive",
     className,
   );
 
-  const edgeLayer = edge ? <CardEdge variant={edge} color={edgeColor} /> : null;
+  // Der farbige Rand ist nur noch eine RUECKMELDUNG auf anklickbaren Karten, kein Dauerschmuck.
+  // Als Dauerrand ("ring", "breathe") trug ihn jede zweite Karte der Uebersicht in einer eigenen
+  // Farbe, die neuen Karten gar nicht — gemessen am 21.09.2026 an /de, 390 px, beide Themen.
+  const edgeLayer = edge && interactive ? <CardEdge variant={edge} color={edgeColor} /> : null;
 
   if (interactive) {
     return (
@@ -67,13 +73,6 @@ export function GlassCard({
 }
 
 /**
- * Card title eyebrow. Renders as a semantic heading by default (`h3`) so card
- * titles participate in the document outline; pass `as` to override (e.g. `h2`
- * for a top-level section, or `div`/`span` where it must stay non-heading).
- * Styling routes through the shared `.eyebrow` utility so every uppercase
- * caption across the app shares one casing + letter-spacing.
- */
-/**
  * Die Rubriken-Beschriftung einer Karte.
  *
  * Vorgabe ist `h2`, nicht `h3`. Diese Karten sind die Abschnitte EINER Ansicht und stehen
@@ -83,6 +82,12 @@ export function GlassCard({
  *
  * Sitzt eine Karte wirklich INNERHALB eines Abschnitts, der schon eine h2 trägt, gibt der
  * Aufrufer die Ebene über `as` ausdrücklich an.
+ *
+ * DIESELBE ÜBERSCHRIFT WIE DIE NEUEN KARTEN (v1.33.39). Hier stand eine 11-px-Zeile in
+ * gedämpften Großbuchstaben; die Karten des Hero-Redesigns tragen `text-sm font-semibold
+ * text-ink` in normaler Schreibung. Auf einer Ansicht standen beide untereinander. `self-stretch
+ * text-start` hält die Überschrift auch in zentrierten Karten (Luftqualität, Wind) links —
+ * zentriert war sie die einzige, die aus der Flucht fiel.
  */
 export function CardLabel({
   children,
@@ -94,7 +99,7 @@ export function CardLabel({
   className?: string;
 }) {
   return (
-    <Tag className={cn("eyebrow text-[11px] font-semibold text-ink-dim", className)}>
+    <Tag className={cn("self-stretch text-start text-sm font-semibold text-ink", className)}>
       {children}
     </Tag>
   );

@@ -218,12 +218,18 @@ function quietSpan(before: number): string {
 }
 
 function QuietGroups({ groups, accent, spanClass = "" }: { groups: Array<{ key: string; title: string; recs: Recommendation[] }>; accent?: string; spanClass?: string }) {
+  const { t } = useLocale();
   // In the multi-column container (city page) this card fills the REST of its row — a fixed
   // full-row span left the gauge alone in a third on a calm day (no advice groups at all) and
   // the quiet card below it (11.09.2026); a fixed single column truncated its own lines.
   return (
     <GlassCard edge="breathe" edgeColor={accent} className={`group ${spanClass}`}>
-      <div className="flex flex-col gap-1.5">
+      {/* Die einzige Karte ohne Ueberschrift — auf der Uebersicht stand sie als namenloser
+          Kasten zwischen "Bedingungen im Freien" und "Umgebung" (21.09.2026). Der Name der
+          Rubrik ist der des Copiloten, aus dem sie kommt: ein vorhandener, in allen Sprachen
+          gepruefter Schluessel, kein neuer Text. */}
+      <CardLabel>{t("nav.copilot")}</CardLabel>
+      <div className="mt-3 flex flex-col gap-1.5">
         {groups.map((g) => (
           // One running line: the group name as a kicker, then the advice, wrapping under itself.
           // The advice used to be `truncate`d behind a shrink-0 title, so on a phone the part worth
@@ -231,7 +237,7 @@ function QuietGroups({ groups, accent, spanClass = "" }: { groups: Array<{ key: 
           <div key={g.key} className="flex items-baseline gap-2">
             <span className="text-sm leading-none">{g.recs[0].icon}</span>
             <p className="min-w-0 text-xs leading-snug text-ink-soft">
-              <span className="me-1.5 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{g.title}</span>
+              <span className="me-1.5 font-semibold text-ink">{g.title}</span>
               {g.recs[0].title}
             </p>
           </div>

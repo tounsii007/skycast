@@ -13,7 +13,6 @@
 // because it swaps equal-height pills for others within the SAME single row (not empty→SHOW)
 // there is no card pop-in / layout jump.
 import { useEffect, useMemo, useState } from "react";
-import { Globe2 } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { cityWeatherHref } from "@/lib/seo-url";
@@ -135,10 +134,8 @@ export function WorldMetros() {
 
   return (
     <GlassCard>
-      <div className="flex items-center gap-2">
-        <Globe2 className="size-3.5 text-ink-dim" aria-hidden="true" />
-        <CardLabel as="h2">{t("travel.worldwide")}</CardLabel>
-      </div>
+      {/* Ohne Globus: keine andere Kartenueberschrift traegt ein Symbol. */}
+      <CardLabel as="h2">{t("travel.worldwide")}</CardLabel>
       <div ref={zeile} className="mt-3 flex flex-wrap gap-2 suggest-row">
         {picks.slice(0, limit).map((d) => {
           const temp = tempByKey.get(coordKey(d.lat, d.lon));

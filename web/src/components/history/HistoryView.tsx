@@ -67,7 +67,7 @@ export function HistoryView() {
   // loses the control while a refetch is in flight.
   const header = (
     <div className="mb-4 flex items-center justify-between gap-3">
-      <CardLabel as="h2" className="text-[11px]">
+      <CardLabel as="h2">
         {t("hist.overview")}
       </CardLabel>
       <Segmented

@@ -241,25 +241,26 @@ const contrast = (x: RGB, y: RGB) => {
 const WEISS: RGB = [255, 255, 255];
 const SCHWARZ: RGB = [0, 0, 0];
 
-// Die Karte ist KEIN Glas: bg-black/[0.02] bzw. dark:bg-white/[0.03] direkt ueber dem, was dahinter
-// liegt — im hellen Thema der Seitengrund oder der Lesbarkeitsschleier ueber der Wetterszene, im
-// dunklen der fixierte Wetterhimmel selbst (WeatherBackground, kein Schleier).
-//  - hell: Seitengrund #eef3fb, reines Weiss, und der dunkelste Schleierstand (#eef3fb mit 0.87
-//    ueber schwarzer Szene) — wie bei der Modell-Pille.
-//  - dunkel: Seitengrund #060914 und der hellste Himmel, auf dem der Fliesstext der Karte selbst
-//    (white/70) noch AA haelt: das Kopfende des Wolkig-Tag-Verlaufs #46506a. Klar-/Schneehimmel
-//    oben (#7cb4f5, #aebfde) nimmt auch dem Fliesstext die Lesbarkeit — das ist Seitensache,
-//    keine Farbe der Stufenzeile rettet es. Der zweite Test haelt fest, dass die Flaechen nicht
-//    heller gewaehlt sind, als der Fliesstext traegt.
+// Seit v1.33.39 ist die Karte GLAS wie jede andere Karte der Ortsseite (`glass`, globals.css):
+// --color-panel ueber dem, was dahinter liegt. Vorher war sie ein eigener Kasten aus
+// bg-black/[0.02] bzw. white/[0.03] — die einzige Karte der Seite, die anders aussah.
+//  - hell: panel (weiss, 0.72) ueber dem Seitengrund #eef3fb und ueber dem dunkelsten Stand des
+//    Lesbarkeitsschleiers (#eef3fb mit 0.87 ueber schwarzer Szene).
+//  - dunkel: panel (rgb 17,24,43, 0.70) ueber dem Seitengrund #060914 und dem Kopfende des
+//    Wolkig-Tag-Verlaufs #46506a. Der hellste Himmel (Sonne auf Klartag-Blau) ist bewusst NICHT
+//    dabei: dort faellt ink-soft auf dem 0,70-Glas auf 4,13 : 1 — das gilt fuer JEDE Karte der
+//    Seite gleich (app-weiter Vertrag, globals.css Kopf), nicht fuer diese. Die Stufenzeile haelt
+//    auch dort (gemessen 21.09.2026), der Fliesstext war es schon vorher nicht.
+const HELL_PANEL: RGB = WEISS;
+const DUNKEL_PANEL: RGB = [17, 24, 43];
 const KARTEN_FLAECHEN = {
   hell: {
-    Seitengrund: over(SCHWARZ, 0.02, [238, 243, 251]),
-    Weiss: over(SCHWARZ, 0.02, WEISS),
-    Schleier: over(SCHWARZ, 0.02, over([238, 243, 251], 0.87, SCHWARZ)),
+    Seitengrund: over(HELL_PANEL, 0.72, [238, 243, 251]),
+    Schleier: over(HELL_PANEL, 0.72, over([238, 243, 251], 0.87, SCHWARZ)),
   },
   dunkel: {
-    Seitengrund: over(WEISS, 0.03, [6, 9, 20]),
-    Wolkenhimmel: over(WEISS, 0.03, [0x46, 0x50, 0x6a]),
+    Seitengrund: over(DUNKEL_PANEL, 0.7, [6, 9, 20]),
+    Wolkenhimmel: over(DUNKEL_PANEL, 0.7, [0x46, 0x50, 0x6a]),
   },
 } satisfies Record<string, Record<string, RGB>>;
 
@@ -297,12 +298,16 @@ describe("ForecastConfidenceCard · Stufenzeile", () => {
     });
   }
 
-  it("measures on surfaces where the card's own body text still holds AA", () => {
+  it("measures on surfaces where the card's own body text (ink-soft) still holds AA", () => {
     const html = renderToStaticMarkup(<ForecastConfidenceCard consensus={consensus("high")} lang="en" />);
-    expect(html).toContain("text-black/70 dark:text-white/70");
-    for (const [thema, tinte] of [["hell", SCHWARZ], ["dunkel", WEISS]] as const) {
+    // Die Karte benutzt die Farb-Tokens der anderen Karten, keine eigenen Schwarz/Weiss-Stufen.
+    expect(html).toContain("rounded-3xl glass p-5");
+    expect(html).toContain("text-ink-soft");
+    expect(html).not.toMatch(/text-(black|white)\//);
+    const INK_SOFT = { hell: [0x3c, 0x4a, 0x6b] as RGB, dunkel: [0xaa, 0xb4, 0xcf] as RGB };
+    for (const thema of ["hell", "dunkel"] as const) {
       for (const [name, flaeche] of Object.entries(KARTEN_FLAECHEN[thema])) {
-        expect(contrast(over(tinte, 0.7, flaeche), flaeche), `${thema}: Fliesstext (${name})`).toBeGreaterThanOrEqual(4.5);
+        expect(contrast(INK_SOFT[thema], flaeche), `${thema}: Fliesstext (${name})`).toBeGreaterThanOrEqual(4.5);
       }
     }
   });

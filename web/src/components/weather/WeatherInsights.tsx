@@ -43,7 +43,7 @@ export function WeatherInsights({ insights, lang }: { insights: WeatherInsight[]
           return (
             <article
               key={ins.id}
-              className={`rounded-xl glass !border-s-4 ${accent} p-4`}
+              className={`rounded-[1rem] glass !border-s-4 ${accent} p-4`}
             >
               <h3 className="text-sm font-semibold text-ink">{copy.title}</h3>
               <p className="mt-1 text-sm leading-relaxed text-ink-soft">{copy.body}</p>

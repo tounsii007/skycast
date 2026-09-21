@@ -453,7 +453,7 @@ function HazardMatrix({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
   if (active.length === 0 && quiet.length === 0) return null;
   return (
     <div>
-      <CardLabel as="h2" className="mb-3 text-[11px]">{t("sev.hazards")}</CardLabel>
+      <CardLabel as="h2" className="mb-3">{t("sev.hazards")}</CardLabel>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {active.map((h, i) => {
             const Icon = HAZARD_ICON[h.key];

@@ -86,7 +86,7 @@ export function NextHoursTempCard() {
       <dl className="mt-2.5 grid grid-cols-3 gap-1.5">
         {dayparts.map((d) => (
           <div key={d.key} className="inset-surface min-w-0 rounded-xl px-1.5 py-1.5 text-center">
-            <dt className="truncate text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{t(d.key)}</dt>
+            <dt className="truncate text-[11px] font-medium text-ink-dim">{t(d.key)}</dt>
             {d.range ? (
               <dd className="tnum mt-0.5 whitespace-nowrap text-xs font-semibold">
                 <span style={{ color: tempInk(d.range.min) }}>{fmtTemp(d.range.min, units, false, tag)}°</span>
