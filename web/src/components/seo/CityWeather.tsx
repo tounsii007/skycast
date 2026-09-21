@@ -200,7 +200,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       forecast16: t.forecast16,
     };
     return (
-      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
+      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([breadcrumbLd(crumbCity, weatherPrefix, crumbLabels), placeLd(city, weatherPrefix, placeLabels(city, lang))]) }} />
         <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{t.h1(cityLabel, countryLoc)}</h1>
         <CityWeatherFallback lat={city.lat} lon={city.lon} lang={lang} bcp={bcp} labels={fbLabels} />
@@ -970,7 +970,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     );
 
     return (
-      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
+      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
         <SetPagePlace name={city.name} countryCode={city.countryCode} weatherCode={c.weatherCode} isDay={c.isDay} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: vLd }} />
         <nav className="text-xs text-ink-dim" aria-label={t.breadcrumb}>
@@ -1263,7 +1263,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   return (
     // Content direction follows the CONTENT language (not the app shell) so an EN city
     // page renders LTR even under an ar/fa app UI, and the /<lang>/ page renders RTL.
-    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-5 pb-6">
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} weatherCode={c.weatherCode} isDay={c.isDay} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label={t.breadcrumb}>
@@ -1581,7 +1581,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           320 px screen (fr already at 375) — live probe 17.09.2026. Three columns only from xl: at
           1024 px, beside the sidebar, each card was ~300 px wide, the score "88/100" sat on the
           "↓ 21°" line and names shrank to "Bei…" (same probe; 1280 px and up were clean). */}
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
+      {/* `empty:hidden`: liefern alle drei Ranglisten nichts (kein Backend, leere Liste), bliebe
+          ein leeres Raster stehen und schoebe im space-y-Rhythmus 16 px Luft ein. */}
+      <div className="grid grid-cols-1 gap-4 empty:hidden xl:grid-cols-3">
         <BestWeatherRanking cities={bwWorld} briefs={bwWorldBriefs} lang={lang} pool="world" />
         <BestWeatherRanking cities={bwEurope} briefs={bwEuropeBriefs} lang={lang} pool="europe" />
         <BestWeatherRanking cities={near} briefs={bwNearBriefs} lang={lang} pool="nearby" />

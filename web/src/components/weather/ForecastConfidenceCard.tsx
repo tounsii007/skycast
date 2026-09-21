@@ -28,7 +28,7 @@ export function ForecastConfidenceCard({ consensus, lang }: { consensus: Forecas
   if (!t) return null;
 
   return (
-    <section aria-labelledby="forecast-confidence-title" className="mt-6 rounded-3xl glass p-5">
+    <section aria-labelledby="forecast-confidence-title" className="rounded-3xl glass p-5">
       <div className="flex items-baseline justify-between gap-3">
         <h2 id="forecast-confidence-title" className="text-sm font-semibold text-ink">{t.title}</h2>
         <span className="text-xs text-ink-dim">

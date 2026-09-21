@@ -41,7 +41,7 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
     {/* `data-still` marks this board for the phone-sized still-mode rule in globals.css; the
         OverviewMotion wrapper below does the framer-motion half. Both are scoped to the overview
         deliberately — DashboardGate is shared with /hourly-weather. */}
-    <div data-still="1" className="grid content-start gap-3 pb-6 sm:gap-4">
+    <div data-still="1" className="grid content-start gap-4 pb-6">
       <header className="sr-only">
         <h1>{ps(lang, "home.h1")}</h1>
         <p>{ps(lang, "home.intro")}</p>
@@ -62,8 +62,8 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
         `minmax(0,...)` und nicht `1fr` allein: die automatische Mindestbreite eines
         Rasterelements ist sonst seine min-content-Breite, und die Hauptspalte traegt die
         Stundenleiste. Siehe HourlyForecast. */}
-    <div className="grid gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
-      <div className="grid content-start gap-3 sm:gap-4">
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="grid content-start gap-4">
         <CurrentHero />
         {/* WARNUNGEN direkt unter dem Hero (§28), in der HAUPTspalte.
 
@@ -102,15 +102,15 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
             rows than the metric stack — and far fewer on the MET Norway fallback,
             which forecasts ~10 days, not 15) it sizes to its content instead of
             stretching to the taller column and showing a tall empty card tail. */}
-        <div className="grid items-start gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+        <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           {/* Left cell: the 16-day list + a rectangle ad that fills the free
               space beneath it (the list is shorter than the metric stack beside
               it). Tablet/desktop only — hidden on mobile. */}
-          <div className="grid content-start gap-3 sm:gap-4">
+          <div className="grid content-start gap-4">
             <TenDay />
             <AdRectangle />
           </div>
-          <div className="grid content-start gap-3 sm:gap-4">
+          <div className="grid content-start gap-4">
             {/* NUR NOCH die Luftqualität als Tacho.
 
                 UV, Wind, Luftfeuchte, Luftdruck und Sicht standen hier ein ZWEITES Mal —
@@ -149,7 +149,7 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
           outdoor-conditions advice (score gauge + what-to-wear / health / pollen /
           activities; sunrise/sunset omitted — its own card follows), then sun
           times, then the travel ranking. */}
-      <div className="grid content-start gap-3 sm:gap-4">
+      <div className="grid content-start gap-4">
         <WeatherAlertsOptIn />
         <CopilotRecommendationsLazy showSun={false} />
         <SunriseSunsetCardDesktop />

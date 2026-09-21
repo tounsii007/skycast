@@ -33,7 +33,7 @@ export function WeatherInsights({ insights, lang }: { insights: WeatherInsight[]
     // EINE KARTE WIE JEDE ANDERE (v1.33.40). Der Abschnitt stand als einziger der Ortsseite ohne
     // Karte, mit 18-px-Ueberschrift, und seine Hinweise waren Glas direkt auf dem Seitengrund
     // (21.09.2026). Jetzt: Kartenform der Seite, die Hinweise als deren Unterkacheln.
-    <section aria-labelledby="weather-insights-title" className="mt-6 rounded-3xl glass p-5">
+    <section aria-labelledby="weather-insights-title" className="rounded-3xl glass p-5">
       <h2 id="weather-insights-title" className="text-sm font-semibold text-ink">
         {section.title}
       </h2>
