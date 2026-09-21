@@ -71,11 +71,11 @@ export function WeatherWidgetBuilder({ cities, langs }: { cities: BuilderCity[];
     }
   };
 
-  const field = "w-full rounded-xl bg-veil px-3 py-2 text-sm text-ink ring-1 ring-white/10 focus:outline-none focus:ring-2 focus:ring-sky-400";
+  const field = "w-full rounded-xl bg-veil px-3 py-2 text-sm text-ink ring-1 ring-veil-strong focus:outline-none focus:ring-2 focus:ring-sky-400";
 
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      <div className="glass space-y-3 rounded-2xl p-4">
+      <div className="glass space-y-3 rounded-3xl p-5">
         <label className="block space-y-1 text-sm">
           <span className="text-ink-soft">City (pick one or paste any Weathervio city URL)</span>
           <input className={field} list="widget-cities" value={input} onChange={(e) => setInput(e.target.value)} spellCheck={false} />
@@ -137,7 +137,7 @@ export function WeatherWidgetBuilder({ cities, langs }: { cities: BuilderCity[];
           {copied ? "Copied" : "Copy code"}
         </button>
       </div>
-      <div className="glass flex flex-col items-center justify-center gap-2 rounded-2xl p-4">
+      <div className="glass flex flex-col items-center justify-center gap-2 rounded-3xl p-5">
         <span className="self-start text-sm text-ink-soft">Preview</span>
         {previewSrc ? (
           <iframe key={previewSrc} src={previewSrc} width={320} height={height} style={{ border: 0, maxWidth: "100%" }} title="Widget preview" />

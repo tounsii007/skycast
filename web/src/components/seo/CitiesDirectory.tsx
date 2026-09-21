@@ -366,7 +366,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
                         mit eigenem Kopf (21.09.2026). */}
                     <div className="relative flex items-center justify-between gap-3">
                       <h3 className="flex min-w-0 items-center gap-2">
-                        <Flag className="size-4 shrink-0 rounded-[3px]" code={g.cc} />
+                        <Flag code={g.cc} className="size-4 shrink-0 rounded-[3px]" />
                         <span suppressHydrationWarning className="truncate text-sm font-semibold text-ink">{g.label}</span>
                       </h3>
                       {g.count > 0 && (

@@ -29,13 +29,13 @@ export function ProIntro({ lang: propLang }: { lang?: string }) {
   const { code } = useLocale();
   const { lead, groups } = proIntro(propLang ?? code);
   return (
-    <section className="mb-6" aria-label="About the Pro Weather Board">
+    <section className="mb-6 rounded-3xl glass p-5" aria-label="About the Pro Weather Board">
       <p className="text-sm leading-relaxed text-ink-soft">{lead}</p>
-      <ul className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
         {groups.map((g, i) => {
           const deco = GROUP_ICONS[i] ?? GROUP_ICONS[0];
           return (
-            <li key={g.label} className="flex gap-3 rounded-2xl glass p-3.5">
+            <li key={g.label} className="metric-tile flex gap-3 p-3.5">
               <NavIcon icon={deco.icon} tone={deco.tone} />
               <span className="min-w-0">
                 <span className="block text-sm font-semibold leading-snug text-ink">{g.label}</span>

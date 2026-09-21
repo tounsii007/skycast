@@ -88,7 +88,7 @@ export function CityWeatherFallback({
 
   if (state === "error") {
     return (
-      <div className="rounded-3xl glass p-6 text-center">
+      <div className="rounded-3xl glass p-5 text-center">
         <p className="text-sm text-ink-soft">{labels.error}</p>
         <button
           type="button"

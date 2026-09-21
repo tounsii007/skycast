@@ -254,7 +254,7 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
                   mit eigenem Kopf (21.09.2026). */}
               <div className="relative flex items-center justify-between gap-3">
                 <h2 className="flex min-w-0 items-center gap-2">
-                  <Flag className="size-4 shrink-0 rounded-[3px]" code={g.cc} />
+                  <Flag code={g.cc} className="size-4 shrink-0 rounded-[3px]" />
                   <span className="truncate text-sm font-semibold text-ink">{g.country}</span>
                 </h2>
                 <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-veil px-2 py-0.5 text-[11px] font-semibold tabular-nums text-ink-dim">

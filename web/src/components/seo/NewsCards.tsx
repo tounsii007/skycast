@@ -37,7 +37,7 @@ export function NewsCards({
 
           <div className="relative flex items-center justify-between gap-3">
             <h2 className="flex min-w-0 items-center gap-2">
-              {cc ? <Flag className="size-4 shrink-0 rounded-[3px]" code={cc} /> : <Globe2 className="size-4 shrink-0 text-ink-dim" aria-hidden="true" />}
+              {cc ? <Flag code={cc} className="size-4 shrink-0 rounded-[3px]" /> : <Globe2 className="size-4 shrink-0 text-ink-dim" aria-hidden="true" />}
               <span className="truncate text-sm font-semibold text-ink">{heading}</span>
             </h2>
             <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-veil px-2 py-0.5 text-[11px] font-semibold tabular-nums text-ink-dim">
