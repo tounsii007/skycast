@@ -90,6 +90,14 @@ export interface ImageCandidate {
   dominantColor?: string;
   /** Titel/Beschreibung beim Anbieter — die Textquelle fuer die Ausschlussregeln aus §9. */
   title?: string;
+  /**
+   * HERKUNFTSANGABEN der Datei — Kategorien und Aufnahmedatum, roh aneinandergereiht.
+   *
+   * Sie gehen NUR in die Ausschlusspruefung, nie in die Ortssignal-Pruefung: die Kategorien
+   * enthalten Ortsnamen ("History of Passau"), und ein Bild, das in einer Ortskategorie liegt,
+   * ist deshalb noch kein Ortsbild.
+   */
+  provenance?: string;
   /** Entfernung zum Ort in Metern. Nur Wikimedia liefert das (Geosuche). */
   distanceM?: number;
   /**

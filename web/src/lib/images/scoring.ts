@@ -45,7 +45,7 @@ export const MIN_QUALITY = 0.55;
  *     ununterscheidbar. Das verschiebt Bewertungen nach OBEN, also muessen frueher
  *     abgelehnte Orte neu geprueft werden.
  */
-export const SCORING_RULES_VERSION = 11;
+export const SCORING_RULES_VERSION = 12;
 
 /** Hero-Seitenverhaeltnis: von 16:9 bis etwa 2,4:1 ist ideal (§9). */
 const IDEAL_AR_MIN = 16 / 9; // 1.778
@@ -276,6 +276,27 @@ function fremdesLandDahinter(
   return null;
 }
 
+/**
+ * Die HERKUNFT sagt, ob die Datei ein altes Kunstwerk oder eine alte Aufnahme ist.
+ *
+ * Die zuverlaessigste Marke ist `PD-old`: sie heisst "der Urheber ist seit siebzig Jahren
+ * tot". Ein modernes Foto traegt sie nie (das laeuft unter CC-BY oder PD-self). Dazu die
+ * Kunstkategorien und das Aufnahmedatum — dieselbe Jahresgrenze wie im Titel.
+ */
+const HERKUNFT_VETO = /pd-old|pd-art|\bpaintings?\b|\bengravings?\b|\betchings?\b|\bdrawings?\b|\blithographs?\b|\bwoodcuts?\b|\bartworks?\b|old photographs/i;
+
+function historischeHerkunft(provenance: string | undefined): string | null {
+  if (!provenance) return null;
+  const treffer = HERKUNFT_VETO.exec(provenance);
+  if (treffer) return treffer[0].toLowerCase().replace(/\s+/g, "-");
+  // Ein Aufnahmedatum vor 1970 — dieselbe Grenze wie im Titel, nur aus dem Datenfeld.
+  for (const m of provenance.matchAll(/\b(1[5-9]\d{2})\b/g)) {
+    const n = Number(m[1]);
+    if (n >= JAHR_VON && n <= JAHR_BIS) return m[1];
+  }
+  return null;
+}
+
 /** Was der Bewerter ueber den gesuchten Ort weiss. */
 export interface ScoreContext {
   /** Der Ortsname, lateinisch — fuer die Ortssignal-Pruefung. */
@@ -346,6 +367,8 @@ export function scoreCandidate(c: ImageCandidate, ctx: ScoreContext = {}): Score
   // Titel je kann.
   const veto = vetoWort(signalflaeche(c));
   if (veto) rejected.push(`kind-${veto}`);
+  const herkunft = historischeHerkunft(c.provenance);
+  if (herkunft) rejected.push(`archival-${herkunft}`);
   if (rejected.length) return { value: 0, reasons, rejected };
 
   // ── Seitenverhaeltnis ───────────────────────────────────────────────────────

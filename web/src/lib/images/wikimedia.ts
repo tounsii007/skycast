@@ -135,6 +135,18 @@ function toCandidate(page: CommonsPage, req: ImageRequest, queryUsed: string): I
     // Der Dateiname IST bei Commons die Beschreibung ("Marburg Schloss von Süden.jpg").
     // Unterstriche raus, sonst greift kein einziges Wort der Titelregeln.
     title: stripHtml(meta.ImageDescription?.value) || file.replace(/[_-]+/g, " ").replace(OK_EXT, ""),
+    // COMMONS SAGT SELBST, WAS DIE DATEI IST — man muss nur danach fragen.
+    //
+    // Gemessen am 21.09.2026 an einer Stichprobe ueber dreissig Orte: Passau bekam
+    // "Wenceslas Hollar - Passau.jpg" (ein Kupferstich des 17. Jahrhunderts), Hobart
+    // "John Glover - Mount Wellington and Hobart Town" (ein Gemaelde von 1834). Beide tragen
+    // weder eine Jahreszahl noch ein Kunstwort im Titel — nur den Namen des Kuenstlers, und
+    // den kennt keine Sperrliste.
+    //
+    // In den Kategorien steht es dagegen klar: `PD-old-100-expired`, `PD-Art`,
+    // "Landscape paintings of Australia". `PD-old` heisst "der Urheber ist seit 70+ Jahren
+    // tot" — ein Bild, das diese Marke traegt, zeigt nicht das Wetter von heute.
+    provenance: [meta.Categories?.value, meta.DateTimeOriginal?.value].filter(Boolean).join(" | "),
     // Der Dateiname WANDERT MIT, auch wenn `title` die Beschreibung traegt. Siehe
     // ImageCandidate.fileName: die Beschreibung ist oft nicht englisch, der Dateiname fast
     // immer — und er ist es, der "1880" oder "engraving" enthaelt.
@@ -204,7 +216,7 @@ async function textSearch(
       prop: "imageinfo",
       iiprop: "url|size|extmetadata",
       iiurlwidth: String(THUMB_W),
-      iiextmetadatafilter: "Artist|LicenseShortName|LicenseUrl|ImageDescription|GPSLatitude|GPSLongitude",
+      iiextmetadatafilter: "Artist|LicenseShortName|LicenseUrl|ImageDescription|GPSLatitude|GPSLongitude|Categories|DateTimeOriginal",
     }),
     req,
     query,
@@ -225,8 +237,9 @@ async function geoSearch(req: ImageRequest, radius: number): Promise<{ candidate
     iiprop: "url|size|extmetadata",
     iiurlwidth: String(THUMB_W),
     // Nur die Felder, die gebraucht werden — die vollstaendige extmetadata ist je Datei
-    // mehrere Kilobyte Lizenztext.
-    iiextmetadatafilter: "Artist|LicenseShortName|LicenseUrl|ImageDescription|GPSLatitude|GPSLongitude",
+    // mehrere Kilobyte Lizenztext. `Categories` und `DateTimeOriginal` sind dazugekommen:
+    // Commons sagt darin selbst, ob eine Datei ein altes Kunstwerk ist (siehe toCandidate).
+    iiextmetadatafilter: "Artist|LicenseShortName|LicenseUrl|ImageDescription|GPSLatitude|GPSLongitude|Categories|DateTimeOriginal",
   });
   return ask(params, req, `geosearch:${radius}m`);
 }

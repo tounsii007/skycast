@@ -130,6 +130,35 @@ describe("Reproduktionen — der Ort stimmt, die Zeit nicht", () => {
     expect(s.value).toBeGreaterThan(0);
   });
 
+  it("erkennt ein altes Kunstwerk an den KATEGORIEN, nicht am Titel", () => {
+    // Der Fall, den weder Jahresregel noch Kunstwort fangen: Commons betitelt Kunstwerke als
+    // "<Kuenstler> - <Werk>". "Wenceslas Hollar - Passau.jpg" (Kupferstich, 17. Jh.) und
+    // "John Glover - Mount Wellington and Hobart Town" (Gemaelde, 1834) tragen weder eine
+    // Jahreszahl noch ein Kunstwort — nur einen Kuenstlernamen, und den kennt keine Liste.
+    // In den Kategorien steht es dagegen klar.
+    const stich = cand({
+      provider: "wikimedia",
+      title: "Passau",
+      fileName: "Wenceslas Hollar - Passau",
+      provenance: "Artworks without Wikidata item|PD-old-100-expired|PD-Art|History of Passau | Unknown date (author lived 1607-1677)",
+      width: 3000,
+      height: 1600,
+      distanceM: 200,
+    });
+    const s = scoreCandidate(stich, { place: "Passau", countryCode: "DE" });
+    expect(s.value).toBe(0);
+    expect(s.rejected.join()).toMatch(/archival-/);
+
+    // Ein modernes Foto traegt die Marke nicht — und seine Kategorien nennen den Ort, ohne
+    // dass daraus ein Ausschluss wird.
+    expect(
+      scoreCandidate(
+        { ...stich, fileName: "Passau Altstadt", provenance: "Views of Passau|CC-BY-SA-4.0 | 2019-07-02 10:00:00" },
+        { place: "Passau", countryCode: "DE" },
+      ).value,
+    ).toBeGreaterThan(0);
+  });
+
   it("die Freiheitsstatue bleibt ein Ortsbild", () => {
     // "statue" und "sculpture" stehen bewusst NICHT im Veto: fuer New York und Rio ist das
     // Denkmal das beste Bild, das es gibt.
