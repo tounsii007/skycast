@@ -9,6 +9,42 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.33.15 — 2026-09-21
+
+- Fixed: **images:** Nuernberg bekam einen Sonnenuntergang in Vermont (0e9c9d4)
+
+## v1.33.14 — 2026-09-21
+
+- Maintenance: Zeilenenden auf LF zurueck (94fdc38)
+
+## v1.33.13 — 2026-09-21
+
+- Docs: **adr:** 0008 nachgezogen; ja-Warnstufe entamtlicht (799edf4)
+
+## v1.33.12 — 2026-09-21
+
+- Fixed: **layout:** drei sichtbare Stunden bei 320 px, 36 px Ueberlauf bei 1024 (4542cb2)
+
+## v1.33.11 — 2026-09-21
+
+- Fixed: **images:** ein leerer Nachpruefungslauf loeschte das vorhandene Foto (c665d29)
+
+## v1.33.10 — 2026-09-21
+
+- Fixed: **overview:** die Startseite war auf dem Telefon 1.670 px breit (e193f5c)
+
+## v1.33.9 — 2026-09-21
+
+- Fixed: **a11y:** vier Bereiche hiessen gleich, einer hiess falsch (917b949)
+
+## v1.33.8 — 2026-09-21
+
+- Fixed: **images:** die Bildsuche fragte fuer Kairo nach einem Dorf (46f5d8e)
+
+## v1.33.7 — 2026-09-21
+
+- Maintenance: Changelog neu erzeugt (164fc2c)
+
 ## v1.33.6 — 2026-09-21
 
 - Tests: **e2e:** die Suite fragte nach Seiten, die es seit dem URL-Umzug nicht gibt (b411e44)
