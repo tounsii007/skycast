@@ -98,6 +98,20 @@ und gespeichert hat. Das hält `img-src 'self'` und die Linie aus ADR-0007, dass
 externe Quelle serverseitig erreicht wird. `PEXELS_API_KEY` ist serverseitig; die
 Anbietermodule tragen `server-only`.
 
+### Die Enzyklopädie weiß, welches Bild für einen Ort steht
+
+Vor jeder Suche wird der **Wikipedia-Artikel des Ortes** gefragt: sein Leitbild ist fast
+immer das Wahrzeichen. Eine Suche beantwortet „welche Bilder zeigen diesen Ort"; die
+Enzyklopädie beantwortet „welches Bild STEHT für diesen Ort" — und das ist die Frage, die
+ein Hero stellt. Gemessen am 21.09.2026: Marburg → Schloss, Paris → Eiffelturm, Tunis →
+Zitouna, Agra → Taj Mahal, Sydney → Opera House. Was die Suche für dieselben Orte lieferte:
+eine Eingangshalle, ein Rathaus, ein Skateboard-Foto.
+
+Der ganze Schutz ist die **Koordinatenprüfung**: der Titel „Washington" führt zum
+Bundesstaat, „Springfield" nach irgendwo. Der Artikel trägt Koordinaten; liegen sie mehr als
+25 km entfernt, wird der Weg gar nicht gegangen. Das Leitbild läuft danach durch dieselben
+Ausschlüsse wie jeder andere Kandidat — Format, Auflösung, Bildart, Herkunft.
+
 ### Qualität ist ein Veto, keine Abwertung
 
 Ein Kandidat wird über Seitenverhältnis, Auflösung, Titel und Entfernung **gewichtet

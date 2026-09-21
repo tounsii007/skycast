@@ -9,6 +9,22 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.33.24 — 2026-09-21
+
+- Added: **images:** das Leitbild der Enzyklopaedie als erste Quelle (8842710)
+
+## v1.33.23 — 2026-09-21
+
+- Fixed: **images:** "city" als Suchwort ist zu weit (a302355)
+
+## v1.33.22 — 2026-09-21
+
+- Fixed: **images:** Sonde ueber 47 Orte aller Kontinente, fuenf Befunde (fe12e40)
+
+## v1.33.21 — 2026-09-21
+
+- Maintenance: Changelog neu erzeugt (20a0bbf)
+
 ## v1.33.20 — 2026-09-21
 
 - Fixed: **images:** Commons sagt selbst, dass es ein Kupferstich ist (b35b93b)
