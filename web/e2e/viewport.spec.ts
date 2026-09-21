@@ -1,0 +1,87 @@
+import { test, expect } from "@playwright/test";
+import { seedApp, mockWeatherApis } from "./helpers";
+
+// KEIN WAAGERECHTES ROLLEN auf einem Telefon (§24: 320–359 px muss ohne horizontales Scrollen
+// funktionieren).
+//
+// Warum das ein EIGENER Test ist und nicht nebenbei mitgeprüft wird: der Fehler, der ihn
+// gebaut hat, war in keiner Unit zu sehen und in keinem Screenshot eindeutig. Die geteilte
+// Stundenleiste (components/weather/HourlyForecast) verlor beim Zusammenlegen der beiden
+// Leisten das `overflow-hidden` der alten Übersichtskarte. Die automatische Mindestbreite
+// eines Rasterelements ist seine min-content-Breite — es sei denn, sein `overflow` ist nicht
+// `visible`, dann ist sie null. Vierundzwanzig nicht schrumpfende Stundenzellen ergeben rund
+// 1.600 px min-content, und damit zog die Leiste die Rasterspur der Startseite auf 1.670 px
+// statt 343. Gemessen am 21.09.2026 gegen die Live-Seite, die den Fehler nicht hat.
+//
+// GEMESSEN WIRD NICHT `scrollWidth`, und das ist der Kern dieses Tests. `body` trägt
+// `overflow-x: hidden` (globals.css), also rollt die Seite NIE waagerecht: sie schneidet
+// stattdessen ab. `documentElement.scrollWidth` bleibt darum auch dann gleich `clientWidth`,
+// wenn eine Karte 1.670 px breit ist und ihre rechten 1.300 px unsichtbar sind. Ein Test auf
+// `scrollWidth` lief hier grün, während der Fehler live vor der Nase stand — zweimal
+// nachgestellt, einmal mit und einmal ohne die Korrektur.
+//
+// Gemessen wird deshalb das EINZELNE ELEMENT: kein Nachfahre, der nicht in einem
+// Rollbehälter sitzt, darf über die Viewport-Breite hinausragen. Das ist zugleich die
+// Fehlermeldung, mit der man etwas anfangen kann — sie nennt das Element.
+
+const BREITEN = [320, 375] as const;
+
+/** Die zwei Flächen, die diese Kampagne umgebaut hat. */
+const SEITEN = [
+  { name: "Übersicht", url: "/" },
+  { name: "Ortsseite", url: "/weather/germany/berlin" },
+] as const;
+
+test.describe("kein waagerechtes Rollen auf schmalen Geräten", () => {
+  for (const breite of BREITEN) {
+    for (const seite of SEITEN) {
+      test(`${seite.name} bei ${breite} px`, async ({ page }) => {
+        await page.setViewportSize({ width: breite, height: 780 });
+        await seedApp(page);
+        await mockWeatherApis(page);
+        await page.goto(seite.url);
+        await page.waitForSelector("#main-content");
+
+        // Auf den ersten Inhalt warten, der breit werden KANN: die Stundenleiste ist der
+        // Kandidat, und vor ihrem Erscheinen misst der Test eine leere Seite.
+        await page
+          .locator("[class*='overflow-x-auto']")
+          .first()
+          .waitFor({ state: "attached", timeout: 20_000 })
+          .catch(() => {
+            /* eine Seite ohne Leiste ist kein Fehler — dann misst der Test eben den Rest */
+          });
+
+        const { client, scroll, breiteste } = await page.evaluate(() => {
+          const de = document.documentElement;
+          // Den schlimmsten Übeltäter gleich mitnennen: ein „336 > 320" ohne Element ist eine
+          // Fehlermeldung, mit der niemand etwas anfangen kann.
+          const drin = (el: Element): boolean => {
+            let p = el.parentElement;
+            while (p && p !== document.body) {
+              const cs = getComputedStyle(p);
+              if (cs.overflowX === "auto" || cs.overflowX === "scroll" || cs.overflowX === "hidden") return true;
+              p = p.parentElement;
+            }
+            return false;
+          };
+          const schuldige = [...document.querySelectorAll<HTMLElement>("body *")]
+            .filter((el) => {
+              const cs = getComputedStyle(el);
+              // Fest positionierte Schmuckebenen hängen am Fenster, nicht am Layout.
+              if (cs.position === "fixed") return false;
+              const b = el.getBoundingClientRect();
+              return b.height > 0 && b.right > de.clientWidth + 1 && !drin(el);
+            })
+            .map((el) => `${el.tagName}.${String(el.className).slice(0, 60)} → ${Math.round(el.getBoundingClientRect().right)}px`);
+          return { client: de.clientWidth, scroll: de.scrollWidth, breiteste: schuldige.slice(0, 5) };
+        });
+
+        expect(
+          breiteste,
+          `${seite.url} läuft bei ${breite} px über die Breite hinaus (clientWidth ${client}, scrollWidth ${scroll})`,
+        ).toEqual([]);
+      });
+    }
+  }
+});

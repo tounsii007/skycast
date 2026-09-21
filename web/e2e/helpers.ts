@@ -190,7 +190,17 @@ export function forecastFixture(lat = BERLIN.latitude, lon = BERLIN.longitude) {
     timezone: BERLIN.timezone,
     utc_offset_seconds: 7200,
     current_units: { temperature_2m: "°C" },
-    current,
+    // `time` GEHÖRT IN `current`, und zwar auf die dritte Stundenmarke: hourlyTimes()
+    // beginnt zwei Stunden VOR jetzt, `hTimes[2]` ist also die laufende Stunde.
+    //
+    // Ohne dieses Feld war die Fixture stumm kaputt. Open-Meteo liefert es immer; die
+    // Fixture baute `current` aus FORECAST_CURRENT_VARS, und die Liste enthält nur
+    // Messgrößen. mapRawForecast macht daraus `String(undefined)`, und jede Stelle, die
+    // gegen „jetzt" filtert, rechnet danach mit NaN. Sichtbare Folge: die Stündliche
+    // Vorhersage der Übersicht rendert in JEDEM E2E-Lauf gar nicht — ihr Filter
+    // (`time >= now - 1h`) ist mit NaN immer falsch. Gemessen am 21.09.2026, als ein neuer
+    // Überlauf-Wächter grün blieb, obwohl der Fehler live sichtbar war.
+    current: { ...current, time: hTimes[2], interval: 900 },
     hourly_units: { temperature_2m: "°C" },
     hourly,
     daily_units: { temperature_2m_max: "°C" },

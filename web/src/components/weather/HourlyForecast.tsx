@@ -69,7 +69,14 @@ export function HourlyForecast({ label, hours, moreHref, moreLabel, headerExtra,
   const bedienbar = hours.some((h) => h.onSelect);
 
   return (
-    <section className="rounded-3xl glass p-5" aria-label={label}>
+    /* `overflow-hidden` ist hier KEINE Kosmetik, sondern das, was die Leiste in ihrem Raster
+        haelt. Die automatische Mindestbreite eines Rasterelements ist seine min-content-Breite
+        — ausser sein `overflow` ist nicht `visible`, dann ist sie null. Die Leiste enthaelt
+        vierundzwanzig nicht schrumpfende Zellen, ihre min-content-Breite ist also rund 1.600 px:
+        ohne diese Zeile zieht sie auf der Uebersicht die ganze Rasterspur auf 1.670 px und die
+        Startseite rollt auf dem Telefon waagerecht. Gemessen am 21.09.2026 gegen die
+        Live-Seite, die diese Karte noch mit eigenem `overflow-hidden` baute. */
+    <section className="relative overflow-hidden rounded-3xl glass p-5" aria-label={label}>
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-sm font-semibold text-ink">{label}</h2>
         {headerExtra}
