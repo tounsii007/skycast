@@ -4,7 +4,7 @@ import { searchQueries } from "./queries";
 import type { ImageCandidate, ImageRequest } from "./types";
 
 function cand(over: Partial<ImageCandidate> = {}): ImageCandidate {
-  return {
+  const c: ImageCandidate = {
     provider: "pexels",
     providerImageId: "1",
     imageUrl: "https://example.test/a.jpg",
@@ -15,6 +15,11 @@ function cand(over: Partial<ImageCandidate> = {}): ImageCandidate {
     height: 1688, // 16:9
     ...over,
   };
+  // Ein Commons-Kandidat traegt IMMER einen Dateinamen (wikimedia.ts::toCandidate), und ohne
+  // Bildbeschreibung ist der Titel aus eben diesem Dateinamen gebaut. Die Faelle hier setzen
+  // meist nur `title`; ohne diese Zeile beschrieben sie einen Kandidaten, den es nicht gibt.
+  if (c.provider === "wikimedia" && c.fileName === undefined && c.title) c.fileName = c.title;
+  return c;
 }
 
 function req(over: Partial<ImageRequest> = {}): ImageRequest {
@@ -234,6 +239,89 @@ describe("Ortssignal — die Geosuche braucht einen Grund (§9)", () => {
     expect(
       scoreCandidate(c, { place: "Nuremberg", aliases: ["Nürnberg"] }).rejected,
     ).not.toContain("no-place-signal");
+  });
+
+  it("die BESCHREIBUNG allein bindet nicht — ohne Koordinate zaehlt der Dateiname", () => {
+    // Der teuerste Fehltreffer des Durchgangs vom 21.09.2026, mit 0,97 die hoechste Bewertung
+    // ueberhaupt: "Benidorm 1.jpg" traegt die Beschreibung "Benidorm is a VALENCIAN coastal
+    // town" — und weil "valencia" in "valencian" steckt, galt das Bild als Bild von Valencia,
+    // einer Stadt 140 km weiter. Ein Fliesstext nennt gern die Gegend; der Dateiname nennt das
+    // Motiv.
+    const benidorm = cand({
+      provider: "wikimedia",
+      title: "The skyline of Benidorm. Benidorm is a Valencian coastal town and municipality located in the province of Alicante, Spain.",
+      fileName: "Benidorm 1",
+      width: 3300,
+      height: 1482,
+    });
+    expect(scoreCandidate(benidorm, { place: "Valencia" }).rejected).toContain("no-place-signal");
+
+    // Mit gemessener Entfernung bleibt die Beschreibung ein gueltiges Signal — dann bindet die
+    // Koordinate, und der Text muss nur noch sagen, WAS zu sehen ist.
+    expect(
+      scoreCandidate({ ...benidorm, distanceM: 600 }, { place: "Valencia" }).rejected,
+    ).not.toContain("no-place-signal");
+  });
+
+  it("weist ein SPORTEREIGNIS ab, auch wenn der Ortsname darin steht", () => {
+    // Oberhof (1.600 Einwohner) bekam "IBU World Cup Biathlon Oberhof 2025 STP 5949.jpg".
+    const s = scoreCandidate(
+      cand({ provider: "wikimedia", title: "IBU World Cup Biathlon Oberhof 2025 STP 5949", width: 4000, height: 2667, distanceM: 300 }),
+      { place: "Oberhof" },
+    );
+    expect(s.value).toBe(0);
+    expect(s.rejected.join()).toMatch(/kind-(cup|biathlon)/);
+  });
+
+  it("weist einen NAMENSGLEICHEN Ort in einem anderen Land ab", () => {
+    // "Valencia Spain skyline" lieferte "Skyline de Valencia, Venezuela.jpg" mit 0,91 — der
+    // Ortsname steht drin, also greift die Ortssignal-Pruefung nicht, und Koordinaten hat die
+    // Datei keine. Getrennt werden Namensgleiche von dem, was auch Menschen dafuer benutzen:
+    // dem Land dahinter.
+    const ve = cand({
+      provider: "wikimedia",
+      title: "Skyline de Valencia, Venezuela",
+      width: 3000,
+      height: 1600,
+    });
+    expect(scoreCandidate(ve, { place: "Valencia", countryCode: "ES" }).rejected.join()).toContain("wrong-country");
+    // Ohne Laendercode im Zusammenhang bleibt alles wie bisher — die Regel raet nicht.
+    expect(scoreCandidate(ve, { place: "Valencia" }).rejected.join()).not.toContain("wrong-country");
+    // Das EIGENE Land dahinter ist kein Grund.
+    expect(
+      scoreCandidate(
+        cand({ provider: "wikimedia", title: "Valencia, Spain skyline", width: 3000, height: 1600 }),
+        { place: "Valencia", countryCode: "ES" },
+      ).rejected.join(),
+    ).not.toContain("wrong-country");
+  });
+
+  it("ein Name direkt hinter einem Verwaltungswort meint die REGION", () => {
+    // Nach der Laenderregel blieb "Benidorm, Marina Baixa, País Valencià.JPG" — wieder
+    // Benidorm, diesmal ueber den REGIONSnamen. Dieselbe Falle wartet bei Murcia, Bergamo,
+    // Salzburg, Luxemburg, Panama, Kuwait, Quebec und New York.
+    expect(
+      scoreCandidate(
+        cand({ provider: "wikimedia", title: "Benidorm, Marina Baixa, País Valencià", width: 3000, height: 1600 }),
+        { place: "Valencia", countryCode: "ES" },
+      ).rejected,
+    ).toContain("no-place-signal");
+
+    // Der Ort ZUERST, die Region als Zusatz — das bleibt gueltig.
+    expect(
+      scoreCandidate(
+        cand({ provider: "wikimedia", title: "Valencia, Comunidad Valenciana", width: 3000, height: 1600 }),
+        { place: "Valencia", countryCode: "ES" },
+      ).rejected,
+    ).not.toContain("no-place-signal");
+
+    // Auch mit Fuellwort dazwischen: "Province of Bergamo" ist die Provinz, nicht die Stadt.
+    expect(
+      scoreCandidate(
+        cand({ provider: "wikimedia", title: "Farmland in the Province of Bergamo", width: 3000, height: 1600 }),
+        { place: "Bergamo", countryCode: "IT" },
+      ).rejected,
+    ).toContain("no-place-signal");
   });
 
   it("gilt NICHT fuer Pexels — dort steckt der Ort schon in der Anfrage", () => {

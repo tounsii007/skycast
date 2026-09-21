@@ -21,6 +21,7 @@
  * dieselbe Zahl nur dort, wo sie gemessen wurde: derselbe Fall faellt jetzt auf 0,48.
  */
 import { SCENE_WORDS, TITLE_BONUSES, TITLE_PENALTIES, TITLE_VETO } from "./queries";
+import { countryCcsFromSlug } from "@/lib/seo/country-slug";
 import type { ImageCandidate } from "./types";
 
 /** Darunter wird ein Kandidat nicht ausgeliefert — dann gilt der Wetterverlauf. */
@@ -44,7 +45,7 @@ export const MIN_QUALITY = 0.55;
  *     ununterscheidbar. Das verschiebt Bewertungen nach OBEN, also muessen frueher
  *     abgelehnte Orte neu geprueft werden.
  */
-export const SCORING_RULES_VERSION = 8;
+export const SCORING_RULES_VERSION = 11;
 
 /** Hero-Seitenverhaeltnis: von 16:9 bis etwa 2,4:1 ist ideal (§9). */
 const IDEAL_AR_MIN = 16 / 9; // 1.778
@@ -106,23 +107,69 @@ function clamp01(n: number): number {
  * gemessene Entfernung? Das trifft jeden Geosuche-Treffer und zusätzlich jeden Textsuche-Treffer,
  * dessen Datei GPS-Daten trägt — und der ist genauso zu Recht gebunden. Liegt er zu weit weg,
  * fängt ihn ohnehin die Entfernungsregel darunter.
+ *
+ * OHNE BINDUNG ZAEHLT NUR DER DATEINAME. Die Beschreibung ist ein Fliesstext, und ein Fliesstext
+ * nennt gern die Gegend statt des Ortes: "Benidorm 1.jpg" traegt die Beschreibung "Benidorm is a
+ * VALENCIAN coastal town", und weil "valencia" in "valencian" steckt, galt das Bild als Bild von
+ * Valencia — einer Stadt 140 km weiter. Es kam mit 0,97 durch, der höchsten Bewertung des ganzen
+ * Durchgangs (21.09.2026). Der Dateiname ist die Stelle, an der jemand sagt, WAS das Bild zeigt;
+ * die Beschreibung sagt auch, wo das liegt.
  */
+/**
+ * Verwaltungswoerter. Steht eines davon unmittelbar VOR dem Ortsnamen, meint der Name die
+ * REGION und nicht den Ort — und eine Region ist kein Ortsbild.
+ *
+ * Der Anlass ist gemessen (21.09.2026) und betrifft eine ganze Klasse: jede Stadt, die so
+ * heisst wie ihre Region. Fuer Valencia lieferte die Textsuche
+ * "Benidorm, Marina Baixa, País Valencià.JPG" — Benidorm, 140 km entfernt, und der Ortsname
+ * steckt im Regionsnamen "País Valencià". Dieselbe Falle wartet bei Murcia, Bergamo, Salzburg,
+ * Luxemburg, Panama, Kuwait, Quebec und New York.
+ *
+ * Ein Treffer AM ANFANG ("Valencia, Comunidad Valenciana") bleibt gueltig: dort steht der Ort
+ * zuerst und die Region nur als Zusatz.
+ */
+const REGIONSWORT = new Set([
+  "pais", "provincia", "province", "provinz", "provincie", "comunidad", "comunitat",
+  "region", "regione", "county", "state", "staat", "district", "distrito", "departement",
+  "department", "oblast", "prefecture", "prefektur", "canton", "kanton", "kreis", "landkreis",
+  "bundesland", "voivodeship", "governorate", "autonomous", "metropolitan",
+]);
+
+/** Fuellwoerter zwischen Verwaltungswort und Name: "province OF Bergamo", "provincia DI". */
+const FUELLWORT = new Set(["of", "de", "di", "del", "della", "des", "du", "da", "dos", "van", "the"]);
+
+function nenntOrt(text: string, place: string | undefined, aliases: readonly string[]): boolean {
+  const woerter = fold(text).split(/[^a-z0-9]+/).filter(Boolean);
+  if (woerter.length === 0) return false;
+  const teile = [place, ...aliases]
+    .filter(Boolean)
+    .flatMap((n) => fold(n!).split(/[^a-z0-9]+/).filter((t) => t.length >= 4));
+  if (teile.length === 0) return false;
+
+  for (let i = 0; i < woerter.length; i++) {
+    // Nur Namensteile ab vier Zeichen: "Bad", "Sankt", "Le" treffen sonst beliebig.
+    if (!teile.some((t) => woerter[i].includes(t))) continue;
+    // Steht davor ein Verwaltungswort (ggf. mit einem Fuellwort dazwischen)? Dann zaehlt
+    // dieser Treffer nicht — er benennt die Region.
+    const davor1 = i >= 1 ? woerter[i - 1] : "";
+    const davor2 = i >= 2 ? woerter[i - 2] : "";
+    const regional =
+      REGIONSWORT.has(davor1) || (FUELLWORT.has(davor1) && REGIONSWORT.has(davor2));
+    if (!regional) return true;
+  }
+  return false;
+}
+
 function hatOrtssignal(
-  title: string,
+  c: ImageCandidate,
   place: string | undefined,
-  ortsgebunden: boolean,
   aliases: readonly string[] = [],
 ): boolean {
-  const t = fold(title);
-  if (!t) return false;
-  for (const name of [place, ...aliases]) {
-    if (!name) continue;
-    // Nur Namensteile ab vier Zeichen: "Bad", "Sankt", "Le" treffen sonst beliebig.
-    for (const teil of fold(name).split(/[^a-z0-9]+/)) {
-      if (teil.length >= 4 && t.includes(teil)) return true;
-    }
-  }
-  return ortsgebunden && SCENE_WORDS.some((w) => t.includes(fold(w)));
+  const ortsgebunden = Number.isFinite(c.distanceM);
+  if (!ortsgebunden) return nenntOrt(c.fileName ?? "", place, aliases);
+  if (nenntOrt(signalflaeche(c), place, aliases)) return true;
+  const t = fold(signalflaeche(c));
+  return !!t && SCENE_WORDS.some((w) => t.includes(fold(w)));
 }
 
 /**
@@ -182,17 +229,66 @@ function fold(s: string): string {
   return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 }
 
+/**
+ * "Valencia, VENEZUELA" ist nicht Valencia, Spanien.
+ *
+ * Der haeufigste Fehltreffer, den weder Wortliste noch Entfernung fangen: derselbe Name in
+ * einem anderen Land. Gemessen am 21.09.2026 — die Textsuche "Valencia Spain skyline" lieferte
+ * "Skyline de Valencia, Venezuela.jpg" mit 0,91, und der Titel traegt den Ortsnamen, also
+ * greift die Ortssignal-Pruefung nicht. Koordinaten hat die Datei keine.
+ *
+ * Gesucht wird das MUSTER, mit dem Menschen Namensgleiche trennen: der Ortsname, dahinter
+ * (durch Komma oder Leerzeichen getrennt) ein LANDESNAME. Steht dort ein anderes Land als
+ * unseres, ist es ein anderer Ort.
+ *
+ * "georgia" bleibt ausgenommen: der US-Bundesstaat traegt denselben Namen wie das Land, und
+ * "Savannah, Georgia" waere sonst fuer jeden US-Ort ein Ausschluss. Die uebrigen Doppelnamen
+ * (Mexico/Missouri, Peru/Indiana, Lebanon/Ohio) stehen an der STELLE DES ORTES, nicht an der
+ * des Qualifikators, und werden von dieser Regel gar nicht angefasst.
+ */
+const LAND_MEHRDEUTIG = new Set(["georgia"]);
+
+function fremdesLandDahinter(
+  surface: string,
+  place: string | undefined,
+  aliases: readonly string[],
+  countryCode: string | undefined,
+): string | null {
+  if (!place || !countryCode) return null;
+  const woerter = fold(surface).split(/[^a-z0-9]+/).filter(Boolean);
+  const namen = [place, ...aliases]
+    .filter(Boolean)
+    .flatMap((n) => fold(n!).split(/[^a-z0-9]+/).filter((t) => t.length >= 4));
+  if (namen.length === 0) return null;
+
+  for (let i = 0; i < woerter.length; i++) {
+    if (!namen.includes(woerter[i])) continue;
+    // Bis zu drei Woerter dahinter: "united states", "new zealand", "united arab emirates".
+    for (let n = 1; n <= 3 && i + n < woerter.length; n++) {
+      const kandidat = woerter.slice(i + 1, i + 1 + n).join("-");
+      if (LAND_MEHRDEUTIG.has(kandidat)) continue;
+      const ccs = countryCcsFromSlug(kandidat);
+      if (ccs.length === 0) continue;
+      if (ccs.includes(countryCode.toUpperCase())) return null; // unser Land — alles gut
+      return kandidat;
+    }
+  }
+  return null;
+}
+
 /** Was der Bewerter ueber den gesuchten Ort weiss. */
 export interface ScoreContext {
   /** Der Ortsname, lateinisch — fuer die Ortssignal-Pruefung. */
   place?: string;
   /** Weitere Schreibweisen desselben Ortes (Endonym, lokalisierte Form). */
   aliases?: string[];
+  /** ISO-Laendercode des gesuchten Ortes — fuer die Namensgleichen-Pruefung. */
+  countryCode?: string;
 }
 
 /** Der Bewertungszusammenhang eines Ortes — damit Anbieter und Resolver denselben benutzen. */
-export function contextOf(req: { name: string; nameAliases?: string[] }): ScoreContext {
-  return { place: req.name, aliases: req.nameAliases };
+export function contextOf(req: { name: string; nameAliases?: string[]; countryCode?: string }): ScoreContext {
+  return { place: req.name, aliases: req.nameAliases, countryCode: req.countryCode };
 }
 
 /**
@@ -237,10 +333,12 @@ export function scoreCandidate(c: ImageCandidate, ctx: ScoreContext = {}): Score
    * Bei Pexels gilt sie NICHT: dort wurde bereits nach "<Ort> <Land> <Bildart>" gesucht, der
    * Ortsbezug steckt also schon in der Anfrage.
    */
-  if (
-    c.provider === "wikimedia" &&
-    !hatOrtssignal(signalflaeche(c), ctx.place, Number.isFinite(c.distanceM), ctx.aliases ?? [])
-  ) {
+  if (c.provider === "wikimedia") {
+    const fremdesLand = fremdesLandDahinter(signalflaeche(c), ctx.place, ctx.aliases ?? [], ctx.countryCode);
+    if (fremdesLand) rejected.push(`wrong-country-${fremdesLand}`);
+  }
+
+  if (c.provider === "wikimedia" && !hatOrtssignal(c, ctx.place, ctx.aliases ?? [])) {
     rejected.push("no-place-signal");
   }
   // Der Titel sagt, was das Bild IST — und es ist kein Ortsfoto. Siehe TITLE_VETO: eine

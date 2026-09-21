@@ -143,6 +143,12 @@ export const TITLE_VETO = [
   // Titel, bestehen also die Ortssignal-Pruefung muehelos. Gemessen am 21.09.2026: nachdem
   // Textsuche und Ereignis-Veto standen, waehlte Kairo als Hero
   // "Village around Cairo 1880 II.jpg" — ein Oelbild von Emile Wauters.
+  // SPORTEREIGNISSE. Derselbe Gedanke wie beim Referendum: ein Wetter-Hero zeigt einen ORT,
+  // kein Ereignis an diesem Ort. Gemessen am 21.09.2026: Oberhof (1.600 Einwohner,
+  // Wintersportort) bekam "IBU World Cup Biathlon Oberhof 2025 STP 5949.jpg" — technisch
+  // einwandfrei, mit dem Ortsnamen im Titel, und trotzdem ein Rennfoto statt des Ortes.
+  "championship", "championships", "tournament", "olympics", "olympic",
+  "biathlon", "marathon", "regatta", "cup", "final", "finals",
   "painting", "paintings", "engraving", "engravings", "lithograph", "lithography",
   "etching", "woodcut", "watercolor", "watercolour", "postcard", "postcards",
   // NICHT hier: "statue", "sculpture", "portrait". Die Freiheitsstatue und der Cristo
