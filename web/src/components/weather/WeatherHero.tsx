@@ -223,8 +223,13 @@ export function WeatherHero({
           )}
         </div>
 
-        {/* Temperatur + Zustand links, Symbol rechts — die Anordnung der Vorlage. */}
-        <div className="flex items-center justify-between gap-3">
+        {/* Temperatur + Zustand links, Symbol rechts — die Anordnung der Vorlage.
+
+            `items-start`, nicht `items-center`: zentriert stand das Symbol in der Mitte der
+            GANZEN linken Spalte (Temperatur, Zustand, Gefuehlt, Hoch/Tief) und rutschte damit
+            weit unter die Zahl, mitten ins Foto. Oben ausgerichtet steht es neben der
+            Temperatur, zu der es gehoert (Wunsch des Betreibers, 21.09.2026). */}
+        <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div
               // 320 px: bei 96 px Schriftgrad und einem dreistelligen Wert ("-12°") reicht die
