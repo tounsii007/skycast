@@ -60,7 +60,7 @@ function Tile({ label, value, unit, color, big, className }: { label: string; va
     <div className={`metric-tile px-3.5 py-3${className ? ` ${className}` : ""}`}>
       {/* The label breaks like the value: in the three-up system row on a 375-px phone it has 64 px,
           and even the English "PERFORMANCE" is 79 px wide (measured 16.09.2026). */}
-      <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim hyphens-auto [overflow-wrap:break-word]">{label}</div>
+      <div className="text-[11px] font-medium text-ink-dim hyphens-auto [overflow-wrap:break-word]">{label}</div>
       {/* Long words break instead of being cut by the tile: the Russian "Ориентация на юг" lost
           14 px in the three-up system row on a phone (15.09.2026). */}
       <div className={`tnum mt-1 font-semibold hyphens-auto [overflow-wrap:break-word] ${big ? "text-2xl" : "text-base"}`} style={color ? { color } : undefined}>
@@ -303,7 +303,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
             </span>
           </HoverTip>
           <div className="min-w-0">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{ps(lang, "solar.skyNow")}</div>
+            <div className="text-[11px] font-medium text-ink-dim">{ps(lang, "solar.skyNow")}</div>
             <div className="text-lg font-semibold text-ink">{skyLabel}</div>
             <div className="text-xs text-ink-dim">{ps(lang, "solar.clearSkyIndex")} {kt != null ? n1(kt) : "—"}</div>
           </div>
@@ -319,7 +319,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
         <h2 className="mb-4 text-sm font-semibold text-ink">{ps(lang, "solar.productionHeading")}</h2>
         <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
           <div>
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{ps(lang, "solar.specificYield")}</div>
+            <div className="text-[11px] font-medium text-ink-dim">{ps(lang, "solar.specificYield")}</div>
             <div className="tnum text-4xl font-bold tracking-tight" style={{ color: ACCENTS.hot }}>
               {n1(yieldToday)} <span className="text-lg font-medium text-ink-dim">kWh/kWp</span>
             </div>
@@ -375,7 +375,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
         {/* Today's output curve — actual vs clear-sky envelope. */}
         {curvePoints.length >= 2 && (
           <div className="mt-5">
-            <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{ps(lang, "solar.curveHeading")}</div>
+            <div className="mb-1 text-[11px] font-medium text-ink-dim">{ps(lang, "solar.curveHeading")}</div>
             <SolarDayCurve
               points={curvePoints}
               bcp={bcp}

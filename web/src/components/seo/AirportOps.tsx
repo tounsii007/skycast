@@ -68,7 +68,7 @@ export function AirportOps({
             })}
           </div>
           <div className="min-w-0">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{s("flightCategory")}</div>
+            <div className="text-[11px] font-medium text-ink-dim">{s("flightCategory")}</div>
             <div className="text-2xl font-bold tracking-tight" style={{ color: opsColor }}>{s(OPS_LABEL[ops.level])}</div>
             {ops.reasons.length > 0 ? (
               <div className="mt-2">

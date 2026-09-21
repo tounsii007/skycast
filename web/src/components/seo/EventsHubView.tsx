@@ -378,7 +378,7 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
           <h2 className="text-sm font-semibold text-ink">{t("evh.regionExplore")}</h2>
           {continentLinks.length > 0 && (
             <>
-              <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("evh.byContinent")}</p>
+              <p className="mb-3 mt-2 text-xs font-semibold text-ink-soft">{t("evh.byContinent")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {continentLinks.map((c) => (
                   <Link key={c.slug} href={`${langPrefix}/event-weather/continent/${c.slug}`} className="chip">
@@ -390,7 +390,7 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
           )}
           {countryLinks.length > 0 && (
             <>
-              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("evh.byCountry")}</p>
+              <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{t("evh.byCountry")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {countryLinks.map((c) => (
                   <Link key={c.slug} href={`${langPrefix}/event-weather/country/${c.slug}`} className="group chip-lead">
@@ -458,7 +458,7 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
 
           {related.neighbors.length > 0 && (
             <>
-              <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("evh.neighborHubs")}</p>
+              <p className="mb-3 mt-2 text-xs font-semibold text-ink-soft">{t("evh.neighborHubs")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {related.neighbors.map((c) => (
                   <Link key={c.slug} href={`${langPrefix}/event-weather/country/${c.slug}`} className="group chip-lead">
@@ -472,7 +472,7 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
 
           {related.european.length > 0 && (
             <>
-              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("evh.europeHubs")}</p>
+              <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{t("evh.europeHubs")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {related.european.map((c) => (
                   <Link key={c.slug} href={`${langPrefix}/event-weather/country/${c.slug}`} className="group chip-lead">
@@ -486,7 +486,7 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
 
           {related.continents.length > 0 && (
             <>
-              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("evh.byContinent")}</p>
+              <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{t("evh.byContinent")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {related.continents.map((c) => (
                   <Link key={c.slug} href={`${langPrefix}/event-weather/continent/${c.slug}`} className="chip">

@@ -354,7 +354,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
         <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           {records.map(({ label, rec, unit, accent }) => (
             <div key={label} className="inset-surface rounded-2xl px-3 py-3">
-              <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label}</dt>
+              <dt className="text-[11px] font-medium text-ink-dim">{label}</dt>
               {rec ? (
                 <>
                   <dd className="tnum mt-1 text-lg font-semibold" style={{ color: accent }}>{num(rec.value)}{unit}</dd>
@@ -373,7 +373,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
           <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
             {dayStats.map((d) => (
               <div key={d.label} className="inset-surface rounded-2xl p-3">
-                <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{d.label}</dt>
+                <dt className="text-[11px] font-medium text-ink-dim">{d.label}</dt>
                 <dd className="tnum mt-0.5 text-xl font-bold text-ink">{num(Math.round(d.n))}<span className="ms-1 text-xs font-normal text-ink-dim">{p("climate.city.perYear")}</span></dd>
                 <dd className="text-[11px] text-ink-soft">{d.sub}</dd>
               </div>

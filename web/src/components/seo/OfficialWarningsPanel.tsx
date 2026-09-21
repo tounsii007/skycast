@@ -95,7 +95,7 @@ export function OfficialWarningsPanel({
                 <div className="min-w-0">
                   <div className="text-[13px] font-semibold" style={{ color: c }}>{w.title}</div>
                   {w.detail && <div className="text-xs text-ink-soft">{w.detail}</div>}
-                  <div className="mt-0.5 text-[10px] uppercase tracking-wide text-ink-dim">{w.sourceLine}</div>
+                  <div className="mt-0.5 text-[11px] font-medium text-ink-dim">{w.sourceLine}</div>
                 </div>
               </li>
             );

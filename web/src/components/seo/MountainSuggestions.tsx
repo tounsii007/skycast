@@ -138,7 +138,7 @@ export function MountainSuggestions(props: MountainSuggestionsProps) {
 
           {nearby.length > 0 && (
             <div className="mt-4">
-              <p className="mb-2.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">
+              <p className="mb-2.5 flex items-center gap-1.5 text-xs font-semibold text-ink-soft">
                 <MapPin className="size-3.5" aria-hidden="true" /> {props.nearbyTitle}
               </p>
               <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -168,14 +168,14 @@ export function MountainSuggestions(props: MountainSuggestionsProps) {
 
           {country.length > 0 && (
             <div className="mt-5">
-              <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{props.countryTitle}</p>
+              <p className="mb-2.5 text-xs font-semibold text-ink-soft">{props.countryTitle}</p>
               <SuggestRow className="flex flex-wrap gap-2">{country.map((x) => <Chip key={x.slug} x={x} />)}</SuggestRow>
             </div>
           )}
 
           {range.length > 0 && (
             <div className="mt-5">
-              <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{props.rangeTitle}</p>
+              <p className="mb-2.5 text-xs font-semibold text-ink-soft">{props.rangeTitle}</p>
               <SuggestRow className="flex flex-wrap gap-2">{range.map((x) => <Chip key={x.slug} x={x} />)}</SuggestRow>
             </div>
           )}
@@ -191,7 +191,7 @@ export function MountainSuggestions(props: MountainSuggestionsProps) {
           <div className="mt-4 space-y-5">
             {continents.map((g) => (
               <div key={g.key}>
-                <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{g.title}</p>
+                <p className="mb-2.5 text-xs font-semibold text-ink-soft">{g.title}</p>
                 <SuggestRow className="flex flex-wrap gap-2">{g.picked.map((x) => <Chip key={x.slug} x={x} />)}</SuggestRow>
               </div>
             ))}

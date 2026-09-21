@@ -53,7 +53,7 @@ export async function HomeExplore({ lang }: { lang?: string } = {}) {
       // ab lg (1024px) UND feiner Zeiger: ein iPad quer ist 1024-1366px breit, hat aber einen
       // groben Zeiger und bleibt deshalb aussen vor.
       <nav aria-label={citiesLabel} className="hidden gap-2 lg:pointer-fine:grid">
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">{citiesLabel}</h3>
+        <h3 className="text-xs font-semibold text-ink-soft">{citiesLabel}</h3>
         <ul className="grid grid-cols-4 gap-x-4 gap-y-1.5">
           {cities.map((c) => (
             <li key={c.path}>

@@ -72,7 +72,7 @@ export function MajorCitiesTable({ rows, lang }: { rows: CityConditionRow[]; lan
         <table className="w-full border-collapse text-sm" dir={dir}>
           <caption className="sr-only">{t.caption}</caption>
           <thead>
-            <tr className="text-xs uppercase tracking-wide text-ink-dim">
+            <tr className="text-xs font-medium text-ink-dim">
               <th scope="col" className="px-2.5 py-3 text-start font-medium sm:px-4">{t.city}</th>
               <th scope="col" className="px-2 py-3 text-end font-medium sm:px-3">{t.now}</th>
               <th scope="col" className="px-2 py-3 text-end font-medium sm:px-3">{t.high}</th>

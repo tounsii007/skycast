@@ -223,7 +223,7 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <div className="shrink-0">
             <div className="flex items-baseline gap-2">
-              <span className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">UV</span>
+              <span className="text-[11px] font-medium text-ink-dim">UV</span>
               <span className="tnum text-5xl font-bold leading-none" style={{ color: headColor }}>{n(headlineUv, headlineUv != null && headlineUv < 10 ? 1 : 0)}</span>
             </div>
             <div className="mt-1.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold" style={{ background: tint(headColor, 16), color: headColor }}>
@@ -236,7 +236,7 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
               <div className="h-3 w-full rounded-full" style={{ background: barGradient }} />
               <div className="absolute -top-1 h-5 w-[3px] -translate-x-1/2 rounded-full bg-white shadow-[0_0_0_1.5px_rgba(0,0,0,0.35)]" style={{ left: `${markerPct}%` }} />
             </div>
-            <div className="mt-1.5 flex justify-between text-[10px] font-medium uppercase tracking-wide text-ink-dim" dir="ltr">
+            <div className="mt-1.5 flex justify-between text-[11px] font-medium text-ink-dim" dir="ltr">
               <span>{p("band.low")}</span>
               <span>{p("band.moderate")}</span>
               <span>{p("band.high")}</span>
@@ -250,20 +250,20 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <HoverTip className="block" ariaLabel={p("peakLabel")} tip={{ label: p("peakLabel"), value: `UV ${n(data.peakUv, 1)}`, sub: data.peakTime ? p("peakAt", { time: data.peakTime }) : undefined, accent: data.peakBand ? UV_COLOR[data.peakBand] : ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("peakLabel")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("peakLabel")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(data.peakUv, 1)}</div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{data.peakTime ? p("peakAt", { time: data.peakTime }) : "—"}</div>
             </div>
           </HoverTip>
           <HoverTip className="block" ariaLabel={p("clearSky")} tip={{ label: p("clearSky"), value: `UV ${n(cur.uvClear, 1)}`, sub: p("clearSkyNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("clearSky")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("clearSky")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.uvClear, 1)}</div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{p("clearSkyNote")}</div>
             </div>
           </HoverTip>
           <div className="metric-tile px-3.5 py-3 sm:col-span-2">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("protection")}</div>
+            <div className="text-[11px] font-medium text-ink-dim">{p("protection")}</div>
             {data.protectStart ? (
               <>
                 <div className="tnum mt-1 text-2xl font-semibold text-ink">{numRange(data.protectStart, data.protectEnd ?? "", bcp)}</div>

@@ -249,7 +249,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
             className="metric-tile flex flex-col justify-between px-4 py-3.5 sm:col-span-2 lg:col-span-1"
             style={{ background: tint(accent, 14), boxShadow: `inset 0 0 0 1px ${tint(accent, 40)}` }}
           >
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("levelLabel")}</div>
+            <div className="text-[11px] font-medium text-ink-dim">{p("levelLabel")}</div>
             <div className="mt-1 text-2xl font-semibold leading-tight" style={{ color: accent }}>{levelName(level)}</div>
             <div className="mt-1 flex items-center gap-1.5" aria-hidden>
               {([0, 1, 2, 3, 4] as HeatStressLevel[]).map((lv) => (
@@ -259,20 +259,20 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
           </div>
           <HoverTip className="block" ariaLabel={p("apparent")} tip={{ label: p("apparent"), value: deg(cur.apparentC, 0), sub: p("apparentNote"), accent }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("apparent")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("apparent")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.apparentC, 0)}<span className="text-sm">°</span></div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{p("airTemp")}: {deg(cur.tempC, 0)}</div>
             </div>
           </HoverTip>
           <HoverTip className="block" ariaLabel={p("wetBulb")} tip={{ label: p("wetBulb"), value: deg(cur.wetBulbC, 0), sub: p("wetBulbNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("wetBulb")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("wetBulb")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.wetBulbC, 0)}<span className="text-sm">°</span></div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{p("wetBulbNote")}</div>
             </div>
           </HoverTip>
           <div className="metric-tile px-3.5 py-3">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("humidity")}</div>
+            <div className="text-[11px] font-medium text-ink-dim">{p("humidity")}</div>
             <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.humidity)} <span className="text-xs font-normal text-ink-dim">%</span></div>
             <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windKmh != null ? `${p("wind")}: ${n(cur.windKmh)} ${speedUnit("metric", lang)}` : ""}</div>
           </div>

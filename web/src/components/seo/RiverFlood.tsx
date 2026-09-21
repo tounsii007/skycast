@@ -362,7 +362,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
             </span>
           </HoverTip>
           <div className="min-w-0">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{pv("riskSection")}</div>
+            <div className="text-[11px] font-medium text-ink-dim">{pv("riskSection")}</div>
             <div className="text-lg font-semibold" style={{ color: riskColor }}>{riskLabel}</div>
             <div className="text-sm text-ink-dim">{riskLead}</div>
           </div>
@@ -374,18 +374,18 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
         <h2 className="mb-4 text-sm font-semibold text-ink">{h("currentSection")}</h2>
         <div className="grid gap-3 sm:grid-cols-3">
           <div className="metric-tile px-3.5 py-3">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("current")}</div>
+            <div className="text-[11px] font-medium text-ink-dim">{h("current")}</div>
             <div className="tnum mt-1 text-2xl font-semibold text-ink">{dnum(data.current, bcp)} <span className="text-xs font-normal text-ink-dim">{data.units}</span></div>
           </div>
           <div className="metric-tile px-3.5 py-3">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("deviation")}</div>
+            <div className="text-[11px] font-medium text-ink-dim">{h("deviation")}</div>
             <div className="tnum mt-1 text-2xl font-semibold" style={{ color: dev == null || Math.abs(dev) < 10 ? ACCENTS.info : dev > 0 ? ACCENTS.warn : ACCENTS.good }}>
               {dev == null ? "—" : `${dev > 0 ? "+" : ""}${round(dev)}%`}
             </div>
             {data.seasonalNormal != null && <div className="mt-0.5 text-[11px] text-ink-dim tnum">{h("seasonalNormal")}: {dnum(data.seasonalNormal, bcp)} {data.units}</div>}
           </div>
           <div className="metric-tile px-3.5 py-3">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("percentile")}</div>
+            <div className="text-[11px] font-medium text-ink-dim">{h("percentile")}</div>
             <div className="tnum mt-1 text-2xl font-semibold text-ink">{data.percentile != null ? `${round(data.percentile)}%` : "—"}</div>
             <div className="mt-0.5 text-[11px] text-ink-dim">{ref}</div>
           </div>
@@ -413,7 +413,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
         <div className="flex flex-wrap gap-2.5">
           {trends.map((t) => (
             <div key={t.label} className="metric-tile min-w-[7rem] px-3.5 py-2.5">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{t.label}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{t.label}</div>
               <div className="tnum mt-0.5 flex items-center gap-1 text-lg font-semibold" style={{ color: trendColor(t.v) }}>
                 <span aria-hidden="true">{trendArrow(t.v)}</span>
                 {t.v == null ? "—" : `${t.v > 0 ? "+" : ""}${round(t.v)}%`}
@@ -422,7 +422,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
           ))}
         </div>
         <div className="mt-4">
-          <div className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("past90")}</div>
+          <div className="mb-1 text-[11px] font-medium text-ink-dim">{h("past90")}</div>
           <DischargeSparkline
             values={data.past.filter((p) => p.discharge != null).map((p) => p.discharge as number)}
             dates={data.past.filter((p) => p.discharge != null).map((p) => p.date)}
@@ -441,26 +441,26 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {drivers.rain7 != null && (
               <div className="metric-tile px-3.5 py-3">
-                <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("driverRain")}</div>
+                <div className="text-[11px] font-medium text-ink-dim">{h("driverRain")}</div>
                 <div className="tnum mt-1 text-2xl font-semibold text-ink">{dnum(drivers.rain7, bcp)} <span className="text-xs font-normal text-ink-dim">mm</span></div>
               </div>
             )}
             {drivers.rainProbMax != null && (
               <div className="metric-tile px-3.5 py-3">
-                <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("driverRainProb")}</div>
+                <div className="text-[11px] font-medium text-ink-dim">{h("driverRainProb")}</div>
                 <div className="tnum mt-1 text-2xl font-semibold text-ink">{round(drivers.rainProbMax)}%</div>
               </div>
             )}
             {drivers.soilMoisture != null && soilKey && (
               <div className="metric-tile px-3.5 py-3">
-                <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("driverSoil")}</div>
+                <div className="text-[11px] font-medium text-ink-dim">{h("driverSoil")}</div>
                 <div className="tnum mt-1 text-2xl font-semibold text-ink">{round(drivers.soilMoisture * 100)}%</div>
                 <div className="mt-0.5 text-[11px] font-medium text-ink-soft">{h(soilKey)}</div>
               </div>
             )}
             {snowCm != null && (
               <div className="metric-tile px-3.5 py-3">
-                <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{h("driverSnow")}</div>
+                <div className="text-[11px] font-medium text-ink-dim">{h("driverSnow")}</div>
                 <div className="tnum mt-1 text-2xl font-semibold text-ink">{snowCm} <span className="text-xs font-normal text-ink-dim">cm</span></div>
               </div>
             )}

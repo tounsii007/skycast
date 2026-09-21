@@ -167,7 +167,7 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
       {/* ── Explore by region — continent + country sub-hubs ──────────────── */}
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{t("beach.regionExplore")}</h2>
-        <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byContinent")}</p>
+        <p className="mb-3 mt-2 text-xs font-semibold text-ink-soft">{t("beach.byContinent")}</p>
         <SuggestRow className="flex flex-wrap gap-2">
           {continentLinks.map((c) => (
             <Link key={c.slug} href={`${prefix}/beach-weather/continent/${c.slug}`} className="chip">
@@ -175,7 +175,7 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
             </Link>
           ))}
         </SuggestRow>
-        <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byCountry")}</p>
+        <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{t("beach.byCountry")}</p>
         <SuggestRow className="flex flex-wrap gap-2">
           {countryLinks.map((c) => (
             <Link key={c.slug} href={`${prefix}/beach-weather/country/${c.slug}`} className="group chip-lead">

@@ -253,7 +253,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
         tip={{ label: p(`act.${s.key}`), value: `${s.score}/100 · ${p(`band.${s.band}`)}`, sub: s.best ? p("bestWindow", { start: s.best.start, end: s.best.end }) : p("noWindow"), accent: color }}
       >
         <div className="metric-tile h-full px-3.5 py-3" style={{ borderInlineStartColor: color, borderInlineStartWidth: 3 }}>
-          <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p(`act.${s.key}`)}</div>
+          <div className="text-[11px] font-medium text-ink-dim">{p(`act.${s.key}`)}</div>
           <div className="mt-1 flex items-baseline gap-1">
             <span className="tnum text-2xl font-semibold text-ink">{s.score}</span>
             <span className="text-[11px] text-ink-dim">/100</span>
@@ -302,23 +302,23 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
         <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="metric-tile px-3.5 py-3">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("summitTemp")}</div>
+            <div className="text-[11px] font-medium text-ink-dim">{p("summitTemp")}</div>
             <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(now.summitTempC, 0)}<span className="text-sm">°</span></div>
             <div className="mt-0.5 text-[11px] text-ink-dim">{p("feelsLike")} {n(now.summitApparentC, 0)}°</div>
           </div>
           <div className="metric-tile px-3.5 py-3">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("valleyTemp")}</div>
+            <div className="text-[11px] font-medium text-ink-dim">{p("valleyTemp")}</div>
             <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(valleyStageTempC, 0)}<span className="text-sm">°</span></div>
             <div className="mt-0.5 text-[11px] text-ink-dim">{p("valleyLabel")} {m(valleyAltM)}</div>
           </div>
           <div className="metric-tile px-3.5 py-3">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("wind")}</div>
+            <div className="text-[11px] font-medium text-ink-dim">{p("wind")}</div>
             <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(now.summitWindKmh)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
             <div className="mt-0.5 text-[11px] text-ink-dim">{now.windDir != null ? compass(now.windDir, lang) : "—"} · {p("gusts")} {n(now.summitGustKmh)}</div>
           </div>
           <HoverTip className="block" ariaLabel={p("freezingLevel")} tip={{ label: p("freezingLevel"), value: m(now.freezingLevelM), sub: `${p("snowLine")}: ${m(now.snowLineM)}`, accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("freezingLevel")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("freezingLevel")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{m(now.freezingLevelM)}</div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{p("snowLine")} {m(now.snowLineM)}</div>
             </div>
@@ -332,7 +332,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
             { k: "visibility", v: now.visibilityM != null ? `${n(now.visibilityM / 1000, 1)} km` : "—" },
           ].map((x) => (
             <div key={x.k} className="inset-surface rounded-xl px-3 py-2">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p(x.k)}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p(x.k)}</div>
               <div className="tnum mt-0.5 text-base font-semibold text-ink">{x.v}</div>
             </div>
           ))}
@@ -353,7 +353,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
           {/* Hazard index — higher is worse. */}
           <HoverTip className="block" ariaLabel={p("hazard")} tip={{ label: p("hazard"), value: `${hazard.index}/100`, sub: hazard.drivers.length ? hazard.drivers.map((d) => p(`driver.${d}`)).join(" · ") : p("hazardLow"), accent: hazardColor(hazard.index) }}>
             <div className="metric-tile h-full px-3.5 py-3" style={{ borderInlineStartColor: hazardColor(hazard.index), borderInlineStartWidth: 3 }}>
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("hazard")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("hazard")}</div>
               <div className="mt-1 flex items-baseline gap-1">
                 <span className="tnum text-2xl font-semibold text-ink">{hazard.index}</span>
                 <span className="text-[11px] text-ink-dim">/100</span>
@@ -460,15 +460,15 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
           <h2 className="mb-4 text-sm font-semibold text-ink">{p("astroHeading")}</h2>
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="inset-surface rounded-xl px-3 py-2">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("sunrise")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("sunrise")}</div>
               <div className="tnum mt-0.5 text-base font-semibold text-ink">{today.sunrise ? today.sunrise.slice(11, 16) : "—"}</div>
             </div>
             <div className="inset-surface rounded-xl px-3 py-2">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("sunset")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("sunset")}</div>
               <div className="tnum mt-0.5 text-base font-semibold text-ink">{today.sunset ? today.sunset.slice(11, 16) : "—"}</div>
             </div>
             <div className="inset-surface rounded-xl px-3 py-2">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("moon")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("moon")}</div>
               <div className="mt-0.5 text-base font-semibold text-ink">{moonName}</div>
               <div className="text-[11px] text-ink-dim">{p("moonIllum", { pct: n(data.moon.illumination * 100) })}</div>
             </div>

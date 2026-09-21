@@ -294,7 +294,7 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
               <span aria-hidden className="pointer-events-none absolute -end-12 -top-16 size-44 rounded-full blur-3xl" style={{ background: tint(statusColor, 20) }} />
               <IconChip icon={StatusIcon} color={statusColor} large />
               <div className="relative min-w-0 flex-1">
-                <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{cur.rainingNow ? precipStatusLabel : p("statusDry")}</div>
+                <div className="text-[11px] font-medium text-ink-dim">{cur.rainingNow ? precipStatusLabel : p("statusDry")}</div>
                 <div className="mt-0.5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{cur.rainingNow ? precipHeadline : p("statusDryHeadline")}</div>
                 <div className="mt-0.5 text-[12px] text-ink-soft">{outlookLine}</div>
                 {/* The next two hours at a glance: one segment per step, dry steps in the calm colour. */}
@@ -318,7 +318,7 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
           <div className="metric-tile flex flex-col px-4 py-3.5">
             <div className="flex items-center gap-2">
               <IconChip icon={Droplets} color={INTENSITY_COLOR.moderate} />
-              <span className="min-w-0 truncate text-[10px] font-semibold uppercase tracking-wide text-ink-dim" title={p("precipRate")}>{p("precipRate")}</span>
+              <span className="min-w-0 truncate text-[11px] font-medium text-ink-dim" title={p("precipRate")}>{p("precipRate")}</span>
             </div>
             <div className="tnum mt-2 text-2xl font-semibold text-ink" dir="ltr">{nMm(cur.precipMm)} <span className="text-xs font-normal text-ink-dim">{p("mmPerH")}</span></div>
             {/* Intensity gauge: none / light / moderate / heavy as four equal bands, the marker on the current rate. */}
@@ -335,7 +335,7 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
           <div className="metric-tile flex flex-col px-4 py-3.5">
             <div className="flex items-center gap-2">
               <IconChip icon={Thermometer} color={tempColor} />
-              <span className="min-w-0 truncate text-[10px] font-semibold uppercase tracking-wide text-ink-dim" title={p("temperature")}>{p("temperature")}</span>
+              <span className="min-w-0 truncate text-[11px] font-medium text-ink-dim" title={p("temperature")}>{p("temperature")}</span>
             </div>
             <div className="tnum mt-2 text-2xl font-semibold text-ink">{n(cur.tempC, 0)}<span className="text-sm">°</span></div>
             <div className="mt-auto pt-3">

@@ -212,7 +212,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
           [Users, t("okt.factVisitors"), interp(t("okt.visitorsVal"), { n: facts.visitorsMillions }, code)],
         ] as const).map(([Icon, k, v]) => (
           <div key={k} className="inset-surface rounded-2xl px-3.5 py-3">
-            <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">
+            <dt className="flex items-center gap-1.5 text-[11px] font-medium text-ink-dim">
               <Icon className="size-3.5 text-brand" aria-hidden="true" />{k}
             </dt>
             <dd className="mt-1 text-sm font-semibold text-ink">{v}</dd>
@@ -243,7 +243,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
               [Wind, t("okt.avgWind"), avgWind != null ? `${fmtSpeed(avgWind, units, tag)} ${speedUnit(units, tag)}` : "—"],
             ] as const).map(([Icon, k, v]) => (
               <div key={k} className="inset-surface rounded-2xl px-3 py-2.5">
-                <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">
+                <dt className="flex items-center gap-1.5 text-[11px] font-medium text-ink-dim">
                   <Icon className="size-3.5 text-brand" aria-hidden="true" />{k}
                 </dt>
                 <dd className="tnum mt-1 text-sm font-medium text-ink">{v}</dd>
@@ -326,7 +326,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
                       chevron left "19. Sept." ~20 px too little on a 390 px phone (15.09.2026). */}
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="text-xs font-semibold uppercase tracking-wide text-ink-dim">{dfWeekday.format(D(d.date))}</div>
+                      <div className="text-xs font-semibold text-ink-soft">{dfWeekday.format(D(d.date))}</div>
                       <div className="whitespace-nowrap text-sm font-semibold text-ink">{dfDay.format(D(d.date))}</div>
                       <span className={`mt-1 inline-flex w-fit rounded-full px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${d.source === "forecast" ? "bg-brand/20 text-brand" : "bg-veil-strong text-ink-dim"}`}>
                         {d.source === "forecast" ? t("okt.badgeForecast") : t("okt.badgeTypical")}
@@ -465,7 +465,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
             [Users, t("okt.knowAdmission"), t("okt.knowFree")],
           ] as const).map(([Icon, k, v]) => (
             <div key={k} className="inset-surface rounded-2xl px-3.5 py-3">
-              <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">
+              <dt className="flex items-center gap-1.5 text-[11px] font-medium text-ink-dim">
                 <Icon className="size-3.5 text-brand" aria-hidden="true" />{k}
               </dt>
               <dd className="mt-1 text-sm font-medium text-ink">{v}</dd>
@@ -491,7 +491,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
               if (!list.length) return null;
               return (
                 <div key={g}>
-                  <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label}</div>
+                  <div className="text-[11px] font-medium text-ink-dim">{label}</div>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                     {list.map((p) => (
                       <Link

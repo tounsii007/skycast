@@ -85,7 +85,7 @@ export function ChangeCard({ label, sub, metric, unit, tone, models, pct = false
   return (
     <div className="inset-surface flex flex-col rounded-2xl p-4">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{label}</span>
+        <span className="text-xs font-semibold text-ink-soft">{label}</span>
         <DeltaChip metric={metric} unit={unit} tone={tone} pct={pct} />
       </div>
       <div dir="ltr" className="mt-2 flex items-baseline gap-1.5">

@@ -58,7 +58,7 @@ export function CityDistributor({ lang, kind }: { lang: string; kind: "hourly" |
           : POPULAR_CITIES_BY_REGION
         ).map((group) => (
           <div key={group.region}>
-            <h3 className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{ps(l, REGION_KEY[group.region])}</h3>
+            <h3 className="text-[11px] font-medium text-ink-dim">{ps(l, REGION_KEY[group.region])}</h3>
             {/* EINE ZEILE JE KATEGORIE — und kein Verweis geht dabei verloren.
                 Acht Staedte mal sechs Kategorien brachen auf dem Telefon in drei Zeilen um
                 (gemessen: 148 px je Kategorie, 375 px Breite), auf mittleren Ansichten in

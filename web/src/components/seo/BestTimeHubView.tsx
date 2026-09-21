@@ -106,7 +106,7 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
           <h2 className="text-sm font-semibold text-ink">{t("bt.regionExplore")}</h2>
           {continentLinks.length > 0 && (
             <>
-              <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byContinent")}</p>
+              <p className="mb-3 mt-2 text-xs font-semibold text-ink-soft">{t("beach.byContinent")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {continentLinks.map((c) => (
                   <Link key={c.slug} href={`${prefix}/best-time-to-visit/continent/${c.slug}`} className="chip">
@@ -118,7 +118,7 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
           )}
           {countryLinks.length > 0 && (
             <>
-              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byCountry")}</p>
+              <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{t("beach.byCountry")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {countryLinks.map((c) => (
                   <Link key={c.slug} href={`${prefix}/best-time-to-visit/country/${c.slug}`} className="group chip-lead">
@@ -162,7 +162,7 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
         <ul className="mt-4 grid gap-2 sm:grid-cols-3">
           {[["bt.f1L", "bt.f1"], ["bt.f2L", "bt.f2"], ["bt.f3L", "bt.f3"]].map(([l, x]) => (
             <li key={l} className="inset-surface rounded-2xl px-3.5 py-3">
-              <span className="block text-xs font-semibold uppercase tracking-wide text-accent">{t(l)}</span>
+              <span className="block text-xs font-semibold text-accent">{t(l)}</span>
               <span className="mt-1 block text-[13px] leading-snug text-ink-soft">{t(x)}</span>
             </li>
           ))}

@@ -23,7 +23,7 @@ export function ViewIntro({ view, lang: propLang }: { view: string; lang?: strin
       <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {intro.groups.map((g) => (
           <li key={g.label} className="inset-surface rounded-2xl px-3.5 py-3">
-            <span className="block text-xs font-semibold uppercase tracking-wide text-accent">{g.label}</span>
+            <span className="block text-xs font-semibold text-accent">{g.label}</span>
             <span className="mt-1 block text-[13px] leading-snug text-ink-soft">{g.text}</span>
           </li>
         ))}

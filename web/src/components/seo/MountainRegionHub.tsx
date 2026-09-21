@@ -189,7 +189,7 @@ export function MountainRegionHub({
 
           {related.neighbors.length > 0 && (
             <>
-              <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("neighborHubs")}</p>
+              <p className="mb-3 mt-2 text-xs font-semibold text-ink-soft">{p("neighborHubs")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {related.neighbors.map((c) => (
                   <Link key={c.slug} href={`${prefix}/mountains/country/${c.slug}`} className="group chip-lead">
@@ -203,7 +203,7 @@ export function MountainRegionHub({
 
           {related.european.length > 0 && (
             <>
-              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("europeHubs")}</p>
+              <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{p("europeHubs")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {related.european.map((c) => (
                   <Link key={c.slug} href={`${prefix}/mountains/country/${c.slug}`} className="group chip-lead">
@@ -217,7 +217,7 @@ export function MountainRegionHub({
 
           {related.continents.length > 0 && (
             <>
-              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("byContinent")}</p>
+              <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{p("byContinent")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {related.continents.map((c) => (
                   <Link key={c.slug} href={`${prefix}/mountains/continent/${c.slug}`} className="chip">

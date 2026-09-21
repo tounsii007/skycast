@@ -292,7 +292,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
               <Flower2 className="size-5" style={{ color: worst.color }} aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{pp(lang, "strongestToday")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{pp(lang, "strongestToday")}</div>
               <div className="flex flex-wrap items-baseline gap-x-2 leading-tight">
                 <span className="text-xl font-semibold" style={{ color: worst.color }}>{worst.riskLabel}</span>
                 <span className="truncate text-sm text-ink-soft">{worst.label}</span>
@@ -303,12 +303,12 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
           <dl className="mt-4 grid grid-cols-3 gap-2">
             {/* Current reading of the dominant allergen. */}
             <div className="metric-tile px-3 py-2.5">
-              <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{pp(lang, "currentLoad")}</dt>
+              <dt className="text-[11px] font-medium text-ink-dim">{pp(lang, "currentLoad")}</dt>
               <dd className="mt-0.5"><span className="tnum text-base font-semibold text-ink">{fmtGrains(worstCurrent)}</span><span className="ms-0.5 text-[11px] text-ink-dim">/m³</span></dd>
             </div>
             {/* Today's forecast peak for that allergen. */}
             <div className="metric-tile px-3 py-2.5">
-              <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{pp(lang, "dailyMax")}</dt>
+              <dt className="text-[11px] font-medium text-ink-dim">{pp(lang, "dailyMax")}</dt>
               <dd className="mt-0.5">
                 {worstDailyMax != null
                   ? <><span className="tnum text-base font-semibold text-ink">{fmtGrains(worstDailyMax)}</span><span className="ms-0.5 text-[11px] text-ink-dim">/m³</span></>
@@ -317,7 +317,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
             </div>
             {/* How many of the six allergens are active (rank ≥ Low) — now clearly a count. */}
             <div className="metric-tile px-3 py-2.5">
-              <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{pp(lang, "activeTypes")}</dt>
+              <dt className="text-[11px] font-medium text-ink-dim">{pp(lang, "activeTypes")}</dt>
               <dd className="mt-0.5"><span className="tnum text-base font-semibold text-ink">{fmtNum(activeCount, bcp)}</span><span className="ms-0.5 text-[11px] text-ink-dim">/ {fmtNum(TYPES.length, bcp)}</span></dd>
             </div>
           </dl>
@@ -360,7 +360,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
           <div className="grid grid-cols-4 gap-2">
             {outlook.map((d) => (
               <div key={d.date} className="metric-tile flex flex-col items-center gap-1.5 px-2 py-3 text-center">
-                <span className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{weekday(d.date)}</span>
+                <span className="text-[11px] font-medium text-ink-dim">{weekday(d.date)}</span>
                 <span className="size-7 rounded-full" style={{ background: `${tint(d.color, 13)}`, border: `2px solid ${d.color}` }} aria-hidden="true" />
                 <span className="text-[11px] font-semibold" style={{ color: d.rank > 0 ? d.color : undefined }}>{d.label}</span>
                 {d.rank > 0 && <span className="w-full truncate text-[10px] text-ink-dim">{ps(lang, `pollen.type.${d.topKey}`)}</span>}
@@ -415,7 +415,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
             return (
             <div key={row.key} className="metric-tile flex flex-col px-3.5 py-3">
               {row.rank > 0 && <span aria-hidden="true" className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-40 blur-2xl" style={{ background: row.color }} />}
-              <dt className="relative flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">
+              <dt className="relative flex items-center gap-1.5 text-[11px] font-medium text-ink-dim">
                 <Icon className="size-3.5 shrink-0" style={{ color: row.rank > 0 ? row.color : undefined }} aria-hidden="true" />
                 <span className="truncate">{row.label}</span>
               </dt>

@@ -65,7 +65,7 @@ export function PollenAmpel({
           ))}
         </div>
         <div className="min-w-0">
-          <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{title}</div>
+          <div className="text-[11px] font-medium text-ink-dim">{title}</div>
           <div className="text-2xl font-semibold leading-tight" style={{ color }}>{verdict}</div>
           <p className="mt-1 text-xs leading-relaxed text-ink-soft">{advice}</p>
         </div>
@@ -76,7 +76,7 @@ export function PollenAmpel({
       <dl className="relative mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
         {items.map((it) => (
           <div key={it.label} className="metric-tile px-3 py-2.5">
-            <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{it.label}</dt>
+            <dt className="text-[11px] font-medium text-ink-dim">{it.label}</dt>
             <dd className="tnum mt-0.5 text-sm font-semibold" style={{ color: it.tone ? TONE_COLOR[it.tone] : undefined }}>{it.value}</dd>
           </div>
         ))}

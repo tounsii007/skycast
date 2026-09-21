@@ -380,7 +380,7 @@ function WarmingHero({ brief, t, lang, nAdverse, nBenign, cityName }: { brief: C
       )}
       <div className="flex flex-wrap items-end justify-between gap-4 p-5">
         <div>
-          <div className="text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{fillCr(t.heroEyebrow, { year: brief.futurePeriod.end + 1 })}</div>
+          <div className="text-xs font-semibold text-ink-soft">{fillCr(t.heroEyebrow, { year: brief.futurePeriod.end + 1 })}</div>
           <div className="tnum mt-1 text-4xl font-bold tracking-tight" style={{ color: meanTemp ? riskColor(meanTemp) : "#e2593d" }}>
             {signed(brief.warming, 1)} °C
           </div>

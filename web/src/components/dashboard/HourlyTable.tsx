@@ -97,7 +97,7 @@ export function HourlyTable() {
       <div className="-mx-1 overflow-x-auto px-1">
         <table className="w-full text-start text-sm tabular-nums">
           <thead>
-            <tr className="border-b border-strong text-[11px] uppercase tracking-wide text-ink-dim">
+            <tr className="border-b border-strong text-[11px] font-medium text-ink-dim">
               {th(ht.time, ht.time)}
               {th(ht.temp, "°")}
               {th(L.feels, L.feels, COL.feels)}

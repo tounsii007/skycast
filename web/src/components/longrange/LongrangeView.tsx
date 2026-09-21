@@ -133,7 +133,7 @@ function SkillBanner({ lr, t, tag }: { lr: Longrange; t: T; tag: string }) {
         <div className="flex items-center gap-3 sm:border-s sm:border-veil-strong sm:ps-6">
           <Gauge value={pct} max={100} color={color} size={72} thickness={7} label={fmtNum(pct, tag)} labelNode={<CountUp value={pct} format={(v) => fmtNum(Math.round(v), tag)} />} sublabel={bandWord} name={t("lr.confidence")} tip={{ label: t("lr.confidence"), value: `${fmtNum(pct, tag)} % · ${bandWord}`, sub: `${t("lr.spread")} ${n0(lr.meanSpreadK, tag)} K`, accent: color }} />
           <div className="min-w-0 text-xs leading-relaxed">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{t("lr.confidence")}</div>
+            <div className="text-[11px] font-medium text-ink-dim">{t("lr.confidence")}</div>
             <div className="font-semibold" style={{ color }}>{bandWord}</div>
             <div className="tnum text-ink-dim">⌀ {t("lr.spread")} {n0(lr.meanSpreadK, tag)} K</div>
             {lr.members > 0 && <div className="tnum text-ink-dim">{t("lr.members").replace("{n}", fmtNum(lr.members, tag))}</div>}

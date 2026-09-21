@@ -1043,7 +1043,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 <dl className="mt-3 grid grid-cols-3 gap-2">
                   {tmDayparts.map((p) => (
                     <div key={p.key} className="inset-surface rounded-2xl px-3 py-2 text-center">
-                      <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{appStr(p.key)}</dt>
+                      <dt className="text-[11px] font-medium text-ink-dim">{appStr(p.key)}</dt>
                       {p.r ? (
                         <dd className="tnum mt-1 text-sm font-semibold">
                           <span style={{ color: tempInk(p.r.min) }}>{round(p.r.min)}°</span>

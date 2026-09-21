@@ -67,7 +67,7 @@ export function SunPanel({ lang, sunriseIso, sunsetIso, uvMax, tz }: {
               <Icon className="size-4" style={{ color }} aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label}</dt>
+              <dt className="text-[11px] font-medium text-ink-dim">{label}</dt>
               <dd className="tnum truncate text-sm font-semibold" style={{ color }} dir="ltr">{value}</dd>
             </div>
           </div>

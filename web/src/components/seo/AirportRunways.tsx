@@ -50,7 +50,7 @@ export function AirportRunways({ lang, kind, iata, data, lat, lon, tzLabel, wind
             <div key={label} className="inset-surface flex items-center gap-3 rounded-2xl px-3 py-2.5">
               <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-veil"><Icon className="size-4 text-ink-soft" aria-hidden="true" /></span>
               <div className="min-w-0">
-                <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label}</dt>
+                <dt className="text-[11px] font-medium text-ink-dim">{label}</dt>
                 <dd className="tnum min-w-0 text-sm font-medium text-ink [overflow-wrap:anywhere] sm:truncate" dir="ltr">{value}</dd>
               </div>
             </div>
@@ -72,7 +72,7 @@ export function AirportRunways({ lang, kind, iata, data, lat, lon, tzLabel, wind
           {active && kind !== "closed" && (
             <div className="mt-3 rounded-2xl p-4" style={{ background: tint(ACCENTS.info, 8), boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.info, 18)}` }}>
               <div className="flex items-center gap-3">
-                <span className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{s("rwyActive")}</span>
+                <span className="text-[11px] font-medium text-ink-dim">{s("rwyActive")}</span>
                 <span className="rounded-lg bg-black/30 px-2.5 py-1 font-mono text-base font-bold text-ink" dir="ltr">{active.wind.endIdent ?? apStr(lang, "factVisibilityNone")}</span>
               </div>
               <div className="mt-3 grid grid-cols-3 gap-2.5">
@@ -88,7 +88,7 @@ export function AirportRunways({ lang, kind, iata, data, lat, lon, tzLabel, wind
                   return tiles.map((t) => (
                     <div key={t.label} className={t.label === s("rwyCrosswind") ? "col-span-2" : ""} style={{ background: tint(t.color, 12), borderRadius: 16 }}>
                       <div className="px-3 py-2.5">
-                        <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{t.label}</div>
+                        <div className="text-[11px] font-medium text-ink-dim">{t.label}</div>
                         <div className="tnum text-lg font-bold" style={{ color: t.color }} dir="ltr">{t.value}</div>
                         {"sub" in t && t.sub && <div className="text-[11px] text-ink-dim">{t.sub}</div>}
                       </div>

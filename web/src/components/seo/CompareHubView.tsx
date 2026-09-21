@@ -138,7 +138,7 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
         <h2 className="text-sm font-semibold text-ink">{t("cmp.popularTitle")}</h2>
         {COMPARE_GROUPS.map((g) => (
           <div key={g.key} className="rounded-3xl glass p-5">
-            <h3 className="text-xs font-semibold uppercase tracking-wide text-ink-dim">{t(CAT_LABEL[g.key])}</h3>
+            <h3 className="text-xs font-semibold text-ink-soft">{t(CAT_LABEL[g.key])}</h3>
             <SuggestRow className="mt-3 flex flex-wrap gap-2">
               {g.pairs.map((p) => (
                 <Link key={p.slug} href={localePath(`/weather-compare/${p.slug}`, code)} className="group chip-icon">

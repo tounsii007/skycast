@@ -395,7 +395,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
 
       <section className="rounded-3xl glass p-5" aria-label={interp(t("cmp.title"), { a: aName, b: bName }, code)}>
         {/* Column orientation: which flag is the left value vs the right value. */}
-        <div className="mb-2 flex items-center gap-2.5 px-1 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">
+        <div className="mb-2 flex items-center gap-2.5 px-1 text-xs font-semibold text-ink-soft">
           <span className="flex-1">{t("cmp.metric")}</span>
           <span className="inline-flex items-center gap-1.5"><Flag code={a.countryCode} className="text-sm" /><span className="hidden text-ink-soft sm:inline">{aName}</span></span>
           <span className="opacity-40">·</span>
@@ -447,7 +447,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
                       />
                     </span>
                   ) : (
-                    <span className="shrink-0 px-2 text-[10px] uppercase tracking-wide text-ink-dim">vs</span>
+                    <span className="shrink-0 px-2 text-[11px] font-medium text-ink-dim">vs</span>
                   )}
                   <span className={valCls(r.bHot, r.better === "b")} style={valColor(r.bHot, r.better === "b") ? { color: valColor(r.bHot, r.better === "b") } : undefined}>{r.b}</span>
                 </div>
@@ -497,7 +497,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
                 </button>
               ))}
             </div>
-            <div className="mt-4 flex items-center gap-2 px-1 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">
+            <div className="mt-4 flex items-center gap-2 px-1 text-xs font-semibold text-ink-soft">
               <span className="w-20 text-end"><Flag code={a.countryCode} className="text-sm" /></span>
               <span className="flex-1" />
               <span className="w-20"><Flag code={b.countryCode} className="text-sm" /></span>
@@ -506,7 +506,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
               {rows.map((r) => (
                 <div key={r.label} className="flex items-center gap-2 text-sm">
                   <span className={`w-20 text-end tnum ${r.aw ? "font-semibold text-good" : "text-ink-soft"}`}>{r.av}</span>
-                  <span className="flex-1 text-center text-[10px] uppercase tracking-wide text-ink-dim">{r.label}</span>
+                  <span className="flex-1 text-center text-[11px] font-medium text-ink-dim">{r.label}</span>
                   <span className={`w-20 tnum ${r.bw ? "font-semibold text-good" : "text-ink-soft"}`}>{r.bv}</span>
                 </div>
               ))}

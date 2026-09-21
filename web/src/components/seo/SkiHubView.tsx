@@ -169,7 +169,7 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
           <h2 className="text-sm font-semibold text-ink">{t("ski.regionExplore")}</h2>
           {continentLinks.length > 0 && (
             <>
-              <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byContinent")}</p>
+              <p className="mb-3 mt-2 text-xs font-semibold text-ink-soft">{t("beach.byContinent")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {continentLinks.map((c) => (
                   <Link key={c.slug} href={`${prefix}/ski-weather/continent/${c.slug}`} className="chip">
@@ -181,7 +181,7 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
           )}
           {countryLinks.length > 0 && (
             <>
-              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byCountry")}</p>
+              <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{t("beach.byCountry")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {countryLinks.map((c) => (
                   <Link key={c.slug} href={`${prefix}/ski-weather/country/${c.slug}`} className="group chip-lead">

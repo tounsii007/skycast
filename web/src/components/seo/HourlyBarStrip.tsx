@@ -61,7 +61,7 @@ export function HourlyBarStrip({ heading, bars }: { heading: string; bars: HourB
 
   return (
     <div className="mt-5">
-      <div className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{heading}</div>
+      <div className="mb-2 text-[11px] font-medium text-ink-dim">{heading}</div>
       <div className="relative" dir="ltr">
         {hover != null && tip && (
           <div

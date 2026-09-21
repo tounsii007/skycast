@@ -89,7 +89,7 @@ export function SurfSpotsHubView({ lang }: { lang: PageLang }) {
           <h2 className="text-sm font-semibold text-ink">{p("surfspot.regionExplore")}</h2>
           {continents.length > 0 && (
             <>
-              <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("summit.byContinent")}</p>
+              <p className="mb-3 mt-2 text-xs font-semibold text-ink-soft">{p("summit.byContinent")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {continents.map((c) => (
                   <Link key={c.slug} href={`${prefix}${HUB_PATH}/continent/${c.slug}`} className="chip">
@@ -101,7 +101,7 @@ export function SurfSpotsHubView({ lang }: { lang: PageLang }) {
           )}
           {countries.length > 0 && (
             <>
-              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("summit.byCountry")}</p>
+              <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{p("summit.byCountry")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {countries.map((c) => (
                   <Link key={c.slug} href={`${prefix}${HUB_PATH}/country/${c.slug}`} className="group chip-lead">

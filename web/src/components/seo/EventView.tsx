@@ -272,7 +272,7 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
               [t("ev.uvIndex"), `${fmtNum(round(live.uv), tag)}`],
             ] as const).map(([k, v]) => (
               <div key={k} className="inset-surface rounded-2xl px-3 py-2.5">
-                <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{k}</dt>
+                <dt className="text-[11px] font-medium text-ink-dim">{k}</dt>
                 <dd className="tnum mt-1 text-sm font-medium text-ink">{v}</dd>
               </div>
             ))}
@@ -317,7 +317,7 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
               [Wind, t("okt.avgWind"), avgWind != null ? `${fmtSpeed(avgWind, units, tag)} ${speedUnit(units, tag)}` : "—"],
             ] as const).map(([Icon, k, v]) => (
               <div key={k} className="inset-surface rounded-2xl px-3 py-2.5">
-                <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-dim"><Icon className="size-3.5 text-brand" aria-hidden="true" />{k}</dt>
+                <dt className="flex items-center gap-1.5 text-[11px] font-medium text-ink-dim"><Icon className="size-3.5 text-brand" aria-hidden="true" />{k}</dt>
                 <dd className="tnum mt-1 text-sm font-medium text-ink">{v}</dd>
               </div>
             ))}

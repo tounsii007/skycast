@@ -156,7 +156,7 @@ export function CityWeatherFallback({
         <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
           {facts.map((f) => (
             <div key={f.label} className="metric-tile px-3.5 py-3">
-              <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">
+              <dt className="flex items-center gap-1.5 text-[11px] font-medium text-ink-dim">
                 <f.icon className="size-3.5 shrink-0" aria-hidden="true" />
                 {f.label}
               </dt>

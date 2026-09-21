@@ -1480,7 +1480,7 @@ export function WeatherMap() {
             aria-hidden="true"
           />
           <span className="min-w-0 flex-1">
-            <span className="block text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{t("map.basemap")}</span>
+            <span className="block text-[11px] font-medium text-ink-dim">{t("map.basemap")}</span>
             <span className="block truncate text-xs font-semibold text-ink">{activeBasemap ? t(activeBasemap.labelKey) : ""}</span>
           </span>
           <ChevronDown className={`size-4 shrink-0 transition-transform ${stylesOpen ? "rotate-180" : ""}`} aria-hidden="true" />
@@ -1541,7 +1541,7 @@ function MapPinnedIcon() {
 function PointMetric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-lg bg-veil/60 px-2 py-1.5">
-      <div className="truncate text-[10px] font-medium uppercase tracking-wide text-ink-dim">{label}</div>
+      <div className="truncate text-[11px] font-medium text-ink-dim">{label}</div>
       <div className="tnum text-sm font-semibold text-ink">{value}</div>
     </div>
   );

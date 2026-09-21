@@ -83,7 +83,7 @@ export async function ViewExampleForecast({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[420px] border-collapse text-sm">
             <thead>
-              <tr className="text-start text-xs uppercase tracking-wide text-ink-dim">
+              <tr className="text-start text-xs font-medium text-ink-dim">
                 <th className="py-1.5 pe-3 font-semibold">Day</th>
                 {cols.map((c) => (
                   <th key={c.key} className="py-1.5 pe-3 font-semibold">{c.label}</th>

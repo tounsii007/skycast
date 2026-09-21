@@ -138,7 +138,7 @@ function Tiles({ tiles, cols = "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" }: { 
     <dl className={`mt-3 grid gap-2 ${cols}`}>
       {tiles.map((t) => (
         <div key={t.label} className="metric-tile flex flex-col px-3 py-2.5">
-          <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{t.label}</dt>
+          <dt className="text-[11px] font-medium text-ink-dim">{t.label}</dt>
           <dd className="mt-1 flex flex-wrap items-baseline gap-x-2">
             <span className="text-sm font-semibold" style={t.color ? { color: t.color } : undefined}>{t.value}</span>
             {t.note && <span className="tnum text-[11px] text-ink-dim">{t.note}</span>}
@@ -175,11 +175,11 @@ function PollenBody({ block }: { block: HubPollenBlock }) {
 
       {block.outlook.length > 1 && (
         <>
-          <h3 className="mt-4 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{block.outlookTitle}</h3>
+          <h3 className="mt-4 text-[11px] font-medium text-ink-dim">{block.outlookTitle}</h3>
           <ul className="mt-2 grid grid-cols-4 gap-2">
             {block.outlook.map((d) => (
               <li key={d.day} className="metric-tile flex flex-col items-center gap-1 px-2 py-2.5 text-center">
-                <span className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{d.day}</span>
+                <span className="text-[11px] font-medium text-ink-dim">{d.day}</span>
                 <span className="size-6 rounded-full" style={{ background: tint(d.color, 13), border: `2px solid ${d.color}` }} aria-hidden="true" />
                 <span className="text-[11px] font-semibold" style={{ color: d.color }}>{d.label}</span>
                 {d.type && <span className="w-full truncate text-[10px] text-ink-dim">{d.type}</span>}
@@ -189,7 +189,7 @@ function PollenBody({ block }: { block: HubPollenBlock }) {
         </>
       )}
 
-      <h3 className="mt-4 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{block.typesTitle}</h3>
+      <h3 className="mt-4 text-[11px] font-medium text-ink-dim">{block.typesTitle}</h3>
       <Tiles tiles={block.types} />
     </>
   );
@@ -219,7 +219,7 @@ function AirBody({ block }: { block: HubAirBlock }) {
           Balken und Beschriftungen kommen fertig aus der Route. */}
       {block.trend && <div className="mt-4"><HourlyBarStrip heading={block.trend.heading} bars={block.trend.bars} /></div>}
 
-      <h3 className="mt-4 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{block.pollutantsTitle}</h3>
+      <h3 className="mt-4 text-[11px] font-medium text-ink-dim">{block.pollutantsTitle}</h3>
       <Tiles tiles={block.pollutants} />
 
       <div className="mt-3 flex items-center gap-2.5 rounded-2xl px-3 py-2.5" style={{ background: tint(block.dominant.color, 12) }}>

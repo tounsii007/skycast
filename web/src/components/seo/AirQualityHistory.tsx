@@ -181,7 +181,7 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
 
   const stat = (label: string, value: string, color?: string) => (
     <div className="rounded-2xl bg-veil px-3 py-2.5 ring-1 ring-white/[0.06]">
-      <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label}</div>
+      <div className="text-[11px] font-medium text-ink-dim">{label}</div>
       <div className="mt-0.5 truncate text-sm font-semibold" style={{ color: color ?? "var(--ink)" }}>{value}</div>
     </div>
   );

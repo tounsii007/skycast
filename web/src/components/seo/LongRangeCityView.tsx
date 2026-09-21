@@ -187,7 +187,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
             {lr.outlook.map((w) => (
               <div key={w.from} className="relative inset-surface overflow-hidden rounded-2xl px-3 py-3">
                 <span className="absolute inset-x-0 top-0 h-1" style={{ background: tempColor(w.normalMeanC) }} aria-hidden="true" />
-                <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{weekRange(w.from, w.to, bcp)}</dt>
+                <dt className="text-[11px] font-medium text-ink-dim">{weekRange(w.from, w.to, bcp)}</dt>
                 <dd className="tnum mt-1 text-lg font-semibold" style={{ color: tempInk(w.normalMeanC) }}>{num(w.normalMeanC)} °C</dd>
                 <dd className="text-[10px] text-ink-dim">{s("outlookRain", { mm: num(w.normalPrecipMm) })}</dd>
               </div>

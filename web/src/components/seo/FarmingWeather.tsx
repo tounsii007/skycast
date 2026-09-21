@@ -193,26 +193,26 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <HoverTip className="block" ariaLabel={p("soilTempSurface")} tip={{ label: p("soilTempSurface"), value: `${n(cur.soilTempSurfaceC, 1)} °C`, sub: p("soilTempSurfaceNote"), accent: SOIL }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("soilTempSurface")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("soilTempSurface")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.soilTempSurfaceC, 1)}<span className="text-sm">°</span></div>
             </div>
           </HoverTip>
           <HoverTip className="block" ariaLabel={p("soilMoistureSurface")} tip={{ label: p("soilMoistureSurface"), value: `${vwc(cur.soilMoistureSurface)} m³/m³`, sub: soilStateLabel, accent: WATER }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("soilMoistureSurface")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("soilMoistureSurface")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{vwc(cur.soilMoistureSurface)}</div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{soilStateLabel}</div>
             </div>
           </HoverTip>
           <HoverTip className="block" ariaLabel={p("et0Today")} tip={{ label: p("et0Today"), value: mm(data.et0Today), sub: p("et0Note"), accent: ACCENTS.hot }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("et0Today")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("et0Today")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(data.et0Today, 1)} <span className="text-xs font-normal text-ink-dim">mm</span></div>
             </div>
           </HoverTip>
           <HoverTip className="block" ariaLabel={p("rainToday")} tip={{ label: p("rainToday"), value: mm(data.precipToday), sub: p("rainNote"), accent: WATER }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("rainToday")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("rainToday")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(data.precipToday, 1)} <span className="text-xs font-normal text-ink-dim">mm</span></div>
             </div>
           </HoverTip>
@@ -233,7 +233,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Soil temperature by depth */}
           <div>
-            <h3 className="mb-3 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("soilTempProfile")}</h3>
+            <h3 className="mb-3 text-xs font-semibold text-ink-soft">{p("soilTempProfile")}</h3>
             <ul className="space-y-2.5" dir="ltr">
               {data.soilTemps.map((l) => {
                 const widthPct = Math.max(8, (l.depthCm / maxTempDepth) * 100);
@@ -259,7 +259,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
 
           {/* Soil moisture by depth */}
           <div>
-            <h3 className="mb-3 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("soilMoistureProfile")}</h3>
+            <h3 className="mb-3 text-xs font-semibold text-ink-soft">{p("soilMoistureProfile")}</h3>
             <ul className="space-y-2.5" dir="ltr">
               {data.soilMoisture.map((l) => {
                 const frac = l.value != null ? Math.min(1, l.value / MOIST_FULL) : 0;

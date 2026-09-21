@@ -276,7 +276,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
         <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className="inset-surface rounded-2xl px-3 py-3">
-              <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-ink-dim" style={{ color: s.accent }}>{s.icon}<span className="truncate text-ink-dim">{s.label}</span>{s.tip && <InfoTip label={s.tip} place="bottom" className="ms-auto" />}</dt>
+              <dt className="flex items-center gap-1.5 text-[11px] font-medium text-ink-dim" style={{ color: s.accent }}>{s.icon}<span className="truncate text-ink-dim">{s.label}</span>{s.tip && <InfoTip label={s.tip} place="bottom" className="ms-auto" />}</dt>
               <dd className="tnum mt-1 text-base font-semibold text-ink">{s.value}</dd>
             </div>
           ))}

@@ -84,7 +84,7 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
         <section className="rounded-3xl glass p-5">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{d.future.headlineWarming}</p>
+              <p className="text-xs font-semibold text-ink-soft">{d.future.headlineWarming}</p>
               <p className="mt-1 flex items-baseline gap-2">
                 <span className="tnum text-5xl font-bold" style={{ color: "var(--color-hot)" }}>{signed(proj.meanTemp.delta)} °C</span>
                 <span className="text-sm text-ink-soft">{d.future.vsBaseline}</span>
@@ -128,7 +128,7 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
         <section className="rounded-3xl glass p-5">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{d.temperature.headline}</p>
+              <p className="text-xs font-semibold text-ink-soft">{d.temperature.headline}</p>
               <p className="mt-1 flex items-baseline gap-2">
                 <span className="tnum text-5xl font-bold" style={{ color: "var(--color-hot)" }}>{signed(proj.meanTemp.delta)} °C</span>
                 <span className="text-sm text-ink-soft">{oneDp(proj.meanTemp.baseline)}° → {oneDp(proj.meanTemp.future)}°</span>
@@ -151,7 +151,7 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
           <dl className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {proj.seasons.map((s) => (
               <div key={s.season} className="inset-surface rounded-2xl p-3">
-                <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{labels[s.season]}</dt>
+                <dt className="text-[11px] font-medium text-ink-dim">{labels[s.season]}</dt>
                 <dd className="tnum mt-0.5 text-lg font-bold text-ink">{signed(s.tempDelta)}°</dd>
                 <dd className="tnum text-[11px] text-ink-soft">{oneDp(s.tempBaseline)}° → {oneDp(s.tempFuture)}°</dd>
               </div>
@@ -183,7 +183,7 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
         <section className="rounded-3xl glass p-5">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{d.heatRisk.exposureLabel}</p>
+              <p className="text-xs font-semibold text-ink-soft">{d.heatRisk.exposureLabel}</p>
               <p className="mt-1 text-3xl font-bold" style={{ color: "var(--color-hot)" }}>{d.heat[hk]}</p>
               <p className="mt-1 max-w-md text-xs text-ink-soft">{fmt(d.heatRisk.exposureIn, { city: city.name, note: d.heat[noteKey] }, lang)}</p>
             </div>
@@ -245,7 +245,7 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
       <section className="rounded-3xl glass p-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{d.rainfall.headline}</p>
+            <p className="text-xs font-semibold text-ink-soft">{d.rainfall.headline}</p>
             <p className="mt-1 flex items-baseline gap-2">
               <span className="tnum text-5xl font-bold" style={{ color: annPct >= 0 ? "var(--color-info)" : "var(--color-warn)" }}>{pctStr(annPct)}</span>
               <span className="text-sm text-ink-soft">{round(proj.annualPrecip.baseline)} → {round(proj.annualPrecip.future)} mm/yr</span>

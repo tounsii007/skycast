@@ -191,26 +191,26 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <HoverTip className="block" ariaLabel={p("thermalTop")} tip={{ label: p("thermalTop"), value: m(cur.thermalTopM), sub: p("thermalTopNote"), accent: SOAR }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("thermalTop")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("thermalTop")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{m(cur.thermalTopM)}</div>
               {cur.cloudBaseM != null && <div className="mt-0.5 text-[11px] text-ink-dim">{p("cloudBase")}: {m(cur.cloudBaseM)}</div>}
             </div>
           </HoverTip>
           <HoverTip className="block" ariaLabel={p("strength.label")} tip={{ label: p("strength.label"), value: strengthLabel(cur.strength), sub: p("strengthNote"), accent: SOAR }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("strength.label")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("strength.label")}</div>
               <div className="mt-1 text-2xl font-semibold text-ink">{strengthLabel(cur.strength)}</div>
             </div>
           </HoverTip>
           <HoverTip className="block" ariaLabel={p("instability")} tip={{ label: p("instability"), value: `${n(cur.cape)} J/kg`, sub: p("instabilityNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("instability")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("instability")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.cape)} <span className="text-xs font-normal text-ink-dim">J/kg</span></div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{p("liftedIndex")}: {n(cur.liftedIndex, 1)}</div>
             </div>
           </HoverTip>
           <div className="metric-tile px-3.5 py-3">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("wind")}</div>
+            <div className="text-[11px] font-medium text-ink-dim">{p("wind")}</div>
             <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.wind10)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
             <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windDir != null ? compass(cur.windDir, lang) : "—"}</div>
           </div>
@@ -257,7 +257,7 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
           {windBands.map((b) => (
             <HoverTip key={b.key} className="block" ariaLabel={`${b.label} ${n(b.v)} ${speedUnit("metric", lang)}`} tip={{ label: b.label, value: `${n(b.v)} ${speedUnit("metric", lang)}`, sub: b.note, accent: ACCENTS.info }}>
               <div className="metric-tile px-3.5 py-3">
-                <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{b.label}</div>
+                <div className="text-[11px] font-medium text-ink-dim">{b.label}</div>
                 <div className="tnum mt-1 text-xl font-semibold text-ink">{n(b.v)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
                 <div className="mt-0.5 text-[11px] text-ink-dim">{b.note}</div>
               </div>

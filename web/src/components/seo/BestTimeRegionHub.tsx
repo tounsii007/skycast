@@ -138,7 +138,7 @@ export function BestTimeRegionHub({
 
           {related.neighbors.length > 0 && (
             <>
-              <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("bt.neighborHubs")}</p>
+              <p className="mb-3 mt-2 text-xs font-semibold text-ink-soft">{t("bt.neighborHubs")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {related.neighbors.map((c) => (
                   <Link key={c.slug} href={`${prefix}/best-time-to-visit/country/${c.slug}`} className="group chip-lead">
@@ -152,7 +152,7 @@ export function BestTimeRegionHub({
 
           {related.european.length > 0 && (
             <>
-              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("bt.europeHubs")}</p>
+              <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{t("bt.europeHubs")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {related.european.map((c) => (
                   <Link key={c.slug} href={`${prefix}/best-time-to-visit/country/${c.slug}`} className="group chip-lead">
@@ -166,7 +166,7 @@ export function BestTimeRegionHub({
 
           {related.continents.length > 0 && (
             <>
-              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byContinent")}</p>
+              <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{t("beach.byContinent")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {related.continents.map((c) => (
                   <Link key={c.slug} href={`${prefix}/best-time-to-visit/continent/${c.slug}`} className="chip">

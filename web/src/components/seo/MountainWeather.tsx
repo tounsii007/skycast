@@ -192,23 +192,23 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <HoverTip className="block" ariaLabel={p("freezingLevel")} tip={{ label: p("freezingLevel"), value: m(freezing), sub: p("freezingLevelNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("freezingLevel")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("freezingLevel")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{m(freezing)}</div>
             </div>
           </HoverTip>
           <HoverTip className="block" ariaLabel={p("snowLine")} tip={{ label: p("snowLine"), value: m(snowLine), sub: p("snowLineNote"), accent: "#dbe7ff" }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("snowLine")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("snowLine")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{m(snowLine)}</div>
             </div>
           </HoverTip>
           <div className="metric-tile px-3.5 py-3">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("baseTemp")}</div>
+            <div className="text-[11px] font-medium text-ink-dim">{p("baseTemp")}</div>
             <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.tempC, 0)}<span className="text-sm">°</span></div>
             <div className="mt-0.5 text-[11px] text-ink-dim">{p("baseElevation")}: {m(data.elevationM)}</div>
           </div>
           <div className="metric-tile px-3.5 py-3">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("wind")}</div>
+            <div className="text-[11px] font-medium text-ink-dim">{p("wind")}</div>
             <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.windKmh)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
             <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windDir != null ? compass(cur.windDir, lang) : "—"} · {p("gusts")} {n(cur.gustKmh)}</div>
           </div>

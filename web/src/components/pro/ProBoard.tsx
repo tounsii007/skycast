@@ -771,7 +771,7 @@ function VerdictChip({ icon, label, value, color }: { icon: ReactNode; label: st
     <div className="inset-surface flex items-start gap-2.5 rounded-2xl px-3 py-2">
       <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg" style={{ background: `${tint(color, 10)}`, color }}>{icon}</span>
       <div className="min-w-0">
-        <div className="truncate text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{label}</div>
+        <div className="truncate text-[11px] font-medium text-ink-dim">{label}</div>
         {/* Wrap (don't truncate) so a longer verdict like "No frost tonight" stays
             fully readable in the narrow 3-column desktop card. */}
         <div className="text-sm font-semibold leading-tight" style={{ color }}>{value}</div>

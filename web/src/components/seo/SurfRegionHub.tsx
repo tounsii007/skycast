@@ -102,7 +102,7 @@ export async function SurfRegionHub({
 
           {related.neighbors.length > 0 && (
             <>
-              <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.neighborHubs")}</p>
+              <p className="mb-3 mt-2 text-xs font-semibold text-ink-soft">{p("surfspot.neighborHubs")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {related.neighbors.map((c) => (
                   <Link key={c.slug} href={`${prefix}${HUB_PATH}/country/${c.slug}`} className="group chip-lead">
@@ -116,7 +116,7 @@ export async function SurfRegionHub({
 
           {related.european.length > 0 && (
             <>
-              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.europeHubs")}</p>
+              <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{p("surfspot.europeHubs")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {related.european.map((c) => (
                   <Link key={c.slug} href={`${prefix}${HUB_PATH}/country/${c.slug}`} className="group chip-lead">
@@ -130,7 +130,7 @@ export async function SurfRegionHub({
 
           {related.continents.length > 0 && (
             <>
-              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("summit.byContinent")}</p>
+              <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{p("summit.byContinent")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {related.continents.map((c) => (
                   <Link key={c.slug} href={`${prefix}${HUB_PATH}/continent/${c.slug}`} className="chip">

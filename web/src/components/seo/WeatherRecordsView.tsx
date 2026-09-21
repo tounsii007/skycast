@@ -190,7 +190,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
       <section className="grid grid-cols-2 gap-2.5 sm:grid-cols-4" aria-label={p("records.crumb")}>
         {extremes.map((e, i) => (
           <div key={e.label} className="animate-rise rounded-3xl glass p-5" style={{ animationDelay: `${i * 0.06}s` }}>
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{e.label}</div>
+            <div className="text-[11px] font-medium text-ink-dim">{e.label}</div>
             <div className="tnum mt-1 text-2xl font-bold" style={{ color: e.accent, textShadow: `0 0 16px ${tint(e.accent, 20)}` }}>{e.value}</div>
             <div className="truncate text-xs text-ink-soft">{e.city}</div>
           </div>

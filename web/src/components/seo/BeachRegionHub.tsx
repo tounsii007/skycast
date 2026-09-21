@@ -189,7 +189,7 @@ export function BeachRegionHub({
 
           {related.neighbors.length > 0 && (
             <>
-              <p className="mb-3 mt-2 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.neighborHubs")}</p>
+              <p className="mb-3 mt-2 text-xs font-semibold text-ink-soft">{t("beach.neighborHubs")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {related.neighbors.map((c) => (
                   <Link key={c.slug} href={`${prefix}/beach-weather/country/${c.slug}`} className="group chip-lead">
@@ -203,7 +203,7 @@ export function BeachRegionHub({
 
           {related.european.length > 0 && (
             <>
-              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.europeHubs")}</p>
+              <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{t("beach.europeHubs")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {related.european.map((c) => (
                   <Link key={c.slug} href={`${prefix}/beach-weather/country/${c.slug}`} className="group chip-lead">
@@ -217,7 +217,7 @@ export function BeachRegionHub({
 
           {related.continents.length > 0 && (
             <>
-              <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{t("beach.byContinent")}</p>
+              <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{t("beach.byContinent")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
                 {related.continents.map((c) => (
                   <Link key={c.slug} href={`${prefix}/beach-weather/continent/${c.slug}`} className="chip">

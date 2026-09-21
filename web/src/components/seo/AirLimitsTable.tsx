@@ -34,7 +34,7 @@ export function AirLimitsTable({ lang }: { lang: PageLang }) {
         <table className="w-full border-collapse text-sm">
           <caption className="sr-only">{airHubCopy(lang, "limitsTitle")}</caption>
           <thead>
-            <tr className="text-start text-[11px] font-semibold uppercase tracking-wide text-ink-dim">
+            <tr className="text-start text-xs font-semibold text-ink-soft">
               <th scope="col" className="py-2 pe-3 text-start align-bottom font-semibold">{airHubCopy(lang, "colMetric")}</th>
               <th scope="col" className="py-2 pe-3 text-end align-bottom font-semibold">{airHubCopy(lang, "colWho")}</th>
               <th scope="col" className="py-2 pe-3 text-end align-bottom font-semibold">{airHubCopy(lang, "colEu")}</th>

@@ -76,7 +76,7 @@ export function AirportConditions({
           {category}
         </div>
         <div className="min-w-0">
-          <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{categoryLabel}</div>
+          <div className="text-[11px] font-medium text-ink-dim">{categoryLabel}</div>
           <div className="text-xl font-bold text-ink">{category}</div>
           <div className="text-sm text-ink-soft">{categoryDesc}</div>
         </div>

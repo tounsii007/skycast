@@ -198,7 +198,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
                 {yearRecords.map((rec) => (
                   <Link key={rec.label} href={`${histPrefixPath}/${rec.iso}`} className="group relative inset-surface overflow-hidden rounded-2xl px-3 py-3 transition hover:ring-1 hover:ring-brand/30">
                     <span className="absolute inset-x-0 top-0 h-1" style={{ background: rec.accent }} aria-hidden="true" />
-                    <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{rec.label}</dt>
+                    <dt className="text-[11px] font-medium text-ink-dim">{rec.label}</dt>
                     <dd className="tnum mt-1 text-lg font-semibold" style={{ color: rec.accent }}>{rec.value}</dd>
                     <dd className="text-[10px] text-ink-dim group-hover:text-brand">{rec.date} &rarr;</dd>
                   </Link>
@@ -226,7 +226,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
                 {recentRecords.map((rec) => (
                   <div key={rec.label} className="relative inset-surface overflow-hidden rounded-2xl px-3 py-3">
                     <span className="absolute inset-x-0 top-0 h-1" style={{ background: rec.accent }} aria-hidden="true" />
-                    <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{rec.label}</dt>
+                    <dt className="text-[11px] font-medium text-ink-dim">{rec.label}</dt>
                     <dd className="tnum mt-1 text-lg font-semibold" style={{ color: rec.accent }}>{rec.value}</dd>
                     <dd className="text-[10px] text-ink-dim">{rec.date}</dd>
                   </div>

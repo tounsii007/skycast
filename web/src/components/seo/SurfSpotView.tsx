@@ -261,12 +261,12 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
           </div>
           <div className="mt-3 grid grid-cols-2 gap-3 sm:max-w-md">
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.sst.warmest")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("surfspot.sst.warmest")}</div>
               <div className="tnum mt-1 text-xl font-semibold text-ink">{degC(climate.maxM)}</div>
               <div className="mt-0.5 text-[11px] capitalize text-ink-dim">{monShort(climate.warmMonth)}</div>
             </div>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.sst.coldest")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("surfspot.sst.coldest")}</div>
               <div className="tnum mt-1 text-xl font-semibold text-ink">{degC(climate.minM)}</div>
               <div className="mt-0.5 text-[11px] capitalize text-ink-dim">{monShort(climate.coldMonth)}</div>
             </div>
@@ -286,28 +286,28 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <HoverTip className="block" ariaLabel={s("waveHeight")} tip={{ label: s("waveHeight"), value: mtr(cur.waveH), sub: s("waveHeightNote"), accent: SEA }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{s("waveHeight")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{s("waveHeight")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{mtr(cur.waveH)}</div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{s("period")}: {sec(cur.waveP)} · {dir(cur.waveDir)}</div>
             </div>
           </HoverTip>
           <HoverTip className="block" ariaLabel={s("swell")} tip={{ label: s("swell"), value: mtr(cur.swellH), sub: s("swellNote"), accent: SWELL }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{s("swell")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{s("swell")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{mtr(cur.swellH)}</div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{sec(cur.swellP)} · {dir(cur.swellDir)}</div>
             </div>
           </HoverTip>
           <HoverTip className="block" ariaLabel={s("windWave")} tip={{ label: s("windWave"), value: mtr(cur.windWaveH), sub: s("windWaveNote"), accent: ACCENTS.mod }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{s("windWave")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{s("windWave")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{mtr(cur.windWaveH)}</div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windWaveP != null ? sec(cur.windWaveP) : "—"}</div>
             </div>
           </HoverTip>
           <HoverTip className="block" ariaLabel={s("waterTemp")} tip={{ label: s("waterTemp"), value: `${n(cur.sst, 1)} °C`, sub: s("waterTempNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{s("waterTemp")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{s("waterTemp")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.sst, 1)}<span className="text-sm">°</span></div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{s("direction")}: {dir(cur.waveDir)}</div>
             </div>
@@ -334,15 +334,15 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
               )}
               <div className="mt-3 grid grid-cols-3 gap-3">
                 <div className="metric-tile px-3.5 py-3">
-                  <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.wind.speed")}</div>
+                  <div className="text-[11px] font-medium text-ink-dim">{p("surfspot.wind.speed")}</div>
                   <div className="tnum mt-1 text-xl font-semibold text-ink">{kmh(wind?.speedKmh)}</div>
                 </div>
                 <div className="metric-tile px-3.5 py-3">
-                  <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.wind.gust")}</div>
+                  <div className="text-[11px] font-medium text-ink-dim">{p("surfspot.wind.gust")}</div>
                   <div className="tnum mt-1 text-xl font-semibold text-ink">{kmh(wind?.gustKmh)}</div>
                 </div>
                 <div className="metric-tile px-3.5 py-3">
-                  <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.wind.direction")}</div>
+                  <div className="text-[11px] font-medium text-ink-dim">{p("surfspot.wind.direction")}</div>
                   <div className="tnum mt-1 text-xl font-semibold text-ink">{windFrom != null ? compass(windFrom, lang) : "—"}</div>
                 </div>
               </div>
@@ -372,7 +372,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
           </div>
           <div className="mt-3 grid grid-cols-3 gap-3">
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.tide.now")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("surfspot.tide.now")}</div>
               <div className="tnum mt-1 text-xl font-semibold text-ink">{mtr(tide.levelM)}</div>
               {/* Fullness bar: where the live level sits between the local low and high. */}
               <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full" style={{ background: tint(SEA, 14) }}>
@@ -385,12 +385,12 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
               </div>
             </div>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.tide.nextHigh")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("surfspot.tide.nextHigh")}</div>
               <div className="tnum mt-1 text-xl font-semibold text-ink">{tide.nextHigh ? hm(tide.nextHigh.time) : "—"}</div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{tide.nextHigh ? mtr(tide.nextHigh.m) : ""}</div>
             </div>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.tide.nextLow")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("surfspot.tide.nextLow")}</div>
               <div className="tnum mt-1 text-xl font-semibold text-ink">{tide.nextLow ? hm(tide.nextLow.time) : "—"}</div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{tide.nextLow ? mtr(tide.nextLow.m) : ""}</div>
             </div>
@@ -410,11 +410,11 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
           </div>
           <div className="grid grid-cols-2 gap-3 sm:max-w-md">
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.current.speed")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("surfspot.current.speed")}</div>
               <div className="tnum mt-1 text-xl font-semibold text-ink">{kmh1(current.velKmh)}</div>
             </div>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("surfspot.current.direction")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("surfspot.current.direction")}</div>
               <div className="tnum mt-1 text-xl font-semibold text-ink">{current.dirTo != null ? compass(current.dirTo, lang) : "—"}</div>
             </div>
           </div>

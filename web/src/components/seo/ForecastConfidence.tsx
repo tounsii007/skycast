@@ -172,20 +172,20 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <HoverTip className="block" ariaLabel={p("confidenceLevel")} tip={{ label: p("confidenceLevel"), value: levelLabel, sub: level ? p(`levelNote.${level}`) : undefined, accent: levelAccent }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("confidenceLevel")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("confidenceLevel")}</div>
               <div className="mt-1 text-2xl font-semibold" style={{ color: levelAccent }}>{levelLabel}</div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{p("nearTermLabel")}</div>
             </div>
           </HoverTip>
           <HoverTip className="block" ariaLabel={p("spreadLabel")} tip={{ label: p("spreadLabel"), value: data.nearTermSpread != null ? `${n(data.nearTermSpread, 1)} °C` : "—", sub: p("spreadNote"), accent: levelAccent }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("spreadLabel")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{p("spreadLabel")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">±{n(data.nearTermSpread != null ? data.nearTermSpread / 2 : null, 1)}<span className="text-sm"> °C</span></div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{p("spreadRange", { spread: `${n(data.nearTermSpread, 1)} °C` })}</div>
             </div>
           </HoverTip>
           <div className="metric-tile px-3.5 py-3">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{p("membersLabel")}</div>
+            <div className="text-[11px] font-medium text-ink-dim">{p("membersLabel")}</div>
             <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(data.memberCount)}</div>
             <div className="mt-0.5 text-[11px] text-ink-dim">{p("membersNote", { model: data.model })}</div>
           </div>
@@ -262,7 +262,7 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
         <div className="overflow-x-auto">
           <table className="w-full min-w-[30rem] text-start text-[12px]">
             <thead>
-              <tr className="text-[10px] uppercase tracking-wide text-ink-dim">
+              <tr className="text-[11px] font-medium text-ink-dim">
                 <th className="pb-2 pe-3 font-semibold">{p("colDay")}</th>
                 <th className="pb-2 pe-3 font-semibold">{p("colHighLow")}</th>
                 <th className="pb-2 pe-3 font-semibold">{p("colSpread")}</th>

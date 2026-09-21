@@ -92,7 +92,7 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
         return (
           <section className="rounded-3xl glass p-5">
             <SectionHead title={p("regionExplore")} />
-            <p className="mb-3 mt-0.5 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("byContinent")}</p>
+            <p className="mb-3 mt-0.5 text-xs font-semibold text-ink-soft">{p("byContinent")}</p>
             <SuggestRow className="flex flex-wrap gap-2">
               {continents.map((c) => (
                 <Link key={c.slug} href={`${prefix}/mountains/continent/${c.slug}`} className="chip">
@@ -100,7 +100,7 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
                 </Link>
               ))}
             </SuggestRow>
-            <p className="mb-3 mt-4 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">{p("byCountry")}</p>
+            <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{p("byCountry")}</p>
             <SuggestRow className="flex flex-wrap gap-2">
               {countries.map((c) => (
                 <Link key={c.slug} href={`${prefix}/mountains/country/${c.slug}`} className="group chip-lead">

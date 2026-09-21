@@ -216,14 +216,14 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
             <span className="absolute text-xl font-bold tracking-tight tnum" style={{ color: band.color }}>{fmtNum(round(air.aqi), bcp)}</span>
           </span>
           <div className="min-w-0 flex-1 basis-44 hyphens-auto [overflow-wrap:break-word]">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{ps(lang, "aqi.usAqi")}</div>
+            <div className="text-[11px] font-medium text-ink-dim">{ps(lang, "aqi.usAqi")}</div>
             <div className="text-lg font-semibold text-ink">{band.label}</div>
             <div className="text-sm text-ink-dim">{advice}</div>
           </div>
           {/* European AQI (CAMS) alongside the US AQI — the dual-standard reading pros expect. */}
           {euLevel != null && euAqi != null && (
             <div className="ms-auto shrink-0 rounded-2xl px-3.5 py-2 text-center" style={{ background: `${AQ_COLORS[euLevel]}14`, border: `1px solid ${AQ_COLORS[euLevel]}33` }}>
-              <div className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{aqiUi(lang, "euAqi")}</div>
+              <div className="text-[11px] font-medium text-ink-dim">{aqiUi(lang, "euAqi")}</div>
               <div className="tnum text-2xl font-bold leading-tight" style={{ color: AQ_COLORS[euLevel] }}>{fmtNum(round(euAqi), bcp)}</div>
               <div className="text-[11px] font-medium" style={{ color: AQ_COLORS[euLevel] }}>{aqLevelLabel(lang, euLevel)}</div>
             </div>
@@ -262,7 +262,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
           </div>
         )}
 
-        <div className="mb-2 mt-5 text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{aqiUi(lang, "pollutants")}</div>
+        <div className="mb-2 mt-5 text-[11px] font-medium text-ink-dim">{aqiUi(lang, "pollutants")}</div>
         <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
           {pollutants.map((pl) => {
             const lvl = pollutantLevel(pl.p, pl.value);
@@ -273,7 +273,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
               <div key={pl.label} className="metric-tile px-3.5 py-3" style={isMain ? { borderColor: `${tint(color, 40)}` } : undefined}>
                 <span aria-hidden="true" className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-40 blur-2xl" style={{ background: color }} />
                 <div className="relative flex items-center justify-between gap-2">
-                  <dt className="text-[10px] font-semibold uppercase tracking-wide text-ink-dim">{pl.label}</dt>
+                  <dt className="text-[11px] font-medium text-ink-dim">{pl.label}</dt>
                   <span className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${lvl === 3 ? "weathervio-alarm" : ""}`} style={{ background: `${tint(color, 13)}`, color }}>{aqLevelLabel(lang, lvl)}</span>
                 </div>
                 <dd className="relative tnum mt-1.5 text-base font-semibold" style={{ color }}>{fmtNum(round(pl.value), bcp)} <span className="text-[11px] font-normal text-ink-dim">µg/m³</span></dd>
