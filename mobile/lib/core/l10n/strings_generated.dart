@@ -13082,7 +13082,7 @@ const Map<String, Map<String, String>> generatedStrings = {
     "travel.warnings": "경보",
     "travel.noWarnings": "현재 경보 없음",
     "warn.critical": "위급",
-    "warn.moderate": "보통",
+    "warn.moderate": "경계",
     "travel.asia": "아시아",
     "travel.nearby": "주변",
     "travel.mountains": "산악",
