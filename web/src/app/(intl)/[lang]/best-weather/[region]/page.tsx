@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { countryName, countrySlug } from "@/lib/seo/place-format";
+import { localizedCountry } from "@/lib/place-i18n";
 import { countryCodeForSlug } from "@/lib/db/seo";
 import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -30,7 +31,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isSeoLang(lang)) return { title: "Best weather — not found" };
   const cc = await countryCodeForSlug(region);
   if (!cc) return { title: "Best weather — region not found" };
-  const country = countryName(cc);
+  // Derselbe Laendername wie im H1 (BestWeather): lokalisiert. Hier stand `countryName(cc)`, der
+  // ENGLISCHE Name — live am 21.09.2026: <title> "Bestes Wetter in Germany gerade jetzt" ueber dem
+  // H1 "Bestes Wetter in Deutschland gerade jetzt", in allen 33 Sprachen, auch in Beschreibung
+  // und OG-Karte.
+  const country = localizedCountry(cc, lang, countryName(cc));
   const path = `/best-weather/${countrySlug(cc)}`;
   const canonical = `${SITE_URL}/${lang}${path}`;
   const title = ps(lang, "best.metaTitle", { country });

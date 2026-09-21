@@ -25,6 +25,7 @@ import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { RingGauge } from "@/components/dashboard/MetricViz";
+import { tstr } from "@/lib/i18n-server";
 
 const N = 24;
 const round = (n: number) => Math.round(n);
@@ -95,14 +96,24 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
   if (!ranked.length) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
-        <SetPagePlace name={countryEn} countryCode={countryCode} />
+        <SetPagePlace name={countryEn} countryCode={countryCode} isCountry />
         {breadcrumb}
         <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{ps(lang, "best.h1", { country })}</h1>
-        <div className="flex flex-wrap gap-2 suggest-row">
-          {cities.map((c) => (
-            <Link key={c.name} href={`${prefix}${cityPath(c)}`} className="chip">{localizedCity(c.name, lang, c.countryCode)}</Link>
-          ))}
-        </div>
+        {/* DER LEERZUSTAND IST EINE KARTE, keine nackte Ueberschrift. Liefern Wetterdienst oder
+            Ortsspeicher nichts, stand hier bisher nur der H1 (und, falls vorhanden, lose Chips) —
+            gesehen am 21.09.2026 lokal ohne Backend. Jetzt: Hinweis in der Kartenform der App
+            (vorhandener, in allen Sprachen gepruefter Text) und die Staedte des Landes als Weg
+            weiter, damit die Seite auch dann eine Antwort hat. */}
+        <section className="rounded-3xl glass p-5">
+          <p className="text-sm text-ink-soft">{tstr(lang, "error.weather")}</p>
+          {cities.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-2 suggest-row">
+              {cities.map((c) => (
+                <Link key={c.name} href={`${prefix}${cityPath(c)}`} className="chip">{localizedCity(c.name, lang, c.countryCode)}</Link>
+              ))}
+            </div>
+          )}
+        </section>
       </div>
     );
   }
@@ -146,7 +157,7 @@ export async function BestWeather({ countryCode, lang }: { countryCode: string; 
 
   return (
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
-      <SetPagePlace name={countryEn} countryCode={countryCode} />
+      <SetPagePlace name={countryEn} countryCode={countryCode} isCountry />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       {breadcrumb}
 

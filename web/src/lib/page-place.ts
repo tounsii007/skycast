@@ -17,6 +17,10 @@ export type PagePlace = {
    *  only want the header pill (then the bg keeps following the user's own forecast). */
   weatherCode?: number;
   isDay?: boolean;
+  /** Die Seite handelt von einem LAND, nicht von einem Ort (z. B. /best-weather/germany). Dann
+   *  zeigt die Kopfleiste den uebersetzten Laendernamen allein — `localizedCity` kennt keine
+   *  Laender, und daneben stand sonst noch einmal das Land: "Germany · Deutschland". */
+  isCountry?: boolean;
 } | null;
 
 let current: PagePlace = null;

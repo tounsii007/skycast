@@ -15,16 +15,18 @@ export function SetPagePlace({
   admin1,
   weatherCode,
   isDay,
+  isCountry,
 }: {
   name: string;
   countryCode: string;
   admin1?: string;
   weatherCode?: number;
   isDay?: boolean;
+  isCountry?: boolean;
 }) {
   useEffect(() => {
-    pagePlaceStore.set({ name, countryCode, admin1, weatherCode, isDay });
+    pagePlaceStore.set({ name, countryCode, admin1, weatherCode, isDay, isCountry });
     return () => pagePlaceStore.set(null);
-  }, [name, countryCode, admin1, weatherCode, isDay]);
+  }, [name, countryCode, admin1, weatherCode, isDay, isCountry]);
   return null;
 }

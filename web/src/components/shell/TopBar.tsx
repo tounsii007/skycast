@@ -81,14 +81,16 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
         <MapPin className="size-4 shrink-0 text-brand" />
       )}
       {pageCity ? (
-        <span className="truncate font-semibold text-ink">{localizedCity(pageCity.name, code, pageCity.countryCode)}</span>
+        <span className="truncate font-semibold text-ink">
+          {pageCity.isCountry ? localizedCountry(pageCity.countryCode, code, pageCity.name) : localizedCity(pageCity.name, code, pageCity.countryCode)}
+        </span>
       ) : !resolved ? (
         // Neutral placeholder while the place resolves — never the SF default.
         <span className="h-3.5 w-28 animate-pulse rounded bg-veil-strong" aria-hidden="true" />
       ) : (
         <span className="truncate font-semibold text-ink">{localizedCity(barCityName, code)}</span>
       )}
-      {(pageCity || resolved) && (
+      {(pageCity ? !pageCity.isCountry : resolved) && (
         <span className="truncate text-ink-dim">
           {pageCity
             ? [placeContext(pageCity), regionIfNotCity(pageCity.admin1, localizedCity(pageCity.name, code, pageCity.countryCode), code), localizedCountry(pageCity.countryCode, code, "")].filter(Boolean).join(", ")
