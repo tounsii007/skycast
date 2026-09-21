@@ -6,7 +6,6 @@ import { dtf } from "@/lib/intl-cache";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { localizedCity, localizedCountry, regionIfNotCity, canonicalCityName, placeContext } from "@/lib/place-i18n";
-import { confidenceFromSpread, confidenceLabelKey } from "@/lib/forecast-confidence";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { clockMinutes, compass, fmtNum, fmtPercent, fmtSpeed, fmtTemp, minutesOfDayInZone, speedUnit, toDistance } from "@/lib/units";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -83,18 +82,6 @@ export function CurrentHero() {
   const c = forecast.current;
   const info = weatherInfo(c.weatherCode);
   const today = forecast.daily[0];
-  // Multi-model agreement → forecast confidence (hidden when single-model).
-  const confidence = confidenceFromSpread(forecast.tempSpread);
-  // Die Pille war nur fuers dunkle Thema gebaut: -400 auf -400/15 ergab im hellen 1,70 / 1,56 /
-  // 2,41 : 1 (gemessen 16.09.2026). Hell traegt jetzt -800 (min. 5,5 : 1), dunkel bleibt -400 —
-  // ausser Rose: Scheint ein heller Himmel (Klar-/Schneetag) durchs Glas, fiel rose-400 auf 3,57 : 1,
-  // rose-300 haelt dort 5,48. Den Kontrast rechnet CurrentHero.test.tsx fuer beide Themen nach.
-  const confCls = {
-    high: "text-emerald-800 bg-emerald-800/15 dark:text-emerald-400 dark:bg-emerald-400/15",
-    medium: "text-amber-800 bg-amber-800/15 dark:text-amber-400 dark:bg-amber-400/15",
-    low: "text-rose-800 bg-rose-800/15 dark:text-rose-300 dark:bg-rose-400/15",
-    unknown: "",
-  }[confidence];
   const u = units === "imperial" ? "°F" : "°C";
   const spd = speedUnit(units, code);
   const dist = units === "imperial" ? "mi" : "km";
@@ -289,41 +276,17 @@ export function CurrentHero() {
         photoAlt={heroImage.type === "photo" ? [heroCity, localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ") : ""}
         creditLabel={(name, provider) => t("img.photoCredit").replace("{name}", name).replace("{provider}", provider)}
       >
-        {/* Die Sonnen-Restzeit und die Modell-Pille sind Zusaetze der Uebersicht, die die
-            Ortsseite nicht hat — sie stehen im Hero unter den Metriken. */}
-        {(sunNext || confidence !== "unknown") && (
-          <div className="@container flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
-            {sunNext && (
-              <span className="inline-flex items-center gap-1.5 opacity-80" suppressHydrationWarning>
-                <sunNext.Icon className="size-3.5 shrink-0" aria-hidden="true" />
-                <span className="tnum">{sunNext.label} · {sunNext.dur}</span>
-              </span>
-            )}
-            {confidence !== "unknown" && (
-              // Einzeilig war die Pille bis zu 315 px breit (vi; sv 296, de 294), die Zeile auf
-              // einem 360-px-Telefon hat 286 — einzeilig brach sie MITTEN im Ausdruck um
-              // ("… · Mittlere" / "Zuverlässigkeit"). Deshalb: unter 24rem Zeilenbreite stehen
-              // Titel und Stufe untereinander, ohne Trennpunkt; darueber einzeilig, und bricht
-              // sie dort doch, dann am Trennpunkt (der sitzt im Negativrand der Stufe und wird
-              // am Zeilenanfang von overflow-x-clip abgeschnitten).
-              <div
-                className={`inline-flex max-w-full items-start gap-1.5 rounded-[11px] px-2 py-0.5 text-[11px] font-semibold ${confCls}`}
-                title={t("conf.modelAgreement")}
-              >
-                <span className="flex h-[1lh] shrink-0 items-center" aria-hidden="true">
-                  <span className="size-1.5 rounded-full bg-current" />
-                </span>
-                <span className="flex min-w-0 flex-wrap gap-x-[0.9em] overflow-x-clip @max-sm:flex-col">
-                  <span>{t("conf.modelAgreement")}</span>
-                  <span className="-ms-[0.9em] flex @max-sm:ms-0">
-                    <span className="w-[0.9em] shrink-0 text-center @max-sm:hidden" aria-hidden="true">
-                      ·
-                    </span>
-                    <span>{t(confidenceLabelKey(confidence))}</span>
-                  </span>
-                </span>
-              </div>
-            )}
+        {/* Die Sonnen-Restzeit ist ein Zusatz der Uebersicht, den die Ortsseite nicht hat.
+            Die Modell-Pille ("Modell-Uebereinstimmung · Hohe Zuverlaessigkeit") stand hier bis
+            v1.33.37 und ist auf Wunsch des Betreibers entfernt (21.09.2026): eine Aussage ueber
+            die Vorhersagemodelle ist im Hero Nebensache. Die Ortsseite behaelt ihre
+            ausfuehrliche Karte dazu weiter unten (ForecastConfidenceCard). */}
+        {sunNext && (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
+            <span className="inline-flex items-center gap-1.5 opacity-80" suppressHydrationWarning>
+              <sunNext.Icon className="size-3.5 shrink-0" aria-hidden="true" />
+              <span className="tnum">{sunNext.label} · {sunNext.dur}</span>
+            </span>
           </div>
         )}
       </WeatherHero>
