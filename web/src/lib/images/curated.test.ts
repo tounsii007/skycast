@@ -43,6 +43,12 @@ describe("kuratierte Ortsbilder", () => {
     expect(hero.attribution?.photographer).toBe("Martin Falbisoner");
   });
 
+  it("greift auch unter dem Schluessel der Produktions-Ortsdatenbank (Alias)", () => {
+    // Live am 21.09.2026: "Marburg an der Lahn" und "Washington" statt der lokalen Namen.
+    expect(curatedHero("de:marburg-an-der-lahn")?.providerImageId).toBe(curatedHero("de:marburg")?.providerImageId);
+    expect(curatedHero("us:washington")?.photographer).toBe("Martin Falbisoner");
+  });
+
   it("ein nicht gepflegter Ort hat keinen Eintrag", () => {
     expect(curatedHero("cn:dazhou")).toBeNull();
   });

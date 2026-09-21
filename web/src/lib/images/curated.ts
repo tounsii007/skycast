@@ -213,7 +213,23 @@ export const CURATED_HERO_IMAGES: Record<string, LocationHeroImage> = {
 };
 
 /** Das kuratierte Bild eines Ortes, falls eines gepflegt ist. */
+/**
+ * WEITERE SCHLUESSEL FUER DENSELBEN ORT.
+ *
+ * Der Schluessel ist `<cc>:<slug>` des Ortsnamens, und der Name kommt in Produktion aus der
+ * Ortsdatenbank der Java-api — nicht aus dem lokalen Rueckfall. Nach dem Deploy vom 21.09.2026
+ * gemessen: live heisst Marburg "Marburg an der Lahn" (`de:marburg-an-der-lahn`, kanonisch
+ * /weather/germany/marburg-an-der-lahn) und Washington D.C. `us:washington`
+ * (/weather/united-states/washington). Die kuratierten Bilder standen unter den lokalen
+ * Schluesseln und griffen dort nicht; sechs der acht trafen.
+ */
+const CURATED_ALIASES: Record<string, string> = {
+  "de:marburg-an-der-lahn": "de:marburg",
+  "us:washington": "us:washington-dc",
+};
+
+/** Das kuratierte Bild eines Ortes, falls eines gepflegt ist — auch unter einem Alias-Schluessel. */
 export function curatedHero(placeKey: string | undefined): LocationHeroImage | null {
   if (!placeKey) return null;
-  return CURATED_HERO_IMAGES[placeKey] ?? null;
+  return CURATED_HERO_IMAGES[placeKey] ?? CURATED_HERO_IMAGES[CURATED_ALIASES[placeKey] ?? ""] ?? null;
 }
