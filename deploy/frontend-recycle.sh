@@ -10,8 +10,10 @@
 # A planned restart of the older one, while the other is healthy, turns an uncontrolled abort into a
 # graceful SIGTERM with a survivor — and desynchronises the pair for good.
 #
-# This is a mitigation, not the fix: the cause (what fills the last ~200 MB of heap) is what the heap
-# snapshots from --heapsnapshot-near-heap-limit are for. This script also keeps that directory small.
+# This is a mitigation, not the fix: the cause (what fills the last ~200 MB of heap) is still open.
+# --heapsnapshot-near-heap-limit was switched OFF on 2026-09-21 (docker-compose.override.yml): on
+# this host every snapshot came out 0 bytes and the attempt itself set off the swap storms that
+# starved the api's JDBC pool. The pruning below stays, so leftovers from before do not accumulate.
 #
 # Cron (root), hourly:
 #   0 * * * * /opt/weathervio/deploy/frontend-recycle.sh >> /opt/weathervio/logs/frontend-recycle.log 2>&1

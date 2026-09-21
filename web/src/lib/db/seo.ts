@@ -36,14 +36,29 @@ const PLACE_LIST_TTL_S = Number(process.env.PLACE_LIST_TTL_S) > 0 ? Number(proce
 // empty/null results are NOT cached, so a transient backend outage self-heals on the next call.
 const _memo = new Map<string, { v: unknown; exp: number }>();
 const MEMO_TTL_MS = Number(process.env.SEO_READ_MEMO_TTL_MS) > 0 ? Number(process.env.SEO_READ_MEMO_TTL_MS) : 30 * 60_000;
-const MEMO_MAX = 20_000;
+// 20,000 → 4,000 (21.09.2026). Crawlers walk tens of thousands of city pages, and each leaves
+// per-city keys here (`nb|` = 36 nearby City objects, `ls|` …): the Map sat full at 20,000 for good,
+// an estimated 50–200 MB of the frontend's 1,600 MB heap for entries a crawler never asks for again.
+// Expired entries were also only dropped when the Map overflowed, so "30 min TTL" never freed memory.
+// The hot keys (top-N pools, the country roster) are few and survive a 4,000 bound easily.
+const MEMO_MAX = 4_000;
+function memoEvict(now: number): void {
+  // First drop what has expired — oldest first, since insertion order is expiry order here.
+  for (const [k, e] of _memo) {
+    if (e.exp > now) break;
+    _memo.delete(k);
+  }
+  while (_memo.size >= MEMO_MAX) _memo.delete(_memo.keys().next().value as string);
+}
 async function memo<T>(key: string, fn: () => Promise<T>, cacheable: (v: T) => boolean): Promise<T> {
   const hit = _memo.get(key);
   if (hit && hit.exp > Date.now()) return hit.v as T;
   const v = await fn();
   if (cacheable(v)) {
-    if (_memo.size >= MEMO_MAX) _memo.delete(_memo.keys().next().value as string);
-    _memo.set(key, { v, exp: Date.now() + MEMO_TTL_MS });
+    const now = Date.now();
+    _memo.delete(key); // re-insert at the end, so insertion order stays expiry order
+    if (_memo.size >= MEMO_MAX) memoEvict(now);
+    _memo.set(key, { v, exp: now + MEMO_TTL_MS });
   }
   return v;
 }

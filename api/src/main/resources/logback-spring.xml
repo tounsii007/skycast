@@ -60,10 +60,13 @@
     <encoder><pattern>${PATTERN}</pattern></encoder>
   </appender>
 
-  <!-- additivity=false: these lines go to their own file (+ console), NOT into app/error too. -->
+  <!-- additivity=false: these lines go to their own file, NOT into app/error too.
+       NO CONSOLE (21.09.2026): http-errors ran at 463 MB/day, and every console line is copied by
+       dockerd into the json-file log (the api's container log stood at 2.1 GB, dockerd itself at
+       1.39 GB RSS on a host with 300-500 MB available). Nothing reads that copy; the daily file is
+       what the tooling uses. -->
   <logger name="http.errors" level="INFO" additivity="false">
     <appender-ref ref="HTTP_ERROR_FILE"/>
-    <appender-ref ref="CONSOLE"/>
   </logger>
 
   <root level="INFO">

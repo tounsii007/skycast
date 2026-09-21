@@ -19,20 +19,58 @@ const KEY_PREFIX = process.env.ISR_CACHE_PREFIX || "weathervio:isr:";
 const TTL_SECONDS = Number(process.env.ISR_CACHE_TTL_SECONDS) > 0 ? Number(process.env.ISR_CACHE_TTL_SECONDS) : 86_400; // 24 h safety eviction
 const REDIS_URL = process.env.REDIS_URL;
 const MEM_MAX = 2000; // bounded in-memory fallback (LRU-ish: delete oldest on overflow)
+// Byte budget on top of the count (21.09.2026): 2000 full pages is 1–2 GB, not a "fallback".
+const MEM_MAX_BYTES = Number(process.env.ISR_MEM_MAX_BYTES) > 0 ? Number(process.env.ISR_MEM_MAX_BYTES) : 64 * 1024 * 1024;
 
 // ── in-memory fallback (per replica) ────────────────────────────────────────
+// ONLY a fallback, and now only WRITTEN as one (21.09.2026). set() used to store every entry here
+// unconditionally and then again in Redis, while get() reads this Map only when Redis fails. With
+// Redis healthy it was a pure duplicate that nobody read: up to 2000 whole APP_PAGE entries (HTML
+// ~640 KB + RSC ~350 KB + segment data, twice that for non-Latin pages) on the frontend, and on the
+// backend role every fetch-cache body as base64 (Next skips its own 2 MB item limit when a custom
+// handler is set). That is the "573 → 1326 MB in four minutes" of docker-compose.override.yml: a
+// crawler reaches 2000 distinct URLs in minutes, and the replica sits at its V8 ceiling from then on.
+// Now set() writes here only when there is no Redis client or the Redis write failed, and the Map is
+// bounded by bytes as well as by count.
 const mem = new Map();
+let memBytes = 0;
+
+/** Approximate retained bytes of an entry: Buffers and strings dominate, the rest is noise. Walks
+ *  at most a few levels — an APP_PAGE entry is value → { html, rscData, segmentData: Map }. */
+function approxBytes(v, depth = 0) {
+  if (v == null) return 0;
+  if (Buffer.isBuffer(v)) return v.length;
+  if (typeof v === "string") return v.length * 2;
+  if (typeof v !== "object" || depth > 4) return 16;
+  let n = 64;
+  if (v instanceof Map) { for (const [k, x] of v) n += approxBytes(k, depth + 1) + approxBytes(x, depth + 1); return n; }
+  if (Array.isArray(v)) { for (const x of v) n += approxBytes(x, depth + 1); return n; }
+  for (const k of Object.keys(v)) n += k.length * 2 + approxBytes(v[k], depth + 1);
+  return n;
+}
+function memDelete(key) {
+  const e = mem.get(key);
+  if (!e) return;
+  memBytes -= e.bytes;
+  mem.delete(key);
+}
 function memGet(key) {
   const e = mem.get(key);
   if (!e) return null;
-  if (e.expires && e.expires < Date.now()) { mem.delete(key); return null; }
+  if (e.expires && e.expires < Date.now()) { memDelete(key); return null; }
   // refresh LRU order
   mem.delete(key); mem.set(key, e);
   return e.entry;
 }
 function memSet(key, entry) {
-  if (mem.size >= MEM_MAX) { const oldest = mem.keys().next().value; if (oldest !== undefined) mem.delete(oldest); }
-  mem.set(key, { entry, expires: Date.now() + TTL_SECONDS * 1000 });
+  const bytes = approxBytes(entry);
+  if (bytes > MEM_MAX_BYTES) return; // one entry larger than the whole budget: don't keep it at all
+  memDelete(key);
+  while (mem.size > 0 && (mem.size >= MEM_MAX || memBytes + bytes > MEM_MAX_BYTES)) {
+    memDelete(mem.keys().next().value);
+  }
+  mem.set(key, { entry, bytes, expires: Date.now() + TTL_SECONDS * 1000 });
+  memBytes += bytes;
 }
 
 // ── Redis (lazy, failure-tolerant) ──────────────────────────────────────────
@@ -228,9 +266,8 @@ module.exports = class CacheHandler {
 
   async set(key, data, ctx) {
     const entry = { value: data, lastModified: Date.now(), tags: (ctx && ctx.tags) || [] };
-    memSet(key, entry);
     const r = redis();
-    if (!r) return;
+    if (!r) { memSet(key, entry); return; }
     try {
       await r.set(KEY_PREFIX + key, await encode(entry), "EX", TTL_SECONDS);
       const tags = entry.tags;
@@ -240,7 +277,9 @@ module.exports = class CacheHandler {
         await pipe.exec();
       }
     } catch {
-      /* memory copy already stored */
+      // Redis write failed: keep a per-replica copy so this replica can still serve it while Redis
+      // is away (get() falls back to the Map on a Redis error).
+      memSet(key, entry);
     }
   }
 
@@ -248,7 +287,7 @@ module.exports = class CacheHandler {
     const tags = [tag].flat().filter(Boolean);
     if (!tags.length) return;
     // memory
-    for (const [k, e] of mem) if (e.entry.tags && e.entry.tags.some((t) => tags.includes(t))) mem.delete(k);
+    for (const [k, e] of mem) if (e.entry.tags && e.entry.tags.some((t) => tags.includes(t))) memDelete(k);
     // redis
     const r = redis();
     if (!r) return;
@@ -289,3 +328,10 @@ module.exports = class CacheHandler {
 // Exported for the guard test (cache-handler.codec.test.ts) — not part of the Next cacheHandler
 // contract, which only reads the class itself.
 module.exports.__codec = { pack, unpack, encode, decode };
+// Test hooks for cache-handler.memory.test.ts: swap in a fake Redis client and read the fallback Map.
+module.exports.__test = {
+  setRedis(c) { client = c; redisDead = !c; },
+  memStats() { return { size: mem.size, bytes: memBytes }; },
+  memClear() { mem.clear(); memBytes = 0; },
+  approxBytes,
+};

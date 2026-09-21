@@ -1,7 +1,10 @@
 package com.weathervio.api.persistence;
 
-import lombok.RequiredArgsConstructor;
+import com.zaxxer.hikari.HikariDataSource;
+import jakarta.annotation.PreDestroy;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.jdbc.DataSourceProperties;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -122,11 +125,56 @@ import java.util.List;
  * begrenzt; das ist die Aushunger-Haelfte, die Ableitung ist die Puffer-Haelfte.
  */
 @Repository
-@RequiredArgsConstructor
 @Slf4j
 public class UpstreamCacheRepository {
 
+    /**
+     * EIN EIGENER KLEINER POOL (21.09.2026) — die "Aushunger-Haelfte" aus dem Absatz oben, jetzt
+     * umgesetzt. Bis hierher lasen diese 0,6–2-MB-Koerper ueber den {@code places-pool}, denselben,
+     * den {@code /places/resolve} fuer jede Stadtseite braucht. Unter Swap-Druck blockierten alle 40
+     * Verbindungen, und jede nicht gecachte Seite endete nach 5 s als 500 (7.859 in fuenf Minuten am
+     * 21.09.). Jetzt: hoechstens {@value #POOL_SIZE} Verbindungen, 1 s Wartezeit, 3 s pro Anweisung.
+     * Ist der Pool voll oder die Platte langsam, faellt {@link #get} wie bisher still auf den Upstream
+     * zurueck — nur ohne die Stadtseiten mitzunehmen.
+     *
+     * <p>Der Pool wird hier gebaut und NICHT als {@code DataSource}-Bean veroeffentlicht: eine zweite
+     * DataSource-Bean schaltet Spring Boots Autokonfiguration des Haupt-Pools ab.
+     */
+    static final int POOL_SIZE = 4;
+    static final int QUERY_TIMEOUT_S = 3;
+
     private final JdbcTemplate jdbc;
+    private final HikariDataSource ownPool;
+
+    @Autowired
+    public UpstreamCacheRepository(DataSourceProperties props) {
+        HikariDataSource ds = new HikariDataSource();
+        ds.setPoolName("cache-pool");
+        ds.setJdbcUrl(props.determineUrl());
+        ds.setUsername(props.determineUsername());
+        ds.setPassword(props.determinePassword());
+        ds.setMaximumPoolSize(POOL_SIZE);
+        ds.setMinimumIdle(0);
+        ds.setConnectionTimeout(1000);
+        ds.setValidationTimeout(1000);
+        // Wie der Haupt-Pool: eine fehlende DB darf den Start nicht verhindern.
+        ds.setInitializationFailTimeout(-1);
+        JdbcTemplate t = new JdbcTemplate(ds);
+        t.setQueryTimeout(QUERY_TIMEOUT_S);
+        this.jdbc = t;
+        this.ownPool = ds;
+    }
+
+    /** Fuer Tests: ein fertiges JdbcTemplate, kein eigener Pool. */
+    UpstreamCacheRepository(JdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+        this.ownPool = null;
+    }
+
+    @PreDestroy
+    void close() {
+        if (ownPool != null) ownPool.close();
+    }
 
     private volatile boolean tablesReady = false;
 

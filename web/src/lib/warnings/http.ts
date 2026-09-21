@@ -13,7 +13,18 @@ export const UA = "weathervio-suite (open-source weather app)";
 
 const DEFAULT_TTL = 300_000; // 5 min
 const MAX_ENTRIES = 1000; // bound the cache (coordinate-keyed URLs can accumulate)
+// …and by size (21.09.2026): DWD point answers carry municipality polygons, followed CAP documents
+// are whole XML files. The Map lives in BOTH Node roles (frontend 1600 MB, backend 640 MB heap).
+const MAX_BYTES = 16 * 1024 * 1024;
 const store = new Map<string, { at: number; val: string }>();
+let storeBytes = 0;
+
+function storeDelete(k: string): void {
+  const e = store.get(k);
+  if (!e) return;
+  storeBytes -= e.val.length * 2;
+  store.delete(k);
+}
 
 interface GetOpts {
   ttlMs?: number;
@@ -48,17 +59,24 @@ export async function cachedText(url: string, opts: GetOpts = {}): Promise<strin
   });
   if (!res.ok) throw new Error(`${url} → ${res.status}`);
   const val = await res.text();
+  // ttlMs 0 means "never serve from cache" (NWS) — storing it would only pin memory nobody reads.
+  if (ttl <= 0) return val;
 
-  if (store.size >= MAX_ENTRIES) {
-    // Cheap eviction: drop the oldest ~10% so the map stays bounded.
+  const bytes = val.length * 2;
+  if (bytes > MAX_BYTES) return val;
+  storeDelete(url);
+  if (store.size >= MAX_ENTRIES || storeBytes + bytes > MAX_BYTES) {
+    // Drop the oldest ~10% (or more, until the new body fits) so the map stays bounded.
     const cutoff = Math.floor(MAX_ENTRIES * 0.1);
     let n = 0;
-    for (const k of store.keys()) {
-      store.delete(k);
-      if (++n >= cutoff) break;
+    for (const k of Array.from(store.keys())) {
+      if (n >= cutoff && store.size < MAX_ENTRIES && storeBytes + bytes <= MAX_BYTES) break;
+      storeDelete(k);
+      n++;
     }
   }
   store.set(url, { at: Date.now(), val });
+  storeBytes += bytes;
   return val;
 }
 
@@ -70,4 +88,5 @@ export async function cachedJson<T>(url: string, opts: GetOpts = {}): Promise<T>
 /** Test-only: clear the module cache between cases. */
 export function __clearWarnCache(): void {
   store.clear();
+  storeBytes = 0;
 }

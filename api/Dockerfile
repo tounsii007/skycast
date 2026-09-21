@@ -24,7 +24,12 @@ COPY --from=build --chown=app:app /build/app.jar ./app.jar
 USER app
 EXPOSE 8080
 # Heap an das Container-Limit koppeln statt an den Host-RAM (Standard wären 25 %).
-ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75.0"
+# ExitOnOutOfMemoryError (21.09.2026): nach einem "OutOfMemoryError: Java heap space" lief der
+# Prozess bisher halbtot weiter — Anfragen scheiterten, der Pool blieb belegt — bis healthcheck.sh
+# ihn Minuten spaeter als "unhealthy" neu startete (4-6x am Tag). Jetzt beendet sich die JVM sofort,
+# `restart: unless-stopped` holt sie in ~11 s zurueck. Kein HeapDumpOnOutOfMemoryError: ein Abzug von
+# ~1,2 GB auf einem Host mit 300-500 MB frei ist dieselbe Falle wie die V8-Snapshots im Frontend.
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75.0 -XX:+ExitOnOutOfMemoryError"
 # Actuator health ist exponiert (application.yml: include health, info).
 #
 # `wget --timeout` liegt UNTER dem Docker-Timeout, damit die Pruefung sich selbst beendet statt von

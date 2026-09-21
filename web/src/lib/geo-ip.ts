@@ -45,8 +45,15 @@ function toPlace(r: IpResult): GeoPlace {
 // never path- or query-inject into these third-party provider URLs.
 const enc = (ip?: string): string => (ip ? encodeURIComponent(ip) : "");
 
+// Per-provider budget (21.09.2026). The three calls run one after another and had NO timeout, so a
+// hanging provider held the /api/location request (and its socket to the Java proxy) open for as
+// long as the HTTP stack allowed — on a route hit ~14,000 times a day, mostly by scraper fleets.
+// Three seconds each bounds the worst case at ~9 s; a chain that slow simply ends as "no fix" (204).
+const PROVIDER_TIMEOUT_MS = 3000;
+const withTimeout = (): RequestInit => ({ signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS) });
+
 async function fromIpwhois(f: typeof fetch, ip?: string): Promise<IpResult | null> {
-  const res = await f(extData(`https://ipwho.is/${enc(ip)}`));
+  const res = await f(extData(`https://ipwho.is/${enc(ip)}`), withTimeout());
   if (!res.ok) return null;
   const j = (await res.json()) as Record<string, unknown>;
   if (j.success === false) return null;
@@ -67,7 +74,7 @@ async function fromIpwhois(f: typeof fetch, ip?: string): Promise<IpResult | nul
 }
 
 async function fromIpapi(f: typeof fetch, ip?: string): Promise<IpResult | null> {
-  const res = await f(extData(`https://ipapi.co/${ip ? `${enc(ip)}/` : ""}json/`));
+  const res = await f(extData(`https://ipapi.co/${ip ? `${enc(ip)}/` : ""}json/`), withTimeout());
   if (!res.ok) return null;
   const j = (await res.json()) as Record<string, unknown>;
   if (j.error) return null;
@@ -87,7 +94,7 @@ async function fromIpapi(f: typeof fetch, ip?: string): Promise<IpResult | null>
 }
 
 async function fromGeojs(f: typeof fetch, ip?: string): Promise<IpResult | null> {
-  const res = await f(extData(`https://get.geojs.io/v1/ip/geo${ip ? `/${enc(ip)}` : ""}.json`));
+  const res = await f(extData(`https://get.geojs.io/v1/ip/geo${ip ? `/${enc(ip)}` : ""}.json`), withTimeout());
   if (!res.ok) return null;
   const j = (await res.json()) as Record<string, unknown>;
   const lat = num(j.latitude);
@@ -153,7 +160,8 @@ export async function detectIpLocation(
 ): Promise<GeoPlace | null> {
   try {
     const res = await fetchImpl("/api/location", { signal });
-    if (!res.ok) return null;
+    // 204 = the server could not place this address (no body to parse).
+    if (!res.ok || res.status === 204) return null;
     const j = (await res.json()) as Partial<GeoPlace> & { error?: boolean };
     if (j.error || typeof j.latitude !== "number" || typeof j.longitude !== "number") {
       return null;

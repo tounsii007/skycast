@@ -171,6 +171,13 @@ describe("detectIpLocation (client → /api/location)", () => {
     expect(await detectIpLocation(undefined, asFetch(f))).toBeNull();
   });
 
+  it("returns null on 204 (address could not be placed) without parsing a body", async () => {
+    const json = vi.fn();
+    const f = vi.fn().mockResolvedValue({ ok: true, status: 204, json });
+    expect(await detectIpLocation(undefined, asFetch(f))).toBeNull();
+    expect(json).not.toHaveBeenCalled();
+  });
+
   it("returns null on a non-ok response", async () => {
     const f = vi.fn().mockResolvedValue(notOk);
     expect(await detectIpLocation(undefined, asFetch(f))).toBeNull();

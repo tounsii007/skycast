@@ -143,4 +143,31 @@ class UpstreamProxyServiceTest {
         java.net.URI flag = java.net.URI.create("https://flagcdn.com/de.svg");
         assertThat(UpstreamProxyService.withCartoKey(flag, "abc")).isEqualTo(flag);
     }
+
+    /** ONE BREAKER PER EXT HOST (21.09.2026): a failing warning feed must not refuse the IP-geo
+     *  providers. Opens the WMO breaker by force and proves a geo host still goes through. */
+    @Test
+    void extHostsTripTheirOwnBreakers() {
+        RestClient.Builder builder = RestClient.builder();
+        MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+        UpstreamProxyService svc = new UpstreamProxyService(builder);
+        io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry reg =
+                io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry.ofDefaults();
+        reg.circuitBreaker("ext-json");
+        svc.setCircuitBreakerRegistry(reg);
+
+        reg.circuitBreaker(UpstreamProxyService.extBreakerName("severeweather.wmo.int"),
+                reg.circuitBreaker("ext-json").getCircuitBreakerConfig()).transitionToOpenState();
+
+        server.expect(requestTo("https://get.geojs.io/v1/ip/geo/8.8.8.8.json"))
+                .andRespond(withSuccess("{\"city\":\"Mountain View\"}", MediaType.APPLICATION_JSON));
+        ResponseEntity<String> geo = svc.fetchExtJson("https://get.geojs.io/v1/ip/geo/8.8.8.8.json");
+        assertThat(geo.getBody()).contains("Mountain View");
+        server.verify();
+
+        org.assertj.core.api.Assertions.assertThatThrownBy(
+                () -> svc.fetchExtJson("https://severeweather.wmo.int/v2/json/x.json"))
+                .isInstanceOf(io.github.resilience4j.circuitbreaker.CallNotPermittedException.class);
+        assertThat(UpstreamProxyService.extBreakerName("SevereWeather.WMO.int")).isEqualTo("ext-json:severeweather.wmo.int");
+    }
 }

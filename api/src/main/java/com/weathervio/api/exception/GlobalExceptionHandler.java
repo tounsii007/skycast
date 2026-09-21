@@ -4,8 +4,11 @@ import io.github.resilience4j.circuitbreaker.CallNotPermittedException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.QueryTimeoutException;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.jdbc.CannotGetJdbcConnectionException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -55,6 +58,24 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiError> breakerOpen(CallNotPermittedException ex, HttpServletRequest req) {
         log.warn("Circuit breaker open for {}: {}", req.getRequestURI(), ex.getMessage());
         return build(HttpStatus.SERVICE_UNAVAILABLE, "Weather provider temporarily unavailable, please retry", req);
+    }
+
+    /**
+     * The places pool is exhausted (no connection within Hikari's connection-timeout) or a statement
+     * hit its query timeout: the database is overloaded for a moment, not broken → 503 +
+     * Retry-After, logged at WARN without a stack trace.
+     *
+     * <p>Until 21.09.2026 this fell through to {@link #generic} as a 500 logged at ERROR with a
+     * full trace — 8,415 of them on that day, 7,859 inside one five-minute swap storm. The web
+     * tier reads any 5xx from /places/resolve as "store unavailable", so the page outcome does not
+     * change here; what changes is that the api stops calling a transient overload a bug, and
+     * that the log is readable again.
+     */
+    @ExceptionHandler({CannotGetJdbcConnectionException.class, QueryTimeoutException.class})
+    public ResponseEntity<ApiError> databaseBusy(Exception ex, HttpServletRequest req) {
+        log.warn("Database busy for {}: {}", req.getRequestURI(), ex.getClass().getSimpleName());
+        ResponseEntity<ApiError> r = build(HttpStatus.SERVICE_UNAVAILABLE, "Database busy, please retry", req);
+        return ResponseEntity.status(r.getStatusCode()).header(HttpHeaders.RETRY_AFTER, "10").body(r.getBody());
     }
 
     @ExceptionHandler(RestClientException.class)

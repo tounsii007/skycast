@@ -77,4 +77,18 @@ class GlobalExceptionHandlerTest {
                 handler.generic(new RuntimeException("boom"), req);
         assertThat(resp.getStatusCode()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR);
     }
+
+    /** Pool exhausted / statement timed out → 503 with Retry-After, not a 500 (21.09.2026). */
+    @Test
+    void databaseBusyMapsTo503WithRetryAfter() {
+        var pool = new org.springframework.jdbc.CannotGetJdbcConnectionException("Failed to obtain JDBC Connection");
+        ResponseEntity<GlobalExceptionHandler.ApiError> resp = handler.databaseBusy(pool, req);
+        assertThat(resp.getStatusCode()).isEqualTo(HttpStatus.SERVICE_UNAVAILABLE);
+        assertThat(resp.getHeaders().getFirst("Retry-After")).isEqualTo("10");
+        assertThat(resp.getBody()).isNotNull();
+        assertThat(resp.getBody().status()).isEqualTo(503);
+
+        var timeout = new org.springframework.dao.QueryTimeoutException("canceling statement due to statement timeout");
+        assertThat(handler.databaseBusy(timeout, req).getStatusCode()).isEqualTo(HttpStatus.SERVICE_UNAVAILABLE);
+    }
 }

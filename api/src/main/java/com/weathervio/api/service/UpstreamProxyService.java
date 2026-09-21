@@ -4,6 +4,7 @@ import com.weathervio.api.exception.UpstreamException;
 import com.weathervio.api.client.OpenMeteoUrls;
 import com.weathervio.api.config.WeathervioProperties;
 import com.weathervio.api.persistence.UpstreamCacheRepository;
+import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import io.github.resilience4j.retry.annotation.Retry;
 import lombok.extern.slf4j.Slf4j;
@@ -78,6 +79,14 @@ public class UpstreamProxyService {
     private final String cartoKey;
     /** #3 durable L2 cache for immutable upstream bodies (archive/climate/flood); null in unit tests. */
     private final UpstreamCacheRepository upstreamCache;
+    /** Source of the per-host {@code ext-json:<host>} breakers (see {@link #fetchExtJson}); null in
+     *  focused unit tests, which then call the host directly. */
+    private CircuitBreakerRegistry breakers;
+
+    @Autowired(required = false)
+    void setCircuitBreakerRegistry(CircuitBreakerRegistry breakers) {
+        this.breakers = breakers;
+    }
 
     @Autowired
     public UpstreamProxyService(RestClient.Builder builder, WeathervioProperties props,
@@ -413,9 +422,17 @@ public class UpstreamProxyService {
      * Allow-listed JSON passthrough: forwards a FULL external URL (IP-geo provider or national
      * warning feed) and returns the response verbatim. Same SSRF-safe shape as {@link #fetchTile}
      * — validate one parsed URI and fetch that exact object; scheme+host allow-list enforced.
+     *
+     * <p>ONE BREAKER PER HOST ({@code ext-json:<host>}, thresholds copied from the {@code ext-json}
+     * instance in application.yml) — measured 21.09.2026. A single {@code ext-json} breaker used to
+     * gate all ten hosts, and it was OPEN 38,123 times on 20.09. and 10,678 times by 14:00 on 21.09.:
+     * one slow warning feed (severeweather.wmo.int, 10 s timeouts) was enough to refuse the IP-geo
+     * lookups of every visitor for 30 s at a time. /api/location then answered 502 in under 100 ms
+     * without asking a single provider, because all three geo hosts were refused by the breaker of
+     * a host they have nothing to do with — the same failure the Open-Meteo families were split for
+     * on 18.09. The hosts are allow-listed, so the number of breakers is bounded.
      */
     @Retry(name = "upstream")
-    @CircuitBreaker(name = "ext-json")
     public ResponseEntity<String> fetchExtJson(String url) {
         if (url == null || url.length() > MAX_EXT_URL_LEN) {
             return ResponseEntity.badRequest().body("{\"error\":\"bad_url\"}");
@@ -429,6 +446,20 @@ public class UpstreamProxyService {
         if (!"https".equalsIgnoreCase(u.getScheme()) || !extHostAllowed(u.getHost())) {
             return ResponseEntity.notFound().build();
         }
+        final java.net.URI target = u;
+        if (breakers == null) return fetchExtJsonNow(target);
+        io.github.resilience4j.circuitbreaker.CircuitBreaker template = breakers.circuitBreaker("ext-json");
+        return breakers.circuitBreaker(extBreakerName(target.getHost()), template.getCircuitBreakerConfig())
+                .executeSupplier(() -> fetchExtJsonNow(target));
+    }
+
+    /** Breaker name for one allow-listed ext host — lower-cased so {@code DWD.de} and {@code dwd.de}
+     *  share a window. Package-private for the test. */
+    static String extBreakerName(String host) {
+        return "ext-json:" + host.toLowerCase(java.util.Locale.ROOT);
+    }
+
+    private ResponseEntity<String> fetchExtJsonNow(java.net.URI u) {
         try {
             return http.get()
                     .uri(u)

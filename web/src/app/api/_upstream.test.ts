@@ -256,6 +256,16 @@ describe("proxyJsonResilient — stale-while-throttled cache", () => {
     expect(res.headers.get("x-data-source")).toBe("stale");
   });
 
+  it("keeps no stale copy of a body too large to be worth one (byte budget, 21.09.2026)", async () => {
+    const big = JSON.stringify({ t: "x".repeat(600 * 1024) });
+    vi.stubGlobal("fetch", vi.fn(async () => upstream(big, 200)));
+    await proxyJsonResilient(URL1, "no-store");
+
+    vi.stubGlobal("fetch", vi.fn(async () => upstream("rate", 429, { "retry-after": "5" })));
+    const res = await proxyJsonResilient(URL1, "no-store");
+    expect(res.status).toBe(429); // nothing cached → the throttle passes through
+  });
+
   it("passes a 429 through unchanged (with Retry-After) when nothing is cached", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => upstream("rate", 429, { "retry-after": "12" })));
     const res = await proxyJsonResilient("https://example.test/never-cached", "public, max-age=60");

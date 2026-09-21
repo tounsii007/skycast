@@ -34,6 +34,16 @@ spring:
   sql:
     init:
       mode: never
+  # Upper bound for EVERY statement on the places pool (21.09.2026). There was none — no
+  # queryTimeout, no statement_timeout — so a statement slowed by a swap storm kept its connection
+  # for as long as it took, long after the web caller (6 s interactive, 30 s bulk) had given up and
+  # gone ("Broken pipe" 790x that day), while 40/40 connections were busy and new requests timed
+  # out in the queue. 25 s stays under the web's 30 s bulk budget, so the legitimately slow
+  # whole-table sitemap aggregates still finish; what it removes is the unbounded tail. The L2
+  # upstream cache has its own pool with a 3 s bound (UpstreamCacheRepository).
+  jdbc:
+    template:
+      query-timeout: 25s
   # RestClient request-factory timeouts (Apache HttpClient 5 under the hood).
   http:
     client:
@@ -93,9 +103,15 @@ skycast:
   # geocode-empty is a short-TTL NEGATIVE cache: an empty result (typo / not-yet-indexed place)
   # is held only briefly so a retry-storm is absorbed but a corrected query isn't pinned for 24h.
   cache:
-    geocode: { ttl: 24h, max-size: 10000 }
+    # geocode / forecast hold PARSED JsonNode trees, which cost several times their JSON text:
+    # ~40–80 KB per geocode entry (up to 100 results, one entry per typed prefix × language) and
+    # ~130 KB per 15-day forecast. At 10,000 / 5,000 entries that was 400–800 MB and ~650 MB of
+    # possible heap on a ~1.2 GB JVM that OOMed several times a day (21.09.2026). 2,000 / 1,000
+    # keeps the hot set (a prefix typed twice, a city rendered twice in 15 min) inside ~300 MB.
+    # om-brief shares the forecast spec; its trees are small.
+    geocode: { ttl: 24h, max-size: 2000 }
     geocode-empty: { ttl: 60s, max-size: 5000 }
-    forecast: { ttl: 15m, max-size: 5000 }
+    forecast: { ttl: 15m, max-size: 1000 }
     air-quality: { ttl: 15m, max-size: 5000 }
     met-current: { ttl: 15m, max-size: 5000 }
     # ERA5 archive passthrough (/om/archive). The climatology date ranges used by the SEO
@@ -104,6 +120,8 @@ skycast:
     # cache is per-replica + lost on restart). Bounded size keeps the (~150 KB) responses off
     # the heap: 200 entries ≈ 30 MB, covering the popular destinations. The partial-year key
     # rotates daily (end_date in the query) so stale ones age out on their own.
+    # NOTE (21.09.2026): for archive / forecast-pass / air-pass only the TTL is still read. Their
+    # size bound is a BYTE budget in CacheConfig#bodyCache; max-size stays for binding compatibility.
     archive: { ttl: 7d, max-size: 200 }
     # Open-Meteo forecast passthrough (/om/forecast). Weather data DOES change, so a SHORT TTL
     # (unlike the immutable archive) — but even 10 min lets close-together cold renders (a crawler

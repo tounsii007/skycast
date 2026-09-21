@@ -125,9 +125,12 @@ async function __GET(req: Request) {
     return Response.json({ error: true, reason: "no-client-ip" }, { status: 502 });
   }
   const place = await resolveIpLocation(fetch, ip);
-  return place
-    ? Response.json(place)
-    : Response.json({ error: true }, { status: 502 });
+  // No provider could place this address → 204, not 502 (21.09.2026). 96 % of the 14,405 502s in
+  // 43 h went to Alibaba/Tencent datacentre addresses with browser UAs — scraper fleets whose IPs
+  // no geo database maps to a city. "We don't know where you are" is an answer, not a gateway
+  // failure; as a 502 it drowned the real faults in the error log. The client already treats any
+  // non-place answer as "no fix" and keeps the SSR anchor / saved place.
+  return place ? Response.json(place) : new Response(null, { status: 204 });
 }
 
 // API call counters (per endpoint + method) — see src/lib/api-stats.ts

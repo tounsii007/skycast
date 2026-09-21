@@ -27,6 +27,12 @@ describe("cachedText — TTL cache", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
+  it("does not even store a ttlMs:0 body (nobody would ever read it)", async () => {
+    await cachedText("https://feed/a", { ttlMs: 0 });
+    await cachedText("https://feed/a"); // default TTL: must MISS, because nothing was stored
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
   it("caches DIFFERENT urls independently", async () => {
     await cachedText("https://feed/a");
     await cachedText("https://feed/b");

@@ -285,8 +285,15 @@ interface CacheEntry {
 const STALE_MAX_MS = 30 * 60_000;
 /** Bound the cache so a long-lived server can't grow it without limit. */
 const MAX_CACHE_ENTRIES = 200;
+/** …and by size (21.09.2026). 200 entries held whole upstream bodies — /api/climate archive ranges
+ *  since 1940 run 0.5–3 MB each — on the backend role's 640 MB heap, which aborted with "JavaScript
+ *  heap out of memory" 13 times in 48 h. A stale fallback does not need to cover a 3 MB climate
+ *  body; it needs to cover the small, hot forecast answers. */
+const MAX_CACHE_BYTES = 32 * 1024 * 1024;
+const MAX_CACHE_BODY_BYTES = 512 * 1024;
 
 const resilientCache = new Map<string, CacheEntry>();
+let resilientBytes = 0;
 
 // Injectable clock so the stale-window logic is unit-testable without real time.
 let _now: () => number = () => Date.now();
@@ -297,14 +304,26 @@ export function __setUpstreamClock(fn: (() => number) | null): void {
 /** TEST ONLY: drop all cached entries (module state persists across cases). */
 export function __clearUpstreamCache(): void {
   resilientCache.clear();
+  resilientBytes = 0;
 }
 
 function cacheStore(key: string, body: string, contentType: string): void {
+  // A UTF-16 JS string: 2 bytes per char is the honest upper bound for what it pins on the heap.
+  const bytes = body.length * 2;
+  const prev = resilientCache.get(key);
+  if (prev) {
+    resilientBytes -= prev.body.length * 2;
+    resilientCache.delete(key);
+  }
+  if (bytes > MAX_CACHE_BODY_BYTES) return; // too big to be worth a stale copy
   resilientCache.set(key, { body, contentType, at: _now() });
+  resilientBytes += bytes;
   // FIFO eviction — Map preserves insertion order, so the first key is oldest.
-  if (resilientCache.size > MAX_CACHE_ENTRIES) {
+  while (resilientCache.size > MAX_CACHE_ENTRIES || resilientBytes > MAX_CACHE_BYTES) {
     const oldest = resilientCache.keys().next().value;
-    if (oldest !== undefined) resilientCache.delete(oldest);
+    if (oldest === undefined) break;
+    resilientBytes -= (resilientCache.get(oldest)?.body.length ?? 0) * 2;
+    resilientCache.delete(oldest);
   }
 }
 

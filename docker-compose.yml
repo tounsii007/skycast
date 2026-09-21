@@ -105,7 +105,7 @@ services:
     command:
       - sh
       - -ec
-      - exec redis-server --maxmemory "${REDIS_MAXMEMORY:-512mb}" --maxmemory-policy allkeys-lru --save "" --appendonly no --requirepass "$${REDIS_PASSWORD}"
+      - exec redis-server --maxmemory "${REDIS_MAXMEMORY:-384mb}" --maxmemory-policy allkeys-lru --save "" --appendonly no --requirepass "$${REDIS_PASSWORD}"
     healthcheck:
       # $$ defers expansion to the container so the password is not baked into the Compose model.
       test: ["CMD-SHELL", "redis-cli --no-auth-warning -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"]

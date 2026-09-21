@@ -416,14 +416,19 @@ public class PlaceRepository {
     public RegionHubInfo regionHubInfo(String countryCode, String regionSlug, int minCities) {
         return jdbc.queryForObject(
                 "SELECT (SELECT r.name FROM regions r WHERE r.country_code = ? AND r.slug = ? LIMIT 1) AS region_name,"
-                        + " (SELECT count(*) FROM places pc WHERE pc.country_code = ? AND pc.region_slug = ?) AS city_count,"
+                        // Counts only up to minCities: the caller asks "at least N?", not "how many?".
+                        // The full count(*) ran on EVERY /places/resolve and walked the whole region
+                        // (tens of thousands of rows for a big admin1) while holding a pool connection
+                        // (21.09.2026, pool exhaustion).
+                        + " (SELECT count(*) FROM (SELECT 1 FROM places pc WHERE pc.country_code = ? AND pc.region_slug = ?"
+                        + " LIMIT ?) capped) AS city_count,"
                         + " EXISTS (SELECT 1 FROM places px WHERE px.country_code = ? AND px.slug = ?) AS slug_collision",
                 (rs, i) -> {
                     String name = rs.getString("region_name");
                     boolean indexable = rs.getLong("city_count") >= minCities && !rs.getBoolean("slug_collision");
                     return new RegionHubInfo((name == null || name.isEmpty()) ? null : name, indexable);
                 },
-                countryCode, regionSlug, countryCode, regionSlug, countryCode, regionSlug);
+                countryCode, regionSlug, countryCode, regionSlug, Math.max(1, minCities), countryCode, regionSlug);
     }
 
     /** {@link #regionHubInfo} result: admin1 display name (nullable) + region-hub indexability. */

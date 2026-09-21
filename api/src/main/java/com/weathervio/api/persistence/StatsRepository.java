@@ -25,6 +25,7 @@ import org.springframework.stereotype.Repository;
 
 import java.math.BigInteger;
 import java.time.Instant;
+import java.util.Comparator;
 import java.util.List;
 
 /**
@@ -95,6 +96,13 @@ public class StatsRepository {
     }
 
     // ── Ingest (batched flush) — additive upsert ──────────────────────────────────
+    // Every batch is SORTED BY PRIMARY KEY before it is sent (21.09.2026). A pgjdbc batch runs as one
+    // implicit transaction, and the web replicas flush their deltas in Map insertion order, which
+    // differs per replica — so two concurrent flushes could lock the same rows in opposite order.
+    // Postgres logged exactly that ("deadlock detected ... while inserting index tuple in relation
+    // api_stats"). One global order makes that cycle impossible.
+    private static final Comparator<String> KEY = Comparator.nullsFirst(Comparator.naturalOrder());
+
     /** Fold a flush batch of endpoint deltas into {@code api_stats}. Returns the row count folded. */
     public int recordApi(List<ApiDelta> rows) {
         ensureTables();
@@ -108,6 +116,7 @@ public class StatsRepository {
                         + "   total_ms    = api_stats.total_ms   + EXCLUDED.total_ms,"
                         + "   last_called = GREATEST(api_stats.last_called, EXCLUDED.last_called)",
                 rows.stream()
+                        .sorted(Comparator.comparing(ApiDelta::endpoint, KEY).thenComparing(ApiDelta::method, KEY))
                         .map(d -> new Object[]{d.endpoint(), d.method(), d.calls(), d.errs(), d.totalMs(), d.last()})
                         .toList());
         return rows.size();
@@ -123,7 +132,8 @@ public class StatsRepository {
                         + " ON CONFLICT (view) DO UPDATE SET"
                         + "   hit_count = view_stats.hit_count + EXCLUDED.hit_count,"
                         + "   last_seen = GREATEST(view_stats.last_seen, EXCLUDED.last_seen)",
-                rows.stream().map(d -> new Object[]{d.view(), d.hits(), d.last()}).toList());
+                rows.stream().sorted(Comparator.comparing(ViewDelta::view, KEY))
+                        .map(d -> new Object[]{d.view(), d.hits(), d.last()}).toList());
         return rows.size();
     }
 
@@ -138,7 +148,8 @@ public class StatsRepository {
                         + "   hit_count = page_stats.hit_count + EXCLUDED.hit_count,"
                         + "   category  = EXCLUDED.category,"
                         + "   last_seen = GREATEST(page_stats.last_seen, EXCLUDED.last_seen)",
-                rows.stream().map(d -> new Object[]{d.path(), d.category(), d.hits(), d.last()}).toList());
+                rows.stream().sorted(Comparator.comparing(PageDelta::path, KEY))
+                        .map(d -> new Object[]{d.path(), d.category(), d.hits(), d.last()}).toList());
         return rows.size();
     }
 
@@ -152,7 +163,8 @@ public class StatsRepository {
                         + " ON CONFLICT (dim, value) DO UPDATE SET"
                         + "   hit_count = dim_stats.hit_count + EXCLUDED.hit_count,"
                         + "   last_seen = GREATEST(dim_stats.last_seen, EXCLUDED.last_seen)",
-                rows.stream().map(d -> new Object[]{d.dim(), d.value(), d.hits(), d.last()}).toList());
+                rows.stream().sorted(Comparator.comparing(DimDelta::dim, KEY).thenComparing(DimDelta::value, KEY))
+                        .map(d -> new Object[]{d.dim(), d.value(), d.hits(), d.last()}).toList());
         return rows.size();
     }
 

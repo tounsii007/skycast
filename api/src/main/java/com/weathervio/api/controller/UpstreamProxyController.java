@@ -128,9 +128,15 @@ public class UpstreamProxyController {
         MediaType ct = upstream.getHeaders().getContentType();
         return ResponseEntity.status(upstream.getStatusCode())
                 .contentType(ct != null ? ct : MediaType.APPLICATION_OCTET_STREAM)
-                .header("Cache-Control", "public, max-age=86400, s-maxage=86400, immutable")
+                .header("Cache-Control", upstream.getStatusCode().is2xxSuccessful()
+                        ? "public, max-age=86400, s-maxage=86400, immutable" : NO_STORE)
                 .body(upstream.getBody());
     }
+
+    /** Only a SUCCESS may be cached downstream (21.09.2026). Both helpers used to stamp every status
+     *  public — a tile 404 as immutable for a day, an upstream 429/5xx for 60 s — so any shared cache
+     *  or fetch cache in front pinned the failure instead of asking again. */
+    private static final String NO_STORE = "no-store";
 
     /** Re-wrap the upstream response, FORWARDING its content type (JSON for most, ATOM/XML for
      *  meteoalarm) so XML feeds are not mislabelled as JSON; short shared cache. */
@@ -138,7 +144,8 @@ public class UpstreamProxyController {
         MediaType ct = upstream.getHeaders().getContentType();
         return ResponseEntity.status(upstream.getStatusCode())
                 .contentType(ct != null ? ct : MediaType.APPLICATION_JSON)
-                .header("Cache-Control", "public, max-age=60, s-maxage=60")
+                .header("Cache-Control", upstream.getStatusCode().is2xxSuccessful()
+                        ? "public, max-age=60, s-maxage=60" : NO_STORE)
                 .body(upstream.getBody());
     }
 }

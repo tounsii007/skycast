@@ -293,10 +293,10 @@ describe("GET /api/location — provider fallback + failure", () => {
     expect(n).toBe(2);
   });
 
-  it("responds 502 { error: true } when every provider fails", async () => {
+  it("responds 204 (no body) when no provider can place the address", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => Promise.reject(new Error("network"))));
     const res = await GET(req({ "x-forwarded-for": "8.8.8.8" }));
-    expect(res.status).toBe(502);
-    expect(await res.json()).toEqual({ error: true });
+    expect(res.status).toBe(204);
+    expect(await res.text()).toBe("");
   });
 });
