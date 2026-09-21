@@ -1,6 +1,5 @@
 "use client";
 
-import { CloudRain, Thermometer } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
@@ -63,10 +62,9 @@ export function NextHoursTempCard() {
   ];
   return (
     <GlassCard edge="breathe" edgeColor={ACCENT_WARM} className="group flex flex-col">
-      <div className="flex items-center justify-between gap-2">
-        <CardLabel>{t("pro.temp48.title")}</CardLabel>
-        <span className="grid size-7 shrink-0 place-items-center rounded-xl bg-warn/10 text-warn transition-transform duration-300 group-hover:scale-110"><Thermometer className="size-4" /></span>
-      </div>
+      {/* Ohne Symbol-Abzeichen: auf der Uebersicht trug es nur diese Karte — keine andere Karte
+          der Ansicht hat eines (21.09.2026). */}
+      <CardLabel>{t("pro.temp48.title")}</CardLabel>
       {/* KEIN Farbband mehr. 48 Zellen ohne Zahlen, mit einer Achse, die nur jede achte
           Stunde beschriftet — abgelesen werden konnte daraus nichts als "es wird waermer",
           und dafuer sagen die drei Kacheln darunter zwei Zeilen tiefer schon konkrete Grade.
@@ -83,9 +81,12 @@ export function NextHoursTempCard() {
       {/* Per-daypart min/max across the 48h window. grid-cols-3 with a fixed
           minmax(0,1fr) track + truncating labels + non-wrapping values, so three
           tiles never overlap or overflow even in the narrowest dashboard column. */}
-      <dl className="mt-2.5 grid grid-cols-3 gap-1.5">
+      {/* Dieselbe Kachel wie "Heute" direkt darueber (metric-tile). Hier stand eine eingelassene
+          Flaeche mit eigenem Radius (20 px statt 16) und 6 px Innenabstand — auf der Uebersicht
+          lagen die beiden Kachelarten eine Karte auseinander (21.09.2026). */}
+      <dl className="mt-3 grid grid-cols-3 gap-2.5">
         {dayparts.map((d) => (
-          <div key={d.key} className="inset-surface min-w-0 rounded-xl px-1.5 py-1.5 text-center">
+          <div key={d.key} className="metric-tile min-w-0 px-2 py-2.5 text-center">
             <dt className="truncate text-[11px] font-medium text-ink-dim">{t(d.key)}</dt>
             {d.range ? (
               <dd className="tnum mt-0.5 whitespace-nowrap text-xs font-semibold">
@@ -135,10 +136,9 @@ export function NextHoursPrecipCard() {
   const labels = hours.map((h) => hourLabel(h.time, forecast.timezone, tag));
   return (
     <GlassCard edge="breathe" className="group flex flex-col">
-      <div className="flex items-center justify-between">
-        <CardLabel>{t("chart.precip")}</CardLabel>
-        <span className="grid size-7 place-items-center rounded-xl bg-brand/10 text-brand transition-transform duration-300 group-hover:scale-110"><CloudRain className="size-4" /></span>
-      </div>
+      {/* Ohne Symbol-Abzeichen: auf der Uebersicht trug es nur diese Karte — keine andere Karte
+          der Ansicht hat eines (21.09.2026). */}
+      <CardLabel>{t("chart.precip")}</CardLabel>
       <div className="mt-2 flex items-end gap-2">
         <span className="tnum text-3xl font-semibold text-ink">{fmtNum(Math.round(peak), tag)}</span>
         <span className="mb-1 text-sm text-ink-soft">% {t("pro.storm.rainChance")}</span>

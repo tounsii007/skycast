@@ -30,12 +30,15 @@ export function WeatherInsights({ insights, lang }: { insights: WeatherInsight[]
   const section = insightCopy(lang, "insight.section", {}) ?? { title: "Weather insights", body: "" };
 
   return (
-    <section aria-labelledby="weather-insights-title" className="mt-8">
-      <h2 id="weather-insights-title" className="text-lg font-semibold tracking-tight">
+    // EINE KARTE WIE JEDE ANDERE (v1.33.40). Der Abschnitt stand als einziger der Ortsseite ohne
+    // Karte, mit 18-px-Ueberschrift, und seine Hinweise waren Glas direkt auf dem Seitengrund
+    // (21.09.2026). Jetzt: Kartenform der Seite, die Hinweise als deren Unterkacheln.
+    <section aria-labelledby="weather-insights-title" className="mt-6 rounded-3xl glass p-5">
+      <h2 id="weather-insights-title" className="text-sm font-semibold text-ink">
         {section.title}
       </h2>
       {section.body ? <p className="mt-1 text-sm text-ink-dim">{section.body}</p> : null}
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+      <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
         {visible.map((ins) => {
           const copy = insightCopy(lang, ins.messageKey, ins.values);
           if (!copy) return null;
@@ -43,7 +46,7 @@ export function WeatherInsights({ insights, lang }: { insights: WeatherInsight[]
           return (
             <article
               key={ins.id}
-              className={`rounded-[1rem] glass !border-s-4 ${accent} p-4`}
+              className={`metric-tile !border-s-4 ${accent} p-4`}
             >
               <h3 className="text-sm font-semibold text-ink">{copy.title}</h3>
               <p className="mt-1 text-sm leading-relaxed text-ink-soft">{copy.body}</p>

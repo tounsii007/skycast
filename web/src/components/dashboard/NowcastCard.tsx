@@ -1,6 +1,5 @@
 "use client";
 
-import { CloudDrizzle } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocale } from "@/lib/i18n";
 import { fmtNum, fmtZoned } from "@/lib/units";
@@ -34,10 +33,9 @@ export function NowcastCard() {
 
   return (
     <GlassCard edge="breathe" edgeColor="#4cc9ff" className="group flex flex-col">
-      <div className="flex items-center justify-between">
-        <CardLabel>{t("chart.precip")} · 2 h</CardLabel>
-        <span className="grid size-7 place-items-center rounded-xl bg-brand/10 text-brand transition-transform duration-300 group-hover:scale-110"><CloudDrizzle className="size-4" /></span>
-      </div>
+      {/* Ohne Symbol-Abzeichen: auf der Uebersicht trug es nur diese Karte — keine andere Karte
+          der Ansicht hat eines (21.09.2026). */}
+      <CardLabel>{t("chart.precip")} · 2 h</CardLabel>
       <div className="mt-2 flex items-end gap-2">
         <span className="tnum text-3xl font-semibold text-ink">{fmtNum(Math.round(peak * 10) / 10, tag)}</span>
         <span className="mb-1 text-sm text-ink-soft">mm</span>
