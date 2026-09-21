@@ -9,6 +9,18 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.33.18 — 2026-09-21
+
+- Fixed: **images:** eine Stichprobe ueber zwoelf Staedte, drei Befunde (d87cbea)
+
+## v1.33.17 — 2026-09-21
+
+- Fixed: **images:** welches Foto ein Ort bekommt, hing an der Sprache des ERSTEN Besuchers (b5153a2)
+
+## v1.33.16 — 2026-09-21
+
+- Maintenance: Changelog neu erzeugt (96fde83)
+
 ## v1.33.15 — 2026-09-21
 
 - Fixed: **images:** Nuernberg bekam einen Sonnenuntergang in Vermont (0e9c9d4)

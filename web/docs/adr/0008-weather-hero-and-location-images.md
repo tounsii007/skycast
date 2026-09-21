@@ -126,6 +126,15 @@ Zwei harte Regeln stehen davor:
   Wetter-Hero keinen Unterschied. NICHT im Veto: `statue`, `sculpture`, `portrait`. Die
   Freiheitsstatue ist das beste Bild, das New York hat.
 
+- Ohne Koordinatenbindung zählt nur der **Dateiname**. Die Beschreibung ist ein Fließtext
+  und nennt gern die Gegend statt des Ortes — „Benidorm is a VALENCIAN coastal town" machte
+  ein Bild aus Benidorm zum Bild von Valencia, 140 km weiter.
+- Steht hinter dem Ortsnamen ein **fremder Landesname**, ist es ein anderer Ort
+  („Valencia, Venezuela"). Ausgenommen „georgia" — der US-Bundesstaat heißt wie das Land.
+- Ein Ortsname unmittelbar hinter einem **Verwaltungswort** („País Valencià", „Province of
+  Bergamo") benennt die Region, nicht den Ort. Steht der Ort zuerst, bleibt er gültig. Diese
+  Falle wartet bei jeder Stadt, die heißt wie ihre Region.
+
 Alle Regeln haben einen gemessenen Anlass, und sie sind in dieser Reihenfolge
 entstanden — jede Korrektur deckte die nächste auf. Der Hero von Kairo war am
 21.09.2026 nacheinander: eine Ablaufgrafik zum Verfassungsreferendum, ein Foto einer
