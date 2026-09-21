@@ -44,7 +44,11 @@ export function LocationImageCredit({ attribution, label, color }: Props) {
   const parts = splitOnce(text, photographer, providerName);
 
   return (
-    <p className="text-[11px] leading-tight" style={{ color }}>
+    // KLEIN UND RECHTSBUENDIG (Wunsch des Betreibers, 21.09.2026). `text-end`, nicht
+    // `text-right`: in Arabisch und Persisch ist das Ende der Zeile links, und dort gehoert
+    // die Zeile dann auch hin. 10 px ist die Untergrenze — die Angabe muss lesbar bleiben
+    // (§10: sie darf nicht entfernt werden, und unlesbar ist nur eine andere Form davon).
+    <p className="text-end text-[10px] leading-tight" style={{ color }}>
       {parts.map((part, i) =>
         part.kind === "photographer" && photographerUrl ? (
           <a key={i} href={photographerUrl} target="_blank" rel="noopener nofollow" className="underline underline-offset-2 hover:no-underline">

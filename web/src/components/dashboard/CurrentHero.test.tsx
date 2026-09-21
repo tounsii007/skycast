@@ -123,48 +123,27 @@ describe("CurrentHero", () => {
     expect(screen.getAllByText("Partly cloudy").length).toBeGreaterThan(0);
   });
 
-  it("fuehrt mit den vier Werten, die man beim Oeffnen sucht — je genau EINMAL", () => {
-    // Die Kachelreihe von frueher ist die Glasleiste des Hero geworden. Vier Werte, jeder
-    // einmal: Wind, Feuchte, Sicht, Luftdruck. "Je einmal" ist hier die eigentliche Probe —
-    // die Leiste hat KEINE zwei Fassungen fuer schmal und breit (sie ist 2x2 bzw. 1x4 aus
-    // demselben Markup), und eine Dopplung waere genau das, was der Umbau ausraeumen sollte.
+  it("fuehrt mit den Werten, die man beim Oeffnen sucht — je genau EINMAL", () => {
+    // Die Kachelreihe von frueher ist die Glasleiste des Hero geworden: Wind, Feuchte, Sicht,
+    // Luftdruck — und seit dem 21.09.2026 auch die Bewoelkung, die vorher in einer eigenen
+    // Karte darunter stand. "Je einmal" ist hier die eigentliche Probe: die Leiste hat KEINE
+    // zwei Fassungen fuer schmal und breit, und eine Dopplung waere genau das, was der Umbau
+    // ausraeumen sollte.
     renderHero();
-    for (const wert of ["Wind", "Humidity", "Visibility", "Pressure"]) {
+    for (const wert of ["Wind", "Humidity", "Visibility", "Pressure", "Cloud"]) {
       expect(screen.getAllByText(wert), wert).toHaveLength(1);
     }
     // "Feels like" teilt sich seinen <div> mit dem Wert — deshalb ueber den Anfang gematcht.
     expect(screen.getByText(/Feels like/)).toBeInTheDocument();
   });
 
-  it("die zweitrangigen Werte stehen unter dem Hero — ohne Klick, aber auch ohne Gedraenge", () => {
-    // Frueher lagen sie hinter "Mehr". Das war richtig, solange sieben Kacheln um dieselbe
-    // Flaeche stritten; jetzt sind es zwei, und ein Aufklapper, der zwei Kacheln verbirgt,
-    // ist mehr Bedienung als Ersparnis. Wichtig bleibt: sie sind DA.
+  it("der Taupunkt steht nicht mehr auf der Uebersicht, und es gibt nichts aufzuklappen", () => {
+    // Wunsch des Betreibers (21.09.2026): die Karte mit Taupunkt und Bewoelkung unter dem Hero
+    // faellt weg, die Bewoelkung wandert in den Hero. Der Taupunkt bleibt den Fachansichten.
     renderHero();
-    expect(screen.getAllByText("Dew pt").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Cloud").length).toBeGreaterThan(0);
-    // Und es gibt nichts mehr zu klappen.
+    expect(screen.queryByText("Dew pt")).toBeNull();
     expect(screen.queryByRole("button", { expanded: false })).toBeNull();
     expect(screen.queryByRole("button", { expanded: true })).toBeNull();
-  });
-
-  it("keeps the two layouts from ever showing at once", () => {
-    // Taupunkt und Bewoelkung stehen zweimal im Dokument: zu EINER Karte verschmolzen fuer
-    // schmale Ansichten, als zwei getrennte Kacheln fuer breite. jsdom wertet keine
-    // Medienabfragen aus — was die beiden auseinanderhaelt, ist allein dieses Klassenpaar.
-    // Faellt eine der beiden Klassen weg, liegen auf einem echten Schirm beide Fassungen
-    // uebereinander.
-    renderHero();
-    const [imKlein, alsKachel] = screen.getAllByText("Dew pt");
-    expect(imKlein.closest("div.col-span-2")).toHaveClass("sm:hidden");
-    expect(alsKachel.closest("div.rounded-2xl")).toHaveClass("max-sm:hidden");
-  });
-
-  it("holds the second of the pair to the same rule", () => {
-    renderHero();
-    const [imKlein, alsKachel] = screen.getAllByText("Cloud");
-    expect(imKlein.closest("div.col-span-2")).toHaveClass("sm:hidden");
-    expect(alsKachel.closest("div.rounded-2xl")).toHaveClass("max-sm:hidden");
   });
 
   it("exposes the animated weather icon as an accessible image with a label", () => {
