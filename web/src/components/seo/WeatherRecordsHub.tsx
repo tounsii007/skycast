@@ -137,7 +137,7 @@ export async function WeatherRecordsHub({ lang }: { lang: string }) {
       {/* Country grid grouped by continent, each pill a flag + name with a continent-accent edge. */}
       {groups.map((g, gi) => (
         <section key={g.key} className="animate-rise rounded-3xl glass p-5" style={{ animationDelay: `${gi * 0.05}s` }} aria-label={g.label}>
-          <h2 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-dim">{g.label}</h2>
+          <h2 className="mb-3 text-sm font-semibold text-ink">{g.label}</h2>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
             {g.items.map((c) => {
               const accent = continentAccent(c.cc);

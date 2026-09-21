@@ -34,7 +34,7 @@ export function OutdoorBoard({ items, bestDayLabel = "Best day:" }: { items: Out
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: Math.min(idx * 0.07, 0.4), duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
-            className="rounded-3xl glass p-4"
+            className="rounded-3xl glass p-5"
           >
             <div className="flex items-center gap-4">
               <Gauge

@@ -531,7 +531,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
           {seasons.map((s) => {
             const col = BAND_COLOR[s.band];
             return (
-              <div key={s.name} className="rounded-2xl bg-veil p-3.5" style={{ boxShadow: `inset 0 0 0 1px ${tint(col, 15)}` }}>
+              <div key={s.name} className="metric-tile p-3.5">
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-semibold text-ink">{s.name}</span>
                   <span className="rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ background: `${tint(col, 12)}`, color: col }}>{t(`band.${s.band}`)}</span>

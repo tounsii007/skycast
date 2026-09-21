@@ -393,7 +393,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
         {head(b, bLabel, winner === b, (p) => go(a.name, a.countryCode, p.name, p.countryCode))}
       </div>
 
-      <section className="rounded-3xl glass p-4 sm:p-5" aria-label={interp(t("cmp.title"), { a: aName, b: bName }, code)}>
+      <section className="rounded-3xl glass p-5" aria-label={interp(t("cmp.title"), { a: aName, b: bName }, code)}>
         {/* Column orientation: which flag is the left value vs the right value. */}
         <div className="mb-2 flex items-center gap-2.5 px-1 text-[11px] font-semibold uppercase tracking-wide text-ink-dim">
           <span className="flex-1">{t("cmp.metric")}</span>
@@ -481,7 +481,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
           { label: monthT.rainfall, av: `${fmtNum(round(pa), tag)} mm`, bv: `${fmtNum(round(pb), tag)} mm`, aw: dryA, bw: !dryA },
         ];
         return (
-          <section className="rounded-3xl glass p-4 sm:p-5" aria-label={monthT.heading}>
+          <section className="rounded-3xl glass p-5" aria-label={monthT.heading}>
             <h2 className="text-sm font-semibold text-ink">{monthT.heading}</h2>
             <p className="mt-1 text-xs text-ink-dim">{monthT.subtitle}</p>
             <div className="mt-3 flex flex-wrap gap-1.5">

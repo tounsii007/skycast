@@ -10,7 +10,7 @@ export function ViewProse({ paragraphs }: { paragraphs: Array<string | null | un
   const list = paragraphs.filter((p): p is string => typeof p === "string" && p.trim().length > 0);
   if (!list.length) return null;
   return (
-    <section className="space-y-3 rounded-3xl glass p-5 text-sm leading-relaxed text-ink-soft sm:p-6 [&>p]:max-w-[75ch]">
+    <section className="space-y-3 rounded-3xl glass p-5 text-sm leading-relaxed text-ink-soft [&>p]:max-w-[75ch]">
       {list.map((p, i) => (
         <p key={i}>{p}</p>
       ))}

@@ -498,16 +498,18 @@ function DegreeDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
     { key: "gdd", icon: TrendingUp, color: ACCENTS.good, year: c.degreeDaysYear.gdd, normal: c.degreeDaysNormal.gdd },
   ];
   return (
-    <div>
-      <CardLabel as="h2" className="mb-3">{t("clim.degreeDays")}</CardLabel>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+    // EINE Karte mit den Werten als Unterkacheln (v1.33.42) — vorher stand die Ueberschrift
+    // frei ueber mehreren kleinen Glaskarten mit 14 px Innenabstand, als einzige Stelle der App.
+    <GlassCard>
+      <CardLabel as="h2">{t("clim.degreeDays")}</CardLabel>
+      <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
         {rows.map((r, i) => {
           const Icon = r.icon;
           const delta = r.year - r.normal;
           return (
             <HoverTip
               key={r.key}
-              className="rounded-3xl"
+              className="rounded-[1rem]"
               ariaLabel={`${t(`clim.${r.key}`)}: ${fmtNum(Math.round(r.year), tag)} · ${t("clim.normalShort")} ${fmtNum(r.normal, tag)} (${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)})`}
               tip={{
                 label: t(`clim.${r.key}`),
@@ -519,13 +521,13 @@ function DegreeDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
               }}
             >
               <motion.div
-                className="rounded-3xl"
+                className="rounded-[1rem]"
                 initial={reduce ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: reduce ? 0 : i * 0.06, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
                 whileHover={reduce ? undefined : { y: -3 }}
               >
-              <GlassCard padded={false} className="p-3.5">
+              <div className="metric-tile p-3.5">
                 <div className="flex items-center gap-2">
                   <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${tint(r.color, 12)}`, color: r.color }}>
                     <Icon className="size-4" aria-hidden="true" />
@@ -555,13 +557,13 @@ function DegreeDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
                 <div className="tnum mt-1 truncate text-[11px] text-ink-dim">
                   {t("clim.normalShort")} {fmtNum(r.normal, tag)} ({delta >= 0 ? "+" : ""}{fmtNum(delta, tag)})
                 </div>
-              </GlassCard>
+              </div>
               </motion.div>
             </HoverTip>
           );
         })}
       </div>
-    </div>
+    </GlassCard>
   );
 }
 
@@ -577,16 +579,18 @@ function ThresholdDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
     { key: "tropical", icon: ThermometerSun, color: ACCENTS.bad, year: c.thresholdYear.tropicalNights, normal: c.thresholdNormal.tropicalNights },
   ];
   return (
-    <div>
-      <CardLabel as="h2" className="mb-3">{t("clim.thresholdDays")}</CardLabel>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+    // EINE Karte mit den Werten als Unterkacheln (v1.33.42) — vorher stand die Ueberschrift
+    // frei ueber mehreren kleinen Glaskarten mit 14 px Innenabstand, als einzige Stelle der App.
+    <GlassCard>
+      <CardLabel as="h2">{t("clim.thresholdDays")}</CardLabel>
+      <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
         {items.map((it, i) => {
           const Icon = it.icon;
           const delta = it.year - it.normal;
           return (
             <HoverTip
               key={it.key}
-              className="rounded-3xl"
+              className="rounded-[1rem]"
               ariaLabel={`${t(`clim.${it.key}`)}: ${fmtNum(Math.round(it.year), tag)} · ${t("clim.normalShort")} ${fmtNum(it.normal, tag)} (${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)})`}
               tip={{
                     label: t(`clim.${it.key}`),
@@ -598,13 +602,13 @@ function ThresholdDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
               }}
             >
               <motion.div
-                className="rounded-3xl"
+                className="rounded-[1rem]"
                 initial={reduce ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: reduce ? 0 : i * 0.05, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
                 whileHover={reduce ? undefined : { y: -3 }}
               >
-              <GlassCard padded={false} className="p-3.5">
+              <div className="metric-tile p-3.5">
                 <div className="flex items-center gap-1.5">
                   <Icon className="size-3.5 shrink-0" style={{ color: it.color }} aria-hidden="true" />
                   <span className="truncate text-[11px] font-medium text-ink-dim">{t(`clim.${it.key}`)}</span>
@@ -630,13 +634,13 @@ function ThresholdDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
                 <div className="tnum mt-1 truncate text-[10px]" style={{ color: Math.abs(delta) >= 1 ? (delta > 0 ? WARM : COLD) : "var(--color-ink-dim,#94a8d6)" }}>
                   {t("clim.normalShort")} {fmtNum(it.normal, tag)} ({delta >= 0 ? "+" : ""}{fmtNum(delta, tag)})
                 </div>
-              </GlassCard>
+              </div>
               </motion.div>
             </HoverTip>
           );
         })}
       </div>
-    </div>
+    </GlassCard>
   );
 }
 
@@ -666,14 +670,10 @@ function Records({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial
           return (
             <motion.div
               key={tile.key}
-              className="group card-interactive relative rounded-2xl p-3 outline-none focus-visible:ring-2 focus-visible:ring-white/30"
-              // Unified floating-glass look (matches .metric-tile) but WITHOUT
-              // overflow:hidden so the hover tooltip above the tile isn't clipped.
-              style={{
-                background: "linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.022) 46%)",
-                border: "1px solid rgba(255,255,255,0.06)",
-                boxShadow: "inset 0 1px 0 rgba(255,255,255,0.09), 0 12px 32px -20px rgba(2,6,16,0.85)",
-              }}
+              // metric-tile, nicht die fest eingetragenen Dunkel-Farben von frueher (weisse
+              // Transparenzen — im hellen Thema falsch). `!overflow-visible`: der Tooltip dieser
+              // Kachel steht ABSOLUT ueber ihr (TOOLTIP_BOX), nicht im Portal.
+              className="group metric-tile !overflow-visible p-3 outline-none focus-visible:ring-2 focus-visible:ring-white/30"
               initial={reduce ? false : { opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: reduce ? 0 : i * 0.07, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}

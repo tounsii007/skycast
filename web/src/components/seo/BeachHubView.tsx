@@ -7,7 +7,6 @@
 // a redirect. The server page passes lightweight English-name seeds + emits the JSON-LD, so the
 // 187 KB travel-data + the locations dataset never reach the client bundle. Mirrors SkiHubView.
 import { useEffect, useMemo, useState } from "react";
-import { tint } from "@/lib/colors";
 import Link from "next/link";
 import { Search, Waves } from "lucide-react";
 import { SpriteIcon, WAVES_ID } from "@/components/ui/SpriteIcon";
@@ -21,7 +20,6 @@ import { indexBucket, indexLetters } from "@/lib/letter-index";
 import { HubNearby } from "@/components/seo/HubNearby";
 import { seoDict, isRtlLang, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { showLessLabel } from "@/lib/disclosure-labels";
-import { continentAccent } from "@/lib/seo/continent-accent";
 import { continentOf } from "@/lib/travel";
 import { countrySlugFromCode } from "@/lib/slug";
 import { BeachScene } from "@/components/seo/BeachScene";
@@ -244,35 +242,31 @@ export function BeachHubView({ lang, places }: { lang: string; places: PlaceSeed
       {filtered.length === 0 ? (
         <p className="py-12 text-center text-sm text-ink-dim">{t("beach.none")}</p>
       ) : (
-      <CardGrid className="grid gap-3 lg:grid-cols-2" labelMore={tApp("nav.more")} labelLess={showLessLabel(code)} tag={tag}>
+      <CardGrid className="grid gap-4 lg:grid-cols-2" labelMore={tApp("nav.more")} labelLess={showLessLabel(code)} tag={tag}>
         {filtered.map((g) => {
-          const accent = continentAccent(g.cc);
           return (
             <section key={g.cc} className="relative overflow-hidden rounded-3xl glass p-5 [content-visibility:auto] [contain-intrinsic-size:auto_320px]">
-              {/* Dezenter Kontinent-Farbverlauf am oberen Kartenrand */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-20 rounded-t-3xl" style={{ background: `linear-gradient(to bottom, ${tint(accent, 12)}, transparent)` }} aria-hidden="true" />
 
-              {/* Kopf: große Flagge + fetter Ländername + Anzahl Strände */}
+              {/* Kopf in der Form der Ortsseiten-Karten (v1.33.42): 14-px-Ueberschrift, kleine Flagge,
+                  neutrale Anzahl. Hier standen ein farbiger Kontinent-Verlauf, eine Flagge im Kasten,
+                  ein 16-18-px-Laendername und eine farbige Trennlinie — die einzige Kartenart der App
+                  mit eigenem Kopf (21.09.2026). */}
               <div className="relative flex items-center justify-between gap-3">
-                <h2 className="flex min-w-0 items-center gap-3">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-veil text-lg ring-1 ring-white/10" style={{ boxShadow: `inset 0 0 0 1px ${tint(accent, 20)}` }}>
-                    <Flag code={g.cc} />
-                  </span>
-                  <span className="truncate text-base font-semibold tracking-tight text-ink sm:text-lg">{g.country}</span>
+                <h2 className="flex min-w-0 items-center gap-2">
+                  <Flag className="size-4 shrink-0 rounded-[3px]" code={g.cc} />
+                  <span className="truncate text-sm font-semibold text-ink">{g.country}</span>
                 </h2>
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold tabular-nums" style={{ background: `${tint(accent, 10)}`, color: accent }}>
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-veil px-2 py-0.5 text-[11px] font-semibold tabular-nums text-ink-dim">
                   <SpriteIcon id={WAVES_ID} className="size-3" />
                   {g.items.length}
                 </span>
               </div>
 
-              {/* Trennlinie */}
-              <div className="relative my-4 h-px w-full" style={{ background: `linear-gradient(to right, ${tint(accent, 33)}, transparent)` }} />
 
               {/* Strand-Chips — drei bis fuenf, und ein Knopf fuer die uebrigen. Die Karte
                   fuehrt DIESES Land vollstaendig und schreibt seine Zahl ins Abzeichen
                   daneben; drei von 25 ohne Weg zum Rest waeren ein abgeschnittener Satz. */}
-              <SuggestRow className="relative flex flex-wrap gap-2" tight labelMore={tApp("nav.more")} labelLess={showLessLabel(code)} tag={tag}>
+              <SuggestRow className="relative mt-3 flex flex-wrap gap-2" tight labelMore={tApp("nav.more")} labelLess={showLessLabel(code)} tag={tag}>
                 {g.items.map((it) => (
                   <Link key={it.slug} href={`${prefix}/beach-weather/${it.slug}`} className="group link-chip">
                     {it.name}                  </Link>

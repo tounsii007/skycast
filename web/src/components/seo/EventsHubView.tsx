@@ -505,7 +505,7 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
           ~120-word paragraphs between the hero and the first event, a wall on a phone. Same words,
           same server HTML — only the order changed, so the page opens with search and filters. */}
       {intro && intro.length > 0 && !regionName && (
-        <motion.section variants={item} className="space-y-3 rounded-3xl glass p-5 text-sm leading-relaxed text-ink-soft sm:p-6">
+        <motion.section variants={item} className="space-y-3 rounded-3xl glass p-5 text-sm leading-relaxed text-ink-soft">
           {intro.map((p, i) => (<p key={i}>{p}</p>))}
         </motion.section>
       )}

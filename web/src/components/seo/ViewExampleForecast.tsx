@@ -75,7 +75,7 @@ export async function ViewExampleForecast({
 
   return (
     <ExampleUntilLocated>
-      <section className="my-4 overflow-hidden rounded-3xl glass p-4" aria-label={heading}>
+      <section className="my-4 overflow-hidden rounded-3xl glass p-5" aria-label={heading}>
         <h2 className="mb-1 text-sm font-semibold text-ink">{heading}</h2>
         <p className="mb-3 text-xs text-ink-dim">
           Example for {a.name}, {a.country} — allow location above for your own place.

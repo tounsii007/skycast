@@ -126,7 +126,7 @@ export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
 
       <section className="grid gap-3 sm:grid-cols-3">
         {features.map((f, i) => (
-          <div key={f} className="animate-rise rounded-3xl glass p-4 text-sm text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:ring-1 hover:ring-veil-strong" style={{ animationDelay: `${i * 0.06}s` }}>
+          <div key={f} className="animate-rise rounded-3xl glass p-5 text-sm text-ink-soft" style={{ animationDelay: `${i * 0.06}s` }}>
             <span className="mb-2 block size-1.5 rounded-full" style={{ background: s.accent, boxShadow: `0 0 8px ${s.accent}` }} />
             {f}
           </div>

@@ -1246,7 +1246,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             right before the FAQ, as one card (v1.26.11). Above the data it was up to three
             paragraphs between the title and the first number, a wall on a phone. Same words,
             same server HTML and still data-speakable; only the order changed. */}
-        <section className="space-y-3 rounded-3xl glass p-5 text-sm leading-relaxed text-ink-soft sm:p-6 [&>p]:max-w-[75ch]">
+        <section className="space-y-3 rounded-3xl glass p-5 text-sm leading-relaxed text-ink-soft [&>p]:max-w-[75ch]">
           <p data-speakable>{vLead ?? summary}</p>
           {windowContext && <p>{windowContext}</p>}
           {variant === "14-days" && detail14 && <p data-speakable>{detail14}</p>}

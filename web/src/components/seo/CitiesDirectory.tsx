@@ -359,30 +359,27 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
                     ref={(el) => { groupRefs.current[g.cc] = el; }}
                     className="group/card relative scroll-mt-20 overflow-hidden rounded-3xl glass p-5"
                   >
-                    {/* Dezenter Kontinent-Farbverlauf am oberen Kartenrand */}
-                    <div className="pointer-events-none absolute inset-x-0 top-0 h-20 rounded-t-3xl" style={{ background: `linear-gradient(to bottom, ${tint(accent, 12)}, transparent)` }} aria-hidden="true" />
 
-                    {/* Kopf: große Flagge + großer, fetter Ländername + Abdeckungs-Badge */}
+                    {/* Kopf in der Form der Ortsseiten-Karten (v1.33.42): 14-px-Ueberschrift, kleine Flagge,
+                        neutrale Anzahl. Hier standen ein farbiger Kontinent-Verlauf, eine Flagge im Kasten,
+                        ein 16-18-px-Laendername und eine farbige Trennlinie — die einzige Kartenart der App
+                        mit eigenem Kopf (21.09.2026). */}
                     <div className="relative flex items-center justify-between gap-3">
-                      <h3 className="flex min-w-0 items-center gap-3">
-                        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-veil text-xl ring-1 ring-white/10" style={{ boxShadow: `inset 0 0 0 1px ${tint(accent, 20)}` }}>
-                          <Flag code={g.cc} />
-                        </span>
-                        <span suppressHydrationWarning className="truncate text-base font-semibold tracking-tight text-ink sm:text-lg">{g.label}</span>
+                      <h3 className="flex min-w-0 items-center gap-2">
+                        <Flag className="size-4 shrink-0 rounded-[3px]" code={g.cc} />
+                        <span suppressHydrationWarning className="truncate text-sm font-semibold text-ink">{g.label}</span>
                       </h3>
                       {g.count > 0 && (
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold tabular-nums" style={{ background: `${tint(accent, 10)}`, color: accent }}>
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-veil px-2 py-0.5 text-[11px] font-semibold tabular-nums text-ink-dim">
                           <Building2 className="size-3" aria-hidden="true" />
                           {g.count.toLocaleString(mounted ? tag : "en-US")}
                         </span>
                       )}
                     </div>
 
-                    {/* Trennlinie */}
-                    <div className="relative my-4 h-px w-full" style={{ background: `linear-gradient(to right, ${tint(accent, 33)}, transparent)` }} />
 
                     {/* Städte-Chips */}
-                    <div className="relative flex flex-wrap gap-2 suggest-row">
+                    <div className="relative mt-3 flex flex-wrap gap-2 suggest-row">
                       {g.cities.map((c) => <CityChip key={`${g.cc}-${c.slug}`} city={c} code={code} prefix={seoPrefix} />)}
                     </div>
 
@@ -409,7 +406,7 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
               nothing of its own to rank for. The counts are derived from the groups already
               rendered, so this costs no extra query. */}
           <section className="rounded-3xl glass p-5" aria-labelledby="dir-about">
-            <h2 id="dir-about" className="text-base font-semibold text-ink">{h("dir.aboutTitle")}</h2>
+            <h2 id="dir-about" className="text-sm font-semibold text-ink">{h("dir.aboutTitle")}</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">{h("dir.about")}</p>
             <dl className="mt-4 grid grid-cols-3 gap-2">
               {[
@@ -425,8 +422,8 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
             </dl>
             <ul className="mt-3 grid gap-2 sm:grid-cols-3">
               {[["dir.pick1L", "dir.pick1"], ["dir.pick2L", "dir.pick2"], ["dir.pick3L", "dir.pick3"]].map(([l, x]) => (
-                <li key={l} className="inset-surface rounded-2xl px-3.5 py-3">
-                  <span className="block text-xs font-semibold uppercase tracking-wide text-accent">{h(l)}</span>
+                <li key={l} className="metric-tile px-3.5 py-3">
+                  <span className="block text-xs font-semibold text-accent">{h(l)}</span>
                   <span className="mt-1 block text-[13px] leading-snug text-ink-soft">{h(x)}</span>
                 </li>
               ))}

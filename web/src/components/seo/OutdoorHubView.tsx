@@ -115,7 +115,7 @@ export function OutdoorHubView({ lang }: { lang: PageLang }) {
           const d = GUIDE_DATA[a.key];
           const band = { lo: String(d.lo), hi: String(d.hi) };
           return (
-            <li key={a.key} className="rounded-3xl glass p-4 space-y-1.5">
+            <li key={a.key} className="rounded-3xl glass p-5 space-y-1.5">
               <h2 className="text-sm font-semibold text-ink">
                 {/* min-h-6: an 18 px heading link is under the 24 px WCAG 2.2 target (ui-audit 12.09.2026). */}
                 <Link href={`${prefix}${a.path}`} className="inline-flex min-h-6 items-center transition hover:text-brand">{act}</Link>

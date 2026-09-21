@@ -157,7 +157,7 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
           recommendation is computed (and, just as importantly, what it leaves out), which is the
           one thing this page can say that a list of destinations cannot. */}
       <section className="rounded-3xl glass p-5" aria-labelledby="bt-method">
-        <h2 id="bt-method" className="text-base font-semibold text-ink">{t("bt.methodTitle")}</h2>
+        <h2 id="bt-method" className="text-sm font-semibold text-ink">{t("bt.methodTitle")}</h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-soft">{t("bt.method")}</p>
         <ul className="mt-4 grid gap-2 sm:grid-cols-3">
           {[["bt.f1L", "bt.f1"], ["bt.f2L", "bt.f2"], ["bt.f3L", "bt.f3"]].map(([l, x]) => (

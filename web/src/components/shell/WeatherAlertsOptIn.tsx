@@ -73,7 +73,7 @@ export function WeatherAlertsOptIn() {
   };
 
   return (
-    <div className="rounded-3xl glass p-4">
+    <div className="rounded-3xl glass p-5">
       <div className="flex items-center gap-3">
         <span className="grid size-10 shrink-0 place-items-center rounded-2xl bg-brand/15 text-brand">
           {on ? <Check className="size-5" aria-hidden="true" /> : <BellRing className="size-5" aria-hidden="true" />}

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { tint } from "@/lib/colors";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CalendarCheck, CalendarDays, CloudRain, Droplets, MapPin, Scale, Sun, Thermometer, type LucideIcon } from "lucide-react";
+import { CalendarCheck, CalendarDays, CloudRain, Droplets, Scale, Sun, Thermometer, type LucideIcon } from "lucide-react";
 import { HoverArrow } from "@/components/ui/HoverArrow";
 import { useLocale } from "@/lib/i18n";
 import { localePath } from "@/lib/seo-url";
@@ -96,7 +96,7 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
       {/* Compare-your-location CTA */}
       <div className="flex flex-col items-start gap-3 rounded-3xl p-5 sm:flex-row sm:items-center sm:justify-between" style={{ background: "linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 16%, transparent), color-mix(in srgb, var(--color-accent) 6%, transparent))", border: "1px solid color-mix(in srgb, var(--color-accent) 25%, transparent)" }}>
         <div>
-          <h2 className="flex items-center gap-2 text-base font-semibold text-ink"><MapPin className="size-4" style={{ color: "var(--color-accent)" }} aria-hidden="true" />{t("cmp.ctaTitle")}</h2>
+          <h2 className="text-sm font-semibold text-ink">{t("cmp.ctaTitle")}</h2>
           <p className="mt-1 text-sm text-ink-soft">{t("cmp.ctaText")}</p>
         </div>
         <button type="button" onClick={compareMyCity} disabled={busy} className="shrink-0 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-on-brand transition hover:brightness-110 disabled:opacity-60">
