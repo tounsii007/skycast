@@ -53,6 +53,7 @@ import { hotCls, hotStyle } from "@/lib/hot";
 import { Cloud, Droplets, Eye, Gauge as GaugeIcon, Hourglass, SunMedium, Sunrise, Sunset, Thermometer, Wind } from "lucide-react";
 import { Flag } from "@/components/ui/Flag";
 import { WeatherHero, type HeroMetric } from "@/components/weather/WeatherHero";
+import { LiveWeatherHero } from "@/components/weather/LiveWeatherHero";
 import { weatherTheme } from "@/lib/weather/themes";
 import { resolveLocationHero } from "@/lib/images/resolver";
 import { HourlyForecast, type HourCell } from "@/components/weather/HourlyForecast";
@@ -277,6 +278,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     lon: city.lon,
     population: city.pop,
   });
+  const heroAlt = [cityLoc, countryLoc].filter(Boolean).join(", ");
   const today = fc.daily[0];
 
   // A GeoPlace for THIS city so the seeded dashboard cards (air-quality, copilot,
@@ -1312,40 +1314,89 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           Marburg, Deutschland" — das beschreibt die Seite, nicht das Bild, und ein Stadtfoto
           ist kein Bild des Wetters. §39 nennt genau diesen Fehler ("weather background
           image123") als das, was ein ALT-Text nicht sein darf. */}
-      <WeatherHero
-        as="div"
-        place={cityLoc}
-        placeContext={[showRegionCrumb ? regionLoc : null, countryLoc].filter(Boolean).join(", ")}
-        flag={<Flag code={city.countryCode} className="size-5 shrink-0 rounded-[3px]" />}
-        // DIE LAUFENDE ORTSZEIT. Hier stand der Zeitstempel der Vorhersage — auf die Stunde
-        // gerundet, serverseitig, bis zu 30 min zwischengespeichert: um 08:47 las man "08:00".
-        // Der Server rendert ihn weiter als ersten Anstrich; die Insel tauscht ihn beim
-        // Einhaengen gegen die echte Uhrzeit des Ortes und stellt sie zu jeder vollen Minute.
-        timeLabel={
-          <LiveClock
-            tag={bcp}
-            timeZone={city.timezone}
-            parts={[{ opts: { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" } }]}
-            initial={fmtZoned(c.time, bcp, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }, city.timezone)}
-          />
-        }
-        temperature={`${fmtNum(round(c.temperature), bcp)}°`}
-        condition={cond}
-        feelsLike={`${t.facts.feelsLike} ${fmtNum(round(c.apparentTemperature), bcp)}°`}
-        high={today ? `${fmtNum(round(today.tempMax), bcp)}°` : undefined}
-        low={today ? `${fmtNum(round(today.tempMin), bcp)}°` : undefined}
-        highLabel={appS["chart.high"]}
-        lowLabel={appS["chart.low"]}
-        weatherCode={c.weatherCode}
-        isDay={c.isDay}
-        rawTemperature={c.temperature}
-        windSpeed={c.windSpeed}
-        theme={heroTheme}
-        hero={heroImage}
-        photoAlt={heroImage.type === "photo" ? [cityLoc, countryLoc].filter(Boolean).join(", ") : ""}
-        creditLabel={(name, provider) => tstr(lang, "img.photoCredit").replace("{name}", name).replace("{provider}", provider)}
-        metrics={heroMetrics}
-      />
+      {heroImage.pending ? (
+        // Das Foto wird noch gesucht: die Client-Huelle fragt nach, bis es da ist (siehe
+        // LiveWeatherHero). Sonst bleibt der Hero eine reine Server-Komponente.
+        <LiveWeatherHero
+          as="div"
+          place={cityLoc}
+          placeContext={[showRegionCrumb ? regionLoc : null, countryLoc].filter(Boolean).join(", ")}
+          flag={<Flag code={city.countryCode} className="size-5 shrink-0 rounded-[3px]" />}
+          // DIE LAUFENDE ORTSZEIT. Hier stand der Zeitstempel der Vorhersage — auf die Stunde
+          // gerundet, serverseitig, bis zu 30 min zwischengespeichert: um 08:47 las man "08:00".
+          // Der Server rendert ihn weiter als ersten Anstrich; die Insel tauscht ihn beim
+          // Einhaengen gegen die echte Uhrzeit des Ortes und stellt sie zu jeder vollen Minute.
+          timeLabel={
+            <LiveClock
+              tag={bcp}
+              timeZone={city.timezone}
+              parts={[{ opts: { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" } }]}
+              initial={fmtZoned(c.time, bcp, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }, city.timezone)}
+            />
+          }
+          temperature={`${fmtNum(round(c.temperature), bcp)}°`}
+          condition={cond}
+          feelsLike={`${t.facts.feelsLike} ${fmtNum(round(c.apparentTemperature), bcp)}°`}
+          high={today ? `${fmtNum(round(today.tempMax), bcp)}°` : undefined}
+          low={today ? `${fmtNum(round(today.tempMin), bcp)}°` : undefined}
+          highLabel={appS["chart.high"]}
+          lowLabel={appS["chart.low"]}
+          weatherCode={c.weatherCode}
+          isDay={c.isDay}
+          rawTemperature={c.temperature}
+          windSpeed={c.windSpeed}
+          theme={heroTheme}
+          hero={heroImage}
+          metrics={heroMetrics}
+          livePlace={{
+            countryCode: city.countryCode,
+            slug: citySlug(city),
+            name: city.name,
+            country,
+            region: city.regionName,
+            lat: city.lat,
+            lon: city.lon,
+            population: city.pop,
+          }}
+          photoAltText={heroAlt}
+          creditTemplate={tstr(lang, "img.photoCredit")}
+        />
+      ) : (
+        <WeatherHero
+          as="div"
+          place={cityLoc}
+          placeContext={[showRegionCrumb ? regionLoc : null, countryLoc].filter(Boolean).join(", ")}
+          flag={<Flag code={city.countryCode} className="size-5 shrink-0 rounded-[3px]" />}
+          // DIE LAUFENDE ORTSZEIT. Hier stand der Zeitstempel der Vorhersage — auf die Stunde
+          // gerundet, serverseitig, bis zu 30 min zwischengespeichert: um 08:47 las man "08:00".
+          // Der Server rendert ihn weiter als ersten Anstrich; die Insel tauscht ihn beim
+          // Einhaengen gegen die echte Uhrzeit des Ortes und stellt sie zu jeder vollen Minute.
+          timeLabel={
+            <LiveClock
+              tag={bcp}
+              timeZone={city.timezone}
+              parts={[{ opts: { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" } }]}
+              initial={fmtZoned(c.time, bcp, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }, city.timezone)}
+            />
+          }
+          temperature={`${fmtNum(round(c.temperature), bcp)}°`}
+          condition={cond}
+          feelsLike={`${t.facts.feelsLike} ${fmtNum(round(c.apparentTemperature), bcp)}°`}
+          high={today ? `${fmtNum(round(today.tempMax), bcp)}°` : undefined}
+          low={today ? `${fmtNum(round(today.tempMin), bcp)}°` : undefined}
+          highLabel={appS["chart.high"]}
+          lowLabel={appS["chart.low"]}
+          weatherCode={c.weatherCode}
+          isDay={c.isDay}
+          rawTemperature={c.temperature}
+          windSpeed={c.windSpeed}
+          theme={heroTheme}
+          hero={heroImage}
+          metrics={heroMetrics}
+          photoAlt={heroImage.type === "photo" ? heroAlt : ""}
+          creditLabel={(name, provider) => tstr(lang, "img.photoCredit").replace("{name}", name).replace("{provider}", provider)}
+        />
+      )}
 
 
       {/* DIE VORHERSAGE DIREKT UNTER DEM HERO (§24/§26).
