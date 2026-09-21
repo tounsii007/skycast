@@ -2,10 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { m as motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowUp, Cloud, Droplet, Droplets, Eye, Gauge as GaugeIcon, Sunrise as SunriseIcon, Sunset as SunsetIcon, Wind } from "lucide-react";
-import { DisclosureButton } from "@/components/ui/DisclosureButton";
+import { Cloud, Droplet, Droplets, Eye, Gauge as GaugeIcon, Sunrise as SunriseIcon, Sunset as SunsetIcon, Wind } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
-import { showLessLabel } from "@/lib/disclosure-labels";
 import { dtf } from "@/lib/intl-cache";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
@@ -14,18 +12,16 @@ import { confidenceFromSpread, confidenceLabelKey } from "@/lib/forecast-confide
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { clockMinutes, compass, dewPoint, fmtNum, fmtPercent, fmtSpeed, fmtTemp, minutesOfDayInZone, speedUnit, toDistance } from "@/lib/units";
 import { factLevel, factDescriptor, type FactLevel, type FactDescriptorKey } from "@/lib/seo/fact-levels";
-import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
-import { CountUp } from "@/components/ui/CountUp";
 import { Sparkline } from "@/components/ui/Sparkline";
 import { CompassDial, RingGauge, ScaleBar, UV_GRADIENT } from "./MetricViz";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { BRAND, METRIC, ACCENTS, tint } from "@/lib/colors";
-import { hotCls, hotStyle } from "@/lib/hot";
+import { METRIC, ACCENTS, tint } from "@/lib/colors";
 import { WeatherHero, type HeroMetric } from "@/components/weather/WeatherHero";
 import { Flag } from "@/components/ui/Flag";
 import { weatherTheme } from "@/lib/weather/themes";
 import { useHeroImage } from "@/lib/images/use-hero";
+import { slugify } from "@/lib/slug";
 
 // Chip-grid stagger: tiles fade/rise in just after the headline scale-in settles.
 // Variant-based so it sidesteps the react-compiler manual-memo rule.
@@ -243,7 +239,6 @@ export function CurrentHero() {
   // local date/time + sun countdown stay accurate without drifting.
   const [now, setNow] = useState<number | null>(null);
   // Hier oben, weil die Komponente weiter unten vorzeitig zurueckkehrt (kein Forecast): ein Hook hinter einem return waere je nach Datenlage eine andere Aufrufreihenfolge.
-  const [detailsOffen, setDetailsOffen] = useState(false);
   useEffect(() => {
     const first = requestAnimationFrame(() => setNow(Date.now()));
     const id = setInterval(() => setNow(Date.now()), 60_000);
@@ -264,13 +259,31 @@ export function CurrentHero() {
    * Durchlauf vier und im naechsten fuenf Haken aufruft, bricht Reacts Reihenfolge —
    * react-hooks/rules-of-hooks faengt genau das, und es hat es gefangen.
    */
+  /**
+   * Der Ablageschluessel des Ortes — und der Grund, warum hier zwei Wege stehen.
+   *
+   * Bevorzugt der kanonische Slug aus `seoPath`: unter ihm fuehrt die ORTSSEITE denselben Ort,
+   * und nur so teilen sich beide Flaechen ein einmal gefundenes Foto. Er kommt aber aus dem
+   * Ortsspeicher, und der kann fehlen — gemessen am 21.09.2026: mit ausgefallenem Speicher
+   * trug der Ort des Besuchers (Mahdia) kein `seoPath`, also ging GAR KEINE Bildanfrage
+   * hinaus und die Uebersicht zeigte dauerhaft den Wetterverlauf, waehrend die Ortsseite
+   * desselben Ortes ihr Foto hatte.
+   *
+   * Der Rueckfall ist derselbe, den auch die Ortsseite benutzt, wenn der Speicher keinen
+   * eigenen Slug liefert: `slugify(name)` (lib/seo/place-format::citySlug). Er kann bei einem
+   * Exonym danebenliegen ("muenchen" statt "munich") — dann legt die Uebersicht einen zweiten
+   * Eintrag an, und die Hero-Route findet ueber die Wikipedia-Weiterleitung trotzdem den
+   * richtigen Artikel. Ein zweiter Eintrag ist der kleinere Fehler als gar kein Bild.
+   */
+  const heroSlug = place.seoPath
+    ? (place.seoPath.split("/").filter(Boolean).pop() ?? "")
+    : slugify(place.name ?? "");
+
   const heroImage = useHeroImage(
-    place.seoPath
+    heroSlug && place.countryCode
       ? {
           countryCode: place.countryCode,
-          // Der Slug, unter dem die Ortsseite denselben Ort fuehrt — damit beide Flaechen
-          // DENSELBEN Ablageschluessel benutzen und ein einmal gefundenes Foto auf beiden steht.
-          slug: place.seoPath.split("/").filter(Boolean).pop() ?? "",
+          slug: heroSlug,
           name: place.name,
           country: place.country,
           region: place.admin1,
@@ -325,12 +338,6 @@ export function CurrentHero() {
   // overlay on its own scale. Guarded so an empty hourly array renders nothing.
   // Die naechsten zwoelf Stunden — geblieben fuer die Drucktendenz und ihre Sparkline in der
   // Luftdruck-Kachel. Temperatur- und Gefuehlt-Reihe brauchte nur der geloeschte Verlauf.
-  const hSlice = forecast.hourly.slice(0, 12);
-
-  // Feels-like delta (signed, in the display unit; a temperature DIFFERENCE so it
-  // scales ×1.8 with no +32 offset). Shown only when it's a meaningful ≥1°.
-  const feelsDeltaC = Number.isFinite(c.apparentTemperature) ? Math.round(c.apparentTemperature - c.temperature) : 0;
-  const feelsDeltaDisp = Math.round(units === "imperial" ? feelsDeltaC * 1.8 : feelsDeltaC);
 
   // Next sun event countdown (mount-gated via `now`, so SSR-safe).
   const riseMin = clockMinutes(today?.sunrise ?? "");
@@ -352,11 +359,6 @@ export function CurrentHero() {
     }
   }
 
-
-  // Where the current temp sits within today's range (drives the hi/lo marker).
-  const hiLoFrac = today && today.tempMax > today.tempMin
-    ? Math.max(0, Math.min(1, (c.temperature - today.tempMin) / (today.tempMax - today.tempMin)))
-    : 0.5;
 
   // Wind chip carries direction always + gusts only when they exceed the mean
   // (the MET Norway fallback floors gusts at the wind, so it never shows a dash).
@@ -394,31 +396,9 @@ export function CurrentHero() {
   //     Sprachen gepflegt. Ein zweites Wort daneben war beim Nachsehen im Browser sichtbare
   //     Doppelung ("Angenehme Luft · Angenehm") und ist wieder raus.
 
-  // (b) Barometrische Tendenz ueber die naechsten ~3 h. Die Sparkline zeigt die FORM,
-  //     nicht die Zahl — und "faellt um 4 hPa" ist die Aussage, die Wetter ankuendigt.
-  //     Gegen fehlende Stundenwerte abgesichert (die MET-Norway-Reserve fuehrt keinen
-  //     Luftdruck je Stunde).
-  const nowMs = new Date(c.time).getTime();
-  const withP = forecast.hourly.filter((h) => Number.isFinite(h.pressure));
-  const iNow = withP.findIndex((h) => new Date(h.time).getTime() >= nowMs);
-  const pNow = iNow >= 0 ? withP[iNow].pressure : undefined;
-  const pNext = iNow >= 0 && withP[iNow + 3] ? withP[iNow + 3].pressure : undefined;
-  const pTrend = pNow != null && pNext != null ? pNext - pNow : null;
-  const pressureSubs =
-    pTrend != null && Math.abs(pTrend) >= 0.6
-      ? [`${pTrend > 0 ? "+" : "−"}${fmtNum(Math.abs(Math.round(pTrend)), tag)} hPa / 3 h`]
-      : undefined;
-
-  // (c) Sichtweite-Spanne des Tages — dieselbe Bauform wie beim Wind.
-  const visDayKm = forecast.hourly
-    .filter((h) => h.time.slice(0, 10) === c.time.slice(0, 10) && Number.isFinite(h.visibility) && (h.visibility ?? 0) > 0)
-    .map((h) => (h.visibility as number) / 1000);
-  const visLo = visDayKm.length ? Math.min(...visDayKm) : null;
-  const visHi = visDayKm.length ? Math.max(...visDayKm) : null;
-  const visSubs =
-    hasVis && visLo != null && visHi != null && visHi > visLo
-      ? [`${t("chart.low")} ${fmtNum(Math.round(toDistance(visLo, units)), tag)} · ${t("chart.high")} ${fmtNum(Math.round(toDistance(visHi, units)), tag)} ${dist}`]
-      : undefined;
+  // Barometrische Tendenz und Sichtweite-Spanne standen hier als Unterzeilen der alten
+  // Kacheln. Der Hero (§3) zeigt vier Werte ohne Unterzeile; die Rechnungen sind damit ohne
+  // Abnehmer und stehen nicht mehr hier. MetricViz und die Fachansichten fuehren sie weiter.
   // Das zweite Paar. Beide sind zweitrangig, stehen also erst hinter "Mehr" — und auf kleinen
   // Ansichten dann gemeinsam in einer Karte statt als zwei halbe.
   const taupunktChip: Chip = { icon: Droplet, label: t("m.dewPt"), value: fmtTemp(dew, units, true, tag), accent: METRIC.dew, level: factLevel("temp", dew), desc: "dew", sekundaer: true };
