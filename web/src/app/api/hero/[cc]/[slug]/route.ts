@@ -44,8 +44,17 @@ async function __GET(req: Request, ctx: { params: Promise<{ cc: string; slug: st
   }
 
   const url = new URL(req.url);
-  const lat = Number(url.searchParams.get("lat"));
-  const lon = Number(url.searchParams.get("lon"));
+  // `Number(null)` ist 0, nicht NaN: OHNE die Vorpruefung auf einen vorhandenen Wert wurde aus
+  // einer Anfrage ohne Koordinaten der Punkt 0,0 im Golf von Guinea — und die Pruefung darunter
+  // liess sie durch. Die Geosuche lief dann fuer einen Ort, den niemand gemeint hat, auf Kosten
+  // des Anfragebudgets, und haette im schlimmsten Fall ein Bild von dort unter dem Schluessel
+  // dieses Ortes abgelegt.
+  const zahl = (name: string): number => {
+    const raw = url.searchParams.get(name);
+    return raw === null || raw.trim() === "" ? Number.NaN : Number(raw);
+  };
+  const lat = zahl("lat");
+  const lon = zahl("lon");
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
     // Ohne Koordinaten kann die Geosuche nicht laufen. Das ist kein Fehler — es heisst nur,
     // dass fuer einen noch unbekannten Ort nichts gefunden werden kann.

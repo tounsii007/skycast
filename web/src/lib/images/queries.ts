@@ -42,6 +42,25 @@ function descriptors(req: ImageRequest): string[] {
   // Ein Verwaltungssitz ohne gemeldete Einwohnerzahl (GeoNames fuehrt fuer ~12.000 Kreisstaedte
   // keine) ist KEIN Dorf — er faellt sonst in den untersten Zweig und bekaeme "village".
   if (pop >= TOWN_MIN_POP || seat) return ["old town", "city", "town", "skyline"];
+  // UNBEKANNT IST NICHT NULL. Fehlt die Einwohnerzahl, landet der Ort in der MITTE, nicht
+  // unten. Der Unterschied ist gemessen (21.09.2026): die Hero-Route kannte fuer Kairo keine
+  // Einwohnerzahl, `?? 0` machte daraus ein Dorf, und die Suche ging mit "Cairo Egypt village"
+  // hinaus. Commons antwortete mit Garbage City und mit Dorfgemaelden des 19. Jahrhunderts —
+  // beides zu Recht, denn genau danach war gefragt.
+  //
+  // Der Fall ist nicht selten: die Ortsseite reicht die Einwohnerzahl des Ortsspeichers
+  // durch, und faellt der aus, antwortet der Geokode-Rueckfall mit einem Stumpf, dessen
+  // Einwohnerzahl 0 ist. Dann suchte die Seite JEDER Stadt nach einem Dorf.
+  //
+  // Die Mitte ist der richtige Rueckfall, weil ihr Fehler klein ist: ein echtes Dorf, das
+  // ueber "old town"/"town" gesucht wird, liefert weiterhin Ortsbilder; eine Millionenstadt,
+  // die ueber "village" gesucht wird, liefert etwas voellig anderes.
+  //
+  // Die Reihenfolge ist eine andere als im Zweig darueber, und auch das ist gemessen: mit
+  // "old town" zuerst antwortete Commons fuer Kairo mit Buchillustrationen von 1899 bis 1914
+  // — die Altstadt ist genau das, was das 19. Jahrhundert gezeichnet hat. "city" zuerst
+  // fuehrt zur heutigen Stadt und bleibt fuer eine Kleinstadt brauchbar.
+  if (pop <= 0) return ["city", "cityscape", "old town", "town"];
   return ["village", "town", "landscape", "countryside"];
 }
 
@@ -119,6 +138,16 @@ export const TITLE_VETO = [
   "funeral", "memorial", "cemetery", "grave", "graves",
   "military", "soldier", "soldiers", "army", "war", "refugee", "refugees",
   "accident", "crash", "wreck", "ruins", "damage", "destruction",
+  // REPRODUKTIONEN. Commons ist auch ein Kunstarchiv: zu jeder groesseren Stadt liegen dort
+  // Gemaelde, Stiche und Postkarten des 19. Jahrhunderts, und sie tragen den Ortsnamen im
+  // Titel, bestehen also die Ortssignal-Pruefung muehelos. Gemessen am 21.09.2026: nachdem
+  // Textsuche und Ereignis-Veto standen, waehlte Kairo als Hero
+  // "Village around Cairo 1880 II.jpg" — ein Oelbild von Emile Wauters.
+  "painting", "paintings", "engraving", "engravings", "lithograph", "lithography",
+  "etching", "woodcut", "watercolor", "watercolour", "postcard", "postcards",
+  // NICHT hier: "statue", "sculpture", "portrait". Die Freiheitsstatue und der Cristo
+  // Redentor sind die besten Ortsbilder, die New York und Rio haben, und "portrait" benennt
+  // bei Fotos genauso oft das Hochformat wie das Motiv — es bleibt eine Abwertung.
 ] as const;
 
 /**

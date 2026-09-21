@@ -16,7 +16,7 @@ import "server-only";
  */
 import { curatedHero } from "./curated";
 import { getHeroImage, putHeroImage, putHeroMiss } from "./store";
-import { takeBudget } from "./budget";
+import { inBackoff } from "./budget";
 import { PexelsProvider } from "./pexels";
 import { WikimediaProvider } from "./wikimedia";
 import { pickBest, SCORING_RULES_VERSION } from "./scoring";
@@ -153,8 +153,15 @@ async function scheduleLookup(req: ImageRequest): Promise<void> {
 async function lookup(req: ImageRequest, placeKey: string): Promise<void> {
   for (const provider of PROVIDERS) {
     if (!provider.available()) continue;
-    // Budget und Rueckzug gelten je ANBIETER: ist Pexels ausgeschoepft, darf Commons noch.
-    if (!(await takeBudget(provider.id))) continue;
+    // Rueckzug gilt je ANBIETER: liegt Pexels nach einem 429 still, darf Commons noch.
+    //
+    // Das BUDGET wird hier absichtlich nicht mehr genommen, sondern in den Anbietern, je
+    // tatsaechlicher Anfrage. Eine Einheit je Ort war eine Fehlmessung: beide Anbieter
+    // stellen mehrere Abrufe je Aufloesung (bis zu drei Suchbegriffe, bis zu drei Radien),
+    // sodass ein Budget von 60 bis zu 180 Anfragen gegen ein Kontingent von 200 zuliess.
+    // Ist das Budget erschoepft, antwortet der Anbieter mit einer leeren Liste — derselbe
+    // Ausgang wie "nichts gefunden", nur ohne Anfrage.
+    if (await inBackoff(provider.id)) continue;
 
     const candidates = await provider.search(req);
     const best = pickBest(candidates, { place: req.name });

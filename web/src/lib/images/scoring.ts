@@ -44,7 +44,7 @@ export const MIN_QUALITY = 0.55;
  *     ununterscheidbar. Das verschiebt Bewertungen nach OBEN, also muessen frueher
  *     abgelehnte Orte neu geprueft werden.
  */
-export const SCORING_RULES_VERSION = 3;
+export const SCORING_RULES_VERSION = 6;
 
 /** Hero-Seitenverhaeltnis: von 16:9 bis etwa 2,4:1 ist ideal (§9). */
 const IDEAL_AR_MIN = 16 / 9; // 1.778
@@ -113,7 +113,47 @@ function hatOrtssignal(title: string, place: string | undefined): boolean {
 function vetoWort(title: string): string | null {
   const woerter = new Set(fold(title).split(/[^a-z0-9]+/).filter(Boolean));
   for (const v of TITLE_VETO) if (woerter.has(v)) return v;
+  return altesJahr(woerter);
+}
+
+/**
+ * Das erste ALTE JAHR im Titel — die zweite Haelfte der Reproduktions-Regel.
+ *
+ * Die Wortliste faengt, was sich selbst benennt ("engraving", "postcard"). Sie faengt nicht
+ * "Village around Cairo 1880 II", und genau so heissen die meisten: der Titel nennt den Ort
+ * und das Jahr, nicht die Technik. Ein Ortsbild, das ein Jahr vor 1970 traegt, zeigt den Ort
+ * nicht so, wie ihn der Besucher heute vor dem Fenster hat — ob es nun ein Gemaelde oder eine
+ * echte Aufnahme von 1955 ist, macht fuer einen Wetter-Hero keinen Unterschied.
+ *
+ * Die Untergrenze 1500 haelt Hausnummern, Postleitzahlen und Bildkennungen heraus: eine
+ * vierstellige Zahl darunter ist fast nie eine Jahreszahl. Nach oben endet die Regel 1969,
+ * damit ein modernes Foto, dessen Dateiname eine Aufnahmezeit traegt ("… 2019"), bleibt.
+ */
+const JAHR_VON = 1500;
+const JAHR_BIS = 1969;
+
+function altesJahr(woerter: Set<string>): string | null {
+  for (const w of woerter) {
+    if (w.length !== 4) continue;
+    const n = Number(w);
+    if (Number.isInteger(n) && n >= JAHR_VON && n <= JAHR_BIS) return w;
+  }
   return null;
+}
+
+/**
+ * Alles, was ueber das Motiv Auskunft gibt: Beschreibung UND Dateiname.
+ *
+ * Beide, nicht eines von beiden. Die Beschreibung ist der bessere Text, wenn es sie gibt — aber
+ * sie steht in der Sprache dessen, der sie geschrieben hat, und eine Sperrliste kann nicht in
+ * 300 Sprachen gefuehrt werden. Der Dateiname ist knapper und oft englisch, und er traegt die
+ * Jahreszahl. Der Kairo-Fall vom 21.09.2026 lief genau durch diese Luecke: Beschreibung
+ * niederlaendisch, Dateiname "Village around Cairo 1880 II".
+ */
+function signalflaeche(c: ImageCandidate): string {
+  const a = c.title ?? "";
+  const b = c.fileName ?? "";
+  return b && b !== a ? `${a} ${b}` : a;
 }
 
 /** Kleinschreibung ohne Diakritika — "Zürich" und "Zurich" sollen sich treffen. */
@@ -169,13 +209,13 @@ export function scoreCandidate(c: ImageCandidate, ctx: ScoreContext = {}): Score
    * Bei Pexels gilt sie NICHT: dort wurde bereits nach "<Ort> <Land> <Bildart>" gesucht, der
    * Ortsbezug steckt also schon in der Anfrage.
    */
-  if (c.provider === "wikimedia" && !hatOrtssignal(c.title ?? "", ctx.place)) {
+  if (c.provider === "wikimedia" && !hatOrtssignal(signalflaeche(c), ctx.place)) {
     rejected.push("no-place-signal");
   }
   // Der Titel sagt, was das Bild IST — und es ist kein Ortsfoto. Siehe TITLE_VETO: eine
   // Abwertung reicht hier nicht, weil Format und Aufloesung zusammen schwerer wiegen als der
   // Titel je kann.
-  const veto = vetoWort(c.title ?? "");
+  const veto = vetoWort(signalflaeche(c));
   if (veto) rejected.push(`kind-${veto}`);
   if (rejected.length) return { value: 0, reasons, rejected };
 

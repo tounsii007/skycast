@@ -92,6 +92,17 @@ export interface ImageCandidate {
   title?: string;
   /** Entfernung zum Ort in Metern. Nur Wikimedia liefert das (Geosuche). */
   distanceM?: number;
+  /**
+   * Der DATEINAME ohne Endung, in Woerter zerlegt — nur bei Commons belegt.
+   *
+   * Er ist die zweite Signalflaeche neben `title`, und er ist noetig, weil `title` dort aus der
+   * Bildbeschreibung kommt und die in JEDER Sprache stehen kann. Gemessen am 21.09.2026:
+   * "Village around Cairo 1880 II.jpg" traegt als Beschreibung "Dorpsbeeld van een dorp rond
+   * Cairo door Emille Wauters" — niederlaendisch, ohne Jahreszahl, ohne ein Wort, das eine
+   * englische Sperrliste kennt. Der Dateiname sagt in drei Zeichen, was das Bild ist.
+   */
+  fileName?: string;
+
   /** Der Suchbegriff, der diesen Kandidaten gefunden hat — wandert in den Datensatz. */
   queryUsed?: string;
 }

@@ -2,10 +2,22 @@ import "server-only";
 /**
  * WIKIMEDIA COMMONS als Rueckfallquelle (§11).
  *
- * Fuer kleine Orte ist Commons oft besser als jede Stockfotoquelle: zu "Kleinwalsertal Austria
- * village" hat Pexels nichts, aber irgendwer hat das Dorf fotografiert und die Aufnahme mit
- * Koordinaten hochgeladen. Deshalb wird hier NICHT nach dem Namen gesucht, sondern nach dem ORT
- * — ueber die Geosuche.
+ * ZWEI WEGE, in dieser Reihenfolge:
+ *
+ *   1. TEXTSUCHE mit denselben klugen Begriffen wie bei Pexels ("<Ort> <Land> skyline").
+ *   2. GEOSUCHE nach Koordinaten, mit wachsendem Radius.
+ *
+ * Die Reihenfolge hat einen gemessenen Grund (21.09.2026). Fuer eine Metropole ist die Geosuche
+ * die schwache Quelle: sie liefert ALLES, was in der Naehe hochgeladen wurde, und fuer Kairo
+ * waren das eine Ablaufgrafik zum Verfassungsreferendum und ein Foto einer Versammlung auf dem
+ * Tahrir-Platz. Dieselbe Datenbank ueber die TEXTsuche gefragt, mit "Cairo Egypt skyline",
+ * antwortet mit "Cairo cityscape. Egypt, North Africa" und "Cairo skyline" — echten
+ * Stadtansichten, 4000 px breit.
+ *
+ * Die Geosuche bleibt trotzdem, und sie ist der Grund, warum Commons ueberhaupt hier steht: zu
+ * "Kleinwalsertal Austria village" hat kein Stockdienst etwas, aber irgendwer hat das Dorf
+ * fotografiert und die Aufnahme mit Koordinaten hochgeladen. Sie ist der Weg fuer die kleinen
+ * Orte (§11), nicht fuer die grossen.
  *
  * Geprueft an der API-Hilfe am 20.09.2026 (action=help&modules=query+geosearch):
  *   - `gsradius` ist auf 10 bis 10.000 Meter begrenzt. Die Sorge aus §11, ein Foto koenne
@@ -19,9 +31,10 @@ import "server-only";
  * Vorwarnung gesperrt" (User-Agent-Policy, gelesen am 20.09.2026). Die Zeile unten folgt dem
  * dort vorgegebenen Format und ist dieselbe Bauart wie RADAR_UA in lib/radar/frames-server.
  */
-import { noteFailure } from "./budget";
+import { noteFailure, takeBudget } from "./budget";
 import type { ImageCandidate, ImageProviderId, ImageRequest, LocationImageProvider } from "./types";
 import { pickBest } from "./scoring";
+import { searchQueries } from "./queries";
 
 const API = "https://commons.wikimedia.org/w/api.php";
 const TIMEOUT_MS = 6000;
@@ -36,6 +49,8 @@ const COMMONS_UA = "WeathervioBot/1.0 (https://weathervio.com/contact; info@weat
  * Radius schrittweise erhoehen" (§11). Der letzte Wert ist die Obergrenze der Schnittstelle.
  */
 const RADII_M = [1_500, 5_000, 10_000] as const;
+/** Hoechstens so viele TEXT-Begriffe je Ort. Jeder kostet eine Anfrage. */
+const MAX_TEXT_QUERIES = 2;
 const LIMIT = 30;
 /** Breite, in der Commons das Vorschaubild rendert — dieselbe Ueberlegung wie bei Pexels. */
 const THUMB_W = 1880;
@@ -81,7 +96,7 @@ function stripHtml(raw: string | undefined): string {
   return raw.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
 }
 
-function toCandidate(page: CommonsPage, req: ImageRequest): ImageCandidate | null {
+function toCandidate(page: CommonsPage, req: ImageRequest, queryUsed: string): ImageCandidate | null {
   const info = page.imageinfo?.[0];
   const title = page.title ?? "";
   if (!info || !title) return null;
@@ -120,29 +135,21 @@ function toCandidate(page: CommonsPage, req: ImageRequest): ImageCandidate | nul
     // Der Dateiname IST bei Commons die Beschreibung ("Marburg Schloss von Süden.jpg").
     // Unterstriche raus, sonst greift kein einziges Wort der Titelregeln.
     title: stripHtml(meta.ImageDescription?.value) || file.replace(/[_-]+/g, " ").replace(OK_EXT, ""),
+    // Der Dateiname WANDERT MIT, auch wenn `title` die Beschreibung traegt. Siehe
+    // ImageCandidate.fileName: die Beschreibung ist oft nicht englisch, der Dateiname fast
+    // immer — und er ist es, der "1880" oder "engraving" enthaelt.
+    fileName: file.replace(OK_EXT, "").replace(/[_-]+/g, " "),
     distanceM: dist,
-    queryUsed: `geosearch:${req.lat.toFixed(3)},${req.lon.toFixed(3)}`,
+    queryUsed,
   };
 }
 
-async function geoSearch(req: ImageRequest, radius: number): Promise<{ candidates: ImageCandidate[]; status: number }> {
-  const params = new URLSearchParams({
-    action: "query",
-    format: "json",
-    formatversion: "2",
-    generator: "geosearch",
-    ggscoord: `${req.lat}|${req.lon}`,
-    ggsradius: String(radius),
-    ggslimit: String(LIMIT),
-    ggsnamespace: "6", // Dateien
-    prop: "imageinfo",
-    iiprop: "url|size|extmetadata",
-    iiurlwidth: String(THUMB_W),
-    // Nur die Felder, die gebraucht werden — die vollstaendige extmetadata ist je Datei
-    // mehrere Kilobyte Lizenztext.
-    iiextmetadatafilter: "Artist|LicenseShortName|LicenseUrl|ImageDescription|GPSLatitude|GPSLongitude",
-  });
-
+/** Ein Abruf gegen die Commons-API, mit der gemeinsamen Fehler- und Rueckzugsbehandlung. */
+async function ask(
+  params: URLSearchParams,
+  req: ImageRequest,
+  queryUsed: string,
+): Promise<{ candidates: ImageCandidate[]; status: number }> {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
   try {
@@ -164,7 +171,7 @@ async function geoSearch(req: ImageRequest, radius: number): Promise<{ candidate
     const json = (await res.json()) as { query?: { pages?: CommonsPage[] } };
     const pages = json.query?.pages ?? [];
     const candidates = pages
-      .map((p) => toCandidate(p, req))
+      .map((p) => toCandidate(p, req, queryUsed))
       .filter((c): c is ImageCandidate => c !== null);
     return { candidates, status: res.status };
   } catch {
@@ -173,6 +180,55 @@ async function geoSearch(req: ImageRequest, radius: number): Promise<{ candidate
   } finally {
     clearTimeout(timer);
   }
+}
+
+/**
+ * Die TEXTsuche — dieselben Begriffe, die auch an Pexels gehen.
+ *
+ * `filetype:bitmap` haelt SVG, Karten als Vektor und PDF draussen, bevor sie ueberhaupt
+ * bewertet werden; der Namensraum 6 ist der Dateibereich.
+ */
+async function textSearch(
+  req: ImageRequest,
+  query: string,
+): Promise<{ candidates: ImageCandidate[]; status: number }> {
+  return ask(
+    new URLSearchParams({
+      action: "query",
+      format: "json",
+      formatversion: "2",
+      generator: "search",
+      gsrsearch: `filetype:bitmap ${query}`,
+      gsrnamespace: "6",
+      gsrlimit: String(LIMIT),
+      prop: "imageinfo",
+      iiprop: "url|size|extmetadata",
+      iiurlwidth: String(THUMB_W),
+      iiextmetadatafilter: "Artist|LicenseShortName|LicenseUrl|ImageDescription|GPSLatitude|GPSLongitude",
+    }),
+    req,
+    query,
+  );
+}
+
+async function geoSearch(req: ImageRequest, radius: number): Promise<{ candidates: ImageCandidate[]; status: number }> {
+  const params = new URLSearchParams({
+    action: "query",
+    format: "json",
+    formatversion: "2",
+    generator: "geosearch",
+    ggscoord: `${req.lat}|${req.lon}`,
+    ggsradius: String(radius),
+    ggslimit: String(LIMIT),
+    ggsnamespace: "6", // Dateien
+    prop: "imageinfo",
+    iiprop: "url|size|extmetadata",
+    iiurlwidth: String(THUMB_W),
+    // Nur die Felder, die gebraucht werden — die vollstaendige extmetadata ist je Datei
+    // mehrere Kilobyte Lizenztext.
+    iiextmetadatafilter: "Artist|LicenseShortName|LicenseUrl|ImageDescription|GPSLatitude|GPSLongitude",
+  });
+  return ask(params, req, `geosearch:${radius}m`);
 }
 
 /** Die Lizenz eines Commons-Bildes, fuer die Quellenangabe. */
@@ -200,21 +256,40 @@ export const WikimediaProvider: LocationImageProvider = {
   },
 
   async search(req: ImageRequest): Promise<ImageCandidate[]> {
-    if (!Number.isFinite(req.lat) || !Number.isFinite(req.lon)) return [];
     const seen = new Set<string>();
     const all: ImageCandidate[] = [];
+    const ctx = { place: req.name };
 
-    for (const radius of RADII_M) {
-      const { candidates, status } = await geoSearch(req, radius);
-      if (status === 429 || status >= 500) break;
+    /** Ein Abruf, wenn das Budget ihn hergibt. `false` heisst: aufhoeren. */
+    const versuch = async (
+      f: () => Promise<{ candidates: ImageCandidate[]; status: number }>,
+    ): Promise<boolean> => {
+      // BUDGET JE ANFRAGE, nicht je Ort. Frueher nahm der Resolver EINE Einheit je
+      // Aufloesung, und der Anbieter stellte danach bis zu drei Anfragen — bei einem Budget
+      // von 60 also bis zu 180 gegen ein Kontingent von 200. Der Zaehler hiess "Anfragen"
+      // und zaehlte etwas anderes.
+      if (!(await takeBudget("wikimedia"))) return false;
+      const { candidates, status } = await f();
+      if (status === 429 || status >= 500) return false;
       for (const c of candidates) {
         if (seen.has(c.providerImageId)) continue;
         seen.add(c.providerImageId);
         all.push(c);
       }
-      // Ein brauchbarer Treffer im KLEINEN Radius ist besser als zehn im grossen — also
-      // aufhoeren, sobald einer ueber der Schwelle liegt, statt den Radius zu weiten.
-      if (pickBest(all, { place: req.name })) break;
+      // Ein Treffer ueber der Schwelle beendet die Suche — jeder weitere Abruf ist bezahlt.
+      return !pickBest(all, ctx);
+    };
+
+    // 1 — Textsuche mit den klugen Begriffen. Fuer eine Stadt die bessere Quelle.
+    for (const q of searchQueries(req).slice(0, MAX_TEXT_QUERIES)) {
+      if (!(await versuch(() => textSearch(req, q)))) return all;
+    }
+
+    // 2 — Geosuche, wachsender Radius. Der Weg fuer die kleinen Orte (§11).
+    if (Number.isFinite(req.lat) && Number.isFinite(req.lon)) {
+      for (const radius of RADII_M) {
+        if (!(await versuch(() => geoSearch(req, radius)))) return all;
+      }
     }
     return all;
   },

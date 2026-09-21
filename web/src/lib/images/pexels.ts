@@ -14,7 +14,7 @@ import "server-only";
  * dieses Modul traegt `server-only`, also bricht der Build, wenn es je in einer
  * Client-Komponente landet.
  */
-import { noteFailure } from "./budget";
+import { noteFailure, takeBudget } from "./budget";
 import type { ImageCandidate, ImageProviderId, LocationImageProvider, ImageRequest } from "./types";
 import { searchQueries } from "./queries";
 import { pickBest } from "./scoring";
@@ -136,6 +136,11 @@ export const PexelsProvider: LocationImageProvider = {
     const all: ImageCandidate[] = [];
 
     for (const q of queries) {
+      // BUDGET JE ANFRAGE. Der Resolver nahm frueher EINE Einheit je Ort und liess den
+      // Anbieter danach bis zu MAX_QUERIES Begriffe stellen — bei 60 Einheiten also bis zu
+      // 180 Anfragen gegen ein Kontingent von 200 je Stunde. Hier kostet jeder Begriff
+      // genau eine Einheit, und der Zaehler heisst wieder, was er zaehlt.
+      if (!(await takeBudget("pexels"))) break;
       const { candidates, status } = await searchOnce(q);
       // 429 oder 5xx: nicht den naechsten Begriff hinterherwerfen. Der Rueckzug steht schon.
       if (status === 429 || status >= 500) break;

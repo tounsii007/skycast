@@ -51,6 +51,91 @@ describe("scoreCandidate — die harten Ausschluesse (§9)", () => {
   });
 });
 
+describe("Reproduktionen — der Ort stimmt, die Zeit nicht", () => {
+  const ctx = { place: "Cairo" };
+
+  it("weist ein Gemaelde ab, das den Ortsnamen traegt", () => {
+    // Gemessen am 21.09.2026: nachdem Textsuche und Ereignis-Veto standen, waehlte Kairo
+    // "Village around Cairo 1880 II.jpg" — ein Oelbild von Emile Wauters. Der Ortsname steht
+    // darin, die Ortssignal-Pruefung allein laesst es also durch.
+    const s = scoreCandidate(
+      cand({ provider: "wikimedia", title: "Village around Cairo 1880 II" }),
+      ctx,
+    );
+    expect(s.value).toBe(0);
+    // Die Begruendung nennt das Jahr, nicht ein Wort — der Titel enthaelt keines.
+    expect(s.rejected.join()).toContain("1880");
+  });
+
+  it("weist auch die benannte Bildart ab", () => {
+    for (const t of ["Cairo engraving 19th century", "Postcard of Cairo", "Cairo watercolour"]) {
+      expect(scoreCandidate(cand({ provider: "wikimedia", title: t }), ctx).value, t).toBe(0);
+    }
+  });
+
+  it("laesst eine heutige Aufnahme mit Aufnahmejahr stehen", () => {
+    const s = scoreCandidate(
+      cand({ provider: "wikimedia", title: "Cairo skyline 2019", width: 4288, height: 2848 }),
+      ctx,
+    );
+    expect(s.value).toBeGreaterThan(0);
+  });
+
+  it("haelt vierstellige Zahlen, die keine Jahre sind, heraus", () => {
+    // Commons-Dateinamen tragen oft eine Bildkennung: "Cairo skyline (14609334379).jpg".
+    // Vierstellig und unter 1500 ist keine Jahreszahl — eine Hausnummer oder eine Kennung.
+    const s = scoreCandidate(
+      cand({ provider: "wikimedia", title: "Cairo skyline 1024 view", width: 4288, height: 2848 }),
+      ctx,
+    );
+    expect(s.value).toBeGreaterThan(0);
+  });
+
+  it("prueft den DATEINAMEN mit, wenn die Beschreibung eine andere Sprache spricht", () => {
+    // Der Fall, der die Regel gebaut hat. Beschreibung niederlaendisch, ohne Jahreszahl und
+    // ohne ein Wort, das eine englische Sperrliste kennt; der Ortsname steht darin, das
+    // Ortssignal traegt also. Erst der Dateiname verraet, was das Bild ist.
+    const s = scoreCandidate(
+      cand({
+        provider: "wikimedia",
+        title: "Dorpsbeeld van een dorp rond Cairo door Emille Wauters. Waarschijnlijk geschilderd vanuit een foto.",
+        fileName: "Village around Cairo 1880 II",
+        width: 3232,
+        height: 2055,
+      }),
+      ctx,
+    );
+    expect(s.value).toBe(0);
+    expect(s.rejected.join()).toContain("1880");
+  });
+
+  it("der Dateiname allein reicht auch als ORTSSIGNAL", () => {
+    // Die Kehrseite derselben Regel: eine fremdsprachige Beschreibung ohne Ortsnamen darf den
+    // Kandidaten nicht verwerfen, wenn der Dateiname den Ort nennt.
+    const s = scoreCandidate(
+      cand({
+        provider: "wikimedia",
+        title: "Blick ueber die Daecher am fruehen Morgen",
+        fileName: "Cairo skyline 2019",
+        width: 4288,
+        height: 2848,
+      }),
+      ctx,
+    );
+    expect(s.value).toBeGreaterThan(0);
+  });
+
+  it("die Freiheitsstatue bleibt ein Ortsbild", () => {
+    // "statue" und "sculpture" stehen bewusst NICHT im Veto: fuer New York und Rio ist das
+    // Denkmal das beste Bild, das es gibt.
+    const s = scoreCandidate(
+      cand({ provider: "wikimedia", title: "Statue of Liberty, New York skyline", width: 4000, height: 2250 }),
+      { place: "New York" },
+    );
+    expect(s.value).toBeGreaterThan(0);
+  });
+});
+
 describe("scoreCandidate — die weiche Bewertung", () => {
   it("ein grosses 16:9-Stadtbild mit gutem Titel kommt ueber die Schwelle", () => {
     const s = scoreCandidate(cand({ width: 3840, height: 2160, title: "Aerial skyline of Marburg" }));
@@ -174,6 +259,23 @@ describe("searchQueries — Ort plus Land plus Bildart (§7)", () => {
     expect(gross[0]).toBe("Paris France skyline");
     expect(dorf.join()).not.toMatch(/skyline/);
     expect(dorf[0]).toMatch(/village/);
+  });
+
+  it("ein Ort OHNE Einwohnerzahl ist kein Dorf", () => {
+    // Der Fall, der Kairo zum Dorf machte: die Hero-Route kannte keine Einwohnerzahl, und
+    // `?? 0` schickte "Cairo Egypt village" hinaus. Unbekannt gehoert in die Mitte.
+    const qs = searchQueries(req({ name: "Cairo", country: "Egypt", population: undefined }));
+    expect(qs.some((q) => q.includes("village"))).toBe(false);
+    expect(qs).toContain("Cairo Egypt city");
+
+    // Dasselbe fuer die 0, die der Geokode-Rueckfall meldet.
+    expect(searchQueries(req({ name: "Cairo", country: "Egypt", population: 0 })).join(" "))
+      .not.toContain("village");
+  });
+
+  it("ein echtes Dorf bekommt weiterhin seine Begriffe", () => {
+    const qs = searchQueries(req({ name: "Oberhof", country: "Germany", population: 1_600 }));
+    expect(qs[0]).toContain("village");
   });
 
   it("ein Verwaltungssitz ohne Einwohnerzahl ist kein Dorf", () => {
