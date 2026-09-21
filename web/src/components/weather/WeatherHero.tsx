@@ -48,7 +48,8 @@ export interface WeatherHeroProps {
   /** "Hessen, Deutschland" — bereits zusammengesetzt und lokalisiert. */
   placeContext?: string;
   /** Datum + Ortszeit, fertig formatiert. */
-  timeLabel?: string;
+  /** Die Ortszeit — Text oder die laufende Uhr (components/weather/LiveClock). */
+  timeLabel?: ReactNode;
   /** Vor dem Ortsnamen, z. B. eine Flagge. */
   flag?: ReactNode;
 

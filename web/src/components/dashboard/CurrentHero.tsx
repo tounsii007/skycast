@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Cloud, Droplets, Eye, Gauge as GaugeIcon, Sunrise as SunriseIcon, Sunset as SunsetIcon, Wind } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { dtf } from "@/lib/intl-cache";
@@ -16,26 +15,20 @@ import { Flag } from "@/components/ui/Flag";
 import { weatherTheme } from "@/lib/weather/themes";
 import { useHeroImage } from "@/lib/images/use-hero";
 import { slugify } from "@/lib/slug";
+import { useMinuteClock } from "@/lib/use-minute-clock";
 
 export function CurrentHero() {
   const { forecast, loading } = useForecastData();
   const { place, units } = useLocation();
   const { t, tag, code } = useLocale();
 
-  // Read the wall clock only on the client, after mount, so SSR and the first
-  // client render emit identical markup (no hydration mismatch). `null` is the
-  // neutral server / pre-hydration state; tick once a minute so the displayed
-  // local date/time + sun countdown stay accurate without drifting.
-  const [now, setNow] = useState<number | null>(null);
-  // Hier oben, weil die Komponente weiter unten vorzeitig zurueckkehrt (kein Forecast): ein Hook hinter einem return waere je nach Datenlage eine andere Aufrufreihenfolge.
-  useEffect(() => {
-    const first = requestAnimationFrame(() => setNow(Date.now()));
-    const id = setInterval(() => setNow(Date.now()), 60_000);
-    return () => {
-      cancelAnimationFrame(first);
-      clearInterval(id);
-    };
-  }, []);
+  // Die Uhr des Besuchers, erst nach dem Einhaengen (`null` davor: SSR und erster
+  // Client-Anstrich bleiben gleich). Sie springt GENAU zur Minutengrenze um und stellt sich
+  // beim Zurueckkehren in den Tab sofort — siehe useMinuteClock. Frueher lief hier ein
+  // Intervall ab dem Einhaengen: wer um 08:00:50 oeffnete, sah "08:00" bis 08:01:50.
+  // Hier oben, weil die Komponente weiter unten vorzeitig zurueckkehrt (kein Forecast): ein
+  // Hook hinter einem return waere je nach Datenlage eine andere Aufrufreihenfolge.
+  const now = useMinuteClock();
 
   /**
    * Das Ortsfoto. Anders als auf der Ortsseite steht der Ort hier erst im Browser fest

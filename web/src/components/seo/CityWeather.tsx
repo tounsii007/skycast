@@ -61,6 +61,7 @@ import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { WeatherAlerts } from "@/components/weather/WeatherAlerts";
 import { deriveAlerts } from "@/lib/alerts";
 import { WeatherRadarPreview } from "@/components/weather/WeatherRadarPreview";
+import { LiveClock } from "@/components/weather/LiveClock";
 import { precipContext } from "@/lib/weather/precip-context";
 
 import { type ForecastVariant, variantStrings, variantNavLabels } from "@/lib/seo/forecast-variant";
@@ -1316,7 +1317,18 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         place={cityLoc}
         placeContext={[showRegionCrumb ? regionLoc : null, countryLoc].filter(Boolean).join(", ")}
         flag={<Flag code={city.countryCode} className="size-5 shrink-0 rounded-[3px]" />}
-        timeLabel={fmtZoned(c.time, bcp, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }, city.timezone)}
+        // DIE LAUFENDE ORTSZEIT. Hier stand der Zeitstempel der Vorhersage — auf die Stunde
+        // gerundet, serverseitig, bis zu 30 min zwischengespeichert: um 08:47 las man "08:00".
+        // Der Server rendert ihn weiter als ersten Anstrich; die Insel tauscht ihn beim
+        // Einhaengen gegen die echte Uhrzeit des Ortes und stellt sie zu jeder vollen Minute.
+        timeLabel={
+          <LiveClock
+            tag={bcp}
+            timeZone={city.timezone}
+            parts={[{ opts: { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" } }]}
+            initial={fmtZoned(c.time, bcp, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }, city.timezone)}
+          />
+        }
         temperature={`${fmtNum(round(c.temperature), bcp)}°`}
         condition={cond}
         feelsLike={`${t.facts.feelsLike} ${fmtNum(round(c.apparentTemperature), bcp)}°`}
