@@ -12,7 +12,7 @@ import { getForecastCached } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { BestWeatherRanking } from "@/components/seo/BestWeatherRanking";
 import { conditionLabel, inlineCondition, popForCode, weatherInfo } from "@/lib/weather-codes";
-import { aqiBand, compass, fmtNum, fmtPercent, fmtZoned, localizeDigits, speedUnit, tempColor, tempInk, uvBand } from "@/lib/units";
+import { aqiBand, compass, fmtNum, fmtPercent, fmtZoned, localizeDigits, speedUnit, tempInk, uvBand } from "@/lib/units";
 import { STRINGS } from "@/lib/i18n-strings";
 import { EXTRA } from "@/lib/i18n-extra";
 import { SeoWorldStrip } from "@/components/seo/SeoWorldStrip";
@@ -41,7 +41,7 @@ import { provenanceText, climateIntroLocalized } from "@/lib/seo/city-page-local
 import { ForecastFeedback } from "@/components/seo/ForecastFeedback";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { AirportPlanes } from "./AirportPlanes";
-import { citySecondaryIndexable, SECONDARY_CITY_MIN_POP, citySecondaryIndexableLang } from "@/lib/seo/robots";
+import { SECONDARY_CITY_MIN_POP, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { cityVerticalLinks } from "@/lib/seo/city-vertical-links";
 import { NearbyAirports } from "@/components/seo/NearbyAirports";
 import { computeInsights, selectInsights } from "@/lib/weather/insights/engine";
@@ -902,8 +902,13 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       if (hs.length < 4) return null;
       const peak = Math.max(...hs.map((h) => h.precipitationProbability), 0);
       return (
-        <section key={`h-${d.date}`} className="rounded-3xl glass p-5" aria-label={t.hourlyForecast}>
-          <h2 className="text-sm font-semibold text-ink">{d.dayLabel} · {t.hourlyForecast}</h2>
+        // DER BEREICH HEISST WIE SEINE UEBERSCHRIFT, und das ist hier nicht kosmetisch:
+        // `aria-label` gewinnt gegen die sichtbare Ueberschrift, und mit `t.hourlyForecast`
+        // hiessen bis zu vierzehn Tagesabschnitte gleich — eine Bereichsliste aus
+        // vierzehnmal "Stuendliche Vorhersage", in der kein Tag zu finden ist. Mit
+        // `aria-labelledby` steht dort, was auch auf dem Bildschirm steht.
+        <section key={`h-${d.date}`} className="rounded-3xl glass p-5" aria-labelledby={`hh-${d.date}`}>
+          <h2 id={`hh-${d.date}`} className="text-sm font-semibold text-ink">{d.dayLabel} · {t.hourlyForecast}</h2>
           <div className="mt-3">
             <CityHourly times={hs.map((h) => h.time)} temps={hs.map((h) => h.temperature)} timezone={fc.timezone} ariaLabel={t.hourlyAria(cityLoc)} peakRain={peak > 0 ? localizeDigits(t.peakRain(round(peak)), lang) : null} />
           </div>
@@ -1134,8 +1139,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         )}
 
         {variant === "hourly" && hourly48.length >= 6 && (
-          <section className="rounded-3xl glass p-5" aria-label={t.hourlyForecast}>
-            <h2 className="text-sm font-semibold text-ink">{vH1 ?? t.hourlyForecast}</h2>
+          <section className="rounded-3xl glass p-5" aria-labelledby="hourly-variant">
+            <h2 id="hourly-variant" className="text-sm font-semibold text-ink">{vH1 ?? t.hourlyForecast}</h2>
             {rainChip && (
               <div className="mt-2 inline-flex items-center gap-2 rounded-full inset-surface px-3 py-1.5 text-xs font-medium text-ink-soft">
                 <Droplets className="size-3.5 text-brand" aria-hidden="true" />
@@ -1381,13 +1386,18 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
           Die Bewoelkung bleibt, weil sie sonst nirgends steht. Sie steht jetzt UNTER der
           Vorhersage statt davor. */}
-      <section className="flex flex-wrap gap-x-5 gap-y-2 rounded-2xl glass px-4 py-3 text-sm" aria-label={t.currentConditions}>
+      {/* KEIN `section aria-label` mehr. Als benannter Bereich hiess diese Zeile "Aktuelle
+          Bedingungen" und enthielt einen einzigen Wert — die Bewoelkung; alles andere, was
+          dieser Name versprach, steht seit dem Umbau im Hero und in der Heute-Karte. Ein
+          Bereich, dessen Name mehr ankuendigt als sein Inhalt haelt, ist in der Bereichsliste
+          eines Screenreaders eine falsche Faehrte. Eine Zeile mit einem Wert ist ein Absatz. */}
+      <div className="flex flex-wrap gap-x-5 gap-y-2 rounded-2xl glass px-4 py-3 text-sm">
         <div className="flex items-center gap-2">
           <Cloud className="size-4 shrink-0" style={{ color: METRIC.cloud }} aria-hidden="true" />
           <span className="text-ink-dim">{t.facts.cloud}</span>
           <span className="tnum font-semibold text-ink">{fmtPercent(round(c.cloudCover), bcp)}</span>
         </div>
-      </section>
+      </div>
 
       {/* The page's lead paragraph. Still `data-speakable` and still the first prose after the
           H1 — it simply sits under the live numbers now instead of pushing them past the fold. */}
@@ -1466,8 +1476,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       <div className="mt-4"><ForecastFeedback slug={citySlug(city)} cc={city.countryCode} city={cityLoc} /></div>
 
       {hours.length >= 6 && (
-        <section className="rounded-3xl glass p-5" aria-label={t.hourlyForecast}>
-          <h2 className="text-sm font-semibold text-ink">{t.next24h(cityLoc)}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="hourly-24h">
+          <h2 id="hourly-24h" className="text-sm font-semibold text-ink">{t.next24h(cityLoc)}</h2>
           <div className="mt-3">
             <CityHourly
             times={hours.map((h) => h.time)}
