@@ -47,7 +47,7 @@ const TITLES: Record<PageLang, Record<BestPool, string>> = {
   uk: { world: "Найкраща погода у світі сьогодні", europe: "Найкраща погода в Європі сьогодні", nearby: "Найкраща погода поблизу сьогодні" },
   ro: { world: "Cea mai bună vreme din lume azi", europe: "Cea mai bună vreme din Europa azi", nearby: "Cea mai bună vreme din apropiere azi" },
   el: { world: "Ο καλύτερος καιρός στον κόσμο σήμερα", europe: "Ο καλύτερος καιρός στην Ευρώπη σήμερα", nearby: "Ο καλύτερος καιρός κοντά σας σήμερα" },
-  sk: { world: "Najlepšie počasie vo svete dnes", europe: "Najlepšie počasie v Európe dnes", nearby: "Najlepšie počasie v okolí dnes" },
+  sk: { world: "Najlepšie počasie na svete dnes", europe: "Najlepšie počasie v Európe dnes", nearby: "Najlepšie počasie v okolí dnes" },
   sv: { world: "Bäst väder i världen idag", europe: "Bäst väder i Europa idag", nearby: "Bäst väder i närheten idag" },
   fi: { world: "Maailman parhaat säät tänään", europe: "Euroopan parhaat säät tänään", nearby: "Parhaat säät lähistöllä tänään" },
   nb: { world: "Best vær i verden i dag", europe: "Best vær i Europa i dag", nearby: "Best vær i nærheten i dag" },

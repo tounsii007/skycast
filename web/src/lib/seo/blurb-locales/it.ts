@@ -2732,7 +2732,7 @@ const d: BlurbDict = {
   "Sydney ferry beach": "Spiaggia dei traghetti di Sydney",
   "Sydney icon": "Icona di Sydney",
   "São Vicente bay": "Baia di São Vicente",
-  "São-Paulo beach city": "Città balneare di São Paulo",
+  "São-Paulo beach city": "Città balneare di San Paolo",
   "Table Mountain coast": "Costa della Table Mountain",
   "Tahiti lagoon city": "Città laguna di Tahiti",
   "Tall-dune northern key": "Isolotto settentrionale dalle alte dune",

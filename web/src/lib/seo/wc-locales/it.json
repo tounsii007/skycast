@@ -348,7 +348,7 @@
     "label": "Brasile",
     "metaTitle": "Siccità in Brasile — la serie più lunga senza pioggia in diretta",
     "metaDesc": "Classifica della siccità in tempo reale per il Brasile: dove non piove da più tempo, dal sertão semiarido del Nordeste alle pianure del sud, aggiornata ogni ora.",
-    "leadCity": "La serie più lunga senza pioggia del Brasile è a {city}, ormai {value} giorni dall'ultima pioggia vera. Il sertão del Nordeste ci convive: un entroterra semiarido grande come la Francia, dove le piogge mancano abbastanza spesso da aver plasmato l'organizzazione dell'intera regione. {count} città ordinate per giorni senza pioggia.",
+    "leadCity": "La serie più lunga senza pioggia del Brasile è a {city}, ormai a {value} giorni dall'ultima vera pioggia. Il sertão del Nordeste ci convive: un entroterra semiarido grande come la Francia, dove le piogge mancano abbastanza spesso da aver plasmato l'organizzazione dell'intera regione. {count} città ordinate per giorni senza pioggia.",
     "leadEmpty": "La siccità del Nordeste dal 2012 al 2018 durò sei anni e svuotò gli invasi di nove stati. Appena arrivano le misure, questa classifica mostra la serie in corso città per città, contando i giorni dall'ultimo millimetro."
   },
   "dry-spell-chile": {
@@ -797,7 +797,7 @@
     "metaTitle": "Ondata di calore in Brasile — le città più calde in diretta",
     "metaDesc": "Classifica del caldo in tempo reale per il Brasile: le città più calde, dal sertão nordorientale al Centro-Ovest, ordinate per temperatura e aggiornate ogni ora.",
     "leadCity": "In questo momento il luogo più caldo del Brasile è {city} con {value} °C. Dal semiarido sertão nordorientale all'altopiano del Centro-Ovest, questa classifica in tempo reale elenca le {count} città più calde del Paese, aggiornata ogni ora.",
-    "leadEmpty": "Dov'è più caldo il Brasile in questo momento — nel sertão nordorientale o nel Centro-Ovest? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà San Paolo, Rio de Janeiro, Cuiabá, Teresina e altre città per temperatura."
+    "leadEmpty": "Dove fa più caldo in Brasile in questo momento — nel sertão nordorientale o nel Centro-Ovest? Non appena arriveranno i dati, questa classifica in tempo reale ordinerà San Paolo, Rio de Janeiro, Cuiabá, Teresina e altre città per temperatura."
   },
   "heatwave-bulgaria": {
     "title": "Ondata di caldo in Bulgaria — classifica del caldo in diretta",
@@ -2069,7 +2069,7 @@
     "metaTitle": "Previsione neve in Slovenia — sette giorni in diretta",
     "metaDesc": "La neve fresca attesa in Slovenia nel corso della prossima settimana, dalle Caravanche e dal Pohorje agli altipiani della Notranjska, con la classifica aggiornata ogni ora.",
     "leadCity": "Per {city} sono previsti {value} cm di neve fresca nei prossimi sette giorni, più che in qualsiasi altro punto della Slovenia. L'aria umida adriatica si addossa alle Alpi Giulie e alle Alpi di Kamnik e della Savinja, mentre la bora spazza il ciglione carsico; le {count} località più nevose sono elencate qui sotto e l'elenco si aggiorna ogni ora.",
-    "leadEmpty": "Quanta neve cada qui lo decide la quota: le località di fondovalle possono restare all'asciutto mentre le creste sopra di loro si riempiono. La classifica si riempie via via che arrivano le previsioni, disponendo Jesenice, Kranj, Škofja Loka, Velenje e Celje secondo la neve attesa."
+    "leadEmpty": "Quanta neve cada qui lo decide la quota: le località di fondovalle possono restare all'asciutto mentre le creste sopra di loro si imbiancano. La classifica si riempie via via che arrivano le previsioni, disponendo Jesenice, Kranj, Škofja Loka, Velenje e Celje secondo la neve attesa."
   },
   "snow-sweden": {
     "title": "Neve fresca in Svezia — classifica in diretta",
@@ -2285,7 +2285,7 @@
     "metaTitle": "Tempeste in Spagna — le città più ventose in diretta",
     "metaDesc": "Classifica del vento in tempo reale per la Spagna: le città più ventose dal nord-ovest atlantico allo Stretto di Gibilterra e al Mediterraneo, aggiornata ogni ora.",
     "leadCity": "In questo momento la località più ventosa della Spagna è {city}, con {value} km/h. Dal nord-ovest atlantico all'imbuto di vento dello Stretto di Gibilterra, questa classifica in diretta elenca le {count} città più ventose del Paese, aggiornata ogni ora.",
-    "leadEmpty": "Quanto è tempestosa la Spagna in questo momento, in Galizia o sullo Stretto di Gibilterra? Appena arrivano i dati, questa classifica in diretta ordina La Coruña, Bilbao, Tarifa, Barcellona e altre città per velocità del vento."
+    "leadEmpty": "Dove soffia più forte il vento in Spagna in questo momento, in Galizia o sullo Stretto di Gibilterra? Appena arrivano i dati, questa classifica in diretta ordina La Coruña, Bilbao, Tarifa, Barcellona e altre città per velocità del vento."
   },
   "storm-sweden": {
     "title": "Tempeste in Svezia — classifica del vento in tempo reale",

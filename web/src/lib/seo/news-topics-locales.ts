@@ -103,7 +103,7 @@ export const NEWS_TOPICS_LOCALES: Partial<Record<PageLang, Record<string, string
     "news.weather.metaTitle": `Weernieuws – Live omstandigheden en wereldwijde extremen`,
     "news.weather.metaDesc": `Het laatste live weer wereldwijd – actuele extremen, ranglijsten en interactieve kaarten van Weathervio.`,
     "news.weather.label": `Weernieuws`,
-    "news.heat.metaTitle": `Hittegolf in Europa – Live temperaturen`,
+    "news.heat.metaTitle": `Hittegolf in Europa – live temperaturen`,
     "news.heat.metaDesc": `De actuele hitte in Europa op de voet gevolgd: de heetste steden op dit moment, live en elk uur bijgewerkt.`,
     "news.heat.label": `Hittegolf in Europa`,
     "news.heat.lead": `De heetste grote stad van Europa is nu {city} met {value} °C. Dit is de live hitteranglijst over {count} Europese steden, elk uur bijgewerkt.`,

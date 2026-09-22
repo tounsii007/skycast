@@ -95,7 +95,7 @@
     "Moderate": "Mierny",
     "Low": "Nízky",
     "pollen": "peľ",
-    "grain": "Počet ≈ {n}/m³."
+    "grain": "Počet zŕn ≈ {n}/m³."
   },
   "hu": {
     "High": "Magas",
@@ -116,7 +116,7 @@
     "Moderate": "Moderat",
     "Low": "Lav",
     "pollen": "pollen",
-    "grain": "Antal ≈ {n}/m³."
+    "grain": "Pollental ≈ {n}/m³."
   },
   "fi": {
     "High": "Korkea",
@@ -144,7 +144,7 @@
     "Moderate": "Umjeren",
     "Low": "Nizak",
     "pollen": "pelud",
-    "grain": "Broj ≈ {n}/m³."
+    "grain": "Broj zrnaca ≈ {n}/m³."
   },
   "sl": {
     "High": "Visok",

@@ -34,7 +34,7 @@ export const NEWS_EXTRA_LOCALES: Partial<Record<PageLang, Record<string, string>
     "news.storm.explainBody": "Denna lista sorterar tyska städer efter deras aktuella medelvindhastighet – den tydligaste liveindikatorn på en passerande storm. Byar kan kortvarigt ligga betydligt högre än den medelvind som visas, så se en hög placering som en signal att säkra lösa föremål, undvika öppna sträckor och kontrollera officiella varningar. Vind kommer sällan ensam: kraftigt regn och fallande temperaturer följer ofta samma front.",
   },
   da: {
-    "news.cold.metaTitle": "Kuldebølge i Europa – livetemperaturer",
+    "news.cold.metaTitle": "Kuldebølge i Europa – live-temperaturer",
     "news.cold.metaDesc": "Den aktuelle kulde i Europa i fokus: de koldeste byer lige nu, live og opdateret hver time.",
     "news.cold.label": "Kuldebølge i Europa",
     "news.cold.lead": "Europas koldeste storby er lige nu {city} med {value} °C. Her er den direkte kulderangering over {count} europæiske byer, opdateret hver time.",

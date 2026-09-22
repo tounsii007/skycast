@@ -61,8 +61,8 @@ export const NEWS_EXTRA_3_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.pollen.explainBody": "El recuento de polen es el número de granos de polen por metro cúbico de aire y combina los principales desencadenantes de la temporada — gramíneas, abedul, aliso, artemisa y más. Incluso un recuento moderado puede provocar estornudos, picor de ojos y goteo nasal en quienes tienen fiebre del heno, y los niveles suelen alcanzar su máximo en las mañanas cálidas, secas y con brisa. La lluvia limpia el aire por un rato, así que consulta el ranking antes de planear actividades al aire libre y mantén las ventanas cerradas cuando esté alto.",
   },
   it: {
-    "news.pollen.metaTitle": "Pollini in Germania — Classifica allergie in diretta",
-    "news.pollen.metaDesc": "La concentrazione di pollini in Germania sotto osservazione: dove il carico allergenico è più alto in questo momento, in diretta e aggiornato ogni ora.",
+    "news.pollen.metaTitle": "Pollini in Germania — classifica allergie in diretta",
+    "news.pollen.metaDesc": "La concentrazione di pollini in Germania sotto osservazione: dove il carico allergenico è più alto in questo momento, in diretta e aggiornata ogni ora.",
     "news.pollen.label": "Pollini in Germania",
     "news.pollen.lead": "Il carico di pollini più alto in Germania in questo momento è a {city}, con {value} pollini/m³. Ecco la classifica dei pollini in diretta su {count} città tedesche, aggiornata ogni ora.",
     "news.pollen.explainTitle": "Come leggere la conta dei pollini",
@@ -126,7 +126,7 @@ export const NEWS_EXTRA_3_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   sk: {
     "news.pollen.metaTitle": "Peľ v Nemecku – živý rebríček alergií",
-    "news.pollen.metaDesc": "Množstvo peľu v Nemecku pod drobnohľadom: kde je alergická záťaž práve najvyššia, naživo a aktualizované každú hodinu.",
+    "news.pollen.metaDesc": "Množstvo peľu v Nemecku pod drobnohľadom: kde je alergická záťaž práve najvyššia, naživo a s aktualizáciou každú hodinu.",
     "news.pollen.label": "Peľ v Nemecku",
     "news.pollen.lead": "Najvyššia peľová záťaž v Nemecku je práve teraz v meste {city} – {value} zŕn/m³. Tu je živý rebríček peľu naprieč {count} nemeckými mestami, aktualizovaný každú hodinu.",
     "news.pollen.explainTitle": "Ako čítať množstvo peľu",

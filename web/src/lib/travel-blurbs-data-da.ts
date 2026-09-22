@@ -203,7 +203,7 @@ export const BLURB_DA: Record<string, string> = {
   "Algiers industry belt": "Algiers-industribælte",
   "Alhambra's Moorish palace": "Alhambras mauriske palads",
   "All-night milongas": "Natlange milongaer",
-  "Allgäu Alpine town": "Allgäu alpeby",
+  "Allgäu Alpine town": "Alpeby i Allgäu",
   "Allgäu Alps": "Allgäu-alperne",
   "Almadies fishing cove": "Almadies fiskebugt",
   "Almería white village": "Almería hvid landsby",

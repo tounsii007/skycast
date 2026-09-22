@@ -2743,7 +2743,7 @@ export const BLURB_SV: Record<string, string> = {
   "South Beach glamour": "South Beach-glamour",
   "South China Sea": "Sydkinesiska havet",
   "South China Sea isle": "Ö i Sydkinesiska havet",
-  "South Jutland town": "Sønderjyllandsstad",
+  "South Jutland town": "Stad i Sønderjylland",
   "South Pacific capital": "Söderhavets huvudstad",
   "South Tyrol gateway": "Porten till Sydtyrolen",
   "South-China-Sea sands": "Sand vid Sydkinesiska havet",

@@ -1621,7 +1621,7 @@
     "metaTitle": "Kraftigt regn i Norge — de blötaste platserna live",
     "metaDesc": "Liveranking efter regn för Norge: var de närmaste två timmarna ger mest regn när atlantisk fukt pressas upp längs västsidan, uppdaterad varje hel timme.",
     "leadCity": "Blötast i Norge den här timmen är {city}, med {value} mm väntat inom två timmar. Mekanismen är alltid densamma på den kusten: fuktig atlantluft möter den första fjällväggen, har ingen annan väg än uppåt, och uppåt betyder regn. {count} platser, omrangordnade varje timme.",
-    "leadEmpty": "Bergen får omkring 2250 mm om året och hade en gång 85 dagar i rad utan en torr — västsidan vrider ur varje atlantisk front som når fram. Så snart nowcasten är inne sorterar rankingen Bergen, Ålesund, Florø, Stavanger och de övriga efter millimeter."
+    "leadEmpty": "Bergen får omkring 2250 mm om året och hade en gång 85 dagar i rad utan en enda torr dag — västsidan vrider ur varje atlantisk front som når fram. Så snart nowcasten är inne sorterar rankingen Bergen, Ålesund, Florø, Stavanger och de övriga efter millimeter."
   },
   "heavy-rain-pakistan": {
     "title": "Kraftigt regn i Pakistan — liveranking",

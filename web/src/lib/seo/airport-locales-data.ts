@@ -622,7 +622,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "delayLow": `Lav`,
     "delayMedium": `Middels`,
     "delayHigh": `Høy`,
-    "warnTitle": `Værvarsler`,
+    "warnTitle": `Farevarsler`,
     "warnNone": `Ingen aktive værvarsler.`,
     "hazGusts": `Vindkast`,
     "hazWind": `Sterk vind`,

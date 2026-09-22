@@ -143,15 +143,15 @@ export const CONTENT = {
     short: 'Radar del tiempo en vivo, pronóstico por horas y 15 días, aire y clima con IA.',
     tagline: 'El pronóstico que se adelanta — radar en vivo, IA y precisión profesional.',
     intro:
-      'Weathervio convierte los datos meteorológicos en decisiones que puedes tomar. Pronóstico por horas y a 15 días hiperlocal, radar de lluvia animado a pantalla completa, calidad del aire y polen, alertas de fenómenos severos y un copiloto de IA que explica lo que va a hacer el cielo — en todo el mundo, en 34 idiomas, gratis.',
+      'Weathervio convierte los datos meteorológicos en decisiones que puedes tomar. Pronóstico hiperlocal por horas y a 15 días, radar de lluvia animado a pantalla completa, calidad del aire y polen, alertas de fenómenos adversos y un copiloto de IA que explica lo que va a hacer el cielo — en todo el mundo, en 34 idiomas, gratis.',
     featuresHdr: 'TODO LO QUE EL CIELO PUEDE DECIRTE',
     features: [
       'Radar del tiempo en vivo — lluvia, nubes, temperatura y viento animados en 8 estilos de mapa',
-      'Pronóstico por horas y 15 días — preciso, hiperlocal, con sensación térmica y probabilidad de lluvia',
-      'Nowcast al minuto — «lluvia en 12 min», justo donde estás',
+      'Pronóstico por horas y a 15 días — preciso, hiperlocal, con sensación térmica y probabilidad de lluvia',
+      'Previsión minuto a minuto — «lluvia en 12 min», justo donde estás',
       'Copiloto del tiempo con IA — pregunta lo que quieras y obtén una respuesta clara',
       'Calidad del aire y polen — AQI (UE), tendencia de 24 h y previsión de polen a 4 días',
-      'Alertas de fenómenos severos — avisos oficiales + notificaciones push inteligentes',
+      'Alertas de fenómenos adversos — avisos oficiales + notificaciones push inteligentes',
       'Viajar y explorar — encuentra el mejor tiempo en ciudades, playas y estaciones de esquí',
       'Comparar ciudades — dos lugares lado a lado antes de salir',
       'Pronósticos Pro — solar, eólica, aviación, agricultura, riesgo de incendio y tormenta',
@@ -166,7 +166,7 @@ export const CONTENT = {
       '100 % gratis — sin cuenta para consultar el tiempo',
     ],
     privacy:
-      'Privacidad primero: solo ubicación aproximada, sin rastreo, sin anuncios que te persiguen. Tu ubicación solo sale de la app para obtener tu pronóstico.',
+      'La privacidad, lo primero: solo ubicación aproximada, sin rastreo, sin anuncios que te persigan. Tu ubicación solo sale de la app para obtener tu pronóstico.',
     cta: 'Descarga Weathervio y no vuelvas a sorprenderte con el cielo.',
     keywords: [
       'tiempo', 'radar del tiempo', 'pronóstico del tiempo', 'radar de lluvia', 'mapa del tiempo',
@@ -174,7 +174,7 @@ export const CONTENT = {
       'tiempo viaje', 'pronóstico 15 días', 'radar en vivo',
     ],
     changelog:
-      'Novedades de esta versión:\n• Nowcast de lluvia al minuto — mira cuándo empieza y termina la lluvia\n• Pronósticos más rápidos y fiables\n• Interfaz refinada, animaciones más suaves, mejor accesibilidad\n• 34 idiomas y muchas correcciones\n¡Gracias por usar Weathervio!',
+      'Novedades de esta versión:\n• Previsión de lluvia minuto a minuto — mira cuándo empieza y termina la lluvia\n• Pronósticos más rápidos y fiables\n• Interfaz refinada, animaciones más suaves, mejor accesibilidad\n• 34 idiomas y muchas correcciones\n¡Gracias por usar Weathervio!',
   },
 
   it: {
@@ -202,7 +202,7 @@ export const CONTENT = {
     global: [
       'Copertura mondiale — milioni di luoghi, dalla capitale al tuo paese',
       '34 lingue, con pieno supporto per la scrittura da destra a sinistra',
-      '100 % gratis — nessun account per controllare il meteo',
+      '100 % gratis — nessun account necessario per consultare il meteo',
     ],
     privacy:
       'Privacy prima di tutto: solo posizione approssimativa, nessun tracciamento, nessuna pubblicità che ti insegue. La tua posizione lascia l\'app solo per scaricare le previsioni.',
@@ -213,7 +213,7 @@ export const CONTENT = {
       'meteo viaggio', 'previsioni 15 giorni', 'radar live',
     ],
     changelog:
-      'Novità di questa versione:\n• Nowcast pioggia al minuto — vedi quando inizia e finisce la pioggia\n• Previsioni più veloci e affidabili\n• Interfaccia rifinita, animazioni più fluide, migliore accessibilità\n• 34 lingue e molte correzioni\nGrazie per usare Weathervio!',
+      'Novità di questa versione:\n• Nowcast pioggia al minuto — vedi quando inizia e finisce la pioggia\n• Previsioni più veloci e affidabili\n• Interfaccia rifinita, animazioni più fluide, migliore accessibilità\n• 34 lingue e molte correzioni\nGrazie per aver scelto Weathervio!',
   },
 
   pt: {
@@ -258,7 +258,7 @@ export const CONTENT = {
   nl: {
     title: 'Weathervio: Weerradar',
     short: 'Live weerradar, uur- en 15-daagse verwachting, luchtkwaliteit & AI-weer.',
-    tagline: 'De weersverwachting die vooruitdenkt – live radar, AI en pro-nauwkeurigheid.',
+    tagline: 'De weersverwachting die vooruitdenkt – live radar, AI en professionele precisie.',
     intro:
       'Weathervio maakt van ruwe weerdata beslissingen waar je op kunt bouwen. Hyperlokale uur- en 15-daagse verwachting, een schermvullende geanimeerde regenradar, luchtkwaliteit en pollen, waarschuwingen voor zwaar weer en een AI-copiloot die uitlegt wat de lucht gaat doen – overal ter wereld, in 34 talen, gratis.',
     featuresHdr: 'ALLES WAT DE LUCHT JE KAN VERTELLEN',
@@ -608,17 +608,17 @@ export const CONTENT = {
 
   sv: {
     title: 'Weathervio: Väderradar',
-    short: 'Live väderradar, prognos per timme & 15 dagar, luftkvalitet & AI-väder.',
+    short: 'Väderradar i realtid, prognos per timme & 15 dagar, luftkvalitet & AI-väder.',
     tagline: 'Prognosen som tänker framåt – live-radar, AI och proffsig precision.',
     intro:
-      'Weathervio förvandlar rå väderdata till beslut du kan lita på. Hyperlokal prognos per timme och 15 dagar, en helskärms animerad regnradar, luftkvalitet och pollen, varningar för hårt väder och en AI-copilot som förklarar vad himlen är på väg att göra – var som helst på jorden, på 34 språk, gratis.',
+      'Weathervio förvandlar rå väderdata till beslut du kan lita på. Hyperlokal prognos per timme och 15 dagar, en animerad regnradar i helskärm, luftkvalitet och pollen, varningar för hårt väder och en AI-copilot som förklarar vad himlen är på väg att göra – var som helst på jorden, på 34 språk, gratis.',
     featuresHdr: 'ALLT SOM HIMLEN KAN BERÄTTA',
     features: [
-      'Live väderradar – animerat regn, moln, temperatur och vind på 8 kartstilar',
-      'Prognos per timme & 15 dagar – exakt, hyperlokal, med känns-som och regnrisk',
+      'Väderradar i realtid – animerat regn, moln, temperatur och vind på 8 kartstilar',
+      'Prognos per timme & 15 dagar – exakt, hyperlokal, med upplevd temperatur och regnrisk',
       'Nowcast minut för minut – ”regn om 12 min”, precis där du står',
       'AI-vädercopilot – fråga vad som helst och få ett tydligt svar',
-      'Luftkvalitet & pollen – EU-AQI, 24-timmarstrend och 4-dygns pollenprognos',
+      'Luftkvalitet & pollen – EU-AQI, 24-timmarstrend och pollenprognos för 4 dygn',
       'Varningar för hårt väder – officiella varningar + smarta pushnotiser',
       'Resa & utforska – hitta bästa vädret i städer, på stränder och skidorter',
       'Jämför städer – två platser sida vid sida innan du åker',
@@ -630,8 +630,8 @@ export const CONTENT = {
     globalHdr: 'GJORD FÖR ALLA, ÖVERALLT',
     global: [
       'Global täckning – miljontals platser, från huvudstaden till din by',
-      '34 språk, med fullt stöd för höger-till-vänster',
-      '100 % gratis – inget konto för att kolla vädret',
+      '34 språk, med fullt stöd för skrift från höger till vänster',
+      '100 % gratis – inget konto krävs för att kolla vädret',
     ],
     privacy:
       'Integritet först: bara ungefärlig plats, ingen spårning, inga annonser som följer dig. Din plats lämnar bara appen för att hämta din prognos.',
@@ -650,11 +650,11 @@ export const CONTENT = {
     short: 'Live vejrradar, prognose pr. time & 15 dage, luftkvalitet & AI-vejr.',
     tagline: 'Prognosen der tænker forud – live-radar, AI og professionel præcision.',
     intro:
-      'Weathervio forvandler rå vejrdata til beslutninger, du kan handle på. Hyperlokal prognose pr. time og 15 dage, en fuldskærms animeret regnradar, luftkvalitet og pollen, varsler om voldsomt vejr og en AI-copilot, der forklarer, hvad himlen er ved at gøre – overalt på Jorden, på 34 sprog, gratis.',
+      'Weathervio forvandler rå vejrdata til beslutninger, du kan handle på. Hyperlokal prognose pr. time og 15 dage, en animeret regnradar i fuld skærm, luftkvalitet og pollen, varsler om voldsomt vejr og en AI-copilot, der forklarer, hvad himlen er ved at gøre – overalt på Jorden, på 34 sprog, gratis.',
     featuresHdr: 'ALT, HVAD HIMLEN KAN FORTÆLLE DIG',
     features: [
       'Live vejrradar – animeret regn, skyer, temperatur og vind på 8 kortstile',
-      'Prognose pr. time & 15 dage – præcis, hyperlokal, med føles-som og regnrisiko',
+      'Prognose pr. time & 15 dage – præcis, hyperlokal, med følt temperatur og regnrisiko',
       'Nowcast minut for minut – „regn om 12 min“, lige der hvor du står',
       'AI-vejrcopilot – spørg om hvad som helst og få et klart svar',
       'Luftkvalitet & pollen – EU-AQI, 24-timers tendens og 4-dages pollenudsigt',
@@ -669,8 +669,8 @@ export const CONTENT = {
     globalHdr: 'LAVET TIL ALLE, OVERALT',
     global: [
       'Global dækning – millioner af steder, fra hovedstaden til din landsby',
-      '34 sprog, med fuld understøttelse af højre-mod-venstre',
-      '100 % gratis – ingen konto for at tjekke vejret',
+      '34 sprog, med fuld understøttelse af skrift fra højre mod venstre',
+      '100 % gratis – du behøver ingen konto for at tjekke vejret',
     ],
     privacy:
       'Privatliv først: kun omtrentlig placering, ingen sporing, ingen reklamer der følger dig. Din placering forlader kun appen for at hente din prognose.',
@@ -686,14 +686,14 @@ export const CONTENT = {
 
   nb: {
     title: 'Weathervio: Værradar',
-    short: 'Live værradar, varsel per time & 15 dager, luftkvalitet & AI-vær.',
+    short: 'Live-værradar, varsel per time & 15 dager, luftkvalitet & AI-vær.',
     tagline: 'Varselet som tenker fremover – live-radar, AI og proff presisjon.',
     intro:
       'Weathervio gjør rå værdata om til beslutninger du kan stole på. Hyperlokalt varsel per time og 15 dager, en fullskjerms animert regnradar, luftkvalitet og pollen, varsler om farlig vær og en AI-copilot som forklarer hva himmelen er i ferd med å gjøre – hvor som helst på jorden, på 34 språk, gratis.',
     featuresHdr: 'ALT HIMMELEN KAN FORTELLE DEG',
     features: [
-      'Live værradar – animert regn, skyer, temperatur og vind på 8 kartstiler',
-      'Varsel per time & 15 dager – presist, hyperlokalt, med føles-som og regnsjanse',
+      'Live-værradar – animert regn, skyer, temperatur og vind på 8 kartstiler',
+      'Varsel per time & 15 dager – presist, hyperlokalt, med følt temperatur og regnsjanse',
       'Nowcast minutt for minutt – «regn om 12 min», akkurat der du står',
       'AI-værcopilot – spør om hva som helst og få et tydelig svar',
       'Luftkvalitet & pollen – EU-AQI, 24-timers trend og 4-dagers pollenvarsel',
@@ -708,8 +708,8 @@ export const CONTENT = {
     globalHdr: 'LAGET FOR ALLE, OVERALT',
     global: [
       'Global dekning – millioner av steder, fra hovedstaden til bygda di',
-      '34 språk, med full støtte for høyre-til-venstre',
-      '100 % gratis – ingen konto for å sjekke været',
+      '34 språk, med full støtte for skrift fra høyre til venstre',
+      '100 % gratis – ingen konto nødvendig for å sjekke været',
     ],
     privacy:
       'Personvern først: kun omtrentlig posisjon, ingen sporing, ingen annonser som følger deg. Posisjonen din forlater bare appen for å hente varselet ditt.',
@@ -856,10 +856,10 @@ export const CONTENT = {
       'Výstrahy pred nebezpečným počasím – oficiálne výstrahy + inteligentné upozornenia',
       'Cestovanie a objavovanie – nájdite najlepšie počasie v mestách, na plážach a lyžiarskych strediskách',
       'Porovnanie miest – dve miesta vedľa seba, kým vyrazíte',
-      'Predpovede Pro – solár, veterná energia, letectvo, poľnohospodárstvo, riziko požiarov a búrok',
-      'Historická klíma a dlhodobý výhľad – rekordy a nadchádzajúca sezóna',
+      'Predpovede Pro – solárna a veterná energia, letectvo, poľnohospodárstvo, riziko požiarov a búrok',
+      'Historická klíma a dlhodobý výhľad – trendy, rekordy a nadchádzajúca sezóna',
       'Widget na domovskej obrazovke – počasie na prvý pohľad, vždy aktuálne',
-      'Krásny dizajn – glassmorphism rozhranie, svetlé aj tmavé, pozadie reagujúce na počasie',
+      'Krásny dizajn – rozhranie v štýle glassmorphism, svetlý aj tmavý režim, pozadie reagujúce na počasie',
     ],
     globalHdr: 'PRE KAŽDÉHO, VŠADE',
     global: [
@@ -884,38 +884,38 @@ export const CONTENT = {
     short: 'Élő időjárás-radar, órás és 15 napos előrejelzés, levegőminőség és MI.',
     tagline: 'Az előrejelzés, amely előre gondolkodik – élő radar, MI és profi pontosság.',
     intro:
-      'A Weathervio a nyers időjárási adatokat olyan döntésekké alakítja, amelyekre építhet. Hiperlokális órás és 15 napos előrejelzés, teljes képernyős animált csapadékradar, levegőminőség és pollen, viharriasztások és egy MI-kopilot, amely elmagyarázza, mire készül az ég – a világ bármely pontján, 34 nyelven, ingyen.',
+      'A Weathervio a nyers időjárási adatokat olyan döntésekké alakítja, amelyekre építhetsz. Hiperlokális órás és 15 napos előrejelzés, teljes képernyős animált csapadékradar, levegőminőség és pollen, viharriasztások és egy MI-kopilot, amely elmagyarázza, mire készül az ég – a világ bármely pontján, 34 nyelven, ingyen.',
     featuresHdr: 'MINDEN, AMIT AZ ÉG ELÁRULHAT NEKED',
     features: [
       'Élő időjárás-radar – animált csapadék, felhőzet, hőmérséklet és szél 8 térképstíluson',
       'Órás és 15 napos előrejelzés – pontos, hiperlokális, hőérzettel és esővalószínűséggel',
       'Percről percre nowcast – „eső 12 perc múlva” pontosan ott, ahol állsz',
-      'MI időjárás-kopilot – kérdezz bármit, és világos választ kapsz',
+      'MI-alapú időjárás-kopilot – kérdezz bármit, és világos választ kapsz',
       'Levegőminőség és pollen – EU-AQI, 24 órás trend és 4 napos pollen-előrejelzés',
       'Viharriasztások – hivatalos figyelmeztetések + okos push-értesítések',
       'Utazás és felfedezés – találd meg a legjobb időt városokban, tengerparton és síterepeken',
       'Városok összehasonlítása – két hely egymás mellett, mielőtt útnak indulsz',
-      'Pro előrejelzések – nap, szélenergia, repülés, mezőgazdaság, tűz- és viharkockázat',
-      'Történelmi éghajlat és hosszú távú kitekintés – rekordok és a közelgő évszak',
+      'Pro előrejelzések – nap- és szélenergia, repülés, mezőgazdaság, tűz- és viharkockázat',
+      'Múltbeli éghajlati adatok és hosszú távú kitekintés – rekordok és a közelgő évszak',
       'Kezdőképernyő-widget – az időjárásod egy pillantásra, mindig friss',
       'Gyönyörű kialakítás – glassmorphism felület, világos és sötét, időjárásra reagáló hátterek',
     ],
     globalHdr: 'MINDENKINEK, MINDENHOL',
     global: [
       'Világméretű lefedettség – több millió hely, a fővárostól a falusi otthonodig',
-      '34 nyelv, teljes jobbról balra írás támogatással',
+      '34 nyelv, a jobbról balra író nyelvek teljes támogatásával',
       '100 % ingyenes – nem kell fiók az időjárás megnézéséhez',
     ],
     privacy:
-      'Előbb a magánélet: csak hozzávetőleges helyzet, nyomon követés nélkül, tolakodó hirdetések nélkül. A helyzeted csak az előrejelzés lekéréséhez hagyja el az alkalmazást.',
-    cta: 'Töltsd le a Weathervio-t, és az ég soha többé nem ér meglepetésként.',
+      'Adatvédelem mindenekelőtt: csak hozzávetőleges helyadat, nyomon követés nélkül, tolakodó hirdetések nélkül. A helyadatod csak az előrejelzés lekéréséhez hagyja el az alkalmazást.',
+    cta: 'Töltsd le a Weatherviót, és az ég soha többé nem ér meglepetésként.',
     keywords: [
       'időjárás', 'időjárás-radar', 'időjárás-előrejelzés', 'csapadékradar', 'időjárás-térkép',
       'levegőminőség', 'pollen', 'MI időjárás', 'időjárás-widget', 'viharriasztás',
       'utazási időjárás', '15 napos előrejelzés', 'élő radar',
     ],
     changelog:
-      'Újdonságok ebben a verzióban:\n• Percről percre csapadék-nowcast – lásd, mikor kezdődik és áll el az eső\n• Gyorsabb, megbízhatóbb előrejelzések\n• Csiszolt felület, simább animációk, jobb akadálymentesség\n• 34 nyelv és számos javítás\nKöszönjük, hogy a Weathervio-t használod!',
+      'Újdonságok ebben a verzióban:\n• Percről percre csapadék-nowcast – lásd, mikor kezdődik és áll el az eső\n• Gyorsabb, megbízhatóbb előrejelzések\n• Csiszolt felület, simább animációk, jobb akadálymentesség\n• 34 nyelv és számos javítás\nKöszönjük, hogy a Weatherviót használod!',
   },
 
   ro: {
@@ -1118,19 +1118,19 @@ export const CONTENT = {
     short: 'Radar vremena uživo, satna i 15-dnevna prognoza, kvaliteta zraka i AI.',
     tagline: 'Prognoza koja misli unaprijed – radar uživo, AI i profesionalna preciznost.',
     intro:
-      'Weathervio pretvara sirove meteorološke podatke u odluke na koje se možete osloniti. Hiperlokalna satna i 15-dnevna prognoza, animirani radar kiše preko cijelog zaslona, kvaliteta zraka i pelud, upozorenja na olujno vrijeme i AI pomoćnik koji objašnjava što nebo namjerava – bilo gdje na svijetu, na 34 jezika, besplatno.',
+      'Weathervio pretvara sirove meteorološke podatke u odluke na koje se možete osloniti. Hiperlokalna satna i 15-dnevna prognoza, animirani radar kiše preko cijelog zaslona, kvaliteta zraka i pelud, upozorenja na nevrijeme i AI pomoćnik koji objašnjava što nebo namjerava – bilo gdje na svijetu, na 34 jezika, besplatno.',
     featuresHdr: 'SVE ŠTO VAM NEBO MOŽE REĆI',
     features: [
       'Radar vremena uživo – animirana kiša, oblaci, temperatura i vjetar u 8 stilova karte',
       'Satna i 15-dnevna prognoza – precizna, hiperlokalna, s osjetom topline i vjerojatnošću kiše',
-      'Nowcast iz minute u minutu – „kiša za 12 min“ točno ondje gdje stojite',
+      'Prognoza kiše iz minute u minutu – „kiša za 12 min“ točno ondje gdje stojite',
       'AI pomoćnik za vrijeme – pitajte bilo što i dobijte jasan odgovor',
       'Kvaliteta zraka i pelud – AQI (EU), 24-satni trend i 4-dnevna prognoza peluda',
-      'Upozorenja na olujno vrijeme – službena upozorenja + pametne obavijesti',
+      'Upozorenja na nevrijeme – službena upozorenja + pametne obavijesti',
       'Putovanja i istraživanje – pronađite najbolje vrijeme u gradovima, na plažama i skijalištima',
       'Usporedba gradova – dva mjesta jedno uz drugo prije polaska',
-      'Pro prognoze – solarna, energija vjetra, zrakoplovstvo, poljoprivreda, rizik od požara i oluje',
-      'Povijesna klima i dugoročni izgled – rekordi i nadolazeća sezona',
+      'Pro prognoze – solarna energija i energija vjetra, zrakoplovstvo, poljoprivreda, rizik od požara i oluje',
+      'Povijesna klima i dugoročna prognoza – rekordi i nadolazeća sezona',
       'Widget na početnom zaslonu – vaše vrijeme na prvi pogled, uvijek aktualno',
       'Lijep dizajn – glassmorphism sučelje, svijetlo i tamno, pozadine koje reagiraju na vrijeme',
     ],
@@ -1141,15 +1141,15 @@ export const CONTENT = {
       '100 % besplatno – bez računa za provjeru vremena',
     ],
     privacy:
-      'Prvo privatnost: samo približna lokacija, bez praćenja, bez oglasa koji vas prate. Vaša lokacija napušta aplikaciju samo radi dohvaćanja prognoze.',
+      'Privatnost na prvom mjestu: samo približna lokacija, bez praćenja, bez oglasa koji vas prate. Vaša lokacija napušta aplikaciju samo radi dohvaćanja prognoze.',
     cta: 'Preuzmite Weathervio i neka vas nebo više nikad ne iznenadi.',
     keywords: [
       'vrijeme', 'radar vremena', 'prognoza vremena', 'radar kiše', 'karta vremena',
-      'kvaliteta zraka', 'pelud', 'AI vrijeme', 'widget vremena', 'upozorenje na vrijeme',
+      'kvaliteta zraka', 'pelud', 'AI vrijeme', 'widget vremena', 'upozorenje na nevrijeme',
       'vrijeme za putovanje', '15-dnevna prognoza', 'radar uživo',
     ],
     changelog:
-      'Novo u ovoj verziji:\n• Nowcast kiše iz minute u minutu – vidite kada kiša počinje i prestaje\n• Brže i pouzdanije prognoze\n• Dotjerano sučelje, glađe animacije, bolja pristupačnost\n• 34 jezika i mnogo ispravaka\nHvala što koristite Weathervio!',
+      'Novo u ovoj verziji:\n• Prognoza kiše iz minute u minutu – vidite kada kiša počinje i prestaje\n• Brže i pouzdanije prognoze\n• Dotjerano sučelje, glađe animacije, bolja pristupačnost\n• 34 jezika i mnogo ispravaka\nHvala što koristite Weathervio!',
   },
 
   sl: {

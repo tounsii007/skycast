@@ -1995,7 +1995,7 @@
     "title": "Snø på Island — sanntidsrangering",
     "label": "Island",
     "metaTitle": "Snø på Island — de mest snørike stedene live",
-    "metaDesc": "Sanntids snørangering for Island: hvor det faller mest nysnø, fra halvøya Tröllaskagi i nord til fjellovergangene, oppdatert hver time.",
+    "metaDesc": "Snørangering i sanntid for Island: hvor det faller mest nysnø, fra halvøya Tröllaskagi i nord til fjellovergangene, oppdatert hver time.",
     "leadCity": "Islands kraftigste snøfall ligger ved {city} — {value} cm i uka som kommer. Nord får mesteparten: fjordene på Tröllaskagi holder på snøen inn i sommeren, mens Reykjavík på den milde sørvestkysten tilbringer vinteren mellom regn og sørpe. {count} steder etter snøfall.",
     "leadEmpty": "På Island er spørsmålet sjelden hvor dyp snøen er, men hvilken vei den stenger — Öxnadalsheiði og overgangene i nord stenger ved et snøfall hovedstaden knapt ville merke. Så snart summene er inne, rangeres stedene."
   },
@@ -2131,7 +2131,7 @@
     "title": "Stormer i Tsjekkia — sanntids vindrangering",
     "label": "Tsjekkia",
     "metaTitle": "Stormer i Tsjekkia — der kastene er sterkest",
-    "metaDesc": "Sanntids vindrangering for Tsjekkia: atlantiske lavtrykk kommer inn over Böhmerwald og Krkonoše-ryggene, og vindstyrkene i byene regnes om hver time.",
+    "metaDesc": "Vindrangering i sanntid for Tsjekkia: atlantiske lavtrykk kommer inn over Böhmerwald og Krkonoše-ryggene, og vindstyrkene i byene regnes om hver time.",
     "leadCity": "Det blåser hardest i {city} akkurat nå — {value} km/t. Åpent lende merker det først: Erzgebirge-randen over det nordbøhmiske bassenget, ryggene i Jeseníky og de åpne slettene mellom dem. Her er de {count} mest vindutsatte byene; rekkefølgen forskyver seg med hver times oppdatering.",
     "leadEmpty": "Vindstyrkene har ennå ikke kommet inn. Når de gjør det, blir Praha, Plzeň, Ústí nad Labem, Liberec og Hradec Králové rangert fra sterkeste vind og nedover, og fjellbyene ligger som regel godt oppe på lista."
   },
@@ -2277,7 +2277,7 @@
     "metaTitle": "Storm i Sverige — de mest vindfulle stedene live",
     "metaDesc": "Sanntids vindrangering for Sverige: hvor det blåser hardest når atlantiske lavtrykk trekker inn, fra kysten i Skåne til Bottenviken, oppdatert hver time.",
     "leadCity": "{city} tar Sveriges hardeste vind akkurat nå, {value} km/t. De svenske stormene som gjør skade kommer sørvestfra og når skogbeltet før alt annet — Gudrun felte rundt 75 millioner kubikkmeter tømmer på én januarnatt i 2005. {count} steder, sortert etter vindhastighet.",
-    "leadEmpty": "Den åpne vestkysten rundt Göteborg gir som regel de høyeste tallene, men det er skogene i Småland som betaler for en sørvestlig. Så snart målingene er inne, sorterer rangeringen de svenske stedene etter vindhastighet."
+    "leadEmpty": "Den åpne vestkysten rundt Göteborg gir som regel de høyeste tallene, men det er skogene i Småland som får unngjelde når det blåser sørvestlig. Så snart målingene er inne, sorterer rangeringen de svenske stedene etter vindhastighet."
   },
   "storm-uk": {
     "title": "Stormer i Storbritannia — vind og regn live",

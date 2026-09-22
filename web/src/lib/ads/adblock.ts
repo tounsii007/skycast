@@ -141,7 +141,7 @@ const STRINGS: Record<string, AdblockStrings> = {
     howBody: "Haz clic en el icono de tu bloqueador en la barra de herramientas, elige «Pausar» o «Permitir anuncios en este sitio» y recarga la página.",
   },
   it: {
-    title: "Gli annunci mantengono {brand} gratuito",
+    title: "Grazie agli annunci {brand} è gratuito",
     body: "Sembra che un ad blocker stia nascondendo i nostri annunci. Sono leggeri e mai invadenti: consentirli su questo sito mantiene l'app gratuita per tutti.",
     dismiss: "Ho capito",
     how: "Come consentire gli annunci",
@@ -156,7 +156,7 @@ const STRINGS: Record<string, AdblockStrings> = {
   },
   nl: {
     title: "Advertenties houden {brand} gratis",
-    body: "Het lijkt erop dat een adblocker onze advertenties verbergt. Ze zijn licht en zitten nooit in de weg – ze toestaan voor deze site houdt de app gratis voor iedereen.",
+    body: "Het lijkt erop dat een adblocker onze advertenties verbergt. Ze zijn licht en zitten nooit in de weg – als je ze op deze site toestaat, blijft de app gratis voor iedereen.",
     dismiss: "Begrepen",
     how: "Advertenties toestaan",
     howBody: "Klik op het icoon van je adblocker in de werkbalk, kies “Pauzeren” of “Advertenties op deze site toestaan” en herlaad de pagina.",

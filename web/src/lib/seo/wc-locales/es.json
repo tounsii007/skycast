@@ -613,7 +613,7 @@
     "metaTitle": "Heladas en Brasil — las noches más frías en directo",
     "metaDesc": "Clasificación de heladas en directo para Brasil: dónde cae más la mínima de esta noche, en los estados del sur y el cinturón cafetero, actualizada cada hora.",
     "leadCity": "La noche más fría de Brasil en este momento es en {city}, con una mínima de {value} °C. La helada aquí es tanto un suceso económico como meteorológico: el aire frío empujado desde la Patagonia tras un frente alcanza el cinturón cafetero de Paraná, São Paulo y Minas Gerais, y una geada fuerte ha movido más de una vez el precio mundial del café. {count} ciudades, actualizado cada hora.",
-    "leadEmpty": "Brasil es un país tropical con un problema de heladas: la meseta del sur está lo bastante alta, y lo bastante lejos del ecuador, para que un frente frío del sur meta el cinturón cafetero por debajo de cero. En cuanto llegan los datos, la clasificación ordena Curitiba, Porto Alegre, São Paulo, Belo Horizonte y más por la mínima nocturna."
+    "leadEmpty": "Brasil es un país tropical con un problema de heladas: la meseta del sur está lo bastante alta, y lo bastante lejos del ecuador, para que un frente frío del sur hunda bajo cero el cinturón cafetero. En cuanto llegan los datos, la clasificación ordena Curitiba, Porto Alegre, São Paulo, Belo Horizonte y más por la mínima nocturna."
   },
   "frost-france": {
     "title": "Heladas en Francia — Ranking en directo",

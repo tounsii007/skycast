@@ -3312,7 +3312,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
       q2: `Hoe vaak verandert {topic}?`,
       a2: `Elk uur in de verwachtingscyclus, maar het venster van zeven dagen maakt hem traag: één storm kan een stad meerdere dagen bovenaan houden, en de lijst wordt pas echt herschikt als het volgende systeem aankomt.`,
       q3: `Waar komt de sneeuwval achter {topic} vandaan?`,
-      a3: `Uit de verwachtingsmodellen via Open-Meteo, met MET Norway waar dat het gebied dekt – wat in de bergen telt, want sneeuwval hangt steil van de hoogte af, en een grof rooster legt een heel dal op één hoogte die het niet heeft.`,
+      a3: `Uit de verwachtingsmodellen via Open-Meteo, met MET Norway waar dat het gebied dekt – wat in de bergen telt, want sneeuwval hangt sterk af van de hoogte, en een grof rooster legt een heel dal op één hoogte die het niet heeft.`,
     },
     warmNight: {
       q1: `Wat meet de ranglijst van {topic}?`,
@@ -3376,7 +3376,7 @@ export const NEWS_FAQ_GENERATED: Partial<Record<string, Partial<Record<NewsMetri
       q2: `Hoe vaak verandert {topic}?`,
       a2: `Elk uur, en hij beweegt met de wind, niet met de temperatuur. Wordt een koude nacht windstil, dan kunnen de waarden van deze ranglijst tien graden stijgen zonder dat de thermometer zich verroert – precies daarom is de kale kouderanglijst een aparte pagina.`,
       q3: `Waar komt de gevoelstemperatuur achter {topic} vandaan?`,
-      a3: `Het is de gevoelstemperatuur die de verwachtingsmodellen berekenen uit temperatuur, wind en vocht, geleverd via Open-Meteo met MET Norway als terugval. De gevoelige invoer is de windsnelheid, en die hangt sterk van het terrein af – een hoge-resolutiemodel telt hier dus.`,
+      a3: `Het is de gevoelstemperatuur die de verwachtingsmodellen berekenen uit temperatuur, wind en vocht, geleverd via Open-Meteo met MET Norway als terugval. De gevoelige invoer is de windsnelheid, en die hangt sterk van het terrein af – een hogeresolutiemodel telt hier dus.`,
     },
     frost: {
       q1: `Wat meet de ranglijst van {topic}?`,

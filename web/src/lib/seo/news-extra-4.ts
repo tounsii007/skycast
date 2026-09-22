@@ -61,8 +61,8 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.explainBody": "La lluvia se mide en milímetros — la altura que alcanzaría el agua sobre un suelo llano — y un chaparrón breve de 10 mm o más puede saturar rápido los desagües y convertir las calles en arroyos. Este ranking se basa en el pronóstico inmediato a corto plazo, por lo que capta el aguacero de ahora en lugar de un total diario. Cuando la lluvia es intensa, calcula más tiempo para desplazarte, evita vados y pasos subterráneos y mantente lejos de los arroyos que crecen deprisa.",
   },
   it: {
-    "news.rain.metaTitle": "Pioggia intensa in Europa — Monitoraggio in diretta",
-    "news.rain.metaDesc": "La pioggia intensa in Europa sotto osservazione: dove piove più forte in questo momento, in diretta e aggiornato ogni ora.",
+    "news.rain.metaTitle": "Pioggia intensa in Europa — monitoraggio in diretta",
+    "news.rain.metaDesc": "La pioggia intensa in Europa sotto osservazione: dove piove più forte in questo momento, in diretta e aggiornata ogni ora.",
     "news.rain.label": "Pioggia intensa in Europa",
     "news.rain.lead": "La pioggia più intensa d'Europa in questo momento cade a {city}, con {value} mm nella finestra di nowcast. Ecco la classifica della pioggia in diretta su {count} città europee, aggiornata ogni ora.",
     "news.rain.explainTitle": "Come si misura la pioggia intensa",
@@ -125,8 +125,8 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.explainBody": "Srážky se měří v milimetrech – jde o výšku, které by voda dosáhla na rovné ploše – a krátký příval 10 mm i více dokáže rychle zahltit kanalizaci a proměnit silnice v potoky. Tento žebříček čte krátkodobý nowcast, takže zachycuje liják, který se děje teď, ne denní úhrn. Při vydatném dešti počítejte s delší cestou, vyhýbejte se brodům a podjezdům a držte se dál od rychle stoupajících toků.",
   },
   sk: {
-    "news.rain.metaTitle": "Prívalový dážď v Európe – živý tracker",
-    "news.rain.metaDesc": "Prívalový dážď v Európe pod drobnohľadom: kde práve najviac leje, naživo a aktualizované každú hodinu.",
+    "news.rain.metaTitle": "Prívalový dážď v Európe – sledovanie naživo",
+    "news.rain.metaDesc": "Prívalový dážď v Európe pod drobnohľadom: kde práve najviac leje, naživo a s aktualizáciou každú hodinu.",
     "news.rain.label": "Prívalový dážď v Európe",
     "news.rain.lead": "Najsilnejší dážď v Európe práve teraz padá v meste {city} – {value} mm v okne nowcastu. Tu je živý rebríček zrážok naprieč {count} európskymi mestami, aktualizovaný každú hodinu.",
     "news.rain.explainTitle": "Ako sa meria prívalový dážď",

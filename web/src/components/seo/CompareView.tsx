@@ -83,7 +83,7 @@ const SUGGEST_LABELS: Record<string, { country: string }> = {
   de: { country: "Weitere Städte in {country}" },
   fr: { country: "Plus de villes en {country}" },
   es: { country: "Más ciudades en {country}" },
-  it: { country: "Altre città in {country}" },
+  it: { country: "{country}: altre città" },
   pt: { country: "Mais cidades em {country}" },
   nl: { country: "Meer steden in {country}" },
   pl: { country: "Więcej miast – {country}" },

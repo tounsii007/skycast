@@ -383,7 +383,7 @@ export const SURFSPOT_BLURBS_C1: Partial<Record<PageLang, Record<string, string>
     "Nicaragua hollow beachbreak": `Beachbreak cavo nicaraguense`,
     "Rincón big-wave reef": `Reef da onde grandi di Rincón`,
     "Cabarete reef peaks": `Reef peaks di Cabarete`,
-    "São Paulo powerful beachbreak": `Beachbreak potente di São Paulo`,
+    "São Paulo powerful beachbreak": `Beachbreak potente di San Paolo`,
     "Ubatuba beachbreak": `Beachbreak di Ubatuba`,
     "Taghazout reef point": `Reef point di Taghazout`,
     "Angolan left point": `Point sinistra angolano`,
