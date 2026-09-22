@@ -252,6 +252,8 @@ const VIEW_KEY_PATH: Record<string, string> = {
   compare: "/weather-compare",
   cities: "/weather-cities",
   "air-history": "/air-quality-history",
+  airport: "/airport-weather",
+  outdoor: "/outdoor-weather",
 };
 
 /**

@@ -1,3 +1,4 @@
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import type { Metadata } from "next";
 import { clampTitle } from "@/lib/seo/title-clamp";
 import Link from "next/link";
@@ -130,8 +131,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
         <SetPagePlace name={`${label} (${a.iata})`} countryCode={a.countryCode} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{s("h1", { airport: label, iata: a.iata })}</h1>
-        <p className="mt-3 text-sm text-ink-dim">{s("fallbackBody")}</p>
+        <ViewTitle view="airport" title={s("h1", { airport: label, iata: a.iata })} summary={s("fallbackBody")} />
       </div>
     );
   }

@@ -3,6 +3,7 @@
 // and direction at 10/80/120/180 m. Wind grows with height (boundary-layer shear), which is why
 // turbines are tall — so a vertical wind profile plus a generic onshore turbine power curve turns
 // the raw wind into a capacity-factor estimate for a modern turbine. All copy localized.
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -74,8 +75,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
   if (!data || !hasWindEnergyData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p("h1", { city: cityLabel, country })}</h1>
-        <p className="mt-3 text-sm text-ink-dim">{p("unavailable")}</p>
+        <ViewTitle view="windenergy" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} />
       </div>
     );
   }

@@ -3,6 +3,7 @@
 // moisture at several depths), reference evapotranspiration (ET0 FAO) and precipitation: the root-
 // zone state right now, the 7-day water balance (rain minus crop demand), a rough spray/irrigation
 // window and a frost watch — the numbers a grower plans around. All copy localized via `ps`.
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -68,8 +69,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
   if (!data || !hasFarmingData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p("h1", { city: cityLabel, country })}</h1>
-        <p className="mt-3 text-sm text-ink-dim">{p("unavailable")}</p>
+        <ViewTitle view="farming" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} />
       </div>
     );
   }

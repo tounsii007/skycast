@@ -1,8 +1,9 @@
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUp, CalendarCheck, Droplets, Sparkles, Sun, Thermometer, Umbrella } from "lucide-react";
+import { ArrowUp, Droplets, Sparkles, Sun, Thermometer, Umbrella } from "lucide-react";
 import { resolvePlaceLoose, resolveCityDb, looseCitySlug, topCitiesOf, type ResolvedPlace } from "@/lib/db/seo";
 import { countryName, countrySlug } from "@/lib/seo/place-format";
 import { countryCcFromSlug } from "@/lib/seo/country-slug";
@@ -198,14 +199,7 @@ export async function BestTimeView({ segments, lang }: { segments: string[]; lan
       ]} />
       {/* Heading FIRST in the DOM, decorative icon after it — order-* keeps the row looking
           identical. Why it matters: seo/heading-icon-order.guard.test.ts. */}
-      <header className="animate-rise flex items-start gap-3.5 sm:gap-4">
-        <div className="order-2 min-w-0">
-          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{t("h1", { name: p.name })}</h1>
-        </div>
-        <span aria-hidden="true" className="order-1 grid size-12 shrink-0 place-items-center rounded-2xl sm:size-14" style={{ background: tint(ACCENTS.good, 11), color: ACCENTS.good, boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.good, 25)}` }}>
-          <CalendarCheck className="size-6 sm:size-7" aria-hidden="true" />
-        </span>
-      </header>
+      <ViewTitle view="best-time" speakable className="animate-rise" title={t("h1", { name: p.name })} />
       <Suspense fallback={<BestTimeSkeleton />}>
         <BestTimeBody p={p} lang={lang} />
       </Suspense>
@@ -445,7 +439,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
           <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 left-1/4 size-40 rounded-full opacity-[0.08] blur-3xl" style={{ background: ACCENTS.teal }} />
           <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em]" style={{ color: ACCENTS.good }}>
+              <div className="flex items-center gap-1.5 text-sm font-semibold" style={{ color: ACCENTS.good }}>
                 <Sparkles className="size-3.5" aria-hidden="true" /> {t("bestWindow")}
               </div>
               <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -465,7 +459,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
               <span aria-hidden="true" className="hidden h-24 w-px bg-gradient-to-b from-transparent via-white/12 to-transparent sm:block" />
               <div className="text-center">
                 <ComfortGauge value={bestScore} color={ACCENTS.good} />
-                <div className="-mt-0.5 inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-dim">{t("comfort")}<InfoTip label={t("comfortTip")} /></div>
+                <div className="-mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-ink-dim">{t("comfort")}<InfoTip label={t("comfortTip")} /></div>
               </div>
             </div>
           </div>

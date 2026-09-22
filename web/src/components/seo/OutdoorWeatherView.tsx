@@ -1,3 +1,4 @@
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import type { Metadata } from "next";
 import { retireMetadata } from "@/lib/seo/retired-views";
 import Link from "next/link";
@@ -117,8 +118,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
         <SetPagePlace name={city.name} countryCode={city.countryCode} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
         {crumb}
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p("outdoor.h1Fallback", { city: cityLabel, country })}</h1>
-        <p className="mt-3 text-sm text-ink-dim">{p("outdoor.unavailable")}</p>
+        <ViewTitle view="outdoor" className="mt-3" title={p("outdoor.h1Fallback", { city: cityLabel, country })} summary={p("outdoor.unavailable")} />
       </div>
     );
   }
@@ -198,9 +198,8 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       {crumb}
 
-      <header className="animate-rise">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p("outdoor.h1", { city: cityLabel, country })}</h1>
-        <p className="mt-2 text-sm text-ink-soft">{summary}</p>
+      {/* Derselbe Kopf wie jede Ansicht (ViewTitle: Menue-Symbol + h1), 22.09.2026. */}
+      <ViewTitle view="outdoor" className="animate-rise" title={p("outdoor.h1", { city: cityLabel, country })} summary={summary}>
         {/* Evergreen per-place paragraph — the daylight window, which bounds an outdoor plan
             before any forecast does and is the same every year. This was the thinnest page
             measured on the site (491 words) and carried no place-specific prose at all. */}
@@ -216,7 +215,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
             <span className="block text-xs" style={{ color: top.color }}>{top.bandLabel}</span>
           </span>
         </div>
-      </header>
+      </ViewTitle>
 
       <OutdoorBoard items={items} bestDayLabel={p("outdoor.bestDay")} />
 

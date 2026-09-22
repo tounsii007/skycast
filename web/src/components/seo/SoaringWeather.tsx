@@ -3,6 +3,7 @@
 // forecast fields that matter to a free-flying pilot: the convective boundary-layer height (the
 // "thermal top" a thermal can climb to), instability (CAPE, lifted index), the day's best thermal
 // window, and wind at the 10 m / 925 hPa / 850 hPa flight levels. All copy localized.
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -65,8 +66,7 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
   if (!data || !hasSoaringData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p("h1", { city: cityLabel, country })}</h1>
-        <p className="mt-3 text-sm text-ink-dim">{p("unavailable")}</p>
+        <ViewTitle view="soaring" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} />
       </div>
     );
   }

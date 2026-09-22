@@ -3,6 +3,7 @@
 // (getAirHistoryCached) into: a headline verdict, WHO/EU comparison, cleanest/worst months, a
 // year-by-year series + PM2.5 trend curve, the diurnal cycle, a daily air-quality calendar and a
 // nearby-city comparison. Copy localises via aht(); the AQI band colours reuse the shared ramps.
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -89,8 +90,7 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
   if (!h || !hasAirHistoryData(h)) {
     return (
       <div dir={dir} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{aht(lang, "h1", { city: cityLabel, country })}</h1>
-        <p className="mt-3 text-sm text-ink-dim">{aht(lang, "unavailable")}</p>
+        <ViewTitle view="air-history" title={aht(lang, "h1", { city: cityLabel, country })} summary={aht(lang, "unavailable")} />
         <div className="mt-4 flex flex-wrap gap-2">
           {airHref && secondaryIndexable && (
             <Link href={airHref} className="chip">{aht(lang, "moreForAir")}</Link>

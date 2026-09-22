@@ -134,6 +134,7 @@ describe("SolarWeather page (SSR)", () => {
     const el = await SolarWeather({ city, lang: "en", slug: ["germany", "berlin"] });
     const html = renderToStaticMarkup(el);
     expect(html).toContain("temporarily unavailable");
-    expect(html).not.toContain("<svg");
+    // No chart: the only <svg> allowed is the view's own menu tile in the shared page header.
+    expect(html.replace(/<header[\s\S]*?<\/header>/, "")).not.toContain("<svg");
   });
 });

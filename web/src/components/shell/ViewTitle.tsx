@@ -28,6 +28,7 @@ export function ViewTitle({
   summary,
   className,
   children,
+  speakable = false,
 }: {
   /** `view`-Schluessel ("heatstress") oder Pfad ("/de/hourly-weather") — waehlt das Symbol. */
   view?: string;
@@ -36,6 +37,8 @@ export function ViewTitle({
   className?: string;
   /** Weitere Absaetze unter der Beschreibung (eigene <p>), in derselben Spalte wie der Titel. */
   children?: ReactNode;
+  /** `data-speakable` auf h1 und Beschreibung (schema.org SpeakableSpecification). */
+  speakable?: boolean;
 }) {
   const vi = view ? viewIconFor(view) : null;
   return (
@@ -56,10 +59,10 @@ export function ViewTitle({
             Zeilen zu bauen: "Wetterwarnun-/gen Deutschland" (gemessen 22.09.2026, 390 px). Mit
             der Grenze bricht der Titel am Wortende; "Niederschlags-/wahrscheinlichkeit" darf
             weiterhin getrennt werden. */}
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words [hyphenate-limit-chars:12_6_6] sm:text-3xl">
+        <h1 data-speakable={speakable || undefined} className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words [hyphenate-limit-chars:12_6_6] sm:text-3xl">
           {title}
         </h1>
-        {summary && <p className="mt-1.5 max-w-[75ch] text-sm leading-relaxed text-ink-soft text-pretty">{summary}</p>}
+        {summary && <p data-speakable={speakable || undefined} className="mt-1.5 max-w-[75ch] text-sm leading-relaxed text-ink-soft text-pretty">{summary}</p>}
         {children}
       </div>
       {/* Die Kachel steht auf der Hoehe der ERSTEN Titelzeile (32 px Zeilenhoehe am Telefon,

@@ -3,6 +3,7 @@
 // ensemble members measures how much the models agree, i.e. how reliable the forecast is. Shows a
 // temperature uncertainty cone (median high with the p10–p90 band), rain probability from member
 // agreement, and a per-day confidence table. All copy localized.
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -63,8 +64,7 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
   if (!data || !hasEnsembleData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p("h1", { city: cityLabel, country })}</h1>
-        <p className="mt-3 text-sm text-ink-dim">{p("unavailable")}</p>
+        <ViewTitle view="confidence" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} />
       </div>
     );
   }

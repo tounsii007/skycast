@@ -4,6 +4,7 @@
 // sea-surface temperature, plus a 5-day wave outlook and a coarse surf-quality read. All copy is
 // localized through ps(). The marine grid is coastal-only, so inland points fall back to a
 // friendly "coastal view" notice rather than an empty page.
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath, countrySlug } from "@/lib/seo/place-format";
@@ -71,8 +72,7 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
   if (!data || !hasSurfData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p("h1", { city: cityLabel, country })}</h1>
-        <p className="mt-3 text-sm text-ink-dim">{p("unavailable", { city: cityName })}</p>
+        <ViewTitle view="surf" title={p("h1", { city: cityLabel, country })} summary={p("unavailable", { city: cityName })} />
         {/* The copy tells the visitor to "try a coastal town nearby" — so offer them. Without
             these the empty state named an action it did not provide, and the only way on was
             back to the plain forecast. Curated breaks, nearest first. */}

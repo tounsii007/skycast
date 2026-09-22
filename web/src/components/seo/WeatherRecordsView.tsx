@@ -1,3 +1,4 @@
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import type { Metadata } from "next";
 import { cache } from "react";
 import Link from "next/link";
@@ -182,10 +183,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       {breadcrumb}
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p("records.h1", { country })}</h1>
-        <p className="mt-2 text-sm text-ink-soft">{summary}</p>
-      </header>
+      <ViewTitle view="records" title={p("records.h1", { country })} summary={summary} />
 
       <section className="grid grid-cols-2 gap-2.5 sm:grid-cols-4" aria-label={p("records.crumb")}>
         {extremes.map((e, i) => (

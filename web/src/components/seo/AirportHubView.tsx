@@ -1,3 +1,4 @@
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL } from "@/lib/site";
@@ -185,10 +186,8 @@ export function AirportHubView({ lang }: { lang: PageLang }) {
         <span className="text-ink-soft">{title}</span>
       </nav>
 
-      <header className="space-y-2">
-        <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{title}</h1>
-        <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{description}</p>
-      </header>
+      {/* Derselbe Kopf wie jede Ansicht (ViewTitle: Menue-Symbol + h1), 22.09.2026. */}
+      <ViewTitle view="airport" speakable title={title} summary={description} />
 
       {/* Die Live-Reihe — SSR, also im gecrawlten HTML, und unabhängig vom Standort. */}
       <AirportHubBoard lang={lang} prefix={prefix} heading={co("popularTitle")} />
@@ -302,10 +301,8 @@ export function AirportCountryView({ lang, cc }: { lang: PageLang; cc: string })
         <span className="text-ink-soft">{country}</span>
       </nav>
 
-      <header className="space-y-2">
-        <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{title}</h1>
-        <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{description}</p>
-      </header>
+      {/* Derselbe Kopf wie jede Ansicht (ViewTitle: Menue-Symbol + h1), 22.09.2026. */}
+      <ViewTitle view="airport" speakable title={title} summary={description} />
 
       {/* SuggestRow: the bare `suggest-row` showed three of a country's airports (the United
           States holds ~1,800) and nothing to open the rest. */}

@@ -1,3 +1,4 @@
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
@@ -104,10 +105,8 @@ export function OutdoorHubView({ lang }: { lang: PageLang }) {
         <span className="text-ink-soft">{crumb}</span>
       </nav>
 
-      <header className="space-y-2">
-        <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{title}</h1>
-        <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{description}</p>
-      </header>
+      {/* Derselbe Kopf wie jede Ansicht (ViewTitle: Menue-Symbol + h1), 22.09.2026. */}
+      <ViewTitle view="outdoor" speakable title={title} summary={description} />
 
       <ul className="grid gap-4 sm:grid-cols-2">
         {ACTIVITIES.map((a) => {

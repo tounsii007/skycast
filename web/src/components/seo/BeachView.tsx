@@ -1,3 +1,4 @@
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -122,8 +123,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
     return (
       <div dir={dir} className="pb-6">
         <SetPagePlace name={name} countryCode={r.countryCode} />
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{t("h1", { name })}</h1>
-        <p className="mt-3 text-sm text-ink-dim">{t("unavailableBody")}</p>
+        <ViewTitle view="beach" title={t("h1", { name })} summary={t("unavailableBody")} />
       </div>
     );
   }

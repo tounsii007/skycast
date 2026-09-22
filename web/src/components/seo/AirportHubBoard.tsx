@@ -10,7 +10,6 @@
 // standortabhängige Block steht darunter (AirportHubNearby) und ist deshalb ein Client — er
 // baut seine Kacheln aber aus derselben Funktion (seo/airport-tiles.ts) und zeichnet sie mit
 // derselben Komponente, damit der Hub einen Platz nicht zweimal verschieden bewertet.
-import { Plane } from "lucide-react";
 import { featuredAirports } from "@/lib/seo/airport-hub-featured";
 import { airportTiles } from "@/lib/seo/airport-tiles";
 import { apStr } from "@/lib/seo/airport-locales";
@@ -27,10 +26,8 @@ export async function AirportHubBoard({ lang, prefix, heading }: { lang: PageLan
 
   return (
     <section className="rounded-3xl glass p-5" aria-label={heading}>
-      <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
-        <Plane className="size-4 text-accent" aria-hidden="true" />
-        {heading}
-      </h2>
+      {/* Ohne Symbol vor der Ueberschrift, wie jede Karte auf Uebersicht und Wetterseite (22.09.2026). */}
+      <h2 className="text-sm font-semibold text-ink">{heading}</h2>
       <AirportTileGrid tiles={tiles} />
       <p className="mt-3 text-xs text-ink-dim">{apStr(lang, "estimateNote")}</p>
     </section>

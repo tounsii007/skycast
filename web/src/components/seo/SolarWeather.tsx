@@ -4,6 +4,7 @@
 // expected yield per kWp, the cloud-caused loss, the best self-consumption window, an hourly
 // output curve, a 7-day outlook and — where satellites reach — an observed-vs-forecast nowcast.
 // All numbers come from the pure analyzeSolar() so they stay testable and consistent.
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -99,8 +100,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
   if (!data || !hasSolarData(data)) {
   return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{ps(lang, "solar.h1", { city: cityLabel, country })}</h1>
-        <p className="mt-3 text-sm text-ink-dim">{ps(lang, "solar.unavailable")}</p>
+        <ViewTitle view="solar" title={ps(lang, "solar.h1", { city: cityLabel, country })} summary={ps(lang, "solar.unavailable")} />
       </div>
     );
   }

@@ -1,6 +1,7 @@
 // Locale-aware air-quality page body — rendered by both /air-quality/<…> (en) and
 // /<lang>/air-quality/<…>. Server component, ISR. AQI band labels localize via
 // aqiBand(aqi, lang); the rest via the ps() secondary-page strings.
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
@@ -69,8 +70,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
   if (!ext || !hasAirQualityData(ext)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{ps(lang, "aqi.h1", { city: cityLabel, country })}</h1>
-        <p className="mt-3 text-sm text-ink-dim">{ps(lang, "aqi.unavailable")}</p>
+        <ViewTitle view="air-quality" title={ps(lang, "aqi.h1", { city: cityLabel, country })} summary={ps(lang, "aqi.unavailable")} />
       </div>
     );
   }

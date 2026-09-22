@@ -5,6 +5,7 @@
 // mountain, plus the precise activity SCORES (hiking, climbing, trail-running, ski, powder,
 // photography, stargazing) each with a best window, a hazard index, an altitude profile, a
 // multi-day outlook and sun/moon astronomy. All copy localised via ps("…","summit.*").
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
@@ -74,8 +75,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   if (!data || !hasSummitData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p("h1", { mountain: displayName })}</h1>
-        <p className="mt-3 text-sm text-ink-dim">{p("unavailable")}</p>
+        <ViewTitle view="summit" title={p("h1", { mountain: displayName })} summary={p("unavailable")} />
       </div>
     );
   }

@@ -2,6 +2,7 @@
 // Server component, ISR. Built on the Open-Meteo UV fields: the UV index now + clear-sky reference,
 // today's hourly UV curve, the daily maximum for the week, and the WHO UV bands + sun-protection
 // window. Uses the shared modern theme (UV violet→orange hero + colour-graded UV gauge).
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
@@ -71,8 +72,7 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
   if (!data || !hasUvData(data)) {
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p("h1", { city: cityLabel, country })}</h1>
-        <p className="mt-3 text-sm text-ink-dim">{p("unavailable")}</p>
+        <ViewTitle view="uv" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} />
       </div>
     );
   }

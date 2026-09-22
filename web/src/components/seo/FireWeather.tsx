@@ -3,6 +3,7 @@
 // 0–100 danger score from heat, low humidity, wind and antecedent dryness (days since rain) and
 // shows the driving ingredients + a 7-day outlook. Explicitly model guidance, NOT an official fire
 // warning. Design exemplar for the modern view theme (ember gradient hero + coloured danger bar).
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
@@ -70,8 +71,7 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
   if (!data || !hasFireData(data)) {
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p("h1", { city: cityLabel, country })}</h1>
-        <p className="mt-3 text-sm text-ink-dim">{p("unavailable")}</p>
+        <ViewTitle view="fire" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} />
       </div>
     );
   }

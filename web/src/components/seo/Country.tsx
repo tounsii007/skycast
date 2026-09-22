@@ -1,6 +1,7 @@
 // Locale-aware country hub — rendered by /country/<slug> (en) and
 // /<lang>/country/<slug>. A navigational hub (city list + localized lead), so it
 // needs no live fetch. Server component.
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import Link from "next/link";
 import { countryName, countrySlug, cityPath } from "@/lib/seo/place-format";
 import { topCitiesOf, regionsOf } from "@/lib/db/seo";
@@ -75,10 +76,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
         <span className="text-ink-soft">{country}</span>
       </nav>
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{ps(lang, "country.h1", { country })}</h1>
-        <p className="mt-2 text-sm text-ink-soft">{ps(lang, "country.metaDesc", { country })}</p>
-      </header>
+      <ViewTitle view="countries" title={ps(lang, "country.h1", { country })} summary={ps(lang, "country.metaDesc", { country })} />
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "country.explore", { country })}</h2>

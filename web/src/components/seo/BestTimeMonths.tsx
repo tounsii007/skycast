@@ -109,7 +109,7 @@ export function MonthStrip({ rows, labels, lang }: { rows: MonthRow[]; labels: M
               }}
             >
               {r.best && <Sparkles className="absolute end-1 top-1 hidden size-2.5 sm:block" style={{ color: r.bandColor }} aria-hidden="true" />}
-              <span className="max-w-full truncate text-[10px] font-semibold uppercase tracking-wide text-ink-soft">{r.short}</span>
+              <span className="max-w-full truncate text-[11px] font-semibold text-ink-soft">{r.short}</span>
               <span className="mt-0.5 text-[15px] font-bold leading-none tnum" style={nn(top) ? hotStyle(top) : undefined}>
                 {nn(top) ? `${f.int(top)}°` : "—"}
               </span>
@@ -206,12 +206,12 @@ export function MonthTable({ rows, labels, lang }: { rows: MonthRow[]; labels: M
   // Wraps with hyphens instead of truncating: at xl the columns are narrow and the header read
   // "NIEDERSCH…", "SONNENSCHE…" (15.09.2026). The row is items-end, so a two-line header sits on
   // the same baseline as its one-line neighbours.
-  const head = "text-end text-[10px] font-semibold uppercase leading-tight tracking-wide text-ink-dim hyphens-auto [overflow-wrap:break-word]";
+  const head = "text-end text-[11px] font-medium leading-tight text-ink-dim hyphens-auto [overflow-wrap:break-word]";
   return (
     <div className="mt-5">
       <div className={`hidden items-end gap-x-3 px-3 pb-2 xl:grid ${grid}`} aria-hidden="true">
         <span />
-        <span className="flex justify-between text-[10px] font-semibold uppercase tracking-wider text-ink-dim">
+        <span className="flex justify-between text-[11px] font-medium text-ink-dim">
           <span>{labels.low}</span>
           <span>{labels.high}</span>
         </span>
