@@ -174,7 +174,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
   nl: {
     hourly: "Weer per uur – de komende 48 uur in beeld",
     copilot: "AI-weercopiloot – stel je vraag over het weer",
-    pro: "Profweer – zon, landbouw en scheepvaart",
+    pro: "Pro-weer – zon, landbouw en scheepvaart",
     severe: "Noodweer en waarschuwingen – live stormalarm",
     flight: "Luchtvaartweer – METAR, TAF en vliegcategorie",
   },

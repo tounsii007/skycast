@@ -54,7 +54,7 @@ export const I18N_GAPFILL_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "nl": {
     "hydro.officialInEffect": "Officiële waarschuwingen van kracht voor {city}",
-    "hydro.officialParamount": "Deze officiële waarschuwingen hebben voorrang boven de modelrichtlijnen hieronder.",
+    "hydro.officialParamount": "Deze officiële waarschuwingen hebben voorrang op de modelindicaties hieronder.",
     "hydro.officialSource": "Bron: {source}",
     "hydro.filterHydro": "Overstroming en regen",
     "hydro.filterAll": "Alle",

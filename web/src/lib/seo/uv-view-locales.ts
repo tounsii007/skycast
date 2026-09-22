@@ -103,7 +103,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
   },
   "pt": {
     "intro": {
-      "lead": "O índice UV indica a intensidade da radiação ultravioleta do sol — a parte que queima a pele e os olhos — numa escala em que 3 ou mais já exige proteção e 8 ou mais é intenso. Esta vista lê o índice UV atual, a referência com céu limpo, o pico de hoje e quando ocorre, as horas em que deve proteger a pele e os máximos diários da semana seguinte, tudo na escala de cor da OMS. Tudo a partir do Open-Meteo, em todo o mundo. Três coisas a verificar:",
+      "lead": "O índice UV indica a intensidade da radiação ultravioleta do sol — a parte que queima a pele e os olhos — numa escala em que 3 ou mais já exige proteção e 8 ou mais é intenso. Esta vista lê o índice UV atual, a referência com céu limpo, o pico de hoje e quando ocorre, as horas em que deve proteger a pele e os máximos diários dos próximos sete dias, tudo na escala de cor da OMS. Tudo a partir do Open-Meteo, em todo o mundo. Três coisas a verificar:",
       "groups": [
         {
           "label": "UV atual e categoria",
@@ -115,7 +115,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
         },
         {
           "label": "Previsão a 7 dias",
-          "text": "O UV máximo diário da semana seguinte na escala de cor, para planear facilmente uma sequência de dias de sol intenso."
+          "text": "O UV máximo diário dos próximos sete dias na escala de cor, para planear facilmente uma sequência de dias de sol intenso."
         }
       ]
     },
@@ -136,7 +136,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
   },
   "nl": {
     "intro": {
-      "lead": "De UV-index geeft aan hoe sterk de ultraviolette straling van de zon is – het deel dat huid en ogen verbrandt – op een schaal waarop 3 en hoger al bescherming vraagt en 8 en hoger intens is. Deze weergave leest de UV-index nu, de referentie bij heldere hemel, de piek van vandaag en wanneer die valt, de uren waarop je je huid moet beschermen, en de dagmaxima van de komende week, alles op de WHO-kleurschaal. Alles van Open-Meteo, wereldwijd. Drie dingen om te checken:",
+      "lead": "De UV-index geeft aan hoe sterk de ultraviolette straling van de zon is – het deel dat huid en ogen verbrandt – op een schaal waarop 3 en hoger al bescherming vraagt en 8 en hoger intens is. Deze weergave toont de UV-index nu, de referentie bij heldere hemel, de piek van vandaag en wanneer die valt, de uren waarop je je huid moet beschermen, en de dagmaxima van de komende week, alles op de WHO-kleurschaal. Alles van Open-Meteo, wereldwijd. Drie punten om op te letten:",
       "groups": [
         {
           "label": "UV nu en categorie",
@@ -155,7 +155,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Bij welke UV-index heb ik zonbescherming nodig?",
-        "a": "Vanaf UV 3 (matig) adviseert WHO bescherming: schaduw rond het middaguur, zonnebrandcrème, een hoed en een zonnebril. Bij 6–7 (hoog) en zeker bij 8+ (zeer hoog tot extreem) kan onbeschermde huid snel verbranden, dus beperk de middagzon. De pagina markeert het beschermingsvenster – de uren waarop de UV vandaag 3 of hoger is."
+        "a": "Vanaf UV 3 (matig) adviseert de WHO bescherming: schaduw rond het middaguur, zonnebrandcrème, een hoed en een zonnebril. Bij 6–7 (hoog) en zeker bij 8+ (zeer hoog tot extreem) kan onbeschermde huid snel verbranden, dus beperk de middagzon. De pagina markeert het beschermingsvenster – de uren waarop de UV vandaag 3 of hoger is."
       },
       {
         "q": "Waarom is de UV-index hoog terwijl het koel aanvoelt?",

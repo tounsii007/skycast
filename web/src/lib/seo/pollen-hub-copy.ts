@@ -100,19 +100,19 @@ export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> 
       "Le date si spostano con l'annata: un febbraio mite anticipa ontano e betulla di due settimane, una primavera fredda trattiene le graminacee. Per questo il calendario è la cornice e la previsione in tempo reale di ogni città è la risposta per oggi.",
   },
   pt: {
-    sentActive: "Em {city} há hoje {active} de {total} alergénios monitorizados no ar.",
+    sentActive: "{city}: há hoje no ar {active} de {total} alergénios monitorizados.",
     sentWorst: "A maior carga — {type}: {value} grãos/m³, nível {level}.",
     sentWorstNone: "Nenhum deles está acima do limiar de carga baixa neste momento.",
     sentRain: "A partir das {t} a chuva lava o pólen do ar.",
     sentPeak: "As horas de maior carga são {range}.",
     sentOutlook: "De {from} a {to} a previsão mantém-se no nível {level} para {type}.",
-    nowTitle: "O pólen agora onde estás",
+    nowTitle: "O pólen agora na sua zona",
     allValues: "Todos os valores de pólen de {city}",
     seasonTitle: "Calendário da época polínica",
     seasonLead:
       "Cada alergénio tem as suas semanas no ano. Os meses abaixo são a média europeia dos seis alergénios que estas páginas medem: o norte da Europa está duas a três semanas atrasado em relação ao Mediterrâneo e cada 200 metros de altitude acrescentam cerca de mais uma semana.",
     seasonNote:
-      "As datas deslocam-se com o ano: um fevereiro ameno adianta amieiro e bétula em quinze dias, uma primavera fria atrasa as gramíneas. Por isso o calendário é o enquadramento e a previsão em direto de cada cidade é a resposta para hoje.",
+      "As datas deslocam-se com o ano: um fevereiro ameno adianta o amieiro e a bétula em quinze dias, uma primavera fria atrasa as gramíneas. Por isso o calendário é o enquadramento e a previsão em direto de cada cidade é a resposta para hoje.",
   },
   nl: {
     sentActive: "In {city}: vandaag {active} van de {total} gevolgde allergenen in de lucht.",

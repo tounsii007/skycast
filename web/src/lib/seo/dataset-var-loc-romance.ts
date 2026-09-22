@@ -387,7 +387,7 @@ export const DS_VAR_ROMANCE: Record<string, DsVarTable> = {
     "European Air Quality Index (EAQI)": "Índice europeu de qualidade do ar (EAQI)",
     "Extreme-heat days (≥35 °C)": "Dias de calor extremo (≥35 °C)",
     "Fire-danger score (0–100)": "Índice de perigo de incêndio (0–100)",
-    "Fire-weather days": "Dias com meteorologia de incêndio",
+    "Fire-weather days": "Dias de risco de incêndio",
     "Flood return levels (2/5/20-year)": "Níveis de retorno de cheia (2/5/20 anos)",
     "Freezing-level height (m)": "Altitude da isotérmica zero (m)",
     "Frost days": "Dias de geada",

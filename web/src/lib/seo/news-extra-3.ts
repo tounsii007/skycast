@@ -10,7 +10,7 @@ export const NEWS_EXTRA_3_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.pollen.label": "Pollen in Duitsland",
     "news.pollen.lead": "De hoogste pollenbelasting in Duitsland is op dit moment in {city}, met {value} pollen/m³. Dit is de live-pollenranglijst van {count} Duitse steden, elk uur bijgewerkt.",
     "news.pollen.explainTitle": "De pollenwaarde goed lezen",
-    "news.pollen.explainBody": "De pollenwaarde is het aantal pollenkorrels in een kubieke meter lucht en bundelt de belangrijkste prikkelaars van het seizoen – grassen, berk, els, bijvoet en meer. Zelfs een matige waarde kan bij hooikoorts al niezen, jeukende ogen en een loopneus veroorzaken, en de waarden pieken meestal op warme, droge, winderige ochtenden. Regen wast de lucht kortstondig schoon, dus check de ranglijst voordat je iets buiten plant en houd de ramen dicht als de waarde hoog is.",
+    "news.pollen.explainBody": "De pollenwaarde is het aantal pollenkorrels in een kubieke meter lucht en bundelt de belangrijkste boosdoeners van het seizoen – grassen, berk, els, bijvoet en meer. Zelfs een matige waarde kan bij hooikoorts al niezen, jeukende ogen en een loopneus veroorzaken, en de waarden pieken meestal op warme, droge, winderige ochtenden. Regen wast de lucht kortstondig schoon, dus check de ranglijst voordat je iets buiten plant en houd de ramen dicht als de waarde hoog is.",
   },
   sv: {
     "news.pollen.metaTitle": "Pollen i Tyskland – live-allergiranking",
@@ -74,7 +74,7 @@ export const NEWS_EXTRA_3_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.pollen.label": "Pólen na Alemanha",
     "news.pollen.lead": "{city} regista neste momento a maior carga de pólen da Alemanha, com {value} grãos/m³. Este é o ranking de pólen ao vivo em {count} cidades alemãs, atualizado a cada hora.",
     "news.pollen.explainTitle": "Como ler a contagem de pólen",
-    "news.pollen.explainBody": "A contagem de pólen indica o número de grãos de pólen por metro cúbico de ar e reúne os principais desencadeadores da estação — gramíneas, bétula, amieiro, artemísia e outros. Mesmo um valor moderado pode provocar espirros, comichão nos olhos e nariz a pingar em quem tem febre dos fenos, e os níveis costumam atingir o pico nas manhãs quentes, secas e com vento. A chuva limpa o ar por pouco tempo, por isso consulte o ranking antes de planear atividades ao ar livre e mantenha as janelas fechadas quando estiver alto.",
+    "news.pollen.explainBody": "A contagem de pólen indica o número de grãos de pólen por metro cúbico de ar e reúne os principais alergénios da estação — gramíneas, bétula, amieiro, artemísia e outros. Mesmo um valor moderado pode provocar espirros, comichão nos olhos e nariz a pingar em quem tem febre dos fenos, e os níveis costumam atingir o pico nas manhãs quentes, secas e com vento. A chuva limpa o ar por pouco tempo, por isso consulte o ranking antes de planear atividades ao ar livre e mantenha as janelas fechadas quando estiver alto.",
   },
   ro: {
     "news.pollen.metaTitle": "Polen în Germania — clasament alergii în direct",

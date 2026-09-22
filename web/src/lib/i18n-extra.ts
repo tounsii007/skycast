@@ -3876,7 +3876,7 @@ export const EXTRA: Record<string, Dict> = {
     "nf.body": "Deze voorspelling is van de kaart gewaaid – de pagina die je zoekt bestaat niet, maar het weer overal elders is maar één klik verwijderd.",
     "nf.search": "Zoek een stad",
     "nav.airQuality": "Luchtkwaliteit",
-    "nav.airQualityShort": "Lucht",
+    "nav.airQualityShort": "Hemel",
     "nav.pollen": "Pollen",
     "nav.pollenShort": "Pollen",
     "nav.bestWeather": "Beste weer",

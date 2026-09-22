@@ -103,7 +103,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "pt": {
     "intro": {
-      "lead": "Toda a previsão é uma melhor estimativa, e em alguns dias é uma estimativa mais segura do que noutros. Em vez de uma única execução do modelo, esta vista lê todo um ensemble de membros — pontos de partida ligeiramente diferentes executados em paralelo — e mede o quanto concordam. Quando os membros se agrupam de perto a previsão é fiável; quando se abrem em leque, considere-a com cautela. Tudo a partir do ensemble GEFS da Open-Meteo, em todo o mundo. Três coisas a verificar:",
+      "lead": "Qualquer previsão é apenas a melhor estimativa possível, e em alguns dias é uma estimativa mais segura do que noutros. Em vez de uma única execução do modelo, esta vista lê todo um ensemble de membros — pontos de partida ligeiramente diferentes executados em paralelo — e mede o quanto concordam. Quando os membros ficam próximos uns dos outros a previsão é fiável; quando se abrem em leque, considere-a com cautela. Tudo a partir do ensemble GEFS da Open-Meteo, em todo o mundo. Três coisas a verificar:",
       "groups": [
         {
           "label": "Fiabilidade e dispersão",
@@ -115,7 +115,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Concordância sobre a chuva",
-          "text": "A proporção de membros que produzem um dia chuvoso — uma probabilidade diretamente da concordância dos modelos em vez de uma única execução, além da precipitação mediana que o ensemble espera."
+          "text": "A proporção de membros que produzem um dia chuvoso — uma probabilidade obtida diretamente da concordância dos modelos em vez de uma única execução, além da precipitação mediana que o ensemble espera."
         }
       ]
     },
@@ -136,7 +136,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "nl": {
     "intro": {
-      "lead": "Elke verwachting is een beste gok, en de ene dag is die gok zekerder dan de andere. In plaats van één modelrun leest deze weergave een heel ensemble van leden – iets verschillende beginpunten die parallel worden gedraaid – en meet hoezeer ze het eens zijn. Als de leden dicht bij elkaar liggen, is de verwachting betrouwbaar; als ze uitwaaieren, behandel haar dan met voorzichtigheid. Alles uit het GEFS-ensemble van Open-Meteo, wereldwijd. Drie dingen om te controleren:",
+      "lead": "Elke verwachting is een zo goed mogelijke schatting, en op de ene dag is die schatting zekerder dan op de andere. In plaats van één modelrun leest deze weergave een heel ensemble van leden – iets verschillende beginpunten die parallel worden gedraaid – en meet hoezeer ze het eens zijn. Als de leden dicht bij elkaar liggen, is de verwachting betrouwbaar; als ze uitwaaieren, behandel haar dan met voorzichtigheid. Alles uit het GEFS-ensemble van Open-Meteo, wereldwijd. Drie dingen om te controleren:",
       "groups": [
         {
           "label": "Betrouwbaarheid en spreiding",

@@ -578,7 +578,7 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
     solar: [
       "{city}: uma instalação no telhado conta com {maxDay} horas de luz em pleno verão e {minDay} em pleno inverno, sob um sol de meio-dia que chega a {maxElev}°.",
       "A geometria por trás destes valores de produção: em {lat} o sol culmina a {maxElev}° e a duração do dia oscila entre {maxDay} e {minDay} horas ao longo do ano.",
-      "{city}: a produção dos painéis acompanha o ângulo do sol — até {maxElev}° no solstício de {solsticeMonth} e {eqElev}° no equinócio — numa faixa de luz de {minDay} a {maxDay} horas.",
+      "{city}: a produção dos painéis acompanha o ângulo do sol — até {maxElev}° no solstício de {solsticeMonth} e {eqElev}° no equinócio — com {minDay} a {maxDay} horas de luz por dia.",
     ],
     wind: [
       "{city} situa-se em {lat}, e o sistema de ventos em que uma turbina aqui trabalha de facto é {belt} — o pano de fundo em que opera, seja o que for que mostre a previsão de um único dia.",
@@ -598,7 +598,7 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
     ],
     fire: [
       "{city}: a metade seca e propensa a incêndios do ano concentra-se {summerMonths}, quando o sol chega a {maxElev}° e até {maxDay} horas de luz trabalham sobre os combustíveis.",
-      "Em {lat}, é {summerMonths} que {city} tem os dias mais longos ({maxDay} horas) e o sol mais alto ({maxElev}°) — a janela em que os combustíveis finos perdem humidade mais depressa.",
+      "Em {lat}, é {summerMonths} que {city} tem os dias mais longos ({maxDay} horas) e o sol mais alto ({maxElev}°) — o período em que os combustíveis finos perdem humidade mais depressa.",
       "O perigo de incêndio é primeiro um problema de secagem dos combustíveis e só depois um problema de vento: {city} tem a estação seca {summerMonths}, com o sol a chegar aos {maxElev}°.",
     ],
     rain: [
@@ -660,19 +660,19 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
     ],
     outdoor: [
       "{city}: o tempo ao ar livre é limitado pela luz do dia antes de o ser pelo tempo. Em {lat}, o dia mais longo dura {maxDay} horas e o mais curto {minDay} — uma diferença de {swing} horas que se repete todos os anos, diga o que disser a previsão.",
-      "O quadro em que assenta aqui qualquer plano é fixo: {city} fica em {lat}, pelo que a luz aproveitável vai de {minDay} horas no dia mais curto do ano a {maxDay} no mais longo. Por volta de {solsticeMonth} a janela é a mais ampla, e então decide a previsão, não o relógio.",
+      "O quadro em que assenta aqui qualquer plano é fixo: {city} fica em {lat}, pelo que a luz aproveitável vai de {minDay} horas no dia mais curto do ano a {maxDay} no mais longo. Por volta de {solsticeMonth} o período de luz é o mais longo, e então decide a previsão, não o relógio.",
       "{city} fica em {lat}, e a luz do dia oscila aí {swing} horas entre os dois extremos do ano — {minDay} num, {maxDay} no outro. É a parte de um plano ao ar livre que ninguém tem de prever; o resto é o tempo colocado por cima.",
       "A poucos graus do equador, {city} tem dias que duram praticamente o mesmo o ano inteiro — cerca de {maxDay} horas em qualquer mês. Por isso um plano ao ar livre aqui não depende da altura do ano: o que muda são a chuva e o calor, não a luz.",
     ],
     tomorrow: [
-      "Até onde amanhã sobe entre a noite e a tarde decide-o a altura do sol antes da massa de ar: em {lat}, o sol do meio-dia atinge {maxElev}° por volta de {solsticeMonth} e {eqElev}° nos equinócios. Um dia limpo no topo desse intervalo aquece muito mais do que um dia limpo na base.",
+      "Quanto sobe a temperatura amanhã entre a noite e a tarde depende da altura do sol antes de depender da massa de ar: em {lat}, o sol do meio-dia atinge {maxElev}° por volta de {solsticeMonth} e {eqElev}° nos equinócios. Um dia limpo no topo desse intervalo aquece muito mais do que um dia limpo na base.",
       "A um dia de distância a previsão está no seu melhor; o que resta explicar é o enquadramento: {city} fica em {lat}, o dia dura entre {minDay} e {maxDay} horas e o sol do meio-dia fica-se por {maxElev}°. Estes três números fixam quanto calor um único dia consegue acumular aqui.",
-      "O tecto de amanhã é geométrico. Neste local ({city}), o sol não passa dos {maxElev}° e a luz dura entre {minDay} e {maxDay} horas conforme a altura do ano — o tempo decide onde o dia cai dentro desses limites, não os limites.",
+      "O teto de amanhã é geométrico. Neste local ({city}), o sol não passa dos {maxElev}° e a luz dura entre {minDay} e {maxDay} horas conforme a altura do ano — o tempo decide onde o dia cai dentro desses limites, não os limites.",
     ],
     weekend: [
-      "Dois dias seguidos ocupam praticamente o mesmo ponto do ano, pelo que o que separa sábado de domingo neste local ({city}) é o tempo que passa e não a estação. O enquadramento de ambos: {lat}, com o dia a durar entre {minDay} e {maxDay} horas ao longo do ano.",
+      "Dois dias seguidos ocupam praticamente o mesmo ponto do ano, pelo que o que separa sábado de domingo neste local ({city}) é a evolução do tempo e não a estação. O enquadramento de ambos: {lat}, com o dia a durar entre {minDay} e {maxDay} horas ao longo do ano.",
       "Um fim de semana é o intervalo mais curto em que a estação se mantém praticamente constante. {city} fica em {lat}, e a luz do dia oscila aí {swing} horas entre os dois extremos do ano, mas num único par de dias essa curva quase não se move — a diferença entre os dois é tempo, mais nada.",
-      "Os dois dias partilham o mesmo ajuste sazonal. {city} fica em {lat}, onde o dia dura no máximo {maxDay} horas e no mínimo {minDay}; por volta de {solsticeMonth} um fim de semana recebe a janela de luz mais ampla de todo o ano.",
+      "Os dois dias partilham o mesmo enquadramento sazonal. {city} fica em {lat}, onde o dia dura no máximo {maxDay} horas e no mínimo {minDay}; por volta de {solsticeMonth} um fim de semana tem o período de luz mais longo de todo o ano.",
       "{city} fica em {lat}, e a luz do dia quase não muda aí ao longo do ano — cerca de {maxDay} horas. Num único fim de semana é rigorosamente a mesma: o que separa sábado de domingo é o tempo, mais nada.",
     ],
     faq: [
@@ -695,13 +695,13 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
     wind: [
       "{city} ligt op {lat}, en het windsysteem waarin een turbine hier daadwerkelijk draait is {belt} – de achtergrond waartegen ze werkt, wat de verwachting van één enkele dag ook laat zien.",
       "Op {lat} is de heersende circulatie {belt}; de waarden op ashoogte hierboven schommelen rond precies die achtergrond en niet rond een willekeurige.",
-      "Boven {city} is het bepalende windregime {belt}, waar de breedtegraad de plaats in zet: seizoensverschuivingen bewegen de grens, niet het karakter.",
+      "Boven {city} is het bepalende windregime {belt}, waartoe de plaats door haar breedteligging behoort: seizoensverschuivingen verleggen de grens, niet het karakter.",
     ],
     belts: ["de equatoriale windstiltegordel", "de passaatwindgordel", "de westenwindgordel van de gematigde breedten", "de polaire oostenwindgordel"],
     farming: [
       "De daglengte is de andere helft van een groeiseizoen: op {lat} krijgt {city} {maxDay} uur daglicht bij de zonnewende in {solsticeMonth} en {minDay} uur aan het andere eind van het jaar.",
       "{city} ligt op {lat}, waar de daglengte in de loop van het jaar van {minDay} tot {maxDay} uur loopt – het lichtbudget waarmee een gewas het moet doen, wat de bodem ook doet.",
-      "Het daglicht in {city} schommelt tussen {maxDay} uur midden in de zomer en {minDay} uur midden in de winter, en die schommeling bepaalt welke lange- en kortedaggewassen hier überhaupt bloeien.",
+      "Het daglicht in {city} schommelt tussen {maxDay} uur midden in de zomer en {minDay} uur midden in de winter, en die schommeling bepaalt welke lange- en kortedaggewassen hier überhaupt kunnen bloeien.",
     ],
     heat: [
       "Het hitteseizoen in {city} beslaat de maanden {summerMonths}, wanneer de middagzon {maxElev}° hoog staat – dezelfde geometrie die de indexen voor vochtige hitte hierboven opdrijft.",
@@ -710,7 +710,7 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
     ],
     fire: [
       "De droge, brandgevoelige helft van het jaar in {city} valt in de maanden {summerMonths}, wanneer de zon {maxElev}° bereikt en tot wel {maxDay} uur daglicht op de brandstof inwerkt.",
-      "Op {lat} heeft {city} in de maanden {summerMonths} de langste dagen ({maxDay} uur) en de hoogste zonnestand ({maxElev}°) – het venster waarin fijne brandstoffen het snelst vocht verliezen.",
+      "Op {lat} heeft {city} in de maanden {summerMonths} de langste dagen ({maxDay} uur) en de hoogste zonnestand ({maxElev}°) – de periode waarin fijn brandbaar materiaal het snelst uitdroogt.",
       "Brandgevaarlijk weer is eerst een kwestie van uitdrogende brandstof en pas daarna van wind: in {city} beslaat het droogseizoen de maanden {summerMonths}, met de zon tot {maxElev}° boven de horizon.",
     ],
     rain: [
@@ -719,7 +719,7 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Wat het regenregime boven {city} bepaalt, is {belt}. Seizoensverschuivingen verplaatsen de grens ervan, maar niet de manier waarop hier neerslag ontstaat.",
     ],
     mountain: [
-      "{city} ligt op {lat}, waar een zomerdag {maxDay} uur licht geeft voor een vroege start en een winterdag {minDay} uur – de planningsbeperking die nog boven elke nulgradengrens uitkomt.",
+      "{city} ligt op {lat}, waar een zomerdag {maxDay} uur licht geeft voor een vroege start en een winterdag {minDay} uur – een planningsgrens die zwaarder weegt dan welke nulgradengrens ook.",
       "Op {lat} bereikt de middagzon {maxElev}°, wat een naar de zon gekeerde helling veel sterker opwarmt dan de luchttemperatuur doet vermoeden; het daglicht loopt over het jaar van {minDay} tot {maxDay} uur.",
       "De hoogte zorgt voor de afkoeling – ruwweg 6,5 °C per 1.000 m – maar de daglengte voor de planning: {maxDay} uur boven {city} midden in de zomer, {minDay} midden in de winter.",
     ],
@@ -745,7 +745,7 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "De waterstanden bij {city} zijn een traag antwoord op een snelle vraag: {belt}, die de breedtegraad hier voorschrijft, bepaalt hoe het water in de loop van een jaar binnenkomt.",
     ],
     longrange: [
-      "Op {lat} schommelt de daglengte over het jaar met {swing} uur, en in een venster van 35 dagen meet elk langetermijnsignaal die seizoensdrift altijd mee.",
+      "Op {lat} schommelt de daglengte over het jaar met {swing} uur, en over een periode van 35 dagen meet elk langetermijnsignaal die seizoensdrift altijd mee.",
       "{city} ligt op {lat}. Een verwachting over 35 dagen rust daar op een seizoensgang – {maxDay} uur daglicht midden in de zomer, {minDay} uur midden in de winter – die de modellen precies kennen.",
       "Hoe verder een verwachting vooruitkijkt, hoe meer ervan seizoen is in plaats van weer: in {city} loopt de daglengte van {minDay} tot {maxDay} uur, en die curve is het deel dat niemand hoeft te voorspellen.",
       "De daglengte in {city} is vrijwel constant, zo'n {maxDay} uur, zodat de seizoensgang die een langetermijnverwachting vooral meet hier nauwelijks meespeelt. Wat op deze breedte wél beweegt, is de regen.",
@@ -757,7 +757,7 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
     ],
     beach: [
       "{city} ligt op {lat}, waar de middagzon bij de zonnewende in {solsticeMonth} tot {maxElev}° klimt – dezelfde hoek zit achter het verbrandingsrisico en achter de seizoenswarmte van het water.",
-      "Op {lat} draait een stranddag op {maxDay} uur daglicht midden in de zomer en {minDay} uur midden in de winter, met een zon die tot {maxElev}° komt.",
+      "Op {lat} heeft een stranddag {maxDay} uur daglicht midden in de zomer en {minDay} uur midden in de winter, met een zon die tot {maxElev}° komt.",
       "De zon boven {city} culmineert op {maxElev}° en staat bij de equinox {eqElev}° hoog; hoe warm het water wordt, volgt diezelfde hoek, met een maand of twee vertraging.",
     ],
     surf: [
@@ -766,25 +766,25 @@ export const VERTICAL_CONTEXT_DATA: Partial<Record<PageLang, VerticalContextDict
       "Het deiningsvenster van {city} volgt uit zijn breedtegraad: {belt} levert de deining hier, en de lokale wind bepaalt alleen hoe schoon ze aankomt – niet óf ze aankomt.",
     ],
     air: [
-      "Luchtkwaliteit is net zozeer een kwestie van ventilatie als van uitstoot. Op {lat} is de circulatie die {city} doorspoelt {belt} – zij bepaalt hoe snel weer wordt afgevoerd wat een stad de lucht in brengt.",
+      "Luchtkwaliteit is net zozeer een kwestie van ventilatie als van uitstoot. Op {lat} is de circulatie die {city} doorspoelt {belt} – zij bepaalt hoe snel wat een stad de lucht in brengt weer wordt afgevoerd.",
       "Achter elke meting staan twee vaste gegevens: de heersende circulatie boven {city} is {belt}, en de middagzon klimt rond {solsticeMonth} tot {maxElev}°. De eerste regelt de ventilatie, de tweede hoe snel zonlicht uitlaatgassen in ozon omzet.",
       "De zon bereikt boven {city} in {solsticeMonth} {maxElev}° en op de equinoxen {eqElev}°, en die hoek is de motor van fotochemische smog. Wat hem verspreidt is het regime waarin {city} op {lat} ligt, namelijk {belt}.",
     ],
     outdoor: [
       "Tijd buiten wordt in {city} begrensd door daglicht voordat het weer er iets over te zeggen heeft. Op {lat} duurt de langste dag {maxDay} uur en de kortste {minDay} – een verschil van {swing} uur dat zich elk jaar herhaalt, wat de verwachting ook doet.",
-      "Het kader waarin elk plan hier past ligt vast: {city} ligt op {lat}, dus bruikbaar licht loopt van {minDay} uur op de kortste dag van het jaar tot {maxDay} op de langste. Rond {solsticeMonth} is het venster het breedst, en dan beslist de verwachting over de dag en niet de klok.",
+      "Het kader waarin elk plan hier past ligt vast: {city} ligt op {lat}, dus bruikbaar licht loopt van {minDay} uur op de kortste dag van het jaar tot {maxDay} op de langste. Rond {solsticeMonth} is de daglichtperiode het langst, en dan beslist de verwachting over de dag en niet de klok.",
       "Op {lat} schommelt het daglicht in {city} met {swing} uur tussen de twee uiteinden van het jaar – {minDay} aan de ene kant, {maxDay} aan de andere. Dat is het deel van een buitenplan dat niemand hoeft te voorspellen; de rest is het weer daaroverheen.",
       "Op een paar graden van de evenaar beweegt de daglengte in {city} nauwelijks: elke maand van het jaar ongeveer {maxDay} uur. Dat haalt hier het seizoen uit een buitenplan – wat wisselt, zijn de regen en de hitte, niet het licht.",
     ],
     tomorrow: [
-      "Hoe ver morgen tussen nacht en middag klimt, bepaalt de zonnestand eerder dan de luchtmassa: op {lat} bereikt de middagzon rond {solsticeMonth} {maxElev}° en op de equinoxen {eqElev}°. Een heldere dag boven in dat bereik warmt veel harder op dan een heldere dag onderin.",
-      "Eén dag vooruit is de horizon die een verwachting het best aankan; wat te verklaren blijft is het kader: {city} ligt op {lat}, de dag duurt tussen {minDay} en {maxDay} uur, en de middagzon komt hoogstens tot {maxElev}°. Die drie leggen vast hoeveel opwarming één dag hier kan oppikken.",
-      "Het plafond voor morgen is meetkundig. Boven {city} staat de zon hoogstens {maxElev}° hoog en duurt het daglicht tussen {minDay} en {maxDay} uur, afhankelijk van waar in het jaar morgen valt – het weer bepaalt waar binnen die grenzen de dag landt, niet de grenzen zelf.",
+      "Hoe ver de temperatuur morgen tussen nacht en middag oploopt, bepaalt de zonnestand eerder dan de luchtmassa: op {lat} bereikt de middagzon rond {solsticeMonth} {maxElev}° en op de equinoxen {eqElev}°. Een heldere dag boven in dat bereik warmt veel harder op dan een heldere dag onderin.",
+      "Eén dag vooruit is de horizon die een verwachting het best aankan; wat te verklaren blijft is het kader: {city} ligt op {lat}, de dag duurt tussen {minDay} en {maxDay} uur, en de middagzon komt hoogstens tot {maxElev}°. Die drie leggen vast hoeveel opwarming één dag hier kan opleveren.",
+      "Het plafond voor morgen is meetkundig. Boven {city} staat de zon hoogstens {maxElev}° hoog en duurt het daglicht tussen {minDay} en {maxDay} uur, afhankelijk van waar in het jaar morgen valt – het weer bepaalt waar binnen die grenzen de dag uitkomt, niet de grenzen zelf.",
     ],
     weekend: [
       "Twee dagen naast elkaar liggen vrijwel op hetzelfde punt in het jaar, dus wat zaterdag van zondag scheidt is in {city} het passerende weer en niet het seizoen. Het kader om beide: {lat}, met daglicht tussen {minDay} en {maxDay} uur door het jaar heen.",
-      "Een weekend is de kortste spanne waarover het seizoen praktisch constant blijft. Op {lat} schommelt het daglicht in {city} {swing} uur tussen de twee uiteinden van het jaar, maar over één dagenpaar beweegt die curve nauwelijks – het verschil tussen beide is puur weer.",
-      "Beide dagen delen dezelfde seizoensinstelling. {city} ligt op {lat}, waar de dag op zijn langst {maxDay} uur duurt en op zijn kortst {minDay}; rond {solsticeMonth} krijgt een weekend het breedste lichtvenster van het hele jaar.",
+      "Een weekend is de kortste spanne waarover het seizoen praktisch constant blijft. Op {lat} schommelt het daglicht in {city} {swing} uur tussen de twee uiteinden van het jaar, maar over twee opeenvolgende dagen beweegt die curve nauwelijks – het verschil tussen beide is puur weer.",
+      "Beide dagen vallen in hetzelfde seizoen. {city} ligt op {lat}, waar de dag op zijn langst {maxDay} uur duurt en op zijn kortst {minDay}; rond {solsticeMonth} krijgt een weekend de meeste uren daglicht van het hele jaar.",
       "Op {lat} verandert de daglengte in {city} door het jaar heen nauwelijks – zo'n {maxDay} uur. Over één weekend ligt ze vast, dus wat de twee dagen scheidt is het weer, en verder niets.",
     ],
     faq: [

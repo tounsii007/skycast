@@ -94,9 +94,9 @@ const L10N: Record<string, CountriesHubStrings> = {
     metaDesc: "Blader door het actuele weer en de 16-daagse verwachting per land – elk land ter wereld, met zijn grote steden, regio's en luchthavens.",
     heading: "Weer per land",
     faq: [
-      { q: "Voor hoeveel landen zijn er hier verwachtingen?", a: "Elk land ter wereld heeft zijn eigen live-weerpagina – zo'n 200 in totaal –, elk met links naar zijn grote steden, regio's en luchthavens, met een volledige uur- en 16-daagse verwachting." },
-      { q: "Hoe vind ik het weer voor een specifiek land?", a: "Zoek op naam of filter hierboven op continent en open een land voor zijn stedenraster en verwachtingen. Vandaar heeft elke stad een eigen pagina met live weer, luchtkwaliteit en pollen." },
-      { q: "Gebruik ik de landenlijst of de stedengids?", a: "Gebruik deze landenlijst om vanuit een land af te dalen naar zijn steden, regio's en luchthavens. Ken je de stad al, dan gaat de stedengids er direct heen – beide zijn aanvullende ingangen tot dezelfde verwachtingen." },
+      { q: "Voor hoeveel landen zijn er hier verwachtingen?", a: "Elk land ter wereld heeft zijn eigen live-weerpagina (zo'n 200 in totaal), elk met links naar zijn grote steden, regio's en luchthavens, met een volledige uur- en 16-daagse verwachting." },
+      { q: "Hoe vind ik het weer voor een specifiek land?", a: "Zoek op naam of filter hierboven op continent en open een land voor zijn stedenraster en verwachtingen. Van daaruit heeft elke stad een eigen pagina met live weer, luchtkwaliteit en pollen." },
+      { q: "Gebruik ik de landenlijst of de stedengids?", a: "Gebruik deze landenlijst om vanuit een land door te klikken naar zijn steden, regio's en luchthavens. Ken je de stad al, dan gaat de stedengids er direct heen – beide zijn aanvullende ingangen tot dezelfde verwachtingen." },
       { q: "Waar komen de weergegevens vandaan?", a: "Omstandigheden en verwachtingen worden berekend uit numerieke weermodellen via Open-Meteo en MET Norway en doorlopend bijgewerkt, zodat elk land en elke stad de actuele situatie toont." },
     ],
   },

@@ -133,7 +133,7 @@
   "fromLabel": "de {v}",
   "agreeLabel": "{n} de {m} modelos concordam na direção",
   "howTitle": "Como estes valores são calculados",
-  "howBody": "Para {city} são obtidas duas janelas de 30 anos dos modelos climáticos CMIP6 desagregados da Open-Meteo ({models}), com uma resolução de cerca de 20 km: um período de referência de {b1}–{b2} e uma projeção de {f1}–{f2}. Cada indicador é calculado por ano e é feita a média ao longo da sua janela{consensus} — as contagens de dias-limite seguem as definições padrão ETCCDI (um «dia quente» é uma máxima diária de 30 °C ou mais; uma «noite tropical» uma mínima diária de 20 °C ou mais), e a procura de arrefecimento/aquecimento usa graus-dia em torno de uma base de 18 °C. Uma projeção climática é um cenário plausível, não uma previsão: interprete a direção e a força relativa de cada alteração como o sinal, e não o valor exato.",
+  "howBody": "Para {city} são obtidos dois períodos de 30 anos dos modelos climáticos CMIP6 desagregados da Open-Meteo ({models}), com uma resolução de cerca de 20 km: um período de referência de {b1}–{b2} e uma projeção de {f1}–{f2}. Cada indicador é calculado por ano e é feita a média ao longo do respetivo período{consensus} — as contagens de dias por limiar seguem as definições padrão ETCCDI (um «dia quente» é uma máxima diária de 30 °C ou mais; uma «noite tropical» uma mínima diária de 20 °C ou mais), e a procura de arrefecimento/aquecimento usa graus-dia em torno de uma base de 18 °C. Uma projeção climática é um cenário plausível, não uma previsão: interprete a direção e a força relativa de cada alteração como o sinal, e não o valor exato.",
   "howConsensus": ", sendo depois feita a média entre os modelos para obter um consenso",
   "moreTitle": "Mais sobre {city}",
   "linkForecast": "Previsão do tempo",
@@ -152,5 +152,5 @@
   "faqCoolQ": "Como muda a procura de energia para arrefecimento em {city}?",
   "faqCoolA": "Os graus-dia de arrefecimento (um indicador aproximado da procura de ar condicionado) passam de cerca de {base} para {fut} — {word} — enquanto a procura de aquecimento diminui.",
   "faqSrcQ": "De onde vêm estes dados de risco climático?",
-  "faqSrcA": "Compara duas janelas de 30 anos da API climática CMIP6 desagregada da Open-Meteo ({model}, resolução de ~20 km): um período de referência de {b1}–{b2} e uma projeção de {f1}–{f2}. Os indicadores seguem as definições padrão de dias-limite ETCCDI e de graus-dia da OMM."
+  "faqSrcA": "Compara dois períodos de 30 anos da API climática CMIP6 desagregada da Open-Meteo ({model}, resolução de ~20 km): um período de referência de {b1}–{b2} e uma projeção de {f1}–{f2}. Os indicadores seguem as definições padrão ETCCDI de dias por limiar e de graus-dia da OMM."
 }

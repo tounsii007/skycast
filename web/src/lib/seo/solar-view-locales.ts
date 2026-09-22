@@ -135,7 +135,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Nowcast e previsão",
-          "text": "Uma leitura de observado face a previsto por satélite onde há cobertura, além de uma previsão de produção a 7 dias para ver de relance os dias solarengos e cinzentos que aí vêm."
+          "text": "Uma comparação entre o valor observado por satélite e o previsto, onde há cobertura, além de uma previsão de produção a 7 dias para ver de relance os dias solarengos e cinzentos que aí vêm."
         }
       ]
     },
@@ -154,7 +154,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "De onde vêm os dados solares?",
-        "a": "A irradiância e as estimativas FV são calculadas a partir de modelos numéricos de previsão através do Open-Meteo, em todo o mundo. Onde existe cobertura por satélite (Europa, África, Ásia e Oceânia), sobrepõe-se um nowcast de irradiância observada EUMETSAT/JMA para uma leitura de observado face a previsto; a América do Norte não tem atualmente cobertura de radiação por satélite, pelo que usa apenas os modelos de previsão."
+        "a": "A irradiância e as estimativas FV são calculadas a partir de modelos numéricos de previsão através do Open-Meteo, em todo o mundo. Onde existe cobertura por satélite (Europa, África, Ásia e Oceânia), sobrepõe-se um nowcast de irradiância observada EUMETSAT/JMA para comparar o observado com o previsto; a América do Norte não tem atualmente cobertura de radiação por satélite, pelo que usa apenas os modelos de previsão."
       }
     ]
   },
@@ -242,7 +242,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Eigenverbruik",
-          "text": "Het uur met piekvermogen en het beste aaneengesloten venster om een EV-lader, wasmachine of warmwaterboiler rechtstreeks op de zon te laten draaien in plaats van op het net."
+          "text": "Het uur met piekvermogen en de beste aaneengesloten periode om een EV-lader, wasmachine of warmwaterboiler rechtstreeks op de zon te laten draaien in plaats van op het net."
         },
         {
           "label": "Nowcast & vooruitzicht",
@@ -261,11 +261,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Wanneer kun je vandaag het best zonne-energie gebruiken?",
-        "a": "Het beste-venster-cijfer benadrukt de aaneengesloten uren met piekvermogen – de periode om een EV-lader, vaatwasser, wasmachine of warmwaterboiler rechtstreeks op je panelen te laten draaien en je eigenverbruik te maximaliseren in plaats van van het net af te nemen."
+        "a": "De indicator voor het beste moment markeert de aaneengesloten uren met piekvermogen – de periode om een EV-lader, vaatwasser, wasmachine of warmwaterboiler rechtstreeks op je panelen te laten draaien en je eigenverbruik te maximaliseren in plaats van van het net af te nemen."
       },
       {
         "q": "Waar komen de zonnegegevens vandaan?",
-        "a": "Instraling en de PV-schattingen worden wereldwijd berekend uit numerieke weermodellen via Open-Meteo. Waar satellietdekking bestaat (Europa, Afrika, Azië en Oceanië) wordt een waargenomen EUMETSAT/JMA-instralings-nowcast toegevoegd voor een waargenomen-versus-voorspeld vergelijking; Noord-Amerika heeft momenteel geen satellietdekking voor straling en gebruikt dus alleen de voorspelmodellen."
+        "a": "Instraling en de PV-schattingen worden wereldwijd berekend uit numerieke weermodellen via Open-Meteo. Waar satellietdekking bestaat (Europa, Afrika, Azië en Oceanië) wordt een waargenomen EUMETSAT/JMA-instralings-nowcast toegevoegd voor een vergelijking tussen waarneming en verwachting; Noord-Amerika heeft momenteel geen satellietdekking voor straling en gebruikt dus alleen de voorspelmodellen."
       }
     ]
   },

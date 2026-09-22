@@ -205,13 +205,13 @@ export const FLOOD_RIVER_LOCALES: Partial<Record<PageLang, Record<string, string
   },
   nl: {
     "flood.metaTitleRiver": "Overstromingsrisico {river} – afvoer en verwachting",
-    "flood.h1River": "Overstromingsrisico voor {river}",
-    "flood.faqQ1River": "Wat is het overstromingsrisico op {river}?",
-    "flood.faqA1River": "Het GloFAS-model schat het overstromingsrisico van {river} in als {risk}. De huidige gesimuleerde afvoer is {flow} m³/s, {stand}. Dit is modelmatige indicatie, geen officiële waarschuwing – volg voor waarschuwingen altijd je nationale hoogwaterautoriteit.",
+    "flood.h1River": "Overstromingsrisico voor de {river}",
+    "flood.faqQ1River": "Wat is het overstromingsrisico langs de {river}?",
+    "flood.faqA1River": "Het GloFAS-model schat het overstromingsrisico van de {river} in als {risk}. De huidige gesimuleerde afvoer is {flow} m³/s, {stand}. Dit is een modelmatige indicatie, geen officiële waarschuwing – volg voor waarschuwingen altijd je nationale hoogwaterautoriteit.",
     "river.metaTitleRiver": "{river} – rivierweer, afvoer en stroomverwachting",
-    "river.h1River": "Rivierweer voor {river}",
-    "river.faqQ1River": "Wat zijn de rivieromstandigheden op {river}?",
-    "river.faqA1River": "{river} stroomt met ongeveer {flow} m³/s, {stand}. De afvoerstatus is {risk}. De cijfers worden gesimuleerd door het hydrologische GloFAS-model en dagelijks bijgewerkt.",
+    "river.h1River": "Rivierweer voor de {river}",
+    "river.faqQ1River": "Wat zijn de rivieromstandigheden op de {river}?",
+    "river.faqA1River": "De {river} voert ongeveer {flow} m³/s af, {stand}. De stromingsstatus is {risk}. De cijfers worden gesimuleerd door het hydrologische GloFAS-model en dagelijks bijgewerkt.",
   },
   pl: {
     "flood.metaTitleRiver": "{river}: ryzyko powodzi – przepływ i prognoza",
@@ -231,7 +231,7 @@ export const FLOOD_RIVER_LOCALES: Partial<Record<PageLang, Record<string, string
     "river.metaTitleRiver": "{river} — meteorologia fluvial, caudal e previsão de fluxo",
     "river.h1River": "{river}: meteorologia fluvial",
     "river.faqQ1River": "{river}: quais são as condições do rio?",
-    "river.faqA1River": "{river} corre a cerca de {flow} m³/s, {stand}. O estado do fluxo é {risk}. Os valores são simulados pelo modelo hidrológico GloFAS e atualizados diariamente.",
+    "river.faqA1River": "Este rio ({river}) corre a cerca de {flow} m³/s, {stand}. O estado do escoamento é {risk}. Os valores são simulados pelo modelo hidrológico GloFAS e atualizados diariamente.",
   },
   ro: {
     "flood.metaTitleRiver": "Risc de inundații {river} — Debit și prognoză",

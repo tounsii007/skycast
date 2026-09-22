@@ -70,7 +70,7 @@
       "sub": "dagmax. ≥ 35 °C"
     },
     "humidHeat": {
-      "label": "Hittestress-dagen",
+      "label": "Hittestressdagen",
       "sub": "≥ 30 °C bij ≥ 60 % luchtvochtigheid"
     },
     "aridity": {
@@ -87,8 +87,8 @@
     }
   },
   "assessTitle": "Wat dit betekent voor {city}",
-  "assessBody": "Tegen het midden van de eeuw zijn de sterkst geprojecteerde belastingen voor {city}: {hazards}.{easing}",
-  "assessEasing": " Sommige belastingen nemen in dezelfde periode af: {easing}.",
+  "assessBody": "Tegen het midden van de eeuw zijn voor {city} de grootste verwachte risico's: {hazards}.{easing}",
+  "assessEasing": " Sommige risico's nemen in dezelfde periode af: {easing}.",
   "trend": {
     "very-strong-increase": {
       "phrase": "zeer sterk stijgend",
@@ -133,7 +133,7 @@
   "fromLabel": "van {v}",
   "agreeLabel": "{n} van de {m} modellen zijn het eens over de richting",
   "howTitle": "Hoe deze cijfers worden berekend",
-  "howBody": "Voor {city} worden twee vensters van 30 jaar opgehaald uit de neergeschaalde CMIP6-klimaatmodellen van Open-Meteo ({models}), met een resolutie van ongeveer 20 km: een referentieperiode {b1}–{b2} en een projectie {f1}–{f2}. Elke indicator wordt per jaar berekend en over zijn venster gemiddeld{consensus} – de tellingen van drempeldagen volgen de gangbare ETCCDI-definities (een “tropische dag” is een dagmaximum van 30 °C of meer, een “tropische nacht” een dagminimum van 20 °C of meer), en koel- en verwarmingsbehoefte gebruiken graaddagen rond een basis van 18 °C. Een klimaatprojectie is een plausibel scenario, geen voorspelling: beschouw de richting en relatieve sterkte van elke verschuiving als het signaal, niet het exacte cijfer.",
+  "howBody": "Voor {city} worden twee perioden van 30 jaar opgehaald uit de neergeschaalde CMIP6-klimaatmodellen van Open-Meteo ({models}), met een resolutie van ongeveer 20 km: een referentieperiode {b1}–{b2} en een projectie {f1}–{f2}. Elke indicator wordt per jaar berekend en over de hele periode gemiddeld{consensus} – de tellingen van drempeldagen volgen de gangbare ETCCDI-definities (een “tropische dag” is een dag met een maximum van 30 °C of meer, een “tropische nacht” een nacht met een minimum van 20 °C of meer), en koel- en verwarmingsbehoefte gebruiken graaddagen rond een basis van 18 °C. Een klimaatprojectie is een plausibel scenario, geen voorspelling: beschouw de richting en relatieve sterkte van elke verschuiving als het signaal, niet het exacte cijfer.",
   "howConsensus": ", vervolgens gemiddeld over de modellen tot een consensus",
   "moreTitle": "Meer voor {city}",
   "linkForecast": "Weersverwachting",
@@ -144,13 +144,13 @@
   "modelSingle": "het klimaatmodel {model}",
   "modelMulti": "een CMIP6-consensus van {n} modellen",
   "faqWarmQ": "Hoeveel warmt {city} op tegen 2050?",
-  "faqWarmA": "Neergeschaalde CMIP6-projecties becijferen de opwarming in het jaargemiddelde voor {city} op ongeveer {warming} °C tussen de referentieperiode {b1}–{b2} en de periode {f1}–{f2}, uit {model}.",
+  "faqWarmA": "Neergeschaalde CMIP6-projecties becijferen de opwarming in het jaargemiddelde voor {city} op ongeveer {warming} °C tussen de referentieperiode {b1}–{b2} en de periode {f1}–{f2}, volgens {model}.",
   "faqHeatQ": "Krijgt {city} meer tropische dagen?",
-  "faqHeatA": "Tropische dagen (dagmaximum van 30 °C of meer) stijgen naar verwachting van ongeveer {base} per jaar in de referentieperiode naar {fut} tegen het midden van de eeuw – {word}.",
+  "faqHeatA": "Het aantal tropische dagen (dagmaximum van 30 °C of meer) gaat naar verwachting van ongeveer {base} per jaar in de referentieperiode naar {fut} tegen het midden van de eeuw – {word}.",
   "faqTropQ": "Nemen de tropische nachten in {city} toe?",
   "faqTropA": "Tropische nachten (wanneer de temperatuur op 20 °C of hoger blijft) verschuiven van ongeveer {base} naar {fut} per jaar – {word} – wat van belang is voor slaap, gezondheid en nachtelijke afkoeling.",
   "faqCoolQ": "Hoe verandert de koelenergiebehoefte in {city}?",
-  "faqCoolA": "Koelgraaddagen (een benadering voor de behoefte aan airconditioning) stijgen van ongeveer {base} naar {fut} – {word} – terwijl de verwarmingsbehoefte daalt.",
+  "faqCoolA": "Koelgraaddagen (een benadering voor de behoefte aan airconditioning) gaan van ongeveer {base} naar {fut} – {word} – terwijl de verwarmingsbehoefte daalt.",
   "faqSrcQ": "Waar komen deze klimaatrisicogegevens vandaan?",
-  "faqSrcA": "Er worden twee vensters van 30 jaar vergeleken uit de neergeschaalde CMIP6-klimaat-API van Open-Meteo ({model}, resolutie ~20 km): een referentieperiode {b1}–{b2} en een projectie {f1}–{f2}. De indicatoren volgen de gangbare ETCCDI-definities voor drempeldagen en de WMO-definities voor graaddagen."
+  "faqSrcA": "Er worden twee perioden van 30 jaar vergeleken uit de neergeschaalde CMIP6-klimaat-API van Open-Meteo ({model}, resolutie ~20 km): een referentieperiode {b1}–{b2} en een projectie {f1}–{f2}. De indicatoren volgen de gangbare ETCCDI-definities voor drempeldagen en de WMO-definities voor graaddagen."
 }

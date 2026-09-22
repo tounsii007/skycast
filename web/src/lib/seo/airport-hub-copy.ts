@@ -110,11 +110,11 @@ export const AIRPORT_HUB_COPY: Partial<Record<PageLang, Record<string, string>>>
     intro1:
       "A meteorologia aeronáutica responde a uma pergunta diferente da do tempo urbano: não se é preciso casaco, mas se uma aeronave consegue descolar, aproximar-se e aterrar. Quatro valores decidem — até onde o piloto vê ao longo da pista, a que altura está o teto de nuvens sobre ela, quanto do vento atravessa a pista em vez de a percorrer, e se temperatura e ponto de orvalho estão suficientemente próximos para formar nevoeiro ou gelo.",
     intro2:
-      "Interessa a pilotos privados e de planador que preparam um voo, a operadores de drone obrigados a manter contacto visual e a viajantes com ligação apertada que querem saber por que as partidas se acumulam. Cada página de aeroporto calcula as coordenadas do próprio campo a partir dos principais modelos globais, traduz-as na categoria de voo (VFR/MVFR/IFR/LIFR) e numa linha codificada ao estilo METAR, e atualiza-se a cada meia hora. É material de planeamento, não um briefing oficial: o METAR e o TAF que fazem fé vêm da tua autoridade aeronáutica.",
+      "Interessa a pilotos privados e de planador que preparam um voo, a operadores de drone obrigados a manter contacto visual e a viajantes com ligação apertada que querem saber por que as partidas se acumulam. Cada página de aeroporto aplica os principais modelos globais às coordenadas do próprio campo, traduz o resultado na categoria de voo (VFR/MVFR/IFR/LIFR) e numa linha codificada ao estilo METAR, e atualiza-se a cada meia hora. É material de planeamento, não um briefing oficial: o METAR e o TAF que fazem fé vêm da sua autoridade aeronáutica.",
     popularTitle: "Aeroportos mais procurados",
     directoryTitle: "Todos os aeroportos por país",
     directoryNote:
-      "{airports} aeroportos em {countries} países. Abre um país para ver todos os seus campos, cada um com a sua página de condições em direto.",
+      "{airports} aeroportos em {countries} países. Abra um país para ver todos os seus campos, cada um com a sua página de condições em direto.",
     faqCeilQ: "O que significa teto de nuvens?",
     faqCeilA:
       "O teto é a altura sobre a pista da camada de nuvens mais baixa que cobre mais de metade do céu, dada em pés. Decide quão tarde, na aproximação, o piloto vê a pista: acima de 3.000 pés o campo é VFR, entre 1.000 e 3.000 pés é MVFR e abaixo de 1.000 pés aplicam-se procedimentos por instrumentos. Estimamo-lo a partir da diferença entre temperatura e ponto de orvalho em conjunto com a nebulosidade — é, portanto, um valor de modelo e não observado.",

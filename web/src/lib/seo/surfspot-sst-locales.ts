@@ -14,7 +14,7 @@ export const SURFSPOT_SST_LOCALES: Partial<Record<PageLang, Record<string, strin
     "surfspot.sst.heading": "Watertemperatuur per maand",
     "surfspot.sst.warmest": "Warmste",
     "surfspot.sst.coldest": "Koudste",
-    "surfspot.sst.note": "Gemiddelde zeewateroppervlaktetemperatuur door het jaar heen (een driejarig gemiddelde) – je wetsuitgids per seizoen.",
+    "surfspot.sst.note": "Gemiddelde zeewatertemperatuur door het jaar heen (een driejarig gemiddelde) – je wetsuitgids per seizoen.",
   },
   sv: {
     "surfspot.sst.heading": "Vattentemperatur per månad",

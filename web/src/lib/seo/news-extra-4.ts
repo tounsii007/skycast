@@ -8,7 +8,7 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.metaTitle": "Zware regen in Europa – live tracker",
     "news.rain.metaDesc": "Zware regen in Europa in beeld: waar het op dit moment het hardst plenst, live en elk uur bijgewerkt.",
     "news.rain.label": "Zware regen in Europa",
-    "news.rain.lead": "De zwaarste regen in Europa valt op dit moment in {city}, met {value} mm in het nowcast-venster. Dit is de live-regenranglijst van {count} Europese steden, elk uur bijgewerkt.",
+    "news.rain.lead": "De zwaarste regen in Europa valt op dit moment in {city}, met {value} mm volgens de nowcast. Dit is de live-regenranglijst van {count} Europese steden, elk uur bijgewerkt.",
     "news.rain.explainTitle": "Hoe zware regen wordt gemeten",
     "news.rain.explainBody": "Neerslag wordt gemeten in millimeters – de hoogte die het water op een vlakke ondergrond zou bereiken – en een korte bui van 10 mm of meer kan de riolering snel overbelasten en straten in beken veranderen. Deze ranglijst leest de nowcast op korte termijn en vangt zo de bui van nu op, niet een dagtotaal. Bij hevige regen kun je beter extra reistijd inplannen, doorwaadbare plaatsen en tunnels mijden en uit de buurt blijven van snel stijgende beken.",
   },

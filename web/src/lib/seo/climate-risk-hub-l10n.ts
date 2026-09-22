@@ -391,8 +391,8 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
         "text": "Precipitação anual, o período seco mais longo, dias de chuva forte e humidade do solo superficial — a oscilação entre água a menos e água a mais."
       },
       {
-        "label": "Geada e época de crescimento",
-        "text": "Dias de geada e a duração da época de crescimento, as duas mudanças que mais alteram a jardinagem, a agricultura e as pragas."
+        "label": "Geada e estação de crescimento",
+        "text": "Dias de geada e a duração da estação de crescimento, as duas mudanças que mais alteram a jardinagem, a agricultura e as pragas."
       }
     ]
   },
@@ -915,7 +915,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "nl": [
     {
       "q": "Wat toont het klimaatrisicoprofiel?",
-      "a": "Het vergelijkt twee klimaatvensters van 30 jaar voor een plaats – een referentieperiode 1991–2020 en een projectie 2021–2050 – en beoordeelt hoe centrale indicatoren (hitte, tropennachten, droogte, zware regen, vorst, koel- en verwarmingsbehoefte, groeiseizoen en bodemvocht) zich tegen het midden van de eeuw verschuiven."
+      "a": "Het vergelijkt twee klimaatperioden van 30 jaar voor een plaats – een referentieperiode 1991–2020 en een projectie 2021–2050 – en beoordeelt hoe centrale indicatoren (hitte, tropennachten, droogte, zware regen, vorst, koel- en verwarmingsbehoefte, groeiseizoen en bodemvocht) zich tegen het midden van de eeuw verschuiven."
     },
     {
       "q": "Is dit een voorspelling?",
@@ -923,7 +923,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Waar komen de gegevens vandaan?",
-      "a": "Uit de neergeschaalde CMIP6-klimaat-API van Open-Meteo – hoge-resolutie (~20 km) regionale klimaatmodellen die van 1950 tot 2050 lopen. De indicatoren volgen de gangbare ETCCDI-drempeldag- en WMO-graaddagdefinities."
+      "a": "Uit de neergeschaalde CMIP6-klimaat-API van Open-Meteo – regionale klimaatmodellen met hoge resolutie (~20 km) die van 1950 tot 2050 lopen. De indicatoren volgen de gangbare ETCCDI-drempeldag- en WMO-graaddagdefinities."
     },
     {
       "q": "Voor wie is dit nuttig?",
@@ -951,7 +951,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "pt": [
     {
       "q": "O que mostra o perfil de risco climático?",
-      "a": "Compara duas janelas climáticas de 30 anos de um local — um período de referência de 1991–2020 e uma projeção de 2021–2050 — e classifica como os indicadores essenciais (calor, noites tropicais, seca, chuva forte, geada, procura de arrefecimento e aquecimento, época de crescimento e humidade do solo) tenderão a mudar até meados do século."
+      "a": "Compara dois períodos climáticos de 30 anos de um local — um período de referência de 1991–2020 e uma projeção de 2021–2050 — e classifica como os indicadores essenciais (calor, noites tropicais, seca, chuva forte, geada, procura de arrefecimento e aquecimento, estação de crescimento e humidade do solo) tenderão a mudar até meados do século."
     },
     {
       "q": "Isto é uma previsão?",
@@ -959,7 +959,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "De onde vêm os dados?",
-      "a": "Da API climática CMIP6 regionalizada da Open-Meteo — modelos climáticos regionais de alta resolução (~20 km) que abrangem de 1950 a 2050. Os indicadores seguem as definições padrão de dias-limiar da ETCCDI e de graus-dia da WMO."
+      "a": "Da API climática CMIP6 regionalizada da Open-Meteo — modelos climáticos regionais de alta resolução (~20 km) que abrangem de 1950 a 2050. Os indicadores seguem as definições padrão de dias por limiar da ETCCDI e de graus-dia da WMO."
     },
     {
       "q": "Para quem é útil?",

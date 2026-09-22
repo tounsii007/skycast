@@ -114,7 +114,7 @@ export const SURFSPOT_EXTRA_LOCALES: Partial<Record<PageLang, Record<string, str
     "surfspot.season.note": "I mesi in cui questo spot funziona in modo più affidabile, in base alla sua tipica finestra di mareggiata e ai venti prevalenti — una guida per pianificare, non una garanzia.",
   },
   pt: {
-    "surfspot.areaWeather": "Tempo em {place}",
+    "surfspot.areaWeather": "{place}: o tempo",
     "surfspot.tide.heading": "Maré",
     "surfspot.tide.rising": "A encher",
     "surfspot.tide.falling": "A vazar",

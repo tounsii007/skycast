@@ -64,7 +64,7 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
   pt: {
     hubMetaTitle: "Aeroportos: categoria, visibilidade, vento",
     hubMetaDesc:
-      "Tempo em direto nos aeroportos do mundo: categoria de voo (VFR/MVFR/IFR/LIFR), tecto, visibilidade e vento, por país.",
+      "Tempo em direto nos aeroportos do mundo: categoria de voo (VFR/MVFR/IFR/LIFR), teto, visibilidade e vento, por país.",
     countryMetaTitle: "{country}: aeroportos — categoria de voo",
     countryMetaDesc:
       "{country}: tempo em direto em todos os aeroportos — categoria de voo (VFR/MVFR/IFR/LIFR), teto, visibilidade e vento.",

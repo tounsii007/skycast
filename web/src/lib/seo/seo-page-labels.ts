@@ -14,7 +14,7 @@ const AQI_UI: Record<PageLang, Record<AqiUiKey, string>> = {
   es: { euAqi: "ICA europeo", next24h: "Próximas 24 h", pollutants: "Contaminantes", peak: "Máx. 24 h", inCountry: "Calidad del aire en {country}", worldwide: "En el mundo" },
   fr: { euAqi: "IQA européen", next24h: "Prochaines 24 h", pollutants: "Polluants", peak: "Pic sur 24 h", inCountry: "Qualité de l'air en {country}", worldwide: "Dans le monde" },
   it: { euAqi: "IQA europeo", next24h: "Prossime 24 h", pollutants: "Inquinanti", peak: "Picco 24 h", inCountry: "Qualità dell'aria in {country}", worldwide: "Nel mondo" },
-  pt: { euAqi: "IQA europeu", next24h: "Próximas 24 h", pollutants: "Poluentes", peak: "Pico 24 h", inCountry: "Qualidade do ar em {country}", worldwide: "No mundo" },
+  pt: { euAqi: "IQA europeu", next24h: "Próximas 24 h", pollutants: "Poluentes", peak: "Pico 24 h", inCountry: "{country}: qualidade do ar", worldwide: "No mundo" },
   ca: { euAqi: "ICA europeu", next24h: "Pròximes 24 h", pollutants: "Contaminants", peak: "Màx. 24 h", inCountry: "Qualitat de l'aire a {country}", worldwide: "Arreu del món" },
   ro: { euAqi: "ICA european", next24h: "Următoarele 24 h", pollutants: "Poluanți", peak: "Vârf 24 h", inCountry: "Calitatea aerului în {country}", worldwide: "În lume" },
   nl: { euAqi: "Europese LKI", next24h: "Komende 24 uur", pollutants: "Verontreinigende stoffen", peak: "Piek 24 u", inCountry: "Luchtkwaliteit in {country}", worldwide: "Wereldwijd" },
@@ -56,7 +56,7 @@ export type PollenUiKey = "outlook" | "inCountry" | "worldwide";
 const POLLEN_UI: Record<PageLang, Record<PollenUiKey, string>> = {
   en: { outlook: "4-day outlook", inCountry: "Pollen in {country}", worldwide: "Worldwide" }, de: { outlook: "4-Tage-Ausblick", inCountry: "Pollen in {country}", worldwide: "Weltweit" },
   es: { outlook: "Previsión a 4 días", inCountry: "Polen en {country}", worldwide: "En el mundo" }, fr: { outlook: "Prévisions sur 4 jours", inCountry: "Pollen en {country}", worldwide: "Dans le monde" },
-  it: { outlook: "Previsioni a 4 giorni", inCountry: "Pollini in {country}", worldwide: "Nel mondo" }, pt: { outlook: "Previsão de 4 dias", inCountry: "Pólen em {country}", worldwide: "No mundo" },
+  it: { outlook: "Previsioni a 4 giorni", inCountry: "Pollini in {country}", worldwide: "Nel mondo" }, pt: { outlook: "Previsão a 4 dias", inCountry: "{country}: pólen", worldwide: "No mundo" },
   ca: { outlook: "Previsió a 4 dies", inCountry: "Pol·len a {country}", worldwide: "Arreu del món" }, ro: { outlook: "Prognoză pe 4 zile", inCountry: "Polen în {country}", worldwide: "În lume" },
   nl: { outlook: "Verwachting voor 4 dagen", inCountry: "Pollen in {country}", worldwide: "Wereldwijd" }, sv: { outlook: "4-dygnsprognos", inCountry: "Pollen i {country}", worldwide: "Världen över" },
   da: { outlook: "4-døgnsprognose", inCountry: "Pollen i {country}", worldwide: "Hele verden" }, nb: { outlook: "4-dagersvarsel", inCountry: "Pollen i {country}", worldwide: "Hele verden" },

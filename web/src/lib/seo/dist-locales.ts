@@ -68,7 +68,7 @@ export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   },
   nl: {
     "dist.hourly.heading": `Uurverwachting per stad`,
-    "dist.hourly.intro": `Ga direct naar de uur-tot-uurverwachting voor een grote stad.`,
+    "dist.hourly.intro": `Ga direct naar de verwachting per uur voor een grote stad.`,
     "dist.travel.heading": `Beste reistijd – populaire bestemmingen`,
     "dist.travel.intro": `Ontdek de beste maanden om deze populaire bestemmingen te bezoeken.`,
     "dist.region.europe": `Europa`,

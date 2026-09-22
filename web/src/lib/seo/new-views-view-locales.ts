@@ -712,18 +712,18 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Nível hora a hora",
-            "text": "Um nível de stress térmico codificado por cores para cada hora do dia, para que possa ver quando passa de moderado para elevado ou extremo e organizar a atividade em torno das janelas mais frescas."
+            "text": "Um nível de stress térmico codificado por cores para cada hora do dia, para que possa ver quando passa de moderado para elevado ou extremo e organizar a atividade em torno dos períodos mais frescos."
           },
           {
             "label": "Previsão e conselhos",
-            "text": "Uma previsão a 5 dias do stress térmico máximo diário, mais conselhos de saúde ajustados a cada nível — hidratação, sombra e quando permanecer em interior."
+            "text": "Uma previsão a 5 dias do stress térmico máximo diário, mais conselhos de saúde ajustados a cada nível — hidratação, sombra e quando ficar dentro de casa."
           }
         ]
       },
       "faq": [
         {
           "q": "Qual é a diferença entre a sensação térmica e a temperatura do termómetro molhado?",
-          "a": "A temperatura de sensação térmica (aparente) é o quão quente parece depois de incorporadas a humidade, o vento e o sol — um valor de conforto. A temperatura do termómetro molhado é um limite físico: a temperatura mais baixa que o corpo consegue atingir através da transpiração na humidade atual. A humidade elevada empurra o termómetro molhado para cima e inutiliza o arrefecimento por transpiração, razão pela qual é ela, e não a temperatura do ar, que determina o verdadeiro perigo do calor."
+          "a": "A temperatura de sensação térmica (aparente) é o quão quente parece depois de incorporadas a humidade, o vento e o sol — um valor de conforto. A temperatura do termómetro molhado é um limite físico: a temperatura mais baixa que o corpo consegue atingir através da transpiração na humidade atual. A humidade elevada faz subir a temperatura do termómetro molhado e inutiliza o arrefecimento por transpiração, razão pela qual é ela, e não a temperatura do ar, que determina o verdadeiro perigo do calor."
         },
         {
           "q": "O que significa o nível de stress térmico?",
@@ -745,11 +745,11 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Balanço hídrico",
-            "text": "ET0 de referência versus precipitação ao longo dos próximos 7 dias — o balanço chuva-menos-procura que decide se o solo está a secar e é necessária rega, ou se os campos se mantêm húmidos."
+            "text": "ET0 de referência versus precipitação ao longo dos próximos 7 dias — o balanço entre a chuva e a procura que decide se o solo está a secar e é necessária rega, ou se os campos se mantêm húmidos."
           },
           {
             "label": "Pulverização e geada",
-            "text": "Uma janela aproximada de pulverização e trabalho de campo a partir do vento e da chuva, mais uma vigilância de geada para as noites que se avizinham, para que a deriva, o lavado e os danos por frio sejam visíveis num relance."
+            "text": "Uma janela aproximada de pulverização e trabalho de campo a partir do vento e da chuva, mais uma vigilância de geada para as noites que se avizinham, para que a deriva, a lavagem pela chuva e os danos por frio sejam visíveis num relance."
           }
         ]
       },
@@ -760,7 +760,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         },
         {
           "q": "Como é calculado o balanço hídrico?",
-          "a": "É a precipitação total menos a evapotranspiração de referência (ET0 FAO), somada ao longo da previsão de 7 dias. A ET0 é a procura de água da cultura a partir do modelo meteorológico; quando a chuva fica aquém dela, o balanço é negativo e o solo seca; quando a chuva a excede, o balanço é positivo e os campos recarregam."
+          "a": "É a precipitação total menos a evapotranspiração de referência (ET0 FAO), somada ao longo da previsão de 7 dias. A ET0 é a procura de água da cultura a partir do modelo meteorológico; quando a chuva fica aquém dela, o balanço é negativo e o solo seca; quando a chuva a excede, o balanço é positivo e o solo repõe as suas reservas de água."
         },
         {
           "q": "Isto substitui a inspeção dos meus próprios campos?",
@@ -770,7 +770,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "surf": {
       "intro": {
-        "lead": "A previsão de surf lê o modelo marítimo para uma costa e separa as partes do mar que interessam a um surfista: a ondulação limpa de longo período que gera ondas surfáveis, o marulho da vaga de vento local por cima dela e a temperatura da água que decide o seu fato isotérmico. Todos os valores são obtidos em direto a partir do modelo marítimo do Open-Meteo, em todo o mundo ao longo das costas. Três coisas a verificar:",
+        "lead": "A previsão de surf lê o modelo marítimo para uma costa e separa as partes do mar que interessam a um surfista: a ondulação limpa de longo período que gera ondas surfáveis, o marulho da vaga de vento local por cima dela e a temperatura da água que determina o fato isotérmico a usar. Todos os valores são obtidos em direto a partir do modelo marítimo do Open-Meteo, em todo o mundo ao longo das costas. Três coisas a verificar:",
         "groups": [
           {
             "label": "Ondas e qualidade",
@@ -788,7 +788,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       },
       "faq": [
         {
-          "q": "O que faz uma boa leitura de previsão de surf?",
+          "q": "Como se reconhece uma boa previsão de surf?",
           "a": "Procure uma altura de ondas decente combinada com um período longo. Uma ondulação de 1,5 m a 14 segundos é surf limpo e potente; a mesma altura a 5 segundos é vaga de vento curta e desorganizada. A divisão entre ondulação e vaga de vento mostra que parte do mar é ondulação de fundo organizada."
         },
         {
@@ -805,15 +805,15 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
   "nl": {
     "mountain": {
       "intro": {
-        "lead": "Bergweer draait eigenlijk om hoogte: een dal kan mild zijn terwijl op de top een sneeuwstorm woedt. Deze weergave leest de hoogte van de nulgradgrens (de 0 °C-isotherm), een gemodelleerde sneeuwgrens, en de temperatuur en wind in elke hoogtelaag boven de locatie – de hoogte van elke laag komt uit de geopotentiële hoogte van het model, dus het is het werkelijke niveau in plaats van een vaste temperatuurgradiënt-schatting. Alles van Open-Meteo, wereldwijd. Drie dingen om te controleren:",
+        "lead": "Bergweer draait eigenlijk om hoogte: een dal kan mild zijn terwijl op de top een sneeuwstorm woedt. Deze weergave toont de hoogte van de nulgradengrens (de 0 °C-isotherm), een gemodelleerde sneeuwgrens, en de temperatuur en wind in elke hoogtelaag boven de locatie – de hoogte van elke laag komt uit de geopotentiële hoogte van het model, dus het is het werkelijke niveau in plaats van een vaste temperatuurgradiënt-schatting. Alles van Open-Meteo, wereldwijd. Drie punten om op te letten:",
         "groups": [
           {
-            "label": "Nulgrad- & sneeuwgrens",
+            "label": "Nulgraden- & sneeuwgrens",
             "text": "De hoogte van de 0 °C-grens en de hoogte waarop vallende neerslag in sneeuw overgaat – de twee cijfers die bepalen of het boven regent of sneeuwt, en waar de sneeuwgrens vandaag ligt."
           },
           {
             "label": "Omstandigheden per hoogte",
-            "text": "Temperatuur en wind in elke laag, van de eigen hoogte van de locatie tot hooggebergte-niveaus, zodat je de omstandigheden kunt aflezen op de hoogte waar je daadwerkelijk naartoe gaat."
+            "text": "Temperatuur en wind in elke laag, van de eigen hoogte van de locatie tot hoog in het gebergte, zodat je de omstandigheden kunt aflezen op de hoogte waar je daadwerkelijk naartoe gaat."
           },
           {
             "label": "Sneeuwvalverwachting",
@@ -823,8 +823,8 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       },
       "faq": [
         {
-          "q": "Wat is de nulgradgrens en waarom is die belangrijk?",
-          "a": "De nulgradgrens is de hoogte van de 0 °C-isotherm. Daarboven liggen de temperaturen onder het vriespunt en valt neerslag als sneeuw; daaronder regent het. In de bergen bepaalt die de sneeuwgrens, de lawinesituatie en of een pad beijzeld is – vaak het nuttigste enkele getal."
+          "q": "Wat is de nulgradengrens en waarom is die belangrijk?",
+          "a": "De nulgradengrens is de hoogte van de 0 °C-isotherm. Daarboven liggen de temperaturen onder het vriespunt en valt neerslag als sneeuw; daaronder regent het. In de bergen bepaalt die de sneeuwgrens, de lawinesituatie en of een pad beijzeld is – vaak het allerbelangrijkste getal."
         },
         {
           "q": "Hoe wordt de temperatuur op hoogte bepaald?",
@@ -832,13 +832,13 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         },
         {
           "q": "Is dit een verwachting voor een specifieke top?",
-          "a": "Het is het hoogteprofiel boven de locatie: omstandigheden op de eigen hoogte van de plaats plus elke hogere laag. Lees voor een specifieke top de laag die het dichtst bij de tophoogte ligt. Alles is modelrichtlijn van Open-Meteo, gedurende de dag bijgewerkt."
+          "a": "Het is het hoogteprofiel boven de locatie: omstandigheden op de eigen hoogte van de plaats plus elke hogere laag. Lees voor een specifieke top de laag die het dichtst bij de tophoogte ligt. Alles is een modelindicatie van Open-Meteo, gedurende de dag bijgewerkt."
         }
       ]
     },
     "nowcast": {
       "intro": {
-        "lead": "Een regen-nowcast beantwoordt één heel praktische vraag: heb ik de komende één à twee uur een paraplu nodig? Deze weergave leest de 15-minuten-neerslagreeks van Open-Meteo om je te vertellen of het nu regent, ongeveer wanneer regen naar verwachting begint of stopt, hoe zwaar het wordt, en de kans op regen per uur daarna. Wereldwijd, en het valt terug op de uurverwachting waar de fijnmazige gegevens niet worden gepubliceerd. Drie dingen om te controleren:",
+        "lead": "Een regen-nowcast beantwoordt één heel praktische vraag: heb ik de komende één à twee uur een paraplu nodig? Deze weergave gebruikt de 15-minuten-neerslagreeks van Open-Meteo om je te vertellen of het nu regent, ongeveer wanneer regen naar verwachting begint of stopt, hoe zwaar het wordt, en de kans op regen per uur daarna. Wereldwijd, en het valt terug op de uurverwachting waar de fijnmazige gegevens niet worden gepubliceerd. Drie punten om op te letten:",
         "groups": [
           {
             "label": "Regent het nu?",
@@ -850,7 +850,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Kans op regen per uur",
-            "text": "Een uurlijkse regenkansverwachting die het beeld verder de dag in verlengt zodra het 2-uurs-nowcastvenster afloopt."
+            "text": "Een uurlijkse regenkansverwachting die het beeld verder de dag in verlengt zodra de nowcast van 2 uur afloopt."
           }
         ]
       },
@@ -861,7 +861,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         },
         {
           "q": "Hoe nauwkeurig is de timing?",
-          "a": "Kortetermijntiming is meestal tot op 10–20 minuten nauwkeurig, maar kan verschuiven, vooral bij convectieve buien en onweer die snel ontstaan en weer oplossen. Behandel de start- en stoptijden als een beste schatting en controleer opnieuw naarmate het moment nadert."
+          "a": "Kortetermijntiming is meestal tot op 10–20 minuten nauwkeurig, maar kan verschuiven, vooral bij convectieve buien en onweer die snel ontstaan en weer oplossen. Beschouw de start- en stoptijden als een zo goed mogelijke schatting en controleer opnieuw naarmate het moment nadert."
         },
         {
           "q": "Waarom wordt soms een uurweergave getoond in plaats van stappen van 15 minuten?",
@@ -871,15 +871,15 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "soaring": {
       "intro": {
-        "lead": "Bij zweefvliegen draait alles om de opstijgende lucht. Deze weergave leest de hoogte van de convectieve grenslaag – hoe hoog thermiek een zweefvliegtuig of paraglider kan dragen voordat de stijgwind wegvalt – samen met hoe instabiel de lucht is (CAPE en de lifted index), de cumulus-wolkenbasis die de bruikbare band afdekt, en de wind op de niveaus waarop je daadwerkelijk vliegt. Alles wordt live berekend uit Open-Meteo, wereldwijd. Drie dingen om te controleren:",
+        "lead": "Bij zweefvliegen draait alles om de opstijgende lucht. Deze weergave toont de hoogte van de convectieve grenslaag – hoe hoog thermiek een zweefvliegtuig of paraglider kan dragen voordat de stijgwind wegvalt – samen met hoe instabiel de lucht is (CAPE en de lifted index), de cumulus-wolkenbasis die de bruikbare hoogte begrenst, en de wind op de niveaus waarop je daadwerkelijk vliegt. Alles wordt live berekend uit Open-Meteo, wereldwijd. Drie punten om op te letten:",
         "groups": [
           {
             "label": "Thermiektop & sterkte",
-            "text": "De grenslaaghoogte is het plafond waar thermiek tot klimt; samen met de instabiliteit geeft die een snelle inschatting van zwak tot sterk over hoe hoog en hoe krachtig de stijgwind vandaag wordt."
+            "text": "De grenslaaghoogte is het plafond tot waar thermiek klimt; samen met de instabiliteit geeft die een snelle inschatting van zwak tot sterk over hoe hoog en hoe krachtig de stijgwind vandaag wordt."
           },
           {
-            "label": "Beste venster",
-            "text": "Thermiek bouwt op naarmate de grond opwarmt en neemt tegen de avond af – de pagina kiest het beste aaneengesloten venster van de dag en de piekhoogte ervan, zodat je kunt plannen wanneer je start."
+            "label": "Beste periode",
+            "text": "Thermiek ontwikkelt zich naarmate de grond opwarmt en neemt tegen de avond af – de pagina kiest de beste aaneengesloten periode van de dag en de piekhoogte daarin, zodat je kunt plannen wanneer je start."
           },
           {
             "label": "Hoogtewind",
@@ -890,7 +890,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       "faq": [
         {
           "q": "Wat maakt een goede zweefvliegdag?",
-          "a": "Een diepe convectieve grenslaag (hoge thermiektop) samen met voldoende instabiliteit zodat de thermiek stijgkrachtig is, matige wind zodat ze niet uit elkaar wordt gescheurd, en een wolkenbasis die hoog genoeg is voor een bruikbare werkband. Deze weergave toont alle vier, zodat je de dag in één oogopslag kunt beoordelen."
+          "a": "Een diepe convectieve grenslaag (hoge thermiektop) samen met voldoende instabiliteit zodat de thermiek stijgkrachtig is, matige wind zodat ze niet uit elkaar wordt gescheurd, en een wolkenbasis die hoog genoeg is voor een bruikbare werkhoogte. Deze weergave toont alle vier, zodat je de dag in één oogopslag kunt beoordelen."
         },
         {
           "q": "Wat is de grenslaaghoogte en waarom is die belangrijk?",
@@ -898,21 +898,21 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         },
         {
           "q": "Waar komen de zweefvlieggegevens vandaan?",
-          "a": "De grenslaaghoogte, CAPE, lifted index en hoogtewind worden berekend uit numerieke weermodellen via Open-Meteo, wereldwijd. Het is modelrichtlijn die gedurende de dag wordt bijgewerkt – controleer altijd de officiële luchtvaart- en locatieverwachting voordat je vliegt."
+          "a": "De grenslaaghoogte, CAPE, lifted index en hoogtewind worden berekend uit numerieke weermodellen via Open-Meteo, wereldwijd. Het is een modelindicatie die gedurende de dag wordt bijgewerkt – controleer altijd de officiële luchtvaart- en locatieverwachting voordat je vliegt."
         }
       ]
     },
     "heatstress": {
       "intro": {
-        "lead": "Hitte is gevaarlijk minder vanwege het getal op de thermometer dan vanwege wat het met het lichaam doet – en dat hangt af van de luchtvochtigheid. Deze weergave leest de gevoelstemperatuur en de natteboltemperatuur, het cijfer dat bepaalt hoe goed transpireren je nog kan koelen, en versmelt ze tot een WBGT-nabij hittestressniveau van geen tot extreem. Alles van Open-Meteo, wereldwijd. Drie dingen om te controleren:",
+        "lead": "Hitte is niet zozeer gevaarlijk door het getal op de thermometer als wel door wat ze met het lichaam doet – en dat hangt af van de luchtvochtigheid. Deze weergave gebruikt de gevoelstemperatuur en de natteboltemperatuur, het cijfer dat bepaalt hoe goed transpireren je nog kan koelen, en combineert ze tot een hittestressniveau van geen tot extreem dat de WBGT benadert. Alles van Open-Meteo, wereldwijd. Drie punten om op te letten:",
         "groups": [
           {
             "label": "Gevoels- vs. natteboltemperatuur",
-            "text": "De gevoelstemperatuur verrekent luchtvochtigheid, wind en zon; de natteboltemperatuur is de harde fysiologische grens – het punt waarna transpireren het lichaam niet meer kan koelen. Samen zeggen ze hoe de hitte werkelijk aanvoelt en hoe riskant die is."
+            "text": "De gevoelstemperatuur verrekent luchtvochtigheid, wind en zon; de natteboltemperatuur is de harde fysiologische grens – het punt waarboven transpireren het lichaam niet meer kan koelen. Samen zeggen ze hoe de hitte werkelijk aanvoelt en hoe riskant die is."
           },
           {
             "label": "Niveau per uur",
-            "text": "Een kleurgecodeerd hittestressniveau voor elk uur van de dag, zodat je kunt zien wanneer het van matig naar hoog of extreem gaat en activiteiten rond de koelere vensters kunt plannen."
+            "text": "Een kleurgecodeerd hittestressniveau voor elk uur van de dag, zodat je kunt zien wanneer het van matig naar hoog of extreem gaat en activiteiten rond de koelere uren kunt plannen."
           },
           {
             "label": "Verwachting & advies",
@@ -927,21 +927,21 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         },
         {
           "q": "Wat betekent het hittestressniveau?",
-          "a": "Het is een WBGT-nabije schaal van geen via matig, hoog en zeer hoog tot extreem, hoofdzakelijk afgeleid van de natteboltemperatuur (of de gevoelstemperatuur waar de nattebol niet beschikbaar is). Hogere niveaus betekenen dat het lichaam warmte minder effectief afgeeft, dus inspanning wordt eerder riskant – bij elk niveau hoort passend gezondheidsadvies."
+          "a": "Het is een schaal die de WBGT benadert, van geen via matig, hoog en zeer hoog tot extreem, hoofdzakelijk afgeleid van de natteboltemperatuur (of de gevoelstemperatuur waar de nattebol niet beschikbaar is). Hogere niveaus betekenen dat het lichaam warmte minder effectief afgeeft, dus inspanning wordt eerder riskant – bij elk niveau hoort passend gezondheidsadvies."
         },
         {
           "q": "Waar komen de hittestressgegevens vandaan?",
-          "a": "Gevoels- en natteboltemperatuur, luchtvochtigheid en UV worden berekend uit numerieke weermodellen via Open-Meteo, wereldwijd, en het hittestressniveau wordt daaruit afgeleid. Alles is modelrichtlijn die gedurende de dag wordt bijgewerkt, geen vervanging voor officiële hittewaarschuwingen."
+          "a": "Gevoels- en natteboltemperatuur, luchtvochtigheid en UV worden berekend uit numerieke weermodellen via Open-Meteo, wereldwijd, en het hittestressniveau wordt daaruit afgeleid. Alles is een modelindicatie die gedurende de dag wordt bijgewerkt, geen vervanging voor officiële hittewaarschuwingen."
         }
       ]
     },
     "farming": {
       "intro": {
-        "lead": "Landbouwweer draait om de wortelzone, niet alleen om de lucht: hoe warm en hoe nat de bodem is, en of de regen bijhoudt wat het gewas verdampt. Deze weergave leest bodemtemperatuur en -vocht op meerdere dieptes, de referentieverdamping (ET0, de gewaswatervraag) en de neerslag, en berekent daaruit de 7-daagse waterbalans – alles van Open-Meteo, wereldwijd. Drie dingen om te controleren:",
+        "lead": "Landbouwweer draait om de wortelzone, niet alleen om de lucht: hoe warm en hoe nat de bodem is, en of de regen bijhoudt wat het gewas verdampt. Deze weergave toont bodemtemperatuur en -vocht op meerdere dieptes, de referentieverdamping (ET0, de gewaswatervraag) en de neerslag, en berekent daaruit de 7-daagse waterbalans – alles van Open-Meteo, wereldwijd. Drie punten om op te letten:",
         "groups": [
           {
             "label": "Bodemprofiel",
-            "text": "Bodemtemperatuur en -vocht van het oppervlak tot 81 cm diep, zodat je kunt zien of het zaaibed warm genoeg is om te zaaien en hoe goed de wortelzone met water is opgeladen."
+            "text": "Bodemtemperatuur en -vocht van het oppervlak tot 81 cm diep, zodat je kunt zien of het zaaibed warm genoeg is om te zaaien en hoe goed de wortelzone van water is voorzien."
           },
           {
             "label": "Waterbalans",
@@ -949,14 +949,14 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Spuiten & vorst",
-            "text": "Een globaal spuit- en veldwerkvenster op basis van wind en regen, plus een vorstwacht voor de komende nachten, zodat afdrift, afspoeling en koudeschade in één oogopslag zichtbaar zijn."
+            "text": "Een globaal spuit- en veldwerkvenster op basis van wind en regen, plus vorstbewaking voor de komende nachten, zodat afdrift, afspoeling en koudeschade in één oogopslag zichtbaar zijn."
           }
         ]
       },
       "faq": [
         {
           "q": "Wat vertellen bodemtemperatuur en -vocht per diepte mij?",
-          "a": "Oppervlaktelagen reageren snel op zon en regen, terwijl diepere lagen (tot 81 cm) langzaam veranderen en de werkelijke waterreserve in de wortelzone tonen. De bodemtemperatuur op zaaidiepte bepaalt of zaden kiemen; het diepe vocht vertelt je hoeveel buffer het gewas heeft voordat het droogte voelt."
+          "a": "Oppervlaktelagen reageren snel op zon en regen, terwijl diepere lagen (tot 81 cm) langzaam veranderen en de werkelijke waterreserve in de wortelzone tonen. De bodemtemperatuur op zaaidiepte bepaalt of zaden kiemen; het diepe vocht vertelt je hoeveel buffer het gewas heeft voordat het last krijgt van droogte."
         },
         {
           "q": "Hoe wordt de waterbalans berekend?",
@@ -964,21 +964,21 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         },
         {
           "q": "Vervangt dit het inspecteren van mijn eigen velden?",
-          "a": "Nee. Het is modelrichtlijn van Open-Meteo – bodem, ET0 en regen voor de rastercel van de locatie, gedurende de dag bijgewerkt. Lokaal bodemtype, hellingsgraad, drainage en gewasstadium veranderen het werkelijke beeld, dus gebruik het om te plannen en bevestig altijd ter plaatse."
+          "a": "Nee. Het is een modelindicatie van Open-Meteo – bodem, ET0 en regen voor de rastercel van de locatie, gedurende de dag bijgewerkt. Lokaal bodemtype, hellingsgraad, drainage en gewasstadium veranderen het werkelijke beeld, dus gebruik het om te plannen en bevestig altijd ter plaatse."
         }
       ]
     },
     "surf": {
       "intro": {
-        "lead": "De surfverwachting leest het marinemodel voor een kustlijn en scheidt de delen van de zee die er voor een surfer toe doen: de zuivere langperiodige deining die berijdbare golven maakt, de lokale windgolfkabbeling die erbovenop ligt, en de watertemperatuur die je wetsuit bepaalt. Elk cijfer komt live uit het marinemodel van Open-Meteo, wereldwijd langs de kusten. Drie dingen om te controleren:",
+        "lead": "De surfverwachting gebruikt het zeemodel voor een kustlijn en scheidt de delen van de zee die er voor een surfer toe doen: de zuivere langperiodige deining die berijdbare golven maakt, de onrustige lokale windgolven die erbovenop liggen, en de watertemperatuur die je wetsuit bepaalt. Elk cijfer komt live uit het zeemodel van Open-Meteo, wereldwijd langs de kusten. Drie punten om op te letten:",
         "groups": [
           {
             "label": "Golven & kwaliteit",
-            "text": "Significante golfhoogte en -periode plus een grove surfkwaliteitsinschatting – langperiodige deining van gemiddelde hoogte scoort het best, vlak water of korte windkabbeling scoort laag."
+            "text": "Significante golfhoogte en -periode plus een grove inschatting van de surfkwaliteit – langperiodige deining van gemiddelde hoogte scoort het best, vlak water of korte, onrustige windgolven scoren laag."
           },
           {
             "label": "Deining vs. windgolf",
-            "text": "De hoogte en periode van de grondzee, gescheiden van de lokaal door de wind opgewekte golf, zodat je zuivere surf in één oogopslag van winderige kabbeling kunt onderscheiden."
+            "text": "De hoogte en periode van de grondzee, gescheiden van de lokaal door de wind opgewekte golf, zodat je zuivere surf in één oogopslag van onrustige windgolven kunt onderscheiden."
           },
           {
             "label": "Richting & temperatuur",
@@ -989,15 +989,15 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       "faq": [
         {
           "q": "Wat maakt een goede surfverwachting?",
-          "a": "Zoek naar een behoorlijke golfhoogte in combinatie met een lange periode. Een deining van 1,5 m bij 14 seconden is zuivere, krachtige surf; dezelfde hoogte bij 5 seconden is korte, rommelige windgolf. De uitsplitsing van deining versus windgolf toont hoeveel van de zee geordende grondzee is."
+          "a": "Let op een behoorlijke golfhoogte in combinatie met een lange periode. Een deining van 1,5 m bij 14 seconden is zuivere, krachtige surf; dezelfde hoogte bij 5 seconden is korte, rommelige windgolf. De uitsplitsing van deining versus windgolf toont hoeveel van de zee geordende grondzee is."
         },
         {
           "q": "Wat is het verschil tussen deining en windgolf?",
-          "a": "Deining is langperiodige energie die van verre stormen heeft gereisd en aankomt als zuivere, geordende golven – de goede surf. Windgolf is kortperiodige kabbeling die de lokale wind erbovenop opwekt. Een groter deiningsaandeel betekent zuiverdere, beter surfbare golven."
+          "a": "Deining is langperiodige energie die van verre stormen heeft gereisd en aankomt als zuivere, geordende golven – de goede surf. Windgolf is kortperiodige, onrustige golfslag die de lokale wind erbovenop opwekt. Een groter deiningsaandeel betekent zuiverdere, beter surfbare golven."
         },
         {
           "q": "Waar komen de surfgegevens vandaan?",
-          "a": "Golfhoogte, periode, deining, windgolf, richting en zeewatertemperatuur komen uit het Open-Meteo-marinemodel, gedurende de dag bijgewerkt. Het dekt kustlijnen en de open oceaan, dus binnenlandpunten tonen geen gegevens."
+          "a": "Golfhoogte, periode, deining, windgolf, richting en zeewatertemperatuur komen uit het zeemodel van Open-Meteo, gedurende de dag bijgewerkt. Het dekt kustlijnen en de open oceaan, dus voor punten in het binnenland zijn er geen gegevens."
         }
       ]
     }

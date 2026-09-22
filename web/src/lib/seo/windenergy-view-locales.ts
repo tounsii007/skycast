@@ -115,7 +115,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Previsão de produção",
-          "text": "Uma previsão a 7 dias do fator de capacidade médio diário e do vento ao cubo, para ver num relance os períodos ventosos e de elevada produção, bem como as acalmias."
+          "text": "Uma previsão a 7 dias do fator de capacidade médio diário e do vento à altura do cubo, para ver num relance os períodos ventosos e de elevada produção, bem como as acalmias."
         }
       ]
     },
@@ -136,11 +136,11 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "nl": {
     "intro": {
-      "lead": "Bij windenergie draait het vooral om de wind op ashoogte, niet om die aan de grond: de rotor van een moderne turbine bevindt zich op 100–180 m hoogte, waar de wind sterker en gelijkmatiger is dan de bries die je voelt. Deze weergave leest de windsnelheid en -richting op 10, 80, 120 en 180 m en voert de wind op ashoogte vervolgens door de vermogenscurve van een generieke onshore windturbine om een capaciteitsfactor te schatten. Elk cijfer komt live van Open-Meteo, wereldwijd. Drie dingen om te controleren:",
+      "lead": "Bij windenergie draait het vooral om de wind op ashoogte, niet om die aan de grond: de rotor van een moderne turbine bevindt zich op 100–180 m hoogte, waar de wind sterker en gelijkmatiger is dan de bries die je voelt. Deze weergave toont de windsnelheid en -richting op 10, 80, 120 en 180 m en voert de wind op ashoogte vervolgens door de vermogenscurve van een generieke onshore windturbine om een capaciteitsfactor te schatten. Elk cijfer komt live van Open-Meteo, wereldwijd. Drie punten om op te letten:",
       "groups": [
         {
           "label": "Windprofiel per hoogte",
-          "text": "Windsnelheid op elk niveau, van 10 m tot 180 m – de verticale windschering die laat zien waarom turbines hoog zijn en hoeveel sterker de wind bij de rotor is dan aan het grondniveau."
+          "text": "Windsnelheid op elk niveau, van 10 m tot 180 m – de verticale windschering die laat zien waarom turbines hoog zijn en hoeveel sterker de wind bij de rotor is dan op grondniveau."
         },
         {
           "label": "Vermogenscurve en capaciteitsfactor",
@@ -158,8 +158,8 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         "a": "Het is het aandeel van het nominale vermogen van een turbine dat deze bij de gegeven wind daadwerkelijk levert. Bij 40 % wekt de turbine 40 % van haar maximum op. Hij ontstaat door de wind op ashoogte door een generieke vermogenscurve te voeren: onder ~3 m/s is er niets, de opwekking stijgt steil tot het nominale vermogen bij ~12 m/s, en boven ~25 m/s valt de turbine stil om zichzelf te beschermen."
       },
       {
-        "q": "Waarom de wind op 120 m gebruiken in plaats van aan het grondniveau?",
-        "a": "De rotor van een turbine bestrijkt ruwweg 100–180 m hoogte, waar de wind duidelijk sterker is dan op het niveau van 10 m dat een weerapp meestal toont – omdat wrijving met de grond de wind aan het grondniveau afremt. Windvermogen schaalt met de derde macht van de snelheid, dus dat verschil is doorslaggevend, en daarom leest deze weergave de wind op ashoogte."
+        "q": "Waarom de wind op 120 m gebruiken in plaats van op grondniveau?",
+        "a": "De rotor van een turbine bestrijkt ruwweg 100–180 m hoogte, waar de wind duidelijk sterker is dan op het niveau van 10 m dat een weerapp meestal toont – omdat wrijving met de grond de wind op grondniveau afremt. Windvermogen schaalt met de derde macht van de snelheid, dus dat verschil is doorslaggevend, en daarom leest deze weergave de wind op ashoogte."
       },
       {
         "q": "Is dit gekoppeld aan een specifiek windpark?",

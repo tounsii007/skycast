@@ -113,7 +113,7 @@ export const FIRE_SITE_FACT_DATA: Record<string, FireSiteFactDict> = {
   pt: {
     breakSoaking: "Vem aí uma pausa a sério: {day} traz {mm}, o suficiente para reiniciar o relógio da secura de que depende todo o índice e para manter húmidos os combustíveis finos durante dias depois de a chuva passar.",
     breakLight: "A pausa que se aproxima é ténue — {day} traz {mm}. Chega para pôr a contagem da secura a zero, mas não para molhar a manta morta mais funda, pelo que o alívio dura mais ou menos o mesmo tempo que a nuvem.",
-    breakNone: "Nada dentro da janela de previsão interrompe a secagem: o dia mais húmido que aí vem oferece {mm}. No final dela, {city} leva {days} dias sem chuva que conte, e a partir daí os restantes fatores vão-se somando uns aos outros.",
+    breakNone: "Nada dentro da janela de previsão interrompe a secagem: o dia mais chuvoso que aí vem oferece {mm}. No final dela, este local ({city}) leva {days} dias sem chuva que conte, e a partir daí os restantes fatores vão-se somando uns aos outros.",
     driverWind: "Aqui é o vento que carrega o perigo: vale {share} do índice, e tudo o que o terreno acrescenta vale {fuel}. É esta a metade do número que pode mudar dentro de uma hora e não ao longo de uma estação.",
     driverFuel: "Este é um índice comandado pelo combustível e não pelo vento — o ar em movimento contribui com {share} e o estado do terreno com os restantes {fuel}. Um dia de calma não o faz descer.",
     outlookBuildingToBand: "A semana sobe em vez de se manter: o dia de pico é {day}, {delta} pontos acima de hoje e já do outro lado da linha, no nível {band}. As barras mostram a subida; o que lhe muda o sentido é o salto de categoria.",

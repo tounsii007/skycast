@@ -47,7 +47,7 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
   },
   nl: {
     relief: [
-      "{name} komt uit op {summitM} m, {relief} m boven de dalbodem op {valleyM} m. Bij de standaardgradiënt van de temperatuur is dat hoogteverschil alleen al goed voor zo'n {lapse} °C tussen startpunt en top, nog zonder de wind mee te rekenen.",
+      "{name} is {summitM} m hoog, {relief} m boven de dalbodem op {valleyM} m. Bij de standaardgradiënt van de temperatuur is dat hoogteverschil alleen al goed voor zo'n {lapse} °C tussen startpunt en top, nog zonder de wind mee te rekenen.",
       "Van {valleyM} m in het dal tot {summitM} m op de top overbrugt {name} {relief} m hoogteverschil – onderweg naar boven zo'n {lapse} °C afkoeling, en dat is het getal dat bepaalt wat er in de rugzak gaat.",
     ],
     prominence: [

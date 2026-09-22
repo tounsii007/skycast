@@ -136,7 +136,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
   },
   "nl": {
     "intro": {
-      "lead": "Natuurbranden ontstaan en verspreiden zich wanneer vier dingen samenvallen: hitte, droge lucht, wind en vegetatie die al een tijd geen regen heeft gezien. Er is geen enkele kant-en-klare index voor, dus deze weergave combineert die ingrediënten tot een interpreteerbare index voor natuurbrandgevaar van 0–100 voor elke locatie, toont elk ingrediënt erachter en projecteert het gevaar over de komende week. Het is een modelrichtlijn om de omstandigheden te begrijpen – geen officiële brandwaarschuwing. Drie dingen om te controleren:",
+      "lead": "Natuurbranden ontstaan en verspreiden zich wanneer vier dingen samenvallen: hitte, droge lucht, wind en vegetatie die al een tijd geen regen heeft gezien. Er is geen enkele kant-en-klare index voor, dus deze weergave combineert die ingrediënten tot een interpreteerbare index voor natuurbrandgevaar van 0–100 voor elke locatie, toont elk ingrediënt erachter en projecteert het gevaar over de komende week. Het is een modelindicatie om de omstandigheden te begrijpen – geen officiële brandwaarschuwing. Drie punten om op te letten:",
       "groups": [
         {
           "label": "Index voor natuurbrandgevaar",
@@ -144,11 +144,11 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
         },
         {
           "label": "De ingrediënten",
-          "text": "De waarden achter de index: de temperatuur, de laagste luchtvochtigheid van de dag, de piekwind, het dampdrukdeficit (hoe dorstig de lucht is) en hoeveel dagen het geleden is sinds noemenswaardige regen."
+          "text": "De waarden achter de index: de temperatuur, de laagste luchtvochtigheid van de dag, de piekwind, het dampdrukdeficit (hoe dorstig de lucht is) en hoeveel dagen het geleden is dat er noemenswaardige regen viel."
         },
         {
           "label": "Vooruitzicht voor 7 dagen",
-          "text": "De index voor natuurbrandgevaar geprojecteerd over de komende week, met de droogte meegenomen, zodat een opbouwende periode van brandgevaarlijk weer zichtbaar is voordat die piekt."
+          "text": "De verwachte index voor natuurbrandgevaar voor de komende week, met de droogte meegenomen, zodat een opbouwende periode van brandgevaarlijk weer zichtbaar is voordat die piekt."
         }
       ]
     },
@@ -159,7 +159,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Is dit een officiële brandwaarschuwing?",
-        "a": "Nee. Het is een modelrichtlijn afgeleid van de voorspellingsgegevens van Open-Meteo om je te helpen de omstandigheden rond natuurbrandgevaar te begrijpen. Officiële klasseringen en verboden rond natuurbrandgevaar komen van nationale instanties (bijvoorbeeld een brandweerdienst of een bosbeheersautoriteit) en hebben altijd voorrang. Neem nooit beslissingen over veiligheid of stoken op basis van deze pagina alleen."
+        "a": "Nee. Het is een modelindicatie afgeleid van de voorspellingsgegevens van Open-Meteo om je te helpen de omstandigheden rond natuurbrandgevaar te begrijpen. Officiële klasseringen en verboden rond natuurbrandgevaar komen van nationale instanties (bijvoorbeeld een brandweerdienst of een bosbeheersautoriteit) en hebben altijd voorrang. Neem nooit beslissingen over veiligheid of stoken op basis van deze pagina alleen."
       },
       {
         "q": "Waarom zijn “dagen zonder regen” zo belangrijk?",

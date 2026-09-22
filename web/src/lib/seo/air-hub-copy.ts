@@ -137,13 +137,13 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     pmWho: "abaixo do valor-guia anual da OMS de 5 µg/m³",
     pmEu: "entre o valor-guia anual da OMS de 5 µg/m³ e o limite da UE de 25",
     pmOver: "acima do limite da UE de 25 µg/m³",
-    nowTitle: "A qualidade do ar agora onde estás",
+    nowTitle: "A qualidade do ar agora onde está",
     allValues: "Todos os valores do ar para {city}",
     limitsTitle: "Valores-guia da OMS contra os limites da UE",
     limitsLead:
       "Dois conjuntos de números descrevem o mesmo ar. A Organização Mundial da Saúde publica valores-guia baseados na saúde: a concentração abaixo da qual não se mede dano. A União Europeia fixa valores-limite juridicamente vinculativos, que ponderam a saúde face ao que é técnica e economicamente alcançável. Desde 2021 o valor-guia da OMS para partículas finas é de 5 µg/m³ em média anual; o limite europeu em vigor é cinco vezes maior.",
     limitsNote:
-      "Essa diferença é a razão de uma cidade poder estar na faixa «boa» do índice europeu e ainda assim ficar acima do nível que a OMS considera seguro: a faixa mede o cumprimento da política europeia, não a evidência médica. A diretiva revista corta metade dessa distância a partir de 2030. Até lá, a faixa é a afirmação legal e o número em µg/m³ é a afirmação sanitária.",
+      "Essa diferença é a razão de uma cidade poder estar na faixa «boa» do índice europeu e ainda assim ficar acima do nível que a OMS considera seguro: a faixa mede o cumprimento da política europeia, não a evidência médica. A diretiva revista reduz essa diferença para metade a partir de 2030. Até lá, leia a faixa como uma indicação legal e o valor em µg/m³ como a indicação sanitária.",
     colWho: "Valor-guia OMS",
     colEu: "Limite UE",
     colEu2030: "UE a partir de 2030",

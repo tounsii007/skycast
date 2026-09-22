@@ -182,11 +182,11 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA3": "Não — aplica a curva de potência de uma turbina eólica terrestre moderna genérica ao vento modelado neste local ({city}), pelo que é um fator de capacidade indicativo e não a produção de uma máquina específica. O tipo de turbina, a altura do cubo e a localização de um parque real alterariam os valores, mas o perfil e a previsão continuam a mostrar quando o vento é favorável."
   },
   "nl": {
-    "windenergy.metaTitle": "Windenergie in {city} – Wind op ashoogte en capaciteitsfactor",
+    "windenergy.metaTitle": "Windenergie in {city} – wind op ashoogte en capaciteitsfactor",
     "windenergy.metaDesc": "Windenergieweer voor {city}, {country}: wind op 10/80/120/180 m, windstoten en een geschatte capaciteitsfactor van een turbine, plus een opwekkingsverwachting voor 7 dagen.",
     "windenergy.h1": "Windenergie voor {city}, {country}",
     "windenergy.breadcrumb": "Windenergie",
-    "windenergy.hubMetaTitle": "Windenergieweer – Wind op ashoogte, capaciteitsfactor en opwekkingsverwachting",
+    "windenergy.hubMetaTitle": "Windenergieweer – wind op ashoogte, capaciteitsfactor en opwekkingsverwachting",
     "windenergy.hubMetaDesc": "Windenergieweer voor elke locatie ter wereld: wind op 10/80/120/180 m, windstoten en een geschatte capaciteitsfactor van een turbine op basis van een standaard vermogenscurve, plus een opwekkingsverwachting voor 7 dagen.",
     "windenergy.hubH1": "Windenergie wereldwijd",
     "windenergy.hubTagline": "Wind op ashoogte, capaciteitsfactor en opwekkingsverwachting voor elk punt op aarde.",
@@ -219,7 +219,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.meanWind": "Gemiddelde wind",
     "windenergy.source": "De wind op 10/80/120/180 m, de windstoten en de richting komen van numerieke weermodellen via Open-Meteo; de capaciteitsfactor past de vermogenscurve van een generieke onshore windturbine toe (aanloop 3, nominaal 12, afslag 25 m/s) en is indicatief, niet de opwekking van een specifieke machine.",
     "windenergy.faqQ1": "Hoeveel windenergie is er op dit moment beschikbaar in {city}?",
-    "windenergy.faqA1": "De wind op {height} ashoogte bij {city} is momenteel ongeveer {hub}, waarmee een generieke onshore windturbine op ruwweg {cf} van zijn nominale vermogen komt. De wind neemt toe met de hoogte, dus de wind op ashoogte is sterker dan de wind aan het grondniveau – zie het profiel hierboven.",
+    "windenergy.faqA1": "De wind op {height} ashoogte bij {city} is momenteel ongeveer {hub}, waarmee een generieke onshore windturbine op ruwweg {cf} van zijn nominale vermogen komt. De wind neemt toe met de hoogte, dus de wind op ashoogte is sterker dan de wind op grondniveau – zie het profiel hierboven.",
     "windenergy.faqQ2": "Waarom wordt de wind op 120 m gebruikt in plaats van aan de grond?",
     "windenergy.faqA2": "De rotor van een turbine bestrijkt ruwweg 100–180 m hoogte, waar de wrijving met de grond de wind niet meer afremt, zodat die duidelijk sterker is dan de wind op 10 m die een weerapp meestal toont. Windvermogen schaalt met de derde macht van de snelheid, dus dat verschil is doorslaggevend – daarom leest deze weergave de wind op ashoogte.",
     "windenergy.faqA2Site": "In {city} is dat verschil nu {surface} op 10 m tegenover {hub} op {height} – een factor {ratio}.",

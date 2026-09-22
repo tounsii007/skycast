@@ -332,7 +332,7 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     "city.count.3": "Pagina adună {n} orașe.",
   },
   nl: {
-    spanNS: "De lijst loopt van {north} in het noorden tot {south} in het zuiden, ruim {km} km uit elkaar.",
+    spanNS: "De lijst loopt van {north} in het noorden tot {south} in het zuiden, ongeveer {km} km uit elkaar.",
     "spanNS.2": "Tussen {north} in het uiterste noorden en {south} in het zuiden ligt zo'n {km} km.",
     "spanNS.3": "{north} en {south} markeren de twee uiteinden van deze pagina – zo'n {km} km uit elkaar.",
     highest: "Het hoogste punt op deze pagina is {name}, met {m} m.",
@@ -340,7 +340,7 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
     spread: "Vandaag valt het beeld uiteen: {warm} meldt {warmT}, {cool} blijft op {coolT} – {delta} verschil.",
     "spread.2": "Tussen {warm} met {warmT} en {cool} met {coolT} zit vandaag {delta}.",
     "spread.3": "Wie vandaag warmte zoekt, zit goed in {warm} met {warmT}; in {cool} is het {coolT}.",
-    warmest: "De hoogste waarde op dit moment is {name}, met {temp}.",
+    warmest: "De hoogste temperatuur op dit moment heeft {name}, met {temp}.",
     "warmest.2": "{name} voert de pagina vandaag aan met {temp}.",
     dryCount: "{dry} van {total} blijven vandaag droog.",
     "dryCount.2": "Voor vandaag staan {dry} van {total} zonder noemenswaardige regen.",

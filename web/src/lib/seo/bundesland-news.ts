@@ -1115,8 +1115,8 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Storm in Zuid-Holland – de winderigste steden live",
         metaDesc: "Live windranglijst voor Zuid-Holland: de winderigste steden van de Randstad, van Rotterdam en Den Haag tot de Noordzeekust, elk uur bijgewerkt.",
         lead: (d) => d.city
-          ? `In Zuid-Holland staat de wind nu het strakst in ${d.city} – ${round(d.value!)} km/h. Van de kust bij Den Haag tot de haven van Rotterdam voert deze live ranglijst de ${d.count} winderigste steden van de dichtstbevolkte provincie aan, elk uur gesorteerd.`
-          : "Hoe hard giert de wind over de Randstad en de Zuid-Hollandse kust? Deze live ranglijst rangschikt Rotterdam, Den Haag, Leiden en meer op windsnelheid zodra er metingen zijn.",
+          ? `In Zuid-Holland staat de wind nu het strakst in ${d.city} – ${round(d.value!)} km/h. Van de kust bij Den Haag tot de haven van Rotterdam zet deze live ranglijst de ${d.count} winderigste steden van de dichtstbevolkte provincie op een rij, elk uur gesorteerd.`
+          : "Hoe hard giert de wind over de Randstad en de Zuid-Hollandse kust? Deze live ranglijst rangschikt Rotterdam, Den Haag, Leiden en andere steden op windsnelheid zodra er metingen zijn.",
       },
       en: {
         title: "Storms in South Holland — Live Wind & Rain",
@@ -1191,8 +1191,8 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Storm in provincie Utrecht – de winderigste steden live",
         metaDesc: "Live windranglijst voor de provincie Utrecht: de winderigste steden in het hart van Nederland, van de stad Utrecht tot de Heuvelrug, elk uur bijgewerkt.",
         lead: (d) => d.city
-          ? `In de provincie Utrecht waait het nu het hardst in ${d.city} – ${round(d.value!)} km/h. In het hart van Nederland, van de domstad tot de Utrechtse Heuvelrug, voert deze live ranglijst de ${d.count} winderigste steden aan, elk uur gesorteerd.`
-          : "Hoe stormachtig is het in de provincie Utrecht? Deze live ranglijst rangschikt Utrecht, Amersfoort en meer op windsnelheid zodra er weer metingen zijn.",
+          ? `In de provincie Utrecht waait het nu het hardst in ${d.city} – ${round(d.value!)} km/h. In het hart van Nederland, van de Domstad tot de Utrechtse Heuvelrug, zet deze live ranglijst de ${d.count} winderigste steden op een rij, elk uur gesorteerd.`
+          : "Hoe stormachtig is het in de provincie Utrecht? Deze live ranglijst rangschikt Utrecht, Amersfoort en andere steden op windsnelheid zodra er weer metingen zijn.",
       },
       en: {
         title: "Storms in Utrecht — Live Wind & Rain",
@@ -1229,7 +1229,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Live hitteranglijst voor de provincie Utrecht: de heetste steden in het hart van Nederland, van de stad Utrecht tot Amersfoort, elk uur bijgewerkt.",
         lead: (d) => d.city
           ? `Het heetst is het in de provincie Utrecht nu in ${d.city} met ${round(d.value!)} °C. Ver van zee, in het hart van het land, kan de warmte flink oplopen – deze live ranglijst toont de ${d.count} warmste steden, elk uur bijgewerkt.`
-          : "Waar loopt de hitte in de provincie Utrecht het hoogst op? Zodra er metingen zijn, sorteert deze live ranglijst Utrecht, Amersfoort en meer op temperatuur.",
+          : "Waar loopt de hitte in de provincie Utrecht het hoogst op? Zodra er metingen zijn, sorteert deze live ranglijst Utrecht, Amersfoort en andere steden op temperatuur.",
       },
       en: {
         title: "Heatwave in Utrecht — Live Temperatures",
@@ -1267,8 +1267,8 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Storm in Noord-Brabant – de winderigste steden live",
         metaDesc: "Live windranglijst voor Noord-Brabant: de winderigste steden van Eindhoven en Tilburg tot Breda en Den Bosch, elk uur bijgewerkt.",
         lead: (d) => d.city
-          ? `In Noord-Brabant waait het nu het hardst in ${d.city} – ${round(d.value!)} km/h. Over de Brabantse zandgronden en de Kempen voert deze live ranglijst de ${d.count} winderigste steden van de provincie aan, elk uur gesorteerd.`
-          : "Hoe stormachtig is het in Brabant? Deze live ranglijst rangschikt Eindhoven, Tilburg, Breda en meer op windsnelheid zodra er metingen zijn.",
+          ? `In Noord-Brabant waait het nu het hardst in ${d.city} – ${round(d.value!)} km/h. Op de Brabantse zandgronden en in de Kempen zet deze live ranglijst de ${d.count} winderigste steden van de provincie op een rij, elk uur gesorteerd.`
+          : "Hoe stormachtig is het in Brabant? Deze live ranglijst rangschikt Eindhoven, Tilburg, Breda en andere steden op windsnelheid zodra er metingen zijn.",
       },
       en: {
         title: "Storms in North Brabant — Live Wind & Rain",
@@ -1306,7 +1306,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Live hitteranglijst voor Noord-Brabant: de heetste steden op de zandgronden, van Eindhoven en Tilburg tot Den Bosch, elk uur bijgewerkt.",
         lead: (d) => d.city
           ? `Het heetst is het in Noord-Brabant nu in ${d.city} met ${round(d.value!)} °C. De droge zandgronden warmen snel op – deze live ranglijst zet de ${d.count} warmste steden op een rij, elk uur bijgewerkt.`
-          : "Waar loopt de hitte in Brabant het hoogst op? Zodra er metingen zijn, sorteert deze live ranglijst Eindhoven, Tilburg, Breda en meer op temperatuur.",
+          : "Waar loopt de hitte in Brabant het hoogst op? Zodra er metingen zijn, sorteert deze live ranglijst Eindhoven, Tilburg, Breda en andere steden op temperatuur.",
       },
       en: {
         title: "Heatwave in North Brabant — Live Temperatures",
@@ -1343,8 +1343,8 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Storm in Gelderland – de winderigste steden live",
         metaDesc: "Live windranglijst voor Gelderland: de winderigste steden van de Veluwe tot de Achterhoek, langs Rijn en Waal, elk uur bijgewerkt.",
         lead: (d) => d.city
-          ? `In Gelderland waait het nu het hardst in ${d.city} – ${round(d.value!)} km/h. Van de bossen van de Veluwe tot de rivieren Rijn en Waal voert deze live ranglijst de ${d.count} winderigste steden van de grootste provincie aan, elk uur gesorteerd.`
-          : "Hoe stormachtig is het tussen de Veluwe, de Betuwe en de Achterhoek? Deze live ranglijst rangschikt Nijmegen, Arnhem, Apeldoorn en meer op windsnelheid zodra er metingen zijn.",
+          ? `In Gelderland waait het nu het hardst in ${d.city} – ${round(d.value!)} km/h. Van de bossen van de Veluwe tot de rivieren Rijn en Waal zet deze live ranglijst de ${d.count} winderigste steden van de grootste provincie op een rij, elk uur gesorteerd.`
+          : "Hoe stormachtig is het tussen de Veluwe, de Betuwe en de Achterhoek? Deze live ranglijst rangschikt Nijmegen, Arnhem, Apeldoorn en andere steden op windsnelheid zodra er metingen zijn.",
       },
       en: {
         title: "Storms in Gelderland — Live Wind & Rain",
@@ -1418,7 +1418,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Storm in Limburg – de winderigste steden live",
         metaDesc: "Live windranglijst voor Nederlands Limburg: de winderigste steden langs de Maas en in het Heuvelland, van Maastricht tot Venlo, elk uur bijgewerkt.",
         lead: (d) => d.city
-          ? `In Limburg waait het nu het hardst in ${d.city} – ${round(d.value!)} km/h. Langs de Maas en over het Heuvelland voert deze live ranglijst de ${d.count} winderigste steden van de provincie aan, elk uur gesorteerd.`
+          ? `In Limburg waait het nu het hardst in ${d.city} – ${round(d.value!)} km/h. Langs de Maas en in het Heuvelland zet deze live ranglijst de ${d.count} winderigste steden van de provincie op een rij, elk uur gesorteerd.`
           : "Hoe stormachtig is het in Limburg, van Maastricht tot Venlo? Deze live ranglijst rangschikt de steden op windsnelheid zodra er weer metingen zijn.",
       },
       en: {
@@ -3255,7 +3255,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Live-windranglijst voor Nederland: de winderigste steden als Noordzeestormen over het vlakke, open land trekken, elk uur bijgewerkt.",
         lead: (d) => d.city
           ? `De winderigste plek in Nederland is op dit moment ${d.city} met ${round(d.value!)} km/h. Terwijl Noordzeestormen over het vlakke, open land trekken, toont deze live-ranglijst de ${d.count} winderigste steden van het land, elk uur bijgewerkt.`
-          : "Hoe stormachtig is Nederland nu – aan de kust of in het binnenland? Zodra de metingen binnen zijn, sorteert deze live-ranglijst Rotterdam, Den Haag, Amsterdam, Groningen en meer op windsnelheid.",
+          : "Hoe stormachtig is Nederland nu – aan de kust of in het binnenland? Zodra de metingen binnen zijn, sorteert deze live-ranglijst Rotterdam, Den Haag, Amsterdam, Groningen en andere steden op windsnelheid.",
       },
     },
   },
@@ -3407,10 +3407,10 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       pt: {
         title: "Chuva forte no Brasil — monitor ao vivo",
         label: "Brasil",
-        metaTitle: "Chuva forte no Brasil — onde chove mais forte ao vivo",
+        metaTitle: "Chuva forte no Brasil — onde chove com mais força agora",
         metaDesc: "Ranking da chuva ao vivo para o Brasil: onde os temporais estão mais fortes agora, da Amazónia ao litoral sul, atualizado a cada hora.",
         lead: (d) => d.city
-          ? `A chuva mais forte do Brasil neste momento é em ${d.city}, com ${round(d.value!)} mm na janela de nowcast. Da bacia amazónica ao litoral sul encharcado, este ranking ao vivo apresenta as ${d.count} cidades mais chuvosas do país, atualizado a cada hora.`
+          ? `A chuva mais forte do Brasil neste momento é em ${d.city}, com ${round(d.value!)} mm na janela de previsão imediata. Da bacia amazónica ao litoral sul encharcado, este ranking ao vivo apresenta as ${d.count} cidades mais chuvosas do país, atualizado a cada hora.`
           : "Onde chove mais forte no Brasil agora — na Amazónia ou no litoral sul? Assim que chegam os dados, este ranking ao vivo ordena Belém, Manaus, Rio de Janeiro, Blumenau e outras por precipitação.",
       },
     },
@@ -3980,7 +3980,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       pt: {
         title: "Risco de incêndio em Portugal — classificação ao vivo",
         label: "Portugal",
-        metaTitle: "Risco de incêndio em Portugal — onde o perigo é maior ao vivo",
+        metaTitle: "Risco de incêndio em Portugal — onde o perigo é maior agora",
         metaDesc: "Classificação do risco de incêndio ao vivo para Portugal: onde o tempo favorece incêndios agora, do interior ao norte, atualizada a cada hora.",
         lead: (d) => d.city
           ? `O maior risco de incêndio em Portugal neste momento é em ${d.city}, com um índice de ${round(d.value!)}. Quando o calor, o vento e a secura se juntam no interior e no norte, esta classificação ao vivo apresenta os ${d.count} locais mais perigosos, atualizada a cada hora.`
@@ -8319,7 +8319,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       pt: {
         title: "Noites tropicais em Portugal — classificação em direto",
         label: "Portugal",
-        metaTitle: "Noites tropicais em Portugal — onde as noites ficam mais quentes em direto",
+        metaTitle: "Noites tropicais em Portugal — onde as noites estão mais quentes agora",
         metaDesc: "Classificação de noites tropicais em direto para Portugal: onde a mínima noturna se mantém mais alta agora, do interior alentejano à costa atlântica, atualizada de hora a hora.",
         lead: (d) => d.city
           ? `A noite mais quente em Portugal neste momento é em ${d.city}, onde a mínima só desce aos ${round(d.value!)} °C. Portugal inverte o padrão mediterrânico habitual: é o interior que retém o calor, porque o Atlântico e a nortada que sopra ao longo da costa arrefecem o litoral durante a noite. Estes são os ${d.count} lugares mais quentes, atualizados de hora a hora.`

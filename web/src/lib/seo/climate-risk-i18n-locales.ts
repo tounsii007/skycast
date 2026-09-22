@@ -3196,7 +3196,7 @@ export const CR_L10N: Record<string, CrStrings> = {
         "sub": "dagmax. ≥ 35 °C"
       },
       "humidHeat": {
-        "label": "Hittestress-dagen",
+        "label": "Hittestressdagen",
         "sub": "≥ 30 °C bij ≥ 60 % luchtvochtigheid"
       },
       "aridity": {
@@ -3213,8 +3213,8 @@ export const CR_L10N: Record<string, CrStrings> = {
       }
     },
     "assessTitle": "Wat dit betekent voor {city}",
-    "assessBody": "Tegen het midden van de eeuw zijn de sterkst geprojecteerde belastingen voor {city}: {hazards}.{easing}",
-    "assessEasing": " Sommige belastingen nemen in dezelfde periode af: {easing}.",
+    "assessBody": "Tegen het midden van de eeuw zijn voor {city} de grootste verwachte risico's: {hazards}.{easing}",
+    "assessEasing": " Sommige risico's nemen in dezelfde periode af: {easing}.",
     "trend": {
       "very-strong-increase": {
         "phrase": "zeer sterk stijgend",
@@ -3259,7 +3259,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     "fromLabel": "van {v}",
     "agreeLabel": "{n} van de {m} modellen zijn het eens over de richting",
     "howTitle": "Hoe deze cijfers worden berekend",
-    "howBody": "Voor {city} worden twee vensters van 30 jaar opgehaald uit de neergeschaalde CMIP6-klimaatmodellen van Open-Meteo ({models}), met een resolutie van ongeveer 20 km: een referentieperiode {b1}–{b2} en een projectie {f1}–{f2}. Elke indicator wordt per jaar berekend en over zijn venster gemiddeld{consensus} – de tellingen van drempeldagen volgen de gangbare ETCCDI-definities (een “tropische dag” is een dagmaximum van 30 °C of meer, een “tropische nacht” een dagminimum van 20 °C of meer), en koel- en verwarmingsbehoefte gebruiken graaddagen rond een basis van 18 °C. Een klimaatprojectie is een plausibel scenario, geen voorspelling: beschouw de richting en relatieve sterkte van elke verschuiving als het signaal, niet het exacte cijfer.",
+    "howBody": "Voor {city} worden twee perioden van 30 jaar opgehaald uit de neergeschaalde CMIP6-klimaatmodellen van Open-Meteo ({models}), met een resolutie van ongeveer 20 km: een referentieperiode {b1}–{b2} en een projectie {f1}–{f2}. Elke indicator wordt per jaar berekend en over de hele periode gemiddeld{consensus} – de tellingen van drempeldagen volgen de gangbare ETCCDI-definities (een “tropische dag” is een dag met een maximum van 30 °C of meer, een “tropische nacht” een nacht met een minimum van 20 °C of meer), en koel- en verwarmingsbehoefte gebruiken graaddagen rond een basis van 18 °C. Een klimaatprojectie is een plausibel scenario, geen voorspelling: beschouw de richting en relatieve sterkte van elke verschuiving als het signaal, niet het exacte cijfer.",
     "howConsensus": ", vervolgens gemiddeld over de modellen tot een consensus",
     "moreTitle": "Meer voor {city}",
     "linkForecast": "Weersverwachting",
@@ -3270,15 +3270,15 @@ export const CR_L10N: Record<string, CrStrings> = {
     "modelSingle": "het klimaatmodel {model}",
     "modelMulti": "een CMIP6-consensus van {n} modellen",
     "faqWarmQ": "Hoeveel warmt {city} op tegen 2050?",
-    "faqWarmA": "Neergeschaalde CMIP6-projecties becijferen de opwarming in het jaargemiddelde voor {city} op ongeveer {warming} °C tussen de referentieperiode {b1}–{b2} en de periode {f1}–{f2}, uit {model}.",
+    "faqWarmA": "Neergeschaalde CMIP6-projecties becijferen de opwarming in het jaargemiddelde voor {city} op ongeveer {warming} °C tussen de referentieperiode {b1}–{b2} en de periode {f1}–{f2}, volgens {model}.",
     "faqHeatQ": "Krijgt {city} meer tropische dagen?",
-    "faqHeatA": "Tropische dagen (dagmaximum van 30 °C of meer) stijgen naar verwachting van ongeveer {base} per jaar in de referentieperiode naar {fut} tegen het midden van de eeuw – {word}.",
+    "faqHeatA": "Het aantal tropische dagen (dagmaximum van 30 °C of meer) gaat naar verwachting van ongeveer {base} per jaar in de referentieperiode naar {fut} tegen het midden van de eeuw – {word}.",
     "faqTropQ": "Nemen de tropische nachten in {city} toe?",
     "faqTropA": "Tropische nachten (wanneer de temperatuur op 20 °C of hoger blijft) verschuiven van ongeveer {base} naar {fut} per jaar – {word} – wat van belang is voor slaap, gezondheid en nachtelijke afkoeling.",
     "faqCoolQ": "Hoe verandert de koelenergiebehoefte in {city}?",
-    "faqCoolA": "Koelgraaddagen (een benadering voor de behoefte aan airconditioning) stijgen van ongeveer {base} naar {fut} – {word} – terwijl de verwarmingsbehoefte daalt.",
+    "faqCoolA": "Koelgraaddagen (een benadering voor de behoefte aan airconditioning) gaan van ongeveer {base} naar {fut} – {word} – terwijl de verwarmingsbehoefte daalt.",
     "faqSrcQ": "Waar komen deze klimaatrisicogegevens vandaan?",
-    "faqSrcA": "Er worden twee vensters van 30 jaar vergeleken uit de neergeschaalde CMIP6-klimaat-API van Open-Meteo ({model}, resolutie ~20 km): een referentieperiode {b1}–{b2} en een projectie {f1}–{f2}. De indicatoren volgen de gangbare ETCCDI-definities voor drempeldagen en de WMO-definities voor graaddagen."
+    "faqSrcA": "Er worden twee perioden van 30 jaar vergeleken uit de neergeschaalde CMIP6-klimaat-API van Open-Meteo ({model}, resolutie ~20 km): een referentieperiode {b1}–{b2} en een projectie {f1}–{f2}. De indicatoren volgen de gangbare ETCCDI-definities voor drempeldagen en de WMO-definities voor graaddagen."
   },
   "pl": {
     "crumb": "Ryzyko klimatyczne",
@@ -3571,7 +3571,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     "fromLabel": "de {v}",
     "agreeLabel": "{n} de {m} modelos concordam na direção",
     "howTitle": "Como estes valores são calculados",
-    "howBody": "Para este local ({city}) são obtidas duas janelas de 30 anos dos modelos climáticos CMIP6 desagregados da Open-Meteo ({models}), com uma resolução de cerca de 20 km: um período de referência de {b1}–{b2} e uma projeção de {f1}–{f2}. Cada indicador é calculado por ano e é feita a média ao longo da sua janela{consensus} — as contagens de dias-limite seguem as definições padrão ETCCDI (um «dia quente» é uma máxima diária de 30 °C ou mais; uma «noite tropical» uma mínima diária de 20 °C ou mais), e a procura de arrefecimento/aquecimento usa graus-dia em torno de uma base de 18 °C. Uma projeção climática é um cenário plausível, não uma previsão: interprete a direção e a força relativa de cada alteração como o sinal, e não o valor exato.",
+    "howBody": "Para este local ({city}) são obtidos dois períodos de 30 anos dos modelos climáticos CMIP6 desagregados da Open-Meteo ({models}), com uma resolução de cerca de 20 km: um período de referência de {b1}–{b2} e uma projeção de {f1}–{f2}. Cada indicador é calculado por ano e é feita a média ao longo do respetivo período{consensus} — as contagens de dias por limiar seguem as definições padrão ETCCDI (um «dia quente» é uma máxima diária de 30 °C ou mais; uma «noite tropical» uma mínima diária de 20 °C ou mais), e a procura de arrefecimento/aquecimento usa graus-dia em torno de uma base de 18 °C. Uma projeção climática é um cenário plausível, não uma previsão: interprete a direção e a força relativa de cada alteração como o sinal, e não o valor exato.",
     "howConsensus": ", sendo depois feita a média entre os modelos para obter um consenso",
     "moreTitle": "{city}: mais informações",
     "linkForecast": "Previsão do tempo",
@@ -3590,7 +3590,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     "faqCoolQ": "{city}: como muda a procura de energia para arrefecimento?",
     "faqCoolA": "Os graus-dia de arrefecimento (um indicador aproximado da procura de ar condicionado) passam de cerca de {base} para {fut} — {word} — enquanto a procura de aquecimento diminui.",
     "faqSrcQ": "De onde vêm estes dados de risco climático?",
-    "faqSrcA": "Compara duas janelas de 30 anos da API climática CMIP6 desagregada da Open-Meteo ({model}, resolução de ~20 km): um período de referência de {b1}–{b2} e uma projeção de {f1}–{f2}. Os indicadores seguem as definições padrão de dias-limite ETCCDI e de graus-dia da OMM."
+    "faqSrcA": "Compara dois períodos de 30 anos da API climática CMIP6 desagregada da Open-Meteo ({model}, resolução de ~20 km): um período de referência de {b1}–{b2} e uma projeção de {f1}–{f2}. Os indicadores seguem as definições padrão ETCCDI de dias por limiar e de graus-dia da OMM."
   },
   "ro": {
     "crumb": "Risc climatic",

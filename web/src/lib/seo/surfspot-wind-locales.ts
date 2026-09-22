@@ -35,10 +35,10 @@ export const SURFSPOT_WIND_LOCALES: Partial<Record<PageLang, Record<string, stri
     "surfspot.wind.band.cross": "Zijwind",
     "surfspot.wind.band.crossOnshore": "Schuin aanlandig",
     "surfspot.wind.band.onshore": "Aanlandig",
-    "surfspot.wind.note.offshore": "De wind waait aflandig tegen de deining in, houdt de golfwand hoog en strak – de beste wind die een surfspot kan krijgen.",
-    "surfspot.wind.note.cross": "Een zijwind die langs het strand waait in plaats van in of tegen de deining – hij verzorgt de wand niet, maar sloopt hem ook niet.",
+    "surfspot.wind.note.offshore": "De wind waait aflandig tegen de deining in en houdt de golfwand hoog en strak – de beste wind die een surfspot kan krijgen.",
+    "surfspot.wind.note.cross": "Een zijwind die langs het strand waait in plaats van in of tegen de deining – hij maakt de golfwand niet mooier, maar ook niet kapot.",
     "surfspot.wind.note.onshore": "De wind waait aanlandig met de deining mee, de golfwand in – reken op hobbelige, brokkelige, door wind verstoorde golven.",
-    "surfspot.wind.none": "Momenteel geen windmeting, of de zee is te vlak om een deiningsrichting vast te stellen – kom terug dichter bij je sessie.",
+    "surfspot.wind.none": "Momenteel geen windmeting, of de zee is te vlak om een deiningsrichting vast te stellen – kijk kort voor je sessie nog eens.",
   },
   sv: {
     "surfspot.wind.heading": "Vind & svall",

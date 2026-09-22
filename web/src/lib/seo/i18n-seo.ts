@@ -418,45 +418,45 @@ const DICTS: Record<PageLang, SeoDict> = {
     home: "Início",
     freshness: "Previsão ao vivo, atualizada continuamente. Dados: Open-Meteo e MET Norway.",
     feelsLike: "Sensação",
-    next24h: (c) => `Próximas 24 horas em ${c}`,
+    next24h: (c) => `${c}: próximas 24 horas`,
     peakRain: (p) => `Probabilidade máxima de chuva nas próximas 24 h: ${p} %.`,
-    hourlyAria: (c) => `Previsão de temperatura por hora para ${c}`,
+    hourlyAria: (c) => `${c}: previsão de temperatura hora a hora`,
     airPollen: "Qualidade do ar e pólen",
     forecast16: "Previsão de 16 dias",
     nearbyCities: "Cidades próximas",
     nearbyAirports: "Aeroportos próximos",
     sameNameElsewhere: "Mesmo nome, outro lugar",
-    moreFor: (c) => `Mais sobre ${c}`,
+    moreFor: (c) => `${c}: mais informação`,
     airQuality: "Qualidade do ar",
     pollenForecast: "Pólen",
-    bestWeatherIn: (c) => `Melhor tempo em ${c}`,
+    bestWeatherIn: (c) => `${c}: melhor tempo`,
     details: "Detalhes →",
     usAqi: "AQI (EUA)",
     breadcrumb: "Caminho de navegação",
     forecastRanges: "Intervalos de previsão",
     currentConditions: "Condições atuais",
     hourlyForecast: "Previsão por hora",
-    h1: (c, co) => `Tempo em ${c}, ${co}`,
-    metaTitle: (c) => `Tempo em ${c} — hoje, por hora e a 16 dias`,
+    h1: (c, co) => `${c}, ${co}: o tempo`,
+    metaTitle: (c) => `${c}: tempo hoje, por hora e a 16 dias`,
     metaDesc: (c, co) =>
-      `Tempo em direto para ${c}, ${co}: temperatura atual, sensação térmica, humidade, vento, a previsão horária e de 16 dias, qualidade do ar, pólen e UV.`,
+      `${c}, ${co} — tempo em direto: temperatura atual, sensação térmica, humidade, vento, a previsão horária e a 16 dias, qualidade do ar, pólen e UV.`,
     facts: { temperature: "Temperatura", feelsLike: "Sensação", humidity: "Humidade", pressure: "Pressão", wind: "Vento", cloud: "Nebulosidade", uv: "Índice UV", visibility: "Visibilidade" },
     summary: (p) =>
-      `Tempo atual em ${p.city}, ${p.country}: ${r(p.temp)} °C e ${p.cond.toLowerCase()}` +
+      `${p.city}, ${p.country} — tempo atual: ${r(p.temp)} °C e ${p.cond.toLowerCase()}` +
       (p.feels != null ? `, sensação térmica de ${r(p.feels)} °C` : "") +
       `. Humidade ${r(p.humidity)} %, vento ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
         ? ` Hoje a temperatura varia entre ${r(p.tMin)} e ${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` com ${r(p.precipProb)} % de probabilidade de precipitação.` : `, com pouca precipitação prevista.`)
         : ""),
-    faqWeatherToday: (c) => `Como está o tempo hoje em ${c}?`,
-    faqTempNow: (c) => `Qual é a temperatura agora em ${c}?`,
-    faqRain: (c) => `Vai chover hoje em ${c}?`,
-    faqTempA: (c, t, cond, f) => `Neste momento estão ${t} °C em ${c} — ${cond}${f != null ? `, com sensação térmica de ${f} °C` : ""}.`,
-    faqRainA: (c, p) => (p >= 30 ? `Hoje há ${p} % de probabilidade de chuva em ${c}, pelo que convém levar guarda-chuva.` : `Hoje é pouco provável que chova em ${c} — a probabilidade de precipitação é de apenas ${p} %, pelo que deverá manter-se seco.`),
-    faqTodayA: (c, cond, tmin, tmax, p) => `Hoje em ${c}: ${cond}, com temperaturas entre ${tmin} e ${tmax} °C e ${p} % de probabilidade de precipitação. A faixa horária acima mostra em que altura do dia se concentram o calor e os eventuais aguaceiros, o que costuma importar mais do que a amplitude diária por si só.`,
-    faqTomorrowQ: (c) => `Como vai estar o tempo amanhã em ${c}?`,
-    faqTomorrowA: (c, cond, tmin, tmax, p) => `Amanhã em ${c} espera-se ${cond}, com ${tmin} a ${tmax} °C e ${p} % de probabilidade de precipitação. A previsão a um dia é a mais fiável que um modelo produz, por isso vale a pena planear com ela; a vista a 16 dias mais abaixo mostra até onde a tendência se mantém.`,
-    faqSourceQ: (c) => `De onde vêm os dados meteorológicos de ${c}?`,
+    faqWeatherToday: (c) => `${c}: como está o tempo hoje?`,
+    faqTempNow: (c) => `${c}: qual é a temperatura agora?`,
+    faqRain: (c) => `${c}: vai chover hoje?`,
+    faqTempA: (c, t, cond, f) => `${c}: neste momento estão ${t} °C — ${cond}${f != null ? `, com sensação térmica de ${f} °C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `${c}: hoje há ${p} % de probabilidade de chuva, pelo que convém levar guarda-chuva.` : `${c}: hoje é pouco provável que chova — a probabilidade de precipitação é de apenas ${p} %, pelo que deverá manter-se seco.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `${c}, hoje: ${cond}, com temperaturas entre ${tmin} e ${tmax} °C e ${p} % de probabilidade de precipitação. A faixa horária acima mostra em que altura do dia se concentram o calor e os eventuais aguaceiros, o que costuma importar mais do que a amplitude diária por si só.`,
+    faqTomorrowQ: (c) => `${c}: como vai estar o tempo amanhã?`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `${c}, amanhã: ${cond}, com ${tmin} a ${tmax} °C e ${p} % de probabilidade de precipitação. A previsão a um dia é a mais fiável que um modelo produz, por isso vale a pena planear com ela; a vista a 16 dias mais abaixo mostra até onde a tendência se mantém.`,
+    faqSourceQ: (c) => `${c}: de onde vêm os dados meteorológicos?`,
     faqSourceA: (c) => `A previsão para ${c} combina os principais modelos globais — entre eles o ECMWF e o GFS — através do Open-Meteo, com o MET Norway onde o seu modelo de maior resolução cobre a área. Nada disto é a leitura de uma única estação: os valores são calculados para as coordenadas de ${c} e atualizam-se continuamente a cada nova corrida do modelo.`,
   },
   nl: {
@@ -491,14 +491,14 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, voelt aan als ${r(p.feels)} °C` : "") +
       `. Luchtvochtigheid ${r(p.humidity)} %, wind ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Vandaag ligt de temperatuur tussen ${r(p.tMin)} en ${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` met ${r(p.precipProb)} % kans op neerslag.` : `, met weinig neerslag verwacht.`)
+        ? ` Vandaag ligt de temperatuur tussen ${r(p.tMin)} en ${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` met ${r(p.precipProb)} % kans op neerslag.` : `, en er wordt weinig neerslag verwacht.`)
         : ""),
     faqWeatherToday: (c) => `Wat voor weer is het vandaag in ${c}?`,
     faqTempNow: (c) => `Hoe warm is het nu in ${c}?`,
     faqRain: (c) => `Gaat het vandaag regenen in ${c}?`,
     faqTempA: (c, t, cond, f) => `In ${c} is het nu ${t} °C – ${cond}${f != null ? `, gevoelstemperatuur ${f} °C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Vandaag is er ${p} % kans op regen in ${c}, dus een paraplu is aan te raden.` : `Regen is vandaag onwaarschijnlijk in ${c} – de kans op neerslag is slechts ${p} %, dus het blijft waarschijnlijk droog.`),
-    faqTodayA: (c, cond, tmin, tmax, p) => `Het is vandaag ${cond} in ${c}, met temperaturen tussen ${tmin} en ${tmax} °C en ${p} % kans op neerslag. De uurstrook hierboven laat zien waar in de dag de warmte en eventuele buien vallen, en dat zegt meestal meer dan het dagbereik op zichzelf.`,
+    faqTodayA: (c, cond, tmin, tmax, p) => `Het is vandaag ${cond} in ${c}, met temperaturen tussen ${tmin} en ${tmax} °C en ${p} % kans op neerslag. De uurstrook hierboven laat zien wanneer op de dag de warmte en eventuele buien vallen, en dat zegt meestal meer dan het dagbereik op zichzelf.`,
     faqTomorrowQ: (c) => `Wat voor weer wordt het morgen in ${c}?`,
     faqTomorrowA: (c, cond, tmin, tmax, p) => `Morgen wordt het in ${c} ${cond}, met ${tmin} tot ${tmax} °C en ${p} % kans op neerslag. De verwachting voor de volgende dag is de betrouwbaarste die een model levert, dus daar valt op te plannen; het 16-daagse overzicht hieronder laat zien hoe lang de trend standhoudt.`,
     faqSourceQ: (c) => `Waar komen de weergegevens voor ${c} vandaan?`,

@@ -305,7 +305,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     "air-quality": {
       lead: "A vista de qualidade do ar transforma leituras brutas de poluentes num único índice orientado para a saúde, para decidir num relance se deve arejar, ir correr ou manter pessoas sensíveis dentro de casa. Começa pelo índice global e depois pelo poluente que o determina. Três coisas a verificar:",
       groups: [
-        { label: "O índice global", text: "O Índice Europeu de Qualidade do Ar classifica o ar de bom a extremamente mau, combinando os principais poluentes num único número accionável." },
+        { label: "O índice global", text: "O Índice Europeu de Qualidade do Ar classifica o ar de bom a extremamente mau, combinando os principais poluentes num único número acionável." },
         { label: "O poluente dominante", text: "O poluente que mais eleva o índice — normalmente PM2,5, ozono ou dióxido de azoto — para saber o que está realmente a respirar." },
         { label: "A tendência de 24 horas", text: "Como o ar mudou no último dia, para perceber se a situação está a melhorar ou a piorar." },
       ],
@@ -313,9 +313,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     pollen: {
       lead: "A previsão de pólen mostra quanto pólen das principais plantas alergénicas está no ar, para que quem sofre de febre dos fenos planeie o dia pelas concentrações em vez de ser apanhado desprevenido. Abrange a Europa através do modelo de qualidade do ar CAMS. Três coisas a verificar:",
       groups: [
-        { label: "Que pólen está alto", text: "Gramíneas, bétula, amieiro, artemísia, ambrósia e oliveira são registados em separado, por isso vê exactamente que alergénio está a causar os sintomas de hoje." },
+        { label: "Que pólen está alto", text: "Gramíneas, bétula, amieiro, artemísia, ambrósia e oliveira são registados em separado, por isso vê exatamente que alergénio está a causar os sintomas de hoje." },
         { label: "O nível de risco de hoje", text: "Cada tipo de pólen é classificado de baixo a muito alto, transformando contagens brutas num risco alérgico imediatamente utilizável." },
-        { label: "Os próximos dias", text: "Uma previsão de vários dias mostra se as concentrações sobem ou aliviam, útil para acertar medicação, roupa lavada e planos ao ar livre." },
+        { label: "Os próximos dias", text: "Uma previsão de vários dias mostra se as concentrações sobem ou aliviam, útil para ajustar a medicação, a secagem da roupa e os planos ao ar livre." },
       ],
     },
     aviation: {
@@ -323,7 +323,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Categoria de voo", text: "VFR, MVFR, IFR ou LIFR consoante o teto de nuvens estimado e a visibilidade; o painel mostra sempre a mais limitativa das duas." },
         { label: "Teto e visibilidade", text: "Altura da base das nuvens e visibilidade horizontal, os dois parâmetros que decidem se um voo se mantém visual ou passa a instrumentos." },
-        { label: "Vento e pressão", text: "Vento à superfície e rajadas com um contexto de vento cruzado para a pista, além da pressão QNH para o acerto altimétrico." },
+        { label: "Vento e pressão", text: "Vento à superfície e rajadas com a componente de vento cruzado na pista, além da pressão QNH para o acerto altimétrico." },
       ],
     },
     climate: {
@@ -343,10 +343,10 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     hourly: {
-      lead: "A vista horária desdobra as próximas 48 horas, hora a hora: a resolução necessária para encaixar uma deslocação, uma corrida ou um trabalho ao ar livre entre a chuva e o vento. Uma faixa compacta abre caminho para uma vista rápida; segue-se uma tabela completa e exportável, com todos os campos. Três temas:",
+      lead: "A vista horária desdobra as próximas 48 horas, hora a hora: a resolução necessária para encaixar uma deslocação, uma corrida ou um trabalho ao ar livre entre a chuva e o vento. Primeiro, uma faixa compacta para uma consulta rápida; segue-se uma tabela completa e exportável, com todos os campos. Três temas:",
       groups: [
         { label: "Temperatura por hora", text: "Temperatura real e sensação térmica para cada uma das próximas 48 horas, para ver exatamente quando aquece ou arrefece." },
-        { label: "Momento da chuva", text: "Probabilidade e quantidade de chuva hora a hora — a diferença entre ser apanhado e esperar dez minutos." },
+        { label: "Momento da chuva", text: "Probabilidade e quantidade de chuva hora a hora — a diferença entre ser apanhado pela chuva e esperar dez minutos." },
         { label: "Vento e exportação", text: "Velocidade do vento e rajadas por hora, além de pressão, humidade, nuvens, visibilidade e índice UV na tabela completa — exportável em CSV, JSON, XML ou PDF para as suas análises." },
       ],
     },
@@ -375,7 +375,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     severe: {
-      lead: "A vista de fenómenos severos reúne os avisos oficiais dos serviços meteorológicos nacionais e uma leitura do risco baseada em modelos para o seu local, de modo que um só relance indica se as horas seguintes exigem atenção. Começa pelos alertas ativos e depois o risco subjacente de trovoada, vento e calor. Três temas:",
+      lead: "A vista de fenómenos severos reúne os avisos oficiais dos serviços meteorológicos nacionais e uma leitura do risco baseada em modelos para o seu local, de modo que um só relance indica se as horas seguintes exigem atenção. Começa pelos alertas ativos e depois pelo risco subjacente de trovoada, vento e calor. Três temas:",
       groups: [
         { label: "Alertas oficiais", text: "Avisos ativos provenientes dos serviços nacionais (DWD, NWS, JMA e MeteoAlarm em toda a Europa), com a sua gravidade e a janela temporal que cobrem." },
         { label: "Risco de trovoada e vento", text: "Uma leitura, baseada em modelos, da energia das trovoadas e do potencial de ventos danosos, para ver o risco crescer antes de ser emitido um aviso." },
@@ -401,25 +401,25 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
   },
   nl: {
     "air-quality": {
-      lead: "De luchtkwaliteitsweergave maakt van ruwe stofmetingen één gezondheidsgerichte index, zodat je in één oogopslag beslist of je gaat luchten, hardlopen of gevoelige gezinsleden binnenhoudt. Ze begint met de totaalindex en daarna met de bepalende stof. Drie dingen om te checken:",
+      lead: "De luchtkwaliteitsweergave maakt van ruwe meetwaarden van verontreinigende stoffen één gezondheidsgerichte index, zodat je in één oogopslag beslist of je gaat luchten, hardlopen of gevoelige gezinsleden binnenhoudt. Ze begint met de totaalindex en daarna met de bepalende stof. Drie punten om op te letten:",
       groups: [
         { label: "De totaalindex", text: "De Europese luchtkwaliteitsindex deelt de lucht in van goed tot extreem slecht en vat de belangrijkste stoffen samen in één bruikbaar getal." },
-        { label: "De dominante stof", text: "De stof die de index het hoogst duwt – meestal PM2,5, ozon of stikstofdioxide – zodat je weet wat je werkelijk inademt." },
-        { label: "De trend over 24 uur", text: "Hoe de lucht in het afgelopen etmaal is veranderd, zodat je ziet of het opklaart of juist verslechtert." },
+        { label: "De dominante stof", text: "De stof die de index het sterkst opdrijft – meestal PM2,5, ozon of stikstofdioxide – zodat je weet wat je werkelijk inademt." },
+        { label: "De trend over 24 uur", text: "Hoe de lucht in het afgelopen etmaal is veranderd, zodat je ziet of de lucht schoner wordt of juist verslechtert." },
       ],
     },
     pollen: {
       lead: "De pollenverwachting laat zien hoeveel pollen van de belangrijkste allergene planten in de lucht zit, zodat hooikoortspatiënten hun dag op de concentraties afstemmen in plaats van overvallen te worden. De dekking betreft Europa via het CAMS-luchtkwaliteitsmodel. Drie dingen om te checken:",
       groups: [
-        { label: "Welke pollen hoog is", text: "Gras-, berken-, elzen-, bijvoet-, ambrosia- en olijfpollen worden apart bijgehouden, zodat je precies ziet welk allergeen vandaag je klachten veroorzaakt." },
+        { label: "Welke pollen hoog zijn", text: "Gras-, berken-, elzen-, bijvoet-, ambrosia- en olijfpollen worden apart bijgehouden, zodat je precies ziet welk allergeen vandaag je klachten veroorzaakt." },
         { label: "Het risiconiveau van vandaag", text: "Elk pollentype wordt ingedeeld van laag tot zeer hoog, waarmee ruwe tellingen een direct bruikbaar allergierisico worden." },
         { label: "De komende dagen", text: "Een meerdaagse vooruitblik toont of de concentraties oplopen of afnemen – handig voor medicatie, was buiten hangen en buitenplannen." },
       ],
     },
     aviation: {
-      lead: "De luchtvaartweer-weergave verdicht de verwachting voor een vliegveld of willekeurige coördinaat tot de signalen die een piloot vóór een vlucht doorneemt: de vluchtcategorie, wat die bepaalt en de wind waarin je daadwerkelijk landt. Elke waarde wordt live berekend uit de nieuwste modelrun via Open-Meteo en gegroepeerd in drie thema's:",
+      lead: "De luchtvaartweer-weergave verdicht de verwachting voor een vliegveld of willekeurige coördinaat tot de signalen die een piloot vóór een vlucht doorneemt: de vliegcategorie, wat die bepaalt en de wind waarin je daadwerkelijk landt. Elke waarde wordt live berekend uit de nieuwste modelrun via Open-Meteo en gegroepeerd in drie thema's:",
       groups: [
-        { label: "Vluchtcategorie", text: "VFR, MVFR, IFR of LIFR op basis van het geschatte wolkenplafond en het zicht; het board toont altijd de meest beperkende van de twee." },
+        { label: "Vliegcategorie", text: "VFR, MVFR, IFR of LIFR op basis van het geschatte wolkenplafond en het zicht; het overzicht toont altijd de meest beperkende van de twee." },
         { label: "Plafond en zicht", text: "Wolkenbasishoogte en horizontaal zicht, de twee grootheden die bepalen of een vlucht op zicht blijft of op instrumenten overgaat." },
         { label: "Wind en druk", text: "Grondwind en windstoten met een dwarswindcontext voor de baan, plus de QNH-druk voor de hoogtemeterinstelling." },
       ],
@@ -433,7 +433,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     history: {
-      lead: "De historieweergave blikt terug op de afgelopen weken weer van een plaats: de dagelijkse maxima, minima en neerslag die echt optraden, met de warmste, koudste en natste dagen uitgelicht. Het is de context die aangeeft of de afgelopen periode ongewoon was en waarop de verwachting voortbouwt. Drie thema's:",
+      lead: "De historieweergave blikt terug op het weer van de afgelopen weken in een plaats: de dagelijkse maxima, minima en neerslag die echt optraden, met de warmste, koudste en natste dagen uitgelicht. Het is de context die aangeeft of de afgelopen periode ongewoon was en waarop de verwachting voortbouwt. Drie thema's:",
       groups: [
         { label: "Maxima en minima", text: "De recente reeks dagelijkse maximum- en minimumtemperaturen voor jouw exacte locatie: de afgelopen weken in één oogopslag." },
         { label: "Neerslag", text: "Hoeveel regen er werkelijk viel in de periode, om te beoordelen of het een natte of droge fase was." },
@@ -445,7 +445,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Temperatuur per uur", text: "Werkelijke en gevoelstemperatuur voor elk van de komende 48 uur, om precies te zien wanneer het warmer of kouder wordt." },
         { label: "Timing van de regen", text: "Regenkans en -hoeveelheid uur voor uur – het verschil tussen verrast worden en tien minuten wachten." },
-        { label: "Wind en export", text: "Windsnelheid en vlagen per uur, plus luchtdruk, vochtigheid, bewolking, zicht en UV in de volledige tabel – te exporteren als CSV, JSON, XML of PDF voor je eigen analyses." },
+        { label: "Wind en export", text: "Windsnelheid en windstoten per uur, plus luchtdruk, vochtigheid, bewolking, zicht en UV in de volledige tabel – te exporteren als CSV, JSON, XML of PDF voor je eigen analyses." },
       ],
     },
     longrange: {
@@ -457,9 +457,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     map: {
-      lead: "De weerkaart legt het geanimeerde neerslagradar plus lagen voor wind, temperatuur en bewolking over een interactieve wereldwijde basiskaart die je kunt verschuiven en zoomen. Basiskaartstijl en weerlaag staan los van elkaar, en elke weergave is een deelbare link – stuur iemand precies de kaart die je bekijkt. Drie thema's:",
+      lead: "De weerkaart legt de geanimeerde neerslagradar plus lagen voor wind, temperatuur en bewolking over een interactieve wereldwijde basiskaart die je kunt verschuiven en zoomen. Basiskaartstijl en weerlaag staan los van elkaar, en elke weergave is een deelbare link – stuur iemand precies de kaart die je bekijkt. Drie thema's:",
       groups: [
-        { label: "Lagen", text: "Geanimeerd neerslagradar plus lagen voor wind, temperatuur en bewolking die je over elke regio kunt inschakelen om het patroon te zien, niet slechts één punt." },
+        { label: "Lagen", text: "Geanimeerde neerslagradar plus lagen voor wind, temperatuur en bewolking die je over elke regio kunt inschakelen om het patroon te zien, niet slechts één punt." },
         { label: "Steden", text: "Stadsmarkeringen met live-omstandigheden, zodat de kaart tegelijk als een snelle blik op meerdere steden dient." },
         { label: "Deelbare weergaven", text: "Stijl, laag en gemarkeerde steden zijn in de URL gecodeerd, zodat elke kaartstatus kan worden opgeslagen of gedeeld." },
       ],
@@ -473,10 +473,10 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     severe: {
-      lead: "De weergave zwaar weer brengt de officiële waarschuwingen van nationale weerdiensten samen met een modelgebaseerde risicolezing voor jouw plaats, zodat één blik aangeeft of de komende uren aandacht vragen. Ze opent met de actieve waarschuwingen, daarna het onderliggende risico op onweer, wind en hitte. Drie thema's:",
+      lead: "De weergave zwaar weer brengt de officiële waarschuwingen van nationale weerdiensten samen met een modelgebaseerde risico-inschatting voor jouw plaats, zodat één blik aangeeft of de komende uren aandacht vragen. Ze opent met de actieve waarschuwingen, daarna het onderliggende risico op onweer, wind en hitte. Drie thema's:",
       groups: [
         { label: "Officiële waarschuwingen", text: "Actieve waarschuwingen afkomstig van nationale diensten (DWD, NWS, JMA en MeteoAlarm in heel Europa), met hun ernst en het tijdvenster dat ze bestrijken." },
-        { label: "Onweers- en windrisico", text: "Een modelgebaseerde lezing van onweersenergie en het potentieel voor schadelijke wind, om het risico te zien groeien voordat een waarschuwing wordt uitgegeven." },
+        { label: "Onweers- en windrisico", text: "Een modelgebaseerde inschatting van onweersenergie en het potentieel voor schadelijke wind, om het risico te zien groeien voordat een waarschuwing wordt uitgegeven." },
         { label: "Hitte en meer", text: "Hittestress en andere gevaarsignalen die de officiële waarschuwingen aanvullen voor een completer beeld." },
       ],
     },
@@ -489,7 +489,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "De weer-copiloot laat je in gewone taal naar de verwachting vragen – “heb ik vanmiddag een paraplu nodig?”, “wat is deze week de beste dag om de schutting te schilderen?” – en antwoordt op basis van live-modelgegevens in plaats van je een grafiek te laten lezen. Naast antwoorden reikt hij praktische aanbevelingen voor je dag aan. Drie thema's:",
+      lead: "De weercopiloot laat je in gewone taal naar de verwachting vragen – “heb ik vanmiddag een paraplu nodig?”, “wat is deze week de beste dag om de schutting te schilderen?” – en antwoordt op basis van live-modelgegevens in plaats van je een grafiek te laten lezen. Naast antwoorden reikt hij praktische aanbevelingen voor je dag aan. Drie thema's:",
       groups: [
         { label: "Vraag van alles", text: "Vragen in gewone taal over temperatuur, regen, wind of het beste moment voor een activiteit, direct beantwoord." },
         { label: "Onderbouwde antwoorden", text: "De antwoorden berusten op dezelfde live-weermodelgegevens als de rest van de app, niet op gissingen." },
@@ -3354,13 +3354,13 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
     climate: [
       { q: "O que são as normais climáticas?", a: "As normais climáticas são médias de longo prazo — normalmente de cerca de 30 anos — de temperatura, precipitação e outras variáveis de um local. Descrevem as condições habituais de cada mês, ao contrário de uma previsão específica." },
-      { q: "Em que difere isto da previsão?", a: "A previsão prevê o tempo real dos próximos dias; a vista de clima mostra as condições típicas e médias de cada mês. Use a vista de clima para planear com meses de antecedência e a previsão para os dias seguintes." },
+      { q: "Em que difere isto da previsão?", a: "A previsão indica o tempo concreto dos próximos dias; a vista de clima mostra as condições típicas e médias de cada mês. Use a vista de clima para planear com meses de antecedência e a previsão para os dias seguintes." },
       { q: "De onde vêm os dados climáticos?", a: "São derivados de dados de reanálise (ERA5) via Open-Meteo, que combinam décadas de observações e saídas de modelos num registo de longo prazo coerente para qualquer coordenada." },
     ],
     history: [
       { q: "Até quando recua o histórico meteorológico?", a: "Esta vista concentra-se nas últimas semanas de tempo diário do seu local, destacando os dias mais quentes, mais frios e mais húmidos desse período, para que veja como decorreu a fase recente." },
       { q: "São dados medidos ou modelados?", a: "Os valores provêm da reanálise: uma combinação de observações e de um modelo meteorológico que produz um registo coerente para qualquer coordenada, mesmo onde não existia estação. É a melhor estimativa disponível do que realmente aconteceu." },
-      { q: "De onde vêm os dados?", a: "Os valores históricos são fornecidos através do arquivo de reanálise da Open-Meteo para a sua localização exata." },
+      { q: "De onde vêm os dados?", a: "Os valores históricos são fornecidos através do arquivo de reanálise do Open-Meteo para a sua localização exata." },
     ],
     hourly: [
       { q: "Quantas horas cobre a previsão horária?", a: "Cobre as próximas 48 horas em passos de uma hora, com temperatura, sensação térmica, probabilidade e quantidade de chuva, vento, rajadas, pressão, humidade, nuvens, visibilidade e índice UV para cada hora." },
@@ -3379,12 +3379,12 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
     outlook: [
       { q: "O que mostra esta vista?", a: "Mostra um mapa meteorológico à escala de um país que pode alternar entre temperatura, precipitação, nuvens e vento, além de uma previsão a três dias — hoje, amanhã e depois de amanhã — com as máximas, mínimas, condições e probabilidade de chuva de cada dia para todo o país." },
-      { q: "Posso ligar a um país e dia específicos?", a: "Sim. O mapa usa URL partilháveis como /weather-map-forecast/<país> e /weather-map-forecast/<país>/tomorrow, pelo que qualquer vista de país e dia pode ser guardada ou partilhada." },
+      { q: "Posso criar uma ligação para um país e dia específicos?", a: "Sim. O mapa usa URL partilháveis como /weather-map-forecast/<país> e /weather-map-forecast/<país>/tomorrow, pelo que qualquer vista de país e dia pode ser guardada ou partilhada." },
       { q: "Até onde vai a previsão?", a: "O mapa e os cartões cobrem os próximos três dias — hoje, amanhã e depois de amanhã. Para um horizonte mais longo, use a previsão a longo prazo, e para radar de chuva em direto, o mapa meteorológico." },
     ],
     severe: [
       { q: "De onde vêm os avisos meteorológicos oficiais?", a: "Os alertas provêm dos serviços nacionais — DWD (Alemanha), NWS (EUA), JMA (Japão) e MeteoAlarm em toda a Europa — com sinais derivados noutros locais. Cada alerta indica a sua gravidade e a janela temporal que cobre." },
-      { q: "Isto é um serviço de avisos oficial?", a: "Agrega e apresenta os avisos oficiais a par de uma leitura do risco baseada em modelos, por comodidade, mas para decisões de segurança vital siga sempre as orientações do seu serviço meteorológico nacional e das autoridades locais." },
+      { q: "Isto é um serviço de avisos oficial?", a: "Agrega e apresenta os avisos oficiais a par de uma leitura do risco baseada em modelos, por comodidade, mas para decisões que envolvam a segurança de pessoas siga sempre as orientações do seu serviço meteorológico nacional e das autoridades locais." },
       { q: "Com que frequência é atualizado?", a: "Atualiza-se automaticamente para o seu local, obtendo os alertas mais recentes e recalculando o risco baseado em modelos a partir da execução de modelo mais recente." },
     ],
     travel: [
@@ -3418,15 +3418,15 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     climate: [
       { q: "Wat zijn klimaatnormalen?", a: "Klimaatnormalen zijn langjarige gemiddelden – doorgaans over zo'n 30 jaar – van temperatuur, neerslag en andere variabelen voor een plaats. Ze beschrijven de gebruikelijke omstandigheden van elke maand, in tegenstelling tot een specifieke verwachting." },
       { q: "Waarin verschilt dit van de verwachting?", a: "De verwachting voorspelt het werkelijke weer van de komende dagen; de klimaatweergave toont de typische, gemiddelde omstandigheden van elke maand. Gebruik de klimaatweergave om maanden vooruit te plannen en de verwachting voor de komende dagen." },
-      { q: "Waar komen de klimaatgegevens vandaan?", a: "Ze zijn afgeleid van heranalysegegevens (ERA5) via Open-Meteo, die decennia aan waarnemingen en modeluitvoer combineren tot een consistente langjarige registratie voor elke coördinaat." },
+      { q: "Waar komen de klimaatgegevens vandaan?", a: "Ze zijn afgeleid van heranalysegegevens (ERA5) via Open-Meteo, die decennia aan waarnemingen en modeluitvoer combineren tot een consistente langjarige reeks voor elke coördinaat." },
     ],
     history: [
-      { q: "Hoe ver gaat de weerhistorie terug?", a: "Deze weergave richt zich op de afgelopen weken dagelijks weer voor jouw plaats en licht de warmste, koudste en natste dagen van die periode uit, zodat je ziet hoe de recente fase verliep." },
-      { q: "Zijn dit gemeten of gemodelleerde gegevens?", a: "De waarden komen uit heranalyse: een combinatie van waarnemingen en een weermodel die een consistente registratie voor elke coördinaat oplevert, ook waar geen station bestond. Het is de best beschikbare schatting van wat er werkelijk gebeurde." },
+      { q: "Hoe ver gaat de weerhistorie terug?", a: "Deze weergave richt zich op het dagelijkse weer van de afgelopen weken voor jouw plaats en licht de warmste, koudste en natste dagen van die periode uit, zodat je ziet hoe de recente fase verliep." },
+      { q: "Zijn dit gemeten of gemodelleerde gegevens?", a: "De waarden komen uit heranalyse: een combinatie van waarnemingen en een weermodel die een consistente reeks voor elke coördinaat oplevert, ook waar geen station bestond. Het is de best beschikbare schatting van wat er werkelijk gebeurde." },
       { q: "Waar komen de gegevens vandaan?", a: "De historische waarden worden geleverd via het heranalysearchief van Open-Meteo voor jouw exacte locatie." },
     ],
     hourly: [
-      { q: "Hoeveel uur beslaat de uurverwachting?", a: "Ze beslaat de komende 48 uur in stappen van een uur, met temperatuur, gevoelstemperatuur, regenkans en -hoeveelheid, wind, vlagen, luchtdruk, vochtigheid, bewolking, zicht en de UV-index voor elk uur." },
+      { q: "Hoeveel uur beslaat de uurverwachting?", a: "Ze beslaat de komende 48 uur in stappen van een uur, met temperatuur, gevoelstemperatuur, regenkans en -hoeveelheid, wind, windstoten, luchtdruk, vochtigheid, bewolking, zicht en de UV-index voor elk uur." },
       { q: "Kan ik de uurgegevens exporteren?", a: "Ja. De volledige uurtabel exporteer je als CSV, JSON, XML of PDF, om de waarden in een spreadsheet te openen, in je eigen analyses te verwerken of af te drukken." },
       { q: "Hoe vaak wordt ze bijgewerkt?", a: "Ze werkt automatisch bij vanuit de nieuwste numerieke weermodelrun via Open-Meteo voor jouw exacte locatie." },
     ],
@@ -3436,7 +3436,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Waar komen de gegevens vandaan?", a: "De ensembletrend wordt berekend uit numerieke weermodelgegevens via Open-Meteo en werkt automatisch bij voor jouw exacte locatie." },
     ],
     map: [
-      { q: "Welke lagen kan de weerkaart tonen?", a: "Ze legt een geanimeerd neerslagradar plus lagen voor wind, temperatuur en bewolking over een interactieve wereldwijde basiskaart, met stadsmarkeringen voor de live-omstandigheden. Basiskaartstijl en weerlaag zijn onafhankelijke assen die je vrij kunt combineren." },
+      { q: "Welke lagen kan de weerkaart tonen?", a: "Ze legt een geanimeerde neerslagradar plus lagen voor wind, temperatuur en bewolking over een interactieve wereldwijde basiskaart, met stadsmarkeringen voor de live-omstandigheden. Basiskaartstijl en weerlaag zijn onafhankelijke assen die je vrij kunt combineren." },
       { q: "Kan ik een specifieke kaartweergave delen?", a: "Ja. De stijl, de laag en de gemarkeerde steden worden in de URL opgeslagen, zodat je een link kunt opslaan of versturen die precies dezelfde kaart heropent." },
       { q: "Waar komen de kaartgegevens vandaan?", a: "De weerlagen en stadsomstandigheden worden berekend uit numerieke weermodelgegevens via Open-Meteo; de basiskaart is een standaard vectorkaart." },
     ],
@@ -3447,7 +3447,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
     severe: [
       { q: "Waar komen de officiële weerwaarschuwingen vandaan?", a: "De waarschuwingen komen van nationale diensten – DWD (Duitsland), NWS (VS), JMA (Japan) en MeteoAlarm in heel Europa – met afgeleide signalen elders. Elke waarschuwing toont haar ernst en het tijdvenster dat ze bestrijkt." },
-      { q: "Is dit een officiële waarschuwingsdienst?", a: "Het bundelt en toont officiële waarschuwingen naast een modelgebaseerde risicolezing voor het gemak, maar volg voor levensbeslissende situaties altijd de aanwijzingen van je nationale weerdienst en de lokale autoriteiten." },
+      { q: "Is dit een officiële waarschuwingsdienst?", a: "Het bundelt en toont officiële waarschuwingen naast een modelgebaseerde risico-inschatting voor het gemak, maar volg in levensbedreigende situaties altijd de aanwijzingen van je nationale weerdienst en de lokale autoriteiten." },
       { q: "Hoe vaak wordt het bijgewerkt?", a: "Het werkt automatisch bij voor jouw plaats, haalt de nieuwste waarschuwingen op en herberekent het modelgebaseerde risico uit de nieuwste modelrun." },
     ],
     travel: [
@@ -3456,7 +3456,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Waar komen de gegevens vandaan?", a: "Alle omstandigheden en rangschikkingen worden berekend uit numerieke weermodelgegevens via Open-Meteo en werken automatisch bij." },
     ],
     copilot: [
-      { q: "Wat kan ik de weer-copiloot vragen?", a: "Vraag van alles over de verwachting in gewone taal – of je een paraplu nodig hebt, de beste dag voor een klus buiten, wanneer de wind afneemt – en hij antwoordt rechtstreeks uit live-modelgegevens voor jouw plaats." },
+      { q: "Wat kan ik de weercopiloot vragen?", a: "Vraag van alles over de verwachting in gewone taal – of je een paraplu nodig hebt, de beste dag voor een klus buiten, wanneer de wind afneemt – en hij antwoordt rechtstreeks uit live-modelgegevens voor jouw plaats." },
       { q: "Berusten de antwoorden op echte verwachtingsgegevens?", a: "Ja. De copiloot steunt op dezelfde numerieke weermodelgegevens (via Open-Meteo) als de rest van de app, zodat de antwoorden de werkelijke actuele verwachting weerspiegelen en geen algemene gissingen." },
       { q: "Geeft hij ook aanbevelingen?", a: "Naast directe antwoorden reikt hij praktische aanbevelingen voor je dag aan – zoals het beste moment om erop uit te gaan – afgeleid uit de actuele verwachting." },
     ],

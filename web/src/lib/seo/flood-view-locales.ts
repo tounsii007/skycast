@@ -724,7 +724,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
   },
   "nl": {
     "flood-risk": {
-      "lead": "De overstromingsrisicoweergave vertaalt het hydrologische GloFAS-model naar een heldere aflezing van de rivier die door een plaats stroomt: hoe hoog ze op dit moment stroomt, hoe zich dat verhoudt tot haar eigen geschiedenis, en of de ensembleverwachting richting overstromingsniveaus gaat. Het is een modelindicatie voor vroegtijdig bewustzijn – nooit een vervanging voor een officiële waarschuwing. Drie dingen om te controleren:",
+      "lead": "De overstromingsrisicoweergave vertaalt het hydrologische GloFAS-model naar een helder beeld van de rivier die door een plaats stroomt: hoe hoog ze op dit moment stroomt, hoe zich dat verhoudt tot haar eigen geschiedenis, en of de ensembleverwachting richting overstromingsniveaus gaat. Het is een modelindicatie voor vroegtijdige signalering – nooit een vervanging voor een officiële waarschuwing. Drie punten om op te letten:",
       "groups": [
         {
           "label": "Waar de rivier staat",
@@ -741,11 +741,11 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
       ]
     },
     "river-weather": {
-      "lead": "De rivierweerweergave laat zien hoe vol de rivier stroomt die door een plaats loopt, en hoe zich dat verhoudt tot haar normale ritme door het jaar heen. Ze leest het hydrologische GloFAS-model – dezelfde gegevens die achter de overstromingsweergave zitten – maar dan opgezet rond de alledaagse stroming in plaats van het overstromingsrisico. Drie dingen om te controleren:",
+      "lead": "De rivierweerweergave laat zien hoe vol de rivier stroomt die door een plaats loopt, en hoe zich dat verhoudt tot haar normale ritme door het jaar heen. Ze is gebaseerd op het hydrologische GloFAS-model – dezelfde gegevens die achter de overstromingsweergave zitten – maar dan opgezet rond de alledaagse stroming in plaats van het overstromingsrisico. Drie punten om op te letten:",
       "groups": [
         {
           "label": "Hoe vol ze stroomt",
-          "text": "De huidige afvoer in kubieke meter per seconde afgezet tegen de seizoensnormaal, zodat een rivier die door regen gezwollen is of door droogte teruggetrokken is meteen duidelijk is."
+          "text": "De huidige afvoer in kubieke meter per seconde afgezet tegen de seizoensnormaal, zodat je meteen ziet of een rivier door regen is gezwollen of door droogte is geslonken."
         },
         {
           "label": "De trend en het vooruitzicht",
@@ -796,7 +796,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
   },
   "pt": {
     "flood-risk": {
-      "lead": "A vista de risco de cheia traduz o modelo hidrológico GloFAS numa leitura clara do rio que atravessa um local: a que nível corre neste momento, como isso se compara com a sua própria história e se a previsão por conjunto se encaminha para níveis de cheia. É orientação do modelo para alerta precoce — nunca um substituto de um aviso oficial. Três aspetos a verificar:",
+      "lead": "A vista de risco de cheia traduz o modelo hidrológico GloFAS numa leitura clara do rio que atravessa um local: a que nível corre neste momento, como isso se compara com o seu próprio histórico e se a previsão por conjunto se encaminha para níveis de cheia. É orientação do modelo para alerta precoce — nunca um substituto de um aviso oficial. Três aspetos a verificar:",
       "groups": [
         {
           "label": "Como está o rio",
@@ -808,7 +808,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
         },
         {
           "label": "O contexto de cheia",
-          "text": "O risco de cheia sazonal avaliado face aos níveis de referência de 2, 5 e 20 anos estimados a partir da própria história do modelo — com os avisos oficiais mantidos claramente à parte e como prioridade."
+          "text": "O risco de cheia sazonal avaliado face aos níveis de referência de 2, 5 e 20 anos estimados a partir do próprio histórico do modelo — com os avisos oficiais mantidos claramente à parte e como prioridade."
         }
       ]
     },
@@ -1760,7 +1760,7 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
     "flood-risk": [
       {
         "q": "Vervangt dit officiële overstromingswaarschuwingen?",
-        "a": "Nee. Deze weergave toont de gesimuleerde rivierafvoer uit het GloFAS-model voor context en vroegtijdig bewustzijn. Officiële overstromingswaarschuwingen, evacuatiebevelen en veiligheidsbeslissingen komen altijd van je nationale waterschapsautoriteit en de civiele bescherming en hebben voorrang."
+        "a": "Nee. Deze weergave toont de gesimuleerde rivierafvoer uit het GloFAS-model als achtergrond en voor vroegtijdige signalering. Officiële overstromingswaarschuwingen, evacuatiebevelen en veiligheidsbeslissingen komen altijd van je nationale waterbeheerder en de civiele bescherming en hebben voorrang."
       },
       {
         "q": "Hoe wordt het overstromingsrisico bepaald?",
@@ -1782,7 +1782,7 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
       },
       {
         "q": "Hoe ver reikt de verwachting vooruit?",
-        "a": "Het GloFAS-ensemble loopt tot ongeveer zeven maanden vooruit. De weergave toont de spreiding op korte termijn in detail en gebruikt de volledige horizon voor het seizoenspatroon, waarbij de onzekerheid toeneemt naarmate u verder vooruit kijkt."
+        "a": "Het GloFAS-ensemble loopt tot ongeveer zeven maanden vooruit. De weergave toont de spreiding op korte termijn in detail en gebruikt de volledige horizon voor het seizoenspatroon, waarbij de onzekerheid toeneemt naarmate je verder vooruit kijkt."
       }
     ]
   },

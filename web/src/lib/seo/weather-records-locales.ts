@@ -34,7 +34,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
   },
   nl: {
     "records.metaTitle": `Weerextremen in {country} – heetste & koudste steden`,
-    "records.metaDesc": `Live weerextremen in {country}: waar het nu het heetst, koudst, winderigst en natst is, gerangschikt over de grootste steden.`,
+    "records.metaDesc": `Live weerextremen in {country}: waar het nu het heetst, koudst, winderigst en natst is, gerangschikt voor de grootste steden.`,
     "records.home": `Home`,
     "records.crumb": `Weerextremen`,
     "records.h1": `Weerextremen in {country} op dit moment`,
@@ -251,7 +251,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
     "records.faq.extremeQ": `{country}: que cidade tem o tempo mais extremo neste momento?`,
     "records.faq.extremeA": `{summary} {windy} é a mais ventosa com {windT} km/h e {wet} tem a maior probabilidade de chuva, com {wetT} %.`,
     "records.faq.measuredQ": `{country}: como são medidos os extremos meteorológicos?`,
-    "records.faq.measuredA": `As cidades mais quentes, mais frias, mais ventosas e mais chuvosas são selecionadas ao vivo a partir das condições atuais nas principais cidades deste país ({country}), calculadas a partir de modelos meteorológicos numéricos através da Open-Meteo e da MET Norway.`,
+    "records.faq.measuredA": `As cidades mais quentes, mais frias, mais ventosas e mais chuvosas são selecionadas ao vivo a partir das condições atuais nas principais cidades deste país ({country}), calculadas a partir de modelos meteorológicos numéricos através do Open-Meteo e da MET Norway.`,
     "records.faq.updateQ": `Com que frequência os recordes são atualizados?`,
     "records.faq.updateA": `A classificação atualiza-se ao ritmo da previsão ao vivo — cerca de uma vez por hora — para refletir sempre a situação atual do país, e não recordes históricos absolutos.`,
     "records.faq.allTimeQ": `{country}: onde posso encontrar os recordes meteorológicos históricos?`,
