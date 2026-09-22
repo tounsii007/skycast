@@ -11,7 +11,6 @@
 // lags the URL until hydration and would render the wrong language in the SSR HTML.
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Globe2 } from "lucide-react";
 import { Flag } from "@/components/ui/Flag";
 import { localizedCity } from "@/lib/place-i18n";
 import { cityWeatherPath } from "@/lib/slug";
@@ -84,10 +83,8 @@ export function WorldAirStrip({
 
   return (
     <section className="rounded-3xl glass p-5">
-      <div className="mb-3 flex items-center gap-2">
-        <Globe2 className="size-3.5 text-ink-dim" aria-hidden="true" />
-        <h2 className="text-sm font-semibold text-ink">{heading}</h2>
-      </div>
+      {/* Ohne Symbol vor der Ueberschrift, wie jede Karte auf Uebersicht und Wetterseite (22.09.2026). */}
+      <h2 className="mb-3 text-sm font-semibold text-ink">{heading}</h2>
       <div className="flex flex-wrap gap-2 suggest-row">
         {rows.map((c) => {
           let badge = null;

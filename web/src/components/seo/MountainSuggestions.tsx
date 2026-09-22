@@ -13,9 +13,8 @@
 import { useHydrated } from "@/lib/use-hydrated";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Mountain as MountainIcon, MapPin, Globe2, ChevronRight } from "lucide-react";
+import { Mountain as MountainIcon, MapPin, ChevronRight } from "lucide-react";
 import { Flag } from "@/components/ui/Flag";
-import { ACCENTS } from "@/lib/colors";
 import { SuggestRow } from "@/components/ui/SuggestRow";
 
 export interface SuggestCard { slug: string; name: string; cc: string; elev: string; dist: string; rank: number }
@@ -131,10 +130,8 @@ export function MountainSuggestions(props: MountainSuggestionsProps) {
     <>
       {hasRegion && (
         <section className="rounded-3xl glass p-5" aria-label={props.regionTitle}>
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
-            <MountainIcon className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />
-            {props.regionTitle}
-          </h2>
+          {/* Ohne Symbol vor der Ueberschrift, wie jede Karte auf Uebersicht und Wetterseite (22.09.2026). */}
+          <h2 className="text-sm font-semibold text-ink">{props.regionTitle}</h2>
 
           {nearby.length > 0 && (
             <div className="mt-4">
@@ -184,10 +181,7 @@ export function MountainSuggestions(props: MountainSuggestionsProps) {
 
       {continents.length > 0 && (
         <section className="rounded-3xl glass p-5" aria-label={props.continentTitle}>
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
-            <Globe2 className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />
-            {props.continentTitle}
-          </h2>
+          <h2 className="text-sm font-semibold text-ink">{props.continentTitle}</h2>
           <div className="mt-4 space-y-5">
             {continents.map((g) => (
               <div key={g.key}>

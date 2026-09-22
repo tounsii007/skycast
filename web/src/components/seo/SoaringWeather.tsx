@@ -183,7 +183,7 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
         <span className="text-ink-soft">{p("breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="soaring" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      <ViewHero view="soaring" title={p("h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── Now: thermal top, strength, energy, wind ────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>

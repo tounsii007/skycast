@@ -283,7 +283,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
         <span className="text-ink-soft">{displayName}</span>
       </nav>
 
-      <ViewHero view="summit" eyebrow={p("breadcrumb")} title={p("h1", { mountain: displayName })} summary={displayBlurb ? `${displayBlurb} ${summary}` : autoLead} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      <ViewHero view="summit" title={p("h1", { mountain: displayName })} summary={displayBlurb ? `${displayBlurb} ${summary}` : autoLead} />
       <p className="px-1 text-[13px] text-ink-soft" dir="ltr">
         <span className="tnum font-semibold">{m(mt.summitM)}</span>
         {rangeName ? <> · {rangeName}</> : null} · {country}

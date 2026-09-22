@@ -8,7 +8,8 @@
 // just the hub. Slug building mirrors LocationRedirect (client-safe slugify, /<lang>/ for
 // SEO locales, English country slug so the SEO route never 404s on a localized name).
 import { useEffect, useState } from "react";
-import { ACCENTS, BRAND, tint } from "@/lib/colors";
+import { ACCENTS, tint } from "@/lib/colors";
+import { viewIconFor } from "@/components/shell/nav-items";
 import { pollenHeadline } from "@/lib/copilot-i18n";
 import { useAirQuality } from "@/lib/hooks";
 import { aqiBand } from "@/lib/units";
@@ -45,7 +46,7 @@ export function LocalCityCta({ kind, labelKey }: { kind: "pollen" | "air-quality
   if (!target) return null;
   // Drawn by the shared PlaceCtaCard (v1.25.99), the same card the other view hubs use.
   return (
-    <PlaceCtaCard href={target.href} accent={BRAND} className="mb-4">
+    <PlaceCtaCard href={target.href} tone={viewIconFor(`/${kind}`)?.tone} className="mb-4">
       {/* The stored place carries the geocoder's name ("Marburg"); on /ar/pollen that stood in Latin
           after an Arabic label. Same lookup the page heading uses for the same place. */}
       {t(labelKey)}: {localizedCity(target.name, code, target.cc)}

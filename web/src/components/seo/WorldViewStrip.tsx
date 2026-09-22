@@ -6,7 +6,6 @@
 // temps): a deterministic spread across the region-clustered CITIES pool, so every link sits in
 // the SSR HTML. City names localize via the static map; the target view is a plain path rewrite.
 import Link from "next/link";
-import { Globe2 } from "lucide-react";
 import { Flag } from "@/components/ui/Flag";
 import { localizedCity } from "@/lib/place-i18n";
 import { cityWeatherPath } from "@/lib/slug";
@@ -44,10 +43,8 @@ export function WorldViewStrip({
   const picks = spread(LINKABLE_CITIES, SHOW);
   return (
     <section className="rounded-3xl glass p-5" aria-label={heading}>
-      <div className="flex items-center gap-2">
-        <Globe2 className="size-3.5 text-ink-dim" aria-hidden="true" />
-        <h2 className="text-sm font-semibold text-ink">{heading}</h2>
-      </div>
+      {/* Ohne Symbol vor der Ueberschrift, wie jede Karte auf Uebersicht und Wetterseite (22.09.2026). */}
+      <h2 className="text-sm font-semibold text-ink">{heading}</h2>
       <div className="mt-3 flex flex-wrap gap-2 suggest-row">
         {picks.map((d) => (
           <Link

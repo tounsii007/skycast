@@ -197,7 +197,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
         <span className="text-ink-soft">{p("breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="windenergy" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      <ViewHero view="windenergy" title={p("h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── Now: hub-height wind, capacity factor, gusts, direction ──────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>

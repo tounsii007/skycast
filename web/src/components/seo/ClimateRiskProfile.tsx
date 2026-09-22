@@ -200,7 +200,7 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
         <span className="text-ink-soft">{t.crumb}</span>
       </nav>
 
-      <ViewHero view="climate-risk" eyebrow={t.crumb} title={fillCr(t.h1, { city: cityLoc, country })} summary={summary} />
+      <ViewHero view="climate-risk" title={fillCr(t.h1, { city: cityLoc, country })} summary={summary} />
 
       <WarmingHero brief={brief} t={t} lang={lang} nAdverse={nAdverse} nBenign={nBenign} cityName={cityLoc} />
 
@@ -327,7 +327,7 @@ export function ClimateRiskFallback({ city, lang = "en" }: { city: City; /** No 
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{t.crumb}</span>
       </nav>
-      <ViewHero view="climate-risk" eyebrow={t.crumb} title={fillCr(t.h1, { city: cityLoc, country })} summary={fillCr(t.fallbackLead, { city: cityLoc })} />
+      <ViewHero view="climate-risk" title={fillCr(t.h1, { city: cityLoc, country })} summary={fillCr(t.fallbackLead, { city: cityLoc })} />
       <div className="flex flex-wrap gap-2">
         <Link href={cityHref} className="chip">{t.linkForecast}</Link>
         {climateHref && <Link href={climateHref} className="chip">{t.linkClimate}</Link>}

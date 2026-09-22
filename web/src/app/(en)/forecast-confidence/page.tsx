@@ -52,7 +52,7 @@ export default function ForecastConfidenceHubPage() {
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{ps("en", "confidence.breadcrumb")}</span>
       </nav>
-      <ViewHero view="confidence" eyebrow={ps("en", "confidence.breadcrumb")} title={ps("en", "confidence.hubH1")} summary={ps("en", "confidence.hubTagline")} />
+      <ViewHero view="confidence" title={ps("en", "confidence.hubH1")} summary={ps("en", "confidence.hubTagline")} />
       {/* Entry point to THIS view for the visitor's own city. The hub itself is static and
           world-wide; without this the only links out are the 24 popular world cities below, so a
           visitor had no path to their own town's page. Client-rendered on purpose — the target is

@@ -121,7 +121,7 @@ export function SkiRegionHub({
         <span className="text-ink-soft">{regionName}</span>
       </nav>
 
-      <ViewHero view="ski" eyebrow={t("ski.crumb")} title={tv("ski.regionH1", { region: regionName })} summary={tv("ski.regionLead", { region: regionName, count: resorts.length })} dir={rtl ? "rtl" : "ltr"} />
+      <ViewHero view="ski" title={tv("ski.regionH1", { region: regionName })} summary={tv("ski.regionLead", { region: regionName, count: resorts.length })} />
 
       {prose && (
         <section className="rounded-3xl glass p-5">

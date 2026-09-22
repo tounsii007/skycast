@@ -46,7 +46,7 @@ export default function MountainHubPage() {
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{ps("en", "surf.breadcrumb")}</span>
       </nav>
-      <ViewHero view="surf" eyebrow={ps("en", "surf.breadcrumb")} title={ps("en", "surf.hubH1")} summary={ps("en", "surf.hubTagline")} />
+      <ViewHero view="surf" title={ps("en", "surf.hubH1")} summary={ps("en", "surf.hubTagline")} />
       {/* Entry point to THIS view for the visitor's own city. The hub itself is static and
           world-wide; without this the only links out are the 24 popular world cities below, so a
           visitor had no path to their own town's page. Client-rendered on purpose — the target is

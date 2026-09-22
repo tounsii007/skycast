@@ -81,7 +81,7 @@ export async function SurfRegionHub({
         <span className="text-ink-soft">{regionName}</span>
       </nav>
 
-      <ViewHero view="surf" eyebrow={p("surfspot.breadcrumb")} title={p("surfspot.regionH1", { region: regionName })} summary={p("surfspot.regionLead", { region: regionName, count: spots.length })} dir={rtl ? "rtl" : "ltr"} />
+      <ViewHero view="surf" title={p("surfspot.regionH1", { region: regionName })} summary={p("surfspot.regionLead", { region: regionName, count: spots.length })} />
 
       {live.prose && (
         <section className="rounded-3xl glass p-5">

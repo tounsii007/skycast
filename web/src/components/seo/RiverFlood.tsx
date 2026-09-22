@@ -298,7 +298,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
         )}
       </nav>
 
-      <ViewHero view={variant} eyebrow={pv("breadcrumb")} title={h1Text} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      <ViewHero view={variant} title={h1Text} summary={summary} />
 
       {data.snapDistanceKm >= 1 ? (
         <p className="px-1 text-xs text-ink-dim">{h("snapNote", { km: dnum(data.snapDistanceKm, bcp) })}</p>

@@ -278,7 +278,7 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
         <span className="text-ink-soft">{p("breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="nowcast" eyebrow={p("breadcrumb")} title={p(tk("h1"), { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      <ViewHero view="nowcast" title={p(tk("h1"), { city: cityLabel, country })} summary={summary} />
 
       {/* ── Big status tile: is it raining NOW? ─────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>

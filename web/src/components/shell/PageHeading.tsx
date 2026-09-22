@@ -5,16 +5,17 @@ import { useT, useLocale } from "@/lib/i18n";
 import { useRouteDict } from "@/components/i18n/RouteDictProvider";
 import { useLocation } from "@/lib/location-context";
 import { localizedCity } from "@/lib/place-i18n";
-import { tint } from "@/lib/colors";
-import { viewTheme } from "@/lib/seo/view-theme";
+import { usePathname } from "next/navigation";
+import { ViewTitle } from "./ViewTitle";
+import { viewIconFor } from "./nav-items";
 
 /**
- * Localized hub heading, rendered as the shared modern gradient hero (glass card with the view's
- * signature colour glow + accent hairline), so every hub landing page reads as one visual family
- * with its per-city detail pages. A small client component so the surrounding route files can stay
- * server components while their headings still read from the i18n table. `lang` (optional):
+ * Localized hub heading, rendered as the shared view header (ViewTitle: the city page's plain H1
+ * with the view's menu tile in front), so every hub landing page reads as one visual family with
+ * the weather page. A small client component so the surrounding route files can stay server
+ * components while their headings still read from the i18n table. `lang` (optional):
  * SSR-localizes for the /<lang>/<view> routes (the client `useT` resolves to English during SSR —
- * see ViewIntro). `view` (optional): picks the signature colour theme; unset → neutral brand cyan.
+ * see ViewIntro). `view` (optional): picks the header tile; unset → resolved from the path.
  */
 export function PageHeading({
   titleKey,
@@ -41,54 +42,31 @@ export function PageHeading({
   const mounted = useHydrated();
   const tr = (k: string) => (propLang ? tRoute(k) : t(k));
   const placeName = withPlace && mounted && place?.name ? localizedCity(place.name, code, place.countryCode) : null;
-  const th = viewTheme(view ?? "");
-  // Auf dem HANDY ohne Kartenrahmen — genau wie die Stadtseiten, die dort einen schlichten
-  // <header> mit der H1 haben. Gemessen am 31.08.2026 bei 375x812: die Karte war 201 px hoch,
-  // davon 40 px reine Polsterung plus Verlaufsflaechen, und der erste Messwert lag bei 511 px.
-  // Auf der Stadtseite steht er bei 353 px, weil dort kein Kartenrahmen ueber den Daten liegt.
-  // Ab sm bleibt die Karte unveraendert — dort war die Hoehe nie das Problem.
-  //
-  // Bewusst NICHT gemacht: die Beschreibung nach unten schieben (wie es die Stadtseite mit
-  // ihrem Fliesstext tut). Der Text hier ist ein Untertitel von ~90 Zeichen und gehoert unter
-  // den Titel; unter die Daten geschoben waere er ein Waisenkind. Und eine Kuerzung auf zwei
-  // Zeilen mit Aufklapp-Knopf wurde ausprobiert und wieder verworfen: der Knopf kostete 28 px
-  // und sparte 18 - sie machte die Karte hoeher, nicht niedriger.
-  return (
-    <header className={`relative overflow-hidden sm:rounded-3xl sm:glass sm:p-6 ${className}`}>
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 hidden sm:block"
-        style={{ background: `radial-gradient(120% 150% at 100% 0%, ${tint(th.to, 20)}, transparent 60%), linear-gradient(135deg, ${tint(th.from, 16)}, transparent 55%)` }}
-      />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 hidden h-[3px] sm:block" style={{ background: `linear-gradient(90deg, ${th.from}, ${th.to})` }} />
-      <div className="relative">
-        {/* Vier Kleinigkeiten, die zusammen den Unterschied zwischen "passt" und "sitzt"
-            ausmachen — und die auf 375 px sichtbar werden, nicht auf 1440:
-
-            `text-balance` verteilt einen zweizeiligen Titel gleichmaessig auf beide Zeilen,
-            statt die zweite mit einem einzelnen Wort zu belassen ("Stuendliche Vorhersage ·
-            / Sofia"). `hyphens-auto` gibt dem Browser die Erlaubnis, deutsche Komposita zu
-            trennen — ohne sie sprengt „Niederschlagswahrscheinlichkeit" jede schmale Spalte;
-            die Sprache dafuer steht am <html>-Element der Route. `break-words` ist das Netz
-            darunter, falls eine Sprache keine Trennmuster hat.
-
-            Und der Ortsname bekommt `whitespace-nowrap`: der Mittelpunkt gehoert zu ihm, nicht
-            zum Titel davor — ohne die Regel stand er am Zeilenende allein. */}
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">
-          {tr(titleKey)}
-          {/* Phones: the place on its own line, WITHOUT the middle dot. As one nowrap unit
-              " · Marburg an der Lahn" wrapped whole and the new line began with "·"
-              ("Stündliche Vorhersage / · Marburg an der Lahn", live 12.09.2026). From sm up
-              the title and the place share a line again, joined by the dot. */}
-          {placeName && (
-            <span className="block text-ink-soft sm:inline sm:whitespace-nowrap">
-              <span className="hidden sm:inline"> · </span>
-              {placeName}
-            </span>
-          )}
-        </h1>
-        <p className="mt-1 text-sm leading-relaxed text-ink-soft text-pretty">{tr(descKey)}</p>
-      </div>
-    </header>
+  // Das Symbol kommt aus dem Pfad, nicht aus einer Aufrufstelle: 31 Routen rendern diesen Kopf,
+  // und nur sechs reichten je einen `view` herein. Der Pfad ist immer da und waehlt ueber
+  // viewIconFor genau die Menue-Kachel der Ansicht (/de/hourly-weather → Uhr, Ton der Gruppe).
+  // Der Pfad geht VOR `view`: /climate reicht view="climate-risk" (fuer das alte Farbthema)
+  // herein, sein Menue-Symbol ist aber das Saeulendiagramm von /climate.
+  const pathname = usePathname() ?? "";
+  const iconKey = viewIconFor(pathname) ? pathname : view;
+  // Auf dem Telefon steht der Ort in einer EIGENEN Zeile, ohne Mittelpunkt: als eine
+  // nowrap-Einheit " · Marburg an der Lahn" brach er als Ganzes um und die neue Zeile begann
+  // mit "·" (live 12.09.2026). Ab sm teilen sich Titel und Ort wieder die Zeile.
+  // `whitespace-nowrap` ab sm: der Mittelpunkt gehoert zum Ort, nicht zum Titel davor.
+  const title = (
+    <>
+      {tr(titleKey)}
+      {placeName && (
+        <span className="block text-ink-soft sm:inline sm:whitespace-nowrap">
+          <span className="hidden sm:inline"> · </span>
+          {placeName}
+        </span>
+      )}
+    </>
   );
+  // Seit 22.09.2026 derselbe Kopf wie auf der Wetterseite und in `ViewHero` (siehe ViewTitle):
+  // keine Glaskarte ab `sm` mehr, kein Farbverlauf je Ansicht. Den Kartenrahmen hatte das
+  // Telefon schon am 31.08.2026 verloren (201 px Karte, der erste Messwert erst bei 511 px) —
+  // jetzt gilt dasselbe auf jeder Breite, und die Ansicht wird am Menue-Symbol erkannt.
+  return <ViewTitle view={iconKey} title={title} summary={tr(descKey)} className={className} />;
 }

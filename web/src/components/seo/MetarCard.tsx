@@ -1,7 +1,6 @@
 import { ACCENTS, tint } from "@/lib/colors";
 import { apStr } from "@/lib/seo/airport-locales";
 import type { PageLang } from "@/lib/seo/i18n-seo";
-import { Radio } from "lucide-react";
 
 // Iteration 3 — the coded, METAR-style observation the airport view synthesises from the model
 // surface data. Rendered server-side in a compact "terminal" card so pilots see the familiar
@@ -18,10 +17,10 @@ export function MetarCard({ lang, code, category, categoryColor }: {
   return (
     <section className="rounded-3xl glass p-5" aria-label={s("metarTitle")}>
       <div className="flex items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
-          <Radio className="size-4 text-brand" aria-hidden="true" />{s("metarTitle")}
-        </h2>
-        <span className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide" style={{ background: tint(ACCENTS.warn, 14), color: ACCENTS.warn }}>{s("metarModel")}</span>
+        {/* Ohne Symbol vor der Ueberschrift, wie jede Karte auf Uebersicht und Wetterseite (22.09.2026). */}
+        <h2 className="text-sm font-semibold text-ink">{s("metarTitle")}</h2>
+        {/* Normale Schreibung wie die Pillen der Wetterseite (Prognosesicherheit, Warnstufe). */}
+        <span className="rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: tint(ACCENTS.warn, 14), color: ACCENTS.warn }}>{s("metarModel")}</span>
       </div>
       {/* The coded line — monospace, selectable, on a dark "readout" surface. */}
       <div className="mt-3 overflow-x-auto rounded-2xl bg-black/35 p-3.5 ring-1 ring-white/10">

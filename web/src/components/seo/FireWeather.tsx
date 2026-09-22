@@ -172,7 +172,7 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
         <span className="text-ink-soft">{p("breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="fire" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={rtl ? "rtl" : "ltr"} />
+      <ViewHero view="fire" title={p("h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── Danger gauge ────────────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>

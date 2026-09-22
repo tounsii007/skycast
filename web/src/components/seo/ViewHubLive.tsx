@@ -133,19 +133,24 @@ export async function ViewHubLive({
   // Alle zwoelf Abrufe tot → nur Namen zeigen waere das, was die Seite vorher schon tat.
   if (!rows.some((r) => r.now)) return null;
 
-  const heading = ps(lang, "common.bestWeatherNow");
+  // DIESELBE KARTE WIE "WELTWEIT" AUF DER WETTERSEITE (22.09.2026, SeoWorldStrip): sichtbare
+  // Ueberschrift, Flagge, Name, Temperatur fett in Tintenfarbe. Hier stand eine Karte OHNE
+  // Ueberschrift (nur aria-label "Bestes Wetter gerade jetzt" — das der Zaehlsatz darunter gar nicht
+  // einloest) und Chips mit runder Flaggenmuenze und gedaempfter Zahl hinter einem Mittelpunkt: auf
+  // einem Bildschirm drei Formen fuer "Stadt mit Temperatur", neben Uebersicht und Ortsseite.
+  const heading = ps(lang, "common.worldwide");
+  const headingId = `hub-live-${view}`;
   return (
-    <section className="mt-4 rounded-3xl glass p-5" aria-label={heading}>
-      {live.prose && <p className="text-sm leading-relaxed text-ink-soft">{live.prose}</p>}
+    <section className="mt-4 rounded-3xl glass p-5" aria-labelledby={headingId}>
+      <h2 id={headingId} className="text-sm font-semibold text-ink">{heading}</h2>
+      {live.prose && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{live.prose}</p>}
       <ul className="mt-3 flex flex-wrap gap-2">
         {rows.map((r) => (
           <li key={r.href}>
-            <Link href={r.href} className="group chip-lead min-h-8">
-              <span className="flag-dot">
-                <Flag code={r.cc} />
-              </span>
-              <span className="font-medium">{r.label}</span>
-              {r.now && <span className="tnum text-ink-dim">· {r.now}</span>}
+            <Link href={r.href} className="chip-icon">
+              <Flag code={r.cc} className="-ms-0.5" />
+              {r.label}
+              {r.now && <span className="tnum font-semibold text-ink">{r.now}</span>}
               {/* Das Land traegt die Flagge visuell; ein Screenreader braucht es ausgeschrieben,
                   sonst sind zwei gleichnamige Staedte nicht auseinanderzuhalten. */}
               <span className="sr-only">{r.country}</span>

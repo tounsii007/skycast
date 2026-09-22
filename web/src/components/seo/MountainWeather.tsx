@@ -184,7 +184,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
         <span className="text-ink-soft">{p("breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="mountain" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      <ViewHero view="mountain" title={p("h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── Now: freezing level, snow line, base conditions ─────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>

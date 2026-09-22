@@ -97,7 +97,10 @@ export async function ViewExplore({ view, lang }: { view: string; lang?: string 
     // Medienabfrage. Das ist derselbe Handel wie in der Fusszeile und im Weltweit-Streifen.
     // (Bewusst NICHT so behandelt: die FAQ und der Beschreibungstext daneben. Das ist Inhalt,
     //  den ein Leser auf dem Telefon lesen koennen soll, kein Verweisverzeichnis.)
-    <section aria-labelledby={`explore-${view}`} className="mt-6 hidden gap-4 lg:grid">
+    // Seit 22.09.2026 in einer Glaskarte wie die Verweiskarten der Wetterseite ("Mehr fuer …",
+    // "Weltweit"): vorher standen Ueberschrift und 24 Links lose auf dem Hintergrund, als einziger
+    // Block der Ansicht ohne Karte, und die Querverweise waren Glas-Pillen statt `chip`.
+    <section aria-labelledby={`explore-${view}`} className="mt-6 hidden gap-4 rounded-3xl glass p-5 lg:grid">
       <nav aria-label={heading} className="grid gap-2">
         <h2 id={`explore-${view}`} className="text-sm font-semibold text-ink">
           {heading}
@@ -131,7 +134,7 @@ export async function ViewExplore({ view, lang }: { view: string; lang?: string 
               // A localized page must link on to localized pages; sending a German visitor to the
               // English twin is what makes a language cluster leak.
               href={`${prefix}${r.href}`}
-              className="rounded-full glass px-3 py-1 text-xs font-medium text-ink transition hover:bg-veil"
+              className="chip"
             >
               {labelOf(r.href, r.label)}
             </Link>

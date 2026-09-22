@@ -6,44 +6,43 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, MapPin } from "lucide-react";
-import { tint } from "@/lib/colors";
+import { NAV_TONES, type NavTone } from "@/components/shell/nav-items";
+import { NavIcon } from "@/components/shell/NavIcon";
+import { cn } from "@/lib/cn";
+
+/** Die Karte selbst — geteilt mit dem "Mein Standort"-Knopf in ViewMyPlace, der vor dem Aufloesen
+ *  des Ortes an ihrer Stelle steht und deshalb genau dieselbe Flaeche haben muss. Normales Glas
+ *  wie jede Karte der Uebersicht; die Rueckmeldung beim Zeigen ist `card-interactive` (leichtes
+ *  Anheben, kraeftigere Kante) statt eines farbigen Dauerrings — seit v1.33.39 traegt keine Karte
+ *  mehr einen farbigen Rand als Schmuck. */
+export const PLACE_CTA_SURFACE = "group flex w-full items-center gap-3 rounded-3xl glass card-interactive p-3 pe-4 text-start";
 
 export function PlaceCtaCard({
   href,
-  accent,
+  tone = "brand",
   eyebrow,
   children,
   className = "",
 }: {
   href: string;
-  /** Any palette value (a var(--color-*) token or a view-theme colour). */
-  accent: string;
-  /** Small line above the title, e.g. the localized "My location". */
+  /** Der Ton der Ansicht — derselbe wie ihre Kachel im Menue und im Seitenkopf (viewIconFor). */
+  tone?: NavTone;
   eyebrow?: string;
-  /** The link's main text. */
   children: ReactNode;
   className?: string;
 }) {
   return (
-    <Link
-      href={href}
-      className={`group flex items-center gap-3 rounded-2xl glass p-3 pe-4 ring-1 transition duration-200 hover:-translate-y-0.5 ${className}`}
-      style={{ ["--tw-ring-color" as string]: tint(accent, 28) }}
-    >
-      <span
-        aria-hidden="true"
-        className="grid size-10 shrink-0 place-items-center rounded-xl"
-        style={{ background: `linear-gradient(150deg, ${tint(accent, 22)}, ${tint(accent, 8)})`, boxShadow: `inset 0 0 0 1px ${tint(accent, 18)}` }}
-      >
-        <MapPin className="size-5" strokeWidth={1.9} style={{ color: accent }} />
-      </span>
+    <Link href={href} className={cn(PLACE_CTA_SURFACE, className)}>
+      <NavIcon icon={MapPin} tone={tone} size="lg" />
       <span className="min-w-0 flex-1">
-        {eyebrow && <span className="eyebrow block text-[10px] font-semibold text-ink-dim">{eyebrow}</span>}
+        {/* Normale Schreibung wie die Kachelbeschriftungen der Uebersicht (TodayConditions) —
+            nicht mehr die 10-px-Versalienzeile. */}
+        {eyebrow && <span className="block text-[11px] font-medium leading-tight text-ink-dim">{eyebrow}</span>}
         <span className="block text-sm font-semibold leading-snug text-ink">{children}</span>
       </span>
       <ArrowRight
         className="size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1"
-        style={{ color: accent }}
+        style={{ color: NAV_TONES[tone] }}
         aria-hidden="true"
       />
     </Link>

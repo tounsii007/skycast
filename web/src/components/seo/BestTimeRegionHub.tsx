@@ -96,7 +96,7 @@ export function BestTimeRegionHub({
         <span className="text-ink-soft">{regionName}</span>
       </nav>
 
-      <ViewHero view="best-time" eyebrow={t("bt.crumb")} title={tv("bt.regionH1", { region: regionName })} summary={tv("bt.regionLead", { region: regionName, count: dests.length })} dir={rtl ? "rtl" : "ltr"} />
+      <ViewHero view="best-time" title={tv("bt.regionH1", { region: regionName })} summary={tv("bt.regionLead", { region: regionName, count: dests.length })} />
 
       <div className="relative">
         <Search className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />

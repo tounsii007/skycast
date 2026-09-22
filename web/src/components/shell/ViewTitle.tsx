@@ -1,0 +1,55 @@
+import type { ReactNode } from "react";
+import { cn } from "@/lib/cn";
+import { NavIcon } from "./NavIcon";
+import { viewIconFor } from "./nav-items";
+
+/**
+ * DER KOPF EINER ANSICHT — dieselbe Form wie auf der Wetterseite (22.09.2026).
+ *
+ * Die Ortsseite beginnt mit einer schlichten <h1> ueber dem Hero, ohne Rahmen. Die sekundaeren
+ * Ansichten trugen dagegen ZWEI eigene Koepfe: `ViewHero` (Glaskarte mit Farbverlauf, farbiger
+ * Haarlinie oben und einer Versalien-Pille, die den Brotkrumen-Begriff ein zweites Mal nannte)
+ * und `PageHeading` (dieselbe Karte ab `sm`, auf dem Telefon ohne). Zusammen drei Formen fuer
+ * dieselbe Aufgabe — und keine davon die der Wetterseite. Gemessen am 22.09.2026 auf 22
+ * Ansichten, 390 px, beide Themen.
+ *
+ * Jetzt ein Kopf fuer alle: dieselbe Titelgroesse und -schrift wie auf der Ortsseite, die
+ * Beschreibung darunter, und davor das SYMBOL DER ANSICHT — exakt die Kachel, die im Menue vor
+ * ihrem Eintrag steht (Glyphe und Ton ihrer Gruppe, siehe `viewIconFor`). Der Farbverlauf je
+ * Ansicht faellt weg; die Zuordnung "das ist die Pollen-Seite" leistet jetzt dasselbe Zeichen wie
+ * im Menue, und das ist die Einheitlichkeit, um die es geht.
+ *
+ * PRAESENTATIONAL und ohne Hooks, damit Server- (`ViewHero`) und Client-Baum (`PageHeading`)
+ * dasselbe Bauteil benutzen — Texte kommen fertig herein.
+ */
+export function ViewTitle({
+  view,
+  title,
+  summary,
+  className,
+}: {
+  /** `view`-Schluessel ("heatstress") oder Pfad ("/de/hourly-weather") — waehlt das Symbol. */
+  view?: string;
+  title: ReactNode;
+  summary?: ReactNode;
+  className?: string;
+}) {
+  const vi = view ? viewIconFor(view) : null;
+  return (
+    <header className={cn("flex items-start gap-3 sm:gap-3.5", className)}>
+      {/* Die Kachel steht auf der Hoehe der ERSTEN Titelzeile (32 px Zeilenhoehe am Telefon,
+          36 px ab sm) — mittig zu ihr, nicht zum ganzen Block, damit ein zweizeiliger Titel
+          das Symbol nicht nach unten zieht. */}
+      {vi && <NavIcon icon={vi.icon} tone={vi.tone} size="lg" className="max-sm:-mt-0.5" />}
+      <div className="min-w-0 flex-1">
+        {/* Dieselben Klassen wie die <h1> der Ortsseite (CityWeather) — `text-balance`,
+            `hyphens-auto` und `break-words` aus denselben Gruenden: gleichmaessige Zeilen,
+            deutsche Komposita, Sprachen ohne Trennmuster. */}
+        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">
+          {title}
+        </h1>
+        {summary && <p className="mt-1.5 max-w-[75ch] text-sm leading-relaxed text-ink-soft text-pretty">{summary}</p>}
+      </div>
+    </header>
+  );
+}

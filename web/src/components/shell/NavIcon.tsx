@@ -23,7 +23,8 @@ export function NavIcon({
   icon: LucideIcon;
   tone: NavTone;
   active?: boolean;
-  size?: "sm" | "md";
+  /** `lg` is the page-header tile (ViewTitle): the same squircle, sized to sit beside an H1. */
+  size?: "sm" | "md" | "lg";
   className?: string;
   /** Extra classes for the glyph alone, e.g. `animate-spin` on a loader without spinning the tile. */
   iconClassName?: string;
@@ -34,7 +35,7 @@ export function NavIcon({
       aria-hidden="true"
       className={cn(
         "grid shrink-0 place-items-center transition-[transform,background,box-shadow] duration-200 group-hover:scale-105 group-active:scale-95",
-        size === "sm" ? "size-7 rounded-[9px]" : "size-8 rounded-[10px]",
+        size === "sm" ? "size-7 rounded-[9px]" : size === "lg" ? "size-9 rounded-[11px] sm:size-10 sm:rounded-[12px]" : "size-8 rounded-[10px]",
         className,
       )}
       style={
@@ -44,7 +45,7 @@ export function NavIcon({
       }
     >
       <Icon
-        className={cn(size === "sm" ? "size-4" : "size-[18px]", iconClassName)}
+        className={cn(size === "sm" ? "size-4" : size === "lg" ? "size-5 sm:size-[22px]" : "size-[18px]", iconClassName)}
         strokeWidth={1.9}
         style={{ color: active ? "var(--color-on-brand)" : c }}
       />

@@ -78,7 +78,7 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
         <span className="text-ink-soft">{p("breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="summit" eyebrow={p("breadcrumb")} title={p("hubH1")} summary={p("hubLead", { count: MOUNTAIN_COUNT })} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      <ViewHero view="summit" title={p("hubH1")} summary={p("hubLead", { count: MOUNTAIN_COUNT })} />
 
       {/* ZUERST DIE ANTWORT, dann das Verzeichnis. Bis v1.24.13 begann diese Seite direkt
           mit dem Weltatlas darunter: sechs Kontinente und ueber sechzig Laender als Chips,

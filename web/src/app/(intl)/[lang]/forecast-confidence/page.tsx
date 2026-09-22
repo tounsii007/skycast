@@ -72,7 +72,7 @@ export default async function LocalizedForecastConfidenceHubPage({ params }: Pro
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{ps(lang, "confidence.breadcrumb")}</span>
       </nav>
-      <ViewHero view="confidence" eyebrow={ps(lang, "confidence.breadcrumb")} title={ps(lang, "confidence.hubH1")} summary={ps(lang, "confidence.hubTagline")} />
+      <ViewHero view="confidence" title={ps(lang, "confidence.hubH1")} summary={ps(lang, "confidence.hubTagline")} />
       {/* Entry point to THIS view for the visitor's own city. The hub itself is static and
           world-wide; without this the only links out are the 24 popular world cities below, so a
           visitor had no path to their own town's page. Client-rendered on purpose — the target is

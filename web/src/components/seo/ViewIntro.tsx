@@ -22,9 +22,13 @@ export function ViewIntro({ view, lang: propLang }: { view: string; lang?: strin
       <p className="text-sm leading-relaxed text-ink-soft">{intro.lead}</p>
       <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {intro.groups.map((g) => (
-          <li key={g.label} className="inset-surface rounded-2xl px-3.5 py-3">
-            <span className="block text-xs font-semibold text-accent">{g.label}</span>
-            <span className="mt-1 block text-[13px] leading-snug text-ink-soft">{g.text}</span>
+          // Dieselbe Kachel wie "Heute" auf Uebersicht und Wetterseite (metric-tile), die
+          // Beschriftung in Tintenfarbe wie jede Kartenueberschrift. Hier stand eine eingelassene
+          // Flaeche mit VIOLETTER Beschriftung (text-accent) — die einzige Stelle der Ansichten,
+          // an der eine Zwischenueberschrift farbig war (22.09.2026).
+          <li key={g.label} className="metric-tile px-3.5 py-3">
+            <span className="relative block text-sm font-semibold text-ink">{g.label}</span>
+            <span className="relative mt-1 block text-[13px] leading-snug text-ink-soft">{g.text}</span>
           </li>
         ))}
       </ul>

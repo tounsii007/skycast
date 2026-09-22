@@ -20,7 +20,7 @@
 // eigenen, bereits übersetzten Tabelle herein.
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { LocateFixed, Loader2, Mountain, Plane, Snowflake, Umbrella, type LucideIcon } from "lucide-react";
+import { LocateFixed, Loader2 } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useGeolocate } from "@/lib/use-geolocate";
 import { myLocationLabel } from "@/lib/my-location-label";
@@ -29,7 +29,6 @@ import { localizedCountry } from "@/lib/place-i18n";
 import { countryName } from "@/lib/seo/place-format";
 import { Flag } from "@/components/ui/Flag";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { ACCENTS } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
 import { BCP47, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { SuggestRow } from "@/components/ui/SuggestRow";
@@ -57,22 +56,6 @@ const SEGMENT: Record<HubKind, string> = {
   airport: "airport-weather",
 };
 
-/**
- * Das Symbol je Vertikale — hier nachgeschlagen, NICHT als Prop hereingereicht.
- *
- * Die aufrufenden Hub-Seiten sind Server-Components. Ein React-Component ist eine Funktion,
- * und Funktionen ueberqueren die Server/Client-Grenze nicht: `icon={MountainIcon}` liess den
- * Produktions-Build an genau dieser Stelle scheitern („Functions cannot be passed directly to
- * Client Components", Prerender von /mountains). Im Entwicklungsmodus faellt das nicht auf.
- * `kind` ist ohnehin schon der Unterscheider — das Symbol haengt daran.
- */
-const ICON: Record<HubKind, LucideIcon> = {
-  summit: Mountain,
-  beach: Umbrella,
-  ski: Snowflake,
-  airport: Plane,
-};
-
 export function HubNearby({
   kind,
   lang: langProp,
@@ -94,7 +77,6 @@ export function HubNearby({
   const lang: PageLang = (SEO_LANGS as readonly string[]).includes(langProp)
     ? (langProp as PageLang)
     : "en";
-  const Icon = ICON[kind];
   const { place, resolved, setPlace } = useLocation();
   const { locate, status } = useGeolocate();
   const bcp = BCP47[lang];
@@ -144,10 +126,8 @@ export function HubNearby({
 
   return (
     <section className="rounded-3xl glass p-5" aria-label={title}>
-      <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
-        <Icon className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />
-        {title}
-      </h2>
+      {/* Ohne Symbol vor der Ueberschrift, wie jede Karte auf Uebersicht und Wetterseite (22.09.2026). */}
+      <h2 className="text-sm font-semibold text-ink">{title}</h2>
 
       {lat == null || lon == null ? (
         <button

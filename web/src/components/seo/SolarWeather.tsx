@@ -283,7 +283,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
         <span className="text-ink-soft">{ps(lang, "solar.breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="solar" eyebrow={ps(lang, "solar.breadcrumb")} title={ps(lang, "solar.h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      <ViewHero view="solar" title={ps(lang, "solar.h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── Solar radiation NOW ─────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={ps(lang, "solar.nowHeading")}>

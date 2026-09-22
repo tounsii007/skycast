@@ -52,7 +52,7 @@ export default function WindEnergyHubPage() {
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{ps("en", "windenergy.breadcrumb")}</span>
       </nav>
-      <ViewHero view="windenergy" eyebrow={ps("en", "windenergy.breadcrumb")} title={ps("en", "windenergy.hubH1")} summary={ps("en", "windenergy.hubTagline")} />
+      <ViewHero view="windenergy" title={ps("en", "windenergy.hubH1")} summary={ps("en", "windenergy.hubTagline")} />
       {/* Entry point to THIS view for the visitor's own city. The hub itself is static and
           world-wide; without this the only links out are the 24 popular world cities below, so a
           visitor had no path to their own town's page. Client-rendered on purpose — the target is

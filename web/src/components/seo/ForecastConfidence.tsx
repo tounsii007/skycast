@@ -164,7 +164,7 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
         <span className="text-ink-soft">{p("breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="confidence" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      <ViewHero view="confidence" title={p("h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── Now: near-term confidence headline ──────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>

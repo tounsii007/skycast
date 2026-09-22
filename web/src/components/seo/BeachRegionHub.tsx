@@ -133,7 +133,7 @@ export function BeachRegionHub({
         <span className="text-ink-soft">{regionName}</span>
       </nav>
 
-      <ViewHero view="beach" eyebrow={t("beach.crumb")} title={tv("beach.regionH1", { region: regionName })} summary={tv("beach.regionLead", { region: regionName, count: beaches.length })} dir={rtl ? "rtl" : "ltr"} />
+      <ViewHero view="beach" title={tv("beach.regionH1", { region: regionName })} summary={tv("beach.regionLead", { region: regionName, count: beaches.length })} />
 
       {prose && (
         <section className="rounded-3xl glass p-5">

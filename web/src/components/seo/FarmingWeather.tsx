@@ -185,7 +185,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
         <span className="text-ink-soft">{p("breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="farming" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      <ViewHero view="farming" title={p("h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── Now: soil temp, soil moisture, ET0 & rain today ─────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>

@@ -331,7 +331,6 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
       <motion.div variants={item}>
         <ViewHero
           view="events"
-          eyebrow={regionName ? t("evh.heading") : undefined}
           title={regionName ? interp(t("evh.regionH1"), { region: regionName }, code) : t("evh.heading")}
           summary={regionName ? interp(t("evh.regionLead"), { region: regionName, count: String(cards.length) }, code) : t("evh.intro")}
         />

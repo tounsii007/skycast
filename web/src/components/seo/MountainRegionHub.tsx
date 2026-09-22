@@ -133,7 +133,7 @@ export function MountainRegionHub({
         <span className="text-ink-soft">{regionName}</span>
       </nav>
 
-      <ViewHero view="summit" eyebrow={p("breadcrumb")} title={p("regionH1", { region: regionName })} summary={p("regionLead", { region: regionName, count: peaks.length })} dir={rtl ? "rtl" : "ltr"} />
+      <ViewHero view="summit" title={p("regionH1", { region: regionName })} summary={p("regionLead", { region: regionName, count: peaks.length })} />
 
       {prose && (
         <section className="rounded-3xl glass p-5">

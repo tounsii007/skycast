@@ -215,7 +215,7 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
         <span className="text-ink-soft">{p("breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="uv" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={rtl ? "rtl" : "ltr"} />
+      <ViewHero view="uv" title={p("h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── UV gauge ────────────────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>

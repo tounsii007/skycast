@@ -200,7 +200,7 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
         <span className="text-ink-soft">{p("breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="surf" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      <ViewHero view="surf" title={p("h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── Now: quality + wave / swell / wind-wave / temperature ───────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>

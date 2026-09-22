@@ -1,7 +1,10 @@
 import { ACCENT, ACCENTS, BRAND } from "@/lib/colors";
 import { stripLocale } from "@/lib/seo-url";
+import { VIEW_BASE_PATH } from "@/lib/seo/internal-links";
 import type { LucideIcon } from "lucide-react";
 import {
+  Bird,
+  Building2,
   CalendarHeart,
   CalendarRange,
   ChartColumn,
@@ -9,21 +12,32 @@ import {
   CloudLightning,
   CloudRain,
   Earth,
+  Fan,
   Flag,
+  Flame,
   Flower2,
   Gauge,
   History,
   House,
   Map as MapIcon,
   MountainSnow,
+  Newspaper,
   Plane,
+  PlaneLanding,
   Scale,
   Snowflake,
+  SolarPanel,
   Sparkles,
+  Sprout,
   Sun,
+  Target,
+  Tent,
+  Thermometer,
   ThermometerSun,
   Ticket,
   TreePalm,
+  Trophy,
+  Waves,
   WavesArrowUp,
   Wind,
 } from "lucide-react";
@@ -184,4 +198,77 @@ export const FEATURED_PRO: Array<{ item: NavItem; tone: NavTone }> = PRO_GROUPS.
 /** Groups minus their featured entries — what the sidebar's "Mehr" disclosure holds. */
 export function withoutFeatured(groups: NavGroup[]): NavGroup[] {
   return groups.map((g) => ({ ...g, items: g.items.filter((it) => !it.featured) })).filter((g) => g.items.length > 0);
+}
+/** The glyph and hue a view's own page header carries. */
+export interface ViewIcon {
+  icon: LucideIcon;
+  tone: NavTone;
+}
+
+/**
+ * Views that left the menu in v1.25.91 (or never were in it) but still have a page of their own.
+ * Each gets a glyph from the same weather-motif family and the hue of the section it would sit in,
+ * so its header tile looks like a sibling of the menu tiles rather than a stranger.
+ */
+const OFF_MENU_VIEWS: Array<{ href: string } & ViewIcon> = [
+  // Forecast horizon — the specialist boards /professional-weather charts and links into.
+  { href: "/solar-weather", icon: SolarPanel, tone: "brand" },
+  { href: "/wind-energy", icon: Fan, tone: "brand" },
+  { href: "/farming-weather", icon: Sprout, tone: "brand" },
+  { href: "/aviation-weather", icon: Plane, tone: "brand" },
+  { href: "/airport-weather", icon: PlaneLanding, tone: "brand" },
+  { href: "/soaring-weather", icon: Bird, tone: "brand" },
+  { href: "/forecast-confidence", icon: Target, tone: "brand" },
+  { href: "/weather-news", icon: Newspaper, tone: "brand" },
+  // Looking back.
+  { href: "/climate-risk", icon: Thermometer, tone: "blue" },
+  { href: "/weather-records", icon: Trophy, tone: "blue" },
+  { href: "/air-quality-history", icon: Wind, tone: "blue" },
+  // Health & hazards.
+  { href: "/fire-weather", icon: Flame, tone: "teal" },
+  { href: "/river-weather", icon: Waves, tone: "teal" },
+  // Outdoor & leisure.
+  { href: "/mountain-weather", icon: MountainSnow, tone: "green" },
+  { href: "/surf-weather", icon: Waves, tone: "green" },
+  { href: "/surf-spots", icon: Waves, tone: "green" },
+  { href: "/outdoor-weather", icon: Tent, tone: "green" },
+  // Explore & compare.
+  { href: "/weather-cities", icon: Building2, tone: "violet" },
+];
+
+/** `view` keys used by the page headers that are not a VIEW_BASE_PATH key. */
+const VIEW_KEY_PATH: Record<string, string> = {
+  summit: "/mountain-weather",
+  mountains: "/mountains",
+  ski: "/ski-weather",
+  beach: "/beach-weather",
+  "best-time": "/best-time-to-visit",
+  events: "/event-weather",
+  flood: "/flood-risk",
+  river: "/river-weather",
+  records: "/weather-records",
+  news: "/weather-news",
+  countries: "/weather-countries",
+  compare: "/weather-compare",
+  cities: "/weather-cities",
+  "air-history": "/air-quality-history",
+};
+
+/**
+ * The header glyph for a view — by `view` key ("heatstress", "summit") or by path
+ * ("/de/heat-stress/germany/berlin"). A view in the menu gets EXACTLY its menu tile (glyph and
+ * section hue), so the page and the row that led to it are recognisably the same thing; the start
+ * page and the primary views take the brand hue like the bottom bar does. `null` for anything else
+ * — a header without a tile is better than one with a guessed glyph.
+ */
+export function viewIconFor(keyOrPath: string): ViewIcon | null {
+  const path = keyOrPath.startsWith("/")
+    ? stripLocale(keyOrPath)
+    : VIEW_KEY_PATH[keyOrPath] ?? VIEW_BASE_PATH[keyOrPath];
+  if (!path || path === "/") return null;
+  const hit = (href: string) => path === href || path.startsWith(`${href}/`);
+  for (const g of PRO_GROUPS) for (const it of g.items) if (hit(it.href)) return { icon: it.icon, tone: g.tone };
+  for (const it of PRIMARY_NAV) if (it.href !== "/" && hit(it.href)) return { icon: it.icon, tone: "brand" };
+  for (const v of OFF_MENU_VIEWS) if (hit(v.href)) return { icon: v.icon, tone: v.tone };
+  return null;
 }

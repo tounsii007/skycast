@@ -199,7 +199,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
         <span className="text-ink-soft">{ps(lang, "aqi.breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="air-quality" eyebrow={ps(lang, "aqi.breadcrumb")} title={ps(lang, "aqi.h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      <ViewHero view="air-quality" title={ps(lang, "aqi.h1", { city: cityLabel, country })} summary={summary} />
 
       <section className="rounded-3xl glass p-5" aria-label={ps(lang, "aqi.indexSection")}>
         {/* Visible H2 over the AQI block — the section previously led straight into the

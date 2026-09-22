@@ -25,9 +25,10 @@ import { useLocale } from "@/lib/i18n";
 import { useGeolocate } from "@/lib/use-geolocate";
 import { myLocationLabel } from "@/lib/my-location-label";
 import { localizedCity } from "@/lib/place-i18n";
-import { viewTheme } from "@/lib/seo/view-theme";
 import { tint } from "@/lib/colors";
-import { PlaceCtaCard } from "./PlaceCtaCard";
+import { NAV_TONES, viewIconFor } from "@/components/shell/nav-items";
+import { NavIcon } from "@/components/shell/NavIcon";
+import { PlaceCtaCard, PLACE_CTA_SURFACE } from "./PlaceCtaCard";
 
 export function ViewMyPlace({
   view,
@@ -36,7 +37,7 @@ export function ViewMyPlace({
   lang,
   shape = "country-city",
 }: {
-  /** View key — only used to pick the signature accent colour (viewTheme). */
+  /** View key — picks the tone, the same as the view's menu and header tile (viewIconFor). */
   view: string;
   /** URL segment of the per-city route, e.g. "heat-stress" for /heat-stress/<country>/<city>. */
   segment: string;
@@ -54,7 +55,8 @@ export function ViewMyPlace({
   const { place, resolved, setPlace } = useLocation();
   const { code } = useLocale();
   const { locate, status } = useGeolocate();
-  const t = viewTheme(view);
+  const tone = viewIconFor(view)?.tone ?? "brand";
+  const accent = NAV_TONES[tone];
   const locating = status === "locating";
   const here = myLocationLabel(code);
 
@@ -79,14 +81,14 @@ export function ViewMyPlace({
   return (
     <div className="mt-3">
       {target ? (
-        <PlaceCtaCard href={`${prefix}${target}`} accent={t.accent} eyebrow={here}>
+        <PlaceCtaCard href={`${prefix}${target}`} tone={tone} eyebrow={here}>
           {/* localizedCity, nicht place.name roh: die Ueberschrift derselben Seite bildet
               genau diesen Ausdruck (components/shell/PageHeading), und auf /ar oder /ja
               stand daneben sonst der lateinische Name. Ein Ort, zwei Schreibweisen auf
               einem Bildschirm — dieselbe Klasse Fehler wie der Ortsname im Hub-Satz. */}
           {label} · {localizedCity(place.name, code, place.countryCode)}
           {uvNow != null && (
-            <span className="ms-2 inline-flex items-baseline gap-1 rounded-full px-2 py-0.5 text-xs tnum" style={{ background: tint(t.accent, 14), color: t.accent }}>
+            <span className="ms-2 inline-flex items-baseline gap-1 rounded-full px-2 py-0.5 text-xs tnum" style={{ background: tint(accent, 14), color: accent }}>
               UV {uvNow}
             </span>
           )}
@@ -99,15 +101,9 @@ export function ViewMyPlace({
           aria-label={here}
           aria-busy={locating}
           disabled={locating}
-          className="flex w-full items-center gap-3 rounded-2xl glass p-3 pe-4 text-start text-sm font-semibold text-ink-soft transition hover:text-ink active:scale-[0.99] disabled:opacity-70"
+          className={`${PLACE_CTA_SURFACE} text-sm font-semibold text-ink-soft hover:text-ink disabled:opacity-70`}
         >
-          <span
-            aria-hidden="true"
-            className="grid size-10 shrink-0 place-items-center rounded-xl"
-            style={{ background: tint(t.accent, 14), color: t.accent }}
-          >
-            {locating ? <Loader2 className="size-5 animate-spin" /> : <LocateFixed className="size-5" strokeWidth={1.9} />}
-          </span>
+          <NavIcon icon={locating ? Loader2 : LocateFixed} tone={tone} size="lg" iconClassName={locating ? "animate-spin" : undefined} />
           <span>{here}</span>
         </button>
       )}

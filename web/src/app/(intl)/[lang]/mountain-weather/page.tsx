@@ -72,7 +72,7 @@ export default async function LocalizedMountainHubPage({ params }: Props) {
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{ps(lang, "mountain.breadcrumb")}</span>
       </nav>
-      <ViewHero view="mountain" eyebrow={ps(lang, "mountain.breadcrumb")} title={ps(lang, "mountain.hubH1")} summary={ps(lang, "mountain.hubTagline")} />
+      <ViewHero view="mountain" title={ps(lang, "mountain.hubH1")} summary={ps(lang, "mountain.hubTagline")} />
       {/* Entry point to THIS view for the visitor's own city. The hub itself is static and
           world-wide; without this the only links out are the 24 popular world cities below, so a
           visitor had no path to their own town's page. Client-rendered on purpose — the target is

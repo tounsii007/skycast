@@ -107,20 +107,22 @@ export async function CollectionHubLive({
   // zu stellen. Das Verzeichnis darunter traegt die Seite dann allein, wie zuvor.
   if (!live.chips.some(Boolean)) return null;
 
+  // Dieselbe Karte wie "Weltweit" auf der Wetterseite und in ViewHubLive (22.09.2026):
+  // sichtbare Ueberschrift, Flagge, Name, Wert fett in Tintenfarbe.
+  const headingId = `hub-live-${vertical}`;
   return (
-    <section className="rounded-3xl glass p-5" aria-label={ps(lang, "common.bestWeatherNow")}>
-      {live.prose && <p className="text-sm leading-relaxed text-ink-soft">{live.prose}</p>}
+    <section className="rounded-3xl glass p-5" aria-labelledby={headingId}>
+      <h2 id={headingId} className="text-sm font-semibold text-ink">{ps(lang, "common.worldwide")}</h2>
+      {live.prose && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{live.prose}</p>}
       <ul className="mt-3 flex flex-wrap gap-2">
         {picked.map((e, i) => (
           <li key={e.href}>
-            <Link href={`${prefix}${e.href}`} className="group chip-lead min-h-8">
-              <span className="flag-dot">
-                <Flag code={e.countryCode} />
-              </span>
-              <span className="font-medium">{e.label ?? e.name}</span>
+            <Link href={`${prefix}${e.href}`} className="chip-icon">
+              <Flag code={e.countryCode} className="-ms-0.5" />
+              {e.label ?? e.name}
               {live.chips[i] && (
-                <span className="tnum text-ink-dim">
-                  · {live.chips[i]}
+                <span className="tnum font-semibold text-ink">
+                  {live.chips[i]}
                   <span className="sr-only"> {live.chipLabel}</span>
                 </span>
               )}

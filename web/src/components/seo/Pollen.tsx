@@ -280,7 +280,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
         <span className="text-ink-soft">{ps(lang, "pollen.breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="pollen" eyebrow={ps(lang, "pollen.breadcrumb")} title={ps(lang, "pollen.h1", { city: cityLabel, country })} summary={advice} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      <ViewHero view="pollen" title={ps(lang, "pollen.h1", { city: cityLabel, country })} summary={advice} />
 
       {hasData && (
         <section className="rounded-3xl glass p-5">

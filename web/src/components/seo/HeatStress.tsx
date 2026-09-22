@@ -238,7 +238,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
         <span className="text-ink-soft">{p("breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="heatstress" eyebrow={p("breadcrumb")} title={p("h1", { city: cityLabel, country })} summary={summary} dir={isRtlLang(lang) ? "rtl" : "ltr"} />
+      <ViewHero view="heatstress" title={p("h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── Now: heat-stress status ─────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
