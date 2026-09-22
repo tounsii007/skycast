@@ -1,3 +1,4 @@
+import { IconTile } from "@/components/ui/IconTile";
 import { ACCENTS, tint } from "@/lib/colors";
 import { apStr } from "@/lib/seo/airport-locales";
 import type { PageLang } from "@/lib/seo/i18n-seo";
@@ -63,9 +64,7 @@ export function SunPanel({ lang, sunriseIso, sunsetIso, uvMax, tz }: {
             className="flex items-center gap-3 rounded-2xl px-3 py-2.5"
             style={{ background: `linear-gradient(180deg, ${tint(color, 10)}, ${tint(color, 3)})`, border: `1px solid ${tint(color, 16)}` }}
           >
-            <span className="grid size-8 shrink-0 place-items-center rounded-xl" style={{ background: tint(color, 15), boxShadow: `inset 0 0 0 1px ${tint(color, 24)}` }}>
-              <Icon className="size-4" style={{ color }} aria-hidden="true" />
-            </span>
+            <IconTile icon={Icon} color={color} size="md" />
             <div className="min-w-0">
               <dt className="text-[11px] font-medium text-ink-dim">{label}</dt>
               <dd className="tnum truncate text-sm font-semibold" style={{ color }} dir="ltr">{value}</dd>

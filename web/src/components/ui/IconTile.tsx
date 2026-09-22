@@ -1,5 +1,4 @@
-import type { CSSProperties } from "react";
-import type { LucideIcon } from "lucide-react";
+import type { ComponentType, CSSProperties } from "react";
 import { tint } from "@/lib/colors";
 import { cn } from "@/lib/cn";
 
@@ -26,6 +25,15 @@ const SIZE = {
 
 export type IconTileSize = keyof typeof SIZE;
 
+/** Jedes Symbol, das Klasse, Strichstaerke und Farbe annimmt — jede Lucide-Glyphe erfuellt das,
+ *  und die eigenen Wettersymbole (WeatherIcon, Flugwetter-Kacheln) ebenfalls. */
+export type TileIcon = ComponentType<{
+  className?: string;
+  strokeWidth?: number;
+  style?: CSSProperties;
+  "aria-hidden"?: boolean | "true" | "false";
+}>;
+
 export function IconTile({
   icon: Icon,
   color,
@@ -35,7 +43,7 @@ export function IconTile({
   iconClassName,
   style,
 }: {
-  icon: LucideIcon;
+  icon: TileIcon;
   /** Theme-Token oder tint() davon. */
   color: string;
   size?: IconTileSize;

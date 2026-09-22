@@ -1,8 +1,8 @@
 "use client";
 
+import { IconTile } from "@/components/ui/IconTile";
 import { ViewTitle } from "@/components/shell/ViewTitle";
 import { useState } from "react";
-import { tint } from "@/lib/colors";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { CalendarCheck, CalendarDays, CloudRain, Droplets, Sun, Thermometer, type LucideIcon } from "lucide-react";
@@ -107,7 +107,7 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
             const Icon = d.icon;
             return (
               <div key={d.label} className="rounded-2xl bg-veil p-4">
-                <span className="grid size-8 place-items-center rounded-xl" style={{ background: `${tint(d.accent, 12)}`, color: d.accent }}><Icon className="size-4" aria-hidden="true" /></span>
+                <IconTile icon={Icon} color={d.accent} size="md" />
                 <div className="mt-2.5 text-sm font-semibold text-ink">{t(d.label)}</div>
                 <p className="mt-1 text-xs leading-relaxed text-ink-dim">{t(d.desc)}</p>
               </div>

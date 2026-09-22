@@ -1,3 +1,4 @@
+import { IconTile } from "@/components/ui/IconTile";
 import type { Metadata } from "next";
 import { tint } from "@/lib/colors";
 import Link from "next/link";
@@ -101,9 +102,7 @@ export function MapLayerView({ layer, lang }: { layer: string; lang: string }) {
             identical. Why it matters: seo/heading-icon-order.guard.test.ts. */}
         <div className="flex items-center gap-3">
           <h1 className="order-2 text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{h1}</h1>
-          <span className="order-1 grid size-11 shrink-0 place-items-center rounded-2xl" style={{ background: `${tint(s.accent, 12)}`, color: s.accent }}>
-            <Icon className="size-6" aria-hidden="true" />
-          </span>
+          <IconTile icon={Icon} color={s.accent} size="lg" className="order-1" />
         </div>
         <p className="mt-3 text-sm text-ink-soft">{desc} {blurb}</p>
       </header>

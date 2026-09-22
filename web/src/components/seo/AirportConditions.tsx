@@ -1,5 +1,6 @@
 "use client";
 
+import { IconTile } from "@/components/ui/IconTile";
 import type { ComponentType } from "react";
 import { m as motion, useReducedMotion } from "framer-motion";
 import { Cloud, CloudFog, Droplet, Eye, Gauge, Thermometer, Wind } from "lucide-react";
@@ -111,9 +112,7 @@ export function AirportConditions({
                 ) : viz === "ring" && m.raw != null ? (
                   <RingGauge value={m.raw} max={100} color={accent} />
                 ) : (
-                  <span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ background: tint(accent, 12), boxShadow: `inset 0 0 0 1px ${tint(accent, 20)}` }}>
-                    <Icon className="size-5" strokeWidth={1.9} style={{ color: accent }} aria-hidden="true" />
-                  </span>
+                  <IconTile icon={Icon} color={accent} size="md" />
                 )}
                 <span dir="ltr" className="tnum min-w-0 text-base font-semibold [overflow-wrap:anywhere] sm:truncate" style={{ color: accent }}>{m.value}</span>
               </dd>

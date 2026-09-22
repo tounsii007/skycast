@@ -15,6 +15,7 @@
 //
 // Solange kein Ort feststeht, steht an derselben Stelle der „Mein Standort"-Knopf; waehrend
 // des Ladens ein Geruest in Blockhoehe. In keinem der drei Zustaende springt das Layout.
+import { IconTile } from "@/components/ui/IconTile";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { LocateFixed, Loader2 } from "lucide-react";
@@ -93,9 +94,7 @@ export function HubPlaceNow({ kind, lang: langProp }: { kind: "pollen" | "air-qu
           disabled={locating}
           className="flex w-full items-center gap-3 rounded-2xl text-start text-sm font-semibold text-ink-soft transition hover:text-ink active:scale-[0.99] disabled:opacity-70"
         >
-          <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-xl" style={{ background: tint(theme.accent, 14), color: theme.accent }}>
-            {locating ? <Loader2 className="size-5 animate-spin" /> : <LocateFixed className="size-5" strokeWidth={1.9} />}
-          </span>
+          <IconTile icon={locating ? Loader2 : LocateFixed} color={theme.accent} size="lg" iconClassName={locating ? "animate-spin" : undefined} />
           <span>{myLocationLabel(lang)}</span>
         </button>
       </section>
