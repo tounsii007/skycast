@@ -4608,7 +4608,7 @@ export const AIRPORT_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "rwyActive": `Aktif pist`,
     "rwyHeadwind": `Karşıdan rüzgâr`,
     "rwyCrosswind": `Yan rüzgâr`,
-    "rwyTailwind": `Arkadan rüzgâr`,
+    "rwyTailwind": `Kuyruk rüzgârı`,
     "rwySideLeft": `soldan`,
     "rwySideRight": `sağdan`,
     "rwyCalmAny": `Sakin – herhangi bir pist kullanılabilir.`,

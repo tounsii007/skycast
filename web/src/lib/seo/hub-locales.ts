@@ -797,7 +797,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "bt.intro": "Leia parim aeg maailma populaarseimate sihtkohtade külastamiseks – kuu kuu haaval kliimajuht koos iga sihtkoha ideaalse reisiaknaga.",
     "bt.crumb": "Parim reisiaeg",
     "cmp.metaTitle": "Võrdle ilma – kaks linna kõrvuti, kuu kuu haaval",
-    "cmp.metaDesc": "Võrdle kahe linna ilma kõrvuti: temperatuur, vihm, päike, õhuniiskus ja parim reisiaeg – otse praegu ja kuu kuu haaval.",
+    "cmp.metaDesc": "Võrdle kahe linna ilma kõrvuti: temperatuur, vihm, päike, õhuniiskus ja parim reisiaeg – reaalajas ja kuu kuu haaval.",
     "cmp.h1": "Võrdle kahe linna ilma",
     "cmp.intro": "Aseta kaks linna kõrvuti ja vaata, kummal on parem ilm – hetkeolud ning kuu kuu haaval kliimavõrdlus temperatuuri, vihma ja päikese kohta.",
     "cmp.crumb": "Võrdle",

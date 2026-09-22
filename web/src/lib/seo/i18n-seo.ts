@@ -541,7 +541,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqWeatherToday: (c) => `Jaka jest dziś pogoda w ${c}?`,
     faqTempNow: (c) => `Jaka jest teraz temperatura w ${c}?`,
     faqRain: (c) => `Czy będzie dziś padać w ${c}?`,
-    faqTempA: (c, t, cond, f) => `Obecnie w ${c} jest ${t} °C – ${cond}${f != null ? `, a temperatura odczuwalna wynosi ${f} °C` : ""}.`,
+    faqTempA: (c, t, cond, f) => `Obecnie w mieście ${c} jest ${t} °C – ${cond}${f != null ? `, a temperatura odczuwalna wynosi ${f} °C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Dziś w ${c} szansa na deszcz wynosi ${p} %, więc warto mieć parasol pod ręką.` : `Deszcz w ${c} jest dziś mało prawdopodobny – szansa na opady wynosi zaledwie ${p} %, więc powinno być sucho.`),
     faqTodayA: (c, cond, tmin, tmax, p) => `Dziś w mieście ${c} jest ${cond}, z temperaturą od ${tmin} do ${tmax} °C i ${p} % szans na opady. Pasek godzinowy powyżej pokazuje, w której porze dnia przypada ciepło i ewentualne przelotne opady – a to zwykle mówi więcej niż sama dobowa amplituda.`,
     faqTomorrowQ: (c) => `Jaka będzie jutro pogoda w mieście ${c}?`,

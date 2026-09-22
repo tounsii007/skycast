@@ -356,7 +356,7 @@ export const LOC_SLAVIC: Record<string, Record<string, string>> = {
     lHour: "Ura",
     lAqiMean: "Povpr. US AQI",
     lSamples: "vzorčenih ur",
-    lDays: "dni",
+    lDays: "d",
     trendImproving: "se izboljšuje",
     trendWorsening: "se slabša",
     trendSteady: "na splošno stabilen",

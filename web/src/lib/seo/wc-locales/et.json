@@ -437,7 +437,7 @@
     "metaTitle": "Tolmutormid Iraanis — kus õhk on kõige tihedam otse",
     "metaDesc": "Iraani kõrbetolmu otseedetabel: kus on tolm õhus praegu kõige tihedam, Huzestanist Sistani nõkku, uueneb iga tund.",
     "leadCity": "Kõige tihedam tolm seisab Iraanis praegu linna {city} kohal, {value} µg/m³. Huzestan saab kõige rängemalt: Iraagi kuivendatud soodest tõusnud tolm ületab läänetuulega piiri ja seiskab Ahvazi päevadeks. {count} linna tolmusisalduse järgi.",
-    "leadEmpty": "Sistan elab bād-e sad-o-bist-ruzi, 120 päeva tuule all, mis puhub läbi suve ja tõstab õhku suures osas kuivanud järve põhja. Niipea kui CAMSi andmed on olemas, järjestab see edetabel Iraani linnad kõrbetolmu sisalduse järgi."
+    "leadEmpty": "Sistan elab 120 päeva tuule (bād-e sad-o-bist-ruzi) all, mis puhub läbi suve ja tõstab õhku suures osas kuivanud järve põhja. Niipea kui CAMSi andmed on olemas, järjestab see edetabel Iraani linnad kõrbetolmu sisalduse järgi."
   },
   "dust-storm-sudan": {
     "title": "Haboobi tolm Sudaanis — jälgija reaalajas",

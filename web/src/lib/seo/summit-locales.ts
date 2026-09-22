@@ -1029,7 +1029,7 @@ export const SUMMIT_LOCALES: Partial<Record<PageLang, Record<string, string>>> =
     "summit.feelsLike": "tuntav nagu",
     "summit.wind": "Tipu tuul",
     "summit.gusts": "puhangud",
-    "summit.freezingLevel": "Külmumistase",
+    "summit.freezingLevel": "Nulliisoterm",
     "summit.snowLine": "Lumepiir",
     "summit.cloud": "Pilvisus",
     "summit.humidity": "Õhuniiskus",

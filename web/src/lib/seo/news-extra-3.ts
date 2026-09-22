@@ -77,15 +77,15 @@ export const NEWS_EXTRA_3_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.pollen.explainBody": "A contagem de pólen indica o número de grãos de pólen por metro cúbico de ar e reúne os principais desencadeadores da estação — gramíneas, bétula, amieiro, artemísia e outros. Mesmo um valor moderado pode provocar espirros, comichão nos olhos e nariz a pingar em quem tem febre dos fenos, e os níveis costumam atingir o pico nas manhãs quentes, secas e com vento. A chuva limpa o ar por pouco tempo, por isso consulte o ranking antes de planear atividades ao ar livre e mantenha as janelas fechadas quando estiver alto.",
   },
   ro: {
-    "news.pollen.metaTitle": "Polen în Germania — Clasament alergii în direct",
-    "news.pollen.metaDesc": "Concentrația de polen în Germania sub observație: unde încărcătura alergică este cea mai mare în acest moment, în direct și actualizat din oră în oră.",
+    "news.pollen.metaTitle": "Polen în Germania — clasament alergii în direct",
+    "news.pollen.metaDesc": "Concentrația de polen în Germania sub observație: unde riscul de alergii este cel mai mare în acest moment, în direct și actualizat din oră în oră.",
     "news.pollen.label": "Polen în Germania",
     "news.pollen.lead": "Cea mai mare încărcătură de polen din Germania în acest moment este în {city}, cu {value} grăunțe/m³. Acesta este clasamentul polenului în direct pentru {count} orașe germane, actualizat din oră în oră.",
     "news.pollen.explainTitle": "Cum se citește nivelul de polen",
     "news.pollen.explainBody": "Nivelul de polen indică numărul de grăunțe de polen dintr-un metru cub de aer și cuprinde principalii factori declanșatori ai sezonului — graminee, mesteacăn, arin, pelin și alții. Chiar și o valoare moderată poate provoca strănut, mâncărimi de ochi și nas care curge la cei cu febră de fân, iar valorile ating de obicei vârful în diminețile calde, uscate și cu vânt. Ploaia curăță aerul pentru scurt timp, așa că verifică clasamentul înainte de a-ți planifica activități în aer liber și ține ferestrele închise când valoarea e ridicată.",
   },
   ca: {
-    "news.pollen.metaTitle": "Pol·len a Alemanya — Rànquing d'al·lèrgies en directe",
+    "news.pollen.metaTitle": "Pol·len a Alemanya — rànquing d'al·lèrgies en directe",
     "news.pollen.metaDesc": "El recompte de pol·len a Alemanya sota vigilància: on la càrrega al·lèrgica és més alta ara mateix, en directe i actualitzat cada hora.",
     "news.pollen.label": "Pol·len a Alemanya",
     "news.pollen.lead": "La càrrega de pol·len més alta d'Alemanya en aquest moment és a {city}, amb {value} grans/m³. Aquest és el rànquing de pol·len en directe de {count} ciutats alemanyes, actualitzat cada hora.",
@@ -102,7 +102,7 @@ export const NEWS_EXTRA_3_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   ru: {
     "news.pollen.metaTitle": "Пыльца в Германии — живой рейтинг для аллергиков",
-    "news.pollen.metaDesc": "Уровень пыльцы по всей Германии под контролем: где нагрузка на аллергиков сейчас выше всего, в реальном времени и с ежечасным обновлением.",
+    "news.pollen.metaDesc": "Следим за уровнем пыльцы по всей Германии: где нагрузка на аллергиков сейчас выше всего, в реальном времени и с ежечасным обновлением.",
     "news.pollen.label": "Пыльца в Германии",
     "news.pollen.lead": "Самая высокая пыльцевая нагрузка в Германии сейчас — в городе {city}, {value} зёрен/м³. Перед вами живой рейтинг пыльцы по {count} немецким городам, обновляется ежечасно.",
     "news.pollen.explainTitle": "Как читать уровень пыльцы",
@@ -110,7 +110,7 @@ export const NEWS_EXTRA_3_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   uk: {
     "news.pollen.metaTitle": "Пилок у Німеччині — живий рейтинг для алергіків",
-    "news.pollen.metaDesc": "Рівень пилку по всій Німеччині під контролем: де навантаження на алергіків зараз найвище, наживо та з щогодинним оновленням.",
+    "news.pollen.metaDesc": "Стежимо за рівнем пилку по всій Німеччині: де навантаження на алергіків зараз найвище, наживо та з щогодинним оновленням.",
     "news.pollen.label": "Пилок у Німеччині",
     "news.pollen.lead": "Найвище пилкове навантаження в Німеччині зараз — у місті {city}, {value} зерен/м³. Перед вами живий рейтинг пилку по {count} німецьких містах, оновлюється щогодини.",
     "news.pollen.explainTitle": "Як читати рівень пилку",
@@ -149,8 +149,8 @@ export const NEWS_EXTRA_3_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.pollen.explainBody": "Količina cvetnega prahu je število zrn cvetnega prahu v kubičnem metru zraka in združuje glavne sprožilce sezone – trave, brezo, jelšo, pelin in druge. Že zmerna vrednost lahko pri alergikih sproži kihanje, srbeče oči in nahod, vrednosti pa so najvišje ob toplih, suhih in vetrovnih jutrih. Dež zrak za kratek čas očisti, zato pred načrtovanjem časa na prostem preverite lestvico in ob visokih vrednostih okna imejte zaprta.",
   },
   bg: {
-    "news.pollen.metaTitle": "Полен в Германия – жива класация за алергици",
-    "news.pollen.metaDesc": "Нивото на полена в цяла Германия под око: къде натоварването за алергиците е най-високо в момента, на живо и обновявано на всеки час.",
+    "news.pollen.metaTitle": "Полен в Германия – класация на живо за алергици",
+    "news.pollen.metaDesc": "Следим нивото на полена в цяла Германия: къде натоварването за алергиците е най-високо в момента, на живо и с обновяване на всеки час.",
     "news.pollen.label": "Полен в Германия",
     "news.pollen.lead": "Най-високото натоварване с полен в Германия в момента е в град {city}, {value} зърна/м³. Ето живата класация за полена в {count} германски града, обновявана на всеки час.",
     "news.pollen.explainTitle": "Как да разчитаме нивото на полена",
@@ -173,8 +173,8 @@ export const NEWS_EXTRA_3_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.pollen.explainBody": "Putekšņu daudzums ir putekšņu graudu skaits kubikmetrā gaisa, apvienojot galvenos sezonas izraisītājus – zāles, bērzu, alksni, vērmeles un citus. Pat mērens daudzums cilvēkiem ar siena drudzi var izraisīt šķaudīšanu, acu niezi un iesnas, un vērtības parasti sasniedz maksimumu siltos, sausos un vējainos rītos. Lietus uz brīdi attīra gaisu, tāpēc pirms plānojat laiku ārā, ieskatieties reitingā, un augstu vērtību gadījumā turiet logus ciet.",
   },
   et: {
-    "news.pollen.metaTitle": "Õietolm Saksamaal – otsene allergiaedetabel",
-    "news.pollen.metaDesc": "Õietolmu tase kogu Saksamaal luubi all: kus on allergiakoormus praegu kõige suurem, otseülekandes ja iga tund uuendatuna.",
+    "news.pollen.metaTitle": "Õietolm Saksamaal – allergiaedetabel reaalajas",
+    "news.pollen.metaDesc": "Õietolmu tase kogu Saksamaal luubi all: kus on allergiakoormus praegu kõige suurem, reaalajas ja iga tund uuendatuna.",
     "news.pollen.label": "Õietolm Saksamaal",
     "news.pollen.lead": "Suurim õietolmu koormus Saksamaal on praegu linnas {city}, {value} tera/m³. Siin on otsene õietolmu edetabel {count} Saksamaa linna kohta, uuendatakse iga tund.",
     "news.pollen.explainTitle": "Kuidas õietolmu taset lugeda",
@@ -214,7 +214,7 @@ export const NEWS_EXTRA_3_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   zh: {
     "news.pollen.metaTitle": "德国花粉——实时过敏排行",
-    "news.pollen.metaDesc": "实时追踪德国各地的花粉浓度：眼下过敏负担最重的地方，实时更新，每小时刷新。",
+    "news.pollen.metaDesc": "实时追踪德国各地的花粉浓度：眼下花粉浓度最高的地方，实时呈现，每小时更新。",
     "news.pollen.label": "德国花粉",
     "news.pollen.lead": "眼下德国花粉负担最重的是{city}，浓度达{value}粒/m³。以下是覆盖德国{count}座城市的实时花粉排行，每小时更新。",
     "news.pollen.explainTitle": "读懂花粉浓度",

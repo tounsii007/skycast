@@ -77,7 +77,7 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.explainBody": "A chuva mede-se em milímetros — a altura que a água atingiria num solo plano — e um aguaceiro breve de 10 mm ou mais pode saturar depressa os esgotos e transformar as ruas em ribeiros. Este ranking baseia-se na previsão imediata de curto prazo, por isso capta o aguaceiro que está a cair agora, e não um total diário. Quando a chuva é intensa, conte com mais tempo para as deslocações, evite vaus e passagens subterrâneas e mantenha-se longe das linhas de água que sobem depressa.",
   },
   ro: {
-    "news.rain.metaTitle": "Ploaie torențială în Europa — Monitorizare în direct",
+    "news.rain.metaTitle": "Ploaie torențială în Europa — monitorizare în direct",
     "news.rain.metaDesc": "Ploaia torențială în Europa sub observație: unde plouă cel mai tare în acest moment, în direct și actualizat din oră în oră.",
     "news.rain.label": "Ploaie torențială în Europa",
     "news.rain.lead": "Cea mai puternică ploaie din Europa în acest moment cade în {city}, cu {value} mm în fereastra de prognoză imediată. Acesta este clasamentul ploii în direct pentru {count} orașe europene, actualizat din oră în oră.",
@@ -85,7 +85,7 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.explainBody": "Ploaia se măsoară în milimetri — înălțimea la care ar ajunge apa pe un teren plat — iar o rafală scurtă de 10 mm sau mai mult poate copleși rapid canalizarea și transforma străzile în pâraie. Acest clasament citește prognoza imediată pe termen scurt, așa că surprinde averse care cad chiar acum, nu un total zilnic. Când ploaia e intensă, alocă mai mult timp deplasărilor, evită vadurile și pasajele subterane și ține-te departe de cursurile de apă care cresc rapid.",
   },
   ca: {
-    "news.rain.metaTitle": "Pluja intensa a Europa — Seguiment en directe",
+    "news.rain.metaTitle": "Pluja intensa a Europa — seguiment en directe",
     "news.rain.metaDesc": "La pluja intensa a Europa sota vigilància: on plou amb més força ara mateix, en directe i actualitzat cada hora.",
     "news.rain.label": "Pluja intensa a Europa",
     "news.rain.lead": "La pluja més intensa d'Europa en aquest moment cau a {city}, amb {value} mm en la finestra de predicció immediata. Aquest és el rànquing de pluja en directe de {count} ciutats europees, actualitzat cada hora.",
@@ -101,8 +101,8 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.explainBody": "Opady mierzy się w milimetrach – to wysokość, jaką woda osiągnęłaby na płaskim gruncie – a krótka nawałnica 10 mm lub więcej potrafi szybko przeciążyć kanalizację i zamienić drogi w strumienie. Ten ranking odczytuje krótkoterminowy nowcast, więc pokazuje ulewę dziejącą się teraz, a nie sumę dobową. Przy intensywnym deszczu doliczaj więcej czasu na podróż, omijaj brody i podziemne przejazdy oraz trzymaj się z dala od gwałtownie wzbierających cieków.",
   },
   ru: {
-    "news.rain.metaTitle": "Ливни в Европе — живой трекер",
-    "news.rain.metaDesc": "Сильные дожди по всей Европе под контролем: где сейчас льёт сильнее всего, в реальном времени и с ежечасным обновлением.",
+    "news.rain.metaTitle": "Ливни в Европе — онлайн-трекер",
+    "news.rain.metaDesc": "Следим за сильными дождями по всей Европе: где сейчас льёт сильнее всего, в реальном времени и с ежечасным обновлением.",
     "news.rain.label": "Ливни в Европе",
     "news.rain.lead": "Самый сильный дождь в Европе сейчас идёт в городе {city}, {value} мм за период наукаста. Перед вами живой рейтинг дождя по {count} европейским городам, обновляется ежечасно.",
     "news.rain.explainTitle": "Как измеряют сильный дождь",
@@ -110,7 +110,7 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   uk: {
     "news.rain.metaTitle": "Зливи в Європі — живий трекер",
-    "news.rain.metaDesc": "Сильні дощі по всій Європі під контролем: де зараз ллє найсильніше, наживо та з щогодинним оновленням.",
+    "news.rain.metaDesc": "Стежимо за сильними дощами по всій Європі: де зараз ллє найсильніше, наживо та з щогодинним оновленням.",
     "news.rain.label": "Зливи в Європі",
     "news.rain.lead": "Найсильніший дощ у Європі зараз іде в місті {city}, {value} мм за період наукасту. Перед вами живий рейтинг дощу по {count} європейських містах, оновлюється щогодини.",
     "news.rain.explainTitle": "Як вимірюють сильний дощ",
@@ -149,8 +149,8 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.explainBody": "Padavine merimo v milimetrih – to je višina, ki bi jo voda dosegla na ravnih tleh – kratek naliv 10 mm ali več pa lahko hitro preplavi kanalizacijo in ceste spremeni v potoke. Ta lestvica bere kratkoročno napoved, zato zajame naliv, ki poteka zdaj, in ne dnevne vsote. Ob močnem dežju si vzemite več časa za pot, izogibajte se brodovom in podvozom ter se držite stran od hitro naraščajočih potokov.",
   },
   bg: {
-    "news.rain.metaTitle": "Проливен дъжд в Европа – жив тракер",
-    "news.rain.metaDesc": "Проливните дъждове в цяла Европа под око: къде вали най-силно в момента, на живо и обновявано на всеки час.",
+    "news.rain.metaTitle": "Проливен дъжд в Европа – на живо",
+    "news.rain.metaDesc": "Следим проливните дъждове в цяла Европа: къде вали най-силно в момента, на живо и с обновяване на всеки час.",
     "news.rain.label": "Проливен дъжд в Европа",
     "news.rain.lead": "Най-силният дъжд в Европа в момента е в град {city}, {value} мм в прозореца на нукаста. Ето живата класация за дъжда в {count} европейски града, обновявана на всеки час.",
     "news.rain.explainTitle": "Как се измерва проливният дъжд",
@@ -173,8 +173,8 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.explainBody": "Nokrišņus mēra milimetros – augstumā, ko ūdens sasniegtu uz līdzenas zemes, un īsa 10 mm vai lielāka lietusgāze var ātri pārpludināt lietus kanalizāciju un pārvērst ceļus straumēs. Šis reitings nolasa īstermiņa tuvāko prognozi, tāpēc atspoguļo lietusgāzi, kas notiek tagad, nevis diennakts summu. Stipra lietus laikā ieplānojiet vairāk laika ceļam, izvairieties no bradām un pazemes pārejām un turieties tālāk no strauji augošām straumēm.",
   },
   et: {
-    "news.rain.metaTitle": "Paduvihm Euroopas – otsene jälgija",
-    "news.rain.metaDesc": "Paduvihmad kogu Euroopas luubi all: kus sajab praegu kõige kõvemini, otseülekandes ja iga tund uuendatuna.",
+    "news.rain.metaTitle": "Paduvihm Euroopas – jälgimine reaalajas",
+    "news.rain.metaDesc": "Paduvihmad kogu Euroopas luubi all: kus sajab praegu kõige kõvemini, reaalajas ja iga tund uuendatuna.",
     "news.rain.label": "Paduvihm Euroopas",
     "news.rain.lead": "Kõige tugevam vihm Euroopas on praegu linnas {city}, {value} mm lähituntide prognoosis. Siin on otsene vihmaedetabel {count} Euroopa linna kohta, uuendatakse iga tund.",
     "news.rain.explainTitle": "Kuidas paduvihma mõõdetakse",
@@ -214,7 +214,7 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   zh: {
     "news.rain.metaTitle": "欧洲强降雨——实时追踪",
-    "news.rain.metaDesc": "实时追踪欧洲各地的强降雨：眼下雨势最猛的地方，实时更新，每小时刷新。",
+    "news.rain.metaDesc": "实时追踪欧洲各地的强降雨：眼下雨势最猛的地方，实时呈现，每小时更新。",
     "news.rain.label": "欧洲强降雨",
     "news.rain.lead": "眼下欧洲雨势最猛的是{city}，临近预报时段内降雨达{value}mm。以下是覆盖欧洲{count}座城市的实时降雨排行，每小时更新。",
     "news.rain.explainTitle": "强降雨是怎么测量的",

@@ -217,7 +217,7 @@ export const ACTIVITY_GUIDE_TEMPLATES: Record<string, Record<string, string>> = 
     "f.temp": "temperatura",
     "f.dry": "sucha pogoda",
     "f.wind": "wiatr",
-    "f.sun": "słońce",
+    "f.sun": "słońc",
     "desc.temp": "Temperatura – {lo}–{hi} °C to komfortowy zakres.",
     "desc.dry": "Sucha pogoda – deszcz obniża wynik.",
     "desc.wind": "Wiatr – spokojniejsze powietrze daje wyższy wynik.",

@@ -3440,7 +3440,7 @@ const d: BlurbDict = {
   "Gotthard freeride revival": "Gotthard freeriden uusi tuleminen",
   "Freestyle snowpark mecca": "Freestyle-lumipuiston mekka",
   "Alpine chic retreat": "Alppien tyylikäs pakopaikka",
-  "Sunny Grisons bowl": "Aurinkoinen Graubündenin malja",
+  "Sunny Grisons bowl": "Aurinkoinen kattilalaakso Graubündenissä",
   "World Cup slalom stage": "Maailmancupin pujottelurinne",
   "Lauberhorn classic": "Lauberhorn klassikko",
   "Little St Bernard snow": "Little St Bernard lumi",

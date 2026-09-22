@@ -34,7 +34,7 @@ export const THEME_TIP: Record<string, { toLight: string; toDark: string }> = {
   sl: { toLight: "Preklopi na svetli način", toDark: "Preklopi na temni način" },
   lt: { toLight: "Perjungti į šviesų režimą", toDark: "Perjungti į tamsų režimą" },
   lv: { toLight: "Pārslēgt uz gaišo režīmu", toDark: "Pārslēgt uz tumšo režīmu" },
-  et: { toLight: "Lülitu heledale režiimile", toDark: "Lülitu tumedale režiimile" },
+  et: { toLight: "Lülita heledale režiimile", toDark: "Lülita tumedale režiimile" },
   ca: { toLight: "Canvia al mode clar", toDark: "Canvia al mode fosc" },
   is: { toLight: "Skipta yfir í ljósan ham", toDark: "Skipta yfir í dökkan ham" },
   tr: { toLight: "Açık moda geç", toDark: "Koyu moda geç" },

@@ -1430,7 +1430,7 @@ const Map<String, Map<String, String>> floodStrings = {
     "hydro.source": "Rečni pretok simulira model GloFAS službe Copernicus Emergency Management Service, zagotavlja pa ga Open-Meteo. Gre za modelsko usmeritev, ki se posodablja dnevno – ni uradna napoved poplav.",
     "hydro.unavailable": "Trenutni podatki o rečnem pretoku so začasno nedosegljivi. Prosimo, osvežite čez trenutek.",
     "common.floodRisk": "Tveganje poplav",
-    "common.riverWeather": "Rečno vreme",
+    "common.riverWeather": "Vreme na reki",
   },
   "lt": {
     "hydro.risk.0": "Maža",
@@ -1759,7 +1759,7 @@ const Map<String, Map<String, String>> floodStrings = {
   },
   "tr": {
     "hydro.risk.0": "Düşük",
-    "hydro.risk.1": "Yükselmiş",
+    "hydro.risk.1": "Orta",
     "hydro.risk.2": "Yüksek",
     "hydro.risk.3": "Çok yüksek",
     "hydro.riskLead.0": "Nehir seviyeleri normal aralığında; topluluk önümüzdeki ay boyunca taşkın eşiklerinin oldukça altında kalıyor.",
@@ -1819,8 +1819,8 @@ const Map<String, Map<String, String>> floodStrings = {
     "hydro.officialCta": "Resmî hava durumu uyarıları",
     "hydro.source": "Nehir debisi, Copernicus Emergency Management Service GloFAS modeliyle simüle edilir ve Open-Meteo üzerinden sunulur. Günlük güncellenen bir model rehberliğidir – resmî bir taşkın tahmini değildir.",
     "hydro.unavailable": "Canlı nehir debisi verileri geçici olarak kullanılamıyor. Lütfen birazdan yeniden yükleyin.",
-    "common.floodRisk": "Taşkın riski",
-    "common.riverWeather": "Nehir hava durumu",
+    "common.floodRisk": "Taşkın Riski",
+    "common.riverWeather": "Nehir Durumu",
   },
   "ar": {
     "hydro.risk.0": "منخفض",

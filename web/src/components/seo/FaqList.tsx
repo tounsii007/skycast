@@ -23,7 +23,7 @@ const FAQ_HEADING: Record<string, string> = {
   et: "Korduma kippuvad küsimused",
   ca: "Preguntes freqüents",
   is: "Algengar spurningar",
-  tr: "Sık sorulan sorular",
+  tr: "Sıkça sorulan sorular",
   ar: "الأسئلة الشائعة",
   cs: "Často kladené otázky",
   hu: "Gyakori kérdések",

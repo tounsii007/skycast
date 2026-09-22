@@ -29,7 +29,7 @@ const HT: Record<string, HourlyTableStrings> = {
   nl: { exportCsv: "Exporteren als CSV", time: "Tijd", temp: "Temperatuur", rainChance: "Kans op regen", showMore: "Meer tonen", showLess: "Minder tonen" },
   pl: { exportCsv: "Eksportuj do CSV", time: "Godzina", temp: "Temperatura", rainChance: "Szansa na deszcz", showMore: "Pokaż więcej", showLess: "Pokaż mniej" },
   ru: { exportCsv: "Экспорт в CSV", time: "Время", temp: "Температура", rainChance: "Вероятность дождя", showMore: "Показать больше", showLess: "Показать меньше" },
-  uk: { exportCsv: "Експорт у CSV", time: "Час", temp: "Температура", rainChance: "Ймовірність дощу", showMore: "Показати більше", showLess: "Показати менше" },
+  uk: { exportCsv: "Експорт у CSV", time: "Час", temp: "Температура", rainChance: "Імовірність дощу", showMore: "Показати більше", showLess: "Показати менше" },
   ro: { exportCsv: "Exportă în CSV", time: "Oră", temp: "Temperatură", rainChance: "Probabilitate de ploaie", showMore: "Afișează mai mult", showLess: "Afișează mai puțin" },
   el: { exportCsv: "Εξαγωγή σε CSV", time: "Ώρα", temp: "Θερμοκρασία", rainChance: "Πιθανότητα βροχής", showMore: "Εμφάνιση περισσότερων", showLess: "Εμφάνιση λιγότερων" },
   cs: { exportCsv: "Exportovat do CSV", time: "Čas", temp: "Teplota", rainChance: "Pravděpodobnost deště", showMore: "Zobrazit více", showLess: "Zobrazit méně" },

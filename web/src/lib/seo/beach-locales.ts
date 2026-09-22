@@ -306,7 +306,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "seasonYear": "Η παραλία {name} είναι προορισμός για μπάνιο όλο τον χρόνο.",
     "blurbLead": "Η παραλία {name} ({country}) είναι δημοφιλής προορισμός – {blurb}.",
     "bdAir": "Ζέστη αέρα",
-    "bdSun": "Λιακάδα",
+    "bdSun": "Ηλιοφάνεια",
     "bdWater": "Ζέστη νερού",
     "bdWaterEst": "Νερό (εκτίμ.)",
     "bdWaves": "Ήρεμη θάλασσα",

@@ -719,7 +719,7 @@ export const LONGRANGE_LOCALES: Partial<Record<PageLang, Record<string, string>>
     "summaryOutlook": `Edasi, kuni {outlookTo}, on selle aastaaja tingimused keskmiselt umbes {mean} °C – allpool on see esitatud kliimavaatena, mitte päev-päevalt prognoosina.`,
     "summaryNoOutlook": `Järgmiste nädalate kliimavaade ilmub, niipea kui hooaja normid on saadaval.`,
     "forecastHigh": `16 päeva prognoos – päevane maksimum`,
-    "dayByDay": `Päev-päevalt`,
+    "dayByDay": `Päevade kaupa`,
     "thDay": `Päev`,
     "thConditions": `Tingimused`,
     "thHigh": `Maks.`,

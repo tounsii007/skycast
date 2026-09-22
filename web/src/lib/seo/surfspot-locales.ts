@@ -575,7 +575,7 @@ export const SURFSPOT_LOCALES: Partial<Record<PageLang, Record<string, string>>>
     "surfspot.skill.advanced": "surferi avansați",
     "surfspot.skill.pro": "doar experți",
     "surfspot.nearby": "Spoturi de surf din apropiere",
-    "surfspot.moreLinks": "Mai mult",
+    "surfspot.moreLinks": "Mai multe",
     "surfspot.unavailable": "Modelul marin nu are date despre starea mării pentru {spot} chiar acum — acest lucru se poate întâmpla la un spot adăpostit sau de microscară. Încearcă un spot din apropiere mai jos.",
     "surfspot.faqQ1": "Cum e surful la {spot} astăzi?",
     "surfspot.faqA1": "Valurile la {spot} ajung la aproximativ {wave} cu o perioadă de {period}, ceea ce înseamnă un surf {quality}. {spot} este un {break} care se potrivește cel mai bine pentru {skill}; perioadele de hulă mai lungi înseamnă valuri mai curate și mai puternice.",

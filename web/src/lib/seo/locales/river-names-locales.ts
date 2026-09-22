@@ -8392,7 +8392,7 @@ export const RIVER_NAMES: Partial<Record<PageLang, Record<string, string>>> = {
     "nakdong": "Nakdong",
     "songhua": "Sungari",
     "liao": "Liao",
-    "min-river": "Min",
+    "min-river": "Min.",
     "gan": "Gan",
     "xiang": "Xiang",
     "huai": "Huai",

@@ -74,10 +74,10 @@
     "ru": [
       "Хорошее",
       "Умеренное",
-      "Вредно (чувств.)",
-      "Вредно",
-      "Очень вредно",
-      "Опасно"
+      "Вредное (чувств.)",
+      "Вредное",
+      "Очень вредное",
+      "Опасное"
     ],
     "uk": [
       "Добре",
@@ -146,7 +146,7 @@
     "fi": [
       "Hyvä",
       "Kohtalainen",
-      "Epäterveellinen (herkät)",
+      "Epäterveellinen herkille",
       "Epäterveellinen",
       "Hyvin epäterveellinen",
       "Vaarallinen"

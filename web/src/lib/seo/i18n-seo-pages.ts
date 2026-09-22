@@ -3815,7 +3815,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "pollen.type.grass": "Çimen",
     "pollen.type.birch": "Huş",
     "pollen.type.mugwort": "Pelin",
-    "pollen.type.ragweed": "Kanyaş otu",
+    "pollen.type.ragweed": "Ambrosia",
     "pollen.type.olive": "Zeytin",
     "pollen.type.alder": "Kızılağaç",
     "pollen.risk.0": "Yok",

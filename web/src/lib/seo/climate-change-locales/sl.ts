@@ -39,7 +39,7 @@ export const sl: ClimateChangeDict = {
     meanTemp: "Povprečna temperatura", meanTempSub: "Letno povprečje",
     hotDays: "Vroči dnevi", hotDaysSub: "Dnevi nad 30 °C, na leto",
     veryHot: "Dnevi izjemne vročine", veryHotSub: "Dnevi nad 35 °C, na leto",
-    summerDays: "Poletni dnevi", summerDaysSub: "Dnevi nad 25 °C, na leto",
+    summerDays: "Topli dnevi", summerDaysSub: "Dnevi nad 25 °C, na leto",
     tropicalNights: "Tropske noči", tropicalNightsSub: "Noči nad 20 °C, na leto",
     humidHeat: "Dnevi toplotnega stresa", humidHeatSub: "Nad 30 °C pri vlažnosti ≥ 60 %, na leto",
     frostDays: "Dnevi s slano", frostDaysSub: "Noči pod 0 °C, na leto",

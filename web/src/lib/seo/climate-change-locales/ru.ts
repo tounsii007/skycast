@@ -43,7 +43,7 @@ export const ru: ClimateChangeDict = {
     tropicalNights: "Тропические ночи", tropicalNightsSub: "Ночи выше 20 °C, в год",
     humidHeat: "Дни теплового стресса", humidHeatSub: "Выше 30 °C при влажности ≥ 60 %, в год",
     frostDays: "Морозные дни", frostDaysSub: "Ночи ниже 0 °C, в год",
-    iceDays: "Ледяные дни", iceDaysSub: "Дни ниже 0 °C, в год",
+    iceDays: "Дни без оттепели", iceDaysSub: "Дни ниже 0 °C, в год",
     annualRain: "Годовые осадки", annualRainSub: "Всего за год",
     heavyRain: "Дни сильных дождей", heavyRainSub: "Дни с ≥ 20 мм, в год",
     wetDays: "Дни с осадками", wetDaysSub: "Дни с ≥ 1 мм, в год",

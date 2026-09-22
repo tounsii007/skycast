@@ -81,7 +81,7 @@
     "Moderate": "Μέτριος",
     "Low": "Χαμηλός",
     "pollen": "γύρη",
-    "grain": "Καταμέτρηση ≈ {n}/m³."
+    "grain": "Κόκκοι γύρης ≈ {n}/m³."
   },
   "cs": {
     "High": "Vysoký",
@@ -151,7 +151,7 @@
     "Moderate": "Zmeren",
     "Low": "Nizek",
     "pollen": "cvetni prah",
-    "grain": "Število ≈ {n}/m³."
+    "grain": "Število zrn ≈ {n}/m³."
   },
   "lt": {
     "High": "Aukštas",
@@ -172,7 +172,7 @@
     "Moderate": "Mõõdukas",
     "Low": "Madal",
     "pollen": "õietolm",
-    "grain": "Arv ≈ {n}/m³."
+    "grain": "Terade arv ≈ {n}/m³."
   },
   "ca": {
     "High": "Alt",

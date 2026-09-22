@@ -133,7 +133,7 @@ export const NEWS_EXTRA_LOCALES: Partial<Record<PageLang, Record<string, string>
   },
   ro: {
     "news.cold.metaTitle": "Val de frig în Europa — temperaturi în direct",
-    "news.cold.metaDesc": "Frigul actual din Europa sub urmărire: cele mai reci orașe chiar acum, în direct și actualizate din oră în oră.",
+    "news.cold.metaDesc": "Urmărim frigul actual din Europa: cele mai reci orașe chiar acum, în direct și actualizate din oră în oră.",
     "news.cold.label": "Val de frig în Europa",
     "news.cold.lead": "Cel mai rece oraș mare al Europei în acest moment este {city}, la {value} °C. Iată clasamentul frigului în direct pentru {count} orașe europene, actualizat din oră în oră.",
     "news.dist.title": "Distribuție în direct",
@@ -175,7 +175,7 @@ export const NEWS_EXTRA_LOCALES: Partial<Record<PageLang, Record<string, string>
   },
   ru: {
     "news.cold.metaTitle": "Похолодание в Европе — температура в реальном времени",
-    "news.cold.metaDesc": "Следим за нынешними холодами по всей Европе: самые холодные города прямо сейчас, вживую и с обновлением каждый час.",
+    "news.cold.metaDesc": "Следим за нынешними холодами по всей Европе: самые холодные города прямо сейчас, в реальном времени и с обновлением каждый час.",
     "news.cold.label": "Похолодание в Европе",
     "news.cold.lead": "Самый холодный крупный город Европы сейчас — {city}, {value} °C. Перед вами живой рейтинг холода по {count} европейским городам, обновляемый каждый час.",
     "news.dist.title": "Распределение в реальном времени",
@@ -315,7 +315,7 @@ export const NEWS_EXTRA_LOCALES: Partial<Record<PageLang, Record<string, string>
   },
   fi: {
     "news.cold.metaTitle": "Pakkasaalto Euroopassa – lämpötilat reaaliajassa",
-    "news.cold.metaDesc": "Seuraamme Euroopan pakkasta reaaliajassa: kylmimmät kaupungit juuri nyt, live ja tunneittain päivittyvä.",
+    "news.cold.metaDesc": "Seuraamme Euroopan pakkasta reaaliajassa: kylmimmät kaupungit juuri nyt. Lista päivittyy tunneittain.",
     "news.cold.label": "Pakkasaalto Euroopassa",
     "news.cold.lead": "Euroopan kylmin suurkaupunki juuri nyt on {city}, {value} °C. Tässä on reaaliaikainen pakkaslistaus {count} eurooppalaisesta kaupungista, tunneittain päivittyvänä.",
     "news.dist.title": "Jakauma reaaliajassa",
@@ -371,7 +371,7 @@ export const NEWS_EXTRA_LOCALES: Partial<Record<PageLang, Record<string, string>
   },
   zh: {
     "news.cold.metaTitle": "欧洲寒潮——实时气温",
-    "news.cold.metaDesc": "实时追踪席卷欧洲的这波寒冷：此刻最冷的城市，每小时更新。",
+    "news.cold.metaDesc": "实时追踪席卷欧洲的这轮寒潮：此刻最冷的城市，每小时更新。",
     "news.cold.label": "欧洲寒潮",
     "news.cold.lead": "此刻欧洲最冷的大城市是 {city}，气温为 {value} °C。以下是覆盖 {count} 座欧洲城市的实时寒冷排行榜，每小时更新。",
     "news.dist.title": "实时分布",
@@ -440,7 +440,7 @@ export const NEWS_EXTRA_LOCALES: Partial<Record<PageLang, Record<string, string>
     "news.storm.explainBody": "این رتبه‌بندی شهرهای آلمان را بر پایهٔ سرعت باد پایدار کنونی مرتب می‌کند — روشن‌ترین نشانهٔ زندهٔ گذرِ یک طوفان. تندبادها ممکن است برای لحظه‌ای بسیار بالاتر از مقدار پایدارِ نمایش‌داده‌شده بروند، پس رتبهٔ بالا را نشانه‌ای برای مهار اشیای رها، پرهیز از مسیرهای بی‌پناه و بررسی هشدارهای رسمی بدانید. باد به‌ندرت تنها می‌آید: باران سنگین و افت دما اغلب به دنبال همان جبهه می‌آیند.",
   },
   tr: {
-    "news.cold.metaTitle": "Avrupa'da Soğuk Dalgası – Canlı Sıcaklıklar",
+    "news.cold.metaTitle": "Avrupa'da Soğuk Hava Dalgası – Canlı Sıcaklıklar",
     "news.cold.metaDesc": "Avrupa genelindeki mevcut soğuğu izliyoruz: şu anda en soğuk şehirler, canlı ve saatlik güncellemeyle.",
     "news.cold.label": "Avrupa'da Soğuk Dalgası",
     "news.cold.lead": "Avrupa'nın şu anki en soğuk büyük şehri {value} °C ile {city}. İşte {count} Avrupa şehrini kapsayan canlı soğuk sıralaması, saatlik güncellenir.",

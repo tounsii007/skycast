@@ -290,7 +290,7 @@ export const FORECAST_CONFIDENCE_COPY: Record<string, ForecastConfidenceCopy> = 
       medium: "Модели частично сходятся в оценках текущей погоды.",
       low: "Модели заметно расходятся в оценках текущей погоды.",
     },
-    agreement: "Совпадение моделей",
+    agreement: "Согласованность моделей",
     metricNames: {
       temperature: "Температура",
       wind: "Ветер",
