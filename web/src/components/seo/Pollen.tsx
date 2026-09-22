@@ -1,6 +1,7 @@
 // Locale-aware pollen page body — rendered by both /pollen/<…> (en) and
 // /<lang>/pollen/<…>. Server component, ISR. All strings via the ps() secondary-page
 // table; pollen-type + risk-band names localize per language.
+import { IconTile } from "@/components/ui/IconTile";
 import Link from "next/link";
 import { ArrowDown, ArrowUp, Flower2, Footprints, Leaf, Shirt, Sprout, Sun, TreeDeciduous, TreePine, Trees, Wheat, Wind, type LucideIcon } from "lucide-react";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
@@ -288,9 +289,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
               reader knows exactly what each value means (the old header stacked an unlabelled
               "3/6" active-count against a "7/m³" total, which read as a mystery index). */}
           <div className="flex items-center gap-3">
-            <span className="grid size-11 shrink-0 place-items-center rounded-2xl" style={{ background: tint(worst.color, 15), border: `2px solid ${worst.color}` }}>
-              <Flower2 className="size-5" style={{ color: worst.color }} aria-hidden="true" />
-            </span>
+            <IconTile icon={Flower2} color={worst.color} size="lg" />
             <div className="min-w-0">
               <div className="text-[11px] font-medium text-ink-dim">{pp(lang, "strongestToday")}</div>
               <div className="flex flex-wrap items-baseline gap-x-2 leading-tight">
@@ -375,14 +374,16 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
           Above the chart, a plain-language peak/calm callout so the key takeaway is readable
           without decoding the bars (and crawlable / screen-reader friendly). */}
       {hasData && hourly.length > 1 && (
-        <section className="rounded-3xl glass p-5">
+        <section className="rounded-3xl glass p-5" aria-label={aqiUi(lang, "next24h")}>
+          {/* Die Karte bekommt ihre Ueberschrift wie jede andere (22.09.2026). Vorher begann sie
+              mit einem leeren Band und einer 11-px-Unterzeile, die der Balkenstreifen selbst
+              mitbrachte — als einzige Karte der Seite ohne Titel. */}
+          <h2 className="text-sm font-semibold text-ink">{aqiUi(lang, "next24h")}</h2>
           {(peakRange || lowRange) && (
-            <div className="mb-4 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap gap-2">
               {peakRange && peakTypeLabel && (
-                <div className="inline-flex items-center gap-2 rounded-2xl border border-border-strong bg-veil px-3 py-2">
-                  <span className="grid size-6 place-items-center rounded-full" style={{ background: tint(RANK_COLOR[3], 18) }} aria-hidden="true">
-                    <ArrowUp className="size-3.5" style={{ color: RANK_COLOR[3] }} />
-                  </span>
+                <div className="metric-tile inline-flex items-center gap-2 px-3 py-2">
+                  <IconTile icon={ArrowUp} color={RANK_COLOR[3]} size="xs" />
                   <span className="text-xs text-ink-soft">
                     <span className="text-ink-dim">{pp(lang, "peakToday")}: </span>
                     <span className="font-semibold text-ink">{peakTypeLabel}</span>
@@ -391,10 +392,8 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
                 </div>
               )}
               {lowRange && (
-                <div className="inline-flex items-center gap-2 rounded-2xl border border-border-strong bg-veil px-3 py-2">
-                  <span className="grid size-6 place-items-center rounded-full" style={{ background: tint(RANK_COLOR[1], 18) }} aria-hidden="true">
-                    <ArrowDown className="size-3.5" style={{ color: RANK_COLOR[1] }} />
-                  </span>
+                <div className="metric-tile inline-flex items-center gap-2 px-3 py-2">
+                  <IconTile icon={ArrowDown} color={RANK_COLOR[1]} size="xs" />
                   <span className="text-xs text-ink-soft">
                     <span className="text-ink-dim">{pp(lang, "lowestToday")}: </span>
                     <span className="tnum font-semibold text-ink">{lowRange}</span>
@@ -403,7 +402,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
               )}
             </div>
           )}
-          <HourlyBarStrip heading={aqiUi(lang, "next24h")} bars={hourlyBars} />
+          <HourlyBarStrip heading={aqiUi(lang, "next24h")} bars={hourlyBars} bare />
         </section>
       )}
 

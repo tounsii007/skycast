@@ -243,10 +243,12 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
       {/* ── Now: heat-stress status ─────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
         <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Zwei Spalten auch am Telefon, wie "Heute" auf Uebersicht und Wetterseite — vorher
+            stand jede Kachel einzeln in voller Breite untereinander (22.09.2026). */}
+        <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
           {/* Big status tile — heat-stress level, colour-coded. */}
           <div
-            className="metric-tile flex flex-col justify-between px-4 py-3.5 sm:col-span-2 lg:col-span-1"
+            className="metric-tile col-span-2 flex flex-col justify-between px-4 py-3.5 lg:col-span-1"
             style={{ background: tint(accent, 14), boxShadow: `inset 0 0 0 1px ${tint(accent, 40)}` }}
           >
             <div className="text-[11px] font-medium text-ink-dim">{p("levelLabel")}</div>
@@ -271,7 +273,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
               <div className="mt-0.5 text-[11px] text-ink-dim">{p("wetBulbNote")}</div>
             </div>
           </HoverTip>
-          <div className="metric-tile px-3.5 py-3">
+          <div className="metric-tile col-span-2 px-3.5 py-3 lg:col-span-1">
             <div className="text-[11px] font-medium text-ink-dim">{p("humidity")}</div>
             <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.humidity)} <span className="text-xs font-normal text-ink-dim">%</span></div>
             <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windKmh != null ? `${p("wind")}: ${n(cur.windKmh)} ${speedUnit("metric", lang)}` : ""}</div>

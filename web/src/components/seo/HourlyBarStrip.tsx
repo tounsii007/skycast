@@ -37,7 +37,9 @@ export function tooltipAnchor(index: number, count: number): { side: "left" | "r
   return { side: "center", pct: centre };
 }
 
-export function HourlyBarStrip({ heading, bars }: { heading: string; bars: HourBar[] }) {
+/** `bare`: the strip is the whole card and the card already shows `heading` as its h2 — no
+ *  top margin and no second, smaller copy of the same words (the label stays the aria-label). */
+export function HourlyBarStrip({ heading, bars, bare = false }: { heading: string; bars: HourBar[]; bare?: boolean }) {
   const [hover, setHover] = useState<number | null>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const barRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -60,8 +62,8 @@ export function HourlyBarStrip({ heading, bars }: { heading: string; bars: HourB
   const roving = hover ?? 0;
 
   return (
-    <div className="mt-5">
-      <div className="mb-2 text-[11px] font-medium text-ink-dim">{heading}</div>
+    <div className={bare ? "mt-4" : "mt-5"}>
+      {!bare && <div className="mb-2 text-[11px] font-medium text-ink-dim">{heading}</div>}
       <div className="relative" dir="ltr">
         {hover != null && tip && (
           <div

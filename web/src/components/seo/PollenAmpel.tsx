@@ -4,6 +4,7 @@
 // everyday-activity go/caution/avoid chips. A PURE PRESENTATIONAL SERVER component — every string
 // is pre-localized by the page and passed in, so it renders in the route language with no client
 // JS and no SSR-English leak.
+import { IconTile } from "@/components/ui/IconTile";
 import type { LucideIcon } from "lucide-react";
 import { RANK_COLOR } from "@/lib/seo/pollen-rank";
 import { tint } from "@/lib/colors";
@@ -88,9 +89,12 @@ export function PollenAmpel({
           const c = TONE_COLOR[a.level];
           return (
             <li key={a.label} className="metric-tile flex items-center gap-2.5 px-3 py-2">
-              <span className="grid size-7 shrink-0 place-items-center rounded-full" style={{ background: tint(c, 15) }}>
-                {a.Icon ? <a.Icon className="size-4" style={{ color: c }} aria-hidden="true" /> : <span className="size-2.5 rounded-full" style={{ background: c }} aria-hidden="true" />}
-              </span>
+              {/* Die Symbolkachel der App statt eines eigenen runden Flecks (22.09.2026). */}
+              {a.Icon ? (
+                <IconTile icon={a.Icon} color={c} size="sm" />
+              ) : (
+                <span className="grid size-7 shrink-0 place-items-center" aria-hidden="true"><span className="size-2.5 rounded-full" style={{ background: c }} /></span>
+              )}
               <span className="min-w-0 flex-1 truncate text-xs text-ink-soft">{a.label}</span>
               <span className="shrink-0 text-[11px] font-semibold" style={{ color: c }}>{levelLabel[a.level]}</span>
             </li>

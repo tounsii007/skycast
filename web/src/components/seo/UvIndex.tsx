@@ -247,7 +247,8 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
           </div>
         </div>
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Zwei Spalten auch am Telefon, wie "Heute" (22.09.2026). */}
+        <div className="mt-4 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
           <HoverTip className="block" ariaLabel={p("peakLabel")} tip={{ label: p("peakLabel"), value: `UV ${n(data.peakUv, 1)}`, sub: data.peakTime ? p("peakAt", { time: data.peakTime }) : undefined, accent: data.peakBand ? UV_COLOR[data.peakBand] : ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("peakLabel")}</div>
@@ -262,7 +263,7 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
               <div className="mt-0.5 text-[11px] text-ink-dim">{p("clearSkyNote")}</div>
             </div>
           </HoverTip>
-          <div className="metric-tile px-3.5 py-3 sm:col-span-2">
+          <div className="metric-tile col-span-2 px-3.5 py-3">
             <div className="text-[11px] font-medium text-ink-dim">{p("protection")}</div>
             {data.protectStart ? (
               <>
