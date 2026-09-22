@@ -1,9 +1,9 @@
 "use client";
 
+import { Notice } from "@/components/ui/Notice";
 import { useState } from "react";
 import { AnimatePresence, m as motion, useReducedMotion } from "framer-motion";
 import {
-  AlertTriangle,
   ChevronDown,
   ChevronUp,
   Gauge as GaugeIcon,
@@ -182,10 +182,7 @@ export function FlugwetterView() {
       </div>
 
       {/* Honesty: this is a decision-support estimate, not a certified product. */}
-      <div className="flex items-start gap-2 rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-3 text-xs text-ink-soft">
-        <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-300/90" aria-hidden="true" />
-        <span>{t("fw.disclaimer")}</span>
-      </div>
+      <Notice tone="warn">{t("fw.disclaimer")}</Notice>
     </div>
   );
 }

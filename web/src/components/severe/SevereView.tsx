@@ -1,8 +1,9 @@
 "use client";
 
+import { Notice } from "@/components/ui/Notice";
 import { useEffect, useState } from "react";
 import { m as motion, useReducedMotion } from "framer-motion";
-import { AlertTriangle, CloudRain, Droplets, Flame, Navigation, ShieldCheck, Snowflake, UmbrellaOff, Wind, Zap } from "lucide-react";
+import { CloudRain, Droplets, Flame, Navigation, ShieldCheck, Snowflake, UmbrellaOff, Wind, Zap } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { wideRange } from "@/lib/i18n-punctuation";
@@ -140,10 +141,7 @@ export function SevereView() {
 
       <Warnings warnings={warnings} t={t} tag={tag} />
 
-      <div className="flex items-start gap-2 rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] px-4 py-3 text-xs text-ink-soft">
-        <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-300/90" aria-hidden="true" />
-        <span>{t("sev.disclaimer")}</span>
-      </div>
+      <Notice tone="warn">{t("sev.disclaimer")}</Notice>
     </div>
   );
 }

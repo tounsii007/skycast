@@ -5,6 +5,8 @@
 //
 // A prominent, permanent disclaimer keeps this MODEL guidance clearly separate from — and
 // subordinate to — official flood warnings, with a link to the app's severe-weather warnings.
+import { TriangleAlert } from "lucide-react";
+import { Notice } from "@/components/ui/Notice";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -317,7 +319,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
           aria-label={h("officialCta")}
         >
           <div className="flex items-center gap-2 text-sm font-semibold" style={{ color: SEV_COLOR[topSev] }}>
-            <span aria-hidden="true">🚨</span>
+            <TriangleAlert className="size-4 shrink-0" strokeWidth={1.9} aria-hidden="true" />
             {h("officialCta")}
           </div>
           <ul className="mt-2.5 space-y-2.5">
@@ -336,16 +338,10 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
       )}
 
       {/* OFFICIAL-WARNING SEPARATION — prominent, permanent, above the data. */}
-      <aside className="rounded-2xl border border-amber-400/40 bg-amber-400/10 p-4" role="note">
-        <div className="flex items-start gap-2.5">
-          <span aria-hidden="true" className="mt-0.5 text-base">⚠️</span>
-          <div className="min-w-0">
-            <div className="text-sm font-semibold text-ink">{h("disclaimerTitle")}</div>
-            <p className="mt-1 text-[13px] leading-relaxed text-ink-soft">{h("disclaimer")}</p>
-            <Link href={`${prefix}/severe-weather`} className="mt-2 inline-flex min-h-6 items-center text-[13px] font-medium text-accent transition hover:underline">{h("officialCta")} →</Link>
-          </div>
-        </div>
-      </aside>
+      <Notice tone="warn" role="note" title={h("disclaimerTitle")}>
+        <p>{h("disclaimer")}</p>
+        <Link href={`${prefix}/severe-weather`} className="mt-2 inline-flex min-h-6 items-center text-[13px] font-medium text-brand transition hover:underline">{h("officialCta")} →</Link>
+      </Notice>
 
       {/* RISK / FLOW STATUS */}
       <section className="rounded-3xl glass p-5" aria-label={pv("riskSection")}>
@@ -372,8 +368,10 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
       {/* CURRENT LEVEL + SCALE */}
       <section className="rounded-3xl glass p-5" aria-label={h("currentSection")}>
         <h2 className="mb-4 text-sm font-semibold text-ink">{h("currentSection")}</h2>
-        <div className="grid gap-3 sm:grid-cols-3">
-          <div className="metric-tile px-3.5 py-3">
+        {/* Zwei Spalten am Telefon wie "Heute"; der aktuelle Abfluss fuellt dort die erste
+            Zeile allein (22.09.2026 — vorher drei Kacheln einzeln in voller Breite). */}
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          <div className="metric-tile col-span-2 px-3.5 py-3 sm:col-span-1">
             <div className="text-[11px] font-medium text-ink-dim">{h("current")}</div>
             <div className="tnum mt-1 text-2xl font-semibold text-ink">{dnum(data.current, bcp)} <span className="text-xs font-normal text-ink-dim">{data.units}</span></div>
           </div>
@@ -410,9 +408,11 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
       {/* TREND */}
       <section className="rounded-3xl glass p-5" aria-label={h("trendSection")}>
         <h2 className="mb-4 text-sm font-semibold text-ink">{h("trendSection")}</h2>
-        <div className="flex flex-wrap gap-2.5">
+        {/* Ein Raster ueber die volle Breite statt drei 112-px-Kacheln, die links klebten und am
+            Telefon zu 2 + 1 umbrachen (22.09.2026). */}
+        <div className="grid grid-cols-3 gap-2.5">
           {trends.map((t) => (
-            <div key={t.label} className="metric-tile min-w-[7rem] px-3.5 py-2.5">
+            <div key={t.label} className="metric-tile min-w-0 px-3.5 py-2.5">
               <div className="text-[11px] font-medium text-ink-dim">{t.label}</div>
               <div className="tnum mt-0.5 flex items-center gap-1 text-lg font-semibold" style={{ color: trendColor(t.v) }}>
                 <span aria-hidden="true">{trendArrow(t.v)}</span>
@@ -438,7 +438,9 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
         <section className="rounded-3xl glass p-5" aria-label={h("driverSection")}>
           <h2 className="mb-1 text-sm font-semibold text-ink">{h("driverSection")}</h2>
           <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{h("driverNote")}</p>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Die Kacheln sind bedingt (Schnee nur mit Schneedecke) — eine ungerade letzte fuellt
+              am Telefon beide Spalten, per Selektor statt per Zaehlung. */}
+          <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4 max-lg:[&>*:last-child:nth-child(odd)]:col-span-2">
             {drivers.rain7 != null && (
               <div className="metric-tile px-3.5 py-3">
                 <div className="text-[11px] font-medium text-ink-dim">{h("driverRain")}</div>

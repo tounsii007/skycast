@@ -1,9 +1,10 @@
 "use client";
 
+import { Notice } from "@/components/ui/Notice";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, m as motion, useReducedMotion } from "framer-motion";
 import { area as d3area, curveMonotoneX, line as d3line } from "d3-shape";
-import { Droplet, Info, Layers, Sparkles } from "lucide-react";
+import { Droplet, Layers, Sparkles } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { numRange, wideRange } from "@/lib/i18n-punctuation";
@@ -66,10 +67,7 @@ export function LongrangeView() {
           state resets (no stale summary for the previous place) and any in-flight
           copilot request from the old place is abandoned on unmount. */}
       <Narrative key={`${place.latitude},${place.longitude}`} lr={lr} place={place} units={units} t={t} tag={tag} code={code} />
-      <div className="flex items-start gap-2 rounded-2xl border border-sky-400/20 bg-sky-400/[0.06] px-4 py-3 text-xs text-ink-soft">
-        <Info className="mt-0.5 size-4 shrink-0 text-sky-300/90" aria-hidden="true" />
-        <span>{t("lr.disclaimer")}</span>
-      </div>
+      <Notice>{t("lr.disclaimer")}</Notice>
     </div>
   );
 }
