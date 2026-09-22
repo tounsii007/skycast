@@ -277,7 +277,7 @@
     "metaTitle": "Kuldakast í Noregi — köldustu bæirnir í beinni",
     "metaDesc": "Bein kuldaröðun fyrir Noreg: köldustu bæirnir frá Finnmerkurhásléttunni og innlandsdölunum til strandarinnar, raðað eftir hitastigi og uppfært á klukkustundar fresti.",
     "leadCity": "Kaldasti staðurinn í Noregi núna er {city} með {value} °C. Frá Finnmerkurhásléttunni og innlandsdölunum til mildari strandarinnar telur þessi beina röðun {count} köldustu bæi landsins, uppfærð á klukkustundar fresti.",
-    "leadEmpty": "Hvar er kaldast í Noregi núna — á Finnmerkurhásléttunni eða í innlandsdölunum? Þegar mælingar berast raðar þessi beina röðun Karasjok, Røros, Lillehammer, Ósló og fleirum eftir hitastigi."
+    "leadEmpty": "Hvar er kaldast í Noregi núna — á Finnmerkurhásléttunni eða í innlandsdölunum? Þegar mælingar berast raðar þessi listi í rauntíma Karasjok, Røros, Lillehammer, Ósló og fleirum eftir hitastigi."
   },
   "cold-snap-pakistan": {
     "title": "Kuldakast í Pakistan — bein röðun",
@@ -2005,7 +2005,7 @@
     "metaTitle": "Nýsnjór í Noregi — snjóþyngstu bæirnir í beinni",
     "metaDesc": "Bein snjóröðun fyrir Noreg: hvar mestur nýsnjór fellur núna, frá vesturfjöllunum til langt í norður, uppfært á klukkustundar fresti.",
     "leadCity": "Mesti nýsnjórinn í Noregi núna er í bænum {city}, með {value} cm væntanleg næstu viku. Frá vesturfjöllunum til langt í norður telur þessi beina röðun {count} snjóþyngstu bæi landsins, uppfærð á klukkustundar fresti.",
-    "leadEmpty": "Hvar fellur mestur snjór í Noregi núna — í fjöllunum eða í norðri? Þegar mælingar berast raðar þessi beina röðun Tromsø, Lillehammer, Bodø, Røros og fleirum eftir nýsnævi."
+    "leadEmpty": "Hvar fellur mestur snjór í Noregi núna — í fjöllunum eða í norðri? Þegar mælingar berast raðar þessi listi í rauntíma Tromsø, Lillehammer, Bodø, Røros og fleirum eftir nýsnævi."
   },
   "snow-poland": {
     "title": "Nýsnjór í Póllandi — bein röðun",
@@ -2229,7 +2229,7 @@
     "metaTitle": "Óveður í Noregi — vindasömustu bæirnir í beinni",
     "metaDesc": "Bein vindröðun fyrir Noreg: vindasömustu bæirnir þegar atlantshafsstormar skella á vesturströndinni og fjöllunum, uppfært á klukkustundar fresti.",
     "leadCity": "Hvassasti staðurinn í Noregi núna er {city} með {value} km/klst. Þegar atlantshafsstormar skella á vesturströndinni og fjöllunum telur þessi beina röðun {count} vindasömustu bæi landsins, uppfærð á klukkustundar fresti.",
-    "leadEmpty": "Hversu hvasst er í Noregi núna — á vesturströndinni eða í fjöllunum? Þegar mælingar berast raðar þessi beina röðun Bergen, Ålesund, Bodø, Stavanger og fleirum eftir vindhraða."
+    "leadEmpty": "Hversu hvasst er í Noregi núna — á vesturströndinni eða í fjöllunum? Þegar mælingar berast raðar þessi listi í rauntíma Bergen, Ålesund, Bodø, Stavanger og fleirum eftir vindhraða."
   },
   "storm-poland": {
     "title": "Óveður í Póllandi — vindhraði í rauntíma",

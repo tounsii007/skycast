@@ -60,7 +60,7 @@ export const SUMMIT_LOCALES: Partial<Record<PageLang, Record<string, string>>> =
     "summit.valleyLabel": "عند",
     "summit.valleyShort": "الوادي",
     "summit.summitShort": "القمة",
-    "summit.feelsLike": "الإحساس الحراري",
+    "summit.feelsLike": "الحرارة المحسوسة",
     "summit.wind": "رياح القمة",
     "summit.gusts": "الهبات",
     "summit.freezingLevel": "مستوى التجمد",

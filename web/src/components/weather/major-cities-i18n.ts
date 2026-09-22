@@ -47,7 +47,7 @@ export const MAJOR_CITIES_COPY: Record<string, MajorCitiesCopy> = {
   ja: { caption: "主要都市の現在の天気", city: "都市", now: "現在", high: "最高", low: "最低", conditions: "天気" },
   zh: { caption: "主要城市当前天气", city: "城市", now: "当前", high: "最高", low: "最低", conditions: "天气" },
   ko: { caption: "주요 도시의 현재 날씨", city: "도시", now: "현재", high: "최고", low: "최저", conditions: "날씨" },
-  vi: { caption: "Thời tiết hiện tại ở các thành phố lớn", city: "Thành phố", now: "Hiện tại", high: "Cao", low: "Thấp", conditions: "Điều kiện" },
+  vi: { caption: "Thời tiết hiện tại ở các thành phố lớn", city: "Thành phố", now: "Hiện tại", high: "Cao", low: "Thấp", conditions: "Thời tiết" },
 };
 
 export function majorCitiesCopy(lang: string): MajorCitiesCopy {

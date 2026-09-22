@@ -572,19 +572,19 @@ export const CONTENT = {
     short: 'Radar thời tiết trực tiếp, dự báo theo giờ & 15 ngày, chất lượng không khí, AI.',
     tagline: 'Dự báo biết nghĩ trước — radar trực tiếp, AI và độ chính xác chuyên nghiệp.',
     intro:
-      'Weathervio biến dữ liệu thời tiết thô thành những quyết định bạn có thể hành động. Dự báo theo giờ và 15 ngày siêu địa phương, radar mưa động toàn màn hình, chất lượng không khí và phấn hoa, cảnh báo thời tiết nguy hiểm, cùng một trợ lý AI giải thích bầu trời sắp làm gì — ở mọi nơi trên thế giới, bằng 34 ngôn ngữ, miễn phí.',
+      'Weathervio biến dữ liệu thời tiết thô thành những thông tin giúp bạn ra quyết định. Dự báo theo giờ và 15 ngày siêu địa phương, radar mưa động toàn màn hình, chất lượng không khí và phấn hoa, cảnh báo thời tiết nguy hiểm, cùng một trợ lý AI giải thích thời tiết sắp diễn biến ra sao — ở mọi nơi trên thế giới, bằng 34 ngôn ngữ, miễn phí.',
     featuresHdr: 'TẤT CẢ NHỮNG GÌ BẦU TRỜI CÓ THỂ NÓI VỚI BẠN',
     features: [
-      'Radar thời tiết trực tiếp — mưa, mây, nhiệt độ và gió động trên 8 kiểu bản đồ',
+      'Radar thời tiết trực tiếp — hoạt ảnh mưa, mây, nhiệt độ và gió trên 8 kiểu bản đồ',
       'Dự báo theo giờ & 15 ngày — chính xác, siêu địa phương, kèm nhiệt độ cảm nhận và khả năng mưa',
-      'Nowcast theo từng phút — “mưa sau 12 phút”, ngay nơi bạn đứng',
+      'Dự báo mưa tức thời theo từng phút — “mưa sau 12 phút”, ngay nơi bạn đứng',
       'Trợ lý thời tiết AI — hỏi bất cứ điều gì, nhận câu trả lời rõ ràng',
       'Chất lượng không khí & phấn hoa — AQI (EU), xu hướng 24 giờ và dự báo phấn hoa 4 ngày',
       'Cảnh báo thời tiết nguy hiểm — cảnh báo chính thức + thông báo đẩy thông minh',
       'Du lịch & khám phá — tìm thời tiết đẹp nhất ở thành phố, bãi biển và khu trượt tuyết',
-      'So sánh thành phố — hai nơi cạnh nhau trước khi lên đường',
-      'Dự báo Pro — điện mặt trời, điện gió, hàng không, nông nghiệp, nguy cơ cháy & giông',
-      'Khí hậu lịch sử & triển vọng dài hạn — kỷ lục và mùa sắp tới',
+      'So sánh thành phố — xem song song hai nơi trước khi lên đường',
+      'Dự báo Pro — điện mặt trời, điện gió, hàng không, nông nghiệp, nguy cơ cháy & dông',
+      'Dữ liệu khí hậu & dự báo dài hạn — xu hướng, kỷ lục và mùa sắp tới',
       'Widget màn hình chính — thời tiết trong nháy mắt, luôn cập nhật',
       'Thiết kế đẹp — giao diện glassmorphism, sáng & tối, nền phản ứng theo thời tiết',
     ],
@@ -603,7 +603,7 @@ export const CONTENT = {
       'thời tiết du lịch', 'dự báo 15 ngày', 'radar trực tiếp',
     ],
     changelog:
-      'Mới trong phiên bản này:\n• Nowcast mưa theo từng phút — biết chính xác khi nào mưa bắt đầu và ngừng\n• Dự báo nhanh hơn, ổn định hơn\n• Giao diện tinh chỉnh, chuyển động mượt hơn, dễ tiếp cận hơn\n• 34 ngôn ngữ và nhiều sửa lỗi\nCảm ơn bạn đã dùng Weathervio!',
+      'Mới trong phiên bản này:\n• Dự báo mưa tức thời theo từng phút — biết chính xác khi nào mưa bắt đầu và ngừng\n• Dự báo nhanh hơn, ổn định hơn\n• Giao diện tinh chỉnh, chuyển động mượt hơn, dễ tiếp cận hơn\n• 34 ngôn ngữ và nhiều sửa lỗi\nCảm ơn bạn đã dùng Weathervio!',
   },
 
   sv: {
@@ -767,27 +767,27 @@ export const CONTENT = {
     short: 'Bein veðurratsjá, spá á klst. fresti & 15 daga, loftgæði & gervigreind.',
     tagline: 'Spáin sem hugsar fram í tímann – bein ratsjá, gervigreind og fagleg nákvæmni.',
     intro:
-      'Weathervio breytir hráum veðurgögnum í ákvarðanir sem þú getur treyst. Ofurstaðbundin spá á klukkustundar fresti og til 15 daga, hreyfimynduð regnratsjá í fullri skjástærð, loftgæði og frjókorn, viðvaranir um óveður og gervigreindaraðstoð sem útskýrir hvað himinninn er að fara að gera – hvar sem er í heiminum, á 34 tungumálum, ókeypis.',
+      'Weathervio breytir hráum veðurgögnum í upplýsingar sem þú getur farið eftir. Ofurstaðbundin spá á klukkustundar fresti og til 15 daga, hreyfimynduð regnratsjá í fullri skjástærð, loftgæði og frjókorn, viðvaranir um óveður og gervigreindaraðstoð sem útskýrir hvað veðrið ber í skauti sér – hvar sem er í heiminum, á 34 tungumálum, ókeypis.',
     featuresHdr: 'ALLT SEM HIMININN GETUR SAGT ÞÉR',
     features: [
       'Bein veðurratsjá – hreyfimynduð rigning, ský, hiti og vindur á 8 kortastílum',
       'Spá á klst. fresti & 15 daga – nákvæm, ofurstaðbundin, með upplifðum hita og rigningarlíkum',
-      'Nowcast mínútu fyrir mínútu – „rigning eftir 12 mín“ einmitt þar sem þú stendur',
+      'Úrkomuspá mínútu fyrir mínútu – „rigning eftir 12 mín“ einmitt þar sem þú stendur',
       'Gervigreindar-veðuraðstoð – spurðu að hverju sem er og fáðu skýrt svar',
       'Loftgæði og frjókorn – EU-AQI, 24 klst. þróun og 4 daga frjókornaspá',
       'Óveðursviðvaranir – opinberar viðvaranir + snjallar ýtitilkynningar',
       'Ferðast og kanna – finndu besta veðrið í borgum, á ströndum og skíðasvæðum',
       'Bera saman borgir – tveir staðir hlið við hlið áður en þú leggur af stað',
-      'Pro-spár – sól, vindorka, flug, landbúnaður, elds- og þrumuhætta',
+      'Fagspár – sól, vindorka, flug, landbúnaður, elds- og þrumuhætta',
       'Sögulegt loftslag og langtímahorfur – met og komandi árstíð',
       'Græja á heimaskjá – veðrið þitt í einni sýn, alltaf uppfært',
-      'Fallega hannað – glassmorphism-viðmót, ljóst og dökkt, veðurviðbrögð í bakgrunni',
+      'Fallega hannað – glassmorphism-viðmót, ljóst og dökkt, bakgrunnur sem lagar sig að veðrinu',
     ],
     globalHdr: 'GERT FYRIR ALLA, ALLS STAÐAR',
     global: [
-      'Heimshylning – milljónir staða, frá höfuðborg til þorpsins þíns',
-      '34 tungumál, með fullum stuðningi við hægri-til-vinstri',
-      '100 % ókeypis – enginn aðgangur til að sjá veðrið',
+      'Um allan heim – milljónir staða, frá höfuðborg til þorpsins þíns',
+      '34 tungumál, með fullum stuðningi við ritun frá hægri til vinstri',
+      '100 % ókeypis – þú þarft engan aðgang til að sjá veðrið',
     ],
     privacy:
       'Friðhelgi fyrst: aðeins gróf staðsetning, engin rakning, engar auglýsingar sem elta þig. Staðsetning þín fer aðeins úr forritinu til að sækja spána þína.',
@@ -798,7 +798,7 @@ export const CONTENT = {
       'ferðaveður', '15 daga spá', 'bein ratsjá',
     ],
     changelog:
-      'Nýtt í þessari útgáfu:\n• Regn-nowcast mínútu fyrir mínútu – sjáðu hvenær rigning byrjar og hættir\n• Hraðari og traustari spár\n• Fínpússað viðmót, mýkri hreyfingar, betra aðgengi\n• 34 tungumál og margar lagfæringar\nTakk fyrir að nota Weathervio!',
+      'Nýtt í þessari útgáfu:\n• Úrkomuspá mínútu fyrir mínútu – sjáðu hvenær rigning byrjar og hættir\n• Hraðari og traustari spár\n• Fínpússað viðmót, mýkri hreyfingar, betra aðgengi\n• 34 tungumál og margar lagfæringar\nTakk fyrir að nota Weathervio!',
   },
 
   cs: {
@@ -1084,8 +1084,8 @@ export const CONTENT = {
     features: [
       'رادار زندهٔ آب‌وهوا — باران، ابر، دما و باد متحرک روی ۸ سبک نقشه',
       'پیش‌بینی ساعتی و ۱۵روزه — دقیق، فوق‌محلی، با دمای محسوس و احتمال باران',
-      'ناوکست دقیقه‌به‌دقیقه — «باران تا ۱۲ دقیقهٔ دیگر» دقیقاً همان‌جا که هستید',
-      'دستیار آب‌وهوای هوش مصنوعی — هر چه می‌خواهید بپرسید و پاسخی روشن بگیرید',
+      'پیش‌بینی لحظه‌ای دقیقه‌به‌دقیقه — «باران تا ۱۲ دقیقهٔ دیگر شروع می‌شود» دقیقاً همان‌جا که هستید',
+      'دستیار هوشمند آب‌وهوا — هر چه می‌خواهید بپرسید و پاسخی روشن بگیرید',
       'کیفیت هوا و گرده — شاخص AQI (اتحادیهٔ اروپا)، روند ۲۴ساعته و پیش‌بینی ۴روزهٔ گرده',
       'هشدارهای هوای شدید — هشدارهای رسمی + اعلان‌های هوشمند',
       'سفر و کاوش — بهترین آب‌وهوا را در شهرها، سواحل و پیست‌های اسکی بیابید',
@@ -1102,7 +1102,7 @@ export const CONTENT = {
       '۱۰۰٪ رایگان — برای دیدن هوا نیازی به حساب نیست',
     ],
     privacy:
-      'نخست حریم خصوصی: تنها موقعیت تقریبی، بدون ردیابی، بدون تبلیغاتی که دنبالتان بیایند. موقعیت شما فقط برای دریافت پیش‌بینی از برنامه خارج می‌شود.',
+      'حریم خصوصی در اولویت: تنها موقعیت تقریبی، بدون ردیابی، بدون تبلیغاتی که دنبالتان بیایند. موقعیت شما فقط برای دریافت پیش‌بینی از برنامه خارج می‌شود.',
     cta: 'Weathervio را دانلود کنید و دیگر هرگز از آسمان غافلگیر نشوید.',
     keywords: [
       'آب و هوا', 'رادار آب و هوا', 'پیش‌بینی آب و هوا', 'رادار باران', 'نقشهٔ آب و هوا',
@@ -1110,7 +1110,7 @@ export const CONTENT = {
       'آب و هوای سفر', 'پیش‌بینی ۱۵ روزه', 'رادار زنده',
     ],
     changelog:
-      'تازه‌های این نسخه:\n• ناوکست باران دقیقه‌به‌دقیقه — ببینید باران کی شروع و کی تمام می‌شود\n• پیش‌بینی‌های سریع‌تر و پایدارتر\n• رابط بهبودیافته، حرکت‌های نرم‌تر، دسترسی‌پذیری بهتر\n• ۳۴ زبان و اصلاحات فراوان\nاز اینکه از Weathervio استفاده می‌کنید سپاسگزاریم!',
+      'تازه‌های این نسخه:\n• پیش‌بینی لحظه‌ای باران دقیقه‌به‌دقیقه — ببینید باران کی شروع و کی تمام می‌شود\n• پیش‌بینی‌های سریع‌تر و پایدارتر\n• رابط بهبودیافته، حرکت‌های نرم‌تر، دسترسی‌پذیری بهتر\n• ۳۴ زبان و اصلاحات فراوان\nاز اینکه از Weathervio استفاده می‌کنید سپاسگزاریم!',
   },
 
   hr: {
@@ -1199,35 +1199,35 @@ export const CONTENT = {
       'Weathervio neapdorotus orų duomenis paverčia sprendimais, kuriais galite pasitikėti. Hiperlokali valandinė ir 15 dienų prognozė, viso ekrano animuotas lietaus radaras, oro kokybė ir žiedadulkės, pavojingų orų įspėjimai ir DI pagalbininkas, paaiškinantis, ką dangus ketina daryti – bet kur pasaulyje, 34 kalbomis, nemokamai.',
     featuresHdr: 'VISKAS, KĄ DANGUS GALI JUMS PASAKYTI',
     features: [
-      'Tiesioginis orų radaras – animuotas lietus, debesys, temperatūra ir vėjas 8 žemėlapio stiliuose',
+      'Tiesioginis orų radaras – animuotas lietus, debesys, temperatūra ir vėjas 8 žemėlapio stiliais',
       'Valandinė ir 15 dienų prognozė – tiksli, hiperlokali, su juntama temperatūra ir lietaus tikimybe',
-      'Nowcast minutė po minutės – „lietus po 12 min“ būtent ten, kur stovite',
+      'Lietaus prognozė kas minutę – „lietus po 12 min“ būtent ten, kur stovite',
       'DI orų pagalbininkas – klauskite bet ko ir gaukite aiškų atsakymą',
       'Oro kokybė ir žiedadulkės – AQI (ES), 24 val. tendencija ir 4 dienų žiedadulkių prognozė',
       'Pavojingų orų įspėjimai – oficialūs įspėjimai + išmanieji pranešimai',
       'Kelionės ir tyrinėjimas – raskite geriausius orus miestuose, paplūdimiuose ir slidinėjimo kurortuose',
       'Palyginkite miestus – dvi vietos greta prieš išvykstant',
-      'Pro prognozės – saulė, vėjo energija, aviacija, žemės ūkis, gaisrų ir audrų rizika',
+      'Pro prognozės – saulės ir vėjo energija, aviacija, žemės ūkis, gaisrų ir audrų rizika',
       'Istorinis klimatas ir ilgalaikė perspektyva – rekordai ir ateinantis sezonas',
-      'Pradžios ekrano valdiklis – jūsų orai vienu žvilgsniu, visada nauji',
+      'Pradžios ekrano valdiklis – jūsų orai vienu žvilgsniu, visada naujausi',
       'Gražus dizainas – glassmorphism sąsaja, šviesi ir tamsi, į orus reaguojantys fonai',
     ],
     globalHdr: 'SUKURTA VISIEMS IR VISUR',
     global: [
       'Pasaulinė aprėptis – milijonai vietų, nuo sostinės iki jūsų kaimo',
-      '34 kalbos, su visiška rašymo iš dešinės į kairę palaikymu',
+      '34 kalbos, su visišku rašymo iš dešinės į kairę palaikymu',
       '100 % nemokama – orams peržiūrėti paskyros nereikia',
     ],
     privacy:
       'Pirmiausia privatumas: tik apytikslė vieta, jokio sekimo, jokių jus persekiojančių reklamų. Jūsų vieta palieka programėlę tik prognozei gauti.',
-    cta: 'Atsisiųskite Weathervio ir daugiau niekada nenustebkite dėl dangaus.',
+    cta: 'Atsisiųskite Weathervio ir orai daugiau niekada jūsų neužklups netikėtai.',
     keywords: [
       'orai', 'orų radaras', 'orų prognozė', 'lietaus radaras', 'orų žemėlapis',
       'oro kokybė', 'žiedadulkės', 'DI orai', 'orų valdiklis', 'orų įspėjimas',
       'kelionių orai', '15 dienų prognozė', 'tiesioginis radaras',
     ],
     changelog:
-      'Kas nauja šioje versijoje:\n• Lietaus nowcast minutė po minutės – matykite, kada lietus prasideda ir baigiasi\n• Greitesnės ir patikimesnės prognozės\n• Patobulinta sąsaja, sklandesnės animacijos, geresnis prieinamumas\n• 34 kalbos ir daug pataisymų\nAčiū, kad naudojate Weathervio!',
+      'Kas nauja šioje versijoje:\n• Lietaus prognozė kas minutę – matykite, kada lietus prasideda ir baigiasi\n• Greitesnės ir patikimesnės prognozės\n• Patobulinta sąsaja, sklandesnės animacijos, geresnis prieinamumas\n• 34 kalbos ir daug pataisymų\nAčiū, kad naudojate Weathervio!',
   },
 
   lv: {
@@ -1235,30 +1235,30 @@ export const CONTENT = {
     short: 'Tiešraides laika radars, stundu un 15 dienu prognoze, gaisa kvalitāte, MI.',
     tagline: 'Prognoze, kas domā uz priekšu – tiešraides radars, MI un profesionāla precizitāte.',
     intro:
-      'Weathervio pārvērš neapstrādātus laikapstākļu datus lēmumos, uz kuriem varat paļauties. Hiperlokāla stundu un 15 dienu prognoze, pilnekrāna animēts lietus radars, gaisa kvalitāte un ziedputekšņi, bīstamu laikapstākļu brīdinājumi un MI palīgs, kas paskaidro, ko debesis grasās darīt – jebkur pasaulē, 34 valodās, bez maksas.',
+      'Weathervio pārvērš neapstrādātus laikapstākļu datus lēmumos, pēc kuriem varat rīkoties. Hiperlokāla stundu un 15 dienu prognoze, pilnekrāna animēts lietus radars, gaisa kvalitāte un ziedputekšņi, bīstamu laikapstākļu brīdinājumi un MI palīgs, kas paskaidro, ko debesis grasās darīt – jebkur pasaulē, 34 valodās, bez maksas.',
     featuresHdr: 'VISS, KO DEBESIS VAR JUMS PATEIKT',
     features: [
       'Tiešraides laika radars – animēts lietus, mākoņi, temperatūra un vējš 8 kartes stilos',
       'Stundu un 15 dienu prognoze – precīza, hiperlokāla, ar sajūtu temperatūru un lietus varbūtību',
-      'Nowcast minūti pēc minūtes – „lietus pēc 12 min“ tieši tur, kur stāvat',
+      'Tūlītprognoze minūti pēc minūtes – „lietus pēc 12 min“ tieši tur, kur stāvat',
       'MI laika palīgs – jautājiet jebko un saņemiet skaidru atbildi',
       'Gaisa kvalitāte un ziedputekšņi – AQI (ES), 24 stundu tendence un 4 dienu ziedputekšņu prognoze',
       'Bīstamu laikapstākļu brīdinājumi – oficiāli brīdinājumi + viedie paziņojumi',
       'Ceļojumi un izpēte – atrodiet labākos laikapstākļus pilsētās, pludmalēs un slēpošanas kūrortos',
       'Salīdziniet pilsētas – divas vietas blakus pirms došanās ceļā',
       'Pro prognozes – saule, vēja enerģija, aviācija, lauksaimniecība, ugunsgrēku un vētru risks',
-      'Vēsturiskais klimats un ilgtermiņa prognoze – rekordi un gaidāmā sezona',
+      'Vēsturiskais klimats un ilgtermiņa prognoze – tendences, rekordi un gaidāmā sezona',
       'Sākuma ekrāna logrīks – jūsu laikapstākļi vienā acu uzmetienā, vienmēr aktuāli',
       'Skaists dizains – glassmorphism saskarne, gaišs un tumšs, uz laiku reaģējoši foni',
     ],
     globalHdr: 'RADĪTS IKVIENAM, VISUR',
     global: [
       'Pasaules mēroga pārklājums – miljoniem vietu, no galvaspilsētas līdz jūsu ciematam',
-      '34 valodas, ar pilnu labās-uz-kreiso rakstības atbalstu',
+      '34 valodas, ieskaitot pilnu atbalstu rakstībai no labās uz kreiso',
       '100 % bez maksas – laikapstākļu skatīšanai konts nav vajadzīgs',
     ],
     privacy:
-      'Vispirms privātums: tikai aptuvena atrašanās vieta, bez izsekošanas, bez reklāmām, kas jums seko. Jūsu atrašanās vieta pamet lietotni tikai prognozes iegūšanai.',
+      'Privātums pirmajā vietā: tikai aptuvena atrašanās vieta, bez izsekošanas, bez reklāmām, kas jums seko. Jūsu atrašanās vieta pamet lietotni tikai prognozes iegūšanai.',
     cta: 'Lejupielādējiet Weathervio, un debesis jūs vairs nekad nepārsteigs.',
     keywords: [
       'laikapstākļi', 'laika radars', 'laika prognoze', 'lietus radars', 'laika karte',
@@ -1266,7 +1266,7 @@ export const CONTENT = {
       'ceļojumu laiks', '15 dienu prognoze', 'tiešraides radars',
     ],
     changelog:
-      'Jaunumi šajā versijā:\n• Lietus nowcast minūti pēc minūtes – redziet, kad lietus sākas un beidzas\n• Ātrākas un uzticamākas prognozes\n• Uzlabota saskarne, plūstošākas animācijas, labāka pieejamība\n• 34 valodas un daudz labojumu\nPaldies, ka izmantojat Weathervio!',
+      'Jaunumi šajā versijā:\n• Lietus tūlītprognoze minūti pēc minūtes – redziet, kad lietus sākas un beidzas\n• Ātrākas un uzticamākas prognozes\n• Uzlabota saskarne, plūstošākas animācijas, labāka pieejamība\n• 34 valodas un daudz labojumu\nPaldies, ka izmantojat Weathervio!',
   },
 
   et: {

@@ -1228,7 +1228,7 @@ const DICTS: Record<PageLang, SeoDict> = {
   ar: {
     home: "الرئيسية",
     freshness: "توقعات حية، تُحدَّث باستمرار. البيانات: Open-Meteo & MET Norway.",
-    feelsLike: "الإحساس الحراري",
+    feelsLike: "الحرارة المحسوسة",
     next24h: (c) => `الساعات الـ 24 القادمة في ${c}`,
     peakRain: (p) => `أعلى احتمال للمطر خلال الـ 24 ساعة القادمة: ${p}%.`,
     hourlyAria: (c) => `توقعات درجة الحرارة بالساعة في ${c}`,
@@ -1251,7 +1251,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     metaTitle: (c) => `طقس ${c} — اليوم وبالساعة وتوقعات 16 يومًا`,
     metaDesc: (c, co) =>
       `طقس ${c}، ${co} مباشرةً: درجة الحرارة الحالية والإحساس الحراري والرطوبة والرياح، مع التوقعات بالساعة ولـ 16 يومًا وجودة الهواء وحبوب اللقاح والأشعة فوق البنفسجية.`,
-    facts: { temperature: "درجة الحرارة", feelsLike: "الإحساس الحراري", humidity: "الرطوبة", pressure: "الضغط الجوي", wind: "الرياح", cloud: "الغطاء السحابي", uv: "مؤشر الأشعة فوق البنفسجية", visibility: "مدى الرؤية" },
+    facts: { temperature: "درجة الحرارة", feelsLike: "الحرارة المحسوسة", humidity: "الرطوبة", pressure: "الضغط الجوي", wind: "الرياح", cloud: "الغطاء السحابي", uv: "مؤشر الأشعة فوق البنفسجية", visibility: "مدى الرؤية" },
     summary: (p) =>
       `الطقس الحالي في ${p.city}، ${p.country}: ${r(p.temp)} °C و${p.cond.toLowerCase()}` +
       (p.feels != null ? `، مع إحساس حراري يعادل ${r(p.feels)} °C` : "") +

@@ -1193,7 +1193,7 @@ const OVERRIDES: Record<string, DescMap> = {
     lv: "{name} atrodas pie Adrijas jūras zem savām slavenajām viduslaiku mūra sienām, pie kuru pakājes ir oļaini līči un dzidri zils ūdens.",
     tr: "{name}, ünlü ortaçağ surlarının altında Adriyatik kıyısında yer alır; surların dibinde çakıllı koylar ve berrak mavi sular uzanır.",
     ar: "يقع {name} على البحر الأدرياتيكي تحت أسواره الشهيرة من القرون الوسطى، وعند سفحها خلجان من الحصى ومياه زرقاء صافية.",
-    fa: "{name} بر کرانه‌ی دریای آدریاتیک و زیر دیوارهای نامدار سده‌های میانه‌اش جای دارد، با خورهای سنگریزه‌ای و آبی آبی و زلال در پای آن‌ها.",
+    fa: "{name} بر کرانه‌ی دریای آدریاتیک و زیر دیوارهای نامدار سده‌های میانه‌اش جای دارد، با خورهای سنگریزه‌ای و آبی نیلگون و زلال در پای آن‌ها.",
     ja: "{name}は、名高い中世の城壁の下、アドリア海に面して佇み、その足元には小石の入り江と澄んだ青い海が広がる。",
     ko: "{name}는 이름난 중세 성벽 아래 아드리아해를 마주하고 자리하며, 그 발치에는 자갈 깔린 만과 맑고 푸른 바다가 펼쳐진다.",
     vi: "{name} tọa lạc bên bờ biển Adriatic dưới chân những bức tường thành thời trung cổ nổi tiếng, với các vịnh nhỏ đầy sỏi và làn nước xanh trong dưới chân tường.",

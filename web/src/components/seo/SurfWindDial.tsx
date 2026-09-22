@@ -2,7 +2,7 @@
 // incoming SWELL and the WIND as two arrows pointing at the break in the centre. When they come
 // from OPPOSITE sides (wind against the swell) the wind is offshore and grooms the wave — you see
 // it at a glance; from the SAME side it is onshore. The wind arrow is tinted by the shore band.
-import { compass } from "@/lib/units";
+import { compass, compassRose } from "@/lib/units";
 
 /** Compass bearing (0 = N, clockwise) → SVG point at radius r around centre (100,100). */
 function pt(deg: number, r: number): [number, number] {
@@ -44,12 +44,14 @@ export function SurfWindDial({
   swellColor: string;
   windLabel: string;
   swellLabel: string;
-  /** French names the west point "ouest" — its cardinal is O, not W. */
+  /** Picks the cardinal letters (French O for west; S is north in cs/sk/sl/hr). */
   lang?: string;
 }) {
   const ticks = [0, 90, 180, 270];
-  const west = lang?.slice(0, 2) === "fr" ? "O" : "W";
-  const labels: Record<number, string> = { 0: "N", 90: "E", 180: "S", 270: west };
+  // The cardinals come from the language's own rose (lib/units): French writes O for the west
+  // point, Czech/Slovak/Slovene S-V-J-Z and Croatian S-I-J-Z — where S is NORTH.
+  const rose = compassRose(lang);
+  const labels: Record<number, string> = { 0: rose[0], 90: rose[4], 180: rose[8], 270: rose[12] };
   return (
     <svg viewBox="0 0 200 200" className="h-40 w-40 shrink-0" role="img" aria-label={`${windLabel} ${compass(windFrom, lang)} · ${swellLabel} ${compass(swellFrom, lang)}`}>
       {/* dial */}

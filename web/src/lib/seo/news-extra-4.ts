@@ -37,7 +37,7 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.explainBody": "Nedbør måles i millimeter – høyden vannet ville nådd på flat mark – og et kort styrtregn på 10 mm eller mer kan raskt overbelaste avløpene og gjøre veier til bekker. Denne rangeringen leser den kortsiktige nowcasten og fanger dermed regnet akkurat nå, ikke et døgntotal. Ved intens regn bør du sette av ekstra reisetid, unngå vadesteder og underganger og holde deg unna raskt stigende bekker.",
   },
   is: {
-    "news.rain.metaTitle": "Úrhelli í Evrópu – beinn mælir",
+    "news.rain.metaTitle": "Úrhelli í Evrópu – staðan í rauntíma",
     "news.rain.metaDesc": "Mikil rigning í Evrópu í brennidepli: hvar hellirignir mest núna, í beinni og uppfært á klukkutíma fresti.",
     "news.rain.label": "Úrhelli í Evrópu",
     "news.rain.lead": "Mesta rigningin í Evrópu núna fellur í borginni {city}, með {value} mm á nowcast-tímabilinu. Hér er beinn rigningarlisti yfir {count} evrópskar borgir, uppfærður á klukkutíma fresti.",
@@ -158,15 +158,15 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   lt: {
     "news.rain.metaTitle": "Liūtys Europoje – tiesioginis sekiklis",
-    "news.rain.metaDesc": "Smarkus lietus visoje Europoje po ranka: kur dabar pila smarkiausiai, tiesiogiai ir atnaujinama kas valandą.",
+    "news.rain.metaDesc": "Stebime smarkų lietų visoje Europoje: kur dabar pila smarkiausiai, tiesiogiai ir atnaujinama kas valandą.",
     "news.rain.label": "Liūtys Europoje",
     "news.rain.lead": "Smarkiausias lietus Europoje šiuo metu yra mieste {city} – {value} mm artimiausios prognozės lange. Štai tiesioginis lietaus reitingas {count} Europos miestuose, atnaujinamas kas valandą.",
     "news.rain.explainTitle": "Kaip matuojamas smarkus lietus",
     "news.rain.explainBody": "Krituliai matuojami milimetrais – tai vandens sluoksnio aukštis lygioje vietoje, ir trumpa 10 mm ar didesnė liūtis gali greitai perpildyti lietaus kanalizaciją ir paversti kelius upeliais. Šis reitingas remiasi trumpalaike artimiausių valandų prognoze, todėl fiksuoja dabar vykstančią liūtį, o ne paros sumą. Smarkiai lyjant numatykite daugiau laiko kelionei, venkite brastų ir požeminių pervažų bei laikykitės atokiau nuo sparčiai kylančių upelių.",
   },
   lv: {
-    "news.rain.metaTitle": "Stiprs lietus Eiropā – tiešais sekotājs",
-    "news.rain.metaDesc": "Stiprs lietus visā Eiropā uzraudzībā: kur pašlaik līst visstiprāk, tiešraidē un ik stundu atjaunināts.",
+    "news.rain.metaTitle": "Stiprs lietus Eiropā – novērošana tiešraidē",
+    "news.rain.metaDesc": "Stiprs lietus visā Eiropā uzraudzībā: kur pašlaik līst visstiprāk, tiešraidē un ar atjauninājumiem ik stundu.",
     "news.rain.label": "Stiprs lietus Eiropā",
     "news.rain.lead": "Stiprākais lietus Eiropā pašlaik ir pilsētā {city} – {value} mm tuvākās prognozes logā. Šeit ir tiešais lietus reitings {count} Eiropas pilsētās, atjaunināts ik stundu.",
     "news.rain.explainTitle": "Kā mēra stipru lietu",
@@ -237,7 +237,7 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.explainBody": "Lượng mưa được đo bằng milimét — độ sâu nước dâng lên trên nền đất phẳng — và một trận mưa dồn ngắn từ 10 mm trở lên có thể nhanh chóng làm quá tải cống rãnh và biến đường phố thành dòng chảy. Bảng xếp hạng này đọc dự báo tức thời ngắn hạn, nên nắm bắt trận mưa đang diễn ra chứ không phải tổng lượng cả ngày. Khi mưa dữ dội, hãy chừa thêm thời gian di chuyển, tránh các đoạn ngầm và hầm chui, và giữ khoảng cách với những dòng suối dâng nhanh.",
   },
   ar: {
-    "news.rain.metaTitle": "أمطار غزيرة في أوروبا — متابع مباشر",
+    "news.rain.metaTitle": "أمطار غزيرة في أوروبا — متابعة مباشرة",
     "news.rain.metaDesc": "متابعة الأمطار الغزيرة في أنحاء أوروبا: أين تتساقط الأمطار بأشدّها الآن، مباشرةً ومحدَّثة كل ساعة.",
     "news.rain.label": "أمطار غزيرة في أوروبا",
     "news.rain.lead": "أغزر الأمطار في أوروبا حاليًا في {city}، بمعدّل {value} mm ضمن نافذة التنبّؤ الآني. إليك التصنيف المباشر للأمطار عبر {count} مدينة أوروبية، محدَّثًا كل ساعة.",

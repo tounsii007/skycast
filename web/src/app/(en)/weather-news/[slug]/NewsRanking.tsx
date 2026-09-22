@@ -74,14 +74,14 @@ const H: Record<string, HEntry> = {
   lv: { rank: "#", city: "Pilsēta", cond: "Laikapstākļi", hilo: "Augstākā / Zemākā", wind: "Vējš", temp: "Tagad", hottest: "Karstākās pilsētas šobrīd", windiest: "Vējainākās pilsētas šobrīd" },
   et: { rank: "#", city: "Linn", cond: "Ilm", hilo: "Kõrgeim / Madalaim", wind: "Tuul", temp: "Praegu", hottest: "Kõige kuumemad linnad praegu", windiest: "Kõige tuulisemad linnad praegu" },
   ca: { rank: "#", city: "Ciutat", cond: "Estat", hilo: "Màx. / Mín.", wind: "Vent", temp: "Ara", hottest: "Ciutats més caloroses ara mateix", windiest: "Ciutats més ventoses ara mateix" },
-  is: { rank: "#", city: "Borg", cond: "Veður", hilo: "Hæst / Lægst", wind: "Vindur", temp: "Núna", hottest: "Heitustu borgir núna", windiest: "Hvassviðrasömustu borgir núna" },
+  is: { rank: "#", city: "Borg", cond: "Veður", hilo: "Hæst / Lægst", wind: "Vindur", temp: "Núna", hottest: "Heitustu borgir núna", windiest: "Mestur vindur núna" },
   tr: { rank: "#", city: "Şehir", cond: "Durum", hilo: "En Yüksek / En Düşük", wind: "Rüzgâr", temp: "Şimdi", hottest: "Şu an en sıcak şehirler", windiest: "Şu an en rüzgârlı şehirler" },
   ar: { rank: "#", city: "المدينة", cond: "الحالة", hilo: "العظمى / الصغرى", wind: "الرياح", temp: "الآن", hottest: "أحرّ المدن الآن", windiest: "أكثر المدن رياحًا الآن" },
   cs: { rank: "#", city: "Město", cond: "Počasí", hilo: "Max. / Min.", wind: "Vítr", temp: "Nyní", hottest: "Nejteplejší města právě teď", windiest: "Největrnější města právě teď" },
   hu: { rank: "#", city: "Város", cond: "Időjárás", hilo: "Max / Min", wind: "Szél", temp: "Most", hottest: "A legmelegebb városok most", windiest: "A legszelesebb városok most" },
   da: { rank: "#", city: "By", cond: "Forhold", hilo: "Maks. / Min.", wind: "Vind", temp: "Nu", hottest: "Varmeste byer lige nu", windiest: "Mest blæsende byer lige nu" },
   sl: { rank: "#", city: "Mesto", cond: "Vreme", hilo: "Najv. / Najn.", wind: "Veter", temp: "Zdaj", hottest: "Trenutno najtoplejša mesta", windiest: "Trenutno najbolj vetrovna mesta" },
-  lt: { rank: "#", city: "Miestas", cond: "Sąlygos", hilo: "Aukšta / Žema", wind: "Vėjas", temp: "Dabar", hottest: "Karščiausi miestai dabar", windiest: "Vėjuočiausi miestai dabar" },
+  lt: { rank: "#", city: "Miestas", cond: "Sąlygos", hilo: "Maks. / Min.", wind: "Vėjas", temp: "Dabar", hottest: "Karščiausi miestai dabar", windiest: "Vėjuočiausi miestai dabar" },
   fa: { rank: "#", city: "شهر", cond: "وضعیت", hilo: "بیشینه / کمینه", wind: "باد", temp: "اکنون", hottest: "گرم‌ترین شهرها در این لحظه", windiest: "بادخیزترین شهرها در این لحظه" },
 };
 
@@ -214,7 +214,7 @@ const NEWS_SECTION_2: Record<string, Partial<HEntry>> = {
   sv: { mostPolluted: `Mest förorenade städerna nu`, dustiest: `Dammigaste städerna nu` },
   da: { mostPolluted: `Mest forurenede byer nu`, dustiest: `Mest støvede byer nu` },
   nb: { mostPolluted: `Mest forurensede byer nå`, dustiest: `Mest støvete byer nå` },
-  is: { mostPolluted: `Mest mengaðar borgir núna`, dustiest: `Rykugustu borgir núna` },
+  is: { mostPolluted: `Mest menguðu borgirnar núna`, dustiest: `Rykugustu borgir núna` },
   fr: { mostPolluted: `Villes les plus polluées maintenant`, dustiest: `Villes les plus poussiéreuses maintenant` },
   es: { mostPolluted: `Ciudades más contaminadas ahora`, dustiest: `Ciudades más polvorientas ahora` },
   it: { mostPolluted: `Città più inquinate adesso`, dustiest: `Città più polverose adesso` },
@@ -276,7 +276,7 @@ const NEWS_SECTION_3: Record<string, Partial<HEntry>> = {
   zh: { highestPollen: `眼下花粉浓度最高的城市`, vhPollen: `花粉` },
   ko: { highestPollen: `지금 꽃가루가 가장 많은 도시`, vhPollen: `꽃가루` },
   vi: { highestPollen: `Nơi phấn hoa cao nhất lúc này`, vhPollen: `Phấn hoa` },
-  ar: { highestPollen: `أعلى حبوب لقاح الآن`, vhPollen: `حبوب لقاح` },
+  ar: { highestPollen: `أعلى مستويات حبوب اللقاح الآن`, vhPollen: `حبوب لقاح` },
   fa: { highestPollen: `بیشترین گرده هم‌اکنون`, vhPollen: `گرده` },
   tr: { highestPollen: `Şu an en yüksek polen`, vhPollen: `Polen` },
 };
@@ -350,8 +350,8 @@ const NEWS_SECTION_5: Record<string, Partial<HEntry>> = {
   zh: { snowiest: `眼下新雪最深的雪场`, vhSnow: `新雪`, highestUv: `眼下紫外线最强的城市` },
   ko: { snowiest: `지금 새 눈이 가장 깊은 곳`, vhSnow: `새 눈`, highestUv: `지금 자외선이 가장 강한 도시` },
   vi: { snowiest: `Nơi tuyết mới dày nhất lúc này`, vhSnow: `Tuyết mới`, highestUv: `Nơi UV mạnh nhất lúc này` },
-  ar: { snowiest: `أعمق ثلوج طازجة الآن`, vhSnow: `جديد`, highestUv: `أقوى إشعاع فوق بنفسجي الآن` },
-  fa: { snowiest: `عمیق‌ترین برف تازه هم‌اکنون`, vhSnow: `تازه`, highestUv: `قوی‌ترین فرابنفش هم‌اکنون` },
+  ar: { snowiest: `أعمق ثلوج جديدة الآن`, vhSnow: `جديد`, highestUv: `أقوى إشعاع فوق بنفسجي الآن` },
+  fa: { snowiest: `بیشترین برف تازه هم‌اکنون`, vhSnow: `تازه`, highestUv: `شدیدترین تابش فرابنفش هم‌اکنون` },
   tr: { snowiest: `Şu an en derin taze kar`, vhSnow: `Taze`, highestUv: `Şu an en güçlü UV` },
 };
 for (const [l, m] of Object.entries(NEWS_SECTION_5)) if (H[l]) Object.assign(H[l], m);
@@ -387,8 +387,8 @@ const NEWS_SECTION_6: Record<string, Partial<HEntry>> = {
   zh: { warmestNights: `此刻最热的夜晚`, vhNight: `夜间`, highestFeels: `此刻体感最高`, vhFeels: `体感`, muggiest: `此刻最闷热的城市`, vhDew: `露点` },
   ko: { warmestNights: `지금 가장 더운 밤`, vhNight: `밤`, highestFeels: `지금 가장 높은 체감기온`, vhFeels: `체감`, muggiest: `지금 가장 후텁지근한 도시`, vhDew: `이슬점` },
   vi: { warmestNights: `Những đêm nóng nhất lúc này`, vhNight: `Đêm`, highestFeels: `Nhiệt độ cảm nhận cao nhất lúc này`, vhFeels: `Cảm nhận`, muggiest: `Những thành phố oi bức nhất lúc này`, vhDew: `Điểm sương` },
-  ar: { warmestNights: `أدفأ الليالي الآن`, vhNight: `الليل`, highestFeels: `أعلى حرارة محسوسة الآن`, vhFeels: `المحسوسة`, muggiest: `أكثر المدن خنوقةً الآن`, vhDew: `الندى` },
-  fa: { warmestNights: `گرم‌ترین شب‌ها هم‌اکنون`, vhNight: `شب`, highestFeels: `بیشترین دمای محسوس هم‌اکنون`, vhFeels: `محسوس`, muggiest: `شرجی‌ترین شهرها هم‌اکنون`, vhDew: `شبنم` },
+  ar: { warmestNights: `أدفأ الليالي الآن`, vhNight: `الليل`, highestFeels: `أعلى حرارة محسوسة الآن`, vhFeels: `المحسوسة`, muggiest: `أكثر المدن رطوبةً الآن`, vhDew: `نقطة الندى` },
+  fa: { warmestNights: `گرم‌ترین شب‌ها هم‌اکنون`, vhNight: `شب`, highestFeels: `بیشترین دمای محسوس هم‌اکنون`, vhFeels: `محسوس`, muggiest: `شرجی‌ترین شهرها هم‌اکنون`, vhDew: `نقطهٔ شبنم` },
   tr: { warmestNights: `Şu anda en sıcak geceler`, vhNight: `Gece`, highestFeels: `Şu anda en yüksek hissedilen sıcaklık`, vhFeels: `Hissedilen`, muggiest: `Şu anda en bunaltıcı şehirler`, vhDew: `Çiy noktası` },
 };
 for (const [l, m] of Object.entries(NEWS_SECTION_6)) if (H[l]) Object.assign(H[l], m);
@@ -425,7 +425,7 @@ const NEWS_SECTION_7: Record<string, Partial<HEntry>> = {
   ja: { warmestSeas: `いま海水温が最も高い都市`, sunniest: `いま日照時間が最も長い都市`, highestFire: `いま火災危険度が最も高い都市`, driest: `いま無降水日数が最も長い都市`, coldestWindChill: `いま体感温度が最も低い都市`, hardestFrost: `いま最も冷え込む都市`, foggiest: `いま最も霧が濃い都市` },
   zh: { warmestSeas: `眼下海水最暖的海滨`, sunniest: `眼下日照最长的城市`, highestFire: `眼下火险最高的城市`, driest: `眼下无雨最久的城市`, coldestWindChill: `此刻风寒最强的城市`, hardestFrost: `眼下霜冻最重的城市`, foggiest: `此刻雾最浓的城市` },
   ko: { warmestSeas: `지금 바다가 가장 따뜻한 곳`, sunniest: `지금 일조시간이 가장 긴 도시`, highestFire: `지금 산불 위험이 가장 높은 도시`, driest: `지금 비가 가장 오래 안 온 도시`, coldestWindChill: `지금 가장 낮은 체감기온`, hardestFrost: `오늘 밤 서리가 가장 심한 도시`, foggiest: `지금 안개가 가장 짙은 도시` },
-  vi: { warmestSeas: `Vùng biển ấm nhất lúc này`, sunniest: `Thành phố nhiều nắng nhất lúc này`, highestFire: `Nơi nguy cơ cháy rừng cao nhất lúc này`, driest: `Đợt khô hạn dài nhất lúc này`, coldestWindChill: `Nhiệt độ gió lạnh thấp nhất lúc này`, hardestFrost: `Nơi sương giá nặng nhất lúc này`, foggiest: `Thành phố nhiều sương mù nhất lúc này` },
+  vi: { warmestSeas: `Vùng biển ấm nhất lúc này`, sunniest: `Thành phố nhiều nắng nhất lúc này`, highestFire: `Nơi nguy cơ cháy rừng cao nhất lúc này`, driest: `Đợt khô hạn dài nhất lúc này`, coldestWindChill: `Chỉ số gió lạnh thấp nhất lúc này`, hardestFrost: `Nơi sương giá nặng nhất lúc này`, foggiest: `Thành phố nhiều sương mù nhất lúc này` },
   ar: { warmestSeas: `أدفأ البحار الآن`, sunniest: `أكثر المدن شمسًا الآن`, highestFire: `أعلى خطر حرائق الآن`, driest: `أطول فترة جفاف الآن`, coldestWindChill: `أشدّ برودة محسوسة الآن`, hardestFrost: `أشدّ صقيع ليليّ الآن`, foggiest: `أكثر المدن ضبابًا الآن` },
   fa: { warmestSeas: `گرم‌ترین دریاها هم‌اکنون`, sunniest: `آفتابی‌ترین شهرها هم‌اکنون`, highestFire: `بیشترین خطر آتش‌سوزی هم‌اکنون`, driest: `طولانی‌ترین دوره بی‌بارشی هم‌اکنون`, coldestWindChill: `شدیدترین سوز باد هم‌اکنون`, hardestFrost: `شدیدترین یخبندان شبانه هم‌اکنون`, foggiest: `مه‌آلودترین شهرها هم‌اکنون` },
   tr: { warmestSeas: `Şu an en sıcak denizler`, sunniest: `Şu an en güneşli şehirler`, highestFire: `Şu an en yüksek yangın riski`, driest: `Şu an en uzun kurak dönem`, coldestWindChill: `Şu an en sert rüzgâr soğuğu`, hardestFrost: `Şu an en sert gece donu`, foggiest: `Şu an en sisli şehirler` },

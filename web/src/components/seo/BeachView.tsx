@@ -7,7 +7,7 @@ import { getMarineDirect, getMarineHourly } from "@/lib/forecast-server";
 import { getForecastCached, timezoneForCoords } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { conditionLabel, inlineCondition, weatherInfo } from "@/lib/weather-codes";
-import { speedUnit, uvBand } from "@/lib/units";
+import { compassRose, speedUnit, uvBand } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { hotStyle } from "@/lib/hot";
 import { SITE_URL } from "@/lib/site";
@@ -43,11 +43,10 @@ import { countryLabel } from "@/lib/seo/ld-place-labels";
 const round = (n: number) => Math.round(n);
 const band = (v: number, lo: number, hi: number, f: number) => (v >= lo && v <= hi ? 100 : Math.max(0, 100 - (v < lo ? lo - v : v - hi) * f));
 // Eight points here rather than the sixteen of lib/units — a beach card does not need the
-// half-quarters. French names the west point "ouest", so its rose reads O/SO/NO.
-const COMPASS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
-const COMPASS_FR = ["N", "NE", "E", "SE", "S", "SO", "O", "NO"];
+// half-quarters. Every second point of the language's own sixteen-point rose: French reads
+// O/SO/NO, Czech/Slovak/Slovene S/V/J/Z and Croatian S/I/J/Z (S is NORTH there).
 const compass = (deg: number, lang?: string) =>
-  (lang?.slice(0, 2) === "fr" ? COMPASS_FR : COMPASS)[Math.round(((deg % 360) / 45)) % 8];
+  compassRose(lang)[(Math.round(((((deg % 360) + 360) % 360) / 45)) % 8) * 2];
 const hhmm = (iso?: string) => (iso && iso.length >= 16 ? iso.slice(11, 16) : "—");
 const minsOfDay = (iso?: string) => { const t = hhmm(iso); if (t === "—") return null; const [h, m] = t.split(":").map(Number); return h * 60 + m; };
 const scoreColor = (s: number) => (s >= 80 ? ACCENTS.good : s >= 60 ? ACCENTS.mod : s >= 40 ? ACCENTS.warn : ACCENTS.bad);

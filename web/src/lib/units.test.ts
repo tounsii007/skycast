@@ -16,6 +16,7 @@ import {
   clockMinutes,
   minutesOfDayInZone,
   compass,
+  compassRose,
   dewPoint,
   aqiBand,
   uvBand,
@@ -324,5 +325,36 @@ describe("compass rose per language", () => {
     // Any other language keeps the English abbreviation it had.
     expect(compass(270, "de")).toBe("W");
     expect(compass(270, "es")).toBe("W");
+  });
+});
+
+describe("compass — native roses where the English letters mislead", () => {
+  it("keeps English letters by default and O for the French west point", () => {
+    expect(compass(180)).toBe("S");
+    expect(compass(270, "fr")).toBe("O");
+    expect(compass(225, "fr-FR")).toBe("SO");
+  });
+  it("writes S for north and J for south in Czech, Slovak and Slovene", () => {
+    for (const lang of ["cs", "sk", "sl"]) {
+      expect(compass(0, lang)).toBe("S");
+      expect(compass(180, lang)).toBe("J");
+      expect(compass(90, lang)).toBe("V");
+      expect(compass(270, lang)).toBe("Z");
+      expect(compass(22.5, lang)).toBe("SSV");
+      expect(compass(202.5, lang)).toBe("JJZ");
+    }
+  });
+  it("writes I for the east point in Croatian", () => {
+    expect(compass(0, "hr")).toBe("S");
+    expect(compass(90, "hr")).toBe("I");
+    expect(compass(135, "hr")).toBe("JI");
+    expect(compass(315, "hr")).toBe("SZ");
+  });
+  it("has sixteen distinct points in every rose", () => {
+    for (const lang of [undefined, "fr", "cs", "hr"]) {
+      const rose = compassRose(lang);
+      expect(rose).toHaveLength(16);
+      expect(new Set(rose).size).toBe(16);
+    }
   });
 });

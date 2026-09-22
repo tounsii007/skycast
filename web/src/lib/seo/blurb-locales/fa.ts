@@ -3527,7 +3527,7 @@ const d: BlurbDict = {
   "Schilthorn car-free heights": "ارتفاعات بدون خودروی شیلتهورن",
   "Sunny Valais balcony": "بالکن آفتابی واله",
   "Four Valleys terrace": "تراس فور ولیز",
-  "Piste de l'Ours run": "پیست پیست د لور",
+  "Piste de l'Ours run": "پیست د لور",
   "Thermal spa skiing": "اسکی در آبگرم و اسپا",
   "Caumasee alpine village": "دهکده کوهستانی کائوماسه",
   "Val d'Anniviers peaks": "قله‌های وال دانیویه",

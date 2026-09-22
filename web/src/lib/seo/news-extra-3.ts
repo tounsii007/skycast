@@ -37,7 +37,7 @@ export const NEWS_EXTRA_3_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.pollen.explainBody": "Pollenmengden er antallet pollenkorn i en kubikkmeter luft og samler sesongens viktigste utløsere – gress, bjørk, or, burot og mer. Selv en moderat mengde kan gi nysing, kløende øyne og rennende nese hos folk med høysnue, og nivåene topper seg som regel på varme, tørre og vindfulle formiddager. Regn vasker lufta ren en kort stund, så sjekk rangeringen før du planlegger tid ute, og hold vinduene lukket når mengden er høy.",
   },
   is: {
-    "news.pollen.metaTitle": "Frjókorn í Þýskalandi – beinn ofnæmislisti",
+    "news.pollen.metaTitle": "Frjókorn í Þýskalandi – ofnæmislisti í rauntíma",
     "news.pollen.metaDesc": "Frjómagnið í Þýskalandi í brennidepli: hvar ofnæmisálagið er mest núna, í beinni og uppfært á klukkutíma fresti.",
     "news.pollen.label": "Frjókorn í Þýskalandi",
     "news.pollen.lead": "Mesta frjóálagið í Þýskalandi núna er í borginni {city}, með {value} frjókorn/m³. Hér er beinn frjólisti yfir {count} þýskar borgir, uppfærður á klukkutíma fresti.",
@@ -158,15 +158,15 @@ export const NEWS_EXTRA_3_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   lt: {
     "news.pollen.metaTitle": "Žiedadulkės Vokietijoje – tiesioginis alergijų reitingas",
-    "news.pollen.metaDesc": "Žiedadulkių kiekis visoje Vokietijoje po ranka: kur alergijų apkrova dabar didžiausia, tiesiogiai ir atnaujinama kas valandą.",
+    "news.pollen.metaDesc": "Stebime žiedadulkių kiekį visoje Vokietijoje: kur alergijų apkrova dabar didžiausia, tiesiogiai ir atnaujinama kas valandą.",
     "news.pollen.label": "Žiedadulkės Vokietijoje",
     "news.pollen.lead": "Didžiausia žiedadulkių apkrova Vokietijoje šiuo metu yra mieste {city} – {value} grūdelių/m³. Štai tiesioginis žiedadulkių reitingas {count} Vokietijos miestuose, atnaujinamas kas valandą.",
     "news.pollen.explainTitle": "Kaip skaityti žiedadulkių kiekį",
     "news.pollen.explainBody": "Žiedadulkių kiekis – tai žiedadulkių grūdelių skaičius kubiniame metre oro, apjungiantis pagrindinius sezono sukėlėjus – žoles, beržą, alksnį, kietį ir kitus. Net vidutinis kiekis alergiškiems žmonėms gali sukelti čiaudulį, akių niežėjimą ir slogą, o didžiausios vertės paprastai būna šiltais, sausais ir vėjuotais rytais. Lietus trumpam nuplauna orą, tad prieš planuodami laiką lauke pažiūrėkite reitingą, o esant dideliam kiekiui laikykite langus uždarus.",
   },
   lv: {
-    "news.pollen.metaTitle": "Putekšņi Vācijā – tiešais alerģiju reitings",
-    "news.pollen.metaDesc": "Putekšņu daudzums visā Vācijā uzraudzībā: kur alerģiju slodze pašlaik ir vislielākā, tiešraidē un ik stundu atjaunināts.",
+    "news.pollen.metaTitle": "Putekšņi Vācijā – alerģiju reitings tiešraidē",
+    "news.pollen.metaDesc": "Putekšņu daudzums visā Vācijā uzraudzībā: kur alerģiju slodze pašlaik ir vislielākā, tiešraidē un ar atjauninājumiem ik stundu.",
     "news.pollen.label": "Putekšņi Vācijā",
     "news.pollen.lead": "Vislielākā putekšņu slodze Vācijā pašlaik ir pilsētā {city} – {value} graudi/m³. Šeit ir tiešais putekšņu reitings {count} Vācijas pilsētās, atjaunināts ik stundu.",
     "news.pollen.explainTitle": "Kā lasīt putekšņu daudzumu",

@@ -28,7 +28,7 @@ export const CONDITIONS: Record<string, Record<string, string>> = {
   'hr': {'clear': 'Vedro', 'partly': 'Djelomično oblačno', 'cloudy': 'Oblačno', 'fog': 'Magla', 'drizzle': 'Rosulja', 'rain': 'Kiša', 'snow': 'Snijeg', 'thunder': 'Grmljavina'},
   'sl': {'clear': 'Jasno', 'partly': 'Delno oblačno', 'cloudy': 'Oblačno', 'fog': 'Megla', 'drizzle': 'Rosenje', 'rain': 'Dež', 'snow': 'Sneg', 'thunder': 'Nevihta'},
   'lt': {'clear': 'Giedra', 'partly': 'Mažai debesuota', 'cloudy': 'Debesuota', 'fog': 'Rūkas', 'drizzle': 'Dulksna', 'rain': 'Lietus', 'snow': 'Sniegas', 'thunder': 'Perkūnija'},
-  'lv': {'clear': 'Skaidrs', 'partly': 'Daļēji mākoņains', 'cloudy': 'Mākoņains', 'fog': 'Migla', 'drizzle': 'Smidzināšana', 'rain': 'Lietus', 'snow': 'Sniegs', 'thunder': 'Pērkona negaiss'},
+  'lv': {'clear': 'Skaidrs', 'partly': 'Daļēji mākoņains', 'cloudy': 'Mākoņains', 'fog': 'Migla', 'drizzle': 'Smidzeklis', 'rain': 'Lietus', 'snow': 'Sniegs', 'thunder': 'Pērkona negaiss'},
   'et': {'clear': 'Selge', 'partly': 'Vahelduv pilvisus', 'cloudy': 'Pilvine', 'fog': 'Udu', 'drizzle': 'Uduvihm', 'rain': 'Vihm', 'snow': 'Lumi', 'thunder': 'Äike'},
   'ca': {'clear': 'Serè', 'partly': 'Parcialment ennuvolat', 'cloudy': 'Ennuvolat', 'fog': 'Boira', 'drizzle': 'Plugim', 'rain': 'Pluja', 'snow': 'Neu', 'thunder': 'Tempesta'},
   'is': {'clear': 'Heiðskírt', 'partly': 'Skýjað með köflum', 'cloudy': 'Skýjað', 'fog': 'Þoka', 'drizzle': 'Súld', 'rain': 'Rigning', 'snow': 'Snjór', 'thunder': 'Þrumuveður'},
@@ -63,7 +63,7 @@ export const UV_LABELS: Record<string, string[]> = {
   'lv': ['Zems', 'Mērens', 'Augsts', 'Ļoti augsts', 'Ekstremāls'],
   'et': ['Madal', 'Mõõdukas', 'Kõrge', 'Väga kõrge', 'Äärmuslik'],
   'ca': ['Baix', 'Moderat', 'Alt', 'Molt alt', 'Extrem'],
-  'is': ['Lágur', 'Í meðallagi', 'Hár', 'Mjög hár', 'Öfgakenndur'],
+  'is': ['Lágur', 'Í meðallagi', 'Hár', 'Mjög hár', 'Afar hár'],
   'tr': ['Düşük', 'Orta', 'Yüksek', 'Çok yüksek', 'Aşırı'],
   'ar': ['منخفض', 'متوسط', 'مرتفع', 'مرتفع جدًا', 'شديد'],
   'fa': ['کم', 'متوسط', 'زیاد', 'خیلی زیاد', 'بسیار شدید'],
@@ -97,7 +97,7 @@ export const AQI_LABELS: Record<string, string[]> = {
   'ca': ['Bona', 'Moderada', 'Insalubre (sens.)', 'Insalubre', 'Molt insalubre', 'Perillosa'],
   'is': ['Góð', 'Hófleg', 'Óholl (viðkv.)', 'Óholl', 'Mjög óholl', 'Hættuleg'],
   'tr': ['İyi', 'Orta', 'Sağlıksız (hass.)', 'Sağlıksız', 'Çok sağlıksız', 'Tehlikeli'],
-  'ar': ['جيدة', 'متوسطة', 'غير صحية (حسّاس)', 'غير صحية', 'غير صحية جدًا', 'خطيرة'],
+  'ar': ['جيدة', 'متوسطة', 'غير صحية (للفئات الحساسة)', 'غير صحية', 'غير صحية جدًا', 'خطيرة'],
   'fa': ['خوب', 'متوسط', 'ناسالم (حساس)', 'ناسالم', 'بسیار ناسالم', 'خطرناک'],
 };
 

@@ -287,7 +287,7 @@ export const NEWS_EXTRA_LOCALES: Partial<Record<PageLang, Record<string, string>
   },
   lv: {
     "news.cold.metaTitle": "Atdzišana Eiropā – temperatūra tiešraidē",
-    "news.cold.metaDesc": "Sekojam pašreizējam aukstumam visā Eiropā: aukstākās pilsētas tieši tagad, tiešraidē un ik stundu atjaunināts.",
+    "news.cold.metaDesc": "Sekojam pašreizējam aukstumam visā Eiropā: aukstākās pilsētas tieši tagad, tiešraidē un ar atjauninājumiem ik stundu.",
     "news.cold.label": "Atdzišana Eiropā",
     "news.cold.lead": "Aukstākā lielpilsēta Eiropā šobrīd ir {city} ar {value} °C. Šeit ir tiešraides aukstuma reitings, kas aptver {count} Eiropas pilsētas un tiek atjaunināts ik stundu.",
     "news.dist.title": "Sadalījums tiešraidē",

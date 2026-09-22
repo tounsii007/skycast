@@ -149,7 +149,7 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
     "page.floodRiskTitle": "Plūdu risks",
     "page.floodRiskDesc": "Upes plūdu risks jebkurai vietai pasaulē: pašreizējais caurplūdums, novirze no normas, tendence, GloFAS ansambļa izkliede un sezonas plūdu risks – modeļa prognoze, nevis oficiāls brīdinājums.",
     "page.floodRiskLocalCta": "Skatiet plūdu risku savā atrašanās vietā",
-    "page.riverWeatherTitle": "Upes laikapstākļi",
+    "page.riverWeatherTitle": "Upju laikapstākļi",
     "page.riverWeatherDesc": "Upes apstākļi jebkurai vietai pasaulē: pašreizējais caurplūdums, plūsma salīdzinājumā ar sezonas normu, tendence, GloFAS ansambļa prognoze un mēneša plūsmas modelis.",
     "page.riverWeatherLocalCta": "Skatiet upi sev tuvumā"
   },

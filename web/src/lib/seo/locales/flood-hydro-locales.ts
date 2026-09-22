@@ -5,7 +5,7 @@ import type { PageLang } from "../i18n-seo";
 export const FLOOD_HYDRO_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
   ar: {
     "common.floodRisk": "خطر الفيضان",
-    "common.riverWeather": "طقس النهر",
+    "common.riverWeather": "حالة النهر",
     "hydro.disclaimerTitle": "إرشاد نموذجي — ليس تحذيرًا رسميًا من الفيضان",
     "hydro.driverSection": "ما الذي يغذّي النهر",
     "hydro.driverNote": "سياق الأرصاد للأسبوع المقبل من التوقعات المحلية — الظروف التي تغذّي النهر أو تصرّفه.",
@@ -83,7 +83,7 @@ export const FLOOD_HYDRO_LOCALES: Partial<Record<PageLang, Record<string, string
     "river.metaTitle": "طقس نهر {city} — التصريف وتوقعات الجريان",
     "river.metaDesc": "أحوال النهر في {city}، {country}: التصريف الحالي، الجريان مقابل المعدل الموسمي، اتجاه 7/30/90 يومًا، توقع مجموعة GloFAS ونمط الجريان الشهري — يُحدَّث يوميًا.",
     "river.h1": "طقس النهر في {city}، {country}",
-    "river.breadcrumb": "طقس النهر",
+    "river.breadcrumb": "حالة النهر",
     "river.riskSection": "حالة الجريان",
     "river.summary": "جريان {risk} — {context}",
     "river.faqQ1": "كيف هي أحوال النهر في {city} اليوم؟",
@@ -1643,7 +1643,7 @@ export const FLOOD_HYDRO_LOCALES: Partial<Record<PageLang, Record<string, string
   },
   lv: {
     "common.floodRisk": "Plūdu risks",
-    "common.riverWeather": "Upes laikapstākļi",
+    "common.riverWeather": "Upju laikapstākļi",
     "hydro.disclaimerTitle": "Modeļa norādes – nav oficiāls plūdu brīdinājums",
     "hydro.driverSection": "Kas ietekmē upi",
     "hydro.driverNote": "Meteoroloģiskais konteksts nākamajai nedēļai no vietējās prognozes – apstākļi, kas baro vai iztukšo upi.",
@@ -1721,7 +1721,7 @@ export const FLOOD_HYDRO_LOCALES: Partial<Record<PageLang, Record<string, string
     "river.metaTitle": "{city}: upes laikapstākļi – caurplūdums un plūsmas prognoze",
     "river.metaDesc": "Upes apstākļi vietai {city}, {country}: pašreizējais caurplūdums, plūsma pret sezonas normu, 7/30/90 dienu tendence, GloFAS ansambļa prognoze un mēneša plūsmas modelis – atjaunināts katru dienu.",
     "river.h1": "Upes laikapstākļi – {city}, {country}",
-    "river.breadcrumb": "Upes laikapstākļi",
+    "river.breadcrumb": "Upju laikapstākļi",
     "river.riskSection": "Plūsmas statuss",
     "river.summary": "{risk} plūsma – {context}",
     "river.faqQ1": "Kādi ir upes apstākļi šodien pilsētā {city}?",

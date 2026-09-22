@@ -148,7 +148,7 @@ describe("city exonyms localize per language", () => {
     expect(localizedCity("Dubai", "ja")).toBe("ドバイ");
     expect(localizedCity("London", "zh")).toBe("伦敦");
     expect(localizedCity("Cairo", "ko")).toBe("카이로");
-    expect(localizedCity("Moscow", "vi")).toBe("Mạc Tư Khoa");
+    expect(localizedCity("Moscow", "vi")).toBe("Moskva");
     expect(localizedCity("Berlin", "ja")).toBe("ベルリン");
     // A non-curated city is returned unchanged in CJK too.
     expect(localizedCity("Kirchhain", "ja")).toBe("Kirchhain");

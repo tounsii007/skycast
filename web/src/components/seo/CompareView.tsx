@@ -108,7 +108,7 @@ const SUGGEST_LABELS: Record<string, { country: string }> = {
   is: { country: "Fleiri borgir – {country}" },
   tr: { country: "{country} şehirleri" },
   ar: { country: "مزيد من المدن — {country}" },
-  fa: { country: "شهرهای بیشتر — {country}" },
+  fa: { country: "شهرهای دیگر در {country}" },
   ja: { country: "{country}の他の都市" },
   zh: { country: "{country}的更多城市" },
   ko: { country: "{country}의 다른 도시" },

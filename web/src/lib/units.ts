@@ -302,13 +302,43 @@ const COMPASS_FR = [
   "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO",
 ];
 
+/** Czech, Slovak and Slovene are listed for a harder reason than French: in all three S is the
+ *  NORTH point (sever), J the south (jih / juh / jug), V the east (východ / vzhod) and Z the
+ *  west (západ / zahod). The English rose does not merely look foreign there — "vítr od S"
+ *  reads as a north wind when the data mean south. ČHMÚ, SHMÚ and ARSO all write these
+ *  letters. Found by the native reviewers of all three languages independently (22.09.2026). */
+const COMPASS_SJVZ = [
+  "S", "SSV", "SV", "VSV", "V", "VJV", "JV", "JJV",
+  "J", "JJZ", "JZ", "ZJZ", "Z", "ZSZ", "SZ", "SSZ",
+];
+
+/** Croatian: sjever / istok / jug / zapad — the same S-is-north trap, with I for the east
+ *  point (DHMZ writes SI, JI, JZ, SZ). */
+const COMPASS_HR = [
+  "S", "SSI", "SI", "ISI", "I", "IJI", "JI", "JJI",
+  "J", "JJZ", "JZ", "ZJZ", "Z", "ZSZ", "SZ", "SSZ",
+];
+
+const COMPASS_BY_LANG: Record<string, readonly string[]> = {
+  fr: COMPASS_FR,
+  cs: COMPASS_SJVZ,
+  sk: COMPASS_SJVZ,
+  sl: COMPASS_SJVZ,
+  hr: COMPASS_HR,
+};
+
+/** The sixteen-point rose for a language (English letters where no native rose is listed). */
+export function compassRose(lang?: string): readonly string[] {
+  // Callers hand in whatever they have: a bare code ("fr") or a BCP-47 tag ("fr-FR").
+  return COMPASS_BY_LANG[lang?.slice(0, 2) ?? ""] ?? COMPASS;
+}
+
 export function compass(deg: number, lang?: string): string {
   // The modulo is normalised before indexing: JS `%` keeps the sign of the dividend, so a
   // bearing of -90 rounds to -4 and COMPASS[-4] is undefined, not "W". Bearings from the
   // marine and aviation feeds render straight into a label, so that reads as "undefined".
   const i = ((Math.round(deg / 22.5) % 16) + 16) % 16;
-  // Callers hand in whatever they have: a bare code ("fr") or a BCP-47 tag ("fr-FR").
-  return (lang?.slice(0, 2) === "fr" ? COMPASS_FR : COMPASS)[i];
+  return compassRose(lang)[i];
 }
 
 // Magnus-formula dew point (°C) from temperature (°C) and relative humidity (%).

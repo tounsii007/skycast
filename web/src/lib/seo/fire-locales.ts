@@ -1369,7 +1369,7 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.metaTitle": "Thời tiết cháy rừng {city} — Điểm nguy cơ cháy rừng & dự báo",
     "fire.metaDesc": "Thời tiết nguy cơ cháy rừng cho {city}, {country}: điểm nguy cơ cháy 0–100 từ nắng nóng, độ ẩm, gió và độ khô, kèm dự báo 7 ngày. Là tham chiếu từ mô hình, không phải cảnh báo chính thức.",
     "fire.h1": "Thời tiết cháy rừng cho {city}, {country}",
-    "fire.breadcrumb": "Thời tiết cháy rừng",
+    "fire.breadcrumb": "Nguy cơ cháy rừng",
     "fire.hubMetaTitle": "Thời tiết cháy rừng — Điểm nguy cơ cháy rừng, thành phần & dự báo",
     "fire.hubMetaDesc": "Thời tiết nguy cơ cháy rừng cho bất kỳ nơi nào trên thế giới: điểm nguy cơ cháy 0–100 từ nắng nóng, độ ẩm, gió và số ngày kể từ khi mưa, kèm dự báo 7 ngày. Là tham chiếu từ mô hình, không phải cảnh báo chính thức.",
     "fire.hubH1": "Thời tiết cháy rừng trên toàn cầu",

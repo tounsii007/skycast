@@ -793,7 +793,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
     "records.summary": `هم‌اکنون در سراسر {country}، {hot} با {hotT} °C گرم‌ترین شهر و {cold} با {coldT} °C سردترین است — اختلافی {spread} °C در میان {n} شهر.`,
     "records.ex.hottest": `گرم‌ترین`,
     "records.ex.coldest": `سردترین`,
-    "records.ex.windiest": `بادخیزترین`,
+    "records.ex.windiest": `پربادترین`,
     "records.ex.wettest": `بارانی‌ترین`,
     "records.byTemp": `شهرها بر پایهٔ دما`,
     "records.allTime": `رکوردهای تاریخی به تفکیک شهر`,

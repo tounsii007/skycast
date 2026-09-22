@@ -2467,7 +2467,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "bdBase": "Nền tuyết",
     "bdCold": "Đủ lạnh",
     "bdFresh": "Tuyết mới",
-    "conditions": "Điều kiện",
+    "conditions": "Thời tiết",
     "crumb": "Trượt tuyết · {name}",
     "crumbHome": "Trang chủ",
     "dayNightTemp": "Nhiệt độ ngày / đêm",

@@ -1560,7 +1560,7 @@ const Map<String, Map<String, String>> floodStrings = {
     "hydro.source": "Upes caurplūdumu simulē Copernicus Emergency Management Service GloFAS modelis, ko nodrošina caur Open-Meteo. Tā ir modeļa norāde, kas tiek atjaunināta katru dienu – nevis oficiāla plūdu prognoze.",
     "hydro.unavailable": "Reāllaika upes caurplūduma dati uz brīdi nav pieejami. Lūdzu, atsvaidziniet pēc mirkļa.",
     "common.floodRisk": "Plūdu risks",
-    "common.riverWeather": "Upes laikapstākļi",
+    "common.riverWeather": "Upju laikapstākļi",
   },
   "et": {
     "hydro.risk.0": "Madal",
@@ -1885,7 +1885,7 @@ const Map<String, Map<String, String>> floodStrings = {
     "hydro.source": "يُحاكى التصريف النهري بنموذج GloFAS التابع لـ Copernicus Emergency Management Service، ويُقدَّم عبر Open-Meteo. وهو إرشاد نموذجي يُحدَّث يوميًا — وليس توقعًا رسميًا للفيضان.",
     "hydro.unavailable": "بيانات التصريف النهري المباشرة غير متوفرة مؤقتًا. يُرجى إعادة التحميل بعد لحظات.",
     "common.floodRisk": "خطر الفيضان",
-    "common.riverWeather": "طقس النهر",
+    "common.riverWeather": "حالة النهر",
   },
   "fa": {
     "hydro.risk.0": "کم",

@@ -323,7 +323,7 @@ void main() {
     test('Arabic labels at representative points', () {
       expect(localizedAqiBand(25, 'ar'), 'جيدة');
       expect(localizedAqiBand(75, 'ar'), 'متوسطة');
-      expect(localizedAqiBand(125, 'ar'), 'غير صحية (حسّاس)');
+      expect(localizedAqiBand(125, 'ar'), 'غير صحية (للفئات الحساسة)');
       expect(localizedAqiBand(175, 'ar'), 'غير صحية');
       expect(localizedAqiBand(250, 'ar'), 'غير صحية جدًا');
       expect(localizedAqiBand(400, 'ar'), 'خطيرة');

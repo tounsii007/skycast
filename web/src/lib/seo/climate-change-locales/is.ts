@@ -72,7 +72,7 @@ export const is: ClimateChangeDict = {
     seasonTitle: "Hvaða árstíð hlýnar mest",
     faq: [
       { q: "Verður {city} heitari fyrir 2050?", a: "Já. Fyrir 2031–2050 er spáð að ársmeðalhiti í borginni {city} hækki um það bil {delta} °C miðað við grunnviðmiðið 1991–2020 (líkanabil {low} til {high} °C), byggt á loftslagssafni {models} líkana – {category} hlýnun." },
-      { q: "Hversu marga fleiri heita daga fær {city}?", a: "Spáð er að {city} sjái um það bil {hotDelta} heita daga (yfir 30 °C) á ári fyrir 2031–2050, úr um það bil {hotBase} í {hotFut} á ári. Hitabeltisnætur (yfir 20 °C) breytast um um það bil {tropDelta} á ári." },
+      { q: "Hversu marga fleiri heita daga fær {city}?", a: "Spáð er að {city} sjái um það bil {hotDelta} heita daga (yfir 30 °C) á ári fyrir 2031–2050, úr um það bil {hotBase} í {hotFut} á ári. Hitabeltisnætur (yfir 20 °C) breytast um u.þ.b. {tropDelta} á ári." },
       { q: "Verður blautara eða þurrara í borginni {city}?", a: "Spáð er að ársúrkoma í borginni {city} breytist um það bil {precipPct} fyrir 2031–2050 (úr um {precipBase} mm í {precipFut} mm á ári). Árstíðajafnvægið breytist jafnvel þar sem ársheildin hreyfist varla." },
       { q: "Hversu áreiðanlegar eru þessar spár?", a: "Þær koma frá {models} óháðum háupplausnar loftslagslíkönum. Hver vísir er reiknaður fyrir hvert líkan og breytingarnar meðaltalar, svo skekkjur einstakra líkana núllast út; líkanabilið á hverri mynd sýnir óvissuna sem eftir stendur. Spár lýsa líklegu loftslagi um miðja öldina, ekki veðurspá fyrir tiltekið ár." },
     ],
@@ -121,14 +121,14 @@ export const is: ClimateChangeDict = {
     agreeBody: "Yfir {models} líkönin nær breytingin á heitum dögum fyrir borgina {city} frá {low} til {high} á ári, með safnmeðaltal upp á {hotDelta}. Súlan sýnir þá dreifingu.",
     faq: [
       { q: "Hversu marga heita daga fær {city} fyrir 2050?", a: "Spáð er að {city} nái um það bil {hotFut} heitum dögum á ári (yfir 30 °C) fyrir 2031–2050, upp frá {hotBase} í grunnviðmiðinu 1991–2020 – breyting upp á {hotDelta} á ári (líkanabil {low} til {high})." },
-      { q: "Verða nætur heitari í borginni {city}?", a: "Já. Spáð er að hitabeltisnætur (haldast yfir 20 °C) breytist um um það bil {tropDelta} á ári, úr {tropBase} í {tropFut} – heitar nætur gefa líkamanum minni tíma til að jafna sig í hitabylgjum." },
-      { q: "Eykst kæli- og loftkælingarþörf í borginni {city}?", a: "Spáð er að kælidaggráður – mælikvarði á loftkælingarþörf – breytist um um það bil {cddPct} fyrir 2031–2050, á meðan hitunarþörf minnkar ({hddPct} hitunardaggráður)." },
-      { q: "Verður líka minna kalt í borginni {city}?", a: "Já – frostnætur breytast um um það bil {frostDelta} á ári og ísdagar (haldast undir 0 °C) um {iceDelta}, þannig að veturnir mildast um leið og sumrin harðna." },
+      { q: "Verða nætur heitari í borginni {city}?", a: "Já. Spáð er að hitabeltisnætur (haldast yfir 20 °C) breytist um u.þ.b. {tropDelta} á ári, úr {tropBase} í {tropFut} – heitar nætur gefa líkamanum minni tíma til að jafna sig í hitabylgjum." },
+      { q: "Eykst kæli- og loftkælingarþörf í borginni {city}?", a: "Spáð er að kælidaggráður – mælikvarði á loftkælingarþörf – breytist um u.þ.b. {cddPct} fyrir 2031–2050, á meðan hitunarþörf minnkar ({hddPct} hitunardaggráður)." },
+      { q: "Verður líka minna kalt í borginni {city}?", a: "Já – frostnætur breytast um u.þ.b. {frostDelta} á ári og ísdagar (haldast undir 0 °C) um {iceDelta}, þannig að veturnir mildast um leið og sumrin harðna." },
     ],
   },
   rainfall: {
     h1: "Verður blautara eða þurrara í borginni {city}?",
-    lead: "Fyrir 2031–2050 er spáð að veðurfarið í borginni {city}, {country} verði {direction}: ársúrkoma breytist um um það bil {annPct} ({base} → {fut} mm/ári), á meðan stórrigningardagar breytast um {heavyDelta} á ári. Árstíðajafnvægið breytist jafnvel þar sem ársheildin hreyfist varla. Byggt á safni {models} líkana.",
+    lead: "Fyrir 2031–2050 er spáð að veðurfarið í borginni {city}, {country} verði {direction}: ársúrkoma breytist um u.þ.b. {annPct} ({base} → {fut} mm/ári), á meðan stórrigningardagar breytast um {heavyDelta} á ári. Árstíðajafnvægið breytist jafnvel þar sem ársheildin hreyfist varla. Byggt á safni {models} líkana.",
     context: ["Hvenær ársins rigningin fellur skiptir ekki minna máli en hversu mikil hún er: {seasonList}. Blautasti dagur ársins breytist um {rxDelta} mm, svo svipuð ársúrkoma getur komið í færri en harðari skúrum.", "Árstíðaskiptingin fyrir borgina {city} er {seasonList} – og þar sem blautasti dagur ársins breytist um {rxDelta} mm hreyfist ákefðin óháð heildarmagninu.", "Heildarmagn og úrhelli hreyfast hér óháð hvort öðru: árstalan fer úr um {base} mm í {fut} mm, en dagar með 20 mm eða meira breytast um {heavyDelta} á ári. Óbreytt heildarmagn getur samt falið blautari toppdag.", "{models} líkönin ramma ársbreytinguna inn á milli {low} og {high} mm, svo stefnan vegur þyngra en nákvæma talan. Dagar með mikilli rigningu í borginni {city} breytast um {heavyDelta} á ári og blautasti dagur ársins um {rxDelta} mm.",
       "Dagar með 20 mm eða meira breytast um {heavyDelta} á ári í borginni {city}, á meðan ársheildin færist um {annPct}. Þessar tvær tölur geta bent í gagnstæðar áttir, og oftast er það sú síðari sem skiptir minna máli.",
       "Í borginni {city} verður {direction}: um {base} mm á ári í dag á móti {fut} mm um miðja öldina. Ársheildin segir ekkert um hvort úrkoman dreifist yfir heila árstíð eða fellur á einni viku.",
@@ -144,8 +144,8 @@ export const is: ClimateChangeDict = {
     totalVsIntensityNote: "{city} fer úr um {base} mm af rigningu á ári í {fut} mm, á meðan blautasti staki dagurinn breytist um {rxDelta} mm. Dæmigert ár núna og um miðja öld, borið saman:",
     wetter: "blautara", drier: "þurrara", aboutSame: "svipað blautt í heildina",
     faq: [
-      { q: "Verður blautara eða þurrara í borginni {city} fyrir 2050?", a: "Spáð er að veðurfarið í borginni {city} verði {direction} – ársúrkoma breytist um um það bil {annPct} fyrir 2031–2050, úr um það bil {base} mm í {fut} mm á ári (líkanabil {low} til {high} mm)." },
-      { q: "Eykst mikil rigning í borginni {city}?", a: "Spáð er að stórrigningardagar (20 mm eða meira) breytist um um það bil {heavyDelta} á ári, og blautasti staki dagur ársins um {rxDelta} mm – hlýrra andrúmsloft heldur meiri raka, svo úrhelli hefur tilhneigingu til að magnast jafnvel þar sem ársheildir standa í stað." },
+      { q: "Verður blautara eða þurrara í borginni {city} fyrir 2050?", a: "Spáð er að veðurfarið í borginni {city} verði {direction} – ársúrkoma breytist um u.þ.b. {annPct} fyrir 2031–2050, úr um það bil {base} mm í {fut} mm á ári (líkanabil {low} til {high} mm)." },
+      { q: "Eykst mikil rigning í borginni {city}?", a: "Spáð er að stórrigningardagar (20 mm eða meira) breytist um u.þ.b. {heavyDelta} á ári, og blautasti staki dagur ársins um {rxDelta} mm – hlýrra andrúmsloft heldur meiri raka, svo úrhelli hefur tilhneigingu til að magnast jafnvel þar sem ársheildir standa í stað." },
       { q: "Hvernig breytist úrkoma eftir árstíð í borginni {city}?", a: "{seasonList} – spáð breyting á heildarúrkomu hverrar árstíðar fyrir 2031–2050." },
       { q: "Þýðir minni rigning þurrkaáhættu?", a: "Lægri heildir ásamt meiri hita auka uppgufun og áhættu á þurrkaköflum; fleiri stórrigningardagar auka áhættu á skyndiflóðum. Bæði geta aukist samtímis þegar úrkoman þjappast í færri og ákafari atburði – þess vegna skipta árstíða- og ákafamælikvarðar jafn miklu máli og ársheildin." },
     ],
