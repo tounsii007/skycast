@@ -37,8 +37,7 @@ export default async function LocalizedSkiHubPage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: skiHubLd(seed) }} />
-      <CollectionHubLive vertical="ski" lang={lang} prefix={`/${lang}`} entries={hubEntries("ski", lang)} />
-      <SkiHubView lang={seed} resorts={skiResortSeeds()} />
+      <SkiHubView lang={seed} resorts={skiResortSeeds()} live={<CollectionHubLive vertical="ski" lang={lang} prefix={`/${lang}`} entries={hubEntries("ski", lang)} />} />
     </>
   );
 }

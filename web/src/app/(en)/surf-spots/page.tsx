@@ -12,8 +12,7 @@ export function generateMetadata(): Metadata {
 export default async function SurfSpotsHubPage() {
   return (
     <>
-      <CollectionHubLive vertical="surf" lang={"en"} prefix={""} entries={hubEntries("surf", "en")} />
-      <SurfSpotsHubView lang="en" />
+      <SurfSpotsHubView lang="en" live={<CollectionHubLive vertical="surf" lang={"en"} prefix={""} entries={hubEntries("surf", "en")} />} />
     </>
   );
 }

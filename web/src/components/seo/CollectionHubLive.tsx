@@ -112,7 +112,9 @@ export async function CollectionHubLive({
   const headingId = `hub-live-${vertical}`;
   return (
     <section className="rounded-3xl glass p-5" aria-labelledby={headingId}>
-      <h2 id={headingId} className="text-sm font-semibold text-ink">{ps(lang, "common.worldwide")}</h2>
+      {/* Nicht "Weltweit": der Zaehlsatz darunter beginnt selbst mit "Weltweit: 2.405 Straende …"
+          — die Ueberschrift nennt, was die Chips zeigen (die Werte von jetzt). */}
+      <h2 id={headingId} className="text-sm font-semibold text-ink">{ps(lang, "common.bestWeatherNow")}</h2>
       {live.prose && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{live.prose}</p>}
       <ul className="mt-3 flex flex-wrap gap-2">
         {picked.map((e, i) => (

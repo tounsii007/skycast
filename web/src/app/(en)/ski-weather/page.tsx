@@ -14,8 +14,7 @@ export default async function SkiHubPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: skiHubLd("en") }} />
-      <CollectionHubLive vertical="ski" lang={"en"} prefix={""} entries={hubEntries("ski", "en")} />
-      <SkiHubView lang="en" resorts={skiResortSeeds()} />
+      <SkiHubView lang="en" resorts={skiResortSeeds()} live={<CollectionHubLive vertical="ski" lang={"en"} prefix={""} entries={hubEntries("ski", "en")} />} />
     </>
   );
 }

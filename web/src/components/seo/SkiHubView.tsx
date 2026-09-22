@@ -6,6 +6,7 @@
 // and RESORT names to the visitor's APP language — so a German user on /ski sees German without
 // a redirect. The server page passes lightweight English-name seeds + emits the JSON-LD, so the
 // 187 KB travel-data + the locations dataset never reach the client bundle.
+import type { ReactNode } from "react";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Mountain, Search } from "lucide-react";
@@ -44,7 +45,7 @@ export interface ResortSeed {
   lon: number;
 }
 
-export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSeed[] }) {
+export function SkiHubView({ lang, resorts, live }: { lang: string; resorts: ResortSeed[]; live?: ReactNode }) {
   const { code, tag, t: tApp } = useLocale();
   // SSR + first paint use the route language (deterministic, crawlable); after mount reflect
   // the app locale — gated on `mounted` so there is no hydration mismatch.
@@ -159,6 +160,7 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
           ausdrücklich „stellvertretend für die Profi-Seiten"). Client-seitig, weil das
           Ergebnis am Besucher hängt und nicht an der URL — siehe HubNearby. */}
       <HubNearby kind="ski" lang={loc} title={t("ski.nearby")} prefix={prefix} />
+      {live}
 
       <AdBanner />
       <AdMobileBanner />
@@ -198,7 +200,9 @@ export function SkiHubView({ lang, resorts }: { lang: string; resorts: ResortSee
       {/* ── Filter: search box + A–Z country jump bar ─────────────────────── */}
       <div className="space-y-3">
         <div className="relative">
-          <Search className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
+          {/* z-10: das Eingabefeld dahinter ist Glas (eigener Stapelkontext) und uebermalte die
+              Lupe — dasselbe wie auf dem Event-Hub (v1.26.1), gesehen 22.09.2026. */}
+          <Search className="pointer-events-none absolute start-4 top-1/2 z-10 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
           <input
             suppressHydrationWarning
             value={query}

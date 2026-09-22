@@ -33,8 +33,7 @@ export default async function LocalizedSurfSpotsHubPage({ params }: Props) {
   if (!isSeoLang(lang)) notFound();
   return (
     <>
-      <CollectionHubLive vertical="surf" lang={lang} prefix={`/${lang}`} entries={hubEntries("surf", lang)} />
-      <SurfSpotsHubView lang={lang as PageLang} />
+      <SurfSpotsHubView lang={lang as PageLang} live={<CollectionHubLive vertical="surf" lang={lang} prefix={`/${lang}`} entries={hubEntries("surf", lang)} />} />
     </>
   );
 }

@@ -39,8 +39,7 @@ export default async function LocalizedBeachHubPage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: beachHubLd(seed) }} />
-      <CollectionHubLive vertical="beach" lang={lang} prefix={`/${lang}`} entries={hubEntries("beach", lang)} />
-      <BeachHubView lang={seed} places={beachSeeds()} />
+      <BeachHubView lang={seed} places={beachSeeds()} live={<CollectionHubLive vertical="beach" lang={lang} prefix={`/${lang}`} entries={hubEntries("beach", lang)} />} />
     </>
   );
 }

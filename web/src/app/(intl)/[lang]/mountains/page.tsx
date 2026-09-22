@@ -48,8 +48,7 @@ export default async function LocalizedMountainsHubPage({ params }: Props) {
   if (!isSeoLang(lang)) notFound();
   return (
     <>
-      <CollectionHubLive vertical="mountain" lang={lang} prefix={`/${lang}`} entries={hubEntries("mountain", lang)} />
-      <MountainsHub lang={lang} />
+      <MountainsHub lang={lang} live={<CollectionHubLive vertical="mountain" lang={lang} prefix={`/${lang}`} entries={hubEntries("mountain", lang)} />} />
     </>
   );
 }

@@ -1,8 +1,8 @@
 // Hub for the per-summit vertical: /mountains and its /<lang>/ twins. Server component.
 // Lists the curated peaks — national highpoints, the highest summits, and by-continent groups —
 // each linking to its /mountains/<slug> page. All copy localised via ps("…","summit.*").
+import type { ReactNode } from "react";
 import Link from "next/link";
-import { Mountain as MountainIcon } from "lucide-react";
 import { countryName } from "@/lib/seo/place-format";
 import { localizedCountry } from "@/lib/place-i18n";
 import { trailLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
@@ -15,7 +15,6 @@ import { PeakChipList } from "@/components/seo/PeakChipList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
-import { ACCENTS } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
 import { nationalPeaks, highestMountains, mountainsByContinentGroups } from "@/lib/seo/mountains";
 import { regionHubLinks } from "@/lib/seo/mountains-region";
@@ -34,16 +33,15 @@ const CONTINENT_KEY: Record<string, string> = {
 function SectionHead({ title, note }: { title: string; note?: string }) {
   return (
     <>
-      <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
-        <MountainIcon className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />
-        {title}
-      </h2>
+      {/* Ohne Symbol vor der Ueberschrift, wie jede Karte auf Uebersicht und Wetterseite; das
+          Berg-Symbol steht einmal im Seitenkopf (22.09.2026). */}
+      <h2 className="text-sm font-semibold text-ink">{title}</h2>
       {note && <p className="mb-3 mt-0.5 text-[12px] text-ink-dim">{note}</p>}
     </>
   );
 }
 
-export function MountainsHub({ lang }: { lang: PageLang }) {
+export function MountainsHub({ lang, live }: { lang: PageLang; live?: ReactNode }) {
   const bcp = BCP47[lang];
   const prefix = lang === "en" ? "" : `/${lang}`;
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `summit.${k}`, vars);
@@ -85,6 +83,7 @@ export function MountainsHub({ lang }: { lang: PageLang }) {
           aber kein Weg zu den Gipfeln in der Naehe (Befund vom 31.08.2026). Client-seitig,
           weil das Ergebnis am Besucher haengt und nicht an der URL — siehe HubNearby. */}
       <HubNearby kind="summit" lang={lang} title={p("nearby")} prefix={prefix} />
+      {live}
 
       {/* Explore by region — continent + country sub-hubs (internal links + discoverability) */}
       {(() => {

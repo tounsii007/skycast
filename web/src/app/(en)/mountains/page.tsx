@@ -27,8 +27,7 @@ export function generateMetadata(): Metadata {
 export default async function MountainsHubPage() {
   return (
     <>
-      <CollectionHubLive vertical="mountain" lang={"en"} prefix={""} entries={hubEntries("mountain", "en")} />
-      <MountainsHub lang="en" />
+      <MountainsHub lang="en" live={<CollectionHubLive vertical="mountain" lang={"en"} prefix={""} entries={hubEntries("mountain", "en")} />} />
     </>
   );
 }

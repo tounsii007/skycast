@@ -14,8 +14,7 @@ export default async function BeachHubPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: beachHubLd("en") }} />
-      <CollectionHubLive vertical="beach" lang={"en"} prefix={""} entries={hubEntries("beach", "en")} />
-      <BeachHubView lang="en" places={beachSeeds()} />
+      <BeachHubView lang="en" places={beachSeeds()} live={<CollectionHubLive vertical="beach" lang={"en"} prefix={""} entries={hubEntries("beach", "en")} />} />
     </>
   );
 }

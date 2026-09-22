@@ -245,7 +245,7 @@ export function CountriesExplorer({ countries, temps, lang, ssr }: { countries: 
       </header>
 
       <div className="relative">
-        <Search className="absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
+        <Search className="absolute start-3.5 top-1/2 z-10 size-4 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
         <input suppressHydrationWarning
           value={query}
           onChange={(e) => { setQuery(e.target.value); if (e.target.value) setLetter(null); }}

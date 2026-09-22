@@ -2,6 +2,7 @@
 // the English root and every /<lang>/ twin. Server component, ISR. Localized through ps(); an
 // untranslated language falls back to English copy and canonicalises onto the English hub (gate =
 // hasSurfSpotLocale), mirroring the summit / beach hubs.
+import type { ReactNode } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SurfWaveHero } from "@/components/seo/SurfWaveHero";
@@ -39,7 +40,7 @@ export function surfSpotsHubMetadata(lang: PageLang): Metadata {
   };
 }
 
-export function SurfSpotsHubView({ lang }: { lang: PageLang }) {
+export function SurfSpotsHubView({ lang, live }: { lang: PageLang; live?: ReactNode }) {
   const prefix = lang === "en" ? "" : `/${lang}`;
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, k, vars);
   const rtl = isRtlLang(lang);
@@ -75,6 +76,7 @@ export function SurfSpotsHubView({ lang }: { lang: PageLang }) {
       <section className="rounded-3xl glass p-5">
         <p className="text-[13px] leading-relaxed text-ink-dim">{p("surfspot.hubIntro")}</p>
       </section>
+      {live}
 
       {/* Ad zone 1 — viewport-exclusive pair right after the intro, so phone and
           tablet/desktop get the ad in the SAME position (previously the desktop banner
