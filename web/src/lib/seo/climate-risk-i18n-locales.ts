@@ -794,7 +794,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     "h1": "Προφίλ κλιματικού κινδύνου — {city}, {country}",
     "metaTitle": "{city}: Κλιματικός κίνδυνος έως το 2050 — Καύσωνας, ξηρασία & βροχόπτωση",
     "metaDesc": "Πώς προβλέπεται να αλλάξει το κλίμα της πόλης {city} ({country}) έως το 2050: τάσεις καύσωνα και τροπικών νυχτών, κίνδυνος ξηρασίας και έντονης βροχόπτωσης, ζήτηση ψύξης και θέρμανσης, βλαστική περίοδος και εδαφική υγρασία — από υποκλιμακωμένα κλιματικά μοντέλα CMIP6.",
-    "summaryLead": "Έως το 2050, το κλίμα της πόλης {city} ({country}) προβλέπεται να θερμανθεί κατά περίπου {warming} °C στον ετήσιο μέσο όρο, συγκρίνοντας μια περίοδο αναφοράς {b1}–{b2} με μια προβολή {f1}–{f2} από {model}.",
+    "summaryLead": "Έως το 2050, το κλίμα της πόλης {city} ({country}) προβλέπεται να θερμανθεί κατά περίπου {warming} °C στον ετήσιο μέσο όρο, με βάση τη σύγκριση μιας περιόδου αναφοράς {b1}–{b2} με μια προβολή {f1}–{f2} από {model}.",
     "summaryShifts": " Οι σαφέστερες μεταβολές: {movers}.",
     "heroEyebrow": "Προβλεπόμενη θέρμανση έως το {year}",
     "heroSub": "ετήσιος μέσος όρος, {b1}–{b2} → {f1}–{f2}",
@@ -803,7 +803,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     "stripesAria": "Ετήσια μέση θερμοκρασία για την πόλη {city}, {y1} έως {y2}, από ψυχρό μπλε σε θερμό κόκκινο",
     "hazardsChip": "αυξανόμενοι κίνδυνοι",
     "easingChip": "σε ύφεση",
-    "groupHeat": "Καύσωνας & άνεση",
+    "groupHeat": "Ζέστη & άνεση",
     "groupWater": "Νερό & ξηρασία",
     "groupFrost": "Παγετός & βλαστική περίοδος",
     "metrics": {
@@ -828,7 +828,7 @@ export const CR_L10N: Record<string, CrStrings> = {
         "sub": "συνολική βροχόπτωση"
       },
       "drought": {
-        "label": "Μεγαλύτερη περίοδος ξηρασίας",
+        "label": "Μεγαλύτερη ξηρή περίοδος",
         "sub": "συνεχόμενες ημέρες < 1 mm"
       },
       "heavyRain": {
@@ -849,10 +849,10 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "soilMoisture": {
         "label": "Υγρασία επιφανειακού εδάφους",
-        "sub": "ογκομετρικός μέσος 0–10 cm"
+        "sub": "μέση ογκομετρική τιμή 0–10 cm"
       },
       "veryHot": {
-        "label": "Ημέρες ακραίου καύσωνα",
+        "label": "Ημέρες ακραίας ζέστης",
         "sub": "ημερήσιο μέγιστο ≥ 35 °C"
       },
       "humidHeat": {
@@ -919,14 +919,14 @@ export const CR_L10N: Record<string, CrStrings> = {
     "fromLabel": "από {v}",
     "agreeLabel": "{n} από {m} μοντέλα συμφωνούν ως προς την κατεύθυνση",
     "howTitle": "Πώς υπολογίζονται αυτά τα μεγέθη",
-    "howBody": "Για την πόλη {city} αντλούνται δύο περίοδοι 30 ετών από τα υποκλιμακωμένα κλιματικά μοντέλα CMIP6 του Open-Meteo ({models}), σε ανάλυση περίπου 20 km: μια περίοδος αναφοράς {b1}–{b2} και μια προβολή {f1}–{f2}. Κάθε δείκτης υπολογίζεται ανά έτος και εξάγεται ο μέσος όρος του για την περίοδό του{consensus} — οι μετρήσεις ημερών κατωφλίου ακολουθούν τους καθιερωμένους ορισμούς ETCCDI (μια «θερμή ημέρα» είναι ημερήσιο μέγιστο 30 °C ή περισσότερο· μια «τροπική νύχτα» ημερήσιο ελάχιστο 20 °C ή περισσότερο), ενώ η ζήτηση ψύξης / θέρμανσης χρησιμοποιεί βαθμοημέρες με βάση τους 18 °C. Μια κλιματική προβολή είναι ένα εύλογο σενάριο, όχι μια πρόγνωση: εκλάβετε την κατεύθυνση και τη σχετική ένταση κάθε μεταβολής ως το σήμα, όχι την ακριβή τιμή.",
-    "howConsensus": ", και έπειτα εξάγεται ο μέσος όρος στα μοντέλα ως συναίνεση",
+    "howBody": "Για την πόλη {city} αντλούνται δύο περίοδοι 30 ετών από τα υποκλιμακωμένα κλιματικά μοντέλα CMIP6 του Open-Meteo ({models}), σε ανάλυση περίπου 20 km: μια περίοδος αναφοράς {b1}–{b2} και μια προβολή {f1}–{f2}. Κάθε δείκτης υπολογίζεται ανά έτος και εξάγεται ο μέσος όρος του για την περίοδό του{consensus} — οι μετρήσεις ημερών κατωφλίου ακολουθούν τους καθιερωμένους ορισμούς ETCCDI (μια «θερμή ημέρα» είναι ημερήσιο μέγιστο 30 °C ή περισσότερο· μια «τροπική νύχτα» ημερήσιο ελάχιστο 20 °C ή περισσότερο), ενώ η ζήτηση ψύξης / θέρμανσης χρησιμοποιεί βαθμοημέρες με βάση τους 18 °C. Μια κλιματική προβολή είναι ένα εύλογο σενάριο, όχι μια πρόγνωση: σημασία έχουν η κατεύθυνση και η σχετική ένταση κάθε μεταβολής, όχι η ακριβής τιμή.",
+    "howConsensus": ", και έπειτα υπολογίζεται ο μέσος όρος όλων των μοντέλων (συναίνεση)",
     "moreTitle": "Περισσότερα για την πόλη {city}",
     "linkForecast": "Πρόγνωση καιρού",
     "linkClimate": "Κλιματικοί μέσοι όροι",
     "linkBestTime": "Καλύτερη εποχή για επίσκεψη",
     "footer": "Δείκτες κλιματικής αλλαγής από υποκλιμακωμένα μοντέλα CMIP6 · Δεδομένα: κλιματικό API του Open-Meteo.",
-    "fallbackLead": "Η κλιματική προβολή για το 2050 για την πόλη {city} προετοιμάζεται — στο μεταξύ, εξερευνήστε τη ζωντανή πρόγνωση και τους μακροχρόνιους κλιματικούς μέσους όρους.",
+    "fallbackLead": "Η κλιματική προβολή της πόλης {city} για το 2050 προετοιμάζεται — στο μεταξύ, εξερευνήστε τη ζωντανή πρόγνωση και τους μακροχρόνιους κλιματικούς μέσους όρους.",
     "modelSingle": "το κλιματικό μοντέλο {model}",
     "modelMulti": "μια συναίνεση CMIP6 {n} μοντέλων",
     "faqWarmQ": "Πόσο θα θερμανθεί η πόλη {city} έως το 2050;",
@@ -938,7 +938,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     "faqCoolQ": "Πώς μεταβάλλεται η ζήτηση ενέργειας για ψύξη στην πόλη {city};",
     "faqCoolA": "Οι βαθμοημέρες ψύξης (μια προσέγγιση της ζήτησης για κλιματισμό) μεταβάλλονται από περίπου {base} σε {fut} — {word} — ενώ η ζήτηση θέρμανσης μειώνεται.",
     "faqSrcQ": "Από πού προέρχονται αυτά τα δεδομένα κλιματικού κινδύνου;",
-    "faqSrcA": "Συγκρίνει δύο περιόδους 30 ετών από το υποκλιμακωμένο κλιματικό API CMIP6 του Open-Meteo ({model}, ανάλυση ~20 km): μια περίοδο αναφοράς {b1}–{b2} και μια προβολή {f1}–{f2}. Οι δείκτες ακολουθούν τους καθιερωμένους ορισμούς ημερών κατωφλίου ETCCDI και βαθμοημερών WMO."
+    "faqSrcA": "Η μέθοδος συγκρίνει δύο περιόδους 30 ετών από το υποκλιμακωμένο κλιματικό API CMIP6 του Open-Meteo ({model}, ανάλυση ~20 km): μια περίοδο αναφοράς {b1}–{b2} και μια προβολή {f1}–{f2}. Οι δείκτες ακολουθούν τους καθιερωμένους ορισμούς ημερών κατωφλίου ETCCDI και βαθμοημερών WMO."
   },
   "es": {
     "crumb": "Riesgo climático",
@@ -2635,10 +2635,10 @@ export const CR_L10N: Record<string, CrStrings> = {
     "fromLabel": "{v}에서",
     "agreeLabel": "{m}개 모델 중 {n}개가 변화 방향에 일치",
     "howTitle": "이 수치는 어떻게 산출되는가",
-    "howBody": "{city}에 대해 Open-Meteo의 다운스케일링된 CMIP6 기후 모델({models})에서 약 20 km 해상도로 두 개의 30년 기간을 가져옵니다. {b1}–{b2} 기준 기간과 {f1}–{f2} 전망입니다. 각 지표는 연도별로 계산한 뒤 해당 기간에 걸쳐 평균합니다{consensus}: 임계값 일수 집계는 표준 ETCCDI 정의를 따릅니다(‘폭염일'은 일 최고기온이 30 °C 이상인 날, ‘열대야'는 일 최저기온이 20 °C 이상인 밤). 냉방·난방 수요는 18 °C 기준의 도일을 사용합니다. 기후 전망은 예보가 아니라 개연성 있는 시나리오입니다. 정확한 수치보다는 각 변화의 방향과 상대적 강도를 신호로 해석하시기 바랍니다.",
-    "howConsensus": ", 이후 여러 모델에 걸쳐 평균하여 합의값을 산출",
+    "howBody": "{city}에 대해 Open-Meteo의 다운스케일링된 CMIP6 기후 모델({models})에서 약 20 km 해상도로 두 개의 30년 기간을 가져옵니다. {b1}–{b2} 기준 기간과 {f1}–{f2} 전망입니다. 각 지표는 연도별로 계산한 뒤 해당 기간에 걸쳐 평균합니다{consensus}. 임계값 일수 집계는 표준 ETCCDI 정의를 따릅니다(‘폭염일'은 일 최고기온이 30 °C 이상인 날, ‘열대야'는 일 최저기온이 20 °C 이상인 밤). 냉방·난방 수요는 18 °C 기준의 도일을 사용합니다. 기후 전망은 예보가 아니라 개연성 있는 시나리오입니다. 정확한 수치보다는 각 변화의 방향과 상대적 강도를 신호로 해석하시기 바랍니다.",
+    "howConsensus": ". 이어서 여러 모델의 값을 다시 평균해 합의값을 산출합니다",
     "moreTitle": "{city} 관련 정보 더 보기",
-    "linkForecast": "일기 예보",
+    "linkForecast": "날씨 예보",
     "linkClimate": "기후 평년값",
     "linkBestTime": "가기 좋은 시기",
     "footer": "다운스케일링된 CMIP6 모델 기반 기후변화 지표 · 데이터: Open-Meteo 기후 API.",
@@ -2648,9 +2648,9 @@ export const CR_L10N: Record<string, CrStrings> = {
     "faqWarmQ": "{city}에서는 2050년까지 얼마나 더워질까요?",
     "faqWarmA": "다운스케일링된 CMIP6 전망에 따르면 {city}의 연평균 온난화는 {b1}–{b2} 기준 기간과 {f1}–{f2} 기간 사이에 약 {warming} °C로 추정됩니다({model} 기반).",
     "faqHeatQ": "{city}의 폭염일이 더 늘어날까요?",
-    "faqHeatA": "폭염일(일 최고기온 30 °C 이상)은 기준 기간의 연간 약 {base}일에서 21세기 중반까지 {fut}일로 늘어날 것으로 전망됩니다. {word}.",
+    "faqHeatA": "폭염일(일 최고기온 30 °C 이상)은 기준 기간의 연간 약 {base}일에서 21세기 중반까지 {fut}일로 변할 것으로 전망됩니다({word}).",
     "faqTropQ": "{city}에서 열대야가 늘고 있나요?",
-    "faqTropA": "열대야(기온이 20 °C 이상으로 유지되는 밤)는 연간 약 {base}일에서 {fut}일로 변화합니다({word})이는 수면, 건강, 야간 냉방에 중요합니다.",
+    "faqTropA": "열대야(기온이 20 °C 이상으로 유지되는 밤)는 연간 약 {base}일에서 {fut}일로 변화합니다({word}). 이는 수면과 건강, 야간 냉방에 영향을 줍니다.",
     "faqCoolQ": "{city}의 냉방 에너지 수요는 어떻게 변하나요?",
     "faqCoolA": "냉방 도일(에어컨 수요의 대용 지표)은 약 {base}에서 {fut} 수준으로 변화하며({word}), 난방 수요는 감소합니다.",
     "faqSrcQ": "이 기후 리스크 데이터는 어디에서 오나요?",
@@ -3595,14 +3595,14 @@ export const CR_L10N: Record<string, CrStrings> = {
   "ro": {
     "crumb": "Risc climatic",
     "hubTitle": "Profiluri de risc climatic până în 2050",
-    "hubLead": "Un profil climatic prospectiv pentru orice oraș din lume: cum se preconizează că se vor modifica până la mijlocul secolului canicula, nopțile tropicale, seceta, ploile abundente, înghețul, necesarul de răcire și de încălzire, perioada de vegetație și umiditatea solului — pe baza modelelor climatice CMIP6 regionalizate. Alegeți un oraș pentru a-i vedea profilul de risc.",
+    "hubLead": "Un profil climatic prospectiv pentru orice oraș din lume: cum se preconizează că se vor modifica până la mijlocul secolului canicula, nopțile tropicale, seceta, ploile abundente, înghețul, necesarul de răcire și de încălzire, perioada de vegetație și umiditatea solului — pe baza modelelor climatice CMIP6 regionalizate. Alege un oraș pentru a-i vedea profilul de risc.",
     "hubCities": "Orașe mari",
     "hubMetaTitle": "Profiluri de risc climatic — Cum se schimbă clima oricărui oraș până în 2050",
     "hubMetaDesc": "Riscul schimbărilor climatice, oraș cu oraș: canicula, nopțile tropicale, seceta, ploile abundente, necesarul de răcire și de încălzire, perioada de vegetație și umiditatea solului preconizate până în 2050 — pe baza modelelor climatice CMIP6 regionalizate.",
     "h1": "Profil de risc climatic — {city}, {country}",
     "metaTitle": "Risc climatic {city} până în 2050 — Caniculă, secetă și precipitații",
     "metaDesc": "Cum se preconizează că se va schimba clima orașului {city}, {country} până în 2050: tendințe privind canicula și nopțile tropicale, riscul de secetă și de ploi abundente, necesarul de răcire și de încălzire, perioada de vegetație și umiditatea solului — pe baza modelelor climatice CMIP6 regionalizate.",
-    "summaryLead": "Până în 2050, clima orașului {city}, {country} se preconizează că se va încălzi cu circa {warming} °C în media anuală, comparând o perioadă de referință {b1}–{b2} cu o proiecție {f1}–{f2} din {model}.",
+    "summaryLead": "Până în 2050, clima orașului {city}, {country} se preconizează că se va încălzi cu circa {warming} °C în media anuală, comparând o perioadă de referință {b1}–{b2} cu o proiecție {f1}–{f2}, după {model}.",
     "summaryShifts": " Cele mai clare schimbări: {movers}.",
     "heroEyebrow": "Încălzire preconizată până în {year}",
     "heroSub": "media anuală, {b1}–{b2} → {f1}–{f2}",
@@ -3727,18 +3727,18 @@ export const CR_L10N: Record<string, CrStrings> = {
     "fromLabel": "de la {v}",
     "agreeLabel": "{n} din {m} modele sunt de acord asupra direcției",
     "howTitle": "Cum sunt calculate aceste valori",
-    "howBody": "Pentru {city} sunt extrase două ferestre de 30 de ani din modelele climatice CMIP6 regionalizate ale Open-Meteo ({models}), la o rezoluție de circa 20 km: o perioadă de referință {b1}–{b2} și o proiecție {f1}–{f2}. Fiecare indicator este calculat pentru fiecare an și mediat pe fereastra sa{consensus} — numărătorile zilelor-prag urmează definițiile standard ETCCDI (o „zi caniculară” este o maximă zilnică de 30 °C sau mai mult, o „noapte tropicală” o minimă zilnică de 20 °C sau mai mult), iar necesarul de răcire / încălzire folosește grade-zile raportate la o bază de 18 °C. O proiecție climatică este un scenariu plauzibil, nu o prognoză: interpretați direcția și intensitatea relativă a fiecărei schimbări ca semnal, nu cifra exactă.",
+    "howBody": "Pentru {city} sunt extrase două perioade de 30 de ani din modelele climatice CMIP6 regionalizate ale Open-Meteo ({models}), la o rezoluție de circa 20 km: o perioadă de referință {b1}–{b2} și o proiecție {f1}–{f2}. Fiecare indicator este calculat pentru fiecare an și mediat pe perioada sa{consensus} — numărul zilelor-prag urmează definițiile standard ETCCDI (o „zi caniculară” este o maximă zilnică de 30 °C sau mai mult, o „noapte tropicală” o minimă zilnică de 20 °C sau mai mult), iar necesarul de răcire / încălzire folosește grade-zile raportate la o bază de 18 °C. O proiecție climatică este un scenariu plauzibil, nu o prognoză: interpretează direcția și intensitatea relativă a fiecărei schimbări ca semnal, nu cifra exactă.",
     "howConsensus": ", apoi mediat între modele pentru a obține un consens",
     "moreTitle": "Mai multe despre {city}",
     "linkForecast": "Prognoza meteo",
     "linkClimate": "Medii climatice",
     "linkBestTime": "Cea mai bună perioadă pentru vizită",
     "footer": "Indicatori ai schimbărilor climatice din modele CMIP6 regionalizate · Date: API-ul climatic Open-Meteo.",
-    "fallbackLead": "Proiecția climatică pentru anul 2050 pentru {city} este în pregătire — între timp, explorați prognoza în timp real și mediile climatice pe termen lung.",
+    "fallbackLead": "Proiecția climatică a orașului {city} pentru anul 2050 este în pregătire — între timp, explorează prognoza în timp real și mediile climatice pe termen lung.",
     "modelSingle": "modelul climatic {model}",
     "modelMulti": "un consens CMIP6 din {n} modele",
     "faqWarmQ": "Cu cât se va încălzi {city} până în 2050?",
-    "faqWarmA": "Proiecțiile CMIP6 regionalizate estimează încălzirea în media anuală a orașului {city} la circa {warming} °C între perioada de referință {b1}–{b2} și perioada {f1}–{f2}, din {model}.",
+    "faqWarmA": "Proiecțiile CMIP6 regionalizate estimează încălzirea în media anuală a orașului {city} la circa {warming} °C între perioada de referință {b1}–{b2} și perioada {f1}–{f2}, după {model}.",
     "faqHeatQ": "Va avea {city} mai multe zile caniculare?",
     "faqHeatA": "Zilele caniculare (maximă zilnică de 30 °C sau mai mult) se preconizează că vor crește de la circa {base} pe an în perioada de referință la {fut} până la mijlocul secolului — {word}.",
     "faqTropQ": "Cresc nopțile tropicale în {city}?",
@@ -3746,7 +3746,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     "faqCoolQ": "Cum se schimbă necesarul de energie pentru răcire în {city}?",
     "faqCoolA": "Grade-zilele de răcire (o aproximare a necesarului de aer condiționat) trec de la circa {base} la {fut} — {word} — în timp ce necesarul de încălzire scade.",
     "faqSrcQ": "De unde provin aceste date privind riscul climatic?",
-    "faqSrcA": "Compară două ferestre de 30 de ani din API-ul climatic CMIP6 regionalizat al Open-Meteo ({model}, rezoluție ~20 km): o perioadă de referință {b1}–{b2} și o proiecție {f1}–{f2}. Indicatorii urmează definițiile standard ETCCDI pentru zilele-prag și WMO pentru grade-zile."
+    "faqSrcA": "Compară două perioade de 30 de ani din API-ul climatic CMIP6 regionalizat al Open-Meteo ({model}, rezoluție ~20 km): o perioadă de referință {b1}–{b2} și o proiecție {f1}–{f2}. Indicatorii urmează definițiile standard ETCCDI pentru zilele-prag și WMO pentru grade-zile."
   },
   "ru": {
     "crumb": "Климатические риски",
@@ -4573,7 +4573,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "drought": {
         "label": "Найдовший бездощовий період",
-        "sub": "поспіль дні < 1 mm"
+        "sub": "дні поспіль < 1 mm"
       },
       "heavyRain": {
         "label": "Дні із сильними опадами",
@@ -4612,46 +4612,46 @@ export const CR_L10N: Record<string, CrStrings> = {
         "sub": "спекотно, сухо й вітряно"
       },
       "snow": {
-        "label": "Річний рівень снігу",
+        "label": "Річна кількість снігу",
         "sub": "загалом снігу"
       }
     },
     "trend": {
       "very-strong-increase": {
         "phrase": "дуже стрімко зростає",
-        "word": "дуже стрімко зростають"
+        "word": "дуже стрімко вгору"
       },
       "strong-increase": {
         "phrase": "стрімко зростає",
-        "word": "стрімко зростають"
+        "word": "стрімко вгору"
       },
       "increase": {
         "phrase": "зростає",
-        "word": "зростають"
+        "word": "вгору"
       },
       "slight-increase": {
         "phrase": "трохи зростає",
-        "word": "трохи зростають"
+        "word": "трохи вгору"
       },
       "stable": {
         "phrase": "майже без змін",
-        "word": "стабільні"
+        "word": "без змін"
       },
       "slight-decrease": {
         "phrase": "трохи спадає",
-        "word": "трохи спадають"
+        "word": "трохи вниз"
       },
       "decrease": {
         "phrase": "спадає",
-        "word": "спадають"
+        "word": "вниз"
       },
       "strong-decrease": {
         "phrase": "стрімко спадає",
-        "word": "стрімко спадають"
+        "word": "стрімко вниз"
       },
       "very-strong-decrease": {
         "phrase": "дуже стрімко спадає",
-        "word": "дуже стрімко спадають"
+        "word": "дуже стрімко вниз"
       }
     },
     "senseAdverse": "Зростання загрози",
@@ -4660,8 +4660,8 @@ export const CR_L10N: Record<string, CrStrings> = {
     "fromLabel": "з {v}",
     "agreeLabel": "{n} з {m} моделей узгоджуються щодо напрямку",
     "howTitle": "Як розраховуються ці показники",
-    "howBody": "Для міста {city} беруться два 30-річні періоди з масштабованих кліматичних моделей CMIP6 від Open-Meteo ({models}) з роздільною здатністю близько 20 км: базовий період {b1}–{b2} і проєкція {f1}–{f2}. Кожен показник обчислюється за рік і усереднюється за своїм періодом{consensus} — підрахунки порогових днів відповідають усталеним визначенням ETCCDI («спекотний день» — це добовий максимум 30 °C або вище, «тропічна ніч» — добовий мінімум 20 °C або вище), а потреба в охолодженні / опаленні використовує градусо-дні відносно базового значення 18 °C. Кліматична проєкція — це вірогідний сценарій, а не прогноз: розглядайте напрямок і відносну силу кожної зміни як сигнал, а не точне число.",
-    "howConsensus": ", а потім усереднюється по моделях до консенсусу",
+    "howBody": "Для міста {city} беруться два 30-річні періоди з масштабованих кліматичних моделей CMIP6 від Open-Meteo ({models}) з роздільною здатністю близько 20 км: базовий період {b1}–{b2} і проєкція {f1}–{f2}. Кожен показник обчислюється за рік і усереднюється за своїм періодом{consensus} — підрахунки порогових днів відповідають усталеним визначенням ETCCDI («спекотний день» — це добовий максимум 30 °C або вище, «тропічна ніч» — добовий мінімум 20 °C або вище), а потреба в охолодженні / опаленні використовує градусо-дні відносно базового значення 18 °C. Кліматична проєкція — це правдоподібний сценарій, а не прогноз: розглядайте напрямок і відносну силу кожної зміни як сигнал, а не точне число.",
+    "howConsensus": ", а потім усереднюється за всіма моделями",
     "moreTitle": "Більше про місто {city}",
     "linkForecast": "Прогноз погоди",
     "linkClimate": "Кліматичні норми",
@@ -4673,11 +4673,11 @@ export const CR_L10N: Record<string, CrStrings> = {
     "faqWarmQ": "Наскільки потеплішає {city} до 2050 року?",
     "faqWarmA": "Масштабовані проєкції CMIP6 оцінюють середньорічне потепління міста {city} приблизно в {warming} °C між базовим періодом {b1}–{b2} і періодом {f1}–{f2}, за {model}.",
     "faqHeatQ": "Чи побільшає в місті {city} спекотних днів?",
-    "faqHeatA": "Спекотні дні (добовий максимум 30 °C або вище) прогнозовано зростуть приблизно з {base} на рік у базовому періоді до {fut} до середини століття — {word}.",
+    "faqHeatA": "Кількість спекотних днів (добовий максимум 30 °C або вище), за прогнозом, до середини століття зміниться приблизно з {base} на рік у базовому періоді до {fut} — {word}.",
     "faqTropQ": "Чи зростає кількість тропічних ночей у місті {city}?",
-    "faqTropA": "Тропічні ночі (коли температура тримається на рівні 20 °C або вище) зміщуються приблизно з {base} до {fut} на рік — {word} — а це важливо для сну, здоров'я та нічного охолодження.",
+    "faqTropA": "Кількість тропічних ночей (коли температура тримається на рівні 20 °C або вище) змінюється приблизно з {base} до {fut} на рік — {word} — а це важливо для сну, здоров'я та нічного охолодження.",
     "faqCoolQ": "Як зміниться потреба в енергії на охолодження в місті {city}?",
-    "faqCoolA": "Градусо-дні охолодження (наближена оцінка потреби в кондиціюванні) зростають приблизно з {base} до {fut} — {word} — тоді як потреба в опаленні спадає.",
+    "faqCoolA": "Сума градусо-днів охолодження (наближена оцінка потреби в кондиціюванні) змінюється приблизно з {base} до {fut} — {word} — тоді як потреба в опаленні спадає.",
     "faqSrcQ": "Звідки надходять ці дані про кліматичний ризик?",
     "faqSrcA": "Порівнюються два 30-річні періоди з масштабованого кліматичного API CMIP6 від Open-Meteo ({model}, роздільна здатність ~20 км): базовий період {b1}–{b2} і проєкція {f1}–{f2}. Індикатори відповідають усталеним визначенням порогових днів ETCCDI і градусо-днів ВМО.",
     "assessTitle": "Що це означає для міста {city}",
@@ -4975,7 +4975,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     "fromLabel": "自 {v}",
     "agreeLabel": "{m} 个模型中有 {n} 个在变化方向上一致",
     "howTitle": "这些数据是如何计算的",
-    "howBody": "为 {city} 从 Open-Meteo 的降尺度 CMIP6 气候模型（{models}）中提取两个 30 年窗口，分辨率约为 20 km：一个 {b1}–{b2} 年基准期和一个 {f1}–{f2} 年预估。每个指标按年计算，并在其窗口内取平均{consensus}——阈值日的计数遵循标准的 ETCCDI 定义（“高温日”指日最高气温达到 30 °C 或以上，“热带夜”指日最低气温达到 20 °C 或以上），制冷/采暖需求则采用以 18 °C 为基准的度日。气候预估是一种合理的情景，而非预报：应将每项变化的方向和相对强度视为信号，而非精确数值。",
+    "howBody": "为 {city} 从 Open-Meteo 的降尺度 CMIP6 气候模型（{models}）中提取两个 30 年时段，分辨率约为 20 km：一个 {b1}–{b2} 年基准期和一个 {f1}–{f2} 年预估。每个指标按年计算，并在各自时段内取平均{consensus}——阈值日的计数遵循标准的 ETCCDI 定义（“高温日”指日最高气温达到 30 °C 或以上，“热带夜”指日最低气温达到 20 °C 或以上），制冷/采暖需求则采用以 18 °C 为基准的度日。气候预估是一种合理的情景，而非预报：应将每项变化的方向和相对强度视为信号，而非精确数值。",
     "howConsensus": "，再对各模型取平均以得出共识值",
     "moreTitle": "更多关于{city}的内容",
     "linkForecast": "天气预报",
@@ -4986,14 +4986,14 @@ export const CR_L10N: Record<string, CrStrings> = {
     "modelSingle": "{model} 气候模型",
     "modelMulti": "由 {n} 个模型组成的 CMIP6 共识",
     "faqWarmQ": "到 2050 年{city}会升温多少？",
-    "faqWarmA": "降尺度 CMIP6 预估显示，{city}的年均升温在 {b1}–{b2} 年基准期与 {f1}–{f2} 年期间之间约为 {warming} °C，数据来自 {model}。",
+    "faqWarmA": "根据来自 {model} 的降尺度 CMIP6 预估，从 {b1}–{b2} 年基准期到 {f1}–{f2} 年期间，{city}的年均气温将升高约 {warming} °C。",
     "faqHeatQ": "{city}的高温日会增多吗？",
-    "faqHeatA": "高温日（日最高气温达到 30 °C 或以上）预计将从基准期每年约 {base} 天增加到本世纪中叶的 {fut} 天——{word}。",
+    "faqHeatA": "高温日（日最高气温达到 30 °C 或以上）预计将从基准期每年约 {base} 天变为本世纪中叶的 {fut} 天——{word}。",
     "faqTropQ": "{city}的热带夜在增多吗？",
     "faqTropA": "热带夜（气温保持在 20 °C 或以上）每年从约 {base} 天变为 {fut} 天——{word}——这对睡眠、健康和夜间降温都很重要。",
     "faqCoolQ": "{city}的制冷能源需求如何变化？",
     "faqCoolA": "制冷度日（空调需求的替代指标）从约 {base} 变为 {fut}——{word}——同时采暖需求下降。",
     "faqSrcQ": "这些气候风险数据来自哪里？",
-    "faqSrcA": "它比较了来自 Open-Meteo 降尺度 CMIP6 气候 API（{model}，分辨率约 20 km）的两个 30 年窗口：一个 {b1}–{b2} 年基准期和一个 {f1}–{f2} 年预估。各指标遵循标准的 ETCCDI 阈值日定义和 WMO 度日定义。"
+    "faqSrcA": "它比较了来自 Open-Meteo 降尺度 CMIP6 气候 API（{model}，分辨率约 20 km）的两个 30 年时段：一个 {b1}–{b2} 年基准期和一个 {f1}–{f2} 年预估。各指标遵循标准的 ETCCDI 阈值日定义和 WMO 度日定义。"
   },
 };

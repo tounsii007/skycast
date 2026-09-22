@@ -147,7 +147,7 @@ export const FARMING_SITE_FACT_DATA: Record<string, FarmingSiteFactDict> = {
     thermalTimeFast: "Розвиток іде майже в літньому темпі — за {days} днів прогнозу сума градусо-днів вище базової температури {base} становить {gdd}, тож проміжки між фазами короткі, і культура здатна пройти цілу фазу менш ніж за тиждень.",
     thermalTimeStalled: "Термічний час майже спинився: за {days} днів прогнозу сума градусо-днів вище базової температури {base} становить лише {gdd}. Теплолюбні культури не ростуть, а стоять, і те, що вже в землі, чекає.",
     rainInOneGo: "Тижневі опади випадають одним заходом. Найдощовіший день — {weekday}, на нього припадає {share} усієї суми, а кількість сухих днів навколо — {dry}. Тож питання не в кількості води, а в тому, чи вбереться вона, чи піде поверхневим стоком.",
-    rainEveryDay: "Дощ іде {wet} днів із {days}, і жоден із них не вирізняється. Листкова маса не просихає, і це насамперед проблема хвороб та прохідності техніки, а вже потім — води.",
+    rainEveryDay: "Дощ іде {wet} днів із {days}, без жодного сухого дня між ними. Листкова маса не просихає, і це насамперед проблема хвороб та прохідності техніки, а вже потім — води.",
   },
   ro: {
     soilWarmingDown: "Căldura sezonului coboară prin profilul solului: la 18 cm se măsoară acum cu {gap} mai mult decât la 54 cm, așa că patul germinativ se încălzește înaintea rezervei de dedesubt. Germinația urmează acest front, nu temperatura aerului.",
@@ -411,7 +411,7 @@ export const FARMING_SITE_FACT_DATA: Record<string, FarmingSiteFactDict> = {
     thermalTimeFast: "发育接近盛夏节奏——未来 {days} 天的预报期内，以 {base} 为基点的有效积温合计 {gdd} 生长度日，各生育阶段之间的间隔很短，一周之内就可能走完一个阶段。",
     thermalTimeStalled: "热量积累几乎停滞：{days} 天的预报期内，以 {base} 为基点的有效积温只有 {gdd} 度日。喜温作物只维持而不生长，已经下地的也只能等。",
     rainInOneGo: "本周的雨一次下完。雨量最大的一天是{weekday}，占全周总量的 {share}，前后另有 {dry} 天无雨——这就把问题变成了入渗与地表径流，而不是雨量多少。",
-    rainEveryDay: "{days} 天里有 {wet} 天下雨，其间没有一个明显的晴天。冠层持续潮湿，这在成为水分问题之前，早已是病害和田间通行的问题。",
+    rainEveryDay: "{days} 天里有 {wet} 天下雨，其间没有一个明显的无雨日。冠层持续潮湿，这在成为水分问题之前，早已是病害和田间通行的问题。",
   },
   ko: {
     soilWarmingDown: "여기서는 계절의 온기가 토양 속을 따라 아래로 내려가고 있습니다. 지금 18 cm가 54 cm보다 {gap} 더 따뜻해서, 파종층이 그 아래 심토보다 앞서 나갑니다. 발아는 기온이 아니라 아래로 내려가는 이 지온 전선을 따라갑니다.",

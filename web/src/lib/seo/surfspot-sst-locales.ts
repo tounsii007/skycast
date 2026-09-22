@@ -176,7 +176,7 @@ export const SURFSPOT_SST_LOCALES: Partial<Record<PageLang, Record<string, strin
     "surfspot.sst.heading": "월별 수온",
     "surfspot.sst.warmest": "가장 따뜻함",
     "surfspot.sst.coldest": "가장 차가움",
-    "surfspot.sst.note": "연중 평균 해수면 수온(3년 평년값): 계절별 웻슈트 선택 가이드.",
+    "surfspot.sst.note": "연중 평균 해수면 수온(3년 평년값): 계절별 웨트슈트 선택 가이드.",
   },
   vi: {
     "surfspot.sst.heading": "Nhiệt độ nước theo tháng",

@@ -108,7 +108,7 @@ export const SURFSPOT_CURRENT_LOCALES: Partial<Record<PageLang, Record<string, s
     "surfspot.current.heading": "Curent oceanic",
     "surfspot.current.speed": "Viteza curentului",
     "surfspot.current.direction": "Spre",
-    "surfspot.current.band.slack": "Static",
+    "surfspot.current.band.slack": "Neglijabil",
     "surfspot.current.band.weak": "Slab",
     "surfspot.current.band.moderate": "Moderat",
     "surfspot.current.band.strong": "Puternic",
@@ -262,7 +262,7 @@ export const SURFSPOT_CURRENT_LOCALES: Partial<Record<PageLang, Record<string, s
     "surfspot.current.band.weak": "Ασθενές",
     "surfspot.current.band.moderate": "Μέτριο",
     "surfspot.current.band.strong": "Ισχυρό",
-    "surfspot.current.note": "Το επιφανειακό ρεύμα στο σημείο του κύματος. Ένα ισχυρό ρεύμα σημαίνει παράσυρση και ρεύματα επαναφοράς — λάβε το υπόψη στην έξοδό σου με κωπηλασία και στο πού τοποθετείσαι στη σειρά.",
+    "surfspot.current.note": "Το επιφανειακό ρεύμα στο σημείο του κύματος. Ένα ισχυρό ρεύμα σημαίνει παράσυρση και ρεύματα επαναφοράς — λάβετέ το υπόψη όταν κάνετε κουπί προς τα έξω και όταν διαλέγετε θέση στη σειρά αναμονής.",
   },
   ja: {
     "surfspot.current.heading": "海流",

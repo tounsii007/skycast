@@ -23,7 +23,7 @@ const L: Record<string, CompareSuggestLabels> = {
   ru: { city: "Сравнить {city} с…", weather: "Сравнения погоды", holiday: "Сравнения для отпуска" },
   uk: { city: "Порівняти {city} з…", weather: "Порівняння погоди", holiday: "Порівняння для відпустки" },
   ro: { city: "Compară {city} cu…", weather: "Comparații meteo", holiday: "Comparații de vacanță" },
-  el: { city: "Σύγκριση {city} με…", weather: "Συγκρίσεις καιρού", holiday: "Συγκρίσεις διακοπών" },
+  el: { city: "Σύγκριση της πόλης {city} με…", weather: "Συγκρίσεις καιρού", holiday: "Συγκρίσεις διακοπών" },
   cs: { city: "Porovnat {city} s…", weather: "Srovnání počasí", holiday: "Srovnání dovolených" },
   sk: { city: "Porovnať mesto {city} s…", weather: "Porovnania počasia", holiday: "Porovnania dovoleniek" },
   hu: { city: "{city} összehasonlítása…", weather: "Időjárás-összehasonlítások", holiday: "Nyaralási összehasonlítások" },

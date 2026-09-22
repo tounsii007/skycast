@@ -91,11 +91,11 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "el": {
-    "lead": "Η προβολή κλιματικού κινδύνου είναι ένα προγνωστικό προφίλ για μια πόλη: αντί για τις τελευταίες δεκαετίες, δείχνει πώς προβλέπεται να μεταβληθεί το καθημερινό κλίμα έως το 2050. Συγκρίνει μια περίοδο αναφοράς 1991–2020 με μια προβολή 2021–2050 από ένα υποκλιμακωμένο κλιματικό μοντέλο CMIP6 και βαθμολογεί κάθε δείκτη — για ταξιδιώτες, υποψήφιους αγοραστές κατοικίας, κηπουρούς, τον ενεργειακό σχεδιασμό και τις συγκρίσεις πόλεων. Τρεις θεματικές:",
+    "lead": "Η προβολή κλιματικού κινδύνου είναι ένα προγνωστικό προφίλ για μια πόλη: αντί για τις τελευταίες δεκαετίες, δείχνει πώς προβλέπεται να μεταβληθεί το καθημερινό κλίμα έως το 2050. Συγκρίνει μια περίοδο αναφοράς 1991–2020 με μια προβολή 2021–2050 από ένα υποκλιμακωμένο κλιματικό μοντέλο CMIP6 και βαθμολογεί κάθε δείκτη — για ταξιδιώτες, υποψήφιους αγοραστές κατοικίας, κηπουρούς, τον ενεργειακό σχεδιασμό και τις συγκρίσεις πόλεων. Τρεις θεματικές ενότητες:",
     "groups": [
       {
         "label": "Ζέστη & άνεση",
-        "text": "Ημέρες καύσωνα, τροπικές νύχτες και ζήτηση ψύξης έναντι θέρμανσης — πόσο θερμότερα θα γίνει και πώς το εποχικό ενεργειακό ισοζύγιο μετατοπίζεται από τη θέρμανση προς την ψύξη."
+        "text": "Θερμές ημέρες, τροπικές νύχτες και ζήτηση ψύξης έναντι θέρμανσης — πόσο θερμότερα θα γίνει και πώς το εποχικό ενεργειακό ισοζύγιο μετατοπίζεται από τη θέρμανση προς την ψύξη."
       },
       {
         "label": "Νερό & ξηρασία",
@@ -278,7 +278,7 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "ko": {
-    "lead": "기후 리스크 보기는 도시의 미래 지향적 프로필입니다. 지난 수십 년이 아니라, 일상 기후가 2050년까지 어떻게 변할 것으로 전망되는지를 보여줍니다. 다운스케일링된 CMIP6 기후 모델을 바탕으로 1991~2020년 기준 기간과 2021~2050년 전망을 비교하고 각 지표에 등급을 매깁니다. 여행자, 주택 구매자, 정원 관리자, 에너지 계획, 도시 간 비교를 위해서입니다. 세 가지 주제:",
+    "lead": "기후 리스크 화면은 도시의 미래 지향적 프로필입니다. 지난 수십 년이 아니라, 일상 기후가 2050년까지 어떻게 변할 것으로 전망되는지를 보여줍니다. 다운스케일링된 CMIP6 기후 모델을 바탕으로 1991~2020년 기준 기간과 2021~2050년 전망을 비교하고 각 지표에 등급을 매깁니다. 여행자, 주택 구매자, 정원 관리자, 에너지 계획, 도시 간 비교를 위해서입니다. 세 가지 주제:",
     "groups": [
       {
         "label": "더위와 쾌적성",
@@ -397,15 +397,15 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "ro": {
-    "lead": "Vederea privind riscul climatic este un profil orientat spre viitor al unui oraș: în loc de ultimele decenii, arată cum se preconizează că se va schimba clima cotidiană până în 2050. Compară o perioadă de referință 1991–2020 cu o proiecție 2021–2050 dintr-un model climatic CMIP6 regionalizat și notează fiecare indicator — pentru călători, cumpărători de locuințe, grădinari, planificarea energetică și comparațiile între orașe. Trei teme:",
+    "lead": "Pagina de risc climatic este un profil orientat spre viitor al unui oraș: în loc de ultimele decenii, arată cum se preconizează că se va schimba clima cotidiană până în 2050. Compară o perioadă de referință 1991–2020 cu o proiecție 2021–2050 dintr-un model climatic CMIP6 regionalizat și notează fiecare indicator — pentru călători, cumpărători de locuințe, grădinari, planificarea energetică și comparațiile între orașe. Trei teme:",
     "groups": [
       {
         "label": "Căldură și confort",
-        "text": "Zile toride, nopți tropicale și necesarul de răcire față de cel de încălzire — cu cât se încălzește și cum se înclină bilanțul energetic sezonier de la încălzire spre răcire."
+        "text": "Zile caniculare, nopți tropicale și necesarul de răcire față de cel de încălzire — cu cât se încălzește și cum se înclină bilanțul energetic sezonier de la încălzire spre răcire."
       },
       {
         "label": "Apă și secetă",
-        "text": "Precipitațiile anuale, cea mai lungă perioadă secetoasă, zilele cu ploi torențiale și umiditatea solului de suprafață — oscilația între prea puțină și prea multă apă."
+        "text": "Precipitațiile anuale, cea mai lungă perioadă secetoasă, zilele cu ploi abundente și umiditatea solului de suprafață — oscilația între prea puțină și prea multă apă."
       },
       {
         "label": "Îngheț și sezon de vegetație",
@@ -537,11 +537,11 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     "groups": [
       {
         "label": "高温与舒适度",
-        "text": "炎热日、热带夜以及制冷相对于供暖的需求——气温将升高多少，以及季节性能源平衡如何从供暖倾向转为制冷。"
+        "text": "高温日、热带夜以及制冷相对于供暖的需求——气温将升高多少，以及季节性能源平衡如何从供暖倾向转为制冷。"
       },
       {
         "label": "水与干旱",
-        "text": "年降水量、最长连续干旱期、暴雨日与表层土壤湿度——在水量过少与过多之间的摆动。"
+        "text": "年降水量、最长连续干旱期、强降水日与表层土壤湿度——在水量过少与过多之间的摆动。"
       },
       {
         "label": "霜冻与生长季",
@@ -645,11 +645,11 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "el": [
     {
       "q": "Τι δείχνει το προφίλ κλιματικού κινδύνου;",
-      "a": "Συγκρίνει δύο τριακονταετή κλιματικά παράθυρα ενός τόπου — μια περίοδο αναφοράς 1991–2020 και μια προβολή 2021–2050 — και βαθμολογεί το πώς πρόκειται να μετατοπιστούν οι βασικοί δείκτες (ζέστη, τροπικές νύχτες, ξηρασία, έντονη βροχόπτωση, παγετός, ζήτηση ψύξης και θέρμανσης, βλαστική περίοδος και εδαφική υγρασία) έως τα μέσα του αιώνα."
+      "a": "Συγκρίνει δύο τριακονταετείς κλιματικές περιόδους ενός τόπου — μια περίοδο αναφοράς 1991–2020 και μια προβολή 2021–2050 — και βαθμολογεί το πώς πρόκειται να μετατοπιστούν οι βασικοί δείκτες (ζέστη, τροπικές νύχτες, ξηρασία, έντονη βροχόπτωση, παγετός, ζήτηση ψύξης και θέρμανσης, βλαστική περίοδος και εδαφική υγρασία) έως τα μέσα του αιώνα."
     },
     {
       "q": "Πρόκειται για πρόγνωση;",
-      "a": "Όχι. Είναι κλιματική προβολή, όχι πρόγνωση καιρού. Δείχνει ένα εύλογο σενάριο των μέσων του αιώνα από ένα φυσικό κλιματικό μοντέλο· διαβάστε την κατεύθυνση και τη σχετική ένταση κάθε μεταβολής ως το σήμα, όχι τον ακριβή αριθμό για ένα συγκεκριμένο έτος."
+      "a": "Όχι. Είναι κλιματική προβολή, όχι πρόγνωση καιρού. Δείχνει ένα εύλογο σενάριο των μέσων του αιώνα από ένα φυσικό κλιματικό μοντέλο· σημασία έχουν η κατεύθυνση και η σχετική ένταση κάθε μεταβολής, όχι ο ακριβής αριθμός για ένα συγκεκριμένο έτος."
     },
     {
       "q": "Από πού προέρχονται τα δεδομένα;",
@@ -657,7 +657,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Σε ποιους είναι χρήσιμο;",
-      "a": "Σε ταξιδιώτες που σταθμίζουν τα μελλοντικά καλοκαίρια ενός προορισμού, σε υποψήφιους αγοραστές και ενοικιαστές κατοικίας που αξιολογούν μια τοποθεσία, σε κηπουρούς και καλλιεργητές που σχεδιάζουν για μια μεγαλύτερη περίοδο, καθώς και σε όποιον υπολογίζει το μέγεθος θέρμανσης ή ψύξης για τις επόμενες δεκαετίες."
+      "a": "Σε ταξιδιώτες που σταθμίζουν τα μελλοντικά καλοκαίρια ενός προορισμού, σε υποψήφιους αγοραστές και ενοικιαστές κατοικίας που αξιολογούν μια τοποθεσία, σε κηπουρούς και καλλιεργητές που σχεδιάζουν για μια μεγαλύτερη περίοδο, καθώς και σε όποιον διαστασιολογεί συστήματα θέρμανσης ή ψύξης για τις επόμενες δεκαετίες."
     }
   ],
   "es": [
@@ -847,7 +847,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "이것은 예보인가요?",
-      "a": "아닙니다. 이것은 기상 예보가 아니라 기후 전망입니다. 물리 기반 기후 모델에서 도출한 그럴듯한 금세기 중반 시나리오를 보여줍니다. 특정 연도의 정확한 수치가 아니라, 각 변화의 방향과 상대적 강도를 신호로 읽으십시오."
+      "a": "아닙니다. 이것은 기상 예보가 아니라 기후 전망입니다. 물리 기반 기후 모델에서 도출한 개연성 있는 금세기 중반 시나리오를 보여줍니다. 특정 연도의 정확한 수치가 아니라, 각 변화의 방향과 상대적 강도를 신호로 읽으십시오."
     },
     {
       "q": "데이터는 어디서 오나요?",
@@ -969,11 +969,11 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "ro": [
     {
       "q": "Ce arată profilul de risc climatic?",
-      "a": "Compară două ferestre climatice de 30 de ani pentru o localitate — o perioadă de referință 1991–2020 și o proiecție 2021–2050 — și notează cum se vor deplasa indicatorii cheie (căldura, nopțile tropicale, seceta, ploile torențiale, înghețul, necesarul de răcire și de încălzire, sezonul de vegetație și umiditatea solului) până la mijlocul secolului."
+      "a": "Compară două perioade climatice de 30 de ani pentru o localitate — o perioadă de referință 1991–2020 și o proiecție 2021–2050 — și notează cum se vor deplasa indicatorii cheie (căldura, nopțile tropicale, seceta, ploile abundente, înghețul, necesarul de răcire și de încălzire, sezonul de vegetație și umiditatea solului) până la mijlocul secolului."
     },
     {
       "q": "Este aceasta o prognoză?",
-      "a": "Nu. Este o proiecție climatică, nu o prognoză meteo. Arată un scenariu plauzibil pentru mijlocul secolului, provenit dintr-un model climatic fizic; citiți direcția și intensitatea relativă a fiecărei schimbări ca semnal, nu cifra exactă pentru un anumit an."
+      "a": "Nu. Este o proiecție climatică, nu o prognoză meteo. Arată un scenariu plauzibil pentru mijlocul secolului, provenit dintr-un model climatic fizic; citește direcția și intensitatea relativă a fiecărei schimbări ca semnal, nu cifra exactă pentru un anumit an."
     },
     {
       "q": "De unde provin datele?",
@@ -1077,7 +1077,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "uk": [
     {
       "q": "Що показує профіль кліматичного ризику?",
-      "a": "Він порівнює два 30-річні кліматичні вікна для місцевості — базовий період 1991–2020 років і проєкцію на 2021–2050 роки — та оцінює, як ключові показники (спека, тропічні ночі, посуха, сильні зливи, заморозки, потреба в охолодженні й опаленні, вегетаційний період і вологість ґрунту) зміняться до середини століття."
+      "a": "Він порівнює два 30-річні кліматичні періоди для місцевості — базовий період 1991–2020 років і проєкцію на 2021–2050 роки — та оцінює, як ключові показники (спека, тропічні ночі, посуха, сильні зливи, заморозки, потреба в охолодженні й опаленні, вегетаційний період і вологість ґрунту) зміняться до середини століття."
     },
     {
       "q": "Це прогноз погоди?",
@@ -1085,7 +1085,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Звідки беруться дані?",
-      "a": "З масштабованого кліматичного API CMIP6 від Open-Meteo — регіональних кліматичних моделей високої роздільної здатності (~20 км), що охоплюють період з 1950 до 2050 року. Показники відповідають стандартним визначенням порогових днів ETCCDI та градусо-днів WMO."
+      "a": "З масштабованого кліматичного API CMIP6 від Open-Meteo — регіональних кліматичних моделей високої роздільної здатності (~20 км), що охоплюють період з 1950 до 2050 року. Показники відповідають стандартним визначенням порогових днів ETCCDI та градусо-днів ВМО."
     },
     {
       "q": "Кому це корисно?",

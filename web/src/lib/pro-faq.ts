@@ -98,27 +98,27 @@ export const PRO_FAQ: Record<string, ProFaqItem[]> = {
     { q: "Що означають категорії польоту VFR, MVFR, IFR і LIFR?", a: "Вони класифікують умови польоту за оціненою нижньою межею хмар і видимістю: VFR — ясно, MVFR — межово, IFR потребує приладів, а LIFR найбільш обмежений. Панель завжди показує більш обмежувальне з двох значень." },
     { q: "Що показує ризик грози (CAPE)?", a: "CAPE — доступна конвективна потенційна енергія в джоулях на кілограм — вимірює нестійкість атмосфери. Вищі значення означають більше енергії для гроз; рівень пом'якшується ймовірністю опадів, щоб не перебільшувати суху нестійкість." },
     { q: "Що таке ET₀ (еталонна евапотранспірація)?", a: "ET₀ оцінює, скільки міліметрів води еталонна трав'яна поверхня втрачає за добу на випаровування і транспірацію. Це стандартна міра для планування поливу: порівняйте її з опадами, щоб побачити добовий водний баланс." },
-    { q: "Що показує дефіцит тиску пари (VPD)?", a: "VPD у кілопаскалях — це різниця між тим, скільки вологи повітря могло б утримати і скільки утримує. Оптимальний діапазон (близько 0,8–1,2 кПа) підтримує рівну транспірацію; надто низький сприяє грибку, надто високий спричиняє тепловий стрес." },
+    { q: "Що показує дефіцит тиску пари (VPD)?", a: "VPD у кілопаскалях — це різниця між тим, скільки вологи повітря могло б утримати і скільки утримує. Оптимальний діапазон (близько 0,8–1,2 кПа) підтримує рівну транспірацію; надто низький сприяє грибковим хворобам, надто високий спричиняє тепловий стрес." },
     { q: "Як розраховується пожежна небезпека?", a: "Вона поєднує температуру, низьку вологість і вітер в оцінку 0–100, що зростає після посушливих періодів. Це загальний орієнтир займистості рослинності, а не офіційний індекс пожежної небезпеки вашої служби." },
     { q: "Як формуються садові рекомендації?", a: "Поради щодо поливу, сівби, косіння та ризику грибка поєднують вологість ґрунту в кореневій зоні та температуру ґрунту на 6 см з опадами, евапотранспірацією і вологістю — сівба стає сприятливою, коли ґрунт прогрівається вище приблизно 8 °C і заморозків не очікується." },
     { q: "Звідки беруться дані та як часто вони оновлюються?", a: "Панель обчислюється за даними числових моделей погоди через Open-Meteo й оновлюється автоматично. Кожне значення відображає останній доступний прогін моделі для вашого точного розташування, а позначка показує, коли було останнє оновлення." },
   ],
   ro: [
-    { q: "Ce înseamnă categoriile de zbor VFR, MVFR, IFR și LIFR?", a: "Clasifică condițiile de zbor după plafonul de nori estimat și vizibilitate: VFR este senin, MVFR marginal, IFR necesită instrumente, iar LIFR este cel mai restrictiv. Panoul afișează întotdeauna pe cea mai restrictivă dintre cele două." },
+    { q: "Ce înseamnă categoriile de zbor VFR, MVFR, IFR și LIFR?", a: "Clasifică condițiile de zbor după plafonul de nori estimat și vizibilitate: VFR este senin, MVFR marginal, IFR necesită instrumente, iar LIFR este cel mai restrictiv. Panoul ia în calcul întotdeauna valoarea mai restrictivă dintre cele două." },
     { q: "Ce indică riscul de furtună (CAPE)?", a: "CAPE — energia potențială convectivă disponibilă, în jouli pe kilogram — măsoară instabilitatea atmosferei. Valorile mari înseamnă mai multă energie pentru furtuni; nivelul este temperat de probabilitatea de ploaie, ca să nu supraestimeze o instabilitate uscată." },
     { q: "Ce este ET₀ (evapotranspirația de referință)?", a: "ET₀ estimează câți milimetri de apă pierde zilnic o suprafață de iarbă de referință prin evaporare și transpirație. Este măsura standard pentru planificarea irigării: compar-o cu ploaia pentru a vedea bilanțul hidric zilnic." },
-    { q: "Ce indică deficitul de presiune a vaporilor (VPD)?", a: "VPD, în kilopascali, este diferența dintre cât de multă umezeală poate reține aerul și cât reține. Un interval optim (circa 0,8–1,2 kPa) menține transpirația constantă; prea mic favorizează ciupercile, prea mare provoacă stres termic." },
+    { q: "Ce indică deficitul de presiune a vaporilor (VPD)?", a: "VPD, în kilopascali, este diferența dintre cât de multă umezeală poate reține aerul și cât reține. Un interval optim (circa 0,8–1,2 kPa) menține transpirația constantă; prea mic favorizează bolile fungice, prea mare provoacă stres termic." },
     { q: "Cum se calculează riscul de incendiu?", a: "Combină temperatura, umiditatea scăzută și vântul într-un scor de la 0 la 100, mărit după perioadele secetoase. Este un reper general al inflamabilității vegetației, nu un indice oficial de pericol de incendiu al autorității tale." },
-    { q: "Cum apar recomandările de grădinărit?", a: "Sfaturile privind udarea, semănatul, cositul și riscul de ciuperci combină umiditatea solului în zona rădăcinilor și temperatura solului la 6 cm cu ploaia, evapotranspirația și umiditatea — semănatul devine favorabil când solul depășește circa 8 °C, fără îngheț în față." },
+    { q: "Cum apar recomandările de grădinărit?", a: "Sfaturile privind udarea, semănatul, cositul și riscul de boli fungice combină umiditatea solului în zona rădăcinilor și temperatura solului la 6 cm cu ploaia, evapotranspirația și umiditatea — semănatul devine favorabil când solul depășește circa 8 °C, fără îngheț prognozat." },
     { q: "De unde provin datele și cât de des sunt actualizate?", a: "Panoul este calculat din date de modele meteo numerice prin Open-Meteo și se actualizează automat. Fiecare valoare reflectă cea mai recentă rulare de model disponibilă pentru locul tău exact, iar o etichetă arată de cât timp a fost actualizată." },
   ],
   el: [
     { q: "Τι σημαίνουν οι κατηγορίες πτήσης VFR, MVFR, IFR και LIFR;", a: "Κατηγοριοποιούν τις συνθήκες πτήσης με βάση την εκτιμώμενη βάση των νεφών και την ορατότητα: VFR είναι καθαρά, MVFR οριακά, IFR απαιτεί όργανα και LIFR είναι το πιο περιοριστικό. Ο πίνακας δείχνει πάντα το πιο περιοριστικό από τα δύο." },
-    { q: "Τι δείχνει ο κίνδυνος καταιγίδας (CAPE);", a: "Το CAPE — διαθέσιμη δυναμική ενέργεια μεταφοράς, σε τζάουλ ανά κιλό — μετρά την αστάθεια της ατμόσφαιρας. Υψηλότερες τιμές σημαίνουν περισσότερη ενέργεια για καταιγίδες· το επίπεδο μετριάζεται από την πιθανότητα βροχής, ώστε να μην υπερεκτιμάται η ξηρή αστάθεια." },
+    { q: "Τι δείχνει ο κίνδυνος καταιγίδας (CAPE);", a: "Το CAPE — διαθέσιμη δυναμική ενέργεια συναγωγής, σε τζάουλ ανά κιλό — μετρά την αστάθεια της ατμόσφαιρας. Υψηλότερες τιμές σημαίνουν περισσότερη ενέργεια για καταιγίδες· το επίπεδο κινδύνου μετριάζεται από την πιθανότητα βροχής, ώστε να μην υπερεκτιμάται η ξηρή αστάθεια." },
     { q: "Τι είναι το ET₀ (εξατμισοδιαπνοή αναφοράς);", a: "Το ET₀ εκτιμά πόσα χιλιοστά νερού χάνει ημερησίως μια επιφάνεια χλόης αναφοράς μέσω εξάτμισης και διαπνοής. Είναι το πρότυπο μέτρο για τον προγραμματισμό άρδευσης: συγκρίνετέ το με τη βροχή για το ημερήσιο υδατικό ισοζύγιο." },
     { q: "Τι δείχνει το έλλειμμα πίεσης ατμών (VPD);", a: "Το VPD, σε κιλοπασκάλ, είναι η διαφορά μεταξύ της υγρασίας που θα μπορούσε να συγκρατήσει ο αέρας και αυτής που συγκρατεί. Ένα ιδανικό εύρος (περίπου 0,8–1,2 kPa) διατηρεί σταθερή διαπνοή· πολύ χαμηλό ευνοεί τους μύκητες, πολύ υψηλό προκαλεί θερμικό στρες." },
-    { q: "Πώς υπολογίζεται ο κίνδυνος πυρκαγιάς;", a: "Συνδυάζει θερμοκρασία, χαμηλή υγρασία και άνεμο σε βαθμολογία 0–100, που αυξάνεται μετά από ξηρές περιόδους. Είναι γενική ένδειξη της αναφλεξιμότητας της βλάστησης, όχι επίσημος δείκτης κινδύνου πυρκαγιάς της αρχής σας." },
-    { q: "Πώς προκύπτουν οι συστάσεις κηπουρικής;", a: "Οι οδηγίες για πότισμα, σπορά, κούρεμα και κίνδυνο μύκητα συνδυάζουν την υγρασία του εδάφους στη ριζική ζώνη και τη θερμοκρασία εδάφους στα 6 cm με βροχή, εξατμισοδιαπνοή και υγρασία — η σπορά ευνοείται όταν το έδαφος ξεπεράσει περίπου τους 8 °C χωρίς παγετό μπροστά." },
+    { q: "Πώς υπολογίζεται ο κίνδυνος πυρκαγιάς;", a: "Συνδυάζει θερμοκρασία, χαμηλή υγρασία και άνεμο σε βαθμολογία 0–100, που αυξάνεται μετά από ξηρές περιόδους. Είναι γενική ένδειξη της αναφλεξιμότητας της βλάστησης, όχι επίσημος δείκτης κινδύνου πυρκαγιάς των αρμόδιων αρχών." },
+    { q: "Πώς προκύπτουν οι συστάσεις κηπουρικής;", a: "Οι οδηγίες για πότισμα, σπορά, κούρεμα και κίνδυνο μύκητα συνδυάζουν την υγρασία του εδάφους στη ριζική ζώνη και τη θερμοκρασία εδάφους στα 6 cm με βροχή, εξατμισοδιαπνοή και υγρασία — η σπορά ευνοείται όταν το έδαφος ξεπεράσει περίπου τους 8 °C χωρίς να αναμένεται παγετός." },
     { q: "Από πού προέρχονται τα δεδομένα και πόσο συχνά ενημερώνονται;", a: "Ο πίνακας υπολογίζεται από δεδομένα αριθμητικών μοντέλων καιρού μέσω Open-Meteo και ενημερώνεται αυτόματα. Κάθε τιμή αντικατοπτρίζει την πιο πρόσφατη διαθέσιμη εκτέλεση μοντέλου για την ακριβή τοποθεσία σας, και μια σήμανση δείχνει πόσο πριν ενημερώθηκε." },
   ],
   cs: [
@@ -303,10 +303,10 @@ export const PRO_FAQ: Record<string, ProFaqItem[]> = {
   ],
   ko: [
     { q: "비행 범주 VFR, MVFR, IFR, LIFR은 무엇을 의미하나요?", a: "추정 운저 고도와 시정으로 비행 조건을 분류합니다: VFR은 양호, MVFR은 경계, IFR은 계기 필요, LIFR은 가장 제한적입니다. 보드는 항상 둘 중 더 제한적인 값을 표시합니다." },
-    { q: "뇌우 위험(CAPE)은 무엇을 나타내나요?", a: "CAPE(가용 대류 잠재 에너지, J/kg)는 대기의 불안정도를 측정합니다. 값이 높을수록 뇌우 에너지가 크며, 마른 불안정을 과대평가하지 않도록 강수 확률로 등급이 완화됩니다." },
+    { q: "뇌우 위험(CAPE)은 무엇을 나타내나요?", a: "CAPE(가용 대류 잠재 에너지, J/kg)는 대기의 불안정도를 측정합니다. 값이 높을수록 뇌우 에너지가 크며, 비가 없는 불안정 대기를 과대평가하지 않도록 강수 확률로 등급이 완화됩니다." },
     { q: "ET₀(기준 증발산량)이란 무엇인가요?", a: "ET₀은 기준 잔디면이 증발과 증산으로 하루에 잃는 물의 양을 밀리미터로 추정합니다. 관개 계획의 표준 척도로, 강수량과 비교하면 일일 물수지를 알 수 있습니다." },
-    { q: "증기압 부족(VPD)은 무엇을 뜻하나요?", a: "VPD(킬로파스칼)는 공기가 담을 수 있는 수분과 실제 담은 수분의 차이입니다. 최적 범위(약 0.8–1.2 kPa)는 증산을 고르게 유지합니다. 너무 낮으면 곰팡이를, 너무 높으면 고온 스트레스를 유발합니다." },
-    { q: "화재 위험은 어떻게 계산되나요?", a: "기온, 낮은 습도, 바람을 0–100 점수로 결합하며 건조기 이후 더 높아집니다. 식생의 발화 용이성에 대한 일반적 안내이며, 관할 기관의 공식 산불위험지수는 아닙니다." },
+    { q: "수증기압 부족(VPD)은 무엇을 뜻하나요?", a: "VPD(킬로파스칼)는 공기가 담을 수 있는 수분과 실제 담은 수분의 차이입니다. 최적 범위(약 0.8–1.2 kPa)는 증산을 고르게 유지합니다. 너무 낮으면 곰팡이를, 너무 높으면 고온 스트레스를 유발합니다." },
+    { q: "화재 위험은 어떻게 계산되나요?", a: "기온, 낮은 습도, 바람을 0–100 점수로 결합하며 건조한 날이 이어지면 더 높아집니다. 식생의 발화 용이성에 대한 일반적 안내이며, 관할 기관의 공식 산불위험지수는 아닙니다." },
     { q: "정원 권장 사항은 어떻게 도출되나요?", a: "물주기, 파종, 잔디깎기, 곰팡이 위험 판단은 뿌리 구역의 토양 수분과 6cm 지온을 강수, 증발산, 습도와 결합합니다 — 지온이 약 8℃를 넘고 서리가 없을 때 파종이 유리해집니다." },
     { q: "데이터는 어디에서 오고 얼마나 자주 갱신되나요?", a: "보드는 Open-Meteo를 통한 수치예보모델 데이터로 계산되며 자동으로 갱신됩니다. 각 값은 정확한 위치에 대한 최신 가용 모델 실행을 반영하며, 배지가 마지막 갱신 시점을 표시합니다." },
   ],
@@ -433,7 +433,7 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
     ],
   },
   uk: {
-    lead: "Панель Pro перетворює чисельний прогноз для вашого точного розташування на 16 спеціалізованих показників — сигналів, за якими справді планують оператори сонячних станцій, пілоти, фермери, моряки та працівники з догляду за територіями. Кожне значення обчислюється в реальному часі за останнім прогоном моделі через Open-Meteo і згруповане у п'ять тем:",
+    lead: "Панель Pro перетворює чисельний прогноз для вашого точного розташування на 16 спеціалізованих показників — сигналів, за якими справді планують оператори сонячних станцій, пілоти, фермери, моряки та працівники з догляду за територіями. Кожне значення обчислюється в реальному часі за останнім прогоном моделі через Open-Meteo; усі значення згруповано за п'ятьма темами:",
     groups: [
       { label: "Сонячна та вітрова енергія", text: "Короткохвильова сонячна радіація та оцінка виробітку фотоелектричних панелей, а також пориви й вітер на 80 м для планування турбін і дахів." },
       { label: "Авіація", text: "Категорії польоту VFR / MVFR / IFR / LIFR за нижньою межею хмар і видимістю, з енергією гроз (CAPE), пом'якшеною ймовірністю дощу." },
@@ -445,7 +445,7 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
   ro: {
     lead: "Panoul meteo Pro transformă prognoza numerică pentru locația ta exactă în 16 metrici specializate: semnalele după care planifică de fapt operatorii solari, piloții, fermierii, navigatorii și echipele de întreținere a terenurilor. Fiecare valoare este calculată în timp real din cea mai recentă rulare de model prin Open-Meteo și grupată în cinci teme:",
     groups: [
-      { label: "Energie solară și eoliană", text: "Radiație solară cu undă scurtă și o estimare a producției fotovoltaice, plus rafale și vânt la 80 m pentru planificarea turbinelor și a acoperișurilor." },
+      { label: "Energie solară și eoliană", text: "Radiație solară de undă scurtă și o estimare a producției fotovoltaice, plus rafale și vânt la 80 m pentru planificarea turbinelor și a acoperișurilor." },
       { label: "Aviație", text: "Categorii de zbor VFR / MVFR / IFR / LIFR în funcție de plafonul de nori și vizibilitate, cu energia furtunilor (CAPE) temperată de probabilitatea de ploaie." },
       { label: "Agricultură și sol", text: "Umiditatea solului în zona rădăcinilor, temperatura solului la 6 cm, evapotranspirația de referință (ET₀) și deficitul de presiune a vaporilor (VPD), cu indicații clare de udare, semănat și cosit." },
       { label: "Condiții maritime", text: "Înălțimea valurilor și a hulei pentru condiții de coastă și de larg." },
@@ -465,10 +465,10 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
   el: {
     lead: "Ο πίνακας καιρού Pro μετατρέπει την αριθμητική πρόγνωση για την ακριβή σας τοποθεσία σε 16 εξειδικευμένους δείκτες: τα σήματα με βάση τα οποία σχεδιάζουν στην πράξη διαχειριστές φωτοβολταϊκών, πιλότοι, αγρότες, ναυτικοί και συνεργεία συντήρησης γηπέδων. Κάθε τιμή υπολογίζεται ζωντανά από την πιο πρόσφατη εκτέλεση μοντέλου μέσω Open-Meteo και ομαδοποιείται σε πέντε θέματα:",
     groups: [
-      { label: "Ηλιακή και αιολική ενέργεια", text: "Ηλιακή ακτινοβολία μικρού μήκους κύματος και εκτίμηση φωτοβολταϊκής απόδοσης, καθώς και ριπές και άνεμος στα 80 m για σχεδιασμό ανεμογεννητριών και στεγών." },
+      { label: "Ηλιακή και αιολική ενέργεια", text: "Ηλιακή ακτινοβολία μικρού μήκους κύματος και εκτίμηση φωτοβολταϊκής απόδοσης, καθώς και ριπές και άνεμος στα 80 m για τον προγραμματισμό ανεμογεννητριών και εγκαταστάσεων σε ταράτσες." },
       { label: "Αεροπορία", text: "Κατηγορίες πτήσης VFR / MVFR / IFR / LIFR με βάση τη βάση των νεφών και την ορατότητα, με την ενέργεια καταιγίδας (CAPE) μετριασμένη από την πιθανότητα βροχής." },
       { label: "Γεωργία και έδαφος", text: "Υγρασία εδάφους στη ζώνη ριζών, θερμοκρασία εδάφους στα 6 cm, εξατμισοδιαπνοή αναφοράς (ET₀) και έλλειμμα πίεσης ατμών (VPD), με σαφείς οδηγίες ποτίσματος, σποράς και κουρέματος." },
-      { label: "Θαλάσσιο", text: "Ύψος κυμάτων και αποθαλασσίας για παράκτιες συνθήκες και συνθήκες ανοιχτής θάλασσας." },
+      { label: "Θάλασσα", text: "Ύψος κυμάτων και αποθαλασσίας για παράκτιες συνθήκες και συνθήκες ανοιχτής θάλασσας." },
       { label: "Άνεση και ατμόσφαιρα", text: "Αισθητή θερμοκρασία, υγρασία, πίεση, ορατότητα και δείκτης κινδύνου πυρκαγιάς." },
     ],
   },
@@ -645,8 +645,8 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
   zh: {
     lead: "Pro 气象面板将你精确位置的数值预报转化为 16 项专业指标：太阳能运营方、飞行员、农户、船员和场地维护人员真正据以规划的信号。每个数值都通过 Open-Meteo 从最新的模式运行实时计算，并归为五个主题：",
     groups: [
-      { label: "太阳能与风能", text: "短波太阳辐射和光伏产出估算，以及用于风机和屋顶规划的 80 米阵风与风。" },
-      { label: "航空", text: "根据云底和能见度的 VFR / MVFR / IFR / LIFR 飞行类别，配以由降雨概率调和的雷暴能量（CAPE）。" },
+      { label: "太阳能与风能", text: "短波太阳辐射和光伏产出估算，以及用于风机和屋顶规划的阵风与 80 米高度风速。" },
+      { label: "航空", text: "根据云底高度和能见度划分的 VFR / MVFR / IFR / LIFR 飞行类别，配以由降雨概率调和的雷暴能量（CAPE）。" },
       { label: "农业与土壤", text: "根区土壤湿度、6 厘米地温、参考蒸散量（ET₀）和水汽压差（VPD），并附浇灌、播种和割草的明确指引。" },
       { label: "海洋", text: "沿海和外海条件的浪高与涌浪高度。" },
       { label: "舒适度与大气", text: "体感温度、湿度、气压、能见度和火险评分。" },
@@ -655,9 +655,9 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
   ko: {
     lead: "Pro 기상 보드는 정확한 위치의 수치 예보를 16개의 전문 지표로 바꿉니다: 태양광 운영자, 조종사, 농부, 항해자, 경기장 관리자가 실제로 계획의 근거로 삼는 신호입니다. 각 값은 Open-Meteo를 통해 최신 모델 실행에서 실시간으로 계산되어 다섯 가지 주제로 묶입니다.",
     groups: [
-      { label: "태양광·풍력 에너지", text: "단파 일사와 태양광 발전량 추정, 그리고 터빈과 지붕 계획을 위한 80m의 돌풍과 바람." },
-      { label: "항공", text: "운저 고도와 시정에 따른 VFR / MVFR / IFR / LIFR 비행 범주, 강수 확률로 누그러뜨린 뇌우 에너지(CAPE) 포함." },
-      { label: "농업·토양", text: "뿌리 구역의 토양 수분, 6cm 지온, 기준 증발산량(ET₀), 수증기압 부족(VPD), 물주기·파종·풀베기에 대한 명확한 지침 포함." },
+      { label: "태양광·풍력 에너지", text: "단파 일사와 태양광 발전량 추정, 그리고 터빈 및 옥상 설비 계획을 위한 돌풍과 80m 고도 풍속." },
+      { label: "항공", text: "운저 고도와 시정에 따른 VFR / MVFR / IFR / LIFR 비행 범주, 강수 확률로 보정한 뇌우 에너지(CAPE) 포함." },
+      { label: "농업·토양", text: "뿌리 구역의 토양 수분, 6cm 지온, 기준 증발산량(ET₀), 수증기압 부족(VPD), 물주기·파종·잔디깎기에 대한 명확한 지침 포함." },
       { label: "해양", text: "연안과 외해 조건을 위한 파고와 너울 높이." },
       { label: "쾌적성·대기", text: "체감 온도, 습도, 기압, 시정, 화재 위험 점수." },
     ],

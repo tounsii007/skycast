@@ -275,7 +275,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   uk: {
     titleTpl: "{name}: прогноз погоди та чого чекати",
-    descTpl: "{name}, {city}, {country} ({dates}): прогноз у межах вікна, поза ним — типовий клімат сезону.",
+    descTpl: "{name}, {city}, {country} ({dates}): прогноз у реальному часі, коли дати наближаються, а до того — типовий клімат сезону.",
     crumbTpl: "{name} — погода",
     datasetTpl: "{name} — погода по днях",
     datasetDescTpl: "Погода на кожен день події {name} — {city}, {country}: типові та прогнозовані значення максимальної й мінімальної температури, опадів, вітру та хмарності.",

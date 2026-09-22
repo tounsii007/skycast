@@ -35,7 +35,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "allCities": "Όλες οι πόλεις στη χώρα {country}",
     "aria": "Καιρός σε κοντινές πόλεις",
     "cityWeather": "Καιρός στην πόλη {city}",
-    "heading": "Καιρός κοντά",
+    "heading": "Καιρός στη γύρω περιοχή",
   },
   "es": {
     "allCities": "Todas las ciudades de {country}",

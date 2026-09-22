@@ -37,7 +37,6 @@ const RE = new RegExp(`(?:^|[^\\p{L}])(${PREP.join("|")})\\s+\\{(${NAMES.join("|
 /** Von Hand geprueft und richtig — mit dem Grund, warum. */
 const OK = new Map<string, string>([
   ["air-hub-copy.ts ru.sentDominant", "„на {pollutant}“: Akkusativ des Unbelebten = Nominativ"],
-  ["air-hub-copy.ts el.sentDominant", "„από {pollutant}“: griechisches Neutrum, Akkusativ = Nominativ"],
   ["air-hub-copy.ts is.sentAqi", "„í {city}“: fremde Ortsnamen bleiben im Islaendischen unveraendert"],
 ]);
 

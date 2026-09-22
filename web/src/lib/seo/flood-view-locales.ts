@@ -184,7 +184,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
   },
   "el": {
     "flood-risk": {
-      "lead": "Η προβολή κινδύνου πλημμύρας μετατρέπει το υδρολογικό μοντέλο GloFAS σε μια σαφή ανάγνωση του ποταμού που διασχίζει μια τοποθεσία: πόσο υψηλή είναι η ροή αυτή τη στιγμή, πώς συγκρίνεται με τη δική του ιστορία και αν η συνολική πρόγνωση κατευθύνεται προς στάθμες πλημμύρας. Είναι εκτίμηση μοντέλου για έγκαιρη ενημέρωση — ποτέ υποκατάστατο επίσημης προειδοποίησης. Τρία πράγματα προς έλεγχο:",
+      "lead": "Η προβολή κινδύνου πλημμύρας μετατρέπει το υδρολογικό μοντέλο GloFAS σε μια σαφή ανάγνωση του ποταμού που διασχίζει μια τοποθεσία: πόσο υψηλή είναι η ροή αυτή τη στιγμή, πώς συγκρίνεται με το ιστορικό του και αν η πρόγνωση συνόλου κατευθύνεται προς στάθμες πλημμύρας. Είναι εκτίμηση μοντέλου για έγκαιρη ενημέρωση — ποτέ υποκατάστατο επίσημης προειδοποίησης. Τρία πράγματα προς έλεγχο:",
       "groups": [
         {
           "label": "Πού βρίσκεται ο ποταμός",
@@ -192,11 +192,11 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
         },
         {
           "label": "Προς τα πού κατευθύνεται",
-          "text": "Η τάση 7, 30 και 90 ημερών, καθώς και η διασπορά του ensemble των 50 μελών, ώστε ένας αυξανόμενος ποταμός και μια διευρυνόμενη ζώνη αβεβαιότητας να είναι και τα δύο ορατά."
+          "text": "Η τάση 7, 30 και 90 ημερών, καθώς και η διασπορά του ensemble των 50 μελών, ώστε να φαίνονται τόσο η άνοδος της στάθμης όσο και η διεύρυνση της ζώνης αβεβαιότητας."
         },
         {
           "label": "Το πλαίσιο πλημμύρας",
-          "text": "Εποχιακός κίνδυνος πλημμύρας που κρίνεται έναντι των σταθμών περιόδου επαναφοράς 2, 5 και 20 ετών, εκτιμώμενων από την ίδια την ιστορία του μοντέλου — με τις επίσημες προειδοποιήσεις να παραμένουν σαφώς διακριτές και υπέρτερες."
+          "text": "Εποχιακός κίνδυνος πλημμύρας που κρίνεται έναντι των σταθμών περιόδου επαναφοράς 2, 5 και 20 ετών, εκτιμώμενων από το ίδιο το ιστορικό αρχείο του μοντέλου — με τις επίσημες προειδοποιήσεις να παραμένουν σαφώς διακριτές και υπέρτερες."
         }
       ]
     },
@@ -209,7 +209,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
         },
         {
           "label": "Η τάση και η προοπτική",
-          "text": "Η τάση 7, 30 και 90 ημερών και η διασπορά της συνολικής πρόγνωσης, ώστε να βλέπετε αν οι ροές αυξάνονται, μειώνονται ή είναι σταθερές και πόσο βέβαιο είναι το μοντέλο."
+          "text": "Η τάση 7, 30 και 90 ημερών και η διασπορά της πρόγνωσης συνόλου, ώστε να βλέπετε αν οι ροές αυξάνονται, μειώνονται ή είναι σταθερές και πόσο βέβαιο είναι το μοντέλο."
         },
         {
           "label": "Ο ετήσιος ρυθμός",
@@ -580,7 +580,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
   },
   "ko": {
     "flood-risk": {
-      "lead": "홍수 위험 뷰는 GloFAS 수문 모델을 어떤 지점을 흐르는 하천에 대한 알기 쉬운 정보로 바꾸어 줍니다. 즉 지금 얼마나 높은 유량으로 흐르고 있는지, 그것이 하천 자체의 역사와 비교해 어떠한지, 그리고 앙상블 예측이 홍수 수위를 향하고 있는지를 보여줍니다. 이는 조기 인지를 위한 모델 참고 정보이며, 결코 공식 경보를 대체하지 않습니다. 확인할 세 가지:",
+      "lead": "홍수 위험 화면은 GloFAS 수문 모델을 어떤 지점을 흐르는 하천에 대한 알기 쉬운 정보로 바꾸어 줍니다. 즉 지금 얼마나 높은 유량으로 흐르고 있는지, 그것이 하천 자체의 역사와 비교해 어떠한지, 그리고 앙상블 예측이 홍수 수위를 향하고 있는지를 보여줍니다. 이는 조기 인지를 위한 모델 참고 정보이며, 결코 공식 경보를 대체하지 않습니다. 확인할 세 가지:",
       "groups": [
         {
           "label": "하천의 현재 상태",
@@ -597,7 +597,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
       ]
     },
     "river-weather": {
-      "lead": "하천 상황 뷰는 어떤 지점을 흐르는 하천이 얼마나 불어난 유량으로 흐르고 있는지, 그리고 그것이 한 해에 걸친 평상시 리듬과 비교해 어떠한지를 보여줍니다. 이는 홍수 뷰와 동일한 GloFAS 수문 모델 데이터를 읽어 들이되, 홍수 위험이 아닌 일상적인 유량을 중심으로 구성됩니다. 확인할 세 가지:",
+      "lead": "하천 상황 화면은 어떤 지점을 흐르는 하천이 얼마나 불어난 유량으로 흐르고 있는지, 그리고 그것이 한 해에 걸친 평상시 리듬과 비교해 어떠한지를 보여줍니다. 이는 홍수 화면과 동일한 GloFAS 수문 모델 데이터를 읽어 들이되, 홍수 위험이 아닌 일상적인 유량을 중심으로 구성됩니다. 확인할 세 가지:",
       "groups": [
         {
           "label": "유량 수준",
@@ -844,12 +844,12 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
         },
         {
           "label": "Contextul de inundație",
-          "text": "Riscul sezonier de inundații evaluat față de nivelurile de revenire la 2, 5 și 20 de ani estimate din propria istorie a modelului — avertizările oficiale rămânând clar separate și prioritare."
+          "text": "Riscul sezonier de inundații evaluat față de nivelurile de recurență la 2, 5 și 20 de ani estimate din propria istorie a modelului — avertizările oficiale rămânând clar separate și prioritare."
         }
       ]
     },
     "river-weather": {
-      "lead": "Vizualizarea vremii râurilor arată cât de plin curge râul care traversează o localitate și cum se compară acest lucru cu ritmul său normal de-a lungul anului. Ea citește modelul hidrologic GloFAS — aceleași date care stau la baza vizualizării inundațiilor — dar formulate în jurul curgerii de zi cu zi, nu al riscului de inundații. Trei aspecte de verificat:",
+      "lead": "Vizualizarea vremii râurilor arată cât de plin curge râul care traversează o localitate și cum se compară acest lucru cu ritmul său normal de-a lungul anului. Ea citește modelul hidrologic GloFAS — aceleași date care stau la baza vizualizării inundațiilor — dar prezentate din perspectiva curgerii de zi cu zi, nu a riscului de inundații. Trei aspecte de verificat:",
       "groups": [
         {
           "label": "Cât de plin curge",
@@ -1048,7 +1048,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
   },
   "uk": {
     "flood-risk": {
-      "lead": "Подання ризику повені перетворює гідрологічну модель GloFAS на наочну картину річки, що протікає через населений пункт: наскільки високий її стік просто зараз, як це співвідноситься з її власною історією та чи прямує ансамблевий прогноз до рівнів повені. Це вказівки моделі для раннього оповіщення — але аж ніяк не заміна офіційного попередження. Три речі, які варто перевірити:",
+      "lead": "Подання ризику повені перетворює гідрологічну модель GloFAS на наочну картину річки, що протікає через населений пункт: наскільки високий її стік просто зараз, як це співвідноситься з її власною історією та чи прямує ансамблевий прогноз до рівнів повені. Це модельна оцінка для раннього оповіщення — але аж ніяк не заміна офіційного попередження. Три речі, які варто перевірити:",
       "groups": [
         {
           "label": "Який рівень річки",
@@ -1132,7 +1132,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
         },
         {
           "label": "洪水背景",
-          "text": "对照模型自身历史估算出的 2 年、5 年和 20 年重现水位来研判季节性洪水风险——官方预警始终清晰独立且居于首位。"
+          "text": "对照模型自身历史估算出的 2 年、5 年和 20 年重现水位来研判季节性洪水风险——官方预警始终单独列出并置于首位。"
         }
       ]
     },
@@ -1314,7 +1314,7 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
       },
       {
         "q": "Πώς υπολογίζεται ο κίνδυνος πλημμύρας;",
-        "a": "Συγκρίνει τη βραχυπρόθεσμη συνολική πρόγνωση με τις στάθμες πλημμύρας περιόδου επαναφοράς 2, 5 και 20 ετών, εκτιμώμενες από το πολυδεκαετές αρχείο του ίδιου του ποταμού. Μια πιθανή ροή που φτάνει σε στάθμη επαναφοράς εντός του επόμενου μήνα ανεβάζει τη ζώνη κινδύνου."
+        "a": "Συγκρίνει τη βραχυπρόθεσμη πρόγνωση συνόλου με τις στάθμες πλημμύρας περιόδου επαναφοράς 2, 5 και 20 ετών, εκτιμώμενες από το πολυδεκαετές αρχείο του ίδιου του ποταμού. Μια πιθανή ροή που φτάνει σε στάθμη επαναφοράς εντός του επόμενου μήνα ανεβάζει τη ζώνη κινδύνου."
       },
       {
         "q": "Ποιοι ποταμοί και τοποθεσίες καλύπτονται;",
@@ -1639,30 +1639,30 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
   "ko": {
     "flood-risk": [
       {
-        "q": "이것이 공식 홍수 경보를 대체합니까?",
-        "a": "아니요. 이 뷰는 상황 파악과 조기 인지를 위해 GloFAS 모델이 시뮬레이션한 하천 유량을 보여줍니다. 공식 홍수 경보, 대피 명령 및 안전에 관한 판단은 항상 해당 국가의 홍수 담당 기관과 민방위 기관에서 나오며 우선합니다."
+        "q": "이것이 공식 홍수 경보를 대체하나요?",
+        "a": "아니요. 이 화면은 상황 파악과 조기 인지를 위해 GloFAS 모델이 시뮬레이션한 하천 유량을 보여줍니다. 공식 홍수 경보, 대피 명령 및 안전에 관한 판단은 항상 해당 국가의 홍수 담당 기관과 민방위 기관에서 나오며 우선합니다."
       },
       {
-        "q": "홍수 위험은 어떻게 산출됩니까?",
+        "q": "홍수 위험은 어떻게 산출되나요?",
         "a": "단기 앙상블 예측을 하천 자체의 수십 년 기록으로부터 추정한 2년·5년·20년 홍수 재현 수위와 비교합니다. 향후 한 달 이내에 가능한 유량이 재현 수위에 도달하면 위험 등급이 상향됩니다."
       },
       {
-        "q": "어떤 하천과 지점이 대상입니까?",
-        "a": "인근에 모델화된 하도가 있는 전 세계 모든 지점이 대상입니다. 수치는 가장 가까운 GloFAS 본류 셀에 스냅되므로, 하천에서 몇 킬로미터 떨어진 도시라도 그 하천의 유량을 얻을 수 있습니다."
+        "q": "어떤 하천과 지점이 대상인가요?",
+        "a": "인근에 모델화된 하도가 있는 전 세계 모든 지점이 대상입니다. 수치는 가장 가까운 GloFAS 본류 셀에 맞춰 연결되므로, 하천에서 몇 킬로미터 떨어진 도시라도 그 하천의 유량을 얻을 수 있습니다."
       }
     ],
     "river-weather": [
       {
-        "q": "하천 유량이란 무엇입니까?",
+        "q": "하천 유량이란 무엇인가요?",
         "a": "하천 유량은 매초 한 지점을 통과하는 물의 양으로, 세제곱미터 매초(m³/s)로 측정됩니다. 강우와 융설로 증가하고 가뭄기에는 감소하므로, 하천이 얼마나 불어난 유량으로 흐르고 있는지를 직접적으로 나타내는 지표입니다."
       },
       {
-        "q": "이것이 공식 하천 수위계입니까?",
+        "q": "이것이 공식 하천 수위계인가요?",
         "a": "아니요. 수치는 실제 수위계에서 읽은 것이 아니라 Open-Meteo를 통한 GloFAS 수문 모델로 시뮬레이션된 것입니다. 전 세계적으로 일관되며 매일 갱신되지만, 공식 수위와 경보는 해당 국가의 수문 기관에 문의하십시오."
       },
       {
-        "q": "예측은 얼마나 앞을 내다봅니까?",
-        "a": "GloFAS 앙상블은 약 7개월 앞까지 내다봅니다. 이 뷰는 단기 분산을 상세히 보여주고 계절 패턴에는 전체 기간을 사용하며, 멀리 볼수록 불확실성이 커집니다."
+        "q": "예측은 얼마나 앞을 내다보나요?",
+        "a": "GloFAS 앙상블은 약 7개월 앞까지 내다봅니다. 이 화면은 단기 분산을 상세히 보여주고 계절 패턴에는 전체 기간을 사용하며, 멀리 볼수록 불확실성이 커집니다."
       }
     ]
   },
@@ -1849,12 +1849,12 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
   "ro": {
     "flood-risk": [
       {
-        "q": "Înlocuiește acest lucru avertizările oficiale de inundații?",
+        "q": "Înlocuiește această pagină avertizările oficiale de inundații?",
         "a": "Nu. Această vizualizare prezintă debitul fluvial simulat de modelul GloFAS, pentru context și avertizare timpurie. Avertizările oficiale de inundații, ordinele de evacuare și deciziile de siguranță provin întotdeauna de la autoritatea națională pentru inundații și serviciul de protecție civilă și au prioritate."
       },
       {
         "q": "Cum se calculează riscul de inundații?",
-        "a": "Se compară prognoza de ansamblu pe termen scurt cu nivelurile de inundație cu revenire la 2, 5 și 20 de ani estimate din înregistrările de mai multe decenii ale râului. Un debit plauzibil care atinge un nivel de revenire în cursul lunii următoare ridică banda de risc."
+        "a": "Se compară prognoza de ansamblu pe termen scurt cu nivelurile de recurență ale inundațiilor la 2, 5 și 20 de ani estimate din înregistrările de mai multe decenii ale râului. Un debit plauzibil care atinge un nivel de recurență în cursul lunii următoare ridică banda de risc."
       },
       {
         "q": "Ce râuri și localități sunt acoperite?",
@@ -2034,7 +2034,7 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
       },
       {
         "q": "Як визначається ризик повені?",
-        "a": "Він зіставляє короткостроковий ансамблевий прогноз із рівнями 2-, 5- та 20-річних повеней, оціненими за багатодесятилітнім рядом спостережень самої річки. Ймовірна витрата, що сягає рівня повторюваності протягом найближчого місяця, підвищує клас ризику."
+        "a": "Він зіставляє короткостроковий ансамблевий прогноз із рівнями 2-, 5- та 20-річних повеней, оціненими за багатодесятилітнім рядом спостережень самої річки. Імовірна витрата, що сягає рівня повторюваності протягом найближчого місяця, підвищує клас ризику."
       },
       {
         "q": "Які річки та місця охоплено?",
@@ -2098,7 +2098,7 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
       },
       {
         "q": "覆盖哪些河流和地点？",
-        "a": "全球任意附近有模型河道的地点。读数会吸附至最近的 GloFAS 主河道网格，因此距河流数公里的城镇仍能获得该河流的流量。"
+        "a": "全球任意附近有模型河道的地点。读数取自最近的 GloFAS 主河道网格，因此距河流数公里的城镇仍能获得该河流的流量。"
       }
     ],
     "river-weather": [

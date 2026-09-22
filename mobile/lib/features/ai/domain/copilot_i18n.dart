@@ -74,7 +74,7 @@ const _conditions = {
   'fa': {'clear': 'صاف', 'partly': 'کمی ابری', 'cloudy': 'ابری', 'fog': 'مه', 'drizzle': 'نم‌نم باران', 'rain': 'باران', 'snow': 'برف', 'thunder': 'رعد و برق'},
   'ja': {'clear': '晴れ', 'partly': '晴れ時々曇り', 'cloudy': '曇り', 'fog': '霧', 'drizzle': '霧雨', 'rain': '雨', 'snow': '雪', 'thunder': '雷雨'},
   'zh': {'clear': '晴', 'partly': '局部多云', 'cloudy': '多云', 'fog': '雾', 'drizzle': '毛毛雨', 'rain': '雨', 'snow': '雪', 'thunder': '雷雨'},
-  'ko': {'clear': '맑음', 'partly': '부분적으로 흐림', 'cloudy': '흐림', 'fog': '안개', 'drizzle': '이슬비', 'rain': '비', 'snow': '눈', 'thunder': '뇌우'},
+  'ko': {'clear': '맑음', 'partly': '구름 조금', 'cloudy': '흐림', 'fog': '안개', 'drizzle': '이슬비', 'rain': '비', 'snow': '눈', 'thunder': '뇌우'},
   'vi': {'clear': 'quang đãng', 'partly': 'mây rải rác', 'cloudy': 'nhiều mây', 'fog': 'sương mù', 'drizzle': 'mưa phùn', 'rain': 'mưa', 'snow': 'tuyết', 'thunder': 'dông'},
 };
 

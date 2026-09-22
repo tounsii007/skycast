@@ -297,7 +297,7 @@ export const LOC_ROMANCE: Record<string, Record<string, string>> = {
     trendImproving: "în ameliorare",
     trendWorsening: "în agravare",
     trendSteady: "în linii mari stabilă",
-    trendTpl: "PM2,5 sunt {dir}: {change} µg/m³ pe {span} ani ({pct}).",
+    trendTpl: "Situația privind PM2,5 este {dir}: {change} µg/m³ pe {span} ani ({pct}).",
     guideIntro: "Medii anuale pe termen lung comparate cu Ghidul OMS din 2021 privind calitatea aerului și cu valorile-limită ale UE. Verdele înseamnă că valoarea-ghid este respectată; galbenul sau roșul înseamnă că este depășită.",
     guideWithin: "în limitele ghidului",
     guideAbove: "peste valoarea-ghid",

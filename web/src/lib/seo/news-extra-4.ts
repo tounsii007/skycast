@@ -82,7 +82,7 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.label": "Ploaie torențială în Europa",
     "news.rain.lead": "Cea mai puternică ploaie din Europa în acest moment cade în {city}, cu {value} mm în fereastra de prognoză imediată. Acesta este clasamentul ploii în direct pentru {count} orașe europene, actualizat din oră în oră.",
     "news.rain.explainTitle": "Cum se măsoară ploaia torențială",
-    "news.rain.explainBody": "Ploaia se măsoară în milimetri — înălțimea la care ar ajunge apa pe un teren plat — iar o rafală scurtă de 10 mm sau mai mult poate copleși rapid canalizarea și transforma străzile în pâraie. Acest clasament citește prognoza imediată pe termen scurt, așa că surprinde averse care cad chiar acum, nu un total zilnic. Când ploaia e intensă, alocă mai mult timp deplasărilor, evită vadurile și pasajele subterane și ține-te departe de cursurile de apă care cresc rapid.",
+    "news.rain.explainBody": "Ploaia se măsoară în milimetri — înălțimea la care ar ajunge apa pe un teren plat — iar o aversă scurtă de 10 mm sau mai mult poate copleși rapid canalizarea și transforma străzile în pâraie. Acest clasament se bazează pe prognoza imediată pe termen scurt, așa că surprinde aversele care cad chiar acum, nu un total zilnic. Când ploaia e intensă, alocă mai mult timp deplasărilor, evită vadurile și pasajele subterane și ține-te departe de cursurile de apă care cresc rapid.",
   },
   ca: {
     "news.rain.metaTitle": "Pluja intensa a Europa — seguiment en directe",
@@ -109,12 +109,12 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.explainBody": "Осадки измеряют в миллиметрах — это высота слоя воды на ровной поверхности, и короткий всплеск в 10 мм и более способен быстро переполнить ливнёвки и превратить дороги в ручьи. Этот рейтинг опирается на краткосрочный наукаст, поэтому отражает ливень, идущий прямо сейчас, а не суточную сумму. При сильном дожде закладывайте больше времени на дорогу, избегайте бродов и подземных переездов и держитесь подальше от быстро вздувающихся ручьёв.",
   },
   uk: {
-    "news.rain.metaTitle": "Зливи в Європі — живий трекер",
+    "news.rain.metaTitle": "Зливи в Європі — моніторинг наживо",
     "news.rain.metaDesc": "Стежимо за сильними дощами по всій Європі: де зараз ллє найсильніше, наживо та з щогодинним оновленням.",
     "news.rain.label": "Зливи в Європі",
     "news.rain.lead": "Найсильніший дощ у Європі зараз іде в місті {city}, {value} мм за період наукасту. Перед вами живий рейтинг дощу по {count} європейських містах, оновлюється щогодини.",
     "news.rain.explainTitle": "Як вимірюють сильний дощ",
-    "news.rain.explainBody": "Опади вимірюють у міліметрах — це висота шару води на рівній поверхні, і короткий сплеск у 10 мм чи більше здатен швидко переповнити зливівки та перетворити дороги на струмки. Цей рейтинг спирається на короткостроковий наукаст, тож відображає зливу, що йде просто зараз, а не добову суму. За сильного дощу закладайте більше часу на дорогу, уникайте бродів і підземних переїздів та тримайтеся подалі від струмків, що швидко здіймаються.",
+    "news.rain.explainBody": "Опади вимірюють у міліметрах — це висота шару води на рівній поверхні, і короткий сплеск у 10 мм чи більше здатен швидко переповнити зливову каналізацію та перетворити дороги на струмки. Цей рейтинг спирається на короткостроковий наукаст, тож відображає зливу, що йде просто зараз, а не добову суму. За сильного дощу закладайте більше часу на дорогу, уникайте бродів і підземних переїздів та тримайтеся подалі від струмків, у яких швидко прибуває вода.",
   },
   cs: {
     "news.rain.metaTitle": "Přívalový déšť v Evropě – sledování živě",
@@ -200,9 +200,9 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.metaTitle": "Έντονη βροχή στην Ευρώπη — ζωντανή παρακολούθηση",
     "news.rain.metaDesc": "Παρακολούθηση της έντονης βροχής στην Ευρώπη: πού βρέχει πιο δυνατά αυτή τη στιγμή, ζωντανά και με ανανέωση κάθε ώρα.",
     "news.rain.label": "Έντονη βροχή στην Ευρώπη",
-    "news.rain.lead": "Η πιο έντονη βροχή στην Ευρώπη αυτή τη στιγμή πέφτει στην πόλη {city}, με {value} mm στο παράθυρο nowcast. Δείτε τη ζωντανή κατάταξη βροχής για {count} ευρωπαϊκές πόλεις, με ανανέωση κάθε ώρα.",
+    "news.rain.lead": "Η πιο έντονη βροχή στην Ευρώπη αυτή τη στιγμή πέφτει στην πόλη {city}, με {value} mm στη βραχυπρόθεσμη πρόγνωση (nowcast). Δείτε τη ζωντανή κατάταξη βροχής για {count} ευρωπαϊκές πόλεις, με ανανέωση κάθε ώρα.",
     "news.rain.explainTitle": "Πώς μετριέται η έντονη βροχή",
-    "news.rain.explainBody": "Η βροχόπτωση μετριέται σε χιλιοστά — το βάθος που θα έφτανε το νερό σε επίπεδο έδαφος — και μια σύντομη ριπή 10 mm ή περισσότερο μπορεί γρήγορα να υπερφορτώσει τα φρεάτια και να μετατρέψει τους δρόμους σε ρυάκια. Αυτή η κατάταξη διαβάζει το βραχυπρόθεσμο nowcast, οπότε αποτυπώνει τη νεροποντή που συμβαίνει τώρα και όχι ένα ημερήσιο σύνολο. Όταν η βροχή είναι έντονη, αφήστε επιπλέον χρόνο για τη μετακίνηση, αποφύγετε τα περάσματα ποταμών και τις υπόγειες διαβάσεις και μείνετε μακριά από ρυάκια που ανεβαίνουν γρήγορα.",
+    "news.rain.explainBody": "Η βροχόπτωση μετριέται σε χιλιοστά — το βάθος που θα έφτανε το νερό σε επίπεδο έδαφος — και μια σύντομη μπόρα 10 mm ή περισσότερο μπορεί γρήγορα να υπερφορτώσει τα φρεάτια και να μετατρέψει τους δρόμους σε ρυάκια. Αυτή η κατάταξη διαβάζει το βραχυπρόθεσμο nowcast, οπότε αποτυπώνει τη νεροποντή που συμβαίνει τώρα και όχι ένα ημερήσιο σύνολο. Όταν η βροχή είναι έντονη, αφήστε επιπλέον χρόνο για τη μετακίνηση, αποφύγετε τα περάσματα ποταμών και τις υπόγειες διαβάσεις και μείνετε μακριά από ρυάκια που ανεβαίνουν γρήγορα.",
   },
   ja: {
     "news.rain.metaTitle": "ヨーロッパの豪雨：ライブトラッカー",

@@ -233,7 +233,7 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     sentAqi: "Aerul din {city} astăzi: {band} — US AQI {aqi}, ICA european {eu} ({euBand}).",
     sentAqiHere: "Aerul de aici astăzi: {band} — US AQI {aqi}, ICA european {eu} ({euBand}).",
     sentDominant: "Cea mai mare încărcătură vine de la {pollutant}, cu {value} µg/m³ ({level}).",
-    sentPm: "Pulberile sunt la {pm25} µg/m³ PM2.5 și {pm10} µg/m³ PM10 — {verdict}.",
+    sentPm: "Pulberile sunt la {pm25} µg/m³ PM2,5 și {pm10} µg/m³ PM10 — {verdict}.",
     pmWho: "sub valoarea-ghid anuală a OMS de 5 µg/m³",
     pmEu: "între valoarea-ghid anuală a OMS de 5 µg/m³ și limita UE de 25",
     pmOver: "peste limita UE de 25 µg/m³",
@@ -243,7 +243,7 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     limitsLead:
       "Două seturi de cifre descriu același aer. Organizația Mondială a Sănătății publică valori-ghid bazate pe sănătate: concentrația sub care nu se măsoară nicio vătămare. Uniunea Europeană stabilește valori-limită obligatorii juridic, care cântăresc sănătatea față de ceea ce este realizabil tehnic și economic. Din 2021, valoarea-ghid a OMS pentru pulberile fine este de 5 µg/m³ ca medie anuală; limita UE în vigoare este de cinci ori mai mare.",
     limitsNote:
-      "Această diferență explică de ce un oraș poate sta în banda „bună” a indicelui european și totuși să depășească nivelul pe care OMS îl consideră sigur: banda măsoară respectarea politicii europene, nu dovezile medicale. Directiva revizuită înjumătățește distanța începând cu 2030. Până atunci, banda este afirmația juridică, iar cifra brută în µg/m³ este cea de sănătate.",
+      "Această diferență explică de ce un oraș poate sta în categoria „bună” a indicelui european și totuși să depășească nivelul pe care OMS îl consideră sigur: categoria măsoară respectarea politicii europene, nu dovezile medicale. Directiva revizuită înjumătățește distanța începând cu 2030. Până atunci, categoria este reperul juridic, iar cifra brută în µg/m³ este cea de sănătate.",
     colWho: "Valoare-ghid OMS",
     colEu: "Limită UE",
     colEu2030: "UE din 2030",
@@ -252,13 +252,13 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
   el: {
     sentAqi: "Ο αέρας στην πόλη {city} σήμερα: {band} — US AQI {aqi}, Ευρωπαϊκός AQI {eu} ({euBand}).",
     sentAqiHere: "Ο αέρας εδώ σήμερα: {band} — US AQI {aqi}, Ευρωπαϊκός AQI {eu} ({euBand}).",
-    sentDominant: "Το μεγαλύτερο φορτίο προέρχεται από {pollutant}, στα {value} µg/m³ ({level}).",
+    sentDominant: "Κύριος ρύπος: {pollutant}, στα {value} µg/m³ ({level}).",
     sentPm: "Τα αιωρούμενα σωματίδια είναι στα {pm25} µg/m³ PM2.5 και {pm10} µg/m³ PM10 — {verdict}.",
     pmWho: "κάτω από την ετήσια κατευθυντήρια τιμή του ΠΟΥ των 5 µg/m³",
     pmEu: "ανάμεσα στην ετήσια κατευθυντήρια τιμή του ΠΟΥ των 5 µg/m³ και στο όριο της ΕΕ των 25",
     pmOver: "πάνω από το όριο της ΕΕ των 25 µg/m³",
-    nowTitle: "Η ποιότητα του αέρα αυτή τη στιγμή εκεί που βρίσκεσαι",
-    allValues: "Όλες οι τιμές αέρα για {city}",
+    nowTitle: "Η ποιότητα του αέρα αυτή τη στιγμή εκεί που βρίσκεστε",
+    allValues: "Όλες οι τιμές ποιότητας αέρα για την πόλη {city}",
     limitsTitle: "Κατευθυντήριες τιμές ΠΟΥ έναντι ορίων ΕΕ",
     limitsLead:
       "Δύο σύνολα αριθμών περιγράφουν τον ίδιο αέρα. Ο Παγκόσμιος Οργανισμός Υγείας δημοσιεύει κατευθυντήριες τιμές με βάση την υγεία: τη συγκέντρωση κάτω από την οποία δεν μετριέται βλάβη. Η Ευρωπαϊκή Ένωση θεσπίζει νομικά δεσμευτικές οριακές τιμές, που σταθμίζουν την υγεία με ό,τι είναι τεχνικά και οικονομικά εφικτό. Από το 2021 η τιμή του ΠΟΥ για τα λεπτά σωματίδια είναι 5 µg/m³ ως ετήσιος μέσος όρος· το ισχύον όριο της ΕΕ είναι πενταπλάσιο.",
@@ -652,7 +652,7 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
   zh: {
     sentAqi: "{city}今天的空气质量：{band}——US AQI {aqi}，欧洲AQI {eu}（{euBand}）。",
     sentAqiHere: "此地今天的空气质量：{band}——US AQI {aqi}，欧洲AQI {eu}（{euBand}）。",
-    sentDominant: "负荷最大的是{pollutant}，为 {value} µg/m³（{level}）。",
+    sentDominant: "首要污染物为{pollutant}，浓度为 {value} µg/m³（{level}）。",
     sentPm: "颗粒物为 PM2.5 {pm25} µg/m³、PM10 {pm10} µg/m³——{verdict}。",
     pmWho: "低于世卫组织 5 µg/m³ 的年均指导值",
     pmEu: "介于世卫组织 5 µg/m³ 的年均指导值与欧盟 25 的限值之间",
@@ -670,9 +670,9 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "年均值",
   },
   ko: {
-    sentAqi: "{city}의 대기는 오늘 {band}입니다 — US AQI {aqi}, 유럽 AQI {eu}({euBand}).",
-    sentAqiHere: "이곳의 대기는 오늘 {band}입니다 — US AQI {aqi}, 유럽 AQI {eu}({euBand}).",
-    sentDominant: "가장 큰 부하는 {pollutant}이며 {value} µg/m³({level})입니다.",
+    sentAqi: "{city}의 대기는 오늘 {band} 수준입니다 — US AQI {aqi}, 유럽 AQI {eu}({euBand}).",
+    sentAqiHere: "이곳의 대기는 오늘 {band} 수준입니다 — US AQI {aqi}, 유럽 AQI {eu}({euBand}).",
+    sentDominant: "주요 오염물질은 {pollutant}이며 {value} µg/m³({level})입니다.",
     sentPm: "입자상 물질은 PM2.5 {pm25} µg/m³, PM10 {pm10} µg/m³ — {verdict}.",
     pmWho: "WHO 연평균 권고치 5 µg/m³ 아래입니다",
     pmEu: "WHO 연평균 권고치 5 µg/m³와 EU 기준치 25 사이입니다",
@@ -681,7 +681,7 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     allValues: "{city}의 모든 대기질 수치 보기",
     limitsTitle: "WHO 권고치와 EU 기준치",
     limitsLead:
-      "같은 공기를 두 가지 숫자 체계가 설명합니다. 세계보건기구는 건강에 근거한 권고치, 즉 그 아래에서는 해로움이 측정되지 않는 농도를 발표합니다. 유럽연합은 법적 구속력이 있는 기준치를 정하며, 건강을 기술적·경제적으로 달성 가능한 수준과 견줍니다. 2021년부터 미세먼지에 대한 WHO 권고치는 연평균 5 µg/m³이고, 현행 EU 기준치는 그 다섯 배입니다.",
+      "같은 공기를 두 가지 숫자 체계가 설명합니다. 세계보건기구는 건강에 근거한 권고치, 즉 그 아래에서는 해로움이 측정되지 않는 농도를 발표합니다. 유럽연합은 법적 구속력이 있는 기준치를 정하며, 건강을 기술적·경제적으로 달성 가능한 수준과 견줍니다. 2021년부터 초미세먼지(PM2.5)에 대한 WHO 권고치는 연평균 5 µg/m³이고, 현행 EU 기준치는 그 다섯 배입니다.",
     limitsNote:
       "이 간극 때문에 어떤 도시는 유럽 지수의 “좋음” 구간에 있으면서도 WHO가 안전하다고 보는 수준을 넘을 수 있습니다. 구간이 재는 것은 유럽 정책의 준수 여부이지 의학적 근거가 아닙니다. 개정된 EU 지침은 2030년부터 그 차이의 절반을 메웁니다. 그때까지 구간은 법적 진술로, µg/m³ 수치는 건강 진술로 읽으십시오.",
     colWho: "WHO 권고치",

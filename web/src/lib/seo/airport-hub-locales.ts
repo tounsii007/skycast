@@ -110,7 +110,7 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "Vremea în timp real pe toate aeroporturile din {country}: categoria de zbor (VFR/MVFR/IFR/LIFR), plafonul de nori, vizibilitate și vânt.",
   },
   el: {
-    hubMetaTitle: "Αεροδρόμια — κατηγορία, ορατότητα, άνεμος",
+    hubMetaTitle: "Αεροδρόμια — κατηγορία πτήσης, ορατότητα, άνεμος",
     hubMetaDesc:
       "Ζωντανός καιρός σε αεροδρόμια παγκοσμίως: κατηγορία πτήσης (VFR/MVFR/IFR/LIFR), βάση νεφών, ορατότητα και άνεμος — αεροδρόμια ανά χώρα.",
     countryMetaTitle: "Αεροδρόμια: {country} — κατηγορία πτήσης",

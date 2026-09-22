@@ -254,11 +254,11 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Який UV-індекс означає, що потрібен захист від сонця?",
-        "a": "Починаючи з UV 3 (помірний) і вище WHO радить захист: тінь близько полудня, сонцезахисний крем, капелюх та окуляри. За 6–7 (високий) і особливо 8+ (від дуже високого до екстремального) незахищена шкіра може згоріти швидко, тож обмежте перебування на сонці опівдні. Сторінка позначає вікно захисту — години, коли UV тримається сьогодні на 3 або вище."
+        "a": "Починаючи з UV 3 (помірний) і вище ВООЗ радить захист: тінь близько полудня, сонцезахисний крем, капелюх та окуляри. За 6–7 (високий) і особливо 8+ (від дуже високого до екстремального) незахищена шкіра може згоріти швидко, тож обмежте перебування на сонці опівдні. Сторінка позначає вікно захисту — години, коли UV тримається сьогодні на 3 або вище."
       },
       {
         "q": "Чому UV-індекс високий, навіть коли прохолодно?",
-        "a": "UV залежить від кута сонця та озонового шару, а не від температури. Прохолодний ясний весняний день у горах чи на узбережжі може нести вищий UV-індекс, ніж спекотний імлистий пополудень, — саме тому UV, а не тепло, є правильним орієнтиром для захисту від сонця. Сніг, пісок і вода теж відбивають UV та підвищують вплив."
+        "a": "UV залежить від кута сонця та озонового шару, а не від температури. Прохолодний ясний весняний день у горах чи на узбережжі може нести вищий UV-індекс, ніж спекотний імлистий день, — саме тому UV, а не тепло, є правильним орієнтиром для захисту від сонця. Сніг, пісок і вода теж відбивають UV та підвищують вплив."
       },
       {
         "q": "Що таке значення UV за ясного неба?",
@@ -268,11 +268,11 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
   },
   "ro": {
     "intro": {
-      "lead": "Indicele UV arată cât de puternică este radiația ultravioletă a soarelui — partea care arde pielea și ochii — pe o scală în care 3 sau mai mult impune deja protecție, iar 8 sau mai mult este intens. Această vizualizare citește indicele UV actual, referința pe cer senin, vârful de azi și când survine, orele în care ar trebui să vă protejați pielea și maximele zilnice ale săptămânii care vine, totul pe scala de culoare OMS. Totul de la Open-Meteo, la nivel mondial. Trei lucruri de verificat:",
+      "lead": "Indicele UV arată cât de puternică este radiația ultravioletă a soarelui — partea care arde pielea și ochii — pe o scală în care 3 sau mai mult impune deja protecție, iar 8 sau mai mult este intens. Această vizualizare arată indicele UV actual, referința pe cer senin, vârful de azi și când survine, orele în care ar trebui să-ți protejezi pielea și maximele zilnice ale săptămânii care vine, totul pe scala de culoare OMS. Totul de la Open-Meteo, la nivel mondial. Trei lucruri de verificat:",
       "groups": [
         {
           "label": "UV acum și categoria",
-          "text": "Indicele UV al momentului cu categoria sa WHO (de la scăzut la extrem) și sfatul de protecție solară corespunzător, plus valoarea pe cer senin ca să vedeți cât reduc norii în acest moment."
+          "text": "Indicele UV al momentului cu categoria sa OMS (de la scăzut la extrem) și sfatul de protecție solară corespunzător, plus valoarea pe cer senin ca să vezi cât reduc norii în acest moment."
         },
         {
           "label": "Vârf și fereastră de protecție",
@@ -287,7 +287,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "Ce indice UV înseamnă că am nevoie de protecție solară?",
-        "a": "De la un UV de 3 (moderat) în sus, WHO recomandă protecție: umbră în jurul prânzului, cremă solară, o pălărie și ochelari de soare. La 6–7 (ridicat) și mai ales la 8+ (foarte ridicat până la extrem) pielea neprotejată se poate arde repede, așa că limitați soarele de la prânz. Pagina marchează fereastra de protecție — orele în care UV se menține la 3 sau mai mult astăzi."
+        "a": "De la un UV de 3 (moderat) în sus, OMS recomandă protecție: umbră în jurul prânzului, cremă solară, o pălărie și ochelari de soare. La 6–7 (ridicat) și mai ales la 8+ (foarte ridicat până la extrem) pielea neprotejată se poate arde repede, așa că evită soarele de la prânz. Pagina marchează fereastra de protecție — orele în care UV se menține la 3 sau mai mult astăzi."
       },
       {
         "q": "De ce este indicele UV ridicat chiar și când este răcoare?",
@@ -295,7 +295,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
       },
       {
         "q": "Ce este valoarea UV pe cer senin?",
-        "a": "Este indicele UV pe care l-ar da cerul fără niciun nor. Comparând-o cu UV real se vede cât îl reduc norii în acest moment — o diferență mare înseamnă că norii atenuează radiația, în timp ce într-o zi senină cele două coincid și tot UV ajunge la sol."
+        "a": "Este indicele UV pe care l-ar da cerul fără niciun nor. Comparând-o cu UV-ul real se vede cât îl reduc norii în acest moment — o diferență mare înseamnă că norii atenuează radiația, în timp ce într-o zi senină cele două coincid și tot UV-ul ajunge la sol."
       }
     ]
   },
@@ -994,7 +994,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
   },
   "ko": {
     "intro": {
-      "lead": "자외선 지수는 태양의 자외선 복사(피부와 눈을 태우는 부분)가 얼마나 강한지를, 3+면 이미 차단이 필요하고 8+면 강렬한 척도로 알려줍니다. 이 화면은 현재 자외선 지수, 맑은 하늘 기준값, 오늘의 최고치와 그 시각, 피부를 보호해야 할 시간대, 그리고 다가올 한 주의 일 최대치를 모두 WHO 색상 등급으로 보여줍니다. 모두 Open-Meteo에서, 전 세계 대상. 확인할 세 가지:",
+      "lead": "자외선 지수는 태양 자외선 복사(피부와 눈을 태우는 성분)가 얼마나 강한지 알려 주는 척도로, 3 이상이면 이미 차단이 필요하고 8 이상이면 매우 강합니다. 이 화면은 현재 자외선 지수, 맑은 하늘 기준값, 오늘의 최고치와 그 시각, 피부를 보호해야 할 시간대, 그리고 다가올 한 주의 일 최대치를 모두 WHO 색상 등급으로 보여줍니다. 모두 Open-Meteo에서, 전 세계 대상. 확인할 세 가지:",
       "groups": [
         {
           "label": "현재 자외선과 등급",

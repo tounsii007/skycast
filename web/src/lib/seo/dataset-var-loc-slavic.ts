@@ -273,7 +273,7 @@ export const DS_VAR_SLAVIC: Record<string, DsVarTable> = {
     "Extreme-heat days (≥35 °C)": "Дні екстремальної спеки (≥35 °C)",
     "Fire-danger score (0–100)": "Індекс пожежної небезпеки (0–100)",
     "Fire-weather days": "Дні з пожежонебезпечною погодою",
-    "Flood return levels (2/5/20-year)": "Рівні повторюваності паводка (2/5/20 років)",
+    "Flood return levels (2/5/20-year)": "Рівні повторюваності паводку (2/5/20 років)",
     "Freezing-level height (m)": "Висота нульової ізотерми (м)",
     "Frost days": "Дні з приморозками",
     "Global horizontal irradiance GHI (W/m²)": "Сумарна горизонтальна радіація GHI (W/m²)",

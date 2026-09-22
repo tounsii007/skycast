@@ -45,7 +45,7 @@ export const HOLIDAY_LABEL_I18N: Record<string, Record<string, string>> = {
   "papeete": { es: "Tahití", pt: "Taiti", ru: "Таити", uk: "Таїті", el: "Ταϊτή", bg: "Таити", lt: "Taitis", lv: "Taiti", ca: "Tahití", is: "Tahítí", ar: "تاهيتي", fa: "تاهیتی", ja: "タヒチ", zh: "塔希提岛", ko: "타히티섬" },
   "nadi": { de: "Fidschi", fr: "Fidji", es: "Fiyi", it: "Figi", pl: "Fidżi", ru: "Фиджи", uk: "Фіджі", el: "Φίτζι", cs: "Fidži", sk: "Fidži", hu: "Fidzsi", fi: "Fidži", bg: "Фиджи", hr: "Fidži", sl: "Fidži", lt: "Fidžis", lv: "Fidži", et: "Fidži", is: "Fídjieyjar", ar: "فيجي", fa: "فیجی", ja: "フィジー", zh: "斐济", ko: "피지" },
   "marrakesh": { de: "Marrakesch", fr: "Marrakech", es: "Marrakech", it: "Marrakech", pt: "Marraquexe", nl: "Marrakech", pl: "Marrakesz", ru: "Марракеш", uk: "Марракеш", ro: "Marrakech", el: "Μαρακές", cs: "Marrákeš", sk: "Marrákeš", hu: "Marrákes", sv: "Marrakech", da: "Marrakech", fi: "Marrakech", nb: "Marrakech", bg: "Маракеш", hr: "Marakeš", sl: "Marakeš", lt: "Marakešas", lv: "Marakeša", et: "Marrakech", ca: "Marràqueix", is: "Marrakess", tr: "Marakeş", ar: "مراكش", fa: "مراکش", ja: "マラケシュ", zh: "马拉喀什", ko: "마라케시" },
-  "westerland": { ru: "Зильт", uk: "Зильт", el: "Ζυλτ", bg: "Зюлт", lt: "Ziltas", lv: "Zilte", ar: "زيلت", fa: "زیلت", ja: "ズィルト島", zh: "叙尔特岛", ko: "질트섬" },
+  "westerland": { ru: "Зильт", uk: "Зільт", el: "Ζυλτ", bg: "Зюлт", lt: "Ziltas", lv: "Zilte", ar: "زيلت", fa: "زیلت", ja: "ズィルト島", zh: "叙尔特岛", ko: "질트섬" },
 };
 
 /** Slugs that carry a distinct island/region holiday NAME (relabel the page); city

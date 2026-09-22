@@ -235,7 +235,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "uk": {
     "intro": {
-      "lead": "Вітроенергетика — це передусім вітер на висоті маточини, а не біля землі: ротор сучасної турбіни розташований на 100–180 м угору, де вітер сильніший і стійкіший за той порив, який ми відчуваємо. Цей вигляд зчитує швидкість і напрямок вітру на 10, 80, 120 та 180 м, а потім проганяє вітер на висоті маточини через криву потужності типової наземної турбіни, щоб оцінити коефіцієнт використання потужності. Кожна цифра — у реальному часі з Open-Meteo, по всьому світу. Три речі, які варто перевірити:",
+      "lead": "Вітроенергетика — це передусім вітер на висоті маточини, а не біля землі: ротор сучасної турбіни розташований на 100–180 м угору, де вітер сильніший і стійкіший за той порив, який ми відчуваємо. Цей розділ показує швидкість і напрямок вітру на 10, 80, 120 та 180 м, а потім проганяє вітер на висоті маточини через криву потужності типової наземної турбіни, щоб оцінити коефіцієнт використання потужності. Кожна цифра — у реальному часі з Open-Meteo, по всьому світу. Три речі, які варто перевірити:",
       "groups": [
         {
           "label": "Профіль вітру за висотою",
@@ -258,11 +258,11 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Чому використовується вітер на 120 м, а не біля поверхні?",
-        "a": "Ротор турбіни огортає простір приблизно на 100–180 м угору, де вітер помітно сильніший, ніж на рівні 10 м, який зазвичай показує погодний застосунок — бо тертя об землю гальмує приземний вітер. Потужність вітру зростає пропорційно кубу швидкості, тож ця різниця вирішальна, саме тому цей вигляд зчитує вітер на висоті маточини."
+        "a": "Ротор турбіни працює на висоті приблизно 100–180 м, де вітер помітно сильніший, ніж на рівні 10 м, який зазвичай показує погодний застосунок — бо тертя об землю гальмує приземний вітер. Потужність вітру зростає пропорційно кубу швидкості, тож ця різниця вирішальна, саме тому цей розділ показує вітер на висоті маточини."
       },
       {
         "q": "Чи прив'язано це до конкретної вітроелектростанції?",
-        "a": "Ні — це типова крива потужності сучасної наземної турбіни, застосована до модельного вітру в цій точці, тож це орієнтовний коефіцієнт використання потужності, а не виробіток конкретної машини. Турбіни, висота маточини та розміщення реальної станції зсунули б цифри, але профіль і прогноз усе одно показують, коли вітер добрий."
+        "a": "Ні — це типова крива потужності сучасної наземної турбіни, застосована до модельного вітру в цій точці, тож це орієнтовний коефіцієнт використання потужності, а не виробіток конкретної машини. Тип турбіни, висота маточини та розміщення реальної станції зсунули б цифри, але профіль і прогноз усе одно показують, коли вітер добрий."
       }
     ]
   },
@@ -276,7 +276,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Curba de putere și factorul de capacitate",
-          "text": "Unde se situează vântul actual la înălțimea butucului pe curba de putere a unei turbine: nimic sub viteza de pornire, o urcare cubică abruptă până la puterea nominală, putere maximă pe platou și o oprire peste viteza de tăiere."
+          "text": "Unde se situează vântul actual la înălțimea butucului pe curba de putere a unei turbine: nimic sub viteza de pornire, o urcare cubică abruptă până la puterea nominală, putere maximă pe platou și o oprire peste viteza de deconectare."
         },
         {
           "label": "Prognoză de producție",
@@ -295,7 +295,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Este legat acest lucru de un parc eolian anume?",
-        "a": "Nu — este curba de putere a unei turbine eoliene terestre moderne generice aplicată vântului modelat în această locație, deci este un factor de capacitate orientativ, nu producția unei mașini anume. Turbinele, înălțimea butucului și amplasamentul unui parc real ar deplasa cifrele, dar profilul și prognoza tot arată când vântul este favorabil."
+        "a": "Nu — este curba de putere a unei turbine eoliene terestre moderne generice aplicată vântului modelat în această locație, deci este un factor de capacitate orientativ, nu producția unei mașini anume. Turbinele, înălțimea butucului și amplasamentul unui parc real ar modifica cifrele, dar profilul și prognoza tot arată când vântul este favorabil."
       }
     ]
   },

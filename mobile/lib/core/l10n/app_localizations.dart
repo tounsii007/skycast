@@ -2309,7 +2309,7 @@ const Map<String, Map<String, String>> _strings = {
     'pro.no': 'Ні',
     'pro.yes': 'Так',
     'pro.optimalHours': 'Оптимальні години',
-    'pro.swell': 'Брижі',
+    'pro.swell': 'Зиб',
     'pro.temp48': 'Температура · 48 год',
     'pro.windDir': 'Напрям вітру',
     'sec.bestWindow': 'Найкращий час',

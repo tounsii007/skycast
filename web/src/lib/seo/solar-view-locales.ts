@@ -224,7 +224,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Care este cel mai bun moment pentru a folosi energia solară astăzi?",
-        "a": "Cifra celei mai bune ferestre evidențiază orele continue de putere de vârf — intervalul pentru a folosi un încărcător pentru EV, o mașină de spălat vase, o mașină de spălat rufe sau un boiler direct de la panourile tale și pentru a maximiza autoconsumul în loc să extragi din rețea."
+        "a": "Cea mai bună fereastră evidențiază orele continue de putere de vârf — intervalul pentru a folosi un încărcător pentru EV, o mașină de spălat vase, o mașină de spălat rufe sau un boiler direct de la panourile tale și pentru a maximiza autoconsumul în loc să extragi din rețea."
       },
       {
         "q": "De unde provin datele solare?",
@@ -538,7 +538,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Самоспоживання",
-          "text": "Година пікової потужності та найкраще безперервне вікно, щоб живити зарядку EV, пральну машину чи бойлер напряму від сонця, а не від мережі."
+          "text": "Година пікової потужності та найкращий безперервний проміжок, щоб живити зарядку EV, пральну машину чи бойлер напряму від сонця, а не від мережі."
         },
         {
           "label": "Наукастинг і прогноз",
@@ -557,7 +557,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Коли сьогодні найкраще використовувати сонячну енергію?",
-        "a": "Показник найкращого вікна виділяє безперервні години пікової потужності — період, щоб живити зарядку EV, посудомийну чи пральну машину або бойлер напряму від ваших панелей і максимізувати самоспоживання замість забору енергії з мережі."
+        "a": "Показник найкращого часу виділяє безперервні години пікової потужності — період, щоб живити зарядку EV, посудомийну чи пральну машину або бойлер напряму від ваших панелей і максимізувати самоспоживання замість забору енергії з мережі."
       },
       {
         "q": "Звідки беруться дані про сонячну генерацію?",
@@ -1122,7 +1122,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "ko": {
     "intro": {
-      "lead": "태양광 예보는 최신 일사량 모델을 PV 소유자가 계획에 실제로 필요로 하는 정보로 바꿔줍니다(지붕 어레이가 오늘 얼마나 발전할지, 구름이 청천 대비 얼마의 손실을 유발하는지, 그리고 대전력 부하의 타이밍을 맞출 가치가 있는 시간대입니다. 모든 수치는 kWp당으로 정규화되어 어떤 어레이에도 적용되며, Open-Meteo에서 실시간으로 제공됩니다). 모든 지역에서 전 세계 예보 모델을 사용하고, 가능한 지역에서는 EUMETSAT/JMA 위성 일사량을 겹칩니다. 세 가지 주제:",
+      "lead": "태양광 예보는 최신 일사량 모델을 PV 소유자가 계획에 실제로 필요로 하는 정보, 즉 지붕 어레이가 오늘 얼마나 발전할지, 구름이 청천 대비 얼마나 손실을 일으키는지, 대전력 부하를 언제 돌리면 좋은지로 바꿔 줍니다. 모든 수치는 kWp당으로 정규화되어 어떤 어레이에도 적용되며, Open-Meteo에서 실시간으로 제공됩니다. 모든 지역에서 전 세계 예보 모델을 사용하고, 가능한 지역에서는 EUMETSAT/JMA 위성 일사량을 겹칩니다. 세 가지 주제:",
       "groups": [
         {
           "label": "발전량과 손실",
@@ -1145,7 +1145,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "청천 지수와 구름 손실이란 무엇인가요?",
-        "a": "청천 지수는 실제 태양 일사량을 같은 순간에 완전히 맑은 하늘이 제공했을 값과 비교합니다. \"구름 손실\"은 하루에 걸친 그 반대면으로, 구름이 제거하는 잠재 발전량의 비율입니다. 구름 손실이 낮으면 태양광이 강한 날이라는 뜻입니다."
+        "a": "청천 지수는 실제 태양 일사량을 같은 순간에 완전히 맑은 하늘이 제공했을 값과 비교합니다. \"구름 손실\"은 하루 전체로 본 그 반대 개념으로, 구름이 제거하는 잠재 발전량의 비율입니다. 구름 손실이 낮으면 태양광이 강한 날이라는 뜻입니다."
       },
       {
         "q": "오늘 태양광을 사용하기 가장 좋은 시간은 언제인가요?",

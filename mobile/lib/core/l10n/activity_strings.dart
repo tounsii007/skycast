@@ -113,7 +113,7 @@ const Map<String, Map<String, String>> activityStrings = {
     "atv.title": "Активності",
     "atv.hiking": "пішого туризму",
     "atv.running": "бігу",
-    "atv.cycling": "велосипеда",
+    "atv.cycling": "велопрогулянок",
     "atv.camping": "кемпінгу",
     "atv.grilling": "барбекю",
     "band.excellent": "Відмінно",

@@ -188,10 +188,10 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
   "ro": {
     "page.floodRiskTitle": "Risc de inundații",
     "page.floodRiskDesc": "Riscul de inundații fluviale pentru orice loc din lume: debitul actual, abaterea de la normal, tendința, dispersia ansamblului GloFAS și riscul sezonier de inundații — estimare de model, nu o avertizare oficială.",
-    "page.floodRiskLocalCta": "Vedeți riscul de inundații acolo unde vă aflați",
+    "page.floodRiskLocalCta": "Vezi riscul de inundații acolo unde te afli",
     "page.riverWeatherTitle": "Vremea râurilor",
     "page.riverWeatherDesc": "Condițiile râurilor pentru orice loc din lume: debitul actual, curgerea față de normala sezonieră, tendința, prognoza de ansamblu GloFAS și tiparul lunar de curgere.",
-    "page.riverWeatherLocalCta": "Vedeți râul din apropierea dvs."
+    "page.riverWeatherLocalCta": "Vezi râul din apropierea ta"
   },
   "ru": {
     "page.floodRiskTitle": "Риск наводнения",
@@ -235,7 +235,7 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
   },
   "uk": {
     "page.floodRiskTitle": "Ризик повені",
-    "page.floodRiskDesc": "Ризик річкової повені для будь-якого місця у світі: поточна витрата води, відхилення від норми, тренд, розкид ансамблю GloFAS та сезонний ризик повені — вказівки моделі, а не офіційне попередження.",
+    "page.floodRiskDesc": "Ризик річкової повені для будь-якого місця у світі: поточна витрата води, відхилення від норми, тренд, розкид ансамблю GloFAS та сезонний ризик повені — модельна оцінка, а не офіційне попередження.",
     "page.floodRiskLocalCta": "Переглянути ризик повені там, де ви перебуваєте",
     "page.riverWeatherTitle": "Погода на річці",
     "page.riverWeatherDesc": "Умови на річці для будь-якого місця у світі: поточна витрата води, стік відносно сезонної норми, тренд, ансамблевий прогноз GloFAS та місячна картина стоку.",

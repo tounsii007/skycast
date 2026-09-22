@@ -136,12 +136,12 @@ const L10N: Record<string, EventHubStrings> = {
   },
   ro: {
     metaTitle: "Vremea la evenimente — Oktoberfest, Wimbledon",
-    metaDesc: "Vremea la cele mai mari evenimente recurente din lume: date exacte, clima la care să vă așteptați și o prognoză live pe măsură ce se apropie fiecare ediție.",
+    metaDesc: "Vremea la cele mai mari evenimente recurente din lume: date exacte, clima la care să te aștepți și o prognoză live pe măsură ce se apropie fiecare ediție.",
     heading: "Vremea la evenimente",
   },
   el: {
     metaTitle: "Καιρός εκδηλώσεων — Oktoberfest, Wimbledon",
-    metaDesc: "Ο καιρός στις μεγαλύτερες επαναλαμβανόμενες εκδηλώσεις του κόσμου: ακριβείς ημερομηνίες, το αναμενόμενο κλίμα και ζωντανή πρόγνωση καθώς πλησιάζει.",
+    metaDesc: "Ο καιρός στις μεγαλύτερες επαναλαμβανόμενες εκδηλώσεις του κόσμου: ακριβείς ημερομηνίες, το αναμενόμενο κλίμα και ζωντανή πρόγνωση καθώς πλησιάζει η καθεμία.",
     heading: "Καιρός εκδηλώσεων",
   },
   hu: {

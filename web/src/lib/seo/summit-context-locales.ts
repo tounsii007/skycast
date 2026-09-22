@@ -242,7 +242,7 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
   },
   ro: {
     relief: [
-      "{name} culminează la {summitM} m, cu {relief} m deasupra fundului văii, care se află la {valleyM} m. La gradientul termic standard, numai această diferență valorează circa {lapse} °C între punctul de plecare și vârf, înainte de a mai pune la socoteală vântul.",
+      "{name} culminează la {summitM} m, cu {relief} m deasupra fundului văii, care se află la {valleyM} m. La gradientul termic standard, numai această diferență înseamnă circa {lapse} °C între punctul de plecare și vârf, înainte de a mai pune la socoteală vântul.",
       "De la {valleyM} m în vale până la {summitM} m în vârf, {name} adună {relief} m pe verticală — aproximativ {lapse} °C de răcire pe drumul în sus, cifra care decide ce intră în rucsac.",
     ],
     prominence: [
@@ -388,7 +388,7 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
       "Το βουνό {name} φτάνει τα {summitM} m στις {lat}, όπου το κατακαλόκαιρο δίνει {maxDay} ώρες φωτός και η καρδιά του χειμώνα {minDay} — το παράθυρο μέσα στο οποίο πρέπει να χωρέσει κάθε ανάβαση.",
       "Στις {lat}, η μέρα στο βουνό {name} πηγαίνει από {minDay} ώρες στην καρδιά του χειμώνα ως {maxDay} ώρες στο κατακαλόκαιρο· η ίδια η κορυφή στέκεται στα {summitM} m.",
     ],
-    nationalPeak: "Είναι επίσης το ψηλότερο σημείο της χώρας: {country}.",
+    nationalPeak: "Είναι επίσης το ψηλότερο σημείο της χώρας {country}.",
   },
   lv: {
     relief: [
@@ -501,8 +501,8 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
       "从谷底的{valleyM} m到峰顶的{summitM} m，{name}跨越{relief} m的垂直落差——上行途中大约要降温{lapse} °C，而决定背包里装什么的正是这个数字。",
     ],
     prominence: [
-      "{name}的地形突起度为{prominenceM} m：在{range}中，把它与任何更高山峰相连的最高鞍部之上，它就升起这么多——独立山峰与山肩的分界正在于此。",
-      "以{summitM} m的海拔和{prominenceM} m的地形突起度，{name}在{range}中独立于邻峰，而不是倚在某座更大山峰的侧翼上。",
+      "{name}的地形突起度为{prominenceM} m：在所属山脉（{range}）中，把它与任何更高山峰相连的最高鞍部之上，它就升起这么多——独立山峰与山肩的分界正在于此。",
+      "以{summitM} m的海拔和{prominenceM} m的地形突起度，{name}在所属山脉（{range}）中独立于邻峰，而不是倚在某座更大山峰的侧翼上。",
     ],
     daylight: [
       "{name}在{lat}升至{summitM} m，此处盛夏有{maxDay}小时白昼，隆冬则为{minDay}小时——任何一次登顶都必须安排在这个窗口之内。",
@@ -517,10 +517,10 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
     ],
     prominence: [
       "{name}의 상대고도는 {prominenceM} m입니다. {range}에서 자신보다 높은 곳으로 이어지는 가장 높은 안부에서 얼마나 솟아올랐는지를 나타내는 값이며, 하나의 봉우리와 큰 산의 어깨를 갈라놓는 것이 바로 이 값입니다.",
-      "해발 {summitM} m에 상대고도 {prominenceM} m인 {name} 봉은 더 큰 봉우리의 옆구리에 얹혀 있는 것이 아니라, {range}의 이웃 봉우리들과 뚜렷이 떨어져 서 있습니다.",
+      "{name}: 해발 {summitM} m, 상대고도 {prominenceM} m. 더 큰 봉우리의 옆구리에 얹혀 있는 것이 아니라 {range}의 이웃 봉우리들과 뚜렷이 떨어져 서 있습니다.",
     ],
     daylight: [
-      "{name}의 고도는 {lat}에서 {summitM} m에 이릅니다. 이곳의 낮은 한여름에 {maxDay}시간, 한겨울에 {minDay}시간이며, 어떤 등반이든 그 창 안에 들어가야 합니다.",
+      "{lat}에 자리한 {name}의 정상은 해발 {summitM} m입니다. 이곳의 낮은 한여름에 {maxDay}시간, 한겨울에 {minDay}시간이며, 어떤 등반이든 그 시간 안에 마쳐야 합니다.",
       "{lat}에서 {name}의 하루는 한겨울 {minDay}시간부터 한여름 {maxDay}시간까지 걸쳐 있습니다. 정상 자체는 {summitM} m에 있습니다.",
     ],
     nationalPeak: "이곳은 {country}의 최고점이기도 합니다.",

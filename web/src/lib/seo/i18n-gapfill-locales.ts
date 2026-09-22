@@ -198,7 +198,7 @@ export const I18N_GAPFILL_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "el": {
     "hydro.officialInEffect": "Επίσημες προειδοποιήσεις σε ισχύ για την πόλη {city}",
-    "hydro.officialParamount": "Αυτές οι επίσημες προειδοποιήσεις υπερισχύουν των οδηγιών του μοντέλου παρακάτω.",
+    "hydro.officialParamount": "Αυτές οι επίσημες προειδοποιήσεις υπερισχύουν της ενδεικτικής εκτίμησης του μοντέλου παρακάτω.",
     "hydro.officialSource": "Πηγή: {source}",
     "hydro.filterHydro": "Πλημμύρες & βροχή",
     "hydro.filterAll": "Όλες",

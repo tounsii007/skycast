@@ -1438,7 +1438,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "nowcast": {
       "intro": {
-        "lead": "Наукаст дощу відповідає на одне дуже практичне питання: чи потрібна мені парасолька в найближчу годину-дві? Цей вид зчитує 15-хвилинний ряд опадів Open-Meteo, щоб сказати, чи йде дощ прямо зараз, приблизно коли він має початися чи припинитися, наскільки сильним стане, і яка погодинна ймовірність дощу після цього. По всьому світу, а там, де дрібнозернисті дані не публікуються, він переходить на погодинний прогноз. Три речі, які варто перевірити:",
+        "lead": "Наукаст дощу відповідає на одне дуже практичне питання: чи потрібна мені парасолька в найближчу годину-дві? Цей вид зчитує 15-хвилинний ряд опадів Open-Meteo, щоб сказати, чи йде дощ прямо зараз, приблизно коли він має початися чи припинитися, наскільки сильним стане, і яка погодинна ймовірність дощу після цього. По всьому світу, а там, де детальніші дані не публікуються, він переходить на погодинний прогноз. Три речі, які варто перевірити:",
         "groups": [
           {
             "label": "Чи йде дощ зараз?",
@@ -1450,28 +1450,28 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Погодинна ймовірність дощу",
-            "text": "Погодинний прогноз ймовірності дощу, що подовжує картину далі в день, коли 2-годинне вікно наукасту вичерпується."
+            "text": "Погодинний прогноз ймовірності дощу, що подовжує картину далі в день, коли 2-годинний горизонт наукасту вичерпується."
           }
         ]
       },
       "faq": [
         {
           "q": "Чи піде дощ у найближчу годину?",
-          "a": "Саме для цього й потрібен наукаст. Плитка статусу каже, чи йде дощ прямо зараз, а якщо сухо, шкала часу оцінює, за скільки хвилин дощ має початися. Понад дві години користуйтеся стовпцями погодинної ймовірності дощу."
+          "a": "Саме для цього й потрібен наукаст. Картка стану каже, чи йде дощ прямо зараз, а якщо сухо, шкала часу оцінює, за скільки хвилин дощ має початися. Далі ніж на дві години вперед користуйтеся стовпцями погодинної ймовірності дощу."
         },
         {
           "q": "Наскільки точний час?",
           "a": "Короткостроковий час зазвичай точний у межах 10–20 хвилин, але може зміщуватися, особливо для конвективних злив і гроз, що швидко утворюються й розсіюються. Сприймайте час початку й кінця як найкращу оцінку та перевіряйте знову з наближенням моменту."
         },
         {
-          "q": "Чому іноді показується погодинний вид замість 15-хвилинних кроків?",
-          "a": "15-хвилинний ряд опадів публікується не для кожної моделі чи регіону. Там, де його немає, вид коректно переходить на погодинний прогноз опадів, тож ви все одно отримуєте придатний наукаст."
+          "q": "Чому іноді показується погодинний прогноз замість 15-хвилинних кроків?",
+          "a": "15-хвилинний ряд опадів публікується не для кожної моделі чи регіону. Там, де його немає, сторінка автоматично переходить на погодинний прогноз опадів, тож ви все одно отримуєте придатний наукаст."
         }
       ]
     },
     "soaring": {
       "intro": {
-        "lead": "Планеризм — це все про повітря, що піднімається. Цей вид зчитує висоту конвективного примежового шару — наскільки високо термічні потоки можуть підняти планер чи параплан, перш ніж підняття згасне — разом із тим, наскільки нестійке повітря (CAPE та індекс підняття), основу купчастих хмар, що обмежує корисний діапазон, і вітер на рівнях, де ви фактично літаєте. Усе обчислюється наживо від Open-Meteo, по всьому світу. Три речі, які варто перевірити:",
+        "lead": "У планеризмі все вирішує повітря, що піднімається. Цей вид зчитує висоту конвективного примежового шару — наскільки високо термічні потоки можуть підняти планер чи параплан, перш ніж підняття згасне — разом із тим, наскільки нестійке повітря (CAPE та індекс підняття), основу купчастих хмар, що обмежує корисний діапазон, і вітер на рівнях, де ви фактично літаєте. Усе обчислюється наживо від Open-Meteo, по всьому світу. Три речі, які варто перевірити:",
         "groups": [
           {
             "label": "Стеля термічних потоків і сила",
@@ -1483,7 +1483,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Вітер на висоті",
-            "text": "Вітер біля поверхні та на рівнях 925 і 850 гПа, щоб ви могли оцінити знос і те, чи придатний день, чи роздутий вітром на висоті."
+            "text": "Вітер біля поверхні та на рівнях 925 і 850 гПа, щоб ви могли оцінити знос і те, чи день льотний, чи на висоті надто сильно дме."
           }
         ]
       },
@@ -1512,11 +1512,11 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Погодинний рівень",
-            "text": "Кольорово-кодований рівень теплового навантаження на кожну годину дня, тож ви бачите, коли він переходить із помірного у високий чи екстремальний, і можете планувати активність навколо прохолодніших вікон."
+            "text": "Позначений кольором рівень теплового навантаження на кожну годину дня, тож ви бачите, коли він переходить із помірного у високий чи екстремальний, і можете планувати активність на прохолодніші години."
           },
           {
             "label": "Прогноз і поради",
-            "text": "5-денний прогноз щоденного пікового теплового навантаження плюс поради для здоров'я, налаштовані під кожен рівень — гідратація, тінь і коли залишатися в приміщенні."
+            "text": "5-денний прогноз щоденного пікового теплового навантаження плюс поради для здоров'я, налаштовані під кожен рівень — пиття води, тінь і коли залишатися в приміщенні."
           }
         ]
       },
@@ -1549,7 +1549,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Обприскування та заморозки",
-            "text": "Орієнтовне вікно для обприскування й польових робіт за вітром і дощем, а також спостереження за заморозками на найближчі ночі, щоб знос, змивання й пошкодження холодом були помітні з першого погляду."
+            "text": "Орієнтовне вікно для обприскування й польових робіт за вітром і дощем, а також спостереження за заморозками на найближчі ночі, щоб знесення розчину, змивання й пошкодження холодом були помітні з першого погляду."
           }
         ]
       },
@@ -1570,15 +1570,15 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "surf": {
       "intro": {
-        "lead": "Прогноз серфінгу зчитує морську модель для узбережжя й розділяє частини моря, що важливі для серфера: чисті довгоперіодні брижі, що роблять хвилі придатними для катання, локальну вітрову товч поверх них і температуру води, що вирішує ваш гідрокостюм. Кожен показник наживо з морської моделі Open-Meteo, по всьому світу вздовж узбереж. Три речі, які варто перевірити:",
+        "lead": "Прогноз серфінгу зчитує морську модель для узбережжя й розділяє частини моря, що важливі для серфера: чисту довгоперіодну зиб, що робить хвилі придатними для катання, місцеве вітрове хвилювання поверх неї і температуру води, що вирішує ваш гідрокостюм. Кожен показник наживо з морської моделі Open-Meteo, по всьому світу вздовж узбереж. Три речі, які варто перевірити:",
         "groups": [
           {
             "label": "Хвилі та якість",
-            "text": "Значна висота й період хвиль плюс груба оцінка якості серфінгу — довгоперіодні брижі помірної висоти отримують найкращу оцінку, штиль або коротка вітрова товч — низьку."
+            "text": "Значна висота й період хвиль плюс груба оцінка якості серфінгу — довгоперіодна зиб помірної висоти отримує найкращу оцінку, штиль або коротке вітрове хвилювання — низьку."
           },
           {
-            "label": "Брижі проти вітрової хвилі",
-            "text": "Висота й період мертвих бриж, відділені від локальної вітрової хвилі, тож ви можете відрізнити чистий серфінг від роздутої товчі з першого погляду."
+            "label": "Зиб проти вітрової хвилі",
+            "text": "Висота й період мертвої зибі, відділені від локальної вітрової хвилі, тож ви можете відрізнити чистий серфінг від збитих вітром хвиль з першого погляду."
           },
           {
             "label": "Напрямок і температура",
@@ -1588,12 +1588,12 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       },
       "faq": [
         {
-          "q": "Що робить прогноз серфінгу добрим для читання?",
+          "q": "За якими ознаками прогноз обіцяє добрий серфінг?",
           "a": "Шукайте пристойну висоту хвиль у поєднанні з довгим періодом. Брижі 1,5 м за 14 секунд — це чистий, потужний серфінг; та сама висота за 5 секунд — це коротка, безладна вітрова хвиля. Розподіл «брижі проти вітрової хвилі» показує, яка частина моря є впорядкованими мертвими брижами."
         },
         {
-          "q": "У чому різниця між брижами й вітровою хвилею?",
-          "a": "Брижі — це довгоперіодна енергія, що подолала шлях від віддалених штормів і приходить як чисті, впорядковані хвилі — добрий серфінг. Вітрова хвиля — це короткоперіодна товч, здійнята місцевим вітром поверх них. Вища частка бриж означає чистіші, придатніші для серфінгу хвилі."
+          "q": "Чим зиб відрізняється від вітрової хвилі?",
+          "a": "Зиб — це довгоперіодна енергія, що подолала шлях від віддалених штормів і приходить як чисті, впорядковані хвилі — добрий серфінг. Вітрова хвиля — це короткоперіодне хаотичне хвилювання, здійняте місцевим вітром поверх неї. Вища частка зибі означає чистіші, придатніші для серфінгу хвилі."
         },
         {
           "q": "Звідки беруться дані серфінгу?",
@@ -1605,7 +1605,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
   "ro": {
     "mountain": {
       "intro": {
-        "lead": "Vremea la munte ține de fapt de altitudine: o vale poate fi blândă în timp ce vârful este într-un viscol. Această vedere citește înălțimea nivelului de îngheț (izoterma de 0 °C), o limită a zăpezii modelată, precum și temperatura și vântul pe fiecare bandă de altitudine deasupra locului — înălțimea fiecărei benzi este preluată din înălțimea geopotențială a modelului, deci este nivelul real, nu o presupunere fixă a gradientului termic vertical. Totul de la Open-Meteo, în întreaga lume. Trei lucruri de verificat:",
+        "lead": "Vremea la munte ține de fapt de altitudine: o vale poate fi blândă în timp ce vârful este într-un viscol. Această pagină citește înălțimea nivelului de îngheț (izoterma de 0 °C), o limită a zăpezii modelată, precum și temperatura și vântul pe fiecare bandă de altitudine deasupra locului — înălțimea fiecărei benzi este preluată din înălțimea geopotențială a modelului, deci este nivelul real, nu o presupunere fixă a gradientului termic vertical. Totul de la Open-Meteo, în întreaga lume. Trei lucruri de verificat:",
         "groups": [
           {
             "label": "Nivelul de îngheț și limita zăpezii",
@@ -1638,7 +1638,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "nowcast": {
       "intro": {
-        "lead": "Un nowcast de ploaie răspunde la o întrebare foarte practică: am nevoie de umbrelă în următoarea oră sau două? Această vedere citește seria de precipitații la 15 minute de la Open-Meteo pentru a-ți spune dacă plouă chiar acum, aproximativ când se așteaptă să înceapă sau să se oprească ploaia, cât de puternic devine și șansa de ploaie oră de oră după aceea. La nivel mondial, și revine la prognoza orară acolo unde datele detaliate nu sunt publicate. Trei lucruri de verificat:",
+        "lead": "Un nowcast de ploaie răspunde la o întrebare foarte practică: am nevoie de umbrelă în următoarea oră sau două? Această pagină citește seria de precipitații la 15 minute de la Open-Meteo pentru a-ți spune dacă plouă chiar acum, aproximativ când se așteaptă să înceapă sau să se oprească ploaia, cât de puternic devine și șansa de ploaie oră de oră după aceea. La nivel mondial, și revine la prognoza orară acolo unde datele detaliate nu sunt publicate. Trei lucruri de verificat:",
         "groups": [
           {
             "label": "Plouă acum?",
@@ -1665,13 +1665,13 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         },
         {
           "q": "De ce afișează uneori o vedere orară în loc de pași de 15 minute?",
-          "a": "Seria de precipitații la 15 minute nu este publicată pentru fiecare model sau regiune. Acolo unde lipsește, vederea trece elegant la prognoza orară a precipitațiilor, astfel încât să obții totuși un nowcast utilizabil."
+          "a": "Seria de precipitații la 15 minute nu este publicată pentru fiecare model sau regiune. Acolo unde lipsește, pagina trece automat la prognoza orară a precipitațiilor, astfel încât să obții totuși un nowcast utilizabil."
         }
       ]
     },
     "soaring": {
       "intro": {
-        "lead": "Zborul termic ține în întregime de aerul care se ridică. Această vedere citește înălțimea stratului limită convectiv — cât de sus pot purta termicele un planor sau o parapantă înainte ca portanța să dispară — împreună cu cât de instabil este aerul (CAPE și indicele de ridicare), baza norilor cumulus care limitează banda utilă și vântul la nivelurile la care zbori efectiv. Totul este calculat în timp real de la Open-Meteo, în întreaga lume. Trei lucruri de verificat:",
+        "lead": "Zborul termic ține în întregime de aerul care se ridică. Această pagină citește înălțimea stratului limită convectiv — cât de sus pot purta termicele un planor sau o parapantă înainte ca portanța să dispară — împreună cu cât de instabil este aerul (CAPE și indicele de ridicare), baza norilor cumulus care limitează banda utilă și vântul la nivelurile la care zbori efectiv. Totul este calculat în timp real de la Open-Meteo, în întreaga lume. Trei lucruri de verificat:",
         "groups": [
           {
             "label": "Plafonul și intensitatea termicii",
@@ -1689,8 +1689,8 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       },
       "faq": [
         {
-          "q": "Ce face o zi bună de zbor termic?",
-          "a": "Un strat limită convectiv gros (plafon termic înalt) împreună cu suficientă instabilitate pentru ca termicele să fie portante, vânturi moderate care să nu le destrame și o bază a norilor suficient de înaltă pentru a oferi o bandă de lucru utilă. Această vedere arată toate cele patru elemente, ca să poți aprecia ziua dintr-o privire."
+          "q": "Ce înseamnă o zi bună de zbor termic?",
+          "a": "Un strat limită convectiv gros (plafon termic înalt) împreună cu suficientă instabilitate pentru ca termicele să fie portante, vânturi moderate care să nu le destrame și o bază a norilor suficient de înaltă pentru a oferi o bandă de lucru utilă. Această pagină arată toate cele patru elemente, ca să poți aprecia ziua dintr-o privire."
         },
         {
           "q": "Ce este înălțimea stratului limită și de ce contează?",
@@ -1704,7 +1704,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "heatstress": {
       "intro": {
-        "lead": "Căldura este periculoasă mai puțin din cauza cifrei de pe termometru, cât din cauza a ceea ce îi face corpului — și asta depinde de umiditate. Această vedere citește temperatura aparentă (resimțită) și temperatura la termometrul umed, cifra care decide cât de bine te mai poate răci transpirația, și le combină într-un nivel de stres termic apropiat de WBGT, de la niciun la extrem. Totul de la Open-Meteo, în întreaga lume. Trei lucruri de verificat:",
+        "lead": "Căldura este periculoasă mai puțin din cauza cifrei de pe termometru, cât din cauza a ceea ce îi face corpului — și asta depinde de umiditate. Această pagină citește temperatura aparentă (resimțită) și temperatura la termometrul umed, cifra care decide cât de bine te mai poate răci transpirația, și le combină într-un nivel de stres termic apropiat de WBGT, de la inexistent la extrem. Totul de la Open-Meteo, în întreaga lume. Trei lucruri de verificat:",
         "groups": [
           {
             "label": "Resimțit vs. termometru umed",
@@ -1727,7 +1727,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         },
         {
           "q": "Ce înseamnă nivelul de stres termic?",
-          "a": "Este o scală apropiată de WBGT, de la niciun, prin moderat, ridicat și foarte ridicat, până la extrem, derivată în principal din temperatura la termometrul umed (sau din temperatura resimțită, unde termometrul umed nu este disponibil). Nivelurile mai ridicate înseamnă că organismul elimină căldura mai puțin eficient, deci efortul devine riscant mai devreme — fiecare nivel vine cu sfaturi de sănătate potrivite."
+          "a": "Este o scală apropiată de WBGT, de la inexistent, prin moderat, ridicat și foarte ridicat, până la extrem, derivată în principal din temperatura la termometrul umed (sau din temperatura resimțită, unde termometrul umed nu este disponibil). Nivelurile mai ridicate înseamnă că organismul elimină căldura mai puțin eficient, deci efortul devine riscant mai devreme — fiecare nivel vine cu sfaturi de sănătate potrivite."
         },
         {
           "q": "De unde provin datele despre stresul termic?",
@@ -1737,7 +1737,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "farming": {
       "intro": {
-        "lead": "Vremea agricolă ține de zona radiculară, nu doar de cer: cât de cald și cât de umed este solul și dacă ploaia ține pasul cu ceea ce transpiră cultura. Această vedere citește temperatura și umiditatea solului la mai multe adâncimi, evapotranspirația de referință (ET0, cererea de apă a culturii) și precipitațiile, apoi calculează bilanțul hidric pe 7 zile — totul de la Open-Meteo, în întreaga lume. Trei lucruri de verificat:",
+        "lead": "Vremea agricolă ține de zona radiculară, nu doar de cer: cât de cald și cât de umed este solul și dacă ploaia ține pasul cu ceea ce transpiră cultura. Această pagină citește temperatura și umiditatea solului la mai multe adâncimi, evapotranspirația de referință (ET0, cererea de apă a culturii) și precipitațiile, apoi calculează bilanțul hidric pe 7 zile — totul de la Open-Meteo, în întreaga lume. Trei lucruri de verificat:",
         "groups": [
           {
             "label": "Profilul solului",
@@ -1774,11 +1774,11 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         "groups": [
           {
             "label": "Valuri și calitate",
-            "text": "Înălțimea și perioada semnificativă a valurilor plus o evaluare aproximativă a calității surfului — hula cu perioadă lungă și înălțime moderată punctează cel mai bine, apa plată sau clăpăneala scurtă de vânt punctează scăzut."
+            "text": "Înălțimea și perioada semnificativă a valurilor plus o evaluare aproximativă a calității surfului — hula cu perioadă lungă și înălțime moderată punctează cel mai bine, apa plată sau clipoceala scurtă de vânt punctează scăzut."
           },
           {
             "label": "Hulă vs. val de vânt",
-            "text": "Înălțimea și perioada hulei de fond, separate de valul generat local de vânt, ca să poți distinge surful curat de clăpăneala bătută de vânt dintr-o privire."
+            "text": "Înălțimea și perioada hulei de fond, separate de valul generat local de vânt, ca să poți distinge surful curat de clipoceala bătută de vânt dintr-o privire."
           },
           {
             "label": "Direcție și temperatură",
@@ -1788,12 +1788,12 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       },
       "faq": [
         {
-          "q": "Ce face o citire bună a prognozei de surf?",
-          "a": "Căutați o înălțime decentă a valurilor împreună cu o perioadă lungă. O hulă de 1,5 m la 14 secunde este surf curat și puternic; aceeași înălțime la 5 secunde este val de vânt scurt și dezordonat. Separarea hulă-față-de-val-de-vânt arată cât din mare este hulă de fond organizată."
+          "q": "Cum arată o prognoză de surf bună?",
+          "a": "Căutați o înălțime decentă a valurilor împreună cu o perioadă lungă. O hulă de 1,5 m la 14 secunde este surf curat și puternic; aceeași înălțime la 5 secunde este val de vânt scurt și dezordonat. Raportul dintre hulă și valul de vânt arată cât din mare este hulă de fond organizată."
         },
         {
           "q": "Care este diferența dintre hulă și valul de vânt?",
-          "a": "Hula este energie cu perioadă lungă care a călătorit de la furtuni îndepărtate și sosește ca valuri curate, ordonate — surful bun. Valul de vânt este clăpăneala cu perioadă scurtă ridicată de vântul local deasupra ei. O pondere mai mare a hulei înseamnă valuri mai curate și mai propice surfului."
+          "a": "Hula este energie cu perioadă lungă care a călătorit de la furtuni îndepărtate și sosește ca valuri curate, ordonate — surful bun. Valul de vânt este clipoceala cu perioadă scurtă ridicată de vântul local deasupra ei. O pondere mai mare a hulei înseamnă valuri mai curate și mai propice surfului."
         },
         {
           "q": "De unde provin datele de surf?",
@@ -1805,11 +1805,11 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
   "el": {
     "mountain": {
       "intro": {
-        "lead": "Ο καιρός του βουνού αφορά ουσιαστικά το υψόμετρο: μια κοιλάδα μπορεί να είναι ήπια ενώ στην κορυφή μαίνεται χιονοθύελλα. Αυτή η όψη διαβάζει το ύψος του ισοϋψούς μηδενικού (το ισόθερμο των 0 °C), μια μοντελοποιημένη χιονογραμμή, καθώς και τη θερμοκρασία και τον άνεμο σε κάθε υψομετρική ζώνη πάνω από την τοποθεσία — το ύψος κάθε ζώνης λαμβάνεται από το γεωδυναμικό ύψος του μοντέλου, επομένως είναι το πραγματικό επίπεδο και όχι μια σταθερή εκτίμηση θερμοβαθμίδας. Όλα από το Open-Meteo, παγκοσμίως. Τρία πράγματα να ελέγξετε:",
+        "lead": "Ο καιρός του βουνού αφορά ουσιαστικά το υψόμετρο: μια κοιλάδα μπορεί να είναι ήπια ενώ στην κορυφή μαίνεται χιονοθύελλα. Αυτή η όψη διαβάζει το ύψος του μηδενικού ισοθέρμου (του ισοθέρμου των 0 °C), μια μοντελοποιημένη χιονογραμμή, καθώς και τη θερμοκρασία και τον άνεμο σε κάθε υψομετρική ζώνη πάνω από την τοποθεσία — το ύψος κάθε ζώνης λαμβάνεται από το γεωδυναμικό ύψος του μοντέλου, επομένως είναι το πραγματικό επίπεδο και όχι μια σταθερή εκτίμηση θερμοβαθμίδας. Όλα από το Open-Meteo, παγκοσμίως. Τρία πράγματα να ελέγξετε:",
         "groups": [
           {
-            "label": "Ισοϋψές μηδενικού & χιονογραμμή",
-            "text": "Το ύψος του ισοϋψούς των 0 °C και το υψόμετρο στο οποίο ο πίπτων υετός μετατρέπεται σε χιόνι — οι δύο αριθμοί που κρίνουν αν βρέχει ή χιονίζει ψηλά, και πού βρίσκεται σήμερα η χιονογραμμή."
+            "label": "Μηδενικό ισόθερμο & χιονογραμμή",
+            "text": "Το ύψος του ισοθέρμου των 0 °C και το υψόμετρο στο οποίο ο πίπτων υετός μετατρέπεται σε χιόνι — οι δύο αριθμοί που κρίνουν αν βρέχει ή χιονίζει ψηλά, και πού βρίσκεται σήμερα η χιονογραμμή."
           },
           {
             "label": "Συνθήκες κατά υψόμετρο",
@@ -1823,8 +1823,8 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       },
       "faq": [
         {
-          "q": "Τι είναι το ισοϋψές μηδενικού και γιατί έχει σημασία;",
-          "a": "Το ισοϋψές μηδενικού είναι το υψόμετρο του ισοθέρμου των 0 °C. Πάνω από αυτό, οι θερμοκρασίες είναι κάτω από το μηδέν και ο πίπτων υετός είναι χιόνι· κάτω από αυτό, είναι βροχή. Στα βουνά κρίνει τη χιονογραμμή, τις συνθήκες χιονοστιβάδας και το αν ένα μονοπάτι είναι παγωμένο — γι' αυτό είναι συχνά ο πιο χρήσιμος μεμονωμένος αριθμός."
+          "q": "Τι είναι το μηδενικό ισόθερμο και γιατί έχει σημασία;",
+          "a": "Το μηδενικό ισόθερμο είναι το υψόμετρο στο οποίο η θερμοκρασία του αέρα πέφτει στους 0 °C. Πάνω από αυτό, οι θερμοκρασίες είναι κάτω από το μηδέν και ο πίπτων υετός είναι χιόνι· κάτω από αυτό, είναι βροχή. Στα βουνά κρίνει τη χιονογραμμή, τις συνθήκες χιονοστιβάδας και το αν ένα μονοπάτι είναι παγωμένο — γι' αυτό είναι συχνά ο πιο χρήσιμος μεμονωμένος αριθμός."
         },
         {
           "q": "Πώς υπολογίζεται η θερμοκρασία στο υψόμετρο;",
@@ -1832,7 +1832,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         },
         {
           "q": "Είναι αυτή πρόγνωση για μια συγκεκριμένη κορυφή;",
-          "a": "Είναι το υψομετρικό προφίλ πάνω από την τοποθεσία: συνθήκες στο υψόμετρο του ίδιου του τόπου συν κάθε υψηλότερη ζώνη. Για μια συγκεκριμένη κορυφή, διαβάστε τη ζώνη που πλησιάζει περισσότερο το ύψος της. Όλα είναι καθοδήγηση μοντέλου από το Open-Meteo, που ενημερώνεται μέσα στην ημέρα."
+          "a": "Είναι το υψομετρικό προφίλ πάνω από την τοποθεσία: συνθήκες στο υψόμετρο του ίδιου του τόπου συν κάθε υψηλότερη ζώνη. Για μια συγκεκριμένη κορυφή, διαβάστε τη ζώνη που πλησιάζει περισσότερο το ύψος της. Όλα είναι ενδεικτικές εκτιμήσεις μοντέλου από το Open-Meteo και ενημερώνονται μέσα στην ημέρα."
         }
       ]
     },
@@ -1846,7 +1846,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Χρονισμός έναρξης & λήξης",
-            "text": "Το χρονοδιάγραμμα 15 λεπτών δείχνει πότε αναμένεται να αρχίσει η επόμενη βροχή και πότε θα κοπάσει, με δείκτες στις μπάρες ώστε ο χρονισμός να είναι προφανής με μια ματιά."
+            "text": "Η χρονογραμμή 15 λεπτών δείχνει πότε αναμένεται να αρχίσει η επόμενη βροχή και πότε θα κοπάσει, με δείκτες στις μπάρες ώστε ο χρονισμός να είναι προφανής με μια ματιά."
           },
           {
             "label": "Ωριαία πιθανότητα βροχής",
@@ -1857,15 +1857,15 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       "faq": [
         {
           "q": "Θα βρέξει την επόμενη ώρα;",
-          "a": "Ακριβώς γι' αυτό είναι η άμεση πρόγνωση. Η ένδειξη κατάστασης σας λέει αν πέφτει βροχή αυτή τη στιγμή, και αν είναι στεγνά, το χρονοδιάγραμμα εκτιμά σε πόσα λεπτά αναμένεται να αρχίσει η βροχή. Πέρα από τις δύο ώρες, χρησιμοποιήστε τις μπάρες ωριαίας πιθανότητας βροχής."
+          "a": "Ακριβώς γι' αυτό είναι η άμεση πρόγνωση. Η ένδειξη κατάστασης σας λέει αν πέφτει βροχή αυτή τη στιγμή, και αν είναι στεγνά, η χρονογραμμή εκτιμά σε πόσα λεπτά αναμένεται να αρχίσει η βροχή. Πέρα από τις δύο ώρες, χρησιμοποιήστε τις μπάρες ωριαίας πιθανότητας βροχής."
         },
         {
           "q": "Πόσο ακριβής είναι ο χρονισμός;",
-          "a": "Ο χρονισμός μικρής εμβέλειας είναι συνήθως ακριβής εντός 10–20 λεπτών, αλλά μπορεί να μετατοπιστεί, ιδίως με συναγωγικές μπόρες και καταιγίδες που σχηματίζονται και διαλύονται γρήγορα. Αντιμετωπίστε τους χρόνους έναρξης και λήξης ως καλύτερη εκτίμηση και ελέγξτε ξανά καθώς πλησιάζει η στιγμή."
+          "a": "Ο βραχυπρόθεσμος χρονισμός είναι συνήθως ακριβής εντός 10–20 λεπτών, αλλά μπορεί να μετατοπιστεί, ιδίως με συναγωγικές μπόρες και καταιγίδες που σχηματίζονται και διαλύονται γρήγορα. Αντιμετωπίστε τους χρόνους έναρξης και λήξης ως καλύτερη εκτίμηση και ελέγξτε ξανά καθώς πλησιάζει η στιγμή."
         },
         {
           "q": "Γιατί ορισμένες φορές εμφανίζεται ωριαία όψη αντί για βήματα 15 λεπτών;",
-          "a": "Η σειρά υετού 15 λεπτών δεν δημοσιεύεται για κάθε μοντέλο ή περιοχή. Όπου λείπει, η όψη υποχωρεί ομαλά στην ωριαία πρόγνωση υετού ώστε να έχετε και πάλι μια χρήσιμη άμεση πρόγνωση."
+          "a": "Η σειρά υετού 15 λεπτών δεν δημοσιεύεται για κάθε μοντέλο ή περιοχή. Όπου λείπει, η σελίδα περνά αυτόματα στην ωριαία πρόγνωση υετού ώστε να έχετε και πάλι μια χρήσιμη άμεση πρόγνωση."
         }
       ]
     },
@@ -1890,15 +1890,15 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       "faq": [
         {
           "q": "Τι κάνει μια καλή ημέρα ανεμοπορίας;",
-          "a": "Ένα βαθύ συναγωγικό οριακό στρώμα (υψηλή οροφή θερμικών) σε συνδυασμό με αρκετή αστάθεια ώστε τα θερμικά να είναι ανωστικά, μέτριους ανέμους ώστε να μη διαλύονται, και μια βάση νεφών αρκετά υψηλή για μια χρήσιμη ζώνη εργασίας. Αυτή η όψη δείχνει και τα τέσσερα, ώστε να κρίνετε την ημέρα με μια ματιά."
+          "a": "Ένα βαθύ συναγωγικό οριακό στρώμα (υψηλή οροφή θερμικών) σε συνδυασμό με αρκετή αστάθεια ώστε τα θερμικά να έχουν καλή άνωση, μέτριους ανέμους ώστε να μη διαλύονται, και μια βάση νεφών αρκετά υψηλή για μια χρήσιμη ζώνη εργασίας. Αυτή η όψη δείχνει και τα τέσσερα, ώστε να κρίνετε την ημέρα με μια ματιά."
         },
         {
           "q": "Τι είναι το ύψος του οριακού στρώματος και γιατί έχει σημασία;",
-          "a": "Είναι το βάθος του αέρα που αναταράσσεται από τα ανερχόμενα θερμικά — στην πράξη η οροφή στην οποία μπορεί να σας ανεβάσει ένα θερμικό πριν σβήσει η άνωση. Ένα υψηλότερο οριακό στρώμα σημαίνει υψηλότερες αναρριχήσεις και περισσότερη ολίσθηση μεταξύ των θερμικών, γι' αυτό είναι το κύριο μέγεθος για την ανεμοπορία."
+          "a": "Είναι το βάθος του αέρα που αναταράσσεται από τα ανερχόμενα θερμικά — στην πράξη η οροφή στην οποία μπορεί να σας ανεβάσει ένα θερμικό πριν σβήσει η άνωση. Ένα υψηλότερο οριακό στρώμα σημαίνει ψηλότερες ανόδους και περισσότερη ολίσθηση μεταξύ των θερμικών, γι' αυτό είναι το κύριο μέγεθος για την ανεμοπορία."
         },
         {
           "q": "Από πού προέρχονται τα δεδομένα ανεμοπορίας;",
-          "a": "Το ύψος του οριακού στρώματος, το CAPE, ο δείκτης ανύψωσης και οι άνεμοι υψηλά υπολογίζονται από αριθμητικά μετεωρολογικά μοντέλα μέσω του Open-Meteo, παγκοσμίως. Είναι καθοδήγηση μοντέλου που ενημερώνεται μέσα στην ημέρα — ελέγχετε πάντα την επίσημη αεροπορική πρόγνωση και την πρόγνωση του πεδίου πριν την πτήση."
+          "a": "Το ύψος του οριακού στρώματος, το CAPE, ο δείκτης ανύψωσης και οι άνεμοι υψηλά υπολογίζονται από αριθμητικά μετεωρολογικά μοντέλα μέσω του Open-Meteo, παγκοσμίως. Είναι ενδεικτική εκτίμηση μοντέλου που ενημερώνεται μέσα στην ημέρα — ελέγχετε πάντα την επίσημη αεροπορική πρόγνωση και την πρόγνωση του πεδίου πριν την πτήση."
         }
       ]
     },
@@ -1912,7 +1912,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Επίπεδο ώρα με την ώρα",
-            "text": "Ένα χρωματικά κωδικοποιημένο επίπεδο θερμικής καταπόνησης για κάθε ώρα της ημέρας, ώστε να βλέπετε πότε περνά από μέτριο σε υψηλό ή ακραίο και να χρονίζετε τη δραστηριότητα γύρω από τα δροσερότερα παράθυρα."
+            "text": "Ένα χρωματικά κωδικοποιημένο επίπεδο θερμικής καταπόνησης για κάθε ώρα της ημέρας, ώστε να βλέπετε πότε περνά από μέτριο σε υψηλό ή ακραίο και να προγραμματίζετε τη δραστηριότητα στα δροσερότερα διαστήματα."
           },
           {
             "label": "Πρόγνωση & συμβουλές",
@@ -1923,15 +1923,15 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       "faq": [
         {
           "q": "Ποια είναι η διαφορά μεταξύ αισθητής θερμοκρασίας και θερμοκρασίας υγρού βολβού;",
-          "a": "Η αισθητή θερμοκρασία είναι το πόσο ζεστό φαίνεται μόλις ενσωματωθούν υγρασία, άνεμος και ήλιος — ένα μέγεθος άνεσης. Η θερμοκρασία υγρού βολβού είναι ένα φυσικό όριο: η χαμηλότερη θερμοκρασία που μπορεί να φτάσει το σώμα με την εφίδρωση στην τρέχουσα υγρασία. Η υψηλή υγρασία ανεβάζει τον υγρό βολβό και παραλύει τη δροσιά της εφίδρωσης, γι' αυτό αυτή, και όχι η θερμοκρασία αέρα, κινεί τον πραγματικό κίνδυνο της ζέστης."
+          "a": "Η αισθητή θερμοκρασία είναι το πόσο ζεστό φαίνεται μόλις ενσωματωθούν υγρασία, άνεμος και ήλιος — ένα μέγεθος άνεσης. Η θερμοκρασία υγρού βολβού είναι ένα φυσικό όριο: η χαμηλότερη θερμοκρασία που μπορεί να φτάσει το σώμα με την εφίδρωση στην τρέχουσα υγρασία. Η υψηλή υγρασία ανεβάζει τον υγρό βολβό και εξουδετερώνει τη δροσιστική δράση της εφίδρωσης, γι' αυτό αυτή, και όχι η θερμοκρασία αέρα, καθορίζει τον πραγματικό κίνδυνο της ζέστης."
         },
         {
           "q": "Τι σημαίνει το επίπεδο θερμικής καταπόνησης;",
-          "a": "Είναι μια κλίμακα κοντά στο WBGT, από καμία μέσω μέτριας, υψηλής και πολύ υψηλής έως ακραία, που προκύπτει κυρίως από τη θερμοκρασία υγρού βολβού (ή την αισθητή θερμοκρασία όπου ο υγρός βολβός δεν είναι διαθέσιμος). Τα υψηλότερα επίπεδα σημαίνουν ότι το σώμα αποβάλλει θερμότητα λιγότερο αποτελεσματικά, οπότε η προσπάθεια γίνεται επικίνδυνη νωρίτερα — κάθε επίπεδο συνοδεύεται από αντίστοιχες συμβουλές υγείας."
+          "a": "Είναι μια κλίμακα κοντά στο WBGT με πέντε βαθμίδες («καμία», «μέτρια», «υψηλή», «πολύ υψηλή» και «ακραία»), που προκύπτει κυρίως από τη θερμοκρασία υγρού βολβού (ή την αισθητή θερμοκρασία όπου ο υγρός βολβός δεν είναι διαθέσιμος). Τα υψηλότερα επίπεδα σημαίνουν ότι το σώμα αποβάλλει θερμότητα λιγότερο αποτελεσματικά, οπότε η προσπάθεια γίνεται επικίνδυνη νωρίτερα — κάθε επίπεδο συνοδεύεται από αντίστοιχες συμβουλές υγείας."
         },
         {
           "q": "Από πού προέρχονται τα δεδομένα θερμικής καταπόνησης;",
-          "a": "Η αισθητή θερμοκρασία και η θερμοκρασία υγρού βολβού, η υγρασία και η υπεριώδης ακτινοβολία υπολογίζονται από αριθμητικά μετεωρολογικά μοντέλα μέσω του Open-Meteo, παγκοσμίως, και το επίπεδο θερμικής καταπόνησης προκύπτει από αυτά. Όλα είναι καθοδήγηση μοντέλου που ενημερώνεται μέσα στην ημέρα, όχι υποκατάστατο των επίσημων προειδοποιήσεων καύσωνα."
+          "a": "Η αισθητή θερμοκρασία και η θερμοκρασία υγρού βολβού, η υγρασία και η υπεριώδης ακτινοβολία υπολογίζονται από αριθμητικά μετεωρολογικά μοντέλα μέσω του Open-Meteo, παγκοσμίως, και το επίπεδο θερμικής καταπόνησης προκύπτει από αυτά. Όλα είναι ενδεικτικές εκτιμήσεις μοντέλου που ενημερώνονται μέσα στην ημέρα, όχι υποκατάστατο των επίσημων προειδοποιήσεων καύσωνα."
         }
       ]
     },
@@ -1945,11 +1945,11 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Υδατικό ισοζύγιο",
-            "text": "Αναφορά ET0 έναντι βροχόπτωσης στις επόμενες 7 ημέρες — το ισοζύγιο βροχής μείον ζήτησης που κρίνει αν το έδαφος ξηραίνεται και χρειάζεται άρδευση, ή αν οι αγροί παραμένουν υγροί."
+            "text": "Η ET0 αναφοράς έναντι της βροχόπτωσης στις επόμενες 7 ημέρες — το ισοζύγιο βροχής μείον ζήτησης που κρίνει αν το έδαφος ξηραίνεται και χρειάζεται άρδευση, ή αν οι αγροί παραμένουν υγροί."
           },
           {
             "label": "Ψεκασμός & παγετός",
-            "text": "Ένα κατά προσέγγιση παράθυρο ψεκασμού και εργασιών αγρού από τον άνεμο και τη βροχή, συν επιτήρηση παγετού για τις νύχτες που έρχονται, ώστε η μετατόπιση, το ξέπλυμα και οι ζημιές από ψύχος να είναι ορατά με μια ματιά."
+            "text": "Ένα κατά προσέγγιση παράθυρο ψεκασμού και εργασιών αγρού από τον άνεμο και τη βροχή, συν επιτήρηση παγετού για τις νύχτες που έρχονται, ώστε η παράσυρση του ψεκαστικού νέφους, το ξέπλυμα και οι ζημιές από ψύχος να είναι ορατά με μια ματιά."
           }
         ]
       },
@@ -5813,7 +5813,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "各海拔实况",
-            "text": "从地点自身海拔向上直至高山层的各层气温和风力，让你能读取实际前往高度处的状况。"
+            "text": "从地点自身海拔向上直至高山层的各层气温和风力，让你了解实际要到达的高度上的状况。"
           },
           {
             "label": "降雪展望",
@@ -5842,7 +5842,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         "groups": [
           {
             "label": "现在在下雨吗？",
-            "text": "对此刻的明确状态判读，附当前强度——小、中或大——以及以mm/h为单位的降水率。"
+            "text": "对此刻的明确状态判读，附当前强度——小、中或大——以及以mm/h为单位的降水强度。"
           },
           {
             "label": "开始与停止时间",
@@ -5865,13 +5865,13 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         },
         {
           "q": "为何有时显示逐小时视图而非15分钟步长？",
-          "a": "并非每个模式或地区都发布15分钟降水序列。在缺失处，视图会优雅地降级为逐小时降水预报，使你仍能获得可用的临近预报。"
+          "a": "并非每个模式或地区都发布15分钟降水序列。在缺失处，视图会自动改用逐小时降水预报，使你仍能获得可用的临近预报。"
         }
       ]
     },
     "soaring": {
       "intro": {
-        "lead": "翱翔的关键在于上升的气流。本视图读取对流边界层高度——热气流在升力消失前能把滑翔机或滑翔伞带到多高——以及空气的不稳定度（CAPE和抬升指数）、封顶有用飞行带的积云云底，还有你实际飞行高度的风力。一切由Open-Meteo实时计算，覆盖全球。三点值得查看：",
+        "lead": "翱翔的关键在于上升的气流。本视图读取对流边界层高度——热气流在升力消失前能把滑翔机或滑翔伞带到多高——以及空气的不稳定度（CAPE和抬升指数）、决定可用飞行高度上限的积云云底，还有你实际飞行高度的风力。一切由Open-Meteo实时计算，覆盖全球。三点值得查看：",
         "groups": [
           {
             "label": "热气流顶与强度",
@@ -5883,7 +5883,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "高空风",
-            "text": "地面以及925和850 hPa高度的风，让你判断漂移，以及当天在高处是否可飞或被风吹散。"
+            "text": "地面以及925和850 hPa高度的风，让你判断漂移，以及当天高处是可飞还是风大难飞。"
           }
         ]
       },
@@ -5894,7 +5894,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         },
         {
           "q": "什么是边界层高度，为何重要？",
-          "a": "它是被上升热气流搅动的气层厚度——实际上就是热气流在升力消失前能把你带到的上限。更高的边界层意味着爬升更高、热气流之间的滑翔更多，这正是它成为翱翔头号数字的原因。"
+          "a": "它是被上升热气流搅动的气层厚度——实际上就是热气流在升力消失前能把你带到的上限。更高的边界层意味着爬升更高、热气流之间的滑翔更多，这正是它成为翱翔最关键指标的原因。"
         },
         {
           "q": "翱翔数据来自哪里？",
@@ -5927,7 +5927,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         },
         {
           "q": "热应激等级意味着什么？",
-          "a": "它是一个从无、经中度、高、很高直至极端的近WBGT尺度，主要由湿球温度导出（湿球不可用时用体感温度）。等级越高，身体散热越低效，用力也就越早变得危险——每个等级都附有相应的健康建议。"
+          "a": "它是一个从无、经中度、高、很高直至极端的近WBGT尺度，主要由湿球温度导出（湿球不可用时用体感温度）。等级越高，身体散热越低效，体力活动也就越早变得危险——每个等级都附有相应的健康建议。"
         },
         {
           "q": "热应激数据来自哪里？",
@@ -5970,7 +5970,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "surf": {
       "intro": {
-        "lead": "冲浪预报读取某海岸线的海洋模式，并区分对冲浪者重要的海面成分：造就可乘之浪的洁净长周期涌浪、坐在其上的局地风浪碎浪，以及决定你潜水服的水温。每一项数据都来自Open-Meteo海洋模式的实时数据，沿全球海岸覆盖。三点值得查看：",
+        "lead": "冲浪预报读取某海岸线的海洋模式，并区分对冲浪者重要的海面成分：造就可乘之浪的洁净长周期涌浪、叠加在其上的局地风浪碎浪，以及决定你潜水服的水温。每一项数据都来自Open-Meteo海洋模式的实时数据，沿全球海岸覆盖。三点值得查看：",
         "groups": [
           {
             "label": "浪况与质量",
@@ -5989,7 +5989,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       "faq": [
         {
           "q": "如何判读一份好的冲浪预报？",
-          "a": "寻找不错的浪高配合长周期。14秒的1.5 m涌浪是洁净、有力的冲浪；同样浪高但5秒则是短促、杂乱的风浪。涌浪对风浪的分解显示海面中有多少是有序的地涌。"
+          "a": "要看浪高适中、周期够长。14秒的1.5 m涌浪是洁净、有力的冲浪；同样浪高但5秒则是短促、杂乱的风浪。涌浪对风浪的分解显示海面中有多少是有序的地涌。"
         },
         {
           "q": "涌浪和风浪有何区别？",
@@ -6005,7 +6005,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
   "ko": {
     "mountain": {
       "intro": {
-        "lead": "산악 날씨는 결국 고도에 관한 것입니다: 계곡은 온화한데 정상은 눈보라에 휩싸일 수 있습니다. 이 화면은 어는점 고도(0 °C 등온선), 모델로 산출한 설선, 그리고 지점 상공의 고도대별 기온과 바람을 읽어냅니다. 각 고도대의 높이는 모델의 지위고도에서 가져오므로 고정된 기온감률 추정이 아닌 실제 고도입니다. 모두 Open-Meteo에서, 전 세계로. 확인할 세 가지:",
+        "lead": "산악 날씨는 결국 고도에 관한 것입니다: 계곡은 온화한데 정상은 눈보라에 휩싸일 수 있습니다. 이 화면은 어는점 고도(0 °C 등온선), 모델로 산출한 설선, 그리고 지점 상공의 고도대별 기온과 바람을 읽어냅니다. 각 고도대의 높이는 모델의 지위고도에서 가져오므로 고정된 기온감률 추정이 아닌 실제 고도입니다. 모두 Open-Meteo 데이터로 전 세계를 다룹니다. 확인할 세 가지:",
         "groups": [
           {
             "label": "어는점과 설선",
@@ -6024,11 +6024,11 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       "faq": [
         {
           "q": "어는점 고도란 무엇이며 왜 중요한가요?",
-          "a": "어는점 고도는 0 °C 등온선의 높이입니다. 그 위에서는 기온이 영하이고 내리는 강수가 눈이며, 그 아래에서는 비입니다. 산에서는 설선, 눈사태 조건, 그리고 등산로가 결빙되었는지를 결정하므로: 종종 가장 유용한 단 하나의 숫자입니다."
+          "a": "어는점 고도는 0 °C 등온선의 높이입니다. 그 위에서는 기온이 영하이고 내리는 강수가 눈이며, 그 아래에서는 비입니다. 산에서는 설선, 눈사태 조건, 그리고 등산로가 결빙되었는지를 결정하므로 종종 가장 유용한 단 하나의 숫자입니다."
         },
         {
           "q": "고도별 기온은 어떻게 산출하나요?",
-          "a": "기상 모델의 기압면 필드에서 나오며, 각 고도대의 정확한 높이는 해당 기압면의 모델 지위고도: 즉 고정된 기온감률 가정이 아닌 오늘 그 면의 실제 고도입니다. 그래서 고도대의 높이가 날마다 조금씩 달라집니다."
+          "a": "기상 모델의 기압면 필드에서 나오며, 각 고도대의 정확한 높이는 해당 기압면의 모델 지위고도, 즉 고정된 기온감률 가정이 아닌 오늘 그 면의 실제 고도입니다. 그래서 고도대의 높이가 날마다 조금씩 달라집니다."
         },
         {
           "q": "이것이 특정 정상에 대한 예보인가요?",
@@ -6038,7 +6038,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "nowcast": {
       "intro": {
-        "lead": "비 초단기예보는 아주 실용적인 질문 하나에 답합니다: 앞으로 한두 시간 안에 우산이 필요할까? 이 화면은 Open-Meteo의 15분 강수 시계열을 읽어 지금 비가 오는지, 비가 대략 언제 시작하거나 그칠 것으로 예상되는지, 얼마나 강해지는지, 그 이후 시간별 강수 확률을 알려줍니다. 전 세계로, 그리고 세밀한 데이터가 제공되지 않는 곳에서는 시간별 예보로 대체합니다. 확인할 세 가지:",
+        "lead": "비 초단기예보는 아주 실용적인 질문 하나에 답합니다: 앞으로 한두 시간 안에 우산이 필요할까? 이 화면은 Open-Meteo의 15분 강수 시계열을 읽어 지금 비가 오는지, 비가 대략 언제 시작하거나 그칠 것으로 예상되는지, 얼마나 강해지는지, 그 이후 시간별 강수 확률을 알려줍니다. 전 세계를 대상으로 하며, 세밀한 데이터가 제공되지 않는 곳에서는 시간별 예보로 대체합니다. 확인할 세 가지:",
         "groups": [
           {
             "label": "지금 비가 오나요?",
@@ -6050,7 +6050,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "시간별 강수 확률",
-            "text": "2시간 초단기예보 창이 끝난 뒤 하루 더 뒤로 전망을 확장하는 시간별 강수 확률 전망입니다."
+            "text": "2시간 초단기예보 창이 끝난 뒤 그날 늦은 시간까지 전망을 넓혀 주는 시간별 강수 확률 전망입니다."
           }
         ]
       },
@@ -6071,7 +6071,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "soaring": {
       "intro": {
-        "lead": "활공은 오로지 상승하는 공기에 달려 있습니다. 이 화면은 대류 경계층 고도(상승력이 소멸되기 전 열상승기류가 글라이더나 패러글라이더를 얼마나 높이 데려갈 수 있는지)와 함께 공기가 얼마나 불안정한지(CAPE와 리프티드 지수), 유용한 대역을 덮는 적운 운저, 그리고 실제로 비행하는 고도의 바람을 읽어냅니다. 모든 것이 Open-Meteo에서 전 세계로 실시간 계산됩니다. 확인할 세 가지:",
+        "lead": "활공은 오로지 상승하는 공기에 달려 있습니다. 이 화면은 대류 경계층 고도(상승력이 소멸되기 전 열상승기류가 글라이더나 패러글라이더를 얼마나 높이 데려갈 수 있는지)와 함께 공기가 얼마나 불안정한지(CAPE와 리프티드 지수), 활공에 쓸 수 있는 고도 폭의 상한이 되는 적운 운저, 그리고 실제로 비행하는 고도의 바람을 읽어냅니다. 모든 것이 Open-Meteo에서 전 세계로 실시간 계산됩니다. 확인할 세 가지:",
         "groups": [
           {
             "label": "열상승 상한과 강도",
@@ -6083,32 +6083,32 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "상층 바람",
-            "text": "지면과 925, 850 hPa 고도의 바람으로, 흐름과 표류를 판단하고 그날이 높은 고도에서 비행 가능한지 아니면 바람에 무너졌는지 가늠할 수 있습니다."
+            "text": "지면과 925, 850 hPa 고도의 바람으로, 흐름과 표류를 판단하고 그날이 높은 고도에서 비행 가능한지 아니면 바람이 너무 강해 비행이 어려운지 가늠할 수 있습니다."
           }
         ]
       },
       "faq": [
         {
           "q": "좋은 활공 날은 무엇으로 결정되나요?",
-          "a": "깊은 대류 경계층(높은 열상승 상한)에 열상승기류가 부력을 갖기에 충분한 불안정도, 열상승기류가 찢기지 않을 만한 적당한 바람, 그리고 유용한 작동 대역을 줄 만큼 높은 운저가 결합되어야 합니다. 이 화면은 이 네 가지를 모두 보여주어 그날을 한눈에 판단할 수 있게 합니다."
+          "a": "깊은 대류 경계층(높은 열상승 상한)에 열상승기류가 부력을 갖기에 충분한 불안정도, 열상승기류가 찢기지 않을 만한 적당한 바람, 그리고 활공할 고도 폭이 충분히 나올 만큼 높은 운저가 결합되어야 합니다. 이 화면은 이 네 가지를 모두 보여주어 그날을 한눈에 판단할 수 있게 합니다."
         },
         {
           "q": "경계층 고도란 무엇이며 왜 중요한가요?",
-          "a": "상승하는 열상승기류로 뒤섞이는 공기층의 두께: 실제로는 상승력이 소멸되기 전 열상승기류가 여러분을 데려갈 수 있는 상한입니다. 경계층이 높을수록 더 높이 오르고 열상승기류 사이를 더 많이 활공할 수 있으므로, 활공의 대표 숫자입니다."
+          "a": "상승하는 열상승기류로 뒤섞이는 공기층의 두께로, 실제로는 상승력이 소멸되기 전 열상승기류가 여러분을 데려갈 수 있는 상한입니다. 경계층이 높을수록 더 높이 오르고 열상승기류 사이를 더 많이 활공할 수 있으므로, 활공의 대표 숫자입니다."
         },
         {
           "q": "활공 데이터는 어디에서 오나요?",
-          "a": "경계층 고도, CAPE, 리프티드 지수, 상층 바람은 Open-Meteo를 통해 수치예보모델로 전 세계에 걸쳐 계산됩니다. 하루 동안 갱신되는 모델 가이던스이니: 비행 전에 항상 공식 항공 및 이륙장 예보를 교차 확인하세요."
+          "a": "경계층 고도, CAPE, 리프티드 지수, 상층 바람은 Open-Meteo를 통해 수치예보모델로 전 세계에 걸쳐 계산됩니다. 하루 동안 갱신되는 모델 가이던스이니, 비행 전에 항상 공식 항공 및 이륙장 예보를 교차 확인하세요."
         }
       ]
     },
     "heatstress": {
       "intro": {
-        "lead": "더위가 위험한 것은 온도계의 숫자 때문이라기보다 그것이 몸에 하는 작용 때문이며, 그것은 습도에 달려 있습니다. 이 화면은 체감온도와 습구온도(땀이 여전히 얼마나 몸을 식힐 수 있는지를 결정하는 값)를 읽어 없음에서 극심까지 WBGT 근사 열 스트레스 등급으로 융합합니다. 모두 Open-Meteo에서, 전 세계로. 확인할 세 가지:",
+        "lead": "더위가 위험한 것은 온도계의 숫자 때문이라기보다 그것이 몸에 하는 작용 때문이며, 그것은 습도에 달려 있습니다. 이 화면은 체감온도와 습구온도(땀이 여전히 얼마나 몸을 식힐 수 있는지를 결정하는 값)를 읽어 없음에서 극심까지 WBGT 근사 열 스트레스 등급으로 융합합니다. 모두 Open-Meteo 데이터로 전 세계를 다룹니다. 확인할 세 가지:",
         "groups": [
           {
             "label": "체감온도 대 습구온도",
-            "text": "체감온도는 습도, 바람, 햇볕을 아우르며, 습구온도는 냉엄한 생리적 한계: 땀이 더 이상 몸을 식힐 수 없는 지점입니다. 둘을 함께 보면 더위가 실제로 어떻게 느껴지고 얼마나 위험한지를 알 수 있습니다."
+            "text": "체감온도는 습도, 바람, 햇볕을 아우르며, 습구온도는 냉엄한 생리적 한계, 즉 땀이 더 이상 몸을 식힐 수 없는 지점입니다. 둘을 함께 보면 더위가 실제로 어떻게 느껴지고 얼마나 위험한지를 알 수 있습니다."
           },
           {
             "label": "시간별 등급",
@@ -6123,11 +6123,11 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       "faq": [
         {
           "q": "체감온도와 습구온도의 차이는 무엇인가요?",
-          "a": "체감온도는 습도, 바람, 햇볕을 아울렀을 때 얼마나 덥게 느껴지는지: 하나의 쾌적 지표입니다. 습구온도는 물리적 한계입니다: 현재 습도에서 몸이 땀을 흘려 도달할 수 있는 가장 낮은 온도. 높은 습도는 습구온도를 끌어올리고 땀 냉각을 무력화하며, 그래서 기온이 아니라 습구온도가 실제 더위의 위험을 좌우합니다."
+          "a": "체감온도는 습도, 바람, 햇볕을 아울렀을 때 얼마나 덥게 느껴지는지를 나타내는 쾌적 지표입니다. 습구온도는 물리적 한계입니다: 현재 습도에서 몸이 땀을 흘려 도달할 수 있는 가장 낮은 온도. 높은 습도는 습구온도를 끌어올리고 땀 냉각을 무력화하며, 그래서 기온이 아니라 습구온도가 실제 더위의 위험을 좌우합니다."
         },
         {
           "q": "열 스트레스 등급은 무엇을 뜻하나요?",
-          "a": "없음에서 보통, 높음, 매우 높음을 거쳐 극심까지 이어지는 WBGT 근사 척도로, 주로 습구온도(습구온도를 이용할 수 없는 경우 체감온도)에서 도출됩니다. 등급이 높을수록 몸이 열을 덜 효과적으로 방출하므로 활동이 더 일찍 위험해지며: 각 등급에는 그에 맞는 건강 조언이 함께합니다."
+          "a": "없음에서 보통, 높음, 매우 높음을 거쳐 극심까지 이어지는 WBGT 근사 척도로, 주로 습구온도(습구온도를 이용할 수 없는 경우 체감온도)에서 도출됩니다. 등급이 높을수록 몸이 열을 덜 효과적으로 방출하므로 활동이 더 일찍 위험해집니다. 각 등급에는 그에 맞는 건강 조언이 함께합니다."
         },
         {
           "q": "열 스트레스 데이터는 어디에서 오나요?",
@@ -6137,7 +6137,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "farming": {
       "intro": {
-        "lead": "농업 날씨는 하늘만이 아니라 근권에 관한 것입니다: 토양이 얼마나 따뜻하고 얼마나 습한지, 그리고 강우가 작물이 증산하는 양을 따라잡고 있는지. 이 화면은 여러 깊이의 토양 온도와 수분, 기준 증발산량(ET0, 작물의 물 수요), 강수를 읽어 7일 물 수지를 산출합니다. 모두 Open-Meteo에서, 전 세계로. 확인할 세 가지:",
+        "lead": "농업 날씨는 하늘만이 아니라 근권에 관한 것입니다: 토양이 얼마나 따뜻하고 얼마나 습한지, 그리고 강우가 작물이 증산하는 양을 따라잡고 있는지. 이 화면은 여러 깊이의 토양 온도와 수분, 기준 증발산량(ET0, 작물의 물 수요), 강수를 읽어 7일 물 수지를 산출합니다. 모두 Open-Meteo 데이터로 전 세계를 다룹니다. 확인할 세 가지:",
         "groups": [
           {
             "label": "토양 프로파일",
@@ -6149,7 +6149,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "방제와 서리",
-            "text": "바람과 강우로부터 산출한 대략적인 방제·포장 작업 시간대에 더해 앞으로의 밤을 위한 서리 감시로, 약제 표류, 씻김, 냉해를 한눈에 볼 수 있습니다."
+            "text": "바람과 강우로부터 산출한 대략적인 방제·포장 작업 시간대에 더해 앞으로의 밤을 위한 서리 감시로, 약제 비산, 빗물 유실, 냉해를 한눈에 볼 수 있습니다."
           }
         ]
       },
@@ -6164,7 +6164,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         },
         {
           "q": "이것이 직접 포장을 살펴보는 것을 대체하나요?",
-          "a": "아닙니다. 이것은 Open-Meteo의 모델 가이던스: 지점의 격자 셀에 대한 토양, ET0, 강우이며 하루 동안 갱신됩니다. 국지적 토양 유형, 경사, 배수, 작물 생육 단계가 실제 상황을 바꾸므로, 계획을 세우는 데 활용하되 항상 현장에서 확인하세요."
+          "a": "아닙니다. 이것은 Open-Meteo의 모델 가이던스로, 지점의 격자 셀에 대한 토양, ET0, 강우이며 하루 동안 갱신됩니다. 국지적 토양 유형, 경사, 배수, 작물 생육 단계가 실제 상황을 바꾸므로, 계획을 세우는 데 활용하되 항상 현장에서 확인하세요."
         }
       ]
     },
@@ -6178,7 +6178,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "너울 대 풍파",
-            "text": "국지적 바람으로 생긴 파도에서 지상 너울의 파고와 주기를 분리하여, 깨끗한 서핑과 바람에 무너진 잔물결을 한눈에 구별할 수 있습니다."
+            "text": "국지적 바람으로 생긴 파도에서 장주기 너울의 파고와 주기를 분리하여, 깨끗한 서핑과 바람에 흐트러진 잔물결을 한눈에 구별할 수 있습니다."
           },
           {
             "label": "방향과 온도",
@@ -6188,12 +6188,12 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       },
       "faq": [
         {
-          "q": "좋은 서핑 예보 판독은 무엇으로 결정되나요?",
-          "a": "적당한 파고에 긴 주기가 결합된 것을 찾으세요. 14초 주기의 1.5 m 너울은 깨끗하고 강력한 서핑이며, 같은 높이라도 5초 주기는 짧고 지저분한 풍파입니다. 너울 대 풍파 비중은 바다가 정돈된 지상 너울로 얼마나 이루어졌는지를 보여줍니다."
+          "q": "좋은 서핑 조건은 무엇으로 판단하나요?",
+          "a": "적당한 파고에 긴 주기가 결합된 것을 찾으세요. 14초 주기의 1.5 m 너울은 깨끗하고 강력한 서핑이며, 같은 높이라도 5초 주기는 짧고 지저분한 풍파입니다. 너울 대 풍파 비중은 바다가 정돈된 장주기 너울로 얼마나 이루어졌는지를 보여줍니다."
         },
         {
           "q": "너울과 풍파의 차이는 무엇인가요?",
-          "a": "너울은 먼 폭풍에서 이동해 와 깨끗하고 정돈된 파도로 도착하는 장주기 에너지: 좋은 서핑입니다. 풍파는 그 위에 국지적 바람이 일으키는 단주기 잔물결입니다. 너울 비중이 클수록 더 깨끗하고 서핑하기 좋은 파도를 의미합니다."
+          "a": "너울은 먼 폭풍에서 이동해 와 깨끗하고 정돈된 파도로 도착하는 장주기 에너지로, 좋은 서핑을 만듭니다. 풍파는 그 위에 국지적 바람이 일으키는 단주기 잔물결입니다. 너울 비중이 클수록 더 깨끗하고 서핑하기 좋은 파도를 의미합니다."
         },
         {
           "q": "서핑 데이터는 어디에서 오나요?",

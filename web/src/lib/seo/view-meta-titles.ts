@@ -195,7 +195,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
   ro: {
     hourly: "Vremea din oră în oră — următoarele 48 de ore",
     copilot: "Copilot meteo cu IA — întreabă orice despre vreme",
-    pro: "Prognoze pro — solar, agricultură și marină",
+    pro: "Prognoze pro — solare, agricole și maritime",
     severe: "Vreme severă și avertizări — alerte în direct",
     flight: "Meteo aeronautică — METAR, TAF și categorie",
   },
@@ -250,7 +250,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
   },
   zh: {
     hourly: "逐小时天气预报——未来48小时逐时详细预报",
-    copilot: "AI天气副驾——随时提问任何与天气相关的问题",
+    copilot: "AI天气助手——随时提问任何与天气相关的问题",
     pro: "专业预报——光伏、农业与海洋的实时专业气象",
     severe: "恶劣天气与预警——实时风暴与大风警报提示",
     flight: "航空气象——METAR、TAF与实时飞行类别判定",

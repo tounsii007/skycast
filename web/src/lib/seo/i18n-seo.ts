@@ -598,44 +598,44 @@ const DICTS: Record<PageLang, SeoDict> = {
     home: "Головна",
     freshness: "Прогноз у реальному часі, оновлюється безперервно. Дані: Open-Meteo & MET Norway.",
     feelsLike: "Відчувається як",
-    next24h: (c) => `Наступні 24 години у ${c}`,
+    next24h: (c) => `Наступні 24 години в місті ${c}`,
     peakRain: (p) => `Найбільша ймовірність дощу в найближчі 24 год: ${p} %.`,
-    hourlyAria: (c) => `Погодинний прогноз температури для ${c}`,
+    hourlyAria: (c) => `Погодинний прогноз температури для міста ${c}`,
     airPollen: "Якість повітря та пилок",
     forecast16: "Прогноз на 16 днів",
     nearbyCities: "Міста поблизу",
     nearbyAirports: "Найближчі аеропорти",
     sameNameElsewhere: "Та сама назва, інше місце",
-    moreFor: (c) => `Більше про ${c}`,
+    moreFor: (c) => `Більше про місто ${c}`,
     airQuality: "Якість повітря",
     pollenForecast: "Прогноз пилку",
-    bestWeatherIn: (c) => `Найкраща погода у ${c}`,
+    bestWeatherIn: (c) => `Найкраща погода в місті ${c}`,
     details: "Докладніше →",
     usAqi: "US AQI",
     breadcrumb: "Навігаційний ланцюжок",
     forecastRanges: "Діапазони прогнозу",
     currentConditions: "Поточні умови",
     hourlyForecast: "Погодинний прогноз",
-    h1: (c, co) => `Погода у ${c}, ${co}`,
-    metaTitle: (c) => `Погода в ${c} — сьогодні, погодинний і 16-денний прогноз`,
+    h1: (c, co) => `Погода в місті ${c} (${co})`,
+    metaTitle: (c) => `${c}: погода сьогодні, погодинний і 16-денний прогноз`,
     metaDesc: (c, co) =>
-      `Погода в реальному часі для ${c}, ${co}: поточна температура, відчутна температура, вологість, вітер, погодинний і 16-денний прогноз, якість повітря, пилок та УФ.`,
+      `Погода в реальному часі для міста ${c} (${co}): поточна температура, відчутна температура, вологість, вітер, погодинний і 16-денний прогноз, якість повітря, пилок та УФ.`,
     facts: { temperature: "Температура", feelsLike: "Відчувається як", humidity: "Вологість", pressure: "Тиск", wind: "Вітер", cloud: "Хмарність", uv: "УФ-індекс", visibility: "Видимість" },
     summary: (p) =>
       `Поточна погода в місті ${p.city}, ${p.country}: ${r(p.temp)} °C, ${p.cond.toLowerCase()}` +
       (p.feels != null ? `, відчувається як ${r(p.feels)} °C` : "") +
       `. Вологість ${r(p.humidity)} %, вітер ${r(p.wind)} км/год ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Сьогоднішній діапазон температур ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` з ймовірністю опадів ${r(p.precipProb)} %.` : `, опадів майже не очікується.`)
+        ? ` Сьогоднішній діапазон температур ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` з імовірністю опадів ${r(p.precipProb)} %.` : `, опадів майже не очікується.`)
         : ""),
-    faqWeatherToday: (c) => `Яка погода у ${c} сьогодні?`,
-    faqTempNow: (c) => `Яка зараз температура у ${c}?`,
-    faqRain: (c) => `Чи буде сьогодні дощ у ${c}?`,
+    faqWeatherToday: (c) => `Яка погода в місті ${c} сьогодні?`,
+    faqTempNow: (c) => `Яка зараз температура в місті ${c}?`,
+    faqRain: (c) => `Чи буде сьогодні дощ у місті ${c}?`,
     faqTempA: (c, t, cond, f) => `Зараз у місті ${c} ${t} °C — ${cond}${f != null ? `, відчувається як ${f} °C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Сьогодні ймовірність дощу в місті ${c} становить ${p} %, тож варто мати парасольку напоготові.` : `Дощ сьогодні в місті ${c} малоймовірний — ймовірність опадів лише ${p} %, тож має бути сухо.`),
     faqTodayA: (c, cond, tmin, tmax, p) => `Сьогодні в місті ${c} ${cond}, температура від ${tmin} до ${tmax} °C, імовірність опадів ${p} %. Погодинна смуга вище показує, на яку частину дня припадають тепло та можливі дощі, — зазвичай це важливіше, ніж сам денний діапазон.`,
     faqTomorrowQ: (c) => `Яка погода буде завтра в місті ${c}?`,
-    faqTomorrowA: (c, cond, tmin, tmax, p) => `Завтра в місті ${c} очікується ${cond}, від ${tmin} до ${tmax} °C, імовірність опадів ${p} %. Прогноз на добу вперед — найнадійніший, який дає модель, тож на нього можна спиратися в планах; 16-денний вигляд нижче показує, наскільки довго тримається тенденція.`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Завтра в місті ${c}: ${cond}, від ${tmin} до ${tmax} °C, імовірність опадів ${p} %. Прогноз на добу вперед — найнадійніший, який дає модель, тож на нього можна спиратися в планах; 16-денний прогноз нижче показує, наскільки довго тримається тенденція.`,
     faqSourceQ: (c) => `Звідки беруться дані про погоду для міста ${c}?`,
     faqSourceA: (c) => `Прогноз для міста ${c} поєднує провідні глобальні моделі — зокрема ECMWF і GFS — через Open-Meteo, а також MET Norway там, де його модель вищої роздільності покриває територію. Жодне значення тут не є показанням однієї станції: усе розраховується для координат самого міста ${c} й оновлюється з кожним новим прогоном моделі.`,
   },
@@ -671,16 +671,16 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, se resimt ${r(p.feels)} °C` : "") +
       `. Umiditate ${r(p.humidity)} %, vânt ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Intervalul de astăzi este ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` cu o probabilitate de precipitații de ${r(p.precipProb)} %.` : `, fără precipitații semnificative așteptate.`)
+        ? ` Astăzi temperatura variază în intervalul ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` cu o probabilitate de precipitații de ${r(p.precipProb)} %.` : `, fără să se aștepte precipitații semnificative.`)
         : ""),
     faqWeatherToday: (c) => `Cum este vremea în ${c} astăzi?`,
     faqTempNow: (c) => `Cât este temperatura în ${c} acum?`,
     faqRain: (c) => `Va ploua în ${c} astăzi?`,
     faqTempA: (c, t, cond, f) => `În acest moment sunt ${t} °C în ${c} — ${cond}${f != null ? `, iar temperatura resimțită este de ${f} °C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Există o probabilitate de ${p} % de ploaie astăzi în ${c}, așa că merită să ai o umbrelă la îndemână.` : `Ploaia este puțin probabilă astăzi în ${c} — probabilitatea de precipitații este de doar ${p} %, așa că ar trebui să rămână uscat.`),
-    faqTodayA: (c, cond, tmin, tmax, p) => `Astăzi în ${c} vremea este ${cond}, cu temperaturi între ${tmin} și ${tmax} °C și ${p} % probabilitate de precipitații. Banda orară de mai sus arată în ce parte a zilei se concentrează căldura și eventualele averse, ceea ce contează de obicei mai mult decât amplitudinea zilnică în sine.`,
+    faqTodayA: (c, cond, tmin, tmax, p) => `Astăzi în ${c}: ${cond}, cu temperaturi între ${tmin} și ${tmax} °C și ${p} % probabilitate de precipitații. Banda orară de mai sus arată în ce parte a zilei se concentrează căldura și eventualele averse, ceea ce contează de obicei mai mult decât amplitudinea zilnică în sine.`,
     faqTomorrowQ: (c) => `Cum va fi vremea mâine în ${c}?`,
-    faqTomorrowA: (c, cond, tmin, tmax, p) => `Mâine în ${c} se anunță ${cond}, cu ${tmin}–${tmax} °C și ${p} % probabilitate de precipitații. Prognoza pe o zi este cea mai fiabilă pe care o produce un model, deci merită să vă bazați pe ea; prognoza pe 16 zile de mai jos arată până unde se menține tendința.`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Mâine în ${c} se anunță ${cond}, cu ${tmin}–${tmax} °C și ${p} % probabilitate de precipitații. Prognoza pe o zi este cea mai fiabilă pe care o produce un model, deci merită să te bazezi pe ea; prognoza pe 16 zile de mai jos arată până unde se menține tendința.`,
     faqSourceQ: (c) => `De unde provin datele meteo pentru ${c}?`,
     faqSourceA: (c) => `Prognoza pentru ${c} combină principalele modele globale — printre care ECMWF și GFS — prin Open-Meteo, cu MET Norway acolo unde modelul său de rezoluție mai mare acoperă zona. Nimic de aici nu este citirea unei singure stații: valorile sunt calculate pentru coordonatele orașului ${c} și se împrospătează la fiecare nouă rulare a modelului.`,
   },
@@ -716,16 +716,16 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, με θερμική αίσθηση ${r(p.feels)} °C` : "") +
       `. Υγρασία ${r(p.humidity)} %, άνεμος ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Το σημερινό εύρος θερμοκρασίας είναι ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` με ${r(p.precipProb)} % πιθανότητα βροχόπτωσης.` : `, με ελάχιστη βροχόπτωση να αναμένεται.`)
+        ? ` Το σημερινό εύρος θερμοκρασίας είναι ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` με ${r(p.precipProb)} % πιθανότητα βροχόπτωσης.` : `, ενώ αναμένεται ελάχιστη βροχόπτωση.`)
         : ""),
     faqWeatherToday: (c) => `Τι καιρό κάνει σήμερα στην περιοχή ${c};`,
     faqTempNow: (c) => `Πόσους βαθμούς έχει τώρα η πόλη ${c};`,
     faqRain: (c) => `Θα βρέξει σήμερα στην πόλη ${c};`,
     faqTempA: (c, t, cond, f) => `Αυτή τη στιγμή η θερμοκρασία στην πόλη ${c} είναι ${t} °C — ${cond}${f != null ? `, ενώ η θερμική αίσθηση είναι ${f} °C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Υπάρχει ${p} % πιθανότητα βροχής στην πόλη ${c} σήμερα, οπότε αξίζει να έχετε μια ομπρέλα πρόχειρη.` : `Η βροχή είναι απίθανη στην πόλη ${c} σήμερα — η πιθανότητα βροχόπτωσης είναι μόλις ${p} %, οπότε ο καιρός αναμένεται να παραμείνει στεγνός.`),
-    faqTodayA: (c, cond, tmin, tmax, p) => `Σήμερα στην πόλη ${c} ο καιρός είναι ${cond}, με θερμοκρασίες από ${tmin} έως ${tmax} °C και ${p} % πιθανότητα βροχόπτωσης. Η ωριαία λωρίδα παραπάνω δείχνει σε ποιο μέρος της ημέρας πέφτουν η ζέστη και τυχόν μπόρες, κάτι που συνήθως μετράει περισσότερο από το ημερήσιο εύρος από μόνο του.`,
+    faqTodayA: (c, cond, tmin, tmax, p) => `Σήμερα στην πόλη ${c}: ${cond}, με θερμοκρασίες από ${tmin} έως ${tmax} °C και ${p} % πιθανότητα βροχόπτωσης. Η ωριαία λωρίδα παραπάνω δείχνει σε ποιο μέρος της ημέρας πέφτουν η ζέστη και τυχόν μπόρες, κάτι που συνήθως μετράει περισσότερο από το ημερήσιο εύρος από μόνο του.`,
     faqTomorrowQ: (c) => `Τι καιρό θα κάνει αύριο στην πόλη ${c};`,
-    faqTomorrowA: (c, cond, tmin, tmax, p) => `Αύριο στην πόλη ${c} αναμένεται ${cond}, με ${tmin} έως ${tmax} °C και ${p} % πιθανότητα βροχόπτωσης. Η πρόγνωση μίας ημέρας είναι η πιο αξιόπιστη που παράγει ένα μοντέλο, οπότε αξίζει να σχεδιάσετε πάνω της· η προβολή 16 ημερών παρακάτω δείχνει μέχρι πού κρατά η τάση.`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Αύριο στην πόλη ${c}: ${cond}, με ${tmin} έως ${tmax} °C και ${p} % πιθανότητα βροχόπτωσης. Η πρόγνωση μίας ημέρας είναι η πιο αξιόπιστη που παράγει ένα μοντέλο, οπότε αξίζει να βασίσετε σε αυτήν τα σχέδιά σας· η προβολή 16 ημερών παρακάτω δείχνει μέχρι πού κρατά η τάση.`,
     faqSourceQ: (c) => `Από πού προέρχονται τα δεδομένα καιρού για την πόλη ${c};`,
     faqSourceA: (c) => `Η πρόγνωση για την πόλη ${c} συνδυάζει τα κορυφαία παγκόσμια μοντέλα — μεταξύ τους τα ECMWF και GFS — μέσω του Open-Meteo, με το MET Norway όπου το υψηλότερης ανάλυσης μοντέλο του καλύπτει την περιοχή. Τίποτα εδώ δεν είναι μέτρηση ενός μόνο σταθμού: οι τιμές υπολογίζονται για τις συντεταγμένες της ίδιας της πόλης ${c} και ανανεώνονται με κάθε νέα εκτέλεση μοντέλου.`,
   },
