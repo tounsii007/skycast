@@ -57,9 +57,9 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
     hubMetaTitle: "Meteo aeroporti — categoria, visibilità, vento",
     hubMetaDesc:
       "Meteo in tempo reale negli aeroporti del mondo: categoria di volo (VFR/MVFR/IFR/LIFR), base delle nubi, visibilità e vento, per Paese.",
-    countryMetaTitle: "Meteo aeroporti in {country} — categoria di volo",
+    countryMetaTitle: "{country}: meteo aeroporti — categoria di volo",
     countryMetaDesc:
-      "Meteo in tempo reale in tutti gli aeroporti di {country}: categoria di volo (VFR/MVFR/IFR/LIFR), base delle nubi, visibilità e vento.",
+      "{country}: meteo in tempo reale in tutti gli aeroporti — categoria di volo (VFR/MVFR/IFR/LIFR), base delle nubi, visibilità e vento.",
   },
   pt: {
     hubMetaTitle: "Aeroportos: categoria, visibilidade, vento",
@@ -128,18 +128,18 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
   sk: {
     hubMetaTitle: "Letiská – kategória letu, dohľadnosť, vietor",
     hubMetaDesc:
-      "Živé počasie na letiskách po celom svete: kategória letu (VFR/MVFR/IFR/LIFR), základňa oblačnosti, dohľadnosť a vietor – letiská podľa krajín.",
+      "Aktuálne počasie na letiskách po celom svete: kategória letu (VFR/MVFR/IFR/LIFR), základňa oblačnosti, dohľadnosť a vietor – letiská podľa krajín.",
     countryMetaTitle: "Letiská v krajine {country} – kategória letu",
     countryMetaDesc:
-      "Živé počasie na všetkých letiskách v krajine {country}: kategória letu (VFR/MVFR/IFR/LIFR), základňa oblačnosti, dohľadnosť a vietor.",
+      "Aktuálne počasie na všetkých letiskách v krajine {country}: kategória letu (VFR/MVFR/IFR/LIFR), základňa oblačnosti, dohľadnosť a vietor.",
   },
   hu: {
-    hubMetaTitle: "Repülőterek – kategória, látás, szél",
+    hubMetaTitle: "Repülőterek – kategória, látótávolság, szél",
     hubMetaDesc:
-      "Élő időjárás a világ repülőterein: repülési kategória (VFR/MVFR/IFR/LIFR), felhőalap, látástávolság és szél – repülőterek országonként.",
+      "Élő időjárás a világ repülőterein: repülési kategória (VFR/MVFR/IFR/LIFR), felhőalap, látótávolság és szél – repülőterek országonként.",
     countryMetaTitle: "Repülőterek: {country} – repülési kategória",
     countryMetaDesc:
-      "Élő időjárás {country} összes repülőterén: repülési kategória (VFR/MVFR/IFR/LIFR), felhőalap, látástávolság és szél.",
+      "Élő időjárás {country} összes repülőterén: repülési kategória (VFR/MVFR/IFR/LIFR), felhőalap, látótávolság és szél.",
   },
   sv: {
     hubMetaTitle: "Flygplatsväder – flygkategori, sikt och vind",
@@ -190,12 +190,12 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "Времето на всички летища в държавата {country}: категория на полета (VFR/MVFR/IFR/LIFR), долна граница на облаците, видимост и вятър.",
   },
   hr: {
-    hubMetaTitle: "Aerodromi: kategorija, vidljivost, vjetar",
+    hubMetaTitle: "Zračne luke: kategorija, vidljivost, vjetar",
     hubMetaDesc:
-      "Vrijeme uživo na aerodromima svijeta: kategorija leta (VFR/MVFR/IFR/LIFR), baza oblaka, vidljivost i vjetar, po državama.",
-    countryMetaTitle: "Aerodromi u zemlji {country} – kategorija leta",
+      "Vrijeme uživo u zračnim lukama svijeta: kategorija leta (VFR/MVFR/IFR/LIFR), baza oblaka, vidljivost i vjetar, po državama.",
+    countryMetaTitle: "Zračne luke u zemlji {country} – kategorija leta",
     countryMetaDesc:
-      "Vrijeme uživo na svim aerodromima u zemlji {country}: kategorija leta (VFR/MVFR/IFR/LIFR), baza oblaka, vidljivost i vjetar.",
+      "Vrijeme uživo u svim zračnim lukama u zemlji {country}: kategorija leta (VFR/MVFR/IFR/LIFR), baza oblaka, vidljivost i vjetar.",
   },
   sl: {
     hubMetaTitle: "Letališča – kategorija, vidljivost, veter",

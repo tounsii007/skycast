@@ -376,15 +376,15 @@ const DICTS: Record<PageLang, SeoDict> = {
     next24h: (c) => `Prossime 24 ore a ${c}`,
     peakRain: (p) => `Probabilità massima di pioggia nelle prossime 24 h: ${p} %.`,
     hourlyAria: (c) => `Previsioni orarie della temperatura per ${c}`,
-    airPollen: "Qualità dell'aria e polline",
+    airPollen: "Qualità dell'aria e pollini",
     forecast16: "Previsioni a 16 giorni",
     nearbyCities: "Città vicine",
     nearbyAirports: "Aeroporti nelle vicinanze",
-    sameNameElsewhere: "Stesso nome, altro comune",
+    sameNameElsewhere: "Stesso nome, altra località",
     moreFor: (c) => `Altro per ${c}`,
     airQuality: "Qualità dell'aria",
-    pollenForecast: "Polline",
-    bestWeatherIn: (c) => `Miglior meteo in ${c}`,
+    pollenForecast: "Previsioni pollini",
+    bestWeatherIn: (c) => `${c}: meteo migliore`,
     details: "Dettagli →",
     usAqi: "AQI (USA)",
     breadcrumb: "Percorso di navigazione",
@@ -394,7 +394,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     h1: (c, co) => `Meteo a ${c}, ${co}`,
     metaTitle: (c) => `Meteo ${c}: oggi, ora per ora e a 16 giorni`,
     metaDesc: (c, co) =>
-      `Meteo in tempo reale per ${c}, ${co}: temperatura attuale, percepita, umidità, vento, le previsioni orarie e a 16 giorni, qualità dell'aria, polline e UV.`,
+      `Meteo in tempo reale per ${c}, ${co}: temperatura attuale, percepita, umidità, vento, le previsioni orarie e a 16 giorni, qualità dell'aria, pollini e UV.`,
     facts: { temperature: "Temperatura", feelsLike: "Percepita", humidity: "Umidità", pressure: "Pressione", wind: "Vento", cloud: "Nuvolosità", uv: "Indice UV", visibility: "Visibilità" },
     summary: (p) =>
       `Meteo attuale a ${p.city}, ${p.country}: ${r(p.temp)} °C e ${p.cond.toLowerCase()}` +
@@ -410,7 +410,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRainA: (c, p) => (p >= 30 ? `Oggi a ${c} c'è il ${p} % di probabilità di pioggia, meglio tenere un ombrello a portata di mano.` : `Oggi a ${c} è improbabile che piova: la probabilità di precipitazioni è solo del ${p} %, quindi dovrebbe restare asciutto.`),
     faqTodayA: (c, cond, tmin, tmax, p) => `Oggi a ${c}: ${cond}, con temperature tra ${tmin} e ${tmax} °C e una probabilità di precipitazione del ${p} %. La striscia oraria qui sopra mostra in quale momento della giornata si collocano il caldo e gli eventuali rovesci, cosa che di solito conta più dell'escursione giornaliera da sola.`,
     faqTomorrowQ: (c) => `Che tempo farà domani a ${c}?`,
-    faqTomorrowA: (c, cond, tmin, tmax, p) => `Domani a ${c} si prevede ${cond}, con temperature tra ${tmin} e ${tmax} °C e una probabilità di precipitazione del ${p} %. La previsione a un giorno è la più affidabile che un modello produca, quindi vale la pena pianificarci sopra; la vista a 16 giorni più sotto mostra fino a dove regge la tendenza.`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Domani a ${c} si prevede ${cond}, con temperature tra ${tmin} e ${tmax} °C e una probabilità di precipitazione del ${p} %. La previsione a un giorno è la più affidabile che un modello produca, quindi è una buona base per organizzarsi; la vista a 16 giorni più sotto mostra fino a dove regge la tendenza.`,
     faqSourceQ: (c) => `Da dove vengono i dati meteo di ${c}?`,
     faqSourceA: (c) => `La previsione per ${c} unisce i principali modelli globali — tra cui ECMWF e GFS — tramite Open-Meteo, con MET Norway dove il suo modello ad alta risoluzione copre la zona. Niente di tutto questo è la lettura di una singola stazione: i valori sono calcolati sulle coordinate di ${c} e si aggiornano di continuo a ogni nuova corsa del modello.`,
   },
@@ -731,7 +731,7 @@ const DICTS: Record<PageLang, SeoDict> = {
   },
   sk: {
     home: "Domov",
-    freshness: "Živá predpoveď, priebežne aktualizovaná. Údaje: Open-Meteo & MET Norway.",
+    freshness: "Aktuálna predpoveď, priebežne aktualizovaná. Údaje: Open-Meteo a MET Norway.",
     feelsLike: "Pocitová teplota",
     next24h: (c) => `Najbližších 24 hodín – ${c}`,
     peakRain: (p) => `Najvyššia pravdepodobnosť dažďa počas najbližších 24 h: ${p} %.`,
@@ -744,7 +744,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     moreFor: (c) => `Viac o počasí – ${c}`,
     airQuality: "Kvalita ovzdušia",
     pollenForecast: "Peľová predpoveď",
-    bestWeatherIn: (c) => `Najlepšie počasie v ${c}`,
+    bestWeatherIn: (c) => `Najlepšie počasie v krajine ${c}`,
     details: "Podrobnosti →",
     usAqi: "US AQI",
     breadcrumb: "Navigačná cesta",
@@ -763,14 +763,14 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.tMin != null && p.tMax != null
         ? ` Dnešné rozpätie teplôt je ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` s ${r(p.precipProb)} % pravdepodobnosťou zrážok.` : `, pričom sa očakáva málo zrážok.`)
         : ""),
-    faqWeatherToday: (c) => `Aké je dnes počasie v ${c}?`,
-    faqTempNow: (c) => `Aká je momentálne teplota v ${c}?`,
-    faqRain: (c) => `Bude dnes v ${c} pršať?`,
+    faqWeatherToday: (c) => `Aké je dnes počasie v meste ${c}?`,
+    faqTempNow: (c) => `Aká je momentálne teplota v meste ${c}?`,
+    faqRain: (c) => `Bude dnes v meste ${c} pršať?`,
     faqTempA: (c, t, cond, f) => `V meste ${c} je aktuálne ${t} °C – ${cond}${f != null ? `, pocitovo ${f} °C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Pravdepodobnosť dažďa je dnes v meste ${c} ${p} %, takže sa oplatí mať dáždnik poruke.` : `Dážď je dnes v meste ${c} nepravdepodobný – pravdepodobnosť zrážok je len ${p} %, takže by malo zostať sucho.`),
     faqTodayA: (c, cond, tmin, tmax, p) => `Dnes je v meste ${c} ${cond}, s teplotami od ${tmin} do ${tmax} °C a ${p} % pravdepodobnosťou zrážok. Hodinový pás vyššie ukazuje, na ktorú časť dňa pripadá teplo a prípadné prehánky – a to zvyčajne povie viac než samotné denné rozpätie.`,
     faqTomorrowQ: (c) => `Aké bude zajtra počasie v meste ${c}?`,
-    faqTomorrowA: (c, cond, tmin, tmax, p) => `Zajtra bude v meste ${c} ${cond}, od ${tmin} do ${tmax} °C, s ${p} % pravdepodobnosťou zrážok. Predpoveď na nasledujúci deň je najspoľahlivejšia, akú model dáva, takže sa podľa nej dá plánovať; 16-dňový pohľad nižšie ukazuje, ako dlho trend vydrží.`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Zajtra bude v meste ${c} ${cond}, od ${tmin} do ${tmax} °C, s ${p} % pravdepodobnosťou zrážok. Predpoveď na nasledujúci deň je najspoľahlivejšia, akú model dáva, takže sa podľa nej dá plánovať; 16-dňová predpoveď nižšie ukazuje, ako dlho trend vydrží.`,
     faqSourceQ: (c) => `Odkiaľ pochádzajú údaje o počasí pre mesto ${c}?`,
     faqSourceA: (c) => `Predpoveď pre mesto ${c} spája popredné globálne modely – okrem iných ECMWF a GFS – cez Open-Meteo, doplnené o MET Norway tam, kde jeho model s vyšším rozlíšením pokrýva oblasť. Nič z toho nie je údaj z jedinej stanice: hodnoty sa počítajú pre súradnice samotného mesta ${c} a obnovujú sa s každým novým behom modelu.`,
   },
@@ -799,7 +799,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     h1: (c, co) => `Väder i ${c}, ${co}`,
     metaTitle: (c) => `Väder i ${c} – idag, timme för timme och 16-dygnsprognos`,
     metaDesc: (c, co) =>
-      `Liveväder för ${c}, ${co}: aktuell temperatur, känns som, luftfuktighet och vind, prognos timme för timme och för 16 dygn, luftkvalitet, pollen och UV.`,
+      `Liveväder för ${c}, ${co}: aktuell temperatur, upplevd temperatur, luftfuktighet och vind, prognos timme för timme och för 16 dygn, luftkvalitet, pollen och UV.`,
     facts: { temperature: "Temperatur", feelsLike: "Känns som", humidity: "Luftfuktighet", pressure: "Lufttryck", wind: "Vind", cloud: "Molntäcke", uv: "UV-index", visibility: "Sikt" },
     summary: (p) =>
       `Aktuellt väder i ${p.city}, ${p.country}: ${r(p.temp)} °C och ${p.cond.toLowerCase()}` +
@@ -812,8 +812,8 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqTempNow: (c) => `Vad är temperaturen i ${c} just nu?`,
     faqRain: (c) => `Regnar det i ${c} idag?`,
     faqTempA: (c, t, cond, f) => `Det är just nu ${t} °C i ${c} – ${cond}${f != null ? `, och det känns som ${f} °C` : ""}.`,
-    faqRainA: (c, p) => (p >= 30 ? `Det är ${p} % risk för regn i ${c} idag, så det kan vara värt att ha ett paraply till hands.` : `Regn är osannolikt i ${c} idag – risken för nederbörd är bara ${p} %, så det bör hållas torrt.`),
-    faqTodayA: (c, cond, tmin, tmax, p) => `I dag är det ${cond} i ${c}, med temperaturer mellan ${tmin} och ${tmax} °C och ${p} % risk för nederbörd. Timstapeln ovan visar var på dygnet värmen och eventuella skurar hamnar, vilket oftast säger mer än dygnets spann i sig.`,
+    faqRainA: (c, p) => (p >= 30 ? `Det är ${p} % risk för regn i ${c} idag, så det kan vara värt att ha ett paraply till hands.` : `Regn är osannolikt i ${c} idag – risken för nederbörd är bara ${p} %, så det bör förbli torrt.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `I dag är det ${cond} i ${c}, med temperaturer mellan ${tmin} och ${tmax} °C och ${p} % risk för nederbörd. Timstapeln ovan visar när på dygnet värmen och eventuella skurar hamnar, vilket oftast säger mer än dygnets spann i sig.`,
     faqTomorrowQ: (c) => `Hur blir vädret i ${c} i morgon?`,
     faqTomorrowA: (c, cond, tmin, tmax, p) => `I morgon blir det ${cond} i ${c}, med ${tmin} till ${tmax} °C och ${p} % risk för nederbörd. Prognosen ett dygn fram är den mest tillförlitliga en modell ger, så den går att planera efter; 16-dygnsvyn nedan visar hur länge trenden håller.`,
     faqSourceQ: (c) => `Var kommer väderdata för ${c} ifrån?`,
@@ -979,7 +979,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     h1: (c, co) => `Vrijeme u gradu ${c}, ${co}`,
     metaTitle: (c) => `Vrijeme: ${c} – danas, po satima i 16-dnevna prognoza`,
     metaDesc: (c, co) =>
-      `Vrijeme uživo za grad ${c}, ${co}: trenutna temperatura, osjet topline, vlažnost, vjetar, prognoza po satima i za 16 dana, kvaliteta zraka, pelud i UV.`,
+      `Vrijeme uživo za grad ${c}, ${co}: trenutačna temperatura, osjet topline, vlažnost, vjetar, prognoza po satima i za 16 dana, kvaliteta zraka, pelud i UV.`,
     facts: { temperature: "Temperatura", feelsLike: "Osjeća se kao", humidity: "Vlažnost", pressure: "Tlak", wind: "Vjetar", cloud: "Naoblaka", uv: "UV indeks", visibility: "Vidljivost" },
     summary: (p) =>
       `Trenutačno vrijeme u gradu ${p.city}, ${p.country}: ${r(p.temp)} °C i ${p.cond.toLowerCase()}` +
@@ -989,7 +989,7 @@ const DICTS: Record<PageLang, SeoDict> = {
         ? ` Današnji raspon temperature je ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` uz ${r(p.precipProb)} % vjerojatnosti oborina.` : `, uz malo očekivanih oborina.`)
         : ""),
     faqWeatherToday: (c) => `Kakvo je vrijeme danas u gradu ${c}?`,
-    faqTempNow: (c) => `Kolika je trenutna temperatura u gradu ${c}?`,
+    faqTempNow: (c) => `Kolika je trenutačna temperatura u gradu ${c}?`,
     faqRain: (c) => `Hoće li danas padati kiša u gradu ${c}?`,
     faqTempA: (c, t, cond, f) => `U gradu ${c} trenutačno je ${t} °C – ${cond}${f != null ? `, a osjeća se kao ${f} °C` : ""}.`,
     faqRainA: (c, p) => (p >= 30 ? `Vjerojatnost kiše danas u gradu ${c} iznosi ${p} %, pa je dobro imati kišobran pri ruci.` : `Kiša je danas u gradu ${c} malo vjerojatna – vjerojatnost oborina iznosi tek ${p} %, pa bi trebalo ostati suho.`),
@@ -1343,22 +1343,22 @@ const DICTS: Record<PageLang, SeoDict> = {
       `${c} (${co}) élő időjárása: aktuális hőmérséklet, hőérzet, páratartalom és szél, óránkénti és 16 napos előrejelzés, levegőminőség, pollen és UV.`,
     facts: { temperature: "Hőmérséklet", feelsLike: "Hőérzet", humidity: "Páratartalom", pressure: "Légnyomás", wind: "Szél", cloud: "Felhőzet", uv: "UV-index", visibility: "Látótávolság" },
     summary: (p) =>
-      `Jelenlegi időjárás itt: ${p.city}, ${p.country}: ${r(p.temp)} °C, ${p.cond.toLowerCase()}` +
+      `Jelenlegi időjárás – ${p.city}, ${p.country}: ${r(p.temp)} °C, ${p.cond.toLowerCase()}` +
       (p.feels != null ? `, hőérzet ${r(p.feels)} °C` : "") +
       `. Páratartalom ${r(p.humidity)} %, szél ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` A mai hőmérséklet ${r(p.tMin)}–${r(p.tMax)} °C között alakul` + (p.precipProb && p.precipProb > 0 ? `, ${r(p.precipProb)} %-os csapadékeséllyel.` : `, alig várható csapadékkal.`)
+        ? ` A mai hőmérséklet ${r(p.tMin)}–${r(p.tMax)} °C között alakul` + (p.precipProb && p.precipProb > 0 ? `, ${r(p.precipProb)} %-os csapadékeséllyel.` : `, csapadék alig várható.`)
         : ""),
     faqWeatherToday: (c) => `Milyen idő van ma ${c} városában?`,
     faqTempNow: (c) => `Mennyi most a hőmérséklet ${c} városában?`,
     faqRain: (c) => `Esni fog ma ${c} városában?`,
-    faqTempA: (c, t, cond, f) => `Jelenleg ${t} °C van itt: ${c} – ${cond}${f != null ? `, a hőérzet pedig ${f} °C` : ""}.`,
-    faqRainA: (c, p) => (p >= 30 ? `Ma ${p} % az eső esélye itt: ${c}, ezért érdemes esernyőt tartani magunknál.` : `Ma valószínűleg nem lesz eső itt: ${c} – a csapadék esélye mindössze ${p} %, így várhatóan száraz marad az idő.`),
-    faqTodayA: (c, cond, tmin, tmax, p) => `Ma ${c} városában ${cond} az idő, ${tmin} és ${tmax} °C közötti hőmérséklettel és ${p} % csapadékvalószínűséggel. A fenti órás sáv megmutatja, a nap melyik szakaszára esik a meleg és az esetleges zápor – ez általában többet mond, mint önmagában a napi hőingás.`,
+    faqTempA: (c, t, cond, f) => `Jelenleg ${t} °C van ${c} városában – ${cond}${f != null ? `, a hőérzet pedig ${f} °C` : ""}.`,
+    faqRainA: (c, p) => (p >= 30 ? `Ma ${p} % az eső esélye ${c} városában, ezért érdemes kéznél tartani az esernyőt.` : `Ma valószínűleg nem lesz eső ${c} városában – a csapadék esélye mindössze ${p} %, így várhatóan száraz marad az idő.`),
+    faqTodayA: (c, cond, tmin, tmax, p) => `Ma ${c} városában: ${cond}, ${tmin} és ${tmax} °C közötti hőmérséklettel és ${p} % csapadékvalószínűséggel. A fenti órás sáv megmutatja, a nap melyik szakaszára esik a meleg és az esetleges zápor – ez általában többet mond, mint önmagában a napi hőingás.`,
     faqTomorrowQ: (c) => `Milyen idő lesz holnap ${c} városában?`,
-    faqTomorrowA: (c, cond, tmin, tmax, p) => `Holnap ${c} városában ${cond} idő várható, ${tmin} és ${tmax} °C között, ${p} % csapadékvalószínűséggel. Az egy nappal előre szóló előrejelzés a legmegbízhatóbb, amit egy modell ad, így erre érdemes tervezni; az alábbi 16 napos nézet megmutatja, meddig tart ki a tendencia.`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Holnap ${c} városában: ${cond}, ${tmin} és ${tmax} °C között, ${p} % csapadékvalószínűséggel. Az egy nappal előre szóló előrejelzés a legmegbízhatóbb, amit egy modell ad, így erre érdemes tervezni; az alábbi 16 napos nézet megmutatja, meddig tart ki a tendencia.`,
     faqSourceQ: (c) => `Honnan származnak ${c} időjárási adatai?`,
-    faqSourceA: (c) => `A(z) ${c} városára vonatkozó előrejelzés a vezető globális időjárási modelleket – köztük az ECMWF-et és a GFS-t – egyesíti az Open-Meteón keresztül, kiegészítve a MET Norway modelljével ott, ahol annak nagyobb felbontású futása lefedi a területet. Ezek egyike sem egyetlen állomás leolvasása: az értékek magának ${c} városának a koordinátáira készülnek, és minden új modellfutással frissülnek.`,
+    faqSourceA: (c) => `A(z) ${c} városára vonatkozó előrejelzés a vezető globális időjárási modelleket – köztük az ECMWF-et és a GFS-t – egyesíti az Open-Meteón keresztül, kiegészítve a MET Norway modelljével ott, ahol annak nagyobb felbontású futása lefedi a területet. Egyik érték sem egyetlen mérőállomás adata: az értékek magának ${c} városának a koordinátáira készülnek, és minden új modellfutással frissülnek.`,
   },
   da: {
     home: "Hjem",
@@ -1366,7 +1366,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     feelsLike: "Føles som",
     next24h: (c) => `De næste 24 timer i ${c}`,
     peakRain: (p) => `Højeste regnsandsynlighed de næste 24 t: ${p} %.`,
-    hourlyAria: (c) => `Time-for-time temperaturprognose for ${c}`,
+    hourlyAria: (c) => `Time-for-time-temperaturprognose for ${c}`,
     airPollen: "Luftkvalitet & pollen",
     forecast16: "16-dages prognose",
     nearbyCities: "Byer i nærheden",
@@ -1403,7 +1403,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqTomorrowQ: (c) => `Hvordan bliver vejret i ${c} i morgen?`,
     faqTomorrowA: (c, cond, tmin, tmax, p) => `I morgen bliver det ${cond} i ${c}, med ${tmin} til ${tmax} °C og ${p} % risiko for nedbør. Prognosen et døgn frem er den mest pålidelige, en model giver, så den kan man planlægge efter; 16-dagesvisningen nedenfor viser, hvor længe tendensen holder.`,
     faqSourceQ: (c) => `Hvor kommer vejrdataene for ${c} fra?`,
-    faqSourceA: (c) => `Prognosen for ${c} kombinerer de førende globale vejrmodeller – heriblandt ECMWF og GFS – via Open-Meteo, med MET Norway der, hvor deres højere opløste model dækker området. Intet af dette er en aflæsning fra én enkelt station: værdierne beregnes for byens egne koordinater og opdateres ved hver ny modelkørsel.`,
+    faqSourceA: (c) => `Prognosen for ${c} kombinerer de førende globale vejrmodeller – heriblandt ECMWF og GFS – via Open-Meteo, med MET Norway der, hvor dets model med højere opløsning dækker området. Intet af dette er en aflæsning fra én enkelt station: værdierne beregnes for byens egne koordinater og opdateres ved hver ny modelkørsel.`,
   },
   sl: {
     home: "Domov",

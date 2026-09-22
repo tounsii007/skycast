@@ -86,17 +86,17 @@ export const OUTDOOR_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
   sk: {
     hubMetaTitle: "Počasie na von – turistika, beh a bicykel",
     hubMetaDesc:
-      "Je počasie dobré na pobyt vonku? Živé hodnotenie pre turistiku, beh, bicykel, kempovanie a grilovanie: svetové rebríčky a ľubovoľné mesto.",
+      "Je počasie dobré na pobyt vonku? Aktuálne hodnotenie pre turistiku, beh, cyklistiku, kempovanie a grilovanie: svetové rebríčky a ľubovoľné mesto.",
   },
   hu: {
     hubMetaTitle: "Szabadtéri időjárás – túra, futás és kerékpár",
     hubMetaDesc:
-      "Jó idő van a szabadban? Élő pontszámok túrázáshoz, futáshoz, kerékpározáshoz, kempingezéshez és grillezéshez: világranglisták és bármely város.",
+      "Jó idő van a szabadban? Élő pontszámok túrázáshoz, futáshoz, kerékpározáshoz, kempingezéshez és grillezéshez: világranglisták és pontszámok bármely városra.",
   },
   sv: {
     hubMetaTitle: "Utomhusväder – vandring, löpning och cykling",
     hubMetaDesc:
-      "Är vädret bra för att vara ute? Aktuella betyg för vandring, löpning, cykling, camping och grillning: världsrankningar och vilken stad du vill.",
+      "Är vädret bra för att vara ute? Aktuella betyg för vandring, löpning, cykling, camping och grillning: världsrankningar och valfri stad.",
   },
   da: {
     hubMetaTitle: "Udendørsvejr – vandring, løb og cykling",
@@ -126,7 +126,7 @@ export const OUTDOOR_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
   hr: {
     hubMetaTitle: "Vrijeme za van – planinarenje, trčanje i bicikl",
     hubMetaDesc:
-      "Je li vrijeme dobro za boravak vani? Ocjene uživo za planinarenje, trčanje, bicikl, kampiranje i roštilj: svjetske ljestvice i bilo koji grad.",
+      "Je li vrijeme dobro za boravak vani? Ocjene uživo za planinarenje, trčanje, biciklizam, kampiranje i roštilj: svjetske ljestvice i bilo koji grad.",
   },
   sl: {
     hubMetaTitle: "Vreme za zunaj – pohodništvo, tek in kolo",

@@ -3084,12 +3084,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where is Sweden coldest right now — the Norrland interior or the north? Once readings arrive, this live ranking sorts Kiruna, Östersund, Umeå, Stockholm and more by temperature.",
       },
       sv: {
-        title: "Köldknäpp i Sverige – livetemperaturer",
+        title: "Köldknäpp i Sverige – temperaturer i realtid",
         label: "Sverige",
         metaTitle: "Köldknäpp i Sverige – de kallaste orterna live",
-        metaDesc: "Live-köldrangordning för Sverige: de kallaste orterna från Norrlands inland till söder, sorterade efter temperatur och uppdaterade varje timme.",
+        metaDesc: "Live-köldrangordning för Sverige: de kallaste orterna från Norrlands inland till södra Sverige, sorterade efter temperatur och uppdaterade varje timme.",
         lead: (d) => d.city
-          ? `Den kallaste platsen i Sverige just nu är ${d.city} med ${round(d.value!)} °C. Från Norrlands inland ner till söder listar den här liverankningen landets ${d.count} kallaste orter, uppdaterad varje timme.`
+          ? `Den kallaste platsen i Sverige just nu är ${d.city} med ${round(d.value!)} °C. Från Norrlands inland ner till södra Sverige listar den här liverankningen landets ${d.count} kallaste orter, uppdaterad varje timme.`
           : "Var är det kallast i Sverige just nu – i Norrlands inland eller i norr? När mätvärdena kommer in sorterar den här liverankningen Kiruna, Östersund, Umeå, Stockholm och fler efter temperatur.",
       },
     },
@@ -3480,9 +3480,9 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         title: "Nysnö i Sverige – liverankning",
         label: "Sverige",
         metaTitle: "Nysnö i Sverige – de mest snörika orterna live",
-        metaDesc: "Live-snörankning för Sverige: var det faller mest nysnö just nu, från Norrlandsfjällen till söder, uppdaterad varje timme.",
+        metaDesc: "Live-snörankning för Sverige: var det faller mest nysnö just nu, från Norrlandsfjällen till södra Sverige, uppdaterad varje timme.",
         lead: (d) => d.city
-          ? `Mest nysnö i Sverige just nu är i ${d.city}, med ${round(d.value!)} cm väntat den kommande veckan. Från Norrlandsfjällen och söderut listar den här liverankningen landets ${d.count} mest snörika orter, uppdaterad varje timme.`
+          ? `Mest nysnö i Sverige väntas just nu i ${d.city}, med ${round(d.value!)} cm under den kommande veckan. Från Norrlandsfjällen och söderut listar den här liverankningen landets ${d.count} mest snörika orter, uppdaterad varje timme.`
           : "Var faller det mest snö i Sverige just nu – i Norrlandsfjällen eller i söder? När mätvärdena kommer in sorterar den här liverankningen Kiruna, Östersund, Åre, Umeå och fler efter nysnö.",
       },
     },
@@ -4562,7 +4562,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Temperatura mora u Hrvatskoj – najtoplije more za kupanje uživo",
         metaDesc: "Poredak temperature mora uživo za Hrvatsku: gdje je more za kupanje najtoplije sada, od Istre do Dalmacije, osvježava se svaki sat.",
         lead: (d) => d.city
-          ? `Najtoplije more za kupanje u Hrvatskoj trenutačno je u ${d.city}, ${round(d.value!)} °C. Uz Jadran od Istre do Dalmacije, ovaj poredak uživo prikazuje ${d.count} obalnih mjesta s najtoplijim morem, osvježava se svaki sat.`
+          ? `Najtoplije more za kupanje u Hrvatskoj trenutačno je u mjestu ${d.city} – ${round(d.value!)} °C. Uz Jadran od Istre do Dalmacije, ovaj poredak uživo prikazuje ${d.count} obalnih mjesta s najtoplijim morem, osvježava se svaki sat.`
           : "Gdje je more u Hrvatskoj sada najtoplije – u Istri ili Dalmaciji? Čim stignu podaci, ovaj poredak uživo slaže Split, Dubrovnik, Zadar, Rijeku i druge po temperaturi mora.",
       },
     },
@@ -7486,12 +7486,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Skagen, where the Skagerrak meets the Kattegat, usually wins a Danish blow — but a westerly reaches Esbjerg and Hvide Sande first. The ranking sorts them by wind speed as soon as the readings land.",
       },
       da: {
-        title: "Storm i Danmark – live vindrangliste",
+        title: "Storm i Danmark – live-vindrangliste",
         label: "Danmark",
         metaTitle: "Storm i Danmark – de mest blæsende byer live",
-        metaDesc: "Live vindrangliste for Danmark: hvor det blæser hårdest, når lavtrykkene trækker ind over Nordsøen, fra klitterne i Vestjylland til Øresund, opdateret hver time.",
+        metaDesc: "Live-vindrangliste for Danmark: hvor det blæser hårdest, når lavtrykkene trækker ind over Nordsøen, fra klitterne i Vestjylland til Øresund, opdateret hver time.",
         lead: (d) => d.city
-          ? `Det blæser hårdest i Danmark ved ${d.city} lige nu, ${round(d.value!)} km/t. Ingenting bremser strygelængden på den kyst: et lavtryk over Nordsøen rammer de jyske klitter direkte og fortsætter tværs over landet til Øresund. ${d.count} byer, sorteret på ny hver time.`
+          ? `Det blæser hårdest i Danmark ved ${d.city} lige nu, ${round(d.value!)} km/t. Intet afbryder strygelængden ud for den kyst: et lavtryk over Nordsøen rammer de jyske klitter direkte og fortsætter tværs over landet til Øresund. ${d.count} byer, sorteret på ny hver time.`
           : "Skagen, hvor Skagerrak møder Kattegat, plejer at vinde en dansk storm – men en vestenvind når Esbjerg og Hvide Sande først. Ranglisten sorterer dem efter vindhastighed, så snart målingerne er inde.",
       },
     },
@@ -7510,10 +7510,10 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Denmark's rain problem is drainage, not slope — the cloudburst of 2 July 2011 put roughly 150 mm on Copenhagen in about two hours. Once the nowcast arrives, this ranking sorts Aarhus, Odense, Aalborg, Copenhagen and the rest by millimetres.",
       },
       da: {
-        title: "Kraftig regn i Danmark – live rangliste",
+        title: "Kraftig regn i Danmark – live-rangliste",
         label: "Danmark",
         metaTitle: "Kraftig regn i Danmark – de vådeste byer live",
-        metaDesc: "Live regnrangliste for Danmark: hvor de næste to timer giver mest regn, fra et jysk skybrud til kloakkerne i København, opdateret hver time.",
+        metaDesc: "Live-regnrangliste for Danmark: hvor de næste to timer giver mest regn, fra et jysk skybrud til kloakkerne i København, opdateret hver time.",
         lead: (d) => d.city
           ? `${d.city} får Danmarks kraftigste regn lige nu – ${round(d.value!)} mm ventes inden for to timer. Et skybrud når at gøre skade på minutter her: landet er fladt, så det, der falder, skal ned gennem kloakkerne i stedet for at løbe væk et andet sted hen. ${d.count} byer efter nedbør, time for time.`
           : "Danmarks regnproblem er afvanding, ikke hældning – skybruddet den 2. juli 2011 lagde omkring 150 mm over København på cirka to timer. Så snart nowcastet er inde, sorterer ranglisten Aarhus, Odense, Aalborg, København og resten efter millimeter.",
@@ -7534,10 +7534,10 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "No part of Denmark lies more than about 52 km from salt water, so a cold snap here is really a question of how long the sea can hold out. The ranking places Karup, Billund, Aalborg, Copenhagen and the others once readings arrive.",
       },
       da: {
-        title: "Kuldeperiode i Danmark – live rangliste",
+        title: "Kuldeperiode i Danmark – live-rangliste",
         label: "Danmark",
         metaTitle: "Kuldeperiode i Danmark – de koldeste byer live",
-        metaDesc: "Live kulderangliste for Danmark: hvor luften er koldest, når østenvinden kommer over Østersøen, fra det indre Jylland til øerne, opdateret hver time.",
+        metaDesc: "Live-kulderangliste for Danmark: hvor luften er koldest, når østenvinden kommer over Østersøen, fra det indre Jylland til øerne, opdateret hver time.",
         lead: (d) => d.city
           ? `${d.city} er Danmarks koldeste by lige nu med ${round(d.value!)} °C. Dansk kulde kommer østfra, og havet afgør, hvem der mærker den: det indre Jylland slipper hurtigt sin varme, mens øerne holder på vandets varme lidt længere. ${d.count} byer, sorteret efter temperatur og opdateret hver time.`
           : "Ingen del af Danmark ligger mere end omkring 52 km fra saltvand, så en kuldeperiode her er i virkeligheden et spørgsmål om, hvor længe havet kan holde stand. Ranglisten placerer Karup, Billund, Aalborg, København og de øvrige, når målingerne kommer ind.",
@@ -7558,12 +7558,12 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Bornholm sits far enough into the Baltic to take the full weight of an easterly snowfall — drifts closed it off for days in early 2010 — while Jutland usually gets the milder Atlantic version. Totals will rank the towns as soon as they land.",
       },
       da: {
-        title: "Sne i Danmark – live rangliste",
+        title: "Sne i Danmark – live-rangliste",
         label: "Danmark",
         metaTitle: "Sne i Danmark – de mest snefyldte byer live",
-        metaDesc: "Live snerangliste for Danmark: hvor der falder mest frisk sne, fra Bornholm ude i Østersøen til de åbne marker i Jylland, opdateret hver time.",
+        metaDesc: "Live-snerangliste for Danmark: hvor der falder mest frisk sne, fra Bornholm ude i Østersøen til de åbne marker i Jylland, opdateret hver time.",
         lead: (d) => d.city
-          ? `Det meste af Danmarks friske sne falder over ${d.city} – ${round(d.value!)} cm i den kommende uge. Dybden er kun det halve af historien på åbent dansk landbrugsland: uden læ bygger vinden fygningerne op igen omtrent lige så hurtigt, som plovene rydder dem. ${d.count} byer efter snefald.`
+          ? `Mest nysne i Danmark falder over ${d.city} – ${round(d.value!)} cm i den kommende uge. Dybden er kun det halve af historien på åbent dansk landbrugsland: uden læ bygger vinden snedriverne op igen omtrent lige så hurtigt, som plovene rydder dem. ${d.count} byer efter snefald.`
           : "Bornholm ligger langt nok ude i Østersøen til at tage den fulde vægt af et snefald fra øst – fygningen lukkede øen af i dagevis i begyndelsen af 2010 – mens Jylland som regel får den mildere atlantiske udgave. Tallene rangordner byerne, så snart de er inde.",
       },
     },
@@ -7654,13 +7654,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "The exposed west coast around Gothenburg usually posts the highest numbers, but it is Småland's forests that pay for a south-westerly. Once readings arrive, this ranking sorts Sweden's towns by wind speed.",
       },
       sv: {
-        title: "Storm i Sverige – live vindranking",
+        title: "Storm i Sverige – vindranking i realtid",
         label: "Sverige",
         metaTitle: "Storm i Sverige – de blåsigaste orterna live",
         metaDesc: "Liveranking efter vind för Sverige: var det blåser hårdast när atlantiska lågtryck drar in, från Skånes kust till Bottenvikens stränder, uppdaterad varje hel timme.",
         lead: (d) => d.city
-          ? `${d.city} tar Sveriges hårdaste vind just nu, ${round(d.value!)} km/h. De svenska stormar som gör skada kommer sydvästifrån och når skogsbältet före allt annat – Gudrun fällde omkring 75 miljoner kubikmeter virke på en enda januarinatt 2005. ${d.count} orter, sorterade efter vindhastighet.`
-          : "Den utsatta västkusten kring Göteborg brukar visa de högsta siffrorna, men det är Smålands skogar som får betala för en sydvästlig. Så snart mätvärdena finns sorterar rankingen de svenska orterna efter vindhastighet.",
+          ? `Just nu blåser det hårdast i Sverige i ${d.city}, ${round(d.value!)} km/h. De svenska stormar som gör skada kommer sydvästifrån och når skogsbältet före allt annat – Gudrun fällde omkring 75 miljoner kubikmeter virke på en enda januarinatt 2005. ${d.count} orter, sorterade efter vindhastighet.`
+          : "Den utsatta västkusten kring Göteborg brukar visa de högsta siffrorna, men det är Smålands skogar som får betala för en sydvästlig storm. Så snart mätvärdena finns sorterar rankingen de svenska orterna efter vindhastighet.",
       },
     },
   },
@@ -7678,13 +7678,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "The summer of 2018 pushed 30 °C past the Arctic Circle and set the forests alight — Swedish heat has not been only a southern story for some time. The ranking sorts Malmö, Växjö, Stockholm, Uppsala and towns a good deal further north once readings arrive.",
       },
       sv: {
-        title: "Värmebölja i Sverige – live temperaturer",
+        title: "Värmebölja i Sverige – temperaturer i realtid",
         label: "Sverige",
         metaTitle: "Värmebölja i Sverige – de varmaste orterna live",
         metaDesc: "Liveranking efter värme för Sverige: de varmaste orterna från Skånes slätter till Mälardalen – och hur långt norrut värmen når, uppdaterad varje hel timme.",
         lead: (d) => d.city
           ? `Sveriges varmaste ort just nu är ${d.city} med ${round(d.value!)} °C. Svensk värme handlar om långt dagsljus: på den här breddgraden ger midsommaren Stockholm över arton timmars sol, och de korta nätterna hinner aldrig riktigt lämna tillbaka värmen. ${d.count} orter rangordnade efter temperatur, uppdaterade varje timme.`
-          : "Sommaren 2018 sköt 30 °C förbi polcirkeln och satte skogarna i brand – svensk värme har inte varit enbart en sydlig historia på länge. Rankingen sorterar Malmö, Växjö, Stockholm, Uppsala och orter en bra bit längre norrut så snart mätvärdena kommer in.",
+          : "Sommaren 2018 gav 30 °C norr om polcirkeln och satte skogarna i brand – svensk värme har inte varit enbart en sydsvensk angelägenhet på länge. Rankingen sorterar Malmö, Växjö, Stockholm, Uppsala och orter en bra bit längre norrut så snart mätvärdena kommer in.",
       },
     },
   },
@@ -7708,7 +7708,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaDesc: "Liveranking av vindavkylning för Sverige: var det känns kallast när vinden räknas in, från Norrlands inland till den öppna Bottenvikskusten, uppdaterad varje hel timme.",
         lead: (d) => d.city
           ? `Kallast känns det i Sverige vid ${d.city} just nu – ${round(d.value!)} °C med vinden inräknad. Norrlands inland levererar de låga talen, men det är den öppna Bottenvikskusten som gör en bara kall dag till en man inte kan stå stilla i. ${d.count} platser rangordnade efter upplevd temperatur.`
-          : "Den svenska vintern har två helt olika ansikten: inlandets torra, stilla och mycket djupa kyla, och vinden från Bottniska viken som får ett mildare värde att kännas långt värre. Den här rankingen mäter det andra, så snart vind och temperatur landar tillsammans.",
+          : "Den svenska vintern har två helt olika ansikten: inlandets torra, stilla och mycket djupa kyla, och vinden från Bottniska viken som får ett mildare värde att kännas långt värre. Den här rankingen mäter det andra, så snart både vind- och temperaturvärdena har kommit in.",
       },
     },
   },

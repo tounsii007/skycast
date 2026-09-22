@@ -85,7 +85,7 @@ export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> 
       "Les dates bougent avec l'année : un février doux avance l'aulne et le bouleau de quinze jours, un printemps froid retient les graminées. Le calendrier donne le cadre ; la prévision en direct de chaque ville donne la réponse du jour.",
   },
   it: {
-    sentActive: "A {city}: oggi {active} dei {total} allergeni monitorati nell'aria.",
+    sentActive: "Allergeni monitorati presenti oggi nell'aria a {city}: {active} su {total}.",
     sentWorst: "Il carico maggiore — {type}: {value} granuli/m³, livello {level}.",
     sentWorstNone: "Nessuno di essi supera al momento la soglia di carico basso.",
     sentRain: "Dalle {t} la pioggia ripulisce l'aria dai pollini.",
@@ -211,13 +211,13 @@ export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> 
     sentRain: "Od {t} dážď vymýva peľ zo vzduchu.",
     sentPeak: "Najzaťaženejšie hodiny sú {range}.",
     sentOutlook: "Od {from} do {to} zostáva predpoveď pre {type} na stupni {level}.",
-    nowTitle: "Peľ práve teraz tam, kde si",
+    nowTitle: "Peľ práve teraz tam, kde ste",
     allValues: "Všetky peľové hodnoty pre {city}",
     seasonTitle: "Kalendár peľovej sezóny",
     seasonLead:
       "Každý alergén má v roku svoje týždne. Mesiace nižšie sú európsky priemer pre šesť alergénov, ktoré tieto stránky merajú – severná Európa je dva až tri týždne za Stredomorím a každých 200 výškových metrov pridá zhruba ďalší týždeň.",
     seasonNote:
-      "Termíny sa posúvajú s ročníkom: mierny február predsunie jelšu a brezu o dva týždne, studená jar zadrží trávy. Preto je kalendár rámec a odpoveďou na dnešok je živá predpoveď na stránke konkrétneho mesta.",
+      "Termíny sa každý rok posúvajú: mierny február predsunie jelšu a brezu o dva týždne, studená jar zadrží trávy. Kalendár je preto len orientačný rámec – pre dnešok platí aktuálna predpoveď na stránke konkrétneho mesta.",
   },
   sv: {
     sentActive: "I {city} finns i dag {active} av {total} bevakade allergener i luften.",
@@ -284,15 +284,15 @@ export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> 
     sentWorst: "Najveće opterećenje – {type}: {value} zrnaca/m³, razina: {level}.",
     sentWorstNone: "Nijedan od njih trenutačno ne prelazi prag niskog opterećenja.",
     sentRain: "Od {t} kiša ispire pelud iz zraka.",
-    sentPeak: "Najopterećeniji sati su {range}.",
-    sentOutlook: "Od {from} do {to} prognoza za {type} ostaje na razini {level}.",
-    nowTitle: "Pelud upravo sada ondje gdje jesi",
-    allValues: "Sve vrijednosti peluda za {city}",
+    sentPeak: "Najveće je opterećenje u razdoblju {range}.",
+    sentOutlook: "Prognoza od {from} do {to} – {type}, razina: {level}.",
+    nowTitle: "Pelud upravo sada na vašoj lokaciji",
+    allValues: "Sve vrijednosti peluda za grad {city}",
     seasonTitle: "Kalendar peludne sezone",
     seasonLead:
       "Svaki alergen ima svoje tjedne u godini. Mjeseci u nastavku europski su prosjek za šest alergena koje ove stranice mjere – sjeverna Europa kasni dva do tri tjedna za Sredozemljem, a svakih 200 metara nadmorske visine dodaje otprilike još tjedan.",
     seasonNote:
-      "Datumi se pomiču s godinom: blaga veljača pomiče johu i brezu za dva tjedna unaprijed, hladno proljeće zadržava trave. Zato je kalendar okvir, a odgovor za danas daje prognoza uživo na stranici pojedinog grada.",
+      "Datumi se mijenjaju iz godine u godinu: blaga veljača pomakne cvatnju johe i breze dva tjedna ranije, a hladno proljeće odgodi cvatnju trava. Zato je kalendar okvir, a odgovor za danas daje prognoza uživo na stranici pojedinog grada.",
   },
   lv: {
     sentActive: "Vietā {city} šodien gaisā ir {active} no {total} novērotajiem alergēniem.",
@@ -419,7 +419,7 @@ export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> 
     sentWorst: "Den største belastning kommer fra {type} ({value} korn/m³, niveau {level}).",
     sentWorstNone: "Ingen af dem ligger lige nu over tærsklen for lav belastning.",
     sentRain: "Fra {t} vasker regnen pollenet ud af luften.",
-    sentPeak: "De tungeste timer er {range}.",
+    sentPeak: "De værste timer er {range}.",
     sentOutlook: "Fra {from} til {to} bliver prognosen for {type} liggende på niveau {level}.",
     nowTitle: "Pollen lige nu der, hvor du er",
     allValues: "Alle pollenværdier for {city}",
@@ -427,7 +427,7 @@ export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> 
     seasonLead:
       "Hvert allergen har sine egne uger på året. Månederne nedenfor er det europæiske gennemsnit for de seks allergener, disse sider måler – Nordeuropa ligger to til tre uger efter Middelhavet, og for hver 200 højdemeter lægges der cirka en uge til.",
     seasonNote:
-      "Datoerne flytter sig med året: en mild februar rykker el og birk fjorten dage frem, et koldt forår holder græsserne tilbage. Derfor er kalenderen rammen, og den aktuelle prognose på den enkelte byside er svaret for i dag.",
+      "Datoerne flytter sig fra år til år: en mild februar rykker el og birk fjorten dage frem, et koldt forår holder græsserne tilbage. Derfor er kalenderen rammen, og den aktuelle prognose på den enkelte byside er svaret for i dag.",
   },
   sl: {
     sentActive: "{city}: danes v zraku {active} od {total} spremljanih alergenov.",

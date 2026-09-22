@@ -3,7 +3,7 @@
   "q1": "Vad mäter listan över {topic}?",
   "a1": "Lufttemperaturen som den är just nu, vid varje stads egna koordinater, i °C – inte dagens prognostiserade maximum och ingen stationsmätning lånad från grannorten. Sorteringen är varmast först, så överst ligger den plats som är hetast i detta ögonblick, inte den där toppen väntas högst senare.",
   "q2": "Hur ofta ändras {topic}?",
-  "a2": "I takt med liveprognosen, alltså ungefär varje timme, och ordningen rör sig verkligen: en inlandsstad som stiger snabbt under eftermiddagen går om en kuststad som legat först hela förmiddagen. Läst två gånger på en dag ger det två olika listor.",
+  "a2": "I takt med liveprognosen, alltså ungefär varje timme, och ordningen rör sig verkligen: en inlandsstad som stiger snabbt under eftermiddagen går om en kuststad som legat först hela förmiddagen. Läser man den två gånger samma dag får man två olika listor.",
   "q3": "Varifrån kommer temperaturen bakom {topic}?",
   "a3": "Från de globala numeriska vädermodellerna via Open-Meteo, där MET Norways modell träder in när Open-Meteo är strypt. Båda beräknas på varje stads exakta longitud och latitud, så en stor tätort och den lilla orten intill får egna siffror."
  },
@@ -11,13 +11,13 @@
   "q1": "Vad mäter listan över {topic}?",
   "a1": "Den aktuella lufttemperaturen i °C, kallast först – omvändningen av värmelistan, ur samma fält. Det är temperaturen ute i det ögonblick du läser, inte nattens minimum: den kallaste timmen på en vinterdag ligger oftast kring gryningen, så en lista vid middagstid och en före soluppgången ser rätt olika ut.",
   "q2": "Hur ofta ändras {topic}?",
-  "a2": "Varje timme, med liveprognosen. Kyllistor följer snarare en dygnsrytm än en veckorytm, för den djupaste kylan samlas nattetid i skyddade dalar och brinner av igen en timme eller två efter soluppgången.",
+  "a2": "Varje timme, med liveprognosen. Kyllistor följer snarare en dygnsrytm än en veckorytm, för den djupaste kylan samlas nattetid i skyddade dalar och löses upp igen en timme eller två efter soluppgången.",
   "q3": "Varifrån kommer temperaturen bakom {topic}?",
   "a3": "Från samma globala modeller som driver varje prognos på Weathervio, via Open-Meteo, med MET Norway som reserv. Högt liggande dalar och sänkor vinner vanligtvis, och eftersom varje stad beräknas på sina egna koordinater i stället för på ett regionalt medelvärde jämnas de kylhålen inte ut."
  },
  "wind": {
   "q1": "Vad mäter listan över {topic}?",
-  "a1": "Den ihållande vindhastigheten i km/h vid varje stad just nu – den jämna vinden, inte byvinden, som typiskt ligger en tredjedel till hälften högre igen. Sorteringen är starkast först, så en utsatt kust under samma storm oftast ligger över en inlandsstad.",
+  "a1": "Den ihållande vindhastigheten i km/h vid varje stad just nu – den jämna vinden, inte byvinden, som oftast ligger en tredjedel till hälften högre. Sorteringen är starkast först, så att en utsatt kust under samma storm oftast ligger över en inlandsstad.",
   "q2": "Hur ofta ändras {topic}?",
   "a2": "Varje timme. Vind är den rörligaste av de här listorna: en front som drar över ett land ordnar om hela listan på några timmar medan den passerar, och den som leder vid frukost är på kvällen ofta inte i närheten av toppen.",
   "q3": "Varifrån kommer vindhastigheten bakom {topic}?",
@@ -27,7 +27,7 @@
   "q1": "Vad mäter listan över {topic}?",
   "a1": "UV-index vid sitt dygnsmaximum – den topp solen når kring middagshöjd, inte värdet i det ögonblick du öppnar sidan. Det är avsiktligt: siffran som är värd att planera efter är den du utsätts för mitt på dagen, och när den går att mäta har exponeringen redan skett.",
   "q2": "Hur ofta ändras {topic}?",
-  "a2": "Toppen är en dygnssiffra som uppdateras i den timvisa prognoscykeln allteftersom molnigheten i modellen ändras. Från dag till dag rör den sig med årstiden och solhöjden, så listan ligger långt lugnare än vind- eller regnlistorna.",
+  "a2": "Toppen är en dygnssiffra som uppdateras i den timvisa prognoscykeln allteftersom molnigheten i modellen ändras. Från dag till dag rör den sig med årstiden och solhöjden, så listan är betydligt stabilare än vind- och regnlistorna.",
   "q3": "Varifrån kommer UV-indexet bakom {topic}?",
   "a3": "Från prognosmodellerna via Open-Meteo, som härleder det ur solhöjden, ozonpelaren och modellerad molnighet. Höjden lyfter det märkbart – grovt en tiondel mer per tusen meter – vilket är skälet till att bergsorter ligger över kustorter på samma breddgrad."
  },
@@ -41,19 +41,19 @@
  },
  "pollen": {
   "q1": "Vad mäter listan över {topic}?",
-  "a1": "Pollenhalten i luften från CAMS pollenmodell, högst först. Den täcker säsongens viktigaste allergena taxa – björk och andra träd på våren, gräs i försommaren, ambrosia och gråbo sent – så den ledande staden byter inte bara i mängd utan också i vilket pollen som ligger bakom.",
+  "a1": "Pollenhalten i luften från CAMS pollenmodell, högst först. Den täcker säsongens viktigaste allergena taxa – björk och andra träd på våren, gräs i försommaren, ambrosia och gråbo på sensommaren – så det som skiftar i toppen är inte bara mängden utan också vilket pollen som ligger bakom.",
   "q2": "Hur ofta ändras {topic}?",
-  "a2": "Varje timme i prognoscykeln, även om det ligger en säsongsrytm under. Inom ett dygn bär torra varma eftermiddagar med svag bris mest; regn tvättar luften ren inom en timme och kan skicka en stad flera placeringar ned.",
+  "a2": "Varje timme i prognoscykeln, även om pollenhalten i grunden följer en säsongsrytm. Inom ett dygn bär torra varma eftermiddagar med svag bris mest; regn tvättar luften ren inom en timme och kan skicka en stad flera placeringar ned.",
   "q3": "Varifrån kommer pollendatan bakom {topic}?",
-  "a3": "Från den europeiska CAMS-pollenmodellen via Open-Meteo, den enda källan i den här stacken som för pollen – MET Norway modellerar det inte. CAMS pollendomän är Europa, så listan är meningsfull för europeiska städer och tunn eller tom på annat håll."
+  "a3": "Från den europeiska CAMS-pollenmodellen via Open-Meteo, den enda av våra källor som har pollendata – MET Norway modellerar det inte. CAMS:s pollendomän är Europa, så listan är meningsfull för europeiska städer och tunn eller tom på annat håll."
  },
  "dust": {
   "q1": "Vad mäter listan över {topic}?",
-  "a1": "Ökendammhalten i µg/m³ – det modellerade mineraldammet självt, inte det totala PM10. Just där ligger sidans poäng: PM10 slår ihop damm med trafik- och förbränningspartiklar, så en stad kan ha dålig PM10 och nästan inget damm, eller ligga under en verklig dammplym som ett allmänt föroreningsindex knappt registrerar som ovanligt.",
+  "a1": "Ökendammhalten i µg/m³ – det modellerade mineraldammet självt, inte det totala PM10. Just där ligger sidans poäng: PM10 slår ihop damm med trafik- och förbränningspartiklar, så en stad kan ha höga PM10-halter och nästan inget damm, eller ligga under en verklig dammplym som ett allmänt föroreningsindex knappt registrerar som ovanligt.",
   "q2": "Hur ofta ändras {topic}?",
-  "a2": "Varje timme. Ett dammutbrott är en resande händelse och inte ett lokalt tillstånd: en plym som lyfts från en öken kan korsa ett hav över natten, sätta flera städer i toppen av listan i en dag eller två och vara borta mot veckans slut.",
+  "a2": "Varje timme. Ett dammutbrott är en händelse som förflyttar sig, inte ett lokalt tillstånd: en plym som lyfts från en öken kan korsa ett hav över natten, sätta flera städer i toppen av listan i en dag eller två och vara borta mot veckans slut.",
   "q3": "Varifrån kommer dammdatan bakom {topic}?",
-  "a3": "Från Copernicus CAMS dammfält via Open-Meteos luftkvalitets-API – samma modell som följer Saharadamm över Medelhavet. Eftersom det är en modell och inte ett mätnät täcker den även källområdena själva, där markinstrument är glest utsatta."
+  "a3": "Från Copernicus CAMS dammfält via Open-Meteos luftkvalitets-API – samma modell som följer Saharadamm över Medelhavet. Eftersom det är en modell och inte ett mätnät täcker den även källområdena själva, där det finns få markbaserade instrument."
  },
  "rain": {
   "q1": "Vad mäter listan över {topic}?",
@@ -65,39 +65,39 @@
  },
  "snow": {
   "q1": "Vad mäter listan över {topic}?",
-  "a1": "Nysnö i centimeter, summerad över ett fönster på sju dagar – hur mycket ny snö som fallit, inte hur djupt lagret på marken är. En ort med två meter underlag och en lugn vecka ligger under en som just fått 20 cm på en natt, och det är rätt svar på sidans fråga.",
+  "a1": "Nysnö i centimeter, summerad över sju dagar – hur mycket ny snö som fallit, inte hur djupt lagret på marken är. En ort med två meter underlag och en lugn vecka ligger under en som just fått 20 cm på en natt, och det är rätt svar på sidans fråga.",
   "q2": "Hur ofta ändras {topic}?",
-  "a2": "Varje timme i prognoscykeln, men fönstret på sju dagar gör den trög: ett enda oväder kan hålla en stad i toppen i flera dagar, och listan vänder på allvar först när nästa system kommer.",
+  "a2": "Varje timme i prognoscykeln, men sjudagarsperioden gör den trög: ett enda oväder kan hålla en stad i toppen i flera dagar, och listan vänder på allvar först när nästa system kommer.",
   "q3": "Varifrån kommer snöfallet bakom {topic}?",
-  "a3": "Från prognosmodellerna via Open-Meteo, med MET Norway där den täcker området – vilket väger i fjällen, för snöfall beror brant på höjden, och ett grovt rutnät lägger en hel dal på en höjd den inte har."
+  "a3": "Från prognosmodellerna via Open-Meteo, med MET Norway där den täcker området – vilket spelar stor roll i bergen, eftersom snöfall beror starkt på höjden, och ett grovt rutnät lägger en hel dal på en höjd den inte har."
  },
  "warmNight": {
   "q1": "Vad mäter listan över {topic}?",
   "a1": "Nattens minimum i °C, varmast först – den botten staden inte faller under, i stället för det maximum den når. En tropisk natt, per konvention en som håller sig över 20 °C, är siffran som avgör om folk sover, och det enda värmemått ett dygnsmaximum aldrig visar.",
   "q2": "Hur ofta ändras {topic}?",
-  "a2": "Den uppdateras varje timme med prognosen, men den underliggande siffran gäller en natt. Listan rör sig långsammare än dagvärmelistan: tätbebyggda centrum och kuster håller kvar sin värme natt efter natt, medan inlandsorter kyler av pålitligt.",
+  "a2": "Den uppdateras varje timme med prognosen, men den underliggande siffran gäller en natt. Listan rör sig långsammare än dagvärmelistan: tätbebyggda centrum och kuster håller kvar sin värme natt efter natt, medan inlandsorter svalnar pålitligt.",
   "q3": "Varifrån kommer minimitemperaturen bakom {topic}?",
   "a3": "Från de globala modellerna via Open-Meteo, MET Norway som reserv, vid varje stads egna koordinater. Observera att det är ett modellerat värde för platsen och inte en mätning på ett stadstak, så de skarpaste värmeöeffekterna i innerstäderna underskattas."
  },
  "feels": {
   "q1": "Vad mäter listan över {topic}?",
-  "a1": "Den upplevda temperaturen i °C – hur luften känns när fukt, vind och strålning räknats in, inte vad en termometer i skugga visar. I fuktig värme ligger det upplevda värdet en bra bit över den faktiska temperaturen, eftersom svett avdunstar dåligt när luften ändå är nära mättnad.",
+  "a1": "Den upplevda temperaturen i °C – hur luften känns när fukt, vind och strålning räknats in, inte vad en termometer i skugga visar. I fuktig värme ligger det upplevda värdet en bra bit över den faktiska temperaturen, eftersom svett avdunstar dåligt när luften redan är nära mättnad.",
   "q2": "Hur ofta ändras {topic}?",
-  "a2": "Varje timme. Den kan skilja sig från den rena temperaturlistan inom en enda eftermiddag: friskar sjöbrisen i faller det upplevda värdet medan den uppmätta temperaturen står kvar – en kuststad glider alltså nedåt i den här listan utan att kyla en enda grad.",
+  "a2": "Varje timme. Den kan skilja sig från den rena temperaturlistan inom en enda eftermiddag: friskar sjöbrisen i faller det upplevda värdet medan den uppmätta temperaturen står kvar – en kuststad glider alltså nedåt i den här listan utan att svalna en enda grad.",
   "q3": "Varifrån kommer den upplevda temperaturen bakom {topic}?",
-  "a3": "Den beräknas av prognosmodellerna ur temperatur, relativ luftfuktighet, vindhastighet och strålning och levereras via Open-Meteo. Eftersom den viker ihop fyra fält till ett tal kan den vara hög av helt olika skäl för två städer som står bredvid varandra i listan."
+  "a3": "Den beräknas av prognosmodellerna ur temperatur, relativ luftfuktighet, vindhastighet och strålning och levereras via Open-Meteo. Eftersom den väger samman fyra fält till ett enda tal kan den vara hög av helt olika skäl för två städer som står bredvid varandra i listan."
  },
  "mugginess": {
   "q1": "Vad mäter listan över {topic}?",
   "a1": "Daggpunkten i °C, inte den relativa luftfuktigheten – och på den skillnaden vilar sidan. Relativ fuktighet är ett förhållande som stiger på natten enbart för att luften kyls av; 90 % i gryningen kan vara fullkomligt behagligt. Daggpunkten mäter hur mycket vatten luften faktiskt håller: över ungefär 20 °C känns det tryckande, vad termometern än säger.",
   "q2": "Hur ofta ändras {topic}?",
-  "a2": "Varje timme. Daggpunkten är långt jämnare över ett dygn än den relativa fuktigheten, så den här listan driver snarare än hoppar – den ändras när luftmassan byts, typiskt med en front eller en sjöbris, och inte bara för att solen gått ner.",
+  "a2": "Varje timme. Daggpunkten är långt jämnare över ett dygn än den relativa fuktigheten, så den här listan driver snarare än hoppar – den ändras när luftmassan byts, oftast med en front eller en sjöbris, och inte bara för att solen gått ner.",
   "q3": "Varifrån kommer daggpunkten bakom {topic}?",
   "a3": "Den härleds här ur modellens temperatur och relativa fuktighet för varje stad, med den gängse Magnus-formeln, på data från Open-Meteo med MET Norway som reserv. Den beräknas alltså vid varje stads egna koordinater och läses inte av från en regionkarta."
  },
  "sea": {
   "q1": "Vad mäter listan över {topic}?",
-  "a1": "Havsytans temperatur i °C i vattnet utanför varje kuststad – badvattentemperatur, varmast först. Inlandsstäder bär inget marint värde alls och faller helt ur listan, så den här listan är en kustlinje och inte ett land.",
+  "a1": "Havsytans temperatur i °C i vattnet utanför varje kuststad – badvattentemperatur, varmast först. Inlandsstäder har inget värde för havstemperatur alls och faller helt ur listan, så den här listan är en kustlinje och inte ett land.",
   "q2": "Hur ofta ändras {topic}?",
   "a2": "Den uppdateras varje timme men rör sig långsamt, eftersom vatten har långt större värmekapacitet än luft. Havstemperaturen släpar ungefär en månad efter årstiden – därför slår sensommaren högsommaren för bad, och därför slår en enstaka het vecka knappt igenom här.",
   "q3": "Varifrån kommer havstemperaturen bakom {topic}?",
@@ -105,7 +105,7 @@
  },
  "sun": {
   "q1": "Vad mäter listan över {topic}?",
-  "a1": "De timmar med klart solsken som väntas idag, längst först. Det som räknas är tid med direkt sol och inte frånvaron av moln, så en dag med tunna höga moln fortfarande kan få bra utfall medan en kortare dag under lågt slutet täcke hamnar nära noll.",
+  "a1": "De timmar med klart solsken som väntas idag, längst först. Det som räknas är tid med direkt sol och inte frånvaron av moln, så en dag med tunna höga moln kan fortfarande få bra utfall medan en kortare dag under lågt slutet täcke hamnar nära noll.",
   "q2": "Hur ofta ändras {topic}?",
   "a2": "Den uppdateras varje timme, men siffran är en dygnssumma och sätter sig under dagens gång i stället för att svaja fram och tillbaka. Över året bestäms listan lika mycket av dagslängden som av molnigheten – mitt i sommaren kan en nordlig stad överträffa en medelhavsstad.",
   "q3": "Varifrån kommer soltimmarna bakom {topic}?",
@@ -115,9 +115,9 @@
   "q1": "Vad mäter listan över {topic}?",
   "a1": "Ett sammansatt brandriskvärde från 0–100 byggt av fyra ingredienser: dygnets maximitemperatur, den lägsta relativa luftfuktigheten, den högsta vindhastigheten och antalet dagar sedan nämnvärt regn. Ingen av dem öppnar en brandsäsong på egen hand, och just därför kombineras de i stället för att rangordnas var för sig.",
   "q2": "Hur ofta ändras {topic}?",
-  "a2": "Varje timme i prognoscykeln, men med minne: eftersom dagar sedan regn går in i värdet ligger ett landskap som torkat i veckor kvar högt även en stilla dag, och en enda blöt dag drar ned värdet skarpt.",
+  "a2": "Varje timme i prognoscykeln, men med minne: eftersom dagar sedan regn går in i värdet ligger ett landskap som torkat i veckor kvar högt även en stilla dag, och en enda blöt dag drar ned värdet kraftigt.",
   "q3": "Varifrån kommer ingångsvärdena bakom {topic}?",
-  "a3": "Alla fyra kommer från prognosmodellerna via Open-Meteo och räknas samman till värdet här, inte uppströms. Banden ligger fast – 20 måttlig, 40 hög, 60 mycket hög, 80 extrem – så ett värde går att jämföra mellan två länder, vilket ett nationellt brandindex inte klarar."
+  "a3": "Alla fyra kommer från prognosmodellerna via Open-Meteo och räknas samman till värdet här, inte uppströms. Klassgränserna ligger fast – 20 måttlig, 40 hög, 60 mycket hög, 80 extrem – så ett värde går att jämföra mellan två länder, vilket ett nationellt brandindex inte klarar."
  },
  "drought": {
   "q1": "Vad mäter listan över {topic}?",
@@ -125,7 +125,7 @@
   "q2": "Hur ofta ändras {topic}?",
   "a2": "Varje timme, även om en torrlista till sin natur är långsam: en stad klättrar i den ett dygn i taget och lämnar den på en enda eftermiddag. Ordningen håller därför ofta i veckor och ordnas sedan om abrupt när en front äntligen passerar.",
   "q3": "Varifrån kommer nederbördshistoriken bakom {topic}?",
-  "a3": "Från det senaste nederbördsförloppet i prognosmodellerna via Open-Meteo, vid varje stads egna koordinater. Räkningen löper över ett avgränsat nyligt fönster och inte över hela året, så den beskriver den pågående torrperioden och inte ett säsongsunderskott i nederbörd."
+  "a3": "Från det senaste nederbördsförloppet i prognosmodellerna via Open-Meteo, vid varje stads egna koordinater. Räkningen löper över en avgränsad period bakåt i tiden och inte över hela året, så den beskriver den pågående torrperioden och inte ett säsongsunderskott i nederbörd."
  },
  "windChill": {
   "q1": "Vad mäter listan över {topic}?",
@@ -133,13 +133,13 @@
   "q2": "Hur ofta ändras {topic}?",
   "a2": "Varje timme, och den rör sig med vinden, inte med temperaturen. Blir en kall natt stilla kan den här listans värden stiga tio grader utan att termometern rör sig alls – just därför är den rena kyllistan en egen sida.",
   "q3": "Varifrån kommer vindkylan bakom {topic}?",
-  "a3": "Det är den upplevda temperatur prognosmodellerna beräknar ur temperatur, vind och fukt, levererad via Open-Meteo med MET Norway som reserv. Den känsliga ingången är vindhastigheten, och den beror starkt på terrängen – en högupplöst modell väger alltså här."
+  "a3": "Det är den upplevda temperatur prognosmodellerna beräknar ur temperatur, vind och fukt, levererad via Open-Meteo med MET Norway som reserv. Den känsligaste parametern är vindhastigheten, och den beror starkt på terrängen – en högupplöst modell spelar alltså stor roll här."
  },
  "frost": {
   "q1": "Vad mäter listan över {topic}?",
   "a1": "Nattens minimum i °C, kallast först – samma fält som listan över tropiska nätter sorterar åt andra hållet. För frost räknas inte dygnsmedlet utan om botten passerar noll, för just den tröskeln skadar blomning och spränger rör.",
   "q2": "Hur ofta ändras {topic}?",
-  "a2": "Den uppdateras varje timme, men siffran beskriver den kommande natten, så den vettiga tidpunkten att läsa är kvällen innan. Klara vindstilla nätter ger den skarpaste frosten; ett molntäcke eller en bris kan hålla en stad flera grader över grannarna.",
+  "a2": "Den uppdateras varje timme, men siffran beskriver den kommande natten, så det är bäst att läsa av den kvällen innan. Klara vindstilla nätter ger den skarpaste frosten; ett molntäcke eller en bris kan hålla en stad flera grader över grannarna.",
   "q3": "Varifrån kommer minimitemperaturen bakom {topic}?",
   "a3": "Från de globala modellerna via Open-Meteo, med MET Norway som reserv, vid varje stads koordinater. Markfrost kan uppträda medan lufttemperaturen stannar en grad eller två över noll – den här listan är alltså en vägledning för luftminima och ingen prognos för rimfrost på gräset."
  },
@@ -147,7 +147,7 @@
   "q1": "Vad mäter listan över {topic}?",
   "a1": "Den horisontella sikten i meter, lägst först – sajtens enda lista där ett litet tal vinner. Under 1 000 m räknas per konvention som dimma, under 200 m som tät dimma och som den tröskel där störningar på väg och flygplats börjar på allvar.",
   "q2": "Hur ofta ändras {topic}?",
-  "a2": "Varje timme, och dimma är ovanligt tvär med det: en floddal kan gå från klar till 100 m inom en timme efter solnedgången och lätta lika snabbt mitt på förmiddagen. En lista läst 08:00 och en läst 11:00 kan nästan inte ha en enda stad gemensam.",
+  "a2": "Varje timme, och dimma kommer och går ovanligt tvärt: en floddal kan gå från klar till 100 m inom en timme efter solnedgången och lätta lika snabbt mitt på förmiddagen. En lista läst 08:00 och en läst 11:00 kan ha nästan inga städer gemensamma.",
   "q3": "Varifrån kommer sikten bakom {topic}?",
   "a3": "Från prognosmodellernas siktfält via Open-Meteo, vid varje stads egna koordinater. Dimma är starkt lokal – en dalbotten kan ligga på 50 m medan sluttningen ovanför är klar – så ett modellerat rutnätsvärde är en vägledning för trakten och ingen mätning på flygplatsen."
  }

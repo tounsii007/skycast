@@ -70,7 +70,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "it": {
     "intro": {
-      "lead": "L'energia eolica dipende soprattutto dal vento all'altezza del mozzo, non da quello al suolo: il rotore di un aerogeneratore moderno si trova a 100–180 m di altezza, dove il vento è più forte e più costante della brezza che si percepisce. Questa vista legge la velocità e la direzione del vento a 10, 80, 120 e 180 m, poi fa passare il vento all'altezza del mozzo attraverso la curva di potenza di un aerogeneratore onshore generico per stimare un fattore di capacità. Ogni dato arriva in tempo reale da Open-Meteo, in tutto il mondo. Tre cose da controllare:",
+      "lead": "L'energia eolica dipende soprattutto dal vento all'altezza del mozzo, non da quello al suolo: il rotore di un aerogeneratore moderno si trova a 100–180 m di altezza, dove il vento è più forte e più costante della brezza che si percepisce. Questa vista mostra la velocità e la direzione del vento a 10, 80, 120 e 180 m, poi fa passare il vento all'altezza del mozzo attraverso la curva di potenza di un aerogeneratore onshore generico per stimare un fattore di capacità. Ogni dato arriva in tempo reale da Open-Meteo, in tutto il mondo. Tre cose da controllare:",
       "groups": [
         {
           "label": "Profilo del vento per altezza",
@@ -78,7 +78,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Curva di potenza e fattore di capacità",
-          "text": "Dove si colloca il vento attuale all'altezza del mozzo sulla curva di potenza di un aerogeneratore: nulla sotto la velocità di avvio, una ripida salita cubica fino alla potenza nominale, piena potenza sul plateau e l'arresto oltre la velocità di taglio."
+          "text": "Dove si colloca il vento attuale all'altezza del mozzo sulla curva di potenza di un aerogeneratore: nulla sotto la velocità di avvio, una ripida salita cubica fino alla potenza nominale, piena potenza sul plateau e lo spegnimento oltre la velocità di arresto."
         },
         {
           "label": "Previsione di produzione",
@@ -93,7 +93,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Perché usare il vento a 120 m anziché quello in superficie?",
-        "a": "Il rotore di un aerogeneratore spazza all'incirca da 100 a 180 m di altezza, dove il vento è nettamente più forte rispetto al livello di 10 m che di solito mostra un'app meteo — perché l'attrito col suolo rallenta il vento in superficie. La potenza eolica varia con il cubo della velocità, perciò quella differenza è decisiva, ed è per questo che questa vista legge il vento all'altezza del mozzo."
+        "a": "Il rotore di un aerogeneratore spazza all'incirca da 100 a 180 m di altezza, dove il vento è nettamente più forte rispetto al livello di 10 m che di solito mostra un'app meteo — perché l'attrito col suolo rallenta il vento in superficie. La potenza eolica varia con il cubo della velocità, perciò quella differenza è decisiva, ed è per questo che questa vista usa il vento all'altezza del mozzo."
       },
       {
         "q": "Tutto questo è legato a un parco eolico specifico?",
@@ -367,7 +367,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "sk": {
     "intro": {
-      "lead": "Veterná energetika stojí predovšetkým na vetre vo výške náboja, nie pri zemi: rotor modernej turbíny je 100–180 m vysoko, kde je vietor silnejší a vyrovnanejší než vánok, ktorý cítite. Tento pohľad číta rýchlosť a smer vetra v 10, 80, 120 a 180 m a potom preženie vietor vo výške náboja výkonovou krivkou bežnej pevninskej turbíny, aby odhadol kapacitný faktor. Každý údaj je naživo z Open-Meteo, po celom svete. Tri veci na kontrolu:",
+      "lead": "Veterná energetika stojí predovšetkým na vetre vo výške náboja, nie pri zemi: rotor modernej turbíny je 100–180 m vysoko, kde je vietor silnejší a vyrovnanejší než vánok, ktorý cítite. Táto stránka zobrazuje rýchlosť a smer vetra v 10, 80, 120 a 180 m a potom dosadí vietor vo výške náboja do výkonovej krivky bežnej pevninskej turbíny, aby odhadla kapacitný faktor. Všetky údaje prichádzajú priebežne z Open-Meteo, po celom svete. Tri veci na kontrolu:",
       "groups": [
         {
           "label": "Profil vetra podľa výšky",
@@ -386,15 +386,15 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Čo je to kapacitný faktor?",
-        "a": "Je to podiel menovitého výkonu turbíny, ktorý pri danom vetre skutočne vyrobí. Pri 40 % turbína vyrába 40 % svojho maxima. Vzniká preháňaním vetra vo výške náboja bežnou výkonovou krivkou: pod ~3 m/s nie je nič, výkon strmo rastie k menovitému pri ~12 m/s a nad ~25 m/s sa turbína odstaví, aby sa chránila."
+        "a": "Je to podiel menovitého výkonu turbíny, ktorý pri danom vetre skutočne vyrobí. Pri 40 % turbína vyrába 40 % svojho maxima. Vypočíta sa dosadením vetra vo výške náboja do bežnej výkonovej krivky: pod ~3 m/s nie je nič, výkon strmo rastie k menovitému pri ~12 m/s a nad ~25 m/s sa turbína odstaví, aby sa chránila."
       },
       {
         "q": "Prečo sa používa vietor v 120 m namiesto pri povrchu?",
-        "a": "Rotor turbíny opisuje plochu zhruba 100–180 m vysoko, kde je vietor výrazne silnejší než na úrovni 10 m, ktorú zvyčajne ukazuje aplikácia počasia – pretože trenie o zem spomaľuje prízemný vietor. Výkon vetra rastie s treťou mocninou rýchlosti, takže tento rozdiel je rozhodujúci, a preto tento pohľad číta vietor vo výške náboja."
+        "a": "Rotor turbíny opisuje plochu zhruba 100–180 m vysoko, kde je vietor výrazne silnejší než na úrovni 10 m, ktorú zvyčajne ukazuje aplikácia počasia – pretože trenie o zem spomaľuje prízemný vietor. Výkon vetra rastie s treťou mocninou rýchlosti, takže tento rozdiel je rozhodujúci, a preto táto stránka pracuje s vetrom vo výške náboja."
       },
       {
         "q": "Je to viazané na konkrétnu veternú farmu?",
-        "a": "Nie – ide o bežnú výkonovú krivku modernej pevninskej turbíny použitú na modelový vietor v tomto mieste, takže je to orientačný kapacitný faktor, nie výkon konkrétneho stroja. Turbíny, výška náboja a umiestnenie skutočnej farmy by čísla posunuli, ale profil a výhľad napriek tomu ukazujú, kedy je vietor dobrý."
+        "a": "Nie – ide o bežnú výkonovú krivku modernej pevninskej turbíny použitú na modelový vietor v tomto mieste, takže je to orientačný kapacitný faktor, nie výkon konkrétneho stroja. Typ turbín, výška náboja a umiestnenie skutočnej farmy by čísla posunuli, ale profil a výhľad napriek tomu ukazujú, kedy je vietor dobrý."
       }
     ]
   },
@@ -408,7 +408,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Teljesítménygörbe és kapacitástényező",
-          "text": "Hol helyezkedik el a jelenlegi agymagasságú szél egy turbina teljesítménygörbéjén: semmi a bekapcsolási sebesség alatt, meredek köbös emelkedés a névleges teljesítményig, teljes teljesítmény a fennsíkon, majd leállás a kikapcsolási sebesség felett."
+          "text": "Hol helyezkedik el a jelenlegi agymagasságú szél egy turbina teljesítménygörbéjén: semmi a bekapcsolási sebesség alatt, meredek köbös emelkedés a névleges teljesítményig, teljes teljesítmény a görbe vízszintes szakaszán, majd leállás a kikapcsolási sebesség felett."
         },
         {
           "label": "Termelési előrejelzés",
@@ -433,7 +433,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "sv": {
     "intro": {
-      "lead": "Vindenergi handlar om vinden på navhöjd, inte vid marken: en modern turbins rotor sitter 100–180 m upp, där vinden är starkare och jämnare än den bris du känner. Den här vyn läser vindhastighet och riktning på 10, 80, 120 och 180 m och kör sedan vinden på navhöjd genom en generisk landbaserad turbins effektkurva för att uppskatta en kapacitetsfaktor. Varje siffra är live från Open-Meteo, världen över. Tre saker att kontrollera:",
+      "lead": "Vindenergi handlar om vinden på navhöjd, inte vid marken: en modern turbins rotor sitter 100–180 m upp, där vinden är starkare och jämnare än den bris du känner. Den här vyn läser vindhastighet och riktning på 10, 80, 120 och 180 m och kör sedan vinden på navhöjd genom en generisk landbaserad turbins effektkurva för att uppskatta en kapacitetsfaktor. Alla siffror kommer i realtid från Open-Meteo, världen över. Tre saker att kontrollera:",
       "groups": [
         {
           "label": "Vindprofil efter höjd",
@@ -445,7 +445,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Produktionsprognos",
-          "text": "En 7-dagars prognos över den dagliga genomsnittliga kapacitetsfaktorn och navvinden, så att blåsiga perioder med hög avkastning och vindstilla syns med en blick."
+          "text": "En 7-dagars prognos över den dagliga genomsnittliga kapacitetsfaktorn och navvinden, så att blåsiga perioder med hög produktion och vindstilla syns med en blick."
         }
       ]
     },
@@ -456,7 +456,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Varför använda vinden på 120 m i stället för vid marken?",
-        "a": "En turbins rotor sveper ungefär 100–180 m upp, där vinden är märkbart starkare än på 10 m-nivån som en väderapp vanligtvis visar – eftersom friktionen mot marken bromsar ytvinden. Vindeffekten skalar med hastigheten i kubik, så den skillnaden är avgörande, vilket är varför den här vyn läser vinden på navhöjd."
+        "a": "En turbins rotor sveper ungefär 100–180 m upp, där vinden är märkbart starkare än på 10 m-nivån som en väderapp vanligtvis visar – eftersom friktionen mot marken bromsar ytvinden. Vindeffekten skalar med hastigheten i kubik, så den skillnaden är avgörande, och därför läser den här vyn av vinden på navhöjd."
       },
       {
         "q": "Är detta kopplat till en specifik vindkraftpark?",
@@ -609,8 +609,8 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
           "text": "Gdje se trenutačni vjetar na visini glavčine nalazi na krivulji snage turbine: ništa ispod brzine uključivanja, strmi kubični uspon do nazivne snage, puna snaga na platou i isključivanje iznad brzine isključivanja."
         },
         {
-          "label": "Izgled proizvodnje",
-          "text": "7-dnevni izgled prosječnog dnevnog faktora kapaciteta i vjetra na glavčini, tako da su vjetrovita razdoblja s visokim prinosom i zatišja vidljiva na prvi pogled."
+          "label": "Izgledi proizvodnje",
+          "text": "7-dnevni izgledi prosječnog dnevnog faktora kapaciteta i vjetra na glavčini, tako da su vjetrovita razdoblja s visokim prinosom i zatišja vidljiva na prvi pogled."
         }
       ]
     },
@@ -625,7 +625,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Je li ovo vezano uz određenu vjetroelektranu?",
-        "a": "Ne – riječ je o tipičnoj krivulji snage moderne kopnene turbine primijenjenoj na modelski vjetar na ovoj lokaciji, pa je to okvirni faktor kapaciteta, a ne proizvodnja određenog stroja. Turbine, visina glavčine i smještaj stvarne elektrane pomaknuli bi brojke, ali profil i izgled i dalje pokazuju kada je vjetar dobar."
+        "a": "Ne – riječ je o tipičnoj krivulji snage moderne kopnene turbine primijenjenoj na modelski vjetar na ovoj lokaciji, pa je to okvirni faktor kapaciteta, a ne proizvodnja određenog stroja. Turbine, visina glavčine i smještaj stvarne elektrane pomaknuli bi brojke, ali profil i izgledi i dalje pokazuju kada je vjetar dobar."
       }
     ]
   },

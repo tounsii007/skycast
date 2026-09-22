@@ -62,7 +62,7 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
   },
   sv: {
     relief: [
-      "{name} toppar på {summitM} m, {relief} m över dalbottnen på {valleyM} m. Med normal temperaturgradient betyder enbart den höjdskillnaden omkring {lapse} °C mellan startpunkten och toppen, innan vinden ens är inräknad.",
+      "{name} når {summitM} m, {relief} m över dalbottnen på {valleyM} m. Med normal temperaturgradient betyder enbart den höjdskillnaden omkring {lapse} °C mellan startpunkten och toppen, innan vinden ens är inräknad.",
       "Från {valleyM} m i dalen till {summitM} m på toppen spänner {name} över {relief} m i höjdled – ungefär {lapse} °C avkylning på vägen upp, och det är siffran som avgör vad som åker ner i packningen.",
     ],
     prominence: [
@@ -77,7 +77,7 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
   },
   da: {
     relief: [
-      "{name} topper i {summitM} m, {relief} m over dalbunden i {valleyM} m. Ved det normale temperaturfald med højden svarer den forskel alene til omkring {lapse} °C mellem startpunktet og toppen, før vinden overhovedet er regnet med.",
+      "{name} når {summitM} m, {relief} m over dalbunden i {valleyM} m. Ved det normale temperaturfald med højden svarer den forskel alene til omkring {lapse} °C mellem startpunktet og toppen, før vinden overhovedet er regnet med.",
       "Fra {valleyM} m i dalen til {summitM} m på toppen spænder {name} over {relief} m lodret – cirka {lapse} °C køligere på vejen op, og det er det tal, der afgør, hvad der skal med i rygsækken.",
     ],
     prominence: [
@@ -160,7 +160,7 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
       "{summitM} m magasan, {prominenceM} m prominenciával {name} elkülönül a(z) {range} szomszédos csúcsaitól, nem pedig egy nagyobb hegy oldalában ül.",
     ],
     daylight: [
-      "{name} a(z) {lat} szélességen {summitM} m-t ér el, ahol a nyár dereka {maxDay} óra világosságot ad, a tél dereka pedig {minDay} órát – ez az az ablak, amelybe minden feljutásnak bele kell férnie.",
+      "{name} a(z) {lat} szélességen {summitM} m-t ér el, ahol a nyár dereka {maxDay} óra világosságot ad, a tél dereka pedig {minDay} órát – ez az az időkeret, amelybe minden feljutásnak bele kell férnie.",
       "{lat} szélességen {name} napja a tél derekán {minDay} órától a nyár derekán {maxDay} óráig tart; maga a csúcs {summitM} m-en áll.",
     ],
     nationalPeak: "Ez egyúttal {country} legmagasabb pontja is.",
@@ -202,13 +202,13 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
     ],
     prominence: [
       "{name} ha {prominenceM} m di prominenza: è quanto si eleva sopra la sella più alta che porta verso una cima maggiore in {range}, ed è questo a distinguere una vetta da una spalla.",
-      "Con {summitM} m di quota e {prominenceM} m di prominenza, {name} si stacca dai vicini in {range} invece di appoggiarsi al fianco di una cima più alta.",
+      "Con {summitM} m di quota e {prominenceM} m di prominenza, {name} si stacca dalle cime vicine della catena {range} invece di appoggiarsi al fianco di una cima più alta.",
     ],
     daylight: [
       "{name} raggiunge {summitM} m a {lat}, dove in piena estate ci sono {maxDay} ore di luce e in pieno inverno {minDay}: è la finestra entro cui deve stare qualsiasi salita.",
       "{name} tocca i {summitM} m e lì, a {lat}, la giornata va da {minDay} ore in pieno inverno a {maxDay} in piena estate.",
     ],
-    nationalPeak: "È anche il punto più alto di {country}.",
+    nationalPeak: "È anche il punto più alto in {country}.",
   },
   pt: {
     relief: [
@@ -295,8 +295,8 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
       "Pri {summitM} m výšky a {prominenceM} m prominencie stojí {name} v pohorí {range} zreteľne oddelene od svojich susedov, a nie na boku väčšieho vrcholu.",
     ],
     daylight: [
-      "{name} dosahuje {summitM} m na {lat}, kde vrcholné leto dáva {maxDay} hodiny svetla a vrcholná zima {minDay} – okno, do ktorého sa musí zmestiť každý výstup.",
-      "Na {lat} trvá deň od {minDay} hodiny uprostred zimy do {maxDay} uprostred leta; {name} pritom stojí vo výške {summitM} m.",
+      "{name} dosahuje {summitM} m na {lat}, kde deň uprostred leta trvá {maxDay} h a uprostred zimy {minDay} h – to je časový rámec, do ktorého sa musí zmestiť každý výstup.",
+      "Na {lat} trvá deň od {minDay} h uprostred zimy do {maxDay} h uprostred leta; {name} pritom stojí vo výške {summitM} m.",
     ],
     nationalPeak: "Je to zároveň najvyšší bod celej krajiny ({country}).",
   },
@@ -317,18 +317,18 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
   },
   hr: {
     relief: [
-      "{name} se uzdiže do {summitM} m, {relief} m iznad dna doline na {valleyM} m. Već ta razlika po standardnom vertikalnom gradijentu vrijedi oko {lapse} °C između polazišta i vrha, prije nego što se uopće uračuna vjetar.",
+      "{name} se uzdiže do {summitM} m, {relief} m iznad dna doline na {valleyM} m. Već ta razlika po standardnom vertikalnom temperaturnom gradijentu iznosi oko {lapse} °C između polazišta i vrha, prije nego što se uopće uračuna vjetar.",
       "Od {valleyM} m u dolini do {summitM} m na vrhu, {name} obuhvaća {relief} m visinske razlike – otprilike {lapse} °C hlađenja na usponu, a to je broj koji odlučuje što ide u ruksak.",
     ],
     prominence: [
-      "{name} nosi {prominenceM} m istaknutosti: toliko se uzdiže iznad najvišeg prijevoja koji vodi prema nečemu višem u gorju {range}, i upravo to razdvaja samostalan vrh od ramena.",
-      "Na {summitM} m, s {prominenceM} m istaknutosti, {name} se izdvaja među susjedima u gorju {range}, a ne sjedi na boku većeg vrha.",
+      "{name} ima {prominenceM} m prominencije: toliko se uzdiže iznad najvišeg prijevoja koji vodi prema nečemu višem u gorju {range}, i upravo to razdvaja samostalan vrh od ramena.",
+      "Na {summitM} m, s {prominenceM} m prominencije, {name} se izdvaja među susjedima u gorju {range}, a ne sjedi na boku većeg vrha.",
     ],
     daylight: [
       "{name} doseže {summitM} m na {lat}, gdje usred ljeta svjetla ima {maxDay} sata, a usred zime {minDay} – prozor u koji se svaki uspon mora smjestiti.",
       "Na {lat} dan se kreće od {minDay} sata usred zime do {maxDay} usred ljeta; {name} pritom doseže {summitM} m.",
     ],
-    nationalPeak: "Ujedno je i najviša točka koju ima {country}.",
+    nationalPeak: "Ujedno je i najviša točka zemlje {country}.",
   },
   bg: {
     relief: [

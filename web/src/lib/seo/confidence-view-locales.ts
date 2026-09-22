@@ -93,11 +93,11 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Come devo leggere il livello di affidabilità?",
-        "a": "Deriva dalla dispersione della massima giornaliera tra i membri dell'ensemble — l'intervallo p10–p90. Una dispersione inferiore a circa 2,5 °C è affidabilità alta, fino a circa 5 °C è media, e oltre è bassa. Un'affidabilità alta significa che il valore è attendibile; una bassa significa trattare la previsione principale come uno di diversi esiti plausibili."
+        "a": "Deriva dalla dispersione della massima giornaliera tra i membri dell'ensemble — l'intervallo p10–p90. Una dispersione inferiore a circa 2,5 °C corrisponde a un'affidabilità alta, fino a circa 5 °C a una media e oltre a una bassa. Un'affidabilità alta significa che il valore è attendibile; una bassa significa trattare la previsione principale come uno di diversi esiti plausibili."
       },
       {
         "q": "La probabilità di pioggia è la stessa di una previsione normale?",
-        "a": "È ricavata nel modo onesto: la quota di membri dell'ensemble che producono una giornata piovosa in questo luogo. Una probabilità del 70 % significa che circa 7 membri su 10 danno pioggia — una misura diretta dell'accordo dei modelli, non il sì/no di una singola esecuzione. La precipitazione mediana attesa è mostrata accanto."
+        "a": "È ricavata in modo trasparente: la quota di membri dell'ensemble che producono una giornata piovosa in questo luogo. Una probabilità del 70 % significa che circa 7 membri su 10 danno pioggia — una misura diretta dell'accordo dei modelli, non il sì/no di una singola esecuzione. La precipitazione mediana attesa è mostrata accanto."
       }
     ]
   },
@@ -367,7 +367,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "sk": {
     "intro": {
-      "lead": "Každá predpoveď je najlepší odhad a v niektoré dni je istejšia než inokedy. Namiesto jediného behu modelu tento pohľad číta celý ansámbel členov – mierne odlišné počiatočné body spustené paralelne – a meria, nakoľko sa zhodujú. Keď sa členovia tesne zhlukujú, predpoveď je spoľahlivá; keď sa rozbiehajú, berte ju s opatrnosťou. Všetko z ansámblu GEFS od Open-Meteo, po celom svete. Tri veci na kontrolu:",
+      "lead": "Každá predpoveď je najlepší odhad a v niektoré dni je istejšia než inokedy. Namiesto jediného behu modelu tento pohľad číta celý ansámbel členov – paralelné behy z mierne odlišných počiatočných podmienok – a meria, nakoľko sa zhodujú. Keď sa členovia tesne zhlukujú, predpoveď je spoľahlivá; keď sa rozbiehajú, berte ju s opatrnosťou. Všetko z ansámblu GEFS od Open-Meteo, po celom svete. Tri veci na kontrolu:",
       "groups": [
         {
           "label": "Spoľahlivosť a rozptyl",
@@ -375,10 +375,10 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Kužeľ neistoty teploty",
-          "text": "Medián denného maxima a minima so zatieneným pásom, ktorý ukazuje rozsah p10–p90 medzi členmi, takže presne vidíte, ktoré dni sú isté a ktoré ešte otvorené."
+          "text": "Medián denného maxima a minima so zatieneným pásom, ktorý ukazuje rozsah p10–p90 medzi členmi, takže presne vidíte, ktoré dni sú isté a ktoré ešte neisté."
         },
         {
-          "label": "Zhoda ohľadom zrážok",
+          "label": "Zhoda v predpovedi zrážok",
           "text": "Podiel členov, u ktorých vychádza deň so zrážkami – pravdepodobnosť priamo zo zhody modelov, nie z jediného behu, plus medián zrážok, ktorý ansámbel očakáva."
         }
       ]
@@ -400,7 +400,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "hu": {
     "intro": {
-      "lead": "Minden előrejelzés egy megalapozott tipp, és egyes napokon biztosabb, mint máskor. Egyetlen modellfuttatás helyett ez a nézet egy egész ensemble-t olvas be tagokból – kissé eltérő kiindulási pontokat párhuzamosan futtatva –, és megméri, mennyire értenek egyet. Amikor a tagok szorosan összetömörülnek, az előrejelzés megbízható; amikor szétterülnek, kezelje óvatosan. Mindezt az Open-Meteo GEFS ensemble-ből, világszerte. Három dolgot érdemes megnézni:",
+      "lead": "Minden előrejelzés egy megalapozott tipp, és egyes napokon biztosabb, mint máskor. Egyetlen modellfuttatás helyett ez a nézet egy egész ensemble-t olvas be tagokból – kissé eltérő kiindulási pontokat párhuzamosan futtatva –, és megméri, mennyire értenek egyet. Amikor a tagok szorosan összetömörülnek, az előrejelzés megbízható; amikor szétterülnek, kezeld óvatosan. Mindezt az Open-Meteo GEFS ensemble-ből, világszerte. Három dolgot érdemes megnézni:",
       "groups": [
         {
           "label": "Megbízhatóság és szórás",
@@ -408,7 +408,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Hőmérsékleti bizonytalansági tölcsér",
-          "text": "A napi maximum és minimum mediánja árnyékolt sávval, amely a tagok p10–p90 tartományát mutatja, így pontosan látja, mely napok rögzültek és melyek még nyitottak."
+          "text": "A napi maximum és minimum mediánja árnyékolt sávval, amely a tagok p10–p90 tartományát mutatja, így pontosan látod, mely napok rögzültek és melyek még nyitottak."
         },
         {
           "label": "Csapadék-egyetértés",
@@ -423,17 +423,17 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Hogyan értelmezzem a megbízhatósági besorolást?",
-        "a": "A napi maximum ensemble tagok közötti szórásából származik – a p10–p90 tartományból. A körülbelül 2,5 °C alatti szórás magas megbízhatóság, körülbelül 5 °C-ig közepes, ennél szélesebb alacsony. A magas megbízhatóság azt jelenti, hogy a szám megbízható; az alacsony azt, hogy a fő előrejelzést tekintse több lehetséges kimenet egyikének."
+        "a": "A napi maximum ensemble tagok közötti szórásából származik – a p10–p90 tartományból. A körülbelül 2,5 °C alatti szórás magas megbízhatóság, körülbelül 5 °C-ig közepes, ennél szélesebb alacsony. A magas megbízhatóság azt jelenti, hogy a szám megbízható; az alacsony azt, hogy a fő előrejelzést tekintsd több lehetséges kimenet egyikének."
       },
       {
         "q": "A csapadékvalószínűség ugyanaz, mint egy normál előrejelzésen?",
-        "a": "Becsületes módon származtatjuk: azon ensemble tagok aránya, amelyek csapadékos napot adnak ezen a helyen. A 70 %-os valószínűség azt jelenti, hogy nagyjából 10 tagból 7 ad esőt – a modellek egyetértésének közvetlen mértéke, nem egyetlen futtatás igen/nem válasza. A várható medián csapadék mellette látható."
+        "a": "Közvetlenül a modellekből származtatjuk: azon ensemble tagok aránya, amelyek csapadékos napot adnak ezen a helyen. A 70 %-os valószínűség azt jelenti, hogy nagyjából 10 tagból 7 ad esőt – a modellek egyetértésének közvetlen mértéke, nem egyetlen futtatás igen/nem válasza. A várható medián csapadék mellette látható."
       }
     ]
   },
   "sv": {
     "intro": {
-      "lead": "Varje prognos är en kvalificerad gissning, och vissa dagar är gissningen säkrare än andra. I stället för en enda modellkörning läser den här vyn en hel ensemble av medlemmar – något olika utgångspunkter körda parallellt – och mäter hur mycket de är överens. När medlemmarna samlas tätt är prognosen tillförlitlig; när de sprider ut sig, hantera den med försiktighet. Allt från Open-Meteo GEFS-ensemblen, världen över. Tre saker att kontrollera:",
+      "lead": "Varje prognos är en kvalificerad gissning, och vissa dagar är gissningen säkrare än andra. I stället för en enda modellkörning läser den här vyn en hel ensemble av medlemmar – något olika utgångspunkter körda parallellt – och mäter hur mycket de är överens. När medlemmarna samlas tätt är prognosen tillförlitlig; när de sprider ut sig bör den tolkas med försiktighet. Allt från Open-Meteo GEFS-ensemblen, världen över. Tre saker att kontrollera:",
       "groups": [
         {
           "label": "Säkerhet och spridning",

@@ -13,7 +13,7 @@ export const da: ClimateChangeDict = {
   ui: {
     modelsRange: "modeller {low} … {high}",
     agree: "{pct} % er enige",
-    baselineTag: "{value} referenceperiode",
+    baselineTag: "{value} i referenceperioden",
     agreeTitle: "{n} af {total} modeller er enige om ændringens retning",
     ensembleMean: "ensemblegennemsnit",
     pctChange: "% ændring",
@@ -28,9 +28,9 @@ export const da: ClimateChangeDict = {
     title: "Sådan udarbejdes disse fremskrivninger",
     body: "Tallene sammenligner en fremtidsperiode 2031–2050 med WMO-referenceperioden 1991–2020 ved hjælp af et ensemble af {models} højopløselige CMIP6-klimamodeller, statistisk nedskaleret til omkring 10 km og bias-korrigeret mod ERA5-Land. Hver indikator beregnes separat for hver enkelt model, og derefter beregnes gennemsnittet af ændringen model for model – ved at tage differensen først ophæves hver models systematiske bias, så den fremskrevne ændring er langt mere robust end en enkelt models absolutte værdi. Det „modelinterval“, der vises på hvert kort, er spredningen mellem de enkelte modeller – et ærligt mål for usikkerheden; „enighed“ er, hvor mange af dem der er enige om ændringens retning. Fremskrivningerne beskriver et sandsynligt klima omkring midten af århundredet, ikke en prognose for et bestemt år.",
     summary: "Tallene sammenligner perioden 2031–2050 med WMO-referenceperioden 1991–2020 ved hjælp af et ensemble af {models} nedskalerede CMIP6-klimamodeller. Fremskrivningerne beskriver et sandsynligt klima omkring midten af århundredet, ikke en prognose for et bestemt år.",
-    readMore: "Fuld metode",
+    readMore: "Hele metoden",
   },
-  explore: { title: "Udforsk {city}", currentClimate: "Nuværende klima og rekorder", forecast: "Vejrudsigt", bestTime: "Bedste rejsetidspunkt" },
+  explore: { title: "Udforsk {city}", currentClimate: "Nuværende klima og rekorder", forecast: "Vejrudsigt", bestTime: "Bedste rejsetid" },
   footer: {
     sources: "Fremskrivninger fra et ensemble af {models} nedskalerede CMIP6-klimamodeller · Data: Open-Meteo Climate API (HighResMIP / CMIP6)",
     computed: "beregnet {when}",
@@ -57,7 +57,7 @@ export const da: ClimateChangeDict = {
   future: {
     h1: "Klimaforandringer i {city} frem mod 2050",
     lead: "Frem mod 2031–2050 forventes {city}, {country} at blive omkring {delta} °C varmere end referenceperioden 1991–2020 – {category} opvarmning – med {hotDays} flere varme dage om året og en ændring i den årlige nedbør på omkring {precipPct}. Baseret på et klimaensemble med {models} modeller.",
-    context: ["Ændringen fordeler sig ikke jævnt over året: {season} varmes mest op, med {seasonDelta} °C, mens antallet af frostnætter flytter sig med {frostDelta} om året. Kølebehovet ændres med {cddPct} og varmebehovet med {hddPct} – tilsammen er det dét, en bygning i {city} rent faktisk mærker.", "Under årstallet forskyder {city} sig sæson for sæson: {seasonDelta} °C i {season}, {tropDelta} tropenætter og {frostDelta} frostnætter om året. Kølebehovet ændres med {cddPct}, varmebehovet med {hddPct}.", "Temperaturen er kun den halve historie: årsnedbøren flytter sig fra omkring {precipBase} mm til {precipFut} mm, mens antallet af varme dage går fra {hotBase} til {hotFut} om året. I {city} bevæger de to sig sammen, og det er den kombination, der gør opvarmningen mærkbar.", "To tal afgør energisiden: kølebehovet ændrer sig med {cddPct} og opvarmningsbehovet med {hddPct}. Bag dem ligger {hotBase} varme dage om året, der stiger til {hotFut}, og en ændring på {frostDelta} frostnætter.",
+    context: ["Ændringen fordeler sig ikke jævnt over året: {season} varmes mest op, med {seasonDelta} °C, mens antallet af frostnætter flytter sig med {frostDelta} om året. Kølebehovet ændres med {cddPct} og varmebehovet med {hddPct} – tilsammen er det dét, en bygning i {city} rent faktisk mærker.", "Bag årstallet gemmer sig forskydninger sæson for sæson i {city}: {seasonDelta} °C i {season}, {tropDelta} tropenætter og {frostDelta} frostnætter om året. Kølebehovet ændres med {cddPct}, varmebehovet med {hddPct}.", "Temperaturen er kun den halve historie: årsnedbøren flytter sig fra omkring {precipBase} mm til {precipFut} mm, mens antallet af varme dage går fra {hotBase} til {hotFut} om året. I {city} bevæger de to sig sammen, og det er den kombination, der gør opvarmningen mærkbar.", "To tal afgør energisiden: kølebehovet ændrer sig med {cddPct} og opvarmningsbehovet med {hddPct}. Bag dem ligger {hotBase} varme dage om året, der stiger til {hotFut}, og en ændring på {frostDelta} frostnætter.",
       "De {models} modeller lægger årsændringen for {city} et sted mellem {low} °C og {high} °C. Den bredde er det ærlige ved et tal for midten af århundredet: der er enighed om retningen, ikke om hvor stort springet bliver.",
       "Her ændrer nedbøren sig med {precipPct}, mens året går fra {hotBase} til {hotFut} varme dage. Et vådere år og et varmere år er ikke modsætninger – mere af regnen falder i færre og kraftigere omgange.",
       "I {city} ændrer nætterne sig lige så meget som dagene: tropenætterne med {tropDelta} om året, frostnætterne med {frostDelta}. En nat, der forbliver lun, er dét, der forhindrer en bygning – og en krop – i at komme af med dagens varme.",
@@ -105,7 +105,7 @@ export const da: ClimateChangeDict = {
   heatRisk: {
     h1: "Fremtidig varmerisiko i {city}",
     lead: "Frem mod 2031–2050 forventes {city}, {country} at få omkring {hotFut} varme dage (over 30 °C) og {tropFut} tropenætter (over 20 °C) om året – op fra {hotBase} og {tropBase} i referenceperioden 1991–2020. Fremskrevet varmeeksponering: {heatClass}. Baseret på et ensemble med {models} modeller.",
-    context: ["Belastningen ligger lige så meget på nætterne som på dagene, og derfor ændres kølebehovet med {cddPct}, mens varmebehovet flytter sig {hddPct}. Frostnætterne ændres med {frostDelta} om året og isdagene med {iceDelta}, så den kolde årstid ikke længere opvejer den varme.", "Det, der gør dette eksponeringsniveau hårdt, er nætterne: kølebehov på {cddPct} mod varmebehov på {hddPct} og {frostDelta} frostnætter om året – året i {city} mister sin kolde ballast, mens dets hede halvdel vokser.", "De to optællinger hører sammen: varme dage går fra {hotBase} til {hotFut} om året, tropenætter fra {tropBase} til {tropFut}. Det er det andet tal, der afgør, om en varmeperiode i {city} overhovedet slipper efter mørkets frembrud.", "De {models} modeller lægger ændringen i varme dage mellem {low} og {high} om året, hvilket er den ærlige bredde på skønnet. Ved siden af det ændres tropenætter med {tropDelta} om året og frostnætter med {frostDelta}.",
+    context: ["Belastningen ligger lige så meget på nætterne som på dagene, og derfor ændres kølebehovet med {cddPct}, mens varmebehovet flytter sig med {hddPct}. Frostnætterne ændres med {frostDelta} om året og isdagene med {iceDelta}, så den kolde årstid ikke længere opvejer den varme.", "Det, der gør dette eksponeringsniveau hårdt, er nætterne: kølebehov på {cddPct} mod varmebehov på {hddPct} og {frostDelta} frostnætter om året – året i {city} mister sin kolde ballast, mens dets hede halvdel vokser.", "De to optællinger hører sammen: varme dage går fra {hotBase} til {hotFut} om året, tropenætter fra {tropBase} til {tropFut}. Det er det andet tal, der afgør, om en varmeperiode i {city} overhovedet slipper efter mørkets frembrud.", "De {models} modeller lægger ændringen i varme dage mellem {low} og {high} om året, hvilket er den ærlige bredde på skønnet. Ved siden af det ændres tropenætter med {tropDelta} om året og frostnætter med {frostDelta}.",
       "Den kolde ende tynder ud samtidig: {frostDelta} frostnætter og {iceDelta} isdage om året i {city}. Stigende varmerisiko og en mildere vinter er én og samme forskydning set fra hver sin ende.",
       "I {city} flytter tropenætterne sig fra {tropBase} til {tropFut} om året. Det er i søvnen, at vedvarende varme gør skade, og den optælling er det tætteste, man kommer på et mål for det.",
       "Referenceperioden har {hotBase} varme dage om året, midten af århundredet {hotFut}, og imellem dem ændrer kølebehovet sig med {cddPct}. Det sidste tal er dét, der gør varmen til et spørgsmål om infrastruktur og ikke bare om komfort.",
@@ -123,7 +123,7 @@ export const da: ClimateChangeDict = {
       { q: "Hvor mange varme dage får {city} frem mod 2050?", a: "{city} forventes at nå omkring {hotFut} varme dage om året (over 30 °C) frem mod 2031–2050, op fra {hotBase} i referenceperioden 1991–2020 – en ændring på {hotDelta} om året (modelinterval {low} til {high})." },
       { q: "Bliver nætterne varmere i {city}?", a: "Ja. Tropenætter (som forbliver over 20 °C) forventes at ændre sig med omkring {tropDelta} om året, fra {tropBase} til {tropFut} – lune nætter giver kroppen mindre mulighed for at komme sig under hedebølger." },
       { q: "Stiger behovet for køling og aircondition i {city}?", a: "Køle-graddage – et mål for behovet for aircondition – forventes at ændre sig med omkring {cddPct} frem mod 2031–2050, mens opvarmningsbehovet falder ({hddPct} varme-graddage)." },
-      { q: "Bliver {city} også mindre kold?", a: "Ja – frostnætter ændrer sig med omkring {frostDelta} om året og isdage (som forbliver under 0 °C) med {iceDelta}, så vintrene lettes, mens somrene skærpes." },
+      { q: "Bliver {city} også mindre kold?", a: "Ja – frostnætter ændrer sig med omkring {frostDelta} om året og isdage (som forbliver under 0 °C) med {iceDelta}, så vintrene bliver mildere, mens somrene bliver hårdere." },
     ],
   },
   rainfall: {

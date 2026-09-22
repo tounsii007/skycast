@@ -121,12 +121,12 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
     oktDescTpl: "Vrijeme na Oktoberfestu {year} iz dana u dan na münchenskoj Theresienwiese ({dates}): temperatura, kiša i vjetar za svaki dan festivala.",
   },
   hu: {
-    titleTpl: "{name} időjárás – előrejelzés és klíma",
+    titleTpl: "{name} időjárása – előrejelzés és klíma",
     descTpl: "{name} időjárása – {city}, {country} ({dates}): élő előrejelzés, amint közeledik az időpont, addig pedig a jellemző klíma.",
     crumbTpl: "{name} időjárása",
     datasetTpl: "{name} napi időjárási adatai",
     datasetDescTpl: "Napi jellemző és előrejelzett időjárási adatok (maximum- és minimumhőmérséklet, csapadék, szél és felhőzet) a(z) {name} minden napjára itt: {city}, {country}.",
-    oktTitleTpl: "Oktoberfest {year} időjárás – napi előrejelzés, csomaglista",
+    oktTitleTpl: "Az Oktoberfest {year} időjárása – napi előrejelzés, csomaglista",
     oktDescTpl: "Oktoberfest {year} időjárása napról napra a müncheni Theresienwiesén ({dates}): hőmérséklet, eső és szél a fesztivál minden napjára.",
   },
   is: {
@@ -239,7 +239,7 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   },
   sk: {
     titleTpl: "{name}: predpoveď počasia a čo čakať",
-    descTpl: "{name}, {city}, {country} ({dates}): živá predpoveď počasia blízko termínu, inak typická sezónna klíma.",
+    descTpl: "{name}, {city}, {country} ({dates}): predpoveď počasia naživo blízko termínu, inak typická sezónna klíma.",
     crumbTpl: "{name} – počasie",
     datasetTpl: "Počasie deň po dni: {name}",
     datasetDescTpl: "Typické a predpovedané počasie (maximálna a minimálna teplota, zrážky, vietor a oblačnosť) pre každý deň podujatia {name} v meste {city} ({country}).",

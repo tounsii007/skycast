@@ -189,7 +189,7 @@ export const COMPARE_CONTEXT_DATA: Partial<Record<PageLang, CompareContextDict>>
       "Tra {a} e {b} ci sono circa {km} km, ma solo {latDiff}° di latitudine. Le loro giornate hanno la stessa durata lungo tutto l'anno; tutto ciò che cambia qui sotto è meteorologia, non astronomia.",
     ],
     latitudeGap: [
-      "L'equatore è {latDiff}° più vicino a {near} che a {far}, e tra i due ci sono circa {km} km. Il risultato è un anno più piatto: a {near} la durata del giorno varia di {nearSwing} ore tra il giorno più lungo e il più corto, contro {farSwing} ore a {far}.",
+      "L'equatore è {latDiff}° più vicino a {near} che a {far}, e tra i due ci sono circa {km} km. Il risultato è un anno più uniforme: a {near} la durata del giorno varia di {nearSwing} ore tra il giorno più lungo e il più corto, contro {farSwing} ore a {far}.",
       "Tra {near} e {far} ci sono circa {km} km e {latDiff}° di latitudine: abbastanza perché il sole di mezzogiorno, in piena estate, salga a {nearMaxElev}° sopra {near} ma solo a {farMaxElev}° sopra {far}, e perché nel corso dell'anno la luce del giorno vari di {nearSwing} ore nel primo caso contro {farSwing} nel secondo.",
     ],
   },
@@ -273,7 +273,7 @@ export const COMPARE_CONTEXT_DATA: Partial<Record<PageLang, CompareContextDict>>
       "{a} a {b} sa líšia zemepisnou šírkou len o {latDiff}°, hoci ich delí nejakých {km} km. Ich dni sú po celý rok rovnako dlhé; všetko, čo sa nižšie líši, je počasie, nie astronómia.",
     ],
     latitudeGap: [
-      "{near} leží o {latDiff}° bližšie k rovníku ako {far}, delí ich zhruba {km} km a prejavuje sa to vyrovnanejším priebehom roka: {near} má medzi svojím najdlhším a najkratším dňom rozdiel {nearSwing} hodiny, {far} potom {farSwing} hodiny.",
+      "{near} leží o {latDiff}° bližšie k rovníku ako {far}, delí ich zhruba {km} km a prejavuje sa to vyrovnanejším priebehom roka: {near} má medzi svojím najdlhším a najkratším dňom rozdiel {nearSwing} hodiny, kým {far} {farSwing} hodiny.",
       "Tie dve miesta delí nejakých {km} km a {latDiff}° zemepisnej šírky – dosť na to, aby poludňajšie slnko stálo vo vrcholnom lete inak vysoko: {near} ho má {nearMaxElev}° nad obzorom, {far} len {farMaxElev}°. Dĺžka dňa sa pritom počas roka mení o {nearSwing}, respektíve {farSwing} hodiny.",
     ],
   },

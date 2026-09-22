@@ -20,7 +20,7 @@ export const SURFSPOT_SST_LOCALES: Partial<Record<PageLang, Record<string, strin
     "surfspot.sst.heading": "Vattentemperatur per månad",
     "surfspot.sst.warmest": "Varmast",
     "surfspot.sst.coldest": "Kallast",
-    "surfspot.sst.note": "Genomsnittlig havsyttemperatur under året (ett treårsmedelvärde) – din våtdräktsguide efter säsong.",
+    "surfspot.sst.note": "Genomsnittlig havsytetemperatur under året (ett treårsmedelvärde) – din våtdräktsguide efter säsong.",
   },
   da: {
     "surfspot.sst.heading": "Vandtemperatur pr. måned",
@@ -104,7 +104,7 @@ export const SURFSPOT_SST_LOCALES: Partial<Record<PageLang, Record<string, strin
     "surfspot.sst.heading": "Teplota vody podľa mesiacov",
     "surfspot.sst.warmest": "Najteplejšie",
     "surfspot.sst.coldest": "Najchladnejšie",
-    "surfspot.sst.note": "Priemerná teplota morskej hladiny počas roka (trojročná klimatológia) – váš sprievodca neoprénom podľa ročného obdobia.",
+    "surfspot.sst.note": "Priemerná teplota morskej hladiny počas roka (trojročná klimatológia) – podľa nej si vyberiete neoprén na každé ročné obdobie.",
   },
   hr: {
     "surfspot.sst.heading": "Temperatura vode po mjesecima",

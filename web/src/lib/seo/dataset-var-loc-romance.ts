@@ -271,7 +271,7 @@ export const DS_VAR_ROMANCE: Record<string, DsVarTable> = {
     "Extreme-heat days (≥35 °C)": "Giorni di caldo estremo (≥35 °C)",
     "Fire-danger score (0–100)": "Indice di pericolo incendi (0–100)",
     "Fire-weather days": "Giorni con meteo da incendi",
-    "Flood return levels (2/5/20-year)": "Livelli di ritorno delle piene (2/5/20 anni)",
+    "Flood return levels (2/5/20-year)": "Portate di piena per tempo di ritorno (2/5/20 anni)",
     "Freezing-level height (m)": "Quota dello zero termico (m)",
     "Frost days": "Giorni di gelo",
     "Global horizontal irradiance GHI (W/m²)": "Irradianza globale orizzontale GHI (W/m²)",

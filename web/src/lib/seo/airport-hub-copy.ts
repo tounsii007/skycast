@@ -92,17 +92,17 @@ export const AIRPORT_HUB_COPY: Partial<Record<PageLang, Record<string, string>>>
   },
   it: {
     intro1:
-      "La meteorologia aeronautica risponde a una domanda diversa da quella del meteo cittadino: non se serve una giacca, ma se un aereo può decollare, avvicinarsi alla pista e atterrare. Lo decidono quattro valori — fin dove il pilota vede lungo la pista, quanto è basso il soffitto delle nubi sopra di essa, quanta parte del vento attraversa la pista invece di percorrerla, e se temperatura e punto di rugiada sono abbastanza vicini da formare nebbia o ghiaccio.",
+      "La meteorologia aeronautica risponde a una domanda diversa da quella del meteo cittadino: non se serve una giacca, ma se un aereo può decollare, avvicinarsi alla pista e atterrare. Lo decidono quattro valori — fin dove il pilota vede lungo la pista, quanto è basso il plafond delle nubi sopra di essa, quanta parte del vento attraversa la pista invece di percorrerla, e se temperatura e punto di rugiada sono abbastanza vicini da formare nebbia o ghiaccio.",
     intro2:
       "Riguarda i piloti privati e di aliante che preparano un volo, gli operatori di droni vincolati al contatto visivo e i viaggiatori con una coincidenza stretta che vogliono capire perché le partenze si accumulano. Ogni pagina di aeroporto calcola le previsioni per le coordinate del campo stesso con i principali modelli globali, le traduce nella categoria di volo (VFR/MVFR/IFR/LIFR) e in una riga codificata in stile METAR, e si aggiorna ogni mezz'ora. È materiale di pianificazione, non un briefing ufficiale: il METAR e il TAF che fanno fede li pubblica la tua autorità aeronautica.",
     popularTitle: "Aeroporti più cercati",
     directoryTitle: "Tutti gli aeroporti per Paese",
     directoryNote:
       "{airports} aeroporti in {countries} Paesi. Apri un Paese per vedere ogni suo campo, ciascuno con la propria pagina di condizioni in tempo reale.",
-    faqCeilQ: "Che cosa significa soffitto delle nubi?",
+    faqCeilQ: "Che cos'è il plafond delle nubi?",
     faqCeilA:
-      "Il soffitto è l'altezza sulla pista dello strato di nubi più basso che copre più di metà del cielo, espressa in piedi. Decide quanto tardi, in avvicinamento, il pilota vede la pista: sopra i 3.000 piedi il campo è VFR, tra 1.000 e 3.000 piedi è MVFR, sotto i 1.000 piedi valgono le procedure strumentali. Lo stimiamo dalla distanza tra temperatura e punto di rugiada insieme alla copertura nuvolosa: è quindi un valore di modello, non osservato.",
-    faqXwindQ: "Da quale vento al traverso diventa critico?",
+      "Il plafond è l'altezza sulla pista dello strato di nubi più basso che copre più di metà del cielo, espressa in piedi. Decide quanto tardi, in avvicinamento, il pilota vede la pista: sopra i 3.000 piedi il campo è VFR, tra 1.000 e 3.000 piedi è MVFR, sotto i 1.000 piedi valgono le procedure strumentali. Lo stimiamo dalla differenza tra temperatura e punto di rugiada insieme alla copertura nuvolosa: è quindi un valore di modello, non osservato.",
+    faqXwindQ: "Quando diventa critico il vento al traverso?",
     faqXwindA:
       "Conta solo la componente del vento perpendicolare alla pista. Gli aerei leggeri da scuola sono in genere certificati per circa 25 km/h (15 nodi) di vento al traverso, gli aerei di linea per 65–100 km/h (35–55 nodi) a seconda del tipo e del fatto che la pista sia bagnata o ghiacciata. Un vento di 40 km/h a 30 gradi dall'asse pista lascia 20 km/h al traverso; lo stesso vento perfettamente di traverso li lascia tutti e 40. Ogni pagina di aeroporto scompone il vento attuale in frontale, al traverso e in coda per ciascuna pista.",
   },
@@ -222,11 +222,11 @@ export const AIRPORT_HUB_COPY: Partial<Record<PageLang, Record<string, string>>>
     intro1:
       "Letecké počasie odpovedá na inú otázku než mestská predpoveď: nie či treba bundu, ale či lietadlo môže vzlietnuť, priblížiť sa a pristáť. Rozhodujú štyri veličiny – ako ďaleko pilot dovidí pozdĺž dráhy, ako nízko nad ňou leží základňa oblačnosti, koľko vetra fúka naprieč dráhou namiesto pozdĺž nej a či sú teplota a rosný bod dosť blízko na vznik hmly alebo námrazy.",
     intro2:
-      "Týka sa to súkromných a vetroňových pilotov pri príprave letu, operátorov dronov viazaných na vizuálny kontakt a cestujúcich s tesným prestupom, ktorí chcú vedieť, prečo sa odlety hromadia. Každá stránka letiska počíta súradnice samotného letiska z popredných globálnych modelov, prevádza ich na kategóriu letu (VFR/MVFR/IFR/LIFR) a do kódovaného riadku v štýle METAR a obnovuje sa každú polhodinu. Je to podklad na plánovanie, nie oficiálny briefing: záväzný METAR a TAF vydáva tvoj letecký úrad.",
+      "Týka sa to súkromných pilotov a pilotov vetroňov pri príprave letu, operátorov dronov viazaných na vizuálny kontakt a cestujúcich s tesným prestupom, ktorí chcú vedieť, prečo sa odlety hromadia. Každá stránka letiska počíta predpoveď pre súradnice samotného letiska z popredných globálnych modelov, prevádza ju na kategóriu letu (VFR/MVFR/IFR/LIFR) a do kódovaného riadku v štýle METAR a obnovuje sa každú polhodinu. Je to podklad na plánovanie, nie oficiálny briefing: záväzný METAR a TAF vydáva váš letecký úrad.",
     popularTitle: "Najhľadanejšie letiská",
     directoryTitle: "Všetky letiská podľa krajiny",
     directoryNote:
-      "{airports} letísk v {countries} krajinách. Otvor krajinu a uvidíš každé letisko – každé má vlastnú stránku s aktuálnymi podmienkami.",
+      "{airports} letísk v {countries} krajinách. Otvorte krajinu a uvidíte každé letisko – každé má vlastnú stránku s aktuálnymi podmienkami.",
     faqCeilQ: "Čo znamená základňa oblačnosti?",
     faqCeilA:
       "Základňa oblačnosti je výška nad dráhou, v ktorej leží najnižšia vrstva oblakov pokrývajúca viac než polovicu oblohy, udáva sa v stopách. Rozhoduje, ako neskoro pri priblížení pilot uvidí dráhu: nad 3 000 stôp je letisko VFR, medzi 1 000 a 3 000 stopami MVFR a pod 1 000 stôp platia prístrojové postupy. Odhadujeme ju z rozdielu medzi teplotou a rosným bodom spolu s oblačnosťou – ide teda o modelovú, nie meranú hodnotu.",
@@ -236,7 +236,7 @@ export const AIRPORT_HUB_COPY: Partial<Record<PageLang, Record<string, string>>>
   },
   sv: {
     intro1:
-      "Flygväder svarar på en annan fråga än en stadsprognos: inte om du behöver jacka, utan om ett flygplan kan starta, gå in för landning och landa. Fyra värden avgör – hur långt piloten ser längs banan, hur lågt molnbasen ligger över den, hur mycket av vinden som blåser tvärs över banan i stället för längs den, och om temperatur och daggpunkt ligger nära nog för dimma eller isbildning.",
+      "Flygväder svarar på en annan fråga än en stadsprognos: inte om du behöver jacka, utan om ett flygplan kan starta, gå in för landning och landa. Fyra värden avgör – hur långt piloten ser längs banan, hur lågt molnbasen ligger över den, hur mycket av vinden som blåser tvärs över banan i stället för längs den, och om temperatur och daggpunkt ligger tillräckligt nära varandra för dimma eller isbildning.",
     intro2:
       "Det angår privat- och segelflygare som planerar en flygning, drönarpiloter som måste ha fri sikt till farkosten, och resenärer med snäv anslutning som vill veta varför avgångarna hopar sig. Varje flygplatssida räknar fram värden för fältets egna koordinater ur de ledande globala modellerna, översätter dem till flygkategori (VFR/MVFR/IFR/LIFR) och en kodad METAR-liknande rad, och uppdateras varje halvtimme. Det är planeringsunderlag, inte en officiell briefing: bindande METAR och TAF kommer från din luftfartsmyndighet.",
     popularTitle: "Mest sökta flygplatser",
@@ -248,7 +248,7 @@ export const AIRPORT_HUB_COPY: Partial<Record<PageLang, Record<string, string>>>
       "Molnbasen är höjden över banan där det lägsta molnlagret som täcker mer än halva himlen ligger, angiven i fot. Den avgör hur sent under inflygningen piloten ser banan: över 3 000 fot är fältet VFR, mellan 1 000 och 3 000 fot MVFR, och under 1 000 fot gäller instrumentprocedurer. Vi uppskattar den ur skillnaden mellan temperatur och daggpunkt tillsammans med molnmängden – det är alltså ett modellvärde, inte en observation.",
     faqXwindQ: "Vid vilken sidvind blir det kritiskt?",
     faqXwindA:
-      "Bara den del av vinden som står vinkelrätt mot banan räknas. Lätta skolflygplan är vanligen certifierade för omkring 25 km/h (15 knop) sidvind, trafikflygplan för 65–100 km/h (35–55 knop) beroende på typ och på om banan är våt eller isig. En vind på 40 km/h 30 grader från banriktningen ger 20 km/h sidvind; samma vind rakt tvärs ger alla 40. Varje flygplatssida delar upp den aktuella vinden i mot-, sid- och medvind för varje bana.",
+      "Bara den del av vinden som står vinkelrätt mot banan räknas. Lätta skolflygplan är vanligen certifierade för omkring 25 km/h (15 knop) sidvind, trafikflygplan för 65–100 km/h (35–55 knop) beroende på typ och på om banan är våt eller isig. En vind på 40 km/h 30 grader från banriktningen ger 20 km/h sidvind; samma vind rakt tvärs ger hela 40. Varje flygplatssida delar upp den aktuella vinden i mot-, sid- och medvind för varje bana.",
   },
   fi: {
     intro1:
@@ -300,19 +300,19 @@ export const AIRPORT_HUB_COPY: Partial<Record<PageLang, Record<string, string>>>
   },
   hr: {
     intro1:
-      "Zrakoplovna meteorologija odgovara na drugo pitanje nego gradska prognoza: ne treba li ti jakna, nego može li zrakoplov poletjeti, prići i sletjeti. Odlučuju četiri veličine – koliko daleko pilot vidi uzduž uzletno-sletne staze, koliko je nisko iznad nje baza oblaka, koliko vjetra puše poprijeko staze umjesto uzduž nje i jesu li temperatura i rosište dovoljno blizu da nastane magla ili zaleđivanje.",
+      "Zrakoplovna meteorologija odgovara na drugo pitanje nego gradska prognoza: ne treba li vam jakna, nego može li zrakoplov poletjeti, prići i sletjeti. Odlučuju četiri veličine – koliko daleko pilot vidi uzduž uzletno-sletne staze, koliko je nisko iznad nje baza oblaka, koliko vjetra puše poprijeko staze umjesto uzduž nje i jesu li temperatura i rosište dovoljno blizu da nastane magla ili zaleđivanje.",
     intro2:
-      "To je važno privatnim i jedriličarskim pilotima pri pripremi leta, operaterima dronova koji moraju držati letjelicu na vidiku i putnicima s kratkim presjedanjem koji žele znati zašto se polasci gomilaju. Svaka stranica zračne luke računa za koordinate same zračne luke iz vodećih globalnih modela, pretvara ih u kategoriju leta (VFR/MVFR/IFR/LIFR) i kodirani redak u stilu METAR-a te se osvježava svakih pola sata. To je materijal za planiranje, a ne službeni briefing: obvezujući METAR i TAF izdaje tvoja agencija za civilno zrakoplovstvo.",
+      "To je važno privatnim i jedriličarskim pilotima pri pripremi leta, operaterima dronova koji moraju držati letjelicu na vidiku i putnicima s kratkim presjedanjem koji žele znati zašto se polasci gomilaju. Svaka stranica zračne luke računa za koordinate same zračne luke iz vodećih globalnih modela, pretvara ih u kategoriju leta (VFR/MVFR/IFR/LIFR) i kodirani redak u stilu METAR-a te se osvježava svakih pola sata. To je materijal za planiranje, a ne službeni briefing: obvezujući METAR i TAF izdaje nadležna agencija za civilno zrakoplovstvo.",
     popularTitle: "Najtraženije zračne luke",
     directoryTitle: "Sve zračne luke po državama",
     directoryNote:
-      "{airports} zračnih luka u {countries} državama. Otvori državu i pogledaj svaku zračnu luku – svaka ima vlastitu stranicu s trenutnim uvjetima.",
+      "Broj zračnih luka: {airports}, broj država: {countries}. Otvorite državu i pogledajte svaku zračnu luku – svaka ima vlastitu stranicu s trenutačnim uvjetima.",
     faqCeilQ: "Što znači baza oblaka?",
     faqCeilA:
       "Baza oblaka je visina iznad staze na kojoj leži najniži sloj oblaka koji pokriva više od polovice neba, izražena u stopama. Odlučuje koliko kasno u prilazu pilot ugleda stazu: iznad 3.000 stopa zračna luka je VFR, između 1.000 i 3.000 stopa MVFR, a ispod 1.000 stopa vrijede instrumentalni postupci. Procjenjujemo je iz razlike između temperature i rosišta zajedno s naoblakom – dakle modelska, a ne izmjerena vrijednost.",
     faqXwindQ: "Pri kojem bočnom vjetru postaje kritično?",
     faqXwindA:
-      "Računa se samo komponenta vjetra okomita na stazu. Laki školski zrakoplovi obično su certificirani za oko 25 km/h (15 čvorova) bočnog vjetra, putnički za 65–100 km/h (35–55 čvorova), ovisno o tipu i o tome je li staza mokra ili zaleđena. Vjetar od 40 km/h pod kutom od 30 stupnjeva prema osi staze ostavlja 20 km/h bočne komponente; isti vjetar točno poprijeko ostavlja svih 40. Svaka stranica zračne luke razlaže trenutni vjetar na čeoni, bočni i leđni za svaku stazu.",
+      "Računa se samo komponenta vjetra okomita na stazu. Laki školski zrakoplovi obično su certificirani za oko 25 km/h (15 čvorova) bočnog vjetra, putnički za 65–100 km/h (35–55 čvorova), ovisno o tipu i o tome je li staza mokra ili zaleđena. Vjetar od 40 km/h pod kutom od 30 stupnjeva prema osi staze ostavlja 20 km/h bočne komponente; isti vjetar točno poprijeko ostavlja svih 40. Svaka stranica zračne luke razlaže trenutačni vjetar na čeoni, bočni i leđni za svaku stazu.",
   },
   lv: {
     intro1:
@@ -430,17 +430,17 @@ export const AIRPORT_HUB_COPY: Partial<Record<PageLang, Record<string, string>>>
     intro1:
       "A repülési meteorológia más kérdésre válaszol, mint egy városi előrejelzés: nem arra, kell-e kabát, hanem arra, fel tud-e szállni, végre tud-e hajtani egy megközelítést és le tud-e szállni egy repülőgép. Négy érték dönti el – meddig lát a pilóta a futópálya mentén, milyen alacsonyan ül fölötte a felhőalap, a szél mekkora része fúj keresztbe a pályán ahelyett, hogy végig fújna rajta, és elég közel van-e a hőmérséklet a harmatponthoz ahhoz, hogy köd vagy jegesedés alakuljon ki.",
     intro2:
-      "Ez fontos a repülést tervező magán- és vitorlázó pilótáknak, a látótávolságon belüli repülésre kötelezett drónpilótáknak, és a szűk átszállással utazóknak, akik tudni szeretnék, miért torlódnak az indulások. Minden repülőtéri oldal a repülőtér saját koordinátáira számol a vezető globális modellekből, ezt repülési kategóriává (VFR/MVFR/IFR/LIFR) és METAR stílusú kódolt sorrá alakítja, és félóránként frissül. Ez tervezési anyag, nem hivatalos eligazítás: a kötelező érvényű METAR és TAF a légiközlekedési hatóságodtól származik.",
+      "Ez fontos a repülést tervező magán- és vitorlázó pilótáknak, a látótávolságon belüli repülésre kötelezett drónpilótáknak, és a szűk átszállással utazóknak, akik tudni szeretnék, miért torlódnak az indulások. Minden repülőtéri oldal a repülőtér saját koordinátáira számol a vezető globális modellekből, ezt repülési kategóriává (VFR/MVFR/IFR/LIFR) és METAR-stílusú kódolt sorrá alakítja, és félóránként frissül. Ez tervezési anyag, nem hivatalos eligazítás: a kötelező érvényű METAR és TAF a légiközlekedési hatóságodtól származik.",
     popularTitle: "Legkeresettebb repülőterek",
     directoryTitle: "Minden repülőtér ország szerint",
     directoryNote:
       "{airports} repülőtér {countries} országban. Nyiss meg egy országot, és látod minden repülőterét – mindegyiknek saját oldala van az aktuális körülményekkel.",
     faqCeilQ: "Mit jelent a felhőalap?",
     faqCeilA:
-      "A felhőalap annak a legalacsonyabb felhőrétegnek a futópálya feletti magassága, amely az égbolt több mint felét fedi; lábban adják meg. Ez dönti el, milyen későn látja meg a pilóta a pályát a bejövetelnél: 3000 láb fölött a repülőtér VFR, 1000 és 3000 láb között MVFR, 1000 láb alatt pedig műszeres eljárások érvényesek. A hőmérséklet és a harmatpont különbségéből, a felhőzettel együtt becsüljük – tehát modellérték, nem mérés.",
-    faqXwindQ: "Mekkora oldalszélnél válik kritikussá?",
+      "A felhőalap annak a legalacsonyabb felhőrétegnek a futópálya feletti magassága, amely az égbolt több mint felét fedi; lábban adják meg. Ez dönti el, milyen későn látja meg a pilóta a pályát a megközelítés során: 3000 láb fölött a repülőtér VFR, 1000 és 3000 láb között MVFR, 1000 láb alatt pedig műszeres eljárások érvényesek. A hőmérséklet és a harmatpont különbségéből, a felhőzettel együtt becsüljük – tehát modellérték, nem mérés.",
+    faqXwindQ: "Mekkora oldalszél számít már kritikusnak?",
     faqXwindA:
-      "Csak a szél futópályára merőleges összetevője számít. A könnyű oktatógépek jellemzően körülbelül 25 km/h (15 csomó) oldalszélre vannak tanúsítva, az utasszállítók 65–100 km/h (35–55 csomó) értékre, típustól és a pálya nedves vagy jeges állapotától függően. Egy 40 km/h-s szél a pályairányhoz képest 30 fokban 20 km/h oldalösszetevőt hagy; ugyanez a szél pontosan keresztben mind a 40-et. Minden repülőtéri oldal szembe-, oldal- és hátszélre bontja az aktuális szelet minden futópályára.",
+      "Csak a szél futópályára merőleges összetevője számít. A könnyű oktatógépek jellemzően körülbelül 25 km/h (15 csomó) oldalszélre vannak tanúsítva, az utasszállítók 65–100 km/h (35–55 csomó) értékre, típustól és a pálya nedves vagy jeges állapotától függően. Egy 40 km/h-s szél a pályairányhoz képest 30 fokos szögben 20 km/h-s oldalösszetevőt ad; ugyanez a szél pontosan keresztben mind a 40-et. Minden repülőtéri oldal szembe-, oldal- és hátszélre bontja az aktuális szelet minden futópályára.",
   },
   da: {
     intro1:

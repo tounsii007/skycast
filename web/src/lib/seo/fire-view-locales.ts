@@ -70,11 +70,11 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
   },
   "it": {
     "intro": {
-      "lead": "Gli incendi si innescano e si propagano quando quattro elementi coincidono: calore, aria secca, vento e vegetazione che non vede pioggia da un po'. Non esiste un unico indice già pronto per questo, così questa vista combina quegli ingredienti in un indice di pericolo d'incendio interpretabile da 0–100 per qualsiasi località, mostra ogni ingrediente che vi sta dietro e proietta il pericolo sulla settimana a venire. È una guida modellistica per comprendere le condizioni — non un'allerta incendi ufficiale. Tre cose da controllare:",
+      "lead": "Gli incendi si innescano e si propagano quando quattro elementi coincidono: calore, aria secca, vento e vegetazione che non vede pioggia da un po'. Non esiste un unico indice già pronto per questo, così questa vista combina quegli ingredienti in un indice di pericolo d'incendio interpretabile da 0 a 100 per qualsiasi località, mostra ogni ingrediente che vi sta dietro e proietta il pericolo sulla settimana a venire. Sono indicazioni del modello per comprendere le condizioni — non un'allerta incendi ufficiale. Tre cose da controllare:",
       "groups": [
         {
           "label": "Indice di pericolo d'incendio",
-          "text": "Un indice da 0–100 con livelli denominati, dal basso all'estremo, costruito a partire dal calore, dalla bassa umidità, dal vento e dalla siccità che governano il comportamento del fuoco — così un solo numero ti dice quanto sono predisposte le condizioni oggi."
+          "text": "Un indice da 0 a 100 con livelli denominati, dal basso all'estremo, costruito a partire dal calore, dalla bassa umidità, dal vento e dalla siccità che governano il comportamento del fuoco — così un solo numero ti dice quanto sono predisposte le condizioni oggi."
         },
         {
           "label": "Gli ingredienti",
@@ -82,22 +82,22 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
         },
         {
           "label": "Previsioni a 7 giorni",
-          "text": "L'indice di pericolo d'incendio proiettato sull'arco della settimana a venire, con la siccità riportata avanti, così che un episodio di meteo degli incendi in formazione sia visibile prima del suo picco."
+          "text": "L'indice di pericolo d'incendio proiettato sull'arco della settimana a venire, tenendo conto della siccità accumulata, così che una fase di pericolo crescente sia visibile prima del suo picco."
         }
       ]
     },
     "faq": [
       {
         "q": "Come viene calcolato l'indice di pericolo d'incendio?",
-        "a": "Combina gli ingredienti che governano il comportamento degli incendi in un indice da 0–100: bassa umidità relativa, vento forte, temperatura elevata e siccità pregressa (giorni dall'ultima pioggia significativa), con una giornata piovosa che lo abbassa nettamente. È una misura trasparente e interpretabile — con maggior peso su umidità e vento — piuttosto che un indice ufficiale di un'agenzia."
+        "a": "Combina gli ingredienti che governano il comportamento degli incendi in un indice da 0 a 100: bassa umidità relativa, vento forte, temperatura elevata e siccità pregressa (giorni dall'ultima pioggia significativa), con una giornata piovosa che lo abbassa nettamente. È una misura trasparente e interpretabile — con maggior peso su umidità e vento — piuttosto che un indice ufficiale di un'agenzia."
       },
       {
         "q": "È un'allerta incendi ufficiale?",
-        "a": "No. È una guida modellistica derivata dai dati di previsione di Open-Meteo per aiutarti a comprendere le condizioni del meteo degli incendi. Le classificazioni e i divieti ufficiali di pericolo d'incendio provengono dalle agenzie nazionali (per esempio un servizio antincendio o un'autorità forestale) e hanno sempre la precedenza. Non prendere mai decisioni di sicurezza o di abbruciamento basandoti solo su questa pagina."
+        "a": "No. Sono indicazioni del modello, ricavate dai dati di previsione di Open-Meteo, per aiutarti a comprendere le condizioni meteo legate agli incendi. Le classificazioni e i divieti ufficiali di pericolo d'incendio provengono dalle agenzie nazionali (per esempio un servizio antincendio o un'autorità forestale) e hanno sempre la precedenza. Non prendere mai decisioni di sicurezza o di abbruciamento basandoti solo su questa pagina."
       },
       {
         "q": "Perché i «giorni senza pioggia» contano così tanto?",
-        "a": "L'umidità del combustibile è ciò che decide se la vegetazione si incendia e propaga il fuoco. Un lungo periodo secco dissecca erba, sterpaglia e lettiera a prescindere dal tempo del giorno, così il pericolo continua a salire anche in una giornata calma — ecco perché l'indice riporta avanti la siccità (giorni senza pioggia) lungo tutte le previsioni."
+        "a": "L'umidità del combustibile è ciò che decide se la vegetazione si incendia e propaga il fuoco. Un lungo periodo secco dissecca erba, sterpaglia e lettiera a prescindere dal meteo della giornata, così il pericolo continua a salire anche in una giornata calma — ecco perché l'indice tiene conto della siccità accumulata (giorni senza pioggia) per tutto il periodo di previsione."
       }
     ]
   },
@@ -390,11 +390,11 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Je to oficiálna požiarna výstraha?",
-        "a": "Nie. Je to modelové usmernenie odvodené z predpovedných údajov Open-Meteo, ktoré vám má pomôcť pochopiť podmienky požiarneho počasia. Oficiálne hodnotenia požiarneho nebezpečenstva a zákazy vydávajú národné úrady (napríklad hasičský zbor alebo lesná správa) a vždy majú prednosť. Nikdy nerozhodujte o bezpečnosti ani o vypaľovaní len na základe tejto stránky."
+        "a": "Nie. Je to orientačný odhad modelu odvodený z predpovedných údajov Open-Meteo, ktorý vám má pomôcť pochopiť podmienky požiarneho počasia. Oficiálne hodnotenia požiarneho nebezpečenstva a zákazy vydávajú národné úrady (napríklad hasičský zbor alebo lesná správa) a vždy majú prednosť. Nikdy nerozhodujte o bezpečnosti ani o vypaľovaní len na základe tejto stránky."
       },
       {
         "q": "Prečo tak veľmi záleží na „dňoch bez dažďa“?",
-        "a": "Práve vlhkosť horľavého materiálu rozhoduje, či vegetácia vzplanie a ponesie oheň. Dlhé sucho vysušuje trávu, kroviny a lístie bez ohľadu na počasie daného dňa, takže nebezpečenstvo stále stúpa aj za pokojného dňa – preto index prenáša sucho merané počtom dní bez dažďa cez celý výhľad."
+        "a": "Práve vlhkosť horľavého materiálu rozhoduje, či vegetácia vzplanie a oheň sa po nej bude šíriť. Dlhé sucho vysušuje trávu, kroviny a lístie bez ohľadu na počasie daného dňa, takže nebezpečenstvo stále stúpa aj za pokojného dňa – preto index prenáša sucho merané počtom dní bez dažďa cez celý výhľad."
       }
     ]
   },
@@ -404,7 +404,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       "groups": [
         {
           "label": "Tűzveszélyességi pontszám",
-          "text": "0–100 közötti pontszám elnevezett sávokkal az alacsonytól a szélsőségesig, a tűz viselkedését hajtó hőség, alacsony páratartalom, szél és szárazság alapján – így egyetlen szám elárulja, mennyire előkészítettek ma a körülmények."
+          "text": "0–100 közötti pontszám elnevezett sávokkal az alacsonytól a szélsőségesig, a tűz viselkedését hajtó hőség, alacsony páratartalom, szél és szárazság alapján – így egyetlen szám elárulja, mennyire kedveznek ma a körülmények a tűznek."
         },
         {
           "label": "Az összetevők",
@@ -412,14 +412,14 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
         },
         {
           "label": "7 napos kilátás",
-          "text": "A tűzveszélyességi pontszám a következő hétre vetítve, a szárazságot tovább görgetve, így az erősödő tűzveszélyes időszak láthatóvá válik, mielőtt tetőzne."
+          "text": "A tűzveszélyességi pontszám a következő hétre vetítve, a szárazság halmozódását is figyelembe véve, így az erősödő tűzveszélyes időszak láthatóvá válik, mielőtt tetőzne."
         }
       ]
     },
     "faq": [
       {
         "q": "Hogyan számítjuk ki a tűzveszélyességi pontszámot?",
-        "a": "A vegetációtűz viselkedését hajtó összetevőket egyetlen 0–100 pontos pontszámmá vonja össze: alacsony relatív páratartalom, erős szél, magas hőmérséklet és megelőző szárazság (az érdemi eső óta eltelt napok), miközben egy csapadékos nap élesen csökkenti. Ez átlátható, értelmezhető mérőszám – nagyobb súllyal a páratartalmon és a szélen –, nem pedig hivatalos hatósági index."
+        "a": "A vegetációtűz viselkedését befolyásoló összetevőket egyetlen 0–100 pontos pontszámmá vonjuk össze: alacsony relatív páratartalom, erős szél, magas hőmérséklet és megelőző szárazság (az érdemi eső óta eltelt napok), miközben egy csapadékos nap élesen csökkenti. Ez átlátható, értelmezhető mérőszám – nagyobb súllyal a páratartalmon és a szélen –, nem pedig hivatalos hatósági index."
       },
       {
         "q": "Ez hivatalos tűzveszély-figyelmeztetés?",
@@ -427,7 +427,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Miért számít ennyire az »utolsó eső óta eltelt napok«?",
-        "a": "A tüzelőanyag nedvessége dönti el, hogy a növényzet meggyullad-e és tovább viszi-e a tüzet. A hosszú száraz időszak a nap időjárásától függetlenül kiszárítja a füvet, a bozótot és az avart, így a veszély még nyugodt napon is tovább nő – ezért görgeti a pontszám az utolsó eső óta eltelt napok szárazságát végig a kilátáson."
+        "a": "Az éghető anyag nedvességtartalma dönti el, hogy a növényzet meggyullad-e és tovább viszi-e a tüzet. A hosszú száraz időszak a nap időjárásától függetlenül kiszárítja a füvet, a bozótot és az avart, így a veszély még nyugodt napon is tovább nő – ezért a pontszám a kilátás minden napjára továbbszámolja az utolsó eső óta eltelt napokat."
       }
     ]
   },
@@ -437,11 +437,11 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       "groups": [
         {
           "label": "Brandriskpoäng",
-          "text": "En poäng 0–100 med namngivna band från låg till extrem, byggd på värme, låg luftfuktighet, vind och torka som driver brandbeteendet – så att en enda siffra talar om hur laddade förhållandena är idag."
+          "text": "En poäng 0–100 med namngivna nivåer från låg till extrem, byggd på värme, låg luftfuktighet, vind och torka som driver brandbeteendet – så att en enda siffra talar om hur laddade förhållandena är idag."
         },
         {
           "label": "Ingredienserna",
-          "text": "Värdena bakom poängen: temperatur, dagens lägsta luftfuktighet, toppvinden, ångtrycksdeficitet (hur törstig luften är) och hur många dagar det har gått sedan meningsfullt regn."
+          "text": "Värdena bakom poängen: temperatur, dagens lägsta luftfuktighet, toppvinden, ångtrycksdeficitet (hur törstig luften är) och hur många dagar det har gått sedan nämnvärt regn."
         },
         {
           "label": "7-dygnsprognos",
@@ -452,7 +452,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Hur beräknas brandriskpoängen?",
-        "a": "Den kombinerar ingredienserna som driver skogsbrandsbeteende till en poäng 0–100: låg relativ luftfuktighet, stark vind, hög temperatur och föregående torka (dagar sedan meningsfullt regn), där en blöt dag sänker den kraftigt. Det är ett transparent, tolkbart mått – med tyngre vikt på luftfuktighet och vind – snarare än ett officiellt myndighetsindex."
+        "a": "Den kombinerar ingredienserna som driver skogsbrandsbeteende till en poäng 0–100: låg relativ luftfuktighet, stark vind, hög temperatur och föregående torka (dagar sedan nämnvärt regn), där en blöt dag sänker den kraftigt. Det är ett transparent, tolkbart mått – med tyngre vikt på luftfuktighet och vind – snarare än ett officiellt myndighetsindex."
       },
       {
         "q": "Är detta en officiell brandvarning?",
@@ -460,17 +460,17 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Varför spelar ”dagar sedan regn” så stor roll?",
-        "a": "Bränslefukten avgör om vegetationen antänds och bär elden vidare. En lång torrperiod torkar ut gräs, sly och förna oavsett dagens väder, så faran fortsätter att stiga även en lugn dag – vilket är varför poängen bär torkan i form av dagar sedan regn vidare genom prognosen."
+        "a": "Bränslefukten avgör om vegetationen antänds och bär elden vidare. En lång torrperiod torkar ut gräs, sly och förna oavsett dagens väder, så faran fortsätter att stiga även en lugn dag – och det är därför poängen bär torkan i form av dagar sedan regn vidare genom prognosen."
       }
     ]
   },
   "da": {
     "intro": {
-      "lead": "Naturbrande opstår og spreder sig, når fire ting falder sammen: varme, tør luft, vind og vegetation, der ikke har set regn i et stykke tid. Der findes ikke ét enkelt færdigt indeks for det, så denne visning kombinerer ingredienserne til en fortolkelig brandfarescore på 0–100 for ethvert sted, viser hver ingrediens bag den og fremskriver faren over den kommende uge. Det er modelvejledning til at forstå forholdene – ikke en officiel brandadvarsel. Tre ting at tjekke:",
+      "lead": "Naturbrande opstår og spreder sig, når fire ting falder sammen: varme, tør luft, vind og vegetation, der ikke har set regn i et stykke tid. Der findes ikke ét enkelt færdigt indeks for det, så denne visning kombinerer ingredienserne til en fortolkelig brandfarescore på 0–100 for ethvert sted, viser hver ingrediens bag den og fremskriver faren over den kommende uge. Det er modelvejledning til at forstå forholdene – ikke et officielt brandvarsel. Tre ting at tjekke:",
       "groups": [
         {
           "label": "Brandfarescore",
-          "text": "En score på 0–100 med navngivne bånd fra lav til ekstrem, baseret på varme, lav luftfugtighed, vind og tørke, der driver brandadfærden – så ét tal fortæller dig, hvor optændt forholdene er i dag."
+          "text": "En score på 0–100 med navngivne niveauer fra lav til ekstrem, baseret på varme, lav luftfugtighed, vind og tørke, der driver brandadfærden – så ét tal fortæller dig, hvor brandfarlige forholdene er i dag."
         },
         {
           "label": "Ingredienserne",
@@ -488,7 +488,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
         "a": "Den kombinerer de ingredienser, der driver naturbrandadfærd, til en score på 0–100: lav relativ luftfugtighed, stærk vind, høj temperatur og forudgående tørke (dage siden nævneværdig regn), hvor en våd dag sænker den markant. Det er et gennemsigtigt, fortolkeligt mål – med større vægt på luftfugtighed og vind – snarere end et officielt myndighedsindeks."
       },
       {
-        "q": "Er dette en officiel brandadvarsel?",
+        "q": "Er dette et officielt brandvarsel?",
         "a": "Nej. Det er modelvejledning afledt af Open-Meteos prognosedata for at hjælpe dig med at forstå brandvejrforhold. Officielle brandfarevurderinger og afbrændingsforbud kommer fra nationale myndigheder (for eksempel et beredskab eller en skovmyndighed) og har altid forrang. Træf aldrig beslutninger om sikkerhed eller afbrænding alene ud fra denne side."
       },
       {
@@ -598,15 +598,15 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
   },
   "hr": {
     "intro": {
-      "lead": "Šumski požari nastaju i šire se kad se poklope četiri stvari: vrućina, suh zrak, vjetar i vegetacija koju već neko vrijeme nije smočila kiša. Za to ne postoji jedinstven gotov indeks, pa ovaj prikaz spaja te sastojke u razumljiv indeks opasnosti od požara 0–100 za bilo koje mjesto, prikazuje svaki sastojak iza njega i projicira opasnost za nadolazeći tjedan. To je modelska smjernica za razumijevanje uvjeta – a ne službeno upozorenje na požar. Tri stvari koje vrijedi provjeriti:",
+      "lead": "Šumski požari nastaju i šire se kad se poklope četiri stvari: vrućina, suh zrak, vjetar i vegetacija koju već neko vrijeme nije smočila kiša. Za to ne postoji jedinstven gotov indeks, pa ovaj prikaz spaja te čimbenike u razumljiv indeks opasnosti od požara 0–100 za bilo koje mjesto, prikazuje svaki od njih zasebno i projicira opasnost za nadolazeći tjedan. To je modelska smjernica za razumijevanje uvjeta – a ne službeno upozorenje na požar. Tri stvari koje vrijedi provjeriti:",
       "groups": [
         {
           "label": "Indeks opasnosti od požara",
           "text": "Ocjena 0–100 s imenovanim razredima od niske do ekstremne, sastavljena od vrućine, niske vlage, vjetra i suše koji pokreću ponašanje vatre – pa vam jedan broj govori koliko su uvjeti danas spremni za požar."
         },
         {
-          "label": "Sastojci",
-          "text": "Vrijednosti iza ocjene: temperatura, dnevni minimum vlage, najjači vjetar, manjak tlaka vodene pare (koliko je zrak žedan) i koliko je dana prošlo od posljednje značajnije kiše."
+          "label": "Čimbenici",
+          "text": "Vrijednosti od kojih se ocjena sastoji: temperatura, dnevni minimum vlage, najjači vjetar, manjak tlaka vodene pare (koliko je zrak žedan) i koliko je dana prošlo od posljednje značajnije kiše."
         },
         {
           "label": "Prognoza za 7 dana",
@@ -617,7 +617,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
     "faq": [
       {
         "q": "Kako se izračunava indeks opasnosti od požara?",
-        "a": "Spaja sastojke koji pokreću ponašanje šumskih požara u ocjenu 0–100: nisku relativnu vlažnost, jak vjetar, visoku temperaturu i prethodnu sušu (dani od posljednje značajnije kiše), pri čemu je kišni dan naglo snižava. To je transparentna, razumljiva mjera – s većom težinom na vlazi i vjetru – a ne službeni indeks neke službe."
+        "a": "Spaja čimbenike koji pokreću ponašanje šumskih požara u ocjenu 0–100: nisku relativnu vlažnost, jak vjetar, visoku temperaturu i prethodnu sušu (dani od posljednje značajnije kiše), pri čemu je kišni dan naglo snižava. To je transparentna, razumljiva mjera – s većom težinom na vlazi i vjetru – a ne službeni indeks neke službe."
       },
       {
         "q": "Je li ovo službeno upozorenje na požar?",

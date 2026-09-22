@@ -74,7 +74,7 @@ export const I18N_GAPFILL_LOCALES: Partial<Record<PageLang, Record<string, strin
     "hydro.officialSource": "Kilde: {source}",
     "hydro.filterHydro": "Oversvømmelse og regn",
     "hydro.filterAll": "Alle",
-    "hydro.noHydro": "Der er ingen varsler om oversvømmelse eller regn gældende lige nu.",
+    "hydro.noHydro": "Der er ingen gældende varsler om oversvømmelse eller regn lige nu.",
   },
   "nb": {
     "hydro.officialInEffect": "Offisielle farevarsler gjelder for {city}",
@@ -189,7 +189,7 @@ export const I18N_GAPFILL_LOCALES: Partial<Record<PageLang, Record<string, strin
     "hydro.noHydro": "Praegu ei kehti ühtegi üleujutus- ega vihmahoiatust.",
   },
   "hu": {
-    "hydro.officialInEffect": "Hivatalos figyelmeztetések vannak érvényben a következő helyre: {city}",
+    "hydro.officialInEffect": "Érvényben lévő hivatalos figyelmeztetések – {city}",
     "hydro.officialParamount": "Ezek a hivatalos figyelmeztetések elsőbbséget élveznek az alábbi modellalapú előrejelzéssel szemben.",
     "hydro.officialSource": "Forrás: {source}",
     "hydro.filterHydro": "Árvíz és eső",

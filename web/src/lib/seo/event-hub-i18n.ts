@@ -106,7 +106,7 @@ const L10N: Record<string, EventHubStrings> = {
   },
   sk: {
     metaTitle: "Počasie na podujatiach – Oktoberfest, Wimbledon",
-    metaDesc: "Počasie na najväčších pravidelných podujatiach sveta: presné termíny, očakávané podnebie a živá predpoveď, len čo sa termín priblíži.",
+    metaDesc: "Počasie na najväčších pravidelných podujatiach sveta: presné termíny, očakávané podnebie a predpoveď naživo, len čo sa termín priblíži.",
     heading: "Počasie na podujatiach",
   },
   sl: {
@@ -116,7 +116,7 @@ const L10N: Record<string, EventHubStrings> = {
   },
   hr: {
     metaTitle: "Vrijeme na događajima – Oktoberfest, Wimbledon",
-    metaDesc: "Vrijeme na najvećim ponavljajućim događajima svijeta: točni datumi, klima koju treba očekivati i prognoza uživo kako se termin bliži.",
+    metaDesc: "Vrijeme na najvećim redovitim događajima svijeta: točni datumi, klima koju treba očekivati i prognoza uživo kako se termin bliži.",
     heading: "Vrijeme na događajima",
   },
   ru: {
@@ -151,7 +151,7 @@ const L10N: Record<string, EventHubStrings> = {
   },
   sv: {
     metaTitle: "Evenemangsväder – Oktoberfest, Wimbledon m.fl.",
-    metaDesc: "Vädret vid världens största återkommande evenemang: exakta datum, klimatet att vänta sig och en live-prognos när tillfället närmar sig.",
+    metaDesc: "Vädret vid världens största återkommande evenemang: exakta datum, klimatet att vänta sig och en liveprognos när evenemanget närmar sig.",
     heading: "Evenemangsväder",
   },
   da: {

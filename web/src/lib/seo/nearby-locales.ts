@@ -74,9 +74,9 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "heading": "Vrijeme u blizini",
   },
   "hu": {
-    "allCities": "Összes város itt: {country}",
+    "allCities": "{country} összes városa",
     "aria": "Közeli városok időjárása",
-    "cityWeather": "Időjárás itt: {city}",
+    "cityWeather": "{city} időjárása",
     "heading": "Időjárás a közelben",
   },
   "is": {
@@ -86,7 +86,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "heading": "Veður í nágrenninu",
   },
   "it": {
-    "allCities": "Tutte le città di {country}",
+    "allCities": "{country}: tutte le città",
     "aria": "Meteo delle città vicine",
     "cityWeather": "Meteo a {city}",
     "heading": "Meteo nelle vicinanze",

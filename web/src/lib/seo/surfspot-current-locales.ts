@@ -27,12 +27,12 @@ export const SURFSPOT_CURRENT_LOCALES: Partial<Record<PageLang, Record<string, s
   sv: {
     "surfspot.current.heading": "Havsström",
     "surfspot.current.speed": "Strömhastighet",
-    "surfspot.current.direction": "Flödar mot",
+    "surfspot.current.direction": "Strömmar mot",
     "surfspot.current.band.slack": "Stilla",
     "surfspot.current.band.weak": "Svag",
     "surfspot.current.band.moderate": "Måttlig",
     "surfspot.current.band.strong": "Stark",
-    "surfspot.current.note": "Ytströmmen vid breaket. En stark ström innebär avdrift och underströmmar (rip currents) – ta med det i beräkningen när du paddlar ut och var du placerar dig i line-upen.",
+    "surfspot.current.note": "Ytströmmen vid breaket. En stark ström innebär avdrift och ripströmmar – ta med det i beräkningen när du paddlar ut och var du placerar dig i line-upen.",
   },
   da: {
     "surfspot.current.heading": "Havstrøm",
@@ -172,7 +172,7 @@ export const SURFSPOT_CURRENT_LOCALES: Partial<Record<PageLang, Record<string, s
     "surfspot.current.band.weak": "Slabý",
     "surfspot.current.band.moderate": "Mierny",
     "surfspot.current.band.strong": "Silný",
-    "surfspot.current.note": "Povrchový prúd v mieste lámania vĺn. Silný prúd znamená znos a trhavé prúdy (rip) – počítajte s tým pri pádlovaní na vodu aj pri výbere miesta v line-upe.",
+    "surfspot.current.note": "Povrchový prúd v mieste lámania vĺn. Silný prúd znamená znos a spätné prúdy (rip) – počítajte s tým pri pádlovaní na vodu aj pri výbere miesta v line-upe.",
   },
   hr: {
     "surfspot.current.heading": "Morska struja",
@@ -182,7 +182,7 @@ export const SURFSPOT_CURRENT_LOCALES: Partial<Record<PageLang, Record<string, s
     "surfspot.current.band.weak": "Slaba",
     "surfspot.current.band.moderate": "Umjerena",
     "surfspot.current.band.strong": "Jaka",
-    "surfspot.current.note": "Površinska struja na spotu. Jaka struja znači zanošenje i povratne struje (rip) – uzmi to u obzir pri veslanju prema valovima i pri odabiru mjesta u line-upu.",
+    "surfspot.current.note": "Površinska struja na spotu. Jaka struja znači zanošenje i povratne struje (rip) – uzmite to u obzir pri veslanju prema valovima i pri odabiru mjesta u line-upu.",
   },
   sl: {
     "surfspot.current.heading": "Morski tok",
@@ -252,7 +252,7 @@ export const SURFSPOT_CURRENT_LOCALES: Partial<Record<PageLang, Record<string, s
     "surfspot.current.band.weak": "Gyenge",
     "surfspot.current.band.moderate": "Mérsékelt",
     "surfspot.current.band.strong": "Erős",
-    "surfspot.current.note": "A felszíni áramlás a törésponton. Az erős áramlás sodródást és elhúzó áramlatokat jelent – vedd figyelembe a kievezésnél és annál, hol helyezkedsz el a sorban.",
+    "surfspot.current.note": "A felszíni áramlás a szörfhelyen. Az erős áramlás sodródást és elhúzó áramlatokat jelent – vedd figyelembe a kievezésnél és annál, hol helyezkedsz el a sorban.",
   },
   el: {
     "surfspot.current.heading": "Θαλάσσιο ρεύμα",

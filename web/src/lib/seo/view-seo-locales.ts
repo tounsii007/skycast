@@ -215,9 +215,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     pollen: {
       lead: "Le previsioni pollini mostrano quanto polline delle principali piante allergeniche è presente nell'aria, così chi soffre di raffreddore da fieno organizza la giornata in base alle concentrazioni invece di essere colto di sorpresa. La copertura riguarda l'Europa tramite il modello di qualità dell'aria CAMS. Tre cose da controllare:",
       groups: [
-        { label: "Quale polline è alto", text: "Graminacee, betulla, ontano, artemisia, ambrosia e olivo sono rilevati separatamente: vedi esattamente quale allergene sta causando i sintomi di oggi." },
+        { label: "Quali pollini sono a livelli alti", text: "Graminacee, betulla, ontano, artemisia, ambrosia e olivo sono rilevati separatamente: vedi esattamente quale allergene sta causando i sintomi di oggi." },
         { label: "Il livello di rischio odierno", text: "Ogni tipo di polline è classificato da basso a molto alto, trasformando conteggi grezzi in un rischio allergico immediatamente utilizzabile." },
-        { label: "I prossimi giorni", text: "Una previsione su più giorni indica se le concentrazioni sono in aumento o in calo, utile per dosare farmaci, bucato e attività all'aperto." },
+        { label: "I prossimi giorni", text: "Una previsione su più giorni indica se le concentrazioni sono in aumento o in calo, utile per organizzare terapie, bucato e attività all'aperto." },
       ],
     },
     aviation: {
@@ -225,7 +225,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Categoria di volo", text: "VFR, MVFR, IFR o LIFR in base al ceiling nuvoloso stimato e alla visibilità; il pannello mostra sempre la più limitante delle due." },
         { label: "Ceiling e visibilità", text: "Altezza della base delle nubi e visibilità orizzontale, i due parametri che decidono se un volo resta a vista o passa agli strumenti." },
-        { label: "Vento e pressione", text: "Vento al suolo e raffiche con un contesto di vento al traverso per la pista, oltre alla pressione QNH per la regolazione altimetrica." },
+        { label: "Vento e pressione", text: "Vento al suolo e raffiche con la componente di vento al traverso per la pista, oltre alla pressione QNH per la regolazione altimetrica." },
       ],
     },
     climate: {
@@ -245,7 +245,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     hourly: {
-      lead: "La vista oraria scompone le prossime 48 ore, ora per ora: la risoluzione che serve per incastrare uno spostamento, una corsa o un lavoro all'aperto tra pioggia e vento. Una striscia compatta apre la strada per una scorsa rapida; segue una tabella completa ed esportabile, con tutti i campi. Tre temi:",
+      lead: "La vista oraria scompone le prossime 48 ore, ora per ora: la risoluzione che serve per incastrare uno spostamento, una corsa o un lavoro all'aperto tra pioggia e vento. Si apre con una striscia compatta per una consultazione rapida; segue una tabella completa ed esportabile, con tutti i campi. Tre temi:",
       groups: [
         { label: "Temperatura per ora", text: "Temperatura reale e percepita per ciascuna delle prossime 48 ore, per vedere esattamente quando si scalda o si raffredda." },
         { label: "Tempistica della pioggia", text: "Probabilità e quantità di pioggia ora per ora: la differenza tra farsi cogliere impreparati e aspettare dieci minuti." },
@@ -253,11 +253,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     longrange: {
-      lead: "La vista lungo termine estende le prospettive a 35 giorni per il tuo luogo tramite un ensemble — molte corse del modello insieme — e, soprattutto, mostra quanto è affidabile. Un cono di confidenza che si allarga chiarisce che la scadenza lontana è un segnale, non una promessa, per pianificare senza affidarti troppo alle ultime settimane. Tre temi:",
+      lead: "La vista lungo termine estende la previsione a 35 giorni per il tuo luogo tramite un ensemble — molte corse del modello insieme — e, soprattutto, mostra quanto è affidabile. Un cono di confidenza che si allarga chiarisce che la scadenza lontana è un segnale, non una promessa, per pianificare senza affidarti troppo alle ultime settimane. Tre temi:",
       groups: [
         { label: "Tendenza a 35 giorni", text: "Tendenza di temperatura dell'ensemble fino a 35 giorni, per cogliere la forma delle settimane a venire anziché una singola curva deterministica." },
-        { label: "Prospettiva delle precipitazioni", text: "La tendenza umido/secco lungo il periodo, per individuare presto fasi piovose o stabili prolungate." },
-        { label: "Confidenza", text: "Un cono che si allarga con la scadenza, mostrando onestamente dove la prospettiva è solida e dove è solo una tendenza." },
+        { label: "Tendenza delle precipitazioni", text: "La tendenza umido/secco lungo il periodo, per individuare presto fasi piovose o stabili prolungate." },
+        { label: "Confidenza", text: "Un cono che si allarga con la scadenza, mostrando onestamente dove la previsione è solida e dove è solo una tendenza." },
       ],
     },
     map: {
@@ -285,11 +285,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     travel: {
-      lead: "La vista viaggi risponde a una domanda diversa da una normale previsione: non che tempo fa qui, ma dove si sta bene proprio ora. Classifica città, spiagge e stazioni sciistiche in base alle condizioni in tempo reale e ti lascia confrontare i candidati, così la destinazione viene da te. Tre temi:",
+      lead: "La vista viaggi risponde a una domanda diversa da una normale previsione: non che tempo fa qui, ma dove si sta bene proprio ora. Classifica città, spiagge e stazioni sciistiche in base alle condizioni in tempo reale e ti lascia confrontare le alternative, così la destinazione viene da te. Tre temi:",
       groups: [
         { label: "Il meglio proprio ora", text: "Selezioni rapide «miglior tempo oggi» in tempo reale, tra città, spiagge e stazioni sciistiche, così una destinazione soleggiata emerge all'istante." },
         { label: "Confronta", text: "Metti destinazioni candidate fianco a fianco sui criteri che contano per un viaggio: caldo, sole e pioggia." },
-        { label: "Nei dintorni ed esplora", text: "Scopri luoghi vicini a un punto d'interesse, classificati in base a quanto è piacevole il tempo per stare all'aperto." },
+        { label: "Dintorni ed esplorazione", text: "Scopri luoghi vicini a un punto d'interesse, classificati in base a quanto è piacevole il tempo per stare all'aperto." },
       ],
     },
     copilot: {
@@ -891,7 +891,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
   },
   sv: {
     "air-quality": {
-      lead: "Luftkvalitetsvyn gör om råa föroreningsmätningar till ett enda hälsoinriktat index, så att du med en blick avgör om du ska vädra, springa ut eller hålla känsliga familjemedlemmar inomhus. Den inleder med det samlade indexet och sedan det ämne som styr det. Tre saker att kolla:",
+      lead: "Luftkvalitetsvyn gör om råa föroreningsmätningar till ett enda hälsoinriktat index, så att du med en blick avgör om du ska vädra, ge dig ut och springa eller hålla känsliga familjemedlemmar inomhus. Den inleder med det samlade indexet och sedan det ämne som styr det. Tre saker att kolla:",
       groups: [
         { label: "Det samlade indexet", text: "Det europeiska luftkvalitetsindexet graderar luften från god till extremt dålig och väger samman de viktigaste föroreningarna till ett användbart tal." },
         { label: "Det dominerande ämnet", text: "Ämnet som driver indexet högst – oftast PM2,5, ozon eller kvävedioxid – så att du vet vad du faktiskt andas." },
@@ -901,8 +901,8 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     pollen: {
       lead: "Pollenprognosen visar hur mycket pollen från de viktigaste allergiframkallande växterna som finns i luften, så att den som har hösnuva kan planera dagen efter halterna i stället för att bli överraskad. Den täcker Europa via luftkvalitetsmodellen CAMS. Tre saker att kolla:",
       groups: [
-        { label: "Vilket pollen är högt", text: "Gräs-, björk-, al-, gråbo-, ambrosia- och olivpollen följs var för sig, så du ser exakt vilket allergen som ger besvär i dag." },
-        { label: "Dagens risknivå", text: "Varje pollentyp graderas från låg till mycket hög, vilket gör råa haltvärden till en risk du kan agera på." },
+        { label: "Vilka pollen ligger högt", text: "Gräs-, björk-, al-, gråbo-, ambrosia- och olivpollen följs var för sig, så du ser exakt vilket allergen som ger besvär i dag." },
+        { label: "Dagens risknivå", text: "Varje pollentyp graderas från låg till mycket hög, vilket gör råa haltvärden till en risknivå du kan rätta dig efter." },
         { label: "Dagarna framöver", text: "En flerdagarsprognos visar om halterna stiger eller avtar – bra för att tajma medicin, tvätt och utomhusplaner." },
       ],
     },
@@ -910,8 +910,8 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       lead: "Flygvädervyn kokar ner prognosen för ett flygfält eller vilken koordinat som helst till de signaler en pilot går igenom före en flygning: flygkategorin, vad som styr den och vinden du faktiskt landar i. Varje värde beräknas i realtid från den senaste modellkörningen via Open-Meteo och grupperas i tre teman:",
       groups: [
         { label: "Flygkategori", text: "VFR, MVFR, IFR eller LIFR utifrån uppskattad molnbas och sikt; tavlan visar alltid den mest begränsande av de två." },
-        { label: "Molnbas och sikt", text: "Molnbasens höjd och den horisontella sikten, de två storheter som avgör om en flygning förblir visuell eller övergår till instrument." },
-        { label: "Vind och tryck", text: "Markvind och byar med ett sidvindssammanhang för banan, plus QNH-trycket för höjdmätarinställningen." },
+        { label: "Molnbas och sikt", text: "Molnbasens höjd och den horisontella sikten, de två storheter som avgör om en flygning förblir visuell eller övergår till instrumentflygning." },
+        { label: "Vind och tryck", text: "Markvind och byar med sidvindskomponenten för banan, plus QNH-trycket för höjdmätarinställningen." },
       ],
     },
     climate: {
@@ -923,7 +923,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     history: {
-      lead: "Historikvyn blickar tillbaka på en plats senaste veckor av väder: de dygnsvisa max-, min- och nederbördsvärden som faktiskt inträffade, med de varmaste, kallaste och blötaste dagarna framlyfta. Det är sammanhanget som talar om ifall den gångna perioden var ovanlig och vad prognosen bygger vidare på. Tre teman:",
+      lead: "Historikvyn blickar tillbaka på vädret de senaste veckorna på en plats: de dygnsvisa max-, min- och nederbördsvärden som faktiskt inträffade, med de varmaste, kallaste och blötaste dagarna framlyfta. Det är sammanhanget som talar om ifall den gångna perioden var ovanlig och vad prognosen bygger vidare på. Tre teman:",
       groups: [
         { label: "Max och min", text: "Den senaste serien av dygnsvisa max- och mintemperaturer för din exakta plats – de senaste veckorna med en blick." },
         { label: "Nederbörd", text: "Hur mycket regn som faktiskt föll under perioden, för att bedöma om det var en blöt eller torr fas." },
@@ -931,7 +931,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     hourly: {
-      lead: "Timvyn bryter ner de kommande 48 timmarna, timme för timme: den upplösning du behöver för att passa in en resa, ett löppass eller arbete utomhus runt regn och vind. En kompakt remsa öppnar för en snabb överblick; därefter följer en fullständig, exporterbar tabell med alla fält. Tre teman:",
+      lead: "Timvyn bryter ner de kommande 48 timmarna, timme för timme: den upplösning du behöver för att passa in en resa, ett löppass eller arbete utomhus runt regn och vind. En kompakt remsa ger först en snabb överblick; därefter följer en fullständig, exporterbar tabell med alla fält. Tre teman:",
       groups: [
         { label: "Temperatur per timme", text: "Verklig och upplevd temperatur för var och en av de kommande 48 timmarna, för att exakt se när det blir varmare eller kallare." },
         { label: "Regnets tajmning", text: "Regnsannolikhet och -mängd timme för timme – skillnaden mellan att bli överraskad och att vänta tio minuter." },
@@ -939,11 +939,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     longrange: {
-      lead: "Långtidsvyn sträcker ut utsikten till 35 dagar för din plats med hjälp av en ensemble – många modellkörningar samtidigt – och visar framför allt hur säker den är. En vidgande konfidenskon gör tydligt att den avlägsna horisonten är en signal, inte ett löfte, så att du kan planera utan att lita för mycket på de sista veckorna. Tre teman:",
+      lead: "Långtidsvyn sträcker ut prognosen till 35 dagar för din plats med hjälp av en ensemble – många modellkörningar samtidigt – och visar framför allt hur säker den är. En konfidenskon som vidgas gör tydligt att den avlägsna horisonten är en signal, inte ett löfte, så att du kan planera utan att lita för mycket på de sista veckorna. Tre teman:",
       groups: [
         { label: "35-dagarstrend", text: "Ensemblens temperaturtrend upp till 35 dagar, för att fånga formen på de kommande veckorna i stället för en enda deterministisk linje." },
-        { label: "Nederbördsutsikt", text: "Den blöta/torra tendensen över perioden, för att tidigt upptäcka utdragna regniga eller stabila faser." },
-        { label: "Konfidens", text: "En kon som vidgas med horisonten och ärligt visar var utsikten är stabil och var den bara är en trend." },
+        { label: "Nederbördsutsikter", text: "Den blöta/torra tendensen över perioden, för att tidigt upptäcka utdragna regniga eller stabila faser." },
+        { label: "Konfidens", text: "En kon som vidgas med horisonten och ärligt visar var prognosen är stabil och var den bara är en trend." },
       ],
     },
     map: {
@@ -963,7 +963,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     severe: {
-      lead: "Vyn för svårt väder samlar de officiella varningarna från nationella vädertjänster och en modellbaserad riskavläsning för din plats, så att en enda blick talar om ifall de kommande timmarna kräver uppmärksamhet. Den inleder med de aktiva varningarna, sedan den underliggande risken för åska, vind och värme. Tre teman:",
+      lead: "Ovädersvyn samlar de officiella varningarna från nationella vädertjänster och en modellbaserad riskavläsning för din plats, så att en enda blick talar om ifall de kommande timmarna kräver uppmärksamhet. Den inleder med de aktiva varningarna, sedan den underliggande risken för åska, vind och värme. Tre teman:",
       groups: [
         { label: "Officiella varningar", text: "Aktiva varningar från nationella tjänster (DWD, NWS, JMA och MeteoAlarm i hela Europa), med deras allvarlighetsgrad och det tidsfönster de omfattar." },
         { label: "Åsk- och vindrisk", text: "En modellbaserad avläsning av åskenergi och potentialen för skadlig vind, för att se risken växa innan en varning utfärdas." },
@@ -979,7 +979,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Väderkopiloten låter dig fråga om prognosen på vanligt språk – ”behöver jag ett paraply i eftermiddag?”, ”vilken är veckans bästa dag att måla staketet?” – och svarar utifrån modelldata i realtid i stället för att låta dig läsa ett diagram. Vid sidan av svaren ger den praktiska rekommendationer för din dag. Tre teman:",
+      lead: "Vädercopiloten låter dig fråga om prognosen på vanligt språk – ”behöver jag ett paraply i eftermiddag?”, ”vilken är veckans bästa dag att måla staketet?” – och svarar utifrån modelldata i realtid i stället för att låta dig läsa ett diagram. Vid sidan av svaren ger den praktiska rekommendationer för din dag. Tre teman:",
       groups: [
         { label: "Fråga vad som helst", text: "Frågor på vanligt språk om temperatur, regn, vind eller bästa tidpunkten för en aktivitet, besvarade direkt." },
         { label: "Grundade svar", text: "Svaren bygger på samma väderdata i realtid som resten av appen, inte på gissningar." },
@@ -1097,7 +1097,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     pollen: {
       lead: "Peľová predpoveď ukazuje, koľko peľu hlavných alergénnych rastlín je vo vzduchu, aby si ľudia so sennou nádchou naplánovali deň podľa koncentrácií a neboli zaskočení. Pokrýva Európu cez model kvality ovzdušia CAMS. Tri veci na kontrolu:",
       groups: [
-        { label: "Ktorý peľ je vysoko", text: "Peľ tráv, brezy, jelše, paliny, ambrózie a olivovníka sa sleduje zvlášť, takže presne vidíte, ktorý alergén dnes spôsobuje vaše ťažkosti." },
+        { label: "Ktorého peľu je najviac", text: "Peľ tráv, brezy, jelše, paliny, ambrózie a olivovníka sa sleduje zvlášť, takže presne vidíte, ktorý alergén dnes spôsobuje vaše ťažkosti." },
         { label: "Dnešná úroveň rizika", text: "Každý druh peľu je zaradený od nízkeho po veľmi vysoký – surové počty zŕn sa menia na použiteľné alergické riziko." },
         { label: "Nasledujúce dni", text: "Viacdňový výhľad ukazuje, či koncentrácie stúpajú, alebo poľavujú – vhodné na načasovanie liekov, prania aj plánov vonku." },
       ],
@@ -1107,13 +1107,13 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       groups: [
         { label: "Kategória letu", text: "VFR, MVFR, IFR alebo LIFR podľa odhadovanej základne oblačnosti a dohľadnosti; panel vždy zobrazuje obmedzujúcejšiu z oboch." },
         { label: "Základňa oblačnosti a dohľadnosť", text: "Výška základne oblakov a horizontálna dohľadnosť, dve veličiny, ktoré rozhodujú, či let zostáva vizuálny, alebo prechádza na prístroje." },
-        { label: "Vietor a tlak", text: "Prízemný vietor a nárazy s kontextom bočného vetra pre dráhu, ako aj tlak QNH na nastavenie výškomera." },
+        { label: "Vietor a tlak", text: "Prízemný vietor a nárazy so zložkou bočného vetra vzhľadom na dráhu, ako aj tlak QNH na nastavenie výškomera." },
       ],
     },
     climate: {
       lead: "Zobrazenie klímy ukazuje dlhodobé priemery miesta: ako vyzerá typický mesiac, nielen najbližšie dni. Je to pozadie, ktoré naznačuje, či je dnes nezvyčajne teplo, vlhko alebo pokojne, a stavia na desaťročiach reanalyzovaných údajov. Tri témy:",
       groups: [
-        { label: "Teplotné normály", text: "Priemerná teplota každého mesiaca počas roka, aby ste jedným pohľadom zachytili sezónny tvar miesta." },
+        { label: "Teplotné normály", text: "Priemerná teplota každého mesiaca počas roka, aby ste jedným pohľadom zachytili sezónny priebeh na danom mieste." },
         { label: "Dážď a vlhké mesiace", text: "Typické zrážky pre každý mesiac, takže jasne vynikne vlhká aj suchá časť roka – kľúčové pri plánovaní ciest a prác vonku." },
         { label: "Rekordy a charakteristické dni", text: "Najteplejší, najchladnejší a najdaždivejší deň celého referenčného obdobia, k tomu koľko horúcich dní, mrazových dní a tropických nocí prinesie bežný rok." },
       ],
@@ -1130,20 +1130,20 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       lead: "Hodinové zobrazenie rozkladá najbližších 48 hodín, hodinu po hodine: rozlíšenie, ktoré potrebujete, aby ste vtesnali presun, beh alebo prácu vonku medzi dážď a vietor. Kompaktný pruh otvára rýchly prehľad; nasleduje úplná, exportovateľná tabuľka so všetkými poľami. Tri témy:",
       groups: [
         { label: "Teplota po hodinách", text: "Skutočná a pocitová teplota pre každú z najbližších 48 hodín, aby ste presne videli, kedy sa otepľuje alebo ochladzuje." },
-        { label: "Načasovanie dažďa", text: "Pravdepodobnosť a množstvo dažďa hodinu po hodine – rozdiel medzi tým, či vás zaskočí, a čakaním desať minút." },
+        { label: "Načasovanie dažďa", text: "Pravdepodobnosť a množstvo dažďa hodinu po hodine – rozdiel medzi tým, či zmoknete, alebo počkáte desať minút." },
         { label: "Vietor a export", text: "Rýchlosť vetra a nárazy po hodinách, k tomu tlak, vlhkosť, oblačnosť, dohľadnosť a UV index v celej tabuľke – s exportom do CSV, JSON, XML alebo PDF pre vlastné analýzy." },
       ],
     },
     longrange: {
-      lead: "Dlhodobé zobrazenie predlžuje výhľad na 35 dní pre vaše miesto pomocou súboru (ensemble) – mnohých behov modelu naraz – a hlavne ukazuje, aký je istý. Rozširujúci sa kužeľ istoty jasne ukazuje, že vzdialený horizont je signál, nie sľub, aby ste plánovali bez prílišného spoliehania sa na posledné týždne. Tri témy:",
+      lead: "Dlhodobé zobrazenie predlžuje výhľad na 35 dní pre vaše miesto pomocou ansámblu – mnohých behov modelu naraz – a hlavne ukazuje, aký je istý. Rozširujúci sa kužeľ spoľahlivosti jasne ukazuje, že vzdialený horizont je signál, nie sľub, aby ste plánovali bez prílišného spoliehania sa na vzdialenejšie týždne. Tri témy:",
       groups: [
-        { label: "Trend na 35 dní", text: "Teplotný trend súboru až do 35 dní, aby ste zachytili tvar nadchádzajúcich týždňov namiesto jedinej deterministickej krivky." },
+        { label: "Trend na 35 dní", text: "Teplotný trend ansámblu až do 35 dní, aby ste zachytili tvar nadchádzajúcich týždňov namiesto jedinej deterministickej krivky." },
         { label: "Výhľad zrážok", text: "Tendencia vlhko/sucho počas obdobia, aby ste včas rozpoznali dlhšie daždivé alebo stabilné fázy." },
-        { label: "Istota", text: "Kužeľ, ktorý sa s horizontom rozširuje a úprimne ukazuje, kde je výhľad pevný a kde je len trend." },
+        { label: "Istota", text: "Kužeľ, ktorý sa s horizontom rozširuje a otvorene ukazuje, kde je výhľad pevný a kde je len trend." },
       ],
     },
     map: {
-      lead: "Mapa počasia ukladá animovaný zrážkový radar plus vrstvy vetra, teploty a oblačnosti na interaktívnu celosvetovú základnú mapu, ktorú môžete posúvať a približovať. Štýl základnej mapy a poveternostná vrstva sú nezávislé a každý pohľad je zdieľateľný odkaz – pošlite niekomu presne tú mapu, ktorú pozeráte. Tri témy:",
+      lead: "Mapa počasia zobrazuje animovaný zrážkový radar a vrstvy vetra, teploty a oblačnosti na interaktívnej celosvetovej základnej mape, ktorú môžete posúvať a približovať. Štýl základnej mapy a poveternostná vrstva sú nezávislé a každý pohľad je zdieľateľný odkaz – pošlite niekomu presne tú mapu, ktorú pozeráte. Tri témy:",
       groups: [
         { label: "Vrstvy", text: "Animovaný zrážkový radar plus vrstvy vetra, teploty a oblačnosti, ktoré môžete zapnúť nad ľubovoľným regiónom, aby ste videli vzor, nie len jeden bod." },
         { label: "Mestá", text: "Značky miest s podmienkami v reálnom čase, takže mapa slúži aj ako rýchly prehľad viacerých miest." },
@@ -1151,7 +1151,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     outlook: {
-      lead: "Zobrazenie mapy predpovede ukazuje počasie celej krajiny na jednej interaktívnej mape: prepínajte medzi teplotou, zrážkami, oblačnosťou a vetrom, listujte dnes, zajtra a pozajtra a čítajte pod tým trojdňovú predpoveď pre krajinu. Každá krajina a deň majú vlastnú zdieľateľnú adresu URL. Tri témy:",
+      lead: "Zobrazenie mapy predpovede ukazuje počasie celej krajiny na jednej interaktívnej mape: prepínajte medzi teplotou, zrážkami, oblačnosťou a vetrom, prechádzajte medzi dneškom, zajtrajškom a pozajtrajškom a čítajte pod tým trojdňovú predpoveď pre krajinu. Každá krajina a deň majú vlastnú zdieľateľnú adresu URL. Tri témy:",
       groups: [
         { label: "Mapa krajiny a vrstvy", text: "Celá krajina ako jedna mapa s vrstvami teploty, dažďa, oblačnosti a vetra, ktoré môžete prepínať, aby ste videli obraz jedným pohľadom." },
         { label: "Trojdňová predpoveď", text: "Maximá, minimá, podmienky a šanca na dážď na dnes, zajtra a pozajtra – mapa a karty sa menia spolu, keď zmeníte deň." },
@@ -1161,21 +1161,21 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     severe: {
       lead: "Zobrazenie nebezpečného počasia spája oficiálne výstrahy národných meteorologických služieb s modelovým odhadom rizika pre vaše miesto, takže jediný pohľad povie, či nadchádzajúce hodiny vyžadujú pozornosť. Začína aktívnymi výstrahami, potom základným rizikom búrok, vetra a horúčavy. Tri témy:",
       groups: [
-        { label: "Oficiálne výstrahy", text: "Aktívne výstrahy z národných služieb (DWD, NWS, JMA a MeteoAlarm v celej Európe), s ich závažnosťou a časovým oknom, ktoré pokrývajú." },
+        { label: "Oficiálne výstrahy", text: "Aktívne výstrahy z národných služieb (DWD, NWS, JMA a MeteoAlarm v celej Európe), s ich závažnosťou a obdobím platnosti." },
         { label: "Riziko búrok a vetra", text: "Modelový odhad energie búrok a potenciálu škodlivého vetra, aby ste videli rastúce riziko ešte pred vydaním výstrahy." },
         { label: "Horúčava a ďalšie", text: "Tepelný stres a ďalšie signály nebezpečenstva, ktoré dopĺňajú oficiálne výstrahy pre úplnejší obraz." },
       ],
     },
     travel: {
-      lead: "Cestovné zobrazenie odpovedá na inú otázku než bežná predpoveď: nie aké je počasie tu, ale kde je práve teraz dobre. Zoraďuje mestá, pláže a lyžiarske strediská podľa podmienok v reálnom čase a umožňuje porovnávať kandidátov, takže cieľ prichádza za vami. Tri témy:",
+      lead: "Cestovné zobrazenie odpovedá na inú otázku než bežná predpoveď: nie aké je počasie tu, ale kde je práve teraz dobre. Zoraďuje mestá, pláže a lyžiarske strediská podľa podmienok v reálnom čase a umožňuje porovnávať možné ciele, takže vhodný cieľ nájdete bez hľadania. Tri témy:",
       groups: [
         { label: "Teraz najlepšie", text: "Rýchle výbery „najlepšie počasie dnes“ v reálnom čase medzi mestami, plážami a lyžiarskymi strediskami, aby sa slnečný cieľ objavil okamžite." },
-        { label: "Porovnať", text: "Postavte kandidátske ciele vedľa seba podľa kritérií dôležitých pre cestu – teplo, slnko a dážď." },
+        { label: "Porovnať", text: "Porovnajte zvažované ciele vedľa seba podľa kritérií dôležitých pre cestu – teplo, slnko a dážď." },
         { label: "V okolí a objavovanie", text: "Objavte miesta blízko bodu záujmu, zoradené podľa toho, aké príjemné je počasie na pobyt vonku." },
       ],
     },
     copilot: {
-      lead: "Poveternostný kopilot vám umožňuje pýtať sa na predpoveď bežným jazykom – „budem dnes popoludní potrebovať dáždnik?“, „ktorý deň je tento týždeň najlepší na natretie plota?“ – a odpovedá z údajov modelu v reálnom čase namiesto toho, aby vás nútil čítať graf. Popri odpovediach ponúka praktické odporúčania na váš deň. Tri témy:",
+      lead: "Kopilot počasia vám umožňuje pýtať sa na predpoveď bežným jazykom – „budem dnes popoludní potrebovať dáždnik?“, „ktorý deň je tento týždeň najlepší na natretie plota?“ – a odpovedá z údajov modelu v reálnom čase namiesto toho, aby vás nútil čítať graf. Popri odpovediach ponúka praktické odporúčania na váš deň. Tri témy:",
       groups: [
         { label: "Pýtajte sa na čokoľvek", text: "Otázky bežným jazykom o teplote, daždi, vetre alebo najlepšom čase na aktivitu s priamou odpoveďou." },
         { label: "Podložené odpovede", text: "Odpovede sa opierajú o rovnaké údaje poveternostných modelov v reálnom čase ako zvyšok aplikácie, nie o dohady." },
@@ -1323,7 +1323,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     hourly: {
-      lead: "Time-visningen bryder de kommende 48 timer ned, time for time: den opløsning du har brug for til at passe en tur, et løb eller arbejde udendørs ind mellem regn og vind. En kompakt stribe åbner for et hurtigt overblik; derefter følger en fuldstændig, eksporterbar tabel med alle felter. Tre temaer:",
+      lead: "Time-visningen deler de kommende 48 timer op time for time: den opløsning du har brug for til at passe en tur, et løb eller arbejde udendørs ind mellem regn og vind. En kompakt stribe åbner for et hurtigt overblik; derefter følger en fuldstændig, eksporterbar tabel med alle felter. Tre temaer:",
       groups: [
         { label: "Temperatur pr. time", text: "Faktisk og følt temperatur for hver af de kommende 48 timer, så du præcist ser, hvornår det bliver varmere eller koldere." },
         { label: "Regnens timing", text: "Regnsandsynlighed og -mængde time for time – forskellen mellem at blive overrasket og at vente ti minutter." },
@@ -1331,11 +1331,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     longrange: {
-      lead: "Langtidsvisningen strækker udsigten til 35 dage for dit sted ved hjælp af et ensemble – mange modelkørsler på én gang – og viser frem for alt, hvor sikker den er. En kegle af tillid, der udvides, gør det klart, at den fjerne horisont er et signal, ikke et løfte, så du kan planlægge uden at stole for meget på de sidste uger. Tre temaer:",
+      lead: "Langtidsvisningen strækker udsigten til 35 dage for dit sted ved hjælp af et ensemble – mange modelkørsler på én gang – og viser frem for alt, hvor sikker den er. En konfidenskegle, der udvides, gør det klart, at den fjerne horisont er et signal, ikke et løfte, så du kan planlægge uden at stole for meget på de sidste uger. Tre temaer:",
       groups: [
         { label: "35-dages tendens", text: "Ensemblets temperaturtendens op til 35 dage, så du fanger formen på de kommende uger i stedet for en enkelt deterministisk linje." },
         { label: "Nedbørsudsigt", text: "Den våde/tørre tendens hen over perioden, så du tidligt spotter langvarige regnfulde eller stabile faser." },
-        { label: "Tillid", text: "En kegle, der udvides med horisonten og ærligt viser, hvor udsigten er solid, og hvor den kun er en tendens." },
+        { label: "Sikkerhed", text: "En kegle, der udvides med horisonten og ærligt viser, hvor udsigten er solid, og hvor den kun er en tendens." },
       ],
     },
     map: {
@@ -1350,7 +1350,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       lead: "Prognosekortvisningen viser et helt lands vejr på ét interaktivt kort: skift mellem temperatur, nedbør, skyer og vind, bladr gennem i dag, i morgen og i overmorgen og læs en tredages prognose for landet nedenunder. Hvert land og hver dag har sin egen delbare URL. Tre temaer:",
       groups: [
         { label: "Landskort og lag", text: "Hele landet som ét kort, med lag for temperatur, regn, skyer og vind, som du kan skifte mellem for at se mønstret med et blik." },
-        { label: "Tredages prognose", text: "Maksimum, minimum, forhold og regnchance for i dag, i morgen og i overmorgen – kortet og felterne ændres sammen, når du skifter dag." },
+        { label: "Tredages prognose", text: "Maksimum, minimum, forhold og regnrisiko for i dag, i morgen og i overmorgen – kortet og felterne ændres sammen, når du skifter dag." },
         { label: "Delbare links", text: "Hvert land og hver dag har sin egen URL (for eksempel /weather-map-forecast/<land>/tomorrow), så et bestemt kort kan gemmes eller sendes." },
       ],
     },
@@ -1577,17 +1577,17 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
   },
   hu: {
     "air-quality": {
-      lead: "A levegőminőségi nézet a nyers szennyezőanyag-értékeket egyetlen, egészségre szabott indexszé alakítja, hogy egy pillantással eldönthesse, szellőztet-e, elmegy-e futni, vagy bent tartja-e az érzékeny családtagokat. Az összesített indexszel kezd, majd a meghatározó szennyezővel folytatja. Három dolog, amit érdemes megnézni:",
+      lead: "A levegőminőségi nézet a nyers szennyezőanyag-értékeket egyetlen, egészségre szabott indexszé alakítja, hogy egy pillantással eldönthesd, szellőztetsz-e, elmész-e futni, vagy bent tartod-e az érzékeny családtagokat. Az összesített indexszel kezd, majd a meghatározó szennyezővel folytatja. Három dolog, amit érdemes megnézni:",
       groups: [
         { label: "Az összesített index", text: "Az Európai Levegőminőségi Index jótól rendkívül rosszig sorolja be a levegőt, a fő szennyezőket egyetlen használható számba vonva össze." },
-        { label: "A meghatározó szennyező", text: "Az a szennyező, amely a leginkább felviszi az indexet – általában PM2,5, ózon vagy nitrogén-dioxid –, hogy tudja, mit lélegzik be valójában." },
-        { label: "A 24 órás trend", text: "Hogyan változott a levegő az elmúlt napban, hogy megkülönböztesse a javulást a romlástól." },
+        { label: "A meghatározó szennyező", text: "Az a szennyező, amely a leginkább felviszi az indexet – általában PM2,5, ózon vagy nitrogén-dioxid –, hogy tudd, mit lélegzel be valójában." },
+        { label: "A 24 órás trend", text: "Hogyan változott a levegő az elmúlt napban, hogy megkülönböztesd a javulást a romlástól." },
       ],
     },
     pollen: {
       lead: "A pollenelőrejelzés megmutatja, mennyi pollen van a levegőben a fő allergén növényekből, hogy a szénanáthások a koncentrációk szerint tervezhessék a napot, ne pedig váratlanul érje őket. Európát fedi le a CAMS levegőminőségi modell alapján. Három dolog, amit érdemes megnézni:",
       groups: [
-        { label: "Melyik pollen magas", text: "A fűfélék, nyír, éger, üröm, parlagfű és olajfa pollenjét külön követjük, így pontosan látja, melyik allergén okozza ma a tüneteit." },
+        { label: "Melyik pollen magas", text: "A fűfélék, nyír, éger, üröm, parlagfű és olajfa pollenjét külön követjük, így pontosan látod, melyik allergén okozza ma a tüneteidet." },
         { label: "A mai kockázati szint", text: "Minden pollenfajta alacsonytól nagyon magasig van besorolva, így a nyers szemszámból használható allergiakockázat lesz." },
         { label: "A következő napok", text: "A többnapos kitekintés megmutatja, emelkedik vagy csökken-e a terhelés – hasznos a gyógyszer, a mosás és a szabadtéri tervek időzítéséhez." },
       ],
@@ -1601,9 +1601,9 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     climate: {
-      lead: "Az éghajlat nézet egy hely hosszú távú átlagait mutatja: hogy néz ki egy tipikus hónap, nem csak a következő napok. Ez az a háttér, amely elárulja, hogy ma szokatlanul meleg, nedves vagy nyugodt van-e, és évtizedes reanalízis-adatokra épül. Három téma:",
+      lead: "Az éghajlat nézet egy hely hosszú távú átlagait mutatja: hogy néz ki egy tipikus hónap, nem csak a következő napok. Ez az a háttér, amely elárulja, hogy a mai idő szokatlanul meleg, csapadékos vagy szélcsendes-e, és évtizedes reanalízis-adatokra épül. Három téma:",
       groups: [
-        { label: "Hőmérsékleti normálértékek", text: "Minden hónap átlaghőmérséklete az év során, hogy egy pillantással megragadd egy hely szezonális alakját." },
+        { label: "Hőmérsékleti normálértékek", text: "Minden hónap átlaghőmérséklete az év során, hogy egy pillantással megragadd egy hely évszakos menetét." },
         { label: "Eső és nedves hónapok", text: "Jellemző csapadék minden hónapra, így kirajzolódik az év nedves és száraz szakasza – kulcsfontosságú utazások és kültéri munkák tervezéséhez." },
         { label: "Rekordok és jellemző napok", text: "A bázisidőszak legmelegebb, leghidegebb és legcsapadékosabb egy-egy napja, valamint hogy hány hőségnapot, fagyos napot és trópusi éjszakát hoz egy átlagos év." },
       ],
@@ -1620,14 +1620,14 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       lead: "Az óránkénti nézet lebontja a következő 48 órát, óráról órára: azt a felbontást, amelyre szükséged van, hogy egy utat, egy futást vagy egy kültéri munkát az eső és a szél köré illessz. Egy kompakt sáv nyit a gyors áttekintéshez; ezt egy teljes, exportálható táblázat követi minden mezővel. Három téma:",
       groups: [
         { label: "Hőmérséklet óránként", text: "Tényleges és hőérzet szerinti hőmérséklet a következő 48 óra mindegyikére, hogy pontosan lásd, mikor melegszik vagy hűl." },
-        { label: "Az eső időzítése", text: "Esővalószínűség és -mennyiség óráról órára – a különbség aközött, hogy meglep-e, és hogy tíz percet vársz." },
+        { label: "Az eső időzítése", text: "Esővalószínűség és -mennyiség óráról órára – a különbség aközött, hogy elázol, vagy kivársz tíz percet." },
         { label: "Szél és exportálás", text: "Óránkénti szélsebesség és széllökések, mellettük légnyomás, páratartalom, felhőzet, látótávolság és UV-index a teljes táblázatban – CSV-, JSON-, XML- vagy PDF-exporttal a saját elemzéseidhez." },
       ],
     },
     longrange: {
-      lead: "A hosszú távú nézet 35 napra nyújtja a kilátást a helyedhez egy sokaság (ensemble) segítségével – sok modellfutás egyszerre –, és ami a legfontosabb, megmutatja, mennyire biztos. A szélesedő megbízhatósági kúp világossá teszi, hogy a távoli horizont jelzés, nem ígéret, hogy tervezhess anélkül, hogy túlzottan az utolsó hetekre támaszkodnál. Három téma:",
+      lead: "A hosszú távú nézet 35 napra nyújtja a kilátást a helyedhez egy ensemble-előrejelzés segítségével – sok modellfutás egyszerre –, és ami a legfontosabb, megmutatja, mennyire biztos. A szélesedő megbízhatósági kúp világossá teszi, hogy a távoli horizont jelzés, nem ígéret, hogy tervezhess anélkül, hogy túlzottan az utolsó hetekre támaszkodnál. Három téma:",
       groups: [
-        { label: "35 napos trend", text: "A sokaság hőmérsékleti trendje 35 napig, hogy a következő hetek alakját ragadd meg egyetlen determinisztikus görbe helyett." },
+        { label: "35 napos trend", text: "Az ensemble hőmérsékleti trendje 35 napig, hogy a következő hetek alakját ragadd meg egyetlen determinisztikus görbe helyett." },
         { label: "Csapadékkilátás", text: "A nedves/száraz tendencia az időszak során, hogy időben észrevedd az elhúzódó esős vagy stabil szakaszokat." },
         { label: "Megbízhatóság", text: "Egy kúp, amely a horizonttal szélesedik, és őszintén megmutatja, hol szilárd a kilátás, és hol csupán trend." },
       ],
@@ -1649,11 +1649,11 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     severe: {
-      lead: "A veszélyes időjárás nézet összegyűjti a nemzeti meteorológiai szolgálatok hivatalos figyelmeztetéseit és egy modellalapú kockázatolvasatot a helyedhez, így egyetlen pillantás megmondja, hogy a következő órák figyelmet igényelnek-e. Az aktív figyelmeztetésekkel kezd, majd a mögöttes zivatar-, szél- és hőségkockázattal. Három téma:",
+      lead: "A veszélyes időjárás nézet összegyűjti a nemzeti meteorológiai szolgálatok hivatalos figyelmeztetéseit és egy modellalapú kockázatbecslést a helyedhez, így egyetlen pillantás megmondja, hogy a következő órák figyelmet igényelnek-e. Az aktív figyelmeztetésekkel kezd, majd a mögöttes zivatar-, szél- és hőségkockázattal. Három téma:",
       groups: [
         { label: "Hivatalos figyelmeztetések", text: "Nemzeti szolgálatoktól (DWD, NWS, JMA és MeteoAlarm Európa-szerte) származó aktív figyelmeztetések, súlyosságukkal és az általuk lefedett időablakkal." },
-        { label: "Zivatar- és szélkockázat", text: "A zivatarenergia és a káros szél lehetőségének modellalapú olvasata, hogy a kockázat növekedését még a figyelmeztetés kiadása előtt lásd." },
-        { label: "Hőség és más", text: "Hőstressz és más veszélyjelzések, amelyek kiegészítik a hivatalos figyelmeztetéseket a teljesebb kép érdekében." },
+        { label: "Zivatar- és szélkockázat", text: "A zivatarenergia és a káros szél lehetőségének modellalapú becslése, hogy a kockázat növekedését még a figyelmeztetés kiadása előtt lásd." },
+        { label: "Hőség és egyebek", text: "Hőstressz és más veszélyjelzések, amelyek kiegészítik a hivatalos figyelmeztetéseket a teljesebb kép érdekében." },
       ],
     },
     travel: {
@@ -1665,7 +1665,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Az időjárási másodpilóta lehetővé teszi, hogy az előrejelzésről hétköznapi nyelven kérdezz – „kell ma délután esernyő?”, „melyik a hét legjobb napja a kerítés lefestésére?” –, és valós idejű modelladatokból válaszol, ahelyett, hogy grafikont kellene olvasnod. A válaszok mellett gyakorlati ajánlásokat kínál a napodhoz. Három téma:",
+      lead: "Az MI-alapú időjárás-kopilot lehetővé teszi, hogy az előrejelzésről hétköznapi nyelven kérdezz – „kell ma délután esernyő?”, „melyik a hét legjobb napja a kerítés lefestésére?” –, és valós idejű modelladatokból válaszol, ahelyett, hogy grafikont kellene olvasnod. A válaszok mellett gyakorlati ajánlásokat kínál a napodhoz. Három téma:",
       groups: [
         { label: "Kérdezz bármit", text: "Hétköznapi nyelvű kérdések hőmérsékletről, esőről, szélről vagy egy tevékenység legjobb időpontjáról, közvetlen válasszal." },
         { label: "Megalapozott válaszok", text: "A válaszok ugyanazokon a valós idejű időjárási modelladatokon alapulnak, mint az alkalmazás többi része, nem találgatáson." },
@@ -1783,7 +1783,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     pollen: {
       lead: "Peludna prognoza pokazuje koliko peluda glavnih alergenih biljaka ima u zraku, kako bi osobe s peludnom groznicom dan planirale prema koncentracijama umjesto da ih zatekne. Pokriva Europu putem modela kvalitete zraka CAMS. Tri stvari za provjeru:",
       groups: [
-        { label: "Koji je pelud visok", text: "Pelud trava, breze, johe, pelina, ambrozije i masline prati se zasebno, pa točno vidite koji alergen danas izaziva vaše tegobe." },
+        { label: "Kojeg peluda ima najviše", text: "Pelud trava, breze, johe, pelina, ambrozije i masline prati se zasebno, pa točno vidite koji alergen danas izaziva vaše tegobe." },
         { label: "Današnja razina rizika", text: "Svaka vrsta peluda razvrstana je od niske do vrlo visoke – sirovi broj zrnaca postaje upotrebljiv alergijski rizik." },
         { label: "Nadolazeći dani", text: "Višednevna prognoza pokazuje rastu li koncentracije ili popuštaju – zgodno za planiranje lijekova, rublja i aktivnosti na otvorenom." },
       ],
@@ -1791,7 +1791,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     aviation: {
       lead: "Prikaz zrakoplovnog vremena sažima prognozu za zračnu luku ili bilo koje koordinate u signale koje pilot pregledava prije leta: kategoriju leta, što je određuje i vjetar u kojem ćete zaista sletjeti. Svaka se vrijednost izračunava uživo iz najnovijeg izvođenja modela putem Open-Meteo i grupirana je u tri teme:",
       groups: [
-        { label: "Kategorija leta", text: "VFR, MVFR, IFR ili LIFR prema procijenjenoj bazi oblaka i vidljivosti; ploča uvijek prikazuje ograničavajuću od dvije." },
+        { label: "Kategorija leta", text: "VFR, MVFR, IFR ili LIFR prema procijenjenoj bazi oblaka i vidljivosti; prikaz uvijek uzima nepovoljniju od tih dviju vrijednosti." },
         { label: "Baza oblaka i vidljivost", text: "Visina baze oblaka i horizontalna vidljivost, dvije veličine koje odlučuju ostaje li let vizualni ili prelazi na instrumente." },
         { label: "Vjetar i tlak", text: "Prizemni vjetar i udari s kontekstom bočnog vjetra za pistu, kao i tlak QNH za postavljanje visinomjera." },
       ],
@@ -1799,7 +1799,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     climate: {
       lead: "Prikaz klime pokazuje dugoročne prosjeke mjesta: kako izgleda tipičan mjesec, a ne samo idući dani. To je pozadina koja govori je li danas neobično toplo, vlažno ili mirno, a temelji se na desetljećima podataka reanalize. Tri teme:",
       groups: [
-        { label: "Temperaturne norme", text: "Prosječna temperatura svakog mjeseca tijekom godine, da jednim pogledom uhvatite sezonski oblik mjesta." },
+        { label: "Temperaturne norme", text: "Prosječna temperatura svakog mjeseca tijekom godine, da jednim pogledom uhvatite sezonski hod temperature." },
         { label: "Kiša i vlažni mjeseci", text: "Tipične oborine za svaki mjesec, tako da se kišni i suhi dio godine jasno izdvajaju – ključno za planiranje putovanja i radova na otvorenom." },
         { label: "Rekordi i karakteristični dani", text: "Najtopliji, najhladniji i najkišovitiji pojedinačni dan referentnog razdoblja, uz to koliko vrućih dana, mraznih dana i tropskih noći donosi tipična godina." },
       ],
@@ -1815,17 +1815,17 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
     hourly: {
       lead: "Satni prikaz raščlanjuje idućih 48 sati, sat po sat: razlučivost koja vam treba da uklopite put, trčanje ili rad na otvorenom između kiše i vjetra. Kompaktna traka otvara brzi pregled; slijedi potpuna, izvoziva tablica sa svim poljima. Tri teme:",
       groups: [
-        { label: "Temperatura po satu", text: "Stvarna i osjetna temperatura za svaki od idućih 48 sati, da točno vidite kada se zagrijava ili hladi." },
-        { label: "Vrijeme kiše", text: "Vjerojatnost i količina kiše sat po sat – razlika između toga da vas zatekne i da pričekate deset minuta." },
+        { label: "Temperatura po satima", text: "Stvarna i osjetna temperatura za svaki od idućih 48 sati, da točno vidite kada se zagrijava ili hladi." },
+        { label: "Kiša po satima", text: "Vjerojatnost i količina kiše sat po sat – razlika između toga da vas zatekne i da pričekate deset minuta." },
         { label: "Vjetar i izvoz", text: "Brzina vjetra i udari po satu, uz tlak, vlažnost, naoblaku, vidljivost i UV indeks u cijeloj tablici – s izvozom u CSV, JSON, XML ili PDF za vlastite analize." },
       ],
     },
     longrange: {
-      lead: "Dugoročni prikaz produžuje izgled na 35 dana za vaše mjesto pomoću ansambla – mnogo izvođenja modela odjednom – i, što je najvažnije, pokazuje koliko je siguran. Šireći se stožac pouzdanosti jasno pokazuje da je daleki horizont signal, a ne obećanje, kako biste planirali bez pretjeranog oslanjanja na posljednje tjedne. Tri teme:",
+      lead: "Dugoročni prikaz produžuje prognozu na 35 dana za vaše mjesto pomoću ansambla – mnogo izvođenja modela odjednom – i, što je najvažnije, pokazuje koliko je pouzdana. Šireći se stožac pouzdanosti jasno pokazuje da je daleki horizont signal, a ne obećanje, kako biste planirali bez pretjeranog oslanjanja na udaljenije tjedne. Tri teme:",
       groups: [
-        { label: "Trend na 35 dana", text: "Ansamblov temperaturni trend do 35 dana, da uhvatite oblik nadolazećih tjedana umjesto jedne determinističke krivulje." },
-        { label: "Izgled oborina", text: "Tendencija vlažno/suho tijekom razdoblja, da rano uočite dulje kišovite ili stabilne faze." },
-        { label: "Pouzdanost", text: "Stožac koji se širi s horizontom i pošteno pokazuje gdje je izgled čvrst, a gdje je samo trend." },
+        { label: "Trend na 35 dana", text: "Temperaturni trend ansambla do 35 dana, da uhvatite oblik nadolazećih tjedana umjesto jedne determinističke krivulje." },
+        { label: "Trend oborina", text: "Tendencija vlažno/suho tijekom razdoblja, da rano uočite dulje kišovite ili stabilne faze." },
+        { label: "Pouzdanost", text: "Stožac koji se širi s horizontom i jasno pokazuje gdje je prognoza pouzdana, a gdje je riječ samo o trendu." },
       ],
     },
     map: {
@@ -1840,23 +1840,23 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       lead: "Prikaz karte prognoze pokazuje vrijeme cijele zemlje na jednoj interaktivnoj karti: prebacujte između temperature, oborine, naoblake i vjetra, listajte danas, sutra i prekosutra i pročitajte ispod trodnevnu prognozu za zemlju. Svaka zemlja i dan imaju vlastiti URL za dijeljenje. Tri teme:",
       groups: [
         { label: "Karta zemlje i slojevi", text: "Cijela zemlja kao jedna karta, sa slojevima temperature, kiše, naoblake i vjetra koje možete prebacivati da uzorak vidite jednim pogledom." },
-        { label: "Trodnevna prognoza", text: "Maksimumi, minimumi, uvjeti i šansa za kišu za danas, sutra i prekosutra – karta i pločice mijenjaju se zajedno kad promijenite dan." },
+        { label: "Trodnevna prognoza", text: "Maksimumi, minimumi, uvjeti i vjerojatnost kiše za danas, sutra i prekosutra – karta i pločice mijenjaju se zajedno kad promijenite dan." },
         { label: "Veze za dijeljenje", text: "Svaka zemlja i dan imaju vlastiti URL (na primjer /weather-map-forecast/<zemlja>/tomorrow), pa se određena karta može spremiti ili poslati." },
       ],
     },
     severe: {
       lead: "Prikaz opasnog vremena objedinjuje službena upozorenja nacionalnih meteoroloških službi i procjenu rizika utemeljenu na modelima za vaše mjesto, pa jedan pogled govori zahtijevaju li idući sati pozornost. Počinje aktivnim upozorenjima, zatim temeljnim rizikom od grmljavine, vjetra i vrućine. Tri teme:",
       groups: [
-        { label: "Službena upozorenja", text: "Aktivna upozorenja nacionalnih službi (DWD, NWS, JMA i MeteoAlarm diljem Europe), s njihovom ozbiljnošću i vremenskim prozorom koji pokrivaju." },
-        { label: "Rizik od grmljavine i vjetra", text: "Procjena, utemeljena na modelima, energije grmljavine i potencijala za štetni vjetar, da vidite kako rizik raste prije nego što se izda upozorenje." },
-        { label: "Vrućina i više", text: "Toplinski stres i drugi signali opasnosti koji nadopunjuju službena upozorenja za potpuniju sliku." },
+        { label: "Službena upozorenja", text: "Aktivna upozorenja nacionalnih službi (DWD, NWS, JMA i MeteoAlarm diljem Europe), s njihovom ozbiljnošću i razdobljem valjanosti." },
+        { label: "Rizik od grmljavine i vjetra", text: "Procjena energije grmljavine i potencijala za štetan vjetar utemeljena na modelima, da vidite kako rizik raste prije nego što se izda upozorenje." },
+        { label: "Vrućina i ostalo", text: "Toplinski stres i drugi signali opasnosti koji nadopunjuju službena upozorenja za potpuniju sliku." },
       ],
     },
     travel: {
-      lead: "Prikaz putovanja odgovara na drukčije pitanje od uobičajene prognoze: ne kakvo je vrijeme ovdje, nego gdje je dobro upravo sada. Rangira gradove, plaže i skijališta prema uvjetima u stvarnom vremenu i omogućuje usporedbu kandidata, pa odredište dolazi k vama. Tri teme:",
+      lead: "Prikaz putovanja odgovara na drukčije pitanje od uobičajene prognoze: ne kakvo je vrijeme ovdje, nego gdje je dobro upravo sada. Rangira gradove, plaže i skijališta prema uvjetima u stvarnom vremenu i omogućuje usporedbu kandidata, pa odredište ne morate sami tražiti. Tri teme:",
       groups: [
         { label: "Najbolje upravo sada", text: "Brzi izbori „najbolje vrijeme danas“ u stvarnom vremenu među gradovima, plažama i skijalištima, da sunčano odredište iskoči u trenu." },
-        { label: "Usporedi", text: "Postavite kandidatska odredišta jedno uz drugo prema kriterijima važnima za putovanje – toplina, sunce i kiša." },
+        { label: "Usporedi", text: "Usporedite odabrana odredišta jedno uz drugo prema kriterijima važnima za putovanje – toplina, sunce i kiša." },
         { label: "U blizini i istraživanje", text: "Otkrijte mjesta blizu točke interesa, rangirana prema tome koliko je vrijeme ugodno za boravak vani." },
       ],
     },
@@ -3284,7 +3284,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Dove è disponibile la previsione pollinica?", a: "I dati provengono dall'ensemble europeo CAMS, quindi la copertura è più solida in Europa; fuori da quel dominio la previsione non viene mostrata anziché essere stimata." },
     ],
     aviation: [
-      { q: "Cosa significano le categorie di volo VFR, MVFR, IFR e LIFR?", a: "Classificano le condizioni di volo in base al ceiling nuvoloso stimato e alla visibilità: VFR è sereno, MVFR marginale, IFR richiede la strumentazione e LIFR è il più restrittivo. Il pannello mostra sempre la più limitante delle due." },
+      { q: "Cosa significano le categorie di volo VFR, MVFR, IFR e LIFR?", a: "Classificano le condizioni di volo in base al plafond nuvoloso stimato e alla visibilità: VFR indica condizioni buone, MVFR condizioni marginali, IFR richiede la strumentazione e LIFR è il più restrittivo. Il pannello mostra sempre la più limitante delle due." },
       { q: "Come vengono stimati ceiling e visibilità?", a: "Provengono dalle uscite dei modelli meteo numerici via Open-Meteo: altezza della base delle nubi e visibilità orizzontale per la tua posizione esatta. Sono stime di modello per la pianificazione, non un METAR osservato all'aeroporto." },
       { q: "Sostituisce un briefing meteo aeronautico ufficiale?", a: "No. È un supporto alla pianificazione calcolato da modelli previsionali. Ottieni sempre il briefing ufficiale METAR, TAF e NOTAM dalla tua autorità aeronautica prima del volo." },
       { q: "Da dove provengono i dati e con quale frequenza si aggiornano?", a: "Sono calcolati da dati di modelli meteo numerici via Open-Meteo e si aggiornano automaticamente, riflettendo l'ultima corsa del modello disponibile per il luogo scelto." },
@@ -3295,7 +3295,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Da dove provengono i dati climatici?", a: "Sono ricavati dai dati di rianalisi (ERA5) via Open-Meteo, che combinano decenni di osservazioni e uscite di modelli in un archivio di lungo periodo coerente per qualsiasi coordinata." },
     ],
     history: [
-      { q: "Fino a quando risale lo storico meteo?", a: "Questa vista si concentra sulle ultime settimane di meteo giornaliero del tuo luogo, mettendo in evidenza le giornate più calde, più fredde e più piovose di quel periodo, così vedi come è andata la fase recente." },
+      { q: "Quanto indietro nel tempo risale lo storico meteo?", a: "Questa vista si concentra sulle ultime settimane di meteo giornaliero del tuo luogo, mettendo in evidenza le giornate più calde, più fredde e più piovose di quel periodo, così vedi come è andata la fase recente." },
       { q: "Sono dati misurati o modellati?", a: "I valori provengono dalla rianalisi: una combinazione di osservazioni e di un modello meteo che produce un archivio coerente per qualsiasi coordinata, anche dove non esisteva una stazione. È la migliore stima disponibile di ciò che è realmente accaduto." },
       { q: "Da dove provengono i dati?", a: "I valori storici sono forniti tramite l'archivio di rianalisi di Open-Meteo per la tua posizione esatta." },
     ],
@@ -3316,12 +3316,12 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
     outlook: [
       { q: "Cosa mostra questa vista?", a: "Mostra una mappa meteo su scala nazionale che puoi alternare tra temperatura, precipitazioni, nuvole e vento, oltre a una previsione a tre giorni — oggi, domani e dopodomani — con massime, minime, condizioni e probabilità di pioggia di ogni giorno per l'intero Paese." },
-      { q: "Posso creare un link a un Paese e un giorno specifici?", a: "Sì. La mappa usa URL condivisibili come /weather-map-forecast/<paese> e /weather-map-forecast/<paese>/tomorrow, così qualsiasi vista Paese-e-giorno può essere salvata o condivisa." },
+      { q: "Posso creare un link a un Paese e un giorno specifici?", a: "Sì. La mappa usa URL condivisibili come /weather-map-forecast/<paese> e /weather-map-forecast/<paese>/tomorrow, così qualsiasi combinazione di Paese e giorno può essere salvata o condivisa." },
       { q: "Fin dove arriva la previsione?", a: "La mappa e le schede coprono i prossimi tre giorni — oggi, domani e dopodomani. Per un orizzonte più lungo usa la previsione a lungo termine, e per il radar della pioggia in tempo reale la mappa meteo." },
     ],
     severe: [
       { q: "Da dove provengono gli avvisi meteo ufficiali?", a: "Gli avvisi provengono dai servizi nazionali — DWD (Germania), NWS (USA), JMA (Giappone) e MeteoAlarm in tutta Europa — con segnali derivati altrove. Ogni avviso indica la sua gravità e la finestra temporale che copre." },
-      { q: "È un servizio di allerta ufficiale?", a: "Aggrega e mostra gli avvisi ufficiali accanto a una lettura del rischio basata sui modelli per comodità, ma per le decisioni di sicurezza vitale segui sempre le indicazioni del tuo servizio meteo nazionale e delle autorità locali." },
+      { q: "È un servizio di allerta ufficiale?", a: "Aggrega e mostra gli avvisi ufficiali accanto a una lettura del rischio basata sui modelli per comodità, ma per le decisioni da cui dipende la sicurezza delle persone segui sempre le indicazioni del tuo servizio meteo nazionale e delle autorità locali." },
       { q: "Con quale frequenza si aggiorna?", a: "Si aggiorna automaticamente per il tuo luogo, recuperando gli ultimi avvisi e ricalcolando il rischio basato sui modelli dall'ultima corsa del modello." },
     ],
     travel: [
@@ -3721,7 +3721,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
     pollen: [
       { q: "Vilka pollentyper täcker prognosen?", a: "Den följer de viktigaste allergiframkallande pollen – gräs, björk, al, gråbo, ambrosia och oliv – var och en med egen halt och risknivå, eftersom människor reagerar på olika växter." },
-      { q: "Hur räknas pollenrisken fram?", a: "Halterna från den europeiska CAMS-modellen delas in i låg, måttlig, hög och mycket hög, så du får en risk du kan agera på i stället för ett rått tal som är svårt att tolka." },
+      { q: "Hur räknas pollenrisken fram?", a: "Halterna från den europeiska CAMS-modellen delas in i låg, måttlig, hög och mycket hög, så du får en risknivå du kan rätta dig efter i stället för ett rått tal som är svårt att tolka." },
       { q: "Var finns pollenprognosen?", a: "Data kommer från den europeiska CAMS-ensemblen, så täckningen är starkast i Europa; utanför det området visas prognosen inte i stället för att gissas." },
     ],
     aviation: [
@@ -3741,7 +3741,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Var kommer data ifrån?", a: "De historiska värdena tillhandahålls via Open-Meteos reanalysarkiv för din exakta plats." },
     ],
     hourly: [
-      { q: "Hur många timmar täcker timprognosen?", a: "Den täcker de kommande 48 timmarna i steg om en timme, med temperatur, känns-som, regnsannolikhet och -mängd, vind, vindbyar, lufttryck, luftfuktighet, moln, sikt och UV-index för varje timme." },
+      { q: "Hur många timmar täcker timprognosen?", a: "Den täcker de kommande 48 timmarna i steg om en timme, med verklig och upplevd temperatur, regnsannolikhet och -mängd, vind, vindbyar, lufttryck, luftfuktighet, moln, sikt och UV-index för varje timme." },
       { q: "Kan jag exportera timdata?", a: "Ja. Hela timtabellen kan exporteras som CSV, JSON, XML eller PDF, så att du kan öppna värdena i ett kalkylark, mata in dem i dina egna analyser eller skriva ut dem." },
       { q: "Hur ofta uppdateras den?", a: "Den uppdateras automatiskt från den senaste numeriska vädermodellkörningen via Open-Meteo för din exakta plats." },
     ],
@@ -3756,7 +3756,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Var kommer kartdata ifrån?", a: "Väderlagren och städernas förhållanden beräknas ur numeriska vädermodelldata via Open-Meteo; baskartan är en vanlig vektorkarta." },
     ],
     outlook: [
-      { q: "Vad visar den här vyn?", a: "Den visar en rikstäckande väderkarta som du kan växla mellan temperatur, nederbörd, moln och vind, plus en tredagarsprognos – i dag, i morgon och i övermorgon – med varje dags max, min, förhållanden och regnrisk för hela landet." },
+      { q: "Vad visar den här vyn?", a: "Den visar en rikstäckande väderkarta där du kan växla mellan temperatur, nederbörd, moln och vind, plus en tredagarsprognos – i dag, i morgon och i övermorgon – med varje dags max, min, förhållanden och regnrisk för hela landet." },
       { q: "Kan jag länka till ett visst land och en viss dag?", a: "Ja. Kartan använder delbara URL:er som /weather-map-forecast/<land> och /weather-map-forecast/<land>/tomorrow, så att vilken land-och-dag-vy som helst kan sparas eller delas." },
       { q: "Hur långt fram sträcker sig prognosen?", a: "Kartan och korten täcker de kommande tre dagarna – i dag, i morgon och i övermorgon. För en längre horisont använder du långtidsprognosen, och för regnradar i realtid väderkartan." },
     ],
@@ -3771,8 +3771,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Var kommer data ifrån?", a: "Alla förhållanden och rangordningar beräknas ur numeriska vädermodelldata via Open-Meteo och uppdateras automatiskt." },
     ],
     copilot: [
-      { q: "Vad kan jag fråga väderkopiloten?", a: "Fråga vad som helst om prognosen på vanligt språk – om du behöver paraply, bästa dagen för ett utomhusjobb, när vinden mojnar – och den svarar direkt utifrån modelldata i realtid för din plats." },
-      { q: "Bygger svaren på verkliga prognosdata?", a: "Ja. Kopiloten vilar på samma numeriska vädermodelldata (via Open-Meteo) som resten av appen, så att svaren speglar den verkliga aktuella prognosen och inte allmänna gissningar." },
+      { q: "Vad kan jag fråga vädercopiloten?", a: "Fråga vad som helst om prognosen på vanligt språk – om du behöver paraply, bästa dagen för ett utomhusjobb, när vinden mojnar – och den svarar direkt utifrån modelldata i realtid för din plats." },
+      { q: "Bygger svaren på verkliga prognosdata?", a: "Ja. Copiloten bygger på samma numeriska vädermodelldata (via Open-Meteo) som resten av appen, så att svaren speglar den verkliga aktuella prognosen och inte allmänna gissningar." },
       { q: "Ger den också rekommendationer?", a: "Vid sidan av direkta svar ger den praktiska rekommendationer för din dag – som bästa fönstret att ge sig ut – härledda ur den aktuella prognosen." },
     ],
   },
@@ -3841,7 +3841,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
   },
   sk: {
     "air-quality": [
-      { q: "Čo znamená Európsky index kvality ovzdušia?", a: "Spája hlavné znečisťujúce látky do jednej stupnice od dobrej po extrémne zlú a prevádza niekoľko koncentrácií na jedinú čitateľnú zdravotnú úroveň." },
+      { q: "Čo znamená európsky index kvality ovzdušia?", a: "Spája hlavné znečisťujúce látky do jednej stupnice od dobrej po extrémne zlú a prevádza niekoľko koncentrácií na jedinú čitateľnú zdravotnú úroveň." },
       { q: "Ktoré látky ovplyvňujú kvalitu ovzdušia najviac?", a: "Jemné častice (PM2,5), prízemný ozón a oxid dusičitý bývajú hlavnými faktormi. Pohľad ukazuje každú z nich a zvýrazňuje prevládajúcu látku, ktorá určuje celkový index." },
       { q: "Odkiaľ pochádzajú dáta o kvalite ovzdušia?", a: "Z európskeho modelu kvality ovzdušia CAMS cez Open-Meteo, ktorý poskytuje konzistentné globálne modelové odhady namiesto spoliehania sa na jedinú blízku meraciu stanicu." },
     ],
@@ -3853,12 +3853,12 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     aviation: [
       { q: "Čo znamenajú letové kategórie VFR, MVFR, IFR a LIFR?", a: "Klasifikujú letové podmienky podľa odhadovanej základne oblačnosti a dohľadnosti: VFR je jasno, MVFR hraničné, IFR vyžaduje prístroje a LIFR je najviac obmedzujúce. Panel vždy zobrazuje obmedzujúcejšiu z oboch." },
       { q: "Ako sa odhaduje základňa oblačnosti a dohľadnosť?", a: "Pochádzajú z výstupov numerických modelov počasia cez Open-Meteo: výška základne oblakov a horizontálna dohľadnosť pre vašu presnú polohu. Sú to modelové odhady na plánovanie, nie pozorovaný METAR z letiska." },
-      { q: "Nahrádza to oficiálny letecký meteorologický briefing?", a: "Nie. Je to pomôcka na plánovanie vypočítaná z predpovedných modelov. Pred letom si vždy vyžiadajte oficiálny briefing METAR, TAF a NOTAM od svojej leteckej autority." },
+      { q: "Nahrádza to oficiálny letecký meteorologický briefing?", a: "Nie. Je to pomôcka na plánovanie vypočítaná z predpovedných modelov. Pred letom si vždy vyžiadajte oficiálny briefing METAR, TAF a NOTAM od príslušných leteckých služieb." },
       { q: "Odkiaľ pochádzajú údaje a ako často sa aktualizujú?", a: "Počítajú sa z údajov numerických modelov počasia cez Open-Meteo a aktualizujú sa automaticky, pričom odrážajú najnovší dostupný beh modelu pre zvolené miesto." },
     ],
     climate: [
       { q: "Čo sú klimatické normály?", a: "Klimatické normály sú dlhodobé priemery – zvyčajne za približne 30 rokov – teploty, zrážok a ďalších premenných pre miesto. Opisujú zvyčajné podmienky každého mesiaca, na rozdiel od konkrétnej predpovede." },
-      { q: "Čím sa to líši od predpovede?", a: "Predpoveď predpovedá skutočné počasie najbližších dní; zobrazenie klímy ukazuje typické, spriemerované podmienky každého mesiaca. Zobrazenie klímy použite na plánovanie mesiace vopred a predpoveď na najbližšie dni." },
+      { q: "Čím sa to líši od predpovede?", a: "Predpoveď opisuje očakávané počasie na najbližšie dni; zobrazenie klímy ukazuje typické, spriemerované podmienky každého mesiaca. Zobrazenie klímy použite na plánovanie mesiace vopred a predpoveď na najbližšie dni." },
       { q: "Odkiaľ pochádzajú klimatické údaje?", a: "Sú odvodené z reanalyzovaných údajov (ERA5) cez Open-Meteo, ktoré spájajú desaťročia pozorovaní a modelových výstupov do súvislého dlhodobého záznamu pre ľubovoľné súradnice." },
     ],
     history: [
@@ -3872,9 +3872,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Ako často sa aktualizuje?", a: "Aktualizuje sa automaticky z najnovšieho behu numerického modelu počasia cez Open-Meteo pre vašu presnú polohu." },
     ],
     longrange: [
-      { q: "Nakoľko spoľahlivá je predpoveď na 35 dní?", a: "Prvé dni sú najspoľahlivejšie; presnosť s horizontom klesá. Preto zobrazenie ukazuje súbor s kužeľom istoty, ktorý sa rozširuje smerom k 35. dňu – vzdialený horizont berte ako trend, nie ako presnú predpoveď." },
-      { q: "Čo znamená kužeľ istoty?", a: "Zobrazuje neistotu predpovede: úzky pás znamená, že členovia súboru sa väčšinou zhodujú, široký, že sa rozchádzajú. Pás sa prirodzene rozširuje, ako sa horizont vzďaľuje." },
-      { q: "Odkiaľ pochádzajú údaje?", a: "Trend súboru sa počíta z údajov numerických modelov počasia cez Open-Meteo a aktualizuje sa automaticky pre vašu presnú polohu." },
+      { q: "Nakoľko spoľahlivá je predpoveď na 35 dní?", a: "Prvé dni sú najspoľahlivejšie; presnosť s horizontom klesá. Preto zobrazenie ukazuje ansámbel s kužeľom spoľahlivosti, ktorý sa rozširuje smerom k 35. dňu – vzdialený horizont berte ako trend, nie ako presnú predpoveď." },
+      { q: "Čo znamená kužeľ spoľahlivosti?", a: "Zobrazuje neistotu predpovede: úzky pás znamená, že členovia ansámblu sa väčšinou zhodujú, široký, že sa rozchádzajú. Pás sa prirodzene rozširuje, ako sa horizont vzďaľuje." },
+      { q: "Odkiaľ pochádzajú údaje?", a: "Trend ansámblu sa počíta z údajov numerických modelov počasia cez Open-Meteo a aktualizuje sa automaticky pre vašu presnú polohu." },
     ],
     map: [
       { q: "Aké vrstvy môže mapa počasia zobraziť?", a: "Prekrýva animovaný zrážkový radar plus vrstvy vetra, teploty a oblačnosti na interaktívnej celosvetovej základnej mape, so značkami miest pre podmienky v reálnom čase. Štýl základnej mapy a poveternostná vrstva sú nezávislé osi, ktoré môžete ľubovoľne kombinovať." },
@@ -3882,24 +3882,24 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Odkiaľ pochádzajú údaje mapy?", a: "Poveternostné vrstvy a podmienky miest sa počítajú z údajov numerických modelov počasia cez Open-Meteo; základná mapa je štandardná vektorová mapa." },
     ],
     outlook: [
-      { q: "Čo zobrazuje toto zobrazenie?", a: "Zobrazuje celoštátnu mapu počasia, ktorú môžete prepínať medzi teplotou, zrážkami, oblačnosťou a vetrom, plus trojdňovú predpoveď – dnes, zajtra a pozajtra – s maximami, minimami, podmienkami a šancou na dážď každého dňa pre celú krajinu." },
+      { q: "Čo ukazuje táto stránka?", a: "Zobrazuje celoštátnu mapu počasia, ktorú môžete prepínať medzi teplotou, zrážkami, oblačnosťou a vetrom, plus trojdňovú predpoveď – dnes, zajtra a pozajtra – s maximami, minimami, podmienkami a šancou na dážď každého dňa pre celú krajinu." },
       { q: "Môžem odkázať na konkrétnu krajinu a deň?", a: "Áno. Mapa používa zdieľateľné adresy URL ako /weather-map-forecast/<krajina> a /weather-map-forecast/<krajina>/tomorrow, takže ľubovoľný pohľad krajiny a dňa možno uložiť alebo zdieľať." },
-      { q: "Ako ďaleko siaha predpoveď?", a: "Mapa a karty pokrývajú najbližšie tri dni – dnes, zajtra a pozajtra. Pre dlhší horizont použite dlhodobú predpoveď a pre živý dažďový radar mapu počasia." },
+      { q: "Ako ďaleko siaha predpoveď?", a: "Mapa a karty pokrývajú najbližšie tri dni – dnes, zajtra a pozajtra. Pre dlhší horizont použite dlhodobú predpoveď a pre zrážkový radar v reálnom čase mapu počasia." },
     ],
     severe: [
       { q: "Odkiaľ pochádzajú oficiálne výstrahy počasia?", a: "Výstrahy pochádzajú z národných služieb – DWD (Nemecko), NWS (USA), JMA (Japonsko) a MeteoAlarm v celej Európe – s odvodenými signálmi inde. Každá výstraha zobrazuje svoju závažnosť a časové okno, ktoré pokrýva." },
-      { q: "Je to oficiálna výstražná služba?", a: "Pre pohodlie agreguje a zobrazuje oficiálne výstrahy popri modelovom odhade rizika, ale pri rozhodnutiach ohrozujúcich život sa vždy riaďte pokynmi svojej národnej meteorologickej služby a miestnych úradov." },
+      { q: "Je to oficiálna výstražná služba?", a: "Pre pohodlie agreguje a zobrazuje oficiálne výstrahy popri modelovom odhade rizika, ale pri rozhodnutiach, pri ktorých ide o život, sa vždy riaďte pokynmi svojej národnej meteorologickej služby a miestnych úradov." },
       { q: "Ako často sa aktualizuje?", a: "Aktualizuje sa automaticky pre vaše miesto, načítava najnovšie výstrahy a prepočítava modelové riziko z najnovšieho behu modelu." },
     ],
     travel: [
       { q: "Ako cestovné zobrazenie rozhoduje, kde je najlepšie počasie?", a: "Zoraďuje mestá, pláže a lyžiarske strediská podľa podmienok v reálnom čase – teplo, slnko, dážď a vietor – pomocou rovnakých numerických modelov počasia ako predpoveď, takže rebríček odráža aktuálnu situáciu, nie priemery." },
-      { q: "Môžem porovnať ciele?", a: "Áno. Kandidátske ciele môžete postaviť vedľa seba podľa kritérií dôležitých pre cestu a vidieť blízke miesta zoradené podľa toho, aké príjemné sú práve teraz." },
+      { q: "Môžem porovnať ciele?", a: "Áno. Zvažované ciele môžete postaviť vedľa seba podľa kritérií dôležitých pre cestu a vidieť blízke miesta zoradené podľa toho, aké príjemné sú práve teraz." },
       { q: "Odkiaľ pochádzajú údaje?", a: "Všetky podmienky a rebríčky sa počítajú z údajov numerických modelov počasia cez Open-Meteo a aktualizujú sa automaticky." },
     ],
     copilot: [
-      { q: "Na čo sa môžem spýtať poveternostného kopilota?", a: "Spýtajte sa na čokoľvek o predpovedi bežným jazykom – či potrebujete dáždnik, najlepší deň na prácu vonku, kedy vietor zoslabne – a odpovie priamo z údajov modelu v reálnom čase pre vaše miesto." },
+      { q: "Na čo sa môžem spýtať kopilota počasia?", a: "Spýtajte sa na čokoľvek o predpovedi bežným jazykom – či potrebujete dáždnik, najlepší deň na prácu vonku, kedy vietor zoslabne – a odpovie priamo z údajov modelu v reálnom čase pre vaše miesto." },
       { q: "Sú odpovede založené na skutočných predpovedných údajoch?", a: "Áno. Kopilot sa opiera o rovnaké údaje numerických modelov počasia (cez Open-Meteo) ako zvyšok aplikácie, takže odpovede odrážajú skutočnú aktuálnu predpoveď, nie všeobecné dohady." },
-      { q: "Dáva aj odporúčania?", a: "Popri priamych odpovediach ponúka praktické odporúčania na váš deň – napríklad najlepšie okno na to, aby ste vyrazili – odvodené z aktuálnej predpovede." },
+      { q: "Dáva aj odporúčania?", a: "Popri priamych odpovediach ponúka praktické odporúčania na váš deň – napríklad najvhodnejší čas na odchod – odvodené z aktuálnej predpovede." },
     ],
   },
   cs: {
@@ -3998,8 +3998,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Hvor ofte opdateres den?", a: "Den opdateres automatisk fra den nyeste numeriske vejrmodelkørsel via Open-Meteo for din nøjagtige placering." },
     ],
     longrange: [
-      { q: "Hvor pålidelig er en 35-dages prognose?", a: "De første dage er mest pålidelige; nøjagtigheden aftager med horisonten. Derfor viser visningen et ensemble med en tillidskegle, der udvides mod dag 35 – behandl den fjerne horisont som en tendens, ikke en præcis forudsigelse." },
-      { q: "Hvad betyder tillidskeglen?", a: "Den visualiserer prognosens usikkerhed: et smalt bånd betyder, at ensemblemedlemmerne stort set er enige, et bredt at de spreder sig. Båndet udvides naturligt, jo længere horisonten når." },
+      { q: "Hvor pålidelig er en 35-dages prognose?", a: "De første dage er mest pålidelige; nøjagtigheden aftager med horisonten. Derfor viser visningen et ensemble med en konfidenskegle, der udvides mod dag 35 – behandl den fjerne horisont som en tendens, ikke en præcis forudsigelse." },
+      { q: "Hvad betyder konfidenskeglen?", a: "Den visualiserer prognosens usikkerhed: et smalt bånd betyder, at ensemblemedlemmerne stort set er enige, et bredt, at de spreder sig. Båndet udvides naturligt, jo længere horisonten når." },
       { q: "Hvor kommer data fra?", a: "Ensembletendensen beregnes ud fra numeriske vejrmodeldata via Open-Meteo og opdateres automatisk for din nøjagtige placering." },
     ],
     map: [
@@ -4008,9 +4008,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Hvor kommer kortdata fra?", a: "Vejrlagene og byernes forhold beregnes ud fra numeriske vejrmodeldata via Open-Meteo; basiskortet er et almindeligt vektorkort." },
     ],
     outlook: [
-      { q: "Hvad viser denne visning?", a: "Den viser et landsdækkende vejrkort, du kan skifte mellem temperatur, nedbør, skyer og vind, plus en tredages prognose – i dag, i morgen og i overmorgen – med hver dags maksimum, minimum, forhold og regnchance for hele landet." },
+      { q: "Hvad viser denne visning?", a: "Den viser et landsdækkende vejrkort, du kan skifte mellem temperatur, nedbør, skyer og vind, plus en tredages prognose – i dag, i morgen og i overmorgen – med hver dags maksimum, minimum, forhold og regnrisiko for hele landet." },
       { q: "Kan jeg linke til et bestemt land og en bestemt dag?", a: "Ja. Kortet bruger delbare URL'er som /weather-map-forecast/<land> og /weather-map-forecast/<land>/tomorrow, så enhver land-og-dag-visning kan gemmes eller deles." },
-      { q: "Hvor langt frem går prognosen?", a: "Kortet og felterne dækker de kommende tre dage – i dag, i morgen og i overmorgen. For en længere horisont skal du bruge langtidsprognosen, og for live regnradar vejrkortet." },
+      { q: "Hvor langt frem går prognosen?", a: "Kortet og felterne dækker de kommende tre dage – i dag, i morgen og i overmorgen. For en længere horisont skal du bruge langtidsprognosen, og for live-regnradar vejrkortet." },
     ],
     severe: [
       { q: "Hvor kommer de officielle vejrvarsler fra?", a: "Varslerne kommer fra nationale tjenester – DWD (Tyskland), NWS (USA), JMA (Japan) og MeteoAlarm i hele Europa – med afledte signaler andre steder. Hvert varsel viser sin alvorlighed og det tidsvindue, det dækker." },
@@ -4162,7 +4162,7 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     ],
     pollen: [
       { q: "Mely pollentípusokat fedi le az előrejelzés?", a: "A fő allergén polleneket követi – fűfélék, nyír, éger, üröm, parlagfű és olajfa –, mindegyiket saját koncentrációval és kockázati szinttel, mert mindenki más növényre reagál." },
-      { q: "Hogyan számítják a pollen kockázati szintjét?", a: "Az európai CAMS-modell pollenkoncentrációit alacsony, mérsékelt, magas és nagyon magas kategóriákba sorolják, így használható kockázatot kap a nehezen értelmezhető nyers szám helyett." },
+      { q: "Hogyan számítják a pollen kockázati szintjét?", a: "Az európai CAMS-modell pollenkoncentrációit alacsony, mérsékelt, magas és nagyon magas kategóriákba sorolják, így használható kockázati szintet kapsz a nehezen értelmezhető nyers szám helyett." },
       { q: "Hol érhető el a pollenelőrejelzés?", a: "Az adatok az európai CAMS-együttesből származnak, ezért a lefedettség Európában a legerősebb; azon kívül az előrejelzés inkább nem jelenik meg, mintsem hogy találgatnánk." },
     ],
     aviation: [
@@ -4187,9 +4187,9 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Milyen gyakran frissül?", a: "Automatikusan frissül a legfrissebb numerikus időjárási modellfutásból az Open-Meteón keresztül a pontos helyedhez." },
     ],
     longrange: [
-      { q: "Mennyire megbízható egy 35 napos előrejelzés?", a: "Az első napok a legmegbízhatóbbak; a pontosság a horizonttal csökken. Ezért a nézet egy sokaságot mutat megbízhatósági kúppal, amely a 35. nap felé szélesedik – a távoli horizontot trendként kezeld, ne pontos előrejelzésként." },
-      { q: "Mit jelent a megbízhatósági kúp?", a: "Az előrejelzés bizonytalanságát jeleníti meg: egy keskeny sáv azt jelenti, hogy a sokaság tagjai nagyrészt egyetértenek, egy széles, hogy szétválnak. A sáv természetesen szélesedik, ahogy a horizont távolodik." },
-      { q: "Honnan származnak az adatok?", a: "A sokaság trendje a numerikus időjárási modellek adataiból számítódik az Open-Meteón keresztül, és automatikusan frissül a pontos helyedhez." },
+      { q: "Mennyire megbízható egy 35 napos előrejelzés?", a: "Az első napok a legmegbízhatóbbak; a pontosság a horizonttal csökken. Ezért a nézet egy ensemble-t mutat megbízhatósági kúppal, amely a 35. nap felé szélesedik – a távoli horizontot trendként kezeld, ne pontos előrejelzésként." },
+      { q: "Mit jelent a megbízhatósági kúp?", a: "Az előrejelzés bizonytalanságát jeleníti meg: egy keskeny sáv azt jelenti, hogy az ensemble tagjai nagyrészt egyetértenek, egy széles, hogy szétválnak. A sáv természetesen szélesedik, ahogy a horizont távolodik." },
+      { q: "Honnan származnak az adatok?", a: "Az ensemble trendje a numerikus időjárási modellek adataiból számítódik az Open-Meteón keresztül, és automatikusan frissül a pontos helyedhez." },
     ],
     map: [
       { q: "Milyen rétegeket tud megjeleníteni az időjárási térkép?", a: "Egy animált csapadékradart, valamint szél-, hőmérséklet- és felhőrétegeket helyez egy interaktív, világméretű alaptérképre, városjelölőkkel a valós idejű viszonyokhoz. Az alaptérkép stílusa és az időjárási réteg független tengelyek, amelyeket szabadon kombinálhatsz." },
@@ -4199,11 +4199,11 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
     outlook: [
       { q: "Mit mutat ez a nézet?", a: "Országos léptékű időjárási térképet mutat, amelyen válthatsz a hőmérséklet, a csapadék, a felhőzet és a szél között, valamint egy háromnapos előrejelzést – ma, holnap és holnapután –, minden nap maximumaival, minimumaival, viszonyaival és esőesélyével az egész országra." },
       { q: "Létrehozhatok linket egy adott országhoz és naphoz?", a: "Igen. A térkép megosztható URL-eket használ, mint a /weather-map-forecast/<ország> és a /weather-map-forecast/<ország>/tomorrow, így bármely ország-és-nap nézet menthető vagy megosztható." },
-      { q: "Meddig tart előre az előrejelzés?", a: "A térkép és a kártyák a következő három napot fedik le – ma, holnap és holnapután. Hosszabb időtávhoz használd a hosszú távú előrejelzést, élő esőradarhoz pedig az időjárási térképet." },
+      { q: "Hány napra szól az előrejelzés?", a: "A térkép és a kártyák a következő három napot fedik le – ma, holnap és holnapután. Hosszabb időtávhoz használd a hosszú távú előrejelzést, élő esőradarhoz pedig az időjárási térképet." },
     ],
     severe: [
       { q: "Honnan származnak a hivatalos időjárási figyelmeztetések?", a: "A figyelmeztetések nemzeti szolgálatoktól származnak – DWD (Németország), NWS (USA), JMA (Japán) és MeteoAlarm Európa-szerte –, máshol származtatott jelzésekkel. Minden figyelmeztetés mutatja a súlyosságát és az általa lefedett időablakot." },
-      { q: "Ez egy hivatalos figyelmeztető szolgálat?", a: "A kényelem kedvéért összegyűjti és megjeleníti a hivatalos figyelmeztetéseket egy modellalapú kockázatolvasat mellett, de életbe vágó döntéseknél mindig kövesd a nemzeti meteorológiai szolgálatod és a helyi hatóságok útmutatását." },
+      { q: "Ez egy hivatalos figyelmeztető szolgálat?", a: "A kényelem kedvéért összegyűjti és megjeleníti a hivatalos figyelmeztetéseket egy modellalapú kockázatbecslés mellett, de életbe vágó döntéseknél mindig kövesd a nemzeti meteorológiai szolgálatod és a helyi hatóságok útmutatását." },
       { q: "Milyen gyakran frissül?", a: "Automatikusan frissül a helyedhez, lekéri a legfrissebb figyelmeztetéseket, és újraszámítja a modellalapú kockázatot a legfrissebb modellfutásból." },
     ],
     travel: [
@@ -4212,8 +4212,8 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Honnan származnak az adatok?", a: "Minden viszonyt és rangsort a numerikus időjárási modellek adataiból számítunk az Open-Meteón keresztül, és automatikusan frissülnek." },
     ],
     copilot: [
-      { q: "Mit kérdezhetek az időjárási másodpilótától?", a: "Kérdezz bármit az előrejelzésről hétköznapi nyelven – kell-e esernyő, melyik a legjobb nap egy kültéri munkához, mikor csillapodik a szél –, és közvetlenül válaszol valós idejű modelladatokból a helyedhez." },
-      { q: "Valódi előrejelzési adatokon alapulnak a válaszok?", a: "Igen. A másodpilóta ugyanazokra a numerikus időjárási modelladatokra (az Open-Meteón keresztül) támaszkodik, mint az alkalmazás többi része, így a válaszok a valódi jelenlegi előrejelzést tükrözik, nem általános találgatásokat." },
+      { q: "Mit kérdezhetek az MI-alapú időjárás-kopilottól?", a: "Kérdezz bármit az előrejelzésről hétköznapi nyelven – kell-e esernyő, melyik a legjobb nap egy kültéri munkához, mikor csillapodik a szél –, és közvetlenül válaszol valós idejű modelladatokból a helyedhez." },
+      { q: "Valódi előrejelzési adatokon alapulnak a válaszok?", a: "Igen. A kopilot ugyanazokra a numerikus időjárási modelladatokra (az Open-Meteón keresztül) támaszkodik, mint az alkalmazás többi része, így a válaszok a valódi jelenlegi előrejelzést tükrözik, nem általános találgatásokat." },
       { q: "Ad ajánlásokat is?", a: "A közvetlen válaszok mellett gyakorlati ajánlásokat kínál a napodhoz – például a legjobb időablakot az indulásra –, a jelenlegi előrejelzésből levezetve." },
     ],
   },
@@ -4292,15 +4292,15 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Gdje je peludna prognoza dostupna?", a: "Podaci dolaze iz europskog ansambla CAMS, pa je pokrivenost najjača u Europi; izvan tog područja prognoza se radije ne prikazuje nego da se nagađa." },
     ],
     aviation: [
-      { q: "Što znače kategorije leta VFR, MVFR, IFR i LIFR?", a: "Klasificiraju uvjete leta prema procijenjenoj bazi oblaka i vidljivosti: VFR je vedro, MVFR granično, IFR zahtijeva instrumente, a LIFR je najograničavajući. Ploča uvijek prikazuje ograničavajuću od dvije." },
-      { q: "Kako se procjenjuju baza oblaka i vidljivost?", a: "Dolaze iz izlaza numeričkih vremenskih modela putem Open-Meteo: visina baze oblaka i horizontalna vidljivost za vašu točnu lokaciju. To su procjene modela za planiranje, a ne opaženi METAR sa zračne luke." },
+      { q: "Što znače kategorije leta VFR, MVFR, IFR i LIFR?", a: "Klasificiraju uvjete leta prema procijenjenoj bazi oblaka i vidljivosti: VFR je vedro, MVFR granično, IFR zahtijeva instrumente, a LIFR je najograničavajući. Ploča uvijek prikazuje nepovoljniju od tih dviju vrijednosti." },
+      { q: "Kako se procjenjuju baza oblaka i vidljivost?", a: "Dobivaju se iz rezultata numeričkih vremenskih modela putem Open-Meteo: visina baze oblaka i horizontalna vidljivost za vašu točnu lokaciju. To su procjene modela za planiranje, a ne opaženi METAR sa zračne luke." },
       { q: "Zamjenjuje li ovo službeni zrakoplovni meteorološki briefing?", a: "Ne. To je pomoć pri planiranju izračunata iz prognostičkih modela. Prije leta uvijek nabavite službeni METAR, TAF i NOTAM briefing od svoje zrakoplovne vlasti." },
       { q: "Odakle dolaze podaci i koliko se često ažuriraju?", a: "Izračunavaju se iz podataka numeričkih vremenskih modela putem Open-Meteo i ažuriraju se automatski, odražavajući najnovije dostupno izvođenje modela za odabrano mjesto." },
     ],
     climate: [
       { q: "Što su klimatske norme?", a: "Klimatske norme dugoročni su prosjeci – obično oko 30 godina – temperature, oborina i drugih varijabli za mjesto. Opisuju uobičajene uvjete svakog mjeseca, za razliku od konkretne prognoze." },
       { q: "Po čemu se to razlikuje od prognoze?", a: "Prognoza predviđa stvarno vrijeme idućih dana; prikaz klime pokazuje tipične, prosječne uvjete svakog mjeseca. Prikaz klime koristite za planiranje mjesecima unaprijed, a prognozu za iduće dane." },
-      { q: "Odakle dolaze klimatski podaci?", a: "Izvode se iz podataka reanalize (ERA5) putem Open-Meteo, koji spajaju desetljeća promatranja i izlaza modela u dosljedan dugoročni zapis za bilo koje koordinate." },
+      { q: "Odakle dolaze klimatski podaci?", a: "Izvode se iz podataka reanalize (ERA5) putem Open-Meteo, koji spajaju desetljeća promatranja i rezultata modela u dosljedan dugoročni zapis za bilo koje koordinate." },
     ],
     history: [
       { q: "Koliko unatrag seže povijest vremena?", a: "Ovaj se prikaz usredotočuje na posljednje tjedne dnevnog vremena za vaše mjesto, ističući najtoplije, najhladnije i najkišovitije dane tog razdoblja, da vidite kako je protekla nedavna faza." },
@@ -4323,24 +4323,24 @@ export const VIEW_FAQ_L10N: Record<string, Record<string, ViewFaqItem[]>> = {
       { q: "Odakle dolaze podaci karte?", a: "Slojevi vremena i uvjeti gradova izračunavaju se iz podataka numeričkih vremenskih modela putem Open-Meteo; osnovna karta standardna je vektorska karta." },
     ],
     outlook: [
-      { q: "Što prikazuje ovaj prikaz?", a: "Prikazuje kartu vremena na razini zemlje koju možete prebacivati između temperature, oborine, naoblake i vjetra, uz trodnevnu prognozu – danas, sutra i prekosutra – s maksimumima, minimumima, uvjetima i šansom za kišu svakog dana za cijelu zemlju." },
-      { q: "Mogu li povezati na određenu zemlju i dan?", a: "Da. Karta koristi URL-ove za dijeljenje poput /weather-map-forecast/<zemlja> i /weather-map-forecast/<zemlja>/tomorrow, pa se svaki prikaz zemlje i dana može spremiti ili podijeliti." },
+      { q: "Što prikazuje ovaj prikaz?", a: "Prikazuje kartu vremena na razini zemlje koju možete prebacivati između temperature, oborine, naoblake i vjetra, uz trodnevnu prognozu – danas, sutra i prekosutra – s maksimumima, minimumima, uvjetima i vjerojatnošću kiše svakog dana za cijelu zemlju." },
+      { q: "Mogu li postaviti poveznicu na određenu zemlju i dan?", a: "Da. Karta koristi URL-ove za dijeljenje poput /weather-map-forecast/<zemlja> i /weather-map-forecast/<zemlja>/tomorrow, pa se svaki prikaz zemlje i dana može spremiti ili podijeliti." },
       { q: "Koliko daleko seže prognoza?", a: "Karta i pločice pokrivaju sljedeća tri dana – danas, sutra i prekosutra. Za dulji horizont upotrijebite dugoročnu prognozu, a za radar kiše uživo kartu vremena." },
     ],
     severe: [
-      { q: "Odakle dolaze službena vremenska upozorenja?", a: "Upozorenja dolaze od nacionalnih službi – DWD (Njemačka), NWS (SAD), JMA (Japan) i MeteoAlarm diljem Europe – s izvedenim signalima drugdje. Svako upozorenje prikazuje svoju ozbiljnost i vremenski prozor koji pokriva." },
-      { q: "Je li ovo službena služba za upozorenja?", a: "Radi praktičnosti objedinjuje i prikazuje službena upozorenja uz procjenu rizika utemeljenu na modelima, ali za odluke o životnoj sigurnosti uvijek slijedite upute svoje nacionalne meteorološke službe i lokalnih vlasti." },
+      { q: "Odakle dolaze službena vremenska upozorenja?", a: "Upozorenja dolaze od nacionalnih službi – DWD (Njemačka), NWS (SAD), JMA (Japan) i MeteoAlarm diljem Europe – s izvedenim signalima drugdje. Svako upozorenje prikazuje svoju ozbiljnost i razdoblje valjanosti." },
+      { q: "Je li ovo službeni sustav upozorenja?", a: "Radi praktičnosti objedinjuje i prikazuje službena upozorenja uz procjenu rizika utemeljenu na modelima, ali za odluke o životnoj sigurnosti uvijek slijedite upute svoje nacionalne meteorološke službe i lokalnih vlasti." },
       { q: "Koliko se često ažurira?", a: "Ažurira se automatski za vaše mjesto, dohvaća najnovija upozorenja i ponovno izračunava rizik utemeljen na modelima iz najnovijeg izvođenja modela." },
     ],
     travel: [
       { q: "Kako prikaz putovanja odlučuje gdje je vrijeme najbolje?", a: "Rangira gradove, plaže i skijališta prema uvjetima u stvarnom vremenu – toplina, sunce, kiša i vjetar – koristeći iste numeričke vremenske modele kao i prognoza, pa poredak odražava trenutačno stanje, a ne prosjeke." },
-      { q: "Mogu li usporediti odredišta?", a: "Da. Kandidatska odredišta možete postaviti jedno uz drugo prema kriterijima važnima za putovanje i vidjeti obližnja mjesta rangirana prema tome koliko su ugodna upravo sada." },
+      { q: "Mogu li usporediti odredišta?", a: "Da. Odabrana odredišta možete usporediti jedno uz drugo prema kriterijima važnima za putovanje i vidjeti obližnja mjesta rangirana prema tome koliko su ugodna upravo sada." },
       { q: "Odakle dolaze podaci?", a: "Svi uvjeti i poreci izračunavaju se iz podataka numeričkih vremenskih modela putem Open-Meteo i ažuriraju se automatski." },
     ],
     copilot: [
       { q: "Što mogu pitati vremenskog kopilota?", a: "Pitajte bilo što o prognozi običnim jezikom – trebate li kišobran, najbolji dan za posao vani, kada vjetar slabi – i odgovara izravno iz podataka modela u stvarnom vremenu za vaše mjesto." },
       { q: "Temelje li se odgovori na stvarnim prognostičkim podacima?", a: "Da. Kopilot se oslanja na iste podatke numeričkih vremenskih modela (putem Open-Meteo) kao i ostatak aplikacije, pa odgovori odražavaju stvarnu trenutačnu prognozu, a ne opća nagađanja." },
-      { q: "Daje li i preporuke?", a: "Uz izravne odgovore nudi praktične preporuke za vaš dan – poput najboljeg prozora za izlazak – izvedene iz trenutne prognoze." },
+      { q: "Daje li i preporuke?", a: "Uz izravne odgovore nudi praktične preporuke za vaš dan – poput najboljeg trenutka za izlazak – izvedene iz trenutačne prognoze." },
     ],
   },
   sl: {

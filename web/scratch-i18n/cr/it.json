@@ -1,7 +1,7 @@
 {
   "crumb": "Rischio climatico",
   "hubTitle": "Profili di rischio climatico al 2050",
-  "hubLead": "Un profilo climatico previsionale per qualsiasi città del mondo: come si prevede che caldo, notti tropicali, siccità, piogge intense, gelo, fabbisogno di raffrescamento e riscaldamento, stagione vegetativa e umidità del suolo si modifichino entro la metà del secolo — a partire da modelli climatici CMIP6 regionalizzati. Scelga una città per vederne il profilo di rischio.",
+  "hubLead": "Un profilo climatico previsionale per qualsiasi città del mondo: come si prevede che caldo, notti tropicali, siccità, piogge intense, gelo, fabbisogno di raffrescamento e riscaldamento, stagione vegetativa e umidità del suolo si modifichino entro la metà del secolo — a partire da modelli climatici CMIP6 regionalizzati. Scegli una città per vederne il profilo di rischio.",
   "hubCities": "Città principali",
   "hubMetaTitle": "Profili di rischio climatico — come cambia il clima di ogni città al 2050",
   "hubMetaDesc": "Rischio da cambiamento climatico città per città: caldo, notti tropicali, siccità, piogge intense, fabbisogno di raffrescamento e riscaldamento, stagione vegetativa e umidità del suolo previsti al 2050, da modelli climatici CMIP6 regionalizzati.",
@@ -87,7 +87,7 @@
     }
   },
   "assessTitle": "Cosa significa per {city}",
-  "assessBody": "Entro la metà del secolo, le pressioni proiettate più forti per {city} sono {hazards}.{easing}",
+  "assessBody": "Entro la metà del secolo, le pressioni più forti previste per {city} sono {hazards}.{easing}",
   "assessEasing": " Alcune pressioni si attenuano nello stesso periodo: {easing}.",
   "trend": {
     "very-strong-increase": {
@@ -133,14 +133,14 @@
   "fromLabel": "da {v}",
   "agreeLabel": "{n} modelli su {m} concordano sulla direzione",
   "howTitle": "Come vengono calcolati questi valori",
-  "howBody": "Per {city} vengono estratte due finestre di 30 anni dai modelli climatici CMIP6 regionalizzati di Open-Meteo ({models}), con una risoluzione di circa 20 km: un periodo di riferimento {b1}–{b2} e una proiezione {f1}–{f2}. Ogni indicatore viene calcolato per ciascun anno e mediato sulla propria finestra{consensus} — i conteggi dei giorni soglia seguono le definizioni standard ETCCDI (un «giorno caldo» è un massimo giornaliero di 30 °C o più, una «notte tropicale» un minimo giornaliero di 20 °C o più), mentre il fabbisogno di raffrescamento e riscaldamento usa i gradi giorno rispetto a una base di 18 °C. Una proiezione climatica è uno scenario plausibile, non una previsione: consideri come segnale la direzione e l'intensità relativa di ciascuno scostamento, non il valore esatto.",
+  "howBody": "Per {city} vengono estratti due periodi di 30 anni dai modelli climatici CMIP6 regionalizzati di Open-Meteo ({models}), con una risoluzione di circa 20 km: un periodo di riferimento {b1}–{b2} e una proiezione {f1}–{f2}. Ogni indicatore viene calcolato per ciascun anno e mediato sul rispettivo periodo{consensus} — i conteggi dei giorni soglia seguono le definizioni standard ETCCDI (un «giorno caldo» è un massimo giornaliero di 30 °C o più, una «notte tropicale» un minimo giornaliero di 20 °C o più), mentre il fabbisogno di raffrescamento e riscaldamento usa i gradi giorno rispetto a una base di 18 °C. Una proiezione climatica è uno scenario plausibile, non una previsione: considera come segnale la direzione e l'intensità relativa di ciascuno scostamento, non il valore esatto.",
   "howConsensus": ", poi mediato tra i modelli per ottenere un consenso",
   "moreTitle": "Altro per {city}",
   "linkForecast": "Previsioni meteo",
   "linkClimate": "Medie climatiche",
   "linkBestTime": "Periodo migliore per visitare",
   "footer": "Indicatori del cambiamento climatico da modelli CMIP6 regionalizzati · Dati: API climatica Open-Meteo.",
-  "fallbackLead": "La proiezione climatica al 2050 per {city} è in preparazione — nel frattempo, esplori le previsioni in tempo reale e le medie climatiche di lungo periodo.",
+  "fallbackLead": "La proiezione climatica al 2050 per {city} è in preparazione — nel frattempo, esplora le previsioni in tempo reale e le medie climatiche di lungo periodo.",
   "modelSingle": "il modello climatico {model}",
   "modelMulti": "un consenso CMIP6 di {n} modelli",
   "faqWarmQ": "Quanto si riscalderà {city} entro il 2050?",
@@ -152,5 +152,5 @@
   "faqCoolQ": "Come cambia il fabbisogno di energia per il raffrescamento a {city}?",
   "faqCoolA": "I gradi giorno di raffrescamento (un indicatore del fabbisogno di climatizzazione) passano da circa {base} a {fut} — {word} — mentre il fabbisogno di riscaldamento diminuisce.",
   "faqSrcQ": "Da dove provengono questi dati sul rischio climatico?",
-  "faqSrcA": "Confronta due finestre di 30 anni dall'API climatica CMIP6 regionalizzata di Open-Meteo ({model}, risoluzione ~20 km): un periodo di riferimento {b1}–{b2} e una proiezione {f1}–{f2}. Gli indicatori seguono le definizioni standard ETCCDI dei giorni soglia e WMO dei gradi giorno."
+  "faqSrcA": "Confronta due periodi di 30 anni dall'API climatica CMIP6 regionalizzata di Open-Meteo ({model}, risoluzione ~20 km): un periodo di riferimento {b1}–{b2} e una proiezione {f1}–{f2}. Gli indicatori seguono le definizioni standard ETCCDI dei giorni soglia e WMO dei gradi giorno."
 }

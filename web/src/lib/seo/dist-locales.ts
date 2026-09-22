@@ -166,7 +166,7 @@ export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "dist.hourly.heading": `Óránkénti előrejelzés városok szerint`,
     "dist.hourly.intro": `Ugrás közvetlenül egy nagyváros óráról órára szóló előrejelzéséhez.`,
     "dist.travel.heading": `Legjobb utazási időszak – népszerű úti célok`,
-    "dist.travel.intro": `Fedezze fel, mely hónapokban érdemes felkeresni ezeket a népszerű úti célokat.`,
+    "dist.travel.intro": `Fedezd fel, mely hónapokban érdemes felkeresni ezeket a népszerű úti célokat.`,
     "dist.region.europe": `Európa`,
     "dist.region.northAmerica": `Észak-Amerika`,
     "dist.region.southAmerica": `Dél-Amerika`,

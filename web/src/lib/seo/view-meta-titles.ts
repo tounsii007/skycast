@@ -48,9 +48,9 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
   it: {
     hourly: "Meteo ora per ora — le prossime 48 ore",
     copilot: "Copilota meteo IA — fai le tue domande sul meteo",
-    pro: "Previsioni pro — solare, agricoltura e marina",
+    pro: "Previsioni pro — solare, agricoltura e mare",
     severe: "Maltempo e allerte — avvisi temporali live",
-    flight: "Meteo aeronautica — METAR, TAF e categoria",
+    flight: "Meteo aeronautica — METAR, TAF, categoria di volo",
   },
   ar: {
     hourly: "الطقس ساعة بساعة — الـ48 ساعة القادمة",
@@ -83,7 +83,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
   da: {
     hourly: "Vejr time for time – de næste 48 timer",
     copilot: "AI-vejrcopilot – stil dine vejrspørgsmål",
-    pro: "Proffprognoser – sol, landbrug og marine",
+    pro: "Professionelle prognoser – sol, landbrug og hav",
     severe: "Uvejr og varsler – stormalarmer i realtid",
     flight: "Flyvejr – METAR, TAF og flyvekategori",
   },
@@ -116,11 +116,11 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flight: "Lentosää – METAR, TAF ja lentoluokitus",
   },
   hr: {
-    hourly: "Vrijeme po satima – sljedeća 48 sata uživo",
-    copilot: "Vremenski kopilot s UI – pitajte o vremenu",
+    hourly: "Vrijeme po satima – sljedećih 48 sati uživo",
+    copilot: "AI vremenski kopilot – pitajte o vremenu",
     pro: "Profesionalne prognoze – sunce, polje i more",
-    severe: "Olujno vrijeme – upozorenja na oluju uživo",
-    flight: "Zrakoplovno vrijeme – METAR, TAF i kategorija",
+    severe: "Nevrijeme – upozorenja na oluje uživo",
+    flight: "Zrakoplovno vrijeme – METAR, TAF, kategorija leta",
   },
   hu: {
     hourly: "Óránkénti időjárás – a következő 48 óra",

@@ -13,12 +13,12 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.explainBody": "Neerslag wordt gemeten in millimeters – de hoogte die het water op een vlakke ondergrond zou bereiken – en een korte bui van 10 mm of meer kan de riolering snel overbelasten en straten in beken veranderen. Deze ranglijst leest de nowcast op korte termijn en vangt zo de bui van nu op, niet een dagtotaal. Bij hevige regen kun je beter extra reistijd inplannen, doorwaadbare plaatsen en tunnels mijden en uit de buurt blijven van snel stijgende beken.",
   },
   sv: {
-    "news.rain.metaTitle": "Skyfall i Europa – live-tracker",
+    "news.rain.metaTitle": "Skyfall i Europa – livebevakning",
     "news.rain.metaDesc": "Kraftigt regn i Europa i fokus: var det öser ner som mest just nu, live och uppdaterat varje timme.",
     "news.rain.label": "Skyfall i Europa",
     "news.rain.lead": "Det kraftigaste regnet i Europa just nu faller i {city}, med {value} mm i nowcast-fönstret. Här är live-regnrankingen över {count} europeiska städer, uppdaterad varje timme.",
     "news.rain.explainTitle": "Hur kraftigt regn mäts",
-    "news.rain.explainBody": "Nederbörd mäts i millimeter – den nivå vattnet skulle nå på plan mark – och ett kort skyfall på 10 mm eller mer kan snabbt överbelasta dagvattnet och förvandla gator till bäckar. Den här rankingen läser den kortsiktiga nowcasten och fångar därmed regnet just nu, inte en dygnssumma. Vid intensivt regn bör du planera in extra restid, undvika vadställen och underfarter samt hålla dig borta från snabbt stigande bäckar.",
+    "news.rain.explainBody": "Nederbörd mäts i millimeter – den nivå vattnet skulle nå på plan mark – och ett kort skyfall på 10 mm eller mer kan snabbt överbelasta dagvattensystemet och förvandla gator till bäckar. Den här rankingen läser den kortsiktiga nowcasten och fångar därmed regnet just nu, inte en dygnssumma. Vid intensivt regn bör du planera in extra restid, undvika vadställen och underfarter samt hålla dig borta från snabbt stigande bäckar.",
   },
   da: {
     "news.rain.metaTitle": "Skybrud i Europa – live-tracker",
@@ -128,9 +128,9 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.metaTitle": "Prívalový dážď v Európe – sledovanie naživo",
     "news.rain.metaDesc": "Prívalový dážď v Európe pod drobnohľadom: kde práve najviac leje, naživo a s aktualizáciou každú hodinu.",
     "news.rain.label": "Prívalový dážď v Európe",
-    "news.rain.lead": "Najsilnejší dážď v Európe práve teraz padá v meste {city} – {value} mm v okne nowcastu. Tu je živý rebríček zrážok naprieč {count} európskymi mestami, aktualizovaný každú hodinu.",
+    "news.rain.lead": "Najsilnejší dážď v Európe práve teraz padá v meste {city} – {value} mm v okne nowcastu. Tu je aktuálny rebríček zrážok pre {count} európskych miest, aktualizovaný každú hodinu.",
     "news.rain.explainTitle": "Ako sa meria prívalový dážď",
-    "news.rain.explainBody": "Zrážky sa merajú v milimetroch – ide o výšku, ktorú by voda dosiahla na rovnej ploche – a krátky príval 10 mm a viac dokáže rýchlo zahltiť kanalizáciu a premeniť cesty na potoky. Tento rebríček číta krátkodobý nowcast, takže zachytáva lejak, ktorý sa deje teraz, nie denný úhrn. Pri výdatnom daždi počítajte s dlhšou cestou, vyhýbajte sa brodom a podjazdom a držte sa ďalej od rýchlo stúpajúcich tokov.",
+    "news.rain.explainBody": "Zrážky sa merajú v milimetroch – ide o výšku, ktorú by voda dosiahla na rovnej ploche – a krátky príval 10 mm a viac dokáže rýchlo zahltiť kanalizáciu a premeniť cesty na potoky. Tento rebríček vychádza z krátkodobého nowcastu, takže zachytáva lejak, ktorý práve prebieha, nie denný úhrn. Pri výdatnom daždi počítajte s dlhšou cestou, vyhýbajte sa brodom a podjazdom a držte sa ďalej od rýchlo stúpajúcich tokov.",
   },
   hr: {
     "news.rain.metaTitle": "Obilna kiša u Europi – praćenje uživo",
@@ -138,7 +138,7 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.label": "Obilna kiša u Europi",
     "news.rain.lead": "Najjača kiša u Europi trenutačno pada u gradu {city} – {value} mm u razdoblju kratkoročne prognoze. Ovo je ljestvica oborina uživo za {count} europskih gradova, osvježena svaki sat.",
     "news.rain.explainTitle": "Kako se mjeri obilna kiša",
-    "news.rain.explainBody": "Oborine se mjere u milimetrima – to je visina koju bi voda dosegnula na ravnom tlu – a kratak pljusak od 10 mm ili više može brzo preopteretiti odvodnju i pretvoriti ceste u potoke. Ova ljestvica čita kratkoročnu prognozu pa bilježi pljusak koji se događa sada, a ne dnevni zbroj. Kad kiša jako pada, predvidite više vremena za put, izbjegavajte gazove i podvožnjake te se držite podalje od brzo nadolazećih potoka.",
+    "news.rain.explainBody": "Oborine se mjere u milimetrima – to je visina koju bi voda dosegnula na ravnom tlu – a kratak pljusak od 10 mm ili više može brzo preopteretiti odvodnju i pretvoriti ceste u potoke. Ova se ljestvica temelji na kratkoročnoj prognozi pa bilježi pljusak koji se događa sada, a ne dnevni zbroj. Kad kiša jako pada, predvidite više vremena za put, izbjegavajte gazove i podvožnjake te se držite podalje od brzo nadolazećih potoka.",
   },
   sl: {
     "news.rain.metaTitle": "Močan dež v Evropi – sledilnik v živo",
@@ -189,12 +189,12 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.explainBody": "Sade mitataan millimetreinä – syvyytenä, jonka vesi saavuttaisi tasaisella maalla – ja lyhyt 10 mm:n tai sitä rankempi kuuro voi tukkia viemärit nopeasti ja muuttaa tiet puroiksi. Tämä sijoitus lukee lyhyen aikavälin nowcastia, joten se näyttää juuri nyt käynnissä olevan kaatosateen eikä päivän kokonaissummaa. Kun sade on rankkaa, varaa matkaan lisäaikaa, vältä kahluupaikkoja ja alikulkuja ja pysy loitolla nopeasti nousevista puroista.",
   },
   hu: {
-    "news.rain.metaTitle": "Heves eső Európában – élő nyomkövető",
+    "news.rain.metaTitle": "Heves eső Európában – élő rangsor",
     "news.rain.metaDesc": "A heves eső nyomon követése Európában: hol zuhog most a legerősebben, élőben, óránként frissítve.",
     "news.rain.label": "Heves eső Európában",
     "news.rain.lead": "A legerősebb eső Európában jelenleg {city} városában hullik, {value} mm a nowcast-időszakban. Íme az élő esőrangsor {count} európai város között, óránként frissítve.",
     "news.rain.explainTitle": "Hogyan mérik a heves esőt",
-    "news.rain.explainBody": "A csapadékot milliméterben mérik – ez az a vízmélység, amelyet a víz sík talajon elérne –, és egy rövid, 10 mm-es vagy annál hevesebb zápor gyorsan eláraszthatja a csatornákat, és patakká változtathatja az utakat. Ez a rangsor a rövid távú nowcastot olvassa, így az éppen zajló zuhét mutatja, nem a napi összeget. Heves eső idején számoljon több utazási idővel, kerülje a gázlókat és az aluljárókat, és tartson távolságot a gyorsan áradó patakoktól.",
+    "news.rain.explainBody": "A csapadékot milliméterben mérik – ez az a vízmélység, amelyet a víz sík talajon elérne –, és egy rövid, 10 mm-es vagy annál hevesebb zápor gyorsan eláraszthatja a csatornákat, és patakká változtathatja az utakat. Ez a rangsor a rövid távú nowcaston alapul, így az éppen zajló felhőszakadást mutatja, nem a napi csapadékösszeget. Heves eső idején számoljon több utazási idővel, kerülje a gázlókat és az aluljárókat, és tartson távolságot a gyorsan áradó patakoktól.",
   },
   el: {
     "news.rain.metaTitle": "Έντονη βροχή στην Ευρώπη — ζωντανή παρακολούθηση",

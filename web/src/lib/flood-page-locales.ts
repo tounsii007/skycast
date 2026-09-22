@@ -100,10 +100,10 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
   "hu": {
     "page.floodRiskTitle": "Árvízkockázat",
     "page.floodRiskDesc": "Folyói árvízkockázat a világ bármely pontjára: aktuális vízhozam, eltérés az átlagtól, trend, a GloFAS ensemble szórása és szezonális árvízkockázat – modellalapú iránymutatás, nem hivatalos riasztás.",
-    "page.floodRiskLocalCta": "Nézze meg az árvízkockázatot ott, ahol Ön van",
+    "page.floodRiskLocalCta": "Nézd meg az árvízkockázatot a környékeden",
     "page.riverWeatherTitle": "Folyó állapota",
-    "page.riverWeatherDesc": "Folyó állapota a világ bármely pontjára: aktuális vízhozam, áramlás a szezonális átlaghoz képest, trend, GloFAS ensemble-előrejelzés és havi áramlási mintázat.",
-    "page.riverWeatherLocalCta": "Nézze meg az Önhöz közeli folyót"
+    "page.riverWeatherDesc": "Folyó állapota a világ bármely pontjára: aktuális vízhozam, vízhozam a szezonális átlaghoz képest, trend, GloFAS ensemble-előrejelzés és havi vízjárás.",
+    "page.riverWeatherLocalCta": "Nézd meg a közeledben lévő folyót"
   },
   "is": {
     "page.floodRiskTitle": "Flóðahætta",
@@ -118,7 +118,7 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
     "page.floodRiskDesc": "Rischio di piena fluviale per qualsiasi località nel mondo: portata attuale, scostamento dalla norma, andamento, dispersione dell'ensemble GloFAS e rischio di piena stagionale — indicazione del modello, non un'allerta ufficiale.",
     "page.floodRiskLocalCta": "Vedi il rischio di piena dove ti trovi",
     "page.riverWeatherTitle": "Stato del fiume",
-    "page.riverWeatherDesc": "Condizioni del fiume per qualsiasi località nel mondo: portata attuale, deflusso rispetto alla norma stagionale, andamento, previsione d'insieme GloFAS e andamento mensile della portata.",
+    "page.riverWeatherDesc": "Condizioni del fiume per qualsiasi località nel mondo: portata attuale, deflusso rispetto alla norma stagionale, andamento, previsione d'insieme GloFAS e regime mensile della portata.",
     "page.riverWeatherLocalCta": "Vedi il fiume vicino a te"
   },
   "ja": {
@@ -203,10 +203,10 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
   },
   "sk": {
     "page.floodRiskTitle": "Riziko povodní",
-    "page.floodRiskDesc": "Riečne povodňové riziko pre ľubovoľné miesto na svete: aktuálny prietok, odchýlka od normálu, trend, rozptyl ansámblu GloFAS a sezónne riziko povodní – odhad modelu, nie oficiálna výstraha.",
+    "page.floodRiskDesc": "Riziko riečnych povodní pre ľubovoľné miesto na svete: aktuálny prietok, odchýlka od normálu, trend, rozptyl ansámblu GloFAS a sezónne riziko povodní – odhad modelu, nie oficiálna výstraha.",
     "page.floodRiskLocalCta": "Pozrite si riziko povodní tam, kde ste",
     "page.riverWeatherTitle": "Riečne počasie",
-    "page.riverWeatherDesc": "Riečne podmienky pre ľubovoľné miesto na svete: aktuálny prietok, tok oproti sezónnemu normálu, trend, ansámblová predpoveď GloFAS a mesačný vzorec toku.",
+    "page.riverWeatherDesc": "Riečne podmienky pre ľubovoľné miesto na svete: aktuálny prietok, prietok v porovnaní so sezónnym normálom, trend, ansámblová predpoveď GloFAS a mesačný priebeh prietoku.",
     "page.riverWeatherLocalCta": "Pozrite si rieku vo vašom okolí"
   },
   "sl": {
@@ -219,10 +219,10 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
   },
   "sv": {
     "page.floodRiskTitle": "Översvämningsrisk",
-    "page.floodRiskDesc": "Översvämningsrisk för valfri plats i världen: aktuell vattenföring, avvikelse från normalen, trend, spridningen i GloFAS ensemble och säsongens översvämningsrisk – modellvägledning, inte en officiell varning.",
+    "page.floodRiskDesc": "Översvämningsrisk för valfri plats i världen: aktuell vattenföring, avvikelse från normalen, trend, spridningen i GloFAS-ensemblen och säsongens översvämningsrisk – modellvägledning, inte en officiell varning.",
     "page.floodRiskLocalCta": "Se översvämningsrisken där du är",
     "page.riverWeatherTitle": "Flodväder",
-    "page.riverWeatherDesc": "Flodförhållanden för valfri plats i världen: aktuell vattenföring, flöde mot säsongsnormalen, trend, GloFAS-ensembleprognos och det månadsvisa flödesmönstret.",
+    "page.riverWeatherDesc": "Flodförhållanden för valfri plats i världen: aktuell vattenföring, flöde jämfört med säsongsnormalen, trend, GloFAS-ensembleprognos och det månadsvisa flödesmönstret.",
     "page.riverWeatherLocalCta": "Se floden nära dig"
   },
   "tr": {

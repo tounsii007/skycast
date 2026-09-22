@@ -82,7 +82,7 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
       },
       {
         "label": "Vand & tørke",
-        "text": "Årsnedbør, den længste tørkeperiode, kraftig regn-dage og fugtighed i det øverste jordlag – udsvinget mellem for lidt og for meget vand."
+        "text": "Årsnedbør, den længste tørkeperiode, dage med kraftig regn og fugtighed i det øverste jordlag – udsvinget mellem for lidt og for meget vand."
       },
       {
         "label": "Frost & vækstsæson",
@@ -193,7 +193,7 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "hr": {
-    "lead": "Prikaz klimatskog rizika je profil grada usmjeren u budućnost: umjesto proteklih desetljeća pokazuje kako će se svakodnevna klima predvidivo promijeniti do 2050. Uspoređuje referentno razdoblje 1991.–2020. s projekcijom 2021.–2050. iz razmjerno smanjenog (downscaled) CMIP6 klimatskog modela i ocjenjuje svaki pokazatelj – za putnike, kupce nekretnina, vrtlare, energetsko planiranje i usporedbu gradova. Tri teme:",
+    "lead": "Prikaz klimatskog rizika je profil grada usmjeren u budućnost: umjesto proteklih desetljeća pokazuje kako će se svakodnevna klima prema projekcijama promijeniti do 2050. Uspoređuje referentno razdoblje 1991.–2020. s projekcijom 2021.–2050. iz regionaliziranog klimatskog modela CMIP6 i ocjenjuje svaki pokazatelj – za putnike, kupce nekretnina, vrtlare, energetsko planiranje i usporedbu gradova. Tri teme:",
     "groups": [
       {
         "label": "Toplina i udobnost",
@@ -221,8 +221,8 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
         "text": "Éves csapadékmennyiség, a leghosszabb száraz időszak, a heves esőzéses napok és a felső talajréteg nedvessége – az ingadozás a túl kevés és a túl sok víz között."
       },
       {
-        "label": "Fagy és vegetációs időszak",
-        "text": "Fagyos napok és a vegetációs időszak hossza – ez az a két eltolódás, amely a legjobban átalakítja a kertészkedést, a mezőgazdaságot és a kártevők helyzetét."
+        "label": "Fagy és tenyészidőszak",
+        "text": "Fagyos napok és a tenyészidőszak hossza – ez az a két eltolódás, amely a legjobban átalakítja a kertészkedést, a mezőgazdaságot és a kártevők helyzetét."
       }
     ]
   },
@@ -252,7 +252,7 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
       },
       {
         "label": "Acqua e siccità",
-        "text": "Precipitazione annua, periodo secco più lungo, giorni di pioggia intensa e umidità del suolo superficiale — l'oscillazione tra troppa poca e troppa acqua."
+        "text": "Precipitazione annua, periodo secco più lungo, giorni di pioggia intensa e umidità del suolo superficiale — l'oscillazione tra troppo poca e troppa acqua."
       },
       {
         "label": "Gelo e stagione vegetativa",
@@ -473,7 +473,7 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
       },
       {
         "label": "Vatten & torka",
-        "text": "Årsnederbörd, längsta torrperiod, skyfallsdagar och markfuktighet i ytskiktet – pendlingen mellan för lite och för mycket vatten."
+        "text": "Årsnederbörd, längsta torrperiod, dygn med kraftig nederbörd och markfuktighet i ytskiktet – pendlingen mellan för lite och för mycket vatten."
       },
       {
         "label": "Frost & växtsäsong",
@@ -627,7 +627,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "da": [
     {
       "q": "Hvad viser klimarisiko-profilen?",
-      "a": "Den sammenligner to 30-års klimavinduer for et sted – en referenceperiode 1991–2020 og en fremskrivning 2021–2050 – og vurderer, hvordan centrale indikatorer (varme, tropenætter, tørke, kraftig regn, frost, køle- og varmebehov, vækstsæson og jordfugtighed) forventes at forskyde sig frem mod midten af århundredet."
+      "a": "Den sammenligner to 30-årige klimaperioder for et sted – en referenceperiode 1991–2020 og en fremskrivning 2021–2050 – og vurderer, hvordan centrale indikatorer (varme, tropenætter, tørke, kraftig regn, frost, køle- og varmebehov, vækstsæson og jordfugtighed) forventes at forskyde sig frem mod midten af århundredet."
     },
     {
       "q": "Er dette en vejrudsigt?",
@@ -757,11 +757,11 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Je li ovo prognoza?",
-      "a": "Ne. Riječ je o klimatskoj projekciji, a ne o vremenskoj prognozi. Prikazuje vjerojatan scenarij za sredinu stoljeća iz fizikalnog klimatskog modela; kao signal čitajte smjer i relativnu jačinu svake promjene, a ne točan broj za pojedinu godinu."
+      "a": "Ne. Riječ je o klimatskoj projekciji, a ne o vremenskoj prognozi. Prikazuje moguć scenarij za sredinu stoljeća iz fizikalnog klimatskog modela; kao signal čitajte smjer i relativnu jačinu svake promjene, a ne točan broj za pojedinu godinu."
     },
     {
       "q": "Odakle potječu podaci?",
-      "a": "Iz razmjerno smanjenog CMIP6 klimatskog API-ja Open-Meteo – visokorezolucijskih (~20 km) regionalnih klimatskih modela koji obuhvaćaju razdoblje od 1950. do 2050. Pokazatelji slijede standardne ETCCDI definicije pragova dana i WMO definicije stupanj-dana."
+      "a": "Iz regionaliziranog CMIP6 klimatskog API-ja Open-Meteo – visokorezolucijskih (~20 km) regionalnih klimatskih modela koji obuhvaćaju razdoblje od 1950. do 2050. Pokazatelji slijede standardne ETCCDI definicije pragova dana i WMO definicije stupanj-dana."
     },
     {
       "q": "Kome je ovo korisno?",
@@ -771,15 +771,15 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "hu": [
     {
       "q": "Mit mutat a klímakockázati profil?",
-      "a": "Egy hely két 30 éves éghajlati időablakát hasonlítja össze – egy 1991–2020-as referencia-időszakot és egy 2021–2050-es projekciót –, és osztályozza, hogyan tolódnak el a század közepére a kulcsfontosságú mutatók (hőség, trópusi éjszakák, aszály, heves esőzés, fagy, hűtési és fűtési igény, vegetációs időszak és talajnedvesség)."
+      "a": "Egy hely két 30 éves éghajlati időablakát hasonlítja össze – egy 1991–2020-as referencia-időszakot és egy 2021–2050-es projekciót –, és osztályozza, hogyan tolódnak el a század közepére a kulcsfontosságú mutatók (hőség, trópusi éjszakák, aszály, heves esőzés, fagy, hűtési és fűtési igény, tenyészidőszak és talajnedvesség)."
     },
     {
       "q": "Előrejelzés ez?",
-      "a": "Nem. Ez éghajlati projekció, nem időjárás-előrejelzés. Egy fizikai klímamodellből származó, hihető század közepi forgatókönyvet mutat; az egyes eltolódások irányát és relatív erősségét olvassa jelzésként, ne pedig egy adott év pontos számértékét."
+      "a": "Nem. Ez éghajlati projekció, nem időjárás-előrejelzés. Egy fizikai klímamodellből származó, hihető század közepi forgatókönyvet mutat; az egyes eltolódások irányát és relatív erősségét olvasd jelzésként, ne pedig egy adott év pontos számértékét."
     },
     {
       "q": "Honnan származnak az adatok?",
-      "a": "Az Open-Meteo leskálázott CMIP6 klíma-API-jából – nagy felbontású (~20 km), 1950-től 2050-ig futó regionális klímamodellekből. A mutatók a szabványos ETCCDI küszöbnap- és WMO fokszám-nap-definíciókat követik."
+      "a": "Az Open-Meteo leskálázott CMIP6 klíma-API-jából – nagy felbontású (~20 km), 1950-től 2050-ig futó regionális klímamodellekből. A mutatók a szabványos ETCCDI küszöbnap- és WMO foknap-definíciókat követik."
     },
     {
       "q": "Kinek hasznos ez?",
@@ -807,15 +807,15 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "it": [
     {
       "q": "Cosa mostra il profilo di rischio climatico?",
-      "a": "Confronta due finestre climatiche trentennali per una località — un periodo di riferimento 1991–2020 e una proiezione 2021–2050 — e valuta come indicatori chiave (caldo, notti tropicali, siccità, pioggia intensa, gelo, fabbisogno di raffrescamento e riscaldamento, stagione vegetativa e umidità del suolo) si sposteranno entro la metà del secolo."
+      "a": "Confronta due periodi climatici trentennali per una località — un periodo di riferimento 1991–2020 e una proiezione 2021–2050 — e valuta come indicatori chiave (caldo, notti tropicali, siccità, pioggia intensa, gelo, fabbisogno di raffrescamento e riscaldamento, stagione vegetativa e umidità del suolo) si sposteranno entro la metà del secolo."
     },
     {
       "q": "È una previsione meteo?",
-      "a": "No. È una proiezione climatica, non una previsione meteorologica. Mostra uno scenario plausibile di metà secolo tratto da un modello climatico fisico; leggete la direzione e l'intensità relativa di ciascun cambiamento come segnale, non il valore esatto di un singolo anno."
+      "a": "No. È una proiezione climatica, non una previsione meteorologica. Mostra uno scenario plausibile di metà secolo tratto da un modello climatico fisico; leggi la direzione e l'intensità relativa di ciascun cambiamento come segnale, non il valore esatto di un singolo anno."
     },
     {
       "q": "Da dove provengono i dati?",
-      "a": "Dall'API climatica CMIP6 downscalata di Open-Meteo — modelli climatici regionali ad alta risoluzione (~20 km) che coprono il periodo dal 1950 al 2050. Gli indicatori seguono le definizioni consolidate dei giorni-soglia ETCCDI e dei gradi-giorno WMO."
+      "a": "Dall'API climatica CMIP6 regionalizzata di Open-Meteo — modelli climatici regionali ad alta risoluzione (~20 km) che coprono il periodo dal 1950 al 2050. Gli indicatori seguono le definizioni consolidate dei giorni-soglia ETCCDI e dei gradi-giorno WMO."
     },
     {
       "q": "A chi è utile?",
@@ -1005,7 +1005,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "sk": [
     {
       "q": "Čo ukazuje profil klimatického rizika?",
-      "a": "Porovnáva dve 30-ročné klimatické okná pre dané miesto – referenčné obdobie 1991 – 2020 a projekciu 2021 – 2050 – a hodnotí, ako sa majú do polovice storočia posunúť kľúčové ukazovatele (horúčava, tropické noci, sucho, prívalový dážď, mráz, potreba chladenia a vykurovania, vegetačné obdobie a vlhkosť pôdy)."
+      "a": "Porovnáva dve 30-ročné klimatické obdobia pre dané miesto – referenčné obdobie 1991 – 2020 a projekciu 2021 – 2050 – a hodnotí, ako sa majú do polovice storočia posunúť kľúčové ukazovatele (horúčava, tropické noci, sucho, prívalový dážď, mráz, potreba chladenia a vykurovania, vegetačné obdobie a vlhkosť pôdy)."
     },
     {
       "q": "Je to predpoveď?",
@@ -1013,7 +1013,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Odkiaľ pochádzajú údaje?",
-      "a": "Zo štatisticky spresneného klimatického rozhrania CMIP6 od Open-Meteo – regionálnych klimatických modelov s vysokým rozlíšením (~20 km), ktoré prebiehajú od roku 1950 do roku 2050. Ukazovatele sa riadia štandardnými definíciami prahových dní podľa ETCCDI a stupňodní podľa WMO."
+      "a": "Zo štatisticky spresneného klimatického rozhrania CMIP6 od Open-Meteo – regionálnych klimatických modelov s vysokým rozlíšením (~20 km), ktoré pokrývajú obdobie od roku 1950 do roku 2050. Ukazovatele sa riadia štandardnými definíciami prahových dní podľa ETCCDI a dennostupňov podľa WMO."
     },
     {
       "q": "Pre koho je to užitočné?",

@@ -39,7 +39,7 @@ export const SURFSPOT_EXTRA_LOCALES: Partial<Record<PageLang, Record<string, str
     "surfspot.tide.nextLow": "Nästa lågvatten",
     "surfspot.tide.note": "Vattennivån i förhållande till medelvattenståndet under de kommande timmarna. Många rev och points fungerar bara vid ett visst tidvattenläge.",
     "surfspot.season.heading": "Bästa säsongen",
-    "surfspot.season.note": "De månader då den här breaken fungerar mest tillförlitligt, utifrån dess typiska svallfönster och rådande vindar – en planeringsguide, ingen garanti.",
+    "surfspot.season.note": "De månader då det här breaket fungerar mest tillförlitligt, utifrån dess typiska dyningsfönster och rådande vindar – en planeringsguide, ingen garanti.",
   },
   da: {
     "surfspot.areaWeather": "Vejr i {place}",
@@ -51,7 +51,7 @@ export const SURFSPOT_EXTRA_LOCALES: Partial<Record<PageLang, Record<string, str
     "surfspot.tide.nextLow": "Næste lavvande",
     "surfspot.tide.note": "Vandstanden i forhold til middelvandstanden i de kommende timer. Mange rev og points virker kun ved et bestemt tidevandsstadie.",
     "surfspot.season.heading": "Bedste sæson",
-    "surfspot.season.note": "De måneder, hvor dette break fungerer mest pålideligt, ud fra dets typiske swell-vindue og fremherskende vinde – en planlægningsguide, ikke en garanti.",
+    "surfspot.season.note": "De måneder, hvor dette break fungerer mest pålideligt, ud fra dets typiske dønningsvindue og fremherskende vinde – en planlægningsguide, ikke en garanti.",
   },
   nb: {
     "surfspot.areaWeather": "Vær i {place}",
@@ -111,7 +111,7 @@ export const SURFSPOT_EXTRA_LOCALES: Partial<Record<PageLang, Record<string, str
     "surfspot.tide.nextLow": "Prossima bassa marea",
     "surfspot.tide.note": "Livello del mare rispetto al livello medio nelle prossime ore. Molti reef e punte funzionano solo in una precisa fase della marea.",
     "surfspot.season.heading": "Stagione migliore",
-    "surfspot.season.note": "I mesi in cui questo spot funziona in modo più affidabile, in base alla sua tipica finestra di mareggiata e ai venti prevalenti — una guida per pianificare, non una garanzia.",
+    "surfspot.season.note": "I mesi in cui questo spot funziona in modo più affidabile, in base alla sua tipica finestra di mare lungo e ai venti prevalenti — una guida per pianificare, non una garanzia.",
   },
   pt: {
     "surfspot.areaWeather": "{place}: o tempo",
@@ -207,7 +207,7 @@ export const SURFSPOT_EXTRA_LOCALES: Partial<Record<PageLang, Record<string, str
     "surfspot.tide.nextLow": "Najbližší odliv",
     "surfspot.tide.note": "Hladina mora vzhľadom na strednú hladinu mora v nasledujúcich hodinách. Mnohé útesy a pointy fungujú len v určitej fáze prílivu.",
     "surfspot.season.heading": "Najlepšie obdobie",
-    "surfspot.season.note": "Mesiace, keď tento spot funguje najspoľahlivejšie, dané typickým oknom vĺn a prevládajúcimi vetrami – pomôcka pri plánovaní, nie záruka.",
+    "surfspot.season.note": "Mesiace, keď tento spot funguje najspoľahlivejšie, dané typickými smermi prichádzajúceho vlnenia a prevládajúcimi vetrami – pomôcka pri plánovaní, nie záruka.",
   },
   hr: {
     "surfspot.areaWeather": "Vrijeme u mjestu {place}",
@@ -296,14 +296,14 @@ export const SURFSPOT_EXTRA_LOCALES: Partial<Record<PageLang, Record<string, str
   hu: {
     "surfspot.areaWeather": "Időjárás itt: {place}",
     "surfspot.tide.heading": "Árapály",
-    "surfspot.tide.rising": "Emelkedik",
+    "surfspot.tide.rising": "Árad",
     "surfspot.tide.falling": "Apad",
     "surfspot.tide.now": "Most",
     "surfspot.tide.nextHigh": "Következő dagály",
     "surfspot.tide.nextLow": "Következő apály",
     "surfspot.tide.note": "A tengerszint az átlagos tengerszinthez képest a következő órákban. Sok zátony és földnyelv csak az árapály egy adott szakaszában működik.",
     "surfspot.season.heading": "Legjobb évszak",
-    "surfspot.season.note": "Azok a hónapok, amikor ez a törés a legmegbízhatóbban működik, jellemző hullámérkezési ablaka és uralkodó szelei alapján – tervezési útmutató, nem garancia.",
+    "surfspot.season.note": "Azok a hónapok, amikor ez a szörfhely a legmegbízhatóbban működik, jellemző hullámérkezési ablaka és uralkodó szelei alapján – tervezési útmutató, nem garancia.",
   },
   el: {
     "surfspot.areaWeather": "Καιρός στην περιοχή {place}",

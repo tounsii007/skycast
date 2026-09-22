@@ -112,7 +112,7 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
   it: {
     sentAqi: "L'aria a {city} oggi: {band} — US AQI {aqi}, IQA europeo {eu} ({euBand}).",
     sentAqiHere: "L'aria qui oggi: {band} — US AQI {aqi}, IQA europeo {eu} ({euBand}).",
-    sentDominant: "Il carico maggiore — {pollutant}: {value} µg/m³ ({level}).",
+    sentDominant: "L'inquinante principale — {pollutant}: {value} µg/m³ ({level}).",
     sentPm: "Il particolato è a {pm25} µg/m³ di PM2.5 e {pm10} µg/m³ di PM10 — {verdict}.",
     pmWho: "sotto il valore guida annuale dell'OMS di 5 µg/m³",
     pmEu: "tra il valore guida annuale dell'OMS di 5 µg/m³ e il limite UE di 25",
@@ -123,7 +123,7 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     limitsLead:
       "Due serie di numeri descrivono la stessa aria. L'Organizzazione mondiale della sanità pubblica valori guida basati sulla salute: la concentrazione sotto la quale non si misura alcun danno. L'Unione europea fissa valori limite giuridicamente vincolanti, che bilanciano la salute con ciò che è tecnicamente ed economicamente realizzabile. Dal 2021 il valore guida dell'OMS per il particolato fine è 5 µg/m³ come media annua; il limite UE in vigore è cinque volte più alto.",
     limitsNote:
-      "Quel divario è il motivo per cui una città può stare nella fascia «buona» dell'indice europeo ed essere comunque sopra il livello che l'OMS considera sicuro: la fascia misura il rispetto della politica europea, non l'evidenza medica. La direttiva rivista dimezza la distanza dal 2030. Fino ad allora la fascia è l'affermazione giuridica e il dato in µg/m³ quella sanitaria.",
+      "Quel divario è il motivo per cui una città può stare nella fascia «buona» dell'indice europeo ed essere comunque sopra il livello che l'OMS considera sicuro: la fascia misura il rispetto della politica europea, non l'evidenza medica. La direttiva rivista dimezza la distanza dal 2030. Fino ad allora la fascia esprime il giudizio giuridico, il dato in µg/m³ quello sanitario.",
     colWho: "Valore guida OMS",
     colEu: "Limite UE",
     colEu2030: "UE dal 2030",
@@ -272,16 +272,16 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
   sk: {
     sentAqi: "Vzduch v meste {city} dnes: {band} – US AQI {aqi}, európsky AQI {eu} ({euBand}).",
     sentAqiHere: "Vzduch tu dnes: {band} – US AQI {aqi}, európsky AQI {eu} ({euBand}).",
-    sentDominant: "Najväčšiu záťaž spôsobuje {pollutant} pri {value} µg/m³ ({level}).",
-    sentPm: "Prachové častice dosahujú {pm25} µg/m³ PM2.5 a {pm10} µg/m³ PM10 – {verdict}.",
+    sentDominant: "Najväčšiu záťaž spôsobuje {pollutant} s hodnotou {value} µg/m³ ({level}).",
+    sentPm: "Prachové častice dosahujú {pm25} µg/m³ PM2,5 a {pm10} µg/m³ PM10 – {verdict}.",
     pmWho: "pod ročnou odporúčanou hodnotou WHO 5 µg/m³",
     pmEu: "medzi ročnou odporúčanou hodnotou WHO 5 µg/m³ a limitom EÚ 25",
     pmOver: "nad limitom EÚ 25 µg/m³",
-    nowTitle: "Kvalita ovzdušia práve teraz tam, kde si",
+    nowTitle: "Kvalita ovzdušia práve teraz tam, kde ste",
     allValues: "Všetky hodnoty kvality ovzdušia pre {city}",
     limitsTitle: "Odporúčania WHO a limity EÚ",
     limitsLead:
-      "Ten istý vzduch opisujú dve sústavy čísel. Svetová zdravotnícka organizácia zverejňuje hodnoty odvodené od zdravia: koncentráciu, pod ktorou nie je merateľná škoda. Európska únia stanovuje právne záväzné limitné hodnoty, ktoré vážia zdravie oproti tomu, čo je technicky a ekonomicky dosiahnuteľné. Od roku 2021 je odporúčanie WHO pre jemné častice 5 µg/m³ ako ročný priemer; platný limit EÚ je päťnásobne vyšší.",
+      "Ten istý vzduch opisujú dve sústavy čísel. Svetová zdravotnícka organizácia zverejňuje hodnoty odvodené zo zdravotných dôkazov: koncentráciu, pod ktorou nie je merateľná škoda. Európska únia stanovuje právne záväzné limitné hodnoty, ktoré zohľadňujú zdravie aj to, čo je technicky a ekonomicky dosiahnuteľné. Od roku 2021 je odporúčanie WHO pre jemné častice 5 µg/m³ ako ročný priemer; platný limit EÚ je päťnásobne vyšší.",
     limitsNote:
       "Práve táto medzera je dôvod, prečo môže mesto stáť v pásme „dobré“ európskeho indexu a napriek tomu prekračovať úroveň, ktorú WHO považuje za bezpečnú: pásmo meria dodržiavanie európskej politiky, nie medicínske dôkazy. Novelizovaná smernica EÚ od roku 2030 zmenšuje odstup na polovicu. Dovtedy je pásmo právnym tvrdením a holé číslo v µg/m³ zdravotným.",
     colWho: "Hodnota WHO",
@@ -303,7 +303,7 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     limitsLead:
       "Två uppsättningar siffror beskriver samma luft. Världshälsoorganisationen publicerar hälsobaserade riktvärden: den halt under vilken ingen skada går att mäta. EU fastställer rättsligt bindande gränsvärden som väger hälsa mot vad som är tekniskt och ekonomiskt möjligt. Sedan 2021 är WHO:s riktvärde för fina partiklar 5 µg/m³ som årsmedelvärde; EU:s gällande gränsvärde är fem gånger högre.",
     limitsNote:
-      "Den luckan är skälet till att en stad kan ligga i det europeiska indexets klass ”god” och ändå ligga över den nivå WHO anser säker: klassen mäter efterlevnad av europeisk politik, inte medicinsk evidens. Det reviderade EU-direktivet tar bort halva avståndet från 2030. Till dess är klassen det juridiska påståendet och den nakna µg/m³-siffran det hälsomässiga.",
+      "Den luckan är skälet till att en stad kan ligga i det europeiska indexets klass ”god” och ändå ligga över den nivå WHO anser säker: klassen mäter efterlevnad av europeisk politik, inte medicinsk evidens. Det reviderade EU-direktivet halverar avståndet från och med 2030. Till dess säger klassen något om det juridiska läget och den rena µg/m³-siffran något om hälsan.",
     colWho: "WHO-riktvärde",
     colEu: "EU-gränsvärde",
     colEu2030: "EU från 2030",
@@ -372,13 +372,13 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
   hr: {
     sentAqi: "Kvaliteta zraka u gradu {city} danas: {band} – US AQI {aqi}, europski AQI {eu} ({euBand}).",
     sentAqiHere: "Kvaliteta zraka ovdje danas: {band} – US AQI {aqi}, europski AQI {eu} ({euBand}).",
-    sentDominant: "Najveće opterećenje dolazi od {pollutant} s {value} µg/m³ ({level}).",
-    sentPm: "Lebdeće čestice iznose {pm25} µg/m³ PM2.5 i {pm10} µg/m³ PM10 – {verdict}.",
+    sentDominant: "Najveće opterećenje: {pollutant} – {value} µg/m³ ({level}).",
+    sentPm: "Lebdeće čestice iznose {pm25} µg/m³ PM2,5 i {pm10} µg/m³ PM10 – {verdict}.",
     pmWho: "ispod godišnje smjernice SZO-a od 5 µg/m³",
     pmEu: "između godišnje smjernice SZO-a od 5 µg/m³ i granične vrijednosti EU-a od 25",
     pmOver: "iznad granične vrijednosti EU-a od 25 µg/m³",
-    nowTitle: "Kvaliteta zraka upravo sada ondje gdje jesi",
-    allValues: "Sve vrijednosti zraka za {city}",
+    nowTitle: "Kvaliteta zraka upravo sada ondje gdje se nalazite",
+    allValues: "Sve vrijednosti kvalitete zraka za grad {city}",
     limitsTitle: "Smjernice SZO-a naspram graničnih vrijednosti EU-a",
     limitsLead:
       "Isti zrak opisuju dva skupa brojeva. Svjetska zdravstvena organizacija objavljuje smjernice utemeljene na zdravlju: koncentraciju ispod koje se šteta ne može izmjeriti. Europska unija propisuje pravno obvezujuće granične vrijednosti koje vagaju zdravlje naspram tehnički i ekonomski ostvarivog. Od 2021. smjernica SZO-a za sitne čestice iznosi 5 µg/m³ kao godišnji prosjek; važeća granica EU-a pet je puta viša.",
@@ -533,17 +533,17 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     sentAqi: "{city} levegője ma {band} – US AQI {aqi}, európai AQI {eu} ({euBand}).",
     sentAqiHere: "Az itteni levegő ma {band} – US AQI {aqi}, európai AQI {eu} ({euBand}).",
     sentDominant: "A legnagyobb terhelést a(z) {pollutant} adja, {value} µg/m³ ({level}).",
-    sentPm: "A szálló por {pm25} µg/m³ PM2.5 és {pm10} µg/m³ PM10 – {verdict}.",
+    sentPm: "A szálló por {pm25} µg/m³ PM2,5 és {pm10} µg/m³ PM10 – {verdict}.",
     pmWho: "a WHO 5 µg/m³-es éves irányértéke alatt",
     pmEu: "a WHO 5 µg/m³-es éves irányértéke és az EU 25-ös határértéke között",
     pmOver: "az EU 25 µg/m³-es határértéke fölött",
     nowTitle: "Levegőminőség éppen most ott, ahol vagy",
-    allValues: "{city} összes levegőértéke",
+    allValues: "{city} összes légminőségi értéke",
     limitsTitle: "WHO-irányértékek kontra EU-határértékek",
     limitsLead:
       "Ugyanazt a levegőt két számsor írja le. Az Egészségügyi Világszervezet egészségalapú irányértékeket tesz közzé: azt a koncentrációt, amely alatt nem mérhető káros hatás. Az Európai Unió jogilag kötelező határértékeket állapít meg, amelyek az egészséget a műszakilag és gazdaságilag elérhetővel mérlegelik. 2021 óta a WHO finom szálló porra vonatkozó irányértéke 5 µg/m³ éves átlagban; a hatályos uniós határérték ennek ötszöröse.",
     limitsNote:
-      "Ez a rés az oka annak, hogy egy város az európai index „jó” sávjában állhat, és mégis a WHO által biztonságosnak tartott szint fölött lehet: a sáv az európai szabályozásnak való megfelelést méri, nem az orvosi bizonyítékokat. A felülvizsgált uniós irányelv 2030-tól a távolság felét eltünteti. Addig a sáv a jogi állítás, a puszta µg/m³ szám pedig az egészségügyi.",
+      "Ez a rés az oka annak, hogy egy város az európai index „jó” sávjában állhat, és mégis a WHO által biztonságosnak tartott szint fölött lehet: a sáv az európai szabályozásnak való megfelelést méri, nem az orvosi bizonyítékokat. A felülvizsgált uniós irányelv 2030-tól a távolság felét eltünteti. Addig a sáv a jogi megfelelést mutatja, a puszta µg/m³-érték pedig az egészségügyi kockázatot.",
     colWho: "WHO-irányérték",
     colEu: "EU-határérték",
     colEu2030: "EU 2030-tól",
@@ -553,7 +553,7 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     sentAqi: "Luften i {city} i dag: {band} – US AQI {aqi}, europæisk AQI {eu} ({euBand}).",
     sentAqiHere: "Luften her i dag: {band} – US AQI {aqi}, europæisk AQI {eu} ({euBand}).",
     sentDominant: "Den største belastning kommer fra {pollutant} med {value} µg/m³ ({level}).",
-    sentPm: "Partiklerne ligger på {pm25} µg/m³ PM2.5 og {pm10} µg/m³ PM10 – {verdict}.",
+    sentPm: "Partiklerne ligger på {pm25} µg/m³ PM2,5 og {pm10} µg/m³ PM10 – {verdict}.",
     pmWho: "under WHO's årlige vejledende værdi på 5 µg/m³",
     pmEu: "mellem WHO's årlige vejledende værdi på 5 µg/m³ og EU's grænseværdi på 25",
     pmOver: "over EU's grænseværdi på 25 µg/m³",

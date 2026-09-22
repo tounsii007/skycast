@@ -46,7 +46,7 @@ const _conditions = {
   'de': {'clear': 'klar', 'partly': 'teils bewölkt', 'cloudy': 'bewölkt', 'fog': 'Nebel', 'drizzle': 'Nieselregen', 'rain': 'Regen', 'snow': 'Schnee', 'thunder': 'Gewitter'},
   'fr': {'clear': 'dégagé', 'partly': 'partiellement nuageux', 'cloudy': 'nuageux', 'fog': 'brouillard', 'drizzle': 'bruine', 'rain': 'pluie', 'snow': 'neige', 'thunder': 'orage'},
   'es': {'clear': 'despejado', 'partly': 'parcialmente nublado', 'cloudy': 'nublado', 'fog': 'niebla', 'drizzle': 'llovizna', 'rain': 'lluvia', 'snow': 'nieve', 'thunder': 'tormenta'},
-  'it': {'clear': 'sereno', 'partly': 'parzialmente nuvoloso', 'cloudy': 'nuvoloso', 'fog': 'nebbia', 'drizzle': 'pioggerella', 'rain': 'pioggia', 'snow': 'neve', 'thunder': 'temporale'},
+  'it': {'clear': 'sereno', 'partly': 'parzialmente nuvoloso', 'cloudy': 'nuvoloso', 'fog': 'nebbia', 'drizzle': 'pioggerella', 'rain': 'pioggia', 'snow': 'neve', 'thunder': 'temporali'},
   'pt': {'clear': 'céu limpo', 'partly': 'parcialmente nublado', 'cloudy': 'nublado', 'fog': 'nevoeiro', 'drizzle': 'chuvisco', 'rain': 'chuva', 'snow': 'neve', 'thunder': 'trovoada'},
   'nl': {'clear': 'helder', 'partly': 'half bewolkt', 'cloudy': 'bewolkt', 'fog': 'mist', 'drizzle': 'motregen', 'rain': 'regen', 'snow': 'sneeuw', 'thunder': 'onweer'},
   'pl': {'clear': 'bezchmurnie', 'partly': 'częściowe zachmurzenie', 'cloudy': 'pochmurno', 'fog': 'mgła', 'drizzle': 'mżawka', 'rain': 'deszcz', 'snow': 'śnieg', 'thunder': 'burza'},

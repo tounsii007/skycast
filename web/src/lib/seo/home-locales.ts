@@ -113,7 +113,7 @@ export const HOME_LOCALES: Record<string, Record<string, string>> = {
   sv: {
     "home.metaTitle": "Väder idag, 16-dygnsprognos och radar – Weathervio",
     "home.metaDesc": "Aktuellt väder, tim- och 16-dygnsprognos, nederbördsradar, vind, luftkvalitet, pollen och UV för över en miljon platser.",
-    "home.h1": "Weathervio – väder live, radar, luftkvalitet och klimat över hela världen",
+    "home.h1": "Weathervio – väder i realtid, radar, luftkvalitet och klimat över hela världen",
     "home.intro": "Snabba och exakta väderprognoser för över en miljon platser: aktuella förhållanden, tim- och 16-dygnsprognos, regnradar, vind, luftkvalitet, pollen, UV och klimatrekord – på 34 språk.",
   },
   nb: {
@@ -172,9 +172,9 @@ export const HOME_LOCALES: Record<string, Record<string, string>> = {
   },
   hr: {
     "home.metaTitle": "Vrijeme danas, 16-dnevna prognoza i radar – Weathervio",
-    "home.metaDesc": "Trenutno vrijeme, satna i 16-dnevna prognoza, radar oborina, vjetar, kvaliteta zraka, pelud i UV za više od milijun mjesta.",
+    "home.metaDesc": "Trenutačno vrijeme, satna i 16-dnevna prognoza, radar oborina, vjetar, kvaliteta zraka, pelud i UV za više od milijun mjesta.",
     "home.h1": "Weathervio – vrijeme uživo, radar, kvaliteta zraka i klima diljem svijeta",
-    "home.intro": "Brze i točne vremenske prognoze za više od milijun mjesta: trenutni uvjeti, satna i 16-dnevna prognoza, radar oborina, vjetar, kvaliteta zraka, pelud, UV i klimatski rekordi – na 34 jezika.",
+    "home.intro": "Brze i točne vremenske prognoze za više od milijun mjesta: trenutačni uvjeti, satna i 16-dnevna prognoza, radar oborina, vjetar, kvaliteta zraka, pelud, UV i klimatski rekordi – na 34 jezika.",
   },
   ar: {
     "home.metaTitle": "طقس اليوم وتوقعات 16 يومًا ورادار المطر — Weathervio",

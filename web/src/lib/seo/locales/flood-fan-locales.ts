@@ -21,7 +21,7 @@ export const FLOOD_FAN_LOCALES: Partial<Record<PageLang, Record<string, string>>
   },
   da: {
     "hydro.members": "50 ensemblemedlemmer",
-    "hydro.ensembleFanNote": "Hver af de 50 GloFAS-ensemblemedlemmer er et plausibelt vandføringsforløb. Hvor trådene holder sig tæt sammen, er prognosen sikker; hvor de vifter ud, er den usikker. Den kraftige linje er medlemmernes median.",
+    "hydro.ensembleFanNote": "Hvert af de 50 GloFAS-ensemblemedlemmer er et plausibelt vandføringsforløb. Hvor trådene holder sig tæt sammen, er prognosen sikker; hvor de vifter ud, er den usikker. Den kraftige linje er medlemmernes median.",
   },
   el: {
     "hydro.members": "50 μέλη συνόλου",
@@ -52,8 +52,8 @@ export const FLOOD_FAN_LOCALES: Partial<Record<PageLang, Record<string, string>>
     "hydro.ensembleFanNote": "Svaki od 50 GloFAS članova ansambla, svaki vjerodostojna putanja protoka. Gdje niti ostaju zbijene, prognoza je sigurna; gdje se razilaze, nesigurna je. Podebljana linija je medijan članova.",
   },
   hu: {
-    "hydro.members": "50 együttestag",
-    "hydro.ensembleFanNote": "A GloFAS-együttes 50 tagjának mindegyike egy-egy elfogadható vízhozam-pálya. Ahol a szálak szorosan futnak, ott az előrejelzés biztos; ahol legyezőszerűen szétnyílnak, ott bizonytalan. A vastag vonal a tagok mediánja.",
+    "hydro.members": "50 ensemble-tag",
+    "hydro.ensembleFanNote": "A GloFAS-ensemble 50 tagjának mindegyike egy-egy lehetséges vízhozam-pálya. Ahol a szálak szorosan futnak, ott az előrejelzés biztos; ahol legyezőszerűen szétnyílnak, ott bizonytalan. A vastag vonal a tagok mediánja.",
   },
   is: {
     "hydro.members": "50 safnliðir",
@@ -104,8 +104,8 @@ export const FLOOD_FAN_LOCALES: Partial<Record<PageLang, Record<string, string>>
     "hydro.ensembleFanNote": "Каждый из 50 членов ансамбля GloFAS представляет один правдоподобный ход расхода воды. Там, где линии идут плотно, прогноз надёжен; там, где они расходятся веером, он неопределён. Жирная линия — медиана членов ансамбля.",
   },
   sk: {
-    "hydro.members": "50 členov súboru",
-    "hydro.ensembleFanNote": "Každý z 50 členov súboru GloFAS predstavuje jeden pravdepodobný priebeh prietoku. Tam, kde nitky zostávajú tesne pri sebe, je predpoveď spoľahlivá; tam, kde sa rozbiehajú do vejára, je neistá. Hrubá čiara je medián členov.",
+    "hydro.members": "50 členov ansámblu",
+    "hydro.ensembleFanNote": "Každý z 50 členov ansámblu GloFAS predstavuje jeden pravdepodobný priebeh prietoku. Tam, kde nitky zostávajú tesne pri sebe, je predpoveď spoľahlivá; tam, kde sa rozbiehajú do vejára, je neistá. Hrubá čiara je medián členov.",
   },
   sl: {
     "hydro.members": "50 članov ansambla",
@@ -113,7 +113,7 @@ export const FLOOD_FAN_LOCALES: Partial<Record<PageLang, Record<string, string>>
   },
   sv: {
     "hydro.members": "50 ensemblemedlemmar",
-    "hydro.ensembleFanNote": "Var och en av de 50 GloFAS-ensemblemedlemmarna, var och en ett rimligt flödesförlopp. Där trådarna håller sig tätt samman är prognosen säker; där de fläktar ut är den osäker. Den kraftiga linjen är medlemmarnas median.",
+    "hydro.ensembleFanNote": "Var och en av de 50 GloFAS-ensemblemedlemmarna, var och en ett rimligt flödesförlopp. Där trådarna håller sig tätt samman är prognosen säker; där de spretar isär är den osäker. Den kraftiga linjen är medlemmarnas median.",
   },
   tr: {
     "hydro.members": "50 topluluk üyesi",

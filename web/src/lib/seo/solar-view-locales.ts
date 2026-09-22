@@ -94,7 +94,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Autoconsumo",
-          "text": "L'ora di potenza di picco e la migliore fascia continua per far funzionare una colonnina di ricarica per EV, una lavatrice o uno scaldabagno direttamente al sole anziché sulla rete."
+          "text": "L'ora di potenza di picco e la migliore fascia continua per far funzionare la ricarica dell'auto elettrica, una lavatrice o uno scaldabagno direttamente con l'energia solare anziché con quella della rete."
         },
         {
           "label": "Nowcast e previsione",
@@ -105,7 +105,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Quanta elettricità produrranno oggi i miei pannelli solari?",
-        "a": "La pagina mostra la resa attesa oggi in kWh per kWp di potenza installata — il valore standard della «resa specifica». Moltiplicalo per la dimensione del tuo impianto (ad esempio un tetto da 6 kWp) per stimare i tuoi kWh. È modellato a partire dall'irradianza in tempo reale per un impianto fisso con orientamento ottimale a un performance ratio tipico, quindi consideralo una stima ben fondata, non una lettura del contatore."
+        "a": "La pagina mostra la resa attesa oggi in kWh per kWp di potenza installata — il valore standard della «resa specifica». Moltiplicalo per la dimensione del tuo impianto (ad esempio un tetto da 6 kWp) per stimare i tuoi kWh. È modellato a partire dall'irradianza in tempo reale per un impianto fisso con orientamento ottimale con un performance ratio tipico, quindi consideralo una stima ben fondata, non una lettura del contatore."
       },
       {
         "q": "Cosa sono l'indice di cielo sereno e la perdita da nuvole?",
@@ -113,7 +113,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Qual è il momento migliore per usare l'energia solare oggi?",
-        "a": "Il valore della fascia migliore evidenzia le ore continue di potenza di picco — il tratto per far funzionare una colonnina di ricarica per EV, una lavastoviglie, una lavatrice o uno scaldabagno direttamente dai tuoi pannelli e massimizzare l'autoconsumo anziché prelevare dalla rete."
+        "a": "Il valore della fascia migliore evidenzia le ore continue di potenza di picco — la fascia in cui far funzionare la ricarica dell'auto elettrica, una lavastoviglie, una lavatrice o uno scaldabagno direttamente dai tuoi pannelli e massimizzare l'autoconsumo anziché prelevare dalla rete."
       },
       {
         "q": "Da dove provengono i dati solari?",
@@ -271,7 +271,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "sv": {
     "intro": {
-      "lead": "Solprognosen omvandlar de senaste instrålningsmodellerna till det en solcellsägare faktiskt behöver för att planera: hur mycket en takanläggning producerar idag, hur mycket molnen kostar jämfört med en klar himmel och de timmar det lönar sig att styra tunga laster till. Varje siffra är normaliserad per kWp så att den skalar till valfri anläggning, och kommer i realtid från Open-Meteo – globala prognosmodeller överallt, kompletterade med EUMETSAT/JMA-satellitinstrålning där sådan finns. Tre teman:",
+      "lead": "Solprognosen omvandlar de senaste instrålningsmodellerna till det en solcellsägare faktiskt behöver för att planera: hur mycket en takanläggning producerar idag, hur mycket molnen kostar jämfört med en klar himmel och de timmar det lönar sig att styra stora elförbrukare till. Varje siffra är normaliserad per kWp så att den kan räknas om till valfri anläggning, och kommer i realtid från Open-Meteo – globala prognosmodeller överallt, kompletterade med EUMETSAT/JMA-satellitinstrålning där sådan finns. Tre teman:",
       "groups": [
         {
           "label": "Produktion & förluster",
@@ -623,15 +623,15 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Koľko elektriny dnes moje solárne panely vyrobia?",
-        "a": "Stránka ukazuje dnešný očakávaný výnos ako kWh na kWp inštalovaného výkonu – štandardný údaj „merného výnosu“. Vynásobte ho veľkosťou svojej inštalácie (napr. strecha 6 kWp) na odhad svojich kWh. Je modelovaný z ožiarenia v reálnom čase pre optimálne orientovanú pevnú inštaláciu pri typickom výkonnostnom pomere, berte ho teda ako dobre podložený odhad, nie odčítanie z elektromeru."
+        "a": "Stránka ukazuje dnešný očakávaný výnos ako kWh na kWp inštalovaného výkonu – štandardný údaj „merného výnosu“. Vynásobte ho veľkosťou svojej inštalácie (napr. strecha 6 kWp) na odhad svojich kWh. Je modelovaný z ožiarenia v reálnom čase pre optimálne orientovanú pevnú inštaláciu pri typickom výkonnostnom pomere, berte ho teda ako dobre podložený odhad, nie údaj z elektromera."
       },
       {
         "q": "Čo je index jasnej oblohy a strata oblačnosťou?",
-        "a": "Index jasnej oblohy porovnáva skutočné ožiarenie s tým, čo by v rovnakom okamihu dodala úplne jasná obloha. „Strata oblačnosťou“ je jeho odvrátená strana v mierke dňa: percento potenciálneho výnosu, ktoré oblačnosť odoberá. Nízka strata oblačnosťou znamená silný solárny deň."
+        "a": "Index jasnej oblohy porovnáva skutočné ožiarenie s tým, čo by v rovnakom okamihu dodala úplne jasná obloha. „Strata oblačnosťou“ je jeho náprotivok za celý deň: percento potenciálneho výnosu, ktoré oblačnosť odoberá. Nízka strata oblačnosťou znamená silný solárny deň."
       },
       {
         "q": "Kedy je dnes najlepší čas využívať solárnu energiu?",
-        "a": "Údaj najlepšieho okna zvýrazňuje súvislé hodiny špičkového výkonu – úsek, keď možno prevádzkovať nabíjačku EV, umývačku, práčku alebo ohrev vody priamo z vašich panelov a maximalizovať vlastnú spotrebu namiesto odberu zo siete."
+        "a": "Údaj o najvhodnejšom čase zvýrazňuje súvislé hodiny špičkového výkonu – úsek, keď možno prevádzkovať nabíjačku EV, umývačku, práčku alebo ohrev vody priamo z vašich panelov a maximalizovať vlastnú spotrebu namiesto odberu zo siete."
       },
       {
         "q": "Odkiaľ pochádzajú solárne údaje?",
@@ -686,11 +686,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Vlastita potrošnja",
-          "text": "Sat vršne snage i najbolji neprekidni prozor za pokretanje punjača EV-a, perilice rublja ili grijača vode izravno sa sunca umjesto iz mreže."
+          "text": "Sat vršne snage i najbolje neprekidno razdoblje za pokretanje punjača EV-a, perilice rublja ili grijača vode izravno sa sunca umjesto iz mreže."
         },
         {
-          "label": "Nowcast i izgledi",
-          "text": "Satelitsko očitanje promatrano naspram prognoze gdje postoji pokrivenost te 7-dnevni izgledi proizvodnje da jednim pogledom vidite sunčane i oblačne dane koji slijede."
+          "label": "Satelitska mjerenja i izgledi",
+          "text": "Satelitsko mjerenje u usporedbi s prognozom, gdje postoji pokrivenost, te 7-dnevni izgledi proizvodnje kako biste na prvi pogled vidjeli sunčane i oblačne dane koji slijede."
         }
       ]
     },
@@ -705,11 +705,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Kada je danas najbolje vrijeme za korištenje solarne energije?",
-        "a": "Podatak najboljeg prozora ističe neprekidne sate vršne snage – razdoblje za pokretanje punjača EV-a, perilice posuđa, perilice rublja ili grijača vode izravno s vaših panela i maksimiziranje vlastite potrošnje umjesto uzimanja iz mreže."
+        "a": "Podatak o najboljem razdoblju ističe neprekidne sate vršne snage – razdoblje za pokretanje punjača EV-a, perilice posuđa, perilice rublja ili grijača vode izravno s vaših panela i maksimiziranje vlastite potrošnje umjesto uzimanja iz mreže."
       },
       {
         "q": "Odakle dolaze solarni podaci?",
-        "a": "Ozračenje i procjene SE izračunavaju se iz numeričkih vremenskih modela putem Open-Meteo, diljem svijeta. Gdje postoji satelitska pokrivenost (Europa, Afrika, Azija i Oceanija), dodaje se promatrani nowcast ozračenja EUMETSAT/JMA za očitanje promatrano naspram prognoze; Sjeverna Amerika trenutačno nema satelitsku pokrivenost zračenja pa koristi samo prognostičke modele."
+        "a": "Ozračenje i procjene SE izračunavaju se iz numeričkih vremenskih modela putem Open-Meteo, diljem svijeta. Gdje postoji satelitska pokrivenost (Europa, Afrika, Azija i Oceanija), dodaje se satelitski izmjereno ozračenje EUMETSAT/JMA radi usporedbe izmjerenog i prognoziranog; Sjeverna Amerika trenutačno nema satelitsku pokrivenost zračenja pa koristi samo prognostičke modele."
       }
     ]
   },
@@ -867,11 +867,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       "groups": [
         {
           "label": "Hozam és veszteségek",
-          "text": "A mai várható termelés kWp-enként, a mögötte álló tiszta égbolt potenciál és a százalék, amit a felhők leszednek – az egyetlen szám, amely megmondja, jó napenergiás nap-e a mai."
+          "text": "A mai várható termelés kWp-enként, a mögötte álló tisztaégbolt-potenciál és a százalék, amit a felhők leszednek – az egyetlen szám, amely megmondja, jó napenergiás nap-e a mai."
         },
         {
           "label": "Saját fogyasztás",
-          "text": "A csúcsteljesítmény órája és a legjobb összefüggő ablak, amelyben az EV-töltőt, mosógépet vagy vízmelegítőt közvetlenül a napból, nem a hálózatról működtetheti."
+          "text": "A csúcsteljesítmény órája és a legjobb összefüggő időablak, amelyben az EV-töltőt, mosógépet vagy vízmelegítőt közvetlenül a napból, nem a hálózatról működtetheti."
         },
         {
           "label": "Azonnali előrejelzés és kilátás",
@@ -885,12 +885,12 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         "a": "Az oldal a mai várható hozamot kWh/kWp formában mutatja minden telepített kWp után – ez a szokásos „fajlagos hozam” mutató. Szorozza meg a rendszere méretével (pl. egy 6 kWp-os tető), hogy megbecsülje a kWh-ját. Élő besugárzásból modellezzük, optimálisan tájolt, fix rendszerre, tipikus teljesítményaránnyal, ezért kezelje jól megalapozott becslésként, nem mérőóra-leolvasásként."
       },
       {
-        "q": "Mi a tiszta égbolt index és a felhőveszteség?",
-        "a": "A tiszta égbolt index az aktuális napbesugárzást hasonlítja össze azzal, amit egy teljesen tiszta ég adna ugyanabban a pillanatban. A „felhőveszteség” ennek a másik oldala a nap folyamán: a potenciális hozam azon százaléka, amit a felhők elvesznek. Az alacsony felhőveszteség erős napenergiás napot jelent."
+        "q": "Mi a tisztaégbolt-index és a felhőveszteség?",
+        "a": "A tisztaégbolt-index az aktuális napbesugárzást hasonlítja össze azzal, amit egy teljesen tiszta ég adna ugyanabban a pillanatban. A „felhőveszteség” ennek a másik oldala a nap folyamán: a potenciális hozam azon százaléka, amit a felhők elvesznek. Az alacsony felhőveszteség erős napenergiás napot jelent."
       },
       {
         "q": "Mikor a legjobb ma napenergiát használni?",
-        "a": "A legjobb ablak mutatója kiemeli a csúcsteljesítmény összefüggő óráit – azt a szakaszt, amikor az EV-töltőt, mosogatógépet, mosógépet vagy vízmelegítőt közvetlenül a paneljeiről működtetheti, és a hálózatról vételezés helyett maximalizálhatja a saját fogyasztást."
+        "a": "A legjobb időablak jelzése kiemeli a csúcsteljesítmény összefüggő óráit – azt a szakaszt, amikor az EV-töltőt, mosogatógépet, mosógépet vagy vízmelegítőt közvetlenül a paneljeiről működtetheti, és a hálózatról vételezés helyett maximalizálhatja a saját fogyasztást."
       },
       {
         "q": "Honnan származnak a napenergia-adatok?",
