@@ -5,6 +5,7 @@
 // these so existing imports keep working while callers are migrated off it. Client-safe deps only.
 import { slugify, countrySlugFromCode } from "@/lib/slug";
 import { pinnedEnglishRegionName } from "@/lib/region-names";
+import { DUPLICATE_PLACE_REDIRECTS } from "@/lib/seo/duplicate-place-redirects";
 import type { City } from "@/lib/world-cities";
 
 const enRegion: Intl.DisplayNames | null = (() => {
@@ -47,7 +48,9 @@ export function cityPath(c: PlaceLike): string {
   const cs = countrySlug(c.countryCode);
   const slug = c.slug && c.slug.length ? c.slug : citySlug(c);
   if (c.shadowed && c.region) return `/weather/${cs}/${c.region}/${slug}`;
-  return `/weather/${cs}/${slug}`;
+  // A hand-checked duplicate record (duplicate-place-redirects.ts) links straight to the page that
+  // stays — every "nearby" or region list would otherwise send crawlers through a 301.
+  return `/weather/${cs}/${DUPLICATE_PLACE_REDIRECTS.get(`${cs}/${slug}`) ?? slug}`;
 }
 
 /**
