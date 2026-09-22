@@ -1,10 +1,11 @@
 "use client";
 
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import { useState } from "react";
 import { tint } from "@/lib/colors";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CalendarCheck, CalendarDays, CloudRain, Droplets, Scale, Sun, Thermometer, type LucideIcon } from "lucide-react";
+import { CalendarCheck, CalendarDays, CloudRain, Droplets, Sun, Thermometer, type LucideIcon } from "lucide-react";
 import { HoverArrow } from "@/components/ui/HoverArrow";
 import { useLocale } from "@/lib/i18n";
 import { localePath } from "@/lib/seo-url";
@@ -81,17 +82,8 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
         { label: t("cmp.crumb") },
       ]} />
 
-      <header>
-        {/* Heading FIRST in the DOM, decorative icon after it — order-* keeps the row looking
-            identical. Why it matters: seo/heading-icon-order.guard.test.ts. */}
-        <div className="flex items-center gap-3">
-          <h1 className="order-2 text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{t("cmp.h1")}</h1>
-          <span className="order-1 grid size-11 shrink-0 place-items-center rounded-2xl" style={{ background: "color-mix(in srgb, var(--color-accent) 12%, transparent)", color: "var(--color-accent)" }}>
-            <Scale className="size-6" aria-hidden="true" />
-          </span>
-        </div>
-        <p className="mt-3 text-sm text-ink-soft">{t("cmp.intro")}</p>
-      </header>
+      {/* Derselbe Kopf wie jede Ansicht (ViewTitle: Menue-Symbol + h1, die h1 zuerst im DOM), 22.09.2026. */}
+      <ViewTitle view="compare" title={t("cmp.h1")} summary={t("cmp.intro")} />
 
       {/* Compare-your-location CTA */}
       <div className="flex flex-col items-start gap-3 rounded-3xl p-5 sm:flex-row sm:items-center sm:justify-between" style={{ background: "linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 16%, transparent), color-mix(in srgb, var(--color-accent) 6%, transparent))", border: "1px solid color-mix(in srgb, var(--color-accent) 25%, transparent)" }}>

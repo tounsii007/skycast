@@ -28,8 +28,7 @@ export default async function CitiesDirectoryPage() {
       {/* Die Zahl ist die des VERZEICHNISSES, nicht die der zwoelf Chips: die Gruppen tragen je
           Land den Bestand des Ortsspeichers. Steht der Speicher nicht, sind alle Zaehler 0 — dann
           lieber gar kein Zaehlsatz als „0 Städte auf dieser Seite". */}
-      <ViewHubLive view="cities" lang="en" total={cityTotal} />
-      <CitiesDirectory groups={groups} popular={popular} />
+      <CitiesDirectory groups={groups} popular={popular} live={<ViewHubLive view="cities" lang="en" total={cityTotal} />} />
       {/* Role-clarifying cross-link → distinguishes this city-first directory from the
           country-first /countries hub (reduces internal browse-intent cannibalisation). */}
       <p className="mt-5 text-sm text-ink-soft">

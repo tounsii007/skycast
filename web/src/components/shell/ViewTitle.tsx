@@ -40,11 +40,12 @@ export function ViewTitle({
   const vi = view ? viewIconFor(view) : null;
   return (
     <header className={cn("flex items-start gap-3 sm:gap-3.5", className)}>
-      {/* Die Kachel steht auf der Hoehe der ERSTEN Titelzeile (32 px Zeilenhoehe am Telefon,
-          36 px ab sm) — mittig zu ihr, nicht zum ganzen Block, damit ein zweizeiliger Titel
-          das Symbol nicht nach unten zieht. */}
-      {vi && <NavIcon icon={vi.icon} tone={vi.tone} size="lg" className="max-sm:-mt-0.5" />}
-      <div className="min-w-0 flex-1">
+      {/* DIE <h1> STEHT IM DOM VOR DER KACHEL, `order-*` setzt die Kachel optisch nach links.
+          Die Kachel wird zu einem <svg> mit aria-hidden — und genau diese Form ("<svg> direkt
+          vor der <h1>") meldete Ahrefs am 31.08.2026 auf allen fuenf Seiten, die sie hatten, als
+          "H1 fehlt" (lib/seo/heading-icon-order.guard.test.ts). Auf dem Bildschirm aendert sich
+          nichts. */}
+      <div className="order-2 min-w-0 flex-1">
         {/* Dieselben Klassen wie die <h1> der Ortsseite (CityWeather) — `text-balance`,
             `hyphens-auto` und `break-words` aus denselben Gruenden: gleichmaessige Zeilen,
             deutsche Komposita, Sprachen ohne Trennmuster.
@@ -61,6 +62,10 @@ export function ViewTitle({
         {summary && <p className="mt-1.5 max-w-[75ch] text-sm leading-relaxed text-ink-soft text-pretty">{summary}</p>}
         {children}
       </div>
+      {/* Die Kachel steht auf der Hoehe der ERSTEN Titelzeile (32 px Zeilenhoehe am Telefon,
+          36 px ab sm) — mittig zu ihr, nicht zum ganzen Block, damit ein zweizeiliger Titel
+          das Symbol nicht nach unten zieht. */}
+      {vi && <NavIcon icon={vi.icon} tone={vi.tone} size="lg" className="order-1 max-sm:-mt-0.5" />}
     </header>
   );
 }

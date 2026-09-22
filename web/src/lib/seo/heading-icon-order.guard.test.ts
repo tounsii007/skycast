@@ -46,7 +46,11 @@ const LOOKBEHIND = 700;
  * carrying aria-hidden. The aria-hidden part is what keeps this specific — a <Link> or a <span>
  * ahead of a heading is fine and common; a hidden glyph is the thing that becomes inline <svg>.
  */
-const ICON = /<(?:[A-Z][A-Za-z0-9]*|svg)\b[^>]*aria-hidden/;
+const ICON = /<(?:[A-Z][A-Za-z0-9]*|svg)\b[^>]*aria-hidden|<(?:NavIcon|IconTile)\b/;
+// NavIcon and IconTile set aria-hidden INSIDE the component, so the JSX at the call site carries
+// no attribute to match. They render exactly the <span><svg/></span> this guard exists for — the
+// shared view header (ViewTitle, 22.09.2026) first put one ahead of its <h1> on ~90 pages and the
+// attribute-only pattern never noticed.
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -107,6 +111,9 @@ describe("no <h1> sits downstream of a decorative icon", () => {
     ];
     for (const f of fixed) {
       const src = readFileSync(join("src", f), "utf8");
+      // Since 22.09.2026 some of them draw their heading with the shared ViewTitle, which carries
+      // the pairing itself (next test) — a file that renders it has nothing left to order.
+      if (src.includes("<ViewTitle")) continue;
       const h1 = src.indexOf("<h1");
       expect(h1, `${f}: no <h1> at all`).toBeGreaterThan(-1);
       expect(
@@ -114,5 +121,14 @@ describe("no <h1> sits downstream of a decorative icon", () => {
         `${f}: the heading row lost its order-* pairing`,
       ).toBe(true);
     }
+  });
+
+  it("the shared view header renders its <h1> ahead of the tile", () => {
+    const src = stripComments(readFileSync(join("src", "components/shell/ViewTitle.tsx"), "utf8"));
+    const h1 = src.indexOf("<h1");
+    const tile = src.indexOf("<NavIcon");
+    expect(h1).toBeGreaterThan(-1);
+    expect(tile, "ViewTitle draws the tile before its <h1> in DOM order").toBeGreaterThan(h1);
+    expect(src.slice(tile, tile + 200)).toMatch(/\border-1\b/);
   });
 });

@@ -5,9 +5,9 @@
 // crawlable HTML stays correct; after mount the destination NAMES + headings re-localize to the
 // visitor's APP language. The server passes English-name seeds + emits the JSON-LD, keeping the
 // server-only worldDestinations (locations dataset) out of the client bundle. Mirrors SkiHubView.
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CalendarCheck } from "lucide-react";
 import { HoverArrow } from "@/components/ui/HoverArrow";
 import { useLocale } from "@/lib/i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -73,23 +73,8 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
         <span className="capitalize text-ink-soft">{t("bt.crumb")}</span>
       </nav>
 
-      {/* Hero: ruhiger Reise-/Saison-Farbverlauf mit H1 + Intro */}
-      <header className="animate-rise relative overflow-hidden rounded-3xl ring-1 ring-white/10">
-        <div className="relative min-h-40 p-5 sm:p-6" style={{ background: "linear-gradient(135deg, color-mix(in srgb, var(--color-teal) 20%, transparent), color-mix(in srgb, var(--color-azure) 12%, transparent) 45%, transparent)" }}>
-          <div className="pointer-events-none absolute -right-10 -top-10 size-56 rounded-full opacity-40 blur-3xl" style={{ background: "radial-gradient(circle, color-mix(in srgb, var(--color-teal) 33%, transparent), transparent 70%)" }} aria-hidden="true" />
-          <div className="relative flex h-full flex-col justify-end gap-2">
-            {/* Heading FIRST in the DOM, decorative icon after it — order-* keeps the row looking
-                identical. Why it matters: seo/heading-icon-order.guard.test.ts. */}
-            <div className="flex items-center gap-3">
-              <h1 className="order-2 text-2xl font-bold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{t("bt.h1")}</h1>
-              <span className="order-1 grid size-11 shrink-0 place-items-center rounded-2xl ring-1 ring-white/15" style={{ background: "color-mix(in srgb, var(--color-teal) 15%, transparent)", color: "var(--color-teal)" }}>
-                <CalendarCheck className="size-6" aria-hidden="true" />
-              </span>
-            </div>
-            <p className="text-sm text-ink-soft">{t("bt.intro")}</p>
-          </div>
-        </div>
-      </header>
+      {/* Derselbe Kopf wie jede Ansicht (ViewTitle: Menue-Symbol + h1, die h1 zuerst im DOM), 22.09.2026. */}
+      <ViewTitle view="best-time" title={t("bt.h1")} summary={t("bt.intro")} />
 
       {/* Entry point for the visitor's OWN city. The hub lists curated travel destinations only,
           so someone looking up their own town had no route to its page even though it renders

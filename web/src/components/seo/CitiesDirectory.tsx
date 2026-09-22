@@ -6,7 +6,8 @@
 // present as the crawl bridge; the client then localizes names, sorts A–Z by localized country
 // name, and layers on three personal sections — Cities near you (from geolocation), Recently
 // viewed (search history) and Popular cities. The JSON-LD is emitted server-side by the page.
-import { useEffect, useMemo, useRef, useState } from "react";
+import { ViewTitle } from "@/components/shell/ViewTitle";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { tint } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
 import Link from "next/link";
@@ -99,7 +100,7 @@ function CityChip({ city, code, prefix }: { city: DirCity; code: string; prefix:
 // without it a crawler saw an English directory under a localized hreflang. The un-prefixed route
 // omits it and keeps the client-localized behaviour. The personalized sections (nearby, recents)
 // stay mount-gated either way, so SSR stays deterministic.
-export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[]; popular: DirCity[]; lang?: string }) {
+export function CitiesDirectory({ groups, popular, lang, live }: { groups: DirGroup[]; popular: DirCity[]; lang?: string; /** Die Livekarte (ViewHubLive) — nach dem Kopf statt ueber den Brotkrumen (22.09.2026). */ live?: ReactNode }) {
   const loc = useLocale();
   const tRoute = useRouteDict();
   const code = lang ?? loc.code;
@@ -194,17 +195,10 @@ export function CitiesDirectory({ groups, popular, lang }: { groups: DirGroup[];
     <div className="space-y-4 pb-6">
       <Breadcrumb ariaLabel={seoDict(code as PageLang).breadcrumb} items={[{ label: h("home"), href: "/" }, { label: h("dir.crumb") }]} />
 
-      <header>
-        {/* Heading FIRST in the DOM, decorative icon after it — order-* keeps the row looking
-            identical. Why it matters: seo/heading-icon-order.guard.test.ts. */}
-        <div className="flex items-center gap-3">
-          <h1 className="order-2 text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{h("dir.h1")}</h1>
-          <span className="order-1 grid size-11 shrink-0 place-items-center rounded-2xl" style={{ background: "color-mix(in srgb, var(--color-azure) 12%, transparent)", color: "var(--color-azure)" }}>
-            <Building2 className="size-6" aria-hidden="true" />
-          </span>
-        </div>
-        <p className="mt-3 text-sm text-ink-soft">{h("dir.intro")}</p>
-      </header>
+      {/* Derselbe Kopf wie jede Ansicht (ViewTitle: Menue-Symbol + h1, die h1 zuerst im DOM), 22.09.2026. */}
+      <ViewTitle view="cities" title={h("dir.h1")} summary={h("dir.intro")} />
+
+      {live}
 
       {/* Search */}
       <div className="relative">

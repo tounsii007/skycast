@@ -52,8 +52,7 @@ export default async function LocalizedCitiesDirectoryPage({ params }: { params:
       {/* Die Zahl ist die des VERZEICHNISSES, nicht die der zwoelf Chips: die Gruppen tragen je
           Land den Bestand des Ortsspeichers. Steht der Speicher nicht, sind alle Zaehler 0 — dann
           lieber gar kein Zaehlsatz als „0 Städte auf dieser Seite". */}
-      <ViewHubLive view="cities" lang={seed} total={cityTotal} />
-      <CitiesDirectory groups={groups} popular={popular} lang={seed} />
+      <CitiesDirectory groups={groups} popular={popular} lang={seed} live={<ViewHubLive view="cities" lang={seed} total={cityTotal} />} />
       <p className="mt-5 text-sm text-ink-soft">
         <Link href={`${prefix}/weather-countries`} className="inline-flex min-h-6 items-center font-medium text-brand hover:underline">{tstr(seed, "ctry.title")}</Link>
       </p>

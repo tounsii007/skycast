@@ -6,9 +6,10 @@
 // temperature (the old client /api/briefs batch was capped and dropped the long tail). This
 // client component localizes the names, shows a flag + temp, and adds search + a continent
 // filter. SSR (default 'en') renders the English title for SEO; the user sees their language.
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Search, ArrowDownAZ, Thermometer, Globe } from "lucide-react";
+import { Search, ArrowDownAZ, Thermometer } from "lucide-react";
 import { useLocale, localeTag } from "@/lib/i18n";
 import { indexBucket, indexLetters } from "@/lib/letter-index";
 import { useRouteDict } from "@/components/i18n/RouteDictProvider";
@@ -228,21 +229,8 @@ export function CountriesExplorer({ countries, temps, lang, ssr }: { countries: 
         <span className="text-ink-soft">{t("ctry.title")}</span>
       </nav>
 
-      <header className="relative overflow-hidden rounded-3xl glass p-5 sm:p-6">
-        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(120% 150% at 100% 0%, color-mix(in srgb, var(--color-azure) 15%, transparent), transparent 60%), linear-gradient(135deg, color-mix(in srgb, var(--color-teal) 12%, transparent), transparent 55%)" }} />
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[3px]" style={{ background: "linear-gradient(90deg, var(--color-azure), var(--color-teal))" }} />
-        {/* Heading FIRST in the DOM, decorative icon after it — order-* keeps the row looking
-            identical. Why it matters: seo/heading-icon-order.guard.test.ts. */}
-        <div className="relative flex items-center gap-3">
-          <div className="order-2">
-            <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{t("ctry.title")}</h1>
-            <p className="mt-1 text-sm text-ink-soft">{t("ctry.intro")}</p>
-          </div>
-          <span className="order-1 grid size-11 shrink-0 place-items-center rounded-2xl ring-1 ring-veil-strong" style={{ background: "color-mix(in srgb, var(--color-azure) 12%, transparent)", color: "var(--color-azure)" }}>
-            <Globe className="size-6" aria-hidden="true" />
-          </span>
-        </div>
-      </header>
+      {/* Derselbe Kopf wie jede Ansicht (ViewTitle: Menue-Symbol + h1, die h1 zuerst im DOM), 22.09.2026. */}
+      <ViewTitle view="countries" title={t("ctry.title")} summary={t("ctry.intro")} />
 
       <div className="relative">
         <Search className="absolute start-3.5 top-1/2 z-10 size-4 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
