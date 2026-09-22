@@ -35,8 +35,6 @@ export default async function HourlyPage() {
       <PageHeading titleKey="page.hourlyTitle" descKey="page.hourlyDesc" withPlace />
       {/* Crawlable intro + FAQ live OUTSIDE the DashboardGate (which geolocation-gates
           the live strip/table on the client) so they are always in the SSR HTML. */}
-      {/* Visible data-source + freshness cue (SSR EN, the indexable surface). */}
-      <FreshnessNote lang="en" className="mb-4" />
       {/* KEIN LONDON-BEISPIEL MEHR. Hier stand eine 24-Zeilen-Tabelle mit Londoner Werten —
           fuer Crawler, fuer Besucher ohne JavaScript und fuer den Moment, bevor der eigene Ort
           aufgeloest ist. Genau dieser Moment war das Problem: die Seite oeffnete mit den Daten
@@ -47,7 +45,7 @@ export default async function HourlyPage() {
           verloren geht, ist eine Tabelle mit Beispielwerten — und ein Grund, sie
           misszuverstehen. */}
       <DashboardGate>
-        <div className="grid content-start gap-3 sm:gap-4">
+        <div className="grid content-start gap-4">
           <HourlyStrip />
           {/* Ad — between the interactive strip and the detailed table (never over
               live weather data; hidden on mobile, which shows the inline banner below). */}
@@ -62,6 +60,10 @@ export default async function HourlyPage() {
       <ViewFaq view="hourly" />
       <ViewIntro view="hourly" />
       <ViewExplore view="hourly" />
+      {/* Der Datenhinweis steht am ENDE, wie "Laufend aktualisiert. Daten: …" auf der
+          Wetterseite — zwischen Kopf und erster Karte war er eine lose Zeile, die den Kopf
+          von seinen Daten trennte (22.09.2026). Sichtbar im SSR-EN, der indexierbaren Fassung. */}
+      <FreshnessNote lang="en" className="mt-6" />
     </div>
   );
 }

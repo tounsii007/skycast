@@ -16,9 +16,11 @@ export function ViewIntro({ view, lang: propLang }: { view: string; lang?: strin
   const intro = viewIntro(view, propLang ?? code);
   if (!intro) return null;
   return (
-    // mt-8: all 50 call sites place this right after ViewFaq, whose card ends flush — without
-    // it the lead sat glued to the FAQ's bottom edge (reported 11.09.2026).
-    <section className="mt-8 mb-6" aria-label="Overview">
+    // mt-6: all 50 call sites place this right after ViewFaq, whose card ends flush — without
+    // a margin the lead sat glued to the FAQ's bottom edge (reported 11.09.2026). 24 px, not the
+    // former 32: prose after a card sits a little further off than card after card (16 px), as on
+    // the weather page, but it no longer reads as a new part of the page.
+    <section className="mt-6 mb-4" aria-label="Overview">
       <p className="text-sm leading-relaxed text-ink-soft">{intro.lead}</p>
       <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {intro.groups.map((g) => (

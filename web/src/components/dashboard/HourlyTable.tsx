@@ -90,7 +90,10 @@ export function HourlyTable() {
   return (
     <GlassCard edge="ring">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <CardLabel>{t("sec.hourly")}</CardLabel>
+        {/* "…für 48 Stunden": die Stundenleiste direkt darueber heisst schon "Stündliche
+            Vorhersage", und zwei gleichlautende Karten untereinander lasen sich wie ein
+            doppelt gerenderter Block (22.09.2026). */}
+        <CardLabel>{t("home.d.hourly")}</CardLabel>
         {/* Export the FULL 48h (not just the expanded rows) as CSV / JSON / XML / PDF. */}
         <HourlyExportMenu hours={hours} csvHeader={csvHeader} csvRows={csvRows} place={place.name} title={t("sec.hourly")} />
       </div>
@@ -120,7 +123,7 @@ export function HourlyTable() {
                 <Fragment key={h.time}>
                   {(isNow || newDay) && (
                     <tr>
-                      <td colSpan={12} className="pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wide text-brand">
+                      <td colSpan={12} className="pb-1 pt-3 text-[11px] font-semibold text-brand">
                         {dayLabel(h.time)}
                       </td>
                     </tr>

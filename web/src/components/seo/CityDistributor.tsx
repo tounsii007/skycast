@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Flag } from "@/components/ui/Flag";
-import { countrySlug } from "@/lib/seo/place-format";
-import { localizedCity } from "@/lib/place-i18n";
+import { countryName, countrySlug } from "@/lib/seo/place-format";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { POPULAR_CITIES_BY_REGION, type PopularCity } from "@/lib/seo/popular-cities";
@@ -90,13 +90,12 @@ export function CityDistributor({ lang, kind }: { lang: string; kind: "hourly" |
                   key={`${c.cc}/${c.slug}`}
                   className={i < 3 ? "contents" : i < 5 ? "hidden sm:contents" : "hidden"}
                 >
-                <Link
-                  href={href(c)}
-                  className="group chip-lead shrink-0"
-                >
-                  <span className="grid size-5 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[11px] ring-1 ring-white/10 transition group-hover:ring-brand/30">
-                    <Flag code={c.cc} />
-                  </span>
+                {/* Derselbe Chip wie "Weltweit" direkt darunter und auf der Wetterseite: rechteckige
+                    Flagge vorn, Name — nicht mehr die runde Flaggenmuenze (chip-lead), die neben
+                    dem Weltweit-Streifen eine zweite Form fuer dieselbe Sache war (22.09.2026).
+                    Die Gruppe nennt nur die Region, also traegt die Flagge das Land: `label`. */}
+                <Link href={href(c)} className="chip-icon shrink-0">
+                  <Flag code={c.cc} label={localizedCountry(c.cc, lang, countryName(c.cc))} className="-ms-0.5" />
                   {localizedCity(c.name, lang, c.cc)}
                 </Link>
                 </span>

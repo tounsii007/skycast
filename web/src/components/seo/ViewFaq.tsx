@@ -18,7 +18,9 @@ export function ViewFaq({ view, lang: propLang }: { view: string; lang?: string 
   if (!items.length) return null;
   const heading = propLang ? tRoute("ev.faqHeading") : t("ev.faqHeading");
   return (
-    <div className="mt-10">
+    // mt-4 = der Kartenabstand der Wetterseite (space-y-4). Hier standen 40 px, die FAQ wirkte
+    // wie ein neuer Seitenteil statt wie die naechste Karte (22.09.2026).
+    <div className="mt-4">
       <FaqList faqs={items} lang={propLang ?? code} heading={heading} />
     </div>
   );

@@ -100,7 +100,7 @@ export async function ViewExplore({ view, lang }: { view: string; lang?: string 
     // Seit 22.09.2026 in einer Glaskarte wie die Verweiskarten der Wetterseite ("Mehr fuer …",
     // "Weltweit"): vorher standen Ueberschrift und 24 Links lose auf dem Hintergrund, als einziger
     // Block der Ansicht ohne Karte, und die Querverweise waren Glas-Pillen statt `chip`.
-    <section aria-labelledby={`explore-${view}`} className="mt-6 hidden gap-4 rounded-3xl glass p-5 lg:grid">
+    <section aria-labelledby={`explore-${view}`} className="mt-4 hidden gap-4 rounded-3xl glass p-5 lg:grid">
       <nav aria-label={heading} className="grid gap-2">
         <h2 id={`explore-${view}`} className="text-sm font-semibold text-ink">
           {heading}

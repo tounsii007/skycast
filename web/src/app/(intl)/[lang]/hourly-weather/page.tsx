@@ -59,7 +59,6 @@ export default async function LocalizedHourlyPage({ params }: { params: Promise<
       <ViewJsonLd view="hourly" lang={lang} />
       <ViewBreadcrumb titleKey="page.hourlyTitle" className="mb-2" lang={lang} />
       <PageHeading titleKey="page.hourlyTitle" descKey="page.hourlyDesc" lang={lang} withPlace />
-      <FreshnessNote lang={lang} className="mb-4" />
       {/* KEIN LONDON-BEISPIEL MEHR. Hier stand eine 24-Zeilen-Tabelle mit Londoner Werten —
           fuer Crawler, fuer Besucher ohne JavaScript und fuer den Moment, bevor der eigene Ort
           aufgeloest ist. Genau dieser Moment war das Problem: die Seite oeffnete mit den Daten
@@ -70,7 +69,7 @@ export default async function LocalizedHourlyPage({ params }: { params: Promise<
           verloren geht, ist eine Tabelle mit Beispielwerten — und ein Grund, sie
           misszuverstehen. */}
       <DashboardGate>
-        <div className="grid content-start gap-3 sm:gap-4">
+        <div className="grid content-start gap-4">
           <HourlyStrip />
           <AdBanner />
           <HourlyTable />
@@ -83,6 +82,10 @@ export default async function LocalizedHourlyPage({ params }: { params: Promise<
       <ViewFaq view="hourly" lang={lang} />
       <ViewIntro view="hourly" lang={lang} />
       <ViewExplore view="hourly" lang={lang} />
+      {/* Der Datenhinweis steht am ENDE, wie "Laufend aktualisiert. Daten: …" auf der
+          Wetterseite — zwischen Kopf und erster Karte war er eine lose Zeile, die den Kopf
+          von seinen Daten trennte (22.09.2026). */}
+      <FreshnessNote lang={lang} className="mt-6" />
     </div>
   );
 }
