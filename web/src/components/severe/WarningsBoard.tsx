@@ -6,6 +6,8 @@
 // in PRE-LOCALIZED from the server component (no i18n here) so SSR stays in the
 // page language. framer-motion `m` (LazyMotion provider lives at the app root).
 import { m as motion, useReducedMotion } from "framer-motion";
+import { ShieldCheck, TriangleAlert } from "lucide-react";
+import { IconTile } from "@/components/ui/IconTile";
 
 export type BoardItem = { id: string; icon: string; title: string; area?: string };
 export type BoardGroup = { key: string; label: string; color: string; countLabel: string; items: BoardItem[] };
@@ -13,7 +15,6 @@ export type BoardGroup = { key: string; label: string; color: string; countLabel
 type Props = {
   clear: boolean;
   statusColor: string; // green when clear, else the top-severity accent
-  statusIcon: string;
   statusTitle: string;
   statusDesc: string;
   total: number;
@@ -22,7 +23,7 @@ type Props = {
   groups: BoardGroup[];
 };
 
-export function WarningsBoard({ clear, statusColor, statusIcon, statusTitle, statusDesc, total, counts, groups }: Props) {
+export function WarningsBoard({ clear, statusColor, statusTitle, statusDesc, total, counts, groups }: Props) {
   const reduce = useReducedMotion();
   const rise = (i = 0) =>
     reduce
@@ -53,13 +54,15 @@ export function WarningsBoard({ clear, statusColor, statusIcon, statusTitle, sta
           />
         )}
         <div className="relative flex items-center gap-4">
+          {/* Die Symbolkachel der App (IconTile) mit Lucide-Schild bzw. -Warndreieck — dasselbe
+              Zeichen, das der Unwetter-Hub fuer "keine Warnungen" zeigt; vorher ein Emoji (✅/⚠️),
+              das je Betriebssystem anders aussah (22.09.2026). */}
           <motion.span
             aria-hidden
-            className="grid size-14 shrink-0 place-items-center rounded-2xl text-3xl"
-            style={{ background: `color-mix(in oklab, ${statusColor} 20%, transparent)` }}
+            className="shrink-0"
             {...(reduce ? {} : { initial: { scale: 0.6, opacity: 0 }, animate: { scale: 1, opacity: 1 }, transition: { type: "spring", stiffness: 260, damping: 18, delay: 0.1 } })}
           >
-            {statusIcon}
+            <IconTile icon={clear ? ShieldCheck : TriangleAlert} color={statusColor} size="xl" />
           </motion.span>
           <div className="min-w-0">
             <div className="text-lg font-semibold tracking-tight text-ink" style={{ color: clear ? undefined : statusColor }}>

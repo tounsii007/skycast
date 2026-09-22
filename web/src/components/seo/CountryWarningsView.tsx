@@ -1,3 +1,4 @@
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -104,14 +105,12 @@ export async function CountryWarningsView({ slug, lang }: { slug: string; lang: 
         <span className="text-ink-soft">{s("crumb")}</span>
       </nav>
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{s("h1", { country })}</h1>
-      </header>
+      {/* Derselbe Kopf wie jede Ansicht (ViewTitle: Menue-Symbol + h1), 22.09.2026. */}
+      <ViewTitle view="severe" title={s("h1", { country })} />
 
       <WarningsBoard
         clear={clear}
         statusColor={statusColor}
-        statusIcon={clear ? "✅" : "⚠️"}
         statusTitle={clear ? s("noneTitle") : SEV_LABEL[topSev]}
         statusDesc={clear ? s("noneBody", { country }) : summary}
         total={warns.length}

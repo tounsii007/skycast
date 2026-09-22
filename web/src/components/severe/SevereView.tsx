@@ -23,6 +23,7 @@ import { ACCENTS, tint } from "@/lib/colors";
 import { svgCoord } from "@/lib/svg-coord";
 import { cn } from "@/lib/cn";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
+import { IconTile } from "@/components/ui/IconTile";
 import { Gauge } from "@/components/ui/Gauge";
 import { HeatStrip } from "@/components/ui/HeatStrip";
 import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
@@ -294,9 +295,7 @@ function PrecipNowcast({ sv, t, tag, units, wide }: { sv: Severe; t: T; tag: str
       <CardLabel>{t("sev.nowcast")}</CardLabel>
       {!anyRain ? (
         <div className="mt-3 flex flex-1 items-center gap-3 rounded-2xl px-4 py-4" style={{ background: tint(ACCENTS.good, 10), boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.good, 26)}` }}>
-          <span className="grid size-11 shrink-0 place-items-center rounded-xl" style={{ background: tint(ACCENTS.good, 16), color: ACCENTS.good }}>
-            <UmbrellaOff className="size-5" aria-hidden="true" />
-          </span>
+          <IconTile icon={UmbrellaOff} color={ACCENTS.good} size="lg" />
           <div className="min-w-0">
             <div className="text-base font-semibold" style={{ color: ACCENTS.good }}>{headline}</div>
             {n > 1 && <div className="tnum mt-0.5 text-[11px] text-ink-dim" dir="ltr">{wideRange(hhmm(0), hhmm(n - 1), tag)}</div>}
@@ -452,9 +451,13 @@ function HazardMatrix({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
   const quiet = sv.hazards.filter((h) => h.score === 0);
   if (active.length === 0 && quiet.length === 0) return null;
   return (
-    <div>
-      <CardLabel as="h2" className="mb-3">{t("sev.hazards")}</CardLabel>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+    // EINE Karte mit Ueberschrift, die Gefahren als Unterkacheln darin (22.09.2026) — wie "Heute"
+    // auf Uebersicht und Wetterseite. Vorher stand die Ueberschrift frei auf dem Hintergrund und
+    // jede Gefahr war eine eigene Glaskarte, die sich beim Zeigen hob und bei hohem Wert einen
+    // umlaufenden Farbrand trug.
+    <GlassCard>
+      <CardLabel as="h2">{t("sev.hazards")}</CardLabel>
+      <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
           {active.map((h, i) => {
             const Icon = HAZARD_ICON[h.key];
             const score = h.score ?? 0;
@@ -466,14 +469,12 @@ function HazardMatrix({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
                 initial={reduce ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: reduce ? 0 : i * 0.05, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
-                whileHover={reduce ? undefined : { y: -3 }}
+                className="h-full"
               >
-                <GlassCard padded={false} className="h-full p-3" edge={hot ? "spin" : undefined} edgeColor={color}>
-                  <div className="flex items-center gap-2">
-                    <span className="grid size-6 shrink-0 place-items-center rounded-lg" style={{ background: tint(color, 16), color }}>
-                      <Icon className="size-3.5" aria-hidden="true" />
-                    </span>
-                    <span className="truncate text-[11px] font-semibold text-ink-soft">{t(`sev.haz.${h.key}`)}</span>
+                <div className="metric-tile h-full px-3 py-3">
+                  <div className="relative flex items-center gap-1.5">
+                    <Icon className="size-3.5 shrink-0" style={{ color }} aria-hidden="true" />
+                    <span className="truncate text-[11px] font-medium text-ink-dim">{t(`sev.haz.${h.key}`)}</span>
                   </div>
                   <div className="mt-2 grid place-items-center">
                     <Gauge value={score} max={100} color={color} size={76} thickness={7} label={n0(score, tag)} labelNode={<CountUp value={score} format={(v) => n0(v, tag)} />} name={t(`sev.haz.${h.key}`)} tip={{ label: t(`sev.haz.${h.key}`), value: `${n0(score, tag)} / 100`, sub: tierLabel(score), accent: color }} />
@@ -488,19 +489,17 @@ function HazardMatrix({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
                       {tierLabel(score)}
                     </motion.span>
                   </div>
-                </GlassCard>
+                </div>
               </motion.div>
             );
           })}
         {quiet.length > 0 && (
-          <GlassCard padded={false} className={cn("h-full p-3", QUIET_SPAN_BASE[active.length % 2], QUIET_SPAN_SM[active.length % 3], QUIET_SPAN_LG[active.length % 6])}>
-            <div className="flex items-center gap-2">
-              <span className="grid size-6 shrink-0 place-items-center rounded-lg" style={{ background: tint(ACCENTS.good, 16), color: ACCENTS.good }}>
-                <ShieldCheck className="size-3.5" aria-hidden="true" />
-              </span>
-              <span className="truncate text-[11px] font-semibold text-ink-soft">{t("sev.lvlNone")}</span>
+          <div className={cn("metric-tile h-full px-3 py-3", QUIET_SPAN_BASE[active.length % 2], QUIET_SPAN_SM[active.length % 3], QUIET_SPAN_LG[active.length % 6])}>
+            <div className="relative flex items-center gap-1.5">
+              <ShieldCheck className="size-3.5 shrink-0" style={{ color: ACCENTS.good }} aria-hidden="true" />
+              <span className="truncate text-[11px] font-medium text-ink-dim">{t("sev.lvlNone")}</span>
             </div>
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="relative mt-3 flex flex-wrap gap-2">
               {quiet.map((h) => {
                 const Icon = HAZARD_ICON[h.key];
                 return (
@@ -511,10 +510,10 @@ function HazardMatrix({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
                 );
               })}
             </div>
-          </GlassCard>
+          </div>
         )}
       </div>
-    </div>
+    </GlassCard>
   );
 }
 
@@ -609,9 +608,7 @@ function Warnings({ warnings, t, tag }: { warnings: WeatherAlert[]; t: T; tag: s
       </div>
       {warnings.length === 0 ? (
         <div className="mt-3 flex items-center gap-3">
-          <span className="grid size-9 shrink-0 place-items-center rounded-xl" style={{ background: tint(ACCENTS.good, 14), color: ACCENTS.good }}>
-            <ShieldCheck className="size-5" aria-hidden="true" />
-          </span>
+          <IconTile icon={ShieldCheck} color={ACCENTS.good} size="md" />
           <p className="text-sm font-medium text-ink-soft">{t("sev.noWarnings")}</p>
         </div>
       ) : (

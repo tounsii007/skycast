@@ -25,7 +25,7 @@ const counts = [{ key: "warning", label: "Warnings", color: "#f00", n: 2, nLabel
 describe("WarningsBoard", () => {
   it("renders the status pill + accented warning cards with titles and areas", () => {
     const html = renderToStaticMarkup(
-      <WarningsBoard clear={false} statusColor="#f00" statusIcon="⚠️" statusTitle="Warnings" statusDesc="2 active warnings for Italy" total={2} counts={counts} groups={groups} />,
+      <WarningsBoard clear={false} statusColor="#f00" statusTitle="Warnings" statusDesc="2 active warnings for Italy" total={2} counts={counts} groups={groups} />,
     );
     expect(html).toContain("Warnings");
     expect(html).toContain("2 active warnings for Italy");
@@ -36,7 +36,7 @@ describe("WarningsBoard", () => {
 
   it("renders the all-clear state without any warning group", () => {
     const html = renderToStaticMarkup(
-      <WarningsBoard clear statusColor="#0a0" statusIcon="✅" statusTitle="No active warnings" statusDesc="All clear in Luxembourg" total={0} counts={[]} groups={[]} />,
+      <WarningsBoard clear statusColor="#0a0" statusTitle="No active warnings" statusDesc="All clear in Luxembourg" total={0} counts={[]} groups={[]} />,
     );
     expect(html).toContain("No active warnings");
     expect(html).toContain("All clear in Luxembourg");

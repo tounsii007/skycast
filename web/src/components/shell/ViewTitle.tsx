@@ -47,8 +47,15 @@ export function ViewTitle({
       <div className="min-w-0 flex-1">
         {/* Dieselben Klassen wie die <h1> der Ortsseite (CityWeather) — `text-balance`,
             `hyphens-auto` und `break-words` aus denselben Gruenden: gleichmaessige Zeilen,
-            deutsche Komposita, Sprachen ohne Trennmuster. */}
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">
+            deutsche Komposita, Sprachen ohne Trennmuster.
+
+            Dazu `hyphenate-limit-chars: 12 6 6`: getrennt wird nur ein Wort ab 12 Zeichen, und
+            jede Haelfte behaelt mindestens 6. Neben der Symbolkachel ist die Zeile am Telefon
+            ~48 px schmaler, und `text-balance` griff dann zur Trennung, um zwei gleich lange
+            Zeilen zu bauen: "Wetterwarnun-/gen Deutschland" (gemessen 22.09.2026, 390 px). Mit
+            der Grenze bricht der Titel am Wortende; "Niederschlags-/wahrscheinlichkeit" darf
+            weiterhin getrennt werden. */}
+        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words [hyphenate-limit-chars:12_6_6] sm:text-3xl">
           {title}
         </h1>
         {summary && <p className="mt-1.5 max-w-[75ch] text-sm leading-relaxed text-ink-soft text-pretty">{summary}</p>}
