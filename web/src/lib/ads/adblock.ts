@@ -149,7 +149,7 @@ const STRINGS: Record<string, AdblockStrings> = {
   },
   pt: {
     title: "Os anúncios mantêm o {brand} gratuito",
-    body: "Parece que um bloqueador está a ocultar os nossos anúncios. Eles são leves e nunca atrapalham — permiti-los neste site mantém a aplicação gratuita para todos.",
+    body: "Parece que um bloqueador está a ocultar os nossos anúncios. São leves e nunca atrapalham — permiti-los neste site mantém a aplicação gratuita para todos.",
     dismiss: "Entendi",
     how: "Como permitir anúncios",
     howBody: "Clique no ícone do seu bloqueador na barra de ferramentas, escolha «Pausar» ou «Permitir anúncios neste site» e recarregue a página.",

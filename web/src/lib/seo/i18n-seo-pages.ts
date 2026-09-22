@@ -2414,7 +2414,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "pollen.risk.0": "Nenhum",
     "pollen.risk.1": "Baixo",
     "pollen.risk.2": "Moderado",
-    "pollen.risk.3": "Elevado",
+    "pollen.risk.3": "Acrescido",
     "pollen.risk.4": "Muito elevado",
     "pollen.adviceNone": "{city}: de momento, não há dados de pólen disponíveis.",
     "pollen.adviceLow": "Os níveis de pólen são baixos em todos os tipos — condições excelentes para quem sofre de alergias.",

@@ -218,14 +218,14 @@ export const CONTENT = {
 
   pt: {
     title: 'Weathervio: Radar Meteo',
-    short: 'Radar meteorológico ao vivo, previsão horária e 15 dias, ar e clima com IA.',
+    short: 'Radar meteorológico ao vivo, previsão horária e a 15 dias, qualidade do ar e IA.',
     tagline: 'A previsão que se antecipa — radar ao vivo, IA e precisão profissional.',
     intro:
       'O Weathervio transforma dados meteorológicos em decisões concretas. Previsão horária e a 15 dias hiperlocal, radar de chuva animado em ecrã inteiro, qualidade do ar e pólen, alertas de tempo severo e um copiloto de IA que explica o que o céu vai fazer — em todo o mundo, em 34 idiomas, grátis.',
     featuresHdr: 'TUDO O QUE O CÉU LHE PODE DIZER',
     features: [
       'Radar meteorológico ao vivo — chuva, nuvens, temperatura e vento animados em 8 estilos de mapa',
-      'Previsão horária e 15 dias — precisa, hiperlocal, com sensação térmica e probabilidade de chuva',
+      'Previsão horária e a 15 dias — precisa, hiperlocal, com sensação térmica e probabilidade de chuva',
       'Nowcast ao minuto — «chuva em 12 min», exatamente onde está',
       'Copiloto meteorológico com IA — pergunte o que quiser e receba uma resposta clara',
       'Qualidade do ar e pólen — AQI (UE), tendência de 24 h e previsão de pólen a 4 dias',
@@ -244,7 +244,7 @@ export const CONTENT = {
       '100 % grátis — sem conta para consultar o tempo',
     ],
     privacy:
-      'Privacidade em primeiro lugar: apenas localização aproximada, sem rastreio, sem anúncios que o perseguem. A sua localização só sai da app para obter a previsão.',
+      'Privacidade em primeiro lugar: apenas localização aproximada, sem rastreio, sem anúncios que o persigam. A sua localização só sai da app para obter a previsão.',
     cta: 'Descarregue o Weathervio e nunca mais seja surpreendido pelo céu.',
     keywords: [
       'tempo', 'radar meteorológico', 'previsão do tempo', 'radar de chuva', 'mapa do tempo',
@@ -817,7 +817,7 @@ export const CONTENT = {
       'Výstrahy před nebezpečným počasím – oficiální výstrahy + chytrá oznámení',
       'Cestování a objevování – najděte nejlepší počasí ve městech, na plážích a lyžařských střediscích',
       'Porovnání měst – dvě místa vedle sebe, než vyrazíte',
-      'Předpovědi Pro – solár, větrná energie, letectví, zemědělství, riziko požárů a bouřek',
+      'Předpovědi Pro – solární a větrná energie, letectví, zemědělství, riziko požárů a bouřek',
       'Historické klima a dlouhodobý výhled – rekordy a nadcházející sezóna',
       'Widget na domovské obrazovce – počasí na první pohled, vždy aktuální',
       'Krásný design – glassmorphism rozhraní, světlé i tmavé, pozadí reagující na počasí',

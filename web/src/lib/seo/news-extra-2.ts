@@ -207,7 +207,7 @@ export const NEWS_EXTRA_2_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.aqi.lead": "Aktuálně nejznečištěnějším velkoměstem Evropy je {city} s indexem US AQI {value}. Zde je živý žebříček kvality ovzduší napříč {count} evropskými městy, aktualizovaný každou hodinu.",
     "news.aqi.explainTitle": "Co hodnota AQI znamená",
     "news.aqi.explainBody": "Index kvality ovzduší (AQI) převádí několik znečišťujících látek – jemné prachové částice, ozon, oxid dusičitý a další – do jediné škály od 0 do více než 500, kde vyšší hodnota znamená horší vzduch. Nad 100 začíná vzduch doléhat na citlivé skupiny, nad 150 je nezdravý pro každého, přičemž ve městech obvykle rozhoduje jemný prach (PM2,5). Když index stoupá, omezte namáhavý pohyb venku, nechte okna zavřená a zvažte dobře padnoucí respirátor.",
-    "news.dust.metaTitle": "Saharský prach nad Evropou – živý tracker",
+    "news.dust.metaTitle": "Saharský prach nad Evropou – sledování živě",
     "news.dust.metaDesc": "Saharský prach nad Evropou pod dohledem: kde je pouštní prach právě nejhustší, živě a aktualizováno každou hodinu.",
     "news.dust.label": "Saharský prach nad Evropou",
     "news.dust.lead": "Aktuálně nejzaprášenějším velkoměstem Evropy je {city} s {value} µg/m³ pouštního prachu. Zde je živý žebříček saharského prachu napříč {count} evropskými městy, aktualizovaný každou hodinu.",

@@ -3138,7 +3138,7 @@ const d: BlurbDict = {
   "Yawata steel": "八幡钢铁",
   "Yellow Sea city beach": "黄海都市海滩",
   "Yilan surf beach": "宜兰冲浪海滩",
-  "Yonaha Maehama sand": "与那霸前浜沙滩",
+  "Yonaha Maehama sand": "与那霸前滨沙滩",
   "Yorkshire-coast sands": "约克郡海岸沙滩",
   "Youth-summer strip": "青春夏日海滩带",
   "Youthful Atlantic resort": "青春大西洋度假地",

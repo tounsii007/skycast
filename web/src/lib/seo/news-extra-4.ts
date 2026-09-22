@@ -117,7 +117,7 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.explainBody": "Опади вимірюють у міліметрах — це висота шару води на рівній поверхні, і короткий сплеск у 10 мм чи більше здатен швидко переповнити зливівки та перетворити дороги на струмки. Цей рейтинг спирається на короткостроковий наукаст, тож відображає зливу, що йде просто зараз, а не добову суму. За сильного дощу закладайте більше часу на дорогу, уникайте бродів і підземних переїздів та тримайтеся подалі від струмків, що швидко здіймаються.",
   },
   cs: {
-    "news.rain.metaTitle": "Přívalový déšť v Evropě – živý tracker",
+    "news.rain.metaTitle": "Přívalový déšť v Evropě – sledování živě",
     "news.rain.metaDesc": "Přívalový déšť v Evropě pod dohledem: kde právě nejvíc leje, živě a aktualizováno každou hodinu.",
     "news.rain.label": "Přívalový déšť v Evropě",
     "news.rain.lead": "Nejsilnější déšť v Evropě právě teď padá ve městě {city} – {value} mm v okně nowcastu. Zde je živý žebříček srážek napříč {count} evropskými městy, aktualizovaný každou hodinu.",

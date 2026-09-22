@@ -4,7 +4,7 @@
 // reach. One table, so the two surfaces can never drift apart.
 export const MY_LOCATION_LABEL: Record<string, string> = {
   en: "My location", de: "Mein Standort", fr: "Ma position", es: "Mi ubicación",
-  it: "La mia posizione", pt: "Minha localização", nl: "Mijn locatie", pl: "Moja lokalizacja",
+  it: "La mia posizione", pt: "A minha localização", nl: "Mijn locatie", pl: "Moja lokalizacja",
   ru: "Моё местоположение", uk: "Моє місцезнаходження", ro: "Locația mea", el: "Η τοποθεσία μου",
   cs: "Moje poloha", sk: "Moja poloha", hu: "Saját helyem", sv: "Min plats", da: "Min placering",
   fi: "Sijaintini", nb: "Min posisjon", bg: "Моето местоположение", hr: "Moja lokacija",

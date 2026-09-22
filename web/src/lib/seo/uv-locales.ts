@@ -150,7 +150,7 @@ export const UV_PS_LOCALES: Record<string, Record<string, string>> = {
     "uv.nowHeading": "Índice UV atual",
     "uv.band.low": "Baixo",
     "uv.band.moderate": "Moderado",
-    "uv.band.high": "Elevado",
+    "uv.band.high": "Acrescido",
     "uv.band.veryHigh": "Muito elevado",
     "uv.band.extreme": "Extremo",
     "uv.advice.low": "Não é necessária proteção — pode permanecer ao ar livre em segurança.",

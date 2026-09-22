@@ -1836,7 +1836,7 @@
     "label": "Francie",
     "metaTitle": "Pyl ve Francii — cypřiš, bříza a ambrozie z Rhôny",
     "metaDesc": "Živý pylový žebříček pro Francii: tři překrývající se sezony — provensálský cypřiš, severní bříza a ambrozie rhônského koridoru — přepočítáváno každou hodinu.",
-    "leadCity": "{city} nese v tuto chvíli nejvyšší pylovou zátěž Francie, {value} zrn/m³. Francie jsou ve skutečnosti tři alergické sezony v jedné zemi: v Provence plní cypřiš vzduch už v únoru, v dubnu si bříza vezme sever a východ a od srpna dává ambrozie, která osídlila rhônský koridor kolem Lyonu a Valence, jednu z nejtěžších pozdně letních koncentrací západní Evropy. Všech {count} měst se přepočítává každou hodinu.",
+    "leadCity": "{city} nese v tuto chvíli nejvyšší pylovou zátěž Francie, {value} zrn/m³. Francie má ve skutečnosti tři alergické sezony v jedné zemi: v Provence plní cypřiš vzduch už v únoru, v dubnu si bříza vezme sever a východ a od srpna dává ambrozie, která osídlila rhônský koridor kolem Lyonu a Valence, jednu z nejtěžších pozdně letních koncentrací západní Evropy. Všech {count} měst se přepočítává každou hodinu.",
     "leadEmpty": "Cypřiš v Provence, bříza na severu, ambrozie dolů po Rhôně — francouzský pylový kalendář málokdy nechá klidný měsíc. Jakmile dorazí měření, budou tu Lyon, Valence, Paříž, Bordeaux, Toulouse, Marseille a další seřazeny od nejvyšší zátěže dolů."
   },
   "pollen-hungary": {

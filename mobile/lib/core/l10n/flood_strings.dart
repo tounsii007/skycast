@@ -845,7 +845,7 @@ const Map<String, Map<String, String>> floodStrings = {
     "hydro.source": "Průtok řeky je simulován modelem GloFAS služby Copernicus Emergency Management Service a poskytován prostřednictvím Open-Meteo. Jde o údaje modelu aktualizované denně – nikoli o oficiální povodňovou předpověď.",
     "hydro.unavailable": "Živá data o průtoku řeky jsou dočasně nedostupná. Zkuste za chvíli obnovit.",
     "common.floodRisk": "Riziko povodně",
-    "common.riverWeather": "Počasí na řece",
+    "common.riverWeather": "Stav řeky",
   },
   "sk": {
     "hydro.risk.0": "Nízke",

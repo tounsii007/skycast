@@ -292,7 +292,7 @@ export const NEWS_EXTRA_6_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.night.explainTitle": "Co je tropická noc?",
     "news.night.explainBody": "Tropická noc je taková, při níž teplota neklesne pod 20 °C, takže se tělo po horkém dni nestihne ochladit. Tyto bezesné, propocené noci nejvíce zatěžují při vlně veder srdce a oběh, zvláště u starších a oslabených lidí. Přes den mějte zatažené žaluzie, k ránu důkladně vyvětrejte a před spaním dostatečně pijte.",
     "news.feels.metaTitle": "Pocitová teplota v Evropě – žebříček živě",
-    "news.feels.metaDesc": "Sledujeme pocitovou teplotu v Evropě: kde je právě teď nejtepleji na pocit, živě a aktualizováno každou hodinu.",
+    "news.feels.metaDesc": "Sledujeme pocitovou teplotu v Evropě: kde je právě teď pocitově nejtepleji, živě a aktualizováno každou hodinu.",
     "news.feels.label": "Pocitová teplota v Evropě",
     "news.feels.lead": "Nejtepleji je v Evropě právě teď ve městě {city}, kde pocitová teplota dosahuje {value} °C. Zde je živý žebříček pocitové teploty pro {count} evropských měst, aktualizovaný každou hodinu.",
     "news.feels.explainTitle": "Proč se pocitová teplota liší od teploměru",

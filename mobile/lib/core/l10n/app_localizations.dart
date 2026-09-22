@@ -2881,7 +2881,7 @@ const Map<String, Map<String, String>> _strings = {
     'sub.compare': 'Dvě místa vedle sebe – právě teď.',
     'cmp.temp': 'Teplota',
     'cmp.feels': 'Pocitová',
-    'cmp.rain': 'Šance na déšť',
+    'cmp.rain': 'Pravděpodobnost deště',
     'cmp.sun': 'Sluneční svit',
     'cmp.wind': 'Vítr',
     'cmp.humidity': 'Vlhkost',

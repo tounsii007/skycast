@@ -88,7 +88,7 @@
     "Moderate": "Mírný",
     "Low": "Nízký",
     "pollen": "pyl",
-    "grain": "Počet ≈ {n}/m³."
+    "grain": "Počet zrn ≈ {n}/m³."
   },
   "sk": {
     "High": "Vysoký",

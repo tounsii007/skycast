@@ -278,7 +278,7 @@ export const FLOOD_HYDRO_LOCALES: Partial<Record<PageLang, Record<string, string
   },
   cs: {
     "common.floodRisk": "Riziko povodně",
-    "common.riverWeather": "Počasí na řece",
+    "common.riverWeather": "Stav řeky",
     "hydro.disclaimerTitle": "Údaje modelu – nikoli oficiální povodňové varování",
     "hydro.driverSection": "Co žene řeku",
     "hydro.driverNote": "Meteorologický kontext na nadcházející týden z místní předpovědi – podmínky, které řeku sytí nebo odvodňují.",
@@ -356,7 +356,7 @@ export const FLOOD_HYDRO_LOCALES: Partial<Record<PageLang, Record<string, string
     "river.metaTitle": "{city} – počasí na řece: průtok a výhled toku",
     "river.metaDesc": "Podmínky na řece pro město {city} ({country}): aktuální průtok, tok vůči sezonnímu normálu, trend 7/30/90 dnů, ansámblová předpověď GloFAS a měsíční vzorec toku – aktualizováno denně.",
     "river.h1": "Počasí na řece pro město {city} ({country})",
-    "river.breadcrumb": "Počasí na řece",
+    "river.breadcrumb": "Stav řeky",
     "river.riskSection": "Stav toku",
     "river.summary": "{risk} tok – {context}",
     "river.faqQ1": "Jaké jsou dnes podmínky na řece ve městě {city}?",

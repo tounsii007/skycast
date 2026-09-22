@@ -17019,7 +17019,7 @@ const OVERRIDES: Record<string, DescMap> = {
     fi: "Senegalin Petite-Côtella {name} reunustaa lämpimiä Atlantin rantoja lomakeskuksineen, kalastajapirogeineen ja ympärivuotisine aurinkoineen.",
     et: "Senegali Petite-Côte'i rannikul palistab {name} sooje Atlandi randu kuurortide, kalapaatide ja aastaringse päikesega.",
     pl: "Na senegalskiej Petite-Côte {name} obramowuje ciepłe atlantyckie plaże kurortami, rybackimi pirogami i całorocznym słońcem.",
-    cs: "Na senegalském Petite-Côte lemuje {name} teplé atlantické pláže resorty, rybářskými pirogami a celoročním sluncem.",
+    cs: "Na senegalském pobřeží Petite-Côte nabízí {name} teplé atlantické pláže s resorty, rybářskými pirogami a celoročním sluncem.",
     sk: "Na senegalskom Petite-Côte lemuje {name} teplé atlantické pláže rezortmi, rybárskymi pirogami a celoročným slnkom.",
     sl: "Na senegalski Petite-Côte {name} obroblja tople atlantske plaže z letovišči, ribiškimi čolni in celoletnim soncem.",
     hr: "Na senegalskoj Petite-Côte, {name} obrubljuje tople atlantske plaže ljetovalištima, ribarskim pirogama i cjelogodišnjim suncem.",
@@ -36621,7 +36621,7 @@ const OVERRIDES: Record<string, DescMap> = {
     ja: "東京の南、鎌倉にある{name}は、黒っぽい砂の賑やかな夏の浜辺で、海の家と海水浴客で溢れ、大仏から歩いてほど近い。",
     ko: "도쿄 남쪽 가마쿠라에 있는 {name}는 짙은 모래의 활기찬 여름 해변으로, 해변 오두막과 피서객으로 붐비며 대불에서 걸어서 가깝다.",
     vi: "Ở Kamakura phía nam Tokyo, {name} là bãi biển hè sôi động với cát sẫm màu, chật kín khách tắm và lều biển, chỉ cách tượng Đại Phật một quãng đi bộ ngắn.",
-    zh: "位于东京以南镰仓的{name}，是一片深色沙的热闹夏日海滩，海の家与浴客云集，距大佛仅数步之遥。",
+    zh: "位于东京以南镰仓的{name}，是一片深色沙的热闹夏日海滩，海之家与浴客云集，距大佛仅数步之遥。",
   },
   "kabira-bay": {
     en: "On Ishigaki in Okinawa, {name} is an emerald lagoon dotted with green islets, its pearl farms best seen from a glass-bottom boat.",
