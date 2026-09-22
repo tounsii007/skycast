@@ -7,11 +7,14 @@
 // (no i18n here); colours come from the shared tempColor ramp imported client-side.
 import { m as motion, useReducedMotion } from "framer-motion";
 import { tempColor, tempInk } from "@/lib/units";
+import { WeatherIcon } from "@/components/ui/WeatherIcon";
 
 export type StripDay = { label: string; high: number; low: number; highLabel: string; focus: boolean };
 
 type Props = {
-  condIcon?: string;
+  /** WMO-Code des Tages — das Symbol ist dasselbe Lucide-Wettersymbol wie auf der Wetterseite
+   *  (vorher ein Emoji je Wetterart, das je Betriebssystem anders aussah). */
+  condCode?: number;
   condLabel?: string;
   high: number;
   low: number;
@@ -23,7 +26,7 @@ type Props = {
   strip: StripDay[];
 };
 
-export function HistoryDayViz({ condIcon, condLabel, high, low, highLabel, lowLabel, rainLabel, windLabel, labels, strip }: Props) {
+export function HistoryDayViz({ condCode, condLabel, high, low, highLabel, lowLabel, rainLabel, windLabel, labels, strip }: Props) {
   const reduce = useReducedMotion();
   // Temperature domain for the range bar — derived from the surrounding week so the day's
   // span reads in context (with a little padding), never a degenerate zero-width track.
@@ -41,7 +44,7 @@ export function HistoryDayViz({ condIcon, condLabel, high, low, highLabel, lowLa
         <div className="flex flex-wrap items-center gap-3">
           {condLabel && (
             <span className="inline-flex items-center gap-2 rounded-full bg-veil px-3 py-1.5 text-sm font-medium text-ink ring-1 ring-veil-strong">
-              {condIcon && <span aria-hidden className="text-base leading-none">{condIcon}</span>}
+              {condCode != null && <WeatherIcon code={condCode} className="size-4 text-ink-soft" aria-hidden="true" />}
               {condLabel}
             </span>
           )}

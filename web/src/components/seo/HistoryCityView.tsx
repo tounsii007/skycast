@@ -20,6 +20,7 @@ import { histStr, hasHistoryLocale } from "@/lib/seo/history-locales";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import { FaqList } from "@/components/seo/FaqList";
 import { NearbyInView } from "@/components/seo/NearbyInView";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -96,8 +97,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{s("fallbackH1", { city: cityLoc })}</h1>
-        <p className="mt-3 text-sm text-ink-dim">{s("fallbackBody")}</p>
+        <ViewTitle view="history" title={s("fallbackH1", { city: cityLoc })} summary={s("fallbackBody")} />
       </div>
     );
   }
@@ -110,7 +110,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
     ? [
         year.warmest && { label: s("recHottest"), value: `${num(year.warmest.value)} °C`, date: dOf(year.warmest.date, bcp, { day: "numeric", month: "short", year: "numeric" }), iso: year.warmest.date, accent: ACCENTS.bad },
         year.coldest && { label: s("recColdest"), value: `${num(year.coldest.value)} °C`, date: dOf(year.coldest.date, bcp, { day: "numeric", month: "short", year: "numeric" }), iso: year.coldest.date, accent: "var(--color-cold)" },
-        year.wettest && { label: s("recWettest"), value: `${num(year.wettest.value)} mm`, date: dOf(year.wettest.date, bcp, { day: "numeric", month: "short", year: "numeric" }), iso: year.wettest.date, accent: ACCENTS.mod },
+        year.wettest && { label: s("recWettest"), value: `${num(year.wettest.value)} mm`, date: dOf(year.wettest.date, bcp, { day: "numeric", month: "short", year: "numeric" }), iso: year.wettest.date, accent: ACCENTS.info },
       ].filter(Boolean) as Array<{ label: string; value: string; date: string; iso: string; accent: string }>
     : [];
   const yearSummary =
@@ -133,7 +133,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
     ? [
         t.warmest && { label: s("recWarmest"), value: `${num(t.warmest.tempMax)} °C`, date: dOf(t.warmest.date, bcp, { day: "numeric", month: "short" }), accent: ACCENTS.bad },
         t.coldest && { label: s("recColdest"), value: `${num(t.coldest.tempMin)} °C`, date: dOf(t.coldest.date, bcp, { day: "numeric", month: "short" }), accent: "var(--color-cold)" },
-        t.wettest && { label: s("recWettest"), value: `${num(t.wettest.precipitationSum)} mm`, date: dOf(t.wettest.date, bcp, { day: "numeric", month: "short" }), accent: ACCENTS.mod },
+        t.wettest && { label: s("recWettest"), value: `${num(t.wettest.precipitationSum)} mm`, date: dOf(t.wettest.date, bcp, { day: "numeric", month: "short" }), accent: ACCENTS.info },
         t.windiest && { label: s("recWindiest"), value: `${num(t.windiest.windMax)} ${speedUnit("metric", lang)}`, date: dOf(t.windiest.date, bcp, { day: "numeric", month: "short" }), accent: ACCENTS.warn },
       ].filter(Boolean) as Array<{ label: string; value: string; date: string; accent: string }>
     : [];
@@ -178,10 +178,8 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
         <span className="text-ink-soft">{s("crumb")}</span>
       </nav>
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{s("h1", { city: cityLoc })}</h1>
-        <p className="mt-2 text-sm text-ink-soft">{headline}</p>
-      </header>
+      {/* Derselbe Kopf wie jede Ansicht (ViewTitle: Menue-Symbol + h1), 22.09.2026. */}
+      <ViewTitle view="history" title={s("h1", { city: cityLoc })} summary={headline} />
 
       {year && (
         <>
@@ -195,12 +193,13 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
               <h2 className="text-sm font-semibold text-ink">{s("extremesTitle")}</h2>
               <p className="mt-1 text-xs text-ink-dim">{s("extremesHint")}</p>
               <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                {yearRecords.map((rec) => (
-                  <Link key={rec.label} href={`${histPrefixPath}/${rec.iso}`} className="group relative inset-surface overflow-hidden rounded-2xl px-3 py-3 transition hover:ring-1 hover:ring-brand/30">
-                    <span className="absolute inset-x-0 top-0 h-1" style={{ background: rec.accent }} aria-hidden="true" />
-                    <dt className="text-[11px] font-medium text-ink-dim">{rec.label}</dt>
-                    <dd className="tnum mt-1 text-lg font-semibold" style={{ color: rec.accent }}>{rec.value}</dd>
-                    <dd className="text-[10px] text-ink-dim group-hover:text-brand">{rec.date} &rarr;</dd>
+                {yearRecords.map((rec, i) => (
+                  // metric-tile wie "Heute" (statt eingelassener Flaeche mit Farbstreifen); bei
+                  // ungerader Zahl fuellt die letzte Kachel am Telefon beide Spalten (22.09.2026).
+                  <Link key={rec.label} href={`${histPrefixPath}/${rec.iso}`} className={`group metric-tile px-3.5 py-3${yearRecords.length % 2 === 1 && i === yearRecords.length - 1 ? " max-sm:col-span-2" : ""}`}>
+                    <dt className="relative text-[11px] font-medium text-ink-dim">{rec.label}</dt>
+                    <dd className="relative tnum mt-1 text-lg font-semibold" style={{ color: rec.accent }}>{rec.value}</dd>
+                    <dd className="relative text-[11px] text-ink-dim group-hover:text-brand">{rec.date} &rarr;</dd>
                   </Link>
                 ))}
               </dl>
@@ -223,12 +222,11 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
             <section className="rounded-3xl glass p-5" aria-label={s("notableTitle")}>
               <h2 className="text-sm font-semibold text-ink">{s("notableTitle")}</h2>
               <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                {recentRecords.map((rec) => (
-                  <div key={rec.label} className="relative inset-surface overflow-hidden rounded-2xl px-3 py-3">
-                    <span className="absolute inset-x-0 top-0 h-1" style={{ background: rec.accent }} aria-hidden="true" />
-                    <dt className="text-[11px] font-medium text-ink-dim">{rec.label}</dt>
-                    <dd className="tnum mt-1 text-lg font-semibold" style={{ color: rec.accent }}>{rec.value}</dd>
-                    <dd className="text-[10px] text-ink-dim">{rec.date}</dd>
+                {recentRecords.map((rec, i) => (
+                  <div key={rec.label} className={`metric-tile px-3.5 py-3${recentRecords.length % 2 === 1 && i === recentRecords.length - 1 ? " max-sm:col-span-2" : ""}`}>
+                    <dt className="relative text-[11px] font-medium text-ink-dim">{rec.label}</dt>
+                    <dd className="relative tnum mt-1 text-lg font-semibold" style={{ color: rec.accent }}>{rec.value}</dd>
+                    <dd className="relative text-[11px] text-ink-dim">{rec.date}</dd>
                   </div>
                 ))}
               </dl>

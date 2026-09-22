@@ -23,7 +23,7 @@ import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { useHistory } from "@/lib/hooks";
 import { historyTrends, windRose, type HistoryDay } from "@/lib/history";
 import { compass, fmtNum, fmtPrecip, fmtSpeed, fmtTemp, speedUnit, tempColor, tempInk, toSpeed, toTemp } from "@/lib/units";
-import { ACCENTS, BRAND, tint } from "@/lib/colors";
+import { ACCENTS, BRAND } from "@/lib/colors";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Sparkline } from "@/components/ui/Sparkline";
 import { BarSeries } from "@/components/ui/BarSeries";
@@ -33,6 +33,7 @@ import { CountUp } from "@/components/ui/CountUp";
 import { Segmented } from "@/components/ui/Segmented";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
+import { TOOLTIP_SURFACE } from "@/components/ui/chart-tooltip";
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 type Range = "14" | "21" | "30";
@@ -66,7 +67,7 @@ export function HistoryView() {
   // The day-range switch stays mounted across loading/error so the user never
   // loses the control while a refetch is in flight.
   const header = (
-    <div className="mb-4 flex items-center justify-between gap-3">
+    <div className="flex items-center justify-between gap-3">
       <CardLabel as="h2">
         {t("hist.overview")}
       </CardLabel>
@@ -82,12 +83,14 @@ export function HistoryView() {
   if (loading) {
     return (
       <div>
-        {header}
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <Skeleton key={i} className="h-24 rounded-3xl glass" />
-          ))}
-        </div>
+        <GlassCard>
+          {header}
+          <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-6">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <Skeleton key={i} className="h-[5.5rem] rounded-[1rem]" />
+            ))}
+          </div>
+        </GlassCard>
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
           <Skeleton className="h-72 rounded-3xl glass lg:col-span-2" />
           <Skeleton className="h-72 rounded-3xl glass" />
@@ -98,8 +101,8 @@ export function HistoryView() {
 
   if (error || !history || history.days.length === 0) {
     return (
-      <div>
-        {header}
+      <div className="space-y-4">
+        <GlassCard>{header}</GlassCard>
         {error ? (
           <ErrorState onRetry={retry} />
         ) : (
@@ -137,11 +140,14 @@ export function HistoryView() {
   const prevailing = rose[prevailingIdx];
 
   return (
-    <div className="space-y-4 sm:space-y-5">
+    <div className="space-y-4">
+      {/* Overview — the at-a-glance numbers + the two headline trends, in ONE card with the range
+          switch in its head (22.09.2026). They were six separate glass cards under a heading that
+          stood on the bare background; the overview and the weather page put the same kind of
+          numbers as tiles into one card ("Heute"). */}
+      <GlassCard>
       {header}
-
-      {/* Overview tiles — the at-a-glance numbers + the two headline trends. */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+      <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-6">
         <StatTile
           icon={CalendarRange}
           color={BRAND}
@@ -199,6 +205,7 @@ export function HistoryView() {
           caption={`${t("hist.total")} · h`}
         />
       </div>
+      </GlassCard>
 
       {/* Temperature history (hero) + wind. */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
@@ -398,16 +405,14 @@ function StatTile({
   caption: string;
 }) {
   return (
-    <GlassCard padded={false} className="p-3.5">
-      <div className="flex items-center gap-2">
-        <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${tint(color, 12)}`, color }}>
-          <Icon className="size-4" aria-hidden="true" />
-        </span>
-        <span className="truncate text-[11px] font-medium text-ink-dim">{label}</span>
+    <div className="metric-tile px-3.5 py-3">
+      <div className="relative truncate text-[11px] font-medium text-ink-dim">{label}</div>
+      <div className="relative mt-2 flex items-center gap-2">
+        <Icon className="size-4 shrink-0" style={{ color }} aria-hidden="true" />
+        <span className="tnum text-xl font-semibold leading-none text-ink">{value}</span>
       </div>
-      <div className="tnum mt-2 text-2xl font-semibold leading-none text-ink">{value}</div>
-      <div className="mt-1 truncate text-[11px] text-ink-dim">{caption}</div>
-    </GlassCard>
+      <div className="relative mt-1.5 truncate text-[11px] text-ink-dim">{caption}</div>
+    </div>
   );
 }
 
@@ -437,25 +442,23 @@ function TrendTile({
   const rounded = Math.round(delta * 10) / 10;
   const rising = rounded > 0.05;
   const falling = rounded < -0.05;
-  const color = rising ? upColor : falling ? downColor : "var(--color-ink-dim, #94a8d6)";
+  const color = rising ? upColor : falling ? downColor : "var(--color-ink-dim)";
   const verb = rising ? up : falling ? down : flat;
   const Icon = rising ? TrendingUp : falling ? TrendingDown : CalendarRange;
   const signed = `${rounded > 0 ? "+" : ""}${fmtNum(rounded, tag, { maximumFractionDigits: 1 })}${unit}`;
   return (
-    <GlassCard padded={false} className="p-3.5">
-      <div className="flex items-center gap-2">
-        <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${tint(color, 12)}`, color }}>
-          <Icon className="size-4" aria-hidden="true" />
+    <div className="metric-tile px-3.5 py-3">
+      <div className="relative truncate text-[11px] font-medium text-ink-dim">{label}</div>
+      <div className="relative mt-2 flex items-center gap-2">
+        <Icon className="size-4 shrink-0" style={{ color }} aria-hidden="true" />
+        <span className="tnum text-xl font-semibold leading-none" style={{ color }}>
+          {signed}
         </span>
-        <span className="truncate text-[11px] font-medium text-ink-dim">{label}</span>
       </div>
-      <div className="tnum mt-2 text-2xl font-semibold leading-none" style={{ color }}>
-        {signed}
-      </div>
-      <div className="mt-1 truncate text-[11px] font-medium" style={{ color }}>
+      <div className="relative mt-1.5 truncate text-[11px] font-medium" style={{ color }}>
         {verb}
       </div>
-    </GlassCard>
+    </div>
   );
 }
 
@@ -476,14 +479,13 @@ function Highlight({
   fmtDay: (iso: string) => string;
 }) {
   return (
-    <div className="metric-tile p-3">
-      <span aria-hidden="true" className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-40 blur-2xl" style={{ background: color }} />
-      <div className="relative flex items-center gap-1.5">
-        <Icon className="size-3.5 shrink-0" style={{ color }} aria-hidden="true" />
-        <span className="truncate text-[11px] font-medium text-ink-dim">{caption}</span>
+    <div className="metric-tile px-3.5 py-3">
+      <div className="relative truncate text-[11px] font-medium text-ink-dim">{caption}</div>
+      <div className="relative mt-1.5 flex items-center gap-2">
+        <Icon className="size-4 shrink-0" style={{ color }} aria-hidden="true" />
+        <span className="tnum text-base font-semibold text-ink">{value}</span>
       </div>
-      <div className="relative tnum mt-1 text-base font-semibold text-ink">{value}</div>
-      <div className="relative truncate text-[10px] text-ink-dim">{day ? fmtDay(day.date) : "—"}</div>
+      <div className="relative mt-0.5 truncate text-[11px] text-ink-dim">{day ? fmtDay(day.date) : "—"}</div>
     </div>
   );
 }
@@ -514,7 +516,6 @@ function TempRangeChart({
 }) {
   const reduce = useReducedMotion();
   const [hover, setHover] = useState<number | null>(null);
-  const height = 168;
   const lo = Math.min(...days.map((x) => x.tempMin));
   const hi = Math.max(...days.map((x) => x.tempMax));
   const span = hi - lo || 1;
@@ -541,8 +542,10 @@ function TempRangeChart({
   return (
     <div className="mt-3">
       <div
-        className="relative flex cursor-crosshair items-end gap-px rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-        style={{ height }}
+        // Hoehe per Klasse: ab lg steht die Karte neben der Windkarte und wird so hoch wie diese —
+        // mit festen 168 px blieb darunter ein leeres Drittel der Karte (22.09.2026). Die Balken
+        // sind in Prozent gesetzt, sie wachsen einfach mit.
+        className="relative flex h-[168px] cursor-crosshair items-end gap-px rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-white/40 lg:h-[252px]"
         role="img"
         aria-label={ariaLabel}
         tabIndex={0}
@@ -587,7 +590,7 @@ function TempRangeChart({
           {hover !== null && days[hover] && (
             <motion.div
               key="tr-tip"
-              className="pointer-events-none absolute z-10 -translate-x-1/2 whitespace-nowrap rounded-lg border border-white/10 bg-[#0b1220]/90 px-2.5 py-1.5 shadow-lg backdrop-blur"
+              className={`absolute z-10 -translate-x-1/2 ${TOOLTIP_SURFACE} pointer-events-none`}
               style={{ left: `${clamp(((hover + 0.5) / n) * 100, 12, 88)}%`, top: 0 }}
               initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}

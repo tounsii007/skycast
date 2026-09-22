@@ -5,6 +5,7 @@
 // precip-probability indicator. Replaces bare day-by-day tables in the SEO leaf views.
 // Server passes serializable numbers + PRE-LOCALIZED labels; colours come from tempColor.
 import { m as motion, useReducedMotion } from "framer-motion";
+import { Droplets } from "lucide-react";
 import { tempColor, tempInk } from "@/lib/units";
 
 export type RangeDay = {
@@ -75,8 +76,11 @@ export function DayRangeChart({ days, ariaLabel, colLabels }: { days: RangeDay[]
               </div>
               <span className="tnum mt-1 text-[11px] text-ink-dim">{d.lowLabel}</span>
               {d.precipLabel && (
-                <span className="mt-1.5 inline-flex items-center gap-0.5 text-[10px] text-sky-400/90" title={d.precipLabel}>
-                  <span aria-hidden>💧</span>{d.precipLabel}
+                // Das Lucide-Tropfensymbol in der Theme-Farbe `info`, wie die Regenwerte auf
+                // Uebersicht und Wetterseite — statt eines Emojis in festem sky-400, das im hellen
+                // Modus kaum lesbar war (22.09.2026).
+                <span className="mt-1.5 inline-flex items-center gap-0.5 text-[10px] text-info" title={d.precipLabel}>
+                  <Droplets className="size-2.5 shrink-0" aria-hidden="true" />{d.precipLabel}
                 </span>
               )}
               <span className="mt-1 text-center text-[10px] font-medium leading-tight text-ink-soft">{d.label}</span>

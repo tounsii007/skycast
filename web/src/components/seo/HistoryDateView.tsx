@@ -8,7 +8,6 @@ import { classifyHistoryDate } from "@/lib/history-day";
 import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { fmtNum, speedUnit } from "@/lib/units";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
-import type { WeatherKind } from "@/lib/types";
 import { SITE_URL } from "@/lib/site";
 import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -16,6 +15,7 @@ import { histStr, hasHistoryLocale } from "@/lib/seo/history-locales";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import { FaqList } from "@/components/seo/FaqList";
 import { HistoryDayViz } from "@/components/seo/HistoryDayViz";
 import { AdBanner, AdInArticle } from "@/components/ads";
@@ -23,13 +23,6 @@ import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 
-// Emoji per weather kind — a small, script-independent condition glyph for the day chip.
-const KIND_EMOJI: Partial<Record<WeatherKind, string>> = {
-  clear: "☀️", partly: "⛅", cloudy: "☁️", fog: "🌫️", drizzle: "🌦️",
-  rain: "🌧️", snow: "❄️", thunder: "⛈️",
-};
-
-const round = (n: number) => Math.round(n);
 const pretty = (iso: string, bcp: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const shortD = (iso: string, bcp: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { day: "numeric", month: "short", timeZone: "UTC" });
 const datePath = (city: City, date: string) => `${cityPath(city).replace("/weather/", "/weather-history/")}/${date}`;
@@ -103,9 +96,8 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
         {crumb}
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{s("dateMetaTitle", { city: cityLoc, date: pretty(date, bcp) })}</h1>
-        <p className="text-sm text-ink-dim">{note}</p>
-        <Link href={histPath} className="inset-surface inline-block rounded-full px-3 py-1.5 text-xs font-medium text-brand transition hover:text-ink">{s("dateBackLink", { city: cityLoc })}</Link>
+        <ViewTitle view="history" title={s("dateMetaTitle", { city: cityLoc, date: pretty(date, bcp) })} summary={note} />
+        <Link href={histPath} className="chip">{s("dateBackLink", { city: cityLoc })}</Link>
       </div>
     );
   }
@@ -145,13 +137,11 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       {crumb}
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{s("dateMetaTitle", { city: cityLoc, date: pretty(date, bcp) })}</h1>
-        <p className="mt-2 text-sm text-ink-soft">{lead}</p>
-      </header>
+      {/* Derselbe Kopf wie jede Ansicht (ViewTitle: Menue-Symbol + h1), 22.09.2026. */}
+      <ViewTitle view="history" title={s("dateMetaTitle", { city: cityLoc, date: pretty(date, bcp) })} summary={lead} />
 
       <HistoryDayViz
-        condIcon={day.code != null ? KIND_EMOJI[weatherInfo(day.code).kind] : undefined}
+        condCode={day.code ?? undefined}
         condLabel={day.code != null ? conditionLabel(weatherInfo(day.code).kind, lang) : undefined}
         high={day.max}
         low={day.min}
@@ -172,7 +162,7 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
               primary forecast (below) stays unconditional (indexable down to pop 2k). */}
           {citySecondaryIndexableLang(city, lang) && (
             <>
-              <Link href={histPath} className="inset-surface rounded-full px-3 py-1.5 text-xs font-medium text-brand transition hover:text-ink">{s("dateLink12mo")}</Link>
+              <Link href={histPath} className="chip">{s("dateLink12mo")}</Link>
               {climateHref && <Link href={climateHref} className="chip">{s("dateLinkClimate")}</Link>}
             </>
           )}
