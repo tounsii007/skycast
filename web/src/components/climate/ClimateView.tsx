@@ -528,10 +528,10 @@ function DegreeDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
                 whileHover={reduce ? undefined : { y: -3 }}
               >
               <div className="metric-tile p-3.5">
-                <div className="flex items-center gap-2">
-                  <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${tint(r.color, 12)}`, color: r.color }}>
-                    <Icon className="size-4" aria-hidden="true" />
-                  </span>
+                {/* Dieselbe Kopfzeile wie die Kenntage und Rekorde darunter: kleines farbiges Symbol
+                    vor der Beschriftung — nicht ein eigenes rounded-xl-Quadrat (22.09.2026). */}
+                <div className="flex items-center gap-1.5">
+                  <Icon className="size-3.5 shrink-0" style={{ color: r.color }} aria-hidden="true" />
                   <span className="truncate text-[11px] font-medium text-ink-dim">{t(`clim.${r.key}`)}</span>
                 </div>
                 <div className="tnum mt-2 text-2xl font-semibold leading-none text-ink">
@@ -590,7 +590,9 @@ function ThresholdDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
           return (
             <HoverTip
               key={it.key}
-              className="rounded-[1rem]"
+              // Fuenf Kenntage in zwei Spalten: die letzte fuellt am Telefon beide, statt ein Loch
+              // zu lassen (Regel aus "Heute", 22.09.2026).
+              className={`rounded-[1rem]${items.length % 2 === 1 && i === items.length - 1 ? " max-sm:col-span-2" : ""}`}
               ariaLabel={`${t(`clim.${it.key}`)}: ${fmtNum(Math.round(it.year), tag)} · ${t("clim.normalShort")} ${fmtNum(it.normal, tag)} (${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)})`}
               tip={{
                     label: t(`clim.${it.key}`),

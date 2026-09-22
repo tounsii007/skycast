@@ -373,7 +373,7 @@ function WarmingHero({ brief, t, lang, nAdverse, nBenign, cityName }: { brief: C
           </ScrubOverlay>
           <div className="flex justify-between px-4 pt-1.5 text-[10px] text-ink-dim">
             <span>{stripes[0].year}</span>
-            <span className="uppercase tracking-wide">{t.stripesCaption}</span>
+            <span>{t.stripesCaption}</span>
             <span>{stripes.at(-1)!.year}</span>
           </div>
         </div>
@@ -419,7 +419,7 @@ function MetricCard({ m, t, lang, nModels }: { m: RiskMetric; t: CrStrings; lang
           <div className="text-sm font-semibold text-ink">{t.metrics[m.key].label}</div>
           <div className="text-[11px] text-ink-dim">{t.metrics[m.key].sub}</div>
         </div>
-        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ring-1 ${senseBadgeClass(m.sense)}`}>{senseLabel(m.sense, t)}</span>
+        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ${senseBadgeClass(m.sense)}`}>{senseLabel(m.sense, t)}</span>
       </div>
 
       <div className="mt-3 flex items-baseline gap-2">

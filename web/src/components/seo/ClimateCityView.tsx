@@ -1,3 +1,4 @@
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -160,10 +161,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
           <span className="mx-1.5">/</span>
           <span className="text-ink-soft">{p("climate.city.crumb")}</span>
         </nav>
-        <header>
-          <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p("climate.city.h1", { city: cityLoc, country })}</h1>
-          <p className="mt-2 text-sm text-ink-soft">{p("climate.city.fallbackIntro", { city: cityLoc })}</p>
-        </header>
+        <ViewTitle view="climate" title={p("climate.city.h1", { city: cityLoc, country })} summary={p("climate.city.fallbackIntro", { city: cityLoc })} />
         <div className="flex flex-wrap gap-2 suggest-row">
           <Link href={`${prefix}${cityPath(city)}`} className="chip">{p("climate.city.link.forecast")}</Link>
           {bestTimeHref && (
@@ -322,10 +320,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
         <span className="text-ink-soft">{p("climate.city.crumb")}</span>
       </nav>
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p("climate.city.h1", { city: cityLoc, country })}</h1>
-        <p className="mt-2 text-sm text-ink-soft">{summary}</p>
-      </header>
+      <ViewTitle view="climate" title={p("climate.city.h1", { city: cityLoc, country })} summary={summary} />
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{p("climate.city.avgMonthly")}</h2>

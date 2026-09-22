@@ -4,6 +4,7 @@
 // JSON-LD; everything structural lives here so the set stays consistent — and
 // fully localised: every visible string comes from the passed dictionary and every
 // internal link carries the /<lang> prefix so navigation stays within the language.
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import type { City } from "@/lib/world-cities";
@@ -87,10 +88,7 @@ export function ClimateChangeFallback({ city, active, h1, lead, d = EN_DICT, lan
             costs nothing — and this rung is not the leaf, so it is not the page's identity. */}
         {base === null ? <span className="text-ink-soft">{d.nav.climate}</span> : <Link href={base} className="inline-flex min-h-6 items-center transition hover:text-ink">{d.nav.climate}</Link>}
       </nav>
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{h1}</h1>
-        <p className="mt-2 text-sm text-ink-soft">{lead}</p>
-      </header>
+      <ViewTitle view="climate" title={h1} summary={lead} />
       <div className="flex flex-wrap gap-2">
         {/* A chip is discretionary linking — dropping it beats pointing at an alias. */}
         {base && <Link href={base} className="chip">{d.explore.currentClimate}</Link>}
@@ -160,11 +158,9 @@ export function ClimateChangeShell({
         <span className="text-ink-soft">{navLabel(d, active)}</span>
       </nav>
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{h1}</h1>
-        <p className="mt-2 text-sm text-ink-soft">{lead}</p>
+      <ViewTitle view="climate" title={h1} summary={lead}>
         {context && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{context}</p>}
-      </header>
+      </ViewTitle>
 
       {/* sub-navigation across the climate-change set — only when indexable (below the 50k gate
           these sub-pages are noindex, so the tab strip would just fan crawl across them), and

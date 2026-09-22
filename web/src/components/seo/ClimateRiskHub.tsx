@@ -1,6 +1,7 @@
 // Shared, localizable body of the /climate-risk hub — used by the English route and its /<lang>
 // twin. Lists major world cities (the tier the per-city page resolves against, so every deep link
 // resolves) plus the crawlable intro/FAQ/explore scaffolding, all in the route language.
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import Link from "next/link";
 import { topWorldCities } from "@/lib/db/seo";
 import { countryName, citySlug } from "@/lib/seo/place-format";
@@ -42,10 +43,7 @@ export async function ClimateRiskHub({ lang = "en" }: { lang?: string }) {
         <span className="text-ink-soft">{t.crumb}</span>
       </nav>
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{t.hubTitle}</h1>
-        <p className="mt-2 text-sm text-ink-soft">{t.hubLead}</p>
-      </header>
+      <ViewTitle view="climate-risk" title={t.hubTitle} summary={t.hubLead} />
 
       {/* Entry point for the visitor's OWN city. The hub lists only major world cities
           (Shanghai, Beijing, Shenzhen, Guangzhou, Kinshasa, Istanbul …), so a visitor elsewhere
