@@ -200,6 +200,6 @@ export const SURFSPOT_SST_LOCALES: Partial<Record<PageLang, Record<string, strin
     "surfspot.sst.heading": "Aylara göre su sıcaklığı",
     "surfspot.sst.warmest": "En sıcak",
     "surfspot.sst.coldest": "En soğuk",
-    "surfspot.sst.note": "Yıl boyunca ortalama deniz yüzeyi sıcaklığı (üç yıllık iklim ortalaması) – mevsime göre wetsuit rehberiniz.",
+    "surfspot.sst.note": "Yıl boyunca ortalama deniz yüzeyi sıcaklığı (üç yıllık iklim ortalaması) – mevsime göre dalgıç kıyafeti rehberiniz.",
   },
 };

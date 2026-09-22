@@ -11246,7 +11246,7 @@ export const EXTRA: Record<string, Dict> = {
     "pro.aviation.category": "lentoluokka (arvio)",
     "pro.aviation.visibility": "näkyvyys",
     "pro.aviation.wind": "tuuli",
-    "pro.aviation.cloud": "pilvet",
+    "pro.aviation.cloud": "pilvisyys",
     "pro.agri.noFrost": "Ei hallaa yöllä",
     "pro.agri.frostRisk": "Hallariski",
     "pro.agri.sprayOk": "Hyvä ruiskutusikkuna",

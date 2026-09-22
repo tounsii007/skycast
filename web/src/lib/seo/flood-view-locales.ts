@@ -52,7 +52,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
         },
         {
           "label": "Контекстът на наводнението",
-          "text": "Сезонен риск от наводнения, преценен спрямо нивата на повтаряемост за 2, 5 и 20 години, оценени от собствената история на модела – като официалните предупреждения се държат ясно отделно и с предимство."
+          "text": "Сезонен риск от наводнения, преценен спрямо нивата на повторяемост за 2, 5 и 20 години, оценени от собствената история на модела – като официалните предупреждения се държат ясно отделно и с предимство."
         }
       ]
     },
@@ -80,7 +80,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
       "groups": [
         {
           "label": "On es troba el riu",
-          "text": "El cabal simulat actual comparat amb la normal estacional i tot el seu interval històric, perquè pugueu veure d'un cop d'ull si el riu va baix, normal o alt."
+          "text": "El cabal simulat actual comparat amb la normal estacional i tot el seu interval històric, perquè puguis veure d'un cop d'ull si el riu va baix, normal o alt."
         },
         {
           "label": "Cap on va",
@@ -101,7 +101,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
         },
         {
           "label": "La tendència i la previsió",
-          "text": "La tendència a 7, 30 i 90 dies i la dispersió de la previsió d'ensemble, perquè pugueu veure si els cabals augmenten, baixen o són estables i com de segur està el model."
+          "text": "La tendència a 7, 30 i 90 dies i la dispersió de la previsió d'ensemble, perquè puguis veure si els cabals augmenten, baixen o són estables i com de segur està el model."
         },
         {
           "label": "El ritme anual",
@@ -260,7 +260,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
       "groups": [
         {
           "label": "Kus jõgi seisab",
-          "text": "Praegune simuleeritud vooluhulk võrreldes hooaja normi ja kogu ajaloolise vahemikuga, et näeksite ühe pilguga, kas jõgi on madal, normaalne või kõrgel."
+          "text": "Praegune simuleeritud vooluhulk võrreldes hooaja normi ja kogu ajaloolise vahemikuga, et näeksid ühe pilguga, kas jõgi on madal, normaalne või kõrgel."
         },
         {
           "label": "Kuhu see suundub",
@@ -268,7 +268,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
         },
         {
           "label": "Üleujutuse kontekst",
-          "text": "Hooajaline üleujutusoht, mida hinnatakse mudeli enda ajaloost hinnatud 2-, 5- ja 20-aastaste kordusperioodi tasemete suhtes – ametlikud hoiatused hoitakse selgelt eraldi ja need on ülimuslikud."
+          "text": "Hooajaline üleujutusoht, mida hinnatakse mudeli enda ajaloost tuletatud 2-, 5- ja 20-aastaste kordusperioodi tasemete suhtes – ametlikud hoiatused hoitakse selgelt eraldi ja need on ülimuslikud."
         }
       ]
     },
@@ -281,7 +281,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
         },
         {
           "label": "Suundumus ja väljavaade",
-          "text": "7, 30 ja 90 päeva suundumus ning ansambelprognoosi hajuvus, et näeksite, kas vool tõuseb, langeb või on stabiilne ja kui kindel mudel on."
+          "text": "7, 30 ja 90 päeva suundumus ning ansambelprognoosi hajuvus, et näeksid, kas vool tõuseb, langeb või on stabiilne ja kui kindel mudel on."
         },
         {
           "label": "Aastane rütm",
@@ -345,10 +345,10 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
       ]
     },
     "river-weather": {
-      "lead": "Jokisäänäkymä esittää, kuinka täynnä paikan läpi virtaava joki virtaa ja miten se vertautuu joen normaaliin vuodenkiertoon. Se lukee GloFAS-hydrologista mallia – samaa dataa kuin tulvanäkymä – mutta arjen virtaaman eikä tulvariskin näkökulmasta. Kolme asiaa tarkistettavaksi:",
+      "lead": "Jokisäänäkymä esittää, kuinka runsaana paikan läpi virtaava joki virtaa ja miten se vertautuu joen normaaliin vuodenkiertoon. Se lukee GloFAS-hydrologista mallia – samaa dataa kuin tulvanäkymä – mutta arjen virtaaman eikä tulvariskin näkökulmasta. Kolme asiaa tarkistettavaksi:",
       "groups": [
         {
-          "label": "Kuinka täynnä se virtaa",
+          "label": "Kuinka runsaana se virtaa",
           "text": "Nykyinen virtaama kuutiometreinä sekunnissa suhteessa kausinormaaliin, jotta sateen paisuttama tai kuivuuden laskema joki näkyy heti."
         },
         {
@@ -357,7 +357,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
         },
         {
           "label": "Vuoden rytmi",
-          "text": "Kuukausittainen virtausmalli historiallisesta aineistosta – milloin tulva- ja alivesikaudet osuvat juuri tälle joelle."
+          "text": "Kuukausittainen virtaamakuvio historiallisesta aineistosta – milloin tulva- ja alivesikaudet osuvat juuri tälle joelle."
         }
       ]
     }
@@ -633,7 +633,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
       ]
     },
     "river-weather": {
-      "lead": "Upių orų rodinys rodo, kiek pilna teka upė, tekanti per vietovę, ir kaip tai atrodo palyginti su jos įprastu ritmu per metus. Jis skaito hidrologinį GloFAS modelį – tuos pačius duomenis, kaip ir potvynių rodinys – tik pateiktus per kasdienės tėkmės, o ne potvynių rizikos prizmę. Tris dalykus verta patikrinti:",
+      "lead": "Upių orų rodinys rodo, kiek vandeninga yra pro vietovę tekanti upė, ir kaip tai atrodo palyginti su jos įprastu ritmu per metus. Jis skaito hidrologinį GloFAS modelį – tuos pačius duomenis, kaip ir potvynių rodinys – tik pateiktus per kasdienės tėkmės, o ne potvynių rizikos prizmę. Tris dalykus verta patikrinti:",
       "groups": [
         {
           "label": "Kiek pilna teka",
@@ -868,7 +868,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
   },
   "ru": {
     "flood-risk": {
-      "lead": "Представление риска наводнения превращает гидрологическую модель GloFAS в наглядную картину реки, протекающей через населённый пункт: насколько высок её сток прямо сейчас, как это соотносится с её собственной историей и движется ли ансамблевый прогноз к уровням наводнения. Это указания модели для раннего оповещения — но никак не замена официального предупреждения. Три момента, которые стоит проверить:",
+      "lead": "Раздел «Риск наводнения» превращает гидрологическую модель GloFAS в наглядную картину реки, протекающей через населённый пункт: насколько высок её сток прямо сейчас, как это соотносится с её собственной историей и движется ли ансамблевый прогноз к уровням наводнения. Это указания модели для раннего оповещения — но никак не замена официального предупреждения. Три момента, которые стоит проверить:",
       "groups": [
         {
           "label": "Каков уровень реки",
@@ -880,12 +880,12 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
         },
         {
           "label": "Контекст наводнения",
-          "text": "Сезонный риск наводнения, оцениваемый относительно уровней 2-, 5- и 20-летних наводнений, оценённых по собственной истории модели, — при этом официальные предупреждения чётко отделены и остаются главенствующими."
+          "text": "Сезонный риск наводнения, оцениваемый относительно уровней 2-, 5- и 20-летних наводнений, рассчитанных по собственной истории модели, — при этом официальные предупреждения чётко отделены и имеют приоритет."
         }
       ]
     },
     "river-weather": {
-      "lead": "Представление погоды на реке показывает, насколько полноводна река, протекающая через населённый пункт, и как это соотносится с её обычным ритмом в течение года. Оно считывает гидрологическую модель GloFAS — те же данные, что стоят за представлением наводнения, — но выстроено вокруг повседневного стока, а не риска наводнения. Три момента, которые стоит проверить:",
+      "lead": "Раздел «Погода на реке» показывает, насколько полноводна река, протекающая через населённый пункт, и как это соотносится с её обычным ритмом в течение года. Он использует гидрологическую модель GloFAS — те же данные, что лежат в основе раздела о наводнениях, — но построен вокруг повседневного стока, а не риска наводнения. Три момента, которые стоит проверить:",
       "groups": [
         {
           "label": "Насколько полноводна река",
@@ -1012,7 +1012,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
   },
   "tr": {
     "flood-risk": {
-      "lead": "Taşkın riski görünümü, GloFAS hidrolojik modelini bir yerden geçen nehir hakkında sade bir okumaya dönüştürür: şu anda ne kadar yüksek aktığı, bunun kendi geçmişiyle nasıl karşılaştırıldığı ve topluluk tahmininin taşkın seviyelerine doğru ilerleyip ilerlemediği. Erken farkındalık için model tahminidir – asla resmî bir uyarının yerini tutmaz. Kontrol edilecek üç şey:",
+      "lead": "Taşkın riski görünümü, GloFAS hidrolojik modelini bir yerden geçen nehir hakkında sade bir özete dönüştürür: şu anda ne kadar yüksek aktığı, bunun kendi geçmişiyle nasıl karşılaştırıldığı ve topluluk tahmininin taşkın seviyelerine doğru ilerleyip ilerlemediği. Erken farkındalık için model tahminidir – asla resmî bir uyarının yerini tutmaz. Kontrol edilecek üç şey:",
       "groups": [
         {
           "label": "Nehrin durumu",
@@ -1029,7 +1029,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
       ]
     },
     "river-weather": {
-      "lead": "Nehir hava durumu görünümü, bir yerden geçen nehrin ne kadar dolu aktığını ve bunun yıl boyunca normal ritmiyle nasıl karşılaştırıldığını gösterir. GloFAS hidrolojik modelini okur – taşkın görünümünün arkasındaki verinin aynısı – ancak taşkın riski yerine günlük akım etrafında çerçevelenir. Kontrol edilecek üç şey:",
+      "lead": "Nehir durumu görünümü, bir yerden geçen nehrin ne kadar dolu aktığını ve bunun yıl boyunca normal ritmiyle nasıl karşılaştırıldığını gösterir. GloFAS hidrolojik modelini okur – taşkın görünümünün arkasındaki verinin aynısı – ancak taşkın riski yerine günlük akıma odaklanır. Kontrol edilecek üç şey:",
       "groups": [
         {
           "label": "Ne kadar dolu aktığı",
@@ -1194,7 +1194,7 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
       },
       {
         "q": "Как се определя рискът от наводнения?",
-        "a": "Той сравнява краткосрочната ансамблова прогноза с нивата на повтаряемост на наводненията за 2, 5 и 20 години, оценени от собствения многодесетилетен запис на реката. Вероятен отток, който достига дадено ниво на повтаряемост през следващия месец, повишава степента на риск."
+        "a": "Той сравнява краткосрочната ансамблова прогноза с нивата на повторяемост на наводненията за 2, 5 и 20 години, оценени от собствения многодесетилетен запис на реката. Вероятен отток, който достига дадено ниво на повторяемост през следващия месец, повишава степента на риск."
       },
       {
         "q": "Кои реки и места са обхванати?",
@@ -1220,7 +1220,7 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
     "flood-risk": [
       {
         "q": "Això substitueix els avisos oficials d'inundació?",
-        "a": "No. Aquesta vista mostra el cabal fluvial simulat del model GloFAS per a context i coneixement anticipat. Els avisos oficials d'inundació, les ordres d'evacuació i les decisions de seguretat provenen sempre de la vostra autoritat nacional d'inundacions i del servei de protecció civil, i tenen prioritat."
+        "a": "No. Aquesta vista mostra el cabal fluvial simulat del model GloFAS per a context i coneixement anticipat. Els avisos oficials d'inundació, les ordres d'evacuació i les decisions de seguretat provenen sempre de la teva autoritat nacional d'inundacions i del servei de protecció civil, i tenen prioritat."
       },
       {
         "q": "Com es calcula el risc d'inundació?",
@@ -1238,11 +1238,11 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
       },
       {
         "q": "És un aforament oficial del riu?",
-        "a": "No. Les xifres són simulades pel model hidrològic GloFAS a través d'Open-Meteo, no llegides d'un aforament físic. Són coherents a tot el món i s'actualitzen diàriament, però per als nivells i avisos oficials consulteu el vostre servei hidrològic nacional."
+        "a": "No. Les xifres són simulades pel model hidrològic GloFAS a través d'Open-Meteo, no llegides d'un aforament físic. Són coherents a tot el món i s'actualitzen diàriament, però per als nivells i avisos oficials consulta el teu servei hidrològic nacional."
       },
       {
-        "q": "Fins a quin punt arriba la previsió?",
-        "a": "L'ensemble GloFAS arriba fins a uns set mesos. La vista mostra en detall la dispersió a curt termini i utilitza tot l'horitzó per al patró estacional, amb la incertesa eixamplant-se com més lluny mires."
+        "q": "Fins a quan arriba la previsió?",
+        "a": "L'ensemble GloFAS arriba fins a uns set mesos. La vista mostra en detall la dispersió a curt termini i utilitza tot l'horitzó per al patró estacional, i la incertesa s'eixampla com més lluny mires."
       }
     ]
   },
@@ -1370,7 +1370,7 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
     "flood-risk": [
       {
         "q": "Kas see asendab ametlikke üleujutushoiatusi?",
-        "a": "Ei. See vaade näitab GloFAS-i mudeli simuleeritud jõe vooluhulka konteksti ja varajase teadlikkuse jaoks. Ametlikud üleujutushoiatused, evakuatsioonikorraldused ja ohutusotsused tulevad alati teie riigi üleujutusametilt ja päästeteenistuselt ning on ülimuslikud."
+        "a": "Ei. See vaade näitab GloFAS-i mudeli simuleeritud jõe vooluhulka konteksti ja varajase teadlikkuse jaoks. Ametlikud üleujutushoiatused, evakuatsioonikorraldused ja ohutusotsused tulevad alati sinu riigi üleujutusametilt ja päästeteenistuselt ning on ülimuslikud."
       },
       {
         "q": "Kuidas üleujutusoht arvutatakse?",
@@ -1378,7 +1378,7 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
       },
       {
         "q": "Milliseid jõgesid ja kohti kaetakse?",
-        "a": "Iga kohta maailmas, mille lähedal on modelleeritud jõesäng. Näidud kinnistuvad lähimasse GloFAS-i peasängi rakku, seega saab ka mõne kilomeetri kaugusel jõest asuv linn selle jõe vooluhulga."
+        "a": "Iga kohta maailmas, mille lähedal on modelleeritud jõesäng. Näidud võetakse lähimast GloFAS-i peasängi rakust, seega saab ka mõne kilomeetri kaugusel jõest asuv linn selle jõe vooluhulga."
       }
     ],
     "river-weather": [
@@ -1388,11 +1388,11 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
       },
       {
         "q": "Kas see on ametlik jõe veemõõtejaam?",
-        "a": "Ei. Näitajad on simuleeritud GloFAS-i hüdroloogilise mudeliga Open-Meteo kaudu, mitte loetud füüsiliselt mõõtejaamalt. Need on ülemaailmselt ühtsed ja uuendatakse iga päev, kuid ametlike tasemete ja hoiatuste jaoks pöörduge oma riigi hüdroloogiateenistuse poole."
+        "a": "Ei. Näitajad on simuleeritud GloFAS-i hüdroloogilise mudeliga Open-Meteo kaudu, mitte loetud füüsiliselt mõõtejaamalt. Need on ülemaailmselt ühtsed ja uuendatakse iga päev, kuid ametlike tasemete ja hoiatuste jaoks pöördu oma riigi hüdroloogiateenistuse poole."
       },
       {
         "q": "Kui kaugele prognoos ulatub?",
-        "a": "GloFAS-i ansambel ulatub umbes seitse kuud ette. Vaade näitab üksikasjalikult lähiaja hajuvust ja kasutab hooajalise mustri jaoks kogu horisonti, kusjuures ebakindlus suureneb, mida kaugemale vaatate."
+        "a": "GloFAS-i ansambel ulatub umbes seitse kuud ette. Vaade näitab üksikasjalikult lähiaja hajuvust ja kasutab hooajalise mustri jaoks kogu horisonti, kusjuures ebakindlus suureneb, mida kaugemale vaatad."
       }
     ]
   },
@@ -1444,7 +1444,7 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
     "river-weather": [
       {
         "q": "Mitä joen virtaama on?",
-        "a": "Joen virtaama on sekunnissa tietyn pisteen ohittavan veden määrä, mitattuna kuutiometreinä sekunnissa (m³/s). Se kasvaa sateen ja lumensulamisen myötä ja pienenee kuivina kausina, joten se on suora mittari sille, kuinka täynnä joki virtaa."
+        "a": "Joen virtaama on sekunnissa tietyn pisteen ohittavan veden määrä, mitattuna kuutiometreinä sekunnissa (m³/s). Se kasvaa sateen ja lumensulamisen myötä ja pienenee kuivina kausina, joten se on suora mittari sille, kuinka runsaana joki virtaa."
       },
       {
         "q": "Onko tämä virallinen vedenkorkeusasema?",
@@ -1880,7 +1880,7 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
     "flood-risk": [
       {
         "q": "Заменяет ли это официальные предупреждения о наводнении?",
-        "a": "Нет. Это представление показывает смоделированный расход воды реки из модели GloFAS для контекста и раннего оповещения. Официальные предупреждения о наводнении, приказы об эвакуации и решения по безопасности всегда исходят от национальной службы по паводкам и гражданской защиты и имеют приоритет."
+        "a": "Нет. Этот раздел показывает смоделированный расход воды реки из модели GloFAS для контекста и раннего оповещения. Официальные предупреждения о наводнении, приказы об эвакуации и решения по безопасности всегда исходят от национальной службы по паводкам и гражданской защиты и имеют приоритет."
       },
       {
         "q": "Как определяется риск наводнения?",
@@ -1902,7 +1902,7 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
       },
       {
         "q": "Насколько далеко простирается прогноз?",
-        "a": "Ансамбль GloFAS простирается примерно на семь месяцев вперёд. Представление подробно показывает краткосрочный разброс и использует полный горизонт для сезонной закономерности, при этом неопределённость возрастает по мере того, как вы заглядываете дальше вперёд."
+        "a": "Ансамбль GloFAS простирается примерно на семь месяцев вперёд. Раздел подробно показывает краткосрочный разброс и использует полный горизонт для сезонной закономерности, при этом неопределённость возрастает по мере того, как вы заглядываете дальше вперёд."
       }
     ]
   },
@@ -2008,7 +2008,7 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
       },
       {
         "q": "Hangi nehirler ve yerler kapsanıyor?",
-        "a": "Yakınında modellenmiş bir nehir yatağı bulunan dünyadaki herhangi bir yer. Ölçümler en yakın GloFAS ana kanal hücresine oturur; böylece bir nehirden birkaç kilometre uzaktaki bir kasaba bile o nehrin akımını alır."
+        "a": "Yakınında modellenmiş bir nehir yatağı bulunan dünyadaki herhangi bir yer. Değerler en yakın GloFAS ana kanal hücresine göre verilir; böylece bir nehirden birkaç kilometre uzaktaki bir kasaba bile o nehrin akımını alır."
       }
     ],
     "river-weather": [
@@ -2018,11 +2018,11 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
       },
       {
         "q": "Bu resmî bir nehir ölçüm istasyonu mu?",
-        "a": "Hayır. Değerler, fiziksel bir ölçüm istasyonundan okunmaz; Open-Meteo aracılığıyla GloFAS hidrolojik modeli tarafından simüle edilir. Dünya genelinde tutarlıdır ve günlük olarak güncellenir, ancak resmî seviyeler ve uyarılar için ulusal hidroloji hizmetinize başvurun."
+        "a": "Hayır. Değerler, fiziksel bir ölçüm istasyonundan okunmaz; Open-Meteo aracılığıyla GloFAS hidrolojik modeli tarafından simüle edilir. Dünya genelinde tutarlıdır ve günlük olarak güncellenir, ancak resmî seviyeler ve uyarılar için ulusal hidroloji kurumunuza başvurun."
       },
       {
         "q": "Tahmin ne kadar ileriye gidiyor?",
-        "a": "GloFAS topluluğu yaklaşık yedi aya kadar uzanır. Görünüm, kısa vadeli dağılımı ayrıntılı olarak gösterir ve mevsimsel örüntü için tüm ufku kullanır; belirsizlik ileriye baktıkça genişler."
+        "a": "GloFAS topluluk tahmini yaklaşık yedi ay ileriye uzanır. Görünüm, kısa vadeli dağılımı ayrıntılı olarak gösterir ve mevsimsel örüntü için tüm ufku kullanır; belirsizlik ileriye baktıkça genişler."
       }
     ]
   },

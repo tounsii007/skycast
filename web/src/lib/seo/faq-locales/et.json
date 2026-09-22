@@ -1,152 +1,152 @@
 {
  "heat": {
-  "q1": "Mida mõõdab {topic} edetabel?",
-  "a1": "Õhutemperatuuri sellisena, nagu see praegu on, iga linna enda koordinaatidel, °C-des – mitte päeva prognoositud maksimumi ega naaberasulast laenatud jaamanäitu. Järjestatakse soojemast, seega eesotsas seisab koht, mis on sel hetkel kõige palavam, mitte see, mille tipp oodatakse hiljem.",
-  "q2": "Kui tihti {topic} muutub?",
-  "a2": "Otseprognoosi taktis ehk umbes iga tunni tagant, ja järjekord tõesti liigub: sisemaa linn, mis pärastlõunal kiiresti tõuseb, möödub rannikulinnast, mis juhtis terve hommiku. Kaks korda päevas loetuna annab see kaks eri nimekirja.",
-  "q3": "Kust tuleb {topic} taga olev temperatuur?",
+  "q1": "{topic}: mida see edetabel mõõdab?",
+  "a1": "Õhutemperatuuri sellisena, nagu see praegu on, iga linna enda koordinaatidel, °C-des – mitte päeva prognoositud maksimumi ega naaberasulast laenatud jaamanäitu. Järjestatakse soojemast, seega eesotsas seisab koht, mis on sel hetkel kõige palavam, mitte see, mille tippu oodatakse hiljem.",
+  "q2": "{topic}: kui tihti edetabel muutub?",
+  "a2": "Reaalajas prognoosi taktis ehk umbes iga tunni tagant, ja järjekord tõesti liigub: sisemaa linn, mis pärastlõunal kiiresti tõuseb, möödub rannikulinnast, mis juhtis terve hommiku. Kaks korda päevas loetuna annab see kaks eri nimekirja.",
+  "q3": "{topic}: kust pärineb edetabeli temperatuur?",
   "a3": "Globaalsetest numbrilistest ilmamudelitest Open-Meteo kaudu, kusjuures MET Norway mudel astub asemele, kui Open-Meteo on piiratud. Mõlemat arvutatakse iga linna täpsel laius- ja pikkuskraadil, nii et suur linnastu ja selle kõrval asuv väike asula saavad omad numbrid."
  },
  "cold": {
-  "q1": "Mida mõõdab {topic} edetabel?",
+  "q1": "{topic}: mida see edetabel mõõdab?",
   "a1": "Praegust õhutemperatuuri °C-des, külmemast alates – kuumaedetabeli teist poolt, samast väljast. See on temperatuur väljas sel hetkel, kui loed, mitte öö miinimum: talvepäeva külmim tund langeb tavaliselt koidule, seega keskpäevane ja enne koitu loetud edetabel näevad üsna erinevad välja.",
-  "q2": "Kui tihti {topic} muutub?",
-  "a2": "Iga tunni tagant, koos otseprognoosiga. Külmaedetabelid järgivad pigem ööpäevast kui nädalast rütmi, sest sügavaim külm koguneb öösel varjulistesse orgudesse ja hajub tund-kaks pärast päikesetõusu.",
-  "q3": "Kust tuleb {topic} taga olev temperatuur?",
+  "q2": "{topic}: kui tihti edetabel muutub?",
+  "a2": "Iga tunni tagant, koos reaalajas prognoosiga. Külmaedetabelid järgivad pigem ööpäevast kui nädalast rütmi, sest sügavaim külm koguneb öösel varjulistesse orgudesse ja hajub tund-kaks pärast päikesetõusu.",
+  "q3": "{topic}: kust pärineb edetabeli temperatuur?",
   "a3": "Samadest globaalsetest mudelitest, mis veavad iga Weathervio prognoosi, Open-Meteo kaudu, MET Norway varuks. Kõrged orud ja nõod võidavad tavaliselt, ja kuna iga linna arvutatakse tema enda koordinaatidel, mitte piirkondliku keskmisena, ei siluta neid külmapesi maha."
  },
  "wind": {
-  "q1": "Mida mõõdab {topic} edetabel?",
-  "a1": "Püsituule kiirust km/h iga linna juures praegu – ühtlast tuult, mitte tipuiili, mis on tavaliselt kolmandiku kuni poole võrra kõrgem. Järjestatakse tugevamast, seega avatud rannik sama tormi all seisab reeglina sisemaa linnast kõrgemal.",
-  "q2": "Kui tihti {topic} muutub?",
+  "q1": "{topic}: mida see edetabel mõõdab?",
+  "a1": "Püsituule kiirust km/h iga linna juures praegu – ühtlast tuult, mitte tugevaimat puhangut, mis on tavaliselt kolmandiku kuni poole võrra kõrgem. Järjestatakse tugevamast, seega avatud rannik sama tormi all seisab reeglina sisemaa linnast kõrgemal.",
+  "q2": "{topic}: kui tihti edetabel muutub?",
   "a2": "Iga tunni tagant. Tuul on neist edetabelitest liikuvaim: üle riigi minev front korrastab kogu nimekirja mõne tunniga ümber, kui möödub, ja see, kes hommikusöögi ajal juhib, on õhtuks tipust sageli kaugel.",
-  "q3": "Kust tuleb {topic} taga olev tuulekiirus?",
+  "q3": "{topic}: kust pärineb edetabeli tuulekiirus?",
   "a3": "Globaalsetest mudelitest Open-Meteo kaudu, MET Norway kõrge lahutusvõimega mudeliga seal, kus see piirkonda katab – mis tuule puhul kaalub rohkem kui enamiku väljade puhul, sest maastik suunab seda ja jäme võrk siludab just neid orge ja neemi, mis seda kiirendavad."
  },
  "uv": {
-  "q1": "Mida mõõdab {topic} edetabel?",
-  "a1": "UV-indeksit selle ööpäevases maksimumis – tippu, mille päike saavutab päikeselise keskpäeva paiku, mitte väärtust sel hetkel, kui lehe avad. See on tahtlik: number, mille järgi tasub planeerida, on see, millele keskpäeval avatud oled, ja kui see mõõdetavaks saab, on koormus juba toimunud.",
-  "q2": "Kui tihti {topic} muutub?",
+  "q1": "{topic}: mida see edetabel mõõdab?",
+  "a1": "UV-indeksit selle ööpäevases maksimumis – tippu, mille päike saavutab päikesekeskpäeva paiku, mitte väärtust sel hetkel, kui lehe avad. See on tahtlik: number, mille järgi tasub planeerida, on see, millega keskpäeval kokku puutud, ja kui see mõõdetavaks saab, on koormus juba toimunud.",
+  "q2": "{topic}: kui tihti edetabel muutub?",
   "a2": "Tipp on ööpäevane number, mida tunnise prognoositsükliga värskendatakse, kui mudeli pilvisus muutub. Päevast päeva liigub see aastaaja ja päikese kõrgusega, seega edetabel püsib palju rahulikumana kui tuule- või vihmanimekirjad.",
-  "q3": "Kust tuleb {topic} taga olev UV-indeks?",
-  "a3": "Prognoosimudelitest Open-Meteo kaudu, mis tuletavad selle päikese kõrgusest, osoonisambast ja modelleeritud pilvisusest. Kõrgus tõstab seda märgatavalt – jämedalt kümnendiku võrra iga tuhande meetri kohta – ja seepärast seisavad mäeasulad rannikuomadest kõrgemal samal laiuskraadil."
+  "q3": "{topic}: kust pärineb edetabeli UV-indeks?",
+  "a3": "Prognoosimudelitest Open-Meteo kaudu, mis tuletavad selle päikese kõrgusest, osoonisambast ja modelleeritud pilvisusest. Kõrgus tõstab seda märgatavalt – ligikaudu kümnendiku võrra iga tuhande meetri kohta – ja seepärast seisavad mäeasulad rannikuomadest kõrgemal samal laiuskraadil."
  },
  "aqi": {
-  "q1": "Mida mõõdab {topic} edetabel?",
-  "a1": "Õhukvaliteeti US AQI skaalal, indeksil 0 kuni 500, mis võtab sel hetkel halvima saasteaine – tavaliselt peened osakesed või osooni – ja teatab just selle. Linn võib seega juhtida seda edetabelit suvisel osoonipärastlõunal ja juhtida seda uuesti talvel puusuitsu tõttu, hoopis muul põhjusel.",
-  "q2": "Kui tihti {topic} muutub?",
+  "q1": "{topic}: mida see edetabel mõõdab?",
+  "a1": "Õhukvaliteeti US AQI skaalal, indeksil 0 kuni 500, mis võtab sel hetkel halvima saasteaine – tavaliselt peenosakesed või osoon – ja teatab just selle. Linn võib seega juhtida seda edetabelit suvisel osoonipärastlõunal ja juhtida seda uuesti talvel puusuitsu tõttu, hoopis muul põhjusel.",
+  "q2": "{topic}: kui tihti edetabel muutub?",
   "a2": "Iga tunni tagant. Õhukvaliteedil on selge ööpäevane käik: liiklus tipneb hommikul ja õhtul, osoon kuhjub päikesepaistelise pärastlõuna jooksul ja talvine inversioon võib hoida kõike päevi paigal, ilma et edetabel oluliselt liiguks.",
-  "q3": "Kust tulevad {topic} taga olevad õhuandmed?",
+  "q3": "{topic}: kust pärinevad edetabeli õhukvaliteediandmed?",
   "a3": "Copernicus CAMS-ilt, Euroopa atmosfääriseire teenistuselt, Open-Meteo õhukvaliteedi API kaudu. Need on võrku modelleeritud kontsentratsioonid, mitte kindla tänavaäärse mõõturi näidud: nad kirjeldavad õhku linna kohal, mitte õhku ühel selle ristmikul."
  },
  "pollen": {
-  "q1": "Mida mõõdab {topic} edetabel?",
-  "a1": "Õhu õietolmu kontsentratsiooni CAMS-i õietolmumudelist, kõrgeimast alates. See katab hooaja peamised allergeensed taksonid – kase ja teised puud kevadel, kõrrelised varasuvel, ambroosia ja puju hilja – nii et esikoha linn ei muutu ainult koguse, vaid ka selle poolest, milline õietolm ta sinna paneb.",
-  "q2": "Kui tihti {topic} muutub?",
+  "q1": "{topic}: mida see edetabel mõõdab?",
+  "a1": "Õhu õietolmu kontsentratsiooni CAMS-i õietolmumudelist, kõrgeimast alates. See katab hooaja peamised allergeensed taksonid – kase ja teised puud kevadel, kõrrelised varasuvel, ambroosia ja puju hilja – nii et esikoha linn ei muutu ainult koguse, vaid ka selle poolest, milline õietolm selle taga on.",
+  "q2": "{topic}: kui tihti edetabel muutub?",
   "a2": "Iga tunni tagant prognoositsüklis, kuigi all voolab hooajaline rütm. Ööpäeva sees kannavad kõige rohkem kuivad soojad pärastlõunad kerge tuulega; vihm peseb õhu tunniga puhtaks ja võib linna mitu kohta alla viia.",
-  "q3": "Kust tulevad {topic} taga olevad õietolmuandmed?",
-  "a3": "CAMS-i Euroopa õietolmumudelist Open-Meteo kaudu, ainsast allikast selles virnas, mis õietolmu kannab: MET Norway seda ei modelleeri. CAMS-i õietolmuala on Euroopa, seega on edetabel mõttekas Euroopa linnade jaoks ja mujal õhuke või tühi."
+  "q3": "{topic}: kust pärinevad edetabeli õietolmuandmed?",
+  "a3": "CAMS-i Euroopa õietolmumudelist Open-Meteo kaudu, ainsast meie kasutatavast allikast, mis õietolmu sisaldab: MET Norway seda ei modelleeri. CAMS-i õietolmuala on Euroopa, seega on edetabel mõttekas Euroopa linnade jaoks ja mujal hõre või tühi."
  },
  "dust": {
-  "q1": "Mida mõõdab {topic} edetabel?",
-  "a1": "Kõrbetolmu kontsentratsiooni µg/m³ – modelleeritud mineraaltolmu ennast, mitte kogu PM10. Just selles on lehe mõte: PM10 viskab tolmu ühte hunnikusse liiklus- ja põlemisosakestega, nii et linnal võib olla halb PM10 ja peaaegu ei mingit tolmu, või ta võib olla tõelise tolmusaba all, mida üldine saasteindeks vaevu ebatavalisena registreerib.",
-  "q2": "Kui tihti {topic} muutub?",
-  "a2": "Iga tunni tagant. Tolmupurse on rändav sündmus, mitte kohalik seisund: kõrbest üles tõstetud saba võib öö jooksul ületada mere, panna päevaks-kaheks mitu linna edetabeli etteotsa ja olla nädala lõpuks kadunud.",
-  "q3": "Kust tulevad {topic} taga olevad tolmuandmed?",
+  "q1": "{topic}: mida see edetabel mõõdab?",
+  "a1": "Kõrbetolmu kontsentratsiooni µg/m³ – modelleeritud mineraaltolmu ennast, mitte kogu PM10. Just selles on lehe mõte: PM10 viskab tolmu ühte hunnikusse liiklus- ja põlemisosakestega, nii et linnal võib olla halb PM10 ja peaaegu ei mingit tolmu, või ta võib olla tõelise tolmupilve all, mida üldine saasteindeks vaevu ebatavalisena registreerib.",
+  "q2": "{topic}: kui tihti edetabel muutub?",
+  "a2": "Iga tunni tagant. Tolmupurse on rändav sündmus, mitte kohalik seisund: kõrbest üles tõstetud tolmupilv võib öö jooksul ületada mere, panna päevaks-kaheks mitu linna edetabeli etteotsa ja olla nädala lõpuks kadunud.",
+  "q3": "{topic}: kust pärinevad edetabeli tolmuandmed?",
   "a3": "Copernicus CAMS-i tolmuväljalt Open-Meteo õhukvaliteedi API kaudu – samast mudelist, mis jälgib Sahara tolmu Vahemere kohal. Kuna tegu on mudeli, mitte mõõtevõrguga, katab see ka lähtepiirkonnad ise, kus maapealseid seadmeid on hõredalt."
  },
  "rain": {
-  "q1": "Mida mõõdab {topic} edetabel?",
-  "a1": "Tugevaimat üksikut veerandtundi vihma, mida oodatakse ligikaudu järgmise kolme tunni jooksul, millimeetrites – tipuhoogu, mitte perioodi summat. See loetakse mudeli 15-minutilisest sajurea, nii et linn, keda ootab üks äge kümneminutiline paduvihm, seisab kõrgemal sellest, kus terve pärastlõuna oodatakse ühtlast nõrka vihma.",
-  "q2": "Kui tihti {topic} muutub?",
-  "a2": "Iga tunni tagant ja see on saidi kõikuvaim edetabel. Konvektiivne rakk ei ela tundigi; linna kohale, mis praegu juhib, ei pruugi järgmisel uuendusel midagi sadada, samal ajal kui seni kuiv asula on tõusnud esikohale.",
+  "q1": "{topic}: mida see edetabel mõõdab?",
+  "a1": "Tugevaimat üksikut veerandtundi vihma, mida oodatakse ligikaudu järgmise kolme tunni jooksul, millimeetrites – tipuhoogu, mitte perioodi summat. See loetakse mudeli 15-minutilisest sajureast, nii et linn, mida ootab üks äge kümneminutiline paduvihm, seisab kõrgemal sellest, kus terve pärastlõuna oodatakse ühtlast nõrka vihma.",
+  "q2": "{topic}: kui tihti edetabel muutub?",
+  "a2": "Iga tunni tagant ja see on saidi kõikuvaim edetabel. Konvektiivne sajurakk ei kesta tundigi; linna kohale, mis praegu juhib, ei pruugi järgmisel uuendusel midagi sadada, samal ajal kui seni kuiv asula on tõusnud esikohale.",
   "q3": "Kust tuleb {topic} taga olev vihmaprognoos?",
   "a3": "Prognoosimudelite 15-minutilistest sajuväljadest Open-Meteo kaudu. Seda lahutusvõimet pole igal mudelil ega igas piirkonnas, seega on edetabel teravaim seal, kus piirkonda katab kõrge lahutusvõimega kohalik mudel, ja jämedam seal, kus ulatub ainult globaalne."
  },
  "snow": {
-  "q1": "Mida mõõdab {topic} edetabel?",
-  "a1": "Värsket lund sentimeetrites, kokku liidetuna seitsme päeva aknas – kui palju uut lund on sadanud, mitte kui sügav on maapinnal olev kate. Kahemeetrise alusega ja rahuliku nädalaga keskus seisab allpool asulat, mis sai just öö jooksul 20 cm, ja selle lehe küsimusele on see õige vastus.",
-  "q2": "Kui tihti {topic} muutub?",
-  "a2": "Iga tunni tagant prognoositsüklis, kuid seitsmepäevane aken teeb selle aeglaseks: üksainus torm võib hoida linna eesotsas mitu päeva ja nimekiri pöördub tõsiselt alles järgmise süsteemi saabudes.",
+  "q1": "{topic}: mida see edetabel mõõdab?",
+  "a1": "Värsket lund sentimeetrites, kokku liidetuna seitsme päeva aknas – kui palju uut lund on sadanud, mitte kui sügav on maapinnal olev kate. Kahemeetrise lumikattega ja rahuliku nädalaga keskus seisab allpool asulat, mis sai just öö jooksul 20 cm, ja selle lehe küsimusele on see õige vastus.",
+  "q2": "{topic}: kui tihti edetabel muutub?",
+  "a2": "Iga tunni tagant prognoositsüklis, kuid seitsmepäevane aken teeb selle aeglaseks: üksainus torm võib hoida linna eesotsas mitu päeva ja edetabel pöördub tõsiselt alles järgmise süsteemi saabudes.",
   "q3": "Kust tuleb {topic} taga olev lumesadu?",
   "a3": "Prognoosimudelitest Open-Meteo kaudu, MET Norway'ga seal, kus see piirkonda katab – mis mägedes loeb, sest lumesadu sõltub järsult kõrgusest ja jäme võrk paneb terve oru ühele kõrgusele, mida sel pole."
  },
  "warmNight": {
-  "q1": "Mida mõõdab {topic} edetabel?",
+  "q1": "{topic}: mida see edetabel mõõdab?",
   "a1": "Öö miinimumi °C-des, soojemast alates – läve, millest allapoole linn ei lange, maksimumi asemel, milleni ta jõuab. Troopiline öö, kokkuleppeliselt see, mis püsib üle 20 °C, on number, mis otsustab, kas inimesed magavad, ja ainus kuumusenäitaja, mida päevane maksimum kunagi ei näita.",
-  "q2": "Kui tihti {topic} muutub?",
+  "q2": "{topic}: kui tihti edetabel muutub?",
   "a2": "See värskendub iga tunni tagant koos prognoosiga, kuid aluseks olev number puudutab üht ööd. Selle edetabel liigub aeglasemalt kui päevase kuumuse oma: tihedalt hoonestatud kesklinnad ja rannikud hoiavad sooja öö haaval, samal ajal kui sisemaa asulad jahtuvad usaldusväärselt.",
   "q3": "Kust tuleb {topic} taga olev miinimumtemperatuur?",
   "a3": "Globaalsetest mudelitest Open-Meteo kaudu, MET Norway varuks, iga linna enda koordinaatidel. Pane tähele: see on punktile modelleeritud väärtus, mitte linnakatuselt võetud näit, seega on kesklinnade teravaimad soojasaare mõjud alahinnatud."
  },
  "feels": {
-  "q1": "Mida mõõdab {topic} edetabel?",
-  "a1": "Tajutavat temperatuuri °C-des – milline õhk tundub, kui niiskus, tuul ja kiirgus on arvesse võetud, mitte seda, mida näitab varjus olev termomeeter. Niiskes kuumuses on tajutav väärtus tunduvalt kõrgem tegelikust temperatuurist, sest higi aurustub halvasti, kui õhk on niigi küllastuse lähedal.",
-  "q2": "Kui tihti {topic} muutub?",
-  "a2": "Iga tunni tagant. See võib puhtast temperatuuriedetabelist eralduda ühe pärastlõuna jooksul: kui meretuul värskeneb, langeb tajutav väärtus, samal ajal kui mõõdetud temperatuur püsib – rannikulinn libiseb seega selles nimekirjas alla, ilma et oleks jahtunud ainsatki kraadi.",
+  "q1": "{topic}: mida see edetabel mõõdab?",
+  "a1": "Tajutavat temperatuuri °C-des – kuidas õhk tundub, kui niiskus, tuul ja kiirgus on arvesse võetud, mitte seda, mida näitab varjus olev termomeeter. Niiskes kuumuses on tajutav väärtus tunduvalt kõrgem tegelikust temperatuurist, sest higi aurustub halvasti, kui õhk on niigi küllastuse lähedal.",
+  "q2": "{topic}: kui tihti edetabel muutub?",
+  "a2": "Iga tunni tagant. See võib puhtast temperatuuriedetabelist lahkneda ühe pärastlõuna jooksul: kui meretuul värskeneb, langeb tajutav väärtus, samal ajal kui mõõdetud temperatuur püsib – rannikulinn libiseb seega selles nimekirjas alla, ilma et oleks jahtunud ainsatki kraadi.",
   "q3": "Kust tuleb {topic} taga olev tajutav temperatuur?",
-  "a3": "Selle arvutavad prognoosimudelid temperatuurist, suhtelisest õhuniiskusest, tuulekiirusest ja kiirgusest ning Open-Meteo tarnib. Kuna see voldib neli välja üheks numbriks, võib see kahes edetabelis kõrvuti seisvas linnas olla kõrge üsna erinevatel põhjustel."
+  "a3": "Selle arvutavad prognoosimudelid temperatuurist, suhtelisest õhuniiskusest, tuulekiirusest ja kiirgusest ning Open-Meteo vahendab. Kuna see voldib neli välja üheks numbriks, võib see kahes edetabelis kõrvuti seisvas linnas olla kõrge üsna erinevatel põhjustel."
  },
  "mugginess": {
-  "q1": "Mida mõõdab {topic} edetabel?",
+  "q1": "{topic}: mida see edetabel mõõdab?",
   "a1": "Kastepunkti °C-des, mitte suhtelist õhuniiskust – ja sellel erinevusel leht püsibki. Suhteline õhuniiskus on suhtarv, mis öösel tõuseb juba sellepärast, et õhk jahtub; 90 % koidikul võib olla täiesti mõnus. Kastepunkt mõõdab, kui palju vett õhk tegelikult hoiab: umbes 20 °C-st kõrgemal muutub lämbeks, ükskõik mida termomeeter ütleb.",
-  "q2": "Kui tihti {topic} muutub?",
+  "q2": "{topic}: kui tihti edetabel muutub?",
   "a2": "Iga tunni tagant. Kastepunkt on ööpäeva lõikes palju stabiilsem kui suhteline õhuniiskus, seega see edetabel triivib, mitte ei hüppa: ta muutub, kui õhumass vahetub, tavaliselt frondi või meretuulega, mitte lihtsalt sellepärast, et päike loojus.",
   "q3": "Kust tuleb {topic} taga olev kastepunkt?",
   "a3": "See tuletatakse siin mudeli temperatuurist ja suhtelisest õhuniiskusest iga linna jaoks tavapärase Magnuse valemiga Open-Meteo andmetel, MET Norway varuks. Seega arvutatakse see iga linna enda koordinaatidel ega loeta piirkonnakaardilt."
  },
  "sea": {
-  "q1": "Mida mõõdab {topic} edetabel?",
-  "a1": "Merepinna temperatuuri °C-des vees iga rannikulinna ees – suplusvee temperatuuri, soojemast alates. Sisemaa linnadel pole mingit meresuurust ja nad kukuvad nimekirjast täielikult välja, seega on see edetabel rannajoon, mitte riik.",
-  "q2": "Kui tihti {topic} muutub?",
+  "q1": "{topic}: mida see edetabel mõõdab?",
+  "a1": "Merepinna temperatuuri °C-des iga rannikulinna ees olevas vees – suplusvee temperatuuri, soojemast alates. Sisemaa linnadel pole ühtegi merenäitajat ja nad kukuvad nimekirjast täielikult välja, seega on see edetabel rannajoon, mitte riik.",
+  "q2": "{topic}: kui tihti edetabel muutub?",
   "a2": "See värskendub iga tunni tagant, kuid liigub aeglaselt, sest vee soojusmahtuvus on õhu omast palju suurem. Mere temperatuur jääb aastaajast maha umbes kuu – seepärast lööb hilissuvi ujumisel kesksuve ja seepärast ei paista üksainus kuum nädal siin peaaegu välja.",
   "q3": "Kust tuleb {topic} taga olev meretemperatuur?",
   "a3": "Mereprognoosivõrgust Open-Meteo kaudu, võetuna iga rannikulinna enda punktis. See on linna lähedal oleva avatud pinnavee temperatuur, mitte kindla suletud lahe oma, mis vaiksel päikesepaistelisel päeval võib olla mitu kraadi soojem."
  },
  "sun": {
-  "q1": "Mida mõõdab {topic} edetabel?",
-  "a1": "Täna oodatavaid eredaid päikesetunde, pikimast alates. Loetakse aega otsese päikesega, mitte pilvede puudumist, seega õhukeste kõrgpilvedega päev võib ikkagi hästi välja tulla, samal ajal kui lühem madala kinnise katte all satub nulli lähedale.",
-  "q2": "Kui tihti {topic} muutub?",
+  "q1": "{topic}: mida see edetabel mõõdab?",
+  "a1": "Täna oodatavaid eredaid päikesetunde, pikimast alates. Loetakse aega otsese päikesega, mitte pilvede puudumist, seega õhukeste kõrgpilvedega päev võib ikkagi hästi välja tulla, samal ajal kui lühem päev madala pilvkatte all satub nulli lähedale.",
+  "q2": "{topic}: kui tihti edetabel muutub?",
   "a2": "See värskendub iga tunni tagant, kuid number on ööpäeva summa ja kinnistub päeva jooksul, selle asemel et kõikuda. Aasta lõikes määrab edetabeli päeva pikkus sama palju kui pilvisus – kesksuvel võib põhjapoolne linn ületada Vahemere-äärse.",
   "q3": "Kust tuleb {topic} taga olev päikesepaiste kestus?",
   "a3": "Prognoosimudelite ööpäevasest päikesepaiste kestuse väljast Open-Meteo kaudu, arvutatuna iga linna koordinaatidel. See on kiirgusest ja pilvisusest tuletatud mudelsuurus, mitte päikesepaistemõõturi näit."
  },
  "fire": {
-  "q1": "Mida mõõdab {topic} edetabel?",
-  "a1": "Liitnäitajat tuleohust 0–100, mis on ehitatud neljast koostisosast: päeva maksimumtemperatuurist, suhtelise õhuniiskuse miinimumist, tuulekiiruse maksimumist ja päevade arvust viimasest märkimisväärsest vihmast. Ükski neist ei ava üksi tulehooaega, ja just seepärast need ühendatakse, mitte ei järjestata eraldi.",
-  "q2": "Kui tihti {topic} muutub?",
+  "q1": "{topic}: mida see edetabel mõõdab?",
+  "a1": "Tuleohu liitnäitajat 0–100, mis on ehitatud neljast koostisosast: päeva maksimumtemperatuurist, suhtelise õhuniiskuse miinimumist, tuulekiiruse maksimumist ja päevade arvust viimasest märkimisväärsest vihmast. Ükski neist ei ava üksi tulehooaega, ja just seepärast need ühendatakse, mitte ei järjestata eraldi.",
+  "q2": "{topic}: kui tihti edetabel muutub?",
   "a2": "Iga tunni tagant prognoositsüklis, kuid mäluga: kuna vihmata päevad lähevad näitajasse, jääb nädalaid kuivanud maastik kõrgele ka vaiksel päeval, ja üksainus märg päev tõmbab näitaja järsult alla.",
   "q3": "Kust tulevad {topic} taga olevad sisendid?",
-  "a3": "Kõik neli tulevad prognoosimudelitest Open-Meteo kaudu ja liidetakse näitajaks siin, mitte eespool ahelas. Vahemikud on kinnised – 20 mõõdukas, 40 kõrge, 60 väga kõrge, 80 äärmuslik – nii et väärtust saab võrrelda kahe riigi vahel, mida riiklik tuleindeks ei võimalda."
+  "a3": "Kõik neli tulevad prognoosimudelitest Open-Meteo kaudu ja liidetakse näitajaks siin, mitte eespool ahelas. Vahemikud on kindlaks määratud – 20 mõõdukas, 40 kõrge, 60 väga kõrge, 80 äärmuslik – nii et väärtust saab võrrelda kahe riigi vahel, mida riiklik tuleindeks ei võimalda."
  },
  "drought": {
-  "q1": "Mida mõõdab {topic} edetabel?",
+  "q1": "{topic}: mida see edetabel mõõdab?",
   "a1": "Päevade arvu viimasest märkimisväärsest vihmast – vähemalt ühest millimeetrist – loetuna tagasi praegusest ja järjestatuna pikimast. Uduvihm, mis teeb kõnnitee märjaks, ei nulli loendurit, sest ta ei ulatu ka juurevööndisse.",
-  "q2": "Kui tihti {topic} muutub?",
-  "a2": "Iga tunni tagant, ehkki põuaedetabel on oma olemuselt aeglane: linn ronib seda mööda päev korraga üles ja lahkub sellest ühe pärastlõunaga. Järjekord püsib seetõttu tavaliselt nädalaid ja korrastub siis järsku ümber, kui front lõpuks üle läheb.",
+  "q2": "{topic}: kui tihti edetabel muutub?",
+  "a2": "Iga tunni tagant, ehkki põuaedetabel on oma olemuselt aeglane: linn ronib seda mööda päev korraga üles ja lahkub sellest ühe pärastlõunaga. Järjekord püsib seetõttu tavaliselt nädalaid ja paigutub siis järsku ümber, kui front lõpuks üle läheb.",
   "q3": "Kust tuleb {topic} taga olev sajulugu?",
   "a3": "Prognoosimudelite hiljutisest sajukäigust Open-Meteo kaudu, iga linna enda koordinaatidel. Loendus jookseb piiritletud hiljutise akna ulatuses, mitte terve aasta, seega kirjeldab see käimasolevat kuiva perioodi, mitte hooajalist sajupuudujääki."
  },
  "windChill": {
-  "q1": "Mida mõõdab {topic} edetabel?",
+  "q1": "{topic}: mida see edetabel mõõdab?",
   "a1": "Tajutavat temperatuuri °C-des, külmemast alates – kui külm õhk paljal nahal tundub, kui tuul on arvesse võetud. Liikuv õhk rebib ära õhukese sooja kihi, mida keha hoiab, nii et −5 °C kange tuulega võtab nahalt sooja umbes sama kiiresti kui −15 °C tuulevaikuses.",
-  "q2": "Kui tihti {topic} muutub?",
+  "q2": "{topic}: kui tihti edetabel muutub?",
   "a2": "Iga tunni tagant ja see liigub tuulega, mitte temperatuuriga. Kui külm öö vaikseks jääb, võivad selle edetabeli väärtused tõusta kümme kraadi, ilma et termomeeter üldse liiguks – just seepärast on puhta külma edetabel omaette leht.",
   "q3": "Kust tuleb {topic} taga olev tuulekülma väärtus?",
-  "a3": "See on tajutav temperatuur, mille prognoosimudelid arvutavad temperatuurist, tuulest ja niiskusest, tarnituna Open-Meteo kaudu MET Norway varuks. Tundlik sisend on tuulekiirus, mis sõltub tugevalt maastikust: siin siis kõrge lahutusvõimega mudel kaalub."
+  "a3": "See on tajutav temperatuur, mille prognoosimudelid arvutavad temperatuurist, tuulest ja niiskusest, edastatuna Open-Meteo kaudu, MET Norway varuks. Tundlik sisend on tuulekiirus, mis sõltub tugevalt maastikust: siin on kõrge lahutusvõimega mudel oluline."
  },
  "frost": {
-  "q1": "Mida mõõdab {topic} edetabel?",
-  "a1": "Öö miinimumi °C-des, külmemast alates – sama välja, mida troopiliste ööde edetabel järjestab vastupidi. Külma jaoks ei loe ööpäeva keskmine, vaid see, kas miinimum ületab nulli, sest just see lävi kahjustab õitsemist ja lõhub torusid.",
-  "q2": "Kui tihti {topic} muutub?",
-  "a2": "See värskendub iga tunni tagant, kuid number kirjeldab tulevat ööd, seega mõistlik lugemisaeg on eelmine õhtu. Selged vaiksed ööd annavad teravaimad külmad; pilvekiht või tuuleõhk võib hoida linna mitu kraadi naabritest kõrgemal.",
+  "q1": "{topic}: mida see edetabel mõõdab?",
+  "a1": "Öö miinimumi °C-des, külmemast alates – sama välja, mida troopiliste ööde edetabel järjestab vastupidi. Öökülma jaoks ei loe ööpäeva keskmine, vaid see, kas miinimum langeb alla nulli, sest just see lävi kahjustab õisi ja lõhub torusid.",
+  "q2": "{topic}: kui tihti edetabel muutub?",
+  "a2": "See värskendub iga tunni tagant, kuid number kirjeldab tulevat ööd, seega mõistlik lugemisaeg on eelmine õhtu. Selged vaiksed ööd annavad kõige tugevamad öökülmad; pilvekiht või tuuleõhk võib hoida linna mitu kraadi naabritest kõrgemal.",
   "q3": "Kust tuleb {topic} taga olev miinimumtemperatuur?",
   "a3": "Globaalsetest mudelitest Open-Meteo kaudu, MET Norway varuks, iga linna koordinaatidel. Maapinnakülma võib esineda, kui õhutemperatuur püsib kraadi-kaks üle nulli: see edetabel on seega juhis õhu miinimumide kohta, mitte härmatise prognoos murul."
  },
  "fog": {
-  "q1": "Mida mõõdab {topic} edetabel?",
+  "q1": "{topic}: mida see edetabel mõõdab?",
   "a1": "Horisontaalset nähtavust meetrites, madalaimast alates – saidi ainsat edetabelit, kus võidab väike number. Alla 1000 m loetakse kokkuleppeliselt uduks, alla 200 m tihedaks uduks ja lävendiks, millest alates häired maanteel ja lennujaamas tõsiselt algavad.",
-  "q2": "Kui tihti {topic} muutub?",
+  "q2": "{topic}: kui tihti edetabel muutub?",
   "a2": "Iga tunni tagant ja udu on selles ebatavaliselt järsk: jõeorg võib minna selgest 100 meetrini tunni jooksul pärast päikeseloojangut ja sama kiiresti hommikupoole tõusta. Kell 08:00 ja kell 11:00 loetud edetabelil ei pruugi olla peaaegu ühtki ühist linna.",
   "q3": "Kust tuleb {topic} taga olev nähtavus?",
   "a3": "Prognoosimudelite nähtavusväljalt Open-Meteo kaudu, iga linna enda koordinaatidel. Udu on tugevalt kohalik – oru põhi võib olla 50 meetril, samal ajal kui selle kohal olev nõlv on selge – seega on modelleeritud võrguväärtus juhis ümbruskonna kohta, mitte lennujaama näit."

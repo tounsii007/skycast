@@ -130,7 +130,7 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
       "Korkeutta {summitM} m ja prominenssia {prominenceM} m: {name} erottuu selvästi naapureistaan vuoristossa {range} eikä istu suuremman huipun kyljessä.",
     ],
     daylight: [
-      "{name} yltää {summitM} m:n korkeuteen leveysasteella {lat}, jossa keskikesä antaa {maxDay} tuntia päivänvaloa ja keskitalvi {minDay} – se ikkuna, johon jokaisen nousun on mahduttava.",
+      "{name} yltää {summitM} m:n korkeuteen leveysasteella {lat}, jossa keskikesä antaa {maxDay} tuntia päivänvaloa ja keskitalvi {minDay} – se aikaikkuna, johon jokaisen nousun on mahduttava.",
       "Leveysasteella {lat} päivä vuorella {name} venyy keskitalven {minDay} tunnista keskikesän {maxDay} tuntiin; itse huippu on {summitM} m:n korkeudessa.",
     ],
     nationalPeak: "Se on samalla maan {country} korkein kohta.",
@@ -141,8 +141,8 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
       "Orus {valleyM} m, tipus {summitM} m: {name} hõlmab {relief} m kõrgusvahet – see teeb tõusul umbes {lapse} °C jahenemist, ja just see number otsustab, mis seljakotti läheb.",
     ],
     prominence: [
-      "{name} tõuseb {prominenceM} m kõrgemale sellest kõrgeimast sadulast, mis ühendab teda millegi kõrgemaga mäestikus {range} – see ongi tema prominents, ja just see eristab omaette tippu suurema mäe õlast.",
-      "{summitM} m kõrgust ja {prominenceM} m prominentsi: {name} seisab mäestikus {range} naabritest selgelt eraldi, mitte suurema tipu küljel.",
+      "{name} tõuseb {prominenceM} m kõrgemale sellest kõrgeimast sadulast, mis ühendab teda millegi kõrgemaga mäestikus {range} – see ongi tema suhteline kõrgus, ja just see eristab omaette tippu suurema mäe õlast.",
+      "{summitM} m kõrgust ja {prominenceM} m suhtelist kõrgust: {name} seisab mäestikus {range} naabritest selgelt eraldi, mitte suurema tipu küljel.",
     ],
     daylight: [
       "{name} ulatub {summitM} m kõrgusele laiuskraadil {lat}, kus kesksuvi annab {maxDay} tundi päevavalgust ja kesktalv {minDay} – aken, mille sisse peab mahtuma iga tõus.",
@@ -232,7 +232,7 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
     ],
     prominence: [
       "{name} té {prominenceM} m de prominència: és el desnivell que hi ha per damunt del coll més alt que l'enllaça amb qualsevol cim més alt a {range}, i és el que separa un cim de debò d'una simple espatlla.",
-      "Amb {summitM} m i {prominenceM} m de prominència, {name} es desmarca dels seus veïns a {range} en comptes de recolzar-se al flanc d'un pic més gran.",
+      "Amb {summitM} m i {prominenceM} m de prominència, {name} es desmarca dels seus veïns de la serralada ({range}) en comptes de recolzar-se al flanc d'un pic més gran.",
     ],
     daylight: [
       "{name} arriba als {summitM} m a {lat}, on en ple estiu hi ha {maxDay} hores de llum i en ple hivern {minDay}: aquesta és la finestra dins la qual ha de cabre qualsevol ascensió.",
@@ -265,8 +265,8 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
       "Przy {summitM} m wysokości i {prominenceM} m wybitności {name} wyraźnie odcina się od sąsiadów w paśmie {range}, zamiast leżeć na zboczu większego szczytu.",
     ],
     daylight: [
-      "{name} sięga {summitM} m na {lat}, gdzie pełnia lata daje {maxDay} godziny światła, a środek zimy {minDay} – to okno, w którym musi się zmieścić każde wejście.",
-      "Na {lat} dzień trwa od {minDay} godziny w środku zimy do {maxDay} w pełni lata; {name} wznosi się przy tym na {summitM} m.",
+      "{name} sięga {summitM} m na {lat}, gdzie pełnia lata daje {maxDay} godz. światła, a środek zimy {minDay} – to okno, w którym musi się zmieścić każde wejście.",
+      "Na {lat} dzień trwa od {minDay} godz. w środku zimy do {maxDay} w pełni lata; {name} wznosi się przy tym na {summitM} m.",
     ],
     nationalPeak: "Jest to zarazem najwyższy punkt całego kraju ({country}).",
   },

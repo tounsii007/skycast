@@ -202,10 +202,10 @@ export const ABOUT_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     blendBody2:
       "„Zgodność modeli” pokazywana na stronie głównej i na stronach wiarygodności prognozy to rozrzut między tymi przebiegami. Gdy mieszczą się w granicach około jednego stopnia, pewność jest wysoka i można planować na podstawie liczby. Gdy rozchodzą się o pięć stopni albo nie zgadzają się nawet co do tego, czy w ogóle pada, pewność jest niska – a to warto wiedzieć przed decyzją. Dlatego pokazujemy niezgodność, zamiast chować ją za jedną gładką liczbą.",
     blendBody3:
-      "Konkretnie w mieszance biorą udział pięć przebiegów: best_match z Open-Meteo, IFS z ECMWF, ICON z DWD, GFS z NOAA oraz GEM kanadyjskiej służby meteorologicznej. Wielkości ciągłe, takie jak temperatura i prędkość wiatru, uśredniane są bez wag, kierunek wiatru jako średnia kołowa, ponieważ średnia z 350 i 10 stopni wynosi 0, a nie 180. Symbol pogody nie jest uśredniany w ogóle, rozstrzyga o nim większość. Żaden model nie dostaje premii regionalnej: tam, gdzie któryś jest systematycznie lepszy, widać to w rozrzucie, a nie w wadze ustawionej ręcznie.",
+      "Konkretnie w mieszance bierze udział pięć przebiegów: best_match z Open-Meteo, IFS z ECMWF, ICON z DWD, GFS z NOAA oraz GEM kanadyjskiej służby meteorologicznej. Wielkości ciągłe, takie jak temperatura i prędkość wiatru, uśredniane są bez wag, kierunek wiatru jako średnia kołowa, ponieważ średnia z 350 i 10 stopni wynosi 0, a nie 180. Symbol pogody nie jest uśredniany w ogóle, rozstrzyga o nim większość. Żaden model nie dostaje premii regionalnej: tam, gdzie któryś jest systematycznie lepszy, widać to w rozrzucie, a nie w wadze ustawionej ręcznie.",
     limitsH: "Gdzie prognoza jest słaba",
     limitsBody1:
-      "Letnie burze to przypadek najtrudniejszy: modele umieszczają je w regionie, nie na ulicy, więc komórka może minąć cię o dziesięć kilometrów, a co do regionu strona i tak miała rację. Mgła w dolinach i zastoiska chłodnego powietrza to drugi słaby punkt, bo powstają poniżej rozdzielczości globalnej siatki. Granica opadu śniegu przesuwa się o kilkaset metrów wysokości. A pyłki to produkt europejski: poza domeną CAMS wolimy nie podawać nic niż zgadywać.",
+      "Letnie burze to przypadek najtrudniejszy: modele umieszczają je w regionie, nie na ulicy, więc komórka może minąć cię o dziesięć kilometrów, a co do regionu strona i tak miała rację. Mgła w dolinach i zastoiska chłodnego powietrza to drugi słaby punkt, bo powstają poniżej rozdzielczości globalnej siatki. Granica opadu śniegu przesuwa się o kilkaset metrów wysokości. A dane o pyłkach to produkt europejski: poza domeną CAMS wolimy nie podawać nic niż zgadywać.",
     limitsBody2:
       "Ostrzeżenia urzędowe mają zawsze pierwszeństwo. Gdy krajowa służba meteorologiczna wydaje ostrzeżenie przed burzą, powodzią lub upałem, to ono jest wiążące – ta strona jest wsparciem modelowym przy planowaniu, nie zastępstwem.",
   },
@@ -215,15 +215,15 @@ export const ABOUT_COPY: Partial<Record<PageLang, Record<string, string>>> = {
       "Weathervio работает независимо — без редакции и без медиахолдинга за спиной. Он вырос из простого раздражения: любое погодное приложение показывает одно число, ни одно не говорит, насколько это число надёжно, и почти ни одно не знает деревню, в которой человек действительно живёт. Поэтому он построен наоборот: каждое место на земле и честность в том, насколько модели расходятся.",
     sourcesH: "Откуда берутся данные",
     sourceOpenMeteo: "Слой агрегации, к которому обращаются эти страницы: прогоны глобальных и региональных моделей, качество воздуха, пыльца и архив реанализа — через один открытый API.",
-    sourceMetNo: "Норвежский метеорологический институт — независимый второй источник, благодаря которому точку по-прежнему удаётся найти, когда основной канал перегружен.",
-    sourceDwd: "Немецкая метеослужба считает ICON — модель высокого разрешения, которая отвечает в смеси за Центральную Европу.",
+    sourceMetNo: "Норвежский метеорологический институт — независимый второй источник, благодаря которому данные по месту удаётся получить, даже когда основной канал перегружен.",
+    sourceDwd: "Немецкая метеослужба рассчитывает ICON — модель высокого разрешения, которая в смеси отвечает за Центральную Европу.",
     sourceEcmwf: "Европейский центр среднесрочных прогнозов погоды — глобальная эталонная модель и реанализ ERA5, стоящий за каждым климатическим средним и каждым рекордом этого сайта.",
     sourceCams: "Служба мониторинга атмосферы Copernicus поставляет поля загрязнителей и пыльцы, на которых стоят страницы качества воздуха и пыльцы.",
     blendH: "Как объединяются модели",
     blendBody1:
-      "Большинство страниц показывает одну строку чисел, но эта строка — не одна модель. Для каждого часа мы запрашиваем несколько независимых прогонов и берём их смесь как лучшую оценку, потому что ни одна модель не выигрывает везде: одна лучше берёт прибрежный туман, другая — подветренную сторону хребта, третья — траекторию летней грозы.",
+      "Большинство страниц показывает одну строку чисел, но эта строка — не одна модель. Для каждого часа мы запрашиваем несколько независимых прогонов и берём их смесь как лучшую оценку, потому что ни одна модель не выигрывает везде: одна точнее предсказывает прибрежный туман, другая — погоду с подветренной стороны хребта, третья — траекторию летней грозы.",
     blendBody2:
-      "«Совпадение моделей», которое видно на главной и на страницах надёжности прогноза, — это разброс между этими прогонами. Когда они укладываются примерно в градус, доверие высокое и по числу можно планировать. Когда они расходятся на пять градусов или не сходятся даже в том, будет ли дождь, доверие низкое — и об этом стоит знать до решения. Поэтому мы показываем расхождение, а не прячем его за одной гладкой цифрой.",
+      "«Согласованность моделей», которая видна на главной и на страницах надёжности прогноза, — это разброс между этими прогонами. Когда они укладываются примерно в градус, доверие высокое и по числу можно планировать. Когда они расходятся на пять градусов или не сходятся даже в том, будет ли дождь, доверие низкое — и об этом стоит знать до решения. Поэтому мы показываем расхождение, а не прячем его за одной гладкой цифрой.",
     blendBody3:
       "Конкретно в смесь входят пять прогонов: best_match от Open-Meteo, IFS ЕЦСПП, ICON немецкой метеослужбы, GFS NOAA и GEM канадской метеослужбы. Непрерывные величины, такие как температура и скорость ветра, усредняются без весов, направление ветра — как круговое среднее, поскольку среднее между 350 и 10 градусами равно 0, а не 180. Символ погоды не усредняется вовсе, его решает большинство. Ни одна модель не получает регионального преимущества: там, где одна из них систематически точнее, это видно по разбросу, а не по весу, выставленному вручную.",
     limitsH: "Где прогноз слаб",
@@ -353,8 +353,8 @@ export const ABOUT_COPY: Partial<Record<PageLang, Record<string, string>>> = {
       "Weathervio on riippumattomasti ylläpidetty, ilman toimitusta ja ilman mediataloa takanaan. Se syntyi yksinkertaisesta ärsytyksestä: jokainen sääsovellus näyttää yhden luvun, yksikään ei kerro, kuinka varma se luku on, eikä juuri mikään tunne kylää, jossa oikeasti asutaan. Siksi se on rakennettu toisin päin: jokainen paikka maailmassa ja rehellisyys siitä, kuinka paljon mallit eroavat toisistaan.",
     sourcesH: "Mistä tiedot tulevat",
     sourceOpenMeteo: "Koontikerros, jolta nämä sivut hakevat tiedot: globaalien ja alueellisten mallien ajot, ilmanlaatu, siitepöly ja uudelleenanalyysiarkisto yhden avoimen rajapinnan kautta.",
-    sourceMetNo: "Norjan ilmatieteen laitos – riippumaton toinen lähde, joka pitää paikkahaun toimivana, kun ensisijainen virta on kuormitettu.",
-    sourceDwd: "Saksan sääpalvelu ajaa ICONia, korkean erotuskyvyn mallia, joka kannattelee Keski-Eurooppaa sekoituksessa.",
+    sourceMetNo: "Norjan ilmatieteen laitos – riippumaton toinen lähde, joka pitää paikkahaun toimivana, kun ensisijainen lähde on ruuhkautunut.",
+    sourceDwd: "Saksan sääpalvelu ajaa ICONia, korkean erotuskyvyn mallia, joka on sekoituksen tukipilari Keski-Euroopassa.",
     sourceEcmwf: "Euroopan keskipitkien sääennusteiden keskus – globaali vertailumalli ja ERA5:n myötä uudelleenanalyysi jokaisen ilmastokeskiarvon ja ennätyksen takana tällä sivustolla.",
     sourceCams: "Copernicuksen ilmakehän seurantapalvelu toimittaa epäpuhtaus- ja siitepölykentät, joiden varassa ilmanlaatu- ja siitepölysivut ovat.",
     blendH: "Miten mallit yhdistetään",
@@ -363,12 +363,12 @@ export const ABOUT_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     blendBody2:
       "Etusivulla ja ennusteen luotettavuussivuilla näkyvä ”Mallien yksimielisyys” on näiden ajojen hajonta. Kun ne osuvat noin asteen päähän toisistaan, luottamus on korkea ja luvun varaan voi suunnitella. Kun ne leviävät viiden asteen haarukkaan tai eivät ole yhtä mieltä edes siitä, sataako, se on matala – ja se kannattaa tietää ennen päätöstä. Siksi näytämme erimielisyyden emmekä piilota sitä siistin luvun taakse.",
     blendBody3:
-      "Käytännössä sekoitukseen menee viisi ajoa: Open-Meteon best_match, ECMWF:n IFS, DWD:n ICON, NOAAn GFS ja Kanadan sääpalvelun GEM. Jatkuvat suureet, kuten lämpötila ja tuulen nopeus, keskiarvoistetaan painottamatta, tuulen suunta ympyräkeskiarvona, koska 350 ja 10 asteen keskiarvo on 0 eikä 180. Sääsymbolia ei keskiarvoisteta lainkaan, sen ratkaisee enemmistö. Mikään malli ei saa alueellista etua: siellä missä jokin niistä osuu järjestelmällisesti paremmin, se näkyy hajonnassa eikä käsin asetetussa painossa.",
+      "Käytännössä sekoitukseen menee viisi ajoa: Open-Meteon best_match, ECMWF:n IFS, DWD:n ICON, NOAA:n GFS ja Kanadan sääpalvelun GEM. Jatkuvat suureet, kuten lämpötila ja tuulen nopeus, keskiarvoistetaan painottamatta, tuulen suunta ympyräkeskiarvona, koska 350 ja 10 asteen keskiarvo on 0 eikä 180. Sääsymbolia ei keskiarvoisteta lainkaan, sen ratkaisee enemmistö. Mikään malli ei saa alueellista etua: siellä missä jokin niistä osuu järjestelmällisesti paremmin, se näkyy hajonnassa eikä käsin asetetussa painossa.",
     limitsH: "Missä ennuste on heikko",
     limitsBody1:
-      "Kesäukkoset ovat vaikein tapaus: mallit sijoittavat ne alueelle mutta eivät kadulle, joten solu voi mennä kymmenen kilometrin päästä ohi ja alueen osalta sivu on silti ollut oikeassa. Laaksosumu ja kylmän ilman altaat ovat toinen heikko kohta, koska ne syntyvät globaalin hilan erotuskyvyn alapuolella. Lumiraja liikkuu muutaman sadan korkeusmetrin mukana. Ja siitepöly on eurooppalainen tuote: CAMS-alueen ulkopuolella jätämme mieluummin ilmoittamatta kuin esitämme arvauksen.",
+      "Kesäukkoset ovat vaikein tapaus: mallit sijoittavat ne alueelle mutta eivät kadulle, joten solu voi mennä kymmenen kilometrin päästä ohi ja alueen osalta sivu on silti ollut oikeassa. Laaksosumu ja kylmän ilman altaat ovat toinen heikko kohta, koska ne syntyvät globaalin hilan erotuskyvyn alapuolella. Lumiraja voi heittää muutamalla sadalla korkeusmetrillä. Ja siitepöly on eurooppalainen tuote: CAMS-alueen ulkopuolella jätämme mieluummin ilmoittamatta kuin esitämme arvauksen.",
     limitsBody2:
-      "Viralliset varoitukset menevät aina edelle. Kun kansallinen sääpalvelu antaa myrsky-, tulva- tai helle­varoituksen, se on ratkaiseva – tämä sivusto on mallipohjaista apua suunnitteluun, ei sen korvike.",
+      "Viralliset varoitukset menevät aina edelle. Kun kansallinen sääpalvelu antaa myrsky-, tulva- tai helle­varoituksen, se on ratkaiseva – tämä sivusto on mallipohjaista apua suunnitteluun, ei varoitusten korvike.",
   },
   nb: {
     whoH: "Hvem står bak",
@@ -396,23 +396,23 @@ export const ABOUT_COPY: Partial<Record<PageLang, Record<string, string>>> = {
   bg: {
     whoH: "Кой стои зад това",
     whoBody:
-      "Weathervio се поддържа независимо, без редакция и без медийна група зад гърба. Роди се от просто раздразнение: всяко приложение за времето показва едно число, никое не казва колко сигурно е това число и почти никое не познава селото, в което наистина живееш. Затова е построено обратно: всяко място на земята и честност за това колко се разминават моделите.",
+      "Weathervio се поддържа независимо, без редакция и без медийна група зад гърба. Роди се от просто раздразнение: всяко приложение за времето показва едно число, никое не казва колко сигурно е това число и почти никое не познава селото, в което наистина живеете. Затова е построено обратно: всяко място на земята и честност за това колко се разминават моделите.",
     sourcesH: "Откъде идват данните",
-    sourceOpenMeteo: "Обединяващият слой, който тези страници питат: изпълнения на глобални и регионални модели, качество на въздуха, полен и архива с реанализ, чрез едно отворено API.",
-    sourceMetNo: "Норвежкият метеорологичен институт – независимият втори източник, който поддържа локацията достъпна, когато основният поток е натоварен.",
-    sourceDwd: "Германската метеорологична служба изчислява ICON – моделът с висока разделителна способност, който носи Централна Европа в сместа.",
-    sourceEcmwf: "Европейският център за средносрочни прогнози – глобалният еталонен модел и реанализът ERA5 зад всяка климатична средна стойност и всеки рекорд в този сайт.",
-    sourceCams: "Службата за наблюдение на атмосферата Copernicus доставя полетата със замърсители и полен, върху които стоят страниците за качество на въздуха и полен.",
+    sourceOpenMeteo: "Обединяващият слой, към който тези страници отправят заявки: изпълнения на глобални и регионални модели, качество на въздуха, полен и архива с реанализ, чрез едно отворено API.",
+    sourceMetNo: "Норвежкият метеорологичен институт – независимият втори източник, който осигурява данни за мястото, когато основният източник е претоварен.",
+    sourceDwd: "Германската метеорологична служба изчислява ICON – моделът с висока разделителна способност, който осигурява детайлността за Централна Европа в комбинацията от модели.",
+    sourceEcmwf: "Европейският център за средносрочни прогнози за времето – глобалният еталонен модел и реанализът ERA5 зад всяка климатична средна стойност и всеки рекорд на този сайт.",
+    sourceCams: "Службата за наблюдение на атмосферата Copernicus доставя полетата със замърсители и полен, на които се основават страниците за качество на въздуха и полен.",
     blendH: "Как се комбинират моделите",
     blendBody1:
-      "Повечето страници показват един ред числа, но този ред не е един модел. За всеки час питаме няколко независими изпълнения и вземаме сместа им като най-добра оценка, защото нито един модел не печели навсякъде: единият се справя по-добре с крайбрежната мъгла, другият с подветрената страна на планина, третият с траекторията на лятна буря.",
+      "Повечето страници показват един ред числа, но този ред не е един модел. За всеки час питаме няколко независими изпълнения и вземаме комбинацията им като най-добра оценка, защото нито един модел не печели навсякъде: единият се справя по-добре с крайбрежната мъгла, другият с подветрената страна на планина, третият с траекторията на лятна буря.",
     blendBody2:
       "„Съгласие на моделите“, което се вижда на началната страница и на страниците за надеждност, е разсейването между тези изпълнения. Когато се разминават с около градус, доверието е високо и по числото може да се планира. Когато се разпръснат над пет градуса или не са съгласни дори дали ще вали, доверието е ниско – и това си струва да се знае преди решението. Затова показваме несъгласието, вместо да го крием зад едно гладко число.",
     blendBody3:
-      "Конкретно в сместа влизат пет изчисления: best_match на Open-Meteo, IFS на ЕЦСПМП, ICON на германската метеорологична служба, GFS на NOAA и GEM на канадската служба. Непрекъснатите величини, като температурата и скоростта на вятъра, се осредняват без тегла, посоката на вятъра като кръгова средна, защото средното на 350 и 10 градуса е 0, а не 180. Символът за времето изобщо не се осреднява, решава го мнозинството. Нито един модел не получава регионално предимство: там, където някой е системно по-точен, това личи от разсейването, а не от тегло, зададено на ръка.",
+      "Конкретно в комбинацията влизат пет изчисления: best_match на Open-Meteo, IFS на ECMWF, ICON на германската метеорологична служба, GFS на NOAA и GEM на канадската служба. Непрекъснатите величини, като температурата и скоростта на вятъра, се осредняват без тегла, посоката на вятъра като кръгова средна, защото средното на 350 и 10 градуса е 0, а не 180. Символът за времето изобщо не се осреднява, решава го мнозинството. Нито един модел не получава регионално предимство: там, където някой е системно по-точен, това личи от разсейването, а не от тегло, зададено на ръка.",
     limitsH: "Къде прогнозата е слаба",
     limitsBody1:
-      "Летните бури са най-трудният случай: моделите ги поставят в район, не на улица, така че клетка може да те пропусне с десет километра, а за района страницата пак е била права. Мъглата в долините и езерата от студен въздух са второто слабо място, защото възникват под разделителната способност на глобалната мрежа. Снежната граница се мести с няколкостотин метра височина. А поленът е европейски продукт: извън домейна на CAMS предпочитаме да не съобщаваме нищо, вместо предположение.",
+      "Летните бури са най-трудният случай: моделите ги поставят в район, не на улица, така че клетка може да ви пропусне с десет километра, а за района страницата пак е била права. Мъглата в долините и езерата от студен въздух са второто слабо място, защото възникват под разделителната способност на глобалната мрежа. Снежната граница се мести с няколкостотин метра височина. А поленът е европейски продукт: извън домейна на CAMS предпочитаме да не съобщаваме нищо, вместо да даваме предположения.",
     limitsBody2:
       "Официалните предупреждения винаги имат предимство. Когато националната метеорологична служба издаде предупреждение за буря, наводнение или горещина, важи то – този сайт е моделна помощ за планиране, а не заместител.",
   },
@@ -467,11 +467,11 @@ export const ABOUT_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     whoBody:
       "Weathervio tegutseb sõltumatult, ilma toimetuseta ja ilma meediamajata selja taga. See sündis lihtsast tüütusest: iga ilmarakendus näitab üht arvu, ükski ei ütle, kui kindel see arv on, ja peaaegu ükski ei tunne küla, kus inimene tegelikult elab. Seepärast on see ehitatud teistpidi: iga koht maailmas ja ausus selle kohta, kui palju mudelid lahku lähevad.",
     sourcesH: "Kust andmed tulevad",
-    sourceOpenMeteo: "Koondav kiht, mille käest need lehed küsivad: globaalsete ja piirkondlike mudelite käivitused, õhukvaliteet, õietolm ja reanalüüsi arhiiv ühe avatud API kaudu.",
-    sourceMetNo: "Norra meteoroloogiainstituut – sõltumatu teine allikas, mis aitab asukoha ikkagi tuvastada, kui peamine voog on koormatud.",
+    sourceOpenMeteo: "Koondav kiht, millelt need lehed andmeid küsivad: globaalsete ja piirkondlike mudelite käivitused, õhukvaliteet, õietolm ja reanalüüsi arhiiv ühe avatud API kaudu.",
+    sourceMetNo: "Norra meteoroloogiainstituut – sõltumatu teine allikas, mis tagab asukohale andmed ka siis, kui peamine voog on koormatud.",
     sourceDwd: "Saksa ilmateenistus arvutab ICONit, kõrge lahutusega mudelit, mis vastutab segus Kesk-Euroopa eest.",
     sourceEcmwf: "Euroopa Keskpika Ilmaennustuse Keskus – globaalne võrdlusmudel ja ERA5 reanalüüs, mis on sellel saidil iga kliimakeskmise ja iga rekordi taga.",
-    sourceCams: "Copernicuse atmosfääriseire teenus annab saasteainete ja õietolmu väljad, millel õhukvaliteedi ja õietolmu lehed seisavad.",
+    sourceCams: "Copernicuse atmosfääriseire teenus annab saasteainete ja õietolmu väljad, millele õhukvaliteedi ja õietolmu lehed tuginevad.",
     blendH: "Kuidas mudeleid ühendatakse",
     blendBody1:
       "Enamik lehti näitab üht arvurida, kuid see rida ei ole üks mudel. Iga tunni jaoks küsime mitut sõltumatut käivitust ja võtame nende segu parima hinnanguna, sest ükski mudel ei võida kõikjal: üks saab paremini hakkama rannikuuduga, teine mäeaheliku tuulevarjuga, kolmas suvise äikese teekonnaga.",
@@ -537,8 +537,8 @@ export const ABOUT_COPY: Partial<Record<PageLang, Record<string, string>>> = {
       "Weathervio bağımsız olarak işletiliyor; arkasında yazı işleri de bir medya grubu da yok. Basit bir rahatsızlıktan doğdu: her hava uygulaması bir sayı gösterir, hiçbiri o sayının ne kadar güvenilir olduğunu söylemez ve neredeyse hiçbiri insanın gerçekten yaşadığı köyü tanımaz. Bu yüzden tersinden kuruldu: yeryüzündeki her yer ve modellerin ne kadar ayrıştığı konusunda dürüstlük.",
     sourcesH: "Veriler nereden geliyor",
     sourceOpenMeteo: "Bu sayfaların sorguladığı birleştirme katmanı: küresel ve bölgesel model koşuları, hava kalitesi, polen ve yeniden analiz arşivi – tek bir açık API üzerinden.",
-    sourceMetNo: "Norveç Meteoroloji Enstitüsü – birincil akış yoğunken birincil akış yoğunken bir konumun sorgulanabilir kalmasını sağlayan bağımsız ikinci kaynak.",
-    sourceDwd: "Alman meteoroloji servisi, karışım içinde Orta Avrupa'yı taşıyan yüksek çözünürlüklü ICON modelini çalıştırır.",
+    sourceMetNo: "Norveç Meteoroloji Enstitüsü – birincil akış yoğunken bir konumun sorgulanabilir kalmasını sağlayan bağımsız ikinci kaynak.",
+    sourceDwd: "Alman meteoroloji servisi, karışımda Orta Avrupa'nın yükünü taşıyan yüksek çözünürlüklü ICON modelini çalıştırır.",
     sourceEcmwf: "Avrupa Orta Vadeli Hava Tahminleri Merkezi – küresel referans modeli ve ERA5 ile bu sitedeki her iklim ortalamasının ve her rekorun ardındaki yeniden analiz.",
     sourceCams: "Copernicus Atmosfer İzleme Servisi, hava kalitesi ve polen sayfalarının dayandığı kirletici ve polen alanlarını sağlar.",
     blendH: "Modeller nasıl birleştiriliyor",
@@ -550,7 +550,7 @@ export const ABOUT_COPY: Partial<Record<PageLang, Record<string, string>>> = {
       "Somut olarak karışıma beş koşu giriyor: Open-Meteo'nun best_match'i, ECMWF'nin IFS'i, DWD'nin ICON'u, NOAA'nın GFS'i ve Kanada meteoroloji servisinin GEM'i. Sıcaklık ve rüzgâr hızı gibi sürekli büyüklükler ağırlıksız ortalanır, rüzgâr yönü ise dairesel ortalama ile, çünkü 350 ile 10 derecenin ortalaması 0'dır, 180 değil. Hava simgesi hiç ortalanmaz, ona çoğunluk karar verir. Hiçbir modele bölgesel ayrıcalık tanınmaz: biri sistemli olarak daha isabetliyse bu, elle konmuş bir ağırlıkta değil, saçılımda görünür.",
     limitsH: "Tahminin zayıf olduğu yerler",
     limitsBody1:
-      "Yaz fırtınaları en zor durumdur: modeller onları bir bölgeye koyar, bir sokağa değil; hücre sizi on kilometreyle ıskalayabilir ve sayfa bölge açısından yine de haklı çıkar. Vadi sisi ve soğuk hava gölleri ikinci zayıf noktadır, çünkü küresel ızgaranın çözünürlüğünün altında oluşurlar. Kar yağış sınırı birkaç yüz metre yükseltiyle birlikte kayar. Polen ise Avrupa ürünüdür: CAMS alanının dışında tahmin yürütmektense hiçbir değer vermemeyi tercih ediyoruz.",
+      "Yaz aylarındaki gök gürültülü fırtınalar en zor durumdur: modeller onları bir bölgeye koyar, bir sokağa değil; hücre sizi on kilometreyle ıskalayabilir ve sayfa bölge açısından yine de haklı çıkar. Vadi sisi ve soğuk hava gölleri ikinci zayıf noktadır, çünkü küresel ızgaranın çözünürlüğünün altında oluşurlar. Dağlarda kar sınırı birkaç yüz metre aşağı ya da yukarı kayabilir. Polen verisi ise yalnızca Avrupa'yı kapsar: CAMS alanının dışında tahmin yürütmektense hiçbir değer vermemeyi tercih ediyoruz.",
     limitsBody2:
       "Resmî uyarılar her zaman önceliklidir. Ulusal meteoroloji kurumunuz fırtına, sel veya sıcaklık uyarısı yayımladığında geçerli olan odur – bu site planlama için model desteğidir, onun yerine geçmez.",
   },

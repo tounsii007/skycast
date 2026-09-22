@@ -180,7 +180,7 @@ const L10N: Record<string, EventHubStrings> = {
     heading: "Pasākumu laikapstākļi",
   },
   lt: {
-    metaTitle: "Renginių orai – Oktoberfest, Vimbldonas ir kt.",
+    metaTitle: "Renginių orai – Oktoberfestas, Vimbldonas ir kt",
     metaDesc: "Orai didžiausiuose pasaulio pasikartojančiuose renginiuose: tikslios datos, laukiamas klimatas ir tiesioginė prognozė artėjant datai.",
     heading: "Renginių orai",
   },

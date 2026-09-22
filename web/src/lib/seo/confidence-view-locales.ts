@@ -202,7 +202,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "ru": {
     "intro": {
-      "lead": "Любой прогноз — это лучшая догадка, и в одни дни она вернее, чем в другие. Вместо одного прогона модели этот раздел читает целый ансамбль членов — слегка разные начальные точки, запущенные параллельно, — и измеряет, насколько они согласны. Когда члены тесно группируются, прогноз надёжен; когда расходятся — относитесь к нему с осторожностью. Всё это из ансамбля GEFS от Open-Meteo, по всему миру. Три вещи, которые стоит проверить:",
+      "lead": "Любой прогноз — это лучшая догадка, и в одни дни она вернее, чем в другие. Вместо одного прогона модели этот раздел читает целый ансамбль членов — параллельные прогоны из слегка различающихся начальных условий, — и измеряет, насколько они согласны. Когда члены тесно группируются, прогноз надёжен; когда расходятся — относитесь к нему с осторожностью. Всё это из ансамбля GEFS от Open-Meteo, по всему миру. Три вещи, которые стоит проверить:",
       "groups": [
         {
           "label": "Достоверность и разброс",
@@ -220,7 +220,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     },
     "faq": [
       {
-        "q": "Что такое ансамбль погоды?",
+        "q": "Что такое ансамблевый прогноз?",
         "a": "Вместо однократного запуска модели прогноза ансамбль запускает её многократно из слегка разных начальных условий, давая набор правдоподобных исходов (членов). Если члены согласны, атмосфера предсказуема и достоверность высокая; если расходятся, малые различия быстро растут и прогноз действительно неопределён. Этот раздел использует ансамбль GEFS через Open-Meteo."
       },
       {
@@ -522,7 +522,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Miten varmuusluokitusta tulkitaan?",
-        "a": "Se perustuu päivän ylimmän lämpötilan hajontaan parvijäsenten kesken – p10–p90-vaihteluväliin. Alle noin 2,5 °C:n hajonta on korkea varmuus, noin 5 °C:een asti keskitaso, ja sitä leveämpi on matala. Korkea varmuus tarkoittaa, että luku on luotettava; matala tarkoittaa, että päällimmäistä ennustetta kannattaa pitää yhtenä useasta mahdollisesta lopputuloksesta."
+        "a": "Se perustuu päivän ylimmän lämpötilan hajontaan parvijäsenten kesken – p10–p90-vaihteluväliin. Alle noin 2,5 °C:n hajonta on korkea varmuus, noin 5 °C:seen asti keskitaso, ja sitä leveämpi on matala. Korkea varmuus tarkoittaa, että luku on luotettava; matala tarkoittaa, että päällimmäistä ennustetta kannattaa pitää yhtenä useasta mahdollisesta lopputuloksesta."
       },
       {
         "q": "Onko sateen todennäköisyys sama kuin tavallisessa ennusteessa?",
@@ -573,7 +573,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Конус на неопределеност на температурата",
-          "text": "Медианата на дневния максимум и минимум с оцветена лента, показваща диапазона p10–p90 между членовете, така че се вижда точно кои дни са сигурни и кои все още открити."
+          "text": "Медианата на дневния максимум и минимум с оцветена лента, показваща диапазона p10–p90 между членовете, така че се вижда точно кои дни са сигурни и кои все още са несигурни."
         },
         {
           "label": "Съгласие за валежите",
@@ -592,7 +592,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Същата ли е вероятността за валеж като при обикновена прогноза?",
-        "a": "Тя е изведена по честния начин: това е делът на членовете на ансамбъла, при които на това място се получава ден с валеж. Вероятност от 70 % означава, че вали при приблизително 7 от 10 членове – пряка мярка за съгласието на моделите, а не отговор „да/не“ на едно изпълнение. До нея е показана медианата на очаквания валеж."
+        "a": "Тя е изчислена по пряк начин: това е делът на членовете на ансамбъла, при които на това място се получава ден с валеж. Вероятност от 70 % означава, че вали при приблизително 7 от 10 членове – пряка мярка за съгласието на моделите, а не отговор „да/не“ на едно изпълнение. До нея е показана медианата на очаквания валеж."
       }
     ]
   },
@@ -672,11 +672,11 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Temperatūros neapibrėžtumo kūgis",
-          "text": "Mediana dienos maksimumo ir minimumo su šešėliuota juosta, rodančia p10–p90 narių diapazoną, kad tiksliai matytumėte, kurios dienos tvirtai nustatytos, o kurios dar neaiškios."
+          "text": "Dienos maksimumo ir minimumo mediana su šešėliuota juosta, rodančia p10–p90 narių diapazoną, kad tiksliai matytumėte, kurios dienos tvirtai nustatytos, o kurios dar neaiškios."
         },
         {
           "label": "Lietaus sutarimas",
-          "text": "Narių, prognozuojančių lietingą dieną, dalis – tikimybė tiesiai iš modelių sutarimo, o ne iš vieno paleidimo, plius mediana kritulių, kurios tikisi ansamblis."
+          "text": "Narių, prognozuojančių lietingą dieną, dalis – tikimybė tiesiai iš modelių sutarimo, o ne iš vieno paleidimo, plius kritulių, kurių tikisi ansamblis, mediana."
         }
       ]
     },
@@ -691,7 +691,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Ar lietaus tikimybė yra tokia pati kaip įprastoje prognozėje?",
-        "a": "Ji išvesta sąžiningu būdu: kaip ansamblio narių, prognozuojančių lietingą dieną šioje vietoje, dalis. 70 % tikimybė reiškia, kad maždaug 7 iš 10 narių prognozuoja lietų – tiesioginis modelių sutarimo matas, o ne vieno paleidimo taip/ne. Greta parodoma mediana tikėtinų kritulių."
+        "a": "Ji išvesta sąžiningu būdu: kaip ansamblio narių, prognozuojančių lietingą dieną šioje vietoje, dalis. 70 % tikimybė reiškia, kad maždaug 7 iš 10 narių prognozuoja lietų – tiesioginis modelių sutarimo matas, o ne vieno paleidimo taip/ne. Greta parodoma tikėtinų kritulių mediana."
       }
     ]
   },
@@ -742,7 +742,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Saju üksmeel",
-          "text": "Nende liikmete osakaal, kes annavad sajuse päeva – tõenäosus otse mudelite üksmeelest, mitte üksikjooksust, pluss mediaansademed, mida ansambel ootab."
+          "text": "Nende liikmete osakaal, mis annavad sajuse päeva – tõenäosus otse mudelite üksmeelest, mitte üksikjooksust, pluss mediaansademed, mida ansambel ootab."
         }
       ]
     },
@@ -753,11 +753,11 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Kuidas peaksin kindluse hinnangut lugema?",
-        "a": "See tuleneb päeva maksimumi hajuvusest ansambli liikmete lõikes – p10–p90 vahemikust. Hajuvus alla umbes 2,5 °C on kõrge kindlus, kuni umbes 5 °C on keskmine ja sellest laiem on madal. Kõrge kindlus tähendab, et arv on usaldusväärne; madal tähendab, et suhtu põhiprognoosi kui ühte mitmest tõenäolisest tulemusest."
+        "a": "See tuleneb päeva maksimumi hajuvusest ansambli liikmete lõikes – p10–p90 vahemikust. Hajuvus alla umbes 2,5 °C on kõrge kindlus, kuni umbes 5 °C on keskmine ja sellest laiem on madal. Kõrge kindlus tähendab, et arv on usaldusväärne; madal tähendab, et põhiprognoos on vaid üks mitmest tõenäolisest tulemusest."
       },
       {
         "q": "Kas saju tõenäosus on sama mis tavalisel prognoosil?",
-        "a": "See tuletatakse ausal viisil: nende ansambli liikmete osakaaluna, kes annavad selles kohas sajuse päeva. 70 % tõenäosus tähendab, et ligikaudu 7 liiget 10-st annab vihma – mudelite üksmeele otsene mõõt, mitte üksikjooksu jah/ei. Oodatav mediaansademe hulk on näidatud kõrval."
+        "a": "See tuletatakse ausal viisil: nende ansambli liikmete osakaaluna, mis annavad selles kohas sajuse päeva. 70 % tõenäosus tähendab, et ligikaudu 7 liiget 10-st annab vihma – mudelite üksmeele otsene mõõt, mitte üksikjooksu jah/ei. Oodatav mediaansademe hulk on näidatud kõrval."
       }
     ]
   },

@@ -171,7 +171,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
           "text": "L'hora de potència de pic i la millor franja contínua per fer servir un carregador de VE, una rentadora o un escalfador d'aigua directament del sol en lloc de la xarxa."
         },
         {
-          "label": "Nowcast i previsió",
+          "label": "Predicció immediata i previsió",
           "text": "Una lectura d'observat enfront de previst per satèl·lit on hi ha cobertura, més una previsió de producció a 7 dies per veure d'un cop d'ull els dies assolellats i grisos que vénen."
         }
       ]
@@ -191,7 +191,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "D'on provenen les dades solars?",
-        "a": "La irradiància i les estimacions FV es calculen a partir de models numèrics de predicció mitjançant Open-Meteo, a tot el món. On existeix cobertura per satèl·lit (Europa, Àfrica, Àsia i Oceania) s'hi superposa un nowcast d'irradiància observada EUMETSAT/JMA per a una lectura d'observat enfront de previst; Amèrica del Nord no disposa actualment de cobertura de radiació per satèl·lit, de manera que fa servir únicament els models de previsió."
+        "a": "La irradiància i les estimacions FV es calculen a partir de models numèrics de predicció mitjançant Open-Meteo, a tot el món. On existeix cobertura per satèl·lit (Europa, Àfrica, Àsia i Oceania) s'hi superposa una predicció immediata d'irradiància observada EUMETSAT/JMA per a una lectura d'observat enfront de previst; Amèrica del Nord no disposa actualment de cobertura de radiació per satèl·lit, de manera que fa servir únicament els models de previsió."
       }
     ]
   },
@@ -419,7 +419,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "fi": {
     "intro": {
-      "lead": "Aurinkoennuste muuntaa uusimmat säteilymallit siihen, mitä aurinkosähkön omistaja todella tarvitsee suunnitteluun: kuinka paljon kattojärjestelmä tuottaa tänään, kuinka paljon pilvet maksavat selkeään taivaaseen verrattuna, ja tunnit, joiden ympärille suuret kuormat kannattaa ajoittaa. Jokainen luku on normalisoitu per kWp, joten se skaalautuu mihin tahansa järjestelmään, ja tulee reaaliaikaisesti Open-Meteosta – maailmanlaajuiset ennustemallit kaikkialla, täydennettynä EUMETSAT/JMA-satelliittisäteilyllä siellä missä sitä on saatavilla. Kolme teemaa:",
+      "lead": "Aurinkoennuste muuntaa uusimmat säteilymallit siihen, mitä aurinkosähkön omistaja todella tarvitsee suunnitteluun: kuinka paljon kattojärjestelmä tuottaa tänään, kuinka paljon pilvet vievät selkeän taivaan tuotosta ja mihin tunteihin paljon sähköä kuluttavat laitteet kannattaa ajoittaa. Jokainen luku on normalisoitu per kWp, joten se skaalautuu mihin tahansa järjestelmään, ja tulee reaaliaikaisesti Open-Meteosta – maailmanlaajuiset ennustemallit kaikkialla, täydennettynä EUMETSAT/JMA-satelliittisäteilyllä siellä, missä sitä on saatavilla. Kolme teemaa:",
       "groups": [
         {
           "label": "Tuotto & häviöt",
@@ -427,11 +427,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Omakäyttö",
-          "text": "Huipputehon tunti ja paras yhtenäinen ikkuna sähköauton laturin, pesukoneen tai lämminvesivaraajan ajamiseen suoraan auringolla verkon sijaan."
+          "text": "Huipputehon tunti ja paras yhtenäinen jakso sähköauton lataamiseen tai pesukoneen ja lämminvesivaraajan käyttämiseen suoraan aurinkosähköllä verkkosähkön sijaan."
         },
         {
-          "label": "Nowcast & ennuste",
-          "text": "Satelliittihavaintojen ja ennusteen vertailu siellä missä kattavuutta on, sekä 7 päivän tuotantoennuste, jotta näet aurinkoiset ja pilviset päivät yhdellä silmäyksellä."
+          "label": "Havainnot ja ennuste",
+          "text": "Satelliittihavaintojen ja ennusteen vertailu siellä, missä kattavuutta on, sekä 7 päivän tuotantoennuste, jotta näet aurinkoiset ja pilviset päivät yhdellä silmäyksellä."
         }
       ]
     },
@@ -446,11 +446,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Milloin aurinkosähköä kannattaa käyttää tänään?",
-        "a": "Parhaan ikkunan luku korostaa yhtenäiset huipputehon tunnit – jakson, jolloin kannattaa ajaa sähköauton laturia, astianpesukonetta, pesukonetta tai lämminvesivaraajaa suoraan paneeleillasi ja maksimoida omakäyttö verkosta ottamisen sijaan."
+        "a": "Paras ajankohta -osio korostaa yhtenäiset huipputehon tunnit – jakson, jolloin kannattaa ajaa sähköauton laturia, astianpesukonetta, pesukonetta tai lämminvesivaraajaa suoraan paneeleillasi ja maksimoida omakäyttö verkosta ottamisen sijaan."
       },
       {
         "q": "Mistä aurinkotiedot ovat peräisin?",
-        "a": "Säteily ja PV-arviot lasketaan numeerisista säämalleista Open-Meteon kautta, maailmanlaajuisesti. Siellä missä satelliittikattavuutta on (Eurooppa, Afrikka, Aasia ja Oseania), havaittu EUMETSAT/JMA-säteilyn nowcast lisätään päälle havaitun ja ennusteen vertailua varten; Pohjois-Amerikassa ei tällä hetkellä ole säteilyn satelliittikattavuutta, joten se käyttää vain ennustemalleja."
+        "a": "Säteily ja PV-arviot lasketaan numeerisista säämalleista Open-Meteon kautta, maailmanlaajuisesti. Siellä, missä satelliittikattavuutta on (Eurooppa, Afrikka, Aasia ja Oseania), päälle lisätään havaintoihin perustuva EUMETSAT/JMA-säteilyn lähiennuste havaitun ja ennusteen vertailua varten; Pohjois-Amerikassa ei tällä hetkellä ole säteilyn satelliittikattavuutta, joten se käyttää vain ennustemalleja."
       }
     ]
   },
@@ -742,7 +742,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Кога днес е най-доброто време за използване на слънчева енергия?",
-        "a": "Стойността на най-добрия прозорец откроява непрекъснатите часове на пикова мощност – периодът за захранване на зарядно за EV, съдомиялна, пералня или бойлер директно от панелите ви и максимизиране на собственото потребление вместо теглене от мрежата."
+        "a": "Най-добрият прозорец откроява непрекъснатите часове на пикова мощност – периодът за захранване на зарядно за EV, съдомиялна, пералня или бойлер директно от панелите ви и максимизиране на собственото потребление вместо теглене от мрежата."
       },
       {
         "q": "Откъде идват слънчевите данни?",
@@ -808,7 +808,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
     "faq": [
       {
         "q": "Kui palju elektrit toodavad mu päikesepaneelid täna?",
-        "a": "Leht näitab tänast oodatavat saagist kWh-des iga paigaldatud kWp kohta – standardne „spetsiifilise saagise“ näitaja. Korruta see oma süsteemi suurusega (nt 6 kWp katus), et hinnata oma kWh. See on modelleeritud reaalajas kiirgusest optimaalselt suunatud fikseeritud süsteemi jaoks tüüpilise jõudlussuhtega, seega käsitle seda hästi põhjendatud hinnanguna, mitte arvesti näiduna."
+        "a": "Leht näitab tänast oodatavat saagist kWh-des iga paigaldatud kWp kohta – standardne „erisaagise“ näitaja. Korruta see oma süsteemi suurusega (nt 6 kWp katus), et hinnata oma kWh. See on modelleeritud reaalajas kiirgusest optimaalselt suunatud fikseeritud süsteemi jaoks tüüpilise jõudlussuhtega, seega käsitle seda hästi põhjendatud hinnanguna, mitte arvesti näiduna."
       },
       {
         "q": "Mis on selge taeva indeks ja pilvekadu?",
@@ -834,7 +834,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Savivarta",
-          "text": "Didžiausios galios valanda ir geriausias ištisinis langas paleisti EV įkroviklį, skalbimo mašiną ar vandens šildytuvą tiesiai iš saulės, o ne iš tinklo."
+          "text": "Didžiausios galios valanda ir geriausias ištisinis laikotarpis paleisti EV įkroviklį, skalbimo mašiną ar vandens šildytuvą tiesiai iš saulės, o ne iš tinklo."
         },
         {
           "label": "Momentinė prognozė ir perspektyva",
@@ -853,11 +853,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Kada šiandien geriausias laikas naudoti saulės energiją?",
-        "a": "Geriausio lango rodiklis išryškina ištisines didžiausios galios valandas – laikotarpį, kada paleisti EV įkroviklį, indaplovę, skalbimo mašiną ar vandens šildytuvą tiesiai iš plokščių ir maksimaliai padidinti savivartą, o ne imti iš tinklo."
+        "a": "Geriausio laiko rodiklis išryškina ištisines didžiausios galios valandas – laikotarpį, kada paleisti EV įkroviklį, indaplovę, skalbimo mašiną ar vandens šildytuvą tiesiai iš plokščių ir maksimaliai padidinti savivartą, o ne imti iš tinklo."
       },
       {
         "q": "Iš kur gaunami saulės duomenys?",
-        "a": "Apšvita ir PV įverčiai apskaičiuojami iš skaitmeninių orų modelių per Open-Meteo visame pasaulyje. Ten, kur yra palydovinė aprėptis (Europa, Afrika, Azija ir Okeanija), pridedama stebėta EUMETSAT/JMA apšvitos momentinė prognozė stebėtų ir prognozuotų verčių palyginimui; Šiaurės Amerikoje šiuo metu palydovinės spinduliuotės aprėpties nėra, todėl naudojami tik prognozės modeliai."
+        "a": "Apšvita ir PV įverčiai apskaičiuojami iš skaitinių orų modelių per Open-Meteo visame pasaulyje. Ten, kur yra palydovinė aprėptis (Europa, Afrika, Azija ir Okeanija), pridedama stebėta EUMETSAT/JMA apšvitos momentinė prognozė stebėtų ir prognozuotų verčių palyginimui; Šiaurės Amerikoje šiuo metu palydovinės spinduliuotės aprėpties nėra, todėl naudojami tik prognozės modeliai."
       }
     ]
   },
@@ -937,7 +937,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
   },
   "tr": {
     "intro": {
-      "lead": "Güneş tahmini, en güncel ışınım modellerini bir PV sahibinin planlama için gerçekten ihtiyaç duyduğu bilgiye dönüştürür: bir çatı sistemi bugün ne kadar üretecek, bulutlar açık bir gökyüzüne kıyasla ne kadara mal oluyor ve büyük yükleri hangi saatlere denk getirmeye değer. Her değer kWp başına normalize edilmiştir, böylece her sisteme ölçeklenir ve canlı olarak Open-Meteo'dan gelir – her yerde küresel tahmin modelleri, mevcut olan yerlerde EUMETSAT/JMA uydu ışınımıyla birlikte. Üç tema:",
+      "lead": "Güneş tahmini, en güncel ışınım modellerini bir PV sahibinin planlama için gerçekten ihtiyaç duyduğu bilgiye dönüştürür: bir çatı sistemi bugün ne kadar üretecek, bulutlar açık gökyüzüne kıyasla ne kadar kayba yol açıyor ve büyük yükleri hangi saatlere denk getirmeye değer. Her değer kWp başına normalize edilmiştir, böylece her sisteme ölçeklenir ve canlı olarak Open-Meteo'dan gelir – her yerde küresel tahmin modelleri, mevcut olan yerlerde EUMETSAT/JMA uydu ışınımıyla birlikte. Üç tema:",
       "groups": [
         {
           "label": "Verim ve kayıplar",
@@ -945,11 +945,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Öz tüketim",
-          "text": "Tepe güç saati ve bir EV şarj cihazını, çamaşır makinesini veya su ısıtıcısını şebeke yerine doğrudan güneşten çalıştırmak için en iyi kesintisiz aralık."
+          "text": "Tepe güç saati ve elektrikli araç şarj cihazını, çamaşır makinesini veya su ısıtıcısını şebeke yerine doğrudan güneşten çalıştırmak için en iyi kesintisiz aralık."
         },
         {
           "label": "Anlık tahmin ve görünüm",
-          "text": "Kapsama olan yerlerde uydu gözlemlenen-tahmin karşılaştırması, ayrıca önümüzdeki güneşli ve donuk günleri bir bakışta görebilmeniz için 7 günlük üretim görünümü."
+          "text": "Kapsama olan yerlerde uydu gözlemiyle tahminin karşılaştırması, ayrıca önümüzdeki güneşli ve kapalı günleri bir bakışta görebilmeniz için 7 günlük üretim görünümü."
         }
       ]
     },
@@ -964,7 +964,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Bugün güneş enerjisini kullanmak için en iyi zaman ne zaman?",
-        "a": "En iyi aralık değeri, kesintisiz tepe güç saatlerini vurgular – bir EV şarj cihazını, bulaşık makinesini, çamaşır makinesini veya su ısıtıcısını doğrudan panellerinizden çalıştırıp şebekeden çekmek yerine öz tüketimi en üst düzeye çıkaracağınız dilim."
+        "a": "En iyi aralık değeri, kesintisiz tepe güç saatlerini vurgular – elektrikli araç şarj cihazını, bulaşık makinesini, çamaşır makinesini veya su ısıtıcısını doğrudan panellerinizden çalıştırıp şebekeden çekmek yerine öz tüketimi en üst düzeye çıkaracağınız dilim."
       },
       {
         "q": "Güneş verileri nereden geliyor?",

@@ -3135,9 +3135,9 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         title: "Pakkasaalto Suomessa – lämpötilat reaaliajassa",
         label: "Suomi",
         metaTitle: "Pakkasaalto Suomessa – kylmimmät paikkakunnat reaaliajassa",
-        metaDesc: "Reaaliaikainen pakkaslistaus Suomelle: kylmimmät paikkakunnat Lapista etelään, päivittyy tunneittain.",
+        metaDesc: "Reaaliaikainen pakkaslistaus Suomelle: kylmimmät paikkakunnat Lapista etelään. Lista päivittyy tunneittain.",
         lead: (d) => d.city
-          ? `Suomen kylmin paikka juuri nyt on ${d.city}, jossa on ${round(d.value!)} °C. Lapin tuntureilta etelärannikolle tämä reaaliaikainen listaus luettelee maan ${d.count} kylmintä paikkakuntaa, päivittyy tunneittain.`
+          ? `Suomen kylmin paikka juuri nyt on ${d.city}, jossa on ${round(d.value!)} °C. Lapin tuntureilta etelärannikolle tämä reaaliaikainen listaus luettelee maan ${d.count} kylmintä paikkakuntaa. Lista päivittyy tunneittain.`
           : "Missä Suomessa on kylmintä juuri nyt – Lapissa vai sisämaassa? Kun mittaukset saapuvat, tämä reaaliaikainen listaus järjestää Sodankylän, Kuusamon, Rovaniemen, Helsingin ja muut lämpötilan mukaan.",
       },
     },
@@ -3176,7 +3176,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Похолодание в Казахстане — самые холодные города в реальном времени",
         metaDesc: "Живой рейтинг холода по Казахстану: самые холодные города северных степей, обновляется каждый час.",
         lead: (d) => d.city
-          ? `Самый холодный город Казахстана прямо сейчас — ${d.city}, там ${round(d.value!)} °C. По продуваемым ветрами северным степям этот живой рейтинг показывает ${d.count} самых холодных городов страны и обновляется каждый час.`
+          ? `Самый холодный город Казахстана прямо сейчас — ${d.city}, там ${round(d.value!)} °C. Этот живой рейтинг охватывает продуваемые ветрами северные степи, показывает ${d.count} самых холодных городов страны и обновляется каждый час.`
           : "Где в Казахстане сейчас холоднее всего — в северных степях или на востоке? Как только поступят данные, этот живой рейтинг отсортирует Астану, Костанай, Павлодар, Петропавловск и другие города по температуре.",
       },
     },
@@ -3504,9 +3504,9 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         title: "Uutta lunta Suomessa – reaaliaikainen listaus",
         label: "Suomi",
         metaTitle: "Uutta lunta Suomessa – lumisimmat paikkakunnat reaaliajassa",
-        metaDesc: "Reaaliaikainen lumilistaus Suomelle: missä sataa eniten uutta lunta juuri nyt, Lapista etelään, päivittyy tunneittain.",
+        metaDesc: "Reaaliaikainen lumilistaus Suomelle: missä sataa eniten uutta lunta juuri nyt, Lapista etelään. Lista päivittyy tunneittain.",
         lead: (d) => d.city
-          ? `Eniten uutta lunta Suomessa juuri nyt on paikkakunnalla ${d.city}, jonne on tulossa ${round(d.value!)} cm seuraavan viikon aikana. Lapin tuntureilta etelään tämä reaaliaikainen listaus luettelee maan ${d.count} lumisinta paikkakuntaa, päivittyy tunneittain.`
+          ? `Eniten uutta lunta Suomessa juuri nyt on paikkakunnalla ${d.city}, jonne on tulossa ${round(d.value!)} cm seuraavan viikon aikana. Lapin tuntureilta etelään tämä reaaliaikainen listaus luettelee maan ${d.count} lumisinta paikkakuntaa. Lista päivittyy tunneittain.`
           : "Missä Suomessa sataa eniten lunta juuri nyt – Lapissa vai etelässä? Kun mittaukset saapuvat, tämä listaus järjestää Levin, Kuusamon, Rovaniemen, Kajaanin ja muut uuden lumen mukaan.",
       },
     },
@@ -4085,7 +4085,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Ощущаемая температура в России — где холоднее всего по ощущению",
         metaDesc: "Живой рейтинг ощущаемой температуры (с учётом ветра) по России: где холоднее всего по ощущению, от Сибири до Урала, обновляется каждый час.",
         lead: (d) => d.city
-          ? `Холоднее всего по ощущению в России сейчас в ${d.city} — ${round(d.value!)} °C с учётом ветра. От Сибири до Урала этот живой рейтинг показывает ${d.count} мест с самой низкой ощущаемой температурой и обновляется каждый час.`
+          ? `Холоднее всего по ощущению в России сейчас в городе ${d.city} — ${round(d.value!)} °C с учётом ветра. От Сибири до Урала этот живой рейтинг показывает ${d.count} мест с самой низкой ощущаемой температурой и обновляется каждый час.`
           : "Где в России сейчас холоднее всего по ощущению — в Сибири или на Урале? Как только поступят данные, этот живой рейтинг отсортирует Якутск, Новосибирск, Омск, Челябинск и другие города по ощущаемой температуре.",
       },
     },
@@ -4107,9 +4107,9 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         title: "Pakkasen purevuus Suomessa – reaaliaikainen listaus",
         label: "Suomi",
         metaTitle: "Pakkasen purevuus Suomessa – missä tuntuu kylmimmältä reaaliajassa",
-        metaDesc: "Reaaliaikainen tuntolämpötilalistaus Suomelle: missä tuntuu kylmimmältä tuuli huomioiden, Lapista etelään, päivittyy tunneittain.",
+        metaDesc: "Reaaliaikainen tuntolämpötilalistaus Suomelle: missä tuntuu kylmimmältä tuuli huomioiden, Lapista etelään. Lista päivittyy tunneittain.",
         lead: (d) => d.city
-          ? `Kylmimmältä Suomessa tuntuu juuri nyt paikkakunnalla ${d.city}, jossa tuntolämpötila on ${round(d.value!)} °C. Tuuli huomioiden Lapista etelään tämä reaaliaikainen listaus luettelee ${d.count} kylmimmältä tuntuvaa paikkakuntaa, päivittyy tunneittain.`
+          ? `Kylmimmältä Suomessa tuntuu juuri nyt paikkakunnalla ${d.city}, jossa tuntolämpötila on ${round(d.value!)} °C. Tuuli huomioiden Lapista etelään tämä reaaliaikainen listaus luettelee ${d.count} kylmimmältä tuntuvaa paikkakuntaa. Lista päivittyy tunneittain.`
           : "Missä Suomessa tuntuu kylmimmältä juuri nyt – Lapissa vai sisämaassa? Kun mittaukset saapuvat, tämä listaus järjestää Sodankylän, Kuusamon, Rovaniemen, Kajaanin ja muut tuntolämpötilan mukaan.",
       },
     },
@@ -4286,8 +4286,8 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "الضباب في الإمارات — أدنى مدى رؤية في هذه اللحظة",
         metaDesc: "أين يغمر الضباب الإمارات الآن: تصنيف مباشر لمدى الرؤية من ساحل الخليج إلى العين والمناطق الداخلية، ويُحدَّث كل ساعة.",
         lead: (d) => d.city
-          ? `هبط مدى الرؤية إلى ${Math.round(d.value! / 100) / 10} km عند ${d.city}، وهو الأدنى في الإمارات كلها هذه الساعة. فالهواء الذي يتشبّع نهاراً برطوبة الخليج يبرد سريعاً فوق الصحراء بعد منتصف الليل، ومن أكتوبر إلى مارس يقدر الضباب الناشئ عن ذلك أن يغلق شارع الشيخ زايد ويوقف مدارج أبوظبي ودبي حتى تحرقه الشمس؛ وفي الأسفل ${d.count} موقعاً هي الأشد عكارة، تُبنى من جديد كل ساعة.`
-          : "هل يبلغ الضباب مدن الساحل هذا الصباح أم يبقى فوق الداخل حول العين؟ حالما تصل قراءات مدى الرؤية، يرتّب هذا التصنيف أبوظبي ودبي والشارقة والعين ورأس الخيمة من الأشد عكارة صعودًا.",
+          ? `هبط مدى الرؤية إلى ${Math.round(d.value! / 100) / 10} km عند ${d.city}، وهو الأدنى في الإمارات كلها هذه الساعة. فالهواء الذي يتشبّع نهاراً برطوبة الخليج يبرد سريعاً فوق الصحراء بعد منتصف الليل، ومن أكتوبر إلى مارس قد يغلق الضباب الناشئ عن ذلك شارع الشيخ زايد ويوقف مدارج أبوظبي ودبي حتى تبدّده الشمس؛ وفي الأسفل أشد ${d.count} موقعًا ضبابًا، وتُحدَّث القائمة كل ساعة.`
+          : "هل يبلغ الضباب مدن الساحل هذا الصباح أم يبقى فوق الداخل حول العين؟ حالما تصل قراءات مدى الرؤية، يرتّب هذا التصنيف أبوظبي ودبي والشارقة والعين ورأس الخيمة من الأشد ضبابًا صعودًا.",
       },
     },
   },
@@ -4382,7 +4382,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Türkiye'de hissedilen sıcaklık – en bunaltıcı yerler canlı",
         metaDesc: "Türkiye için canlı hissedilen sıcaklık sıralaması: nem ve sıcağın birleştiği yerde hissedilen sıcaklığın en yüksek olduğu şehirler, saatlik güncellenir.",
         lead: (d) => d.city
-          ? `Türkiye'de şu anda en sıcak hissedilen yer ${d.city}, hissedilen sıcaklık ${round(d.value!)} °C. Sıcak ve nemin birleştiği yerde bu canlı sıralama, en bunaltıcı ${d.count} yeri saatlik güncellemeyle listeler.`
+          ? `Türkiye'de şu anda en sıcak hissedilen yer ${d.city}, hissedilen sıcaklık ${round(d.value!)} °C. Bu canlı sıralama, sıcak ile nemin birleştiği ve havanın en bunaltıcı olduğu ${d.count} yeri saatlik güncellemeyle listeler.`
           : "Türkiye'de şu an en bunaltıcı neresi – Güneydoğu mu, Ege mi? Ölçümler geldikçe bu canlı sıralama İstanbul, Adana, İzmir, Şanlıurfa ve daha fazlasını hissedilen sıcaklığa göre sıralar.",
       },
     },
@@ -4928,7 +4928,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "جودة الهواء في مصر — أكثر المدن تلوثًا مباشرةً",
         metaDesc: "تصنيف مباشر لجودة الهواء في مصر: المدن الأسوأ هواءً الآن حسب مؤشر AQI الأمريكي، من القاهرة الكبرى إلى الدلتا، ويُحدَّث كل ساعة.",
         lead: (d) => d.city
-          ? `أسوأ هواء في مصر الآن في ${d.city}، بمؤشر AQI أمريكي ${round(d.value!)}. من ضباب القاهرة الكبرى إلى دلتا النيل، يعرض هذا التصنيف المباشر أكثر ${d.count} مدينة تلوثاً في البلاد، ويُحدَّث كل ساعة.`
+          ? `أسوأ هواء في مصر الآن في ${d.city}، بمؤشر AQI أمريكي ${round(d.value!)}. من الضباب الدخاني في القاهرة الكبرى إلى دلتا النيل، يعرض هذا التصنيف المباشر أكثر ${d.count} مدينة تلوثاً في البلاد، ويُحدَّث كل ساعة.`
           : "أين الهواء الأسوأ في مصر الآن — في القاهرة الكبرى أم في الدلتا؟ فور توفّر القياسات، يرتّب هذا التصنيف المباشر القاهرة والجيزة والإسكندرية وشبرا الخيمة وغيرها حسب مؤشر AQI الأمريكي.",
       },
     },
@@ -5015,7 +5015,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Свежий снег в России — самые снежные города в реальном времени",
         metaDesc: "Живой рейтинг снега по России: где сейчас выпадает больше всего свежего снега, от Русской равнины до Сибири, обновляется каждый час.",
         lead: (d) => d.city
-          ? `Больше всего свежего снега в России сейчас в ${d.city} — ${round(d.value!)} см ожидается в ближайшую неделю. От Русской равнины до Урала и Сибири этот живой рейтинг показывает ${d.count} самых снежных городов страны и обновляется каждый час.`
+          ? `Больше всего свежего снега в России сейчас в городе ${d.city}: в ближайшую неделю ожидается ${round(d.value!)} см. От Русской равнины до Урала и Сибири этот живой рейтинг показывает ${d.count} самых снежных городов страны и обновляется каждый час.`
           : "Где в России сейчас больше всего снега — на Русской равнине или в Сибири? Как только поступят данные, этот живой рейтинг отсортирует Москву, Екатеринбург, Новосибирск, Мурманск и другие города по свежему снегу.",
       },
     },
@@ -8494,9 +8494,9 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         title: "Ветро-холодовой индекс в Казахстане — рейтинг в реальном времени",
         label: "Казахстан",
         metaTitle: "Ветро-холодовой индекс в Казахстане — где мороз ощущается сильнее всего",
-        metaDesc: "Рейтинг ветро-холодового индекса для Казахстана в реальном времени: где воздух сейчас сильнее всего кусает открытую кожу, от северной степи до юга, обновляется ежечасно.",
+        metaDesc: "Рейтинг ветро-холодового индекса для Казахстана в реальном времени: где мороз сейчас сильнее всего щиплет открытую кожу, от северной степи до юга, обновляется ежечасно.",
         lead: (d) => d.city
-          ? `Злее всего воздух в Казахстане сейчас в городе ${d.city} — ощущается как ${round(d.value!)} °C. Между Арктикой и северной степью нет ничего достаточно высокого, чтобы притормозить ветер, и именно поэтому Астана входит в число самых холодных столиц мира по показателю, которого один термометр не покажет. ${d.count} городов, обновление ежечасно.`
+          ? `Злее всего мороз в Казахстане сейчас в городе ${d.city} — ощущается как ${round(d.value!)} °C. Между Арктикой и северной степью нет ничего достаточно высокого, чтобы притормозить ветер, и именно поэтому Астана входит в число самых холодных столиц мира по показателю, которого один термометр не покажет. ${d.count} городов, обновление ежечасно.`
           : "Холод в Казахстане — это скорее ветер, чем температура: степь не даёт укрытия, и обычная ночь при −20 °C в Астане отнимает тепло у кожи так же, как −35 °C в безветрие. Как только придут измерения, рейтинг выстроит Алматы, Астану, Шымкент, Караганду и другие города по ощущаемой температуре.",
       },
     },
@@ -8661,8 +8661,8 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Türkiye'de don – en soğuk geceler canlı",
         metaDesc: "Türkiye için canlı don sıralaması: bu gecenin en düşük sıcaklığının en aşağı indiği yerler, Doğu Anadolu'dan Ege kıyısına, saatlik güncellenir.",
         lead: (d) => d.city
-          ? `Türkiye'de şu anda en soğuk gece ${d.city} şehrinde; en düşük sıcaklık ${round(d.value!)} °C. Türkiye'yi bir Akdeniz ülkesi olarak düşünenler için sürpriz Doğu Anadolu'dur: Erzurum ve Kars iki bin metreye yakın yükseltide oturur ve kışı gerçek anlamda subarktik bir soğukta geçirir, oysa Ege kıyısı donu neredeyse hiç görmez. ${d.count} şehir, saatlik güncellenir.`
-          : "Türkiye tek sınır içinde hem bir Akdeniz kıyısı hem de subarktik bir yayla barındırır ve kışın bu ikisi neredeyse aynı ülke değildir. Ölçümler geldiğinde sıralama İstanbul, Ankara, Erzurum, Konya ve diğerlerini gece en düşük sıcaklığa göre dizer.",
+          ? `Türkiye'de şu anda en soğuk gece ${d.city} şehrinde; en düşük sıcaklık ${round(d.value!)} °C. Türkiye'yi bir Akdeniz ülkesi olarak düşünenler için sürpriz Doğu Anadolu'dur: Erzurum ve Kars iki bin metreye yakın yükseltide yer alır ve kışı gerçek anlamda subarktik bir soğukta geçirir, oysa Ege kıyısı donu neredeyse hiç görmez. ${d.count} şehir, saatlik güncellenir.`
+          : "Türkiye aynı sınırlar içinde hem bir Akdeniz kıyısı hem de subarktik bir yayla barındırır ve kışın bu ikisi sanki iki ayrı ülkedir. Ölçümler geldiğinde sıralama İstanbul, Ankara, Erzurum, Konya ve diğerlerini gece en düşük sıcaklığa göre dizer.",
       },
     },
   },

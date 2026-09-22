@@ -140,9 +140,9 @@ export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> 
     allValues: "Wszystkie wartości pyłków dla {city}",
     seasonTitle: "Kalendarz sezonu pylenia",
     seasonLead:
-      "Każdy alergen ma swoje tygodnie w roku. Poniższe miesiące to europejska średnia dla sześciu alergenów, które mierzą te strony – Europa Północna jest dwa do trzech tygodni za basenem Morza Śródziemnego, a każde 200 metrów wysokości dokłada mniej więcej kolejny tydzień.",
+      "Każdy alergen ma swoje tygodnie w roku. Poniższe miesiące to europejska średnia dla sześciu alergenów mierzonych na tych stronach – Europa Północna jest opóźniona o dwa–trzy tygodnie względem basenu Morza Śródziemnego, a każde 200 metrów wysokości dokłada mniej więcej kolejny tydzień.",
     seasonNote:
-      "Terminy przesuwają się wraz z rokiem: łagodny luty przyspiesza olchę i brzozę o dwa tygodnie, zimna wiosna powstrzymuje trawy. Dlatego kalendarz jest ramą, a odpowiedzią na dziś jest prognoza na stronie konkretnego miasta.",
+      "Terminy przesuwają się wraz z rokiem: łagodny luty przyspiesza olchę i brzozę o dwa tygodnie, zimna wiosna opóźnia pylenie traw. Dlatego kalendarz jest ramą, a odpowiedzią na dziś jest prognoza na stronie konkretnego miasta.",
   },
   ru: {
     sentActive: "В городе {city} сегодня в воздухе {active} из {total} отслеживаемых аллергенов.",
@@ -150,7 +150,7 @@ export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> 
     sentWorstNone: "Ни один из них сейчас не превышает порога низкой нагрузки.",
     sentRain: "С {t} дождь вымывает пыльцу из воздуха.",
     sentPeak: "Самые тяжёлые часы — {range}.",
-    sentOutlook: "С {from} по {to} прогноз для {type} остаётся на уровне {level}.",
+    sentOutlook: "С {from} по {to} прогноз для аллергена «{type}» остаётся на уровне {level}.",
     nowTitle: "Пыльца прямо сейчас там, где вы находитесь",
     allValues: "Все значения пыльцы для города {city}",
     seasonTitle: "Календарь сезона пыления",
@@ -236,7 +236,7 @@ export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> 
   },
   fi: {
     sentActive: "Paikkakunnalla {city} ilmassa on tänään {active} / {total} seuratusta allergeenista.",
-    sentWorst: "Suurin kuormitus tulee allergeenista {type} ({value} jyvää/m³, taso {level}).",
+    sentWorst: "Suurin kuormitus tulee allergeenista {type} ({value} hiukkasta/m³, taso {level}).",
     sentWorstNone: "Yksikään niistä ei ylitä juuri nyt matalan kuormituksen rajaa.",
     sentRain: "Kello {t} sade alkaa huuhtoa siitepölyn ilmasta.",
     sentPeak: "Raskaimmat tunnit ovat {range}.",
@@ -265,19 +265,19 @@ export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> 
       "Datoene flytter seg med året: en mild februar trekker or og bjørk fram to uker, en kald vår holder gresset tilbake. Derfor er kalenderen rammen, og sanntidsvarselet på hver byside er svaret for i dag.",
   },
   bg: {
-    sentActive: "В {city} днес във въздуха са {active} от {total} проследявани алергена.",
+    sentActive: "В град {city} днес във въздуха има {active} от общо {total} проследявани алергена.",
     sentWorst: "Най-голямото натоварване идва от {type} ({value} зърна/m³, ниво {level}).",
     sentWorstNone: "Нито един от тях в момента не надхвърля прага на ниско натоварване.",
     sentRain: "От {t} дъждът отмива полена от въздуха.",
     sentPeak: "Най-натоварените часове са {range}.",
     sentOutlook: "От {from} до {to} прогнозата за {type} остава на ниво {level}.",
-    nowTitle: "Полен точно сега там, където си",
+    nowTitle: "Полен точно сега там, където сте",
     allValues: "Всички стойности на полена за {city}",
     seasonTitle: "Календар на сезона на прашене",
     seasonLead:
       "Всеки алерген има своите седмици в годината. Месеците по-долу са европейската средна стойност за шестте алергена, които тези страници измерват – Северна Европа изостава с две до три седмици от Средиземноморието, а на всеки 200 метра надморска височина се добавя още около седмица.",
     seasonNote:
-      "Датите се местят с годината: мек февруари изтегля елшата и брезата с две седмици напред, студена пролет задържа тревите. Затова календарът е рамката, а отговорът за днес е живата прогноза на страницата на съответния град.",
+      "Датите се местят с годината: мек февруари изтегля елшата и брезата с две седмици напред, студена пролет задържа тревите. Затова календарът е рамката, а отговорът за днес е актуалната прогноза на страницата на съответния град.",
   },
   hr: {
     sentActive: "{city}: danas u zraku {active} od {total} praćenih alergena.",
@@ -317,7 +317,7 @@ export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> 
     sentPeak: "Kõige koormatumad tunnid on {range}.",
     sentOutlook: "Ajavahemikus {from}–{to} püsib prognoos allergeenile {type} tasemel {level}.",
     nowTitle: "Õietolm just praegu seal, kus sa oled",
-    allValues: "Kõik õietolmu näidud koha {city} kohta",
+    allValues: "Kõik õietolmu näidud asukohas {city}",
     seasonTitle: "Õietolmuhooaja kalender",
     seasonLead:
       "Igal allergeenil on aastas omad nädalad. Allolevad kuud on Euroopa keskmine kuue allergeeni kohta, mida need lehed mõõdavad: Põhja-Euroopa on Vahemere piirkonnast kaks kuni kolm nädalat maas ja iga 200 kõrgusmeetrit lisab umbes veel nädala.",
@@ -332,7 +332,7 @@ export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> 
     sentPeak: "Les hores de més càrrega són {range}.",
     sentOutlook: "De {from} a {to} la previsió es manté al nivell {level} per a {type}.",
     nowTitle: "El pol·len ara mateix on ets",
-    allValues: "Tots els valors de pol·len de {city}",
+    allValues: "{city}: tots els valors de pol·len",
     seasonTitle: "Calendari de la temporada de pol·len",
     seasonLead:
       "Cada al·lergen té les seves setmanes de l'any. Els mesos següents són la mitjana europea dels sis al·lèrgens que mesuren aquestes pàgines: el nord d'Europa va dues o tres setmanes per darrere del Mediterrani i cada 200 metres d'altitud hi afegeix aproximadament una setmana.",
@@ -355,19 +355,19 @@ export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> 
       "Dagsetningarnar færast með árinu: mildur febrúar flýtir elri og birki um hálfan mánuð, kalt vor heldur grösunum aftur. Þess vegna er dagatalið ramminn og rauntímaspáin á síðu hverrar borgar svarið fyrir daginn í dag.",
   },
   tr: {
-    sentActive: "{city}'de bugün izlediğimiz {total} alerjenden {active} tanesi havada.",
+    sentActive: "{city} şehrinde bugün izlediğimiz {total} alerjenden {active} tanesi havada.",
     sentWorst: "En yüksek yükü {type} oluşturuyor ({value} tane/m³, düzey {level}).",
     sentWorstNone: "Şu anda hiçbiri düşük yük eşiğinin üzerinde değil.",
     sentRain: "Saat {t} itibarıyla yağmur poleni havadan yıkar.",
     sentPeak: "En yoğun saatler {range}.",
     sentOutlook: "{from} ile {to} arasında {type} için tahmin {level} düzeyinde kalıyor.",
-    nowTitle: "Bulunduğun yerde polen şu anda",
+    nowTitle: "Bulunduğunuz yerde polen şu anda",
     allValues: "{city} için tüm polen değerleri",
     seasonTitle: "Polen sezonu takvimi",
     seasonLead:
       "Her alerjenin yılda kendi haftaları vardır. Aşağıdaki aylar, bu sayfaların ölçtüğü altı alerjen için Avrupa ortalamasıdır: Kuzey Avrupa, Akdeniz'in iki ila üç hafta gerisindedir ve her 200 metre rakım yaklaşık bir hafta daha ekler.",
     seasonNote:
-      "Tarihler yıla göre kayar: ılık bir şubat kızılağaç ile huşu iki hafta öne çeker, soğuk bir ilkbahar çimenleri geciktirir. Bu yüzden takvim çerçevedir; bugünün yanıtı ilgili şehir sayfasındaki canlı tahmindir.",
+      "Tarihler yıla göre kayar: ılık bir şubat kızılağaç ile huşu iki hafta öne çeker, soğuk bir ilkbahar çayır otlarını geciktirir. Bu yüzden takvim yalnızca genel bir çerçevedir; bugünün yanıtı ilgili şehir sayfasındaki canlı tahmindir.",
   },
   ar: {
     sentActive: "في {city} يوجد اليوم في الهواء {active} من {total} من المواد المسببة للحساسية التي نرصدها.",
@@ -375,7 +375,7 @@ export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> 
     sentWorstNone: "لا يتجاوز أي منها الآن عتبة الحِمل المنخفض.",
     sentRain: "ابتداءً من الساعة {t} يغسل المطر حبوب اللقاح من الهواء.",
     sentPeak: "أشد الساعات حِملًا هي {range}.",
-    sentOutlook: "من {from} إلى {to} تبقى التوقعات عند المستوى {level} لـ{type}.",
+    sentOutlook: "من {from} إلى {to} تبقى التوقعات عند المستوى {level} بالنسبة إلى {type}.",
     nowTitle: "حبوب اللقاح الآن حيث أنت",
     allValues: "كل قيم حبوب اللقاح في {city}",
     seasonTitle: "روزنامة موسم حبوب اللقاح",

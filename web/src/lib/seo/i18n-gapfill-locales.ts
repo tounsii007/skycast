@@ -93,8 +93,8 @@ export const I18N_GAPFILL_LOCALES: Partial<Record<PageLang, Record<string, strin
     "hydro.noHydro": "Engar viðvaranir um flóð eða rigningu eru í gildi núna.",
   },
   "fi": {
-    "hydro.officialInEffect": "Viralliset varoitukset voimassa alueelle {city}",
-    "hydro.officialParamount": "Nämä viralliset varoitukset ovat etusijalla alla olevaan malliohjeistukseen nähden.",
+    "hydro.officialInEffect": "Voimassa olevat viralliset varoitukset: {city}",
+    "hydro.officialParamount": "Nämä viralliset varoitukset ovat etusijalla alla olevaan mallipohjaiseen arvioon nähden.",
     "hydro.officialSource": "Lähde: {source}",
     "hydro.filterHydro": "Tulva ja sade",
     "hydro.filterAll": "Kaikki",

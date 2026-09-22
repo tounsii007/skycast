@@ -8,7 +8,7 @@
   "h1": "İklim riski profili – {city}, {country}",
   "metaTitle": "{city} 2050'ye Kadar İklim Riski – Sıcaklık, Kuraklık ve Yağış Görünümü",
   "metaDesc": "{city}, {country} ikliminin 2050'ye kadar nasıl değişmesinin öngörüldüğü: sıcaklık ve tropik gece eğilimleri, kuraklık ve şiddetli yağış riski, soğutma ve ısıtma talebi, büyüme mevsimi ve toprak nemi – ölçeği küçültülmüş CMIP6 iklim modellerinden.",
-  "summaryLead": "2050'ye kadar {city}, {country} ikliminin yıllık ortalamada yaklaşık {warming} °C ısınması öngörülüyor; bir {b1}–{b2} referans dönemi, {model} kaynaklı bir {f1}–{f2} projeksiyonuyla karşılaştırılıyor.",
+  "summaryLead": "2050'ye kadar {city}, {country} ikliminin yıllık ortalamada yaklaşık {warming} °C ısınması öngörülüyor; {b1}–{b2} referans dönemi, {model} kaynaklı {f1}–{f2} projeksiyonuyla karşılaştırılıyor.",
   "summaryShifts": " En belirgin değişimler: {movers}.",
   "heroEyebrow": "{year} yılına kadar öngörülen ısınma",
   "heroSub": "yıllık ortalama, {b1}–{b2} → {f1}–{f2}",
@@ -66,7 +66,7 @@
       "sub": "0–10 cm hacimsel ortalama"
     },
     "veryHot": {
-      "label": "Aşırı sıcak günleri",
+      "label": "Aşırı sıcak günler",
       "sub": "günlük maks. ≥ 35 °C"
     },
     "humidHeat": {
@@ -88,11 +88,11 @@
   },
   "trend": {
     "very-strong-increase": {
-      "phrase": "çok güçlü yükseliyor",
+      "phrase": "çok güçlü şekilde yükseliyor",
       "word": "çok güçlü şekilde artıyor"
     },
     "strong-increase": {
-      "phrase": "güçlü yükseliyor",
+      "phrase": "güçlü şekilde yükseliyor",
       "word": "güçlü şekilde artıyor"
     },
     "increase": {
@@ -116,11 +116,11 @@
       "word": "azalıyor"
     },
     "strong-decrease": {
-      "phrase": "güçlü düşüyor",
+      "phrase": "güçlü şekilde düşüyor",
       "word": "güçlü şekilde azalıyor"
     },
     "very-strong-decrease": {
-      "phrase": "çok güçlü düşüyor",
+      "phrase": "çok güçlü şekilde düşüyor",
       "word": "çok güçlü şekilde azalıyor"
     }
   },
@@ -129,11 +129,11 @@
   "assessEasing": " Bazı baskılar aynı dönemde hafifler: {easing}.",
   "senseAdverse": "Artan tehlike",
   "senseBenign": "Hafifleme",
-  "senseNeutral": "Kayma",
+  "senseNeutral": "Değişim",
   "fromLabel": "başlangıç {v}",
-  "agreeLabel": "{m} modelden {n} tanesi değişim yönünde hemfikir",
+  "agreeLabel": "{m} modelden {n} tanesi değişimin yönü konusunda hemfikir",
   "howTitle": "Bu değerler nasıl hesaplanıyor",
-  "howBody": "{city} için Open-Meteo'nun ölçeği küçültülmüş CMIP6 iklim modellerinden ({models}) yaklaşık 20 km çözünürlükte iki adet 30 yıllık pencere alınır: bir {b1}–{b2} referans dönemi ve bir {f1}–{f2} projeksiyonu. Her gösterge yıl bazında hesaplanır ve kendi penceresi boyunca ortalaması alınır{consensus} – eşik-gün sayımları standart ETCCDI tanımlarını izler (bir “sıcak gün”, 30 °C veya daha yüksek bir günlük maksimum; bir “tropik gece” ise 20 °C veya daha yüksek bir günlük minimumdur) ve soğutma/ısıtma talebi 18 °C'lik bir taban etrafındaki derece-günleri kullanır. Bir iklim projeksiyonu makul bir senaryodur, bir tahmin değil: her değişimin yönünü ve göreli gücünü sinyal olarak değerlendirin, kesin rakamı değil.",
+  "howBody": "{city} için Open-Meteo'nun ölçeği küçültülmüş CMIP6 iklim modellerinden ({models}) yaklaşık 20 km çözünürlükte iki adet 30 yıllık dönem alınır: {b1}–{b2} referans dönemi ve {f1}–{f2} projeksiyonu. Her gösterge yıl bazında hesaplanır ve kendi dönemi boyunca ortalaması alınır{consensus} – eşik-gün sayımları standart ETCCDI tanımlarını izler (“sıcak gün”, günlük en yüksek sıcaklığın 30 °C veya üzerinde olduğu gün; “tropik gece” ise günlük en düşük sıcaklığın 20 °C veya üzerinde olduğu gecedir) ve soğutma/ısıtma talebi 18 °C'lik bir taban etrafındaki derece-günleri kullanır. Bir iklim projeksiyonu makul bir senaryodur, bir tahmin değil: her değişimin yönünü ve göreli gücünü sinyal olarak değerlendirin, kesin rakamı değil.",
   "howConsensus": ", ardından bir uzlaşıya varmak için modeller arasında ortalaması alınır",
   "moreTitle": "{city} için daha fazlası",
   "linkForecast": "Hava tahmini",
@@ -148,9 +148,9 @@
   "faqHeatQ": "{city} daha fazla sıcak gün mü yaşayacak?",
   "faqHeatA": "Sıcak günlerin (30 °C veya daha yüksek günlük maksimum) referans döneminde yılda yaklaşık {base} iken yüzyıl ortasına kadar {fut} değerine çıkması öngörülüyor – {word}.",
   "faqTropQ": "{city} kentinde tropik geceler artıyor mu?",
-  "faqTropA": "Tropik geceler (sıcaklığın 20 °C veya üzerinde kaldığı geceler) yılda yaklaşık {base} değerinden {fut} değerine kayıyor – {word} – bu da uyku, sağlık ve gece serinlemesi açısından önemlidir.",
+  "faqTropA": "Tropik geceler (sıcaklığın 20 °C veya üzerinde kaldığı geceler) yılda yaklaşık {base} değerinden {fut} değerine değişiyor – {word} – bu da uyku, sağlık ve gece serinlemesi açısından önemlidir.",
   "faqCoolQ": "{city} kentinde soğutma enerjisi talebi nasıl değişiyor?",
-  "faqCoolA": "Soğutma derece-günleri (klima talebinin bir göstergesi) yaklaşık {base} değerinden {fut} değerine hareket ediyor – {word} – ısıtma talebi ise düşüyor.",
+  "faqCoolA": "Soğutma derece-günleri (klima talebinin bir göstergesi) yaklaşık {base} değerinden {fut} değerine değişiyor – {word} – ısıtma talebi ise düşüyor.",
   "faqSrcQ": "Bu iklim riski verileri nereden geliyor?",
-  "faqSrcA": "Open-Meteo'nun ölçeği küçültülmüş CMIP6 iklim API'sinden iki adet 30 yıllık pencere karşılaştırılır ({model}, ~20 km çözünürlük): bir {b1}–{b2} referans dönemi ve bir {f1}–{f2} projeksiyon. Göstergeler standart ETCCDI eşik-gün ve WMO derece-gün tanımlarını izler."
+  "faqSrcA": "Open-Meteo'nun ölçeği küçültülmüş CMIP6 iklim API'sinden iki adet 30 yıllık dönem karşılaştırılır ({model}, ~20 km çözünürlük): {b1}–{b2} referans dönemi ve {f1}–{f2} projeksiyonu. Göstergeler standart ETCCDI eşik-gün ve WMO derece-gün tanımlarını izler."
 }

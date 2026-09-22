@@ -643,7 +643,7 @@ const d: BlurbDict = {
   "Central-city beach": "Keskustan ranta",
   "Central-coast city beach": "Keskirannikon kaupunkiranta",
   "Chalk-arch cliffs": "Liitukaariset kalliot",
-  "Champagne powder": "Puuterilumi",
+  "Champagne powder": "Puuterilasku",
   "Champagne-beach nation": "Champagne-rannan valtio",
   "Chapel-on-the-sand reef": "Hiekalla seisovan kappelin riutta",
   "Charlemagne's cathedral city": "Kaarle Suuren katedraalikaupunki",

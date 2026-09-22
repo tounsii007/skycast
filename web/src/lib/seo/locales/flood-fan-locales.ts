@@ -73,7 +73,7 @@ export const FLOOD_FAN_LOCALES: Partial<Record<PageLang, Record<string, string>>
   },
   lt: {
     "hydro.members": "50 ansamblio narių",
-    "hydro.ensembleFanNote": "Kiekvienas iš 50 GloFAS ansamblio narių – kiekvienas tikėtina nuotėkio trajektorija. Kur gijos lieka arti viena kitos, prognozė patikima; kur jos išsiskleidžia, ji neaiški. Ryški linija yra narių mediana.",
+    "hydro.ensembleFanNote": "Kiekvienas iš 50 GloFAS ansamblio narių – kiekvienas jų yra tikėtina debito trajektorija. Kur gijos lieka arti viena kitos, prognozė patikima; kur jos išsiskleidžia, ji neaiški. Ryški linija yra narių mediana.",
   },
   lv: {
     "hydro.members": "50 ansambļa dalībnieku",
@@ -117,7 +117,7 @@ export const FLOOD_FAN_LOCALES: Partial<Record<PageLang, Record<string, string>>
   },
   tr: {
     "hydro.members": "50 topluluk üyesi",
-    "hydro.ensembleFanNote": "50 GloFAS topluluk üyesi; her biri olası bir akış eğrisi. İplikçiklerin sık kaldığı yerde tahmin güvenilirdir; açıldıkları yerde belirsizdir. Kalın çizgi, üyelerin medyanıdır.",
+    "hydro.ensembleFanNote": "50 GloFAS topluluk üyesi; her biri olası bir akış eğrisi. Çizgilerin birbirine yakın kaldığı yerde tahmin güvenilirdir; açıldıkları yerde belirsizdir. Kalın çizgi, üyelerin medyanıdır.",
   },
   uk: {
     "hydro.members": "50 членів ансамблю",

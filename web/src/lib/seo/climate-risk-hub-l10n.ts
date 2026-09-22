@@ -51,8 +51,8 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
         "text": "Precipitació anual, el període sec més llarg, dies de pluja intensa i humitat del sòl superficial — l'oscil·lació entre massa poca i massa aigua."
       },
       {
-        "label": "Glaçada i període vegetatiu",
-        "text": "Dies de glaçada i la durada del període vegetatiu, els dos canvis que més transformen la jardineria, l'agricultura i les plagues."
+        "label": "Gelada i període vegetatiu",
+        "text": "Dies de gelada i la durada del període vegetatiu, els dos canvis que més transformen la jardineria, l'agricultura i les plagues."
       }
     ]
   },
@@ -129,7 +129,7 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     "groups": [
       {
         "label": "Kuumus ja mugavus",
-        "text": "Kuumad päevad, troopilised ööd ning jahutus- võrreldes kütmisvajadusega – kui palju kuumemaks läheb ja kuidas hooajaline energiabilanss kütmiselt jahutamisele kaldub."
+        "text": "Kuumad päevad, troopilised ööd ning jahutusvajadus võrreldes küttevajadusega – kui palju kuumemaks läheb ja kuidas hooajaline energiabilanss kütmiselt jahutamisele kaldub."
       },
       {
         "label": "Vesi ja põud",
@@ -142,7 +142,7 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "fa": {
-    "lead": "نمای خطر اقلیمی یک نمای آینده‌نگرانه برای هر شهر است: به‌جای دهه‌های گذشته، نشان می‌دهد که اقلیم روزمره تا سال 2050 چگونه تغییر خواهد کرد. این نما یک دورهٔ مرجع 1991–2020 را با یک فرافکنی 2021–2050 برگرفته از یک مدل اقلیمی ریزمقیاس‌شدهٔ CMIP6 مقایسه می‌کند و هر شاخص را درجه‌بندی می‌نماید — برای مسافران، خریداران مسکن، باغبانان، برنامه‌ریزی انرژی و مقایسهٔ شهرها. سه محور:",
+    "lead": "نمای خطر اقلیمی یک نمای آینده‌نگرانه برای هر شهر است: به‌جای دهه‌های گذشته، نشان می‌دهد که اقلیم روزمره تا سال 2050 چگونه تغییر خواهد کرد. این نما یک دورهٔ مرجع 1991–2020 را با یک پیش‌نگری 2021–2050 برگرفته از یک مدل اقلیمی ریزمقیاس‌شدهٔ CMIP6 مقایسه می‌کند و هر شاخص را درجه‌بندی می‌نماید — برای مسافران، خریداران مسکن، باغبانان، برنامه‌ریزی انرژی و مقایسهٔ شهرها. سه محور:",
     "groups": [
       {
         "label": "گرما و آسایش",
@@ -170,8 +170,8 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
         "text": "Vuotuinen sademäärä, pisin poutajakso, rankkasadepäivät ja pintamaan kosteus – vaihtelu liian vähäisen ja liian runsaan veden välillä."
       },
       {
-        "label": "Halla ja kasvukausi",
-        "text": "Hallapäivät ja kasvukauden pituus, ne kaksi muutosta, jotka vaikuttavat eniten puutarhanhoitoon, maatalouteen ja tuholaisiin."
+        "label": "Pakkanen ja kasvukausi",
+        "text": "Pakkaspäivät ja kasvukauden pituus, ne kaksi muutosta, jotka vaikuttavat eniten puutarhanhoitoon, maatalouteen ja tuholaisiin."
       }
     ]
   },
@@ -363,7 +363,7 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "pl": {
-    "lead": "Widok ryzyka klimatycznego to prognostyczny profil miasta: zamiast ostatnich dekad pokazuje, jak codzienny klimat ma się zmienić do roku 2050. Porównuje okres bazowy 1991–2020 z projekcją 2021–2050 pochodzącą z regionalnie zdynamizowanego modelu klimatycznego CMIP6 i ocenia każdy wskaźnik – z myślą o podróżnych, kupujących nieruchomości, ogrodnikach, planowaniu energetycznym i porównaniach miast. Trzy obszary:",
+    "lead": "Widok ryzyka klimatycznego to prognostyczny profil miasta: zamiast ostatnich dekad pokazuje, jak codzienny klimat ma się zmienić do roku 2050. Porównuje okres bazowy 1991–2020 z projekcją 2021–2050 pochodzącą z modelu klimatycznego CMIP6 poddanego downscalingowi i ocenia każdy wskaźnik – z myślą o podróżnych, kupujących nieruchomości, ogrodnikach, planowaniu energetycznym i porównaniach miast. Trzy obszary:",
     "groups": [
       {
         "label": "Upał i komfort",
@@ -414,7 +414,7 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "ru": {
-    "lead": "Представление климатических рисков — это прогнозный профиль города: вместо последних десятилетий оно показывает, как повседневный климат предположительно изменится к 2050 году. Оно сравнивает базовый период 1991–2020 годов с проекцией 2021–2050 годов из детализированной климатической модели CMIP6 и оценивает каждый показатель — для путешественников, покупателей жилья, садоводов, планирования энергопотребления и сравнения городов. Три темы:",
+    "lead": "Раздел «Климатические риски» — это прогнозный профиль города: вместо последних десятилетий он показывает, как повседневный климат предположительно изменится к 2050 году. Он сравнивает базовый период 1991–2020 годов с проекцией 2021–2050 годов из детализированной климатической модели CMIP6 и оценивает каждый показатель — для путешественников, покупателей жилья, садоводов, планирования энергопотребления и сравнения городов. Три темы:",
     "groups": [
       {
         "label": "Жара и комфорт",
@@ -482,7 +482,7 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
     ]
   },
   "tr": {
-    "lead": "İklim riski görünümü, bir şehir için ileriye dönük bir profildir: son birkaç on yıl yerine, günlük iklimin 2050'ye kadar nasıl değişeceğinin öngörüsünü gösterir. 1991–2020 referans dönemini, aşağı ölçeklendirilmiş bir CMIP6 iklim modelinden elde edilen 2021–2050 projeksiyonuyla karşılaştırır ve her göstergeyi notlandırır – gezginler, ev alacaklar, bahçıvanlar, enerji planlaması ve şehir karşılaştırmaları için. Üç tema:",
+    "lead": "İklim riski görünümü, bir şehir için ileriye dönük bir profildir: son birkaç on yıl yerine, günlük iklimin 2050'ye kadar nasıl değişeceğinin öngörüsünü gösterir. 1991–2020 referans dönemini, ölçeği küçültülmüş bir CMIP6 iklim modelinden elde edilen 2021–2050 projeksiyonuyla karşılaştırır ve her göstergeyi notlandırır – gezginler, ev alacaklar, bahçıvanlar, enerji planlaması ve şehir karşılaştırmaları için. Üç tema:",
     "groups": [
       {
         "label": "Sıcaklık ve konfor",
@@ -493,8 +493,8 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
         "text": "Yıllık yağış, en uzun kurak dönem, şiddetli yağış günleri ve üst toprak nemi – çok az ile çok fazla su arasındaki gidiş geliş."
       },
       {
-        "label": "Don ve yetişme mevsimi",
-        "text": "Don günleri ve yetişme mevsiminin uzunluğu; bahçeciliği, tarımı ve zararlıları en çok değiştiren iki kayma."
+        "label": "Don ve büyüme mevsimi",
+        "text": "Don günleri ve büyüme mevsiminin uzunluğu; bahçeciliği, tarımı ve zararlıları en çok değiştiren iki kayma."
       }
     ]
   },
@@ -563,7 +563,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "من أين تأتي البيانات؟",
-      "a": "من واجهة برمجة CMIP6 المناخية المُصغَّرة المقياس لدى Open-Meteo — نماذج مناخية إقليمية عالية الدقة (نحو 20 كم) تمتد من 1950 إلى 2050. وتتّبع المؤشرات تعريفات ETCCDI القياسية لأيام العتبة وتعريفات WMO لدرجات-الأيام."
+      "a": "من واجهة برمجة CMIP6 المناخية المُصغَّرة المقياس لدى Open-Meteo — نماذج مناخية إقليمية عالية الدقة (نحو 20 كم) تمتد من 1950 إلى 2050. وتتّبع المؤشرات تعريفات ETCCDI القياسية لأيام العتبة وتعريفات WMO لدرجات الأيام."
     },
     {
       "q": "لمن يفيد هذا؟",
@@ -573,7 +573,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "bg": [
     {
       "q": "Какво показва профилът за климатичен риск?",
-      "a": "Той сравнява два 30-годишни климатични прозореца за дадено място – референтен период 1991–2020 г. и проекция за 2021–2050 г. – и оценява как ключови показатели (топлина, тропически нощи, засуха, проливен дъжд, мраз, потребност от охлаждане и отопление, вегетационен период и почвена влажност) се очаква да се изместят до средата на века."
+      "a": "Той сравнява два 30-годишни климатични периода за дадено място – референтен период 1991–2020 г. и проекция за 2021–2050 г. – и оценява как ключови показатели (топлина, тропически нощи, засуха, проливен дъжд, мраз, потребност от охлаждане и отопление, вегетационен период и почвена влажност) се очаква да се изместят до средата на века."
     },
     {
       "q": "Това прогноза ли е?",
@@ -595,7 +595,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "És una previsió?",
-      "a": "No. És una projecció climàtica, no una previsió meteorològica. Mostra un escenari plausible de mitjan segle a partir d'un model climàtic físic; interpreteu la direcció i la força relativa de cada canvi com el senyal, no la xifra exacta d'un any concret."
+      "a": "No. És una projecció climàtica, no una previsió meteorològica. Mostra un escenari plausible de mitjan segle a partir d'un model climàtic físic; interpreta la direcció i la força relativa de cada canvi com el senyal, no la xifra exacta d'un any concret."
     },
     {
       "q": "D'on provenen les dades?",
@@ -681,7 +681,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "et": [
     {
       "q": "Mida kliimariski profiil näitab?",
-      "a": "See võrdleb koha kahte 30-aastast kliimaakent – võrdlusperioodi 1991–2020 ja projektsiooni 2021–2050 – ning hindab, kuidas põhinäitajad (kuumus, troopilised ööd, põud, paduvihm, külm, jahutus- ja kütmisvajadus, kasvuperiood ja pinnaseniiskus) sajandi keskpaigaks nihkuvad."
+      "a": "See võrdleb koha kahte 30-aastast kliimaperioodi – võrdlusperioodi 1991–2020 ja projektsiooni 2021–2050 – ning hindab, kuidas põhinäitajad (kuumus, troopilised ööd, põud, paduvihm, külm, jahutus- ja küttevajadus, kasvuperiood ja pinnaseniiskus) sajandi keskpaigaks nihkuvad."
     },
     {
       "q": "Kas see on prognoos?",
@@ -689,7 +689,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Kust andmed pärinevad?",
-      "a": "Open-Meteo allamastaabitud CMIP6 kliima-API-st – suure lahutusvõimega (~20 km) piirkondlikud kliimamudelid, mis hõlmavad aastaid 1950 kuni 2050. Näitajad järgivad standardseid ETCCDI läviväärtuspäevade ja WMO kraadipäevade definitsioone."
+      "a": "Open-Meteo allamastaabitud CMIP6 kliima-API-st – suure lahutusvõimega (~20 km) piirkondlikud kliimamudelid, mis hõlmavad aastaid 1950 kuni 2050. Näitajad järgivad standardseid ETCCDI läviväärtuspäevade ja WMO kraadpäevade definitsioone."
     },
     {
       "q": "Kellele on see kasulik?",
@@ -699,19 +699,19 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "fa": [
     {
       "q": "نمای خطر اقلیمی چه چیزی را نشان می‌دهد؟",
-      "a": "این نما دو پنجرهٔ اقلیمی سی‌ساله برای یک مکان را مقایسه می‌کند — یک دورهٔ مرجع 1991–2020 و یک فرافکنی 2021–2050 — و درجه‌بندی می‌کند که شاخص‌های کلیدی (گرما، شب‌های حاره‌ای، خشکسالی، بارش شدید، یخبندان، نیاز به سرمایش و گرمایش، فصل رویش و رطوبت خاک) تا میانهٔ سده چگونه تغییر خواهند کرد."
+      "a": "این نما دو پنجرهٔ اقلیمی سی‌ساله برای یک مکان را مقایسه می‌کند — یک دورهٔ مرجع 1991–2020 و یک پیش‌نگری 2021–2050 — و درجه‌بندی می‌کند که شاخص‌های کلیدی (گرما، شب‌های حاره‌ای، خشکسالی، بارش شدید، یخبندان، نیاز به سرمایش و گرمایش، فصل رویش و رطوبت خاک) تا میانهٔ سده چگونه تغییر خواهند کرد."
     },
     {
       "q": "آیا این یک پیش‌بینی است؟",
-      "a": "خیر. این یک فرافکنی اقلیمی است، نه پیش‌بینی هواشناسی. سناریویی محتمل برای میانهٔ سده را از یک مدل اقلیمی فیزیکی نشان می‌دهد؛ جهت و شدت نسبی هر تغییر را به‌عنوان سیگنال بخوانید، نه عدد دقیق برای یک سال معیّن."
+      "a": "خیر. این یک پیش‌نگری اقلیمی است، نه پیش‌بینی هواشناسی. سناریویی محتمل برای میانهٔ سده را از یک مدل اقلیمی فیزیکی نشان می‌دهد؛ جهت و شدت نسبی هر تغییر را به‌عنوان سیگنال بخوانید، نه عدد دقیق برای یک سال معیّن."
     },
     {
       "q": "داده‌ها از کجا می‌آیند؟",
-      "a": "از رابط برنامه‌نویسی اقلیمی CMIP6 ریزمقیاس‌شدهٔ Open-Meteo — مدل‌های اقلیمی منطقه‌ای با تفکیک‌پذیری بالا (حدود 20 کیلومتر) که از سال 1950 تا 2050 اجرا می‌شوند. شاخص‌ها از تعریف‌های استاندارد روزهای آستانه‌ای ETCCDI و درجه-روزهای WMO پیروی می‌کنند."
+      "a": "از رابط برنامه‌نویسی اقلیمی CMIP6 ریزمقیاس‌شدهٔ Open-Meteo — مدل‌های اقلیمی منطقه‌ای با تفکیک‌پذیری بالا (حدود 20 کیلومتر) که از سال 1950 تا 2050 اجرا می‌شوند. شاخص‌ها از تعریف‌های استاندارد روزهای آستانه‌ای ETCCDI و درجه‌روزهای WMO پیروی می‌کنند."
     },
     {
       "q": "این نما برای چه کسانی سودمند است؟",
-      "a": "برای مسافرانی که تابستان‌های آیندهٔ یک مقصد را می‌سنجند، خریداران و مستأجران مسکن که یک موقعیت مکانی را ارزیابی می‌کنند، باغبانان و کشاورزانی که برای فصل رویش بلندتر برنامه‌ریزی می‌کنند، و هر کسی که گرمایش یا سرمایش را برای دهه‌های پیشِ رو ابعادگذاری می‌کند."
+      "a": "برای مسافرانی که تابستان‌های آیندهٔ یک مقصد را می‌سنجند، خریداران و مستأجران مسکن که یک موقعیت مکانی را ارزیابی می‌کنند، باغبانان و کشاورزانی که برای فصل رویش بلندتر برنامه‌ریزی می‌کنند، و هر کسی که ظرفیت گرمایش یا سرمایش را برای دهه‌های پیشِ رو تعیین می‌کند."
     }
   ],
   "fi": [
@@ -941,7 +941,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Skąd pochodzą dane?",
-      "a": "Z regionalnie zdynamizowanego API klimatycznego CMIP6 od Open-Meteo – wysokorozdzielczych (~20 km) regionalnych modeli klimatycznych obejmujących lata 1950–2050. Wskaźniki opierają się na standardowych definicjach dni progowych ETCCDI oraz stopniodni według WMO."
+      "a": "Z poddanego downscalingowi API klimatycznego CMIP6 od Open-Meteo – wysokorozdzielczych (~20 km) regionalnych modeli klimatycznych obejmujących lata 1950–2050. Wskaźniki opierają się na standardowych definicjach dni progowych ETCCDI oraz stopniodni według WMO."
     },
     {
       "q": "Komu się to przyda?",
@@ -987,7 +987,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "ru": [
     {
       "q": "Что показывает профиль климатических рисков?",
-      "a": "Он сравнивает два 30-летних климатических окна для места — базовый период 1991–2020 годов и проекцию 2021–2050 годов — и оценивает, как ключевые показатели (жара, тропические ночи, засуха, ливни, заморозки, потребность в охлаждении и отоплении, вегетационный период и влажность почвы) сместятся к середине века."
+      "a": "Он сравнивает два 30-летних климатических периода для места — базовый период 1991–2020 годов и проекцию 2021–2050 годов — и оценивает, как ключевые показатели (жара, тропические ночи, засуха, ливни, заморозки, потребность в охлаждении и отоплении, вегетационный период и влажность почвы) сместятся к середине века."
     },
     {
       "q": "Это прогноз погоды?",
@@ -1059,7 +1059,7 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "tr": [
     {
       "q": "İklim riski profili neyi gösterir?",
-      "a": "Bir yer için iki adet 30 yıllık iklim penceresini – 1991–2020 referans dönemi ile 2021–2050 projeksiyonunu – karşılaştırır ve temel göstergelerin (sıcaklık, tropikal geceler, kuraklık, şiddetli yağış, don, soğutma ile ısıtma talebi, yetişme mevsimi ve toprak nemi) yüzyıl ortasına kadar nasıl kayacağını notlandırır."
+      "a": "Bir yer için iki adet 30 yıllık iklim dönemini – 1991–2020 referans dönemi ile 2021–2050 projeksiyonunu – karşılaştırır ve temel göstergelerin (sıcaklık, tropikal geceler, kuraklık, şiddetli yağış, don, soğutma ile ısıtma talebi, büyüme mevsimi ve toprak nemi) yüzyıl ortasına kadar nasıl kayacağını notlandırır."
     },
     {
       "q": "Bu bir tahmin mi?",
@@ -1067,11 +1067,11 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "Veriler nereden geliyor?",
-      "a": "Open-Meteo'nun aşağı ölçeklendirilmiş CMIP6 iklim API'sinden – 1950'den 2050'ye kadar çalışan yüksek çözünürlüklü (~20 km) bölgesel iklim modelleri. Göstergeler, standart ETCCDI eşik gün ve WMO derece-gün tanımlarını izler."
+      "a": "Open-Meteo'nun ölçeği küçültülmüş CMIP6 iklim API'sinden – 1950'den 2050'ye kadar uzanan yüksek çözünürlüklü (~20 km) bölgesel iklim modelleri. Göstergeler, standart ETCCDI eşik gün ve WMO derece-gün tanımlarını izler."
     },
     {
       "q": "Bu kimler için yararlı?",
-      "a": "Bir varış noktasının gelecekteki yazlarını değerlendiren gezginler, bir konumu inceleyen ev alacaklar ve kiracılar, daha uzun bir mevsim için plan yapan bahçıvanlar ve yetiştiriciler ve önümüzdeki on yıllara yönelik ısıtma veya soğutma boyutlandıran herkes için."
+      "a": "Bir varış noktasının gelecekteki yazlarını değerlendiren gezginler, bir konumu inceleyen ev alacaklar ve kiracılar, daha uzun bir mevsim için plan yapan bahçıvanlar ve yetiştiriciler ve önümüzdeki on yıllara yönelik ısıtma veya soğutma sistemlerini boyutlandıran herkes için."
     }
   ],
   "uk": [

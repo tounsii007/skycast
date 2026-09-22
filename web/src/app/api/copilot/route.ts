@@ -592,7 +592,7 @@ const DEADLINE_NOTES: Record<string, string> = {
   nl: "Sorry, het opzoeken duurde te lang. Probeer het opnieuw, het liefst wat specifieker.",
   pl: "Przepraszam, wyszukiwanie trwało zbyt długo. Spróbuj ponownie, najlepiej nieco bardziej szczegółowo.",
   ru: "Извините, запрос занял слишком много времени. Попробуйте ещё раз, можно немного конкретнее.",
-  tr: "Üzgünüm, bu arama çok uzun sürdü. Lütfen tekrar deneyin, mümkünse biraz daha belirgin biçimde.",
+  tr: "Üzgünüm, bu arama çok uzun sürdü. Lütfen tekrar deneyin, mümkünse sorunuzu biraz daha netleştirerek.",
   ar: "عذرًا، استغرق البحث وقتًا طويلًا. حاول مرة أخرى، ويفضّل أن يكون سؤالك أكثر تحديدًا.",
   fa: "متأسفم، این جست‌وجو خیلی طول کشید. لطفاً دوباره و کمی دقیق‌تر بپرسید.",
   hi: "क्षमा करें, यह जानकारी ढूँढने में बहुत समय लग गया। कृपया थोड़ा और विशिष्ट होकर दोबारा पूछें।",

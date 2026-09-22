@@ -160,10 +160,10 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
   fi: {
     hubMetaTitle: "Lentoasemien sää – lentoluokka, näkyvyys ja tuuli",
     hubMetaDesc:
-      "Reaaliaikainen sää lentoasemilla ympäri maailmaa: lentoluokka (VFR/MVFR/IFR/LIFR), pilvenkorkeus, näkyvyys ja tuuli – lentoasemat maittain.",
+      "Reaaliaikainen sää lentoasemilla ympäri maailmaa: lentoluokka (VFR/MVFR/IFR/LIFR), pilvikorkeus, näkyvyys ja tuuli – lentoasemat maittain.",
     countryMetaTitle: "Lentoasemat: {country} – lentoluokka",
     countryMetaDesc:
-      "Reaaliaikainen sää kaikilla maan {country} lentoasemilla: lentoluokka (VFR/MVFR/IFR/LIFR), pilvenkorkeus, näkyvyys ja tuuli.",
+      "Reaaliaikainen sää kaikilla maan {country} lentoasemilla: lentoluokka (VFR/MVFR/IFR/LIFR), pilvikorkeus, näkyvyys ja tuuli.",
   },
   nb: {
     hubMetaTitle: "Flyplassvær – flykategori, sikt og vind",
@@ -208,10 +208,10 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
   lt: {
     hubMetaTitle: "Oro uostai – kategorija, matomumas, vėjas",
     hubMetaDesc:
-      "Realaus laiko orai pasaulio oro uostuose: skrydžio kategorija (VFR/MVFR/IFR/LIFR), debesų pagrindas, matomumas ir vėjas, pagal šalis.",
+      "Realaus laiko orai pasaulio oro uostuose: skrydžio kategorija (VFR/MVFR/IFR/LIFR), debesų apatinė riba, matomumas ir vėjas, pagal šalis.",
     countryMetaTitle: "Oro uostai: {country} – skrydžio kategorija",
     countryMetaDesc:
-      "Realaus laiko orai visuose šalies {country} oro uostuose: skrydžio kategorija (VFR/MVFR/IFR/LIFR), debesų pagrindas, matomumas ir vėjas.",
+      "Realaus laiko orai visuose oro uostuose šalyje {country}: skrydžio kategorija (VFR/MVFR/IFR/LIFR), debesų pagrindas, matomumas ir vėjas.",
   },
   lv: {
     hubMetaTitle: "Lidostu laiks: kategorija, redzamība un vējš",
@@ -240,10 +240,10 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
   tr: {
     hubMetaTitle: "Havalimanları – kategori, görüş, rüzgâr",
     hubMetaDesc:
-      "Dünya havalimanlarında canlı hava durumu: uçuş kategorisi (VFR/MVFR/IFR/LIFR), bulut tabanı, görüş ve rüzgâr – ülkeye göre.",
+      "Dünya havalimanlarında canlı hava durumu: uçuş kategorisi (VFR/MVFR/IFR/LIFR), bulut tavanı, görüş ve rüzgâr – ülkeye göre.",
     countryMetaTitle: "{country} havalimanı hava durumu",
     countryMetaDesc:
-      "{country} genelindeki tüm havalimanlarında canlı hava durumu: uçuş kategorisi (VFR/MVFR/IFR/LIFR), bulut tabanı, görüş ve rüzgâr.",
+      "{country} genelindeki tüm havalimanlarında canlı hava durumu: uçuş kategorisi (VFR/MVFR/IFR/LIFR), bulut tavanı, görüş ve rüzgâr.",
   },
   ar: {
     hubMetaTitle: "طقس المطارات — فئة الطيران والرؤية والرياح",
@@ -256,10 +256,10 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
   fa: {
     hubMetaTitle: "آب‌وهوای فرودگاه‌ها — رده پرواز، دید افقی و باد",
     hubMetaDesc:
-      "آب‌وهوای زنده در فرودگاه‌های سراسر جهان: رده پرواز (VFR/MVFR/IFR/LIFR)، ارتفاع پایه ابر، دید افقی و باد — فرودگاه‌ها بر اساس کشور.",
+      "آب‌وهوای زنده در فرودگاه‌های سراسر جهان: رده پرواز (VFR/MVFR/IFR/LIFR)، سقف ابر، دید افقی و باد — فرودگاه‌ها بر اساس کشور.",
     countryMetaTitle: "فرودگاه‌های {country} — رده پرواز",
     countryMetaDesc:
-      "آب‌وهوای زنده در همه فرودگاه‌های {country}: رده پرواز (VFR/MVFR/IFR/LIFR)، ارتفاع پایه ابر، دید افقی، باد.",
+      "آب‌وهوای زنده در همه فرودگاه‌های {country}: رده پرواز (VFR/MVFR/IFR/LIFR)، سقف ابر، دید افقی، باد.",
   },
   ja: {
     hubMetaTitle: "空港の天気——飛行カテゴリー・視程・風",
