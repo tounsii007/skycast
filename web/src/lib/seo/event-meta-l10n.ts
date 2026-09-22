@@ -69,9 +69,9 @@ export const EVENT_META_TRANSLATIONS: Record<string, EventMetaStrings> = {
   es: {
     titleTpl: "{name}: el tiempo y qué esperar",
     descTpl: "{name} en {city}, {country} ({dates}): pronóstico al acercarse la fecha; hasta entonces, clima típico.",
-    crumbTpl: "Tiempo en {name}",
-    datasetTpl: "Tiempo diario en {name}",
-    datasetDescTpl: "Tiempo típico y previsto de cada día de {name} en {city}, {country}: temperatura máxima y mínima, precipitaciones, viento y nubosidad.",
+    crumbTpl: "{name}: el tiempo",
+    datasetTpl: "{name}: tiempo diario",
+    datasetDescTpl: "Tiempo típico y previsto de cada día del evento {name} en {city}, {country}: temperatura máxima y mínima, precipitaciones, viento y nubosidad.",
     oktTitleTpl: "Tiempo en el Oktoberfest {year}: pronóstico y qué llevar",
     oktDescTpl: "El tiempo en el Oktoberfest {year}, día a día en la Theresienwiese de Múnich ({dates}): temperatura, lluvia y viento para cada jornada de la fiesta.",
   },

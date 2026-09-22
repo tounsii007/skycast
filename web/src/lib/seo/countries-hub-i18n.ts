@@ -161,7 +161,7 @@ const L10N: Record<string, CountriesHubStrings> = {
     heading: "Počasí podle zemí",
     faq: [
       { q: "Pro kolik zemí jsou zde předpovědi?", a: "Každá země světa má vlastní portál počasí v reálném čase – celkem asi 200 –, každý s odkazy na svá velká města, regiony a letiště a s úplnou hodinovou a 16denní předpovědí." },
-      { q: "Jak najdu počasí pro konkrétní zemi?", a: "Nahoře vyhledejte podle názvu nebo filtrujte podle kontinentu a otevřete zemi pro její mřížku měst a předpovědi. Odtud má každé město vlastní stránku počasí, kvality ovzduší a pylu." },
+      { q: "Jak najdu počasí pro konkrétní zemi?", a: "Nahoře vyhledejte podle názvu nebo filtrujte podle kontinentu a otevřením země zobrazíte její města a předpovědi. Odtud má každé město vlastní stránku počasí, kvality ovzduší a pylu." },
       { q: "Mám použít seznam zemí, nebo katalog měst?", a: "Tímto seznamem zemí začnete od státu a sestoupíte k jeho městům, regionům a letištím. Pokud město už znáte, katalog měst vede rovnou k němu – jsou to doplňující se vstupy ke stejným předpovědím." },
       { q: "Odkud pocházejí data o počasí?", a: "Podmínky a předpovědi se počítají z numerických modelů počasí přes Open-Meteo a MET Norway a průběžně se aktualizují, takže každá země i město odráží aktuální situaci." },
     ],
@@ -228,7 +228,7 @@ const L10N: Record<string, CountriesHubStrings> = {
     faq: [
       { q: "For hvor mange land finnes det varsler her?", a: "Hvert land i verden har sin egen sanntidsværside – rundt 200 til sammen – hver med lenker til sine store byer, regioner og flyplasser, med fullt time- og 16-dagersvarsel." },
       { q: "Hvordan finner jeg været for et bestemt land?", a: "Søk på navn eller filtrer på verdensdel ovenfor, og åpne et land for byrutenettet og varslene. Derfra har hver by sin egen side for sanntidsvær, luftkvalitet og pollen." },
-      { q: "Bør jeg bruke landlisten eller bykatalogen?", a: "Bruk denne landlisten til å ta utgangspunkt i en nasjon og gå ned til byene, regionene og flyplassene. Vet du byen allerede, går bykatalogen rett dit – de er utfyllende innganger til de samme varslene." },
+      { q: "Bør jeg bruke landlisten eller bykatalogen?", a: "Bruk denne landlisten til å ta utgangspunkt i en nasjon og gå ned til byene, regionene og flyplassene. Vet du byen allerede, går bykatalogen rett dit – de er to veier inn til de samme varslene." },
       { q: "Hvor kommer værdataene fra?", a: "Forhold og varsler beregnes fra numeriske værmodeller via Open-Meteo og MET Norway og oppdateres fortløpende, så hvert land og hver by gjenspeiler situasjonen akkurat nå." },
     ],
   },

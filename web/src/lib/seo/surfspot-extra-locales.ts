@@ -63,7 +63,7 @@ export const SURFSPOT_EXTRA_LOCALES: Partial<Record<PageLang, Record<string, str
     "surfspot.tide.nextLow": "Neste lavvann",
     "surfspot.tide.note": "Vannstanden i forhold til middelvannstanden i timene som kommer. Mange rev og points fungerer bare ved et bestemt tidevannsnivå.",
     "surfspot.season.heading": "Beste sesong",
-    "surfspot.season.note": "Månedene da denne breaken fungerer mest pålitelig, ut fra det typiske dønningsvinduet og rådende vinder – en planleggingsguide, ingen garanti.",
+    "surfspot.season.note": "Månedene da dette breaket fungerer mest pålitelig, ut fra det typiske dønningsvinduet og rådende vinder – en planleggingsguide, ingen garanti.",
   },
   is: {
     "surfspot.areaWeather": "Veður í borginni {place}",

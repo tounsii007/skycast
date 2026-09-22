@@ -168,7 +168,7 @@ export const CLIMATE_FACT_DATA: Record<string, ClimateFactDict> = {
     warmMonths: "{more} dosahuje {threshold} nebo více v {moreN} měsících roku, {less} v {lessN}.",
     warmMonthsNone: "{more} dosahuje {threshold} nebo více v {moreN} měsících roku – hranice, na kterou {less} nikdy nedosáhne.",
     continentality: "Rozpětí mezi nejteplejším a nejchladnějším měsícem: {cont} – {contRange}, {mild} – {mildRange}.",
-    crossover: "Které z obou je teplejší, se mění s ročním obdobím – {a} vede {nA} měsíců v roce, {b} {nB}.",
+    crossover: "Které z obou je teplejší, se mění s ročním obdobím – {a} vede {nA} z 12 měsíců roku, {b} {nB}.",
     widestMonth: "Největší rozdíl: {month} – {gap}; nejmenší: {minMonth} – {minGap}.",
     precipTotal: "Roční úhrn srážek: {wet} – asi {wetMm}, {dry} – asi {dryMm}.",
     summerDry: "Podíl ročních srážek ve třech nejteplejších měsících: {drySummer} – {dryShare}, {wetSummer} – {wetShare}.",

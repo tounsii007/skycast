@@ -24,7 +24,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Nowcast y previsión",
-          "text": "Una lectura de observado frente a previsto por satélite donde hay cobertura, más una previsión de producción a 7 días para ver de un vistazo los días soleados y grises que vienen."
+          "text": "Una comparación entre lo observado por satélite y lo previsto, donde hay cobertura, más una previsión de producción a 7 días para ver de un vistazo los días soleados y grises que vienen."
         }
       ]
     },
@@ -43,7 +43,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "¿De dónde proceden los datos solares?",
-        "a": "La irradiancia y las estimaciones FV se calculan a partir de modelos numéricos de predicción a través de Open-Meteo, en todo el mundo. Donde existe cobertura por satélite (Europa, África, Asia y Oceanía) se superpone un nowcast de irradiancia observada de EUMETSAT/JMA para una lectura de observado frente a previsto; Norteamérica no dispone actualmente de cobertura de radiación por satélite, por lo que usa únicamente los modelos de previsión."
+        "a": "La irradiancia y las estimaciones FV se calculan a partir de modelos numéricos de predicción a través de Open-Meteo, en todo el mundo. Donde existe cobertura por satélite (Europa, África, Asia y Oceanía) se superpone un nowcast de irradiancia observada de EUMETSAT/JMA para comparar lo observado con lo previsto; Norteamérica no dispone actualmente de cobertura de radiación por satélite, por lo que usa únicamente los modelos de previsión."
       }
     ]
   },
@@ -353,11 +353,11 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Egenforbruk",
-          "text": "Timen med toppeffekt og det beste sammenhengende vinduet for å kjøre en elbillader, vaskemaskin eller varmtvannsbereder direkte på solen i stedet for på nettet."
+          "text": "Timen med toppeffekt og det beste sammenhengende tidsvinduet for å kjøre en elbillader, vaskemaskin eller varmtvannsbereder direkte på solen i stedet for på nettet."
         },
         {
-          "label": "Nowcast & utsikt",
-          "text": "En satellittavlesning av observert mot varsel der det finnes dekning, pluss en 7-dagers produksjonsutsikt så du ser de solrike og grå dagene fremover med et blikk."
+          "label": "Nowcast & prognose",
+          "text": "En satellittmåling som sammenligner observert og varslet innstråling der det finnes dekning, pluss en 7-dagers produksjonsprognose så du ser de solrike og grå dagene fremover med et blikk."
         }
       ]
     },
@@ -372,7 +372,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Når er det best å bruke solstrøm i dag?",
-        "a": "Tallet for beste vindu fremhever de sammenhengende timene med toppeffekt – perioden for å kjøre en elbillader, oppvaskmaskin, vaskemaskin eller varmtvannsbereder direkte på panelene dine og maksimere egenforbruket i stedet for å trekke strøm fra nettet."
+        "a": "Feltet for beste tidsvindu fremhever de sammenhengende timene med toppeffekt – perioden for å kjøre en elbillader, oppvaskmaskin, vaskemaskin eller varmtvannsbereder direkte på panelene dine og maksimere egenforbruket i stedet for å trekke strøm fra nettet."
       },
       {
         "q": "Hvor kommer soldataene fra?",
@@ -579,7 +579,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
         },
         {
           "label": "Nowcasting a výhled",
-          "text": "Satelitní čtení pozorování versus předpověď tam, kde je pokrytí, plus 7denní výhled výroby, abyste na první pohled viděli slunečné a zatažené dny před sebou."
+          "text": "Satelitní porovnání pozorování s předpovědí tam, kde je pokrytí, plus 7denní výhled výroby, abyste na první pohled viděli slunečné a zatažené dny před sebou."
         }
       ]
     },
@@ -598,7 +598,7 @@ export const SOLAR_VIEW_LOCALES: Record<string, SolarViewLocale> = {
       },
       {
         "q": "Odkud pocházejí solární data?",
-        "a": "Ozáření a odhady FVE se počítají z numerických předpovědních modelů prostřednictvím Open-Meteo, po celém světě. Tam, kde existuje satelitní pokrytí (Evropa, Afrika, Asie a Oceánie), se přidává pozorovaný nowcasting ozáření EUMETSAT/JMA pro čtení pozorování versus předpověď; Severní Amerika nemá v současnosti satelitní pokrytí záření, a proto používá pouze předpovědní modely."
+        "a": "Ozáření a odhady FVE se počítají z numerických předpovědních modelů prostřednictvím Open-Meteo, po celém světě. Tam, kde existuje satelitní pokrytí (Evropa, Afrika, Asie a Oceánie), se přidává pozorovaný nowcasting ozáření EUMETSAT/JMA pro porovnání pozorování s předpovědí; Severní Amerika nemá v současnosti satelitní pokrytí záření, a proto se tam používají pouze předpovědní modely."
       }
     ]
   },

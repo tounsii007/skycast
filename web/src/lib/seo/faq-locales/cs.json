@@ -4,7 +4,7 @@
   "a1": "Teplotu vzduchu takovou, jaká je právě teď, na vlastních souřadnicích každého města, ve °C – ne předpovězené denní maximum a ne měření stanice vypůjčené ze sousední obce. Řadí se od nejteplejšího, takže nahoře stojí místo, které je v tuhle chvíli nejžhavější, ne to, kde se vrchol čeká později.",
   "q2": "Jak často se {topic} mění?",
   "a2": "V taktu živé předpovědi, tedy zhruba každou hodinu, a pořadí se opravdu hýbe: vnitrozemské město, které odpoledne rychle stoupá, předjede pobřežní, jež vedlo celé dopoledne. Přečtený dvakrát za den dá dva různé seznamy.",
-  "q3": "Odkud pochází teplota za {topic}?",
+  "q3": "Odkud pochází teplota v žebříčku {topic}?",
   "a3": "Z globálních numerických modelů počasí dodávaných přes Open-Meteo, přičemž model MET Norway nastupuje, když je Open-Meteo přiškrcené. Oba se počítají na přesné zeměpisné šířce a délce každého města, takže velká aglomerace a malá obec vedle ní dostanou vlastní čísla."
  },
  "cold": {
@@ -12,23 +12,23 @@
   "a1": "Současnou teplotu vzduchu ve °C, od nejchladnější – obrácenou stranu žebříčku vedra, ze stejného pole. Je to teplota venku ve chvíli, kdy čtete, ne noční minimum: nejchladnější hodina zimního dne připadá obvykle na svítání, takže polední žebříček a ten před rozedněním vypadají dost odlišně.",
   "q2": "Jak často se {topic} mění?",
   "a2": "Každou hodinu, spolu s živou předpovědí. Žebříčky chladu jdou spíš denním rytmem než týdenním, protože nejhlubší chlad se přes noc sbírá v chráněných údolích a hodinu dvě po východu slunce se rozejde.",
-  "q3": "Odkud pochází teplota za {topic}?",
-  "a3": "Ze stejných globálních modelů, které pohánějí každou předpověď na Weathervio, přes Open-Meteo, s MET Norway jako zálohou. Vysoká údolí a kotliny obvykle vyhrávají, a protože se každé město počítá na vlastních souřadnicích, ne na krajském průměru, tyhle chladové pasti se nevyhladí."
+  "q3": "Odkud pochází teplota v žebříčku {topic}?",
+  "a3": "Ze stejných globálních modelů, které pohánějí každou předpověď na Weathervio, přes Open-Meteo, s MET Norway jako zálohou. Vysoká údolí a kotliny obvykle vyhrávají, a protože se každé město počítá na vlastních souřadnicích, ne na krajském průměru, tyhle mrazové kotliny se nevyhladí."
  },
  "wind": {
   "q1": "Co měří žebříček {topic}?",
   "a1": "Rychlost ustáleného větru v km/h u každého města právě teď – vytrvalý vítr, ne špičkový poryv, který bývá zpravidla o třetinu až polovinu vyšší. Řadí se od nejsilnějšího, takže vystavené pobřeží pod stejnou bouří stojí zpravidla nad vnitrozemským městem.",
   "q2": "Jak často se {topic} mění?",
   "a2": "Každou hodinu. Vítr je z těchhle žebříčků nejpohyblivější: fronta přecházející přes zemi přeskládá celý seznam během několika hodin, jak jde, a kdo vede u snídaně, bývá večer daleko od vrcholu.",
-  "q3": "Odkud pochází rychlost větru za {topic}?",
-  "a3": "Z globálních modelů přes Open-Meteo, s vysokorozlišovacím modelem MET Norway tam, kde pokrývá oblast – což u větru váží víc než u většiny polí, protože ho vede terén a hrubá síť uhladí právě ta údolí a výběžky, které ho zrychlují."
+  "q3": "Odkud pochází rychlost větru v žebříčku {topic}?",
+  "a3": "Z globálních modelů přes Open-Meteo, s vysokorozlišovacím modelem MET Norway tam, kde pokrývá oblast – což u větru váží víc než u většiny jiných veličin, protože ho vede terén a hrubá síť uhladí právě ta údolí a výběžky, které ho zrychlují."
  },
  "uv": {
   "q1": "Co měří žebříček {topic}?",
   "a1": "UV index v jeho denním maximu – vrchol, kterého slunce dosáhne kolem pravého poledne, ne hodnotu v okamžiku, kdy stránku otevřete. Je to záměr: číslo, podle kterého se vyplatí plánovat, je to, jemuž se vystavíte uprostřed dne, a než je měřitelné, expozice už proběhla.",
   "q2": "Jak často se {topic} mění?",
   "a2": "Vrchol je denní číslo, obnovované v hodinovém cyklu předpovědi, jak se v modelu mění oblačnost. Ze dne na den se posouvá s ročním obdobím a výškou slunce, takže žebříček leží mnohem klidněji než seznamy větru nebo deště.",
-  "q3": "Odkud pochází UV index za {topic}?",
+  "q3": "Odkud pochází UV index v žebříčku {topic}?",
   "a3": "Z předpovědních modelů přes Open-Meteo, které jej odvozují z výšky slunce, ozonového sloupce a modelované oblačnosti. Nadmořská výška ho znatelně zvedá – zhruba o desetinu na každý tisíc metrů – a proto horské obce stojí nad pobřežními na stejné šířce."
  },
  "aqi": {
@@ -36,23 +36,23 @@
   "a1": "Kvalitu ovzduší na stupnici US AQI, indexu od 0 do 500, který bere v daný okamžik nejhorší znečišťující látku – obvykle jemné částice nebo ozon – a hlásí právě ji. Město tak může tenhle žebříček vést v letním ozonovém odpoledni a vést jej znovu v zimě kvůli kouři z dřeva, ze zcela jiných důvodů.",
   "q2": "Jak často se {topic} mění?",
   "a2": "Každou hodinu. Kvalita ovzduší má výrazný denní chod: doprava vrcholí ráno a večer, ozon narůstá přes slunečné odpoledne a zimní inverze dokáže všechno držet celé dny, aniž by se žebříček výrazně hnul.",
-  "q3": "Odkud pocházejí data o ovzduší za {topic}?",
+  "q3": "Odkud pocházejí data o ovzduší v žebříčku {topic}?",
   "a3": "Z Copernicus CAMS, evropské služby pro monitoring atmosféry, dodávaná přes API kvality ovzduší Open-Meteo. Jsou to modelované koncentrace v síti, ne odečty konkrétního měřiče u silnice: popisují vzduch nad městem, ne vzduch na jedné jeho křižovatce."
  },
  "pollen": {
   "q1": "Co měří žebříček {topic}?",
-  "a1": "Koncentraci pylu ve vzduchu z pylového modelu CAMS, od nejvyšší. Pokrývá hlavní alergenní taxony sezony – břízu a další dřeviny na jaře, trávy v raném létě, ambrózii a pelyněk pozdě – takže město v čele se mění nejen množstvím, ale i tím, který pyl ho tam staví.",
+  "a1": "Koncentraci pylu ve vzduchu z pylového modelu CAMS, od nejvyšší. Pokrývá hlavní alergenní taxony sezony – břízu a další dřeviny na jaře, trávy v raném létě, ambrózii a pelyněk koncem léta – takže město v čele se mění nejen množstvím, ale i tím, který pyl ho tam staví.",
   "q2": "Jak často se {topic} mění?",
   "a2": "Každou hodinu v předpovědním cyklu, i když pod tím běží sezonní rytmus. Během dne nesou nejvíc suchá teplá odpoledne s lehkým vánkem; déšť vymyje vzduch během hodiny a dokáže město srazit o několik míst.",
-  "q3": "Odkud pocházejí data o pylu za {topic}?",
-  "a3": "Z evropského pylového modelu CAMS přes Open-Meteo, jediného zdroje v tomhle stacku, který pyl nese: MET Norway ho nemodeluje. Pylovou doménou CAMS je Evropa, takže žebříček dává smysl pro evropská města a jinde je řídký nebo prázdný."
+  "q3": "Odkud pocházejí data o pylu v žebříčku {topic}?",
+  "a3": "Z evropského pylového modelu CAMS přes Open-Meteo, jediného z použitých zdrojů, který pyl nese: MET Norway ho nemodeluje. Pylovou doménou CAMS je Evropa, takže žebříček dává smysl pro evropská města a jinde je řídký nebo prázdný."
  },
  "dust": {
   "q1": "Co měří žebříček {topic}?",
-  "a1": "Koncentraci pouštního prachu v µg/m³ – samotný modelovaný minerální prach, ne celkové PM10. Právě v tom je smysl téhle stránky: PM10 hází prach na jednu hromadu s částicemi z dopravy a spalování, takže město může mít špatné PM10 a téměř žádný prach, nebo ležet pod skutečným prachovým vlečkou, kterou obecný index znečištění sotva zaznamená jako neobvyklou.",
+  "a1": "Koncentraci pouštního prachu v µg/m³ – samotný modelovaný minerální prach, ne celkové PM10. Právě v tom je smysl téhle stránky: PM10 hází prach na jednu hromadu s částicemi z dopravy a spalování, takže město může mít špatné PM10 a téměř žádný prach, nebo ležet pod skutečnou prachovou vlečkou, kterou obecný index znečištění sotva zaznamená jako neobvyklou.",
   "q2": "Jak často se {topic} mění?",
   "a2": "Každou hodinu. Prachová epizoda je putující událost, ne místní stav: vlečka zvednutá z pouště dokáže přes noc přejít moře, na den dva postavit několik měst do čela žebříčku a do konce týdne být pryč.",
-  "q3": "Odkud pocházejí data o prachu za {topic}?",
+  "q3": "Odkud pocházejí data o prachu v žebříčku {topic}?",
   "a3": "Z pole prachu Copernicus CAMS přes API kvality ovzduší Open-Meteo – stejného modelu, který sleduje saharský prach nad Středozemím. Protože jde o model, a ne o měřicí síť, pokrývá i samotné zdrojové oblasti, kde je pozemních přístrojů málo."
  },
  "rain": {
@@ -60,31 +60,31 @@
   "a1": "Nejsilnější jednotlivou čtvrthodinu deště očekávanou zhruba v následujících třech hodinách, v milimetrech – vrcholovou přeháňku, ne úhrn za období. Odečítá se z 15minutové srážkové řady modelu, takže město s jedním prudkým desetiminutovým lijákem stojí nad tím, kde se celé odpoledne čeká vytrvalý slabý déšť.",
   "q2": "Jak často se {topic} mění?",
   "a2": "Každou hodinu, a je to nejrozkolísanější žebříček na webu. Konvektivní buňka nežije ani hodinu; nad městem, které teď vede, nemusí při dalším obnovení spadnout nic, zatímco do té doby suchá obec vystoupala na první místo.",
-  "q3": "Odkud pochází předpověď deště za {topic}?",
+  "q3": "Odkud pochází předpověď deště v žebříčku {topic}?",
   "a3": "Z 15minutových srážkových polí předpovědních modelů přes Open-Meteo. Takové rozlišení není k dispozici pro každý model ani každý region, takže žebříček je nejostřejší tam, kde oblast pokrývá vysokorozlišovací lokální model, a hrubší tam, kde dosáhne jen globální."
  },
  "snow": {
   "q1": "Co měří žebříček {topic}?",
-  "a1": "Čerstvý sníh v centimetrech nasčítaný za okno sedmi dnů – kolik nového sněhu napadlo, ne jak hluboká je pokrývka na zemi. Středisko se dvěma metry podkladu a klidným týdnem stojí pod obcí, která právě za noc dostala 20 cm, a pro otázku téhle stránky je to správná odpověď.",
+  "a1": "Čerstvý sníh v centimetrech nasčítaný za sedm dní – kolik nového sněhu napadlo, ne jak hluboká je pokrývka na zemi. Středisko se dvěma metry podkladu a klidným týdnem stojí pod obcí, která právě za noc dostala 20 cm, a pro otázku téhle stránky je to správná odpověď.",
   "q2": "Jak často se {topic} mění?",
-  "a2": "Každou hodinu v předpovědním cyklu, ale okno sedmi dnů ho činí pomalým: jediná bouře dokáže město držet v čele několik dní a seznam se pořádně převrátí až s příchodem dalšího systému.",
-  "q3": "Odkud pochází sněžení za {topic}?",
+  "a2": "Každou hodinu v předpovědním cyklu, ale protože sčítá sedm dní, mění se pomalu: jediná bouře dokáže město držet v čele několik dní a seznam se pořádně převrátí až s příchodem dalšího systému.",
+  "q3": "Odkud pocházejí data o sněžení v žebříčku {topic}?",
   "a3": "Z předpovědních modelů přes Open-Meteo, s MET Norway tam, kde pokrývá oblast – což na horách hraje roli, protože sněžení strmě závisí na nadmořské výšce a hrubá síť položí celé údolí do jedné kóty, kterou nemá."
  },
  "warmNight": {
   "q1": "Co měří žebříček {topic}?",
-  "a1": "Noční minimum ve °C, od nejteplejšího – práh, pod který město neklesne, místo maxima, jehož dosáhne. Tropická noc, konvenčně ta, která se drží nad 20 °C, je číslo rozhodující o tom, jestli lidé spí, a jediná míra vedra, kterou denní maximum nikdy neukáže.",
+  "a1": "Noční minimum ve °C, od nejteplejšího – práh, pod který město neklesne, místo maxima, jehož dosáhne. Tropická noc, podle obvyklé definice ta, která se drží nad 20 °C, je číslo rozhodující o tom, jestli lidé spí, a jediná míra vedra, kterou denní maximum nikdy neukáže.",
   "q2": "Jak často se {topic} mění?",
   "a2": "Obnovuje se každou hodinu s předpovědí, ale číslo v základu se týká jedné noci. Jeho žebříček se hýbe pomaleji než seznam denního vedra: hustě zastavěná centra a pobřeží drží teplo noc co noc, zatímco vnitrozemské obce spolehlivě vychladnou.",
-  "q3": "Odkud pochází minimální teplota za {topic}?",
+  "q3": "Odkud pochází minimální teplota v žebříčku {topic}?",
   "a3": "Z globálních modelů přes Open-Meteo, MET Norway jako záloha, na vlastních souřadnicích každého města. Pozor: je to modelovaná hodnota pro bod, ne odečet ze střechy v centru, takže nejostřejší efekty městského tepelného ostrova jsou podhodnocené."
  },
  "feels": {
   "q1": "Co měří žebříček {topic}?",
-  "a1": "Pocitovou teplotu ve °C – jak vzduch působí, když se započítá vlhkost, vítr a záření, ne co ukazuje teploměr ve stínu. Ve vlhkém vedru leží pocitová hodnota výrazně nad skutečnou teplotou, protože pot se špatně odpařuje, když je vzduch stejně blízko nasycení.",
+  "a1": "Pocitovou teplotu ve °C – jak vzduch působí, když se započítá vlhkost, vítr a záření, ne co ukazuje teploměr ve stínu. Ve vlhkém vedru leží pocitová hodnota výrazně nad skutečnou teplotou, protože pot se špatně odpařuje, když je vzduch už blízko nasycení.",
   "q2": "Jak často se {topic} mění?",
   "a2": "Každou hodinu. Od žebříčku čisté teploty se může rozejít během jediného odpoledne: když zesílí mořský vánek, pocitová hodnota klesne, zatímco naměřená teplota drží – pobřežní město tak v tomhle seznamu sjede, aniž by se ochladilo o jediný stupeň.",
-  "q3": "Odkud pochází pocitová teplota za {topic}?",
+  "q3": "Odkud pochází pocitová teplota v žebříčku {topic}?",
   "a3": "Počítají ji předpovědní modely z teploty, relativní vlhkosti, rychlosti větru a záření, a dodává ji Open-Meteo. Protože skládá čtyři pole do jednoho čísla, může být vysoká z docela jiných důvodů u dvou měst, která v žebříčku stojí vedle sebe."
  },
  "mugginess": {
@@ -92,63 +92,63 @@
   "a1": "Rosný bod ve °C, ne relativní vlhkost – a na tomhle rozdílu stránka stojí. Relativní vlhkost je poměr, který v noci roste už jen proto, že vzduch chladne; 90 % za rozbřesku může být naprosto příjemných. Rosný bod měří, kolik vody vzduch skutečně drží: nad zhruba 20 °C začne být dusno, ať teploměr říká cokoli.",
   "q2": "Jak často se {topic} mění?",
   "a2": "Každou hodinu. Rosný bod je během dne mnohem stálejší než relativní vlhkost, takže tenhle žebříček spíš plyne, než skáče: mění se, když se mění vzduchová hmota, typicky s frontou nebo mořským vánkem, a ne prostě proto, že zapadlo slunce.",
-  "q3": "Odkud pochází rosný bod za {topic}?",
-  "a3": "Odvozuje se tady z modelové teploty a relativní vlhkosti pro každé město, obvyklým Magnusovým vztahem, na datech z Open-Meteo s MET Norway jako zálohou. Počítá se tedy na vlastních souřadnicích každého města a nečte se z krajské mapy."
+  "q3": "Odkud pochází rosný bod v žebříčku {topic}?",
+  "a3": "Odvozuje se tady z modelové teploty a relativní vlhkosti pro každé město, obvyklým Magnusovým vztahem, na datech z Open-Meteo s MET Norway jako zálohou. Počítá se tedy na vlastních souřadnicích každého města a nečte se z regionální mapy."
  },
  "sea": {
   "q1": "Co měří žebříček {topic}?",
-  "a1": "Teplotu mořské hladiny ve °C ve vodě před každým pobřežním městem – teplotu ke koupání, od nejteplejší. Vnitrozemská města nenesou žádnou mořskou hodnotu a ze seznamu vypadnou úplně, takže tenhle žebříček je pobřežní linie, ne země.",
+  "a1": "Teplotu mořské hladiny ve °C ve vodě před každým pobřežním městem – teplotu ke koupání, od nejteplejší. Vnitrozemská města žádnou hodnotu teploty moře nemají a ze seznamu vypadnou úplně, takže tenhle žebříček je pobřežní linie, ne země.",
   "q2": "Jak často se {topic} mění?",
-  "a2": "Obnovuje se každou hodinu, ale hýbe se pomalu, protože voda má mnohem větší tepelnou kapacitu než vzduch. Teplota moře se za ročním obdobím opožďuje zhruba o měsíc – proto pozdní léto poráží vrchol léta pro koupání a proto se jediný horký týden tady sotva projeví.",
-  "q3": "Odkud pochází teplota moře za {topic}?",
+  "a2": "Obnovuje se každou hodinu, ale hýbe se pomalu, protože voda má mnohem větší tepelnou kapacitu než vzduch. Teplota moře se za ročním obdobím opožďuje zhruba o měsíc – proto je pozdní léto na koupání lepší než vrchol léta a proto se jediný horký týden tady sotva projeví.",
+  "q3": "Odkud pochází teplota moře v žebříčku {topic}?",
   "a3": "Z mořské předpovědní sítě přes Open-Meteo, odebraná ve vlastním bodě každého pobřežního města. Je to teplota otevřené povrchové vody u města, ne konkrétní uzavřené zátoky, která v klidný slunečný den bývá o několik stupňů teplejší."
  },
  "sun": {
   "q1": "Co měří žebříček {topic}?",
   "a1": "Hodiny jasného slunce očekávané dnes, od nejdelších. Počítá se čas s přímým sluncem, ne nepřítomnost oblaků, takže den s tenkou vysokou oblačností může dopadnout dobře, zatímco kratší pod nízkou souvislou pokrývkou skončí blízko nuly.",
   "q2": "Jak často se {topic} mění?",
-  "a2": "Obnovuje se každou hodinu, ale číslo je denní součet a v průběhu dne se ustálí, místo aby kolísalo. Přes rok žebříček určuje délka dne stejně jako oblačnost – uprostřed léta dokáže severní město přebít středomořské.",
-  "q3": "Odkud pochází doba slunečního svitu za {topic}?",
+  "a2": "Obnovuje se každou hodinu, ale číslo je denní součet a v průběhu dne se ustálí, místo aby kolísalo. V průběhu roku žebříček určuje délka dne stejně jako oblačnost – uprostřed léta dokáže severní město přebít středomořské.",
+  "q3": "Odkud pochází doba slunečního svitu v žebříčku {topic}?",
   "a3": "Z denního pole doby slunečního svitu v předpovědních modelech přes Open-Meteo, spočítaného na souřadnicích každého města. Je to modelovaná veličina odvozená ze záření a oblačnosti, ne odečet ze slunoměru."
  },
  "fire": {
   "q1": "Co měří žebříček {topic}?",
-  "a1": "Složené skóre nebezpečí požáru od 0–100 postavené na čtyřech složkách: denním maximu teploty, minimu relativní vlhkosti, maximu rychlosti větru a počtu dnů od posledního významnějšího deště. Žádná z nich sama požární sezonu neotevře, a právě proto se kombinují, místo aby se řadily zvlášť.",
+  "a1": "Složené skóre nebezpečí požáru 0–100 postavené na čtyřech složkách: denním maximu teploty, minimu relativní vlhkosti, maximu rychlosti větru a počtu dnů od posledního významnějšího deště. Žádná z nich sama požární sezonu neotevře, a právě proto se kombinují, místo aby se řadily zvlášť.",
   "q2": "Jak často se {topic} mění?",
-  "a2": "Každou hodinu v předpovědním cyklu, ale s pamětí: protože dny bez deště do skóre vstupují, krajina schnoucí týdny zůstane vysoko i v klidný den a jediný mokrý den skóre prudce stáhne dolů.",
-  "q3": "Odkud pocházejí vstupy za {topic}?",
+  "a2": "Každou hodinu v předpovědním cyklu, ale s pamětí: protože dny bez deště do skóre vstupují, u krajiny, která vysychá už týdny, zůstane skóre vysoké i v klidný den a jediný mokrý den skóre prudce stáhne dolů.",
+  "q3": "Odkud pocházejí vstupní data v žebříčku {topic}?",
   "a3": "Všechny čtyři přicházejí z předpovědních modelů přes Open-Meteo a do skóre se skládají tady, ne výš v řetězci. Pásma jsou pevná – 20 mírné, 40 vysoké, 60 velmi vysoké, 80 extrémní – takže hodnotu lze porovnat mezi dvěma zeměmi, což národní požární index neumožňuje."
  },
  "drought": {
   "q1": "Co měří žebříček {topic}?",
-  "a1": "Počet dnů od posledního významnějšího deště – nejméně jednoho milimetru – odpočítaný zpět od teď a seřazený od nejdelšího. Mrholení, které smočí chodník, počítadlo nevynuluje, protože ke kořenové zóně stejně nedosáhne.",
+  "a1": "Počet dnů od posledního významnějšího deště – nejméně jednoho milimetru – počítaný zpětně od současnosti a seřazený od nejdelšího. Mrholení, které smočí chodník, počítadlo nevynuluje, protože ke kořenové zóně stejně nedosáhne.",
   "q2": "Jak často se {topic} mění?",
   "a2": "Každou hodinu, i když žebříček sucha je povahou pomalý: město po něm stoupá den po dni a opustí ho během jediného odpoledne. Pořadí proto vydrží obvykle týdny a pak se naráz přeskládá, když konečně přejde fronta.",
-  "q3": "Odkud pochází srážková historie za {topic}?",
-  "a3": "Z nedávného srážkového průběhu v předpovědních modelech přes Open-Meteo, na vlastních souřadnicích každého města. Počítadlo běží přes ohraničené nedávné okno, ne přes celý rok, takže popisuje probíhající suché období, ne sezonní srážkový deficit."
+  "q3": "Odkud pochází srážková historie v žebříčku {topic}?",
+  "a3": "Z nedávného srážkového průběhu v předpovědních modelech přes Open-Meteo, na vlastních souřadnicích každého města. Počítá se jen za omezené nedávné období, ne za celý rok, takže popisuje probíhající suché období, ne sezonní srážkový deficit."
  },
  "windChill": {
   "q1": "Co měří žebříček {topic}?",
-  "a1": "Pocitovou teplotu ve °C, od nejchladnější – jak studený vzduch připadá odhalené kůži, když se započítá vítr. Pohybující se vzduch strhává tenkou teplou vrstvu, kterou si tělo udržuje, takže −5 °C při ostrém větru odebírají kůži teplo asi tak rychle jako −15 °C v bezvětří.",
+  "a1": "Pocitovou teplotu ve °C, od nejchladnější – jak chladně vzduch působí na odkrytou kůži, když se započítá vítr. Pohybující se vzduch strhává tenkou teplou vrstvu, kterou si tělo udržuje, takže −5 °C při ostrém větru odebírá kůži teplo asi tak rychle jako −15 °C v bezvětří.",
   "q2": "Jak často se {topic} mění?",
   "a2": "Každou hodinu, a hýbe se s větrem, ne s teplotou. Když chladná noc utichne, hodnoty tohohle žebříčku mohou stoupnout o deset stupňů, aniž by se teploměr vůbec pohnul – právě proto je žebříček čistého chladu samostatná stránka.",
-  "q3": "Odkud pochází hodnota ochlazování větrem za {topic}?",
-  "a3": "Je to pocitová teplota, kterou předpovědní modely počítají z teploty, větru a vlhkosti, dodávaná přes Open-Meteo s MET Norway jako zálohou. Citlivým vstupem je rychlost větru, silně závislá na terénu: vysokorozlišovací model tu tedy váží."
+  "q3": "Odkud pochází hodnota ochlazování větrem v žebříčku {topic}?",
+  "a3": "Je to pocitová teplota, kterou předpovědní modely počítají z teploty, větru a vlhkosti, dodávaná přes Open-Meteo s MET Norway jako zálohou. Citlivým vstupem je rychlost větru, silně závislá na terénu: na modelu s vysokým rozlišením tu tedy záleží."
  },
  "frost": {
   "q1": "Co měří žebříček {topic}?",
-  "a1": "Noční minimum ve °C, od nejchladnějšího – stejné pole, které žebříček tropických nocí řadí opačně. Pro mráz nerozhoduje denní průměr, ale jestli minimum přejde nulu, protože právě ten práh ničí květ a trhá potrubí.",
+  "a1": "Noční minimum ve °C, od nejchladnějšího – stejné pole, které žebříček tropických nocí řadí opačně. Pro mráz nerozhoduje denní průměr, ale jestli minimum klesne pod nulu, protože právě ten práh ničí květ a trhá potrubí.",
   "q2": "Jak často se {topic} mění?",
   "a2": "Obnovuje se každou hodinu, ale číslo popisuje nadcházející noc, takže rozumná chvíle na čtení je večer předtím. Jasné bezvětrné noci dávají nejostřejší mrazíky; vrstva oblačnosti nebo vánek dokáže město udržet o několik stupňů nad sousedy.",
-  "q3": "Odkud pochází minimální teplota za {topic}?",
+  "q3": "Odkud pochází minimální teplota v žebříčku {topic}?",
   "a3": "Z globálních modelů přes Open-Meteo, s MET Norway jako zálohou, na souřadnicích každého města. Přízemní mrazík může nastat, zatímco teplota vzduchu zůstane stupeň dva nad nulou: tenhle žebříček je tedy vodítko k minimům vzduchu, ne předpověď jinovatky na trávě."
  },
  "fog": {
   "q1": "Co měří žebříček {topic}?",
-  "a1": "Vodorovnou dohlednost v metrech, od nejnižší – jediný žebříček na webu, kde vyhrává malé číslo. Pod 1 000 m se konvenčně počítá jako mlha, pod 200 m jako hustá mlha a jako práh, od kterého potíže na silnici a na letišti začínají doopravdy.",
+  "a1": "Vodorovnou dohlednost v metrech, od nejnižší – jediný žebříček na webu, kde vyhrává malé číslo. Pod 1 000 m se podle definice počítá jako mlha, pod 200 m jako hustá mlha a jako práh, od kterého potíže na silnici a na letišti začínají doopravdy.",
   "q2": "Jak často se {topic} mění?",
-  "a2": "Každou hodinu, a mlha je v tom neobvykle prudká: říční údolí dokáže přejít z jasna na 100 m během hodiny po západu slunce a stejně rychle se v půli dopoledne zvednout. Žebříček přečtený v 08:00 a ten v 11:00 nemusí mít téměř jediné společné město.",
-  "q3": "Odkud pochází dohlednost za {topic}?",
+  "a2": "Každou hodinu, a mlha je v tom neobvykle prudká: říční údolí dokáže přejít z jasna na 100 m během hodiny po západu slunce a stejně rychle se v půli dopoledne vyjasnit. Žebříček přečtený v 08:00 a ten v 11:00 nemusí mít téměř jediné společné město.",
+  "q3": "Odkud pochází dohlednost v žebříčku {topic}?",
   "a3": "Z pole dohlednosti v předpovědních modelech přes Open-Meteo, na vlastních souřadnicích každého města. Mlha je silně místní – dno údolí může být na 50 m, zatímco svah nad ním je čistý – takže modelovaná hodnota ze sítě je vodítko pro okolí, ne odečet na letišti."
  }
 }

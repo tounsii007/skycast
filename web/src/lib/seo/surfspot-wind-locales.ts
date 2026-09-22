@@ -275,8 +275,8 @@ export const SURFSPOT_WIND_LOCALES: Partial<Record<PageLang, Record<string, stri
     "surfspot.wind.band.onshore": "Onshore",
     "surfspot.wind.note.offshore": "Vítr fouká od břehu proti vlnám a drží stěnu vlny vzpřímenou a čistou – nejlepší vítr, jaký může spot dostat.",
     "surfspot.wind.note.cross": "Boční vítr fouká podél pláže, ne do vln ani proti nim – stěnu vlny ani neuhladí, ani nerozbije.",
-    "surfspot.wind.note.onshore": "Vítr fouká od moře spolu s vlnami přímo do stěny – čekej rozbité, drolivé vlny pokažené větrem.",
-    "surfspot.wind.none": "Právě teď nejsou k dispozici data o větru nebo je moře příliš klidné na určení směru vln – mrkni sem znovu blíž ke své session.",
+    "surfspot.wind.note.onshore": "Vítr fouká od moře spolu s vlnami přímo do stěny – počítejte s rozbitými, drolivými vlnami pokaženými větrem.",
+    "surfspot.wind.none": "Právě teď nejsou k dispozici data o větru nebo je moře příliš klidné na určení směru vln – podívejte se sem znovu krátce předtím, než vyrazíte na vodu.",
   },
   sk: {
     "surfspot.wind.heading": "Vietor a vlny",

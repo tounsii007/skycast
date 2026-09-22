@@ -98,7 +98,7 @@ export const SURFSPOT_SST_LOCALES: Partial<Record<PageLang, Record<string, strin
     "surfspot.sst.heading": "Teplota vody po měsících",
     "surfspot.sst.warmest": "Nejtepleji",
     "surfspot.sst.coldest": "Nejchladněji",
-    "surfspot.sst.note": "Průměrná teplota mořské hladiny v průběhu roku (tříletá klimatologie) – váš průvodce neoprenem podle ročního období.",
+    "surfspot.sst.note": "Průměrná teplota mořské hladiny v průběhu roku (tříletá klimatologie) – vodítko pro výběr neoprenu podle ročního období.",
   },
   sk: {
     "surfspot.sst.heading": "Teplota vody podľa mesiacov",

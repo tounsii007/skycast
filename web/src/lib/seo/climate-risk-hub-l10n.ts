@@ -116,7 +116,7 @@ export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
       },
       {
         "label": "Agua y sequía",
-        "text": "Precipitación anual, la racha seca más larga, días de lluvia intensa y humedad del suelo superficial — el vaivén entre demasiada poca y demasiada agua."
+        "text": "Precipitación anual, la racha seca más larga, días de lluvia intensa y humedad del suelo superficial — el vaivén entre la escasez y el exceso de agua."
       },
       {
         "label": "Heladas y periodo vegetativo",
@@ -667,11 +667,11 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
     },
     {
       "q": "¿Es esto un pronóstico?",
-      "a": "No. Es una proyección climática, no un pronóstico meteorológico. Muestra un escenario plausible de mediados de siglo a partir de un modelo climático físico; interprete la dirección y la intensidad relativa de cada cambio como la señal, no la cifra exacta de un año concreto."
+      "a": "No. Es una proyección climática, no un pronóstico meteorológico. Muestra un escenario plausible de mediados de siglo a partir de un modelo climático físico; interpreta la dirección y la intensidad relativa de cada cambio como la señal, no la cifra exacta de un año concreto."
     },
     {
       "q": "¿De dónde proceden los datos?",
-      "a": "De la API climática CMIP6 con reducción de escala de Open-Meteo — modelos climáticos regionales de alta resolución (~20 km) que abarcan de 1950 a 2050. Los indicadores siguen las definiciones estándar de días umbral del ETCCDI y de grados-día de la WMO."
+      "a": "De la API climática CMIP6 con reducción de escala de Open-Meteo — modelos climáticos regionales de alta resolución (~20 km) que abarcan de 1950 a 2050. Los indicadores siguen las definiciones estándar de días umbral del ETCCDI y de grados-día de la OMM."
     },
     {
       "q": "¿Para quién resulta útil?",
@@ -897,10 +897,10 @@ export const CR_HUB_FAQ: Record<string, ViewFaqItem[]> = {
   "nb": [
     {
       "q": "Hva viser klimarisikoprofilen?",
-      "a": "Den sammenligner to 30-årige klimavinduer for et sted – en referanseperiode 1991–2020 og en framskrivning 2021–2050 – og vurderer hvordan sentrale indikatorer (varme, tropenetter, tørke, kraftig nedbør, frost, kjøle- og oppvarmingsbehov, vekstsesong og jordfuktighet) ventes å endre seg fram mot midten av århundret."
+      "a": "Den sammenligner to 30-årige klimaperioder for et sted – en referanseperiode 1991–2020 og en framskrivning 2021–2050 – og vurderer hvordan sentrale indikatorer (varme, tropenetter, tørke, kraftig nedbør, frost, kjøle- og oppvarmingsbehov, vekstsesong og jordfuktighet) ventes å endre seg fram mot midten av århundret."
     },
     {
-      "q": "Er dette en værvarsel?",
+      "q": "Er dette et værvarsel?",
       "a": "Nei. Det er en klimaframskrivning, ikke et værvarsel. Den viser et plausibelt scenario for midten av århundret fra en fysisk klimamodell; les retningen og den relative styrken i hver endring som signalet, ikke det eksakte tallet for et gitt år."
     },
     {

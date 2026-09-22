@@ -120,10 +120,10 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
   cs: {
     hubMetaTitle: "Letiště – kategorie letu, dohlednost, vítr",
     hubMetaDesc:
-      "Živé počasí na letištích po celém světě: kategorie letu (VFR/MVFR/IFR/LIFR), základna oblačnosti, dohlednost a vítr – letiště podle zemí.",
+      "Aktuální počasí na letištích po celém světě: kategorie letu (VFR/MVFR/IFR/LIFR), základna oblačnosti, dohlednost a vítr – letiště podle zemí.",
     countryMetaTitle: "Letiště v zemi {country} – kategorie letu",
     countryMetaDesc:
-      "Živé počasí na všech letištích v zemi {country}: kategorie letu (VFR/MVFR/IFR/LIFR), základna oblačnosti, dohlednost a vítr.",
+      "Aktuální počasí na všech letištích v zemi {country}: kategorie letu (VFR/MVFR/IFR/LIFR), základna oblačnosti, dohlednost a vítr.",
   },
   sk: {
     hubMetaTitle: "Letiská – kategória letu, dohľadnosť, vietor",

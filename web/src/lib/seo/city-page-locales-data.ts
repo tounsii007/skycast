@@ -61,7 +61,7 @@ export const CLIMATE_INTRO_DATA: Partial<Record<PageLang, ClimateIntroDict>> = {
   es: {
     climate: { tropical: "un clima tropical", subtropical: "un clima subtropical cálido", temperate: "un clima templado", cold: "un clima frío y continental", polar: "un clima polar" },
     summer: { tropical: "muy calurosos, húmedos y a menudo lluviosos", subtropical: "muy calurosos y con frecuencia secos", temperate: "cálidos", cold: "cortos y suaves", polar: "breves y frescos" },
-    winter: { tropical: "cálidos y algo más secos", subtropical: "suaves", temperate: "frescos a fríos", cold: "largos y fríos", polar: "largos, oscuros y gélidos" },
+    winter: { tropical: "cálidos y algo más secos", subtropical: "suaves", temperate: "entre frescos y fríos", cold: "largos y fríos", polar: "largos, oscuros y gélidos" },
     monthsSummerN: "de junio a agosto", monthsWinterN: "de diciembre a febrero",
     openings: ["{name} tiene {climate}", "{Climate} define el tiempo en {name}, {country}", "{Climate} marca las estaciones en {name}", "En {name}, {country}, encontrarás {climate}"],
     seasons: "los veranos ({summerMonths}) son {summer}, mientras que los inviernos ({winterMonths}) son {winter}",
@@ -193,7 +193,7 @@ export const CLIMATE_INTRO_DATA: Partial<Record<PageLang, ClimateIntroDict>> = {
     openings: ["{name} har {climate}", "{Climate} preger været i {name}, {country}", "{Climate} former årstidene i {name}", "I {name}, {country}, finner du {climate}"],
     seasons: "somrene ({summerMonths}) er {summer}, mens vintrene ({winterMonths}) er {winter}",
     closing: "Værvarselet nedenfor viser hvordan dagens aktuelle forhold i {name} står seg mot dette sesonggjennomsnittet, time for time og gjennom de neste 16 dagene.",
-    seasonsAlt: ["om sommeren ({summerMonths}) er det {summer}, om vinteren ({winterMonths}) {winter}", "sommermånedene ({summerMonths}) er {summer}, vintermånedene ({winterMonths}) {winter}"],
+    seasonsAlt: ["vintrene ({winterMonths}) er {winter}, mens somrene ({summerMonths}) er {summer}", "sommermånedene ({summerMonths}) er {summer}, vintermånedene ({winterMonths}) {winter}"],
     closingAlt: ["Varselet nedenfor setter dagens vær i {name} opp mot dette typiske mønsteret – time for time og de neste 16 dagene.", "Hvordan forholdene i {name} står seg mot normalen, ser du i time- og 16-dagersvarselet nedenfor."],
     geography: ["Varslingspunktet ligger ved {coord}.", "Værdataene for {name} er sentrert rundt {coord}; denne breddegraden forklarer når årstidene kommer og hvor sterke de er."],
     hemisphere: ["Ved rundt {coord} følger {name} årssyklusen på den nordlige halvkule.", "Ved rundt {coord} følger {name} årssyklusen på den sørlige halvkule."],

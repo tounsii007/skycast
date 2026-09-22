@@ -514,7 +514,7 @@
   "fire-weather-chile": {
     "title": "Riesgo de incendio en Chile — Ranking en directo",
     "label": "Chile",
-    "metaTitle": "Riesgo de incendio en Chile — dónde el peligro es mayor en directo",
+    "metaTitle": "Riesgo de incendio en Chile — dónde el peligro es mayor ahora",
     "metaDesc": "Clasificación del riesgo de incendio en directo para Chile: dónde el tiempo favorece los incendios ahora, del valle central al sur forestal, actualizada cada hora.",
     "leadCity": "El mayor riesgo de incendio de Chile está ahora mismo en {city}, con un índice de {value}. Cuando el puelche baja seco desde la cordillera al valle central y a las plantaciones de pino y eucalipto del Biobío y La Araucanía, esta clasificación en directo muestra los {count} lugares más peligrosos, actualizada cada hora.",
     "leadEmpty": "¿Dónde es mayor el riesgo de incendio en Chile ahora — en el valle central o en el sur forestal? En cuanto llegan los datos, esta clasificación en directo ordena Santiago, Valparaíso, Concepción, Temuco y más por índice de riesgo de incendio."
@@ -587,9 +587,9 @@
     "title": "Niebla en Perú — Ranking de visibilidad en directo",
     "label": "Perú",
     "metaTitle": "Niebla en Perú — la visibilidad más baja ahora",
-    "metaDesc": "Dónde está Perú tomado por la niebla ahora mismo: ranking de visibilidad en directo de Lima al desierto del norte, rehecho cada hora.",
+    "metaDesc": "Dónde está Perú tomado por la niebla ahora mismo: ranking de visibilidad en directo de Lima al desierto del norte, actualizado cada hora.",
     "leadCity": "La visibilidad ha caído a {valueKm} km en {city}, la más baja de todo el Perú en este momento. De mayo a noviembre la fría corriente de Humboldt mantiene una tapa de estratos sobre la costa: es la garúa que vuelve gris a Lima durante meses y riega las lomas sin llegar a llover. Aquí se clasifican los {count} lugares más cerrados, rehechos cada hora.",
-    "leadEmpty": "¿La garúa está hoy sobre Lima o ha subido hacia Trujillo y Chiclayo? En cuanto se reciban las medidas de visibilidad, esta clasificación ordenará Lima, Callao, Trujillo, Chimbote e Ica empezando por la más cerrada."
+    "leadEmpty": "¿La garúa está hoy sobre Lima o ha subido hacia Trujillo y Chiclayo? En cuanto se reciban las medidas de visibilidad, esta clasificación ordenará Lima, Callao, Trujillo, Chimbote e Ica empezando por la de menor visibilidad."
   },
   "fog-uae": {
     "title": "Niebla en los Emiratos Árabes Unidos — Ranking de visibilidad en directo",

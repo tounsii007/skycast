@@ -217,7 +217,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Previsión de nevadas",
-            "text": "Una previsión de nevadas y temperatura a 7 días para ver de un vistazo la nieve entrante y las olas de frío."
+            "text": "Una previsión de nevadas y temperatura a 7 días para ver de un vistazo las próximas nevadas y las olas de frío."
           }
         ]
       },
@@ -238,7 +238,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "nowcast": {
       "intro": {
-        "lead": "Un nowcast de lluvia responde a una pregunta muy práctica: ¿necesito paraguas en la próxima hora o dos? Esta vista lee la serie de precipitación de 15 minutos de Open-Meteo para decirte si está lloviendo ahora mismo, aproximadamente cuándo se espera que la lluvia empiece o pare, cómo de intensa se vuelve y la probabilidad de lluvia hora a hora a continuación. En todo el mundo, y recurre a la previsión horaria allí donde no se publican los datos de grano fino. Tres cosas que comprobar:",
+        "lead": "Un nowcast de lluvia responde a una pregunta muy práctica: ¿necesito paraguas en las próximas una o dos horas? Esta vista lee la serie de precipitación de 15 minutos de Open-Meteo para decirte si está lloviendo ahora mismo, aproximadamente cuándo se espera que la lluvia empiece o pare, cómo de intensa se vuelve y la probabilidad de lluvia hora a hora a continuación. Funciona en todo el mundo y recurre a la previsión horaria allí donde no se publican los datos más detallados. Tres cosas que comprobar:",
         "groups": [
           {
             "label": "¿Está lloviendo ahora?",
@@ -257,15 +257,15 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       "faq": [
         {
           "q": "¿Lloverá en la próxima hora?",
-          "a": "Para eso sirve justamente un nowcast. La ficha de estado te dice si llueve ahora mismo y, si está seco, la línea de tiempo estima cuántos minutos faltan para que se espere el inicio de la lluvia. Más allá de dos horas, usa las barras horarias de probabilidad de lluvia."
+          "a": "Para eso sirve justamente un nowcast. La ficha de estado te dice si llueve ahora mismo y, si está seco, la línea de tiempo estima cuántos minutos faltan, previsiblemente, para que empiece a llover. Más allá de dos horas, usa las barras horarias de probabilidad de lluvia."
         },
         {
           "q": "¿Qué fiabilidad tiene la cronología?",
-          "a": "La cronología a corto plazo suele acertar dentro de 10–20 minutos, pero puede desplazarse, sobre todo con chubascos convectivos y tormentas que se forman y disipan con rapidez. Toma las horas de inicio y fin como una estimación aproximada y vuelve a comprobarlas al acercarse el momento."
+          "a": "Los horarios previstos a corto plazo suelen acertar con un margen de 10–20 minutos, pero pueden desplazarse, sobre todo con chubascos convectivos y tormentas que se forman y disipan con rapidez. Toma las horas de inicio y fin como una estimación aproximada y vuelve a comprobarlas al acercarse el momento."
         },
         {
           "q": "¿Por qué a veces muestra una vista horaria en lugar de pasos de 15 minutos?",
-          "a": "La serie de precipitación de 15 minutos no se publica para todos los modelos o regiones. Donde falta, la vista pasa con elegancia a la previsión horaria de precipitación para que sigas teniendo un nowcast útil."
+          "a": "La serie de precipitación de 15 minutos no se publica para todos los modelos o regiones. Donde falta, la vista recurre automáticamente a la previsión horaria de precipitación para que sigas teniendo un nowcast útil."
         }
       ]
     },
@@ -275,7 +275,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         "groups": [
           {
             "label": "Techo térmico y fuerza",
-            "text": "La altura de la capa límite es el techo al que suben las térmicas; combinada con la inestabilidad, ofrece una lectura rápida de débil a fuerte sobre cómo de alto y vigoroso será el ascenso hoy."
+            "text": "La altura de la capa límite es el techo al que suben las térmicas; combinada con la inestabilidad, ofrece una valoración rápida, de débil a fuerte, de la altura y el vigor que tendrá hoy el ascenso."
           },
           {
             "label": "Mejor ventana",
@@ -283,7 +283,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Viento en altura",
-            "text": "Viento en superficie y en los niveles de 925 y 850 hPa, para que juzgues la deriva y si el día es trabajable o está demasiado ventoso en altura."
+            "text": "Viento en superficie y en los niveles de 925 y 850 hPa, para que juzgues la deriva y si el día es volable o está demasiado ventoso en altura."
           }
         ]
       },
@@ -312,7 +312,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Nivel hora a hora",
-            "text": "Un nivel de estrés por calor codificado por colores para cada hora del día, para que veas cuándo pasa de moderado a alto o extremo y planifiques la actividad en torno a las ventanas más frescas."
+            "text": "Un nivel de estrés por calor codificado por colores para cada hora del día, para que veas cuándo pasa de moderado a alto o extremo y planifiques la actividad en torno a las horas más frescas."
           },
           {
             "label": "Previsión y consejos",
@@ -388,7 +388,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       },
       "faq": [
         {
-          "q": "¿Qué hace buena la lectura de una previsión de surf?",
+          "q": "¿Qué datos de la previsión indican buen surf?",
           "a": "Busca una altura de ola decente combinada con un periodo largo. Un mar de fondo de 1,5 m a 14 segundos es surf limpio y potente; la misma altura a 5 segundos es mar de viento corto y desordenado. El desglose de mar de fondo frente a mar de viento muestra qué parte del mar es mar de fondo organizado."
         },
         {
@@ -2005,7 +2005,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
   "cs": {
     "mountain": {
       "intro": {
-        "lead": "Horské počasí je vlastně o nadmořské výšce: v údolí může být mírno, zatímco na vrcholu zuří vánice. Tento pohled čte výšku nulové izotermy (izoterma 0 °C), modelovanou sněhovou čáru a teplotu a vítr v jednotlivých výškových pásmech nad daným místem – výška každého pásma je převzata z geopotenciální výšky modelu, takže jde o skutečnou hladinu, nikoli o pevný odhad teplotního gradientu. Vše z Open-Meteo, po celém světě. Tři věci, které je dobré zkontrolovat:",
+        "lead": "Horské počasí je vlastně o nadmořské výšce: v údolí může být mírno, zatímco na vrcholu zuří vánice. Tento pohled ukazuje výšku nulové izotermy (izoterma 0 °C), modelovanou sněhovou čáru a teplotu a vítr v jednotlivých výškových pásmech nad daným místem – výška každého pásma je převzata z geopotenciální výšky modelu, takže jde o skutečnou hladinu, nikoli o pevný odhad teplotního gradientu. Vše z Open-Meteo, po celém světě. Tři věci, které je dobré zkontrolovat:",
         "groups": [
           {
             "label": "Nulová izoterma a sněhová čára",
@@ -2038,7 +2038,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "nowcast": {
       "intro": {
-        "lead": "Nowcast srážek odpovídá na jednu velmi praktickou otázku: budu v příští hodině či dvou potřebovat deštník? Tento pohled čte 15minutovou řadu srážek Open-Meteo, aby vám řekl, zda právě teď prší, zhruba kdy se očekává začátek nebo konec deště, jak silný bude a jaká je poté hodinová pravděpodobnost deště. Po celém světě, a tam, kde se jemná data nezveřejňují, se vrací k hodinové předpovědi. Tři věci, které je dobré zkontrolovat:",
+        "lead": "Nowcast srážek odpovídá na jednu velmi praktickou otázku: budu v příští hodině či dvou potřebovat deštník? Tento pohled vychází z 15minutové řady srážek Open-Meteo a řekne vám, zda právě teď prší, zhruba kdy se očekává začátek nebo konec deště, jak silný bude a jaká je poté hodinová pravděpodobnost deště. Po celém světě, a tam, kde se jemná data nezveřejňují, se vrací k hodinové předpovědi. Tři věci, které je dobré zkontrolovat:",
         "groups": [
           {
             "label": "Prší právě teď?",
@@ -2061,21 +2061,21 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         },
         {
           "q": "Jak přesné je načasování?",
-          "a": "Krátkodobé načasování je obvykle dobré na 10–20 minut, ale může se posunout, zejména u konvektivních přeháněk a bouřek, které rychle vznikají a zanikají. Časy začátku a konce berte jako nejlepší odhad a s blížícím se okamžikem je znovu ověřte."
+          "a": "Krátkodobé načasování je obvykle přesné s tolerancí 10–20 minut, ale může se posunout, zejména u konvektivních přeháněk a bouřek, které rychle vznikají a zanikají. Časy začátku a konce berte jako nejlepší odhad a s blížícím se okamžikem je znovu ověřte."
         },
         {
           "q": "Proč se někdy místo 15minutových kroků zobrazuje hodinový pohled?",
-          "a": "15minutová řada srážek se nezveřejňuje pro každý model nebo region. Tam, kde chybí, se pohled elegantně vrací k hodinové předpovědi srážek, takže stále dostanete použitelný nowcast."
+          "a": "15minutová řada srážek se nezveřejňuje pro každý model nebo region. Tam, kde chybí, pohled automaticky přejde na hodinovou předpověď srážek, takže stále dostanete použitelný nowcast."
         }
       ]
     },
     "soaring": {
       "intro": {
-        "lead": "Plachtění je celé o vzduchu, který stoupá. Tento pohled čte výšku konvektivní mezní vrstvy – jak vysoko může termika vynést kluzák nebo padákový kluzák, než stoupání ustane – spolu s tím, jak nestabilní je vzduch (CAPE a lifted index), základnou kupovité oblačnosti, která uzavírá užitečné pásmo, a větrem na hladinách, na kterých skutečně létáte. Vše se počítá živě z Open-Meteo, po celém světě. Tři věci, které je dobré zkontrolovat:",
+        "lead": "Při plachtění jde především o stoupající vzduch. Tento pohled ukazuje výšku konvektivní mezní vrstvy – jak vysoko může termika vynést kluzák nebo padákový kluzák, než stoupání ustane – spolu s tím, jak nestabilní je vzduch (CAPE a lifted index), základnou kupovité oblačnosti, která uzavírá užitečné pásmo, a větrem na hladinách, na kterých skutečně létáte. Vše se počítá živě z Open-Meteo, po celém světě. Tři věci, které je dobré zkontrolovat:",
         "groups": [
           {
             "label": "Strop a síla termiky",
-            "text": "Výška mezní vrstvy je strop, do kterého termika vystoupá; ve spojení s instabilitou dává rychlý odhad slabé až silné termiky o tom, jak vysoko a jak rázné bude dnes stoupání."
+            "text": "Výška mezní vrstvy je strop, do kterého termika vystoupá; ve spojení s instabilitou dává rychlý odhad (od slabé po silnou termiku), jak vysoko a jak rázně se dnes bude stoupat."
           },
           {
             "label": "Nejlepší okno",
@@ -2083,7 +2083,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Vítr ve výšce",
-            "text": "Vítr u země a na hladinách 925 a 850 hPa, abyste mohli posoudit snos a zda je den letuschopný, nebo ve výšce rozfoukaný."
+            "text": "Vítr u země a na hladinách 925 a 850 hPa, abyste mohli posoudit snos a zda je den vhodný k létání, nebo ve výšce rozfoukaný."
           }
         ]
       },
@@ -2104,15 +2104,15 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "heatstress": {
       "intro": {
-        "lead": "Horko je nebezpečné méně kvůli číslu na teploměru než kvůli tomu, co dělá s tělem – a to závisí na vlhkosti. Tento pohled čte pocitovou teplotu a teplotu vlhkého teploměru, tedy hodnotu, která rozhoduje, jak dobře vás ještě dokáže pocení ochladit, a spojuje je do úrovně tepelné zátěže blízké WBGT od žádné po extrémní. Vše z Open-Meteo, po celém světě. Tři věci, které je dobré zkontrolovat:",
+        "lead": "Horko je nebezpečné méně kvůli číslu na teploměru než kvůli tomu, co dělá s tělem – a to závisí na vlhkosti. Tento pohled ukazuje pocitovou teplotu a teplotu vlhkého teploměru, tedy hodnotu, která rozhoduje, jak dobře vás ještě dokáže pocení ochladit, a spojuje je do úrovně tepelné zátěže blízké WBGT od žádné po extrémní. Vše z Open-Meteo, po celém světě. Tři věci, které je dobré zkontrolovat:",
         "groups": [
           {
-            "label": "Pocitově vs. vlhký teploměr",
+            "label": "Pocitová teplota vs. vlhký teploměr",
             "text": "Pocitová teplota zahrnuje vlhkost, vítr a slunce; teplota vlhkého teploměru je tvrdá fyziologická hranice – bod, za nímž už pocení nedokáže tělo ochladit. Společně říkají, jak horko skutečně působí a jak je rizikové."
           },
           {
             "label": "Úroveň hodinu po hodině",
-            "text": "Barevně kódovaná úroveň tepelné zátěže pro každou hodinu dne, takže vidíte, kdy překročí z mírné do vysoké nebo extrémní, a můžete načasovat aktivitu kolem chladnějších oken."
+            "text": "Barevně kódovaná úroveň tepelné zátěže pro každou hodinu dne, takže vidíte, kdy přejde z mírné do vysoké nebo extrémní, a můžete naplánovat aktivitu na chladnější část dne."
           },
           {
             "label": "Výhled a doporučení",
@@ -2123,7 +2123,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       "faq": [
         {
           "q": "Jaký je rozdíl mezi pocitovou teplotou a teplotou vlhkého teploměru?",
-          "a": "Pocitová teplota je to, jak horko se zdá po zahrnutí vlhkosti, větru a slunce – údaj o komfortu. Teplota vlhkého teploměru je fyzikální hranice: nejnižší teplota, které tělo může dosáhnout pocením při aktuální vlhkosti. Vysoká vlhkost žene vlhký teploměr nahoru a ochromuje ochlazování pocením, proto právě ona, nikoli teplota vzduchu, řídí skutečné nebezpečí horka."
+          "a": "Pocitová teplota je to, jak horko se zdá po zahrnutí vlhkosti, větru a slunce – údaj o komfortu. Teplota vlhkého teploměru je fyzikální hranice: nejnižší teplota, které tělo může dosáhnout pocením při aktuální vlhkosti. Vysoká vlhkost zvyšuje teplotu vlhkého teploměru a ochromuje ochlazování pocením, proto právě ona, nikoli teplota vzduchu, řídí skutečné nebezpečí horka."
         },
         {
           "q": "Co znamená úroveň tepelné zátěže?",
@@ -2137,7 +2137,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "farming": {
       "intro": {
-        "lead": "Zemědělské počasí je o kořenové zóně, nejen o obloze: jak teplá a jak mokrá je půda a zda déšť stačí tomu, co plodina transpiruje. Tento pohled čte teplotu a vlhkost půdy v několika hloubkách, referenční evapotranspiraci (ET0, vodní poptávku plodin) a srážky a poté vypočítá sedmidenní vodní bilanci – vše z Open-Meteo, po celém světě. Tři věci, které je dobré zkontrolovat:",
+        "lead": "Zemědělské počasí je o kořenové zóně, nejen o obloze: jak teplá a jak mokrá je půda a zda déšť stačí tomu, co plodina transpiruje. Tento pohled ukazuje teplotu a vlhkost půdy v několika hloubkách, referenční evapotranspiraci (ET0, potřebu vody plodin) a srážky a poté vypočítá sedmidenní vodní bilanci – vše z Open-Meteo, po celém světě. Tři věci, které je dobré zkontrolovat:",
         "groups": [
           {
             "label": "Půdní profil",
@@ -2145,11 +2145,11 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Vodní bilance",
-            "text": "Referenční ET0 versus srážky za příštích 7 dní – bilance déšť minus poptávka, která rozhoduje, zda půda vysychá a je nutná závlaha, nebo zda pole zůstávají mokrá."
+            "text": "Referenční ET0 versus srážky za příštích 7 dní – bilance déšť minus potřeba vody, která rozhoduje, zda půda vysychá a je nutná závlaha, nebo zda pole zůstávají mokrá."
           },
           {
             "label": "Postřik a mráz",
-            "text": "Hrubé okno pro postřik a polní práce z větru a deště, plus hlídka mrazu pro nadcházející noci, takže snos, splach a poškození chladem jsou vidět na první pohled."
+            "text": "Orientační podmínky pro postřik a polní práce podle větru a deště, plus upozornění na mráz v nadcházejících nocích, takže snos, splach a poškození chladem jsou vidět na první pohled."
           }
         ]
       },
@@ -2160,7 +2160,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         },
         {
           "q": "Jak se počítá vodní bilance?",
-          "a": "Jsou to celkové srážky minus referenční evapotranspirace (ET0 FAO) sečtené za sedmidenní výhled. ET0 je vodní poptávka plodin z předpovědního modelu; když déšť zaostává za ní, je bilance záporná a půda vysychá, když ji déšť překročí, je bilance kladná a pole se doplňují."
+          "a": "Jsou to celkové srážky minus referenční evapotranspirace (ET0 FAO) sečtené za sedmidenní výhled. ET0 je potřeba vody plodin z předpovědního modelu; když déšť zaostává za ní, je bilance záporná a půda vysychá, když ji déšť překročí, je bilance kladná a pole se doplňují."
         },
         {
           "q": "Nahrazuje to obchůzku vlastních polí?",
@@ -2170,7 +2170,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "surf": {
       "intro": {
-        "lead": "Předpověď surfu čte mořský model pro pobřeží a odděluje části moře, na kterých surfaři záleží: čisté dlouhoperiodické vlnění, které tvoří ježditelné vlny, místní vlnku větrné vlny sedící na jeho vrcholu a teplotu vody, která rozhoduje o vašem neoprenu. Každý údaj je živě z mořského modelu Open-Meteo, po celém světě podél pobřeží. Tři věci, které je dobré zkontrolovat:",
+        "lead": "Předpověď surfu vychází z mořského modelu pro pobřeží a odděluje části moře, na kterých surfařům záleží: čisté dlouhoperiodické vlnění, které tvoří surfovatelné vlny, místní vlnku větrné vlny, která se přes něj vrství, a teplotu vody, která rozhoduje o vašem neoprenu. Každý údaj je živě z mořského modelu Open-Meteo, po celém světě podél pobřeží. Tři věci, které je dobré zkontrolovat:",
         "groups": [
           {
             "label": "Vlny a kvalita",
@@ -2188,12 +2188,12 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       },
       "faq": [
         {
-          "q": "Co dělá dobré čtení předpovědi surfu?",
-          "a": "Hledejte slušnou výšku vln ve spojení s dlouhou periodou. Vlnění 1,5 m při 14 sekundách je čistý, silný surf; stejná výška při 5 sekundách je krátká, nepořádná větrná vlna. Rozdělení dlouhé vlnění versus větrná vlna ukazuje, jak velká část moře je organizované mrtvé vlnění."
+          "q": "Podle čeho v předpovědi poznat dobrý surf?",
+          "a": "Hledejte slušnou výšku vln ve spojení s dlouhou periodou. Vlnění 1,5 m při 14 sekundách je čistý, silný surf; stejná výška při 5 sekundách je krátká, neuspořádaná větrná vlna. Rozdělení na dlouhé vlnění a větrnou vlnu ukazuje, jak velkou část moře tvoří organizované mrtvé vlnění."
         },
         {
           "q": "Jaký je rozdíl mezi dlouhým vlněním a větrnou vlnou?",
-          "a": "Dlouhé vlnění je dlouhoperiodická energie, která doputovala od vzdálených bouří a přichází jako čisté, uspořádané vlny – dobrý surf. Větrná vlna je krátkoperiodická vlnka zvednutá místním větrem na jeho vrcholu. Vyšší podíl dlouhého vlnění znamená čistší, lépe surfovatelné vlny."
+          "a": "Dlouhé vlnění je dlouhoperiodická energie, která doputovala od vzdálených bouří a přichází jako čisté, uspořádané vlny – dobrý surf. Větrná vlna je krátkoperiodická vlnka zvedaná místním větrem na povrchu dlouhého vlnění. Vyšší podíl dlouhého vlnění znamená čistší, lépe surfovatelné vlny."
         },
         {
           "q": "Odkud pocházejí data o surfu?",
@@ -3205,7 +3205,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
   "nb": {
     "mountain": {
       "intro": {
-        "lead": "Fjellvær handler egentlig om høyde: en dal kan være mild mens toppen ligger i snøstorm. Denne visningen leser frysenivåets høyde (0 °C-isotermen), en modellert snøgrense, og temperatur og vind i hvert høydebelte over stedet – hvert beltes høyde hentet fra modellens geopotensielle høyde, så det er det reelle nivået framfor et fast gjett på temperaturgradient. Alt fra Open-Meteo, over hele verden. Tre ting å sjekke:",
+        "lead": "Fjellvær handler egentlig om høyde: en dal kan være mild mens toppen ligger i snøstorm. Denne visningen leser frysenivåets høyde (0 °C-isotermen), en modellert snøgrense, og temperatur og vind i hvert høydebelte over stedet – hvert beltes høyde hentet fra modellens geopotensielle høyde, så det er det reelle nivået framfor en fast antakelse om temperaturgradient. Alt fra Open-Meteo, over hele verden. Tre ting å sjekke:",
         "groups": [
           {
             "label": "Frysenivå og snøgrense",
@@ -3224,7 +3224,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       "faq": [
         {
           "q": "Hva er frysenivået og hvorfor er det viktig?",
-          "a": "Frysenivået er høyden på 0 °C-isotermen. Over det er temperaturen under frysepunktet og nedbør faller som snø; under det er det regn. I fjellet avgjør det snøgrensen, skredforholdene og om en sti er isete – så det er ofte det enkeltstående mest nyttige tallet."
+          "a": "Frysenivået er høyden på 0 °C-isotermen. Over det er temperaturen under frysepunktet og nedbør faller som snø; under det er det regn. I fjellet avgjør det snøgrensen, skredforholdene og om en sti er isete – så det er ofte det aller nyttigste tallet."
         },
         {
           "q": "Hvordan regnes temperaturen i høyden ut?",
@@ -3246,11 +3246,11 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Start- og stopptiming",
-            "text": "15-minutters tidslinjen viser når neste regn ventes å begynne og når det bør avta, med markører på søylene så timingen er tydelig ved et raskt blikk."
+            "text": "15-minutterstidslinjen viser når neste regn ventes å begynne og når det bør avta, med markører på søylene så timingen er tydelig ved et raskt blikk."
           },
           {
             "label": "Timevis sjanse for regn",
-            "text": "En time-for-time-utsikt for regnsannsynlighet som utvider bildet videre inn i dagen når 2-timers-vinduet for regnvarselet nå går ut."
+            "text": "Regnsannsynligheten time for time, som utvider bildet utover dagen når regnvarselet for de neste to timene tar slutt."
           }
         ]
       },
@@ -3265,17 +3265,17 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         },
         {
           "q": "Hvorfor viser den noen ganger en timevis visning i stedet for 15-minutters steg?",
-          "a": "15-minutters nedbørsserien publiseres ikke for hver modell eller region. Der den mangler, degraderer visningen elegant til det timevise nedbørsvarselet så du fortsatt får et brukbart regnvarsel nå."
+          "a": "15-minutters nedbørsserien publiseres ikke for hver modell eller region. Der den mangler, går visningen automatisk over til det timevise nedbørsvarselet så du fortsatt får et brukbart regnvarsel nå."
         }
       ]
     },
     "soaring": {
       "intro": {
-        "lead": "Termikkflyging handler helt om lufta som stiger. Denne visningen leser høyden på det konvektive grensesjiktet – hvor høyt termikken kan bære et seilfly eller en paraglider før løften dør ut – sammen med hvor ustabil lufta er (CAPE og lifted index), cumulus-skybasen som setter tak på det brukbare beltet, og vinden i nivåene du faktisk flyr. Alt beregnes i sanntid fra Open-Meteo, over hele verden. Tre ting å sjekke:",
+        "lead": "Termikkflyging handler helt om lufta som stiger. Denne visningen leser høyden på det konvektive grensesjiktet – hvor høyt termikken kan bære et seilfly eller en paraglider før løftet dør ut – sammen med hvor ustabil lufta er (CAPE og lifted index), cumulus-skybasen som setter tak på det brukbare beltet, og vinden i nivåene du faktisk flyr. Alt beregnes i sanntid fra Open-Meteo, over hele verden. Tre ting å sjekke:",
         "groups": [
           {
             "label": "Termikktopp og styrke",
-            "text": "Grensesjiktets høyde er taket termikken stiger til; sammen med ustabiliteten gir det en rask vurdering fra svak til sterk av hvor høyt og hvor kraftig løften blir i dag."
+            "text": "Grensesjiktets høyde er taket termikken stiger til; sammen med ustabiliteten gir det en rask vurdering fra svak til sterk av hvor høyt og hvor kraftig løftet blir i dag."
           },
           {
             "label": "Beste vindu",
@@ -3294,7 +3294,7 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
         },
         {
           "q": "Hva er grensesjiktets høyde og hvorfor er den viktig?",
-          "a": "Det er tykkelsen på lufta som røres opp av stigende termikk – i praksis taket en termikk kan bære deg til før løften dør ut. Et høyere grensesjikt betyr høyere stigning og mer glid mellom termikkbobler, og det er derfor det er det viktigste tallet for termikkflyging."
+          "a": "Det er tykkelsen på lufta som røres opp av stigende termikk – i praksis taket en termikk kan bære deg til før løftet dør ut. Et høyere grensesjikt betyr høyere stigning og mer glid mellom termikkbobler, og det er derfor det er det viktigste tallet for termikkflyging."
         },
         {
           "q": "Hvor kommer termikkdataene fra?",
@@ -3304,40 +3304,40 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
     },
     "heatstress": {
       "intro": {
-        "lead": "Varme er farlig mindre på grunn av tallet på termometeret enn på grunn av hva den gjør med kroppen – og det avhenger av luftfuktigheten. Denne visningen leser den opplevde (føles-som) temperaturen og våttemperaturen, tallet som avgjør hvor godt svette fortsatt kan kjøle deg, og smelter dem sammen til et WBGT-nært varmestressnivå fra ingen til ekstremt. Alt fra Open-Meteo, over hele verden. Tre ting å sjekke:",
+        "lead": "Varme er farlig mindre på grunn av tallet på termometeret enn på grunn av hva den gjør med kroppen – og det avhenger av luftfuktigheten. Denne visningen leser den følte temperaturen og våttemperaturen, tallet som avgjør hvor godt svette fortsatt kan kjøle deg, og smelter dem sammen til et WBGT-nært varmestressnivå fra ingen til ekstremt. Alt fra Open-Meteo, over hele verden. Tre ting å sjekke:",
         "groups": [
           {
-            "label": "Føles-som mot våttemperatur",
+            "label": "Følt temperatur mot våttemperatur",
             "text": "Den opplevde temperaturen tar med luftfuktighet, vind og sol; våttemperaturen er den harde fysiologiske grensen – punktet der svette ikke lenger kan kjøle kroppen. Sammen sier de hvordan varmen faktisk føles og hvor risikabel den er."
           },
           {
             "label": "Time-for-time-nivå",
-            "text": "Et fargekodet varmestressnivå for hver time i døgnet, så du kan se når det krysser fra moderat til høyt eller ekstremt og tilpasse aktivitet rundt de kjøligere vinduene."
+            "text": "Et fargekodet varmestressnivå for hver time i døgnet, så du kan se når det krysser fra moderat til høyt eller ekstremt og legge aktivitetene til de kjøligere periodene."
           },
           {
             "label": "Varsel og råd",
-            "text": "Et 5-dagers varsel over daglig topp-varmestress pluss helseråd tilpasset hvert nivå – hydrering, skygge og når du bør holde deg innendørs."
+            "text": "Et 5-dagers varsel for det høyeste varmestresset hver dag pluss helseråd tilpasset hvert nivå – hydrering, skygge og når du bør holde deg innendørs."
           }
         ]
       },
       "faq": [
         {
-          "q": "Hva er forskjellen på føles-som og våttemperatur?",
-          "a": "Føles-som-temperaturen (opplevd) er hvor varmt det virker når luftfuktighet, vind og sol er tatt med – et komforttall. Våttemperaturen er en fysisk grense: det kaldeste kroppen kan komme ned til ved å svette i den rådende luftfuktigheten. Høy luftfuktighet driver våttemperaturen opp og lammer svettekjølingen, og det er derfor den, ikke lufttemperaturen, driver den reelle varmefaren."
+          "q": "Hva er forskjellen på følt temperatur og våttemperatur?",
+          "a": "Den følte temperaturen er hvor varmt det kjennes når luftfuktighet, vind og sol er tatt med – et komforttall. Våttemperaturen er en fysisk grense: det kaldeste kroppen kan komme ned til ved å svette i den rådende luftfuktigheten. Høy luftfuktighet driver våttemperaturen opp og lammer svettekjølingen, og det er derfor den, ikke lufttemperaturen, driver den reelle varmefaren."
         },
         {
           "q": "Hva betyr varmestressnivået?",
-          "a": "Det er en WBGT-nær skala fra ingen via moderat, høyt og svært høyt til ekstremt, hovedsakelig avledet fra våttemperaturen (eller føles-som-temperaturen der våttemperatur er utilgjengelig). Høyere nivåer betyr at kroppen kvitter seg med varme mindre effektivt, så anstrengelse blir risikabelt tidligere – hvert nivå kommer med tilhørende helseråd."
+          "a": "Det er en WBGT-nær skala fra ingen via moderat, høyt og svært høyt til ekstremt, hovedsakelig avledet fra våttemperaturen (eller den følte temperaturen der våttemperatur er utilgjengelig). Høyere nivåer betyr at kroppen kvitter seg med varme mindre effektivt, så anstrengelse blir risikabelt tidligere – hvert nivå kommer med tilhørende helseråd."
         },
         {
           "q": "Hvor kommer varmestressdataene fra?",
-          "a": "Opplevd og våttemperatur, luftfuktighet og UV beregnes fra numeriske værmodeller via Open-Meteo, over hele verden, og varmestressnivået avledes fra dem. Alt er modellveiledning oppdatert gjennom dagen, ikke en erstatning for offisielle varmevarsler."
+          "a": "Følt temperatur, våttemperatur, luftfuktighet og UV beregnes fra numeriske værmodeller via Open-Meteo, over hele verden, og varmestressnivået avledes fra dem. Alt er modellveiledning oppdatert gjennom dagen, ikke en erstatning for offisielle varmevarsler."
         }
       ]
     },
     "farming": {
       "intro": {
-        "lead": "Landbruksvær handler om rotsonen, ikke bare himmelen: hvor varm og hvor våt jorda er, og om regnet holder tritt med det avlingen transpirerer. Denne visningen leser jordtemperatur og jordfuktighet i flere dybder, referanse-fordampingen (ET0, avlingens vannbehov) og nedbøren, og regner så ut 7-dagers vannbalansen – alt fra Open-Meteo, over hele verden. Tre ting å sjekke:",
+        "lead": "Landbruksvær handler om rotsonen, ikke bare himmelen: hvor varm og hvor våt jorda er, og om regnet holder tritt med det avlingen transpirerer. Denne visningen leser jordtemperatur og jordfuktighet i flere dybder, referanse-fordampingen (ET0, avlingens vannbehov) og nedbøren, og regner så ut vannbalansen for 7 dager – alt fra Open-Meteo, over hele verden. Tre ting å sjekke:",
         "groups": [
           {
             "label": "Jordprofil",
@@ -3349,22 +3349,22 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
           },
           {
             "label": "Sprøyting og frost",
-            "text": "Et grovt vindu for sprøyting og markarbeid ut fra vind og regn, pluss en frostvakt for nettene framover, så drift, avrenning og kuldeskade er synlige ved et raskt blikk."
+            "text": "Et grovt værvindu for sprøyting og markarbeid ut fra vind og regn, pluss en frostvakt for nettene framover, så avdrift, avrenning og kuldeskade er synlige ved et raskt blikk."
           }
         ]
       },
       "faq": [
         {
-          "q": "Hva forteller jordtemperatur og jordfuktighet etter dybde meg?",
-          "a": "Overflatelag reagerer raskt på sol og regn, mens dypere lag (ned til 81 cm) endrer seg langsomt og viser den reelle vannreserven i rotsonen. Jordtemperatur i sådybde avgjør om frøene spirer; dyp fuktighet forteller deg hvor mye buffer avlingen har før den kjenner tørke."
+          "q": "Hva forteller jordtemperatur og jordfuktighet i ulike dybder meg?",
+          "a": "Overflatelag reagerer raskt på sol og regn, mens dypere lag (ned til 81 cm) endrer seg langsomt og viser den reelle vannreserven i rotsonen. Jordtemperatur i sådybde avgjør om frøene spirer; dyp fuktighet forteller deg hvor mye buffer avlingen har før den får tørkestress."
         },
         {
           "q": "Hvordan beregnes vannbalansen?",
-          "a": "Det er total nedbør minus referanse-fordamping (ET0 FAO) summert over 7-dagers-varselet. ET0 er avlingens vannbehov fra værmodellen; når regnet ikke rekker opp til det, er balansen negativ og jorda tørker, når regnet overstiger det, er balansen positiv og markene lades opp igjen."
+          "a": "Det er total nedbør minus referansefordamping (ET0 FAO) summert over 7-dagersvarselet. ET0 er avlingens vannbehov fra værmodellen; når regnet ikke rekker opp til det, er balansen negativ og jorda tørker, når regnet overstiger det, er balansen positiv og markene fylles opp igjen."
         },
         {
           "q": "Er dette en erstatning for å inspisere mine egne marker?",
-          "a": "Nei. Det er modellveiledning fra Open-Meteo – jord, ET0 og regn for stedets rutecelle, oppdatert gjennom dagen. Lokal jordtype, helning, drenering og avlingens stadium endrer det reelle bildet, så bruk det til å planlegge og bekreft alltid på bakken."
+          "a": "Nei. Det er modellveiledning fra Open-Meteo – jord, ET0 og regn for stedets rutecelle, oppdatert gjennom dagen. Lokal jordtype, helning, drenering og avlingens stadium endrer det reelle bildet, så bruk det til å planlegge og kontroller alltid ute i felt."
         }
       ]
     },
@@ -3388,12 +3388,12 @@ export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: View
       },
       "faq": [
         {
-          "q": "Hva kjennetegner en god surfevarsel-avlesning?",
+          "q": "Hva kjennetegner gode surfeforhold i varselet?",
           "a": "Se etter en anstendig bølgehøyde sammen med en lang periode. En dønning på 1,5 m ved 14 sekunder er ren, kraftig surf; samme høyde ved 5 sekunder er kort, rotete vindbølge. Fordelingen dønning mot vindbølge viser hvor mye av sjøen som er organisert dønning."
         },
         {
           "q": "Hva er forskjellen på dønning og vindbølge?",
-          "a": "Dønning er langperiodisk energi som har reist fra fjerne stormer og ankommer som rene, ordnede bølger – den gode surfen. Vindbølge er kortperiodisk krapp sjø reist av den lokale vinden oppå den. En høyere dønningsandel betyr renere og mer surfbare bølger."
+          "a": "Dønning er langperiodisk energi som har reist fra fjerne stormer og ankommer som rene, ordnede bølger – den gode surfen. Vindbølge er kortperiodisk krapp sjø bygd opp av den lokale vinden oppå dønningen. En høyere dønningsandel betyr renere og mer surfbare bølger."
         },
         {
           "q": "Hvor kommer surfedataene fra?",

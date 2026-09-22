@@ -29,12 +29,12 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.explainBody": "Nedbør måles i millimeter – den højde vandet ville nå på flad jord – og et kort skybrud på 10 mm eller mere kan hurtigt overbelaste kloakkerne og forvandle veje til vandløb. Denne rangliste aflæser den kortsigtede nowcast og fanger dermed regnen lige nu frem for en døgnsum. Ved kraftig regn bør du planlægge ekstra rejsetid, undgå vadesteder og underføringer og holde afstand til hastigt stigende vandløb.",
   },
   nb: {
-    "news.rain.metaTitle": "Kraftig regn i Europa – live-tracker",
+    "news.rain.metaTitle": "Kraftig regn i Europa – live-oversikt",
     "news.rain.metaDesc": "Kraftig regn i Europa i søkelyset: hvor det pøser ned mest akkurat nå, live og oppdatert hver time.",
     "news.rain.label": "Kraftig regn i Europa",
     "news.rain.lead": "Det kraftigste regnet i Europa akkurat nå faller i {city}, med {value} mm i nowcast-vinduet. Her er live-regnrangeringen over {count} europeiske byer, oppdatert hver time.",
     "news.rain.explainTitle": "Hvordan kraftig regn måles",
-    "news.rain.explainBody": "Nedbør måles i millimeter – høyden vannet ville nådd på flat mark – og et kort styrtregn på 10 mm eller mer kan raskt overbelaste avløpene og gjøre veier til bekker. Denne rangeringen leser den kortsiktige nowcasten og fanger dermed regnet akkurat nå, ikke et døgntotal. Ved intens regn bør du sette av ekstra reisetid, unngå vadesteder og underganger og holde deg unna raskt stigende bekker.",
+    "news.rain.explainBody": "Nedbør måles i millimeter – høyden vannet ville nådd på flat mark – og et kort styrtregn på 10 mm eller mer kan raskt overbelaste avløpene og gjøre veier til bekker. Denne rangeringen leser den kortsiktige nowcasten og fanger dermed regnet akkurat nå, ikke en døgnsum. Ved intenst regn bør du sette av ekstra reisetid, unngå vadesteder og underganger og holde deg unna raskt stigende bekker.",
   },
   is: {
     "news.rain.metaTitle": "Úrhelli í Evrópu – staðan í rauntíma",
@@ -122,7 +122,7 @@ export const NEWS_EXTRA_4_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.rain.label": "Přívalový déšť v Evropě",
     "news.rain.lead": "Nejsilnější déšť v Evropě právě teď padá ve městě {city} – {value} mm v okně nowcastu. Zde je živý žebříček srážek napříč {count} evropskými městy, aktualizovaný každou hodinu.",
     "news.rain.explainTitle": "Jak se měří přívalový déšť",
-    "news.rain.explainBody": "Srážky se měří v milimetrech – jde o výšku, které by voda dosáhla na rovné ploše – a krátký příval 10 mm i více dokáže rychle zahltit kanalizaci a proměnit silnice v potoky. Tento žebříček čte krátkodobý nowcast, takže zachycuje liják, který se děje teď, ne denní úhrn. Při vydatném dešti počítejte s delší cestou, vyhýbejte se brodům a podjezdům a držte se dál od rychle stoupajících toků.",
+    "news.rain.explainBody": "Srážky se měří v milimetrech – jde o výšku, které by voda dosáhla na rovné ploše – a krátký příval 10 mm i více dokáže rychle zahltit kanalizaci a proměnit silnice v potoky. Tento žebříček vychází z krátkodobého nowcastu, takže zachycuje právě probíhající liják, ne denní úhrn. Při vydatném dešti počítejte s delší cestou, vyhýbejte se brodům a podjezdům a držte se dál od rychle stoupajících toků.",
   },
   sk: {
     "news.rain.metaTitle": "Prívalový dážď v Európe – sledovanie naživo",

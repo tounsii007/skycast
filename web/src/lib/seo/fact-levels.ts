@@ -217,7 +217,7 @@ const FACT_DESCRIPTORS: Record<string, DescTable> = {
     pressure: ["Podprůměrný", "Ustálený", "Nadprůměrný", "Vysoký tlak"],
     cloud: ["Jasno", "Polojasno", "Oblačno", "Zataženo"],
     visibility: ["Špatná", "Zhoršená", "Dobrá", "Výborná"],
-    temp: ["Chladno", "Mírno", "Teplo", "Horko"],
+    temp: ["Chladno", "Příjemně", "Teplo", "Horko"],
     uv: ["Nízký", "Střední", "Vysoký", "Velmi vysoký"],
   },
   sk: {

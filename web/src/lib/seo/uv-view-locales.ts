@@ -37,15 +37,15 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
   },
   "es": {
     "intro": {
-      "lead": "El índice UV indica cómo de intensa es la radiación ultravioleta del sol —la parte que quema la piel y los ojos— en una escala en la que 3 o más ya exige protección y 8 o más es intensa. Esta vista muestra el índice UV actual, la referencia con cielo despejado, el pico de hoy y cuándo se alcanza, las horas en que debería proteger la piel y los máximos diarios de la próxima semana, todo en la escala de color de la OMS. Todo desde Open-Meteo, en todo el mundo. Tres cosas que comprobar:",
+      "lead": "El índice UV indica cómo de intensa es la radiación ultravioleta del sol —la parte que quema la piel y los ojos— en una escala en la que 3 o más ya exige protección y 8 o más es intensa. Esta vista muestra el índice UV actual, la referencia con cielo despejado, el pico de hoy y cuándo se alcanza, las horas en que conviene proteger la piel y los máximos diarios de la próxima semana, todo en la escala de color de la OMS. Todo desde Open-Meteo, en todo el mundo. Tres cosas que comprobar:",
       "groups": [
         {
           "label": "UV actual y categoría",
           "text": "El índice UV del momento con su categoría de la OMS (de bajo a extremo) y el consejo de protección solar correspondiente, más el valor con cielo despejado para ver cuánto están rebajando las nubes ahora mismo."
         },
         {
-          "label": "Pico y ventana de protección",
-          "text": "El UV más alto de hoy y la hora local a la que se alcanza, y la ventana de protección: el tramo de horas en que el UV se sitúa en 3 o más, cuando merecen la pena la sombra, la crema solar, el sombrero y las gafas de sol."
+          "label": "Pico y franja de protección",
+          "text": "El UV más alto de hoy y la hora local a la que se alcanza, y la franja de protección: el tramo de horas en que el UV se sitúa en 3 o más, cuando merecen la pena la sombra, la crema solar, el sombrero y las gafas de sol."
         },
         {
           "label": "Previsión a 7 días",
@@ -56,11 +56,11 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
     "faq": [
       {
         "q": "¿A partir de qué índice UV necesito protección solar?",
-        "a": "A partir de un UV de 3 (moderado), la OMS aconseja protegerse: sombra en torno al mediodía, crema solar, sombrero y gafas de sol. A 6–7 (alto) y sobre todo a 8+ (muy alto a extremo) la piel sin protección puede quemarse deprisa, así que limita el sol del mediodía. La página marca la ventana de protección: las horas en que el UV se sitúa en 3 o más hoy."
+        "a": "A partir de un UV de 3 (moderado), la OMS aconseja protegerse: sombra en torno al mediodía, crema solar, sombrero y gafas de sol. A 6–7 (alto) y sobre todo a 8+ (muy alto a extremo) la piel sin protección puede quemarse deprisa, así que limita el sol del mediodía. La página marca la franja de protección: las horas en que el UV se sitúa en 3 o más hoy."
       },
       {
         "q": "¿Por qué el índice UV es alto aunque haga fresco?",
-        "a": "El UV depende del ángulo del sol y de la capa de ozono, no de la temperatura. Un día fresco y despejado en altitud o en la costa puede llevar un índice UV más alto que una tarde calurosa con calima, por lo que es el UV, y no el calor, la guía adecuada para la protección solar. La nieve, la arena y el agua también reflejan el UV y aumentan la exposición."
+        "a": "El UV depende del ángulo del sol y de la capa de ozono, no de la temperatura. Un día fresco y despejado en altitud o en la costa puede registrar un índice UV más alto que una tarde calurosa con calima, por lo que es el UV, y no el calor, la guía adecuada para la protección solar. La nieve, la arena y el agua también reflejan el UV y aumentan la exposición."
       },
       {
         "q": "¿Qué es el valor UV con cielo despejado?",
@@ -361,7 +361,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
       },
       {
         "q": "Co je hodnota UV za jasné oblohy?",
-        "a": "Je to UV index, který by obloha dala zcela bez oblačnosti. Jeho porovnání se skutečným UV ukazuje, o kolik jej oblačnost nyní snižuje – velký rozdíl znamená, že oblačnost bere hrany, zatímco za jasného dne se obě hodnoty shodují a plné UV dopadá na zem."
+        "a": "Je to UV index, který by obloha dala zcela bez oblačnosti. Jeho porovnání se skutečným UV ukazuje, o kolik jej oblačnost nyní snižuje – velký rozdíl znamená, že oblačnost UV výrazně tlumí, zatímco za jasného dne se obě hodnoty shodují a plné UV dopadá na zem."
       }
     ]
   },
@@ -543,7 +543,7 @@ export const UV_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: Vie
           "text": "Dagens høyeste UV og det lokale tidspunktet den nås, samt beskyttelsesvinduet – de timene UV ligger på 3 eller høyere, når skygge, solkrem, hatt og solbriller er verdt det."
         },
         {
-          "label": "7-dagersutsikt",
+          "label": "7-dagersvarsel",
           "text": "Den daglige maksimale UV-en for uken som kommer på fargeskalaen, slik at en periode med intens sol er lett å planlegge rundt."
         }
       ]

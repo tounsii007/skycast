@@ -79,9 +79,9 @@ export const OUTDOOR_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "Είναι καλός ο καιρός για έξω; Ζωντανές βαθμολογίες για πεζοπορία, τρέξιμο, ποδήλατο, κάμπινγκ και ψησταριά: παγκόσμιες κατατάξεις και κάθε πόλη.",
   },
   cs: {
-    hubMetaTitle: "Počasí na ven – turistika, běh a kolo",
+    hubMetaTitle: "Počasí pro pobyt venku – turistika, běh a kolo",
     hubMetaDesc:
-      "Je počasí dobré na pobyt venku? Živé hodnocení pro turistiku, běh, kolo, kempování a grilování: světové žebříčky a libovolné město.",
+      "Je počasí dobré na pobyt venku? Aktuální hodnocení pro turistiku, běh, kolo, kempování a grilování: světové žebříčky a libovolné město.",
   },
   sk: {
     hubMetaTitle: "Počasie na von – turistika, beh a bicykel",
@@ -111,7 +111,7 @@ export const OUTDOOR_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
   nb: {
     hubMetaTitle: "Utendørsvær – fottur, løping og sykling",
     hubMetaDesc:
-      "Er været bra for å være ute? Sanntidspoeng for fottur, løping, sykling, camping og grilling: verdensrangeringer og hvilken som helst by.",
+      "Er været bra for å være ute? Sanntidspoeng for fottur, løping, sykling, telting og grilling: verdensrangeringer og alle byer.",
   },
   is: {
     hubMetaTitle: "Útivistarveður – göngur, hlaup og hjólreiðar",

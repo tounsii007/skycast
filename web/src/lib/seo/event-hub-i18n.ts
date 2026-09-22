@@ -101,7 +101,7 @@ const L10N: Record<string, EventHubStrings> = {
   },
   cs: {
     metaTitle: "Počasí na akcích – Oktoberfest, Wimbledon",
-    metaDesc: "Počasí na největších pravidelných akcích světa: přesné termíny, očekávané klima a živá předpověď, jakmile se termín blíží.",
+    metaDesc: "Počasí na největších pravidelných akcích světa: přesné termíny, očekávané klima a živá předpověď, jakmile se termín přiblíží.",
     heading: "Počasí na akcích",
   },
   sk: {
@@ -161,7 +161,7 @@ const L10N: Record<string, EventHubStrings> = {
   },
   nb: {
     metaTitle: "Arrangementsvær – Oktoberfest, Wimbledon m.fl.",
-    metaDesc: "Været ved verdens største tilbakevendende arrangementer: nøyaktige datoer, klimaet du kan vente deg, og et live varsel når datoen nærmer seg.",
+    metaDesc: "Været ved verdens største tilbakevendende arrangementer: nøyaktige datoer, klimaet du kan vente deg, og et sanntidsvarsel når datoen nærmer seg.",
     heading: "Arrangementsvær",
   },
   fi: {

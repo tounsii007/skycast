@@ -391,8 +391,8 @@ export const POLLEN_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> 
     sentRain: "Od {t} déšť vymývá pyl ze vzduchu.",
     sentPeak: "Nejzatíženější hodiny jsou {range}.",
     sentOutlook: "Od {from} do {to} zůstává předpověď pro {type} na stupni {level}.",
-    nowTitle: "Pyl právě teď tam, kde jsi",
-    allValues: "Všechny hodnoty pylu pro {city}",
+    nowTitle: "Pyl právě teď tam, kde jste",
+    allValues: "Všechny hodnoty pylu pro město {city}",
     seasonTitle: "Kalendář pylové sezony",
     seasonLead:
       "Každý alergen má v roce své týdny. Měsíce níže jsou evropský průměr pro šest alergenů, které tyto stránky měří – severní Evropa je dva až tři týdny za Středomořím a každých 200 výškových metrů přidá zhruba další týden.",

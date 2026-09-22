@@ -62,7 +62,7 @@ export const FARMING_SITE_FACT_DATA: Record<string, FarmingSiteFactDict> = {
     columnDrawnDown: "La columna de 81 cm bajo {city} ha bajado a {stored}, alrededor del {full} de su capacidad. La próxima lluvia caerá sobre un suelo que la absorbe en lugar de dejarla correr por la superficie: bueno para la infiltración, y un margen escaso para lo que enraíza en profundidad.",
     thermalTimeFast: "El desarrollo va casi a ritmo de verano — la previsión acumula {gdd} grados-día por encima de la base de {base} en {days} días, de modo que los intervalos entre estados fenológicos se acortan y un cultivo puede atravesar uno en una semana.",
     thermalTimeStalled: "El tiempo térmico está prácticamente detenido: en {days} días la previsión solo acumula {gdd} grados-día por encima de la base de {base}. Los cultivos de estación cálida se mantienen en lugar de crecer, y lo que ya está sembrado espera.",
-    rainInOneGo: "La lluvia de la semana cae de una sola vez. El día más lluvioso es {weekday}, que concentra el {share} del total, con {dry} días secos alrededor — lo que lo convierte en una cuestión de infiltración y escorrentía, más que de cantidad.",
+    rainInOneGo: "La lluvia de la semana cae de una sola vez. El día más lluvioso es el {weekday}, que concentra el {share} del total, con {dry} días secos alrededor — lo que lo convierte en una cuestión de infiltración y escorrentía, más que de cantidad.",
     rainEveryDay: "Llueve {wet} de los {days} días, sin que ninguno destaque sobre los demás. La cubierta del cultivo no llega a secarse, y eso es un problema fitosanitario y de transitabilidad mucho antes que de agua.",
   },
   fr: {
@@ -210,7 +210,7 @@ export const FARMING_SITE_FACT_DATA: Record<string, FarmingSiteFactDict> = {
     rainEveryDay: "Ennustejaksolla on {wet} sadepäivää {days} päivästä, eikä yksikään niistä nouse selvästi muiden yli. Kasvusto pysyy märkänä, ja se on kasvitauti- ja kantavuusongelma kauan ennen kuin se on vesikysymys.",
   },
   nb: {
-    soilWarmingDown: "Sesongen arbeider seg nedover i jorda her: 18 cm ligger nå {gap} varmere enn 54 cm, slik at såbedet er foran lageret under. Spiringen styres av den fronten, ikke av lufttemperaturen.",
+    soilWarmingDown: "Sesongen arbeider seg nedover i jorda her: på 18 cm dybde er jorda nå {gap} varmere enn på 54 cm, slik at såbedet ligger foran varmelageret under. Spiringen styres av den fronten, ikke av lufttemperaturen.",
     soilWarmStoreBelow: "I {city} er undergrunnsjorda den varme enden av profilen: 54 cm holder {gap} mer enn 18 cm, så den dybden som kjøles sist, er den som bærer rotsonen. Høstsådde vekster tærer på den reserven lenge etter at overflaten har gitt fra seg varmen sin.",
     dryTopChargedStore: "En tørr skorpe ligger over et ladet lager: sjiktet 27–81 cm holder rundt {extra} mer vann enn såbedet. Etablerte røtter når ned til det; nysådd frø gjør det ikke – derfor kan avlesningen i overflaten se dramatisk ut selv om åkeren står bra.",
     wetTopDryStore: "Oppfuktingen går ikke dypt: såbedet holder omtrent {extra} mer vann enn sjiktet 27–81 cm, så regnet har ikke ladet opp dypet. Bufferen under åkeren er tynnere enn overflaten gir inntrykk av.",
@@ -219,7 +219,7 @@ export const FARMING_SITE_FACT_DATA: Record<string, FarmingSiteFactDict> = {
     thermalTimeFast: "Utviklingen går nesten i sommertempo – prognosen samler {gdd} døgngrader over basistemperaturen {base} i løpet av {days} døgn, slik at avstanden mellom utviklingsstadiene er kort, og en vekst kan komme gjennom ett av dem på en uke.",
     thermalTimeStalled: "Varmesummen har nesten stanset opp: gjennom {days} døgn samler prognosen bare {gdd} døgngrader over basistemperaturen {base}. Varmekjære vekster står stille i stedet for å vokse, og det som allerede ligger i jorda, venter.",
     rainInOneGo: "Ukas nedbør kommer i én omgang. Den våteste dagen er {weekday}, med {share} av totalen, og rundt den ligger {dry} tørre dager – det gjør dette til et spørsmål om infiltrasjon og overflateavrenning heller enn om mengde.",
-    rainEveryDay: "Det regner {wet} av {days} dager uten at én av dem skiller seg ut. Plantedekket holder seg vått, og det er et sopp- og kjøreproblem lenge før det blir et vannproblem.",
+    rainEveryDay: "Det regner {wet} av {days} dager uten en eneste tørr dag imellom. Plantedekket holder seg vått, og det er et sopp- og kjøreproblem lenge før det blir et vannproblem.",
   },
   bg: {
     soilWarmingDown: "Сезонът си проправя път надолу през почвата: на 18 см дълбочина сега е с {gap} по-топло, отколкото на 54 см, така че семенното легло изпреварва запаса под него. Покълването следва този фронт, а не температурата на въздуха.",
@@ -327,7 +327,7 @@ export const FARMING_SITE_FACT_DATA: Record<string, FarmingSiteFactDict> = {
     thermalTimeFast: "Vývoj běží téměř letním tempem – výhled během {days} dnů nastřádá {gdd} stupňodnů nad prahem {base}, takže intervaly mezi růstovými fázemi jsou krátké a porost jednou z nich projde i za týden.",
     thermalTimeStalled: "Teplotní suma se téměř zastavila: během {days} dnů přidá výhled jen {gdd} stupňodnů nad prahem {base}. Teplomilné plodiny spíše vyčkávají, než rostou, a co je už v zemi, čeká.",
     rainInOneGo: "Týdenní srážky přijdou najednou. Nejdeštivější den je {weekday} a nese {share} celkového úhrnu, s {dry} dny bez srážek kolem něj – je to tedy otázka vsaku a odtoku, ne otázka množství.",
-    rainEveryDay: "Déšť padá {wet} z {days} dní a žádný z nich nevyčnívá. Porost zůstává mokrý, a to je problém chorob a pojezdnosti dávno dřív, než je problémem vody.",
+    rainEveryDay: "Déšť padá {wet} z {days} dní a mezi nimi není jediný suchý den. Porost zůstává mokrý, a to je problém chorob a pojezdnosti dávno dřív, než je problémem vody.",
   },
   hu: {
     soilWarmingDown: "Az évszak itt lefelé halad a talajszelvényben: 18 cm mélységben most {gap}-kal magasabb a hőmérséklet, mint 54 cm-en, így a magágy megelőzi az alatta fekvő készletet. A csírázás ezt a frontot követi, nem a levegő hőmérsékletét.",

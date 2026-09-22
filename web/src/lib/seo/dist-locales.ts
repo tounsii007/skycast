@@ -31,7 +31,7 @@ export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "dist.region.oceania": `Océanie`,
   },
   es: {
-    "dist.hourly.heading": `Pronóstico por horas según la ciudad`,
+    "dist.hourly.heading": `Pronóstico por horas de las grandes ciudades`,
     "dist.hourly.intro": `Accede directamente al pronóstico hora a hora de una gran ciudad.`,
     "dist.travel.heading": `Mejor época para viajar — destinos populares`,
     "dist.travel.intro": `Descubre los mejores meses para visitar estos destinos populares.`,
@@ -214,7 +214,7 @@ export const DIST_LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "dist.hourly.heading": `Timesvarsel etter by`,
     "dist.hourly.intro": `Gå rett til time-for-time-varselet for en storby.`,
     "dist.travel.heading": `Beste reisetid – populære reisemål`,
-    "dist.travel.intro": `Oppdag de beste månedene å besøke disse populære reisemålene.`,
+    "dist.travel.intro": `Oppdag de beste månedene for å besøke disse populære reisemålene.`,
     "dist.region.europe": `Europa`,
     "dist.region.northAmerica": `Nord-Amerika`,
     "dist.region.southAmerica": `Sør-Amerika`,

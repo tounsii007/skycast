@@ -119,7 +119,7 @@ export const HOME_LOCALES: Record<string, Record<string, string>> = {
   nb: {
     "home.metaTitle": "Vær i dag, 16-dagersvarsel og radar – Weathervio",
     "home.metaDesc": "Været nå, time- og 16-dagersvarsel, nedbørsradar, vind, luftkvalitet, pollen og UV for over en million steder.",
-    "home.h1": "Weathervio – vær live, radar, luftkvalitet og klima over hele verden",
+    "home.h1": "Weathervio – været nå, radar, luftkvalitet og klima over hele verden",
     "home.intro": "Raske og nøyaktige værvarsler for over en million steder: nåværende forhold, time- og 16-dagersvarsel, nedbørsradar, vind, luftkvalitet, pollen, UV og klimarekorder – på 34 språk.",
   },
   da: {

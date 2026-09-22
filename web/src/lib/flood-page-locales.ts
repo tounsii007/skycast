@@ -30,7 +30,7 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
     "page.floodRiskDesc": "Riziko říční povodně pro libovolné místo na světě: aktuální průtok, odchylka od normálu, trend, rozptyl ansámblu GloFAS a sezonní riziko povodní – modelové vodítko, nikoli oficiální výstraha.",
     "page.floodRiskLocalCta": "Zobrazit riziko povodně tam, kde jste",
     "page.riverWeatherTitle": "Stav řeky",
-    "page.riverWeatherDesc": "Stav řeky pro libovolné místo na světě: aktuální průtok, tok oproti sezonnímu normálu, trend, ansámblová předpověď GloFAS a měsíční vzorec toku.",
+    "page.riverWeatherDesc": "Stav řeky pro libovolné místo na světě: aktuální průtok, průtok oproti sezonnímu normálu, trend, ansámblová předpověď GloFAS a průběh průtoku po měsících.",
     "page.riverWeatherLocalCta": "Zobrazit řeku ve vašem okolí"
   },
   "da": {
@@ -51,10 +51,10 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
   },
   "es": {
     "page.floodRiskTitle": "Riesgo de inundación",
-    "page.floodRiskDesc": "Riesgo de inundación fluvial para cualquier lugar del mundo: caudal actual, desviación respecto al normal, tendencia, dispersión del conjunto GloFAS y riesgo de inundación estacional — orientación del modelo, no un aviso oficial.",
+    "page.floodRiskDesc": "Riesgo de inundación fluvial para cualquier lugar del mundo: caudal actual, desviación respecto a lo normal, tendencia, dispersión del conjunto GloFAS y riesgo de inundación estacional — orientación del modelo, no un aviso oficial.",
     "page.floodRiskLocalCta": "Consulta el riesgo de inundación donde te encuentras",
     "page.riverWeatherTitle": "Estado del río",
-    "page.riverWeatherDesc": "Condiciones del río para cualquier lugar del mundo: caudal actual, flujo respecto al normal estacional, tendencia, pronóstico por conjuntos GloFAS y patrón mensual de caudal.",
+    "page.riverWeatherDesc": "Condiciones del río para cualquier lugar del mundo: caudal actual, caudal frente a lo habitual en la estación, tendencia, pronóstico por conjuntos GloFAS y patrón mensual de caudal.",
     "page.riverWeatherLocalCta": "Consulta el río más cercano"
   },
   "et": {

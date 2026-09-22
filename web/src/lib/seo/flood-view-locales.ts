@@ -112,10 +112,10 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
   },
   "cs": {
     "flood-risk": {
-      "lead": "Pohled na riziko povodně převádí hydrologický model GloFAS na srozumitelný obraz řeky protékající daným místem: jak vysoko právě teče, jak to odpovídá její vlastní historii a zda ansámblová předpověď směřuje k povodňovým úrovním. Jde o modelové vodítko pro včasné povědomí – nikdy ne o náhradu oficiální výstrahy. Tři věci, které je dobré zkontrolovat:",
+      "lead": "Pohled na riziko povodně převádí hydrologický model GloFAS na srozumitelný obraz řeky protékající daným místem: jak vysoko právě teče, jak to odpovídá její vlastní historii a zda ansámblová předpověď směřuje k povodňovým úrovním. Jde o modelové vodítko pro včasnou informovanost – nikdy ne o náhradu oficiální výstrahy. Tři věci, které je dobré zkontrolovat:",
       "groups": [
         {
-          "label": "Kde řeka stojí",
+          "label": "Aktuální stav",
           "text": "Aktuální simulovaný průtok oproti sezonnímu normálu a celému historickému rozpětí, takže na první pohled vidíte, zda je řeka nízká, normální nebo teče vysoko."
         },
         {
@@ -124,24 +124,24 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
         },
         {
           "label": "Povodňový kontext",
-          "text": "Sezonní riziko povodní posouzené vůči 2-, 5- a 20letým úrovním opakování odhadnutým z vlastní historie modelu – přičemž oficiální výstrahy zůstávají jasně oddělené a nadřazené."
+          "text": "Sezonní riziko povodní posouzené vůči 2-, 5- a 20letým průtokům odhadnutým z vlastní historie modelu – přičemž oficiální výstrahy zůstávají jasně oddělené a nadřazené."
         }
       ]
     },
     "river-weather": {
-      "lead": "Pohled na stav řeky ukazuje, jak plná teče řeka protékající daným místem a jak to odpovídá jejímu obvyklému rytmu v průběhu roku. Čte hydrologický model GloFAS – tatáž data, na nichž stojí povodňový pohled – ale zaměřuje se na běžný tok namísto rizika povodně. Tři věci, které je dobré zkontrolovat:",
+      "lead": "Pohled na stav řeky ukazuje, jaký průtok má řeka protékající daným místem a jak to odpovídá jejímu obvyklému rytmu v průběhu roku. Vychází z hydrologického modelu GloFAS – ze stejných dat, na nichž stojí povodňový pohled – ale zaměřuje se na běžný tok namísto rizika povodně. Tři věci, které je dobré zkontrolovat:",
       "groups": [
         {
-          "label": "Jak plná teče",
+          "label": "Kolik vody teče",
           "text": "Aktuální průtok v metrech krychlových za sekundu oproti sezonnímu normálu, takže řeka rozvodněná deštěm nebo stažená suchem je ihned patrná."
         },
         {
           "label": "Trend a výhled",
-          "text": "7-, 30- a 90denní trend a rozptyl ansámblové předpovědi, takže vidíte, zda toky stoupají, klesají nebo jsou setrvalé a jak si je model jistý."
+          "text": "7-, 30- a 90denní trend a rozptyl ansámblové předpovědi, takže vidíte, zda průtoky stoupají, klesají nebo jsou setrvalé a jak si je model jistý."
         },
         {
           "label": "Roční rytmus",
-          "text": "Vzorec toku měsíc po měsíci z historického záznamu – kdy pro tuto konkrétní řeku připadají období vysoké a nízké vody."
+          "text": "Průběh průtoku měsíc po měsíci z historického záznamu – kdy pro tuto konkrétní řeku připadají období vysoké a nízké vody."
         }
       ]
     }
@@ -224,7 +224,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
       "groups": [
         {
           "label": "Cómo está el río",
-          "text": "El caudal simulado actual frente al normal estacional y a su rango histórico completo, para que vea de un vistazo si el río circula bajo, normal o alto."
+          "text": "El caudal simulado actual frente al normal estacional y a su rango histórico completo, para que veas de un vistazo si el río circula bajo, normal o alto."
         },
         {
           "label": "Hacia dónde se dirige",
@@ -245,7 +245,7 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
         },
         {
           "label": "La tendencia y la perspectiva",
-          "text": "La tendencia a 7, 30 y 90 días y la dispersión del pronóstico por conjuntos, para que vea si los caudales aumentan, descienden o se mantienen estables y con cuánta confianza lo indica el modelo."
+          "text": "La tendencia a 7, 30 y 90 días y la dispersión del pronóstico por conjuntos, para que veas si los caudales aumentan, descienden o se mantienen estables y con cuánta confianza lo indica el modelo."
         },
         {
           "label": "El ritmo anual",
@@ -692,15 +692,15 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
       "groups": [
         {
           "label": "Hvor elva står",
-          "text": "Nåværende simulerte vannføring mot sesongnormalen og hele det historiske spennet, slik at du med et blikk kan se om elva renner lavt, normalt eller høyt."
+          "text": "Simulert vannføring nå mot sesongnormalen og hele det historiske spennet, slik at du med et blikk kan se om elva renner lavt, normalt eller høyt."
         },
         {
           "label": "Hvor den er på vei",
-          "text": "7-, 30- og 90-dagers trenden pluss spredningen i ensemblet med 50 medlemmer, slik at både en stigende elv og et voksende usikkerhetsbånd blir synlige."
+          "text": "Trenden over 7, 30 og 90 dager pluss spredningen i ensemblet med 50 medlemmer, slik at både en stigende elv og et voksende usikkerhetsbånd blir synlige."
         },
         {
           "label": "Flomkonteksten",
-          "text": "Sesongbasert flomrisiko vurdert mot 2-, 5- og 20-års gjentaksnivåer beregnet fra modellens egen historie – med offisielle varsler holdt tydelig atskilt og overordnet."
+          "text": "Sesongbasert flomrisiko vurdert mot nivåene for 2-, 5- og 20-årsflom beregnet fra modellens egen historie – med offisielle varsler holdt tydelig atskilt og overordnet."
         }
       ]
     },
@@ -713,11 +713,11 @@ export const FLOOD_VIEW_INTRO: Record<string, Record<string, ViewIntroContent>> 
         },
         {
           "label": "Trend og utsikter",
-          "text": "7-, 30- og 90-dagers trenden og spredningen i ensembleprognosen, slik at du kan se om vannføringen stiger, synker eller er stabil, og hvor sikker modellen er."
+          "text": "Trenden over 7, 30 og 90 dager og spredningen i ensembleprognosen, slik at du kan se om vannføringen stiger, synker eller er stabil, og hvor sikker modellen er."
         },
         {
           "label": "Årsrytmen",
-          "text": "Det månedlige strømningsmønsteret fra den historiske serien – når høyvanns- og lavvannssesongene inntreffer for nettopp denne elva."
+          "text": "Det månedlige vannføringsmønsteret fra den historiske serien – når høyvanns- og lavvannssesongene inntreffer for nettopp denne elva."
         }
       ]
     }
@@ -1250,21 +1250,21 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
     "flood-risk": [
       {
         "q": "Nahrazuje to oficiální povodňové výstrahy?",
-        "a": "Ne. Tento pohled zobrazuje simulovaný průtok řeky z modelu GloFAS pro kontext a včasné povědomí. Oficiální povodňové výstrahy, evakuační příkazy a bezpečnostní rozhodnutí vždy vydává národní povodňový úřad a složky civilní ochrany a mají přednost."
+        "a": "Ne. Tento pohled zobrazuje simulovaný průtok řeky z modelu GloFAS pro kontext a včasnou informovanost. Oficiální povodňové výstrahy, evakuační příkazy a bezpečnostní rozhodnutí vždy vydává národní povodňový úřad a složky civilní ochrany a mají přednost."
       },
       {
         "q": "Jak se riziko povodně určuje?",
-        "a": "Porovnává krátkodobou ansámblovou předpověď se 2-, 5- a 20letými úrovněmi opakování povodní odhadnutými z vlastního několik desetiletí dlouhého záznamu řeky. Pokud pravděpodobný průtok během příštího měsíce dosáhne úrovně opakování, zvýší se pásmo rizika."
+        "a": "Porovnává krátkodobou ansámblovou předpověď se 2-, 5- a 20letými průtoky odhadnutými z vlastního několik desetiletí dlouhého záznamu řeky. Pokud pravděpodobný průtok během příštího měsíce dosáhne některého z těchto N-letých průtoků, zvýší se pásmo rizika."
       },
       {
         "q": "Které řeky a místa jsou pokryty?",
-        "a": "Libovolné místo na světě s modelovaným říčním korytem v blízkosti. Údaje se přichytí k nejbližší buňce hlavního koryta GloFAS, takže i město pár kilometrů od řeky dostane průtok této řeky."
+        "a": "Libovolné místo na světě s modelovaným říčním korytem v blízkosti. Údaje se vztahují k nejbližší buňce hlavního koryta GloFAS, takže i město pár kilometrů od řeky dostane průtok této řeky."
       }
     ],
     "river-weather": [
       {
         "q": "Co je průtok řeky?",
-        "a": "Průtok řeky je objem vody, který každou sekundu projde daným místem, měřený v metrech krychlových za sekundu (m³/s). Stoupá s deštěm a táním sněhu a klesá v obdobích sucha, takže je přímým měřítkem toho, jak plná řeka teče."
+        "a": "Průtok řeky je objem vody, který každou sekundu projde daným místem, měřený v metrech krychlových za sekundu (m³/s). Stoupá s deštěm a táním sněhu a klesá v obdobích sucha, takže je přímým měřítkem toho, kolik vody řekou teče."
       },
       {
         "q": "Jde o oficiální vodočet?",
@@ -1340,11 +1340,11 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
     "flood-risk": [
       {
         "q": "¿Sustituye esto a los avisos oficiales de inundación?",
-        "a": "No. Esta vista muestra el caudal simulado del río a partir del modelo GloFAS con fines de contexto y aviso temprano. Los avisos oficiales de inundación, las órdenes de evacuación y las decisiones de seguridad proceden siempre de su autoridad nacional de inundaciones y de su servicio de protección civil, y tienen prioridad."
+        "a": "No. Esta vista muestra el caudal simulado del río a partir del modelo GloFAS con fines de contexto y aviso temprano. Los avisos oficiales de inundación, las órdenes de evacuación y las decisiones de seguridad proceden siempre de tu autoridad nacional de inundaciones y de tu servicio de protección civil, y tienen prioridad."
       },
       {
         "q": "¿Cómo se calcula el riesgo de inundación?",
-        "a": "Compara el pronóstico por conjuntos a corto plazo frente a los niveles de retorno de crecida de 2, 5 y 20 años estimados a partir del propio registro de varias décadas del río. Un caudal plausible que alcance un nivel de retorno dentro del próximo mes eleva la banda de riesgo."
+        "a": "Compara el pronóstico por conjuntos a corto plazo con los niveles de retorno de crecida de 2, 5 y 20 años estimados a partir del propio registro de varias décadas del río. Un caudal plausible que alcance un nivel de retorno dentro del próximo mes eleva la banda de riesgo."
       },
       {
         "q": "¿Qué ríos y lugares están cubiertos?",
@@ -1358,7 +1358,7 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
       },
       {
         "q": "¿Es esto una estación de aforo oficial?",
-        "a": "No. Las cifras las simula el modelo hidrológico GloFAS a través de Open-Meteo, no se leen de una estación de aforo física. Son coherentes en todo el mundo y se actualizan a diario, pero para niveles y avisos oficiales consulte a su servicio hidrológico nacional."
+        "a": "No. Las cifras las simula el modelo hidrológico GloFAS a través de Open-Meteo, no se leen de una estación de aforo física. Son coherentes en todo el mundo y se actualizan a diario, pero para niveles y avisos oficiales consulta a tu servicio hidrológico nacional."
       },
       {
         "q": "¿Hasta cuándo alcanza el pronóstico?",
@@ -1734,7 +1734,7 @@ export const FLOOD_VIEW_FAQ: Record<string, Record<string, ViewFaqItem[]>> = {
       },
       {
         "q": "Hvordan beregnes flomrisikoen?",
-        "a": "Den sammenligner ensembleprognosen for den nærmeste tiden mot 2-, 5- og 20-års gjentaksnivåer for flom, beregnet fra elvas egen mangeårige historikk. En sannsynlig vannføring som når et gjentaksnivå i løpet av den neste måneden, hever risikonivået."
+        "a": "Den sammenligner ensembleprognosen for den nærmeste tiden med nivåene for 2-, 5- og 20-årsflom, beregnet fra elvas egen mangeårige historikk. En sannsynlig vannføring som når et gjentaksnivå i løpet av den neste måneden, hever risikonivået."
       },
       {
         "q": "Hvilke elver og steder dekkes?",

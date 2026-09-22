@@ -122,12 +122,12 @@ export const PRO_FAQ: Record<string, ProFaqItem[]> = {
     { q: "Από πού προέρχονται τα δεδομένα και πόσο συχνά ενημερώνονται;", a: "Ο πίνακας υπολογίζεται από δεδομένα αριθμητικών μοντέλων καιρού μέσω Open-Meteo και ενημερώνεται αυτόματα. Κάθε τιμή αντικατοπτρίζει την πιο πρόσφατη διαθέσιμη εκτέλεση μοντέλου για την ακριβή τοποθεσία σας, και μια σήμανση δείχνει πόσο πριν ενημερώθηκε." },
   ],
   cs: [
-    { q: "Co znamenají letové kategorie VFR, MVFR, IFR a LIFR?", a: "Klasifikují letové podmínky podle odhadnuté základny oblačnosti a dohlednosti: VFR je jasno, MVFR mezní, IFR vyžaduje přístroje a LIFR je nejvíce omezující. Panel vždy zobrazuje omezenější z obou hodnot." },
+    { q: "Co znamenají letové kategorie VFR, MVFR, IFR a LIFR?", a: "Klasifikují letové podmínky podle odhadnuté základny oblačnosti a dohlednosti: VFR znamená podmínky bez omezení, MVFR mezní, IFR vyžaduje přístroje a LIFR je nejvíce omezující. Panel vždy zobrazuje omezenější z obou hodnot." },
     { q: "Co udává riziko bouřky (CAPE)?", a: "CAPE – dostupná konvektivní potenciální energie v joulech na kilogram – měří nestabilitu atmosféry. Vyšší hodnoty znamenají více energie pro bouřky; úroveň je zmírněna pravděpodobností srážek, aby se nepřeceňovala suchá nestabilita." },
     { q: "Co je ET₀ (referenční evapotranspirace)?", a: "ET₀ odhaduje, kolik milimetrů vody ztratí referenční travnatý povrch za den odpařováním a transpirací. Je to standardní míra pro plánování závlahy: porovnejte ji se srážkami a uvidíte denní vodní bilanci." },
-    { q: "Co udává deficit tlaku vodní páry (VPD)?", a: "VPD v kilopascalech je rozdíl mezi tím, kolik vlhkosti by vzduch mohl pojmout a kolik pojme. Optimální rozmezí (asi 0,8–1,2 kPa) udržuje rovnoměrnou transpiraci; příliš nízké podporuje plísně, příliš vysoké způsobuje tepelný stres." },
-    { q: "Jak se počítá riziko požáru?", a: "Kombinuje teplotu, nízkou vlhkost a vítr do skóre 0–100, které po suchých obdobích dále roste. Je to obecné vodítko k zápalnosti vegetace, nikoli oficiální index nebezpečí požáru vaší autority." },
-    { q: "Jak vznikají zahradní doporučení?", a: "Rady k zálivce, setí, sekání a riziku plísní kombinují vlhkost půdy v kořenové zóně a teplotu půdy v 6 cm se srážkami, evapotranspirací a vlhkostí – setí se stává příznivým, jakmile se půda ohřeje nad zhruba 8 °C a nehrozí mráz." },
+    { q: "Co udává deficit tlaku vodní páry (VPD)?", a: "VPD v kilopascalech je rozdíl mezi tím, kolik vlhkosti by vzduch mohl pojmout a kolik jí skutečně obsahuje. Optimální rozmezí (asi 0,8–1,2 kPa) udržuje rovnoměrnou transpiraci; příliš nízký VPD podporuje houbové choroby, příliš vysoký způsobuje tepelný stres." },
+    { q: "Jak se počítá riziko požáru?", a: "Kombinuje teplotu, nízkou vlhkost a vítr do skóre 0–100, které po suchých obdobích dále roste. Je to obecné vodítko k zápalnosti vegetace, nikoli oficiální stupeň požárního nebezpečí vyhlášený místními úřady." },
+    { q: "Jak vznikají zahradní doporučení?", a: "Rady k zálivce, setí, sekání a riziku plísní kombinují vlhkost půdy v kořenové zóně a teplotu půdy v hloubce 6 cm se srážkami, evapotranspirací a vlhkostí – pro setí jsou podmínky příznivé, jakmile se půda ohřeje nad zhruba 8 °C a nehrozí mráz." },
     { q: "Odkud data pocházejí a jak často se aktualizují?", a: "Panel se počítá z dat numerických předpovědních modelů přes Open-Meteo a aktualizuje se automaticky. Každá hodnota odráží nejnovější dostupný běh modelu pro vaši přesnou polohu a odznak ukazuje, jak dávno proběhla poslední aktualizace." },
   ],
   sk: [
@@ -182,7 +182,7 @@ export const PRO_FAQ: Record<string, ProFaqItem[]> = {
     { q: "Hva sier damptrykksunderskuddet (VPD)?", a: "VPD, i kilopascal, er forskjellen mellom hvor mye fukt luften kunne holde og hvor mye den holder. Et optimalt område (rundt 0,8–1,2 kPa) holder jevn transpirasjon; for lavt fremmer sopp, for høyt gir varmestress." },
     { q: "Hvordan beregnes brannfaren?", a: "Den kombinerer temperatur, lav luftfuktighet og vind til en poengsum 0–100, som øker ytterligere etter tørre perioder. Det er en generell veiledning om vegetasjonens antennelighet – ikke en offisiell brannfareindeks fra myndigheten din." },
     { q: "Hvordan blir hagerådene til?", a: "Rådene om vanning, såing, klipping og soppfare kombinerer jordfuktigheten i rotsonen og jordtemperaturen på 6 cm med nedbør, fordamping og luftfuktighet – såing blir gunstig når jorda varmes over rundt 8 °C uten frost i sikte." },
-    { q: "Hvor kommer dataene fra, og hvor ofte oppdateres de?", a: "Tavlen beregnes fra numeriske værmodelldata via Open-Meteo og oppdateres automatisk. Hver verdi gjenspeiler den nyeste tilgjengelige modellkjøringen for din nøyaktige plassering, og et merke viser hvor lenge siden den ble oppdatert." },
+    { q: "Hvor kommer dataene fra, og hvor ofte oppdateres de?", a: "Tavlen beregnes fra numeriske værmodelldata via Open-Meteo og oppdateres automatisk. Hver verdi gjenspeiler den nyeste tilgjengelige modellkjøringen for din nøyaktige plassering, og et merke viser hvor lenge det er siden den sist ble oppdatert." },
   ],
   bg: [
     { q: "Какво означават летателните категории VFR, MVFR, IFR и LIFR?", a: "Класифицират условията за полет според оценената долна граница на облаците и видимостта: VFR е ясно, MVFR гранично, IFR изисква прибори, а LIFR е най-ограничаващо. Таблото винаги показва по-ограничаващата от двете." },
@@ -378,7 +378,7 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
       { label: "Energía solar y eólica", text: "Radiación solar de onda corta y una estimación de producción fotovoltaica, además de rachas y viento a 80 m para la planificación de turbinas y cubiertas." },
       { label: "Aviación", text: "Categorías de vuelo VFR / MVFR / IFR / LIFR según el techo de nubes y la visibilidad, junto con la energía tormentosa (CAPE) moderada por la probabilidad de lluvia." },
       { label: "Agricultura y suelo", text: "Humedad del suelo en la zona radicular, temperatura del suelo a 6 cm, evapotranspiración de referencia (ET₀) y déficit de presión de vapor (VPD), con indicaciones claras de riego, siembra y siega." },
-      { label: "Marina", text: "Altura de las olas y del oleaje de fondo para condiciones costeras y de mar abierto." },
+      { label: "Marina", text: "Altura de las olas y del mar de fondo para condiciones costeras y de mar abierto." },
       { label: "Confort y atmósfera", text: "Temperatura aparente, humedad, presión, visibilidad y un índice de riesgo de incendio." },
     ],
   },
@@ -485,10 +485,10 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
   cs: {
     lead: "Panel počasí Pro proměňuje numerickou předpověď pro vaši přesnou polohu na 16 specializovaných ukazatelů: signály, podle kterých v praxi plánují provozovatelé solárních elektráren, piloti, farmáři, námořníci a údržbáři hřišť. Každá hodnota se počítá naživo z nejnovějšího běhu modelu přes Open-Meteo a je seskupena do pěti témat:",
     groups: [
-      { label: "Solární a větrná energie", text: "Krátkovlnné sluneční záření a odhad fotovoltaického výnosu, a také nárazy a vítr v 80 m pro plánování turbín a střech." },
+      { label: "Solární a větrná energie", text: "Krátkovlnné sluneční záření a odhad fotovoltaického výnosu, a také nárazy a vítr v 80 m pro plánování větrných turbín a střešních instalací." },
       { label: "Letectví", text: "Letové kategorie VFR / MVFR / IFR / LIFR podle základny oblačnosti a dohlednosti, s energií bouřek (CAPE) zmírněnou pravděpodobností deště." },
-      { label: "Zemědělství a půda", text: "Vlhkost půdy v kořenové zóně, teplota půdy v 6 cm, referenční evapotranspirace (ET₀) a deficit tlaku vodní páry (VPD), s jasnými pokyny k zalévání, setí a sečení." },
-      { label: "Mořské", text: "Výška vln a vlnění pro pobřežní podmínky a podmínky na otevřeném moři." },
+      { label: "Zemědělství a půda", text: "Vlhkost půdy v kořenové zóně, teplota půdy v hloubce 6 cm, referenční evapotranspirace (ET₀) a deficit tlaku vodní páry (VPD), s jasnými pokyny k zalévání, setí a sečení." },
+      { label: "Moře", text: "Výška vln a vlnění pro pobřežní podmínky a podmínky na otevřeném moři." },
       { label: "Komfort a atmosféra", text: "Pocitová teplota, vlhkost, tlak, dohlednost a ukazatel požárního rizika." },
     ],
   },
@@ -505,10 +505,10 @@ export const PRO_INTRO: Record<string, ProIntroContent> = {
   nb: {
     lead: "Pro-værtavlen gjør den numeriske prognosen for din nøyaktige plassering om til 16 spesialiserte mål: signalene som solkraftoperatører, piloter, bønder, seilere og baneansvarlige faktisk planlegger etter. Hver verdi beregnes live fra den nyeste modellkjøringen via Open-Meteo og grupperes i fem temaer:",
     groups: [
-      { label: "Sol- og vindenergi", text: "Kortbølget solstråling og et anslag av solcelleutbyttet, samt vindkast og vind i 80 m til turbin- og takplanlegging." },
+      { label: "Sol- og vindenergi", text: "Kortbølget solstråling og et anslag over solcelleutbyttet, samt vindkast og vind i 80 m høyde til planlegging av vindturbiner og takanlegg." },
       { label: "Luftfart", text: "Flykategorier VFR / MVFR / IFR / LIFR ut fra skybase og sikt, med tordenenergi (CAPE) dempet av regnsannsynligheten." },
       { label: "Landbruk og jord", text: "Jordfuktighet i rotsonen, jordtemperatur i 6 cm, referansefordamping (ET₀) og damptrykksunderskudd (VPD), med tydelige anvisninger om vanning, såing og klipping." },
-      { label: "Marint", text: "Bølge- og dønningshøyde for kyst- og åpenvannsforhold." },
+      { label: "Hav", text: "Bølge- og dønningshøyde langs kysten og på åpent hav." },
       { label: "Komfort og atmosfære", text: "Følt temperatur, luftfuktighet, lufttrykk, sikt og en brannrisikoscore." },
     ],
   },

@@ -17,7 +17,7 @@ export const FLOOD_FAN_LOCALES: Partial<Record<PageLang, Record<string, string>>
   },
   cs: {
     "hydro.members": "50 členů ansámblu",
-    "hydro.ensembleFanNote": "Každý z 50 členů ansámblu GloFAS představuje jeden pravděpodobný průběh průtoku. Tam, kde nitě zůstávají těsně u sebe, je předpověď spolehlivá; tam, kde se rozbíhají do vějíře, je nejistá. Silná čára je medián členů.",
+    "hydro.ensembleFanNote": "Každý z 50 členů ansámblu GloFAS představuje jeden pravděpodobný průběh průtoku. Tam, kde křivky zůstávají těsně u sebe, je předpověď spolehlivá; tam, kde se rozbíhají do vějíře, je nejistá. Silná čára je medián členů.",
   },
   da: {
     "hydro.members": "50 ensemblemedlemmer",
@@ -29,7 +29,7 @@ export const FLOOD_FAN_LOCALES: Partial<Record<PageLang, Record<string, string>>
   },
   es: {
     "hydro.members": "50 miembros del conjunto",
-    "hydro.ensembleFanNote": "Cada uno de los 50 miembros del conjunto GloFAS, cada uno una trayectoria de caudal plausible. Donde los hilos se mantienen juntos, la previsión es fiable; donde se abren en abanico, es incierta. La línea gruesa es la mediana de los miembros.",
+    "hydro.ensembleFanNote": "Los 50 miembros del conjunto GloFAS, cada uno de ellos una trayectoria de caudal plausible. Donde los hilos se mantienen juntos, la previsión es fiable; donde se abren en abanico, es incierta. La línea gruesa es la mediana de los miembros.",
   },
   et: {
     "hydro.members": "50 ansambliliiget",

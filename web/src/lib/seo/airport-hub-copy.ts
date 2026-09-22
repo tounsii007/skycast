@@ -62,7 +62,7 @@ export const AIRPORT_HUB_COPY: Partial<Record<PageLang, Record<string, string>>>
     intro1:
       "La meteorología aeronáutica responde a una pregunta distinta de la del tiempo urbano: no si hace falta abrigo, sino si un avión puede despegar, aproximarse y aterrizar. Cuatro valores lo deciden: hasta dónde ve el piloto a lo largo de la pista, a qué altura está el techo de nubes sobre ella, cuánto viento cruza la pista en lugar de recorrerla, y si temperatura y punto de rocío están lo bastante cerca para formar niebla o engelamiento.",
     intro2:
-      "Interesa a pilotos privados y de planeador que preparan un vuelo, a operadores de dron obligados a mantener el contacto visual y a viajeros con una conexión ajustada que quieren saber por qué se acumulan las salidas. Cada página de aeropuerto calcula las coordenadas del propio campo con los principales modelos globales, las traduce a la categoría de vuelo (VFR/MVFR/IFR/LIFR) y a una línea codificada tipo METAR, y se actualiza cada media hora. Es material de planificación, no un briefing oficial: el METAR y el TAF vinculantes los publica tu autoridad aeronáutica.",
+      "Interesa a pilotos privados y de planeador que preparan un vuelo, a operadores de dron obligados a mantener el contacto visual y a viajeros con una conexión ajustada que quieren saber por qué se acumulan las salidas. Cada página de aeropuerto calcula con los principales modelos globales el tiempo en las coordenadas del propio campo, lo traduce a la categoría de vuelo (VFR/MVFR/IFR/LIFR) y a una línea codificada tipo METAR, y se actualiza cada media hora. Es material de planificación, no un briefing oficial: el METAR y el TAF vinculantes los publica tu autoridad aeronáutica.",
     popularTitle: "Aeropuertos más buscados",
     directoryTitle: "Todos los aeropuertos por país",
     directoryNote:
@@ -270,7 +270,7 @@ export const AIRPORT_HUB_COPY: Partial<Record<PageLang, Record<string, string>>>
     intro1:
       "Flyvær svarer på et annet spørsmål enn et byvarsel: ikke om du trenger jakke, men om et fly kan ta av, gå inn for landing og lande. Fire verdier avgjør det – hvor langt flygeren ser langs rullebanen, hvor lavt skybasen ligger over den, hvor mye av vinden som blåser på tvers av banen i stedet for langs den, og om temperatur og duggpunkt ligger nær nok til at tåke eller ising kan oppstå.",
     intro2:
-      "Det angår privat- og seilflygere som planlegger en tur, droneoperatører som må ha fri sikt til farkosten, og reisende med kort overgang som vil vite hvorfor avgangene hoper seg opp. Hver flyplasside regner ut flyplassens egne koordinater fra de ledende globale modellene, oversetter dem til flykategori (VFR/MVFR/IFR/LIFR) og en kodet METAR-lignende linje, og oppdateres hver halvtime. Det er planleggingsmateriale, ikke en offisiell briefing: bindende METAR og TAF kommer fra luftfartsmyndigheten din.",
+      "Det angår privat- og seilflygere som planlegger en tur, droneoperatører som må ha fri sikt til farkosten, og reisende med kort overgang som vil vite hvorfor avgangene hoper seg opp. Hver flyplasside kjører de ledende globale modellene for flyplassens egne koordinater, oversetter resultatet til flykategori (VFR/MVFR/IFR/LIFR) og en kodet METAR-lignende linje, og oppdateres hver halvtime. Det er planleggingsmateriale, ikke en offisiell briefing: bindende METAR og TAF kommer fra luftfartsmyndigheten din.",
     popularTitle: "Mest søkte flyplasser",
     directoryTitle: "Alle flyplasser etter land",
     directoryNote:
@@ -280,7 +280,7 @@ export const AIRPORT_HUB_COPY: Partial<Record<PageLang, Record<string, string>>>
       "Skybasen er høyden over rullebanen der det laveste skylaget som dekker mer enn halve himmelen ligger, oppgitt i fot. Den avgjør hvor sent i innflygingen flygeren ser banen: over 3 000 fot er plassen VFR, mellom 1 000 og 3 000 fot MVFR, og under 1 000 fot gjelder instrumentprosedyrer. Vi anslår den ut fra forskjellen mellom temperatur og duggpunkt sammen med skydekket – altså en modellverdi, ikke en observasjon.",
     faqXwindQ: "Ved hvilken sidevind blir det kritisk?",
     faqXwindA:
-      "Bare den delen av vinden som står vinkelrett på banen teller. Lette skolefly er vanligvis sertifisert for rundt 25 km/t (15 knop) sidevind, rutefly for 65–100 km/t (35–55 knop) avhengig av type og av om banen er våt eller isete. En vind på 40 km/t som står 30 grader på baneretningen gir 20 km/t sidevind; samme vind rett på tvers gir alle 40. Hver flyplasside deler dagens vind i mot-, side- og medvind for hver rullebane.",
+      "Bare den delen av vinden som står vinkelrett på banen teller. Lette skolefly er vanligvis sertifisert for rundt 25 km/t (15 knop) sidevind, rutefly for 65–100 km/t (35–55 knop) avhengig av type og av om banen er våt eller isete. En vind på 40 km/t som står 30 grader på baneretningen gir 20 km/t sidevind; samme vind rett på tvers gir hele 40. Hver flyplasside deler dagens vind i mot-, side- og medvind for hver rullebane.",
   },
   bg: {
     intro1:
@@ -414,7 +414,7 @@ export const AIRPORT_HUB_COPY: Partial<Record<PageLang, Record<string, string>>>
     intro1:
       "Letecké počasí odpovídá na jinou otázku než městská předpověď: ne zda potřebuješ bundu, ale zda letadlo může vzlétnout, přiblížit se a přistát. Rozhodují čtyři veličiny – jak daleko pilot dohlédne podél dráhy, jak nízko nad ní leží základna oblačnosti, kolik větru fouká napříč dráhou místo podél ní a zda jsou teplota a rosný bod dost blízko na vznik mlhy nebo námrazy.",
     intro2:
-      "Týká se to soukromých a větroňových pilotů při přípravě letu, operátorů dronů vázaných na vizuální kontakt a cestujících s těsným přestupem, kteří chtějí vědět, proč se odlety hromadí. Každá stránka letiště počítá souřadnice samotného letiště z předních globálních modelů, převádí je na kategorii letu (VFR/MVFR/IFR/LIFR) a na kódovaný řádek ve stylu METAR a obnovuje se každou půlhodinu. Je to podklad pro plánování, ne oficiální briefing: závazný METAR a TAF vydává tvůj letecký úřad.",
+      "Týká se to soukromých a větroňových pilotů při přípravě letu, operátorů dronů vázaných na vizuální kontakt a cestujících s těsným přestupem, kteří chtějí vědět, proč se odlety hromadí. Každá stránka letiště počítá počasí přímo pro souřadnice letiště z předních globálních modelů, převádí ho na kategorii letu (VFR/MVFR/IFR/LIFR) a na kódovaný řádek ve stylu METAR a obnovuje se každou půlhodinu. Je to podklad pro plánování, ne oficiální briefing: závazný METAR a TAF vydává tvůj letecký úřad.",
     popularTitle: "Nejhledanější letiště",
     directoryTitle: "Všechna letiště podle zemí",
     directoryNote:

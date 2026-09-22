@@ -78,19 +78,19 @@ export const ABOUT_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     sourcesH: "De dónde vienen los datos",
     sourceOpenMeteo: "La capa que agrupa lo que consultan estas páginas: ejecuciones de modelos globales y regionales, calidad del aire, polen y el archivo de reanálisis, a través de una API abierta.",
     sourceMetNo: "El Instituto Meteorológico Noruego: la segunda fuente independiente que mantiene disponible una ubicación cuando la principal está saturada.",
-    sourceDwd: "El servicio meteorológico alemán ejecuta ICON, el modelo de alta resolución que aporta Europa central a la mezcla.",
+    sourceDwd: "El servicio meteorológico alemán ejecuta ICON, el modelo de alta resolución que aporta a la mezcla el detalle sobre Europa central.",
     sourceEcmwf: "El Centro Europeo de Previsiones Meteorológicas a Medio Plazo: el modelo global de referencia y, con ERA5, el reanálisis que hay detrás de cada media climática y cada récord de este sitio.",
     sourceCams: "El Servicio de Vigilancia Atmosférica de Copernicus aporta los campos de contaminantes y polen que hay tras las páginas de calidad del aire y polen.",
     blendH: "Cómo se combinan los modelos",
     blendBody1:
       "La mayoría de las páginas muestra una sola fila de números, pero esa fila no es un único modelo. Para cada hora consultamos varias ejecuciones independientes y tomamos su mezcla como mejor estimación, porque ningún modelo gana en todas partes: uno resuelve mejor la niebla costera, otro el sotavento de una cordillera, un tercero la trayectoria de una tormenta de verano.",
     blendBody2:
-      "La «concordancia entre modelos» que aparece en la portada y en las páginas de fiabilidad de la previsión es la dispersión entre esas ejecuciones. Cuando quedan dentro de un grado unas de otras, la confianza es alta y se puede planificar con el número. Cuando se dispersan más de cinco grados o ni siquiera coinciden en si va a llover, la confianza es baja, y eso conviene saberlo antes de decidir: por eso mostramos la discrepancia en lugar de esconderla tras una cifra limpia.",
+      "La «concordancia entre modelos» que aparece en la portada y en las páginas de fiabilidad de la previsión es la dispersión entre esas ejecuciones. Cuando difieren entre sí un grado o menos, la confianza es alta y se puede planificar con el número. Cuando se dispersan más de cinco grados o ni siquiera coinciden en si va a llover, la confianza es baja, y eso conviene saberlo antes de decidir: por eso mostramos la discrepancia en lugar de esconderla tras una cifra limpia.",
     blendBody3:
       "En concreto, la mezcla reúne cinco pasadas: best_match de Open-Meteo, el IFS del ECMWF, el ICON del DWD, el GFS de la NOAA y el GEM del servicio meteorológico canadiense. Las magnitudes continuas, como la temperatura y la velocidad del viento, se promedian sin ponderar; la dirección del viento, como media circular, porque el promedio de 350 y 10 grados es 0 y no 180. El símbolo del tiempo no se promedia: se decide por mayoría. Ningún modelo recibe una ventaja regional: allí donde uno acierta sistemáticamente más, eso se ve en la dispersión y no en una ponderación fijada a mano.",
     limitsH: "Dónde falla la previsión",
     limitsBody1:
-      "Las tormentas de verano son el caso más difícil: los modelos las sitúan en una región, no en una calle, de modo que una célula puede pasar a diez kilómetros y la página habrá acertado igualmente con la región. La niebla en valles y embolsamientos de aire frío es el segundo punto débil, porque se forma por debajo de la resolución de una malla global. La cota de nieve se desplaza unos cientos de metros de altitud. Y el polen es un producto europeo: fuera del dominio de CAMS preferimos no dar ningún valor en lugar de dar una conjetura.",
+      "Las tormentas de verano son el caso más difícil: los modelos las sitúan en una región, no en una calle, de modo que una célula puede pasar a diez kilómetros y la página habrá acertado igualmente con la región. La niebla en valles y embolsamientos de aire frío es el segundo punto débil, porque se forma por debajo de la resolución de una malla global. En montaña, la cota de nieve puede desviarse unos cientos de metros. Y el polen es un producto europeo: fuera del dominio de CAMS preferimos no dar ningún valor en lugar de dar una conjetura.",
     limitsBody2:
       "Los avisos oficiales siempre tienen prioridad. Si tu servicio meteorológico nacional emite un aviso de tormenta, inundación o calor, ese aviso manda: este sitio es orientación de modelos para planificar, no un sustituto.",
   },
@@ -375,21 +375,21 @@ export const ABOUT_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     whoBody:
       "Weathervio drives uavhengig, uten redaksjon og uten mediehus i ryggen. Det vokste ut av en enkel irritasjon: alle værapper viser ett tall, ingen sier hvor sikkert det tallet er, og nesten ingen kjenner bygda man faktisk bor i. Derfor er det bygd motsatt vei: hvert sted på jorda, og ærlighet om hvor mye modellene spriker.",
     sourcesH: "Hvor dataene kommer fra",
-    sourceOpenMeteo: "Samlelaget disse sidene spør: kjøringer av globale og regionale modeller, luftkvalitet, pollen og reanalysearkivet, gjennom ett åpent API.",
-    sourceMetNo: "Meteorologisk institutt – den uavhengige andrekilden som holder et sted oppløst når hovedstrømmen er belastet.",
-    sourceDwd: "Den tyske værtjenesten kjører ICON, høyoppløsningsmodellen som bærer Sentral-Europa i blandingen.",
+    sourceOpenMeteo: "Aggregeringslaget som disse sidene henter data fra: kjøringer av globale og regionale modeller, luftkvalitet, pollen og reanalysearkivet, gjennom ett åpent API.",
+    sourceMetNo: "Meteorologisk institutt – den uavhengige andrekilden som sørger for at et sted fortsatt dekkes når hovedkilden er overbelastet.",
+    sourceDwd: "Den tyske værtjenesten kjører ICON, høyoppløsningsmodellen som dekker Sentral-Europa i blandingen.",
     sourceEcmwf: "Det europeiske senteret for mellomlange værvarsler – den globale referansemodellen og, med ERA5, reanalysen bak hvert klimanormaltall og hver rekord på dette nettstedet.",
     sourceCams: "Copernicus' atmosfæreovervåkingstjeneste leverer felt med forurensning og pollen som luftkvalitets- og pollensidene hviler på.",
     blendH: "Hvordan modellene kombineres",
     blendBody1:
-      "De fleste sidene viser én rad med tall, men den raden er ikke én modell. For hver time spør vi flere uavhengige kjøringer og tar blandingen deres som beste anslag, for ingen modell vinner overalt: én takler kysttåke bedre, en annen lesiden av en fjellkjede, en tredje banen til et sommertordenvær.",
+      "De fleste sidene viser én rad med tall, men den raden er ikke én modell. For hver time henter vi flere uavhengige modellkjøringer og tar blandingen deres som beste anslag, for ingen modell vinner overalt: én takler kysttåke bedre, en annen lesiden av en fjellkjede, en tredje banen til et sommertordenvær.",
     blendBody2:
-      "«Modellsamsvar» som vises på forsiden og på sidene om varselsikkerhet, er spredningen mellom disse kjøringene. Når de lander innenfor omtrent én grad av hverandre, er tilliten høy og du kan planlegge etter tallet. Når de sprer seg over fem grader eller ikke engang er enige om det regner, er den lav – og det er verdt å vite før du bestemmer deg. Derfor viser vi uenigheten i stedet for å skjule den bak ett pent tall.",
+      "«Modellsamsvar» som vises på forsiden og på sidene om prognosesikkerhet, er spredningen mellom disse kjøringene. Når de lander innenfor omtrent én grad av hverandre, er tilliten høy og du kan planlegge etter tallet. Når de sprer seg over fem grader eller ikke engang er enige om det regner, er den lav – og det er verdt å vite før du bestemmer deg. Derfor viser vi uenigheten i stedet for å skjule den bak ett pent tall.",
     blendBody3:
       "Konkret går fem kjøringer inn i blandingen: best_match fra Open-Meteo, IFS fra ECMWF, ICON fra DWD, GFS fra NOAA og GEM fra den kanadiske værtjenesten. Kontinuerlige størrelser som temperatur og vindstyrke midles uten vekter, vindretningen som sirkulært gjennomsnitt, for gjennomsnittet av 350 og 10 grader er 0 og ikke 180. Værsymbolet midles ikke i det hele tatt, det avgjøres ved flertall. Ingen modell får en regional bonus: der en av dem er systematisk bedre, viser det seg i spredningen og ikke i en vekt vi har satt for hånd.",
     limitsH: "Der varselet er svakt",
     limitsBody1:
-      "Sommertordenvær er det vanskeligste tilfellet: modellene plasserer dem i en region, ikke i en gate, så en celle kan bomme på deg med ti kilometer, og for regionen hadde siden likevel rett. Tåke i daler og kaldluftsjøer er det andre svake punktet, fordi den dannes under oppløsningen i et globalt rutenett. Snøgrensa flytter seg med noen hundre høydemeter. Og pollen er et europeisk produkt: utenfor CAMS-området melder vi heller ingenting enn en gjetning.",
+      "Sommertordenvær er det vanskeligste tilfellet: modellene plasserer dem i en region, ikke i en gate, så en celle kan bomme på deg med ti kilometer, og for regionen hadde siden likevel rett. Tåke i daler og kaldluftsjøer er det andre svake punktet, fordi den dannes under oppløsningen i et globalt rutenett. I fjellet kan snøgrensa avvike med noen hundre høydemeter. Og pollen er et europeisk produkt: utenfor CAMS-området melder vi heller ingenting enn en gjetning.",
     limitsBody2:
       "Offisielle farevarsler går alltid foran. Når den nasjonale værtjenesten sender ut et storm-, flom- eller varmevarsel, er det dette som gjelder – dette nettstedet er modellstøtte til planlegging, ikke en erstatning.",
   },
@@ -582,10 +582,10 @@ export const ABOUT_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     whoBody:
       "Weathervio je provozováno nezávisle, bez redakce a bez mediálního domu za zády. Vzniklo z prosté nespokojenosti: každá aplikace na počasí ukáže jedno číslo, žádná neřekne, jak jisté to číslo je, a téměř žádná nezná vesnici, ve které člověk opravdu bydlí. Proto je postavené obráceně: každé místo na světě a upřímnost o tom, jak moc se modely rozcházejí.",
     sourcesH: "Odkud data pocházejí",
-    sourceOpenMeteo: "Slučující vrstva, na kterou se tyto stránky ptají: běhy globálních i regionálních modelů, kvalita ovzduší, pyl a archiv reanalýzy přes jedno otevřené API.",
+    sourceOpenMeteo: "Agregační vrstva, ze které tyto stránky čerpají: běhy globálních i regionálních modelů, kvalita ovzduší, pyl a archiv reanalýzy přes jedno otevřené API.",
     sourceMetNo: "Norský meteorologický ústav – nezávislý druhý zdroj, díky němuž se místo stále podaří najít, když je hlavní tok vytížený.",
-    sourceDwd: "Německá meteorologická služba počítá ICON, model s vysokým rozlišením, který ve směsi nese střední Evropu.",
-    sourceEcmwf: "Evropské středisko pro střednědobé předpovědi počasí – globální referenční model a s ERA5 reanalýza za každým klimatickým průměrem a každým rekordem na těchto stránkách.",
+    sourceDwd: "Německá meteorologická služba počítá ICON, model s vysokým rozlišením, na kterém ve směsi stojí předpověď pro střední Evropu.",
+    sourceEcmwf: "Evropské středisko pro střednědobé předpovědi počasí – globální referenční model a v podobě ERA5 také reanalýza, z níž vychází každý klimatický průměr a každý rekord na těchto stránkách.",
     sourceCams: "Služba Copernicus pro monitorování atmosféry dodává pole znečišťujících látek a pylu, na nichž stojí stránky o kvalitě ovzduší a pylu.",
     blendH: "Jak se modely kombinují",
     blendBody1:

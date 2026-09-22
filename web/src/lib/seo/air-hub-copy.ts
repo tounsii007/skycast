@@ -70,8 +70,8 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     colMetric: "Jahresmittel",
   },
   es: {
-    sentAqi: "El aire de {city} hoy: {band} — US AQI {aqi}, ICA europeo {eu} ({euBand}).",
-    sentAqiHere: "El aire aquí hoy: {band} — US AQI {aqi}, ICA europeo {eu} ({euBand}).",
+    sentAqi: "El aire de {city} hoy: {band} — ICA de EE. UU. {aqi}, ICA europeo {eu} ({euBand}).",
+    sentAqiHere: "El aire aquí hoy: {band} — ICA de EE. UU. {aqi}, ICA europeo {eu} ({euBand}).",
     sentDominant: "La mayor carga — {pollutant}: {value} µg/m³ ({level}).",
     sentPm: "Las partículas están en {pm25} µg/m³ de PM2.5 y {pm10} µg/m³ de PM10: {verdict}.",
     pmWho: "por debajo del valor guía anual de la OMS de 5 µg/m³",
@@ -333,7 +333,7 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     sentAqi: "Lufta i {city} i dag: {band} – US AQI {aqi}, europeisk AQI {eu} ({euBand}).",
     sentAqiHere: "Lufta her i dag: {band} – US AQI {aqi}, europeisk AQI {eu} ({euBand}).",
     sentDominant: "Den største belastningen kommer fra {pollutant}, på {value} µg/m³ ({level}).",
-    sentPm: "Partiklene ligger på {pm25} µg/m³ PM2.5 og {pm10} µg/m³ PM10 – {verdict}.",
+    sentPm: "Partiklene ligger på {pm25} µg/m³ PM2,5 og {pm10} µg/m³ PM10 – {verdict}.",
     pmWho: "under WHOs veiledende årsverdi på 5 µg/m³",
     pmEu: "mellom WHOs veiledende årsverdi på 5 µg/m³ og EUs grenseverdi på 25",
     pmOver: "over EUs grenseverdi på 25 µg/m³",
@@ -341,9 +341,9 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     allValues: "Alle luftverdier for {city}",
     limitsTitle: "WHOs veiledende verdier mot EUs grenseverdier",
     limitsLead:
-      "To sett tall beskriver den samme lufta. Verdens helseorganisasjon publiserer helsebaserte veiledende verdier: konsentrasjonen der ingen skade lar seg måle under. EU fastsetter rettslig bindende grenseverdier som veier helse mot det som er teknisk og økonomisk mulig. Siden 2021 har WHOs veiledende verdi for fine partikler vært 5 µg/m³ som årsmiddel; EUs gjeldende grenseverdi er fem ganger høyere.",
+      "To sett tall beskriver den samme lufta. Verdens helseorganisasjon publiserer helsebaserte veiledende verdier: nivået som det ikke lar seg påvise skade under. EU fastsetter rettslig bindende grenseverdier som veier helse mot det som er teknisk og økonomisk mulig. Siden 2021 har WHOs veiledende verdi for fine partikler vært 5 µg/m³ som årsmiddel; EUs gjeldende grenseverdi er fem ganger høyere.",
     limitsNote:
-      "Dette gapet er grunnen til at en by kan ligge i den europeiske indeksens klasse «god» og likevel ligge over nivået WHO regner som trygt: klassen måler etterlevelse av europeisk politikk, ikke medisinsk dokumentasjon. Det reviderte EU-direktivet fjerner halve avstanden fra 2030. Inntil da er klassen den juridiske påstanden og det nakne µg/m³-tallet den helsemessige.",
+      "Dette gapet er grunnen til at en by kan ligge i den europeiske indeksens klasse «god» og likevel ligge over nivået WHO regner som trygt: klassen måler etterlevelse av europeisk politikk, ikke medisinsk dokumentasjon. Det reviderte EU-direktivet halverer avstanden fra 2030. Inntil da viser klassen den juridiske vurderingen, og det nakne µg/m³-tallet den helsemessige.",
     colWho: "WHO-verdi",
     colEu: "EU-grenseverdi",
     colEu2030: "EU fra 2030",
@@ -518,10 +518,10 @@ export const AIR_HUB_COPY: Partial<Record<PageLang, Record<string, string>>> = {
     pmEu: "mezi roční doporučenou hodnotou WHO 5 µg/m³ a limitem EU 25",
     pmOver: "nad limitem EU 25 µg/m³",
     nowTitle: "Kvalita ovzduší právě teď tam, kde jsi",
-    allValues: "Všechny hodnoty kvality ovzduší pro {city}",
+    allValues: "Všechny hodnoty kvality ovzduší pro město {city}",
     limitsTitle: "Doporučení WHO a limity EU",
     limitsLead:
-      "Tentýž vzduch popisují dvě soustavy čísel. Světová zdravotnická organizace zveřejňuje hodnoty odvozené od zdraví: koncentraci, pod níž není měřitelná škoda. Evropská unie stanovuje právně závazné limitní hodnoty, které váží zdraví proti tomu, co je technicky a ekonomicky dosažitelné. Od roku 2021 je doporučení WHO pro jemné částice 5 µg/m³ jako roční průměr; platný limit EU je pětkrát vyšší.",
+      "Tentýž vzduch popisují dvě soustavy čísel. Světová zdravotnická organizace zveřejňuje hodnoty založené na dopadech na zdraví: koncentraci, pod níž není měřitelná škoda. Evropská unie stanovuje právně závazné limitní hodnoty, které váží zdraví proti tomu, co je technicky a ekonomicky dosažitelné. Od roku 2021 je doporučení WHO pro jemné částice 5 µg/m³ jako roční průměr; platný limit EU je pětkrát vyšší.",
     limitsNote:
       "Právě tato mezera je důvod, proč může město stát v pásmu „dobré“ evropského indexu a přesto překračovat úroveň, kterou WHO považuje za bezpečnou: pásmo měří dodržování evropské politiky, nikoli lékařské důkazy. Novelizovaná směrnice EU od roku 2030 zmenšuje odstup na polovinu. Do té doby je pásmo právním tvrzením a holé číslo v µg/m³ zdravotním.",
     colWho: "Hodnota WHO",

@@ -40,10 +40,10 @@ const Map<String, Map<String, String>> activityStrings = {
   "es": {
     "atv.title": "Actividades",
     "atv.hiking": "senderismo",
-    "atv.running": "running",
+    "atv.running": "correr",
     "atv.cycling": "ciclismo",
-    "atv.camping": "acampada",
-    "atv.grilling": "barbacoa",
+    "atv.camping": "acampar",
+    "atv.grilling": "hacer barbacoa",
     "band.excellent": "Excelente",
     "band.good": "Bueno",
     "band.fair": "Regular",

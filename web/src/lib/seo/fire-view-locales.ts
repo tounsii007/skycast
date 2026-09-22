@@ -342,7 +342,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
         },
         {
           "label": "Složky",
-          "text": "Hodnoty za skóre: teplota, denní minimum vlhkosti, nejsilnější vítr, sytostní doplněk vodní páry (jak moc je vzduch žíznivý) a kolik dní uplynulo od posledního vydatnějšího deště."
+          "text": "Hodnoty, ze kterých skóre vychází: teplota, denní minimum vlhkosti, nejsilnější vítr, sytostní doplněk vodní páry (jak moc je vzduch žíznivý) a kolik dní uplynulo od posledního vydatnějšího deště."
         },
         {
           "label": "Výhled na 7 dní",
@@ -361,7 +361,7 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
       },
       {
         "q": "Proč tolik záleží na „dnech bez deště“?",
-        "a": "Právě vlhkost hořlavého materiálu rozhoduje, zda vegetace vzplane a ponese oheň. Dlouhé sucho vysušuje trávu, křoví a hrabanku bez ohledu na počasí daného dne, takže nebezpečí stále stoupá i za klidného dne – proto index přenáší sucho měřené počtem dní bez deště skrz celý výhled."
+        "a": "Právě vlhkost hořlavého materiálu rozhoduje, zda vegetace vzplane a bude šířit oheň. Dlouhé sucho vysušuje trávu, křoví a hrabanku bez ohledu na počasí daného dne, takže nebezpečí stále stoupá i za klidného dne – proto index přenáší sucho měřené počtem dní bez deště skrz celý výhled."
       }
     ]
   },
@@ -532,18 +532,18 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
   },
   "nb": {
     "intro": {
-      "lead": "Skogbranner starter og sprer seg når fire ting faller sammen: varme, tørr luft, vind og vegetasjon som ikke har sett regn på en stund. Det finnes ingen enkelt ferdig indeks for det, så denne visningen kombinerer ingrediensene til en tolkbar brannfarescore på 0–100 for et hvilket som helst sted, viser hver ingrediens bak den og fremskriver faren over den kommende uken. Det er modellveiledning for å forstå forholdene – ikke en offisiell brannvarsling. Tre ting å sjekke:",
+      "lead": "Skogbranner starter og sprer seg når fire ting faller sammen: varme, tørr luft, vind og vegetasjon som ikke har sett regn på en stund. Det finnes ingen enkelt ferdig indeks for det, så denne visningen kombinerer ingrediensene til en tolkbar brannfarescore på 0–100 for et hvilket som helst sted, viser hver ingrediens bak den og fremskriver faren over den kommende uken. Det er modellveiledning for å forstå forholdene – ikke et offisielt farevarsel. Tre ting å sjekke:",
       "groups": [
         {
           "label": "Brannfarescore",
-          "text": "En score på 0–100 med navngitte bånd fra lav til ekstrem, bygget på varmen, den lave luftfuktigheten, vinden og tørken som driver brannatferden – slik at ett tall forteller deg hvor tent forholdene er i dag."
+          "text": "En score på 0–100 med navngitte nivåer fra lav til ekstrem, bygget på varmen, den lave luftfuktigheten, vinden og tørken som driver brannatferden – slik at ett tall forteller deg hvor brannutsatt terrenget er i dag."
         },
         {
           "label": "Ingrediensene",
-          "text": "Verdiene bak scoren: temperatur, dagens laveste luftfuktighet, toppvinden, damptrykksdefisittet (hvor tørst luften er) og hvor mange dager det er siden nevneverdig regn."
+          "text": "Verdiene bak scoren: temperatur, dagens laveste luftfuktighet, toppvinden, damptrykksdefisitten (hvor tørst luften er) og hvor mange dager det er siden nevneverdig regn."
         },
         {
-          "label": "7-dagers utsikt",
+          "label": "Utsikter for 7 dager",
           "text": "Brannfarescoren fremskrevet gjennom den kommende uken, med tørken ført videre, slik at en tiltakende brannværperiode blir synlig før den topper seg."
         }
       ]
@@ -554,12 +554,12 @@ export const FIRE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; faq: V
         "a": "Den kombinerer ingrediensene som driver skogbrannatferd til en score på 0–100: lav relativ luftfuktighet, sterk vind, høy temperatur og forutgående tørke (dager siden nevneverdig regn), der en våt dag senker den kraftig. Det er et transparent, tolkbart mål – med tyngre vekt på luftfuktighet og vind – snarere enn en offisiell myndighetsindeks."
       },
       {
-        "q": "Er dette en offisiell brannvarsling?",
+        "q": "Er dette et offisielt farevarsel om skogbrannfare?",
         "a": "Nei. Det er modellveiledning avledet fra Open-Meteos prognosedata for å hjelpe deg med å forstå brannværforhold. Offisielle brannfarevurderinger og bålforbud kommer fra nasjonale myndigheter (for eksempel et brannvesen eller en skogmyndighet) og har alltid forrang. Ta aldri beslutninger om sikkerhet eller bålbrenning ut fra denne siden alene."
       },
       {
         "q": "Hvorfor betyr «dager siden regn» så mye?",
-        "a": "Brenselfuktigheten avgjør om vegetasjonen antenner og fører ilden videre. En lang tørkeperiode tørker ut gress, kratt og strøfall uansett dagens vær, så faren fortsetter å stige selv på en rolig dag – som er grunnen til at scoren fører tørken i form av dager siden regn videre gjennom utsikten."
+        "a": "Brenselfuktigheten avgjør om vegetasjonen antenner og fører ilden videre. En lang tørkeperiode tørker ut gress, kratt og strøfall uansett dagens vær, så faren fortsetter å stige selv på en rolig dag – som er grunnen til at scoren fører tørken i form av dager siden regn videre gjennom hele varselperioden."
       }
     ]
   },

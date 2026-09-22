@@ -122,7 +122,7 @@ export const NEWS_EXTRA_3_LOCALES: Partial<Record<PageLang, Record<string, strin
     "news.pollen.label": "Pyl v Německu",
     "news.pollen.lead": "Nejvyšší pylová zátěž v Německu je právě teď ve městě {city} – {value} zrn/m³. Zde je živý žebříček pylu napříč {count} německými městy, aktualizovaný každou hodinu.",
     "news.pollen.explainTitle": "Jak číst množství pylu",
-    "news.pollen.explainBody": "Množství pylu je počet pylových zrn v krychlovém metru vzduchu a zahrnuje hlavní spouštěče sezony – trávy, břízu, olši, pelyněk a další. Už mírná hodnota může u alergiků vyvolat kýchání, svědění očí a rýmu, přičemž hodnoty bývají nejvyšší za teplých, suchých a větrných rán. Déšť vzduch na chvíli pročistí, proto si před plánováním času venku zkontrolujte žebříček a při vysokých hodnotách nechte okna zavřená.",
+    "news.pollen.explainBody": "Množství pylu je počet pylových zrn v krychlovém metru vzduchu a zahrnuje hlavní alergeny sezony – trávy, břízu, olši, pelyněk a další. Už mírná hodnota může u alergiků vyvolat kýchání, svědění očí a rýmu, přičemž hodnoty bývají nejvyšší za teplých, suchých a větrných rán. Déšť vzduch na chvíli pročistí, proto si před plánováním času venku zkontrolujte žebříček a při vysokých hodnotách nechte okna zavřená.",
   },
   sk: {
     "news.pollen.metaTitle": "Peľ v Nemecku – živý rebríček alergií",

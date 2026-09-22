@@ -484,7 +484,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     "metaDesc": "Jak se podle projekcí do roku 2050 změní klima města {city} ({country}): trendy horka a tropických nocí, riziko sucha a přívalových dešťů, potřeba chlazení a vytápění, vegetační období a půdní vlhkost – z downscalovaných klimatických modelů CMIP6.",
     "summaryLead": "Do roku 2050 se klima města {city} ({country}) podle projekcí oteplí v ročním průměru přibližně o {warming} °C; porovnává se referenční období {b1}–{b2} s projekcí {f1}–{f2} z {model}.",
     "summaryShifts": " Nejvýraznější posuny: {movers}.",
-    "heroEyebrow": "Projektované oteplení do {year}",
+    "heroEyebrow": "Projektované oteplení do roku {year}",
     "heroSub": "roční průměr, {b1}–{b2} → {f1}–{f2}",
     "consensusInline": "konsenzus {n} modelů",
     "stripesCaption": "Průměrná roční teplota · oteplovací pruhy",
@@ -602,7 +602,7 @@ export const CR_L10N: Record<string, CrStrings> = {
     "senseBenign": "Slábne",
     "senseNeutral": "Posun",
     "fromLabel": "z {v}",
-    "agreeLabel": "{n} z {m} modelů se shoduje na směru",
+    "agreeLabel": "Shoda na směru: {n} z {m} modelů",
     "howTitle": "Jak se tato čísla počítají",
     "howBody": "Pro město {city} se z downscalovaných klimatických modelů CMIP6 od Open-Meteo ({models}) s rozlišením přibližně 20 km načítají dvě 30letá období: referenční období {b1}–{b2} a projekce {f1}–{f2}. Každý ukazatel se vypočítá pro jednotlivé roky a zprůměruje se přes celé období{consensus} – počty dnů překračujících prahové hodnoty vycházejí ze standardních definic ETCCDI („tropický den“ je denní maximum 30 °C nebo více, „tropická noc“ denní minimum 20 °C nebo více) a potřeba chlazení či vytápění využívá denostupně vůči základně 18 °C. Klimatická projekce je věrohodný scénář, nikoli předpověď: jako signál berte směr a relativní sílu každého posunu, nikoli přesné číslo.",
     "howConsensus": ", poté se zprůměruje napříč modely do konsenzu",
@@ -617,11 +617,11 @@ export const CR_L10N: Record<string, CrStrings> = {
     "faqWarmQ": "O kolik se {city} do roku 2050 oteplí?",
     "faqWarmA": "Downscalované projekce CMIP6 odhadují oteplení v ročním průměru pro město {city} přibližně o {warming} °C mezi referenčním obdobím {b1}–{b2} a obdobím {f1}–{f2}, z {model}.",
     "faqHeatQ": "Přibude ve městě {city} více tropických dnů?",
-    "faqHeatA": "Tropické dny (denní maximum 30 °C nebo více) podle projekcí vzrostou z přibližně {base} ročně v referenčním období na {fut} do poloviny století – {word}.",
+    "faqHeatA": "Počet tropických dnů (denní maximum 30 °C nebo více) se podle projekcí změní z přibližně {base} ročně v referenčním období na {fut} do poloviny století – {word}.",
     "faqTropQ": "Přibývá ve městě {city} tropických nocí?",
-    "faqTropA": "Tropické noci (kdy teplota zůstává na 20 °C nebo výše) se posouvají z přibližně {base} na {fut} ročně – {word} – což je důležité pro spánek, zdraví a noční ochlazení.",
+    "faqTropA": "Počet tropických nocí (kdy teplota neklesne pod 20 °C) se změní z přibližně {base} na {fut} ročně – {word} – což je důležité pro spánek, zdraví a noční ochlazení.",
     "faqCoolQ": "Jak se ve městě {city} mění potřeba energie na chlazení?",
-    "faqCoolA": "Chladicí denostupně (přibližný ukazatel potřeby klimatizace) rostou z přibližně {base} na {fut} – {word} – zatímco potřeba vytápění klesá.",
+    "faqCoolA": "Chladicí denostupně (přibližný ukazatel potřeby klimatizace) se změní z přibližně {base} na {fut} – {word} – zatímco potřeba vytápění klesá.",
     "faqSrcQ": "Odkud pocházejí tato data o klimatickém riziku?",
     "faqSrcA": "Porovnává dvě 30letá období z downscalovaného klimatického API CMIP6 od Open-Meteo ({model}, rozlišení ~20 km): referenční období {b1}–{b2} a projekci {f1}–{f2}. Ukazatele vycházejí ze standardních definic prahových dnů ETCCDI a denostupňů podle WMO.",
     "assessTitle": "Co to znamená pro město {city}",
@@ -1021,7 +1021,7 @@ export const CR_L10N: Record<string, CrStrings> = {
       },
       "fireRisk": {
         "label": "Días de riesgo de incendio",
-        "sub": "caluroso, seco y con viento"
+        "sub": "calurosos, secos y con viento"
       },
       "snow": {
         "label": "Nevada anual",
@@ -1037,7 +1037,7 @@ export const CR_L10N: Record<string, CrStrings> = {
         "word": "aumentando muy fuertemente"
       },
       "strong-increase": {
-        "phrase": "en aumento fuerte",
+        "phrase": "en fuerte aumento",
         "word": "aumentando fuertemente"
       },
       "increase": {
@@ -1061,7 +1061,7 @@ export const CR_L10N: Record<string, CrStrings> = {
         "word": "disminuyendo"
       },
       "strong-decrease": {
-        "phrase": "en descenso fuerte",
+        "phrase": "en fuerte descenso",
         "word": "disminuyendo fuertemente"
       },
       "very-strong-decrease": {
@@ -2973,10 +2973,10 @@ export const CR_L10N: Record<string, CrStrings> = {
     "hubTitle": "Klimarisikoprofiler fram mot 2050",
     "hubLead": "En framoverskuende klimaprofil for enhver by i verden: hvordan varme, tropenetter, tørke, styrtregn, frost, kjøle- og oppvarmingsbehov, vekstsesongen og jordfuktigheten ventes å endre seg fram mot midten av århundret – fra nedskalerte CMIP6-klimamodeller. Velg en by for å se risikoprofilen.",
     "hubCities": "Store byer",
-    "hubMetaTitle": "Klimarisikoprofiler – Hvordan klimaet i enhver by endres fram mot 2050",
+    "hubMetaTitle": "Klimarisikoprofiler – hvordan klimaet i enhver by endres fram mot 2050",
     "hubMetaDesc": "Klimaendringsrisiko by for by: framskrevet varme, tropenetter, tørke, styrtregn, kjøle- og oppvarmingsbehov, vekstsesong og jordfuktighet fram mot 2050 – fra nedskalerte CMIP6-klimamodeller.",
     "h1": "Klimarisikoprofil – {city}, {country}",
-    "metaTitle": "Klimarisiko {city} fram mot 2050 – utsikter for varme, tørke og nedbør",
+    "metaTitle": "Klimarisiko i {city} fram mot 2050 – utsikter for varme, tørke og nedbør",
     "metaDesc": "Hvordan klimaet i {city}, {country} ventes å endre seg fram mot 2050: trender for varme og tropenetter, tørke- og styrtregnsrisiko, kjøle- og oppvarmingsbehov, vekstsesong og jordfuktighet – fra nedskalerte CMIP6-klimamodeller.",
     "summaryLead": "Fram mot 2050 ventes klimaet i {city}, {country} å bli omtrent {warming} °C varmere i årsmiddelet, når en referanseperiode {b1}–{b2} sammenlignes med en framskrivning {f1}–{f2} fra {model}.",
     "summaryShifts": " De tydeligste endringene: {movers}.",
@@ -3103,26 +3103,26 @@ export const CR_L10N: Record<string, CrStrings> = {
     "fromLabel": "fra {v}",
     "agreeLabel": "{n} av {m} modeller er enige om retningen",
     "howTitle": "Slik er tallene beregnet",
-    "howBody": "For {city} hentes to 30-årsvinduer fra Open-Meteos nedskalerte CMIP6-klimamodeller ({models}), med om lag 20 km oppløsning: en referanseperiode {b1}–{b2} og en framskrivning {f1}–{f2}. Hver indikator beregnes per år og midles over sitt vindu{consensus} – telling av terskeldøgn følger de etablerte ETCCDI-definisjonene (et «varmedøgn» er et døgnmaksimum på 30 °C eller mer, en «tropenatt» et døgnminimum på 20 °C eller mer), og kjøle- og oppvarmingsbehov bruker graddager rundt en basis på 18 °C. En klimaframskrivning er et sannsynlig scenario, ikke et varsel: tolk retningen og den relative styrken i hver endring som signalet, ikke det eksakte tallet.",
+    "howBody": "For {city} hentes to 30-årsperioder fra Open-Meteos nedskalerte CMIP6-klimamodeller ({models}), med om lag 20 km oppløsning: en referanseperiode {b1}–{b2} og en framskrivning {f1}–{f2}. Hver indikator beregnes per år og midles over sin periode{consensus} – telling av terskeldøgn følger de etablerte ETCCDI-definisjonene (et «varmedøgn» er et døgnmaksimum på 30 °C eller mer, en «tropenatt» et døgnminimum på 20 °C eller mer), og kjøle- og oppvarmingsbehov bruker graddager rundt en basis på 18 °C. En klimaframskrivning er et plausibelt scenario, ikke et varsel: tolk retningen og den relative styrken i hver endring som signalet, ikke det eksakte tallet.",
     "howConsensus": ", deretter midlet på tvers av modellene til en konsensus",
     "moreTitle": "Mer for {city}",
     "linkForecast": "Værvarsel",
     "linkClimate": "Klimanormaler",
     "linkBestTime": "Beste reisetid",
     "footer": "Klimaendringsindikatorer fra nedskalerte CMIP6-modeller · Data: Open-Meteo klima-API.",
-    "fallbackLead": "Klimaframskrivningen for {city} fram mot 2050 er under utarbeidelse – utforsk i mellomtiden det live værvarselet og de langvarige klimanormalene.",
+    "fallbackLead": "Klimaframskrivningen for {city} fram mot 2050 er under utarbeidelse – utforsk i mellomtiden det oppdaterte værvarselet og klimanormalene.",
     "modelSingle": "klimamodellen {model}",
     "modelMulti": "en CMIP6-konsensus fra {n} modeller",
     "faqWarmQ": "Hvor mye varmere blir {city} fram mot 2050?",
     "faqWarmA": "Nedskalerte CMIP6-framskrivninger anslår oppvarmingen i årsmiddel for {city} til omtrent {warming} °C mellom referanseperioden {b1}–{b2} og perioden {f1}–{f2}, fra {model}.",
     "faqHeatQ": "Får {city} flere varmedøgn?",
-    "faqHeatA": "Varmedøgn (døgnmaksimum på 30 °C eller mer) ventes å øke fra omtrent {base} i året i referanseperioden til {fut} innen midten av århundret – {word}.",
+    "faqHeatA": "Varmedøgn (døgnmaksimum på 30 °C eller mer) ventes å gå fra omtrent {base} i året i referanseperioden til {fut} innen midten av århundret – {word}.",
     "faqTropQ": "Øker tropenettene i {city}?",
     "faqTropA": "Tropenetter (når temperaturen holder seg på 20 °C eller mer) endres fra omtrent {base} til {fut} i året – {word} – noe som har betydning for søvn, helse og nattlig nedkjøling.",
     "faqCoolQ": "Hvordan endres kjøleenergibehovet i {city}?",
-    "faqCoolA": "Kjølegraddager (et mål på behovet for luftkjøling) endres fra omtrent {base} til {fut} – {word} – samtidig som oppvarmingsbehovet synker.",
+    "faqCoolA": "Kjølegraddager (et mål på behovet for klimaanlegg) endres fra omtrent {base} til {fut} – {word} – samtidig som oppvarmingsbehovet synker.",
     "faqSrcQ": "Hvor kommer disse klimarisikodataene fra?",
-    "faqSrcA": "Den sammenligner to 30-årsvinduer fra Open-Meteos nedskalerte CMIP6-klima-API ({model}, ~20 km oppløsning): en referanseperiode {b1}–{b2} og en framskrivning {f1}–{f2}. Indikatorene følger de etablerte ETCCDI-terskeldøgn- og WMO-graddagsdefinisjonene."
+    "faqSrcA": "Den sammenligner to 30-årsperioder fra Open-Meteos nedskalerte CMIP6-klima-API ({model}, ~20 km oppløsning): en referanseperiode {b1}–{b2} og en framskrivning {f1}–{f2}. Indikatorene følger de etablerte ETCCDI-terskeldøgn- og WMO-graddagsdefinisjonene."
   },
   "nl": {
     "crumb": "Klimaatrisico",

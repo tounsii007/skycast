@@ -37,7 +37,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "es": {
     "intro": {
-      "lead": "Todo pronóstico es una mejor estimación, y algunos días esa estimación es más segura que otros. En lugar de una sola pasada del modelo, esta vista lee todo un ensemble de miembros — puntos de partida ligeramente distintos ejecutados en paralelo — y mide hasta qué punto coinciden. Cuando los miembros se agrupan estrechamente, el pronóstico es fiable; cuando se abren en abanico, tómalo con cautela. Todo a partir del ensemble GEFS de Open-Meteo, en todo el mundo. Tres cosas que comprobar:",
+      "lead": "Todo pronóstico es la mejor estimación posible, y algunos días esa estimación es más segura que otros. En lugar de una sola pasada del modelo, esta vista lee todo un ensemble de miembros — puntos de partida ligeramente distintos ejecutados en paralelo — y mide hasta qué punto coinciden. Cuando los miembros se agrupan estrechamente, el pronóstico es fiable; cuando se abren en abanico, tómalo con cautela. Todo a partir del ensemble GEFS de Open-Meteo, en todo el mundo. Tres cosas que comprobar:",
       "groups": [
         {
           "label": "Fiabilidad y dispersión",
@@ -49,7 +49,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Acuerdo sobre la lluvia",
-          "text": "La proporción de miembros que producen un día lluvioso — una probabilidad directamente del acuerdo de los modelos en lugar de una sola pasada, más la precipitación mediana que espera el ensemble."
+          "text": "La proporción de miembros que producen un día lluvioso — una probabilidad obtenida directamente del acuerdo de los modelos en lugar de una sola pasada, más la precipitación mediana que espera el ensemble."
         }
       ]
     },
@@ -334,7 +334,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "cs": {
     "intro": {
-      "lead": "Každá předpověď je nejlepší odhad a v některé dny je jistější než jindy. Místo jediného běhu modelu tento pohled čte celý ansámbl členů – mírně odlišné počáteční body spuštěné paralelně – a měří, nakolik se shodují. Když se členové těsně shlukují, předpověď je spolehlivá; když se rozbíhají, berte ji s opatrností. Vše z ansámblu GEFS od Open-Meteo, po celém světě. Tři věci ke kontrole:",
+      "lead": "Každá předpověď je nejlepší odhad a v některé dny je jistější než jindy. Místo jediného běhu modelu tento pohled čte celý ansámbl členů – paralelní běhy z mírně odlišných počátečních podmínek – a měří, nakolik se shodují. Když se členové těsně shlukují, předpověď je spolehlivá; když se rozbíhají, berte ji s opatrností. Vše z ansámblu GEFS od Open-Meteo, po celém světě. Tři věci ke kontrole:",
       "groups": [
         {
           "label": "Spolehlivost a rozptyl",
@@ -342,7 +342,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Kužel nejistoty teploty",
-          "text": "Medián denního maxima a minima se stínovaným pásem, který ukazuje rozsah p10–p90 mezi členy, takže přesně vidíte, které dny jsou jisté a které stále otevřené."
+          "text": "Medián denního maxima a minima se stínovaným pásem, který ukazuje rozsah p10–p90 mezi členy, takže přesně vidíte, které dny jsou jisté a u kterých je vývoj ještě nejistý."
         },
         {
           "label": "Shoda ohledně srážek",
@@ -357,7 +357,7 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Jak číst hodnocení spolehlivosti?",
-        "a": "Vychází z rozptylu denního maxima mezi členy ansámblu – rozsahu p10–p90. Rozptyl pod ~2,5 °C je vysoká spolehlivost, do ~5 °C střední a širší nízká. Vysoká spolehlivost znamená, že číslu lze věřit; nízká, že hlavní předpověď je třeba brát jako jeden z několika pravděpodobných výsledků."
+        "a": "Vychází z rozptylu denního maxima mezi členy ansámblu – rozsahu p10–p90. Rozptyl pod ~2,5 °C znamená vysokou spolehlivost, do ~5 °C střední a širší nízkou. Vysoká spolehlivost znamená, že číslu lze věřit; nízká, že hlavní předpověď je třeba brát jako jeden z několika pravděpodobných výsledků."
       },
       {
         "q": "Je pravděpodobnost srážek stejná jako u běžné předpovědi?",
@@ -536,11 +536,11 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       "groups": [
         {
           "label": "Sikkerhet og spredning",
-          "text": "En sikkerhetsvurdering høy/middels/lav for de kommende dagene, ut fra spredningen mellom ensemblemedlemmene – p10–p90-intervallet av dagens høyeste. Et smalt intervall betyr at modellene er enige; et bredt betyr reell usikkerhet."
+          "text": "En sikkerhetsvurdering høy/middels/lav for de kommende dagene, ut fra spredningen mellom ensemblemedlemmene – p10–p90-intervallet for døgnmaksimum. Et smalt intervall betyr at modellene er enige; et bredt betyr reell usikkerhet."
         },
         {
           "label": "Usikkerhetskjegle for temperaturen",
-          "text": "Medianen for dagens høyeste og laveste med et skyggelagt bånd som viser p10–p90-medlemsintervallet, slik at du ser nøyaktig hvilke dager som er fastlagt og hvilke som fortsatt er åpne."
+          "text": "Medianen for døgnmaksimum og døgnminimum med et skyggelagt bånd som viser p10–p90-medlemsintervallet, slik at du ser nøyaktig hvilke dager som er fastlagt og hvilke som fortsatt er åpne."
         },
         {
           "label": "Nedbørsenighet",
@@ -551,11 +551,11 @@ export const CONFIDENCE_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Hva er et værensemble?",
-        "a": "I stedet for å kjøre prognosemodellen én gang kjører et ensemble den mange ganger fra litt ulike utgangsforhold, og gir et sett med sannsynlige utfall (medlemmer). Hvis medlemmene er enige, er atmosfæren forutsigbar og sikkerheten høy; hvis de divergerer, vokser små forskjeller raskt og prognosen er reelt usikker. Denne visningen bruker GEFS-ensemblet via Open-Meteo."
+        "a": "I stedet for å kjøre prognosemodellen én gang kjører et ensemble den mange ganger fra litt ulike utgangsforhold, og gir et sett med sannsynlige utfall (medlemmer). Hvis medlemmene er enige, er atmosfæren forutsigbar og sikkerheten høy; hvis de divergerer, vokser små forskjeller raskt og prognosen er virkelig usikker. Denne visningen bruker GEFS-ensemblet via Open-Meteo."
       },
       {
         "q": "Hvordan skal jeg lese sikkerhetsvurderingen?",
-        "a": "Den kommer fra spredningen av dagens høyeste mellom ensemblemedlemmene – p10–p90-intervallet. En spredning under ~2,5 °C er høy sikkerhet, opptil ~5 °C er middels, og bredere enn det er lav. Høy sikkerhet betyr at tallet er til å stole på; lav betyr at du bør se på hovedprognosen som ett av flere sannsynlige utfall."
+        "a": "Den kommer fra spredningen i døgnmaksimum mellom ensemblemedlemmene – p10–p90-intervallet. En spredning under ~2,5 °C er høy sikkerhet, opptil ~5 °C er middels, og bredere enn det er lav. Høy sikkerhet betyr at tallet er til å stole på; lav betyr at du bør se på hovedprognosen som ett av flere sannsynlige utfall."
       },
       {
         "q": "Er nedbørssannsynligheten den samme som på en vanlig prognose?",

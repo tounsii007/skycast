@@ -5,7 +5,7 @@
   "q2": "¿Con qué frecuencia cambia {topic}?",
   "a2": "Al ritmo de la previsión en directo, aproximadamente cada hora, y el orden se mueve de verdad: una ciudad del interior que sube rápido por la tarde adelanta a una costera que iba en cabeza toda la mañana. Leída dos veces en un día da dos listas distintas.",
   "q3": "¿De dónde sale la temperatura de {topic}?",
-  "a3": "De los modelos numéricos globales servidos a través de Open-Meteo, con el modelo de MET Norway supliendo cuando Open-Meteo está limitado. Ambos se calculan en la latitud y longitud exactas de cada ciudad, de modo que una gran área metropolitana y el pueblo pequeño de al lado tienen cifras propias."
+  "a3": "De los modelos numéricos globales servidos a través de Open-Meteo, con el modelo de MET Norway como sustituto cuando Open-Meteo está limitado. Ambos se calculan en la latitud y longitud exactas de cada ciudad, de modo que una gran área metropolitana y el pueblo pequeño de al lado tienen cifras propias."
  },
  "cold": {
   "q1": "¿Qué mide la clasificación de {topic}?",
@@ -19,7 +19,7 @@
   "q1": "¿Qué mide la clasificación de {topic}?",
   "a1": "La velocidad sostenida del viento en km/h en cada ciudad ahora mismo — el viento constante, no la racha máxima, que suele quedar entre un tercio y la mitad por encima. Se ordena de más fuerte a menos, por lo que una costa expuesta suele situarse por encima de una ciudad de interior bajo el mismo temporal.",
   "q2": "¿Con qué frecuencia cambia {topic}?",
-  "a2": "Cada hora. El viento es la más móvil de estas clasificaciones: un frente que cruza un país reordena la lista entera en pocas horas mientras pasa, y quien encabeza al desayuno suele estar lejos de la cima al anochecer.",
+  "a2": "Cada hora. La de viento es la más cambiante de estas clasificaciones: un frente que cruza un país reordena la lista entera en pocas horas mientras pasa, y quien encabeza al desayuno suele estar lejos de la cima al anochecer.",
   "q3": "¿De dónde sale la velocidad del viento de {topic}?",
   "a3": "De los modelos globales a través de Open-Meteo, con el modelo de alta resolución de MET Norway donde cubre la zona — algo que pesa más en el viento que en la mayoría de campos, porque el relieve lo dirige y una malla gruesa alisa justo los valles y cabos que lo aceleran."
  },
@@ -29,11 +29,11 @@
   "q2": "¿Con qué frecuencia cambia {topic}?",
   "a2": "El pico es una cifra diaria que se actualiza en el ciclo horario de previsión a medida que cambia la nubosidad del modelo. De un día para otro se mueve con la estación y la altura del sol, así que la clasificación es mucho más estable que las de viento o lluvia.",
   "q3": "¿De dónde sale el índice UV de {topic}?",
-  "a3": "De los modelos de previsión vía Open-Meteo, que lo derivan de la elevación solar, la columna de ozono y la nubosidad modelada. La altitud lo eleva de forma apreciable — en torno a una décima más por cada mil metros — y por eso los pueblos de montaña quedan por encima de los costeros de la misma latitud."
+  "a3": "De los modelos de previsión vía Open-Meteo, que lo derivan de la elevación solar, la columna de ozono y la nubosidad modelada. La altitud lo eleva de forma apreciable — en torno a una décima parte más por cada mil metros — y por eso los pueblos de montaña quedan por encima de los costeros de la misma latitud."
  },
  "aqi": {
   "q1": "¿Qué mide la clasificación de {topic}?",
-  "a1": "La calidad del aire en la escala US AQI, un índice de 0 a 500 que toma el contaminante peor en ese momento — normalmente partículas finas u ozono — y reporta ese. Una ciudad puede así encabezar esta clasificación en una tarde estival de ozono y volver a hacerlo en invierno por humo de leña, por motivos completamente distintos.",
+  "a1": "La calidad del aire en la escala ICA de EE. UU., un índice de 0 a 500 que toma el contaminante peor en ese momento — normalmente partículas finas u ozono — y da el valor de ese. Una ciudad puede así encabezar esta clasificación en una tarde estival de ozono y volver a hacerlo en invierno por humo de leña, por motivos completamente distintos.",
   "q2": "¿Con qué frecuencia cambia {topic}?",
   "a2": "Cada hora. La calidad del aire tiene un marcado ciclo diario: el tráfico repunta por la mañana y por la tarde, el ozono se acumula a lo largo de una tarde soleada, y una inversión invernal puede retenerlo todo durante días sin que la clasificación se mueva apenas.",
   "q3": "¿De dónde salen los datos de aire de {topic}?",
@@ -45,13 +45,13 @@
   "q2": "¿Con qué frecuencia cambia {topic}?",
   "a2": "Cada hora en el ciclo de previsión, aunque por debajo late un ritmo estacional. Dentro de un día, las tardes secas y cálidas con brisa ligera son las que más transportan; la lluvia lava el aire en una hora y puede hacer caer varias posiciones a una ciudad.",
   "q3": "¿De dónde salen los datos de polen de {topic}?",
-  "a3": "Del modelo europeo de polen de CAMS a través de Open-Meteo, la única fuente de esta pila que lleva polen: MET Norway no lo modela. El dominio de polen de CAMS es Europa, por lo que la clasificación es significativa para ciudades europeas y escasa o vacía fuera de ahí."
+  "a3": "Del modelo europeo de polen de CAMS a través de Open-Meteo, la única de nuestras fuentes que incluye polen: MET Norway no lo modela. El dominio de polen de CAMS es Europa, por lo que la clasificación es significativa para ciudades europeas y escasa o vacía fuera de ahí."
  },
  "dust": {
   "q1": "¿Qué mide la clasificación de {topic}?",
-  "a1": "La concentración de polvo desértico en µg/m³ — el polvo mineral modelado en sí, no el PM10 total. Ahí está justamente el sentido de la página: el PM10 mezcla el polvo con partículas de tráfico y combustión, así que una ciudad puede tener mal PM10 y casi nada de polvo, o estar bajo una pluma de polvo real que un índice general de contaminación apenas registra como fuera de lo común.",
+  "a1": "La concentración de polvo desértico en µg/m³ — el polvo mineral modelado en sí, no el PM10 total. Ahí está justamente el sentido de la página: el PM10 mezcla el polvo con partículas de tráfico y combustión, así que una ciudad puede tener un PM10 alto y casi nada de polvo, o estar bajo una pluma de polvo real que un índice general de contaminación apenas registra como fuera de lo común.",
   "q2": "¿Con qué frecuencia cambia {topic}?",
-  "a2": "Cada hora. Un episodio de polvo es un fenómeno que viaja, no un estado local: una pluma levantada de un desierto puede cruzar un mar en una noche, poner varias ciudades en lo alto de la clasificación durante un día o dos y haber desaparecido para el fin de semana.",
+  "a2": "Cada hora. Un episodio de polvo es un fenómeno que viaja, no un estado local: una pluma levantada de un desierto puede cruzar un mar en una noche, poner varias ciudades en lo alto de la clasificación durante un día o dos y haber desaparecido antes de que acabe la semana.",
   "q3": "¿De dónde salen los datos de polvo de {topic}?",
   "a3": "Del campo de polvo de Copernicus CAMS vía la API de calidad del aire de Open-Meteo — el mismo modelo que sigue el polvo sahariano por el Mediterráneo. Al ser un modelo y no una red de medidores, cubre también las propias regiones de origen, donde los instrumentos en tierra escasean."
  },
@@ -81,11 +81,11 @@
  },
  "feels": {
   "q1": "¿Qué mide la clasificación de {topic}?",
-  "a1": "La sensación térmica en °C — cómo se siente el aire una vez tenidas en cuenta la humedad, el viento y la radiación, no lo que marca un termómetro a la sombra. Con calor húmedo el valor de sensación queda bastante por encima de la temperatura real, porque el sudor se evapora mal cuando el aire ya está cerca de la saturación.",
+  "a1": "La sensación térmica en °C — la temperatura que se percibe una vez tenidas en cuenta la humedad, el viento y la radiación, no lo que marca un termómetro a la sombra. Con calor húmedo el valor de sensación queda bastante por encima de la temperatura real, porque el sudor se evapora mal cuando el aire ya está cerca de la saturación.",
   "q2": "¿Con qué frecuencia cambia {topic}?",
   "a2": "Cada hora. Puede separarse de la clasificación de temperatura pura en una sola tarde: si refresca la brisa marina, la sensación baja mientras la temperatura medida se mantiene — una ciudad costera resbala en esta lista sin enfriarse ni un grado.",
   "q3": "¿De dónde sale la sensación térmica de {topic}?",
-  "a3": "La calculan los modelos de previsión a partir de temperatura, humedad relativa, velocidad del viento y radiación, y se sirve por Open-Meteo. Como pliega cuatro campos en una sola cifra, puede ser alta por motivos bien distintos en dos ciudades que aparecen una junto a otra en la clasificación."
+  "a3": "La calculan los modelos de previsión a partir de temperatura, humedad relativa, velocidad del viento y radiación, y se sirve por Open-Meteo. Como reúne cuatro variables en una sola cifra, puede ser alta por motivos bien distintos en dos ciudades que aparecen una junto a otra en la clasificación."
  },
  "mugginess": {
   "q1": "¿Qué mide la clasificación de {topic}?",
@@ -117,7 +117,7 @@
   "q2": "¿Con qué frecuencia cambia {topic}?",
   "a2": "Cada hora en el ciclo de previsión, pero con memoria: como los días sin lluvia entran en el índice, un paisaje que lleva semanas secándose se mantiene alto incluso en un día en calma, y un solo día de lluvia lo hace caer con fuerza.",
   "q3": "¿De dónde salen los datos de entrada de {topic}?",
-  "a3": "Los cuatro vienen de los modelos de previsión a través de Open-Meteo y se combinan aquí en el índice, no aguas arriba. Las bandas son fijas — 20 moderado, 40 alto, 60 muy alto, 80 extremo — de modo que un valor se puede comparar entre dos países, algo que un índice nacional de incendios no permite."
+  "a3": "Los cuatro vienen de los modelos de previsión a través de Open-Meteo y se combinan aquí en el índice, no en origen. Las bandas son fijas — 20 moderado, 40 alto, 60 muy alto, 80 extremo — de modo que un valor se puede comparar entre dos países, algo que un índice nacional de incendios no permite."
  },
  "drought": {
   "q1": "¿Qué mide la clasificación de {topic}?",

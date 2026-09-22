@@ -42,7 +42,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     hourly: "El tiempo por horas — las próximas 48 horas",
     copilot: "Copiloto meteorológico IA — pregunta lo que sea",
     pro: "Previsiones pro — solar, agricultura y marina",
-    severe: "Fenómenos adversos y avisos — alertas en vivo",
+    severe: "Fenómenos adversos y avisos — alertas en directo",
     flight: "Meteorología aeronáutica — METAR y TAF",
   },
   it: {

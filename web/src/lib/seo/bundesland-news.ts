@@ -3111,7 +3111,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         title: "Kuldebølge i Norge – sanntidstemperaturer",
         label: "Norge",
         metaTitle: "Kuldebølge i Norge – de kaldeste stedene i sanntid",
-        metaDesc: "Sanntids kulderangering for Norge: de kaldeste stedene fra Finnmarksvidda og innlandsdalene til kysten, oppdatert hver time.",
+        metaDesc: "Kulderangering i sanntid for Norge: de kaldeste stedene fra Finnmarksvidda og innlandsdalene til kysten, oppdatert hver time.",
         lead: (d) => d.city
           ? `Det kaldeste stedet i Norge akkurat nå er ${d.city} med ${round(d.value!)} °C. Fra Finnmarksvidda og innlandsdalene til den mildere kysten viser denne sanntidsrangeringen landets ${d.count} kaldeste steder, oppdatert hver time.`
           : "Hvor er det kaldest i Norge akkurat nå – på Finnmarksvidda eller i innlandsdalene? Når målingene er inne, sorterer denne sanntidsrangeringen Karasjok, Røros, Lillehammer, Oslo og flere etter temperatur.",
@@ -3300,7 +3300,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         title: "Uvær i Norge – vind og regn i sanntid",
         label: "Norge",
         metaTitle: "Uvær i Norge – de mest vindfulle stedene i sanntid",
-        metaDesc: "Sanntids vindrangering for Norge: de mest vindfulle stedene når atlantiske stormer treffer vestkysten og fjellene, oppdatert hver time.",
+        metaDesc: "Vindrangering i sanntid for Norge: de mest vindfulle stedene når atlantiske stormer treffer vestkysten og fjellene, oppdatert hver time.",
         lead: (d) => d.city
           ? `Det mest vindfulle stedet i Norge akkurat nå er ${d.city} med ${round(d.value!)} km/t. Når atlantiske stormer treffer vestkysten og fjellene, viser denne sanntidsrangeringen landets ${d.count} mest vindfulle steder, oppdatert hver time.`
           : "Hvor er det mest uvær i Norge akkurat nå – på vestkysten eller i fjellet? Når målingene er inne, sorterer denne sanntidsrangeringen Bergen, Ålesund, Bodø, Stavanger og flere etter vindstyrke.",
@@ -3456,9 +3456,9 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         title: "Nysnø i Norge – sanntidsrangering",
         label: "Norge",
         metaTitle: "Nysnø i Norge – de mest snørike stedene i sanntid",
-        metaDesc: "Sanntids snørangering for Norge: hvor det faller mest nysnø akkurat nå, fra fjellet til Nord-Norge, oppdatert hver time.",
+        metaDesc: "Snørangering i sanntid for Norge: hvor det faller mest nysnø akkurat nå, fra fjellet til Nord-Norge, oppdatert hver time.",
         lead: (d) => d.city
-          ? `Mest nysnø i Norge akkurat nå er i ${d.city}, med ${round(d.value!)} cm ventet den kommende uken. Fra vestlandsfjellene til Nord-Norge viser denne sanntidsrangeringen landets ${d.count} mest snørike steder, oppdatert hver time.`
+          ? `Mest nysnø i Norge akkurat nå får ${d.city}, med ${round(d.value!)} cm ventet den kommende uken. Fra vestlandsfjellene til Nord-Norge viser denne sanntidsrangeringen landets ${d.count} mest snørike steder, oppdatert hver time.`
           : "Hvor kommer det mest snø i Norge akkurat nå – i fjellet eller i nord? Når målingene er inne, sorterer denne sanntidsrangeringen Tromsø, Lillehammer, Bodø, Røros og flere etter nysnø.",
       },
     },
@@ -3758,7 +3758,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       es: {
         title: "Noches tropicales en España — clasificación en directo",
         label: "España",
-        metaTitle: "Noches tropicales en España — dónde las noches son más cálidas en directo",
+        metaTitle: "Noches tropicales en España — dónde son más cálidas ahora",
         metaDesc: "Clasificación de noches tropicales en directo para España: dónde la mínima nocturna se mantiene más alta ahora, del litoral mediterráneo hacia el interior, actualizada cada hora.",
         lead: (d) => d.city
           ? `La noche más cálida de España en este momento es en ${d.city}, donde la mínima no baja de ${round(d.value!)} °C. En el litoral mediterráneo y las ciudades del sur, esta clasificación en directo muestra los ${d.count} lugares con las noches más cálidas, actualizada cada hora.`
@@ -4230,10 +4230,10 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         title: "Niebla en Perú — Ranking de visibilidad en directo",
         label: "Perú",
         metaTitle: "Niebla en Perú — la visibilidad más baja ahora",
-        metaDesc: "Dónde está Perú tomado por la niebla ahora mismo: ranking de visibilidad en directo de Lima al desierto del norte, rehecho cada hora.",
+        metaDesc: "Dónde está Perú tomado por la niebla ahora mismo: ranking de visibilidad en directo de Lima al desierto del norte, actualizado cada hora.",
         lead: (d) => d.city
-          ? `La visibilidad ha caído a ${Math.round(d.value! / 100) / 10} km en ${d.city}, la más baja de todo el Perú en este momento. De mayo a noviembre la fría corriente de Humboldt mantiene una tapa de estratos sobre la costa: es la garúa que vuelve gris a Lima durante meses y riega las lomas sin llegar a llover. Aquí se clasifican los ${d.count} lugares más cerrados, rehechos cada hora.`
-          : "¿La garúa está hoy sobre Lima o ha subido hacia Trujillo y Chiclayo? En cuanto se reciban las medidas de visibilidad, esta clasificación ordenará Lima, Callao, Trujillo, Chimbote e Ica empezando por la más cerrada.",
+          ? `La visibilidad ha caído a ${Math.round(d.value! / 100) / 10} km en ${d.city}, la más baja de todo el Perú en este momento. De mayo a noviembre la fría corriente de Humboldt mantiene una capa de estratos sobre la costa: es la garúa que vuelve gris a Lima durante meses y riega las lomas sin llegar a llover. Aquí se clasifican los ${d.count} lugares con menos visibilidad, con actualización cada hora.`
+          : "¿La garúa está hoy sobre Lima o ha subido hacia Trujillo y Chiclayo? En cuanto se reciban las medidas de visibilidad, esta clasificación ordenará Lima, Callao, Trujillo, Chimbote e Ica empezando por la de menor visibilidad.",
       },
     },
   },
@@ -4307,7 +4307,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       es: {
         title: "Sensación térmica en España — clasificación en directo",
         label: "España",
-        metaTitle: "Sensación térmica en España — dónde más calor se siente en directo",
+        metaTitle: "Sensación térmica en España — dónde se siente más calor ahora",
         metaDesc: "Clasificación de la sensación térmica en directo para España: dónde la temperatura aparente es más alta ahora, de Andalucía al Levante, actualizada cada hora.",
         lead: (d) => d.city
           ? `En España se siente más calor ahora mismo en ${d.city}, con una sensación de ${round(d.value!)} °C. Donde el calor y la humedad se combinan —de Andalucía a la costa de Levante—, esta clasificación en directo muestra los ${d.count} lugares donde más calor se siente, actualizada cada hora.`
@@ -4466,7 +4466,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       es: {
         title: "Riesgo de incendio en España — clasificación en directo",
         label: "España",
-        metaTitle: "Riesgo de incendio en España — dónde el peligro es mayor en directo",
+        metaTitle: "Riesgo de incendio en España — dónde el peligro es mayor ahora",
         metaDesc: "Clasificación del riesgo de incendio en directo para España: dónde el tiempo favorece los incendios ahora, del interior al noroeste, actualizada cada hora.",
         lead: (d) => d.city
           ? `El mayor riesgo de incendio en España está ahora mismo en ${d.city}, con un índice de ${round(d.value!)}. Cuando el calor, el viento y la sequedad se juntan en el interior y el noroeste, esta clasificación en directo muestra los ${d.count} lugares más peligrosos, actualizada cada hora.`
@@ -4490,7 +4490,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       es: {
         title: "Riesgo de incendio en Chile — clasificación en directo",
         label: "Chile",
-        metaTitle: "Riesgo de incendio en Chile — dónde el peligro es mayor en directo",
+        metaTitle: "Riesgo de incendio en Chile — dónde el peligro es mayor ahora",
         metaDesc: "Clasificación del riesgo de incendio en directo para Chile: dónde el tiempo favorece los incendios ahora, del valle central al sur forestal, actualizada cada hora.",
         lead: (d) => d.city
           ? `El mayor riesgo de incendio de Chile está ahora mismo en ${d.city}, con un índice de ${round(d.value!)}. Cuando el puelche baja seco desde la cordillera al valle central y a las plantaciones de pino y eucalipto del Biobío y La Araucanía, esta clasificación en directo muestra los ${d.count} lugares más peligrosos, actualizada cada hora.`
@@ -4971,13 +4971,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Where is Mexico's air worst right now — the Valley of Mexico or the Bajío? Once readings arrive, this live ranking sorts Mexico City, Toluca, Guadalajara, Monterrey and more by US AQI.",
       },
       es: {
-        title: "Calidad del aire en México — clasificación en directo del AQI",
+        title: "Calidad del aire en México — clasificación en directo del ICA",
         label: "México",
         metaTitle: "Calidad del aire en México — las ciudades más contaminadas en directo",
-        metaDesc: "Clasificación de la calidad del aire en directo para México: las ciudades con peor aire ahora según el AQI de EE. UU., del Valle de México al Bajío, actualizada cada hora.",
+        metaDesc: "Clasificación de la calidad del aire en directo para México: las ciudades con peor aire ahora según el ICA de EE. UU., del Valle de México al Bajío, actualizada cada hora.",
         lead: (d) => d.city
-          ? `El peor aire de México está ahora mismo en ${d.city}, con un AQI de EE. UU. de ${round(d.value!)}. Del Valle de México en altura al Bajío industrial, esta clasificación en directo muestra las ${d.count} ciudades más contaminadas del país, actualizada cada hora.`
-          : "¿Dónde está peor el aire en México ahora — en el Valle de México o en el Bajío? En cuanto llegan los datos, esta clasificación en directo ordena Ciudad de México, Toluca, Guadalajara, Monterrey y más por AQI de EE. UU.",
+          ? `El peor aire de México está ahora mismo en ${d.city}, con un ICA de EE. UU. de ${round(d.value!)}. Del Valle de México en altura al Bajío industrial, esta clasificación en directo muestra las ${d.count} ciudades más contaminadas del país, actualizada cada hora.`
+          : "¿Dónde está peor el aire en México ahora — en el Valle de México o en el Bajío? En cuanto llegan los datos, esta clasificación en directo ordena Ciudad de México, Toluca, Guadalajara, Monterrey y más por ICA de EE. UU.",
       },
     },
   },
@@ -7584,11 +7584,11 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       nb: {
         title: "Vindavkjøling i Norge – sanntidsrangering",
         label: "Norge",
-        metaTitle: "Vindavkjøling i Norge – de kaldeste følte temperaturene live",
+        metaTitle: "Vindavkjøling i Norge – de kaldeste følte temperaturene i sanntid",
         metaDesc: "Sanntidsrangering av vindavkjøling for Norge: hvor det kjennes kaldest når vinden er regnet med, fra Finnmarkskysten til fjellvidda, oppdatert hver time.",
         lead: (d) => d.city
           ? `Med vinden regnet med er ${d.city} det kaldeste stedet i Norge, ${round(d.value!)} °C. På Finnmarkskysten er det sjelden gradestokken som er problemet – det er lufta fra Barentshavet som tar med seg den siste varmen. ${d.count} steder, rangert etter følt temperatur og oppdatert hver time.`
-          : "Gradestokken er feil måleinstrument på en utsatt norsk kyst: −10 °C med kuling bak seg tømmer en kropp fortere enn stille −30 °C i innlandet noen gang gjør. Denne rangeringen sorterer norske steder etter følt temperatur så snart vind og temperatur kommer inn sammen.",
+          : "Gradestokken er feil måleinstrument på en utsatt norsk kyst: −10 °C med kuling bak seg tapper en kropp for varme fortere enn stille −30 °C i innlandet noen gang gjør. Denne rangeringen sorterer norske steder etter følt temperatur så snart vind og temperatur kommer inn sammen.",
       },
     },
   },
@@ -7608,8 +7608,8 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       nb: {
         title: "Kraftig regn i Norge – sanntidsrangering",
         label: "Norge",
-        metaTitle: "Kraftig regn i Norge – de våteste stedene live",
-        metaDesc: "Sanntids regnrangering for Norge: hvor de neste to timene gir mest regn når atlantisk fuktighet presses opp vestsiden, oppdatert hver time.",
+        metaTitle: "Kraftig regn i Norge – de våteste stedene i sanntid",
+        metaDesc: "Regnrangering i sanntid for Norge: hvor de neste to timene gir mest regn når atlantisk fuktighet presses opp mot fjellene i vest, oppdatert hver time.",
         lead: (d) => d.city
           ? `Det våteste stedet i Norge denne timen er ${d.city}, med ${round(d.value!)} mm ventet innen to timer. Mekanismen er alltid den samme på denne kysten: fuktig atlanterhavsluft møter den første fjellveggen, har ingen annen vei enn opp, og opp betyr regn. ${d.count} steder, rangert på nytt hver time.`
           : "Bergen får rundt 2 250 mm i året og hadde en gang 85 dager på rad uten en tørr dag – vestsiden vrir ut hver atlantisk front som når fram. Rangeringen sorterer Bergen, Ålesund, Florø, Stavanger og resten etter millimeter så snart nowcastet er inne.",
@@ -7632,10 +7632,10 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
       nb: {
         title: "Frost i Norge – sanntidsrangering",
         label: "Norge",
-        metaTitle: "Frost i Norge – de kaldeste nettene live",
-        metaDesc: "Sanntids frostrangering for Norge: hvor natta blir kaldest, fra innlandsdalene der kaldlufta samler seg til viddene i nord, oppdatert hver time.",
+        metaTitle: "Frost i Norge – de kaldeste nettene i sanntid",
+        metaDesc: "Frostrangering i sanntid for Norge: hvor natta blir kaldest, fra innlandsdalene der kaldlufta samler seg til viddene i nord, oppdatert hver time.",
         lead: (d) => d.city
-          ? `Hardest frost i Norge i natt er i ${d.city}, der minimumet når ${round(d.value!)} °C. Kald luft er tung og Norge er bygd av daler: en klar, vindstille natt renner den nedover liene og legger seg i bunnen, og det er derfor rekordene står i innlandet og aldri på kysten. ${d.count} steder rangert etter nattens minimum.`
+          ? `Den hardeste frosten i Norge i natt får ${d.city}, der minimumet når ${round(d.value!)} °C. Kald luft er tung og Norge er bygd av daler: en klar, vindstille natt renner den nedover liene og legger seg i bunnen, og det er derfor rekordene står i innlandet og aldri på kysten. ${d.count} steder rangert etter nattens minimum.`
           : "Norges kulderekord, −51,4 °C, ble satt i Karasjok nyttårsdag 1886 på nøyaktig denne måten – klar natt, vindstille, og en dalbunn for kulda å samle seg i. Nattens minimumer rangeres så snart varslene er inne.",
       },
     },
@@ -8149,13 +8149,13 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "The pampero arrives behind a cold front and can drop the temperature by fifteen degrees in an hour; the sudestada pushes the Río de la Plata back up against Buenos Aires. The ranking sorts Argentina's cities by wind speed once readings arrive.",
       },
       es: {
-        title: "Tormentas de viento en Argentina — ranking en vivo",
+        title: "Tormentas de viento en Argentina — ranking en directo",
         label: "Argentina",
-        metaTitle: "Tormentas de viento en Argentina — las ciudades más ventosas en vivo",
-        metaDesc: "Ranking de viento en vivo para Argentina: qué ciudades reciben el viento más fuerte, de la estepa patagónica al corredor de tormentas pampeano, actualizado cada hora.",
+        metaTitle: "Tormentas de viento en Argentina — las ciudades más ventosas en directo",
+        metaDesc: "Ranking de viento en directo para Argentina: qué ciudades reciben el viento más fuerte, de la estepa patagónica al corredor de tormentas pampeano, actualizado cada hora.",
         lead: (d) => d.city
           ? `El viento más fuerte de Argentina sopla ahora en ${d.city}, con ${round(d.value!)} km/h. El país tiene dos vientos distintos: en la Patagonia soplar fuerte es casi la norma, mientras que en la Pampa la violencia llega en ráfagas cortas, desde algunas de las tormentas más altas medidas en el planeta. ${d.count} ciudades, ordenadas por velocidad del viento.`
-          : "El pampero entra detrás de un frente frío y puede bajar quince grados en una hora; la sudestada empuja el Río de la Plata contra Buenos Aires. En cuanto lleguen las mediciones, el ranking ordenará las ciudades argentinas por velocidad del viento.",
+          : "El pampero entra detrás de un frente frío y puede hacer bajar la temperatura quince grados en una hora; la sudestada empuja el Río de la Plata contra Buenos Aires. En cuanto lleguen las mediciones, el ranking ordenará las ciudades argentinas por velocidad del viento.",
       },
     },
   },
@@ -8173,10 +8173,10 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "The Pampas produce rain in quantity rather than in frequency — a summer storm line can deliver a hundred millimetres to one town and leave the next one dry. The ranking sorts Buenos Aires, Rosario, Córdoba, Posadas and more by millimetres once the nowcast lands.",
       },
       es: {
-        title: "Lluvias intensas en Argentina — ranking en vivo",
+        title: "Lluvias intensas en Argentina — ranking en directo",
         label: "Argentina",
-        metaTitle: "Lluvias intensas en Argentina — las ciudades más lluviosas en vivo",
-        metaDesc: "Ranking de lluvia en vivo para Argentina: dónde dejan más agua las próximas dos horas, del Litoral y la Pampa al Cuyo seco, actualizado cada hora.",
+        metaTitle: "Lluvias intensas en Argentina — las ciudades más lluviosas en directo",
+        metaDesc: "Ranking de lluvia en directo para Argentina: dónde dejan más agua las próximas dos horas, del Litoral y la Pampa al Cuyo seco, actualizado cada hora.",
         lead: (d) => d.city
           ? `La lluvia más intensa de Argentina cae ahora sobre ${d.city}, con ${round(d.value!)} mm previstos en dos horas. Las precipitaciones bajan del noreste al suroeste del país: Misiones recibe casi dos metros al año, Mendoza apenas la quinta parte de uno. ${d.count} ciudades, reordenadas cada hora.`
           : "La Pampa produce lluvia en cantidad más que en frecuencia: una línea de tormentas de verano puede dejar cien milímetros en un pueblo y pasar de largo por el siguiente. Cuando llegue el nowcast, el ranking ordenará Buenos Aires, Rosario, Córdoba, Posadas y más por milímetros.",
@@ -8197,10 +8197,10 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
           : "Ushuaia is the usual answer, but a clear winter night on the Patagonian steppe or the Puna at four thousand metres will beat it. Once readings arrive, this ranking sorts Argentina's places by temperature.",
       },
       es: {
-        title: "Ola de frío en Argentina — ranking en vivo",
+        title: "Ola de frío en Argentina — ranking en directo",
         label: "Argentina",
-        metaTitle: "Ola de frío en Argentina — los lugares más fríos en vivo",
-        metaDesc: "Ranking de frío en vivo para Argentina: dónde hace más frío ahora mismo, de Tierra del Fuego y la estepa patagónica al altiplano andino, actualizado cada hora.",
+        metaTitle: "Ola de frío en Argentina — los lugares más fríos en directo",
+        metaDesc: "Ranking de frío en directo para Argentina: dónde hace más frío ahora mismo, de Tierra del Fuego y la estepa patagónica al altiplano andino, actualizado cada hora.",
         lead: (d) => d.city
           ? `El lugar más frío de Argentina ahora mismo es ${d.city}, con ${round(d.value!)} °C. El país llega más al sur que cualquier otro territorio continental fuera de Chile, y su frío entra por dos lados a la vez: desde el océano Austral y bajando de los Andes. ${d.count} lugares ordenados por temperatura.`
           : "Ushuaia es la respuesta habitual, pero una noche despejada de invierno en la estepa patagónica o en la Puna, a cuatro mil metros, la supera. En cuanto lleguen las mediciones, el ranking ordenará los lugares de Argentina por temperatura.",
@@ -8637,7 +8637,7 @@ export const BUNDESLAND_TOPICS: BundeslandTopic[] = [
         metaTitle: "Heladas en España — las noches más frías en directo",
         metaDesc: "Clasificación de heladas en directo para España: dónde cae más la mínima de esta noche, de la Meseta al litoral, actualizada cada hora.",
         lead: (d) => d.city
-          ? `La noche más fría de España en este momento es en ${d.city}, con una mínima de ${round(d.value!)} °C. El frío español es cuestión de altitud, no de latitud: la Meseta que ocupa el centro del país está a seiscientos o setecientos metros, y en una noche de invierno despejada y en calma irradia su calor directamente al espacio mientras el litoral, en el mismo paralelo, apenas baja. ${d.count} ciudades, actualizado cada hora.`
+          ? `La noche más fría de España en este momento es en ${d.city}, con una mínima de ${round(d.value!)} °C. El frío español es cuestión de altitud, no de latitud: la Meseta que ocupa el centro del país está a seiscientos o setecientos metros, y en una noche de invierno despejada y en calma irradia su calor directamente al espacio mientras el litoral, en el mismo paralelo, apenas baja. ${d.count} ciudades, con actualización cada hora.`
           : "La España peninsular es una meseta alta con un reborde de costa alrededor, y las dos tienen inviernos distintos: Teruel y Molina de Aragón registran las mínimas más bajas de la península mientras Málaga se queda diez grados por encima esa misma noche. En cuanto llegan los datos, la clasificación ordena Madrid, Burgos, Zaragoza, Valladolid y más por la mínima nocturna.",
       },
     },

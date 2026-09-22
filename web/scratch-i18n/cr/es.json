@@ -79,7 +79,7 @@
     },
     "fireRisk": {
       "label": "Días de riesgo de incendio",
-      "sub": "caluroso, seco y con viento"
+      "sub": "calurosos, secos y con viento"
     },
     "snow": {
       "label": "Nevada anual",
@@ -95,7 +95,7 @@
       "word": "aumentando muy fuertemente"
     },
     "strong-increase": {
-      "phrase": "en aumento fuerte",
+      "phrase": "en fuerte aumento",
       "word": "aumentando fuertemente"
     },
     "increase": {
@@ -119,7 +119,7 @@
       "word": "disminuyendo"
     },
     "strong-decrease": {
-      "phrase": "en descenso fuerte",
+      "phrase": "en fuerte descenso",
       "word": "disminuyendo fuertemente"
     },
     "very-strong-decrease": {

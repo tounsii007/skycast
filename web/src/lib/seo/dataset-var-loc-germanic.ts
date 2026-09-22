@@ -521,7 +521,7 @@ export const DS_VAR_GERMANIC: Record<string, DsVarTable> = {
     "Hazard index": "Fareindeks",
     "Heat-stress days (≥30 °C, ≥60% RH)": "Dager med varmestress (≥30 °C, ≥60 % RF)",
     "Heat-stress level (0–4)": "Varmestressnivå (0–4)",
-    "Heating degree-days": "Fyringsgraddager",
+    "Heating degree-days": "Oppvarmingsgraddager",
     "Heavy-rain days (≥20mm)": "Dager med kraftig regn (≥20 mm)",
     "Hiking score": "Turscore",
     "Historical percentile": "Historisk persentil",

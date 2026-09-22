@@ -92,8 +92,8 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
   },
   nb: {
     relief: [
-      "{name} topper på {summitM} m, {relief} m over dalbunnen på {valleyM} m. Ved normalt temperaturfall med høyden tilsvarer den forskjellen alene rundt {lapse} °C mellom utgangspunktet og toppen, før vinden i det hele tatt er regnet med.",
-      "Fra {valleyM} m i dalen til {summitM} m på toppen spenner {name} over {relief} m i vertikalen – omtrent {lapse} °C kaldere på veien opp, og det er tallet som avgjør hva som blir med i sekken.",
+      "{name} når {summitM} m, {relief} m over dalbunnen på {valleyM} m. Ved normalt temperaturfall med høyden tilsvarer den forskjellen alene rundt {lapse} °C mellom utgangspunktet og toppen, før vinden i det hele tatt er regnet med.",
+      "Fra {valleyM} m i dalen til {summitM} m på toppen har {name} en høydeforskjell på {relief} m – omtrent {lapse} °C kaldere på veien opp, og det er tallet som avgjør hva som blir med i sekken.",
     ],
     prominence: [
       "{name} har en primærfaktor på {prominenceM} m: så høyt reiser toppen seg over det høyeste skaret som knytter den til noe høyere i {range}, og det er dette som skiller en egen topp fra en skulder.",
@@ -277,10 +277,10 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
     ],
     prominence: [
       "{name} má {prominenceM} m prominence: o tolik se zvedá nad nejvyšší sedlo, které tento vrchol spojuje s čímkoli vyšším v pohoří {range} – a právě to odlišuje samostatný vrchol od pouhého ramene.",
-      "Při {summitM} m výšky a {prominenceM} m prominence stojí {name} v pohoří {range} zřetelně stranou svých sousedů, a ne na boku většího vrcholu.",
+      "S výškou {summitM} m a prominencí {prominenceM} m stojí {name} v pohoří {range} zřetelně stranou svých sousedů, a ne na boku většího vrcholu.",
     ],
     daylight: [
-      "{name} dosahuje {summitM} m na {lat}, kde vrcholné léto dává {maxDay} hodiny světla a vrcholná zima {minDay} – okno, do kterého se musí vejít každý výstup.",
+      "{name} dosahuje {summitM} m na {lat}, kde den o letním slunovratu trvá {maxDay} hodiny a o zimním {minDay} – okno, do kterého se musí vejít každý výstup.",
       "Na {lat} trvá den od {minDay} hodiny uprostřed zimy do {maxDay} uprostřed léta; {name} přitom stojí ve výšce {summitM} m.",
     ],
     nationalPeak: "Je to zároveň nejvyšší bod celé země ({country}).",

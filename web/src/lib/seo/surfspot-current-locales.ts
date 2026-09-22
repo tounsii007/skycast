@@ -162,7 +162,7 @@ export const SURFSPOT_CURRENT_LOCALES: Partial<Record<PageLang, Record<string, s
     "surfspot.current.band.weak": "Slabý",
     "surfspot.current.band.moderate": "Mírný",
     "surfspot.current.band.strong": "Silný",
-    "surfspot.current.note": "Povrchový proud v místě lámání vln. Silný proud znamená snos a trhavé proudy (rip) – počítej s tím při pádlování na vodu i při výběru místa v line-upu.",
+    "surfspot.current.note": "Povrchový proud v místě lámání vln. Silný proud znamená snos a trhavé proudy (rip) – počítejte s tím při pádlování na vodu i při výběru místa v line-upu.",
   },
   sk: {
     "surfspot.current.heading": "Morský prúd",

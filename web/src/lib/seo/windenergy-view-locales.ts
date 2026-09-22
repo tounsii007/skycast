@@ -56,7 +56,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "¿Qué es un factor de capacidad?",
-        "a": "Es la proporción de la potencia nominal de un aerogenerador que realmente produce, dado el viento. Al 40 %, el aerogenerador genera el 40 % de su máximo. Se obtiene haciendo pasar el viento a altura de buje por una curva de potencia genérica: por debajo de ~3 m/s no hay nada, la generación asciende con fuerza hasta la potencia nominal en torno a ~12 m/s, y por encima de ~25 m/s el aerogenerador se detiene para protegerse."
+        "a": "Es la proporción de la potencia nominal de un aerogenerador que realmente produce con el viento reinante. Al 40 %, el aerogenerador genera el 40 % de su máximo. Se obtiene haciendo pasar el viento a altura de buje por una curva de potencia genérica: por debajo de ~3 m/s no hay nada, la generación asciende con fuerza hasta la potencia nominal en torno a ~12 m/s, y por encima de ~25 m/s el aerogenerador se detiene para protegerse."
       },
       {
         "q": "¿Por qué usar el viento a 120 m en lugar del de superficie?",
@@ -334,7 +334,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "cs": {
     "intro": {
-      "lead": "Větrná energetika stojí především na větru ve výšce náboje, nikoli u země: rotor moderní turbíny je 100–180 m vysoko, kde je vítr silnější a vyrovnanější než vánek, který cítíte. Tento pohled čte rychlost a směr větru v 10, 80, 120 a 180 m a poté prožene vítr ve výšce náboje výkonovou křivkou běžné pevninské turbíny, aby odhadl kapacitní faktor. Každý údaj je živě z Open-Meteo, po celém světě. Tři věci ke kontrole:",
+      "lead": "Větrná energetika stojí především na větru ve výšce náboje, nikoli u země: rotor moderní turbíny je 100–180 m vysoko, kde je vítr silnější a vyrovnanější než vánek, který cítíte. Tento pohled zobrazuje rychlost a směr větru v 10, 80, 120 a 180 m a z větru ve výšce náboje pak podle výkonové křivky běžné pevninské turbíny odhaduje kapacitní faktor. Všechny údaje přicházejí průběžně z Open-Meteo a jsou k dispozici pro celý svět. Tři věci ke kontrole:",
       "groups": [
         {
           "label": "Profil větru podle výšky",
@@ -353,11 +353,11 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Co je to kapacitní faktor?",
-        "a": "Je to podíl jmenovitého výkonu turbíny, který při daném větru skutečně vyrobí. Při 40 % turbína vyrábí 40 % svého maxima. Vzniká proháněním větru ve výšce náboje běžnou výkonovou křivkou: pod ~3 m/s není nic, výkon strmě roste k jmenovitému při ~12 m/s a nad ~25 m/s se turbína odstaví, aby se chránila."
+        "a": "Je to podíl jmenovitého výkonu, který turbína při daném větru skutečně vyrobí. Při 40 % turbína vyrábí 40 % svého maxima. Počítá se dosazením rychlosti větru ve výšce náboje do běžné výkonové křivky: pod ~3 m/s není nic, výkon strmě roste k jmenovitému při ~12 m/s a nad ~25 m/s se turbína odstaví, aby se chránila."
       },
       {
         "q": "Proč se používá vítr ve 120 m místo u povrchu?",
-        "a": "Rotor turbíny opisuje plochu zhruba 100–180 m vysoko, kde je vítr výrazně silnější než na úrovni 10 m, kterou obvykle ukazuje aplikace počasí – protože tření o zem zpomaluje přízemní vítr. Výkon větru roste s třetí mocninou rychlosti, takže tento rozdíl je rozhodující, a proto tento pohled čte vítr ve výšce náboje."
+        "a": "Rotor turbíny opisuje plochu zhruba 100–180 m vysoko, kde je vítr výrazně silnější než na úrovni 10 m, kterou obvykle ukazuje aplikace počasí – protože tření o zem zpomaluje přízemní vítr. Výkon větru roste s třetí mocninou rychlosti, takže tento rozdíl je rozhodující, a proto tento pohled vychází z větru ve výšce náboje."
       },
       {
         "q": "Je to vázáno na konkrétní větrnou farmu?",
@@ -532,7 +532,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "nb": {
     "intro": {
-      "lead": "Vindenergi handler om vinden i navhøyde, ikke ved bakken: en moderne turbins rotor sitter 100–180 m oppe, der vinden er sterkere og jevnere enn brisen du kjenner. Denne visningen leser vindhastighet og retning i 10, 80, 120 og 180 m, og kjører deretter vinden i navhøyde gjennom en generisk landbasert turbins effektkurve for å estimere en kapasitetsfaktor. Hvert tall er live fra Open-Meteo, verden over. Tre ting å sjekke:",
+      "lead": "Vindenergi handler om vinden i navhøyde, ikke ved bakken: en moderne turbins rotor sitter 100–180 m oppe, der vinden er sterkere og jevnere enn brisen du kjenner. Denne visningen leser vindhastighet og retning i 10, 80, 120 og 180 m, og kjører deretter vinden i navhøyde gjennom en generisk landbasert turbins effektkurve for å estimere en kapasitetsfaktor. Alle tall kommer i sanntid fra Open-Meteo, verden over. Tre ting å sjekke:",
       "groups": [
         {
           "label": "Vindprofil etter høyde",
@@ -543,8 +543,8 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
           "text": "Hvor den aktuelle vinden i navhøyde ligger på en turbins effektkurve: ingenting under innkoblingshastigheten, en bratt kubisk stigning til merkeeffekt, full effekt på platået, og en stans over utkoblingshastigheten."
         },
         {
-          "label": "Produksjonsutsikt",
-          "text": "En 7-dagers utsikt over daglig gjennomsnittlig kapasitetsfaktor og navhøydevind, slik at vindfulle perioder med høyt utbytte og vindstille synes med et blikk."
+          "label": "Produksjonsprognose",
+          "text": "En 7-dagers prognose for daglig gjennomsnittlig kapasitetsfaktor og navhøydevind, slik at vindfulle perioder med høyt utbytte og vindstille synes med et blikk."
         }
       ]
     },
@@ -559,7 +559,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Er dette knyttet til en bestemt vindpark?",
-        "a": "Nei – det er en generisk moderne landbasert turbineffektkurve brukt på modellvinden på dette stedet, så det er en veiledende kapasitetsfaktor, ikke effekten fra en bestemt maskin. En ekte parks turbiner, navhøyde og plassering ville flyttet tallene, men profilen og utsikten viser fortsatt når vinden er god."
+        "a": "Nei – det er en generisk moderne landbasert turbineffektkurve brukt på modellvinden på dette stedet, så det er en veiledende kapasitetsfaktor, ikke effekten fra en bestemt maskin. I en ekte vindpark ville turbiner, navhøyde og plassering flyttet tallene, men profilen og prognosen viser fortsatt når vinden er god."
       }
     ]
   },

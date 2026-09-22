@@ -102,7 +102,7 @@ export const ACTIVITY_GUIDE_TEMPLATES: Record<string, Record<string, string>> = 
     heading: "¿Qué hace que el tiempo sea bueno para {act}?",
     lead: "La franja ideal para {act} es de {lo}–{hi} °C. El factor que más cuenta aquí: {factor}.",
     "nuance.hiking": "A lo largo de horas de camino, una comodidad constante vale más que una sola hora perfecta; por eso lo que más importa es una franja de temperatura suave y el suelo seco.",
-    "nuance.running": "Un cuerpo corriendo genera mucho calor y lo disipa mal en un aire cálido y bochornoso, de modo que el extremo fresco de la horquilla gana frente a un día caluroso y sin viento.",
+    "nuance.running": "Al correr, el cuerpo genera mucho calor y lo disipa mal en un aire cálido y bochornoso, así que el extremo fresco de la horquilla es preferible a un día caluroso y sin viento.",
     "nuance.cycling": "Un viento de frente le cuesta al ciclista mucho más esfuerzo que un par de grados: por eso aquí el viento pesa más que la temperatura.",
     "nuance.camping": "La noche cuenta tanto como el día: un suelo seco donde montar la tienda y un aire en calma y sin lluvia deciden el éxito o el fracaso de una acampada.",
     "nuance.grilling": "El objetivo es una tarde cálida y seca alrededor de la parrilla: un chaparrón pasajero arruina una barbacoa mucho antes de lo que unos pocos grados podrían hacerlo.",
@@ -114,7 +114,7 @@ export const ACTIVITY_GUIDE_TEMPLATES: Record<string, Record<string, string>> = 
     "desc.dry": "Tiempo seco: la lluvia hace bajar la puntuación.",
     "desc.wind": "Viento: el aire más tranquilo puntúa más alto.",
     "desc.sun": "Sol: un cielo más despejado es un plus.",
-    method: "La clasificación en vivo de arriba combina temperatura, lluvia, viento y sol con ponderaciones específicas de cada actividad, y luego aplica penalizaciones duras por tormentas, nieve y lluvia, de modo que refleja lo que de verdad importa para {act}, y no solo la temperatura a primera vista.",
+    method: "La clasificación en directo de arriba combina temperatura, lluvia, viento y sol con ponderaciones específicas de cada actividad, y luego aplica penalizaciones duras por tormentas, nieve y lluvia, de modo que refleja lo que de verdad importa para {act}, y no solo la cifra de temperatura.",
   },
   it: {
     heading: "Cosa rende il tempo ideale per {act}?",
@@ -225,7 +225,7 @@ export const ACTIVITY_GUIDE_TEMPLATES: Record<string, Record<string, string>> = 
     method: "Powyższy ranking na żywo łączy temperaturę, deszcz, wiatr i słońce z wagami zależnymi od aktywności, a następnie stosuje wysokie kary za burze, śnieg i deszcz – dzięki temu odzwierciedla to, co naprawdę ma znaczenie, gdy planujesz {act}, a nie tylko samą temperaturę.",
   },
   cs: {
-    heading: "Co dělá dobré počasí na {act}?",
+    heading: "Jaké počasí je ideální na {act}?",
     lead: "Ideální rozmezí pro {act} je {lo}–{hi} °C. Podmínka, na které tu záleží nejvíc: {factor}.",
     "nuance.hiking": "Během hodin na stezce znamená stálé pohodlí víc než jediná dokonalá hodina – proto jsou nejdůležitější mírné teploty a suchý terén.",
     "nuance.running": "Běžící tělo vytváří spoustu tepla a v teplém, dusném vzduchu je špatně odvádí, takže chladnější konec rozmezí vítězí nad horkým, bezvětrným dnem.",
@@ -240,7 +240,7 @@ export const ACTIVITY_GUIDE_TEMPLATES: Record<string, Record<string, string>> = 
     "desc.dry": "Sucho – déšť snižuje skóre.",
     "desc.wind": "Vítr – klidnější vzduch znamená vyšší skóre.",
     "desc.sun": "Slunce – jasnější obloha je bonus.",
-    method: "Živý žebříček výše kombinuje teplotu, déšť, vítr a slunce s vahami podle aktivity a poté uplatňuje tvrdé penalizace za bouřky, sníh a déšť – takže odráží to, na čem u {act} opravdu záleží, ne jen samotnou teplotu.",
+    method: "Živý žebříček výše kombinuje teplotu, déšť, vítr a slunce s vahami podle aktivity a poté uplatňuje tvrdé penalizace za bouřky, sníh a déšť – takže odráží to, co je pro {act} opravdu důležité, ne jen samotnou teplotu.",
   },
   sk: {
     heading: "Čo robí dobré počasie na {act}?",
@@ -461,11 +461,11 @@ export const ACTIVITY_GUIDE_TEMPLATES: Record<string, Record<string, string>> = 
   nb: {
     heading: "Hva kjennetegner godt vær for {act}?",
     lead: "Det ideelle intervallet for {act} er {lo}–{hi} °C. Faktoren som teller mest her: {factor}.",
-    "nuance.hiking": "I løpet av timer på stien slår jevn komfort en enkelt perfekt time – derfor betyr et mildt temperaturspenn og tørr bakke mest.",
+    "nuance.hiking": "Når du går i mange timer, slår jevn komfort én enkelt perfekt time – derfor betyr et mildt temperaturspenn og tørr bakke mest.",
     "nuance.running": "En løpende kropp lager mye varme og kvitter seg dårlig med den i varm, klam luft, så den kjøligere enden av spennet vinner over en het, vindstille dag.",
     "nuance.cycling": "Motvind koster en syklist langt mer krefter enn et par grader – derfor veier vinden tyngre enn temperaturen her.",
     "nuance.camping": "Natten teller like mye som dagen: tørr bakke å slå leir på og stille, regnfri luft avgjør om leiren blir vellykket.",
-    "nuance.grilling": "Målet er en varm, tørr kveld rundt grillen – en forbipasserende regnbyge avslutter en grillfest raskere enn noen få grader noensinne kunne.",
+    "nuance.grilling": "Målet er en varm, tørr kveld rundt grillen – en kort regnbyge avslutter en grillfest raskere enn noen få grader noen gang kan.",
     "f.temp": "temperatur",
     "f.dry": "tørt vær",
     "f.wind": "vind",
@@ -474,7 +474,7 @@ export const ACTIVITY_GUIDE_TEMPLATES: Record<string, Record<string, string>> = 
     "desc.dry": "Tørt vær – regn trekker ned poengsummen.",
     "desc.wind": "Vind – roligere luft gir høyere poeng.",
     "desc.sun": "Sol – klarere himmel er en bonus.",
-    method: "Rangeringen over vekter temperatur, regn, vind og sol med aktivitetsspesifikke vekter, og legger deretter på harde fradrag for tordenvær, snø og regn – slik at den gjenspeiler hva som faktisk betyr noe for {act}, ikke bare temperaturen alene.",
+    method: "Rangeringen over kombinerer temperatur, regn, vind og sol med aktivitetsspesifikke vekter, og legger deretter på harde fradrag for tordenvær, snø og regn – slik at den gjenspeiler hva som faktisk betyr noe for {act}, ikke bare temperaturen.",
   },
   is: {
     heading: "Hvað einkennir gott veður fyrir {act}?",

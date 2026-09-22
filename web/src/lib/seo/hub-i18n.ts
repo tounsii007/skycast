@@ -357,7 +357,7 @@ const RECORDS_HUB_INTRO: Record<string, string> = {
   is: "Heitustu, köldustu, vindasömustu og votustu borgirnar núna – veldu land til að sjá veðurmet þess í rauntíma.",
   tr: "Şu anda en sıcak, en soğuk, en rüzgârlı ve en yağışlı şehirler – bir ülke seçin, canlı hava rekorlarını görün.",
   ar: "أكثر المدن حرارةً وبرودةً ورياحًا وأمطارًا الآن — اختر دولة لتطّلع على أرقامها القياسية الجوية المباشرة.",
-  cs: "Nejteplejší, nejchladnější, největrnější a nejdeštivější města právě teď – vyberte zemi a prohlédněte si její živé povětrnostní rekordy.",
+  cs: "Nejteplejší, nejchladnější, největrnější a nejdeštivější města právě teď – vyberte zemi a prohlédněte si její aktuální rekordy počasí.",
   hu: "A legmelegebb, leghidegebb, legszelesebb és legesősebb városok éppen most – válassz egy országot az élő időjárási rekordjaiért.",
   da: "De varmeste, koldeste, mest blæsende og vådeste byer lige nu – vælg et land for dets vejrrekorder i realtid.",
   sl: "Najtoplejša, najhladnejša, najvetrovnejša in najbolj deževna mesta prav zdaj – izberite državo za njene vremenske rekorde v živo.",
