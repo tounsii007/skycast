@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { m as motion } from "framer-motion";
 import {
   Bug,
@@ -23,13 +23,14 @@ import {
   MoveRight,
   Waves,
   Wind,
+  type LucideIcon,
 } from "lucide-react";
 import { getProfessional, BAND, type ProInsights } from "@/lib/professional";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { compass, fmtClock, fmtNum, fmtPercent, fmtSpeed, fmtTemp, tempColor, tempInk, toDistance, unitsFor } from "@/lib/units";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
-import { CardEdge, type CardEdgeVariant } from "@/components/ui/CardEdge";
+import { IconTile } from "@/components/ui/IconTile";
 import { Gauge } from "@/components/ui/Gauge";
 import { Sparkline } from "@/components/ui/Sparkline";
 import { BarSeries } from "@/components/ui/BarSeries";
@@ -66,7 +67,6 @@ const container = {
 const card = {
   hidden: { opacity: 0, y: 12 },
   show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE } },
-  hover: { y: -5, transition: { duration: 0.2, ease: EASE } },
 };
 
 export function ProBoard() {
@@ -186,12 +186,11 @@ export function ProBoard() {
       >
       {/* Next 6 hours — six hour tiles (time · colour chip · temperature), the warmest and the
           coldest ringed and named, with their hour repeated in the line below. */}
-      <motion.div variants={card} whileHover="hover" className="sm:col-span-2 lg:col-span-3">
+      <motion.div variants={card} className="sm:col-span-2 lg:col-span-3">
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
-          <CardGlow color={ACCENTS.warn} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.temp6.title")}</CardLabel>
-            <span className="grid size-7 place-items-center rounded-xl bg-warn/10 text-warn transition-transform duration-300 group-hover:scale-110"><Thermometer className="size-4" /></span>
+            <IconTile icon={Thermometer} color={ACCENTS.warn} size="sm" />
           </div>
           <ol className="mt-3 grid grid-cols-6 gap-1.5" aria-label={t("pro.temp6.title")}>
             {next.map((v, i) => {
@@ -213,7 +212,7 @@ export function ProBoard() {
                     {fmtTemp(v, units, false, tag)}°
                   </span>
                   {(hi || lo) && (
-                    <span className={cn("text-[10px] font-semibold uppercase leading-none tracking-wide", hi ? "text-warn" : "text-cold")}>
+                    <span className={cn("text-[10px] font-semibold leading-none", hi ? "text-warn" : "text-cold")}>
                       {hi ? t("chart.high") : t("chart.low")}
                     </span>
                   )}
@@ -237,9 +236,8 @@ export function ProBoard() {
       <SectionHeader label={t("pro.grp.energy")} />
 
       {/* Renewable summary */}
-      <motion.div variants={card} whileHover="hover">
+      <motion.div variants={card}>
         <GlassCard strong className="group h-full transition-[box-shadow,border-color] duration-300">
-          <CardGlow color={BRAND} edge="aurora" />
           <CardLabel>{t("pro.sec.renewable")}</CardLabel>
           {/* Modern dual 24h generation profile: solar (amber, filled area) and
               wind (cyan line) overlaid — each scaled to its own range so the
@@ -284,11 +282,11 @@ export function ProBoard() {
             {summaryText(t, solar.kWhPerKWp, wind.avgCF24h)}
           </p>
           <div className="mt-3 flex gap-2">
-            <div className="flex-1 rounded-2xl bg-mod/10 p-3 text-center">
+            <div className="metric-tile flex-1 p-3 text-center">
               <div className="text-lg font-semibold text-mod">{fmtNum(solar.kWhPerKWp, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</div>
               <div className="text-xs text-ink-dim">{t("pro.renewable.solar")}</div>
             </div>
-            <div className="flex-1 rounded-2xl bg-brand/10 p-3 text-center">
+            <div className="metric-tile flex-1 p-3 text-center">
               <div className="text-lg font-semibold text-brand">{fmtNum(Math.round(wind.avgCF24h * 100), tag)}%</div>
               <div className="text-xs text-ink-dim">{t("pro.renewable.wind")}</div>
             </div>
@@ -297,12 +295,11 @@ export function ProBoard() {
       </motion.div>
 
       {/* Solar */}
-      <motion.div variants={card} whileHover="hover">
+      <motion.div variants={card}>
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
-          <CardGlow color={ACCENTS.mod} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.solar")}</CardLabel>
-            <span className="grid size-7 place-items-center rounded-xl bg-mod/10 text-mod transition-transform duration-300 group-hover:scale-110"><Sun className="size-4" /></span>
+            <IconTile icon={Sun} color={ACCENTS.mod} size="sm" />
           </div>
           <div className="mt-3 flex items-end gap-2">
             <span className="text-4xl font-semibold text-ink">
@@ -320,12 +317,11 @@ export function ProBoard() {
       </motion.div>
 
       {/* Wind energy */}
-      <motion.div variants={card} whileHover="hover">
+      <motion.div variants={card}>
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
-          <CardGlow color={BRAND} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.wind")}</CardLabel>
-            <span className="grid size-7 place-items-center rounded-xl bg-brand/10 text-brand transition-transform duration-300 group-hover:scale-110"><Wind className="size-4" /></span>
+            <IconTile icon={Wind} color={BRAND} size="sm" />
           </div>
           <div className="mt-3 flex items-end gap-2">
             <span className="text-4xl font-semibold text-ink">
@@ -343,12 +339,11 @@ export function ProBoard() {
 
       {/* Wind direction — a 24h wind rose. Petal length = how often the wind blew
           from each sector; petal colour = mean speed. A NEW directional viz. */}
-      <motion.div variants={card} whileHover="hover">
+      <motion.div variants={card}>
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
-          <CardGlow color={ACCENTS.cold} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("m.wind")}</CardLabel>
-            <span className="grid size-7 place-items-center rounded-xl bg-cold/10 text-cold transition-transform duration-300 group-hover:scale-110"><Compass className="size-4" /></span>
+            <IconTile icon={Compass} color={ACCENTS.cold} size="sm" />
           </div>
           <div className="mt-2 flex items-center gap-3">
             <WindRose
@@ -376,12 +371,11 @@ export function ProBoard() {
       </motion.div>
 
       {/* Degree days (energy demand) */}
-      <motion.div variants={card} whileHover="hover">
+      <motion.div variants={card}>
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
-          <CardGlow color={degreeDays.mode === "heating" ? ACCENTS.bad : BRAND} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.degreeDays")}</CardLabel>
-            <span className="grid size-7 place-items-center rounded-xl bg-warn/10 text-warn transition-transform duration-300 group-hover:scale-110"><Thermometer className="size-4" /></span>
+            <IconTile icon={Thermometer} color={ACCENTS.warn} size="sm" />
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2 text-center">
             <div className="rounded-2xl bg-bad/10 py-2">
@@ -420,12 +414,11 @@ export function ProBoard() {
       <SectionHeader label={t("pro.grp.hazards")} />
 
       {/* Aviation */}
-      <motion.div variants={card} whileHover="hover">
+      <motion.div variants={card}>
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
-          <CardGlow color={BRAND} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.aviation")}</CardLabel>
-            <span className="grid size-7 place-items-center rounded-xl bg-brand/10 text-brand transition-transform duration-300 group-hover:scale-110"><Plane className="size-4" /></span>
+            <IconTile icon={Plane} color={BRAND} size="sm" />
           </div>
           <div className="mt-3 flex items-center gap-3">
             <span
@@ -448,16 +441,15 @@ export function ProBoard() {
       </motion.div>
 
       {/* Storm risk */}
-      <motion.div variants={card} whileHover="hover">
+      <motion.div variants={card}>
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
-          <CardGlow color={storm.color} />
           <div className="flex items-center justify-between gap-2">
             <CardLabel>{t("pro.sec.storm")}</CardLabel>
             <div className="flex shrink-0 items-center gap-2">
               {/* Tier badge lives in the header (not the value row) so a 4-digit
                   CAPE + a long localized tier word can never collide. */}
               <span className="rounded-full px-2.5 py-0.5 text-xs font-medium" style={{ background: `${tint(storm.color, 12)}`, color: storm.color }}>{t(storm.tierKey)}</span>
-              <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${tint(storm.color, 10)}`, color: storm.color }}><CloudLightning className="size-4" /></span>
+              <IconTile icon={CloudLightning} color={storm.color} size="sm" />
             </div>
           </div>
           <div className="mt-3 flex items-end gap-2">
@@ -481,12 +473,11 @@ export function ProBoard() {
       </motion.div>
 
       {/* Fire weather */}
-      <motion.div variants={card} whileHover="hover">
+      <motion.div variants={card}>
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
-          <CardGlow color={fire.color} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.fire")}</CardLabel>
-            <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${tint(fire.color, 10)}`, color: fire.color }}><Flame className="size-4" /></span>
+            <IconTile icon={Flame} color={fire.color} size="sm" />
           </div>
           <div className="mt-2 flex items-center gap-3">
             <Gauge value={fire.risk} max={100} color={fire.color} size={104} label={fmtNum(fire.risk, tag)} sublabel={t(fire.categoryKey)} name={t("pro.sec.fire")} />
@@ -503,12 +494,11 @@ export function ProBoard() {
       </motion.div>
 
       {/* Fog risk */}
-      <motion.div variants={card} whileHover="hover">
+      <motion.div variants={card}>
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
-          <CardGlow color={fog.color} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.fog")}</CardLabel>
-            <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${tint(fog.color, 10)}`, color: fog.color }}><CloudFog className="size-4" /></span>
+            <IconTile icon={CloudFog} color={fog.color} size="sm" />
           </div>
           <div className="mt-2 flex items-center gap-3">
             <Gauge value={fog.risk} max={100} color={fog.color} size={104} label={fmtNum(fog.risk, tag)} sublabel={t(fog.categoryKey)} name={t("pro.sec.fog")} />
@@ -537,12 +527,11 @@ export function ProBoard() {
       {/* Garden & watering — the agri fields reframed as plain "should I …?"
           verdicts for hobby gardeners: a soil-moisture gauge + five decision
           chips (water / frost / mow / sow / fungus) + a 24h soil-moisture curve. */}
-      <motion.div variants={card} whileHover="hover">
+      <motion.div variants={card}>
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
-          <CardGlow color={ACCENTS.good} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.garden")}</CardLabel>
-            <span className="grid size-7 place-items-center rounded-xl bg-good/10 text-good transition-transform duration-300 group-hover:scale-110"><Leaf className="size-4" /></span>
+            <IconTile icon={Leaf} color={ACCENTS.good} size="sm" />
           </div>
           <div className="mt-2 flex items-center gap-3">
             <Gauge
@@ -561,15 +550,15 @@ export function ProBoard() {
             </div>
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2">
-            <VerdictChip icon={<Droplets className="size-3.5" />} label={t("pro.garden.water")} value={gWater.text} color={gWater.color} />
+            <VerdictChip icon={Droplets} label={t("pro.garden.water")} value={gWater.text} color={gWater.color} />
             {/* Frost chip: the overnight low IS the verdict — the FROST label + the
                 green/red colour carry the risk, so the value stays a compact number
                 (never the four-line "No frost tonight" wrap). */}
-            <VerdictChip icon={<Snowflake className="size-3.5" />} label={t("pro.garden.frost")} value={fmtTemp(agri.minTonight, units, true, tag)} color={agri.frostRisk ? BAND.bad : BAND.good} />
-            <VerdictChip icon={<Scissors className="size-3.5" />} label={t("pro.garden.mow")} value={garden.mowOk ? t("pro.garden.mowYes") : t("pro.garden.mowNo")} color={garden.mowOk ? BAND.good : BAND.warn} />
-            <VerdictChip icon={<Sprout className="size-3.5" />} label={t("pro.garden.sow")} value={garden.sowOk ? t("pro.garden.sowYes") : t("pro.garden.sowNo")} color={garden.sowOk ? BAND.good : BAND.info} />
+            <VerdictChip icon={Snowflake} label={t("pro.garden.frost")} value={fmtTemp(agri.minTonight, units, true, tag)} color={agri.frostRisk ? BAND.bad : BAND.good} />
+            <VerdictChip icon={Scissors} label={t("pro.garden.mow")} value={garden.mowOk ? t("pro.garden.mowYes") : t("pro.garden.mowNo")} color={garden.mowOk ? BAND.good : BAND.warn} />
+            <VerdictChip icon={Sprout} label={t("pro.garden.sow")} value={garden.sowOk ? t("pro.garden.sowYes") : t("pro.garden.sowNo")} color={garden.sowOk ? BAND.good : BAND.info} />
             <div className="col-span-2">
-              <VerdictChip icon={<Bug className="size-3.5" />} label={t("pro.garden.fungus")} value={gFungus.text} color={gFungus.color} />
+              <VerdictChip icon={Bug} label={t("pro.garden.fungus")} value={gFungus.text} color={gFungus.color} />
             </div>
           </div>
           {garden.soilAvailable && (
@@ -579,12 +568,11 @@ export function ProBoard() {
       </motion.div>
 
       {/* Agriculture */}
-      <motion.div variants={card} whileHover="hover">
+      <motion.div variants={card}>
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
-          <CardGlow color={ACCENTS.good} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.agri")}</CardLabel>
-            <span className="grid size-7 place-items-center rounded-xl bg-good/10 text-good transition-transform duration-300 group-hover:scale-110"><Sprout className="size-4" /></span>
+            <IconTile icon={Sprout} color={ACCENTS.good} size="sm" />
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             <Pill ok={!agri.frostRisk} okText={t("pro.agri.noFrost")} badText={`${t("pro.agri.frostRisk")} · ${fmtNum(Math.round(agri.minTonight), tag)}°`} />
@@ -602,12 +590,11 @@ export function ProBoard() {
       </motion.div>
 
       {/* Crop VPD */}
-      <motion.div variants={card} whileHover="hover">
+      <motion.div variants={card}>
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
-          <CardGlow color={vpd.color} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.vpd")}</CardLabel>
-            <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${tint(vpd.color, 10)}`, color: vpd.color }}><Droplets className="size-4" /></span>
+            <IconTile icon={Droplets} color={vpd.color} size="sm" />
           </div>
           <div className="mt-2 flex items-center gap-3">
             <Gauge value={vpd.now} max={2.5} color={vpd.color} size={104} label={fmtNum(vpd.now, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} sublabel={t(vpd.bandKey)} name={t("pro.sec.vpd")} />
@@ -623,12 +610,11 @@ export function ProBoard() {
       <SectionHeader label={t("pro.grp.sky")} />
 
       {/* UV & sun exposure */}
-      <motion.div variants={card} whileHover="hover">
+      <motion.div variants={card}>
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
-          <CardGlow color={uv.color} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.uv")}</CardLabel>
-            <span className="grid size-7 place-items-center rounded-xl transition-transform duration-300 group-hover:scale-110" style={{ background: `${tint(uv.color, 10)}`, color: uv.color }}><SunMedium className="size-4" /></span>
+            <IconTile icon={SunMedium} color={uv.color} size="sm" />
           </div>
           <div className="mt-2 flex items-center gap-3">
             <Gauge value={uv.now} max={12} color={uv.color} size={104} label={fmtNum(Math.round(uv.now), tag)} sublabel={t(uv.bandKey)} name={t("pro.sec.uv")} />
@@ -658,12 +644,11 @@ export function ProBoard() {
 
       {/* Precipitation window — when rain is likely over the next 24h. A NEW
           visualization type: hourly probability bars (intensity-ramped blue). */}
-      <motion.div variants={card} whileHover="hover">
+      <motion.div variants={card}>
         <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
-          <CardGlow color={BRAND} />
           <div className="flex items-center justify-between">
             <CardLabel>{t("chart.precip")}</CardLabel>
-            <span className="grid size-7 place-items-center rounded-xl bg-brand/10 text-brand transition-transform duration-300 group-hover:scale-110"><CloudRain className="size-4" /></span>
+            <IconTile icon={CloudRain} color={BRAND} size="sm" />
           </div>
           <div className="mt-3 flex items-end gap-2">
             <span className="text-4xl font-semibold text-ink">
@@ -695,12 +680,11 @@ export function ProBoard() {
       {/* Marine — coastal only. Inland the card is omitted entirely rather than
           shown as a dead "no marine data" placeholder taking a full grid cell. */}
       {marine.available && (
-        <motion.div variants={card} whileHover="hover">
+        <motion.div variants={card}>
           <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
-            <CardGlow color={ACCENTS.cold} />
             <div className="flex items-center justify-between">
               <CardLabel>{t("pro.sec.marine")}</CardLabel>
-              <span className="grid size-7 place-items-center rounded-xl bg-cold/10 text-cold transition-transform duration-300 group-hover:scale-110"><Waves className="size-4" /></span>
+              <IconTile icon={Waves} color={ACCENTS.cold} size="sm" />
             </div>
             <div className="mt-3 flex items-end gap-2">
               <span className="text-4xl font-semibold text-ink">
@@ -720,44 +704,15 @@ export function ProBoard() {
   );
 }
 
-// Soft accent glow bleeding from the card's top-right corner — the "brand glow"
-// of modern app cards. Tinted by the card's metric colour and intensified on
-// hover (the GlassCard is the positioned `group` ancestor). Also carries the
-// card's animated edge (a conic accent ring that orbits on hover by default;
-// the renewable hero passes `edge="aurora"` for an always-on drift), tinted by
-// the same metric colour so glow and border read as one.
-function CardGlow({ color, edge = "spin" }: { color: string; edge?: CardEdgeVariant }) {
-  return (
-    <>
-      <CardEdge variant={edge} color={color} />
-      {/* Brighter corner glow (top-right, behind the icon chip). `will-change:transform`
-          promotes it to its own GPU layer. The constant drift animation runs ONLY on
-          hover-capable (desktop) devices — on phones it sits static, so a board of 12
-          large blur layers doesn't burn battery animating off-screen. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-12 -top-12 size-28 rounded-full opacity-50 blur-2xl transition-opacity duration-300 group-hover:opacity-90 [@media(hover:hover)]:animate-glow-drift [@media(hover:hover)]:[will-change:transform]"
-        style={{ background: `radial-gradient(circle, ${tint(color, 33)}, transparent 70%)` }}
-      />
-      {/* Fainter bottom-left blob for aurora depth — STATIC (no animation) and a
-          lighter blur, so the board animates 12 blurred layers, not 24. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -bottom-16 -left-14 size-32 rounded-full opacity-25 blur-2xl transition-opacity duration-300 group-hover:opacity-40"
-        style={{ background: `radial-gradient(circle, ${tint(color, 20)}, transparent 70%)` }}
-      />
-    </>
-  );
-}
-
 // A full-width section divider that clusters the board into themed groups
-// (energy / hazards / garden / sky / marine). A quiet uppercase eyebrow + a
-// fading hairline — so the 16-card board reads as sections, not a flat wall.
+// (energy / hazards / garden / sky / marine). A quiet label + a fading hairline — so the
+// 16-card board reads as sections, not a flat wall. Normal case since 22.09.2026: the tracked
+// uppercase eyebrow was the last one of its kind on the views (v1.33.42 took out 182 others).
 // `col-span-full` spans the whole responsive grid; it animates in with the cards.
 function SectionHeader({ label }: { label: string }) {
   return (
     <motion.div variants={card} className="col-span-full mt-4 flex items-center gap-3 first:mt-0">
-      <span className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-dim">{label}</span>
+      <span className="whitespace-nowrap text-[13px] font-semibold text-ink-soft">{label}</span>
       <span className="h-px flex-1 rounded-full bg-gradient-to-r from-white/15 to-transparent" />
     </motion.div>
   );
@@ -766,10 +721,10 @@ function SectionHeader({ label }: { label: string }) {
 // A garden decision chip: a tinted icon + a quiet label over a coloured verdict.
 // The colour comes from the shared BAND ramp so "good/attention/bad" reads at a
 // glance across the five decisions.
-function VerdictChip({ icon, label, value, color }: { icon: ReactNode; label: string; value: string; color: string }) {
+function VerdictChip({ icon, label, value, color }: { icon: LucideIcon; label: string; value: string; color: string }) {
   return (
-    <div className="inset-surface flex items-start gap-2.5 rounded-2xl px-3 py-2">
-      <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg" style={{ background: `${tint(color, 10)}`, color }}>{icon}</span>
+    <div className="metric-tile flex items-start gap-2.5 px-3 py-2">
+      <IconTile icon={icon} color={color} size="sm" className="mt-0.5" />
       <div className="min-w-0">
         <div className="truncate text-[11px] font-medium text-ink-dim">{label}</div>
         {/* Wrap (don't truncate) so a longer verdict like "No frost tonight" stays
@@ -784,7 +739,7 @@ function Pill({ ok, okText, badText }: { ok: boolean; okText: string; badText: s
   return (
     <span
       className="rounded-full px-3 py-1 text-xs font-medium"
-      style={ok ? { background: "rgba(56,224,138,0.12)", color: BAND.good } : { background: "rgba(255,93,108,0.12)", color: BAND.bad }}
+      style={ok ? { background: tint(BAND.good, 12), color: BAND.good } : { background: tint(BAND.bad, 12), color: BAND.bad }}
     >
       {ok ? okText : badText}
     </span>

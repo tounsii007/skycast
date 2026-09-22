@@ -16,7 +16,7 @@ export function ProFaq({ lang: propLang }: { lang?: string }) {
   const items = proFaq(propLang ?? code);
   const heading = propLang ? tRoute("ev.faqHeading") : t("ev.faqHeading");
   return (
-    <div className="mt-10">
+    <div className="mt-4">
       <FaqList faqs={items} lang={propLang ?? code} heading={heading} />
     </div>
   );

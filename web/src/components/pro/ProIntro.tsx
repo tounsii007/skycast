@@ -29,7 +29,9 @@ export function ProIntro({ lang: propLang }: { lang?: string }) {
   const { code } = useLocale();
   const { lead, groups } = proIntro(propLang ?? code);
   return (
-    <section className="mb-6 rounded-3xl glass p-5" aria-label="About the Pro Weather Board">
+    // mt-4: der Kartenabstand der Wetterseite — die Karte klebte vorher an der letzten Kachel
+    // des Boards darueber (22.09.2026).
+    <section className="mt-4 rounded-3xl glass p-5" aria-label="About the Pro Weather Board">
       <p className="text-sm leading-relaxed text-ink-soft">{lead}</p>
       <ul className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
         {groups.map((g, i) => {
