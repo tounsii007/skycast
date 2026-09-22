@@ -1,0 +1,31 @@
+# Traegt die Sperren nach, die fail2ban beim Start verworfen hat (deploy/fail2ban-backfill.py).
+#
+# INSTALL (von /opt/weathervio):
+#   cp deploy/fail2ban/systemd/weathervio-ban-backfill.* /etc/systemd/system/
+#   systemctl daemon-reload
+#   systemctl enable --now weathervio-ban-backfill.timer
+#
+# PRUEFEN — erst im Probelauf, bevor --apply scharf laeuft:
+#   python3 /opt/weathervio/deploy/fail2ban-backfill.py --tage 2
+#   systemctl start weathervio-ban-backfill.service && journalctl -u weathervio-ban-backfill -n 30
+#
+# `After=fail2ban.service` ist der ganze Zweck: der Nachtrag muss NACH dem Jail laufen, sonst
+# antwortet `fail2ban-client` nicht und das Skript sperrt nichts (es faellt dann still auf eine
+# leere ignoreip-Liste zurueck — deshalb prueft es ohnehin, ob der Client erreichbar war).
+# `RemainAfterExit=no`: ein Oneshot, der beim naechsten Timer-Tick wieder laufen soll.
+[Unit]
+Description=Weathervio: nach einem fail2ban-Neustart verlorene Sperren nachtragen
+After=fail2ban.service
+Requires=fail2ban.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=no
+# --tage 2 deckt den Fall ab, dass der Neustart kurz nach Mitternacht lag und der Burst noch im
+# Log des Vortages steht. Doppelt gezaehlt wird nichts: bereits gesperrte IPs werden uebersprungen.
+ExecStart=/usr/bin/python3 /opt/weathervio/deploy/fail2ban-backfill.py --tage 2 --apply
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=multi-user.target
