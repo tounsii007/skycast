@@ -30,6 +30,7 @@ import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ViewHero } from "@/components/seo/ViewHero";
+import { IconTile } from "@/components/ui/IconTile";
 import { CityRadarMap } from "@/components/seo/CityRadarMap";
 import { radarAttribution } from "@/lib/radar/providers";
 import { nowcastRadarProvider, nowcastTitleKey } from "@/lib/seo/nowcast-title";
@@ -39,21 +40,35 @@ import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 
-/** Qualitative-intensity → accent hue (light → heavy). Literals kept inline like the mountain view. */
+/**
+ * Qualitative-intensity → BAR colour (light → heavy), from theme tokens since 22.09.2026. Until
+ * then four fixed hex values (#9fd0ff …) that were tuned for dark glass: on the light theme the
+ * "light rain" bars were a pale wash at ~1.4:1 against the card, and the ramp ignored the
+ * colour mode the rest of the page follows.
+ */
 const INTENSITY_COLOR: Record<RainIntensity, string> = {
-  none: "#9fb2d8",
-  light: "#9fd0ff",
-  moderate: "#4f9bff",
-  heavy: "#2563eb",
+  none: "var(--color-m-neutral)",
+  light: tint(ACCENTS.info, 55),
+  moderate: ACCENTS.info,
+  heavy: "var(--color-brand-2)",
 };
 
-/** Precipitation-phase accents: liquid rain stays blue (uses the intensity ramp), a wintry mix
- *  reads violet, snow reads pale ice-blue. */
+/** The same levels as TEXT (tooltip value, status pill, tile accent): the 55 % tint of the light
+ *  step is a fill, not a readable ink, so it reads in the full token instead. */
+const INTENSITY_INK: Record<RainIntensity, string> = {
+  none: "var(--color-ink-dim)",
+  light: ACCENTS.info,
+  moderate: ACCENTS.info,
+  heavy: "var(--color-brand-2)",
+};
+
+/** Precipitation-phase accents: liquid rain stays blue, a wintry mix reads violet, snow reads
+ *  ice-blue — all theme tokens, readable as fill and as text in both modes. */
 const PHASE_COLOR: Record<PrecipPhase, string> = {
-  none: "#9fb2d8",
-  rain: "#4f9bff",
-  sleet: "#8b7bd8",
-  snow: "#a9c7ff",
+  none: "var(--color-m-neutral)",
+  rain: ACCENTS.info,
+  sleet: ACCENTS.extreme,
+  snow: ACCENTS.cold,
 };
 
 // `slug` (the requested segments) is still accepted for route parity but deliberately NOT read:
@@ -117,10 +132,10 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
 
   if (!data || !hasNowcastData(data)) {
     return (
-      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p(tk("h1"), { city: cityLabel, country })}</h1>
-        <p className="mt-3 text-sm text-ink-dim">{p("unavailable")}</p>
-        {radar && <div className="mt-5">{radar}</div>}
+      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
+        {/* Derselbe Kopf wie die volle Seite (Menue-Symbol + h1), auch wenn die Reihe fehlt. */}
+        <ViewHero view="nowcast" title={p(tk("h1"), { city: cityLabel, country })} summary={p("unavailable")} />
+        {radar}
       </div>
     );
   }
@@ -152,7 +167,8 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
     const rate = s.precipMm != null ? (s.precipMm / stepUnit) * 60 : null;
     const active = (s.precipMm != null && s.precipMm > 0) || s.phase !== "none";
     const col = !active ? INTENSITY_COLOR.none : isFrozen(s.phase) ? PHASE_COLOR[s.phase] : INTENSITY_COLOR[intensityOf(rate)];
-    return { rate, active, col };
+    const ink = !active ? INTENSITY_INK.none : isFrozen(s.phase) ? PHASE_COLOR[s.phase] : INTENSITY_INK[intensityOf(rate)];
+    return { rate, active, col, ink };
   };
   const anyActive = steps.some((s) => stepLook(s).active);
   // Exactly the condition under which the status tile says "dry for at least the next two hours".
@@ -204,7 +220,7 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
 
   // Scrub columns for the 15-minute timeline.
   const stepCols: ScrubCol[] = steps.map((s, i) => {
-    const { rate, active, col: accent } = stepLook(s);
+    const { rate, active, ink: accent } = stepLook(s);
     const bandLabel = !active ? intensityLabel("none") : isFrozen(s.phase) ? phaseLabel(s.phase) : intensityLabel(intensityOf(rate));
     return {
       xPct: steps.length > 1 ? ((i + 0.5) / steps.length) * 100 : 50,
@@ -222,7 +238,7 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
   const stopIdx = data.stopsInMin != null ? steps.findIndex((s) => s.minFromNow >= (data.stopsInMin as number)) : -1;
 
   const statusColor = cur.rainingNow
-    ? (isFrozen(cur.phase) ? PHASE_COLOR[cur.phase] : INTENSITY_COLOR[cur.intensity === "none" ? "light" : cur.intensity])
+    ? (isFrozen(cur.phase) ? PHASE_COLOR[cur.phase] : INTENSITY_INK[cur.intensity === "none" ? "light" : cur.intensity])
     : data.startsInMin != null ? ACCENTS.info : ACCENTS.good;
   const StatusIcon: LucideIcon = cur.rainingNow
     ? cur.phase === "snow" ? CloudSnow : cur.phase === "sleet" ? CloudHail : CloudRain
@@ -292,7 +308,7 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
             <div className="metric-tile flex h-full items-center gap-4 px-4 py-4 sm:px-5" style={{ borderColor: tint(statusColor, 35) }}>
               {/* Soft glow in the status colour — decoration only. */}
               <span aria-hidden className="pointer-events-none absolute -end-12 -top-16 size-44 rounded-full blur-3xl" style={{ background: tint(statusColor, 20) }} />
-              <IconChip icon={StatusIcon} color={statusColor} large />
+              <IconTile icon={StatusIcon} color={statusColor} size="xl" />
               <div className="relative min-w-0 flex-1">
                 <div className="text-[11px] font-medium text-ink-dim">{cur.rainingNow ? precipStatusLabel : p("statusDry")}</div>
                 <div className="mt-0.5 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{cur.rainingNow ? precipHeadline : p("statusDryHeadline")}</div>
@@ -317,7 +333,7 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
           </HoverTip>
           <div className="metric-tile flex flex-col px-4 py-3.5">
             <div className="flex items-center gap-2">
-              <IconChip icon={Droplets} color={INTENSITY_COLOR.moderate} />
+              <IconTile icon={Droplets} color={INTENSITY_INK.moderate} size="sm" />
               <span className="min-w-0 truncate text-[11px] font-medium text-ink-dim" title={p("precipRate")}>{p("precipRate")}</span>
             </div>
             <div className="tnum mt-2 text-2xl font-semibold text-ink" dir="ltr">{nMm(cur.precipMm)} <span className="text-xs font-normal text-ink-dim">{p("mmPerH")}</span></div>
@@ -334,7 +350,7 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
           </div>
           <div className="metric-tile flex flex-col px-4 py-3.5">
             <div className="flex items-center gap-2">
-              <IconChip icon={Thermometer} color={tempColor} />
+              <IconTile icon={Thermometer} color={tempColor} size="sm" />
               <span className="min-w-0 truncate text-[11px] font-medium text-ink-dim" title={p("temperature")}>{p("temperature")}</span>
             </div>
             <div className="tnum mt-2 text-2xl font-semibold text-ink">{n(cur.tempC, 0)}<span className="text-sm">°</span></div>
@@ -373,7 +389,7 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
                     return (
                       <div key={s.time} className="relative flex flex-1 justify-center">
                         {mark && (
-                          <span className="absolute whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide" style={{ background: tint(c, 16), color: c, boxShadow: `inset 0 0 0 1px ${tint(c, 30)}` }}>
+                          <span className="absolute whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: tint(c, 16), color: c, boxShadow: `inset 0 0 0 1px ${tint(c, 30)}` }}>
                             {mark === "start" ? p("startMarker") : p("stopMarker")}
                           </span>
                         )}
@@ -433,7 +449,7 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
         <section className="rounded-3xl glass p-5" aria-label={p("probHeading")}>
           <div className="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
             <h2 className="text-sm font-semibold text-ink">{p("probHeading")}</h2>
-            <StatusPill color={peakProb > 0 ? probColor(peakProb) : ACCENTS.good}>
+            <StatusPill color={peakProb > 0 ? probInk(peakProb) : ACCENTS.good}>
               {p("peakLabel")} <span className="tnum" dir="ltr">{n(peakProb)} %</span>
             </StatusPill>
           </div>
@@ -442,12 +458,12 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
             ariaLabel={p("probHeading")}
             cols={hours.map((hr, i) => ({
               xPct: ((i + 0.5) / hours.length) * 100,
-              accent: probColor(hr.probabilityPct ?? 0),
+              accent: probInk(hr.probabilityPct ?? 0),
               content: {
                 label: hourClock(hr.time),
                 value: `${hr.probabilityPct != null ? n(hr.probabilityPct) : "—"} %`,
                 sub: hr.precipMm != null && hr.precipMm > 0 ? `${nMm(hr.precipMm)} ${p("mm")}` : p("intensity_none"),
-                accent: probColor(hr.probabilityPct ?? 0),
+                accent: probInk(hr.probabilityPct ?? 0),
               },
             }))}
           >
@@ -529,18 +545,6 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
   );
 }
 
-/** Rounded icon square tinted in the tile's accent. */
-function IconChip({ icon: Icon, color, large = false }: { icon: LucideIcon; color: string; large?: boolean }) {
-  return (
-    <span
-      className={large ? "relative grid size-14 shrink-0 place-items-center rounded-2xl" : "grid size-7 shrink-0 place-items-center rounded-lg"}
-      style={{ color, background: `linear-gradient(135deg, ${tint(color, 26)}, ${tint(color, 8)})`, boxShadow: `inset 0 0 0 1px ${tint(color, 30)}` }}
-    >
-      <Icon className={large ? "size-7" : "size-4"} strokeWidth={1.9} aria-hidden />
-    </span>
-  );
-}
-
 /** Small outlook pill beside a chart heading. */
 function StatusPill({ color, children }: { color: string; children: ReactNode }) {
   return (
@@ -565,6 +569,11 @@ function rateGaugePct(mmPerHour: number | null): number {
 /** Probability → bar colour, deepening with the chance. */
 function probColor(pct: number): string {
   return pct >= 60 ? INTENSITY_COLOR.heavy : pct >= 30 ? INTENSITY_COLOR.moderate : INTENSITY_COLOR.light;
+}
+
+/** The same step as text colour (pill, tooltip). */
+function probInk(pct: number): string {
+  return pct >= 60 ? INTENSITY_INK.heavy : pct >= 30 ? INTENSITY_INK.moderate : INTENSITY_INK.light;
 }
 
 /** Local mirror of the data layer's rate → band mapping, for per-bar colouring on the client-free
