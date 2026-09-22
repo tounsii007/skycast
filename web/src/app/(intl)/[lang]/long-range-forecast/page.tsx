@@ -27,7 +27,6 @@ export default async function LocalizedLongrangePage({ params }: { params: Promi
       <ViewJsonLd view="longrange" lang={lang} />
       <ViewBreadcrumb titleKey="page.longrangeTitle" className="mb-2" lang={lang} />
       <PageHeading titleKey="page.longrangeTitle" descKey="page.longrangeDesc" lang={lang} withPlace />
-      <FreshnessNote lang={lang} className="mb-4" />
       <LongrangeView />
       <AdBanner />
       <AdMobileBanner />
@@ -35,6 +34,8 @@ export default async function LocalizedLongrangePage({ params }: { params: Promi
       <ViewFaq view="longrange" lang={lang} />
       <ViewIntro view="longrange" lang={lang} />
       <ViewExplore view="longrange" lang={lang} />
+      {/* Datenhinweis am Ende wie auf der Wetterseite (22.09.2026), nicht zwischen Kopf und Daten. */}
+      <FreshnessNote lang={lang} className="mt-6" />
     </div>
   );
 }

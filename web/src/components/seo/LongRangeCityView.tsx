@@ -10,8 +10,7 @@ import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { getClimateCached } from "@/lib/seo/climate-cached";
 import { buildLongRange } from "@/lib/long-range";
-import { fmtNum, tempColor, tempInk } from "@/lib/units";
-import { ACCENTS } from "@/lib/colors";
+import { fmtNum, tempInk } from "@/lib/units";
 import { SITE_URL } from "@/lib/site";
 import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -24,6 +23,7 @@ import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { DayRangeChart } from "@/components/seo/DayRangeChart";
+import { ViewTitle } from "@/components/shell/ViewTitle";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
@@ -108,8 +108,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{s("fallbackH1", { city: cityLoc })}</h1>
-        <p className="mt-3 text-sm text-ink-dim">{s("fallbackBody")}</p>
+        <ViewTitle view="longrange" title={s("fallbackH1", { city: cityLoc })} summary={s("fallbackBody")} />
       </div>
     );
   }
@@ -164,13 +163,12 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
         <span className="text-ink-soft">{s("crumb")}</span>
       </nav>
 
-      <header>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{s("h1", { city: cityLoc })}</h1>
-        <p className="mt-2 text-sm text-ink-soft">{summary}</p>
+      {/* Derselbe Kopf wie jede Ansicht (ViewTitle: Menue-Symbol + h1), 22.09.2026. */}
+      <ViewTitle view="longrange" title={s("h1", { city: cityLoc })} summary={summary}>
         {/* Evergreen, per-place paragraph: how much of a 35-day outlook is simply the season
             turning at this latitude. Derived from geometry — see city-vertical-context.ts. */}
-        {sunContext && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{sunContext}</p>}
-      </header>
+        {sunContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{sunContext}</p>}
+      </ViewTitle>
 
       <section className="rounded-3xl glass p-5" aria-label={s("dayByDay")}>
         <h2 className="text-sm font-semibold text-ink">{s("dayByDay")}</h2>
@@ -184,9 +182,10 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
           <h2 className="text-sm font-semibold text-ink">{s("outlookTitle")}</h2>
           <p className="mt-1 text-sm text-ink-soft">{s("outlookNote", { city: cityLoc })}</p>
           <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            {lr.outlook.map((w) => (
-              <div key={w.from} className="relative inset-surface overflow-hidden rounded-2xl px-3 py-3">
-                <span className="absolute inset-x-0 top-0 h-1" style={{ background: tempColor(w.normalMeanC) }} aria-hidden="true" />
+            {lr.outlook.map((w, i) => (
+              // Die Kachel der Uebersicht (metric-tile) statt einer eingelassenen Flaeche mit
+              // Farbstreifen; die Temperaturfarbe traegt der Wert selbst (22.09.2026).
+              <div key={w.from} className={`metric-tile px-3.5 py-3${lr.outlook.length % 2 === 1 && i === lr.outlook.length - 1 ? " max-sm:col-span-2" : ""}`}>
                 <dt className="text-[11px] font-medium text-ink-dim">{weekRange(w.from, w.to, bcp)}</dt>
                 <dd className="tnum mt-1 text-lg font-semibold" style={{ color: tempInk(w.normalMeanC) }}>{num(w.normalMeanC)} °C</dd>
                 <dd className="text-[10px] text-ink-dim">{s("outlookRain", { mm: num(w.normalPrecipMm) })}</dd>

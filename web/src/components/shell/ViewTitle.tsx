@@ -27,12 +27,15 @@ export function ViewTitle({
   title,
   summary,
   className,
+  children,
 }: {
   /** `view`-Schluessel ("heatstress") oder Pfad ("/de/hourly-weather") — waehlt das Symbol. */
   view?: string;
   title: ReactNode;
   summary?: ReactNode;
   className?: string;
+  /** Weitere Absaetze unter der Beschreibung (eigene <p>), in derselben Spalte wie der Titel. */
+  children?: ReactNode;
 }) {
   const vi = view ? viewIconFor(view) : null;
   return (
@@ -49,6 +52,7 @@ export function ViewTitle({
           {title}
         </h1>
         {summary && <p className="mt-1.5 max-w-[75ch] text-sm leading-relaxed text-ink-soft text-pretty">{summary}</p>}
+        {children}
       </div>
     </header>
   );

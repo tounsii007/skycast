@@ -95,7 +95,7 @@ function SkillBanner({ lr, t, tag }: { lr: Longrange; t: T; tag: string }) {
   const lastDet = lr.days[lr.days.length - 1]?.date;
   const lastDate = lr.cone.length > lr.days.length ? lr.cone[lr.cone.length - 1]?.date : lastDet;
   return (
-    <GlassCard padded={false} className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:gap-6 sm:p-5">
+    <GlassCard className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1" style={{ background: tint(ACCENTS.good, 12), boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.good, 28)}` }}>
@@ -546,8 +546,10 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
         )}
       </div>
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-        {weeks.map((w) => (
-          <div key={w.from} className="metric-tile px-3 py-2.5">
+        {weeks.map((w, i) => (
+          // Ungerade Zahl → die letzte Kachel fuellt am Telefon beide Spalten, wie in "Heute" auf
+          // Uebersicht und Wetterseite: ein Raster, das in einem Loch endet, sieht nach Fehler aus.
+          <div key={w.from} className={`metric-tile px-3 py-2.5${weeks.length % 2 === 1 && i === weeks.length - 1 ? " max-sm:col-span-2" : ""}`}>
             <div className="tnum truncate text-[10px] font-medium text-ink-dim">{wideRange(fmtDay(w.from), fmtDay(w.to), tag)}</div>
             <div className="mt-1 flex items-baseline gap-1.5" title={t("lr.likely")}>
               <span className="tnum text-xl font-semibold leading-tight" style={{ color: tempInk(w.med) }}>{fmtTemp(w.med, units, true, tag)}</span>

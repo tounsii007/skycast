@@ -28,8 +28,6 @@ export default async function LongrangePage() {
       <PageHeading titleKey="page.longrangeTitle" descKey="page.longrangeDesc" withPlace />
       {/* SSR two-week outlook so the page carries real temperature/rain figures. */}
       <ViewExampleForecast variant="outlook" days={14} heading="Example 14-day outlook" />
-      {/* Visible data-source + freshness cue (SSR EN, the indexable surface). */}
-      <FreshnessNote lang="en" className="mb-4" />
       {cityLinks.length > 0 && (
         <section className="mb-4 rounded-3xl glass p-5" aria-label="Long-range forecasts by city">
           <h2 className="text-sm font-semibold text-ink">Long-range forecasts by city</h2>
@@ -49,6 +47,8 @@ export default async function LongrangePage() {
       <ViewFaq view="longrange" />
       <ViewIntro view="longrange" />
       <ViewExplore view="longrange" />
+      {/* Datenhinweis am Ende wie auf der Wetterseite (22.09.2026), nicht zwischen Kopf und Daten. */}
+      <FreshnessNote lang="en" className="mt-6" />
     </div>
   );
 }
