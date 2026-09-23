@@ -177,6 +177,21 @@ export async function getHeatStressDirect(lat: number, lon: number, revalidate =
   const dApp = arr(dl, "apparent_temperature_max");
   const dTmax = arr(dl, "temperature_2m_max");
   const dUv = arr(dl, "uv_index_max");
+  // Die Stufe eines Tages ist die HOECHSTE seiner Stunden — dieselbe Regel, nach der die Kachel
+  // "jetzt" und das Stundenband einstufen.
+  //
+  // Vorher stand hier die Ersatzrechnung aus der gefuehlten Temperatur allein (27/32/38/41 °C),
+  // weil es keinen Tages-Nassthermometerwert gibt. Damit liefen auf EINER Seite zwei Leitern
+  // unter denselben Woertern: in Dubai am 23.09.2026 zeigte der 5-Tage-Ausblick fuenfmal
+  // "extrem" (gefuehlt 43 °C), waehrend die Stundenachse desselben Tages bei "sehr hoch"
+  // endete und die Kachel oben "hoch" sagte. Die Stunden liegen ohnehin vor — 5 Tage, dieselbe
+  // Abfrage. Nur wo eine Tageszeile gar keine Stunden hat, bleibt die Ersatzrechnung.
+  const hoursByDay = new Map<string, HeatStressLevel>();
+  for (const h of hours) {
+    const d = h.time.slice(0, 10);
+    const prev = hoursByDay.get(d);
+    if (prev == null || h.level > prev) hoursByDay.set(d, h.level);
+  }
   const days: HeatStressDay[] = dTimes.map((date, i) => {
     const apparentMaxC = round1(dApp[i]);
     return {
@@ -184,8 +199,7 @@ export async function getHeatStressDirect(lat: number, lon: number, revalidate =
       apparentMaxC,
       tempMaxC: round1(dTmax[i]),
       uvMax: round1(dUv[i]),
-      // Daily peaks are apparent-only (no daily wet-bulb) → use the apparent fallback branch.
-      level: heatStressLevel(null, apparentMaxC),
+      level: hoursByDay.get(date) ?? heatStressLevel(null, apparentMaxC),
     };
   });
 
