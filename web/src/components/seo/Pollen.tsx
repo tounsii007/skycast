@@ -93,6 +93,14 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
   // Reihenfolge stellt an schlechten Tagen die stillen Arten nach vorn, und der eine Wert, auf
   // den es ankommt, steht unten rechts. Gleichstand im Rang loest die Koernerzahl auf.
   const rankedRows = [...rows].sort((a, b) => b.rank - a.rank || (b.grains ?? 0) - (a.grains ?? 0));
+  // Fliegt ueberhaupt etwas? Messwerte gibt es (hasData), aber ausserhalb der Saison stehen sie
+  // alle auf null — und eine Seite, die dann eine leere Leiste, eine Nullreihe und sechs Kacheln
+  // "Keine" zeigt, laesst den Leser nach dem Fehler suchen, statt ihm zu sagen: heute nichts.
+  const anyFlying = rows.some((r) => r.rank > 0);
+  // Anteil JEDER Art an der heutigen Last — in Koernern, nicht in Rangstufen. Die Leiste wuchs
+  // vorher nach Rang: "gering" und "sehr hoch" bekamen 1 und 4 Teile, obwohl zwischen ihnen
+  // Faktor hundert liegen kann. So zeigt sie, was die Luft wirklich ausmacht.
+  const grainTotal = rows.reduce((sum, r) => sum + Math.max(0, r.grains ?? 0), 0);
 
   // Grain display that never contradicts the risk band: a POSITIVE reading that rounds to 0
   // (e.g. 0.4 grains/m³) is shown as "<1", not "0" — so an allergen ranked "Low" is never
@@ -356,7 +364,9 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
               <div className="text-[11px] font-medium text-ink-dim">{pp(lang, "strongestToday")}</div>
               <div className="flex flex-wrap items-baseline gap-x-2 leading-tight">
                 <span className="text-xl font-semibold" style={{ color: worst.color }}>{worst.riskLabel}</span>
-                <span className="truncate text-sm text-ink-soft">{worst.label}</span>
+                {/* Den Namen der Art nur, wenn sie auch fliegt: "Keine · Graeser" nannte an
+                    stillen Tagen ein Allergen, das gerade NICHT in der Luft ist. */}
+                {anyFlying && <span className="truncate text-sm text-ink-soft">{worst.label}</span>}
               </div>
             </div>
           </div>
@@ -383,17 +393,30 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
             </div>
           </dl>
 
-          {/* Composition bar — each allergen contributes a slice proportional to its risk rank. */}
-          <div className="mt-4 flex h-2.5 overflow-hidden rounded-full bg-veil">
-            {rows.map((r) => (
-              <span
-                key={r.key}
-                title={`${r.label}: ${r.riskLabel}`}
-                className="transition-colors"
-                style={{ flexGrow: r.rank > 0 ? r.rank : 0.1, background: r.rank > 0 ? r.color : "transparent" }}
-              />
-            ))}
-          </div>
+          {/* Zusammensetzung der heutigen Last, in Koernern: jede Art so breit, wie sie
+              tatsaechlich beitraegt. An einem stillen Tag entfaellt sie — eine leere Leiste ist
+              keine Auskunft. */}
+          {anyFlying && grainTotal > 0 && (
+            <>
+              <div className="mt-4 flex h-2.5 gap-px overflow-hidden rounded-full bg-veil" aria-hidden="true">
+                {rankedRows
+                  .filter((r) => (r.grains ?? 0) / grainTotal >= 0.02)
+                  .map((r) => (
+                    <span
+                      key={r.key}
+                      title={`${r.label}: ${r.riskLabel}, ${fmtGrains(r.grains as number)}/m³`}
+                      style={{ width: `${((r.grains as number) / grainTotal) * 100}%`, background: r.color }}
+                    />
+                  ))}
+              </div>
+              <p className="sr-only">
+                {rankedRows
+                  .filter((r) => (r.grains ?? 0) > 0)
+                  .map((r) => `${r.label}: ${Math.round(((r.grains as number) / grainTotal) * 100)}%`)
+                  .join(", ")}
+              </p>
+            </>
+          )}
         </section>
       )}
 
@@ -470,7 +493,9 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
           allergen risk (pollen typically peaks in the late morning), with a hover tooltip.
           Above the chart, a plain-language peak/calm callout so the key takeaway is readable
           without decoding the bars (and crawlable / screen-reader friendly). */}
-      {hasData && hourly.length > 1 && (
+      {/* Die Stundenreihe nur, wenn in diesen Stunden ueberhaupt etwas fliegt: 24 Balken der
+          Hoehe null sind ein Diagramm ohne Aussage. */}
+      {hasData && hourly.length > 1 && hourly.some((h) => h.total > 0) && (
         <section className="rounded-3xl glass p-5" aria-label={aqiUi(lang, "next24h")}>
           {/* Die Karte bekommt ihre Ueberschrift wie jede andere (22.09.2026). Vorher begann sie
               mit einem leeren Band und einer 11-px-Unterzeile, die der Balkenstreifen selbst
