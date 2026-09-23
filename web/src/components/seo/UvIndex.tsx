@@ -39,6 +39,17 @@ import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { numRange } from "@/lib/i18n-punctuation";
 
+// Die WHO-Baender als BREITEN auf der 0–12er Achse: 0–3 gering, 3–6 maessig, 6–8 hoch,
+// 8–11 sehr hoch, 11+ extrem. Aus denselben Grenzen, nach denen uvBandOf() einstuft.
+const UV_SCALE_BANDS = [
+  { key: "low" as const, width: (3 / 12) * 100 },
+  { key: "moderate" as const, width: (3 / 12) * 100 },
+  { key: "high" as const, width: (2 / 12) * 100 },
+  { key: "veryHigh" as const, width: (3 / 12) * 100 },
+  { key: "extreme" as const, width: (1 / 12) * 100 },
+];
+const UV_TICKS = [0, 3, 6, 8, 11];
+
 const UV_COLOR: Record<UvBand, string> = {
   low: ACCENTS.good,
   moderate: ACCENTS.mod,
@@ -114,7 +125,6 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
 
   // Gauge scale: WHO bands sit at 0/3/6/8/11; show up to 12 (11+ = extreme).
   const SCALE = 12;
-  const barGradient = `linear-gradient(90deg, ${ACCENTS.good} 0%, ${ACCENTS.good} 20%, ${ACCENTS.mod} 33%, ${ACCENTS.warn} 55%, ${ACCENTS.bad} 75%, ${ACCENTS.extreme} 92%, ${ACCENTS.extreme} 100%)`;
   const markerPct = Math.max(1, Math.min(99, ((headlineUv ?? 0) / SCALE) * 100));
 
   // Today's hourly UV curve.
@@ -248,16 +258,41 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
             )}
           </div>
           <div className="min-w-0 flex-1">
+            {/* Die WHO-Skala in ihren FUENF Baendern statt als durchlaufender Verlauf: der
+                Verlauf verwischte die Grenzen (3, 6, 8, 11), und die fuenf Namen darunter standen
+                gleichverteilt — "Hoch" sass ueber dem Band "maessig". Jedes Segment ist jetzt so
+                breit wie sein Band, das eigene leuchtet, die uebrigen treten zurueck. */}
             <div className="relative" dir="ltr">
-              <div className="h-3 w-full rounded-full" style={{ background: barGradient }} />
+              <div className="flex h-3 gap-[2px] overflow-hidden rounded-full" aria-hidden="true">
+                {UV_SCALE_BANDS.map((b) => (
+                  <span
+                    key={b.key}
+                    className="h-full"
+                    style={{ width: `${b.width}%`, background: UV_COLOR[b.key], opacity: b.key === headlineBand ? 1 : 0.3 }}
+                  />
+                ))}
+              </div>
               <div className="absolute -top-1 h-5 w-[3px] -translate-x-1/2 rounded-full bg-white shadow-[0_0_0_1.5px_rgba(0,0,0,0.35)]" style={{ left: `${markerPct}%` }} />
             </div>
-            <div className="mt-1.5 flex justify-between text-[11px] font-medium text-ink-dim" dir="ltr">
-              <span>{p("band.low")}</span>
-              <span>{p("band.moderate")}</span>
-              <span>{p("band.high")}</span>
-              <span>{p("band.veryHigh")}</span>
-              <span>{p("band.extreme")}</span>
+            {/* Die Bandgrenzen als Zahlen, jede an ihrer Stelle — sie sind die Aussage der Skala. */}
+            <div className="relative mt-1 h-3.5 text-[10px] tnum text-ink-dim" dir="ltr" aria-hidden="true">
+              {UV_TICKS.map((t) => (
+                <span key={t} className="absolute -translate-x-1/2" style={{ left: `${(t / SCALE) * 100}%` }}>{n(t, 0)}</span>
+              ))}
+            </div>
+            {/* Und die Leiter der Namen als eigene Zeile, damit sie in jeder Breite lesbar bleibt
+                und nicht in ein 8-%-Segment gequetscht wird. Das eigene Band steht hervorgehoben:
+                man sieht, wo man ist UND was als Naechstes kaeme. */}
+            <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[11px]" dir={rtl ? "rtl" : "ltr"}>
+              {UV_SCALE_BANDS.map((b) => {
+                const active = b.key === headlineBand;
+                return (
+                  <span key={b.key} className="inline-flex items-center gap-1" style={{ opacity: active ? 1 : 0.55 }}>
+                    <span className="inline-block size-1.5 rounded-full" style={{ background: UV_COLOR[b.key] }} />
+                    <span className={active ? "font-semibold" : "text-ink-dim"} style={active ? { color: UV_COLOR[b.key] } : undefined}>{p(`band.${b.key}`)}</span>
+                  </span>
+                );
+              })}
             </div>
             <p className="mt-2 text-[12px] leading-relaxed text-ink-dim">{headlineBand ? p(`advice.${headlineBand}`) : p("gaugeNote")}</p>
           </div>
