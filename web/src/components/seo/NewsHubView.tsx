@@ -230,7 +230,9 @@ export function NewsHubView({ lang }: { lang: PageLang }) {
 
       <header className="space-y-2">
         <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{title}</h1>
-        <p data-speakable className="max-w-3xl text-sm leading-relaxed text-ink-soft">{p("news.weather.metaDesc")}</p>
+        {/* Unterzeile der Ueberschrift, ein bis zwei Zeilen — kein Fliesstext, also kein
+            Deckel (dieselbe Unterscheidung wie in shell/ViewTitle). */}
+        <p data-speakable className="text-sm leading-relaxed text-ink-soft">{p("news.weather.metaDesc")}</p>
         {/* Zwei Kennzahlen statt eines Satzes: die Groesse dieses Verteilers ist die Aussage, und
             sie steht in Zahlen, die sich mit dem Bestand mitbewegen. Beide Woerter besitzt die App
             schon in allen 34 Sprachen (nachgezaehlt), also kostet die Zeile keine Uebersetzung. */}

@@ -130,7 +130,9 @@ export function OutdoorHubView({ lang }: { lang: PageLang }) {
         })}
       </ul>
 
-      <p className="max-w-3xl text-xs leading-relaxed text-ink-dim">
+      {/* Keine Breitenbremse: die Zeile erklaert die Liste darueber, die bis zum Rand laeuft.
+          Gedeckelt endete sie bei 768 von 1.368 px (gemessen 23.09.2026, 1700-px-Schirm). */}
+      <p className="text-xs leading-relaxed text-ink-dim">
         {sub(G.method, { act: crumb.toLocaleLowerCase(BCP47[lang]) }, lang)}
       </p>
 

@@ -1,4 +1,5 @@
 import { SUMMARY_ROW, SummaryChevron } from "@/components/ui/summary";
+import { PROSE_COLUMN_CHARS } from "@/components/seo/ViewProse";
 
 const FAQ_HEADING: Record<string, string> = {
   en: "Frequently asked questions",
@@ -87,7 +88,16 @@ export function FaqList({
               <h3 className="text-sm font-medium text-ink">{f.q}</h3>
               <SummaryChevron />
             </summary>
-            <p className="max-w-[75ch] px-2 pb-2.5 text-sm leading-relaxed text-ink-soft">{f.a}</p>
+            {/* Dieselbe Regel wie der uebrige Fliesstext (ViewProse): eine lange Antwort steht
+                ab 1024 px zweispaltig, statt bei 696 px zu enden, waehrend die Frage darueber
+                bis zum Rand laeuft. Kurze Antworten behalten ihren 75-Zeichen-Deckel. */}
+            <p
+              className={`px-2 pb-2.5 text-sm leading-relaxed text-ink-soft ${
+                f.a.length >= PROSE_COLUMN_CHARS ? "lg:columns-2 lg:gap-8" : "max-w-[75ch]"
+              }`}
+            >
+              {f.a}
+            </p>
           </details>
         ))}
       </div>
