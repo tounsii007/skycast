@@ -9,7 +9,7 @@ import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { topCitiesOf } from "@/lib/db/seo";
-import { citySecondaryIndexableLang, cityMicroNicheIndexable, cityMicroNicheIndexableLang } from "@/lib/seo/robots";
+import { citySecondaryIndexableLang, cityMicroNicheIndexableLang } from "@/lib/seo/robots";
 import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { aht, isAirHistoryTranslated } from "@/lib/seo/air-history-i18n";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
@@ -27,8 +27,9 @@ import { FaqList } from "@/components/seo/FaqList";
 import { ViewProse } from "@/components/seo/ViewProse";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
-import { LevelBar } from "@/components/seo/LevelBar";
+import { PollutantMeter } from "@/components/seo/PollutantMeter";
 import { pollutantLevel, aqLevelLabel, AQ_COLORS, type Pollutant } from "@/lib/seo/fact-levels";
+import { pollutantLoad } from "@/lib/seo/air-load";
 import { ACCENTS, tint } from "@/lib/colors";
 import { airTrend } from "@/lib/seo/air-trend";
 import { TrendingUp, TrendingDown, Minus, Clock3 } from "lucide-react";
@@ -150,8 +151,11 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
     // Saharan / desert dust — only present (and relevant) in affected regions, so shown on demand.
     ...(air.dust > 0 ? [{ label: ps(lang, "aqi.pollutant.dust"), value: air.dust, p: "dust" as Pollutant }] : []),
   ];
-  // The pollutant sitting in the highest band drives the overall reading.
-  const dominant = pollutants.reduce((a, b) => (pollutantLevel(b.p, b.value) > pollutantLevel(a.p, a.value) ? b : a));
+  // The pollutant sitting in the highest band drives the overall reading. Gleichstand im Band
+  // loest die bandnormalisierte Last auf — zwei "hohe" Werte sind selten gleich hoch.
+  const dominant = pollutants.reduce((a, b) => (pollutantLoad(b.p, b.value) > pollutantLoad(a.p, a.value) ? b : a));
+  // Anzeigereihenfolge: der treibende Schadstoff zuerst, dann absteigend nach Last.
+  const ranked = [...pollutants].sort((a, b) => pollutantLoad(b.p, b.value) - pollutantLoad(a.p, a.value));
 
   // "Air quality by city" crawlable link lists: this country's major cities + a worldwide set
   // (metros + holiday destinations), each with its live US AQI badge. One batched air-quality
@@ -341,21 +345,32 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
         )}
 
         <div className="mb-2 mt-5 text-[11px] font-medium text-ink-dim">{aqiUi(lang, "pollutants")}</div>
+        {/* Die Kacheln stehen nach BELASTUNG, nicht nach Alphabet oder Messreihe: was die Luft
+            heute bestimmt, steht vorn. Und sie sind verschieden laut — eine gute Kachel bekommt
+            keinen Farbschleier, eine sehr hohe bekommt Rand und Leuchten. Eine Wand, in der
+            alles gleich aussieht, macht den einen Wert unsichtbar, auf den es ankommt. */}
         <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-          {pollutants.map((pl) => {
+          {ranked.map((pl) => {
             const lvl = pollutantLevel(pl.p, pl.value);
             const color = AQ_COLORS[lvl];
             const isMain = pl.p === dominant.p;
             const peak = peakOf(PEAK_SEL[pl.p]);
             return (
-              <div key={pl.label} className="metric-tile px-3.5 py-3" style={isMain ? { borderColor: `${tint(color, 40)}` } : undefined}>
-                <span aria-hidden="true" className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-40 blur-2xl" style={{ background: color }} />
+              <div
+                key={pl.label}
+                className="metric-tile px-3.5 py-3"
+                style={isMain || lvl >= 2 ? { borderColor: tint(color, lvl >= 3 ? 55 : 40) } : undefined}
+              >
+                {/* Der Schleier erst ab dem dritten Band — er ist ein Warnzeichen, kein Schmuck. */}
+                {lvl >= 2 && (
+                  <span aria-hidden="true" className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-40 blur-2xl" style={{ background: color }} />
+                )}
                 <div className="relative flex items-center justify-between gap-2">
                   <dt className="text-[11px] font-medium text-ink-dim">{pl.label}</dt>
                   <span className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${lvl === 3 ? "weathervio-alarm" : ""}`} style={{ background: `${tint(color, 13)}`, color }}>{aqLevelLabel(lang, lvl)}</span>
                 </div>
                 <dd className="relative tnum mt-1.5 text-base font-semibold" style={{ color }}>{fmtNum(round(pl.value), bcp)} <span className="text-[11px] font-normal text-ink-dim">µg/m³</span></dd>
-                <div className="relative"><LevelBar level={lvl} color={color} /></div>
+                <div className="relative"><PollutantMeter pos={pollutantLoad(pl.p, pl.value)} color={color} level={lvl} /></div>
                 {peak != null && peak > pl.value * 1.05 && (
                   <div className="relative mt-1.5 flex items-center gap-1 text-[10px] tnum text-ink-dim">
                     <span aria-hidden="true">▲</span>{fmtNum(round(peak), bcp)}<span className="opacity-70"> · {aqiUi(lang, "peak")}</span>

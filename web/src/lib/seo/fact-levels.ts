@@ -441,7 +441,10 @@ export function factDescriptor(key: FactDescriptorKey, lang: string, level: Fact
 // Pollutants read "more = worse", so the scale runs good → hazardous (green→red),
 // unlike the magnitude scale above. Bands are µg/m³ breakpoints per pollutant.
 export type Pollutant = "pm25" | "pm10" | "ozone" | "no2" | "so2" | "co" | "dust";
-const POLLUTANT_BANDS: Record<Pollutant, [number, number, number]> = {
+// Exportiert seit v1.33.77: air-load rechnet die Messwerte auf eine GEMEINSAME Achse um und
+// braucht dafuer genau diese Grenzen. Eine zweite Kopie waere die Stelle, an der PM10 auf der
+// Kachel "hoch" und auf dem Balken "maessig" stuende.
+export const POLLUTANT_BANDS: Record<Pollutant, [number, number, number]> = {
   pm25: [10, 25, 50],
   pm10: [20, 50, 100],
   ozone: [60, 120, 180],
