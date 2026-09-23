@@ -114,6 +114,21 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
     const top = TYPES.map((k) => ({ key: k, rank: pollenRank(d[k] ?? undefined) })).reduce((a, b) => (b.rank > a.rank ? b : a));
     return { date: d.key, topKey: top.key, rank: top.rank, color: RANK_COLOR[top.rank], label: ps(lang, `pollen.risk.${top.rank}`) };
   });
+  // Die Wochenmatrix: je Art eine Zeile, je Tag eine Zelle. Der Ausblick nannte bisher nur die
+  // STAERKSTE Art des Tages — wer auf Graeser reagiert und nicht auf Beifuss, las dort vier Tage
+  // "Beifuss" und erfuhr ueber sein eigenes Allergen nichts. Zeilen gibt es nur fuer Arten, die
+  // in diesen Tagen ueberhaupt fliegen; alles andere waere eine Wand aus Nullen.
+  const matrixRows = TYPES.map((key) => {
+    const cells = (ext?.pollenDays ?? []).map((d) => {
+      const grains = d[key];
+      const rank = pollenRank(grains ?? undefined);
+      return { date: d.key, grains, rank, color: RANK_COLOR[rank], riskLabel: ps(lang, `pollen.risk.${rank}`) };
+    });
+    return { key, label: ps(lang, `pollen.type.${key}`), cells, peak: Math.max(0, ...cells.map((c) => c.rank)) };
+  })
+    .filter((r) => r.peak > 0)
+    .sort((a, b) => b.peak - a.peak);
+
   // Today's hourly pollen — the peak allergen rank + total grain load per hour, for a
   // rise-and-fall strip (pollen typically peaks mid-morning).
   const hourly = (ext?.pollenHours ?? []).map((h) => {
@@ -392,16 +407,51 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
       {outlook.length > 1 && (
         <section className="rounded-3xl glass p-5">
           <h2 className="mb-3 text-sm font-semibold text-ink">{pollenUi(lang, "outlook")}</h2>
-          <div className="grid grid-cols-4 gap-2">
-            {outlook.map((d) => (
-              <div key={d.date} className="metric-tile flex flex-col items-center gap-1.5 px-2 py-3 text-center">
-                <span className="text-[11px] font-medium text-ink-dim">{weekday(d.date)}</span>
-                <span className="size-7 rounded-full" style={{ background: `${tint(d.color, 13)}`, border: `2px solid ${d.color}` }} aria-hidden="true" />
-                <span className="text-[11px] font-semibold" style={{ color: d.rank > 0 ? d.color : undefined }}>{d.label}</span>
-                {d.rank > 0 && <span className="w-full truncate text-[10px] text-ink-dim">{ps(lang, `pollen.type.${d.topKey}`)}</span>}
-              </div>
-            ))}
-          </div>
+          {/* EIN Raster statt zweier versetzter: die Tageskacheln sind die Kopfzeile, darunter
+              je Art eine Zeile. Vorher lagen Kacheln (vier Spalten) und Matrix (Beschriftung +
+              vier Spalten) uebereinander, ohne dass die Spalten desselben Tages untereinander
+              standen — die Augen mussten den Tag zweimal suchen.
+              Als echte Tabelle, nicht als Gitter aus divs: die Zellen haben eine Zeilen- UND
+              eine Spaltenbedeutung, und genau die liest ein Screenreader hier vor. */}
+          <table className="w-full table-fixed border-separate border-spacing-1">
+            <thead>
+              <tr>
+                {matrixRows.length > 0 && (
+                  <th className="w-[26%] sm:w-[20%]"><span className="sr-only">{ps(lang, "pollen.heading")}</span></th>
+                )}
+                {outlook.map((d) => (
+                  <th key={d.date} scope="col" className="align-top font-normal">
+                    <div className="metric-tile flex flex-col items-center gap-1.5 px-2 py-3 text-center">
+                      <span className="text-[11px] font-medium text-ink-dim">{weekday(d.date)}</span>
+                      <span className="size-7 rounded-full" style={{ background: `${tint(d.color, 13)}`, border: `2px solid ${d.color}` }} aria-hidden="true" />
+                      <span className="text-[11px] font-semibold" style={{ color: d.rank > 0 ? d.color : undefined }}>{d.label}</span>
+                      {d.rank > 0 && <span className="w-full truncate text-[10px] text-ink-dim">{ps(lang, `pollen.type.${d.topKey}`)}</span>}
+                    </div>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            {matrixRows.length > 0 && (
+              <tbody className="text-[11px]">
+                {matrixRows.map((r) => (
+                  <tr key={r.key}>
+                    <th scope="row" className="truncate text-start font-medium text-ink-soft">{r.label}</th>
+                    {r.cells.map((c) => (
+                      <td
+                        key={c.date}
+                        className="rounded-lg py-1.5 text-center font-semibold tnum"
+                        style={{ background: tint(c.color, c.rank > 0 ? 14 : 7), color: c.rank > 0 ? c.color : "var(--color-ink-dim)" }}
+                        title={`${weekday(c.date)} · ${r.label}: ${c.riskLabel}`}
+                      >
+                        <span aria-hidden="true">{c.grains != null ? fmtGrains(c.grains) : "—"}</span>
+                        <span className="sr-only">{`${r.label} ${weekday(c.date)}: ${c.riskLabel}${c.grains != null ? `, ${fmtGrains(c.grains)}/m³` : ""}`}</span>
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            )}
+          </table>
         </section>
       )}
 
