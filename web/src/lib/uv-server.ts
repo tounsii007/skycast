@@ -48,6 +48,9 @@ export interface UvData {
     uvClear: number | null;
     band: UvBand | null;
     isDay: boolean;
+    /** Die Stunde, auf die sich `uv` bezieht ("HH:mm", Ortszeit) — die Ansicht setzt damit den
+     *  Jetzt-Punkt auf ihre Tageskurve. Null, wenn die Quelle keine Zeit mitliefert. */
+    time: string | null;
   };
   /** Today's peak UV and the local time (HH:mm) it is reached. */
   peakUv: number | null;
@@ -155,6 +158,7 @@ export async function getUvDirect(lat: number, lon: number, revalidate = 1800): 
       uvClear: cn("uv_index_clear_sky") ?? round1(hUvClear[iNow]),
       band: uvBand(uvNow),
       isDay: c.is_day !== 0,
+      time: hTimes[iNow] ? hm(hTimes[iNow]) : null,
     },
     peakUv,
     peakTime,

@@ -136,6 +136,26 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
   const cy = (uv: number) => H - (uv / curveMax) * H;
   const curvePts = hrs.map((x, i) => (x.uv != null ? `${cx(i).toFixed(1)},${cy(x.uv).toFixed(1)}` : null)).filter(Boolean).join(" ");
   const areaD = curvePts ? `M${curvePts.split(" ")[0]} L${curvePts} L${cx(hrs.length - 1).toFixed(1)},${H} L${cx(0).toFixed(1)},${H} Z` : "";
+  // Klarhimmel-Kurve: was OHNE Wolken auf den Boden kaeme. Die Bildunterschrift nennt die
+  // Differenz seit jeher als Zahl ("Spitze 8.9, wolkenlos 9.2") — sichtbar war sie nie.
+  const clearPts = hrs.map((x, i) => (x.uvClear != null ? `${cx(i).toFixed(1)},${cy(x.uvClear).toFixed(1)}` : null)).filter(Boolean).join(" ");
+  // Waagerechte Marke bei UV 3 — die Schwelle, ab der die WHO zu Schutz raet, und genau die
+  // Zahl, nach der das Schutzfenster unten geschnitten ist.
+  const uv3Pct = curveMax > 3 ? (1 - 3 / curveMax) * 100 : null;
+  // Das Schutzfenster als senkrechtes Band ueber denselben Stunden, die die Kachel nennt.
+  const idxOfHm = (t: string | null) => (t == null ? -1 : hrs.findIndex((x) => x.time.slice(11, 16) === t));
+  const iProtStart = idxOfHm(data.protectStart);
+  const iProtEnd = idxOfHm(data.protectEnd);
+  const span = hrs.length > 1 ? 100 / (hrs.length - 1) : 100;
+  const protectBand = iProtStart >= 0 && iProtEnd >= iProtStart
+    ? { left: iProtStart * span, width: Math.max(span, (iProtEnd - iProtStart) * span) }
+    : null;
+  // Der Jetzt-Punkt reitet auf der Kurve — nur am Tag, und nur wenn die Stunde in der Reihe steht.
+  const iNow = cur.isDay ? idxOfHm(cur.time) : -1;
+  const nowPoint = iNow >= 0 && hrs[iNow]?.uv != null
+    ? { left: iNow * span, bottom: ((hrs[iNow].uv as number) / curveMax) * 100 }
+    : null;
+
   const curveCols: ScrubCol[] = hrs.map((x, i) => ({
     xPct: hrs.length > 1 ? (i / (hrs.length - 1)) * 100 : 50,
     yPct: x.uv != null ? (1 - x.uv / curveMax) * 100 : undefined,
@@ -361,9 +381,53 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
                 </linearGradient>
               </defs>
               {areaD && <path d={areaD} fill="url(#uv-fill)" />}
+              {/* Erst die Geisterlinie, dann die echte Kurve darueber. */}
+              {clearPts && <polyline points={clearPts} fill="none" stroke={ACCENTS.mod} strokeWidth={1.5} strokeDasharray="4 4" strokeOpacity={0.7} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />}
               {curvePts && <polyline points={curvePts} fill="none" stroke={ACCENTS.extreme} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />}
             </svg>
+            {/* Schutzfenster, UV-3-Marke und Jetzt-Punkt liegen als HTML ueber der Zeichnung:
+                das SVG skaliert ungleichmaessig (preserveAspectRatio="none"), ein Kreis darin
+                waere ein Ei und ein Strichmuster in die Breite gezogen. */}
+            {protectBand && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 rounded-sm"
+                style={{ left: `${protectBand.left}%`, width: `${protectBand.width}%`, background: tint(ACCENTS.warn, 10), borderInline: `1px solid ${tint(ACCENTS.warn, 35)}` }}
+              />
+            )}
+            {uv3Pct != null && (
+              <div aria-hidden="true" className="pointer-events-none absolute inset-x-0" style={{ top: `${uv3Pct}%` }}>
+                <div className="h-px w-full" style={{ background: `repeating-linear-gradient(to right, var(--color-ink) 0 4px, transparent 4px 9px)`, opacity: 0.35 }} />
+                <span className="absolute -top-3.5 right-0 rounded-sm bg-menu px-1 text-[9px] font-bold tnum text-ink-dim">{n(3, 0)}</span>
+              </div>
+            )}
+            {nowPoint && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute size-2.5 -translate-x-1/2 translate-y-1/2 rounded-full ring-2 ring-menu"
+                style={{ left: `${nowPoint.left}%`, bottom: `${nowPoint.bottom}%`, background: headColor }}
+              />
+            )}
           </ScrubOverlay>
+          {/* Kurze Legende: welche Linie ist welche. Beide Woerter liegen schon uebersetzt vor. */}
+          <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-ink-dim">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="inline-block h-0.5 w-4 rounded-full" style={{ background: ACCENTS.extreme }} />
+              UV
+            </span>
+            {clearPts && (
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-0.5 w-4 rounded-full" style={{ background: `repeating-linear-gradient(to right, ${ACCENTS.mod} 0 4px, transparent 4px 7px)` }} />
+                {p("clearSky")}
+              </span>
+            )}
+            {protectBand && (
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block size-2 rounded-sm" style={{ background: tint(ACCENTS.warn, 25) }} />
+                {p("protection")}
+              </span>
+            )}
+          </div>
           <div className="mt-1 flex justify-between text-[10px] text-ink-dim" dir="ltr">
             <span>{hrs[0]?.time.slice(11, 16)}</span>
             <span>{hrs[Math.floor(hrs.length / 2)]?.time.slice(11, 16)}</span>
