@@ -28,6 +28,9 @@ import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { heatUi } from "@/lib/seo/seo-page-labels";
+import { heatPeakRelief } from "@/lib/seo/heat-relief";
+import { TrendingUp, TrendingDown } from "lucide-react";
 import { formatHours } from "@/lib/seo/tz-offset";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { localizedCondition } from "@/lib/weather-codes";
@@ -132,6 +135,11 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
   // gestrichelten Nassthermometer-Linie und stehen jetzt als duenne Marken in DEREN Farbe, mit
   // ihrem Wert am Rand; die Stufe je Stunde traegt das Band unter der Zeichnung.
   const refLines = THRESHOLDS.filter((b) => b.from > yMin && b.from < yMax).map((b) => ({ y: yOf(b.from), c: b.from, lv: b.lv }));
+
+  // Spitze und Entspannung (siehe lib/seo/heat-relief): die beiden Angaben, die an einem heissen
+  // Tag ueber den Tagesablauf entscheiden und bisher nirgends standen — der Hoechstwert nur im
+  // Einleitungssatz und ohne Uhrzeit, die Entspannung gar nicht.
+  const pr = heatPeakRelief(win);
 
   // Das Stundenband als Satz: zusammenhaengende Abschnitte gleicher Stufe mit ihrer Zeitspanne.
   // Farbe allein ist fuer einen Screenreader keine Auskunft, und der Satz steht ohnehin schon
@@ -295,6 +303,32 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
             <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windKmh != null ? `${p("wind")}: ${n(cur.windKmh)} ${speedUnit("metric", lang)}` : ""}</div>
           </div>
         </div>
+        {/* Spitze und Entspannung als Chips: die Kacheln sagen, wie es JETZT ist — diese Zeile
+            sagt, was der Tag noch vorhat. Die Spitze nur, wenn sie noch kommt; die Entspannung
+            nur, wenn sie im Fenster liegt. */}
+        {(pr.peak || pr.relief) && (
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            {pr.peak && (
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"
+                style={{ background: tint(LEVEL_ACCENT[pr.peak.level], 14), color: LEVEL_ACCENT[pr.peak.level] }}
+              >
+                <TrendingUp className="size-3.5 shrink-0" aria-hidden="true" />
+                {heatUi(lang, "peakToday")}
+                <span className="tnum">{deg(pr.peak.apparentC, 0)}</span>
+                <span className="font-medium opacity-80 tnum">{hm(pr.peak.time)}</span>
+              </span>
+            )}
+            {pr.relief && (
+              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(LEVEL_ACCENT[pr.relief.level], 14), color: LEVEL_ACCENT[pr.relief.level] }}>
+                <TrendingDown className="size-3.5 shrink-0" aria-hidden="true" />
+                <span className="tnum">{heatUi(lang, "reliefFrom").replace("{time}", hm(pr.relief.time))}</span>
+                <span className="font-medium opacity-80">{levelName(pr.relief.level)}</span>
+              </span>
+            )}
+          </div>
+        )}
+
         {/* Health advice for the current level. */}
         <p className="mt-4 rounded-2xl px-4 py-3 text-[13px] leading-relaxed text-ink-soft" style={{ background: tint(accent, 10) }}>
           <span className="font-semibold" style={{ color: accent }}>{levelName(level)}.</span>{" "}

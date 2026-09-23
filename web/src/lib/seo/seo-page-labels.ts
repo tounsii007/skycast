@@ -119,6 +119,53 @@ const UV_UI: Record<PageLang, Record<UvUiKey, string>> = {
   vi: { now: "Hiện tại", tomorrow: "Ngày mai", burnTime: "Thời gian đến khi cháy nắng", skinType: "Loại da", burnNote: "Da không che chắn và không dùng kem chống nắng. Tuyết, cát và nước phản xạ tia UV làm thời gian ngắn hơn." },
 };
 
+export type HeatUiKey = "peakToday" | "reliefFrom";
+
+// Die zwei NEUEN Kurzlabels der Hitzestress-Ansicht: wann die Spitze faellt und ab wann es
+// nachlaesst. Den Hoechstwert nannte die Seite bisher nur im Einleitungssatz und ohne Uhrzeit,
+// die Entspannung gar nicht — obwohl beides in den Stunden steht, die das Diagramm zeichnet.
+const HEAT_UI: Record<PageLang, Record<HeatUiKey, string>> = {
+  en: { peakToday: "Peak today", reliefFrom: "Eases from {time}" },
+  de: { peakToday: "Tagesspitze", reliefFrom: "Entspannung ab {time}" },
+  es: { peakToday: "Máximo de hoy", reliefFrom: "Alivio desde las {time}" },
+  fr: { peakToday: "Pic du jour", reliefFrom: "Accalmie à partir de {time}" },
+  it: { peakToday: "Picco di oggi", reliefFrom: "Sollievo dalle {time}" },
+  pt: { peakToday: "Pico de hoje", reliefFrom: "Alívio a partir das {time}" },
+  ca: { peakToday: "Màxim d'avui", reliefFrom: "Alleujament des de les {time}" },
+  ro: { peakToday: "Vârful zilei", reliefFrom: "Se atenuează de la {time}" },
+  nl: { peakToday: "Piek vandaag", reliefFrom: "Verlichting vanaf {time}" },
+  sv: { peakToday: "Dagens topp", reliefFrom: "Lättar från {time}" },
+  da: { peakToday: "Dagens top", reliefFrom: "Lettelse fra {time}" },
+  nb: { peakToday: "Dagens topp", reliefFrom: "Lettelse fra {time}" },
+  is: { peakToday: "Hámark dagsins", reliefFrom: "Léttir frá {time}" },
+  fi: { peakToday: "Päivän huippu", reliefFrom: "Helpottaa klo {time}" },
+  pl: { peakToday: "Szczyt dnia", reliefFrom: "Ulga od {time}" },
+  ru: { peakToday: "Пик дня", reliefFrom: "Спад с {time}" },
+  uk: { peakToday: "Пік дня", reliefFrom: "Спад із {time}" },
+  cs: { peakToday: "Vrchol dne", reliefFrom: "Úleva od {time}" },
+  sk: { peakToday: "Vrchol dňa", reliefFrom: "Úľava od {time}" },
+  sl: { peakToday: "Vrh dneva", reliefFrom: "Olajšanje od {time}" },
+  hr: { peakToday: "Vrhunac dana", reliefFrom: "Olakšanje od {time}" },
+  bg: { peakToday: "Пик на деня", reliefFrom: "Облекчение от {time}" },
+  lv: { peakToday: "Dienas maksimums", reliefFrom: "Atvieglojums no {time}" },
+  et: { peakToday: "Päeva tipp", reliefFrom: "Leevendus alates {time}" },
+  lt: { peakToday: "Dienos pikas", reliefFrom: "Palengvėjimas nuo {time}" },
+  hu: { peakToday: "A nap csúcsa", reliefFrom: "Enyhülés {time}-tól" },
+  el: { peakToday: "Κορύφωση ημέρας", reliefFrom: "Ύφεση από {time}" },
+  tr: { peakToday: "Günün zirvesi", reliefFrom: "{time} itibarıyla hafifliyor" },
+  ar: { peakToday: "ذروة اليوم", reliefFrom: "انفراج من {time}" },
+  fa: { peakToday: "اوج امروز", reliefFrom: "تخفیف از {time}" },
+  ja: { peakToday: "本日のピーク", reliefFrom: "{time}から和らぎます" },
+  zh: { peakToday: "今日峰值", reliefFrom: "{time}起缓解" },
+  ko: { peakToday: "오늘 최고", reliefFrom: "{time}부터 완화" },
+  vi: { peakToday: "Đỉnh hôm nay", reliefFrom: "Dịu lại từ {time}" },
+};
+
+/** Localized short UI label for the modernized heat-stress page (falls back to English). */
+export function heatUi(lang: PageLang, key: HeatUiKey): string {
+  return (HEAT_UI[lang] ?? HEAT_UI.en)[key];
+}
+
 /** Localized short UI label for the modernized UV page (falls back to English). */
 export function uvUi(lang: PageLang, key: UvUiKey): string {
   return (UV_UI[lang] ?? UV_UI.en)[key];
