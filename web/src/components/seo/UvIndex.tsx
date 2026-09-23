@@ -321,7 +321,11 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
             {/* Und die Leiter der Namen als eigene Zeile, damit sie in jeder Breite lesbar bleibt
                 und nicht in ein 8-%-Segment gequetscht wird. Das eigene Band steht hervorgehoben:
                 man sieht, wo man ist UND was als Naechstes kaeme. */}
-            <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[11px]" dir={rtl ? "rtl" : "ltr"}>
+            {/* dir=ltr auch im arabischen Satzlauf: die Leiter benennt die Baender der Leiste
+                darueber, und die laeuft von gering nach extrem nach RECHTS. Gespiegelt stuenden
+                die Namen in umgekehrter Reihenfolge zu ihren Farben. Die Woerter selbst bleiben
+                rechtslaeufig, nur ihre Abfolge folgt der Skala. */}
+            <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[11px]" dir="ltr">
               {UV_SCALE_BANDS.map((b) => {
                 const active = b.key === headlineBand;
                 return (
