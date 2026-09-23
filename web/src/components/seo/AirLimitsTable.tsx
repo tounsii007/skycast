@@ -21,7 +21,11 @@ export function AirLimitsTable({ lang }: { lang: PageLang }) {
   return (
     <section className="rounded-3xl glass p-5" aria-label={airHubCopy(lang, "limitsTitle")}>
       <h2 className="text-sm font-semibold text-ink">{airHubCopy(lang, "limitsTitle")}</h2>
-      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">{airHubCopy(lang, "limitsLead")}</p>
+      {/* Keine Breitenbremse: der Absatz steht ueber einer randbreiten Grafik, und ein Text,
+          der bei 768 px umbricht, waehrend die Balken darunter 1326 px nutzen, sieht aus wie
+          ein Fehler im Aufbau — gemessen am 23.09.2026 auf einem 1700-px-Schirm. Die Karte
+          gibt das Mass vor. */}
+      <p className="mt-2 text-sm leading-relaxed text-ink-soft">{airHubCopy(lang, "limitsLead")}</p>
 
       {/* Eine echte Tabelle, kein Kachelraster: drei Zahlenspalten, die man zeilenweise
           vergleicht — genau das, wofuer eine Tabelle da ist.
@@ -55,7 +59,7 @@ export function AirLimitsTable({ lang }: { lang: PageLang }) {
       </div>
       <p className="mt-1 text-[11px] text-ink-dim">µg/m³</p>
 
-      <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink-soft">{airHubCopy(lang, "limitsNote")}</p>
+      <p className="mt-4 text-sm leading-relaxed text-ink-soft">{airHubCopy(lang, "limitsNote")}</p>
     </section>
   );
 }

@@ -25,7 +25,11 @@ export function PollenSeasonCalendar({ lang }: { lang: PageLang }) {
   return (
     <section className="rounded-3xl glass p-5" aria-label={pollenHubCopy(lang, "seasonTitle")}>
       <h2 className="text-sm font-semibold text-ink">{pollenHubCopy(lang, "seasonTitle")}</h2>
-      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">{pollenHubCopy(lang, "seasonLead")}</p>
+      {/* Keine Breitenbremse: der Absatz steht ueber einer randbreiten Grafik, und ein Text,
+          der bei 768 px umbricht, waehrend die Balken darunter 1326 px nutzen, sieht aus wie
+          ein Fehler im Aufbau — gemessen am 23.09.2026 auf einem 1700-px-Schirm. Die Karte
+          gibt das Mass vor. */}
+      <p className="mt-2 text-sm leading-relaxed text-ink-soft">{pollenHubCopy(lang, "seasonLead")}</p>
 
       <ul className="mt-4 space-y-2">
         {POLLEN_SEASON.map((row) => (
@@ -53,7 +57,7 @@ export function PollenSeasonCalendar({ lang }: { lang: PageLang }) {
         ))}
       </ul>
 
-      <p className="mt-4 max-w-3xl text-sm leading-relaxed text-ink-soft">{pollenHubCopy(lang, "seasonNote")}</p>
+      <p className="mt-4 text-sm leading-relaxed text-ink-soft">{pollenHubCopy(lang, "seasonNote")}</p>
     </section>
   );
 }
