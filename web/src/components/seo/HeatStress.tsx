@@ -150,6 +150,17 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
   // ihrem Wert am Rand; die Stufe je Stunde traegt das Band unter der Zeichnung.
   const refLines = THRESHOLDS.filter((b) => b.from > yMin && b.from < yMax).map((b) => ({ y: yOf(b.from), c: b.from, lv: b.lv }));
 
+  // Wie viele Stunden ein Tag auf SEINER Stufe steht. "Sehr hoch" sagt, wie schlimm es wird;
+  // erst die Dauer sagt, ob das eine Mittagsstunde ist oder der halbe Tag — und genau daran
+  // haengt, ob man den Termin verschiebt. Die Stunden liegen vor (fuenf Tage, dieselbe Abfrage),
+  // gezaehlt wird nach derselben Regel, die den Tag einstuft.
+  const hoursAtDayLevel = new Map<string, number>();
+  for (const hh of data.hours) {
+    const d = hh.time.slice(0, 10);
+    const day = data.days.find((x) => x.date === d);
+    if (day && hh.level === day.level) hoursAtDayLevel.set(d, (hoursAtDayLevel.get(d) ?? 0) + 1);
+  }
+
   // Spitze und Entspannung (siehe lib/seo/heat-relief): die beiden Angaben, die an einem heissen
   // Tag ueber den Tagesablauf entscheiden und bisher nirgends standen — der Hoechstwert nur im
   // Einleitungssatz und ohne Uhrzeit, die Entspannung gar nicht.
@@ -451,7 +462,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
               content: {
                 label: new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
                 value: deg(d.apparentMaxC, 0),
-                sub: `${levelName(d.level)}${d.uvMax != null ? ` · UV ${n(d.uvMax, 0)}` : ""}`,
+                sub: `${levelName(d.level)}${(hoursAtDayLevel.get(d.date) ?? 0) > 1 ? ` · ${formatHours(hoursAtDayLevel.get(d.date) as number, bcp)}` : ""}${d.uvMax != null ? ` · UV ${n(d.uvMax, 0)}` : ""}`,
                 accent: LEVEL_ACCENT[d.level],
               },
             }))}
@@ -469,6 +480,11 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
                     </div>
                     <span className="text-[10px] font-medium capitalize text-ink-soft">{dayColumnLabel(d.date, bcp)}</span>
                     <span className="text-[10px]" style={{ color: acc }}>{levelName(d.level)}</span>
+                    {/* Die Dauer nur, wo sie etwas aendert: bei Stufe 0 gibt es nichts zu
+                        zaehlen, und eine einzelne Stunde nennt schon der Balken. */}
+                    {d.level > 0 && (hoursAtDayLevel.get(d.date) ?? 0) > 1 && (
+                      <span className="tnum text-[10px] text-ink-dim">{formatHours(hoursAtDayLevel.get(d.date) as number, bcp)}</span>
+                    )}
                   </div>
                 );
               })}
