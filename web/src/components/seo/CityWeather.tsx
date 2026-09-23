@@ -1473,9 +1473,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <section aria-labelledby="city-profile-heading" className="rounded-3xl glass p-5">
           <h2 id="city-profile-heading" className="text-sm font-semibold text-ink">{cityProfileHeading(lang)}</h2>
           {/* Ein langer Absatz in einer randbreiten Karte: gedeckelt endete er bei 746 von
-              1.326 px. Ab 1024 px steht er zweispaltig — die Karte ist ausgenutzt, die Zeile
-              bleibt bei ~75 Zeichen. Dieselbe Regel wie ViewProse, dort steht die Begruendung. */}
-          <div className={`mt-2 text-[15px] leading-relaxed text-ink-soft ${cityProfile.length >= PROSE_COLUMN_CHARS ? "lg:columns-2 lg:gap-8" : "max-w-[75ch]"}`}>
+              1.326 px. Sobald zwei Spalten je 34 rem bekommen, steht er zweispaltig — die Karte
+              ist ausgenutzt, die Zeile bleibt lesbar. Regel und Begruendung: ViewProse. */}
+          <div className={`mt-2 text-[15px] leading-relaxed text-ink-soft ${cityProfile.length >= PROSE_COLUMN_CHARS ? "columns-[34rem] gap-8" : "max-w-[75ch]"}`}>
             <p data-speakable>{cityProfile}</p>
           </div>
         </section>

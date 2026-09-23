@@ -28,13 +28,16 @@ export const PROSE_COLUMN_CHARS = 260;
  */
 export function proseSectionClass(count: number, longest = 0): string {
   const base = "rounded-3xl glass p-5 text-sm leading-relaxed text-ink-soft";
-  if (count >= 2) {
-    return `${base} space-y-3 lg:columns-2 lg:gap-8 lg:space-y-0 [&>p]:break-inside-avoid lg:[&>p]:mb-3 lg:[&>p:last-child]:mb-0`;
-  }
+  // `columns-[34rem]` statt `lg:columns-2`: die Spaltenzahl haengt an der SPALTENBREITE, nicht
+  // an einem geratenen Breakpoint. Bei 1024 px war die Karte nur 742 px breit und zwei Spalten
+  // waren je 334 px schmal — 42 Zeichen je Zeile, schlechter als der Deckel, den sie ersetzen.
+  // So entsteht die zweite Spalte erst, wenn beide mindestens 34 rem (~68 Zeichen) bekommen,
+  // und das Telefon bleibt einspaltig, ohne dass es jemand extra ausschalten muss.
+  if (count >= 2) return `${base} columns-[34rem] gap-8 [&>p]:mb-3 [&>p:last-child]:mb-0 [&>p]:break-inside-avoid`;
   // EIN langer Absatz: dann darf die Spalte mitten im Absatz umbrechen — der Browser teilt ihn
   // in zwei gleich hohe Haelften, wie es jede Zeitung tut. Ohne das stuende er entweder als
   // 180-Zeichen-Zeile da oder in der linken Kartenhaelfte, die rechte leer.
-  if (count === 1 && longest >= PROSE_COLUMN_CHARS) return `${base} lg:columns-2 lg:gap-8`;
+  if (count === 1 && longest >= PROSE_COLUMN_CHARS) return `${base} columns-[34rem] gap-8`;
   return `${base} space-y-3 [&>p]:max-w-[75ch]`;
 }
 

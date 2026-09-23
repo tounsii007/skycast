@@ -242,9 +242,9 @@ export function AirportHubView({ lang }: { lang: PageLang }) {
       {/* Der erklärende Fließtext steht UNTEN, nicht unter der H1 (Nutzerwunsch 18.09.2026):
           oben gehört der Platz den Messwerten. Dieselbe Reihenfolge, die die Ansichten der
           Website ohnehin fahren — erst die Antwort, dann die FAQ, dann die Erklärung. */}
-      {/* Zwei Absaetze Fliesstext: ab 1024 px zweispaltig statt bei 768 px abgeschnitten —
-          dieselbe Regel wie proseSectionClass, hier ohne Kartenrahmen. */}
-      <section className="space-y-3 text-sm leading-relaxed text-ink-soft lg:columns-2 lg:gap-8 lg:space-y-0 [&>p]:break-inside-avoid lg:[&>p]:mb-3 lg:[&>p:last-child]:mb-0">
+      {/* Zwei Absaetze Fliesstext: zweispaltig, sobald beide Spalten 34 rem bekommen, statt bei
+          768 px abgeschnitten — dieselbe Regel wie proseSectionClass, hier ohne Kartenrahmen. */}
+      <section className="text-sm leading-relaxed text-ink-soft columns-[34rem] gap-8 [&>p]:mb-3 [&>p:last-child]:mb-0 [&>p]:break-inside-avoid">
         <p data-speakable>{co("intro1")}</p>
         <p>{co("intro2")}</p>
       </section>

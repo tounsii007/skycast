@@ -89,11 +89,12 @@ export function FaqList({
               <SummaryChevron />
             </summary>
             {/* Dieselbe Regel wie der uebrige Fliesstext (ViewProse): eine lange Antwort steht
-                ab 1024 px zweispaltig, statt bei 696 px zu enden, waehrend die Frage darueber
-                bis zum Rand laeuft. Kurze Antworten behalten ihren 75-Zeichen-Deckel. */}
+                zweispaltig, sobald beide Spalten 34 rem bekommen, statt bei 696 px zu enden,
+                waehrend die Frage darueber bis zum Rand laeuft. Kurze Antworten behalten ihren
+                75-Zeichen-Deckel. */}
             <p
               className={`px-2 pb-2.5 text-sm leading-relaxed text-ink-soft ${
-                f.a.length >= PROSE_COLUMN_CHARS ? "lg:columns-2 lg:gap-8" : "max-w-[75ch]"
+                f.a.length >= PROSE_COLUMN_CHARS ? "columns-[34rem] gap-8" : "max-w-[75ch]"
               }`}
             >
               {f.a}
