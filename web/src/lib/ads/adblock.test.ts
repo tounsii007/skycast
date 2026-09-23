@@ -62,10 +62,20 @@ describe("adblockNoticeSnoozed — fail-closed snooze window", () => {
 });
 
 describe("adblockStrings — localization + brand substitution", () => {
-  it("substitutes {brand} in the title (the field that carries the token)", () => {
+  it("substitutes {brand} in the title and body (the fields that carry the token)", () => {
     const s = adblockStrings("en", "Weathervio");
-    expect(s.title).toBe("Ads keep Weathervio free");
+    expect(s.title).toBe("Help keep Weathervio free");
+    expect(s.body.startsWith("Weathervio is funded by ads.")).toBe(true);
     expect(s.title).not.toContain("{brand}");
+  });
+  it("gives every locale BOTH named actions — an ask and a way out, never a bare OK", () => {
+    for (const loc of ["en", "de", "fr", "es", "it", "pt", "nl", "pl", "ru", "uk", "tr", "ar", "fa", "ja", "zh", "ko", "vi"]) {
+      const s = adblockStrings(loc, "Weathervio");
+      expect(s.allow.trim().length, `${loc}.allow`).toBeGreaterThan(0);
+      expect(s.later.trim(), `${loc}.later equals allow`).not.toBe(s.allow.trim());
+      expect(s.close.trim().length, `${loc}.close`).toBeGreaterThan(0);
+      expect(s.reload.trim().length, `${loc}.reload`).toBeGreaterThan(0);
+    }
   });
   it("falls back base-language then to English", () => {
     expect(adblockStrings("de-AT", "X").title).toBe(adblockStrings("de", "X").title); // region → base
