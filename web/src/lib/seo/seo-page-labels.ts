@@ -76,6 +76,54 @@ const POLLEN_UI: Record<PageLang, Record<PollenUiKey, string>> = {
   ko: { outlook: "4일 예보", inCountry: "{country} 꽃가루", worldwide: "전 세계" }, vi: { outlook: "Dự báo 4 ngày", inCountry: "Phấn hoa ở {country}", worldwide: "Toàn thế giới" },
 };
 
+export type UvUiKey = "now" | "tomorrow" | "burnTime" | "skinType";
+
+// Die wenigen NEUEN Kurzlabels der modernisierten /uv-index-Ansicht: die Unterscheidung
+// "jetzt" gegen "Tageshoechstwert", der Blick auf morgen, und die Sonnenbrandzeit je Hauttyp.
+// Dieselbe Bauweise wie AQI_UI darueber — eine kleine, vollstaendige Tabelle statt Streuung
+// ueber die 34 Sprachbloecke von i18n-seo-pages.
+const UV_UI: Record<PageLang, Record<UvUiKey, string>> = {
+  en: { now: "Now", tomorrow: "Tomorrow", burnTime: "Time to sunburn", skinType: "Skin type" },
+  de: { now: "Jetzt", tomorrow: "Morgen", burnTime: "Zeit bis Sonnenbrand", skinType: "Hauttyp" },
+  es: { now: "Ahora", tomorrow: "Mañana", burnTime: "Tiempo hasta quemadura", skinType: "Fototipo" },
+  fr: { now: "Maintenant", tomorrow: "Demain", burnTime: "Temps avant coup de soleil", skinType: "Phototype" },
+  it: { now: "Ora", tomorrow: "Domani", burnTime: "Tempo fino a scottatura", skinType: "Fototipo" },
+  pt: { now: "Agora", tomorrow: "Amanhã", burnTime: "Tempo até queimadura", skinType: "Fototipo" },
+  ca: { now: "Ara", tomorrow: "Demà", burnTime: "Temps fins a cremada", skinType: "Fototipus" },
+  ro: { now: "Acum", tomorrow: "Mâine", burnTime: "Timp până la arsură", skinType: "Fototip" },
+  nl: { now: "Nu", tomorrow: "Morgen", burnTime: "Tijd tot verbranding", skinType: "Huidtype" },
+  sv: { now: "Nu", tomorrow: "I morgon", burnTime: "Tid till solbränna", skinType: "Hudtyp" },
+  da: { now: "Nu", tomorrow: "I morgen", burnTime: "Tid til solskoldning", skinType: "Hudtype" },
+  nb: { now: "Nå", tomorrow: "I morgen", burnTime: "Tid til solbrenthet", skinType: "Hudtype" },
+  is: { now: "Núna", tomorrow: "Á morgun", burnTime: "Tími að sólbruna", skinType: "Húðgerð" },
+  fi: { now: "Nyt", tomorrow: "Huomenna", burnTime: "Aika palamiseen", skinType: "Ihotyyppi" },
+  pl: { now: "Teraz", tomorrow: "Jutro", burnTime: "Czas do poparzenia", skinType: "Fototyp skóry" },
+  ru: { now: "Сейчас", tomorrow: "Завтра", burnTime: "Время до ожога", skinType: "Тип кожи" },
+  uk: { now: "Зараз", tomorrow: "Завтра", burnTime: "Час до опіку", skinType: "Тип шкіри" },
+  cs: { now: "Nyní", tomorrow: "Zítra", burnTime: "Doba do spálení", skinType: "Fototyp kůže" },
+  sk: { now: "Teraz", tomorrow: "Zajtra", burnTime: "Čas do spálenia", skinType: "Fototyp pokožky" },
+  sl: { now: "Zdaj", tomorrow: "Jutri", burnTime: "Čas do opeklin", skinType: "Tip kože" },
+  hr: { now: "Sada", tomorrow: "Sutra", burnTime: "Vrijeme do opeklina", skinType: "Tip kože" },
+  bg: { now: "Сега", tomorrow: "Утре", burnTime: "Време до изгаряне", skinType: "Тип кожа" },
+  lv: { now: "Tagad", tomorrow: "Rīt", burnTime: "Laiks līdz apdegumam", skinType: "Ādas tips" },
+  et: { now: "Praegu", tomorrow: "Homme", burnTime: "Aeg põletuseni", skinType: "Nahatüüp" },
+  lt: { now: "Dabar", tomorrow: "Rytoj", burnTime: "Laikas iki nudegimo", skinType: "Odos tipas" },
+  hu: { now: "Most", tomorrow: "Holnap", burnTime: "Idő leégésig", skinType: "Bőrtípus" },
+  el: { now: "Τώρα", tomorrow: "Αύριο", burnTime: "Χρόνος έως έγκαυμα", skinType: "Τύπος δέρματος" },
+  tr: { now: "Şimdi", tomorrow: "Yarın", burnTime: "Güneş yanığına kalan süre", skinType: "Cilt tipi" },
+  ar: { now: "الآن", tomorrow: "غدًا", burnTime: "الوقت حتى حروق الشمس", skinType: "نوع البشرة" },
+  fa: { now: "اکنون", tomorrow: "فردا", burnTime: "زمان تا آفتاب‌سوختگی", skinType: "نوع پوست" },
+  ja: { now: "現在", tomorrow: "明日", burnTime: "日焼けまでの時間", skinType: "肌タイプ" },
+  zh: { now: "当前", tomorrow: "明天", burnTime: "晒伤所需时间", skinType: "皮肤类型" },
+  ko: { now: "현재", tomorrow: "내일", burnTime: "화상까지 시간", skinType: "피부 타입" },
+  vi: { now: "Hiện tại", tomorrow: "Ngày mai", burnTime: "Thời gian đến khi cháy nắng", skinType: "Loại da" },
+};
+
+/** Localized short UI label for the modernized UV page (falls back to English). */
+export function uvUi(lang: PageLang, key: UvUiKey): string {
+  return (UV_UI[lang] ?? UV_UI.en)[key];
+}
+
 /** Localized short UI label for the modernized pollen page (falls back to English). */
 export function pollenUi(lang: PageLang, key: PollenUiKey): string {
   return (POLLEN_UI[lang] ?? POLLEN_UI.en)[key];

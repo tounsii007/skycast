@@ -32,6 +32,7 @@ import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { uvUi } from "@/lib/seo/seo-page-labels";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { dayColumnLabel } from "@/lib/day-column";
 import type { City } from "@/lib/world-cities";
@@ -83,6 +84,15 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
   const bandLabel = band ? p(`band.${band}`) : "—";
   // Headline value: current UV by day, otherwise the day's peak (so a night visit still informs).
   const headlineUv = cur.isDay && cur.uv != null ? cur.uv : data.peakUv;
+  // Zeigt der Kopf den LEBENDEN Wert oder den Tageshoechstwert? Nachts (und wenn die Messung
+  // fehlt) faellt er auf die Spitze zurueck — die grosse Zahl stand dann als "UV 6" da, waehrend
+  // der Satz darueber "Der UV-Index liegt bei 0" sagte. Dieselbe Seite, zwei Zahlen, kein Hinweis,
+  // dass die eine von heute Nachmittag stammt.
+  const showingPeak = !(cur.isDay && cur.uv != null);
+  const tomorrow = data.days[1] ?? null;
+  const tomorrowColor = tomorrow?.band ? UV_COLOR[tomorrow.band] : ACCENTS.info;
+  // Klarhimmel-Vergleich passend zum angezeigten Wert: jetzt gegen jetzt, Spitze gegen Spitze.
+  const clearShown = showingPeak ? (data.days[0]?.uvClearMax ?? cur.uvClear) : cur.uvClear;
   const headlineBand = uvBandColorKey(headlineUv);
   const headColor = headlineBand ? UV_COLOR[headlineBand] : bandColor;
   const days = data.days.slice(0, 7);
@@ -222,6 +232,7 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
         <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <div className="shrink-0">
+            <div className="text-[11px] font-medium text-ink-dim">{showingPeak ? p("peakLabel") : uvUi(lang, "now")}</div>
             <div className="flex items-baseline gap-2">
               <span className="text-[11px] font-medium text-ink-dim">UV</span>
               <span className="tnum text-5xl font-bold leading-none" style={{ color: headColor }}>{n(headlineUv, headlineUv != null && headlineUv < 10 ? 1 : 0)}</span>
@@ -230,6 +241,11 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
               <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: headColor }} />
               {(headlineBand ? p(`band.${headlineBand}`) : bandLabel)}
             </div>
+            {/* Steht dort die Spitze, gehoert ihre Uhrzeit dazu — sonst liest sich ein abendlicher
+                Besuch wie eine Warnung fuer JETZT. */}
+            {showingPeak && data.peakTime && (
+              <div className="mt-1 text-[11px] tnum text-ink-dim">{p("peakAt", { time: data.peakTime })}</div>
+            )}
           </div>
           <div className="min-w-0 flex-1">
             <div className="relative" dir="ltr">
@@ -249,17 +265,33 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
 
         {/* Zwei Spalten auch am Telefon, wie "Heute" (22.09.2026). */}
         <div className="mt-4 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
-          <HoverTip className="block" ariaLabel={p("peakLabel")} tip={{ label: p("peakLabel"), value: `UV ${n(data.peakUv, 1)}`, sub: data.peakTime ? p("peakAt", { time: data.peakTime }) : undefined, accent: data.peakBand ? UV_COLOR[data.peakBand] : ACCENTS.info }}>
-            <div className="metric-tile px-3.5 py-3">
-              <div className="text-[11px] font-medium text-ink-dim">{p("peakLabel")}</div>
-              <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(data.peakUv, 1)}</div>
-              <div className="mt-0.5 text-[11px] text-ink-dim">{data.peakTime ? p("peakAt", { time: data.peakTime }) : "—"}</div>
-            </div>
-          </HoverTip>
-          <HoverTip className="block" ariaLabel={p("clearSky")} tip={{ label: p("clearSky"), value: `UV ${n(cur.uvClear, 1)}`, sub: p("clearSkyNote"), accent: ACCENTS.info }}>
+          {/* Steht die Tagesspitze schon gross im Kopf (abends), waere diese Kachel ihre dritte
+              Kopie auf derselben Karte. Dann beantwortet sie die Frage, die abends wirklich
+              ansteht: was bringt morgen? Der Wochentag kommt aus Intl. */}
+          {showingPeak && tomorrow?.uvMax != null ? (
+            <HoverTip className="block" ariaLabel={uvUi(lang, "tomorrow")} tip={{ label: uvUi(lang, "tomorrow"), value: `UV ${n(tomorrow.uvMax, 1)}`, sub: tomorrow.band ? p(`band.${tomorrow.band}`) : undefined, accent: tomorrowColor }}>
+              <div className="metric-tile px-3.5 py-3">
+                <div className="text-[11px] font-medium text-ink-dim">{uvUi(lang, "tomorrow")}</div>
+                <div className="tnum mt-1 text-2xl font-semibold" style={{ color: tomorrowColor }}>{n(tomorrow.uvMax, 1)}</div>
+                <div className="mt-0.5 text-[11px] text-ink-dim">{tomorrow.band ? p(`band.${tomorrow.band}`) : wd(tomorrow.date)}</div>
+              </div>
+            </HoverTip>
+          ) : (
+            <HoverTip className="block" ariaLabel={p("peakLabel")} tip={{ label: p("peakLabel"), value: `UV ${n(data.peakUv, 1)}`, sub: data.peakTime ? p("peakAt", { time: data.peakTime }) : undefined, accent: data.peakBand ? UV_COLOR[data.peakBand] : ACCENTS.info }}>
+              <div className="metric-tile px-3.5 py-3">
+                <div className="text-[11px] font-medium text-ink-dim">{p("peakLabel")}</div>
+                <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(data.peakUv, 1)}</div>
+                <div className="mt-0.5 text-[11px] text-ink-dim">{data.peakTime ? p("peakAt", { time: data.peakTime }) : "—"}</div>
+              </div>
+            </HoverTip>
+          )}
+          {/* Der Vergleichswert gehoert zu dem, was daneben steht: nachts also zum Tageshoechstwert
+              und nicht zur Stunde nach Mitternacht, in der beide 0 sind. "0 — was ein wolkenloser
+              Himmel gaebe" war eine Zeile ohne Aussage. */}
+          <HoverTip className="block" ariaLabel={p("clearSky")} tip={{ label: p("clearSky"), value: `UV ${n(clearShown, 1)}`, sub: p("clearSkyNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("clearSky")}</div>
-              <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.uvClear, 1)}</div>
+              <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(clearShown, 1)}</div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{p("clearSkyNote")}</div>
             </div>
           </HoverTip>
