@@ -9,6 +9,38 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.33.90 — 2026-09-23
+
+- Added: **pollen:** Iteration 7 - jede Stunde nennt, wer sie treibt (9f23bd1)
+
+## v1.33.89 — 2026-09-23
+
+- Added: **pollen:** Iteration 6 - der Hub bekommt die Ampelkacheln und dieselbe Ordnung (268557b)
+
+## v1.33.88 — 2026-09-23
+
+- Added: **pollen:** Iteration 5 - der stille Tag, und eine Leiste, die die Koerner zeigt (5fcd4f6)
+
+## v1.33.87 — 2026-09-23
+
+- Added: **pollen:** Iteration 4 - jede Ampelkachel rechnet selbst und sagt auch WANN (323c6d2)
+
+## v1.33.86 — 2026-09-23
+
+- Added: **pollen:** Iteration 3 - der Ausblick sagt, was MEIN Allergen macht (4a38099)
+
+## v1.33.85 — 2026-09-23
+
+- Added: **pollen:** Iteration 2 - die sechs Arten nach Belastung, mit Messbalken und Tagesmaximum (2a82f7f)
+
+## v1.33.84 — 2026-09-23
+
+- Fixed: **pollen:** Iteration 1 - Zeitfenster auf der Achse, und Regen in acht Tagen ist keine Entlastung (bf14e5b)
+
+## v1.33.83 — 2026-09-23
+
+- Docs: **changelog:** Changelog neu erzeugt (02d2738)
+
 ## v1.33.82 — 2026-09-23
 
 - Added: **ui:** Luftqualitaet Iteration 7 - Gliederung und ein Ausgang ohne Messwert (c15d439)
