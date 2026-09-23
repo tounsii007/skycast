@@ -94,9 +94,21 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
   const ext = await getAirExtCached(city.lat, city.lon);
 
   if (!ext || !hasAirQualityData(ext)) {
+    // Kein Messwert heisst nicht: Sackgasse. Die Seite stand hier aus einer Ueberschrift und
+    // einem Satz — kein Weg zurueck zum Wetter dieses Ortes, kein Weg zu den Nachbaransichten,
+    // die es sehr wohl gibt. Beide Ausgaenge kosten keine Netzabfrage.
     return (
-      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
+      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
         <ViewTitle view="air-quality" title={ps(lang, "aqi.h1", { city: cityLabel, country })} summary={ps(lang, "aqi.unavailable")} />
+        <section className="rounded-3xl glass p-5">
+          <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
+          <div className="mt-3 flex flex-wrap gap-2 suggest-row">
+            <Link href={weatherHref} className="chip">{cityName}</Link>
+            {cityMoreForLinks(city, lang, "air-quality").map((l) => (
+              <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
+            ))}
+          </div>
+        </section>
       </div>
     );
   }
@@ -354,7 +366,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
             beantwortet sie nacheinander und ungefaehr; hier steht je Frage ein Wort, in der
             Farbe seiner Deutlichkeit. */}
         <div className="relative mt-5">
-          <div className="mb-2 text-[11px] font-medium text-ink-dim">{aqiUi(lang, "guidance")}</div>
+          <h3 className="mb-2 text-[11px] font-medium text-ink-dim">{aqiUi(lang, "guidance")}</h3>
           <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             {GUIDANCE_ROWS.map(({ topic, labelKey, Icon }) => {
               const v = airVerdict(topic, bandIndex(air.aqi));
@@ -406,7 +418,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
             Wand wiederholte sie nur. Als Zeile darueber liest sie sich als Einleitung der
             Rangfolge statt als Nachklapp. */}
         <div className="relative mb-2 mt-5 flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[11px] font-medium text-ink-dim">{aqiUi(lang, "pollutants")}</span>
+          <h3 className="text-[11px] font-medium text-ink-dim">{aqiUi(lang, "pollutants")}</h3>
           <span
             className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px]"
             style={{ background: tint(dominantColor, 13) }}

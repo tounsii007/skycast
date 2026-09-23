@@ -76,7 +76,9 @@ export function HourlyBarStrip({ heading, bars, bare = false, refs = [], markFir
 
   return (
     <div className={bare ? "mt-4" : "mt-5"}>
-      {!bare && <div className="mb-2 text-[11px] font-medium text-ink-dim">{heading}</div>}
+      {/* h3, nicht div: die Reihe steht in jeder Ansicht unter einer h2, und die Gliederung
+          soll ihren Titel auch fuehren — vorher war er nur fett gefaerbter Text. */}
+      {!bare && <h3 className="mb-2 text-[11px] font-medium text-ink-dim">{heading}</h3>}
       <div className="relative" dir="ltr">
         {hover != null && tip && (
           <div
