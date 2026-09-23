@@ -1,8 +1,11 @@
 # Zwei Ausloeser, weil es zwei verschiedene Loecher gibt:
 #
-#   OnBootSec        — der Neustart selbst. Genau hier entsteht der Schaden: fail2ban verwirft
-#                      beim Start alles aelter als findtime (600 s), also den ganzen Tag davor.
-#                      3 Minuten Verzug, damit Docker, nginx und fail2ban vorher oben sind.
+#   OnBootSec        — der Reboot. fail2ban verwirft beim Start alles aelter als findtime (600 s),
+#                      also den ganzen Tag davor. 3 Minuten Verzug, damit Docker, nginx und
+#                      fail2ban vorher oben sind.
+#                      Der HAEUFIGERE Fall ist aber kein Reboot, sondern ein Dienst-Neustart
+#                      mitten am Tag (unattended-upgrades, taeglich gegen 06:57 UTC) — den deckt
+#                      `WantedBy=...fail2ban.service` in der .service-Datei ab, nicht dieser Timer.
 #   OnCalendar       — der laufende Betrieb. Faengt den langsamen Sondierer, der seine fuenf
 #                      Treffer ueber Stunden verteilt und deshalb NIE in ein 600-s-Fenster faellt.
 #                      04:20 liegt im Tagestief (gemessen: ~2 % des Verkehrs).

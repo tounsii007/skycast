@@ -4,6 +4,7 @@
 #   cp deploy/fail2ban/systemd/weathervio-ban-backfill.* /etc/systemd/system/
 #   systemctl daemon-reload
 #   systemctl enable --now weathervio-ban-backfill.timer
+#   systemctl enable weathervio-ban-backfill.service   # haengt ihn an jeden fail2ban-Start
 #
 # PRUEFEN — erst im Probelauf, bevor --apply scharf laeuft:
 #   python3 /opt/weathervio/deploy/fail2ban-backfill.py --tage 2
@@ -27,5 +28,12 @@ ExecStart=/usr/bin/python3 /opt/weathervio/deploy/fail2ban-backfill.py --tage 2 
 Nice=10
 IOSchedulingClass=idle
 
+# WantedBy=fail2ban.service ist der eigentliche Ausloeser, nicht der Timer: systemd zieht diesen
+# Oneshot bei JEDEM Start von fail2ban mit — auch bei einem Neustart mitten am Tag. Und genau so
+# entsteht das Loch in der Praxis: der Neustart vom 22.09. um 06:32, der den Burst von 04:29
+# verschluckte, war kein Reboot (die Maschine lief da seit zwei Wochen durch), sondern
+# `unattended-upgrades`, das taeglich gegen 06:57 UTC laeuft und fail2ban mit neu startet. Ein
+# Timer allein haette den Fall erst am naechsten Morgen um 04:20 aufgeraeumt, also 22 Stunden zu
+# spaet. multi-user.target bleibt fuer den Boot-Fall daneben stehen.
 [Install]
-WantedBy=multi-user.target
+WantedBy=multi-user.target fail2ban.service
