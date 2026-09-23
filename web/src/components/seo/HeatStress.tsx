@@ -116,20 +116,36 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
   const apparentLine = line((hh) => hh.apparentC);
   const wetBulbLine = line((hh) => hh.wetBulbC);
 
-  // Wet-bulb level thresholds as coloured y-bands (only those inside the visible range).
+  // Die Nassthermometer-Schwellen der fuenf Stufen (23/25/28/32 °C), wie heatStressLevel sie zieht.
   const THRESHOLDS: Array<{ from: number; to: number; lv: HeatStressLevel }> = [
     { from: 23, to: 25, lv: 1 },
     { from: 25, to: 28, lv: 2 },
     { from: 28, to: 32, lv: 3 },
     { from: 32, to: 999, lv: 4 },
   ];
-  const bands = THRESHOLDS.map((b) => {
-    const top = Math.min(yMax, b.to);
-    const bottom = Math.max(yMin, b.from);
-    if (top <= bottom) return null;
-    const yTop = yOf(top);
-    return { y: yTop, h: yOf(bottom) - yTop, lv: b.lv };
-  }).filter((b): b is { y: number; h: number; lv: HeatStressLevel } => b != null);
+  // Die Schwellen als LINIEN statt als flaechige Baender.
+  //
+  // Befund 23.09.2026 in Dubai: die Baender sind Nassthermometer-Schwellen, die kraeftige rote
+  // Linie ist die GEFUEHLTE Temperatur — 37 bis 43 °C. Die lag damit im obersten Band, also in
+  // "extrem", waehrend die Karte darueber "Hoch" sagte. Ein Diagramm, das der eigenen Kachel
+  // widerspricht, ist schlimmer als eines ohne Hintergrund. Die Schwellen gehoeren zur
+  // gestrichelten Nassthermometer-Linie und stehen jetzt als duenne Marken in DEREN Farbe, mit
+  // ihrem Wert am Rand; die Stufe je Stunde traegt das Band unter der Zeichnung.
+  const refLines = THRESHOLDS.filter((b) => b.from > yMin && b.from < yMax).map((b) => ({ y: yOf(b.from), c: b.from, lv: b.lv }));
+
+  // Das Stundenband als Satz: zusammenhaengende Abschnitte gleicher Stufe mit ihrer Zeitspanne.
+  // Farbe allein ist fuer einen Screenreader keine Auskunft, und der Satz steht ohnehin schon
+  // in den Daten — er muss nur gebildet werden.
+  const hm = (iso: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+  const levelSpansText = (() => {
+    const spans: Array<{ lv: HeatStressLevel; from: string; to: string }> = [];
+    for (const hh of win) {
+      const last = spans[spans.length - 1];
+      if (last && last.lv === hh.level) last.to = hh.time;
+      else spans.push({ lv: hh.level, from: hh.time, to: hh.time });
+    }
+    return spans.map((sp) => `${levelName(sp.lv)}: ${wideRange(hm(sp.from), hm(sp.to), lang)}`).join(". ");
+  })();
 
   const scrubCols: ScrubCol[] = win.map((hh, i) => ({
     xPct: xOf(i),
@@ -293,10 +309,6 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
           <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("timelineNote")}</p>
           <ScrubOverlay ariaLabel={p("timelineHeading")} cols={scrubCols}>
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="block h-40 w-full overflow-visible" role="presentation">
-              {/* Heat-stress level bands (wet-bulb thresholds). */}
-              {bands.map((b, i) => (
-                <rect key={i} x="0" y={b.y} width="100" height={b.h} fill={tint(LEVEL_ACCENT[b.lv], 12)} />
-              ))}
               {/* Wet-bulb line (secondary). */}
               {wetBulbLine && (
                 <polyline points={wetBulbLine} fill="none" stroke={ACCENTS.info} strokeWidth="1.4" strokeDasharray="3 2.5" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" opacity="0.8" />
@@ -306,7 +318,33 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
                 <polyline points={apparentLine} fill="none" stroke={ACCENTS.hot} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
               )}
             </svg>
+            {/* Die Schwellenmarken liegen als HTML ueber der Zeichnung: das SVG skaliert
+                ungleichmaessig (preserveAspectRatio="none"), ein Strichmuster darin waere in die
+                Breite gezogen. Farbe und Beschriftung binden sie an die Nassthermometer-Linie. */}
+            {refLines.map((r) => (
+              <div key={r.c} aria-hidden="true" className="pointer-events-none absolute inset-x-0" style={{ top: `${r.y}%` }}>
+                <div className="h-px w-full" style={{ background: `repeating-linear-gradient(to right, ${LEVEL_ACCENT[r.lv]} 0 4px, transparent 4px 9px)`, opacity: 0.5 }} />
+                <span className="absolute -top-3.5 right-0 rounded-sm bg-menu px-1 text-[9px] font-bold tnum" style={{ color: LEVEL_ACCENT[r.lv] }}>{deg(r.c, 0)}</span>
+              </div>
+            ))}
           </ScrubOverlay>
+
+          {/* Das Stundenband: die Stufe JEDER Stunde in ihrer Farbe, nach derselben Regel, die
+              auch die Kachel oben einstuft. Es beantwortet die Frage, die die Linien offenlassen
+              — wann kippt es, und wie lange bleibt es dort. Die aktuelle Stunde traegt einen
+              Ring, die heisseste eine Marke. */}
+          <div className="mt-2 flex gap-px overflow-hidden rounded-full" dir="ltr" aria-hidden="true">
+            {win.map((hh, i) => (
+              <span
+                key={hh.time}
+                className={`h-2 flex-1 ${i === 0 ? "ring-1 ring-ink/40" : ""}`}
+                style={{ background: LEVEL_ACCENT[hh.level], opacity: hh.level === 0 ? 0.35 : 1 }}
+                title={`${new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(hh.time))} · ${levelName(hh.level)}`}
+              />
+            ))}
+          </div>
+          {/* Dieselbe Auskunft als Satz — eine Farbreihe allein ist fuer einen Screenreader nichts. */}
+          <p className="sr-only">{levelSpansText}</p>
           {/* Sky-context strip: WMO weather icon every 3rd hour, aligned under the timeline. */}
           <div className="mt-2 flex justify-between gap-0.5" dir="ltr" aria-hidden>
             {win.map((hh, i) => (
