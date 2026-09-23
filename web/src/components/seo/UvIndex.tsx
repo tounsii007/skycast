@@ -19,6 +19,7 @@ import { getUvCached } from "@/lib/seo/uv-cached";
 import { hasUvData } from "@/lib/seo/data-quality";
 import type { UvDay } from "@/lib/uv-server";
 import { uvBandOf, type UvBand } from "@/lib/weather/uv-scale";
+import { burnMinutes, burnUrgency, SKIN_TYPES, SKIN_NUMERAL } from "@/lib/weather/uv-burn";
 import { fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { HoverTip } from "@/components/ui/chart-tooltip";
@@ -104,6 +105,18 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
   const tomorrowColor = tomorrow?.band ? UV_COLOR[tomorrow.band] : ACCENTS.info;
   // Klarhimmel-Vergleich passend zum angezeigten Wert: jetzt gegen jetzt, Spitze gegen Spitze.
   const clearShown = showingPeak ? (data.days[0]?.uvClearMax ?? cur.uvClear) : cur.uvClear;
+  // Sonnenbrandzeit je Hauttyp auf den Wert, der oben gross steht. Die Dauer formatiert Intl
+  // (style "unit") — "min"/"мин"/"分" trifft damit jede Sprache, ohne ein neues Wort.
+  const mins = new Intl.NumberFormat(bcp, { style: "unit", unit: "minute", unitDisplay: "short", maximumFractionDigits: 0 });
+  const hours = new Intl.NumberFormat(bcp, { style: "unit", unit: "hour", unitDisplay: "short", maximumFractionDigits: 1 });
+  const BURN_COLOR = [ACCENTS.good, ACCENTS.mod, ACCENTS.warn, ACCENTS.bad] as const;
+  const burnRows = SKIN_TYPES.flatMap((t) => {
+    const m = burnMinutes(headlineUv, t);
+    if (m == null) return [];
+    const urgency = burnUrgency(m);
+    // Ab zwei Stunden in Stunden: "150 min" liest niemand als "zweieinhalb Stunden".
+    return [{ type: t, numeral: SKIN_NUMERAL[t], urgency, color: BURN_COLOR[urgency], text: m >= 120 ? hours.format(m / 60) : mins.format(m) }];
+  });
   const headlineBand = uvBandColorKey(headlineUv);
   const headColor = headlineBand ? UV_COLOR[headlineBand] : bandColor;
   const days = data.days.slice(0, 7);
@@ -365,6 +378,33 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
             )}
           </div>
         </div>
+
+        {/* ── Zeit bis Sonnenbrand ──────────────────────────────────────────
+            "UV 8,9" ist eine Zahl ohne Einheit — sie sagt niemandem, wie lange er draussen
+            bleiben kann. Hier steht sie als Dauer, und zwar je Hauttyp eine andere: genau der
+            Unterschied, den eine Skala mit einer einzigen Zahl verschweigt. Gerechnet auf den
+            Wert, der oben gross steht (jetzt bzw. Tageshoechstwert); unter UV 1 entfaellt der
+            Block, weil die Frage sich dann nicht stellt. Die roemischen Ziffern brauchen keine
+            Uebersetzung, die Dauer formatiert Intl in der Sprache der Seite. */}
+        {burnRows.length > 0 && (
+          <div className="mt-4">
+            <div className="mb-2 flex flex-wrap items-baseline gap-x-2">
+              <h3 className="text-[11px] font-medium text-ink-dim">{uvUi(lang, "burnTime")}</h3>
+              <span className="text-[11px] text-ink-dim opacity-80">{uvUi(lang, "skinType")} I–VI</span>
+            </div>
+            <ul className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+              {burnRows.map((b) => (
+                <li key={b.type} className="metric-tile px-3 py-2.5 text-center" style={b.urgency >= 2 ? { borderColor: tint(b.color, 40) } : undefined}>
+                  <div className="text-[11px] font-semibold text-ink-dim">{b.numeral}</div>
+                  <div className="tnum mt-0.5 text-sm font-semibold" style={{ color: b.color }}>{b.text}</div>
+                </li>
+              ))}
+            </ul>
+            {/* Die Annahme gehoert dazu: ungeschuetzte Haut. Ohne sie waere die Zahl eine
+                Erlaubnis statt einer Warnung. */}
+            <p className="mt-1.5 text-[10px] leading-relaxed text-ink-dim">{uvUi(lang, "burnNote")}</p>
+          </div>
+        )}
       </section>
 
       {/* ── Today's hourly UV curve ─────────────────────────────────────────── */}
