@@ -29,6 +29,7 @@ import { pollenRank, pollenLoad, RANK_COLOR } from "@/lib/seo/pollen-rank";
 import { pp } from "@/lib/seo/pollen-product-locales";
 import { hourLoads, pollenInsights, firstRainRelief, type RainHour } from "@/lib/seo/pollen-insights";
 import { PollenAmpel, type AmpelTone, type AmpelItem, type AmpelActivity } from "@/components/seo/PollenAmpel";
+import { pollenActivityLevel, type PollenActivity } from "@/lib/seo/pollen-activities";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { faqx } from "@/lib/seo/faq-extra";
 import { AirCityList, type AirCityItem } from "@/components/seo/AirCityList";
@@ -235,12 +236,22 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
   ];
   // Laundry is worst-of pollen (grains stick to fabric) and rain (won't dry / gets wet); the rest
   // track the day verdict. Icons are language-neutral.
-  const laundryLevel: AmpelTone = worst.rank >= 2 ? "poor" : rainReliefIso ? "mod" : "good";
+  // Jede Kachel rechnet selbst (siehe lib/seo/pollen-activities) statt dreimal das Tagesurteil
+  // zu wiederholen — und sie sagt nicht nur OB, sondern WANN: das ruhige Fenster steht dabei,
+  // solange der Tag nicht ohnehin durchgehend ruhig ist. Beim Lueften gewinnt der Regen, weil
+  // er die Luft waescht; bei der Waesche verliert er, weil sie nass wird.
+  const hasRain = rainReliefIso != null;
+  const calmHint = lowRange; // null, wenn der Tag keine ruhigere Stunde hergibt
+  const rainHint = rainReliefLabel ? pp(lang, "fromTime", { t: rainReliefLabel }) : null;
+  const lvl = (a: PollenActivity) => pollenActivityLevel(a, worst.rank, hasRain);
   const ampelActivities: AmpelActivity[] = [
-    { label: pp(lang, "doJog"), level: dayTone, Icon: Footprints },
-    { label: pp(lang, "doWindows"), level: dayTone, Icon: Wind },
-    { label: pp(lang, "doLaundry"), level: laundryLevel, Icon: Shirt },
-    { label: pp(lang, "doOutdoor"), level: dayTone, Icon: Sun },
+    { label: pp(lang, "doJog"), level: lvl("jog"), Icon: Footprints, hint: lvl("jog") === "good" ? undefined : calmHint ?? undefined },
+    { label: pp(lang, "doWindows"), level: lvl("windows"), Icon: Wind, hint: (hasRain ? rainHint : calmHint) ?? undefined },
+    // Kein Zeithinweis an der Waesche: dieselbe Uhrzeit hiesse hier "ab dann wird sie nass"
+    // und an der Fensterkachel "ab dann ist die Luft rein" — zwei Bedeutungen, ein Text. Die
+    // Regenzeile steht ohnehin als eigene Kachel darueber.
+    { label: pp(lang, "doLaundry"), level: lvl("laundry"), Icon: Shirt },
+    { label: pp(lang, "doOutdoor"), level: lvl("outdoor"), Icon: Sun, hint: lvl("outdoor") === "good" ? undefined : calmHint ?? undefined },
   ];
 
   // Active allergens today, strongest first — feeds the "which pollen is flying" FAQ.

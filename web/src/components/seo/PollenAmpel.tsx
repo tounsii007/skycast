@@ -23,6 +23,9 @@ export interface AmpelActivity {
   label: string;
   level: AmpelTone;
   Icon?: LucideIcon;
+  /** Der konkrete Zeithinweis ("14:00–18:00", "ab 16:00") — die Stufe sagt OB, er sagt WANN.
+   *  Fehlt, wo der Tag keine bessere Stunde hergibt. */
+  hint?: string;
 }
 
 export function PollenAmpel({
@@ -95,7 +98,10 @@ export function PollenAmpel({
               ) : (
                 <span className="grid size-7 shrink-0 place-items-center" aria-hidden="true"><span className="size-2.5 rounded-full" style={{ background: c }} /></span>
               )}
-              <span className="min-w-0 flex-1 truncate text-xs text-ink-soft">{a.label}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-xs text-ink-soft">{a.label}</span>
+                {a.hint && <span className="block truncate text-[11px] tnum text-ink-dim">{a.hint}</span>}
+              </span>
               <span className="shrink-0 text-[11px] font-semibold" style={{ color: c }}>{levelLabel[a.level]}</span>
             </li>
           );
