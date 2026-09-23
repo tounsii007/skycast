@@ -6,11 +6,43 @@
 // the pages' unique, crawlable copy and stay in the server HTML word for word; only their place
 // changed, from the top of the page to the bottom, next to the questions they belong with.
 // Server component: no hooks, nothing hydrates.
+/** Ab dieser Laenge lohnt sich der zweispaltige Satz fuer EINEN Absatz: rund dreieinhalb
+ *  Zeilen bei 75 Zeichen, also zwei Spalten mit je zwei Zeilen. Darunter saehen zwei Spalten
+ *  aus wie ein Versehen, und der Absatz behaelt seinen Deckel. */
+export const PROSE_COLUMN_CHARS = 260;
+
+/**
+ * Die Klassen der Prosakarte, abhaengig davon, WIE VIELE Absaetze sie traegt.
+ *
+ * Ab zwei Absaetzen und ab 1024 px in zwei Spalten: der 75-Zeichen-Deckel hat seinen Grund
+ * (ungedeckelt liefen diese Absaetze 1.100–1.340 px breit, rund 180 Zeichen je Zeile), liess
+ * aber die halbe Karte leer — auf einem 1700-px-Schirm endete der Text bei 696 von 1.328 px.
+ * Spalten loesen beides: die Karte ist ausgenutzt UND die Zeile bleibt lesbar.
+ *
+ * Ein einzelner Absatz bekommt keine Spalten — er stuende sonst in der linken Haelfte und die
+ * rechte waere leer. `break-inside-avoid` haelt jeden Absatz zusammen, sodass die Spalte
+ * zwischen Absaetzen umbricht und nicht mitten im Satz.
+ *
+ * Hier und nicht zweimal abgeschrieben: dieselbe Karte steht auch in CityWeather, mit eigenen
+ * Absaetzen (data-speakable, Quellenzeile) — aber derselben Regel.
+ */
+export function proseSectionClass(count: number, longest = 0): string {
+  const base = "rounded-3xl glass p-5 text-sm leading-relaxed text-ink-soft";
+  if (count >= 2) {
+    return `${base} space-y-3 lg:columns-2 lg:gap-8 lg:space-y-0 [&>p]:break-inside-avoid lg:[&>p]:mb-3 lg:[&>p:last-child]:mb-0`;
+  }
+  // EIN langer Absatz: dann darf die Spalte mitten im Absatz umbrechen — der Browser teilt ihn
+  // in zwei gleich hohe Haelften, wie es jede Zeitung tut. Ohne das stuende er entweder als
+  // 180-Zeichen-Zeile da oder in der linken Kartenhaelfte, die rechte leer.
+  if (count === 1 && longest >= PROSE_COLUMN_CHARS) return `${base} lg:columns-2 lg:gap-8`;
+  return `${base} space-y-3 [&>p]:max-w-[75ch]`;
+}
+
 export function ViewProse({ paragraphs }: { paragraphs: Array<string | null | undefined | false> }) {
   const list = paragraphs.filter((p): p is string => typeof p === "string" && p.trim().length > 0);
   if (!list.length) return null;
   return (
-    <section className="space-y-3 rounded-3xl glass p-5 text-sm leading-relaxed text-ink-soft [&>p]:max-w-[75ch]">
+    <section className={proseSectionClass(list.length, Math.max(...list.map((x) => x.length)))}>
       {list.map((p, i) => (
         <p key={i}>{p}</p>
       ))}

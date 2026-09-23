@@ -19,6 +19,7 @@ import { SeoWorldStrip } from "@/components/seo/SeoWorldStrip";
 import { breadcrumbLd, placeLd, webPageLd, faqLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { FaqList } from "@/components/seo/FaqList";
+import { proseSectionClass, PROSE_COLUMN_CHARS } from "@/components/seo/ViewProse";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { CityForecastDays, type DayDetail, type DayLabels, type DayHours } from "@/components/seo/CityForecastDays";
 import { seoDict, BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
@@ -1251,7 +1252,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             right before the FAQ, as one card (v1.26.11). Above the data it was up to three
             paragraphs between the title and the first number, a wall on a phone. Same words,
             same server HTML and still data-speakable; only the order changed. */}
-        <section className="space-y-3 rounded-3xl glass p-5 text-sm leading-relaxed text-ink-soft [&>p]:max-w-[75ch]">
+        {/* Dieselbe Karte wie ViewProse, mit denselben Spalten ab zwei Absaetzen — die Regel
+            steht dort, nicht hier ein zweites Mal (proseSectionClass). */}
+        <section className={proseSectionClass(1 + (windowContext ? 1 : 0) + (variant === "14-days" && detail14 ? 1 : 0) + (vProvenance ? 1 : 0))}>
           <p data-speakable>{vLead ?? summary}</p>
           {windowContext && <p>{windowContext}</p>}
           {variant === "14-days" && detail14 && <p data-speakable>{detail14}</p>}
@@ -1469,7 +1472,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       {cityProfile && (
         <section aria-labelledby="city-profile-heading" className="rounded-3xl glass p-5">
           <h2 id="city-profile-heading" className="text-sm font-semibold text-ink">{cityProfileHeading(lang)}</h2>
-          <p data-speakable className="mt-2 max-w-[75ch] text-[15px] leading-relaxed text-ink-soft">{cityProfile}</p>
+          {/* Ein langer Absatz in einer randbreiten Karte: gedeckelt endete er bei 746 von
+              1.326 px. Ab 1024 px steht er zweispaltig — die Karte ist ausgenutzt, die Zeile
+              bleibt bei ~75 Zeichen. Dieselbe Regel wie ViewProse, dort steht die Begruendung. */}
+          <div className={`mt-2 text-[15px] leading-relaxed text-ink-soft ${cityProfile.length >= PROSE_COLUMN_CHARS ? "lg:columns-2 lg:gap-8" : "max-w-[75ch]"}`}>
+            <p data-speakable>{cityProfile}</p>
+          </div>
         </section>
       )}
 

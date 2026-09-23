@@ -62,7 +62,13 @@ export function ViewTitle({
         <h1 data-speakable={speakable || undefined} className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words [hyphenate-limit-chars:12_6_6] sm:text-3xl">
           {title}
         </h1>
-        {summary && <p data-speakable={speakable || undefined} className="mt-1.5 max-w-[75ch] text-sm leading-relaxed text-ink-soft text-pretty">{summary}</p>}
+        {/* KEIN 75-Zeichen-Deckel wie beim Fliesstext weiter unten: das hier ist die
+            Unterzeile der Ueberschrift, ein bis zwei Zeilen lang. Gedeckelt endete sie auf
+            einem 1700-px-Schirm bei 696 px mitten in der Karte, waehrend Titel und alle
+            Kacheln darunter bis zum Rand laufen — das liest sich als Fehler, nicht als
+            Typografie (gemessen 23.09.2026). Lange Absaetze bleiben gedeckelt; die Regel
+            gilt fuer Fliesstext, nicht fuer eine Bildunterschrift. */}
+        {summary && <p data-speakable={speakable || undefined} className="mt-1.5 text-sm leading-relaxed text-ink-soft text-pretty">{summary}</p>}
         {children}
       </div>
       {/* Die Kachel steht auf der Hoehe der ERSTEN Titelzeile (32 px Zeilenhoehe am Telefon,
