@@ -9,6 +9,242 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.33.82 — 2026-09-23
+
+- Added: **ui:** Luftqualitaet Iteration 7 - Gliederung und ein Ausgang ohne Messwert (c15d439)
+
+## v1.33.81 — 2026-09-23
+
+- Added: **ui:** Luftqualitaet Iteration 6 - der Treiber steht ueber der Wand, nicht darunter (5206443)
+
+## v1.33.80 — 2026-09-23
+
+- Added: **ui:** Luftqualitaet Iteration 5 - der Hub spricht dieselbe Sprache wie die Ortsseite (835994f)
+
+## v1.33.79 — 2026-09-23
+
+- Added: **ui:** Luftqualitaet Iteration 4 - Schwellen im Verlauf, die aktuelle Stunde markiert (20c7be3)
+
+## v1.33.78 — 2026-09-23
+
+- Added: **ui:** Luftqualitaet Iteration 3 - "Was das heisst" beantwortet drei Fragen einzeln (2fc5edc)
+
+## v1.33.77 — 2026-09-23
+
+- Added: **ui:** Luftqualitaet Iteration 2 - Schadstoffe nach Belastung, Messbalken statt Segmente (ef1f881)
+
+## v1.33.76 — 2026-09-23
+
+- Added: **ui:** Luftqualitaet Iteration 1 - Tendenz, Spitzenstunde, Baenderskala (02777f1)
+
+## v1.33.75 — 2026-09-23
+
+- Maintenance: **dev:** .next-base gehoert ignoriert wie .next-audit (333448e)
+
+## v1.33.74 — 2026-09-22
+
+- Added: **ui:** Nebenansichten Iteration 13 - die letzten eigenen Symbolkacheln auf IconTile (f68c820)
+
+## v1.33.73 — 2026-09-22
+
+- Fixed: **l10n:** Sprachdurchsicht Welle B - SEO-Seiten el, ro, ko, zh, uk (51c92c1)
+
+## v1.33.72 — 2026-09-22
+
+- Added: **ui:** Nebenansichten Iteration 12 - Detailseiten mit dem gemeinsamen Kopf (5a1ed15)
+
+## v1.33.71 — 2026-09-22
+
+- Added: **ui:** Nebenansichten Iteration 11 - Reisezeit, Laender, Vergleich, Staedte; h1 wieder vor dem Symbol (a820d6e)
+
+## v1.33.70 — 2026-09-22
+
+- Added: **ui:** Nebenansichten Iteration 10 - Berge, Strand, Ski, Surf und die Lupe in jedem Suchfeld (4d288fc)
+
+## v1.33.69 — 2026-09-22
+
+- Added: **ui:** Nebenansichten Iteration 9 - Hochwasser und ein Hinweiskasten fuer alle Ansichten (b74aa07)
+
+## v1.33.68 — 2026-09-22
+
+- Fixed: **l10n:** Sprachdurchsicht Welle B - SEO-Seiten it, sk, sv, hu, hr, da (90e4fe7)
+
+## v1.33.67 — 2026-09-22
+
+- Added: **ui:** Nebenansichten Iteration 8 - Luftqualitaet, Pollen, Hitzestress, UV (db48033)
+
+## v1.33.66 — 2026-09-22
+
+- Added: **ui:** Nebenansichten Iteration 7 - Unwetter und Landeswarnungen (b0f4fc8)
+
+## v1.33.65 — 2026-09-22
+
+- Fixed: **l10n:** Sprachdurchsicht Welle B - SEO-Seiten cs, es, nb (9f26876)
+
+## v1.33.64 — 2026-09-22
+
+- Added: **ui:** Nebenansichten Iteration 6 - Klima und Klimarisiko (b9147ba)
+
+## v1.33.63 — 2026-09-22
+
+- Fixed: **l10n:** Sprachdurchsicht Welle B - SEO-Seiten pt, nl (8da6f4b)
+
+## v1.33.62 — 2026-09-22
+
+- Added: **ui:** Nebenansichten Iteration 5 - Wetterrueckblick wie "Heute": eine Karte, Kacheln, Lucide statt Emoji (9b150a5)
+
+## v1.33.61 — 2026-09-22
+
+- Added: **ui:** Nebenansichten Iteration 4 - Profi-Wetter als schlichte Glaskarten mit der Symbolkachel (a5f4752)
+
+## v1.33.60 — 2026-09-22
+
+- Added: **ui:** Nebenansichten Iteration 3 - Langfristprognose (d607b2d)
+
+## v1.33.59 — 2026-09-22
+
+- Fixed: **l10n:** Sprachdurchsicht Welle 4 - Bedienoberflaeche vi, ar, lv, fa, is, lt + Windrose in der Landessprache (8093be7)
+
+## v1.33.58 — 2026-09-22
+
+- Added: **ui:** Nebenansichten Iteration 2 - Stuendliche Vorhersage und der Abstandsrhythmus der Wetterseite (5b5e125)
+
+## v1.33.57 — 2026-09-22
+
+- Fixed: **l10n:** Sprachdurchsicht Welle 3 - Bedienoberflaeche el, ro, ko, zh, uk, bg, tr, ru, ca, sl, fi, et, pl (0f22dac)
+
+## v1.33.56 — 2026-09-22
+
+- Added: **ui:** Nebenansichten Iteration 1 - Regen-Nowcast mit Theme-Farben und der Symbolkachel des Menues (dc27de4)
+
+## v1.33.55 — 2026-09-22
+
+- Added: **ui:** Nebenansichten Iteration 0 - ein Seitenkopf wie auf der Wetterseite, Menue-Symbol, einheitliche Karten (a9a4847)
+
+## v1.33.54 — 2026-09-22
+
+- Fixed: **l10n:** Sprachdurchsicht Welle 2 - Bedienoberflaeche nl, es, it, sk, sv, nb, hu, hr, da (ecd2b3f)
+
+## v1.33.53 — 2026-09-22
+
+- Fixed: **l10n:** Sprachdurchsicht Welle 1 - Zeichenfehler aller Sprachen, pt und cs (ff1846b)
+
+## v1.33.52 — 2026-09-22
+
+- Fixed: **seo:** 132 doppelte Ortsseiten - eine Adresse je Ort, 301 auf die bleibende Seite (26d300c)
+
+## v1.33.51 — 2026-09-21
+
+- Fixed: **api:** HttpClient schlaeft nicht mehr 33 Minuten auf ein Retry-After (v1.33.51, api 1.3.5) (54edb93)
+
+## 2026-09-21 (pre-versioning) — 2026-09-21
+
+- Docs: **env:** Stellschrauben der Ortsbild-Suche in web/.env.example (284ad9c)
+
+## v1.33.50 — 2026-09-21
+
+- Added: **ops:** hero-prefill.py - Ortsbilder fuer Hauptstaedte und Metropolen gezielt vorab fuellen (6cdfa0f)
+
+## v1.33.49 — 2026-09-21
+
+- Added: **hero:** Bildsuchen nur fuer Menschen und grosse Orte - das Budget gehoert den Metropolen (e92167b)
+
+## v1.33.48 — 2026-09-21
+
+- Fixed: **hero:** kuratierte Bilder auch unter den Schluesseln der Produktions-Ortsdatenbank (15f428b)
+
+## v1.33.47 — 2026-09-21
+
+- Fixed: **ops:** Seiten-500 und Neustarts - Swap-Stuerme, leerer DB-Pool, doppelte Caches (3f90694)
+
+## v1.33.46 — 2026-09-21
+
+- Fixed: **best-weather:** Laendername in Titel und Kopfleiste uebersetzt, Leerzustand als Karte (228cf4d)
+
+## v1.33.45 — 2026-09-21
+
+- Added: **views:** ein Kartenabstand in allen Ansichten - 16 px (f14ca3a)
+
+## v1.33.44 — 2026-09-21
+
+- Added: **views:** Beschriftungen in Karten ohne Grossbuchstaben (0ddef0e)
+
+## v1.33.43 — 2026-09-21
+
+- Added: **views:** Detailseiten und helles Thema - Haarlinien, Pro-Einleitung, Widget (2bdd0fc)
+
+## v1.33.42 — 2026-09-21
+
+- Added: **views:** sekundaere Ansichten auf die Kartenform der Hauptseiten (5450a68)
+
+## v1.33.41 — 2026-09-21
+
+- Added: **layout:** ein Kartenabstand - 16 px auf Uebersicht und Ortsseite (7e06665)
+
+## v1.33.40 — 2026-09-21
+
+- Added: **cards:** Unterkacheln und Kopfzeilen der Karten angeglichen (2d4f806)
+
+## v1.33.39 — 2026-09-21
+
+- Added: **cards:** eine Kartenfamilie auf Uebersicht und Ortsseite (ff5da17)
+
+## v1.33.38 — 2026-09-21
+
+- Added: **overview:** Modell-Pille aus dem Hero entfernt (47d63cf)
+
+## v1.33.37 — 2026-09-21
+
+- Fixed: **i18n:** zweiter Leser fuer img.photoCredit und warn.advisory - 13 Werte korrigiert (60d11d2)
+
+## v1.33.36 — 2026-09-21
+
+- Changed: **days:** Tageslisten teilen Balken, Detailkachel und Hitzeregel (3ba62bf)
+
+## v1.33.35 — 2026-09-21
+
+- Fixed: **maps:** CARTO-Schluessel serverseitig anhaengen - alle Karten trugen "API KEY REQUIRED" (83f5d32)
+
+## v1.33.34 — 2026-09-21
+
+- Added: **hero:** kuratierte Ortsbilder fuer acht Orte; Uhr der Ortsseite in Ortszeit (1d3a5fb)
+
+## v1.33.33 — 2026-09-21
+
+- Fixed: **city:** die Ortsseite holt das Foto nach, statt 30 min auf dem Verlauf zu stehen (1937c5f)
+
+## v1.33.32 — 2026-09-21
+
+- Fixed: **hero:** Weltsonde ueber alle Hauptstaedte und Grossstaedte - falsche Motive raus (f79c84a)
+
+## v1.33.31 — 2026-09-21
+
+- Fixed: **overview:** die Uebersicht fror beim ersten Besuch eines Ortes auf dem Verlauf ein (6a71bfb)
+
+## v1.33.30 — 2026-09-21
+
+- Added: **hero:** die Ortszeit laeuft, und zwar zur vollen Minute (678032f)
+
+## v1.33.29 — 2026-09-21
+
+- Fixed: **hero:** Wettersymbol oben neben der Temperatur statt mittig in der Spalte (5160f7d)
+
+## v1.33.28 — 2026-09-21
+
+- Added: **city:** Bewoelkung auch auf der Ortsseite im Hero; Glasleiste nach Hero-Breite (f5723f7)
+
+## v1.33.27 — 2026-09-21
+
+- Added: **overview:** Bewoelkung im Hero, Taupunkt weg, Quellenangabe klein und rechts (1b324cc)
+
+## v1.33.26 — 2026-09-21
+
+- Fixed: **overview:** das Ortsbild fehlte auf der Uebersicht, sobald der Ortsspeicher fehlte (7d343e0)
+
+## v1.33.25 — 2026-09-21
+
+- Docs: **adr:** das Leitbild der Enzyklopaedie, Changelog neu erzeugt (765fed2)
+
 ## v1.33.24 — 2026-09-21
 
 - Added: **images:** das Leitbild der Enzyklopaedie als erste Quelle (8842710)
