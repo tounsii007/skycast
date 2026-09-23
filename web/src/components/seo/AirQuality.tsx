@@ -30,6 +30,8 @@ import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { LevelBar } from "@/components/seo/LevelBar";
 import { pollutantLevel, aqLevelLabel, AQ_COLORS, type Pollutant } from "@/lib/seo/fact-levels";
 import { ACCENTS, tint } from "@/lib/colors";
+import { airTrend } from "@/lib/seo/air-trend";
+import { TrendingUp, TrendingDown, Minus, Clock3 } from "lucide-react";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { aqiUi } from "@/lib/seo/seo-page-labels";
@@ -40,6 +42,17 @@ import { placeLabels } from "@/lib/seo/ld-place-labels";
 
 const round = (n: number) => Math.round(n);
 const bandIndex = (aqi: number) => (aqi <= 50 ? 0 : aqi <= 100 ? 1 : aqi <= 150 ? 2 : aqi <= 200 ? 3 : aqi <= 300 ? 4 : 5);
+
+// Die fuenf AQI-Baender der Gesundheitsskala als BREITEN auf der 0–300er Achse (50/50/50/50/100
+// Punkte). Sie zeichnen die Skala unter dem Wertezeiger — segmentiert, nicht als Verlauf, damit
+// die Bandgrenzen (50, 100, 150, 200) sichtbar sind; der Verlauf verwischte genau sie.
+const SCALE_BANDS = [
+  { to: 50, width: 100 / 6, color: ACCENTS.good },
+  { to: 100, width: 100 / 6, color: ACCENTS.mod },
+  { to: 150, width: 100 / 6, color: ACCENTS.warn },
+  { to: 200, width: 100 / 6, color: ACCENTS.bad },
+  { to: 300, width: 100 / 3, color: ACCENTS.extreme },
+] as const;
 
 // `slug` (the requested segments) is still accepted for route parity but deliberately NOT read:
 // every URL this page publishes about itself is derived from the RESOLVED `city`.
@@ -114,6 +127,13 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
       const v = h.euAqi as number;
       return { t: h.t, pct: Math.max(6, Math.round((v / euTrendMax) * 100)), color: euBandColor(v), label: `${h.t.slice(11, 16)} · ${aqiUi(lang, "euAqi")} ${fmtNum(round(v), bcp)}` };
     });
+
+  // Tendenz der kommenden Stunden (siehe lib/seo/air-trend) — derselbe Datensatz, der die
+  // Balkenreihe traegt, nur als Satz statt als Silhouette.
+  const trend24 = airTrend(air.aqi, trend);
+  const trendColor = trend24.dir === "up" ? ACCENTS.warn : ACCENTS.good;
+  const TrendIcon = trend24.dir === "up" ? TrendingUp : TrendingDown;
+  const scaleIndex = Math.min(SCALE_BANDS.length - 1, bandIndex(air.aqi));
 
   const advice = ps(lang, `aqi.advice.${bandIndex(air.aqi)}`);
   const summary = `${band.label} — ${ps(lang, "aqi.usAqi")} ${fmtNum(round(air.aqi), bcp)}. ${advice}`;
@@ -201,14 +221,22 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
 
       <ViewHero view="air-quality" title={ps(lang, "aqi.h1", { city: cityLabel, country })} summary={summary} />
 
-      <section className="rounded-3xl glass p-5" aria-label={ps(lang, "aqi.indexSection")}>
+      {/* Die Indexkarte traegt den Befund: ein Farbschleier in der Bandfarbe liegt ueber ihrem
+          Kopf, damit "Gut" und "Sehr ungesund" sich schon vor der ersten Zahl unterscheiden.
+          `overflow-hidden`, weil der Schleier bis an die Rundung laeuft. */}
+      <section className="relative overflow-hidden rounded-3xl glass p-5" aria-label={ps(lang, "aqi.indexSection")}>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-36"
+          style={{ background: `linear-gradient(to bottom, ${tint(band.color, 14)}, transparent)` }}
+        />
         {/* Visible H2 over the AQI block — the section previously led straight into the
             gauge with only an aria-label, so the outline had no heading here (K6). */}
-        <h2 className="mb-4 text-sm font-semibold text-ink">{ps(lang, "aqi.indexSection")}</h2>
+        <h2 className="relative mb-4 text-sm font-semibold text-ink">{ps(lang, "aqi.indexSection")}</h2>
         {/* Wraps: ring, text and the EU box in one fixed row left the text ~110 px on a phone, and
             the Russian "Умеренное" / "чувствительным" ran out of it (15.09.2026). The text keeps
             at least 11rem beside the ring; the EU box drops to its own line when it would not fit. */}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+        <div className="relative flex flex-wrap items-center gap-x-4 gap-y-3">
           {/* AQI as a radial gauge (value centred) on the 0–300 health scale — the
               same metric-ring language as the overview page. */}
           <span className="relative grid size-16 shrink-0 place-items-center">
@@ -229,10 +257,46 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
             </div>
           )}
         </div>
-        {/* AQI position on the 0–300+ health scale — a labelled value marker (the AQI number
-            in a band-coloured pill with a downward pointer) sits ON the gradient at the value's
-            position, so "you are here" reads clearly and professionally (no clipped dot). */}
-        <div className="mt-6 pt-5" dir="ltr">
+        {/* Tendenz statt Momentaufnahme: wohin die naechsten Stunden laufen, und wann die Spitze
+            faellt. Der Chip traegt die Bedeutung als Farbe (steigend = warn, fallend = gut), nicht
+            nur als Pfeil — und er erscheint nur, wenn es etwas zu melden gibt. */}
+        {(trend24.dir !== "flat" || trend24.peakTime) && (
+          <div className="relative mt-4 flex flex-wrap items-center gap-2">
+            {trend24.dir !== "flat" && (
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"
+                style={{ background: tint(trendColor, 14), color: trendColor }}
+              >
+                <TrendIcon className="size-3.5 shrink-0" aria-hidden="true" />
+                {aqiUi(lang, trend24.dir === "up" ? "worsening" : "improving")}
+                <span className="tnum font-medium opacity-80">
+                  {trend24.delta > 0 ? "+" : "−"}{fmtNum(Math.abs(trend24.delta), bcp)}
+                </span>
+              </span>
+            )}
+            {trend24.dir === "flat" && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1 text-xs font-semibold text-ink-dim">
+                <Minus className="size-3.5 shrink-0" aria-hidden="true" />
+                {aqiUi(lang, "steady")}
+              </span>
+            )}
+            {trend24.peakTime && trend24.peakValue != null && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1 text-xs text-ink-soft">
+                <Clock3 className="size-3.5 shrink-0 text-ink-dim" aria-hidden="true" />
+                {aqiUi(lang, "peakAt").replace("{time}", trend24.peakTime)}
+                <span className="tnum font-semibold" style={{ color: aqiBand(trend24.peakValue, lang).color }}>
+                  {fmtNum(trend24.peakValue, bcp)}
+                </span>
+              </span>
+            )}
+          </div>
+        )}
+
+        {/* AQI position on the 0–300+ health scale. Die Skala ist in ihre FUENF amtlichen Baender
+            zerlegt statt in einen durchlaufenden Verlauf: der Verlauf sah huebsch aus, liess aber
+            nicht ablesen, wo ein Band endet — und genau die Grenze (100, 150) ist die Aussage.
+            Werteabhaengig: das Band, in dem der Wert steht, leuchtet; die anderen treten zurueck. */}
+        <div className="relative mt-6 pt-5" dir="ltr">
           <div className="relative">
             <div
               className="absolute bottom-full z-10 mb-1 flex -translate-x-1/2 flex-col items-center"
@@ -246,7 +310,21 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
               </span>
               <span className="size-0 border-x-[5px] border-t-[5px] border-x-transparent" style={{ borderTopColor: band.color }} aria-hidden="true" />
             </div>
-            <div className="h-2.5 rounded-full" style={{ background: `linear-gradient(to right, ${ACCENTS.good}, ${ACCENTS.mod}, ${ACCENTS.warn}, ${ACCENTS.bad}, ${ACCENTS.extreme})` }} />
+            <div className="flex h-2.5 gap-[2px] overflow-hidden rounded-full" aria-hidden="true">
+              {SCALE_BANDS.map((s, i) => (
+                <span
+                  key={s.to}
+                  className="h-full transition-opacity"
+                  style={{
+                    width: `${s.width}%`,
+                    background: s.color,
+                    // Das eigene Band voll, die uebrigen gedaempft — die Karte zeigt damit nicht
+                    // "hier ist eine Skala", sondern "hier stehst du".
+                    opacity: i === scaleIndex ? 1 : 0.28,
+                  }}
+                />
+              ))}
+            </div>
           </div>
           <div className="mt-1 flex justify-between text-[10px] text-ink-dim tnum"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>300+</span></div>
         </div>
