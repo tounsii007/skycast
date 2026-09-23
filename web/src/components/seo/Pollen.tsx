@@ -22,10 +22,10 @@ import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
-import { LevelBar } from "@/components/seo/LevelBar";
+import { PollutantMeter } from "@/components/seo/PollutantMeter";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { aqiUi, pollenUi } from "@/lib/seo/seo-page-labels";
-import { pollenRank, RANK_COLOR } from "@/lib/seo/pollen-rank";
+import { pollenRank, pollenLoad, RANK_COLOR } from "@/lib/seo/pollen-rank";
 import { pp } from "@/lib/seo/pollen-product-locales";
 import { hourLoads, pollenInsights, firstRainRelief, type RainHour } from "@/lib/seo/pollen-insights";
 import { PollenAmpel, type AmpelTone, type AmpelItem, type AmpelActivity } from "@/components/seo/PollenAmpel";
@@ -88,6 +88,10 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
   const worst = rows.reduce((a, b) => (b.rank > a.rank || (b.rank === a.rank && (b.grains ?? 0) > (a.grains ?? 0)) ? b : a), rows[0]);
   // Aggregate stats across all allergens today.
   const activeCount = rows.filter((row) => row.rank >= 1).length;
+  // Anzeigereihenfolge der sechs Arten: was heute fliegt, zuerst. Eine feste botanische
+  // Reihenfolge stellt an schlechten Tagen die stillen Arten nach vorn, und der eine Wert, auf
+  // den es ankommt, steht unten rechts. Gleichstand im Rang loest die Koernerzahl auf.
+  const rankedRows = [...rows].sort((a, b) => b.rank - a.rank || (b.grains ?? 0) - (a.grains ?? 0));
 
   // Grain display that never contradicts the risk band: a POSITIVE reading that rounds to 0
   // (e.g. 0.4 grains/m³) is shown as "<1", not "0" — so an allergen ranked "Low" is never
@@ -448,11 +452,21 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
       <section className="rounded-3xl glass p-5" aria-label={ps(lang, "pollen.heading")}>
         <h2 className="mb-3 text-sm font-semibold text-ink">{ps(lang, "pollen.heading")}</h2>
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {rows.map((row) => {
+          {rankedRows.map((row) => {
             const Icon = TYPE_ICON[row.key];
+            // Der Balken laeuft auf der bandnormalisierten Achse (pollenLoad): "halb voll" heisst
+            // bei jeder Art dasselbe — Grenze zwischen maessig und hoch.
+            const meterLevel = Math.max(0, Math.min(3, row.rank - 1)) as 0 | 1 | 2 | 3;
+            const dayMax = todayPeaks ? todayPeaks[row.key] : null;
+            // Auf dem ANGEZEIGTEN Wert entschieden, nicht auf dem rohen: 0,9 und 1,4 Koerner
+            // sind rechnerisch 55 % mehr und stehen beide als "1" da — "1/m³ ▲ 1" ist keine
+            // Zusatzangabe, sondern eine Zeile, die den Leser an ihr zweifeln laesst.
+            const showMax = dayMax != null && row.grains != null && dayMax > row.grains * 1.05 && fmtGrains(dayMax) !== fmtGrains(row.grains);
             return (
             <div key={row.key} className="metric-tile flex flex-col px-3.5 py-3">
-              {row.rank > 0 && <span aria-hidden="true" className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-40 blur-2xl" style={{ background: row.color }} />}
+              {/* Der Schleier erst ab "hoch": eine gering belastete Art soll die Kachel nicht
+                  anstrahlen, sonst sieht ein ruhiger Tag aus wie ein Alarm. */}
+              {row.rank >= 3 && <span aria-hidden="true" className="pointer-events-none absolute -right-7 -top-7 size-20 rounded-full opacity-40 blur-2xl" style={{ background: row.color }} />}
               <dt className="relative flex items-center gap-1.5 text-[11px] font-medium text-ink-dim">
                 <Icon className="size-3.5 shrink-0" style={{ color: row.rank > 0 ? row.color : undefined }} aria-hidden="true" />
                 <span className="truncate">{row.label}</span>
@@ -462,7 +476,14 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
                 <span className="text-sm font-semibold" style={{ color: row.rank > 0 ? row.color : undefined }}>{row.riskLabel}</span>
                 {row.grains != null && <span className="tnum text-[11px] text-ink-dim">{fmtGrains(row.grains)}/m³</span>}
               </dd>
-              <div className="relative"><LevelBar level={Math.min(3, row.rank) as 0 | 1 | 2 | 3} color={row.color} /></div>
+              <div className="relative"><PollutantMeter pos={pollenLoad(row.grains)} color={row.color} level={meterLevel} /></div>
+              {/* Das Tagesmaximum DIESER Art — der Jetzt-Wert allein verschweigt, ob die Spitze
+                  schon vorbei ist oder noch kommt. Nur, wo es ueber dem Jetzt-Wert liegt. */}
+              {showMax && (
+                <div className="relative mt-1.5 flex items-center gap-1 text-[10px] tnum text-ink-dim">
+                  <span aria-hidden="true">▲</span>{fmtGrains(dayMax)}<span className="opacity-70"> · {pp(lang, "dailyMax")}</span>
+                </div>
+              )}
             </div>
             );
           })}

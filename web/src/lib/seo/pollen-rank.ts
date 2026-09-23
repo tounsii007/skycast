@@ -15,3 +15,27 @@ export function pollenRank(grains: number | undefined | null): number {
 
 /** Rank → colour ramp (0 = none/muted → 4 = very high/red). */
 export const RANK_COLOR = ["#5b6b8c", ACCENTS.good, ACCENTS.mod, ACCENTS.warn, ACCENTS.bad] as const;
+
+// Die Bandgrenzen von pollenRank als Zahlen — pollenLoad rechnet auf ihnen, damit Einstufung
+// und Balken nie auseinanderlaufen (dieselbe Regel wie POLLUTANT_BANDS auf der Luftseite).
+const POLLEN_BANDS = [10, 30, 100] as const;
+
+/**
+ * Koernerzahl auf einer bandnormalisierten 0–1-Achse: jedes der vier Baender (gering, maessig,
+ * hoch, sehr hoch) bekommt ein Viertel, innerhalb des Bandes waechst die Position linear.
+ *
+ * Warum nicht einfach die Koerner skalieren: Beifuss 12 und Graeser 12 sind dieselbe Zahl, und
+ * 95 Koerner sind nicht "fast dreimal so schlimm" wie 30 — die Baender sind die Aussage, und
+ * eine lineare Achse bis zum Tagesmaximum liess zwei Kacheln gleich aussehen, die in
+ * verschiedenen Baendern standen. Das oberste Band ist nach oben offen (Birke kennt 1200
+ * Koerner), dort waechst die Position asymptotisch gegen 1.
+ */
+export function pollenLoad(grains: number | undefined | null): number {
+  if (grains == null || !Number.isFinite(grains) || grains <= 0) return 0;
+  const [a, b, c] = POLLEN_BANDS;
+  if (grains < a) return (grains / a) * 0.25;
+  if (grains < b) return 0.25 + ((grains - a) / (b - a)) * 0.25;
+  if (grains < c) return 0.5 + ((grains - b) / (c - b)) * 0.25;
+  const over = (grains - c) / c;
+  return Math.min(1, 0.75 + 0.25 * (over / (over + 1)));
+}

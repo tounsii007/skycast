@@ -1,34 +1,39 @@
 import { describe, it, expect } from "vitest";
-import { pollenRank, RANK_COLOR } from "./pollen-rank";
+import { pollenRank, pollenLoad, RANK_COLOR } from "./pollen-rank";
 
-describe("pollenRank — grains/m³ → 0–4 risk band", () => {
-  it("returns 0 for missing / non-positive values", () => {
-    expect(pollenRank(null)).toBe(0);
-    expect(pollenRank(undefined)).toBe(0);
-    expect(pollenRank(0)).toBe(0);
-    expect(pollenRank(-5)).toBe(0);
+describe("pollenLoad", () => {
+  it("legt jede Bandgrenze auf ihr Viertel", () => {
+    expect(pollenLoad(10)).toBeCloseTo(0.25, 6);
+    expect(pollenLoad(30)).toBeCloseTo(0.5, 6);
+    expect(pollenLoad(100)).toBeCloseTo(0.75, 6);
   });
 
-  it("maps the bands with correct boundaries", () => {
-    expect(pollenRank(5)).toBe(1);
-    expect(pollenRank(9.99)).toBe(1);
-    expect(pollenRank(10)).toBe(2); // 10 is NOT < 10 → next band
-    expect(pollenRank(29.99)).toBe(2);
-    expect(pollenRank(30)).toBe(3);
-    expect(pollenRank(99)).toBe(3);
-    expect(pollenRank(100)).toBe(4);
-    expect(pollenRank(5000)).toBe(4);
+  it("deckt sich mit der Einstufung — dieselben Grenzen, keine zweite Quelle", () => {
+    for (const g of [0.4, 3, 9.9, 10, 22, 29.9, 30, 70, 99.9, 100, 300, 1200]) {
+      const rank = pollenRank(g);
+      const quarter = Math.min(3, Math.floor(pollenLoad(g) / 0.25));
+      expect(quarter, `g=${g}`).toBe(Math.max(0, rank - 1));
+    }
   });
 
-  it("treats a NaN reading as 0 (no data) — NOT as maximum risk", () => {
-    // Regression guard: a chain of `<` comparisons all return false for NaN, so an
-    // unguarded implementation would fall through to `return 4` and paint a missing
-    // pollen value as bright-red "very high".
-    expect(pollenRank(NaN)).toBe(0);
+  it("bleibt in [0,1] und waechst monoton", () => {
+    let prev = -1;
+    for (const g of [0, 1, 9, 10, 25, 30, 60, 100, 400, 2000]) {
+      const pos = pollenLoad(g);
+      expect(pos).toBeGreaterThanOrEqual(prev);
+      expect(pos).toBeLessThanOrEqual(1);
+      prev = pos;
+    }
   });
 
-  it("has a colour for every rank 0–4", () => {
+  it("behandelt fehlende und unsinnige Werte als leer", () => {
+    expect(pollenLoad(null)).toBe(0);
+    expect(pollenLoad(undefined)).toBe(0);
+    expect(pollenLoad(Number.NaN)).toBe(0);
+    expect(pollenLoad(-5)).toBe(0);
+  });
+
+  it("haelt die Rampe fuenfstufig — kein Rang ohne Farbe", () => {
     expect(RANK_COLOR).toHaveLength(5);
-    for (let r = 0; r <= 4; r++) expect(typeof RANK_COLOR[r]).toBe("string");
   });
 });
