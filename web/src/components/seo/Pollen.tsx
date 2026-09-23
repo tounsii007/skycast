@@ -143,14 +143,22 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
   const hourly = (ext?.pollenHours ?? []).map((h) => {
     const rank = TYPES.reduce((m, k) => Math.max(m, pollenRank(h[k] ?? undefined)), 0);
     const total = TYPES.reduce((s, k) => s + (h[k] ?? 0), 0);
-    return { t: h.key, rank, total, color: RANK_COLOR[rank] };
+    // Wer treibt DIESE Stunde: die staerkste Art des Zeitpunkts. Die Reihe zeigte nur die
+    // Summe — aber um 07:00 kann Beifuss und um 17:00 Graeser fuehren, und fuer den Leser
+    // haengt daran alles.
+    const top = TYPES.reduce((a, k) => ((h[k] ?? 0) > (h[a] ?? 0) ? k : a), TYPES[0]);
+    return { t: h.key, rank, total, color: RANK_COLOR[rank], topKey: top, topVal: h[top] ?? 0 };
   });
   const hourlyMax = Math.max(1, ...hourly.map((h) => h.total));
   const hourlyBars: HourBar[] = hourly.map((h) => ({
     t: h.t,
     pct: Math.max(4, Math.round((h.total / hourlyMax) * 100)),
     color: h.rank > 0 ? h.color : "#5b6b8c",
-    label: `${h.t.slice(11, 16)} · ${fmtNum(round(h.total), bcp)}/m³`,
+    // "14:00 · 27/m³ · Beifuss" — die treibende Art nur, wenn sie ueberhaupt fliegt und die
+    // Summe nicht ohnehin allein aus ihr besteht.
+    label: h.topVal > 0
+      ? `${h.t.slice(11, 16)} · ${fmtNum(round(h.total), bcp)}/m³ · ${ps(lang, `pollen.type.${h.topKey}`)}`
+      : `${h.t.slice(11, 16)} · ${fmtNum(round(h.total), bcp)}/m³`,
   }));
   const weekday = (date: string) => new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
   const hm = (iso: string) => iso.slice(11, 16); // "…T14:00" → "14:00"
