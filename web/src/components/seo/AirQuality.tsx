@@ -32,10 +32,11 @@ import { pollutantLevel, aqLevelLabel, AQ_COLORS, type Pollutant } from "@/lib/s
 import { pollutantLoad } from "@/lib/seo/air-load";
 import { ACCENTS, tint } from "@/lib/colors";
 import { airTrend } from "@/lib/seo/air-trend";
-import { TrendingUp, TrendingDown, Minus, Clock3 } from "lucide-react";
+import { TrendingUp, TrendingDown, Minus, Clock3, HeartPulse, Footprints, Wind, type LucideIcon } from "lucide-react";
+import { airVerdict, type AirTopic, type AirVerdict } from "@/lib/seo/air-guidance";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { ps } from "@/lib/seo/i18n-seo-pages";
-import { aqiUi } from "@/lib/seo/seo-page-labels";
+import { aqiUi, type AqiUiKey } from "@/lib/seo/seo-page-labels";
 import { faqx } from "@/lib/seo/faq-extra";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
@@ -54,6 +55,17 @@ const SCALE_BANDS = [
   { to: 200, width: 100 / 6, color: ACCENTS.bad },
   { to: 300, width: 100 / 3, color: ACCENTS.extreme },
 ] as const;
+
+// Die drei Fragen der "Was das heisst"-Reihe, in der Reihenfolge, in der sie kippen:
+// empfindliche Gruppen zuerst, dann Sport, dann Lueften (siehe lib/seo/air-guidance).
+const GUIDANCE_ROWS = [
+  { topic: "sensitive", labelKey: "groupSensitive", Icon: HeartPulse },
+  { topic: "sport", labelKey: "groupSport", Icon: Footprints },
+  { topic: "ventilation", labelKey: "groupVentilation", Icon: Wind },
+] as const satisfies ReadonlyArray<{ topic: AirTopic; labelKey: AqiUiKey; Icon: LucideIcon }>;
+
+const VERDICT_COLOR: Record<AirVerdict, string> = { ok: ACCENTS.good, limit: ACCENTS.warn, avoid: ACCENTS.bad };
+const VERDICT_KEY: Record<AirVerdict, AqiUiKey> = { ok: "verdictOk", limit: "verdictLimit", avoid: "verdictAvoid" };
 
 // `slug` (the requested segments) is still accepted for route parity but deliberately NOT read:
 // every URL this page publishes about itself is derived from the RESOLVED `city`.
@@ -331,6 +343,31 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
             </div>
           </div>
           <div className="mt-1 flex justify-between text-[10px] text-ink-dim tnum"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>300+</span></div>
+        </div>
+
+        {/* "Was das heisst" — die drei Fragen, die hinter der Zahl stehen, einzeln beantwortet
+            und einzeln abgestuft (siehe lib/seo/air-guidance). Der eine Gesundheitssatz darueber
+            beantwortet sie nacheinander und ungefaehr; hier steht je Frage ein Wort, in der
+            Farbe seiner Deutlichkeit. */}
+        <div className="relative mt-5">
+          <div className="mb-2 text-[11px] font-medium text-ink-dim">{aqiUi(lang, "guidance")}</div>
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {GUIDANCE_ROWS.map(({ topic, labelKey, Icon }) => {
+              const v = airVerdict(topic, bandIndex(air.aqi));
+              const color = VERDICT_COLOR[v];
+              return (
+                <li key={topic} className="metric-tile flex items-center gap-3 px-3.5 py-3">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-xl" style={{ background: tint(color, 13) }}>
+                    <Icon className="size-4" style={{ color }} aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-[11px] font-medium text-ink-dim">{aqiUi(lang, labelKey)}</span>
+                    <span className="block text-sm font-semibold" style={{ color }}>{aqiUi(lang, VERDICT_KEY[v])}</span>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
         </div>
 
         {/* 24-hour US-AQI trend — hourly bars coloured by band, with a hover/focus tooltip that
