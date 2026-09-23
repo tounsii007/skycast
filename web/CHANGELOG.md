@@ -9,6 +9,34 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.33.97 — 2026-09-23
+
+- Fixed: **uv:** die Bandleiter folgt der Skala, nicht der Schreibrichtung (d8dc10d)
+
+## v1.33.96 — 2026-09-23
+
+- Added: **uv:** Iteration 5 - die Woche bekommt ihre Schwellen und den Klarhimmel-Deckel (9c162d1)
+
+## v1.33.95 — 2026-09-23
+
+- Added: **uv:** Iteration 4 - Zeit bis Sonnenbrand, je Hauttyp (7e36f72)
+
+## v1.33.94 — 2026-09-23
+
+- Added: **uv:** Iteration 3 - die Tageskurve zeigt Wolkenabschlag, Schutzfenster und den Jetzt-Punkt (7a66979)
+
+## v1.33.93 — 2026-09-23
+
+- Added: **uv:** Iteration 2 - die WHO-Skala zeigt ihre Baender, und die Namen stehen richtig (27e073f)
+
+## v1.33.92 — 2026-09-23
+
+- Fixed: **uv:** Iteration 1 - abends steht die Tagesspitze da, und sie sagt es auch (88e30e8)
+
+## v1.33.91 — 2026-09-23
+
+- Docs: **changelog:** Changelog neu erzeugt (424ab22)
+
 ## v1.33.90 — 2026-09-23
 
 - Added: **pollen:** Iteration 7 - jede Stunde nennt, wer sie treibt (9f23bd1)
