@@ -9,6 +9,30 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.34.8 — 2026-09-23
+
+- Added: **heat:** Iteration 5 - der Ausblick sagt auch, wie lange es anhaelt (223e47a)
+
+## v1.34.7 — 2026-09-23
+
+- Added: **heat:** Iteration 4 - "Was das heisst" beantwortet drei Fragen einzeln (4d37419)
+
+## v1.34.6 — 2026-09-23
+
+- Added: **heat:** Iteration 3 - Spitze und Entspannung, die zwei Angaben des Tages (5f3a748)
+
+## v1.34.5 — 2026-09-23
+
+- Fixed: **heat:** Iteration 2 - eine Leiter fuer Stunden und Tage (2c03ded)
+
+## v1.34.4 — 2026-09-23
+
+- Fixed: **heat:** Iteration 1 - das Diagramm widersprach der Kachel darueber (be474e3)
+
+## v1.34.3 — 2026-09-23
+
+- Docs: **changelog:** Changelog neu erzeugt (59072e5)
+
 ## v1.34.2 — 2026-09-23
 
 - Fixed: **ui:** Breite Iteration 5 - Spalten nach Spaltenbreite, und ein Waechter dafuer (a6ee75b)
