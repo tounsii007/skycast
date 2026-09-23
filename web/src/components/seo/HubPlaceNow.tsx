@@ -18,7 +18,7 @@
 import { IconTile } from "@/components/ui/IconTile";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { LocateFixed, Loader2, TrendingUp, TrendingDown, Minus, Clock3, HeartPulse, Footprints, Wind, type LucideIcon } from "lucide-react";
+import { LocateFixed, Loader2, TrendingUp, TrendingDown, Minus, Clock3, HeartPulse, Footprints, Wind, Shirt, Sun, type LucideIcon } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useGeolocate } from "@/lib/use-geolocate";
 import { myLocationLabel } from "@/lib/my-location-label";
@@ -152,6 +152,9 @@ function Tiles({ tiles, cols = "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" }: { 
   );
 }
 
+// Dieselben Symbole wie in der Ampel der Ortsseite — sie haengen an der Frage, nicht am Urteil.
+const ACTIVITY_ICON: Record<string, LucideIcon> = { jog: Footprints, windows: Wind, laundry: Shirt, outdoor: Sun };
+
 function PollenBody({ block }: { block: HubPollenBlock }) {
   // Dieselbe Zuordnung wie in PollenAmpel (TONE_COLOR): der Hub darf den Tag nicht in
   // anderen Farben bewerten als die Ortsseite.
@@ -190,6 +193,25 @@ function PollenBody({ block }: { block: HubPollenBlock }) {
           </ul>
         </>
       )}
+
+      {/* Die vier "Soll ich …"-Kacheln der Ortsseite, mit denselben Staffeln und demselben
+          Zeithinweis — der Hub nannte bisher nur das Tagesurteil. */}
+      <h3 className="mt-4 text-[11px] font-medium text-ink-dim">{block.activitiesTitle}</h3>
+      <ul className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {block.activities.map((a) => {
+          const Icon = ACTIVITY_ICON[a.key] ?? Sun;
+          return (
+            <li key={a.key} className="metric-tile flex items-center gap-2.5 px-3 py-2">
+              <IconTile icon={Icon} color={a.color} size="sm" />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-xs text-ink-soft">{a.label}</span>
+                {a.hint && <span className="block truncate text-[11px] tnum text-ink-dim">{a.hint}</span>}
+              </span>
+              <span className="shrink-0 text-[11px] font-semibold" style={{ color: a.color }}>{a.level}</span>
+            </li>
+          );
+        })}
+      </ul>
 
       <h3 className="mt-4 text-[11px] font-medium text-ink-dim">{block.typesTitle}</h3>
       <Tiles tiles={block.types} />

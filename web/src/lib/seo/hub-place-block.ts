@@ -17,7 +17,8 @@ import { numRange } from "@/lib/i18n-punctuation";
 import { getAirExtCached, getForecastCached, timezoneForCoords } from "@/lib/seo/air-cached";
 import { hasAirQualityData } from "@/lib/seo/data-quality";
 import { hasPollenData, isPollenCoverage } from "@/lib/pollen-region";
-import { pollenRank, RANK_COLOR } from "@/lib/seo/pollen-rank";
+import { pollenRank, pollenLoad, RANK_COLOR } from "@/lib/seo/pollen-rank";
+import { pollenActivityLevel, type PollenActivity } from "@/lib/seo/pollen-activities";
 import { hourLoads, pollenInsights, firstRainRelief, type RainHour } from "@/lib/seo/pollen-insights";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pp } from "@/lib/seo/pollen-product-locales";
@@ -52,6 +53,14 @@ export interface HubTile {
   pos?: number;
 }
 
+// Dieselben vier Alltagsfragen wie auf der Ortsseite, in derselben Reihenfolge.
+const POLLEN_ACTIVITIES: ReadonlyArray<{ key: PollenActivity; labelKey: "doJog" | "doWindows" | "doLaundry" | "doOutdoor" }> = [
+  { key: "jog", labelKey: "doJog" },
+  { key: "windows", labelKey: "doWindows" },
+  { key: "laundry", labelKey: "doLaundry" },
+  { key: "outdoor", labelKey: "doOutdoor" },
+];
+
 export interface HubPollenBlock {
   kind: "pollen";
   /** Die Ueberschrift des Blocks und die Beschriftung des Links auf die volle Ortsseite —
@@ -67,6 +76,9 @@ export interface HubPollenBlock {
   outlook: Array<{ day: string; label: string; type: string; color: string }>;
   typesTitle: string;
   types: HubTile[];
+  /** Die vier "Soll ich …"-Kacheln, fertig gerechnet und beschriftet (lib/seo/pollen-activities). */
+  activitiesTitle: string;
+  activities: Array<{ key: PollenActivity; label: string; level: string; color: string; hint?: string }>;
 }
 
 export interface HubAirBlock {
@@ -142,7 +154,17 @@ export async function pollenHubBlock(lat: number, lon: number, lang: PageLang, c
   const tz = await timezoneForCoords(lat, lon);
   const fc = await getForecastCached(lat, lon, tz);
   const rainHours: RainHour[] = (fc?.hourly ?? []).map((h) => ({ time: h.time, precipitation: h.precipitation, precipitationProbability: h.precipitationProbability }));
-  const rainReliefIso = loads[0] ? firstRainRelief(rainHours, loads[0].t) : null;
+  // Begrenzt auf das Fenster, das dieser Block ueberhaupt kennt: ohne Grenze durchsuchte die
+  // Funktion den ganzen Wetterlauf und lieferte eine Uhrzeit ohne Datum — in Bukarest stand so
+  // "Regenentlastung ab 10:00" fuer einen Treffer acht Tage spaeter (siehe firstRainRelief).
+  const rainReliefIso = loads[0] ? firstRainRelief(rainHours, loads[0].t, loads[loads.length - 1]?.t) : null;
+  // Faellt sie auf einen anderen Tag als den Beginn der Reihe, traegt sie ihren Wochentag.
+  const dayName = (iso: string) => new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${iso.slice(0, 10)}T12:00:00`));
+  const rainReliefLabel = rainReliefIso
+    ? rainReliefIso.slice(0, 10) === (loads[0]?.t.slice(0, 10) ?? "")
+      ? hm(rainReliefIso)
+      : `${dayName(rainReliefIso)} ${hm(rainReliefIso)}`
+    : null;
 
   const tone: "good" | "mod" | "poor" = worst.rank >= 3 ? "poor" : worst.rank === 2 ? "mod" : "good";
 
@@ -157,7 +179,7 @@ export async function pollenHubBlock(lat: number, lon: number, lang: PageLang, c
       ? pollenHubCopy(lang, "sentWorst", { type: worst.label, value: fmtGrains(worst.grains ?? 0), level: worst.riskLabel })
       : pollenHubCopy(lang, "sentWorstNone"),
   ];
-  if (rainReliefIso) parts.push(pollenHubCopy(lang, "sentRain", { t: hm(rainReliefIso) }));
+  if (rainReliefLabel) parts.push(pollenHubCopy(lang, "sentRain", { t: rainReliefLabel }));
   else if (peakRange) parts.push(pollenHubCopy(lang, "sentPeak", { range: peakRange }));
   if (outlook.length > 1) {
     const last = outlook[outlook.length - 1];
@@ -188,20 +210,40 @@ export async function pollenHubBlock(lat: number, lon: number, lang: PageLang, c
       ...(peakRange ? [{ label: pp(lang, "worstTime"), value: peakRange, tone: "poor" as const }] : []),
       {
         label: pp(lang, "rainRelief"),
-        value: rainReliefIso ? pp(lang, "fromTime", { t: hm(rainReliefIso) }) : pp(lang, "rainNone"),
+        value: rainReliefLabel ? pp(lang, "fromTime", { t: rainReliefLabel }) : pp(lang, "rainNone"),
         ...(rainReliefIso ? { tone: "good" as const } : {}),
       },
     ],
     outlookTitle: pollenUi(lang, "outlook"),
     outlook: outlook.map((d) => ({ day: d.day, label: d.label, type: d.type, color: d.color })),
     typesTitle: ps(lang, "pollen.heading"),
-    types: rows.map((r) => ({
-      label: r.label,
-      value: r.riskLabel,
-      note: r.grains != null ? `${fmtGrains(r.grains)}/m³` : undefined,
-      color: r.color,
-      level: Math.min(3, r.rank),
-    })),
+    // Wie auf der Ortsseite: was fliegt, steht vorn, und der Balken laeuft auf der
+    // bandnormalisierten Achse — sonst sagte der Hub dieselben Zahlen in anderer Ordnung.
+    types: [...rows]
+      .sort((a, b) => b.rank - a.rank || (b.grains ?? 0) - (a.grains ?? 0))
+      .map((r) => ({
+        label: r.label,
+        value: r.riskLabel,
+        note: r.grains != null ? `${fmtGrains(r.grains)}/m³` : undefined,
+        color: r.color,
+        level: Math.max(0, Math.min(3, r.rank - 1)),
+        pos: pollenLoad(r.grains),
+      })),
+    activitiesTitle: pp(lang, "ampelSub"),
+    activities: POLLEN_ACTIVITIES.map(({ key, labelKey }) => {
+      const level = pollenActivityLevel(key, worst.rank, rainReliefIso != null);
+      return {
+        key,
+        label: pp(lang, labelKey),
+        level: level === "good" ? pp(lang, "lvlGood") : level === "mod" ? pp(lang, "lvlMod") : pp(lang, "lvlPoor"),
+        color: RANK_COLOR[level === "good" ? 1 : level === "mod" ? 2 : 3],
+        hint: key === "windows" && rainReliefLabel
+          ? pp(lang, "fromTime", { t: rainReliefLabel })
+          : level !== "good" && key !== "laundry"
+            ? lowRange ?? undefined
+            : undefined,
+      };
+    }),
   };
 }
 
