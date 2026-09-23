@@ -48,11 +48,31 @@ export interface StripRef {
   color: string;
 }
 
+/** Ein Zeitfenster unter der Reihe — die Stunden, die ein Satz darueber schon nennt
+ *  ("Hoechste Belastung: 09:00–13:00"), als Band auf der Achse. Es liegt UNTER den Balken und
+ *  nicht dahinter: hinter ihnen waere es unsichtbar (die Balken lassen 3 px Luft), und ueber
+ *  ihnen verdeckte es die Werte. So bindet es den Satz an die Stelle, die er meint. */
+export interface StripSpan {
+  /** Balkenindex, beide einschliesslich. */
+  from: number;
+  to: number;
+  color: string;
+  /** Vorgelesen statt gezeichnet — das Band selbst ist Dekoration. */
+  label: string;
+}
+
+/** Ein einzelner Zeitpunkt auf derselben Achse (z. B. die Stunde, ab der Regen auswaescht). */
+export interface StripMark {
+  index: number;
+  color: string;
+  label: string;
+}
+
 /** `bare`: the strip is the whole card and the card already shows `heading` as its h2 — no
  *  top margin and no second, smaller copy of the same words (the label stays the aria-label).
  *  `refs`: Schwellenlinien (siehe StripRef). `markFirst`: der erste Balken ist die AKTUELLE
  *  Stunde — ein feiner Ring hebt ihn heraus, ohne ein weiteres Wort zu brauchen. */
-export function HourlyBarStrip({ heading, bars, bare = false, refs = [], markFirst = false }: { heading: string; bars: HourBar[]; bare?: boolean; refs?: StripRef[]; markFirst?: boolean }) {
+export function HourlyBarStrip({ heading, bars, bare = false, refs = [], markFirst = false, spans = [], marks = [] }: { heading: string; bars: HourBar[]; bare?: boolean; refs?: StripRef[]; markFirst?: boolean; spans?: StripSpan[]; marks?: StripMark[] }) {
   const [hover, setHover] = useState<number | null>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const barRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -144,6 +164,31 @@ export function HourlyBarStrip({ heading, bars, bare = false, refs = [], markFir
           </div>
         ))}
       </div>
+      {(spans.length > 0 || marks.length > 0) && (
+        <div className="relative mt-1.5 h-1.5" dir="ltr">
+          {spans.filter((sp) => sp.to >= sp.from).map((sp) => (
+            <span
+              key={`${sp.from}-${sp.to}`}
+              className="absolute inset-y-0 rounded-full"
+              style={{ left: `${(sp.from / n) * 100}%`, width: `${((sp.to - sp.from + 1) / n) * 100}%`, background: sp.color }}
+              title={sp.label}
+            />
+          ))}
+          {marks.map((m) => (
+            <span
+              key={m.index}
+              className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-menu"
+              style={{ left: `${((m.index + 0.5) / n) * 100}%`, background: m.color }}
+              title={m.label}
+            />
+          ))}
+        </div>
+      )}
+      {/* Was das Achsenband zeigt, steht auch als Text da — es ist Dekoration einer Aussage,
+          die die Seite ohnehin ausspricht, und darf fuer sich genommen stumm bleiben. */}
+      {(spans.length > 0 || marks.length > 0) && (
+        <p className="sr-only">{[...spans, ...marks].map((x) => x.label).join(". ")}</p>
+      )}
       <div className="mt-1 flex justify-between text-[10px] tnum text-ink-dim" dir="ltr">
         <span>{bars[0].t.slice(11, 16)}</span>
         <span>{bars[Math.floor(n / 2)].t.slice(11, 16)}</span>

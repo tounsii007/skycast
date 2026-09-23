@@ -15,7 +15,7 @@ import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getAirBriefs, type AirBrief } from "@/lib/forecast-server";
 import { getAirExtCached } from "@/lib/seo/air-cached";
 import { AIR_LINK_POOL, POLLEN_CC, oneCountryEach } from "@/lib/air-city-pool";
-import { tint } from "@/lib/colors";
+import { ACCENTS, tint } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
@@ -136,13 +136,45 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
   const peakTypeLabel = insights.peak ? ps(lang, `pollen.type.${insights.peak.topKey}`) : null;
   const lowRange = insights.low ? numRange(hm(insights.low.from), hm(insights.low.to), lang) : null;
 
+  // Dieselben Fenster, die die Saetze darueber nennen, als Baender AUF der Stundenachse: der
+  // Text sagt "09:00–13:00", die Reihe zeigte bisher nicht, welche Balken das sind. Die Indizes
+  // kommen aus derselben Stundenreihe, aus der die Balken entstehen — kein zweites Zeitgeruest.
+  const hourIndex = (iso: string) => hourly.findIndex((h) => h.t === iso);
+  const spanOf = (w: { from: string; to: string } | null, color: string, label: string) => {
+    if (!w) return null;
+    const from = hourIndex(w.from);
+    const to = hourIndex(w.to);
+    return from < 0 || to < 0 ? null : { from, to, color, label };
+  };
+  const stripSpans = [
+    spanOf(insights.peak, RANK_COLOR[3], `${pp(lang, "peakToday")}: ${peakRange ?? ""}`),
+    spanOf(insights.low, RANK_COLOR[1], `${pp(lang, "lowestToday")}: ${lowRange ?? ""}`),
+  ].filter((x) => x != null);
+
   // Rain relief (the pollen × weather combination that sets this page apart): the first upcoming
   // hour with meaningful rain washes pollen out of the air. Best-effort weather fetch — the whole
   // Ampel degrades gracefully to "no rain in sight" when the forecast is unavailable, and we only
   // pay for it on pages that actually have pollen data.
   const fc = hasData ? await getForecastCached(city.lat, city.lon, city.timezone) : null;
   const rainHours: RainHour[] = (fc?.hourly ?? []).map((h) => ({ time: h.time, precipitation: h.precipitation, precipitationProbability: h.precipitationProbability }));
-  const rainReliefIso = hasData && loads[0] ? firstRainRelief(rainHours, loads[0].t) : null;
+  // Begrenzt auf das Fenster, das diese Seite ueberhaupt zeigt (die 24 Stunden der Reihe):
+  // eine Uhrzeit ohne Datum darf nur von dort kommen. Siehe firstRainRelief.
+  const rainReliefIso = hasData && loads[0] ? firstRainRelief(rainHours, loads[0].t, loads[loads.length - 1]?.t) : null;
+  // Die Stunde, ab der Regen auswaescht — als Punkt auf derselben Achse. Der Satz dazu steht in
+  // der Ampel; hier sieht man, ob die Entlastung vor oder nach der Spitze kommt.
+  // Nicht auf Gleichheit suchen: Wetter- und Luftabfrage liefern ihre Stunden unabhaengig
+  // voneinander (andere Quelle, eigene Zeitzonenaufloesung), ein Zeichenvergleich verfehlt den
+  // Treffer schon bei einem Sekundenanhang. Gesucht ist die erste Stunde der Reihe, die NICHT
+  // mehr vor der Regenstunde liegt — liegt sie hinter dem Fenster, gibt es keinen Punkt.
+  const rainMarkIndex = rainReliefIso ? hourly.findIndex((h) => h.t.slice(0, 16) >= rainReliefIso.slice(0, 16)) : -1;
+  // Liegt die Stunde nicht mehr heute, traegt sie ihren Wochentag — "ab 10:00" allein laesst
+  // offen, ob das heute frueh war oder morgen frueh ist. Der Wochentag kommt aus Intl, also
+  // ohne ein einziges neues uebersetztes Wort.
+  const rainReliefLabel = rainReliefIso
+    ? rainReliefIso.slice(0, 10) === (hourly[0]?.t.slice(0, 10) ?? "")
+      ? hm(rainReliefIso)
+      : `${weekday(rainReliefIso.slice(0, 10))} ${hm(rainReliefIso)}`
+    : null;
 
   // "Pollen by city" crawlable link lists: this country's major cities + a worldwide set,
   // each with its peak pollen load. One batched call (getAirBriefs); dead upstream → plain links.
@@ -180,7 +212,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
   const ampelItems: AmpelItem[] = [
     { label: pp(lang, "bestOutdoor"), value: lowRange ?? (insights.allLow ? pp(lang, "allDayLow") : "—"), tone: "good" },
     ...(peakRange ? [{ label: pp(lang, "worstTime"), value: peakRange, tone: "poor" as const }] : []),
-    { label: pp(lang, "rainRelief"), value: rainReliefIso ? pp(lang, "fromTime", { t: hm(rainReliefIso) }) : pp(lang, "rainNone"), tone: rainReliefIso ? ("good" as const) : undefined },
+    { label: pp(lang, "rainRelief"), value: rainReliefLabel ? pp(lang, "fromTime", { t: rainReliefLabel }) : pp(lang, "rainNone"), tone: rainReliefIso ? ("good" as const) : undefined },
   ];
   // Laundry is worst-of pollen (grains stick to fabric) and rain (won't dry / gets wet); the rest
   // track the day verdict. Icons are language-neutral.
@@ -224,7 +256,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
         }
         // Best time of day — only when there is a real best-vs-worst contrast; add the rain clause.
         if (peakRange && lowRange) {
-          const rain = rainReliefIso ? pp(lang, "a6rain", { t: hm(rainReliefIso) }) : "";
+          const rain = rainReliefLabel ? pp(lang, "a6rain", { t: rainReliefLabel }) : "";
           list.push({ q: pp(lang, "q6", { city: cityName }), a: pp(lang, "a6", { city: cityName, best: lowRange, worst: peakRange }) + rain });
         }
         return list;
@@ -402,7 +434,14 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
               )}
             </div>
           )}
-          <HourlyBarStrip heading={aqiUi(lang, "next24h")} bars={hourlyBars} bare />
+          <HourlyBarStrip
+            heading={aqiUi(lang, "next24h")}
+            bars={hourlyBars}
+            bare
+            markFirst
+            spans={stripSpans}
+            marks={rainMarkIndex >= 0 ? [{ index: rainMarkIndex, color: ACCENTS.info, label: `${pp(lang, "rainRelief")}: ${pp(lang, "fromTime", { t: rainReliefLabel as string })}` }] : []}
+          />
         </section>
       )}
 

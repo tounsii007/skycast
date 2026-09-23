@@ -106,10 +106,17 @@ export interface RainHour {
 
 /** The first upcoming hour (at/after `fromIso`) where meaningful rain is expected — the point at
  *  which pollen is likely washed out of the air. Returns its ISO hour, or null if none in range.
- *  "Meaningful" = ≥0.3 mm or ≥60% probability, so a 5% drizzle chance is not sold as relief. */
-export function firstRainRelief(hours: RainHour[], fromIso: string): string | null {
+ *  "Meaningful" = ≥0.3 mm or ≥60% probability, so a 5% drizzle chance is not sold as relief.
+ *
+ *  `untilIso` begrenzt die Suche (einschliesslich). OHNE Grenze durchsuchte sie den GANZEN
+ *  Wetterlauf: in Bukarest stand am 23.09.2026 „Regenentlastung ab 10:00" auf der Seite — der
+ *  Treffer lag am 1. Oktober, acht Tage spaeter. Eine Uhrzeit ohne Datum darf nur aus einem
+ *  Fenster kommen, in dem sie eindeutig ist; jenseits davon ist die ehrliche Antwort „nicht in
+ *  Sicht". */
+export function firstRainRelief(hours: RainHour[], fromIso: string, untilIso?: string): string | null {
   for (const h of hours) {
     if (h.time < fromIso) continue;
+    if (untilIso && h.time > untilIso) return null;
     if ((h.precipitation ?? 0) >= 0.3 || (h.precipitationProbability ?? 0) >= 60) return h.time;
   }
   return null;

@@ -82,3 +82,23 @@ describe("firstRainRelief", () => {
     expect(firstRainRelief(hours, "2026-08-08T20:00")).toBeNull();
   });
 });
+
+describe("firstRainRelief — Horizont", () => {
+  const hours = [
+    { time: "2026-08-08T12:00", precipitation: 0, precipitationProbability: 5 },
+    { time: "2026-08-09T09:00", precipitation: 1.0, precipitationProbability: 80 },
+  ];
+
+  it("meldet nichts, wenn die Entlastung hinter dem Fenster liegt", () => {
+    // Genau der Bukarester Fall: der Treffer lag acht Tage spaeter, die Seite zeigte "ab 10:00".
+    expect(firstRainRelief(hours, "2026-08-08T12:00", "2026-08-08T23:00")).toBeNull();
+  });
+
+  it("meldet sie, wenn sie im Fenster liegt", () => {
+    expect(firstRainRelief(hours, "2026-08-08T12:00", "2026-08-09T12:00")).toBe("2026-08-09T09:00");
+  });
+
+  it("ohne Grenze bleibt das Verhalten unveraendert", () => {
+    expect(firstRainRelief(hours, "2026-08-08T12:00")).toBe("2026-08-09T09:00");
+  });
+});

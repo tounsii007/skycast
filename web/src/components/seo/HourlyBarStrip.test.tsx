@@ -94,3 +94,33 @@ describe("HourlyBarStrip — Schwellenlinien und Jetzt-Marker", () => {
     expect(plain).not.toContain("bottom:");
   });
 });
+
+describe("HourlyBarStrip — Zeitfenster und Zeitpunkte auf der Achse", () => {
+  const html = renderToStaticMarkup(
+    <HourlyBarStrip
+      heading="Pollen"
+      bars={bars}
+      spans={[{ from: 2, to: 5, color: "#f00", label: "Höchste Belastung: 13:00–16:00" }]}
+      marks={[{ index: 8, color: "#0af", label: "Regenentlastung: ab 19:00" }]}
+    />,
+  );
+
+  it("legt das Band ueber genau die Stunden, die es meint", () => {
+    // 24 Balken: Start bei 2/24, Breite 4/24.
+    expect(html).toContain("left:8.333333333333332%");
+    expect(html).toContain("width:16.666666666666664%");
+  });
+
+  it("setzt den Zeitpunkt in die Mitte seiner Stunde", () => {
+    expect(html).toContain("left:35.41666666666667%");
+  });
+
+  it("spricht beides aus, statt es nur zu zeichnen", () => {
+    expect(html).toContain("Höchste Belastung: 13:00–16:00. Regenentlastung: ab 19:00");
+  });
+
+  it("zeichnet die Achsenzeile gar nicht, wenn es nichts zu zeigen gibt", () => {
+    const plain = renderToStaticMarkup(<HourlyBarStrip heading="Pollen" bars={bars} />);
+    expect(plain).not.toContain("sr-only");
+  });
+});
