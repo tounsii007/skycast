@@ -50,6 +50,8 @@ const UV_SCALE_BANDS = [
   { key: "extreme" as const, width: (1 / 12) * 100 },
 ];
 const UV_TICKS = [0, 3, 6, 8, 11];
+// Dieselben Schwellen als waagerechte Marken im Wochenbild (die 0 braucht dort keine Linie).
+const OUTLOOK_TICKS = [3, 6, 8, 11];
 
 const UV_COLOR: Record<UvBand, string> = {
   low: ACCENTS.good,
@@ -120,6 +122,9 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
   const headlineBand = uvBandColorKey(headlineUv);
   const headColor = headlineBand ? UV_COLOR[headlineBand] : bandColor;
   const days = data.days.slice(0, 7);
+  // EINMAL je Render statt in jeder Spalte neu — und gross genug, dass auch der Klarhimmel-Deckel
+  // der Woche noch in die Saeule passt.
+  const outlookScale = Math.max(6, ...days.map((x) => Math.max(x.uvMax ?? 0, x.uvClearMax ?? 0)));
 
   const summary = p("summary", {
     uv: n(cur.uv, 1),
@@ -500,12 +505,33 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
               {days.map((day: UvDay) => {
                 const uv = day.uvMax ?? 0;
                 const col = day.band ? UV_COLOR[day.band] : ACCENTS.info;
-                const maxScale = Math.max(6, ...days.map((x) => x.uvMax ?? 0));
+                const clearTop = day.uvClearMax != null && day.uvClearMax > uv * 1.02 ? Math.min(100, (day.uvClearMax / outlookScale) * 100) : null;
                 return (
                   <div key={day.date} className="flex flex-1 flex-col items-center gap-1.5">
                     <span className="tnum text-[11px] font-semibold" style={{ color: col }}>{n(day.uvMax, day.uvMax != null && day.uvMax < 10 ? 1 : 0)}</span>
-                    <div className="flex h-24 w-full items-end justify-center">
-                      <div className="w-full max-w-[2.25rem] rounded-t-md" style={{ height: `${Math.max(4, (uv / maxScale) * 100)}%`, background: `linear-gradient(to top, ${col}, ${tint(col, 55)})` }} />
+                    <div className="relative flex h-24 w-full items-end justify-center">
+                      {/* Die WHO-Schwellen quer durch die Woche: ohne sie sind sieben aehnlich
+                          hohe Balken nur relativ zueinander hoch, ohne Bezug zu der Grenze, um
+                          die es geht. Je Spalte gezeichnet, damit sie an der Saeule kleben —
+                          ueber die Luecken hinweg liest sich daraus eine Linie. */}
+                      {OUTLOOK_TICKS.filter((t) => t / outlookScale < 0.95).map((t) => (
+                        <span
+                          key={t}
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 h-px"
+                          style={{ bottom: `${(t / outlookScale) * 100}%`, background: "var(--color-ink)", opacity: 0.18 }}
+                        />
+                      ))}
+                      {/* Der Klarhimmel-Deckel: was ohne Wolken droht. Nur, wo er ueber dem
+                          erwarteten Wert liegt — sonst zeichnet er eine Linie auf den Balken. */}
+                      {clearTop != null && (
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute h-0.5 w-full max-w-[2.25rem] rounded-full"
+                          style={{ bottom: `${clearTop}%`, background: ACCENTS.mod, opacity: 0.85 }}
+                        />
+                      )}
+                      <div className="w-full max-w-[2.25rem] rounded-t-md" style={{ height: `${Math.max(4, (uv / outlookScale) * 100)}%`, background: `linear-gradient(to top, ${col}, ${tint(col, 55)})` }} />
                     </div>
                     <span className="text-[10px] font-medium capitalize text-ink-soft">{dayColumnLabel(day.date, bcp)}</span>
                   </div>
