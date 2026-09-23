@@ -9,6 +9,26 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.34.2 — 2026-09-23
+
+- Fixed: **ui:** Breite Iteration 5 - Spalten nach Spaltenbreite, und ein Waechter dafuer (a6ee75b)
+
+## v1.34.1 — 2026-09-23
+
+- Fixed: **ui:** Breite Iteration 4 - die letzten gedeckelten Bloecke, und die FAQ-Antworten (15f549b)
+
+## v1.34.0 — 2026-09-23
+
+- Added: **ui:** Breite Iteration 2+3 - Unterzeile voll, Fliesstext zweispaltig (8d3b3cb)
+
+## v1.33.99 — 2026-09-23
+
+- Fixed: **ui:** Breite Iteration 1 - Saisonkalender und Grenzwerttabelle nutzen die Karte (39076ae)
+
+## v1.33.98 — 2026-09-23
+
+- Docs: **changelog:** Changelog neu erzeugt (7af3d16)
+
 ## v1.33.97 — 2026-09-23
 
 - Fixed: **uv:** die Bandleiter folgt der Skala, nicht der Schreibrichtung (d8dc10d)
