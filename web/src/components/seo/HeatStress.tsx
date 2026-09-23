@@ -28,9 +28,12 @@ import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
-import { heatUi } from "@/lib/seo/seo-page-labels";
+import { heatUi, aqiUi } from "@/lib/seo/seo-page-labels";
+import { pp } from "@/lib/seo/pollen-product-locales";
+import { heatVerdict } from "@/lib/seo/heat-guidance";
+import type { AirVerdict } from "@/lib/seo/air-guidance";
 import { heatPeakRelief } from "@/lib/seo/heat-relief";
-import { TrendingUp, TrendingDown } from "lucide-react";
+import { TrendingUp, TrendingDown, HeartPulse, Footprints, Sun } from "lucide-react";
 import { formatHours } from "@/lib/seo/tz-offset";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { localizedCondition } from "@/lib/weather-codes";
@@ -42,6 +45,17 @@ import { dayColumnLabel } from "@/lib/day-column";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { wideRange } from "@/lib/i18n-punctuation";
+
+// Die drei Fragen der "Was das heisst"-Reihe, in der Reihenfolge, in der sie kippen. Die
+// Beschriftungen kommen aus den Tabellen, die die Luftqualitaets- und die Pollenseite schon in
+// allen 34 Sprachen fuellen — dieselbe Frage verdient dieselben Woerter, und kein neues Label.
+const HEAT_GUIDANCE_ROWS = [
+  { topic: "sensitive" as const, label: (l: PageLang) => aqiUi(l, "groupSensitive"), Icon: HeartPulse },
+  { topic: "sport" as const, label: (l: PageLang) => aqiUi(l, "groupSport"), Icon: Footprints },
+  { topic: "outdoor" as const, label: (l: PageLang) => pp(l, "doOutdoor"), Icon: Sun },
+];
+const HEAT_VERDICT_COLOR: Record<AirVerdict, string> = { ok: ACCENTS.good, limit: ACCENTS.warn, avoid: ACCENTS.bad };
+const HEAT_VERDICT_KEY: Record<AirVerdict, "verdictOk" | "verdictLimit" | "verdictAvoid"> = { ok: "verdictOk", limit: "verdictLimit", avoid: "verdictAvoid" };
 
 /** Level → accent (good → extreme), mirroring the status ramp in colors.ts. */
 const LEVEL_ACCENT: Record<HeatStressLevel, string> = {
@@ -334,6 +348,28 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
           <span className="font-semibold" style={{ color: accent }}>{levelName(level)}.</span>{" "}
           {p(`advice.${level}`)}
         </p>
+
+        {/* "Was das heisst": die drei Fragen hinter dem Satz, einzeln beantwortet und einzeln
+            abgestuft (lib/seo/heat-guidance). Dieselben Kacheln wie auf der Luftqualitaetsseite —
+            und bewusst dieselben Woerter, die dort schon in 34 Sprachen stehen. */}
+        <h3 className="mb-2 mt-4 text-[11px] font-medium text-ink-dim">{aqiUi(lang, "guidance")}</h3>
+        <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          {HEAT_GUIDANCE_ROWS.map(({ topic, label, Icon }) => {
+            const v = heatVerdict(topic, level);
+            const c = HEAT_VERDICT_COLOR[v];
+            return (
+              <li key={topic} className="metric-tile flex items-center gap-3 px-3.5 py-3">
+                <span className="grid size-8 shrink-0 place-items-center rounded-xl" style={{ background: tint(c, 13) }}>
+                  <Icon className="size-4" style={{ color: c }} aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block truncate text-[11px] font-medium text-ink-dim">{label(lang)}</span>
+                  <span className="block text-sm font-semibold" style={{ color: c }}>{aqiUi(lang, HEAT_VERDICT_KEY[v])}</span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       {/* ── Hourly heat-stress timeline (the hero) ──────────────────────────── */}
