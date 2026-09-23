@@ -229,7 +229,7 @@ function AirBody({ block }: { block: HubAirBlock }) {
         >
           <TrendIcon className={`size-3.5 shrink-0 ${trendRead.color ? "" : "text-ink-dim"}`} aria-hidden="true" />
           <span className={trendRead.color ? "" : "text-ink-dim"}>{trendRead.label}</span>
-          {trendRead.delta && <span className="tnum font-medium opacity-80">{trendRead.delta}</span>}
+          {trendRead.delta && <span className="tnum font-medium opacity-80" dir="ltr">{trendRead.delta}</span>}
         </span>
         {trendRead.peak && (
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1 text-xs text-ink-soft">

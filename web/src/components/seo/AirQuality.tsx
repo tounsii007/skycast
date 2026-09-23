@@ -168,6 +168,8 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
   const dominant = pollutants.reduce((a, b) => (pollutantLoad(b.p, b.value) > pollutantLoad(a.p, a.value) ? b : a));
   // Anzeigereihenfolge: der treibende Schadstoff zuerst, dann absteigend nach Last.
   const ranked = [...pollutants].sort((a, b) => pollutantLoad(b.p, b.value) - pollutantLoad(a.p, a.value));
+  const dominantLevel = pollutantLevel(dominant.p, dominant.value);
+  const dominantColor = AQ_COLORS[dominantLevel];
 
   // "Air quality by city" crawlable link lists: this country's major cities + a worldwide set
   // (metros + holiday destinations), each with its live US AQI badge. One batched air-quality
@@ -285,7 +287,9 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
               >
                 <TrendIcon className="size-3.5 shrink-0" aria-hidden="true" />
                 {aqiUi(lang, trend24.dir === "up" ? "worsening" : "improving")}
-                <span className="tnum font-medium opacity-80">
+                {/* dir=ltr: im arabischen Satzlauf rutschte das Vorzeichen hinter die Zahl
+                    ("50+"). Ein Vorzeichen gehoert vor seine Zahl, in jeder Schreibrichtung. */}
+                <span className="tnum font-medium opacity-80" dir="ltr">
                   {trend24.delta > 0 ? "+" : "−"}{fmtNum(Math.abs(trend24.delta), bcp)}
                 </span>
               </span>
@@ -397,7 +401,22 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
           </div>
         )}
 
-        <div className="mb-2 mt-5 text-[11px] font-medium text-ink-dim">{aqiUi(lang, "pollutants")}</div>
+        {/* Die Ueberschrift der Kachelwand nennt gleich, was die Luft treibt — seit die Kacheln
+            nach Belastung stehen, ist das die Kachel daneben, und ein eigener Kasten UNTER der
+            Wand wiederholte sie nur. Als Zeile darueber liest sie sich als Einleitung der
+            Rangfolge statt als Nachklapp. */}
+        <div className="relative mb-2 mt-5 flex flex-wrap items-center justify-between gap-2">
+          <span className="text-[11px] font-medium text-ink-dim">{aqiUi(lang, "pollutants")}</span>
+          <span
+            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px]"
+            style={{ background: tint(dominantColor, 13) }}
+          >
+            <span className="size-2 shrink-0 rounded-full" style={{ background: dominantColor }} aria-hidden="true" />
+            <span className="font-semibold" style={{ color: dominantColor }}>{dominant.label}</span>
+            <span className="text-ink-dim">{aqLevelLabel(lang, dominantLevel)}</span>
+            <span className="tnum text-ink-dim">{fmtNum(round(dominant.value), bcp)} µg/m³</span>
+          </span>
+        </div>
         {/* Die Kacheln stehen nach BELASTUNG, nicht nach Alphabet oder Messreihe: was die Luft
             heute bestimmt, steht vorn. Und sie sind verschieden laut — eine gute Kachel bekommt
             keinen Farbschleier, eine sehr hohe bekommt Rand und Leuchten. Eine Wand, in der
@@ -433,15 +452,6 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
             );
           })}
         </dl>
-        {/* Prominent "what's driving the air quality" callout — the dominant pollutant. */}
-        <div className="mt-4 flex items-center gap-2.5 rounded-2xl px-3 py-2.5" style={{ background: `${AQ_COLORS[pollutantLevel(dominant.p, dominant.value)]}14` }}>
-          <span className="size-2.5 shrink-0 rounded-full" style={{ background: AQ_COLORS[pollutantLevel(dominant.p, dominant.value)] }} aria-hidden="true" />
-          <span className="min-w-0 text-xs text-ink-soft">
-            <span className="font-semibold text-ink">{dominant.label}</span>
-            {" · "}{aqLevelLabel(lang, pollutantLevel(dominant.p, dominant.value))}
-            {" · "}<span className="tnum">{fmtNum(round(dominant.value), bcp)} µg/m³</span>
-          </span>
-        </div>
       </section>
 
       <section className="rounded-3xl glass p-5">
