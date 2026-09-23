@@ -58,8 +58,32 @@ public class PlaceRepository {
      * belonged to a hamlet. This threshold keeps that strength where it is justified: with it,
      * the same measurement gives 48 — no regression against the old behaviour — while the
      * 10,092 exonym slugs still get fixed.
+     *
+     * 23.09.2026 — VON 100.000 AUF 20.000 GESENKT. Die Schwelle war richtig gedacht, aber zu hoch
+     * angesetzt: zwischen 20.000 und 100.000 Einwohnern liegen 252 Orte, deren eigener Slug von
+     * einem Alias auf eine ANDERE Stadt uebernommen wurde. Eine Zufallsstichprobe von 16 aus
+     * diesem Band war ausnahmslos falsch — es sind durchweg eigenstaendige Staedte, nicht
+     * Schreibvarianten:
+     *
+     *   /weather/united-states/milwaukie  Milwaukie, Oregon (20.830)  lieferte Milwaukee, Wisconsin
+     *   /weather/india/bopal              Bopal (37.635)              lieferte Bhopal
+     *   /weather/united-states/san-luis   San Luis (31.520)           lieferte St. Louis
+     *   /weather/japan/hida               Hida (22.538)               lieferte Hita
+     *   /weather/canada/cartierville      Cartierville (34.667)       lieferte Ahuntsic-Cartierville
+     *
+     * WARUM NICHT TIEFER. Unter 20.000 stehen die Aliase, fuer die diese Tabelle gebaut wurde:
+     * `guanzhou` (6.978) → Guangzhou, `nagapur` (11.790) → Nagpur, `baroda` (18.437) → Vadodara
+     * sind Umschriften und historische Namen, keine Verdraengung. Und ganz unten, unter 1.000,
+     * liegen die Faelle aus dem Absatz oben — `moskva` (17 Einwohner) gegen Moskau, `perlin` (414)
+     * gegen Berlin, `roma` (87) gegen Rom. Der Abstand zu 20.000 ist dort ein Faktor von ueber 20.
+     *
+     * DIE EICHKENNZAHL BLEIBT UNVERAENDERT. Dieselbe Messung wie oben, gegen die Produktionsdaten
+     * simuliert: von 3.032 Orten ueber 200.000 Einwohnern loesen sich 27 nicht auf sich selbst auf
+     * — bei 100.000, bei 20.000 UND bei 5.000 exakt dieselben 27. Das Absenken kann diese Zahl
+     * nicht verschlechtern, denn prio 1 fuegt nur Treffer des eigenen Slugs hinzu, und eine grosse
+     * Stadt besitzt ihren Slug ohnehin.
      */
-    private static final int SLUG_TRUMPS_ALIAS_POP = 100_000;
+    private static final int SLUG_TRUMPS_ALIAS_POP = 20_000;
 
     private static final String COLS =
             "name, country_code, latitude, longitude, population, region_slug, slug, is_shadowed,"
