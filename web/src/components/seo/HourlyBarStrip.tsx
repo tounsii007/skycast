@@ -37,9 +37,22 @@ export function tooltipAnchor(index: number, count: number): { side: "left" | "r
   return { side: "center", pct: centre };
 }
 
+/** Eine waagerechte Schwellenlinie im Balkenfeld — die Hoehe, ab der ein Wert ein anderes Band
+ *  betritt. Ohne sie ist eine Balkenwand nur eine Silhouette: hoch und niedrig relativ
+ *  zueinander, aber ohne Bezug zu der Grenze, um die es geht. */
+export interface StripRef {
+  /** Hoehe im Feld, 0–100, in derselben Skala wie `HourBar.pct`. */
+  pct: number;
+  /** Kurze Beschriftung am Rand, z. B. "100". */
+  label: string;
+  color: string;
+}
+
 /** `bare`: the strip is the whole card and the card already shows `heading` as its h2 — no
- *  top margin and no second, smaller copy of the same words (the label stays the aria-label). */
-export function HourlyBarStrip({ heading, bars, bare = false }: { heading: string; bars: HourBar[]; bare?: boolean }) {
+ *  top margin and no second, smaller copy of the same words (the label stays the aria-label).
+ *  `refs`: Schwellenlinien (siehe StripRef). `markFirst`: der erste Balken ist die AKTUELLE
+ *  Stunde — ein feiner Ring hebt ihn heraus, ohne ein weiteres Wort zu brauchen. */
+export function HourlyBarStrip({ heading, bars, bare = false, refs = [], markFirst = false }: { heading: string; bars: HourBar[]; bare?: boolean; refs?: StripRef[]; markFirst?: boolean }) {
   const [hover, setHover] = useState<number | null>(null);
   const stripRef = useRef<HTMLDivElement>(null);
   const barRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -68,7 +81,7 @@ export function HourlyBarStrip({ heading, bars, bare = false }: { heading: strin
         {hover != null && tip && (
           <div
             data-tooltip-side={tip.side}
-            className={`pointer-events-none absolute -top-1 z-10 -translate-y-full whitespace-nowrap rounded-lg border border-border-strong bg-menu px-2 py-1 text-[10px] font-semibold tnum shadow-xl shadow-black/40 backdrop-blur-md ${tip.side === "center" ? "-translate-x-1/2" : ""}`}
+            className={`pointer-events-none absolute -top-1 z-20 -translate-y-full whitespace-nowrap rounded-lg border border-border-strong bg-menu px-2 py-1 text-[10px] font-semibold tnum shadow-xl shadow-black/40 backdrop-blur-md ${tip.side === "center" ? "-translate-x-1/2" : ""}`}
             style={{ [tip.side === "right" ? "right" : "left"]: `${tip.pct}%`, color: bars[hover].color }}
           >
             {bars[hover].label}
@@ -78,7 +91,7 @@ export function HourlyBarStrip({ heading, bars, bare = false }: { heading: strin
           ref={stripRef}
           role="group"
           aria-label={heading}
-          className="flex h-16 touch-pan-y items-end gap-[3px]"
+          className="relative flex h-16 touch-pan-y items-end gap-[3px]"
           onPointerDown={(e) => setHover(indexAt(e.clientX))}
           onPointerMove={(e) => {
             // A touch drag moves the selection; a mouse selects by hovering.
@@ -102,12 +115,32 @@ export function HourlyBarStrip({ heading, bars, bare = false }: { heading: strin
               className="flex h-full flex-1 cursor-default items-end rounded-t-sm outline-none focus-visible:ring-2 focus-visible:ring-brand/60"
             >
               <span
-                className="w-full rounded-t-sm transition-opacity duration-150"
+                className={`w-full rounded-t-sm transition-opacity duration-150 ${markFirst && i === 0 ? "ring-1 ring-ink/30 ring-offset-0" : ""}`}
                 style={{ height: `${b.pct}%`, background: b.color, opacity: hover == null || hover === i ? 1 : 0.5 }}
               />
             </button>
           ))}
         </div>
+        {/* Schwellenlinien liegen UEBER den Balken, gestrichelt und halbdurchsichtig: hinter
+            ihnen waren sie unsichtbar, weil die Balken fast das ganze Feld fuellen und nur 3 px
+            Luft zwischen sich lassen. Nur Schwellen, die im Feld auch liegen — ein Strich am
+            Boden oder ueber der Decke ist keine Auskunft. */}
+        {refs.filter((r) => r.pct >= 8 && r.pct <= 96).map((r) => (
+          <div key={r.label} className="pointer-events-none absolute inset-x-0 z-10" style={{ bottom: `${(r.pct / 100) * 4}rem` }}>
+            {/* Die Linie selbst ist NEUTRAL, nicht bandfarben: ueber einer roten Balkenwand war
+                eine orange Linie nicht zu sehen. Die Bedeutung traegt die Zahl am Rand. */}
+            <div
+              className="h-px w-full"
+              style={{ background: "repeating-linear-gradient(to right, var(--color-ink) 0 4px, transparent 4px 9px)", opacity: 0.45 }}
+            />
+            <span
+              className="absolute -top-3 right-0 rounded-sm bg-menu px-1 text-[9px] font-bold tnum"
+              style={{ color: r.color }}
+            >
+              {r.label}
+            </span>
+          </div>
+        ))}
       </div>
       <div className="mt-1 flex justify-between text-[10px] tnum text-ink-dim" dir="ltr">
         <span>{bars[0].t.slice(11, 16)}</span>

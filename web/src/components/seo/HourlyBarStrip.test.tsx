@@ -65,3 +65,32 @@ describe("HourlyBarStrip markup", () => {
     expect(renderToStaticMarkup(<HourlyBarStrip heading="x" bars={bars.slice(0, 1)} />)).toBe("");
   });
 });
+
+describe("HourlyBarStrip — Schwellenlinien und Jetzt-Marker", () => {
+  const withRefs = (pct: number) =>
+    renderToStaticMarkup(
+      <HourlyBarStrip heading="AQI" bars={bars} markFirst refs={[{ pct, label: "100", color: "#f00" }]} />,
+    );
+
+  it("zeichnet eine Schwelle, die im Feld liegt", () => {
+    const html = withRefs(50);
+    expect(html).toContain(">100<");
+    expect(html).toContain("bottom:2rem");
+  });
+
+  it("laesst eine Schwelle unter dem Boden oder ueber der Decke weg", () => {
+    expect(withRefs(2)).not.toContain(">100<");
+    expect(withRefs(140)).not.toContain(">100<");
+  });
+
+  it("hebt die aktuelle Stunde hervor — und nur sie", () => {
+    const html = withRefs(50);
+    expect((html.match(/ring-1 ring-ink\/30/g) || []).length).toBe(1);
+  });
+
+  it("bleibt ohne die neuen Angaben genau wie vorher", () => {
+    const plain = renderToStaticMarkup(<HourlyBarStrip heading="AQI" bars={bars} />);
+    expect(plain).not.toContain("ring-1 ring-ink/30");
+    expect(plain).not.toContain("bottom:");
+  });
+});

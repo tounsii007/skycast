@@ -372,12 +372,28 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
 
         {/* 24-hour US-AQI trend — hourly bars coloured by band, with a hover/focus tooltip that
             reveals each hour's exact reading (improving or worsening through the day). */}
-        <HourlyBarStrip heading={aqiUi(lang, "next24h")} bars={trendBars} />
+        <HourlyBarStrip
+          heading={aqiUi(lang, "next24h")}
+          bars={trendBars}
+          markFirst
+          refs={[
+            { pct: (50 / trendMax) * 100, label: "50", color: ACCENTS.mod },
+            { pct: (100 / trendMax) * 100, label: "100", color: ACCENTS.warn },
+          ]}
+        />
 
         {/* 48-hour European AQI (EAQI) trend — the standard Europeans read, on a longer window. */}
         {euBars.length >= 6 && (
           <div className="mt-4">
-            <HourlyBarStrip heading={`${aqiUi(lang, "euAqi")} · 48 h`} bars={euBars} />
+            <HourlyBarStrip
+              heading={`${aqiUi(lang, "euAqi")} · 48 h`}
+              bars={euBars}
+              markFirst
+              refs={[
+                { pct: (20 / euTrendMax) * 100, label: "20", color: ACCENTS.mod },
+                { pct: (60 / euTrendMax) * 100, label: "60", color: ACCENTS.warn },
+              ]}
+            />
           </div>
         )}
 
