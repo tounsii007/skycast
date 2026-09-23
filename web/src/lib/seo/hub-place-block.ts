@@ -26,9 +26,13 @@ import { pollenHubCopy } from "@/lib/seo/pollen-hub-copy";
 import { airHubCopy } from "@/lib/seo/air-hub-copy";
 import { aqiBand, fmtNum } from "@/lib/units";
 import { pollutantLevel, aqLevelLabel, AQ_COLORS, type Pollutant } from "@/lib/seo/fact-levels";
+import { pollutantLoad } from "@/lib/seo/air-load";
+import { airTrend } from "@/lib/seo/air-trend";
+import { airVerdict, AIR_TOPICS, type AirTopic } from "@/lib/seo/air-guidance";
+import { ACCENTS } from "@/lib/colors";
 import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import type { AirHour } from "@/lib/forecast-server";
-import type { HourBar } from "@/components/seo/HourlyBarStrip";
+import type { HourBar, StripRef } from "@/components/seo/HourlyBarStrip";
 
 const round = (n: number) => Math.round(n);
 const TYPES = ["grass", "birch", "mugwort", "ragweed", "olive", "alder"] as const;
@@ -43,6 +47,9 @@ export interface HubTile {
   color?: string;
   /** 0–3 fuer den Balken unter der Kachel; fehlt bei reinen Zahlenkacheln. */
   level?: number;
+  /** 0–1 auf der bandnormalisierten Achse (lib/seo/air-load) — der Fuellstand des
+   *  Schadstoff-Messbalkens. Nur die Luftkacheln haben ihn; Pollen behalten die Segmente. */
+  pos?: number;
 }
 
 export interface HubPollenBlock {
@@ -73,7 +80,12 @@ export interface HubAirBlock {
   pollutants: HubTile[];
   /** Der 24-Stunden-Verlauf des US-AQI — dieselben Balken wie auf der Ortsseite, hier
    *  serverseitig gerechnet und beschriftet (der Block selbst ist ein Client). */
-  trend: { heading: string; bars: HourBar[] } | null;
+  trend: { heading: string; bars: HourBar[]; refs: StripRef[] } | null;
+  /** Der Tendenzbefund der naechsten Stunden — fertig formuliert, samt Spitzenstunde. */
+  trendRead: { label: string; color: string; delta: string | null; peak: string | null };
+  /** "Was das heisst": je Frage ein Wort, schon eingefaerbt (siehe lib/seo/air-guidance). */
+  guidanceTitle: string;
+  guidance: Array<{ topic: AirTopic; label: string; verdict: string; color: string }>;
 }
 
 /**
@@ -215,7 +227,10 @@ export async function airHubBlock(lat: number, lon: number, lang: PageLang, city
     { label: "CO", value: air.co, p: "co" },
     ...(air.dust > 0 ? [{ label: ps(lang, "aqi.pollutant.dust"), value: air.dust, p: "dust" as Pollutant }] : []),
   ];
-  const dominant = pollutants.reduce((a, b) => (pollutantLevel(b.p, b.value) > pollutantLevel(a.p, a.value) ? b : a));
+  // Dieselbe Rechnung wie auf der Ortsseite: die bandnormalisierte Last entscheidet, welcher
+  // Schadstoff treibt und in welcher Reihenfolge die Kacheln stehen.
+  const dominant = pollutants.reduce((a, b) => (pollutantLoad(b.p, b.value) > pollutantLoad(a.p, a.value) ? b : a));
+  const ranked = [...pollutants].sort((a, b) => pollutantLoad(b.p, b.value) - pollutantLoad(a.p, a.value));
   const peakOf = (sel: (h: AirHour) => number | null): number | null => {
     let m: number | null = null;
     for (const h of ext.hours) { const v = sel(h); if (v != null) m = m == null ? v : Math.max(m, v); }
@@ -271,7 +286,36 @@ export async function airHubBlock(lat: number, lon: number, lang: PageLang, city
       label: `${h.t.slice(11, 16)} · ${ps(lang, "aqi.usAqi")} ${fmtNum(round(v), bcp)}`,
     }];
   });
-  const trend = bars.length >= 2 ? { heading: aqiUi(lang, "next24h"), bars } : null;
+  const trend = bars.length >= 2
+    ? {
+        heading: aqiUi(lang, "next24h"),
+        bars,
+        refs: [
+          { pct: (50 / trendMax) * 100, label: "50", color: ACCENTS.mod },
+          { pct: (100 / trendMax) * 100, label: "100", color: ACCENTS.warn },
+        ] as StripRef[],
+      }
+    : null;
+
+  // ── Tendenz und "Was das heisst" ────────────────────────────────────────────────────────
+  // Beide kommen fertig formuliert und eingefaerbt aus dem Server: der Block im Browser hat
+  // keine Sprachtabelle (siehe Kopf dieser Datei).
+  const tr = airTrend(air.aqi, ext.hours);
+  const trendRead = {
+    label: aqiUi(lang, tr.dir === "up" ? "worsening" : tr.dir === "down" ? "improving" : "steady"),
+    color: tr.dir === "up" ? ACCENTS.warn : tr.dir === "down" ? ACCENTS.good : "",
+    delta: tr.dir === "flat" ? null : `${tr.delta > 0 ? "+" : "−"}${fmtNum(Math.abs(tr.delta), bcp)}`,
+    peak: tr.peakTime && tr.peakValue != null
+      ? `${aqiUi(lang, "peakAt").replace("{time}", tr.peakTime)} ${fmtNum(tr.peakValue, bcp)}`
+      : null,
+  };
+  const VERDICT_LABEL = { ok: "verdictOk", limit: "verdictLimit", avoid: "verdictAvoid" } as const;
+  const VERDICT_TONE = { ok: ACCENTS.good, limit: ACCENTS.warn, avoid: ACCENTS.bad } as const;
+  const TOPIC_LABEL = { sensitive: "groupSensitive", sport: "groupSport", ventilation: "groupVentilation" } as const;
+  const guidance = AIR_TOPICS.map((topic) => {
+    const v = airVerdict(topic, bandIndex(air.aqi));
+    return { topic, label: aqiUi(lang, TOPIC_LABEL[topic]), verdict: aqiUi(lang, VERDICT_LABEL[v]), color: VERDICT_TONE[v] };
+  });
 
   return {
     kind: "air-quality",
@@ -293,8 +337,11 @@ export async function airHubBlock(lat: number, lon: number, lang: PageLang, city
       color: AQ_COLORS[pollutantLevel(dominant.p, dominant.value)],
     },
     trend,
+    trendRead,
+    guidanceTitle: aqiUi(lang, "guidance"),
+    guidance,
     pollutantsTitle: aqiUi(lang, "pollutants"),
-    pollutants: pollutants.map((pl) => {
+    pollutants: ranked.map((pl) => {
       const level = pollutantLevel(pl.p, pl.value);
       const peak = peakOf(PEAK_SEL[pl.p]);
       return {
@@ -303,6 +350,7 @@ export async function airHubBlock(lat: number, lon: number, lang: PageLang, city
         note: peak != null && peak > pl.value * 1.05 ? `▲ ${fmtNum(round(peak), bcp)} · ${aqiUi(lang, "peak")}` : undefined,
         color: AQ_COLORS[level],
         level,
+        pos: pollutantLoad(pl.p, pl.value),
       };
     }),
   };

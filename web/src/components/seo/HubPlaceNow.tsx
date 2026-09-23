@@ -18,13 +18,14 @@
 import { IconTile } from "@/components/ui/IconTile";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { LocateFixed, Loader2 } from "lucide-react";
+import { LocateFixed, Loader2, TrendingUp, TrendingDown, Minus, Clock3, HeartPulse, Footprints, Wind, type LucideIcon } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useGeolocate } from "@/lib/use-geolocate";
 import { myLocationLabel } from "@/lib/my-location-label";
 import { coarsenCoord } from "@/lib/geo-relocalize";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { LevelBar } from "@/components/seo/LevelBar";
+import { PollutantMeter } from "@/components/seo/PollutantMeter";
 import { HourlyBarStrip } from "@/components/seo/HourlyBarStrip";
 import { RANK_COLOR } from "@/lib/seo/pollen-rank";
 import { viewTheme } from "@/lib/seo/view-theme";
@@ -142,7 +143,9 @@ function Tiles({ tiles, cols = "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" }: { 
             <span className="text-sm font-semibold" style={t.color ? { color: t.color } : undefined}>{t.value}</span>
             {t.note && <span className="tnum text-[11px] text-ink-dim">{t.note}</span>}
           </dd>
-          {t.level != null && t.color && <LevelBar level={Math.min(3, t.level) as 0 | 1 | 2 | 3} color={t.color} />}
+          {t.pos != null && t.color && t.level != null
+            ? <PollutantMeter pos={t.pos} color={t.color} level={Math.min(3, t.level) as 0 | 1 | 2 | 3} />
+            : t.level != null && t.color && <LevelBar level={Math.min(3, t.level) as 0 | 1 | 2 | 3} color={t.color} />}
         </div>
       ))}
     </dl>
@@ -195,6 +198,10 @@ function PollenBody({ block }: { block: HubPollenBlock }) {
 }
 
 function AirBody({ block }: { block: HubAirBlock }) {
+  const { trendRead } = block;
+  // Dieselbe Zuordnung wie auf der Ortsseite; das Symbol haengt an der Frage, nicht am Urteil.
+  const TOPIC_ICON: Record<string, LucideIcon> = { sensitive: HeartPulse, sport: Footprints, ventilation: Wind };
+  const TrendIcon = trendRead.color === "" ? Minus : trendRead.delta?.startsWith("+") ? TrendingUp : TrendingDown;
   return (
     <>
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -213,10 +220,52 @@ function AirBody({ block }: { block: HubAirBlock }) {
         </span>
       </div>
 
+      {/* Tendenz und Spitzenstunde — derselbe Befund wie auf der Ortsseite, fertig formuliert
+          aus der Route. Ein Momentanwert sagt nicht, ob man jetzt lueften soll. */}
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <span
+          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"
+          style={trendRead.color ? { background: tint(trendRead.color, 14), color: trendRead.color } : undefined}
+        >
+          <TrendIcon className={`size-3.5 shrink-0 ${trendRead.color ? "" : "text-ink-dim"}`} aria-hidden="true" />
+          <span className={trendRead.color ? "" : "text-ink-dim"}>{trendRead.label}</span>
+          {trendRead.delta && <span className="tnum font-medium opacity-80">{trendRead.delta}</span>}
+        </span>
+        {trendRead.peak && (
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1 text-xs text-ink-soft">
+            <Clock3 className="size-3.5 shrink-0 text-ink-dim" aria-hidden="true" />
+            <span className="tnum">{trendRead.peak}</span>
+          </span>
+        )}
+      </div>
+
       {/* Der 24-Stunden-Verlauf, dieselbe Leiste wie auf der Ortsseite: der Momentanwert
           allein sagt nicht, ob die Luft sich gerade bessert oder ob die Spitze noch kommt.
-          Balken und Beschriftungen kommen fertig aus der Route. */}
-      {block.trend && <div className="mt-4"><HourlyBarStrip heading={block.trend.heading} bars={block.trend.bars} /></div>}
+          Balken, Schwellenlinien und Beschriftungen kommen fertig aus der Route. */}
+      {block.trend && (
+        <div className="mt-4">
+          <HourlyBarStrip heading={block.trend.heading} bars={block.trend.bars} refs={block.trend.refs} markFirst />
+        </div>
+      )}
+
+      {/* "Was das heisst" — drei Fragen, drei Woerter. */}
+      <h3 className="mt-4 text-[11px] font-medium text-ink-dim">{block.guidanceTitle}</h3>
+      <ul className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
+        {block.guidance.map((g) => {
+          const Icon = TOPIC_ICON[g.topic] ?? HeartPulse;
+          return (
+            <li key={g.topic} className="metric-tile flex items-center gap-3 px-3.5 py-3">
+              <span className="grid size-8 shrink-0 place-items-center rounded-xl" style={{ background: tint(g.color, 13) }}>
+                <Icon className="size-4" style={{ color: g.color }} aria-hidden="true" />
+              </span>
+              <span className="min-w-0">
+                <span className="block truncate text-[11px] font-medium text-ink-dim">{g.label}</span>
+                <span className="block text-sm font-semibold" style={{ color: g.color }}>{g.verdict}</span>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
 
       <h3 className="mt-4 text-[11px] font-medium text-ink-dim">{block.pollutantsTitle}</h3>
       <Tiles tiles={block.pollutants} />
