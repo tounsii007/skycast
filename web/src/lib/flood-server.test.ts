@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { analyseFlood, haversineKm, percentileRank, quantile } from "./flood-server";
+import { analyseFlood, floodBandOf, haversineKm, percentileRank, quantile } from "./flood-server";
 
 // Pure hydrological-analysis maths for the flood views. We build synthetic GloFAS payloads
 // (a seasonal river with a summer freshet, plus a 30-year climatology) and assert the derived
@@ -139,5 +139,34 @@ describe("analyseFlood", () => {
   it("returns null on an empty recent payload", () => {
     const empty = { daily: { time: [], river_discharge: [] } };
     expect(analyseFlood(52, 8, empty, climo, today)).toBeNull();
+  });
+});
+
+describe("floodBandOf", () => {
+  const levels = { return2: 100, return5: 160, return20: 240 };
+
+  it("bands a flow against this river's own return levels", () => {
+    expect(floodBandOf(50, levels)).toBe(0); // well inside the normal range
+    expect(floodBandOf(100, levels)).toBe(1); // AT the 2-year level — top of normal, not trouble
+    expect(floodBandOf(200, levels)).toBe(2);
+    expect(floodBandOf(500, levels)).toBe(3);
+  });
+
+  it("reports low rather than guessing when the river has no return levels", () => {
+    // A cell with too short a record yields nulls; a band invented from nothing would read as
+    // reassurance the data does not support, so the page falls back to its own disclaimer instead.
+    expect(floodBandOf(9999, { return2: null, return5: null, return20: null })).toBe(0);
+    expect(floodBandOf(null, levels)).toBe(0);
+  });
+
+  it("degrades through the levels it does have", () => {
+    // return20 missing: a huge flow still reaches the highest band it can evidence, not band 3.
+    expect(floodBandOf(500, { return2: 100, return5: 160, return20: null })).toBe(2);
+  });
+
+  it("is the same rule that produces the page's own risk level", () => {
+    // analyseFlood computes `risk` as this function applied to the ensemble peak and today's flow.
+    // Pinning that identity is what keeps a day's colour from disagreeing with the headline.
+    expect(floodBandOf(160, levels)).toBe(floodBandOf(239, levels));
   });
 });

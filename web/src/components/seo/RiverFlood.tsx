@@ -18,6 +18,7 @@ import { citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { localizedRiverName } from "@/lib/seo/flood-rivers";
 import { getFloodCached, getWarningsCached, getFloodMembersCached, getFloodDriversCached } from "@/lib/seo/air-cached";
+import { floodBandOf } from "@/lib/flood-server";
 import { hasFloodData } from "@/lib/seo/data-quality";
 import { localizeWarning } from "@/lib/warn-i18n";
 import { iconFor, SEV_RANK, type Severity } from "@/lib/warnings/types";
@@ -126,6 +127,52 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
   const stand =
     dev == null || Math.abs(dev) < 10 ? h("nearNormal") : dev > 0 ? h("aboveNormal", { pct: round(dev) }) : h("belowNormal", { pct: Math.abs(round(dev)) });
   const summary = pv("summary", { risk: riskLabel, context: riskLead });
+
+  // ── Was die vier Diagramme sagen, in Worten ──────────────────────────────────────────
+  // Vier Kurven auf dieser Seite, null sr-only: der Ensemble-Ausblick, das Monatsmuster, die
+  // 90-Tage-Ganglinie. Eine Abflusskurve ist bei einem Hochwasserthema nicht Zierde, sondern
+  // die Antwort — und sie stand ausschliesslich als Flaeche da.
+  const dayFmt = new Intl.DateTimeFormat(bcp, { day: "numeric", month: "short" });
+  const dayLabel = (iso: string) => dayFmt.format(new Date(`${iso}T12:00:00`));
+  const levels = { return2: data.return2, return5: data.return5, return20: data.return20 };
+  // Jeder Prognosetag wird gegen die Wiederkehrwerte DIESER Flusszelle gestuft — mit derselben
+  // Funktion, aus der die Risikostufe der Kopfzeile kommt. Zwei Lesarten derselben Zahlen waeren
+  // eine zu viel. Gelesen wird die obere Ensemble-Grenze: sie traegt den plausiblen Fall, und
+  // genau den stuft die Seite oben auch ein.
+  const fcDays = data.forecast.filter((d) => d.median != null || d.max != null);
+  const outlookText = fcDays.length
+    ? fcDays
+        .filter((_, i) => i % Math.max(1, Math.ceil(fcDays.length / 14)) === 0)
+        .map((d) => {
+          const band = floodBandOf(d.max ?? d.median, levels);
+          const mid = d.median ?? d.discharge;
+          return `${dayLabel(d.date)}: ${mid != null ? dnum(mid, bcp) : "—"} ${data.units}${d.min != null && d.max != null ? ` (${dnum(d.min, bcp)}–${dnum(d.max, bcp)})` : ""} — ${h(`risk.${band}`)}`;
+        })
+        .join(". ")
+    : null;
+  // Das Monatsmuster als Satz — zwoelf Balken, die sonst nur eine Silhouette sind.
+  const seasonText = data.monthlyNormal.some((v) => v != null)
+    ? data.monthlyNormal
+        .map((v, i) => `${monthName(bcp, i)}: ${v != null ? dnum(v, bcp) : "—"}${data.monthlyHigh[i] != null ? ` / ${dnum(data.monthlyHigh[i] as number, bcp)}` : ""} ${data.units}`)
+        .join(", ")
+    : null;
+  // Die 90-Tage-Ganglinie: vorgelesen wird nicht jeder Tag, sondern was man an ihr abliest —
+  // Anfang, Tiefst-, Hoechstwert mit Datum und der heutige Stand.
+  const pastVals = data.past.filter((d) => d.discharge != null) as Array<{ date: string; discharge: number }>;
+  const pastText = pastVals.length >= 2
+    ? (() => {
+        const lo = pastVals.reduce((a, b) => (b.discharge < a.discharge ? b : a));
+        const hi = pastVals.reduce((a, b) => (b.discharge > a.discharge ? b : a));
+        const first = pastVals[0];
+        const last = pastVals[pastVals.length - 1];
+        return [
+          `${dayLabel(first.date)}: ${dnum(first.discharge, bcp)} ${data.units}`,
+          `${h("lowest")} ${dnum(lo.discharge, bcp)} ${data.units} (${dayLabel(lo.date)})`,
+          `${h("highest")} ${dnum(hi.discharge, bcp)} ${data.units} (${dayLabel(hi.date)})`,
+          `${dayLabel(last.date)}: ${dnum(last.discharge, bcp)} ${data.units}`,
+        ].join(". ");
+      })()
+    : null;
 
   // Trend chips.
   const trends: { label: string; v: number | null }[] = [
@@ -255,6 +302,9 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
       ) : (
         <EnsembleChart days={data.forecast} bcp={bcp} unit={data.units} medianLabel={h("median")} rangeLabel={h("range")} />
       )}
+      {/* Der Ausblick als Satz — je Tag Median, Spanne und die Stufe, in der die obere
+          Ensemble-Grenze gegen die Wiederkehrwerte dieses Flusses steht. */}
+      {outlookText && <p className="sr-only">{outlookText}</p>}
     </section>
   );
   const secSeason = (
@@ -270,6 +320,8 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
         meanLabel={h("monthlyMean")}
         highLabel={h("monthlyHigh")}
       />
+      {/* Zwoelf Monatsbalken sind ohne diesen Satz eine Silhouette: Mittel und Hochwasserwert. */}
+      {seasonText && <p className="sr-only">{seasonText}</p>}
       {isFlood && <p className="mt-2 text-[11px] leading-relaxed text-ink-dim">{h("returnNote", { start: data.climoStartYear, end: data.climoEndYear })}</p>}
     </section>
   );
@@ -430,6 +482,10 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
             bcp={bcp}
             label={h("past90")}
           />
+          {/* Die Ganglinie vorgelesen als das, was man an ihr abliest: Anfang, Tiefst- und
+              Hoechstwert mit Datum, und der heutige Stand. Neunzig Einzelwerte waeren keine
+              Auskunft, sondern eine Zahlenkette. */}
+          {pastText && <p className="sr-only">{pastText}</p>}
         </div>
       </section>
 
