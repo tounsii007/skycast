@@ -24,6 +24,7 @@ import { localizeWarning } from "@/lib/warn-i18n";
 import { iconFor, SEV_RANK, type Severity } from "@/lib/warnings/types";
 import { fmtNum } from "@/lib/units";
 import { monthName } from "@/lib/seo/month-name";
+import { numRange } from "@/lib/i18n-punctuation";
 import { ACCENTS, tint } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { HoverTip } from "@/components/ui/chart-tooltip";
@@ -146,7 +147,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
         .map((d) => {
           const band = floodBandOf(d.max ?? d.median, levels);
           const mid = d.median ?? d.discharge;
-          return `${dayLabel(d.date)}: ${mid != null ? dnum(mid, bcp) : "—"} ${data.units}${d.min != null && d.max != null ? ` (${dnum(d.min, bcp)}–${dnum(d.max, bcp)})` : ""} — ${h(`risk.${band}`)}`;
+          return `${dayLabel(d.date)}: ${mid != null ? dnum(mid, bcp) : "—"} ${data.units}${d.min != null && d.max != null ? ` (${numRange(dnum(d.min, bcp), dnum(d.max, bcp), lang)})` : ""} — ${h(`risk.${band}`)}`;
         })
         .join(". ")
     : null;

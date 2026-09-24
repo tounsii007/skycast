@@ -17,7 +17,7 @@ import { AIR_LINK_POOL, spreadPool } from "@/lib/air-city-pool";
 import { cityWeatherPath } from "@/lib/slug";
 import { getSolarCached, getSolarClimoCached } from "@/lib/seo/solar-cached";
 import { hasSolarData } from "@/lib/seo/data-quality";
-import { analyzeSolar, co2AvoidedKg, estimateClimatology, solarDayTier, type SkyClass, type SolarAnalysis, type SolarDayTier } from "@/lib/solar";
+import { analyzeSolar, co2AvoidedKg, estimateClimatology, solarDaySky, type SkyClass, type SolarAnalysis } from "@/lib/solar";
 import { SolarDayCurve, type SolarCurvePoint } from "@/components/seo/SolarDayCurve";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { fmtNum } from "@/lib/units";
@@ -48,16 +48,6 @@ const SKY_COLOR: Record<SkyClass, string> = {
   partly: ACCENTS.warn,
   cloudy: ACCENTS.info,
   overcast: ACCENTS.cold,
-};
-
-// Die vier Guetestufen als Farbrampe. Dieselbe Reihenfolge wie die Statusfarben der uebrigen
-// Ansichten: was traegt, leuchtet; was nicht traegt, tritt zurueck. Eingestuft von solarDayTier(),
-// die Ansicht erfindet keine zweite Regel.
-const TIER_COLOR: Record<SolarDayTier, string> = {
-  excellent: ACCENTS.hot,
-  good: ACCENTS.warn,
-  fair: ACCENTS.mod,
-  poor: ACCENTS.info,
 };
 
 const round = (n: number) => Math.round(n);
@@ -187,19 +177,13 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
   // beantwortet nur das Verhaeltnis zum Klarhimmel-Potenzial desselben Tages — das traegt
   // Breitengrad, Jahreszeit und Tageslaenge schon in sich. solarDayTier() rechnet es; die Farbe
   // und der Satz unten lesen dieselbe Stufe.
-  const dayTiers = a.daily.map((d) => solarDayTier(d.productionKwhPerKwp, d.clearSkyKwhPerKwp));
+  const daySkies = a.daily.map((d) => solarDaySky(d.productionKwhPerKwp, d.clearSkyKwhPerKwp));
   const dayColor = (i: number) => {
-    const t = dayTiers[i];
-    return t ? TIER_COLOR[t] : tint(ACCENTS.hot, 45);
+    const sk = daySkies[i];
+    return sk ? SKY_COLOR[sk] : tint(ACCENTS.hot, 45);
   };
-  // Der beste Tag der Woche — nach ERTRAG, nicht nach Stufe: wer die Waschmaschine plant, will
-  // die Kilowattstunden, und ein "ausgezeichneter" Dezembertag liefert weniger als ein
-  // durchwachsener im Juni. Nur genannt, wenn er nicht der heutige ist; sonst wiederholt der
-  // Chip die Kachel darueber.
-  const bestDayIdx = a.daily.reduce((best, d, i) => (d.productionKwhPerKwp > a.daily[best].productionKwhPerKwp ? i : best), 0);
-  const bestDay = bestDayIdx > 0 ? a.daily[bestDayIdx] : null;
   const outlookText = a.daily
-    .map((d, i) => `${dayName(d.date)}: ${n1(d.productionKwhPerKwp)} kWh/kWp, ${ps(lang, "solar.sunshine")} ${n1(d.sunshineHours)} h${dayTiers[i] ? ` — ${ps(lang, `solar.tier.${dayTiers[i]}`)}` : ""}`)
+    .map((d, i) => `${dayName(d.date)}: ${n1(d.productionKwhPerKwp)} kWh/kWp, ${ps(lang, "solar.sunshine")} ${n1(d.sunshineHours)} h${daySkies[i] ? `. ${ps(lang, `solar.sky.${daySkies[i]}`)}` : ""}`)
     .join(". ");
 
   // Long-run CLIMATOLOGY → typical monthly output + an annual-yield estimate (best-effort ERA5
@@ -439,19 +423,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
       {/* ── 7-day production outlook ─────────────────────────────────────────── */}
       {a.daily.length >= 2 && (
         <section className="rounded-3xl glass p-5">
-          <h2 className="mb-1 text-sm font-semibold text-ink">{ps(lang, "solar.outlookHeading")}</h2>
-          {/* Warum die Balken verschieden gefaerbt sind — ein Satz, sonst ist die Rampe Dekoration. */}
-          <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{ps(lang, "solar.tierNote")}</p>
-          {/* Der beste Tag als Chip: der eine Wert, nach dem man die Waschmaschine plant. */}
-          {bestDay && (
-            <div className="mb-3 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(ACCENTS.hot, 14), color: ACCENTS.hot }}>
-                {ps(lang, "solar.bestDay")}
-                <span className="tnum font-medium capitalize opacity-80">{dayName(bestDay.date)}</span>
-                <span className="tnum font-medium opacity-80">{n1(bestDay.productionKwhPerKwp)} kWh/kWp</span>
-              </span>
-            </div>
-          )}
+          <h2 className="mb-4 text-sm font-semibold text-ink">{ps(lang, "solar.outlookHeading")}</h2>
           <ScrubOverlay
             ariaLabel={ps(lang, "solar.outlookHeading")}
             cols={a.daily.map((d, i) => ({
@@ -462,7 +434,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
                 value: `${n1(d.productionKwhPerKwp)} kWh/kWp`,
                 // Die Stufe steht in der Unterzeile, wo vorher nur die Sonnenstunden standen: die
                 // Farbe des Balkens bekommt damit ihr Wort, statt geraten werden zu muessen.
-                sub: `${ps(lang, "solar.sunshine")}: ${n1(d.sunshineHours)} h${dayTiers[i] ? ` · ${ps(lang, `solar.tier.${dayTiers[i]}`)}` : ""}`,
+                sub: `${ps(lang, "solar.sunshine")}: ${n1(d.sunshineHours)} h${daySkies[i] ? ` · ${ps(lang, `solar.sky.${daySkies[i]}`)}` : ""}`,
                 accent: dayColor(i),
               },
             }))}

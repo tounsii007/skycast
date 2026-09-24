@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { analyzeSolar, bestWindow, co2AvoidedKg, defaultSolarSystem, estimateClimatology, mjToKwh, solarDayTier, type SolarData, type SolarHour, type SolarHourPoint } from "./solar";
+import { analyzeSolar, bestWindow, co2AvoidedKg, defaultSolarSystem, estimateClimatology, mjToKwh, solarDaySky, type SolarData, type SolarHour, type SolarHourPoint } from "./solar";
 
 // Build a synthetic clear-ish day: a bell of GHI/GTI peaking at noon, clear-sky the same
 // shape but a touch higher, so cloud loss is small and positive.
@@ -197,25 +197,33 @@ describe("co2AvoidedKg", () => {
   });
 });
 
-describe("solarDayTier", () => {
-  it("rates by the share of the day's own clear-sky potential", () => {
-    expect(solarDayTier(5.4, 6.0)).toBe("excellent"); // 90 %
-    expect(solarDayTier(4.2, 6.0)).toBe("good"); // 70 %
-    expect(solarDayTier(3.0, 6.0)).toBe("fair"); // 50 %
-    expect(solarDayTier(1.2, 6.0)).toBe("poor"); // 20 %
+describe("solarDaySky", () => {
+  it("classes a day by the share of its own clear-sky potential", () => {
+    expect(solarDaySky(5.4, 6.0)).toBe("clear"); // 90 %
+    expect(solarDaySky(3.9, 6.0)).toBe("partly"); // 65 %
+    expect(solarDaySky(1.8, 6.0)).toBe("cloudy"); // 30 %
+    expect(solarDaySky(0.6, 6.0)).toBe("overcast"); // 10 %
   });
 
-  it("gives the same grade to a good winter day as to a good summer day", () => {
+  it("gives the same word to a good winter day as to a good summer day", () => {
     // The whole point of the ratio: a December day in the north that delivers everything the sun
-    // offered is not a "poor" solar day just because the sun offered little. Rating kWh/kWp on a
+    // offered is not a poor solar day just because the sun offered little. Rating kWh/kWp on a
     // fixed scale would have called the first one poor and the second excellent.
-    expect(solarDayTier(0.55, 0.6)).toBe(solarDayTier(6.4, 7.0));
+    expect(solarDaySky(0.55, 0.6)).toBe(solarDaySky(6.4, 7.0));
+  });
+
+  it("speaks the SAME four words the rest of the page uses for the sky", () => {
+    // Not a parallel grading vocabulary: a day at 90 % of its clear-sky potential WAS a clear
+    // day, so the existing sky labels are not an approximation of the grade, they are the grade.
+    // It also means the outlook needs no new translated copy — solar.sky.* already ships in all
+    // 34 languages, which solar.tier.* would not have.
+    expect(["clear", "partly", "cloudy", "overcast"]).toContain(solarDaySky(5.4, 6.0));
   });
 
   it("returns null where the ratio carries no meaning", () => {
-    // A polar day with 0.05 out of a possible 0.06 kWh/kWp is not an excellent solar day.
-    expect(solarDayTier(0.05, 0.06)).toBeNull();
-    expect(solarDayTier(NaN, 6)).toBeNull();
-    expect(solarDayTier(3, NaN)).toBeNull();
+    // A polar day with 0.05 out of a possible 0.06 kWh/kWp is not a clear solar day.
+    expect(solarDaySky(0.05, 0.06)).toBeNull();
+    expect(solarDaySky(NaN, 6)).toBeNull();
+    expect(solarDaySky(3, NaN)).toBeNull();
   });
 });
