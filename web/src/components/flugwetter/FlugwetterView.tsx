@@ -687,7 +687,7 @@ function AloftRow({ lvl, label, t, tag, index, shearBand }: { lvl: AloftSlot; la
       <div className="min-w-0">
         {/* Die Bodenzeile traegt ein Wort statt einer Druckflaeche — „925" und „Platzhoehe"
             stehen fuer dasselbe Konzept in der Spalte, aber nur eines davon ist eine Zahl. */}
-        <div className={label ? "truncate text-[10px] font-semibold text-ink" : "tnum text-xs font-semibold text-ink"}>{label ?? lvl.hPa}</div>
+        <div className={label ? "hyphens-auto break-words text-[10px] font-semibold leading-tight text-ink" : "tnum text-xs font-semibold text-ink"}>{label ?? lvl.hPa}</div>
         <div className="tnum text-[10px] text-ink-dim">{n0(lvl.altitudeFt, tag)} ft</div>
       </div>
       {/* wind arrow pointing the way the wind blows — rotates smoothly to the
@@ -738,7 +738,10 @@ function PerfTile({ icon: Icon, color, label, value, caption, alert, tip }: { ic
           <span className="grid size-7 shrink-0 place-items-center rounded-xl" style={{ background: `${tint(color, 12)}`, color }}>
             <Icon className="size-4" aria-hidden="true" />
           </span>
-          <span className="truncate text-[11px] font-medium text-ink-dim">{label}</span>
+          {/* Kein truncate: bei 320 px stand dort „Nullgradgrenz…" — der Name der Kachel ist
+              das Einzige, was sagt, was die Zahl darunter bedeutet. Zwei Zeilen sind besser
+              als ein abgeschnittenes Wort; die Kacheln einer Reihe bleiben gleich hoch. */}
+          <span className="hyphens-auto break-words text-[11px] font-medium leading-tight text-ink-dim">{label}</span>
         </div>
         <div className="tnum mt-2 text-2xl font-semibold leading-none text-ink">{value}</div>
         <div className="mt-1 truncate text-[11px] text-ink-dim">{caption}</div>
