@@ -441,7 +441,7 @@ function MonthlyBand({
           ))}
         </div>
         <div
-          className="relative flex flex-1 cursor-crosshair items-end gap-1 outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+          className="relative flex flex-1 cursor-crosshair items-end gap-px outline-none focus-visible:ring-2 focus-visible:ring-white/30 sm:gap-1"
           style={{ height, touchAction: "pan-y" }}
           role="img"
           aria-label={`${t("clim.normals")} · ${t("hist.temperature")}`}
@@ -543,9 +543,19 @@ function MonthlyBand({
       </div>
       <div className="mt-1.5 flex gap-1.5" dir="ltr">
         <div className="w-9 shrink-0" />
-        <div className="flex min-w-0 flex-1 gap-1">
+        <div className="flex min-w-0 flex-1 gap-px sm:gap-1">
           {monthLabels.map((l, m) => (
-            <span key={m} className={cn("flex-1 truncate text-center text-[10px] leading-tight", nowMonth === m ? "font-semibold text-ink" : hover === m ? "text-ink-soft" : "text-ink-dim")}>
+            <span
+              key={m}
+              className={cn(
+                "flex-1 truncate text-center text-[10px] leading-tight",
+                // Nur jeder zweite Monat unter sm: bei 320 px sind je Spalte 13 px da, ein
+                // dreibuchstabiger Name braucht 20 (gemessen 24.09.2026). Der aktuelle Monat
+                // bleibt immer stehen.
+                m % 2 === 1 && m !== nowMonth && "max-sm:invisible",
+                nowMonth === m ? "font-semibold text-ink" : hover === m ? "text-ink-soft" : "text-ink-dim",
+              )}
+            >
               {l}
             </span>
           ))}
