@@ -148,9 +148,10 @@ async function toHtml(el: React.ReactElement): Promise<string> {
 
 /** Die Seitenhuelle der App um die Ansicht: Seitenleiste, Navigationsschiene, `main`-Polsterung.
  *  Ohne sie misst man eine Ansicht auf 1.920 px, die es in der App nie gibt. */
-function shell(inner: string, lang: string, rtl: boolean): string {
+function shell(inner: string, lang: string, rtl: boolean, name: string): string {
   return `<!doctype html><html lang="${lang}" dir="${rtl ? "rtl" : "ltr"}" data-theme="dark"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${name} (${lang}) — hub-audit</title>
 <link rel="stylesheet" href="/hub-audit.css"></head>
 <body class="bg-bg text-ink">
 <div class="mx-auto flex min-h-screen w-full max-w-[1640px]">
@@ -173,7 +174,7 @@ describe("hub-audit: SSR-HTML der Tier-3-Hubs", () => {
         i18nMock.__setLang(lang, localeTag(lang));
         try {
           const el = await c.build(lang);
-          const html = shell(await toHtml(el), lang, lang === "ar" || lang === "he" || lang === "fa");
+          const html = shell(await toHtml(el), lang, lang === "ar" || lang === "he" || lang === "fa", c.name);
           const file = path.join(OUT, `${c.name}.${lang}.html`);
           fs.writeFileSync(file, html);
           written.push(path.basename(file));

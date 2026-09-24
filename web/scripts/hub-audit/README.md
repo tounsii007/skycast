@@ -39,4 +39,17 @@ waagerecht — sie schneidet ab. `documentElement.scrollWidth` bleibt deshalb gl
 sind. Derselbe Befund steht in `e2e/viewport.spec.ts`, und aus demselben Grund misst diese
 Pruefung das **einzelne Element**.
 
-Ausgabe: `.hub-audit/report.json` (nicht versioniert) und ein Bericht auf der Konsole.
+## Barrierefreiheit
+
+`a11y.mjs` laesst axe-core auf jeder Seite laufen, bei 390 px und 1.280 px. Im Browser und
+nicht in jsdom, weil genau die Regeln, die auf diesen Seiten brechen koennen, in jsdom blind
+sind: Kontrast (Glas ueber einem animierten Hintergrund), Zielgroesse, ueberlappende
+Bedienelemente. `src/components/seo/explore-sections.a11y.test.tsx` sagt das selbst und
+verweist auf einen Browser-Lauf — der steht jetzt hier.
+
+Drei Regeln sind abgeschaltet (`region`, `landmark-one-main`, `bypass`): sie verlangen die
+Huelle der ganzen Seite (main-Landmarke, Sprungmarke, Navigation), und die gehoert nicht zur
+Ansicht. Sie gehoeren in einen Lauf gegen die laufende App.
+
+Ausgabe: `.hub-audit/report.json`, `.hub-audit/a11y.json` (beide nicht versioniert) und ein
+Bericht auf der Konsole.
