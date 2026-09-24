@@ -113,7 +113,10 @@ export function HourlyBarStrip({ heading, bars, bare = false, refs = [], markFir
           ref={stripRef}
           role="group"
           aria-label={heading}
-          className="relative flex h-16 touch-pan-y items-end gap-[3px]"
+          // gap-px unter 640 px: auf einem 320-px-Schirm bleiben der Karte rund 240 px, und
+          // 23 Luecken zu 3 px fressen davon 69 — die Balken waren dann 7 px schmal (gemessen
+          // 24.09.2026). Mit 1 px Luecke sind es 9. Ab sm bleibt es beim alten Abstand.
+          className="relative flex h-16 touch-pan-y items-end gap-px sm:gap-[3px]"
           onPointerDown={(e) => setHover(indexAt(e.clientX))}
           onPointerMove={(e) => {
             // A touch drag moves the selection; a mouse selects by hovering.
