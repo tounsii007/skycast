@@ -258,12 +258,19 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
           </div>
           <div className="metric-tile px-3.5 py-3">
             <div className="text-[11px] font-medium text-ink-dim">{p("wind")}</div>
-            <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.windKmh)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
-            <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windDir != null ? compass(cur.windDir, lang) : "—"} · {p("gusts")} {n(cur.gustKmh)}</div>
+            {/* Dieselbe Schwellenfarbe wie in der Hoehenleiter darunter — am Berg ist der Wind
+                keine Zierzahl. Die Boee traegt sie ebenfalls, denn sie ist die groessere. */}
+            <div className="tnum mt-1 text-2xl font-semibold" style={{ color: windAloftColor(cur.windKmh) }}>{n(cur.windKmh)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
+            <div className="mt-0.5 text-[11px] text-ink-dim">
+              {cur.windDir != null ? compass(cur.windDir, lang) : "—"} · {p("gusts")}{" "}
+              <span className="tnum font-medium" style={{ color: windAloftColor(cur.gustKmh) }}>{n(cur.gustKmh)}</span>
+            </div>
           </div>
         </div>
         {cur.snowDepthCm != null && cur.snowDepthCm > 0 && (
-          <p className="mt-3 text-[12px] text-ink-dim">{p("snowDepthLead", { depth: `${n(cur.snowDepthCm)} cm` })}</p>
+          <p className="relative mt-3 text-[12px]" style={{ color: snowColor(cur.snowDepthCm) }}>
+            {p("snowDepthLead", { depth: `${n(cur.snowDepthCm)} cm` })}
+          </p>
         )}
       </section>
 

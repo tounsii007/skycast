@@ -293,7 +293,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
           <HoverTip className="block" ariaLabel={p("et0Today")} tip={{ label: p("et0Today"), value: mm(data.et0Today), sub: p("et0Note"), accent: ACCENTS.hot }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("et0Today")}</div>
-              <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(data.et0Today, 1)} <span className="text-xs font-normal text-ink-dim">mm</span></div>
+              <div className="tnum mt-1 text-2xl font-semibold " style={{ color: et0Color(data.et0Today) }}>{n(data.et0Today, 1)} <span className="text-xs font-normal text-ink-dim">mm</span></div>
             </div>
           </HoverTip>
           <HoverTip className="block" ariaLabel={p("rainToday")} tip={{ label: p("rainToday"), value: mm(data.precipToday), sub: todayBalance != null ? `${todayBalance > 0 ? "+" : ""}${mm(todayBalance)}` : p("rainNote"), accent: WATER }}>
@@ -591,4 +591,13 @@ function moistColor(v: number | null): string {
   if (v < 0.15) return ACCENTS.mod;
   if (v > 0.35) return ACCENTS.info;
   return WATER;
+}
+
+/** Farbe der Referenzverdunstung: ab 4 mm am Tag zieht der Bestand spuerbar Wasser, ab 6 mm
+ *  ist es ein Verdunstungstag, an dem eine Gabe schnell verpufft. */
+function et0Color(mmDay: number | null): string {
+  if (mmDay == null) return "var(--color-ink)";
+  if (mmDay >= 6) return ACCENTS.warn;
+  if (mmDay >= 4) return ACCENTS.mod;
+  return "var(--color-ink)";
 }
