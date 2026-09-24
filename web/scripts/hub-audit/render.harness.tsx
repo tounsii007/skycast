@@ -122,13 +122,25 @@ const { tFor } = await import("@/lib/i18n-server");
 // Der Locale-Kontext, aber mit den ECHTEN Strings des Servers: eine Attrappe, die Schluessel
 // zurueckgibt ("ctry.title"), misst kurze ASCII-Woerter — und genau das Gegenteil der Frage,
 // die diese Pruefung stellt.
+/** Die gerade gerenderte Sprache — beide Attrappen unten lesen sie. */
+const cur = { code: "en", tag: "en" };
+
 vi.mock("@/lib/i18n", async (orig) => {
   const actual = await (orig as () => Promise<Record<string, unknown>>)();
-  const cur = { code: "en", tag: "en" };
   const ctx = () => ({ code: cur.code, tag: cur.tag, t: tFor(cur.code), setCode: () => {}, locales: [] });
   return { ...actual, __setLang: (c: string, tag: string) => { cur.code = c; cur.tag = tag; }, useLocale: ctx, useLocaleOptional: ctx };
 });
 const i18nMock = (await import("@/lib/i18n")) as unknown as { __setLang: (c: string, t: string) => void };
+
+// Das Routen-Woerterbuch. Drei Ansichten (Laenderatlas, Staedteverzeichnis, Veranstaltungen)
+// lesen ihre Strings ueber useRouteDict, und ohne Anbieter gibt der Haken den SCHLUESSEL zurueck:
+// die Pruefung mass dann "ctry.search" (11 Zeichen) statt "Land suchen" oder, im Deutschen,
+// "Nach Land suchen". Fuer eine Pruefung, deren ganzer Zweck Textlaengen sind, ist das der
+// Unterschied zwischen einer Messung und einem Missverstaendnis.
+vi.mock("@/components/i18n/RouteDictProvider", async (orig) => {
+  const actual = await (orig as () => Promise<Record<string, unknown>>)();
+  return { ...actual, useRouteDict: () => tFor(cur.code) };
+});
 
 const { hubCases } = await import("./hubs");
 const { localeTag } = await import("@/lib/i18n");
