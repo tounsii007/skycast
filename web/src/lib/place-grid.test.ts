@@ -28,9 +28,17 @@ describe("PLACE_GRID", () => {
 
   it("staffelt aufsteigend und ohne Luecke", () => {
     expect(PLACE_GRID_COLS).toContain("sm:grid-cols-3");
-    expect(PLACE_GRID_COLS).toContain("lg:grid-cols-4");
+    expect(PLACE_GRID_COLS).toContain("xl:grid-cols-4");
     // Die Schwelle muss UNTER dem sm-Breakpoint liegen, sonst gaebe es einen Sprung von 1 auf 3.
     expect(PLACE_TWO_COL_MIN_PX).toBeLessThan(640);
+  });
+
+  it("nimmt die vierte Spalte erst, wenn die Seitenleiste bezahlt ist", () => {
+    // Bei `lg` klappt die 224-px-Seitenleiste auf. Vier Spalten dort machten die Kachel auf dem
+    // GROESSEREN Geraet schmaler als auf dem Tablet (1024: 182 px gegen 834: 229 px, gemessen am
+    // 24.09.2026). Die vierte Spalte gehoert deshalb an `xl`, nicht an `lg`.
+    expect(PLACE_GRID_COLS).toContain("lg:grid-cols-3");
+    expect(PLACE_GRID_COLS).not.toMatch(/\blg:grid-cols-4\b/);
   });
 
   it("haelt die Schwelle hoch genug, dass eine Spalte lange Namen traegt", () => {
@@ -68,7 +76,7 @@ describe("Tailwind-Scannbarkeit", () => {
     // (`min-[${PLACE_TWO_COL_MIN_PX}px]:`), entstuende die Regel nie — und der Fehler zeigte sich
     // NUR im Browser, nicht im Typcheck und nicht hier.
     const src = readFileSync(new URL("./place-grid.ts", import.meta.url), "utf8");
-    expect(src).toContain('"grid-cols-1 min-[480px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"');
+    expect(src).toContain('"grid-cols-1 min-[480px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4"');
   });
 
   it("haelt die ausgeschriebene Schwelle und die Konstante im Gleichschritt", () => {
