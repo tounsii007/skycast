@@ -40,6 +40,10 @@ const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v
 /** Cone width (K) = P90 − P10 — the literal confidence-band width. */
 export const spreadK = (q: Quantiles): number => round1(q.p90 - q.p10);
 
+/** Ab wann ein Tag als Regentag zaehlt (mm). Die uebliche Grenze fuer einen "nassen Tag"
+ *  (WMO Rr1) - darunter sind es Spurenwerte, die niemandem den Tag verderben. */
+export const WET_DAY_MM = 1;
+
 /** Probability of a measurable-precip day = #members ≥ thr / N. */
 export function ensembleProbPrecip(memberValuesPerDay: number[][], thr = 0.2): number[] {
   return memberValuesPerDay.map((day) => {
@@ -165,7 +169,13 @@ export function mapLongrange(forecastRaw: LrForecastResponse, ensembleRaw: LrEns
       const len = cut < 0 ? meanPerDay.length : cut;
       const q = ensembleQuantiles(meanPerDay.slice(0, len));
       cone = q.map((qq, d) => ({ date: String(eTimes[d]), p10: qq.p10, p50: qq.p50, p90: qq.p90 }));
-      precipProb = ensembleProbPrecip(precM.length ? eTimes.slice(0, len).map((_, d) => precM.map((s) => s[d])) : [], 0.2);
+      // WET_DAY_MM statt 0,2: bei 0,2 mm zaehlt jeder Lauf mit einem Spurenwert als "Regen".
+      // Gemessen am 24.09.2026 in Marburg: alle 31 Laeufe lagen zwischen 0,7 und 1,3 mm, die
+      // Ansicht schrieb also 100 % Regenwahrscheinlichkeit - eine Karte weiter oben stand fuer
+      // denselben Tag 3 % aus dem deterministischen Lauf. Mit der ueblichen Regentagsgrenze
+      // (1 mm) sind es 11 von 31, also 35 %, und die beiden Angaben widersprechen sich nicht
+      // mehr auf den ersten Blick.
+      precipProb = ensembleProbPrecip(precM.length ? eTimes.slice(0, len).map((_, d) => precM.map((s) => s[d])) : [], WET_DAY_MM);
       if (q.length) {
         members = maxM.length;
         meanSpreadK = round1(half(q.map(spreadK)));

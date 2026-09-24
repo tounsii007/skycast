@@ -9,7 +9,7 @@ import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { numRange, wideRange } from "@/lib/i18n-punctuation";
 import { useLongrange } from "@/lib/hooks";
-import { confidenceBand, trendWord, trimToSentence, type ConeDay, type Longrange, type LrDay } from "@/lib/longrange";
+import { confidenceBand, trendWord, trimToSentence, WET_DAY_MM, type ConeDay, type Longrange, type LrDay } from "@/lib/longrange";
 import { countAtLeast, dryRuns, longestRun, planableDays, temperaturePhases, wetRuns, type Phase, type Run } from "@/lib/longrange-phases";
 import { fmtNum, fmtTemp, tempColor, tempInk } from "@/lib/units";
 import { dtf } from "@/lib/intl-cache";
@@ -747,10 +747,14 @@ function PrecipProb({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "i
           </span>
         )}
       </div>
+      {/* Dieselben Worte trugen zwei Leitern: oben die deterministische Regenwahrscheinlichkeit
+          (3 % am 24.09.2026), hier der Anteil der Ensemble-Laeufe mit einem Regentag. Die Zeile
+          nennt jetzt Quelle und Schwelle, damit die beiden Zahlen vergleichbar bleiben. */}
+      <p className="mt-1 text-[11px] text-ink-dim">{t("lr.ensemble")} · ≥ {fmtNum(WET_DAY_MM, tag)} mm</p>
       {/* Das Balkenfeld traegt nur ein aria-label. Was man daraus liest - wo die Spitze liegt
           und an wie vielen Tagen es ueberhaupt nass werden kann -, steht hier als Satz. */}
       <p className="sr-only">
-        {`${t("lr.precipProb")}: ${t("chart.peak")} ${n0(peak, tag)} % ${times[peakIdx] ?? ""}. ≥ 50 %: ${fmtNum(countAtLeast(lr.precipProb, 50), tag)} / ${fmtNum(lr.precipProb.length, tag)}`}
+        {`${t("lr.precipProb")}: ${t("chart.peak")} ${n0(peak, tag)} % ${times[peakIdx] ?? ""} · ≥ 50 %: ${fmtNum(countAtLeast(lr.precipProb, 50), tag)} / ${fmtNum(lr.precipProb.length, tag)}`}
       </p>
       <div className="relative mt-3">
         <BarSeries
