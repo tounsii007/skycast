@@ -20,7 +20,7 @@ import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
 import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { aqiBand, fmtNum, fmtPercent } from "@/lib/units";
-import { pollutantLevel, AQ_COLORS } from "@/lib/seo/fact-levels";
+import { pollutantLevel, aqLevelLabel, AQ_COLORS } from "@/lib/seo/fact-levels";
 import { ACCENTS, tint } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
@@ -129,6 +129,41 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
     color: pmColor(x.pm25),
     label: `${hourLabel(x.hour)} · ${aht(lang, "lPm25")} ${x.pm25 == null ? "—" : fmtNum(round1(x.pm25), bcp)} µg/m³`,
   }));
+
+  // ── Was die Diagramme sagen, in Worten ──────────────────────────────────────────────────
+  // Diese Ansicht war der schlimmste Fall der Tier-2-Pruefung: eine Balkenreihe ueber die Monate,
+  // eine ueber die Stunden, drei Grenzwertbalken und ein Jahreskalender aus 365 Feldern — und
+  // kein einziger gesprochener Satz. Wer nicht sieht, bekam die Kopfkacheln und danach nichts.
+  //
+  // Die Saetze kommen ohne EINEN neuen i18n-Schluessel aus: jeder neue Schluessel hier muesste in
+  // 34 Sprachen uebersetzt werden (air-history-i18n.test erzwingt das), und alle Bausteine, die
+  // diese Saetze brauchen, sind schon uebersetzt da. Was fehlte, war, sie zusammenzusetzen.
+  //
+  // Die Monatsreihe traegt dabei mehr als die Balken zeigen: je Monat die EINSTUFUNG, gerechnet
+  // von pollutantLevel() — derselben Regel, aus der die Balkenfarbe kommt. Die Farbe bekommt so
+  // ihr Wort, statt geraten werden zu muessen.
+  const pmBand = (v: number | null) => (v == null ? null : aqLevelLabel(lang, pollutantLevel("pm25", v)));
+  const monthlyText = h.monthly.some((m) => m.pm25 != null)
+    ? h.monthly
+        .map((m) => `${monthShort(m.month)}: ${m.pm25 == null ? "—" : `${fmtNum(round1(m.pm25), bcp)} µg/m³ — ${pmBand(m.pm25)}`}`)
+        .join(". ")
+    : null;
+  // Der Tagesgang: 24 Balken, deren Hoehe die ganze Aussage war.
+  const cycleText = h.hourOfDay.some((x) => x.pm25 != null)
+    ? h.hourOfDay
+        .map((x) => `${hourLabel(x.hour)}: ${x.pm25 == null ? "—" : `${fmtNum(round1(x.pm25), bcp)} µg/m³`}`)
+        .join(", ")
+    : null;
+  // Die drei Grenzwertbalken: der Wert, die beiden Marken, und ob er darunter liegt. Die Marken
+  // stehen als Ziffern neben dem Balken, aber welcher Wert WO auf der Schiene sitzt, sagte
+  // ausschliesslich die Balkenlaenge.
+  const guideText = GUIDE.map((g) => {
+    const v = h.overall[g.key];
+    if (v == null) return null;
+    return `${g.label} ${fmtNum(round1(v), bcp)} µg/m³ — ${v <= g.eu ? aht(lang, "guideWithin") : aht(lang, "guideAbove")} (${aht(lang, "lWho")} ${g.who}, ${aht(lang, "lEu")} ${g.eu} µg/m³)`;
+  })
+    .filter(Boolean)
+    .join(". ");
 
   // ── city comparison (nearby cities, last complete year) ──
   const compareYear = [...h.yearly].reverse().find((y) => y.complete)?.year ?? h.lastYear ?? null;
@@ -287,12 +322,16 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
             );
           })}
         </div>
+        {/* Wo ein Wert auf seiner Schiene sitzt, sagte bisher nur die Balkenlaenge. */}
+        {guideText && <p className="sr-only">{guideText}</p>}
       </section>
 
       {/* ── Cleanest / worst months ── */}
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{aht(lang, "hSeason")}</h2>
         <div className="mt-4"><AnimatedBars bars={monthlyBars} height={76} tipUnit="µg/m³" /></div>
+        {/* Je Monat der Wert UND seine Einstufung — dieselbe Regel, aus der die Farbe kommt. */}
+        {monthlyText && <p className="sr-only">{monthlyText}</p>}
       </section>
 
       <AdInArticle />
@@ -340,6 +379,8 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
         <h2 className="text-sm font-semibold text-ink">{aht(lang, "hCycle")}</h2>
         <p className="mt-1 text-xs text-ink-dim">{aht(lang, "cycleIntro")}</p>
         <HourlyBarStrip heading={aht(lang, "lHour")} bars={cycleBars} />
+        {/* 24 Balken, deren Hoehe die ganze Aussage war. */}
+        {cycleText && <p className="sr-only">{cycleText}</p>}
       </section>
 
       {/* ── Air-quality calendar ── */}
@@ -497,6 +538,21 @@ function AirCalendar({ days, lang }: { days: AirHistory["calendar"]; lang: PageL
     }
   });
   const blanks = Array.from({ length: firstDow }, (_, i) => <span key={`b${i}`} aria-hidden="true" style={{ width: CELL, height: CELL }} />);
+  // Wie viele Tage in welcher AQI-Stufe lagen — die Aussage der Waermekarte in Zahlen.
+  // Gezaehlt ueber dieselbe aqiBand(), die die Farbe der Felder bestimmt; Tage ohne Messwert
+  // zaehlen nirgends mit, statt still als "gut" durchzugehen.
+  const bandTally = (() => {
+    const counts = new Map<string, number>();
+    for (const d of days) {
+      if (d.usAqi == null) continue;
+      const label = aqiBand(d.usAqi, lang).label;
+      counts.set(label, (counts.get(label) ?? 0) + 1);
+    }
+    // Nach der Skala sortiert, nicht nach Haeufigkeit: "gut, maessig, ungesund" liest sich als
+    // Verlauf, eine Rangliste nicht.
+    const order = [20, 75, 125, 175, 250, 400].map((a) => aqiBand(a, lang).label);
+    return order.filter((l) => counts.has(l)).map((l) => [l, counts.get(l) as number] as const);
+  })();
   return (
     <div className="mt-3 overflow-x-auto" dir="ltr">
       <div style={{ width: numCols * STEP }}>
@@ -526,6 +582,11 @@ function AirCalendar({ days, lang }: { days: AirHistory["calendar"]; lang: PageL
           })}
         </div>
       </div>
+      {/* Der Kalender als Satz. NICHT 365 Felder vorgelesen: jedes traegt schon sein eigenes
+          Label, und nacheinander abgehoert waeren sie Rauschen, keine Auskunft. Was eine
+          Waermekarte tatsaechlich zeigt, ist die VERTEILUNG — wie viele Tage in welcher Stufe
+          lagen. Genau das steht hier, in der Reihenfolge der Stufen und ohne die leeren. */}
+      {bandTally.length > 0 && <p className="sr-only">{bandTally.map(([label, n]) => `${label}: ${fmtNum(n, bcp)}`).join(". ")}</p>}
       <div className="mt-3 flex items-center gap-1.5 text-[10px] text-ink-dim">
         <span>{aqiBand(20, lang).label}</span>
         {[20, 75, 125, 175, 250].map((a) => <span key={a} className="rounded-sm" style={{ width: CELL, height: CELL, background: aqiBand(a, lang).color }} aria-hidden="true" />)}
