@@ -67,8 +67,8 @@ export async function HomeExplore({ lang }: { lang?: string } = {}) {
                 // beide, sobald der Eintrag unter ~250 px faellt.
                 className="group flex flex-col rounded-lg px-1 py-1.5 transition hover:bg-veil"
               >
-                <span className="truncate text-sm font-medium text-ink group-hover:underline">{localizedCity(c.name, l, c.countryCode)}</span>
-                <span className="truncate text-xs leading-tight text-muted">{localizedCountry(c.countryCode, l, countryName(c.countryCode))}</span>
+                <span className="line-clamp-2 hyphens-auto text-sm font-medium leading-tight text-ink group-hover:underline">{localizedCity(c.name, l, c.countryCode)}</span>
+                <span className="line-clamp-2 text-xs leading-tight text-muted">{localizedCountry(c.countryCode, l, countryName(c.countryCode))}</span>
               </Link>
             </li>
           ))}
