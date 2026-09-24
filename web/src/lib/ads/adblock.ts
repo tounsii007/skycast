@@ -304,7 +304,7 @@ const STRINGS: Record<string, AdblockStrings> = {
     later: "Ne sada",
     close: "Zatvori",
     reload: "Ponovno učitaj stranicu",
-    howBody: "Kliknite ikonu blokatora oglasa na alatnoj traci, odaberite „Pauziraj” ili „Dopusti oglase na ovoj stranici” pa ponovno učitajte stranicu.",
+    howBody: "Kliknite ikonu blokatora oglasa na alatnoj traci, odaberite „Pauziraj“ ili „Dopusti oglase na ovoj stranici“ pa ponovno učitajte stranicu.",
   },
   sl: {
     title: "Pomagajte ohraniti {brand} brezplačen",
