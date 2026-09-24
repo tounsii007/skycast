@@ -205,6 +205,38 @@ export function oktaColor(coverPct: number): string {
   return ACCENTS.good;
 }
 
+/**
+ * Nullgradgrenze aus dem Temperaturprofil, wenn das Modell das Feld nicht liefert.
+ *
+ * `freezing_level_height` fehlt bei manchen Modellen ganz (in Bergen kam die Reihe am
+ * 24.09.2026 komplett als null zurueck). num() machte daraus 0, und die Kachel behauptete
+ * "0 ft" - Frostgrenze auf Meereshoehe bei +15 Grad am Boden. Das Profil weiss es besser:
+ * zwischen den beiden Niveaus, die 0 Grad einschliessen, linear interpoliert.
+ *
+ * `null`, wenn keine Schicht unter 0 Grad liegt - dann gibt es im abgedeckten Bereich keine
+ * Nullgradgrenze, und eine Zahl waere erfunden.
+ */
+export function freezingLevelFromProfile(
+  levels: ReadonlyArray<{ altitudeFt: number; tempC: number }>,
+  surfaceTempC: number,
+  elevationFt: number,
+): number | null {
+  const pts = [{ altitudeFt: elevationFt, tempC: surfaceTempC }, ...levels]
+    .filter((p) => Number.isFinite(p.altitudeFt) && Number.isFinite(p.tempC))
+    .sort((a, b) => a.altitudeFt - b.altitudeFt);
+  if (pts.length === 0) return null;
+  if (pts[0].tempC <= 0) return pts[0].altitudeFt; // friert schon am Boden
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1];
+    const b = pts[i];
+    if (b.tempC > 0) continue;
+    const span = a.tempC - b.tempC;
+    if (span <= 0) return b.altitudeFt;
+    return a.altitudeFt + (a.tempC / span) * (b.altitudeFt - a.altitudeFt);
+  }
+  return null;
+}
+
 export type Trend = "rising" | "falling" | "steady";
 
 /** QNH/pressure trend over the leading samples (±0.5 hPa over the window → trend). */
@@ -371,7 +403,14 @@ export function mapFlugwetter(raw: FwForecastResponse): Flugwetter {
     ceilingFt,
     category,
     limitedBy: categoryLimitedBy(ceilingFt, visSm),
-    freezingLevelFt: mToFt(num((hr.freezing_level_height as Array<number | null>)?.[idx])),
+    // Fehlt das Modellfeld (manche Modelle liefern die Reihe gar nicht), tritt das
+    // Temperaturprofil an seine Stelle; gibt auch das nichts her, bleibt es NaN und die
+    // Ansicht schreibt einen Strich statt einer erfundenen Zahl.
+    freezingLevelFt: (() => {
+      const raw = mToFt(num((hr.freezing_level_height as Array<number | null>)?.[idx]));
+      if (raw > 0) return raw;
+      return freezingLevelFromProfile(levels, tempC, elevationFt) ?? Number.NaN;
+    })(),
     densityAltitudeFt: densityAltitudeFt(qnhHpa, tempC, elevationFt),
     qnhTrend: pressureTrend((hr.surface_pressure as Array<number | null>)?.slice(idx) ?? []),
     pressureSeriesHpa: ((hr.surface_pressure as Array<number | null>) ?? [])

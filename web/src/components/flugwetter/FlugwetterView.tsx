@@ -110,6 +110,21 @@ export function FlugwetterView() {
   // Zeitleiste rechnet die Seitenwindkomponente derselben Piste ueber die naechsten 24 h.
   // Der Ortsschluessel ersetzt das fruehere `key` auf der Karte — wechselt der Ort, faellt die
   // Vorgabe wieder auf "in den Wind gedreht" zurueck, eine getippte Richtung bleibt bis dahin.
+  // Die Hoehen, in denen Vereisung moeglich ist — die Schichten tragen sie laengst als
+  // Marke, aber nur zeilenweise; als Band gelesen ist es die Auskunft, die man beim Planen
+  // der Flughoehe braucht.
+  // Ohne Modellfeld UND ohne Profil bleibt die Nullgradgrenze unbekannt — dann steht dort
+  // ein Strich. Vorher machte num() aus dem fehlenden Feld eine 0, und die Kachel behauptete
+  // "0 ft" (Bergen, 24.09.2026: Frostgrenze auf Meereshoehe bei +15 Grad am Boden).
+  const fzKnown = Number.isFinite(fw.freezingLevelFt);
+  const icingLevels = fw.levels.filter((l) => l.icing !== "none");
+  const icing = icingLevels.length
+    ? {
+        fromFt: Math.round(Math.min(...icingLevels.map((l) => l.altitudeFt))),
+        toFt: Math.round(Math.max(...icingLevels.map((l) => l.altitudeFt))),
+        likely: icingLevels.some((l) => l.icing === "likely"),
+      }
+    : null;
   const placeKey = `${fw.latitude.toFixed(2)},${fw.longitude.toFixed(2)}`;
   const heading = picked && picked.key === placeKey ? picked.heading : (Math.round(fw.surface.windDir / 10) * 10) % 360;
   const setHeading = (h: number) => setPicked({ key: placeKey, heading: (((h % 360) + 360) % 360) });
@@ -153,19 +168,23 @@ export function FlugwetterView() {
           />
         </motion.div>
         <motion.div variants={tileVariant}>
+          {/* Die Kachel nannte die Nullgradgrenze und darunter "0 °C" — eine Wiederholung
+              dessen, was die Zahl schon sagt. Die Frage dahinter ist aber die Vereisung, und
+              welche Niveaus sie betrifft, steht im Datensatz (icingRisk je Schicht). */}
           <PerfTile
             icon={Snowflake}
-            color={ACCENTS.cold}
+            color={icing ? (icing.likely ? ACCENTS.bad : ACCENTS.warn) : ACCENTS.cold}
             label={t("fw.freezingLevel")}
-            value={<CountUp value={fw.freezingLevelFt} format={(v) => `${n0(v, tag)} ft`} />}
-            caption={`0 °C`}
+            value={fzKnown ? <CountUp value={fw.freezingLevelFt} format={(v) => `${n0(v, tag)} ft`} /> : "—"}
+            caption={icing ? `${t("fw.icing")} ${wideRange(n0(icing.fromFt, tag), n0(icing.toFt, tag), tag)} ft` : "0 °C"}
+            alert={!!icing?.likely}
             tip={{
               label: t("fw.freezingLevel"),
-              value: `${n0(fw.freezingLevelFt, tag)} ft`,
-              sub: "0 °C",
-              delta: `${fw.freezingLevelFt - fw.elevationFt >= 0 ? "+" : ""}${n0(fw.freezingLevelFt - fw.elevationFt, tag)} ft · ${t("fw.fieldElev")}`,
-              deltaColor: ACCENTS.cold,
-              accent: ACCENTS.cold,
+              value: fzKnown ? `${n0(fw.freezingLevelFt, tag)} ft` : "—",
+              sub: icing ? `${t("fw.icing")}: ${wideRange(n0(icing.fromFt, tag), n0(icing.toFt, tag), tag)} ft` : "0 °C",
+              delta: fzKnown ? `${fw.freezingLevelFt - fw.elevationFt >= 0 ? "+" : ""}${n0(fw.freezingLevelFt - fw.elevationFt, tag)} ft · ${t("fw.fieldElev")}` : undefined,
+              deltaColor: icing ? (icing.likely ? ACCENTS.bad : ACCENTS.warn) : ACCENTS.cold,
+              accent: icing ? (icing.likely ? ACCENTS.bad : ACCENTS.warn) : ACCENTS.cold,
             }}
           />
         </motion.div>

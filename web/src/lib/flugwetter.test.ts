@@ -10,6 +10,7 @@ import {
   densityAltitudeFt,
   estimateCeilingFt,
   flightCategory,
+  freezingLevelFromProfile,
   getFlugwetter,
   gustFactorKt,
   headwindKt,
@@ -318,5 +319,27 @@ describe("oktaColor", () => {
 
   it("nimmt dieselbe Grenze wie oktaLabel", () => {
     expect(oktaColor(60)).toBe(oktaColor(70));
+  });
+});
+
+describe("freezingLevelFromProfile", () => {
+  const lv = (altitudeFt: number, tempC: number) => ({ altitudeFt, tempC });
+
+  it("interpoliert zwischen den Niveaus, die 0 Grad einschliessen", () => {
+    // +10 auf 2000 ft, -10 auf 6000 ft → die Grenze liegt in der Mitte.
+    expect(freezingLevelFromProfile([lv(2000, 10), lv(6000, -10)], 15, 0)).toBeCloseTo(4000, 0);
+  });
+
+  it("nimmt den Boden, wenn es dort schon friert", () => {
+    expect(freezingLevelFromProfile([lv(5000, -5)], -2, 600)).toBe(600);
+  });
+
+  it("gibt null zurueck, wenn keine Schicht unter 0 Grad liegt - eine Zahl waere erfunden", () => {
+    expect(freezingLevelFromProfile([lv(5000, 3)], 20, 0)).toBeNull();
+    expect(freezingLevelFromProfile([], 20, 0)).toBeNull();
+  });
+
+  it("uebergeht Niveaus ohne Zahl", () => {
+    expect(freezingLevelFromProfile([lv(Number.NaN, -5), lv(4000, -4)], 4, 0)).toBeCloseTo(2000, 0);
   });
 });
