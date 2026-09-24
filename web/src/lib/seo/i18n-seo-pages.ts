@@ -1020,6 +1020,10 @@ const EN: Record<string, string> = {
   "fire.vpd": "Air dryness (VPD)",
   "fire.vpdTip": "Vapour-pressure deficit — how thirsty the air is; higher pulls more moisture from fuels",
   "fire.scoreLabel": "Fire-danger score",
+  // The week's own worst day, and the day the danger first crosses into "high" — the two reads a
+  // week of bars is actually consulted for.
+  "fire.peakDay": "Worst day",
+  "fire.firstHigh": "High danger from",
   "fire.outlookHeading": "7-day fire-danger outlook",
   "fire.outlookNote": "The fire-danger score projected across the week, carrying the dryness forward, so a building fire-weather spell is visible before it peaks.",
   "fire.disclaimerLabel": "Not an official warning.",
@@ -1972,6 +1976,8 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "fire.vpd": "Lufttrockenheit (VPD)",
     "fire.vpdTip": "Sättigungsdefizit – wie trocken die Luft ist; höher entzieht den Brennstoffen mehr Feuchte",
     "fire.scoreLabel": "Waldbrandgefahr-Wert",
+    "fire.peakDay": "Schlimmster Tag",
+    "fire.firstHigh": "Hohe Gefahr ab",
     "fire.outlookHeading": "7-Tage-Waldbrandgefahr-Ausblick",
     "fire.outlookNote": "Der Waldbrandgefahr-Wert über die Woche projiziert, mit fortgeschriebener Trockenheit, damit eine aufbauende Brandwetter-Phase sichtbar wird, bevor sie ihren Höhepunkt erreicht.",
     "fire.disclaimerLabel": "Keine amtliche Warnung.",
