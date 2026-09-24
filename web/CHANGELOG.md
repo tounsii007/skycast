@@ -9,6 +9,62 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.34.52 — 2026-09-24
+
+- Added: **flugwetter:** Iteration 12 - bei Rueckenwind schlaegt die Karte die andere Richtung vor (8ef0e98)
+
+## v1.34.51 — 2026-09-24
+
+- Fixed: **flugwetter:** Iteration 11 - Kachelnamen und Bodenzeile brechen um statt abzuschneiden (13a82c0)
+
+## v1.34.50 — 2026-09-24
+
+- Fixed: **flugwetter:** Iteration 10 - "0 ft Nullgradgrenze" bei +15 Grad am Boden (08590c5)
+
+## v1.34.49 — 2026-09-24
+
+- Added: **flugwetter:** Iteration 9 - der Boden steht am Fuss der Hoehensaeule (e327262)
+
+## v1.34.48 — 2026-09-24
+
+- Added: **flugwetter:** Iteration 8 - die Nullgradgrenze liegt jetzt IN der Hoehensaeule (2793980)
+
+## v1.34.47 — 2026-09-24
+
+- Added: **flugwetter:** Iteration 7 - die Wolkenschichten zeigen ihre Gruppe, nicht nur ihre Laenge (8f5094b)
+
+## v1.34.46 — 2026-09-24
+
+- Fixed: **flugwetter:** Iteration 6 - die QNH-Kurve war seitenverkehrt beschriftet (253e13c)
+
+## v1.34.45 — 2026-09-24
+
+- Added: **flugwetter:** Iteration 5 - Seitenwindspitze und Grenzfenster stehen als Satz da (ed3f2fd)
+
+## v1.34.44 — 2026-09-24
+
+- Added: **flugwetter:** Iteration 4 - Seitenwind der gewaehlten Piste ueber 24 h (d69a474)
+
+## v1.34.43 — 2026-09-24
+
+- Added: **flugwetter:** Iteration 3 - der Kategorieverlauf wird vorgelesen (2ba9f4b)
+
+## v1.34.42 — 2026-09-24
+
+- Added: **flugwetter:** Iteration 2 - die Zeitleiste sagt, wann die Kategorie kippt (80245c1)
+
+## v1.34.41 — 2026-09-24
+
+- Added: **flugwetter:** Iteration 1 - Decke und Sicht zeigen alle drei Kategoriegrenzen (4016a00)
+
+## v1.34.40 — 2026-09-24
+
+- Fixed: **l10n:** kroatische Anfuehrungszeichen im Adblock-Hinweis schliessen falsch (2249c99)
+
+## v1.34.39 — 2026-09-24
+
+- Docs: **changelog:** Changelog nach dem Merge neu erzeugt (f9e6b7f)
+
 ## 2026-09-24 (pre-versioning) — 2026-09-24
 
 - Changed: origin/main (Adblock-Hinweis in 34 Sprachen) in die Ansichten-Modernisierung (cebff97)
