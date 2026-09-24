@@ -32,6 +32,8 @@ import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 import { strengthOf, type SoaringHour } from "@/lib/soaring-server";
+import { soarUi } from "@/lib/seo/seo-page-labels";
+import { Clock3, TrendingUp } from "lucide-react";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { numRange } from "@/lib/i18n-punctuation";
 
@@ -144,6 +146,11 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
   const linePts = chartHours.map((h, i) => `${px(i).toFixed(2)},${py(h.blHeightM).toFixed(2)}`).join(" ");
   const areaPts = `0,${H} ${linePts} ${W},${H}`;
 
+  // Farbe der aktuellen Thermikstufe — dieselbe Rampe, die das Stundenband benutzt.
+  const curColor = cur.strength ? ({ weak: ACCENTS.info, moderate: ACCENTS.teal, good: ACCENTS.good, strong: SOAR } as Record<string, string>)[cur.strength] : ACCENTS.info;
+  // Der Deckel der aktuellen Stunde.
+  const cinNow = data.hours[data.nowIndex]?.cin ?? null;
+
   // Die Wolkenbasis als zweite Linie. Sie liegt je Stunde im Datensatz (Espy aus Temperatur und
   // Taupunkt) und stand bisher nur als Zahl in der Kachel "jetzt". Fuer einen Piloten ist aber
   // genau der Abstand zwischen beiden Linien der nutzbare Steigbereich: liegt die Basis unter
@@ -223,9 +230,12 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
       <ViewHero view="soaring" title={p("h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── Now: thermal top, strength, energy, wind ────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Die Karte traegt die Bewertung: ein Schleier in der Farbe der Thermikstufe, damit
+          "schwach" und "stark" sich vor der ersten Zahl unterscheiden. */}
+      <section className="relative overflow-hidden rounded-3xl glass p-5" aria-label={p("nowHeading")}>
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-36" style={{ background: `linear-gradient(to bottom, ${tint(curColor, 14)}, transparent)` }} />
+        <h2 className="relative mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+        <div className="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <HoverTip className="block" ariaLabel={p("thermalTop")} tip={{ label: p("thermalTop"), value: m(cur.thermalTopM), sub: p("thermalTopNote"), accent: SOAR }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("thermalTop")}</div>
@@ -236,7 +246,7 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
           <HoverTip className="block" ariaLabel={p("strength.label")} tip={{ label: p("strength.label"), value: strengthLabel(cur.strength), sub: p("strengthNote"), accent: SOAR }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("strength.label")}</div>
-              <div className="mt-1 text-2xl font-semibold text-ink">{strengthLabel(cur.strength)}</div>
+              <div className="mt-1 text-2xl font-semibold" style={{ color: curColor }}>{strengthLabel(cur.strength)}</div>
             </div>
           </HoverTip>
           <HoverTip className="block" ariaLabel={p("instability")} tip={{ label: p("instability"), value: `${n(cur.cape)} J/kg`, sub: p("instabilityNote"), accent: ACCENTS.info }}>
@@ -244,6 +254,11 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
               <div className="text-[11px] font-medium text-ink-dim">{p("instability")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.cape)} <span className="text-xs font-normal text-ink-dim">J/kg</span></div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{p("liftedIndex")}: {n(cur.liftedIndex, 1)}</div>
+              {/* Der Deckel: ohne ihn ausgeloest zu haben, nuetzt die beste Grenzschicht nichts.
+                  cin liegt je Stunde vor und stand bisher nirgends. */}
+              {cinNow != null && cinNow >= 25 && (
+                <div className="mt-0.5 text-[11px] font-medium" style={{ color: ACCENTS.warn }}>{soarUi(lang, "cin")}: {n(cinNow)} J/kg</div>
+              )}
             </div>
           </HoverTip>
           <div className="metric-tile px-3.5 py-3">
@@ -252,10 +267,24 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
             <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windDir != null ? compass(cur.windDir, lang) : "—"}</div>
           </div>
         </div>
+        {/* Das beste Fenster als Chips statt als Nebensatz: es ist die Antwort, wegen der die
+            Seite aufgerufen wird. Der Satz bleibt als vorgelesene Fassung erhalten. */}
         {win && (
-          <p className="mt-3 text-[12px] text-ink-dim">
-            {p("bestWindowLead", { window: numRange(hhmm(win.startTime), hhmm(win.endTime), lang), peak: m(win.peakM), peakTime: hhmm(win.peakTime) })}
-          </p>
+          <>
+            <div className="relative mt-3 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(SOAR, 14), color: SOAR }}>
+                <Clock3 className="size-3.5 shrink-0" aria-hidden="true" />
+                {soarUi(lang, "bestWindow")}
+                <span className="tnum font-medium opacity-80">{numRange(hhmm(win.startTime), hhmm(win.endTime), lang)}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1 text-xs text-ink-soft">
+                <TrendingUp className="size-3.5 shrink-0 text-ink-dim" aria-hidden="true" />
+                <span className="tnum">{m(win.peakM)}</span>
+                <span className="tnum text-ink-dim">{hhmm(win.peakTime)}</span>
+              </span>
+            </div>
+            <p className="sr-only">{p("bestWindowLead", { window: numRange(hhmm(win.startTime), hhmm(win.endTime), lang), peak: m(win.peakM), peakTime: hhmm(win.peakTime) })}</p>
+          </>
         )}
       </section>
 

@@ -161,6 +161,53 @@ const HEAT_UI: Record<PageLang, Record<HeatUiKey, string>> = {
   vi: { peakToday: "Đỉnh hôm nay", reliefFrom: "Dịu lại từ {time}" },
 };
 
+export type SoarUiKey = "cin" | "bestWindow";
+
+// Die zwei NEUEN Kurzlabels der Segelflug-Ansicht. "Deckel" ist die Sperrschicht (CIN): sie
+// entscheidet, ob Thermik ueberhaupt ausloest, lag im Datensatz und stand nirgends. "Bestes
+// Fenster" beschriftet die Spanne, die bisher nur im Fliesstext genannt war.
+const SOAR_UI: Record<PageLang, Record<SoarUiKey, string>> = {
+  en: { cin: "Cap (CIN)", bestWindow: "Best window" },
+  de: { cin: "Deckel (CIN)", bestWindow: "Bestes Fenster" },
+  es: { cin: "Tapa (CIN)", bestWindow: "Mejor ventana" },
+  fr: { cin: "Couvercle (CIN)", bestWindow: "Meilleure fenêtre" },
+  it: { cin: "Tappo (CIN)", bestWindow: "Finestra migliore" },
+  pt: { cin: "Tampa (CIN)", bestWindow: "Melhor janela" },
+  ca: { cin: "Tapa (CIN)", bestWindow: "Millor finestra" },
+  ro: { cin: "Capac (CIN)", bestWindow: "Cea mai bună fereastră" },
+  nl: { cin: "Deksel (CIN)", bestWindow: "Beste venster" },
+  sv: { cin: "Lock (CIN)", bestWindow: "Bästa fönstret" },
+  da: { cin: "Låg (CIN)", bestWindow: "Bedste vindue" },
+  nb: { cin: "Lokk (CIN)", bestWindow: "Beste vindu" },
+  is: { cin: "Lok (CIN)", bestWindow: "Besti glugginn" },
+  fi: { cin: "Kansi (CIN)", bestWindow: "Paras ikkuna" },
+  pl: { cin: "Pokrywa (CIN)", bestWindow: "Najlepsze okno" },
+  ru: { cin: "Задерживающий слой (CIN)", bestWindow: "Лучшее окно" },
+  uk: { cin: "Затримувальний шар (CIN)", bestWindow: "Найкраще вікно" },
+  cs: { cin: "Poklička (CIN)", bestWindow: "Nejlepší okno" },
+  sk: { cin: "Pokrievka (CIN)", bestWindow: "Najlepšie okno" },
+  sl: { cin: "Pokrov (CIN)", bestWindow: "Najboljše okno" },
+  hr: { cin: "Poklopac (CIN)", bestWindow: "Najbolji prozor" },
+  bg: { cin: "Задържащ слой (CIN)", bestWindow: "Най-добър прозорец" },
+  lv: { cin: "Vāks (CIN)", bestWindow: "Labākais logs" },
+  et: { cin: "Kaas (CIN)", bestWindow: "Parim aken" },
+  lt: { cin: "Dangtis (CIN)", bestWindow: "Geriausias langas" },
+  hu: { cin: "Fedő (CIN)", bestWindow: "Legjobb ablak" },
+  el: { cin: "Καπάκι (CIN)", bestWindow: "Καλύτερο παράθυρο" },
+  tr: { cin: "Kapak (CIN)", bestWindow: "En iyi pencere" },
+  ar: { cin: "طبقة كابحة (CIN)", bestWindow: "أفضل نافذة" },
+  fa: { cin: "لایه بازدارنده (CIN)", bestWindow: "بهترین بازه" },
+  ja: { cin: "抑制層 (CIN)", bestWindow: "ベストの時間帯" },
+  zh: { cin: "抑制层 (CIN)", bestWindow: "最佳时段" },
+  ko: { cin: "억제층 (CIN)", bestWindow: "최적 시간대" },
+  vi: { cin: "Lớp ức chế (CIN)", bestWindow: "Khung giờ tốt nhất" },
+};
+
+/** Localized short UI label for the modernized soaring page (falls back to English). */
+export function soarUi(lang: PageLang, key: SoarUiKey): string {
+  return (SOAR_UI[lang] ?? SOAR_UI.en)[key];
+}
+
 /** Localized short UI label for the modernized heat-stress page (falls back to English). */
 export function heatUi(lang: PageLang, key: HeatUiKey): string {
   return (HEAT_UI[lang] ?? HEAT_UI.en)[key];
