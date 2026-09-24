@@ -227,16 +227,16 @@ export function BeachHubView({ lang, places, live }: { lang: string; places: Pla
                   ein 16-18-px-Laendername und eine farbige Trennlinie — die einzige Kartenart der App
                   mit eigenem Kopf (21.09.2026). */}
               <div className="relative flex items-center justify-between gap-3">
+                {/* KEIN DECKEL AUF EINER UEBERSCHRIFT. Der Name stand mit `truncate` da: bei 320 px
+                    bleiben ihm nach Polsterung, Flagge und Zaehler 167 px, "Vereinigte Arabische
+                    Emirate" braucht 200, "Kongon demokraattinen tasavalta" sogar drei Zeilen
+                    (gemessen 24.09.2026, hub-audit, de und fi). Eine Kachel in einem dichten
+                    Raster braucht einen Deckel, damit die Reihen gleich hoch bleiben — diese
+                    Karte steht in einem Raster mit freier Zeilenhoehe und hat keinen Grund dazu.
+                    Der Zaehler bleibt shrink-0: es wandert nichts, die Karte wird hoeher. */}
                 <h2 className="flex min-w-0 items-center gap-2">
                   <Flag code={g.cc} className="size-4 shrink-0 rounded-[3px]" />
-                  {/* KEIN DECKEL AUF EINER UEBERSCHRIFT. Der Name stand mit `truncate` da: bei 320 px
-                      bleiben ihm nach Polsterung, Flagge und Zaehler 167 px, "Vereinigte Arabische
-                      Emirate" braucht 200, "Kongon demokraattinen tasavalta" sogar drei Zeilen
-                      (gemessen 24.09.2026, hub-audit, de und fi). Eine Kachel in einem dichten
-                      Raster braucht einen Deckel, damit die Reihen gleich hoch bleiben — diese
-                      Karte steht in einem Raster mit freier Zeilenhoehe und hat keinen Grund dazu.
-                      Der Zaehler bleibt shrink-0: es wandert nichts, die Karte wird hoeher. */}
-                  <span className="hyphens-auto text-sm font-semibold leading-snug text-ink">{g.country}</span>
+                  <span suppressHydrationWarning className="hyphens-auto text-sm font-semibold leading-snug text-ink">{g.country}</span>
                 </h2>
                 <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-veil px-2 py-0.5 text-[11px] font-semibold tabular-nums text-ink-dim">
                   <SpriteIcon id={WAVES_ID} className="size-3" />
