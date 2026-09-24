@@ -438,7 +438,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
               content: {
                 label: new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${dgc.date}T12:00:00`)),
                 value: `${p("rainShort")}: ${mm(dgc.precipSum)}`,
-                sub: `${p("et0Short")}: ${mm(dgc.et0)}`,
+                sub: `${p("et0Short")}: ${mm(dgc.et0)}${dgc.precipSum != null && dgc.et0 != null ? ` · ${dgc.precipSum - dgc.et0 > 0 ? "+" : ""}${mm(Math.round((dgc.precipSum - dgc.et0) * 10) / 10)}` : ""}`,
                 accent: WATER,
               },
             }))}
@@ -447,6 +447,12 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
               {et0Days.map((dgc) => {
                 const rainH = Math.max(3, ((dgc.precipSum ?? 0) / maxFlow) * 100);
                 const et0H = Math.max(3, ((dgc.et0 ?? 0) / maxFlow) * 100);
+                // Die TAGESBILANZ stand nirgends — nur die Wochensumme im Satz darueber. Dabei
+                // ist sie die Aussage der beiden Saeulen: was an diesem Tag unterm Strich in den
+                // Boden geht oder ihm fehlt. Vorzeichen und Farbe sagen es auf einen Blick.
+                const bal = dgc.precipSum != null && dgc.et0 != null ? Math.round((dgc.precipSum - dgc.et0) * 10) / 10 : null;
+                const balColor = bal == null ? undefined : bal > 0 ? WATER : bal < -1 ? ACCENTS.warn : ACCENTS.mod;
+                const frostNight = (dgc.tMin ?? 99) <= 0;
                 return (
                   <div key={dgc.date} className="flex flex-1 flex-col items-center gap-1.5">
                     <div className="flex h-24 w-full items-end justify-center gap-1">
@@ -454,6 +460,14 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
                       <div className="w-1/2 max-w-[1.1rem] rounded-t-md" title={p("et0Short")} style={{ height: `${et0H}%`, background: `linear-gradient(to top, ${ACCENTS.hot}, ${tint(ACCENTS.hot, 55)})` }} />
                     </div>
                     <span className="text-[10px] font-medium capitalize text-ink-soft">{dayColumnLabel(dgc.date, bcp)}</span>
+                    {bal != null && (
+                      <span className="tnum text-[10px] font-semibold" style={{ color: balColor }}>{bal > 0 ? "+" : ""}{mm(bal)}</span>
+                    )}
+                    {/* Eine Frostnacht gehoert in den einzigen Wochenblick der Seite — tMin
+                        liegt je Tag vor und wurde nur fuer die Nachtzaehlung im Satz benutzt. */}
+                    {frostNight && (
+                      <Snowflake className="size-3 shrink-0" style={{ color: FROST }} aria-label={p("frostLead", { nights: 1, min: `${n(dgc.tMin, 1)} °C` })} />
+                    )}
                   </div>
                 );
               })}
