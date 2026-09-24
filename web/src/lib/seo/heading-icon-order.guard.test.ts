@@ -111,9 +111,10 @@ describe("no <h1> sits downstream of a decorative icon", () => {
     ];
     for (const f of fixed) {
       const src = readFileSync(join("src", f), "utf8");
-      // Since 22.09.2026 some of them draw their heading with the shared ViewTitle, which carries
-      // the pairing itself (next test) — a file that renders it has nothing left to order.
-      if (src.includes("<ViewTitle")) continue;
+      // Since 22.09.2026 some of them draw their heading with the shared ViewTitle, and since
+      // 24.09.2026 Strand und Ski mit dem geteilten SceneHero — beide tragen die Paarung selbst
+      // (die zwei Tests darunter). Eine Datei, die einen davon rendert, hat nichts mehr zu ordnen.
+      if (src.includes("<ViewTitle") || src.includes("<SceneHero")) continue;
       const h1 = src.indexOf("<h1");
       expect(h1, `${f}: no <h1> at all`).toBeGreaterThan(-1);
       expect(
@@ -121,6 +122,18 @@ describe("no <h1> sits downstream of a decorative icon", () => {
         `${f}: the heading row lost its order-* pairing`,
       ).toBe(true);
     }
+  });
+
+  it("der geteilte Szenen-Kopf rendert seine <h1> vor dem Symbol", () => {
+    // Strand- und Ski-Hub — zwei der fuenf von Ahrefs gemeldeten Seiten — zeichnen ihren Kopf
+    // seit dem 24.09.2026 mit diesem Baustein. Die Paarung muss also DORT stehen.
+    const src = stripComments(readFileSync(join("src", "components/ui/SceneHero.tsx"), "utf8"));
+    const h1 = src.indexOf("<h1");
+    const icon = src.indexOf("{icon}");
+    expect(h1).toBeGreaterThan(-1);
+    expect(icon, "SceneHero zeichnet das Symbol vor seiner <h1>").toBeGreaterThan(h1);
+    expect(src.slice(h1, h1 + 200)).toMatch(/\border-2\b/);
+    expect(src.slice(h1, icon + 200)).toMatch(/\border-1\b/);
   });
 
   it("the shared view header renders its <h1> ahead of the tile", () => {

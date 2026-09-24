@@ -15,6 +15,7 @@ import { useLocale } from "@/lib/i18n";
 import { CardGrid } from "@/components/ui/CardGrid";
 import { SuggestRow } from "@/components/ui/SuggestRow";
 import { RegionExplore } from "@/components/ui/RegionExplore";
+import { SceneHero } from "@/components/ui/SceneHero";
 import { LetterBar } from "@/components/ui/LetterBar";
 import { SearchField } from "@/components/ui/SearchField";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -135,36 +136,14 @@ export function BeachHubView({ lang, places, live }: { lang: string; places: Pla
         <span className="capitalize text-ink-soft">{t("beach.crumb")}</span>
       </nav>
 
-      {/* Hero: animierte Strand-Szene mit H1 + Intro darüber — wie auf den Strand-Detailseiten */}
-      <header className="animate-rise relative overflow-hidden rounded-3xl ring-1 ring-white/10">
-        {/* The box grows with its text (min-h, content in flow) instead of a fixed h-44: on a phone a
-            two-line title plus a three-line intro filled the whole 176 px, pushing the white title up
-            into the pale sky where the scrim had already faded — unreadable in the light theme
-            (seen 11.09.2026). Now the text always sits in the dark lower band, the scene above it. */}
-        <div className="relative flex min-h-52 flex-col justify-end sm:min-h-56">
-          <BeachScene />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/5" />
-          <div className="relative flex flex-col gap-2 p-5 pt-20 sm:p-6 sm:pt-24">
-            {/* Heading FIRST in the DOM, decorative icon after it — order-* keeps the row looking
-                identical. Why it matters: seo/heading-icon-order.guard.test.ts. */}
-            <div className="flex items-center gap-3">
-              {/* `min-w-0` ist hier der Traeger, nicht `break-words`. Die automatische Mindestbreite
-                  eines Flex-Kindes ist seine min-content-Breite — also sein LAENGSTES WORT —, und
-                  `overflow-wrap: break-word` aendert daran nichts: die Regel wirkt beim Umbruch,
-                  nicht bei der Berechnung dieser Mindestbreite. Auf Finnisch heisst die
-                  Ski-Ueberschrift "Laskettelukeskusten sää ja lumitilanteet"; bei 320 px ragte sie
-                  um 57 px aus ihrem Kasten, und weil der `overflow-hidden` traegt, rollte nichts —
-                  sie war schlicht abgeschnitten (gemessen 24.09.2026, hub-audit mit fi). Mit
-                  `min-w-0` darf die Ueberschrift schrumpfen, und erst dann greift `break-words`. */}
-                <h1 className="order-2 min-w-0 text-2xl font-bold tracking-tight text-white drop-shadow-md text-balance hyphens-auto break-words sm:text-3xl">{t("beach.h1")}</h1>
-              <span className="order-1 grid size-11 shrink-0 place-items-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur-sm">
-                <Waves className="size-6 text-white" aria-hidden="true" />
-              </span>
-            </div>
-            <p className="text-sm text-white/85 drop-shadow">{t("beach.intro")}</p>
-          </div>
-        </div>
-      </header>
+      {/* Der Kopf mit der animierten Szene — geteilt mit dem Schwester-Hub
+          (components/ui/SceneHero); dort steht auch, warum er so gebaut ist. */}
+      <SceneHero
+        scene={<BeachScene />}
+        icon={<Waves className="size-6 text-white" aria-hidden="true" />}
+        title={t("beach.h1")}
+        intro={t("beach.intro")}
+      />
 
       {/* ZUERST DIE ANTWORT, dann das Verzeichnis. Diese Seite begann direkt mit dem
           Weltatlas darunter — Kontinente und Länder als Chips, aber kein Weg zu dem, was
