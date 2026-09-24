@@ -13,6 +13,9 @@ export const MUSIC_ID = "wv-music";
 export const CHEVRON_DOWN_ID = "wv-chevron-down";
 /** The beach-count badge of every country card on /beach-weather (177×). */
 export const WAVES_ID = "wv-waves";
+/** Der Ort jeder Veranstaltungskarte auf /event-weather (722×) — seit die Datumszeile und die
+ *  Ortszeile zwei eigene Gruppen sind, die nebeneinander stehen oder untereinander. */
+export const MAP_PIN_ID = "wv-map-pin";
 
 export function SpriteIcon({ id, className = "", style }: { id: string; className?: string; style?: React.CSSProperties }) {
   // `shrink-0`: a bare <svg><use/></svg> has no intrinsic size and gets squeezed in a flex row

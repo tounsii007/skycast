@@ -7,7 +7,7 @@
 import { Fragment, useMemo, useState } from "react";
 import Link from "next/link";
 import { m as motion, useReducedMotion, type Variants } from "framer-motion";
-import { SpriteIcon, CALENDAR_DAYS_ID, MUSIC_ID } from "@/components/ui/SpriteIcon";
+import { SpriteIcon, CALENDAR_DAYS_ID, MAP_PIN_ID, MUSIC_ID } from "@/components/ui/SpriteIcon";
 import { CalendarDays, PartyPopper, Music, TreePine, Sparkles, Snowflake, Flag, Bike, Footprints, Trophy, Waves, Flame, Flower2, Drama, Goal, Search } from "lucide-react";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { useLocale, localeTag } from "@/lib/i18n";
@@ -310,10 +310,23 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
               <div className="event-title min-w-40 flex-1">{/\b\d{4}\b/.test(c.name) ? c.name : `${c.name} ${c.year}`}</div>
               <span className="event-badge">{badge(c)}</span>
             </div>
-            <div className="event-meta">
-              <SpriteIcon id={CALENDAR_DAYS_ID} className="size-3.5 text-brand" />
-              {/* One string, not four JSX pieces: React separates adjacent text with <!-- -->. */}
-              <span suppressHydrationWarning className="truncate">{`${dateLabel(c)} · ${localizedCity(c.city, code)}, ${localizedCountry(c.countryCode, code, c.country)}`}</span>
+            {/* ZWEI GRUPPEN, DIE NEBENEINANDER STEHEN ODER UNTEREINANDER. Datum und Ort waren
+                EINE Zeichenkette mit einem Mittelpunkt dazwischen, mit `truncate` am Ende:
+                "3. Okt. – 11. Okt. 2026 · Albuquerque, Vereinigte Staaten" braucht 343 px und
+                hatte bei 320 px 186 (gemessen 24.09.2026). Eine umbrechende Zeile loest das
+                nicht, solange beides EIN Element ist — also sind es jetzt zwei, jedes mit
+                eigenem Symbol. Auf 419 px Textspalte stehen sie nebeneinander wie zuvor,
+                darunter untereinander, und keines von beiden wird gekuerzt. */}
+            <div className="event-meta flex-wrap gap-x-3 gap-y-1">
+              <span className="inline-flex min-w-0 items-center gap-1.5">
+                <SpriteIcon id={CALENDAR_DAYS_ID} className="size-3.5 text-brand" />
+                <span suppressHydrationWarning className="truncate">{dateLabel(c)}</span>
+              </span>
+              <span className="inline-flex min-w-0 items-center gap-1.5">
+                <SpriteIcon id={MAP_PIN_ID} className="size-3.5 text-brand" />
+                {/* One string, not two JSX pieces: React separates adjacent text with <!-- -->. */}
+                <span suppressHydrationWarning className="truncate">{`${localizedCity(c.city, code)}, ${localizedCountry(c.countryCode, code, c.country)}`}</span>
+              </span>
             </div>
           </div>
         </Link>

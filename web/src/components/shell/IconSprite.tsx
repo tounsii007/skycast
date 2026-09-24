@@ -1,5 +1,5 @@
 import { ARROW_UP_RIGHT_ID } from "@/components/ui/HoverArrow";
-import { CALENDAR_DAYS_ID, CHEVRON_DOWN_ID, MUSIC_ID, WAVES_ID } from "@/components/ui/SpriteIcon";
+import { CALENDAR_DAYS_ID, CHEVRON_DOWN_ID, MAP_PIN_ID, MUSIC_ID, WAVES_ID } from "@/components/ui/SpriteIcon";
 
 /**
  * The one-per-document <symbol> definitions the repeated icons reference.
@@ -43,6 +43,11 @@ export function IconSprite() {
         <path d="M8 18h.01" />
         <path d="M12 18h.01" />
         <path d="M16 18h.01" />
+      </symbol>
+      {/* lucide `map-pin` — der Ort auf denselben 722 Karten. */}
+      <symbol id={MAP_PIN_ID} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+        <circle cx="12" cy="10" r="3" />
       </symbol>
       <symbol id={MUSIC_ID} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
         <path d="M9 18V5l12-2v13" />
