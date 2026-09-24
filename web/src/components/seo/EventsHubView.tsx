@@ -370,20 +370,25 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
       </motion.div>
 
       {/* Category filter chips (All / Sport / Music / Festivals). */}
-      <motion.div variants={item} className="flex flex-wrap gap-2" role="tablist" aria-label={t("evh.heading")}>
+      {/* EINE FILTERREIHE, KEINE REITERLEISTE. Sie trug role="tablist" mit role="tab" an jedem
+          Knopf. Das ARIA-Muster verspricht damit zweierlei, das es hier nicht gibt: ein
+          tabpanel, das der Reiter steuert (aria-controls), und die Pfeiltastenbedienung, die ein
+          Screenreader-Leser in einer Reiterleiste erwartet — Pfeil rechts wechselt dort den
+          Reiter, Tab verlaesst die Leiste. Es ist aber eine Filterreihe wie die Regionsfilter am
+          Laenderatlas und am Staedteverzeichnis, und die sagen seit jeher role="group" mit
+          aria-pressed. Jetzt sagen es alle drei. (24.09.2026) */}
+      <motion.div variants={item} className="flex flex-wrap gap-2" role="group" aria-label={t("evh.heading")}>
         {FILTERS.filter((f) => filterCount(f.key) > 0).map((f) => {
           const active = filter === f.key;
           return (
             <button
               key={f.key}
               type="button"
-              role="tab"
-              aria-selected={active}
+              aria-pressed={active}
               onClick={() => setFilter(f.key)}
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${active ? "bg-brand text-on-brand shadow-sm" : "glass text-ink-soft hover:text-ink hover:ring-1 hover:ring-brand/30"}`}
             >
               {/* opacity-80, not -70: on the brand fill the count sat at 4.48:1 (ui-audit 12.09.2026). */}
-              {/* Hoefliche Meldung fuer Screenreader — siehe BeachHubView. */}
               {f.label} <span className={active ? "opacity-80" : "text-ink-dim"}>{fmtNum(filterCount(f.key), tag)}</span>
             </button>
           );
@@ -440,6 +445,7 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
           no event list is ever interrupted mid-grid. Phones additionally get an inline banner
           after the first region: the page is an extremely long scroll on a phone, so mobile ends
           up with 3 units against 2 on desktop — deliberately, since ~72 % of visits are phones. */}
+      {/* Hoefliche Meldung fuer Screenreader — siehe BeachHubView. */}
       {groups.length === 0 && (
         <motion.p role="status" variants={item} className="py-12 text-center text-sm text-ink-dim">{t("evh.none")}</motion.p>
       )}
