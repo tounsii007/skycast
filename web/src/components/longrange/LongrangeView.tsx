@@ -16,6 +16,8 @@ import { dtf } from "@/lib/intl-cache";
 import { ACCENTS, BRAND, tint } from "@/lib/colors";
 import { cn } from "@/lib/cn";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
+import { WeatherIcon } from "@/components/ui/WeatherIcon";
+import { kindAccent, localizedCondition, weatherKind } from "@/lib/weather-codes";
 import { Gauge } from "@/components/ui/Gauge";
 import { CountUp } from "@/components/ui/CountUp";
 import { BarSeries } from "@/components/ui/BarSeries";
@@ -360,6 +362,10 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
                   <Droplet className="size-3" style={{ color: ACCENTS.info }} aria-hidden="true" />
                   {fmtNum(Math.round(days[hover].precipProb), tag)} %
                 </div>
+                <div className="mt-0.5 flex items-center gap-1 text-[10px] font-medium leading-tight text-ink-soft">
+                  <WeatherIcon code={days[hover].weatherCode} className="size-3" style={{ color: kindAccent(weatherKind(days[hover].weatherCode)) }} aria-hidden="true" />
+                  {localizedCondition(days[hover].weatherCode, tag)}
+                </div>
                 {days[hover].beyondSkill && <div className="mt-0.5 text-[10px] font-medium leading-tight text-ink-soft">{t("lr.ensemble")}</div>}
               </motion.div>
             )}
@@ -384,6 +390,27 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
           ))}
         </div>
       </div>
+      {/* Das Wetterbild des Tages. weatherCode lag seit jeher im Datensatz (LrDay.weatherCode)
+          und wurde nirgends gezeichnet - die Ansicht sprach ueber sechzehn Tage, ohne zu sagen,
+          ob einer davon ein Regentag ist. Die Farbe kommt aus derselben Tabelle wie ueberall
+          sonst (kindAccent), das Wort steht im Tooltip und im title. Auf dem Handy jeder dritte
+          Tag, wie bei der Datumsachse darueber - sechzehn Symbole nebeneinander waeren auf
+          320 px je 9 px breit. */}
+      <div className="mt-2 flex items-center gap-1.5" dir="ltr">
+        <div className="w-9 shrink-0" />
+        <div className="flex min-w-0 flex-1 items-center gap-px">
+          {days.map((d, i) => (
+            <div key={d.date} className={cn("flex min-w-0 flex-1 justify-center", i % 3 !== 0 && "max-sm:invisible")}>
+              <WeatherIcon
+                code={d.weatherCode}
+                className="size-3.5 shrink-0 sm:size-4"
+                style={{ color: kindAccent(weatherKind(d.weatherCode)), opacity: hover !== null && hover !== i ? 0.4 : d.beyondSkill ? 0.6 : 1 }}
+                aria-hidden="true"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
       {/* Regenwahrscheinlichkeit je Tag: ab sm als Zahl, auf dem Handy als Mini-Balken. */}
       <div className="mt-2 flex items-center gap-1.5" dir="ltr" aria-hidden="true">
         <div className="flex w-9 shrink-0 justify-end" title={t("lr.precipProb")}>
@@ -404,6 +431,16 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
           })}
         </div>
       </div>
+      {/* Die Balken sind ein Bild mit einem aria-label ("16-Tage-Verlauf") und sonst nichts.
+          Hier stehen dieselben Tage als Liste - Datum, Spanne, Bedingung -, damit ein
+          Screenreader den Verlauf durchgehen kann statt nur seinen Titel zu hoeren. */}
+      <ul className="sr-only">
+        {days.map((d) => (
+          <li key={d.date}>
+            {`${fmtWd(d.date)} ${fmtDay(d.date)}: ${numRange(fmtTemp(d.tmin, units, true, tag), fmtTemp(d.tmax, units, true, tag), tag)}, ${localizedCondition(d.weatherCode, tag)}, ${t("lr.precipProb")} ${fmtNum(Math.round(d.precipProb), tag)} %`}
+          </li>
+        ))}
+      </ul>
       <PhaseStrip days={days} t={t} tag={tag} />
       <div className="mt-3 flex items-center gap-2 text-[11px] text-ink-dim">
         <span className="h-3 w-4 shrink-0 rounded-sm border border-dashed" style={{ borderColor: tint(BRAND, 60), background: `repeating-linear-gradient(135deg, ${tint(BRAND, 18)} 0 1px, transparent 1px 4px)` }} aria-hidden="true" />
