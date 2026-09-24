@@ -106,6 +106,34 @@ server.close();
 const rows = [...found.values()];
 fs.writeFileSync(path.join(OUT, "a11y.json"), JSON.stringify(rows, null, 2));
 
+// ── Die Ueberschriftenfolge ───────────────────────────────────────────────────────────────
+// axe kennt nur den SPRUNG (h1 -> h3). Die andere Art, eine Gliederung zu verlieren, ist die
+// FLACHE Seite: der Strand-Hub trug 180 h2, weil jede Laenderkarte ihren Namen zur h2 machte —
+// auf derselben Ebene wie "Nach Region erkunden" und "Haeufige Fragen" (gezaehlt am
+// 24.09.2026). Das meldet keine Regel, und es liest sich fuer einen Screenreader wie fuer einen
+// Crawler als Liste ohne Struktur. Gezaehlt wird hier am ausgelieferten HTML, ohne Browser.
+const MAX_GLEICHRANGIG = 12;
+const gliederung = [];
+for (const file of files) {
+  const html = fs.readFileSync(path.join(HTML, file), "utf8");
+  const levels = [...html.matchAll(/<h([1-6])[^>]*>/g)].map((m) => Number(m[1]));
+  const zahl = {};
+  for (const l of levels) zahl[l] = (zahl[l] ?? 0) + 1;
+  let sprung = null;
+  for (let i = 1; i < levels.length; i++) if (levels[i] > levels[i - 1] + 1) { sprung = `h${levels[i - 1]} -> h${levels[i]}`; break; }
+  const flach = Object.entries(zahl).find(([lvl, n]) => Number(lvl) <= 2 && n > MAX_GLEICHRANGIG);
+  if (sprung || flach || (zahl[1] ?? 0) !== 1) {
+    gliederung.push({ file, zahl, sprung, flach: flach ? `${flach[1]}x h${flach[0]}` : null, h1: zahl[1] ?? 0 });
+  }
+}
+if (gliederung.length) {
+  console.log("\n── Ueberschriftenfolge ──────────────────────────────────────────────────────");
+  for (const g of gliederung) {
+    const was = [g.h1 !== 1 ? `${g.h1} h1` : null, g.sprung ? `Sprung ${g.sprung}` : null, g.flach ? `flach: ${g.flach}` : null].filter(Boolean);
+    console.log(`  ${g.file.padEnd(34)} ${was.join(", ")}`);
+  }
+}
+
 const byRule = {};
 for (const r of rows) (byRule[`${r.id}`] ??= []).push(r);
 const RANK = { critical: 0, serious: 1, moderate: 2, minor: 3 };
@@ -125,4 +153,4 @@ for (const id of Object.keys(byRule).sort((a, b) => RANK[byRule[a][0].impact] - 
     if (r.summary) console.log(`    ${r.summary}`);
   }
 }
-console.log(`\n${files.length} Seiten x ${WIDTHS.length} Breiten x ${THEMES.length} Themen — ${rows.length} Verstoesse in ${Object.keys(byRule).length} Regeln`);
+console.log(`\n${files.length} Seiten x ${WIDTHS.length} Breiten x ${THEMES.length} Themen — ${rows.length} Verstoesse in ${Object.keys(byRule).length} Regeln, ${gliederung.length} Ansichten mit schiefer Ueberschriftenfolge`);

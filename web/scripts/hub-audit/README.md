@@ -69,6 +69,13 @@ Eingabeart, und die setzt nur eine echte Taste. Mit `focus()` meldete die Probe 
 fehlend, die es gibt. Gruppiert nach Klassensignatur — eine Seite hat 250 Kacheln, aber drei
 Sorten von Zielen.
 
+Derselbe Lauf zaehlt die **Ueberschriftenfolge** am ausgelieferten HTML. axe kennt nur den
+SPRUNG (h1 → h3); die andere Art, eine Gliederung zu verlieren, ist die FLACHE Seite — der
+Strand-Hub trug 180 `h2`, weil jede Laenderkarte ihren Namen zur `h2` machte, auf derselben
+Ebene wie „Nach Region erkunden". Das meldet keine Regel, und es liest sich fuer einen
+Screenreader wie fuer einen Crawler als Liste ohne Struktur. Gemeldet wird: mehr oder weniger
+als eine `h1`, ein Sprung, oder mehr als zwoelf gleichrangige `h1`/`h2`.
+
 Nicht geprueft: Glas ueber dem animierten Wetterhintergrund und ueber den hellen
 Temperaturkarten — der schwierigste Kontrastfall der App, mit eigenem Test
 (`src/test/contrast.test.ts`). Im Browser und
