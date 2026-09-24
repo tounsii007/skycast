@@ -48,6 +48,11 @@ const SPRAY_COLOR: Record<string, string> = { good: ACCENTS.good, marginal: ACCE
 const SOIL = "#c08a5a";
 const WATER = "#4aa3e0";
 
+// Feste Achse fuer die Bodentemperatur (°C) und die zwei Schwellen, die in der Praxis zaehlen:
+// unter 5 °C ruht der Boden, ab 8 °C keimt Mais. Beide als Marken auf derselben Achse.
+const SOIL_TEMP_SCALE = 30;
+const SOIL_TEMP_MARKS = [5, 8] as const;
+
 // `slug` (the requested segments) is still accepted for route parity but deliberately NOT read:
 // every URL this page publishes about itself is derived from the RESOLVED `city`.
 export async function FarmingWeather({ city, lang }: { city: City; lang: PageLang; slug: string[] }) {
@@ -93,6 +98,11 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
         : cur.soilMoistureSurface > 0.35
           ? p("soilState.wet")
           : p("soilState.moist");
+
+  // Derselbe Zustand fuer JEDE Schicht des Profils, nicht nur fuer die Oberflaeche — mit
+  // denselben Grenzen (0,15 / 0,35), nach denen der Kopf ihn benennt.
+  const moistStateLabel = (v: number | null): string =>
+    v == null ? "—" : v < 0.15 ? p("soilState.dry") : v > 0.35 ? p("soilState.wet") : p("soilState.moist");
 
   const summary = p("summary", {
     city: cityName,
@@ -155,9 +165,8 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
     faqLd(faqs),
   ]);
 
-  // Depth ranges for the profile bars (deep-fraction so a 54 cm probe fills more of the row).
-  const maxTempDepth = Math.max(1, ...data.soilTemps.map((l) => l.depthCm));
-  const maxMoistDepth = Math.max(1, ...data.soilMoisture.map((l) => l.bottomCm));
+  // (Die frueheren Tiefen-Maxima sind weg: die Balken messen jetzt ihren eigenen Wert, nicht
+  // die Tiefe ihrer Zeile.)
   // Moisture is normalised against ~0.45 m³/m³ saturation for the bar fill.
   const MOIST_FULL = 0.45;
 
@@ -311,16 +320,30 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
             <h3 className="mb-3 text-xs font-semibold text-ink-soft">{p("soilTempProfile")}</h3>
             <ul className="space-y-2.5" dir="ltr">
               {data.soilTemps.map((l) => {
-                const widthPct = Math.max(8, (l.depthCm / maxTempDepth) * 100);
-                const cold = l.tempC != null && l.tempC <= 4;
-                const c = cold ? "#7fb2ff" : SOIL;
+                // Die Balkenlaenge zeigt die TEMPERATUR, nicht die Tiefe.
+                //
+                // Vorher war sie `depthCm / maxDepth`: der 54-cm-Balken war immer der laengste,
+                // egal was an ihm stand. Ein Balken, dessen Laenge nichts ueber die Zahl daneben
+                // sagt, ist Dekoration mit Messanspruch. Die Tiefe steht als Beschriftung links
+                // und braucht keine zweite Darstellung.
+                //
+                // Feste Achse 0–30 °C statt Maximum der Reihe: sonst sieht ein Boden mit 6 bis
+                // 8 °C genauso "voll" aus wie einer mit 24 bis 28 — und die Saatschwelle, um
+                // die es geht, waere nicht ablesbar.
+                const widthPct = l.tempC == null ? 4 : Math.max(4, Math.min(100, (l.tempC / SOIL_TEMP_SCALE) * 100));
+                const c = soilTempColor(l.tempC);
                 return (
                   <li key={l.depthCm}>
                     <HoverTip className="block" ariaLabel={`${depth(l.depthCm)} · ${n(l.tempC, 1)} °C`} tip={{ label: depth(l.depthCm), value: `${n(l.tempC, 1)} °C`, sub: p("soilTempProfile"), accent: c }}>
                       <div className="flex items-center gap-3">
                         <div className="w-14 shrink-0 text-right text-[11px] font-semibold tabular-nums text-ink-soft">{depth(l.depthCm)}</div>
-                        <div className="h-6 flex-1 overflow-hidden rounded-md" style={{ background: tint(c, 10) }}>
-                          <div className="flex h-full min-w-fit items-center rounded-md px-2" style={{ width: `${widthPct}%`, background: `linear-gradient(to right, ${tint(c, 40)}, ${c})` }}>
+                        <div className="relative h-6 flex-1 overflow-hidden rounded-md" style={{ background: tint(c, 10) }}>
+                          {/* Die Saatschwelle: unter 8 °C keimt Mais nicht, unter 5 °C ruht der
+                              Boden praktisch. Als Marke auf derselben Achse. */}
+                          {SOIL_TEMP_MARKS.map((t) => (
+                            <span key={t} aria-hidden="true" className="absolute inset-y-0 w-px" style={{ left: `${(t / SOIL_TEMP_SCALE) * 100}%`, background: "var(--color-ink)", opacity: 0.22 }} />
+                          ))}
+                          <div className="relative flex h-full min-w-fit items-center rounded-md px-2" style={{ width: `${widthPct}%`, background: `linear-gradient(to right, ${tint(c, 40)}, ${c})` }}>
                             <span className="tnum text-[11px] font-bold text-white/95 [text-shadow:0_1px_2px_rgba(0,0,0,0.4)]">{n(l.tempC, 1)}°</span>
                           </div>
                         </div>
@@ -339,13 +362,17 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
               {data.soilMoisture.map((l) => {
                 const frac = l.value != null ? Math.min(1, l.value / MOIST_FULL) : 0;
                 const widthPct = Math.max(8, frac * 100);
+                // Farbe nach ZUSTAND, mit denselben Grenzen, nach denen der Kopf "trocken /
+                // feucht / nass" sagt (0,15 und 0,35). Vorher war jede Schicht gleich blau —
+                // eine staubtrockene Krume sah aus wie ein gesaettigter Unterboden.
+                const mc = moistColor(l.value);
                 return (
                   <li key={`${l.topCm}-${l.bottomCm}`}>
-                    <HoverTip className="block" ariaLabel={`${band(l.topCm, l.bottomCm)} · ${vwc(l.value)} m³/m³`} tip={{ label: band(l.topCm, l.bottomCm), value: `${vwc(l.value)} m³/m³`, sub: p("soilMoistureProfile"), accent: WATER }}>
+                    <HoverTip className="block" ariaLabel={`${band(l.topCm, l.bottomCm)} · ${vwc(l.value)} m³/m³`} tip={{ label: band(l.topCm, l.bottomCm), value: `${vwc(l.value)} m³/m³`, sub: moistStateLabel(l.value), accent: mc }}>
                       <div className="flex items-center gap-3">
                         <div className="w-16 shrink-0 text-right text-[11px] font-semibold tabular-nums text-ink-soft">{band(l.topCm, l.bottomCm)}</div>
-                        <div className="h-6 flex-1 overflow-hidden rounded-md" style={{ background: tint(WATER, 10) }}>
-                          <div className="flex h-full min-w-fit items-center rounded-md px-2" style={{ width: `${widthPct}%`, background: `linear-gradient(to right, ${tint(WATER, 40)}, ${WATER})` }}>
+                        <div className="h-6 flex-1 overflow-hidden rounded-md" style={{ background: tint(mc, 10) }}>
+                          <div className="flex h-full min-w-fit items-center rounded-md px-2" style={{ width: `${widthPct}%`, background: `linear-gradient(to right, ${tint(mc, 40)}, ${mc})` }}>
                             <span className="tnum text-[11px] font-bold text-white/95 [text-shadow:0_1px_2px_rgba(0,0,0,0.4)]">{vwc(l.value)}</span>
                           </div>
                         </div>
@@ -441,4 +468,20 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
     </div>
     </AdsAllowedProvider>
   );
+}
+
+/** Farbe einer Bodentemperatur nach den Saatschwellen: kalt, Uebergang, warm genug. */
+function soilTempColor(tempC: number | null): string {
+  if (tempC == null) return ACCENTS.info;
+  if (tempC < 5) return "#7fb2ff";
+  if (tempC < 8) return ACCENTS.mod;
+  return SOIL;
+}
+
+/** Farbe einer Bodenfeuchte nach denselben Grenzen, nach denen der Kopf ihren Zustand benennt. */
+function moistColor(v: number | null): string {
+  if (v == null) return WATER;
+  if (v < 0.15) return ACCENTS.mod;
+  if (v > 0.35) return ACCENTS.info;
+  return WATER;
 }
