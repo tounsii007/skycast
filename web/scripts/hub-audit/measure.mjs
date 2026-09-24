@@ -12,6 +12,12 @@
 //   · Ist ein Ziel kleiner als 24 px? (WCAG 2.2 AA, 2.5.8)
 //   · Steht eine Zeile enger als 12 px Schrift? (Lesbarkeit auf dem Telefon)
 //
+// EIN TELEFON IST KEIN SCHMALES FENSTER. Unter 640 px laeuft die Pruefung mit GROBEM ZEIGER
+// (isMobile/hasTouch), denn daran haengt eine ganze Schicht CSS, die ein schmales Desktop-Fenster
+// nie einschaltet: `pointer-coarse:min-h-11` am Mehr-Knopf, die 44-px-Mindestgroesse jedes Chips
+// unter `@media (hover: none)` (globals.css), und jede `hover:`-Regel, die dort NICHT greift.
+// Gemessen wurde bis dahin ein Geraet, das es nicht gibt.
+//
 // Aufruf:  node scripts/hub-audit/measure.mjs [muster] [breitenCsv]
 import { chromium } from "playwright";
 import fs from "node:fs";
@@ -118,6 +124,9 @@ const PROBE = () => {
   return out;
 };
 
+/** Bis zu dieser Breite ist das Geraet ein Telefon/Tablet mit Finger, darueber ein Zeigegeraet. */
+const COARSE_MAX = 640;
+
 const files = fs.readdirSync(HTML).filter((f) => f.endsWith(".html") && (!FILTER || f.includes(FILTER)));
 // Der vorinstallierte Chromium der Umgebung, falls die Playwright-Fassung eine andere Nummer
 // erwartet als das Bild mitbringt (PW_CHROMIUM zeigt sonst auf den mitgelieferten).
@@ -126,9 +135,15 @@ const browser = await chromium.launch(EXE ? { executablePath: EXE } : {});
 const report = {};
 let totals = { overflow: 0, cut: 0, clipped: 0, tiny: 0, small: 0 };
 
+// Zwei Kontexte statt einem: der grobe Zeiger laesst sich nicht pro Seite umschalten, er
+// gehoert zum Browser-Kontext.
+const ctxCoarse = await browser.newContext({ viewport: { width: 390, height: 900 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+const ctxFine = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+
 for (const file of files.sort()) {
-  const page = await browser.newPage();
+  const pages = { coarse: await ctxCoarse.newPage(), fine: await ctxFine.newPage() };
   for (const width of WIDTHS) {
+    const page = width <= COARSE_MAX ? pages.coarse : pages.fine;
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`${BASE}/${file}`, { waitUntil: "load" });
     await page.evaluate(() => document.fonts?.ready);
@@ -143,7 +158,8 @@ for (const file of files.sort()) {
       }
     }
   }
-  await page.close();
+  await pages.coarse.close();
+  await pages.fine.close();
 }
 await browser.close();
 server.close();
