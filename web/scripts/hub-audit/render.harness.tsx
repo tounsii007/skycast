@@ -79,6 +79,35 @@ vi.mock("@/lib/location-context", async (orig) => {
 });
 vi.mock("@/lib/location-gate", () => ({ useLocationGate: () => false }));
 
+// Die Ortsdatenbank. Ohne sie rendern die Hubs, die ihre Liste aus ihr ziehen, eine LEERE Liste
+// — der Klimarisiko-Hub seine 60 Weltstaedte, der Erkunden-Block seine 24, der Rekorde-Hub seine
+// Laender —, und die Pruefung meldet fuer diese Abschnitte nichts, weil nichts da ist. Der Satz
+// hier traegt bewusst die LAENGSTEN echten Namen (Ortsnamen wie Laendercodes), damit die Spalten
+// unter der Last gemessen werden, die sie im Betrieb tragen.
+vi.mock("@/lib/db/seo", async (orig) => {
+  const actual = await (orig as () => Promise<Record<string, unknown>>)();
+  const NAMES = [
+    "Los Angeles", "Sankt Peter-Ording", "Garmisch-Partenkirchen", "Neumarkt in der Oberpfalz",
+    "Villingen-Schwenningen", "Nizhny Novgorod", "Ulaanbaatar", "Bandar Seri Begawan",
+    "Charlotte Amalie", "Ho-Chi-Minh-Stadt", "Sao Joao de Meriti", "Frankfurt am Main",
+  ];
+  const CCS = ["AE", "US", "BA", "CF", "GB", "VC", "KN", "DE", "CZ", "MK", "TT", "VG"];
+  const city = (i: number) => ({
+    name: NAMES[i % NAMES.length], countryCode: CCS[i % CCS.length],
+    lat: (i % 80) - 40, lon: (i % 160) - 80, pop: 9_000_000 - i * 1000,
+    slug: `stadt-${i}`, shadowed: false, admin1: "Region", timezone: "UTC",
+  });
+  return {
+    ...actual,
+    topWorldCities: async (n: number) => Array.from({ length: n }, (_, i) => city(i)),
+    topEuropeCities: async (n: number) => Array.from({ length: n }, (_, i) => city(i + 3)),
+    topCitiesOf: async (_cc: string, n: number) => Array.from({ length: n }, (_, i) => city(i + 5)),
+    allCountriesDetailed: async () =>
+      CCS.map((cc, i) => ({ slug: `land-${i}`, name: `Country ${cc}`, cc, lat: i, lon: i })),
+    nearbyCities: async (_c: unknown, n: number) => Array.from({ length: n }, (_, i) => city(i + 7)),
+  };
+});
+
 const { tFor } = await import("@/lib/i18n-server");
 
 // Der Locale-Kontext, aber mit den ECHTEN Strings des Servers: eine Attrappe, die Schluessel
