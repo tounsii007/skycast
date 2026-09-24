@@ -289,12 +289,15 @@ export function HistoryView() {
               Frage von zwei Seiten beantworten. */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <CardLabel>{chart === "sun" ? t("hist.sunshine") : t("hist.precip")}</CardLabel>
-            <div className="flex items-center gap-2">
-              <span className="tnum text-xs text-ink-dim">
-                {chart === "sun"
-                  ? `${t("hist.total")} ${fmtNum(Math.round(trends.totalSunshine), tag)} ${hourUnit}`
-                  : `${t("hist.total")} ${fmtPrecip(trends.totalPrecip, units, tag, 0)}`}
-              </span>
+            <span className="tnum text-xs text-ink-dim">
+              {chart === "sun"
+                ? `${t("hist.total")} ${fmtNum(Math.round(trends.totalSunshine), tag)} ${hourUnit}`
+                : `${t("hist.total")} ${fmtPrecip(trends.totalPrecip, units, tag, 0)}`}
+            </span>
+            {/* Eigene Zeile unter sm: neben Titel und Summe blieben dem Umschalter 171 px,
+                gebraucht hat er 213 - "Sonnenschein" stand ausserhalb der Karte und war nur
+                durch Wischen zu finden (gemessen bei 320 px, 24.09.2026). */}
+            <div className="w-full sm:w-auto">
               <Segmented
                 items={[{ key: "precip", label: t("hist.precip") }, { key: "sun", label: t("hist.sunshine") }]}
                 value={chart}
@@ -517,7 +520,7 @@ function IndexRow({ days, t, tag, fmtDay }: { days: HistoryDay[]; t: (k: string)
             <div className="relative mt-2 h-1 overflow-hidden rounded-full bg-veil" dir="ltr" aria-hidden="true">
               <span className="block h-full rounded-full" style={{ width: `${Math.min(100, x.share * 100)}%`, background: x.color }} />
             </div>
-            <div className="relative mt-1.5 truncate text-[11px] text-ink-dim">{x.caption}</div>
+            <div className="relative mt-1.5 text-[11px] leading-tight text-ink-dim">{x.caption}</div>
           </div>
         ))}
       </div>
