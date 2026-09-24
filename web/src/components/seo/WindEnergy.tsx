@@ -14,6 +14,7 @@ import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getWindEnergyCached } from "@/lib/seo/wind-energy-cached";
 import { capacityFactor } from "@/lib/wind-energy-server";
+import { ArrowRight } from "lucide-react";
 import { hasWindEnergyData } from "@/lib/seo/data-quality";
 import { compass, fmtNum, speedUnit } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
@@ -112,6 +113,22 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
     dayDirections: data.days.map((d) => d.windDirDominant),
     dayCapacity: data.days.map((d) => d.capacityFactorMean),
   });
+
+  // Scherungsgewinn: was dieselbe Luft unten und auf Nabenhoehe hergibt.
+  const shearGain = (() => {
+    const low = bands.find((b) => b.heightM === 10) ?? bands[0];
+    const hub = bands.find((b) => b.heightM === data.hubHeightM);
+    if (!low || !hub || low.heightM === hub.heightM) return null;
+    const lowCf = capacityFactor(low.windKmh);
+    const hubCf = capacityFactor(hub.windKmh);
+    if (lowCf == null || hubCf == null) return null;
+    return {
+      lowM: low.heightM, hubM: hub.heightM,
+      lowCf: pct(lowCf), hubCf: pct(hubCf),
+      lowColor: genRating(lowCf, low.windKmh)?.accent ?? ACCENTS.info,
+      hubColor: genRating(hubCf, hub.windKmh)?.accent ?? ACCENTS.teal,
+    };
+  })();
 
   // ── Der Ertragsverlauf der naechsten 24 Stunden ─────────────────────────────────────────────
   // data.hours liegt seit jeher im Datensatz — mit fertigem Kapazitaetsfaktor je Stunde — und
@@ -278,13 +295,19 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
           {bands.slice().reverse().map((b) => {
             const widthPct = Math.max(6, ((b.windKmh ?? 0) / maxWind) * 100);
             const isHub = b.heightM === data.hubHeightM;
-            const accent = isHub ? ACCENTS.teal : ACCENTS.info;
+            // Jede Hoehe traegt ihren EIGENEN Ertrag: das Leistungsmodell liegt daneben, und
+            // erst damit wird aus "27 gegen 50 km/h" die Aussage, um die es hier geht — unten
+            // steht die Anlage still, oben laeuft sie voll. Die Farbe ist die der Bewertung,
+            // dieselbe wie in der Kachel und in der Stundenreihe.
+            const cfHere = capacityFactor(b.windKmh);
+            const rHere = genRating(cfHere, b.windKmh);
+            const accent = rHere?.accent ?? (isHub ? ACCENTS.teal : ACCENTS.info);
             return (
               <li key={b.heightM}>
                 <HoverTip
                   className="block"
-                  ariaLabel={`${b.heightM} m · ${kmh(b.windKmh)}`}
-                  tip={{ label: `${b.heightM} m`, value: kmh(b.windKmh), sub: b.windDir != null ? `${p("direction")} ${compass(b.windDir, lang)}${isHub ? ` · ${p("hubShort")}` : ""}` : undefined, accent }}
+                  ariaLabel={`${b.heightM} m · ${kmh(b.windKmh)} · ${pct(cfHere)}`}
+                  tip={{ label: `${b.heightM} m`, value: kmh(b.windKmh), sub: `${p("capacityFactor")} ${pct(cfHere)}${rHere ? ` · ${p(`rating.${rHere.key}`)}` : ""}${b.windDir != null ? ` · ${compass(b.windDir, lang)}` : ""}${isHub ? ` · ${p("hubShort")}` : ""}`, accent }}
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-16 shrink-0 text-right text-[11px] font-semibold tabular-nums text-ink-soft">{b.heightM} m{isHub && <span className="ms-1 text-[10px] font-normal text-ink-dim">·{p("hubShort")}</span>}</div>
@@ -293,13 +316,25 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
                         <span className="tnum text-[11px] font-bold text-white/95 [text-shadow:0_1px_2px_rgba(0,0,0,0.4)]">{n(b.windKmh)}</span>
                       </div>
                     </div>
-                    <div className="w-20 shrink-0 text-[11px] tabular-nums text-ink-dim">{b.windDir != null ? compass(b.windDir, lang) : "—"}</div>
+                    {/* Statt der Himmelsrichtung, die in jeder Zeile dieselbe ist (sie steht im
+                        Tooltip und in der Kachel oben): der Ertrag dieser Hoehe. */}
+                    <div className="w-16 shrink-0 tnum text-[11px] font-semibold" style={{ color: accent }}>{pct(cfHere)}</div>
                   </div>
                 </HoverTip>
               </li>
             );
           })}
         </ul>
+        {/* Das Fazit des Profils in einem Satz: was die Hoehe bringt. Ohne ihn muss der Leser
+            zwei Balken vergleichen und das Leistungsmodell im Kopf haben. */}
+        {shearGain && (
+          <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-ink-soft">
+            <span className="tnum">{shearGain.lowM} m: <span className="font-semibold" style={{ color: shearGain.lowColor }}>{shearGain.lowCf}</span></span>
+            <ArrowRight className="size-3.5 shrink-0 text-ink-dim" aria-hidden="true" />
+            <span className="tnum">{shearGain.hubM} m: <span className="font-semibold" style={{ color: shearGain.hubColor }}>{shearGain.hubCf}</span></span>
+            <span className="text-ink-dim">· {p("capacityFactor")}</span>
+          </p>
+        )}
       </section>
 
       {/* ── Ertragsverlauf der naechsten 24 Stunden (die eigentliche Heldengrafik) ───── */}
