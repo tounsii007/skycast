@@ -221,8 +221,9 @@ export function CitiesDirectory({ groups, popular, lang, live }: { groups: DirGr
 
       {searching ? (
         <section aria-label={h("dir.h1")}>
+          {/* Hoefliche Meldung fuer Screenreader — siehe BeachHubView. */}
           {results.length === 0 ? (
-            <p className="py-10 text-center text-sm text-ink-dim">{h("dir.none")}</p>
+            <p role="status" className="py-10 text-center text-sm text-ink-dim">{h("dir.none")}</p>
           ) : (
             <SuggestRow className="flex flex-wrap gap-2" forceOpen>
               {results.map((c) => (

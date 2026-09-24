@@ -254,11 +254,13 @@ export function SkiHubView({ lang, resorts, live }: { lang: string; resorts: Res
           })}
         </div>
         )}
-        <p className="text-xs text-ink-dim tabular-nums">{t("ski.countCountries").replace("{countries}", String(filtered.length)).replace("{resorts}", String(totalResorts))}</p>
+        {/* Hoefliche Meldung fuer Screenreader, an der Zaehlzeile statt am leeren Fall — siehe
+            BeachHubView. */}
+        <p role="status" className="text-xs text-ink-dim tabular-nums">{t("ski.countCountries").replace("{countries}", String(filtered.length)).replace("{resorts}", String(totalResorts))}</p>
       </div>
 
       {/* Sechs Laenderkarten, dann ein Knopf — wie auf dem Strand-Hub. */}
-      {filtered.length === 0 ? (
+            {filtered.length === 0 ? (
         <p className="py-12 text-center text-sm text-ink-dim">{t("ski.none")}</p>
       ) : (
       <CardGrid className="grid gap-4 lg:grid-cols-2" labelMore={tApp("nav.more")} labelLess={showLessLabel(code)} tag={tag}>

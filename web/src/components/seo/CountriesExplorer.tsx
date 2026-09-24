@@ -329,8 +329,9 @@ export function CountriesExplorer({ countries, temps, lang, ssr }: { countries: 
         </div>
       )}
 
+      {/* Hoefliche Meldung fuer Screenreader — siehe BeachHubView. */}
       {visible.length === 0 ? (
-        <p className="py-10 text-center text-sm text-ink-dim">{t("ctry.none")}</p>
+        <p role="status" className="py-10 text-center text-sm text-ink-dim">{t("ctry.none")}</p>
       ) : (
         // Plain (non-glass) cards: glass carries a backdrop-blur + a film-grain ::after that
         // is fine for a few panels but, multiplied across ~250 cards, turned the page grainy

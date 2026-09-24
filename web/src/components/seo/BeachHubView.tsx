@@ -255,7 +255,13 @@ export function BeachHubView({ lang, places, live }: { lang: string; places: Pla
           })}
         </div>
         )}
-        <p className="text-xs text-ink-dim tabular-nums">{t("beach.countCountries").replace("{countries}", String(filtered.length)).replace("{beaches}", String(totalBeaches))}</p>
+        {/* EINE MELDUNG, DIE AUCH ANKOMMT. Wer mit einem Screenreader tippt, hoerte bis hierher
+            nichts: die Liste darunter wurde still ausgetauscht. `role="status"` macht diese Zeile zu
+            einer hoeflichen Meldung — sie unterbricht nicht, wird aber vorgelesen, sobald sie sich
+            aendert. Sie steht IMMER da und nennt beide Zahlen, deckt also Tippen, Buchstabenfilter
+            und das leere Ergebnis mit EINER Meldung ab; die uebrigen Hubs haben keine solche Zeile
+            und melden deshalb an ihrem leeren Fall. (24.09.2026) */}
+        <p role="status" className="text-xs text-ink-dim tabular-nums">{t("beach.countCountries").replace("{countries}", String(filtered.length)).replace("{beaches}", String(totalBeaches))}</p>
       </div>
 
       {/* SECHS LAENDERKARTEN, dann ein Knopf. 179 Karten untereinander waren 82 Telefon-
