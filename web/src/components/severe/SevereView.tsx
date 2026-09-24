@@ -298,7 +298,11 @@ function SeverityScale({ active, t }: { active: number; t: T }) {
                 transition={{ duration: 0.4, delay: reduce ? 0 : i * 0.07, ease: [0.2, 0.8, 0.2, 1] }}
               />
             </div>
-            <div className={cn("mt-1.5 truncate text-center text-[10px] font-medium transition", i === active ? "font-semibold text-ink" : "text-ink-dim")}>
+            {/* Kein truncate: sechs Stufen teilen sich auf einem 320-px-Schirm 288 px, also 48 je
+                Stufe - "Sehr hoch" braucht 55 und stand als "Sehr hoc…" da (gemessen 24.09.2026).
+                Die Stufe, in der man gerade steht, ist die eine Auskunft dieser Leiter; sie darf
+                umbrechen. */}
+            <div className={cn("mt-1.5 hyphens-auto break-words text-center text-[10px] font-medium leading-tight transition", i === active ? "font-semibold text-ink" : "text-ink-dim")}>
               {t(`sev.tier.${tier}`)}
             </div>
           </div>
