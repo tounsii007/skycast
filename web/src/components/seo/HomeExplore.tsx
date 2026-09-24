@@ -11,6 +11,7 @@ import { homeExploreCities } from "@/lib/seo/internal-links";
 import { tstr } from "@/lib/i18n-server";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { PLACE_GRID_COLS } from "@/lib/place-grid";
 import { SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 
 export { homeExploreItems } from "@/lib/seo/internal-links";
@@ -54,7 +55,10 @@ export async function HomeExplore({ lang }: { lang?: string } = {}) {
       // groben Zeiger und bleibt deshalb aussen vor.
       <nav aria-label={citiesLabel} className="hidden gap-2 lg:pointer-fine:grid">
         <h3 className="text-xs font-semibold text-ink-soft">{citiesLabel}</h3>
-        <ul className="grid grid-cols-4 gap-x-4 gap-y-1.5">
+        {/* Dasselbe geteilte Raster wie im Erkunden-Block der Ansichten: vier feste Spalten
+            machten den Eintrag bei 1.024 px 188 px schmal — dort, wo die Seitenleiste aufklappt —
+            und kuerzten Stadt UND Land. */}
+        <ul className={`grid gap-x-4 gap-y-1.5 ${PLACE_GRID_COLS}`}>
           {cities.map((c) => (
             <li key={c.path}>
               <Link
