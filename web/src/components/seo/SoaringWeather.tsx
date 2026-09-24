@@ -32,8 +32,10 @@ import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 import { strengthOf, type SoaringHour } from "@/lib/soaring-server";
-import { soarUi } from "@/lib/seo/seo-page-labels";
-import { Clock3, TrendingUp } from "lucide-react";
+import { soarUi, aqiUi } from "@/lib/seo/seo-page-labels";
+import { flightWindVerdict, strongShear } from "@/lib/seo/soaring-wind";
+import type { AirVerdict } from "@/lib/seo/air-guidance";
+import { Clock3, TrendingUp, ArrowRight } from "lucide-react";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { numRange } from "@/lib/i18n-punctuation";
 
@@ -146,6 +148,9 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
   const linePts = chartHours.map((h, i) => `${px(i).toFixed(2)},${py(h.blHeightM).toFixed(2)}`).join(" ");
   const areaPts = `0,${H} ${linePts} ${W},${H}`;
 
+  const WIND_VERDICT_COLOR: Record<AirVerdict, string> = { ok: ACCENTS.good, limit: ACCENTS.warn, avoid: ACCENTS.bad };
+  const WIND_VERDICT_KEY: Record<AirVerdict, "verdictOk" | "verdictLimit" | "verdictAvoid"> = { ok: "verdictOk", limit: "verdictLimit", avoid: "verdictAvoid" };
+
   // Farbe der aktuellen Thermikstufe — dieselbe Rampe, die das Stundenband benutzt.
   const curColor = cur.strength ? ({ weak: ACCENTS.info, moderate: ACCENTS.teal, good: ACCENTS.good, strong: SOAR } as Record<string, string>)[cur.strength] : ACCENTS.info;
   // Der Deckel der aktuellen Stunde.
@@ -212,6 +217,7 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
   ];
 
   // Evergreen, per-place context (place-sun-geometry.ts) — see city-vertical-context.ts.
+  const shearWarn = strongShear(windBands[0]?.v ?? null, windBands[2]?.v ?? null);
   const sunContext = cityVerticalContext("soaring", lang as never, city);
   return (
     <AdsAllowedProvider value={cityMicroNicheIndexableLang(city, lang)}>
@@ -362,17 +368,37 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
       <section className="rounded-3xl glass p-5" aria-label={p("windHeading")}>
         <h2 className="mb-1 text-sm font-semibold text-ink">{p("windHeading")}</h2>
         <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("windNote")}</p>
+        {/* Jede Ebene traegt ihre Einordnung (siehe lib/seo/soaring-wind): drei nackte Zahlen
+            ueberliessen dem Leser genau die Entscheidung, wegen der er hier ist. Die Woerter
+            sind die, die Luftqualitaet und Hitzestress schon benutzen — unbedenklich,
+            einschraenken, vermeiden. */}
         <div className="grid gap-3 sm:grid-cols-3">
-          {windBands.map((b) => (
-            <HoverTip key={b.key} className="block" ariaLabel={`${b.label} ${n(b.v)} ${speedUnit("metric", lang)}`} tip={{ label: b.label, value: `${n(b.v)} ${speedUnit("metric", lang)}`, sub: b.note, accent: ACCENTS.info }}>
-              <div className="metric-tile px-3.5 py-3">
-                <div className="text-[11px] font-medium text-ink-dim">{b.label}</div>
-                <div className="tnum mt-1 text-xl font-semibold text-ink">{n(b.v)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
-                <div className="mt-0.5 text-[11px] text-ink-dim">{b.note}</div>
-              </div>
-            </HoverTip>
-          ))}
+          {windBands.map((b) => {
+            const v = flightWindVerdict(b.v);
+            const c = v ? WIND_VERDICT_COLOR[v] : undefined;
+            return (
+              <HoverTip key={b.key} className="block" ariaLabel={`${b.label} ${n(b.v)} ${speedUnit("metric", lang)}`} tip={{ label: b.label, value: `${n(b.v)} ${speedUnit("metric", lang)}`, sub: `${b.note}${v ? ` · ${aqiUi(lang, WIND_VERDICT_KEY[v])}` : ""}`, accent: c ?? ACCENTS.info }}>
+                <div className="metric-tile px-3.5 py-3" style={v === "avoid" ? { borderColor: tint(WIND_VERDICT_COLOR.avoid, 40) } : undefined}>
+                  <div className="text-[11px] font-medium text-ink-dim">{b.label}</div>
+                  <div className="tnum mt-1 text-xl font-semibold" style={{ color: c }}>{n(b.v)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
+                  <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2 text-[11px]">
+                    {v && <span className="font-medium" style={{ color: c }}>{aqiUi(lang, WIND_VERDICT_KEY[v])}</span>}
+                    <span className="text-ink-dim">{b.note}</span>
+                  </div>
+                </div>
+              </HoverTip>
+            );
+          })}
         </div>
+        {/* Nimmt der Wind mit der Hoehe stark zu, ist das die Nachricht des Tages: die Thermik
+            wird zerrissen und der Versatz gross. Ohne neues Wort — zwei Zahlen und ein Pfeil. */}
+        {shearWarn && (
+          <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px]" style={{ color: WIND_VERDICT_COLOR.avoid }}>
+            <span className="tnum">{p("windSurface")}: {n(windBands[0].v)}</span>
+            <ArrowRight className="size-3.5 shrink-0" aria-hidden="true" />
+            <span className="tnum font-semibold">{p("wind850")}: {n(windBands[2].v)} {speedUnit("metric", lang)}</span>
+          </p>
+        )}
       </section>
 
       {/* ── More for this city ──────────────────────────────────────────────── */}
