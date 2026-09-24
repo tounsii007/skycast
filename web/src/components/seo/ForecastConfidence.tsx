@@ -113,6 +113,38 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
     },
   }));
 
+  // ── Wie weit traegt die Vorhersage ueberhaupt? ────────────────────────────────────────
+  // Das ist die eine Auskunft, wegen der man auf diese Seite kommt, und sie stand nirgends: die
+  // Tabelle listet je Tag eine Stufe, aber WO die Reihe kippt, musste man sich selbst
+  // heraussuchen. Gesucht wird der letzte Tag, bis zu dem die Stufe durchgehend traegt - die
+  // erste Luecke beendet die Strecke, spaetere gute Tage zaehlen nicht mehr dazu. Eine
+  // Vorhersage, die Dienstag verlaesslich ist, Mittwoch nicht und Donnerstag wieder, traegt
+  // bis Dienstag; alles andere waere Rosinenpickerei.
+  const lastReliableIdx = (() => {
+    let i = -1;
+    for (const d of days) {
+      if (d.confidence === "high" || d.confidence === "medium") i++;
+      else break;
+    }
+    return i;
+  })();
+  const reliableThrough = lastReliableIdx >= 0 ? days[lastReliableIdx] : null;
+
+  // ── Was die beiden Kurven sagen, in Worten ────────────────────────────────────────────
+  // Der Kegel ist aria-hidden und war damit vollstaendig stumm. Vorgelesen wird sein EIGENER
+  // Inhalt - das p10-p90-Band je Tag. Die Mediane und die Stufe stehen schon in der Tabelle
+  // darunter, und die ist ihre vorgelesene Fassung; sie hier zu wiederholen waere Doppelung.
+  const coneText = days.some((d) => d.tHighP10 != null && d.tHighP90 != null)
+    ? days
+        .map((d) => `${wd(d.date)}: ${deg(d.tHighMedian)}${d.tHighP10 != null && d.tHighP90 != null ? ` (${p("range")} ${numRange(deg(d.tHighP10), deg(d.tHighP90), lang)})` : ""}`)
+        .join(". ")
+    : null;
+  // Die Regenreihe: die Wahrscheinlichkeit steht zwar in der Tabelle, die MENGE aber nicht -
+  // die lag ausschliesslich im Tooltip der Balken.
+  const rainText = days.some((d) => d.rainProb != null)
+    ? days.map((d) => `${wd(d.date)}: ${pctOf(d.rainProb)}, ${p("rainMedian")} ${n(d.rainMedianMm, 1)} mm`).join(". ")
+    : null;
+
   // Cross-links: this country's other cities' confidence pages.
   // The sibling mesh is a micro-niche vertical (300k gate). The same-city cross-vertical chips
   // live in cityMoreForLinks now, where each entry carries its own target's gate. Wider fetch
@@ -195,7 +227,21 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
       {/* ── Temperature uncertainty cone ────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("coneHeading")}>
         <h2 className="mb-1 text-sm font-semibold text-ink">{p("coneHeading")}</h2>
-        <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("coneNote")}</p>
+        <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{p("coneNote")}</p>
+        {/* Die eine Auskunft, wegen der man auf diese Seite kommt: wie weit die Vorhersage traegt.
+            Sie liess sich aus der Tabelle herauslesen - jetzt steht sie da. */}
+        <div className="mb-4 flex flex-wrap items-center gap-2">
+          {reliableThrough ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(ACCENTS.good, 14), color: ACCENTS.good }}>
+              {p("reliableThrough")}
+              <span className="font-medium capitalize opacity-80">{wd(reliableThrough.date)}</span>
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(ACCENTS.bad, 14), color: ACCENTS.bad }}>
+              {p("reliableNone")}
+            </span>
+          )}
+        </div>
         <ScrubOverlay ariaLabel={p("coneHeading")} cols={coneCols}>
           <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" style={{ height: "9.5rem" }} preserveAspectRatio="none" role="img" aria-hidden="true">
             {bandD && <path d={bandD} fill={tint(ACCENTS.info, 22)} stroke="none" />}
@@ -211,6 +257,8 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
           <span className="inline-flex items-center gap-1"><span className="inline-block h-2 w-3 rounded-sm" style={{ background: tint(ACCENTS.info, 40) }} />{p("legendBand")}</span>
           <span className="inline-flex items-center gap-1"><span className="inline-block h-2 w-3 rounded-sm border border-dashed" style={{ borderColor: ACCENTS.info }} />{p("legendLow")}</span>
         </div>
+        {/* Der Kegel ist aria-hidden - ohne diesen Satz sagt er einem Screenreader nichts. */}
+        {coneText && <p className="sr-only">{coneText}</p>}
       </section>
 
       <AdInArticle />
@@ -253,6 +301,8 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
             })}
           </div>
         </ScrubOverlay>
+        {/* Die Wahrscheinlichkeit steht auch in der Tabelle, die MENGE lag nur im Tooltip. */}
+        {rainText && <p className="sr-only">{rainText}</p>}
         <div className="mt-2 text-[10px] text-ink-dim">{p("rainProb")} · {p("rainMedian")} (mm)</div>
       </section>
 

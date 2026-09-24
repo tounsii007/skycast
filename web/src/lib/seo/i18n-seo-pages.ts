@@ -973,6 +973,9 @@ const EN: Record<string, string> = {
   "confidence.rainNote": "The share of ensemble members that produce a wet day — a rain probability straight from model agreement rather than a single run.",
   "confidence.rainProb": "Rain probability",
   "confidence.rainMedian": "Median rainfall",
+  // The one read of this page a planner actually wants: how far out it is still worth trusting.
+  "confidence.reliableThrough": "Reliable through",
+  "confidence.reliableNone": "Even the near term is genuinely uncertain here.",
   "confidence.tableHeading": "Day-by-day confidence",
   "confidence.colDay": "Day",
   "confidence.colHighLow": "High / Low",
@@ -1923,6 +1926,8 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "confidence.rainNote": "Der Anteil der Ensemble-Member, die einen nassen Tag erzeugen – eine Regenwahrscheinlichkeit direkt aus der Modellübereinstimmung statt aus einem Einzellauf.",
     "confidence.rainProb": "Regenwahrscheinlichkeit",
     "confidence.rainMedian": "Medianer Niederschlag",
+    "confidence.reliableThrough": "Verlässlich bis",
+    "confidence.reliableNone": "Schon die nächsten Tage sind hier echt unsicher.",
     "confidence.tableHeading": "Konfidenz Tag für Tag",
     "confidence.colDay": "Tag",
     "confidence.colHighLow": "Höchst / Tiefst",
