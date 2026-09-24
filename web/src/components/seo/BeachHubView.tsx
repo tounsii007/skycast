@@ -196,6 +196,15 @@ export function BeachHubView({ lang, places, live }: { lang: string; places: Pla
       {filtered.length === 0 ? (
         <p className="py-12 text-center text-sm text-ink-dim">{t("beach.none")}</p>
       ) : (
+      <section aria-label={t("beach.byCountry")}>
+      {/* DIE LAENDERKARTEN SIND h3, NICHT h2. Jede trug eine h2 mit ihrem Laendernamen — auf
+          diesem Hub 180 Stueck, auf dem Nachrichten-Hub 121, auf dem Ski-Hub 59 (gezaehlt im
+          ausgelieferten HTML am 24.09.2026). Damit stand der Name jedes Landes auf derselben
+          Ebene wie "Nach Region erkunden" und "Haeufige Fragen", und die Seite hatte keine
+          Gliederung mehr, sondern eine Liste von 180 gleichrangigen Ueberschriften.
+          Das Staedteverzeichnis machte es von Anfang an richtig: eine benannte Sektion, darin
+          h3 je Land. Genau das hier — die Sektion traegt ihren Namen ueber aria-label, damit
+          nichts doppelt auf dem Schirm steht. */}
       <CardGrid className="grid gap-4 lg:grid-cols-2" labelMore={tApp("nav.more")} labelLess={showLessLabel(code)} tag={tag}>
         {filtered.map((g) => {
           return (
@@ -213,10 +222,10 @@ export function BeachHubView({ lang, places, live }: { lang: string; places: Pla
                     Raster braucht einen Deckel, damit die Reihen gleich hoch bleiben — diese
                     Karte steht in einem Raster mit freier Zeilenhoehe und hat keinen Grund dazu.
                     Der Zaehler bleibt shrink-0: es wandert nichts, die Karte wird hoeher. */}
-                <h2 className="flex min-w-0 items-center gap-2">
+                <h3 className="flex min-w-0 items-center gap-2">
                   <Flag code={g.cc} className="size-4 shrink-0 rounded-[3px]" />
                   <span suppressHydrationWarning className="hyphens-auto text-sm font-semibold leading-snug text-ink">{g.country}</span>
-                </h2>
+                </h3>
                 <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-veil px-2 py-0.5 text-[11px] font-semibold tabular-nums text-ink-dim">
                   <SpriteIcon id={WAVES_ID} className="size-3" />
                   {g.items.length}
@@ -236,6 +245,7 @@ export function BeachHubView({ lang, places, live }: { lang: string; places: Pla
           );
         })}
       </CardGrid>
+      </section>
       )}
 
       {/* Ad zone 2 — tablet/desktop rectangle + a phone banner between the country grid and

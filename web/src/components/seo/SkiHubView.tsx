@@ -187,6 +187,8 @@ export function SkiHubView({ lang, resorts, live }: { lang: string; resorts: Res
             {filtered.length === 0 ? (
         <p className="py-12 text-center text-sm text-ink-dim">{t("ski.none")}</p>
       ) : (
+      <section aria-label={t("beach.byCountry")}>
+      {/* Laenderkarten als h3 in einer benannten Sektion — siehe Strand-Hub. */}
       <CardGrid className="grid gap-4 lg:grid-cols-2" labelMore={tApp("nav.more")} labelLess={showLessLabel(code)} tag={tag}>
         {filtered.map((g) => {
           return (
@@ -197,12 +199,12 @@ export function SkiHubView({ lang, resorts, live }: { lang: string; resorts: Res
                   ein 16-18-px-Laendername und eine farbige Trennlinie — die einzige Kartenart der App
                   mit eigenem Kopf (21.09.2026). */}
               <div className="relative flex items-center justify-between gap-3">
-                <h2 className="flex min-w-0 items-center gap-2">
+                <h3 className="flex min-w-0 items-center gap-2">
                   <Flag code={g.cc} className="size-4 shrink-0 rounded-[3px]" />
                   {/* Kein Deckel auf einer Ueberschrift — die Begruendung steht am Strand-Hub,
                       der dieselbe Laenderkarte fuehrt. */}
                   <span suppressHydrationWarning className="hyphens-auto text-sm font-semibold leading-snug text-ink">{g.country}</span>
-                </h2>
+                </h3>
                 <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-veil px-2 py-0.5 text-[11px] font-semibold tabular-nums text-ink-dim">
                   <Mountain className="size-3" aria-hidden="true" />
                   {g.items.length}
@@ -220,6 +222,7 @@ export function SkiHubView({ lang, resorts, live }: { lang: string; resorts: Res
           );
         })}
       </CardGrid>
+      </section>
       )}
 
       {/* Ad zone 2 — tablet/desktop rectangle + a phone banner between the country grid and
