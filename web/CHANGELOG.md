@@ -9,6 +9,38 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.34.18 — 2026-09-24
+
+- Added: **soaring:** Iteration 3 - die Flugniveaus werden bewertet, die Scherung genannt (a49b74d)
+
+## v1.34.17 — 2026-09-24
+
+- Added: **soaring:** Iteration 2 - der Kopf bewertet, und der Deckel wird genannt (0a6d14d)
+
+## v1.34.16 — 2026-09-24
+
+- Added: **soaring:** Iteration 1 - aus der Kurve wird eine Flugplanung (3a6e6dd)
+
+## v1.34.15 — 2026-09-24
+
+- Added: **wind:** Iteration 4 - Schwellen im Wochenbild, und der Sturmtag wird genannt (2743844)
+
+## v1.34.14 — 2026-09-24
+
+- Added: **wind:** Iteration 3 - die Leistungskurve bekommt diesen Ort und ihre Schwellen (1be997c)
+
+## v1.34.13 — 2026-09-24
+
+- Added: **wind:** Iteration 2 - das Hoehenprofil zeigt den Ertrag, nicht nur den Wind (8fd432d)
+
+## v1.34.12 — 2026-09-24
+
+- Added: **wind:** Iteration 1 - der Ertragsverlauf, den es schon gab (1e7cca7)
+
+## v1.34.11 — 2026-09-24
+
+- Docs: **changelog:** Changelog nach dem Merge neu erzeugt (1e132cc)
+
 ## 2026-09-24 (pre-versioning) — 2026-09-24
 
 - Changed: origin/main (Sprachdurchsicht, Ops, SEO) in die Ansichten-Modernisierung (6110d41)
