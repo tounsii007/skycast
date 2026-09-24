@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { adblockNoticeSnoozed, snoozeAdblockNotice, adblockStrings, detectAdBlock } from "./adblock";
+import { LOCALES } from "../i18n";
+import { adLabel } from "./adConfig";
 
 const KEY = "weathervio.adblock-notice";
 const DAY = 24 * 60 * 60 * 1000;
@@ -68,8 +70,18 @@ describe("adblockStrings — localization + brand substitution", () => {
     expect(s.body.startsWith("Weathervio is funded by ads.")).toBe(true);
     expect(s.title).not.toContain("{brand}");
   });
+  // The notice is outside the i18n coverage hard-gate (its copy lives in this module, not in the
+  // dict), so nothing else notices when a language is missing — it just silently shows English.
+  // Seventeen of the app's languages did exactly that until 2026-09-24. This is the gate.
+  it("covers EVERY language the app offers — no silent English fallback", () => {
+    const en = adblockStrings("en", "Weathervio");
+    const missing = LOCALES.map((l) => l.code)
+      .filter((c) => c !== "en" && c !== "en-US")
+      .filter((c) => adblockStrings(c, "Weathervio").title === en.title);
+    expect(missing, `locales falling back to English: ${missing.join(", ")}`).toEqual([]);
+  });
   it("gives every locale BOTH named actions — an ask and a way out, never a bare OK", () => {
-    for (const loc of ["en", "de", "fr", "es", "it", "pt", "nl", "pl", "ru", "uk", "tr", "ar", "fa", "ja", "zh", "ko", "vi"]) {
+    for (const loc of LOCALES.map((l) => l.code)) {
       const s = adblockStrings(loc, "Weathervio");
       expect(s.allow.trim().length, `${loc}.allow`).toBeGreaterThan(0);
       expect(s.later.trim(), `${loc}.later equals allow`).not.toBe(s.allow.trim());
@@ -103,5 +115,14 @@ describe("detectAdBlock — memoized, SSR-safe", () => {
     const b = detectAdBlock();
     expect(a).toBe(b);
     expect(a).toBeInstanceOf(Promise);
+  });
+});
+
+describe("adLabel — the word above every ad unit", () => {
+  it("is translated for EVERY language the app offers", () => {
+    const missing = LOCALES.map((l) => l.code)
+      .filter((c) => c !== "en" && c !== "en-US")
+      .filter((c) => adLabel(c) === adLabel("en"));
+    expect(missing, `locales showing the English label: ${missing.join(", ")}`).toEqual([]);
   });
 });
