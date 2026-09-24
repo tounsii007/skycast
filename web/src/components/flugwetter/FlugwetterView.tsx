@@ -550,6 +550,17 @@ function WindsAloft({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
   // Die Stelle in der Saeule, an der die Nullgradgrenze liegt: vor der ersten Zeile, die
   // tiefer liegt als sie. Liegt sie unter allen Niveaus, steht der Strich zuunterst;
   // ueber allen, zuoberst. Ohne brauchbare Zahl gar nicht.
+  // Der Boden gehoert an den Fuss der Saeule: die Scherung zwischen Platzhoehe und 925 hPa
+  // ist die, die beim Start und im Anflug zaehlt - sie war nicht ablesbar, weil die unterste
+  // Zeile bisher 925 hPa war und der Bodenwind nur in der Pistenkarte stand.
+  const ground: AloftSlot = {
+    altitudeFt: fw.elevationFt,
+    windKt: fw.surface.windKt,
+    windDir: fw.surface.windDir,
+    tempC: fw.surface.tempC,
+    rh: null,
+    icing: "none",
+  };
   const fzFt = fw.freezingLevelFt;
   const freezingAt = Number.isFinite(fzFt) && fzFt > 0 ? ordered.findIndex((l) => l.altitudeFt < fzFt) : -1;
   return (
@@ -575,6 +586,13 @@ function WindsAloft({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
           );
         })}
         {freezingAt === ordered.length && <FreezingLine ft={fw.freezingLevelFt} t={t} tag={tag} />}
+        {(() => {
+          const lowest = ordered[ordered.length - 1];
+          const shearBand = lowest
+            ? windShearKtPer1000(ground.windKt, ground.windDir, lowest.windKt, lowest.windDir, Math.abs(lowest.altitudeFt - ground.altitudeFt)).band
+            : undefined;
+          return <AloftRow lvl={ground} label={t("fw.fieldElev")} t={t} tag={tag} index={ordered.length} shearBand={shearBand} />;
+        })()}
       </div>
     </GlassCard>
   );
@@ -599,7 +617,11 @@ function FreezingLine({ ft, t, tag }: { ft: number; t: T; tag: string }) {
   );
 }
 
-function AloftRow({ lvl, t, tag, index, shearBand }: { lvl: AloftLevel; t: T; tag: string; index: number; shearBand?: "light" | "moderate" | "strong" }) {
+/** Eine Zeile der Hoehensaeule — ein Druckniveau oder der Boden, der keine Druckflaeche hat
+ *  und stattdessen ein Wort traegt. */
+type AloftSlot = Omit<AloftLevel, "hPa"> & { hPa?: AloftLevel["hPa"] };
+
+function AloftRow({ lvl, label, t, tag, index, shearBand }: { lvl: AloftSlot; label?: string; t: T; tag: string; index: number; shearBand?: "light" | "moderate" | "strong" }) {
   const col = windColor(lvl.windKt);
   const reduce = useReducedMotion();
   const [hover, setHover] = useState(false);
@@ -614,7 +636,7 @@ function AloftRow({ lvl, t, tag, index, shearBand }: { lvl: AloftLevel; t: T; ta
       transition={{ duration: 0.35, delay: reduce ? 0 : index * 0.05, ease: [0.2, 0.8, 0.2, 1] }}
       tabIndex={0}
       role="group"
-      aria-label={`${lvl.hPa} hPa · ${n0(lvl.altitudeFt, tag)} ft · ${n0(lvl.windKt, tag)} kt ${compass(lvl.windDir, tag)} · ${tempStr}${icingWord ? ` · ${icingWord}` : ""}`}
+      aria-label={`${label ?? `${lvl.hPa} hPa`} · ${n0(lvl.altitudeFt, tag)} ft · ${n0(lvl.windKt, tag)} kt ${compass(lvl.windDir, tag)} · ${tempStr}${icingWord ? ` · ${icingWord}` : ""}`}
       onPointerEnter={() => setHover(true)}
       onPointerLeave={() => setHover(false)}
       onFocus={() => setHover(true)}
@@ -632,7 +654,7 @@ function AloftRow({ lvl, t, tag, index, shearBand }: { lvl: AloftLevel; t: T; ta
           >
             <TooltipCard
               content={{
-                label: `${lvl.hPa} hPa · ${n0(lvl.altitudeFt, tag)} ft`,
+                label: `${label ?? `${lvl.hPa} hPa`} · ${n0(lvl.altitudeFt, tag)} ft`,
                 value: `${n0(lvl.windKt, tag)} kt ${compass(lvl.windDir, tag)}`,
                 sub: `${tempStr}${icingWord ? ` · ${icingWord}` : ""}`,
                 delta: shearWord ? `${t("fw.turbulence")}: ${shearWord}` : undefined,
@@ -644,7 +666,9 @@ function AloftRow({ lvl, t, tag, index, shearBand }: { lvl: AloftLevel; t: T; ta
         )}
       </AnimatePresence>
       <div className="min-w-0">
-        <div className="tnum text-xs font-semibold text-ink">{lvl.hPa}</div>
+        {/* Die Bodenzeile traegt ein Wort statt einer Druckflaeche — „925" und „Platzhoehe"
+            stehen fuer dasselbe Konzept in der Spalte, aber nur eines davon ist eine Zahl. */}
+        <div className={label ? "truncate text-[10px] font-semibold text-ink" : "tnum text-xs font-semibold text-ink"}>{label ?? lvl.hPa}</div>
         <div className="tnum text-[10px] text-ink-dim">{n0(lvl.altitudeFt, tag)} ft</div>
       </div>
       {/* wind arrow pointing the way the wind blows — rotates smoothly to the
