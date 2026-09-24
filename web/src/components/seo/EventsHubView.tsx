@@ -8,7 +8,7 @@ import { Fragment, useMemo, useState } from "react";
 import Link from "next/link";
 import { m as motion, useReducedMotion, type Variants } from "framer-motion";
 import { SpriteIcon, CALENDAR_DAYS_ID, MAP_PIN_ID, MUSIC_ID } from "@/components/ui/SpriteIcon";
-import { CalendarDays, PartyPopper, Music, TreePine, Sparkles, Snowflake, Flag, Bike, Footprints, Trophy, Waves, Flame, Flower2, Drama, Goal, Search } from "lucide-react";
+import { CalendarDays, PartyPopper, Music, TreePine, Sparkles, Snowflake, Flag, Bike, Footprints, Trophy, Waves, Flame, Flower2, Drama, Goal } from "lucide-react";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { useLocale, localeTag } from "@/lib/i18n";
 import { DisclosureButton } from "@/components/ui/DisclosureButton";
@@ -27,6 +27,7 @@ import { isSeoLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { showLessLabel } from "@/lib/disclosure-labels";
 import { regionHubLd } from "@/lib/seo/jsonld";
 import { SuggestRow } from "@/components/ui/SuggestRow";
+import { SearchField } from "@/components/ui/SearchField";
 import { frInterpolate } from "@/lib/seo/fr-liaison";
 import { wideRange } from "@/lib/i18n-punctuation";
 
@@ -364,24 +365,8 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
       </motion.div>
 
       {/* Search — filters by event name, city or country. */}
-      <motion.div variants={item} className="relative">
-        {/* z-10: the input comes after the icon and its glass fill painted over it — the field
-            showed no magnifier at all. */}
-        <Search className="pointer-events-none absolute start-4 top-1/2 z-10 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
-        <input
-          suppressHydrationWarning
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={t("evh.search")}
-          aria-label={t("evh.search")}
-          // Suchfeld mit Suchtastatur, ohne Autokorrektur — siehe BeachHubView.
-          type="search"
-          enterKeyHint="search"
-          autoCapitalize="off"
-          autoCorrect="off"
-          spellCheck={false}
-          className="w-full rounded-2xl glass py-3.5 ps-12 pe-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
-        />
+      <motion.div variants={item}>
+        <SearchField value={query} label={t("evh.search")} onChange={(v) => setQuery(v)} />
       </motion.div>
 
       {/* Category filter chips (All / Sport / Music / Festivals). */}

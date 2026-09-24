@@ -7,9 +7,10 @@
 // client component localizes the names, shows a flag + temp, and adds search + a continent
 // filter. SSR (default 'en') renders the English title for SEO; the user sees their language.
 import { ViewTitle } from "@/components/shell/ViewTitle";
+import { SearchField } from "@/components/ui/SearchField";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Search, ArrowDownAZ, Thermometer } from "lucide-react";
+import { ArrowDownAZ, Thermometer } from "lucide-react";
 import { useLocale, localeTag } from "@/lib/i18n";
 import { indexBucket, indexLetters } from "@/lib/letter-index";
 import { useRouteDict } from "@/components/i18n/RouteDictProvider";
@@ -232,28 +233,7 @@ export function CountriesExplorer({ countries, temps, lang, ssr }: { countries: 
       {/* Derselbe Kopf wie jede Ansicht (ViewTitle: Menue-Symbol + h1, die h1 zuerst im DOM), 22.09.2026. */}
       <ViewTitle view="countries" title={t("ctry.title")} summary={t("ctry.intro")} />
 
-      <div className="relative">
-        <Search className="absolute start-3.5 top-1/2 z-10 size-4 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
-        <input suppressHydrationWarning
-          value={query}
-          onChange={(e) => { setQuery(e.target.value); if (e.target.value) setLetter(null); }}
-          placeholder={t("ctry.search")}
-          aria-label={t("ctry.search")}
-          // 16 px, NICHT 14. Ein iPhone zoomt die ganze Seite heran, sobald ein Eingabefeld mit
-          // weniger als 16 px Schrift den Fokus bekommt — und weil der Viewport dieser App
-          // (lib/seo/root-metadata) bewusst KEIN maximum-scale setzt (das nimmt Sehbehinderten
-          // das Vergroessern), passiert das hier wirklich. Der Leser tippt ins Suchfeld, die Seite
-          // springt, und er muss von Hand wieder herauszoomen. Die uebrigen zehn Suchfelder der
-          // Hubs standen laengst auf text-base; diese drei nicht. (24.09.2026)
-          // Suchfeld mit Suchtastatur, ohne Autokorrektur — siehe BeachHubView.
-          type="search"
-          enterKeyHint="search"
-          autoCapitalize="off"
-          autoCorrect="off"
-          spellCheck={false}
-          className="w-full rounded-full glass py-3 ps-11 pe-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
-        />
-      </div>
+      <SearchField value={query} label={t("ctry.search")} onChange={(v) => { setQuery(v); if (v) setLetter(null); }} />
 
       <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("travel.region")}>
         {REGIONS.map((r) => {

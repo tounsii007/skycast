@@ -11,7 +11,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { tint } from "@/lib/colors";
 import { fmtNum } from "@/lib/units";
 import Link from "next/link";
-import { Building2, Search, MapPin, Clock, Star, ArrowRight } from "lucide-react";
+import { Building2, MapPin, Clock, Star, ArrowRight } from "lucide-react";
 import { useLocale, localeTag } from "@/lib/i18n";
 import { indexBucket, sortBuckets } from "@/lib/letter-index";
 import { useRouteDict } from "@/components/i18n/RouteDictProvider";
@@ -29,6 +29,7 @@ import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import { useLocationGate } from "@/lib/location-gate";
 import { FaqList } from "@/components/seo/FaqList";
 import { SuggestRow } from "@/components/ui/SuggestRow";
+import { SearchField } from "@/components/ui/SearchField";
 
 export interface DirCity {
   name: string;
@@ -201,23 +202,7 @@ export function CitiesDirectory({ groups, popular, lang, live }: { groups: DirGr
       {live}
 
       {/* Search */}
-      <div className="relative">
-        <Search className="absolute start-4 top-1/2 z-10 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
-        <input
-          suppressHydrationWarning
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={h("dir.search")}
-          aria-label={h("dir.search")}
-          // Suchfeld mit Suchtastatur, ohne Autokorrektur — siehe BeachHubView.
-          type="search"
-          enterKeyHint="search"
-          autoCapitalize="off"
-          autoCorrect="off"
-          spellCheck={false}
-          className="w-full rounded-2xl glass py-4 ps-12 pe-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
-        />
-      </div>
+      <SearchField value={query} label={h("dir.search")} onChange={(v) => setQuery(v)} />
 
       {searching ? (
         <section aria-label={h("dir.h1")}>
@@ -379,7 +364,6 @@ export function CitiesDirectory({ groups, popular, lang, live }: { groups: DirGr
                         </span>
                       )}
                     </div>
-
 
                     {/* Städte-Chips */}
                     <div className="relative mt-3 flex flex-wrap gap-2 suggest-row">
