@@ -13,6 +13,7 @@ import { faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { continentOf } from "@/lib/travel";
 import { continentAccent } from "@/lib/seo/continent-accent";
+import { PLACE_GRID_COLS } from "@/lib/place-grid";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { ViewExampleForecast } from "@/components/seo/ViewExampleForecast";
 import { ViewHubLive } from "@/components/seo/ViewHubLive";
@@ -123,7 +124,13 @@ export async function WeatherRecordsHub({ lang }: { lang: string }) {
       {groups.map((g, gi) => (
         <section key={g.key} className="animate-rise rounded-3xl glass p-5" style={{ animationDelay: `${gi * 0.05}s` }} aria-label={g.label}>
           <h2 className="mb-3 text-sm font-semibold text-ink">{g.label}</h2>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+          {/* Das geteilte Ortsnamen-Raster (lib/place-grid), nicht zwei feste Spalten. Zwei Spalten
+              auf dem Telefon sind genau der Fehler, fuer den place-grid geschrieben wurde: bei
+              320 px ist eine Kachel 140 px breit, und nach Flagge, Streifen und Polsterung bleiben
+              dem Laendernamen 63 px — "Northern Mariana Islands" und "Cocos (Keeling) Islands"
+              standen dort auch ueber zwei Zeilen gekuerzt (gemessen 24.09.2026, hub-audit). Unter
+              480 px bekommt der Name jetzt die ganze Zeile, darueber bleibt das Raster, wie es war. */}
+          <div className={`grid gap-2 ${PLACE_GRID_COLS}`}>
             {g.items.map((c) => {
               const accent = continentAccent(c.cc);
               return (
