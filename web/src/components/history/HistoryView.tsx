@@ -18,7 +18,7 @@ import {
 import { useLocation } from "@/lib/location-context";
 import { dtf } from "@/lib/intl-cache";
 import { useLocale } from "@/lib/i18n";
-import { wideRange } from "@/lib/i18n-punctuation";
+import { numRange, wideRange } from "@/lib/i18n-punctuation";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { useHistory } from "@/lib/hooks";
 import { historyTrends, windRose, type HistoryDay } from "@/lib/history";
@@ -47,6 +47,12 @@ function windColor(kmh: number): string {
   if (kmh < 40) return ACCENTS.mod; // moderate
   if (kmh < 60) return ACCENTS.warn; // strong
   return ACCENTS.bad; // gale
+}
+
+/** Weicht die gefuehlte Temperatur ueberhaupt von der gemessenen ab? Unter einem halben Grad
+ *  ist es dieselbe Zahl zweimal - und eine Zeile, die nichts sagt. */
+function feelsDiffers(d: HistoryDay): boolean {
+  return Math.abs(d.apparentMax - d.tempMax) >= 0.5 || Math.abs(d.apparentMin - d.tempMin) >= 0.5;
 }
 
 export function HistoryView() {
@@ -135,6 +141,12 @@ export function HistoryView() {
   const tempDeltaDisp = units === "imperial" ? trends.tempChange * 1.8 : trends.tempChange;
   const windDeltaDisp = toSpeed(trends.windChange, units);
   const spdUnit = speedUnit(units, code);
+  // "h" ist in vielen Sprachen dasselbe Zeichen, in einigen nicht - Intl kennt die Form.
+  const hourUnit = new Intl.NumberFormat(tag, { style: "unit", unit: "hour", unitDisplay: "narrow" })
+    .formatToParts(1)
+    .filter((p) => p.type === "unit")
+    .map((p) => p.value)
+    .join("") || "h";
 
   const prevailingIdx = rose.reduce((best, s, i) => (s.freq > rose[best].freq ? i : best), 0);
   const prevailingDeg = prevailingIdx * 22.5;
@@ -218,7 +230,7 @@ export function HistoryView() {
               {fmtTemp(trends.warmest?.tempMax ?? 0, units, true, tag)}
             </span>
           </div>
-          <TempRangeChart days={d} units={units} tag={tag} labels={dayLabels} tickEvery={tickEvery} tickLabel={tickLabel} ariaLabel={`${t("hist.temperature")}: ${wideRange(fmtTemp(trends.coldest?.tempMin ?? 0, units, true, tag), fmtTemp(trends.warmest?.tempMax ?? 0, units, true, tag), tag)}`} />
+          <TempRangeChart days={d} units={units} tag={tag} labels={dayLabels} tickEvery={tickEvery} tickLabel={tickLabel} feelsLabel={t("lbl.feelsLike")} ariaLabel={`${t("hist.temperature")}: ${wideRange(fmtTemp(trends.coldest?.tempMin ?? 0, units, true, tag), fmtTemp(trends.warmest?.tempMax ?? 0, units, true, tag), tag)}`} />
         </GlassCard>
 
         <GlassCard edge="aurora" edgeColor={windColor(prevailing?.speed ?? 0)}>
@@ -285,6 +297,16 @@ export function HistoryView() {
               tickEvery={tickEvery}
               tickLabel={tickLabel}
               formatValue={(v) => fmtPrecip(v, units, tag)}
+              // precipitationHours lag im Datensatz und wurde nie gezeigt: 12 mm in einer Stunde
+              // sind ein Gewitter, 12 mm ueber zehn Stunden sind Landregen - dieselbe Saeule.
+              tip={(i) => ({
+                label: dayLabels[i],
+                value: fmtPrecip(d[i].precipitationSum, units, tag),
+                sub: d[i].precipitationHours > 0
+                  ? `${fmtNum(Math.round(d[i].precipitationHours), tag)} ${hourUnit}`
+                  : undefined,
+                accent: d[i].precipitationSum <= 0 ? "var(--color-ink-dim)" : d[i].precipitationSum < 5 ? ACCENTS.cold : d[i].precipitationSum < 15 ? BRAND : ACCENTS.info,
+              })}
               ariaLabel={t("hist.precip")}
             />
           </div>
@@ -330,6 +352,17 @@ export function HistoryView() {
               <span className="tnum font-semibold text-ink">
                 {trends.biggestTempJump.delta > 0 ? "+" : ""}
                 {fmtNum(units === "imperial" ? Math.round(trends.biggestTempJump.delta * 1.8 * 10) / 10 : trends.biggestTempJump.delta, tag, { maximumFractionDigits: 1 })}° · {fmtDay(trends.biggestTempJump.date)}
+              </span>
+            </div>
+          )}
+          {/* biggestWindJump wurde in historyTrends mitgerechnet und nie angezeigt - dabei ist
+              der Windsprung die zweite Haelfte derselben Aussage ueber einen Umschwung. */}
+          {trends.biggestWindJump && (
+            <div className="mt-2 flex items-center justify-between rounded-2xl inset-surface px-3 py-2 text-xs">
+              <span className="text-ink-dim">{t("hist.biggestSwing")} · {t("m.wind")}</span>
+              <span className="tnum font-semibold text-ink">
+                {trends.biggestWindJump.delta > 0 ? "+" : ""}
+                {fmtSpeed(trends.biggestWindJump.delta, units, tag)} {spdUnit} · {fmtDay(trends.biggestWindJump.date)}
               </span>
             </div>
           )}
@@ -561,6 +594,7 @@ function TempRangeChart({
   tickEvery,
   tickLabel,
   ariaLabel,
+  feelsLabel,
 }: {
   days: HistoryDay[];
   units: "metric" | "imperial";
@@ -569,6 +603,7 @@ function TempRangeChart({
   tickEvery: number;
   tickLabel: (i: number) => string;
   ariaLabel: string;
+  feelsLabel: string;
 }) {
   const reduce = useReducedMotion();
   const [hover, setHover] = useState<number | null>(null);
@@ -659,6 +694,15 @@ function TempRangeChart({
                 <span className="text-ink-soft">⌀{fmtTemp(days[hover].tempMean, units, true, tag)}</span>
                 <span style={{ color: tempInk(days[hover].tempMin) }}>↓{fmtTemp(days[hover].tempMin, units, true, tag)}</span>
               </div>
+              {/* Die gefuehlte Temperatur lag als apparentMax/apparentMin im Datensatz und wurde
+                  nirgends gezeigt. Sie steht hier nur, wenn sie sich von der gemessenen
+                  unterscheidet - sonst waere es dieselbe Zahl zweimal. */}
+              {feelsDiffers(days[hover]) && (
+                <div className="tnum mt-0.5 text-[10px] font-medium text-ink-dim">
+                  {feelsLabel}{" "}
+                  {numRange(fmtTemp(days[hover].apparentMin, units, true, tag), fmtTemp(days[hover].apparentMax, units, true, tag), tag)}
+                </div>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
