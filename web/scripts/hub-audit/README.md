@@ -57,6 +57,18 @@ Zwischenbilder: ein Themenwechsel laesst die Brotkrumenfarbe ueber ~150 ms laufe
 mitten darin — 161 gemeldete Kontrastverstoesse mit Farben, die es in keinem der beiden Themen
 gibt. `animate-rise` animiert Deckkraft UND Verschiebung, also gilt dasselbe fuer jede Geometrie.
 
+## Tastatur
+
+`focus.mjs` geht mit **echten Tabulatordruecken** durch jede Seite und vergleicht den
+berechneten Stil des fokussierten Zieles mit seinem Ausgangsstil. Ein Hub ist eine Wand aus
+Verweisen — der Laenderatlas hat rund 250 Kacheln —, und wer mit der Tastatur hindurchgeht,
+braucht auf jedem Ziel eine sichtbare Markierung (WCAG 2.4.7). axe prueft das nicht.
+
+Echte Tastendruecke, kein `element.focus()`: `:focus-visible` haengt an der zuletzt benutzten
+Eingabeart, und die setzt nur eine echte Taste. Mit `focus()` meldete die Probe Ringregeln als
+fehlend, die es gibt. Gruppiert nach Klassensignatur — eine Seite hat 250 Kacheln, aber drei
+Sorten von Zielen.
+
 Nicht geprueft: Glas ueber dem animierten Wetterhintergrund und ueber den hellen
 Temperaturkarten — der schwierigste Kontrastfall der App, mit eigenem Test
 (`src/test/contrast.test.ts`). Im Browser und
