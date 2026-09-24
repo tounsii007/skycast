@@ -221,6 +221,11 @@ export interface FwHour {
   ceilingFt: number;
   visibilitySm: number;
   isDay: boolean;
+  /** Bodenwind der Stunde — die Seitenwindkomponente einer Piste haengt daran. Die Reihen
+   *  wurden schon immer geholt (FW_HOURLY_FIELDS), aber nur fuer die aktuelle Stunde gelesen. */
+  windKt: number;
+  gustKt: number;
+  windDir: number;
 }
 
 export interface Flugwetter {
@@ -314,6 +319,9 @@ export function mapFlugwetter(raw: FwForecastResponse): Flugwetter {
   const vArr = (hr.visibility as Array<number | null>) ?? [];
   const lcArr = (hr.cloud_cover_low as Array<number | null>) ?? [];
   const dayArr = (hr.is_day as Array<number | null>) ?? [];
+  const wsArr = (hr.wind_speed_10m as Array<number | null>) ?? [];
+  const wgArr = (hr.wind_gusts_10m as Array<number | null>) ?? [];
+  const wdArr = (hr.wind_direction_10m as Array<number | null>) ?? [];
   for (let i = idx; i < Math.min(idx + 24, times.length); i++) {
     const ceil = estimateCeilingFt(num(tArr[i]), num(dArr[i]), num(lcArr[i]));
     const vsm = mToSm(num(vArr[i]));
@@ -323,6 +331,9 @@ export function mapFlugwetter(raw: FwForecastResponse): Flugwetter {
       ceilingFt: Number.isFinite(ceil) ? ceil : 12000, // cap "unlimited" for charts
       visibilitySm: vsm,
       isDay: num(dayArr[i]) === 1,
+      windKt: kmhToKt(num(wsArr[i])),
+      gustKt: kmhToKt(num(wgArr[i])),
+      windDir: num(wdArr[i]),
     });
   }
 

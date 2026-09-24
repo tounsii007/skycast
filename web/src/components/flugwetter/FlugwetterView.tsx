@@ -73,6 +73,7 @@ export function FlugwetterView() {
   const { t, tag } = useLocale();
   const reduce = useReducedMotion();
   const { data: fw, loading, error, retry, staleTs } = useFlugwetter(place.latitude, place.longitude);
+  const [picked, setPicked] = useState<{ key: string; heading: number } | null>(null);
 
   if (loading) {
     return (
@@ -98,6 +99,14 @@ export function FlugwetterView() {
     return <ErrorState onRetry={retry} />;
   }
 
+  // Die Pistenrichtung gehoert jetzt der Ansicht, nicht mehr nur der Pistenkarte: die
+  // Zeitleiste rechnet die Seitenwindkomponente derselben Piste ueber die naechsten 24 h.
+  // Der Ortsschluessel ersetzt das fruehere `key` auf der Karte — wechselt der Ort, faellt die
+  // Vorgabe wieder auf "in den Wind gedreht" zurueck, eine getippte Richtung bleibt bis dahin.
+  const placeKey = `${fw.latitude.toFixed(2)},${fw.longitude.toFixed(2)}`;
+  const heading = picked && picked.key === placeKey ? picked.heading : (Math.round(fw.surface.windDir / 10) * 10) % 360;
+  const setHeading = (h: number) => setPicked({ key: placeKey, heading: (((h % 360) + 360) % 360) });
+
   return (
     <div className="space-y-4 sm:space-y-5">
       {staleTs != null && (
@@ -108,9 +117,7 @@ export function FlugwetterView() {
       <CategoryBanner fw={fw} t={t} tag={tag} />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        {/* Keyed by coordinate so the into-wind runway default re-seeds when the
-            user switches place (the card stays mounted across a cache-hit refetch). */}
-        <RunwayWind key={`${fw.latitude.toFixed(2)},${fw.longitude.toFixed(2)}`} fw={fw} t={t} tag={tag} />
+        <RunwayWind fw={fw} t={t} tag={tag} heading={heading} onHeading={setHeading} />
         <WindsAloft fw={fw} t={t} tag={tag} />
       </div>
 
@@ -179,7 +186,7 @@ export function FlugwetterView() {
       </motion.div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <CategoryTimeline fw={fw} t={t} tag={tag} />
+        <CategoryTimeline fw={fw} t={t} tag={tag} heading={heading} />
         <CloudDecks fw={fw} t={t} tag={tag} />
       </div>
 
@@ -339,17 +346,14 @@ function designator(headingDeg: number): string {
   return String(num).padStart(2, "0");
 }
 
-function RunwayWind({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
+function RunwayWind({ fw, t, tag, heading, onHeading }: { fw: Flugwetter; t: T; tag: string; heading: number; onHeading: (h: number) => void }) {
   const { windKt, gustKt, windDir } = fw.surface;
-  // Default the runway to point INTO the wind (max headwind, min crosswind),
-  // rounded to the nearest 10° (a runway designator). The user steps from there.
-  const [heading, setHeading] = useState(() => (Math.round(windDir / 10) * 10) % 360);
   const xw = crosswindKt(windKt, windDir, heading);
   const xwGust = crosswindKt(gustKt, windDir, heading);
   const hw = headwindKt(windKt, windDir, heading);
   const side = crosswindSide(windDir, heading);
   const tail = hw < 0;
-  const step = (delta: number) => setHeading((h) => (((h + delta) % 360) + 360) % 360);
+  const step = (delta: number) => onHeading(heading + delta);
 
   return (
     <GlassCard edge="ring" className="lg:col-span-2">
@@ -727,9 +731,9 @@ function QnhTile({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
 
 /* --------------------------- 24h category timeline ------------------------ */
 
-function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
+function CategoryTimeline({ fw, t, tag, heading }: { fw: Flugwetter; t: T; tag: string; heading: number }) {
   const reduce = useReducedMotion();
-  const [metric, setMetric] = useState<"cat" | "ceil" | "vis">("cat");
+  const [metric, setMetric] = useState<"cat" | "ceil" | "vis" | "xw">("cat");
   const hours = fw.hours;
   const labels = hours.map((h) => h.time.slice(11, 16));
   const tickEvery = Math.max(1, Math.ceil(hours.length / 6));
@@ -741,6 +745,10 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
   // Die Leiste selbst ist eine Farbfolge — am Screenreader bleibt davon nichts. Derselbe
   // Verlauf als Satz: "VFR 13:00–04:00, LIFR 05:00–09:00". Die Fugen kommen aus den
   // Sprachhelfern, damit japanisch nicht mitten im Satz ASCII-Kommas stehen.
+  // Seitenwind der gewaehlten Piste ueber die naechsten 24 h. Die stuendlichen Windreihen
+  // wurden immer schon geholt, gelesen wurde bisher nur die aktuelle Stunde — die Pistenkarte
+  // beantwortete damit "jetzt", nicht "heute Nachmittag", und genau das plant man.
+  const xwSeries = hours.map((h) => crosswindKt(h.windKt, h.windDir, heading));
   const spoken = listJoin(
     categoryRuns(hours).map((r) =>
       r.from === r.to ? `${r.category} ${labels[r.from]}` : `${r.category} ${wideRange(labels[r.from], labels[r.to], tag)}`,
@@ -759,7 +767,10 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
   }
   return (
     <GlassCard edge="ring" className="lg:col-span-2">
-      <div className="flex items-center justify-between gap-3">
+      {/* Mit dem vierten Reiter passt die Leiste neben dem Titel nicht mehr in eine schmale
+          Karte - der Titel brach um und die Reiter schoben sich darueber (gemessen bei 400 px,
+          24.09.2026). Unter sm steht die Leiste daher unter dem Titel. */}
+      <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
         <CardLabel>{t("fw.timeline")}</CardLabel>
         <Segmented
           ariaLabel={t("fw.timeline")}
@@ -769,6 +780,7 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
             { key: "cat", label: t("fw.category") },
             { key: "ceil", label: t("fw.ceiling") },
             { key: "vis", label: t("m.visibility") },
+            { key: "xw", label: t("fw.crosswind") },
           ]}
         />
       </div>
@@ -857,7 +869,7 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
                 }}
                 ariaLabel={`${t("fw.timeline")} · ${t("fw.ceiling")}`}
               />
-            ) : (
+            ) : metric === "vis" ? (
               <Sparkline
                 values={hours.map((h) => Math.min(h.visibilitySm, 10))}
                 times={labels}
@@ -883,6 +895,35 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
                   };
                 }}
                 ariaLabel={`${t("fw.timeline")} · ${t("m.visibility")}`}
+              />
+            ) : (
+              <Sparkline
+                values={xwSeries}
+                times={labels}
+                color={ACCENTS.mod}
+                height={120}
+                interactive
+                zeroBaseline
+                // Dieselben Schwellen, die die Pistenkarte faerbt: ab 8 kt wird es Arbeit,
+                // ab 15 kt ist es fuer viele Muster und Lizenzen die Grenze.
+                bands={[
+                  { from: 8, to: 15, color: ACCENTS.warn, opacity: 0.1 },
+                  { from: 15, to: 60, color: ACCENTS.bad, opacity: 0.13 },
+                ]}
+                formatValue={(v) => `${n0(v, tag)} kt`}
+                tip={(i) => {
+                  const xw = xwSeries[i];
+                  const c = xw >= 15 ? ACCENTS.bad : xw >= 8 ? ACCENTS.warn : ACCENTS.good;
+                  return {
+                    label: labels[i],
+                    value: `${n0(xw, tag)} kt`,
+                    sub: `${t("m.wind")} ${n0(hours[i].windKt, tag)} kt ${compass(hours[i].windDir, tag)}`,
+                    delta: hours[i].gustKt > hours[i].windKt + 0.5 ? `G ${n0(crosswindKt(hours[i].gustKt, hours[i].windDir, heading), tag)} kt` : undefined,
+                    deltaColor: c,
+                    accent: c,
+                  };
+                }}
+                ariaLabel={`${t("fw.crosswind")} · ${t("fw.runway")} ${designator(heading)}`}
               />
             )}
           </motion.div>
