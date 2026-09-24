@@ -38,10 +38,8 @@ export function NewsCards({
           <div className="relative flex items-center justify-between gap-3">
             <h2 className="flex min-w-0 items-center gap-2">
               {cc ? <Flag code={cc} className="size-4 shrink-0 rounded-[3px]" /> : <Globe2 className="size-4 shrink-0 text-ink-dim" aria-hidden="true" />}
-              {/* Zwei Zeilen statt drei Punkte, wie auf den Laenderkarten von Strand-, Ski- und
-                  Staedte-Hub (v1.34.59). Hier war es auf Russisch zu sehen: "Соединенные Штаты"
-                  braucht 172 px und hatte bei 320 px 163 (gemessen 24.09.2026). */}
-              <span className="line-clamp-2 hyphens-auto text-sm font-semibold leading-snug text-ink">{heading}</span>
+              {/* Kein Deckel auf einer Ueberschrift — siehe Strand-Hub, dieselbe Laenderkarte. */}
+              <span className="hyphens-auto text-sm font-semibold leading-snug text-ink">{heading}</span>
             </h2>
             <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-veil px-2 py-0.5 text-[11px] font-semibold tabular-nums text-ink-dim">
               <Newspaper className="size-3" aria-hidden="true" />
