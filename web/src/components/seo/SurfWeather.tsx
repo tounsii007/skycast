@@ -19,6 +19,7 @@ import { surfQuality } from "@/lib/surf-server";
 import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
 import { aqiUi } from "@/lib/seo/seo-page-labels";
 import { formatHours } from "@/lib/seo/tz-offset";
+import { numRange } from "@/lib/i18n-punctuation";
 import { nearbySurfSpotsWithKm } from "@/lib/seo/surf-spots";
 import { slugify } from "@/lib/slug";
 import { hasSurfData } from "@/lib/seo/data-quality";
@@ -174,7 +175,9 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
       if (last && last.k === k) last.to = h.time;
       else spans.push({ k, from: h.time, to: h.time });
     });
-    return spans.map((sp) => `${p(`quality.${sp.k}`)}: ${hm(sp.from)}–${hm(sp.to)}`).join(". ");
+    // numRange statt eines selbstgebauten Halbgeviertstrichs: die Bereichsschreibung haengt an
+    // der Sprache (japanisch 〜, arabisch mit eigener Richtung). Ein Waechter prueft genau das.
+    return spans.map((sp) => `${p(`quality.${sp.k}`)}: ${numRange(hm(sp.from), hm(sp.to), lang)}`).join(". ");
   })();
 
   const summary = p("summary", {
