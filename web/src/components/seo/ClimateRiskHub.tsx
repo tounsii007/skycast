@@ -60,11 +60,17 @@ export async function ClimateRiskHub({ lang = "en" }: { lang?: string }) {
           <ul className={`mt-3 grid ${PLACE_GRID_COLS} gap-x-4 gap-y-1.5`}>
             {cities.map((d) => (
               <li key={`${d.cc}/${d.slug}`}>
-                {/* Grown to the 44px touch guidance on coarse pointers via padding (keeps
-                    items-baseline); see HomeExplore for the reasoning. */}
-                <Link href={`${prefix}/climate-risk/${d.slug}`} className="group flex items-baseline justify-between gap-2 rounded-lg px-1 py-0.5 text-sm transition hover:bg-veil pointer-coarse:py-3">
-                  <span className="min-w-10 truncate font-medium text-ink group-hover:underline">{localizedCity(d.name, lang, d.cc)}</span>
-                  <span className="min-w-0 truncate text-xs text-muted">{localizedCountry(d.cc, lang, countryName(d.cc))}</span>
+                {/* STADT OBEN, LAND DARUNTER — nicht beide in EINE Zeile. Sie standen als
+                    `justify-between` nebeneinander und teilten sich den Eintrag. Gemessen am
+                    24.09.2026 (npm run hub:audit) kuerzte das BEIDE, auf jeder Breite von 320 bis
+                    1.280: "Neumarkt in der Oberpfalz" braucht 187 px und hatte 117,
+                    "جمهورية أفريقيا الوسطى" braucht 188 und hatte 93. Zwei Namen koennen sich eine
+                    250-px-Spalte nicht teilen; untereinander hat jeder die ganze Breite. Die Zeile
+                    ist damit nebenbei ueber 40 px hoch — die Tastgroesse, die vorher eine eigene
+                    `pointer-coarse`-Regel besorgen musste. */}
+                <Link href={`${prefix}/climate-risk/${d.slug}`} className="group flex flex-col rounded-lg px-1 py-1.5 transition hover:bg-veil">
+                  <span className="truncate text-sm font-medium text-ink group-hover:underline">{localizedCity(d.name, lang, d.cc)}</span>
+                  <span className="truncate text-xs leading-tight text-muted">{localizedCountry(d.cc, lang, countryName(d.cc))}</span>
                 </Link>
               </li>
             ))}
