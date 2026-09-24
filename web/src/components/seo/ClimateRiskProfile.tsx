@@ -376,6 +376,26 @@ function WarmingHero({ brief, t, lang, nAdverse, nBenign, cityName }: { brief: C
             <span>{t.stripesCaption}</span>
             <span>{stripes.at(-1)!.year}</span>
           </div>
+          {/* Die Streifen sind der reinste Fall der ganzen Pruefung: ueber hundert Balken, die
+              AUSSCHLIESSLICH ueber Farbe sprechen - kein Text, keine Achse, keine Zahl. Was die
+              Farbe traegt, ist die ABWEICHUNG vom Basiszeitraum, nicht die Temperatur; beide
+              stehen deshalb in der Tabelle, sonst fehlte genau das, was das Bild zeigt.
+
+              Eine Tabelle und kein Satz: bei 120 Jahren waere ein Satz eine Zahlenkette, die man
+              von vorn bis hinten anhoeren muesste. Eine Tabelle laesst sich zeilenweise
+              durchgehen und anspringen. Dasselbe Muster wie in WarmingStripes.tsx. */}
+          <table className="sr-only">
+            <caption>{fillCr(t.stripesAria, { city: cityName, y1: stripes[0].year, y2: stripes.at(-1)!.year })}</caption>
+            <tbody>
+              {stripes.map((s) => (
+                <tr key={s.year}>
+                  <th scope="row">{s.year}</th>
+                  <td>{s.temp.toFixed(1)} °C</td>
+                  <td>{signed(s.temp - baseMean, 1)} °C</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
       <div className="flex flex-wrap items-end justify-between gap-4 p-5">
