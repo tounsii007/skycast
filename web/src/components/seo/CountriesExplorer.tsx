@@ -8,6 +8,7 @@
 // filter. SSR (default 'en') renders the English title for SEO; the user sees their language.
 import { ViewTitle } from "@/components/shell/ViewTitle";
 import { SearchField } from "@/components/ui/SearchField";
+import { LetterBar } from "@/components/ui/LetterBar";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowDownAZ, Thermometer } from "lucide-react";
@@ -254,33 +255,16 @@ export function CountriesExplorer({ countries, temps, lang, ssr }: { countries: 
 
       {/* A–Z jump bar — filter the grid to countries whose localized name starts with a letter.
           Hidden while searching; letters with no country in the current region are disabled. */}
-      {!searching && barLetters.length > 0 && (
-        <div className="flex flex-wrap gap-1" role="group" aria-label={t("ctry.title")}>
-          <button
-            type="button"
-            onClick={() => setLetter(null)}
-            aria-pressed={!letter}
-            className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${!letter ? "bg-brand/20 text-brand ring-1 ring-brand/40" : "bg-veil text-ink-soft hover:bg-veil-strong hover:text-ink"}`}
-          >
-            {t("evh.filterAll")}
-          </button>
-          {barLetters.map((L) => {
-            const has = availableLetters.has(L);
-            const sel = letter === L;
-            return (
-              <button
-                key={L}
-                type="button"
-                disabled={!has}
-                onClick={() => setLetter(sel ? null : L)}
-                aria-pressed={sel}
-                className={`min-w-[1.9rem] rounded-lg px-2 py-1 text-xs font-semibold tabular-nums transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${sel ? "bg-brand/20 text-brand ring-1 ring-brand/40" : has ? "bg-veil text-ink-soft hover:bg-veil-strong hover:text-ink" : "cursor-default text-ink-dim/30"}`}
-              >
-                {L}
-              </button>
-            );
-          })}
-        </div>
+      {!searching && (
+        <LetterBar
+          letters={barLetters}
+          available={availableLetters}
+          value={letter}
+          onSelect={(L) => setLetter(L)}
+          allLabel={t("evh.filterAll")}
+          allActive={!letter}
+          groupLabel={t("ctry.title")}
+        />
       )}
 
       {/* Sort toggle — same affordance as the city list (A–Z / warmest). Hidden while
