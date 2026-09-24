@@ -118,12 +118,13 @@ export async function ViewExplore({ view, lang }: { view: string; lang?: string 
                 // viewCityTarget only ever returns /weather/…, /pollen/… or /air-quality/… —
                 // all three have app/(intl)/[lang]/…/[...slug] twins, so the prefix always resolves.
                 href={`${prefix}${viewCityTarget(view, c.path)}`}
-                // Grown to the 44px touch guidance on coarse pointers via padding (keeps
-                // items-baseline); see HomeExplore for the reasoning.
-                className="group flex items-baseline justify-between gap-2 rounded-lg px-1 py-0.5 text-sm transition hover:bg-veil pointer-coarse:py-3"
+                // Stadt oben, Land darunter — siehe ClimateRiskHub: nebeneinander kuerzte es
+                // beide. Zwei Zeilen machen den Eintrag zugleich hoch genug fuer einen Finger,
+                // wofuer hier eine eigene `pointer-coarse:py-3`-Regel stand.
+                className="group flex flex-col rounded-lg px-1 py-1.5 transition hover:bg-veil"
               >
-                <span className="min-w-10 truncate font-medium text-ink group-hover:underline">{localizedCity(c.name, l, c.countryCode)}</span>
-                <span className="min-w-0 truncate text-xs text-muted">
+                <span className="truncate text-sm font-medium text-ink group-hover:underline">{localizedCity(c.name, l, c.countryCode)}</span>
+                <span className="truncate text-xs leading-tight text-muted">
                   {localizedCountry(c.countryCode, l, countryName(c.countryCode))}
                 </span>
               </Link>

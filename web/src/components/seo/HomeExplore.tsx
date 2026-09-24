@@ -63,12 +63,12 @@ export async function HomeExplore({ lang }: { lang?: string } = {}) {
             <li key={c.path}>
               <Link
                 href={`${prefix}${c.path}`}
-                // py-0.5 leaves these 24px tall — WCAG 2.2 AA (24x24) is met. The former
-                // pointer-coarse:py-3 is gone: the grid only renders for fine pointers now.
-                className="group flex items-baseline justify-between gap-2 rounded-lg px-1 py-0.5 text-sm transition hover:bg-veil"
+                // Stadt oben, Land darunter — siehe ClimateRiskHub: nebeneinander kuerzte es
+                // beide, sobald der Eintrag unter ~250 px faellt.
+                className="group flex flex-col rounded-lg px-1 py-1.5 transition hover:bg-veil"
               >
-                <span className="min-w-10 truncate font-medium text-ink group-hover:underline">{localizedCity(c.name, l, c.countryCode)}</span>
-                <span className="min-w-0 truncate text-xs text-muted">{localizedCountry(c.countryCode, l, countryName(c.countryCode))}</span>
+                <span className="truncate text-sm font-medium text-ink group-hover:underline">{localizedCity(c.name, l, c.countryCode)}</span>
+                <span className="truncate text-xs leading-tight text-muted">{localizedCountry(c.countryCode, l, countryName(c.countryCode))}</span>
               </Link>
             </li>
           ))}
