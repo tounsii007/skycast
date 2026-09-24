@@ -20434,6 +20434,45 @@ for (const [loc, dict] of Object.entries(LR_PHASE_EXTRA)) {
   EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
 }
 
+// Kennzahlen des Rueckblicks: die Strecken und Tageszaehlungen aus history-indices. Die
+// Schwellen sind die ueblichen Klimaindizes (Regentag ab 1 mm, Frost unter 0 Grad, Sommertag
+// ab 25, heisser Tag ab 30), damit die Zahlen mit denen der Wetterdienste vergleichbar sind.
+const HIST_INDEX_EXTRA: Record<string, Dict> = {
+  en: { "hist.indices": "Indices", "hist.dryStreak": "Dry spell", "hist.wetStreak": "Wet spell", "hist.wetDays": "Wet days", "hist.frostDays": "Frost days", "hist.iceDays": "Ice days", "hist.summerDays": "Summer days", "hist.hotDays": "Hot days" },
+  de: { "hist.indices": "Kennzahlen", "hist.dryStreak": "Trockenstrecke", "hist.wetStreak": "Regenstrecke", "hist.wetDays": "Regentage", "hist.frostDays": "Frosttage", "hist.iceDays": "Eistage", "hist.summerDays": "Sommertage", "hist.hotDays": "Heiße Tage" },
+  fr: { "hist.indices": "Indices", "hist.dryStreak": "Période sèche", "hist.wetStreak": "Période pluvieuse", "hist.wetDays": "Jours de pluie", "hist.frostDays": "Jours de gel", "hist.iceDays": "Jours sans dégel", "hist.summerDays": "Jours d'été", "hist.hotDays": "Jours chauds" },
+  es: { "hist.indices": "Índices", "hist.dryStreak": "Racha seca", "hist.wetStreak": "Racha lluviosa", "hist.wetDays": "Días de lluvia", "hist.frostDays": "Días de helada", "hist.iceDays": "Días de hielo", "hist.summerDays": "Días de verano", "hist.hotDays": "Días cálidos" },
+  it: { "hist.indices": "Indici", "hist.dryStreak": "Periodo secco", "hist.wetStreak": "Periodo piovoso", "hist.wetDays": "Giorni di pioggia", "hist.frostDays": "Giorni di gelo", "hist.iceDays": "Giorni di ghiaccio", "hist.summerDays": "Giorni estivi", "hist.hotDays": "Giorni caldi" },
+  pt: { "hist.indices": "Índices", "hist.dryStreak": "Período seco", "hist.wetStreak": "Período chuvoso", "hist.wetDays": "Dias de chuva", "hist.frostDays": "Dias de geada", "hist.iceDays": "Dias de gelo", "hist.summerDays": "Dias de verão", "hist.hotDays": "Dias quentes" },
+  ca: { "hist.indices": "Índexs", "hist.dryStreak": "Període sec", "hist.wetStreak": "Període plujós", "hist.wetDays": "Dies de pluja", "hist.frostDays": "Dies de glaçada", "hist.iceDays": "Dies de gel", "hist.summerDays": "Dies d'estiu", "hist.hotDays": "Dies calorosos" },
+  ro: { "hist.indices": "Indici", "hist.dryStreak": "Perioadă uscată", "hist.wetStreak": "Perioadă ploioasă", "hist.wetDays": "Zile cu ploaie", "hist.frostDays": "Zile cu îngheț", "hist.iceDays": "Zile de iarnă", "hist.summerDays": "Zile de vară", "hist.hotDays": "Zile caniculare" },
+  nl: { "hist.indices": "Kengetallen", "hist.dryStreak": "Droge periode", "hist.wetStreak": "Natte periode", "hist.wetDays": "Regendagen", "hist.frostDays": "Vorstdagen", "hist.iceDays": "IJsdagen", "hist.summerDays": "Zomerse dagen", "hist.hotDays": "Warme dagen" },
+  sv: { "hist.indices": "Nyckeltal", "hist.dryStreak": "Torrperiod", "hist.wetStreak": "Regnperiod", "hist.wetDays": "Regndagar", "hist.frostDays": "Frostdagar", "hist.iceDays": "Isdagar", "hist.summerDays": "Sommardagar", "hist.hotDays": "Varma dagar" },
+  da: { "hist.indices": "Nøgletal", "hist.dryStreak": "Tør periode", "hist.wetStreak": "Regnperiode", "hist.wetDays": "Regndage", "hist.frostDays": "Frostdage", "hist.iceDays": "Isdage", "hist.summerDays": "Sommerdage", "hist.hotDays": "Varme dage" },
+  nb: { "hist.indices": "Nøkkeltall", "hist.dryStreak": "Tørrperiode", "hist.wetStreak": "Regnperiode", "hist.wetDays": "Regndager", "hist.frostDays": "Frostdager", "hist.iceDays": "Isdager", "hist.summerDays": "Sommerdager", "hist.hotDays": "Varme dager" },
+  is: { "hist.indices": "Lykiltölur", "hist.dryStreak": "Þurrkatíð", "hist.wetStreak": "Vætutíð", "hist.wetDays": "Úrkomudagar", "hist.frostDays": "Frostdagar", "hist.iceDays": "Ísdagar", "hist.summerDays": "Sumardagar", "hist.hotDays": "Hitadagar" },
+  fi: { "hist.indices": "Tunnusluvut", "hist.dryStreak": "Poutajakso", "hist.wetStreak": "Sadejakso", "hist.wetDays": "Sadepäivät", "hist.frostDays": "Pakkaspäivät", "hist.iceDays": "Jääpäivät", "hist.summerDays": "Hellepäivät", "hist.hotDays": "Kuumat päivät" },
+  pl: { "hist.indices": "Wskaźniki", "hist.dryStreak": "Okres suchy", "hist.wetStreak": "Okres deszczowy", "hist.wetDays": "Dni z deszczem", "hist.frostDays": "Dni mrozowe", "hist.iceDays": "Dni lodowe", "hist.summerDays": "Dni letnie", "hist.hotDays": "Dni upalne" },
+  ru: { "hist.indices": "Показатели", "hist.dryStreak": "Сухой период", "hist.wetStreak": "Дождливый период", "hist.wetDays": "Дни с осадками", "hist.frostDays": "Морозные дни", "hist.iceDays": "Ледяные дни", "hist.summerDays": "Летние дни", "hist.hotDays": "Жаркие дни" },
+  uk: { "hist.indices": "Показники", "hist.dryStreak": "Сухий період", "hist.wetStreak": "Дощовий період", "hist.wetDays": "Дні з опадами", "hist.frostDays": "Морозні дні", "hist.iceDays": "Льодові дні", "hist.summerDays": "Літні дні", "hist.hotDays": "Спекотні дні" },
+  cs: { "hist.indices": "Ukazatele", "hist.dryStreak": "Suché období", "hist.wetStreak": "Deštivé období", "hist.wetDays": "Dny se srážkami", "hist.frostDays": "Mrazové dny", "hist.iceDays": "Ledové dny", "hist.summerDays": "Letní dny", "hist.hotDays": "Tropické dny" },
+  sk: { "hist.indices": "Ukazovatele", "hist.dryStreak": "Suché obdobie", "hist.wetStreak": "Daždivé obdobie", "hist.wetDays": "Dni so zrážkami", "hist.frostDays": "Mrazové dni", "hist.iceDays": "Ľadové dni", "hist.summerDays": "Letné dni", "hist.hotDays": "Tropické dni" },
+  sl: { "hist.indices": "Kazalniki", "hist.dryStreak": "Suho obdobje", "hist.wetStreak": "Deževno obdobje", "hist.wetDays": "Dnevi s padavinami", "hist.frostDays": "Hladni dnevi", "hist.iceDays": "Ledeni dnevi", "hist.summerDays": "Topli dnevi", "hist.hotDays": "Vroči dnevi" },
+  hr: { "hist.indices": "Pokazatelji", "hist.dryStreak": "Suho razdoblje", "hist.wetStreak": "Kišno razdoblje", "hist.wetDays": "Kišni dani", "hist.frostDays": "Mrazni dani", "hist.iceDays": "Ledeni dani", "hist.summerDays": "Ljetni dani", "hist.hotDays": "Vrući dani" },
+  bg: { "hist.indices": "Показатели", "hist.dryStreak": "Сух период", "hist.wetStreak": "Дъждовен период", "hist.wetDays": "Дни с валежи", "hist.frostDays": "Мразовити дни", "hist.iceDays": "Ледени дни", "hist.summerDays": "Летни дни", "hist.hotDays": "Горещи дни" },
+  lv: { "hist.indices": "Rādītāji", "hist.dryStreak": "Sauss posms", "hist.wetStreak": "Lietains posms", "hist.wetDays": "Dienas ar nokrišņiem", "hist.frostDays": "Salnas dienas", "hist.iceDays": "Ledus dienas", "hist.summerDays": "Vasaras dienas", "hist.hotDays": "Karstas dienas" },
+  et: { "hist.indices": "Näitajad", "hist.dryStreak": "Kuiv periood", "hist.wetStreak": "Sajune periood", "hist.wetDays": "Sajused päevad", "hist.frostDays": "Külmapäevad", "hist.iceDays": "Jääpäevad", "hist.summerDays": "Suvepäevad", "hist.hotDays": "Kuumad päevad" },
+  lt: { "hist.indices": "Rodikliai", "hist.dryStreak": "Sausas laikotarpis", "hist.wetStreak": "Lietingas laikotarpis", "hist.wetDays": "Lietingos dienos", "hist.frostDays": "Šalnos dienos", "hist.iceDays": "Ledo dienos", "hist.summerDays": "Vasaros dienos", "hist.hotDays": "Karštos dienos" },
+  hu: { "hist.indices": "Mutatók", "hist.dryStreak": "Száraz szakasz", "hist.wetStreak": "Csapadékos szakasz", "hist.wetDays": "Csapadékos napok", "hist.frostDays": "Fagyos napok", "hist.iceDays": "Téli napok", "hist.summerDays": "Nyári napok", "hist.hotDays": "Hőségnapok" },
+  el: { "hist.indices": "Δείκτες", "hist.dryStreak": "Ξηρή περίοδος", "hist.wetStreak": "Βροχερή περίοδος", "hist.wetDays": "Ημέρες βροχής", "hist.frostDays": "Ημέρες παγετού", "hist.iceDays": "Ημέρες πάγου", "hist.summerDays": "Θερινές ημέρες", "hist.hotDays": "Ζεστές ημέρες" },
+  tr: { "hist.indices": "Göstergeler", "hist.dryStreak": "Kurak dönem", "hist.wetStreak": "Yağışlı dönem", "hist.wetDays": "Yağışlı gün", "hist.frostDays": "Donlu gün", "hist.iceDays": "Buzlu gün", "hist.summerDays": "Yaz günü", "hist.hotDays": "Sıcak gün" },
+  ar: { "hist.indices": "المؤشرات", "hist.dryStreak": "فترة جافة", "hist.wetStreak": "فترة ممطرة", "hist.wetDays": "أيام ممطرة", "hist.frostDays": "أيام صقيع", "hist.iceDays": "أيام متجمدة", "hist.summerDays": "أيام صيفية", "hist.hotDays": "أيام حارة" },
+  fa: { "hist.indices": "شاخص‌ها", "hist.dryStreak": "دوره خشک", "hist.wetStreak": "دوره بارانی", "hist.wetDays": "روزهای بارانی", "hist.frostDays": "روزهای یخبندان", "hist.iceDays": "روزهای انجماد", "hist.summerDays": "روزهای تابستانی", "hist.hotDays": "روزهای گرم" },
+};
+for (const [loc, dict] of Object.entries(HIST_INDEX_EXTRA)) {
+  EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
+}
+
 // Plain-language labels for the longrange confidence cone (v1.26.56): what P50 and the P10–P90
 // band MEAN, and how many ensemble runs stand behind them. {n} stays verbatim; languages whose
 // noun would have to agree with the number use a "label: {n}" form instead.

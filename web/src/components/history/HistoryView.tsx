@@ -22,6 +22,7 @@ import { wideRange } from "@/lib/i18n-punctuation";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { useHistory } from "@/lib/hooks";
 import { historyTrends, windRose, type HistoryDay } from "@/lib/history";
+import { dayCounts, longestDryStreak, longestWetStreak } from "@/lib/history-indices";
 import { compass, fmtNum, fmtPrecip, fmtSpeed, fmtTemp, speedUnit, tempColor, tempInk, toSpeed, toTemp } from "@/lib/units";
 import { ACCENTS, BRAND } from "@/lib/colors";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
@@ -335,6 +336,8 @@ export function HistoryView() {
         </GlassCard>
       </div>
 
+      <IndexRow days={d} t={t} tag={tag} fmtDay={fmtDay} />
+
       {/* Day-by-day temperature ribbon — full width. */}
       <GlassCard edge="breathe">
         <div className="flex items-center justify-between">
@@ -387,6 +390,59 @@ export function HistoryView() {
         </div>
       </GlassCard>
     </div>
+  );
+}
+
+/**
+ * Kennzahlen des Zeitraums: die Strecken und Tageszaehlungen.
+ *
+ * Die Ansicht nannte Summen und die beiden Enden der Reihe - waermster Tag, kaeltester Tag,
+ * 62 mm gesamt. Was dazwischen lag, stand nirgends: wie lange es am Stueck trocken war, an wie
+ * vielen Tagen ueberhaupt Regen fiel, wie viele Frost- oder Sommertage der Monat hatte. Genau
+ * daraus besteht aber die Erinnerung an einen Zeitraum.
+ *
+ * Gezeigt wird nur, was es gab: eine Null-Kachel ("0 Eistage") ist keine Auskunft, sondern
+ * Fuellmaterial. Die Strecken bekommen ihre Tage als Balkenanteil, damit "acht von dreissig"
+ * auch ohne Rechnen sichtbar ist.
+ */
+function IndexRow({ days, t, tag, fmtDay }: { days: HistoryDay[]; t: (k: string) => string; tag: string; fmtDay: (iso: string) => string }) {
+  const counts = useMemo(() => dayCounts(days), [days]);
+  const dry = useMemo(() => longestDryStreak(days), [days]);
+  const wet = useMemo(() => longestWetStreak(days), [days]);
+  if (days.length === 0) return null;
+
+  const n = days.length;
+  const tiles: Array<{ key: string; label: string; value: number; caption: string; color: string; share: number }> = [];
+  if (dry) tiles.push({ key: "dry", label: t("hist.dryStreak"), value: dry.days, caption: wideRange(fmtDay(days[dry.from].date), fmtDay(days[dry.to].date), tag), color: ACCENTS.mod, share: dry.days / n });
+  if (wet) tiles.push({ key: "wet", label: t("hist.wetStreak"), value: wet.days, caption: wideRange(fmtDay(days[wet.from].date), fmtDay(days[wet.to].date), tag), color: BRAND, share: wet.days / n });
+  const dayShare = (v: number) => v / n;
+  const countCaption = `${t("hist.windowDays").replace("{n}", fmtNum(n, tag))}`;
+  if (counts.wet > 0) tiles.push({ key: "wetDays", label: t("hist.wetDays"), value: counts.wet, caption: countCaption, color: ACCENTS.info, share: dayShare(counts.wet) });
+  if (counts.summer > 0) tiles.push({ key: "summer", label: t("hist.summerDays"), value: counts.summer, caption: countCaption, color: ACCENTS.mod, share: dayShare(counts.summer) });
+  if (counts.hot > 0) tiles.push({ key: "hot", label: t("hist.hotDays"), value: counts.hot, caption: countCaption, color: ACCENTS.hot, share: dayShare(counts.hot) });
+  if (counts.frost > 0) tiles.push({ key: "frost", label: t("hist.frostDays"), value: counts.frost, caption: countCaption, color: ACCENTS.cold, share: dayShare(counts.frost) });
+  if (counts.ice > 0) tiles.push({ key: "ice", label: t("hist.iceDays"), value: counts.ice, caption: countCaption, color: ACCENTS.extreme, share: dayShare(counts.ice) });
+  if (tiles.length === 0) return null;
+
+  return (
+    <GlassCard edge="ring">
+      <CardLabel>{t("hist.indices")}</CardLabel>
+      <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-6">
+        {tiles.map((x) => (
+          <div key={x.key} className="metric-tile px-3.5 py-3">
+            <div className="relative truncate text-[11px] font-medium text-ink-dim">{x.label}</div>
+            <div className="relative tnum mt-2 text-xl font-semibold leading-none" style={{ color: x.color }}>
+              <CountUp value={x.value} format={(v) => fmtNum(Math.round(v), tag)} />
+            </div>
+            {/* Anteil am Zeitraum: "acht von dreissig" ohne Rechnen. */}
+            <div className="relative mt-2 h-1 overflow-hidden rounded-full bg-veil" dir="ltr" aria-hidden="true">
+              <span className="block h-full rounded-full" style={{ width: `${Math.min(100, x.share * 100)}%`, background: x.color }} />
+            </div>
+            <div className="relative mt-1.5 truncate text-[11px] text-ink-dim">{x.caption}</div>
+          </div>
+        ))}
+      </div>
+    </GlassCard>
   );
 }
 
