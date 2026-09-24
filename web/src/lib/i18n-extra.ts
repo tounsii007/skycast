@@ -20516,6 +20516,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "light",
     "fw.shearMod": "moderate",
     "fw.shearStrong": "strong",
+    "fw.nextChange": "Next change",
+    "fw.noChange": "No change in 24 h",
   },
   "de": {
     "nav.flight": "Flugwetter",
@@ -20555,6 +20557,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "leicht",
     "fw.shearMod": "mäßig",
     "fw.shearStrong": "stark",
+    "fw.nextChange": "Nächster Wechsel",
+    "fw.noChange": "Kein Wechsel in 24 h",
   },
   "fr": {
     "nav.flight": "Météo aéronautique",
@@ -20594,6 +20598,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "légère",
     "fw.shearMod": "modérée",
     "fw.shearStrong": "forte",
+    "fw.nextChange": "Prochain changement",
+    "fw.noChange": "Aucun changement en 24 h",
   },
   "es": {
     "nav.flight": "Meteorología aeronáutica",
@@ -20633,6 +20639,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "ligera",
     "fw.shearMod": "moderada",
     "fw.shearStrong": "fuerte",
+    "fw.nextChange": "Próximo cambio",
+    "fw.noChange": "Sin cambios en 24 h",
   },
   "it": {
     "nav.flight": "Meteo aeronautico",
@@ -20672,6 +20680,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "leggero",
     "fw.shearMod": "moderato",
     "fw.shearStrong": "forte",
+    "fw.nextChange": "Prossimo cambio",
+    "fw.noChange": "Nessun cambio in 24 h",
   },
   "pt": {
     "nav.flight": "Meteorologia aeronáutica",
@@ -20711,6 +20721,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "ligeira",
     "fw.shearMod": "moderada",
     "fw.shearStrong": "forte",
+    "fw.nextChange": "Próxima mudança",
+    "fw.noChange": "Sem mudanças em 24 h",
   },
   "nl": {
     "nav.flight": "Luchtvaartweer",
@@ -20750,6 +20762,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "licht",
     "fw.shearMod": "matig",
     "fw.shearStrong": "sterk",
+    "fw.nextChange": "Volgende wijziging",
+    "fw.noChange": "Geen wijziging in 24 u",
   },
   "pl": {
     "nav.flight": "Pogoda lotnicza",
@@ -20789,6 +20803,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "słaby",
     "fw.shearMod": "umiarkowany",
     "fw.shearStrong": "silny",
+    "fw.nextChange": "Następna zmiana",
+    "fw.noChange": "Bez zmian przez 24 h",
   },
   "ru": {
     "nav.flight": "Авиапогода",
@@ -20828,6 +20844,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "слабый",
     "fw.shearMod": "умеренный",
     "fw.shearStrong": "сильный",
+    "fw.nextChange": "Следующее изменение",
+    "fw.noChange": "Без изменений 24 ч",
   },
   "uk": {
     "nav.flight": "Авіапогода",
@@ -20867,6 +20885,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "слабкий",
     "fw.shearMod": "помірний",
     "fw.shearStrong": "сильний",
+    "fw.nextChange": "Наступна зміна",
+    "fw.noChange": "Без змін 24 год",
   },
   "ro": {
     "nav.flight": "Vreme aviatică",
@@ -20906,6 +20926,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "slab",
     "fw.shearMod": "moderat",
     "fw.shearStrong": "puternic",
+    "fw.nextChange": "Următoarea schimbare",
+    "fw.noChange": "Fără schimbări în 24 h",
   },
   "el": {
     "nav.flight": "Αεροπορικός καιρός",
@@ -20945,6 +20967,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "ελαφριά",
     "fw.shearMod": "μέτρια",
     "fw.shearStrong": "ισχυρή",
+    "fw.nextChange": "Επόμενη μεταβολή",
+    "fw.noChange": "Καμία μεταβολή σε 24 ώ",
   },
   "cs": {
     "nav.flight": "Letecké počasí",
@@ -20984,6 +21008,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "slabý",
     "fw.shearMod": "mírný",
     "fw.shearStrong": "silný",
+    "fw.nextChange": "Další změna",
+    "fw.noChange": "Beze změny 24 h",
   },
   "sk": {
     "nav.flight": "Letecké počasie",
@@ -21023,6 +21049,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "slabý",
     "fw.shearMod": "mierny",
     "fw.shearStrong": "silný",
+    "fw.nextChange": "Ďalšia zmena",
+    "fw.noChange": "Bez zmeny 24 h",
   },
   "hu": {
     "nav.flight": "Repülési időjárás",
@@ -21062,6 +21090,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "enyhe",
     "fw.shearMod": "mérsékelt",
     "fw.shearStrong": "erős",
+    "fw.nextChange": "Következő változás",
+    "fw.noChange": "Nincs változás 24 óra alatt",
   },
   "sv": {
     "nav.flight": "Flygväder",
@@ -21101,6 +21131,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "lätt",
     "fw.shearMod": "måttlig",
     "fw.shearStrong": "kraftig",
+    "fw.nextChange": "Nästa förändring",
+    "fw.noChange": "Ingen förändring på 24 h",
   },
   "da": {
     "nav.flight": "Flyvevejr",
@@ -21140,6 +21172,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "let",
     "fw.shearMod": "moderat",
     "fw.shearStrong": "kraftig",
+    "fw.nextChange": "Næste ændring",
+    "fw.noChange": "Ingen ændring i 24 t",
   },
   "fi": {
     "nav.flight": "Lentosää",
@@ -21179,6 +21213,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "kevyt",
     "fw.shearMod": "kohtalainen",
     "fw.shearStrong": "voimakas",
+    "fw.nextChange": "Seuraava muutos",
+    "fw.noChange": "Ei muutosta 24 h",
   },
   "nb": {
     "nav.flight": "Flyvær",
@@ -21218,6 +21254,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "lett",
     "fw.shearMod": "moderat",
     "fw.shearStrong": "sterk",
+    "fw.nextChange": "Neste endring",
+    "fw.noChange": "Ingen endring på 24 t",
   },
   "bg": {
     "nav.flight": "Авиационно време",
@@ -21257,6 +21295,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "слаба",
     "fw.shearMod": "умерен",
     "fw.shearStrong": "силен",
+    "fw.nextChange": "Следваща промяна",
+    "fw.noChange": "Без промяна за 24 ч",
   },
   "hr": {
     "nav.flight": "Zrakoplovno vrijeme",
@@ -21296,6 +21336,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "slab",
     "fw.shearMod": "umjeren",
     "fw.shearStrong": "jak",
+    "fw.nextChange": "Sljedeća promjena",
+    "fw.noChange": "Bez promjene 24 h",
   },
   "sl": {
     "nav.flight": "Letalsko vreme",
@@ -21335,6 +21377,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "šibek",
     "fw.shearMod": "zmeren",
     "fw.shearStrong": "močan",
+    "fw.nextChange": "Naslednja sprememba",
+    "fw.noChange": "Brez spremembe 24 h",
   },
   "lt": {
     "nav.flight": "Aviacijos orai",
@@ -21374,6 +21418,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "silpnas",
     "fw.shearMod": "vidutinis",
     "fw.shearStrong": "stiprus",
+    "fw.nextChange": "Kitas pokytis",
+    "fw.noChange": "Jokių pokyčių per 24 val.",
   },
   "lv": {
     "nav.flight": "Aviācijas laiks",
@@ -21413,6 +21459,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "viegla",
     "fw.shearMod": "mērena",
     "fw.shearStrong": "spēcīga",
+    "fw.nextChange": "Nākamās izmaiņas",
+    "fw.noChange": "Nav izmaiņu 24 h",
   },
   "et": {
     "nav.flight": "Lennuilm",
@@ -21452,6 +21500,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "kerge",
     "fw.shearMod": "mõõdukas",
     "fw.shearStrong": "tugev",
+    "fw.nextChange": "Järgmine muutus",
+    "fw.noChange": "Muutusteta 24 h",
   },
   "ca": {
     "nav.flight": "Temps aeronàutic",
@@ -21491,6 +21541,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "lleu",
     "fw.shearMod": "moderat",
     "fw.shearStrong": "fort",
+    "fw.nextChange": "Pròxim canvi",
+    "fw.noChange": "Sense canvis en 24 h",
   },
   "is": {
     "nav.flight": "Flugveður",
@@ -21530,6 +21582,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "lítil",
     "fw.shearMod": "miðlungs",
     "fw.shearStrong": "mikil",
+    "fw.nextChange": "Næsta breyting",
+    "fw.noChange": "Engin breyting í 24 klst.",
   },
   "tr": {
     "nav.flight": "Havacılık hava durumu",
@@ -21569,6 +21623,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "hafif",
     "fw.shearMod": "orta",
     "fw.shearStrong": "kuvvetli",
+    "fw.nextChange": "Sonraki değişim",
+    "fw.noChange": "24 saatte değişim yok",
   },
   "ar": {
     "nav.flight": "طقس الطيران",
@@ -21608,6 +21664,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "خفيف",
     "fw.shearMod": "متوسط",
     "fw.shearStrong": "قوي",
+    "fw.nextChange": "التغير التالي",
+    "fw.noChange": "لا تغير خلال 24 ساعة",
   },
   "fa": {
     "nav.flight": "آب‌وهوای پرواز",
@@ -21647,6 +21705,8 @@ const FLUGWETTER_EXTRA: Record<string, Dict> = {
     "fw.shearLight": "خفیف",
     "fw.shearMod": "متوسط",
     "fw.shearStrong": "شدید",
+    "fw.nextChange": "تغییر بعدی",
+    "fw.noChange": "بدون تغییر در ۲۴ ساعت",
   },
 };
 

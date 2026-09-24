@@ -724,6 +724,8 @@ export const ui: Record<string, string> = {
  "fw.shearLight": "약함",
  "fw.shearMod": "보통",
  "fw.shearStrong": "강함",
+ "fw.nextChange": "다음 변화",
+ "fw.noChange": "24시간 변화 없음",
  "nav.severe": "기상 특보",
  "nav.severeShort": "악천후",
  "nav.more": "더 보기",

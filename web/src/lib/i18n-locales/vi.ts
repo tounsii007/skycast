@@ -724,6 +724,8 @@ export const ui: Record<string, string> = {
  "fw.shearLight": "nhẹ",
  "fw.shearMod": "trung bình",
  "fw.shearStrong": "mạnh",
+ "fw.nextChange": "Thay đổi tiếp theo",
+ "fw.noChange": "Không đổi trong 24 h",
  "nav.severe": "Cảnh báo thời tiết",
  "nav.severeShort": "Nguy hiểm",
  "nav.more": "Thêm",

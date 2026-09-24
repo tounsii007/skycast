@@ -28,6 +28,7 @@ import {
   type Flugwetter,
   type AloftLevel,
 } from "@/lib/flugwetter";
+import { nextCategoryChange, worstAhead } from "@/lib/flugwetter-outlook";
 import { compass, fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { svgCoord } from "@/lib/svg-coord";
@@ -731,6 +732,11 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
   const hours = fw.hours;
   const labels = hours.map((h) => h.time.slice(11, 16));
   const tickEvery = Math.max(1, Math.ceil(hours.length / 6));
+  // Die Leiste ZEIGTE den Verlauf, sagte ihn aber nicht: wer wissen wollte, wann es kippt,
+  // musste die Farbstreifen absuchen. Die Frage vor einem Flug ist aber nicht "wie sieht es
+  // aus", sondern "wie lange haelt es".
+  const change = nextCategoryChange(hours);
+  const worst = worstAhead(hours);
   if (hours.length === 0) {
     // Degrade gracefully (like WindsAloft) instead of a header + Segmented over a
     // blank strip — the HeatStrip/Sparkline both early-return null when empty.
@@ -755,6 +761,24 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
             { key: "vis", label: t("m.visibility") },
           ]}
         />
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+        {change ? (
+          <span className="rounded-lg px-2 py-1" style={{ background: tint(categoryColor(change.to), 12), color: categoryColor(change.to) }}>
+            {t("fw.nextChange")} · {change.to} {labels[change.index]}
+          </span>
+        ) : (
+          <span className="rounded-lg bg-veil px-2 py-1 text-ink-dim">
+            {t("fw.noChange")} · {hours[0].category}
+          </span>
+        )}
+        {/* Die schlechteste Stunde nur, wenn sie NICHT schon der naechste Wechsel ist — sonst
+            stuenden zwei Chips mit derselben Auskunft nebeneinander. */}
+        {worst && worst.index !== change?.index && (
+          <span className="rounded-lg px-2 py-1" style={{ background: tint(categoryColor(worst.category), 12), color: categoryColor(worst.category) }}>
+            {worst.category} {labels[worst.index]}
+          </span>
+        )}
       </div>
       <div className="mt-3">
         <AnimatePresence mode="wait" initial={false}>
