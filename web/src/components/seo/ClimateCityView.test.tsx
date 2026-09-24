@@ -100,6 +100,18 @@ describe("ClimateCityView", () => {
     expect(html).toContain("What is the hottest month in Munich?");
   });
 
+  // The twelve monthly bars were the only place on this page that carries the monthly means —
+  // the record tiles, the typical-year counters and the warming stripes each say something else.
+  // Mute, they did not merely duplicate a gap, they WERE the gap (v1.34.67).
+  it("speaks the twelve monthly means, which nothing else on the page carries", async () => {
+    const html = renderToStaticMarkup(await ClimateCityView({ slug: "munich", lang: "en" }));
+    const spoken = [...html.matchAll(/class="sr-only">([^<]*)</g)].map((m) => m[1]);
+    const months = spoken.find((t) => t.startsWith("January")) ?? "";
+    expect(months).toContain("January");
+    expect(months).toContain("December");
+    expect((months.match(/°C/g) ?? []).length).toBe(12);
+  });
+
   it("renders the derived fact paragraph, and drops it when the data supports nothing", async () => {
     // The engine and its 34 sentence files can be perfect and still reach no reader if the view
     // stops calling them. A typecheck cannot see that — an unused import compiles — so the wiring

@@ -214,6 +214,35 @@ export function hazardTier(score: number): 0 | 1 | 2 | 3 {
   return score >= 70 ? 3 : score >= 40 ? 2 : score >= 15 ? 1 : 0;
 }
 
+/**
+ * Das erste zusammenhaengende Fenster, in dem die Stufe erreicht oder ueberschritten wird.
+ *
+ * Die Zeitleiste nannte bisher nur die Spitze ("hoch, Sa 17:00"). Die Frage davor ist aber,
+ * AB WANN es losgeht und wie lange es dauert - eine Spitze allein sagt nichts darueber, ob man
+ * um 15 Uhr noch losfahren kann. Ein einzelner ruhiger Zwischenwert beendet das Fenster nicht
+ * (`gap`), sonst zerfaellt eine Lage in drei Schnipsel, die niemand so erlebt.
+ */
+export function severeWindow(
+  hours: readonly HourSeverity[],
+  minTier: 1 | 2 | 3 = 2,
+  gap = 1,
+): { from: number; to: number; peak: number } | null {
+  let start = -1;
+  let last = -1;
+  let peak = 0;
+  for (let i = 0; i < hours.length; i++) {
+    const over = hazardTier(hours[i].composite) >= minTier;
+    if (over) {
+      if (start < 0) start = i;
+      last = i;
+      peak = Math.max(peak, hours[i].composite);
+    } else if (start >= 0 && i - last > gap) {
+      break;
+    }
+  }
+  return start >= 0 ? { from: start, to: last, peak } : null;
+}
+
 export interface HourSeverity {
   time: string;
   composite: number; // max of the hour's hazard sub-scores

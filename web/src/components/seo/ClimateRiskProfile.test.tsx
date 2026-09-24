@@ -144,6 +144,38 @@ describe("ClimateRiskProfile — one URL per document", () => {
   });
 });
 
+// ── The warming stripes, spoken ─────────────────────────────────────────────────────────────
+// The purest case of the Tier-2 audit: a hundred-plus bars that communicate through colour and
+// nothing else — no text, no axis, no number anywhere near them. Fixed in v1.34.66 with the same
+// device WarmingStripes.tsx already used, an sr-only table.
+describe("ClimateRiskProfile — the stripes stop speaking only in colour", () => {
+  it("exposes every stripe year as a table row", async () => {
+    const html = renderToStaticMarkup(await ClimateRiskProfile({ city: munich, slug: "munchen", brief: brief(), lang: "en" }));
+    expect(html).toContain('<table class="sr-only">');
+    // One row per year in the fixture's 40-year series, first and last included.
+    expect(html).toContain("<th scope=\"row\">1991</th>");
+    expect(html).toContain("<th scope=\"row\">2030</th>");
+    expect((html.match(/<th scope="row">\d{4}<\/th>/g) ?? []).length).toBe(40);
+  });
+
+  it("carries the ANOMALY, which is what the colour actually encodes", async () => {
+    const html = renderToStaticMarkup(await ClimateRiskProfile({ city: munich, slug: "munchen", brief: brief(), lang: "en" }));
+    // Temperature alone would leave out the thing the picture shows: each year against the
+    // baseline mean. The fixture warms steadily, so the series must cross from − to +.
+    // Note the sign: signed() prints a typographic minus (U+2212), not a hyphen.
+    expect(html).toMatch(/<td>\u22120\.\d °C<\/td>/);
+    expect(html).toMatch(/<td>\+0\.\d °C<\/td>/);
+  });
+
+  it("uses a table rather than a sentence, so the years can be navigated", async () => {
+    // 120 years read as one prose chain would have to be listened to from the front. A table is
+    // walkable row by row — which is why WarmingStripes.tsx chose the same shape.
+    const html = renderToStaticMarkup(await ClimateRiskProfile({ city: munich, slug: "munchen", brief: brief(), lang: "en" }));
+    expect(html).toContain("<caption>");
+    expect(html).not.toMatch(/class="sr-only">1991: /);
+  });
+});
+
 describe("ClimateRiskFallback — the data-less 200 states the same identity", () => {
   it("names /climate-risk/munich in its own breadcrumb + WebPage, and links /climate/munich", () => {
     const html = renderToStaticMarkup(<ClimateRiskFallback city={munich} slug="munchen" lang="en" />);

@@ -406,3 +406,28 @@ export function estimateClimatology(
     annualYieldKwhPerKwp: Math.round(annualYield),
   };
 }
+
+// ── Day quality ───────────────────────────────────────────────────────────────────────────
+/** How much of a day's OWN clear-sky potential actually arrived, expressed as the sky class the
+ *  rest of this file already speaks in.
+ *
+ *  Rating a day by kWh/kWp on a fixed scale makes every northern winter day "poor" and every
+ *  tropical day "excellent", which says something about the latitude and nothing about the day.
+ *  The clear-sky envelope already carries latitude, season and day length, so the ratio against it
+ *  is what is left over: the sky. A December day in Tromsø that delivers everything the sun
+ *  offered scores like a cloudless July day in Seville — both are the best that place can do on
+ *  that date, and both mean "no point waiting for better".
+ *
+ *  It reuses classifySky() rather than inventing a parallel set of grade words, for two reasons.
+ *  The obvious one: a page should not carry two vocabularies for the same measurement. The
+ *  practical one: "Clear / Partly cloudy / Cloudy / Overcast" is what the ratio LITERALLY
+ *  measures — a day at 90 % of its clear-sky potential was a clear day — so the existing,
+ *  already-translated labels are not an approximation of the grade, they are the grade.
+ *
+ *  Returns null below a floor where the ratio is numerically meaningless: a polar day yielding
+ *  0.05 kWh/kWp out of a possible 0.06 is not a "clear" solar day worth reporting. */
+export function solarDaySky(productionKwhPerKwp: number, clearSkyKwhPerKwp: number): SkyClass | null {
+  if (!Number.isFinite(productionKwhPerKwp) || !Number.isFinite(clearSkyKwhPerKwp)) return null;
+  if (clearSkyKwhPerKwp < 0.3) return null;
+  return classifySky(productionKwhPerKwp / clearSkyKwhPerKwp);
+}

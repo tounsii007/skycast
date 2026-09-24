@@ -22,6 +22,12 @@ const BASE: Record<string, Record<string, string>> = {
     heroSea: "{water} °C sea",
     summary: "Beach weather for {name}, {country}: air {air} °C (feels {feels} °C), UV {uv} ({uvlabel}). Beach score {score}/100 — {cond}.",
     seaTemperature: "Sea temperature",
+    // Sea-temperature comfort bands (lib/seo/sea-comfort). The page folded the water into its
+    // 0–100 score and printed the number, but never said what the number means for swimming.
+    "sea.cold": "Cold — wetsuit water",
+    "sea.bracing": "Bracing — a short dip",
+    "sea.pleasant": "Pleasant for swimming",
+    "sea.warm": "Warm",
     feelsLike: "Feels like",
     uvIndex: "UV index",
     waves: "Waves",
@@ -82,6 +88,10 @@ const BASE: Record<string, Record<string, string>> = {
     heroSea: "{water} °C Wasser",
     summary: "Strandwetter für {name}, {country}: Luft {air} °C (gefühlt {feels} °C), UV {uv} ({uvlabel}). Strand-Score {score}/100 – {cond}.",
     seaTemperature: "Wassertemperatur",
+    "sea.cold": "Kalt – Neoprenwasser",
+    "sea.bracing": "Frisch – für ein kurzes Bad",
+    "sea.pleasant": "Angenehm zum Schwimmen",
+    "sea.warm": "Warm",
     feelsLike: "Gefühlt",
     uvIndex: "UV-Index",
     waves: "Wellen",

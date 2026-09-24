@@ -76,6 +76,22 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
     );
   }
 
+  // ── Die Woche: der schlimmste Tag, der Umschlagstag, und alles als Satz ────────────────
+  // Sieben Balken in Gefahrenfarben, und beide Lesarten, fuer die man eine solche Reihe
+  // ueberhaupt aufsucht, musste man sich aus ihnen abzaehlen.
+  const scoredDays = data.days.slice(0, 7).filter((d) => d.score != null);
+  // Der schlimmste Tag nach SCORE, nicht nach Stufe: "hoch" deckt eine Spanne von 20 Punkten ab,
+  // und innerhalb einer Stufe ist der hoehere Wert der, an dem man nicht grillt.
+  const peakDay = scoredDays.length
+    ? scoredDays.reduce((a, b) => ((b.score as number) > (a.score as number) ? b : a))
+    : null;
+  const peakColor = peakDay?.danger ? DANGER_COLOR[peakDay.danger] : ACCENTS.info;
+  // Der erste Tag, an dem die Gefahr "hoch" oder darueber erreicht. Nicht genannt, wenn es der
+  // heutige ist - dann sagt die Kachel oben es schon, und der Chip waere eine Doppelung.
+  const HIGH_BANDS = new Set(["high", "veryHigh", "extreme"]);
+  const firstHighIdx = data.days.slice(0, 7).findIndex((d) => d.danger != null && HIGH_BANDS.has(d.danger));
+  const firstHighDay = firstHighIdx > 0 ? data.days[firstHighIdx] : null;
+
   const cur = data.current;
   const danger = data.danger;
   const dangerColor = danger ? DANGER_COLOR[danger] : ACCENTS.info;
@@ -84,6 +100,10 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
   const dsr = data.daysSinceRain;
   const dsrLabel = dsr >= 10 ? `${n(dsr)}+` : n(dsr);
   const days = data.days.slice(0, 7);
+  // Die Woche als Satz: je Tag der Wert, seine Stufe und die drei Treiber, aus denen er kommt.
+  const outlookText = days
+    .map((day) => `${wd(day.date)}: ${n(day.score)}, ${day.danger ? p(`danger.${day.danger}`) : "—"}. ${n(day.tMaxC, 0)} °C, ${p("humidity")} ${n(day.rhMinPct)} %, ${p("wind")} ${n(day.windMaxKmh)} ${speedUnit("metric", lang)}`)
+    .join(". ");
 
   const summary = p("summary", { level: dangerLabel.toLowerCase(), score: n(data.score) });
 
@@ -218,10 +238,30 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
       <AdInArticle />
 
       {/* ── 7-day fire-danger outlook ───────────────────────────────────────── */}
+      {/* Zwei Lesarten, fuer die eine Wochenreihe ueberhaupt aufgesucht wird: der schlimmste Tag
+          und der Tag, an dem die Gefahr erstmals "hoch" erreicht. Beide lagen in den Balken und
+          mussten abgezaehlt werden. Siehe peakDay / firstHigh oben. */}
       {days.length >= 2 && (
         <section className="rounded-3xl glass p-5" aria-label={p("outlookHeading")}>
           <h2 className="mb-1 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
-          <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("outlookNote")}</p>
+          <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{p("outlookNote")}</p>
+          {(peakDay || firstHighDay) && (
+            <div className="mb-4 flex flex-wrap items-center gap-2">
+              {peakDay && (
+                <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(peakColor, 14), color: peakColor }}>
+                  {p("peakDay")}
+                  <span className="font-medium capitalize opacity-80">{wd(peakDay.date)}</span>
+                  <span className="tnum font-medium opacity-80">{n(peakDay.score)}</span>
+                </span>
+              )}
+              {firstHighDay && (
+                <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(ACCENTS.warn, 14), color: ACCENTS.warn }}>
+                  {p("firstHigh")}
+                  <span className="font-medium capitalize opacity-80">{wd(firstHighDay.date)}</span>
+                </span>
+              )}
+            </div>
+          )}
           <ScrubOverlay
             ariaLabel={p("outlookHeading")}
             cols={days.map((day, i) => ({
@@ -251,6 +291,9 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
               })}
             </div>
           </ScrubOverlay>
+          {/* Die Woche als Satz: je Tag der Wert, seine Stufe und die drei Treiber dahinter.
+              Ohne ihn ist die Reihe fuer einen Screenreader eine Silhouette. */}
+          <p className="sr-only">{outlookText}</p>
           <div className="mt-2 text-[10px] text-ink-dim">{p("scoreLabel")} {numRange(0, 100, lang)}</div>
         </section>
       )}

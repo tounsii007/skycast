@@ -242,10 +242,15 @@ export interface Climate {
   anomalyClass: PercentileClass;
   /** Reference-year total precipitation (mm) over the fetched days; null when no data. */
   refYearPrecip: number | null;
-  /** Baseline mean ANNUAL total precipitation (mm) across the baseline years; null when no data. */
+  /** Mittlere Niederschlagssumme der Basisjahre (mm) - aber nur bis zum GLEICHEN Stichtag wie
+   *  das Bezugsjahr (siehe `lastMd` im Mapper). Fuer ein abgeschlossenes Jahr ist das die
+   *  Jahressumme, fuer das laufende die Summe bis heute; nur so ist der Vergleich einer
+   *  halben Jahressumme mit dem Normalwert ueberhaupt zulaessig. Null ohne Daten. */
   baselinePrecip: number | null;
-  /** Reference-year precipitation anomaly vs the baseline annual total, in % — only for a
-   *  (near-)complete year (a partial year's running sum would always read far below normal). */
+  /** Abweichung der Niederschlagssumme des Bezugsjahres vom Basiszeitraum, in Prozent -
+   *  gerechnet gegen denselben Zeitraum (siehe `baselinePrecip`), nicht gegen die Jahressumme.
+   *  Null, solange zu wenige Tage vorliegen, damit die Prozentzahl nicht an einem
+   *  Januarwochenende entsteht. */
   precipAnomalyPct: number | null;
   warmest: ClimateRecord | null;
   coldest: ClimateRecord | null;

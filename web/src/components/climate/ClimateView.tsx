@@ -245,6 +245,23 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
               <div className="mt-1.5 text-xs font-medium" style={{ color: CLASS_COLOR[c.anomalyClass] }}>
                 {t(`clim.${c.anomalyClass}`)} · {t("clim.vsAvg")} {baseline}
               </div>
+              {/* Ein Klimajahr ist nicht nur waermer oder kuehler, sondern auch nasser oder
+                  trockener - refYearPrecip, baselinePrecip und precipAnomalyPct lagen im Brief
+                  und wurden nirgends gezeigt. Die Prozentzahl ist im Brief bewusst null,
+                  solange das Jahr nicht (fast) vollstaendig ist: eine laufende Summe stuende
+                  sonst immer weit unter dem Jahresnormalwert. */}
+              {c.precipAnomalyPct != null && c.refYearPrecip != null && c.baselinePrecip != null && (
+                <div className="mt-2 flex items-baseline gap-1.5 text-xs">
+                  <span className="text-ink-dim">{t("hist.precip")}</span>
+                  <span className="tnum font-semibold" style={{ color: c.precipAnomalyPct >= 0 ? ACCENTS.info : ACCENTS.mod }}>
+                    {c.precipAnomalyPct >= 0 ? "+" : ""}
+                    {fmtNum(Math.round(c.precipAnomalyPct), tag)} %
+                  </span>
+                  <span className="tnum text-ink-dim">
+                    {fmtPrecip(c.refYearPrecip, units, tag, 0)} · {t("clim.vsAvg")} {fmtPrecip(c.baselinePrecip, units, tag, 0)}
+                  </span>
+                </div>
+              )}
             </>
           )}
         </div>
@@ -324,6 +341,19 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
               </motion.div>
             )}
           </AnimatePresence>
+          {/* Die Balkenreihe ist ein Bild mit EINEM Satz im aria-label (dem Jahreswert). Die
+              Monate selbst - das, was die Reihe eigentlich zeigt - standen nirgends. */}
+          <p className="sr-only">
+            {monthLong
+              .slice(0, visibleMonths)
+              .map((m, i) =>
+                c.monthlyAnomaly[i] == null
+                  ? null
+                  : `${m} ${conv(c.monthlyAnomaly[i] as number) >= 0 ? "+" : ""}${fmtNum(Math.round(conv(c.monthlyAnomaly[i] as number) * 10) / 10, tag, { maximumFractionDigits: 1 })}°`,
+              )
+              .filter(Boolean)
+              .join(". ")}
+          </p>
           <div className="mt-1 flex text-[10px] text-ink-dim">
             {monthLabels.slice(0, visibleMonths).map((l, m) => (
               <span key={m} className={`flex-1 truncate text-center transition ${hover === m ? "font-semibold text-ink-soft" : ""}`}>{l}</span>
@@ -336,6 +366,206 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
 }
 
 /* --------------------------------- normals --------------------------------- */
+/**
+ * Das Monatsband: mittlerer Hoechst- und Tiefstwert jedes Monats, dazu das laufende Jahr.
+ *
+ * Die Karte zeigte bisher NUR das Monatsmittel als Farbstreifen. monthlyMaxNormal,
+ * monthlyMinNormal und monthlyTempThisYear lagen dabei seit jeher im Datensatz und wurden
+ * nirgends gezeichnet - dabei ist die Spanne die eigentliche Auskunft eines Klimadiagramms:
+ * 15 Grad im Mittel sind im Kuestenklima 11 bis 19 und im Binnenland 6 bis 24.
+ *
+ * Alte Briefs aus dem Cache tragen die beiden Reihen nicht (deshalb sind sie im Typ optional).
+ * Fehlen sie, faellt die Karte auf den Farbstreifen zurueck - ein Band ohne Spanne waere eine
+ * Behauptung ueber Werte, die niemand geliefert hat.
+ */
+function MonthlyBand({
+  c,
+  units,
+  t,
+  tag,
+  monthLabels,
+  monthLong,
+  nowMonth,
+}: {
+  c: Climate;
+  units: "metric" | "imperial";
+  t: T;
+  tag: string;
+  monthLabels: string[];
+  monthLong: string[];
+  nowMonth: number | null;
+}) {
+  const reduce = useReducedMotion();
+  const [hover, setHover] = useState<number | null>(null);
+  const baseline = baselineLabel(c, tag);
+  const maxN = c.monthlyMaxNormal ?? [];
+  const minN = c.monthlyMinNormal ?? [];
+  const mean = c.monthlyTempNormal;
+  const thisYear = c.monthlyTempThisYear;
+  const wet = c.monthlyWetDays ?? [];
+
+  const lows = minN.filter((v): v is number => v != null);
+  const highs = maxN.filter((v): v is number => v != null);
+  const years = thisYear.filter((v): v is number => v != null);
+  if (lows.length === 0 || highs.length === 0) return null;
+  // Das laufende Jahr gehoert in dieselbe Skala, sonst liegt sein Punkt ausserhalb des Feldes.
+  const lo = Math.min(...lows, ...years);
+  const hi = Math.max(...highs, ...years);
+  const span = hi - lo || 1;
+  const yFrac = (v: number) => Math.max(0, Math.min(1, (v - lo) / span));
+  const height = 132;
+
+  const pick = (e: { clientX: number; currentTarget: Element }) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const frac = Math.max(0, Math.min(0.9999, (e.clientX - r.left) / r.width));
+    setHover(Math.floor(frac * 12));
+  };
+
+  const spoken = monthLong
+    .map((m, i) =>
+      minN[i] == null || maxN[i] == null
+        ? null
+        : `${m}: ${numRange(fmtTemp(minN[i] as number, units, true, tag), fmtTemp(maxN[i] as number, units, true, tag), tag)}`,
+    )
+    .filter(Boolean)
+    .join(". ");
+
+  return (
+    <div className="mt-2">
+      <div className="flex items-stretch gap-1.5" dir="ltr">
+        <div className="relative w-9 shrink-0" aria-hidden="true" style={{ height }}>
+          {[hi, (hi + lo) / 2, lo].map((v, i) => (
+            <span key={i} className="tnum absolute end-0 -translate-y-1/2 text-[10px] leading-none text-ink-dim" style={{ top: `${(i / 2) * 100}%` }}>
+              {fmtTemp(v, units, true, tag)}
+            </span>
+          ))}
+        </div>
+        <div
+          className="relative flex flex-1 cursor-crosshair items-end gap-px outline-none focus-visible:ring-2 focus-visible:ring-white/30 sm:gap-1"
+          style={{ height, touchAction: "pan-y" }}
+          role="img"
+          aria-label={`${t("clim.normals")} · ${t("hist.temperature")}`}
+          tabIndex={0}
+          onPointerMove={pick}
+          onPointerDown={pick}
+          onPointerLeave={() => setHover(null)}
+          onBlur={() => setHover(null)}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight" || e.key === "ArrowUp") { setHover((h) => Math.min(11, (h ?? -1) + 1)); e.preventDefault(); }
+            else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setHover((h) => Math.max(0, (h ?? 12) - 1)); e.preventDefault(); }
+            else if (e.key === "Home") { setHover(0); e.preventDefault(); }
+            else if (e.key === "End") { setHover(11); e.preventDefault(); }
+            else if (e.key === "Escape") setHover(null);
+          }}
+        >
+          {[0, 0.5, 1].map((f) => (
+            <div key={f} className="pointer-events-none absolute inset-x-0 border-t border-veil-strong" style={{ top: `${f * 100}%` }} aria-hidden="true" />
+          ))}
+          {monthLabels.map((_, m) => {
+            const a = minN[m];
+            const b = maxN[m];
+            const active = hover === m;
+            if (a == null || b == null) return <div key={m} className="relative h-full flex-1" />;
+            const top = (1 - yFrac(b)) * 100;
+            const bottom = (1 - yFrac(a)) * 100;
+            const mm = mean[m];
+            const ty = thisYear[m];
+            return (
+              <div key={m} className="relative h-full flex-1">
+                <motion.div
+                  className="absolute left-1/2 w-[62%] max-w-6 -translate-x-1/2 rounded-full"
+                  style={{
+                    top: `${top}%`,
+                    bottom: `${100 - bottom}%`,
+                    transformOrigin: "bottom",
+                    background: `linear-gradient(180deg, ${tempColor(b)}, ${tempColor(a)})`,
+                    opacity: hover === null || active ? 1 : 0.45,
+                    boxShadow: active ? `0 0 0 2px ${tint(tempColor(mm ?? b), 45)}` : undefined,
+                  }}
+                  initial={reduce ? false : { scaleY: 0 }}
+                  animate={{ scaleY: 1 }}
+                  transition={{ duration: 0.5, delay: reduce ? 0 : m * 0.02, ease: [0.2, 0.8, 0.2, 1] }}
+                />
+                {mm != null && (
+                  <span
+                    className="absolute left-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white ring-1 ring-black/30"
+                    style={{ top: `${(1 - yFrac(mm)) * 100}%`, opacity: hover === null || active ? 0.9 : 0.4 }}
+                    aria-hidden="true"
+                  />
+                )}
+                {/* Das laufende Jahr als Ring auf derselben Skala: wo es ueber dem Band liegt,
+                    war der Monat waermer als das Mittel des Basiszeitraums. */}
+                {ty != null && (
+                  <span
+                    className="absolute left-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2"
+                    style={{ top: `${(1 - yFrac(ty)) * 100}%`, borderColor: mm != null && ty >= mm ? WARM : COLD, background: "var(--color-menu)", opacity: hover === null || active ? 1 : 0.45 }}
+                    aria-hidden="true"
+                  />
+                )}
+              </div>
+            );
+          })}
+          <AnimatePresence>
+            {hover !== null && minN[hover] != null && maxN[hover] != null && (
+              <motion.div
+                key="band-tip"
+                className={cn(TOOLTIP_BOX, "top-0 -translate-x-1/2")}
+                style={{ left: `${Math.max(14, Math.min(86, ((hover + 0.5) / 12) * 100))}%` }}
+                initial={reduce ? false : { opacity: 0, y: 4, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.14, ease: [0.2, 0.8, 0.2, 1] }}
+              >
+                <TooltipCard
+                  content={{
+                    label: monthLong[hover],
+                    value: numRange(
+                      fmtTemp(minN[hover] as number, units, true, tag),
+                      fmtTemp(maxN[hover] as number, units, true, tag),
+                      tag,
+                    ),
+                    sub: [
+                      c.monthlyPrecipNormal[hover] != null ? fmtPrecip(c.monthlyPrecipNormal[hover] as number, units, tag, 0) : null,
+                      wet[hover] != null ? `${fmtNum(Math.round(wet[hover] as number), tag)} ${t("hist.wetDays")}` : null,
+                    ].filter(Boolean).join(" · ") || undefined,
+                    delta:
+                      thisYear[hover] != null && mean[hover] != null
+                        ? `${fmtNum(c.refYear, tag, { useGrouping: false })}: ${fmtTemp(thisYear[hover] as number, units, true, tag)}`
+                        : undefined,
+                    deltaColor: thisYear[hover] != null && mean[hover] != null && (thisYear[hover] as number) >= (mean[hover] as number) ? WARM : COLD,
+                    accent: tempColor((mean[hover] ?? maxN[hover]) as number),
+                  }}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </div>
+      <div className="mt-1.5 flex gap-1.5" dir="ltr">
+        <div className="w-9 shrink-0" />
+        <div className="flex min-w-0 flex-1 gap-px sm:gap-1">
+          {monthLabels.map((l, m) => (
+            <span
+              key={m}
+              className={cn(
+                "flex-1 truncate text-center text-[10px] leading-tight",
+                // Nur jeder zweite Monat unter sm: bei 320 px sind je Spalte 13 px da, ein
+                // dreibuchstabiger Name braucht 20 (gemessen 24.09.2026). Der aktuelle Monat
+                // bleibt immer stehen.
+                m % 2 === 1 && m !== nowMonth && "max-sm:invisible",
+                nowMonth === m ? "font-semibold text-ink" : hover === m ? "text-ink-soft" : "text-ink-dim",
+              )}
+            >
+              {l}
+            </span>
+          ))}
+        </div>
+      </div>
+      <p className="sr-only">{`${t("clim.normals")} ${baseline}: ${spoken}`}</p>
+    </div>
+  );
+}
+
 
 function Normals({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; units: "metric" | "imperial"; t: T; tag: string; monthLabels: string[]; monthLong: string[] }) {
   const baseline = baselineLabel(c, tag);
@@ -350,6 +580,9 @@ function Normals({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; uni
     return () => cancelAnimationFrame(frame);
   }, []);
   const nowLeft = nowMonth != null ? `${((nowMonth + 0.5) / 12) * 100}%` : null;
+  // Briefs aus dem Cache (bis zu einem Jahr alt) tragen die Hoechst-/Tiefstreihen nicht; ohne
+  // sie bleibt es beim Farbstreifen, statt eine Spanne zu erfinden.
+  const hasBand = (c.monthlyMaxNormal?.some((v) => v != null) ?? false) && (c.monthlyMinNormal?.some((v) => v != null) ?? false);
   return (
     <GlassCard edge="ring">
       <CardLabel>{t("clim.normals")} · {baseline}</CardLabel>
@@ -359,6 +592,9 @@ function Normals({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; uni
           {nowMonth != null && <span className="font-medium" style={{ color: WARM }}>{monthLong[nowMonth]}</span>}
         </div>
         <div className="relative">
+          {hasBand ? (
+            <MonthlyBand c={c} units={units} t={t} tag={tag} monthLabels={monthLabels} monthLong={monthLong} nowMonth={nowMonth} />
+          ) : (
           <HeatStrip
             values={temps}
             colorFor={tempColor}
@@ -380,7 +616,8 @@ function Normals({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; uni
             }}
             ariaLabel={`${t("clim.normals")} · ${t("hist.temperature")}`}
           />
-          {nowLeft && (
+          )}
+          {!hasBand && nowLeft && (
             <motion.span
               aria-hidden="true"
               className="pointer-events-none absolute -top-1 z-10 size-2 -translate-x-1/2 rounded-full"
@@ -405,7 +642,11 @@ function Normals({ c, units, t, tag, monthLabels, monthLong }: { c: Climate; uni
           tip={(i) => ({
             label: monthLong[i],
             value: fmtPrecip(precip[i], units, tag, 0),
-            sub: fmtTemp(temps[i], units, true, tag),
+            // monthlyWetDays lag im Brief und wurde nie gezeigt: 80 mm an 6 Tagen sind ein
+            // anderer Monat als 80 mm an 20 - dieselbe Saeule.
+            sub: c.monthlyWetDays?.[i] != null
+              ? `${fmtNum(Math.round(c.monthlyWetDays[i] as number), tag)} ${t("hist.wetDays")}`
+              : fmtTemp(temps[i], units, true, tag),
             accent: precip[i] < 40 ? ACCENTS.cold : precip[i] < 80 ? ACCENTS.info : ACCENTS.teal,
           })}
           ariaLabel={`${t("clim.normals")} · ${t("hist.precip")}`}

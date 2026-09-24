@@ -180,6 +180,15 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   const warmest = valid.reduce((a, b) => (b.t > a.t ? b : a), valid[0]);
   const coolest = valid.reduce((a, b) => (b.t < a.t ? b : a), valid[0]);
   const bars = temps.map((t, m) => ({ label: MONTHS_SHORT[m], value: t != null ? round(t) : 0, color: t != null ? tempColor(t) : "#5b6b8c" }));
+  // Die zwoelf Monatsbalken sind die EINZIGE Stelle dieser Seite, an der die Monatswerte stehen -
+  // die Rekordkacheln, die Tagesstatistik und die Waermestreifen sagen alle etwas anderes. Ohne
+  // diesen Satz fehlt das Klima-Jahr also ganz, statt nur doppelt zu fehlen.
+  //
+  // Monate ohne Messwert werden uebersprungen: die Balken zeichnen sie als Null, und "Januar:
+  // 0 Grad" vorzulesen waere eine Temperaturangabe, wo keine vorliegt.
+  const monthlyTempText = valid.length
+    ? temps.map((t, m) => (t == null ? null : `${MONTHS_LONG[m]}: ${num(round(t))} °C`)).filter(Boolean).join(", ")
+    : null;
 
   const anomaly = clim.annualAnomaly;
   const anomalyText = Number.isFinite(anomaly)
@@ -325,6 +334,8 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{p("climate.city.avgMonthly")}</h2>
         <div className="mt-3"><AnimatedBars bars={bars} unit="°" height={72} /></div>
+        {/* Die einzige Stelle der Seite, an der die zwoelf Monatswerte stehen. */}
+        {monthlyTempText && <p className="sr-only">{monthlyTempText}</p>}
       </section>
 
       {precipAnomalyText && precipPct != null && (

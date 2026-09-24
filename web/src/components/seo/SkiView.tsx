@@ -29,6 +29,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { DestinationSuggestions } from "@/components/seo/DestinationSuggestions";
 import { InfoTip } from "@/components/ui/InfoTip";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
+import { snowBandOf, type SnowBandKey } from "@/lib/seo/snow-band";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { SkiScene } from "@/components/seo/SkiScene";
@@ -133,7 +134,25 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   const avLabel = t(`av.label.${avLevel}`);
   const avCause = t(`av.cause.${avLevel}`);
 
-  const snowBars = snow.days.map((d) => ({ label: fmtDay(d.date), value: d.snowfallCm, color: "var(--color-cold)" }));
+  // ── Die Neuschnee-Balken bekommen eine Bewertung ──────────────────────────────────────
+  // Alle sieben standen in demselben Blau: laenger als der Nachbar war die ganze Aussage. Der
+  // Unterschied zwischen 2 cm und 20 cm ist aber kein gradueller - 2 cm buegelt die erste
+  // Gondel weg, 20 cm sind der Grund, sich freizunehmen. Die Seite stufte die WOCHENSUMME
+  // genau so ein (powderAlert/Some/None) und wandte dasselbe Denken nie auf die Tage an, aus
+  // denen die Reihe besteht. Die Schwellen sind absolut, nicht relativ zum Wochenmaximum:
+  // 20 cm fahren sich in den Alpen wie in den Anden, und eine relative Skala haette in einer
+  // trockenen Woche 3 cm zu "Powder" befoerdert - genau das Versprechen, das eine Skiseite
+  // nicht geben darf.
+  const SNOW_BAND_COLOR: Record<SnowBandKey, string> = {
+    powder: ACCENTS.good,
+    fresh: "var(--color-cold)",
+    dusting: tint("var(--color-cold)", 45),
+    none: "#7c89a6",
+  };
+  const snowBars = snow.days.map((d) => ({ label: fmtDay(d.date), value: d.snowfallCm, color: SNOW_BAND_COLOR[snowBandOf(d.snowfallCm)] }));
+  // Vorgelesen wird die STUFE je Tag, nicht die Zentimeter: die stehen als sichtbarer Text im
+  // Ausblicksraster direkt darunter. Was fehlte, war das Wort zur Farbe.
+  const snowBandText = snow.days.map((d) => `${fmtDay(d.date)}: ${t(`snowBand.${snowBandOf(d.snowfallCm)}`)}`).join(". ");
   const powder =
     snow.freshSnow7dCm >= 25 ? { text: t("powderAlert", { cm: snow.freshSnow7dCm }), color: ACCENTS.good }
     : snow.freshSnow7dCm >= 8 ? { text: t("powderSome", { cm: snow.freshSnow7dCm }), color: "var(--color-cold)" }
@@ -288,6 +307,8 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
           </span>
         </div>
         <div className="mt-3"><AnimatedBars bars={snowBars} unit=" cm" /></div>
+        {/* Nur die Stufe: die Zentimeter stehen als sichtbarer Text im Raster darunter. */}
+        <p className="sr-only">{snowBandText}</p>
         <p className="mt-3 text-[11px]" style={{ color: powder.color }}>{powder.text}.</p>
       </section>
 

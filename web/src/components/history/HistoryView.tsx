@@ -18,10 +18,11 @@ import {
 import { useLocation } from "@/lib/location-context";
 import { dtf } from "@/lib/intl-cache";
 import { useLocale } from "@/lib/i18n";
-import { wideRange } from "@/lib/i18n-punctuation";
+import { numRange, wideRange } from "@/lib/i18n-punctuation";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { useHistory } from "@/lib/hooks";
 import { historyTrends, windRose, type HistoryDay } from "@/lib/history";
+import { dayCounts, longestDryStreak, longestWetStreak } from "@/lib/history-indices";
 import { compass, fmtNum, fmtPrecip, fmtSpeed, fmtTemp, speedUnit, tempColor, tempInk, toSpeed, toTemp } from "@/lib/units";
 import { ACCENTS, BRAND } from "@/lib/colors";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
@@ -48,10 +49,17 @@ function windColor(kmh: number): string {
   return ACCENTS.bad; // gale
 }
 
+/** Weicht die gefuehlte Temperatur ueberhaupt von der gemessenen ab? Unter einem halben Grad
+ *  ist es dieselbe Zahl zweimal - und eine Zeile, die nichts sagt. */
+function feelsDiffers(d: HistoryDay): boolean {
+  return Math.abs(d.apparentMax - d.tempMax) >= 0.5 || Math.abs(d.apparentMin - d.tempMin) >= 0.5;
+}
+
 export function HistoryView() {
   const { place, units } = useLocation();
   const { t, tag, code } = useLocale();
   const [range, setRange] = useState<Range>("30");
+  const [chart, setChart] = useState<"precip" | "sun">("precip");
   const days = Number(range);
   const { data: history, loading, error, retry } = useHistory(
     place.latitude,
@@ -134,6 +142,12 @@ export function HistoryView() {
   const tempDeltaDisp = units === "imperial" ? trends.tempChange * 1.8 : trends.tempChange;
   const windDeltaDisp = toSpeed(trends.windChange, units);
   const spdUnit = speedUnit(units, code);
+  // "h" ist in vielen Sprachen dasselbe Zeichen, in einigen nicht - Intl kennt die Form.
+  const hourUnit = new Intl.NumberFormat(tag, { style: "unit", unit: "hour", unitDisplay: "narrow" })
+    .formatToParts(1)
+    .filter((p) => p.type === "unit")
+    .map((p) => p.value)
+    .join("") || "h";
 
   const prevailingIdx = rose.reduce((best, s, i) => (s.freq > rose[best].freq ? i : best), 0);
   const prevailingDeg = prevailingIdx * 22.5;
@@ -217,7 +231,7 @@ export function HistoryView() {
               {fmtTemp(trends.warmest?.tempMax ?? 0, units, true, tag)}
             </span>
           </div>
-          <TempRangeChart days={d} units={units} tag={tag} labels={dayLabels} tickEvery={tickEvery} tickLabel={tickLabel} ariaLabel={`${t("hist.temperature")}: ${wideRange(fmtTemp(trends.coldest?.tempMin ?? 0, units, true, tag), fmtTemp(trends.warmest?.tempMax ?? 0, units, true, tag), tag)}`} />
+          <TempRangeChart days={d} units={units} tag={tag} labels={dayLabels} tickEvery={tickEvery} tickLabel={tickLabel} feelsLabel={t("lbl.feelsLike")} ariaLabel={`${t("hist.temperature")}: ${wideRange(fmtTemp(trends.coldest?.tempMin ?? 0, units, true, tag), fmtTemp(trends.warmest?.tempMax ?? 0, units, true, tag), tag)}`} />
         </GlassCard>
 
         <GlassCard edge="aurora" edgeColor={windColor(prevailing?.speed ?? 0)}>
@@ -269,13 +283,50 @@ export function HistoryView() {
       {/* Precipitation + highlights. */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <GlassCard edge="ring" className="lg:col-span-2">
-          <div className="flex items-center justify-between">
-            <CardLabel>{t("hist.precip")}</CardLabel>
+          {/* Die Sonnenstunden lagen je Tag im Datensatz und wurden nur aufsummiert in einer
+              Kachel gezeigt - 180 h im Monat sagen nichts darueber, ob sie gleichmaessig kamen
+              oder in einer Woche. Beide Reihen teilen sich dieselbe Flaeche, weil sie dieselbe
+              Frage von zwei Seiten beantworten. */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <CardLabel>{chart === "sun" ? t("hist.sunshine") : t("hist.precip")}</CardLabel>
             <span className="tnum text-xs text-ink-dim">
-              {t("hist.total")} {fmtPrecip(trends.totalPrecip, units, tag, 0)}
+              {chart === "sun"
+                ? `${t("hist.total")} ${fmtNum(Math.round(trends.totalSunshine), tag)} ${hourUnit}`
+                : `${t("hist.total")} ${fmtPrecip(trends.totalPrecip, units, tag, 0)}`}
             </span>
+            {/* Eigene Zeile unter sm: neben Titel und Summe blieben dem Umschalter 171 px,
+                gebraucht hat er 213 - "Sonnenschein" stand ausserhalb der Karte und war nur
+                durch Wischen zu finden (gemessen bei 320 px, 24.09.2026). */}
+            <div className="w-full sm:w-auto">
+              <Segmented
+                items={[{ key: "precip", label: t("hist.precip") }, { key: "sun", label: t("hist.sunshine") }]}
+                value={chart}
+                onChange={(k) => setChart(k)}
+                ariaLabel={t("hist.precip")}
+              />
+            </div>
           </div>
           <div className="mt-3">
+            {chart === "sun" ? (
+              <BarSeries
+                values={d.map((x) => x.sunshineHours)}
+                // Farbe nach Tagesertrag, nicht nach Rang in der Reihe: ein Tag mit zwei
+                // Sonnenstunden ist ein grauer Tag, auch wenn er der beste der Woche war.
+                color={(v) => (v < 2 ? "rgba(120,150,210,0.18)" : v < 5 ? ACCENTS.info : v < 9 ? ACCENTS.mod : ACCENTS.warn)}
+                times={dayLabels}
+                height={92}
+                tickEvery={tickEvery}
+                tickLabel={tickLabel}
+                formatValue={(v) => `${fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })} ${hourUnit}`}
+                tip={(i) => ({
+                  label: dayLabels[i],
+                  value: `${fmtNum(Math.round(d[i].sunshineHours * 10) / 10, tag, { maximumFractionDigits: 1 })} ${hourUnit}`,
+                  sub: conditionLabel(weatherInfo(d[i].weatherCode).kind, code),
+                  accent: d[i].sunshineHours < 2 ? "var(--color-ink-dim)" : d[i].sunshineHours < 5 ? ACCENTS.info : d[i].sunshineHours < 9 ? ACCENTS.mod : ACCENTS.warn,
+                })}
+                ariaLabel={t("hist.sunshine")}
+              />
+            ) : (
             <BarSeries
               values={d.map((x) => x.precipitationSum)}
               color={(v) => (v <= 0 ? "rgba(120,150,210,0.18)" : v < 5 ? ACCENTS.cold : v < 15 ? BRAND : ACCENTS.info)}
@@ -284,12 +335,23 @@ export function HistoryView() {
               tickEvery={tickEvery}
               tickLabel={tickLabel}
               formatValue={(v) => fmtPrecip(v, units, tag)}
+              // precipitationHours lag im Datensatz und wurde nie gezeigt: 12 mm in einer Stunde
+              // sind ein Gewitter, 12 mm ueber zehn Stunden sind Landregen - dieselbe Saeule.
+              tip={(i) => ({
+                label: dayLabels[i],
+                value: fmtPrecip(d[i].precipitationSum, units, tag),
+                sub: d[i].precipitationHours > 0
+                  ? `${fmtNum(Math.round(d[i].precipitationHours), tag)} ${hourUnit}`
+                  : undefined,
+                accent: d[i].precipitationSum <= 0 ? "var(--color-ink-dim)" : d[i].precipitationSum < 5 ? ACCENTS.cold : d[i].precipitationSum < 15 ? BRAND : ACCENTS.info,
+              })}
               ariaLabel={t("hist.precip")}
             />
+            )}
           </div>
           {/* Rain↔snow split — the data carried rainSum (mm) + snowfallSum (cm)
               but only the combined total was shown. */}
-          {(() => {
+          {chart === "precip" && (() => {
             const rain = d.reduce((s, x) => s + Math.max(0, x.rainSum || 0), 0);
             const snow = d.reduce((s, x) => s + Math.max(0, x.snowfallSum || 0), 0);
             if (rain <= 0 && snow <= 0) return null;
@@ -332,8 +394,21 @@ export function HistoryView() {
               </span>
             </div>
           )}
+          {/* biggestWindJump wurde in historyTrends mitgerechnet und nie angezeigt - dabei ist
+              der Windsprung die zweite Haelfte derselben Aussage ueber einen Umschwung. */}
+          {trends.biggestWindJump && (
+            <div className="mt-2 flex items-center justify-between rounded-2xl inset-surface px-3 py-2 text-xs">
+              <span className="text-ink-dim">{t("hist.biggestSwing")} · {t("m.wind")}</span>
+              <span className="tnum font-semibold text-ink">
+                {trends.biggestWindJump.delta > 0 ? "+" : ""}
+                {fmtSpeed(trends.biggestWindJump.delta, units, tag)} {spdUnit} · {fmtDay(trends.biggestWindJump.date)}
+              </span>
+            </div>
+          )}
         </GlassCard>
       </div>
+
+      <IndexRow days={d} t={t} tag={tag} fmtDay={fmtDay} />
 
       {/* Day-by-day temperature ribbon — full width. */}
       <GlassCard edge="breathe">
@@ -352,6 +427,16 @@ export function HistoryView() {
             formatValue={(v) => fmtTemp(v, units, true, tag)}
             ariaLabel={t("hist.dailyBreakdown")}
           />
+          {/* Der Streifen ist eine Farbfolge mit einem aria-label. Dieselben Tage als Liste -
+              Datum, Mitteltemperatur, Bedingung, Niederschlag -, damit man den Zeitraum auch
+              ohne Zeiger durchgehen kann. */}
+          <ul className="sr-only">
+            {d.map((x) => (
+              <li key={`spoken-${x.date}`}>
+                {`${fmtDay(x.date)}: ${fmtTemp(x.tempMean, units, true, tag)}, ${conditionLabel(weatherInfo(x.weatherCode).kind, code)}, ${fmtPrecip(x.precipitationSum, units, tag)}`}
+              </li>
+            ))}
+          </ul>
           {/* Condition mix over the window — surfaces the per-day weatherCode
               (sunny vs grey vs wet vs snow) that the data carried but never showed. */}
           {(() => {
@@ -387,6 +472,59 @@ export function HistoryView() {
         </div>
       </GlassCard>
     </div>
+  );
+}
+
+/**
+ * Kennzahlen des Zeitraums: die Strecken und Tageszaehlungen.
+ *
+ * Die Ansicht nannte Summen und die beiden Enden der Reihe - waermster Tag, kaeltester Tag,
+ * 62 mm gesamt. Was dazwischen lag, stand nirgends: wie lange es am Stueck trocken war, an wie
+ * vielen Tagen ueberhaupt Regen fiel, wie viele Frost- oder Sommertage der Monat hatte. Genau
+ * daraus besteht aber die Erinnerung an einen Zeitraum.
+ *
+ * Gezeigt wird nur, was es gab: eine Null-Kachel ("0 Eistage") ist keine Auskunft, sondern
+ * Fuellmaterial. Die Strecken bekommen ihre Tage als Balkenanteil, damit "acht von dreissig"
+ * auch ohne Rechnen sichtbar ist.
+ */
+function IndexRow({ days, t, tag, fmtDay }: { days: HistoryDay[]; t: (k: string) => string; tag: string; fmtDay: (iso: string) => string }) {
+  const counts = useMemo(() => dayCounts(days), [days]);
+  const dry = useMemo(() => longestDryStreak(days), [days]);
+  const wet = useMemo(() => longestWetStreak(days), [days]);
+  if (days.length === 0) return null;
+
+  const n = days.length;
+  const tiles: Array<{ key: string; label: string; value: number; caption: string; color: string; share: number }> = [];
+  if (dry) tiles.push({ key: "dry", label: t("hist.dryStreak"), value: dry.days, caption: wideRange(fmtDay(days[dry.from].date), fmtDay(days[dry.to].date), tag), color: ACCENTS.mod, share: dry.days / n });
+  if (wet) tiles.push({ key: "wet", label: t("hist.wetStreak"), value: wet.days, caption: wideRange(fmtDay(days[wet.from].date), fmtDay(days[wet.to].date), tag), color: BRAND, share: wet.days / n });
+  const dayShare = (v: number) => v / n;
+  const countCaption = `${t("hist.windowDays").replace("{n}", fmtNum(n, tag))}`;
+  if (counts.wet > 0) tiles.push({ key: "wetDays", label: t("hist.wetDays"), value: counts.wet, caption: countCaption, color: ACCENTS.info, share: dayShare(counts.wet) });
+  if (counts.summer > 0) tiles.push({ key: "summer", label: t("hist.summerDays"), value: counts.summer, caption: countCaption, color: ACCENTS.mod, share: dayShare(counts.summer) });
+  if (counts.hot > 0) tiles.push({ key: "hot", label: t("hist.hotDays"), value: counts.hot, caption: countCaption, color: ACCENTS.hot, share: dayShare(counts.hot) });
+  if (counts.frost > 0) tiles.push({ key: "frost", label: t("hist.frostDays"), value: counts.frost, caption: countCaption, color: ACCENTS.cold, share: dayShare(counts.frost) });
+  if (counts.ice > 0) tiles.push({ key: "ice", label: t("hist.iceDays"), value: counts.ice, caption: countCaption, color: ACCENTS.extreme, share: dayShare(counts.ice) });
+  if (tiles.length === 0) return null;
+
+  return (
+    <GlassCard edge="ring">
+      <CardLabel>{t("hist.indices")}</CardLabel>
+      <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-6">
+        {tiles.map((x) => (
+          <div key={x.key} className="metric-tile px-3.5 py-3">
+            <div className="relative truncate text-[11px] font-medium text-ink-dim">{x.label}</div>
+            <div className="relative tnum mt-2 text-xl font-semibold leading-none" style={{ color: x.color }}>
+              <CountUp value={x.value} format={(v) => fmtNum(Math.round(v), tag)} />
+            </div>
+            {/* Anteil am Zeitraum: "acht von dreissig" ohne Rechnen. */}
+            <div className="relative mt-2 h-1 overflow-hidden rounded-full bg-veil" dir="ltr" aria-hidden="true">
+              <span className="block h-full rounded-full" style={{ width: `${Math.min(100, x.share * 100)}%`, background: x.color }} />
+            </div>
+            <div className="relative mt-1.5 text-[11px] leading-tight text-ink-dim">{x.caption}</div>
+          </div>
+        ))}
+      </div>
+    </GlassCard>
   );
 }
 
@@ -505,6 +643,7 @@ function TempRangeChart({
   tickEvery,
   tickLabel,
   ariaLabel,
+  feelsLabel,
 }: {
   days: HistoryDay[];
   units: "metric" | "imperial";
@@ -513,6 +652,7 @@ function TempRangeChart({
   tickEvery: number;
   tickLabel: (i: number) => string;
   ariaLabel: string;
+  feelsLabel: string;
 }) {
   const reduce = useReducedMotion();
   const [hover, setHover] = useState<number | null>(null);
@@ -603,6 +743,15 @@ function TempRangeChart({
                 <span className="text-ink-soft">⌀{fmtTemp(days[hover].tempMean, units, true, tag)}</span>
                 <span style={{ color: tempInk(days[hover].tempMin) }}>↓{fmtTemp(days[hover].tempMin, units, true, tag)}</span>
               </div>
+              {/* Die gefuehlte Temperatur lag als apparentMax/apparentMin im Datensatz und wurde
+                  nirgends gezeigt. Sie steht hier nur, wenn sie sich von der gemessenen
+                  unterscheidet - sonst waere es dieselbe Zahl zweimal. */}
+              {feelsDiffers(days[hover]) && (
+                <div className="tnum mt-0.5 text-[10px] font-medium text-ink-dim">
+                  {feelsLabel}{" "}
+                  {numRange(fmtTemp(days[hover].apparentMin, units, true, tag), fmtTemp(days[hover].apparentMax, units, true, tag), tag)}
+                </div>
+              )}
             </motion.div>
           )}
         </AnimatePresence>

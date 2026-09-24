@@ -8,6 +8,7 @@ import { countryName, countrySlug, cityPath } from "@/lib/seo/place-format";
 import { nearestCityToCoord } from "@/lib/db/seo";
 import { getForecastCached, timezoneForCoords } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
+import { tint } from "@/lib/colors";
 import { estimateCeilingFt, flightCategory, categoryColor } from "@/lib/flugwetter";
 import { operability, delayRisk, aviationWarnings, metarStyle } from "@/lib/seo/aviation-ops";
 import { AirportOps } from "@/components/seo/AirportOps";
@@ -146,6 +147,41 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
   const cond = conditionLabel(weatherInfo(c.weatherCode).kind, lang);
   const visKm = c.visibility > 0 ? round(c.visibility / 1000) : null;
 
+  // ── Die Flugkategorie im Verlauf ──────────────────────────────────────────────────────
+  // Die Seite nannte die Kategorie fuer JETZT und hoerte da auf. Wer entscheidet, ob er
+  // startet, fragt als naechstes, wann sie kippt - und darauf antwortete nichts auf dieser
+  // Seite. Die Stundenreihe liegt seit jeher im Datensatz: Temperatur, Feuchte, Bewoelkung und
+  // Sicht, also genau die vier Groessen, aus denen oben die aktuelle Kategorie faellt.
+  // Gerechnet wird mit DENSELBEN Funktionen (dewPoint, estimateCeilingFt, flightCategory), damit
+  // die Reihe der Kachel darueber nicht widersprechen kann.
+  //
+  // Ohne stuendliche Sicht gibt es keine Reihe: flightCategory() wuerde dann fuer jede Stunde
+  // 10 SM unterstellen und eine gleichmaessig gruene Wand zeichnen, die nichts misst. Die
+  // met.no-Ersatzquelle liefert keine Sicht, also faellt die Karte dort ganz weg, statt eine
+  // Zuversicht zu behaupten, die die Daten nicht tragen.
+  // Verankert an der EIGENEN Zeitangabe des Modells, nicht an der Uhr dieses Rechners - wie
+  // surf-server es fuer seinen nowIndex haelt. Ohne sie beginnt die Reihe schlicht vorn: eine
+  // gerenderte Seite ist ohnehin auf den Stand ihres Datensatzes datiert, und die Systemuhr
+  // eines Render-Knotens ist keine bessere Auskunft ueber "jetzt" als er.
+  const nowMs = Date.parse(c.time ?? "");
+  const fromNow = (t: string) => !Number.isFinite(nowMs) || Date.parse(t) >= nowMs - 30 * 60_000;
+  const catHours = fc.hourly
+    .filter((h) => fromNow(h.time) && Number.isFinite(h.visibility) && (h.visibility as number) > 0)
+    .slice(0, 12)
+    .map((h) => {
+      const hDew = dewPoint(h.temperature, h.humidity);
+      const hCeil = estimateCeilingFt(h.temperature, hDew, h.cloudCover);
+      return { time: h.time, cat: flightCategory(hCeil, (h.visibility as number) / 1609.34) };
+    });
+  // Der Umschlagpunkt: die erste Stunde, die eine ANDERE Kategorie traegt als jetzt. Das ist
+  // die eine Auskunft, wegen der man eine solche Reihe ueberhaupt liest.
+  const catFlip = catHours.find((h) => h.cat !== catHours[0]?.cat) ?? null;
+  const hhmmOf = (iso: string) => iso.slice(11, 16);
+  // Vorgelesen: Stunde und Kategorie, und - wo er existiert - der Umschlagpunkt vorneweg.
+  const catOutlookText = catHours.length >= 3
+    ? `${catFlip ? `${hhmmOf(catFlip.time)}: ${catFlip.cat}. ` : ""}${catHours.map((h) => `${hhmmOf(h.time)}: ${h.cat}`).join(", ")}`
+    : null;
+
   // Iteration 1 — operational status derived from the surface forecast (pure, tested).
   const opsInput = {
     windKmh: c.windSpeed, gustKmh: c.windGusts, visM: c.visibility,
@@ -276,6 +312,34 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
           as calling an air base an airport, one screen further down. */}
       {a.kind === "closed" ? null : (
         <AirportOps lang={lang} ops={ops} delay={a.kind === "mil" ? null : delay} warnings={warnings} />
+      )}
+
+      {/* Iteration 12 — die Flugkategorie im Verlauf. Steht direkt unter der Kachel, die sie fuer
+          JETZT nennt: wer "MVFR" gelesen hat, fragt als naechstes, wie lange das so bleibt. */}
+      {catHours.length >= 3 && (
+        <section className="rounded-3xl glass p-5" aria-label={s("flightCategory")}>
+          <div className="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+            <h2 className="text-sm font-semibold text-ink">{s("flightCategory")}</h2>
+            {/* Der Umschlagpunkt als Chip - stumm, wenn die Kategorie das ganze Fenster haelt. */}
+            {catFlip && (
+              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(categoryColor(catFlip.cat), 14), color: categoryColor(catFlip.cat) }}>
+                <span className="tnum" dir="ltr">{hhmmOf(catFlip.time)}</span>
+                {catFlip.cat}
+              </span>
+            )}
+          </div>
+          <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{s("estimateNote")}</p>
+          <div className="flex items-end gap-1" dir="ltr">
+            {catHours.map((h) => (
+              <div key={h.time} className="flex min-w-0 flex-1 flex-col items-center gap-1">
+                <span className="tnum text-[9px] font-semibold" style={{ color: categoryColor(h.cat) }}>{h.cat}</span>
+                <div className="h-8 w-full rounded-md" style={{ background: categoryColor(h.cat) }} />
+                <span className="tnum text-[9px] text-ink-dim">{hhmmOf(h.time).slice(0, 2)}</span>
+              </div>
+            ))}
+          </div>
+          {catOutlookText && <p className="sr-only">{catOutlookText}</p>}
+        </section>
       )}
 
       {/* Iteration 2 — animated wind compass. */}

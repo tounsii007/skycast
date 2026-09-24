@@ -38,6 +38,32 @@ const PAST_DAYS = 100;
 
 export type FloodRiskLevel = 0 | 1 | 2 | 3; // 0 low · 1 elevated · 2 high · 3 very high
 
+/** The return levels a flow is measured against — the annual-maxima quantiles of THIS river cell. */
+export interface FloodReturnLevels {
+  return2: number | null;
+  return5: number | null;
+  return20: number | null;
+}
+
+/** Which flood band a single discharge value falls in, against this river's own return levels.
+ *
+ *  Exported because the views rate individual forecast DAYS with it. They used to draw the
+ *  ensemble as one undifferentiated band while the page headline carried a risk level computed
+ *  here — two readings of the same numbers, and only one of them was a rule. Now there is one
+ *  rule: the page's risk level is this function applied to the ensemble peak, and each day's
+ *  colour is this function applied to that day.
+ *
+ *  A "2-year flood" is the flow exceeded on average once every two years, so a river sitting at
+ *  its return2 is not in trouble — it is at the top of its normal range. That is why band 1 is
+ *  "elevated" and not "high". */
+export function floodBandOf(flow: number | null, levels: FloodReturnLevels): FloodRiskLevel {
+  if (flow == null || levels.return2 == null) return 0;
+  if (levels.return20 != null && flow >= levels.return20) return 3;
+  if (levels.return5 != null && flow >= levels.return5) return 2;
+  if (flow >= levels.return2) return 1;
+  return 0;
+}
+
 /** One day of the ensemble forecast series (spread band). */
 export interface FloodForecastDay {
   date: string;
@@ -282,13 +308,7 @@ export function analyseFlood(
   // Flood-risk band: does a PLAUSIBLE flow within the next 30 days (the ensemble upper bound)
   // reach a flood return level? Floored by where the current flow already stands. This is model
   // guidance from GloFAS, NOT an official warning — the views state that prominently.
-  const against = (flow: number | null): FloodRiskLevel => {
-    if (flow == null || return2 == null) return 0;
-    if (return20 != null && flow >= return20) return 3;
-    if (return5 != null && flow >= return5) return 2;
-    if (flow >= return2) return 1;
-    return 0;
-  };
+  const against = (flow: number | null): FloodRiskLevel => floodBandOf(flow, { return2, return5, return20 });
   const risk = Math.max(against(forecastPeak), against(current)) as FloodRiskLevel;
 
   return {

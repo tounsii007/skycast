@@ -104,6 +104,33 @@ describe("SolarWeather page (SSR)", () => {
     expect(html).not.toContain("solar."); // no raw i18n keys leaked
   });
 
+  // Every curve on this page spoke exclusively through colour and area until v1.34.54: three
+  // charts, zero sr-only. A screenreader got the headline tiles and then silence.
+  it("speaks every chart: the day curve, the week and the monthly resource", async () => {
+    const html = await render({ withSatellite: true });
+    expect(html).toContain("sr-only");
+    // The day curve names its peak and then reads the hours off itself.
+    expect(html).toContain("Peak output");
+    // The week names each day's yield AND its grade — the bar colour's own word. The grade words
+    // are the page's OWN sky labels, not a parallel vocabulary: a day at 90 % of its clear-sky
+    // potential was a clear day. That also keeps the outlook inside copy that already ships in
+    // all 34 languages (solar-locales.coverage would reject a new solar.* key without them).
+    expect(html).toMatch(/Sunshine[^<]*h[^<]*(Clear|Partly cloudy|Cloudy|Overcast)/);
+    // The twelve monthly bars are twelve nothings without this.
+    expect(html).toContain("January");
+    expect(html).toContain("December");
+  });
+
+  it("colours the week by its sky class, not by position in the row", async () => {
+    const html = await render({ withSatellite: true });
+    // The fixture's Sunday is the cloudy day, so the row cannot be one flat colour. Before, every
+    // bar but the first was the same tinted gold and length was the only signal.
+    const barColours = new Set([...html.matchAll(/max-w-\[2\.75rem\][^"]*" style="height:[^;]*;background:([^"]*)"/g)].map((m) => m[1]));
+    expect(barColours.size).toBeGreaterThan(1);
+    // And the colours are the page's own sky ramp, which the tile at the top already uses.
+    expect(html).toContain("var(--color-warn)");
+  });
+
   it("omits the satellite panel where there is no coverage", async () => {
     const html = await render({ withSatellite: false });
     expect(html).not.toContain("Satellite nowcast");

@@ -39,6 +39,7 @@ import { nowcastSiteParagraph } from "@/lib/seo/nowcast-site-facts";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
+import { numRange } from "@/lib/i18n-punctuation";
 
 /**
  * Qualitative-intensity → BAR colour (light → heavy), from theme tokens since 22.09.2026. Until
@@ -234,8 +235,51 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
     };
   });
 
+  // ── Die Zeitleiste als Satz ──────────────────────────────────────────────────────────
+  // Zwoelf Pillen in verschiedenen Hoehen und Farben sind fuer einen Screenreader zwoelf Nichts.
+  // Vorgelesen wird nicht jede einzelne Stufe, sondern das, was die Reihe zeigt: zusammen-
+  // haengende Strecken derselben Stufe mit ihrer Uhrzeit — "Leichter Regen 14:15-14:45" statt
+  // dreier Zahlen, die der Hoerer selbst zusammensetzen muesste.
+  const stepSpansText = (() => {
+    if (!steps.length) return null;
+    const spans: Array<{ band: string; from: string; to: string }> = [];
+    steps.forEach((st) => {
+      const { rate, active } = stepLook(st);
+      const band = !active ? intensityLabel("none") : isFrozen(st.phase) ? phaseLabel(st.phase) : intensityLabel(intensityOf(rate));
+      const last = spans[spans.length - 1];
+      if (last && last.band === band) last.to = st.time;
+      else spans.push({ band, from: st.time, to: st.time });
+    });
+    return spans.map((sp) => `${sp.band} ${sp.from === sp.to ? clock(sp.from) : numRange(clock(sp.from), clock(sp.to), lang)}`).join(". ");
+  })();
+  // Die Summe ueber das ganze Fenster — die eine Zahl, die aus zwoelf Balken nicht abzulesen ist.
+  const stepTotalMm = steps.reduce((sum, st) => sum + (st.precipMm ?? 0), 0);
+
   const startIdx = data.startsInMin != null ? steps.findIndex((s) => s.minFromNow >= (data.startsInMin as number)) : -1;
   const stopIdx = data.stopsInMin != null ? steps.findIndex((s) => s.minFromNow >= (data.stopsInMin as number)) : -1;
+
+  // ── Die trockenste Strecke ───────────────────────────────────────────────────────────
+  // Die Karte nannte bisher nur die SPITZE — die Stunde, in der es am ehesten regnet. Wer einen
+  // Spaziergang legen will, fragt das Gegenteil: welche zusammenhaengenden Stunden bleiben
+  // verlaesslich trocken. Unter 20 % Regenwahrscheinlichkeit ist die Schwelle, unter der eine
+  // Stunde als planbar trocken gilt; gemeldet wird die LAENGSTE solche Strecke, und nur wenn sie
+  // mindestens zwei Stunden traegt (eine einzelne Stunde ist kein Fenster).
+  const DRY_PROB_MAX = 20;
+  const driestRun = (() => {
+    let best: { from: string; to: string; len: number } | null = null;
+    let run: { from: string; to: string; len: number } | null = null;
+    for (const hr of hours) {
+      if ((hr.probabilityPct ?? 0) <= DRY_PROB_MAX) {
+        run = run ? { from: run.from, to: hr.time, len: run.len + 1 } : { from: hr.time, to: hr.time, len: 1 };
+        if (!best || run.len > best.len) best = run;
+      } else run = null;
+    }
+    return best && best.len >= 2 ? best : null;
+  })();
+  // Die Stundenreihe als Satz: je Stunde die Wahrscheinlichkeit, und wo etwas faellt, die Menge.
+  const probText = hours
+    .map((hr) => `${hourClock(hr.time)}: ${hr.probabilityPct != null ? `${n(hr.probabilityPct)} %` : "—"}${hr.precipMm != null && hr.precipMm > 0 ? `, ${nMm(hr.precipMm)} ${p("mm")}` : ""}`)
+    .join(". ");
 
   const statusColor = cur.rainingNow
     ? (isFrozen(cur.phase) ? PHASE_COLOR[cur.phase] : INTENSITY_INK[cur.intensity === "none" ? "light" : cur.intensity])
@@ -376,7 +420,16 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
         <section className="rounded-3xl glass p-5" aria-label={p("timelineHeading")}>
           <div className="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
             <h2 className="text-sm font-semibold text-ink">{p("timelineHeading")}</h2>
-            <StatusPill color={statusColor}>{outlookPill}</StatusPill>
+            <div className="flex flex-wrap items-center gap-2">
+              {/* Die Summe ueber das Fenster — aus zwoelf Balken nicht abzulesen, und die Zahl,
+                  nach der man entscheidet, ob der Schirm mitkommt. */}
+              {stepTotalMm > 0 && (
+                <StatusPill color={ACCENTS.info}>
+                  {p("totalLabel")} <span className="tnum" dir="ltr">{nMm(stepTotalMm)} {p("mm")}</span>
+                </StatusPill>
+              )}
+              <StatusPill color={statusColor}>{outlookPill}</StatusPill>
+            </div>
           </div>
           <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{data.degraded ? p("timelineNoteHourly") : p("timelineNote")}</p>
           <ScrubOverlay ariaLabel={p("timelineHeading")} cols={stepCols}>
@@ -438,6 +491,8 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
               </div>
             </div>
           </ScrubOverlay>
+          {/* Die Reihe als Satz: zusammenhaengende Strecken derselben Stufe mit ihrer Uhrzeit. */}
+          {stepSpansText && <p className="sr-only">{stepSpansText}</p>}
           <div className="mt-2 text-[10px] text-ink-dim">{p("mm")} {data.degraded ? p("perHour") : p("perStep", { min: stepUnit })}</div>
         </section>
       )}
@@ -449,9 +504,17 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
         <section className="rounded-3xl glass p-5" aria-label={p("probHeading")}>
           <div className="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
             <h2 className="text-sm font-semibold text-ink">{p("probHeading")}</h2>
-            <StatusPill color={peakProb > 0 ? probInk(peakProb) : ACCENTS.good}>
-              {p("peakLabel")} <span className="tnum" dir="ltr">{n(peakProb)} %</span>
-            </StatusPill>
+            <div className="flex flex-wrap items-center gap-2">
+              {/* Das Gegenstueck zur Spitze: die laengste Strecke, die planbar trocken bleibt. */}
+              {driestRun && (
+                <StatusPill color={ACCENTS.good}>
+                  {p("dryHours")} <span className="tnum" dir="ltr">{numRange(hourClock(driestRun.from), hourClock(driestRun.to), lang)}</span>
+                </StatusPill>
+              )}
+              <StatusPill color={peakProb > 0 ? probInk(peakProb) : ACCENTS.good}>
+                {p("peakLabel")} <span className="tnum" dir="ltr">{n(peakProb)} %</span>
+              </StatusPill>
+            </div>
           </div>
           <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("probNote")}</p>
           <ScrubOverlay
@@ -503,6 +566,8 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
               </div>
             </div>
           </ScrubOverlay>
+          {/* Die Stundenreihe als Satz — die Balkenhoehe ist fuer einen Screenreader nichts. */}
+          <p className="sr-only">{probText}</p>
           <div className="mt-2 text-[10px] text-ink-dim">{p("probAxis")}</div>
         </section>
       )}

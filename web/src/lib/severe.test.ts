@@ -15,6 +15,7 @@ import {
   stormMotion,
   windHazardScore,
   type HazardScore,
+  severeWindow,
 } from "./severe";
 import { SEV_CURRENT_FIELDS, SEV_DAILY_FIELDS, SEV_HOURLY_FIELDS, SEV_MINUTELY_FIELDS, type SevForecastResponse } from "./severe-fields";
 
@@ -257,5 +258,33 @@ describe("stormMotion — 30R75 deviant-motion rule", () => {
   it("wraps the bearing past 360", () => {
     const m = stormMotion(20, 170); // toward 350, +30 → 380 → 20
     expect(m.bearingDeg).toBe(20);
+  });
+});
+
+describe("severeWindow", () => {
+  const h = (scores: number[]) =>
+    scores.map((composite, i) => ({ time: `2026-09-24T${String(i).padStart(2, "0")}:00`, composite, leading: null }));
+
+  it("nennt Anfang, Ende und Spitze des ersten ernsten Fensters", () => {
+    // 45 und 60 sind "erhoeht" (ab 40), 10 nicht.
+    expect(severeWindow(h([10, 45, 60, 10, 10]))).toEqual({ from: 1, to: 2, peak: 60 });
+  });
+
+  it("laesst eine einzelne ruhige Stunde das Fenster nicht zerreissen", () => {
+    expect(severeWindow(h([50, 20, 55]))).toEqual({ from: 0, to: 2, peak: 55 });
+  });
+
+  it("bricht nach einer laengeren Ruhe ab, statt zwei Lagen zu verschmelzen", () => {
+    expect(severeWindow(h([50, 10, 10, 10, 80]))).toEqual({ from: 0, to: 0, peak: 50 });
+  });
+
+  it("gibt null zurueck, wenn die Stufe nie erreicht wird", () => {
+    expect(severeWindow(h([10, 20, 30]))).toBeNull();
+    expect(severeWindow([])).toBeNull();
+  });
+
+  it("nimmt die geforderte Stufe ernst", () => {
+    expect(severeWindow(h([45, 45]), 3)).toBeNull();
+    expect(severeWindow(h([75, 75]), 3)).toEqual({ from: 0, to: 1, peak: 75 });
   });
 });
