@@ -19,7 +19,7 @@ import { surfQuality } from "@/lib/surf-server";
 import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
 import { aqiUi } from "@/lib/seo/seo-page-labels";
 import { formatHours } from "@/lib/seo/tz-offset";
-import { nearbySurfSpots, nearbySurfSpotsWithKm } from "@/lib/seo/surf-spots";
+import { nearbySurfSpotsWithKm } from "@/lib/seo/surf-spots";
 import { slugify } from "@/lib/slug";
 import { hasSurfData } from "@/lib/seo/data-quality";
 import { compass, fmtNum, fmtPercent } from "@/lib/units";
@@ -141,6 +141,7 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
     return e > 0.01 ? (sw * sw) / e : null;
   })();
   const qLabel = p(`quality.${qTier}`);
+  const qColor = TIER_COLOR[qTier];
 
   // ── Der Tagesverlauf ────────────────────────────────────────────────────────────────────
   // data.hours liegt seit jeher im Datensatz — Wellenhoehe, Periode, Duenung und Windsee je
@@ -160,7 +161,7 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
       t: h.time,
       pct: Math.max(4, Math.round(((h.waveH ?? 0) / maxHourWave) * 100)),
       color: TIER_COLOR[hourTiers[i]],
-      label: `${hm(h.time)} · ${mtr(h.waveH)} · ${sec(h.waveP)}${share != null ? ` · ${p("swell")} ${fmtPercent(share, bcp)}` : ""}`,
+      label: `${hm(h.time)} · ${mtr(h.waveH)} · ${sec(h.waveP)}${share != null ? ` · ${p("swell")} ${fmtPercent(Math.round(share * 100), bcp)}` : ""}`,
     };
   });
   const goodHours = hourTiers.filter((t) => t === "good" || t === "epic").length;
@@ -251,14 +252,18 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
       <ViewHero view="surf" title={p("h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── Now: quality + wave / swell / wind-wave / temperature ───────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
-        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+      {/* Die Karte traegt die Bewertung: Schleier und Guetepille in der Farbe der Stufe. Vorher
+          war die Pille immer dieselbe (tint(SEA)) — "flach" sah aus wie "episch". */}
+      <section className="relative overflow-hidden rounded-3xl glass p-5" aria-label={p("nowHeading")}>
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-32" style={{ background: `linear-gradient(to bottom, ${tint(qColor, 14)}, transparent)` }} />
+        <div className="relative mb-4 flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-sm font-semibold text-ink">{p("nowHeading")}</h2>
-          <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-ink" style={{ background: tint(SEA, 18) }}>
+          <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ background: tint(qColor, 16), color: qColor }}>
             {p("qualityLabel")}: {qLabel}
+            {q != null && <span className="ms-1.5 tnum font-medium opacity-80">{n(q.score)}</span>}
           </span>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <HoverTip className="block" ariaLabel={p("waveHeight")} tip={{ label: p("waveHeight"), value: mtr(cur.waveH), sub: p("waveHeightNote"), accent: SEA }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("waveHeight")}</div>
@@ -288,7 +293,28 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
             </div>
           </HoverTip>
         </div>
-        <p className="mt-3 text-[12px] leading-relaxed text-ink-dim">{p("splitNote")}</p>
+        {/* Der Duenungsanteil wurde fuer die FAQ berechnet und nie gezeigt — dabei ist er die
+            Antwort auf "sauber oder Kabbelwasser". Als Leiste ueber dem erklaerenden Satz:
+            Duenung gegen Windsee, nach Energie (H²) geteilt, wie die FAQ ihn rechnet. */}
+        {swellShare != null && (
+          <div className="relative mt-4">
+            <div className="flex h-2.5 gap-px overflow-hidden rounded-full" aria-hidden="true">
+              <span style={{ width: `${swellShare * 100}%`, background: SWELL }} />
+              <span style={{ width: `${(1 - swellShare) * 100}%`, background: ACCENTS.mod }} />
+            </div>
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px]">
+              <span className="inline-flex items-center gap-1.5" style={{ color: SWELL }}>
+                <span className="inline-block size-2 rounded-sm" style={{ background: SWELL }} aria-hidden="true" />
+                {p("swell")} <span className="tnum font-semibold">{fmtPercent(Math.round(swellShare * 100), bcp)}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-ink-dim">
+                <span className="inline-block size-2 rounded-sm" style={{ background: ACCENTS.mod }} aria-hidden="true" />
+                {p("windWave")} <span className="tnum font-semibold">{fmtPercent(100 - Math.round(swellShare * 100), bcp)}</span>
+              </span>
+            </div>
+          </div>
+        )}
+        <p className="relative mt-3 text-[12px] leading-relaxed text-ink-dim">{p("splitNote")}</p>
       </section>
 
       {/* ── Der Tagesverlauf: die Stunden, in denen man tatsaechlich ins Wasser geht ───── */}
