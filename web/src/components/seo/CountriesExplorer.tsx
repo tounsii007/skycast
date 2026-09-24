@@ -357,7 +357,13 @@ export function CountriesExplorer({ countries, temps, lang, ssr }: { countries: 
                   <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-veil text-base ring-1 ring-veil-strong transition group-hover:scale-105 group-hover:ring-brand/30">
                     <Flag code={c.cc} />
                   </span>
-                  <span suppressHydrationWarning className="line-clamp-2 hyphens-auto text-sm font-medium leading-tight text-ink-soft transition group-hover:text-ink">{c.label}</span>
+                  {/* DREI ZEILEN, NICHT ZWEI. Die Kachel ist eine von ~250 in einem dichten Raster,
+                      also braucht sie einen Deckel, damit die Reihen gleich hoch bleiben — aber zwei
+                      Zeilen reichen den laengsten Laendernamen nicht: "Südgeorgien und die Südlichen
+                      Sandwichinseln" und "Kongon demokraattinen tasavalta" brauchen bei 834 px in
+                      ihren 167 px drei (gemessen 24.09.2026, hub-audit, de und fi). Drei ist die
+                      Zahl, ueber der kein Laendername dieser Welt mehr liegt. */}
+                  <span suppressHydrationWarning className="line-clamp-3 hyphens-auto text-sm font-medium leading-tight text-ink-soft transition group-hover:text-ink">{c.label}</span>
                 </span>
                 {temp && (
                   <span className="flex shrink-0 items-center gap-1.5">
