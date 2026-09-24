@@ -9,6 +9,26 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.34.23 — 2026-09-24
+
+- Fixed: **surf:** Zeitbereich ueber numRange, nicht von Hand (c30d7f8)
+
+## v1.34.22 — 2026-09-24
+
+- Added: **surf:** Iteration 3 - der Wochenausblick stuft ein, statt nur zu messen (df39e67)
+
+## v1.34.21 — 2026-09-24
+
+- Added: **surf:** Iteration 2 - die Guetestufe faerbt die Karte, der Duenungsanteil wird sichtbar (f74766e)
+
+## v1.34.20 — 2026-09-24
+
+- Added: **surf:** Iteration 1 - der Tagesverlauf, den es schon gab (c7956bb)
+
+## v1.34.19 — 2026-09-24
+
+- Docs: **changelog:** Changelog neu erzeugt (75c9a56)
+
 ## v1.34.18 — 2026-09-24
 
 - Added: **soaring:** Iteration 3 - die Flugniveaus werden bewertet, die Scherung genannt (a49b74d)
