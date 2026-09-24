@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { analyzeSolar, bestWindow, co2AvoidedKg, defaultSolarSystem, estimateClimatology, mjToKwh, type SolarData, type SolarHour, type SolarHourPoint } from "./solar";
+import { analyzeSolar, bestWindow, co2AvoidedKg, defaultSolarSystem, estimateClimatology, mjToKwh, solarDayTier, type SolarData, type SolarHour, type SolarHourPoint } from "./solar";
 
 // Build a synthetic clear-ish day: a bell of GHI/GTI peaking at noon, clear-sky the same
 // shape but a touch higher, so cloud loss is small and positive.
@@ -194,5 +194,28 @@ describe("co2AvoidedKg", () => {
     expect(co2AvoidedKg(0)).toBe(0);
     expect(co2AvoidedKg(-5)).toBe(0);
     expect(co2AvoidedKg(NaN)).toBe(0);
+  });
+});
+
+describe("solarDayTier", () => {
+  it("rates by the share of the day's own clear-sky potential", () => {
+    expect(solarDayTier(5.4, 6.0)).toBe("excellent"); // 90 %
+    expect(solarDayTier(4.2, 6.0)).toBe("good"); // 70 %
+    expect(solarDayTier(3.0, 6.0)).toBe("fair"); // 50 %
+    expect(solarDayTier(1.2, 6.0)).toBe("poor"); // 20 %
+  });
+
+  it("gives the same grade to a good winter day as to a good summer day", () => {
+    // The whole point of the ratio: a December day in the north that delivers everything the sun
+    // offered is not a "poor" solar day just because the sun offered little. Rating kWh/kWp on a
+    // fixed scale would have called the first one poor and the second excellent.
+    expect(solarDayTier(0.55, 0.6)).toBe(solarDayTier(6.4, 7.0));
+  });
+
+  it("returns null where the ratio carries no meaning", () => {
+    // A polar day with 0.05 out of a possible 0.06 kWh/kWp is not an excellent solar day.
+    expect(solarDayTier(0.05, 0.06)).toBeNull();
+    expect(solarDayTier(NaN, 6)).toBeNull();
+    expect(solarDayTier(3, NaN)).toBeNull();
   });
 });

@@ -406,3 +406,30 @@ export function estimateClimatology(
     annualYieldKwhPerKwp: Math.round(annualYield),
   };
 }
+
+// ── Day quality ───────────────────────────────────────────────────────────────────────────
+/** How good a solar day is, as a PV owner reads it. */
+export type SolarDayTier = "excellent" | "good" | "fair" | "poor";
+
+/** Rate one day by the share of ITS OWN clear-sky potential the sky actually lets through.
+ *
+ *  The alternative — rating kWh/kWp against a fixed scale — makes every northern winter day
+ *  "poor" and every tropical day "excellent", which says something about the latitude and
+ *  nothing about the day. The clear-sky envelope already carries latitude, season and day
+ *  length, so the ratio against it is what is left over: the sky. A December day in Tromsø that
+ *  delivers everything the sun offered scores like a cloudless July day in Seville — both are
+ *  the best that place can do on that date, and both mean "no point waiting for better".
+ *
+ *  Thresholds follow the cloud-loss bands the page already speaks in (a loss under 15 % is the
+ *  clear band elsewhere in this file's classifySky). Returns null below a floor where the ratio
+ *  is numerically meaningless — a polar day yielding 0.05 kWh/kWp out of a possible 0.06 is not
+ *  an "excellent" solar day. */
+export function solarDayTier(productionKwhPerKwp: number, clearSkyKwhPerKwp: number): SolarDayTier | null {
+  if (!Number.isFinite(productionKwhPerKwp) || !Number.isFinite(clearSkyKwhPerKwp)) return null;
+  if (clearSkyKwhPerKwp < 0.3) return null;
+  const share = productionKwhPerKwp / clearSkyKwhPerKwp;
+  if (share >= 0.85) return "excellent";
+  if (share >= 0.65) return "good";
+  if (share >= 0.4) return "fair";
+  return "poor";
+}

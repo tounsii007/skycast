@@ -17,7 +17,7 @@ import { AIR_LINK_POOL, spreadPool } from "@/lib/air-city-pool";
 import { cityWeatherPath } from "@/lib/slug";
 import { getSolarCached, getSolarClimoCached } from "@/lib/seo/solar-cached";
 import { hasSolarData } from "@/lib/seo/data-quality";
-import { analyzeSolar, co2AvoidedKg, estimateClimatology, type SkyClass, type SolarAnalysis } from "@/lib/solar";
+import { analyzeSolar, co2AvoidedKg, estimateClimatology, solarDayTier, type SkyClass, type SolarAnalysis, type SolarDayTier } from "@/lib/solar";
 import { SolarDayCurve, type SolarCurvePoint } from "@/components/seo/SolarDayCurve";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { fmtNum } from "@/lib/units";
@@ -34,7 +34,7 @@ import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { solarSiteParagraph } from "@/lib/seo/solar-site-facts";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
-import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
+import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { Flag } from "@/components/ui/Flag";
 import type { City } from "@/lib/world-cities";
@@ -48,6 +48,16 @@ const SKY_COLOR: Record<SkyClass, string> = {
   partly: ACCENTS.warn,
   cloudy: ACCENTS.info,
   overcast: ACCENTS.cold,
+};
+
+// Die vier Guetestufen als Farbrampe. Dieselbe Reihenfolge wie die Statusfarben der uebrigen
+// Ansichten: was traegt, leuchtet; was nicht traegt, tritt zurueck. Eingestuft von solarDayTier(),
+// die Ansicht erfindet keine zweite Regel.
+const TIER_COLOR: Record<SolarDayTier, string> = {
+  excellent: ACCENTS.hot,
+  good: ACCENTS.warn,
+  fair: ACCENTS.mod,
+  poor: ACCENTS.info,
 };
 
 const round = (n: number) => Math.round(n);
@@ -156,10 +166,41 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
     return { label: hm(h.time), actual: h.powerKwPerKwp, clear: Math.max(clearEst, h.powerKwPerKwp) };
   });
 
+  // Die Tageskurve als Satz. Die Flaeche zeigt Leistung ueber Zeit und sagt einem Screenreader
+  // nichts; vorgelesen wird, was man von ihr ablesen wuerde — die Spitze mit ihrer Uhrzeit und
+  // danach jede zweite Stunde, damit der Satz bei 16 Tagstunden nicht zur Zahlenkette wird.
+  const curveText = curvePoints.length >= 2
+    ? `${ps(lang, "solar.peakPower")} ${n1(a.today.peakPowerKwPerKwp)} kW/kWp${a.today.peakTime ? ` ${ps(lang, "solar.at", { time: hm(a.today.peakTime) })}` : ""}. ${curvePoints
+        .filter((_, i) => i % 2 === 0)
+        .map((pt) => `${pt.label}: ${n1(pt.actual)} kW/kWp`)
+        .join(", ")}`
+    : null;
+
   // 7-day outlook bars.
   const maxProd = Math.max(0.001, ...a.daily.map((d) => d.productionKwhPerKwp));
   const weekdayFmt = new Intl.DateTimeFormat(bcp, { weekday: "short" });
   const dayName = (date: string) => weekdayFmt.format(new Date(`${date}T12:00:00`));
+
+  // ── Die Bewertung der Woche ────────────────────────────────────────────────────────────
+  // Die sieben Balken standen alle in derselben Farbe: ein Balken war laenger als der andere,
+  // und das war alles, was sie sagten. Ob 3,1 kWh/kWp fuer DIESEN Ort an DIESEM Tag viel ist,
+  // beantwortet nur das Verhaeltnis zum Klarhimmel-Potenzial desselben Tages — das traegt
+  // Breitengrad, Jahreszeit und Tageslaenge schon in sich. solarDayTier() rechnet es; die Farbe
+  // und der Satz unten lesen dieselbe Stufe.
+  const dayTiers = a.daily.map((d) => solarDayTier(d.productionKwhPerKwp, d.clearSkyKwhPerKwp));
+  const dayColor = (i: number) => {
+    const t = dayTiers[i];
+    return t ? TIER_COLOR[t] : tint(ACCENTS.hot, 45);
+  };
+  // Der beste Tag der Woche — nach ERTRAG, nicht nach Stufe: wer die Waschmaschine plant, will
+  // die Kilowattstunden, und ein "ausgezeichneter" Dezembertag liefert weniger als ein
+  // durchwachsener im Juni. Nur genannt, wenn er nicht der heutige ist; sonst wiederholt der
+  // Chip die Kachel darueber.
+  const bestDayIdx = a.daily.reduce((best, d, i) => (d.productionKwhPerKwp > a.daily[best].productionKwhPerKwp ? i : best), 0);
+  const bestDay = bestDayIdx > 0 ? a.daily[bestDayIdx] : null;
+  const outlookText = a.daily
+    .map((d, i) => `${dayName(d.date)}: ${n1(d.productionKwhPerKwp)} kWh/kWp, ${ps(lang, "solar.sunshine")} ${n1(d.sunshineHours)} h${dayTiers[i] ? ` — ${ps(lang, `solar.tier.${dayTiers[i]}`)}` : ""}`)
+    .join(". ");
 
   // Long-run CLIMATOLOGY → typical monthly output + an annual-yield estimate (best-effort ERA5
   // archive; the panel simply hides when absent). Turns the 7-day forecast into an investment view.
@@ -180,6 +221,12 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
     climo && typicalToday != null && cmpKey
       ? ps(lang, "solar.climoLead", { today: n1(yieldToday), cmp: ps(lang, cmpKey), month: monthName, typical: n1(typicalToday), annual: fmtNum(climo.annualYieldKwhPerKwp, bcp, { maximumFractionDigits: 0 }) })
       : null;
+
+  // Die Monatsreihe als Satz — zwoelf Balken in einer Reihe sind fuer einen Screenreader zwoelf
+  // Nichts. Der laufende Monat steht vorn, weil ihn die Karte als einzigen Balken hervorhebt.
+  const climoText = climo
+    ? climo.monthlyYieldKwhPerKwp.map((y, i) => `${monthLongFmt.format(mDate(i))}: ${n1(y)} kWh/kWp`).join(", ")
+    : null;
 
   // Irradiance components (now).
   const components: Array<{ key: string; value: number | null }> = [
@@ -383,6 +430,8 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
               clearLegend={ps(lang, "solar.clearSkyPotential")}
               peakLabelText={`${ps(lang, "solar.peakPower")} · ${n1(a.today.peakPowerKwPerKwp)} kW/kWp`}
             />
+            {/* Die Kurve spricht nur ueber Flaeche und Farbe. Vorgelesen wird, was man ablesen wuerde. */}
+            {curveText && <p className="sr-only">{curveText}</p>}
           </div>
         )}
       </section>
@@ -390,17 +439,31 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
       {/* ── 7-day production outlook ─────────────────────────────────────────── */}
       {a.daily.length >= 2 && (
         <section className="rounded-3xl glass p-5">
-          <h2 className="mb-4 text-sm font-semibold text-ink">{ps(lang, "solar.outlookHeading")}</h2>
+          <h2 className="mb-1 text-sm font-semibold text-ink">{ps(lang, "solar.outlookHeading")}</h2>
+          {/* Warum die Balken verschieden gefaerbt sind — ein Satz, sonst ist die Rampe Dekoration. */}
+          <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{ps(lang, "solar.tierNote")}</p>
+          {/* Der beste Tag als Chip: der eine Wert, nach dem man die Waschmaschine plant. */}
+          {bestDay && (
+            <div className="mb-3 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(ACCENTS.hot, 14), color: ACCENTS.hot }}>
+                {ps(lang, "solar.bestDay")}
+                <span className="tnum font-medium capitalize opacity-80">{dayName(bestDay.date)}</span>
+                <span className="tnum font-medium opacity-80">{n1(bestDay.productionKwhPerKwp)} kWh/kWp</span>
+              </span>
+            </div>
+          )}
           <ScrubOverlay
             ariaLabel={ps(lang, "solar.outlookHeading")}
             cols={a.daily.map((d, i) => ({
               xPct: ((i + 0.5) / a.daily.length) * 100,
-              accent: ACCENTS.hot,
+              accent: dayColor(i),
               content: {
                 label: dayName(d.date),
                 value: `${n1(d.productionKwhPerKwp)} kWh/kWp`,
-                sub: `${ps(lang, "solar.sunshine")}: ${n1(d.sunshineHours)} h`,
-                accent: ACCENTS.hot,
+                // Die Stufe steht in der Unterzeile, wo vorher nur die Sonnenstunden standen: die
+                // Farbe des Balkens bekommt damit ihr Wort, statt geraten werden zu muessen.
+                sub: `${ps(lang, "solar.sunshine")}: ${n1(d.sunshineHours)} h${dayTiers[i] ? ` · ${ps(lang, `solar.tier.${dayTiers[i]}`)}` : ""}`,
+                accent: dayColor(i),
               },
             }))}
           >
@@ -411,7 +474,10 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
                 <div className="flex h-28 w-full items-end justify-center">
                   <div
                     className="w-full max-w-[2.75rem] rounded-t-md"
-                    style={{ height: `${Math.max(6, (d.productionKwhPerKwp / maxProd) * 100)}%`, background: i === 0 ? `linear-gradient(to top, ${ACCENTS.warn}, ${ACCENTS.hot})` : tint(ACCENTS.hot, 45) }}
+                    // Die Farbe ist jetzt die BEWERTUNG des Tages, nicht seine Position in der
+                    // Reihe. Der heutige Balken bleibt der einzige mit Verlauf — er ist der,
+                    // ueber den die Karte oben spricht.
+                    style={{ height: `${Math.max(6, (d.productionKwhPerKwp / maxProd) * 100)}%`, background: i === 0 ? `linear-gradient(to top, ${tint(dayColor(0), 55)}, ${dayColor(0)})` : dayColor(i) }}
                   />
                 </div>
                 <span className="text-[10px] font-medium capitalize text-ink-soft">{dayName(d.date)}</span>
@@ -420,6 +486,8 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
             ))}
           </div>
           </ScrubOverlay>
+          {/* Die Woche als Satz: Ertrag, Sonnenstunden und Stufe je Tag. */}
+          <p className="sr-only">{outlookText}</p>
           <div className="mt-2 text-[10px] text-ink-dim">kWh/kWp · {ps(lang, "solar.sunshine")}</div>
         </section>
       )}
@@ -463,6 +531,8 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
             ))}
           </div>
           </ScrubOverlay>
+          {/* Die zwoelf Monatsbalken als Satz. */}
+          {climoText && <p className="sr-only">{climoText}</p>}
           <div className="mt-1 text-[10px] text-ink-dim">{ps(lang, "solar.monthlyResource")} · kWh/kWp/d</div>
           {climoLead && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{climoLead}</p>}
         </section>

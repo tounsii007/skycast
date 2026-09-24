@@ -139,6 +139,15 @@ const EN: Record<string, string> = {
   "solar.cmpAbove": "above",
   "solar.cmpBelow": "below",
   "solar.cmpNear": "about level with",
+  // Day-quality bands — the share of a day's OWN clear-sky potential that actually arrives.
+  // See solarDayTier() in lib/solar: the ratio strips out latitude and season, so the words mean
+  // the same thing in Tromso in December as in Seville in July.
+  "solar.tier.excellent": "Excellent",
+  "solar.tier.good": "Good",
+  "solar.tier.fair": "Mixed",
+  "solar.tier.poor": "Poor",
+  "solar.bestDay": "Best day",
+  "solar.tierNote": "Each day is rated by how much of its own clear-sky potential the sky lets through — so the rating means the same in every season.",
   "solar.faqQ1": "How much solar power will {city} generate today?",
   "solar.faqA1": "{city} is expected to yield about {yield} kWh per kWp of installed capacity today — roughly {home} kWh for a {kwp} kWp home array. Clouds are trimming about {loss}% off the clear-sky potential.",
   "solar.faqQ2": "When is the best time to use solar power in {city} today?",
@@ -1400,6 +1409,12 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "solar.cmpAbove": "über",
     "solar.cmpBelow": "unter",
     "solar.cmpNear": "etwa gleichauf mit",
+    "solar.tier.excellent": "Ausgezeichnet",
+    "solar.tier.good": "Gut",
+    "solar.tier.fair": "Durchwachsen",
+    "solar.tier.poor": "Schlecht",
+    "solar.bestDay": "Bester Tag",
+    "solar.tierNote": "Jeder Tag wird daran gemessen, wie viel von seinem eigenen Klarhimmel-Potenzial der Himmel durchlässt — die Bewertung bedeutet damit in jeder Jahreszeit dasselbe.",
     "solar.faqQ1": "Wie viel Solarstrom erzeugt {city} heute?",
     "solar.faqA1": "{city} dürfte heute etwa {yield} kWh pro kWp installierter Leistung erzeugen – rund {home} kWh bei einer {kwp}-kWp-Hausanlage. Die Wolken ziehen etwa {loss} % vom Klarhimmel-Potenzial ab.",
     "solar.faqQ2": "Wann ist heute die beste Zeit, in {city} Solarstrom zu nutzen?",

@@ -104,6 +104,33 @@ describe("SolarWeather page (SSR)", () => {
     expect(html).not.toContain("solar."); // no raw i18n keys leaked
   });
 
+  // Every curve on this page spoke exclusively through colour and area until v1.34.54: three
+  // charts, zero sr-only. A screenreader got the headline tiles and then silence.
+  it("speaks every chart: the day curve, the week and the monthly resource", async () => {
+    const html = await render({ withSatellite: true });
+    expect(html).toContain("sr-only");
+    // The day curve names its peak and then reads the hours off itself.
+    expect(html).toContain("Peak output");
+    // The week names each day's yield AND its grade — the bar colour's own word.
+    expect(html).toMatch(/Sunshine[^<]*h[^<]*(Excellent|Good|Mixed|Poor)/);
+    // The twelve monthly bars are twelve nothings without this.
+    expect(html).toContain("January");
+    expect(html).toContain("December");
+  });
+
+  it("colours the week by grade, not by position in the row", async () => {
+    const html = await render({ withSatellite: true });
+    // The rating rule gets its one explanatory sentence, or the colour ramp is decoration.
+    expect(html).toContain("clear-sky potential the sky lets through");
+    // The fixture's Sunday is the cloudy day, so the row cannot be one flat colour: the good days
+    // carry the warn accent and Sunday the mod one. Before, every bar but the first was the same
+    // tinted gold and length was the only signal.
+    expect(html).toContain("background:var(--color-warn)");
+    expect(html).toContain("background:var(--color-mod)");
+    // The best day chip stays silent when the best day IS today — the tile above already says it.
+    expect(html).not.toContain("Best day");
+  });
+
   it("omits the satellite panel where there is no coverage", async () => {
     const html = await render({ withSatellite: false });
     expect(html).not.toContain("Satellite nowcast");
