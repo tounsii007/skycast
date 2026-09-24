@@ -167,6 +167,12 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
   // liegt seit jeher vor — benutzt hat es bisher allein der Fliesstext-Baustein. Fuer eine
   // Tourenplanung entscheidet aber, ob die Null ueber Tag steigt oder auf die eigene Hoehe
   // faellt: dieselbe Zahl, eine andere Frage.
+  // Abstand der Nullgradgrenze zur eigenen Hoehe. Positiv = die Null liegt ueber mir.
+  const aboveBase = freezing != null && data.elevationM != null ? Math.round(freezing - data.elevationM) : null;
+  // Und die Farbe daraus: unter der eigenen Hoehe friert es hier, knapp darueber ist die
+  // Grenze in Reichweite einer Tour, weit darueber ist der Tag mild.
+  const freezeColor = aboveBase == null ? ACCENTS.info : aboveBase <= 0 ? FROST : aboveBase < 800 ? ACCENTS.mod : ACCENTS.info;
+
   const fzWin = data.hours.slice(data.nowIndex, data.nowIndex + 24).filter((h) => h.freezingLevelM != null);
   const hm = (iso: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
   // Die Achse laeuft NICHT ab 0: eine Null um 4000 m staucht den Tagesgang zu einer geraden
@@ -215,13 +221,23 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
       <ViewHero view="mountain" title={p("h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── Now: freezing level, snow line, base conditions ─────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Die Karte traegt die eine Bewertung, die am Berg zaehlt: liegt die Null ueber oder
+          unter mir? Vorher waren alle vier Kacheln gleich grau, egal ob die Grenze 2000 m
+          ueber dem Ort lag oder 300 m darunter. */}
+      <section className="relative overflow-hidden rounded-3xl glass p-5" aria-label={p("nowHeading")}>
+        <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-32" style={{ background: `linear-gradient(to bottom, ${tint(freezeColor, 12)}, transparent)` }} />
+        <h2 className="relative mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+        <div className="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <HoverTip className="block" ariaLabel={p("freezingLevel")} tip={{ label: p("freezingLevel"), value: m(freezing), sub: p("freezingLevelNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("freezingLevel")}</div>
-              <div className="tnum mt-1 text-2xl font-semibold text-ink">{m(freezing)}</div>
+              <div className="tnum mt-1 text-2xl font-semibold" style={{ color: freezeColor }}>{m(freezing)}</div>
+              {/* Der Abstand zur eigenen Hoehe — die Zahl, die aus zwei Zahlen erst entsteht. */}
+              {aboveBase != null && (
+                <div className="mt-0.5 tnum text-[11px] font-medium" style={{ color: freezeColor }}>
+                  {aboveBase > 0 ? "+" : ""}{m(aboveBase)}
+                </div>
+              )}
             </div>
           </HoverTip>
           <HoverTip className="block" ariaLabel={p("snowLine")} tip={{ label: p("snowLine"), value: m(snowLine), sub: p("snowLineNote"), accent: "#dbe7ff" }}>
@@ -306,6 +322,14 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
             );
           })}
         </ul>
+        {/* Die Leiter als Satz: Balkenlaengen und Farben sind fuer einen Screenreader nichts. */}
+        <p className="sr-only">
+          {bands
+            .slice()
+            .reverse()
+            .map((b) => `${m(b.altitudeM)}: ${n(b.tempC, 1)} °C${b.windKmh != null ? `, ${p("wind")} ${n(b.windKmh)} ${speedUnit("metric", lang)}` : ""}`)
+            .join(". ")}
+        </p>
       </section>
 
       {/* ── Die Nullgradgrenze der naechsten 24 Stunden ────────────────────── */}
