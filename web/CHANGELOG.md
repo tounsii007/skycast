@@ -9,69 +9,91 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.34.71 — 2026-09-24
+
+- Changed: origin/main (Tier-1-Runde) in die Tier-2-Runde (1a88f63)
+
+## v1.34.67 — 2026-09-24
+
+- Added: **climate, solar:** Iteration 14 - die Monatswerte sprechen, und der Waechter wird gruen (d0d7bd2)
+- Fixed: **severe:** Iteration 3 - "Sehr hoc…" auf der Stufenleiter (9113398)
+
+## v1.34.66 — 2026-09-24
+
+- Added: **climate-risk:** Iteration 13 - die Waermestreifen sprechen nicht mehr nur in Farbe (4a1a5c7)
+- Added: **severe:** Iteration 2 - ab wann es ernst wird, nicht nur wann es am schlimmsten ist (3e97960)
+
+## v1.34.65 — 2026-09-24
+
+- Added: **airport:** Iteration 12 - die Flugkategorie bekommt einen Verlauf (d643137)
+- Added: **severe:** Iteration 1 - die Zutaten der Gewitterlage stehen jetzt da (376d8ab)
+
+## v1.34.64 — 2026-09-24
+
+- Added: **beach:** Iteration 11 - das Wasser sagt endlich, ob man reinkann (2d700f8)
+- Fixed: **climate:** Iteration 3 - die Monatsachse des Bandes war auf dem Telefon unlesbar (6c3cab7)
+
+## v1.34.63 — 2026-09-24
+
+- Added: **ski:** Iteration 10 - die Neuschnee-Balken unterscheiden endlich Hauch von Powder (d9b23d9)
+- Added: **climate:** Iteration 2 - ein Klimajahr ist auch nass oder trocken (5501ccb)
+
+## v1.34.62 — 2026-09-24
+
+- Added: **summit:** Iteration 9 - der Querschnitt bekommt Zahlen, der Ausblick seine Summe (0976070)
+- Added: **climate:** Iteration 1 - das Monatsband zeigt endlich die Spanne (b2d265a)
+
+## v1.34.61 — 2026-09-24
+
+- Added: **surf:** Iteration 8 - der Spot-Ausblick liest dieselbe Regel wie seine eigene Kopfzeile (46502ea)
+- Fixed: **history:** Iteration 4 - der Umschalter passte auf dem Telefon nicht in die Kopfzeile (f24ae70)
+
+## v1.34.60 — 2026-09-24
+
+- Added: **besttime:** Iteration 7 - die Regenreihe wird bewertet, und nennt ihre zwei Monate (68f2f74)
+- Added: **history:** Iteration 3 - die Sonnenstunden je Tag und der Streifen zum Vorlesen (f953f74)
+
+## v1.34.59 — 2026-09-24
+
+- Added: **fire:** Iteration 6 - die Wochenreihe spricht, und nennt ihre zwei Lesarten (50320be)
+- Added: **history:** Iteration 2 - drei geholte Reihen, die nie jemand gesehen hat (a804271)
+
+## v1.34.58 — 2026-09-24
+
+- Added: **confidence:** Iteration 5 - der Kegel spricht, und die Vorhersage sagt, wie weit sie traegt (ea947fd)
+- Added: **history:** Iteration 1 - der Rueckblick nennt seine Kennzahlen (c2a23cc)
+
+## v1.34.70 — 2026-09-24
+
+- Docs: **changelog:** Changelog nach der Tier-1-Runde neu erzeugt (a150cb7)
+
+## v1.34.57 — 2026-09-24
+
+- Added: **air-history:** Iteration 4 - der schlimmste Fall der Pruefung spricht jetzt (a28def0)
+- Fixed: **longrange:** Iteration 4 - 3 % und 100 % Regen fuer denselben Tag (2ea07ad)
+
+## v1.34.56 — 2026-09-24
+
+- Added: **hydro:** Iteration 3 - drei stumme Kurven, und jeder Prognosetag bekommt seine Stufe (af3ce76)
+- Added: **longrange:** Iteration 3 - wie weit der Kegel ueberhaupt tragbar ist (3842105)
+
 ## v1.34.69 — 2026-09-24
 
 - Added: **travel:** Iteration 1 - UV und gefuehlte Temperatur stehen auf der Karte (0b30087)
+
+## v1.34.55 — 2026-09-24
+
+- Added: **nowcast:** Iteration 2 - beide Reihen sprechen, und die trockenste Strecke wird genannt (d037904)
+- Added: **longrange:** Iteration 2 - der Wettercode wird gezeichnet und der Verlauf vorgelesen (eff85ee)
 
 ## v1.34.68 — 2026-09-24
 
 - Added: **pro:** Iteration 1 - die Kurven des Boards sagen jetzt, WANN (d7a9db4)
 
-## v1.34.67 — 2026-09-24
-
-- Fixed: **severe:** Iteration 3 - "Sehr hoc…" auf der Stufenleiter (9113398)
-
-## v1.34.66 — 2026-09-24
-
-- Added: **severe:** Iteration 2 - ab wann es ernst wird, nicht nur wann es am schlimmsten ist (3e97960)
-
-## v1.34.65 — 2026-09-24
-
-- Added: **severe:** Iteration 1 - die Zutaten der Gewitterlage stehen jetzt da (376d8ab)
-
-## v1.34.64 — 2026-09-24
-
-- Fixed: **climate:** Iteration 3 - die Monatsachse des Bandes war auf dem Telefon unlesbar (6c3cab7)
-
-## v1.34.63 — 2026-09-24
-
-- Added: **climate:** Iteration 2 - ein Klimajahr ist auch nass oder trocken (5501ccb)
-
-## v1.34.62 — 2026-09-24
-
-- Added: **climate:** Iteration 1 - das Monatsband zeigt endlich die Spanne (b2d265a)
-
-## v1.34.61 — 2026-09-24
-
-- Fixed: **history:** Iteration 4 - der Umschalter passte auf dem Telefon nicht in die Kopfzeile (f24ae70)
-
-## v1.34.60 — 2026-09-24
-
-- Added: **history:** Iteration 3 - die Sonnenstunden je Tag und der Streifen zum Vorlesen (f953f74)
-
-## v1.34.59 — 2026-09-24
-
-- Added: **history:** Iteration 2 - drei geholte Reihen, die nie jemand gesehen hat (a804271)
-
-## v1.34.58 — 2026-09-24
-
-- Added: **history:** Iteration 1 - der Rueckblick nennt seine Kennzahlen (c2a23cc)
-
-## v1.34.57 — 2026-09-24
-
-- Fixed: **longrange:** Iteration 4 - 3 % und 100 % Regen fuer denselben Tag (2ea07ad)
-
-## v1.34.56 — 2026-09-24
-
-- Added: **longrange:** Iteration 3 - wie weit der Kegel ueberhaupt tragbar ist (3842105)
-
-## v1.34.55 — 2026-09-24
-
-- Added: **longrange:** Iteration 2 - der Wettercode wird gezeichnet und der Verlauf vorgelesen (eff85ee)
-
 ## v1.34.54 — 2026-09-24
 
 - Added: **longrange:** Iteration 1 - die Langfristprognose nennt ihre Abschnitte (0a7b473)
+- Added: **solar:** Iteration 1 - die drei Kurven sprechen, und die Woche wird bewertet (ecac4e9)
 
 ## v1.34.53 — 2026-09-24
 
