@@ -9,7 +9,8 @@ import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { numRange, wideRange } from "@/lib/i18n-punctuation";
 import { useLongrange } from "@/lib/hooks";
-import { confidenceBand, trendWord, trimToSentence, type ConeDay, type Longrange } from "@/lib/longrange";
+import { confidenceBand, trendWord, trimToSentence, type ConeDay, type Longrange, type LrDay } from "@/lib/longrange";
+import { dryRuns, longestRun, temperaturePhases, wetRuns, type Phase, type Run } from "@/lib/longrange-phases";
 import { fmtNum, fmtTemp, tempColor, tempInk } from "@/lib/units";
 import { dtf } from "@/lib/intl-cache";
 import { ACCENTS, BRAND, tint } from "@/lib/colors";
@@ -139,6 +140,88 @@ function SkillBanner({ lr, t, tag }: { lr: Longrange; t: T; tag: string }) {
         </div>
       )}
     </GlassCard>
+  );
+}
+
+/* ------------------------------- Abschnitte -------------------------------- */
+
+/**
+ * Was die sechzehn Balken als GESTALT sagen: waermere und kuehlere Strecken, die laengste
+ * nasse und die laengste trockene. Wer auf eine Langfristprognose schaut, sucht nicht den Wert
+ * des elften Tages - er sucht, ab wann es kippt. Das musste der Leser bisher selbst
+ * zusammensetzen, obwohl beide Reihen (tmean, precipProb) laengst da lagen.
+ *
+ * Das Band liegt auf derselben Tagesachse wie die Balken darueber, damit ein Abschnitt an der
+ * Stelle sitzt, die er meint; die Chips nennen ihn in Worten, und dieselben Worte stehen als
+ * vorgelesener Satz da - eine Farbstrecke allein ist fuer einen Screenreader nichts.
+ */
+// Kein `units`: die Chips nennen Differenzen in K, und eine Differenz ist in K und °C
+// dieselbe Zahl — in °F umzurechnen waere genau der Fehler, den lr.fallback schon einmal hatte.
+function PhaseStrip({ days, t, tag }: { days: LrDay[]; t: T; tag: string }) {
+  const n = days.length;
+  const phases = useMemo(() => temperaturePhases(days.map((d) => d.tmean)), [days]);
+  const wet = useMemo(() => longestRun(wetRuns(days.map((d) => d.precipProb))), [days]);
+  const dry = useMemo(() => longestRun(dryRuns(days.map((d) => d.precipProb))), [days]);
+  if (n === 0 || (phases.length === 0 && !wet && !dry)) return null;
+
+  const fmtDay = (iso: string) => dtf(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const span = (from: number, to: number) => (from === to ? fmtDay(days[from].date) : wideRange(fmtDay(days[from].date), fmtDay(days[to].date), tag));
+  // Ein Temperaturabschnitt traegt die Farbe seiner eigenen Mitteltemperatur, keine Signalfarbe:
+  // "warm" heisst hier waermer ALS DIESE ZWEI WOCHEN, nicht heiss.
+  const phaseColor = (ph: Phase) => tempColor(days.slice(ph.from, ph.to + 1).reduce((s2, d) => s2 + d.tmean, 0) / (ph.to - ph.from + 1));
+  const kindWord = (ph: Phase) => (ph.kind === "warm" ? t("lr.warmPhase") : t("lr.coldPhase"));
+  const deltaStr = (k: number) => `${k >= 0 ? "+" : ""}${fmtNum(Math.round(k * 10) / 10, tag, { maximumFractionDigits: 1 })} K`;
+  const runChip = (r: Run, wetRun: boolean) => (
+    <span
+      className="tnum inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold"
+      style={{ background: tint(wetRun ? ACCENTS.info : ACCENTS.mod, 12), color: wetRun ? ACCENTS.info : ACCENTS.mod }}
+    >
+      <Droplet className="size-3" aria-hidden="true" />
+      {wetRun ? t("lr.wetRun") : t("lr.dryRun")} {span(r.from, r.to)} · {fmtNum(r.meanProb, tag)} %
+    </span>
+  );
+
+  const spoken = [
+    ...phases.map((ph) => `${kindWord(ph)} ${span(ph.from, ph.to)} ${deltaStr(ph.deltaK)}`),
+    ...(wet ? [`${t("lr.wetRun")} ${span(wet.from, wet.to)} ${fmtNum(wet.meanProb, tag)} %`] : []),
+    ...(dry ? [`${t("lr.dryRun")} ${span(dry.from, dry.to)} ${fmtNum(dry.meanProb, tag)} %`] : []),
+  ].join(". ");
+
+  return (
+    <div className="mt-4">
+      <div className="text-[11px] font-medium text-ink-dim">{t("lr.phases")}</div>
+      {phases.length > 0 && (
+        <div className="mt-1.5 flex gap-1.5" dir="ltr" aria-hidden="true">
+          {/* Dieselbe Randspalte wie Achse und Balken darueber, damit die Strecken senkrecht
+              unter den Tagen liegen, die sie meinen. */}
+          <div className="w-9 shrink-0" />
+          <div className="relative h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-veil">
+            {phases.map((ph) => (
+              <span
+                key={`${ph.kind}-${ph.from}`}
+                className="absolute inset-y-0 rounded-full"
+                style={{ left: `${(ph.from / n) * 100}%`, width: `${((ph.to - ph.from + 1) / n) * 100}%`, background: phaseColor(ph) }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+        {phases.map((ph) => (
+          <span
+            key={`${ph.kind}-${ph.from}`}
+            className="tnum inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold"
+            style={{ background: tint(phaseColor(ph), 14), color: tempInk(days[ph.from].tmean) }}
+          >
+            {kindWord(ph)} {span(ph.from, ph.to)}
+            <span className="font-medium opacity-80">{deltaStr(ph.deltaK)}</span>
+          </span>
+        ))}
+        {wet && runChip(wet, true)}
+        {dry && runChip(dry, false)}
+      </div>
+      <p className="sr-only">{`${t("lr.phases")}: ${spoken}`}</p>
+    </div>
   );
 }
 
@@ -321,6 +404,7 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
           })}
         </div>
       </div>
+      <PhaseStrip days={days} t={t} tag={tag} />
       <div className="mt-3 flex items-center gap-2 text-[11px] text-ink-dim">
         <span className="h-3 w-4 shrink-0 rounded-sm border border-dashed" style={{ borderColor: tint(BRAND, 60), background: `repeating-linear-gradient(135deg, ${tint(BRAND, 18)} 0 1px, transparent 1px 4px)` }} aria-hidden="true" />
         {t("lr.skillHorizon").replace("{d}", fmtNum(lr.skillHorizonDay, tag))}

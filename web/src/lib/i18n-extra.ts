@@ -20395,6 +20395,45 @@ for (const [loc, dict] of Object.entries(LR_VS_EXTRA)) {
   EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
 }
 
+// Abschnitte der Langfristprognose: waermere und kuehlere Strecken und die nassen bzw.
+// trockenen Phasen, die longrange-phases aus der Reihe liest. Kurze Etiketten - sie stehen
+// als Chip neben einem Datumsbereich, nicht in einem Satz.
+const LR_PHASE_EXTRA: Record<string, Dict> = {
+  en: { "lr.phases": "Phases", "lr.warmPhase": "Warm", "lr.coldPhase": "Cool", "lr.wetRun": "Wet spell", "lr.dryRun": "Dry spell" },
+  de: { "lr.phases": "Abschnitte", "lr.warmPhase": "Warm", "lr.coldPhase": "Kühl", "lr.wetRun": "Regenphase", "lr.dryRun": "Trockenphase" },
+  fr: { "lr.phases": "Phases", "lr.warmPhase": "Doux", "lr.coldPhase": "Frais", "lr.wetRun": "Période pluvieuse", "lr.dryRun": "Période sèche" },
+  es: { "lr.phases": "Fases", "lr.warmPhase": "Cálido", "lr.coldPhase": "Fresco", "lr.wetRun": "Racha lluviosa", "lr.dryRun": "Racha seca" },
+  it: { "lr.phases": "Fasi", "lr.warmPhase": "Mite", "lr.coldPhase": "Fresco", "lr.wetRun": "Periodo piovoso", "lr.dryRun": "Periodo secco" },
+  pt: { "lr.phases": "Fases", "lr.warmPhase": "Ameno", "lr.coldPhase": "Fresco", "lr.wetRun": "Período chuvoso", "lr.dryRun": "Período seco" },
+  ca: { "lr.phases": "Fases", "lr.warmPhase": "Càlid", "lr.coldPhase": "Fresc", "lr.wetRun": "Període plujós", "lr.dryRun": "Període sec" },
+  ro: { "lr.phases": "Faze", "lr.warmPhase": "Cald", "lr.coldPhase": "Răcoros", "lr.wetRun": "Perioadă ploioasă", "lr.dryRun": "Perioadă uscată" },
+  nl: { "lr.phases": "Fasen", "lr.warmPhase": "Zacht", "lr.coldPhase": "Koel", "lr.wetRun": "Natte periode", "lr.dryRun": "Droge periode" },
+  sv: { "lr.phases": "Faser", "lr.warmPhase": "Milt", "lr.coldPhase": "Svalt", "lr.wetRun": "Regnperiod", "lr.dryRun": "Torrperiod" },
+  da: { "lr.phases": "Faser", "lr.warmPhase": "Mildt", "lr.coldPhase": "Køligt", "lr.wetRun": "Regnperiode", "lr.dryRun": "Tør periode" },
+  nb: { "lr.phases": "Faser", "lr.warmPhase": "Mildt", "lr.coldPhase": "Kjølig", "lr.wetRun": "Regnperiode", "lr.dryRun": "Tørrperiode" },
+  is: { "lr.phases": "Skeið", "lr.warmPhase": "Milt", "lr.coldPhase": "Svalt", "lr.wetRun": "Vætutíð", "lr.dryRun": "Þurrkatíð" },
+  fi: { "lr.phases": "Jaksot", "lr.warmPhase": "Leuto", "lr.coldPhase": "Viileä", "lr.wetRun": "Sadejakso", "lr.dryRun": "Poutajakso" },
+  pl: { "lr.phases": "Fazy", "lr.warmPhase": "Ciepło", "lr.coldPhase": "Chłodno", "lr.wetRun": "Okres deszczowy", "lr.dryRun": "Okres suchy" },
+  ru: { "lr.phases": "Фазы", "lr.warmPhase": "Тепло", "lr.coldPhase": "Прохладно", "lr.wetRun": "Дождливый период", "lr.dryRun": "Сухой период" },
+  uk: { "lr.phases": "Фази", "lr.warmPhase": "Тепло", "lr.coldPhase": "Прохолодно", "lr.wetRun": "Дощовий період", "lr.dryRun": "Сухий період" },
+  cs: { "lr.phases": "Fáze", "lr.warmPhase": "Teplo", "lr.coldPhase": "Chladno", "lr.wetRun": "Deštivé období", "lr.dryRun": "Suché období" },
+  sk: { "lr.phases": "Fázy", "lr.warmPhase": "Teplo", "lr.coldPhase": "Chladno", "lr.wetRun": "Daždivé obdobie", "lr.dryRun": "Suché obdobie" },
+  sl: { "lr.phases": "Obdobja", "lr.warmPhase": "Toplo", "lr.coldPhase": "Hladno", "lr.wetRun": "Deževno obdobje", "lr.dryRun": "Suho obdobje" },
+  hr: { "lr.phases": "Razdoblja", "lr.warmPhase": "Toplo", "lr.coldPhase": "Svježe", "lr.wetRun": "Kišno razdoblje", "lr.dryRun": "Suho razdoblje" },
+  bg: { "lr.phases": "Фази", "lr.warmPhase": "Топло", "lr.coldPhase": "Хладно", "lr.wetRun": "Дъждовен период", "lr.dryRun": "Сух период" },
+  lv: { "lr.phases": "Posmi", "lr.warmPhase": "Silts", "lr.coldPhase": "Vēss", "lr.wetRun": "Lietains posms", "lr.dryRun": "Sauss posms" },
+  et: { "lr.phases": "Faasid", "lr.warmPhase": "Soe", "lr.coldPhase": "Jahe", "lr.wetRun": "Sajune periood", "lr.dryRun": "Kuiv periood" },
+  lt: { "lr.phases": "Fazės", "lr.warmPhase": "Šilta", "lr.coldPhase": "Vėsu", "lr.wetRun": "Lietingas laikotarpis", "lr.dryRun": "Sausas laikotarpis" },
+  hu: { "lr.phases": "Szakaszok", "lr.warmPhase": "Enyhe", "lr.coldPhase": "Hűvös", "lr.wetRun": "Csapadékos szakasz", "lr.dryRun": "Száraz szakasz" },
+  el: { "lr.phases": "Φάσεις", "lr.warmPhase": "Ήπιο", "lr.coldPhase": "Δροσερό", "lr.wetRun": "Βροχερή περίοδος", "lr.dryRun": "Ξηρή περίοδος" },
+  tr: { "lr.phases": "Evreler", "lr.warmPhase": "Ilık", "lr.coldPhase": "Serin", "lr.wetRun": "Yağışlı dönem", "lr.dryRun": "Kurak dönem" },
+  ar: { "lr.phases": "المراحل", "lr.warmPhase": "دافئ", "lr.coldPhase": "معتدل البرودة", "lr.wetRun": "فترة ممطرة", "lr.dryRun": "فترة جافة" },
+  fa: { "lr.phases": "بازه‌ها", "lr.warmPhase": "گرم", "lr.coldPhase": "خنک", "lr.wetRun": "دوره بارانی", "lr.dryRun": "دوره خشک" },
+};
+for (const [loc, dict] of Object.entries(LR_PHASE_EXTRA)) {
+  EXTRA[loc] = { ...(EXTRA[loc] ?? {}), ...dict };
+}
+
 // Plain-language labels for the longrange confidence cone (v1.26.56): what P50 and the P10–P90
 // band MEAN, and how many ensemble runs stand behind them. {n} stays verbatim; languages whose
 // noun would have to agree with the number use a "label: {n}" form instead.
