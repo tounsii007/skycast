@@ -1130,7 +1130,7 @@ button:is(.chip, .chip-icon, .chip-lead):focus-visible {
    Deckel bleibt, damit ein Kartenraster nicht an einem einzelnen langen Namen auseinanderlaeuft.
    `hyphens-auto` gibt dem Umbruch im Deutschen eine Trennstelle innerhalb eines Kompositums. */
 @utility event-title {
-  @apply line-clamp-2 hyphens-auto text-sm font-semibold text-ink;
+  @apply line-clamp-3 hyphens-auto text-sm font-semibold text-ink;
 }
 /* components/ui/DisclosureButton — the "Mehr" button under every chip row and card grid. */
 @utility disclosure-btn {
