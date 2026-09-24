@@ -102,6 +102,12 @@ export function CountryCities({
           placeholder={t("search.placeholder")}
           aria-label={t("act.search")}
           // 16 px, damit ein iPhone beim Fokus nicht die Seite heranzoomt — siehe CountriesExplorer.
+          // Suchfeld mit Suchtastatur, ohne Autokorrektur — siehe BeachHubView.
+          type="search"
+          enterKeyHint="search"
+          autoCapitalize="off"
+          autoCorrect="off"
+          spellCheck={false}
           className="w-full bg-transparent py-2 text-base text-ink outline-none placeholder:text-ink-dim"
         />
         {loading && <Loader2 className="size-4 shrink-0 animate-spin text-brand" aria-hidden="true" />}
