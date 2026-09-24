@@ -99,6 +99,9 @@ export interface SoaringData {
     strength: ThermalStrength | null;
   };
   hours: SoaringHour[];
+  /** Index der AKTUELLEN Stunde in `hours` — dieselbe Angabe, die HeatStressData und
+   *  WindEnergyData mitliefern. Die Ansicht setzt damit die Jetzt-Marke auf ihre Tageskurve. */
+  nowIndex: number;
   days: SoaringDay[];
   /** Best thermal window for today (daytime hours with the highest boundary-layer height). */
   bestWindow: ThermalWindow | null;
@@ -118,8 +121,13 @@ function cloudBase(tempC: number | null, dewC: number | null): number | null {
 }
 
 /** Qualitative thermal strength: boundary-layer height carries it, instability (CAPE) can bump it
- *  up a band and a strongly negative lifted index nudges it too. Null when there is no BLH. */
-function strengthOf(blHeightM: number | null, cape: number | null): ThermalStrength | null {
+ *  up a band and a strongly negative lifted index nudges it too. Null when there is no BLH.
+ *
+ *  Exportiert seit v1.34.16: die Ansicht stuft damit JEDE Stunde nach derselben Regel ein, nach
+ *  der die Kachel "jetzt" eingestuft ist. Eine zweite Kopie waere die Stelle, an der das
+ *  Stundenband "gut" sagt und die Kachel darueber "maessig".
+ */
+export function strengthOf(blHeightM: number | null, cape: number | null): ThermalStrength | null {
   if (!finite(blHeightM)) return null;
   let score = 0;
   if (blHeightM >= 2200) score = 3;
@@ -261,6 +269,7 @@ export async function getSoaringDirect(lat: number, lon: number, revalidate = 18
       strength: strengthOf(thermalTopM, nowCape),
     },
     hours,
+    nowIndex: iNow,
     days,
     bestWindow: bestThermalWindow(hours),
   };

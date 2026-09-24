@@ -15,7 +15,7 @@ import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getSoaringCached } from "@/lib/seo/soaring-cached";
 import { hasSoaringData } from "@/lib/seo/data-quality";
 import { compass, fmtNum, speedUnit } from "@/lib/units";
-import { ACCENTS } from "@/lib/colors";
+import { ACCENTS, tint } from "@/lib/colors";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
@@ -31,7 +31,7 @@ import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
-import type { SoaringHour } from "@/lib/soaring-server";
+import { strengthOf, type SoaringHour } from "@/lib/soaring-server";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { numRange } from "@/lib/i18n-punctuation";
 
@@ -144,6 +144,43 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
   const linePts = chartHours.map((h, i) => `${px(i).toFixed(2)},${py(h.blHeightM).toFixed(2)}`).join(" ");
   const areaPts = `0,${H} ${linePts} ${W},${H}`;
 
+  // Die Wolkenbasis als zweite Linie. Sie liegt je Stunde im Datensatz (Espy aus Temperatur und
+  // Taupunkt) und stand bisher nur als Zahl in der Kachel "jetzt". Fuer einen Piloten ist aber
+  // genau der Abstand zwischen beiden Linien der nutzbare Steigbereich: liegt die Basis unter
+  // dem Grenzschichtdeckel, entstehen Cumulus und darueber geht nichts mehr.
+  const baseLine = chartHours.some((h) => h.cloudBaseM != null)
+    ? chartHours.map((h, i) => (h.cloudBaseM == null ? null : `${px(i).toFixed(2)},${py(Math.min(h.cloudBaseM, maxBL)).toFixed(2)}`)).filter(Boolean).join(" ")
+    : "";
+
+  // Das beste Fenster liegt als Datensatz vor (data.bestWindow) und stand bisher nur im
+  // Fliesstext. Als Spanne ueber der Kurve zeigt es, WELCHE Stunden gemeint sind.
+  const idxOfTime = (t: string | null) => (t == null ? -1 : chartHours.findIndex((h) => h.time === t));
+  const winSpan = (() => {
+    if (!win) return null;
+    const a = idxOfTime(win.startTime);
+    const b = idxOfTime(win.endTime);
+    if (a < 0 || b < a || chartHours.length < 2) return null;
+    const step = 100 / (chartHours.length - 1);
+    return { left: a * step, width: Math.max(step, (b - a) * step) };
+  })();
+
+  // Die aktuelle Stunde auf der Kurve — nur, wenn sie im gezeigten Tag ueberhaupt vorkommt.
+  const nowIdx = chartHours.findIndex((h) => h.time === data.hours[data.nowIndex]?.time);
+
+  // Und die Stufe JEDER Stunde, nach derselben Regel wie die Kachel "jetzt" (strengthOf).
+  const STRENGTH_COLOR: Record<string, string> = { weak: ACCENTS.info, moderate: ACCENTS.teal, good: ACCENTS.good, strong: SOAR };
+  const hourStrength = chartHours.map((h) => strengthOf(h.blHeightM, h.cape));
+  const strengthSpansText = (() => {
+    const spans: Array<{ k: string; from: string; to: string }> = [];
+    chartHours.forEach((h, i) => {
+      const k = hourStrength[i] ?? "weak";
+      const last = spans[spans.length - 1];
+      if (last && last.k === k) last.to = h.time;
+      else spans.push({ k, from: h.time, to: h.time });
+    });
+    return spans.map((sp) => `${p(`strength.${sp.k}`)}: ${numRange(hhmm(sp.from), hhmm(sp.to), lang)}`).join(". ");
+  })();
+
   const profileCols: ScrubCol[] = chartHours.map((h, i) => ({
     xPct: chartHours.length > 1 ? (i / (chartHours.length - 1)) * 100 : 50,
     yPct: (py(h.blHeightM) / H) * 100,
@@ -236,10 +273,53 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
                 </linearGradient>
               </defs>
               <polygon points={areaPts} fill="url(#soarFill)" />
+              {/* Erst die Basis, dann der Deckel darueber. */}
+              {baseLine && <polyline points={baseLine} fill="none" stroke={ACCENTS.info} strokeWidth="1.3" strokeDasharray="3 2.5" strokeLinejoin="round" vectorEffect="non-scaling-stroke" opacity="0.85" />}
               <polyline points={linePts} fill="none" stroke={SOAR} strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
             </svg>
+            {/* Fenster und Jetzt-Marke liegen als HTML ueber der Zeichnung: das SVG skaliert
+                ungleichmaessig, ein Kreis darin waere ein Ei. */}
+            {winSpan && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 rounded-sm"
+                style={{ left: `${winSpan.left}%`, width: `${winSpan.width}%`, background: tint(SOAR, 10), borderInline: `1px solid ${tint(SOAR, 35)}` }}
+              />
+            )}
+            {nowIdx >= 0 && chartHours.length > 1 && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute w-px"
+                style={{ left: `${(nowIdx / (chartHours.length - 1)) * 100}%`, top: 0, bottom: 0, background: "var(--color-ink)", opacity: 0.35 }}
+              />
+            )}
           </div>
         </ScrubOverlay>
+
+        {/* Das Stundenband: die Stufe jeder Stunde in ihrer Farbe, nach derselben Regel wie die
+            Kachel "jetzt". Die Kurve sagt, wie hoch — das Band sagt, was das wert ist. */}
+        <div className="mt-2 flex gap-px overflow-hidden rounded-full" dir="ltr" aria-hidden="true">
+          {chartHours.map((h, i) => (
+            <span
+              key={h.time}
+              className="h-2 flex-1"
+              style={{ background: STRENGTH_COLOR[hourStrength[i] ?? "weak"], opacity: hourStrength[i] ? 1 : 0.3 }}
+              title={`${hhmm(h.time)} · ${strengthLabel(hourStrength[i])}`}
+            />
+          ))}
+        </div>
+        <p className="sr-only">{strengthSpansText}</p>
+        {/* Legende: welche Linie ist welche. Beide Woerter liegen uebersetzt vor. */}
+        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-ink-dim">
+          <span className="inline-flex items-center gap-1.5"><span className="inline-block h-0.5 w-4 rounded-full" style={{ background: SOAR }} />{p("thermalTop")}</span>
+          {baseLine && (
+            <span className="inline-flex items-center gap-1.5">
+              <span className="inline-block h-0.5 w-4 rounded-full" style={{ background: `repeating-linear-gradient(to right, ${ACCENTS.info} 0 4px, transparent 4px 7px)` }} />
+              {p("cloudBase")}
+            </span>
+          )}
+          {winSpan && <span className="inline-flex items-center gap-1.5"><span className="inline-block size-2 rounded-sm" style={{ background: tint(SOAR, 25) }} />{p("peak")}</span>}
+        </div>
         <div className="mt-2 flex justify-between text-[10px] text-ink-dim" dir="ltr">
           <span>{chartHours.length ? hhmm(chartHours[0].time) : ""}</span>
           <span>{p("thermalTop")} (m) · {p("peak")}: {m(maxBL)}</span>
