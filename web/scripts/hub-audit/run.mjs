@@ -12,3 +12,4 @@ run("npx", ["vitest", "run", "--config", "scripts/hub-audit/vitest.harness.confi
 run("node", ["scripts/hub-audit/build-css.mjs"]);
 run("node", ["scripts/hub-audit/measure.mjs", ...process.argv.slice(2)]);
 run("node", ["scripts/hub-audit/a11y.mjs", process.argv[2] ?? "all"]);
+run("node", ["scripts/hub-audit/focus.mjs", process.argv[2] ?? "all"]);
