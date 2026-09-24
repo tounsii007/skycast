@@ -9,6 +9,62 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## v1.34.37 — 2026-09-24
+
+- Added: **mountain, farming:** Iterationen 14-16 - Wind, Schneehoehe und Verdunstung tragen ihre Bewertung (9922075)
+
+## v1.34.36 — 2026-09-24
+
+- Added: **farming:** Iteration 12+13 - die Tagesspanne in 6 cm, und der Bewaesserungshinweis an seiner Karte (75bd702)
+
+## v1.34.35 — 2026-09-24
+
+- Added: **farming, mountain:** Iterationen 9-11 - Regen- und Schneestunden auf der Achse, Profile sprechen (ad3b338)
+
+## v1.34.34 — 2026-09-24
+
+- Fixed: **ui:** Responsiv - die Stundenbalken bekommen auf 320 px ein Drittel mehr Breite (0cbf006)
+
+## v1.34.33 — 2026-09-24
+
+- Added: **mountain:** Iteration 5+6 - der Abstand zur eigenen Hoehe, und die Leiter spricht (6dbc779)
+
+## v1.34.32 — 2026-09-24
+
+- Added: **mountain:** Iteration 3+4 - der Wind auf Hoehe wird bewertet, die Woche zeigt Boee und Tagestief (1068051)
+
+## v1.34.31 — 2026-09-24
+
+- Added: **mountain:** Iteration 2 - die Nullgradgrenze im Tagesverlauf (d7a6369)
+
+## v1.34.30 — 2026-09-24
+
+- Fixed: **mountain:** Iteration 1 - die Hoehenleiter misst die Temperatur, mit der Null in der Mitte (04ee194)
+
+## v1.34.29 — 2026-09-24
+
+- Added: **farming:** Iteration 7+8 - die heutige Bilanz im Kopf, die Woche als Satz (75c0664)
+
+## v1.34.28 — 2026-09-24
+
+- Added: **farming:** Iteration 6 - die Tagesbilanz steht da, und die Frostnacht im Wochenblick (be1a4c1)
+
+## v1.34.27 — 2026-09-24
+
+- Added: **farming:** Iteration 4+5 - Froststunden mit Uhrzeit, und der Kopf bewertet (68ea49f)
+
+## v1.34.26 — 2026-09-24
+
+- Fixed: **farming:** Iteration 3 - der Balken misst jetzt seinen eigenen Wert (5842c7b)
+
+## v1.34.25 — 2026-09-24
+
+- Added: **farming:** Iteration 1+2 - die Stundenreihe und ein echtes Spritzfenster (f073f0d)
+
+## v1.34.24 — 2026-09-24
+
+- Docs: **changelog:** Changelog neu erzeugt (f20bc09)
+
 ## v1.34.23 — 2026-09-24
 
 - Fixed: **surf:** Zeitbereich ueber numRange, nicht von Hand (c30d7f8)
