@@ -145,7 +145,15 @@ export function BeachHubView({ lang, places, live }: { lang: string; places: Pla
             {/* Heading FIRST in the DOM, decorative icon after it — order-* keeps the row looking
                 identical. Why it matters: seo/heading-icon-order.guard.test.ts. */}
             <div className="flex items-center gap-3">
-              <h1 className="order-2 text-2xl font-bold tracking-tight text-white drop-shadow-md text-balance hyphens-auto break-words sm:text-3xl">{t("beach.h1")}</h1>
+              {/* `min-w-0` ist hier der Traeger, nicht `break-words`. Die automatische Mindestbreite
+                  eines Flex-Kindes ist seine min-content-Breite — also sein LAENGSTES WORT —, und
+                  `overflow-wrap: break-word` aendert daran nichts: die Regel wirkt beim Umbruch,
+                  nicht bei der Berechnung dieser Mindestbreite. Auf Finnisch heisst die
+                  Ski-Ueberschrift "Laskettelukeskusten sää ja lumitilanteet"; bei 320 px ragte sie
+                  um 57 px aus ihrem Kasten, und weil der `overflow-hidden` traegt, rollte nichts —
+                  sie war schlicht abgeschnitten (gemessen 24.09.2026, hub-audit mit fi). Mit
+                  `min-w-0` darf die Ueberschrift schrumpfen, und erst dann greift `break-words`. */}
+                <h1 className="order-2 min-w-0 text-2xl font-bold tracking-tight text-white drop-shadow-md text-balance hyphens-auto break-words sm:text-3xl">{t("beach.h1")}</h1>
               <span className="order-1 grid size-11 shrink-0 place-items-center rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur-sm">
                 <Waves className="size-6 text-white" aria-hidden="true" />
               </span>
