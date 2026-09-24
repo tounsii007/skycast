@@ -64,3 +64,18 @@ export function holdsForHours(hours: readonly OutlookHour[]): number | null {
   const change = nextCategoryChange(hours);
   return change ? change.index : null;
 }
+
+/**
+ * Der Verlauf in Abschnitten gleicher Kategorie — die Form, in der man ihn AUSSPRECHEN kann.
+ * Eine Farbleiste mit 24 Feldern ist fuer jemanden am Screenreader nichts; "VFR 13:00 bis
+ * 04:00, dann LIFR bis 09:00" ist dieselbe Auskunft in einem Satz.
+ */
+export function categoryRuns(hours: readonly OutlookHour[]): Array<{ from: number; to: number; category: FlightCategory }> {
+  const runs: Array<{ from: number; to: number; category: FlightCategory }> = [];
+  for (let i = 0; i < hours.length; i++) {
+    const last = runs[runs.length - 1];
+    if (last && last.category === hours[i].category) last.to = i;
+    else runs.push({ from: i, to: i, category: hours[i].category });
+  }
+  return runs;
+}

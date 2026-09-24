@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { holdsForHours, nextCategoryChange, worstAhead } from "./flugwetter-outlook";
+import { categoryRuns, holdsForHours, nextCategoryChange, worstAhead } from "./flugwetter-outlook";
 import type { FlightCategory } from "./flugwetter";
 
 const mk = (cats: FlightCategory[]) =>
@@ -43,5 +43,19 @@ describe("holdsForHours", () => {
 
   it("gibt null zurueck, wenn nichts wechselt - das Fenster ist dann die Grenze, nicht das Wetter", () => {
     expect(holdsForHours(mk(["VFR", "VFR"]))).toBeNull();
+  });
+});
+
+describe("categoryRuns", () => {
+  it("fasst gleiche Stunden zu Abschnitten zusammen", () => {
+    expect(categoryRuns(mk(["VFR", "VFR", "IFR", "VFR"]))).toEqual([
+      { from: 0, to: 1, category: "VFR" },
+      { from: 2, to: 2, category: "IFR" },
+      { from: 3, to: 3, category: "VFR" },
+    ]);
+  });
+
+  it("bleibt bei leerer Eingabe leer", () => {
+    expect(categoryRuns([])).toEqual([]);
   });
 });

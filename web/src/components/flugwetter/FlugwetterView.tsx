@@ -28,7 +28,8 @@ import {
   type Flugwetter,
   type AloftLevel,
 } from "@/lib/flugwetter";
-import { nextCategoryChange, worstAhead } from "@/lib/flugwetter-outlook";
+import { categoryRuns, nextCategoryChange, worstAhead } from "@/lib/flugwetter-outlook";
+import { listJoin, wideRange } from "@/lib/i18n-punctuation";
 import { compass, fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { svgCoord } from "@/lib/svg-coord";
@@ -737,6 +738,15 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
   // aus", sondern "wie lange haelt es".
   const change = nextCategoryChange(hours);
   const worst = worstAhead(hours);
+  // Die Leiste selbst ist eine Farbfolge — am Screenreader bleibt davon nichts. Derselbe
+  // Verlauf als Satz: "VFR 13:00–04:00, LIFR 05:00–09:00". Die Fugen kommen aus den
+  // Sprachhelfern, damit japanisch nicht mitten im Satz ASCII-Kommas stehen.
+  const spoken = listJoin(
+    categoryRuns(hours).map((r) =>
+      r.from === r.to ? `${r.category} ${labels[r.from]}` : `${r.category} ${wideRange(labels[r.from], labels[r.to], tag)}`,
+    ),
+    tag,
+  );
   if (hours.length === 0) {
     // Degrade gracefully (like WindsAloft) instead of a header + Segmented over a
     // blank strip — the HeatStrip/Sparkline both early-return null when empty.
@@ -878,6 +888,7 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
           </motion.div>
         </AnimatePresence>
       </div>
+      <p className="sr-only">{`${t("fw.timeline")}: ${spoken}`}</p>
     </GlassCard>
   );
 }
