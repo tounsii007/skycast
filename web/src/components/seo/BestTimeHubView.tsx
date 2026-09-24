@@ -129,7 +129,11 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
               >
                 <span className="absolute inset-y-0 start-0 w-1 rounded-e" style={{ background: accent }} aria-hidden="true" />
                 <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-veil text-base ring-1 ring-white/10"><Flag code={d.cc} /></span>
-                <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{localizedCity(d.name, loc, d.cc)}</span>
+                {/* Zwei Zeilen statt drei Punkte: die Kachel misst auf dem Schreibtisch 246 px,
+                    dem Namen bleiben nach Streifen, Flagge und Pfeil 141 — "Fuerteventura" und
+                    "Neumarkt in der Oberpfalz" brauchen 187 (gemessen 24.09.2026, hub-audit).
+                    Ein gekuerzter Reisezielname ist kein Reiseziel. */}
+                <span className="line-clamp-2 min-w-0 flex-1 hyphens-auto text-sm font-medium leading-snug text-ink">{localizedCity(d.name, loc, d.cc)}</span>
                 <HoverArrow className="size-3.5 shrink-0 text-ink-dim opacity-0 transition group-hover:opacity-100" />
               </Link>
             );
