@@ -9,7 +9,7 @@
 // labels reuse the vertical-agnostic beach.continent.* / beach.byContinent keys (all 34 languages).
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Search } from "lucide-react";
+
 import { ViewHero } from "@/components/seo/ViewHero";
 import { Flag } from "@/components/ui/Flag";
 import { hubStrings } from "@/lib/seo/hub-i18n";
@@ -23,6 +23,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import type { ResortSeed } from "@/components/seo/SkiHubView";
 import type { RelatedHubs } from "@/lib/seo/region-related";
 import { SuggestRow } from "@/components/ui/SuggestRow";
+import { SearchField } from "@/components/ui/SearchField";
 
 export function SkiRegionHub({
   lang,
@@ -129,23 +130,7 @@ export function SkiRegionHub({
         </section>
       )}
 
-      <div className="relative">
-        <Search className="pointer-events-none absolute start-4 top-1/2 z-10 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
-        <input
-          suppressHydrationWarning
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={t("ski.search")}
-          aria-label={t("ski.search")}
-          // Suchfeld mit Suchtastatur, ohne Autokorrektur — siehe BeachHubView.
-          type="search"
-          enterKeyHint="search"
-          autoCapitalize="off"
-          autoCorrect="off"
-          spellCheck={false}
-          className="w-full rounded-2xl glass py-3.5 ps-12 pe-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
-        />
-      </div>
+      <SearchField value={query} label={t("ski.search")} onChange={(v) => setQuery(v)} />
 
       {/* Hoefliche Meldung fuer Screenreader — siehe BeachHubView. */}
       {filtered.length === 0 ? (

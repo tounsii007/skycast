@@ -9,11 +9,12 @@
 import type { ReactNode } from "react";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Search, Waves } from "lucide-react";
+import { Waves } from "lucide-react";
 import { SpriteIcon, WAVES_ID } from "@/components/ui/SpriteIcon";
 import { useLocale } from "@/lib/i18n";
 import { CardGrid } from "@/components/ui/CardGrid";
 import { SuggestRow } from "@/components/ui/SuggestRow";
+import { SearchField } from "@/components/ui/SearchField";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { localizedBeachName } from "@/lib/seo/beach-names-l10n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
@@ -203,30 +204,7 @@ export function BeachHubView({ lang, places, live }: { lang: string; places: Pla
 
       {/* ── Filter: search box + A–Z country jump bar ─────────────────────── */}
       <div className="space-y-3">
-        <div className="relative">
-          {/* z-10: das Eingabefeld dahinter ist Glas (eigener Stapelkontext) und uebermalte die
-              Lupe — dasselbe wie auf dem Event-Hub (v1.26.1), gesehen 22.09.2026. */}
-          <Search className="pointer-events-none absolute start-4 top-1/2 z-10 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
-          <input
-            suppressHydrationWarning
-            value={query}
-            onChange={(e) => { setQuery(e.target.value); if (e.target.value) setLetter(null); }}
-            placeholder={t("beach.search")}
-            aria-label={t("beach.search")}
-            // EIN SUCHFELD, DAS SICH ALS SUCHFELD ZU ERKENNEN GIBT. Bis hierher war es ein gewoehnliches
-            // Textfeld: die Bildschirmtastatur eines Telefons zeigte darauf eine Eingabetaste statt
-            // "Suchen", die Autokorrektur schrieb "Fuerteventura" in "Fuerte Ventura" um, und die
-            // Grossschreibung machte aus jedem Wort einen Satzanfang. type="search" bringt ausserdem das
-            // Loeschkreuz mit, das auf einem Telefon der einzige bequeme Weg aus einer Suche heraus ist
-            // (globals.css gibt ihm die Farben des Themas). (24.09.2026)
-            type="search"
-            enterKeyHint="search"
-            autoCapitalize="off"
-            autoCorrect="off"
-            spellCheck={false}
-            className="w-full rounded-2xl glass py-3.5 ps-12 pe-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
-          />
-        </div>
+        <SearchField value={query} label={t("beach.search")} onChange={(v) => { setQuery(v); if (v) setLetter(null); }} />
         {barLetters.length > 0 && (
         <div className="flex flex-wrap gap-1" role="group" aria-label={t("beach.crumb")}>
           <button
@@ -297,7 +275,6 @@ export function BeachHubView({ lang, places, live }: { lang: string; places: Pla
                   {g.items.length}
                 </span>
               </div>
-
 
               {/* Strand-Chips — drei bis fuenf, und ein Knopf fuer die uebrigen. Die Karte
                   fuehrt DIESES Land vollstaendig und schreibt seine Zahl ins Abzeichen

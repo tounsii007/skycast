@@ -9,10 +9,11 @@
 import type { ReactNode } from "react";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Mountain, Search } from "lucide-react";
+import { Mountain } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { CardGrid } from "@/components/ui/CardGrid";
 import { SuggestRow } from "@/components/ui/SuggestRow";
+import { SearchField } from "@/components/ui/SearchField";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { localizedSkiName } from "@/lib/seo/ski-names-l10n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
@@ -207,25 +208,7 @@ export function SkiHubView({ lang, resorts, live }: { lang: string; resorts: Res
 
       {/* ── Filter: search box + A–Z country jump bar ─────────────────────── */}
       <div className="space-y-3">
-        <div className="relative">
-          {/* z-10: das Eingabefeld dahinter ist Glas (eigener Stapelkontext) und uebermalte die
-              Lupe — dasselbe wie auf dem Event-Hub (v1.26.1), gesehen 22.09.2026. */}
-          <Search className="pointer-events-none absolute start-4 top-1/2 z-10 size-5 -translate-y-1/2 text-ink-dim" aria-hidden="true" />
-          <input
-            suppressHydrationWarning
-            value={query}
-            onChange={(e) => { setQuery(e.target.value); if (e.target.value) setLetter(null); }}
-            placeholder={t("ski.search")}
-            aria-label={t("ski.search")}
-            // Suchfeld mit Suchtastatur, ohne Autokorrektur — siehe BeachHubView.
-            type="search"
-            enterKeyHint="search"
-            autoCapitalize="off"
-            autoCorrect="off"
-            spellCheck={false}
-            className="w-full rounded-2xl glass py-3.5 ps-12 pe-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
-          />
-        </div>
+        <SearchField value={query} label={t("ski.search")} onChange={(v) => { setQuery(v); if (v) setLetter(null); }} />
         {barLetters.length > 0 && (
         <div className="flex flex-wrap gap-1" role="group" aria-label={t("ski.crumb")}>
           <button
@@ -284,7 +267,6 @@ export function SkiHubView({ lang, resorts, live }: { lang: string; resorts: Res
                   {g.items.length}
                 </span>
               </div>
-
 
               {/* Skigebiet-Chips, mit Knopf fuer den Rest des Landes — wie am Strand-Hub. */}
               <SuggestRow className="relative mt-3 flex flex-wrap gap-2" tight labelMore={tApp("nav.more")} labelLess={showLessLabel(code)} tag={tag}>
