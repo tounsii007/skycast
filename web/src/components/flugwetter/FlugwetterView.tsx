@@ -1,7 +1,7 @@
 "use client";
 
 import { Notice } from "@/components/ui/Notice";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { AnimatePresence, m as motion, useReducedMotion } from "framer-motion";
 import {
   ChevronDown,
@@ -547,6 +547,11 @@ function WindsAloft({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
   }
   // top→down (highest level first) so the stack reads like an altitude column.
   const ordered = [...fw.levels].sort((a, b) => b.altitudeFt - a.altitudeFt);
+  // Die Stelle in der Saeule, an der die Nullgradgrenze liegt: vor der ersten Zeile, die
+  // tiefer liegt als sie. Liegt sie unter allen Niveaus, steht der Strich zuunterst;
+  // ueber allen, zuoberst. Ohne brauchbare Zahl gar nicht.
+  const fzFt = fw.freezingLevelFt;
+  const freezingAt = Number.isFinite(fzFt) && fzFt > 0 ? ordered.findIndex((l) => l.altitudeFt < fzFt) : -1;
   return (
     <GlassCard edge="aurora" edgeColor={windColor(fw.surface.windKt)}>
       <CardLabel>{t("fw.windsAloft")}</CardLabel>
@@ -558,10 +563,39 @@ function WindsAloft({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
           const shearBand = nb && nb !== lvl
             ? windShearKtPer1000(lvl.windKt, lvl.windDir, nb.windKt, nb.windDir, Math.abs(nb.altitudeFt - lvl.altitudeFt)).band
             : undefined;
-          return <AloftRow key={lvl.hPa} lvl={lvl} t={t} tag={tag} index={i} shearBand={shearBand} />;
+          return (
+            <Fragment key={lvl.hPa}>
+              {/* Die Nullgradgrenze gehoert IN die Hoehensaeule: die Spalte beantwortet
+                  "was ist wo oben", und die Vereisungsmarken der Zeilen haengen an genau
+                  dieser Hoehe - sie stand aber nur als Kachel weiter unten auf der Seite.
+                  Der Strich laeuft dort, wo er in der Saeule tatsaechlich liegt. */}
+              {freezingAt === i && <FreezingLine ft={fw.freezingLevelFt} t={t} tag={tag} />}
+              <AloftRow lvl={lvl} t={t} tag={tag} index={i} shearBand={shearBand} />
+            </Fragment>
+          );
         })}
+        {freezingAt === ordered.length && <FreezingLine ft={fw.freezingLevelFt} t={t} tag={tag} />}
       </div>
     </GlassCard>
+  );
+}
+
+/** Der 0-°C-Strich zwischen zwei Hoehenzeilen. */
+function FreezingLine({ ft, t, tag }: { ft: number; t: T; tag: string }) {
+  return (
+    <div className="flex items-center gap-2 px-2" role="group" aria-label={`${t("fw.freezingLevel")}: ${n0(ft, tag)} ft`}>
+      <span className="tnum w-14 shrink-0 text-[10px] font-semibold" style={{ color: ACCENTS.cold }}>
+        {n0(ft, tag)} ft
+      </span>
+      <span
+        className="h-px flex-1"
+        style={{ background: `repeating-linear-gradient(to right, ${ACCENTS.cold} 0 5px, transparent 5px 10px)` }}
+        aria-hidden="true"
+      />
+      <span className="shrink-0 text-[10px] font-semibold" style={{ color: ACCENTS.cold }}>
+        0 °C
+      </span>
+    </div>
   );
 }
 
