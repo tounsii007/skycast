@@ -2,23 +2,23 @@
  "heat": {
   "q1": "Mitä {topic} -lista mittaa?",
   "a1": "Ilman lämpötilaa sellaisena kuin se on juuri nyt, kunkin kaupungin omissa koordinaateissa, °C:na – ei päivän ennustettua maksimia eikä naapurikunnasta lainattua asemalukemaa. Järjestys alkaa lämpimimmästä, joten kärjessä on paikka, joka on tällä hetkellä kuumin, ei se, jonka huippu odotetaan myöhemmin.",
-  "q2": "Kuinka usein {topic} muuttuu?",
+  "q2": "Kuinka usein {topic} -lista muuttuu?",
   "a2": "Live-ennusteen tahdissa eli suunnilleen tunneittain, ja järjestys todella liikkuu: sisämaan kaupunki, joka nousee iltapäivän mittaan nopeasti, ohittaa rannikkokaupungin, joka johti koko aamun. Kahdesti päivässä luettuna se antaa kaksi eri listaa.",
   "q3": "Mistä {topic} -listan lämpötila tulee?",
-  "a3": "Maailmanlaajuisista numeerisista säämalleista Open-Meteon kautta, ja MET Norwayn malli astuu tilalle, kun Open-Meteota on kuristettu. Molemmat lasketaan kunkin kaupungin tarkalla leveys- ja pituusasteella, joten suuri kaupunkiseutu ja sen vieressä oleva pieni kunta saavat omat lukunsa."
+  "a3": "Maailmanlaajuisista numeerisista säämalleista Open-Meteon kautta, ja MET Norwayn malli astuu tilalle, kun Open-Meteon käyttöä on rajoitettu. Molemmat lasketaan kunkin kaupungin tarkalla leveys- ja pituusasteella, joten suuri kaupunkiseutu ja sen vieressä oleva pieni kunta saavat omat lukunsa."
  },
  "cold": {
   "q1": "Mitä {topic} -lista mittaa?",
   "a1": "Ilman nykyistä lämpötilaa °C:na, kylmimmästä alkaen – helteen listan kääntöpuolen, samasta kentästä. Se on ulkona vallitseva lämpötila sillä hetkellä kun luet, ei yön minimi: talvipäivän kylmin tunti osuu yleensä aamunkoittoon, joten keskipäivän lista ja ennen valoisaa luettu näyttävät melko erilaisilta.",
-  "q2": "Kuinka usein {topic} muuttuu?",
+  "q2": "Kuinka usein {topic} -lista muuttuu?",
   "a2": "Tunneittain, live-ennusteen mukana. Kylmyyslistat noudattavat pikemmin vuorokausi- kuin viikkorytmiä, sillä syvin kylmyys kerääntyy yöllä suojaisiin laaksoihin ja hajoaa tunnin parin kuluttua auringonnoususta.",
   "q3": "Mistä {topic} -listan lämpötila tulee?",
   "a3": "Samoista globaaleista malleista, jotka pyörittävät jokaista Weathervion ennustetta, Open-Meteon kautta, MET Norway varalla. Korkeat laaksot ja painanteet voittavat yleensä, ja koska jokainen kaupunki lasketaan omissa koordinaateissaan eikä alueellisena keskiarvona, nämä kylmänpesäkkeet eivät tasoitu pois."
  },
  "wind": {
   "q1": "Mitä {topic} -lista mittaa?",
-  "a1": "Tasaisen tuulen nopeutta km/h kunkin kaupungin kohdalla juuri nyt – tasaista tuulta, ei huippupuuskaa, joka on tyypillisesti kolmanneksen tai puolet korkeampi. Järjestys alkaa kovimmasta, joten avoin rannikko saman myrskyn alla on pääsääntöisesti sisämaan kaupungin yläpuolella.",
-  "q2": "Kuinka usein {topic} muuttuu?",
+  "a1": "Tasaisen tuulen nopeutta km/h kunkin kaupungin kohdalla juuri nyt – tasaista tuulta, ei huippupuuskaa, joka on tyypillisesti kolmanneksen tai puolet korkeampi. Järjestys alkaa kovimmasta, joten avoin rannikko on saman myrskyn alla yleensä listalla ylempänä kuin sisämaan kaupunki.",
+  "q2": "Kuinka usein {topic} -lista muuttuu?",
   "a2": "Tunneittain. Tuuli on näistä listoista liikkuvin: maan yli kulkeva rintama järjestää koko listan uusiksi muutamassa tunnissa ohittaessaan, ja aamiaisella johtava on illalla usein kaukana kärjestä.",
   "q3": "Mistä {topic} -listan tuulennopeus tulee?",
   "a3": "Globaaleista malleista Open-Meteon kautta, ja MET Norwayn korkean erotuskyvyn mallista siellä missä se kattaa alueen – mikä painaa tuulessa enemmän kuin useimmissa kentissä, koska maasto ohjaa sitä ja karkea hila silottaa juuri ne laaksot ja niemet, jotka kiihdyttävät sitä."
@@ -26,15 +26,15 @@
  "uv": {
   "q1": "Mitä {topic} -lista mittaa?",
   "a1": "UV-indeksiä sen vuorokausimaksimissa – huippua, jonka aurinko saavuttaa aurinkokeskipäivän tienoilla, ei arvoa sillä hetkellä kun avaat sivun. Se on tarkoituksellista: suunnittelun arvoinen luku on se, jolle altistut keskipäivällä, ja kun se on mitattavissa, altistus on jo tapahtunut.",
-  "q2": "Kuinka usein {topic} muuttuu?",
+  "q2": "Kuinka usein {topic} -lista muuttuu?",
   "a2": "Huippu on vuorokausiluku, joka päivittyy tunnin ennustesyklissä sitä mukaa kun mallin pilvisyys muuttuu. Päivästä toiseen se liikkuu vuodenajan ja auringon korkeuden mukana, joten lista on paljon rauhallisempi kuin tuulen tai sateen listat.",
   "q3": "Mistä {topic} -listan UV-indeksi tulee?",
-  "a3": "Ennustemalleista Open-Meteon kautta, jotka johtavat sen auringon korkeudesta, otsonipatsaasta ja mallinnetusta pilvisyydestä. Korkeus nostaa sitä tuntuvasti – karkeasti kymmenyksen jokaista tuhatta metriä kohti – ja siksi vuoristopaikat ovat rannikkopaikkojen yläpuolella samalla leveysasteella."
+  "a3": "Ennustemalleista Open-Meteon kautta, jotka johtavat sen auringon korkeudesta, otsonipatsaasta ja mallinnetusta pilvisyydestä. Korkeus nostaa sitä tuntuvasti – karkeasti kymmenyksen jokaista tuhatta metriä kohti – ja siksi vuoristopaikat sijoittuvat listalla rannikkopaikkoja ylemmäs samalla leveysasteella."
  },
  "aqi": {
   "q1": "Mitä {topic} -lista mittaa?",
   "a1": "Ilmanlaatua US AQI -asteikolla, 0–500 -indeksillä, joka ottaa sillä hetkellä pahimman epäpuhtauden – yleensä pienhiukkaset tai otsonin – ja raportoi juuri sen. Kaupunki voi siis johtaa tätä listaa kesäisenä otsoni-iltapäivänä ja johtaa sitä uudelleen talvella puunsavun takia, aivan eri syistä.",
-  "q2": "Kuinka usein {topic} muuttuu?",
+  "q2": "Kuinka usein {topic} -lista muuttuu?",
   "a2": "Tunneittain. Ilmanlaadulla on selvä vuorokausikulku: liikenne huipentuu aamuin illoin, otsoni kertyy aurinkoisen iltapäivän mittaan, ja talvinen inversio voi pitää kaiken paikallaan päiväkausia listan juuri liikahtamatta.",
   "q3": "Mistä {topic} -listan ilmanlaatutieto tulee?",
   "a3": "Copernicus CAMSilta, Euroopan ilmakehän seurantapalvelulta, Open-Meteon ilmanlaatu-API:n kautta. Nämä ovat hilaan mallinnettuja pitoisuuksia eivätkä tietyn kadunvarsimittarin lukemia: ne kuvaavat kaupungin yllä olevaa ilmaa eivätkä yhden risteyksen ilmaa."
@@ -42,113 +42,113 @@
  "pollen": {
   "q1": "Mitä {topic} -lista mittaa?",
   "a1": "Ilman siitepölypitoisuutta CAMSin siitepölymallista, korkeimmasta alkaen. Se kattaa kauden tärkeimmät allergisoivat taksonit – koivun ja muut puut keväällä, heinät alkukesällä, tuoksukin ja pujon myöhään – joten kärkikaupunki vaihtuu paitsi määrän myös sen suhteen, mikä siitepöly sen sinne asettaa.",
-  "q2": "Kuinka usein {topic} muuttuu?",
+  "q2": "Kuinka usein {topic} -lista muuttuu?",
   "a2": "Tunneittain ennustesyklissä, vaikka alla kulkee kausirytmi. Vuorokauden sisällä eniten kantavat kuivat lämpimät iltapäivät kevyessä tuulessa; sade pesee ilman tunnissa ja voi pudottaa kaupungin useita sijoja.",
   "q3": "Mistä {topic} -listan siitepölytieto tulee?",
-  "a3": "CAMSin eurooppalaisesta siitepölymallista Open-Meteon kautta, tämän pinon ainoasta lähteestä joka kantaa siitepölyä: MET Norway ei mallinna sitä. CAMSin siitepölyalue on Eurooppa, joten lista on mielekäs eurooppalaisille kaupungeille ja ohut tai tyhjä muualla."
+  "a3": "CAMSin eurooppalaisesta siitepölymallista Open-Meteon kautta, ainoasta käyttämästämme lähteestä, joka tarjoaa siitepölytietoa: MET Norway ei mallinna sitä. CAMSin siitepölyalue on Eurooppa, joten lista on mielekäs eurooppalaisille kaupungeille ja niukka tai tyhjä muualla."
  },
  "dust": {
   "q1": "Mitä {topic} -lista mittaa?",
-  "a1": "Aavikkopölyn pitoisuutta µg/m³ – mallinnettua mineraalipölyä itseään, ei kokonais-PM10:tä. Juuri siinä on sivun tarkoitus: PM10 heittää pölyn samaan kasaan liikenteen ja palamisen hiukkasten kanssa, joten kaupungilla voi olla huono PM10 ja tuskin lainkaan pölyä, tai se voi olla aidon pölyvanan alla, jota yleinen saasteindeksi tuskin kirjaa poikkeukselliseksi.",
-  "q2": "Kuinka usein {topic} muuttuu?",
-  "a2": "Tunneittain. Pölypurkaus on matkaava tapahtuma eikä paikallinen tila: aavikolta nostettu vana voi yön aikana ylittää meren, nostaa useita kaupunkeja listan kärkeen päiväksi pariksi ja olla poissa viikon loppuun mennessä.",
+  "a1": "Aavikkopölyn pitoisuutta µg/m³ – mallinnettua mineraalipölyä itseään, ei kokonais-PM10:tä. Juuri siinä on sivun tarkoitus: PM10 niputtaa pölyn yhteen liikenteen ja palamisen hiukkasten kanssa, joten kaupungissa voi olla huono PM10-arvo ja tuskin lainkaan pölyä, tai se voi olla aidon pölyvanan alla, jota yleinen saasteindeksi tuskin kirjaa poikkeukselliseksi.",
+  "q2": "Kuinka usein {topic} -lista muuttuu?",
+  "a2": "Tunneittain. Pölyepisodi on liikkuva ilmiö eikä paikallinen olotila: aavikolta nostettu vana voi yön aikana ylittää meren, nostaa useita kaupunkeja listan kärkeen päiväksi pariksi ja olla poissa viikon loppuun mennessä.",
   "q3": "Mistä {topic} -listan pölytieto tulee?",
   "a3": "Copernicus CAMSin pölykentästä Open-Meteon ilmanlaatu-API:n kautta – samasta mallista, joka seuraa Saharan pölyä Välimeren yllä. Koska kyse on mallista eikä mittausverkosta, se kattaa myös lähdealueet itse, joissa maanpintalaitteita on harvassa."
  },
  "rain": {
   "q1": "Mitä {topic} -lista mittaa?",
-  "a1": "Voimakkainta yksittäistä varttitunnin sadetta, jota odotetaan suunnilleen seuraavan kolmen tunnin aikana, millimetreinä – huippukuuroa, ei jakson summaa. Se luetaan mallin 15 minuutin sadesarjasta, joten kaupunki jota odottaa yksi raju kymmenen minuutin kaatosade on sen yläpuolella, jolle luvataan tasaista heikkoa sadetta koko iltapäivän.",
-  "q2": "Kuinka usein {topic} muuttuu?",
-  "a2": "Tunneittain, ja se on sivuston ailahtelevin lista. Kuurosolu ei elä tuntiakaan; kaupungin ylle, joka nyt johtaa, ei ehkä sada mitään seuraavassa päivityksessä, kun taas siihen asti kuiva paikkakunta on noussut ensimmäiseksi.",
+  "a1": "Voimakkainta yksittäistä varttitunnin sadetta, jota odotetaan suunnilleen seuraavan kolmen tunnin aikana, millimetreinä – huippukuuroa, ei jakson summaa. Se luetaan mallin 15 minuutin sadesarjasta, joten kaupunki, jota odottaa yksi raju kymmenen minuutin kaatosade, sijoittuu listalla korkeammalle kuin kaupunki, jolle luvataan tasaista heikkoa sadetta koko iltapäiväksi.",
+  "q2": "Kuinka usein {topic} -lista muuttuu?",
+  "a2": "Tunneittain, ja se on sivuston ailahtelevin lista. Kuurosolu ei elä tuntiakaan; nyt kärjessä olevassa kaupungissa ei ehkä sada lainkaan seuraavan päivityksen tullessa, ja siihen asti kuiva paikkakunta on voinut nousta ensimmäiseksi.",
   "q3": "Mistä {topic} -listan sade-ennuste tulee?",
-  "a3": "Ennustemallien 15 minuutin sadekentistä Open-Meteon kautta. Tuota erotuskykyä ei ole jokaiselle mallille eikä jokaiselle alueelle, joten lista on terävin siellä missä alueen kattaa korkean erotuskyvyn paikallinen malli, ja karkeampi siellä missä ulottuu vain globaali."
+  "a3": "Ennustemallien 15 minuutin sadekentistä Open-Meteon kautta. Tuota erotuskykyä ei ole jokaiselle mallille eikä jokaiselle alueelle, joten lista on tarkimmillaan siellä, missä alueen kattaa korkean erotuskyvyn paikallinen malli, ja karkeampi siellä, minne yltää vain globaali malli."
  },
  "snow": {
   "q1": "Mitä {topic} -lista mittaa?",
-  "a1": "Uutta lunta senttimetreinä laskettuna yhteen seitsemän vuorokauden ikkunassa – kuinka paljon uutta lunta on satanut, ei kuinka syvä maassa oleva kerros on. Kohde, jolla on kahden metrin pohja ja rauhallinen viikko, on alempana kuin kunta, joka juuri sai 20 cm yhdessä yössä, ja tämän sivun kysymykseen se on oikea vastaus.",
-  "q2": "Kuinka usein {topic} muuttuu?",
-  "a2": "Tunneittain ennustesyklissä, mutta seitsemän vuorokauden ikkuna tekee siitä hitaan: yksi ainoa myrsky voi pitää kaupungin kärjessä useita päiviä, ja lista kääntyy toden teolla vasta seuraavan järjestelmän saapuessa.",
+  "a1": "Uutta lunta senttimetreinä laskettuna yhteen seitsemän vuorokauden jaksolta – kuinka paljon uutta lunta on satanut, ei sitä, kuinka paksu maassa oleva lumipeite on. Kohde, jolla on kahden metrin lumipohja ja rauhallinen viikko, on alempana kuin kunta, joka juuri sai 20 cm yhdessä yössä, ja tämän sivun kysymykseen se on oikea vastaus.",
+  "q2": "Kuinka usein {topic} -lista muuttuu?",
+  "a2": "Tunneittain ennustesyklissä, mutta seitsemän vuorokauden jakso tekee siitä hitaan: yksi ainoa myrsky voi pitää kaupungin kärjessä useita päiviä, ja lista vaihtuu toden teolla vasta seuraavan matalapaineen saapuessa.",
   "q3": "Mistä {topic} -listan lumisade tulee?",
-  "a3": "Ennustemalleista Open-Meteon kautta, MET Norwaylla siellä missä se kattaa alueen – mikä tunturissa painaa, sillä lumisade riippuu jyrkästi korkeudesta ja karkea hila panee kokonaisen laakson yhdelle korkeudelle, jota sillä ei ole."
+  "a3": "Ennustemalleista Open-Meteon kautta sekä MET Norwaysta siellä, missä se kattaa alueen – mikä on vuoristossa tärkeää, sillä lumisade riippuu jyrkästi korkeudesta ja karkea hila sijoittaa koko laakson yhdelle korkeudelle, joka ei vastaa todellisuutta."
  },
  "warmNight": {
   "q1": "Mitä {topic} -lista mittaa?",
-  "a1": "Yön minimiä °C:na, lämpimimmästä alkaen – kynnystä jonka alle kaupunki ei laskeudu, eikä maksimia jonka se saavuttaa. Trooppinen yö, sopimuksen mukaan sellainen joka pysyy yli 20 °C:ssa, on luku joka ratkaisee nukkuvatko ihmiset, ja ainoa helteen mitta jota päivän maksimi ei koskaan näytä.",
-  "q2": "Kuinka usein {topic} muuttuu?",
+  "a1": "Yön minimiä °C:na, lämpimimmästä alkaen – lukemaa, jonka alle lämpötila kaupungissa ei laske, eikä maksimia, jonka se saavuttaa. Trooppinen yö, sopimuksen mukaan sellainen, jonka alin lämpötila pysyy yli 20 °C:n, on luku, joka ratkaisee, saavatko ihmiset nukuttua, ja ainoa helteen mitta, jota päivän maksimi ei koskaan näytä.",
+  "q2": "Kuinka usein {topic} -lista muuttuu?",
   "a2": "Se päivittyy tunneittain ennusteen mukana, mutta taustalla oleva luku koskee yhtä yötä. Sen lista liikkuu hitaammin kuin päivähelteen lista: tiiviisti rakennetut keskustat ja rannikot pitävät lämpönsä yö toisensa jälkeen, kun taas sisämaan kunnat viilenevät luotettavasti.",
   "q3": "Mistä {topic} -listan minimilämpötila tulee?",
   "a3": "Globaaleista malleista Open-Meteon kautta, MET Norway varalla, kunkin kaupungin omissa koordinaateissa. Huomaa: kyseessä on paikalle mallinnettu arvo eikä kaupungin katolta luettu mittaus, joten voimakkaimmat lämpösaarekevaikutukset jäävät aliarvioiduiksi."
  },
  "feels": {
   "q1": "Mitä {topic} -lista mittaa?",
-  "a1": "Tuntolämpötilaa °C:na – miltä ilma tuntuu, kun kosteus, tuuli ja säteily on otettu huomioon, ei sitä mitä varjossa oleva mittari näyttää. Kosteassa helteessä tuntoarvo on selvästi todellisen lämpötilan yläpuolella, koska hiki haihtuu huonosti kun ilma on jo lähellä kyllästymistä.",
-  "q2": "Kuinka usein {topic} muuttuu?",
-  "a2": "Tunneittain. Se voi erkaantua pelkän lämpötilan listasta yhden iltapäivän aikana: merituulen virkistyessä tuntoarvo laskee vaikka mitattu lämpötila pysyy – rannikkokaupunki liukuu siis tällä listalla alas viilenemättä yhtäkään astetta.",
+  "a1": "Tuntolämpötilaa °C:na – miltä ilma tuntuu, kun kosteus, tuuli ja säteily on otettu huomioon, ei sitä, mitä varjossa oleva mittari näyttää. Kosteassa helteessä tuntoarvo on selvästi todellisen lämpötilan yläpuolella, koska hiki haihtuu huonosti, kun ilma on jo lähellä kyllästymistä.",
+  "q2": "Kuinka usein {topic} -lista muuttuu?",
+  "a2": "Tunneittain. Se voi erkaantua pelkän lämpötilan listasta yhden iltapäivän aikana: merituulen virkistyessä tuntoarvo laskee, vaikka mitattu lämpötila pysyy – rannikkokaupunki liukuu siis tällä listalla alas viilenemättä yhtäkään astetta.",
   "q3": "Mistä {topic} -listan tuntolämpötila tulee?",
-  "a3": "Ennustemallit laskevat sen lämpötilasta, suhteellisesta kosteudesta, tuulen nopeudesta ja säteilystä, ja Open-Meteo toimittaa sen. Koska se taittaa neljä kenttää yhdeksi luvuksi, se voi olla korkea aivan eri syistä kahdessa listalla vierekkäisessä kaupungissa."
+  "a3": "Ennustemallit laskevat sen lämpötilasta, suhteellisesta kosteudesta, tuulen nopeudesta ja säteilystä, ja Open-Meteo toimittaa sen. Koska se yhdistää neljä kenttää yhdeksi luvuksi, se voi olla korkea aivan eri syistä kahdessa listalla vierekkäisessä kaupungissa."
  },
  "mugginess": {
   "q1": "Mitä {topic} -lista mittaa?",
-  "a1": "Kastepistettä °C:na, ei suhteellista kosteutta – ja tähän eroon sivu nojaa. Suhteellinen kosteus on suhdeluku, joka nousee yöllä jo siksi että ilma viilenee; 90 % aamunkoitossa voi olla täysin miellyttävä. Kastepiste mittaa kuinka paljon vettä ilma todella pitää: yli noin 20 °C:n se käy tukalaksi, sanoi mittari mitä tahansa.",
-  "q2": "Kuinka usein {topic} muuttuu?",
-  "a2": "Tunneittain. Kastepiste on vuorokauden mitassa paljon vakaampi kuin suhteellinen kosteus, joten tämä lista ajelehtii sen sijaan että hyppisi: se muuttuu kun ilmamassa vaihtuu, tyypillisesti rintaman tai merituulen mukana, eikä yksinkertaisesti siksi että aurinko laski.",
+  "a1": "Kastepistettä °C:na, ei suhteellista kosteutta – ja tähän eroon sivu nojaa. Suhteellinen kosteus on suhdeluku, joka nousee yöllä jo siksi, että ilma viilenee; 90 % aamunkoitossa voi olla täysin miellyttävä. Kastepiste mittaa, kuinka paljon vettä ilma todella pitää: yli noin 20 °C:n se käy tukalaksi, sanoi mittari mitä tahansa.",
+  "q2": "Kuinka usein {topic} -lista muuttuu?",
+  "a2": "Tunneittain. Kastepiste on vuorokauden mitassa paljon vakaampi kuin suhteellinen kosteus, joten tämä lista liikkuu vähitellen eikä hypi: se muuttuu, kun ilmamassa vaihtuu, tyypillisesti rintaman tai merituulen mukana, eikä pelkästään siksi, että aurinko laski.",
   "q3": "Mistä {topic} -listan kastepiste tulee?",
   "a3": "Se johdetaan tässä mallin lämpötilasta ja suhteellisesta kosteudesta kullekin kaupungille tavanomaisella Magnuksen kaavalla, Open-Meteon datasta MET Norway varalla. Se lasketaan siis kunkin kaupungin omissa koordinaateissa eikä lueta aluekartalta."
  },
  "sea": {
   "q1": "Mitä {topic} -lista mittaa?",
-  "a1": "Meren pintalämpötilaa °C:na kunkin rannikkokaupungin edustan vedessä – uimaveden lämpötilaa, lämpimimmästä alkaen. Sisämaan kaupungeilla ei ole lainkaan meriarvoa ja ne putoavat listalta kokonaan, joten tämä lista on rantaviiva eikä maa.",
-  "q2": "Kuinka usein {topic} muuttuu?",
+  "a1": "Meren pintalämpötilaa °C:na kunkin rannikkokaupungin edustan vedessä – uimaveden lämpötilaa, lämpimimmästä alkaen. Sisämaan kaupungeilla ei ole lainkaan meriarvoa ja ne putoavat listalta kokonaan, joten lista kuvaa rannikkoa eikä koko maata.",
+  "q2": "Kuinka usein {topic} -lista muuttuu?",
   "a2": "Se päivittyy tunneittain mutta liikkuu hitaasti, koska vedellä on paljon suurempi lämpökapasiteetti kuin ilmalla. Meren lämpötila laahaa vuodenaikaa noin kuukauden jäljessä – siksi loppukesä voittaa keskikesän uimisessa, ja siksi yksi kuuma viikko tuskin näkyy täällä.",
   "q3": "Mistä {topic} -listan meriveden lämpötila tulee?",
   "a3": "Meriennustehilasta Open-Meteon kautta, otettuna kunkin rannikkokaupungin omassa pisteessä. Se on avoimen pintaveden lämpötila kaupungin lähellä eikä tietyn suljetun lahden, joka tyynenä aurinkoisena päivänä voi olla useita asteita lämpimämpi."
  },
  "sun": {
   "q1": "Mitä {topic} -lista mittaa?",
-  "a1": "Tänään odotettavia kirkkaan auringon tunteja, pisimmästä alkaen. Lasketaan aika suorassa auringossa eikä pilvien puuttumista, joten ohuiden yläpilvien päivä voi silti pärjätä hyvin, kun taas lyhyempi matalan yhtenäisen peitteen alla päätyy lähelle nollaa.",
-  "q2": "Kuinka usein {topic} muuttuu?",
+  "a1": "Tänään odotettavia kirkkaan auringon tunteja, pisimmästä alkaen. Luku laskee suoran auringonpaisteen aikaa eikä pilvettömyyttä, joten ohuiden yläpilvien päivä voi silti saada hyvän lukeman, kun taas lyhyempi päivä matalan yhtenäisen pilvipeitteen alla jää lähelle nollaa.",
+  "q2": "Kuinka usein {topic} -lista muuttuu?",
   "a2": "Se päivittyy tunneittain, mutta luku on vuorokauden summa ja vakiintuu päivän kuluessa sen sijaan että heiluisi. Vuoden mitassa listan ratkaisee päivän pituus yhtä lailla kuin pilvisyys – keskikesällä pohjoinen kaupunki voi ohittaa Välimeren kaupungin.",
   "q3": "Mistä {topic} -listan auringonpaisteen kesto tulee?",
-  "a3": "Ennustemallien vuorokautisesta auringonpaisteen keston kentästä Open-Meteon kautta, laskettuna kunkin kaupungin koordinaateissa. Se on säteilystä ja pilvisyydestä johdettu mallisuure eikä aurinkomittarin lukema."
+  "a3": "Ennustemallien vuorokautisesta auringonpaisteen keston kentästä Open-Meteon kautta, laskettuna kunkin kaupungin koordinaateissa. Se on säteilystä ja pilvisyydestä johdettu mallisuure eikä auringonpaistemittarin lukema."
  },
  "fire": {
   "q1": "Mitä {topic} -lista mittaa?",
-  "a1": "Yhdistettyä 0–100 palovaaraluku, joka on rakennettu neljästä osasta: päivän maksimilämpötilasta, suhteellisen kosteuden minimistä, tuulen maksiminopeudesta ja päivien määrästä viimeisimmästä merkittävästä sateesta. Yksikään niistä ei yksin avaa palokautta, ja juuri siksi ne yhdistetään sen sijaan että järjestettäisiin erikseen.",
-  "q2": "Kuinka usein {topic} muuttuu?",
-  "a2": "Tunneittain ennustesyklissä, mutta muistin kanssa: koska sateettomat päivät menevät lukuun, viikkoja kuivunut maisema pysyy korkealla tyynenäkin päivänä, ja yksi märkä päivä vetää luvun jyrkästi alas.",
+  "a1": "Yhdistettyä palovaaralukua (0–100), joka on koottu neljästä osasta: päivän maksimilämpötilasta, suhteellisen kosteuden minimistä, tuulen maksiminopeudesta ja päivien määrästä viimeisimmästä merkittävästä sateesta. Yksikään niistä ei yksin avaa palokautta, ja juuri siksi ne yhdistetään sen sijaan, että ne järjestettäisiin erikseen.",
+  "q2": "Kuinka usein {topic} -lista muuttuu?",
+  "a2": "Tunneittain ennustesyklissä, mutta luvulla on muisti: koska sateettomien päivien määrä vaikuttaa lukuun, viikkoja kuivunut maisema pysyy korkealla tyynenäkin päivänä, ja yksi märkä päivä vetää luvun jyrkästi alas.",
   "q3": "Mistä {topic} -listan syöttöarvot tulevat?",
-  "a3": "Kaikki neljä tulevat ennustemalleista Open-Meteon kautta ja kootaan luvuksi täällä, ei ylävirrassa. Vyöhykkeet ovat kiinteät – 20 kohtalainen, 40 korkea, 60 hyvin korkea, 80 äärimmäinen – joten arvoa voi verrata kahden maan välillä, mitä kansallinen paloindeksi ei salli."
+  "a3": "Kaikki neljä tulevat ennustemalleista Open-Meteon kautta ja yhdistetään luvuksi vasta täällä eikä jo tietolähteessä. Luokkarajat ovat kiinteät – 20 kohtalainen, 40 korkea, 60 hyvin korkea, 80 äärimmäinen – joten arvoa voi verrata kahden maan välillä, mitä kansallinen paloindeksi ei salli."
  },
  "drought": {
   "q1": "Mitä {topic} -lista mittaa?",
-  "a1": "Päivien määrää viimeisimmästä merkittävästä sateesta – vähintään yhdestä millimetristä – laskettuna taaksepäin nykyhetkestä ja järjestettynä pisimmästä alkaen. Tihkusade joka kastelee jalkakäytävän ei nollaa laskuria, koska sekään ei yllä juuristovyöhykkeeseen.",
-  "q2": "Kuinka usein {topic} muuttuu?",
-  "a2": "Tunneittain, vaikka poutalista on luonteeltaan hidas: kaupunki nousee sitä päivä kerrallaan ja poistuu siltä yhtenä iltapäivänä. Järjestys pitää siksi usein viikkoja ja järjestyy sitten kertaheitolla uusiksi, kun rintama viimein ylittää.",
+  "a1": "Päivien määrää viimeisimmästä merkittävästä sateesta – vähintään yhdestä millimetristä – laskettuna taaksepäin nykyhetkestä ja järjestettynä pisimmästä alkaen. Tihkusade, joka vain kastelee jalkakäytävän, ei nollaa laskuria, koska sekään ei yllä juuristovyöhykkeeseen.",
+  "q2": "Kuinka usein {topic} -lista muuttuu?",
+  "a2": "Tunneittain, vaikka poutalista on luonteeltaan hidas: kaupunki nousee listalla päivä kerrallaan ja putoaa siltä yhdessä iltapäivässä. Järjestys pitää siksi usein viikkoja ja järjestyy sitten kertaheitolla uusiksi, kun rintama viimein ylittää alueen.",
   "q3": "Mistä {topic} -listan sadehistoria tulee?",
-  "a3": "Ennustemallien viimeaikaisesta sadekulusta Open-Meteon kautta, kunkin kaupungin omissa koordinaateissa. Laskuri kulkee rajatun viimeaikaisen ikkunan yli eikä koko vuoden, joten se kuvaa käynnissä olevaa kuivaa jaksoa eikä kausiluontoista sadevajetta."
+  "a3": "Ennustemallien viimeaikaisista sadetiedoista Open-Meteon kautta, kunkin kaupungin omissa koordinaateissa. Laskenta kattaa rajatun viimeaikaisen jakson eikä koko vuotta, joten se kuvaa käynnissä olevaa kuivaa jaksoa eikä kausiluontoista sadevajetta."
  },
  "windChill": {
   "q1": "Mitä {topic} -lista mittaa?",
-  "a1": "Tuntolämpötilaa °C:na, kylmimmästä alkaen – miten kylmältä ilma tuntuu paljaalla iholla kun tuuli on otettu huomioon. Liikkuva ilma repii pois ohuen lämpimän kerroksen jota keho ylläpitää, joten −5 °C kovassa tuulessa vie iholta lämpöä suunnilleen yhtä nopeasti kuin −15 °C tyynessä.",
-  "q2": "Kuinka usein {topic} muuttuu?",
-  "a2": "Tunneittain, ja se liikkuu tuulen eikä lämpötilan mukana. Jos kylmä yö tyyntyy, tämän listan arvot voivat nousta kymmenen astetta ilman että mittari liikahtaa lainkaan – juuri siksi pelkän kylmyyden lista on oma sivunsa.",
+  "a1": "Tuntolämpötilaa °C:na, kylmimmästä alkaen – miten kylmältä ilma tuntuu paljaalla iholla, kun tuuli on otettu huomioon. Liikkuva ilma repii pois ohuen lämpimän kerroksen, jota keho ylläpitää, joten −5 °C kovassa tuulessa vie iholta lämpöä suunnilleen yhtä nopeasti kuin −15 °C tyynessä.",
+  "q2": "Kuinka usein {topic} -lista muuttuu?",
+  "a2": "Tunneittain, ja se liikkuu tuulen eikä lämpötilan mukana. Jos kylmä yö tyyntyy, tämän listan arvot voivat nousta kymmenen astetta, ilman että mittari liikahtaa lainkaan – juuri siksi pelkän kylmyyden lista on oma sivunsa.",
   "q3": "Mistä {topic} -listan pakkasen purevuus tulee?",
   "a3": "Se on tuntolämpötila, jonka ennustemallit laskevat lämpötilasta, tuulesta ja kosteudesta, toimitettuna Open-Meteon kautta MET Norway varalla. Herkkä syöte on tuulen nopeus, joka riippuu voimakkaasti maastosta: korkean erotuskyvyn malli siis painaa tässä."
  },
  "frost": {
   "q1": "Mitä {topic} -lista mittaa?",
-  "a1": "Yön minimiä °C:na, kylmimmästä alkaen – samaa kenttää, jonka trooppisten öiden lista järjestää toisin päin. Hallan kannalta ei ratkaise vuorokauden keskiarvo vaan se, ylittääkö minimi nollan, sillä juuri tuo kynnys vahingoittaa kukintaa ja halkoo putket.",
-  "q2": "Kuinka usein {topic} muuttuu?",
-  "a2": "Se päivittyy tunneittain, mutta luku kuvaa tulevaa yötä, joten järkevä lukuhetki on edellinen ilta. Selkeät tyynet yöt tuottavat pureimmat hallat; pilvikerros tai tuulenvire voi pitää kaupungin useita asteita naapureidensa yläpuolella.",
+  "a1": "Yön minimiä °C:na, kylmimmästä alkaen – samaa kenttää, jonka trooppisten öiden lista järjestää toisin päin. Hallan kannalta ei ratkaise vuorokauden keskiarvo vaan se, laskeeko minimi nollan alle, sillä juuri tuo kynnys vahingoittaa kukintaa ja halkaisee putkia.",
+  "q2": "Kuinka usein {topic} -lista muuttuu?",
+  "a2": "Se päivittyy tunneittain, mutta luku kuvaa tulevaa yötä, joten järkevä lukuhetki on edellinen ilta. Selkeät tyynet yöt tuottavat ankarimmat hallat; pilvikerros tai tuulenvire voi pitää kaupungin useita asteita naapureidensa yläpuolella.",
   "q3": "Mistä {topic} -listan minimilämpötila tulee?",
-  "a3": "Globaaleista malleista Open-Meteon kautta, MET Norway varalla, kunkin kaupungin koordinaateissa. Maanpintahalla voi esiintyä ilman lämpötilan pysyessä asteen parin nollan yläpuolella: tämä lista on siis suuntaa antava ilman minimeille eikä ennuste kuurasta nurmella."
+  "a3": "Globaaleista malleista Open-Meteon kautta, MET Norway varalla, kunkin kaupungin koordinaateissa. Maanpintahalla voi esiintyä ilman lämpötilan pysyessä asteen parin nollan yläpuolella: lista kuvaa siis ilman alimpia lämpötiloja eikä ennusta kuuraa nurmikolla."
  },
  "fog": {
   "q1": "Mitä {topic} -lista mittaa?",
-  "a1": "Vaakasuoraa näkyvyyttä metreinä, alimmasta alkaen – sivuston ainoa lista jossa pieni luku voittaa. Alle 1 000 m lasketaan sopimuksen mukaan sumuksi, alle 200 m sakeaksi sumuksi ja kynnykseksi, josta häiriöt tiellä ja lentoasemalla alkavat toden teolla.",
-  "q2": "Kuinka usein {topic} muuttuu?",
-  "a2": "Tunneittain, ja sumu on tässä epätavallisen äkkinäinen: jokilaakso voi siirtyä selkeästä 100 metriin tunnissa auringonlaskun jälkeen ja nousta yhtä nopeasti aamupäivän puolivälissä. Kello 08:00 ja kello 11:00 luetuilla listoilla ei ehkä ole juuri yhtään yhteistä kaupunkia.",
+  "a1": "Vaakasuoraa näkyvyyttä metreinä, alimmasta alkaen – sivuston ainoa lista, jossa pieni luku voittaa. Alle 1 000 m lasketaan sopimuksen mukaan sumuksi, alle 200 m sakeaksi sumuksi ja kynnykseksi, josta häiriöt tiellä ja lentoasemalla alkavat toden teolla.",
+  "q2": "Kuinka usein {topic} -lista muuttuu?",
+  "a2": "Tunneittain, ja sumu on tässä epätavallisen äkkinäinen: jokilaakson näkyvyys voi pudota selkeästä 100 metriin tunnissa auringonlaskun jälkeen, ja sumu voi hälvetä yhtä nopeasti aamupäivän puolivälissä. Kello 08:00 ja kello 11:00 luetuilla listoilla ei ehkä ole juuri yhtään yhteistä kaupunkia.",
   "q3": "Mistä {topic} -listan näkyvyys tulee?",
-  "a3": "Ennustemallien näkyvyyskentästä Open-Meteon kautta, kunkin kaupungin omissa koordinaateissa. Sumu on voimakkaan paikallinen – laakson pohja voi olla 100 metrin sijaan 50 metrissä sillä välin kun sen yläpuolinen rinne on selkeä – joten mallinnettu hila-arvo on suuntaa antava seudulle eikä lentoaseman mittaus."
+  "a3": "Ennustemallien näkyvyyskentästä Open-Meteon kautta, kunkin kaupungin omissa koordinaateissa. Sumu on voimakkaan paikallinen – laakson pohjalla näkyvyys voi olla 50 metriä, kun yläpuolinen rinne on selkeä – joten mallinnettu hila-arvo on suuntaa antava seudulle eikä lentoaseman mittaus."
  }
 }

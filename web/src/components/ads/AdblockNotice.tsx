@@ -3,6 +3,8 @@
 // Polite, NON-blocking "please allow ads" notice — shown only when detection finds
 // an ad blocker hiding our units. Deliberately NOT an anti-adblock wall: it never
 // gates content, is one-tap dismissible, and snoozes for two weeks after a dismiss.
+// Two named choices — "allow ads" (primary) and "not now" — instead of an "OK" that
+// only closed: the ask is the point, and both outcomes read unambiguously.
 // See lib/ads/adblock for the SEO/policy rationale and the CSP-safe detection.
 //
 // Gating (all must hold): ads configured (env + client id) · not premium · no consent
@@ -77,7 +79,9 @@ export function AdblockNotice() {
       // cookie banner — but they never show together (gated on consent-chosen).
       className="animate-rise fixed inset-x-0 bottom-[6.5rem] z-[55] px-3 md:bottom-3"
     >
-      <div className="mx-auto max-w-xl rounded-3xl border border-white/10 bg-[var(--color-bg-soft)] p-4 shadow-2xl ring-1 ring-black/40 sm:p-5">
+      {/* Tighter than the cookie card on purpose: little text, so the box stays compact
+          (px-4/py-3.5 instead of p-4/p-5 — roughly a sixth less height). */}
+      <div className="mx-auto max-w-xl rounded-3xl border border-white/10 bg-[var(--color-bg-soft)] px-4 py-3.5 shadow-2xl ring-1 ring-black/40 sm:px-5 sm:py-4">
         <div className="flex items-start gap-3">
           <span aria-hidden className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-accent/15 text-accent">
             {/* Heart icon — a warm ask, not a warning. */}
@@ -87,32 +91,34 @@ export function AdblockNotice() {
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold text-ink">{t.title}</p>
-            <p className="mt-1 text-xs leading-relaxed text-ink-soft">{t.body}</p>
+            <p className="mt-0.5 text-xs leading-relaxed text-ink-soft">{t.body}</p>
             {showHow && <p className="mt-2 text-xs leading-relaxed text-ink-soft">{t.howBody}</p>}
-            <div className="mt-3 flex flex-wrap items-center gap-2">
+            <div className="mt-2.5 flex flex-wrap items-center gap-2">
+              {/* The ASK is the primary button — the old primary said "Got it", which pushed
+                  people to close. Step 1 reveals the instructions, step 2 reloads. */}
               <button
                 type="button"
-                onClick={dismiss}
+                onClick={() => (showHow ? window.location.reload() : setShowHow(true))}
+                aria-expanded={showHow}
                 // Deeper violet so white text clears WCAG AA (white on the light dark-theme accent
                 // #8b7bff is only 3.3:1); #6a4fe0 gives ~5.4:1 in both themes.
-                className="rounded-xl bg-[#6a4fe0] px-4 py-2 text-xs font-semibold text-white shadow transition hover:opacity-90"
+                className="rounded-xl bg-[#6a4fe0] px-4 py-1.5 text-xs font-semibold text-white shadow transition hover:opacity-90"
               >
-                {t.dismiss}
+                {showHow ? t.reload : t.allow}
               </button>
               <button
                 type="button"
-                onClick={() => setShowHow((v) => !v)}
-                aria-expanded={showHow}
-                className="rounded-xl border border-[--color-border] px-3 py-2 text-xs font-medium text-ink-soft transition hover:bg-veil hover:text-ink"
+                onClick={dismiss}
+                className="rounded-xl border border-[--color-border] px-3 py-1.5 text-xs font-medium text-ink-soft transition hover:bg-veil hover:text-ink"
               >
-                {t.how}
+                {t.later}
               </button>
             </div>
           </div>
           <button
             type="button"
             onClick={dismiss}
-            aria-label={t.dismiss}
+            aria-label={t.close}
             className="-me-1 -mt-1 shrink-0 rounded-lg p-1.5 text-ink-dim transition hover:bg-veil hover:text-ink"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">

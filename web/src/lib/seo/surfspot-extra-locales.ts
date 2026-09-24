@@ -255,7 +255,7 @@ export const SURFSPOT_EXTRA_LOCALES: Partial<Record<PageLang, Record<string, str
     "surfspot.tide.nextLow": "Kitas atoslūgis",
     "surfspot.tide.note": "Jūros lygis, palyginti su vidutiniu jūros lygiu, artimiausiomis valandomis. Daugelis rifų ir kyšulių veikia tik esant tam tikrai potvynio ir atoslūgio fazei.",
     "surfspot.season.heading": "Geriausias sezonas",
-    "surfspot.season.note": "Mėnesiai, kuriais ši banga veikia patikimiausiai, atsižvelgiant į įprastą bangų langą ir vyraujančius vėjus – orientacinis planavimo vadovas, o ne garantija.",
+    "surfspot.season.note": "Mėnesiai, kuriais ši banga veikia patikimiausiai, atsižvelgiant į įprastą bangavimo sezoną ir vyraujančius vėjus – orientacinis planavimo vadovas, o ne garantija.",
   },
   lv: {
     "surfspot.areaWeather": "Laikapstākļi vietā {place}",
@@ -291,7 +291,7 @@ export const SURFSPOT_EXTRA_LOCALES: Partial<Record<PageLang, Record<string, str
     "surfspot.tide.nextLow": "Seuraava laskuvesi",
     "surfspot.tide.note": "Merenpinta suhteessa keskimääräiseen merenpintaan tulevien tuntien aikana. Monet riutat ja niemet toimivat vain tietyssä vuoroveden vaiheessa.",
     "surfspot.season.heading": "Paras kausi",
-    "surfspot.season.note": "Kuukaudet, jolloin tämä aallonmurtaja toimii luotettavimmin, sen tyypillisen maininkien aikaikkunan ja vallitsevien tuulten perusteella – suunnitteluopas, ei takuu.",
+    "surfspot.season.note": "Kuukaudet, jolloin tämä surffipaikka toimii luotettavimmin, sen tyypillisen maininkien aikaikkunan ja vallitsevien tuulten perusteella – suunnitteluopas, ei takuu.",
   },
   hu: {
     "surfspot.areaWeather": "Időjárás itt: {place}",
@@ -395,10 +395,10 @@ export const SURFSPOT_EXTRA_LOCALES: Partial<Record<PageLang, Record<string, str
     "surfspot.tide.rising": "Kabarma",
     "surfspot.tide.falling": "Çekilme",
     "surfspot.tide.now": "Şimdi",
-    "surfspot.tide.nextHigh": "Sonraki kabarma",
-    "surfspot.tide.nextLow": "Sonraki çekilme",
-    "surfspot.tide.note": "Önümüzdeki saatlerde deniz seviyesinin ortalama deniz seviyesine göre durumu. Birçok resif ve burun yalnızca gelgitin belirli bir evresinde çalışır.",
+    "surfspot.tide.nextHigh": "Sonraki yüksek su",
+    "surfspot.tide.nextLow": "Sonraki alçak su",
+    "surfspot.tide.note": "Önümüzdeki saatlerde deniz seviyesinin ortalama deniz seviyesine göre durumu. Birçok resif ve burun yalnızca gelgitin belirli bir evresinde iyi dalga verir.",
     "surfspot.season.heading": "En iyi sezon",
-    "surfspot.season.note": "Bu spotun, tipik dalga penceresi ve hâkim rüzgârlarına göre en güvenilir şekilde çalıştığı aylar – bir garanti değil, planlama rehberi.",
+    "surfspot.season.note": "Bu spotun, tipik dalga penceresi ve hâkim rüzgârlarına göre en güvenilir şekilde iyi dalga verdiği aylar – bir garanti değil, planlama rehberi.",
   },
 };

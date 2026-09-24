@@ -3,7 +3,7 @@
 export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
   "ar": {
     "page.floodRiskTitle": "خطر الفيضان",
-    "page.floodRiskDesc": "خطر فيضان النهر لأي مكان في العالم: التصريف الحالي، والانحراف عن المعدل، والاتجاه، ونطاق مجموعة GloFAS، وخطر الفيضان الموسمي — توجيه نموذجي وليس تحذيرًا رسميًا.",
+    "page.floodRiskDesc": "خطر فيضان النهر لأي مكان في العالم: التصريف الحالي، والانحراف عن المعدل، والاتجاه، ونطاق مجموعة GloFAS، وخطر الفيضان الموسمي — إرشاد مستمد من النماذج وليس تحذيرًا رسميًا.",
     "page.floodRiskLocalCta": "اطّلع على خطر الفيضان في موقعك",
     "page.riverWeatherTitle": "حالة النهر",
     "page.riverWeatherDesc": "أحوال النهر لأي مكان في العالم: التصريف الحالي، والتدفق مقارنةً بالمعدل الموسمي، والاتجاه، وتنبؤ مجموعة GloFAS، ونمط التدفق الشهري.",
@@ -14,16 +14,16 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
     "page.floodRiskDesc": "Риск от речни наводнения за всяко място по света: текущ отток, отклонение от нормата, тенденция, разсейването на ансамбъла GloFAS и сезонен риск от наводнения – насоки от модел, а не официално предупреждение.",
     "page.floodRiskLocalCta": "Вижте риска от наводнения там, където сте",
     "page.riverWeatherTitle": "Речно време",
-    "page.riverWeatherDesc": "Речни условия за всяко място по света: текущ отток, отток спрямо сезонната норма, тенденция, ансамбловата прогноза GloFAS и месечния модел на оттока.",
+    "page.riverWeatherDesc": "Речни условия за всяко място по света: текущ отток, отток спрямо сезонната норма, тенденция, ансамбловата прогноза GloFAS и месечния ход на оттока.",
     "page.riverWeatherLocalCta": "Вижте реката близо до вас"
   },
   "ca": {
     "page.floodRiskTitle": "Risc d'inundació",
     "page.floodRiskDesc": "Risc d'inundació fluvial per a qualsevol lloc del món: cabal actual, desviació respecte a la normal, tendència, dispersió de l'ensemble GloFAS i risc d'inundació estacional — orientació del model, no un avís oficial.",
-    "page.floodRiskLocalCta": "Vegeu el risc d'inundació on sou",
+    "page.floodRiskLocalCta": "Mira el risc d'inundació on ets",
     "page.riverWeatherTitle": "Temps del riu",
     "page.riverWeatherDesc": "Condicions del riu per a qualsevol lloc del món: cabal actual, flux respecte a la normal estacional, tendència, previsió d'ensemble GloFAS i patró de flux mensual.",
-    "page.riverWeatherLocalCta": "Vegeu el riu a prop vostre"
+    "page.riverWeatherLocalCta": "Mira el riu que tens a prop"
   },
   "cs": {
     "page.floodRiskTitle": "Riziko povodně",
@@ -60,10 +60,10 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
   "et": {
     "page.floodRiskTitle": "Üleujutusoht",
     "page.floodRiskDesc": "Jõe üleujutusoht mis tahes koha jaoks maailmas: praegune vooluhulk, kõrvalekalle normist, suundumus, GloFAS-i ansambli hajuvus ja hooajaline üleujutusoht – mudeli prognoos, mitte ametlik hoiatus.",
-    "page.floodRiskLocalCta": "Vaadake üleujutusohtu oma asukohas",
+    "page.floodRiskLocalCta": "Vaata üleujutusohtu oma asukohas",
     "page.riverWeatherTitle": "Jõeilm",
     "page.riverWeatherDesc": "Jõe olud mis tahes koha jaoks maailmas: praegune vooluhulk, vool võrreldes hooaja normiga, suundumus, GloFAS-i ansambliprognoos ja kuine voolumuster.",
-    "page.riverWeatherLocalCta": "Vaadake jõge enda lähedal"
+    "page.riverWeatherLocalCta": "Vaata jõge enda lähedal"
   },
   "fa": {
     "page.floodRiskTitle": "خطر سیل",
@@ -75,10 +75,10 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
   },
   "fi": {
     "page.floodRiskTitle": "Tulvariski",
-    "page.floodRiskDesc": "Jokitulvariski mihin tahansa paikkaan maailmassa: nykyinen virtaama, poikkeama normaalista, trendi, GloFAS-ennusteparven hajonta ja kausittainen tulvariski – mallipohjainen ohjearvio, ei virallinen varoitus.",
+    "page.floodRiskDesc": "Jokitulvariski missä tahansa päin maailmaa: nykyinen virtaama, poikkeama normaalista, trendi, GloFAS-ennusteparven hajonta ja kausittainen tulvariski – mallipohjainen ohjearvio, ei virallinen varoitus.",
     "page.floodRiskLocalCta": "Katso oman sijaintisi tulvariski",
     "page.riverWeatherTitle": "Jokisää",
-    "page.riverWeatherDesc": "Jokiolot mihin tahansa paikkaan maailmassa: nykyinen virtaama, virtaama verrattuna kausinormaaliin, trendi, GloFAS-ennusteparvi ja kuukausittainen virtausmalli.",
+    "page.riverWeatherDesc": "Jokiolot missä tahansa päin maailmaa: nykyinen virtaama, virtaama verrattuna kausinormaaliin, trendi, GloFAS-ennusteparvi ja kuukausittainen virtaamakuvio.",
     "page.riverWeatherLocalCta": "Katso lähelläsi oleva joki"
   },
   "fr": {
@@ -195,11 +195,11 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
   },
   "ru": {
     "page.floodRiskTitle": "Риск наводнения",
-    "page.floodRiskDesc": "Риск речного наводнения для любого места в мире: текущий расход воды, отклонение от нормы, тренд, разброс ансамбля GloFAS и сезонный риск наводнения — указания модели, а не официальное предупреждение.",
+    "page.floodRiskDesc": "Риск речного наводнения для любого места в мире: текущий расход воды, отклонение от нормы, тренд, разброс ансамбля GloFAS и сезонный риск наводнения — модельная оценка, а не официальное предупреждение.",
     "page.floodRiskLocalCta": "Посмотреть риск наводнения там, где вы находитесь",
     "page.riverWeatherTitle": "Погода на реке",
-    "page.riverWeatherDesc": "Условия на реке для любого места в мире: текущий расход воды, сток относительно сезонной нормы, тренд, ансамблевый прогноз GloFAS и месячная картина стока.",
-    "page.riverWeatherLocalCta": "Посмотреть реку рядом с вами"
+    "page.riverWeatherDesc": "Условия на реке для любого места в мире: текущий расход воды, сток относительно сезонной нормы, тренд, ансамблевый прогноз GloFAS и помесячная картина стока.",
+    "page.riverWeatherLocalCta": "Посмотреть условия на реке рядом с вами"
   },
   "sk": {
     "page.floodRiskTitle": "Riziko povodní",
@@ -227,10 +227,10 @@ export const FLOOD_PAGE_LOCALES: Record<string, Record<string, string>> = {
   },
   "tr": {
     "page.floodRiskTitle": "Taşkın Riski",
-    "page.floodRiskDesc": "Dünyanın herhangi bir yeri için nehir taşkın riski: güncel akım, normalden sapma, eğilim, GloFAS topluluk dağılımı ve mevsimsel taşkın riski – resmî bir uyarı değil, model tahminidir.",
+    "page.floodRiskDesc": "Dünyanın herhangi bir yeri için nehir taşkın riski: güncel debi, normalden sapma, eğilim, GloFAS topluluk dağılımı ve mevsimsel taşkın riski – resmî bir uyarı değil, model tahminidir.",
     "page.floodRiskLocalCta": "Bulunduğunuz yerdeki taşkın riskini görün",
     "page.riverWeatherTitle": "Nehir Durumu",
-    "page.riverWeatherDesc": "Dünyanın herhangi bir yeri için nehir koşulları: güncel akım, mevsimsel ortalamaya göre debi, eğilim, GloFAS topluluk tahmini ve aylık akım örüntüsü.",
+    "page.riverWeatherDesc": "Dünyanın herhangi bir yeri için nehir koşulları: güncel debi, mevsimsel ortalamaya göre akış, eğilim, GloFAS topluluk tahmini ve aylık akım örüntüsü.",
     "page.riverWeatherLocalCta": "Yakınınızdaki nehri görün"
   },
   "uk": {

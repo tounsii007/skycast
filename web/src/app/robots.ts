@@ -69,6 +69,15 @@ const AI_CRAWLERS = [
   "Claude-Web",
   "Amazonbot",
   "AhrefsBot",
+  // AM 22.09.2026 HINZUGEFUEGT, auf Betreiberentscheidung nach der Lastmessung vom 21.09.:
+  //   Amzn-SearchBot — 24.023 ausgelieferte Seiten/Tag bei exakt 1.075 Anfragen je Stunde rund um
+  //     die Uhr, 595 Minuten Renderzeit, davon 8.870 Abrufe auf /og/city. Das KEHRT die Ausnahme
+  //     um, die direkt darueber steht ("die Such-Agenten schicken Besucher"): gemessene Besucher
+  //     aus dieser Richtung gab es keine, gemessene Last 4 % des Tages.
+  //   AionBot — 3.478 Seiten/Tag aus einem einzigen /24, kein Index, keine Kontaktadresse.
+  // Beide befolgen robots.txt oder nicht; die Tuer daneben ist $block_ua in deploy/nginx.conf.
+  "Amzn-SearchBot",
+  "AionBot",
   // AM 19.09.2026 AUS DIESER LISTE ENTFERNT, auf Betreiberentscheidung: PerplexityBot (stand hier
   // seit dem 07.09.) und ExaSearchBot (seit dem 13.09.). Begruendung: beides sind SUCH- und
   // Antwort-Agenten, keine Trainingssammler — sie schicken Besucher, und damit gilt fuer sie

@@ -112,6 +112,39 @@ class PlaceRepositoryIT {
     }
 
     @Test
+    void midSizedTownKeepsItsOwnSlugAgainstAnAliasForAnotherCity() {
+        // Gemessen 23.09.2026: SLUG_TRUMPS_ALIAS_POP stand auf 100.000, und im Band darunter
+        // verloren 252 eigenstaendige Staedte ihren eigenen Slug an einen Alias, der auf eine
+        // ANDERE Stadt zeigt. Eine Zufallsstichprobe von 16 war ausnahmslos falsch. Die vier
+        // hier sind aus dieser Stichprobe — keine Schreibvarianten, sondern verschiedene Orte,
+        // die GeoNames nur als Alternativnamen der groesseren Stadt fuehrt.
+        assertThat(repo.resolveCountryCity("united-states", "milwaukie", null)).get()
+                .extracting(PlaceDto::name).isEqualTo("Milwaukie");   // nicht Milwaukee (WI)
+        assertThat(repo.resolveCountryCity("india", "bopal", null)).get()
+                .extracting(PlaceDto::name).isEqualTo("Bopal");       // nicht Bhopal
+        assertThat(repo.resolveCountryCity("japan", "hida", null)).get()
+                .extracting(PlaceDto::name).isEqualTo("Hida");        // nicht Hita
+        assertThat(repo.resolveCountryCity("canada", "cartierville", null)).get()
+                .extracting(PlaceDto::name).isEqualTo("Cartierville"); // nicht Ahuntsic-Cartierville
+    }
+
+    @Test
+    void tinyNamesakeStillLosesToTheExonymOfARealCity() {
+        // Die Gegenrichtung, und der Grund, warum die Schwelle NICHT weiter faellt: unter 1.000
+        // Einwohnern liegen die Faelle, fuer die place_aliases gebaut wurde. Ein Weiler namens
+        // Moskva (17 Einwohner) darf Moskau nicht verdraengen, Perlin (414) nicht Berlin.
+        assertThat(repo.resolveCountryCity("russia", "moskva", null)).get()
+                .extracting(PlaceDto::name).isEqualTo("Moscow");
+        assertThat(repo.resolveCountryCity("germany", "perlin", null)).get()
+                .extracting(PlaceDto::name).isEqualTo("Berlin");
+        // Und die Umschriften im Band zwischen 5.000 und 20.000 bleiben ebenfalls unberuehrt.
+        assertThat(repo.resolveCountryCity("china", "guanzhou", null)).get()
+                .extracting(PlaceDto::name).isEqualTo("Guangzhou");
+        assertThat(repo.resolveCountryCity("india", "baroda", null)).get()
+                .extracting(PlaceDto::name).isEqualTo("Vadodara");
+    }
+
+    @Test
     void resolvesExonymViaAliasWhenNoLiteralMatch() {
         // 'nizza' has NO literal place slug, so the alias fallback fires → Nice (FR).
         Optional<PlaceDto> p = repo.resolveBareSlug("nizza");

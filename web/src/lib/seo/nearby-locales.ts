@@ -170,9 +170,9 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "heading": "Väder i närheten",
   },
   "tr": {
-    "allCities": "{country} ülkesindeki tüm şehirler",
+    "allCities": "Tüm {country} şehirleri",
     "aria": "Yakındaki şehirlerin hava durumu",
-    "cityWeather": "{city} şehrinde hava durumu",
+    "cityWeather": "{city} hava durumu",
     "heading": "Yakındaki hava durumu",
   },
   "uk": {

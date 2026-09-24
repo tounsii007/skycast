@@ -398,6 +398,31 @@ if [ -z "$DRY_RUN" ]; then
   [ -n "$served" ] && [ "$served" = "$expected" ] ||
     warn "served version does not match the checkout yet — a cached edge response can lag; re-check in a minute"
 
+  # ── Die Nicht-gefunden-Seite muss noindex tragen ──────────────────────────────────────────
+  # Ein `notFound()` unterhalb von app/(en)/loading.tsx kann KEINEN 404 mehr senden: die
+  # Suspense-Grenze startet den Strom, die Kopfzeilen sind raus, und Next antwortet mit 200.
+  # Das ist dokumentiert (node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/
+  # loading.md, Abschnitt "Status Codes") und kein Fehler — ABER die ganze Schutzwirkung haengt
+  # dann an einem einzigen `<meta name="robots" content="noindex">`, das Next in den Strom
+  # einfuegt. Faellt das weg, ist jeder erfundene Slug eine indexierbare 200er-Seite, und zwar
+  # ohne Obergrenze: /weather/germany/<was-auch-immer>.
+  #
+  # Gemessen am 23.09.2026: acht erfundene Slugs quer durch die Vertikalen, alle 200, alle
+  # noindex. Genau das prueft diese Zeile bei jedem Deploy nach — sie kostet einen Abruf und
+  # faengt eine Aenderung, die man sonst erst in der Search Console sieht.
+  nf_body="$(curl -sS --max-time 25 -k "https://127.0.0.1/weather/germany/kein-ort-mit-diesem-namen-xyz" \
+             -H 'Host: weathervio.com' 2>/dev/null || true)"
+  nf_status="$(curl -sS --max-time 25 -k -o /dev/null -w '%{http_code}' \
+               "https://127.0.0.1/weather/germany/kein-ort-mit-diesem-namen-xyz" \
+               -H 'Host: weathervio.com' 2>/dev/null || true)"
+  if printf '%s' "$nf_body" | grep -q 'name="robots" content="noindex'; then
+    log "not-found guard — erfundener Slug: status=${nf_status:-?}, noindex vorhanden"
+  elif [ "$nf_status" = "404" ]; then
+    log "not-found guard — erfundener Slug: echter 404 (kein Streaming), noindex nicht noetig"
+  else
+    warn "NOT-FOUND-SCHUTZ WEG: erfundener Slug antwortet ${nf_status:-?} OHNE noindex — jeder Muell-Slug ist ab jetzt indexierbar"
+  fi
+
   # Every app container must run the image this deploy left behind, and each image must be current
   # for the checkout: skycast-app carries exactly its revision (it is rebuilt on every run), the api
   # has no api/ change since its stamp. Unlike the served version this cannot lag behind a cache,

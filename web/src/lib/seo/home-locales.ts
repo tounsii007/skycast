@@ -129,7 +129,7 @@ export const HOME_LOCALES: Record<string, Record<string, string>> = {
     "home.intro": "Hurtige og præcise vejrudsigter for over en million steder: aktuelle forhold, time- og 16-dages prognose, nedbørsradar, vind, luftkvalitet, pollen, UV og klimarekorder – på 34 sprog.",
   },
   fi: {
-    "home.metaTitle": "Sää tänään, 16 vrk ennuste ja sadetutka – Weathervio",
+    "home.metaTitle": "Sää tänään, 16 vrk:n ennuste ja sadetutka – Weathervio",
     "home.metaDesc": "Sää juuri nyt, tunti- ja 16 vuorokauden ennuste, sadetutka, tuuli, ilmanlaatu, siitepöly ja UV yli miljoonalle paikalle.",
     "home.h1": "Weathervio – sää reaaliajassa, tutka, ilmanlaatu ja ilmasto maailmanlaajuisesti",
     "home.intro": "Nopeat ja tarkat sääennusteet yli miljoonalle paikalle: vallitsevat olot, tunti- ja 16 vuorokauden ennuste, sadetutka, tuuli, ilmanlaatu, siitepöly, UV ja ilmastoennätykset – 34 kielellä.",

@@ -164,13 +164,59 @@ describe("the nginx map parser sees real entries (guard against a vacuous suite)
       ["Mozilla/5.0 (compatible; ChatGPT-User/1.0; +https://openai.com/bot)", "openai"],
       ["Mozilla/5.0 (compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot)", "openai"],
       ["Mozilla/5.0 (compatible; Claude-SearchBot/1.0; +claudebot@anthropic.com)", "claude"],
-      ["Mozilla/5.0 (compatible; Amzn-SearchBot/0.1)", "amazonbot"],
       ["Mozilla/5.0 (compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)", "perplexity"],
     ];
     for (const [ua, key] of cases) {
       expect(mapValue(blockUa, ua), `${ua} darf nicht gesperrt sein — er schickt Besucher`).not.toBe("1");
       expect(mapValue(heavy, ua), `${ua} braucht einen Drossel-Schluessel`).toBe(key);
     }
+  });
+
+  it("Amzn-SearchBot ist seit 22.09.2026 gesperrt — die Ausnahme wurde gemessen widerlegt", () => {
+    // Er stand bis hierher eine Zeile ueber diesem Test in der Liste der offenen SUCH-Agenten,
+    // mit der Begruendung "sie schicken Besucher". Die Lastmessung vom 21.09.2026 hat die
+    // Begruendung fuer diesen einen Agenten widerlegt: 24.023 ausgelieferte Seiten am Tag bei
+    // exakt 1.075 Anfragen je Stunde rund um die Uhr (also kein Tagesgang, kein Nutzerverhalten),
+    // 595 Minuten Backend-Renderzeit, 8.870 Abrufe auf /og/city — und keine messbaren Besucher.
+    // Die anderen vier Such-Agenten bleiben offen; dieser Test ist die Grenze dazwischen.
+    const ua = "Mozilla/5.0 (compatible; Amzn-SearchBot/0.1)";
+    expect(mapValue(block("map $http_user_agent $block_ua"), ua), "Amzn-SearchBot nicht gesperrt").toBe("1");
+    // Und die kooperative Haelfte gehoert dazu — sonst crawlt er weiter und sammelt nur 403.
+    const src = conf();
+    const open = src.indexOf("return 200 '", src.indexOf("location = /robots.txt")) + "return 200 '".length;
+    const edge = src.slice(open, src.indexOf("';", open));
+    expect(edge, "Amzn-SearchBot fehlt in der ausgelieferten robots.txt").toMatch(
+      /^User-agent:\s*Amzn-SearchBot\s*$/m,
+    );
+  });
+
+  it("die Alibaba-Bloecke der Mac-Chrome/145-Flotte stehen auf 403, nicht nur in der Drossel", () => {
+    // 22.09.2026: 252.627 Anfragen von 20.307 IPs an einem Tag = 33 % der gesamten Backend-
+    // Renderzeit, dazu 2.577 x 502 (die Ausfallminuten vom 21.09.) und 29.769 gefaelschte
+    // /api/vitals. 86,9 % kamen aus AS45102 Alibaba SG, und zwar aus diesen zwei /20.
+    //
+    // WARUM 403 UND NICHT DROSSEL, als Test und nicht als Kommentar: 47.82.x lag bereits im
+    // 6-r/m-Eimer von $cloud_crawler_net und sammelte 67.762 x 429 — trotzdem kamen 142.409
+    // Antworten mit 200 durch. Wer diese Zeilen spaeter in die Drossel zurueckschiebt, weil sie
+    // "dort besser passen", stellt genau den gemessenen Zustand wieder her.
+    const net = block("geo $block_net");
+    for (const cidr of ["43.119.96.0/20", "47.82.192.0/20"]) {
+      expect(net, `${cidr} fehlt in $block_net`).toContain(cidr);
+    }
+    // Und die Auffanglinie fuer den Fall, dass die Flotte innerhalb von Alibaba SG umzieht:
+    // 43.119.0.0/16 stand in KEINER Liste, das war das Leck, durch das sie ungebremst lief.
+    expect(block("geo $cloud_crawler_net"), "43.119.0.0/16 fehlt in der Alibaba-Drossel")
+      .toContain("43.119.0.0/16");
+  });
+
+  it("AionBot ist gesperrt — UA-Token UND das eine /24, aus dem er kommt", () => {
+    // 3.762 Anfragen und 3.478 ausgelieferte Seiten am 21.09.2026, alles aus 161.153.113.0/24,
+    // gleichmaessig ueber 24 Stunden, quer durch fremde Sprachpraefixe. Beide Haelften, weil der
+    // Bot mit einem einzigen Netz auskommt: faellt das Token weg, haelt das Netz — und umgekehrt.
+    const ua = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
+      + "Chrome/126.0.0.0 Safari/537.36 (compatible; AionBot/1.0)";
+    expect(mapValue(block("map $http_user_agent $block_ua"), ua), "AionBot nicht gesperrt").toBe("1");
+    expect(block("geo $block_net"), "AionBots /24 fehlt in $block_net").toContain("161.153.113.0/24");
   });
 
   // Applebot: nicht gesperrt, und seine Grenze ist die eigene Zone, nicht $heavy_bot.

@@ -132,7 +132,7 @@ export const SURFSPOT_CURRENT_LOCALES: Partial<Record<PageLang, Record<string, s
     "surfspot.current.band.weak": "Słaby",
     "surfspot.current.band.moderate": "Umiarkowany",
     "surfspot.current.band.strong": "Silny",
-    "surfspot.current.note": "Prąd powierzchniowy w miejscu łamania fal. Silny prąd oznacza znoszenie i prądy wsteczne (rip) – uwzględnij to podczas wiosłowania w stronę fal i przy wyborze miejsca w line-upie.",
+    "surfspot.current.note": "Prąd powierzchniowy w miejscu łamania fal. Silny prąd oznacza znoszenie i prądy rozrywające (rip) – uwzględnij to podczas wiosłowania w stronę fal i przy wyborze miejsca w line-upie.",
   },
   ru: {
     "surfspot.current.heading": "Морское течение",
@@ -202,7 +202,7 @@ export const SURFSPOT_CURRENT_LOCALES: Partial<Record<PageLang, Record<string, s
     "surfspot.current.band.weak": "Слабо",
     "surfspot.current.band.moderate": "Умерено",
     "surfspot.current.band.strong": "Силно",
-    "surfspot.current.note": "Повърхностното течение на спота. Силното течение означава отнасяне и отбойни течения (рип) – съобразявай се с това при гребането навътре и при избора на място в лайнъпа.",
+    "surfspot.current.note": "Повърхностното течение на спота. Силното течение означава отнасяне и отбойни течения (рип) – съобразявайте се с това при гребането навътре и при избора на място в лайнъпа.",
   },
   lt: {
     "surfspot.current.heading": "Jūros srovė",
@@ -212,7 +212,7 @@ export const SURFSPOT_CURRENT_LOCALES: Partial<Record<PageLang, Record<string, s
     "surfspot.current.band.weak": "Silpna",
     "surfspot.current.band.moderate": "Vidutinė",
     "surfspot.current.band.strong": "Stipri",
-    "surfspot.current.note": "Paviršinė srovė ties banga. Stipri srovė reiškia nunešimą ir atgalines sroves – atsižvelk į tai irkluodamas į liniją ir rinkdamasis vietą eilėje.",
+    "surfspot.current.note": "Paviršinė srovė ties banga. Stipri srovė reiškia nunešimą ir atgalines sroves – atsižvelkite į tai irkluodami į liniją ir rinkdamiesi vietą eilėje.",
   },
   lv: {
     "surfspot.current.heading": "Jūras straume",
@@ -332,6 +332,6 @@ export const SURFSPOT_CURRENT_LOCALES: Partial<Record<PageLang, Record<string, s
     "surfspot.current.band.weak": "Zayıf",
     "surfspot.current.band.moderate": "Orta",
     "surfspot.current.band.strong": "Güçlü",
-    "surfspot.current.note": "Break'teki yüzey akıntısı. Güçlü bir akıntı sürüklenme ve rip akıntısı demektir – kürek çekişini ve line-up'ta oturacağın yeri buna göre ayarla.",
+    "surfspot.current.note": "Break'teki yüzey akıntısı. Güçlü bir akıntı sürüklenme ve rip akıntısı demektir – kürek çekişinizi ve line-up'ta bekleyeceğiniz yeri buna göre ayarlayın.",
   },
 };

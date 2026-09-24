@@ -196,7 +196,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Czy jest to powiązane z konkretną farmą wiatrową?",
-        "a": "Nie – to typowa krzywa mocy nowoczesnej turbiny lądowej zastosowana do modelowego wiatru w tej lokalizacji, więc jest to orientacyjny współczynnik wykorzystania mocy, a nie produkcja konkretnej maszyny. Turbiny, wysokość piasty i lokalizacja rzeczywistej farmy zmieniłyby te liczby, ale profil i prognoza wciąż pokazują, kiedy wiatr jest dobry."
+        "a": "Nie – to typowa krzywa mocy nowoczesnej turbiny lądowej zastosowana do modelowego wiatru w tej lokalizacji, więc jest to orientacyjny współczynnik wykorzystania mocy, a nie produkcja konkretnej maszyny. Typ turbiny, wysokość piasty i lokalizacja rzeczywistej farmy zmieniłyby te liczby, ale profil i prognoza wciąż pokazują, kiedy wiatr jest dobry."
       }
     ]
   },
@@ -499,7 +499,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
   },
   "fi": {
     "intro": {
-      "lead": "Tuulienergiassa on kyse tuulesta napakorkeudella, ei maanpinnalla: modernin turbiinin roottori on 100–180 m ylhäällä, missä tuuli on voimakkaampaa ja tasaisempaa kuin tuntemasi tuulenvire. Tämä näkymä lukee tuulen nopeuden ja suunnan korkeuksilla 10, 80, 120 ja 180 m ja ajaa sitten napakorkeuden tuulen yleisen maatuuliturbiinin tehokäyrän läpi arvioidakseen kapasiteettikertoimen. Jokainen luku on reaaliaikainen Open-Meteosta, maailmanlaajuisesti. Kolme tarkistettavaa asiaa:",
+      "lead": "Tuulienergiassa on kyse tuulesta napakorkeudella, ei maanpinnalla: modernin turbiinin roottori on 100–180 m ylhäällä, missä tuuli on voimakkaampaa ja tasaisempaa kuin tuntemasi tuulenvire. Tämä näkymä näyttää tuulen nopeuden ja suunnan korkeuksilla 10, 80, 120 ja 180 m ja arvioi kapasiteettikertoimen soveltamalla napakorkeuden tuuleen yleisen maatuuliturbiinin tehokäyrää. Jokainen luku on reaaliaikainen Open-Meteosta, maailmanlaajuisesti. Kolme tarkistettavaa asiaa:",
       "groups": [
         {
           "label": "Tuuliprofiili korkeuden mukaan",
@@ -522,7 +522,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
       },
       {
         "q": "Miksi käyttää tuulta 120 m:ssä eikä maanpinnalla?",
-        "a": "Turbiinin roottori pyyhkii noin 100–180 m ylhäällä, missä tuuli on selvästi voimakkaampaa kuin 10 m:n tasolla, jonka sääsovellus yleensä näyttää – koska kitka maan kanssa hidastaa maanpinnan tuulta. Tuuliteho kasvaa nopeuden kolmannessa potenssissa, joten tuo ero on ratkaiseva, minkä vuoksi tämä näkymä lukee tuulen napakorkeudella."
+        "a": "Turbiinin roottori pyyhkii noin 100–180 m ylhäällä, missä tuuli on selvästi voimakkaampaa kuin 10 m:n tasolla, jonka sääsovellus yleensä näyttää – koska kitka maan kanssa hidastaa maanpinnan tuulta. Tuuliteho kasvaa nopeuden kolmannessa potenssissa, joten tuo ero on ratkaiseva, minkä vuoksi tämä näkymä näyttää tuulen napakorkeudella."
       },
       {
         "q": "Onko tämä sidottu tiettyyn tuulipuistoon?",
@@ -573,7 +573,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Крива на мощността и коефициент на използване на мощността",
-          "text": "Къде текущият вятър на височина на главината се намира на кривата на мощността на турбината: нищо под работната начална скорост, стръмно кубично изкачване до номиналната мощност, пълна мощност на платото и спиране над изключващата скорост."
+          "text": "Къде текущият вятър на височина на главината се намира на кривата на мощността на турбината: нищо под скоростта на включване, стръмно кубично изкачване до номиналната мощност, пълна мощност на платото и спиране над скоростта на изключване."
         },
         {
           "label": "Прогноза за производство",
@@ -672,7 +672,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
         },
         {
           "label": "Galios kreivė ir apkrovos koeficientas",
-          "text": "Kur dabartinis vėjas stebulės aukštyje yra turbinos galios kreivėje: iki įsijungimo greičio – nieko, tada status kubinis kilimas iki vardinės galios, pilna galia plokštumoje ir sustabdymas virš išsijungimo greičio."
+          "text": "Kur dabartinis vėjas stebulės aukštyje yra turbinos galios kreivėje: iki įsijungimo greičio – nieko, tada status kubinis kilimas iki vardinės galios, visa galia kreivės plokščiojoje dalyje ir sustabdymas virš išsijungimo greičio."
         },
         {
           "label": "Gamybos prognozė",
@@ -683,7 +683,7 @@ export const WINDENERGY_VIEW_LOCALES: Record<string, { intro: ViewIntroContent; 
     "faq": [
       {
         "q": "Kas yra apkrovos koeficientas?",
-        "a": "Tai vardinės turbinos galios dalis, kurią ji faktiškai pagamina esant tam tikram vėjui. Esant 40 % turbina gamina 40 % savo maksimalios galios. Jis gaunamas vėją stebulės aukštyje paleidžiant per tipinę galios kreivę: žemiau ~3 m/s – nieko, tada galia status kyla iki vardinės ties ~12 m/s, o virš ~25 m/s turbina išsijungia, kad apsisaugotų."
+        "a": "Tai vardinės turbinos galios dalis, kurią ji faktiškai pagamina esant tam tikram vėjui. Esant 40 %, turbina gamina 40 % savo maksimalios galios. Jis gaunamas vėją stebulės aukštyje paleidžiant per tipinę galios kreivę: žemiau ~3 m/s – nieko, tada galia status kyla iki vardinės ties ~12 m/s, o virš ~25 m/s turbina išsijungia, kad apsisaugotų."
       },
       {
         "q": "Kodėl imamas vėjas 120 m aukštyje, o ne prie žemės?",

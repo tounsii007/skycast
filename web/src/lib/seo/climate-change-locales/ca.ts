@@ -43,7 +43,7 @@ export const ca: ClimateChangeDict = {
     tropicalNights: "Nits tropicals", tropicalNightsSub: "Nits per sobre de 20 °C, a l'any",
     humidHeat: "Dies d'estrès tèrmic", humidHeatSub: "Per sobre de 30 °C amb ≥ 60 % d'humitat, a l'any",
     frostDays: "Dies de gelada", frostDaysSub: "Nits per sota de 0 °C, a l'any",
-    iceDays: "Dies de glaç", iceDaysSub: "Dies per sota de 0 °C, a l'any",
+    iceDays: "Dies de gel", iceDaysSub: "Dies per sota de 0 °C, a l'any",
     annualRain: "Precipitació anual", annualRainSub: "Total a l'any",
     heavyRain: "Dies de pluja intensa", heavyRainSub: "Dies amb ≥ 20 mm, a l'any",
     wetDays: "Dies de pluja", wetDaysSub: "Dies amb ≥ 1 mm, a l'any",
@@ -123,7 +123,7 @@ export const ca: ClimateChangeDict = {
       { q: "Quants dies de calor tindrà {city} el 2050?", a: "Es projecta que {city} arribi a uns {hotFut} dies de calor a l'any (per sobre de 30 °C) cap al 2031–2050, per sobre dels {hotBase} de la referència de 1991–2020 — un canvi de {hotDelta} a l'any (rang de models de {low} a {high})." },
       { q: "Seran més càlides les nits a {city}?", a: "Sí. Es projecta que les nits tropicals (que es mantenen per sobre de 20 °C) canviïn uns {tropDelta} a l'any, de {tropBase} a {tropFut} — les nits càlides deixen menys marge al cos per recuperar-se durant les onades de calor." },
       { q: "Augmentarà la demanda de refrigeració i aire condicionat a {city}?", a: "Es projecta que els graus-dia de refrigeració — un indicador indirecte de la demanda d'aire condicionat — canviïn uns {cddPct} cap al 2031–2050, mentre que la demanda de calefacció baixa ({hddPct} graus-dia de calefacció)." },
-      { q: "A {city} també fa menys fred?", a: "Sí — les nits de gelada canvien uns {frostDelta} a l'any i els dies de glaç (que es mantenen per sota de 0 °C) uns {iceDelta}, de manera que els hiverns s'atenuen mentre els estius s'intensifiquen." },
+      { q: "A {city} també fa menys fred?", a: "Sí — les nits de gelada canvien uns {frostDelta} a l'any i els dies de gel (que es mantenen per sota de 0 °C) uns {iceDelta}, de manera que els hiverns s'atenuen mentre els estius s'intensifiquen." },
     ],
   },
   rainfall: {

@@ -3,7 +3,7 @@ import "server-only";
 // by country). Mirrors ski-region.ts but on the curated best-time destination seeds (async, they
 // resolve against the world-cities index). Continent labels reuse the vertical-agnostic
 // beach.continent.* keys (already localized in all 34 languages).
-import { bestTimeSeeds } from "@/lib/seo/best-time-hub";
+import { worldDestinations } from "@/lib/seo/travel-destinations";
 import { continentOf } from "@/lib/travel";
 import { countryName } from "./place-format";
 import { localizedCountry } from "@/lib/place-i18n";
@@ -40,10 +40,34 @@ export interface BestTimeRegionData {
   related: RelatedHubs;
 }
 
+/**
+ * The pool the COUNTRY and CONTINENT sub-hubs are computed from.
+ *
+ * NOT `bestTimeSeeds()`. That function caps the pool at 96 entries, and rightly so — it feeds the
+ * destination STRIP on /best-time-to-visit, which is a display surface. Using the same capped list
+ * to decide which sub-hubs EXIST silently deleted most of Western Europe (measured 23.09.2026):
+ *
+ *   buildWorldDestinations interleaves famous cities with holiday islands, so FAMOUS_ORDER entry k
+ *   lands at pool position ~2k. The cut at 96 therefore falls after roughly the 48th famous city —
+ *   and Nice (#63), Marseille (#64), Naples (#65), Seville (#66), Valencia (#67), Porto (#68),
+ *   Frankfurt (#69), Hamburg (#70), Cologne (#71), Zurich (#58) and Geneva (#59) all sit behind it.
+ *
+ * What that cost: France kept only Paris, Germany only Berlin and Munich, Switzerland nothing at
+ * all — each below BT_COUNTRY_MIN, so `countryBestTimeHub` returned null and the page called
+ * `notFound()`. /best-time-to-visit/country/france looked like an empty list and was in truth a
+ * not-found page. Spain and Portugal survived only because their holiday islands are in the pool.
+ *
+ * The gate itself stays: BT_COUNTRY_MIN keeps genuinely thin hubs out. It just has to count the
+ * whole inventory, not the first screenful of it.
+ */
+async function btRegionPool(): Promise<Dest[]> {
+  return worldDestinations("en");
+}
+
 /** All destinations grouped by continent region. */
 async function destsByRegion(): Promise<Map<Region, Dest[]>> {
   const by = new Map<Region, Dest[]>();
-  for (const d of await bestTimeSeeds()) {
+  for (const d of await btRegionPool()) {
     const reg = continentOf(d.cc);
     if (!reg) continue;
     (by.get(reg) ?? by.set(reg, []).get(reg)!).push(d);
@@ -53,7 +77,7 @@ async function destsByRegion(): Promise<Map<Region, Dest[]>> {
 
 /** Related-hub inventory for the best-time vertical (country hubs ≥ gate, continent hubs ≥ gate). */
 async function btRelated(ctx: { countryCc?: string; continentKey?: string }): Promise<RelatedHubs> {
-  const seeds = await bestTimeSeeds();
+  const seeds = await btRegionPool();
   const cc2n = new Map<string, number>();
   for (const d of seeds) cc2n.set(d.cc, (cc2n.get(d.cc) ?? 0) + 1);
   const countryHubs = [...cc2n.entries()].filter(([, n]) => n >= BT_COUNTRY_MIN).map(([cc, count]) => ({ cc, count }));
@@ -91,7 +115,7 @@ export async function continentBestTimeHub(slug: string, lang: PageLang): Promis
 export async function countryBestTimeHub(slug: string, lang: PageLang): Promise<BestTimeRegionData | null> {
   const cc = countryCcFromSlug(slug);
   if (!cc) return null;
-  const dests = (await bestTimeSeeds()).filter((d) => d.cc === cc);
+  const dests = (await btRegionPool()).filter((d) => d.cc === cc);
   if (dests.length < BT_COUNTRY_MIN) return null;
   return { regionName: localizedCountry(cc, lang, countryName(cc)), dests: dests.map(toSeed), showCountry: false, related: await btRelated({ countryCc: cc }) };
 }
@@ -105,6 +129,6 @@ export async function bestTimeContinentParams(): Promise<Array<{ continent: stri
 
 export async function bestTimeCountryParams(): Promise<Array<{ country: string }>> {
   const by = new Map<string, number>();
-  for (const d of await bestTimeSeeds()) by.set(d.cc, (by.get(d.cc) ?? 0) + 1);
+  for (const d of await btRegionPool()) by.set(d.cc, (by.get(d.cc) ?? 0) + 1);
   return [...by.entries()].filter(([, n]) => n >= BT_COUNTRY_MIN).map(([cc]) => ({ country: countrySlugFromCode(cc) }));
 }

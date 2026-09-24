@@ -1,0 +1,31 @@
+# Zwei Ausloeser, weil es zwei verschiedene Loecher gibt:
+#
+#   OnBootSec        — der Reboot. fail2ban verwirft beim Start alles aelter als findtime (600 s),
+#                      also den ganzen Tag davor. 3 Minuten Verzug, damit Docker, nginx und
+#                      fail2ban vorher oben sind.
+#                      Der HAEUFIGERE Fall ist aber kein Reboot, sondern ein Dienst-Neustart
+#                      mitten am Tag (unattended-upgrades, taeglich gegen 06:57 UTC) — den deckt
+#                      `WantedBy=...fail2ban.service` in der .service-Datei ab, nicht dieser Timer.
+#   OnCalendar       — der laufende Betrieb. Faengt den langsamen Sondierer, der seine fuenf
+#                      Treffer ueber Stunden verteilt und deshalb NIE in ein 600-s-Fenster faellt.
+#                      Die Uhrzeit ist frei gewaehlt, NICHT ein gemessenes Tagestief: ein solches
+#                      gibt es hier nicht. Ueber den 22.09. gezaehlt liegen alle 24 Stunden
+#                      zwischen 42.426 (15 Uhr UTC) und 72.257 Anfragen (19 Uhr), das Minimum also
+#                      bei 4,2 % und das Maximum bei 6,9 % des Tages — die Last ist praktisch flach,
+#                      weil sie ueberwiegend aus Crawlern besteht und nicht aus Tagesbesuchern.
+#                      Fuer diesen Lauf ist das ohnehin gleichgueltig (er liest eine Datei), aber
+#                      wer hier eine ruhige Stunde fuer etwas ANDERES sucht, findet keine.
+#
+# Persistent=true holt einen verpassten Kalenderlauf nach, falls die Maschine zu der Zeit aus war.
+[Unit]
+Description=Weathervio: verlorene fail2ban-Sperren nachtragen (Start + taeglich)
+
+[Timer]
+OnBootSec=3min
+OnCalendar=*-*-* 04:20:00
+Persistent=true
+AccuracySec=1min
+Unit=weathervio-ban-backfill.service
+
+[Install]
+WantedBy=timers.target

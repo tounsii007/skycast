@@ -669,7 +669,7 @@
     "metaTitle": "Türkiye'de don — en soğuk geceler canlı",
     "metaDesc": "Türkiye için canlı don sıralaması: bu gecenin en düşük sıcaklığının en aşağı indiği yerler, Doğu Anadolu'dan Ege kıyısına, saatlik güncellenir.",
     "leadCity": "Türkiye'de şu anda en soğuk gece {city} şehrinde; en düşük sıcaklık {value} °C. Türkiye'yi bir Akdeniz ülkesi olarak düşünenler için sürpriz Doğu Anadolu'dur: Erzurum ve Kars iki bin metreye yakın yükseltide oturur ve kışı gerçek anlamda subarktik bir soğukta geçirir, oysa Ege kıyısı donu neredeyse hiç görmez. {count} şehir, saatlik güncellenir.",
-    "leadEmpty": "Türkiye tek sınır içinde hem bir Akdeniz kıyısı hem de subarktik bir yayla barındırır ve kışın bu ikisi neredeyse aynı ülke değildir. Ölçümler geldiğinde sıralama İstanbul, Ankara, Erzurum, Konya ve diğerlerini gece en düşük sıcaklığa göre dizer."
+    "leadEmpty": "Türkiye aynı sınırlar içinde hem bir Akdeniz kıyısı hem de subarktik bir yayla barındırır ve kışın bu ikisi sanki iki ayrı ülkedir. Ölçümler geldiğinde sıralama İstanbul, Ankara, Erzurum, Konya ve diğerlerini gece en düşük sıcaklığa göre dizer."
   },
   "frost-uk": {
     "title": "Birleşik Krallık'ta Ayaz — Canlı Sıralama",
