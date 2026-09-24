@@ -13,6 +13,7 @@ import { Mountain } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { CardGrid } from "@/components/ui/CardGrid";
 import { SuggestRow } from "@/components/ui/SuggestRow";
+import { LetterBar } from "@/components/ui/LetterBar";
 import { SearchField } from "@/components/ui/SearchField";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { localizedSkiName } from "@/lib/seo/ski-names-l10n";
@@ -209,34 +210,15 @@ export function SkiHubView({ lang, resorts, live }: { lang: string; resorts: Res
       {/* ── Filter: search box + A–Z country jump bar ─────────────────────── */}
       <div className="space-y-3">
         <SearchField value={query} label={t("ski.search")} onChange={(v) => { setQuery(v); if (v) setLetter(null); }} />
-        {barLetters.length > 0 && (
-        <div className="flex flex-wrap gap-1" role="group" aria-label={t("ski.crumb")}>
-          <button
-            type="button"
-            onClick={() => { setLetter(null); setQuery(""); }}
-            aria-pressed={!letter && !q}
-            className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${!letter && !q ? "bg-brand/20 text-brand ring-1 ring-brand/40" : "bg-veil text-ink-soft hover:bg-veil hover:text-ink"}`}
-          >
-            {t("beach.all")}
-          </button>
-          {barLetters.map((L) => {
-            const has = availableLetters.has(L);
-            const sel = letter === L;
-            return (
-              <button
-                key={L}
-                type="button"
-                disabled={!has}
-                onClick={() => { setLetter(sel ? null : L); setQuery(""); }}
-                aria-pressed={sel}
-                className={`min-w-[1.9rem] rounded-lg px-2 py-1 text-xs font-semibold tabular-nums transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 ${sel ? "bg-brand/20 text-brand ring-1 ring-brand/40" : has ? "bg-veil text-ink-soft hover:bg-veil hover:text-ink" : "cursor-default text-ink-dim/30"}`}
-              >
-                {L}
-              </button>
-            );
-          })}
-        </div>
-        )}
+        <LetterBar
+          letters={barLetters}
+          available={availableLetters}
+          value={letter}
+          onSelect={(L) => { setLetter(L); setQuery(""); }}
+          allLabel={t("beach.all")}
+          allActive={!letter && !q}
+          groupLabel={t("ski.crumb")}
+        />
         {/* Hoefliche Meldung fuer Screenreader, an der Zaehlzeile statt am leeren Fall — siehe
             BeachHubView. */}
         <p role="status" className="text-xs text-ink-dim tabular-nums">{t("ski.countCountries").replace("{countries}", String(filtered.length)).replace("{resorts}", String(totalResorts))}</p>
