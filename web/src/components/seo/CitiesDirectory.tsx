@@ -343,7 +343,15 @@ export function CitiesDirectory({ groups, popular, lang, live }: { groups: DirGr
                   <div
                     key={g.cc}
                     ref={(el) => { groupRefs.current[g.cc] = el; }}
-                    className="group/card relative scroll-mt-20 overflow-hidden rounded-3xl glass p-5"
+                    // content-visibility:auto "virtualisiert" diese Kartenwand billig: der Browser
+                    // ueberspringt Layout und Anstrich — und die Flaggen-<img> darin — fuer alles,
+                    // was ausserhalb des Sichtfeldes liegt. Gemessen am 24.09.2026 bei 390 px:
+                    // 54 Laenderkarten zu je 241 px, zusammen 13.014 px, also gut 33 Telefon-
+                    // bildschirme, von denen einer zu sehen ist. contain-intrinsic-size reserviert
+                    // die Hoehe, damit die Rollleiste ruhig bleibt und die Seitensuche funktioniert;
+                    // `auto` laesst den Browser die zuletzt gemessene Hoehe behalten. Strand-, Ski-
+                    // und Nachrichten-Hub tragen das laengst — diese Karte war die Ausnahme.
+                    className="group/card relative scroll-mt-20 overflow-hidden rounded-3xl glass p-5 [content-visibility:auto] [contain-intrinsic-size:auto_241px]"
                   >
 
                     {/* Kopf in der Form der Ortsseiten-Karten (v1.33.42): 14-px-Ueberschrift, kleine Flagge,
