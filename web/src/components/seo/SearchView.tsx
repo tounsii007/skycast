@@ -25,7 +25,8 @@ export function SearchView({ query, popular }: { query: string; popular: { name:
           placeholder={t("search.placeholder")}
           aria-label={t("search.placeholder")}
           autoComplete="off"
-          className="min-w-0 flex-1 rounded-full glass px-4 py-2.5 text-sm text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
+          // 16 px, damit ein iPhone beim Fokus nicht die Seite heranzoomt — siehe CountriesExplorer.
+          className="min-w-0 flex-1 rounded-full glass px-4 py-2.5 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
         />
         <button type="submit" className="shrink-0 rounded-full bg-brand/20 px-4 py-2.5 text-sm font-semibold text-ink transition duration-200 hover:bg-brand/30 active:scale-95">
           {t("act.search")}

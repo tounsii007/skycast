@@ -87,7 +87,8 @@ export function RegionCities({
             onChange={(e) => setQ(e.target.value)}
             placeholder={t("region.filter")}
             aria-label={t("region.filter")}
-            className="w-full min-w-0 bg-transparent text-sm text-ink outline-none placeholder:text-ink-dim"
+            // 16 px, damit ein iPhone beim Fokus nicht die Seite heranzoomt — siehe CountriesExplorer.
+            className="w-full min-w-0 bg-transparent text-base text-ink outline-none placeholder:text-ink-dim"
           />
         </div>
       </div>
