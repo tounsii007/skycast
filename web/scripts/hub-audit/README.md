@@ -76,6 +76,20 @@ Ebene wie „Nach Region erkunden". Das meldet keine Regel, und es liest sich fu
 Screenreader wie fuer einen Crawler als Liste ohne Struktur. Gemeldet wird: mehr oder weniger
 als eine `h1`, ein Sprung, oder mehr als zwoelf gleichrangige `h1`/`h2`.
 
+## Reservierte Hoehen
+
+`intrinsic.mjs` prueft die acht Listen mit `content-visibility: auto`. Daneben steht
+`contain-intrinsic-size` und sagt, wie hoch eine uebersprungene Kachel WAERE; ist die Zahl zu
+klein, steht die Rollleiste falsch und die Seite ruckt beim Hineinrollen nach.
+
+**Der Fallstrick:** eine uebersprungene Kachel ist genau so hoch, wie man sie dort reserviert
+hat. Wer im Normalzustand misst, misst seine eigene Zahl und bekommt sie bestaetigt — egal
+welche er eingetragen hat. Die Probe schaltet `content-visibility` deshalb ab.
+
+Eine Zahl gilt fuer alle Breiten (`contain-intrinsic-size` kennt keine Media-Query), gewaehlt
+wird der Median der Telefonbreiten. Auf dem Schreibtisch wird damit zu viel reserviert — die
+harmlose Richtung.
+
 Nicht geprueft: Glas ueber dem animierten Wetterhintergrund und ueber den hellen
 Temperaturkarten — der schwierigste Kontrastfall der App, mit eigenem Test
 (`src/test/contrast.test.ts`). Im Browser und
