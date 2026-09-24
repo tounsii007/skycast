@@ -14,6 +14,7 @@ import { discoveryCitiesFor, regionSpreadCities } from "@/lib/seo/discovery-link
 import { tstr as translate } from "@/lib/i18n-server";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { PLACE_GRID_COLS } from "@/lib/place-grid";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 
 // `lang` (optional): the un-prefixed app-views self-canonicalise to the English URL, so English
@@ -105,7 +106,12 @@ export async function ViewExplore({ view, lang }: { view: string; lang?: string 
         <h2 id={`explore-${view}`} className="text-sm font-semibold text-ink">
           {heading}
         </h2>
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-3 lg:grid-cols-4">
+        {/* Das geteilte Ortsnamen-Raster, nicht vier feste Spalten. Dieser Block erscheint erst ab
+        `lg` — und genau dort klappt die 224-px-Seitenleiste auf: bei 1.024 px bleiben dem
+        Inhalt 800 px, vier Spalten machen daraus 188 px je Eintrag, und Stadt und Land
+        nebeneinander wurden BEIDE gekuerzt ("لوس أنجلوس" / "الولايات المتحدة", gemessen
+        24.09.2026). Mit lg:3 / xl:4 misst derselbe Eintrag 256 px. */}
+        <ul className={`grid gap-x-4 gap-y-1.5 ${PLACE_GRID_COLS}`}>
           {cities.map((c) => (
             <li key={c.path}>
               <Link
