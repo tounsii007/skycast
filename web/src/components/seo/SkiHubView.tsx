@@ -222,7 +222,7 @@ export function SkiHubView({ lang, resorts, live }: { lang: string; resorts: Res
                   <Flag code={g.cc} className="size-4 shrink-0 rounded-[3px]" />
                   {/* Kein Deckel auf einer Ueberschrift — die Begruendung steht am Strand-Hub,
                       der dieselbe Laenderkarte fuehrt. */}
-                  <span className="hyphens-auto text-sm font-semibold leading-snug text-ink">{g.country}</span>
+                  <span suppressHydrationWarning className="hyphens-auto text-sm font-semibold leading-snug text-ink">{g.country}</span>
                 </h2>
                 <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-veil px-2 py-0.5 text-[11px] font-semibold tabular-nums text-ink-dim">
                   <Mountain className="size-3" aria-hidden="true" />
