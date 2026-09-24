@@ -324,7 +324,18 @@ export function CountriesExplorer({ countries, temps, lang, ssr }: { countries: 
                 // outside the viewport, so the initial render + load event no longer
                 // wait on ~220 offscreen cards. contain-intrinsic-size reserves each
                 // card's height so the scrollbar stays stable and find-in-page works.
-                className="group inset-surface flex flex-col items-start gap-1 rounded-2xl px-2.5 py-2 transition duration-200 [content-visibility:auto] [contain-intrinsic-size:auto_66px] hover:-translate-y-0.5 hover:bg-veil hover:shadow-[0_10px_28px_-16px_rgba(0,0,0,0.7)] hover:ring-1 hover:ring-brand/40"
+                //
+                // DIE ZAHL IST GEMESSEN, NICHT GESCHAETZT (24.09.2026, scripts/hub-audit): 249
+                // Kacheln, tatsaechliche Hoehe 48 / 72 / 75 px (min / Median / max) bei 320 px.
+                // 66 px waren zu knapp — und zu knapp ist die schaedliche Richtung: der Browser
+                // reserviert fuer jede der ~220 Kacheln ausserhalb des Sichtfeldes zu wenig, die
+                // Rollleiste steht falsch, und beim Hineinrollen ruckt die Seite nach.
+                //
+                // GEMESSEN WIRD MIT ABGESCHALTETER content-visibility. Das ist der Fallstrick:
+                // eine uebersprungene Kachel ist GENAU SO HOCH, wie man sie hier reserviert hat.
+                // Wer sie im Normalzustand misst, misst seine eigene Zahl und bekommt sie
+                // bestaetigt, egal welche er einträgt.
+                className="group inset-surface flex flex-col items-start gap-1 rounded-2xl px-2.5 py-2 transition duration-200 [content-visibility:auto] [contain-intrinsic-size:auto_72px] hover:-translate-y-0.5 hover:bg-veil hover:shadow-[0_10px_28px_-16px_rgba(0,0,0,0.7)] hover:ring-1 hover:ring-brand/40"
               >
                 {/* Stacked at EVERY width (name, then the temperatures) — the phone layout. Side by side
                     from `sm` the temperatures took ~110 px of a 237 px desktop tile and left the name

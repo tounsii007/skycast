@@ -129,7 +129,7 @@ export function MountainsHub({ lang, live }: { lang: PageLang; live?: ReactNode 
 
       {/* By continent */}
       {groups.map((g) => (
-        <section key={g.continent} className="rounded-3xl glass p-5 [content-visibility:auto] [contain-intrinsic-size:auto_480px]">
+        <section key={g.continent} className="rounded-3xl glass p-5 [content-visibility:auto] [contain-intrinsic-size:auto_244px]">
           <SectionHead title={p(`continent.${CONTINENT_KEY[g.continent] ?? "europe"}`)} />
           <PeakChipList className="mt-3 flex flex-wrap gap-2" base={path} rows={g.peaks.map((mt) => [mt.slug, mt.countryCode, localizedMountainName(mt.slug, mt.name, lang), m(mt.summitM)])} />
         </section>
