@@ -59,6 +59,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `summit.${k}`, vars);
   const n = (v: number | null | undefined, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
   const m = (v: number | null | undefined) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} m`);
+  const wd = (date: string) => new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
   const country = localizedCountry(mt.countryCode, lang, countryName(mt.countryCode));
   const displayName = localizedMountainName(mt.slug, mt.name, lang);
   const displayBlurb = mountainDescOverride(mt.slug, lang, displayName) ?? localizedMountainBlurb(mt.slug, mt.blurb, lang);
@@ -99,6 +100,24 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
     { altitudeM: mt.summitM, tempC: now.summitTempC, windKmh: now.summitWindKmh, windDir: now.windDir, kind: "summit" as const },
   ];
   const maxAlt = Math.max(1, ...bands.map((b) => b.altitudeM ?? 0));
+
+  // ── Was der Wochenausblick eigentlich zeigt ───────────────────────────────────────────
+  // Die Balkenhoehe misst den SCHNEE, die Zahl ueber dem Balken die Temperatur. Wer die Saeulen
+  // ansieht, liest also zwei verschiedene Groessen uebereinander - und die Summe, wegen der man
+  // im Winter ueberhaupt herschaut, stand nirgends.
+  const freshTotalCm = data.days.reduce((sum, d) => sum + (d.snowfallCm ?? 0), 0);
+  const snowDays = data.days.filter((d) => (d.snowfallCm ?? 0) > 0);
+  // Nur genannt, wenn sich ein Tag wirklich heraushebt: bei gleichmaessigem Schneefall ueber die
+  // ganze Woche ist "der schneereichste Tag" keine Auskunft, sondern eine Zufallsauswahl.
+  const snowiestDay = snowDays.length >= 2
+    ? (() => {
+        const top = snowDays.reduce((a, b) => ((b.snowfallCm ?? 0) > (a.snowfallCm ?? 0) ? b : a));
+        return (top.snowfallCm ?? 0) >= freshTotalCm * 0.4 ? top : null;
+      })()
+    : snowDays[0] ?? null;
+  const outlookText = data.days
+    .map((d) => `${wd(d.date)}: ${d.tMaxC == null ? "—" : `${n(d.tMaxC, 0)} °C`} / ${d.tMinC == null ? "—" : `${n(d.tMinC, 0)} °C`}${(d.snowfallCm ?? 0) > 0 ? `, ${p("snowfall")} ${n(d.snowfallCm, 1)} cm` : ""}`)
+    .join(". ");
 
   // Temperature interpolated to any altitude, from the surface (grid) reading + the pressure levels.
   // Used for the curated valley elevation and the mid-station, so the Tal→Gipfel contrast is real
@@ -380,6 +399,12 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
             <div className="text-ink-soft">
               <SummitProfile stages={stages} freezingLevelM={now.freezingLevelM} freezingLabel={p("freezingLevel")} fmtTemp={(v) => `${n(v, 0)} °C`} fmtAlt={(v) => m(v)} label={p("profileHeading")} />
             </div>
+            {/* Der Querschnitt traegt ein einziges aria-label und darin keine Zahl - die drei
+                Stufen und die Nullgradgrenze existieren nur als Zeichnung. */}
+            <p className="sr-only">
+              {stages.map((st) => `${st.label}: ${m(st.altM)}, ${st.tempC == null ? "—" : `${n(st.tempC, 0)} °C`}`).join(". ")}
+              {now.freezingLevelM != null ? `. ${p("freezingLevel")}: ${m(now.freezingLevelM)}` : ""}
+            </p>
           </section>
         );
       })()}
@@ -419,7 +444,26 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
       {/* ── Multi-day outlook (7 d tier 1 · 16 d tier 2/3) ──────────────────── */}
       {data.days.length >= 2 && (
         <section className="rounded-3xl glass p-5" aria-label={p("outlookHeading")}>
-          <h2 className="mb-4 text-sm font-semibold text-ink">{p("outlookHeading", { days: data.days.length })}</h2>
+          <h2 className="mb-1 text-sm font-semibold text-ink">{p("outlookHeading", { days: data.days.length })}</h2>
+          {/* Die Balkenhoehe misst den SCHNEE, die Zahl darueber die Temperatur - was die Saeulen
+              eigentlich zeigen, lag damit nur im Tooltip. Zwei Chips sagen es. */}
+          {freshTotalCm > 0 ? (
+            <div className="mb-4 mt-2 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint("#7fb2ff", 16), color: "#7fb2ff" }}>
+                {p("freshTotal")}
+                <span className="tnum font-medium opacity-80" dir="ltr">{n(freshTotalCm, 0)} cm</span>
+              </span>
+              {snowiestDay && (
+                <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint("#7fb2ff", 16), color: "#7fb2ff" }}>
+                  {p("snowiestDay")}
+                  <span className="font-medium capitalize opacity-80">{wd(snowiestDay.date)}</span>
+                  <span className="tnum font-medium opacity-80" dir="ltr">{n(snowiestDay.snowfallCm, 1)} cm</span>
+                </span>
+              )}
+            </div>
+          ) : (
+            <div className="mb-4" />
+          )}
           <ScrubOverlay
             ariaLabel={p("outlookHeading", { days: data.days.length })}
             cols={data.days.map((d, i) => ({
@@ -450,6 +494,8 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
               })}
             </div>
           </ScrubOverlay>
+          {/* Die Woche als Satz: Hoch, Tief und - wo welcher faellt - der Neuschnee je Tag. */}
+          <p className="sr-only">{outlookText}</p>
           <div className="mt-2 text-[10px] text-ink-dim">{p("snowfall")} · °C</div>
         </section>
       )}

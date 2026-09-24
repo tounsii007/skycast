@@ -276,6 +276,9 @@ const EN: Record<string, string> = {
   // Outlook
   "summit.outlookHeading": "{days}-day outlook",
   "summit.snowfall": "Snowfall",
+  // The two reads a week of snow bars is consulted for, neither of which was on the page.
+  "summit.freshTotal": "Fresh snow",
+  "summit.snowiestDay": "Most snow",
   // Astronomy
   "summit.astroHeading": "Sun & moon",
   "summit.sunrise": "Sunrise",
@@ -1552,6 +1555,8 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "summit.altitudeNote": "Temperatur und Wind vom Talboden bis zum Gipfel, interpoliert auf die echte Höhe jedes Niveaus aus den geopotentiellen Höhen des Modells – die Gipfelzeile ist also der Gipfel selbst, nicht die grobe Modellzelle darunter.",
     "summit.outlookHeading": "{days}-Tage-Ausblick",
     "summit.snowfall": "Schneefall",
+    "summit.freshTotal": "Neuschnee",
+    "summit.snowiestDay": "Schneereichster Tag",
     "summit.astroHeading": "Sonne & Mond",
     "summit.sunrise": "Sonnenaufgang",
     "summit.sunset": "Sonnenuntergang",
