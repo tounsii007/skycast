@@ -16,6 +16,7 @@ import {
   rainCategory,
   type ConvectiveTier,
   type HazardKey,
+  severeWindow,
   type Severe,
 } from "@/lib/severe";
 import { compass, fmtNum, fmtSpeed, speedUnit } from "@/lib/units";
@@ -222,17 +223,12 @@ function ConvectiveOutlook({ sv, t, tag, units }: { sv: Severe; t: T; tag: strin
             )}
             {/* Drei Groessen, die der Brief seit jeher mitbringt und die nirgends standen -
                 dabei sind es genau die Zutaten, nach denen man eine Gewitterlage beurteilt:
-                * Blitzpotenzial JETZT (null heisst "dieses Modell liefert es hier nicht" und
-                  wird weggelassen - eine 0 waere eine Aussage, die niemand gemacht hat).
+                (lightningNow bleibt bewusst draussen: der Rohwert des Blitzpotenzials ist
+                eine Modellgroesse in J/kg, die niemand einordnen kann - "Blitze 1 J/kg" sagt
+                weniger als nichts. Die Gefahren-Matrix zeigt ihn normiert als Punktwert.)
                 * Boenspitze der naechsten 48 h - die Zahl hinter der Windgefahr.
                 * Nullgradgrenze: je tiefer sie liegt, desto eher ueberlebt Hagel den Weg nach
                   unten. Ueber 4 km schmilzt er meist weg, darunter wird es ernst. */}
-            {sv.lightningNow != null && sv.lightningNow > 0 && (
-              <motion.span className={cn(PILL, "font-medium text-ink-soft")} style={{ background: tint(ACCENTS.mod, 10), boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.mod, 22)}` }} variants={CHIP_VARIANT}>
-                <Zap className="size-3.5" style={{ color: ACCENTS.mod }} aria-hidden="true" />
-                {t("sev.haz.lightning")} <span className="font-semibold text-ink">{n0(sv.lightningNow, tag)}</span> J/kg
-              </motion.span>
-            )}
             {sv.gustMaxKmh > 0 && (
               <motion.span className={cn(PILL, "font-medium text-ink-soft")} style={{ background: tint(gustColor(sv.gustMaxKmh), 10), boxShadow: `inset 0 0 0 1px ${tint(gustColor(sv.gustMaxKmh), 22)}` }} variants={CHIP_VARIANT}>
                 <Wind className="size-3.5" style={{ color: gustColor(sv.gustMaxKmh) }} aria-hidden="true" />
@@ -271,6 +267,12 @@ function ConvectiveOutlook({ sv, t, tag, units }: { sv: Severe; t: T; tag: strin
             }}
             ariaLabel="CAPE · 12 h"
           />
+          <p className="sr-only">
+            {(() => {
+              const pk = sv.capeSeries.reduce((b, v, i, a) => (v > a[b] ? i : b), 0);
+              return `CAPE: ${t("chart.peak")} ${n0(sv.capeSeries[pk], tag)} J/kg ${sv.capeTimes[pk]?.slice(11, 16) ?? ""}`;
+            })()}
+          </p>
         </div>
       )}
     </GlassCard>
@@ -583,6 +585,9 @@ function SeverityTimeline({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
   const peakColor = sevColor(peak);
   const peakDay = dtf(tag, { weekday: "short" }).format(new Date(hours[peakIdx].time));
   const leading = hours[peakIdx].leading;
+  // Die Spitze allein beantwortet nicht, ob man um 15 Uhr noch losfahren kann. Das Fenster tut es.
+  const win = severeWindow(hours, 2);
+  const dayOf = (i: number) => dtf(tag, { weekday: "short" }).format(new Date(hours[i].time));
   return (
     <GlassCard edge="breathe">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -619,6 +624,26 @@ function SeverityTimeline({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
           transition={{ duration: 0.4, delay: reduce ? 0 : 0.3, ease: [0.2, 0.8, 0.2, 1] }}
         />
       </div>
+      {win && (
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
+          <span className={PILL} style={{ color: sevColor(win.peak), background: tint(sevColor(win.peak), 12), boxShadow: `inset 0 0 0 1px ${tint(sevColor(win.peak), 28)}` }}>
+            {lvl[2]}
+            {" · "}
+            {win.from === win.to
+              ? `${dayOf(win.from)} ${labels[win.from]}`
+              : wideRange(`${dayOf(win.from)} ${labels[win.from]}`, `${dayOf(win.to)} ${labels[win.to]}`, tag)}
+          </span>
+        </div>
+      )}
+      {/* Die Leiste ist eine Farbfolge mit einem aria-label. Als Satz: wann es losgeht, wann
+          es am schlimmsten ist und was es treibt. Achtundvierzig Stunden einzeln vorzulesen
+          hilft niemandem. */}
+      <p className="sr-only">
+        {`${t("sev.timeline")}: ${lvl[hazardTier(peak)]} ${peakDay} ${labels[peakIdx]}${leading ? `, ${t(`sev.haz.${leading}`)}` : ""}.`}
+        {win
+          ? ` ${lvl[2]} ${win.from === win.to ? `${dayOf(win.from)} ${labels[win.from]}` : wideRange(`${dayOf(win.from)} ${labels[win.from]}`, `${dayOf(win.to)} ${labels[win.to]}`, tag)}.`
+          : ""}
+      </p>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-ink-soft">
         {[0, 15, 40, 70].map((s, k) => (
           <span key={s} className="inline-flex items-center gap-1.5">
