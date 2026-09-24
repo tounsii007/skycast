@@ -197,6 +197,16 @@ const AD_LABELS: Record<string, string> = {
   ro: "Publicitate",
   hu: "Hirdetés",
   bg: "Реклама",
+  // The eight that were missing until 2026-09-24 — same silent-English gap the adblock
+  // notice had; the label sits above every ad unit, so it was the most visible one.
+  sk: "Reklama",
+  hr: "Oglas",
+  sl: "Oglas",
+  lt: "Reklama",
+  lv: "Reklāma",
+  et: "Reklaam",
+  ca: "Publicitat",
+  is: "Auglýsing",
 };
 
 /** Localized ad label for the given locale code (base language, fallback EN). */

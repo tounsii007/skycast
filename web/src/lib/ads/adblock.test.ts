@@ -2,6 +2,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { adblockNoticeSnoozed, snoozeAdblockNotice, adblockStrings, detectAdBlock } from "./adblock";
 import { LOCALES } from "../i18n";
+import { adLabel } from "./adConfig";
 
 const KEY = "weathervio.adblock-notice";
 const DAY = 24 * 60 * 60 * 1000;
@@ -114,5 +115,14 @@ describe("detectAdBlock — memoized, SSR-safe", () => {
     const b = detectAdBlock();
     expect(a).toBe(b);
     expect(a).toBeInstanceOf(Promise);
+  });
+});
+
+describe("adLabel — the word above every ad unit", () => {
+  it("is translated for EVERY language the app offers", () => {
+    const missing = LOCALES.map((l) => l.code)
+      .filter((c) => c !== "en" && c !== "en-US")
+      .filter((c) => adLabel(c) === adLabel("en"));
+    expect(missing, `locales showing the English label: ${missing.join(", ")}`).toEqual([]);
   });
 });
