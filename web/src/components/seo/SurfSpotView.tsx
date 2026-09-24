@@ -10,6 +10,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { nearestNamedPlace } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
+import { surfQuality } from "@/lib/surf-server";
 import { getSurfCached } from "@/lib/seo/surf-cached";
 import { getSurfWindCached } from "@/lib/seo/surf-wind-cached";
 import { getSurfTideCached } from "@/lib/seo/surf-tide-cached";
@@ -49,6 +50,16 @@ import { wideRange } from "@/lib/i18n-punctuation";
 
 const SEA = ACCENTS.teal;
 const SWELL = ACCENTS.info;
+
+// Die fuenf Guetestufen als Farbrampe - dieselbe Rampe wie auf der Schwester-Ansicht
+// (SurfWeather), damit ein Spot und die Stadt daneben nicht verschieden aussehen.
+const TIER_COLOR: Record<string, string> = {
+  flat: ACCENTS.info,
+  poor: ACCENTS.info,
+  fair: ACCENTS.mod,
+  good: ACCENTS.good,
+  epic: ACCENTS.teal,
+};
 
 // Shore band → tint colour, i18n label suffix and note family (green offshore → red onshore).
 const SHORE_META: Record<WindShore, { color: string; band: string; note: "offshore" | "cross" | "onshore" }> = {
@@ -190,19 +201,41 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
     faqLd(faqs),
   ]);
 
-  // 5-day wave outlook scrub columns (same shape as SurfWeather).
+  // ── Der 5-Tage-Ausblick, jetzt nach GUETE eingestuft ──────────────────────────────────
+  // Die Balken waren binaer gefaerbt: lange Periode oder nicht. Diese Seite rechnet oben aber
+  // schon surfQuality() fuer ihre Kopfzeile - und der Ausblick darunter ignorierte sie und
+  // erfand eine zweite, groebere Regel. Jetzt liest er dieselbe: Hoehe UND Periode zusammen,
+  // in fuenf Stufen, wie die Schwester-Ansicht es fuer ihre Stundenreihe tut.
   const days = data.days.filter((d) => d.waveMaxM != null);
   const maxWave = Math.max(0.5, ...days.map((d) => d.waveMaxM ?? 0));
+  const wd = (date: string) => new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
+  const dayTier = (d: { waveMaxM: number | null; wavePeriodMaxS: number | null }) => surfQuality(d.waveMaxM, d.wavePeriodMaxS)?.tier ?? "flat";
+  const dayColor = (d: { waveMaxM: number | null; wavePeriodMaxS: number | null }) => TIER_COLOR[dayTier(d)];
   const outlookCols: ScrubCol[] = days.map((d, i) => ({
     xPct: ((i + 0.5) / days.length) * 100,
-    accent: SEA,
+    accent: dayColor(d),
     content: {
-      label: new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
-      value: mtr(d.waveMaxM),
+      label: wd(d.date),
+      // Die Stufe steht in der Unterzeile: die Balkenfarbe bekommt damit ihr Wort.
+      value: `${mtr(d.waveMaxM)} · ${s(`quality.${dayTier(d)}`)}`,
       sub: `${s("period")}: ${sec(d.wavePeriodMaxS)}${d.waveDirDeg != null ? ` · ${dir(d.waveDirDeg)}` : ""}`,
-      accent: SEA,
+      accent: dayColor(d),
     },
   }));
+  // Der beste Tag des Fensters nach GUETE - bei Gleichstand der mit der laengeren Periode, denn
+  // sauberer Grundseegang ist bei gleicher Stufe die bessere Session. Stumm, wenn es der erste
+  // Tag ist: den beschreibt die Kachel oben schon.
+  const TIER_RANK = ["flat", "poor", "fair", "good", "epic"];
+  const bestIdx = days.reduce((best, d, i) => {
+    const rank = (x: typeof d) => TIER_RANK.indexOf(dayTier(x));
+    const better = rank(d) > rank(days[best]) || (rank(d) === rank(days[best]) && (d.wavePeriodMaxS ?? 0) > (days[best].wavePeriodMaxS ?? 0));
+    return better ? i : best;
+  }, 0);
+  const bestDay = days.length >= 2 && bestIdx > 0 ? days[bestIdx] : null;
+  // Der Ausblick als Satz: je Tag Hoehe, Periode, Richtung und Stufe.
+  const outlookText = days
+    .map((d) => `${wd(d.date)}: ${mtr(d.waveMaxM)}, ${s("period")} ${sec(d.wavePeriodMaxS)}${d.waveDirDeg != null ? `, ${dir(d.waveDirDeg)}` : ""} — ${s(`quality.${dayTier(d)}`)}`)
+    .join(". ");
 
   return (
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
@@ -428,12 +461,20 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
       {days.length >= 2 && (
         <section className="rounded-3xl glass p-5" aria-label={s("outlookHeading")}>
           <h2 className="mb-1 text-sm font-semibold text-ink">{s("outlookHeading")}</h2>
-          <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{s("outlookNote")}</p>
+          <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{s("outlookNote")}</p>
+          {bestDay && (
+            <div className="mb-4 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(dayColor(bestDay), 14), color: dayColor(bestDay) }}>
+                {s("bestDay")}
+                <span className="font-medium capitalize opacity-80">{wd(bestDay.date)}</span>
+                <span className="tnum font-medium opacity-80">{mtr(bestDay.waveMaxM)}</span>
+              </span>
+            </div>
+          )}
           <ScrubOverlay ariaLabel={s("outlookHeading")} cols={outlookCols}>
             <div className="flex items-end justify-between gap-2" dir="ltr">
               {days.map((d) => {
                 const wave = d.waveMaxM ?? 0;
-                const longPeriod = (d.wavePeriodMaxS ?? 0) >= 11;
                 return (
                   <div key={d.date} className="flex flex-1 flex-col items-center gap-1.5">
                     <span className="tnum text-[11px] font-semibold text-ink">{mtr(d.waveMaxM)}</span>
@@ -442,7 +483,9 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
                         className="w-full max-w-[2.5rem] rounded-t-md"
                         style={{
                           height: `${Math.max(6, (wave / maxWave) * 100)}%`,
-                          background: `linear-gradient(to top, ${longPeriod ? SWELL : SEA}, ${tint(longPeriod ? SWELL : SEA, 45)})`,
+                          // Die Farbe ist jetzt die GUETESTUFE des Tages, nicht mehr nur
+                          // "lange Periode ja/nein".
+                          background: `linear-gradient(to top, ${dayColor(d)}, ${tint(dayColor(d), 45)})`,
                         }}
                       />
                     </div>
@@ -453,6 +496,8 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
               })}
             </div>
           </ScrubOverlay>
+          {/* Die Reihe als Satz: Hoehe, Periode, Richtung und Stufe je Tag. */}
+          <p className="sr-only">{outlookText}</p>
           <div className="mt-2 text-[10px] text-ink-dim">{s("waveHeight")} · {s("period")}</div>
         </section>
       )}

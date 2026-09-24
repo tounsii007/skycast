@@ -115,6 +115,56 @@ describe("SurfSpotView", () => {
     expect(html).toContain("What is the surf like at Uluwatu today?");
   });
 
+  // ── The 5-day outlook, graded ──────────────────────────────────────────────────────────
+  // Until v1.34.61 the outlook bars were coloured binarily — long period or not — while the very
+  // same page already ran surfQuality() for its headline. Two readings of one set of numbers, and
+  // the coarser one was on the chart. The row was also completely mute.
+  it("speaks the outlook with height, period, direction and grade per day", async () => {
+    getSurfCached.mockResolvedValue(surfData(true));
+    const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
+    const spoken = [...html.matchAll(/class="sr-only">([^<]*)</g)].map((m) => m[1]);
+    const outlook = spoken.find((t) => t.includes("Period")) ?? "";
+    expect(outlook).toContain("m");
+    expect(outlook).toContain("s");
+    // Five days, each carrying the grade word that its bar colour stands for.
+    expect(outlook).toMatch(/Good|Epic|Fair|Poor|Flat/);
+    expect((outlook.match(/Period/g) ?? []).length).toBe(5);
+  });
+
+  it("grades the outlook with surfQuality, the same rule as the headline", async () => {
+    // A window that spans grades: a flat short-period day, a middling one, and a clean long-period
+    // swell. Every one of these days is a DIFFERENT colour now; the old binary rule (period ≥ 11 s)
+    // would have painted days 2 and 3 identically and called day 1 the same as day 2.
+    const mixed = surfData(true);
+    mixed.days = [
+      { date: "2026-07-25", waveMaxM: 0.2, wavePeriodMaxS: 5, waveDirDeg: 225 },
+      { date: "2026-07-26", waveMaxM: 0.9, wavePeriodMaxS: 7, waveDirDeg: 225 },
+      { date: "2026-07-27", waveMaxM: 1.6, wavePeriodMaxS: 12, waveDirDeg: 225 },
+      { date: "2026-07-28", waveMaxM: 2.0, wavePeriodMaxS: 16, waveDirDeg: 225 },
+    ];
+    getSurfCached.mockResolvedValue(mixed);
+    const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
+    const outlook = ([...html.matchAll(/class="sr-only">([^<]*)</g)].map((m) => m[1]).find((t) => t.includes("Period"))) ?? "";
+    expect(outlook).toContain("Flat");
+    expect(outlook).toContain("Epic");
+    // …and the bars are not one flat colour either.
+    expect(html).toContain("var(--color-teal)");
+    expect(html).toContain("var(--color-info)");
+  });
+
+  it("names the best day of the window, and stays silent when it is today", async () => {
+    getSurfCached.mockResolvedValue(surfData(true));
+    const rising = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
+    expect(rising).toContain("Best day"); // the fixture peaks on the LAST day
+
+    // A window whose best day is the first: the hero above already describes it, so a chip
+    // repeating it would be duplication rather than news.
+    const falling = surfData(true);
+    falling.days = falling.days.map((d, i) => ({ ...d, waveMaxM: 2.3 - i * 0.2, wavePeriodMaxS: 16 - i }));
+    getSurfCached.mockResolvedValue(falling);
+    expect(renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }))).not.toContain("Best day");
+  });
+
   it("omits the best-season module for a break with no curated season (Muizenberg)", async () => {
     getSurfCached.mockResolvedValue(surfData(true));
     const html = renderToStaticMarkup(await SurfSpotView({ slug: "muizenberg", lang: "en" }));
