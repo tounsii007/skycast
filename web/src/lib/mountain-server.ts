@@ -105,6 +105,8 @@ export interface MountainData {
   freezingLevelM: number | null;
   snowLineM: number | null;
   hours: MountainHour[];
+  /** Index der AKTUELLEN Stunde in `hours` — wie bei HeatStress, WindEnergy, Soaring und Surf. */
+  nowIndex: number;
   days: MountainDay[];
 }
 
@@ -242,6 +244,7 @@ export async function getMountainDirect(lat: number, lon: number, revalidate = 1
     freezingLevelM,
     snowLineM,
     hours,
+    nowIndex: iNow,
     days,
   };
 }

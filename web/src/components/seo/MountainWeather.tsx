@@ -27,6 +27,9 @@ import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
+import { numRange } from "@/lib/i18n-punctuation";
+import { Mountain } from "lucide-react";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { mountainSiteParagraph } from "@/lib/seo/mountain-site-facts";
@@ -159,6 +162,39 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
   // (Die frueheren Scrub-Spalten fuer ein Temperatur-Hoehen-Diagramm sind weg: das Diagramm
   // gibt es auf dieser Seite nicht mehr, die Spalten wurden trotzdem bei jedem Render gebaut.)
 
+  // ── Die Nullgradgrenze im Tagesverlauf ──────────────────────────────────────────────────
+  // Sie ist die Kernzahl dieser Seite und stand nur als Momentwert da. hours[].freezingLevelM
+  // liegt seit jeher vor — benutzt hat es bisher allein der Fliesstext-Baustein. Fuer eine
+  // Tourenplanung entscheidet aber, ob die Null ueber Tag steigt oder auf die eigene Hoehe
+  // faellt: dieselbe Zahl, eine andere Frage.
+  const fzWin = data.hours.slice(data.nowIndex, data.nowIndex + 24).filter((h) => h.freezingLevelM != null);
+  const hm = (iso: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+  // Die Achse laeuft NICHT ab 0: eine Null um 4000 m staucht den Tagesgang zu einer geraden
+  // Wand — 3590 bis 4030 m sind dann vier Prozent Unterschied. Der Boden liegt stattdessen
+  // knapp unter dem tieferen von beidem: Tagestief und eigener Hoehe. Damit bleibt die
+  // Hoehenmarke im Bild UND der Gang sichtbar.
+  const fzValues = fzWin.map((h) => h.freezingLevelM as number);
+  const fzMax = Math.max(1, ...fzValues, data.elevationM ?? 0);
+  const fzFloor = Math.max(0, Math.min(...fzValues, data.elevationM ?? Number.POSITIVE_INFINITY) - 300);
+  const fzSpan = Math.max(1, fzMax - fzFloor);
+  const fzPct = (v: number) => Math.max(4, Math.round(((v - fzFloor) / fzSpan) * 100));
+  const fzBars: HourBar[] = fzWin.map((h) => {
+    const v = h.freezingLevelM as number;
+    // Unter der eigenen Hoehe heisst: es friert HIER. Das ist die Farbe, die zaehlt.
+    const below = data.elevationM != null && v <= data.elevationM;
+    return {
+      t: h.time,
+      pct: fzPct(v),
+      color: below ? FROST : ACCENTS.info,
+      label: `${hm(h.time)} · ${m(v)}${h.snowfallCm != null && h.snowfallCm > 0 ? ` · ${p("snowfall")} ${n(h.snowfallCm, 1)} cm` : ""}`,
+    };
+  });
+  const fzMin = fzWin.length ? Math.min(...fzWin.map((h) => h.freezingLevelM as number)) : null;
+  const fzPeak = fzWin.length ? Math.max(...fzWin.map((h) => h.freezingLevelM as number)) : null;
+  const fzText = fzWin.length
+    ? fzWin.map((h) => `${hm(h.time)}: ${m(h.freezingLevelM)}`).filter((_, i) => i % 3 === 0).join(". ")
+    : "";
+
   // Evergreen, per-place context (place-sun-geometry.ts) — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("mountain", lang as never, city);
 
@@ -265,6 +301,36 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
           })}
         </ul>
       </section>
+
+      {/* ── Die Nullgradgrenze der naechsten 24 Stunden ────────────────────── */}
+      {fzBars.length >= 4 && (
+        <section className="rounded-3xl glass p-5" aria-label={p("freezingLevel")}>
+          <h2 className="mb-1 text-sm font-semibold text-ink">{p("freezingLevel")}</h2>
+          <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{p("freezingLevelNote")}</p>
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            {fzMin != null && fzPeak != null && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1 text-xs text-ink-soft">
+                <span className="tnum">{numRange(m(fzMin), m(fzPeak), lang)}</span>
+              </span>
+            )}
+            {data.elevationM != null && (
+              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(FROST, 14), color: FROST }}>
+                <Mountain className="size-3.5 shrink-0" aria-hidden="true" />
+                {p("baseElevation")}<span className="tnum font-medium opacity-80">{m(data.elevationM)}</span>
+              </span>
+            )}
+          </div>
+          {/* Die Marke ist die EIGENE Hoehe: wo der Balken sie unterschreitet, friert es hier. */}
+          <HourlyBarStrip
+            heading={p("freezingLevel")}
+            bars={fzBars}
+            markFirst
+            refs={data.elevationM != null ? [{ pct: fzPct(data.elevationM), label: m(data.elevationM), color: FROST }] : []}
+          />
+          <p className="mt-1 text-[10px] text-ink-dim tnum">{numRange(m(Math.round(fzFloor)), m(Math.round(fzMax)), lang)}</p>
+          <p className="sr-only">{fzText}</p>
+        </section>
+      )}
 
       <AdInArticle />
 
