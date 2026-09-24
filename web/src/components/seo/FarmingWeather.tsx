@@ -195,6 +195,10 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
   // Froststunden im Fenster: data.frost zaehlt NAECHTE, die Stundenreihe kennt die Uhrzeit.
   // Fuer eine Spaetfrostentscheidung ist genau die der Unterschied — "eine Frostnacht" heisst
   // einmal 23:00 bis 07:00 und einmal 05:00 bis 06:00.
+  // Heutige Bilanz aus den beiden Zahlen, die ohnehin nebeneinander stehen.
+  const todayBalance = data.precipToday != null && data.et0Today != null
+    ? Math.round((data.precipToday - data.et0Today) * 10) / 10
+    : null;
   const sprayColorNow = data.sprayWindow ? SPRAY_COLOR[data.sprayWindow] : null;
   const frostHours = sprayWin.filter((h) => (h.tempC ?? 99) <= 0);
   const frostSpan = frostHours.length
@@ -277,10 +281,18 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(data.et0Today, 1)} <span className="text-xs font-normal text-ink-dim">mm</span></div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={p("rainToday")} tip={{ label: p("rainToday"), value: mm(data.precipToday), sub: p("rainNote"), accent: WATER }}>
+          <HoverTip className="block" ariaLabel={p("rainToday")} tip={{ label: p("rainToday"), value: mm(data.precipToday), sub: todayBalance != null ? `${todayBalance > 0 ? "+" : ""}${mm(todayBalance)}` : p("rainNote"), accent: WATER }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("rainToday")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(data.precipToday, 1)} <span className="text-xs font-normal text-ink-dim">mm</span></div>
+              {/* Heute unterm Strich: Regen minus Verdunstung. Beide Zahlen stehen in der Zeile
+                  nebeneinander, geteilt hat sie bisher niemand — dabei ist das die Frage der
+                  Seite, und die Wochensumme daneben beantwortet sie erst fuer sieben Tage. */}
+              {todayBalance != null && (
+                <div className="mt-0.5 text-[11px] font-medium" style={{ color: todayBalance > 0 ? WATER : ACCENTS.warn }}>
+                  {todayBalance > 0 ? "+" : ""}{mm(todayBalance)}
+                </div>
+              )}
             </div>
           </HoverTip>
         </div>
@@ -473,6 +485,12 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
               })}
             </div>
           </ScrubOverlay>
+          {/* Die Saeulen als Satz: eine Farbreihe ist fuer einen Screenreader keine Auskunft. */}
+          <p className="sr-only">
+            {et0Days
+              .map((dgc) => `${dayColumnLabel(dgc.date, bcp)}: ${p("rainShort")} ${mm(dgc.precipSum)}, ${p("et0Short")} ${mm(dgc.et0)}`)
+              .join(". ")}
+          </p>
           <div className="mt-2 flex items-center gap-4 text-[10px] text-ink-dim">
             <span className="inline-flex items-center gap-1.5"><span className="inline-block h-2 w-2 rounded-full" style={{ background: WATER }} />{p("rainShort")}</span>
             <span className="inline-flex items-center gap-1.5"><span className="inline-block h-2 w-2 rounded-full" style={{ background: ACCENTS.hot }} />{p("et0Short")}</span>
