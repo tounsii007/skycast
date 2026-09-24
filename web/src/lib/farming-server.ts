@@ -50,6 +50,30 @@ export interface SoilMoistureLayer {
   value: number | null;
 }
 
+/**
+ * Eine Stunde der agronomischen Reihe.
+ *
+ * Die Stundenfelder wurden seit jeher GEHOLT (13 Reihen ueber sieben Tage) und dann
+ * weggeworfen: der Server las aus ihnen nur die eine Zeile der aktuellen Stunde und gab
+ * Tagessummen heraus. Damit fehlte der Seite genau die Aufloesung, an der Feldarbeit haengt —
+ * wann der Wind abflaut, wann der Regen kommt, wann es nachts unter null geht.
+ */
+export interface FarmingHour {
+  time: string;
+  tempC: number | null;
+  humidity: number | null;
+  windKmh: number | null;
+  /** Niederschlag dieser Stunde, mm. */
+  precipMm: number | null;
+  /** Referenzverdunstung dieser Stunde, mm. */
+  et0: number | null;
+  /** Bodentemperatur in 6 cm — die Tiefe, auf die Saatempfehlungen sich beziehen. */
+  soilTemp6C: number | null;
+  /** Bodenfeuchte 3–9 cm (m³/m³) — die Wurzelzone der Keimlinge. */
+  soilMoisture39: number | null;
+  isDay: boolean;
+}
+
 /** A single day of the 7-day agronomic outlook. */
 export interface FarmingDay {
   date: string;
@@ -88,6 +112,10 @@ export interface FarmingData {
   et0Today: number | null;
   precipToday: number | null;
   days: FarmingDay[];
+  /** Die Stundenreihe der naechsten sieben Tage (siehe FarmingHour). */
+  hours: FarmingHour[];
+  /** Index der AKTUELLEN Stunde in `hours`. */
+  nowIndex: number;
   /** 7-day water balance: Σ precipitation − Σ ET0 (mm). Negative = drying, positive = wetting. */
   waterBalanceMm: number | null;
   /** Sum of ET0 and precipitation over the outlook, for the balance readout. */
@@ -177,6 +205,25 @@ export async function getFarmingDirect(lat: number, lon: number, revalidate = 18
     { topCm: 27, bottomCm: 81, value: d3(sm2781[iNow]) },
   ];
 
+  // Die Stundenreihe, jetzt als Datensatz statt als Wegwerfware.
+  const hTemp = arr(h, "temperature_2m");
+  const hRh = arr(h, "relative_humidity_2m");
+  const hWind = arr(h, "wind_speed_10m");
+  const hPrec = arr(h, "precipitation");
+  const hEt0 = arr(h, "et0_fao_evapotranspiration");
+  const hIsDay = arr(h, "is_day");
+  const hours: FarmingHour[] = times.map((time, i) => ({
+    time,
+    tempC: d1(hTemp[i]),
+    humidity: round(hRh[i]),
+    windKmh: round(hWind[i]),
+    precipMm: d1(hPrec[i]),
+    et0: d1(hEt0[i]),
+    soilTemp6C: d1(st6[i]),
+    soilMoisture39: d3(sm39[i]),
+    isDay: hIsDay[i] === 1,
+  }));
+
   const dTimes = Array.isArray(dl.time) ? (dl.time as string[]) : [];
   const dEt0 = arr(dl, "et0_fao_evapotranspiration");
   const dPrec = arr(dl, "precipitation_sum");
@@ -257,6 +304,8 @@ export async function getFarmingDirect(lat: number, lon: number, revalidate = 18
     et0Today,
     precipToday,
     days,
+    hours,
+    nowIndex: iNow,
     waterBalanceMm,
     et0SumMm,
     precipSumMm,

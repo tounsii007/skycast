@@ -14,7 +14,7 @@ import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getFarmingCached } from "@/lib/seo/farming-cached";
 import { hasFarmingData } from "@/lib/seo/data-quality";
-import { fmtNum } from "@/lib/units";
+import { fmtNum, speedUnit } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { numRange } from "@/lib/i18n-punctuation";
 import { HoverTip } from "@/components/ui/chart-tooltip";
@@ -28,6 +28,11 @@ import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { aqiUi } from "@/lib/seo/seo-page-labels";
+import { sprayVerdict, nextSprayWindow } from "@/lib/seo/spray-window";
+import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
+import { formatHours } from "@/lib/seo/tz-offset";
+import { Clock3 } from "lucide-react";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { farmingSiteParagraph } from "@/lib/seo/farming-site-facts";
@@ -37,6 +42,9 @@ import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 
 // Soil-temperature accent (warm earth) and soil-moisture accent (water blue).
+// Die drei Urteile des Spritzfensters als Farben — dieselbe Rampe wie ueberall.
+const SPRAY_COLOR: Record<string, string> = { good: ACCENTS.good, marginal: ACCENTS.warn, poor: ACCENTS.bad };
+
 const SOIL = "#c08a5a";
 const WATER = "#4aa3e0";
 
@@ -153,6 +161,40 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
   // Moisture is normalised against ~0.45 m³/m³ saturation for the bar fill.
   const MOIST_FULL = 0.45;
 
+  // ── Spritzfenster je Stunde ─────────────────────────────────────────────────────────────
+  // Die Seite trug EIN Pauschalurteil, gerechnet aus dem Wind der aktuellen Stunde und dem
+  // Regen des ganzen Tages. Fuer "wann fahre ich raus" ist das die falsche Aufloesung: ein Tag
+  // mit 6 mm Regen am Abend hat vormittags oft vier ruhige Stunden. Die Stundenreihe liegt
+  // seit v1.34.25 vor (siehe farming-server).
+  const sprayWin = data.hours.slice(data.nowIndex, data.nowIndex + 24);
+  const hm = (iso: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+  const maxSprayWind = Math.max(20, ...sprayWin.map((h) => h.windKmh ?? 0));
+  const sprayBars: HourBar[] = sprayWin.map((h) => {
+    const v = sprayVerdict(h);
+    return {
+      t: h.time,
+      pct: Math.max(4, Math.round(((h.windKmh ?? 0) / maxSprayWind) * 100)),
+      color: v ? SPRAY_COLOR[v] : ACCENTS.info,
+      label: `${hm(h.time)} · ${n(h.windKmh)} ${speedUnit("metric", lang)}${(h.precipMm ?? 0) > 0 ? ` · ${mm(h.precipMm)}` : ""}${v ? ` · ${p(`spray.${v}`)}` : ""}`,
+    };
+  });
+  // "Wind" gibt es als Wort schon — in der Hitzestress-Tabelle, in allen 34 Sprachen. Die
+  // Ueberschrift der Reihe beschreibt, was die Balken zeigen; sprayLead ist eine Satzvorlage
+  // mit {window} und gehoert nicht als Titel darueber.
+  const windLabel = ps(lang, "heatstress.wind");
+  const nextWin = nextSprayWindow(sprayWin);
+  const sprayGoodHours = sprayWin.filter((h) => sprayVerdict(h) === "good").length;
+  const spraySpansText = (() => {
+    const spans: Array<{ k: string; from: string; to: string }> = [];
+    for (const h of sprayWin) {
+      const k = sprayVerdict(h) ?? "poor";
+      const last = spans[spans.length - 1];
+      if (last && last.k === k) last.to = h.time;
+      else spans.push({ k, from: h.time, to: h.time });
+    }
+    return spans.map((sp) => `${p(`spray.${sp.k}`)}: ${numRange(hm(sp.from), hm(sp.to), lang)}`).join(". ");
+  })();
+
   const et0Days = data.days.filter((d) => d.et0 != null || d.precipSum != null);
   const maxFlow = Math.max(1, ...et0Days.map((d) => Math.max(d.et0 ?? 0, d.precipSum ?? 0)));
 
@@ -224,6 +266,39 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
           <p className="mt-1.5 text-[12px] font-medium text-ink-soft">{p("frostLead", { nights: data.frost.nights, min: `${n(data.frost.minTMinC, 1)} °C` })}</p>
         )}
       </section>
+
+      {/* ── Spritzfenster der naechsten 24 Stunden ─────────────────────────── */}
+      {sprayBars.length >= 4 && (
+        <section className="rounded-3xl glass p-5" aria-label={aqiUi(lang, "next24h")}>
+          <h2 className="mb-3 text-sm font-semibold text-ink">{aqiUi(lang, "next24h")}</h2>
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            {nextWin && (
+              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(SPRAY_COLOR.good, 14), color: SPRAY_COLOR.good }}>
+                <Clock3 className="size-3.5 shrink-0" aria-hidden="true" />
+                {p("spray.good")}
+                <span className="tnum font-medium opacity-80">{numRange(hm(nextWin.from), hm(nextWin.to), lang)}</span>
+              </span>
+            )}
+            {sprayGoodHours > 0 && sprayGoodHours < sprayWin.length && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1 text-xs text-ink-soft">
+                <span className="tnum">{formatHours(sprayGoodHours, bcp)}</span>
+              </span>
+            )}
+          </div>
+          {/* Die Balken zeigen den WIND, die Farbe das Urteil — und die beiden Marken sind die
+              Grenzen, um die es geht: ab 15 km/h wird es eng, ab 20 ist Schluss. */}
+          <HourlyBarStrip
+            heading={windLabel}
+            bars={sprayBars}
+            markFirst
+            refs={[
+              { pct: (15 / maxSprayWind) * 100, label: "15", color: SPRAY_COLOR.marginal },
+              { pct: (20 / maxSprayWind) * 100, label: "20", color: SPRAY_COLOR.poor },
+            ]}
+          />
+          <p className="sr-only">{spraySpansText}</p>
+        </section>
+      )}
 
       {/* ── Soil profile (the farming hero): temperature & moisture by depth ── */}
       <section className="rounded-3xl glass p-5" aria-label={p("profileHeading")}>
