@@ -204,6 +204,11 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
   const frostSpan = frostHours.length
     ? { from: frostHours[0].time, to: frostHours[frostHours.length - 1].time, min: Math.min(...frostHours.map((h) => h.tempC as number)) }
     : null;
+  // Regenstunden als Punkte auf derselben Achse: der Balken zeigt den Wind, aber es ist der
+  // Regen, der das Fenster schliesst — und die beiden fallen selten zusammen.
+  const rainMarks = sprayWin
+    .map((h, i) => ((h.precipMm ?? 0) >= 0.2 ? { index: i, color: WATER, label: `${hm(h.time)} · ${mm(h.precipMm)}` } : null))
+    .filter((x): x is { index: number; color: string; label: string } => x != null);
   const nextWin = nextSprayWindow(sprayWin);
   const sprayGoodHours = sprayWin.filter((h) => sprayVerdict(h) === "good").length;
   const spraySpansText = (() => {
@@ -350,6 +355,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
               { pct: (15 / maxSprayWind) * 100, label: "15", color: SPRAY_COLOR.marginal },
               { pct: (20 / maxSprayWind) * 100, label: "20", color: SPRAY_COLOR.poor },
             ]}
+            marks={rainMarks}
           />
           <p className="sr-only">{spraySpansText}</p>
         </section>
@@ -431,6 +437,13 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
             <p className="mt-2 text-[10px] text-ink-dim">{p("moistureScaleNote")}</p>
           </div>
         </div>
+        {/* Beide Profile als Satz — Balkenlaengen und Farben sind fuer einen Screenreader
+            nichts, und die Zahlen stehen ohnehin schon fest. */}
+        <p className="sr-only">
+          {data.soilTemps.map((l) => `${depth(l.depthCm)}: ${n(l.tempC, 1)} °C`).join(". ")}
+          {". "}
+          {data.soilMoisture.map((l) => `${band(l.topCm, l.bottomCm)}: ${vwc(l.value)} m³/m³, ${moistStateLabel(l.value)}`).join(". ")}
+        </p>
       </section>
 
       <AdInArticle />

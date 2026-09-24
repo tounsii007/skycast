@@ -195,6 +195,11 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
       label: `${hm(h.time)} · ${m(v)}${h.snowfallCm != null && h.snowfallCm > 0 ? ` · ${p("snowfall")} ${n(h.snowfallCm, 1)} cm` : ""}`,
     };
   });
+  // Schneefallstunden als Punkte auf derselben Achse. Die Balken zeigen, WO die Null liegt;
+  // der Punkt zeigt, WANN es faellt — und beides zusammen sagt, ob es als Schnee ankommt.
+  const snowMarks = fzWin
+    .map((h, i) => ((h.snowfallCm ?? 0) > 0 ? { index: i, color: "#dbe7ff", label: `${hm(h.time)} · ${p("snowfall")} ${n(h.snowfallCm, 1)} cm` } : null))
+    .filter((x): x is { index: number; color: string; label: string } => x != null);
   const fzMin = fzWin.length ? Math.min(...fzWin.map((h) => h.freezingLevelM as number)) : null;
   const fzPeak = fzWin.length ? Math.max(...fzWin.map((h) => h.freezingLevelM as number)) : null;
   const fzText = fzWin.length
@@ -356,6 +361,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
             bars={fzBars}
             markFirst
             refs={data.elevationM != null ? [{ pct: fzPct(data.elevationM), label: m(data.elevationM), color: FROST }] : []}
+            marks={snowMarks}
           />
           <p className="mt-1 text-[10px] text-ink-dim tnum">{numRange(m(Math.round(fzFloor)), m(Math.round(fzMax)), lang)}</p>
           <p className="sr-only">{fzText}</p>
@@ -408,6 +414,12 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
               })}
             </div>
           </ScrubOverlay>
+          {/* Die Woche als Satz: Hoechst- und Tiefstwert, Neuschnee, Boee. */}
+          <p className="sr-only">
+            {data.days
+              .map((d) => `${dayColumnLabel(d.date, bcp)}: ${n(d.tMaxC, 0)}° / ${n(d.tMinC, 0)}°${d.snowfallCm != null && d.snowfallCm > 0 ? `, ${p("snowfall")} ${n(d.snowfallCm, 1)} cm` : ""}${d.gustMaxKmh != null ? `, ${p("gusts")} ${n(d.gustMaxKmh)} ${speedUnit("metric", lang)}` : ""}`)
+              .join(". ")}
+          </p>
           <div className="mt-2 text-[10px] text-ink-dim">{p("snowfall")} · °C</div>
         </section>
       )}
