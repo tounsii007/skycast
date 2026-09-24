@@ -29,7 +29,7 @@ import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
 import { numRange } from "@/lib/i18n-punctuation";
-import { Mountain } from "lucide-react";
+import { Mountain, Wind } from "lucide-react";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { mountainSiteParagraph } from "@/lib/seo/mountain-site-facts";
@@ -293,7 +293,13 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
                         {n(b.tempC, 1)}°
                       </span>
                     </div>
-                    <div className="w-24 shrink-0 text-[11px] tabular-nums text-ink-dim">{b.windKmh != null ? `${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir, lang) : ""}` : "—"}</div>
+                    {/* Der Wind auf Hoehe stand als graue Zahl da. Am Grat entscheidet er
+                        ueber Umkehr oder Weitergehen: ab 40 km/h wird Gehen anstrengend, ab
+                        60 km/h ist ein ausgesetzter Grat kein Ort mehr zum Sein. Die Farbe
+                        sagt das, die Zahl bleibt. */}
+                    <div className="w-24 shrink-0 text-[11px] font-medium tabular-nums" style={{ color: windAloftColor(b.windKmh) }}>
+                      {b.windKmh != null ? `${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir, lang) : ""}` : "—"}
+                    </div>
                   </div>
                 </HoverTip>
               </li>
@@ -346,7 +352,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
               content: {
                 label: new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
                 value: `${n(d.tMaxC, 0)}° / ${n(d.tMinC, 0)}°`,
-                sub: d.snowfallCm != null && d.snowfallCm > 0 ? `${p("snowfall")}: ${n(d.snowfallCm, 1)} cm` : undefined,
+                sub: [d.snowfallCm != null && d.snowfallCm > 0 ? `${p("snowfall")}: ${n(d.snowfallCm, 1)} cm` : null, d.gustMaxKmh != null ? `${p("gusts")}: ${n(d.gustMaxKmh)} ${speedUnit("metric", lang)}` : null].filter(Boolean).join(" · ") || undefined,
                 accent: ACCENTS.info,
               },
             }))}
@@ -355,14 +361,24 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
               {data.days.map((d) => {
                 const snow = d.snowfallCm ?? 0;
                 const maxSnow = Math.max(1, ...data.days.map((x) => x.snowfallCm ?? 0));
+                // Eine Boee ab 60 km/h ist die Nachricht des Tages — gustMaxKmh liegt je Tag
+                // vor und stand nirgends. Und das Tagestief entscheidet, ob der Neuschnee
+                // liegen bleibt; es stand bisher nur im Tooltip.
+                const gusty = (d.gustMaxKmh ?? 0) >= 60;
                 return (
                   <div key={d.date} className="flex flex-1 flex-col items-center gap-1.5">
                     <span className="tnum text-[11px] font-semibold text-ink">{n(d.tMaxC, 0)}°</span>
                     <div className="flex h-24 w-full items-end justify-center">
-                      <div className="w-full max-w-[2.25rem] rounded-t-md" style={{ height: `${Math.max(4, (snow / maxSnow) * 100)}%`, background: snow > 0 ? "linear-gradient(to top, #7fb2ff, #dbe7ff)" : tint(ACCENTS.info, 30) }} />
+                      <div className="w-full max-w-[2.25rem] rounded-t-md" style={{ height: `${Math.max(4, (snow / maxSnow) * 100)}%`, background: snow > 0 ? `linear-gradient(to top, ${snowColor(snow)}, ${tint(snowColor(snow), 45)})` : tint(ACCENTS.info, 30) }} />
                     </div>
                     <span className="text-[10px] font-medium capitalize text-ink-soft">{dayColumnLabel(d.date, bcp)}</span>
                     <span className="tnum text-[10px] text-ink-dim">{snow > 0 ? `${n(snow, 1)}cm` : "—"}</span>
+                    <span className="tnum text-[10px]" style={{ color: (d.tMinC ?? 99) <= 0 ? FROST : "var(--color-ink-dim)" }}>{n(d.tMinC, 0)}°</span>
+                    {gusty && (
+                      <span className="inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-semibold tnum" style={{ background: tint(ACCENTS.bad, 14), color: ACCENTS.bad }} title={p("gusts")}>
+                        <Wind className="size-2.5 shrink-0" aria-hidden="true" />{n(d.gustMaxKmh)}
+                      </span>
+                    )}
                   </div>
                 );
               })}
@@ -411,4 +427,21 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
     </div>
     </AdsAllowedProvider>
   );
+}
+
+/** Farbe des Windes auf Hoehe: ab 25 km/h spuerbar, ab 40 anstrengend, ab 60 am Grat gefaehrlich. */
+function windAloftColor(kmh: number | null): string {
+  if (kmh == null) return "var(--color-ink-dim)";
+  if (kmh >= 60) return ACCENTS.bad;
+  if (kmh >= 40) return ACCENTS.warn;
+  if (kmh >= 25) return ACCENTS.mod;
+  return "var(--color-ink-dim)";
+}
+
+/** Farbe der Neuschneesaeule nach Menge — ab 5 cm wird es fuer eine Tour relevant, ab 20 cm
+ *  aendert es die Lage (Spuren, Lawinensituation). */
+function snowColor(cm: number): string {
+  if (cm >= 20) return "#8b7bff";
+  if (cm >= 5) return "#7fb2ff";
+  return "#bcd4f6";
 }
