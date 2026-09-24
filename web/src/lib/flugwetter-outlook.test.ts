@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { categoryRuns, holdsForHours, nextCategoryChange, worstAhead } from "./flugwetter-outlook";
+import { categoryRuns, firstRunAbove, holdsForHours, peakIndex, nextCategoryChange, worstAhead } from "./flugwetter-outlook";
 import type { FlightCategory } from "./flugwetter";
 
 const mk = (cats: FlightCategory[]) =>
@@ -57,5 +57,34 @@ describe("categoryRuns", () => {
 
   it("bleibt bei leerer Eingabe leer", () => {
     expect(categoryRuns([])).toEqual([]);
+  });
+});
+
+describe("peakIndex", () => {
+  it("nennt den groessten Wert", () => {
+    expect(peakIndex([3, 9, 4])).toBe(1);
+  });
+
+  it("nimmt bei Gleichstand den ersten - die frueheste Stunde ist die, die man planen muss", () => {
+    expect(peakIndex([5, 5, 2])).toBe(0);
+  });
+
+  it("ueberspringt Luecken und bleibt bei leerer Reihe null", () => {
+    expect(peakIndex([Number.NaN, 2])).toBe(1);
+    expect(peakIndex([])).toBeNull();
+  });
+});
+
+describe("firstRunAbove", () => {
+  it("findet den ersten Abschnitt an oder ueber der Grenze", () => {
+    expect(firstRunAbove([2, 16, 17, 3, 20], 15)).toEqual({ from: 1, to: 2 });
+  });
+
+  it("laeuft bis ans Ende der Reihe", () => {
+    expect(firstRunAbove([2, 20, 21], 15)).toEqual({ from: 1, to: 2 });
+  });
+
+  it("gibt null zurueck, wenn die Grenze nie erreicht wird", () => {
+    expect(firstRunAbove([2, 3], 15)).toBeNull();
   });
 });

@@ -28,7 +28,7 @@ import {
   type Flugwetter,
   type AloftLevel,
 } from "@/lib/flugwetter";
-import { categoryRuns, nextCategoryChange, worstAhead } from "@/lib/flugwetter-outlook";
+import { categoryRuns, firstRunAbove, nextCategoryChange, peakIndex, worstAhead } from "@/lib/flugwetter-outlook";
 import { listJoin, wideRange } from "@/lib/i18n-punctuation";
 import { compass, fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
@@ -52,6 +52,12 @@ function windColor(kt: number): string {
   if (kt < 40) return ACCENTS.warn;
   return ACCENTS.bad;
 }
+
+/** Seitenwindgrenzen, wie sie die Pistenkarte schon faerbt: ab 8 kt Arbeit, ab 15 kt fuer
+ *  viele Muster und Lizenzen Schluss. Eine Stelle fuer beide Darstellungen. */
+const XW_WORK_KT = 8;
+const XW_LIMIT_KT = 15;
+const xwColor = (kt: number) => (kt >= XW_LIMIT_KT ? ACCENTS.bad : kt >= XW_WORK_KT ? ACCENTS.warn : ACCENTS.good);
 
 // `+ 0` collapses a negative-zero (Math.round(-0.3) === -0) so a tiny sub-zero
 // value never renders a misleading "-0" ft/kt/°.
@@ -390,16 +396,16 @@ function RunwayWind({ fw, t, tag, heading, onHeading }: { fw: Flugwetter; t: T; 
             gust={xwGust}
             unit="kt"
             tag={tag}
-            color={xw >= 15 ? ACCENTS.bad : xw >= 8 ? ACCENTS.warn : ACCENTS.good}
+            color={xwColor(xw)}
             sub={side === "none" ? "" : side === "left" ? "←" : "→"}
-            alert={xw >= 15}
+            alert={xw >= XW_LIMIT_KT}
             tip={{
               label: t("fw.crosswind"),
               value: `${n0(xw, tag)} kt`,
               sub: side === "none" ? undefined : `${side === "left" ? "←" : "→"} ${compass(windDir, tag)}`,
               delta: xwGust > xw + 0.5 ? `G ${n0(xwGust, tag)} kt` : undefined,
-              deltaColor: xw >= 15 ? ACCENTS.bad : xw >= 8 ? ACCENTS.warn : ACCENTS.good,
-              accent: xw >= 15 ? ACCENTS.bad : xw >= 8 ? ACCENTS.warn : ACCENTS.good,
+              deltaColor: xwColor(xw),
+              accent: xwColor(xw),
             }}
           />
           <WindComp
@@ -749,6 +755,8 @@ function CategoryTimeline({ fw, t, tag, heading }: { fw: Flugwetter; t: T; tag: 
   // wurden immer schon geholt, gelesen wurde bisher nur die aktuelle Stunde — die Pistenkarte
   // beantwortete damit "jetzt", nicht "heute Nachmittag", und genau das plant man.
   const xwSeries = hours.map((h) => crosswindKt(h.windKt, h.windDir, heading));
+  const xwPeak = peakIndex(xwSeries);
+  const xwLimitRun = firstRunAbove(xwSeries, XW_LIMIT_KT);
   const spoken = listJoin(
     categoryRuns(hours).map((r) =>
       r.from === r.to ? `${r.category} ${labels[r.from]}` : `${r.category} ${wideRange(labels[r.from], labels[r.to], tag)}`,
@@ -785,9 +793,30 @@ function CategoryTimeline({ fw, t, tag, heading }: { fw: Flugwetter; t: T; tag: 
         />
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-        {change ? (
+        {metric === "xw" ? (
+          <>
+            {xwPeak != null && (
+              <span
+                className="rounded-lg px-2 py-1"
+                style={{ background: tint(xwColor(xwSeries[xwPeak]), 12), color: xwColor(xwSeries[xwPeak]) }}
+              >
+                {t("chart.peak")} · {n0(xwSeries[xwPeak], tag)} kt {labels[xwPeak]}
+              </span>
+            )}
+            {/* Ab wann es zu viel wird und wie lange - die Frage, die eine Kurve allein nicht
+                beantwortet, weil man dafuer an der 15-kt-Linie entlangfahren muesste. */}
+            {xwLimitRun && (
+              <span className="rounded-lg px-2 py-1" style={{ background: tint(ACCENTS.bad, 12), color: ACCENTS.bad }}>
+                {XW_LIMIT_KT} kt+ · {xwLimitRun.from === xwLimitRun.to ? labels[xwLimitRun.from] : wideRange(labels[xwLimitRun.from], labels[xwLimitRun.to], tag)}
+              </span>
+            )}
+            <span className="rounded-lg bg-veil px-2 py-1 text-ink-dim">
+              {t("fw.runway")} {designator(heading)}/{designator(heading + 180)}
+            </span>
+          </>
+        ) : change ? (
           <span className="rounded-lg px-2 py-1" style={{ background: tint(categoryColor(change.to), 12), color: categoryColor(change.to) }}>
-            {t("fw.nextChange")} · {change.to} {labels[change.index]}
+            {t("fw.nextChange")} · {change!.to} {labels[change!.index]}
           </span>
         ) : (
           <span className="rounded-lg bg-veil px-2 py-1 text-ink-dim">
@@ -796,7 +825,7 @@ function CategoryTimeline({ fw, t, tag, heading }: { fw: Flugwetter; t: T; tag: 
         )}
         {/* Die schlechteste Stunde nur, wenn sie NICHT schon der naechste Wechsel ist — sonst
             stuenden zwei Chips mit derselben Auskunft nebeneinander. */}
-        {worst && worst.index !== change?.index && (
+        {metric !== "xw" && worst && worst.index !== change?.index && (
           <span className="rounded-lg px-2 py-1" style={{ background: tint(categoryColor(worst.category), 12), color: categoryColor(worst.category) }}>
             {worst.category} {labels[worst.index]}
           </span>
@@ -907,13 +936,13 @@ function CategoryTimeline({ fw, t, tag, heading }: { fw: Flugwetter; t: T; tag: 
                 // Dieselben Schwellen, die die Pistenkarte faerbt: ab 8 kt wird es Arbeit,
                 // ab 15 kt ist es fuer viele Muster und Lizenzen die Grenze.
                 bands={[
-                  { from: 8, to: 15, color: ACCENTS.warn, opacity: 0.1 },
-                  { from: 15, to: 60, color: ACCENTS.bad, opacity: 0.13 },
+                  { from: XW_WORK_KT, to: XW_LIMIT_KT, color: ACCENTS.warn, opacity: 0.1 },
+                  { from: XW_LIMIT_KT, to: 60, color: ACCENTS.bad, opacity: 0.13 },
                 ]}
                 formatValue={(v) => `${n0(v, tag)} kt`}
                 tip={(i) => {
                   const xw = xwSeries[i];
-                  const c = xw >= 15 ? ACCENTS.bad : xw >= 8 ? ACCENTS.warn : ACCENTS.good;
+                  const c = xwColor(xw);
                   return {
                     label: labels[i],
                     value: `${n0(xw, tag)} kt`,
@@ -929,7 +958,14 @@ function CategoryTimeline({ fw, t, tag, heading }: { fw: Flugwetter; t: T; tag: 
           </motion.div>
         </AnimatePresence>
       </div>
-      <p className="sr-only">{`${t("fw.timeline")}: ${spoken}`}</p>
+      {/* Beide Spuren werden vorgelesen - die Kategorie als Abschnitte, der Seitenwind als
+          Spitze und Grenzfenster. Eine Kurve mit 24 Punkten vorzulesen hilft niemandem. */}
+      <p className="sr-only">
+        {`${t("fw.timeline")}: ${spoken}`}
+        {xwPeak != null
+          ? ` ${t("fw.crosswind")} ${t("fw.runway")} ${designator(heading)}: ${t("chart.peak")} ${n0(xwSeries[xwPeak], tag)} kt ${labels[xwPeak]}.${xwLimitRun ? ` ${XW_LIMIT_KT} kt+ ${xwLimitRun.from === xwLimitRun.to ? labels[xwLimitRun.from] : wideRange(labels[xwLimitRun.from], labels[xwLimitRun.to], tag)}.` : ""}`
+          : ""}
+      </p>
     </GlassCard>
   );
 }

@@ -79,3 +79,28 @@ export function categoryRuns(hours: readonly OutlookHour[]): Array<{ from: numbe
   }
   return runs;
 }
+
+/** Index des groessten Werts (der erste bei Gleichstand). `null` bei leerer Reihe. */
+export function peakIndex(values: readonly number[]): number | null {
+  let best: number | null = null;
+  for (let i = 0; i < values.length; i++) {
+    if (!Number.isFinite(values[i])) continue;
+    if (best == null || values[i] > values[best]) best = i;
+  }
+  return best;
+}
+
+/**
+ * Der erste zusammenhaengende Abschnitt, in dem die Reihe die Grenze erreicht - die Antwort
+ * auf "ab wann ist es zu viel, und wie lange". Eine einzelne Spitzenstunde ist ein Abschnitt
+ * der Laenge eins; `null`, wenn die Grenze nie erreicht wird.
+ */
+export function firstRunAbove(values: readonly number[], limit: number): { from: number; to: number } | null {
+  let from = -1;
+  for (let i = 0; i < values.length; i++) {
+    const over = Number.isFinite(values[i]) && values[i] >= limit;
+    if (over && from < 0) from = i;
+    if (!over && from >= 0) return { from, to: i - 1 };
+  }
+  return from >= 0 ? { from, to: values.length - 1 } : null;
+}
