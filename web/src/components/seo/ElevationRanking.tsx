@@ -27,11 +27,20 @@ export function ElevationRanking({ rows, max, ariaLabel }: { rows: PeakRow[]; ma
     <ol className="mt-3 space-y-1" aria-label={ariaLabel}>
       {rows.map((r, i) => (
         <li key={r.href}>
-          <Link href={r.href} className="group flex items-center gap-2.5 rounded-lg px-1.5 py-1.5 transition hover:bg-veil">
+          {/* AUF DEM TELEFON ZWEI ZEILEN, AB `sm` EINE. Die Reihe war EIN Flex-Streifen mit vier
+              festen Breiten: Rang 16 px, Flagge 24 px, Name 96 px, Hoehe 64 px, dazu 30 px
+              Abstaende. Bei 320 px ist die Karte innen 246 px breit — 200 + 30 = 230 davon waren
+              vergeben, und der Balken, der die einzige Aussage dieser Ansicht traegt, bekam
+              GENAU 0 px (nachgemessen am 24.09.2026). Gleichzeitig reichten dem Namen seine
+              96 px nicht: "Kangchenjunga" braucht 108.
+              Ein Raster loest beides auf einmal. Unter `sm` steht der Name ueber zwei Spalten
+              (186 px) in der ersten Zeile, und Balken (172 px) und Hoehe teilen sich die zweite;
+              ab `sm` traegt dieselbe Reihe fuenf Spalten und sieht aus wie zuvor. */}
+          <Link href={r.href} className="group grid grid-cols-[1rem_1.5rem_1fr_4rem] items-center gap-x-2.5 gap-y-1.5 rounded-lg px-1.5 py-1.5 transition hover:bg-veil sm:grid-cols-[1rem_1.5rem_9rem_1fr_4rem]">
             <span className="w-4 shrink-0 text-center text-[11px] tnum text-ink-dim">{r.rankLabel}</span>
             <span className="flag-dot"><Flag code={r.cc} /></span>
-            <span className="w-24 shrink-0 truncate text-sm text-ink group-hover:text-brand sm:w-36">{r.name}</span>
-            <span className="relative h-4 flex-1 overflow-hidden rounded-full bg-veil-strong">
+            <span className="col-span-2 min-w-0 truncate text-sm text-ink group-hover:text-brand sm:col-span-1">{r.name}</span>
+            <span className="relative col-span-3 h-4 overflow-hidden rounded-full bg-veil-strong sm:col-span-1">
               <motion.span
                 className="absolute inset-y-0 start-0 rounded-full rtl:-scale-x-100"
                 style={{ background: `linear-gradient(90deg, #6b788f66, ${altColor(r.elevM)})` }}
@@ -40,7 +49,7 @@ export function ElevationRanking({ rows, max, ariaLabel }: { rows: PeakRow[]; ma
                   : { initial: { width: 0 }, whileInView: { width: `${pct(r.elevM)}%` }, viewport: { once: true }, transition: { duration: 0.6, delay: Math.min(i * 0.04, 0.5), ease: "easeOut" } })}
               />
             </span>
-            <span className="tnum w-16 shrink-0 text-end text-xs font-semibold text-ink">{r.elevLabel}</span>
+            <span className="tnum text-end text-xs font-semibold text-ink">{r.elevLabel}</span>
           </Link>
         </li>
       ))}
