@@ -224,16 +224,20 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
   // 5-day wave outlook scrub columns.
   const days = data.days.filter((d) => d.waveMaxM != null);
   const maxWave = Math.max(0.5, ...days.map((d) => d.waveMaxM ?? 0));
-  const outlookCols: ScrubCol[] = days.map((d, i) => ({
+  const outlookCols: ScrubCol[] = days.map((d, i) => {
+    // Auch der Tooltip nennt die Stufe — dieselbe Einstufung wie die Saeule darunter.
+    const dTier = surfQuality(d.waveMaxM, d.wavePeriodMaxS)?.tier ?? "flat";
+    return {
     xPct: ((i + 0.5) / days.length) * 100,
-    accent: SEA,
+    accent: TIER_COLOR[dTier],
     content: {
       label: new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
-      value: mtr(d.waveMaxM),
+      value: `${mtr(d.waveMaxM)} · ${p(`quality.${dTier}`)}`,
       sub: `${p("period")}: ${sec(d.wavePeriodMaxS)}${d.waveDirDeg != null ? ` · ${dir(d.waveDirDeg)}` : ""}`,
-      accent: SEA,
+      accent: TIER_COLOR[dTier],
     },
-  }));
+    };
+  });
 
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
@@ -354,7 +358,13 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
             <div className="flex items-end justify-between gap-2" dir="ltr">
               {days.map((d) => {
                 const wave = d.waveMaxM ?? 0;
-                const longPeriod = (d.wavePeriodMaxS ?? 0) >= 11;
+                // Der Tag wird EINGESTUFT, nicht nur gemessen: dieselbe Regel wie fuer die
+                // Kachel und das Stundenband (surfQuality aus Hoehe und Periode). Vorher
+                // entschied allein "Periode ab 11 s" ueber die Farbe — ein 4-m-Brecher mit
+                // 12 s sah damit genauso einladend aus wie 1,5 m mit 12 s.
+                const dq = surfQuality(d.waveMaxM, d.wavePeriodMaxS);
+                const dTier = dq?.tier ?? "flat";
+                const dColor = TIER_COLOR[dTier];
                 return (
                   <div key={d.date} className="flex flex-1 flex-col items-center gap-1.5">
                     <span className="tnum text-[11px] font-semibold text-ink">{mtr(d.waveMaxM)}</span>
@@ -363,12 +373,13 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
                         className="w-full max-w-[2.5rem] rounded-t-md"
                         style={{
                           height: `${Math.max(6, (wave / maxWave) * 100)}%`,
-                          background: `linear-gradient(to top, ${longPeriod ? SWELL : SEA}, ${tint(longPeriod ? SWELL : SEA, 45)})`,
+                          background: `linear-gradient(to top, ${dColor}, ${tint(dColor, 45)})`,
                         }}
                       />
                     </div>
                     <span className="text-[10px] font-medium capitalize text-ink-soft">{dayColumnLabel(d.date, bcp)}</span>
                     <span className="tnum text-[10px] text-ink-dim">{sec(d.wavePeriodMaxS)}</span>
+                    <span className="text-[10px] font-medium" style={{ color: dColor }}>{p(`quality.${dTier}`)}</span>
                   </div>
                 );
               })}
