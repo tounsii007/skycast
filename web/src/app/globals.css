@@ -1089,8 +1089,18 @@ button:is(.chip, .chip-icon, .chip-lead):focus-visible {
   background-color: color-mix(in srgb, var(--a) 13%, transparent);
   color: var(--a);
 }
+/* ZWEI ZEILEN, NICHT EINE. Der Name ist das Einzige, wofuer man auf diese Karte klickt — und
+   er war die einzige Zeile der Seite, die auf JEDER Breite abgeschnitten wurde. Gemessen am
+   24.09.2026 (scripts/hub-audit, 1.280 px, deutsch): die Karte ist 499 px breit, das Abzeichen
+   "Findet gerade statt" nimmt 141 px, dem Namen bleiben 264 px — und
+   "Festival Culturel International de Musique Symphonique d'Alger 2026" braucht 551 px. 108 von
+   722 Namen auf dem Welt-Hub und 84 auf den Regional-Hubs standen so gekuerzt da, bis 1.280 px
+   hinauf, in allen drei geprueften Sprachen.
+   `line-clamp-2` statt `truncate`: zwei Zeilen verdoppeln den Platz (264 px -> 528 px), und der
+   Deckel bleibt, damit ein Kartenraster nicht an einem einzelnen langen Namen auseinanderlaeuft.
+   `hyphens-auto` gibt dem Umbruch im Deutschen eine Trennstelle innerhalb eines Kompositums. */
 @utility event-title {
-  @apply truncate text-sm font-semibold text-ink;
+  @apply line-clamp-2 hyphens-auto text-sm font-semibold text-ink;
 }
 /* components/ui/DisclosureButton — the "Mehr" button under every chip row and card grid. */
 @utility disclosure-btn {
