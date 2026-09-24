@@ -209,6 +209,12 @@ export function CitiesDirectory({ groups, popular, lang, live }: { groups: DirGr
           onChange={(e) => setQuery(e.target.value)}
           placeholder={h("dir.search")}
           aria-label={h("dir.search")}
+          // Suchfeld mit Suchtastatur, ohne Autokorrektur — siehe BeachHubView.
+          type="search"
+          enterKeyHint="search"
+          autoCapitalize="off"
+          autoCorrect="off"
+          spellCheck={false}
           className="w-full rounded-2xl glass py-4 ps-12 pe-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
         />
       </div>

@@ -245,6 +245,12 @@ export function CountriesExplorer({ countries, temps, lang, ssr }: { countries: 
           // das Vergroessern), passiert das hier wirklich. Der Leser tippt ins Suchfeld, die Seite
           // springt, und er muss von Hand wieder herauszoomen. Die uebrigen zehn Suchfelder der
           // Hubs standen laengst auf text-base; diese drei nicht. (24.09.2026)
+          // Suchfeld mit Suchtastatur, ohne Autokorrektur — siehe BeachHubView.
+          type="search"
+          enterKeyHint="search"
+          autoCapitalize="off"
+          autoCorrect="off"
+          spellCheck={false}
           className="w-full rounded-full glass py-3 ps-11 pe-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
         />
       </div>

@@ -374,6 +374,12 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t("evh.search")}
           aria-label={t("evh.search")}
+          // Suchfeld mit Suchtastatur, ohne Autokorrektur — siehe BeachHubView.
+          type="search"
+          enterKeyHint="search"
+          autoCapitalize="off"
+          autoCorrect="off"
+          spellCheck={false}
           className="w-full rounded-2xl glass py-3.5 ps-12 pe-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
         />
       </motion.div>

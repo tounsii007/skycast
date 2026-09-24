@@ -88,6 +88,12 @@ export function RegionCities({
             placeholder={t("region.filter")}
             aria-label={t("region.filter")}
             // 16 px, damit ein iPhone beim Fokus nicht die Seite heranzoomt — siehe CountriesExplorer.
+            // Suchfeld mit Suchtastatur, ohne Autokorrektur — siehe BeachHubView.
+            type="search"
+            enterKeyHint="search"
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
             className="w-full min-w-0 bg-transparent text-base text-ink outline-none placeholder:text-ink-dim"
           />
         </div>

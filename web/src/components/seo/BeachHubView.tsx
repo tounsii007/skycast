@@ -213,6 +213,17 @@ export function BeachHubView({ lang, places, live }: { lang: string; places: Pla
             onChange={(e) => { setQuery(e.target.value); if (e.target.value) setLetter(null); }}
             placeholder={t("beach.search")}
             aria-label={t("beach.search")}
+            // EIN SUCHFELD, DAS SICH ALS SUCHFELD ZU ERKENNEN GIBT. Bis hierher war es ein gewoehnliches
+            // Textfeld: die Bildschirmtastatur eines Telefons zeigte darauf eine Eingabetaste statt
+            // "Suchen", die Autokorrektur schrieb "Fuerteventura" in "Fuerte Ventura" um, und die
+            // Grossschreibung machte aus jedem Wort einen Satzanfang. type="search" bringt ausserdem das
+            // Loeschkreuz mit, das auf einem Telefon der einzige bequeme Weg aus einer Suche heraus ist
+            // (globals.css gibt ihm die Farben des Themas). (24.09.2026)
+            type="search"
+            enterKeyHint="search"
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
             className="w-full rounded-2xl glass py-3.5 ps-12 pe-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
           />
         </div>
