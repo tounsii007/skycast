@@ -32,7 +32,7 @@ import { aqiUi } from "@/lib/seo/seo-page-labels";
 import { sprayVerdict, nextSprayWindow } from "@/lib/seo/spray-window";
 import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
 import { formatHours } from "@/lib/seo/tz-offset";
-import { Clock3 } from "lucide-react";
+import { Clock3, Snowflake } from "lucide-react";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { farmingSiteParagraph } from "@/lib/seo/farming-site-facts";
@@ -47,6 +47,7 @@ const SPRAY_COLOR: Record<string, string> = { good: ACCENTS.good, marginal: ACCE
 
 const SOIL = "#c08a5a";
 const WATER = "#4aa3e0";
+const FROST = "#7fb2ff";
 
 // Feste Achse fuer die Bodentemperatur (°C) und die zwei Schwellen, die in der Praxis zaehlen:
 // unter 5 °C ruht der Boden, ab 8 °C keimt Mais. Beide als Marken auf derselben Achse.
@@ -191,6 +192,14 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
   // Ueberschrift der Reihe beschreibt, was die Balken zeigen; sprayLead ist eine Satzvorlage
   // mit {window} und gehoert nicht als Titel darueber.
   const windLabel = ps(lang, "heatstress.wind");
+  // Froststunden im Fenster: data.frost zaehlt NAECHTE, die Stundenreihe kennt die Uhrzeit.
+  // Fuer eine Spaetfrostentscheidung ist genau die der Unterschied — "eine Frostnacht" heisst
+  // einmal 23:00 bis 07:00 und einmal 05:00 bis 06:00.
+  const sprayColorNow = data.sprayWindow ? SPRAY_COLOR[data.sprayWindow] : null;
+  const frostHours = sprayWin.filter((h) => (h.tempC ?? 99) <= 0);
+  const frostSpan = frostHours.length
+    ? { from: frostHours[0].time, to: frostHours[frostHours.length - 1].time, min: Math.min(...frostHours.map((h) => h.tempC as number)) }
+    : null;
   const nextWin = nextSprayWindow(sprayWin);
   const sprayGoodHours = sprayWin.filter((h) => sprayVerdict(h) === "good").length;
   const spraySpansText = (() => {
@@ -239,20 +248,27 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
       <ViewHero view="farming" title={p("h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── Now: soil temp, soil moisture, ET0 & rain today ─────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Die Karte traegt die Bewertung der Feldarbeit: ein Schleier in der Farbe des
+          Spritzurteils. "gut" und "schlecht" unterschieden sich vorher nur in einem
+          Nebensatz unter den Kacheln. */}
+      <section className="relative overflow-hidden rounded-3xl glass p-5" aria-label={p("nowHeading")}>
+        {sprayColorNow && (
+          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-32" style={{ background: `linear-gradient(to bottom, ${tint(sprayColorNow, 12)}, transparent)` }} />
+        )}
+        <h2 className="relative mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+        <div className="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <HoverTip className="block" ariaLabel={p("soilTempSurface")} tip={{ label: p("soilTempSurface"), value: `${n(cur.soilTempSurfaceC, 1)} °C`, sub: p("soilTempSurfaceNote"), accent: SOIL }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("soilTempSurface")}</div>
-              <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.soilTempSurfaceC, 1)}<span className="text-sm">°</span></div>
+              {/* Dieselbe Schwellenfarbe wie im Profil darunter: kalt, Uebergang, warm genug. */}
+              <div className="tnum mt-1 text-2xl font-semibold" style={{ color: soilTempColor(cur.soilTempSurfaceC) }}>{n(cur.soilTempSurfaceC, 1)}<span className="text-sm">°</span></div>
             </div>
           </HoverTip>
           <HoverTip className="block" ariaLabel={p("soilMoistureSurface")} tip={{ label: p("soilMoistureSurface"), value: `${vwc(cur.soilMoistureSurface)} m³/m³`, sub: soilStateLabel, accent: WATER }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("soilMoistureSurface")}</div>
-              <div className="tnum mt-1 text-2xl font-semibold text-ink">{vwc(cur.soilMoistureSurface)}</div>
-              <div className="mt-0.5 text-[11px] text-ink-dim">{soilStateLabel}</div>
+              <div className="tnum mt-1 text-2xl font-semibold" style={{ color: moistColor(cur.soilMoistureSurface) }}>{vwc(cur.soilMoistureSurface)}</div>
+              <div className="mt-0.5 text-[11px] font-medium" style={{ color: moistColor(cur.soilMoistureSurface) }}>{soilStateLabel}</div>
             </div>
           </HoverTip>
           <HoverTip className="block" ariaLabel={p("et0Today")} tip={{ label: p("et0Today"), value: mm(data.et0Today), sub: p("et0Note"), accent: ACCENTS.hot }}>
@@ -269,10 +285,15 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
           </HoverTip>
         </div>
         {data.sprayWindow && (
-          <p className="mt-3 text-[12px] text-ink-dim">{p("sprayLead", { window: p(`spray.${data.sprayWindow}`) })}</p>
+          <p className="relative mt-3 text-[12px] text-ink-dim">
+            <span className="me-1.5 inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: tint(SPRAY_COLOR[data.sprayWindow], 14), color: SPRAY_COLOR[data.sprayWindow] }}>
+              {p(`spray.${data.sprayWindow}`)}
+            </span>
+            {p("sprayLead", { window: p(`spray.${data.sprayWindow}`) })}
+          </p>
         )}
         {data.frost.anyFrost && (
-          <p className="mt-1.5 text-[12px] font-medium text-ink-soft">{p("frostLead", { nights: data.frost.nights, min: `${n(data.frost.minTMinC, 1)} °C` })}</p>
+          <p className="relative mt-1.5 text-[12px] font-medium" style={{ color: FROST }}>{p("frostLead", { nights: data.frost.nights, min: `${n(data.frost.minTMinC, 1)} °C` })}</p>
         )}
       </section>
 
@@ -286,6 +307,19 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
                 <Clock3 className="size-3.5 shrink-0" aria-hidden="true" />
                 {p("spray.good")}
                 <span className="tnum font-medium opacity-80">{numRange(hm(nextWin.from), hm(nextWin.to), lang)}</span>
+              </span>
+            )}
+            {/* Frost im Fenster: Uhrzeit und Tiefstwert, ohne ein neues Wort — das Symbol und
+                die Zahlen sagen es, die vorgelesene Beschriftung nennt es beim Namen. */}
+            {frostSpan && (
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold weathervio-alarm"
+                style={{ background: tint(FROST, 14), color: FROST }}
+                aria-label={p("frostLead", { nights: data.frost.nights, min: `${n(data.frost.minTMinC, 1)} °C` })}
+              >
+                <Snowflake className="size-3.5 shrink-0" aria-hidden="true" />
+                <span className="tnum">{numRange(hm(frostSpan.from), hm(frostSpan.to), lang)}</span>
+                <span className="tnum font-medium opacity-80">{n(frostSpan.min, 1)} °C</span>
               </span>
             )}
             {sprayGoodHours > 0 && sprayGoodHours < sprayWin.length && (
