@@ -2,8 +2,11 @@
 
 Misst die Sammel- und Verzeichnisseiten — Strand, Ski, Veranstaltungen, Outdoor, Surf, Gipfel,
 Flughaefen, Nachrichten, Vergleich, Klimarisiko, Rekorde, beste Reisezeit, Laenderatlas,
-Staedteverzeichnis und die fuenf Regional-Hubs — auf **zehn Geraetebreiten** und in drei
-Sprachen (en, de als Laengen-Test, ar als RTL-Test).
+Staedteverzeichnis und die fuenf Regional-Hubs — auf **zehn Geraetebreiten** und in fuenf
+Sprachen — jede fuer einen anderen Bruch: `en` der Grundfall, `de` die Komposita, `ar` rechts
+nach links, `fi` das laengste EINZELNE Wort (der Fall, den eine Umbruchregel nicht loest, weil
+`break-words` die Mindestbreite eines Flex-Kindes nicht anfasst), `ja` Schrift ohne
+Wortzwischenraeume. Mehr ueber `HUB_AUDIT_LANGS=ru,el,he`.
 
 ```bash
 npm run hub:audit                 # rendern, Stylesheet bauen, messen
