@@ -43,7 +43,7 @@ export function NewsCards({
       <h2 id="news-by-country" className="mb-3 text-sm font-semibold text-ink">{sectionLabel}</h2>
       <CardGrid className="grid gap-4 lg:grid-cols-2" labelMore={labelMore} labelLess={labelLess} tag={tag}>
       {rows.map(([heading, cc, , topics]) => (
-        <section key={heading} className={`relative overflow-hidden rounded-3xl glass p-5 [content-visibility:auto] [contain-intrinsic-size:auto_320px] ${cc ? "" : "lg:col-span-2"}`}>
+        <section key={heading} className={`relative overflow-hidden rounded-3xl glass p-5 [content-visibility:auto] [contain-intrinsic-size:auto_243px] ${cc ? "" : "lg:col-span-2"}`}>
 
           <div className="relative flex items-center justify-between gap-3">
             <h3 className="flex min-w-0 items-center gap-2">

@@ -116,7 +116,7 @@ export function SurfSpotSearch({
         <section aria-label={ps(lang, "summit.byCountry")}>
         <CardGrid className="space-y-3" labelMore={mehr} labelLess={weniger} tag={lang}>
           {groups.map((g) => (
-            <section key={g.cc} className="rounded-3xl glass p-5 [content-visibility:auto] [contain-intrinsic-size:auto_320px]">
+            <section key={g.cc} className="rounded-3xl glass p-5 [content-visibility:auto] [contain-intrinsic-size:auto_200px]">
               <h3 className="text-sm font-semibold text-ink">{g.country}</h3>
               <SuggestRow className="mt-3 flex flex-wrap gap-2" labelMore={mehr} labelLess={weniger} tag={lang}>
                 {g.items.map(chip)}
