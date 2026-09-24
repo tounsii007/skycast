@@ -15,8 +15,17 @@ import path from "node:path";
 import type { ReactNode } from "react";
 
 const OUT = process.env.HUB_AUDIT_OUT ?? path.resolve(process.cwd(), ".hub-audit/html");
-/** Die Sprachen der Pruefung: en (Grundfall), de (die laengsten Woerter), ar (RTL). */
-const LANGS = (process.env.HUB_AUDIT_LANGS ?? "en,de,ar").split(",");
+/** DIE FUENF SPRACHEN DER PRUEFUNG, jede fuer einen anderen Bruch:
+ *   en  der Grundfall,
+ *   de  Komposita ("Vereinigte Arabische Emirate", "Garmisch-Partenkirchen"),
+ *   ar  rechts nach links — und damit jede logische Eigenschaft, die als `pl`/`pr` verrutscht ist,
+ *   fi  das laengste EINZELNE Wort. Genau das ist der Fall, den eine Umbruchregel NICHT loest:
+ *       `break-words` wirkt erst beim Umbruch, nicht auf die Mindestbreite eines Flex-Kindes —
+ *       "Laskettelukeskusten" sprengte damit die Ueberschrift des Ski-Hubs (24.09.2026),
+ *   ja  Schrift ohne Wortzwischenraeume, die an jeder Stelle umbricht und deshalb ganz andere
+ *       Zeilenlaengen erzeugt als jede europaeische Sprache.
+ *  Mehr geht ueber HUB_AUDIT_LANGS (z. B. ru, el, he). */
+const LANGS = (process.env.HUB_AUDIT_LANGS ?? "en,de,ar,fi,ja").split(",");
 
 vi.mock("next/link", () => ({
   default: ({ href, children, ...rest }: { href: string; children?: ReactNode } & Record<string, unknown>) => (
