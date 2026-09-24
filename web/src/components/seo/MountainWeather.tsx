@@ -17,7 +17,7 @@ import { hasMountainData } from "@/lib/seo/data-quality";
 import { compass, fmtNum, speedUnit } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { HoverTip } from "@/components/ui/chart-tooltip";
-import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
+import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
@@ -36,10 +36,12 @@ import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { isRetiredView } from "@/lib/seo/retired-views";
 
-const round = (n: number) => Math.round(n);
-
 // `slug` (the requested segments) is still accepted for route parity but deliberately NOT read:
 // every URL this page publishes about itself is derived from the RESOLVED `city`.
+// Feste Achse fuer die Temperaturbalken der Hoehenleiter (± °C um die Null) und die Frostfarbe.
+const TEMP_SCALE_C = 25;
+const FROST = "#7fb2ff";
+
 export async function MountainWeather({ city, lang }: { city: City; lang: PageLang; slug: string[] }) {
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
@@ -79,7 +81,6 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
       .filter((L) => L.altitudeM != null && (data.elevationM == null || L.altitudeM > data.elevationM + 100))
       .map((L) => ({ altitudeM: L.altitudeM, tempC: L.tempC, windKmh: L.windKmh, windDir: L.windDir, base: false as const })),
   ];
-  const maxAlt = Math.max(1, ...bands.map((b) => b.altitudeM ?? 0));
 
   const summary = p("summary", {
     freezing: freezing != null ? m(freezing) : "—",
@@ -155,17 +156,8 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
     faqLd(faqs),
   ]);
 
-  // Temperature-by-altitude scrub columns for the profile chart.
-  const profileCols: ScrubCol[] = bands.map((b, i) => ({
-    xPct: bands.length > 1 ? (i / (bands.length - 1)) * 100 : 50,
-    accent: ACCENTS.info,
-    content: {
-      label: b.altitudeM != null ? m(b.altitudeM) : "—",
-      value: `${n(b.tempC, 1)} °C`,
-      sub: b.windKmh != null ? `${p("wind")}: ${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir, lang) : ""}`.trim() : undefined,
-      accent: ACCENTS.info,
-    },
-  }));
+  // (Die frueheren Scrub-Spalten fuer ein Temperatur-Hoehen-Diagramm sind weg: das Diagramm
+  // gibt es auf dieser Seite nicht mehr, die Spalten wurden trotzdem bei jedem Render gebaut.)
 
   // Evergreen, per-place context (place-sun-geometry.ts) — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("mountain", lang as never, city);
@@ -224,8 +216,20 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
         <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("altitudeNote")}</p>
         <ul className="space-y-2.5" dir="ltr">
           {bands.slice().reverse().map((b, i) => {
-            const widthPct = Math.max(6, ((b.altitudeM ?? 0) / maxAlt) * 100);
-            const cold = b.tempC != null && b.tempC <= 0;
+            // Der Balken misst die TEMPERATUR, nicht die Hoehe.
+            //
+            // Vorher war seine Laenge `altitudeM / maxAlt`: der oberste Balken war immer der
+            // laengste, egal ob −12 °C oder +3 °C an ihm standen. Die Hoehe steht als
+            // Beschriftung links und braucht keine zweite Darstellung.
+            //
+            // Und weil die Frage am Berg die Null ist, waechst der Balken VON DER NULLLINIE:
+            // nach rechts ueber null, nach links darunter. Damit sieht man die Frostgrenze im
+            // Profil, statt sie aus vier Zahlen zu erschliessen.
+            const t = b.tempC;
+            const cold = t != null && t <= 0;
+            const frac = t == null ? 0 : Math.min(1, Math.abs(t) / TEMP_SCALE_C);
+            const half = frac * 50;
+            const c = cold ? FROST : ACCENTS.info;
             return (
               <li key={i}>
                 <HoverTip
@@ -235,10 +239,23 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-16 shrink-0 text-right text-[11px] font-semibold tabular-nums text-ink-soft">{m(b.altitudeM)}{b.base && <span className="ms-1 text-[10px] font-normal text-ink-dim">·{p("baseShort")}</span>}</div>
-                    <div className="h-6 flex-1 overflow-hidden rounded-md" style={{ background: tint(cold ? "#7fb2ff" : ACCENTS.info, 10) }}>
-                      <div className="flex h-full min-w-fit items-center rounded-md px-2" style={{ width: `${widthPct}%`, background: `linear-gradient(to right, ${tint(cold ? "#7fb2ff" : ACCENTS.info, 40)}, ${cold ? "#7fb2ff" : ACCENTS.info})` }}>
-                        <span className="tnum text-[11px] font-bold text-white/95 [text-shadow:0_1px_2px_rgba(0,0,0,0.4)]">{n(b.tempC, 1)}°</span>
-                      </div>
+                    <div className="relative h-6 flex-1 overflow-hidden rounded-md" style={{ background: tint(c, 8) }}>
+                      {/* Die Nulllinie in der Mitte — die einzige Grenze, die am Berg zaehlt. */}
+                      <span aria-hidden="true" className="absolute inset-y-0 left-1/2 w-px" style={{ background: "var(--color-ink)", opacity: 0.3 }} />
+                      <div
+                        className="absolute inset-y-0 rounded-md"
+                        style={{
+                          left: cold ? `${50 - half}%` : "50%",
+                          width: `${Math.max(1.5, half)}%`,
+                          background: `linear-gradient(to ${cold ? "left" : "right"}, ${tint(c, 45)}, ${c})`,
+                        }}
+                      />
+                      <span
+                        className="absolute top-1/2 -translate-y-1/2 tnum text-[11px] font-bold text-ink"
+                        style={cold ? { right: `${50 + 1}%`, paddingRight: "0.35rem" } : { left: `${50 + 1}%`, paddingLeft: "0.35rem" }}
+                      >
+                        {n(b.tempC, 1)}°
+                      </span>
                     </div>
                     <div className="w-24 shrink-0 text-[11px] tabular-nums text-ink-dim">{b.windKmh != null ? `${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir, lang) : ""}` : "—"}</div>
                   </div>
