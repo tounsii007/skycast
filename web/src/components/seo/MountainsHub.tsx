@@ -8,7 +8,6 @@ import { localizedCountry } from "@/lib/place-i18n";
 import { trailLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { ViewHero } from "@/components/seo/ViewHero";
-import { Flag } from "@/components/ui/Flag";
 import { ElevationRanking } from "@/components/seo/ElevationRanking";
 import { HubNearby } from "@/components/seo/HubNearby";
 import { PeakChipList } from "@/components/seo/PeakChipList";
@@ -20,7 +19,7 @@ import { nationalPeaks, highestMountains, mountainsByContinentGroups } from "@/l
 import { regionHubLinks } from "@/lib/seo/mountains-region";
 import { localizedMountainName } from "@/lib/seo/mountains-l10n";
 import { MOUNTAIN_COUNT } from "@/lib/mountains-data";
-import { SuggestRow } from "@/components/ui/SuggestRow";
+import { RegionExplore } from "@/components/ui/RegionExplore";
 
 const CONTINENT_KEY: Record<string, string> = {
   Europe: "europe", Asia: "asia", "North America": "northAmerica", "South America": "southAmerica",
@@ -51,6 +50,7 @@ export function MountainsHub({ lang, live }: { lang: PageLang; live?: ReactNode 
   const national = nationalPeaks();
   const highest = highestMountains(12);
   const groups = mountainsByContinentGroups();
+  const regionLinks = regionHubLinks(lang);
 
   const faqs = [
     { q: p("hubFaqQ1"), a: p("hubFaqA1", { count: MOUNTAIN_COUNT }) },
@@ -85,32 +85,18 @@ export function MountainsHub({ lang, live }: { lang: PageLang; live?: ReactNode 
       <HubNearby kind="summit" lang={lang} title={p("nearby")} prefix={prefix} />
       {live}
 
-      {/* Explore by region — continent + country sub-hubs (internal links + discoverability) */}
-      {(() => {
-        const { continents, countries } = regionHubLinks(lang);
-        return (
-          <section className="rounded-3xl glass p-5">
-            <SectionHead title={p("regionExplore")} />
-            <p className="mb-3 mt-0.5 text-xs font-semibold text-ink-soft">{p("byContinent")}</p>
-            <SuggestRow className="flex flex-wrap gap-2">
-              {continents.map((c) => (
-                <Link key={c.slug} href={`${prefix}/mountains/continent/${c.slug}`} className="chip">
-                  {c.label} <span className="text-ink-dim">{fmtNum(c.count, bcp)}</span>
-                </Link>
-              ))}
-            </SuggestRow>
-            <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{p("byCountry")}</p>
-            <SuggestRow className="flex flex-wrap gap-2">
-              {countries.map((c) => (
-                <Link key={c.slug} href={`${prefix}/mountains/country/${c.slug}`} className="group chip-lead">
-                  <span className="flag-dot"><Flag code={c.cc} /></span>
-                  {c.label} <span className="text-ink-dim">{fmtNum(c.count, bcp)}</span>
-                </Link>
-              ))}
-            </SuggestRow>
-          </section>
-        );
-      })()}
+      {/* Geteilt mit Strand-, Ski-, Reisezeit- und Surf-Hub (components/ui/RegionExplore). Der
+          Abschnitt stand hier in einer sofort aufgerufenen Funktion mitten im JSX, nur um
+          regionHubLinks() einmal auszuwerten — das geht eine Zeile weiter oben. */}
+      <RegionExplore
+        heading={p("regionExplore")}
+        continentLabel={p("byContinent")}
+        countryLabel={p("byCountry")}
+        continents={regionLinks.continents}
+        countries={regionLinks.countries}
+        base={path}
+        tag={bcp}
+      />
 
       {/* National highpoints */}
       <section className="rounded-3xl glass p-5">

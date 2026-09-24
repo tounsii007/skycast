@@ -10,16 +10,15 @@ import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import { SURF_SPOTS } from "@/lib/seo/surf-spots";
 import { surfRegionLinks } from "@/lib/seo/surf-region";
 import { slugify } from "@/lib/slug";
-import { Flag } from "@/components/ui/Flag";
 import { FaqList } from "@/components/seo/FaqList";
 import { SurfSpotSearch } from "@/components/seo/SurfSpotSearch";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { webPageLd, itemListLd, trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
-import { OG_LOCALE, isRtlLang, localizedHreflang, type PageLang } from "@/lib/seo/i18n-seo";
+import { BCP47, OG_LOCALE, isRtlLang, localizedHreflang, type PageLang } from "@/lib/seo/i18n-seo";
 import { hasSurfSpotLocale } from "@/lib/seo/surfspot-i18n";
 import { localizedSurfSpotName } from "@/lib/seo/surf-names-l10n";
-import { SuggestRow } from "@/components/ui/SuggestRow";
+import { RegionExplore } from "@/components/ui/RegionExplore";
 
 const HUB_PATH = "/surf-spots";
 
@@ -85,37 +84,16 @@ export function SurfSpotsHubView({ lang, live }: { lang: PageLang; live?: ReactN
       <AdBanner />
       <AdMobileBanner />
 
-      {/* ── Explore by region — continent + country sub-hubs (crawlable internal linking) ── */}
-      {(continents.length > 0 || countries.length > 0) && (
-        <section className="rounded-3xl glass p-5">
-          <h2 className="text-sm font-semibold text-ink">{p("surfspot.regionExplore")}</h2>
-          {continents.length > 0 && (
-            <>
-              <p className="mb-3 mt-2 text-xs font-semibold text-ink-soft">{p("summit.byContinent")}</p>
-              <SuggestRow className="flex flex-wrap gap-2">
-                {continents.map((c) => (
-                  <Link key={c.slug} href={`${prefix}${HUB_PATH}/continent/${c.slug}`} className="chip">
-                    {c.label} <span className="text-ink-dim">{c.count}</span>
-                  </Link>
-                ))}
-              </SuggestRow>
-            </>
-          )}
-          {countries.length > 0 && (
-            <>
-              <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{p("summit.byCountry")}</p>
-              <SuggestRow className="flex flex-wrap gap-2">
-                {countries.map((c) => (
-                  <Link key={c.slug} href={`${prefix}${HUB_PATH}/country/${c.slug}`} className="group chip-lead">
-                    <span className="flag-dot"><Flag code={c.cc} /></span>
-                    {c.label} <span className="text-ink-dim">{c.count}</span>
-                  </Link>
-                ))}
-              </SuggestRow>
-            </>
-          )}
-        </section>
-      )}
+      {/* Geteilt mit Strand-, Ski-, Reisezeit- und Gipfel-Hub (components/ui/RegionExplore). */}
+      <RegionExplore
+        heading={p("surfspot.regionExplore")}
+        continentLabel={p("summit.byContinent")}
+        countryLabel={p("summit.byCountry")}
+        continents={continents}
+        countries={countries}
+        base={`${prefix}${HUB_PATH}`}
+        tag={BCP47[lang]}
+      />
 
       <SurfSpotSearch
         lang={lang}

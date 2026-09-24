@@ -14,6 +14,7 @@ import { SpriteIcon, WAVES_ID } from "@/components/ui/SpriteIcon";
 import { useLocale } from "@/lib/i18n";
 import { CardGrid } from "@/components/ui/CardGrid";
 import { SuggestRow } from "@/components/ui/SuggestRow";
+import { RegionExplore } from "@/components/ui/RegionExplore";
 import { LetterBar } from "@/components/ui/LetterBar";
 import { SearchField } from "@/components/ui/SearchField";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -176,32 +177,17 @@ export function BeachHubView({ lang, places, live }: { lang: string; places: Pla
       <AdBanner />
       <AdMobileBanner />
 
-      {/* ── Explore by region — continent + country sub-hubs ──────────────── */}
-      <section className="rounded-3xl glass p-5">
-        <h2 className="text-sm font-semibold text-ink">{t("beach.regionExplore")}</h2>
-        <p className="mb-3 mt-2 text-xs font-semibold text-ink-soft">{t("beach.byContinent")}</p>
-        <SuggestRow className="flex flex-wrap gap-2">
-          {continentLinks.map((c) => (
-            <Link key={c.slug} href={`${prefix}/beach-weather/continent/${c.slug}`} className="chip">
-              {c.label} <span className="text-ink-dim">{c.count}</span>
-            </Link>
-          ))}
-        </SuggestRow>
-        <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{t("beach.byCountry")}</p>
-        <SuggestRow className="flex flex-wrap gap-2">
-          {countryLinks.map((c) => (
-            <Link key={c.slug} href={`${prefix}/beach-weather/country/${c.slug}`} className="group chip-lead">
-              <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
-              {/* The country name is SERVER-authoritative: it renders in the route language and
-                  the served HTML is what crawlers index. lib/region-names.ts pins the four codes
-                  whose ICU spelling differs between Node and the browser, so the two agree; this
-                  absorbs the residual case of a browser that ships no data for the locale at all
-                  (Electron has none for `is`), the same way the other hubs do. */}
-              <span suppressHydrationWarning>{c.label}</span> <span className="text-ink-dim">{c.count}</span>
-            </Link>
-          ))}
-        </SuggestRow>
-      </section>
+      {/* „Nach Region erkunden" — die Chipreihen auf die Kontinent- und Land-Unterhubs,
+          geteilt mit Ski-, Reisezeit-, Surf- und Gipfel-Hub (components/ui/RegionExplore). */}
+      <RegionExplore
+        heading={t("beach.regionExplore")}
+        continentLabel={t("beach.byContinent")}
+        countryLabel={t("beach.byCountry")}
+        continents={continentLinks}
+        countries={countryLinks}
+          base={`${prefix}/beach-weather`}
+        tag={localeTag}
+      />
 
       {/* ── Filter: search box + A–Z country jump bar ─────────────────────── */}
       <div className="space-y-3">
