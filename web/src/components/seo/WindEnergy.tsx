@@ -14,7 +14,7 @@ import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getWindEnergyCached } from "@/lib/seo/wind-energy-cached";
 import { capacityFactor } from "@/lib/wind-energy-server";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Wind } from "lucide-react";
 import { hasWindEnergyData } from "@/lib/seo/data-quality";
 import { compass, fmtNum, speedUnit } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
@@ -474,7 +474,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
               content: {
                 label: new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
                 value: pct(d.capacityFactorMean),
-                sub: `${p("meanWind")}: ${kmh(d.hubWindMeanKmh)}${d.windDirDominant != null ? ` ${compass(d.windDirDominant, lang)}` : ""}`,
+                sub: `${p("meanWind")}: ${kmh(d.hubWindMeanKmh)}${d.windDirDominant != null ? ` ${compass(d.windDirDominant, lang)}` : ""}${(d.gustMaxKmh ?? 0) / 3.6 >= 25 ? ` · ${p("rating.shutdown")} (${p("gusts")} ${kmh(d.gustMaxKmh)})` : ""}`,
                 accent: ACCENTS.teal,
               },
             }))}
@@ -483,14 +483,30 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
               {data.days.map((d) => {
                 const cf = d.capacityFactorMean ?? 0;
                 const r = genRating(d.capacityFactorMean, d.hubWindMeanKmh);
+                // Eine Boee ueber der Abschaltgrenze ist die Nachricht des Tages: die Anlage
+                // steht dann, egal wie gut der Mittelwert aussieht. Sie stand bisher nirgends,
+                // obwohl gustMaxKmh je Tag vorliegt.
+                const stormy = (d.gustMaxKmh ?? 0) / 3.6 >= 25;
                 return (
                   <div key={d.date} className="flex flex-1 flex-col items-center gap-1.5">
                     <span className="tnum text-[11px] font-semibold text-ink">{pct(d.capacityFactorMean)}</span>
-                    <div className="flex h-24 w-full items-end justify-center">
+                    <div className="relative flex h-24 w-full items-end justify-center">
+                      {/* Dieselben Schwellen wie in der Stundenreihe, damit beide Bilder
+                          dieselbe Hoehe dasselbe bedeuten lassen. Je Spalte gezeichnet — ueber
+                          die Luecken hinweg liest sich daraus eine Linie. */}
+                      {[45, 80].map((t) => (
+                        <span key={t} aria-hidden="true" className="pointer-events-none absolute inset-x-0 h-px" style={{ bottom: `${t}%`, background: "var(--color-ink)", opacity: 0.16 }} />
+                      ))}
                       <div className="w-full max-w-[2.25rem] rounded-t-md" style={{ height: `${Math.max(4, cf * 100)}%`, background: `linear-gradient(to top, ${r?.accent ?? ACCENTS.teal}, ${tint(r?.accent ?? ACCENTS.teal, 55)})` }} />
                     </div>
                     <span className="text-[10px] font-medium capitalize text-ink-soft">{dayColumnLabel(d.date, bcp)}</span>
                     <span className="tnum text-[10px] text-ink-dim">{n(d.hubWindMeanKmh)}</span>
+                    {stormy && (
+                      <span className="inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-semibold" style={{ background: tint(ACCENTS.bad, 14), color: ACCENTS.bad }} title={p("rating.shutdown")}>
+                        <Wind className="size-2.5 shrink-0" aria-hidden="true" />
+                        <span className="tnum">{n(d.gustMaxKmh)}</span>
+                      </span>
+                    )}
                   </div>
                 );
               })}
