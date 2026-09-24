@@ -13,6 +13,7 @@ import { Mountain } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { CardGrid } from "@/components/ui/CardGrid";
 import { SuggestRow } from "@/components/ui/SuggestRow";
+import { RegionExplore } from "@/components/ui/RegionExplore";
 import { LetterBar } from "@/components/ui/LetterBar";
 import { SearchField } from "@/components/ui/SearchField";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -175,37 +176,16 @@ export function SkiHubView({ lang, resorts, live }: { lang: string; resorts: Res
       <AdBanner />
       <AdMobileBanner />
 
-      {/* ── Explore by region — continent + country sub-hubs (crawlable internal linking) ── */}
-      {(continentLinks.length > 0 || countryLinks.length > 0) && (
-        <section className="rounded-3xl glass p-5">
-          <h2 className="text-sm font-semibold text-ink">{t("ski.regionExplore")}</h2>
-          {continentLinks.length > 0 && (
-            <>
-              <p className="mb-3 mt-2 text-xs font-semibold text-ink-soft">{t("beach.byContinent")}</p>
-              <SuggestRow className="flex flex-wrap gap-2">
-                {continentLinks.map((c) => (
-                  <Link key={c.slug} href={`${prefix}/ski-weather/continent/${c.slug}`} className="chip">
-                    {c.label} <span className="text-ink-dim">{c.count}</span>
-                  </Link>
-                ))}
-              </SuggestRow>
-            </>
-          )}
-          {countryLinks.length > 0 && (
-            <>
-              <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{t("beach.byCountry")}</p>
-              <SuggestRow className="flex flex-wrap gap-2">
-                {countryLinks.map((c) => (
-                  <Link key={c.slug} href={`${prefix}/ski-weather/country/${c.slug}`} className="group chip-lead">
-                    <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
-                    {c.label} <span className="text-ink-dim">{c.count}</span>
-                  </Link>
-                ))}
-              </SuggestRow>
-            </>
-          )}
-        </section>
-      )}
+      {/* Geteilt mit Strand-, Reisezeit-, Surf- und Gipfel-Hub (components/ui/RegionExplore). */}
+      <RegionExplore
+        heading={t("ski.regionExplore")}
+        continentLabel={t("beach.byContinent")}
+        countryLabel={t("beach.byCountry")}
+        continents={continentLinks}
+        countries={countryLinks}
+          base={`${prefix}/ski-weather`}
+        tag={localeTag}
+      />
 
       {/* ── Filter: search box + A–Z country jump bar ─────────────────────── */}
       <div className="space-y-3">

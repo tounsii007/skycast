@@ -23,7 +23,7 @@ import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import type { Dest } from "@/lib/seo/travel-destinations";
 import { FaqList } from "@/components/seo/FaqList";
 import { PLACE_GRID } from "@/lib/place-grid";
-import { SuggestRow } from "@/components/ui/SuggestRow";
+import { RegionExplore } from "@/components/ui/RegionExplore";
 
 /** Continent-region → URL slug, for the "explore by region" sub-hub links. Gate mirrors
  *  BT_COUNTRY_MIN / BT_CONTINENT_MIN in besttime-region.ts so every link resolves to a built hub. */
@@ -85,37 +85,15 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
       <AdBanner />
       <AdMobileBanner />
 
-      {/* ── Explore by region — continent + country sub-hubs (crawlable internal linking) ── */}
-      {(continentLinks.length > 0 || countryLinks.length > 0) && (
-        <section className="rounded-3xl glass p-5">
-          <h2 className="text-sm font-semibold text-ink">{t("bt.regionExplore")}</h2>
-          {continentLinks.length > 0 && (
-            <>
-              <p className="mb-3 mt-2 text-xs font-semibold text-ink-soft">{t("beach.byContinent")}</p>
-              <SuggestRow className="flex flex-wrap gap-2">
-                {continentLinks.map((c) => (
-                  <Link key={c.slug} href={`${prefix}/best-time-to-visit/continent/${c.slug}`} className="chip">
-                    {c.label} <span className="text-ink-dim">{c.count}</span>
-                  </Link>
-                ))}
-              </SuggestRow>
-            </>
-          )}
-          {countryLinks.length > 0 && (
-            <>
-              <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{t("beach.byCountry")}</p>
-              <SuggestRow className="flex flex-wrap gap-2">
-                {countryLinks.map((c) => (
-                  <Link key={c.slug} href={`${prefix}/best-time-to-visit/country/${c.slug}`} className="group chip-lead">
-                    <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
-                    {c.label} <span className="text-ink-dim">{c.count}</span>
-                  </Link>
-                ))}
-              </SuggestRow>
-            </>
-          )}
-        </section>
-      )}
+      {/* Geteilt mit Strand-, Ski-, Surf- und Gipfel-Hub (components/ui/RegionExplore). */}
+      <RegionExplore
+        heading={t("bt.regionExplore")}
+        continentLabel={t("beach.byContinent")}
+        countryLabel={t("beach.byCountry")}
+        continents={continentLinks}
+        countries={countryLinks}
+          base={`${prefix}/best-time-to-visit`}
+      />
 
       <section aria-label={t("bt.h1")}>
         <div className={PLACE_GRID}>
