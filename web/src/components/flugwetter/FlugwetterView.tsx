@@ -22,6 +22,7 @@ import {
   crosswindSide,
   gustFactorKt,
   headwindKt,
+  oktaColor,
   oktaLabel,
   windShearKtPer1000,
   type FlightCategory,
@@ -980,6 +981,10 @@ function CloudDecks({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
     { key: "mid", label: t("fw.deckMid"), cover: fw.surface.cloudMid },
     { key: "low", label: t("fw.deckLow"), cover: fw.surface.cloudLow },
   ];
+  // Die tiefe Schicht ab BKN ist die, aus der die Untergrenze entsteht (estimateCeilingFt
+  // rechnet erst ab 50 %). Bisher sahen alle drei Balken gleich aus - die eine Zeile, die
+  // die Flugkategorie macht, war von zwei belanglosen nicht zu unterscheiden.
+  const ceilingDeck = fw.surface.cloudLow >= 50 ? "low" : null;
   return (
     <GlassCard edge="breathe">
       <CardLabel>{t("m.cloud")}</CardLabel>
@@ -988,26 +993,34 @@ function CloudDecks({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
           <HoverTip
             key={d.key}
             className="flex items-center gap-3 rounded-lg"
-            ariaLabel={`${d.label}: ${n0(d.cover, tag)}% · ${oktaLabel(d.cover)}`}
-            tip={{ label: d.label, value: `${n0(d.cover, tag)} %`, sub: oktaLabel(d.cover), accent: ACCENTS.info }}
+            ariaLabel={`${d.label}: ${n0(d.cover, tag)}% · ${oktaLabel(d.cover)}${d.key === ceilingDeck ? ` · ${t("fw.ceiling")}` : ""}`}
+            tip={{
+              label: d.label,
+              value: `${n0(d.cover, tag)} %`,
+              sub: oktaLabel(d.cover),
+              delta: d.key === ceilingDeck ? t("fw.ceiling") : undefined,
+              deltaColor: oktaColor(d.cover),
+              accent: oktaColor(d.cover),
+            }}
           >
             <span className="w-14 shrink-0 text-xs font-medium text-ink-dim">{d.label}</span>
             <div className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-veil">
               <motion.div
                 className="absolute inset-y-0 start-0 rounded-full rtl:-scale-x-100"
-                style={{ background: `linear-gradient(90deg, ${tint(ACCENTS.info, 60)}, ${ACCENTS.info})` }}
+                style={{ background: `linear-gradient(90deg, ${tint(oktaColor(d.cover), 60)}, ${oktaColor(d.cover)})` }}
                 initial={reduce ? false : { width: 0 }}
                 animate={{ width: `${Math.max(0, Math.min(100, d.cover))}%` }}
                 transition={{ duration: 0.6, delay: i * 0.08, ease: [0.2, 0.8, 0.2, 1] }}
               />
             </div>
             <span className="tnum w-9 shrink-0 text-end text-xs font-semibold text-ink">{n0(d.cover, tag)}%</span>
-            <span className="w-9 shrink-0 text-end text-[10px] font-semibold text-ink-dim">{oktaLabel(d.cover)}</span>
+            <span className="w-9 shrink-0 text-end text-[10px] font-semibold" style={{ color: oktaColor(d.cover) }}>{oktaLabel(d.cover)}</span>
           </HoverTip>
         ))}
       </div>
       <div className="mt-3 border-t border-white/[0.06] pt-2.5 text-[11px] text-ink-dim">
-        {t("fw.spread")} {Math.round(fw.surface.spreadC * 10) / 10} °C
+        {/* fmtNum statt roher Division: im Deutschen stand hier „11.4 °C" mit englischem Punkt. */}
+        {t("fw.spread")} {fmtNum(Math.round(fw.surface.spreadC * 10) / 10, tag, { maximumFractionDigits: 1 })} °C
         {fw.levels.length >= 2 && (() => {
           // Turbulence cue = the WORST bulk shear across ADJACENT level pairs, each
           // over its own thickness (a thin-layer measure). Averaging surface→300 hPa

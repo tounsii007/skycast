@@ -193,6 +193,18 @@ export function oktaLabel(coverPct: number): Okta {
   return "OVC";
 }
 
+/** Farbe einer Bedeckung nach ihrer METAR-Gruppe. Eine durchbrochene Decke (BKN) ist die
+ *  Schwelle, ab der eine Schicht als Untergrenze zaehlt - genau darauf stuetzt sich auch
+ *  estimateCeilingFt (>= 50 % tiefe Bewoelkung). Vorher trugen alle drei Schichten dieselbe
+ *  Farbe, egal ob 5 % oder 100 %. */
+export function oktaColor(coverPct: number): string {
+  const g = oktaLabel(coverPct);
+  if (g === "OVC") return ACCENTS.warn;
+  if (g === "BKN") return ACCENTS.mod;
+  if (g === "SCT") return ACCENTS.info;
+  return ACCENTS.good;
+}
+
 export type Trend = "rising" | "falling" | "steady";
 
 /** QNH/pressure trend over the leading samples (±0.5 hPa over the window → trend). */

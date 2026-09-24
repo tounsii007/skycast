@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { ACCENTS } from "./colors";
 import {
   bestRunwayEnd,
   categoryColor,
@@ -17,6 +18,7 @@ import {
   kmhToKt,
   mapFlugwetter,
   mToFt,
+  oktaColor,
   oktaLabel,
   pressureAltitudeFt,
   pressureTrend,
@@ -302,5 +304,19 @@ describe("getFlugwetter — fetch contract (mocked)", () => {
   it("throws flugwetter_<status> on a non-ok upstream", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response("rate", { status: 429 })));
     await expect(getFlugwetter(0, 0)).rejects.toThrow(/flugwetter_429/);
+  });
+});
+
+describe("oktaColor", () => {
+  it("faerbt nach METAR-Gruppe, nicht linear nach Prozent", () => {
+    expect(oktaColor(0)).toBe(ACCENTS.good); // SKC
+    expect(oktaColor(20)).toBe(ACCENTS.good); // FEW
+    expect(oktaColor(40)).toBe(ACCENTS.info); // SCT
+    expect(oktaColor(70)).toBe(ACCENTS.mod); // BKN — ab hier entsteht eine Untergrenze
+    expect(oktaColor(100)).toBe(ACCENTS.warn); // OVC
+  });
+
+  it("nimmt dieselbe Grenze wie oktaLabel", () => {
+    expect(oktaColor(60)).toBe(oktaColor(70));
   });
 });
