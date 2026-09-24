@@ -22,7 +22,11 @@ node scripts/hub-audit/measure.mjs beach 320,360,390   # nur eine Seite, nur sch
    Sichtbarkeits-, Hoechstbreiten- und Hoehenklassen aus `lib/ads/adConfig`.
 2. `build-css.mjs` baut **die echte `globals.css`** (Theme, `@utility chip`, `suggest-row`,
    `hub-grid`) ueber Tailwind, mit dem gerenderten HTML als zusaetzlicher Klassenquelle.
-3. `measure.mjs` laedt jede Seite in Chromium, in der **Seitenhuelle der App** (Seitenleiste ab
+3. `measure.mjs` laedt jede Seite in Chromium — **unter 640 px mit grobem Zeiger**
+   (`isMobile`/`hasTouch`), denn daran haengt eine ganze Schicht CSS, die ein schmales
+   Desktop-Fenster nie einschaltet: `pointer-coarse:min-h-11` am Mehr-Knopf, die 44-px-Mindest-
+   groesse jedes Chips unter `@media (hover: none)`, und jede `hover:`-Regel, die dort nicht
+   greift — in der **Seitenhuelle der App** (Seitenleiste ab
    `lg`, Navigationsschiene `md`–`lg`, `main` mit `px-4 sm:px-6`, Deckel 1.640 px), und
    vermisst jedes Element.
 
