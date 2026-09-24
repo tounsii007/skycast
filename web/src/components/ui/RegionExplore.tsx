@@ -1,5 +1,6 @@
-// KEIN "use client": drei der fuenf Hubs, die diesen Abschnitt zeigen, sind Server-Komponenten
-// (Surf, Gipfel), zwei sind Client-Komponenten (Strand, Ski, Reisezeit). Ein Baustein ohne
+// KEINE Client-Direktive: zwei der fuenf Hubs, die diesen Abschnitt zeigen, sind
+// Server-Komponenten (Surf, Gipfel), drei sind Client-Komponenten (Strand, Ski, Reisezeit).
+// Ein Baustein ohne
 // eigene Haken passt in beide Welten — und deshalb nimmt er auch einen BASISPFAD statt zweier
 // Funktionen: eine Funktion laesst sich nicht als Requisite ueber die Server-Client-Grenze
 // reichen, ein String schon.

@@ -4,10 +4,10 @@
  * Die A–Z-Leiste der Verzeichnisseiten — einmal, statt dreimal abgeschrieben.
  *
  * Strand-Hub, Ski-Hub und Laenderatlas fuehrten dieselbe Leiste, bis auf zwei Stellen Zeichen
- * fuer Zeichen gleich. Die eine Abweichung war ein Fehler: auf zwei der drei Hubs lautete die
- * Hover-Regel `bg-veil … hover:bg-veil` — die Flaeche ist bereits `bg-veil`, die Taste aenderte
- * beim Ueberfahren also ihren Hintergrund NICHT. Der Laenderatlas hatte `hover:bg-veil-strong`
- * und damit recht; die Leiste traegt es jetzt ueberall (24.09.2026).
+ * fuer Zeichen gleich. Die eine Abweichung war ein Fehler: auf zwei der drei Hubs wies die
+ * Hover-Regel auf dieselbe Flaeche, die die Taste ohnehin schon trug (`bg-veil`) — beim
+ * Ueberfahren aenderte sich also nichts. Der Laenderatlas hatte die staerkere Flaeche und damit
+ * recht; die Leiste traegt sie jetzt ueberall (24.09.2026).
  *
  * Die Buchstaben selbst kommen aus lib/letter-index und stehen im ALPHABET DES LESERS — fuer
  * Chinesisch gar keine, denn ein A–Z-Register ist dort keine Hilfe. Ein Buchstabe ohne Eintrag
