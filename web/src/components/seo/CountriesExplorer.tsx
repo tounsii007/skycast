@@ -239,7 +239,13 @@ export function CountriesExplorer({ countries, temps, lang, ssr }: { countries: 
           onChange={(e) => { setQuery(e.target.value); if (e.target.value) setLetter(null); }}
           placeholder={t("ctry.search")}
           aria-label={t("ctry.search")}
-          className="w-full rounded-full glass py-3 ps-11 pe-4 text-sm text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
+          // 16 px, NICHT 14. Ein iPhone zoomt die ganze Seite heran, sobald ein Eingabefeld mit
+          // weniger als 16 px Schrift den Fokus bekommt — und weil der Viewport dieser App
+          // (lib/seo/root-metadata) bewusst KEIN maximum-scale setzt (das nimmt Sehbehinderten
+          // das Vergroessern), passiert das hier wirklich. Der Leser tippt ins Suchfeld, die Seite
+          // springt, und er muss von Hand wieder herauszoomen. Die uebrigen zehn Suchfelder der
+          // Hubs standen laengst auf text-base; diese drei nicht. (24.09.2026)
+          className="w-full rounded-full glass py-3 ps-11 pe-4 text-base text-ink outline-none placeholder:text-ink-dim focus:ring-1 focus:ring-brand/50"
         />
       </div>
 

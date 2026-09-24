@@ -101,7 +101,8 @@ export function CountryCities({
           onChange={(e) => setQ(e.target.value)}
           placeholder={t("search.placeholder")}
           aria-label={t("act.search")}
-          className="w-full bg-transparent py-2 text-sm text-ink outline-none placeholder:text-ink-dim"
+          // 16 px, damit ein iPhone beim Fokus nicht die Seite heranzoomt — siehe CountriesExplorer.
+          className="w-full bg-transparent py-2 text-base text-ink outline-none placeholder:text-ink-dim"
         />
         {loading && <Loader2 className="size-4 shrink-0 animate-spin text-brand" aria-hidden="true" />}
       </div>
