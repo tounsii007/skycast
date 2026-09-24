@@ -159,8 +159,9 @@ export function MountainRegionHub({
         />
       </div>
 
+      {/* Hoefliche Meldung fuer Screenreader — siehe BeachHubView. */}
       {filtered.length === 0 ? (
-        <p className="py-12 text-center text-sm text-ink-dim">{p("none")}</p>
+        <p role="status" className="py-12 text-center text-sm text-ink-dim">{p("none")}</p>
       ) : (
         <section className="rounded-3xl glass p-5">
           <SuggestRow className="flex flex-wrap gap-2" forceOpen={query.trim() !== ""}>

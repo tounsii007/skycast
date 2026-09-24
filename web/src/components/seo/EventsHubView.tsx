@@ -398,6 +398,7 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${active ? "bg-brand text-on-brand shadow-sm" : "glass text-ink-soft hover:text-ink hover:ring-1 hover:ring-brand/30"}`}
             >
               {/* opacity-80, not -70: on the brand fill the count sat at 4.48:1 (ui-audit 12.09.2026). */}
+              {/* Hoefliche Meldung fuer Screenreader — siehe BeachHubView. */}
               {f.label} <span className={active ? "opacity-80" : "text-ink-dim"}>{fmtNum(filterCount(f.key), tag)}</span>
             </button>
           );
@@ -455,7 +456,7 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
           after the first region: the page is an extremely long scroll on a phone, so mobile ends
           up with 3 units against 2 on desktop — deliberately, since ~72 % of visits are phones. */}
       {groups.length === 0 && (
-        <motion.p variants={item} className="py-12 text-center text-sm text-ink-dim">{t("evh.none")}</motion.p>
+        <motion.p role="status" variants={item} className="py-12 text-center text-sm text-ink-dim">{t("evh.none")}</motion.p>
       )}
 
       {groups.map((g, i) => (

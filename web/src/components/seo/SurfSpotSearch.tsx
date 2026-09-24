@@ -118,8 +118,9 @@ export function SurfSpotSearch({
         />
       </div>
 
+      {/* Hoefliche Meldung fuer Screenreader — siehe BeachHubView. */}
       {filtered.length === 0 ? (
-        <p className="py-12 text-center text-sm text-ink-dim">{ps(lang, "surfspot.none")}</p>
+        <p role="status" className="py-12 text-center text-sm text-ink-dim">{ps(lang, "surfspot.none")}</p>
       ) : grouped && groups ? (
         // Sechs Laenderbloecke offen, der Rest hinter dem Knopf — und in jedem Block drei bis
         // fuenf Spots statt aller 45. Die Suche darueber bleibt der schnelle Weg zu allem.
