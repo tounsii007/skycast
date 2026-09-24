@@ -9,6 +9,15 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## 2026-09-24 (pre-versioning) — 2026-09-24
+
+- Changed: origin/main (Adblock-Hinweis in 34 Sprachen) in die Ansichten-Modernisierung (cebff97)
+- Changed: origin/main (Sprachdurchsicht, Ops, SEO) in die Ansichten-Modernisierung (6110d41)
+
+## v1.34.38 — 2026-09-24
+
+- Docs: **changelog:** Changelog neu erzeugt (243063e)
+
 ## v1.34.37 — 2026-09-24
 
 - Added: **mountain, farming:** Iterationen 14-16 - Wind, Schneehoehe und Verdunstung tragen ihre Bewertung (9922075)
@@ -108,18 +117,16 @@ series occasionally interleaves where a shared file was touched.
 ## v1.34.13 — 2026-09-24
 
 - Added: **wind:** Iteration 2 - das Hoehenprofil zeigt den Ertrag, nicht nur den Wind (8fd432d)
+- Fixed: **l10n:** das Wort ueber jeder Anzeige fehlte in acht Sprachen (5f0ca53)
 
 ## v1.34.12 — 2026-09-24
 
 - Added: **wind:** Iteration 1 - der Ertragsverlauf, den es schon gab (1e7cca7)
+- Added: **l10n:** Adblock-Hinweis in allen 34 Sprachen statt in 17 (802f3f3)
 
 ## v1.34.11 — 2026-09-24
 
 - Docs: **changelog:** Changelog nach dem Merge neu erzeugt (1e132cc)
-
-## 2026-09-24 (pre-versioning) — 2026-09-24
-
-- Changed: origin/main (Sprachdurchsicht, Ops, SEO) in die Ansichten-Modernisierung (6110d41)
 
 ## v1.34.10 — 2026-09-24
 
