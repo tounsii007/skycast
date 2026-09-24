@@ -42,6 +42,14 @@ import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { isRetiredView } from "@/lib/seo/retired-views";
 
+// Die drei Kennpunkte der Leistungskurve, an ihren Windgeschwindigkeiten (m/s) — dieselben
+// Werte, mit denen capacityFactor() rechnet (V_IN 3, V_RATED 12, V_OUT 25).
+const CURVE_MARKS = [
+  { v: 3, key: "powerCurveCutIn", color: ACCENTS.info },
+  { v: 12, key: "powerCurveRated", color: ACCENTS.good },
+  { v: 25, key: "powerCurveCutOut", color: ACCENTS.bad },
+] as const;
+
 /** Capacity-factor → generation-rating key + accent colour. Storm shutdown (wind ≥ cut-out) is its
  *  own state because the capacity factor there is 0 for the opposite reason to a calm. */
 function genRating(cf: number | null, hubWindKmh: number | null): { key: string; accent: string } | null {
@@ -176,6 +184,24 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
   for (let v = 0; v <= V_MAX; v += 0.5) curvePts.push({ v, cf: capacityFactor(v * 3.6) ?? 0 });
   const curveD = curvePts.map((pt, i) => `${i === 0 ? "M" : "L"}${x(pt.v).toFixed(1)},${y(pt.cf).toFixed(1)}`).join(" ");
   const areaD = `${curveD} L${x(V_MAX).toFixed(1)},${H} L0,${H} Z`;
+  // Wo liegt DIESER Ort auf der Kurve? Die kommenden 48 Stunden, in 1-m/s-Faecher sortiert und
+  // als blasses Histogramm unter die Kurve gelegt. Genau so liest ein Standortgutachten sich:
+  // die Leistungskurve ist die Anlage, die Verteilung ist der Ort — erst beide zusammen sagen,
+  // was herauskommt. Ohne sie stand hier auf 60.000 Stadtseiten dieselbe Linie.
+  const histo = (() => {
+    const bins = new Array(V_MAX + 1).fill(0) as number[];
+    let total = 0;
+    for (const h of data.hours) {
+      if (h.hubWindKmh == null) continue;
+      const v = Math.min(V_MAX, Math.round(h.hubWindKmh / 3.6));
+      bins[v] += 1;
+      total += 1;
+    }
+    if (total < 12) return null;
+    const max = Math.max(...bins);
+    return { bins, total, max };
+  })();
+
   const vCur = cur.hubWindKmh != null ? cur.hubWindKmh / 3.6 : null;
   const cfCur = cur.capacityFactor ?? 0;
   // One hover column per integer wind speed across the curve.
@@ -388,6 +414,18 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
             </defs>
             {/* rated plateau band (12–25 m/s) */}
             <rect x={x(12)} y={0} width={x(25) - x(12)} height={H} fill={tint(ACCENTS.good, 8)} />
+            {/* Die Windverteilung dieses Ortes, blass hinter der Kurve: hoechstens 55 % der
+                Hoehe, damit sie die Kurve stuetzt statt sie zu ueberlagern. */}
+            {histo?.bins.map((c, v) => (c > 0 ? (
+              <rect
+                key={v}
+                x={x(v) - (W / V_MAX) * 0.42}
+                width={(W / V_MAX) * 0.84}
+                y={H - (c / histo.max) * H * 0.55}
+                height={(c / histo.max) * H * 0.55}
+                fill={tint(ACCENTS.info, 30)}
+              />
+            ) : null))}
             <path d={areaD} fill="url(#we-fill)" />
             <path d={curveD} fill="none" stroke={ACCENTS.teal} strokeWidth={2} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
             {vCur != null && vCur <= V_MAX && (
@@ -398,10 +436,27 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
             )}
           </svg>
         </ScrubOverlay>
-        <div className="mt-2 flex items-center justify-between text-[10px] text-ink-dim">
-          <span>{p("powerCurveCutIn")}</span>
-          <span>{p("powerCurveRated")}</span>
-          <span>{p("powerCurveCutOut")}</span>
+        {/* Die drei Schwellen SITZEN jetzt, wo sie gelten: Einschalten bei 3, Nennleistung bei 12,
+            Abschalten bei 25 von 28 m/s. Vorher standen dieselben drei Beschriftungen mit
+            justify-between gleichverteilt — "Nennleistung ~12 m/s" also bei 50 % statt bei 43 %,
+            und "Abschalten ~25 m/s" am rechten Rand statt bei 89 %. Die aeusseren beiden haengen
+            an ihrer Kante, damit sie nicht aus der Karte laufen. */}
+        <div className="relative mt-2 h-8 text-[10px] text-ink-dim" dir="ltr">
+          {CURVE_MARKS.map((m, i) => {
+            const leftPct = (m.v / V_MAX) * 100;
+            const isFirst = i === 0;
+            const isLast = i === CURVE_MARKS.length - 1;
+            return (
+              <span
+                key={m.v}
+                className={`absolute top-0 flex flex-col ${isFirst ? "items-start" : isLast ? "items-end" : "-translate-x-1/2 items-center"}`}
+                style={isLast ? { right: `${100 - leftPct}%` } : { left: `${leftPct}%` }}
+              >
+                <span className="h-2 w-px" style={{ background: m.color, opacity: 0.6 }} aria-hidden="true" />
+                <span className="mt-0.5 whitespace-nowrap">{p(m.key)}</span>
+              </span>
+            );
+          })}
         </div>
       </section>
 
