@@ -34,6 +34,10 @@ interface Props {
   /** A shaded reference band between two y-values (e.g. an optimal range), drawn
    *  behind the curve so "is this in the good zone?" reads at a glance. */
   band?: { from: number; to: number; color?: string };
+  /** Mehrere Referenzbaender statt eines. Gedacht fuer Skalen, deren Grenzen gestaffelt sind —
+   *  die Flugkategorien etwa enden bei 1000 UND bei 3000 ft, und eine Linie allein sagt einem
+   *  Piloten nur die halbe Lage. Wird zusaetzlich zu `band` gezeichnet. */
+  bands?: Array<{ from: number; to: number; color?: string; opacity?: number }>;
   /** A straight reference line across the full width (e.g. an OLS trend line),
    *  given as its y-values at the first and last x. Drawn on top, dashed, using
    *  the same y-scale as the series so it reads as "the fitted trend". */
@@ -105,6 +109,7 @@ export function Sparkline({
   times,
   baseline = false,
   band,
+  bands,
   overlayLine,
   zeroBaseline = false,
   formatValue,
@@ -310,6 +315,14 @@ export function Sparkline({
             <rect x={0} y={Math.min(yA, yB)} width={w} height={Math.abs(yA - yB)} fill={band.color ?? color} fillOpacity={0.12} />
           );
         })()}
+
+        {bands?.map((b, i) => {
+          const yA = yOf(b.from);
+          const yB = yOf(b.to);
+          return (
+            <rect key={i} x={0} y={Math.min(yA, yB)} width={w} height={Math.abs(yA - yB)} fill={b.color ?? color} fillOpacity={b.opacity ?? 0.1} />
+          );
+        })}
 
         {baseline && (
           <line

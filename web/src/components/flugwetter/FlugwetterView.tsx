@@ -801,7 +801,14 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
                 height={120}
                 interactive
                 zeroBaseline
-                band={{ from: 0, to: 1000, color: ACCENTS.bad }}
+                // Alle drei Grenzen, nicht nur die unterste: eine Decke bei 2500 ft ist kein
+                // IFR, aber eben auch kein VFR mehr. Mit nur dem IFR-Band sah so eine Stunde
+                // aus wie freier Himmel. Von unten nach oben LIFR / IFR / MVFR — darueber VFR.
+                bands={[
+                  { from: 0, to: 500, color: categoryColor("LIFR"), opacity: 0.16 },
+                  { from: 500, to: 1000, color: categoryColor("IFR"), opacity: 0.13 },
+                  { from: 1000, to: 3000, color: categoryColor("MVFR"), opacity: 0.1 },
+                ]}
                 formatValue={(v) => `${n0(v, tag)} ft`}
                 tip={(i) => {
                   const dft = hours[i].ceilingFt - hours[0].ceilingFt;
@@ -824,7 +831,11 @@ function CategoryTimeline({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string })
                 height={120}
                 interactive
                 zeroBaseline
-                band={{ from: 0, to: 3, color: ACCENTS.bad }}
+                bands={[
+                  { from: 0, to: 1, color: categoryColor("LIFR"), opacity: 0.16 },
+                  { from: 1, to: 3, color: categoryColor("IFR"), opacity: 0.13 },
+                  { from: 3, to: 5, color: categoryColor("MVFR"), opacity: 0.1 },
+                ]}
                 formatValue={(v) => `${Math.round(v * 10) / 10} SM`}
                 tip={(i) => {
                   const dsm = hours[i].visibilitySm - hours[0].visibilitySm;
