@@ -361,7 +361,10 @@ export function CitiesDirectory({ groups, popular, lang, live }: { groups: DirGr
                     <div className="relative flex items-center justify-between gap-3">
                       <h3 className="flex min-w-0 items-center gap-2">
                         <Flag code={g.cc} className="size-4 shrink-0 rounded-[3px]" />
-                        <span suppressHydrationWarning className="truncate text-sm font-semibold text-ink">{g.label}</span>
+                        {/* Zwei Zeilen statt drei Punkte: bei 320 px bleiben dem Namen nach Polsterung, Flagge
+                      und Zaehler 167 px, "Vereinigte Arabische Emirate" braucht 200 (hub-audit, 24.09.2026).
+                      Der Zaehler bleibt shrink-0 — es wandert nichts, die Karte wird eine Zeile hoeher. */}
+                        <span suppressHydrationWarning className="line-clamp-2 hyphens-auto text-sm font-semibold leading-snug text-ink">{g.label}</span>
                       </h3>
                       {g.count > 0 && (
                         <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-veil px-2 py-0.5 text-[11px] font-semibold tabular-nums text-ink-dim">
