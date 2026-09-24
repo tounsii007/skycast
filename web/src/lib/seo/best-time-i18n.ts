@@ -34,6 +34,15 @@ const BASE: Record<string, Record<string, string>> = {
     tempNote: "Green months are the most comfortable to visit.",
     avgRainfall: "Average rainfall",
     rainNote: "Monthly precipitation total, in millimetres.",
+    // The rainfall row's bands. Measured against THIS place's own wettest month, not an absolute
+    // mm scale: 80 mm is a downpour in Seville and a dry spell in Cherrapunji, and a scale that
+    // called both the same would be describing the latitude rather than the month.
+    "rainBand.dry": "Dry",
+    "rainBand.light": "Light",
+    "rainBand.wet": "Wet",
+    "rainBand.wettest": "Wettest",
+    driestMonth: "Driest",
+    wettestMonth: "Wettest",
     seasonBySeason: "Season by season",
     climateDetail: "The climate in detail",
     hottestDay: "Hottest day (10 yr)",
@@ -91,6 +100,12 @@ const BASE: Record<string, Record<string, string>> = {
     tempNote: "Grüne Monate sind am angenehmsten für einen Besuch.",
     avgRainfall: "Durchschnittlicher Niederschlag",
     rainNote: "Monatliche Niederschlagssumme in Millimetern.",
+    "rainBand.dry": "Trocken",
+    "rainBand.light": "Wenig",
+    "rainBand.wet": "Nass",
+    "rainBand.wettest": "Am nassesten",
+    driestMonth: "Trockenster Monat",
+    wettestMonth: "Nassester Monat",
     seasonBySeason: "Jahreszeit für Jahreszeit",
     climateDetail: "Das Klima im Detail",
     hottestDay: "Heißester Tag (10 J.)",

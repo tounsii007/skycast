@@ -47,6 +47,7 @@ import { HolidayCompareStrip } from "@/components/seo/HolidayCompareStrip";
 import { AdBanner, AdInArticle, AdMobileBanner, AdRectangle } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { AnimatedBars } from "@/components/seo/AnimatedBars";
+import { rainBandOf, type RainBandKey } from "@/lib/seo/rain-band";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryLabel } from "@/lib/seo/ld-place-labels";
@@ -403,7 +404,36 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
     humidity: beachT("humidity"),
     legend: (["ideal", "good", "fair", "avoid"] as Band[]).map((b) => ({ label: t(`band.${b}`), color: BAND_COLOR[b] })),
   };
-  const rainBars = precs.map((r, m) => ({ label: MONTHS_SHORT[m], value: nn(r) ? Math.max(0, round(r)) : 0, color: ACCENTS.info }));
+  // ── Die Regenreihe bekommt eine Bewertung ─────────────────────────────────────────────
+  // Alle zwoelf Balken standen in derselben Farbe: laenger und kuerzer war die ganze Aussage.
+  // Gestuft wird gegen den NASSESTEN Monat DIESES Ortes, nicht gegen eine feste Millimeter-
+  // skala - 80 mm sind in Sevilla ein Wolkenbruch und in Cherrapunji eine Trockenphase, und
+  // eine Skala, die beide gleich nennt, beschreibt den Breitengrad statt den Monat.
+  //
+  // Die Temperaturreihe braucht das nicht: sie traegt seit jeher BAND_COLOR, also die
+  // Komfortbewertung aus evalMonth().
+  const rainMax = Math.max(0, ...precs.filter(nn).map((r) => r as number));
+  // Die Regel selbst liegt rein in lib/seo/rain-band; hier haengt nur die Farbe daran.
+  const RAIN_BAND_COLOR: Record<RainBandKey, string> = {
+    wettest: ACCENTS.info,
+    wet: tint(ACCENTS.info, 70),
+    light: tint(ACCENTS.info, 45),
+    dry: tint(ACCENTS.info, 22),
+  };
+  const bandOf = (r: number | null) => rainBandOf(r, rainMax);
+  const rainBars = precs.map((r, m) => ({ label: MONTHS_SHORT[m], value: nn(r) ? Math.max(0, round(r)) : 0, color: RAIN_BAND_COLOR[bandOf(r)] }));
+  // Der trockenste und der nassesteste Monat - die zwei Werte, wegen derer man eine
+  // Niederschlagsreihe ueberhaupt ansieht, und die nirgends auf der Seite standen.
+  const rainMonths = precs.map((r, m) => ({ m, r })).filter((x) => nn(x.r)) as Array<{ m: number; r: number }>;
+  const driestMonth = rainMonths.length >= 2 ? rainMonths.reduce((a, b) => (b.r < a.r ? b : a)) : null;
+  const wettestMonth = rainMonths.length >= 2 ? rainMonths.reduce((a, b) => (b.r > a.r ? b : a)) : null;
+  // Die Stufe je Monat vorgelesen. Die Millimeter selbst stehen schon im aria-label der
+  // Monatskacheln darueber und in der Monatstabelle - wiederholt wird hier NICHT die Zahl,
+  // sondern das Wort zur Farbe, das es bisher nirgends gab.
+  const rainBandText = rainMonths.length >= 2
+    // Monate ohne Messwert werden uebersprungen, statt still als "trocken" durchzugehen.
+    ? precs.map((r, m) => (nn(r) ? `${MONTHS_LONG[m]}: ${t(`rainBand.${bandOf(r)}`)}` : null)).filter(Boolean).join(". ")
+    : null;
 
   const outlook = (forecast?.daily ?? []).slice(0, 16).map((d) => ({ date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), pop: round(d.precipitationProbability) }));
 
@@ -515,7 +545,28 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
       {/* Rainfall gets its OWN full-width row so all 12 months + values fit (no overflow). */}
       <section className="rounded-3xl glass p-5">
         <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink"><Umbrella className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />{t("avgRainfall")}</h2>
+        {(driestMonth || wettestMonth) && (
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            {driestMonth && (
+              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(ACCENTS.good, 14), color: ACCENTS.good }}>
+                {t("driestMonth")}
+                <span className="font-medium opacity-80">{MONTHS_LONG[driestMonth.m]}</span>
+                <span className="tnum font-medium opacity-80" dir="ltr">{round(driestMonth.r)} mm</span>
+              </span>
+            )}
+            {wettestMonth && (
+              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(ACCENTS.info, 14), color: ACCENTS.info }}>
+                {t("wettestMonth")}
+                <span className="font-medium opacity-80">{MONTHS_LONG[wettestMonth.m]}</span>
+                <span className="tnum font-medium opacity-80" dir="ltr">{round(wettestMonth.r)} mm</span>
+              </span>
+            )}
+          </div>
+        )}
         <div className="mt-3"><AnimatedBars bars={rainBars} unit="mm" height={72} /></div>
+        {/* Nur die Stufe, nicht die Millimeter: die stehen schon im aria-label der Monatskacheln
+            und in der Monatstabelle. Was fehlte, war das Wort zur Farbe. */}
+        {rainBandText && <p className="sr-only">{rainBandText}</p>}
         <p className="mt-3 text-[11px] text-ink-dim">{t("rainNote")}</p>
       </section>
 
