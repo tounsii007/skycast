@@ -9,6 +9,18 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## 2026-09-24 (pre-versioning) — 2026-09-24
+
+- Changed: origin/main (Sprachdurchsicht, Ops, SEO) in die Ansichten-Modernisierung (6110d41)
+
+## v1.34.10 — 2026-09-24
+
+- Maintenance: **ts:** .next-base-Typen in tsconfig, wie schon .next-audit (54fb02e)
+
+## v1.34.9 — 2026-09-23
+
+- Docs: **changelog:** Changelog neu erzeugt (9adaab3)
+
 ## v1.34.8 — 2026-09-23
 
 - Added: **heat:** Iteration 5 - der Ausblick sagt auch, wie lange es anhaelt (223e47a)
@@ -105,45 +117,54 @@ series occasionally interleaves where a shared file was touched.
 
 - Added: **pollen:** Iteration 2 - die sechs Arten nach Belastung, mit Messbalken und Tagesmaximum (2a82f7f)
 
+## v1.33.83 — 2026-09-23
+
+- Added: **ads:** Adblock-Hinweis fragt, statt nur zu schliessen - zwei benannte Wege (cd32ce7)
+- Docs: **changelog:** Changelog neu erzeugt (02d2738)
+
 ## v1.33.84 — 2026-09-23
 
 - Fixed: **pollen:** Iteration 1 - Zeitfenster auf der Achse, und Regen in acht Tagen ist keine Entlastung (bf14e5b)
 
-## v1.33.83 — 2026-09-23
-
-- Docs: **changelog:** Changelog neu erzeugt (02d2738)
-
 ## v1.33.82 — 2026-09-23
 
 - Added: **ui:** Luftqualitaet Iteration 7 - Gliederung und ein Ausgang ohne Messwert (c15d439)
+- Docs: **seo:** der Soft-404 ist dokumentiertes Next-Verhalten - Waechter statt Umbau (4e63ce1)
 
 ## v1.33.81 — 2026-09-23
 
 - Added: **ui:** Luftqualitaet Iteration 6 - der Treiber steht ueber der Wand, nicht darunter (5206443)
+- Fixed: **api:** eine mittelgrosse Stadt behaelt ihren eigenen Slug gegen einen fremden Alias (v1.33.81, api 1.3.6) (5985ff6)
 
 ## v1.33.80 — 2026-09-23
 
 - Added: **ui:** Luftqualitaet Iteration 5 - der Hub spricht dieselbe Sprache wie die Ortsseite (835994f)
+- Fixed: **seo:** best-time-Laenderhubs zaehlen den ganzen Bestand, nicht den Anzeige-Ausschnitt (45ee98d)
 
 ## v1.33.79 — 2026-09-23
 
 - Added: **ui:** Luftqualitaet Iteration 4 - Schwellen im Verlauf, die aktuelle Stunde markiert (20c7be3)
+- Docs: **ops:** Timer-Kommentar korrigiert - es gibt auf diesem Host kein Tagestief (9111f7e)
 
 ## v1.33.78 — 2026-09-23
 
 - Added: **ui:** Luftqualitaet Iteration 3 - "Was das heisst" beantwortet drei Fragen einzeln (2fc5edc)
+- Fixed: **ops:** Nachtrags-Sperre an jeden fail2ban-Start haengen, nicht nur an Boot und Timer (33d2596)
 
 ## v1.33.77 — 2026-09-23
 
 - Added: **ui:** Luftqualitaet Iteration 2 - Schadstoffe nach Belastung, Messbalken statt Segmente (ef1f881)
+- Fixed: **l10n:** Sprachdurchsicht Welle B - SEO-Seiten bg, tr, fi, ca, et, pl, fa, ru, ar, lt (18f14a9)
 
 ## v1.33.76 — 2026-09-23
 
 - Added: **ui:** Luftqualitaet Iteration 1 - Tendenz, Spitzenstunde, Baenderskala (02777f1)
+- Changed: **ops:** Nebendomain-Sonden sichtbar machen, Scanner-Netze sperren, Sperren nachtragen (23e3a6e)
 
 ## v1.33.75 — 2026-09-23
 
 - Maintenance: **dev:** .next-base gehoert ignoriert wie .next-audit (333448e)
+- Changed: **ops:** Alibaba-Flotte, Amzn-SearchBot und AionBot gesperrt (da472eb)
 
 ## v1.33.74 — 2026-09-22
 
