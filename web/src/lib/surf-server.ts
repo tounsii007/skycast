@@ -79,6 +79,9 @@ export interface SurfData {
   /** True when the marine grid resolves a wave height here — i.e. the point is at/near a coast. */
   hasSurfData: boolean;
   hours: SurfHour[];
+  /** Index der AKTUELLEN Stunde in `hours` — dieselbe Angabe, die HeatStress-, WindEnergy- und
+   *  SoaringData mitliefern. Die Ansicht schneidet ihr Tagesfenster daran. */
+  nowIndex: number;
   days: SurfDay[];
 }
 
@@ -196,6 +199,7 @@ export async function getSurfDirect(lat: number, lon: number, revalidate = 1800)
       sst: m1(cn("sea_surface_temperature") ?? hours[iNow]?.sst ?? null),
     },
     quality: surfQuality(curWaveH, curWaveP),
+    nowIndex: iNow,
     hasSurfData: finite(curWaveH),
     hours,
     days,

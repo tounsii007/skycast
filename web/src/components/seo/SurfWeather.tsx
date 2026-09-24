@@ -15,6 +15,10 @@ import { citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getSurfCached } from "@/lib/seo/surf-cached";
+import { surfQuality } from "@/lib/surf-server";
+import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
+import { aqiUi } from "@/lib/seo/seo-page-labels";
+import { formatHours } from "@/lib/seo/tz-offset";
 import { nearbySurfSpots, nearbySurfSpotsWithKm } from "@/lib/seo/surf-spots";
 import { slugify } from "@/lib/slug";
 import { hasSurfData } from "@/lib/seo/data-quality";
@@ -39,6 +43,16 @@ import { placeLabels } from "@/lib/seo/ld-place-labels";
 // Surf palette: teal for the sea, info-blue for swell.
 const SEA = ACCENTS.teal;
 const SWELL = ACCENTS.info;
+
+// Die fuenf Guete-Stufen als Farbrampe — flach und schlecht treten zurueck, gut und episch
+// leuchten. Dieselbe Einstufung, die surfQuality() liefert; die Ansicht erfindet keine zweite.
+const TIER_COLOR: Record<string, string> = {
+  flat: ACCENTS.info,
+  poor: ACCENTS.info,
+  fair: ACCENTS.mod,
+  good: ACCENTS.good,
+  epic: ACCENTS.teal,
+};
 
 // `slug` (the requested segments) is still accepted for route parity but deliberately NOT read:
 // every URL this page publishes about itself is derived from the RESOLVED `city`.
@@ -127,6 +141,40 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
     return e > 0.01 ? (sw * sw) / e : null;
   })();
   const qLabel = p(`quality.${qTier}`);
+
+  // ── Der Tagesverlauf ────────────────────────────────────────────────────────────────────
+  // data.hours liegt seit jeher im Datensatz — Wellenhoehe, Periode, Duenung und Windsee je
+  // Stunde — und wurde von dieser Ansicht NIE gezeichnet. Die Seite zeigte einen Momentanwert
+  // und einen Tagesausblick; dazwischen lag genau das Fenster, in dem man ins Wasser geht.
+  const hourWin = data.hours.slice(data.nowIndex, data.nowIndex + 24).filter((h) => h.waveH != null);
+  const hm = (iso: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+  const maxHourWave = Math.max(0.5, ...hourWin.map((h) => h.waveH ?? 0));
+  const hourTiers = hourWin.map((h) => surfQuality(h.waveH, h.waveP)?.tier ?? "flat");
+  const hourBars: HourBar[] = hourWin.map((h, i) => {
+    // Der Duenungsanteil, ueber die ENERGIE gerechnet (H²) — genau wie fuer die Kachel oben:
+    // er trennt sauberen Grundseegang von windgepeitschtem Kabbelwasser.
+    const sw = h.swellH, ww = h.windWaveH;
+    const e = sw != null && ww != null ? sw * sw + ww * ww : 0;
+    const share = e > 0.01 ? (sw as number) * (sw as number) / e : null;
+    return {
+      t: h.time,
+      pct: Math.max(4, Math.round(((h.waveH ?? 0) / maxHourWave) * 100)),
+      color: TIER_COLOR[hourTiers[i]],
+      label: `${hm(h.time)} · ${mtr(h.waveH)} · ${sec(h.waveP)}${share != null ? ` · ${p("swell")} ${fmtPercent(share, bcp)}` : ""}`,
+    };
+  });
+  const goodHours = hourTiers.filter((t) => t === "good" || t === "epic").length;
+  const flatHours = hourTiers.filter((t) => t === "flat" || t === "poor").length;
+  const hourSpansText = (() => {
+    const spans: Array<{ k: string; from: string; to: string }> = [];
+    hourWin.forEach((h, i) => {
+      const k = hourTiers[i];
+      const last = spans[spans.length - 1];
+      if (last && last.k === k) last.to = h.time;
+      else spans.push({ k, from: h.time, to: h.time });
+    });
+    return spans.map((sp) => `${p(`quality.${sp.k}`)}: ${hm(sp.from)}–${hm(sp.to)}`).join(". ");
+  })();
 
   const summary = p("summary", {
     city: cityName,
@@ -242,6 +290,32 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
         </div>
         <p className="mt-3 text-[12px] leading-relaxed text-ink-dim">{p("splitNote")}</p>
       </section>
+
+      {/* ── Der Tagesverlauf: die Stunden, in denen man tatsaechlich ins Wasser geht ───── */}
+      {hourBars.length >= 4 && (
+        <section className="rounded-3xl glass p-5" aria-label={aqiUi(lang, "next24h")}>
+          {/* Keine Unterzeile: der Satz, der hier gestanden haette (splitNote), steht wortgleich
+              in der Karte darueber. Zwei Karten hintereinander mit demselben Satz lesen sich wie
+              ein Fehler; Ueberschrift und Chips sagen ohnehin, was die Reihe zeigt. */}
+          <h2 className="mb-3 text-sm font-semibold text-ink">{aqiUi(lang, "next24h")}</h2>
+          {/* Zwei Chips aus derselben Reihe: die brauchbaren Stunden und die flachen. Jeder nur,
+              wenn er etwas zu melden hat. */}
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            {goodHours > 0 && (
+              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(TIER_COLOR.good, 14), color: TIER_COLOR.good }}>
+                {p("quality.good")}<span className="tnum font-medium opacity-80">{formatHours(goodHours, bcp)}</span>
+              </span>
+            )}
+            {flatHours > 0 && (
+              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(TIER_COLOR.poor, 14), color: TIER_COLOR.poor }}>
+                {p("quality.flat")}<span className="tnum font-medium opacity-80">{formatHours(flatHours, bcp)}</span>
+              </span>
+            )}
+          </div>
+          <HourlyBarStrip heading={p("waveHeight")} bars={hourBars} markFirst />
+          <p className="sr-only">{hourSpansText}</p>
+        </section>
+      )}
 
       <AdInArticle />
 

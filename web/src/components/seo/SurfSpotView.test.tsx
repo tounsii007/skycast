@@ -48,6 +48,7 @@ function surfData(hasData: boolean): SurfData {
     quality: hasData ? { score: 72, tier: "good" } : null,
     hasSurfData: hasData,
     hours: [],
+    nowIndex: 0,
     days: dates.map((date, i) => ({ date, waveMaxM: 1.5 + i * 0.2, wavePeriodMaxS: 12 + i, waveDirDeg: 225 })),
   };
 }
