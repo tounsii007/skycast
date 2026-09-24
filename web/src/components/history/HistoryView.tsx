@@ -59,6 +59,7 @@ export function HistoryView() {
   const { place, units } = useLocation();
   const { t, tag, code } = useLocale();
   const [range, setRange] = useState<Range>("30");
+  const [chart, setChart] = useState<"precip" | "sun">("precip");
   const days = Number(range);
   const { data: history, loading, error, retry } = useHistory(
     place.latitude,
@@ -282,13 +283,47 @@ export function HistoryView() {
       {/* Precipitation + highlights. */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <GlassCard edge="ring" className="lg:col-span-2">
-          <div className="flex items-center justify-between">
-            <CardLabel>{t("hist.precip")}</CardLabel>
-            <span className="tnum text-xs text-ink-dim">
-              {t("hist.total")} {fmtPrecip(trends.totalPrecip, units, tag, 0)}
-            </span>
+          {/* Die Sonnenstunden lagen je Tag im Datensatz und wurden nur aufsummiert in einer
+              Kachel gezeigt - 180 h im Monat sagen nichts darueber, ob sie gleichmaessig kamen
+              oder in einer Woche. Beide Reihen teilen sich dieselbe Flaeche, weil sie dieselbe
+              Frage von zwei Seiten beantworten. */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <CardLabel>{chart === "sun" ? t("hist.sunshine") : t("hist.precip")}</CardLabel>
+            <div className="flex items-center gap-2">
+              <span className="tnum text-xs text-ink-dim">
+                {chart === "sun"
+                  ? `${t("hist.total")} ${fmtNum(Math.round(trends.totalSunshine), tag)} ${hourUnit}`
+                  : `${t("hist.total")} ${fmtPrecip(trends.totalPrecip, units, tag, 0)}`}
+              </span>
+              <Segmented
+                items={[{ key: "precip", label: t("hist.precip") }, { key: "sun", label: t("hist.sunshine") }]}
+                value={chart}
+                onChange={(k) => setChart(k)}
+                ariaLabel={t("hist.precip")}
+              />
+            </div>
           </div>
           <div className="mt-3">
+            {chart === "sun" ? (
+              <BarSeries
+                values={d.map((x) => x.sunshineHours)}
+                // Farbe nach Tagesertrag, nicht nach Rang in der Reihe: ein Tag mit zwei
+                // Sonnenstunden ist ein grauer Tag, auch wenn er der beste der Woche war.
+                color={(v) => (v < 2 ? "rgba(120,150,210,0.18)" : v < 5 ? ACCENTS.info : v < 9 ? ACCENTS.mod : ACCENTS.warn)}
+                times={dayLabels}
+                height={92}
+                tickEvery={tickEvery}
+                tickLabel={tickLabel}
+                formatValue={(v) => `${fmtNum(Math.round(v * 10) / 10, tag, { maximumFractionDigits: 1 })} ${hourUnit}`}
+                tip={(i) => ({
+                  label: dayLabels[i],
+                  value: `${fmtNum(Math.round(d[i].sunshineHours * 10) / 10, tag, { maximumFractionDigits: 1 })} ${hourUnit}`,
+                  sub: conditionLabel(weatherInfo(d[i].weatherCode).kind, code),
+                  accent: d[i].sunshineHours < 2 ? "var(--color-ink-dim)" : d[i].sunshineHours < 5 ? ACCENTS.info : d[i].sunshineHours < 9 ? ACCENTS.mod : ACCENTS.warn,
+                })}
+                ariaLabel={t("hist.sunshine")}
+              />
+            ) : (
             <BarSeries
               values={d.map((x) => x.precipitationSum)}
               color={(v) => (v <= 0 ? "rgba(120,150,210,0.18)" : v < 5 ? ACCENTS.cold : v < 15 ? BRAND : ACCENTS.info)}
@@ -309,10 +344,11 @@ export function HistoryView() {
               })}
               ariaLabel={t("hist.precip")}
             />
+            )}
           </div>
           {/* Rain↔snow split — the data carried rainSum (mm) + snowfallSum (cm)
               but only the combined total was shown. */}
-          {(() => {
+          {chart === "precip" && (() => {
             const rain = d.reduce((s, x) => s + Math.max(0, x.rainSum || 0), 0);
             const snow = d.reduce((s, x) => s + Math.max(0, x.snowfallSum || 0), 0);
             if (rain <= 0 && snow <= 0) return null;
@@ -388,6 +424,16 @@ export function HistoryView() {
             formatValue={(v) => fmtTemp(v, units, true, tag)}
             ariaLabel={t("hist.dailyBreakdown")}
           />
+          {/* Der Streifen ist eine Farbfolge mit einem aria-label. Dieselben Tage als Liste -
+              Datum, Mitteltemperatur, Bedingung, Niederschlag -, damit man den Zeitraum auch
+              ohne Zeiger durchgehen kann. */}
+          <ul className="sr-only">
+            {d.map((x) => (
+              <li key={`spoken-${x.date}`}>
+                {`${fmtDay(x.date)}: ${fmtTemp(x.tempMean, units, true, tag)}, ${conditionLabel(weatherInfo(x.weatherCode).kind, code)}, ${fmtPrecip(x.precipitationSum, units, tag)}`}
+              </li>
+            ))}
+          </ul>
           {/* Condition mix over the window — surfaces the per-day weatherCode
               (sunny vs grey vs wet vs snow) that the data carried but never showed. */}
           {(() => {
