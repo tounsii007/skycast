@@ -322,10 +322,14 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
                 <SpriteIcon id={CALENDAR_DAYS_ID} className="size-3.5 text-brand" />
                 <span suppressHydrationWarning className="truncate">{dateLabel(c)}</span>
               </span>
-              <span className="inline-flex min-w-0 items-center gap-1.5">
-                <SpriteIcon id={MAP_PIN_ID} className="size-3.5 text-brand" />
-                {/* One string, not two JSX pieces: React separates adjacent text with <!-- -->. */}
-                <span suppressHydrationWarning className="truncate">{`${localizedCity(c.city, code)}, ${localizedCountry(c.countryCode, code, c.country)}`}</span>
+              <span className="inline-flex min-w-0 items-start gap-1.5">
+                <SpriteIcon id={MAP_PIN_ID} className="mt-0.5 size-3.5 text-brand" />
+                {/* Zwei Zeilen: "Albuquerque, Vereinigte Staaten" braucht 196 px und hat bei
+                    320 px 186 (gemessen 24.09.2026) — und auf Japanisch, wo `truncate` mitten im
+                    Wort endet, ebenso. Die Zeile steht ohnehin allein, sobald die Karte schmal
+                    wird, also kostet die zweite Zeile nur die Faelle, die sie brauchen.
+                    One string, not two JSX pieces: React separates adjacent text with <!-- -->. */}
+                <span suppressHydrationWarning className="line-clamp-2">{`${localizedCity(c.city, code)}, ${localizedCountry(c.countryCode, code, c.country)}`}</span>
               </span>
             </div>
           </div>
