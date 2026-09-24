@@ -101,8 +101,15 @@ export async function ViewExplore({ view, lang }: { view: string; lang?: string 
     // Seit 22.09.2026 in einer Glaskarte wie die Verweiskarten der Wetterseite ("Mehr fuer …",
     // "Weltweit"): vorher standen Ueberschrift und 24 Links lose auf dem Hintergrund, als einziger
     // Block der Ansicht ohne Karte, und die Querverweise waren Glas-Pillen statt `chip`.
-    <section aria-labelledby={`explore-${view}`} className="mt-4 hidden gap-4 rounded-3xl glass p-5 lg:grid">
-      <nav aria-label={heading} className="grid gap-2">
+    // EINE Landmarke, nicht drei mit demselben Namen. Hier standen eine benannte `section` und
+    // darin ZWEI `nav`-Bereiche, beide mit derselben Beschriftung ("UV-Index · Beliebte Staedte").
+    // Fuer einen Screenreader sind das drei Eintraege im Landmarken-Verzeichnis, die gleich
+    // heissen und nicht auseinanderzuhalten sind — axe meldet es als `landmark-unique`
+    // (Browser-Lauf vom 24.09.2026, scripts/hub-audit/a11y.mjs). Der Block IST eine Navigation,
+    // also ist er jetzt EIN `nav`, benannt von seiner eigenen Ueberschrift; die Staedteliste und
+    // die Querverweise darin sind gewoehnliche Listen. Kein Verweis geht verloren.
+    <nav aria-labelledby={`explore-${view}`} className="mt-4 hidden gap-4 rounded-3xl glass p-5 lg:grid">
+      <div className="grid gap-2">
         <h2 id={`explore-${view}`} className="text-sm font-semibold text-ink">
           {heading}
         </h2>
@@ -131,10 +138,10 @@ export async function ViewExplore({ view, lang }: { view: string; lang?: string 
             </li>
           ))}
         </ul>
-      </nav>
+      </div>
 
       {related.length > 0 && (
-        <nav aria-label={heading} className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2">
           {related.map((r) => (
             <Link
               key={r.href}
@@ -146,8 +153,8 @@ export async function ViewExplore({ view, lang }: { view: string; lang?: string 
               {labelOf(r.href, r.label)}
             </Link>
           ))}
-        </nav>
+        </div>
       )}
-    </section>
+    </nav>
   );
 }
