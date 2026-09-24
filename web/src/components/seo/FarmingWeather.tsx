@@ -49,6 +49,10 @@ const SOIL = "#c08a5a";
 const WATER = "#4aa3e0";
 const FROST = "#7fb2ff";
 
+// Die drei Bewaesserungslagen als Farben: Defizit warnt, Ausgleich ist neutral, Ueberschuss
+// ist Wasser.
+const IRRIGATION_COLOR: Record<string, string> = { deficit: ACCENTS.warn, balanced: ACCENTS.good, surplus: WATER };
+
 // Feste Achse fuer die Bodentemperatur (°C) und die zwei Schwellen, die in der Praxis zaehlen:
 // unter 5 °C ruht der Boden, ab 8 °C keimt Mais. Beide als Marken auf derselben Achse.
 const SOIL_TEMP_SCALE = 30;
@@ -206,6 +210,12 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
     : null;
   // Regenstunden als Punkte auf derselben Achse: der Balken zeigt den Wind, aber es ist der
   // Regen, der das Fenster schliesst — und die beiden fallen selten zusammen.
+  // Tagesspanne der Bodentemperatur in 6 cm — die Tiefe, auf die sich Saatempfehlungen
+  // beziehen. Der Momentwert allein taeuscht: um 06:00 liegt sie zwei Grad unter dem
+  // Nachmittagswert, und an dieser Differenz haengt, ob eine Saat "ueber 8 Grad" liegt.
+  const soil6 = data.hours.slice(data.nowIndex, data.nowIndex + 24).map((h) => h.soilTemp6C).filter((v): v is number => v != null);
+  const soil6Range = soil6.length >= 6 ? { min: Math.min(...soil6), max: Math.max(...soil6) } : null;
+
   const rainMarks = sprayWin
     .map((h, i) => ((h.precipMm ?? 0) >= 0.2 ? { index: i, color: WATER, label: `${hm(h.time)} · ${mm(h.precipMm)}` } : null))
     .filter((x): x is { index: number; color: string; label: string } => x != null);
@@ -401,6 +411,14 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
                         </div>
                       </div>
                     </HoverTip>
+                    {/* Nur bei 6 cm: die Spanne des Tages. Fuer die Saatentscheidung zaehlt
+                        nicht der Augenblick, sondern ob der Boden ueber Tag ueber die Schwelle
+                        kommt — die Stundenreihe weiss das, die Momentaufnahme nicht. */}
+                    {l.depthCm === 6 && soil6Range && (
+                      <div className="ms-[4.25rem] mt-1 tnum text-[10px] text-ink-dim">
+                        {numRange(`${n(soil6Range.min, 1)}°`, `${n(soil6Range.max, 1)}°`, lang)}
+                      </div>
+                    )}
                   </li>
                 );
               })}
@@ -451,7 +469,17 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
       {/* ── 7-day water balance: ET0 vs precipitation ───────────────────────── */}
       {et0Days.length >= 2 && (
         <section className="rounded-3xl glass p-5" aria-label={p("balanceHeading")}>
-          <h2 className="mb-1 text-sm font-semibold text-ink">{p("balanceHeading")}</h2>
+          <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-sm font-semibold text-ink">{p("balanceHeading")}</h2>
+            {/* Der Bewaesserungshinweis stand nur im Einleitungssatz ganz oben. Er ist das
+                Ergebnis dieser Karte und gehoert an sie — in der Farbe seiner Richtung. */}
+            {data.irrigationHint && (
+              <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ background: tint(IRRIGATION_COLOR[data.irrigationHint], 14), color: IRRIGATION_COLOR[data.irrigationHint] }}>
+                {balanceLabel}
+                {balance != null && <span className="ms-1.5 tnum font-medium opacity-80">{balance > 0 ? "+" : ""}{mm(balance)}</span>}
+              </span>
+            )}
+          </div>
           <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">
             {p("balanceNote", { et0: mm(data.et0SumMm), rain: mm(data.precipSumMm), balance: balance != null ? `${balance > 0 ? "+" : ""}${mm(balance)}` : "—" })}
           </p>
