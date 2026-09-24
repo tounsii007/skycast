@@ -22,6 +22,7 @@ export function NewsCards({
   labelMore,
   labelLess,
   tag,
+  sectionLabel,
 }: {
   rows: NewsCardRow[];
   /** `${prefix}/weather-news` */
@@ -29,18 +30,27 @@ export function NewsCards({
   labelMore: string;
   labelLess: string;
   tag: string;
+  /** Ueberschrift ueber den Karten — siehe unten, warum die Karten h3 sind. */
+  sectionLabel: string;
 }) {
   return (
-    <CardGrid className="grid gap-4 lg:grid-cols-2" labelMore={labelMore} labelLess={labelLess} tag={tag}>
+    <section aria-labelledby="news-by-country">
+      {/* Laenderkarten als h3 unter EINER Ueberschrift — siehe Strand-Hub. Hier ist die
+          Ueberschrift SICHTBAR und nicht nur ein aria-label: auf diesem Hub steht vor den Karten
+          keine andere h2 (die einzige ist die FAQ am Ende), und h1 -> h3 waere eine Luecke in der
+          Gliederung. Auf Strand-, Ski- und Surf-Hub steht "Nach Region erkunden" davor, dort
+          genuegt der unsichtbare Name. */}
+      <h2 id="news-by-country" className="mb-3 text-sm font-semibold text-ink">{sectionLabel}</h2>
+      <CardGrid className="grid gap-4 lg:grid-cols-2" labelMore={labelMore} labelLess={labelLess} tag={tag}>
       {rows.map(([heading, cc, , topics]) => (
         <section key={heading} className={`relative overflow-hidden rounded-3xl glass p-5 [content-visibility:auto] [contain-intrinsic-size:auto_320px] ${cc ? "" : "lg:col-span-2"}`}>
 
           <div className="relative flex items-center justify-between gap-3">
-            <h2 className="flex min-w-0 items-center gap-2">
+            <h3 className="flex min-w-0 items-center gap-2">
               {cc ? <Flag code={cc} className="size-4 shrink-0 rounded-[3px]" /> : <Globe2 className="size-4 shrink-0 text-ink-dim" aria-hidden="true" />}
               {/* Kein Deckel auf einer Ueberschrift — siehe Strand-Hub, dieselbe Laenderkarte. */}
               <span className="hyphens-auto text-sm font-semibold leading-snug text-ink">{heading}</span>
-            </h2>
+            </h3>
             <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-veil px-2 py-0.5 text-[11px] font-semibold tabular-nums text-ink-dim">
               <Newspaper className="size-3" aria-hidden="true" />
               {topics.length}
@@ -59,6 +69,7 @@ export function NewsCards({
           </SuggestRow>
         </section>
       ))}
-    </CardGrid>
+      </CardGrid>
+    </section>
   );
 }

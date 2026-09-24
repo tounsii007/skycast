@@ -269,6 +269,9 @@ export function NewsHubView({ lang }: { lang: PageLang }) {
           hat kein Land und damit keinen Kontinent — sie bekommt den Markenton, sonst faerbte
           `continentAccent`s Rueckfallwert sie wie Europa ein. */}
       <NewsCards
+        // Die Ueberschrift ueber den Karten. "Laender" statt "Nach Land": es ist eine
+        // Ueberschrift, keine Sortierangabe — und der Schluessel liegt in allen 34 Sprachen vor.
+        sectionLabel={wort("nav.countries")}
         base={`${prefix}/weather-news`}
         labelMore={wort("nav.more")}
         labelLess={showLessLabel(lang)}
