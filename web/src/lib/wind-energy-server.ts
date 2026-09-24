@@ -82,6 +82,10 @@ export interface WindEnergyData {
   /** Capacity factor right now, 0..1. */
   capacityFactor: number | null;
   hours: WindEnergyHour[];
+  /** Index der AKTUELLEN Stunde in `hours` — dieselbe Angabe, die HeatStressData mitliefert.
+   *  Die Ansicht schneidet ihr 24-Stunden-Fenster daran; ohne sie muesste sie die Jetzt-Stunde
+   *  aus den Zeitstempeln raten und laege in jeder Zeitzone anders daneben. */
+  nowIndex: number;
   days: WindEnergyDay[];
 }
 
@@ -225,6 +229,7 @@ export async function getWindEnergyDirect(lat: number, lon: number, revalidate =
     levels: levelsNow,
     capacityFactor: cfNow,
     hours,
+    nowIndex: iNow,
     days,
   };
 }

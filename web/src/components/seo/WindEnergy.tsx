@@ -28,6 +28,10 @@ import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { aqiUi } from "@/lib/seo/seo-page-labels";
+import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
+import { formatHours } from "@/lib/seo/tz-offset";
+import { wideRange } from "@/lib/i18n-punctuation";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
@@ -108,6 +112,41 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
     dayDirections: data.days.map((d) => d.windDirDominant),
     dayCapacity: data.days.map((d) => d.capacityFactorMean),
   });
+
+  // ── Der Ertragsverlauf der naechsten 24 Stunden ─────────────────────────────────────────────
+  // data.hours liegt seit jeher im Datensatz — mit fertigem Kapazitaetsfaktor je Stunde — und
+  // wurde von dieser Ansicht NIE gezeichnet. Stattdessen war die Leistungskurve die
+  // Heldengrafik, und die ist auf allen 60.000 Stadtseiten dieselbe Linie; ortsabhaengig war
+  // daran nur der Punkt darauf. Der Verlauf hier ist das Gegenteil: er gehoert diesem Ort.
+  const hourWin = data.hours.slice(data.nowIndex, data.nowIndex + 24);
+  const hm = (iso: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+  const hourBars: HourBar[] = hourWin.map((h) => {
+    const cf = h.capacityFactor ?? 0;
+    const r = genRating(h.capacityFactor, h.hubWindKmh);
+    return {
+      t: h.time,
+      // Mindesthoehe 3 %: eine Flaute ist ein Wert, kein Loch in der Reihe.
+      pct: Math.max(3, Math.round(cf * 100)),
+      color: r?.accent ?? ACCENTS.info,
+      label: `${hm(h.time)} · ${pct(h.capacityFactor)} · ${kmh(h.hubWindKmh)}`,
+    };
+  });
+  // Die drei Zahlen, die einen Betreiber interessieren: wie viele Stunden tragen, wie viele
+  // liegen brach, und steht eine Sturmabschaltung an. Alle drei aus derselben Reihe.
+  const hoursStrong = hourWin.filter((h) => (h.capacityFactor ?? 0) >= 0.45).length;
+  const hoursLow = hourWin.filter((h) => (h.capacityFactor ?? 0) < 0.15 && genRating(h.capacityFactor, h.hubWindKmh)?.key !== "shutdown").length;
+  const hoursShutdown = hourWin.filter((h) => genRating(h.capacityFactor, h.hubWindKmh)?.key === "shutdown").length;
+  // Und als Satz, damit die Farbreihe nicht die einzige Auskunft ist.
+  const hourSpansText = (() => {
+    const spans: Array<{ key: string; from: string; to: string }> = [];
+    for (const h of hourWin) {
+      const k = genRating(h.capacityFactor, h.hubWindKmh)?.key ?? "low";
+      const last = spans[spans.length - 1];
+      if (last && last.key === k) last.to = h.time;
+      else spans.push({ key: k, from: h.time, to: h.time });
+    }
+    return spans.map((sp) => `${p(`rating.${sp.key}`)}: ${wideRange(hm(sp.from), hm(sp.to), lang)}`).join(". ");
+  })();
 
   // ── Turbine power-curve samples (0 → 28 m/s). cf(v) via the shared model, so the illustration
   // can never drift from the numbers on the page. ────────────────────────────────────────────
@@ -262,6 +301,43 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
           })}
         </ul>
       </section>
+
+      {/* ── Ertragsverlauf der naechsten 24 Stunden (die eigentliche Heldengrafik) ───── */}
+      {hourBars.length >= 4 && (
+        <section className="rounded-3xl glass p-5" aria-label={aqiUi(lang, "next24h")}>
+          <h2 className="mb-1 text-sm font-semibold text-ink">{aqiUi(lang, "next24h")}</h2>
+          <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{p("capacityFactorNote")}</p>
+          {/* Drei Chips aus derselben Reihe: tragende Stunden, Flaute, Sturmabschaltung. Jeder
+              nur, wenn er etwas zu melden hat — eine "0 h Sturmabschaltung" ist keine Auskunft. */}
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            {hoursStrong > 0 && (
+              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(ACCENTS.good, 14), color: ACCENTS.good }}>
+                {p("rating.strong")}<span className="tnum font-medium opacity-80">{formatHours(hoursStrong, bcp)}</span>
+              </span>
+            )}
+            {hoursLow > 0 && (
+              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(ACCENTS.info, 14), color: ACCENTS.info }}>
+                {p("rating.low")}<span className="tnum font-medium opacity-80">{formatHours(hoursLow, bcp)}</span>
+              </span>
+            )}
+            {hoursShutdown > 0 && (
+              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold weathervio-alarm" style={{ background: tint(ACCENTS.bad, 14), color: ACCENTS.bad }}>
+                {p("rating.shutdown")}<span className="tnum font-medium opacity-80">{formatHours(hoursShutdown, bcp)}</span>
+              </span>
+            )}
+          </div>
+          <HourlyBarStrip
+            heading={p("capacityFactor")}
+            bars={hourBars}
+            markFirst
+            refs={[
+              { pct: 45, label: "45%", color: ACCENTS.good },
+              { pct: 80, label: "80%", color: ACCENTS.good },
+            ]}
+          />
+          <p className="sr-only">{hourSpansText}</p>
+        </section>
+      )}
 
       {/* ── Turbine power curve, with the current wind marked ───────────────── */}
       <section className="rounded-3xl glass p-5" aria-label={p("powerCurveHeading")}>
