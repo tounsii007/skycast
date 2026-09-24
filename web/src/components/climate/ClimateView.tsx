@@ -245,6 +245,23 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
               <div className="mt-1.5 text-xs font-medium" style={{ color: CLASS_COLOR[c.anomalyClass] }}>
                 {t(`clim.${c.anomalyClass}`)} · {t("clim.vsAvg")} {baseline}
               </div>
+              {/* Ein Klimajahr ist nicht nur waermer oder kuehler, sondern auch nasser oder
+                  trockener - refYearPrecip, baselinePrecip und precipAnomalyPct lagen im Brief
+                  und wurden nirgends gezeigt. Die Prozentzahl ist im Brief bewusst null,
+                  solange das Jahr nicht (fast) vollstaendig ist: eine laufende Summe stuende
+                  sonst immer weit unter dem Jahresnormalwert. */}
+              {c.precipAnomalyPct != null && c.refYearPrecip != null && c.baselinePrecip != null && (
+                <div className="mt-2 flex items-baseline gap-1.5 text-xs">
+                  <span className="text-ink-dim">{t("hist.precip")}</span>
+                  <span className="tnum font-semibold" style={{ color: c.precipAnomalyPct >= 0 ? ACCENTS.info : ACCENTS.mod }}>
+                    {c.precipAnomalyPct >= 0 ? "+" : ""}
+                    {fmtNum(Math.round(c.precipAnomalyPct), tag)} %
+                  </span>
+                  <span className="tnum text-ink-dim">
+                    {fmtPrecip(c.refYearPrecip, units, tag, 0)} · {t("clim.vsAvg")} {fmtPrecip(c.baselinePrecip, units, tag, 0)}
+                  </span>
+                </div>
+              )}
             </>
           )}
         </div>
@@ -324,6 +341,19 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
               </motion.div>
             )}
           </AnimatePresence>
+          {/* Die Balkenreihe ist ein Bild mit EINEM Satz im aria-label (dem Jahreswert). Die
+              Monate selbst - das, was die Reihe eigentlich zeigt - standen nirgends. */}
+          <p className="sr-only">
+            {monthLong
+              .slice(0, visibleMonths)
+              .map((m, i) =>
+                c.monthlyAnomaly[i] == null
+                  ? null
+                  : `${m} ${conv(c.monthlyAnomaly[i] as number) >= 0 ? "+" : ""}${fmtNum(Math.round(conv(c.monthlyAnomaly[i] as number) * 10) / 10, tag, { maximumFractionDigits: 1 })}°`,
+              )
+              .filter(Boolean)
+              .join(". ")}
+          </p>
           <div className="mt-1 flex text-[10px] text-ink-dim">
             {monthLabels.slice(0, visibleMonths).map((l, m) => (
               <span key={m} className={`flex-1 truncate text-center transition ${hover === m ? "font-semibold text-ink-soft" : ""}`}>{l}</span>
