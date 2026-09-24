@@ -842,6 +842,7 @@ export const ui: Record<string, string> = {
  "lr.cone": "Hình nón tin cậy",
  "lr.coneCaption": "Nhiệt độ P10–P90 — hình nón mở rộng dần theo thời gian khi mức bất định tăng lên.",
  "lr.spread": "độ phân tán",
+ "lr.planable": "Có thể lên kế hoạch đến",
  "lr.phases": "Giai đoạn",
  "lr.warmPhase": "Ấm",
  "lr.coldPhase": "Mát",

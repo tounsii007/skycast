@@ -110,3 +110,26 @@ export function longestRun(runs: readonly Run[]): Run | null {
   }
   return best;
 }
+
+/**
+ * Wie weit der Kegel noch etwas wert ist.
+ *
+ * Der Guete-Horizont der Ansicht ist eine feste Zahl aus dem Modell (Tag 10) - er sagt, wo der
+ * deterministische Lauf endet, nicht, wie weit DIESE Lage tragbar ist. Ein ruhiges Hoch haelt
+ * den Kegel zwei Wochen schmal, eine Umstellung sprengt ihn nach vier Tagen. Genau das steht in
+ * den Quantilen und wurde nie ausgesprochen.
+ *
+ * `maxSpreadK` ist die Breite, ab der eine Tagesangabe fuer eine Planung nichts mehr hergibt.
+ * 6 K ist bewusst grosszuegig: bei 6 K Unterschied zwischen dem 10. und dem 90. Perzentil kann
+ * ein Tag noch "mild" oder "kuehl" heissen, aber nicht mehr eine Zahl tragen.
+ */
+export function planableDays(spreads: readonly number[], maxSpreadK = 6): number {
+  let i = 0;
+  while (i < spreads.length && Number.isFinite(spreads[i]) && spreads[i] <= maxSpreadK) i++;
+  return i;
+}
+
+/** Wie viele Tage der Reihe die Schwelle erreichen - fuer "an 6 Tagen ueber 50 %". */
+export function countAtLeast(values: readonly number[], threshold: number): number {
+  return values.reduce((n, v) => (Number.isFinite(v) && v >= threshold ? n + 1 : n), 0);
+}

@@ -842,6 +842,7 @@ export const ui: Record<string, string> = {
  "lr.cone": "置信锥",
  "lr.coneCaption": "P10–P90 气温，预报时效越长，不确定性越大，锥体也随之变宽。",
  "lr.spread": "离散度",
+ "lr.planable": "可规划至",
  "lr.phases": "阶段",
  "lr.warmPhase": "偏暖",
  "lr.coldPhase": "偏凉",

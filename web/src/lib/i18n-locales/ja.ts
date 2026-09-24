@@ -842,6 +842,7 @@ export const ui: Record<string, string> = {
  "lr.cone": "信頼コーン",
  "lr.coneCaption": "気温のP10〜P90。リードタイムが長くなるほど不確実性が増し、コーンが広がります。",
  "lr.spread": "ばらつき",
+ "lr.planable": "計画可能",
  "lr.phases": "区間",
  "lr.warmPhase": "暖かい",
  "lr.coldPhase": "涼しい",

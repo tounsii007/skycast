@@ -842,6 +842,7 @@ export const ui: Record<string, string> = {
  "lr.cone": "신뢰 콘",
  "lr.coneCaption": "P10–P90 기온: 예측 기간이 길어질수록 불확실성이 커져 콘이 넓어집니다.",
  "lr.spread": "편차",
+ "lr.planable": "계획 가능",
  "lr.phases": "구간",
  "lr.warmPhase": "온난",
  "lr.coldPhase": "서늘",

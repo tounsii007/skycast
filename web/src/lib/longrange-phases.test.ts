@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dryRuns, longestRun, temperaturePhases, wetRuns } from "./longrange-phases";
+import { countAtLeast, dryRuns, longestRun, planableDays, temperaturePhases, wetRuns } from "./longrange-phases";
 
 describe("temperaturePhases", () => {
   it("findet den warmen und den kuehlen Abschnitt relativ zum Mittel des Zeitraums", () => {
@@ -53,5 +53,34 @@ describe("longestRun", () => {
 
   it("gibt null zurueck, wenn es keine gibt", () => {
     expect(longestRun([])).toBeNull();
+  });
+});
+
+describe("planableDays", () => {
+  it("zaehlt die Tage, bis der Kegel zu breit wird", () => {
+    expect(planableDays([2, 3, 5, 9, 4], 6)).toBe(3);
+  });
+
+  it("gibt die ganze Reihe zurueck, wenn sie schmal bleibt", () => {
+    expect(planableDays([1, 2, 3], 6)).toBe(3);
+  });
+
+  it("gibt 0 zurueck, wenn schon der erste Tag zu breit ist - dann gibt es nichts zu planen", () => {
+    expect(planableDays([12, 1, 1], 6)).toBe(0);
+    expect(planableDays([], 6)).toBe(0);
+  });
+
+  it("bricht an einer Luecke ab statt sie zu ueberspringen", () => {
+    expect(planableDays([2, Number.NaN, 2], 6)).toBe(1);
+  });
+});
+
+describe("countAtLeast", () => {
+  it("zaehlt die Tage an oder ueber der Schwelle", () => {
+    expect(countAtLeast([10, 50, 80, 49], 50)).toBe(2);
+  });
+
+  it("ignoriert Luecken", () => {
+    expect(countAtLeast([Number.NaN, 90], 50)).toBe(1);
   });
 });

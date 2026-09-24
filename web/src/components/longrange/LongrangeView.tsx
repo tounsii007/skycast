@@ -10,7 +10,7 @@ import { useLocale } from "@/lib/i18n";
 import { numRange, wideRange } from "@/lib/i18n-punctuation";
 import { useLongrange } from "@/lib/hooks";
 import { confidenceBand, trendWord, trimToSentence, type ConeDay, type Longrange, type LrDay } from "@/lib/longrange";
-import { dryRuns, longestRun, temperaturePhases, wetRuns, type Phase, type Run } from "@/lib/longrange-phases";
+import { countAtLeast, dryRuns, longestRun, planableDays, temperaturePhases, wetRuns, type Phase, type Run } from "@/lib/longrange-phases";
 import { fmtNum, fmtTemp, tempColor, tempInk } from "@/lib/units";
 import { dtf } from "@/lib/intl-cache";
 import { ACCENTS, BRAND, tint } from "@/lib/colors";
@@ -452,6 +452,11 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
 
 /* ----------------------------- confidence cone ----------------------------- */
 
+/** Breite des 80-%-Bandes, ab der eine Tagesangabe fuer eine Planung nichts mehr hergibt.
+ *  6 K ist bewusst grosszuegig: bei 6 K zwischen P10 und P90 kann ein Tag noch "mild" oder
+ *  "kuehl" heissen, aber keine Zahl mehr tragen. */
+const PLANABLE_SPREAD_K = 6;
+
 /** Axis step for a temperature span: a handful of round gridlines, never a crowd. */
 const niceStep = (span: number) => (span <= 8 ? 2 : span <= 20 ? 5 : 10);
 
@@ -487,6 +492,12 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
   // Weekly date ticks plus the last day (a weekly tick too close to it is dropped).
   const xTicks = [...new Set([0, 7, 14, 21, 28].filter((i) => i === 0 || i < N - 3).concat(N - 1))];
   const skillIdx = lr.skillHorizonDay < N - 1 ? lr.skillHorizonDay : null;
+  // Der Guete-Horizont ist eine feste Modellzahl (Tag 10) - er sagt, wo der deterministische
+  // Lauf endet, nicht, wie weit DIESE Lage tragbar ist. Ein ruhiges Hoch haelt den Kegel zwei
+  // Wochen schmal, eine Umstellung sprengt ihn nach vier Tagen. Das stand in den Quantilen und
+  // wurde nie ausgesprochen.
+  const planable = planableDays(cone.map((c) => c.p90 - c.p10), PLANABLE_SPREAD_K);
+  const planIdx = planable > 0 && planable < N ? planable - 1 : null;
   const last = cone[N - 1];
   const ariaLabel =
     `${t("lr.cone")}: ${t("lr.likely")} ${n0(conv(cone[0].p50), tag)}° → ${n0(conv(last.p50), tag)}°, ` +
@@ -529,6 +540,11 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
             </span>
           )}
           <span className={chip}>⌀ {t("lr.spread")} {n0(lr.meanSpreadK, tag)} K</span>
+          {planIdx != null && (
+            <span className="tnum inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ background: tint(ACCENTS.good, 12), color: ACCENTS.good }}>
+              {t("lr.planable")} {fmtDay(cone[planIdx].date)}
+            </span>
+          )}
         </div>
       </div>
       <p className="mt-1 text-[11px] text-ink-dim">{t("lr.coneCaption")}</p>
@@ -569,6 +585,9 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
               <div className="pointer-events-none absolute inset-y-0 right-0" style={{ left: `${xFrac(skillIdx) * 100}%`, background: `linear-gradient(90deg, ${tint(BRAND, 8)}, transparent 70%)` }} aria-hidden="true" />
               <div className="pointer-events-none absolute inset-y-0 border-l-2 border-dashed" style={{ left: `${xFrac(skillIdx) * 100}%`, borderColor: tint(BRAND, 55) }} aria-hidden="true" />
             </>
+          )}
+          {planIdx != null && (
+            <div className="pointer-events-none absolute inset-y-0 border-l" style={{ left: `${xFrac(planIdx) * 100}%`, borderColor: tint(ACCENTS.good, 70) }} aria-hidden="true" />
           )}
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible" aria-hidden="true">
             <defs>
@@ -663,7 +682,20 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
             {t("lr.skillHorizon").replace("{d}", fmtNum(lr.skillHorizonDay, tag))}
           </span>
         )}
+        {planIdx != null && (
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-3 border-l" style={{ borderColor: tint(ACCENTS.good, 70) }} aria-hidden="true" />
+            {t("lr.planable")} {fmtDay(cone[planIdx].date)} <span className="text-ink-dim">({t("lr.spread")} ≤ {fmtNum(PLANABLE_SPREAD_K, tag)} K)</span>
+          </span>
+        )}
       </div>
+      <ul className="sr-only">
+        {weeks.map((w) => (
+          <li key={`spoken-${w.from}`}>
+            {`${wideRange(fmtDay(w.from), fmtDay(w.to), tag)}: ${t("lr.likely")} ${fmtTemp(w.med, units, true, tag)}, ${t("lr.range80")} ${numRange(fmtTemp(w.lo, units, true, tag), fmtTemp(w.hi, units, true, tag), tag)}, ${t("lr.spread")} ${n0(w.spread, tag)} K`}
+          </li>
+        ))}
+      </ul>
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {weeks.map((w, i) => (
           // Ungerade Zahl → die letzte Kachel fuellt am Telefon beide Spalten, wie in "Heute" auf
@@ -715,6 +747,11 @@ function PrecipProb({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "i
           </span>
         )}
       </div>
+      {/* Das Balkenfeld traegt nur ein aria-label. Was man daraus liest - wo die Spitze liegt
+          und an wie vielen Tagen es ueberhaupt nass werden kann -, steht hier als Satz. */}
+      <p className="sr-only">
+        {`${t("lr.precipProb")}: ${t("chart.peak")} ${n0(peak, tag)} % ${times[peakIdx] ?? ""}. ≥ 50 %: ${fmtNum(countAtLeast(lr.precipProb, 50), tag)} / ${fmtNum(lr.precipProb.length, tag)}`}
+      </p>
       <div className="relative mt-3">
         <BarSeries
           values={lr.precipProb}
