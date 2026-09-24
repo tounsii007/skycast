@@ -48,6 +48,15 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, r));
 const BASE = `http://127.0.0.1:${server.address().port}`;
 
+/** KEINE UEBERGAENGE, KEINE ANIMATIONEN WAEHREND DER MESSUNG.
+ *  Erst ohne sie misst man den Zustand, den der Besucher sieht — und nicht ein Zwischenbild.
+ *  Konkret: die Brotkrumen tragen `transition`, und ein Themenwechsel laesst ihre Farbe ueber
+ *  ~150 ms laufen. axe las mitten darin und meldete 161 Kontrastverstoesse mit Farben, die es
+ *  in keinem der beiden Themen gibt (#77819e, #808aa7) — reine Zwischenwerte. Dasselbe gilt fuer
+ *  `animate-rise`, das Deckkraft UND Verschiebung animiert: eine Messung darin ist eine Messung
+ *  von nichts. */
+const NO_MOTION = `*,*::before,*::after{transition:none!important;animation:none!important}`;
+
 /** Laeuft IM Browser. Liefert die Befunde einer Breite. */
 const PROBE = () => {
   const vw = document.documentElement.clientWidth;
@@ -146,6 +155,7 @@ for (const file of files.sort()) {
     const page = width <= COARSE_MAX ? pages.coarse : pages.fine;
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`${BASE}/${file}`, { waitUntil: "load" });
+    await page.addStyleTag({ content: NO_MOTION });
     await page.evaluate(() => document.fonts?.ready);
     const res = await page.evaluate(PROBE);
     // Gleiche Befunde derselben Datei auf mehreren Breiten zusammenfassen.
