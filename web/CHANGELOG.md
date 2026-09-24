@@ -9,6 +9,16 @@ heading is the `(vX.Y.Z)` marker every commit subject carries (see
 (newest first); the monorepo hosts more than one version series, so a foreign
 series occasionally interleaves where a shared file was touched.
 
+## 2026-09-24 (pre-versioning) — 2026-09-24
+
+- Changed: origin/main (Tier-2-Runde) in die Hub-Runde (533d84d)
+- Changed: origin/main (Adblock-Hinweis in 34 Sprachen) in die Ansichten-Modernisierung (cebff97)
+- Changed: origin/main (Sprachdurchsicht, Ops, SEO) in die Ansichten-Modernisierung (6110d41)
+
+## v1.34.95 — 2026-09-24
+
+- Docs: **changelog:** Iteration 42 - Changelog nach den Hub-Iterationen neu erzeugt (6eb9480)
+
 ## v1.34.94 — 2026-09-24
 
 - Fixed: **hubs:** Iteration 41 - der Veranstaltungsname bekommt seine dritte Zeile (43e76cf)
@@ -44,6 +54,12 @@ series occasionally interleaves where a shared file was touched.
 ## v1.34.86 — 2026-09-24
 
 - Fixed: **hubs:** Iteration 33 - der Laendername des Strand-Hubs war nie als serverseitig markiert (d185274)
+
+## v1.34.71 — 2026-09-24
+
+- Docs: **changelog:** Changelog nach der Tier-2-Runde neu erzeugt (c985c3f)
+- Changed: origin/main (Tier-1-Runde) in die Tier-2-Runde (1a88f63)
+- Fixed: **hubs:** Iteration 18 - kein Deckel auf einer Ueberschrift (26f32ee)
 
 ## v1.34.85 — 2026-09-24
 
@@ -85,6 +101,12 @@ series occasionally interleaves where a shared file was touched.
 
 - Tests: **hubs:** Iteration 23 - das helle Thema wird mitgeprueft, und zwar stillgestellt (bafe253)
 
+## v1.34.67 — 2026-09-24
+
+- Added: **climate, solar:** Iteration 14 - die Monatswerte sprechen, und der Waechter wird gruen (d0d7bd2)
+- Fixed: **a11y:** Iteration 14 - der Erkunden-Block war drei gleichnamige Landmarken (c283f26)
+- Fixed: **severe:** Iteration 3 - "Sehr hoc…" auf der Stufenleiter (9113398)
+
 ## v1.34.75 — 2026-09-24
 
 - Tests: **hubs:** Iteration 22 - ein Telefon ist kein schmales Fenster (b41f35b)
@@ -101,77 +123,98 @@ series occasionally interleaves where a shared file was touched.
 
 - Fixed: **hubs:** Iteration 19 - die Laenderkachel des Atlas bekommt ihre dritte Zeile (b63532b)
 
-## v1.34.71 — 2026-09-24
-
-- Fixed: **hubs:** Iteration 18 - kein Deckel auf einer Ueberschrift (26f32ee)
-
 ## v1.34.70 — 2026-09-24
 
 - Fixed: **hubs:** Iteration 17 - die Laenderkarte des Nachrichten-Hubs bricht um wie ihre Geschwister (37ad036)
+- Docs: **changelog:** Changelog nach der Tier-1-Runde neu erzeugt (a150cb7)
 
 ## v1.34.69 — 2026-09-24
 
 - Fixed: **hubs:** Iteration 16 - die H1 von Strand- und Ski-Hub war auf Finnisch abgeschnitten (f5d22fd)
+- Added: **travel:** Iteration 1 - UV und gefuehlte Temperatur stehen auf der Karte (0b30087)
 
 ## v1.34.68 — 2026-09-24
 
 - Tests: **hubs:** Iteration 15 - die Pruefung liest jetzt auch Finnisch und Japanisch (ab24930)
-
-## v1.34.67 — 2026-09-24
-
-- Fixed: **a11y:** Iteration 14 - der Erkunden-Block war drei gleichnamige Landmarken (c283f26)
+- Added: **pro:** Iteration 1 - die Kurven des Boards sagen jetzt, WANN (d7a9db4)
 
 ## v1.34.66 — 2026-09-24
 
+- Added: **climate-risk:** Iteration 13 - die Waermestreifen sprechen nicht mehr nur in Farbe (4a1a5c7)
 - Tests: **hubs:** Iteration 13 - axe laeuft jetzt im Browser ueber alle zwanzig Hubs (4856d45)
+- Added: **severe:** Iteration 2 - ab wann es ernst wird, nicht nur wann es am schlimmsten ist (3e97960)
 
 ## v1.34.65 — 2026-09-24
 
+- Added: **airport:** Iteration 12 - die Flugkategorie bekommt einen Verlauf (d643137)
 - Fixed: **hubs:** Iteration 12 - der Reisezielname auf dem Reisezeit-Hub bricht um (6c8a2f6)
+- Added: **severe:** Iteration 1 - die Zutaten der Gewitterlage stehen jetzt da (376d8ab)
 
 ## v1.34.64 — 2026-09-24
 
 - Fixed: **hubs:** Iteration 11 - Stadt oben, Land darunter - zwei Namen teilen sich keine Spalte (a922bb4)
+- Added: **beach:** Iteration 11 - das Wasser sagt endlich, ob man reinkann (2d700f8)
+- Fixed: **climate:** Iteration 3 - die Monatsachse des Bandes war auf dem Telefon unlesbar (6c3cab7)
 
 ## v1.34.63 — 2026-09-24
 
 - Tests: **hubs:** Iteration 10 - die Pruefung bekommt die Ortsdatenbank, die ihr fehlte (0dec545)
+- Added: **ski:** Iteration 10 - die Neuschnee-Balken unterscheiden endlich Hauch von Powder (d9b23d9)
+- Added: **climate:** Iteration 2 - ein Klimajahr ist auch nass oder trocken (5501ccb)
 
 ## v1.34.62 — 2026-09-24
 
 - Fixed: **hubs:** Iteration 9 - der Erkunden-Block erbt das geteilte Ortsnamen-Raster (1c6e680)
+- Added: **summit:** Iteration 9 - der Querschnitt bekommt Zahlen, der Ausblick seine Summe (0976070)
+- Added: **climate:** Iteration 1 - das Monatsband zeigt endlich die Spanne (b2d265a)
 
 ## v1.34.61 — 2026-09-24
 
 - Fixed: **hubs:** Iteration 8 - die vierte Spalte kostete 47 px auf dem groesseren Schirm (de46cfb)
+- Added: **surf:** Iteration 8 - der Spot-Ausblick liest dieselbe Regel wie seine eigene Kopfzeile (46502ea)
+- Fixed: **history:** Iteration 4 - der Umschalter passte auf dem Telefon nicht in die Kopfzeile (f24ae70)
 
 ## v1.34.60 — 2026-09-24
 
 - Fixed: **hubs:** Iteration 7 - auf dem Gipfel-Hub war der Balken bei 320 px null Pixel breit (966ab5a)
+- Added: **besttime:** Iteration 7 - die Regenreihe wird bewertet, und nennt ihre zwei Monate (68f2f74)
+- Added: **history:** Iteration 3 - die Sonnenstunden je Tag und der Streifen zum Vorlesen (f953f74)
 
 ## v1.34.59 — 2026-09-24
 
 - Fixed: **hubs:** Iteration 6 - der Laendername in der Kartenueberschrift bricht um (590f429)
+- Added: **fire:** Iteration 6 - die Wochenreihe spricht, und nennt ihre zwei Lesarten (50320be)
+- Added: **history:** Iteration 2 - drei geholte Reihen, die nie jemand gesehen hat (a804271)
 
 ## v1.34.58 — 2026-09-24
 
 - Fixed: **hubs:** Iteration 5 - der Rekorde-Hub benutzt das geteilte Ortsnamen-Raster (b8c5f2b)
+- Added: **confidence:** Iteration 5 - der Kegel spricht, und die Vorhersage sagt, wie weit sie traegt (ea947fd)
+- Added: **history:** Iteration 1 - der Rueckblick nennt seine Kennzahlen (c2a23cc)
 
 ## v1.34.57 — 2026-09-24
 
 - Fixed: **hubs:** Iteration 4 - Datum und Ort sind zwei Gruppen, die umbrechen duerfen (c29d988)
+- Added: **air-history:** Iteration 4 - der schlimmste Fall der Pruefung spricht jetzt (a28def0)
+- Fixed: **longrange:** Iteration 4 - 3 % und 100 % Regen fuer denselben Tag (2ea07ad)
 
 ## v1.34.56 — 2026-09-24
 
 - Fixed: **hubs:** Iteration 3 - das Abzeichen rutscht unter den Namen, statt ihn zu verdraengen (7f35c56)
+- Added: **hydro:** Iteration 3 - drei stumme Kurven, und jeder Prognosetag bekommt seine Stufe (af3ce76)
+- Added: **longrange:** Iteration 3 - wie weit der Kegel ueberhaupt tragbar ist (3842105)
 
 ## v1.34.55 — 2026-09-24
 
 - Added: **hubs:** Iteration 2 - der Veranstaltungsname bekommt zwei Zeilen statt drei Punkte (eb84d1a)
+- Added: **nowcast:** Iteration 2 - beide Reihen sprechen, und die trockenste Strecke wird genannt (d037904)
+- Added: **longrange:** Iteration 2 - der Wettercode wird gezeichnet und der Verlauf vorgelesen (eff85ee)
 
 ## v1.34.54 — 2026-09-24
 
 - Added: **hubs:** Iteration 1 - die Hub-Seiten werden auf zehn Breiten gemessen, nicht geschaetzt (0d58e68)
+- Added: **longrange:** Iteration 1 - die Langfristprognose nennt ihre Abschnitte (0a7b473)
+- Added: **solar:** Iteration 1 - die drei Kurven sprechen, und die Woche wird bewertet (ecac4e9)
 
 ## v1.34.53 — 2026-09-24
 
@@ -232,11 +275,6 @@ series occasionally interleaves where a shared file was touched.
 ## v1.34.39 — 2026-09-24
 
 - Docs: **changelog:** Changelog nach dem Merge neu erzeugt (f9e6b7f)
-
-## 2026-09-24 (pre-versioning) — 2026-09-24
-
-- Changed: origin/main (Adblock-Hinweis in 34 Sprachen) in die Ansichten-Modernisierung (cebff97)
-- Changed: origin/main (Sprachdurchsicht, Ops, SEO) in die Ansichten-Modernisierung (6110d41)
 
 ## v1.34.38 — 2026-09-24
 
