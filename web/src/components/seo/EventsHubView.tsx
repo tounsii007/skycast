@@ -298,14 +298,24 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
             {c.theme === "music" ? <SpriteIcon id={MUSIC_ID} className="size-5" /> : <ui.Icon className="size-5" />}
           </span>
           <div className="min-w-0 flex-1">
-            <div className="event-title">{/\b\d{4}\b/.test(c.name) ? c.name : `${c.name} ${c.year}`}</div>
+            {/* DAS ABZEICHEN RUTSCHT UNTER DEN NAMEN, WENN DIE ZEILE ENG WIRD. Es stand rechts
+                in der Kartenzeile und war dort nicht verhandelbar (`shrink-0`): gemessen am
+                24.09.2026 bei 320 px nimmt "Findet gerade statt" 141 px einer 288 px breiten
+                Karte, und nach Streifen, Kachel und Abstaenden blieben dem Namen 57 px — ein
+                Wort. Jetzt teilen sich Name und Abzeichen EINE umbrechende Zeile: der Name
+                fordert mindestens 10 rem, und sobald beide zusammen nicht mehr passen, faellt
+                das Abzeichen auf die naechste Zeile und der Name bekommt die ganze Breite.
+                Auf dem Schreibtisch (419 px Textspalte) bleibt alles, wie es war. */}
+            <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1.5">
+              <div className="event-title min-w-40 flex-1">{/\b\d{4}\b/.test(c.name) ? c.name : `${c.name} ${c.year}`}</div>
+              <span className="event-badge">{badge(c)}</span>
+            </div>
             <div className="event-meta">
               <SpriteIcon id={CALENDAR_DAYS_ID} className="size-3.5 text-brand" />
               {/* One string, not four JSX pieces: React separates adjacent text with <!-- -->. */}
               <span suppressHydrationWarning className="truncate">{`${dateLabel(c)} · ${localizedCity(c.city, code)}, ${localizedCountry(c.countryCode, code, c.country)}`}</span>
             </div>
           </div>
-          <span className="event-badge">{badge(c)}</span>
         </Link>
       </motion.li>
     );
