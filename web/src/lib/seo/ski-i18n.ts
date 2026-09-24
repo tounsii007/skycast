@@ -54,6 +54,12 @@ const BASE: Record<string, Record<string, string>> = {
     altSummit: "Summit", altMid: "Mid-mountain", altBase: "Base", altSnow: "snow", altBare: "bare",
     altSnowLine: "Snow line {m} m", altAllSnow: "Snow line below base — all snow", altNoSnow: "Snow line above summit — bare",
     freshTitle: "Fresh snow — next 7 days",
+    // Per-DAY snowfall bands (lib/seo/snow-band). The seven-day total was already classified
+    // (powderAlert/Some/None); the individual days the chart is made of were not.
+    "snowBand.powder": "Powder day",
+    "snowBand.fresh": "Fresh cover",
+    "snowBand.dusting": "Dusting",
+    "snowBand.none": "No snow",
     freshTotal: "{cm} cm total",
     powderAlert: "Powder alert — {cm} cm of fresh snow forecast this week",
     powderSome: "{cm} cm of fresh snow forecast over the next 7 days",
@@ -122,6 +128,10 @@ const BASE: Record<string, Record<string, string>> = {
     altSummit: "Gipfel", altMid: "Mittelstation", altBase: "Talstation", altSnow: "Schnee", altBare: "aper",
     altSnowLine: "Schneefallgrenze {m} m", altAllSnow: "Schneefallgrenze unter der Talstation – durchgehend Schnee", altNoSnow: "Schneefallgrenze über dem Gipfel – aper",
     freshTitle: "Neuschnee – nächste 7 Tage",
+    "snowBand.powder": "Powdertag",
+    "snowBand.fresh": "Frische Auflage",
+    "snowBand.dusting": "Hauch",
+    "snowBand.none": "Kein Schnee",
     freshTotal: "{cm} cm gesamt",
     powderAlert: "Powder-Alarm – {cm} cm Neuschnee diese Woche erwartet",
     powderSome: "{cm} cm Neuschnee in den nächsten 7 Tagen erwartet",
