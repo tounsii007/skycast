@@ -1,6 +1,6 @@
 {
   "name": "weathervio",
-  "version": "1.34.53",
+  "version": "1.34.54",
   "private": true,
   "scripts": {
     "predev": "node scripts/clean-next.mjs",
@@ -13,6 +13,7 @@
     "db:verify": "node scripts/verify-coverage.mjs",
     "warm-cache": "node scripts/warm-cache.mjs",
     "seo:check": "node scripts/seo-url-check.mjs",
+    "hub:audit": "node scripts/hub-audit/run.mjs",
     "lint": "eslint",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
