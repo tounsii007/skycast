@@ -17,6 +17,7 @@ import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useFlugwetter } from "@/lib/hooks";
 import {
+  bestRunwayEnd,
   categoryColor,
   crosswindKt,
   crosswindSide,
@@ -379,6 +380,11 @@ function RunwayWind({ fw, t, tag, heading, onHeading }: { fw: Flugwetter; t: T; 
   const hw = headwindKt(windKt, windDir, heading);
   const side = crosswindSide(windDir, heading);
   const tail = hw < 0;
+  // Bei Rueckenwind ist die Antwort keine Warnung, sondern die andere Pistenrichtung. Welche
+  // das ist, rechnete die Bibliothek laengst (bestRunwayEnd, getestet) - benutzt hat es nie
+  // jemand, und der Leser durfte das Dreieck im Kopf drehen.
+  const better = bestRunwayEnd(windDir, heading);
+  const betterHw = Math.abs(headwindKt(windKt, windDir, better));
   const step = (delta: number) => onHeading(heading + delta);
 
   return (
@@ -410,6 +416,15 @@ function RunwayWind({ fw, t, tag, heading, onHeading }: { fw: Flugwetter; t: T; 
           <RunwayDiagram heading={heading} windDir={windDir} windColor={windColor(windKt)} />
         </HoverTip>
         <div className="grid grid-cols-2 gap-3">
+          {tail && better !== heading && (
+            <button
+              type="button"
+              onClick={() => onHeading(better)}
+              className="col-span-2 rounded-xl bg-veil px-3 py-2 text-start text-[11px] font-semibold text-ink-soft transition hover:text-ink"
+            >
+              {t("fw.runway")} {designator(better)} · {t("fw.headwind")} {n0(betterHw, tag)} kt
+            </button>
+          )}
           <WindComp
             label={t("fw.crosswind")}
             value={xw}
