@@ -9,12 +9,15 @@ import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { numRange, wideRange } from "@/lib/i18n-punctuation";
 import { useLongrange } from "@/lib/hooks";
-import { confidenceBand, trendWord, trimToSentence, type ConeDay, type Longrange } from "@/lib/longrange";
+import { confidenceBand, trendWord, trimToSentence, WET_DAY_MM, type ConeDay, type Longrange, type LrDay } from "@/lib/longrange";
+import { countAtLeast, dryRuns, longestRun, planableDays, temperaturePhases, wetRuns, type Phase, type Run } from "@/lib/longrange-phases";
 import { fmtNum, fmtTemp, tempColor, tempInk } from "@/lib/units";
 import { dtf } from "@/lib/intl-cache";
 import { ACCENTS, BRAND, tint } from "@/lib/colors";
 import { cn } from "@/lib/cn";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
+import { WeatherIcon } from "@/components/ui/WeatherIcon";
+import { kindAccent, localizedCondition, weatherKind } from "@/lib/weather-codes";
 import { Gauge } from "@/components/ui/Gauge";
 import { CountUp } from "@/components/ui/CountUp";
 import { BarSeries } from "@/components/ui/BarSeries";
@@ -139,6 +142,88 @@ function SkillBanner({ lr, t, tag }: { lr: Longrange; t: T; tag: string }) {
         </div>
       )}
     </GlassCard>
+  );
+}
+
+/* ------------------------------- Abschnitte -------------------------------- */
+
+/**
+ * Was die sechzehn Balken als GESTALT sagen: waermere und kuehlere Strecken, die laengste
+ * nasse und die laengste trockene. Wer auf eine Langfristprognose schaut, sucht nicht den Wert
+ * des elften Tages - er sucht, ab wann es kippt. Das musste der Leser bisher selbst
+ * zusammensetzen, obwohl beide Reihen (tmean, precipProb) laengst da lagen.
+ *
+ * Das Band liegt auf derselben Tagesachse wie die Balken darueber, damit ein Abschnitt an der
+ * Stelle sitzt, die er meint; die Chips nennen ihn in Worten, und dieselben Worte stehen als
+ * vorgelesener Satz da - eine Farbstrecke allein ist fuer einen Screenreader nichts.
+ */
+// Kein `units`: die Chips nennen Differenzen in K, und eine Differenz ist in K und °C
+// dieselbe Zahl — in °F umzurechnen waere genau der Fehler, den lr.fallback schon einmal hatte.
+function PhaseStrip({ days, t, tag }: { days: LrDay[]; t: T; tag: string }) {
+  const n = days.length;
+  const phases = useMemo(() => temperaturePhases(days.map((d) => d.tmean)), [days]);
+  const wet = useMemo(() => longestRun(wetRuns(days.map((d) => d.precipProb))), [days]);
+  const dry = useMemo(() => longestRun(dryRuns(days.map((d) => d.precipProb))), [days]);
+  if (n === 0 || (phases.length === 0 && !wet && !dry)) return null;
+
+  const fmtDay = (iso: string) => dtf(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const span = (from: number, to: number) => (from === to ? fmtDay(days[from].date) : wideRange(fmtDay(days[from].date), fmtDay(days[to].date), tag));
+  // Ein Temperaturabschnitt traegt die Farbe seiner eigenen Mitteltemperatur, keine Signalfarbe:
+  // "warm" heisst hier waermer ALS DIESE ZWEI WOCHEN, nicht heiss.
+  const phaseColor = (ph: Phase) => tempColor(days.slice(ph.from, ph.to + 1).reduce((s2, d) => s2 + d.tmean, 0) / (ph.to - ph.from + 1));
+  const kindWord = (ph: Phase) => (ph.kind === "warm" ? t("lr.warmPhase") : t("lr.coldPhase"));
+  const deltaStr = (k: number) => `${k >= 0 ? "+" : ""}${fmtNum(Math.round(k * 10) / 10, tag, { maximumFractionDigits: 1 })} K`;
+  const runChip = (r: Run, wetRun: boolean) => (
+    <span
+      className="tnum inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold"
+      style={{ background: tint(wetRun ? ACCENTS.info : ACCENTS.mod, 12), color: wetRun ? ACCENTS.info : ACCENTS.mod }}
+    >
+      <Droplet className="size-3" aria-hidden="true" />
+      {wetRun ? t("lr.wetRun") : t("lr.dryRun")} {span(r.from, r.to)} · {fmtNum(r.meanProb, tag)} %
+    </span>
+  );
+
+  const spoken = [
+    ...phases.map((ph) => `${kindWord(ph)} ${span(ph.from, ph.to)} ${deltaStr(ph.deltaK)}`),
+    ...(wet ? [`${t("lr.wetRun")} ${span(wet.from, wet.to)} ${fmtNum(wet.meanProb, tag)} %`] : []),
+    ...(dry ? [`${t("lr.dryRun")} ${span(dry.from, dry.to)} ${fmtNum(dry.meanProb, tag)} %`] : []),
+  ].join(". ");
+
+  return (
+    <div className="mt-4">
+      <div className="text-[11px] font-medium text-ink-dim">{t("lr.phases")}</div>
+      {phases.length > 0 && (
+        <div className="mt-1.5 flex gap-1.5" dir="ltr" aria-hidden="true">
+          {/* Dieselbe Randspalte wie Achse und Balken darueber, damit die Strecken senkrecht
+              unter den Tagen liegen, die sie meinen. */}
+          <div className="w-9 shrink-0" />
+          <div className="relative h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-veil">
+            {phases.map((ph) => (
+              <span
+                key={`${ph.kind}-${ph.from}`}
+                className="absolute inset-y-0 rounded-full"
+                style={{ left: `${(ph.from / n) * 100}%`, width: `${((ph.to - ph.from + 1) / n) * 100}%`, background: phaseColor(ph) }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+        {phases.map((ph) => (
+          <span
+            key={`${ph.kind}-${ph.from}`}
+            className="tnum inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold"
+            style={{ background: tint(phaseColor(ph), 14), color: tempInk(days[ph.from].tmean) }}
+          >
+            {kindWord(ph)} {span(ph.from, ph.to)}
+            <span className="font-medium opacity-80">{deltaStr(ph.deltaK)}</span>
+          </span>
+        ))}
+        {wet && runChip(wet, true)}
+        {dry && runChip(dry, false)}
+      </div>
+      <p className="sr-only">{`${t("lr.phases")}: ${spoken}`}</p>
+    </div>
   );
 }
 
@@ -277,6 +362,10 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
                   <Droplet className="size-3" style={{ color: ACCENTS.info }} aria-hidden="true" />
                   {fmtNum(Math.round(days[hover].precipProb), tag)} %
                 </div>
+                <div className="mt-0.5 flex items-center gap-1 text-[10px] font-medium leading-tight text-ink-soft">
+                  <WeatherIcon code={days[hover].weatherCode} className="size-3" style={{ color: kindAccent(weatherKind(days[hover].weatherCode)) }} aria-hidden="true" />
+                  {localizedCondition(days[hover].weatherCode, tag)}
+                </div>
                 {days[hover].beyondSkill && <div className="mt-0.5 text-[10px] font-medium leading-tight text-ink-soft">{t("lr.ensemble")}</div>}
               </motion.div>
             )}
@@ -301,6 +390,27 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
           ))}
         </div>
       </div>
+      {/* Das Wetterbild des Tages. weatherCode lag seit jeher im Datensatz (LrDay.weatherCode)
+          und wurde nirgends gezeichnet - die Ansicht sprach ueber sechzehn Tage, ohne zu sagen,
+          ob einer davon ein Regentag ist. Die Farbe kommt aus derselben Tabelle wie ueberall
+          sonst (kindAccent), das Wort steht im Tooltip und im title. Auf dem Handy jeder dritte
+          Tag, wie bei der Datumsachse darueber - sechzehn Symbole nebeneinander waeren auf
+          320 px je 9 px breit. */}
+      <div className="mt-2 flex items-center gap-1.5" dir="ltr">
+        <div className="w-9 shrink-0" />
+        <div className="flex min-w-0 flex-1 items-center gap-px">
+          {days.map((d, i) => (
+            <div key={d.date} className={cn("flex min-w-0 flex-1 justify-center", i % 3 !== 0 && "max-sm:invisible")}>
+              <WeatherIcon
+                code={d.weatherCode}
+                className="size-3.5 shrink-0 sm:size-4"
+                style={{ color: kindAccent(weatherKind(d.weatherCode)), opacity: hover !== null && hover !== i ? 0.4 : d.beyondSkill ? 0.6 : 1 }}
+                aria-hidden="true"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
       {/* Regenwahrscheinlichkeit je Tag: ab sm als Zahl, auf dem Handy als Mini-Balken. */}
       <div className="mt-2 flex items-center gap-1.5" dir="ltr" aria-hidden="true">
         <div className="flex w-9 shrink-0 justify-end" title={t("lr.precipProb")}>
@@ -321,6 +431,17 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
           })}
         </div>
       </div>
+      {/* Die Balken sind ein Bild mit einem aria-label ("16-Tage-Verlauf") und sonst nichts.
+          Hier stehen dieselben Tage als Liste - Datum, Spanne, Bedingung -, damit ein
+          Screenreader den Verlauf durchgehen kann statt nur seinen Titel zu hoeren. */}
+      <ul className="sr-only">
+        {days.map((d) => (
+          <li key={d.date}>
+            {`${fmtWd(d.date)} ${fmtDay(d.date)}: ${numRange(fmtTemp(d.tmin, units, true, tag), fmtTemp(d.tmax, units, true, tag), tag)}, ${localizedCondition(d.weatherCode, tag)}, ${t("lr.precipProb")} ${fmtNum(Math.round(d.precipProb), tag)} %`}
+          </li>
+        ))}
+      </ul>
+      <PhaseStrip days={days} t={t} tag={tag} />
       <div className="mt-3 flex items-center gap-2 text-[11px] text-ink-dim">
         <span className="h-3 w-4 shrink-0 rounded-sm border border-dashed" style={{ borderColor: tint(BRAND, 60), background: `repeating-linear-gradient(135deg, ${tint(BRAND, 18)} 0 1px, transparent 1px 4px)` }} aria-hidden="true" />
         {t("lr.skillHorizon").replace("{d}", fmtNum(lr.skillHorizonDay, tag))}
@@ -330,6 +451,11 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
 }
 
 /* ----------------------------- confidence cone ----------------------------- */
+
+/** Breite des 80-%-Bandes, ab der eine Tagesangabe fuer eine Planung nichts mehr hergibt.
+ *  6 K ist bewusst grosszuegig: bei 6 K zwischen P10 und P90 kann ein Tag noch "mild" oder
+ *  "kuehl" heissen, aber keine Zahl mehr tragen. */
+const PLANABLE_SPREAD_K = 6;
 
 /** Axis step for a temperature span: a handful of round gridlines, never a crowd. */
 const niceStep = (span: number) => (span <= 8 ? 2 : span <= 20 ? 5 : 10);
@@ -366,6 +492,12 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
   // Weekly date ticks plus the last day (a weekly tick too close to it is dropped).
   const xTicks = [...new Set([0, 7, 14, 21, 28].filter((i) => i === 0 || i < N - 3).concat(N - 1))];
   const skillIdx = lr.skillHorizonDay < N - 1 ? lr.skillHorizonDay : null;
+  // Der Guete-Horizont ist eine feste Modellzahl (Tag 10) - er sagt, wo der deterministische
+  // Lauf endet, nicht, wie weit DIESE Lage tragbar ist. Ein ruhiges Hoch haelt den Kegel zwei
+  // Wochen schmal, eine Umstellung sprengt ihn nach vier Tagen. Das stand in den Quantilen und
+  // wurde nie ausgesprochen.
+  const planable = planableDays(cone.map((c) => c.p90 - c.p10), PLANABLE_SPREAD_K);
+  const planIdx = planable > 0 && planable < N ? planable - 1 : null;
   const last = cone[N - 1];
   const ariaLabel =
     `${t("lr.cone")}: ${t("lr.likely")} ${n0(conv(cone[0].p50), tag)}° → ${n0(conv(last.p50), tag)}°, ` +
@@ -408,6 +540,11 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
             </span>
           )}
           <span className={chip}>⌀ {t("lr.spread")} {n0(lr.meanSpreadK, tag)} K</span>
+          {planIdx != null && (
+            <span className="tnum inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ background: tint(ACCENTS.good, 12), color: ACCENTS.good }}>
+              {t("lr.planable")} {fmtDay(cone[planIdx].date)}
+            </span>
+          )}
         </div>
       </div>
       <p className="mt-1 text-[11px] text-ink-dim">{t("lr.coneCaption")}</p>
@@ -448,6 +585,9 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
               <div className="pointer-events-none absolute inset-y-0 right-0" style={{ left: `${xFrac(skillIdx) * 100}%`, background: `linear-gradient(90deg, ${tint(BRAND, 8)}, transparent 70%)` }} aria-hidden="true" />
               <div className="pointer-events-none absolute inset-y-0 border-l-2 border-dashed" style={{ left: `${xFrac(skillIdx) * 100}%`, borderColor: tint(BRAND, 55) }} aria-hidden="true" />
             </>
+          )}
+          {planIdx != null && (
+            <div className="pointer-events-none absolute inset-y-0 border-l" style={{ left: `${xFrac(planIdx) * 100}%`, borderColor: tint(ACCENTS.good, 70) }} aria-hidden="true" />
           )}
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible" aria-hidden="true">
             <defs>
@@ -542,7 +682,20 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
             {t("lr.skillHorizon").replace("{d}", fmtNum(lr.skillHorizonDay, tag))}
           </span>
         )}
+        {planIdx != null && (
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-3 border-l" style={{ borderColor: tint(ACCENTS.good, 70) }} aria-hidden="true" />
+            {t("lr.planable")} {fmtDay(cone[planIdx].date)} <span className="text-ink-dim">({t("lr.spread")} ≤ {fmtNum(PLANABLE_SPREAD_K, tag)} K)</span>
+          </span>
+        )}
       </div>
+      <ul className="sr-only">
+        {weeks.map((w) => (
+          <li key={`spoken-${w.from}`}>
+            {`${wideRange(fmtDay(w.from), fmtDay(w.to), tag)}: ${t("lr.likely")} ${fmtTemp(w.med, units, true, tag)}, ${t("lr.range80")} ${numRange(fmtTemp(w.lo, units, true, tag), fmtTemp(w.hi, units, true, tag), tag)}, ${t("lr.spread")} ${n0(w.spread, tag)} K`}
+          </li>
+        ))}
+      </ul>
       <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {weeks.map((w, i) => (
           // Ungerade Zahl → die letzte Kachel fuellt am Telefon beide Spalten, wie in "Heute" auf
@@ -594,6 +747,15 @@ function PrecipProb({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "i
           </span>
         )}
       </div>
+      {/* Dieselben Worte trugen zwei Leitern: oben die deterministische Regenwahrscheinlichkeit
+          (3 % am 24.09.2026), hier der Anteil der Ensemble-Laeufe mit einem Regentag. Die Zeile
+          nennt jetzt Quelle und Schwelle, damit die beiden Zahlen vergleichbar bleiben. */}
+      <p className="mt-1 text-[11px] text-ink-dim">{t("lr.ensemble")} · ≥ {fmtNum(WET_DAY_MM, tag)} mm</p>
+      {/* Das Balkenfeld traegt nur ein aria-label. Was man daraus liest - wo die Spitze liegt
+          und an wie vielen Tagen es ueberhaupt nass werden kann -, steht hier als Satz. */}
+      <p className="sr-only">
+        {`${t("lr.precipProb")}: ${t("chart.peak")} ${n0(peak, tag)} % ${times[peakIdx] ?? ""} · ≥ 50 %: ${fmtNum(countAtLeast(lr.precipProb, 50), tag)} / ${fmtNum(lr.precipProb.length, tag)}`}
+      </p>
       <div className="relative mt-3">
         <BarSeries
           values={lr.precipProb}

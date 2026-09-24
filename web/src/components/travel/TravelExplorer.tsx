@@ -31,7 +31,7 @@ import type { CurrentBrief } from "@/lib/open-meteo";
 import type { GeoPlace } from "@/lib/types";
 import { ACCENTS, tint } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
-import { fmtNum, fmtPercent, fmtSpeed, fmtTemp, speedUnit, tempInk } from "@/lib/units";
+import { fmtNum, fmtPercent, fmtSpeed, fmtTemp, speedUnit, tempInk, uvBand} from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -698,6 +698,15 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
                       <div className="mt-1 text-xs text-ink-soft">
                         {localizedCondition(r.brief.weatherCode, code)} · {fmtTemp(r.brief.tempMin, units, true, tag)}/{fmtTemp(r.brief.tempMax, units, true, tag)}
                       </div>
+                      {/* Die gefuehlte Temperatur floss laengst in die Bewertung ein, stand aber
+                          nirgends: 32 Grad in Dubai und 32 in Madrid sind fuer eine Reise zwei
+                          verschiedene Tage. Nur wenn sie sich um mindestens 2 K unterscheidet -
+                          sonst ist es dieselbe Zahl zweimal. */}
+                      {Math.abs(r.brief.apparentTemperature - r.brief.temperature) >= 2 && (
+                        <div className="mt-0.5 text-[11px] text-ink-dim">
+                          {t("lbl.feelsLike")} {fmtTemp(r.brief.apparentTemperature, units, true, tag)}
+                        </div>
+                      )}
                       {rationale && (
                         <div className="mt-0.5 text-[11px] text-ink-dim">{rationale}</div>
                       )}
@@ -745,6 +754,16 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
                   <div className="mt-3 flex items-center gap-3 border-t border-white/[0.05] pt-3 text-xs text-ink-dim">
                     <span className="flex shrink-0 items-center gap-1 whitespace-nowrap"><Umbrella className="size-3" />{fmtNum(r.brief.precipProbMax, tag)}%</span>
                     <span className="flex shrink-0 items-center gap-1 whitespace-nowrap"><Wind className="size-3" />{fmtSpeed(r.brief.windSpeed, units, tag)} {speedUnit(units, tag)}</span>
+                    {/* uvIndexMax wurde fuer jedes Ziel geholt und nie gezeigt - fuer eine Reise
+                        ist er die Auskunft, die man am Zielort zuerst braucht. Erst ab 3: darunter
+                        ist keine Vorsicht noetig, und eine "UV 1"-Zeile waere Fuellmaterial. */}
+                    {r.brief.uvIndexMax >= 3 && (
+                      <Tip label={`${t("nav.uv")} · ${uvBand(r.brief.uvIndexMax, code).label}`}>
+                        <span className="flex shrink-0 items-center gap-1 whitespace-nowrap font-semibold" style={{ color: uvBand(r.brief.uvIndexMax, code).color }}>
+                          <Sun className="size-3" aria-hidden="true" />UV {fmtNum(Math.round(r.brief.uvIndexMax), tag)}
+                        </span>
+                      </Tip>
+                    )}
                     {r.dest.blurb && <span className="ms-auto min-w-0 truncate italic">{localizedBlurb(r.dest.blurb, code)}</span>}
                   </div>
                   </a>

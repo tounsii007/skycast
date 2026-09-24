@@ -16,6 +16,7 @@ import {
   rainCategory,
   type ConvectiveTier,
   type HazardKey,
+  severeWindow,
   type Severe,
 } from "@/lib/severe";
 import { compass, fmtNum, fmtSpeed, speedUnit } from "@/lib/units";
@@ -64,6 +65,28 @@ const HAZARD_ICON: Record<HazardKey, typeof Wind> = {
 };
 
 const n0 = (v: number, tag: string) => fmtNum(Math.round(v) + 0, tag);
+
+/** Boenspitze: die Schwellen der Windgefahr dieser Ansicht (Beaufort 8 / 10 / 12 in km/h). */
+function gustColor(kmh: number): string {
+  if (kmh >= 118) return ACCENTS.bad;
+  if (kmh >= 89) return ACCENTS.warn;
+  if (kmh >= 62) return ACCENTS.mod;
+  return ACCENTS.info;
+}
+
+/** Nullgradgrenze als Hagelmass: je tiefer, desto eher kommt Hagel unten an. Ueber 4 km
+ *  schmilzt er auf dem Weg meist weg, unter 3 km wird es ernst (gaengige Faustwerte der
+ *  Hagelvorhersage). */
+function hailColor(m: number): string {
+  if (m < 3000) return ACCENTS.warn;
+  if (m < 4000) return ACCENTS.mod;
+  return ACCENTS.info;
+}
+
+/** Hoehe in der Einheit des Lesers: Meter oder Fuss. */
+function fmtAlt(m: number, units: UnitSystem, tag: string): string {
+  return units === "imperial" ? `${fmtNum(Math.round(m * 3.28084), tag)} ft` : `${fmtNum(Math.round(m), tag)} m`;
+}
 
 const MM_TO_IN = 0.0393701;
 /** Rain-rate string in the user's unit system: mm/h (metric) or in/h (imperial).
@@ -126,7 +149,7 @@ export function SevereView() {
           <StaleBadge ts={staleTs} />
         </div>
       )}
-      <ConvectiveOutlook sv={sv} t={t} tag={tag} />
+      <ConvectiveOutlook sv={sv} t={t} tag={tag} units={units} />
 
       {/* A calm steering wind has no direction to draw: the compass card is dropped and the
           nowcast takes the full row, instead of a dial reading "n/a". */}
@@ -156,7 +179,7 @@ const CHIP_VARIANT = {
 const capeNorm = (cape: number) => Math.min(100, (cape / 3500) * 100);
 const PILL = "tnum inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold";
 
-function ConvectiveOutlook({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
+function ConvectiveOutlook({ sv, t, tag, units }: { sv: Severe; t: T; tag: string; units: UnitSystem }) {
   const reduce = useReducedMotion();
   const o = sv.outlook;
   const color = TIER_COLOR[o.tier];
@@ -198,6 +221,26 @@ function ConvectiveOutlook({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
                 {driverText}
               </motion.span>
             )}
+            {/* Drei Groessen, die der Brief seit jeher mitbringt und die nirgends standen -
+                dabei sind es genau die Zutaten, nach denen man eine Gewitterlage beurteilt:
+                (lightningNow bleibt bewusst draussen: der Rohwert des Blitzpotenzials ist
+                eine Modellgroesse in J/kg, die niemand einordnen kann - "Blitze 1 J/kg" sagt
+                weniger als nichts. Die Gefahren-Matrix zeigt ihn normiert als Punktwert.)
+                * Boenspitze der naechsten 48 h - die Zahl hinter der Windgefahr.
+                * Nullgradgrenze: je tiefer sie liegt, desto eher ueberlebt Hagel den Weg nach
+                  unten. Ueber 4 km schmilzt er meist weg, darunter wird es ernst. */}
+            {sv.gustMaxKmh > 0 && (
+              <motion.span className={cn(PILL, "font-medium text-ink-soft")} style={{ background: tint(gustColor(sv.gustMaxKmh), 10), boxShadow: `inset 0 0 0 1px ${tint(gustColor(sv.gustMaxKmh), 22)}` }} variants={CHIP_VARIANT}>
+                <Wind className="size-3.5" style={{ color: gustColor(sv.gustMaxKmh) }} aria-hidden="true" />
+                {t("wind.gusts")} <span className="font-semibold text-ink">{fmtWind(sv.gustMaxKmh, units, tag)}</span>
+              </motion.span>
+            )}
+            {sv.freezingLevelM > 0 && (
+              <motion.span className={cn(PILL, "font-medium text-ink-soft")} style={{ background: tint(hailColor(sv.freezingLevelM), 10), boxShadow: `inset 0 0 0 1px ${tint(hailColor(sv.freezingLevelM), 22)}` }} variants={CHIP_VARIANT}>
+                <Snowflake className="size-3.5" style={{ color: hailColor(sv.freezingLevelM) }} aria-hidden="true" />
+                {t("fw.freezingLevel")} <span className="font-semibold text-ink">{fmtAlt(sv.freezingLevelM, units, tag)}</span>
+              </motion.span>
+            )}
           </motion.div>
         </div>
       </div>
@@ -224,6 +267,12 @@ function ConvectiveOutlook({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
             }}
             ariaLabel="CAPE · 12 h"
           />
+          <p className="sr-only">
+            {(() => {
+              const pk = sv.capeSeries.reduce((b, v, i, a) => (v > a[b] ? i : b), 0);
+              return `CAPE: ${t("chart.peak")} ${n0(sv.capeSeries[pk], tag)} J/kg ${sv.capeTimes[pk]?.slice(11, 16) ?? ""}`;
+            })()}
+          </p>
         </div>
       )}
     </GlassCard>
@@ -249,7 +298,11 @@ function SeverityScale({ active, t }: { active: number; t: T }) {
                 transition={{ duration: 0.4, delay: reduce ? 0 : i * 0.07, ease: [0.2, 0.8, 0.2, 1] }}
               />
             </div>
-            <div className={cn("mt-1.5 truncate text-center text-[10px] font-medium transition", i === active ? "font-semibold text-ink" : "text-ink-dim")}>
+            {/* Kein truncate: sechs Stufen teilen sich auf einem 320-px-Schirm 288 px, also 48 je
+                Stufe - "Sehr hoch" braucht 55 und stand als "Sehr hoc…" da (gemessen 24.09.2026).
+                Die Stufe, in der man gerade steht, ist die eine Auskunft dieser Leiter; sie darf
+                umbrechen. */}
+            <div className={cn("mt-1.5 hyphens-auto break-words text-center text-[10px] font-medium leading-tight transition", i === active ? "font-semibold text-ink" : "text-ink-dim")}>
               {t(`sev.tier.${tier}`)}
             </div>
           </div>
@@ -536,6 +589,9 @@ function SeverityTimeline({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
   const peakColor = sevColor(peak);
   const peakDay = dtf(tag, { weekday: "short" }).format(new Date(hours[peakIdx].time));
   const leading = hours[peakIdx].leading;
+  // Die Spitze allein beantwortet nicht, ob man um 15 Uhr noch losfahren kann. Das Fenster tut es.
+  const win = severeWindow(hours, 2);
+  const dayOf = (i: number) => dtf(tag, { weekday: "short" }).format(new Date(hours[i].time));
   return (
     <GlassCard edge="breathe">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -572,6 +628,26 @@ function SeverityTimeline({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
           transition={{ duration: 0.4, delay: reduce ? 0 : 0.3, ease: [0.2, 0.8, 0.2, 1] }}
         />
       </div>
+      {win && (
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
+          <span className={PILL} style={{ color: sevColor(win.peak), background: tint(sevColor(win.peak), 12), boxShadow: `inset 0 0 0 1px ${tint(sevColor(win.peak), 28)}` }}>
+            {lvl[2]}
+            {" · "}
+            {win.from === win.to
+              ? `${dayOf(win.from)} ${labels[win.from]}`
+              : wideRange(`${dayOf(win.from)} ${labels[win.from]}`, `${dayOf(win.to)} ${labels[win.to]}`, tag)}
+          </span>
+        </div>
+      )}
+      {/* Die Leiste ist eine Farbfolge mit einem aria-label. Als Satz: wann es losgeht, wann
+          es am schlimmsten ist und was es treibt. Achtundvierzig Stunden einzeln vorzulesen
+          hilft niemandem. */}
+      <p className="sr-only">
+        {`${t("sev.timeline")}: ${lvl[hazardTier(peak)]} ${peakDay} ${labels[peakIdx]}${leading ? `, ${t(`sev.haz.${leading}`)}` : ""}.`}
+        {win
+          ? ` ${lvl[2]} ${win.from === win.to ? `${dayOf(win.from)} ${labels[win.from]}` : wideRange(`${dayOf(win.from)} ${labels[win.from]}`, `${dayOf(win.to)} ${labels[win.to]}`, tag)}.`
+          : ""}
+      </p>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-ink-soft">
         {[0, 15, 40, 70].map((s, k) => (
           <span key={s} className="inline-flex items-center gap-1.5">
