@@ -36,6 +36,7 @@ import { DestinationSuggestions } from "@/components/seo/DestinationSuggestions"
 import { InfoTip } from "@/components/ui/InfoTip";
 import { BeachScene } from "@/components/seo/BeachScene";
 import { SeaTideChart, type SeaTideHour } from "@/components/seo/SeaTideChart";
+import { seaComfortOf, type SeaComfortKey } from "@/lib/seo/sea-comfort";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { AdInArticle, AdBanner, AdMobileBanner } from "@/components/ads";
@@ -51,6 +52,14 @@ const compass = (deg: number, lang?: string) =>
 const hhmm = (iso?: string) => (iso && iso.length >= 16 ? iso.slice(11, 16) : "—");
 const minsOfDay = (iso?: string) => { const t = hhmm(iso); if (t === "—") return null; const [h, m] = t.split(":").map(Number); return h * 60 + m; };
 const scoreColor = (s: number) => (s >= 80 ? ACCENTS.good : s >= 60 ? ACCENTS.mod : s >= 40 ? ACCENTS.warn : ACCENTS.bad);
+// Die vier Wasserstufen als Farben. Kalt ist bewusst die Kaelte-Farbe und nicht "schlecht":
+// Kaltwasserschwimmen ist kein Mangel, sondern eine andere Absicht.
+const SEA_BAND_COLOR: Record<SeaComfortKey, string> = {
+  cold: "var(--color-cold)",
+  bracing: ACCENTS.info,
+  pleasant: ACCENTS.good,
+  warm: ACCENTS.hot,
+};
 
 /** Rough warm-beach window from latitude: tropics (|lat|<23.5) are year-round; temperate zones
  *  peak in their hemisphere's summer; high latitudes (|lat|>55) get a short mid-summer window.
@@ -172,6 +181,23 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
     showTide = seaHours.filter((h) => h.tide != null).length >= 6;
   }
   const hasSeaSeries = seaHours.some((h) => h.seaTemp != null);
+  // ── Was die Wassertemperatur bedeutet ─────────────────────────────────────────────────
+  // Die Seite rechnete das Wasser in ihren 0-100-Wert ein und druckte die Zahl in eine Kachel -
+  // sagte aber nie das eine, weswegen man herkommt. "21 Grad" ist eine Tatsache; ob das ein
+  // angenehmer Nachmittag im Wasser ist oder zwei Minuten Zaehneklappern, ist die Frage. Und
+  // ein Wert von 68 antwortet auch nicht darauf: er mischt Wasser, Luft, Sonne und Wellen und
+  // laesst sich deshalb nicht als Aussage ueber das Wasser zurueckliefern.
+  const seaBand = seaComfortOf(water);
+  // Die beiden Kurven vorgelesen. Bei der Wassertemperatur stand bisher nur die Spanne als Text
+  // (tMin-tMax), der Verlauf gar nicht; die Gezeiten nennen ihre Hoch- und Tiefpunkte unter dem
+  // Diagramm, aber nicht den Weg dazwischen. Gelesen wird jede dritte Stunde - bei 24 Stunden
+  // ist alles andere eine Zahlenkette.
+  const seaCurveText = hasSeaSeries
+    ? seaHours.filter((h, i) => i % 3 === 0 && h.seaTemp != null).map((h) => `${h.label}: ${round(h.seaTemp as number)} °C`).join(", ")
+    : null;
+  const tideCurveText = showTide
+    ? seaHours.filter((h, i) => i % 3 === 0 && h.tide != null).map((h) => `${h.label}: ${(h.tide as number).toFixed(1)} m`).join(", ")
+    : null;
   const tideLabels = { seaTemp: t("seaTemperature"), tide: t("chartTide"), range: t("chartRange"), high: t("chartHigh"), low: t("chartLow") };
 
   const outlook = fc.daily.slice(0, 5).map((d) => {
@@ -289,9 +315,22 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
             <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink">{t("tideTitle")}<InfoTip label={t("tideTip")} /></h2>
             <span className="text-[11px] text-ink-dim">{t("hourly")}</span>
           </div>
+          {/* Die Einstufung des Wassers als Chip - die Antwort auf "kann man rein?", die auf
+              dieser Seite nirgends in Worten stand. */}
+          {seaBand && (
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(SEA_BAND_COLOR[seaBand], 14), color: SEA_BAND_COLOR[seaBand] }}>
+                {t(`sea.${seaBand}`)}
+                <span className="tnum font-medium opacity-80" dir="ltr">{round(water as number)} °C</span>
+              </span>
+            </div>
+          )}
           <div className="mt-4">
             <SeaTideChart hours={seaHours} nowIndex={0} showTide={showTide} labels={tideLabels} />
           </div>
+          {/* Beide Kurven als Satz - der Verlauf existierte nur als Zeichnung. */}
+          {seaCurveText && <p className="sr-only">{`${t("seaTemperature")}: ${seaCurveText}`}</p>}
+          {tideCurveText && <p className="sr-only">{`${t("chartTide")}: ${tideCurveText}`}</p>}
           <p className="mt-3 text-[11px] text-ink-dim">{showTide ? t("tideNoteHigh") : t("tideNoteNone")}</p>
         </section>
       )}
