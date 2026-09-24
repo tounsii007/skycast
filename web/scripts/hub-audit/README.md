@@ -48,7 +48,18 @@ Pruefung das **einzelne Element**.
 
 ## Barrierefreiheit
 
-`a11y.mjs` laesst axe-core auf jeder Seite laufen, bei 390 px und 1.280 px. Im Browser und
+`a11y.mjs` laesst axe-core auf jeder Seite laufen, bei 390 px und 1.280 px, **in beiden
+Themen** — hell und dunkel teilen sich keine einzige Farbe, und eine Kontrastregel, die nur im
+Dunkeln laeuft, hat die Haelfte der Besucher nicht geprueft.
+
+Beide Skripte frieren vorher **Uebergaenge und Animationen** ein. Ohne das misst man
+Zwischenbilder: ein Themenwechsel laesst die Brotkrumenfarbe ueber ~150 ms laufen, und axe las
+mitten darin — 161 gemeldete Kontrastverstoesse mit Farben, die es in keinem der beiden Themen
+gibt. `animate-rise` animiert Deckkraft UND Verschiebung, also gilt dasselbe fuer jede Geometrie.
+
+Nicht geprueft: Glas ueber dem animierten Wetterhintergrund und ueber den hellen
+Temperaturkarten — der schwierigste Kontrastfall der App, mit eigenem Test
+(`src/test/contrast.test.ts`). Im Browser und
 nicht in jsdom, weil genau die Regeln, die auf diesen Seiten brechen koennen, in jsdom blind
 sind: Kontrast (Glas ueber einem animierten Hintergrund), Zielgroesse, ueberlappende
 Bedienelemente. `src/components/seo/explore-sections.a11y.test.tsx` sagt das selbst und

@@ -10,6 +10,16 @@
 // (Schreibtisch, wo die Seitenleiste steht und andere Bloecke sichtbar werden). Die Regeln
 // haengen an der Darstellung, und die unterscheidet sich zwischen diesen beiden am meisten.
 //
+// UND BEIDE THEMEN. Die App hat ein helles und ein dunkles, und sie teilen sich keine einzige
+// Farbe: `html[data-theme="light"]` schreibt in globals.css die Tokens neu UND gibt Glas, Chips
+// und eingelassenen Flaechen eigene Schatten. Eine Kontrastregel, die nur im Dunkeln laeuft, hat
+// die Haelfte der Besucher nicht geprueft. Das Thema steht als Attribut am <html>, also kostet
+// der zweite Durchgang kein neues Rendern.
+//
+// Was hier NICHT geprueft wird: Glas ueber dem animierten Wetterhintergrund und ueber den hellen
+// Temperaturkarten. Das ist der schwierigste Kontrastfall der App und hat einen eigenen Test
+// (src/test/contrast.test.ts), der die Verhaeltnisse rechnerisch festnagelt.
+//
 // Aufruf:  node scripts/hub-audit/a11y.mjs [muster]
 import { chromium } from "playwright";
 import fs from "node:fs";
@@ -21,6 +31,7 @@ const OUT = process.env.HUB_AUDIT_OUT ?? path.join(ROOT, ".hub-audit");
 const HTML = path.join(OUT, "html");
 const AXE = path.join(ROOT, "node_modules/axe-core/axe.min.js");
 const WIDTHS = [390, 1280];
+const THEMES = ["dark", "light"];
 const FILTER = process.argv[2] && process.argv[2] !== "all" ? process.argv[2] : null;
 
 const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2" };
@@ -43,6 +54,16 @@ const BASE = `http://127.0.0.1:${server.address().port}`;
 // hier blind — sie gehoeren in einen Lauf gegen die laufende App, nicht gegen eine Ansicht.
 const OFF = new Set(["region", "landmark-one-main", "bypass"]);
 
+/** KEINE UEBERGAENGE, KEINE ANIMATIONEN WAEHREND DER MESSUNG.
+ *  Erst ohne sie misst man den Zustand, den der Besucher sieht — und nicht ein Zwischenbild.
+ *  Konkret: die Brotkrumen tragen `transition`, und ein Themenwechsel laesst ihre Farbe ueber
+ *  ~150 ms laufen. axe las mitten darin und meldete 161 Kontrastverstoesse mit Farben, die es
+ *  in keinem der beiden Themen gibt (#77819e, #808aa7) — reine Zwischenwerte. Dasselbe gilt fuer
+ *  `animate-rise`, das Deckkraft UND Verschiebung animiert: eine Messung darin ist eine Messung
+ *  von nichts. */
+const NO_MOTION = `*,*::before,*::after{transition:none!important;animation:none!important}`;
+
+
 const files = fs.readdirSync(HTML).filter((f) => f.endsWith(".html") && (!FILTER || f.includes(FILTER)));
 const EXE = process.env.PW_CHROMIUM ?? ["/opt/pw-browsers/chromium-1194/chrome-linux/chrome"].find((p) => fs.existsSync(p));
 const browser = await chromium.launch(EXE ? { executablePath: EXE } : {});
@@ -54,7 +75,10 @@ for (const file of files.sort()) {
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`${BASE}/${file}`, { waitUntil: "load" });
+    await page.addStyleTag({ content: NO_MOTION });
     await page.addScriptTag({ content: axeSrc });
+    for (const theme of THEMES) {
+    await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, theme);
     const res = await page.evaluate(async () => {
       const r = await window.axe.run(document, { resultTypes: ["violations"], elementRef: false });
       return r.violations.map((v) => ({
@@ -66,11 +90,12 @@ for (const file of files.sort()) {
     for (const v of res) {
       if (OFF.has(v.id)) continue;
       for (const n of v.nodes) {
-        const key = `${file}|${v.id}|${n.target}`;
-        const row = found.get(key) ?? { file, id: v.id, impact: v.impact, help: v.help, target: n.target, summary: n.summary, widths: [] };
+        const key = `${file}|${theme}|${v.id}|${n.target}`;
+        const row = found.get(key) ?? { file, theme, id: v.id, impact: v.impact, help: v.help, target: n.target, summary: n.summary, widths: [] };
         row.widths.push(width);
         found.set(key, row);
       }
+    }
     }
   }
   await page.close();
@@ -92,10 +117,12 @@ for (const id of Object.keys(byRule).sort((a, b) => RANK[byRule[a][0].impact] - 
     const k = `${r.target}|${r.summary}`;
     if (seen.has(k)) continue;
     seen.add(k);
-    const pages = [...new Set(rs.filter((x) => `${x.target}|${x.summary}` === k).map((x) => x.file.replace(/\.(en|de|ar)\.html$/, "")))];
-    console.log(`  ${pages.join(", ")}`);
+    const hits = rs.filter((x) => `${x.target}|${x.summary}` === k);
+    const pages = [...new Set(hits.map((x) => x.file.replace(/\.[a-z-]+\.html$/, "")))];
+    const themes = [...new Set(hits.map((x) => x.theme))];
+    console.log(`  ${pages.join(", ")}   [${themes.join("+")}]`);
     console.log(`    ${r.target}`);
     if (r.summary) console.log(`    ${r.summary}`);
   }
 }
-console.log(`\n${files.length} Seiten x ${WIDTHS.length} Breiten — ${rows.length} Verstoesse in ${Object.keys(byRule).length} Regeln`);
+console.log(`\n${files.length} Seiten x ${WIDTHS.length} Breiten x ${THEMES.length} Themen — ${rows.length} Verstoesse in ${Object.keys(byRule).length} Regeln`);
