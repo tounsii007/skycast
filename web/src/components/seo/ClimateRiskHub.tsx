@@ -67,10 +67,16 @@ export async function ClimateRiskHub({ lang = "en" }: { lang?: string }) {
                     "جمهورية أفريقيا الوسطى" braucht 188 und hatte 93. Zwei Namen koennen sich eine
                     250-px-Spalte nicht teilen; untereinander hat jeder die ganze Breite. Die Zeile
                     ist damit nebenbei ueber 40 px hoch — die Tastgroesse, die vorher eine eigene
-                    `pointer-coarse`-Regel besorgen musste. */}
+                    `pointer-coarse`-Regel besorgen musste.
+                    ZWEI ZEILEN JE TEIL, nicht `truncate`: eine japanische Schrift hat keine
+                    Wortzwischenraeume, also endet `truncate` dort mitten im Wort —
+                    "ガルミッシュ・パルテンキルヒェン" braucht 229 px und hat 215,
+                    "セントビンセント及びグレナディーン諸島" braucht 232 (gemessen 24.09.2026 mit ja).
+                    CJK bricht an jeder Stelle um, also kostet die zweite Zeile nur die Faelle,
+                    die sie braucht. */}
                 <Link href={`${prefix}/climate-risk/${d.slug}`} className="group flex flex-col rounded-lg px-1 py-1.5 transition hover:bg-veil">
-                  <span className="truncate text-sm font-medium text-ink group-hover:underline">{localizedCity(d.name, lang, d.cc)}</span>
-                  <span className="truncate text-xs leading-tight text-muted">{localizedCountry(d.cc, lang, countryName(d.cc))}</span>
+                  <span className="line-clamp-2 hyphens-auto text-sm font-medium leading-tight text-ink group-hover:underline">{localizedCity(d.name, lang, d.cc)}</span>
+                  <span className="line-clamp-2 text-xs leading-tight text-muted">{localizedCountry(d.cc, lang, countryName(d.cc))}</span>
                 </Link>
               </li>
             ))}
