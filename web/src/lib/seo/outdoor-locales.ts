@@ -877,7 +877,7 @@ export const OUTDOOR_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "outdoor.faq.weekA": `يعتمد ذلك على النشاط، ولهذا يُقيَّم كل نشاط على مدى الأيام السبعة: في {city} يبلغ {top} ذروته في {bestDay}. وتقييمات ما بعد ثلاثة أيام تقريبًا تتبع التوقعات اليومية بدل الظروف الحالية، لذا تتضح الأيام البعيدة كلما اقتربت.`,
   },
   fa: {
-    "outdoor.metaTitle": `امتیاز فعالیت‌های بیرونی {city} — پیاده‌روی، دویدن و دوچرخه‌سواری`,
+    "outdoor.metaTitle": `{city} — فعالیت‌های بیرونی، پیاده‌روی، دویدن`,
     "outdoor.metaDesc": `آیا هوا برای بیرون بودن در {city}، {country} مناسب است؟ امتیازهای زندهٔ فعالیت‌های بیرونی برای پیاده‌روی، دویدن، دوچرخه‌سواری، کمپینگ و کباب‌پزی، به‌همراه بهترین روز این هفته.`,
     "outdoor.home": `خانه`,
     "outdoor.crumb": `فضای باز`,
@@ -1001,7 +1001,7 @@ export const OUTDOOR_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "outdoor.faq.weekA": `무엇을 하느냐에 따라 다르기 때문에 모든 활동을 7일 전체에 대해 점수화합니다. {city}에서는 {top} 활동이 {bestDay}에 정점을 찍습니다. 사흘쯤 이후의 점수는 현재 실황이 아니라 일별 예보를 따르므로, 날이 가까워질수록 확실해집니다.`,
   },
   vi: {
-    "outdoor.metaTitle": `Chỉ số hoạt động ngoài trời {city} — Đi bộ, Chạy bộ & Đạp xe`,
+    "outdoor.metaTitle": `{city} — hoạt động ngoài trời, đi bộ, chạy bộ, đạp xe`,
     "outdoor.metaDesc": `Thời tiết ở {city}, {country} có thích hợp ra ngoài không? Chỉ số hoạt động ngoài trời theo thời gian thực cho đi bộ đường dài, chạy bộ, đạp xe, cắm trại và nướng BBQ, kèm ngày đẹp nhất trong tuần.`,
     "outdoor.home": `Trang chủ`,
     "outdoor.crumb": `Ngoài trời`,

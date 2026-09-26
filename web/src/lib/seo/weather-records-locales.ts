@@ -383,7 +383,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
     "records.faq.allTimeA": `На цій сторінці подано рейтинг екстремумів у містах країни {country} наживо прямо зараз. Щоб дізнатися рекорди за весь час — найспекотніші, найхолодніші та найдощовіші дні за всю історію спостережень — відкрийте сторінку клімату будь-якого міста нижче: на кожній перелічено історичні екстремуми, отримані з десятиліть даних реаналізу ERA5.`,
   },
   cs: {
-    "records.metaTitle": `Povětrnostní extrémy: {country} – nejteplejší a nejchladnější města`,
+    "records.metaTitle": `{country} – povětrnostní extrémy, rekordy tepla a mrazu`,
     "records.metaDesc": `Povětrnostní extrémy v zemi {country} živě: kde je právě teď nejtepleji, nejchladněji, největrněji a nejdeštivěji – žebříček největších měst.`,
     "records.home": `Domů`,
     "records.crumb": `Povětrnostní extrémy`,
@@ -408,7 +408,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
     "records.faq.allTimeA": `Tato stránka řadí živé extrémy napříč městy země {country} právě teď. Pro rekordy všech dob – nejteplejší, nejchladnější a nejdeštivější dny, jaké kdy byly zaznamenány – otevřete klimatickou stránku kteréhokoli města níže: každá uvádí své historické extrémy vycházející z desetiletí dat reanalýzy ERA5.`,
   },
   sk: {
-    "records.metaTitle": `Poveternostné extrémy: {country} – najteplejšie a najchladnejšie mestá`,
+    "records.metaTitle": `{country} – poveternostné extrémy, rekordy tepla a mrazu`,
     "records.metaDesc": `Poveternostné extrémy v krajine {country} naživo: kde je práve teraz najteplejšie, najchladnejšie, najveternejšie a najdaždivejšie, v rebríčku najväčších miest.`,
     "records.home": `Domov`,
     "records.crumb": `Poveternostné extrémy`,
@@ -533,7 +533,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
     "records.faq.allTimeA": `Šiame puslapyje reitinguojami tiesioginiai ekstremumai šalies {country} miestuose šiuo metu. Norėdami sužinoti visų laikų rekordus – karščiausias, šalčiausias ir lietingiausias kada nors užfiksuotas dienas – atverkite bet kurio miesto klimato puslapį žemiau: kiekvienas nurodo savo istorinius ekstremumus, gautus iš dešimtmečių ERA5 reanalizės duomenų.`,
   },
   lv: {
-    "records.metaTitle": `Laikapstākļu ekstrēmi: {country} – karstākās un aukstākās pilsētas`,
+    "records.metaTitle": `{country} – laikapstākļu ekstrēmi, rekordi pilsētās`,
     "records.metaDesc": `Laikapstākļu ekstrēmi valstī {country} tiešraidē: kur šobrīd ir viskarstākais, visaukstākais, visvējainākais un vismitrākais, sakārtots pēc lielākajām pilsētām.`,
     "records.home": `Sākums`,
     "records.crumb": `Laikapstākļu ekstrēmi`,
@@ -733,7 +733,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
     "records.faq.allTimeA": `이 페이지는 지금 {country} 도시들의 실시간 극값을 순위로 보여줍니다. 역대 기록(관측 이래 가장 덥고, 춥고, 비가 많았던 날)을 보려면 아래 아무 도시의 기후 페이지를 열어 보세요. 각 페이지에는 수십 년간의 ERA5 재분석 데이터에서 도출된 역대 극값이 나열되어 있습니다.`,
   },
   vi: {
-    "records.metaTitle": `Thời tiết cực đoan ở {country} — Thành phố nóng nhất và lạnh nhất`,
+    "records.metaTitle": `{country} — thời tiết cực đoan, kỷ lục nóng và lạnh`,
     "records.metaDesc": `Thời tiết cực đoan theo thời gian thực trên khắp {country}: nơi nào đang nóng nhất, lạnh nhất, gió mạnh nhất và mưa nhiều nhất ngay lúc này, được xếp hạng qua các thành phố lớn.`,
     "records.home": `Trang chủ`,
     "records.crumb": `Thời tiết cực đoan`,
@@ -783,7 +783,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
     "records.faq.allTimeA": `ترتّب هذه الصفحة الظواهر الجوية القصوى المباشرة عبر مدن {country} الآن. أمّا للأرقام القياسية التاريخية — أحرّ وأبرد وأكثر الأيام أمطارًا على الإطلاق — فافتح صفحة المناخ لأيّ مدينة أدناه: تسرد كلٌّ منها ظواهرها الجوية القصوى التاريخية المستمدّة من عقود من بيانات تحليلات ERA5.`,
   },
   fa: {
-    "records.metaTitle": `مقادیر حدی آب‌وهوای {country} — گرم‌ترین و سردترین شهرها`,
+    "records.metaTitle": `{country} — مقادیر حدی آب‌وهوا، رکوردهای گرما و سرما`,
     "records.metaDesc": `مقادیر حدی زندهٔ آب‌وهوا در سراسر {country}: اینکه هم‌اکنون کجا گرم‌ترین، سردترین، پربادترین و بارانی‌ترین جاست، رتبه‌بندی‌شده در میان شهرهای بزرگ آن.`,
     "records.home": `خانه`,
     "records.crumb": `مقادیر حدی آب‌وهوا`,
