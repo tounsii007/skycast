@@ -28,6 +28,19 @@ describe("best-weather/[region] · Metadaten", () => {
 
   it("fr: die Praeposition passt zum Land (au Portugal)", async () => {
     const m = await meta("fr", "portugal");
-    expect(String(m.title)).toContain("au Portugal");
+
+    // Der TITEL traegt seit v1.35.18 keine Praeposition mehr: er steht in Apposition,
+    // "{country} — la meilleure météo en ce moment, …". Genau das war der Zweck — ein Name am
+    // Anfang kontrahiert mit nichts, und der Titel passte vorher fuer 2,4 % der Laender nicht in
+    // die SERP-Zeile. Er muss das Land aber weiterhin nennen, und er darf es nicht falsch
+    // anbinden, falls jemand die Praeposition wieder einbaut.
+    expect(String(m.title)).toContain("Portugal");
+    expect(String(m.title)).not.toContain("en Portugal");
+
+    // Die BESCHREIBUNG traegt sie weiter ("Où fait-il le plus beau en {country} …"), ebenso die
+    // H1. Die Kontraktion bleibt also gepinnt — und zwar dort, wo sie wirklich stattfindet. Das
+    // ist der Fehler, den dieser Test gefunden hat, und er bleibt abgedeckt.
+    expect(String(m.description)).toContain("au Portugal");
+    expect(String(m.description)).not.toContain("en Portugal");
   });
 });

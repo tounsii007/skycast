@@ -6,7 +6,7 @@ import { AIR_WORLD_POOL } from "@/lib/air-city-pool";
 import { COUNTRIES_STATIC } from "./countries-static";
 
 /**
- * ── Acht Titel in Apposition, Niederlaendisch und Spanisch (v1.35.17) ──────────────────────────
+ * ── Titel in Apposition: nl + es (v1.35.17), fr + de (v1.35.18) ────────────────────────────────
  *
  * Diese acht Vorlagen setzten den Ortsnamen ans ENDE, hinter einen langen Vorlauf. Der Clamp kann
  * dort nur den Schwanz nehmen, und der Vorlauf blieb — nl `confidence` lief fuer **59 %** der
@@ -60,9 +60,17 @@ const REWRITTEN: Array<[PageLang, string, "city" | "country", number]> = [
   ["es" as PageLang, "mountain.metaTitle", "city", 0.02],
   ["es" as PageLang, "farming.metaTitle", "city", 0.02],
   ["es" as PageLang, "records.metaTitle", "country", 0.02],
+  // v1.35.18: Franzoesisch (5) und Deutsch (2), auf dieselbe Ansage hin.
+  ["fr" as PageLang, "confidence.metaTitle", "city", 0.02],
+  ["fr" as PageLang, "pollen.metaTitle", "city", 0.02],
+  ["fr" as PageLang, "soaring.metaTitle", "city", 0.02],
+  ["fr" as PageLang, "best.metaTitle", "country", 0.02],
+  ["fr" as PageLang, "records.metaTitle", "country", 0.02],
+  ["de" as PageLang, "best.metaTitle", "country", 0.02],
+  ["de" as PageLang, "records.metaTitle", "country", 0.02],
 ];
 
-describe("die acht nl/es-Titel in Apposition", () => {
+describe("die Titel in Apposition", () => {
   it("der Korpus ist echt (eine geschrumpfte Stichprobe wuerde Fortschritt vortaeuschen)", () => {
     expect(CITY_NAMES.length).toBeGreaterThan(2000);
     expect(COUNTRY_NAMES.length).toBeGreaterThan(200);
@@ -101,6 +109,27 @@ describe("die acht nl/es-Titel in Apposition", () => {
   it("die Gedankenstrich-Form stimmt je Sprache", () => {
     // nl gehoert zu den Sprachen mit Halbgeviertstrich, es setzt den Geviertstrich.
     expect(ps("nl" as PageLang, "confidence.metaTitle", { city: "Goa" })).toContain(" – ");
+    expect(ps("de" as PageLang, "best.metaTitle", { country: "Chile" })).toContain(" – ");
     expect(ps("es" as PageLang, "outdoor.metaTitle", { city: "Goa" })).toContain(" — ");
+    expect(ps("fr" as PageLang, "confidence.metaTitle", { city: "Nice" })).toContain(" — ");
+  });
+});
+
+/**
+ * Ein Name mit Weissraum am Rand faellt erst am ZEILENENDE auf. Mitten im Satz ist ein
+ * Doppelspatium unsichtbar; steht der Name zuletzt, endet der <title> auf Leerzeichen. Genau so
+ * wurde `"Bonaire, Saint Eustatius and Saba "` gefunden — einer von 248, seit jeher in der
+ * Quelle. Die Zusicherung steht hier, weil die Apposition die Namen ans Zeilenende bringt und
+ * damit diese Klasse ueberhaupt erst sichtbar macht.
+ */
+describe("die Ortsnamen selbst", () => {
+  it("kein Laendername traegt Weissraum am Rand", () => {
+    const bad = COUNTRY_NAMES.filter((n) => n !== n.trim());
+    expect(bad).toEqual([]);
+  });
+
+  it("kein Ortsname traegt Weissraum am Rand", () => {
+    const bad = CITY_NAMES.filter((n) => n !== n.trim());
+    expect(bad).toEqual([]);
   });
 });

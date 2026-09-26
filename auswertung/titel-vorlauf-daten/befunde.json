@@ -1,16 +1,16 @@
 {
  "measuredAt": "2026-09-26",
- "appVersion": "1.35.17",
+ "appVersion": "1.35.18",
  "langs": 34,
  "titleKeys": 37,
  "cityNames": 2664,
  "countryNames": 248,
  "pairsChecked": 1833408,
- "pairsOverBudget": 10634,
- "keysAffected": 308,
- "overBudgetTotal": 10634,
- "keysTotal": 308,
- "rowsHere": 46,
+ "pairsOverBudget": 10168,
+ "keysAffected": 301,
+ "overBudgetTotal": 10168,
+ "keysTotal": 301,
+ "rowsHere": 44,
  "rows": [
   {
    "lang": "sl",
@@ -165,32 +165,6 @@
      "name": "Prince Edward Island (Cavendish)",
      "w": 63,
      "title": "Banglenčių sąlygos prie miesto Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "fr",
-   "key": "confidence.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 307,
-   "total": 2664,
-   "pct": 11.5,
-   "rawValue": "Fiabilité des prévisions pour {city} — dispersion de l'ensemble",
-   "rawFile": "confidence-locales.ts",
-   "rawLine": 5,
-   "withShortName": "Fiabilité des prévisions pour Goa",
-   "withShortWidth": 33,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 66,
-     "title": "Fiabilité des prévisions pour Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 62,
-     "title": "Fiabilité des prévisions pour Prince Edward Island (Cavendish)"
     }
    ]
   },
@@ -1023,32 +997,6 @@
      "name": "United States Minor Outlying Islands",
      "w": 71,
      "title": "Najboljše vreme v državi United States Minor Outlying Islands prav zdaj"
-    }
-   ]
-  },
-  {
-   "lang": "fr",
-   "key": "pollen.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 82,
-   "total": 2664,
-   "pct": 3.1,
-   "rawValue": "Prévisions polliniques à {city} — graminées, bouleau et ambroisie",
-   "rawFile": "i18n-seo-pages.ts",
-   "rawLine": 2296,
-   "withShortName": "Prévisions polliniques à Goa — graminées, bouleau",
-   "withShortWidth": 49,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 61,
-     "title": "Prévisions polliniques à Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 57,
-     "title": "Prévisions polliniques à Prince Edward Island (Cavendish)"
     }
    ]
   },

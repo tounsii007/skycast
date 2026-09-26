@@ -109,7 +109,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "nowcast.faqQ3": "D'où proviennent les données de pluie immédiate pour {city}\u00a0?",
     "nowcast.faqA3": "Elles sont construites à partir de la série de précipitations à 15 minutes d'Open-Meteo lorsqu'elle est disponible, avec un repli sur les prévisions horaires sinon, plus la probabilité de pluie horaire du modèle. Le tout est mis à jour au fil de la journée.",
     "nowcast.faqA3Fine": "Ce lieu dispose de la série à 15 minutes, les horaires ci-dessus avancent donc par quart d'heure.",
-    "soaring.metaTitle": "Prévision vol à voile à {city} — thermiques, base des nuages et vent en altitude",
+    "soaring.metaTitle": "{city} — vol à voile, thermiques et base des nuages",
     "soaring.metaDesc": "Prévision de vol thermique pour {city}, {country}\u00a0: hauteur de la couche limite convective (plafond thermique), instabilité (CAPE et indice de soulèvement), meilleure fenêtre thermique de la journée, base des cumulus et vent aux niveaux de vol 10 m / 925 / 850 hPa.",
     "soaring.h1": "Prévision de vol à voile et de thermiques à {city}",
     "soaring.breadcrumb": "Météo vol à voile",

@@ -2,7 +2,7 @@
 // Regenerate with scratchpad/i18n-src/cf/assemble.mjs. EN + DE stay inline in i18n-seo-pages.ts.
 export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
   "fr": {
-    "confidence.metaTitle": "Fiabilité des prévisions pour {city} — dispersion de l'ensemble",
+    "confidence.metaTitle": "{city} — fiabilité des prévisions, dispersion",
     "confidence.metaDesc": "Quelle est la fiabilité des prévisions pour {city}, {country}\u00a0? Dispersion de l'ensemble, cône d'incertitude de température et probabilité de pluie tirée de l'accord des membres, jour après jour.",
     "confidence.h1": "Fiabilité des prévisions pour {city}, {country}",
     "confidence.breadcrumb": "Fiabilité des prévisions",
