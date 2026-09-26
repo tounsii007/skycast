@@ -445,9 +445,17 @@ services:
 
   proxy:
     container_name: skycast-proxy
-    # SECURITY: 1.30.4 contains the required 2026 `map`/regex memory-safety fixes;
-    # the immutable multi-arch digest also prevents registry tag retargeting.
-    image: nginx:1.30.4-alpine@sha256:97d490c12ba55b4946b01546d1c3ed324e8d41ab1c9fcb2a616aa470620e5b46
+    # Das offizielle nginx-Image plus zwei brotli-Module, nichts weiter — die Laufzeitstufe in
+    # deploy/proxy/Dockerfile IST das per Digest gepinnte nginx:1.30.4-alpine (die Begruendung
+    # zu den 2026er map/regex-Fixes und zum Digest steht jetzt dort). Selbst gebaut, weil
+    # brotli nur als kompiliertes Modul zu haben ist; deploy/nginx.conf laedt die beiden .so
+    # und startet ohne sie NICHT.
+    # Kontext = nur deploy/proxy: das Dockerfile kopiert NICHTS aus dem Kontext (die Quellen
+    # holt die Baustufe selbst), und die Wurzel des Repos als Kontext zu schicken waere bei
+    # jedem Build vergeudete Uebertragung.
+    build:
+      context: deploy/proxy
+    image: skycast-proxy:latest
     logging: *default-logging
     # HTTPS only — the published host port maps to nginx's TLS port (443). Plain
     # HTTP on it is redirected to HTTPS. Generate the local cert first:

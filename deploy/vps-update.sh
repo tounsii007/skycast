@@ -235,10 +235,30 @@ fi
 # Without the certs mount this test fails ALWAYS, which trains the operator to ignore it — so
 # the mount is not optional here either.
 step "nginx config test"
+# Das Proxy-Image wird SELBST gebaut (deploy/proxy/Dockerfile: das gepinnte offizielle Image
+# plus die zwei brotli-Module), und deploy/nginx.conf laedt diese Module im Hauptkontext.
+# Gegen das nackte nginx:1.30.4-alpine — wie hier bis v1.35.0 getestet wurde — scheitert sie
+# deshalb ab jetzt IMMER mit `dlopen() failed`, also erst bauen und dann GEGEN DAS GEBAUTE
+# IMAGE testen. Eine Probe gegen das falsche Image ist schlimmer als keine: sie meldet einen
+# Fehler, den es nicht gibt, und versteckt einen echten bis zum Ersetzen des laufenden Proxys.
+run $COMPOSE build proxy ||
+  die "the proxy image (deploy/proxy/Dockerfile) does not build — NOT recreating the proxy"
+# Woertlich, NICHT aus `compose config --images proxy` gelesen: dieses Kommando ignoriert den
+# Dienstnamen und gibt die Images ALLER Dienste aus (am 26.09.2026 auf dem Host nachgesehen —
+# `head -1` lieferte skycast-app:latest). Ein Tippfehler faellt gleich darunter auf: ohne das
+# Image bricht `docker run` ab und die Probe stirbt mit klarer Meldung.
+proxy_image="skycast-proxy:latest"
+# Nur im Echtlauf pruefbar: unter DRY_RUN hat `run … build proxy` oben nichts gebaut, ein
+# `image inspect` wuerde hier also genau im Trockenlauf sterben.
+if [ -z "$DRY_RUN" ]; then
+  $DOCKER image inspect "$proxy_image" >/dev/null 2>&1 ||
+    die "$proxy_image existiert nach dem Build nicht — stimmt der image-Name in docker-compose.yml noch?"
+fi
+log "nginx.conf wird gegen $proxy_image geprueft (traegt die brotli-Module)"
 run $DOCKER run --rm \
   -v "$COMPOSE_DIR/deploy/nginx.conf:/etc/nginx/nginx.conf:ro" \
   -v "$COMPOSE_DIR/deploy/certs:/etc/nginx/certs:ro" \
-  --entrypoint nginx nginx:1.30.4-alpine -t ||
+  --entrypoint nginx "$proxy_image" -t ||
   die "nginx.conf does not parse — NOT recreating the proxy (a syntax error takes the whole site offline)"
 
 # ── server .env vs compose defaults ─────────────────────────────────────────────────────────
