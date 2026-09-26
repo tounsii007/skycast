@@ -22,6 +22,7 @@ import { fmtTemp } from "@/lib/units";
 import { destinationId } from "@/lib/travel";
 import { cityWeatherPath } from "@/lib/slug";
 import { CITIES, type Destination } from "@/lib/travel-data";
+import { SUGGEST_CC } from "@/lib/seo/suggest-scope";
 import { useShownCities, withinKm } from "@/lib/shown-cities";
 import type { GeoPlace } from "@/lib/types";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
@@ -52,15 +53,12 @@ const MAX = 10;
  * jemand von hier aus tatsaechlich eine Beziehung hat, sind naeher dran.
  *
  * Bewusst OHNE Nordeuropa (DK/FI/IS/NO/SE) und ohne Mittel-/Osteuropa — "Westeuropa" ist hier
- * eng gelesen, Grossbritannien und Nordamerika kommen ausdruecklich dazu. Wer die Auswahl
- * verschieben will, aendert diese eine Zeile.
+ * eng gelesen, Grossbritannien, Nordamerika und (seit 26.09.2026) Japan kommen ausdruecklich
+ * dazu. Die Liste stand hier als eigene Kopie und lief dadurch gegen die Kante der SEO-Seiten
+ * auseinander; sie steht jetzt EINMAL in lib/seo/suggest-scope.ts. Wer die Auswahl verschieben
+ * will, aendert sie dort — und verschiebt damit alle Vorschlagsbloecke zugleich.
  */
-const WEST: ReadonlySet<string> = new Set([
-  "AT", "BE", "CH", "DE", "ES", "FR", "IE", "IT", "LU", "MC", "NL", "PT", // Westeuropa
-  "GB",                                                                   // Grossbritannien
-  "US", "CA",                                                             // Nordamerika
-]);
-const WEST_CITIES = CITIES.filter((c) => WEST.has(c.countryCode));
+const WEST_CITIES = CITIES.filter((c) => SUGGEST_CC.has(c.countryCode));
 const coordKey = (lat: number, lon: number) => `${lat.toFixed(3)},${lon.toFixed(3)}`;
 
 function geoFrom(dest: Destination, timezone: string): GeoPlace {

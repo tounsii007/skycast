@@ -5,6 +5,7 @@ import { localizedCountry } from "@/lib/place-i18n";
 import { tstr } from "@/lib/i18n-server";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { Flag } from "@/components/ui/Flag";
+import { SUGGEST_CC } from "@/lib/seo/suggest-scope";
 
 /**
  * Country navigation for the outlook view: a curated set of top countries grouped by continent,
@@ -21,6 +22,21 @@ const TOP: Array<{ key: string; ccs: string[] }> = [
   { key: "oceania", ccs: ["AU", "NZ", "FJ"] },
 ];
 
+/**
+ * Der Betreiberzuschnitt (26.09.2026, lib/seo/suggest-scope.ts) gilt auch hier: gezeigt werden
+ * nur Laender aus Westeuropa, Grossbritannien, USA, Kanada und Japan — ausdruecklich keine
+ * chinesischen Vorschlaege. Aus den fuenf Erdteilgruppen bleiben damit drei uebrig (Europa elf,
+ * Amerika zwei, Asien eins); leere Gruppen fallen unten ohnehin weg.
+ *
+ * Die LISTE oben bleibt vollstaendig stehen und wird nicht zusammengestrichen: sie ist die
+ * Herkunft, der Zuschnitt ist die Auswahl. Wer ihn einmal weitet, bekommt die alten Laender
+ * unveraendert zurueck, statt sie aus der Erinnerung neu tippen zu muessen.
+ *
+ * PREIS: /weather-map-forecast/<cc> ist fuer die uebrigen Laender jetzt nur noch ueber die
+ * Sitemap erreichbar (sitemap-source.ts listet jedes) — dasselbe, was fuer die ~170 Laender
+ * ausserhalb der TOP-Liste seit dem 11.09.2026 schon galt, nur fuer mehr Laender.
+ */
+
 export function OutlookCountryLinks({ lang = "en", current }: { lang?: string; current?: string }) {
   const prefix = lang === "en" ? "" : `/${lang}`;
   const cur = (current || "").toUpperCase();
@@ -30,7 +46,9 @@ export function OutlookCountryLinks({ lang = "en", current }: { lang?: string; c
 
   const groups = TOP.map((g) => ({
     label: hs(`beach.continent.${g.key}`),
-    items: g.ccs.filter((cc) => valid.has(cc) && cc !== cur).map((cc) => ({ cc, name: localizedCountry(cc, lang, countryName(cc)) })),
+    items: g.ccs
+      .filter((cc) => valid.has(cc) && cc !== cur && SUGGEST_CC.has(cc))
+      .map((cc) => ({ cc, name: localizedCountry(cc, lang, countryName(cc)) })),
   })).filter((g) => g.items.length > 0);
 
   return (

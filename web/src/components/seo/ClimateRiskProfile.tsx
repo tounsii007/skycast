@@ -9,6 +9,7 @@ import { withLangPrefix } from "@/lib/seo/view-path";
 import { citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { topCitiesOf, topWorldCities } from "@/lib/db/seo";
+import { inSuggestScope } from "@/lib/seo/suggest-scope";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { trendDirection, trendMagnitude, type RiskMetric } from "@/lib/climate-projection";
 import type { ClimateRiskBrief } from "@/lib/climate-projection-server";
@@ -103,7 +104,14 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
   // Onward internal-linking pools — single-slug /climate-risk/<slug>, the form the route
   // (`[slug]`) and the hub resolve, NOT the multi-segment cityPath used by catch-all views.
   const others = riskChips((await topCitiesOf(city.countryCode, 16)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).slice(0, 12), prefix);
-  const worldPool = (await topWorldCities(48)).filter((c) => c.countryCode !== city.countryCode);
+  // Weltreihe unter dem Betreiberzuschnitt (26.09.2026, lib/seo/suggest-scope.ts): Westeuropa,
+  // GB, USA, Kanada, Japan, keine chinesischen Vorschlaege. Die Rangfolge wird dafuer 800 statt
+  // 48 Staedte tief gezogen — unter den 48 bevoelkerungsreichsten Orten der WELT liegt kaum
+  // einer im Zuschnitt, die Reihe waere auf zwei, drei Chips zusammengefallen. Dieselbe Zahl und
+  // damit derselbe Cache-Eintrag wie in ViewExplore.
+  const worldPool = (await topWorldCities(800)).filter(
+    (c) => c.countryCode !== city.countryCode && inSuggestScope(c.countryCode),
+  );
   const world = riskChips(
     Array.from({ length: Math.min(12, worldPool.length) }, (_, i) => worldPool[Math.floor((i * worldPool.length) / 12)]).filter((c): c is City => !!c),
     prefix,

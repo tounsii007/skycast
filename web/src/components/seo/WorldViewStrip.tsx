@@ -10,10 +10,17 @@ import { Flag } from "@/components/ui/Flag";
 import { localizedCity } from "@/lib/place-i18n";
 import { cityWeatherPath } from "@/lib/slug";
 import { LINKABLE_CITIES } from "@/lib/travel-data";
+import { inSuggestScope } from "@/lib/seo/suggest-scope";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { isRetiredPath } from "@/lib/seo/retired-views";
 
 const SHOW = 12;
+
+/** Derselbe Betreiberzuschnitt wie in den Weltreihen der Luftqualitaets- und Pollenseiten
+ *  (26.09.2026, lib/seo/suggest-scope.ts): Westeuropa, GB, USA, Kanada, Japan — keine
+ *  chinesischen Vorschlaege. Der Streifen zog vorher quer durch alle kuratierten Ziele und bot
+ *  auf /heat-stress/<stadt> Schanghai, Dhaka und Lagos an. 37 Ziele, zwoelf davon gezeigt. */
+const SCOPED_CITIES = LINKABLE_CITIES.filter((c) => inSuggestScope(c.countryCode));
 
 /** Evenly-spread pick across the region-clustered CITIES list — geographically diverse and
  *  deterministic (identical server & client, no hydration concern). */
@@ -40,7 +47,7 @@ export function WorldViewStrip({
   // A retired view (lib/seo/retired-views.ts) keeps its pages for visitors but emits no crawl paths
   // into its own family — Google still holds ~18k of those URLs from before 16.09.2026.
   if (isRetiredPath(`/${view}/`)) return null;
-  const picks = spread(LINKABLE_CITIES, SHOW);
+  const picks = spread(SCOPED_CITIES, SHOW);
   return (
     <section className="rounded-3xl glass p-5" aria-label={heading}>
       {/* Ohne Symbol vor der Ueberschrift, wie jede Karte auf Uebersicht und Wetterseite (22.09.2026). */}

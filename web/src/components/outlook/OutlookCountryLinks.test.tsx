@@ -28,6 +28,18 @@ describe("OutlookCountryLinks", () => {
     for (const h of allHrefs()) expect(h).toMatch(/^\/de\/weather-map-forecast\/[a-z]{2}$/);
   });
 
+  // Der Betreiberzuschnitt (26.09.2026): Westeuropa, GB, USA, Kanada, Japan — und
+  // ausdruecklich keine chinesischen Vorschlaege. Ohne diese Probe holt ein spaeterer Zusatz
+  // zur TOP-Liste die Laender still zurueck.
+  it("zeigt nur Laender aus dem Betreiberzuschnitt", () => {
+    render(<OutlookCountryLinks />);
+    const hrefs = allHrefs();
+    expect(hrefs).toContain("/weather-map-forecast/jp");
+    for (const cc of ["cn", "in", "br", "za", "au", "tr", "th"]) {
+      expect(hrefs, cc).not.toContain(`/weather-map-forecast/${cc}`);
+    }
+  });
+
   it("omits the page's own country so a page never links to itself", () => {
     render(<OutlookCountryLinks current="de" />);
     expect(allHrefs()).not.toContain("/weather-map-forecast/de");
