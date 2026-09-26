@@ -20,6 +20,7 @@ import { SUMMARY_ROW, SummaryChevron } from "@/components/ui/summary";
 import { fmtNum } from "@/lib/units";
 import { allAirports, isIndexableAirport, type Airport } from "@/lib/seo/airports";
 import { AdInArticle } from "@/components/ads";
+import { ps } from "@/lib/seo/i18n-seo-pages";
 
 /**
  * ── /airport-weather — 8,606 pages that had no index above them ────────────────────────────
@@ -180,7 +181,7 @@ export function AirportHubView({ lang }: { lang: PageLang }) {
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
-      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+      <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
         <Link href={prefix || "/"} className="crumb-link">{ap("home")}</Link>
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{title}</span>
@@ -295,7 +296,7 @@ export function AirportCountryView({ lang, cc }: { lang: PageLang; cc: string })
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
-      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+      <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
         <Link href={prefix || "/"} className="crumb-link">{ap("home")}</Link>
         <span className="mx-1.5">/</span>
         <Link href={`${prefix}/airport-weather`} className="crumb-link">{hubTitle}</Link>

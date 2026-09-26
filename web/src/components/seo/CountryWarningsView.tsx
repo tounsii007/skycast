@@ -21,6 +21,7 @@ import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { WarningsBoard } from "@/components/severe/WarningsBoard";
 import { countryLabel } from "@/lib/seo/ld-place-labels";
+import { ps } from "@/lib/seo/i18n-seo-pages";
 
 const SEV_ORDER: Severity[] = ["warning", "watch", "advisory"];
 const SEV_COLOR: Record<Severity, string> = { warning: ACCENTS.bad, watch: ACCENTS.warn, advisory: ACCENTS.mod };
@@ -97,7 +98,7 @@ export async function CountryWarningsView({ slug, lang }: { slug: string; lang: 
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
-      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+      <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
         <Link href={prefix || "/"} className="crumb-link">{s("crumbHome")}</Link>
         <span className="mx-1.5">/</span>
         <Link href={`${prefix}/country/${cs}`} className="crumb-link">{country}</Link>

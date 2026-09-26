@@ -37,7 +37,7 @@ export async function ClimateRiskHub({ lang = "en" }: { lang?: string }) {
       <ViewJsonLd view="climate-risk" lang={lang} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
-      <nav className="mb-2 text-xs text-ink-dim" aria-label="Breadcrumb">
+      <nav className="mb-2 text-xs text-ink-dim" aria-label={tstr(lang, "lbl.breadcrumb")}>
         <Link href={`${prefix}/`} className="crumb-link">{home}</Link>
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{t.crumb}</span>

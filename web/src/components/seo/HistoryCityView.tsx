@@ -29,6 +29,7 @@ import { DayRangeChart } from "@/components/seo/DayRangeChart";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
+import { ps } from "@/lib/seo/i18n-seo-pages";
 
 const round = (n: number) => Math.round(n);
 const dOf = (iso: string, bcp: string, opts: Intl.DateTimeFormatOptions) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { ...opts, timeZone: "UTC" });
@@ -170,7 +171,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
-      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+      <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
         <Link href={prefix || "/"} className="crumb-link">{s("home")}</Link>
         <span className="mx-1.5">/</span>
         <Link href={weatherHref} className="crumb-link">{cityLoc}</Link>

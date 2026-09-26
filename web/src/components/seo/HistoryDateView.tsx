@@ -22,6 +22,7 @@ import { AdBanner, AdInArticle } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
+import { ps } from "@/lib/seo/i18n-seo-pages";
 
 const pretty = (iso: string, bcp: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const shortD = (iso: string, bcp: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { day: "numeric", month: "short", timeZone: "UTC" });
@@ -80,7 +81,7 @@ export async function HistoryDateView({ city, date, lang }: { city: City; date: 
   const day = cls.kind === "ok" ? await getDayHistoryCached(city.lat, city.lon, date) : null;
 
   const crumb = (
-    <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+    <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
       <Link href={prefix || "/"} className="crumb-link">{s("home")}</Link>
       <span className="mx-1.5">/</span>
       <Link href={weatherHref} className="crumb-link">{cityLoc}</Link>

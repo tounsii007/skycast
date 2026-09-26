@@ -38,6 +38,7 @@ import { CompareView, type CompareSide } from "@/components/seo/CompareView";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { frInterpolate } from "@/lib/seo/fr-liaison";
+import { ps } from "@/lib/seo/i18n-seo-pages";
 
 // Every comparison detail is localizable in all SEO languages — the `cmp.*` copy
 // (metaTitle/metaDesc/verdict/tie/faq…) already ships in every language (i18n-extra),
@@ -222,7 +223,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
             webPageLd({ path: `${prefix}/weather-compare/${slug}`, name: `${aLoc} vs ${bLoc}`, description: interp(tstr(lang, "cmp.metaDesc"), { a: aLoc, b: bLoc }, lang), dateModified: new Date().toISOString(), inLanguage }),
           ]) }}
         />
-        <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+        <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
           <Link href={`${prefix}/`} className="crumb-link">{home}</Link>
           <span className="mx-1.5">/</span>
           <span className="text-ink-soft">{aLoc} vs {bLoc}</span>

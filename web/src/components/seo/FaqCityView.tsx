@@ -23,6 +23,7 @@ import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
+import { ps } from "@/lib/seo/i18n-seo-pages";
 
 export async function faqCityMetadata(slug: string[], lang: PageLang): Promise<Metadata> {
   const r = await resolveCityLooseAny(slug);
@@ -103,7 +104,7 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
-      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+      <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
         <Link href={prefix || "/"} className="crumb-link">{s("home")}</Link>
         <span className="mx-1.5">/</span>
         <Link href={weatherHref} className="crumb-link">{cityLoc}</Link>

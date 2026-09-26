@@ -98,7 +98,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   const fc = await getForecastCached(city.lat, city.lon, city.timezone);
 
   const crumb = (
-    <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+    <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
       <Link href={prefix || "/"} className="crumb-link">{p("outdoor.home")}</Link>
       <span className="mx-1.5">/</span>
       <Link href={`${prefix}${basePath}`} className="crumb-link">{cityName}</Link>

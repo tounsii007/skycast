@@ -154,7 +154,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
         <SetPagePlace name={city.name} countryCode={city.countryCode} />
         {fbLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />}
-        <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+        <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
           <Link href={prefix || "/"} className="crumb-link">{p("climate.city.home")}</Link>
           <span className="mx-1.5">/</span>
           <Link href={`${prefix}${cityPath(city)}`} className="crumb-link">{cityLoc}</Link>
@@ -321,7 +321,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
-      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+      <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
         <Link href={prefix || "/"} className="crumb-link">{p("climate.city.home")}</Link>
         <span className="mx-1.5">/</span>
         <Link href={`${prefix}${cityPath(city)}`} className="crumb-link">{cityLoc}</Link>

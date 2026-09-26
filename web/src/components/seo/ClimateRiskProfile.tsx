@@ -200,7 +200,7 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
-      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+      <nav className="text-xs text-ink-dim" aria-label={tstr(lang, "lbl.breadcrumb")}>
         <Link href={`${prefix}/`} className="crumb-link">{home}</Link>
         <span className="mx-1.5">/</span>
         <Link href={cityHref} className="crumb-link">{cityLoc}</Link>
@@ -328,7 +328,7 @@ export function ClimateRiskFallback({ city, lang = "en" }: { city: City; /** No 
     <div className="space-y-4 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
-      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+      <nav className="text-xs text-ink-dim" aria-label={tstr(lang, "lbl.breadcrumb")}>
         <Link href={`${prefix}/`} className="crumb-link">{home}</Link>
         <span className="mx-1.5">/</span>
         <Link href={cityHref} className="crumb-link">{cityLoc}</Link>

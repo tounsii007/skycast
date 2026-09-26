@@ -33,6 +33,7 @@ import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { numRange } from "@/lib/i18n-punctuation";
+import { ps } from "@/lib/seo/i18n-seo-pages";
 
 const round = (n: number) => Math.round(n);
 const round1 = (n: number) => Math.round(n * 10) / 10;
@@ -227,7 +228,7 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
-      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+      <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
         <Link href={prefix || "/"} className="crumb-link">{aht(lang, "moreForWeather")}</Link>
         <span className="mx-1.5">/</span>
         <Link href={weatherHref} className="crumb-link">{cityName}</Link>

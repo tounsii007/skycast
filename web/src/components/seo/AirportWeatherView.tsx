@@ -35,6 +35,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { FaqList } from "@/components/seo/FaqList";
 import { AirportKindBadge } from "@/components/seo/AirportKindBadge";
+import { ps } from "@/lib/seo/i18n-seo-pages";
 
 const round = (n: number) => Math.round(n);
 const CAT_KEY: Record<string, string> = { VFR: "catVFR", MVFR: "catMVFR", IFR: "catIFR", LIFR: "catLIFR" };
@@ -257,7 +258,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
       <SetPagePlace name={`${label} (${a.iata})`} countryCode={a.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldFull }} />
 
-      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+      <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
         <Link href={prefix || "/"} className="crumb-link">{s("home")}</Link>
         <span className="mx-1.5">/</span>
         <Link href={`${prefix}/country/${countrySlug(a.countryCode)}`} className="crumb-link">{country}</Link>

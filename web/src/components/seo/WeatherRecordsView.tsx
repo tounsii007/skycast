@@ -107,7 +107,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
   const scored = await getScored(cc);
 
   const breadcrumb = (
-    <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+    <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
       <Link href={prefix || "/"} className="crumb-link">{p("records.home")}</Link>
       <span className="mx-1.5">/</span>
       <Link href={`${prefix}/country/${cs}`} className="crumb-link">{country}</Link>

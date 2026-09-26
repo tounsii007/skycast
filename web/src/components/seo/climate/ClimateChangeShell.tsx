@@ -5,6 +5,7 @@
 // fully localised: every visible string comes from the passed dictionary and every
 // internal link carries the /<lang> prefix so navigation stays within the language.
 import { ViewTitle } from "@/components/shell/ViewTitle";
+import { tstr } from "@/lib/i18n-server";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import type { City } from "@/lib/world-cities";
@@ -78,7 +79,7 @@ export function ClimateChangeFallback({ city, active, h1, lead, d = EN_DICT, lan
     <div className="space-y-4 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+      <nav className="text-xs text-ink-dim" aria-label={tstr(lang, "lbl.breadcrumb")}>
         <Link href={`${p}/`} className="crumb-link">{d.nav.home}</Link>
         <span className="mx-1.5">/</span>
         <Link href={cityHref} className="crumb-link">{city.name}</Link>
@@ -147,7 +148,7 @@ export function ClimateChangeShell({
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
-      <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
+      <nav className="text-xs text-ink-dim" aria-label={tstr(lang, "lbl.breadcrumb")}>
         <Link href={`${p}/`} className="crumb-link">{d.nav.home}</Link>
         <span className="mx-1.5">/</span>
         <Link href={cityHref} className="crumb-link">{city.name}</Link>

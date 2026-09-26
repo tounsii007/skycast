@@ -16,11 +16,17 @@ export function ViewIntro({ view, lang: propLang }: { view: string; lang?: strin
   const intro = viewIntro(view, propLang ?? code);
   if (!intro) return null;
   return (
-    // mt-6: all 50 call sites place this right after ViewFaq, whose card ends flush — without
-    // a margin the lead sat glued to the FAQ's bottom edge (reported 11.09.2026). 24 px, not the
-    // former 32: prose after a card sits a little further off than card after card (16 px), as on
-    // the weather page, but it no longer reads as a new part of the page.
-    <section className="mt-6 mb-4" aria-label="Overview">
+    // Abstaende: 24 px nach oben, 16 px nach unten. Seit v1.35.15 steht der Absatz VOR der FAQ
+    // (vorher danach, deshalb sprach der alte Kommentar hier von der Unterkante der FAQ-Karte):
+    // oben schliesst er an den Anzeigenplatz an, unten an die FAQ-Karte. Prosa nach einer Karte
+    // sitzt etwas weiter ab als Karte nach Karte, Karte nach Prosa wieder eng.
+    //
+    // KEIN aria-label: ein `aria-label` macht aus dieser `section` ein Landmark, und es stand
+    // hier fest auf Englisch ("Overview") — auf allen 50 Ansichten in allen 34 Sprachen. Der
+    // Abschnitt traegt ausserdem keine sichtbare Ueberschrift, das Landmark hiesse also nach
+    // etwas, das nirgends auf dem Schirm steht. Ohne Namen ist es schlicht kein Landmark mehr;
+    // der Text selbst bleibt unveraendert lesbar.
+    <section className="mt-6 mb-4">
       <p className="text-sm leading-relaxed text-ink-soft">{intro.lead}</p>
       <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {intro.groups.map((g) => (
