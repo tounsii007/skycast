@@ -7,6 +7,7 @@
 // warning in effect. Pure presentation over server-provided data — no fetching here.
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { TriangleAlert } from "lucide-react";
 import { severityColor } from "@/lib/alerts";
 
 export interface PanelWarning {
@@ -71,7 +72,7 @@ export function OfficialWarningsPanel({
     <aside className="rounded-2xl border p-4" role="alert" style={{ borderColor: `${panelColor}55`, background: `${panelColor}12` }}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 text-sm font-semibold" style={{ color: panelColor }}>
-          <span aria-hidden="true">⚠️</span>
+          <TriangleAlert className="size-4 shrink-0" strokeWidth={1.9} aria-hidden="true" />
           {labels.inEffect}
         </div>
         {/* Only worth a toggle when the two sets actually differ. */}

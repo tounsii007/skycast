@@ -37,6 +37,7 @@ import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { dayColumnLabel } from "@/lib/day-column";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
+import { Notice } from "@/components/ui/Notice";
 
 const DANGER_COLOR: Record<FireDanger, string> = {
   low: ACCENTS.good,
@@ -300,9 +301,9 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
       )}
 
       {/* ── Disclaimer ──────────────────────────────────────────────────────── */}
-      <section className="rounded-3xl p-4" style={{ background: tint(ACCENTS.warn, 8), border: `1px solid ${tint(ACCENTS.warn, 22)}` }}>
-        <p className="text-[12px] leading-relaxed text-ink-soft"><span className="font-semibold" style={{ color: ACCENTS.warn }}>⚠ {p("disclaimerLabel")}</span> {p("disclaimer")}</p>
-      </section>
+      {/* Der Hinweiskasten der Ansichten statt eines eigenen Rahmens mit Emoji: Notice bringt
+          das Lucide-Symbol in der Strichstaerke der App und die Theme-Toene mit. */}
+      <Notice tone="warn" title={p("disclaimerLabel")}>{p("disclaimer")}</Notice>
 
       {/* ── Weiter erkunden: Ansichten dieser Stadt, dieselbe Ansicht anderswo ─── */}
       <ExploreMore heading={ps(lang, "common.exploreMore")}>

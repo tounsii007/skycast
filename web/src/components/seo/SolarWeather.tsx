@@ -18,6 +18,8 @@ import { cityWeatherPath } from "@/lib/slug";
 import { getSolarCached, getSolarClimoCached } from "@/lib/seo/solar-cached";
 import { hasSolarData } from "@/lib/seo/data-quality";
 import { analyzeSolar, co2AvoidedKg, estimateClimatology, solarDaySky, type SkyClass, type SolarAnalysis } from "@/lib/solar";
+import { Sprout, Sun } from "lucide-react";
+import { IconTile } from "@/components/ui/IconTile";
 import { SolarDayCurve, type SolarCurvePoint } from "@/components/seo/SolarDayCurve";
 import { ExploreMore, ExploreGroup } from "./ExploreMore";
 import { RingGauge } from "@/components/dashboard/MetricViz";
@@ -358,7 +360,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
             <div className="mt-1 text-xs text-ink-dim">{ps(lang, "solar.householdNote", { kwp: HOME_KWP, kwh: n1(home) })}</div>
             {co2 > 0 && (
               <div className="mt-0.5 text-xs text-ink-dim">
-                <span aria-hidden="true">🌱 </span>{ps(lang, "solar.co2Avoided")}:{" "}
+                <Sprout className="me-1 inline size-3.5 align-[-2px]" style={{ color: ACCENTS.good }} strokeWidth={1.9} aria-hidden="true" />{ps(lang, "solar.co2Avoided")}:{" "}
                 <span className="tnum font-medium text-ink">{n1(co2)} kg</span>
               </div>
             )}
@@ -396,7 +398,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
         {/* Best self-consumption window callout. */}
         {a.today.bestWindow && (
           <div className="mt-4 flex items-start gap-2.5 rounded-2xl px-3.5 py-3" style={{ background: tint(ACCENTS.hot, 10) }}>
-            <span aria-hidden="true" className="mt-0.5 text-lg leading-none">☀️</span>
+            <IconTile icon={Sun} color={ACCENTS.hot} size="sm" className="mt-0.5 shrink-0" />
             <div className="min-w-0">
               <div className="text-xs font-semibold text-ink">{ps(lang, "solar.bestWindowHeading")}</div>
               <div className="text-xs text-ink-soft">{ps(lang, "solar.bestWindowBody", { start: hm(a.today.bestWindow.startTime), end: hm(a.today.bestWindow.endTime), share: a.today.bestWindow.sharePct })}</div>
@@ -524,9 +526,8 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
       {/* ── Satellite nowcast (where covered) ────────────────────────────────── */}
       {a.satellite && (
         <section className="rounded-3xl glass p-5">
-          <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-ink">
-            <span aria-hidden="true">🛰️</span>{ps(lang, "solar.satelliteHeading")}
-          </h2>
+          {/* Ohne Symbol vor der Ueberschrift, wie jede Karte auf Uebersicht und Wetterseite. */}
+          <h2 className="mb-3 text-sm font-semibold text-ink">{ps(lang, "solar.satelliteHeading")}</h2>
           <div className="flex flex-wrap items-center gap-4">
             <Tile label={ps(lang, "solar.observed")} value={fmtNum(a.satellite.ghi, bcp)} unit="W/m²" color={SKY_COLOR[a.satellite.skyClass]} big />
             <Tile label={ps(lang, "solar.clearSkyIndex")} value={n1(a.satellite.clearSkyIndex)} />
