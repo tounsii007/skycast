@@ -13,6 +13,7 @@ import { LINKABLE_CITIES } from "@/lib/travel-data";
 import { inSuggestScope } from "@/lib/seo/suggest-scope";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { isRetiredPath } from "@/lib/seo/retired-views";
+import { ExploreGroup } from "./ExploreMore";
 
 const SHOW = 12;
 
@@ -35,6 +36,7 @@ export function WorldViewStrip({
   view,
   heading,
   prefix = "",
+  asGroup = false,
 }: {
   lang: PageLang;
   /** URL segment of the host view — /weather is rewritten to /<view> (e.g. "heat-stress"). */
@@ -43,27 +45,29 @@ export function WorldViewStrip({
   heading: string;
   /** "" on the EN route, "/de" etc. on a localized route — prefixes the link hrefs. */
   prefix?: string;
+  /** Rendert den Streifen als Zeile INNERHALB der ExploreMore-Karte statt als eigene Karte. */
+  asGroup?: boolean;
 }) {
   // A retired view (lib/seo/retired-views.ts) keeps its pages for visitors but emits no crawl paths
   // into its own family — Google still holds ~18k of those URLs from before 16.09.2026.
   if (isRetiredPath(`/${view}/`)) return null;
   const picks = spread(SCOPED_CITIES, SHOW);
+  const links = picks.map((d) => (
+    <Link
+      key={`${d.name}-${d.lat}-${d.lon}`}
+      href={`${prefix}${cityWeatherPath(d.name, d.countryCode).replace("/weather/", `/${view}/`)}`}
+      className="chip-icon"
+    >
+      <Flag code={d.countryCode} className="-ms-0.5" />
+      {localizedCity(d.name, lang, d.countryCode)}
+    </Link>
+  ));
+  if (asGroup) return <ExploreGroup label={heading}>{links}</ExploreGroup>;
   return (
     <section className="rounded-3xl glass p-5" aria-label={heading}>
       {/* Ohne Symbol vor der Ueberschrift, wie jede Karte auf Uebersicht und Wetterseite (22.09.2026). */}
       <h2 className="text-sm font-semibold text-ink">{heading}</h2>
-      <div className="mt-3 flex flex-wrap gap-2 suggest-row">
-        {picks.map((d) => (
-          <Link
-            key={`${d.name}-${d.lat}-${d.lon}`}
-            href={`${prefix}${cityWeatherPath(d.name, d.countryCode).replace("/weather/", `/${view}/`)}`}
-            className="chip-icon"
-          >
-            <Flag code={d.countryCode} className="-ms-0.5" />
-            {localizedCity(d.name, lang, d.countryCode)}
-          </Link>
-        ))}
-      </div>
+      <div className="mt-3 flex flex-wrap gap-2 suggest-row">{links}</div>
     </section>
   );
 }

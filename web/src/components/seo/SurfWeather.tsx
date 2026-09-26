@@ -32,6 +32,7 @@ import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { Flag } from "@/components/ui/Flag";
 import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
+import { ExploreMore, ExploreGroup } from "./ExploreMore";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -392,10 +393,9 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
         </section>
       )}
 
-      {/* ── More for this city ──────────────────────────────────────────────── */}
-      <section className="rounded-3xl glass p-5">
-        <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
-        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
+      {/* ── Weiter erkunden: Ansichten dieser Stadt, dieselbe Ansicht anderswo ─── */}
+      <ExploreMore heading={ps(lang, "common.exploreMore")}>
+        <ExploreGroup label={ps(lang, "common.moreFor", { city: cityName })}>
           {/* The beach twin is the closest sibling of this page's intent and the shared cluster
               deliberately leaves it out (it gates on a marine data check, so linking it blind from
               an inland city lands on an empty page). Here the city already HAS surf data, so the
@@ -408,27 +408,24 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
           {cityMoreForLinks(city, lang).map((l) => (
             <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
           ))}
-        </div>
-      </section>
-
-      {others.length > 0 && (
-        <section className="rounded-3xl glass p-5">
-          <h2 className="text-sm font-semibold text-ink">{p("breadcrumb")} · {country}</h2>
-          <div className="mt-3 flex flex-wrap gap-2 suggest-row">
+        </ExploreGroup>
+        {others.length > 0 && (
+          <ExploreGroup label={`${p("breadcrumb")} · ${country}`}>
             {others.map((c) => (
               <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/surf-weather/")}`} className="chip-icon">
                 <Flag code={city.countryCode} className="-ms-0.5" />
                 {localizedCity(c.name, lang, c.countryCode)}
               </Link>
             ))}
-          </div>
-        </section>
-      )}
+          </ExploreGroup>
+        )}
+        <WorldViewStrip lang={lang} view="surf-weather" heading={ps(lang, "common.worldwide")} prefix={prefix} asGroup />
+      </ExploreMore>
+
 
       {/* Second native unit before the FAQ — a 3rd ad on desktop AND mobile for this long,
           high-intent page, well separated from the first in-article unit up by the live data. */}
       <AdInArticle />
-      <WorldViewStrip lang={lang} view="surf-weather" heading={ps(lang, "common.worldwide")} prefix={prefix} />
 
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />

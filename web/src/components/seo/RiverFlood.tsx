@@ -34,6 +34,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { ViewProse } from "@/components/seo/ViewProse";
 import { Flag } from "@/components/ui/Flag";
 import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
+import { ExploreMore, ExploreGroup } from "./ExploreMore";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { EnsembleChart, EnsembleFanChart, MonthlyFlowChart, DischargeScale, DischargeSparkline } from "@/components/seo/flood-charts";
@@ -539,9 +540,8 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
       <AdInArticle />
 
       {/* MORE FOR THIS CITY */}
-      <section className="rounded-3xl glass p-5">
-        <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
-        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
+      <ExploreMore heading={ps(lang, "common.exploreMore")}>
+        <ExploreGroup label={ps(lang, "common.moreFor", { city: cityName })}>
           {/* The hydrology twin leads — it is the closest sibling of this page's intent, and the
               shared cluster deliberately carries neither /flood-risk nor /river-weather. */}
           {otherHref && (
@@ -555,8 +555,9 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
           {river && (
             <Link href={hubHref} className="chip">{ps(lang, variant === "flood" ? "common.floodRisk" : "common.riverWeather")}</Link>
           )}
-        </div>
-      </section>
+        </ExploreGroup>
+        <WorldViewStrip lang={lang} view={thisView} heading={ps(lang, "common.worldwide")} prefix={prefix} asGroup />
+      </ExploreMore>
 
       {/* CROSS-COUNTRY CITY MESH */}
       {otherLinks.length > 0 && (
@@ -573,7 +574,6 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
         </section>
       )}
 
-      <WorldViewStrip lang={lang} view={thisView} heading={ps(lang, "common.worldwide")} prefix={prefix} />
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
       <ViewProse paragraphs={[sunContext]} />

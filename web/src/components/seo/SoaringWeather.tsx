@@ -24,6 +24,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { ViewProse } from "@/components/seo/ViewProse";
 import { Flag } from "@/components/ui/Flag";
 import { WorldViewStrip } from "@/components/seo/WorldViewStrip";
+import { ExploreMore, ExploreGroup } from "./ExploreMore";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -401,31 +402,27 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
         )}
       </section>
 
-      {/* ── More for this city ──────────────────────────────────────────────── */}
-      <section className="rounded-3xl glass p-5">
-        <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
-        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
+      {/* ── Weiter erkunden: Ansichten dieser Stadt, dieselbe Ansicht anderswo ─── */}
+      <ExploreMore heading={ps(lang, "common.exploreMore")}>
+        <ExploreGroup label={ps(lang, "common.moreFor", { city: cityName })}>
           {cityMoreForLinks(city, lang, "soaring").map((l) => (
             <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
           ))}
-        </div>
-      </section>
-
-      {others.length > 0 && (
-        <section className="rounded-3xl glass p-5">
-          <h2 className="text-sm font-semibold text-ink">{p("breadcrumb")} · {country}</h2>
-          <div className="mt-3 flex flex-wrap gap-2 suggest-row">
+        </ExploreGroup>
+        {others.length > 0 && (
+          <ExploreGroup label={`${p("breadcrumb")} · ${country}`}>
             {others.map((c) => (
               <Link key={c.name} href={`${prefix}${cityPath(c).replace("/weather/", "/soaring-weather/")}`} className="chip-icon">
                 <Flag code={city.countryCode} className="-ms-0.5" />
                 {localizedCity(c.name, lang, c.countryCode)}
               </Link>
             ))}
-          </div>
-        </section>
-      )}
+          </ExploreGroup>
+        )}
+        <WorldViewStrip lang={lang} view="soaring-weather" heading={ps(lang, "common.worldwide")} prefix={prefix} asGroup />
+      </ExploreMore>
 
-      <WorldViewStrip lang={lang} view="soaring-weather" heading={ps(lang, "common.worldwide")} prefix={prefix} />
+
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
       <ViewProse paragraphs={[sunContext]} />
