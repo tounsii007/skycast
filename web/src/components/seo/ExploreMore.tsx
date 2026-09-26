@@ -17,14 +17,15 @@
 // Hubs zusammenfasste).
 import type { ReactNode } from "react";
 
-/** Eine benannte Zeile innerhalb der Karte — der Trennstrich kommt von der Karte. */
-export function ExploreGroup({ label, children }: { label: ReactNode; children: ReactNode }) {
+/** Eine benannte Zeile innerhalb der Karte — der Trennstrich kommt von der Karte.
+ *  `raw`: die Zeile bringt ihren eigenen Umbruchbehaelter mit (z. B. eine `<ul>`). */
+export function ExploreGroup({ label, children, raw = false }: { label: ReactNode; children: ReactNode; raw?: boolean }) {
   return (
     <div className="py-3 first:pt-0 last:pb-0">
       {/* Keine Versalien-Eyebrow (Hausregel der Nebenansichten): dieselbe Schriftgroesse wie die
           Kartenbeschriftungen, nur leiser als die Karten-Ueberschrift darueber. */}
       <h3 className="text-xs font-medium text-ink-soft">{label}</h3>
-      <div className="mt-2 flex flex-wrap gap-2 suggest-row">{children}</div>
+      {raw ? <div className="mt-2">{children}</div> : <div className="mt-2 flex flex-wrap gap-2 suggest-row">{children}</div>}
     </div>
   );
 }

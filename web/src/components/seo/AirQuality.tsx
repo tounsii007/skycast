@@ -18,6 +18,7 @@ import { getAirExtCached } from "@/lib/seo/air-cached";
 import { hasAirQualityData } from "@/lib/seo/data-quality";
 import { AirCityList, type AirCityItem } from "@/components/seo/AirCityList";
 import { WorldAirStrip } from "@/components/seo/WorldAirStrip";
+import { ExploreMore, ExploreGroup } from "@/components/seo/ExploreMore";
 import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
 import { AIR_LINK_POOL, spreadPool } from "@/lib/air-city-pool";
 import { aqiBand, fmtNum } from "@/lib/units";
@@ -466,9 +467,8 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
         </dl>
       </section>
 
-      <section className="rounded-3xl glass p-5">
-        <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
-        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
+      <ExploreMore heading={ps(lang, "common.exploreMore")}>
+        <ExploreGroup label={ps(lang, "common.moreFor", { city: cityName })}>
           {/* The multi-year history of THIS page's metric. /air-quality-history was a closed orphan
               cluster: its pages are indexable and in the sitemap, and they link six sibling
               air-quality-history cities — but nothing outside the cluster linked IN, on any surface
@@ -487,14 +487,14 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
           {cityMoreForLinks(city, lang, "air-quality").map((l) => (
             <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
           ))}
-        </div>
-      </section>
+        </ExploreGroup>
 
-      {/* Air quality in OTHER cities — the country's majors + a worldwide set, each a real
-          <Link> with its live US AQI. Server-rendered → a crawlable internal-link mesh across
-          the air-quality page family, and a fast jump to any other city. */}
-      <AirCityList kind="air-quality" heading={aqiUi(lang, "inCountry").replace("{country}", country)} items={countryItems} lang={lang} prefix={prefix} />
-      <WorldAirStrip kind="air-quality" heading={aqiUi(lang, "worldwide")} lang={lang} prefix={prefix} initial={worldItems} />
+        {/* Air quality in OTHER cities — the country's majors + a worldwide set, each a real
+            <Link> with its live US AQI. Server-rendered → a crawlable internal-link mesh across
+            the air-quality page family, and a fast jump to any other city. */}
+        <AirCityList kind="air-quality" heading={aqiUi(lang, "inCountry").replace("{country}", country)} items={countryItems} lang={lang} prefix={prefix} asGroup />
+        <WorldAirStrip kind="air-quality" heading={aqiUi(lang, "worldwide")} lang={lang} prefix={prefix} initial={worldItems} asGroup />
+      </ExploreMore>
 
       {/* 2 ads on small/medium for this content page: in-article (above) + a
           mobile banner here (the desktop banner is hidden on mobile). */}

@@ -19,6 +19,7 @@ import { getSolarCached, getSolarClimoCached } from "@/lib/seo/solar-cached";
 import { hasSolarData } from "@/lib/seo/data-quality";
 import { analyzeSolar, co2AvoidedKg, estimateClimatology, solarDaySky, type SkyClass, type SolarAnalysis } from "@/lib/solar";
 import { SolarDayCurve, type SolarCurvePoint } from "@/components/seo/SolarDayCurve";
+import { ExploreMore, ExploreGroup } from "./ExploreMore";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
@@ -559,9 +560,8 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
         </dl>
       </section>
 
-      <section className="rounded-3xl glass p-5">
-        <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
-        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
+      <ExploreMore heading={ps(lang, "common.exploreMore")}>
+        <ExploreGroup label={ps(lang, "common.moreFor", { city: cityName })}>
           {/* The two hydrology siblings the shared cluster deliberately leaves out (linking them
               blind can land on a "no watercourse here" page — see city-vertical-links). This page
               has linked them since it shipped, so they stay here rather than quietly leaving the
@@ -578,14 +578,13 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
             <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
           ))}
           <Link href={proHref} className="chip">{ps(lang, "solar.proBoardLink")}</Link>
-        </div>
-      </section>
-
-      {/* ── Solar in other cities (crawlable internal-link mesh, worldwide) ──── */}
-      {countryCities.length > 0 && (
-        <SolarCityLinks heading={ps(lang, "solar.inCountry", { country })} cities={countryCities} />
-      )}
-      <SolarCityLinks heading={ps(lang, "solar.worldwide")} cities={worldCities} />
+        </ExploreGroup>
+        {/* ── Solar in other cities (crawlable internal-link mesh, worldwide) ──── */}
+        {countryCities.length > 0 && (
+          <SolarCityLinks heading={ps(lang, "solar.inCountry", { country })} cities={countryCities} asGroup />
+        )}
+        <SolarCityLinks heading={ps(lang, "solar.worldwide")} cities={worldCities} asGroup />
+      </ExploreMore>
 
       {/* Second native unit deep in this long page (before the FAQ): a 3rd ad on desktop
           AND mobile, well separated from the first (which sits up by the live blocks) by
@@ -606,11 +605,9 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
 /** A crawlable chip list of other cities' /solar-weather pages (server-rendered plain links).
  *  When a city carries a country code, its flag rides in the chip (used for the worldwide list,
  *  where the mix of countries makes the flag a fast visual anchor). */
-function SolarCityLinks({ heading, cities }: { heading: string; cities: Array<{ name: string; href: string; cc?: string }> }) {
+function SolarCityLinks({ heading, cities, asGroup = false }: { heading: string; cities: Array<{ name: string; href: string; cc?: string }>; asGroup?: boolean }) {
   if (!cities.length) return null;
-  return (
-    <section className="rounded-3xl glass p-5">
-      <h2 className="mb-3 text-sm font-semibold text-ink">{heading}</h2>
+  const body = (
       <ul className="flex flex-wrap gap-2 suggest-row">
         {cities.map((c) => (
           <li key={c.href}>
@@ -621,6 +618,12 @@ function SolarCityLinks({ heading, cities }: { heading: string; cities: Array<{ 
           </li>
         ))}
       </ul>
+  );
+  if (asGroup) return <ExploreGroup label={heading} raw>{body}</ExploreGroup>;
+  return (
+    <section className="rounded-3xl glass p-5">
+      <h2 className="mb-3 text-sm font-semibold text-ink">{heading}</h2>
+      {body}
     </section>
   );
 }

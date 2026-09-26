@@ -12,6 +12,7 @@ import { aqiBand, fmtNum } from "@/lib/units";
 import { pollenRank, RANK_COLOR } from "@/lib/seo/pollen-rank";
 import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import type { AirBrief } from "@/lib/forecast-server";
+import { ExploreGroup } from "./ExploreMore";
 
 export interface AirCityItem {
   name: string;
@@ -34,6 +35,7 @@ export function AirCityList({
   items,
   lang,
   prefix,
+  asGroup = false,
 }: {
   kind: "air-quality" | "pollen";
   heading: string;
@@ -41,6 +43,8 @@ export function AirCityList({
   lang: PageLang;
   /** "" on the EN route, "/de" etc. on a localized route. */
   prefix: string;
+  /** Rendert die Liste als Zeile INNERHALB der ExploreMore-Karte statt als eigene Karte. */
+  asGroup?: boolean;
 }) {
   const bcp = BCP47[lang];
   const rows = items
@@ -59,9 +63,7 @@ export function AirCityList({
     .filter((r): r is NonNullable<typeof r> => r !== null);
   if (!rows.length) return null;
 
-  return (
-    <section className="rounded-3xl glass p-5">
-      <h2 className="mb-3 text-sm font-semibold text-ink">{heading}</h2>
+  const body = (
       <div className="flex flex-wrap gap-2 suggest-row">
         {rows.map((c) => {
           let badge = null;
@@ -96,6 +98,12 @@ export function AirCityList({
           );
         })}
       </div>
+  );
+  if (asGroup) return <ExploreGroup label={heading} raw>{body}</ExploreGroup>;
+  return (
+    <section className="rounded-3xl glass p-5">
+      <h2 className="mb-3 text-sm font-semibold text-ink">{heading}</h2>
+      {body}
     </section>
   );
 }

@@ -20,6 +20,7 @@ import { pollenRank, RANK_COLOR } from "@/lib/seo/pollen-rank";
 import { AIR_LINK_POOL, POLLEN_CC, pickRandomPool } from "@/lib/air-city-pool";
 import type { AirBrief } from "@/lib/forecast-server";
 import type { PageLang } from "@/lib/seo/i18n-seo";
+import { ExploreGroup } from "./ExploreMore";
 
 const SHOW = 12;
 
@@ -38,6 +39,7 @@ export function WorldAirStrip({
   prefix,
   initial,
   europeOnly = false,
+  asGroup = false,
 }: {
   kind: "air-quality" | "pollen";
   heading: string;
@@ -48,6 +50,8 @@ export function WorldAirStrip({
   /** Pollen has Europe-only coverage → reshuffle from the pollen-covered pool so every
    *  chip keeps a real badge. */
   europeOnly?: boolean;
+  /** Rendert den Streifen als Zeile INNERHALB der ExploreMore-Karte statt als eigene Karte. */
+  asGroup?: boolean;
 }) {
   const tag = localeTag(lang);
   const [items, setItems] = useState<WorldAirItem[]>(initial);
@@ -81,10 +85,7 @@ export function WorldAirStrip({
     .filter((r): r is NonNullable<typeof r> => r !== null);
   if (!rows.length) return null;
 
-  return (
-    <section className="rounded-3xl glass p-5">
-      {/* Ohne Symbol vor der Ueberschrift, wie jede Karte auf Uebersicht und Wetterseite (22.09.2026). */}
-      <h2 className="mb-3 text-sm font-semibold text-ink">{heading}</h2>
+  const body = (
       <div className="flex flex-wrap gap-2 suggest-row">
         {rows.map((c) => {
           let badge = null;
@@ -112,6 +113,13 @@ export function WorldAirStrip({
           );
         })}
       </div>
+  );
+  if (asGroup) return <ExploreGroup label={heading} raw>{body}</ExploreGroup>;
+  return (
+    <section className="rounded-3xl glass p-5">
+      {/* Ohne Symbol vor der Ueberschrift, wie jede Karte auf Uebersicht und Wetterseite (22.09.2026). */}
+      <h2 className="mb-3 text-sm font-semibold text-ink">{heading}</h2>
+      {body}
     </section>
   );
 }

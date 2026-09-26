@@ -78,10 +78,19 @@ export function SolarDayCurve({
   });
 
   const curveAria = `${actualLegend} vs ${clearLegend}`;
+  const pct = (v: number, of: number) => `${(v / of) * 100}%`;
   return (
     <figure className="mt-5">
-      <ScrubOverlay cols={cols} ariaLabel={curveAria}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full" aria-hidden="true" preserveAspectRatio="none">
+      {/* Feste Bandhoehe statt `h-auto`: die viewBox ist 320 breit, die Karte auf dem Schreib-
+          tisch 1.126 — das SVG wuchs also auf das 3,5-Fache und mit ihm ALLES darin. Die
+          Achsenbeschriftung stand nominal auf 8 px und mass am Schirm 32, mehr als das Doppelte
+          der 14-px-Kartenueberschrift, und die Karte war 464 px hoch fuer eine Tageskurve
+          (gemessen 26.09.2026 auf /de/solar-weather/germany/berlin, 1440 px).
+          Jetzt traegt das SVG nur noch die Geometrie: die Striche halten ihre Staerke ueber
+          `non-scaling-stroke`, und Spitzenpunkt wie Achse sind HTML in fester Schriftgroesse —
+          dieselbe Aufteilung, die die UV-Kurve schon hat. */}
+      <ScrubOverlay cols={cols} ariaLabel={curveAria} className="h-40 sm:h-48">
+      <svg viewBox={`0 0 ${W} ${H}`} className="block size-full" aria-hidden="true" preserveAspectRatio="none">
         <defs>
           <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="var(--color-hot)" stopOpacity="0.55" />
@@ -90,23 +99,38 @@ export function SolarDayCurve({
         </defs>
         {/* Clear-sky envelope: faint fill + dashed line above the actual output. */}
         <path d={area((p) => p.clear)} fill="var(--color-warn)" fillOpacity="0.06" />
-        <path d={line((p) => p.clear)} fill="none" stroke="var(--color-warn)" strokeOpacity="0.55" strokeWidth="1.3" strokeDasharray="3 2.5" />
+        <path d={line((p) => p.clear)} fill="none" stroke="var(--color-warn)" strokeOpacity="0.55" strokeWidth="1.3" strokeDasharray="3 2.5" vectorEffect="non-scaling-stroke" />
         {/* Actual output area + line. */}
         <path d={area((p) => p.actual)} fill={`url(#${gid})`} />
-        <path d={line((p) => p.actual)} fill="none" stroke="var(--color-hot)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-        {/* Peak marker. */}
-        <line x1={peakX} y1={peakY} x2={peakX} y2={baseY} stroke="var(--color-hot)" strokeOpacity="0.35" strokeWidth="1" strokeDasharray="2 2" />
-        <circle cx={peakX} cy={peakY} r="3.2" fill="var(--color-hot)" stroke="var(--color-bg)" strokeWidth="1.4" />
-        <text x={Math.min(W - 40, Math.max(4, peakX - 10))} y={Math.max(9, peakY - 6)} className="fill-ink" fontSize="9" fontWeight="700">
-          {fmtNum(points[pk].actual, bcp, { maximumFractionDigits: 1 })}
-        </text>
-        {/* X-axis hour ticks. */}
-        {tickIdx.map((i, k) => (
-          <text key={i} x={x(i)} y={H - 6} className="fill-ink-dim" fontSize="8" textAnchor={k === 0 ? "start" : k === tickIdx.length - 1 ? "end" : "middle"}>
-            {points[i].label}
-          </text>
-        ))}
+        <path d={line((p) => p.actual)} fill="none" stroke="var(--color-hot)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        {/* Peak marker: nur die Lotlinie liegt im SVG — ein `circle` waere unter
+            `preserveAspectRatio="none"` zur Ellipse verzerrt worden. */}
+        <line x1={peakX} y1={peakY} x2={peakX} y2={baseY} stroke="var(--color-hot)" strokeOpacity="0.35" strokeWidth="1" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />
       </svg>
+      {/* Spitzenpunkt und sein Wert, in fester Groesse ueber der Kurve. */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute size-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full ring-[1.5px] ring-bg"
+        style={{ left: pct(peakX, W), top: pct(peakY, H), background: "var(--color-hot)" }}
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -translate-x-1/2 -translate-y-[calc(100%+6px)] whitespace-nowrap text-[10px] font-bold tnum text-ink"
+        style={{ left: pct(peakX, W), top: pct(peakY, H) }}
+      >
+        {fmtNum(points[pk].actual, bcp, { maximumFractionDigits: 1 })}
+      </span>
+      {/* X-Achse: die drei Stunden im Polster, das die viewBox unten schon freilaesst. */}
+      {tickIdx.map((i, k) => (
+        <span
+          key={i}
+          aria-hidden="true"
+          className={`pointer-events-none absolute bottom-0.5 text-[10px] tnum text-ink-dim ${k === 0 ? "" : k === tickIdx.length - 1 ? "-translate-x-full" : "-translate-x-1/2"}`}
+          style={{ left: pct(x(i), W) }}
+        >
+          {points[i].label}
+        </span>
+      ))}
       </ScrubOverlay>
       <figcaption className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-ink-dim">
         <span className="flex items-center gap-1.5">

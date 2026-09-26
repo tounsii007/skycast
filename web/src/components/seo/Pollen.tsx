@@ -34,6 +34,7 @@ import { getForecastCached } from "@/lib/seo/air-cached";
 import { faqx } from "@/lib/seo/faq-extra";
 import { AirCityList, type AirCityItem } from "@/components/seo/AirCityList";
 import { WorldAirStrip } from "@/components/seo/WorldAirStrip";
+import { ExploreMore, ExploreGroup } from "@/components/seo/ExploreMore";
 import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
@@ -459,15 +460,20 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
             <thead>
               <tr>
                 {matrixRows.length > 0 && (
-                  <th className="w-[26%] sm:w-[20%]"><span className="sr-only">{ps(lang, "pollen.heading")}</span></th>
+                  // Die Ecke ueber den Zeilennamen ist leer; sie war auf 26/20 % der Tabelle
+                  // gestellt und riss damit auf dem Schreibtisch rund 220 px Nichts ueber zwei
+                  // kurze Woerter ("Graeser", "Beifuss"). Die Namen brauchen die Breite nicht.
+                  <th className="w-[22%] sm:w-[13%]"><span className="sr-only">{ps(lang, "pollen.heading")}</span></th>
                 )}
                 {outlook.map((d) => (
                   <th key={d.date} scope="col" className="align-top font-normal">
-                    <div className="metric-tile flex flex-col items-center gap-1.5 px-2 py-3 text-center">
+                    {/* Ab sm liegt die Kachel in EINER Zeile: vier Tageskacheln auf 950 px waren
+                        je 240 px breit fuer einen Punkt und zwei kurze Woerter. */}
+                    <div className="metric-tile flex flex-col items-center gap-1.5 px-2 py-3 text-center sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-2 sm:gap-y-1 sm:py-2.5">
                       <span className="text-[11px] font-medium text-ink-dim">{weekday(d.date)}</span>
                       <span className="size-7 rounded-full" style={{ background: `${tint(d.color, 13)}`, border: `2px solid ${d.color}` }} aria-hidden="true" />
                       <span className="text-[11px] font-semibold" style={{ color: d.rank > 0 ? d.color : undefined }}>{d.label}</span>
-                      {d.rank > 0 && <span className="w-full truncate text-[10px] text-ink-dim">{ps(lang, `pollen.type.${d.topKey}`)}</span>}
+                      {d.rank > 0 && <span className="w-full truncate text-[10px] text-ink-dim sm:w-auto">{ps(lang, `pollen.type.${d.topKey}`)}</span>}
                     </div>
                   </th>
                 ))}
@@ -585,19 +591,18 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
         {!hasData && <p className="mt-3 text-[11px] text-ink-dim">{ps(lang, "pollen.noData")}</p>}
       </section>
 
-      <section className="rounded-3xl glass p-5">
-        <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
-        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
+      <ExploreMore heading={ps(lang, "common.exploreMore")}>
+        <ExploreGroup label={ps(lang, "common.moreFor", { city: cityName })}>
           {cityMoreForLinks(city, lang, "pollen").map((l) => (
             <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
           ))}
-        </div>
-      </section>
+        </ExploreGroup>
 
-      {/* Pollen in OTHER cities — the country's majors + a worldwide set, each a real <Link>
-          with its peak pollen load coloured by risk. Server-rendered crawlable internal links. */}
-      <AirCityList kind="pollen" heading={pollenUi(lang, "inCountry").replace("{country}", country)} items={countryItems} lang={lang} prefix={prefix} />
-      <WorldAirStrip kind="pollen" heading={pollenUi(lang, "worldwide")} lang={lang} prefix={prefix} initial={worldItems} europeOnly />
+        {/* Pollen in OTHER cities — the country's majors + a worldwide set, each a real <Link>
+            with its peak pollen load coloured by risk. Server-rendered crawlable internal links. */}
+        <AirCityList kind="pollen" heading={pollenUi(lang, "inCountry").replace("{country}", country)} items={countryItems} lang={lang} prefix={prefix} asGroup />
+        <WorldAirStrip kind="pollen" heading={pollenUi(lang, "worldwide")} lang={lang} prefix={prefix} initial={worldItems} europeOnly asGroup />
+      </ExploreMore>
 
       {/* 2 ads on small/medium for this content page: in-article (above) + a
           mobile banner here (the desktop banner is hidden on mobile). Only when the
