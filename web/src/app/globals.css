@@ -1235,12 +1235,30 @@ button:is(.chip, .chip-icon, .chip-lead):focus-visible {
    Die Regeln blenden nur AUS, sie setzen nie einen display-Wert: ein sichtbarer Chip behaelt
    seine eigene Darstellung.
 
-   Drei Stufen, nicht zwei, und die mittlere ist der Grund: EINE Zeile ist die eigentliche
-   Vorgabe, nicht die Zahl. Gemessen am 05.09.2026 an der Pollen-Ansicht — 375 px: drei Chips
-   fuellen die 343 px breite Karte. 700 px: fuenf brachen um, vier passen. Ab 1024 px traegt
-   die Zeile fuenf. Also 3 / 4 / 5 an den Kanten `sm` und `lg`. */
-.suggest-row:not(.suggest-row-open) > :nth-child(n + 6) {
+   Fuenf Stufen, und jede ist gemessen, nicht geraten: EINE Zeile ist die eigentliche Vorgabe,
+   nicht die Zahl. 05.09.2026 an der Pollen-Ansicht — 375 px: drei Chips fuellen die 343 px
+   breite Karte. 700 px: fuenf brachen um, vier passen. 1024 px: fuenf.
+   26.09.2026 nachgemessen, weil auf dem Schreibtisch-Bildschirm rechts neben fuenf Chips die
+   halbe Karte leer stand (Betreiberbefund). Gemessen im Browser an der LIVE-Seite
+   /de/air-quality/germany/berlin, mit `suggest-row-open` aufgeklappt und jeder Chipbreite
+   einzeln: 1280 px Fenster -> 956 px Reihe, die engste der drei Reihen ("Luftqualitaet in
+   Deutschland", mit "Frankfurt am Main" bei 166 px) traegt SIEBEN. 1536 px -> 1212 px Reihe,
+   dieselbe Reihe traegt NEUN. 1600 px -> 1276 px, zehn. Genommen wird jeweils die engste Reihe,
+   nicht die breiteste: 3 / 4 / 5 / 7 / 9 an den Kanten `sm`, `lg`, `xl` und `2xl`.
+   Die Reihen rendern zwoelf Ziele, es ist also nichts hinzuzufuegen: die zusaetzlichen Chips
+   standen schon im HTML und waren nur ausgeblendet. */
+.suggest-row:not(.suggest-row-open) > :nth-child(n + 10) {
   display: none !important;
+}
+@media (max-width: 95.9375rem) {
+  .suggest-row:not(.suggest-row-open) > :nth-child(n + 8) {
+    display: none !important;
+  }
+}
+@media (max-width: 79.9375rem) {
+  .suggest-row:not(.suggest-row-open) > :nth-child(n + 6) {
+    display: none !important;
+  }
 }
 @media (max-width: 63.9375rem) {
   .suggest-row:not(.suggest-row-open) > :nth-child(n + 5) {

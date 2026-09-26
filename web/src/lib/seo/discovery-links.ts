@@ -78,7 +78,19 @@ export function discoveryCitiesFor<T>(view: string, pool: T[], limit: number, sa
  * floor: every region is represented whatever the population ranking says. The pool is the same
  * curated, BUNDLED list the /hourly + /travel distributors use (≤3 cities per country, all well
  * above the 50k index floor), so it also survives a place-backend outage at build time.
+ *
+ * `keep` (optional) filtert die Regionen-Poole VOR der Wahl. Nachtraeglich zu filtern waere
+ * das Naheliegende und waere falsch: pickForKey waehlt `perRegion` aus dem ganzen Pool, und was
+ * der Filter davon wegnimmt, fehlt danach — mit dem Betreiberzuschnitt (lib/seo/suggest-scope)
+ * lieferte "drei je Region" so je nach Ansicht fuenf bis neun Staedte statt der acht, die in den
+ * erlaubten Regionen ueberhaupt stehen. Vorher gefiltert waehlt jede Region aus dem, was sie hat.
  */
-export function regionSpreadCities(view: string, perRegion: number): PopularCity[] {
-  return POPULAR_CITIES_BY_REGION.flatMap((r) => pickForKey(`${view}:${r.region}`, r.cities, perRegion));
+export function regionSpreadCities(
+  view: string,
+  perRegion: number,
+  keep?: (c: PopularCity) => boolean,
+): PopularCity[] {
+  return POPULAR_CITIES_BY_REGION.flatMap((r) =>
+    pickForKey(`${view}:${r.region}`, keep ? r.cities.filter(keep) : r.cities, perRegion),
+  );
 }

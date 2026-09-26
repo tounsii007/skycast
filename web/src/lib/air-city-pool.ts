@@ -4,6 +4,7 @@
 // Client-safe (pure data from travel-data) → imported by BOTH the server page (deterministic
 // SSR slice) and the client WorldAirStrip (reshuffle on every refresh).
 import { CITIES, ISLANDS, BEACHES, TOWNS, type Destination } from "@/lib/travel-data";
+import { SUGGEST_CC } from "@/lib/seo/suggest-scope";
 
 function dedupe(list: Destination[]): Destination[] {
   const seen = new Set<string>();
@@ -32,8 +33,15 @@ export const AIR_WORLD_POOL: Destination[] = dedupe([...CITIES, ...ISLANDS, ...B
  * Islands are out too: even their capitals (Praia, Valletta) are below the localized population
  * gate. Of the metros a live sample indexed 8 of 12. Alias rows ("Lisbon (Sintra)",
  * "Bali (Denpasar)") are dropped — they duplicate a city under a second name.
+ *
+ * Seit 26.09.2026 zusaetzlich auf SUGGEST_CC eingegrenzt (Westeuropa, GB, USA, Kanada, Japan;
+ * keine chinesischen Ziele) — Betreiberentscheidung, Begruendung und Preis stehen in
+ * lib/seo/suggest-scope.ts. 37 statt 119 Zielen, dafür alles Großstädte über jeder
+ * Indexschwelle: die Randziele stellten die noindex-Fälle.
  */
-export const AIR_LINK_POOL: Destination[] = dedupe(CITIES.filter((c) => !c.name.includes("(")));
+export const AIR_LINK_POOL: Destination[] = dedupe(
+  CITIES.filter((c) => !c.name.includes("(") && SUGGEST_CC.has(c.countryCode)),
+);
 
 /** ISO-2 codes with Open-Meteo (CAMS) pollen coverage — Europe + the near neighbourhood.
  *  The pollen "worldwide" list is filtered to these so every chip carries a real badge. */
