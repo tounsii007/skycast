@@ -300,6 +300,35 @@ const nextConfig: NextConfig = {
         source: "/flags/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
+      {
+        // Dieselbe Lage wie bei den Flaggen, andere Ursache: /pwa-icon.svg und
+        // /icon-maskable.svg liegen in /public und bekommen deshalb Nexts
+        // `Cache-Control: public, max-age=0`. Beide werden vom `install` des Service Workers
+        // precacht (public/sw.js), und /pwa-icon.svg dient dem Worker zusaetzlich als
+        // `icon` und `badge` jeder Push-Nachricht — ein wiederkehrender Besucher validierte
+        // sie bei jedem Deploy und jeder Neuinstallation des Workers neu.
+        //
+        // `immutable` ist hier ohne Risiko, obwohl das Markenzeichen sich - anders als eine
+        // Laenderflagge - aendern KANN: die Dateien stehen ausschliesslich im Manifest
+        // (app/manifest.ts) und in sw.js, beide traegt kein Browser dauerhaft im Cache
+        // (`/manifest.webmanifest` liefert max-age=0, must-revalidate, und die Worker-URL
+        // fuehrt die App-Version). Ein neues Icon braucht deshalb einen neuen Dateinamen -
+        // genau wie bei jedem anderen mit Jahresfrist gecachten Asset.
+        //
+        // Die grosse Masse dieser Abrufe kam von Bots und ist mit v1.34.98 weg (dort steht
+        // die Messung). Hier bleibt der Teil, der ECHTE Wiederbesucher betrifft.
+        //
+        // ZWEI woertliche Eintraege statt eines Musters mit Alternative: Next 16 loest
+        // `source` ueber path-to-regexp 8 auf, und dort gibt es die eigene Regex im
+        // Parameter (`/:file(a|b)`) nicht mehr. Ein Muster, das nicht greift, faellt hier
+        // nicht auf - die Antwort traegt einfach weiter max-age=0.
+        source: "/pwa-icon.svg",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
+        source: "/icon-maskable.svg",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
     ];
   },
 };
