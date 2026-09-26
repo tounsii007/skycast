@@ -102,7 +102,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqA3": "Es la proporción de miembros del ensemble que producen un día lluvioso en {city} — así, una probabilidad del 70 % significa que aproximadamente 7 de cada 10 miembros dan lluvia. Es una medida directa del acuerdo entre modelos en lugar del sí-o-no de una sola pasada, con la precipitación mediana esperada mostrada junto a ella."
   },
   "it": {
-    "confidence.metaTitle": "Affidabilità delle previsioni per {city} — dispersione dell'ensemble",
+    "confidence.metaTitle": "{city} — affidabilità previsioni, dispersione",
     "confidence.metaDesc": "Quanto sono affidabili le previsioni per {city}, {country}? Dispersione dell'ensemble, un cono di incertezza della temperatura e probabilità di pioggia dall'accordo dei membri, giorno per giorno.",
     "confidence.h1": "Affidabilità delle previsioni per {city}, {country}",
     "confidence.breadcrumb": "Affidabilità delle previsioni",
@@ -402,7 +402,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqA3": "Це частка членів ансамблю, у яких у місті {city} випадає день з опадами, — тобто ймовірність 70 % означає, що опади йдуть приблизно у 7 з 10 членів. Це пряма міра узгодженості моделей, а не відповідь «так чи ні» одного прогону; поряд показано медіану очікуваних опадів."
   },
   "ro": {
-    "confidence.metaTitle": "Fiabilitatea prognozei pentru {city} — dispersia ansamblului",
+    "confidence.metaTitle": "{city} — fiabilitatea prognozei, dispersia",
     "confidence.metaDesc": "Cât de fiabilă este prognoza pentru {city}, {country}? Dispersia ansamblului, un con de incertitudine al temperaturii și probabilitatea de ploaie din acordul membrilor, zi de zi.",
     "confidence.h1": "Fiabilitatea prognozei pentru {city}, {country}",
     "confidence.breadcrumb": "Fiabilitatea prognozei",
@@ -1152,7 +1152,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqA3": "See on nende ansambli liikmete osakaal, mis annavad linna {city} kohal sajuse päeva – nii tähendab 70 % tõenäosus, et ligikaudu 7 liiget 10-st annab vihma. See on mudelite üksmeele otsene mõõt, mitte üksikjooksu jah-või-ei, kõrval on näidatud oodatav mediaansademe hulk."
   },
   "ca": {
-    "confidence.metaTitle": "Fiabilitat de la previsió per a {city} — dispersió de l'ensemble",
+    "confidence.metaTitle": "{city} — fiabilitat de la previsió, dispersió",
     "confidence.metaDesc": "Quina fiabilitat té la previsió per a {city}, {country}? Dispersió de l'ensemble, un con d'incertesa de temperatura i probabilitat de pluja a partir de l'acord dels membres, dia a dia.",
     "confidence.h1": "Fiabilitat de la previsió per a {city}, {country}",
     "confidence.breadcrumb": "Fiabilitat de la previsió",

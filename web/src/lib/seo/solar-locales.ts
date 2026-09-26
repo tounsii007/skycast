@@ -1880,7 +1880,7 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqA3Cover": "{city} için bu kapsama var: en son ölçülen değer {obs}."
   },
   "ar": {
-    "solar.metaTitle": "توقّعات الطاقة الشمسية في {city} — الإنتاج الكهروضوئي والإشعاع الشمسي",
+    "solar.metaTitle": "{city} — الطاقة الشمسية، الإنتاج الكهروضوئي",
     "solar.metaDesc": "توقّعات الطاقة الشمسية لمدينة {city}، {country}: الإشعاع الشمسي المباشر، الإنتاج الكهروضوئي المتوقّع اليوم لكل kWp، خسائر الغيوم، أفضل نافذة للاستهلاك الذاتي وتوقّع لسبعة أيام.",
     "solar.h1": "توقّعات الطاقة الشمسية في {city}، {country}",
     "solar.breadcrumb": "الطاقة الشمسية",

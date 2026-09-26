@@ -846,7 +846,7 @@ export const OUTDOOR_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "outdoor.faq.weekA": `Etkinliğe bağlı; bu yüzden her biri yedi günün tamamı için puanlanıyor: {city} şehrinde {top} zirvesini {bestDay} yapıyor. Yaklaşık üç günden uzak puanlar mevcut koşullar yerine günlük tahmini izler, bu yüzden uzak günler yaklaştıkça netleşir.`,
   },
   ar: {
-    "outdoor.metaTitle": `درجة الأنشطة الخارجية في {city} — المشي والجري والدراجات`,
+    "outdoor.metaTitle": `{city} — الأنشطة الخارجية، المشي والجري والدراجات`,
     "outdoor.metaDesc": `هل الطقس مناسب للتواجد في الخارج في {city}، {country}؟ درجات حية للأنشطة الخارجية للمشي والجري وركوب الدراجات والتخييم والشواء، مع أفضل يوم هذا الأسبوع.`,
     "outdoor.home": `الرئيسية`,
     "outdoor.crumb": `في الهواء الطلق`,

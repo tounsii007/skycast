@@ -258,7 +258,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
     "records.faq.allTimeA": `Esta página classifica os extremos ao vivo nas cidades deste país ({country}) neste momento. Para os recordes históricos — os dias mais quentes, mais frios e mais chuvosos alguma vez registados — abra a página de clima de qualquer cidade abaixo: cada uma apresenta os seus extremos históricos extraídos de décadas de dados de reanálise ERA5.`,
   },
   ro: {
-    "records.metaTitle": `Extreme meteo în {country} — cele mai calde și cele mai reci orașe`,
+    "records.metaTitle": `{country} — extreme meteo, orașe calde și reci`,
     "records.metaDesc": `Extreme meteo în timp real din {country}: unde este cel mai cald, cel mai frig, cel mai vântos și cel mai ploios chiar acum, clasate între principalele sale orașe.`,
     "records.home": `Acasă`,
     "records.crumb": `Extreme meteo`,
@@ -283,7 +283,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
     "records.faq.allTimeA": `Această pagină clasează extremele în timp real din orașele din {country} chiar acum. Pentru recordurile absolute — cele mai calde, cele mai reci și cele mai ploioase zile înregistrate vreodată — deschide pagina de climă a oricărui oraș de mai jos: fiecare își prezintă extremele istorice extrase din decenii de date de reanaliză ERA5.`,
   },
   ca: {
-    "records.metaTitle": `Extrems meteorològics a {country} — ciutats més càlides i més fredes`,
+    "records.metaTitle": `{country} — extrems meteorològics, ciutats càlides i fredes`,
     "records.metaDesc": `Extrems meteorològics en directe arreu de {country}: on fa més calor, més fred, més vent i més pluja ara mateix, classificats entre les seves principals ciutats.`,
     "records.home": `Inici`,
     "records.crumb": `Extrems meteorològics`,
@@ -308,7 +308,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
     "records.faq.allTimeA": `Aquesta pàgina classifica els extrems en directe a les ciutats de {country} ara mateix. Per als rècords històrics — els dies més càlids, més freds i més plujosos mai registrats — obre la pàgina de clima de qualsevol ciutat de sota: cadascuna detalla els seus extrems històrics extrets de dècades de dades de reanàlisi ERA5.`,
   },
   pl: {
-    "records.metaTitle": `Ekstrema pogodowe: {country} – najcieplejsze i najzimniejsze miasta`,
+    "records.metaTitle": `{country} – ekstrema pogodowe, rekordy upału i mrozu`,
     "records.metaDesc": `Ekstrema pogodowe w kraju {country} na żywo: gdzie jest teraz najcieplej, najzimniej, najwietrzniej i najbardziej deszczowo, w rankingu największych miast.`,
     "records.home": `Strona główna`,
     "records.crumb": `Ekstrema pogodowe`,
@@ -333,7 +333,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
     "records.faq.allTimeA": `Ta strona zestawia w rankingu ekstrema na żywo w miastach kraju {country} w tej chwili. Aby poznać rekordy wszech czasów – najcieplejsze, najzimniejsze i najbardziej deszczowe dni w historii pomiarów – otwórz stronę klimatu dowolnego miasta poniżej: każda z nich wymienia ekstrema historyczne oparte na dekadach danych reanalizy ERA5.`,
   },
   ru: {
-    "records.metaTitle": `Погодные экстремумы: {country} — самые жаркие и холодные города`,
+    "records.metaTitle": `{country} — погодные экстремумы, рекорды жары и холода`,
     "records.metaDesc": `Погодные экстремумы по стране {country} в реальном времени: где сейчас жарче всего, холоднее всего, ветренее всего и дождливее всего, в рейтинге крупнейших городов.`,
     "records.home": `Главная`,
     "records.crumb": `Погодные экстремумы`,
@@ -358,7 +358,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
     "records.faq.allTimeA": `На этой странице представлен рейтинг экстремумов в городах страны {country} в реальном времени прямо сейчас. Чтобы узнать рекорды за всё время — самые жаркие, холодные и дождливые дни за всю историю наблюдений — откройте страницу климата любого города ниже: на каждой перечислены исторические экстремумы, полученные из десятилетий данных реанализа ERA5.`,
   },
   uk: {
-    "records.metaTitle": `Погодні екстремуми: {country} — найспекотніші та найхолодніші міста`,
+    "records.metaTitle": `{country} — погодні екстремуми, рекорди спеки та холоду`,
     "records.metaDesc": `Погодні екстремуми по країні {country} наживо: де зараз найспекотніше, найхолодніше, найвітряніше та найдощовіше, у рейтингу найбільших міст.`,
     "records.home": `Головна`,
     "records.crumb": `Погодні екстремуми`,
@@ -433,7 +433,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
     "records.faq.allTimeA": `Táto stránka zoraďuje aktuálne extrémy v mestách krajiny {country}. Pre rekordy všetkých čias – najteplejšie, najchladnejšie a najdaždivejšie dni, aké kedy boli zaznamenané – otvorte klimatickú stránku ktoréhokoľvek mesta nižšie: každá uvádza svoje historické extrémy vychádzajúce z desaťročí dát reanalýzy ERA5.`,
   },
   hr: {
-    "records.metaTitle": `Vremenski ekstremi: {country} – najtopliji i najhladniji gradovi`,
+    "records.metaTitle": `{country} – vremenski ekstremi, rekordi vrućine i hladnoće`,
     "records.metaDesc": `Vremenski ekstremi u državi {country} uživo: gdje je upravo sada najtoplije, najhladnije, najvjetrovitije i najkišovitije, rangirano po najvećim gradovima.`,
     "records.home": `Početna`,
     "records.crumb": `Vremenski ekstremi`,
@@ -458,7 +458,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
     "records.faq.allTimeA": `Ova stranica rangira ekstreme uživo u gradovima države {country} upravo sada. Za rekorde svih vremena – najtoplije, najhladnije i najkišovitije dane ikad zabilježene – otvorite klimatsku stranicu bilo kojeg grada u nastavku: svaka navodi svoje povijesne ekstreme temeljene na desetljećima podataka reanalize ERA5.`,
   },
   sl: {
-    "records.metaTitle": `Vremenski ekstremi: {country} – najtoplejša in najhladnejša mesta`,
+    "records.metaTitle": `{country} – vremenski ekstremi, rekordi vročine in mraza`,
     "records.metaDesc": `Vremenski ekstremi v državi {country} v živo: kje je prav zdaj najtopleje, najhladneje, najbolj vetrovno in najbolj deževno, razvrščeno po največjih mestih.`,
     "records.home": `Domov`,
     "records.crumb": `Vremenski ekstremi`,
@@ -758,7 +758,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
     "records.faq.allTimeA": `Trang này xếp hạng các giá trị cực đoan trực tiếp trên khắp các thành phố của {country} ngay lúc này. Đối với các kỷ lục mọi thời đại — những ngày nóng nhất, lạnh nhất và mưa nhiều nhất từng được ghi nhận — hãy mở trang khí hậu của bất kỳ thành phố nào bên dưới: mỗi trang liệt kê các giá trị cực đoan trong lịch sử được rút ra từ hàng chục năm dữ liệu tái phân tích ERA5.`,
   },
   ar: {
-    "records.metaTitle": `الظواهر الجوية القصوى في {country} — أحرّ وأبرد المدن`,
+    "records.metaTitle": `{country} — الظواهر الجوية القصوى، المدن الأحرّ والأبرد`,
     "records.metaDesc": `الظواهر الجوية القصوى المباشرة في {country}: أين يكون الطقس أحرّ وأبرد وأكثر رياحًا وأكثر أمطارًا الآن، مرتّبة عبر أهمّ مدنها.`,
     "records.home": `الرئيسية`,
     "records.crumb": `الظواهر الجوية القصوى`,
