@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { spreadPool, pickRandomPool, oneCountryEach, AIR_WORLD_POOL, AIR_LINK_POOL, POLLEN_CC } from "./air-city-pool";
+import { SUGGEST_CC } from "./seo/suggest-scope";
 import { BEACHES, CITIES } from "@/lib/travel-data";
 import type { Destination } from "./travel-data";
 
@@ -89,7 +90,10 @@ describe("AIR_LINK_POOL", () => {
   it("links only the curated cities — no beach or island rows, no alias rows", () => {
     // By identity: a city that also has a beach row (Muscat) is fine, the beach row is not.
     const beachRows = new Set<object>(BEACHES);
-    expect(AIR_LINK_POOL.length).toBeGreaterThan(80);
+    // 37 Ziele seit dem Zuschnitt auf SUGGEST_CC (Westeuropa, GB, USA, Kanada, Japan;
+    // 26.09.2026). Die Schranke steht weiter da, nur tiefer: sie faengt den Fall ab, dass ein
+    // Filter den Vorrat leer laeuft, nicht die Betreiberauswahl.
+    expect(AIR_LINK_POOL.length).toBeGreaterThan(25);
     for (const d of AIR_LINK_POOL) {
       expect(CITIES).toContain(d);
       expect(beachRows.has(d), d.name).toBe(false);
@@ -102,7 +106,19 @@ describe("AIR_LINK_POOL", () => {
     for (const d of AIR_LINK_POOL) expect(resolvable.has(`${d.countryCode}:${d.name.toLowerCase()}`), d.name).toBe(true);
   });
 
-  it("still leaves the pollen strip a dozen European countries to pick from", () => {
-    expect(new Set(AIR_LINK_POOL.filter((d) => POLLEN_CC.has(d.countryCode)).map((d) => d.countryCode)).size).toBeGreaterThanOrEqual(12);
+  // Zehn statt zwoelf: der Zuschnitt auf SUGGEST_CC laesst von den CAMS-Laendern noch PT, ES,
+  // IT, FR, GB, IE, NL, BE, DE, AT und CH uebrig — elf. Die Pollen-Weltreihe zeigt eine Stadt
+  // je Land, sie hat also weiter genug zu waehlen.
+  it("still leaves the pollen strip ten European countries to pick from", () => {
+    expect(new Set(AIR_LINK_POOL.filter((d) => POLLEN_CC.has(d.countryCode)).map((d) => d.countryCode)).size).toBeGreaterThanOrEqual(10);
+  });
+
+  // Der Betreiberzuschnitt selbst, als Probe: Westeuropa, GB, USA, Kanada, Japan — und
+  // ausdruecklich keine chinesischen Ziele. Ohne diese Zeile faellt ein spaeterer Zusatz in
+  // travel-data still in jede Weltreihe zurueck.
+  it("draws only from the operator's suggestion scope — no Chinese destinations", () => {
+    for (const d of AIR_LINK_POOL) expect(SUGGEST_CC.has(d.countryCode), `${d.name} (${d.countryCode})`).toBe(true);
+    expect(AIR_LINK_POOL.some((d) => d.countryCode === "CN")).toBe(false);
+    expect(AIR_LINK_POOL.some((d) => d.countryCode === "JP")).toBe(true);
   });
 });

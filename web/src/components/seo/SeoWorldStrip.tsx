@@ -28,6 +28,7 @@ import { localizedCity } from "@/lib/place-i18n";
 import { fmtTemp } from "@/lib/units";
 import { cityWeatherPath } from "@/lib/slug";
 import { LINKABLE_CITIES, type Destination } from "@/lib/travel-data";
+import { SUGGEST_CC } from "@/lib/seo/suggest-scope";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { Tip } from "@/components/ui/chart-tooltip";
 
@@ -44,19 +45,16 @@ const SHOW = 5;
  * Orte, zu denen jemand von hier aus tatsaechlich eine Beziehung hat, sind naeher dran.
  *
  * Bewusst OHNE Nordeuropa und ohne Mittel-/Osteuropa — "Westeuropa" ist hier eng gelesen,
- * Grossbritannien und Nordamerika kommen ausdruecklich dazu. Wer die Auswahl verschieben
- * will, aendert diese eine Zeile.
+ * Grossbritannien, Nordamerika und (seit 26.09.2026) Japan kommen ausdruecklich dazu. Die
+ * Liste selbst steht seit dann in lib/seo/suggest-scope.ts: dieselbe Kante gilt fuer die
+ * Weltreihen der Luftqualitaets-, Pollen- und Solarseiten und fuer das Staedte-Raster der
+ * Ansichten — sie an drei Stellen zu pflegen hiess, sie an drei Stellen zu verfehlen.
  *
  * PREIS, offen gesagt: der Streifen ist auf diesen Seiten ein crawlbarer Verweisblock, und er
  * fuehrt jetzt fuenf Ziele statt zwoelf. Dieselben Staedte stehen weiterhin in der Fusszeile
  * und unter /weather-cities; verloren geht die Breite des Angebots, nicht die Erreichbarkeit.
  */
-const WEST: ReadonlySet<string> = new Set([
-  "AT", "BE", "CH", "DE", "ES", "FR", "IE", "IT", "LU", "MC", "NL", "PT", // Westeuropa
-  "GB",                                                                   // Grossbritannien
-  "US", "CA",                                                             // Nordamerika
-]);
-const WEST_CITIES = LINKABLE_CITIES.filter((c) => WEST.has(c.countryCode));
+const WEST_CITIES = LINKABLE_CITIES.filter((c) => SUGGEST_CC.has(c.countryCode));
 const coordKey = (lat: number, lon: number) => `${lat.toFixed(3)},${lon.toFixed(3)}`;
 
 // Fisher–Yates pick — plain Math.random, client-only (in the mount effect) so it never

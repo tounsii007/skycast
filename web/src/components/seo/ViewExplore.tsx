@@ -16,6 +16,7 @@ import { hubStrings } from "@/lib/seo/hub-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { PLACE_GRID_COLS } from "@/lib/place-grid";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
+import { inSuggestScope } from "@/lib/seo/suggest-scope";
 
 // `lang` (optional): the un-prefixed app-views self-canonicalise to the English URL, so English
 // is right for them and this stays their default. But the same component also renders on the 11
@@ -33,16 +34,39 @@ export async function ViewExplore({ view, lang }: { view: string; lang?: string 
   // and no route into the vertical — on a hub whose only outbound links these are. The two halves
   // are interleaved so the grid reads as one mixed list rather than two blocks, and deduped by
   // path so a city in both pools (London, Paris) takes one slot, not two.
-  const ranked = discoveryCitiesFor(view, await topWorldCities(72), 24).map((c) => ({
+  //
+  // BEIDE Haelften laufen seit 26.09.2026 durch SUGGEST_CC (Westeuropa, GB, USA, Kanada, Japan;
+  // keine chinesischen Ziele — Betreiberentscheidung, siehe lib/seo/suggest-scope.ts). Die
+  // Rangfolge allein fuellte das Raster sonst weiter mit Dongguan, Puxi, Bao'an, Harbin,
+  // Hangzhou, Chongqing und Wuhan (gemessen auf /air-quality am 26.09.2026): erkennbar fuer
+  // niemanden im Zielmarkt, und als Verweisziel Seiten ohne Nachfrage.
+  //
+  // Die Rangfolge wird dafuer TIEFER gezogen — 800 statt 72 Staedte, und die Zahl ist der
+  // eigentliche Handgriff: unter den 72 bevoelkerungsreichsten Orten der WELT liegt kaum einer
+  // im Zuschnitt, das Raster waere auf eine Handvoll Eintraege zusammengefallen und haette
+  // genau die interne Verlinkung verloren, fuer die es da ist. Bei 800 reicht die Rangfolge
+  // etwa bis 500.000 Einwohner hinunter, also bis Frankfurt, Bordeaux, Kyoto, Seattle,
+  // Vancouver — mehr als die 24 Plaetze brauchen, und jede davon weit ueber der Indexschwelle.
+  // Kostet eine Liste mehr im Ortsspeicher-Cache, keinen zusaetzlichen Aufruf je Anfrage
+  // (memo + Redis, siehe lib/db/seo). Sollte das Raster je kurz rendern, ist DIESE Zahl die
+  // Stellschraube.
+  const ranked = discoveryCitiesFor(
+    view,
+    (await topWorldCities(800)).filter((c) => inSuggestScope(c.countryCode)),
+    24,
+  ).map((c) => ({
     path: cityPath(c),
     name: c.name,
     countryCode: c.countryCode,
   }));
-  const spread = regionSpreadCities(view, 2).map((p) => ({
-    path: `/weather/${countrySlug(p.cc)}/${p.slug}`,
-    name: p.name,
-    countryCode: p.cc,
-  }));
+  // Drei je Region statt zwei: von den sechs kuratierten Regionen tragen nach dem Zuschnitt nur
+  // noch Europa, Nordamerika und Asien (Tokio, Osaka) ueberhaupt Eintraege.
+  const spread = regionSpreadCities(view, 3, (p) => inSuggestScope(p.cc))
+    .map((p) => ({
+      path: `/weather/${countrySlug(p.cc)}/${p.slug}`,
+      name: p.name,
+      countryCode: p.cc,
+    }));
   const cities: { path: string; name: string; countryCode: string }[] = [];
   const seen = new Set<string>();
   const take = (c?: { path: string; name: string; countryCode: string }) => {
