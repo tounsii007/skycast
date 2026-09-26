@@ -20,6 +20,7 @@ import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import type { GeoPlace } from "@/lib/types";
 import { FaqList } from "@/components/seo/FaqList";
 import { SuggestRow } from "@/components/ui/SuggestRow";
+import { ExploreMore, ExploreGroup } from "@/components/seo/ExploreMore";
 
 const EURO_CAPITALS: Array<[string, string]> = [
   ["Paris", "FR"], ["Rome", "IT"], ["Madrid", "ES"], ["Vienna", "AT"], ["Amsterdam", "NL"],
@@ -125,13 +126,15 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
           separates two sections instead of interrupting either. */}
       <AdMobileBanner />
 
-      {/* Popular comparisons, grouped */}
-      <section aria-label={t("cmp.popularTitle")} className="space-y-4">
-        <h2 className="text-sm font-semibold text-ink">{t("cmp.popularTitle")}</h2>
+      {/* Die drei Gruppen standen als DREI Glaskarten hintereinander, und ihre gemeinsame
+          Ueberschrift "Top-Vergleiche" schwebte als einzige der Seite ohne Karte darueber.
+          Jetzt dieselbe Karte wie am Fuss der Nebenansichten: eine Ueberschrift, darunter die
+          drei benannten Zeilen mit Trennstrichen - zwei Rahmen weniger und die Ueberschrift
+          dort, wo sie hingehoert. Die "Mehr"-Umschalter bleiben je Zeile, wo sie waren. */}
+      <ExploreMore heading={t("cmp.popularTitle")}>
         {COMPARE_GROUPS.map((g) => (
-          <div key={g.key} className="rounded-3xl glass p-5">
-            <h3 className="text-xs font-semibold text-ink-soft">{t(CAT_LABEL[g.key])}</h3>
-            <SuggestRow className="mt-3 flex flex-wrap gap-2">
+          <ExploreGroup key={g.key} label={t(CAT_LABEL[g.key])} raw>
+            <SuggestRow className="flex flex-wrap gap-2">
               {g.pairs.map((p) => (
                 <Link key={p.slug} href={localePath(`/weather-compare/${p.slug}`, code)} className="group chip-icon">
                   {localizedCity(p.a, code)} <span className="text-ink-dim">vs</span> {localizedCity(p.b, code)}
@@ -139,9 +142,9 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
                 </Link>
               ))}
             </SuggestRow>
-          </div>
+          </ExploreGroup>
         ))}
-      </section>
+      </ExploreMore>
 
       {/* FAQ */}
       <FaqList heading={t("cmp.faqTitle")} faqs={[1, 2, 3].map((n) => ({ q: t(`cmp.faqQ${n}`), a: t(`cmp.faqA${n}`) }))} />
