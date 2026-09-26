@@ -199,10 +199,54 @@ export function clampTitle(title: string, max = TITLE_BODY_BUDGET, keepArg?: str
   if (cut === -1) return keep ? trimTailKeeping(s, max, keep) : s;
 
   const head = s.slice(0, cut);
+
+  // The second pass accepted a cut the first one rejected, and the only reason it could be
+  // rejected is `informative()` — so the head we are about to return may be NOTHING BUT the
+  // entity. Before settling for that, shorten the fuller title from the END instead: that keeps
+  // the entity AND some of the words after it, and it is the same last-resort trim this function
+  // already uses when no separator leaves `keep` in the head.
+  //
+  // Measured 26.09.2026 over the shipped tables: 4 (key, language) pairs land here — it/pt/el/bg
+  // `best.metaTitle`, which are written entity-first ("{country}: <intent> — <tail>"). With a long
+  // country name the informative head misses the budget by a single unit:
+  //
+  //   "Bosnia and Herzegovina: Melhor Tempo Neste Momento"                50, budget 49
+  //   → shipped                "Bosnia and Herzegovina"                   22, no keyword left
+  //   → with this end-trim     "Bosnia and Herzegovina: Melhor Tempo Neste"  42
+  //
+  // The bare form is also identical for every view built on the same country, which is how a
+  // duplicate-title finding is manufactured out of a clamp. The condition is deliberately narrow:
+  // it fires only when the head equals `keep`, so every title that clamps well today is untouched.
+  if (keep && head.trim() === keep.trim()) {
+    const trimmed = trimTailKeeping(s, max, keep);
+    if (trimmed.trim() !== keep.trim() && titleWidth(trimmed) <= max) return trimmed;
+  }
+
   const sep = s.slice(cut, cut + sepLen);
   const tail = s.slice(cut + sepLen);
   // Head alone is already at or over budget: the tail can only make it worse.
-  if (titleWidth(head) + titleWidth(sep) >= max) return head;
+  if (titleWidth(head) + titleWidth(sep) >= max) {
+    // …but "at or over" hides two different states, and only one of them was handled. When the head
+    // is OVER the budget rather than merely close to it, returning it unchanged means the clamp
+    // reports success on a title that still overruns the SERP row — which is exactly what the
+    // second pass produces: it accepts a cut whose informative head does not fit (the first pass
+    // rejected it for that very reason), and this line then waved it through.
+    //
+    // Measured 26.09.2026 over the shipped tables with real long place names: 135 (key, language,
+    // entity) triples came back over the 49-unit budget this way, e.g.
+    //
+    //   de best.metaTitle  "Bestes Wetter in Bosnia and Herzegovina gerade jetzt"   52
+    //   fr best.metaTitle  "La meilleure météo en Bosnia and Herzegovina en ce moment" 57
+    //
+    // The end-trim already written for the no-separator case handles them: it cuts on a word
+    // boundary and keeps the entity, giving 46 and 47. Only a head that is genuinely over budget
+    // takes this branch, so a head that merely leaves no room for its tail is unchanged.
+    if (keep && titleWidth(head) > max) {
+      const trimmed = trimTailKeeping(head, max, keep);
+      if (titleWidth(trimmed) <= max) return trimmed;
+    }
+    return head;
+  }
 
   // Keep the longest list-prefix of the tail that still fits.
   const room = max - titleWidth(head) - titleWidth(sep);
