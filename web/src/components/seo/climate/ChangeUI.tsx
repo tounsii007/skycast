@@ -11,6 +11,7 @@ import { EN_DICT, fmt, type ClimateChangeDict } from "@/lib/seo/climate-change-i
 import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { numRange } from "@/lib/i18n-punctuation";
+import { monthName } from "@/lib/seo/month-name";
 
 export { anomalyColor };
 
@@ -235,7 +236,7 @@ export function TrajectoryChart({
  *  Uses Intl month names (Gregorian, per the app's language-independent latn convention), so
  *  no per-language translation of month abbreviations is needed. */
 export function seasonLabels(lang: string): Record<Season, string> {
-  const mon = (m0: number) => new Date(Date.UTC(2001, m0, 1)).toLocaleDateString(lang, { month: "short", timeZone: "UTC" });
+  const mon = (m0: number) => monthName(lang, m0, "short");
   const r = (a: number, b: number) => numRange(mon(a), mon(b), lang);
   return { DJF: r(11, 1), MAM: r(2, 4), JJA: r(5, 7), SON: r(8, 10) };
 }

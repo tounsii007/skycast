@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { monthName } from "@/lib/seo/month-name";
 import { retireMetadata } from "@/lib/seo/retired-views";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -30,12 +31,18 @@ import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { dtf } from "@/lib/intl-cache";
 
 const round = (n: number) => Math.round(n);
-const dOf = (iso: string, bcp: string, opts: Intl.DateTimeFormatOptions) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { ...opts, timeZone: "UTC" });
+// `dtf` statt `toLocaleDateString(bcp, …)`: der rohe Tag laesst ICU fuer ar/fa die
+// arabisch-indischen Ziffern (und fuer fa den persischen Kalender) waehlen, waehrend
+// `fmtNum` daneben lateinisch zaehlt. Auf /ar/long-range-forecast stand deshalb die
+// ganze Tagesspalte in ٢٦ سبتمبر neben lateinischen Werten (gemessen 26.09.2026).
+// `dtf` geht durch stableCalendarTag und haelt beides beieinander.
+const dOf = (iso: string, bcp: string, opts: Intl.DateTimeFormatOptions) => dtf(bcp, { ...opts, timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
 const monthShort = (ym: string, bcp: string) => {
   const [y, m] = ym.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString(bcp, { month: "short", timeZone: "UTC" });
+  return monthName(bcp, m - 1, "short");
 };
 
 const resolve = async (segs: string[]) => (await resolveCityLoose(segs))?.city ?? (await resolveCityServer(segs));

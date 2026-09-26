@@ -44,6 +44,7 @@ import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
+import { dtf } from "@/lib/intl-cache";
 
 export type RiverFloodVariant = "flood" | "river";
 
@@ -134,7 +135,9 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
   // Vier Kurven auf dieser Seite, null sr-only: der Ensemble-Ausblick, das Monatsmuster, die
   // 90-Tage-Ganglinie. Eine Abflusskurve ist bei einem Hochwasserthema nicht Zierde, sondern
   // die Antwort — und sie stand ausschliesslich als Flaeche da.
-  const dayFmt = new Intl.DateTimeFormat(bcp, { day: "numeric", month: "short" });
+  // dtf statt des rohen Konstruktors: siehe LongRangeCityView — sonst stehen in EINEM Satz
+  // arabisch-indische Datumsziffern neben lateinischen Messwerten.
+  const dayFmt = dtf(bcp, { day: "numeric", month: "short" });
   const dayLabel = (iso: string) => dayFmt.format(new Date(`${iso}T12:00:00`));
   const levels = { return2: data.return2, return5: data.return5, return20: data.return20 };
   // Jeder Prognosetag wird gegen die Wiederkehrwerte DIESER Flusszelle gestuft — mit derselben

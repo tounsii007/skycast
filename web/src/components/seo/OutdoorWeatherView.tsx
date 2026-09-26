@@ -1,4 +1,5 @@
 import { ViewTitle } from "@/components/shell/ViewTitle";
+import { dtf } from "@/lib/intl-cache";
 import type { Metadata } from "next";
 import { retireMetadata } from "@/lib/seo/retired-views";
 import Link from "next/link";
@@ -126,7 +127,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   const c = fc.current;
   const today = fc.daily[0];
   const week = fc.daily.slice(0, 7);
-  const fmtDay = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { weekday: "short", timeZone: "UTC" });
+  const fmtDay = (iso: string) => dtf(bcp, { weekday: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
 
   const items: OutdoorItem[] = ACTIVITIES.map((a) => {
     const todayScore = activityScore(a, {

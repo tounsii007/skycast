@@ -1,4 +1,5 @@
 import { ViewTitle } from "@/components/shell/ViewTitle";
+import { dtf } from "@/lib/intl-cache";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -359,7 +360,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
             const dc = scoreColor(d.s);
             return (
               <div key={i} className="flex flex-col items-center gap-1.5 rounded-2xl bg-veil py-3">
-                <span className="text-[11px] font-medium text-ink-dim">{d.date.toLocaleDateString(lang, { weekday: "short", timeZone: "UTC" })}</span>
+                <span className="text-[11px] font-medium text-ink-dim">{dtf(lang, { weekday: "short", timeZone: "UTC" }).format(d.date)}</span>
                 <AnimatedWeatherIcon code={d.code} isDay temp={d.hi} className="size-8" />
                 <span className="text-sm font-semibold text-ink tnum" style={hotStyle(d.hi)}>{d.hi}°</span>
                 <span className="text-[10px] text-ink-dim tnum">{d.lo}°</span>

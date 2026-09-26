@@ -1,4 +1,5 @@
 import { ViewTitle } from "@/components/shell/ViewTitle";
+import { dtf } from "@/lib/intl-cache";
 import type { Metadata } from "next";
 import { speedUnit } from "@/lib/units";
 import Link from "next/link";
@@ -114,7 +115,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   }
 
   const cond = conditionLabel(weatherInfo(snow.weatherCode).kind, lang);
-  const fmtDay = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(lang, { weekday: "short", timeZone: "UTC" });
+  const fmtDay = (iso: string) => dtf(lang, { weekday: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
   const depth = snow.snowDepthCm ?? 0;
   const night = !snow.isDay;
 

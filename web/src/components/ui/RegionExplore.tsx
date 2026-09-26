@@ -6,6 +6,7 @@
 // reichen, ein String schon.
 
 import Link from "next/link";
+import { fmtNum } from "@/lib/units";
 import { Flag } from "@/components/ui/Flag";
 import { SuggestRow } from "@/components/ui/SuggestRow";
 
@@ -57,7 +58,7 @@ export function RegionExplore({
   tag?: string;
 }) {
   if (continents.length === 0 && countries.length === 0) return null;
-  const n = (v: number) => (tag ? v.toLocaleString(tag) : String(v));
+  const n = (v: number) => (tag ? fmtNum(v, tag, { useGrouping: true }) : String(v));
   return (
     <section className="rounded-3xl glass p-5">
       <h2 className="text-sm font-semibold text-ink">{heading}</h2>
