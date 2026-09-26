@@ -237,7 +237,7 @@ fi
 step "nginx config test"
 # Das Proxy-Image wird SELBST gebaut (deploy/proxy/Dockerfile: das gepinnte offizielle Image
 # plus die zwei brotli-Module), und deploy/nginx.conf laedt diese Module im Hauptkontext.
-# Gegen das nackte nginx:1.30.4-alpine — wie hier bis v1.35.0 getestet wurde — scheitert sie
+# Gegen das nackte nginx:1.30.4-alpine — wie hier bis v1.35.1 getestet wurde — scheitert sie
 # deshalb ab jetzt IMMER mit `dlopen() failed`, also erst bauen und dann GEGEN DAS GEBAUTE
 # IMAGE testen. Eine Probe gegen das falsche Image ist schlimmer als keine: sie meldet einen
 # Fehler, den es nicht gibt, und versteckt einen echten bis zum Ersetzen des laufenden Proxys.
