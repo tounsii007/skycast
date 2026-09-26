@@ -21,8 +21,8 @@ export default function ClimatePage() {
           (phone shows the mobile banner, sm+ the leaderboard). Never over data. */}
       <AdBanner />
       <AdMobileBanner />
-      <ViewFaq view="climate" />
       <ViewIntro view="climate" />
+      <ViewFaq view="climate" />
       {/* Ad zone 2 — tablet/desktop rectangle between FAQ and explore links. */}
       <AdRectangle />
 

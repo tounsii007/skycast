@@ -54,8 +54,8 @@ export default async function LocalizedFloodRiskHubPage({ params }: { params: Pr
       <AdBanner />
       <AdMobileBanner />
       <ViewHubLive view="flood-risk" lang={lang} />
-      <ViewFaq view="flood-risk" lang={lang} />
       <ViewIntro view="flood-risk" lang={lang} />
+      <ViewFaq view="flood-risk" lang={lang} />
       <ViewExplore view="flood-risk" lang={lang} />
     </div>
   );

@@ -75,8 +75,8 @@ export default async function LocalizedFireWeatherHubPage({ params }: Props) {
       <ViewMyPlace view="fire" segment="fire-weather" label={ps(lang, "fire.breadcrumb")} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
-      <ViewFaq view="fire" lang={lang} />
       <ViewIntro view="fire" lang={lang} />
+      <ViewFaq view="fire" lang={lang} />
       <ViewExplore view="fire" lang={lang} />
     </div>
   );

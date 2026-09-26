@@ -23,8 +23,8 @@ export default async function TravelPage() {
       <AdBanner />
       <AdMobileBanner />
       <ViewHubLive view="travel" lang="en" />
-      <ViewFaq view="travel" />
       <ViewIntro view="travel" />
+      <ViewFaq view="travel" />
       <ViewExplore view="travel" />
     </div>
   );

@@ -22,8 +22,8 @@ export default function FlugwetterPage() {
       <AdBanner />
       <AdMobileBanner />
       {/* Crawlable FAQ (SSR EN for indexing; re-localizes on the client). */}
-      <ViewFaq view="aviation" />
       <ViewIntro view="aviation" />
+      <ViewFaq view="aviation" />
       <ViewExplore view="aviation" />
     </div>
   );

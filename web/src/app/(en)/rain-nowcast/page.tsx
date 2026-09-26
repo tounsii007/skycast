@@ -57,8 +57,8 @@ export default async function MountainHubPage() {
       <AdBanner />
       <AdMobileBanner />
       <ViewHubLive view="nowcast" lang="en" />
-      <ViewFaq view="nowcast" lang="en" />
       <ViewIntro view="nowcast" lang="en" />
+      <ViewFaq view="nowcast" lang="en" />
       <ViewExplore view="nowcast" lang="en" />
     </div>
   );

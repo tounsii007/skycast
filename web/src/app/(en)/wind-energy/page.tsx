@@ -61,8 +61,8 @@ export default function WindEnergyHubPage() {
       <ViewMyPlace view="windenergy" segment="wind-energy" label={ps("en", "windenergy.breadcrumb")} lang="en" />
       <AdBanner />
       <AdMobileBanner />
-      <ViewFaq view="windenergy" lang="en" />
       <ViewIntro view="windenergy" lang="en" />
+      <ViewFaq view="windenergy" lang="en" />
       <ViewExplore view="windenergy" lang="en" />
     </div>
   );

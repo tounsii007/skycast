@@ -55,8 +55,8 @@ export default function UvIndexHubPage() {
       <ViewMyPlace view="uv" segment="uv-index" label={ps("en", "uv.breadcrumb")} lang="en" />
       <AdBanner />
       <AdMobileBanner />
-      <ViewFaq view="uv" lang="en" />
       <ViewIntro view="uv" lang="en" />
+      <ViewFaq view="uv" lang="en" />
       <ViewExplore view="uv" lang="en" />
     </div>
   );

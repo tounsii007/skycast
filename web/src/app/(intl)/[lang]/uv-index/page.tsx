@@ -75,8 +75,8 @@ export default async function LocalizedUvIndexHubPage({ params }: Props) {
       <ViewMyPlace view="uv" segment="uv-index" label={ps(lang, "uv.breadcrumb")} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
-      <ViewFaq view="uv" lang={lang} />
       <ViewIntro view="uv" lang={lang} />
+      <ViewFaq view="uv" lang={lang} />
       <ViewExplore view="uv" lang={lang} />
     </div>
   );

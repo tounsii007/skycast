@@ -55,8 +55,8 @@ export default function MountainHubPage() {
       <ViewMyPlace view="heatstress" segment="heat-stress" label={ps("en", "heatstress.breadcrumb")} lang="en" />
       <AdBanner />
       <AdMobileBanner />
-      <ViewFaq view="heatstress" lang="en" />
       <ViewIntro view="heatstress" lang="en" />
+      <ViewFaq view="heatstress" lang="en" />
       <ViewExplore view="heatstress" lang="en" />
     </div>
   );

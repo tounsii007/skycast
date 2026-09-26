@@ -61,8 +61,8 @@ export default function MountainHubPage() {
       <ViewMyPlace view="mountain" segment="mountain-weather" label={ps("en", "mountain.breadcrumb")} lang="en" />
       <AdBanner />
       <AdMobileBanner />
-      <ViewFaq view="mountain" lang="en" />
       <ViewIntro view="mountain" lang="en" />
+      <ViewFaq view="mountain" lang="en" />
       <ViewExplore view="mountain" lang="en" />
     </div>
   );

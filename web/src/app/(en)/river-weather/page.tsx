@@ -21,8 +21,8 @@ export default async function RiverWeatherIndexPage() {
       <AdBanner />
       <AdMobileBanner />
       <ViewHubLive view="river-weather" lang="en" />
-      <ViewFaq view="river-weather" />
       <ViewIntro view="river-weather" />
+      <ViewFaq view="river-weather" />
       <ViewExplore view="river-weather" />
     </div>
   );

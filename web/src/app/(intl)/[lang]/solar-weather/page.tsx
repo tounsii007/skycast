@@ -75,8 +75,8 @@ export default async function LocalizedSolarHubPage({ params }: Props) {
       <ViewMyPlace view="solar" segment="solar-weather" label={ps(lang, "solar.breadcrumb")} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
-      <ViewFaq view="solar" lang={lang} />
       <ViewIntro view="solar" lang={lang} />
+      <ViewFaq view="solar" lang={lang} />
       <ViewExplore view="solar" lang={lang} />
     </div>
   );

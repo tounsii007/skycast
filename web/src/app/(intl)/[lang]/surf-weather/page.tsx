@@ -75,8 +75,8 @@ export default async function LocalizedMountainHubPage({ params }: Props) {
       <ViewMyPlace view="surf" segment="surf-weather" label={ps(lang, "surf.breadcrumb")} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
-      <ViewFaq view="surf" lang={lang} />
       <ViewIntro view="surf" lang={lang} />
+      <ViewFaq view="surf" lang={lang} />
       <ViewExplore view="surf" lang={lang} />
     </div>
   );

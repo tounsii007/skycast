@@ -55,8 +55,8 @@ export default function FireWeatherHubPage() {
       <ViewMyPlace view="fire" segment="fire-weather" label={ps("en", "fire.breadcrumb")} lang="en" />
       <AdBanner />
       <AdMobileBanner />
-      <ViewFaq view="fire" lang="en" />
       <ViewIntro view="fire" lang="en" />
+      <ViewFaq view="fire" lang="en" />
       <ViewExplore view="fire" lang="en" />
     </div>
   );

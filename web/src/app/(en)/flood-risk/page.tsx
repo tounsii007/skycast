@@ -22,8 +22,8 @@ export default async function FloodRiskIndexPage() {
       <AdBanner />
       <AdMobileBanner />
       <ViewHubLive view="flood-risk" lang="en" />
-      <ViewFaq view="flood-risk" />
       <ViewIntro view="flood-risk" />
+      <ViewFaq view="flood-risk" />
       <ViewExplore view="flood-risk" />
     </div>
   );

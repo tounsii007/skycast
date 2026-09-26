@@ -82,8 +82,8 @@ export default async function OutlookPage({
       {/* Ad — below the country outlook heatmap + day cards, never over the map. */}
       <AdBanner />
       <AdMobileBanner />
-      <ViewFaq view="outlook" />
       <ViewIntro view="outlook" />
+      <ViewFaq view="outlook" />
       {/* The only crawlable path to the other country outlooks — see OutlookCountryLinks. */}
       <OutlookCountryLinks current={slug?.[0]} />
       <ViewExplore view="outlook" />

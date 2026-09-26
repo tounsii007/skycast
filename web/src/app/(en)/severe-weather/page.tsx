@@ -40,8 +40,8 @@ export default function SeverePage() {
       {/* Ad — AFTER all active warnings, never between/beside them. */}
       <AdBanner />
       <AdMobileBanner />
-      <ViewFaq view="severe" />
       <ViewIntro view="severe" />
+      <ViewFaq view="severe" />
       <ViewExplore view="severe" />
     </div>
   );

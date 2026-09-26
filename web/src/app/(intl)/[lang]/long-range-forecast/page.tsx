@@ -31,8 +31,8 @@ export default async function LocalizedLongrangePage({ params }: { params: Promi
       <AdBanner />
       <AdMobileBanner />
       <ViewHubLive view="longrange" lang={lang} />
-      <ViewFaq view="longrange" lang={lang} />
       <ViewIntro view="longrange" lang={lang} />
+      <ViewFaq view="longrange" lang={lang} />
       <ViewExplore view="longrange" lang={lang} />
       {/* Datenhinweis am Ende wie auf der Wetterseite (22.09.2026), nicht zwischen Kopf und Daten. */}
       <FreshnessNote lang={lang} className="mt-6" />

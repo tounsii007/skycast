@@ -38,8 +38,8 @@ export default async function LocalizedClimatePage({ params }: { params: Promise
       <ClimateView />
       <AdBanner />
       <AdMobileBanner />
-      <ViewFaq view="climate" lang={lang} />
       <ViewIntro view="climate" lang={lang} />
+      <ViewFaq view="climate" lang={lang} />
       <AdRectangle />
       <AdMobileBanner />
       {/* Canonical home of the CMIP6 methodology — the per-city sub-pages link here

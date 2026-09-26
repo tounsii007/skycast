@@ -27,8 +27,8 @@ export default function CopilotPage() {
           viewport: phone shows the mobile banner only, sm+ shows the leaderboard. */}
       <AdBanner />
       <AdMobileBanner />
-      <ViewFaq view="copilot" />
       <ViewIntro view="copilot" />
+      <ViewFaq view="copilot" />
       {/* Ad zone 2 — a tablet/desktop rectangle between FAQ and the explore links. */}
       <AdRectangle />
 

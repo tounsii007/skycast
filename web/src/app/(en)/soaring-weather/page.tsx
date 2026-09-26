@@ -61,8 +61,8 @@ export default function MountainHubPage() {
       <ViewMyPlace view="soaring" segment="soaring-weather" label={ps("en", "soaring.breadcrumb")} lang="en" />
       <AdBanner />
       <AdMobileBanner />
-      <ViewFaq view="soaring" lang="en" />
       <ViewIntro view="soaring" lang="en" />
+      <ViewFaq view="soaring" lang="en" />
       <ViewExplore view="soaring" lang="en" />
     </div>
   );

@@ -53,8 +53,8 @@ export default async function LocalizedRiverWeatherHubPage({ params }: { params:
       <AdBanner />
       <AdMobileBanner />
       <ViewHubLive view="river-weather" lang={lang} />
-      <ViewFaq view="river-weather" lang={lang} />
       <ViewIntro view="river-weather" lang={lang} />
+      <ViewFaq view="river-weather" lang={lang} />
       <ViewExplore view="river-weather" lang={lang} />
     </div>
   );

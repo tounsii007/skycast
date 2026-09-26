@@ -69,8 +69,8 @@ export default async function LocalizedPollenHubPage({ params }: { params: Promi
       </div>
       <AdBanner />
       <AdMobileBanner />
-      <ViewFaq view="pollen" lang={lang} />
       <ViewIntro view="pollen" lang={lang} />
+      <ViewFaq view="pollen" lang={lang} />
       {/* Unten, bei der uebrigen Prosa (Nutzerwunsch 18.09.2026): oben gehoert der Platz
           den Messwerten. */}
       <PollenSeasonCalendar lang={lang} />

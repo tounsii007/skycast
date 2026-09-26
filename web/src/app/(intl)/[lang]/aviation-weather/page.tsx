@@ -30,8 +30,8 @@ export default async function LocalizedAviationPage({ params }: { params: Promis
       <FlugwetterView />
       <AdBanner />
       <AdMobileBanner />
-      <ViewFaq view="aviation" lang={lang} />
       <ViewIntro view="aviation" lang={lang} />
+      <ViewFaq view="aviation" lang={lang} />
       <ViewExplore view="aviation" lang={lang} />
     </div>
   );

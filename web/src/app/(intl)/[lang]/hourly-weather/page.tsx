@@ -79,8 +79,8 @@ export default async function LocalizedHourlyPage({ params }: { params: Promise<
       {/* Distributor: crawlable city index → per-city /weather/<city>/hourly leaves. */}
       <CityDistributor lang={lang} kind="hourly" />
       <ViewHubLive view="hourly" lang={lang} />
-      <ViewFaq view="hourly" lang={lang} />
       <ViewIntro view="hourly" lang={lang} />
+      <ViewFaq view="hourly" lang={lang} />
       <ViewExplore view="hourly" lang={lang} />
       {/* Der Datenhinweis steht am ENDE, wie "Laufend aktualisiert. Daten: …" auf der
           Wetterseite — zwischen Kopf und erster Karte war er eine lose Zeile, die den Kopf

@@ -81,8 +81,8 @@ export default async function LocalizedMountainHubPage({ params }: Props) {
       <ViewMyPlace view="soaring" segment="soaring-weather" label={ps(lang, "soaring.breadcrumb")} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
-      <ViewFaq view="soaring" lang={lang} />
       <ViewIntro view="soaring" lang={lang} />
+      <ViewFaq view="soaring" lang={lang} />
       <ViewExplore view="soaring" lang={lang} />
     </div>
   );

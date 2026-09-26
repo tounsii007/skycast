@@ -55,8 +55,8 @@ export default function SolarHubPage() {
       <ViewMyPlace view="solar" segment="solar-weather" label={ps("en", "solar.breadcrumb")} lang="en" />
       <AdBanner />
       <AdMobileBanner />
-      <ViewFaq view="solar" lang="en" />
       <ViewIntro view="solar" lang="en" />
+      <ViewFaq view="solar" lang="en" />
       <ViewExplore view="solar" lang="en" />
     </div>
   );

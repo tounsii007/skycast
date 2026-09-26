@@ -31,8 +31,8 @@ export default async function LocalizedHistoryPage({ params }: { params: Promise
       <AdBanner />
       <AdMobileBanner />
       <ViewHubLive view="history" lang={lang} />
-      <ViewFaq view="history" lang={lang} />
       <ViewIntro view="history" lang={lang} />
+      <ViewFaq view="history" lang={lang} />
       <AdRectangle />
       <ViewExplore view="history" lang={lang} />
       <AdBanner visibilityClassName="hidden lg:block" />

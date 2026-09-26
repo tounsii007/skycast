@@ -44,8 +44,8 @@ export default async function LongrangePage() {
       <AdBanner />
       <AdMobileBanner />
       <ViewHubLive view="longrange" lang="en" />
-      <ViewFaq view="longrange" />
       <ViewIntro view="longrange" />
+      <ViewFaq view="longrange" />
       <ViewExplore view="longrange" />
       {/* Datenhinweis am Ende wie auf der Wetterseite (22.09.2026), nicht zwischen Kopf und Daten. */}
       <FreshnessNote lang="en" className="mt-6" />

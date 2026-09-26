@@ -67,8 +67,8 @@ export default async function MapPage() {
       <ViewExampleForecast variant="conditions" heading="Example daily conditions" />
       {/* SSR data + no-JS alternative to the WebGL map: current conditions in major cities. */}
       <MajorCitiesTable rows={cityRows} lang="en" />
-      <ViewFaq view="map" />
       <ViewIntro view="map" />
+      <ViewFaq view="map" />
       <ViewExplore view="map" />
     </div>
   );

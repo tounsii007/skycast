@@ -39,8 +39,8 @@ export default async function LocalizedTravelPage({ params }: { params: Promise<
       <AdBanner />
       <AdMobileBanner />
       <ViewHubLive view="travel" lang={lang} />
-      <ViewFaq view="travel" lang={lang} />
       <ViewIntro view="travel" lang={lang} />
+      <ViewFaq view="travel" lang={lang} />
       <ViewExplore view="travel" lang={lang} />
     </div>
   );

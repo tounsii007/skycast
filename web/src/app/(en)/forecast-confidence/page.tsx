@@ -61,8 +61,8 @@ export default function ForecastConfidenceHubPage() {
       <ViewMyPlace view="confidence" segment="forecast-confidence" label={ps("en", "confidence.breadcrumb")} lang="en" />
       <AdBanner />
       <AdMobileBanner />
-      <ViewFaq view="confidence" lang="en" />
       <ViewIntro view="confidence" lang="en" />
+      <ViewFaq view="confidence" lang="en" />
       <ViewExplore view="confidence" lang="en" />
     </div>
   );

@@ -76,8 +76,8 @@ export default async function LocalizedMapPage({ params }: { params: Promise<{ l
       <AdBanner />
       <AdMobileBanner />
       <MajorCitiesTable rows={cityRows} lang={lang} />
-      <ViewFaq view="map" lang={lang} />
       <ViewIntro view="map" lang={lang} />
+      <ViewFaq view="map" lang={lang} />
       <ViewExplore view="map" lang={lang} />
     </div>
   );

@@ -81,8 +81,8 @@ export default async function LocalizedForecastConfidenceHubPage({ params }: Pro
       <ViewMyPlace view="confidence" segment="forecast-confidence" label={ps(lang, "confidence.breadcrumb")} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
-      <ViewFaq view="confidence" lang={lang} />
       <ViewIntro view="confidence" lang={lang} />
+      <ViewFaq view="confidence" lang={lang} />
       <ViewExplore view="confidence" lang={lang} />
     </div>
   );

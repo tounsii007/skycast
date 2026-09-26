@@ -77,8 +77,8 @@ export default async function LocalizedMountainHubPage({ params }: Props) {
       <AdBanner />
       <AdMobileBanner />
       <ViewHubLive view="nowcast" lang={lang} />
-      <ViewFaq view="nowcast" lang={lang} />
       <ViewIntro view="nowcast" lang={lang} />
+      <ViewFaq view="nowcast" lang={lang} />
       <ViewExplore view="nowcast" lang={lang} />
     </div>
   );
