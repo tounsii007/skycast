@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { describe, it, expect } from "vitest";
 
 /**
@@ -11,7 +12,10 @@ import { describe, it, expect } from "vitest";
  * abfaengt (v1.34.81). Jede dieser drei Korrekturen musste zehnmal gemacht werden; die naechste
  * soll es einmal.
  */
-const UI = new URL("./", import.meta.url).pathname;
+// fileURLToPath, nicht .pathname: unter Windows liefert .pathname "/C:/…", und join() macht
+// daraus "\C:\…" — ein Pfad relativ zum aktuellen Laufwerk, also "C:\C:\…" (ENOENT beim
+// Einsammeln, noch vor dem ersten it()). Die Zusagen hier liefen deshalb nie auf Windows.
+const UI = fileURLToPath(new URL("./", import.meta.url));
 const SEO = join(UI, "../seo");
 const read = (p: string) => readFileSync(p, "utf8");
 const seoSources = readdirSync(SEO)
