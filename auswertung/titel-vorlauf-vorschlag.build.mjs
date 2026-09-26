@@ -34,7 +34,10 @@ const OUT = path.join(DIR, "titel-vorlauf-vorschlag.html");
 
 const data = JSON.parse(fs.readFileSync(path.join(DATA, "befunde.json"), "utf8"));
 const korpus = data;
-const WORK = data.rows;
+// Nach der Umstellung von 19 Sprachen ist die Restverteilung FLACH: die 80-%-Regel von frueher
+// sammelt dann 94 Kleinstzeilen ein, von denen keine mehr handlungsfaehig ist. Gezeigt wird
+// deshalb, was ein Pruefer ueberhaupt noch anfassen wuerde — alles ab 1 % der echten Ortsnamen.
+const WORK = data.rows.filter((r) => r.pct >= 1);
 const total = data.overBudgetTotal;
 
 const LANG_NAME = {
@@ -131,7 +134,7 @@ const html = `<!doctype html>
   <div class="kpi"><b>${korpus.pairsOverBudget.toLocaleString("de-DE")}</b><span>Titel ueber dem Budget</span></div>
   <div class="kpi"><b>${korpus.pairsChecked.toLocaleString("de-DE")}</b><span>gepruefte Kombinationen</span></div>
   <div class="kpi"><b>${korpus.keysAffected}</b><span>betroffene (Sprache, Schluessel)</span></div>
-  <div class="kpi"><b>${WORK.length}</b><span>tragen 80 % davon</span></div>
+  <div class="kpi"><b>${WORK.length}</b><span>Vorlagen ab 1 % — der Rest unten</span></div>
 </div>
 
 <div class="box">
@@ -139,28 +142,33 @@ const html = `<!doctype html>
   <p>Der Titel-Clamp kuerzt einen zu langen <code style="display:inline;padding:1px 5px">&lt;title&gt;</code>,
   indem er den beschreibenden Schwanz <b>nach</b> dem Ortsnamen wegnimmt. Bei diesen Vorlagen reicht das nicht:
   der <b>Vorlauf vor dem Ortsnamen</b> ist so lang, dass der Titel auch ohne Schwanz noch ueberlaeuft.
-  Beispiel Niederlaendisch:</p>
+  Beispiel — so sah Niederlaendisch AUS, bevor es umgestellt wurde:</p>
   <code>Betrouwbaarheid van de verwachting voor {city} – ensemblespreiding</code>
   <p>Der Clamp wirft <code style="display:inline;padding:1px 5px">– ensemblespreiding</code> weg. Uebrig bleiben
   40 Einheiten Vorlauf plus Ortsname — fuer <b>59 %</b> der echten Orte immer noch zu lang. Kuerzen kann das nur
-  eine neue Formulierung; Code kann es nicht.</p>
+  eine neue Formulierung; Code kann es nicht. Heute steht dort <code style="display:inline;padding:1px 5px">{city} – betrouwbaarheid weersverwachting, ensemblespreiding</code> und der Anteil ist <b>0 %</b>.</p>
   <p class="good"><b>Was das Budget ist:</b> 49 Einheiten fuer den Seitentitel, weil die Vorlage
   „ — Weathervio" (13) anhaengt; zusammen die 62, die eine SERP-Zeile zeigt. CJK-Zeichen zaehlen doppelt.</p>
 </div>
 
 <div class="box">
-  <h2 style="margin-top:0;border:0;padding:0">Ein Vorschlag, den ich ausdruecklich NICHT eingetragen habe</h2>
-  <p>Die Hausregel fuer Ortsnamen in Vorlagen kennt zwei erlaubte Formen: ein <b>gebeugtes Bezugswort vor</b>
-  dem Namen („в місті {city}", „v kraju {city}", „prie miesto {city}") — so stehen die Zeilen unten — oder
-  <b>Apposition mit dem Namen voran</b> („{city} – …"), die Form, die fuer neue Vorlagen empfohlen ist.
-  Die zweite waere hier die Loesung: sie kuerzt, und sie macht das Bezugswort ueberfluessig, weil der Name
-  in der Apposition im Nominativ steht.</p>
-  <p class="warn"><b>Mechanisch geht das aber nicht.</b> Verschiebt man den Vorlauf hinter den Namen, haengt
-  seine Praeposition in der Luft:
-  „{city} – Betrouwbaarheid van de verwachting <b>voor</b>", „{city} — Índice de actividades al aire libre <b>en</b>",
-  „{city} — Прогноз для планеризму <b>в місті</b>". Wo die lokative Wendung anfaengt, ob der Rest noch natuerlich
-  klingt und wie er nach dem Gedankenstrich gross- oder kleingeschrieben wird, ist jedes Mal ein Urteil ueber
-  eine Sprache. Deshalb steht in der rechten Spalte eine <b>leere Zeile</b> und kein Vorschlag von mir.</p>
+  <h2 style="margin-top:0;border:0;padding:0">Stand: die Kampagne ist durch</h2>
+  <p>19 Sprachen sind auf die <b>Apposition</b> umgestellt — Ort zuerst, dann die Schlagwoerter als Liste
+  („{city} – …"). Das ist die Form, die die Hausregel fuer neue Vorlagen empfiehlt: sie gibt dem Clamp an
+  jeder Listengrenze einen Schnittpunkt UND setzt den Namen in den Nominativ, womit das lokative Bezugswort
+  entfaellt, das ueberhaupt nur existierte, damit der Name ungebeugt eingesetzt werden konnte
+  („v kraju", „в місті", „w mieście", „prie miesto", „asukohas").</p>
+  <p class="good"><b>14.607 → 1.264 zu lange Titel (−91 %).</b> Keine Vorlage liegt noch ueber 2,3 %.</p>
+  <p class="warn"><b>Der Rest ist kein Vorlagenproblem mehr.</b> Die 1.264, die bleiben, gehen auf
+  <b>63 von 2.664 Ortsnamen</b> zurueck; <b>18 davon tragen 80 %</b>. Ihre Medianbreite ist
+  <b>27 Einheiten</b> — der Median aller Ortsnamen ist <b>11</b>, das 95. Perzentil 23. Fast alle sind
+  Straende mit Klammerzusatz: „Fernando de Noronha (Baía do Sancho)" (36), „Prince Edward Island
+  (Cavendish)" (32). Sie zu fassen hiesse, JEDE Vorlage um weitere ~15 Einheiten zu kuerzen und die Titel
+  der uebrigen 98 % auszuweiden. Wer hier weitermachen will, setzt am <b>Klammerzusatz des Ortsnamens</b>
+  an, nicht an der Vorlage.</p>
+  <p>Die Tabellen unten zeigen daher nur noch, was ab <b>1 %</b> der echten Ortsnamen ueberlaeuft — alles,
+  was ein Pruefer ueberhaupt noch anfassen wuerde. Die rechte Spalte bleibt leer: eine bessere Formulierung
+  darf jederzeit eingetragen werden, solange Form (Ort zuerst) und Wirkung (Anteil ueber Budget) halten.</p>
 </div>
 
 <div class="box">
