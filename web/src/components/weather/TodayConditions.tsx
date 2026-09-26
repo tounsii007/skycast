@@ -42,6 +42,13 @@ interface Props {
   moreLabel?: string;
 }
 
+/** Ausgeschriebene Klassen je Kachelzahl - Tailwind erzeugt keine zusammengesetzten Namen. */
+const SM_COLS: Record<number, string> = {
+  1: "sm:grid-cols-1",
+  2: "sm:grid-cols-2",
+  3: "sm:grid-cols-3",
+};
+
 export function TodayConditions({ label, items, moreHref, moreLabel }: Props) {
   if (items.length === 0) return null;
 
@@ -62,8 +69,13 @@ export function TodayConditions({ label, items, moreHref, moreLabel }: Props) {
 
       {/* 2x2 auf dem Telefon, vier Spalten ab `sm` (§27). Bei einer UNGERADEN Zahl fuellt das
           letzte Feld beide Spalten — dieselbe Regel wie in der Glasleiste des Hero, und aus
-          demselben Grund: ein Raster, das in einem Loch endet, sieht nach Fehler aus. */}
-      <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          demselben Grund: ein Raster, das in einem Loch endet, sieht nach Fehler aus.
+          Dieselbe Regel gilt ab `sm` auch nach RECHTS, und dort fehlte sie: die vier Spalten
+          standen fest, egal wie viele Kacheln kamen. Die Uebersicht reicht nur zwei herein
+          (Sonnenauf- und -untergang haben dort ihre eigene Karte), also stand die Karte auf
+          /de mit 842 px Breite da und 440 px davon - 52 % - waren leer (gemessen 26.09.2026).
+          Die Spaltenzahl folgt jetzt der Kachelzahl. */}
+      <dl className={`mt-3 grid grid-cols-2 gap-2.5 ${SM_COLS[items.length] ?? "sm:grid-cols-4"}`}>
         {items.map((it, i) => (
           <div
             key={it.key}
