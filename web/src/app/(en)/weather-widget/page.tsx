@@ -16,12 +16,21 @@ const DESCRIPTION =
   "Add a free weather widget to your website: current conditions and a 5-day forecast for any city, in 30+ languages, °C or °F, light or dark. One iframe line.";
 const CANONICAL = `${SITE_URL}/weather-widget`;
 
+// This page had NO og:image while still declaring `summary_large_image` — the one combination that
+// is worse than either alternative: Twitter/X and LinkedIn are told to expect a wide card and find
+// nothing to put in it, so the share renders as a bare link. It matters more here than on a
+// forecast page, because the page's whole job is off-page SEO (Bing Webmaster counted ONE referring
+// domain on 17.09.2026) and the way a site owner finds it is somebody sharing it.
+// `brand` is the honest kind from the OG registry: this is a builder UI, not a weather view.
+const OG_IMAGE = `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Weathervio")}&title=${encodeURIComponent(TITLE)}&k=brand`;
+const IMAGES = [{ url: OG_IMAGE, width: 1200, height: 630, alt: TITLE }];
+
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: CANONICAL },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: CANONICAL, siteName: "Weathervio", type: "website" },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: CANONICAL, siteName: "Weathervio", type: "website", images: IMAGES },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: IMAGES },
 };
 
 /** Example cities for the picker; any other city page URL can be pasted. */
