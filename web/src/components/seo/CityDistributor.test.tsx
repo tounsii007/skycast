@@ -21,24 +21,36 @@ describe("CityDistributor", () => {
     expect(html).not.toContain("/weather/"); // travel leaves only
   });
 
-  it("carries three regions on travel and all six on hourly", () => {
-    // Die Reiseansicht richtet sich an Leser, die von hier aus verreisen — ihr Index fuehrt
-    // Europa und die beiden Amerikas. Die Stundenansicht bleibt vollstaendig: eine stuendliche
-    // Vorhersage fuer Tokio ist so gefragt wie eine fuer Paris.
+  it("fuehrt nur Regionen und Staedte aus dem Betreiberzuschnitt", () => {
+    // Zwei Kanten zugleich, und beide muessen hier stehen. (1) Die Reiseansicht richtet sich an
+    // Leser, die von hier aus verreisen — ihr Index fuehrt Europa und die beiden Amerikas, die
+    // Stundenansicht alle Regionen. (2) Seit 26.09.2026 laeuft BEIDES durch den
+    // Betreiberzuschnitt (lib/seo/suggest-scope): Westeuropa, GB, USA, Kanada, Japan, keine
+    // chinesischen Ziele. Aus Suedamerika bleibt damit nichts, aus Asien nur Japan.
     //
-    // Beide Haelften stehen hier, weil die eine ohne die andere nichts beweist: ein Test, der
+    // Die positive Haelfte steht dabei, weil die negative allein nichts beweist: ein Test, der
     // nur das Fehlen prueft, ist auch dann gruen, wenn der Baustein gar nichts mehr rendert.
     const reise = renderToStaticMarkup(<CityDistributor lang="en" kind="travel" />);
     expect(reise).toContain("Europe");
-    expect(reise).toContain('href="/best-time-to-visit/sao-paulo"');
-    expect(reise).not.toContain("/best-time-to-visit/tokyo");
+    expect(reise).toContain('href="/best-time-to-visit/london"');
+    expect(reise).toContain('href="/best-time-to-visit/toronto"');
+    expect(reise).not.toContain("/best-time-to-visit/sao-paulo"); // Suedamerika faellt ganz weg
+    expect(reise).not.toContain("/best-time-to-visit/mexico-city");
+    expect(reise).not.toContain("/best-time-to-visit/tokyo"); // Asien fuehrt die Reiseansicht nicht
     expect(reise).not.toContain("/best-time-to-visit/sydney");
-    expect(reise).not.toContain("/best-time-to-visit/cairo");
 
     const stunde = renderToStaticMarkup(<CityDistributor lang="en" kind="hourly" />);
     expect(stunde).toContain('href="/weather/japan/tokyo/hourly"');
-    expect(stunde).toContain('href="/weather/australia/sydney/hourly"');
-    expect(stunde).toContain('href="/weather/egypt/cairo/hourly"');
+    expect(stunde).toContain('href="/weather/japan/osaka/hourly"');
+    for (const leaf of [
+      "/weather/china/shanghai/hourly",
+      "/weather/india/mumbai/hourly",
+      "/weather/australia/sydney/hourly",
+      "/weather/egypt/cairo/hourly",
+      "/weather/mexico/mexico-city/hourly",
+    ]) {
+      expect(stunde, leaf).not.toContain(leaf);
+    }
   });
 
   it("prefixes leaf URLs with /<lang> for a localized route", () => {
