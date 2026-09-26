@@ -46,7 +46,7 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.faqA3": "L'humidité des combustibles détermine si la végétation s'enflamme et propage le feu. Une longue période sèche assèche l'herbe, les broussailles et la litière autour de {city} quel que soit le temps du jour, si bien que le danger continue de croître même par temps calme — c'est pourquoi l'indice reporte la sécheresse (jours sans pluie) tout au long des prévisions."
   },
   "es": {
-    "fire.metaTitle": "Meteorología de incendios en {city} — índice de peligro de incendio y pronóstico",
+    "fire.metaTitle": "{city} — riesgo de incendio, índice de peligro",
     "fire.metaDesc": "Meteorología del peligro de incendio para {city}, {country}: un índice de peligro de incendio de 0–100 a partir del calor, la humedad, el viento y la sequedad, con un pronóstico de 7 días. Orientación de modelo, no un aviso oficial.",
     "fire.h1": "Meteorología de incendios para {city}, {country}",
     "fire.breadcrumb": "Meteorología de incendios",

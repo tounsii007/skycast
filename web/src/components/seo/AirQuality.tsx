@@ -294,7 +294,23 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
           <div className="min-w-0 flex-1 basis-44 hyphens-auto [overflow-wrap:break-word]">
             <div className="text-[11px] font-medium text-ink-dim">{ps(lang, "aqi.usAqi")}</div>
             <div className="text-lg font-semibold text-ink">{band.label}</div>
-            <div className="text-sm text-ink-dim">{advice}</div>
+            {/* HIER STAND `advice` — und damit derselbe Satz ZWEIMAL auf der Seite. Der Hero
+                direkt darueber (ViewHero, unbedingt gerendert) traegt ihn seit v1.35.11 als
+                Ende seines summary: `US AQI 87. Air quality is moderate — …`. Ein paar Pixel
+                weiter unten kam er wortgleich noch einmal, und weil `advice` in JEDER der 34
+                Sprachen mit dem Urteil beginnt (siehe die Messung oben bei `summary`), stand
+                direkt darueber auch noch `band.label` mit demselben Wort:
+
+                  US AQI
+                  Moderate                 <- band.label
+                  Air quality is moderate — unusually sensitive people …   <- advice
+
+                Im Chinesischen ohne Wortabstand las sich das ueber den Zeilenumbruch als ein
+                zusammenhaengender Block. Die Karte braucht den Satz nicht: ihr Befund ist die
+                Bandfarbe, die Zahl im Ring und `band.label`. Die Beratung selbst steht im Hero
+                und ein drittes Mal als FAQ-Antwort (aqi.faqQ2), von wo sie ins FAQPage-JSON-LD
+                geht — dort MUSS sie vollstaendig bleiben.
+                Gegen die Rueckkehr: aqi-advice-once.guard.test.ts. */}
           </div>
           {/* European AQI (CAMS) alongside the US AQI — the dual-standard reading pros expect. */}
           {euLevel != null && euAqi != null && (

@@ -183,7 +183,7 @@ export const WEATHER_RECORDS_LOCALES: Partial<Record<PageLang, Record<string, st
     "records.faq.allTimeA": `Cette page classe les extrêmes en direct dans les villes de {country} en ce moment. Pour les records absolus — les journées les plus chaudes, les plus froides et les plus pluvieuses jamais enregistrées — ouvrez la page climat de n'importe quelle ville ci-dessous\u00a0: chacune présente ses extrêmes historiques issus de décennies de données de réanalyse ERA5.`,
   },
   es: {
-    "records.metaTitle": `Extremos meteorológicos en {country} — ciudades más cálidas y más frías`,
+    "records.metaTitle": `{country} — extremos, ciudades más cálidas y frías`,
     "records.metaDesc": `Extremos meteorológicos en directo en {country}: dónde hace más calor, más frío, más viento y más lluvia ahora mismo, clasificados entre sus principales ciudades.`,
     "records.home": `Inicio`,
     "records.crumb": `Extremos meteorológicos`,

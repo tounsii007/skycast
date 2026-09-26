@@ -280,7 +280,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "surf.faqA3": "La hauteur des vagues, la période, la houle, la mer du vent, la direction et la température de la mer proviennent du modèle marin Open-Meteo, mis à jour au fil de la journée. Il couvre les littoraux et le large\u00a0: les points à l'intérieur des terres n'affichent donc aucune donnée."
   },
   "es": {
-    "mountain.metaTitle": "Meteorología de montaña en {city} — Isocero y cota de nieve",
+    "mountain.metaTitle": "{city} — meteorología de montaña, isocero y nieve",
     "mountain.metaDesc": "Meteorología en altura para {city}, {country}: altura de la isocero, cota de nieve, temperatura y viento en cada banda de altitud, más una previsión de nevadas a 7 días.",
     "mountain.h1": "Meteorología de montaña para {city}, {country}",
     "mountain.breadcrumb": "Meteorología de montaña",
@@ -387,7 +387,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "nowcast.faqQ3": "¿De dónde proceden los datos del nowcast de {city}?",
     "nowcast.faqA3": "Se construye a partir de la serie de precipitación de 15 minutos de Open-Meteo donde está disponible, recurriendo a la previsión horaria en caso contrario, más la probabilidad horaria de lluvia del modelo. Todo se actualiza a lo largo del día.",
     "nowcast.faqA3Fine": "Esta ubicación dispone de la serie de 15 minutos, así que los horarios de arriba avanzan cada cuarto de hora.",
-    "soaring.metaTitle": "Previsión de vuelo a vela en {city} — Térmicas, base de nubes y viento en altura",
+    "soaring.metaTitle": "{city} — vuelo sin motor, térmicas y base de nubes",
     "soaring.metaDesc": "Previsión de vuelo térmico para {city}, {country}: altura de la capa límite convectiva (techo térmico), inestabilidad por CAPE e índice de elevación, la mejor ventana térmica del día, base de los cúmulos y viento en los niveles de vuelo de 10 m / 925 / 850 hPa.",
     "soaring.h1": "Previsión de vuelo a vela y térmicas en {city}",
     "soaring.breadcrumb": "Meteorología de vuelo a vela",
@@ -471,7 +471,7 @@ export const NEW_VIEWS_PS_LOCALES: Record<string, Record<string, string>> = {
     "heatstress.faqQ3": "¿Cómo se calcula el nivel de estrés por calor para {city}?",
     "heatstress.faqA3": "El nivel es una escala cercana al WBGT derivada principalmente de la temperatura de bulbo húmedo (con la sensación térmica como alternativa), así que refleja la humedad que hace peligroso el calor y no solo la temperatura del aire. Va de ninguno a extremo, pasando por moderado, alto y muy alto, y es orientación del modelo de Open-Meteo, actualizada a lo largo del día.",
     "heatstress.faqA3Site": "En el periodo que se muestra aquí alcanza como máximo {level} y se mantiene así durante {hours}.",
-    "farming.metaTitle": "Meteorología agrícola en {city} — Temperatura del suelo, humedad y balance hídrico",
+    "farming.metaTitle": "{city} — meteorología agrícola, suelo y humedad",
     "farming.metaDesc": "Meteorología agrícola para {city}, {country}: temperatura y humedad del suelo por profundidad, ET0 de referencia y un balance hídrico de lluvia menos demanda a 7 días, más una vigilancia de heladas.",
     "farming.h1": "Meteorología agrícola para {city}, {country}",
     "farming.breadcrumb": "Meteorología agrícola",
