@@ -551,7 +551,14 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
                 }`}
               >
                 {t(r.labelKey)}
-                <span className={`tnum rounded-full px-1.5 text-[10px] ${selected ? "bg-brand/25" : "bg-veil"}`}>
+                {/* Die gewaehlte Pille traegt schon `bg-brand/20`; ein zweites `bg-brand/25`
+                    DARAUF ergab zusammengerechnet rgb(147,182,206) unter der Markenfarbe
+                    rgb(10,90,140) — 3,45:1 bei 10 px, und damit der einzige Kontrastverstoss
+                    unter 2.745 gemessenen Paaren der Hauptansichten (WCAG 2.2 SC 1.4.3 verlangt
+                    4,5:1). Auf der gewaehlten Pille grenzt jetzt ein Ring die Zahl ab, statt sie
+                    ein zweites Mal zu uebertuenchen; sie steht damit auf demselben Grund wie die
+                    Beschriftung daneben, die den Wert schon haelt. */}
+                <span className={`tnum rounded-full px-1.5 text-[10px] ${selected ? "ring-1 ring-brand/40" : "bg-veil"}`}>
                   {fmtNum(n, tag)}
                 </span>
               </button>

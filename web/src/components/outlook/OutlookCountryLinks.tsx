@@ -6,6 +6,7 @@ import { tstr } from "@/lib/i18n-server";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { Flag } from "@/components/ui/Flag";
 import { SUGGEST_CC } from "@/lib/seo/suggest-scope";
+import { ExploreMore, ExploreGroup } from "@/components/seo/ExploreMore";
 
 /**
  * Country navigation for the outlook view: a curated set of top countries grouped by continent,
@@ -51,30 +52,28 @@ export function OutlookCountryLinks({ lang = "en", current }: { lang?: string; c
       .map((cc) => ({ cc, name: localizedCountry(cc, lang, countryName(cc)) })),
   })).filter((g) => g.items.length > 0);
 
+  // Dieselbe Karte wie am Fuss der Nebenansichten: EINE Ueberschrift, darunter benannte Zeilen
+  // mit Trennstrichen. Die Erdteile standen hier als 10-px-Versalien-Eyebrow - die Hausregel der
+  // Durchsicht vom 22.09.2026 sagt: keine Versalien-Eyebrows, und ein Zeilentitel ist eine h3,
+  // kein fett gefaerbtes div (die Gliederung der Seite fuehrte ihn vorher gar nicht).
   return (
-    <section aria-labelledby="outlook-countries" className="mt-6 rounded-3xl glass p-5">
-      <h2 id="outlook-countries" className="mb-4 text-sm font-semibold text-ink">{tstr(lang, "nav.countries")}</h2>
-
-      <div className="space-y-4">
+    <div className="mt-6">
+      <ExploreMore heading={tstr(lang, "nav.countries")}>
         {groups.map((g) => (
-          <div key={g.label}>
-            <div className="mb-2 text-[10px] font-semibold uppercase tracking-[0.05em] text-ink-dim">{g.label}</div>
-            <div className="flex flex-wrap gap-2 suggest-row">
-              {g.items.map(({ cc, name }) => (
-                <Link
-                  key={cc}
-                  href={href(cc)}
-                  className="inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3.5 ps-2 text-sm text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
-                >
-                  <Flag code={cc} className="size-5 shrink-0 overflow-hidden rounded-full" />
-                  {name}
-                </Link>
-              ))}
-            </div>
-          </div>
+          <ExploreGroup key={g.label} label={g.label}>
+            {g.items.map(({ cc, name }) => (
+              <Link
+                key={cc}
+                href={href(cc)}
+                className="inset-surface flex items-center gap-2 rounded-full py-1.5 pe-3.5 ps-2 text-sm text-ink-soft transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:text-ink hover:ring-1 hover:ring-brand/30"
+              >
+                <Flag code={cc} className="size-5 shrink-0 overflow-hidden rounded-full" />
+                {name}
+              </Link>
+            ))}
+          </ExploreGroup>
         ))}
-      </div>
-
-    </section>
+      </ExploreMore>
+    </div>
   );
 }
