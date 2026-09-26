@@ -4,6 +4,7 @@ import { SEO_LANGS, isSeoLang, localizedHreflang, OG_LOCALE, BCP47, RTL_LANGS, t
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { collectionPageLd, itemListLd, trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { tstr } from "@/lib/i18n-server";
+import { absoluteTitle, fullWidthTitle } from "@/lib/seo/title-clamp";
 import { EventsHubView } from "@/components/seo/EventsHubView";
 import { buildEventCards } from "@/lib/seo/event-cards";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
@@ -51,15 +52,18 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       alt: cardTitle,
     },
   ];
+  // eventHubStrings is one of the accessors that never reached maybeClampTitle. Measured over all
+  // 34 languages it is nearly clean — one title, ja at 56 units, which " — Weathervio" would push
+  // to 69. Same trade as the English hub: the brand gives way, not the event names.
   return {
-    title: t.metaTitle,
+    title: { absolute: absoluteTitle(t.metaTitle) },
     description: t.metaDesc,
     alternates: {
       canonical: url,
       languages: localizedHreflang("/event-weather", SITE_URL, () => true),
     },
     openGraph: {
-      title: t.metaTitle,
+      title: fullWidthTitle(t.metaTitle),
       description: t.metaDesc,
       url,
       siteName: SITE_NAME,
@@ -67,7 +71,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       locale: OG_LOCALE[l],
       images,
     },
-    twitter: { card: "summary_large_image", title: t.metaTitle, description: t.metaDesc, images },
+    twitter: { card: "summary_large_image", title: fullWidthTitle(t.metaTitle), description: t.metaDesc, images },
   };
 }
 
