@@ -19,6 +19,27 @@ export function ServiceWorker() {
     if (process.env.NODE_ENV !== "production") return;
     if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
 
+    // KEIN Worker fuer automatisierte Browser (26.09.2026). Ein Bot, der die Seite wirklich
+    // rendert, registriert den Worker mit, und dessen `install` precacht `/`, `/pwa-icon.svg`
+    // und `/icon-maskable.svg` (sw.js:51) — drei Anfragen je Seitenaufruf, die niemandem
+    // nuetzen: jeder Bot-Besuch startet mit leerem Profil, also wird der Cache nie gelesen.
+    // Gemessen am 25.09.2026 im Zugriffslog: 21.092 Abrufe von /sw.js, 21.923 von
+    // /pwa-icon.svg und 21.722 von /icon-maskable.svg an EINEM Tag, davon 96 % von Agenten,
+    // die sich selbst als HeadlessChrome ausweisen — zusammen ~47.000 Anfragen (3,3 % des
+    // Tagesverkehrs) und ~128 MB, komplett ohne Gegenwert.
+    //
+    // Beide Merkmale zusammen, weil keines allein reicht: `navigator.webdriver` ist true unter
+    // WebDriver/CDP-Steuerung (Puppeteer, Playwright, Selenium), aber nicht bei einem bloss mit
+    // `--headless` gestarteten Chrome; der UA-Marker deckt genau diesen Fall ab.
+    //
+    // Das ist KEINE Crawler-Sperre: die Seite antwortet unveraendert und bleibt voll
+    // indexierbar — es entfaellt nur eine Offline-Vorsorge, die ein Bot ohnehin nie nutzt.
+    // Wichtig, weil Bings Renderer ebenfalls headless laeuft und Bing die Klicks bringt.
+    const automated =
+      (navigator as Navigator & { webdriver?: boolean }).webdriver === true ||
+      /\bHeadless/i.test(navigator.userAgent);
+    if (automated) return;
+
     // MIT DER APP-VERSION IN DER URL (19.09.2026). Zwei Wirkungen, beide noetig:
     //
     //   1. Der Worker liest sie und benennt seine Caches danach, also raeumt sein `activate`
