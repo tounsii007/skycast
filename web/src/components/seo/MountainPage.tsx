@@ -6,6 +6,7 @@
 // photography, stargazing) each with a best window, a hazard index, an altitude profile, a
 // multi-day outlook and sun/moon astronomy. All copy localised via ps("…","summit.*").
 import { ViewTitle } from "@/components/shell/ViewTitle";
+import { dtf } from "@/lib/intl-cache";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
@@ -59,7 +60,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `summit.${k}`, vars);
   const n = (v: number | null | undefined, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
   const m = (v: number | null | undefined) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} m`);
-  const wd = (date: string) => new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
+  const wd = (date: string) => dtf(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
   const country = localizedCountry(mt.countryCode, lang, countryName(mt.countryCode));
   const displayName = localizedMountainName(mt.slug, mt.name, lang);
   const displayBlurb = mountainDescOverride(mt.slug, lang, displayName) ?? localizedMountainBlurb(mt.slug, mt.blurb, lang);
@@ -470,7 +471,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
               xPct: ((i + 0.5) / data.days.length) * 100,
               accent: ACCENTS.info,
               content: {
-                label: new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
+                label: dtf(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
                 value: `${d.tMaxC == null ? "—" : `${n(d.tMaxC, 0)}°`} / ${d.tMinC == null ? "—" : `${n(d.tMinC, 0)}°`}`,
                 sub: d.snowfallCm != null && d.snowfallCm > 0 ? `${p("snowfall")}: ${n(d.snowfallCm, 1)} cm` : d.precipSumMm != null && d.precipSumMm > 0 ? `${n(d.precipSumMm, 1)} mm` : undefined,
                 accent: ACCENTS.info,

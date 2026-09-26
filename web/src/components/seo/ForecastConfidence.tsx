@@ -4,6 +4,7 @@
 // temperature uncertainty cone (median high with the p10–p90 band), rain probability from member
 // agreement, and a per-day confidence table. All copy localized.
 import { ViewTitle } from "@/components/shell/ViewTitle";
+import { dtf } from "@/lib/intl-cache";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -52,7 +53,7 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
   const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
   const deg = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })}°`);
   const pctOf = (v: number | null) => (v == null ? "—" : `${Math.round(v * 100)}%`);
-  const wd = (date: string) => new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
+  const wd = (date: string) => dtf(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
 
   const data = await getEnsembleCached(city.lat, city.lon);
   // ONE canonical path per render, built from the RESOLVED place: the breadcrumb leaf, the WebPage

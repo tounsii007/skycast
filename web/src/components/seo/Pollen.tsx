@@ -2,6 +2,7 @@
 // /<lang>/pollen/<…>. Server component, ISR. All strings via the ps() secondary-page
 // table; pollen-type + risk-band names localize per language.
 import { IconTile } from "@/components/ui/IconTile";
+import { dtf } from "@/lib/intl-cache";
 import Link from "next/link";
 import { ArrowDown, ArrowUp, Flower2, Footprints, Leaf, Shirt, Sprout, Sun, TreeDeciduous, TreePine, Trees, Wheat, Wind, type LucideIcon } from "lucide-react";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
@@ -161,7 +162,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
       ? `${h.t.slice(11, 16)} · ${fmtNum(round(h.total), bcp)}/m³ · ${ps(lang, `pollen.type.${h.topKey}`)}`
       : `${h.t.slice(11, 16)} · ${fmtNum(round(h.total), bcp)}/m³`,
   }));
-  const weekday = (date: string) => new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
+  const weekday = (date: string) => dtf(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
   const hm = (iso: string) => iso.slice(11, 16); // "…T14:00" → "14:00"
 
   // Decision-support insights derived from the hourly forecast: the peak window (+ allergen) and

@@ -220,7 +220,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   // Latitude-derived "best beach months" line — localized month names come from Intl (no manual
   // per-language month translation); the surrounding template is the localized season/seasonYear key.
   const sw = seasonWindow(r.lat);
-  const monthName = (m: number) => new Intl.DateTimeFormat(lang, { month: "long" }).format(new Date(Date.UTC(2021, (m - 1 + 12) % 12, 1)));
+  const monthName = (m: number) => dtf(lang, { month: "long" }).format(new Date(Date.UTC(2021, (m - 1 + 12) % 12, 1)));
   const seasonText = sw.year ? t("seasonYear", { name }) : t("season", { name, from: monthName(sw.from), to: monthName(sw.to) });
   // FAQ — the beach-day question leads, because it is the one a visitor actually types, and it
   // now has its own answer instead of repeating the page summary. The wave question only appears

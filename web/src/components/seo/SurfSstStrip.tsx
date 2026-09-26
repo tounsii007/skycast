@@ -2,12 +2,13 @@
 // and colour on a cold→warm ramp, with the monthly value above and the localized month initial
 // below. Pure presentational server component.
 import { fmtNum } from "@/lib/units";
+import { dtf } from "@/lib/intl-cache";
 
 export function SurfSstStrip({ monthly, minM, maxM, bcp, ariaLabel }: { monthly: number[]; minM: number; maxM: number; bcp: string; ariaLabel: string }) {
   const lo = minM - 1;
   const hi = maxM + 1;
   const span = hi - lo || 1;
-  const narrow = (m: number) => new Intl.DateTimeFormat(bcp, { month: "narrow" }).format(new Date(2020, m, 1));
+  const narrow = (m: number) => dtf(bcp, { month: "narrow" }).format(new Date(2020, m, 1));
   return (
     <div role="img" aria-label={ariaLabel}>
       <div className="flex items-end gap-1" style={{ height: 72 }}>

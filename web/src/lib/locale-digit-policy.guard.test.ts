@@ -24,6 +24,12 @@ import { describe, it, expect } from "vitest";
  */
 const SRC = join(dirname(fileURLToPath(import.meta.url)), "..");
 const VERBOTEN = /\.toLocale(?:Date|Time)?String\(\s*(?!["'`)])/;
+/** Der zweite Umgehungsweg: der Konstruktor direkt, mit einem variablen Tag. `dtf` tut dasselbe,
+ *  nur durch stableCalendarTag und clockOptions — und zwischengespeichert. Ein fester Tag und
+ *  ein bereits normalisierter (withDigits/stableCalendarTag) bleiben erlaubt. */
+const VERBOTEN_CTOR = /new Intl\.DateTimeFormat\(\s*(?!["'`)]|withDigits\(|stableCalendarTag\()/;
+/** Die beiden Helfer selbst duerfen den Konstruktor rufen — sie SIND die Normalisierung. */
+const HELFER = ["intl-cache.ts", "month-name.ts", "units.ts"];
 
 function dateien(dir: string, out: string[] = []): string[] {
   for (const name of readdirSync(dir)) {
@@ -44,15 +50,24 @@ describe("Ziffernschrift und Kalender", () => {
     expect(alle.length).toBeGreaterThan(300);
   });
 
-  it("ruft toLocale*String nie mit einem variablen Tag — dafuer gibt es dtf/fmtNum/monthName", () => {
+  const scan = (muster: RegExp, ausser: string[] = []) => {
     const treffer: string[] = [];
     for (const p of alle) {
+      if (ausser.some((h) => p.endsWith(h))) continue;
       readFileSync(p, "utf8").split("\n").forEach((line, i) => {
         const t = line.trim();
         if (t.startsWith("//") || t.startsWith("*")) return;
-        if (VERBOTEN.test(line)) treffer.push(`${relative(SRC, p).replace(/\\/g, "/")}:${i + 1}  ${t.slice(0, 100)}`);
+        if (muster.test(line)) treffer.push(`${relative(SRC, p).replace(/\\/g, "/")}:${i + 1}  ${t.slice(0, 100)}`);
       });
     }
-    expect(treffer).toEqual([]);
+    return treffer;
+  };
+
+  it("ruft toLocale*String nie mit einem variablen Tag — dafuer gibt es dtf/fmtNum/monthName", () => {
+    expect(scan(VERBOTEN)).toEqual([]);
+  });
+
+  it("baut Intl.DateTimeFormat nie selbst mit einem variablen Tag — dafuer gibt es dtf", () => {
+    expect(scan(VERBOTEN_CTOR, HELFER)).toEqual([]);
   });
 });

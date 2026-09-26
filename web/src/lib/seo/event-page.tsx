@@ -13,6 +13,7 @@
 //     downloads 33 languages of copy,
 //   • a reciprocal hreflang cluster across all 34 URLs.
 import type { Metadata } from "next";
+import { dtf } from "@/lib/intl-cache";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound, permanentRedirect } from "next/navigation";
 import { EVENTS, type SkyEvent } from "@/lib/seo/events";
@@ -63,15 +64,15 @@ export function eventPath(slug: string, lang: PageLang): string {
 }
 
 const monthName = (m: number, lang: PageLang) =>
-  new Intl.DateTimeFormat(BCP47[lang], { month: "long", timeZone: "UTC" }).format(Date.UTC(2001, m - 1, 1));
+  dtf(BCP47[lang], { month: "long", timeZone: "UTC" }).format(Date.UTC(2001, m - 1, 1));
 
 /** Date-range label in the route's language, matching what the page body renders. A single-day
  *  edition collapses to one date. */
 function editionLabel(ed: Edition, lang: PageLang): string {
   const tag = BCP47[lang];
   const dm = { day: "numeric", month: "long", timeZone: "UTC" } as const;
-  const s = new Intl.DateTimeFormat(tag, dm).format(new Date(`${ed.start}T00:00:00Z`));
-  const e = new Intl.DateTimeFormat(tag, { ...dm, year: "numeric" }).format(new Date(`${ed.end}T00:00:00Z`));
+  const s = dtf(tag, dm).format(new Date(`${ed.start}T00:00:00Z`));
+  const e = dtf(tag, { ...dm, year: "numeric" }).format(new Date(`${ed.end}T00:00:00Z`));
   return ed.start === ed.end ? e : wideRange(s, e, lang);
 }
 
@@ -131,7 +132,7 @@ export async function eventMetadata(slug: string, lang: PageLang): Promise<Metad
     const title = interp(m.oktTitleTpl, { year: String(ed.year), dates }, lang);
     const description = fitMetaDesc(interp(m.oktDescTpl, { year: String(ed.year), dates }, lang));
     const ogLang = ogLangFor(lang);
-    const fmtShort = (iso: string) => new Intl.DateTimeFormat(BCP47[ogLang], { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+    const fmtShort = (iso: string) => dtf(BCP47[ogLang], { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
     const ogDates = ogLang === lang ? dates : editionLabel({ start: ed.start, end: ed.end, year: ed.year, exact: true } as Edition, "en");
     const venue = `Theresienwiese · ${localizedCity("Munich", ogLang)}, ${localizedCountry("DE", ogLang, "Germany")}`;
     const ogParams = new URLSearchParams({ y: String(ed.year), d: wideRange(fmtShort(ed.start), ogDates, ogLang), v: venue });
@@ -436,8 +437,8 @@ async function OktoberfestPage({ lang }: { lang: PageLang }) {
   const avgMax = meanOf(pick((d) => d.tempMax));
   const avgMin = meanOf(pick((d) => d.tempMin));
   const wetDays = Math.round(pick((d) => d.rainProb).reduce((s, x) => s + x, 0) / 100);
-  const fmtDay = (iso: string) => new Intl.DateTimeFormat(tag, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
-  const fmtDayY = (iso: string) => new Intl.DateTimeFormat(tag, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const fmtDay = (iso: string) => dtf(tag, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const fmtDayY = (iso: string) => dtf(tag, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
 
   const P = {
     year: String(ed.year), city: lCity, country: lCountry,
@@ -456,8 +457,8 @@ async function OktoberfestPage({ lang }: { lang: PageLang }) {
   const description = interp(m.oktDescTpl, { year: String(ed.year), dates }, lang);
   const ogLang = ogLangFor(lang);
   const ogTag = BCP47[ogLang];
-  const ogDay = (iso: string) => new Intl.DateTimeFormat(ogTag, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
-  const ogDayY = (iso: string) => new Intl.DateTimeFormat(ogTag, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const ogDay = (iso: string) => dtf(ogTag, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const ogDayY = (iso: string) => dtf(ogTag, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
   const ogImage = `${SITE_URL}/og/oktoberfest?${new URLSearchParams({ y: String(ed.year), d: wideRange(ogDay(ed.start), ogDayY(ed.end), ogLang), v: `${venueName} · ${localizedCity(city, ogLang)}, ${localizedCountry(countryCode, ogLang, country)}` }).toString()}`;
   // Same connected @graph as the generic event pages, but with Oktoberfest's real specifics
   // kept: the Place is the fixed VENUE (Theresienwiese, full street address), the Festival

@@ -6,6 +6,7 @@
 // read and a 5-day wave outlook. Marine labels come from the shared surf.* keys; the break-identity
 // chrome from surfspot.*. English is canonical; untranslated languages fall back through ps().
 import Link from "next/link";
+import { dtf } from "@/lib/intl-cache";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { nearestNamedPlace } from "@/lib/db/seo";
@@ -161,7 +162,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   const shMeta = sh ? SHORE_META[sh.shore] : null;
   const kmh = (v: number | null | undefined) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} ${speedUnit("metric", lang)}`);
   const kmh1 = (v: number | null | undefined) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 1 })} ${speedUnit("metric", lang)}`);
-  const hm = (t: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(t));
+  const hm = (t: string) => dtf(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(t));
   const degC = (v: number) => `${fmtNum(v, bcp, { maximumFractionDigits: 1 })} °C`;
 
   // Curated best season (peak months). Contiguous runs get a compact "Apr – Oct" label.
@@ -169,7 +170,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   const curColor = curStrength ? CURRENT_COLOR[curStrength] : null;
   const season = peakSeason(slug);
   const arc = season ? seasonArc(season) : null;
-  const monShort = (m: number) => new Intl.DateTimeFormat(bcp, { month: "short" }).format(new Date(2020, m - 1, 1));
+  const monShort = (m: number) => dtf(bcp, { month: "short" }).format(new Date(2020, m - 1, 1));
   const seasonLabel = arc ? wideRange(monShort(arc.start), monShort(arc.end), lang) : null;
 
   // Evergreen, per-break context: the swell-generating belt — see city-vertical-context.ts.
@@ -208,7 +209,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   // in fuenf Stufen, wie die Schwester-Ansicht es fuer ihre Stundenreihe tut.
   const days = data.days.filter((d) => d.waveMaxM != null);
   const maxWave = Math.max(0.5, ...days.map((d) => d.waveMaxM ?? 0));
-  const wd = (date: string) => new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
+  const wd = (date: string) => dtf(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
   const dayTier = (d: { waveMaxM: number | null; wavePeriodMaxS: number | null }) => surfQuality(d.waveMaxM, d.wavePeriodMaxS)?.tier ?? "flat";
   const dayColor = (d: { waveMaxM: number | null; wavePeriodMaxS: number | null }) => TIER_COLOR[dayTier(d)];
   const outlookCols: ScrubCol[] = days.map((d, i) => ({

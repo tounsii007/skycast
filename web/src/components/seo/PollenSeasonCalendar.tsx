@@ -10,6 +10,7 @@
 // Layout (zwoelf Spalten, die Spanne eingefaerbt) und traegt dieselbe Farbe, die eine aktive
 // Art auf der Ortsseite traegt.
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { dtf } from "@/lib/intl-cache";
 import { pollenHubCopy, POLLEN_SEASON } from "@/lib/seo/pollen-hub-copy";
 import { RANK_COLOR } from "@/lib/seo/pollen-rank";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
@@ -17,7 +18,7 @@ import { wideRange } from "@/lib/i18n-punctuation";
 
 export function PollenSeasonCalendar({ lang }: { lang: PageLang }) {
   const bcp = BCP47[lang];
-  const short = new Intl.DateTimeFormat(bcp, { month: "short" });
+  const short = dtf(bcp, { month: "short" });
   const monthName = (m: number) => short.format(new Date(Date.UTC(2026, m - 1, 15)));
   const rtl = isRtlLang(lang);
   const color = RANK_COLOR[2];

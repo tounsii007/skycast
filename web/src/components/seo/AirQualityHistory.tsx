@@ -4,6 +4,7 @@
 // year-by-year series + PM2.5 trend curve, the diurnal cycle, a daily air-quality calendar and a
 // nearby-city comparison. Copy localises via aht(); the AQI band colours reuse the shared ramps.
 import { ViewTitle } from "@/components/shell/ViewTitle";
+import { dtf } from "@/lib/intl-cache";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -82,8 +83,8 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
   // the 300k micro-niche gate below.
   const secondaryIndexable = citySecondaryIndexableLang(city, lang);
   const dir = isRtlLang(lang) ? "rtl" : "ltr";
-  const monthShort = (m: number) => new Intl.DateTimeFormat(bcp, { month: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2021, m - 1, 1)));
-  const monthLong = (m: number) => new Intl.DateTimeFormat(bcp, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2021, m - 1, 1)));
+  const monthShort = (m: number) => dtf(bcp, { month: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2021, m - 1, 1)));
+  const monthLong = (m: number) => dtf(bcp, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2021, m - 1, 1)));
   const hourLabel = (hh: number) => `${String(hh).padStart(2, "0")}:00`;
 
   const h = await getAirHistoryCached(city.lat, city.lon);
@@ -524,8 +525,8 @@ function AirCalendar({ days, lang }: { days: AirHistory["calendar"]; lang: PageL
   const CELL = 10, GAP = 3, STEP = CELL + GAP;
   const firstDow = (new Date(`${days[0].date}T00:00:00Z`).getUTCDay() + 6) % 7; // Mon = 0
   const numCols = Math.ceil((firstDow + days.length) / 7);
-  const monthShort = (m: number) => new Intl.DateTimeFormat(bcp, { month: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2021, m, 1)));
-  const fmtDate = (d: string) => new Intl.DateTimeFormat(bcp, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`));
+  const monthShort = (m: number) => dtf(bcp, { month: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2021, m, 1)));
+  const fmtDate = (d: string) => dtf(bcp, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`));
   // Month labels: place one where each new month first appears (at its column).
   const labels: Array<{ col: number; text: string }> = [];
   let prevMonth = -1;

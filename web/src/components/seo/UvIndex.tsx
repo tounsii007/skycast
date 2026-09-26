@@ -3,6 +3,7 @@
 // today's hourly UV curve, the daily maximum for the week, and the WHO UV bands + sun-protection
 // window. Uses the shared modern theme (UV violet→orange hero + colour-graded UV gauge).
 import { ViewTitle } from "@/components/shell/ViewTitle";
+import { dtf } from "@/lib/intl-cache";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
@@ -75,7 +76,7 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
   const prefix = lang === "en" ? "" : `/${lang}`;
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `uv.${k}`, vars);
   const n = (v: number | null, digits = 1) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
-  const wd = (date: string) => new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
+  const wd = (date: string) => dtf(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
 
   const data = await getUvCached(city.lat, city.lon);
   // ONE canonical path per render, built from the RESOLVED place: the breadcrumb leaf, the WebPage

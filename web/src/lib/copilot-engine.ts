@@ -1,4 +1,5 @@
 import type { AirQuality, Forecast, GeoPlace, HourPoint, UnitSystem } from "./types";
+import { dtf } from "@/lib/intl-cache";
 import { weatherInfo } from "./weather-codes";
 import { compass, fmtNum, fmtSpeed, fmtTemp, fmtZoned, toTemp } from "./units";
 import { CopilotL10n } from "./copilot-i18n";
@@ -404,12 +405,12 @@ function hourLabel(iso: string, lang: string, tz?: string): string {
   const tag = latnDigits(lang);
   try {
     if (/(Z|[+-]\d\d:?\d\d)$/.test(iso)) {
-      return new Intl.DateTimeFormat(tag, { hour: "numeric", timeZone: tz }).format(new Date(iso));
+      return dtf(tag, { hour: "numeric", timeZone: tz }).format(new Date(iso));
     }
     const m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(iso);
     if (!m) return "";
     const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] ?? "0"), +(m[5] ?? "0")));
-    return new Intl.DateTimeFormat(tag, { hour: "numeric", timeZone: "UTC" }).format(d);
+    return dtf(tag, { hour: "numeric", timeZone: "UTC" }).format(d);
   } catch {
     return "";
   }

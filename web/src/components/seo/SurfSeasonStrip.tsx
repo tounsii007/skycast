@@ -2,10 +2,11 @@
 // as filled bars, so the swell window reads at a glance. Month initials are localized via Intl.
 // Pure presentational server component.
 import { tint } from "@/lib/colors";
+import { dtf } from "@/lib/intl-cache";
 
 export function SurfSeasonStrip({ months, bcp, color, ariaLabel }: { months: number[]; bcp: string; color: string; ariaLabel: string }) {
   const set = new Set(months);
-  const narrow = (m: number) => new Intl.DateTimeFormat(bcp, { month: "narrow" }).format(new Date(2020, m - 1, 1));
+  const narrow = (m: number) => dtf(bcp, { month: "narrow" }).format(new Date(2020, m - 1, 1));
   const cells = Array.from({ length: 12 }, (_, i) => i + 1);
   return (
     <div role="img" aria-label={ariaLabel}>

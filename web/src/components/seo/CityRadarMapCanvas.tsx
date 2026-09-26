@@ -9,6 +9,7 @@
 // are capped at the provider's maxZoom (1-km composites) and its radar box, so deeper zooms overzoom
 // and MapLibre never asks for a tile outside the composite.
 import "maplibre-gl/dist/maplibre-gl.css";
+import { dtf } from "@/lib/intl-cache";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Map as MLMap, RasterTileSource, StyleSpecification } from "maplibre-gl";
 import { Pause, Play } from "lucide-react";
@@ -215,7 +216,7 @@ export default function CityRadarMapCanvas({ provider, lat, lon, cityName, bcp, 
     return () => clearTimeout(id);
   }, [playing, frames]);
 
-  const clock = useMemo(() => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }), [bcp]);
+  const clock = useMemo(() => dtf(bcp, { hour: "2-digit", minute: "2-digit" }), [bcp]);
   const current = frames?.[frame];
   const stamp = current ? labels.updated.replace("{time}", clock.format(new Date(current.time))) : "";
 

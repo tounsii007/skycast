@@ -4,6 +4,7 @@
 // standard altitude bands (each band's real height from geopotential_height) — the numbers that
 // change sharply with elevation and matter for hikers, alpinists and skiers. All copy localized.
 import { ViewTitle } from "@/components/shell/ViewTitle";
+import { dtf } from "@/lib/intl-cache";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -175,7 +176,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
   const freezeColor = aboveBase == null ? ACCENTS.info : aboveBase <= 0 ? FROST : aboveBase < 800 ? ACCENTS.mod : ACCENTS.info;
 
   const fzWin = data.hours.slice(data.nowIndex, data.nowIndex + 24).filter((h) => h.freezingLevelM != null);
-  const hm = (iso: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+  const hm = (iso: string) => dtf(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
   // Die Achse laeuft NICHT ab 0: eine Null um 4000 m staucht den Tagesgang zu einer geraden
   // Wand — 3590 bis 4030 m sind dann vier Prozent Unterschied. Der Boden liegt stattdessen
   // knapp unter dem tieferen von beidem: Tagestief und eigener Hoehe. Damit bleibt die
@@ -388,7 +389,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
               xPct: ((i + 0.5) / data.days.length) * 100,
               accent: ACCENTS.info,
               content: {
-                label: new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
+                label: dtf(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
                 value: `${n(d.tMaxC, 0)}° / ${n(d.tMinC, 0)}°`,
                 sub: [d.snowfallCm != null && d.snowfallCm > 0 ? `${p("snowfall")}: ${n(d.snowfallCm, 1)} cm` : null, d.gustMaxKmh != null ? `${p("gusts")}: ${n(d.gustMaxKmh)} ${speedUnit("metric", lang)}` : null].filter(Boolean).join(" · ") || undefined,
                 accent: ACCENTS.info,

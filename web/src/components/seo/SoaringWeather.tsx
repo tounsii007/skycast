@@ -4,6 +4,7 @@
 // "thermal top" a thermal can climb to), instability (CAPE, lifted index), the day's best thermal
 // window, and wind at the 10 m / 925 hPa / 850 hPa flight levels. All copy localized.
 import { ViewTitle } from "@/components/shell/ViewTitle";
+import { dtf } from "@/lib/intl-cache";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -56,7 +57,7 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
   const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
   const m = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} m`);
   const hhmm = (iso: string | null) =>
-    iso ? new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso.length <= 16 ? `${iso}:00` : iso)) : "—";
+    iso ? dtf(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso.length <= 16 ? `${iso}:00` : iso)) : "—";
   const strengthLabel = (s: string | null) => (s ? p(`strength.${s}`) : "—");
 
   const data = await getSoaringCached(city.lat, city.lon);
