@@ -34,7 +34,7 @@ export function ViewBreadcrumb({ titleKey, className = "", lang: propLang }: { t
           </Link>
         </li>
         <li className="flex items-center">
-          <span className="mx-1.5 text-ink-dim/70" aria-hidden="true">/</span>
+          <span className="mx-1.5" aria-hidden="true">/</span>
           <span aria-current="page">{tr(titleKey)}</span>
         </li>
       </ol>
