@@ -16,6 +16,7 @@ import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { getAirBriefs, type AirHour, type AirBrief } from "@/lib/forecast-server";
 import { getAirExtCached } from "@/lib/seo/air-cached";
 import { hasAirQualityData } from "@/lib/seo/data-quality";
+import { stopFor } from "@/lib/seo/sentence-join";
 import { AirCityList, type AirCityItem } from "@/components/seo/AirCityList";
 import { WorldAirStrip } from "@/components/seo/WorldAirStrip";
 import { ExploreMore, ExploreGroup } from "@/components/seo/ExploreMore";
@@ -162,7 +163,23 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
   const scaleIndex = Math.min(SCALE_BANDS.length - 1, bandIndex(air.aqi));
 
   const advice = ps(lang, `aqi.advice.${bandIndex(air.aqi)}`);
-  const summary = `${band.label} — ${ps(lang, "aqi.usAqi")} ${fmtNum(round(air.aqi), bcp)}. ${advice}`;
+  // Der Satz trug das Bandwort ZWEIMAL, in allen 34 Sprachen: einmal als `band.label`, und dann
+  // noch einmal am Anfang von `advice`. Live belegt —
+  //   en "Unhealthy — US AQI 168. Unhealthy — everyone should limit…"
+  //   zh "不健康 — US AQI 103. 对敏感人群不健康——…"
+  // Gemessen ueber alle 34 Sprachen x 6 Baender: in JEDER Kombination beginnt `advice` mit dem
+  // Urteil — entweder mit dem Bandwort selbst (77 von 204 woertlich) oder mit einem Satz, der es
+  // ausspricht ("Air quality is good —", 「大気質は良好です。」). `band.label` ist hier also
+  // restlos redundant, und es faellt weg statt der Beratung: die steht auch in der FAQ-Antwort
+  // (aqi.faqQ2, unten) und geht von dort ins FAQPage-JSON-LD, wo Google ein Q/A-Paar ALLEIN
+  // ausspielen kann. Dort ist das Bandwort das einzige Urteil der Antwort und muss bleiben.
+  //
+  // Und der Satzbau selbst war lateinisch verdrahtet — " — " und ". " fuer jede Sprache. Im
+  // Chinesischen und Japanischen sind beide falsch; die Hub-Vorlage (air-hub-copy.ts) schreibt
+  // an derselben Stelle "——". Kein Waechter sah das: typography.guard laeuft ueber die
+  // Sprachtabellen in src/lib/seo, und ein Satz, den eine Komponente im Template-Literal
+  // zusammenbaut, hat dort keinen Eintrag. Deshalb sentence-join.ts.
+  const summary = `${ps(lang, "aqi.usAqi")} ${fmtNum(round(air.aqi), bcp)}${stopFor(lang)}${advice}`;
 
   const pollutants: Array<{ label: string; value: number; p: Pollutant }> = [
     { label: "PM2.5", value: air.pm25, p: "pm25" },

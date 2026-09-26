@@ -17,6 +17,8 @@ import { ACCENTS, ACCENT, BRAND, tint } from "@/lib/colors";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { AdInArticle } from "@/components/ads";
 import { SITE_URL } from "@/lib/site";
+import { absoluteTitle, fullWidthTitle } from "@/lib/seo/title-clamp";
+import { clampMeta } from "@/lib/seo/meta-description";
 import { trailLd, itemListLd, webPageLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { localizedHreflang, OG_LOCALE, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
@@ -60,15 +62,36 @@ export async function activityMetadata(a: Activity, lang: ActivityLang = "en"): 
   const name = activityName(lang, a);
   // English embeds the lowercased name in running text; ar/fa have no case.
   const act = lang === "en" ? name.toLowerCase() : name;
-  const title = S.title(name);
-  const description = S.description(act);
+  // These five hubs were the last SEO vertical whose <title> reached the SERP unmeasured: the
+  // accessor built it straight from the template and called no clamp at all — the class from
+  // clamp-bypassed-by-accessor, found again here. Measured over the shipped tables (34 languages
+  // × 5 activities = 170 titles): 154 exceeded the 49-unit body budget, the widest ca/running at
+  // 77. The live audit of 25.09. saw only the five English ones plus /event-weather, because it
+  // sampled the un-prefixed routes; every localized /<lang>/best-weather-for-* was over too.
+  //
+  // WHY absoluteTitle AND NOT clampTitle. The plain body clamp budgets 49 because the template
+  // appends " — Weathervio", and it pays for that brand by dropping the descriptive tail. Here the
+  // tail IS the keyword ("Live City Ranking", "Live-Städteranking") and the head is the phrase
+  // every one of the five pages shares, so that trade is backwards — measured, the body clamp
+  // leaves only 16 of 170 titles with their tail and guts the other 154 to the head alone
+  // ("Best Weather for Hiking Right Now", 33 units of 49 used). absoluteTitle budgets the page's
+  // own text at the full SERP width and appends the brand only when it still fits: 94 of 170 keep
+  // the complete tail, the rest get a partial tail or head + brand, and none exceeds 62. Same
+  // decision, for the same reason, as the /weather-news rankings.
+  const rawTitle = S.title(name);
+  const title = absoluteTitle(rawTitle);
+  // Nobody appends a brand to the social fields, so they are not taxed 13 units for one.
+  const socialTitle = fullWidthTitle(rawTitle);
+  // The descriptions ran long the same way — 69 of 170 over the 160 characters Google renders,
+  // the widest ca/running at 173. clampMeta cuts on a word boundary, which every one of them has.
+  const description = clampMeta(S.description(act));
   const translated = lang !== "en" && hasActivityLocale(lang);
   const enPath = `/${SLUG[a]}`;
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
   // Branded social card via the shared /og/view route (localized headline).
   const ogImage = `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(name)}&title=${encodeURIComponent(S.h1(name))}&k=outdoor`;
-  const images = [{ url: ogImage, width: 1200, height: 630, alt: title }];
+  const images = [{ url: ogImage, width: 1200, height: 630, alt: socialTitle }];
   // Thin-content guard: the page's unique substance IS the live world ranking; the prose
   // (H1/summary/FAQ) is a keyword-swap template shared across the five activities. If the
   // ranking can't be built (total upstream failure → ranked === []), the page degrades to a
@@ -77,13 +100,15 @@ export async function activityMetadata(a: Activity, lang: ActivityLang = "en"): 
   const rankable = await rankBriefsAvailable();
   return {
     ...(rankable ? {} : { robots: { index: false, follow: true } as const }),
-    title,
+    // `absolute` because absoluteTitle has already decided whether the brand fits; without it
+    // Next's "%s — Weathervio" template would append a second one.
+    title: { absolute: title },
     description,
     alternates: rankable
       ? { canonical, languages: localizedHreflang(enPath, SITE_URL, hasActivityLocale) }
       : { canonical },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: ogLocale, type: "website", images },
-    twitter: { card: "summary_large_image", title, description, images },
+    openGraph: { title: socialTitle, description, url: canonical, siteName: "Weathervio", locale: ogLocale, type: "website", images },
+    twitter: { card: "summary_large_image", title: socialTitle, description, images },
   };
 }
 

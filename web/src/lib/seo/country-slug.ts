@@ -10,15 +10,35 @@
 // pulling the heavy places dataset, and without a circular import between them.
 import { slugify } from "@/lib/slug";
 import { pinnedEnglishRegionName, RETIRED_COUNTRY_SLUGS } from "@/lib/region-names";
+import { ISO_A2_TO_NUM } from "@/lib/geo/iso-a2-to-num";
 
 // CLDR keeps deprecated region codes whose English name equals a still-assigned country's, so they
 // slugify identically: DD (East Germany) → "germany" like DE, ZR (Zaire) → "congo-kinshasa" like CD,
 // BU (Burma) → "myanmar-burma" like MM, etc. Because the map is built by iterating AA…ZZ, an alias
 // that sorts BEFORE the live code (DD before DE) would otherwise land at [0] and shadow it — which
-// 404'd the German region hubs. Keep these last so [0] is always the canonical, currently-assigned code.
-const DEPRECATED_CCS = new Set([
-  "AN", "BU", "CS", "DD", "FX", "NT", "QU", "SU", "TP", "UK", "YD", "YU", "ZR",
-]);
+// 404'd the German region hubs. Keeping these last is what makes [0] the canonical, currently-
+// assigned code.
+//
+// THIS WAS A HAND-WRITTEN LIST AND IT WAS INCOMPLETE — by exactly the three codes that sort before
+// their live counterpart, which is the only way the bug can express itself:
+//
+//   VD (North Vietnam) → "vietnam"   shadowed VN
+//   NH (New Hebrides)  → "vanuatu"   shadowed VU
+//   RH (Rhodesia)      → "zimbabwe"  shadowed ZW
+//
+// The cost was three internally linked dead ends found in the 25.09.2026 crawl —
+// /beach-weather/country/{vietnam,vanuatu} and /event-weather/country/vietnam, all 200 + noindex
+// with "country not found" and no h1, because the hub link is built with countrySlugFromCode(VN)
+// while the route resolves with countryCcFromSlug("vietnam") and got VD, which stocks no places.
+// /beach-weather/country/zimbabwe was never linked (landlocked, so no beach hub clears the gate),
+// which is why the crawl saw two of the three and not the class.
+//
+// So the criterion is no longer a list someone has to remember to extend. ISO_A2_TO_NUM is the
+// table of OFFICIALLY ASSIGNED alpha-2 codes (249 entries, no imports, 3 KB — it does not drag the
+// places dataset in): every one of the 16 codes CLDR keeps for historical reasons is absent from
+// it and every live country is present. A retired code added to CLDR tomorrow is handled without
+// touching this file.
+const isAssigned = (cc: string) => Object.prototype.hasOwnProperty.call(ISO_A2_TO_NUM, cc);
 
 // Multiple codes can share one Intl slug; store ALL (canonical first, deprecated aliases after) and
 // let callers try each, so a deprecated code the DB doesn't stock (BU, ZR, DD) can't shadow the
@@ -57,7 +77,7 @@ const SLUG_TO_CCS: Map<string, string[]> = (() => {
     }
     // Push deprecated aliases (DD, ZR, BU…) after live codes so [0] is always the canonical country.
     for (const arr of m.values()) {
-      if (arr.length > 1) arr.sort((x, y) => Number(DEPRECATED_CCS.has(x)) - Number(DEPRECATED_CCS.has(y)));
+      if (arr.length > 1) arr.sort((x, y) => Number(isAssigned(y)) - Number(isAssigned(x)));
     }
     // A RETIRED canonical resolves to whatever its replacement resolves to. Without this, an old
     // indexed URL that reaches the resolver directly — a stale link, a crawler replaying its own

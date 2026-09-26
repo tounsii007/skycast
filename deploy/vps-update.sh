@@ -58,6 +58,36 @@ run() {
   "$@"
 }
 
+# EIN Abruf fuer Status UND Rumpf, mit Geduld gegen die eigene Per-IP-Bremse.
+#
+# Beide Proben im Verify-Schritt holten bis v1.35.5 ihre Antwort in ZWEI getrennten
+# curl-Aufrufen — und beide haben deshalb zweimal in Folge falsch gemeldet:
+#
+#   25.09.2026  "NOT-FOUND-SCHUTZ WEG: … antwortet 200 OHNE noindex"
+#               Der Rumpf-Abruf scheiterte im Kaltstart (`|| true` -> leer), der
+#               Status-Abruf danach lieferte 200. Nachgemessen zwei Minuten spaeter:
+#               200 MIT noindex. Es war nie etwas kaputt.
+#   26.09.2026  "served: <not read>" und "NOT-FOUND-SCHUTZ WEG: … antwortet 429"
+#               Der Verify-Schritt feuert mehrere Abrufe kurz hintereinander gegen
+#               127.0.0.1 und loest damit die eigene `edge`-Bremse aus (die 429-Quote des
+#               Hosts lag an diesem Tag ohnehin bei ~20 %).
+#
+# Deshalb: ein Aufruf, Rumpf in eine Datei, Status per -w, und bei 429 kurz warten und noch
+# einmal — eine Bremse ist ein Messartefakt, kein Befund. Gibt den Status auf stdout aus;
+# ein leerer Status heisst, dass curl selbst nicht durchkam.
+probe_get() {
+  local url=$1 out=$2 status="" attempt
+  for attempt in 1 2 3; do
+    status="$(curl -sS --max-time 25 -k -o "$out" -w '%{http_code}' \
+                   "$url" -H 'Host: weathervio.com' 2>/dev/null || true)"
+    case "$status" in
+      429) [ "$attempt" = 3 ] || sleep 5 ;;
+      *) break ;;
+    esac
+  done
+  printf '%s' "$status"
+}
+
 # `compose up --scale` returns when a replica has STARTED, not when it is HEALTHY, and
 # rolling-frontend.sh refuses to take a replica down while no OTHER one is serving. Between those
 # two facts sits a window in which a correct deploy fails at the last step. Measured 22.08.2026,
@@ -411,12 +441,20 @@ step "Verify"
 telemetry
 if [ -z "$DRY_RUN" ]; then
   expected="$(node -p "require('$COMPOSE_DIR/web/package.json').version" 2>/dev/null || echo '?')"
-  served="$(curl -sS --max-time 20 -k https://127.0.0.1/ 2>/dev/null |
-            grep -o '<meta name="version" content="[^"]*"' | head -1 |
+  home_body="$(mktemp)"
+  home_status="$(probe_get "https://127.0.0.1/" "$home_body")"
+  served="$(grep -o '<meta name="version" content="[^"]*"' "$home_body" 2>/dev/null | head -1 |
             sed -E 's/.*content="([^"]*)".*/\1/' || true)"
-  log "version — package.json: ${expected:-?} · served: ${served:-<not read>}"
-  [ -n "$served" ] && [ "$served" = "$expected" ] ||
+  rm -f "$home_body"
+  log "version — package.json: ${expected:-?} · served: ${served:-<not read>} (status ${home_status:-<leer>})"
+  if [ -n "$served" ] && [ "$served" = "$expected" ]; then
+    :
+  elif [ -z "$served" ]; then
+    # Kein Wert heisst NICHT "falsche Version" — die Startseite kam gar nicht an.
+    warn "served version NICHT MESSBAR (status ${home_status:-<leer>}) — von Hand nachmessen, nicht als Abweichung lesen"
+  else
     warn "served version does not match the checkout yet — a cached edge response can lag; re-check in a minute"
+  fi
 
   # ── Die Nicht-gefunden-Seite muss noindex tragen ──────────────────────────────────────────
   # Ein `notFound()` unterhalb von app/(en)/loading.tsx kann KEINEN 404 mehr senden: die
@@ -430,18 +468,21 @@ if [ -z "$DRY_RUN" ]; then
   # Gemessen am 23.09.2026: acht erfundene Slugs quer durch die Vertikalen, alle 200, alle
   # noindex. Genau das prueft diese Zeile bei jedem Deploy nach — sie kostet einen Abruf und
   # faengt eine Aenderung, die man sonst erst in der Search Console sieht.
-  nf_body="$(curl -sS --max-time 25 -k "https://127.0.0.1/weather/germany/kein-ort-mit-diesem-namen-xyz" \
-             -H 'Host: weathervio.com' 2>/dev/null || true)"
-  nf_status="$(curl -sS --max-time 25 -k -o /dev/null -w '%{http_code}' \
-               "https://127.0.0.1/weather/germany/kein-ort-mit-diesem-namen-xyz" \
-               -H 'Host: weathervio.com' 2>/dev/null || true)"
-  if printf '%s' "$nf_body" | grep -q 'name="robots" content="noindex'; then
+  nf_file="$(mktemp)"
+  nf_status="$(probe_get "https://127.0.0.1/weather/germany/kein-ort-mit-diesem-namen-xyz" "$nf_file")"
+  nf_bytes="$(wc -c < "$nf_file" 2>/dev/null | tr -d ' ' || echo 0)"
+  if grep -q 'name="robots" content="noindex' "$nf_file" 2>/dev/null; then
     log "not-found guard — erfundener Slug: status=${nf_status:-?}, noindex vorhanden"
   elif [ "$nf_status" = "404" ]; then
     log "not-found guard — erfundener Slug: echter 404 (kein Streaming), noindex nicht noetig"
+  elif [ "${nf_bytes:-0}" -lt 1000 ]; then
+    # Ein leerer oder abgebrochener Rumpf sagt NICHTS ueber das noindex. Bis v1.35.5 lief
+    # genau dieser Fall in die Alarmzeile darunter und hat zweimal Zeit gekostet.
+    warn "not-found guard NICHT MESSBAR: status=${nf_status:-<leer>}, Rumpf nur ${nf_bytes:-0} Byte — Kaltstart oder eigene Bremse; von Hand nachmessen"
   else
     warn "NOT-FOUND-SCHUTZ WEG: erfundener Slug antwortet ${nf_status:-?} OHNE noindex — jeder Muell-Slug ist ab jetzt indexierbar"
   fi
+  rm -f "$nf_file"
 
   # Every app container must run the image this deploy left behind, and each image must be current
   # for the checkout: skycast-app carries exactly its revision (it is rebuilt on every run), the api
