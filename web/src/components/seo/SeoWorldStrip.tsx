@@ -31,6 +31,7 @@ import { LINKABLE_CITIES, type Destination } from "@/lib/travel-data";
 import { SUGGEST_CC } from "@/lib/seo/suggest-scope";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { Tip } from "@/components/ui/chart-tooltip";
+import { ExploreGroup } from "@/components/seo/ExploreMore";
 
 // Fuenf ab `sm`, drei darunter (die drei ersten stehen im Raster, der Rest haengt an einer
 // Medienabfrage — siehe unten). Vorher waren es zwoelf, also auf dem Telefon vier Zeilen.
@@ -82,6 +83,7 @@ export function SeoWorldStrip({
   heading,
   tipTemplate,
   weatherPrefix,
+  asGroup = false,
 }: {
   lang: PageLang;
   /** Already-localized section heading (e.g. "Weltweit"). */
@@ -90,6 +92,8 @@ export function SeoWorldStrip({
   tipTemplate: string;
   /** "" on the EN route, "/de" etc. on a localized route — prefixes the link hrefs. */
   weatherPrefix: string;
+  /** Rendert den Streifen als Zeile INNERHALB der ExploreMore-Karte statt als eigene Karte. */
+  asGroup?: boolean;
 }) {
   const { units } = useLocation();
   const tag = localeTag(lang);
@@ -107,10 +111,8 @@ export function SeoWorldStrip({
     return m;
   }, [briefData]);
 
-  return (
-    <section className="rounded-3xl glass p-5" aria-label={heading}>
-      {/* Ohne Globus: keine andere Kartenueberschrift traegt ein Symbol (wie WorldMetros). */}
-      <h2 className="text-sm font-semibold text-ink">{heading}</h2>
+  const body = (
+    <>
       {/* DREI AUF DEM TELEFON, zwoelf ab `sm` — und alle zwoelf bleiben im HTML.
           Der Streifen ist auf diesen Seiten kein Schmuck, sondern der Verweisblock, mit dem
           jede Stadtseite in den /weather-Baum zeigt; ihn zu kuerzen darf ihn nicht
@@ -150,6 +152,14 @@ export function SeoWorldStrip({
           );
         })}
       </div>
+    </>
+  );
+  if (asGroup) return <ExploreGroup label={heading} raw>{body}</ExploreGroup>;
+  return (
+    <section className="rounded-3xl glass p-5" aria-label={heading}>
+      {/* Ohne Globus: keine andere Kartenueberschrift traegt ein Symbol (wie WorldMetros). */}
+      <h2 className="text-sm font-semibold text-ink">{heading}</h2>
+      {body}
     </section>
   );
 }

@@ -13,8 +13,11 @@ import { cityAirports, cityAirportLimit, airportPath, isIndexableAirport } from 
 import { airportLabel } from "@/lib/seo/airport-label";
 import { seoDict, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { fmtNum } from "@/lib/units";
+import { ExploreGroup } from "@/components/seo/ExploreMore";
 
-export function NearbyAirports({ lat, lon, pop, lang, prefix = "" }: { lat: number; lon: number; pop?: number; lang: PageLang; prefix?: string }) {
+export function NearbyAirports({ lat, lon, pop, lang, prefix = "", asGroup = false }: { lat: number; lon: number; pop?: number; lang: PageLang; prefix?: string;
+  /** Rendert die Reihe als Zeile INNERHALB der ExploreMore-Karte statt als eigene Karte. */
+  asGroup?: boolean }) {
   // A metropolis lists more, because it HAS more — see cityAirportLimit.
   // Only airports whose own page is indexable (isIndexableAirport): every chip here is a crawl path
   // from a city page in 34 languages, and the small fields' pages answer noindex since 16.09.2026.
@@ -24,9 +27,7 @@ export function NearbyAirports({ lat, lon, pop, lang, prefix = "" }: { lat: numb
   if (!list.length) return null;
   const heading = seoDict(lang).nearbyAirports;
   const bcp = BCP47[lang];
-  return (
-    <section className="rounded-3xl glass p-5" aria-label={heading}>
-      <h2 className="text-sm font-semibold text-ink">{heading}</h2>
+  const body = (
       <div className="mt-3 flex flex-wrap gap-2 suggest-row">
         {list.map(({ airport, distanceKm }) => (
           <Link key={airport.iata} href={`${prefix}${airportPath(airport)}`} className="chip-icon">
@@ -38,6 +39,12 @@ export function NearbyAirports({ lat, lon, pop, lang, prefix = "" }: { lat: numb
           </Link>
         ))}
       </div>
+  );
+  if (asGroup) return <ExploreGroup label={heading} raw>{body}</ExploreGroup>;
+  return (
+    <section className="rounded-3xl glass p-5" aria-label={heading}>
+      <h2 className="text-sm font-semibold text-ink">{heading}</h2>
+      {body}
     </section>
   );
 }

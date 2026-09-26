@@ -383,7 +383,13 @@ body {
   /* min-h-6: der Link mass 27x16 px und lag damit unter der 24x24-px-Grenze aus WCAG 2.2
      (2.5.8). Die Hoehe waechst in die Zeile hinein, der Text bleibt gleich. */
   min-height: 1.5rem;
+  /* min-width + zentrierter Inhalt kamen von der Wetterseite, deren Spur hier als achte bis
+     vierzehnte Stelle dazugekommen ist: ein einbuchstabiges Glied waere sonst schmaler als die
+     24 px, die 2.5.8 verlangt. Fuer die uebrigen Glieder aendert beides nichts - die Box ist
+     ohnehin breiter als ihr Inhalt. */
+  min-width: 1.5rem;
   align-items: center;
+  justify-content: center;
   color: var(--color-ink-soft);
   text-decoration-line: underline;
   text-decoration-style: dotted;

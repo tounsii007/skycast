@@ -72,6 +72,7 @@ import type { City } from "@/lib/world-cities";
 import type { GeoPlace } from "@/lib/types";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { numRange } from "@/lib/i18n-punctuation";
+import { ExploreMore, ExploreGroup } from "@/components/seo/ExploreMore";
 
 const round = (n: number) => Math.round(n);
 
@@ -980,17 +981,17 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <SetPagePlace name={city.name} countryCode={city.countryCode} weatherCode={c.weatherCode} isDay={c.isDay} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: vLd }} />
         <nav className="text-xs text-ink-dim" aria-label={t.breadcrumb}>
-          <Link href={weatherPrefix || "/"} className="inline-flex min-h-6 min-w-6 items-center justify-center transition hover:text-ink">{t.home}</Link>
+          <Link href={weatherPrefix || "/"} className="crumb-link">{t.home}</Link>
           <span className="mx-1.5">/</span>
-          <Link href={`${weatherPrefix}/country/${countrySlug(city.countryCode)}`} className="inline-flex min-h-6 min-w-6 items-center justify-center transition hover:text-ink">{countryLoc}</Link>
+          <Link href={`${weatherPrefix}/country/${countrySlug(city.countryCode)}`} className="crumb-link">{countryLoc}</Link>
           <span className="mx-1.5">/</span>
           {showRegionCrumb && (
             <>
-              <Link href={`${weatherPrefix}/weather/${countrySlug(city.countryCode)}/${city.region}`} className="inline-flex min-h-6 min-w-6 items-center justify-center transition hover:text-ink">{regionLoc}</Link>
+              <Link href={`${weatherPrefix}/weather/${countrySlug(city.countryCode)}/${city.region}`} className="crumb-link">{regionLoc}</Link>
               <span className="mx-1.5">/</span>
             </>
           )}
-          <Link href={weatherHref} className="inline-flex min-h-6 min-w-6 items-center justify-center transition hover:text-ink">{cityLoc}</Link>
+          <Link href={weatherHref} className="crumb-link">{cityLoc}</Link>
         </nav>
 
         <header>
@@ -1275,13 +1276,13 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       <SetPagePlace name={city.name} countryCode={city.countryCode} weatherCode={c.weatherCode} isDay={c.isDay} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label={t.breadcrumb}>
-        <Link href={weatherPrefix || "/"} className="inline-flex min-h-6 min-w-6 items-center justify-center transition hover:text-ink">{t.home}</Link>
+        <Link href={weatherPrefix || "/"} className="crumb-link">{t.home}</Link>
         <span className="mx-1.5">/</span>
-        <Link href={`${weatherPrefix}/country/${countrySlug(city.countryCode)}`} className="inline-flex min-h-6 min-w-6 items-center justify-center transition hover:text-ink">{countryLoc}</Link>
+        <Link href={`${weatherPrefix}/country/${countrySlug(city.countryCode)}`} className="crumb-link">{countryLoc}</Link>
         <span className="mx-1.5">/</span>
         {showRegionCrumb && (
           <>
-            <Link href={`${weatherPrefix}/weather/${countrySlug(city.countryCode)}/${city.region}`} className="inline-flex min-h-6 min-w-6 items-center justify-center transition hover:text-ink">{regionLoc}</Link>
+            <Link href={`${weatherPrefix}/weather/${countrySlug(city.countryCode)}/${city.region}`} className="crumb-link">{regionLoc}</Link>
             <span className="mx-1.5">/</span>
           </>
         )}
@@ -1602,12 +1603,17 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <BestWeatherRanking cities={near} briefs={bwNearBriefs} lang={lang} pool="nearby" />
       </div>
 
-      {/* The link cards (more for this place · compare · nearby · airports · worldwide) sat one
-          under another at full width, each holding a single row of chips — 1,100 px cards
-          that were mostly empty on a large screen. Two columns from lg up. */}
-      <div className="grid gap-4 lg:grid-cols-2">
-      <section className="rounded-3xl glass p-5" aria-label={t.moreFor(cityLoc)}>
-        <h2 className="text-sm font-semibold text-ink">{t.moreFor(cityLoc)}</h2>
+      {/* Die Verweiskarten (mehr fuer diesen Ort · Vergleich · Umgebung · Flughaefen · weltweit)
+          standen erst einzeln und in voller Breite — 1.100-px-Karten fuer je eine Chipzeile —,
+          dann ab lg in zwei Spalten. Das nahm die verschenkte Breite, liess aber bei ungerader
+          Zahl ein Loch: zuletzt sassen "Mehr fuer Berlin" und "Flughaefen in der Naehe"
+          nebeneinander und "Weltweit" allein in der linken Spalte, die rechte leer (gemessen
+          26.09.2026 auf /de/weather/germany/berlin, 1440 px).
+          Jetzt dieselbe Karte wie am Fuss der Nebenansichten: EINE Ueberschrift, darunter
+          benannte Zeilen mit Trennstrichen — kein Loch, und die Gliederung fuehrt die
+          Zeilentitel als h3 statt als fuenf gleichrangige h2. */}
+      <ExploreMore heading={tstr(lang, "navg.explore")}>
+      <ExploreGroup label={t.moreFor(cityLoc)} raw>
         <div className="mt-3 flex flex-wrap gap-2">
           {secondaryIndexable && (
             <Link href={aqiHref} className="chip">{t.airQuality}</Link>
@@ -1657,11 +1663,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             <Link key={v.view} href={v.href} className="chip">{v.label}</Link>
           ))}
         </div>
-      </section>
+      </ExploreGroup>
 
       {comparePartners.length > 0 && (
-      <section className="rounded-3xl glass p-5" aria-label={cmpLabels.weather}>
-        <h2 className="text-sm font-semibold text-ink">{cmpLabels.city.replace("{city}", cityLoc)}</h2>
+      <ExploreGroup label={cmpLabels.city.replace("{city}", cityLoc)} raw>
         <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {comparePartners.map(({ pair, partner }) => (
             <Link key={pair} href={`${weatherPrefix}/weather-compare/${pair}`} className="chip">
@@ -1669,12 +1674,11 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             </Link>
           ))}
         </div>
-      </section>
+      </ExploreGroup>
       )}
 
       {nearChips.length > 0 && (
-      <section className="rounded-3xl glass p-5" aria-label={t.nearbyCities}>
-        <h2 className="text-sm font-semibold text-ink">{t.nearbyCities}</h2>
+      <ExploreGroup label={t.nearbyCities} raw>
         <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {nearChips.map((n) => {
             const b = briefByCity.get(n);
@@ -1691,7 +1695,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             );
           })}
         </div>
-      </section>
+      </ExploreGroup>
       )}
 
       {/* The airports you fly from — the return half of an edge that only ran one way: the
@@ -1699,14 +1703,14 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           linked back. Deliberately on the BASE page only, not on the forecast variants: the
           same three links repeated across a city's hourly/weekend/… twins would be five copies
           of one edge, and it is the base page the airport family needs the inbound link from. */}
-      <NearbyAirports lat={city.lat} lon={city.lon} pop={city.pop} lang={lang} prefix={weatherPrefix} />
+      <NearbyAirports lat={city.lat} lon={city.lon} pop={city.pop} lang={lang} prefix={weatherPrefix} asGroup />
 
       {/* "Worldwide" — a rotating dozen of global metropolises + holiday destinations,
           crawlable <Link>s (deterministic set in SSR, reshuffled on every refresh), with the
           same live-temperature tooltip as the dashboard's discovery lists. Shown on the base
           city page AND every forecast variant (hourly / weekend / …). */}
-      <SeoWorldStrip lang={lang} heading={worldHeading} tipTemplate={worldTipTemplate} weatherPrefix={weatherPrefix} />
-      </div>
+      <SeoWorldStrip lang={lang} heading={worldHeading} tipTemplate={worldTipTemplate} weatherPrefix={weatherPrefix} asGroup />
+      </ExploreMore>
 
       {/* Native in-article unit before the FAQ — one of two mobile ads on this
           long, content-heavy page, placed deep in the content. */}
