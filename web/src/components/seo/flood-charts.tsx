@@ -121,7 +121,7 @@ export function EnsembleChart({
 
   return (
     <ScrubOverlay cols={cols} ariaLabel={`${rangeLabel} · ${medianLabel}`}>
-    <svg viewBox={`0 0 ${W} ${H}`} width="100%" className="block max-w-full" style={{ height: "auto" }} aria-hidden="true">
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" className="vb-chart block max-w-full" style={{ height: "auto" }} aria-hidden="true">
       {yTicks.map((t) => (
         <g key={t.v}>
           <line x1={padL} x2={W - padR} y1={t.yy} y2={t.yy} stroke="currentColor" strokeOpacity={0.12} strokeWidth={1} />
@@ -192,7 +192,7 @@ export function MonthlyFlowChart({
 
   return (
     <ScrubOverlay cols={cols} ariaLabel={`${meanLabel} · ${highLabel}`}>
-    <svg viewBox={`0 0 ${W} ${H}`} width="100%" className="block max-w-full" style={{ height: "auto" }} aria-hidden="true">
+    <svg viewBox={`0 0 ${W} ${H}`} width="100%" className="vb-chart block max-w-full" style={{ height: "auto" }} aria-hidden="true">
       {yTicks.map((t) => (
         <g key={t.v}>
           <line x1={padL} x2={W - padR} y1={t.yy} y2={t.yy} stroke="currentColor" strokeOpacity={0.12} strokeWidth={1} />
@@ -469,7 +469,7 @@ export function EnsembleFanChart({
   return (
     <div>
       <ScrubOverlay cols={cols} ariaLabel={`${membersLabel} · ${medianLabel}`}>
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" className="block max-w-full" style={{ height: "auto" }} aria-hidden="true">
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" className="vb-chart block max-w-full" style={{ height: "auto" }} aria-hidden="true">
         <defs>
           <linearGradient id="fan-env" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor={ACCENTS.info} stopOpacity={0.12} />

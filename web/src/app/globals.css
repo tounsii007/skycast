@@ -406,6 +406,44 @@ body {
   }
 }
 
+/* ---------- Beschriftungen in mitskalierenden Diagrammen ----------
+   Ein `viewBox` skaliert ALLES darin — auch die Schrift. Die Hochwasser-Diagramme sind
+   720 Einheiten breit und auf eine Spalte von rund 710 px geeicht (Faktor 1,0); dort stimmt
+   die 10-px-Achse. Ueberall sonst driftet sie, und zwar nach beiden Seiten. Gemessen am
+   26.09.2026 auf /de/flood-risk/germany/berlin, dieselbe Beschriftung:
+
+     390 px Fenster -> Diagramm 316 px, Faktor 0,44 ->  4,4 px am Schirm
+     640 px         ->            550 px,        0,76 ->  7,6 px
+    1024 px         ->            710 px,        0,99 ->  9,9 px
+    1440 px         ->           1126 px,        1,56 -> 15,6 px
+    1920 px         ->           1326 px,        1,84 -> 18,4 px
+
+   Auf dem Telefon also unlesbar, auf dem grossen Schirm groesser als die 14-px-Ueberschrift
+   der Karte darueber — ein Verhaeltnis von 4,2 zwischen den Enden. Die Nennschrift wird hier
+   je Stufe gegengerechnet, damit am Schirm ueberall rund 10 px stehen. Die Werte sind an den
+   oben gemessenen Breiten ausgerichtet, nicht geschaetzt.
+
+   (Die Solarkurve loest dasselbe Problem anders: sie hat ihre Beschriftungen ganz aus der
+   viewBox genommen. Das geht dort, weil es vier sind — hier sind es 26 je Diagramm.) */
+.vb-chart text {
+  font-size: 22px;
+}
+@media (min-width: 640px) {
+  .vb-chart text {
+    font-size: 12px;
+  }
+}
+@media (min-width: 1024px) {
+  .vb-chart text {
+    font-size: 9px;
+  }
+}
+@media (min-width: 1280px) {
+  .vb-chart text {
+    font-size: 7px;
+  }
+}
+
 /* Thin, premium scrollbars */
 * {
   scrollbar-width: thin;
