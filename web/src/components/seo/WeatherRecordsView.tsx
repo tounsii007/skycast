@@ -108,9 +108,9 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
 
   const breadcrumb = (
     <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-      <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{p("records.home")}</Link>
+      <Link href={prefix || "/"} className="crumb-link">{p("records.home")}</Link>
       <span className="mx-1.5">/</span>
-      <Link href={`${prefix}/country/${cs}`} className="inline-flex min-h-6 items-center transition hover:text-ink">{country}</Link>
+      <Link href={`${prefix}/country/${cs}`} className="crumb-link">{country}</Link>
       <span className="mx-1.5">/</span>
       <span className="text-ink-soft">{p("records.crumb")}</span>
     </nav>

@@ -156,9 +156,9 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-        <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{s("home")}</Link>
+        <Link href={prefix || "/"} className="crumb-link">{s("home")}</Link>
         <span className="mx-1.5">/</span>
-        <Link href={weatherHref} className="inline-flex min-h-6 items-center transition hover:text-ink">{cityLoc}</Link>
+        <Link href={weatherHref} className="crumb-link">{cityLoc}</Link>
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{s("crumb")}</span>
       </nav>

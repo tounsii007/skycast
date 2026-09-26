@@ -74,9 +74,9 @@ export async function SurfRegionHub({
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
-        <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+        <Link href={prefix || "/"} className="crumb-link">{ps(lang, "common.weatherForecast")}</Link>
         <span className="mx-1.5">/</span>
-        <Link href={`${prefix}${HUB_PATH}`} className="inline-flex min-h-6 items-center transition hover:text-ink">{p("surfspot.breadcrumb")}</Link>
+        <Link href={`${prefix}${HUB_PATH}`} className="crumb-link">{p("surfspot.breadcrumb")}</Link>
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{regionName}</span>
       </nav>

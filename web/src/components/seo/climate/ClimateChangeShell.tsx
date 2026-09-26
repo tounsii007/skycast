@@ -79,14 +79,14 @@ export function ClimateChangeFallback({ city, active, h1, lead, d = EN_DICT, lan
       <SetPagePlace name={city.name} countryCode={city.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-        <Link href={`${p}/`} className="inline-flex min-h-6 items-center transition hover:text-ink">{d.nav.home}</Link>
+        <Link href={`${p}/`} className="crumb-link">{d.nav.home}</Link>
         <span className="mx-1.5">/</span>
-        <Link href={cityHref} className="inline-flex min-h-6 items-center transition hover:text-ink">{city.name}</Link>
+        <Link href={cityHref} className="crumb-link">{city.name}</Link>
         <span className="mx-1.5">/</span>
         {/* The rung stays READABLE without a URL we cannot state: a trail that loses its middle
             name reads as a broken page to the visitor, whereas a rung that is merely not a link
             costs nothing — and this rung is not the leaf, so it is not the page's identity. */}
-        {base === null ? <span className="text-ink-soft">{d.nav.climate}</span> : <Link href={base} className="inline-flex min-h-6 items-center transition hover:text-ink">{d.nav.climate}</Link>}
+        {base === null ? <span className="text-ink-soft">{d.nav.climate}</span> : <Link href={base} className="crumb-link">{d.nav.climate}</Link>}
       </nav>
       <ViewTitle view="climate" title={h1} summary={lead} />
       <div className="flex flex-wrap gap-2">
@@ -148,12 +148,12 @@ export function ClimateChangeShell({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-        <Link href={`${p}/`} className="inline-flex min-h-6 items-center transition hover:text-ink">{d.nav.home}</Link>
+        <Link href={`${p}/`} className="crumb-link">{d.nav.home}</Link>
         <span className="mx-1.5">/</span>
-        <Link href={cityHref} className="inline-flex min-h-6 items-center transition hover:text-ink">{city.name}</Link>
+        <Link href={cityHref} className="crumb-link">{city.name}</Link>
         <span className="mx-1.5">/</span>
         {/* Not a link where the URL is unstateable — see the fallback's note above. */}
-        {base === null ? <span className="text-ink-soft">{d.nav.climate}</span> : <Link href={base} className="inline-flex min-h-6 items-center transition hover:text-ink">{d.nav.climate}</Link>}
+        {base === null ? <span className="text-ink-soft">{d.nav.climate}</span> : <Link href={base} className="crumb-link">{d.nav.climate}</Link>}
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{navLabel(d, active)}</span>
       </nav>

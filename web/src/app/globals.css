@@ -355,6 +355,51 @@ body {
   overflow-x: hidden;
 }
 
+/* ---------- Zeiger ueber Bedienelementen ----------
+   Tailwind v4 hat die Preflight-Regel `button { cursor: pointer }` fallen gelassen; seitdem
+   zeigt der Zeiger ueber fast jedem Knopf der App den Pfeil. Auf den Nebenansichten trifft das
+   die Chrome-Elemente, die auf JEDER Seite stehen: beide Suchausloeser, das Menue und die
+   "Mehr"-Umschalter der Seitenleiste — gemessen 5 von 8 Knoepfen auf /de/uv-index/....
+   Die Regel steht in `base`, damit die Utility `cursor-default` (Diagrammsaeulen, die nur einen
+   Tooltip zeigen) sie weiterhin schlaegt; ungelayertes CSS wuerde jede Utility ueberstimmen. */
+@layer base {
+  button:not(:disabled),
+  summary,
+  [role="button"]:not([aria-disabled="true"]),
+  label:has(> input[type="checkbox"], > input[type="radio"]) {
+    cursor: pointer;
+  }
+}
+
+/* ---------- Brotkrumen-Link ----------
+   Die Brotkrume stand in 77 Dateien als dieselbe Klassenkette; ihre Links trugen die Farbe des
+   umgebenden `nav` (ink-dim) und keinerlei Auszeichnung, waehrend das NICHT anklickbare letzte
+   Glied in ink-soft stand — die Spur zeigte das Bedienbare schwaecher als das Unbedienbare.
+   Im hellen Thema liegen ink-soft (#3c4a6b) und ink-dim (#464f6d) ausserdem so dicht
+   beieinander, dass Farbe allein nichts unterscheidet; die gepunktete Unterlaenge tut es.
+   Eine Klasse statt der Kette: eine Stelle, an der die Spur ihr Aussehen bekommt. */
+.crumb-link {
+  display: inline-flex;
+  /* min-h-6: der Link mass 27x16 px und lag damit unter der 24x24-px-Grenze aus WCAG 2.2
+     (2.5.8). Die Hoehe waechst in die Zeile hinein, der Text bleibt gleich. */
+  min-height: 1.5rem;
+  align-items: center;
+  color: var(--color-ink-soft);
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: color-mix(in oklab, var(--color-ink-dim) 55%, transparent);
+  text-underline-offset: 3px;
+  transition:
+    color 0.16s ease,
+    text-decoration-color 0.16s ease;
+}
+@media (hover: hover) {
+  .crumb-link:hover {
+    color: var(--color-ink);
+    text-decoration-color: var(--color-ink);
+  }
+}
+
 /* Thin, premium scrollbars */
 * {
   scrollbar-width: thin;

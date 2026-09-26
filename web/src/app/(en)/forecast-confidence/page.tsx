@@ -48,7 +48,7 @@ export default function ForecastConfidenceHubPage() {
     <div className="pb-6">
       <ViewJsonLd view="confidence" />
       <nav className="mb-2 text-xs text-ink-dim" aria-label={ps("en", "common.breadcrumb")}>
-        <Link href="/" className="inline-flex min-h-6 items-center transition hover:text-ink">{ps("en", "common.weatherForecast")}</Link>
+        <Link href="/" className="crumb-link">{ps("en", "common.weatherForecast")}</Link>
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{ps("en", "confidence.breadcrumb")}</span>
       </nav>

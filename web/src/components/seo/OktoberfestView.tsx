@@ -175,9 +175,9 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
   return (
     <motion.div className="space-y-4 pb-6" variants={container} initial="hidden" animate="show">
       <motion.nav variants={item} className="text-xs text-ink-dim" aria-label={t("lbl.breadcrumb")}>
-        <Link href="/" className="inline-flex min-h-6 items-center transition hover:text-ink">{t("ev.home")}</Link>
+        <Link href="/" className="crumb-link">{t("ev.home")}</Link>
         <span className="mx-1.5">/</span>
-        <Link href={localePath("/country/germany", code)} className="inline-flex min-h-6 items-center transition hover:text-ink">{lCountry}</Link>
+        <Link href={localePath("/country/germany", code)} className="crumb-link">{lCountry}</Link>
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{t("okt.crumb")} {year}</span>
       </motion.nav>

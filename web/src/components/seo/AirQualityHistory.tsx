@@ -228,9 +228,9 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-        <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{aht(lang, "moreForWeather")}</Link>
+        <Link href={prefix || "/"} className="crumb-link">{aht(lang, "moreForWeather")}</Link>
         <span className="mx-1.5">/</span>
-        <Link href={weatherHref} className="inline-flex min-h-6 items-center transition hover:text-ink">{cityName}</Link>
+        <Link href={weatherHref} className="crumb-link">{cityName}</Link>
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{aht(lang, "breadcrumb")}</span>
       </nav>

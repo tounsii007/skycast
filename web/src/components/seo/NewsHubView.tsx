@@ -223,7 +223,7 @@ export function NewsHubView({ lang }: { lang: PageLang }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-        <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{p("news.crumbHome")}</Link>
+        <Link href={prefix || "/"} className="crumb-link">{p("news.crumbHome")}</Link>
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{p("news.crumb")}</span>
       </nav>

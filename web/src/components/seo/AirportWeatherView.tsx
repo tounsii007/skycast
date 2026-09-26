@@ -258,9 +258,9 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldFull }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-        <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{s("home")}</Link>
+        <Link href={prefix || "/"} className="crumb-link">{s("home")}</Link>
         <span className="mx-1.5">/</span>
-        <Link href={`${prefix}/country/${countrySlug(a.countryCode)}`} className="inline-flex min-h-6 items-center transition hover:text-ink">{country}</Link>
+        <Link href={`${prefix}/country/${countrySlug(a.countryCode)}`} className="crumb-link">{country}</Link>
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{a.iata}</span>
       </nav>

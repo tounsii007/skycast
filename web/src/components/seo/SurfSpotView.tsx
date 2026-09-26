@@ -243,9 +243,9 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
-        <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+        <Link href={prefix || "/"} className="crumb-link">{ps(lang, "common.weatherForecast")}</Link>
         <span className="mx-1.5">/</span>
-        <Link href={`${prefix}/surf-spots`} className="inline-flex min-h-6 items-center transition hover:text-ink">{p("surfspot.breadcrumb")}</Link>
+        <Link href={`${prefix}/surf-spots`} className="crumb-link">{p("surfspot.breadcrumb")}</Link>
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{spotName}</span>
       </nav>

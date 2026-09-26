@@ -218,9 +218,9 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
   return (
     <motion.div className="space-y-4 pb-6" variants={container} initial="hidden" animate="show">
       <motion.nav variants={item} className="text-xs text-ink-dim" aria-label={t("lbl.breadcrumb")}>
-        <Link href="/" className="inline-flex min-h-6 items-center transition hover:text-ink">{t("ev.home")}</Link>
+        <Link href="/" className="crumb-link">{t("ev.home")}</Link>
         <span className="mx-1.5">/</span>
-        <Link href={localePath("/event-weather", code)} className="inline-flex min-h-6 items-center transition hover:text-ink">{t("evh.heading")}</Link>
+        <Link href={localePath("/event-weather", code)} className="crumb-link">{t("evh.heading")}</Link>
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{displayName}</span>
       </motion.nav>

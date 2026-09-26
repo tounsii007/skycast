@@ -343,11 +343,11 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
     <motion.div className="space-y-4 pb-6" variants={container} initial="hidden" animate="show">
       {regionLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: regionLd }} />}
       <motion.nav variants={item} className="text-xs text-ink-dim" aria-label={t("lbl.breadcrumb")}>
-        <Link href={langPrefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{t("ev.home")}</Link>
+        <Link href={langPrefix || "/"} className="crumb-link">{t("ev.home")}</Link>
         <span className="mx-1.5">/</span>
         {regionName ? (
           <>
-            <Link href={`${langPrefix}/event-weather`} className="inline-flex min-h-6 items-center transition hover:text-ink">{t("evh.heading")}</Link>
+            <Link href={`${langPrefix}/event-weather`} className="crumb-link">{t("evh.heading")}</Link>
             <span className="mx-1.5">/</span>
             <span className="text-ink-soft">{regionName}</span>
           </>

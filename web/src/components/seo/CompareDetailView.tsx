@@ -223,7 +223,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
           ]) }}
         />
         <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-          <Link href={`${prefix}/`} className="inline-flex min-h-6 items-center transition hover:text-ink">{home}</Link>
+          <Link href={`${prefix}/`} className="crumb-link">{home}</Link>
           <span className="mx-1.5">/</span>
           <span className="text-ink-soft">{aLoc} vs {bLoc}</span>
         </nav>

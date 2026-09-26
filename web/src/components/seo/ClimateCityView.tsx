@@ -155,9 +155,9 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
         <SetPagePlace name={city.name} countryCode={city.countryCode} />
         {fbLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />}
         <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-          <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{p("climate.city.home")}</Link>
+          <Link href={prefix || "/"} className="crumb-link">{p("climate.city.home")}</Link>
           <span className="mx-1.5">/</span>
-          <Link href={`${prefix}${cityPath(city)}`} className="inline-flex min-h-6 items-center transition hover:text-ink">{cityLoc}</Link>
+          <Link href={`${prefix}${cityPath(city)}`} className="crumb-link">{cityLoc}</Link>
           <span className="mx-1.5">/</span>
           <span className="text-ink-soft">{p("climate.city.crumb")}</span>
         </nav>
@@ -322,9 +322,9 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label="Breadcrumb">
-        <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{p("climate.city.home")}</Link>
+        <Link href={prefix || "/"} className="crumb-link">{p("climate.city.home")}</Link>
         <span className="mx-1.5">/</span>
-        <Link href={`${prefix}${cityPath(city)}`} className="inline-flex min-h-6 items-center transition hover:text-ink">{cityLoc}</Link>
+        <Link href={`${prefix}${cityPath(city)}`} className="crumb-link">{cityLoc}</Link>
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{p("climate.city.crumb")}</span>
       </nav>

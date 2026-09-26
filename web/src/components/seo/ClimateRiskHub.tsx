@@ -38,7 +38,7 @@ export async function ClimateRiskHub({ lang = "en" }: { lang?: string }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="mb-2 text-xs text-ink-dim" aria-label="Breadcrumb">
-        <Link href={`${prefix}/`} className="inline-flex min-h-6 items-center transition hover:text-ink">{home}</Link>
+        <Link href={`${prefix}/`} className="crumb-link">{home}</Link>
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{t.crumb}</span>
       </nav>

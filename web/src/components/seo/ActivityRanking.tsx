@@ -160,7 +160,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label={S.breadcrumbAria}>
-        <Link href={`${prefix}/`} className="inline-flex min-h-6 items-center transition hover:text-ink">{S.crumbHome}</Link>
+        <Link href={`${prefix}/`} className="crumb-link">{S.crumbHome}</Link>
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{S.crumbBest(act)}</span>
       </nav>

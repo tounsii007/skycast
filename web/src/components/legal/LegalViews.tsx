@@ -14,7 +14,7 @@ function Crumb({ here }: { here: string }) {
   const { t } = useLocale();
   return (
     <nav className="text-xs text-ink-dim" aria-label={t("lbl.breadcrumb")}>
-      <Link href="/" className="inline-flex min-h-6 items-center transition hover:text-ink">{t("nav.overview")}</Link>
+      <Link href="/" className="crumb-link">{t("nav.overview")}</Link>
       <span className="mx-1.5">/</span>
       <span className="text-ink-soft">{here}</span>
     </nav>

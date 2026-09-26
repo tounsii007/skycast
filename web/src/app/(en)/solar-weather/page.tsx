@@ -42,7 +42,7 @@ export default function SolarHubPage() {
     <div className="pb-6">
       <ViewJsonLd view="solar" />
       <nav className="mb-2 text-xs text-ink-dim" aria-label={ps("en", "common.breadcrumb")}>
-        <Link href="/" className="inline-flex min-h-6 items-center transition hover:text-ink">{ps("en", "common.weatherForecast")}</Link>
+        <Link href="/" className="crumb-link">{ps("en", "common.weatherForecast")}</Link>
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{ps("en", "solar.breadcrumb")}</span>
       </nav>

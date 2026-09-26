@@ -295,9 +295,9 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
       <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
-        <Link href={prefix || "/"} className="inline-flex min-h-6 items-center transition hover:text-ink">{ps(lang, "common.weatherForecast")}</Link>
+        <Link href={prefix || "/"} className="crumb-link">{ps(lang, "common.weatherForecast")}</Link>
         <span className="mx-1.5">/</span>
-        <Link href={`${prefix}/mountains`} className="inline-flex min-h-6 items-center transition hover:text-ink">{p("breadcrumb")}</Link>
+        <Link href={`${prefix}/mountains`} className="crumb-link">{p("breadcrumb")}</Link>
         <span className="mx-1.5">/</span>
         <span className="text-ink-soft">{displayName}</span>
       </nav>
