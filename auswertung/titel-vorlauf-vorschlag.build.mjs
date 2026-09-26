@@ -17,8 +17,12 @@
 // Die Messschleife lebt als Waechter in web/src/lib/seo/title-lead-in-debt.test.ts (dort auf eine
 // Stichprobe gedrosselt, damit sie in die Suite passt). Zum Neu-Erzeugen dieser JSON die Schleife
 // von dort ueber den VOLLEN Korpus laufen lassen und je Zeile zusaetzlich ablegen: `rawValue`,
-// `rawFile`, `rawLine` (die Quellzeile aus src/lib/seo/*.ts — beide Zitierformen lesen, "…" UND
-// Backticks, sonst fehlen outdoor/longrange/climate-city/history/faq-city in JEDER Sprache),
+// `rawFile`, `rawLine` — die Quellzeile. Beim Suchen ZWEI Fallen, beide am 26.09. getreten:
+//   • beide Zitierformen lesen, "…" UND Backticks, sonst fehlen outdoor/longrange/climate-city/
+//     history/faq-city in JEDER Sprache;
+//   • REKURSIV lesen. `src/lib/seo/locales/` ist ein Unterverzeichnis und traegt u. a. die
+//     flood/river-Titel und die kompletten Tabellen fuer ja/ko/vi/zh. Ein flaches readdirSync
+//     meldet sie als „fehlt in 32 Sprachen" — ein Englisch-Leck, das es nicht gibt.
 // `withShortName` und die zwei breitesten Treffer. Danach auf die Zeilen kuerzen, die zusammen
 // 80 % der zu langen Titel tragen — die uebrigen sind Einzelfaelle unter 1 %.
 import fs from "node:fs";

@@ -217,11 +217,6 @@ export function clampTitle(title: string, max = TITLE_BODY_BUDGET, keepArg?: str
   // The bare form is also identical for every view built on the same country, which is how a
   // duplicate-title finding is manufactured out of a clamp. The condition is deliberately narrow:
   // it fires only when the head equals `keep`, so every title that clamps well today is untouched.
-  if (keep && head.trim() === keep.trim()) {
-    const trimmed = trimTailKeeping(s, max, keep);
-    if (trimmed.trim() !== keep.trim() && titleWidth(trimmed) <= max) return trimmed;
-  }
-
   const sep = s.slice(cut, cut + sepLen);
   const tail = s.slice(cut + sepLen);
   // Head alone is already at or over budget: the tail can only make it worse.
@@ -245,7 +240,7 @@ export function clampTitle(title: string, max = TITLE_BODY_BUDGET, keepArg?: str
       const trimmed = trimTailKeeping(head, max, keep);
       if (titleWidth(trimmed) <= max) return trimmed;
     }
-    return head;
+    return keepOrTrim(head, s, max, keep);
   }
 
   // Keep the longest list-prefix of the tail that still fits.
@@ -284,7 +279,31 @@ export function clampTitle(title: string, max = TITLE_BODY_BUDGET, keepArg?: str
       idx = tail.indexOf(brk, idx + 1);
     }
   }
-  return best ? `${head}${sep}${best}` : head;
+  return keepOrTrim(best ? `${head}${sep}${best}` : head, s, max, keep);
+}
+
+/**
+ * Last resort, applied to the FINISHED result: when everything above has left nothing but the
+ * entity, shorten the full title from the end instead, so the reader gets the name AND some words.
+ *
+ * ── Why this runs here and not earlier ────────────────────────────────────────────────────────
+ *
+ * It first sat right after the cut was chosen, guarded by `head === keep`. That guard is true for
+ * every ENTITY-FIRST template — "{city} — …" is the shape the house rule recommends and 54 shipped
+ * templates already use it — so the rescue hijacked the normal path for all of them and they lost
+ * the clean list cut they used to get:
+ *
+ *   before  "Málaga — índice al aire libre, senderismo"     cut at a list boundary
+ *   after   "Málaga — índice al aire libre, senderismo y"   cut on a word boundary, "y" dangling
+ *
+ * Measured on the candidates for the Spanish rewrite, which is how it surfaced. Running it on the
+ * finished string instead keeps the rescue for the case it was written for — a result that really
+ * is the bare entity — and leaves every other title exactly as it was.
+ */
+function keepOrTrim(result: string, whole: string, max: number, keep?: string): string {
+  if (!keep || result.trim() !== keep.trim()) return result;
+  const trimmed = trimTailKeeping(whole, max, keep);
+  return trimmed.trim() !== keep.trim() && titleWidth(trimmed) <= max ? trimmed : result;
 }
 
 /** True when `key` names a page title, i.e. the value should go through clampTitle. */
@@ -398,7 +417,17 @@ function trimTailKeeping(s: string, max: number, keep: string): string {
     const space = s.lastIndexOf(" ", end - 1);
     end = space > mustEnd ? space : mustEnd;
   }
-  let out = s.slice(0, end).trimEnd();
+  // Cutting on a word boundary leaves whatever punctuation preceded that boundary hanging at the
+  // end of the SERP line — a separator or a list connector that now joins the title to nothing:
+  //
+  //   "Fernando de Noronha (Baía do Sancho) —"                     a dash with no tail
+  //   "Santo Domingo Oeste — meteorología de incendios,"           a comma with no next item
+  //   "Goa – betrouwbaarheid van de verwachting &"                 an ampersand with no second half
+  //
+  // Only PUNCTUATION is stripped, never a word: which trailing word is danglingly incomplete is a
+  // question about a language, and this function is applied to all 34. "&" counts as punctuation
+  // here because it is the list connector the templates use, not a word in any of them.
+  let out = s.slice(0, end).replace(/[\s,;:&/|·\-‐-―]+$/u, "");
   // The token often sits inside brackets — "… (BCN)" — and cutting right after it left the
   // bracket hanging open in the SERP: "Аеропорт … (BCN". Close what the cut opened, taking the
   // real closer from the source when it is the next character rather than inventing one.

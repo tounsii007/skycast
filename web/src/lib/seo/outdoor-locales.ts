@@ -71,7 +71,7 @@ export const OUTDOOR_LOCALES: Partial<Record<PageLang, Record<string, string>>> 
     "outdoor.faq.weekA": `Cela dépend de l'activité, et c'est pourquoi chacune est notée sur les sept jours\u00a0: à {city}, l'activité la mieux notée est {top}, avec un pic {bestDay}. Au-delà d'environ trois jours, les notes suivent la prévision quotidienne plutôt que les conditions actuelles et se précisent à mesure que le jour approche.`,
   },
   es: {
-    "outdoor.metaTitle": `Índice de actividades al aire libre en {city} — Senderismo, running y ciclismo`,
+    "outdoor.metaTitle": `{city} — actividades al aire libre, senderismo y ciclismo`,
     "outdoor.metaDesc": `¿Hace buen tiempo para estar al aire libre en {city}, {country}? Índices en directo de actividades al aire libre para senderismo, running, ciclismo, camping y barbacoa, además del mejor día de la semana.`,
     "outdoor.home": `Inicio`,
     "outdoor.crumb": `Aire libre`,

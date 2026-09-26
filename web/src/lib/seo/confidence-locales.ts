@@ -52,7 +52,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqA3": "C'est la proportion de membres de l'ensemble qui produisent un jour pluvieux à {city} — ainsi une probabilité de 70 % signifie qu'environ 7 membres sur 10 donnent de la pluie. C'est une mesure directe de l'accord des modèles plutôt que le oui-ou-non d'un seul passage, avec les précipitations médianes attendues affichées à côté."
   },
   "es": {
-    "confidence.metaTitle": "Fiabilidad del pronóstico de {city} — dispersión del ensemble",
+    "confidence.metaTitle": "{city} — fiabilidad del pronóstico, dispersión",
     "confidence.metaDesc": "¿Qué fiabilidad tiene el pronóstico para {city}, {country}? Dispersión del ensemble, un cono de incertidumbre de temperatura y probabilidad de lluvia a partir del acuerdo de los miembros, día a día.",
     "confidence.h1": "Fiabilidad del pronóstico para {city}, {country}",
     "confidence.breadcrumb": "Fiabilidad del pronóstico",
@@ -202,7 +202,7 @@ export const CONFIDENCE_PS_LOCALES: Record<string, Record<string, string>> = {
     "confidence.faqA3": "É a proporção de membros do ensemble que produzem um dia chuvoso neste local ({city}) — por isso uma probabilidade de 70 % significa que cerca de 7 em cada 10 membros dão chuva. É uma medida direta da concordância dos modelos em vez do sim-ou-não de uma única execução, com a precipitação mediana esperada mostrada ao lado."
   },
   "nl": {
-    "confidence.metaTitle": "Betrouwbaarheid van de verwachting voor {city} – ensemblespreiding",
+    "confidence.metaTitle": "{city} – betrouwbaarheid weersverwachting, ensemblespreiding",
     "confidence.metaDesc": "Hoe betrouwbaar is de verwachting voor {city}, {country}? Ensemblespreiding, een onzekerheidskegel voor temperatuur en regenkans op basis van de overeenstemming tussen leden, dag voor dag.",
     "confidence.h1": "Betrouwbaarheid van de verwachting voor {city}, {country}",
     "confidence.breadcrumb": "Betrouwbaarheid van de verwachting",

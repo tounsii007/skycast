@@ -1,0 +1,106 @@
+import { describe, it, expect } from "vitest";
+import { ps } from "./i18n-seo-pages";
+import { type PageLang } from "./i18n-seo";
+import { titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
+import { AIR_WORLD_POOL } from "@/lib/air-city-pool";
+import { COUNTRIES_STATIC } from "./countries-static";
+
+/**
+ * ── Acht Titel in Apposition, Niederlaendisch und Spanisch (v1.35.17) ──────────────────────────
+ *
+ * Diese acht Vorlagen setzten den Ortsnamen ans ENDE, hinter einen langen Vorlauf. Der Clamp kann
+ * dort nur den Schwanz nehmen, und der Vorlauf blieb — nl `confidence` lief fuer **59 %** der
+ * echten Orte ueber, es `outdoor` fuer **52 %**. Umgebaut in die Apposition, die die Hausregel fuer
+ * neue Vorlagen empfiehlt: der Name zuerst, dann ein Gedankenstrich, dann die Schlagwoerter als
+ * Liste. Das gibt dem Clamp eine Schnittstelle an jeder Listengrenze UND setzt den Namen in den
+ * Nominativ, wo ihn keine Praeposition beugen will.
+ *
+ * Gemessen ueber den echten Korpus (2.664 Ortsnamen, 248 Laender):
+ *
+ *   nl   1.680 zu lange Titel  ->  98   (-94,2 %)   schlimmste Vorlage 59,4 %  ->  1,6 %
+ *   es   2.571                 -> 180   (-93,0 %)   schlimmste Vorlage 52,0 %  ->  2,3 %
+ *
+ * Die 278, die bleiben, gehen fast alle auf EINEN pathologischen Namen zurueck —
+ * "Fernando de Noronha (Baía do Sancho)", 36 Einheiten. Dafuer die Copy von zwoelf weiteren
+ * Vorlagen umzuschreiben waere Laerm; Googles Ellipse traegt diesen Rest.
+ *
+ * ── Was hier auf meinem Urteil ruht, und das ist der Punkt ─────────────────────────────────────
+ *
+ * Der Nutzer hat fuer nl und es ausdruecklich darauf verzichtet, zwei Muttersprachler dazwischen zu
+ * schalten ([[native-review-two-gate]] gilt weiter fuer alle anderen Sprachen). Nicht abgesichert
+ * sind daher: die Klein-/Grossschreibung nach dem Gedankenstrich (Satzschreibung gewaehlt, weil
+ * beide Sprachen sie fuer Gattungsnamen verlangen — KEINE der beiden hatte bis dahin ueberhaupt
+ * eine Apposition, es gab also kein Hausvorbild), und ob die verkuerzten Wendungen natuerlich
+ * klingen. Die Wortwahl selbst ist NICHT frei erfunden: bis auf zwei Stellen stammt jedes Wort aus
+ * der alten Fassung derselben Zeile.
+ *
+ * Die zwei Ausnahmen, beide mit Grund:
+ *   • es `soaring`: "vuelo a vela" -> "vuelo sin motor". Nicht Geschmack, sondern eine Falle:
+ *     TAIL_BREAKS enthaelt " a " (tschechisch/slowakisch "und") und wendet es blind auf jede
+ *     Sprache an, also schnitt der Clamp mitten im Fachbegriff ("… — vuelo a"). Beide Ausdruecke
+ *     sind im Spanischen ueblich fuer Segelflug.
+ *   • es `fire`: "Meteorología de incendios … índice de peligro de incendio" sagte "incendio"
+ *     zweimal; die neue Fassung sagt es einmal.
+ *
+ * Gegen die Rueckkehr der Ursache: die Zusicherungen unten pruefen nicht den Wortlaut, sondern die
+ * FORM (Name zuerst) und die WIRKUNG (Anteil ueber Budget). Wer eine bessere Formulierung findet,
+ * darf sie eintragen — solange beides haelt.
+ */
+
+const CITY_NAMES = [...new Set(AIR_WORLD_POOL.map((d) => (d as { name: string }).name))];
+const COUNTRY_NAMES = [...new Set(COUNTRIES_STATIC.map((c) => (c as { name: string }).name))];
+
+/** (Sprache, Schluessel, Platzhalter, hoechster erlaubter Anteil ueber Budget). */
+const REWRITTEN: Array<[PageLang, string, "city" | "country", number]> = [
+  ["nl" as PageLang, "confidence.metaTitle", "city", 0.02],
+  ["es" as PageLang, "outdoor.metaTitle", "city", 0.02],
+  ["es" as PageLang, "confidence.metaTitle", "city", 0.02],
+  ["es" as PageLang, "fire.metaTitle", "city", 0.02],
+  ["es" as PageLang, "soaring.metaTitle", "city", 0.02],
+  ["es" as PageLang, "mountain.metaTitle", "city", 0.02],
+  ["es" as PageLang, "farming.metaTitle", "city", 0.02],
+  ["es" as PageLang, "records.metaTitle", "country", 0.02],
+];
+
+describe("die acht nl/es-Titel in Apposition", () => {
+  it("der Korpus ist echt (eine geschrumpfte Stichprobe wuerde Fortschritt vortaeuschen)", () => {
+    expect(CITY_NAMES.length).toBeGreaterThan(2000);
+    expect(COUNTRY_NAMES.length).toBeGreaterThan(200);
+  });
+
+  for (const [lang, key, ph, maxShare] of REWRITTEN) {
+    it(`${lang} ${key}: Name zuerst, und hoechstens ${(maxShare * 100).toFixed(0)} % ueber Budget`, () => {
+      const names = ph === "country" ? COUNTRY_NAMES : CITY_NAMES;
+
+      // FORM: mit einem kurzen Namen bleibt der Titel ungeklemmt, also beginnt er mit dem Namen.
+      // Genau das macht ihn an jeder Listengrenze schneidbar und haelt den Namen im Nominativ.
+      const short = names.slice().sort((a, b) => titleWidth(a) - titleWidth(b))[0];
+      const rendered = ps(lang, key, { [ph]: short });
+      expect(rendered.startsWith(short), `"${rendered}" faengt nicht mit dem Ortsnamen an`).toBe(true);
+
+      // WIRKUNG: der Anteil, der trotzdem ueberlaeuft.
+      const over = names.filter((n) => titleWidth(ps(lang, key, { [ph]: n })) > TITLE_BODY_BUDGET);
+      expect(over.length / names.length).toBeLessThanOrEqual(maxShare);
+    });
+  }
+
+  it("kein umgeschriebener Titel endet auf ein hoehlendes Satzzeichen oder einen Bindestrich", () => {
+    // Der Endschnitt schneidet an der Wortgrenze; ohne die Satzzeichen-Saeuberung in
+    // trimTailKeeping blieb dort ein "—", "," oder "&" stehen und verband den Titel mit nichts.
+    const bad: string[] = [];
+    for (const [lang, key, ph] of REWRITTEN) {
+      const names = ph === "country" ? COUNTRY_NAMES : CITY_NAMES;
+      for (const n of names) {
+        const t = ps(lang, key, { [ph]: n });
+        if (/[\s,;:&/|·\-‐-―]$/u.test(t)) bad.push(`${lang} ${key}: "${t}"`);
+      }
+    }
+    expect(bad.slice(0, 5)).toEqual([]);
+  });
+
+  it("die Gedankenstrich-Form stimmt je Sprache", () => {
+    // nl gehoert zu den Sprachen mit Halbgeviertstrich, es setzt den Geviertstrich.
+    expect(ps("nl" as PageLang, "confidence.metaTitle", { city: "Goa" })).toContain(" – ");
+    expect(ps("es" as PageLang, "outdoor.metaTitle", { city: "Goa" })).toContain(" — ");
+  });
+});

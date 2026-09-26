@@ -83,15 +83,19 @@ const HITS = sweep();
 const OVER = HITS.reduce((s, h) => s + h.over, 0);
 
 /**
- * Measured on the SAMPLE above (every 6th name), 26.09.2026: 2.273 over-budget titles across 220
- * (language, key) pairs. The full sweep over every name gives 14.607 across 316 — this file
- * ratchets the sample, the worksheet reports the full figure.
+ * Measured on the SAMPLE above (every 6th name). The full sweep over every name is in the
+ * worksheet; this file ratchets the sample.
  *
- * The bounds sit just above the measurement on purpose. A first draft allowed 320 keys against an
- * actual 220, which is 45 % slack — a ratchet that loose can never fire, and a guard that cannot
- * fail is documentation wearing a test's clothes.
+ *   v1.35.16  2.273 over-budget titles / 220 pairs   (full sweep: 14.607 / 316)
+ *   v1.35.17  1.661                    / 212         (full sweep: 10.634 / 308)
+ *             \_ Dutch and Spanish rewritten to apposition: those two languages went from
+ *                4.251 over-budget titles to 278, and their worst template from 59 % to 2,3 %.
+ *
+ * The bounds sit just above the measurement on purpose, and they are LOWERED whenever copy lands.
+ * A first draft allowed 320 keys against an actual 220 — 45 % slack, a ratchet that can never
+ * fire, which is documentation wearing a test's clothes.
  */
-const DEBT = { pairs: 2300, keys: 225 };
+const DEBT = { pairs: 1700, keys: 215 };
 
 describe("titles whose lead-in leaves no room for the place name", () => {
   it("the corpora and the key inventory are real (a shrunk sample would fake progress)", () => {
