@@ -22,6 +22,7 @@ import { cityPath, countrySlug } from "@/lib/seo/place-format";
 import { topWorldCities } from "@/lib/db/seo";
 import { discoveryCitiesFor } from "@/lib/seo/discovery-links";
 import { CITIES } from "@/lib/travel-data";
+import { inSuggestScope } from "@/lib/seo/suggest-scope";
 import { curatedSlug } from "@/lib/seo/curated";
 import { stableHash } from "@/lib/seo/stable-hash";
 import { viewCityTarget } from "@/lib/seo/internal-links";
@@ -49,8 +50,12 @@ const N = 12;
  * Der Startpunkt haengt an der Ansicht, damit /rain-nowcast und /flood-risk nicht dieselben
  * zwoelf Staedte und damit nicht dieselben Saetze zeigen.
  */
+/** Die kuratierte Reserve, auf den Betreiberzuschnitt gebracht (26.09.2026,
+ *  lib/seo/suggest-scope): Westeuropa, GB, USA, Kanada, Japan — keine chinesischen Ziele. */
+const SCOPED = CITIES.filter((c) => inSuggestScope(c.countryCode));
+
 function curatedFallback(view: string, n: number) {
-  const start = stableHash(view) % CITIES.length;
+  const start = stableHash(view) % SCOPED.length;
   // SCHRITTWEITE statt am Stueck: die kuratierte Liste ist nach Laendern gruppiert, und zwoelf
   // aufeinanderfolgende Eintraege waren deshalb zwoelf europaeische Staedte — „von Edinburgh im
   // Norden bis Genf im Sueden, 1.082 km" ist auf einer WELT-Ansicht eine armselige Spanne. Eine
@@ -60,11 +65,11 @@ function curatedFallback(view: string, n: number) {
   // sieben Staedte. Also hochzaehlen, bis der groesste gemeinsame Teiler 1 ist.
   const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
   let STEP = 17;
-  while (gcd(STEP, CITIES.length) !== 1) STEP++;
+  while (gcd(STEP, SCOPED.length) !== 1) STEP++;
   const out: Array<{ name: string; countryCode: string; lat: number; lon: number; path: string }> = [];
   const perCountry = new Map<string, number>();
-  for (let i = 0; i < CITIES.length && out.length < n; i++) {
-    const c = CITIES[(start + i * STEP) % CITIES.length];
+  for (let i = 0; i < SCOPED.length && out.length < n; i++) {
+    const c = SCOPED[(start + i * STEP) % SCOPED.length];
     if (out.some((o) => o.name === c.name)) continue;
     // Hoechstens zwei je Land: eine Zeile aus zwoelf spanischen Staedten sagt ueber die
     // Spanne der Werte nichts.
@@ -105,7 +110,17 @@ export async function ViewHubLive({
     : "en";
   const prefix = lang === "en" ? "" : `/${lang}`;
 
-  const pool = (await topWorldCities(72)).filter((c) => Number.isFinite(c.lat) && Number.isFinite(c.lon));
+  // 800 statt 72, dann der Betreiberzuschnitt (Westeuropa, GB, USA, Kanada, Japan; keine
+  // chinesischen Ziele — 26.09.2026). Unter den 72 bevoelkerungsreichsten Orten der WELT liegt
+  // kaum einer im Zuschnitt, die Zeile waere unter die Schwelle von vier gefallen und der Block
+  // waere ganz verschwunden. Dieselbe Zahl und damit derselbe Cache-Eintrag wie in ViewExplore.
+  //
+  // Der Spannensatz darunter lebt weiter, aber enger: zwoelf Staedte von Vancouver bis Neapel
+  // tragen im Winter gut zwanzig Grad Unterschied, "Kairo gegen Oslo" sind es dreissig. Das ist
+  // der Preis dieser Entscheidung, und er steht hier, damit ihn niemand fuer einen Fehler haelt.
+  const pool = (await topWorldCities(800)).filter(
+    (c) => Number.isFinite(c.lat) && Number.isFinite(c.lon) && inSuggestScope(c.countryCode),
+  );
   const picked: Array<{ name: string; countryCode: string; lat: number; lon: number; path: string }> =
     pool.length >= N
       ? discoveryCitiesFor(view, pool, N).map((c) => ({
