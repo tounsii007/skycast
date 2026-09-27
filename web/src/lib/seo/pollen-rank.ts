@@ -14,7 +14,13 @@ export function pollenRank(grains: number | undefined | null): number {
 }
 
 /** Rank → colour ramp (0 = none/muted → 4 = very high/red). */
-export const RANK_COLOR = ["#5b6b8c", ACCENTS.good, ACCENTS.mod, ACCENTS.warn, ACCENTS.bad] as const;
+// Rang 0 ("keine Belastung") war als EINZIGER Eintrag ein fester Hexwert und drehte sich
+// deshalb nicht mit dem Thema. Im dunklen Modus stand der Kartenwert "Keine" damit auf
+// 3,44:1 (20 px, 600) - schwaecher als seine eigene Beschriftung darueber, gemessen am
+// 27.09.2026 auf /de/pollen. `ink-soft` ist der Ton der App fuer "leise", er kippt mit dem
+// Thema (hell #3c4a6b, dunkel #aab4cf) und `tint()` rechnet ueber `color-mix` ohnehin mit
+// CSS-Variablen. Die vier anderen Raenge sind laengst Tokens.
+export const RANK_COLOR = ["var(--color-ink-soft)", ACCENTS.good, ACCENTS.mod, ACCENTS.warn, ACCENTS.bad] as const;
 
 // Die Bandgrenzen von pollenRank als Zahlen — pollenLoad rechnet auf ihnen, damit Einstufung
 // und Balken nie auseinanderlaufen (dieselbe Regel wie POLLUTANT_BANDS auf der Luftseite).

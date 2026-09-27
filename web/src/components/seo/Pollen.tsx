@@ -155,7 +155,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
   const hourlyBars: HourBar[] = hourly.map((h) => ({
     t: h.t,
     pct: Math.max(4, Math.round((h.total / hourlyMax) * 100)),
-    color: h.rank > 0 ? h.color : "#5b6b8c",
+    color: h.rank > 0 ? h.color : "var(--color-ink-soft)",
     // "14:00 · 27/m³ · Beifuss" — die treibende Art nur, wenn sie ueberhaupt fliegt und die
     // Summe nicht ohnehin allein aus ihr besteht.
     label: h.topVal > 0
