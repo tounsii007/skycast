@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
 /**
@@ -93,7 +94,6 @@ describe("what is NOT labelled yet — the same shape elsewhere", () => {
    * visible; a RISE means a new chip copied the pattern.
    */
   it("counts the flags still standing alone beside a city name", () => {
-    const { execSync } = require("node:child_process") as typeof import("node:child_process");
     const files = execSync('git grep -l "<Flag" -- "src/components" || true', { encoding: "utf8" })
       .split(String.fromCharCode(10))
       .filter((f) => f && !f.includes(".test."));

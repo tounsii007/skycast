@@ -1,4 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
+import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { probeUpstream, gateHasData } from "./data-probe";
 
@@ -71,7 +72,6 @@ describe("what is NOT converted yet — the same shape in the other verticals", 
    * If it fails because the number moved, that is the point: update it, and say which way it moved.
    */
   it("counts the routes still gating on a bare fetch result", () => {
-    const { execSync } = require("node:child_process") as typeof import("node:child_process");
     const out = execSync(
       'git grep -l "cityDataRobots\\(Lang\\)\\?(.*has[A-Z][A-Za-z]*Data(" -- "src/app" "src/components" || true',
       { encoding: "utf8" },

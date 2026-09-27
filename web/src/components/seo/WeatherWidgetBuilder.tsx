@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { LOCALES } from "@/lib/i18n";
 
 /**
@@ -55,7 +55,10 @@ export function WeatherWidgetBuilder({ cities, langs }: { cities: BuilderCity[];
   const place = placeFromInput(input);
   const src = place ? embedSrc({ place, lang, unit, theme, days }) : null;
   const height = HEIGHT_BY_DAYS[days] ?? 190;
-  const title = useMemo(() => cities.find((c) => c.place === place)?.label ?? "Weather", [cities, place]);
+  // Ohne useMemo: der React-Compiler konnte die Memoisierung nicht erhalten (die Abhaengigkeit
+  // `place` entsteht im Render) und meldete sie als Fehler. Gespart wird hier ohnehin nichts -
+  // es ist ein `find` ueber die Handvoll Staedte, die der Baukasten anbietet.
+  const title = cities.find((c) => c.place === place)?.label ?? "Weather";
   const snippet = src ? iframeSnippet(src, height, `${title} weather – Weathervio`) : "";
   // The preview frames the same-origin route, so it also works on localhost and staging.
   const previewSrc = place ? embedSrc({ place, lang, unit, theme, days }, "") : null;
