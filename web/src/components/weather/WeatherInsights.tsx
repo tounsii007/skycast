@@ -3,6 +3,7 @@
 // localizes each via insightCopy. Renders real prose in a <section> of <article>s — never a
 // keyword list — so the "information gain" is in the crawlable HTML, not behind hydration.
 // Renders nothing when there are no visible insights (keeps thin days clean).
+import { Activity, CalendarRange, CloudRain, Layers, Thermometer, ThermometerSun, Wind } from "lucide-react";
 import type { WeatherInsight } from "@/lib/weather/insights/types";
 import { insightCopy, INSIGHT_NATIVE_LANGS } from "@/lib/weather/insights/messages";
 
@@ -17,6 +18,24 @@ const CATEGORY_ACCENT: Record<string, string> = {
   climate: "!border-s-violet-400/70",
   "model-consensus": "!border-s-slate-400/70",
   activity: "!border-s-emerald-400/70",
+};
+
+/**
+ * EIN SYMBOL JE GATTUNG — in derselben Farbe wie der Streifen daneben.
+ *
+ * Der farbige Streifen allein traegt die Gattung nur fuer den, der die Zuordnung kennt;
+ * rosa und bernstein nebeneinander sagen "verschieden", nicht "Temperatur" und "Komfort".
+ * Das Symbol benennt sie. Es ist `aria-hidden`: die Ueberschrift des Hinweises sagt dasselbe
+ * in Worten, ein zweites Vorlesen waere Laerm.
+ */
+const CATEGORY_ICON: Record<string, { Icon: typeof Thermometer; cls: string }> = {
+  temperature: { Icon: Thermometer, cls: "text-rose-400" },
+  precipitation: { Icon: CloudRain, cls: "text-sky-400" },
+  wind: { Icon: Wind, cls: "text-teal-400" },
+  comfort: { Icon: ThermometerSun, cls: "text-amber-400" },
+  climate: { Icon: CalendarRange, cls: "text-violet-400" },
+  "model-consensus": { Icon: Layers, cls: "text-slate-400" },
+  activity: { Icon: Activity, cls: "text-emerald-400" },
 };
 
 export function WeatherInsights({ insights, lang }: { insights: WeatherInsight[]; lang: string }) {
@@ -39,17 +58,35 @@ export function WeatherInsights({ insights, lang }: { insights: WeatherInsight[]
       </h2>
       {section.body ? <p className="mt-1 text-sm text-ink-dim">{section.body}</p> : null}
       <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
-        {visible.map((ins) => {
+        {visible.map((ins, i) => {
           const copy = insightCopy(lang, ins.messageKey, ins.values);
           if (!copy) return null;
           const accent = CATEGORY_ACCENT[ins.category] ?? "!border-s-slate-400/70";
+          const { Icon, cls } = CATEGORY_ICON[ins.category] ?? CATEGORY_ICON["model-consensus"];
           return (
             <article
               key={ins.id}
-              className={`metric-tile !border-s-4 ${accent} p-4`}
+              // `insight-in` ist eine CSS-Animation, keine framer-motion: dieser Abschnitt ist
+              // eine SERVER-Komponente, und das ist der Grund, warum seine Prosa im
+              // ausgelieferten HTML steht statt hinter der Hydration. Eine Bewegung, fuer die
+              // man ihn zur Client-Komponente machen muesste, waere den Tausch nicht wert.
+              // Der Versatz je Kachel laeuft ueber eine eigene Eigenschaft, damit die
+              // reduzierte-Bewegung-Regel ihn mit einem Griff auf null setzen kann.
+              style={{ "--insight-delay": `${i * 70}ms` } as React.CSSProperties}
+              // Bei UNGERADER Zahl fuellt die letzte Kachel beide Spalten — dieselbe Regel
+              // wie in der Heute-Karte und in der Glasleiste des Hero, und aus demselben
+              // Grund: ein Raster, das in einem Loch endet, sieht nach Fehler aus. Berlin
+              // hatte am 27.09.2026 genau EINEN Hinweis, und die Karte stand mit 220 px
+              // leerer Flaeche rechts daneben.
+              className={`metric-tile insight-in !border-s-4 ${accent} p-4${
+                visible.length % 2 === 1 && i === visible.length - 1 ? " sm:col-span-2" : ""
+              }`}
             >
-              <h3 className="text-sm font-semibold text-ink">{copy.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-ink-soft">{copy.body}</p>
+              <h3 className="flex items-start gap-2 text-sm font-semibold text-ink">
+                <Icon className={`mt-px size-4 shrink-0 ${cls}`} aria-hidden="true" />
+                <span>{copy.title}</span>
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{copy.body}</p>
             </article>
           );
         })}

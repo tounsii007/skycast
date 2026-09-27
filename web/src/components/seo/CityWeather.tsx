@@ -1453,6 +1453,26 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
       <TodayConditions label={appS["lbl.today"]} items={heuteItems} />
 
+      {/* WAS HEUTE AUFFAELLT — hier, nicht am Seitenende.
+
+          Der Block stand zuletzt ganz unten: nach der FAQ, nach dem Klima-Absatz, nach der
+          Quellenangabe. Gemessen am 27.09.2026 an /de/weather/germany/berlin begann er bei
+          4.253 px auf einer 5.154 px hohen Seite — die Seite war zu 83 % gelesen, bevor der
+          erste Hinweis auftauchte.
+
+          Er lag dort, weil er zum Abschnitt "immergruener Kontext" gezaehlt wurde. Das ist er
+          nicht. Klima-Absatz und Quellenangabe sind fuer diesen Ort immer gleich; die
+          Hinweise rechnet der Motor aus der VORHERSAGE DIESES TAGES ("tagsueber durchweg
+          trocken", "gefuehlt vier Grad kaelter") und aendert sich mit ihr. Das ist dieselbe
+          Art Aussage wie die Warnungen darueber, und fuer die gilt auf dieser Seite schon:
+          "Eine Unwetterwarnung, die man erst nach zwei Minuten Scrollen findet, ist keine."
+
+          Der Einwand, der ihn nach unten gebracht hat — "ein Besucher soll nie an Text vorbei
+          scrollen muessen, um zum Wetter zu kommen" — greift an dieser Stelle nicht: Hero,
+          Stundenleiste, Warnungen und die Heute-Karte stehen bereits darueber. Der Leser
+          bekommt die Deutung, nachdem er die Zahlen hat, nicht davor. */}
+      {!variant && <WeatherInsights insights={weatherInsights} lang={lang} />}
+
       {/* Das Niederschlagsmodul (§29). Serverseitig gegated: an einem klaren Tag steht hier
           nichts im HTML, nicht einmal ein verborgener Kasten. */}
       {nass.show && (
@@ -1743,7 +1763,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     <FaqList faqs={faqs} lang={lang} />
 
       {/* ── Evergreen context, moved BELOW the live weather + FAQ ──────────────────────────
-          Climate intro · data provenance · notable insights. Kept for SEO / answer-engines
+          Climate intro · data provenance. Kept for SEO / answer-engines
           (distinguishing prose) but placed last so a visitor never scrolls past text to reach
           the weather. All blocks are localized and responsive.
 
@@ -1765,7 +1785,6 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <p className="max-w-[75ch] text-xs leading-relaxed text-ink-soft">{provenance}</p>
       )}
 
-      {!variant && <WeatherInsights insights={weatherInsights} lang={lang} />}
       {/* Final banner before the footer (tablet/desktop) + a SECOND mobile ad
           (this is a long page, so it carries 2 ads on small/medium: the in-article
           unit above + this mobile banner). */}
