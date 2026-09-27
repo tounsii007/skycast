@@ -15,6 +15,7 @@ import '../../../core/widgets/weather_background.dart';
 import '../../../core/design/section_heading.dart';
 import '../../../core/design/tokens.dart';
 import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/segmented_row.dart';
 import '../../cities/presentation/cities_screen.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../weather/presentation/widgets/city_search_sheet.dart';
@@ -279,23 +280,20 @@ class _UnitsTile extends StatelessWidget {
     return ListTile(
       leading: Icon(Icons.straighten_rounded, color: AppColors.inkSoft, size: 22),
       title: Text(context.l10n.t('set.units'), style: TextStyle(fontSize: 14.5, color: AppColors.ink)),
-      trailing: Container(
-        padding: const EdgeInsets.all(3),
-        decoration: BoxDecoration(color: AppColors.background, borderRadius: BorderRadius.circular(10)),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          _seg('°C', units == UnitSystem.metric, () => onChange(UnitSystem.metric)),
-          _seg('°F', units == UnitSystem.imperial, () => onChange(UnitSystem.imperial)),
-        ]),
+      // Was two GestureDetectors around Containers: no ripple, no "one of two" role
+      // for a screen reader, and a target about 29 px high — the most-used control in
+      // the settings, and the least operable one.
+      trailing: SizedBox(
+        width: 118,
+        child: SegmentedRow<UnitSystem>(
+          value: units,
+          onChanged: onChange,
+          segments: const [
+            Segment(UnitSystem.metric, label: '°C'),
+            Segment(UnitSystem.imperial, label: '°F'),
+          ],
+        ),
       ),
     );
   }
-
-  Widget _seg(String label, bool active, VoidCallback onTap) => GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-          decoration: BoxDecoration(color: active ? AppColors.primary : Colors.transparent, borderRadius: BorderRadius.circular(8)),
-          child: Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: active ? Colors.white : AppColors.inkDim)),
-        ),
-      );
 }

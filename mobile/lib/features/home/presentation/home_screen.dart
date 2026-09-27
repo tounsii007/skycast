@@ -160,18 +160,29 @@ class _TopBar extends ConsumerWidget {
           ],
           IconAction(Icons.search_rounded,
               outlined: true, label: context.l10n.t('act.search'), onTap: () => showCitySearch(context)),
-          GestureDetector(
-            onTap: () => ref.read(unitsProvider.notifier).toggle(),
-            child: Container(
-              height: 38,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.border)),
-              alignment: Alignment.center,
-              child: Text.rich(TextSpan(children: [
-                TextSpan(text: '°C', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: units == UnitSystem.metric ? AppColors.primary : AppColors.inkDim)),
-                TextSpan(text: ' / ', style: TextStyle(color: AppColors.inkDim)),
-                TextSpan(text: '°F', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: units == UnitSystem.imperial ? AppColors.primary : AppColors.inkDim)),
-              ])),
+          // A button with no button role and a 38 px target. The label says which
+          // unit is active; the role and the size were missing.
+          Semantics(
+            button: true,
+            label: context.l10n.t('set.units'),
+            value: units == UnitSystem.metric ? '°C' : '°F',
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () => ref.read(unitsProvider.notifier).toggle(),
+                child: Container(
+                  height: 44,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.border)),
+                  alignment: Alignment.center,
+                  child: Text.rich(TextSpan(children: [
+                    TextSpan(text: '°C', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: units == UnitSystem.metric ? AppColors.primary : AppColors.inkDim)),
+                    TextSpan(text: ' / ', style: TextStyle(color: AppColors.inkDim)),
+                    TextSpan(text: '°F', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: units == UnitSystem.imperial ? AppColors.primary : AppColors.inkDim)),
+                  ])),
+                ),
+              ),
             ),
           ),
         ],
