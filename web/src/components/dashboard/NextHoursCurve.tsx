@@ -203,8 +203,22 @@ export function NextHoursCurve({
     <div
       ref={wrapRef}
       className="relative mt-3 h-[132px] touch-pan-y sm:h-[150px] lg:h-[168px]"
-      onPointerMove={(e) => e.pointerType !== "touch" && ausZeiger(e.clientX)}
+      // EIN Zeigerhandler fuer alle Arten, keine 48 unsichtbaren Knoepfe.
+      //
+      // Hier stand eine Reihe aus einem <button> je Stunde, damit auch ein Finger die Kurve
+      // abtasten kann. Der UX-Audit vom 27.09.2026 hat sie zu Recht gemeldet: 48 Elemente von
+      // 7 x 132 px, gezaehlt als Bedienelemente unter der Mindestgroesse (WCAG 2.5.8). Sie
+      // waren aber nie welche — `tabIndex={-1}`, `aria-hidden`, ohne eigene Handlung. Ein
+      // <button>, der nicht fokussierbar und fuer Vorleseprogramme unsichtbar ist, ist kein
+      // Knopf, sondern eine Zeigerflaeche mit falschem Etikett.
+      //
+      // `touch-pan-y` auf diesem Rahmen gibt die senkrechte Geste an die Seite ab und behaelt
+      // die waagerechte — also darf der Finger hier mitlesen, ohne das Scrollen zu blockieren.
+      // Wer tastet statt zeigt, liest die Reihe in der sr-only-Tabelle unter der Karte.
+      onPointerDown={(e) => ausZeiger(e.clientX)}
+      onPointerMove={(e) => ausZeiger(e.clientX)}
       onPointerLeave={loesen}
+      onPointerCancel={loesen}
     >
       <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" preserveAspectRatio="none" role="img" aria-label={ariaLabel}>
         <defs>
@@ -329,21 +343,6 @@ export function NextHoursCurve({
         ))}
       </motion.div>
 
-      {/* Tastatur + Zeigegeraet: eine Reihe unsichtbarer Flaechen ueber der Kurve. Ein
-          <svg> mit pointer-events allein liesse sich nicht bedienen ohne Maus. */}
-      <div className="absolute inset-x-0 top-0 flex h-full">
-        {hours.map((h, i) => (
-          <button
-            key={h.time}
-            type="button"
-            tabIndex={-1}
-            aria-hidden
-            className="h-full flex-1 cursor-col-resize"
-            onPointerDown={() => zeigen(i)}
-            onPointerEnter={() => zeigen(i)}
-          />
-        ))}
-      </div>
 
       {tip && <ChartTip anchor={anchor} content={tip} reduced={!!reduce} />}
     </div>
