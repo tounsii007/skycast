@@ -61,14 +61,48 @@ describe("WeatherRadarPreview", () => {
 
   it("waehlt die helle Kartenvariante am Tag und die dunkle in der Nacht", () => {
     // Seit v1.35.27 Esri statt CARTO (das ohne API-Schluessel "API KEY REQUIRED" auf jede
-    // Kachel druckte, mit Status 200). Der Nachweis muss den Anbieter nennen, der WIRKLICH
-    // liefert — er stand nach dem Wechsel noch auf CARTO, und genau das hat dieser Test
-    // gefunden.
+    // Kachel druckte, mit Status 200).
     const { container: hell } = render(<WeatherRadarPreview {...BASIS} scheme="light" />);
     expect(hell.querySelector("img")?.getAttribute("src")).toContain("graylight");
-    expect(hell.textContent).toContain("© Esri · © OpenStreetMap");
     cleanup();
     const { container: dunkel } = render(<WeatherRadarPreview {...BASIS} scheme="dark" />);
     expect(dunkel.querySelector("img")?.getAttribute("src")).toContain("graydark");
+  });
+
+  describe("Kartennachweis", () => {
+    // Der Nachweis muss den Anbieter nennen, der WIRKLICH liefert. Nach dem Wechsel auf Esri
+    // stand hier weiter CARTO; die Teilkorrektur nannte dann Esri, aber nicht die
+    // Datenlieferanten, die Esri ausdruecklich verlangt ("display the names of all data source
+    // providers"). Genau diese Liste prueft der Test — Wort fuer Wort aus dem `copyrightText`
+    // des Dienstes, siehe lib/map-attribution.ts.
+    it("nennt Esri, seine Datenlieferanten und die Esri-Nennung", () => {
+      const { container } = render(<WeatherRadarPreview {...BASIS} scheme="light" />);
+      expect(container.textContent).toContain(
+        "Esri, HERE, Garmin, © OpenStreetMap contributors, and the GIS user community · Powered by Esri",
+      );
+      // Und nicht mehr den Anbieter, dessen Kacheln die Seite nicht ausliefert.
+      expect(container.textContent).not.toMatch(/CARTO/i);
+    });
+
+    it("liegt UNTER der Kachel und verdeckt damit weder Karte noch Ortsnamen", () => {
+      // Die geforderte Liste ist viermal so lang wie die alte Zeile. Ueber der Kachel (absolut,
+      // bottom-3 end-4) waere sie auf einem Telefon in mehreren Zeilen ueber die Karte und in
+      // den Ortsnamen gelaufen — Esri verlangt das Gegenteil ("must not be covered or
+      // obstructed"). Die Probe: der Nachweis steht ausserhalb des Kartenlinks und nicht
+      // absolut positioniert.
+      const { container } = render(<WeatherRadarPreview {...BASIS} />);
+      const zeile = [...container.querySelectorAll("p")].find((el) => el.textContent?.includes("Powered by Esri"));
+      expect(zeile).toBeInTheDocument();
+      expect(zeile!.closest("a")).toBeNull();
+      expect(zeile!.className).not.toMatch(/\babsolute\b/);
+    });
+
+    it("nimmt den Nachweis als Prop, damit er lokalisierbar bleibt", () => {
+      // Heute schreibt Esri keine Formulierung in der Seitensprache vor, darum ist die Vorgabe
+      // sprachinvariant. Der Weg dorthin muss aber offen sein — sonst steckt die Zeile wieder
+      // im JSX, wie die falsche es tat.
+      render(<WeatherRadarPreview {...BASIS} tileCredit="Kacheln: Esri und andere" />);
+      expect(screen.getByText("Kacheln: Esri und andere")).toBeInTheDocument();
+    });
   });
 });

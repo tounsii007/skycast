@@ -18,6 +18,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import type { CityRadarLabels } from "./CityRadarMapCanvas";
 import { RADAR_PROVIDERS, type RadarProviderId } from "@/lib/radar/providers";
+import { CANVAS_TILE_CREDIT } from "@/lib/map-attribution";
 
 const RadarCanvas = lazy(() => import("./CityRadarMapCanvas"));
 
@@ -26,6 +27,12 @@ export interface CityRadarMapProps {
   provider: RadarProviderId | null;
   /** Source note in the page language (radarAttribution). */
   attribution: string;
+  /**
+   * Der Nachweis der Grundkarte. Vorgabe ist der vom Anbieter vorgeschriebene, sprachinvariante
+   * Text (siehe lib/map-attribution.ts); als Prop, damit er denselben Weg gehen kann wie die
+   * Radarzeile daneben, falls Esri je eine Formulierung in der Seitensprache vorschreibt.
+   */
+  tileCredit?: string;
   lat: number;
   lon: number;
   cityName: string;
@@ -45,7 +52,7 @@ export function CityRadarMap(props: CityRadarMapProps) {
   return <CityRadarMapShell {...props} provider={props.provider} />;
 }
 
-function CityRadarMapShell({ provider, attribution, lat, lon, cityName, bcp, heading, intro, labels, dir }: CityRadarMapProps & { provider: RadarProviderId }) {
+function CityRadarMapShell({ provider, attribution, tileCredit = CANVAS_TILE_CREDIT, lat, lon, cityName, bcp, heading, intro, labels, dir }: CityRadarMapProps & { provider: RadarProviderId }) {
   const frameRef = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
 
@@ -87,7 +94,11 @@ function CityRadarMapShell({ provider, attribution, lat, lon, cityName, bcp, hea
           <a href={RADAR_PROVIDERS[provider].href} target="_blank" rel="noopener nofollow" className="underline decoration-dotted underline-offset-2 hover:text-ink-soft">
             {attribution}
           </a>{" "}
-          · © Esri · © OpenStreetMap
+          {/* Die Grundkarte darunter hat einen eigenen Anbieter, und der verlangt seine
+              Datenlieferanten namentlich. Bis v1.35.42 standen hier zwei Namen ("© Esri ·
+              © OpenStreetMap"); HERE, Garmin und die GIS-Community fehlten, die Esri-Nennung
+              ("Powered by Esri") ebenfalls. Siehe lib/map-attribution.ts. */}
+          · {tileCredit}
         </bdi>
       </p>
     </section>

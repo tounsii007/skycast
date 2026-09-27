@@ -24,18 +24,13 @@ import { resolve, join, sep } from "node:path";
 const SRC = resolve(process.cwd(), "src");
 const NO_STORE = /cache:\s*"no-store"/;
 
-/** Comments discuss this pattern constantly — including the note explaining why it was removed.
- *  Only real code counts. */
-function stripComments(src: string): string {
-  const withoutBlocks = src.replace(/\/\*[\s\S]*?\*\//g, " ");
-  return withoutBlocks
-    .split("\n")
-    .filter((l) => {
-      const t = l.trim();
-      return !t.startsWith("//") && !t.startsWith("*");
-    })
-    .join("\n");
-}
+// Die Kommentar-Entfernung stand hier als eigene Kopie und entfernte BLOECKE ZUERST. In
+// lib/api/places.ts — der Datei, wegen der dieser Waechter geschrieben wurde — steht in Zeile 2
+// "(/api/v1/places/*)" in einem ZEILENkommentar; das "/*" darin sah fuer die Regex wie ein
+// Blockanfang aus, und sie verschlang bis zum naechsten "*​/" 2.675 Zeichen echten Code. Der
+// Waechter schaute also an einem Teil ausgerechnet dieser Datei vorbei und blieb dabei gruen.
+// Die gemeinsame Fassung nimmt erst die Zeilen, dann die Bloecke.
+import { stripComments } from "./strip-comments";
 
 function files(dir: string, out: string[] = []): string[] {
   for (const e of readdirSync(dir)) {
@@ -81,5 +76,18 @@ describe("no render-path fetch opts its route out of ISR", () => {
   it("really does strip comments (else the guard would flag its own prose)", () => {
     expect(stripComments('// cache: "no-store"\nconst a = 1;')).not.toMatch(NO_STORE);
     expect(stripComments('const a = { cache: "no-store" };')).toMatch(NO_STORE);
+  });
+
+  it("ein `/*` in einem Zeilenkommentar frisst keinen Code mehr", () => {
+    // Der konkrete Fall aus lib/api/places.ts. Vorher verschwand alles bis zum naechsten
+    // Blockende — hier also die ganze zweite Zeile.
+    const quelle = '// Klient fuer (/api/v1/places/*). Mehr dazu unten.\nconst WERT = 60;\n';
+    expect(stripComments(quelle)).toMatch(/const WERT = 60;/);
+  });
+
+  it("und der Waechter sieht places.ts wirklich ganz", () => {
+    // Gegenprobe am echten Fall: diese Konstante lag im verschluckten Bereich.
+    const code = stripComments(readFileSync(join(SRC, "lib", "api", "places.ts"), "utf8"));
+    expect(code).toMatch(/RETRY_REVALIDATE_S = \d+/);
   });
 });
