@@ -98,8 +98,9 @@ function hash(s: string): number {
 // grammatical reference) is added here. More languages land via the translation pass.
 // ─────────────────────────────────────────────────────────────────────────────────
 
-// The per-language literals live in the auto-generated ./city-page-locales-data.ts
-// (regenerate via scratchpad/gen-city-locales.mjs after a translation change).
+// The per-language literals live in ./city-page-locales-data.ts, which is HAND-MAINTAINED —
+// edit the literals there directly. (This comment used to say "auto-generated … regenerate via
+// scratchpad/gen-city-locales.mjs"; that generator is not in the repo. See the header there.)
 // PROVENANCE covers en + 33 languages; CLIMATE_INTRO covers the 33 non-en
 // languages (English climate intro is served by cityClimateIntro() in city-climate-intro.ts).
 const PROVENANCE = PROVENANCE_DATA;
