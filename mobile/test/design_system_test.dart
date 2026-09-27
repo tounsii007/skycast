@@ -52,6 +52,44 @@ void main() {
     });
   });
 
+  group('IconAction', () {
+    testWidgets('the touch target reaches the platform minimum', (t) async {
+      await t.pumpWidget(_host(Align(
+        child: IconAction(Icons.search_rounded, label: 'Search a place', onTap: () {}),
+      )));
+      final target = t.getSize(find.byType(InkWell));
+      expect(target.width, greaterThanOrEqualTo(44));
+      expect(target.height, greaterThanOrEqualTo(44));
+      // The tile itself stays the size it looks; only the target around it grows.
+      expect(t.getSize(find.byType(IconTile)).width, lessThan(target.width));
+    });
+
+    testWidgets('names itself as a button for a screen reader', (t) async {
+      final handle = t.ensureSemantics();
+      await t.pumpWidget(_host(Align(
+        child: IconAction(Icons.share_rounded, label: 'Share', onTap: () {}),
+      )));
+      expect(find.bySemanticsLabel('Share'), findsWidgets);
+      handle.dispose();
+    });
+
+    testWidgets('taps through', (t) async {
+      var taps = 0;
+      await t.pumpWidget(_host(Align(
+        child: IconAction(Icons.share_rounded, label: 'Share', onTap: () => taps++),
+      )));
+      await t.tap(find.byType(IconAction));
+      expect(taps, 1);
+    });
+
+    testWidgets('outlined sits on the surface, not on a tint', (t) async {
+      await t.pumpWidget(_host(const IconTile(Icons.search_rounded, outlined: true)));
+      final box = t.widget<Container>(find.byType(Container)).decoration as BoxDecoration;
+      expect(box.color, AppColors.surface);
+      expect(t.widget<Icon>(find.byType(Icon)).color, AppColors.inkSoft);
+    });
+  });
+
   group('SectionHeading', () {
     testWidgets('prints the text as given — no capitals pass', (t) async {
       await t.pumpWidget(_host(const SectionHeading('Air quality')));

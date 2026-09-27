@@ -19,6 +19,7 @@ import '../../weather/presentation/providers/weather_providers.dart';
 import '../../weather/presentation/widgets/city_search_sheet.dart';
 import '../../../core/utils/geo.dart';
 import '../../../core/design/section_heading.dart';
+import '../../../core/design/icon_tile.dart';
 import '../../cities/data/world_cities.dart';
 import 'widgets/current_hero.dart';
 import 'widgets/forecast_sections.dart';
@@ -154,11 +155,11 @@ class _TopBar extends ConsumerWidget {
           ),
           const Spacer(),
           if (fc != null) ...[
-            _circleButton(Icons.ios_share_rounded, () => _share(context, fc)),
-            const SizedBox(width: 8),
+            IconAction(Icons.ios_share_rounded,
+                outlined: true, label: context.l10n.t('act.share'), onTap: () => _share(context, fc)),
           ],
-          _circleButton(Icons.search_rounded, () => showCitySearch(context)),
-          const SizedBox(width: 8),
+          IconAction(Icons.search_rounded,
+              outlined: true, label: context.l10n.t('act.search'), onTap: () => showCitySearch(context)),
           GestureDetector(
             onTap: () => ref.read(unitsProvider.notifier).toggle(),
             child: Container(
@@ -177,16 +178,6 @@ class _TopBar extends ConsumerWidget {
       ),
     );
   }
-
-  Widget _circleButton(IconData icon, VoidCallback onTap) => GestureDetector(
-        onTap: onTap,
-        child: Container(
-          width: 38,
-          height: 38,
-          decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.border)),
-          child: Icon(icon, size: 18, color: AppColors.inkSoft),
-        ),
-      );
 
   // Share the current conditions as plain text (native share sheet / Web Share).
   void _share(BuildContext context, Forecast fc) {

@@ -14,6 +14,7 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../../core/design/section_heading.dart';
 import '../../../core/design/tokens.dart';
+import '../../../core/design/view_scaffold.dart';
 import '../../analytics/presentation/analytics_screen.dart';
 import '../../air_quality/presentation/air_quality_screen.dart';
 import '../../air_quality/presentation/pollen_screen.dart';
@@ -60,8 +61,8 @@ class ProfileScreen extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 120),
           children: [
-            Text(l.t('title.settings'), style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.ink)),
-            const SizedBox(height: 16),
+            ViewHeader(icon: Icons.tune_rounded, title: l.t('title.settings')),
+            const SizedBox(height: 18),
             GlassCard(
               strong: true,
               child: Row(children: [

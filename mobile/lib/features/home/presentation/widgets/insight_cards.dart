@@ -71,12 +71,7 @@ class AlertsPreview extends ConsumerWidget {
     if (alerts.isEmpty) {
       return GlassCard(
         child: Row(children: [
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(color: AppColors.success.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(14)),
-            child: Icon(Icons.verified_user_rounded, color: AppColors.success),
-          ),
+          IconTile(Icons.verified_user_rounded, tint: AppColors.success, size: IconTileSize.lg),
           const SizedBox(width: 14),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

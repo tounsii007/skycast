@@ -9,6 +9,7 @@ import '../../../../core/utils/units.dart';
 import '../../../../core/widgets/arc_gauge.dart';
 import '../../../../core/widgets/glass_card.dart';
 import '../../../../core/design/section_heading.dart';
+import '../../../../core/design/icon_tile.dart';
 import '../../../air_quality/domain/pollen.dart';
 import '../../../air_quality/presentation/air_quality_screen.dart';
 import '../../../air_quality/presentation/pollen_screen.dart';
@@ -83,11 +84,7 @@ class PollenMiniCard extends StatelessWidget {
       onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PollenScreen())),
       semanticLabel: '${l.t('sec.pollen')} $band',
       child: Row(children: [
-        Container(
-          width: 40, height: 40,
-          decoration: BoxDecoration(color: color.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(12)),
-          child: Icon(Icons.local_florist_rounded, color: color, size: 22),
-        ),
+        IconTile(Icons.local_florist_rounded, tint: color, size: IconTileSize.md),
         const SizedBox(width: 12),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(l.t('sec.pollen'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.ink)),
@@ -299,12 +296,7 @@ class _Tile extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       child: Row(
         children: [
-          Container(
-            width: 38,
-            height: 38,
-            decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(12)),
-            child: Icon(icon, size: 18, color: AppColors.primary),
-          ),
+          IconTile(icon, size: IconTileSize.md),
           const SizedBox(width: 12),
           Expanded(
             child: Column(

@@ -171,11 +171,7 @@ class _GroupCard extends StatelessWidget {
     return GlassCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Container(
-            width: 38, height: 38,
-            decoration: BoxDecoration(color: color.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(11)),
-            child: Icon(pollenGroupIcon(group), color: color, size: 21),
-          ),
+          IconTile(pollenGroupIcon(group), tint: color, size: IconTileSize.md),
           const SizedBox(width: 12),
           Expanded(child: Text(l.t(pollenGroupKey(group)), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.ink))),
           _pill(l.t(pollenLevelKeys[level]), color),

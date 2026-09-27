@@ -15,6 +15,7 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../../core/widgets/weather_glyph.dart';
+import '../../../core/design/view_scaffold.dart';
 import '../../../shell/nav_provider.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
@@ -213,12 +214,12 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 10, 16, 2),
-                    child: Text(context.l10n.t('title.explore'), style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.ink)),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                    child: Text(context.l10n.t('sub.explore'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
+                    padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
+                    child: ViewHeader(
+                      icon: Icons.explore_rounded,
+                      title: context.l10n.t('title.explore'),
+                      description: context.l10n.t('sub.explore'),
+                    ),
                   ),
                   SizedBox(
                     height: 38,

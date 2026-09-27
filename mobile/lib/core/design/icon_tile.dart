@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
+import 'tokens.dart';
 
 /// Size steps for [IconTile] — the same five the web `IconTile` carries.
 enum IconTileSize { xs, sm, md, lg, xl }
@@ -25,12 +26,17 @@ class IconTile extends StatelessWidget {
   /// leads a page or a hero card, where a wash would read as disabled.
   final bool solid;
 
+  /// Sit on the plain surface with a hairline instead of a tinted wash — for a
+  /// neutral control that should not claim a colour.
+  final bool outlined;
+
   const IconTile(
     this.icon, {
     super.key,
     this.tint,
     this.size = IconTileSize.md,
     this.solid = false,
+    this.outlined = false,
   });
 
   double get _box => switch (size) {
@@ -59,15 +65,78 @@ class IconTile extends StatelessWidget {
       width: _box,
       height: _box,
       decoration: BoxDecoration(
-        color: solid ? c : c.withValues(alpha: fillAlpha),
+        color: outlined
+            ? AppColors.surface
+            : (solid ? c : c.withValues(alpha: fillAlpha)),
         borderRadius: BorderRadius.circular(_box * 0.31),
-        border: solid ? null : Border.all(color: c.withValues(alpha: 0.28)),
+        border: solid
+            ? null
+            : Border.all(color: outlined ? AppColors.border : c.withValues(alpha: 0.28)),
       ),
       child: Center(
         // The glyph carries no semantics of its own: every caller puts the
         // meaning in the neighbouring label, and a second reading of it would
         // only make the screen reader repeat itself.
-        child: Icon(icon, size: _glyph, color: solid ? Colors.white : c),
+        child: Icon(
+          icon,
+          size: _glyph,
+          color: solid
+              ? Colors.white
+              : (outlined ? (tint ?? AppColors.inkSoft) : c),
+        ),
+      ),
+    );
+  }
+}
+
+/// A tappable [IconTile] with a touch target that meets the platform minimum.
+///
+/// Two of these were hand-built at 38 x 38 — the radar player's play button and the
+/// overview's share/locate pair. Thirty-eight pixels is under every platform's
+/// minimum (Material asks 48, Apple 44), and a `GestureDetector` around a `Container`
+/// also gives no ripple, no tooltip and no button role for a screen reader. The tile
+/// stays the size it looks; the target around it grows to 44.
+class IconAction extends StatelessWidget {
+  final IconData icon;
+  final VoidCallback onTap;
+
+  /// The tooltip, and the button's accessible name. Required because a control
+  /// whose only label is a picture is unusable with a screen reader.
+  final String label;
+
+  final Color? tint;
+  final IconTileSize size;
+  final bool outlined;
+
+  const IconAction(
+    this.icon, {
+    super.key,
+    required this.onTap,
+    required this.label,
+    this.tint,
+    this.size = IconTileSize.md,
+    this.outlined = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final tile = IconTile(icon, tint: tint, size: size, outlined: outlined);
+    return Semantics(
+      button: true,
+      label: label,
+      child: Tooltip(
+        message: label,
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(Rd.tile),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+              child: Center(child: tile),
+            ),
+          ),
+        ),
       ),
     );
   }

@@ -14,10 +14,9 @@ import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
-import '../../../core/widgets/sky_app_bar.dart';
-import '../../../core/widgets/weather_background.dart';
 import '../../../core/design/section_heading.dart';
 import '../../../core/design/tokens.dart';
+import '../../../core/design/view_scaffold.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../cities/data/world_cities.dart';
 import '../data/country_outlines.dart';
@@ -189,20 +188,22 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
     final citiesAsync = ref.watch(worldCitiesProvider);
     final outlines = ref.watch(countryOutlinesProvider).asData?.value;
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: SkyAppBar(l.t('title.outlook')),
-      body: WeatherBackground(
-        kind: WeatherKind.clear,
-        isDay: true,
-        child: citiesAsync.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+    return ViewScaffold(
+      icon: Icons.calendar_month_rounded,
+      title: l.t('title.outlook'),
+      description: l.t('sub.outlook'),
+      tint: AppColors.accent,
+      backgroundKind: WeatherKind.clear,
+      children: citiesAsync.when(
+          loading: () => const [Center(child: Padding(padding: EdgeInsets.all(40), child: CircularProgressIndicator()))],
           error: (e, st) {
             logError('outlook', e, st);
-            return ErrorRetry(onRetry: () => ref.invalidate(worldCitiesProvider));
+            return [ErrorRetry(onRetry: () => ref.invalidate(worldCitiesProvider))];
           },
           data: (all) {
-            if (outlines == null) return const Center(child: CircularProgressIndicator());
+            if (outlines == null) {
+              return const [Center(child: Padding(padding: EdgeInsets.all(40), child: CircularProgressIndicator()))];
+            }
             if (_cc.isEmpty) {
               // Only offer countries that have a silhouette, so the map always renders a shape.
               final candidates = all.map((c) => c.cc).toSet().where(outlines.containsKey).toSet();
@@ -211,13 +212,7 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
                 if (mounted) _load(all, outlines);
               });
             }
-            return ListView(
-              padding: const EdgeInsets.fromLTRB(16, 6, 16, 120),
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(l.t('sub.outlook'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
-                ),
+            return <Widget>[
                 Row(
                   children: [
                     _countryButton(context, all),
@@ -241,10 +236,8 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
                 ),
                 const SizedBox(height: 12),
                 _legend(units),
-              ],
-            );
+              ];
           },
-        ),
       ),
     );
   }

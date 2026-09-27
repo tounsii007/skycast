@@ -209,11 +209,7 @@ class SevereScreen extends ConsumerWidget {
   Widget _allClear(AppLocalizations l) => GlassCard(
         strong: true,
         child: Column(children: [
-          Container(
-            width: 64, height: 64,
-            decoration: BoxDecoration(color: AppColors.success.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(20)),
-            child: Icon(Icons.verified_user_rounded, color: AppColors.success, size: 32),
-          ),
+          IconTile(Icons.verified_user_rounded, tint: AppColors.success, size: IconTileSize.xl),
           const SizedBox(height: 14),
           Text(l.t('lbl.allClear'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.ink)),
           const SizedBox(height: 4),

@@ -17,6 +17,7 @@ import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/map_weather_fx.dart';
 import '../../../core/widgets/weather_glyph.dart';
+import '../../../core/design/icon_tile.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../../shell/nav_provider.dart';
@@ -908,14 +909,10 @@ class _Timeline extends StatelessWidget {
         children: [
           Row(
             children: [
-              GestureDetector(
+              IconAction(
+                playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                label: context.l10n.t(playing ? 'act.pause' : 'act.play'),
                 onTap: onPlay,
-                child: Container(
-                  width: 38,
-                  height: 38,
-                  decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(12)),
-                  child: Icon(playing ? Icons.pause_rounded : Icons.play_arrow_rounded, color: AppColors.primary),
-                ),
               ),
               Expanded(
                 child: Slider(

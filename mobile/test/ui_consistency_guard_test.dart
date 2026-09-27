@@ -149,7 +149,31 @@ void main() {
     // number that only ever goes up is an honest record of how far it has got. Raise
     // it when you move another view over; never lower it.
     final all = _painting().map((f) => _codeLines(f.code).join('\n')).join('\n');
-    expect(RegExp(r'\bViewScaffold\(').allMatches(all).length, greaterThanOrEqualTo(12));
+    expect(RegExp(r'\bViewScaffold\(').allMatches(all).length, greaterThanOrEqualTo(13));
+    // And the two views that cannot use the frame — their filter row has to stay put
+    // while the list scrolls — still take the shared head.
+    expect(RegExp(r'\bViewHeader\(').allMatches(all).length, greaterThanOrEqualTo(4));
+  });
+
+  test('no view rolls its own icon tile', () {
+    // The shape appeared five times with five radii and five alphas: a fixed-size
+    // Container with a washed BoxDecoration wrapped straight around an Icon. That is
+    // IconTile, and writing it by hand is how the radii drifted apart.
+    final offenders = <String>[];
+    for (final f in _painting()) {
+      if (f.name == 'icon_tile.dart') continue;
+      final lines = _codeLines(f.code);
+      for (var i = 1; i < lines.length; i++) {
+        if (!lines[i].contains('child: Icon(')) continue;
+        final before = lines.sublist((i - 4).clamp(0, i), i).join(' ');
+        if (before.contains('BoxDecoration') &&
+            before.contains('borderRadius') &&
+            RegExp(r'width:\s*\d').hasMatch(before)) {
+          offenders.add('${f.path}:${i + 1}  ${lines[i].trim()}');
+        }
+      }
+    }
+    expect(offenders, isEmpty, reason: 'Use IconTile:\n${offenders.join('\n')}');
   });
 
   test('a migrated view does not keep its own bar or backdrop', () {
