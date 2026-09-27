@@ -55,3 +55,18 @@ describe("RTL ohne Sperrung", () => {
     expect(CSS).toMatch(/@utility eyebrow\s*\{[^}]*letter-spacing:\s*0\.1em/);
   });
 });
+
+/**
+ * Der Durchgang durch die bidi-Verdachtsfaelle (27.09.2026) fand KEINEN Fehler — und der Grund
+ * steht in einer einzigen Zeile: `.tnum` traegt `unicode-bidi: isolate`. Damit ist jeder Messwert
+ * ein eigener Lauf, und "13°", "92/100", "19 km" behalten ihre Reihenfolge neben arabischem Text.
+ * Auf /ar/weather/germany/berlin haengen 181 Elemente daran.
+ *
+ * Faellt die Zeile weg, merkt es im Deutschen niemand: dort aendert sie nichts. Deshalb steht sie
+ * hier als Zusage.
+ */
+describe("Zahlen als eigener bidi-Lauf", () => {
+  it("haelt `unicode-bidi: isolate` in .tnum", () => {
+    expect(CSS).toMatch(/@utility tnum\s*\{[\s\S]*?unicode-bidi:\s*isolate[\s\S]*?\n\}/);
+  });
+});
