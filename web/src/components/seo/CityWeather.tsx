@@ -31,7 +31,7 @@ import { cityLabelWithRegion, sameNameTwins } from "@/lib/seo/place-disambiguati
 import { comparePartnersOf, isrRotationSeed } from "@/lib/seo/compare-pairs";
 import { compareSuggestLabels } from "@/lib/seo/compare-suggest-i18n";
 import { CityHourly } from "@/app/(en)/weather/[...slug]/CityHourly";
-import { CityLiveCards } from "@/components/seo/CityLiveCards";
+import { CityLiveCards, kuerzeFuerLiveKarten } from "@/components/seo/CityLiveCards";
 import { CityWeatherFallback, type FallbackLabels } from "@/components/seo/CityWeatherFallback";
 import { PrecipBars, TempTrend, HourHeatStrip, WindBars } from "@/components/seo/VariantCharts";
 import { DaylightList } from "@/components/seo/DaylightList";
@@ -1547,7 +1547,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           16-day stats), fed with this city's forecast — see CityLiveCards. */}
       {/* Labelled with the existing localized `details` string (arrow stripped — it is a link
           label elsewhere) so no new key is minted in 34 languages just to name a region. */}
-      <CityLiveCards forecast={fc} place={cityPlace} label={t.details.replace(/\s*[→←]\s*$/, "")} />
+      {/* Gekuerzt — siehe kuerzeFuerLiveKarten: die volle Sechzehn-Tage-Stundenreihe war der
+          groesste Posten der RSC-Nutzlast (385 Eintraege x 15 Felder), gelesen werden davon
+          48 Stunden. Der Server-Baum oberhalb behaelt `fc` unveraendert. */}
+      <CityLiveCards forecast={kuerzeFuerLiveKarten(fc)} place={cityPlace} label={t.details.replace(/\s*[→←]\s*$/, "")} />
 
       {/* Forecast-accuracy feedback — a light user engagement signal per place. */}
       <div className="mt-4"><ForecastFeedback slug={citySlug(city)} cc={city.countryCode} city={cityLoc} /></div>
