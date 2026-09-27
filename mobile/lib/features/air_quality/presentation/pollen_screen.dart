@@ -10,12 +10,11 @@ import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/arc_gauge.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
-import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/weather_background.dart';
 import '../../../core/design/glyph.dart';
 import '../../../core/design/icon_tile.dart';
 import '../../../core/design/section_heading.dart';
+import '../../../core/design/view_scaffold.dart';
 import '../../ai/domain/copilot_engine.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
@@ -43,74 +42,57 @@ class PollenScreen extends ConsumerWidget {
     final forecast = ref.watch(forecastProvider).asData?.value;
     final lang = Localizations.localeOf(context).languageCode;
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: SkyAppBar(l.t('sec.pollen')),
-      body: WeatherBackground(
-        kind: forecast != null ? weatherKind(forecast.current.weatherCode) : WeatherKind.clear,
-        isDay: forecast?.current.isDay ?? true,
-        child: airAsync.when(
-          loading: () => const SkeletonList(),
-          error: (e, st) {
-            logError('pollen', e, st);
-            return ErrorRetry(onRetry: () => ref.invalidate(airQualityProvider));
-          },
-          data: (air) {
-            final pollen = air.pollen;
-            final overall = overallLevel(pollen);
-            final dominant = dominantAllergen(pollen);
-            final ctx = forecast == null
-                ? null
-                : CopilotContext(place: place, forecast: forecast, air: air, units: units, lang: lang);
+    return ViewScaffold(
+      icon: Icons.local_florist_rounded,
+      title: l.t('sec.pollen'),
+      description: l.t('sub.pollen'),
+      tint: AppColors.success,
+      backgroundKind: forecast != null ? weatherKind(forecast.current.weatherCode) : WeatherKind.clear,
+      backgroundIsDay: forecast?.current.isDay ?? true,
+      onRefresh: () async {
+        ref.invalidate(airQualityProvider);
+        ref.invalidate(forecastProvider);
+        ref.invalidate(pollenForecastProvider);
+        await ref.read(airQualityProvider.future);
+      },
+      children: airAsync.when(
+        loading: () => const [SkeletonBlocks()],
+        error: (e, st) {
+          logError('pollen', e, st);
+          return [ErrorRetry(onRetry: () => ref.invalidate(airQualityProvider))];
+        },
+        data: (air) {
+          final pollen = air.pollen;
+          final overall = overallLevel(pollen);
+          final dominant = dominantAllergen(pollen);
+          final ctx = forecast == null
+              ? null
+              : CopilotContext(place: place, forecast: forecast, air: air, units: units, lang: lang);
+          final fc = ref.watch(pollenForecastProvider).asData?.value;
 
-            return RefreshIndicator(
-              color: AppColors.primary,
-              backgroundColor: AppColors.surface,
-              onRefresh: () async {
-                ref.invalidate(airQualityProvider);
-                ref.invalidate(forecastProvider);
-                ref.invalidate(pollenForecastProvider);
-                await ref.read(airQualityProvider.future);
-              },
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-                children: [
-                  Text(l.t('sub.pollen'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
-                  const SizedBox(height: 16),
-                  _hero(l, overall, dominant),
-                  const SizedBox(height: 18),
-                  ...PollenGroup.values.map((g) {
-                    final v = groupValue(pollen, g);
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: _GroupCard(group: g, value: v, pollen: pollen, l: l),
-                    );
-                  }).toList().animate(interval: 80.ms).fadeIn(duration: 320.ms).slideY(begin: 0.1, end: 0, curve: Curves.easeOutCubic),
-                  ...() {
-                    final fc = ref.watch(pollenForecastProvider).asData?.value;
-                    if (fc == null || fc.days.length < 2) return const <Widget>[];
-                    return [
-                      const SizedBox(height: 2),
-                      SectionHeading(l.t('pollen.forecast'), top: 0),
-                      _ForecastStrip(forecast: fc),
-                      const SizedBox(height: 14),
-                    ];
-                  }(),
-                  const SizedBox(height: 2),
-                  SectionHeading(l.t('pollen.season'), top: 0),
-                  _SeasonCalendar(southern: place.latitude < 0, month: forecast?.current.time.month ?? 0),
-                  const SizedBox(height: 14),
-                  if (ctx != null) ...[
-                    const SizedBox(height: 6),
-                    SectionHeading(l.t('pollen.tips'), top: 0),
-                    ...recommendations(ctx).allergy.map(_recRow).toList()
-                        .animate(interval: 60.ms).fadeIn(duration: 260.ms).slideX(begin: 0.05, end: 0, curve: Curves.easeOutCubic),
-                  ],
-                ],
-              ),
-            );
-          },
-        ),
+          return <Widget>[
+            _hero(l, overall, dominant),
+            const SizedBox(height: 18),
+            ...PollenGroup.values.map((g) {
+              final v = groupValue(pollen, g);
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: _GroupCard(group: g, value: v, pollen: pollen, l: l),
+              );
+            }).toList().animate(interval: 80.ms).fadeIn(duration: 320.ms).slideY(begin: 0.1, end: 0, curve: Curves.easeOutCubic),
+            if (fc != null && fc.days.length >= 2) ...[
+              SectionHeading(l.t('pollen.forecast')),
+              _ForecastStrip(forecast: fc),
+            ],
+            SectionHeading(l.t('pollen.season')),
+            _SeasonCalendar(southern: place.latitude < 0, month: forecast?.current.time.month ?? 0),
+            if (ctx != null) ...[
+              SectionHeading(l.t('pollen.tips')),
+              ...recommendations(ctx).allergy.map(_recRow).toList()
+                  .animate(interval: 60.ms).fadeIn(duration: 260.ms).slideX(begin: 0.05, end: 0, curve: Curves.easeOutCubic),
+            ],
+          ];
+        },
       ),
     );
   }

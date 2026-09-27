@@ -144,6 +144,29 @@ void main() {
     );
   });
 
+  test('the pushed views are being moved onto the one page frame', () {
+    // A count, not a rule about every screen: the migration runs in iterations, and a
+    // number that only ever goes up is an honest record of how far it has got. Raise
+    // it when you move another view over; never lower it.
+    final all = _painting().map((f) => _codeLines(f.code).join('\n')).join('\n');
+    expect(RegExp(r'\bViewScaffold\(').allMatches(all).length, greaterThanOrEqualTo(5));
+  });
+
+  test('a migrated view does not keep its own bar or backdrop', () {
+    // ViewScaffold owns both. A view that kept a SkyAppBar as well would draw two
+    // bars, and a second WeatherBackground would run a second particle ticker.
+    final offenders = [
+      for (final f in _painting())
+        // The frame's own file is where both of those legitimately live.
+        if (f.name != 'view_scaffold.dart')
+          if (_codeLines(f.code).join('\n') case final code
+              when code.contains('ViewScaffold(') &&
+                  (code.contains('SkyAppBar(') || code.contains('WeatherBackground(')))
+            f.path,
+    ];
+    expect(offenders, isEmpty, reason: offenders.join('\n'));
+  });
+
   test('the glyph tiles are the ones actually in use', () {
     final all = _painting().map((f) => _codeLines(f.code).join('\n')).join('\n');
     expect(RegExp(r'\bGlyphTile\(').allMatches(all).length, greaterThanOrEqualTo(8));

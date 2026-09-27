@@ -307,12 +307,12 @@ void main() {
     testWidgets('renders the season summary once the forecast is in', (t) async {
       await _pump(t, const AnalyticsScreen());
       expect(find.byType(AnalyticsScreen), findsOneWidget);
-      expect(find.byType(SkeletonList), findsNothing);
+      expect(find.byType(Skeleton), findsNothing);
     });
 
     testWidgets('waits with a skeleton, not a spinner', (t) async {
       await _pump(t, const AnalyticsScreen(), state: Load.pending);
-      expect(find.byType(SkeletonList), findsOneWidget);
+      expect(find.byType(Skeleton), findsWidgets);
     });
 
     testWidgets('offers a retry when the forecast fails', (t) async {
@@ -332,7 +332,7 @@ void main() {
       await _pump(t, const AviationScreen(), state: Load.pending, extra: [
         aviationProvider.overrideWith((ref) => Completer<AviationData>().future),
       ]);
-      expect(find.byType(SkeletonList), findsOneWidget);
+      expect(find.byType(Skeleton), findsWidgets);
     });
 
     testWidgets('offers a retry when the levels fail', (t) async {
@@ -352,7 +352,7 @@ void main() {
       await _pump(t, const LongrangeScreen(), state: Load.pending, extra: [
         longrangeProvider.overrideWith((ref) => Completer<LongrangeData>().future),
       ]);
-      expect(find.byType(SkeletonList), findsOneWidget);
+      expect(find.byType(Skeleton), findsWidgets);
     });
 
     testWidgets('offers a retry when the spine fails', (t) async {
@@ -372,7 +372,7 @@ void main() {
       await _pump(t, const ProScreen(), state: Load.pending, extra: [
         proDataProvider.overrideWith((ref) => Completer<ProData>().future),
       ]);
-      expect(find.byType(SkeletonList), findsOneWidget);
+      expect(find.byType(Skeleton), findsWidgets);
     });
 
     testWidgets('offers a retry when the pro fields fail', (t) async {
@@ -392,7 +392,7 @@ void main() {
       await _pump(t, const HistoryScreen(), state: Load.pending, extra: [
         historyProvider.overrideWith((ref, days) => Completer<History>().future),
       ]);
-      expect(find.byType(SkeletonList), findsOneWidget);
+      expect(find.byType(Skeleton), findsWidgets);
     });
 
     testWidgets('offers a retry when the archive fails', (t) async {
@@ -412,7 +412,7 @@ void main() {
       await _pump(t, const ClimateScreen(), state: Load.pending, extra: [
         climateProvider.overrideWith((ref) => Completer<ClimateData>().future),
       ]);
-      expect(find.byType(SkeletonList), findsOneWidget);
+      expect(find.byType(Skeleton), findsWidgets);
     });
   });
 
@@ -424,7 +424,7 @@ void main() {
 
     testWidgets('waits with a skeleton', (t) async {
       await _pump(t, const HourlyDetailScreen(), state: Load.pending);
-      expect(find.byType(SkeletonList), findsOneWidget);
+      expect(find.byType(Skeleton), findsWidgets);
     });
 
     testWidgets('offers a retry when the forecast fails', (t) async {

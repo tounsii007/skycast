@@ -24,6 +24,27 @@ class SkeletonList extends StatelessWidget {
       );
 }
 
+/// The same blocks as [SkeletonList] without a scroll view of its own — for a view
+/// whose page frame already scrolls, where a nested ListView would swallow the drag
+/// and pin the header in place.
+class SkeletonBlocks extends StatelessWidget {
+  /// Heights of the placeholder blocks, top to bottom. The default is the rhythm of
+  /// the data screens: a hero, a chart, two card-sized blocks.
+  final List<double> blocks;
+
+  const SkeletonBlocks({super.key, this.blocks = const [96, 150, 120, 120]});
+
+  @override
+  Widget build(BuildContext context) => Column(
+        children: [
+          for (var i = 0; i < blocks.length; i++) ...[
+            if (i > 0) const SizedBox(height: 14),
+            Skeleton(height: blocks[i]),
+          ],
+        ],
+      );
+}
+
 class Skeleton extends StatelessWidget {
   final double height;
   final double? width;
