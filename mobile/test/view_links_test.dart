@@ -89,6 +89,18 @@ void main() {
     expect(orphans, isEmpty, reason: 'nothing links to: ${orphans.join(', ')}');
   });
 
+  test('the table is in the order the settings list is curated in', () {
+    // The settings list is generated from AppView.values, so the enum order IS the
+    // list order: the board first, then the specialist views, then the hazards. If
+    // someone appends a view to the end of the enum it lands at the end of the list,
+    // which is the intent — but reordering the enum reorders the user's list, and that
+    // should be a decision, not a side effect.
+    expect(AppView.values.first, AppView.pro);
+    expect(AppView.values.last, AppView.flood);
+    expect(AppView.values.indexOf(AppView.severe),
+        greaterThan(AppView.values.indexOf(AppView.climate)));
+  });
+
   testWidgets('ExploreMore draws a row per link, and nothing at all when empty', (t) async {
     var opened = 0;
     await t.pumpWidget(_host(ExploreMore(

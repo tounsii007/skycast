@@ -34,7 +34,7 @@ class ProScreen extends ConsumerWidget {
 
     return ViewScaffold(
       icon: Icons.workspace_premium_rounded,
-      title: l.t('title.pro'),
+      title: l.t('center.pro'),
       description: l.t('sub.pro'),
       tint: AppColors.warning,
       backgroundKind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,

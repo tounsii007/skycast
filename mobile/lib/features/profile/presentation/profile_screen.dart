@@ -15,24 +15,11 @@ import '../../../core/widgets/weather_background.dart';
 import '../../../core/design/section_heading.dart';
 import '../../../core/design/tokens.dart';
 import '../../../core/design/view_scaffold.dart';
-import '../../analytics/presentation/analytics_screen.dart';
-import '../../air_quality/presentation/air_quality_screen.dart';
-import '../../air_quality/presentation/pollen_screen.dart';
-import '../../aviation/presentation/aviation_screen.dart';
 import '../../cities/presentation/cities_screen.dart';
-import '../../cities/presentation/countries_screen.dart';
-import '../../compare/presentation/compare_screen.dart';
-import '../../flood/presentation/flood_screen.dart';
-import '../../weather/presentation/hourly_detail_screen.dart';
-import '../../climate/presentation/climate_screen.dart';
-import '../../history/presentation/history_screen.dart';
-import '../../longrange/presentation/longrange_screen.dart';
-import '../../outlook/presentation/outlook_screen.dart';
-import '../../pro/presentation/pro_screen.dart';
-import '../../severe/presentation/severe_screen.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../weather/presentation/widgets/city_search_sheet.dart';
 import 'connection_sheet.dart';
+import '../../../shell/view_links.dart';
 
 /// App version read from the bundle (pubspec) at runtime — never goes stale.
 final appVersionProvider =
@@ -105,51 +92,20 @@ class ProfileScreen extends ConsumerWidget {
             _section(l.t('sec.centers')),
             GlassCard(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+              // Fifteen hand-written rows, each repeating a glyph, an l10n key and a
+              // route that view_links.dart already holds — and the one place where the
+              // list and the view it opens could drift apart on the name. Generated
+              // now, in the enum's own order.
               child: Column(children: [
-                _tile(Icons.workspace_premium_rounded, l.t('center.pro'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ProScreen()))),
-                _divider(),
-                _tile(Icons.flight_rounded, l.t('page.flightTitle'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AviationScreen()))),
-                _divider(),
+                // The map is a TAB, not a pushed view: it is reached sideways, so it
+                // cannot come out of the same table.
                 _tile(Icons.public_rounded, l.t('center.cities'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CitiesScreen()))),
-                _divider(),
-                _tile(Icons.compare_arrows_rounded, l.t('center.compare'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CompareScreen()))),
-                _divider(),
-                _tile(Icons.flag_rounded, l.t('title.countries'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CountriesScreen()))),
-                _divider(),
-                _tile(Icons.calendar_month_rounded, l.t('center.outlook'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const OutlookScreen()))),
-                _divider(),
-                _tile(Icons.timeline_rounded, l.t('page.longrangeTitle'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const LongrangeScreen()))),
-                _divider(),
-                _tile(Icons.bar_chart_rounded, l.t('title.analytics'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AnalyticsScreen()))),
-                _divider(),
-                _tile(Icons.table_rows_rounded, l.t('title.hourlyDetail'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HourlyDetailScreen()))),
-                _divider(),
-                _tile(Icons.history_rounded, l.t('page.historyTitle'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HistoryScreen()))),
-                _divider(),
-                _tile(Icons.eco_outlined, l.t('page.climateTitle'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ClimateScreen()))),
-                _divider(),
-                _tile(Icons.eco_rounded, l.t('title.airQuality'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AirQualityScreen()))),
-                _divider(),
-                _tile(Icons.local_florist_rounded, l.t('sec.pollen'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PollenScreen()))),
-                _divider(),
-                _tile(Icons.warning_amber_rounded, l.t('title.severe'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SevereScreen()))),
-                _divider(),
-                _tile(Icons.water_rounded, l.t('common.floodRisk'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const FloodScreen()))),
+                    onTap: () => Navigator.of(context)
+                        .push(MaterialPageRoute(builder: (_) => const CitiesScreen()))),
+                for (final v in AppView.values) ...[
+                  _divider(),
+                  _tile(v.icon, l.t(v.titleKey), onTap: () => v.open(context)),
+                ],
               ]),
             ),
             const SizedBox(height: 18),
