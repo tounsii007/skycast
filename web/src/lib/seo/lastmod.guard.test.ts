@@ -1,8 +1,55 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { CITY_DAILY_CHUNKS } from "./lastmod";
+import { CITY_DAILY_CHUNKS, CONTENT_EPOCH, CONTENT_EPOCH_MAX_AGE_DAYS, contentEpochAgeDays } from "./lastmod";
 import { CHUNK, TOP_CITY_LOCALIZED } from "./sitemap-source";
+
+/**
+ * ── Die Epoche darf nicht verfallen ───────────────────────────────────────────────────────────
+ *
+ * CONTENT_EPOCH ist das <lastmod> von ~180 Chunks und ~700k URLs. Sie wird von Hand gepflegt, und
+ * genau deshalb ist sie dreimal liegengeblieben (26.08., 05.09., 27.09.2026) — lastmod.test.ts
+ * prueft nur, dass die Kategorien sie TRAGEN, nie ob sie noch stimmt.
+ *
+ * Was das kostet, gemessen am 27.09.2026 im Bing-Webmaster-Bericht: 83 Seiten als „Important pages
+ * missing in sitemaps" gemeldet, davon 14 der 50 einsehbaren laengst als <loc> in der Datei. Bing
+ * hatte climate-0, mountains-0 und countries-0 zuletzt am 07.09. geholt und kam nicht wieder, weil
+ * das Datum sich nicht bewegte — waehrend der Inhalt dieser Chunks laufend wandert, denn sie werden
+ * aus der Ortsdatenbank gebaut. Das Datum behauptete Stillstand ueber eine Liste, die sich geaendert
+ * hatte.
+ *
+ * Dieser Test laeuft mit dem Kalender ab. Das ist ABSICHT — siehe CONTENT_EPOCH_MAX_AGE_DAYS.
+ */
+describe("CONTENT_EPOCH bleibt ein Signal und wird kein Fossil", () => {
+  it("ist nicht aelter als CONTENT_EPOCH_MAX_AGE_DAYS", () => {
+    const age = contentEpochAgeDays();
+    expect(
+      age,
+      `CONTENT_EPOCH steht auf ${CONTENT_EPOCH} und ist damit ${age} Tage alt (erlaubt: ` +
+        `${CONTENT_EPOCH_MAX_AGE_DAYS}).\n` +
+        `\nDas ist KEIN Testfehler, sondern die faellige Pflege: seitdem ist strukturell etwas an ` +
+        `den Seiten passiert, und die Sitemap sagt der Suchmaschine das Gegenteil.\n` +
+        `\nZu tun: in src/lib/seo/lastmod.ts die Zeile\n` +
+        `    export const CONTENT_EPOCH = "${CONTENT_EPOCH}";\n` +
+        `auf das heutige Datum setzen und im Kommentar darueber NENNEN, was sich geaendert hat — ` +
+        `die Begruendung ist der Teil, der den Wert vor der naechsten Entwertung schuetzt.\n` +
+        `\nNicht: diesen Test loeschen oder die Schwelle hochsetzen. Er ist die einzige Stelle, an ` +
+        `der das Versaeumnis ueberhaupt auffaellt — dreimal ist es ohne ihn durchgegangen.`,
+    ).toBeLessThanOrEqual(CONTENT_EPOCH_MAX_AGE_DAYS);
+  });
+
+  it("liegt nicht in der Zukunft", () => {
+    // Ein Datum, das vorauslaeuft, ist derselbe kaputte Signalweg wie eines, das nachhinkt — nur in
+    // die andere Richtung (der Kommentarkopf in lastmod.ts sagt das seit dem 19.08. ausdruecklich).
+    expect(contentEpochAgeDays()).toBeGreaterThanOrEqual(0);
+  });
+
+  it("ist ein reines ISO-Datum ohne Zeitanteil", () => {
+    // categorySitemapMeta haengt `T00:00:00.000Z` an. Stuende hier schon eine Zeit, entstuende ein
+    // ungueltiges <lastmod>, und zwar in JEDEM Chunk auf einmal.
+    expect(CONTENT_EPOCH).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+});
 
 /**
  * CITY_DAILY_CHUNKS is a chunk COUNT, but the thing it means is a population RANK — "the top

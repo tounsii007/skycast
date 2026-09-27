@@ -54,7 +54,48 @@ export interface CategorySitemapMeta {
 // Die Kehrseite ist bekannt und bleibt richtig: ein Sprung erklaert ~700k URLs fuer frisch. Das
 // ist der Preis dafuer, dass das Datum ueberhaupt ein Signal ist — es darf nur nicht bei JEDEM
 // ISR-Neubau passieren, und genau das tut es nicht.
-export const CONTENT_EPOCH = "2026-09-05";
+//
+// 2026-09-27: das DRITTE Mal dasselbe Versaeumnis (26.08., 05.09., heute) — und diesmal mit einem
+// Preis, den die beiden Male davor nicht hatten. Bing Webmaster meldete 83 „Important pages missing
+// in sitemaps"; von den 50 einsehbaren stehen 14 laengst als <loc> in der Datei. Der Grund steht im
+// Bing-Sitemap-Bericht: climate-0, mountains-0, countries-0 & Co. wurden zuletzt am 07.09. geholt.
+// Bing kommt nicht wieder, weil das <lastmod> sich nicht bewegt — waehrend der INHALT der Chunks
+// laufend wandert (sie werden aus der Ortsdatenbank gebaut, nicht aus einer Datei). Genau das ist
+// die Luege, die das Datum erzaehlt: nicht „zu alt", sondern „behauptet Stillstand ueber eine Liste,
+// die sich geaendert hat". Bings eigener Rat dazu, woertlich: „Verify that your sitemaps are
+// refreshed at least once a day and include all relevant URLs published on your website."
+//
+// Seit dem 05.09. gelandet: v1.26.x–v1.35.x. Das Hero-Redesign, die vereinheitlichten
+// Nebenansichten, zwei UX-Runden ueber Haupt- und Nebenansichten, die Sprach-Volldurchsicht ueber
+// 30 Sprachen, der Faktenmotor der Sammel-Hubs, 132 zusammengelegte Doppel-Ortsseiten.
+//
+// WARUM ES DREIMAL PASSIEREN KONNTE: lastmod.test.ts prueft, dass die Kategorien diese Konstante
+// TRAGEN — nie, ob sie noch stimmt. Ein Wert, den nur ein Mensch pflegen kann und den kein Test
+// anmahnt, verfaellt lautlos. Der Waechter dagegen steht jetzt in lastmod.guard.test.ts
+// (CONTENT_EPOCH_MAX_AGE_DAYS).
+export const CONTENT_EPOCH = "2026-09-27";
+
+/**
+ * Ab wann der Waechter die Epoche anmahnt.
+ *
+ * 30 Tage ist kein Qualitaetsmass, sondern eine Reissleine: in einem Monat landen auf diesem Repo
+ * mehrere hundert Commits, und die drei belegten Vorfaelle lagen bei 10, 22 und 21 Tagen. Die
+ * Schwelle ist bewusst LOCKER — sie soll im normalen Rhythmus nie zufaellig greifen, damit niemand
+ * in Versuchung kommt, den Waechter abzuschalten statt die Konstante zu pflegen. Wer sie greifen
+ * sieht, hat einen Monat lang deployt, ohne der Suchmaschine einen Grund zum Wiederkommen zu geben.
+ *
+ * Ein kalenderabhaengiger Test wird irgendwann ohne Codeaenderung rot — das ist hier die ABSICHT
+ * und nicht der Nebeneffekt: der Ablauf IST das Signal. Er nennt in der Meldung die eine Zeile, die
+ * zu aendern ist, damit die Reaktion „Datum setzen" naeherliegt als „Test loeschen".
+ */
+export const CONTENT_EPOCH_MAX_AGE_DAYS = 30;
+
+/** Alter der Epoche in ganzen Tagen, gemessen gegen `now` (UTC-Mitternacht gegen UTC-Mitternacht). */
+export function contentEpochAgeDays(now: Date = new Date()): number {
+  const epoch = Date.parse(`${CONTENT_EPOCH}T00:00:00.000Z`);
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  return Math.floor((today - epoch) / 86_400_000);
+}
 
 // Categories whose pages embed a live forecast → genuinely fresh every day.
 //
