@@ -9,6 +9,7 @@ import { localizedCondition, effectivePop } from "@/lib/weather-codes";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { BarSeries } from "@/components/ui/BarSeries";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { NextHoursCurve } from "@/components/dashboard/NextHoursCurve";
 
 // Warm amber for the temperature card's breathing edge (matches the heatmap's hot end).
 const ACCENT_WARM = "#ff9f43";
@@ -27,79 +28,62 @@ function forwardHours(forecast: NonNullable<ReturnType<typeof useForecastData>["
 }
 
 /**
- * 48-hour temperature ribbon — a glanceable heatmap (one colour-ramped cell per
- * hour, night cells dimmed) that complements the detailed 24h HourlyStrip and
- * the 16-day chart with a compact "where's the heat" view. Fills the otherwise
- * empty space beside the tall 16-day list on wide screens.
+ * Die naechsten 48 Stunden als Kurve — die Karte, die ihren Titel wieder einloest.
+ *
+ * Sie zeigte zuletzt drei Kaesten (Vormittag/Nachmittag/Abend) und eine Min/Max-Zeile,
+ * unter der Ueberschrift "Temperatur der naechsten 48 Stunden". Die Zeichnung selbst fehlte:
+ * ein frueheres Farbband aus 48 Zellen war zu Recht entfernt worden, weil sich daraus nichts
+ * ablesen liess. Die Form dazwischen — lesbare Zeichnung — steht jetzt in NextHoursCurve,
+ * mit Nachtbaendern, beschrifteten Extremwerten und einer Linie in der Temperaturrampe des
+ * Hauses. Die drei Kaesten sind damit ueberzaehlig: sie sagten in drei Zahlen, was die Kurve
+ * in achtundvierzig sagt.
  */
 export function NextHoursTempCard() {
   const { forecast, loading } = useForecastData();
   const { units } = useLocation();
-  const { t, tag } = useLocale();
-  if (loading || !forecast) return <Skeleton className="h-[188px] rounded-3xl glass" />;
+  const { t, tag, code } = useLocale();
+  if (loading || !forecast) return <Skeleton className="h-[232px] rounded-3xl glass" />;
   const hours = forwardHours(forecast, 48);
   if (!hours.length) return null;
   const temps = hours.map((h) => h.temperature);
   const tMin = Math.min(...temps);
   const tMax = Math.max(...temps);
-  // Daypart min/max across the 48h window, bucketed by the PLACE's local hour
-  // (morning 06–11, afternoon 12–17, evening 18–23). Hour read via a fixed en-US
-  // 24h zoned formatter so non-Latin digit locales (ar/fa) still parse an integer,
-  // and both providers' time formats (naive-local Open-Meteo / UTC-Z met.no) resolve.
-  const localHour = (iso: string) => parseInt(fmtZoned(iso, "en-US", { hour: "2-digit", hour12: false }, forecast.timezone), 10);
-  const dpBuckets: Record<string, number[]> = { morning: [], afternoon: [], evening: [] };
-  for (const h of hours) {
-    const hh = localHour(h.time);
-    if (hh >= 6 && hh <= 11) dpBuckets.morning.push(h.temperature);
-    else if (hh >= 12 && hh <= 17) dpBuckets.afternoon.push(h.temperature);
-    else if (hh >= 18 && hh <= 23) dpBuckets.evening.push(h.temperature);
-  }
-  const dpRange = (a: number[]) => (a.length ? { min: Math.min(...a), max: Math.max(...a) } : null);
-  const dayparts = [
-    { key: "pro.daypart.morning", range: dpRange(dpBuckets.morning) },
-    { key: "pro.daypart.afternoon", range: dpRange(dpBuckets.afternoon) },
-    { key: "pro.daypart.evening", range: dpRange(dpBuckets.evening) },
-  ];
   return (
     <GlassCard edge="breathe" edgeColor={ACCENT_WARM} className="group flex flex-col">
       {/* Ohne Symbol-Abzeichen: auf der Uebersicht trug es nur diese Karte — keine andere Karte
           der Ansicht hat eines (21.09.2026). */}
       <CardLabel>{t("pro.temp48.title")}</CardLabel>
-      {/* KEIN Farbband mehr. 48 Zellen ohne Zahlen, mit einer Achse, die nur jede achte
-          Stunde beschriftet — abgelesen werden konnte daraus nichts als "es wird waermer",
-          und dafuer sagen die drei Kacheln darunter zwei Zeilen tiefer schon konkrete Grade.
-          Der Griff nach dem Scrub-Werkzeug (antippen und halten, um EINE Stunde zu erfahren)
-          war auf dem Telefon ohnehin unauffindbar; die Stundenprognose in der Hauptspalte
-          nennt dieselben Stunden im Klartext.
-
-          Geblieben ist genau das, was ohne Interaktion lesbar war: Min/Max ueber die 48
-          Stunden und die drei Tagesabschnitte. */}
+      {/* Min/Max als LESEZEILE der Karte — sie steht ueber der Kurve, nicht unter ihr, weil
+          sie die Aussage ist und die Kurve die Begruendung. */}
       <div className="mt-2 flex items-center gap-4 text-xs text-ink-dim">
         <span className="tnum whitespace-nowrap">{t("chart.low")} <span className="font-semibold text-ink-soft">{fmtTemp(tMin, units, true, tag)}</span></span>
         <span className="tnum whitespace-nowrap">{t("chart.high")} <span className={hotCls("font-semibold text-ink-soft", tMax)} style={hotStyle(tMax)}>{fmtTemp(tMax, units, true, tag)}</span></span>
       </div>
-      {/* Per-daypart min/max across the 48h window. grid-cols-3 with a fixed
-          minmax(0,1fr) track + truncating labels + non-wrapping values, so three
-          tiles never overlap or overflow even in the narrowest dashboard column. */}
-      {/* Dieselbe Kachel wie "Heute" direkt darueber (metric-tile). Hier stand eine eingelassene
-          Flaeche mit eigenem Radius (20 px statt 16) und 6 px Innenabstand — auf der Uebersicht
-          lagen die beiden Kachelarten eine Karte auseinander (21.09.2026). */}
-      <dl className="mt-3 grid grid-cols-3 gap-2.5">
-        {dayparts.map((d) => (
-          <div key={d.key} className="metric-tile min-w-0 px-2 py-2.5 text-center">
-            <dt className="truncate text-[11px] font-medium text-ink-dim">{t(d.key)}</dt>
-            {d.range ? (
-              <dd className="tnum mt-0.5 whitespace-nowrap text-xs font-semibold">
-                <span style={{ color: tempInk(d.range.min) }}>{fmtTemp(d.range.min, units, false, tag)}°</span>
-                <span className="text-ink-dim">–</span>
-                <span style={{ color: tempInk(d.range.max) }}>{fmtTemp(d.range.max, units, false, tag)}°</span>
-              </dd>
-            ) : (
-              <dd className="mt-0.5 text-xs text-ink-dim">—</dd>
-            )}
-          </div>
-        ))}
-      </dl>
+      {/* Die drei Kaesten (Vormittag/Nachmittag/Abend) sind hier weg. Sie waren der Ersatz
+          fuer eine Grafik, die niemand lesen konnte — jetzt gibt es die Grafik, und sie sagt
+          dasselbe genauer: welche Stunde warm ist, nicht welcher Drittel-Tag. */}
+      <NextHoursCurve
+        hours={hours}
+        timezone={forecast.timezone}
+        tag={tag}
+        code={code}
+        units={units}
+        labels={{ low: t("chart.low"), high: t("chart.high"), now: t("lbl.now") }}
+        ariaLabel={`${t("pro.temp48.title")}: ${t("chart.low")} ${fmtTemp(tMin, units, true, tag)}, ${t("chart.high")} ${fmtTemp(tMax, units, true, tag)}`}
+      />
+      {/* Die Stundenreihe zusaetzlich als Tabelle fuer Vorleseprogramme — die Kurve ist ein
+          Bild, und ein Bild kann man nicht durchblaettern. */}
+      <table className="sr-only">
+        <caption>{t("pro.temp48.title")}</caption>
+        <tbody>
+          {hours.map((h) => (
+            <tr key={h.time}>
+              <th scope="row">{fmtZoned(h.time, tag, { weekday: "short", hour: "2-digit", minute: "2-digit" }, forecast.timezone)}</th>
+              <td>{fmtTemp(h.temperature, units, true, tag)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </GlassCard>
   );
 }
