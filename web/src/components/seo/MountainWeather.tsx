@@ -304,7 +304,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
                   tip={{ label: m(b.altitudeM), value: `${n(b.tempC, 1)} °C`, sub: b.windKmh != null ? `${p("wind")} ${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir, lang) : ""}`.trim() : undefined, accent: cold ? "#7fb2ff" : ACCENTS.info }}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-16 shrink-0 text-right text-[11px] font-semibold tabular-nums text-ink-soft">{m(b.altitudeM)}{b.base && <span className="ms-1 text-[10px] font-normal text-ink-dim">·{p("baseShort")}</span>}</div>
+                    <div className="w-16 shrink-0 text-end text-[11px] font-semibold tabular-nums text-ink-soft">{m(b.altitudeM)}{b.base && <span className="ms-1 text-[10px] font-normal text-ink-dim">·{p("baseShort")}</span>}</div>
                     <div className="relative h-6 flex-1 overflow-hidden rounded-md" style={{ background: tint(c, 8) }}>
                       {/* Die Nulllinie in der Mitte — die einzige Grenze, die am Berg zaehlt. */}
                       <span aria-hidden="true" className="absolute inset-y-0 left-1/2 w-px" style={{ background: "var(--color-ink)", opacity: 0.3 }} />

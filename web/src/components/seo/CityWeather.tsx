@@ -1463,7 +1463,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       {/* The page's lead paragraph. Still `data-speakable` and still the first prose after the
           H1 — it simply sits under the live numbers now instead of pushing them past the fold. */}
       <div>
-        <p data-speakable className="max-w-[75ch] text-sm text-ink-soft">{vLead ?? summary}</p>
+        {/* `leading-relaxed` wie die drei Absaetze weiter unten auf derselben Seite: dieser hier
+            ist auf 75 Zeichen gekappt, also ausdruecklich als Fliesstext gemeint, stand aber als
+            einziger auf der Tailwind-Vorgabe fuer `text-sm` (20/14 = 1,43). */}
+        <p data-speakable className="max-w-[75ch] text-sm leading-relaxed text-ink-soft">{vLead ?? summary}</p>
         {windowContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{windowContext}</p>}
       </div>
 

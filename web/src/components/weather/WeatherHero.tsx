@@ -215,7 +215,7 @@ export function WeatherHero({
               // Rest zu — gemessen am 20.09.2026 auf der Uebersicht bei 390 px, wo "Marburg"
               // und die Zeit einander ueberlappten. Jetzt darf sie schrumpfen und umbrechen,
               // und sie nimmt hoechstens 45 % der Zeile: der Ort ist die wichtigere Angabe.
-              className="max-w-[45%] shrink text-right text-[13px] leading-tight max-[359px]:max-w-full max-[359px]:text-left sm:text-sm"
+              className="max-w-[45%] shrink text-end text-[13px] leading-tight max-[359px]:max-w-full max-[359px]:text-start sm:text-sm"
               style={{ color: surface.secondaryText }}
               suppressHydrationWarning
             >

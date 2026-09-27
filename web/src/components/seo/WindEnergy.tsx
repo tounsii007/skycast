@@ -338,7 +338,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
                   tip={{ label: `${b.heightM} m`, value: kmh(b.windKmh), sub: `${p("capacityFactor")} ${pct(cfHere)}${rHere ? ` · ${p(`rating.${rHere.key}`)}` : ""}${b.windDir != null ? ` · ${compass(b.windDir, lang)}` : ""}${isHub ? ` · ${p("hubShort")}` : ""}`, accent }}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-16 shrink-0 text-right text-[11px] font-semibold tabular-nums text-ink-soft">{b.heightM} m{isHub && <span className="ms-1 text-[10px] font-normal text-ink-dim">·{p("hubShort")}</span>}</div>
+                    <div className="w-16 shrink-0 text-end text-[11px] font-semibold tabular-nums text-ink-soft">{b.heightM} m{isHub && <span className="ms-1 text-[10px] font-normal text-ink-dim">·{p("hubShort")}</span>}</div>
                     <div className="h-6 flex-1 overflow-hidden rounded-md" style={{ background: tint(accent, 10) }}>
                       <div className="flex h-full min-w-fit items-center rounded-md px-2" style={{ width: `${widthPct}%`, background: `linear-gradient(to right, ${tint(accent, 40)}, ${accent})` }}>
                         <span className="tnum text-[11px] font-bold text-white/95 [text-shadow:0_1px_2px_rgba(0,0,0,0.4)]">{n(b.windKmh)}</span>

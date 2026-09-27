@@ -400,7 +400,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
                   <li key={l.depthCm}>
                     <HoverTip className="block" ariaLabel={`${depth(l.depthCm)} · ${n(l.tempC, 1)} °C`} tip={{ label: depth(l.depthCm), value: `${n(l.tempC, 1)} °C`, sub: p("soilTempProfile"), accent: c }}>
                       <div className="flex items-center gap-3">
-                        <div className="w-14 shrink-0 text-right text-[11px] font-semibold tabular-nums text-ink-soft">{depth(l.depthCm)}</div>
+                        <div className="w-14 shrink-0 text-end text-[11px] font-semibold tabular-nums text-ink-soft">{depth(l.depthCm)}</div>
                         <div className="relative h-6 flex-1 overflow-hidden rounded-md" style={{ background: tint(c, 10) }}>
                           {/* Die Saatschwelle: unter 8 °C keimt Mais nicht, unter 5 °C ruht der
                               Boden praktisch. Als Marke auf derselben Achse. */}
@@ -442,7 +442,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
                   <li key={`${l.topCm}-${l.bottomCm}`}>
                     <HoverTip className="block" ariaLabel={`${band(l.topCm, l.bottomCm)} · ${vwc(l.value)} m³/m³`} tip={{ label: band(l.topCm, l.bottomCm), value: `${vwc(l.value)} m³/m³`, sub: moistStateLabel(l.value), accent: mc }}>
                       <div className="flex items-center gap-3">
-                        <div className="w-16 shrink-0 text-right text-[11px] font-semibold tabular-nums text-ink-soft">{band(l.topCm, l.bottomCm)}</div>
+                        <div className="w-16 shrink-0 text-end text-[11px] font-semibold tabular-nums text-ink-soft">{band(l.topCm, l.bottomCm)}</div>
                         <div className="h-6 flex-1 overflow-hidden rounded-md" style={{ background: tint(mc, 10) }}>
                           <div className="flex h-full min-w-fit items-center rounded-md px-2" style={{ width: `${widthPct}%`, background: `linear-gradient(to right, ${tint(mc, 40)}, ${mc})` }}>
                             <span className="tnum text-[11px] font-bold text-white/95 [text-shadow:0_1px_2px_rgba(0,0,0,0.4)]">{vwc(l.value)}</span>
