@@ -25,6 +25,7 @@ Guarded by `test/ui_consistency_guard_test.dart` (a source ratchet) and covered 
 | `AppView` / `relatedTo` | `../../shell/view_links.dart` | the one table of a view's glyph, name, colour, route and neighbours |
 | `Pill` | `pill.dart` | a short tinted badge: a band, a severity, a count, a source |
 | `SegmentedRow` | `segmented_row.dart` | mutually exclusive choices in one track |
+| `SelectChip` | `select_chip.dart` | one choice in a scrolling row of them |
 | `Notice` | `notice.dart` | a caveat or aside, in four tones |
 | `FreshnessNote` | `notice.dart` | the "where these numbers come from" line, last on the page |
 | `SkeletonBlocks` | `../widgets/skeleton.dart` | the waiting state **inside** a `ViewScaffold` (no nested scroll view) |

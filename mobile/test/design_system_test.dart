@@ -8,9 +8,12 @@ import 'package:weathervio_mobile/core/design/notice.dart';
 import 'package:weathervio_mobile/core/design/pill.dart';
 import 'package:weathervio_mobile/core/design/section_heading.dart';
 import 'package:weathervio_mobile/core/design/segmented_row.dart';
+import 'package:weathervio_mobile/core/design/select_chip.dart';
 import 'package:weathervio_mobile/core/design/tokens.dart';
 import 'package:weathervio_mobile/core/design/view_scaffold.dart';
 import 'package:weathervio_mobile/core/theme/app_colors.dart';
+
+void _noop() {}
 
 Widget _host(Widget child) => MaterialApp(
       home: Scaffold(body: Padding(padding: const EdgeInsets.all(16), child: child)),
@@ -189,6 +192,43 @@ void main() {
       expect(find.bySemanticsLabel('Temperature'), findsOneWidget);
       expect(find.bySemanticsLabel('Wind'), findsOneWidget);
       handle.dispose();
+    });
+  });
+
+  group('SelectChip', () {
+    testWidgets('a chip takes a tap and says it is chosen', (t) async {
+      final handle = t.ensureSemantics();
+      var taps = 0;
+      await t.pumpWidget(_host(Align(
+        child: SelectChip(label: 'Beaches', selected: true, onTap: () => taps++),
+      )));
+      await t.tap(find.text('Beaches'));
+      expect(taps, 1);
+      // The node hangs below the SelectChip element, so find it by what it says.
+      expect(t.getSemantics(find.bySemanticsLabel('Beaches')),
+          isSemantics(isSelected: true, isButton: true, label: 'Beaches'));
+      handle.dispose();
+    });
+
+    testWidgets('it clears the touch minimum even with a one-word label', (t) async {
+      await t.pumpWidget(_host(const Align(
+        child: SelectChip(label: 'Ski', selected: false, onTap: _noop),
+      )));
+      expect(t.getSize(find.byType(InkWell)).height, greaterThanOrEqualTo(40));
+    });
+
+    testWidgets('an unchosen chip sits on the surface, a chosen one in its tint',
+        (t) async {
+      await t.pumpWidget(_host(const Align(
+        child: SelectChip(label: 'Ski', selected: false, onTap: _noop),
+      )));
+      expect(t.widget<Text>(find.text('Ski')).style?.color, AppColors.inkSoft);
+
+      await t.pumpWidget(_host(Align(
+        child: SelectChip(label: 'Ski', selected: true, tint: AppColors.accent, onTap: _noop),
+      )));
+      await t.pumpAndSettle();
+      expect(t.widget<Text>(find.text('Ski')).style?.color, AppColors.accent);
     });
   });
 

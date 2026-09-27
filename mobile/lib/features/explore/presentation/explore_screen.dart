@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/app_localizations.dart';
@@ -17,6 +16,7 @@ import '../../../core/widgets/weather_background.dart';
 import '../../../core/widgets/weather_glyph.dart';
 import '../../../core/design/view_scaffold.dart';
 import '../../../core/design/pill.dart';
+import '../../../core/design/select_chip.dart';
 import '../../../shell/nav_provider.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
@@ -345,50 +345,15 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     );
   }
 
-  Widget _pill(String label, bool active, VoidCallback onTap) => Padding(
-        padding: const EdgeInsetsDirectional.only(end: 8),
-        child: GestureDetector(
-          onTap: () {
-            HapticFeedback.selectionClick();
-            onTap();
-          },
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-            decoration: BoxDecoration(
-              color: active ? AppColors.accent.withValues(alpha: 0.18) : AppColors.surface,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: active ? AppColors.accent.withValues(alpha: 0.5) : AppColors.border),
-            ),
-            child: Text(label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: active ? AppColors.accent : AppColors.inkSoft)),
-          ),
-        ),
-      );
+  Widget _pill(String label, bool active, VoidCallback onTap) =>
+      SelectChip(label: label, selected: active, onTap: onTap, tint: AppColors.accent);
 
-  Widget _catChip(BuildContext context, TravelCat c) {
-    final active = _cat == c;
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(end: 8),
-      child: GestureDetector(
-        onTap: () {
-          HapticFeedback.selectionClick();
-          setState(() => _cat = c);
-        },
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          decoration: BoxDecoration(
-            color: active ? AppColors.primary.withValues(alpha: 0.2) : AppColors.surface,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: active ? AppColors.primary.withValues(alpha: 0.5) : AppColors.border),
-          ),
-          child: Row(children: [
-            Icon(_catIcons[c], size: 16, color: active ? AppColors.primary : AppColors.inkSoft),
-            const SizedBox(width: 6),
-            Text(context.l10n.t(_catKeys[c]!), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: active ? AppColors.primary : AppColors.inkSoft)),
-          ]),
-        ),
-      ),
-    );
-  }
+  Widget _catChip(BuildContext context, TravelCat c) => SelectChip(
+        label: context.l10n.t(_catKeys[c]!),
+        icon: _catIcons[c],
+        selected: _cat == c,
+        onTap: () => setState(() => _cat = c),
+      );
 
   String _scoreKey(int s) => switch (s) {
         >= 80 => 'score.excellent',
