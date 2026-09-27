@@ -5,10 +5,20 @@
     python3 deploy/indexnow-push.py                    # echter Lauf (Cron, taeglich)
     python3 deploy/indexnow-push.py --report [TAGE]    # was wurde wann gemeldet, mit welchem Status
 
-Cron (root, taeglich 05:10 UTC, nach logs-retain):
+Cron (root, STUENDLICH zur Minute 10):
 
-    10 5 * * * flock -n /tmp/indexnow.lock python3 /opt/weathervio/deploy/indexnow-push.py \\
+    10 * * * * flock -n /tmp/indexnow.lock python3 /opt/weathervio/deploy/indexnow-push.py \\
         >> /opt/weathervio/logs/indexnow.log 2>&1
+
+WARUM STUENDLICH UND NICHT TAEGLICH (27.09.2026). Bing Webmaster fuehrt „IndexNow is in batch
+mode" als eigenen Befund: IndexNow ist fuer den Moment der Veroeffentlichung gedacht, nicht fuer
+einen Tagesschwall. Ein taeglicher Lauf um 05:10 heisst, dass eine neue URL im Schnitt zwoelf
+Stunden wartet — bei einer Nachrichten-Seite ist das der halbe Nutzwert.
+
+Das kostet NICHTS an Meldungsmenge: `budget = limit - sent_on(today)` (unten) rechnet gegen die
+heute schon gemeldeten URLs, das Tageslimit bleibt also dasselbe und verteilt sich nur ueber den
+Tag statt in einen Schwall zu fallen. Laeuft ein Lauf laenger als eine Stunde, verhindert `flock`
+die Ueberlappung; ist das Limit erreicht, endet der Lauf nach einer Zeile Protokoll.
 
 WARUM ES DAS GIBT. IndexNow war seit Wochen gebaut (web/src/lib/seo/indexnow.ts, POST /api/indexnow),
 aber nichts hat es je aufgerufen: kein Cron, kein Timer, 0 Aufrufe im nginx-Log 05.-13.09.2026.
@@ -21,8 +31,25 @@ Unterschied waere bei jeder Meldung ein 403.
 WAS GEMELDET WIRD. Die <loc>-URLs aus den Chunks von /sitemap.xml, in Rangfolge der Wichtigkeit
 (core, die drei Top-Staedte-Chunks = groesste Staedte, Laender, Regionen, Flughaefen, Luftqualitaet
 …, dann der Staedte-Schwanz, dann Varianten und Vergleiche). Zu jeder <loc> optional die
-hreflang-Alternativen der Sprachen aus --alt-langs (Standard ru,tr: die beiden Yandex-Maerkte, die
-im Log ueberhaupt auftauchen). Pro Tag hoechstens --limit URLs, in Paketen zu --batch.
+hreflang-Alternativen der Sprachen aus --alt-langs. Pro Tag hoechstens --limit URLs, in Paketen
+zu --batch.
+
+DIE ZWEI STANDARDWERTE, und warum sie am 27.09.2026 gewandert sind. Der Cron ruft dieses Skript
+OHNE Optionen auf (siehe DEPLOYMENT.md) — was hier als Standard steht, ist also das, was laeuft.
+
+  --alt-langs  ru,tr -> vi,ja,zh,ko,ru,tr
+      ru,tr waren die beiden Yandex-Maerkte. Inzwischen ist Bing die 27-fache Traffic-Quelle
+      (2.300 Klicks gegen Googles 84, Stand 24.09.2026), und Bings Nachfrage ist asiatisch:
+      dự báo thời tiết (1.800 Impressionen), 長期天気予報 (1.300, CTR 3,7 %), 武汉天气 (1.200),
+      首尔天气 (757), 서울날씨 (590). Genau diese vier Sprachen fehlten in der Meldung.
+
+  --limit  2000 -> 10000
+      Rechnung: 53.547 <loc> x 7 (die URL selbst + sechs Sprachen) = ~375.000 Meldungen fuer
+      einen Volldurchlauf. Bei 2.000/Tag sind das 187 Tage — eine neu aufgenommene Seite waere
+      ein halbes Jahr unterwegs, und Bing meldete am 27.09. folgerichtig 18 wichtige Seiten als
+      "weren't submitted via IndexNow". Bei 10.000 sind es 37 Tage. Hoeher nicht ohne Not: das
+      Skript bricht bei 429 ab, und eine Meldung, die ignoriert wird, ist schlechter als eine
+      langsamere, die ankommt.
 
 NEU VOR ERNEUT. IndexNow ist fuer GEAENDERTE URLs gedacht; wer denselben Bestand taeglich meldet,
 wird ignoriert. Deshalb:
@@ -338,12 +365,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="IndexNow-Meldungen aus den Sitemap-Chunks")
     ap.add_argument("--dry-run", action="store_true", help="nur planen und zeigen; nichts senden, nichts speichern")
     ap.add_argument("--report", nargs="?", const=14, type=int, metavar="TAGE", help="Tagesbericht aus der DB")
-    ap.add_argument("--limit", type=int, default=2000, help="URLs pro UTC-Tag (Standard 2000)")
+    ap.add_argument("--limit", type=int, default=10000, help="URLs pro UTC-Tag (Standard 10000)")
     ap.add_argument("--batch", type=int, default=500, help="URLs pro Meldung (max. 10000, Standard 500)")
     ap.add_argument("--refresh-share", type=float, default=0.25, help="Anteil fuer erneute Meldungen (0-1)")
     ap.add_argument("--resubmit-days", type=int, default=7, help="Mindestabstand fuer erneute Meldung")
     ap.add_argument("--recheck-days", type=int, default=7, help="fertige Chunks so oft auf neue URLs pruefen")
-    ap.add_argument("--alt-langs", default="ru,tr", help="hreflang-Varianten mitmelden: Liste, 'all' oder ''")
+    ap.add_argument("--alt-langs", default="vi,ja,zh,ko,ru,tr",
+                    help="hreflang-Varianten mitmelden: Liste, 'all' oder '' (Standard vi,ja,zh,ko,ru,tr)")
     ap.add_argument("--db", default=DB_PATH)
     ap.add_argument("--pause", type=float, default=2.0, help="Sekunden zwischen Paketen")
     a = ap.parse_args(argv)

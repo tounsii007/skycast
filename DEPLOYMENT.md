@@ -219,16 +219,24 @@ docker exec skycast-postgres psql -U skycast -d skycast -c \
   neustart-fest (übersteht Container-/Server-Neustarts und Deploys).
 - **Fotos ergänzen** (nach neuen Orten): `node wetter-getter-frontend/scripts/backfill-all-images.mjs ALL`
   — überspringt fertige Länder (`backfill_swept`), ergänzt neue Orte.
-- **IndexNow (Bing/Yandex/Seznam/Naver) — täglicher Push** (`deploy/indexnow-push.py`, root-Cron):
+- **IndexNow (Bing/Yandex/Seznam/Naver) — stündlicher Push** (`deploy/indexnow-push.py`, root-Cron):
   ```bash
-  10 5 * * * flock -n /tmp/indexnow.lock python3 /opt/weathervio/deploy/indexnow-push.py >> /opt/weathervio/logs/indexnow.log 2>&1
+  10 * * * * flock -n /tmp/indexnow.lock python3 /opt/weathervio/deploy/indexnow-push.py >> /opt/weathervio/logs/indexnow.log 2>&1
   python3 deploy/indexnow-push.py --dry-run     # Plan zeigen, nichts senden
   python3 deploy/indexnow-push.py --report 14   # Tagessummen: Art, Status, Pakete, URLs
   ```
   Meldet URLs aus den Sitemap-Chunks in Rangfolge (core, Top-Städte, Länder …) mit Tageslimit
-  (Standard 2000) direkt an `api.indexnow.org`; der Schlüssel kommt aus dem laufenden Container und
+  (Standard 10000) direkt an `api.indexnow.org`; der Schlüssel kommt aus dem laufenden Container und
   wird vorher gegen `/indexnow-key.txt` geprüft. Zustand in `/var/lib/weathervio/indexnow.sqlite`.
   Wirkung messen: `python3 deploy/yandexday.py <tag> /tmp/y.json` daneben legen.
+
+  **Der Cron ruft das Skript OHNE Optionen auf — was im Skript als Standard steht, ist das, was
+  läuft.** Am 27.09.2026 auf Bings Befunde hin angepasst: `--alt-langs` von `ru,tr` auf
+  `vi,ja,zh,ko,ru,tr` (Bing bringt 27× so viele Klicks wie Google, und seine Nachfrage ist
+  asiatisch), `--limit` von 2000 auf 10000 (bei 2000 dauert ein Volldurchlauf 187 Tage), und der
+  Takt von täglich auf **stündlich** — gegen Bings Befund „IndexNow is in batch mode". Das Tages-
+  limit bleibt dasselbe, es verteilt sich nur über den Tag (`budget = limit − sent_on(today)`).
+  Die Cron-Zeile muss auf dem VPS nachgezogen werden; ein Deploy allein ändert sie nicht.
 - **Aufrufe eines Tages auswerten** (auf dem Server, im Compose-Verzeichnis):
   ```bash
   node scripts/analyse-aufrufe.mjs                  # gestern
