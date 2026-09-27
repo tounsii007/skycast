@@ -1,1210 +1,2343 @@
 {
  "measuredAt": "2026-09-26",
- "appVersion": "1.35.17",
+ "appVersion": "1.35.24",
  "langs": 34,
  "titleKeys": 37,
  "cityNames": 2664,
  "countryNames": 248,
  "pairsChecked": 1833408,
- "pairsOverBudget": 10634,
- "keysAffected": 308,
- "overBudgetTotal": 10634,
- "keysTotal": 308,
- "rowsHere": 46,
+ "pairsOverBudget": 1264,
+ "keysAffected": 223,
+ "overBudgetTotal": 1264,
+ "keysTotal": 223,
+ "rowsHere": 94,
  "rows": [
   {
-   "lang": "sl",
-   "key": "soaring.metaTitle",
+   "lang": "es",
+   "key": "flood.metaTitle",
    "ph": "city",
    "budget": 49,
-   "over": 864,
+   "over": 60,
    "total": 2664,
-   "pct": 32.4,
-   "rawValue": "Napoved za jadralno letenje za kraj {city} – termika, baza oblakov in veter v višinah",
-   "rawFile": "new-views-locales.ts",
-   "rawLine": 5394,
-   "withShortName": "Napoved za jadralno letenje za kraj Goa – termika",
-   "withShortWidth": 49,
+   "pct": 2.3,
+   "rawValue": "Riesgo de inundación de {city} — Caudal del río y perspectivas",
+   "rawFile": "locales/flood-hydro-locales.ts",
+   "rawLine": 617,
+   "withShortName": "Riesgo de inundación de Goa — Caudal del río",
+   "withShortWidth": 44,
    "worst": [
     {
      "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 72,
-     "title": "Napoved za jadralno letenje za kraj Fernando de Noronha (Baía do Sancho)"
+     "w": 60,
+     "title": "Riesgo de inundación de Fernando de Noronha (Baía do Sancho)"
     },
     {
      "name": "Prince Edward Island (Cavendish)",
-     "w": 68,
-     "title": "Napoved za jadralno letenje za kraj Prince Edward Island (Cavendish)"
+     "w": 56,
+     "title": "Riesgo de inundación de Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "es",
+   "key": "surf.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 43,
+   "total": 2664,
+   "pct": 1.6,
+   "rawValue": "Condiciones de surf en {city} — olas en directo, mar de fondo y estado del mar en la costa",
+   "rawFile": "new-views-locales.ts",
+   "rawLine": 520,
+   "withShortName": "Condiciones de surf en Goa — olas en directo",
+   "withShortWidth": 44,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 59,
+     "title": "Condiciones de surf en Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 55,
+     "title": "Condiciones de surf en Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "nl",
+   "key": "fire.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 43,
+   "total": 2664,
+   "pct": 1.6,
+   "rawValue": "Natuurbrandrisico voor {city} – gevarenindex en vooruitzicht",
+   "rawFile": "fire-locales.ts",
+   "rawLine": 181,
+   "withShortName": "Natuurbrandrisico voor Goa – gevarenindex",
+   "withShortWidth": 41,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 59,
+     "title": "Natuurbrandrisico voor Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 55,
+     "title": "Natuurbrandrisico voor Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "da",
+   "key": "flood.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 43,
+   "total": 2664,
+   "pct": 1.6,
+   "rawValue": "Oversvømmelsesrisiko i {city} – vandføring & udsigt",
+   "rawFile": "locales/flood-hydro-locales.ts",
+   "rawLine": 435,
+   "withShortName": "Oversvømmelsesrisiko i Goa – vandføring & udsigt",
+   "withShortWidth": 48,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 59,
+     "title": "Oversvømmelsesrisiko i Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 55,
+     "title": "Oversvømmelsesrisiko i Prince Edward Island (Cavendish)"
     }
    ]
   },
   {
    "lang": "it",
-   "key": "confidence.metaTitle",
-   "ph": "city",
+   "key": "records.metaTitle",
+   "ph": "country",
    "budget": 49,
-   "over": 631,
-   "total": 2664,
-   "pct": 23.7,
-   "rawValue": "Affidabilità delle previsioni per {city} — dispersione dell'ensemble",
-   "rawFile": "confidence-locales.ts",
-   "rawLine": 105,
-   "withShortName": "Affidabilità delle previsioni per Goa",
-   "withShortWidth": 37,
+   "over": 3,
+   "total": 248,
+   "pct": 1.2,
+   "rawValue": "Estremi meteo in {country} — città più calde e più fredde",
+   "rawFile": "weather-records-locales.ts",
+   "rawLine": 211,
+   "withShortName": "Estremi meteo in Chad — città più calde",
+   "withShortWidth": 39,
    "worst": [
     {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 70,
-     "title": "Affidabilità delle previsioni per Fernando de Noronha (Baía do Sancho)"
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 61,
+     "title": "Estremi meteo in South Georgia and the South Sandwich Islands"
     },
     {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 66,
-     "title": "Affidabilità delle previsioni per Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "ca",
-   "key": "confidence.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 437,
-   "total": 2664,
-   "pct": 16.4,
-   "rawValue": "Fiabilitat de la previsió per a {city} — dispersió de l'ensemble",
-   "rawFile": "confidence-locales.ts",
-   "rawLine": 1155,
-   "withShortName": "Fiabilitat de la previsió per a Goa",
-   "withShortWidth": 35,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 68,
-     "title": "Fiabilitat de la previsió per a Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 64,
-     "title": "Fiabilitat de la previsió per a Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "uk",
-   "key": "soaring.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 371,
-   "total": 2664,
-   "pct": 13.9,
-   "rawValue": "Прогноз для планеризму в місті {city} — термічні потоки, основа хмар і вітер на висоті",
-   "rawFile": "new-views-locales.ts",
-   "rawLine": 2058,
-   "withShortName": "Прогноз для планеризму в місті Goa",
-   "withShortWidth": 34,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 67,
-     "title": "Прогноз для планеризму в місті Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 63,
-     "title": "Прогноз для планеризму в місті Prince Edward Island (Cavendish)"
+     "name": "United States Minor Outlying Islands",
+     "w": 53,
+     "title": "Estremi meteo in United States Minor Outlying Islands"
     }
    ]
   },
   {
    "lang": "et",
-   "key": "surf.metaTitle",
-   "ph": "city",
+   "key": "best.metaTitle",
+   "ph": "country",
    "budget": 49,
-   "over": 371,
-   "total": 2664,
-   "pct": 13.9,
-   "rawValue": "Lainesurfi tingimused asukohas {city} – lained reaalajas, põhjalaine ja mereseisund rannikul",
-   "rawFile": "new-views-locales.ts",
-   "rawLine": 6358,
-   "withShortName": "Lainesurfi tingimused asukohas Goa",
-   "withShortWidth": 34,
+   "over": 3,
+   "total": 248,
+   "pct": 1.2,
+   "rawValue": "Parim ilm riigis {country} praegu – linnade reaalajas edetabel",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 3558,
+   "withShortName": "Parim ilm riigis Chad praegu",
+   "withShortWidth": 28,
    "worst": [
     {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 67,
-     "title": "Lainesurfi tingimused asukohas Fernando de Noronha (Baía do Sancho)"
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 68,
+     "title": "Parim ilm riigis South Georgia and the South Sandwich Islands praegu"
     },
     {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 63,
-     "title": "Lainesurfi tingimused asukohas Prince Edward Island (Cavendish)"
+     "name": "United States Minor Outlying Islands",
+     "w": 60,
+     "title": "Parim ilm riigis United States Minor Outlying Islands praegu"
     }
    ]
   },
   {
    "lang": "lt",
-   "key": "surf.metaTitle",
-   "ph": "city",
+   "key": "records.metaTitle",
+   "ph": "country",
    "budget": 49,
-   "over": 371,
-   "total": 2664,
-   "pct": 13.9,
-   "rawValue": "Banglenčių sąlygos prie miesto {city} – bangos tiesiogiai, mūša ir jūros būklė pakrantėje",
-   "rawFile": "new-views-locales.ts",
-   "rawLine": 5802,
-   "withShortName": "Banglenčių sąlygos prie miesto Goa",
+   "over": 3,
+   "total": 248,
+   "pct": 1.2,
+   "rawValue": "Orų ekstremumai: {country} – karščiausi ir šalčiausi miestai",
+   "rawFile": "weather-records-locales.ts",
+   "rawLine": 511,
+   "withShortName": "Orų ekstremumai: Chad – karščiausi",
    "withShortWidth": 34,
    "worst": [
     {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 61,
+     "title": "Orų ekstremumai: South Georgia and the South Sandwich Islands"
+    },
+    {
+     "name": "United States Minor Outlying Islands",
+     "w": 53,
+     "title": "Orų ekstremumai: United States Minor Outlying Islands"
+    }
+   ]
+  },
+  {
+   "lang": "es",
+   "key": "pollen.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 28,
+   "total": 2664,
+   "pct": 1.1,
+   "rawValue": "Previsión de polen en {city} — gramíneas, abedul y ambrosía",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 2232,
+   "withShortName": "Previsión de polen en Goa — gramíneas, abedul",
+   "withShortWidth": 45,
+   "worst": [
+    {
      "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 67,
-     "title": "Banglenčių sąlygos prie miesto Fernando de Noronha (Baía do Sancho)"
+     "w": 58,
+     "title": "Previsión de polen en Fernando de Noronha (Baía do Sancho)"
     },
     {
      "name": "Prince Edward Island (Cavendish)",
-     "w": 63,
-     "title": "Banglenčių sąlygos prie miesto Prince Edward Island (Cavendish)"
+     "w": 54,
+     "title": "Previsión de polen en Prince Edward Island (Cavendish)"
     }
    ]
   },
   {
    "lang": "fr",
-   "key": "confidence.metaTitle",
+   "key": "flood.metaTitle",
    "ph": "city",
    "budget": 49,
-   "over": 307,
+   "over": 28,
    "total": 2664,
-   "pct": 11.5,
-   "rawValue": "Fiabilité des prévisions pour {city} — dispersion de l'ensemble",
-   "rawFile": "confidence-locales.ts",
-   "rawLine": 5,
-   "withShortName": "Fiabilité des prévisions pour Goa",
-   "withShortWidth": 33,
+   "pct": 1.1,
+   "rawValue": "Risque d'inondation à {city} — Débit et perspectives",
+   "rawFile": "locales/flood-hydro-locales.ts",
+   "rawLine": 981,
+   "withShortName": "Risque d'inondation à Goa — Débit et perspectives",
+   "withShortWidth": 49,
    "worst": [
     {
      "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 66,
-     "title": "Fiabilité des prévisions pour Fernando de Noronha (Baía do Sancho)"
+     "w": 58,
+     "title": "Risque d'inondation à Fernando de Noronha (Baía do Sancho)"
     },
     {
      "name": "Prince Edward Island (Cavendish)",
-     "w": 62,
-     "title": "Fiabilité des prévisions pour Prince Edward Island (Cavendish)"
+     "w": 54,
+     "title": "Risque d'inondation à Prince Edward Island (Cavendish)"
     }
    ]
   },
   {
-   "lang": "ro",
-   "key": "confidence.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 307,
-   "total": 2664,
-   "pct": 11.5,
-   "rawValue": "Fiabilitatea prognozei pentru {city} — dispersia ansamblului",
-   "rawFile": "confidence-locales.ts",
-   "rawLine": 405,
-   "withShortName": "Fiabilitatea prognozei pentru Goa",
-   "withShortWidth": 33,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 66,
-     "title": "Fiabilitatea prognozei pentru Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 62,
-     "title": "Fiabilitatea prognozei pentru Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "sl",
-   "key": "heatstress.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 307,
-   "total": 2664,
-   "pct": 11.5,
-   "rawValue": "Vročinska obremenitev v kraju {city} – napoved občutene temperature in temperature mokrega termometra",
-   "rawFile": "new-views-locales.ts",
-   "rawLine": 5435,
-   "withShortName": "Vročinska obremenitev v kraju Goa",
-   "withShortWidth": 33,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 66,
-     "title": "Vročinska obremenitev v kraju Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 62,
-     "title": "Vročinska obremenitev v kraju Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "pl",
-   "key": "surf.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 250,
-   "total": 2664,
-   "pct": 9.4,
-   "rawValue": "Warunki surfingowe w mieście {city} – fale na żywo, martwa fala i stan morza na wybrzeżu",
-   "rawFile": "new-views-locales.ts",
-   "rawLine": 1632,
-   "withShortName": "Warunki surfingowe w mieście Goa – fale na żywo",
-   "withShortWidth": 47,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 65,
-     "title": "Warunki surfingowe w mieście Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 61,
-     "title": "Warunki surfingowe w mieście Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "ru",
+   "lang": "nl",
    "key": "soaring.metaTitle",
    "ph": "city",
    "budget": 49,
-   "over": 250,
+   "over": 28,
    "total": 2664,
-   "pct": 9.4,
-   "rawValue": "Прогноз для парения в городе {city} — термики, основание облаков и ветер на высоте",
+   "pct": 1.1,
+   "rawValue": "Zweefvliegverwachting {city} – thermiek, wolkenbasis & hoogtewind",
    "rawFile": "new-views-locales.ts",
-   "rawLine": 1780,
-   "withShortName": "Прогноз для парения в городе Goa — термики",
-   "withShortWidth": 42,
+   "rawLine": 1224,
+   "withShortName": "Zweefvliegverwachting Goa – thermiek, wolkenbasis",
+   "withShortWidth": 49,
    "worst": [
     {
      "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 65,
-     "title": "Прогноз для парения в городе Fernando de Noronha (Baía do Sancho)"
+     "w": 58,
+     "title": "Zweefvliegverwachting Fernando de Noronha (Baía do Sancho)"
     },
     {
      "name": "Prince Edward Island (Cavendish)",
-     "w": 61,
-     "title": "Прогноз для парения в городе Prince Edward Island (Cavendish)"
+     "w": 54,
+     "title": "Zweefvliegverwachting Prince Edward Island (Cavendish)"
     }
    ]
   },
   {
-   "lang": "uk",
-   "key": "heatstress.metaTitle",
+   "lang": "nb",
+   "key": "confidence.metaTitle",
    "ph": "city",
    "budget": 49,
-   "over": 250,
+   "over": 28,
    "total": 2664,
-   "pct": 9.4,
-   "rawValue": "Теплове навантаження в місті {city} — прогноз відчутної температури й температури за вологим термометром",
-   "rawFile": "new-views-locales.ts",
-   "rawLine": 2099,
-   "withShortName": "Теплове навантаження в місті Goa",
-   "withShortWidth": 32,
+   "pct": 1.1,
+   "rawValue": "Prognosesikkerhet for {city} – ensemblespredning og pålitelighet",
+   "rawFile": "confidence-locales.ts",
+   "rawLine": 805,
+   "withShortName": "Prognosesikkerhet for Goa – ensemblespredning",
+   "withShortWidth": 45,
    "worst": [
     {
      "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 65,
-     "title": "Теплове навантаження в місті Fernando de Noronha (Baía do Sancho)"
+     "w": 58,
+     "title": "Prognosesikkerhet for Fernando de Noronha (Baía do Sancho)"
     },
     {
      "name": "Prince Edward Island (Cavendish)",
-     "w": 61,
-     "title": "Теплове навантаження в місті Prince Edward Island (Cavendish)"
+     "w": 54,
+     "title": "Prognosesikkerhet for Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "bg",
+   "key": "pollen.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 28,
+   "total": 2664,
+   "pct": 1.1,
+   "rawValue": "Прогноза за полени за {city} – треви, бреза и амброзия",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 2980,
+   "withShortName": "Прогноза за полени за Goa – треви, бреза",
+   "withShortWidth": 40,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 58,
+     "title": "Прогноза за полени за Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 54,
+     "title": "Прогноза за полени за Prince Edward Island (Cavendish)"
     }
    ]
   },
   {
    "lang": "ar",
-   "key": "uv.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 250,
-   "total": 2664,
-   "pct": 9.4,
-   "rawValue": "مؤشر الأشعة فوق البنفسجية في {city} — الحماية من الشمس وتوقعات 7 أيام",
-   "rawFile": "uv-locales.ts",
-   "rawLine": 1175,
-   "withShortName": "مؤشر الأشعة فوق البنفسجية في Goa",
-   "withShortWidth": 32,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 65,
-     "title": "مؤشر الأشعة فوق البنفسجية في Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 61,
-     "title": "مؤشر الأشعة فوق البنفسجية في Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "pl",
    "key": "pollen.metaTitle",
    "ph": "city",
    "budget": 49,
-   "over": 192,
+   "over": 28,
    "total": 2664,
-   "pct": 7.2,
-   "rawValue": "Prognoza pyłkowa dla miasta {city} – trawy, brzoza i ambrozja",
+   "pct": 1.1,
+   "rawValue": "توقعات حبوب اللقاح في {city} — الأعشاب والبتولا والأمبروسيا",
    "rawFile": "i18n-seo-pages.ts",
-   "rawLine": 2564,
-   "withShortName": "Prognoza pyłkowa dla miasta Goa – trawy, brzoza",
-   "withShortWidth": 47,
+   "rawLine": 4000,
+   "withShortName": "توقعات حبوب اللقاح في Goa — الأعشاب والبتولا",
+   "withShortWidth": 44,
    "worst": [
     {
      "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 64,
-     "title": "Prognoza pyłkowa dla miasta Fernando de Noronha (Baía do Sancho)"
+     "w": 58,
+     "title": "توقعات حبوب اللقاح في Fernando de Noronha (Baía do Sancho)"
     },
     {
      "name": "Prince Edward Island (Cavendish)",
-     "w": 60,
-     "title": "Prognoza pyłkowa dla miasta Prince Edward Island (Cavendish)"
+     "w": 54,
+     "title": "توقعات حبوب اللقاح في Prince Edward Island (Cavendish)"
     }
    ]
   },
   {
-   "lang": "sl",
+   "lang": "ar",
    "key": "surf.metaTitle",
    "ph": "city",
    "budget": 49,
-   "over": 192,
+   "over": 28,
    "total": 2664,
-   "pct": 7.2,
-   "rawValue": "Razmere za deskanje v kraju {city} – valovi v živo, mrtvo valovanje in stanje morja na obali",
+   "pct": 1.1,
+   "rawValue": "أحوال ركوب الأمواج في {city} — الأمواج مباشرة والموج القادم وحالة البحر عند الساحل",
    "rawFile": "new-views-locales.ts",
-   "rawLine": 5524,
-   "withShortName": "Razmere za deskanje v kraju Goa – valovi v živo",
-   "withShortWidth": 47,
+   "rawLine": 7470,
+   "withShortName": "أحوال ركوب الأمواج في Goa — الأمواج مباشرة",
+   "withShortWidth": 42,
    "worst": [
     {
      "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 64,
-     "title": "Razmere za deskanje v kraju Fernando de Noronha (Baía do Sancho)"
+     "w": 58,
+     "title": "أحوال ركوب الأمواج في Fernando de Noronha (Baía do Sancho)"
     },
     {
      "name": "Prince Edward Island (Cavendish)",
-     "w": 60,
-     "title": "Razmere za deskanje v kraju Prince Edward Island (Cavendish)"
+     "w": 54,
+     "title": "أحوال ركوب الأمواج في Prince Edward Island (Cavendish)"
     }
    ]
   },
   {
-   "lang": "lt",
-   "key": "pollen.metaTitle",
+   "lang": "da",
+   "key": "confidence.metaTitle",
    "ph": "city",
    "budget": 49,
-   "over": 192,
+   "over": 28,
    "total": 2664,
-   "pct": 7.2,
-   "rawValue": "Žiedadulkių prognozė mieste {city} – žolės, beržas ir ambrozija",
-   "rawFile": "i18n-seo-pages.ts",
-   "rawLine": 3703,
-   "withShortName": "Žiedadulkių prognozė mieste Goa – žolės, beržas",
-   "withShortWidth": 47,
+   "pct": 1.1,
+   "rawValue": "Prognosesikkerhed for {city} – ensemblespredning og pålidelighed",
+   "rawFile": "confidence-locales.ts",
+   "rawLine": 705,
+   "withShortName": "Prognosesikkerhed for Goa – ensemblespredning",
+   "withShortWidth": 45,
    "worst": [
     {
      "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 64,
-     "title": "Žiedadulkių prognozė mieste Fernando de Noronha (Baía do Sancho)"
+     "w": 58,
+     "title": "Prognosesikkerhed for Fernando de Noronha (Baía do Sancho)"
     },
     {
      "name": "Prince Edward Island (Cavendish)",
-     "w": 60,
-     "title": "Žiedadulkių prognozė mieste Prince Edward Island (Cavendish)"
+     "w": 54,
+     "title": "Prognosesikkerhed for Prince Edward Island (Cavendish)"
     }
    ]
   },
   {
    "lang": "vi",
-   "key": "outdoor.metaTitle",
+   "key": "farming.metaTitle",
    "ph": "city",
    "budget": 49,
-   "over": 192,
+   "over": 28,
    "total": 2664,
-   "pct": 7.2,
-   "rawValue": "Chỉ số hoạt động ngoài trời {city} — Đi bộ, Chạy bộ & Đạp xe",
-   "rawFile": "outdoor-locales.ts",
-   "rawLine": 1004,
-   "withShortName": "Chỉ số hoạt động ngoài trời Goa — Đi bộ, Chạy bộ",
-   "withShortWidth": 48,
+   "pct": 1.1,
+   "rawValue": "Thời tiết nông nghiệp {city} — Nhiệt độ đất, Độ ẩm & Cân bằng nước",
+   "rawFile": "new-views-locales.ts",
+   "rawLine": 8814,
+   "withShortName": "Thời tiết nông nghiệp Goa — Nhiệt độ đất, Độ ẩm",
+   "withShortWidth": 47,
    "worst": [
     {
      "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 58,
+     "title": "Thời tiết nông nghiệp Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 54,
+     "title": "Thời tiết nông nghiệp Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "en",
+   "key": "best.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 2,
+   "total": 248,
+   "pct": 0.8,
+   "rawValue": "Best Weather in {country} Right Now — Live City Ranking",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 1128,
+   "withShortName": "Best Weather in Chad Right Now",
+   "withShortWidth": 30,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 70,
+     "title": "Best Weather in South Georgia and the South Sandwich Islands Right Now"
+    },
+    {
+     "name": "United States Minor Outlying Islands",
+     "w": 62,
+     "title": "Best Weather in United States Minor Outlying Islands Right Now"
+    }
+   ]
+  },
+  {
+   "lang": "es",
+   "key": "best.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 2,
+   "total": 248,
+   "pct": 0.8,
+   "rawValue": "Mejor tiempo en {country} ahora mismo — ranking de ciudades en tiempo real",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 2266,
+   "withShortName": "Mejor tiempo en Chad ahora mismo",
+   "withShortWidth": 32,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 72,
+     "title": "Mejor tiempo en South Georgia and the South Sandwich Islands ahora mismo"
+    },
+    {
+     "name": "United States Minor Outlying Islands",
      "w": 64,
-     "title": "Chỉ số hoạt động ngoài trời Fernando de Noronha (Baía do Sancho)"
+     "title": "Mejor tiempo en United States Minor Outlying Islands ahora mismo"
+    }
+   ]
+  },
+  {
+   "lang": "nl",
+   "key": "best.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 2,
+   "total": 248,
+   "pct": 0.8,
+   "rawValue": "Beste weer in {country} op dit moment – live stedenranglijst",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 2538,
+   "withShortName": "Beste weer in Chad op dit moment",
+   "withShortWidth": 32,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 72,
+     "title": "Beste weer in South Georgia and the South Sandwich Islands op dit moment"
     },
     {
-     "name": "Prince Edward Island (Cavendish)",
+     "name": "United States Minor Outlying Islands",
+     "w": 64,
+     "title": "Beste weer in United States Minor Outlying Islands op dit moment"
+    }
+   ]
+  },
+  {
+   "lang": "nl",
+   "key": "records.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 2,
+   "total": 248,
+   "pct": 0.8,
+   "rawValue": "Weerextremen in {country} – heetste & koudste steden",
+   "rawFile": "weather-records-locales.ts",
+   "rawLine": 36,
+   "withShortName": "Weerextremen in Chad – heetste & koudste steden",
+   "withShortWidth": 47,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
      "w": 60,
-     "title": "Chỉ số hoạt động ngoài trời Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "pl",
-   "key": "aqi.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 162,
-   "total": 2664,
-   "pct": 6.1,
-   "rawValue": "Jakość powietrza w mieście {city} – AQI, PM2.5 i pyłki",
-   "rawFile": "i18n-seo-pages.ts",
-   "rawLine": 2547,
-   "withShortName": "Jakość powietrza w mieście Goa – AQI, PM2.5",
-   "withShortWidth": 43,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 63,
-     "title": "Jakość powietrza w mieście Fernando de Noronha (Baía do Sancho)"
+     "title": "Weerextremen in South Georgia and the South Sandwich Islands"
     },
     {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 59,
-     "title": "Jakość powietrza w mieście Prince Edward Island (Cavendish)"
+     "name": "United States Minor Outlying Islands",
+     "w": 52,
+     "title": "Weerextremen in United States Minor Outlying Islands"
     }
    ]
   },
   {
    "lang": "ru",
-   "key": "heatstress.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 162,
-   "total": 2664,
-   "pct": 6.1,
-   "rawValue": "Тепловая нагрузка в городе {city} — ощущаемая температура и прогноз влажного термометра",
-   "rawFile": "new-views-locales.ts",
-   "rawLine": 1821,
-   "withShortName": "Тепловая нагрузка в городе Goa",
-   "withShortWidth": 30,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 63,
-     "title": "Тепловая нагрузка в городе Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 59,
-     "title": "Тепловая нагрузка в городе Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "el",
-   "key": "windenergy.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 162,
-   "total": 2664,
-   "pct": 6.1,
-   "rawValue": "Αιολική ενέργεια στην πόλη {city} — Άνεμος στο ύψος πλήμνης και συντελεστής δυναμικότητας",
-   "rawFile": "windenergy-locales.ts",
-   "rawLine": 410,
-   "withShortName": "Αιολική ενέργεια στην πόλη Goa",
-   "withShortWidth": 30,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 63,
-     "title": "Αιολική ενέργεια στην πόλη Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 59,
-     "title": "Αιολική ενέργεια στην πόλη Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "bg",
-   "key": "aqi.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 162,
-   "total": 2664,
-   "pct": 6.1,
-   "rawValue": "Качество на въздуха в град {city} – AQI, PM2.5 и полени",
-   "rawFile": "i18n-seo-pages.ts",
-   "rawLine": 2949,
-   "withShortName": "Качество на въздуха в град Goa – AQI, PM2.5",
-   "withShortWidth": 43,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 63,
-     "title": "Качество на въздуха в град Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 59,
-     "title": "Качество на въздуха в град Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "hr",
-   "key": "surf.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 162,
-   "total": 2664,
-   "pct": 6.1,
-   "rawValue": "Uvjeti za surfanje u gradu {city} – valovi uživo, mrtvo more i stanje mora na obali",
-   "rawFile": "new-views-locales.ts",
-   "rawLine": 5246,
-   "withShortName": "Uvjeti za surfanje u gradu Goa – valovi uživo",
-   "withShortWidth": 45,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 63,
-     "title": "Uvjeti za surfanje u gradu Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 59,
-     "title": "Uvjeti za surfanje u gradu Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "ca",
-   "key": "mountain.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 162,
-   "total": 2664,
-   "pct": 6.1,
-   "rawValue": "Meteorologia de muntanya a {city} — cota de gel i cota de neu",
-   "rawFile": "new-views-locales.ts",
-   "rawLine": 6399,
-   "withShortName": "Meteorologia de muntanya a Goa — cota de gel",
-   "withShortWidth": 44,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 63,
-     "title": "Meteorologia de muntanya a Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 59,
-     "title": "Meteorologia de muntanya a Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "cs",
-   "key": "pollen.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 162,
-   "total": 2664,
-   "pct": 6.1,
-   "rawValue": "Pylová předpověď pro město {city} – trávy, bříza a ambrozie",
-   "rawFile": "i18n-seo-pages.ts",
-   "rawLine": 2631,
-   "withShortName": "Pylová předpověď pro město Goa – trávy, bříza",
-   "withShortWidth": 45,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 63,
-     "title": "Pylová předpověď pro město Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 59,
-     "title": "Pylová předpověď pro město Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "sk",
-   "key": "best.metaTitle",
+   "key": "country.metaTitle",
    "ph": "country",
    "budget": 49,
-   "over": 14,
+   "over": 2,
    "total": 248,
-   "pct": 5.6,
-   "rawValue": "Najlepšie počasie v krajine {country} práve teraz – živý rebríček miest",
+   "pct": 0.8,
+   "rawValue": "Погода в стране {country} — прогнозы для каждого города",
    "rawFile": "i18n-seo-pages.ts",
-   "rawLine": 2732,
-   "withShortName": "Najlepšie počasie v krajine Chad práve teraz",
-   "withShortWidth": 44,
+   "rawLine": 2867,
+   "withShortName": "Погода в стране Chad",
+   "withShortWidth": 20,
    "worst": [
     {
      "name": "South Georgia and the South Sandwich Islands",
-     "w": 84,
-     "title": "Najlepšie počasie v krajine South Georgia and the South Sandwich Islands práve teraz"
+     "w": 60,
+     "title": "Погода в стране South Georgia and the South Sandwich Islands"
     },
     {
      "name": "United States Minor Outlying Islands",
-     "w": 76,
-     "title": "Najlepšie počasie v krajine United States Minor Outlying Islands práve teraz"
-    }
-   ]
-  },
-  {
-   "lang": "hr",
-   "key": "best.metaTitle",
-   "ph": "country",
-   "budget": 49,
-   "over": 11,
-   "total": 248,
-   "pct": 4.4,
-   "rawValue": "Najbolje vrijeme u zemlji {country} upravo sada – ljestvica gradova uživo",
-   "rawFile": "i18n-seo-pages.ts",
-   "rawLine": 3938,
-   "withShortName": "Najbolje vrijeme u zemlji Chad upravo sada",
-   "withShortWidth": 42,
-   "worst": [
-    {
-     "name": "South Georgia and the South Sandwich Islands",
-     "w": 82,
-     "title": "Najbolje vrijeme u zemlji South Georgia and the South Sandwich Islands upravo sada"
-    },
-    {
-     "name": "United States Minor Outlying Islands",
-     "w": 74,
-     "title": "Najbolje vrijeme u zemlji United States Minor Outlying Islands upravo sada"
-    }
-   ]
-  },
-  {
-   "lang": "ru",
-   "key": "aqi.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 115,
-   "total": 2664,
-   "pct": 4.3,
-   "rawValue": "Качество воздуха в городе {city} — AQI, PM2.5 и пыльца",
-   "rawFile": "i18n-seo-pages.ts",
-   "rawLine": 2815,
-   "withShortName": "Качество воздуха в городе Goa — AQI, PM2.5",
-   "withShortWidth": 42,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 62,
-     "title": "Качество воздуха в городе Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 58,
-     "title": "Качество воздуха в городе Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "ru",
-   "key": "pollen.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 115,
-   "total": 2664,
-   "pct": 4.3,
-   "rawValue": "Прогноз пыльцы для города {city} — травы, берёза и амброзия",
-   "rawFile": "i18n-seo-pages.ts",
-   "rawLine": 2832,
-   "withShortName": "Прогноз пыльцы для города Goa — травы, берёза",
-   "withShortWidth": 45,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 62,
-     "title": "Прогноз пыльцы для города Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 58,
-     "title": "Прогноз пыльцы для города Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "ro",
-   "key": "pollen.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 115,
-   "total": 2664,
-   "pct": 4.3,
-   "rawValue": "Prognoza polenului pentru {city} — graminee, mesteacăn și ambrozie",
-   "rawFile": "i18n-seo-pages.ts",
-   "rawLine": 3033,
-   "withShortName": "Prognoza polenului pentru Goa — graminee",
-   "withShortWidth": 40,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 62,
-     "title": "Prognoza polenului pentru Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 58,
-     "title": "Prognoza polenului pentru Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "bg",
-   "key": "fire.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 115,
-   "total": 2664,
-   "pct": 4.3,
-   "rawValue": "Пожароопасно време в град {city} – индекс на пожарна опасност и прогноза",
-   "rawFile": "fire-locales.ts",
-   "rawLine": 753,
-   "withShortName": "Пожароопасно време в град Goa",
-   "withShortWidth": 29,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 62,
-     "title": "Пожароопасно време в град Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 58,
-     "title": "Пожароопасно време в град Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "hr",
-   "key": "mountain.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 115,
-   "total": 2664,
-   "pct": 4.3,
-   "rawValue": "Planinsko vrijeme za grad {city} – razina smrzavanja i snježna granica",
-   "rawFile": "new-views-locales.ts",
-   "rawLine": 5009,
-   "withShortName": "Planinsko vrijeme za grad Goa – razina smrzavanja",
-   "withShortWidth": 49,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 62,
-     "title": "Planinsko vrijeme za grad Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 58,
-     "title": "Planinsko vrijeme za grad Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "et",
-   "key": "pollen.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 115,
-   "total": 2664,
-   "pct": 4.3,
-   "rawValue": "Õietolmu prognoos linnale {city} – kõrrelised, kask ja ambroosia",
-   "rawFile": "i18n-seo-pages.ts",
-   "rawLine": 3502,
-   "withShortName": "Õietolmu prognoos linnale Goa – kõrrelised, kask",
-   "withShortWidth": 48,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 62,
-     "title": "Õietolmu prognoos linnale Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 58,
-     "title": "Õietolmu prognoos linnale Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "ca",
-   "key": "fire.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 115,
-   "total": 2664,
-   "pct": 4.3,
-   "rawValue": "Meteorologia d'incendis a {city} — índex de perill d'incendi i previsió",
-   "rawFile": "fire-locales.ts",
-   "rawLine": 1017,
-   "withShortName": "Meteorologia d'incendis a Goa",
-   "withShortWidth": 29,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 62,
-     "title": "Meteorologia d'incendis a Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 58,
-     "title": "Meteorologia d'incendis a Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "ca",
-   "key": "pollen.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 115,
-   "total": 2664,
-   "pct": 4.3,
-   "rawValue": "Previsió de pol·len per a {city} — gramínies, bedoll i ambròsia",
-   "rawFile": "i18n-seo-pages.ts",
-   "rawLine": 3100,
-   "withShortName": "Previsió de pol·len per a Goa — gramínies, bedoll",
-   "withShortWidth": 49,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 62,
-     "title": "Previsió de pol·len per a Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 58,
-     "title": "Previsió de pol·len per a Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "ar",
-   "key": "solar.metaTitle",
-   "ph": "city",
-   "budget": 49,
-   "over": 115,
-   "total": 2664,
-   "pct": 4.3,
-   "rawValue": "توقّعات الطاقة الشمسية في {city} — الإنتاج الكهروضوئي والإشعاع الشمسي",
-   "rawFile": "solar-locales.ts",
-   "rawLine": 1883,
-   "withShortName": "توقّعات الطاقة الشمسية في Goa",
-   "withShortWidth": 29,
-   "worst": [
-    {
-     "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 62,
-     "title": "توقّعات الطاقة الشمسية في Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 58,
-     "title": "توقّعات الطاقة الشمسية في Prince Edward Island (Cavendish)"
-    }
-   ]
-  },
-  {
-   "lang": "pl",
-   "key": "best.metaTitle",
-   "ph": "country",
-   "budget": 49,
-   "over": 8,
-   "total": 248,
-   "pct": 3.2,
-   "rawValue": "Najlepsza pogoda w kraju {country} teraz – ranking miast na żywo",
-   "rawFile": "i18n-seo-pages.ts",
-   "rawLine": 2598,
-   "withShortName": "Najlepsza pogoda w kraju Chad teraz",
-   "withShortWidth": 35,
-   "worst": [
-    {
-     "name": "South Georgia and the South Sandwich Islands",
-     "w": 75,
-     "title": "Najlepsza pogoda w kraju South Georgia and the South Sandwich Islands teraz"
-    },
-    {
-     "name": "United States Minor Outlying Islands",
-     "w": 67,
-     "title": "Najlepsza pogoda w kraju United States Minor Outlying Islands teraz"
+     "w": 52,
+     "title": "Погода в стране United States Minor Outlying Islands"
     }
    ]
   },
   {
    "lang": "uk",
-   "key": "best.metaTitle",
+   "key": "country.metaTitle",
    "ph": "country",
    "budget": 49,
-   "over": 8,
+   "over": 2,
    "total": 248,
-   "pct": 3.2,
-   "rawValue": "Найкраща погода в країні {country} прямо зараз — актуальний рейтинг міст",
+   "pct": 0.8,
+   "rawValue": "Погода в країні {country} — прогнози для кожного міста",
    "rawFile": "i18n-seo-pages.ts",
-   "rawLine": 2933,
-   "withShortName": "Найкраща погода в країні Chad прямо зараз",
-   "withShortWidth": 41,
+   "rawLine": 2935,
+   "withShortName": "Погода в країні Chad — прогнози для кожного міста",
+   "withShortWidth": 49,
    "worst": [
     {
      "name": "South Georgia and the South Sandwich Islands",
-     "w": 81,
-     "title": "Найкраща погода в країні South Georgia and the South Sandwich Islands прямо зараз"
+     "w": 60,
+     "title": "Погода в країні South Georgia and the South Sandwich Islands"
     },
     {
      "name": "United States Minor Outlying Islands",
-     "w": 73,
-     "title": "Найкраща погода в країні United States Minor Outlying Islands прямо зараз"
+     "w": 52,
+     "title": "Погода в країні United States Minor Outlying Islands"
     }
    ]
   },
   {
-   "lang": "ar",
+   "lang": "sv",
    "key": "records.metaTitle",
    "ph": "country",
    "budget": 49,
-   "over": 8,
+   "over": 2,
    "total": 248,
-   "pct": 3.2,
-   "rawValue": "الظواهر الجوية القصوى في {country} — أحرّ وأبرد المدن",
+   "pct": 0.8,
+   "rawValue": "Väderextremer i {country} – hetaste & kallaste städer",
    "rawFile": "weather-records-locales.ts",
-   "rawLine": 761,
-   "withShortName": "الظواهر الجوية القصوى في Chad — أحرّ وأبرد المدن",
+   "rawLine": 61,
+   "withShortName": "Väderextremer i Chad – hetaste & kallaste städer",
    "withShortWidth": 48,
    "worst": [
     {
      "name": "South Georgia and the South Sandwich Islands",
-     "w": 69,
-     "title": "الظواهر الجوية القصوى في South Georgia and the South Sandwich Islands"
+     "w": 60,
+     "title": "Väderextremer i South Georgia and the South Sandwich Islands"
     },
     {
      "name": "United States Minor Outlying Islands",
-     "w": 61,
-     "title": "الظواهر الجوية القصوى في United States Minor Outlying Islands"
+     "w": 52,
+     "title": "Väderextremer i United States Minor Outlying Islands"
     }
    ]
   },
   {
-   "lang": "sl",
-   "key": "best.metaTitle",
+   "lang": "nb",
+   "key": "records.metaTitle",
    "ph": "country",
    "budget": 49,
-   "over": 8,
+   "over": 2,
    "total": 248,
-   "pct": 3.2,
-   "rawValue": "Najboljše vreme v državi {country} prav zdaj – živa lestvica mest",
-   "rawFile": "i18n-seo-pages.ts",
-   "rawLine": 2799,
-   "withShortName": "Najboljše vreme v državi Chad prav zdaj",
-   "withShortWidth": 39,
+   "pct": 0.8,
+   "rawValue": "Værekstremer i {country} – varmeste & kaldeste byer",
+   "rawFile": "weather-records-locales.ts",
+   "rawLine": 111,
+   "withShortName": "Værekstremer i Chad – varmeste & kaldeste byer",
+   "withShortWidth": 46,
    "worst": [
     {
      "name": "South Georgia and the South Sandwich Islands",
-     "w": 79,
-     "title": "Najboljše vreme v državi South Georgia and the South Sandwich Islands prav zdaj"
+     "w": 59,
+     "title": "Værekstremer i South Georgia and the South Sandwich Islands"
     },
     {
      "name": "United States Minor Outlying Islands",
-     "w": 71,
-     "title": "Najboljše vreme v državi United States Minor Outlying Islands prav zdaj"
+     "w": 51,
+     "title": "Værekstremer i United States Minor Outlying Islands"
+    }
+   ]
+  },
+  {
+   "lang": "et",
+   "key": "records.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 2,
+   "total": 248,
+   "pct": 0.8,
+   "rawValue": "Ilmaäärmused: {country} – kõige kuumemad ja külmemad linnad",
+   "rawFile": "weather-records-locales.ts",
+   "rawLine": 561,
+   "withShortName": "Ilmaäärmused: Chad – kõige kuumemad",
+   "withShortWidth": 35,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 58,
+     "title": "Ilmaäärmused: South Georgia and the South Sandwich Islands"
+    },
+    {
+     "name": "United States Minor Outlying Islands",
+     "w": 50,
+     "title": "Ilmaäärmused: United States Minor Outlying Islands"
+    }
+   ]
+  },
+  {
+   "lang": "da",
+   "key": "best.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 2,
+   "total": 248,
+   "pct": 0.8,
+   "rawValue": "Bedste vejr i {country} lige nu – live-rangering af byer",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 3422,
+   "withShortName": "Bedste vejr i Chad lige nu",
+   "withShortWidth": 26,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 66,
+     "title": "Bedste vejr i South Georgia and the South Sandwich Islands lige nu"
+    },
+    {
+     "name": "United States Minor Outlying Islands",
+     "w": 58,
+     "title": "Bedste vejr i United States Minor Outlying Islands lige nu"
+    }
+   ]
+  },
+  {
+   "lang": "da",
+   "key": "records.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 2,
+   "total": 248,
+   "pct": 0.8,
+   "rawValue": "Vejrekstremer i {country} – varmeste & koldeste byer",
+   "rawFile": "weather-records-locales.ts",
+   "rawLine": 86,
+   "withShortName": "Vejrekstremer i Chad – varmeste & koldeste byer",
+   "withShortWidth": 47,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 60,
+     "title": "Vejrekstremer i South Georgia and the South Sandwich Islands"
+    },
+    {
+     "name": "United States Minor Outlying Islands",
+     "w": 52,
+     "title": "Vejrekstremer i United States Minor Outlying Islands"
     }
    ]
   },
   {
    "lang": "fr",
-   "key": "pollen.metaTitle",
+   "key": "river.metaTitle",
    "ph": "city",
    "budget": 49,
-   "over": 82,
+   "over": 17,
    "total": 2664,
-   "pct": 3.1,
-   "rawValue": "Prévisions polliniques à {city} — graminées, bouleau et ambroisie",
-   "rawFile": "i18n-seo-pages.ts",
-   "rawLine": 2296,
-   "withShortName": "Prévisions polliniques à Goa — graminées, bouleau",
-   "withShortWidth": 49,
+   "pct": 0.6,
+   "rawValue": "Météo des rivières à {city} — Débit et perspectives d'écoulement",
+   "rawFile": "locales/flood-hydro-locales.ts",
+   "rawLine": 993,
+   "withShortName": "Météo des rivières à Goa — Débit",
+   "withShortWidth": 32,
    "worst": [
     {
      "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 61,
-     "title": "Prévisions polliniques à Fernando de Noronha (Baía do Sancho)"
+     "w": 57,
+     "title": "Météo des rivières à Fernando de Noronha (Baía do Sancho)"
     },
     {
      "name": "Prince Edward Island (Cavendish)",
+     "w": 53,
+     "title": "Météo des rivières à Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "fr",
+   "key": "solar.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 17,
+   "total": 2664,
+   "pct": 0.6,
+   "rawValue": "Prévision solaire de {city} — Production PV & irradiance",
+   "rawFile": "solar-locales.ts",
+   "rawLine": 83,
+   "withShortName": "Prévision solaire de Goa — Production PV",
+   "withShortWidth": 40,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
      "w": 57,
-     "title": "Prévisions polliniques à Prince Edward Island (Cavendish)"
+     "title": "Prévision solaire de Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 53,
+     "title": "Prévision solaire de Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "fr",
+   "key": "surf.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 17,
+   "total": 2664,
+   "pct": 0.6,
+   "rawValue": "Conditions de surf à {city} — vagues en direct, houle et état de la mer sur la côte",
+   "rawFile": "new-views-locales.ts",
+   "rawLine": 242,
+   "withShortName": "Conditions de surf à Goa — vagues en direct",
+   "withShortWidth": 43,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 57,
+     "title": "Conditions de surf à Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 53,
+     "title": "Conditions de surf à Prince Edward Island (Cavendish)"
     }
    ]
   },
   {
    "lang": "it",
-   "key": "soaring.metaTitle",
+   "key": "pollen.metaTitle",
    "ph": "city",
    "budget": 49,
-   "over": 82,
+   "over": 17,
    "total": 2664,
-   "pct": 3.1,
-   "rawValue": "Previsione volo a vela a {city} — termiche, base delle nubi e vento in quota",
-   "rawFile": "new-views-locales.ts",
-   "rawLine": 668,
-   "withShortName": "Previsione volo a vela a Goa — termiche",
-   "withShortWidth": 39,
+   "pct": 0.6,
+   "rawValue": "Previsioni pollini a {city} — graminacee, betulla e ambrosia",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 2368,
+   "withShortName": "Previsioni pollini a Goa — graminacee, betulla",
+   "withShortWidth": 46,
    "worst": [
     {
      "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 61,
-     "title": "Previsione volo a vela a Fernando de Noronha (Baía do Sancho)"
+     "w": 57,
+     "title": "Previsioni pollini a Fernando de Noronha (Baía do Sancho)"
     },
     {
      "name": "Prince Edward Island (Cavendish)",
-     "w": 57,
-     "title": "Previsione volo a vela a Prince Edward Island (Cavendish)"
+     "w": 53,
+     "title": "Previsioni pollini a Prince Edward Island (Cavendish)"
     }
    ]
   },
   {
-   "lang": "ru",
-   "key": "fire.metaTitle",
+   "lang": "it",
+   "key": "solar.metaTitle",
    "ph": "city",
    "budget": 49,
-   "over": 82,
+   "over": 17,
    "total": 2664,
-   "pct": 3.1,
-   "rawValue": "Пожарная погода в городе {city} — индекс пожарной опасности и прогноз",
-   "rawFile": "fire-locales.ts",
-   "rawLine": 269,
-   "withShortName": "Пожарная погода в городе Goa",
-   "withShortWidth": 28,
+   "pct": 0.6,
+   "rawValue": "Previsione solare di {city} — resa FV e irradianza",
+   "rawFile": "solar-locales.ts",
+   "rawLine": 155,
+   "withShortName": "Previsione solare di Goa — resa FV e irradianza",
+   "withShortWidth": 47,
    "worst": [
     {
      "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 61,
-     "title": "Пожарная погода в городе Fernando de Noronha (Baía do Sancho)"
+     "w": 57,
+     "title": "Previsione solare di Fernando de Noronha (Baía do Sancho)"
     },
     {
      "name": "Prince Edward Island (Cavendish)",
+     "w": 53,
+     "title": "Previsione solare di Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "pl",
+   "key": "uv.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 17,
+   "total": 2664,
+   "pct": 0.6,
+   "rawValue": "Indeks UV dla miasta {city} – ochrona przeciwsłoneczna i prognoza na 7 dni",
+   "rawFile": "uv-locales.ts",
+   "rawLine": 230,
+   "withShortName": "Indeks UV dla miasta Goa",
+   "withShortWidth": 24,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
      "w": 57,
-     "title": "Пожарная погода в городе Prince Edward Island (Cavendish)"
+     "title": "Indeks UV dla miasta Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 53,
+     "title": "Indeks UV dla miasta Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "ro",
+   "key": "aqi.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 17,
+   "total": 2664,
+   "pct": 0.6,
+   "rawValue": "Calitatea aerului în {city} — AQI, PM2.5 și polen",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 3031,
+   "withShortName": "Calitatea aerului în Goa — AQI, PM2.5 și polen",
+   "withShortWidth": 46,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 57,
+     "title": "Calitatea aerului în Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 53,
+     "title": "Calitatea aerului în Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "ro",
+   "key": "flood.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 17,
+   "total": 2664,
+   "pct": 0.6,
+   "rawValue": "Risc de inundații în {city} — debitul râului și prognoză",
+   "rawFile": "locales/flood-hydro-locales.ts",
+   "rawLine": 2164,
+   "withShortName": "Risc de inundații în Goa — debitul râului",
+   "withShortWidth": 41,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 57,
+     "title": "Risc de inundații în Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 53,
+     "title": "Risc de inundații în Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "ro",
+   "key": "soaring.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 17,
+   "total": 2664,
+   "pct": 0.6,
+   "rawValue": "Prognoză zbor termic {city} — termice, baza norilor și vânt la înălțime",
+   "rawFile": "new-views-locales.ts",
+   "rawLine": 2336,
+   "withShortName": "Prognoză zbor termic Goa — termice, baza norilor",
+   "withShortWidth": 48,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 57,
+     "title": "Prognoză zbor termic Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 53,
+     "title": "Prognoză zbor termic Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "el",
+   "key": "uv.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 17,
+   "total": 2664,
+   "pct": 0.6,
+   "rawValue": "Δείκτης UV στην πόλη {city} — Αντηλιακή προστασία και πρόγνωση 7 ημερών",
+   "rawFile": "uv-locales.ts",
+   "rawLine": 410,
+   "withShortName": "Δείκτης UV στην πόλη Goa — Αντηλιακή προστασία",
+   "withShortWidth": 46,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 57,
+     "title": "Δείκτης UV στην πόλη Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 53,
+     "title": "Δείκτης UV στην πόλη Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "sv",
+   "key": "soaring.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 17,
+   "total": 2664,
+   "pct": 0.6,
+   "rawValue": "Segelflygprognos för {city} – termik, molnbas och vind på höjd",
+   "rawFile": "new-views-locales.ts",
+   "rawLine": 3726,
+   "withShortName": "Segelflygprognos för Goa – termik, molnbas",
+   "withShortWidth": 42,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 57,
+     "title": "Segelflygprognos för Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 53,
+     "title": "Segelflygprognos för Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "bg",
+   "key": "soaring.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 17,
+   "total": 2664,
+   "pct": 0.6,
+   "rawValue": "Прогноза за реене за {city} – термики, база на облаците и вятър във височина",
+   "rawFile": "new-views-locales.ts",
+   "rawLine": 4838,
+   "withShortName": "Прогноза за реене за Goa – термики",
+   "withShortWidth": 34,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 57,
+     "title": "Прогноза за реене за Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 53,
+     "title": "Прогноза за реене за Prince Edward Island (Cavendish)"
     }
    ]
   },
   {
    "lang": "ca",
-   "key": "soaring.metaTitle",
+   "key": "aqi.metaTitle",
    "ph": "city",
    "budget": 49,
-   "over": 82,
+   "over": 17,
    "total": 2664,
-   "pct": 3.1,
-   "rawValue": "Previsió de vol a vela a {city} — tèrmiques, base dels núvols i vent en alçada",
-   "rawFile": "new-views-locales.ts",
-   "rawLine": 6506,
-   "withShortName": "Previsió de vol a vela a Goa — tèrmiques",
-   "withShortWidth": 40,
+   "pct": 0.6,
+   "rawValue": "Qualitat de l'aire a {city} — AQI, PM2.5 i pol·len",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 3099,
+   "withShortName": "Qualitat de l'aire a Goa — AQI, PM2.5 i pol·len",
+   "withShortWidth": 47,
    "worst": [
     {
      "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 61,
-     "title": "Previsió de vol a vela a Fernando de Noronha (Baía do Sancho)"
+     "w": 57,
+     "title": "Qualitat de l'aire a Fernando de Noronha (Baía do Sancho)"
     },
     {
      "name": "Prince Edward Island (Cavendish)",
+     "w": 53,
+     "title": "Qualitat de l'aire a Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "ca",
+   "key": "surf.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 17,
+   "total": 2664,
+   "pct": 0.6,
+   "rawValue": "Condicions de surf a {city} — onades en directe, mar de fons i estat de la mar a la costa",
+   "rawFile": "new-views-locales.ts",
+   "rawLine": 6636,
+   "withShortName": "Condicions de surf a Goa — onades en directe",
+   "withShortWidth": 44,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
      "w": 57,
-     "title": "Previsió de vol a vela a Prince Edward Island (Cavendish)"
+     "title": "Condicions de surf a Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 53,
+     "title": "Condicions de surf a Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "sl",
+   "key": "mountain.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 17,
+   "total": 2664,
+   "pct": 0.6,
+   "rawValue": "Gorsko vreme za kraj {city} – višina ničte izoterme in snežna meja",
+   "rawFile": "new-views-locales.ts",
+   "rawLine": 5287,
+   "withShortName": "Gorsko vreme za kraj Goa – višina ničte izoterme",
+   "withShortWidth": 48,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 57,
+     "title": "Gorsko vreme za kraj Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 53,
+     "title": "Gorsko vreme za kraj Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "key": "aqi.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 17,
+   "total": 2664,
+   "pct": 0.6,
+   "rawValue": "Chất lượng không khí {city} — AQI, PM2.5 & phấn hoa",
+   "rawFile": "locales/vi.ts",
+   "rawLine": 56,
+   "withShortName": "Chất lượng không khí Goa — AQI, PM2.5 & phấn hoa",
+   "withShortWidth": 48,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 57,
+     "title": "Chất lượng không khí Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 53,
+     "title": "Chất lượng không khí Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "key": "solar.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 17,
+   "total": 2664,
+   "pct": 0.6,
+   "rawValue": "Dự báo điện mặt trời {city} — Sản lượng PV & bức xạ",
+   "rawFile": "solar-locales.ts",
+   "rawLine": 2243,
+   "withShortName": "Dự báo điện mặt trời Goa — Sản lượng PV & bức xạ",
+   "withShortWidth": 48,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 57,
+     "title": "Dự báo điện mặt trời Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 53,
+     "title": "Dự báo điện mặt trời Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "de",
+   "key": "country.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "Wetter {country} – Vorhersagen für jede Stadt",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 2053,
+   "withShortName": "Wetter Chad – Vorhersagen für jede Stadt",
+   "withShortWidth": 40,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 51,
+     "title": "Wetter South Georgia and the South Sandwich Islands"
+    }
+   ]
+  },
+  {
+   "lang": "es",
+   "key": "aqi.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 10,
+   "total": 2664,
+   "pct": 0.4,
+   "rawValue": "Calidad del aire en {city} — ICA, PM2.5 y polen",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 2215,
+   "withShortName": "Calidad del aire en Goa — ICA, PM2.5 y polen",
+   "withShortWidth": 44,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 56,
+     "title": "Calidad del aire en Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 52,
+     "title": "Calidad del aire en Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "es",
+   "key": "country.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "Tiempo en {country} — previsiones para cada ciudad",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 2255,
+   "withShortName": "Tiempo en Chad — previsiones para cada ciudad",
+   "withShortWidth": 45,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 54,
+     "title": "Tiempo en South Georgia and the South Sandwich Islands"
+    }
+   ]
+  },
+  {
+   "lang": "es",
+   "key": "heatstress.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 10,
+   "total": 2664,
+   "pct": 0.4,
+   "rawValue": "Estrés por calor en {city} — Sensación térmica y bulbo húmedo",
+   "rawFile": "new-views-locales.ts",
+   "rawLine": 431,
+   "withShortName": "Estrés por calor en Goa — Sensación térmica",
+   "withShortWidth": 43,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 56,
+     "title": "Estrés por calor en Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 52,
+     "title": "Estrés por calor en Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "es",
+   "key": "solar.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 10,
+   "total": 2664,
+   "pct": 0.4,
+   "rawValue": "Pronóstico solar de {city} — Producción FV e irradiancia",
+   "rawFile": "solar-locales.ts",
+   "rawLine": 11,
+   "withShortName": "Pronóstico solar de Goa — Producción FV",
+   "withShortWidth": 39,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 56,
+     "title": "Pronóstico solar de Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 52,
+     "title": "Pronóstico solar de Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "fr",
+   "key": "country.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "Météo en {country} — prévisions pour chaque ville",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 2323,
+   "withShortName": "Météo en Chad — prévisions pour chaque ville",
+   "withShortWidth": 44,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 53,
+     "title": "Météo en South Georgia and the South Sandwich Islands"
+    }
+   ]
+  },
+  {
+   "lang": "it",
+   "key": "aqi.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 10,
+   "total": 2664,
+   "pct": 0.4,
+   "rawValue": "Qualità dell'aria a {city} — AQI, PM2.5 e pollini",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 2351,
+   "withShortName": "Qualità dell'aria a Goa — AQI, PM2.5 e pollini",
+   "withShortWidth": 46,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 56,
+     "title": "Qualità dell'aria a Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 52,
+     "title": "Qualità dell'aria a Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "it",
+   "key": "country.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "Meteo {country} — previsioni per ogni città",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 2391,
+   "withShortName": "Meteo Chad — previsioni per ogni città",
+   "withShortWidth": 38,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 50,
+     "title": "Meteo South Georgia and the South Sandwich Islands"
+    }
+   ]
+  },
+  {
+   "lang": "nl",
+   "key": "country.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "Weer in {country} – verwachtingen voor elke stad",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 2527,
+   "withShortName": "Weer in Chad – verwachtingen voor elke stad",
+   "withShortWidth": 43,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 52,
+     "title": "Weer in South Georgia and the South Sandwich Islands"
+    }
+   ]
+  },
+  {
+   "lang": "nl",
+   "key": "flood.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 10,
+   "total": 2664,
+   "pct": 0.4,
+   "rawValue": "Overstromingsrisico {city} – rivierafvoer en vooruitzicht",
+   "rawFile": "locales/flood-hydro-locales.ts",
+   "rawLine": 1891,
+   "withShortName": "Overstromingsrisico Goa – rivierafvoer",
+   "withShortWidth": 38,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 56,
+     "title": "Overstromingsrisico Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 52,
+     "title": "Overstromingsrisico Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "pl",
+   "key": "country.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "Pogoda – {country}: prognozy dla każdego miasta",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 2595,
+   "withShortName": "Pogoda – Chad: prognozy dla każdego miasta",
+   "withShortWidth": 42,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 53,
+     "title": "Pogoda – South Georgia and the South Sandwich Islands"
+    }
+   ]
+  },
+  {
+   "lang": "ro",
+   "key": "country.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "Vremea în {country} — prognoze pentru fiecare oraș",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 3071,
+   "withShortName": "Vremea în Chad — prognoze pentru fiecare oraș",
+   "withShortWidth": 45,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 54,
+     "title": "Vremea în South Georgia and the South Sandwich Islands"
+    }
+   ]
+  },
+  {
+   "lang": "ro",
+   "key": "surf.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 10,
+   "total": 2664,
+   "pct": 0.4,
+   "rawValue": "Condiții de surf în {city} — valuri live, hulă și starea mării pe coastă",
+   "rawFile": "new-views-locales.ts",
+   "rawLine": 2466,
+   "withShortName": "Condiții de surf în Goa — valuri live, hulă",
+   "withShortWidth": 43,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 56,
+     "title": "Condiții de surf în Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 52,
+     "title": "Condiții de surf în Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "sk",
+   "key": "country.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "Počasie {country} – predpovede pre každé mesto",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 2731,
+   "withShortName": "Počasie Chad – predpovede pre každé mesto",
+   "withShortWidth": 41,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 52,
+     "title": "Počasie South Georgia and the South Sandwich Islands"
+    }
+   ]
+  },
+  {
+   "lang": "sv",
+   "key": "best.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "Bäst väder i {country} just nu – live-ranking av städer",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 3286,
+   "withShortName": "Bäst väder i Chad just nu",
+   "withShortWidth": 25,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 65,
+     "title": "Bäst väder i South Georgia and the South Sandwich Islands just nu"
+    }
+   ]
+  },
+  {
+   "lang": "sv",
+   "key": "country.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "Väder i {country} – prognoser för varje stad",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 3275,
+   "withShortName": "Väder i Chad – prognoser för varje stad",
+   "withShortWidth": 39,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 52,
+     "title": "Väder i South Georgia and the South Sandwich Islands"
+    }
+   ]
+  },
+  {
+   "lang": "sv",
+   "key": "flood.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 10,
+   "total": 2664,
+   "pct": 0.4,
+   "rawValue": "Översvämningsrisk i {city} – vattenföring & utsikter",
+   "rawFile": "locales/flood-hydro-locales.ts",
+   "rawLine": 2528,
+   "withShortName": "Översvämningsrisk i Goa – vattenföring & utsikter",
+   "withShortWidth": 49,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 56,
+     "title": "Översvämningsrisk i Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 52,
+     "title": "Översvämningsrisk i Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "nb",
+   "key": "best.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "Best vær i {country} akkurat nå – byrangering i sanntid",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 3354,
+   "withShortName": "Best vær i Chad akkurat nå – byrangering",
+   "withShortWidth": 40,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 66,
+     "title": "Best vær i South Georgia and the South Sandwich Islands akkurat nå"
+    }
+   ]
+  },
+  {
+   "lang": "nb",
+   "key": "country.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "Vær i {country} – varsler for hver by",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 3343,
+   "withShortName": "Vær i Chad – varsler for hver by",
+   "withShortWidth": 32,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 50,
+     "title": "Vær i South Georgia and the South Sandwich Islands"
+    }
+   ]
+  },
+  {
+   "lang": "bg",
+   "key": "farming.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 10,
+   "total": 2664,
+   "pct": 0.4,
+   "rawValue": "Земеделско време за {city} – температура на почвата, влага и воден баланс",
+   "rawFile": "new-views-locales.ts",
+   "rawLine": 4922,
+   "withShortName": "Земеделско време за Goa – температура на почвата",
+   "withShortWidth": 48,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 56,
+     "title": "Земеделско време за Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 52,
+     "title": "Земеделско време за Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "hr",
+   "key": "country.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "Vrijeme – {country}: prognoze za svaki grad",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 3955,
+   "withShortName": "Vrijeme – Chad: prognoze za svaki grad",
+   "withShortWidth": 38,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 54,
+     "title": "Vrijeme – South Georgia and the South Sandwich Islands"
+    }
+   ]
+  },
+  {
+   "lang": "lv",
+   "key": "country.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "Laiks – {country}: prognozes visām pilsētām",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 3683,
+   "withShortName": "Laiks – Chad: prognozes visām pilsētām",
+   "withShortWidth": 38,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 52,
+     "title": "Laiks – South Georgia and the South Sandwich Islands"
+    }
+   ]
+  },
+  {
+   "lang": "lv",
+   "key": "pollen.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 10,
+   "total": 2664,
+   "pct": 0.4,
+   "rawValue": "Putekšņu prognoze – {city}: graudzāles, bērzs un ambrozija",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 3660,
+   "withShortName": "Putekšņu prognoze – Goa: graudzāles, bērzs",
+   "withShortWidth": 42,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 56,
+     "title": "Putekšņu prognoze – Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 52,
+     "title": "Putekšņu prognoze – Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "et",
+   "key": "aqi.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 10,
+   "total": 2664,
+   "pct": 0.4,
+   "rawValue": "Õhukvaliteet linnas {city} – AQI, PM2.5 ja õietolm",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 3507,
+   "withShortName": "Õhukvaliteet linnas Goa – AQI, PM2.5 ja õietolm",
+   "withShortWidth": 47,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 56,
+     "title": "Õhukvaliteet linnas Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 52,
+     "title": "Õhukvaliteet linnas Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "et",
+   "key": "country.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "Ilm riigis {country} – prognoosid igale linnale",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 3547,
+   "withShortName": "Ilm riigis Chad – prognoosid igale linnale",
+   "withShortWidth": 42,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 55,
+     "title": "Ilm riigis South Georgia and the South Sandwich Islands"
+    }
+   ]
+  },
+  {
+   "lang": "ca",
+   "key": "country.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "El temps a {country} — previsions per a cada ciutat",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 3139,
+   "withShortName": "El temps a Chad — previsions per a cada ciutat",
+   "withShortWidth": 46,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 55,
+     "title": "El temps a South Georgia and the South Sandwich Islands"
+    }
+   ]
+  },
+  {
+   "lang": "is",
+   "key": "climate.city.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 10,
+   "total": 2664,
+   "pct": 0.4,
+   "rawValue": "Loftslag í borginni {city} – mánaðarmeðaltöl, met og þróun",
+   "rawFile": "climate-city-locales.ts",
+   "rawLine": 276,
+   "withShortName": "Loftslag í borginni Goa – mánaðarmeðaltöl, met",
+   "withShortWidth": 46,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 56,
+     "title": "Loftslag í borginni Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 52,
+     "title": "Loftslag í borginni Prince Edward Island (Cavendish)"
     }
    ]
   },
   {
    "lang": "ar",
-   "key": "outdoor.metaTitle",
-   "ph": "city",
+   "key": "best.metaTitle",
+   "ph": "country",
    "budget": 49,
-   "over": 82,
-   "total": 2664,
-   "pct": 3.1,
-   "rawValue": "درجة الأنشطة الخارجية في {city} — المشي والجري والدراجات",
-   "rawFile": "outdoor-locales.ts",
-   "rawLine": 849,
-   "withShortName": "درجة الأنشطة الخارجية في Goa — المشي والجري",
-   "withShortWidth": 43,
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "أفضل طقس في {country} الآن — تصنيف مباشر للمدن",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 4034,
+   "withShortName": "أفضل طقس في Chad الآن — تصنيف مباشر للمدن",
+   "withShortWidth": 41,
    "worst": [
     {
-     "name": "Fernando de Noronha (Baía do Sancho)",
+     "name": "South Georgia and the South Sandwich Islands",
      "w": 61,
-     "title": "درجة الأنشطة الخارجية في Fernando de Noronha (Baía do Sancho)"
-    },
-    {
-     "name": "Prince Edward Island (Cavendish)",
-     "w": 57,
-     "title": "درجة الأنشطة الخارجية في Prince Edward Island (Cavendish)"
+     "title": "أفضل طقس في South Georgia and the South Sandwich Islands الآن"
     }
    ]
   },
   {
    "lang": "cs",
-   "key": "aqi.metaTitle",
-   "ph": "city",
+   "key": "country.metaTitle",
+   "ph": "country",
    "budget": 49,
-   "over": 82,
-   "total": 2664,
-   "pct": 3.1,
-   "rawValue": "Kvalita ovzduší ve městě {city} – AQI, PM2.5 a pyl",
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "Počasí – {country}: předpovědi pro každé město",
    "rawFile": "i18n-seo-pages.ts",
-   "rawLine": 2614,
-   "withShortName": "Kvalita ovzduší ve městě Goa – AQI, PM2.5 a pyl",
+   "rawLine": 2663,
+   "withShortName": "Počasí – Chad: předpovědi pro každé město",
+   "withShortWidth": 41,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 53,
+     "title": "Počasí – South Georgia and the South Sandwich Islands"
+    }
+   ]
+  },
+  {
+   "lang": "da",
+   "key": "country.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "Vejr i {country} – udsigter for hver by",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 3411,
+   "withShortName": "Vejr i Chad – udsigter for hver by",
+   "withShortWidth": 34,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 51,
+     "title": "Vejr i South Georgia and the South Sandwich Islands"
+    }
+   ]
+  },
+  {
+   "lang": "sl",
+   "key": "country.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "Vreme {country} – napovedi za vsako mesto",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 2799,
+   "withShortName": "Vreme Chad – napovedi za vsako mesto",
+   "withShortWidth": 36,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 50,
+     "title": "Vreme South Georgia and the South Sandwich Islands"
+    }
+   ]
+  },
+  {
+   "lang": "lt",
+   "key": "country.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "Orai šalyje {country} – prognozės kiekvienam miestui",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 3751,
+   "withShortName": "Orai šalyje Chad – prognozės kiekvienam miestui",
    "withShortWidth": 47,
    "worst": [
     {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 56,
+     "title": "Orai šalyje South Georgia and the South Sandwich Islands"
+    }
+   ]
+  },
+  {
+   "lang": "lt",
+   "key": "soaring.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 10,
+   "total": 2664,
+   "pct": 0.4,
+   "rawValue": "Sklandymo prognozė: {city} – termikai, debesų pagrindas ir vėjas aukštumose",
+   "rawFile": "new-views-locales.ts",
+   "rawLine": 5672,
+   "withShortName": "Sklandymo prognozė: Goa – termikai",
+   "withShortWidth": 34,
+   "worst": [
+    {
      "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 61,
-     "title": "Kvalita ovzduší ve městě Fernando de Noronha (Baía do Sancho)"
+     "w": 56,
+     "title": "Sklandymo prognozė: Fernando de Noronha (Baía do Sancho)"
     },
     {
      "name": "Prince Edward Island (Cavendish)",
-     "w": 57,
-     "title": "Kvalita ovzduší ve městě Prince Edward Island (Cavendish)"
+     "w": 52,
+     "title": "Sklandymo prognozė: Prince Edward Island (Cavendish)"
     }
    ]
   },
   {
    "lang": "fa",
-   "key": "outdoor.metaTitle",
+   "key": "country.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "آب‌وهوای {country} — پیش‌بینی برای هر شهر",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 4091,
+   "withShortName": "آب‌وهوای Chad — پیش‌بینی برای هر شهر",
+   "withShortWidth": 36,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 53,
+     "title": "آب‌وهوای South Georgia and the South Sandwich Islands"
+    }
+   ]
+  },
+  {
+   "lang": "fa",
+   "key": "soaring.metaTitle",
    "ph": "city",
    "budget": 49,
-   "over": 82,
+   "over": 10,
    "total": 2664,
-   "pct": 3.1,
-   "rawValue": "امتیاز فعالیت‌های بیرونی {city} — پیاده‌روی، دویدن و دوچرخه‌سواری",
-   "rawFile": "outdoor-locales.ts",
-   "rawLine": 880,
-   "withShortName": "امتیاز فعالیت‌های بیرونی Goa — پیاده‌روی، دویدن",
-   "withShortWidth": 47,
+   "pct": 0.4,
+   "rawValue": "پیش‌بینی پرواز بادی {city} — گرماآب‌ها، پایه ابر و باد فوقانی",
+   "rawFile": "new-views-locales.ts",
+   "rawLine": 7618,
+   "withShortName": "پیش‌بینی پرواز بادی Goa — گرماآب‌ها، پایه ابر",
+   "withShortWidth": 45,
    "worst": [
     {
      "name": "Fernando de Noronha (Baía do Sancho)",
-     "w": 61,
-     "title": "امتیاز فعالیت‌های بیرونی Fernando de Noronha (Baía do Sancho)"
+     "w": 56,
+     "title": "پیش‌بینی پرواز بادی Fernando de Noronha (Baía do Sancho)"
     },
     {
      "name": "Prince Edward Island (Cavendish)",
-     "w": 57,
-     "title": "امتیاز فعالیت‌های بیرونی Prince Edward Island (Cavendish)"
+     "w": 52,
+     "title": "پیش‌بینی پرواز بادی Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "key": "country.metaTitle",
+   "ph": "country",
+   "budget": 49,
+   "over": 1,
+   "total": 248,
+   "pct": 0.4,
+   "rawValue": "Thời tiết {country} — dự báo cho mọi thành phố",
+   "rawFile": "locales/vi.ts",
+   "rawLine": 96,
+   "withShortName": "Thời tiết Chad — dự báo cho mọi thành phố",
+   "withShortWidth": 41,
+   "worst": [
+    {
+     "name": "South Georgia and the South Sandwich Islands",
+     "w": 54,
+     "title": "Thời tiết South Georgia and the South Sandwich Islands"
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "key": "fire.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 10,
+   "total": 2664,
+   "pct": 0.4,
+   "rawValue": "Thời tiết cháy rừng {city} — Điểm nguy cơ cháy rừng & dự báo",
+   "rawFile": "fire-locales.ts",
+   "rawLine": 1369,
+   "withShortName": "Thời tiết cháy rừng Goa — Điểm nguy cơ cháy rừng",
+   "withShortWidth": 48,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 56,
+     "title": "Thời tiết cháy rừng Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 52,
+     "title": "Thời tiết cháy rừng Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "vi",
+   "key": "surf.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 10,
+   "total": 2664,
+   "pct": 0.4,
+   "rawValue": "Điều kiện lướt sóng {city} — sóng trực tiếp, sóng lừng & tình trạng biển ven bờ",
+   "rawFile": "new-views-locales.ts",
+   "rawLine": 8860,
+   "withShortName": "Điều kiện lướt sóng Goa — sóng trực tiếp",
+   "withShortWidth": 40,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 56,
+     "title": "Điều kiện lướt sóng Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 52,
+     "title": "Điều kiện lướt sóng Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "de",
+   "key": "confidence.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 7,
+   "total": 2664,
+   "pct": 0.3,
+   "rawValue": "Prognose-Konfidenz {city} – Ensemble-Streuung & Verlässlichkeit",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 1892,
+   "withShortName": "Prognose-Konfidenz Goa – Ensemble-Streuung",
+   "withShortWidth": 42,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 55,
+     "title": "Prognose-Konfidenz Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 51,
+     "title": "Prognose-Konfidenz Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "de",
+   "key": "soaring.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 7,
+   "total": 2664,
+   "pct": 0.3,
+   "rawValue": "Thermik-Vorhersage {city} – Thermik, Wolkenbasis & Höhenwind",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 1678,
+   "withShortName": "Thermik-Vorhersage Goa – Thermik, Wolkenbasis",
+   "withShortWidth": 45,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 55,
+     "title": "Thermik-Vorhersage Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 51,
+     "title": "Thermik-Vorhersage Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "es",
+   "key": "nowcast.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 7,
+   "total": 2664,
+   "pct": 0.3,
+   "rawValue": "Radar de lluvia en {city} — Próximas 2 horas",
+   "rawFile": "new-views-locales.ts",
+   "rawLine": 316,
+   "withShortName": "Radar de lluvia en Goa — Próximas 2 horas",
+   "withShortWidth": 41,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 55,
+     "title": "Radar de lluvia en Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 51,
+     "title": "Radar de lluvia en Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "fr",
+   "key": "aqi.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 7,
+   "total": 2664,
+   "pct": 0.3,
+   "rawValue": "Qualité de l'air à {city} — AQI, PM2.5 et pollens",
+   "rawFile": "i18n-seo-pages.ts",
+   "rawLine": 2283,
+   "withShortName": "Qualité de l'air à Goa — AQI, PM2.5 et pollens",
+   "withShortWidth": 46,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 55,
+     "title": "Qualité de l'air à Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 51,
+     "title": "Qualité de l'air à Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "fr",
+   "key": "heatstress.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 7,
+   "total": 2664,
+   "pct": 0.3,
+   "rawValue": "Stress thermique à {city} — température ressentie et prévision du thermomètre mouillé",
+   "rawFile": "new-views-locales.ts",
+   "rawLine": 153,
+   "withShortName": "Stress thermique à Goa — température ressentie",
+   "withShortWidth": 46,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 55,
+     "title": "Stress thermique à Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 51,
+     "title": "Stress thermique à Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "ru",
+   "key": "uv.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 7,
+   "total": 2664,
+   "pct": 0.3,
+   "rawValue": "УФ-индекс в городе {city} — защита от солнца и прогноз на 7 дней",
+   "rawFile": "uv-locales.ts",
+   "rawLine": 275,
+   "withShortName": "УФ-индекс в городе Goa — защита от солнца",
+   "withShortWidth": 41,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 55,
+     "title": "УФ-индекс в городе Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 51,
+     "title": "УФ-индекс в городе Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "ro",
+   "key": "mountain.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 7,
+   "total": 2664,
+   "pct": 0.3,
+   "rawValue": "Vremea la munte în {city} — nivelul de îngheț și limita zăpezii",
+   "rawFile": "new-views-locales.ts",
+   "rawLine": 2229,
+   "withShortName": "Vremea la munte în Goa — nivelul de îngheț",
+   "withShortWidth": 42,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 55,
+     "title": "Vremea la munte în Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 51,
+     "title": "Vremea la munte în Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "ro",
+   "key": "windenergy.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 7,
+   "total": 2664,
+   "pct": 0.3,
+   "rawValue": "Energie eoliană în {city} — Vânt la înălțimea butucului și factor de capacitate",
+   "rawFile": "windenergy-locales.ts",
+   "rawLine": 365,
+   "withShortName": "Energie eoliană în Goa",
+   "withShortWidth": 22,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 55,
+     "title": "Energie eoliană în Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 51,
+     "title": "Energie eoliană în Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "sk",
+   "key": "uv.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 7,
+   "total": 2664,
+   "pct": 0.3,
+   "rawValue": "UV index pre mesto {city} – ochrana pred slnkom a predpoveď na 7 dní",
+   "rawFile": "uv-locales.ts",
+   "rawLine": 500,
+   "withShortName": "UV index pre mesto Goa – ochrana pred slnkom",
+   "withShortWidth": 44,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 55,
+     "title": "UV index pre mesto Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 51,
+     "title": "UV index pre mesto Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "sv",
+   "key": "surf.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 7,
+   "total": 2664,
+   "pct": 0.3,
+   "rawValue": "Surfförhållanden i {city} – vågor i realtid, dyning och sjötillstånd vid kusten",
+   "rawFile": "new-views-locales.ts",
+   "rawLine": 3856,
+   "withShortName": "Surfförhållanden i Goa – vågor i realtid, dyning",
+   "withShortWidth": 48,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 55,
+     "title": "Surfförhållanden i Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 51,
+     "title": "Surfförhållanden i Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "bg",
+   "key": "mountain.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 7,
+   "total": 2664,
+   "pct": 0.3,
+   "rawValue": "Планинско време за {city} – нулева изотерма и снежна граница",
+   "rawFile": "new-views-locales.ts",
+   "rawLine": 4731,
+   "withShortName": "Планинско време за Goa – нулева изотерма",
+   "withShortWidth": 40,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 55,
+     "title": "Планинско време за Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 51,
+     "title": "Планинско време за Prince Edward Island (Cavendish)"
+    }
+   ]
+  },
+  {
+   "lang": "ca",
+   "key": "flood.metaTitle",
+   "ph": "city",
+   "budget": 49,
+   "over": 7,
+   "total": 2664,
+   "pct": 0.3,
+   "rawValue": "Risc d'inundació a {city} — cabal del riu i previsió",
+   "rawFile": "locales/flood-hydro-locales.ts",
+   "rawLine": 253,
+   "withShortName": "Risc d'inundació a Goa — cabal del riu i previsió",
+   "withShortWidth": 49,
+   "worst": [
+    {
+     "name": "Fernando de Noronha (Baía do Sancho)",
+     "w": 55,
+     "title": "Risc d'inundació a Fernando de Noronha (Baía do Sancho)"
+    },
+    {
+     "name": "Prince Edward Island (Cavendish)",
+     "w": 51,
+     "title": "Risc d'inundació a Prince Edward Island (Cavendish)"
     }
    ]
   }

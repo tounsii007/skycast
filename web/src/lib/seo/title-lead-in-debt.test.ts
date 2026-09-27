@@ -90,12 +90,25 @@ const OVER = HITS.reduce((s, h) => s + h.over, 0);
  *   v1.35.17  1.661                    / 212         (full sweep: 10.634 / 308)
  *             \_ Dutch and Spanish rewritten to apposition: those two languages went from
  *                4.251 over-budget titles to 278, and their worst template from 59 % to 2,3 %.
+ *   v1.35.18  1.594                    / 205
+ *   v1.35.24    319                    / 127         (full sweep: 1.264 / 23 Schluessel)
+ *             \_ Elf weitere Sprachen in Apposition (sl ca uk it ru pl lt ro ar et hr bg
+ *                vi cs el fa sk lv hu). BODEN ERREICHT: die 1.264, die bleiben, gehen auf
+ *                63 von 2.664 Ortsnamen zurueck, 18 davon tragen 80 %. Ihre Medianbreite
+ *                ist 27 Einheiten gegen 11 im Median aller Namen — fast alle sind
+ *                Straende mit Klammerzusatz ("Fernando de Noronha (Baía do Sancho)").
+ *                Sie zu fassen hiesse, JEDE Vorlage um weitere ~15 Einheiten zu kuerzen
+ *                und die Titel der uebrigen 98 % auszuweiden. Der Rest gehoert an den
+ *                Ortsnamen, nicht an die Vorlagen.
+ *             \_ French (5 templates) and German (2): fr 560 -> 100, de 26 -> 20. German was
+ *                already almost clean — its templates are short or entity-first to begin with,
+ *                which is why only two of them were worth touching.
  *
  * The bounds sit just above the measurement on purpose, and they are LOWERED whenever copy lands.
  * A first draft allowed 320 keys against an actual 220 — 45 % slack, a ratchet that can never
  * fire, which is documentation wearing a test's clothes.
  */
-const DEBT = { pairs: 1700, keys: 215 };
+const DEBT = { pairs: 1620, keys: 208 };
 
 describe("titles whose lead-in leaves no room for the place name", () => {
   it("the corpora and the key inventory are real (a shrunk sample would fake progress)", () => {

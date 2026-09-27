@@ -1880,7 +1880,7 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqA3Cover": "{city} için bu kapsama var: en son ölçülen değer {obs}."
   },
   "ar": {
-    "solar.metaTitle": "توقّعات الطاقة الشمسية في {city} — الإنتاج الكهروضوئي والإشعاع الشمسي",
+    "solar.metaTitle": "{city} — الطاقة الشمسية، الإنتاج الكهروضوئي",
     "solar.metaDesc": "توقّعات الطاقة الشمسية لمدينة {city}، {country}: الإشعاع الشمسي المباشر، الإنتاج الكهروضوئي المتوقّع اليوم لكل kWp، خسائر الغيوم، أفضل نافذة للاستهلاك الذاتي وتوقّع لسبعة أيام.",
     "solar.h1": "توقّعات الطاقة الشمسية في {city}، {country}",
     "solar.breadcrumb": "الطاقة الشمسية",
@@ -1952,7 +1952,7 @@ export const SOLAR_PS_LOCALES: Record<string, Record<string, string>> = {
     "solar.faqA3Cover": "في {city} توجد هذه التغطية: آخر قيمة مرصودة هي {obs}."
   },
   "fa": {
-    "solar.metaTitle": "پیش‌بینی انرژی خورشیدی {city} — بازده فتوولتائیک و تابش",
+    "solar.metaTitle": "{city} — انرژی خورشیدی، بازده فتوولتائیک",
     "solar.metaDesc": "پیش‌بینی انرژی خورشیدی برای {city}، {country}: تابش زندهٔ خورشیدی، بازده فتوولتائیک مورد انتظار امروز به‌ازای هر kWp، افت ابری، بهترین بازهٔ خودمصرفی و چشم‌انداز 7 روزه.",
     "solar.h1": "پیش‌بینی انرژی خورشیدی برای {city}، {country}",
     "solar.breadcrumb": "خورشیدی",

@@ -407,7 +407,7 @@ export const WINDENERGY_PS_LOCALES: Record<string, Record<string, string>> = {
     "windenergy.faqA3": "Nu — aplică curba de putere a unei turbine eoliene terestre moderne generice la vântul modelat în {city}, deci este un factor de capacitate orientativ, nu producția unei mașini anume. Tipul de turbină, înălțimea butucului și amplasamentul unui parc real ar modifica cifrele, dar profilul și prognoza tot arată când vântul este favorabil."
   },
   "el": {
-    "windenergy.metaTitle": "Αιολική ενέργεια στην πόλη {city} — Άνεμος στο ύψος πλήμνης και συντελεστής δυναμικότητας",
+    "windenergy.metaTitle": "{city} — αιολική ενέργεια, άνεμος και δυναμικότητα",
     "windenergy.metaDesc": "Καιρός για την αιολική ενέργεια στην πόλη {city} ({country}): άνεμος στα 10/80/120/180 m, ριπές και εκτιμώμενος συντελεστής δυναμικότητας ανεμογεννήτριας, καθώς και πρόγνωση παραγωγής 7 ημερών.",
     "windenergy.h1": "{city} ({country}): Αιολική ενέργεια",
     "windenergy.breadcrumb": "Αιολική ενέργεια",

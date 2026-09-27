@@ -40,13 +40,13 @@
 </style></head><body><div class="wrap">
 
 <h1>Titel-Vorlauf: Pruefbogen fuer Muttersprachler</h1>
-<p class="sub">Gemessen am 2026-09-26 auf v1.35.17. Nichts davon ist ausgeliefert.</p>
+<p class="sub">Gemessen am 2026-09-26 auf v1.35.24. Nichts davon ist ausgeliefert.</p>
 
 <div class="kpis">
-  <div class="kpi"><b>10.634</b><span>Titel ueber dem Budget</span></div>
+  <div class="kpi"><b>1.264</b><span>Titel ueber dem Budget</span></div>
   <div class="kpi"><b>1.833.408</b><span>gepruefte Kombinationen</span></div>
-  <div class="kpi"><b>308</b><span>betroffene (Sprache, Schluessel)</span></div>
-  <div class="kpi"><b>46</b><span>tragen 80 % davon</span></div>
+  <div class="kpi"><b>223</b><span>betroffene (Sprache, Schluessel)</span></div>
+  <div class="kpi"><b>16</b><span>Vorlagen ab 1 % — der Rest unten</span></div>
 </div>
 
 <div class="box">
@@ -54,28 +54,33 @@
   <p>Der Titel-Clamp kuerzt einen zu langen <code style="display:inline;padding:1px 5px">&lt;title&gt;</code>,
   indem er den beschreibenden Schwanz <b>nach</b> dem Ortsnamen wegnimmt. Bei diesen Vorlagen reicht das nicht:
   der <b>Vorlauf vor dem Ortsnamen</b> ist so lang, dass der Titel auch ohne Schwanz noch ueberlaeuft.
-  Beispiel Niederlaendisch:</p>
+  Beispiel — so sah Niederlaendisch AUS, bevor es umgestellt wurde:</p>
   <code>Betrouwbaarheid van de verwachting voor {city} – ensemblespreiding</code>
   <p>Der Clamp wirft <code style="display:inline;padding:1px 5px">– ensemblespreiding</code> weg. Uebrig bleiben
   40 Einheiten Vorlauf plus Ortsname — fuer <b>59 %</b> der echten Orte immer noch zu lang. Kuerzen kann das nur
-  eine neue Formulierung; Code kann es nicht.</p>
+  eine neue Formulierung; Code kann es nicht. Heute steht dort <code style="display:inline;padding:1px 5px">{city} – betrouwbaarheid weersverwachting, ensemblespreiding</code> und der Anteil ist <b>0 %</b>.</p>
   <p class="good"><b>Was das Budget ist:</b> 49 Einheiten fuer den Seitentitel, weil die Vorlage
   „ — Weathervio" (13) anhaengt; zusammen die 62, die eine SERP-Zeile zeigt. CJK-Zeichen zaehlen doppelt.</p>
 </div>
 
 <div class="box">
-  <h2 style="margin-top:0;border:0;padding:0">Ein Vorschlag, den ich ausdruecklich NICHT eingetragen habe</h2>
-  <p>Die Hausregel fuer Ortsnamen in Vorlagen kennt zwei erlaubte Formen: ein <b>gebeugtes Bezugswort vor</b>
-  dem Namen („в місті {city}", „v kraju {city}", „prie miesto {city}") — so stehen die Zeilen unten — oder
-  <b>Apposition mit dem Namen voran</b> („{city} – …"), die Form, die fuer neue Vorlagen empfohlen ist.
-  Die zweite waere hier die Loesung: sie kuerzt, und sie macht das Bezugswort ueberfluessig, weil der Name
-  in der Apposition im Nominativ steht.</p>
-  <p class="warn"><b>Mechanisch geht das aber nicht.</b> Verschiebt man den Vorlauf hinter den Namen, haengt
-  seine Praeposition in der Luft:
-  „{city} – Betrouwbaarheid van de verwachting <b>voor</b>", „{city} — Índice de actividades al aire libre <b>en</b>",
-  „{city} — Прогноз для планеризму <b>в місті</b>". Wo die lokative Wendung anfaengt, ob der Rest noch natuerlich
-  klingt und wie er nach dem Gedankenstrich gross- oder kleingeschrieben wird, ist jedes Mal ein Urteil ueber
-  eine Sprache. Deshalb steht in der rechten Spalte eine <b>leere Zeile</b> und kein Vorschlag von mir.</p>
+  <h2 style="margin-top:0;border:0;padding:0">Stand: die Kampagne ist durch</h2>
+  <p>19 Sprachen sind auf die <b>Apposition</b> umgestellt — Ort zuerst, dann die Schlagwoerter als Liste
+  („{city} – …"). Das ist die Form, die die Hausregel fuer neue Vorlagen empfiehlt: sie gibt dem Clamp an
+  jeder Listengrenze einen Schnittpunkt UND setzt den Namen in den Nominativ, womit das lokative Bezugswort
+  entfaellt, das ueberhaupt nur existierte, damit der Name ungebeugt eingesetzt werden konnte
+  („v kraju", „в місті", „w mieście", „prie miesto", „asukohas").</p>
+  <p class="good"><b>14.607 → 1.264 zu lange Titel (−91 %).</b> Keine Vorlage liegt noch ueber 2,3 %.</p>
+  <p class="warn"><b>Der Rest ist kein Vorlagenproblem mehr.</b> Die 1.264, die bleiben, gehen auf
+  <b>63 von 2.664 Ortsnamen</b> zurueck; <b>18 davon tragen 80 %</b>. Ihre Medianbreite ist
+  <b>27 Einheiten</b> — der Median aller Ortsnamen ist <b>11</b>, das 95. Perzentil 23. Fast alle sind
+  Straende mit Klammerzusatz: „Fernando de Noronha (Baía do Sancho)" (36), „Prince Edward Island
+  (Cavendish)" (32). Sie zu fassen hiesse, JEDE Vorlage um weitere ~15 Einheiten zu kuerzen und die Titel
+  der uebrigen 98 % auszuweiden. Wer hier weitermachen will, setzt am <b>Klammerzusatz des Ortsnamens</b>
+  an, nicht an der Vorlage.</p>
+  <p>Die Tabellen unten zeigen daher nur noch, was ab <b>1 %</b> der echten Ortsnamen ueberlaeuft — alles,
+  was ein Pruefer ueberhaupt noch anfassen wuerde. Die rechte Spalte bleibt leer: eine bessere Formulierung
+  darf jederzeit eingetragen werden, solange Form (Ort zuerst) und Wirkung (Anteil ueber Budget) halten.</p>
 </div>
 
 <div class="box">
@@ -93,38 +98,21 @@
 </div>
 
 
-<h2>Slowenisch <span class="dim">(sl) — 1.371 Titel</span></h2>
+<h2>Spanisch <span class="dim">(es) — 131 Titel</span></h2>
 <table>
   <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
   <tbody>
   <tr>
-    <td class="k">soaring</td>
-    <td class="num"><b>32.4%</b><br><span class="dim">864 von 2664</span></td>
+    <td class="k">flood</td>
+    <td class="num"><b>2.3%</b><br><span class="dim">60 von 2664</span></td>
     <td>
       <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Napoved za jadralno letenje za kraj {city} – termika, baza oblakov in veter v višinah</code>
-      <div class="src">new-views-locales.ts:5394</div>
+      <code class="now">Riesgo de inundación de {city} — Caudal del río y perspectivas</code>
+      <div class="src">locales/flood-hydro-locales.ts:617</div>
       <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Napoved za jadralno letenje za kraj Goa – termika</code> <span class="w">49/49</span>
+      <code>Riesgo de inundación de Goa — Caudal del río</code> <span class="w">44/49</span>
       <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Napoved za jadralno letenje za kraj Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">72/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">heatstress</td>
-    <td class="num"><b>11.5%</b><br><span class="dim">307 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Vročinska obremenitev v kraju {city} – napoved občutene temperature in temperature mokrega termometra</code>
-      <div class="src">new-views-locales.ts:5435</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Vročinska obremenitev v kraju Goa</code> <span class="w">33/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Vročinska obremenitev v kraju Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">66/49</span>
+      <code class="bad">Riesgo de inundación de Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">60/49</span>
     </td>
     <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
       <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
@@ -133,15 +121,15 @@
   </tr>
   <tr>
     <td class="k">surf</td>
-    <td class="num"><b>7.2%</b><br><span class="dim">192 von 2664</span></td>
+    <td class="num"><b>1.6%</b><br><span class="dim">43 von 2664</span></td>
     <td>
       <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Razmere za deskanje v kraju {city} – valovi v živo, mrtvo valovanje in stanje morja na obali</code>
-      <div class="src">new-views-locales.ts:5524</div>
+      <code class="now">Condiciones de surf en {city} — olas en directo, mar de fondo y estado del mar en la costa</code>
+      <div class="src">new-views-locales.ts:520</div>
       <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Razmere za deskanje v kraju Goa – valovi v živo</code> <span class="w">47/49</span>
+      <code>Condiciones de surf en Goa — olas en directo</code> <span class="w">44/49</span>
       <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Razmere za deskanje v kraju Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">64/49</span>
+      <code class="bad">Condiciones de surf en Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">59/49</span>
     </td>
     <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
       <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
@@ -149,16 +137,16 @@
     </td>
   </tr>
   <tr>
-    <td class="k">best</td>
-    <td class="num"><b>3.2%</b><br><span class="dim">8 von 248</span></td>
+    <td class="k">pollen</td>
+    <td class="num"><b>1.1%</b><br><span class="dim">28 von 2664</span></td>
     <td>
       <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Najboljše vreme v državi {country} prav zdaj – živa lestvica mest</code>
-      <div class="src">i18n-seo-pages.ts:2799</div>
+      <code class="now">Previsión de polen en {city} — gramíneas, abedul y ambrosía</code>
+      <div class="src">i18n-seo-pages.ts:2232</div>
       <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Najboljše vreme v državi Chad prav zdaj</code> <span class="w">39/49</span>
+      <code>Previsión de polen en Goa — gramíneas, abedul</code> <span class="w">45/49</span>
       <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Najboljše vreme v državi South Georgia and the South Sandwich Islands prav zdaj</code> <span class="w bad">79/49</span>
+      <code class="bad">Previsión de polen en Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">58/49</span>
     </td>
     <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
       <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
@@ -166,89 +154,182 @@
     </td>
   </tr></tbody>
 </table>
-<h2>Katalanisch <span class="dim">(ca) — 911 Titel</span></h2>
+<h2>Niederländisch <span class="dim">(nl) — 71 Titel</span></h2>
+<table>
+  <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
+  <tbody>
+  <tr>
+    <td class="k">fire</td>
+    <td class="num"><b>1.6%</b><br><span class="dim">43 von 2664</span></td>
+    <td>
+      <div class="lbl">Jetzt, roh in der Quelle</div>
+      <code class="now">Natuurbrandrisico voor {city} – gevarenindex en vooruitzicht</code>
+      <div class="src">fire-locales.ts:181</div>
+      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
+      <code>Natuurbrandrisico voor Goa – gevarenindex</code> <span class="w">41/49</span>
+      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
+      <code class="bad">Natuurbrandrisico voor Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">59/49</span>
+    </td>
+    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
+      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
+      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
+    </td>
+  </tr>
+  <tr>
+    <td class="k">soaring</td>
+    <td class="num"><b>1.1%</b><br><span class="dim">28 von 2664</span></td>
+    <td>
+      <div class="lbl">Jetzt, roh in der Quelle</div>
+      <code class="now">Zweefvliegverwachting {city} – thermiek, wolkenbasis &amp; hoogtewind</code>
+      <div class="src">new-views-locales.ts:1224</div>
+      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
+      <code>Zweefvliegverwachting Goa – thermiek, wolkenbasis</code> <span class="w">49/49</span>
+      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
+      <code class="bad">Zweefvliegverwachting Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">58/49</span>
+    </td>
+    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
+      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
+      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
+    </td>
+  </tr></tbody>
+</table>
+<h2>Dänisch <span class="dim">(da) — 71 Titel</span></h2>
+<table>
+  <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
+  <tbody>
+  <tr>
+    <td class="k">flood</td>
+    <td class="num"><b>1.6%</b><br><span class="dim">43 von 2664</span></td>
+    <td>
+      <div class="lbl">Jetzt, roh in der Quelle</div>
+      <code class="now">Oversvømmelsesrisiko i {city} – vandføring &amp; udsigt</code>
+      <div class="src">locales/flood-hydro-locales.ts:435</div>
+      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
+      <code>Oversvømmelsesrisiko i Goa – vandføring &amp; udsigt</code> <span class="w">48/49</span>
+      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
+      <code class="bad">Oversvømmelsesrisiko i Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">59/49</span>
+    </td>
+    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
+      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
+      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
+    </td>
+  </tr>
+  <tr>
+    <td class="k">confidence</td>
+    <td class="num"><b>1.1%</b><br><span class="dim">28 von 2664</span></td>
+    <td>
+      <div class="lbl">Jetzt, roh in der Quelle</div>
+      <code class="now">Prognosesikkerhed for {city} – ensemblespredning og pålidelighed</code>
+      <div class="src">confidence-locales.ts:705</div>
+      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
+      <code>Prognosesikkerhed for Goa – ensemblespredning</code> <span class="w">45/49</span>
+      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
+      <code class="bad">Prognosesikkerhed for Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">58/49</span>
+    </td>
+    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
+      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
+      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
+    </td>
+  </tr></tbody>
+</table>
+<h2>Arabisch <span class="dim">(ar) — 56 Titel</span></h2>
+<table>
+  <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
+  <tbody>
+  <tr>
+    <td class="k">pollen</td>
+    <td class="num"><b>1.1%</b><br><span class="dim">28 von 2664</span></td>
+    <td>
+      <div class="lbl">Jetzt, roh in der Quelle</div>
+      <code class="now">توقعات حبوب اللقاح في {city} — الأعشاب والبتولا والأمبروسيا</code>
+      <div class="src">i18n-seo-pages.ts:4000</div>
+      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
+      <code>توقعات حبوب اللقاح في Goa — الأعشاب والبتولا</code> <span class="w">44/49</span>
+      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
+      <code class="bad">توقعات حبوب اللقاح في Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">58/49</span>
+    </td>
+    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
+      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
+      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
+    </td>
+  </tr>
+  <tr>
+    <td class="k">surf</td>
+    <td class="num"><b>1.1%</b><br><span class="dim">28 von 2664</span></td>
+    <td>
+      <div class="lbl">Jetzt, roh in der Quelle</div>
+      <code class="now">أحوال ركوب الأمواج في {city} — الأمواج مباشرة والموج القادم وحالة البحر عند الساحل</code>
+      <div class="src">new-views-locales.ts:7470</div>
+      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
+      <code>أحوال ركوب الأمواج في Goa — الأمواج مباشرة</code> <span class="w">42/49</span>
+      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
+      <code class="bad">أحوال ركوب الأمواج في Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">58/49</span>
+    </td>
+    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
+      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
+      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
+    </td>
+  </tr></tbody>
+</table>
+<h2>Französisch <span class="dim">(fr) — 28 Titel</span></h2>
+<table>
+  <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
+  <tbody>
+  <tr>
+    <td class="k">flood</td>
+    <td class="num"><b>1.1%</b><br><span class="dim">28 von 2664</span></td>
+    <td>
+      <div class="lbl">Jetzt, roh in der Quelle</div>
+      <code class="now">Risque d'inondation à {city} — Débit et perspectives</code>
+      <div class="src">locales/flood-hydro-locales.ts:981</div>
+      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
+      <code>Risque d'inondation à Goa — Débit et perspectives</code> <span class="w">49/49</span>
+      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
+      <code class="bad">Risque d'inondation à Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">58/49</span>
+    </td>
+    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
+      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
+      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
+    </td>
+  </tr></tbody>
+</table>
+<h2>Norwegisch <span class="dim">(nb) — 28 Titel</span></h2>
 <table>
   <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
   <tbody>
   <tr>
     <td class="k">confidence</td>
-    <td class="num"><b>16.4%</b><br><span class="dim">437 von 2664</span></td>
+    <td class="num"><b>1.1%</b><br><span class="dim">28 von 2664</span></td>
     <td>
       <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Fiabilitat de la previsió per a {city} — dispersió de l'ensemble</code>
-      <div class="src">confidence-locales.ts:1155</div>
+      <code class="now">Prognosesikkerhet for {city} – ensemblespredning og pålitelighet</code>
+      <div class="src">confidence-locales.ts:805</div>
       <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Fiabilitat de la previsió per a Goa</code> <span class="w">35/49</span>
+      <code>Prognosesikkerhet for Goa – ensemblespredning</code> <span class="w">45/49</span>
       <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Fiabilitat de la previsió per a Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">68/49</span>
+      <code class="bad">Prognosesikkerhet for Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">58/49</span>
     </td>
     <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
       <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
       <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
     </td>
-  </tr>
-  <tr>
-    <td class="k">mountain</td>
-    <td class="num"><b>6.1%</b><br><span class="dim">162 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Meteorologia de muntanya a {city} — cota de gel i cota de neu</code>
-      <div class="src">new-views-locales.ts:6399</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Meteorologia de muntanya a Goa — cota de gel</code> <span class="w">44/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Meteorologia de muntanya a Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">63/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">fire</td>
-    <td class="num"><b>4.3%</b><br><span class="dim">115 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Meteorologia d'incendis a {city} — índex de perill d'incendi i previsió</code>
-      <div class="src">fire-locales.ts:1017</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Meteorologia d'incendis a Goa</code> <span class="w">29/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Meteorologia d'incendis a Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">62/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
+  </tr></tbody>
+</table>
+<h2>Bulgarisch <span class="dim">(bg) — 28 Titel</span></h2>
+<table>
+  <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
+  <tbody>
   <tr>
     <td class="k">pollen</td>
-    <td class="num"><b>4.3%</b><br><span class="dim">115 von 2664</span></td>
+    <td class="num"><b>1.1%</b><br><span class="dim">28 von 2664</span></td>
     <td>
       <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Previsió de pol·len per a {city} — gramínies, bedoll i ambròsia</code>
-      <div class="src">i18n-seo-pages.ts:3100</div>
+      <code class="now">Прогноза за полени за {city} – треви, бреза и амброзия</code>
+      <div class="src">i18n-seo-pages.ts:2980</div>
       <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Previsió de pol·len per a Goa — gramínies, bedoll</code> <span class="w">49/49</span>
+      <code>Прогноза за полени за Goa – треви, бреза</code> <span class="w">40/49</span>
       <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Previsió de pol·len per a Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">62/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">soaring</td>
-    <td class="num"><b>3.1%</b><br><span class="dim">82 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Previsió de vol a vela a {city} — tèrmiques, base dels núvols i vent en alçada</code>
-      <div class="src">new-views-locales.ts:6506</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Previsió de vol a vela a Goa — tèrmiques</code> <span class="w">40/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Previsió de vol a vela a Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">61/49</span>
+      <code class="bad">Прогноза за полени за Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">58/49</span>
     </td>
     <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
       <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
@@ -256,89 +337,21 @@
     </td>
   </tr></tbody>
 </table>
-<h2>Russisch <span class="dim">(ru) — 724 Titel</span></h2>
+<h2>Vietnamesisch <span class="dim">(vi) — 28 Titel</span></h2>
 <table>
   <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
   <tbody>
   <tr>
-    <td class="k">soaring</td>
-    <td class="num"><b>9.4%</b><br><span class="dim">250 von 2664</span></td>
+    <td class="k">farming</td>
+    <td class="num"><b>1.1%</b><br><span class="dim">28 von 2664</span></td>
     <td>
       <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Прогноз для парения в городе {city} — термики, основание облаков и ветер на высоте</code>
-      <div class="src">new-views-locales.ts:1780</div>
+      <code class="now">Thời tiết nông nghiệp {city} — Nhiệt độ đất, Độ ẩm &amp; Cân bằng nước</code>
+      <div class="src">new-views-locales.ts:8814</div>
       <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Прогноз для парения в городе Goa — термики</code> <span class="w">42/49</span>
+      <code>Thời tiết nông nghiệp Goa — Nhiệt độ đất, Độ ẩm</code> <span class="w">47/49</span>
       <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Прогноз для парения в городе Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">65/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">heatstress</td>
-    <td class="num"><b>6.1%</b><br><span class="dim">162 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Тепловая нагрузка в городе {city} — ощущаемая температура и прогноз влажного термометра</code>
-      <div class="src">new-views-locales.ts:1821</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Тепловая нагрузка в городе Goa</code> <span class="w">30/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Тепловая нагрузка в городе Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">63/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">aqi</td>
-    <td class="num"><b>4.3%</b><br><span class="dim">115 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Качество воздуха в городе {city} — AQI, PM2.5 и пыльца</code>
-      <div class="src">i18n-seo-pages.ts:2815</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Качество воздуха в городе Goa — AQI, PM2.5</code> <span class="w">42/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Качество воздуха в городе Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">62/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">pollen</td>
-    <td class="num"><b>4.3%</b><br><span class="dim">115 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Прогноз пыльцы для города {city} — травы, берёза и амброзия</code>
-      <div class="src">i18n-seo-pages.ts:2832</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Прогноз пыльцы для города Goa — травы, берёза</code> <span class="w">45/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Прогноз пыльцы для города Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">62/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">fire</td>
-    <td class="num"><b>3.1%</b><br><span class="dim">82 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Пожарная погода в городе {city} — индекс пожарной опасности и прогноз</code>
-      <div class="src">fire-locales.ts:269</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Пожарная погода в городе Goa</code> <span class="w">28/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Пожарная погода в городе Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">61/49</span>
+      <code class="bad">Thời tiết nông nghiệp Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">58/49</span>
     </td>
     <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
       <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
@@ -346,318 +359,21 @@
     </td>
   </tr></tbody>
 </table>
-<h2>Italienisch <span class="dim">(it) — 713 Titel</span></h2>
+<h2>Italienisch <span class="dim">(it) — 3 Titel</span></h2>
 <table>
   <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
   <tbody>
-  <tr>
-    <td class="k">confidence</td>
-    <td class="num"><b>23.7%</b><br><span class="dim">631 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Affidabilità delle previsioni per {city} — dispersione dell'ensemble</code>
-      <div class="src">confidence-locales.ts:105</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Affidabilità delle previsioni per Goa</code> <span class="w">37/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Affidabilità delle previsioni per Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">70/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">soaring</td>
-    <td class="num"><b>3.1%</b><br><span class="dim">82 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Previsione volo a vela a {city} — termiche, base delle nubi e vento in quota</code>
-      <div class="src">new-views-locales.ts:668</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Previsione volo a vela a Goa — termiche</code> <span class="w">39/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Previsione volo a vela a Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">61/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr></tbody>
-</table>
-<h2>Ukrainisch <span class="dim">(uk) — 629 Titel</span></h2>
-<table>
-  <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
-  <tbody>
-  <tr>
-    <td class="k">soaring</td>
-    <td class="num"><b>13.9%</b><br><span class="dim">371 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Прогноз для планеризму в місті {city} — термічні потоки, основа хмар і вітер на висоті</code>
-      <div class="src">new-views-locales.ts:2058</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Прогноз для планеризму в місті Goa</code> <span class="w">34/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Прогноз для планеризму в місті Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">67/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">heatstress</td>
-    <td class="num"><b>9.4%</b><br><span class="dim">250 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Теплове навантаження в місті {city} — прогноз відчутної температури й температури за вологим термометром</code>
-      <div class="src">new-views-locales.ts:2099</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Теплове навантаження в місті Goa</code> <span class="w">32/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Теплове навантаження в місті Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">65/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">best</td>
-    <td class="num"><b>3.2%</b><br><span class="dim">8 von 248</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Найкраща погода в країні {country} прямо зараз — актуальний рейтинг міст</code>
-      <div class="src">i18n-seo-pages.ts:2933</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Найкраща погода в країні Chad прямо зараз</code> <span class="w">41/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Найкраща погода в країні South Georgia and the South Sandwich Islands прямо зараз</code> <span class="w bad">81/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr></tbody>
-</table>
-<h2>Polnisch <span class="dim">(pl) — 612 Titel</span></h2>
-<table>
-  <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
-  <tbody>
-  <tr>
-    <td class="k">surf</td>
-    <td class="num"><b>9.4%</b><br><span class="dim">250 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Warunki surfingowe w mieście {city} – fale na żywo, martwa fala i stan morza na wybrzeżu</code>
-      <div class="src">new-views-locales.ts:1632</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Warunki surfingowe w mieście Goa – fale na żywo</code> <span class="w">47/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Warunki surfingowe w mieście Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">65/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">pollen</td>
-    <td class="num"><b>7.2%</b><br><span class="dim">192 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Prognoza pyłkowa dla miasta {city} – trawy, brzoza i ambrozja</code>
-      <div class="src">i18n-seo-pages.ts:2564</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Prognoza pyłkowa dla miasta Goa – trawy, brzoza</code> <span class="w">47/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Prognoza pyłkowa dla miasta Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">64/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">aqi</td>
-    <td class="num"><b>6.1%</b><br><span class="dim">162 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Jakość powietrza w mieście {city} – AQI, PM2.5 i pyłki</code>
-      <div class="src">i18n-seo-pages.ts:2547</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Jakość powietrza w mieście Goa – AQI, PM2.5</code> <span class="w">43/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Jakość powietrza w mieście Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">63/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">best</td>
-    <td class="num"><b>3.2%</b><br><span class="dim">8 von 248</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Najlepsza pogoda w kraju {country} teraz – ranking miast na żywo</code>
-      <div class="src">i18n-seo-pages.ts:2598</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Najlepsza pogoda w kraju Chad teraz</code> <span class="w">35/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Najlepsza pogoda w kraju South Georgia and the South Sandwich Islands teraz</code> <span class="w bad">75/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr></tbody>
-</table>
-<h2>Litauisch <span class="dim">(lt) — 563 Titel</span></h2>
-<table>
-  <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
-  <tbody>
-  <tr>
-    <td class="k">surf</td>
-    <td class="num"><b>13.9%</b><br><span class="dim">371 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Banglenčių sąlygos prie miesto {city} – bangos tiesiogiai, mūša ir jūros būklė pakrantėje</code>
-      <div class="src">new-views-locales.ts:5802</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Banglenčių sąlygos prie miesto Goa</code> <span class="w">34/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Banglenčių sąlygos prie miesto Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">67/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">pollen</td>
-    <td class="num"><b>7.2%</b><br><span class="dim">192 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Žiedadulkių prognozė mieste {city} – žolės, beržas ir ambrozija</code>
-      <div class="src">i18n-seo-pages.ts:3703</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Žiedadulkių prognozė mieste Goa – žolės, beržas</code> <span class="w">47/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Žiedadulkių prognozė mieste Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">64/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr></tbody>
-</table>
-<h2>Estnisch <span class="dim">(et) — 486 Titel</span></h2>
-<table>
-  <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
-  <tbody>
-  <tr>
-    <td class="k">surf</td>
-    <td class="num"><b>13.9%</b><br><span class="dim">371 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Lainesurfi tingimused asukohas {city} – lained reaalajas, põhjalaine ja mereseisund rannikul</code>
-      <div class="src">new-views-locales.ts:6358</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Lainesurfi tingimused asukohas Goa</code> <span class="w">34/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Lainesurfi tingimused asukohas Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">67/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">pollen</td>
-    <td class="num"><b>4.3%</b><br><span class="dim">115 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Õietolmu prognoos linnale {city} – kõrrelised, kask ja ambroosia</code>
-      <div class="src">i18n-seo-pages.ts:3502</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Õietolmu prognoos linnale Goa – kõrrelised, kask</code> <span class="w">48/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Õietolmu prognoos linnale Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">62/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr></tbody>
-</table>
-<h2>Arabisch <span class="dim">(ar) — 455 Titel</span></h2>
-<table>
-  <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
-  <tbody>
-  <tr>
-    <td class="k">uv</td>
-    <td class="num"><b>9.4%</b><br><span class="dim">250 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">مؤشر الأشعة فوق البنفسجية في {city} — الحماية من الشمس وتوقعات 7 أيام</code>
-      <div class="src">uv-locales.ts:1175</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>مؤشر الأشعة فوق البنفسجية في Goa</code> <span class="w">32/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">مؤشر الأشعة فوق البنفسجية في Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">65/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">solar</td>
-    <td class="num"><b>4.3%</b><br><span class="dim">115 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">توقّعات الطاقة الشمسية في {city} — الإنتاج الكهروضوئي والإشعاع الشمسي</code>
-      <div class="src">solar-locales.ts:1883</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>توقّعات الطاقة الشمسية في Goa</code> <span class="w">29/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">توقّعات الطاقة الشمسية في Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">62/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
   <tr>
     <td class="k">records</td>
-    <td class="num"><b>3.2%</b><br><span class="dim">8 von 248</span></td>
+    <td class="num"><b>1.2%</b><br><span class="dim">3 von 248</span></td>
     <td>
       <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">الظواهر الجوية القصوى في {country} — أحرّ وأبرد المدن</code>
-      <div class="src">weather-records-locales.ts:761</div>
+      <code class="now">Estremi meteo in {country} — città più calde e più fredde</code>
+      <div class="src">weather-records-locales.ts:211</div>
       <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>الظواهر الجوية القصوى في Chad — أحرّ وأبرد المدن</code> <span class="w">48/49</span>
+      <code>Estremi meteo in Chad — città più calde</code> <span class="w">39/49</span>
       <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">الظواهر الجوية القصوى في South Georgia and the South Sandwich Islands</code> <span class="w bad">69/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">outdoor</td>
-    <td class="num"><b>3.1%</b><br><span class="dim">82 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">درجة الأنشطة الخارجية في {city} — المشي والجري والدراجات</code>
-      <div class="src">outdoor-locales.ts:849</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>درجة الأنشطة الخارجية في Goa — المشي والجري</code> <span class="w">43/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">درجة الأنشطة الخارجية في Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">61/49</span>
+      <code class="bad">Estremi meteo in South Georgia and the South Sandwich Islands</code> <span class="w bad">61/49</span>
     </td>
     <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
       <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
@@ -665,299 +381,43 @@
     </td>
   </tr></tbody>
 </table>
-<h2>Rumänisch <span class="dim">(ro) — 422 Titel</span></h2>
-<table>
-  <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
-  <tbody>
-  <tr>
-    <td class="k">confidence</td>
-    <td class="num"><b>11.5%</b><br><span class="dim">307 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Fiabilitatea prognozei pentru {city} — dispersia ansamblului</code>
-      <div class="src">confidence-locales.ts:405</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Fiabilitatea prognozei pentru Goa</code> <span class="w">33/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Fiabilitatea prognozei pentru Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">66/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">pollen</td>
-    <td class="num"><b>4.3%</b><br><span class="dim">115 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Prognoza polenului pentru {city} — graminee, mesteacăn și ambrozie</code>
-      <div class="src">i18n-seo-pages.ts:3033</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Prognoza polenului pentru Goa — graminee</code> <span class="w">40/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Prognoza polenului pentru Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">62/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr></tbody>
-</table>
-<h2>Französisch <span class="dim">(fr) — 389 Titel</span></h2>
-<table>
-  <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
-  <tbody>
-  <tr>
-    <td class="k">confidence</td>
-    <td class="num"><b>11.5%</b><br><span class="dim">307 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Fiabilité des prévisions pour {city} — dispersion de l'ensemble</code>
-      <div class="src">confidence-locales.ts:5</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Fiabilité des prévisions pour Goa</code> <span class="w">33/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Fiabilité des prévisions pour Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">66/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">pollen</td>
-    <td class="num"><b>3.1%</b><br><span class="dim">82 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Prévisions polliniques à {city} — graminées, bouleau et ambroisie</code>
-      <div class="src">i18n-seo-pages.ts:2296</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Prévisions polliniques à Goa — graminées, bouleau</code> <span class="w">49/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Prévisions polliniques à Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">61/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr></tbody>
-</table>
-<h2>Kroatisch <span class="dim">(hr) — 288 Titel</span></h2>
-<table>
-  <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
-  <tbody>
-  <tr>
-    <td class="k">surf</td>
-    <td class="num"><b>6.1%</b><br><span class="dim">162 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Uvjeti za surfanje u gradu {city} – valovi uživo, mrtvo more i stanje mora na obali</code>
-      <div class="src">new-views-locales.ts:5246</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Uvjeti za surfanje u gradu Goa – valovi uživo</code> <span class="w">45/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Uvjeti za surfanje u gradu Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">63/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">best</td>
-    <td class="num"><b>4.4%</b><br><span class="dim">11 von 248</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Najbolje vrijeme u zemlji {country} upravo sada – ljestvica gradova uživo</code>
-      <div class="src">i18n-seo-pages.ts:3938</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Najbolje vrijeme u zemlji Chad upravo sada</code> <span class="w">42/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Najbolje vrijeme u zemlji South Georgia and the South Sandwich Islands upravo sada</code> <span class="w bad">82/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">mountain</td>
-    <td class="num"><b>4.3%</b><br><span class="dim">115 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Planinsko vrijeme za grad {city} – razina smrzavanja i snježna granica</code>
-      <div class="src">new-views-locales.ts:5009</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Planinsko vrijeme za grad Goa – razina smrzavanja</code> <span class="w">49/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Planinsko vrijeme za grad Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">62/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr></tbody>
-</table>
-<h2>Bulgarisch <span class="dim">(bg) — 277 Titel</span></h2>
-<table>
-  <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
-  <tbody>
-  <tr>
-    <td class="k">aqi</td>
-    <td class="num"><b>6.1%</b><br><span class="dim">162 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Качество на въздуха в град {city} – AQI, PM2.5 и полени</code>
-      <div class="src">i18n-seo-pages.ts:2949</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Качество на въздуха в град Goa – AQI, PM2.5</code> <span class="w">43/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Качество на въздуха в град Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">63/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">fire</td>
-    <td class="num"><b>4.3%</b><br><span class="dim">115 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Пожароопасно време в град {city} – индекс на пожарна опасност и прогноза</code>
-      <div class="src">fire-locales.ts:753</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Пожароопасно време в град Goa</code> <span class="w">29/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Пожароопасно време в град Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">62/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr></tbody>
-</table>
-<h2>Tschechisch <span class="dim">(cs) — 244 Titel</span></h2>
-<table>
-  <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
-  <tbody>
-  <tr>
-    <td class="k">pollen</td>
-    <td class="num"><b>6.1%</b><br><span class="dim">162 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Pylová předpověď pro město {city} – trávy, bříza a ambrozie</code>
-      <div class="src">i18n-seo-pages.ts:2631</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Pylová předpověď pro město Goa – trávy, bříza</code> <span class="w">45/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Pylová předpověď pro město Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">63/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr>
-  <tr>
-    <td class="k">aqi</td>
-    <td class="num"><b>3.1%</b><br><span class="dim">82 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Kvalita ovzduší ve městě {city} – AQI, PM2.5 a pyl</code>
-      <div class="src">i18n-seo-pages.ts:2614</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Kvalita ovzduší ve městě Goa – AQI, PM2.5 a pyl</code> <span class="w">47/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Kvalita ovzduší ve městě Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">61/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr></tbody>
-</table>
-<h2>Vietnamesisch <span class="dim">(vi) — 192 Titel</span></h2>
-<table>
-  <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
-  <tbody>
-  <tr>
-    <td class="k">outdoor</td>
-    <td class="num"><b>7.2%</b><br><span class="dim">192 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Chỉ số hoạt động ngoài trời {city} — Đi bộ, Chạy bộ &amp; Đạp xe</code>
-      <div class="src">outdoor-locales.ts:1004</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Chỉ số hoạt động ngoài trời Goa — Đi bộ, Chạy bộ</code> <span class="w">48/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Chỉ số hoạt động ngoài trời Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">64/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr></tbody>
-</table>
-<h2>Griechisch <span class="dim">(el) — 162 Titel</span></h2>
-<table>
-  <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
-  <tbody>
-  <tr>
-    <td class="k">windenergy</td>
-    <td class="num"><b>6.1%</b><br><span class="dim">162 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Αιολική ενέργεια στην πόλη {city} — Άνεμος στο ύψος πλήμνης και συντελεστής δυναμικότητας</code>
-      <div class="src">windenergy-locales.ts:410</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Αιολική ενέργεια στην πόλη Goa</code> <span class="w">30/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Αιολική ενέργεια στην πόλη Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">63/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr></tbody>
-</table>
-<h2>Persisch <span class="dim">(fa) — 82 Titel</span></h2>
-<table>
-  <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
-  <tbody>
-  <tr>
-    <td class="k">outdoor</td>
-    <td class="num"><b>3.1%</b><br><span class="dim">82 von 2664</span></td>
-    <td>
-      <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">امتیاز فعالیت‌های بیرونی {city} — پیاده‌روی، دویدن و دوچرخه‌سواری</code>
-      <div class="src">outdoor-locales.ts:880</div>
-      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>امتیاز فعالیت‌های بیرونی Goa — پیاده‌روی، دویدن</code> <span class="w">47/49</span>
-      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">امتیاز فعالیت‌های بیرونی Fernando de Noronha (Baía do Sancho)</code> <span class="w bad">61/49</span>
-    </td>
-    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
-      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
-      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
-    </td>
-  </tr></tbody>
-</table>
-<h2>Slowakisch <span class="dim">(sk) — 14 Titel</span></h2>
+<h2>Estnisch <span class="dim">(et) — 3 Titel</span></h2>
 <table>
   <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
   <tbody>
   <tr>
     <td class="k">best</td>
-    <td class="num"><b>5.6%</b><br><span class="dim">14 von 248</span></td>
+    <td class="num"><b>1.2%</b><br><span class="dim">3 von 248</span></td>
     <td>
       <div class="lbl">Jetzt, roh in der Quelle</div>
-      <code class="now">Najlepšie počasie v krajine {country} práve teraz – živý rebríček miest</code>
-      <div class="src">i18n-seo-pages.ts:2732</div>
+      <code class="now">Parim ilm riigis {country} praegu – linnade reaalajas edetabel</code>
+      <div class="src">i18n-seo-pages.ts:3558</div>
       <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
-      <code>Najlepšie počasie v krajine Chad práve teraz</code> <span class="w">44/49</span>
+      <code>Parim ilm riigis Chad praegu</code> <span class="w">28/49</span>
       <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
-      <code class="bad">Najlepšie počasie v krajine South Georgia and the South Sandwich Islands práve teraz</code> <span class="w bad">84/49</span>
+      <code class="bad">Parim ilm riigis South Georgia and the South Sandwich Islands praegu</code> <span class="w bad">68/49</span>
+    </td>
+    <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
+      <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>
+      <label><input type="checkbox" disabled> neue Fassung passt in JEDEM Vorkommen</label>
+    </td>
+  </tr></tbody>
+</table>
+<h2>Litauisch <span class="dim">(lt) — 3 Titel</span></h2>
+<table>
+  <thead><tr><th>Ansicht</th><th>Anteil</th><th>Ist-Zustand</th><th>Neue Fassung</th></tr></thead>
+  <tbody>
+  <tr>
+    <td class="k">records</td>
+    <td class="num"><b>1.2%</b><br><span class="dim">3 von 248</span></td>
+    <td>
+      <div class="lbl">Jetzt, roh in der Quelle</div>
+      <code class="now">Orų ekstremumai: {country} – karščiausi ir šalčiausi miestai</code>
+      <div class="src">weather-records-locales.ts:511</div>
+      <div class="lbl">Ausgeliefert, kurzer Ortsname</div>
+      <code>Orų ekstremumai: Chad – karščiausi</code> <span class="w">34/49</span>
+      <div class="lbl">Ausgeliefert, schlimmster echter Ortsname</div>
+      <code class="bad">Orų ekstremumai: South Georgia and the South Sandwich Islands</code> <span class="w bad">61/49</span>
     </td>
     <td class="fix"><div class="lbl">Neue Fassung (bitte eintragen)</div><div class="blank"></div>
       <label><input type="checkbox" disabled> alte Fassung ist wirklich zu lang</label><br>

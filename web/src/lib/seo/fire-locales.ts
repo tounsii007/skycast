@@ -266,7 +266,7 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.faqA3": "Wilgotność materiału palnego decyduje o tym, czy roślinność się zapali i podtrzyma ogień. Długa susza wysusza trawę, zarośla i ściółkę wokół miasta {city} niezależnie od pogody danego dnia, więc zagrożenie rośnie nawet w spokojny dzień – dlatego wskaźnik przenosi suszę mierzoną dniami od deszczu przez całą prognozę."
   },
   "ru": {
-    "fire.metaTitle": "Пожарная погода в городе {city} — индекс пожарной опасности и прогноз",
+    "fire.metaTitle": "{city} — пожарная погода, индекс пожарной опасности",
     "fire.metaDesc": "Пожароопасная погода для города {city} ({country}): индекс пожарной опасности 0–100 по жаре, влажности, ветру и сухости, с прогнозом на 7 дней. Модельные рекомендации, а не официальное предупреждение.",
     "fire.h1": "Пожарная погода для города {city} ({country})",
     "fire.breadcrumb": "Пожарная погода",
@@ -310,7 +310,7 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.faqA3": "Влажность горючих материалов решает, воспламенится ли растительность и будет ли распространяться огонь. Долгая засуха высушивает траву, кустарник и подстилку вокруг города {city} независимо от погоды дня, поэтому опасность продолжает расти даже в спокойный день — вот почему индекс учитывает накопленную сухость (дни без дождя) на протяжении всего прогноза."
   },
   "uk": {
-    "fire.metaTitle": "Пожежна погода в місті {city} — індекс пожежної небезпеки та прогноз",
+    "fire.metaTitle": "{city} — пожежна погода, індекс пожежної небезпеки",
     "fire.metaDesc": "Пожежонебезпечні погодні умови для міста {city} ({country}): індекс пожежної небезпеки 0–100 за спекою, вологістю, вітром і сухістю, з прогнозом на 7 днів. Модельна оцінка, а не офіційне попередження.",
     "fire.h1": "Пожежна погода для міста {city} ({country})",
     "fire.breadcrumb": "Пожежна погода",
@@ -354,7 +354,7 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.faqA3": "Вологість горючих матеріалів вирішує, чи займеться рослинність і чи поширюватиме вогонь. Тривала посуха висушує траву, чагарник і підстилку навколо міста {city} незалежно від погоди дня, тож небезпека продовжує зростати навіть спокійного дня — ось чому індекс ураховує накопичену сухість (дні без дощу) на всьому горизонті прогнозу."
   },
   "ro": {
-    "fire.metaTitle": "Meteo incendii pentru {city} — indice de pericol de incendiu și prognoză",
+    "fire.metaTitle": "{city} — meteo incendii, indice de pericol",
     "fire.metaDesc": "Vremea și pericolul de incendiu pentru {city}, {country}: un indice de pericol de incendiu de 0–100 din căldură, umiditate, vânt și uscăciune, cu o prognoză pe 7 zile. Orientare din model, nu o avertizare oficială.",
     "fire.h1": "Meteo incendii pentru {city}, {country}",
     "fire.breadcrumb": "Meteo incendii",
@@ -750,7 +750,7 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.faqA3": "Brenselfuktigheten avgjør om vegetasjonen antenner og fører ilden videre. En lang tørkeperiode tørker ut gress, kratt og strøfall rundt {city} uansett dagens vær, så faren fortsetter å stige selv på en rolig dag – som er grunnen til at scoren fører tørken i form av dager siden regn gjennom hele varselperioden."
   },
   "bg": {
-    "fire.metaTitle": "Пожароопасно време в град {city} – индекс на пожарна опасност и прогноза",
+    "fire.metaTitle": "{city} – пожароопасно време, индекс на пожарна опасност",
     "fire.metaDesc": "Време с опасност от горски пожари за {city}, {country}: индекс на пожарна опасност 0–100 от жега, влажност, вятър и суша, с прогноза за 7 дни. Ориентировъчни данни от модел, а не официално предупреждение.",
     "fire.h1": "Пожароопасно време за {city}, {country}",
     "fire.breadcrumb": "Пожароопасно време",
@@ -794,7 +794,7 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.faqA3": "Влажността на горимия материал решава дали растителността ще се възпламени и ще пренесе огъня. Продължителното засушаване изсушава тревата, храстите и постелята около {city} независимо от времето през деня, така че опасността продължава да расте дори в спокоен ден – затова индексът пренася сушата, измерена в дни без дъжд, през цялата прогноза."
   },
   "hr": {
-    "fire.metaTitle": "Požarno vrijeme u gradu {city} – indeks opasnosti od požara i prognoza",
+    "fire.metaTitle": "{city} – požarno vrijeme, indeks opasnosti od požara",
     "fire.metaDesc": "Vrijeme s opasnošću od šumskih požara za grad {city} ({country}): indeks opasnosti od požara 0–100 iz vrućine, vlage, vjetra i suše, uz prognozu za 7 dana. Modelska smjernica, a ne službeno upozorenje.",
     "fire.h1": "Požarno vrijeme za grad {city} ({country})",
     "fire.breadcrumb": "Požarno vrijeme",
@@ -838,7 +838,7 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.faqA3": "Vlažnost gorivog materijala odlučuje hoće li se vegetacija zapaliti i prenijeti vatru. Duga suša isušuje travu, grmlje i listinac oko grada {city} bez obzira na vrijeme toga dana, pa opasnost i dalje raste čak i mirnog dana – zato indeks prenosi sušu mjerenu danima bez kiše kroz cijelu prognozu."
   },
   "sl": {
-    "fire.metaTitle": "Požarno vreme v kraju {city} – indeks požarne nevarnosti in napoved",
+    "fire.metaTitle": "{city} – požarno vreme, indeks požarne nevarnosti",
     "fire.metaDesc": "Vreme z nevarnostjo gozdnih požarov za kraj {city} ({country}): indeks požarne nevarnosti 0–100 iz vročine, vlage, vetra in suše, s 7-dnevno napovedjo. Modelsko vodilo, ne uradno opozorilo.",
     "fire.h1": "Požarno vreme za kraj {city} ({country})",
     "fire.breadcrumb": "Požarno vreme",
@@ -1014,7 +1014,7 @@ export const FIRE_PS_LOCALES: Record<string, Record<string, string>> = {
     "fire.faqA3": "Põlevmaterjali niiskus otsustab, kas taimestik süttib ja kannab tuld edasi. Pikk kuiv periood kuivatab rohu, võsa ja varise asukoha {city} ümbruses olenemata päeva ilmast, nii et oht kasvab isegi vaiksel päeval – seepärast kannab skoor vihmast möödunud päevade kuivust läbi väljavaate."
   },
   "ca": {
-    "fire.metaTitle": "Meteorologia d'incendis a {city} — índex de perill d'incendi i previsió",
+    "fire.metaTitle": "{city} — incendis, índex de perill, previsió",
     "fire.metaDesc": "Meteorologia del perill d'incendi per a {city}, {country}: un índex de perill d'incendi de 0–100 a partir de la calor, la humitat, el vent i la sequedat, amb una previsió a 7 dies. Orientació de model, no un avís oficial.",
     "fire.h1": "Meteorologia d'incendis per a {city}, {country}",
     "fire.breadcrumb": "Meteorologia d'incendis",

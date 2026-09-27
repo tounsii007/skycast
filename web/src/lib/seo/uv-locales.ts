@@ -1172,7 +1172,7 @@ export const UV_PS_LOCALES: Record<string, Record<string, string>> = {
     "uv.faqA3": "Çünkü UV, hava sıcaklığını değil güneşin açısını izler. {city} üzerinde öğle güneşi haziran gündönümünde {maxElev}°, ekinoksta {eqElev}° yüksekliğe erişir ve indeksin çıkabileceği tavanı bu açı belirler. Bu yüzden serin ve açık bir gün, puslu ve sıcak bir günden daha fazla UV taşıyabilir; kar, kum ya da su ise bunun üstüne bir de yansıyan UV ekler.",
   },
   "ar": {
-    "uv.metaTitle": "مؤشر الأشعة فوق البنفسجية في {city} — الحماية من الشمس وتوقعات 7 أيام",
+    "uv.metaTitle": "{city} — مؤشر الأشعة فوق البنفسجية، الحماية من الشمس",
     "uv.metaDesc": "توقعات مؤشر الأشعة فوق البنفسجية لمدينة {city}، {country}: المؤشر الآن، وذروة اليوم ووقتها، ونافذة الحماية من الشمس، ونظرة على الحد الأقصى اليومي لسبعة أيام وفق نطاقات منظمة الصحة العالمية.",
     "uv.h1": "مؤشر الأشعة فوق البنفسجية في {city}، {country}",
     "uv.breadcrumb": "مؤشر الأشعة فوق البنفسجية",

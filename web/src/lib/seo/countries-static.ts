@@ -37,7 +37,11 @@ export const COUNTRIES_STATIC: readonly CountryDetail[] = [
   { slug: "bermuda", name: "Bermuda", cc: "BM", lat: 32.30019, lon: -64.79204 },
   { slug: "bhutan", name: "Bhutan", cc: "BT", lat: 27.46609, lon: 89.64191 },
   { slug: "bolivia", name: "Bolivia", cc: "BO", lat: -16.5, lon: -68.15 },
-  { slug: "bonaire-saint-eustatius-and-saba", name: "Bonaire, Saint Eustatius and Saba ", cc: "BQ", lat: 12.15, lon: -68.26667 },
+  // Der Name trug ein LEERZEICHEN am Ende — aus der Quelle uebernommen und nie bemerkt, weil ein
+  // Name meist in der Mitte eines Satzes steht, wo ein Doppelspatium unsichtbar ist. Am Zeilenende
+  // ist es sichtbar: der <title> von /weather-records/bonaire-saint-eustatius-and-saba endete auf
+  // Weissraum. Gefunden 26.09.2026 vom Apposition-Waechter, der genau darauf prueft.
+  { slug: "bonaire-saint-eustatius-and-saba", name: "Bonaire, Saint Eustatius and Saba", cc: "BQ", lat: 12.15, lon: -68.26667 },
   { slug: "bosnia-and-herzegovina", name: "Bosnia and Herzegovina", cc: "BA", lat: 43.84864, lon: 18.35644 },
   { slug: "botswana", name: "Botswana", cc: "BW", lat: -24.65451, lon: 25.90859 },
   { slug: "brazil", name: "Brazil", cc: "BR", lat: -23.5475, lon: -46.63611 },
