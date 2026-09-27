@@ -89,7 +89,6 @@ Fourteen views use `ViewScaffold`; `countries_screen` and the map view are the n
 exceptions. 18 `SectionHeading`, 21 `CardHeading`, 11 `IconTile`/`IconAction`,
 8 `GlyphTile` call sites. Landed as v1.55.0–v1.55.6.
 
-**Open, measured, not yet done:** roughly 35 text spots sit below 10 px, four of them at
-8–8.5 px (`metric_tiles`, `recommendations_panel`, `longrange_screen`, `charts`). That
-is a legibility floor worth its own pass — the numbers are in the session notes rather
-than guessed.
+**Ten pixels is the floor.** Thirteen labels sat between 8 and 9.5 px — a compass letter
+at 8, a tone badge at 8.5, a row of dates at 8.5 — and are now at 10, guarded. The chart
+widget's axis labels are exempt: their scaling is argued for in comments beside them.

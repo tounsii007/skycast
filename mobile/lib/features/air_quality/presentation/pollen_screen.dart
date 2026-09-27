@@ -318,7 +318,7 @@ class _SeasonCalendar extends StatelessWidget {
             Expanded(
               child: Center(
                 child: Text(initials[m - 1],
-                    style: TextStyle(fontSize: 9, fontWeight: m == month ? FontWeight.w800 : FontWeight.w500, color: m == month ? AppColors.ink : AppColors.inkDim)),
+                    style: TextStyle(fontSize: 10, fontWeight: m == month ? FontWeight.w800 : FontWeight.w500, color: m == month ? AppColors.ink : AppColors.inkDim)),
               ),
             ),
         ]),

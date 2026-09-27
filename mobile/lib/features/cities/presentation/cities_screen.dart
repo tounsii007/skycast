@@ -699,7 +699,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                   const SizedBox(height: 3),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [for (final t in ticks) Text(t, style: TextStyle(fontSize: 9, color: AppColors.inkDim))],
+                    children: [for (final t in ticks) Text(t, style: TextStyle(fontSize: 10, color: AppColors.inkDim))],
                   ),
                 ],
               ),
@@ -861,7 +861,7 @@ class _BasemapRow extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 9, fontWeight: FontWeight.w600, color: active ? AppColors.primary : AppColors.inkDim)),
+                          style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: active ? AppColors.primary : AppColors.inkDim)),
                     ],
                   ),
                 ),

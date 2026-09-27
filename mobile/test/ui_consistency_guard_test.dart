@@ -155,6 +155,29 @@ void main() {
     expect(RegExp(r'\bViewHeader\(').allMatches(all).length, greaterThanOrEqualTo(4));
   });
 
+  test('no text is set below the legibility floor', () {
+    // Thirteen labels sat between 8 and 9.5 px — a compass letter at 8, a tone badge
+    // at 8.5, a row of dates at 8.5. Ten is the floor for anything a reader is meant
+    // to read; below it the glyphs stop resolving on a phone, and it gets worse the
+    // moment the reader has the system font scale turned up.
+    final size = RegExp(r'fontSize:\s*(\d+(?:\.\d+)?)');
+    final offenders = <String>[];
+    for (final f in _painting()) {
+      // The chart widget's axis labels have their own scaling rules, argued for in
+      // comments beside them.
+      if (f.name == 'charts.dart') continue;
+      final lines = _codeLines(f.code);
+      for (var i = 0; i < lines.length; i++) {
+        for (final m in size.allMatches(lines[i])) {
+          if (double.parse(m.group(1)!) < 10) {
+            offenders.add('${f.path}:${i + 1}  ${lines[i].trim()}');
+          }
+        }
+      }
+    }
+    expect(offenders, isEmpty, reason: offenders.join('\n'));
+  });
+
   test('no view rolls its own icon tile', () {
     // The shape appeared five times with five radii and five alphas: a fixed-size
     // Container with a washed BoxDecoration wrapped straight around an Icon. That is

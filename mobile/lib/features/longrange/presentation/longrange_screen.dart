@@ -218,7 +218,7 @@ class _Ticks extends StatelessWidget {
     return Row(children: List.generate(days.length, (i) {
       return Expanded(
         child: i % 3 == 0
-            ? Text(DateFormat.Md().format(days[i].date), textAlign: TextAlign.center, style: TextStyle(fontSize: 8.5, color: AppColors.inkDim))
+            ? Text(DateFormat.Md().format(days[i].date), textAlign: TextAlign.center, style: TextStyle(fontSize: 10, color: AppColors.inkDim))
             : const SizedBox.shrink(),
       );
     }));

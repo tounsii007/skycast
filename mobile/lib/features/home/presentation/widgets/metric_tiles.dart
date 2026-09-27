@@ -188,7 +188,7 @@ class _WindCompassCardState extends State<WindCompassCard> with SingleTickerProv
                 child: Center(
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
                     Text(fmtSpeed(c.windSpeed, widget.units), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.ink, height: 1)),
-                    Text(speedUnit(widget.units), style: TextStyle(fontSize: 9, color: AppColors.inkDim)),
+                    Text(speedUnit(widget.units), style: TextStyle(fontSize: 10, color: AppColors.inkDim)),
                   ]),
                 ),
               ),
@@ -260,7 +260,7 @@ class _CompassPainter extends CustomPainter {
     for (final (t, deg) in labels) {
       final rad = deg * math.pi / 180;
       final tp = TextPainter(
-        text: TextSpan(text: t, style: TextStyle(fontSize: 8, fontWeight: FontWeight.w700, color: t == 'N' ? AppColors.danger.withValues(alpha: 0.8) : const Color(0x99AAB4CF))),
+        text: TextSpan(text: t, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: t == 'N' ? AppColors.danger.withValues(alpha: 0.8) : const Color(0x99AAB4CF))),
         textDirection: TextDirection.ltr,
       )..layout();
       tp.paint(canvas, Offset(cx + (r - 11) * math.cos(rad) - tp.width / 2, cy + (r - 11) * math.sin(rad) - tp.height / 2));
@@ -319,7 +319,7 @@ class _Tile extends StatelessWidget {
                     child: Row(mainAxisSize: MainAxisSize.min, children: [
                       Container(width: 4, height: 4, decoration: BoxDecoration(color: tone, shape: BoxShape.circle)),
                       const SizedBox(width: 4),
-                      Text(toneLabel!, style: TextStyle(fontSize: 8.5, fontWeight: FontWeight.w700, color: tone)),
+                      Text(toneLabel!, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: tone)),
                     ]),
                   ),
                 ],

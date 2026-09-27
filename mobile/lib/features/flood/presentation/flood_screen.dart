@@ -547,7 +547,7 @@ class _SeasonCard extends StatelessWidget {
                 child: Text(
                   i < months.length ? months[i] : '',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 9.5, color: AppColors.inkDim),
+                  style: TextStyle(fontSize: 10, color: AppColors.inkDim),
                 ),
               ),
           ],

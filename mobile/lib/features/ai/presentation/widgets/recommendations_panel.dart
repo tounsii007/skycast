@@ -181,7 +181,7 @@ class CopilotRecommendations extends StatelessWidget {
                         child: i % 3 == 0
                             ? Text(
                                 DateFormat.j().format(h.time),
-                                style: TextStyle(fontSize: 8.5, color: AppColors.inkDim),
+                                style: TextStyle(fontSize: 10, color: AppColors.inkDim),
                               )
                             : null,
                       ),

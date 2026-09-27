@@ -148,7 +148,7 @@ class ClimateScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 3),
                       Text(monShort(e.month).substring(0, 1),
-                          style: TextStyle(fontSize: 9, color: AppColors.inkDim)),
+                          style: TextStyle(fontSize: 10, color: AppColors.inkDim)),
                     ],
                   ),
                 ),

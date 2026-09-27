@@ -141,7 +141,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
         getTitlesWidget: (v, meta) {
           final i = v.toInt();
           if (i < 0 || i >= days.length) return const SizedBox.shrink();
-          return Padding(padding: const EdgeInsets.only(top: 6), child: Text(DateFormat('E').format(days[i].date), style: TextStyle(fontSize: 9, color: AppColors.inkDim)));
+          return Padding(padding: const EdgeInsets.only(top: 6), child: Text(DateFormat('E').format(days[i].date), style: TextStyle(fontSize: 10, color: AppColors.inkDim)));
         },
       )),
     );
@@ -192,7 +192,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
   }
 
   static Widget _leftLabel(double value, TitleMeta meta) =>
-      Text(value.toInt().toString(), style: TextStyle(fontSize: 9, color: AppColors.inkDim));
+      Text(value.toInt().toString(), style: TextStyle(fontSize: 10, color: AppColors.inkDim));
 
   Widget _summary(Forecast f, UnitSystem units, AppLocalizations l) {
     final warmest = f.daily.reduce((a, b) => a.tempMax >= b.tempMax ? a : b);
