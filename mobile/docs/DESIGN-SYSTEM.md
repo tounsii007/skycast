@@ -21,6 +21,8 @@ Guarded by `test/ui_consistency_guard_test.dart` (a source ratchet) and covered 
 | `IconAction` | `icon_tile.dart` | a tappable `IconTile` with a ≥44 px target, a ripple and a required `label` |
 | `GlyphTile` / `glyphFor` | `glyph.dart` | an `IconTile` for an emoji icon key that the domain produced |
 | `MetricTile` / `MetricGrid` | `metric_tile.dart` | one measured value; two to a row, a lone last tile takes the full width |
+| `ExploreMore` | `explore_more.dart` | the card that closes a view: where to go from here |
+| `AppView` / `relatedTo` | `../../shell/view_links.dart` | the one table of a view's glyph, name, colour, route and neighbours |
 | `Notice` | `notice.dart` | a caveat or aside, in four tones |
 | `FreshnessNote` | `notice.dart` | the "where these numbers come from" line, last on the page |
 | `SkeletonBlocks` | `../widgets/skeleton.dart` | the waiting state **inside** a `ViewScaffold` (no nested scroll view) |
@@ -83,12 +85,49 @@ A view that needs a row to stay put while its list scrolls keeps its own `Scaffo
 `SkyAppBar()` (titleless) and puts `ViewHeader(...)` in its fixed top — that is what
 `countries_screen` does.
 
+**No view is a dead end.** `ExploreMore` closes each one with three curated
+neighbours from `shell/view_links.dart` — the single table that knows a view's glyph,
+name key, colour and route. The settings list is generated from the same table, so a
+link and its destination cannot disagree about the name. Order at the foot of a page:
+the explore card, then the freshness note.
+
 ## Where it stands
 
 Fourteen views use `ViewScaffold`; `countries_screen` and the map view are the named
-exceptions. 18 `SectionHeading`, 21 `CardHeading`, 11 `IconTile`/`IconAction`,
-8 `GlyphTile` call sites. Landed as v1.55.0–v1.55.6.
+exceptions (both keep a row that has to stay put while a list scrolls under it, and both
+take `ViewHeader`). Thirteen close with `ExploreMore`. Landed as v1.55.0–v1.56.1 in
+thirteen iterations; `test/ui_consistency_guard_test.dart` holds ten rules, and the
+whole suite is 810 tests.
 
 **Ten pixels is the floor.** Thirteen labels sat between 8 and 9.5 px — a compass letter
 at 8, a tone badge at 8.5, a row of dates at 8.5 — and are now at 10, guarded. The chart
 widget's axis labels are exempt: their scaling is argued for in comments beside them.
+
+## Seeing it, without a device
+
+There is no emulator on this machine, but the app has a `web/` target, so
+`flutter run -d web-server --web-port 8099` renders it in a browser and the views can
+be looked at rather than only tested. Two things to know before trying:
+
+* **Every API call is blocked by CORS** from a browser origin (`weathervio.com` sends no
+  `Access-Control-Allow-Origin` for `localhost`). The data branches therefore cannot be
+  reached that way — what you can check is the chrome: the head, the bar, the error and
+  empty states, the navigation, both themes.
+* **Synthetic clicks do not reach the Flutter canvas.** Browser automation's click lands
+  on the `<flutter-view>` element and stops there. Dispatching the pointer sequence
+  yourself does work:
+
+  ```js
+  const t = document.elementFromPoint(x, y);
+  for (const type of ['pointerdown','mousedown','pointerup','mouseup','click'])
+    t.dispatchEvent(new PointerEvent(type, {bubbles:true, cancelable:true, composed:true,
+      clientX:x, clientY:y, pointerId:1, pointerType:'mouse', isPrimary:true, button:0,
+      buttons:type.endsWith('down')?1:0}));
+  ```
+
+  Scrolling needs a `WheelEvent` dispatched the same way.
+
+Checked this way on v1.56.1: the settings head, its sentence-case section headings and
+the generated centre list all render as intended, and a pushed view shows the back
+button, the tinted tile, the large title, the description and the shared error state in
+one frame.
