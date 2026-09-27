@@ -7,7 +7,7 @@ import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useAirQuality } from "@/lib/hooks";
-import { aqiBand, clockMinutes, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, speedUnit, toDistance } from "@/lib/units";
+import { aqiBand, clockMinutes, compass, compassRose, dewPoint, fmtNum, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, speedUnit, toDistance } from "@/lib/units";
 import { EAQI_SKALA_MAX, US_AQI_SKALA_MAX, aqiStandardFor, aqiStandardLabel, eaqiLevel } from "@/lib/weather/aqi-standard";
 import { AQ_COLORS, aqLevelLabel } from "@/lib/seo/fact-levels";
 import { weatherKind } from "@/lib/weather-codes";
@@ -502,7 +502,8 @@ function windColor(kmh: number): string {
  * glow marks the rim the wind comes from. Everything is speed-coloured and fully
  * gated on prefers-reduced-motion (static needle + dial, no drift/pulse).
  */
-function WindCompass({ direction, speedKmh, color }: { direction: number; speedKmh: number; color: string }) {
+function WindCompass({ direction, speedKmh, color, lang }: { direction: number; speedKmh: number; color: string; lang?: string }) {
+  const rose = compassRose(lang);
   // Needle bearing as a spring-animated motion value bound to the SVG rotate()
   // attribute (rotate(angle 60 60) is reliable about the dial centre in every
   // browser, unlike CSS transform-origin on an SVG group).
@@ -603,8 +604,11 @@ function WindCompass({ direction, speedKmh, color }: { direction: number; speedK
         </g>
       </g>
 
-      {/* Cardinal labels — N emphasised in the speed colour */}
-      {([["N", 0], ["E", 90], ["S", 180], ["W", 270]] as Array<[string, number]>).map(([d, deg]) => {
+      {/* Cardinal labels — north emphasised in the speed colour. Taken from the language's own
+          rose, not hard-coded: these four sit directly beside the direction text below, so an
+          English N/E/S/W dial under a German "OSO" (or a Greek "ΑΝΑ") contradicted itself in one
+          card. Indices 0/4/8/12 of the sixteen-point rose ARE north/east/south/west. */}
+      {(([0, 4, 8, 12] as const).map((i) => [rose[i], i * 22.5] as [string, number])).map(([d, deg]) => {
         const a = deg * (Math.PI / 180);
         return (
           <text
@@ -715,7 +719,7 @@ export function WindCard() {
         </div>
       </div>
       <div className="relative mt-3 grid size-[120px] place-items-center">
-        <WindCompass direction={c.windDirection} speedKmh={c.windSpeed} color={color} />
+        <WindCompass direction={c.windDirection} speedKmh={c.windSpeed} color={color} lang={tag} />
         <div className="relative text-center">
           <div className="tnum text-[28px] font-bold leading-none" style={{ color, textShadow: `0 0 14px ${tint(color, 33)}` }}>
             <WindSpeedNumber speed={c.windSpeed} system={units} tag={tag} reduce={reduce} />

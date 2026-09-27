@@ -1,5 +1,6 @@
 import { withApiCounter } from "@/lib/api-stats";
 import { weatherInfo } from "@/lib/weather-codes";
+import { compass } from "@/lib/units";
 import type { UnitSystem } from "@/lib/types";
 import { OM, applyOpenMeteoKey } from "../_upstream";
 import {
@@ -655,7 +656,7 @@ async function runTool(
       return { text: JSON.stringify({ results: places }) };
     }
     if (name === "get_forecast") {
-      const f = await omForecast(num(args.latitude), num(args.longitude), units);
+      const f = await omForecast(num(args.latitude), num(args.longitude), units, lang);
       return { text: JSON.stringify(f) };
     }
     if (name === "get_air_quality") {
@@ -697,7 +698,7 @@ function buildPreamble(
         `${convTemp(c.temperature, units)}${tUnit(units)}, ` +
         `feels ${convTemp(c.apparentTemperature, units)}${tUnit(units)}, ` +
         `humidity ${Math.round(c.humidity)}%, ` +
-        `wind ${convSpeed(c.windSpeed, units)} ${sUnit(units)} ${compass(c.windDirection)}, ` +
+        `wind ${convSpeed(c.windSpeed, units)} ${sUnit(units)} ${compass(c.windDirection, lang)}, ` +
         `UV ${Math.round(c.uvIndex)}`,
     );
   }
@@ -767,7 +768,10 @@ async function omGeocode(name: string, lang: string): Promise<J[]> {
   });
 }
 
-async function omForecast(lat: number, lon: number, units: UnitSystem): Promise<J> {
+// `lang` reaches here only to name the compass points: the tool result is JSON the model reads,
+// and the model is told to answer in that language. Handing it the English rose made the wind
+// direction the one field it had to translate itself — so a German answer said "ESE", not "OSO".
+async function omForecast(lat: number, lon: number, units: UnitSystem, lang: string): Promise<J> {
   const url =
     `${FORECAST}?latitude=${lat}&longitude=${lon}` +
     `&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m` +
@@ -802,7 +806,7 @@ async function omForecast(lat: number, lon: number, units: UnitSystem): Promise<
       precip_prob_pct: Math.round(num(hprob[i])),
       cloud_cover_pct: Math.round(num(hcloud[i])),
       wind_speed: convSpeed(num(hwind[i]), units),
-      wind_direction: compass(num(hwdir[i])),
+      wind_direction: compass(num(hwdir[i]), lang),
     });
   }
 
@@ -840,7 +844,7 @@ async function omForecast(lat: number, lon: number, units: UnitSystem): Promise<
       humidity_pct: Math.round(num(c.relative_humidity_2m)),
       cloud_cover_pct: Math.round(num(c.cloud_cover)),
       wind_speed: convSpeed(num(c.wind_speed_10m), units),
-      wind_direction: compass(num(c.wind_direction_10m)),
+      wind_direction: compass(num(c.wind_direction_10m), lang),
       wind_gusts: convSpeed(num(c.wind_gusts_10m), units),
       uv_index: Math.round(num(huv[start])),
       is_day: num(c.is_day) === 1,
@@ -902,11 +906,10 @@ const convTemp = (c: number, u: UnitSystem) =>
 const convSpeed = (kmh: number, u: UnitSystem) =>
   Math.round(u === "imperial" ? kmh * 0.621371 : kmh);
 
-const COMPASS = [
-  "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
-  "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW",
-];
-const compass = (deg: number) => COMPASS[Math.round(deg / 22.5) % 16];
+// The compass rose comes from lib/units — this file used to keep its own private copy of the
+// English sixteen points. Two things were wrong with that. It could not name the direction in the
+// answer's language, so a German reply said "ESE" where German writes "OSO"; and its index was a
+// bare `% 16`, which for a negative bearing yields a negative index and renders "undefined".
 
 const aqiCategory = (aqi: number) =>
   aqi <= 50

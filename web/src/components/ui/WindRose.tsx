@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/cn";
 import { svgCoord } from "@/lib/svg-coord";
+import { compassRose } from "@/lib/units";
 import { ChartTip, type TipContent } from "./chart-tooltip";
 
 interface Props {
@@ -18,9 +19,16 @@ interface Props {
   /** Per-sector hover tooltip content (direction · speed · frequency share).
    *  When provided, each petal becomes hoverable and reveals a personalized chip. */
   tip?: (i: number) => TipContent;
+  /** The language whose compass rose labels the four axes. Without it the axes read
+   *  N/E/S/W while the hover chip — which the caller builds with `compass(deg, lang)` —
+   *  reads the language's own letters, so a Russian rose said "З" in the chip and "W" on
+   *  the axis of the same diagram. The axis letters are the rose's own 0/4/8/12, so the
+   *  two can no longer drift apart. */
+  lang?: string;
 }
 
-const CARDINALS: Record<number, string> = { 0: "N", 4: "E", 8: "S", 12: "W" };
+/** Indices of N, E, S and W in the sixteen-point rose. */
+const CARDINAL_AT = [0, 4, 8, 12] as const;
 
 /**
  * A wind rose — 16 petals radiating from the centre, petal length = how often
@@ -30,7 +38,8 @@ const CARDINALS: Record<number, string> = { 0: "N", 4: "E", 8: "S", 12: "W" };
  * how hard" at a glance. Pure SVG; with `tip`, each petal reveals a personalized
  * hover chip (direction · speed · share). Idle state stays compositor-free.
  */
-export function WindRose({ rose, colorFor, size = 132, className, label, tip }: Props) {
+export function WindRose({ rose, colorFor, size = 132, className, label, tip, lang }: Props) {
+  const cardinals = compassRose(lang);
   const reduce = useReducedMotion() ?? false;
   const wrapRef = useRef<HTMLDivElement>(null);
   const [hover, setHover] = useState<number | null>(null);
@@ -119,11 +128,11 @@ export function WindRose({ rose, colorFor, size = 132, className, label, tip }: 
         <circle cx={cx} cy={cy} r={2.4} fill="var(--color-ink-soft)" />
 
         {/* Cardinal labels. */}
-        {Object.entries(CARDINALS).map(([i, lbl]) => {
-          const [x, y] = polar(Number(i) * step, maxR + 8);
+        {CARDINAL_AT.map((i) => {
+          const [x, y] = polar(i * step, maxR + 8);
           return (
-            <text key={lbl} x={x} y={y + 3} textAnchor="middle" fontSize="9" fontWeight="600" fill="var(--color-ink-dim)">
-              {lbl}
+            <text key={i} x={x} y={y + 3} textAnchor="middle" fontSize="9" fontWeight="600" fill="var(--color-ink-dim)">
+              {cardinals[i]}
             </text>
           );
         })}

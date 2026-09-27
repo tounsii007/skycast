@@ -96,7 +96,7 @@ export function EventDaysGrid({ days, sessions }: { days: FestDay[]; sessions?: 
                   </div>
                   <div className="flex items-center gap-1" title={t("okt.metricWind")}>
                     <Wind className="size-3.5 text-brand" aria-hidden="true" />
-                    <span className="tnum whitespace-nowrap">{d.windMax != null ? fmtSpeed(d.windMax, units, tag) : "—"}{d.windDir != null ? ` ${compass(d.windDir)}` : ""}</span>
+                    <span className="tnum whitespace-nowrap">{d.windMax != null ? fmtSpeed(d.windMax, units, tag) : "—"}{d.windDir != null ? ` ${compass(d.windDir, tag)}` : ""}</span>
                   </div>
                   <div className="flex items-center gap-1" title={t("okt.metricClouds")}>
                     <Cloud className="size-3.5 text-brand" aria-hidden="true" />

@@ -331,10 +331,224 @@ const COMPASS = [
  *  it writes O, SO, NO, OSO, ONO, SSO — Météo-France and the marine bulletins alike — and a W
  *  in a French sentence is simply the English abbreviation left in place. "vent 13 km/h WNW"
  *  was on the French Paris page in September 2026, in the on-page summary and the meta
- *  description. Only French is listed: the other roses need a reader of that language. */
+ *  description.
+ *
+ *  SPANISH SHARES THIS ARRAY, byte for byte. Spanish writes E for *este* — the same letter as
+ *  English — but O for *oeste*, so it is neither the English rose nor a third pattern: it is the
+ *  French one. AEMET's own municipal forecast prints SE / E / SO. (The three-letter OSO/ONO are
+ *  Spanish orthography rather than AEMET output: AEMET publishes only the eight main rumbos, and
+ *  its MARINE glossary switches to English letters in Spanish text — "Mar de fondo del NW". We
+ *  accept that register break, because no Spanish token names a DIFFERENT direction in English:
+ *  the seven O-tokens do not exist in the English rose at all, so a Spanish sailor reading OSO
+ *  reads it correctly. It is a style break, never a misreading.) */
 const COMPASS_FR = [
   "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
   "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO",
+];
+
+/** German: Ost is O, so the EAST half changes and the west half is identical to English.
+ *
+ *  This one was argued twice. The DWD glossary says "in der Praxis häufig die aus der englischen
+ *  Sprache kommenden Buchstabenabkürzungen (NE, E, SE, S, SW, W, NW, N)" — which reads like a
+ *  licence to keep English, and the first reviewer read it that way. It does not hold: that
+ *  sentence lists EIGHT points and describes station-report/SYNOP/METAR code forms, where ICAO
+ *  and WMO mandate E. For a sixteen-point rose in consumer copy the German rose is current, not
+ *  archaic, and a national service publishes it in German — the Belgian KMI/RMI, which is
+ *  official in both German and Dutch, gives exactly these sixteen with their degrees.
+ *  The deciding argument was in-house: this site already renders the German airport wind-rose
+ *  axis from airport-locales (dirE: "O") and the German coordinate as "8,7°O", while compass()
+ *  returned ESE into the very same card — and i18n-seo.ts wrote "Wind 13 km/h aus WNW", an
+ *  English abbreviation behind a German preposition. O-versus-zero was weighed and rejected: the
+ *  token always follows a number and a unit ("13 km/h OSO"), and the objection would equally
+ *  condemn the "°O" we already ship. */
+const COMPASS_DE = [
+  "N", "NNO", "NO", "ONO", "O", "OSO", "SO", "SSO",
+  "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW",
+];
+
+/** Dutch: noord / oost / zuid / west — O for the east point AND Z for the south, so both halves
+ *  move, but W stays W (WZW and WNW keep it). KMI/RMI's Dutch table gives these sixteen. */
+const COMPASS_NL = [
+  "N", "NNO", "NO", "ONO", "O", "OZO", "ZO", "ZZO",
+  "Z", "ZZW", "ZW", "WZW", "W", "WNW", "NW", "NNW",
+];
+
+/** Swedish: O for *ost* and V for *väst*. SMHI spells the set out — "N (nord), NO (nordost),
+ *  O (ost), SO (sydost), S (syd), SV (sydväst), V (väst) och NV (nordväst)".
+ *  NOT Ö. Swedish writes the longitude HEMISPHERE as Ö ("17,6°Ö", see city-page-locales) but the
+ *  wind direction as O; the two tables disagree on purpose and neither is wrong. */
+const COMPASS_SV = [
+  "N", "NNO", "NO", "ONO", "O", "OSO", "SO", "SSO",
+  "S", "SSV", "SV", "VSV", "V", "VNV", "NV", "NNV",
+];
+
+/** Danish and Norwegian Bokmål, byte-identical: øst is Ø (U+00D8, capital O with stroke — not
+ *  the digit 0, not ∅ U+2205), vest is V. Danish *sydøst* and Norwegian *sørøst* both shorten to
+ *  SØ, *vestsydvest* and *vestsørvest* both to VSV, so one array serves both. DMI's technical
+ *  report 03-17 writes "Ø, S og V" and the compound "øsø"; MET Norway's code book lists Ø=09,
+ *  NNØ=02, ØNØ=07. Ø is typographically SAFER than a bare O here — the stroke separates it from
+ *  a zero. (Nynorsk would be a different language: *aust* gives NNA, like Icelandic below. If an
+ *  `nn` locale is ever added it must NOT reuse this array.) */
+const COMPASS_DA = [
+  "N", "NNØ", "NØ", "ØNØ", "Ø", "ØSØ", "SØ", "SSØ",
+  "S", "SSV", "SV", "VSV", "V", "VNV", "NV", "NNV",
+];
+
+/** Icelandic: austur is A, vestur V. Veðurstofa Íslands describes estimating the direction "í 16
+ *  stefnur, N, NNA, NA o.s.frv." in its own explainer.
+ *
+ *  KNOWN LIMIT, and it is a register problem rather than a letter problem: the public Icelandic
+ *  forecast never uses these abbreviations in PROSE — it writes the adverb, "Norðaustan 8-13",
+ *  not "úr NA". compass() feeds both a short label and a prose sentence and cannot tell them
+ *  apart, so the prose stays imperfect. Shipping is still the better side of that trade: an
+ *  English "vindur 13 km/h ESE" is not more idiomatic Icelandic than ASA, it is merely more
+ *  foreign. Fixing the prose means changing the Icelandic TEMPLATE to an adverbial form, which is
+ *  a separate change from the rose. */
+const COMPASS_IS = [
+  "N", "NNA", "NA", "ANA", "A", "ASA", "SA", "SSA",
+  "S", "SSV", "SV", "VSV", "V", "VNV", "NV", "NNV",
+];
+
+/** Romanian: nord / est / sud / **vest** — so V, not the O a Romance-shaped guess would reach
+ *  for (*ovest* is Italian). ANM's station table prints "directia : V", "VSV", "VNV", "NNV".
+ *  Note V here is WEST while the Czech V two blocks down is EAST; see the collision note on
+ *  COMPASS_BY_LANG. */
+const COMPASS_RO = [
+  "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
+  "S", "SSV", "SV", "VSV", "V", "VNV", "NV", "NNV",
+];
+
+/** Hungarian: észak / kelet / dél / nyugat — É, K, D and the DIGRAPH Ny. met.hu writes
+ *  "ÉNy-i szélirány" and "északkeleti (ÉK)" itself.
+ *
+ *  TWO HAZARDS, both about rendering rather than translation:
+ *   - `Ny` MUST keep its lowercase y. Hungarian capitalises only the first letter of a digraph,
+ *     so `text-transform: uppercase` or .toUpperCase() turns DNy into the misspelling DNY. No
+ *     compass surface carries .eyebrow or an uppercase class today — keep it that way.
+ *   - É is U+00C9. Do not run these through an ASCII-folding slug helper; ÉK folded to EK is not
+ *     a Hungarian word. (They never reach a slug or URL today, only labels and prose.)
+ *  Composition is west-first and east-first respectively: nyugat-délnyugat gives NyDNy, and
+ *  kelet-északkelet gives KÉK — not DNyNy or ÉKK. */
+const COMPASS_HU = [
+  "É", "ÉÉK", "ÉK", "KÉK", "K", "KDK", "DK", "DDK",
+  "D", "DDNy", "DNy", "NyDNy", "Ny", "NyÉNy", "ÉNy", "ÉÉNy",
+];
+
+/** Lithuanian: šiaurė / rytai / pietūs / vakarai — Š (U+0160), R, P, V. Two independently
+ *  published Lithuanian meteorology glossaries give the set in the same words and the same
+ *  order: "Pagrindiniai yra Š, P, R, V, po to ŠR, PR, PV, ŠV, o dar smulkiau – ŠŠR, RŠR, RPR,
+ *  PPR, PPV, VPV, VŠV, ŠŠV."
+ *  R IS EAST HERE (*rytai*). Latvian R is WEST (*rietumi*) — neighbouring languages, opposite
+ *  directions, which is why Latvian is NOT in this table; see COMPASS_ENGLISH_BY_CHOICE. */
+const COMPASS_LT = [
+  "Š", "ŠŠR", "ŠR", "RŠR", "R", "RPR", "PR", "PPR",
+  "P", "PPV", "PV", "VPV", "V", "VŠV", "ŠV", "ŠŠV",
+];
+
+/** Japanese. JMA's own hourly observation table fills its 風向 column with these, including the
+ *  three-character intermediates, and tenki.jp fills a twenty-four-column forecast row with them
+ *  — that is a denser table cell than anything here. Our Japanese template reads
+ *  "風は{dir}から{wind} km/hです"; "風はESEから" is not a sentence a Japanese reader would write.
+ *
+ *  Latin was argued for and does not survive: the ja.wikipedia line "現在では、N、NEなどの形で
+ *  表記する" contrasts modern letters with the HISTORICAL ITALIAN wind names (Tramontana,
+ *  Levante), not with Japanese. And aviation is no argument either — METAR/TAF uses three-digit
+ *  degrees (21010KT), never NNE. The only genuinely tight surface is the wind-rose SVG axis, and
+ *  that receives ONLY indices 0/4/8/12, i.e. the single characters 北東南西 at 1 em — the
+ *  contested three-character tokens never appear in an axis at all.
+ *  Order matters: NE is 北東. Reversed, 東北 is Tōhoku, the region. Must not share an array with
+ *  Chinese, which builds the quadrants the other way round. */
+const COMPASS_JA = [
+  "北", "北北東", "北東", "東北東", "東", "東南東", "南東", "南南東",
+  "南", "南南西", "南西", "西南西", "西", "西北西", "北西", "北北西",
+];
+
+/** Greek, in Greek script. Exactly four codepoints are legitimate here, and they are worth
+ *  spelling out because three of the four have a Latin twin:
+ *    Β U+0392 = βορράς, NORTH   (looks like Latin B)
+ *    Α U+0391 = ανατολή, EAST   (looks like Latin A)
+ *    Ν U+039D = νότος, SOUTH    (looks EXACTLY like Latin N, which means NORTH)
+ *    Δ U+0394 = δύση, WEST      (the only one with no Latin twin)
+ *  That third line is why Greek is a CORRECTNESS fix and not a polish one — the same class as the
+ *  Czech rose above. A Greek reader has a trained reading of Ν as south, so the English N we used
+ *  to print was not merely foreign, it pointed 180° the wrong way, invisibly.
+ *
+ *  And the trap bites professionals: the National Observatory of Athens ships a MIXED-SCRIPT rose
+ *  on one page — ninety occurrences of Latin B (U+0042) for north beside Greek ΒΔ (U+0392 U+0394)
+ *  for north-west, in the same attribute family. The guard's one-script rule exists for this.
+ *
+ *  THE FOUR HALF-POINTS WERE CALLED A COIN FLIP AND ARE NOT ONE. A competing Greek set writes
+ *  ΒΑΑ / ΝΑΑ / ΝΔΔ / ΒΔΔ, and the first reviewer could not separate them. The decider is that both
+ *  sources for that set transliterate it in their OWN English column as NEE / SEE / SWW / NWW —
+ *  not ENE/ESE/WSW/WNW. So it is not a rival abbreviation of the point "east-north-east"; it is
+ *  the abbreviation of a DIFFERENTLY NAMED point, the nautical main-then-minor order
+ *  (βορειοανατολικός-ανατολικός). This function returns the international sixteen-point rose,
+ *  where index 3 IS east-north-east, and its Greek rendering is ΑΒΑ. Greece's own terminology
+ *  society keeps "Νέα Ελληνικά" and "Ελληνικά των ναυτικών" in separate columns, which is the
+ *  same distinction. A live Greek weather station legend prints this set, all sixteen; the rival
+ *  set appears there zero times.
+ *
+ *  Two notes for whoever edits this next. West is Δ, NOT Ζ: Ζέφυρος (Ζ) is the classical form and
+ *  a source hunt lands on it easily, but it belongs to the "Αρχαία Ελληνικά" column. And ΑΝΑ
+ *  (112.5°) is also the ordinary Greek word «ανά» ("per"), indistinguishable in capitals — "ΑΝΑ 18
+ *  χλμ/ώ" can read as "per 18 km/h". The slot position disambiguates it, but it is the weakest
+ *  token of the sixteen. There is no middle road here: eight Greek plus eight English tokens would
+ *  reproduce exactly the observatory's bug. */
+const COMPASS_EL = [
+  "Β", "ΒΒΑ", "ΒΑ", "ΑΒΑ", "Α", "ΑΝΑ", "ΝΑ", "ΝΝΑ",
+  "Ν", "ΝΝΔ", "ΝΔ", "ΔΝΔ", "Δ", "ΔΒΔ", "ΒΔ", "ΒΒΔ",
+];
+
+/** Turkish: kuzey K, doğu D, güney G, batı B. Confirmed position by position against the state
+ *  MEB *Coğrafya 9* textbook's wind-frequency rose, whose flattened diagram order fixes every
+ *  index (KKB / K / KKD across the top, B and D on the flanks, GGB / GGD / G along the bottom).
+ *
+ *  Unlike Greek this is NOT a correctness fix. The Turkish letters are {B, D, G, K} and the
+ *  English ones {N, E, S, W} — the two sets do not intersect at all, so no English token could
+ *  ever be misread as a Turkish direction. It is the same class as French: a not-translated
+ *  finding, shipped for localisation quality rather than to stop a misreading. That changes the
+ *  priority, not the outcome.
+ *
+ *  Why MGM prints no such token anywhere: its live feed publishes degrees (`ruzgarYon: 53`) and
+ *  renders its own wind rose as a raster image. Its glossary does define the sixteen-point rose.
+ *  No dotted/dotless-I hazard — no token contains I, ı, İ or i, so a locale-dependent
+ *  toUpperCase() cannot corrupt these. One cross-language hazard for the record: Turkish B
+ *  (U+0042) is WEST while Greek Β (U+0392) is NORTH, and the two are glyph-identical. */
+const COMPASS_TR = [
+  "K", "KKD", "KD", "DKD", "D", "DGD", "GD", "GGD",
+  "G", "GGB", "GB", "BGB", "B", "BKB", "KB", "KKB",
+];
+
+/** Russian, in Cyrillic: север С (U+0421), восток В (U+0412), юг Ю (U+042E), запад З (U+0417) —
+ *  four capitals, nothing else, no separators. ЗЮЗ and ЗСЗ were read off a live Russian product
+ *  with their codepoints checked; ССВ is documented with the building rule ("первая буква –
+ *  основное направление, к которому ближе румб"); ВЮВ and ССЗ follow from that rule.
+ *
+ *  Cyrillic is chosen for READER EXPECTATION, not for safety — the second reviewer dismantled the
+ *  danger argument the first one made. Russian's nautical rose does use Latin letters, but its
+ *  whole WESTERN half is identical to English (S, SSW, SW, WSW, W, WNW, NW, NNW at the same
+ *  degrees); the only difference is O for восток instead of E, and `O` does not occur in our
+ *  English rose at all. So no Latin letter we ship could have inverted anything. What decided it
+ *  is that the two big Russian-language products both print Cyrillic sixteen-point tokens.
+ *
+ *  THE HOMOGLYPH HAZARD IS THE REAL RISK HERE, and it runs both ways: С looks exactly like Latin
+ *  C, В like B, З like the digit 3. A single wrong codepoint is invisible to a reader and breaks
+ *  screen readers, search, sorting and every string comparison. compass-rose.guard.test.ts holds
+ *  the line by asserting every letter of a rose belongs to ONE script — which also catches the
+ *  mirror-image mistake of a Cyrillic С leaking into the English rose. */
+const COMPASS_RU = [
+  "С", "ССВ", "СВ", "ВСВ", "В", "ВЮВ", "ЮВ", "ЮЮВ",
+  "Ю", "ЮЮЗ", "ЮЗ", "ЗЮЗ", "З", "ЗСЗ", "СЗ", "ССЗ",
+];
+
+/** Korean. The strongest single case in the whole review: KMA labels the axes of its OWN
+ *  바람장미 in Hangul with all sixteen, and its live AWS observation table fills a dense
+ *  10분풍향 column with 북북서 / 서남서 / 동북동 / 남남서. There is no shorter Hangul form —
+ *  three syllables is the floor — and KMA itself judged three syllables acceptable in an axis.
+ *  Korean builds NE as 북동, north first, like Japanese and NOT like Chinese. */
+const COMPASS_KO = [
+  "북", "북북동", "북동", "동북동", "동", "동남동", "남동", "남남동",
+  "남", "남남서", "남서", "서남서", "서", "서북서", "북서", "북북서",
 ];
 
 /** Czech, Slovak and Slovene are listed for a harder reason than French: in all three S is the
@@ -354,12 +568,173 @@ const COMPASS_HR = [
   "J", "JJZ", "JZ", "ZJZ", "Z", "ZSZ", "SZ", "SSZ",
 ];
 
-const COMPASS_BY_LANG: Record<string, readonly string[]> = {
+/**
+ * Languages with their own rose, keyed by the TWO-LETTER prefix compassRose() looks up.
+ *
+ * THE SAME LETTER NAMES OPPOSITE DIRECTIONS ACROSS THIS TABLE. Never share an array between
+ * languages that a reviewer has not confirmed byte-identical, and never copy one row to a
+ * neighbouring language because the languages look related:
+ *   north  is N (en) · S (cs/sk/sl/hr, *sever*) · Š (lt) · É (hu)
+ *   V      is EAST in cs/sk/sl but WEST in ro, sv, da, nb, is and lt
+ *   R      is EAST in lt (*rytai*) but WEST in Latvian (*rietumi*) — 180°, next-door languages
+ *   SV     is SOUTH-WEST in sv/da/nb/is/ro but NORTH-EAST in cs/sk/sl (*severovýchod*)
+ *   S      is SOUTH in ro but NORTH in cs/sk/sl/hr
+ * Each is correct inside its own language. The danger is only where a value crosses a language
+ * boundary: OG cards, JSON-LD, a cache entry keyed without the locale, a mixed-language compare
+ * table. Two arrays ARE legitimately shared, both confirmed: fr+es and da+nb.
+ */
+export const COMPASS_BY_LANG: Record<string, readonly string[]> = {
   fr: COMPASS_FR,
+  es: COMPASS_FR, // byte-identical, see COMPASS_FR
+  de: COMPASS_DE,
+  nl: COMPASS_NL,
+  sv: COMPASS_SV,
+  da: COMPASS_DA,
+  nb: COMPASS_DA, // byte-identical, see COMPASS_DA
+  is: COMPASS_IS,
+  ro: COMPASS_RO,
   cs: COMPASS_SJVZ,
   sk: COMPASS_SJVZ,
   sl: COMPASS_SJVZ,
   hr: COMPASS_HR,
+  hu: COMPASS_HU,
+  lt: COMPASS_LT,
+  ru: COMPASS_RU,
+  el: COMPASS_EL,
+  tr: COMPASS_TR,
+  ja: COMPASS_JA,
+  ko: COMPASS_KO,
+};
+
+/**
+ * Languages that keep the ENGLISH rose ON PURPOSE, with the reason.
+ *
+ * This half of the pair is the point. A per-language table that is filled for whoever needed it
+ * and silently empty for the rest looks finished while most languages fall through — so every
+ * language in LOCALES must appear HERE or in COMPASS_BY_LANG, and compass-rose.guard.test.ts
+ * fails on any that appears in neither. "English" is a decision recorded here, never an absence.
+ *
+ * Several of these are the national service's OWN choice, not a gap: IPMA, Meteocat and FMI
+ * publish English letters in Portuguese, Catalan and Finnish text. Two are refusals to invent a
+ * convention, and one is a genuine blocker we cannot fix from this table.
+ */
+export const COMPASS_ENGLISH_BY_CHOICE: Record<string, string> = {
+  en: "The English rose is the English rose.",
+  "en-US": "US English reuses the English strings; compassRose() slices this to `en` anyway.",
+
+  pl: "THE FEAR WAS UNFOUNDED AND IS WORTH RECORDING, because it looked like the most dangerous " +
+    "case in the whole table: Polish *wschód* is EAST and *zachód* is WEST, so a Polish `W` might " +
+    "have meant east where ours means west — pointing the opposite way. It cannot happen. Polish " +
+    "never shortens *wschód* to a bare letter; its own abbreviations are multi-letter with a " +
+    "period (wsch., zach., pn.-wsch.). And Polish simply USES this rose: its reference works list " +
+    "NNE at azimuth 22.5°, ENE at 67.5°, ESE at 112.5°, and call the letters \"skróty angielskie, " +
+    "albo międzynarodowe\". IMGW publishes degrees and wind barbs, so it contradicts nothing.",
+
+  bg: "Latin IS the documented Bulgarian recording convention: the direction \"се означава с " +
+    "латински букви\", and the sixteen-point rule for first-order stations is spelled out with " +
+    "WNW and ESE as the worked examples. So English here is the Bulgarian form, not a gap. " +
+    "Worth knowing for later: the Cyrillic rose is ALSO real and now verified — the first reviewer " +
+    "claimed the intermediates could not be sourced and was wrong; a second pass measured 232 " +
+    "(degree, token) pairs off a Bulgarian station network and all sixteen (С ССИ СИ ИСИ И ИЮИ ЮИ " +
+    "ЮЮИ Ю ЮЮЗ ЮЗ ЗЮЗ З ЗСЗ СЗ ССЗ) fell in the right 22.5° band with no misassignment. It is " +
+    "available if Bulgarian is ever localised; it is simply not needed to be correct.",
+
+  uk: "REJECTED AT THE SECOND READING. The first reviewer proposed a doubly-hyphenated form " +
+    "(Пн-Пн-Сх, Сх-Пн-Сх) and rated it high confidence; the second found it in NO source at all — " +
+    "zero hits in both specialist texts checked in full. What does exist are three MUTUALLY " +
+    "INCOMPATIBLE conventions: a run-together form (ПнПнСх), a single-hyphen form (Пн-ПнСх), and " +
+    "a school eight-point form — and one of those sources contradicts itself, writing NW as Пн-Зх " +
+    "while writing NE as ПнСх. The Ukrainian hydrometeorological service publishes no " +
+    "abbreviations whatsoever, only the words, and no ДСТУ appears to fix one. With no form that " +
+    "is simply 'correct Ukrainian', English is right — and a Ukrainian university table lists our " +
+    "letters under the heading \"Міжнародні\". (Ukrainian would need digraphs if it ever ships: " +
+    "*північ* and *південь* both start with П, and the second letter is lowercase — Пн, not ПН.)",
+
+  ar: "No Arabic abbreviation convention exists to adopt. Every service writes the direction out " +
+    "as an adjective agreeing with الرياح — the largest Arabic-language weather service spells " +
+    "«جنوبية شرقية» and prints no letter token at all — and the cartographic ش/ق/ج/غ (with ق from " +
+    "the LAST letter of شرق, precisely to dodge the شمال/شرق clash on ش) has no sixteen-point " +
+    "extension. Spelled out, a half point would be «شمال شمال شرق»: unusable in these slots. " +
+    "BUT ENGLISH IS NOT NEUTRAL HERE, and this table cannot fix that. Latin letters are bidi class " +
+    "L inside an Arabic (AL) paragraph, and UAX #9 rule W2 resolves digits after a Latin letter as " +
+    "EN rather than AN — so \"N 18\" fuses into one LTR island where «شمالية 18» would not, and the " +
+    "neutrals around it can settle on the wrong side. The token therefore needs isolating at the " +
+    "render site (dir=\"ltr\", or LRI…PDI, at minimum U+200E). Note .tnum already carries " +
+    "unicode-bidi: isolate for measurements, but the compass token is NOT inside a .tnum span. " +
+    "A better long-term answer for the four AXIS letters only is ش/ق/ج/غ, which are real — that " +
+    "needs a separate accessor, not a sixteen-point array invented here.",
+
+  fa: "As Arabic: no Persian sixteen-point convention found, and Persian has even less to build on " +
+    "— east and west are شرق/غرب (the same ش clash) or the literary خاور/باختر, and the Persian " +
+    "encyclopaedia entry for the wind rose is a stub. The same bidi-isolation caveat applies. " +
+    "HONEST LIMIT ON THIS ENTRY: the Iranian met service's own domains returned nothing to the " +
+    "reviewers (blocked), so IRIMO's output is UNVERIFIED rather than confirmed, and a search " +
+    "result that appeared to confirm a ش/ج/خ/ب set was discarded because it merely echoed the " +
+    "query letters back. This is \"convention not found\", not \"proven absent\". Consistent with " +
+    "the digit policy at least: ar and fa already force Latin numerals (-u-nu-latn), so a Latin " +
+    "compass token sits with the digits beside it rather than against them.",
+
+  it: "No national standard exists to follow. Aeronautica Militare and Meteomar write the words " +
+    "out (\"OVEST 4 IN ROTAZIONE DA NORDEST\"), so the service publishes no letter rose at all, " +
+    "and the two big consumer sites disagree head-on: 3bmeteo prints OSO, ilmeteo.it prints WSW. " +
+    "it.wikipedia calls both current (\"SO o SW, O o W\"). Italian est is E either way, so English " +
+    "cannot be misread here — a switch would be a coin toss, not a fix.",
+
+  pt: "IPMA PUBLISHES THE ENGLISH ROSE. Its FAQ says so in Portuguese — \"nos seguintes oito " +
+    "rumos: N, NE, E, SE, S, SW, W, NW\" — and its open-data API returns SW/NW. (A search engine " +
+    "summary that appeared to show \"SO, O, NO\" had machine-translated the letters; every direct " +
+    "fetch gives SW/W/NW.) Independently decisive: pt-PT abbreviates *leste* to E and builds " +
+    "ENE/ESE, while pt-BR uses L and builds LNE/LSE. We serve ONE `pt`, so a native rose would be " +
+    "wrong on four tokens for one of the two markets.",
+
+  ca: "Meteocat publishes the ENGLISH rose in Catalan text — \"Vent del sud-oest, llebeig o garbí " +
+    "(SW)\" — and labels its sixteen-sector climate wind roses N/NNE/NE/ENE/… The Catalan " +
+    "LANGUAGE norm is O/SO/NO, so a purely linguistic reviewer would \"correct\" this and " +
+    "contradict the meteorological service. Note es and ca therefore diverge although both are " +
+    "Spanish services: never maintain them together.",
+
+  lv: "REJECTED AT THE SECOND READING, and this is the entry to read before trusting any rose. " +
+    "The first reviewer proposed ZAZ/ZAA/DAA/DAD/DRD/DRR/ZRR/ZRZ, arguing Latvian builds " +
+    "intermediate+cardinal so an English-shaped guess would yield forms that do not exist. The " +
+    "second reviewer found a live Latvian observation table printing AZA, ADA, DDA, DDR, ZZR — " +
+    "English-shaped, i.e. exactly the forms declared impossible — and none of the eight proposed " +
+    "ones. The first reviewer's source was a translated Wikipedia article that glosses with " +
+    "NWW/SES, which are not English abbreviations either. LVĢMC itself publishes only degrees. " +
+    "A DISTINCTNESS TEST WOULD NEVER HAVE CAUGHT THIS: all sixteen proposed tokens were pairwise " +
+    "distinct. The error was semantic, which is why this file needs readers and not just guards.",
+
+  et: "Estonian cannot form a letter rose at all, and the reason is structural rather than " +
+    "orthographic: it has separate words for the intermediate points (kirre NE, kagu SE, edel SW, " +
+    "loe NW), so there is nothing to compose. The initials collide — L is lõuna (S) AND lääs (W) " +
+    "AND loe (NW), K is kirre AND kagu — leaving five distinct initials for eight directions, so " +
+    "not even an eight-point rose resolves. The Estonian language institute itself lists the " +
+    "international letters, and ilmateenistus publishes degrees.",
+
+  fi: "FMI'S OWN GLOSSARY writes the English letters: \"Pääilmansuunnat ovat pohjoinen (N), itä " +
+    "(E), etelä (S) ja länsi (W).\" So the trap here runs the other way — the school set P/I/E/L " +
+    "has E for *etelä*, SOUTH, and shipping it would redefine E from east to south in the middle " +
+    "of the list, ninety degrees out. Same initial collision as Estonian (five for eight). The " +
+    "sixteen Finnish compounds are real (pohjoiskoillinen, itäkaakko) but run 9-15 characters, " +
+    "unusable beside a one-character N.",
+
+  zh: "Chinese has a real sixteen-point rose, but there are TWO and we serve one `zh`. The " +
+    "mainland form prefixes the direction to the compound — 北东北 (NNE), 东东北 (ENE) — while " +
+    "Taiwan's CWA publishes the Japanese-style 北北東 / 東北東 and says so (\"風向採十六方位\"). " +
+    "The two differ in TWELVE of sixteen positions; only the four pure cardinals agree. So either " +
+    "array is wrong in twelve slots for roughly half the readership. Also register: GB/T 35227 " +
+    "assigns the sixteen points to MANUAL observation and degrees to automatic observation, and " +
+    "our data is automatic — CMA's own consumer pages show eight points with 风 (东北风). Doing " +
+    "this properly means splitting zh into zh-Hans/zh-Hant first.",
+
+  vi: "KEPT ENGLISH FOR WANT OF AN ALTERNATIVE, NOT BECAUSE IT IS RIGHT. No Vietnamese service " +
+    "publishes a sixteen-point token: VNMHA renders direction as a rotated ARROW plus m/s, and " +
+    "bulletins spell out eight points (\"gió Đông Bắc cấp 5\"). The sixteen Vietnamese " +
+    "abbreviations exist only in geography reference material, so shipping BĐB would invent a " +
+    "register. But English is not neutral here either, and the clash is already live in this " +
+    "repo: city-page-locales gives Vietnamese coordinates as B/N/Đ/T, where B is bắc (north) and " +
+    "N is nam (SOUTH). A Vietnamese page therefore prints a latitude as \"21,0°B\" for north while " +
+    "compass() prints \"N\" for north — the letter N means south in one line and north in another. " +
+    "Fixing that means degrees or an arrow for vi, which is a call this table cannot make.",
 };
 
 /** The sixteen-point rose for a language (English letters where no native rose is listed). */

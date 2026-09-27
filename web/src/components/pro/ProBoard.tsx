@@ -351,6 +351,7 @@ export function ProBoard() {
             <WindRose
               rose={wind.rose}
               colorFor={windColor}
+              lang={tag}
               size={128}
               label={`${t("wind.from")} ${prevailingDir}`}
               tip={(i) => {

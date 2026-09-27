@@ -240,6 +240,7 @@ export function HistoryView() {
             <WindRose
               rose={rose}
               colorFor={windColor}
+              lang={tag}
               size={150}
               label={`${t("hist.prevailing")}: ${compass(prevailingDeg, tag)}, ${fmtSpeed(prevailing?.speed ?? 0, units, tag)} ${spdUnit}`}
               tip={(i) => {

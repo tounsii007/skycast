@@ -18,6 +18,7 @@ import {
   minutesOfDayInZone,
   compass,
   compassRose,
+  COMPASS_BY_LANG,
   dewPoint,
   aqiBand,
   uvBand,
@@ -349,9 +350,20 @@ describe("compass rose per language", () => {
     for (const deg of [0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5, 180]) {
       expect(compass(deg, "fr")).toBe(compass(deg));
     }
-    // Any other language keeps the English abbreviation it had.
+    // Spanish shares the French array byte for byte: E for *este*, O for *oeste*. This line used
+    // to assert compass(270, "es") === "W" under the comment "any other language keeps the
+    // English abbreviation it had" — it encoded the old state of the table, not a Spanish fact,
+    // and AEMET's own municipal forecast prints SO / O.
+    expect(compass(270, "es")).toBe("O");
+    expect(compassRose("es")).toEqual(compassRose("fr"));
+    // German moves the EAST half only: Ost is O, but Süd and West are S and W as in English, so
+    // the whole western half of the German rose is identical to the English one.
     expect(compass(270, "de")).toBe("W");
-    expect(compass(270, "es")).toBe("W");
+    expect(compass(112.5, "de")).toBe("OSO");
+    expect(compass(90, "de")).toBe("O");
+    for (const deg of [180, 202.5, 225, 247.5, 270, 292.5, 315, 337.5]) {
+      expect(compass(deg, "de")).toBe(compass(deg));
+    }
   });
 });
 
@@ -378,10 +390,13 @@ describe("compass — native roses where the English letters mislead", () => {
     expect(compass(315, "hr")).toBe("SZ");
   });
   it("has sixteen distinct points in every rose", () => {
-    for (const lang of [undefined, "fr", "cs", "hr"]) {
+    // Iterates the REGISTRY, not a hand-written list. This loop used to read
+    // `[undefined, "fr", "cs", "hr"]`, so every rose added after it was written escaped the
+    // check — the guard would have stayed green while an unchecked rose shipped.
+    for (const lang of [undefined, ...Object.keys(COMPASS_BY_LANG)]) {
       const rose = compassRose(lang);
-      expect(rose).toHaveLength(16);
-      expect(new Set(rose).size).toBe(16);
+      expect(rose, `rose for ${lang ?? "(default)"}`).toHaveLength(16);
+      expect(new Set(rose).size, `distinct points for ${lang ?? "(default)"}`).toBe(16);
     }
   });
 });
