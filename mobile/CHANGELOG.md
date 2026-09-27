@@ -27,6 +27,245 @@
   `{z}/{y}/{x}` order (a swapped one answers 200 with the wrong square of the world), and the
   map wires neither retina nor subdomains.
 
+## 1.57.2
+- **Two exemptions in the button guard were not exemptions.** Writing the list in iter 25,
+  the map's basemap picker and the outlook's country grid were waved through as "positioned
+  on a canvas". That holds for the two map pins and for nothing else here: these are ordinary
+  widget lists — eight style thumbnails and a grid of country flags — both without a button
+  role and without "one of many". Both now carry `inMutuallyExclusiveGroup`, `selected` and a
+  name: the style name for the basemaps, the country code for the flags, which a flag alone
+  does not give a screen reader. `outlook_screen` drops out of the exemption list entirely,
+  and `cities_screen` now states what was meant — the two pins whose hit area comes from the
+  marker layer.
+
+## 1.57.1
+- The design-system doc on the end state: the button rule and the numbers — fourteen views in
+  the frame, thirteen with an exit, thirteen guard rules, 838 tests, v1.55.0 to v1.57.1 in
+  twenty-five iterations.
+
+## 1.57.0
+- **Every tap target is a button.** The last three: the home screen's place picker (the
+  most-tapped element in the app — a screen reader read the place name as a caption), the two
+  rating buttons of the forecast feedback, and the radar player's speed button (28 px, now 40).
+- That makes a guard rule possible that would not have held before: a bare
+  `GestureDetector(onTap:)` in a view is a finding. What is left stands with its reason in
+  `_gesturesNotButtons` — `charts.dart` reads a drag along its own axis to move a reading,
+  where there is no button to name, and the map and outlook place pins on a canvas.
+
+## 1.56.12
+- **The copilot's eight suggestion chips** are `SelectChip.action` — a variant where
+  `selected` is null, so the state is absent from the accessibility node altogether: "not
+  selected" is a statement about a group, and an action is in none.
+- **The copilot's send button** — the one control a reader has to find in that view — had
+  neither a button role nor a ripple.
+- **The map's five layer icons** carried a tooltip and nothing else: no name, no "one of
+  five", no indication which one is on. The target went from 34 px to 40.
+- The test bit back immediately, as it should: the taller chips overflowed the copilot by
+  46 px. A component does not bring its own outer padding — the row sets it.
+
+## 1.56.11
+- **The two chip rows in Explore** — categories and sorting — were the same thing twice, with
+  two radii and two accent colours, both a GestureDetector around a Container: no ripple, no
+  pressed state, no "selected" for a screen reader, and a target of about 29 px. Now
+  `SelectChip`, deliberately a third component beside Pill and SegmentedRow: a pill states a
+  fact and takes no tap, a segmented row shares one track and one width, and these scroll
+  sideways at the width of their own label.
+- It is `SelectChip` and not `ChoiceChip` because Material already exports that name — an
+  ambiguous import is the more expensive choice than a slightly unusual word.
+
+## 1.56.10
+- Four more tap targets get a role and a size: the two place fields in Compare (a
+  GestureDetector around a GlassCard did not add a button role, a ripple and haptics — it took
+  the card's own away), "Ask the copilot" on the home screen, the outlook's country picker (a
+  screen reader read the flag, the code and a caret as three things; now one button named
+  "Country: DE"), and the outlook's day picker as a `SegmentedRow` with `expanded: false`,
+  since it sits beside the country button and has no width of its own to share.
+
+## 1.56.9
+- The "use my location" button over the weather map was a GestureDetector around a glass
+  surface: no ripple, no tooltip, no button role, and an image for a label. A control whose
+  only label is a symbol cannot be operated with a screen reader at all. Now named through
+  `lbl.useMyLocation`, with a tooltip, a ripple and 44 px instead of 42.
+
+## 1.56.8
+- **The units switch is a button**, in both places it appears — the most-used toggle in the
+  app, and neither was properly operable. In settings, °C/°F were two GestureDetectors around
+  two Containers with a target about 29 px high; now the same `SegmentedRow` as the history
+  window and the outlook's layer picker. On the home screen it was a 38-px Container without a
+  button role — the text said which unit was active, but a screen reader read a label with no
+  control. Now `Semantics` with button, label and value, a ripple, and 44 px: the same height
+  as the search button beside it.
+
+## 1.56.7
+- **The last fixed aspect ratio in a grid.** The home screen's five metric tiles sat in a
+  `GridView.count` with `childAspectRatio: 1.95`, so the height was computed from the width: a
+  label that wrapped, or an enlarged system font, had nowhere to go, and the fifth tile left a
+  hole beside it — exactly the shape that reads as a render fault. `MetricGrid` measures each
+  row against its content and gives a single last tile the full width. `GridView.count` is now
+  left in one place, the outlook's flag grid, where a fixed grid is right.
+
+## 1.56.6
+- "No dead end" is measured over thirteen views instead of asserted: each is pumped in its
+  FAILED state — the network answers 404, the body is a single error card — and must still
+  show its ExploreMore card with three ways out. The outlook had to be asked separately: it
+  reads its cities from an asset, so the stubbed 404 never reaches it, and its failure is
+  induced through a provider override.
+
+## 1.56.5
+- **The exit hangs on the frame, not on the data branch.** The links card from iter 12 sat
+  inside the `data:` branch in thirteen views, so the reader who needs it most — the one whose
+  load has just failed — was the one who did not get it. `ViewScaffold` now has two slots
+  behind the content: `footer` (the exit) and `note` (where the numbers come from). Both are
+  rendered whatever state the children are in, and in that order, the data line closing the
+  page as it does on the web.
+
+## 1.56.4
+- History's window (14/21/30 days) and the outlook's layer picker were the same track twice,
+  with two different corner radii, both a GestureDetector around a Container: no ripple, no
+  pressed state, no "one of several" for a screen reader, and at 8 to 9 px of vertical padding
+  a target around 34 px, under every platform's minimum. `SegmentedRow<T>` gives all three
+  38 px, a ripple and `inMutuallyExclusiveGroup` with `selected`, and does not fire when the
+  already-selected field is tapped again — a caller that reloads on every change would
+  otherwise have reloaded for nothing.
+
+## 1.56.3
+- Nine hand-built badges become `Pill`. The same short tinted mark stood nine times in the
+  source with six padding combinations, three fill alphas, two radii (20 and 99, which only
+  look alike because the box is low) and four font sizes between 10 and 12 — none of it a
+  decision. Pill has the three shapes the code already contained: tinted (the tone carries the
+  meaning, so no border with it), `dot` for a state rather than a value, and `neutral` for a
+  label without severity.
+
+## 1.56.2
+- **The views were looked at, not just checked.** For thirteen iterations the safety net was
+  `analyze` plus 810 tests. There is no emulator on this machine, but the app has a `web/`
+  target — `flutter run -d web-server` renders it in a browser, so the head that had been
+  built could be seen. Confirmed on v1.56.1: settings with tile and title in the ViewHeader,
+  the section headings in sentence case, the center list GENERATED from `AppView.values` in
+  the curated order with the right glyphs, and a pushed view with back button, tinted tile,
+  large title, description and the shared error state in one frame. The two things anyone
+  repeating this has to know are written down in DESIGN-SYSTEM.md.
+
+## 1.56.1
+- The settings list repeats nothing any more: fifteen hand-written rows, each with a glyph, an
+  l10n key and a route that `shell/view_links.dart` had held since iter 12 — and the only
+  place where the list and the view it opens could drift apart by NAME. Now a loop over
+  `AppView.values`, whose order is the curated list order and is tested as such; seventy lines
+  become thirty-six and fourteen screen imports leave `profile_screen`.
+- Straightened out on the way: `AppView.countries` was missing — the countries view was in the
+  settings list but reachable from no links card, the one view iter 12 overlooked — and the
+  Pro view was called two different things in two places.
+
+## 1.56.0
+- **No view is a dead end any more.** From a pushed view exactly one way led onward: back, and
+  then down a list in a DIFFERENT tab. Thirteen views, thirteen dead ends. Solved with one
+  `ExploreMore` card rather than a tail of separate link cards, for the reason the web app's
+  own probe gave: eleven cards at uniform spacing express no grouping, so a further card at
+  the bottom reads as more content rather than as an exit.
+- New `core/design/explore_more.dart` (ExploreMore + ExploreLink): one card, one row per
+  destination, tile + name + chevron, the whole row being the tap target.
+- New `shell/view_links.dart`: the ONE place that knows a view's glyph, name key and group
+  colour. It had lived only in the settings list, with the same three facts stated twice.
+
+## 1.55.10
+- Two views built their own metric tile, and both grids around them were broken — in two
+  different ways. Climate's five threshold tiles sat in a bare `Wrap` with no width, and a
+  GlassCard with `MainAxisSize.min` measures itself against its content, so the five had five
+  widths and wrapped unpredictably, differently per language. History computed
+  `(MediaQuery.size.width - 32 - 20) / 3`, with the gutter as a number inside the arithmetic,
+  and three tiles per row cut the label off in every language but English (`maxLines: 1,
+  ellipsis` was the proof someone already knew). Both on `MetricGrid`, which divides the width
+  it ACTUALLY gets.
+
+## 1.55.9
+- Seven hand-built notice boxes become `Notice`: five views built the same aside for
+  themselves — a GlassCard with a tinted border, an info glyph, a 12.5-px line in ink-soft —
+  with five different border alphas, and a reader who had to learn the shape five times.
+  Flood keeps its box deliberately DIRECTLY under the risk band rather than at the page foot,
+  because a model number that looks like a warning is the one real hazard of that feature.
+
+## 1.55.8
+- **A 10-px readability floor, 13 places.** A compass letter at 8 px, a tone badge at 8.5, a
+  date line at 8.5, and ten axis and unit labels at 9 to 9.5. Below ten pixels the glyphs stop
+  resolving on a phone, and it gets worse as soon as the reader has enlarged the system font.
+  `charts.dart` stays exempt: its axis labels have their own scaling rules, argued right
+  beside them — the same caution the web app learned at vb-chart.
+
+## 1.55.7
+- `mobile/docs/DESIGN-SYSTEM.md`: the parts, the rules WITH their reasons, the recipe for a
+  new view and the state in numbers, so the next session does not have to derive again why the
+  headings do not shout and why the emoji stay in the domain. It also carries the one open,
+  MEASURED finding: around 35 text spots below 10 px, four of them at 8 to 8.5 — written as a
+  number so it does not have to be estimated later.
+
+## 1.55.6
+- **Every view now carries the same head.** Outlook joins ViewScaffold as the thirteenth;
+  Explore, Settings and Countries take the head as `ViewHeader`, because they have a tab bar
+  above them or a filter row that has to stay put while 200 country cards scroll underneath.
+  `SkyAppBar.title` is optional now: the two views that cannot take the frame carry their name
+  in the ViewHeader, since printing it twice is the only thing worse than not printing it.
+- Five hand-built icon tiles were five times the same idea with five radii and five alpha
+  values — now `IconTile`, with a guard rule that a fixed-width container with a washed
+  BoxDecoration and an icon for a child is an IconTile and is not hand-built again.
+
+## 1.55.5
+- Pro board and Flood in the frame, twelve views, ratchet at 12. Flood's "no modelled river
+  here" case was a whole second page variant — its own ListView, a GlassCard, a grey icon —
+  for a statement of fifteen words. Now a `Notice`; the wording is unchanged and stays a
+  legitimate answer rather than an error.
+
+## 1.55.4
+- Climate, History, Long range, Severe and Aviation on ViewScaffold, making ten. Each carried
+  the same loose description sentence in its own `Padding(bottom: 12)` above the first card —
+  four different spellings of one idea. The sentence belongs to the head now, beside tile and
+  title.
+- The severe page's source line is a `FreshnessNote`: the same statement, but with a symbol,
+  at full opacity (ink-dim only holds AA undimmed) and at the page foot, where the web app
+  carries it too. The SavedDataBanner stays where it is — it says "this came off the disk",
+  and that has to stand above the content, not below it.
+
+## 1.55.3
+- **One page frame.** Fourteen pushed views each built the same head for themselves: Scaffold
+  + SkyAppBar(title) + WeatherBackground + ListView with a 16-px gutter, and above it, when
+  the view happened to think of it, a loose grey sentence. `ViewScaffold` turns that into a
+  frame — tile, large title and one sentence, plus background, back button, gutter and
+  pull-to-refresh, with the bar staying invisible until you scroll and then fading in milky
+  with the name. Air quality, Pollen, Analytics, Compare and the hourly table converted; each
+  gets shorter and loses its own AppBar import.
+- The six pollutant tiles sat in `GridView.count(crossAxisCount: 3)`. At 390 px that left
+  about 100 px per tile: enough for the number, not for "µg/m³", which is why the unit was
+  squashed flat in a FittedBox. Now `MetricGrid` with two columns and three rows, and the unit
+  stands normally beside the number.
+
+## 1.55.2
+- **Emoji become glyphs; the keys stay.** The copilot, the derived severe hints and the
+  official warning feed carry emoji as icon KEYS, and `copilot_logic_parity_test` compares
+  `Recommendation.icon` against a fixture SHARED with the web app — that contract says "both
+  apps recommend the same thing" and is not broken for something cosmetic. What was wrong was
+  the drawing: an emoji in a `Text()` paints the system emoji font, which ignores theme and
+  text colour, is a different picture on every OS and vendor version, and has no accessible
+  name.
+- New `core/design/glyph.dart`: `glyphFor(key)` returns glyph and tone for 50 keys and
+  `GlyphTile(key)` draws it as an IconTile. The tones are closures rather than constants —
+  AppColors points at the active palette, and a const Color would have frozen the dark theme.
+
+## 1.55.1
+- **Section headings in sentence case, 39 calls in 16 files.** Every section of every view
+  stood in 11-px capitals with 1.6 letter-spacing. That was a style once and costs legibility
+  three ways over: capitals defeat word-shape recognition, several screen readers spell them
+  out letter by letter, and among this app's 34 languages there are scripts with no case to
+  shout in — there the emphasis vanished without replacement. The web app dropped the same
+  device.
+
+## 1.55.0
+- **A design foundation for every view.** The app carried thirty different corner radii, nine
+  card paddings and fourteen hand-built page heads. `core/design/` is the shared set of parts
+  the views are pulled against over the following iterations — the mobile counterpart to the
+  web app's ViewTitle/IconTile/Notice: `tokens.dart` (the values that already dominated, given
+  names), `IconTile` in five steps as one answer to "small picture beside a label",
+  `SectionHeading`/`CardHeading` in sentence case, and `Notice` (info/warn/danger/success)
+  with `FreshnessNote`.
+
 ## 1.54.0
 - **Rain radar from the national weather services instead of RainViewer.** RainViewer's API
   is now for personal/educational use only, and Weathervio is ad-funded. The precip overlay
