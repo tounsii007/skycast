@@ -444,6 +444,24 @@ body {
   }
 }
 
+/* ---------- Arabisch und Persisch werden nicht gesperrt ----------
+   Die lateinische Schrift vertraegt Sperrung: die Buchstaben stehen ohnehin einzeln, und ein
+   wenig Luft macht eine Versalzeile ruhiger. Genau davon lebt `.eyebrow` (0,1em) und die
+   25 `tracking-*`-Stellen der Komponenten.
+   Die arabische Schrift ist KURSIV: ihre Buchstaben sind innerhalb eines Wortes verbunden.
+   Sperrung zieht diese Verbindungen auseinander — das Wort zerfaellt in Einzelzeichen und
+   liest sich wie ein Tippfehler. Das ist kein Geschmack, sondern ein Schriftfehler.
+   Gemessen am 27.09.2026 auf /ar: 22 arabische Textelemente mit 1 bis 1,6 px Sperrung,
+   darunter alle Gruppenkoepfe der Seitenleiste — also auf JEDER Seite.
+   Ungelayert, damit die Regel die Utilities (`.eyebrow`, `tracking-wide`) schlaegt; die
+   Versalien-Umschaltung darf bleiben, sie ist im Arabischen ohnehin wirkungslos.
+   Sie gilt fuer die ganze Seite, nicht nur fuer arabische Knoten: welche Sprache in einem
+   Element steht, weiss CSS nicht. Auf einer arabischen Seite sind die lateinischen Reste der
+   Markenname und ein Tastaturhinweis — dort ist 0,1 em Sperrung Schmuck, kein Traeger. */
+html[dir="rtl"] * {
+  letter-spacing: normal;
+}
+
 /* Thin, premium scrollbars */
 * {
   scrollbar-width: thin;
