@@ -159,8 +159,39 @@ export const REGION_HUB_MIN_CITIES = 10;
 /**
  * GeoNames feature codes for places that are the SEAT of an administrative division: a national
  * capital, or the capital of a first-, second- or third-order division (district, county, commune).
+ *
+ * PPLG NACHGETRAGEN AM 27.09.2026 — "seat of government of a political entity", der Ort, an dem
+ * regiert wird, wenn das nicht die Hauptstadt ist. Er fehlte, und das ist genau die Luecke, die
+ * diese Liste schliessen soll: PPLC steht schon dafuer, dass Rang und nicht Groesse zaehlt, und
+ * ein Regierungssitz hat denselben Rang.
+ *
+ * DIE MENGE IST VOLLSTAENDIG AUSGEZAEHLT, nicht geschaetzt: im GANZEN Gazetteer (allCountries.txt,
+ * 1,79 GB, 27.09.2026) tragen EXAKT NEUN Zeilen weltweit PPLG — dieselben neun wie in cities500,
+ * es gibt also keinen Schwanz unter 500 Einwohnern. Vier liegen ueber der 20.000er-Schwelle und
+ * waren ohnehin indexierbar (Cotonou 679.012 · La Paz 2.004.652 · The Hague 474.292 ·
+ * Putrajaya 50.000). Fuenf liegen darunter und sind das, was diese Zeile bewegt:
+ *
+ *   Brades            MS   1.000   de-facto-Regierungssitz von Montserrat
+ *   Lobamba           SZ   4.557   Parlaments- und Koenigssitz von Eswatini
+ *   Harewood          CA   8.769   kein Regierungssitz, Rauschzeile
+ *   Liberpolis        HR      63   dito
+ *   Thomas Magena home KE     0    dito
+ *
+ * Der Preis sind also drei duenne Seiten; daneben stehen die 12.048 einwohnerlosen Kreisstaedte,
+ * die diese Liste schon zulaesst. Der Gewinn ist Montserrat: die Insel hatte genau EINE
+ * indexierbare Ortsseite, und das war Plymouth — seit 1997 unter Vulkanasche begraben,
+ * Einwohnerzahl 0, indexierbar allein weil GeoNames es noch als PPLC fuehrt. Der Ort, in dem
+ * die 1.000 Menschen leben und die Regierung sitzt, war noindex (live geprueft 27.09.2026).
+ *
+ * VIER ABSCHRIFTEN, EINE REGEL. Diese Liste steht auch in api PlaceRepository (ADMIN_SEATS und
+ * SEAT_TIEBREAK) und ZWEIMAL in web/db/schema.sql als Teilindex-Praedikat. Ein Teilindex, dessen
+ * WHERE die Codeliste der Abfrage NICHT mehr umfasst, wird vom Planer verworfen — der
+ * Sitemap-Zaehler faellt dann von 0,16 s auf 3,6 s zurueck und lief damit schon einmal in
+ * nginx' Timeout. `CREATE INDEX IF NOT EXISTS` aendert ein bestehendes Praedikat NICHT, eine
+ * laufende Datenbank braucht also DROP + CREATE fuer places_admin_seat und places_sitemap_dedup.
+ * place-resolver-tiebreak.test.ts haelt alle vier Abschriften zusammen.
  */
-const ADMIN_SEAT_CODES = new Set(["PPLC", "PPLA", "PPLA2", "PPLA3"]);
+const ADMIN_SEAT_CODES = new Set(["PPLC", "PPLA", "PPLA2", "PPLA3", "PPLG"]);
 
 /**
  * Is this place an administrative seat — a capital, county town or district centre?

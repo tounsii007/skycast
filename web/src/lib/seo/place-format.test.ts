@@ -93,7 +93,11 @@ describe("place-format — indexability gate", () => {
 // forecast as any other city. Status now clears the floor where size cannot.
 describe("administrative seats are notable by status", () => {
   it("recognises the seat feature codes and nothing else", () => {
-    for (const code of ["PPLC", "PPLA", "PPLA2", "PPLA3"]) expect(isAdminSeat(code)).toBe(true);
+    // PPLG = "seat of government of a political entity" — der Regierungssitz, wenn er nicht die
+    // Hauptstadt ist. Neun Zeilen im ganzen Gazetteer; ohne ihn war Brades (Montserrats
+    // tatsaechlicher Regierungssitz, 1.000 Einwohner) noindex, waehrend die Insel ihre einzige
+    // indexierbare Ortsseite an Plymouth hatte — seit 1997 unbewohnt.
+    for (const code of ["PPLC", "PPLA", "PPLA2", "PPLA3", "PPLG"]) expect(isAdminSeat(code)).toBe(true);
     for (const code of ["PPL", "PPLX", "PPLL", "PPLS", "PPLF", "", undefined, null]) {
       expect(isAdminSeat(code), String(code)).toBe(false);
     }

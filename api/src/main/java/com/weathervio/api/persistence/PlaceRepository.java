@@ -265,7 +265,7 @@ public class PlaceRepository {
      * liefern, und keine Ratsche haette das je gefangen.
      */
     private static final String SEAT_TIEBREAK =
-            "(feature_code IN ('PPLC','PPLA','PPLA2','PPLA3')) DESC, (id > 0) DESC, id";
+            "(feature_code IN ('PPLC','PPLA','PPLA2','PPLA3','PPLG')) DESC, (id > 0) DESC, id";
 
     /** Resolve country/city (+ optional region) → a place. Mirrors resolveCountryCity. */
     public Optional<PlaceDto> resolveCountryCity(String countrySlug, String citySlug, String regionSlug) {
@@ -548,7 +548,13 @@ public class PlaceRepository {
     // out of the index — although their pages carry the same full forecast as any other city. The
     // parameter count is unchanged (still one `?`), so every caller passes the floor exactly as
     // before. Mirrors cityIsIndexable / isAdminSeat on the web side.
-    private static final String ADMIN_SEATS = "('PPLC','PPLA','PPLA2','PPLA3')";
+    // PPLG ("seat of government of a political entity") nachgetragen 27.09.2026 — vollstaendig
+    // ausgezaehlt im ganzen Gazetteer: NEUN Zeilen weltweit, fuenf davon unter 20.000 Einwohnern,
+    // zwei davon echte Regierungssitze (Brades/MS, Lobamba/SZ). Begruendung und Zahlen stehen an
+    // ADMIN_SEAT_CODES in web/src/lib/seo/place-format.ts; die Liste steht AUCH zweimal in
+    // web/db/schema.sql als Teilindex-Praedikat, und ein Teilindex, der die Codeliste der Abfrage
+    // nicht mehr umfasst, ist fuer den Planer unbenutzbar (Sitemap-Zaehler 0,16 s -> 3,6 s).
+    private static final String ADMIN_SEATS = "('PPLC','PPLA','PPLA2','PPLA3','PPLG')";
     private static final String ELIGIBLE_P =
             "(p.population >= ? OR p.feature_code IN " + ADMIN_SEATS + ")";
     private static final String ELIGIBLE_P2 =

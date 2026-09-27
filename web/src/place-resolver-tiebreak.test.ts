@@ -31,6 +31,7 @@ const JAVA = readFileSync(
   "utf8",
 );
 const TS = readFileSync(join(__dirname, "lib", "seo", "place-format.ts"), "utf8");
+const SCHEMA = readFileSync(join(__dirname, "..", "db", "schema.sql"), "utf8");
 
 /** Die Feature-Codes aus einer `('PPLC','PPLA',…)`-Liste im Java-Quelltext. */
 function javaCodes(name: string): string[] {
@@ -107,5 +108,28 @@ describe("Java und TypeScript meinen dieselben Verwaltungssitze", () => {
       .split(",").map((s) => s.trim().replace(/'/g, "")).filter(Boolean).sort();
     expect(imTiebreak, "der Stichentscheid fuehrt eine eigene, driftende Codeliste")
       .toEqual(javaCodes("ADMIN_SEATS"));
+  });
+
+  /**
+   * DIE DRITTE UND VIERTE ABSCHRIFT, bis zum 27.09.2026 UNGEPRUEFT: schema.sql traegt die
+   * Codeliste zweimal als Teilindex-Praedikat (places_admin_seat, places_sitemap_dedup). Der
+   * Test oben hielt Java und TypeScript zusammen und liess die beiden Indexe zurueck.
+   *
+   * Warum das mehr ist als Kosmetik: ein Teilindex wird vom Planer nur benutzt, wenn das
+   * Praedikat der ABFRAGE das des INDEX impliziert. `feature_code IN (A,B,C,D,E)` impliziert
+   * `feature_code IN (A,B,C,D)` NICHT — ein Code, der nur in ADMIN_SEATS nachgetragen wird,
+   * macht den Index also unbenutzbar statt bloss unvollstaendig. Die Notiz am Index nennt die
+   * Messung: 3,6 s statt 0,16 s fuer den Sitemap-Zaehler, und in dieser Groessenordnung lief er
+   * schon einmal in nginx' Timeout. Hinzu kommt, dass `CREATE INDEX IF NOT EXISTS` nur den
+   * NAMEN vergleicht: die Datei kann laengst richtig sein, waehrend die Datenbank das alte
+   * Praedikat behaelt. Dieser Test kann das zweite nicht sehen — er haelt die DATEIEN zusammen;
+   * das DROP + CREATE steht als Deploy-Schritt an den Indexen selbst.
+   */
+  it("und die beiden Teilindexe in schema.sql fuehren dieselbe Liste", () => {
+    const lists = [...SCHEMA.matchAll(/feature_code IN \(([^)]*)\)/g)].map((m) =>
+      m[1].split(",").map((s) => s.trim().replace(/'/g, "")).filter(Boolean).sort());
+    expect(lists.length, "die Teilindex-Praedikate in schema.sql sind verschwunden oder umbenannt")
+      .toBe(2);
+    for (const l of lists) expect(l).toEqual(javaCodes("ADMIN_SEATS"));
   });
 });

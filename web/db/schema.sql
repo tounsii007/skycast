@@ -75,8 +75,16 @@ CREATE INDEX IF NOT EXISTS places_indexable ON places (population DESC, id) WHER
 -- An ADMINISTRATIVE SEAT is indexable by status, not by size: GeoNames records no population at
 -- all for 12,048 district capitals, so the population-only rule above kept every one of them out
 -- of the index and out of the sitemap. These two indexes make that rule affordable.
+-- ACHTUNG BEIM AENDERN DER CODELISTE: `IF NOT EXISTS` vergleicht nur den NAMEN, nie das
+-- Praedikat. Ein neuer Code hier bleibt auf einer bestehenden Datenbank also wirkungslos, und
+-- schlimmer: die Abfrage in PlaceRepository (ADMIN_SEATS) fragt dann nach mehr Codes, als der
+-- Teilindex abdeckt, womit der Planer ihn verwirft — der Sitemap-Zaehler faellt von 0,16 s auf
+-- 3,6 s zurueck und lief damit schon einmal in nginx' Timeout. Eine laufende Datenbank braucht
+--   DROP INDEX places_admin_seat;  DROP INDEX places_sitemap_dedup;
+-- und danach diese Datei erneut. 27.09.2026 um 'PPLG' erweitert (Regierungssitz; neun Zeilen
+-- weltweit, Begruendung an ADMIN_SEAT_CODES in web/src/lib/seo/place-format.ts).
 CREATE INDEX IF NOT EXISTS places_admin_seat ON places (population DESC, id)
-  WHERE NOT is_shadowed AND feature_code IN ('PPLC','PPLA','PPLA2','PPLA3');
+  WHERE NOT is_shadowed AND feature_code IN ('PPLC','PPLA','PPLA2','PPLA3','PPLG');
 
 -- The sitemap count/keyset/boundaries filter by eligibility and then anti-join on
 -- (country_code, slug, id) to keep one row per group. Nothing indexed that combination, so each
@@ -85,7 +93,7 @@ CREATE INDEX IF NOT EXISTS places_admin_seat ON places (population DESC, id)
 -- PRIMARY_CITY_MIN_POP — a partial index cannot take a parameter, so raising that floor means
 -- rebuilding this index.
 CREATE INDEX IF NOT EXISTS places_sitemap_dedup ON places (country_code, slug, id)
-  WHERE NOT is_shadowed AND (population >= 2000 OR feature_code IN ('PPLC','PPLA','PPLA2','PPLA3'));
+  WHERE NOT is_shadowed AND (population >= 2000 OR feature_code IN ('PPLC','PPLA','PPLA2','PPLA3','PPLG'));
 CREATE INDEX IF NOT EXISTS regions_country       ON regions (country_code);
 CREATE INDEX IF NOT EXISTS aliases_lookup        ON place_aliases (country_code, alias_slug);
 

@@ -32,9 +32,50 @@ describe("administrative seats survive the value gate — auf ihrer EIGENEN Seit
   });
 
   it("und zwar in jedem Sitz-Rang", () => {
-    for (const code of ["PPLC", "PPLA", "PPLA2", "PPLA3"]) {
+    for (const code of ["PPLC", "PPLA", "PPLA2", "PPLA3", "PPLG"]) {
       expect(primaryCityRobots({ ...seat, featureCode: code }, true), code).toBeUndefined();
     }
+  });
+
+  /**
+   * DER FALL, DER DIE LISTE ERWEITERT HAT (27.09.2026, live gemessen).
+   *
+   * Montserrat hatte genau EINE indexierbare Ortsseite, und das war die falsche:
+   *
+   *   /weather/montserrat/plymouth   PPLC, 0 Einwohner    indexierbar
+   *   /weather/montserrat/brades     PPLG, 1.000 Einw.    noindex, follow
+   *
+   * Plymouth liegt seit dem Ausbruch von 1997 unter Vulkanasche und ist Sperrgebiet; indexierbar
+   * war es allein deshalb, weil GeoNames es weiter als PPLC fuehrt. Brades ist der Ort, in dem
+   * die Menschen leben und die Regierung sitzt — und PPLG stand nicht in der Liste.
+   *
+   * Der Test nennt beide Zeilen, weil der Befund nicht "PPLG fehlt" war, sondern "die Insel
+   * bewirbt eine Ruine und verbirgt ihre Hauptstadt". Faellt PPLG wieder heraus, kehrt genau das
+   * zurueck, und die Zahl daneben (1.000) sagt, warum keine Einwohnerschwelle es auffangen kann.
+   */
+  it("Montserrat: der Regierungssitz ist indexierbar, nicht nur die Ruine daneben", () => {
+    const brades = { pop: 1_000, shadowed: false, slug: "brades", featureCode: "PPLG" };
+    const plymouth = { pop: 0, shadowed: false, slug: "plymouth", featureCode: "PPLC" };
+    expect(primaryCityRobots(brades, true), "Brades").toBeUndefined();
+    expect(primaryCityRobots(plymouth, true), "Plymouth").toBeUndefined();
+  });
+
+  /** Lobamba (4.557) ist Eswatinis Parlaments- und Koenigssitz — derselbe Rang, dieselbe Regel. */
+  it("Eswatini: auch ein Regierungssitz neben der Hauptstadt zaehlt", () => {
+    expect(primaryCityRobots({ pop: 4_557, shadowed: false, slug: "lobamba", featureCode: "PPLG" }, true))
+      .toBeUndefined();
+  });
+
+  /**
+   * DIE GRENZE DER ERWEITERUNG. PPLG hebt den Ort nur auf SEINER EIGENEN Seite ueber die
+   * Schwelle — die Sekundaer-Vertikalen bekommen die Ausnahme nach wie vor nicht (siehe oben:
+   * seatExemption gilt allein fuer primaryCityRobots). Ein Regierungssitz von 1.000 Einwohnern
+   * darf keine neun halb wortgleichen Zweitansichten in den Index tragen.
+   */
+  it("aber PPLG erbt die Ausnahme nicht auf die Zweitansichten", () => {
+    const brades = { pop: 1_000, shadowed: false, slug: "brades", featureCode: "PPLG" };
+    expect(cityDataRobots(brades, true)).toEqual({ index: false, follow: true });
+    expect(cityIndexRobots(brades)).toEqual({ index: false, follow: true });
   });
 
   it("die Datenschranke gilt weiter — ein Sitz ohne Vorhersage bleibt draussen", () => {
