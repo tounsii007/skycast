@@ -497,16 +497,16 @@ export const SUMMIT_CONTEXT_DATA: Partial<Record<PageLang, SummitContextDict>> =
   },
   zh: {
     relief: [
-      "{name}的峰顶在{summitM} m，比海拔{valleyM} m的谷底高出{relief} m。按标准气温直减率，仅这段高差就意味着登山口与峰顶之间约{lapse} °C的温差，风还没有算进去。",
-      "从谷底的{valleyM} m到峰顶的{summitM} m，{name}跨越{relief} m的垂直落差——上行途中大约要降温{lapse} °C，而决定背包里装什么的正是这个数字。",
+      "{name}的峰顶在{summitM}米，比海拔{valleyM}米的谷底高出{relief}米。按标准气温直减率，仅这段高差就意味着登山口与峰顶之间约{lapse} °C的温差，风还没有算进去。",
+      "从谷底的{valleyM}米到峰顶的{summitM}米，{name}跨越{relief}米的垂直落差——上行途中大约要降温{lapse} °C，而决定背包里装什么的正是这个数字。",
     ],
     prominence: [
-      "{name}的地形突起度为{prominenceM} m：在所属山脉（{range}）中，把它与任何更高山峰相连的最高鞍部之上，它就升起这么多——独立山峰与山肩的分界正在于此。",
-      "以{summitM} m的海拔和{prominenceM} m的地形突起度，{name}在所属山脉（{range}）中独立于邻峰，而不是倚在某座更大山峰的侧翼上。",
+      "{name}的地形突起度为{prominenceM}米：在所属山脉（{range}）中，把它与任何更高山峰相连的最高鞍部之上，它就升起这么多——独立山峰与山肩的分界正在于此。",
+      "以{summitM}米的海拔和{prominenceM}米的地形突起度，{name}在所属山脉（{range}）中独立于邻峰，而不是倚在某座更大山峰的侧翼上。",
     ],
     daylight: [
-      "{name}在{lat}升至{summitM} m，此处盛夏有{maxDay}小时白昼，隆冬则为{minDay}小时——任何一次登顶都必须安排在这个窗口之内。",
-      "在{lat}，{name}的白昼从隆冬的{minDay}小时到盛夏的{maxDay}小时不等；峰顶本身位于{summitM} m。",
+      "{name}在{lat}升至{summitM}米，此处盛夏有{maxDay}小时白昼，隆冬则为{minDay}小时——任何一次登顶都必须安排在这个窗口之内。",
+      "在{lat}，{name}的白昼从隆冬的{minDay}小时到盛夏的{maxDay}小时不等；峰顶本身位于{summitM}米。",
     ],
     nationalPeak: "它同时也是{country}的最高点。",
   },
