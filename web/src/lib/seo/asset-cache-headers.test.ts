@@ -24,6 +24,23 @@ const IMMUTABLE = "public, max-age=31536000, immutable";
 /** Dateien in /public, die per Jahresfrist gecacht werden MUESSEN. */
 const PINNED = ["/pwa-icon.svg", "/icon-maskable.svg"];
 
+/**
+ * Dieselbe Jahresfrist, andere Herkunft: METADATEN-Routen. Sie liegen nicht in /public,
+ * sondern in src/app, und Next haengt ihrer URL im <head> einen INHALTS-Hash an
+ * (`/icon.svg?icon.<hash>.svg`, `/apple-icon?<hash>`). Am 27.09.2026 nachgemessen: ein
+ * zusaetzliches Attribut in app/icon.svg schob den Hash von `icon.1b13a18ig7f50.svg` auf
+ * `icon.0c37q_1onxoks.svg`. Genau dieser Wechsel traegt hier das `immutable` — dieselbe
+ * Begruendung wie der neue Dateiname bei den /public-Assets.
+ *
+ * Ohne die Regel lieferte die Produktion `max-age=0, must-revalidate` OHNE ETag und ohne
+ * Last-Modified: eine Revalidierung kann so nie 304 werden, der Rumpf ging jedes Mal
+ * vollstaendig raus (/icon.svg 2.963 B, /apple-icon 29.745 B).
+ */
+const PINNED_METADATA = [
+  { route: "/icon.svg", quelle: "src/app/icon.svg" },
+  { route: "/apple-icon", quelle: "src/app/apple-icon.tsx" },
+];
+
 async function headerRules() {
   const h = nextConfig.headers;
   expect(typeof h, "next.config.ts hat keine headers()").toBe("function");
@@ -58,9 +75,60 @@ describe("Cache-Control fuer unveraenderliche Assets", () => {
       // Muster mit Parameter (z. B. /flags/:path*) lassen sich hier nicht aufloesen; nur die
       // woertlichen Pfade sind pruefbar - und genau die sind die fehleranfaelligen.
       if (r.source.includes(":") || r.source.includes("*")) continue;
+      const meta = PINNED_METADATA.find((m) => m.route === r.source);
+      if (meta) {
+        // Metadaten-Route: die Quelle liegt in src/app, nicht in public.
+        expect(
+          existsSync(join(process.cwd(), meta.quelle)),
+          `immutable-Regel fuer ${r.source}, aber ${meta.quelle} fehlt`
+        ).toBe(true);
+        continue;
+      }
       const file = join(process.cwd(), "public", r.source.replace(/^\//, ""));
       expect(existsSync(file), `immutable-Regel fuer ${r.source}, aber public${r.source} fehlt`).toBe(true);
     }
+  });
+
+  it("jede gepinnte Metadaten-Route hat ihre Regel und ihre Quelle", async () => {
+    const rules = await headerRules();
+    for (const { route, quelle } of PINNED_METADATA) {
+      const rule = rules.find((r) => r.source === route);
+      expect(rule, `keine Regel mit source === "${route}" in next.config.ts`).toBeTruthy();
+      const cc = rule!.headers.find((x) => x.key.toLowerCase() === "cache-control");
+      expect(cc?.value, `${route} traegt kein ${IMMUTABLE}`).toBe(IMMUTABLE);
+      expect(existsSync(join(process.cwd(), quelle)), `${quelle} fehlt`).toBe(true);
+    }
+  });
+
+  it("das Manifest bleibt kurzlebig — daran haengt die Jahresfrist der PWA-Icons", async () => {
+    // Die Begruendung fuer `immutable` bei /pwa-icon.svg steht in next.config.ts und stuetzt
+    // sich darauf, dass das Manifest - die einzige Stelle, die diese Datei nennt - bei jedem
+    // Besuch neu geholt wird. Gaebe man ihm hier eine lange Frist, wuerde diese Begruendung
+    // still falsch, ohne dass irgendeine Seite kaputtginge.
+    const rules = await headerRules();
+    const rule = rules.find((r) => r.source === "/manifest.webmanifest");
+    if (!rule) return; // kein Eintrag = Nexts max-age=0, genau richtig
+    const cc = rule.headers.find((x) => x.key.toLowerCase() === "cache-control");
+    expect(cc?.value ?? "", "/manifest.webmanifest darf keine lange Frist bekommen").not.toMatch(
+      /max-age=(?!0\b)\d{3,}/
+    );
+  });
+
+  it("/favicon.ico liefert das Zeichen statt einer 404-Seite", async () => {
+    // Gemessen an weathervio.com: der Pfad war eine 404-SEITE mit 15.279 B HTML, fuer eine
+    // Anfrage, die ein 2.963-B-Zeichen wollte. Zwei Haelften, beide noetig - die Umschreibung
+    // und ihre Kopfzeile. Ein 308 waere es NICHT: `headers()` gilt nachgemessen nicht fuer
+    // Umleitungen, die Antwort kaeme ohne Cache-Control heraus.
+    const rw = nextConfig.rewrites;
+    expect(typeof rw, "next.config.ts hat keine rewrites()").toBe("function");
+    const { afterFiles } = (await rw!()) as { afterFiles: Array<{ source: string; destination: string }> };
+    const regel = afterFiles.find((r) => r.source === "/favicon.ico");
+    expect(regel?.destination, "/favicon.ico wird nicht auf /icon.svg umgeschrieben").toBe("/icon.svg");
+
+    const rules = await headerRules();
+    const kopf = rules.find((r) => r.source === "/favicon.ico");
+    const cc = kopf?.headers.find((x) => x.key.toLowerCase() === "cache-control");
+    expect(cc?.value, "/favicon.ico ohne eigene Cache-Control-Regel").toBe("public, max-age=86400");
   });
 
   it("die gepinnten Icons sind genau die, die der Service Worker precacht", () => {

@@ -271,6 +271,20 @@ const nextConfig: NextConfig = {
         // exactly what lib/seo/indexnow.ts accepts. It cannot match a shorter name, and the
         // handler serves only the configured key — anything else is a 404.
         { source: "/:key([a-zA-Z0-9-]{8,128}).txt", destination: "/api/indexnow-key/:key" },
+        // /favicon.ico ist die einzige Icon-URL, die ein Client OHNE Hinweis aus dem <head>
+        // abruft — Browser ohne gesetztes rel="icon", Linkvorschauen, Feedreader, Crawler.
+        // Die Seite hat keine solche Datei, der Treffer war deshalb eine 404-SEITE: an
+        // weathervio.com gemessen 15.279 B HTML samt CSP-Kopf, fuer eine Anfrage, die ein
+        // 2.963-B-Zeichen wollte.
+        //
+        // UMSCHREIBEN, nicht umleiten. Ein 308 waere die sauberere Auskunft, kann hier aber
+        // nicht gespeichert werden: `headers()` gilt nachgemessen NICHT fuer Umleitungen
+        // (der 308 kam ohne Cache-Control heraus, obwohl ein Eintrag dafuer dastand), und
+        // die nginx-Regel fuer diesen Pfad speichert nur 200er. Jede Sonde fiele also wieder
+        // auf Node. Als 200 traegt die Antwort dagegen die Kopfzeile unten und liegt an der
+        // Kante. Der Typ ist dabei image/svg+xml, nicht image/x-icon — Clients lesen den
+        // Content-Type, nicht die Endung, und die bisherige Antwort war ohnehin HTML.
+        { source: "/favicon.ico", destination: "/icon.svg" },
       ],
       fallback: [],
     };
@@ -329,6 +343,43 @@ const nextConfig: NextConfig = {
         source: "/icon-maskable.svg",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
+      {
+        // /icon.svg und /apple-icon sind METADATEN-Routen (app/icon.svg, app/apple-icon.tsx),
+        // keine /public-Dateien. Next gibt ihnen `public, max-age=0, must-revalidate` — und,
+        // an der Produktion gemessen, WEDER ETag NOCH Last-Modified. Eine Revalidierung ohne
+        // Validator kann nie mit 304 enden: der Server schickt jedes Mal den ganzen Rumpf.
+        // Gemessen an weathervio.com: /icon.svg 2.963 B, /apple-icon 29.745 B, zusammen
+        // 32.708 B, die jeder Seitenaufruf eines Wiederbesuchers erneut holt.
+        //
+        // Die Jahresfrist ist hier aus demselben Grund sicher wie bei /pwa-icon.svg oben, nur
+        // traegt den Dateinamen diesmal Next: der <head> verweist auf
+        // `/icon.svg?icon.<hash>.svg` und `/apple-icon?<hash>`, und der Hash haengt am INHALT.
+        // Nachgemessen, nicht angenommen: ein einziges zusaetzliches Attribut in app/icon.svg
+        // schob ihn von `icon.1b13a18ig7f50.svg` auf `icon.0c37q_1onxoks.svg`, ein Kommentar
+        // in app/apple-icon.tsx `6a7745c1f628d43f` auf `30372355cd23057d`. Eine neue Marke
+        // bekommt also eine neue URL; kein Browser bleibt auf dem alten Zeichen sitzen.
+        source: "/icon.svg",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
+        source: "/apple-icon",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
+        // /favicon.ico wird auf /icon.svg umgeschrieben (siehe rewrites()). Die Umschreibung
+        // erbt die Kopfzeile des ZIELS nicht — `headers()` entscheidet am angefragten Pfad,
+        // und der heisst hier /favicon.ico. Ohne diesen Eintrag traege die Antwort Nexts
+        // `max-age=0, must-revalidate` und jede Sonde holte die 2.963 B erneut.
+        //
+        // KEINE Jahresfrist wie oben: dieser Pfad traegt keinen Inhalts-Hash, ueber den eine
+        // neue Marke ankaeme. Ein Tag ist die Grenze, an der das noch stimmt.
+        source: "/favicon.ico",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
+      },
+      // /manifest.webmanifest bleibt ABSICHTLICH bei max-age=0, must-revalidate: der
+      // Kommentar bei /pwa-icon.svg stuetzt dessen Jahresfrist genau darauf, dass das
+      // Manifest — die einzige Stelle, die diese Datei nennt — bei jedem Besuch neu geholt
+      // wird. Eine laengere Frist hier wuerde die Jahresfrist dort unsicher machen.
     ];
   },
 };
