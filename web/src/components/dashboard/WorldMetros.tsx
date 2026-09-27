@@ -13,6 +13,7 @@
 // because it swaps equal-height pills for others within the SAME single row (not empty→SHOW)
 // there is no card pop-in / layout jump.
 import { useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { cityWeatherHref } from "@/lib/seo-url";
@@ -21,13 +22,13 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { fmtTemp } from "@/lib/units";
 import { destinationId } from "@/lib/travel";
 import { cityWeatherPath } from "@/lib/slug";
-import { CITIES, type Destination } from "@/lib/travel-data";
+import { LINKABLE_CITIES, type Destination } from "@/lib/travel-data";
 import { SUGGEST_CC } from "@/lib/seo/suggest-scope";
 import { useShownCities, withinKm } from "@/lib/shown-cities";
 import type { GeoPlace } from "@/lib/types";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Tip } from "@/components/ui/chart-tooltip";
-import { Flag } from "@/components/ui/Flag";
+import { CityChip } from "@/components/dashboard/CityChip";
 import { countryName } from "@/lib/seo/place-format";
 import { useSingleRow } from "@/lib/single-row";
 
@@ -58,7 +59,13 @@ const MAX = 10;
  * auseinander; sie steht jetzt EINMAL in lib/seo/suggest-scope.ts. Wer die Auswahl verschieben
  * will, aendert sie dort — und verschiebt damit alle Vorschlagsbloecke zugleich.
  */
-const WEST_CITIES = CITIES.filter((c) => SUGGEST_CC.has(c.countryCode));
+// LINKABLE_CITIES, nicht CITIES: die Vollliste traegt zwei ALIASZEILEN ("Lisbon (Sintra)",
+// "Bali (Denpasar)"), die denselben Ort ein zweites Mal unter einem anderen Namen fuehren.
+// Ihr Slug zeigt auf eine noindex-Seite, und auf einer deutschen Uebersicht stand die Zeile
+// dazu unuebersetzt da: am 27.09.2026 lagen "Lisbon (Sintra)" und "Lissabon" nebeneinander
+// im selben Band. Die alias-freie Liste gibt es seit dem 16.09.2026 aus genau diesem Grund
+// (siehe travel-data) — dieser Streifen hatte sie nur nie bekommen.
+const WEST_CITIES = LINKABLE_CITIES.filter((c) => SUGGEST_CC.has(c.countryCode));
 const coordKey = (lat: number, lon: number) => `${lat.toFixed(3)},${lon.toFixed(3)}`;
 
 function geoFrom(dest: Destination, timezone: string): GeoPlace {
@@ -93,7 +100,25 @@ function spread<T>(arr: readonly T[], n: number): T[] {
   return out;
 }
 
-export function WorldMetros() {
+/**
+ * `asLane`: die Karte NICHT selbst setzen, nur die Spur (Beschriftung + Reihe).
+ *
+ * Diese Reihe ist eine von dreien, die auf der Uebersicht untereinander stehen — Umgebung,
+ * Staedte in der Naehe, Weltweit. Als drei eigene Karten kosteten sie auf dem Telefon
+ * 414 px fuer neun Chips (gemessen 27.09.2026 bei 390 px Breite: 3 x 138 px, je drei Chips
+ * pro Reihe): drei Kartenrahmen, drei Innenabstaende, drei Abstaende dazwischen — fuer eine
+ * einzige Aufgabe, naemlich "andere Orte".
+ *
+ * Zusammengefasst in EINER Karte mit drei Spuren bleibt jede Reihe mit ihrer eigenen
+ * Ueberschrift stehen (h2 wie bisher, also dieselbe Gliederung fuer Vorleseprogramme und
+ * Suchmaschinen), und alle Links bleiben im HTML — hinter Reitern waeren zwei Drittel davon
+ * verschwunden, und die Links sind der Grund, warum diese Reihen ueberhaupt da sind.
+ */
+function Spur({ children }: { children: ReactNode }) {
+  return <div>{children}</div>;
+}
+
+export function WorldMetros({ asLane = false }: { asLane?: boolean } = {}) {
   const { place, setPlace, units } = useLocation();
   const { t, code, tag } = useLocale();
 
@@ -119,24 +144,28 @@ export function WorldMetros() {
 
   const pool = picks;
   const { data: briefData } = useDestinationBriefs(pool);
-  const tempByKey = useMemo(() => {
-    const m = new Map<string, number>();
-    for (const d of briefData) m.set(coordKey(d.dest.lat, d.dest.lon), d.brief.temperature);
+  // Den GANZEN Brief merken, nicht nur die Temperatur: `weatherCode` und `isDay` stehen in
+  // derselben Antwort und tragen das Zustandssymbol des Chips (siehe CityChip).
+  const briefByKey = useMemo(() => {
+    const m = new Map<string, (typeof briefData)[number]["brief"]>();
+    for (const d of briefData) m.set(coordKey(d.dest.lat, d.dest.lon), d.brief);
     return m;
   }, [briefData]);
 
   // Eine Zeile, mehr nicht — gemessen statt geraten. Neu gemessen wird zweimal: wenn der
   // Vorrat nach der Hydration von SHOW auf MAX springt, und wenn die Temperaturen eintreffen
   // und jeden Chip breiter machen.
-  const { ref: zeile, limit } = useSingleRow<HTMLDivElement>(MAX, SHOW, `${picks.length}:${tempByKey.size}`);
+  const { ref: zeile, limit } = useSingleRow<HTMLDivElement>(MAX, SHOW, `${picks.length}:${briefByKey.size}`);
 
+  const Huelle = asLane ? Spur : GlassCard;
   return (
-    <GlassCard>
+    <Huelle>
       {/* Ohne Globus: keine andere Kartenueberschrift traegt ein Symbol. */}
       <CardLabel as="h2">{t("travel.worldwide")}</CardLabel>
       <div ref={zeile} className="mt-3 flex flex-wrap gap-2 suggest-row">
         {picks.slice(0, limit).map((d) => {
-          const temp = tempByKey.get(coordKey(d.lat, d.lon));
+          const brief = briefByKey.get(coordKey(d.lat, d.lon));
+          const temp = brief?.temperature;
           const cityName = localizedCity(d.name, code, d.countryCode);
           const tip =
             temp != null
@@ -145,33 +174,28 @@ export function WorldMetros() {
           // Real crawlable link (SEO + a11y); plain left-click keeps the in-app switch.
           const href = cityWeatherHref(cityWeatherPath(d.name, d.countryCode), code);
           return (
-            <Tip key={`${d.name}-${d.lat}-${d.lon}`} wide label={tip}>
-              <a
-                href={href || undefined}
-                aria-label={tip}
-                onClick={(e) => {
-                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                  e.preventDefault();
-                  setPlace(geoFrom(d, place.timezone));
-                  if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-                className="inset-surface inline-flex items-center gap-1.5 rounded-full pointer-coarse:min-h-11 py-1.5 pe-2.5 ps-3 text-xs text-ink-soft transition hover:scale-[1.04] hover:text-ink active:scale-95"
-              >
-                {/* label: on a chip that shows only a city name, the flag is the ONLY thing carrying the
-                    country — a sighted reader gets it, a screen reader got nothing. (Where a country
-                    name sits next to the flag it stays decorative; see the Flag docblock.) */}
-                <Flag code={d.countryCode} label={localizedCountry(d.countryCode, code, countryName(d.countryCode))} className="-ms-0.5" />
-                {cityName}
-                {temp != null && (
-                  <span className="ms-0.5 rounded-full bg-veil-strong px-1.5 py-0.5 font-medium tabular-nums text-ink">
-                    {fmtTemp(temp, units, true, tag)}
-                  </span>
-                )}
-              </a>
-            </Tip>
+            <CityChip
+              key={`${d.name}-${d.lat}-${d.lon}`}
+              href={href || undefined}
+              cityName={cityName}
+              countryCode={d.countryCode}
+              countryLabel={localizedCountry(d.countryCode, code, countryName(d.countryCode))}
+              temp={temp}
+              weatherCode={brief?.weatherCode}
+              isDay={brief?.isDay}
+              units={units}
+              tag={tag}
+              tip={tip}
+              onPick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                setPlace(geoFrom(d, place.timezone));
+                if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            />
           );
         })}
       </div>
-    </GlassCard>
+    </Huelle>
   );
 }

@@ -21,7 +21,7 @@ import Link from "next/link";
 import { cityPath, countrySlug } from "@/lib/seo/place-format";
 import { topWorldCities } from "@/lib/db/seo";
 import { discoveryCitiesFor } from "@/lib/seo/discovery-links";
-import { CITIES } from "@/lib/travel-data";
+import { LINKABLE_CITIES } from "@/lib/travel-data";
 import { inSuggestScope } from "@/lib/seo/suggest-scope";
 import { curatedSlug } from "@/lib/seo/curated";
 import { stableHash } from "@/lib/seo/stable-hash";
@@ -52,7 +52,10 @@ const N = 12;
  */
 /** Die kuratierte Reserve, auf den Betreiberzuschnitt gebracht (26.09.2026,
  *  lib/seo/suggest-scope): Westeuropa, GB, USA, Kanada, Japan — keine chinesischen Ziele. */
-const SCOPED = CITIES.filter((c) => inSuggestScope(c.countryCode));
+// LINKABLE_CITIES: diese Zeile baut Pfade (`curatedSlug(c.name)`) und rendert sie als
+// <Link>. Die Aliaszeilen der Vollliste wuerden daraus /weather/portugal/lisbon-sintra
+// machen — eine noindex-Seite, verlinkt von fuenfzehn Ansichten in 34 Sprachen.
+const SCOPED = LINKABLE_CITIES.filter((c) => inSuggestScope(c.countryCode));
 
 function curatedFallback(view: string, n: number) {
   const start = stableHash(view) % SCOPED.length;

@@ -11,7 +11,8 @@
 // world-cities dataset never enters the client bundle; each chip carries its LIVE
 // temperature via one batched /api/briefs round-trip (useDestinationBriefs).
 import { useEffect, useMemo, useState } from "react";
-import { Flag } from "@/components/ui/Flag";
+import type { ReactNode } from "react";
+import { CityChip } from "@/components/dashboard/CityChip";
 import { countryName } from "@/lib/seo/place-format";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
@@ -51,7 +52,25 @@ function geoFrom(dest: Destination, timezone: string): GeoPlace {
   };
 }
 
-export function NearbyCities() {
+/**
+ * `asLane`: die Karte NICHT selbst setzen, nur die Spur (Beschriftung + Reihe).
+ *
+ * Diese Reihe ist eine von dreien, die auf der Uebersicht untereinander stehen — Umgebung,
+ * Staedte in der Naehe, Weltweit. Als drei eigene Karten kosteten sie auf dem Telefon
+ * 414 px fuer neun Chips (gemessen 27.09.2026 bei 390 px Breite: 3 x 138 px, je drei Chips
+ * pro Reihe): drei Kartenrahmen, drei Innenabstaende, drei Abstaende dazwischen — fuer eine
+ * einzige Aufgabe, naemlich "andere Orte".
+ *
+ * Zusammengefasst in EINER Karte mit drei Spuren bleibt jede Reihe mit ihrer eigenen
+ * Ueberschrift stehen (h2 wie bisher, also dieselbe Gliederung fuer Vorleseprogramme und
+ * Suchmaschinen), und alle Links bleiben im HTML — hinter Reitern waeren zwei Drittel davon
+ * verschwunden, und die Links sind der Grund, warum diese Reihen ueberhaupt da sind.
+ */
+function Spur({ children }: { children: ReactNode }) {
+  return <div>{children}</div>;
+}
+
+export function NearbyCities({ asLane = false }: { asLane?: boolean } = {}) {
   const { place, setPlace, units } = useLocation();
   const { t, code, tag } = useLocale();
   const key = `${place.latitude.toFixed(3)},${place.longitude.toFixed(3)}`;
@@ -91,9 +110,11 @@ export function NearbyCities() {
   // Register the nearby candidate set so the "Worldwide" strip never re-offers a nearby city.
   useRegisterShownCities("nearby", useMemo(() => pool.map((d) => ({ lat: d.lat, lon: d.lon })), [pool]));
 
-  const tempByKey = useMemo(() => {
-    const m = new Map<string, number>();
-    for (const d of briefData) m.set(coordKey(d.dest.lat, d.dest.lon), d.brief.temperature);
+  // Den GANZEN Brief merken, nicht nur die Temperatur: `weatherCode` und `isDay` stehen in
+  // derselben Antwort und tragen das Zustandssymbol des Chips (siehe CityChip).
+  const briefByKey = useMemo(() => {
+    const m = new Map<string, (typeof briefData)[number]["brief"]>();
+    for (const d of briefData) m.set(coordKey(d.dest.lat, d.dest.lon), d.brief);
     return m;
   }, [briefData]);
 
@@ -106,27 +127,29 @@ export function NearbyCities() {
   // cities — so on a uniform-weather day the strip is never near-empty (it used to show just
   // the one outlier), while "different weather" still comes first.
   const shown = useMemo(() => {
-    const withTemp = pool.map((d) => ({ d, temp: tempByKey.get(coordKey(d.lat, d.lon)) }));
-    if (!briefsReady) return withTemp.slice(0, MAX);
-    const divergent = withTemp.filter((x) => x.temp != null && Math.round(x.temp) !== currentTemp);
+    const mitBrief = pool.map((d) => ({ d, brief: briefByKey.get(coordKey(d.lat, d.lon)) }));
+    if (!briefsReady) return mitBrief.slice(0, MAX);
+    const divergent = mitBrief.filter((x) => x.brief != null && Math.round(x.brief.temperature) !== currentTemp);
     if (divergent.length >= MAX) return divergent.slice(0, MAX);
     const chosen = new Set(divergent.map((x) => coordKey(x.d.lat, x.d.lon)));
-    const filler = withTemp.filter((x) => x.temp != null && !chosen.has(coordKey(x.d.lat, x.d.lon)));
+    const filler = mitBrief.filter((x) => x.brief != null && !chosen.has(coordKey(x.d.lat, x.d.lon)));
     return [...divergent, ...filler].slice(0, MAX);
-  }, [pool, tempByKey, briefsReady, currentTemp]);
+  }, [pool, briefByKey, briefsReady, currentTemp]);
 
   // Eine Zeile, mehr nicht — gemessen statt geraten (siehe useSingleRow). Die Reihenfolge in
   // `shown` bleibt: abweichende Temperaturen zuerst, also wird von hinten gekuerzt.
-  const { ref: zeile, limit } = useSingleRow<HTMLDivElement>(MAX, SHOW, tempByKey.size);
+  const { ref: zeile, limit } = useSingleRow<HTMLDivElement>(MAX, SHOW, briefByKey.size);
 
   if (pool.length === 0) return null;
   if (briefsReady && shown.length === 0) return null; // no nearby place has a temperature yet → nothing to add
 
+  const Huelle = asLane ? Spur : GlassCard;
   return (
-    <GlassCard>
+    <Huelle>
       <CardLabel as="h2">{t("sec.nearbyCities")}</CardLabel>
       <div ref={zeile} className="mt-3 flex flex-wrap gap-2 suggest-row">
-        {shown.slice(0, limit).map(({ d, temp }) => {
+        {shown.slice(0, limit).map(({ d, brief }) => {
+          const temp = brief?.temperature;
           const cityName = localizedCity(d.name, code, d.countryCode);
           const tip =
             temp != null
@@ -135,33 +158,28 @@ export function NearbyCities() {
           // Real crawlable link (SEO + a11y); plain left-click keeps the in-app switch.
           const href = cityWeatherHref(cityWeatherPath(d.name, d.countryCode), code);
           return (
-            <Tip key={`${d.name}-${d.lat}-${d.lon}`} wide label={tip}>
-              <a
-                href={href || undefined}
-                aria-label={tip}
-                onClick={(e) => {
-                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                  e.preventDefault();
-                  setPlace(geoFrom(d, place.timezone));
-                  if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-                className="inset-surface inline-flex items-center gap-1.5 rounded-full pointer-coarse:min-h-11 py-1.5 pe-2.5 ps-3 text-xs text-ink-soft transition hover:scale-[1.04] hover:text-ink active:scale-95"
-              >
-                {/* label: on a chip that shows only a city name, the flag is the ONLY thing carrying the
-                    country — a sighted reader gets it, a screen reader got nothing. (Where a country
-                    name sits next to the flag it stays decorative; see the Flag docblock.) */}
-                <Flag code={d.countryCode} label={localizedCountry(d.countryCode, code, countryName(d.countryCode))} className="-ms-0.5" />
-                {cityName}
-                {temp != null && (
-                  <span className="ms-0.5 rounded-full bg-veil-strong px-1.5 py-0.5 font-medium tabular-nums text-ink">
-                    {fmtTemp(temp, units, true, tag)}
-                  </span>
-                )}
-              </a>
-            </Tip>
+            <CityChip
+              key={`${d.name}-${d.lat}-${d.lon}`}
+              href={href || undefined}
+              cityName={cityName}
+              countryCode={d.countryCode}
+              countryLabel={localizedCountry(d.countryCode, code, countryName(d.countryCode))}
+              temp={temp}
+              weatherCode={brief?.weatherCode}
+              isDay={brief?.isDay}
+              units={units}
+              tag={tag}
+              tip={tip}
+              onPick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                setPlace(geoFrom(d, place.timezone));
+                if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            />
           );
         })}
       </div>
-    </GlassCard>
+    </Huelle>
   );
 }

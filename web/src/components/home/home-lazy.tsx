@@ -31,7 +31,10 @@ export const CopilotRecommendationsLazy = dynamic(
 
 export const WorldMetrosLazy = dynamic(
   () => import("@/components/dashboard/WorldMetros").then((m) => m.WorldMetros),
-  { ssr: false, loading: () => <Skeleton className="h-[132px] rounded-3xl glass" /> },
+  // Das Skelett steht INNERHALB der gemeinsamen Karte der drei Ortsspuren (HomeBody), nicht
+  // mehr an ihrer Stelle: eine Glaskarte waere dort eine Karte in einer Karte. Die Hoehe ist
+  // die einer Spur (Beschriftung + eine Zeile Chips), nicht die einer Karte.
+  { ssr: false, loading: () => <Skeleton className="h-[66px] rounded-2xl" /> },
 );
 
 // #6.3 (reduce initial hydration): the DEEPEST below-the-fold cards on BOTH desktop and mobile —

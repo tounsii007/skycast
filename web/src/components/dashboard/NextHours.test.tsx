@@ -6,8 +6,8 @@
 //   • Die Niederschlagskarte ist eine Nachricht, kein Dauerzustand. Sie erscheint erst ueber
 //     75 % Spitzenwahrscheinlichkeit; darunter gibt es sie nicht — und auch kein Skelett, das
 //     ihren Platz freihaelt.
-//   • Die Temperaturkarte zeigt Min/Max und die drei Tagesabschnitte. Das Farbband ueber den
-//     48 Stunden ist weg; hier steht, dass es nicht zurueckkommt.
+//   • Die Temperaturkarte zeigt die 48 Stunden als Kurve. Die Bedingung dafuer steht unten:
+//     ihre Aussage muss OHNE Handlung lesbar sein — konkrete Grade als Text, nicht nur Farbe.
 import { render, screen, cleanup } from "@testing-library/react";
 import { afterEach, describe, it, expect, vi } from "vitest";
 import type { Forecast } from "@/lib/types";
@@ -109,15 +109,43 @@ describe("NextHoursPrecipCard", () => {
 });
 
 describe("NextHoursTempCard", () => {
-  it("zeigt Min, Max und die drei Tagesabschnitte — und kein Farbband", () => {
-    const { container } = render(<LocaleProvider><NextHoursTempCard /></LocaleProvider>);
+  /**
+   * WAS HIER FESTGEHALTEN WIRD — und was sich gegenueber v1.35.46 geaendert hat.
+   *
+   * An dieser Stelle stand: "Das Farbband kommt nicht zurueck." Der Grund war richtig —
+   * 48 eingefaerbte Zellen ohne Zahlen konnte niemand lesen, und abtasten musste man sie
+   * dafuer auch noch. Zurueck blieben aber drei Kaesten unter einer Ueberschrift, die
+   * "Temperatur der naechsten 48 Stunden" heisst: eine Karte ohne ihren Gegenstand.
+   *
+   * Die Karte zeigt jetzt wieder eine Zeichnung — aber der Einwand von damals ist die
+   * Bedingung, unter der sie das darf, und genau das prueft dieser Test: OHNE eine einzige
+   * Handlung muessen konkrete Grade dastehen. Zeigen, Wischen, Antippen darf nie noetig
+   * sein, um die Karte zu verstehen.
+   */
+  it("nennt konkrete Grade ohne jede Handlung", () => {
+    render(<LocaleProvider><NextHoursTempCard /></LocaleProvider>);
     expect(screen.getByText(/Low/)).toBeInTheDocument();
     expect(screen.getByText(/High/)).toBeInTheDocument();
-    expect(screen.getByText("Morning")).toBeInTheDocument();
-    expect(screen.getByText("Afternoon")).toBeInTheDocument();
-    expect(screen.getByText("Evening")).toBeInTheDocument();
-    // Das Farbband war eine Reihe von 48 Zellen ohne Zahlen, abzutasten fuer EINE Stunde.
-    // Was davon lesbar war, steht in den Kacheln darueber. Es kommt nicht zurueck.
-    expect(container.querySelector("[aria-label='Temperature over the next 48 hours']")).toBeNull();
+    // Die Fixture laeuft von 20 bis 24 Grad. Beide Enden stehen als Text da: einmal in der
+    // Lesezeile ueber der Kurve, einmal am Punkt in der Kurve — also je zweimal.
+    expect(screen.getAllByText(/^24°$/).length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText(/^20°$/).length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("gibt die Stundenreihe auch als Tabelle aus", () => {
+    // Die Kurve ist ein Bild, und ein Bild kann man nicht durchblaettern. Fuer
+    // Vorleseprogramme liegt dieselbe Reihe als sr-only-Tabelle darunter — eine Zeile je
+    // Stunde, die die Karte zeigt.
+    const { container } = render(<LocaleProvider><NextHoursTempCard /></LocaleProvider>);
+    const zeilen = container.querySelectorAll("table tbody tr");
+    expect(zeilen.length).toBe(11);
+  });
+
+  it("die Zeichnung traegt eine Beschreibung, keine blosse Rolle", () => {
+    // Ein <svg role="img"> ohne aria-label ist fuer ein Vorleseprogramm ein stummes Bild.
+    const { container } = render(<LocaleProvider><NextHoursTempCard /></LocaleProvider>);
+    const svg = container.querySelector("svg[role='img']");
+    expect(svg).not.toBeNull();
+    expect(svg?.getAttribute("aria-label")).toMatch(/Low|High/);
   });
 });

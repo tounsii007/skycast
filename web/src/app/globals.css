@@ -712,6 +712,25 @@ html[data-theme="light"] .wx-wind {
    paint of the text the block exists for. The chevron rotation on group-open is enough. */
 .animate-glow-drift { animation: pro-glow-drift 9s ease-in-out infinite; }
 
+/* ---------- Wetter-Hinweise: gestaffelter Auftritt ----------
+   Die Hinweiskarte (components/weather/WeatherInsights) ist eine SERVER-Komponente — ihre
+   Prosa steht deshalb im ausgelieferten HTML und nicht hinter der Hydration. Ihre Bewegung
+   muss also aus CSS kommen; framer-motion haette den Tausch verlangt, der die ganze Stelle
+   entwertet.
+
+   Der Versatz je Kachel steht als `--insight-delay` im style-Attribut der Kachel. Der globale
+   prefers-reduced-motion-Block setzt zwar jede `animation-duration` auf 0,001 ms, aber NICHT
+   die Verzoegerung — eine Kachel mit `both` und `opacity: 0` im Startbild bliebe damit so
+   lange unsichtbar, wie ihre Verzoegerung laeuft. Die Regel darunter setzt sie deshalb
+   ausdruecklich auf null. */
+.insight-in {
+  animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--insight-delay, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .insight-in { animation-delay: 0ms !important; }
+}
+
 /* ---------- Weather-news live-ranking diagram animations ----------
    Entrance + ambient motion for the /weather-news distribution diagram and the
    ranking table's magnitude bars. All are collapsed by the global

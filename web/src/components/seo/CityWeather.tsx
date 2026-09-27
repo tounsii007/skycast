@@ -13,7 +13,10 @@ import { hasForecastData } from "@/lib/seo/data-quality";
 import { BestWeatherRanking, GROUP_LABEL, SCOPE_LABELS, hasRanking, type BestPool } from "@/components/seo/BestWeatherRanking";
 import { BestWeatherTabs } from "@/components/seo/BestWeatherTabs";
 import { conditionLabel, inlineCondition, popForCode, weatherInfo } from "@/lib/weather-codes";
+import { AQ_COLORS, aqLevelLabel } from "@/lib/seo/fact-levels";
 import { aqiBand, compass, fmtNum, fmtPercent, fmtZoned, localizeDigits, speedUnit, tempInk, uvBand } from "@/lib/units";
+import { aqiStandardFor, aqiStandardLabel, eaqiLevel } from "@/lib/weather/aqi-standard";
+import { pollenHeadline } from "@/lib/copilot-i18n";
 import { STRINGS } from "@/lib/i18n-strings";
 import { EXTRA } from "@/lib/i18n-extra";
 import { SeoWorldStrip } from "@/components/seo/SeoWorldStrip";
@@ -31,6 +34,7 @@ import { cityLabelWithRegion, sameNameTwins } from "@/lib/seo/place-disambiguati
 import { comparePartnersOf, isrRotationSeed } from "@/lib/seo/compare-pairs";
 import { compareSuggestLabels } from "@/lib/seo/compare-suggest-i18n";
 import { CityHourly } from "@/app/(en)/weather/[...slug]/CityHourly";
+import { NextHoursCurve } from "@/components/dashboard/NextHoursCurve";
 import { CityLiveCards } from "@/components/seo/CityLiveCards";
 import { kuerzeFuerLiveKarten } from "@/lib/weather/live-cards-window";
 import { CityWeatherFallback, type FallbackLabels } from "@/components/seo/CityWeatherFallback";
@@ -455,6 +459,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       // und sie kostet auf einer 64 px schmalen Kachel eine ganze Zeile.
       pop: pop >= 20 ? fmtPercent(pop, bcp) : undefined,
       ariaLabel: `${hLabel}, ${fmtNum(round(grad), bcp)} °C, ${condOf(h.weatherCode)}`,
+      now: istJetzt,
     };
   });
 
@@ -1453,6 +1458,116 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
       <TodayConditions label={appS["lbl.today"]} items={heuteItems} />
 
+      {/* WAS HEUTE AUFFAELLT — hier, nicht am Seitenende.
+
+          Der Block stand zuletzt ganz unten: nach der FAQ, nach dem Klima-Absatz, nach der
+          Quellenangabe. Gemessen am 27.09.2026 an /de/weather/germany/berlin begann er bei
+          4.253 px auf einer 5.154 px hohen Seite — die Seite war zu 83 % gelesen, bevor der
+          erste Hinweis auftauchte.
+
+          Er lag dort, weil er zum Abschnitt "immergruener Kontext" gezaehlt wurde. Das ist er
+          nicht. Klima-Absatz und Quellenangabe sind fuer diesen Ort immer gleich; die
+          Hinweise rechnet der Motor aus der VORHERSAGE DIESES TAGES ("tagsueber durchweg
+          trocken", "gefuehlt vier Grad kaelter") und aendert sich mit ihr. Das ist dieselbe
+          Art Aussage wie die Warnungen darueber, und fuer die gilt auf dieser Seite schon:
+          "Eine Unwetterwarnung, die man erst nach zwei Minuten Scrollen findet, ist keine."
+
+          Der Einwand, der ihn nach unten gebracht hat — "ein Besucher soll nie an Text vorbei
+          scrollen muessen, um zum Wetter zu kommen" — greift an dieser Stelle nicht: Hero,
+          Stundenleiste, Warnungen und die Heute-Karte stehen bereits darueber. Der Leser
+          bekommt die Deutung, nachdem er die Zahlen hat, nicht davor. */}
+      {!variant && <WeatherInsights insights={weatherInsights} lang={lang} />}
+
+      {/* DIE FORM DER NAECHSTEN ZWEI TAGE — hier, nicht hinter der Vier-Tage-Statistik.
+ 
+          Der Abschnitt stand an der Stelle, an der frueher der 24-Stunden-Verlauf lag: hinter
+          den Live-Karten, also hinter "Bedingungen im Freien", "Copilot" und der
+          "Wetterstatistik · 4 Tage". Gemessen begann er damit bei 2.538 px — NACH der
+          groeberen Darstellung. Das Feine nach dem Groben zu zeigen dreht die Leserichtung
+          um: erst zwei Tage stuendlich, dann vier Tage im Tagesmittel.
+ 
+          Jetzt folgt er der Reihenfolge der Fragen: je Stunde eine Zahl (Leiste) -> was heute
+          gilt (Heute) -> was heute auffaellt -> die FORM der naechsten zwei Tage -> danach
+          erst der Ausblick ueber Tage. */}
+      {hours.length >= 6 && (() => {
+        /* EINE TEMPERATURKURVE AUF DIESER SEITE, NICHT ZWEI.
+ 
+           Hier stand ein 24-Stunden-Verlauf (CityHourly, Sparkline), und rund 1.270 px weiter
+           oben stand seit v1.35.51 die 48-Stunden-Kurve der Live-Karten. Dieselbe Groesse,
+           dieselbe Form, zweimal — und die untere war die schwaechere: keine Nachtbaender,
+           keine beschrifteten Extremwerte, keine Bedingung beim Abtasten.
+ 
+           Die Aufteilung ist jetzt nach der FRAGE geschnitten, nicht nach der Reichweite:
+ 
+             "Stündliche Vorhersage" (oben)   je Stunde eine Zahl und ein Zustand — diskret
+             diese Karte                      die FORM der naechsten zwei Tage — durchgehend
+ 
+           Und sie steht SERVERSEITIG. Die Live-Karten sind mount-gated (CityLiveCards gibt
+           bis zur Hydration einen Platzhalter zurueck), die Kurve war dort also weder im
+           ausgelieferten HTML noch ohne JavaScript zu sehen. An dieser Stelle ist sie es.
+ 
+           Die Ueberschrift ist bewusst `pro.temp48.title` und nicht `hourlyAria` ("Stündliche
+           Temperaturvorhersage für Berlin"): letztere traegt zwar den Ortsnamen, stuende aber
+           als zweite "Stündliche …"-Ueberschrift derselben Seite direkt neben der Leiste
+           oben. Ein Gliederungspunkt, den man zweimal lesen muss, um ihn zu unterscheiden,
+           ist keiner. Der Ort steht im h1, in der Brotkrume, im Hero, im Stadtportraet und in
+           fuenf FAQ-Ueberschriften; das `aria-label` des Abschnitts fuehrt ihn weiter. */
+        const kurve = fc.hourly.slice(startIdx, startIdx + 48);
+        const grade = kurve.map((h) => h.temperature);
+        const tief = Math.min(...grade);
+        const hoch = Math.max(...grade);
+        // Der Regensatz bleibt — er ist der einzige TEXT dieser Karte und rechnet ueber die
+        // ersten 24 Stunden, genau wie seine Vorlage es sagt ("in den naechsten 24 Std.").
+        const spitze = Math.max(...hours.map((h) => h.precipitationProbability), 0);
+        const regenSatz = spitze > 0 ? localizeDigits(t.peakRain(round(spitze)), lang) : null;
+        return (
+        <section className="rounded-3xl glass p-5" aria-label={`${appStr("pro.temp48.title")} — ${cityLoc}`}>
+          <h2 className="text-sm font-semibold text-ink">{appStr("pro.temp48.title")}</h2>
+          <div className="mt-2 flex items-center gap-4 text-xs text-ink-dim">
+            <span className="tnum whitespace-nowrap">{appStr("chart.low")} <span className="font-semibold text-ink-soft">{fmtNum(round(tief), bcp)}°</span></span>
+            <span className="tnum whitespace-nowrap">{appStr("chart.high")} <span className={hotCls("font-semibold text-ink-soft", hoch)} style={hotStyle(hoch)}>{fmtNum(round(hoch), bcp)}°</span></span>
+          </div>
+          <NextHoursCurve
+            hours={kurve}
+            timezone={fc.timezone}
+            tag={bcp}
+            code={lang}
+            units="metric"
+            labels={{ low: appStr("chart.low"), high: appStr("chart.high"), now: appS["lbl.now"] }}
+            ariaLabel={`${appStr("pro.temp48.title")}: ${appStr("chart.low")} ${fmtNum(round(tief), bcp)}°, ${appStr("chart.high")} ${fmtNum(round(hoch), bcp)}°`}
+          />
+          {/* Die Reihe zusaetzlich als Tabelle fuer Vorleseprogramme — eine Kurve ist ein Bild,
+              und ein Bild kann man nicht durchblaettern. Sie kam bis v1.35.61 aus der Karte in
+              den Live-Karten; mit dem Umzug hierher muss sie mitkommen, sonst haette der
+              Abschnitt nur noch seine Zusammenfassung im `aria-label`.
+ 
+              WAS SIE KOSTET, ehrlich gemessen: 15,1 KB auf einer 458-KB-Seite, also 3,3 %.
+              (Im DOM sind es 2,9 KB — der Rest ist die RSC-Nutzlast, die denselben Baum ein
+              zweites Mal als JSON traegt. Wer hier nur den DOM misst, unterschaetzt den Preis
+              um das Fuenffache; die erste Fassung dieses Kommentars tat genau das.)
+ 
+              Warum sie den Preis trotzdem wert ist: das gaengige Muster fuer ein Diagramm ist
+              Zusammenfassung PLUS vollstaendige Alternative, und zwar daneben. Die
+              Stundenleiste oben fuehrt zwar 24 Stunden als Liste, der zweite Tag steht aber
+              nirgends sonst — und einen Leser zum Seitenanfang zu schicken, um die Kurve zu
+              verstehen, unter der er gerade steht, ist keine Alternative. */}
+          <table className="sr-only">
+            <caption>{appStr("pro.temp48.title")}</caption>
+            <tbody>
+              {kurve.map((h) => (
+                <tr key={h.time}>
+                  <th scope="row">{fmtZoned(h.time, bcp, { weekday: "short", hour: "2-digit", minute: "2-digit" }, fc.timezone)}</th>
+                  <td>{fmtNum(round(h.temperature), bcp)}°</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {regenSatz && <p className="mt-2 text-[11px] text-ink-dim">{regenSatz}</p>}
+        </section>
+        );
+      })()}
+
+
       {/* Das Niederschlagsmodul (§29). Serverseitig gegated: an einem klaren Tag steht hier
           nichts im HTML, nicht einmal ein verborgener Kasten. */}
       {nass.show && (
@@ -1556,28 +1671,44 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       {/* Forecast-accuracy feedback — a light user engagement signal per place. */}
       <div className="mt-4"><ForecastFeedback slug={citySlug(city)} cc={city.countryCode} city={cityLoc} /></div>
 
-      {hours.length >= 6 && (
-        <section className="rounded-3xl glass p-5" aria-labelledby="hourly-24h">
-          <h2 id="hourly-24h" className="text-sm font-semibold text-ink">{t.next24h(cityLoc)}</h2>
-          <div className="mt-3">
-            <CityHourly
-            times={hours.map((h) => h.time)}
-            temps={hours.map((h) => h.temperature)}
-            timezone={fc.timezone}
-            ariaLabel={t.hourlyAria(cityLoc)}
-            peakRain={(() => {
-              const mp = Math.max(...hours.map((h) => h.precipitationProbability), 0);
-              return mp > 0 ? localizeDigits(t.peakRain(round(mp)), lang) : null;
-            })()}
-          />
-          </div>
-        </section>
-      )}
-
-      {air && aqi && (
-        <section className="rounded-3xl glass p-5" aria-label={t.airPollen}>
+      {air && aqi && (() => {
+        /* DER ORT ENTSCHEIDET, WELCHE SKALA HIER STEHT — nicht, welcher Wert vorliegt.
+           Diese Karte zeigte fuer Berlin "US-AQI 56", waehrend die Kachel der Uebersicht
+           fuer denselben Ort "EU AQI" nennt (die Regel kam mit v1.35.33 in
+           lib/weather/aqi-standard, erreichte aber nur die Uebersicht). Ein deutscher Leser
+           sah auf zwei Seiten desselben Hauses zwei verschiedene Zahlen fuer dieselbe Luft.
+           Der Rueckfall bleibt ehrlich: ohne europaeischen Wert steht wieder der US-Index,
+           mit SEINEM Etikett — lieber die andere Skala richtig benannt als die richtige
+           geraten. */
+        const standard = aqiStandardFor(city.countryCode);
+        const zeigeEu = standard === "eaqi" && air.euAqi != null;
+        const wert = zeigeEu ? (air.euAqi as number) : air.aqi;
+        const band = zeigeEu
+          ? { color: AQ_COLORS[eaqiLevel(air.euAqi as number)], label: aqLevelLabel(lang, eaqiLevel(air.euAqi as number)) }
+          : aqi;
+        /* POLLEN — die zweite Haelfte der Ueberschrift, die es bisher nicht gab.
+           Die Karte hiess "Luftqualitaet & Pollen" und zeigte AQI, PM2.5, PM10, Ozon. Der
+           Pollenwert liegt in derselben Antwort (`air.pollen`, sechs Arten) und wurde
+           weggeworfen. `pollenHeadline` waehlt die staerkste Art und benennt sie mit ihrem
+           Band in 34 Sprachen — dieselben Tabellen und dieselben Schwellen wie die
+           Allergie-Zeile des Copiloten, also kein neuer Schluessel und keine zweite Wahrheit.
+           Ausserhalb Europas fuehrt die Quelle keine Pollen; dann faellt die Kachel weg — UND
+           MIT IHR DAS WORT IN DER UEBERSCHRIFT. Eine Ueberschrift, die etwas verspricht, das
+           unter ihr nicht steht, ist der Fehler, den diese Aenderung behebt; ihn auf der
+           halben Welt stehen zu lassen waere nur die halbe Korrektur. */
+        /* NUR UEBER NULL. `pollenHeadline` liefert die STAERKSTE Art — stehen alle sechs auf
+           null, ist das trotzdem eine davon, und die Karte sagte am 27.09.2026 fuer Berlin
+           "Ambrosia · Niedrig 0". Das ist zweimal falsch: eine Null ist keine Aussage, und
+           die Art ist bei lauter Nullen willkuerlich herausgegriffen — sie liest sich, als
+           waere ausgerechnet Ambrosia das Thema. Ende September in Berlin fliegt schlicht
+           nichts, und dann gehoert hier nichts hin. */
+        const stark = pollenHeadline(lang, air.pollen);
+        const pollen = stark && stark.value > 0 ? stark : null;
+        const ueberschrift = pollen ? t.airPollen : appS["m.airQuality"];
+        return (
+        <section className="rounded-3xl glass p-5" aria-label={ueberschrift}>
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-sm font-semibold text-ink">{t.airPollen}</h2>
+            <h2 className="text-sm font-semibold text-ink">{ueberschrift}</h2>
             {/* Link to the full air-quality page only where it is indexable; below the 50k
                 gate that page is noindex, so the live AQI tile stays (UX) but we don't invite
                 a crawl into the noindex secondary vertical. */}
@@ -1585,15 +1716,36 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               <Link href={aqiHref} className="-my-1 inline-flex min-h-6 items-center text-xs text-ink-dim transition hover:text-ink">{t.details}</Link>
             )}
           </div>
-          <div className="mt-3 flex flex-wrap items-center gap-3">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg font-bold tnum" style={{ background: `${tint(aqi.color, 12)}`, color: aqi.color }}>{round(air.aqi)}</span>
-            <div>
-              <div className="text-sm font-medium text-ink">{t.usAqi} · {aqi.label}</div>
-              <div className="text-xs text-ink-dim">PM2.5 {round(air.pm25)} · PM10 {round(air.pm10)} · O₃ {round(air.ozone)} µg/m³</div>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg font-bold tnum" style={{ background: `${tint(band.color, 12)}`, color: band.color }}>{localizeDigits(String(round(wert)), lang)}</span>
+              <div className="min-w-0">
+                <div className="text-sm font-medium text-ink">{aqiStandardLabel(zeigeEu ? "eaqi" : "us")} · {band.label}</div>
+                <div className="text-xs text-ink-dim">PM2.5 {round(air.pm25)} · PM10 {round(air.pm10)} · O₃ {round(air.ozone)} µg/m³</div>
+              </div>
             </div>
+            {pollen && (
+              <div className="flex flex-wrap items-center gap-3">
+                <span
+                  className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg font-bold tnum"
+                  style={{ background: `${tint(AQ_COLORS[pollen.severity], 12)}`, color: AQ_COLORS[pollen.severity] }}
+                >
+                  {localizeDigits(String(pollen.value), lang)}
+                </span>
+                <div className="min-w-0">
+                  <div className="text-sm font-medium text-ink">{pollen.name} · {pollen.level}</div>
+                  {/* Die Zeile benennt, WAS die Zahl ist — die Kachel links tut dasselbe mit ihren
+                      Schadstoffen. "nav.pollenShort" liegt in allen 34 Sprachen; eine
+                      Einheitenangabe ("grains/m³") gibt es dort nicht, und eine unuebersetzte
+                      waere auf 33 Seiten ein englischer Rest. */}
+                  <div className="text-xs text-ink-dim">{appS["nav.pollenShort"]}</div>
+                </div>
+              </div>
+            )}
           </div>
         </section>
-      )}
+        );
+      })()}
 
       {/* Ad — after the hourly + air/pollen blocks, before the 16-day forecast. */}
       <AdBanner />
@@ -1743,7 +1895,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     <FaqList faqs={faqs} lang={lang} />
 
       {/* ── Evergreen context, moved BELOW the live weather + FAQ ──────────────────────────
-          Climate intro · data provenance · notable insights. Kept for SEO / answer-engines
+          Climate intro · data provenance. Kept for SEO / answer-engines
           (distinguishing prose) but placed last so a visitor never scrolls past text to reach
           the weather. All blocks are localized and responsive.
 
@@ -1765,7 +1917,6 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <p className="max-w-[75ch] text-xs leading-relaxed text-ink-soft">{provenance}</p>
       )}
 
-      {!variant && <WeatherInsights insights={weatherInsights} lang={lang} />}
       {/* Final banner before the footer (tablet/desktop) + a SECOND mobile ad
           (this is a long page, so it carries 2 ads on small/medium: the in-article
           unit above + this mobile banner). */}

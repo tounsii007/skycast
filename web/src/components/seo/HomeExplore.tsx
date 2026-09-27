@@ -38,7 +38,11 @@ export async function HomeExplore({ lang }: { lang?: string } = {}) {
         <h2 id="explore-heading" className="text-lg font-semibold text-ink">
           {tstr(l, "home.exploreTitle")}
         </h2>
-        <p className="text-sm leading-relaxed text-muted">{ps(l, "home.intro")}</p>
+        {/* `max-w-[75ch]`: ungedeckelt lief dieser Absatz ueber die ganze Kartenbreite —
+            gemessen am 27.09.2026 auf /de bei 1.440 px Fensterbreite 144 Zeichen je Zeile.
+            Derselbe Deckel wie bei den Absaetzen der Ortsseite und derselbe Grund: jenseits
+            von rund 75 Zeichen verliert das Auge beim Ruecksprung die naechste Zeile. */}
+        <p className="max-w-[75ch] text-sm leading-relaxed text-muted">{ps(l, "home.intro")}</p>
       </div>
 
       {/* Popular cities — deep links into the /weather tree (kuratiert, siehe HOME_EXPLORE_CITIES).

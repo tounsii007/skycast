@@ -12,7 +12,7 @@ import { m as motion, useReducedMotion } from "framer-motion";
 import { StaleForecastProvider } from "@/lib/forecast-context";
 import { CityLocationProvider } from "@/lib/location-context";
 import { SunriseSunsetCard } from "@/components/dashboard/Metrics";
-import { NextHoursTempCard, NextHoursPrecipCard } from "@/components/dashboard/NextHours";
+import { NextHoursPrecipCard } from "@/components/dashboard/NextHours";
 import { NowcastCard } from "@/components/dashboard/NowcastCard";
 import { StatsChart } from "@/components/dashboard/StatsChart";
 import { AlertsCard } from "@/components/dashboard/AlertsCard";
@@ -45,9 +45,13 @@ export function CityLiveCards({ forecast, place, label }: { forecast: Forecast; 
     show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.4, ease: [0.2, 0.8, 0.2, 1] as const } },
   };
 
-  // Was hier bleibt, hat die Seite NICHT schon woanders: der Minuten-Nowcast, die 48 Stunden
-  // Temperatur, das Regenfenster, der Sonnenbogen (ab `lg`), die amtlichen Warnungen, die
+  // Was hier bleibt, hat die Seite NICHT schon woanders: der Minuten-Nowcast, das
+  // Regenfenster, der Sonnenbogen (ab `lg`), die amtlichen Warnungen, die
   // Copilot-Empfehlungen und die Statistik.
+  //
+  // Die 48-Stunden-Temperatur stand bis v1.35.61 in dieser Liste. Sie steht jetzt
+  // serverseitig in CityWeather — hier waere sie die zweite Temperaturkurve derselben Seite,
+  // und dazu die unsichtbare: dieser Baum rendert bis zur Hydration einen Platzhalter.
   return (
     <CityLocationProvider place={place}>
       <StaleForecastProvider stale={{ forecast, ts: 0 }} retry={() => {}}>
@@ -73,11 +77,21 @@ export function CityLiveCards({ forecast, place, label }: { forecast: Forecast; 
           <motion.div variants={item}>
             <NowcastCard />
           </motion.div>
-          {/* 48h temperature heatstrip + 24h precip bars. */}
-          {/* [&>*:only-child]:col-span-2 — the precip card renders nothing on a dry day, and the
-              temperature card then sat in the left half of an otherwise empty row (11.09.2026). */}
-          <motion.div variants={item} className="grid items-start gap-4 lg:grid-cols-2 lg:[&>*:only-child]:col-span-2">
-            <NextHoursTempCard />
+          {/* NUR NOCH DAS REGENFENSTER — die 48-Stunden-Kurve ist hier weg.
+ 
+              Sie stand hier, solange sie drei Kaesten war (Vormittag/Nachmittag/Abend) und
+              sich damit von dem 24-Stunden-Verlauf weiter unten auf der Seite unterschied.
+              Seit v1.35.51 ist sie eine Kurve — und seitdem zeichnete die Seite dieselbe
+              Groesse zweimal in derselben Form, rund 1.270 px auseinander.
+ 
+              Geblieben ist die SERVERSEITIGE (CityWeather, "Temperatur der naechsten 48
+              Stunden"). Das ist die richtige Richtung: dieser Baum ist mount-gated, die Kurve
+              war hier also weder im ausgelieferten HTML noch ohne JavaScript zu sehen.
+ 
+              `empty:hidden`: das Regenfenster gibt es erst ab 75 % Spitzenwahrscheinlichkeit.
+              An jedem anderen Tag rendert diese Zeile nichts — und ohne die Regel bliebe der
+              Abstand von `space-y-4` als Luecke stehen. */}
+          <motion.div variants={item} className="grid items-start gap-4 empty:hidden">
             <NextHoursPrecipCard />
           </motion.div>
           {/* Sonnenbogen + amtliche Warnungen.
