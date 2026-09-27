@@ -969,6 +969,29 @@ async function hreflangCluster(path: string, siteUrl: string): Promise<Record<st
   // English (+ x-default) always, plus each language whose native surfspot.* copy has landed — so
   // the sitemap cluster matches each page's on-page hreflang exactly and grows as translations ship.
   if (path === "/surf-spots" || path.startsWith("/surf-spots/")) return localizedHreflang(path, siteUrl, hasSurfSpotLocale);
+  // ── Die Zeitfenster-Varianten (/weather/<land>/<ort>/{tomorrow,weekend,14-days,hourly}) ──────
+  //
+  // Sie fielen bis zum 27.09.2026 durch bis auf die Zeile darunter, und `localizable` enthaelt nur
+  // die NACKTEN Stadtpfade — also gab es fuer jede Variante `null`. Gemessen an der Live-Sitemap:
+  // variants-0 3.992 URLs / 0 Alternate, variants-1 704 / 0, waehrend climate-0 bei 100 % steht.
+  //
+  // Die Seite sagt das Gegenteil: app/(en)/weather/[...slug]/page.tsx setzt fuer eine indexierbare
+  // Variante `languages: pathHreflang(`${basePath}/${variant}`, SITE_URL)` — den VOLLEN Cluster,
+  // mit dem Kommentar „all SEO languages carry variant copy, so no alternate 404s". Live
+  // nachgemessen am 27.09.: /weather/france/paris/14-days UND /ja/weather/france/paris/14-days
+  // liefern beide 35 <link rel=alternate>, beide self-canonical, beide `index`.
+  //
+  // Damit widersprach die Sitemap dem, was dieselbe Datei drei Zeilen weiter oben als ihren Zweck
+  // angibt („Mirrors EXACTLY the <link rel=alternate hreflang> each page emits"). Betroffen waren
+  // ~160.000 lokalisierte URLs — und zwar genau die Seitenart, die Bings Nachfrage bedient:
+  // 長期天気予報 (Langzeitvorhersage, 1.300 Impressionen, CTR 3,7 %) und 東京 天気 2週間.
+  //
+  // Kein eigener Floor noetig: die Sitemap fuehrt Varianten erst ab VARIANT_SITEMAP_MIN_POP
+  // (500.000), also oberhalb jedes lokalisierten Floors, und `sitemapHreflang` laesst den Cluster
+  // darunter ohnehin auf en + x-default zusammenfallen. FORECAST_VARIANTS statt einer Literalliste,
+  // damit eine fuenfte Variante nicht wieder still durchfaellt.
+  if (FORECAST_VARIANTS.some((v) => path.endsWith(`/${v}`)) && /^\/weather\/[^/]+\/[^/]+\/[^/]+$/.test(path))
+    return pathHreflang(path, siteUrl);
   return (await localizableSet()).has(path) ? pathHreflang(path, siteUrl) : null;
 }
 

@@ -72,6 +72,7 @@ import {
   sitemapHreflang, categoryChunkCount, nonCityCategories, nonCityPaths, nonCityChunkCount, __resetCategoryMemo,
   CHUNK, STATIC,
 } from "./sitemap-source";
+import { pathHreflang } from "./i18n-seo";
 import { hasBeachLocale } from "./beach-i18n";
 import { hasSkiLocale } from "./ski-i18n";
 import { hasBestTimeLocale } from "./best-time-i18n";
@@ -108,6 +109,61 @@ describe("sitemapHreflang — routes each path to the RIGHT locale gate", () => 
     const detailLangs = Object.keys((await sitemapHreflang("/beach-weather/malibu", URL))!).sort();
     expect(rootLangs).toContain("x-default");
     expect(detailLangs).toContain("x-default");
+  });
+
+  // ── Regression 27.09.2026: die Zeitfenster-Varianten trugen GAR KEINEN Cluster ───────────────
+  //
+  // Gemessen an der Live-Sitemap: variants-0 3.992 URLs / 0 Alternate, variants-1 704 / 0 — gegen
+  // climate-0 mit 100 %. Ursache: keine Regel traf, und `localizable` kennt nur die NACKTEN
+  // Stadtpfade, also gab es `null`.
+  //
+  // Die Seite sagt das Gegenteil (app/(en)/weather/[...slug]/page.tsx): fuer eine indexierbare
+  // Variante `languages: pathHreflang(`${basePath}/${variant}`, SITE_URL)`, also der VOLLE Cluster.
+  // Live gegengemessen: /weather/france/paris/14-days = 35 <link rel=alternate>.
+  //
+  // Der Test prueft die Gleichheit mit der NACKTEN Stadtseite, nicht eine Zahl: eine neue
+  // SEO-Sprache soll hier nichts rot machen, ein wieder verlorener Cluster schon.
+  describe("Zeitfenster-Varianten tragen denselben Cluster wie ihre Stadtseite", () => {
+    const CITY = "/weather/france/paris";
+
+    it.each(["tomorrow", "weekend", "14-days", "hourly"])("/%s", async (variant) => {
+      const path = `${CITY}/${variant}`;
+      const h = (await sitemapHreflang(path, URL))!;
+      expect(h, `${variant} fiel wieder auf null durch`).not.toBeNull();
+      // Der Anker ist pathHreflang — das ist WOERTLICH der Ausdruck, den die Route fuer eine
+      // indexierbare Variante in `alternates.languages` schreibt. Damit prueft der Test die
+      // Gleichheit von Seite und Sitemap und nicht eine Sprachzahl, die bei der naechsten
+      // SEO-Sprache faellig waere.
+      expect(h).toEqual(pathHreflang(path, URL));
+      expect(h["x-default"]).toBe(`${URL}${path}`);
+      expect(h["en"]).toBe(`${URL}${path}`);
+      // Jeder Alternate zeigt auf die VARIANTE, nicht auf die nackte Stadt.
+      for (const [lang, url] of Object.entries(h)) {
+        if (lang === "x-default" || lang === "en") continue;
+        expect(url).toBe(`${URL}/${lang}${path}`);
+      }
+    });
+
+    it("greift nicht auf Pfade, die nur so aussehen", async () => {
+      // Ein Ort, der „hourly" heisst, ist eine STADT (drei Segmente), keine Variante. Der
+      // Varianten-Zweig verlangt VIER, also darf er hier nicht anschlagen — sonst bekaeme eine
+      // Stadt ohne lokalisierte Zwillinge einen vollen Cluster angedichtet.
+      const cityNamedLikeAVariant = await sitemapHreflang("/weather/united-states/hourly", URL);
+      expect(cityNamedLikeAVariant).toBeNull();
+
+      // Vier Segmente, aber das letzte ist keine Variante (Form eines gleichnamigen Zweitorts) →
+      // ebenfalls nicht. Bewusst ein Pfad, den der Mock NICHT als shadowed city fuehrt: sonst
+      // bekaeme er seinen Cluster legitim ueber localizableSet und der Test bewiese nichts ueber
+      // den Varianten-Zweig.
+      expect(await sitemapHreflang("/weather/germany/hesse/kein-zwilling-im-mock", URL)).toBeNull();
+
+      // BEKANNTE GRENZE, hier festgehalten statt wegkonstruiert: ein ZWEITORT, der exakt
+      // "tomorrow"/"weekend"/"14-days"/"hourly" hiesse, naehme den Zweig faelschlich. Das bleibt
+      // folgenlos, weil "shadowed-cities" in SUPPRESSED_CATEGORIES steht und solche Pfade damit
+      // ohnehin in keiner Sitemap landen. Faellt diese Unterdrueckung je weg, gehoert hier eine
+      // echte Zugehoerigkeitspruefung hin — dann schlaegt diese Zusicherung an.
+      expect(SUPPRESSED_CATEGORIES.has("shadowed-cities")).toBe(true);
+    });
   });
 
   // Regression: the homepage and the fully-localized static hubs used to fall through to `null`,
