@@ -11,6 +11,7 @@
 // world-cities dataset never enters the client bundle; each chip carries its LIVE
 // temperature via one batched /api/briefs round-trip (useDestinationBriefs).
 import { useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import { CityChip } from "@/components/dashboard/CityChip";
 import { countryName } from "@/lib/seo/place-format";
 import { useLocation } from "@/lib/location-context";
@@ -51,7 +52,25 @@ function geoFrom(dest: Destination, timezone: string): GeoPlace {
   };
 }
 
-export function NearbyCities() {
+/**
+ * `asLane`: die Karte NICHT selbst setzen, nur die Spur (Beschriftung + Reihe).
+ *
+ * Diese Reihe ist eine von dreien, die auf der Uebersicht untereinander stehen — Umgebung,
+ * Staedte in der Naehe, Weltweit. Als drei eigene Karten kosteten sie auf dem Telefon
+ * 414 px fuer neun Chips (gemessen 27.09.2026 bei 390 px Breite: 3 x 138 px, je drei Chips
+ * pro Reihe): drei Kartenrahmen, drei Innenabstaende, drei Abstaende dazwischen — fuer eine
+ * einzige Aufgabe, naemlich "andere Orte".
+ *
+ * Zusammengefasst in EINER Karte mit drei Spuren bleibt jede Reihe mit ihrer eigenen
+ * Ueberschrift stehen (h2 wie bisher, also dieselbe Gliederung fuer Vorleseprogramme und
+ * Suchmaschinen), und alle Links bleiben im HTML — hinter Reitern waeren zwei Drittel davon
+ * verschwunden, und die Links sind der Grund, warum diese Reihen ueberhaupt da sind.
+ */
+function Spur({ children }: { children: ReactNode }) {
+  return <div>{children}</div>;
+}
+
+export function NearbyCities({ asLane = false }: { asLane?: boolean } = {}) {
   const { place, setPlace, units } = useLocation();
   const { t, code, tag } = useLocale();
   const key = `${place.latitude.toFixed(3)},${place.longitude.toFixed(3)}`;
@@ -124,8 +143,9 @@ export function NearbyCities() {
   if (pool.length === 0) return null;
   if (briefsReady && shown.length === 0) return null; // no nearby place has a temperature yet → nothing to add
 
+  const Huelle = asLane ? Spur : GlassCard;
   return (
-    <GlassCard>
+    <Huelle>
       <CardLabel as="h2">{t("sec.nearbyCities")}</CardLabel>
       <div ref={zeile} className="mt-3 flex flex-wrap gap-2 suggest-row">
         {shown.slice(0, limit).map(({ d, brief }) => {
@@ -160,6 +180,6 @@ export function NearbyCities() {
           );
         })}
       </div>
-    </GlassCard>
+    </Huelle>
   );
 }

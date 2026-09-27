@@ -18,6 +18,7 @@
 // ≥ 30k (lib/nearby-pool). Sub-30k villages/suburbs only appear once the Postgres
 // place store is reachable; here the "surroundings" are the nearest real towns.
 import { useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import { CityChip } from "@/components/dashboard/CityChip";
 import { countryName } from "@/lib/seo/place-format";
 import { useLocation } from "@/lib/location-context";
@@ -104,7 +105,25 @@ function geoFrom(dest: Destination, timezone: string): GeoPlace {
   };
 }
 
-export function CitySurroundings() {
+/**
+ * `asLane`: die Karte NICHT selbst setzen, nur die Spur (Beschriftung + Reihe).
+ *
+ * Diese Reihe ist eine von dreien, die auf der Uebersicht untereinander stehen — Umgebung,
+ * Staedte in der Naehe, Weltweit. Als drei eigene Karten kosteten sie auf dem Telefon
+ * 414 px fuer neun Chips (gemessen 27.09.2026 bei 390 px Breite: 3 x 138 px, je drei Chips
+ * pro Reihe): drei Kartenrahmen, drei Innenabstaende, drei Abstaende dazwischen — fuer eine
+ * einzige Aufgabe, naemlich "andere Orte".
+ *
+ * Zusammengefasst in EINER Karte mit drei Spuren bleibt jede Reihe mit ihrer eigenen
+ * Ueberschrift stehen (h2 wie bisher, also dieselbe Gliederung fuer Vorleseprogramme und
+ * Suchmaschinen), und alle Links bleiben im HTML — hinter Reitern waeren zwei Drittel davon
+ * verschwunden, und die Links sind der Grund, warum diese Reihen ueberhaupt da sind.
+ */
+function Spur({ children }: { children: ReactNode }) {
+  return <div>{children}</div>;
+}
+
+export function CitySurroundings({ asLane = false }: { asLane?: boolean } = {}) {
   const { place, setPlace, units } = useLocation();
   const { t, code, tag } = useLocale();
   const key = `${place.latitude.toFixed(3)},${place.longitude.toFixed(3)}`;
@@ -151,8 +170,9 @@ export function CitySurroundings() {
 
   if (pool.length === 0) return null;
 
+  const Huelle = asLane ? Spur : GlassCard;
   return (
-    <GlassCard>
+    <Huelle>
       <CardLabel as="h2">{t("sec.surroundings")}</CardLabel>
       <div ref={zeile} className="mt-3 flex flex-wrap gap-2 suggest-row">
         {pool.slice(0, limit).map((d) => {
@@ -192,6 +212,6 @@ export function CitySurroundings() {
           );
         })}
       </div>
-    </GlassCard>
+    </Huelle>
   );
 }

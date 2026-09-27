@@ -13,6 +13,7 @@
 // because it swaps equal-height pills for others within the SAME single row (not empty→SHOW)
 // there is no card pop-in / layout jump.
 import { useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { cityWeatherHref } from "@/lib/seo-url";
@@ -99,7 +100,25 @@ function spread<T>(arr: readonly T[], n: number): T[] {
   return out;
 }
 
-export function WorldMetros() {
+/**
+ * `asLane`: die Karte NICHT selbst setzen, nur die Spur (Beschriftung + Reihe).
+ *
+ * Diese Reihe ist eine von dreien, die auf der Uebersicht untereinander stehen — Umgebung,
+ * Staedte in der Naehe, Weltweit. Als drei eigene Karten kosteten sie auf dem Telefon
+ * 414 px fuer neun Chips (gemessen 27.09.2026 bei 390 px Breite: 3 x 138 px, je drei Chips
+ * pro Reihe): drei Kartenrahmen, drei Innenabstaende, drei Abstaende dazwischen — fuer eine
+ * einzige Aufgabe, naemlich "andere Orte".
+ *
+ * Zusammengefasst in EINER Karte mit drei Spuren bleibt jede Reihe mit ihrer eigenen
+ * Ueberschrift stehen (h2 wie bisher, also dieselbe Gliederung fuer Vorleseprogramme und
+ * Suchmaschinen), und alle Links bleiben im HTML — hinter Reitern waeren zwei Drittel davon
+ * verschwunden, und die Links sind der Grund, warum diese Reihen ueberhaupt da sind.
+ */
+function Spur({ children }: { children: ReactNode }) {
+  return <div>{children}</div>;
+}
+
+export function WorldMetros({ asLane = false }: { asLane?: boolean } = {}) {
   const { place, setPlace, units } = useLocation();
   const { t, code, tag } = useLocale();
 
@@ -138,8 +157,9 @@ export function WorldMetros() {
   // und jeden Chip breiter machen.
   const { ref: zeile, limit } = useSingleRow<HTMLDivElement>(MAX, SHOW, `${picks.length}:${briefByKey.size}`);
 
+  const Huelle = asLane ? Spur : GlassCard;
   return (
-    <GlassCard>
+    <Huelle>
       {/* Ohne Globus: keine andere Kartenueberschrift traegt ein Symbol. */}
       <CardLabel as="h2">{t("travel.worldwide")}</CardLabel>
       <div ref={zeile} className="mt-3 flex flex-wrap gap-2 suggest-row">
@@ -176,6 +196,6 @@ export function WorldMetros() {
           );
         })}
       </div>
-    </GlassCard>
+    </Huelle>
   );
 }

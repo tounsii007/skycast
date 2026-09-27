@@ -179,16 +179,33 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
     {/* The three suggestion lists share a registry so no city is offered twice: surroundings
         and nearby register what they show; the worldwide strip drops any coinciding metro. */}
     <ShownCitiesProvider>
-      {/* Surroundings FIRST — the selected city's immediate area (closest villages /
-          suburbs / districts, 0–25 km) with live temps, nearest-first and unfiltered. */}
-      <CitySurroundings />
-      {/* Cities nearby — the complementary outer ring (25–70 km); click switches the
-          live city. Lazy (dynamic world-cities import). */}
-      <NearbyCities />
-      {/* …plus a rotating set of famous world metropolises (different dozen each page
-          load) so the overview always offers somewhere new to explore, not just nearby —
-          excluding any already shown above. */}
-      <WorldMetrosLazy />
+      {/* EINE KARTE, DREI SPUREN.
+
+          Die drei Reihen standen als drei eigene Karten untereinander und sahen dabei
+          gleich aus: Ueberschrift, eine Zeile Chips, fertig. Auf dem Telefon kosteten sie
+          zusammen 414 px fuer neun Chips (gemessen 27.09.2026 bei 390 px: 3 x 138 px, je
+          drei Chips) — drei Kartenrahmen fuer eine einzige Aufgabe, naemlich "andere Orte".
+
+          Jede Spur behaelt ihre eigene h2 und damit dieselbe Gliederung wie zuvor, und alle
+          Links bleiben im HTML: hinter Reitern waeren zwei Drittel davon verschwunden, und
+          die Links sind der Grund, warum diese Reihen ueberhaupt da sind.
+
+          `empty:hidden` ist kein Schmuck: alle drei Bauteile geben `null` zurueck, wenn sie
+          nichts zu zeigen haben (kein Ort gewaehlt, keine Nachbarn gefunden). Ohne die Regel
+          bliebe dann eine leere Glaskarte stehen. `divide-y` zeichnet die Trennlinien rein
+          ueber CSS, also ohne zusaetzliche Knoten, die `:empty` wieder brechen wuerden. */}
+      <div className="grid rounded-3xl glass p-5 divide-y divide-border empty:hidden [&>*]:py-4 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
+        {/* Surroundings FIRST — the selected city's immediate area (closest villages /
+            suburbs / districts, 0–25 km) with live temps, nearest-first and unfiltered. */}
+        <CitySurroundings asLane />
+        {/* Cities nearby — the complementary outer ring (25–70 km); click switches the
+            live city. Lazy (dynamic world-cities import). */}
+        <NearbyCities asLane />
+        {/* …plus a rotating set of famous world metropolises (different dozen each page
+            load) so the overview always offers somewhere new to explore, not just nearby —
+            excluding any already shown above. */}
+        <WorldMetrosLazy asLane />
+      </div>
     </ShownCitiesProvider>
     {/* Final ad before the footer: a wide banner on tablet/desktop, an inline
         mobile banner on phones (never sticky — the bottom nav stays clear). */}
