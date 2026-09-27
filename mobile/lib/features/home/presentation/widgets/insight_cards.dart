@@ -5,6 +5,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/glass_card.dart';
 import '../../../../core/design/glyph.dart';
 import '../../../../core/design/icon_tile.dart';
+import '../../../../core/design/pill.dart';
 import '../../../../shell/nav_provider.dart';
 import '../../../ai/domain/copilot_engine.dart';
 import '../../../severe/domain/alerts.dart';
@@ -97,12 +98,7 @@ class AlertsPreview extends ConsumerWidget {
             GlyphTile(top.icon, size: IconTileSize.md, tint: color),
             const SizedBox(width: 10),
             Expanded(child: Text(context.l10n.t(top.titleKey), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: color))),
-            if (alerts.length > 1)
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(color: color.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(20)),
-                child: Text('+${alerts.length - 1}', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: color)),
-              ),
+            if (alerts.length > 1) Pill('+${alerts.length - 1}', tint: color),
           ]),
           const SizedBox(height: 8),
           Text(topDetail, style: TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft)),

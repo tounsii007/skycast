@@ -16,6 +16,7 @@ import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../../core/widgets/weather_glyph.dart';
 import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/pill.dart';
 import '../../../shell/nav_provider.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
@@ -462,22 +463,10 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
               if (showWarn && warnSev > 0)
                 Tooltip(
                   message: '${warnSev >= 2 ? context.l10n.t('sev.warning') : context.l10n.t('sev.watch')} · $warnCause',
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                    decoration: BoxDecoration(color: warnColor.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(20)),
-                    child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      Icon(Icons.warning_amber_rounded, size: 11, color: warnColor),
-                      const SizedBox(width: 3),
-                      Text(warnCause, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: warnColor)),
-                    ]),
-                  ),
+                  child: Pill(warnCause, tint: warnColor, icon: Icons.warning_amber_rounded),
                 )
               else if (i == 0)
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                  decoration: BoxDecoration(color: AppColors.success.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(20)),
-                  child: Text(context.l10n.t('exp.topPick'), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.success)),
-                ),
+                Pill(context.l10n.t('exp.topPick'), tint: AppColors.success),
             ],
           ),
           const SizedBox(height: 14),

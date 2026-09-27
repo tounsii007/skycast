@@ -23,6 +23,7 @@ Guarded by `test/ui_consistency_guard_test.dart` (a source ratchet) and covered 
 | `MetricTile` / `MetricGrid` | `metric_tile.dart` | one measured value; two to a row, a lone last tile takes the full width |
 | `ExploreMore` | `explore_more.dart` | the card that closes a view: where to go from here |
 | `AppView` / `relatedTo` | `../../shell/view_links.dart` | the one table of a view's glyph, name, colour, route and neighbours |
+| `Pill` | `pill.dart` | a short tinted badge: a band, a severity, a count, a source |
 | `Notice` | `notice.dart` | a caveat or aside, in four tones |
 | `FreshnessNote` | `notice.dart` | the "where these numbers come from" line, last on the page |
 | `SkeletonBlocks` | `../widgets/skeleton.dart` | the waiting state **inside** a `ViewScaffold` (no nested scroll view) |

@@ -178,6 +178,27 @@ void main() {
     expect(offenders, isEmpty, reason: offenders.join('\n'));
   });
 
+  test('no view rolls its own status pill', () {
+    // The shape had been written out eight times: a short Container, a washed fill,
+    // a fully rounded corner and a tinted label. Six padding combinations, three
+    // alphas, two radii, four font sizes — and not one of those was a decision.
+    final offenders = <String>[];
+    final round = RegExp(r'BorderRadius\.circular\((?:20|24|99|999)(?:\.0)?\)');
+    for (final f in _painting()) {
+      if (f.name == 'pill.dart') continue;
+      final lines = _codeLines(f.code);
+      for (var i = 0; i < lines.length; i++) {
+        if (!round.hasMatch(lines[i])) continue;
+        if (!lines[i].contains('withValues(alpha:')) continue;
+        final around = lines.sublist((i - 2).clamp(0, i), (i + 6).clamp(0, lines.length)).join(' ');
+        if (around.contains('EdgeInsets.symmetric(horizontal:') && around.contains('Text(')) {
+          offenders.add('${f.path}:${i + 1}  ${lines[i].trim()}');
+        }
+      }
+    }
+    expect(offenders, isEmpty, reason: 'Use Pill:\n${offenders.join('\n')}');
+  });
+
   test('no tile measures the whole screen to guess its own width', () {
     // Two of them did: `(MediaQuery.of(context).size.width - 32 - 20) / 3`. The gutter
     // was hard-coded into the arithmetic, so the tile broke the moment the page it sat

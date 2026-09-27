@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:weathervio_mobile/core/design/icon_tile.dart';
 import 'package:weathervio_mobile/core/design/metric_tile.dart';
 import 'package:weathervio_mobile/core/design/notice.dart';
+import 'package:weathervio_mobile/core/design/pill.dart';
 import 'package:weathervio_mobile/core/design/section_heading.dart';
 import 'package:weathervio_mobile/core/design/tokens.dart';
 import 'package:weathervio_mobile/core/design/view_scaffold.dart';
@@ -118,6 +119,38 @@ void main() {
       await t.pumpWidget(_host(const SectionHeading('Records', sub: 'Since 1940')));
       expect(t.getRect(find.text('Since 1940')).top,
           greaterThan(t.getRect(find.text('Records')).top));
+    });
+  });
+
+  group('Pill', () {
+    testWidgets('the tint carries the meaning — fill and label share it', (t) async {
+      await t.pumpWidget(_host(Align(child: Pill('Warning', tint: AppColors.danger))));
+      expect(t.widget<Text>(find.text('Warning')).style?.color, AppColors.danger);
+      final box = t.widget<Container>(find.byType(Container).first).decoration as BoxDecoration;
+      expect(box.color, AppColors.danger.withValues(alpha: 0.16));
+      expect(box.border, isNull, reason: 'a tinted pill needs no frame as well');
+    });
+
+    testWidgets('neutral sits on the surface, with a hairline instead', (t) async {
+      await t.pumpWidget(_host(const Align(child: Pill('Birch 12', neutral: true))));
+      final box = t.widget<Container>(find.byType(Container).first).decoration as BoxDecoration;
+      expect(box.border, isNotNull);
+      expect(t.widget<Text>(find.text('Birch 12')).style?.color, AppColors.inkSoft);
+    });
+
+    testWidgets('a dot or a glyph can lead, but never both by accident', (t) async {
+      await t.pumpWidget(_host(Align(child: Pill('Warmer', tint: AppColors.hot, dot: true))));
+      expect(find.byType(Icon), findsNothing);
+
+      await t.pumpWidget(_host(Align(
+        child: Pill('Gale', tint: AppColors.warning, icon: Icons.warning_amber_rounded),
+      )));
+      expect(t.widget<Icon>(find.byType(Icon)).color, AppColors.warning);
+    });
+
+    testWidgets('it stays as narrow as its text', (t) async {
+      await t.pumpWidget(_host(const Align(child: Pill('Hi'))));
+      expect(t.getSize(find.byType(Pill)).width, lessThan(80));
     });
   });
 

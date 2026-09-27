@@ -9,6 +9,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/weather_background.dart';
+import '../../../core/design/pill.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../domain/copilot_backend.dart';
 import '../domain/copilot_engine.dart';
@@ -238,11 +239,7 @@ class _AiScreenState extends ConsumerState<AiScreen> {
                 Text(context.l10n.t('sub.copilot'), style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
               ]),
             ),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-              decoration: BoxDecoration(color: AppColors.success.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(20)),
-              child: Text('Outdoor $score', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.success)),
-            ),
+            Pill('Outdoor $score', tint: AppColors.success),
           ],
         ),
       );

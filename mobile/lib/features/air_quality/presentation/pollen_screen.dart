@@ -16,6 +16,7 @@ import '../../../core/design/icon_tile.dart';
 import '../../../core/design/section_heading.dart';
 import '../../../core/design/view_scaffold.dart';
 import '../../../core/design/explore_more.dart';
+import '../../../core/design/pill.dart';
 import '../../../shell/view_links.dart';
 import '../../ai/domain/copilot_engine.dart';
 import '../../weather/domain/entities/weather_entities.dart';
@@ -224,11 +225,7 @@ class _GroupCard extends StatelessWidget {
     );
   }
 
-  Widget _pill(String text, Color color) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-        decoration: BoxDecoration(color: color.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(99)),
-        child: Text(text, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: color)),
-      );
+  Widget _pill(String text, Color color) => Pill(text, tint: color);
 
   Widget _chip(String text) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),

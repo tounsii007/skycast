@@ -10,6 +10,7 @@ import '../../../../core/widgets/arc_gauge.dart';
 import '../../../../core/widgets/glass_card.dart';
 import '../../../../core/design/section_heading.dart';
 import '../../../../core/design/icon_tile.dart';
+import '../../../../core/design/pill.dart';
 import '../../../air_quality/domain/pollen.dart';
 import '../../../air_quality/presentation/air_quality_screen.dart';
 import '../../../air_quality/presentation/pollen_screen.dart';
@@ -91,11 +92,7 @@ class PollenMiniCard extends StatelessWidget {
           Text('$name · ${dom.value.round()} grains/m³', maxLines: 1, overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
         ])),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-          decoration: BoxDecoration(color: color.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(99)),
-          child: Text(band, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: color)),
-        ),
+        Pill(band, tint: color),
         Icon(Directionality.of(context) == TextDirection.rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
             size: 20, color: AppColors.inkDim),
       ]),
@@ -313,15 +310,7 @@ class _Tile extends StatelessWidget {
                 ]),
                 if (toneLabel != null && tone != null) ...[
                   const SizedBox(height: 4),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                    decoration: BoxDecoration(color: tone!.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(20)),
-                    child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      Container(width: 4, height: 4, decoration: BoxDecoration(color: tone, shape: BoxShape.circle)),
-                      const SizedBox(width: 4),
-                      Text(toneLabel!, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: tone)),
-                    ]),
-                  ),
+                  Pill(toneLabel!, tint: tone, dot: true),
                 ],
               ],
             ),
