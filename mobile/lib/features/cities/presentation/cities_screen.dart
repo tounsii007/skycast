@@ -951,13 +951,24 @@ class _Timeline extends StatelessWidget {
                   onChanged: (v) => onSeek(v.round()),
                 ),
               ),
-              GestureDetector(
-                onTap: onSpeed,
-                child: Container(
-                  margin: const EdgeInsets.only(right: 6),
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                  decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(9)),
-                  child: Text('$speed×', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.primary)),
+              Semantics(
+                button: true,
+                label: '$speed×',
+                excludeSemantics: true,
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(9),
+                    onTap: onSpeed,
+                    child: Container(
+                      margin: const EdgeInsets.only(right: 6),
+                      height: 40,
+                      alignment: Alignment.center,
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(9)),
+                      child: Text('$speed×', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.primary)),
+                    ),
+                  ),
                 ),
               ),
               Container(

@@ -106,7 +106,8 @@ twelve rules, and the whole suite is 833 tests.
 What the guard forbids, in one list: shouted headings, eyebrow letter-spacing under
 12 px, `SectionLabel`, emoji painted as text, text under 10 px, a hand-built icon tile,
 a hand-built notice box, a hand-built status pill, a tile that measures the screen to
-guess its own width, and a migrated view keeping its own app bar or backdrop. Two more
+guess its own width, a bare `GestureDetector` where a button belongs, and a migrated
+view keeping its own app bar or backdrop. Two more
 rules run the other way and check the replacements are actually in use — a guard that
 only forbids would pass on an app with no headings at all.
 

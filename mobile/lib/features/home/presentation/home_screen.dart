@@ -144,14 +144,37 @@ class _TopBar extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
       child: Row(
         children: [
-          GestureDetector(
-            onTap: () => showCitySearch(context),
-            child: Row(children: [
-              Icon(Icons.location_on_rounded, size: 18, color: AppColors.primary),
-              const SizedBox(width: 6),
-              Text(place.name, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink)),
-              Icon(Icons.expand_more_rounded, size: 18, color: AppColors.inkSoft),
-            ]),
+          // The most-tapped control in the app, and it had no button role and no
+          // minimum height: a screen reader read the place name as a caption.
+          // Flexible on the OUTSIDE: the inner Row shrink-wraps, and a flex child in
+          // an unbounded Row cannot be laid out — so the width has to come from here.
+          Flexible(
+            child: Semantics(
+            button: true,
+            label: '${context.l10n.t('act.search')}: ${place.name}',
+            excludeSemantics: true,
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () => showCitySearch(context),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 11),
+                  child: Row(children: [
+                    Icon(Icons.location_on_rounded, size: 18, color: AppColors.primary),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(place.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                    ),
+                    Icon(Icons.expand_more_rounded, size: 18, color: AppColors.inkSoft),
+                  ]),
+                ),
+              ),
+            ),
+          ),
           ),
           const Spacer(),
           if (fc != null) ...[

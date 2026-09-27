@@ -43,6 +43,22 @@ List<String> _codeLines(String src) {
   ];
 }
 
+/// Files whose gestures are not buttons, each for a stated reason.
+const _gesturesNotButtons = {
+  // Charts read a drag along their own axis to move a read-out. There is no button
+  // there to name, and the value they expose is already in the chart's semantics.
+  'charts.dart',
+  // The map: pins, basemap swatches and the country grid are positioned on a canvas
+  // rather than laid out, and their targets come from the map, not from a widget.
+  // Named here rather than silently skipped — they are worth a pass of their own.
+  'cities_screen.dart',
+  'outlook_screen.dart',
+  // The nav bar already carries Semantics(button, selected) per item and sets its
+  // own 68 px bar height; the GestureDetector under it only needs the opaque hit
+  // behaviour.
+  'main_shell.dart',
+};
+
 /// Views where an emoji IS the content, not a stand-in for an icon.
 const _emojiIsTheContent = {
   // The language picker lists flags. A flag emoji is the flag; Material has no
@@ -176,6 +192,29 @@ void main() {
       }
     }
     expect(offenders, isEmpty, reason: offenders.join('\n'));
+  });
+
+  test('a tap target is a button, not a bare gesture', () {
+    // `GestureDetector(onTap:)` around a Container gives no ripple, no pressed state
+    // and — the part that matters — no button role, so a screen reader reads the
+    // control as a caption. Twelve of them were found this way, several under the
+    // platform's minimum target size as well. What is left is named below.
+    final offenders = <String>[];
+    for (final f in _painting()) {
+      if (_gesturesNotButtons.contains(f.name)) continue;
+      final lines = _codeLines(f.code);
+      for (var i = 0; i < lines.length; i++) {
+        if (lines[i].contains('GestureDetector(')) {
+          offenders.add('${f.path}:${i + 1}  ${lines[i].trim()}');
+        }
+      }
+    }
+    expect(
+      offenders,
+      isEmpty,
+      reason: 'Use IconAction, SelectChip, SegmentedRow, GlassCard(onTap:) — or wrap '
+          'it in Semantics(button: true, label: …) + InkWell:\n${offenders.join('\n')}',
+    );
   });
 
   test('no view rolls its own status pill', () {
