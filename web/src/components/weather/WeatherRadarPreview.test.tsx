@@ -27,7 +27,7 @@ describe("WeatherRadarPreview", () => {
     const imgs = [...container.querySelectorAll("img")];
     expect(imgs.length).toBe(9); // 3x3
     for (const img of imgs) {
-      expect(img.getAttribute("src")).toMatch(/^\/api\/tiles\/carto\//);
+      expect(img.getAttribute("src")).toMatch(/^\/api\/tiles\/arcgis\//);
     }
   });
 
@@ -58,10 +58,10 @@ describe("WeatherRadarPreview", () => {
 
   it("waehlt die helle Kartenvariante am Tag und die dunkle in der Nacht", () => {
     const { container: hell } = render(<WeatherRadarPreview {...BASIS} scheme="light" />);
-    expect(hell.querySelector("img")?.getAttribute("src")).toContain("voyager_nolabels");
+    expect(hell.querySelector("img")?.getAttribute("src")).toContain("graylight");
     expect(hell.textContent).toContain("© OpenStreetMap · © CARTO");
     cleanup();
     const { container: dunkel } = render(<WeatherRadarPreview {...BASIS} scheme="dark" />);
-    expect(dunkel.querySelector("img")?.getAttribute("src")).toContain("dark_nolabels");
+    expect(dunkel.querySelector("img")?.getAttribute("src")).toContain("graydark");
   });
 });
