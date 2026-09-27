@@ -1,12 +1,12 @@
 // Basemap-style palette for the unified weather map (/map). The map has TWO
 // orthogonal axes: the BASEMAP style (this file) and the weather OVERLAY
 // (precip / clouds / temp / wind). All tiles load through the same-origin tile
-// proxy (/api/tiles/...), whose allowlist maps these short keys to Esri / Carto /
-// NASA upstreams — the browser never names an upstream tile origin.
+// proxy (/api/tiles/...), whose allowlist maps these short keys to Esri / NASA
+// upstreams — the browser never names an upstream tile origin.
 //
 // Each style is modelled as a base raster + an optional separate labels raster:
 // self-labelled providers (streets / topo / NatGeo) set `labels: null` and the
-// label layer is hidden; imagery / canvas styles get a Carto label raster on top
+// label layer is hidden; imagery / canvas styles get an Esri label raster on top
 // so place names stay readable. `bg` paints behind tiles while they stream in,
 // `light` flips marker/label treatments for bright basemaps, and `maxzoom` caps
 // the source so MapLibre OVERZOOMS (smoothly scales) the deepest native tile for
@@ -42,11 +42,40 @@ export interface Basemap {
   attribution: string;
 }
 
-const carto = (layer: string): string[] => [`/api/tiles/carto/${layer}/{z}/{x}/{y}.png`];
 const esri = (service: string): string[] => [`/api/tiles/arcgis/${service}/{z}/{y}/{x}`];
 
+/**
+ * KEINE CARTO-KACHELN MEHR (v1.35.27). CARTO verlangt seit 2026 einen API-Schluessel und
+ * liefert ohne ihn eine Kachel mit dem Aufdruck "API KEY REQUIRED" — mit **Status 200**, also
+ * ohne dass ein Fehler auffaellt. Gemessen am 27.09.2026 auf weathervio.com: die Kachel kam
+ * mit 2005 Byte durch den eigenen Proxy, und da eine Karte aus Dutzenden Kacheln besteht,
+ * lag der Aufdruck als Raster ueber der ganzen Flaeche. Betroffen waren ALLE vier Karten der
+ * Seite (Hauptkarte, Stadt-Radar, Radar-Vorschau, Kartenvorschau).
+ *
+ * Der Ersatz kommt von Esri (ArcGIS Online): dieselbe Quelle, die die Satelliten- und
+ * Strassenkarte schon tragen, keyfrei, ueber denselben Proxy. Die drei Helfer unten sind der
+ * EINZIGE Ort, an dem eine Grundkarten-Adresse entsteht — die anderen drei Karten holen sie
+ * hier ab, damit ein Anbieterwechsel nie wieder an vier Stellen nachgezogen werden muss.
+ */
+/** Flache Leinwand ohne Beschriftung — die Basis fuer den dunklen / hellen Stil. */
+export const canvasBaseTiles = (theme: "dark" | "light"): string[] =>
+  esri(theme === "light" ? "graylight" : "graydark");
+/** Die passende Beschriftungsebene dazu (transparent, dezent). */
+export const canvasLabelTiles = (theme: "dark" | "light"): string[] =>
+  esri(theme === "light" ? "graylightref" : "graydarkref");
+/** Beschriftung ueber Bildkarten (Satellit / Ozean / NASA): heller Text mit dunklem Saum. */
+export const imageryLabelTiles = (): string[] => esri("places");
+
+/**
+ * Wo die echten Daten aufhoeren. Esris Canvas-Dienste melden im Metadatensatz LODs bis z23,
+ * liefern ab **z17** aber eine hellgraue "Map data not yet available"-Kachel (gemessen ueber
+ * Berlin: z16 = 9.739 Byte, dunkel; z17 = 2.521 Byte, zu 94 % #cccccc). Ohne diese Kappung
+ * waere aus dem CARTO-Wasserzeichen also nur der naechste sichtbare Fehler geworden — eine
+ * Karte, die beim Hineinzoomen weiss wird. Mit ihr ueberzoomt MapLibre die z16-Kachel.
+ */
+export const CANVAS_MAXZOOM = 16;
+
 const ATTR_ESRI = "Tiles © Esri · Data: Open-Meteo";
-const ATTR_CARTO = "© OpenStreetMap, © CARTO · Data: Open-Meteo";
 const ATTR_NASA = "Satellite: NASA EOSDIS GIBS · Data: Open-Meteo";
 
 /**
@@ -61,7 +90,7 @@ export const BASEMAPS: Record<BasemapKey, Basemap> = {
     labelKey: "map.layerSatellite", // reuse the existing "Satellite" key (all 30 locales)
     descKey: "map.desc.satellite",
     base: esri("imagery"),
-    labels: carto("dark_only_labels"),
+    labels: imageryLabelTiles(),
     bg: "#05070f",
     light: false,
     maxzoom: 19,
@@ -71,23 +100,23 @@ export const BASEMAPS: Record<BasemapKey, Basemap> = {
     key: "dark",
     labelKey: "map.styleDark",
     descKey: "map.desc.dark",
-    base: carto("dark_nolabels"),
-    labels: carto("dark_only_labels"),
+    base: canvasBaseTiles("dark"),
+    labels: canvasLabelTiles("dark"),
     bg: "#05070f",
     light: false,
-    maxzoom: 20,
-    attribution: ATTR_CARTO,
+    maxzoom: CANVAS_MAXZOOM,
+    attribution: ATTR_ESRI,
   },
   light: {
     key: "light",
     labelKey: "map.styleLight",
     descKey: "map.desc.light",
-    base: carto("light_nolabels"),
-    labels: carto("light_only_labels"),
+    base: canvasBaseTiles("light"),
+    labels: canvasLabelTiles("light"),
     bg: "#e6ebf2",
     light: true,
-    maxzoom: 20,
-    attribution: ATTR_CARTO,
+    maxzoom: CANVAS_MAXZOOM,
+    attribution: ATTR_ESRI,
   },
   streets: {
     key: "streets",
@@ -116,7 +145,7 @@ export const BASEMAPS: Record<BasemapKey, Basemap> = {
     labelKey: "map.styleOcean",
     descKey: "map.desc.ocean",
     base: esri("ocean"),
-    labels: carto("dark_only_labels"),
+    labels: imageryLabelTiles(),
     bg: "#0c2436",
     light: false,
     maxzoom: 13,
@@ -138,7 +167,7 @@ export const BASEMAPS: Record<BasemapKey, Basemap> = {
     labelKey: "map.styleLiveSat",
     descKey: "map.desc.livesat",
     base: [], // computed per-day in baseTilesFor()
-    labels: carto("dark_only_labels"),
+    labels: imageryLabelTiles(),
     bg: "#05070f",
     light: false,
     maxzoom: 9,

@@ -103,6 +103,8 @@ function fmtWind(kmh: number, units: UnitSystem, tag: string): string {
   return `${fmtSpeed(kmh, units, tag)} ${speedUnit(units, tag)}`;
 }
 
+const capeNorm = (cape: number) => Math.min(100, (cape / 3500) * 100);
+
 export function SevereView() {
   const { place, units } = useLocation();
   const { t, tag, code } = useLocale();
@@ -142,6 +144,11 @@ export function SevereView() {
   }
   if (error || !sv) return <ErrorState onRetry={retry} />;
 
+  // Dieselbe Schwelle, die das Konvektionsband darueber zeigt oder weglaesst: verlaesst in den
+  // naechsten zwoelf Stunden keine Stunde das unterste CAPE-Band, gibt es kein Gewitter - und
+  // damit auch keine Zugbahn. Der Steuerungswind allein reicht als Bedingung nicht.
+  const zugbahnZeigen = sv.storm.speedKmh > 0 && sv.capeSeries.some((c) => hazardTier(capeNorm(c)) > 0);
+
   return (
     <div className="space-y-4 sm:space-y-5">
       {staleTs != null && (
@@ -151,11 +158,22 @@ export function SevereView() {
       )}
       <ConvectiveOutlook sv={sv} t={t} tag={tag} units={units} />
 
-      {/* A calm steering wind has no direction to draw: the compass card is dropped and the
-          nowcast takes the full row, instead of a dial reading "n/a". */}
-      <div className={cn("grid grid-cols-1 gap-4", sv.storm.speedKmh > 0 && "lg:grid-cols-3")}>
-        <PrecipNowcast sv={sv} t={t} tag={tag} units={units} wide={!(sv.storm.speedKmh > 0)} />
-        {sv.storm.speedKmh > 0 && <StormMotion sv={sv} t={t} tag={tag} units={units} />}
+      {/* ZUGBAHN NUR, WENN ES ETWAS ZU ZIEHEN GIBT.
+          Die Bedingung war `speedKmh > 0` — und die ist praktisch immer wahr, denn die Zahl
+          kommt aus dem Steuerungswind in 500 hPa (rund 5,5 km Hoehe), der so gut wie nie still
+          steht. Am 27.09.2026 stand deshalb "Zugbahn 45 km/h" ueber einem Ort mit 3 km/h
+          Bodenwind und CAPE 0. Die 45 km/h sind nicht falsch gerechnet — Hoehenwind IST um ein
+          Vielfaches staerker als Bodenwind — aber eine Zugbahn ohne Konvektion ist eine Aussage
+          ueber ein Gewitter, das es nicht gibt, und daneben gelesen wirkt sie wie ein
+          Widerspruch.
+
+          Geprueft wird jetzt dasselbe wie beim Konvektionsband darueber (`capeWorthShowing`):
+          verlaesst in den naechsten zwoelf Stunden keine Stunde das unterste Band, gibt es
+          keinen Sturm, dessen Bahn man zeichnen koennte. Der Nowcast nimmt dann die volle
+          Zeile — wie bisher schon bei Windstille. */}
+      <div className={cn("grid grid-cols-1 gap-4", zugbahnZeigen && "lg:grid-cols-3")}>
+        <PrecipNowcast sv={sv} t={t} tag={tag} units={units} wide={!zugbahnZeigen} />
+        {zugbahnZeigen && <StormMotion sv={sv} t={t} tag={tag} units={units} />}
       </div>
 
       <HazardMatrix sv={sv} t={t} tag={tag} />
@@ -176,7 +194,6 @@ const CHIP_VARIANT = {
   show: { opacity: 1, y: 0, transition: { duration: 0.3, ease: [0.2, 0.8, 0.2, 1] } },
 } as const;
 
-const capeNorm = (cape: number) => Math.min(100, (cape / 3500) * 100);
 const PILL = "tnum inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold";
 
 function ConvectiveOutlook({ sv, t, tag, units }: { sv: Severe; t: T; tag: string; units: UnitSystem }) {

@@ -10,8 +10,9 @@ import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/sky_app_bar.dart';
-import '../../../core/widgets/weather_background.dart';
+import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/explore_more.dart';
+import '../../../shell/view_links.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 
@@ -33,63 +34,59 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
     final forecastAsync = ref.watch(forecastProvider);
     final forecast = forecastAsync.asData?.value;
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: SkyAppBar(l.t('title.analytics')),
-      body: WeatherBackground(
-        kind: forecast != null ? weatherKind(forecast.current.weatherCode) : WeatherKind.clear,
-        isDay: forecast?.current.isDay ?? true,
-        child: forecastAsync.hasError && forecast == null
-          ? ErrorRetry(
-              subtitle: l.t('lbl.checkConnection'),
-              onRetry: () => ref.invalidate(forecastProvider),
-            )
+    return ViewScaffold(
+      icon: Icons.bar_chart_rounded,
+      title: l.t('title.analytics'),
+      description: l.t('sub.analytics'),
+      backgroundKind: forecast != null ? weatherKind(forecast.current.weatherCode) : WeatherKind.clear,
+      backgroundIsDay: forecast?.current.isDay ?? true,
+      onRefresh: () async {
+        ref.invalidate(forecastProvider);
+        await ref.read(forecastProvider.future);
+      },
+      footer: ExploreMore(
+        title: exploreMoreTitle(context),
+        links: relatedTo(context, AppView.analytics),
+      ),
+      children: forecastAsync.hasError && forecast == null
+          ? [
+              ErrorRetry(
+                subtitle: l.t('lbl.checkConnection'),
+                onRetry: () => ref.invalidate(forecastProvider),
+              ),
+            ]
           : forecast == null
-          ? const SkeletonList()
-          : RefreshIndicator(
-              color: AppColors.primary,
-              backgroundColor: AppColors.surface,
-              onRefresh: () async {
-                ref.invalidate(forecastProvider);
-                await ref.read(forecastProvider.future);
-              },
-              child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-              children: [
-                Text(l.t('sub.analytics'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
-                const SizedBox(height: 14),
-                _tabs(l),
-                const SizedBox(height: 16),
-                GlassCard(
-                  strong: true,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 250),
-                        child: _tab == _Tab.temperature
-                            ? Column(key: const ValueKey('legend'), crossAxisAlignment: CrossAxisAlignment.start, children: [_legend(l), const SizedBox(height: 8)])
-                            : const SizedBox.shrink(key: ValueKey('nolegend')),
-                      ),
-                      SizedBox(
-                        height: 240,
-                        child: RepaintBoundary(
-                          child: AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 350),
-                            switchInCurve: Curves.easeOutCubic,
-                            child: KeyedSubtree(key: ValueKey(_tab), child: _chart(forecast, units)),
+              ? const [SkeletonBlocks()]
+              : [
+                  _tabs(l),
+                  const SizedBox(height: 16),
+                  GlassCard(
+                    strong: true,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 250),
+                          child: _tab == _Tab.temperature
+                              ? Column(key: const ValueKey('legend'), crossAxisAlignment: CrossAxisAlignment.start, children: [_legend(l), const SizedBox(height: 8)])
+                              : const SizedBox.shrink(key: ValueKey('nolegend')),
+                        ),
+                        SizedBox(
+                          height: 240,
+                          child: RepaintBoundary(
+                            child: AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 350),
+                              switchInCurve: Curves.easeOutCubic,
+                              child: KeyedSubtree(key: ValueKey(_tab), child: _chart(forecast, units)),
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(height: 16),
-                _summary(forecast, units, l),
-              ],
-            ),
-            ),
-      ),
+                  const SizedBox(height: 16),
+                  _summary(forecast, units, l),
+                ],
     );
   }
 
@@ -150,7 +147,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
         getTitlesWidget: (v, meta) {
           final i = v.toInt();
           if (i < 0 || i >= days.length) return const SizedBox.shrink();
-          return Padding(padding: const EdgeInsets.only(top: 6), child: Text(DateFormat('E').format(days[i].date), style: TextStyle(fontSize: 9, color: AppColors.inkDim)));
+          return Padding(padding: const EdgeInsets.only(top: 6), child: Text(DateFormat('E').format(days[i].date), style: TextStyle(fontSize: 10, color: AppColors.inkDim)));
         },
       )),
     );
@@ -201,7 +198,7 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
   }
 
   static Widget _leftLabel(double value, TitleMeta meta) =>
-      Text(value.toInt().toString(), style: TextStyle(fontSize: 9, color: AppColors.inkDim));
+      Text(value.toInt().toString(), style: TextStyle(fontSize: 10, color: AppColors.inkDim));
 
   Widget _summary(Forecast f, UnitSystem units, AppLocalizations l) {
     final warmest = f.daily.reduce((a, b) => a.tempMax >= b.tempMax ? a : b);

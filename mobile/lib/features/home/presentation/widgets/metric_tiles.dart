@@ -8,6 +8,10 @@ import '../../../../core/utils/fact_levels.dart';
 import '../../../../core/utils/units.dart';
 import '../../../../core/widgets/arc_gauge.dart';
 import '../../../../core/widgets/glass_card.dart';
+import '../../../../core/design/section_heading.dart';
+import '../../../../core/design/icon_tile.dart';
+import '../../../../core/design/pill.dart';
+import '../../../../core/design/metric_tile.dart';
 import '../../../air_quality/domain/pollen.dart';
 import '../../../air_quality/presentation/air_quality_screen.dart';
 import '../../../air_quality/presentation/pollen_screen.dart';
@@ -32,7 +36,7 @@ class AqiUvRow extends StatelessWidget {
           child: GlassCard(
             onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AirQualityScreen())),
             child: Column(children: [
-              Align(alignment: AlignmentDirectional.centerStart, child: SectionLabel(context.l10n.t('sec.airQuality'))),
+              Align(alignment: AlignmentDirectional.centerStart, child: CardHeading(context.l10n.t('sec.airQuality'))),
               const SizedBox(height: 8),
               ArcGauge(
                 value: aqiVal ?? 0,
@@ -51,7 +55,7 @@ class AqiUvRow extends StatelessWidget {
         Expanded(
           child: GlassCard(
             child: Column(children: [
-              Align(alignment: AlignmentDirectional.centerStart, child: SectionLabel(context.l10n.t('sec.uv'))),
+              Align(alignment: AlignmentDirectional.centerStart, child: CardHeading(context.l10n.t('sec.uv'))),
               const SizedBox(height: 8),
               ArcGauge(value: uv, max: 12, color: uvB.color, label: uv.round().toString(), sublabel: localizedUvBand(uv, lang),
                   semanticLabel: '${context.l10n.t('sec.uv')} ${uv.round()}, ${localizedUvBand(uv, lang)}'),
@@ -82,22 +86,14 @@ class PollenMiniCard extends StatelessWidget {
       onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PollenScreen())),
       semanticLabel: '${l.t('sec.pollen')} $band',
       child: Row(children: [
-        Container(
-          width: 40, height: 40,
-          decoration: BoxDecoration(color: color.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(12)),
-          child: Icon(Icons.local_florist_rounded, color: color, size: 22),
-        ),
+        IconTile(Icons.local_florist_rounded, tint: color, size: IconTileSize.md),
         const SizedBox(width: 12),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(l.t('sec.pollen'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.ink)),
           Text('$name · ${dom.value.round()} grains/m³', maxLines: 1, overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
         ])),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-          decoration: BoxDecoration(color: color.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(99)),
-          child: Text(band, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: color)),
-        ),
+        Pill(band, tint: color),
         Icon(Directionality.of(context) == TextDirection.rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
             size: 20, color: AppColors.inkDim),
       ]),
@@ -133,14 +129,13 @@ class MetricTiles extends StatelessWidget {
     return Column(children: [
       WindCompassCard(forecast: forecast, units: units),
       const SizedBox(height: 14),
-      GridView.count(
-        crossAxisCount: 2,
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        mainAxisSpacing: 14,
-        crossAxisSpacing: 14,
-        childAspectRatio: 1.95,
-        children: tiles.animate(interval: 40.ms).fadeIn(duration: 280.ms).slideY(begin: 0.1, curve: Curves.easeOutCubic),
+      // Was GridView.count with childAspectRatio: 1.95 — a height derived from the
+      // width, so a wrapped label or a raised system font scale had nowhere to go, and
+      // the fifth tile left a hole beside it. MetricGrid sizes each row to its content
+      // and gives a lone last tile the whole width.
+      MetricGrid(
+        tiles.animate(interval: 40.ms).fadeIn(duration: 280.ms).slideY(begin: 0.1, curve: Curves.easeOutCubic),
+        gap: 14,
       ),
     ]);
   }
@@ -190,7 +185,7 @@ class _WindCompassCardState extends State<WindCompassCard> with SingleTickerProv
                 child: Center(
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
                     Text(fmtSpeed(c.windSpeed, widget.units), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.ink, height: 1)),
-                    Text(speedUnit(widget.units), style: TextStyle(fontSize: 9, color: AppColors.inkDim)),
+                    Text(speedUnit(widget.units), style: TextStyle(fontSize: 10, color: AppColors.inkDim)),
                   ]),
                 ),
               ),
@@ -202,7 +197,7 @@ class _WindCompassCardState extends State<WindCompassCard> with SingleTickerProv
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SectionLabel(l.t('sec.wind')),
+                CardHeading(l.t('sec.wind')),
                 const SizedBox(height: 8),
                 Row(children: [
                   Icon(Icons.navigation_rounded, size: 15, color: AppColors.accent),
@@ -262,7 +257,7 @@ class _CompassPainter extends CustomPainter {
     for (final (t, deg) in labels) {
       final rad = deg * math.pi / 180;
       final tp = TextPainter(
-        text: TextSpan(text: t, style: TextStyle(fontSize: 8, fontWeight: FontWeight.w700, color: t == 'N' ? AppColors.danger.withValues(alpha: 0.8) : const Color(0x99AAB4CF))),
+        text: TextSpan(text: t, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: t == 'N' ? AppColors.danger.withValues(alpha: 0.8) : const Color(0x99AAB4CF))),
         textDirection: TextDirection.ltr,
       )..layout();
       tp.paint(canvas, Offset(cx + (r - 11) * math.cos(rad) - tp.width / 2, cy + (r - 11) * math.sin(rad) - tp.height / 2));
@@ -298,19 +293,15 @@ class _Tile extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       child: Row(
         children: [
-          Container(
-            width: 38,
-            height: 38,
-            decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(12)),
-            child: Icon(icon, size: 18, color: AppColors.primary),
-          ),
+          IconTile(icon, size: IconTileSize.md),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(label.toUpperCase(), style: TextStyle(fontSize: 9.5, letterSpacing: 1, color: AppColors.inkDim)),
+                Text(label, maxLines: 1, overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: AppColors.inkDim)),
                 const SizedBox(height: 2),
                 Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
                   Flexible(child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: tone ?? AppColors.ink))),
@@ -319,15 +310,7 @@ class _Tile extends StatelessWidget {
                 ]),
                 if (toneLabel != null && tone != null) ...[
                   const SizedBox(height: 4),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                    decoration: BoxDecoration(color: tone!.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(20)),
-                    child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      Container(width: 4, height: 4, decoration: BoxDecoration(color: tone, shape: BoxShape.circle)),
-                      const SizedBox(width: 4),
-                      Text(toneLabel!, style: TextStyle(fontSize: 8.5, fontWeight: FontWeight.w700, color: tone)),
-                    ]),
-                  ),
+                  Pill(toneLabel!, tint: tone, dot: true),
                 ],
               ],
             ),
@@ -358,7 +341,7 @@ class SunriseCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            Expanded(child: SectionLabel(context.l10n.t('sec.sunriseSunset'))),
+            Expanded(child: CardHeading(context.l10n.t('sec.sunriseSunset'))),
             Builder(builder: (context) {
               final next = nextSunEvent(forecast.daily, now);
               if (next == null) return const SizedBox.shrink();

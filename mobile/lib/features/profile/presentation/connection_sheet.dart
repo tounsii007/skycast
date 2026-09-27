@@ -5,6 +5,7 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/network/backend_health.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/glass_card.dart';
+import '../../../core/design/section_heading.dart';
 
 /// "Connection" diagnostics — which tier of the deployed stack this build can actually
 /// reach. The app degrades quietly by design (every backend call falls back), which is
@@ -42,10 +43,8 @@ class _ConnectionSheet extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 14),
-          SectionLabel(l.t('diag.title')),
-          const SizedBox(height: 4),
-          Text(l.t('diag.sub'), style: TextStyle(fontSize: 12.5, height: 1.4, color: AppColors.inkDim)),
-          const SizedBox(height: 14),
+          SectionHeading(l.t('diag.title'), sub: l.t('diag.sub'), top: 0),
+          const SizedBox(height: 2),
           Row(children: [
             Icon(Icons.dns_outlined, size: 16, color: AppColors.inkSoft),
             const SizedBox(width: 8),

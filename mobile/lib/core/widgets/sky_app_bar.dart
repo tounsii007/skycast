@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 
-/// Standard header for the secondary (pushed) screens: a transparent app bar
-/// with a localized back button. Replaces the seven byte-identical AppBars that
-/// used to live in each weather-center screen.
+/// A transparent app bar with a localized back button, for the two pushed screens
+/// that cannot use [ViewScaffold] because their filter row has to stay put while
+/// the list under it scrolls.
+///
+/// [title] may be null: those screens carry their name in a [ViewHeader] below the
+/// bar instead, and printing it twice would be the one thing worse than not
+/// printing it at all.
 class SkyAppBar extends StatelessWidget implements PreferredSizeWidget {
-  final String title;
+  final String? title;
   final List<Widget>? actions;
-  const SkyAppBar(this.title, {super.key, this.actions});
+  const SkyAppBar({super.key, this.title, this.actions});
 
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
@@ -21,8 +25,10 @@ class SkyAppBar extends StatelessWidget implements PreferredSizeWidget {
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: Text(title,
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.ink)),
+        title: title == null
+            ? null
+            : Text(title!,
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.ink)),
         actions: actions,
       );
 }

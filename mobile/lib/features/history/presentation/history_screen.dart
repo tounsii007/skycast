@@ -10,9 +10,15 @@ import '../../../core/widgets/charts.dart';
 import '../../../core/widgets/saved_data_banner.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
-import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/weather_background.dart';
+import '../../../core/design/glyph.dart';
+import '../../../core/design/icon_tile.dart';
+import '../../../core/design/section_heading.dart';
+import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/metric_tile.dart';
+import '../../../core/design/explore_more.dart';
+import '../../../core/design/segmented_row.dart';
+import '../../../shell/view_links.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/history_data.dart';
 
@@ -39,35 +45,30 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     final fc = ref.watch(forecastProvider).asData?.value;
     final async = ref.watch(historyProvider(_days));
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: SkyAppBar(l.t('page.historyTitle')),
-      body: WeatherBackground(
-        kind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
-        isDay: fc?.current.isDay ?? true,
-        child: async.when(
-          loading: () => const SkeletonList(),
-          error: (_, _) => ErrorRetry(onRetry: () => ref.invalidate(historyProvider(_days))),
+    return ViewScaffold(
+      icon: Icons.history_rounded,
+      title: l.t('page.historyTitle'),
+      description: l.t('page.historyDesc'),
+      backgroundKind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
+      backgroundIsDay: fc?.current.isDay ?? true,
+      onRefresh: () async {
+        ref.invalidate(historyProvider(_days));
+        await ref.read(historyProvider(_days).future);
+      },
+      footer: ExploreMore(
+        title: exploreMoreTitle(context),
+        links: relatedTo(context, AppView.history),
+      ),
+      children: async.when(
+          loading: () => const [SkeletonBlocks()],
+          error: (_, _) => [ErrorRetry(onRetry: () => ref.invalidate(historyProvider(_days)))],
           data: (h) {
             if (h.days.isEmpty) {
-              return ErrorRetry(message: l.t('hist.noData'), icon: Icons.history_rounded);
+              return [ErrorRetry(message: l.t('hist.noData'), icon: Icons.history_rounded)];
             }
             final t = h.trends;
-            return RefreshIndicator(
-              color: AppColors.primary,
-              backgroundColor: AppColors.surface,
-              onRefresh: () async {
-                ref.invalidate(historyProvider(_days));
-                await ref.read(historyProvider(_days).future);
-              },
-              child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 6, 16, 120),
-              children: [
+            return <Widget>[
                 const SavedDataBanner(tag: historyTag),
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(l.t('page.historyDesc'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
-                ),
                 _rangeSelector(),
                 const SizedBox(height: 14),
                 _overview(l, t, units),
@@ -102,42 +103,25 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   const SizedBox(height: 12),
                   _conditionMix(context, h),
                 ])),
-                const SizedBox(height: 14),
                 _highlights(l, t, units),
-              ],
-            ),
-            );
+              ];
           },
-        ),
       ),
     );
   }
 
   Widget _rangeSelector() {
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.border)),
-      child: Row(children: [14, 21, 30].map((d) {
-        final active = _days == d;
-        return Expanded(
-          child: GestureDetector(
-            onTap: () => setState(() => _days = d),
-            child: Container(
-              padding: const EdgeInsets.symmetric(vertical: 9),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(color: active ? AppColors.primary.withValues(alpha: 0.2) : Colors.transparent, borderRadius: BorderRadius.circular(9)),
-              child: Text('$d', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: active ? AppColors.primary : AppColors.inkDim)),
-            ),
-          ),
-        );
-      }).toList()),
+    return SegmentedRow<int>(
+      value: _days,
+      onChanged: (d) => setState(() => _days = d),
+      segments: [for (final d in [14, 21, 30]) Segment(d, label: '$d')],
     );
   }
 
   Widget _overview(AppLocalizations l, HistoryTrends t, UnitSystem units) {
     final tempTrend = t.tempChange > 0.5 ? (l.t('hist.warming'), AppColors.hot) : t.tempChange < -0.5 ? (l.t('hist.cooling'), AppColors.cold) : (l.t('hist.steady'), AppColors.inkSoft);
     final windTrend = t.windChange > 1 ? (l.t('hist.windier'), AppColors.warning) : t.windChange < -1 ? (l.t('hist.calmer'), AppColors.success) : (l.t('hist.steady'), AppColors.inkSoft);
-    return Wrap(spacing: 10, runSpacing: 10, children: [
+    return MetricGrid([
       _stat('${t.count}', l.t('hist.windowDays'), AppColors.ink),
       _stat(fmtTemp(t.meanTemp, units), l.t('hist.avg'), AppColors.accent),
       _stat(tempTrend.$1, l.t('hist.temperature'), tempTrend.$2),
@@ -147,26 +131,16 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     ]);
   }
 
-  Widget _stat(String value, String label, Color color) {
-    return SizedBox(
-      width: (MediaQuery.of(context).size.width - 32 - 20) / 3,
-      child: GlassCard(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(value, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: color))),
-          const SizedBox(height: 2),
-          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11, color: AppColors.inkDim)),
-        ]),
-      ),
-    );
-  }
+  // Was a SizedBox at (screen - 32 - 20) / 3: three to a row, the gutter hard-coded
+  // into the arithmetic, and a label that truncated in every language but English.
+  Widget _stat(String value, String label, Color color) =>
+      MetricTile(label: label, value: value, tint: color);
 
   Widget _highlights(AppLocalizations l, HistoryTrends t, UnitSystem units) {
     String d(DateTime x) => DateFormat.MMMd().format(x);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      SectionLabel(l.t('hist.highlights')),
-      const SizedBox(height: 10),
-      Wrap(spacing: 10, runSpacing: 10, children: [
+      SectionHeading(l.t('hist.highlights'), top: 0),
+      MetricGrid([
         if (t.warmest != null) _hi('🔥', l.t('hist.warmest'), '${fmtTemp(t.warmest!.tempMax, units)} · ${d(t.warmest!.date)}'),
         if (t.coldest != null) _hi('❄️', l.t('hist.coldest'), '${fmtTemp(t.coldest!.tempMin, units)} · ${d(t.coldest!.date)}'),
         if (t.wettest != null) _hi('🌧️', l.t('hist.wettest'), '${fmtPrecip(t.wettest!.precipitationSum, units)} ${precipUnit(units)} · ${d(t.wettest!.date)}'),
@@ -175,22 +149,19 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     ]);
   }
 
-  Widget _hi(String icon, String label, String value) {
-    return SizedBox(
-      width: (MediaQuery.of(context).size.width - 32 - 10) / 2,
-      child: GlassCard(
+  // MetricGrid does the two-to-a-row arithmetic now, so this no longer measures the
+  // screen and subtract from it the gutter it hopes the page is using.
+  Widget _hi(String icon, String label, String value) => GlassCard(
         padding: const EdgeInsets.all(12),
         child: Row(children: [
-          Text(icon, style: const TextStyle(fontSize: 20)),
+          GlyphTile(icon, size: IconTileSize.md),
           const SizedBox(width: 10),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(label, style: TextStyle(fontSize: 11, color: AppColors.inkDim)),
             Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
           ])),
         ]),
-      ),
-    );
-  }
+      );
 
   // Rain↔snow split under the precip bars — the data carries rainSum (mm) +
   // snowfallSum (cm) per day but the bars only show the combined total.
@@ -268,7 +239,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   Widget _card(String title, Widget child) {
     return GlassCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        SectionLabel(title),
+        CardHeading(title),
         const SizedBox(height: 12),
         child,
       ]),

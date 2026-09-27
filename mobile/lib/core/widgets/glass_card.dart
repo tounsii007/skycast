@@ -69,7 +69,13 @@ class GlassCard extends StatelessWidget {
       ),
     );
     if (onTap == null) {
-      return semanticLabel == null ? card : Semantics(label: semanticLabel, child: card);
+      // `container: true` is what makes the label a node of its own. Without it
+      // the annotation had nowhere to land and five screens' grouping labels —
+      // pollen band, country temperature, the AQI/UV/pollen tiles, the nowcast —
+      // were silently dropped from the accessibility tree.
+      return semanticLabel == null
+          ? card
+          : Semantics(container: true, label: semanticLabel, child: card);
     }
     return Semantics(
       button: true,
@@ -87,19 +93,4 @@ class GlassCard extends StatelessWidget {
       ),
     );
   }
-}
-
-class SectionLabel extends StatelessWidget {
-  final String text;
-  const SectionLabel(this.text, {super.key});
-  @override
-  Widget build(BuildContext context) => Text(
-        text.toUpperCase(),
-        style: TextStyle(
-          fontSize: 11,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 1.6,
-          color: AppColors.inkDim,
-        ),
-      );
 }

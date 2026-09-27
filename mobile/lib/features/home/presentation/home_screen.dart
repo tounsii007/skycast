@@ -18,6 +18,8 @@ import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../weather/presentation/widgets/city_search_sheet.dart';
 import '../../../core/utils/geo.dart';
+import '../../../core/design/section_heading.dart';
+import '../../../core/design/icon_tile.dart';
 import '../../cities/data/world_cities.dart';
 import 'widgets/current_hero.dart';
 import 'widgets/forecast_sections.dart';
@@ -142,50 +144,74 @@ class _TopBar extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
       child: Row(
         children: [
-          GestureDetector(
-            onTap: () => showCitySearch(context),
-            child: Row(children: [
-              Icon(Icons.location_on_rounded, size: 18, color: AppColors.primary),
-              const SizedBox(width: 6),
-              Text(place.name, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink)),
-              Icon(Icons.expand_more_rounded, size: 18, color: AppColors.inkSoft),
-            ]),
+          // The most-tapped control in the app, and it had no button role and no
+          // minimum height: a screen reader read the place name as a caption.
+          // Flexible on the OUTSIDE: the inner Row shrink-wraps, and a flex child in
+          // an unbounded Row cannot be laid out — so the width has to come from here.
+          Flexible(
+            child: Semantics(
+            button: true,
+            label: '${context.l10n.t('act.search')}: ${place.name}',
+            excludeSemantics: true,
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () => showCitySearch(context),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 11),
+                  child: Row(children: [
+                    Icon(Icons.location_on_rounded, size: 18, color: AppColors.primary),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(place.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                    ),
+                    Icon(Icons.expand_more_rounded, size: 18, color: AppColors.inkSoft),
+                  ]),
+                ),
+              ),
+            ),
+          ),
           ),
           const Spacer(),
           if (fc != null) ...[
-            _circleButton(Icons.ios_share_rounded, () => _share(context, fc)),
-            const SizedBox(width: 8),
+            IconAction(Icons.ios_share_rounded,
+                outlined: true, label: context.l10n.t('act.share'), onTap: () => _share(context, fc)),
           ],
-          _circleButton(Icons.search_rounded, () => showCitySearch(context)),
-          const SizedBox(width: 8),
-          GestureDetector(
-            onTap: () => ref.read(unitsProvider.notifier).toggle(),
-            child: Container(
-              height: 38,
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.border)),
-              alignment: Alignment.center,
-              child: Text.rich(TextSpan(children: [
-                TextSpan(text: '°C', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: units == UnitSystem.metric ? AppColors.primary : AppColors.inkDim)),
-                TextSpan(text: ' / ', style: TextStyle(color: AppColors.inkDim)),
-                TextSpan(text: '°F', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: units == UnitSystem.imperial ? AppColors.primary : AppColors.inkDim)),
-              ])),
+          IconAction(Icons.search_rounded,
+              outlined: true, label: context.l10n.t('act.search'), onTap: () => showCitySearch(context)),
+          // A button with no button role and a 38 px target. The label says which
+          // unit is active; the role and the size were missing.
+          Semantics(
+            button: true,
+            label: context.l10n.t('set.units'),
+            value: units == UnitSystem.metric ? '°C' : '°F',
+            child: Material(
+              color: Colors.transparent,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () => ref.read(unitsProvider.notifier).toggle(),
+                child: Container(
+                  height: 44,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.border)),
+                  alignment: Alignment.center,
+                  child: Text.rich(TextSpan(children: [
+                    TextSpan(text: '°C', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: units == UnitSystem.metric ? AppColors.primary : AppColors.inkDim)),
+                    TextSpan(text: ' / ', style: TextStyle(color: AppColors.inkDim)),
+                    TextSpan(text: '°F', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: units == UnitSystem.imperial ? AppColors.primary : AppColors.inkDim)),
+                  ])),
+                ),
+              ),
             ),
           ),
         ],
       ),
     );
   }
-
-  Widget _circleButton(IconData icon, VoidCallback onTap) => GestureDetector(
-        onTap: onTap,
-        child: Container(
-          width: 38,
-          height: 38,
-          decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.border)),
-          child: Icon(icon, size: 18, color: AppColors.inkSoft),
-        ),
-      );
 
   // Share the current conditions as plain text (native share sheet / Web Share).
   void _share(BuildContext context, Forecast fc) {
@@ -211,7 +237,7 @@ class _Favorites extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(padding: const EdgeInsetsDirectional.only(start: 4, bottom: 10), child: SectionLabel(context.l10n.t('sec.favorites'))),
+        SectionHeading(context.l10n.t('sec.favorites'), top: 0),
         SizedBox(
           height: 70,
           child: ListView.separated(
@@ -265,7 +291,7 @@ class _NearbyCities extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SectionLabel(context.l10n.t('sec.nearbyCities')),
+            CardHeading(context.l10n.t('sec.nearbyCities')),
             const SizedBox(height: 12),
             Wrap(
               spacing: 8,

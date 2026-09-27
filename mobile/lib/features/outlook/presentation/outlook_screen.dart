@@ -14,8 +14,12 @@ import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
-import '../../../core/widgets/sky_app_bar.dart';
-import '../../../core/widgets/weather_background.dart';
+import '../../../core/design/section_heading.dart';
+import '../../../core/design/tokens.dart';
+import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/explore_more.dart';
+import '../../../core/design/segmented_row.dart';
+import '../../../shell/view_links.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../cities/data/world_cities.dart';
 import '../data/country_outlines.dart';
@@ -187,20 +191,26 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
     final citiesAsync = ref.watch(worldCitiesProvider);
     final outlines = ref.watch(countryOutlinesProvider).asData?.value;
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: SkyAppBar(l.t('title.outlook')),
-      body: WeatherBackground(
-        kind: WeatherKind.clear,
-        isDay: true,
-        child: citiesAsync.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+    return ViewScaffold(
+      icon: Icons.calendar_month_rounded,
+      title: l.t('title.outlook'),
+      description: l.t('sub.outlook'),
+      tint: AppColors.accent,
+      backgroundKind: WeatherKind.clear,
+      footer: ExploreMore(
+        title: exploreMoreTitle(context),
+        links: relatedTo(context, AppView.outlook),
+      ),
+      children: citiesAsync.when(
+          loading: () => const [Center(child: Padding(padding: EdgeInsets.all(40), child: CircularProgressIndicator()))],
           error: (e, st) {
             logError('outlook', e, st);
-            return ErrorRetry(onRetry: () => ref.invalidate(worldCitiesProvider));
+            return [ErrorRetry(onRetry: () => ref.invalidate(worldCitiesProvider))];
           },
           data: (all) {
-            if (outlines == null) return const Center(child: CircularProgressIndicator());
+            if (outlines == null) {
+              return const [Center(child: Padding(padding: EdgeInsets.all(40), child: CircularProgressIndicator()))];
+            }
             if (_cc.isEmpty) {
               // Only offer countries that have a silhouette, so the map always renders a shape.
               final candidates = all.map((c) => c.cc).toSet().where(outlines.containsKey).toSet();
@@ -209,13 +219,7 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
                 if (mounted) _load(all, outlines);
               });
             }
-            return ListView(
-              padding: const EdgeInsets.fromLTRB(16, 6, 16, 120),
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(l.t('sub.outlook'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
-                ),
+            return <Widget>[
                 Row(
                   children: [
                     _countryButton(context, all),
@@ -239,15 +243,18 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
                 ),
                 const SizedBox(height: 12),
                 _legend(units),
-              ],
-            );
+              ];
           },
-        ),
       ),
     );
   }
 
-  String _layerName(AppLocalizations l) => switch (_layer) {
+  String _layerName(AppLocalizations l) => _layerNameOf(l, _layer);
+
+  // Each segment of the layer picker shows only an icon, so it has to name itself for
+  // a screen reader — which means the naming can no longer depend on which layer is
+  // currently chosen.
+  String _layerNameOf(AppLocalizations l, _Layer layer) => switch (layer) {
         _Layer.temp => l.t('sec.temperature'),
         _Layer.precip => l.t('sec.precipitation'),
         _Layer.clouds => l.t('lbl.cloudCover'),
@@ -261,24 +268,13 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
       (_Layer.clouds, Icons.cloud_rounded),
       (_Layer.wind, Icons.air_rounded),
     ];
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.border)),
-      child: Row(
-        children: items.map((it) {
-          final active = _layer == it.$1;
-          return Expanded(
-            child: GestureDetector(
-              onTap: () => setState(() => _layer = it.$1),
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                decoration: BoxDecoration(color: active ? AppColors.primary.withValues(alpha: 0.2) : Colors.transparent, borderRadius: BorderRadius.circular(9)),
-                child: Icon(it.$2, size: 18, color: active ? AppColors.primary : AppColors.inkSoft),
-              ),
-            ),
-          );
-        }).toList(),
-      ),
+    return SegmentedRow<_Layer>(
+      value: _layer,
+      onChanged: (v) => setState(() => _layer = v),
+      segments: [
+        for (final it in items)
+          Segment(it.$1, icon: it.$2, semanticLabel: _layerNameOf(context.l10n, it.$1)),
+      ],
     );
   }
 
@@ -326,10 +322,17 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
   }
 
   Widget _countryButton(BuildContext context, List<City> all) {
-    return GestureDetector(
+    return Semantics(
+      button: true,
+      label: '${context.l10n.t('outlook.country')}: $_cc',
+      excludeSemantics: true,
+      child: Material(
+      color: Colors.transparent,
+      child: InkWell(
+      borderRadius: BorderRadius.circular(14),
       onTap: () => _pickCountry(context, all),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
         decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.border)),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Text(flagEmoji(_cc), style: const TextStyle(fontSize: 20)),
@@ -338,31 +341,26 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
           Icon(Icons.expand_more_rounded, color: AppColors.inkDim, size: 20),
         ]),
       ),
+      ),
+      ),
     );
   }
 
   Widget _daySelector(BuildContext context) {
     final l = context.l10n;
     final labels = [l.t('outlook.today'), l.t('outlook.tomorrow'), '+2'];
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.border)),
-      child: Row(mainAxisSize: MainAxisSize.min, children: List.generate(3, (i) {
-        final active = _day == i;
-        return GestureDetector(
-          onTap: () {
-            setState(() => _day = i);
-            final all = ref.read(worldCitiesProvider).asData?.value;
-            final outlines = ref.read(countryOutlinesProvider).asData?.value;
-            if (all != null && outlines != null) _load(all, outlines);
-          },
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
-            decoration: BoxDecoration(color: active ? AppColors.primary : Colors.transparent, borderRadius: BorderRadius.circular(9)),
-            child: Text(labels[i], style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: active ? Colors.white : AppColors.inkDim)),
-          ),
-        );
-      })),
+    // It sits beside the country button with no width of its own, so the segments
+    // size to their labels rather than sharing a width that is not there.
+    return SegmentedRow<int>(
+      value: _day,
+      expanded: false,
+      onChanged: (i) {
+        setState(() => _day = i);
+        final all = ref.read(worldCitiesProvider).asData?.value;
+        final outlines = ref.read(countryOutlinesProvider).asData?.value;
+        if (all != null && outlines != null) _load(all, outlines);
+      },
+      segments: [for (var i = 0; i < 3; i++) Segment(i, label: labels[i])],
     );
   }
 
@@ -384,22 +382,35 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
             children: [
               Container(width: 40, height: 4, decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(2))),
               const SizedBox(height: 10),
-              Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: SectionLabel(context.l10n.t('outlook.country'))),
+              SectionHeading(context.l10n.t('outlook.country'), top: Sp.sm),
               Expanded(
                 child: GridView.count(
                   crossAxisCount: 4,
-                  children: ccs.map((cc) => GestureDetector(
-                        onTap: () {
-                          setState(() => _cc = cc);
-                          Navigator.of(context).pop();
-                          final o = ref.read(countryOutlinesProvider).asData?.value;
-                          if (o != null) _load(all, o);
-                        },
-                        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                          Text(flagEmoji(cc), style: const TextStyle(fontSize: 26)),
-                          Text(cc, style: TextStyle(fontSize: 11, color: cc == _cc ? AppColors.primary : AppColors.inkDim, fontWeight: cc == _cc ? FontWeight.w700 : FontWeight.w400)),
-                        ]),
-                      )).toList(),
+                  children: ccs
+                      .map((cc) => Semantics(
+                            inMutuallyExclusiveGroup: true,
+                            selected: cc == _cc,
+                            button: true,
+                            label: cc,
+                            excludeSemantics: true,
+                            child: Material(
+                              color: Colors.transparent,
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(12),
+                                onTap: () {
+                                  setState(() => _cc = cc);
+                                  Navigator.of(context).pop();
+                                  final o = ref.read(countryOutlinesProvider).asData?.value;
+                                  if (o != null) _load(all, o);
+                                },
+                                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                                  Text(flagEmoji(cc), style: const TextStyle(fontSize: 26)),
+                                  Text(cc, style: TextStyle(fontSize: 11, color: cc == _cc ? AppColors.primary : AppColors.inkDim, fontWeight: cc == _cc ? FontWeight.w700 : FontWeight.w400)),
+                                ]),
+                              ),
+                            ),
+                          ))
+                      .toList(),
                 ),
               ),
             ],

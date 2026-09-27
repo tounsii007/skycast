@@ -10,9 +10,12 @@ import '../../../core/widgets/charts.dart';
 import '../../../core/widgets/saved_data_banner.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
-import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/weather_background.dart';
+import '../../../core/design/section_heading.dart';
+import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/notice.dart';
+import '../../../core/design/explore_more.dart';
+import '../../../shell/view_links.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/aviation_data.dart';
 
@@ -33,36 +36,32 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
     final fc = ref.watch(forecastProvider).asData?.value;
     final async = ref.watch(aviationProvider);
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: SkyAppBar(l.t('page.flightTitle')),
-      body: WeatherBackground(
-        kind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
-        isDay: fc?.current.isDay ?? true,
-        child: async.when(
-          loading: () => const SkeletonList(),
+    return ViewScaffold(
+      icon: Icons.flight_rounded,
+      title: l.t('page.flightTitle'),
+      description: l.t('page.flightDesc'),
+      tint: AppColors.accent,
+      backgroundKind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
+      backgroundIsDay: fc?.current.isDay ?? true,
+      onRefresh: () async {
+        ref.invalidate(aviationProvider);
+        await ref.read(aviationProvider.future);
+      },
+      footer: ExploreMore(
+        title: exploreMoreTitle(context),
+        links: relatedTo(context, AppView.aviation),
+      ),
+      children: async.when(
+          loading: () => const [SkeletonBlocks()],
           error: (e, st) {
             logError('aviation', e, st);
-            return ErrorRetry(onRetry: () => ref.invalidate(aviationProvider));
+            return [ErrorRetry(onRetry: () => ref.invalidate(aviationProvider))];
           },
           data: (a) {
             final cat = a.category;
             final color = _catColors[cat];
-            return RefreshIndicator(
-              color: AppColors.primary,
-              backgroundColor: AppColors.surface,
-              onRefresh: () async {
-                ref.invalidate(aviationProvider);
-                await ref.read(aviationProvider.future);
-              },
-              child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 6, 16, 120),
-              children: [
+            return <Widget>[
                 const SavedDataBanner(tag: aviationTag),
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(l.t('page.flightDesc'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
-                ),
                 _categoryBanner(l, a, cat, color),
                 const SizedBox(height: 12),
                 _runwayCard(l, a),
@@ -76,10 +75,8 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
                 _timeline(l, a),
                 const SizedBox(height: 14),
                 _disclaimer(l),
-              ].animate(interval: 50.ms).fadeIn(duration: 260.ms).slideY(begin: 0.05, curve: Curves.easeOutCubic),
-            ));
+              ].animate(interval: 50.ms).fadeIn(duration: 260.ms).slideY(begin: 0.05, curve: Curves.easeOutCubic);
           },
-        ),
       ),
     );
   }
@@ -131,7 +128,7 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label.toUpperCase(), style: TextStyle(fontSize: 9.5, letterSpacing: 1, color: AppColors.inkDim)),
+        Text(label, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.inkDim)),
         const SizedBox(height: 5),
         TweenAnimationBuilder<double>(
           tween: Tween(begin: 0, end: 1),
@@ -150,10 +147,11 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
     final rwy = (_runway / 10).round().toString().padLeft(2, '0');
     return GlassCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Expanded(child: SectionLabel('${l.t('fw.runway')} $rwy')),
-          Text('${a.windDir.round()}° · ${windKt.round()} kt', style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
-        ]),
+        CardHeading(
+          '${l.t('fw.runway')} $rwy',
+          trailing: Text('${a.windDir.round()}° · ${windKt.round()} kt',
+              style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
+        ),
         const SizedBox(height: 10),
         Row(children: [
           _RunwayDiagram(runway: _runway, windDir: a.windDir, windKt: windKt, size: 108),
@@ -186,7 +184,7 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
   Widget _windsAloft(AppLocalizations l, AviationData a) {
     return GlassCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        SectionLabel(l.t('fw.windsAloft')),
+        CardHeading(l.t('fw.windsAloft')),
         const SizedBox(height: 8),
         ...a.aloft.map((lvl) {
           final ice = icingRisk(lvl.temp, lvl.rh);
@@ -233,7 +231,7 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
 
     return GlassCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        SectionLabel(l.t('m.cloud')),
+        CardHeading(l.t('m.cloud')),
         const SizedBox(height: 8),
         deck(l.t('fw.deckHigh'), a.cloudHigh),
         deck(l.t('fw.deckMid'), a.cloudMid),
@@ -247,7 +245,7 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
     final isDay = [for (final hr in a.hours) hr.isDay];
     return GlassCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        SectionLabel(l.t('fw.timeline')),
+        CardHeading(l.t('fw.timeline')),
         const SizedBox(height: 12),
         HeatStrip(
           values: cats,
@@ -273,14 +271,8 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
     );
   }
 
-  Widget _disclaimer(AppLocalizations l) => GlassCard(
-        borderColor: AppColors.warning.withValues(alpha: 0.4),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(Icons.info_outline_rounded, size: 18, color: AppColors.warning),
-          const SizedBox(width: 10),
-          Expanded(child: Text(l.t('fw.disclaimer'), style: TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft))),
-        ]),
-      );
+  Widget _disclaimer(AppLocalizations l) =>
+      Notice(l.t('fw.disclaimer'), tone: NoticeTone.warn);
 }
 
 /// Category band scale (LIFR→VFR segments) with an animated marker at the value.

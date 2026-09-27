@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/glass_card.dart';
+import '../../../../core/design/glyph.dart';
+import '../../../../core/design/icon_tile.dart';
+import '../../../../core/design/pill.dart';
 import '../../../../shell/nav_provider.dart';
 import '../../../ai/domain/copilot_engine.dart';
 import '../../../severe/domain/alerts.dart';
@@ -37,11 +40,17 @@ class AiSummaryCard extends ConsumerWidget {
           const SizedBox(height: 12),
           Text(summarize(ctx), style: TextStyle(fontSize: 13.5, height: 1.5, color: AppColors.inkSoft)),
           const SizedBox(height: 12),
-          GestureDetector(
+          Semantics(
+            button: true,
+            label: context.l10n.t('lbl.askCopilot'),
+            child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+            borderRadius: BorderRadius.circular(14),
             onTap: () => ref.read(navIndexProvider.notifier).set(2),
             child: Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 11),
+              padding: const EdgeInsets.symmetric(vertical: 13),
               decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(14)),
               child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Text(context.l10n.t('lbl.askCopilot'), style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.primary)),
@@ -53,6 +62,8 @@ class AiSummaryCard extends ConsumerWidget {
                 ),
               ]),
             ),
+          ),
+          ),
           ),
         ],
       ),
@@ -69,12 +80,7 @@ class AlertsPreview extends ConsumerWidget {
     if (alerts.isEmpty) {
       return GlassCard(
         child: Row(children: [
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(color: AppColors.success.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(14)),
-            child: Icon(Icons.verified_user_rounded, color: AppColors.success),
-          ),
+          IconTile(Icons.verified_user_rounded, tint: AppColors.success, size: IconTileSize.lg),
           const SizedBox(width: 14),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -97,15 +103,10 @@ class AlertsPreview extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            Text(top.icon, style: const TextStyle(fontSize: 20)),
+            GlyphTile(top.icon, size: IconTileSize.md, tint: color),
             const SizedBox(width: 10),
             Expanded(child: Text(context.l10n.t(top.titleKey), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: color))),
-            if (alerts.length > 1)
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(color: color.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(20)),
-                child: Text('+${alerts.length - 1}', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: color)),
-              ),
+            if (alerts.length > 1) Pill('+${alerts.length - 1}', tint: color),
           ]),
           const SizedBox(height: 8),
           Text(topDetail, style: TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft)),

@@ -9,6 +9,7 @@ import '../../../../core/utils/units.dart';
 import '../../../../core/utils/weather_codes.dart';
 import '../../../../core/widgets/glass_card.dart';
 import '../../../../core/widgets/weather_glyph.dart';
+import '../../../../core/design/section_heading.dart';
 import '../../../weather/domain/entities/weather_entities.dart';
 
 class HourlyStrip extends StatelessWidget {
@@ -32,7 +33,7 @@ class HourlyStrip extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10),
             child: Row(children: [
-              Expanded(child: SectionLabel(context.l10n.t('sec.hourly'))),
+              Expanded(child: CardHeading(context.l10n.t('sec.hourly'))),
               if (forecast.daily.isNotEmpty) ...[
                 Icon(Icons.arrow_upward_rounded, size: 12, color: AppColors.hot),
                 Text(fmtTemp(forecast.daily.first.tempMax, units), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: isHotC(forecast.daily.first.tempMax) ? AppColors.danger : AppColors.hot)),
@@ -130,7 +131,7 @@ class DailyForecast extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              SectionLabel(context.l10n.t('sec.day15')),
+              CardHeading(context.l10n.t('sec.day15')),
               Text('${fmtTemp(weekMin, units)}  ·  ${fmtTemp(weekMax, units)}',
                   style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
             ],

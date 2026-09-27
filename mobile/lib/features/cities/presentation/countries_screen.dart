@@ -14,6 +14,7 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
+import '../../../core/design/view_scaffold.dart';
 import '../../outlook/presentation/outlook_screen.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
@@ -135,7 +136,7 @@ class _CountriesScreenState extends ConsumerState<CountriesScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: SkyAppBar(l.t('title.countries')),
+      appBar: const SkyAppBar(),
       body: WeatherBackground(
         kind: WeatherKind.clear,
         isDay: true,
@@ -163,8 +164,12 @@ class _CountriesScreenState extends ConsumerState<CountriesScreen> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(l.t('sub.countries'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
-                  const SizedBox(height: 12),
+                  ViewHeader(
+                    icon: Icons.flag_rounded,
+                    title: l.t('title.countries'),
+                    description: l.t('sub.countries'),
+                  ),
+                  const SizedBox(height: 16),
                   _searchField(l),
                   const SizedBox(height: 10),
                   _continentRow(l),

@@ -9,7 +9,9 @@ import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/sky_app_bar.dart';
+import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/explore_more.dart';
+import '../../../shell/view_links.dart';
 import '../domain/entities/weather_entities.dart';
 import '../domain/hourly_export.dart';
 import 'providers/weather_providers.dart';
@@ -31,9 +33,10 @@ class HourlyDetailScreen extends ConsumerWidget {
         ? <HourPoint>[]
         : forecast.hourly.where((h) => !h.time.isBefore(DateTime(now.year, now.month, now.day, now.hour))).take(48).toList();
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: SkyAppBar(l.t('title.hourlyDetail'), actions: [
+    return ViewScaffold(
+      icon: Icons.table_rows_rounded,
+      title: l.t('title.hourlyDetail'),
+      actions: [
         if (hours.isNotEmpty)
           IconButton(
             icon: const Icon(Icons.ios_share_rounded),
@@ -42,22 +45,24 @@ class HourlyDetailScreen extends ConsumerWidget {
               ShareParams(text: hourlyCsv(hours), subject: l.t('hourly.exported')),
             ),
           ),
-      ]),
+      ],
       // A failed forecast used to leave this screen spinning for ever: it read only the
       // data case, so an error and a still-loading load looked identical and neither
       // offered a way out.
-      body: async.hasError
-          ? ErrorRetry(
-              subtitle: l.t('lbl.checkConnection'),
-              onRetry: () => ref.invalidate(forecastProvider),
-            )
+      footer: ExploreMore(
+        title: exploreMoreTitle(context),
+        links: relatedTo(context, AppView.hourly),
+      ),
+      children: async.hasError
+          ? [
+              ErrorRetry(
+                subtitle: l.t('lbl.checkConnection'),
+                onRetry: () => ref.invalidate(forecastProvider),
+              ),
+            ]
           : forecast == null
-          ? const SkeletonList()
-          : SafeArea(
-              top: false,
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(12, 10, 12, 32),
-                children: [
+              ? const [SkeletonBlocks()]
+              : [
                   GlassCard(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     child: Column(
@@ -71,8 +76,6 @@ class HourlyDetailScreen extends ConsumerWidget {
                     ),
                   ),
                 ],
-              ),
-            ),
     );
   }
 

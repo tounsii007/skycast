@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/app_localizations.dart';
@@ -15,6 +14,9 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../../core/widgets/weather_glyph.dart';
+import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/pill.dart';
+import '../../../core/design/select_chip.dart';
 import '../../../shell/nav_provider.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
@@ -213,21 +215,23 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 10, 16, 2),
-                    child: Text(context.l10n.t('title.explore'), style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                    padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
+                    child: ViewHeader(
+                      icon: Icons.explore_rounded,
+                      title: context.l10n.t('title.explore'),
+                      description: context.l10n.t('sub.explore'),
+                    ),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                    child: Text(context.l10n.t('sub.explore'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
-                  ),
+                  // 44, not 38: the chips carry a platform-minimum touch target now,
+                  // and a row shorter than its children clips them.
                   SizedBox(
-                    height: 38,
-                    child: ListView(
+                    height: 44,
+                    child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       padding: const EdgeInsets.symmetric(horizontal: 16),
-                      children: TravelCat.values
-                          .map((c) => _catChip(context, c))
-                          .toList(),
+                      itemCount: TravelCat.values.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 8),
+                      itemBuilder: (context, i) => _catChip(context, TravelCat.values[i]),
                     ),
                   ),
                   if (_cat != TravelCat.warnings) ...[
@@ -289,18 +293,20 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
       (SortCrit.grilling, 'atv.grilling'),
     ];
     return SizedBox(
-      height: 32,
-      child: ListView(
+      height: 44,
+      child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        children: [
-          for (final (s, key) in items)
-            _pill(context.l10n.t(key), _sort == s, () {
-              if (_sort == s) return;
-              setState(() => _sort = s);
-              _resort();
-            }),
-        ],
+        itemCount: items.length,
+        separatorBuilder: (_, _) => const SizedBox(width: 8),
+        itemBuilder: (context, i) {
+          final (s, key) = items[i];
+          return _pill(context.l10n.t(key), _sort == s, () {
+            if (_sort == s) return;
+            setState(() => _sort = s);
+            _resort();
+          });
+        },
       ),
     );
   }
@@ -309,84 +315,57 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     if (_cat == TravelCat.nearby) {
       final labels = _radiusLabels(units);
       return SizedBox(
-        height: 32,
-        child: ListView(
+        height: 44,
+        child: ListView.separated(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          children: List.generate(labels.length, (i) => _pill(labels[i], _radiusIdx == i, () {
-                setState(() => _radiusIdx = i);
-              })),
+          itemCount: labels.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 8),
+          itemBuilder: (_, i) =>
+              _pill(labels[i], _radiusIdx == i, () => setState(() => _radiusIdx = i)),
         ),
       );
     }
     if (_cat == TravelCat.worldcup) {
       final eds = worldCupEditions(td.list('WORLDCUP'));
       return SizedBox(
-        height: 32,
-        child: ListView(
+        height: 44,
+        child: ListView.separated(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          children: eds.map((y) => _pill('$y', _wcYear == y, () => setState(() => _wcYear = y))).toList(),
+          itemCount: eds.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 8),
+          itemBuilder: (_, i) =>
+              _pill('${eds[i]}', _wcYear == eds[i], () => setState(() => _wcYear = eds[i])),
         ),
       );
     }
+    final regions = TravelRegion.values.where((r) => r != TravelRegion.arab).toList();
     return SizedBox(
-      height: 32,
-      child: ListView(
+      height: 44,
+      child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        children: TravelRegion.values
-            .where((r) => r != TravelRegion.arab)
-            .map((r) => _pill(context.l10n.t(_regionKeys[r]!), _region == r, () => setState(() => _region = r)))
-            .toList(),
+        itemCount: regions.length,
+        separatorBuilder: (_, _) => const SizedBox(width: 8),
+        itemBuilder: (context, i) => _pill(
+          context.l10n.t(_regionKeys[regions[i]]!),
+          _region == regions[i],
+          () => setState(() => _region = regions[i]),
+        ),
       ),
     );
   }
 
-  Widget _pill(String label, bool active, VoidCallback onTap) => Padding(
-        padding: const EdgeInsetsDirectional.only(end: 8),
-        child: GestureDetector(
-          onTap: () {
-            HapticFeedback.selectionClick();
-            onTap();
-          },
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-            decoration: BoxDecoration(
-              color: active ? AppColors.accent.withValues(alpha: 0.18) : AppColors.surface,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: active ? AppColors.accent.withValues(alpha: 0.5) : AppColors.border),
-            ),
-            child: Text(label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: active ? AppColors.accent : AppColors.inkSoft)),
-          ),
-        ),
+  Widget _pill(String label, bool active, VoidCallback onTap) =>
+      SelectChip(label: label, selected: active, onTap: onTap, tint: AppColors.accent);
+
+  Widget _catChip(BuildContext context, TravelCat c) => SelectChip(
+        label: context.l10n.t(_catKeys[c]!),
+        icon: _catIcons[c],
+        selected: _cat == c,
+        onTap: () => setState(() => _cat = c),
       );
-
-  Widget _catChip(BuildContext context, TravelCat c) {
-    final active = _cat == c;
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(end: 8),
-      child: GestureDetector(
-        onTap: () {
-          HapticFeedback.selectionClick();
-          setState(() => _cat = c);
-        },
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          decoration: BoxDecoration(
-            color: active ? AppColors.primary.withValues(alpha: 0.2) : AppColors.surface,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: active ? AppColors.primary.withValues(alpha: 0.5) : AppColors.border),
-          ),
-          child: Row(children: [
-            Icon(_catIcons[c], size: 16, color: active ? AppColors.primary : AppColors.inkSoft),
-            const SizedBox(width: 6),
-            Text(context.l10n.t(_catKeys[c]!), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: active ? AppColors.primary : AppColors.inkSoft)),
-          ]),
-        ),
-      ),
-    );
-  }
 
   String _scoreKey(int s) => switch (s) {
         >= 80 => 'score.excellent',
@@ -461,22 +440,10 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
               if (showWarn && warnSev > 0)
                 Tooltip(
                   message: '${warnSev >= 2 ? context.l10n.t('sev.warning') : context.l10n.t('sev.watch')} · $warnCause',
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                    decoration: BoxDecoration(color: warnColor.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(20)),
-                    child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      Icon(Icons.warning_amber_rounded, size: 11, color: warnColor),
-                      const SizedBox(width: 3),
-                      Text(warnCause, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: warnColor)),
-                    ]),
-                  ),
+                  child: Pill(warnCause, tint: warnColor, icon: Icons.warning_amber_rounded),
                 )
               else if (i == 0)
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                  decoration: BoxDecoration(color: AppColors.success.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(20)),
-                  child: Text(context.l10n.t('exp.topPick'), style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.success)),
-                ),
+                Pill(context.l10n.t('exp.topPick'), tint: AppColors.success),
             ],
           ),
           const SizedBox(height: 14),

@@ -7,8 +7,14 @@ import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/charts.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
-import '../../../core/widgets/sky_app_bar.dart';
-import '../../../core/widgets/weather_background.dart';
+import '../../../core/design/glyph.dart';
+import '../../../core/design/icon_tile.dart';
+import '../../../core/design/section_heading.dart';
+import '../../../core/design/notice.dart';
+import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/explore_more.dart';
+import '../../../core/design/pill.dart';
+import '../../../shell/view_links.dart';
 import '../../home/presentation/widgets/nowcast_card.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
@@ -28,25 +34,24 @@ class SevereScreen extends ConsumerWidget {
     final alerts = forecast == null ? <WeatherAlert>[] : deriveAlerts(forecast, air);
     final official = ref.watch(officialWarningsProvider).asData?.value ?? const <OfficialWarning>[];
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: SkyAppBar(l.t('title.severe')),
-      body: WeatherBackground(
-        kind: forecast != null ? weatherKind(forecast.current.weatherCode) : WeatherKind.clear,
-        isDay: forecast?.current.isDay ?? true,
-        child: RefreshIndicator(
-          color: AppColors.primary,
-          backgroundColor: AppColors.surface,
-          onRefresh: () async {
-            ref.invalidate(forecastProvider);
-            ref.invalidate(airQualityProvider);
-            await ref.read(forecastProvider.future);
-          },
-          child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-        children: [
-          Text(l.t('sub.severe'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
-          const SizedBox(height: 14),
+    return ViewScaffold(
+      icon: Icons.warning_amber_rounded,
+      title: l.t('title.severe'),
+      description: l.t('sub.severe'),
+      tint: AppColors.warning,
+      backgroundKind: forecast != null ? weatherKind(forecast.current.weatherCode) : WeatherKind.clear,
+      backgroundIsDay: forecast?.current.isDay ?? true,
+      onRefresh: () async {
+        ref.invalidate(forecastProvider);
+        ref.invalidate(airQualityProvider);
+        await ref.read(forecastProvider.future);
+      },
+      note: forecast == null ? null : FreshnessNote(l.t('severe.source')),
+      footer: ExploreMore(
+        title: exploreMoreTitle(context),
+        links: relatedTo(context, AppView.severe),
+      ),
+      children: [
           // A failed forecast used to spin here for ever: the screen read only the data
           // case, so an error and a still-loading load looked identical — and this is
           // the screen a user opens BECAUSE they expect bad weather.
@@ -70,8 +75,7 @@ class SevereScreen extends ConsumerWidget {
             const SizedBox(height: 16),
             // OFFICIAL government warnings first — these are real, not estimates.
             if (official.isNotEmpty) ...[
-              SectionLabel(l.t('sec.officialWarnings')),
-              const SizedBox(height: 10),
+              SectionHeading(l.t('sec.officialWarnings'), top: 0),
               ...official.asMap().entries.map((e) => _officialCard(l, e.value, e.key)),
               const SizedBox(height: 22),
             ],
@@ -80,24 +84,14 @@ class SevereScreen extends ConsumerWidget {
             if (alerts.isEmpty && official.isEmpty)
               _allClear(l)
             else if (alerts.isNotEmpty) ...[
-              SectionLabel(l.t('sec.activeAlerts')),
-              const SizedBox(height: 10),
+              SectionHeading(l.t('sec.activeAlerts'), top: 0),
               ...alerts.asMap().entries.map((e) => _alertCard(l, e.value, e.key)),
             ],
           ],
           const SizedBox(height: 22),
-          SectionLabel(l.t('sec.safety')),
-          const SizedBox(height: 10),
+          SectionHeading(l.t('sec.safety'), top: 0),
           ...['safe.1', 'safe.2', 'safe.3'].map((k) => _safetyTip(l.t(k))),
-          if (forecast != null) ...[
-            const SizedBox(height: 18),
-            Text(l.t('severe.source'),
-                style: TextStyle(fontSize: 11.5, height: 1.4, color: AppColors.inkDim.withValues(alpha: 0.85))),
-          ],
         ],
-      ),
-      ),
-      ),
     );
   }
 
@@ -146,7 +140,7 @@ class SevereScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SectionLabel(l.t('sec.hazards')),
+          CardHeading(l.t('sec.hazards')),
           const SizedBox(height: 12),
           Builder(builder: (context) {
             final sev = hourlySeverity(forecast);
@@ -204,29 +198,13 @@ class SevereScreen extends ConsumerWidget {
     );
   }
 
-  Widget _disclaimer(AppLocalizations l) => GlassCard(
-        borderColor: AppColors.warning.withValues(alpha: 0.45),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Padding(
-            padding: EdgeInsets.only(top: 1),
-            child: Icon(Icons.info_outline_rounded, size: 18, color: AppColors.warning),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(l.t('severe.disclaimer'),
-                style: TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft)),
-          ),
-        ]),
-      );
+  Widget _disclaimer(AppLocalizations l) =>
+      Notice(l.t('severe.disclaimer'), tone: NoticeTone.warn);
 
   Widget _allClear(AppLocalizations l) => GlassCard(
         strong: true,
         child: Column(children: [
-          Container(
-            width: 64, height: 64,
-            decoration: BoxDecoration(color: AppColors.success.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(20)),
-            child: Icon(Icons.verified_user_rounded, color: AppColors.success, size: 32),
-          ),
+          IconTile(Icons.verified_user_rounded, tint: AppColors.success, size: IconTileSize.xl),
           const SizedBox(height: 14),
           Text(l.t('lbl.allClear'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.ink)),
           const SizedBox(height: 4),
@@ -243,15 +221,10 @@ class SevereScreen extends ConsumerWidget {
         borderColor: color.withValues(alpha: 0.5),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Text(a.icon, style: const TextStyle(fontSize: 22)),
+            GlyphTile(a.icon, size: IconTileSize.md, tint: color),
             const SizedBox(width: 10),
             Expanded(child: Text(l.t(a.titleKey), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: color))),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(color: color.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(20)),
-              child: Text('${l.t('lbl.estimated')} · ${l.t('sev.${a.severity.name}')}',
-                  style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: color)),
-            ),
+            Pill('${l.t('lbl.estimated')} · ${l.t('sev.${a.severity.name}')}', tint: color),
           ]),
           const SizedBox(height: 8),
           Text(detail, style: TextStyle(fontSize: 13, height: 1.45, color: AppColors.inkSoft)),
@@ -274,14 +247,10 @@ class SevereScreen extends ConsumerWidget {
         borderColor: color.withValues(alpha: 0.6),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Text(w.icon, style: const TextStyle(fontSize: 22)),
+            GlyphTile(w.icon, size: IconTileSize.md, tint: color),
             const SizedBox(width: 10),
             Expanded(child: Text(w.title, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: color))),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(color: color.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(20)),
-              child: Text(badge, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: color)),
-            ),
+            Pill(badge, tint: color),
           ]),
           if (body.isNotEmpty) ...[
             const SizedBox(height: 8),

@@ -59,6 +59,7 @@ import { weatherTheme } from "@/lib/weather/themes";
 import { resolveLocationHero } from "@/lib/images/resolver";
 import { lookupPolicy } from "@/lib/images/lookup-gate";
 import { HourlyForecast, type HourCell } from "@/components/weather/HourlyForecast";
+import { stundenFenster } from "@/lib/weather/current-hour";
 import { TodayConditions, type TodayItem } from "@/components/weather/TodayConditions";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { WeatherAlerts } from "@/components/weather/WeatherAlerts";
@@ -304,8 +305,11 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   };
   const feels = Number.isFinite(c.apparentTemperature) && Math.abs(c.apparentTemperature - c.temperature) >= 1 ? c.apparentTemperature : null;
 
-  const startIdx = Math.max(0, fc.hourly.findIndex((h) => h.time >= c.time));
-  const hours = fc.hourly.slice(startIdx, startIdx + 24);
+  // Hier stand `findIndex(zeit >= jetzt)`: das trifft ausser exakt zur vollen Stunde IMMER
+  // die naechste Stunde — und Position 0 bekam trotzdem das Etikett "Jetzt". Am 27.09.2026
+  // stand dort um 10:45 die 11-Uhr-Prognose (18,3 Grad) neben einer Messung von 17,6.
+  // Dieselbe Rechnung wie in der Uebersicht, siehe lib/weather/current-hour.
+  const { startIdx, hours, jetztIdx } = stundenFenster(fc.hourly, c.time, 24);
   // Per-day wind range (min–max sustained km/h) folded out of the hourly series,
   // keyed by ISO date — the daily payload only carries the max, so the low end is
   // derived here. Falls back to windSpeedMax for days the hourly window misses.
@@ -435,17 +439,20 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
    * die Lage.
    */
   const heroHours: HourCell[] = hours.slice(0, 24).map((h, i) => {
-    const hLabel = i === 0 ? appS["lbl.now"] : fmtZoned(h.time, bcp, { hour: "numeric" }, fc.timezone);
+    const istJetzt = i === jetztIdx;
+    const hLabel = istJetzt ? appS["lbl.now"] : fmtZoned(h.time, bcp, { hour: "numeric" }, fc.timezone);
     const pop = round(h.precipitationProbability);
+    // "Jetzt" traegt die Messung — dieselbe Zahl, die der Hero darueber zeigt.
+    const grad = istJetzt && Number.isFinite(c.temperature) ? c.temperature : h.temperature;
     return {
       key: h.time,
       label: hLabel,
-      temp: `${fmtNum(round(h.temperature), bcp)}°`,
+      temp: `${fmtNum(round(grad), bcp)}°`,
       icon: <WeatherIcon code={h.weatherCode} isDay={h.isDay} className="size-8 text-ink-soft" aria-hidden="true" />,
       // Erst ab 20 %: darunter sagt die Zahl nichts, was der Wetterzustand nicht schon sagt,
       // und sie kostet auf einer 64 px schmalen Kachel eine ganze Zeile.
       pop: pop >= 20 ? fmtPercent(pop, bcp) : undefined,
-      ariaLabel: `${hLabel}, ${fmtNum(round(h.temperature), bcp)} °C, ${condOf(h.weatherCode)}`,
+      ariaLabel: `${hLabel}, ${fmtNum(round(grad), bcp)} °C, ${condOf(h.weatherCode)}`,
     };
   });
 

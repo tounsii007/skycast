@@ -72,8 +72,9 @@ void main() {
     await t.pump(const Duration(seconds: 1));
     expect(t.takeException(), isNull);
     expect(find.byType(ClimateScreen), findsOneWidget);
-    // The best-time section builds and shows its localized heading. SectionLabel
-    // upper-cases it; with no delegate, l10n falls to the 'en' string.
-    expect(find.text('MONTH-BY-MONTH WEATHER'), findsOneWidget);
+    // The best-time section builds and shows its localized heading. CardHeading sets
+    // it as written — the capitals went with SectionLabel in v1.55; with no delegate,
+    // l10n falls to the 'en' string.
+    expect(find.text('Month-by-month weather'), findsOneWidget);
   });
 }

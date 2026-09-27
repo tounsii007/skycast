@@ -125,7 +125,14 @@ class ForecastFeedbackCard extends ConsumerWidget {
     required Color color,
     required Verdict verdict,
   }) {
-    return GestureDetector(
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: Material(
+      color: Colors.transparent,
+      child: InkWell(
+      borderRadius: BorderRadius.circular(14),
       onTap: () {
         HapticFeedback.selectionClick();
         ref.read(feedbackControllerProvider).vote(
@@ -144,6 +151,8 @@ class ForecastFeedbackCard extends ConsumerWidget {
           const SizedBox(width: 8),
           Text(label, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: color)),
         ]),
+      ),
+      ),
       ),
     );
   }

@@ -6,7 +6,11 @@ import '../../../core/providers/app_providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/units.dart';
 import '../../../core/widgets/glass_card.dart';
-import '../../../core/widgets/sky_app_bar.dart';
+import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/notice.dart';
+import '../../../core/widgets/error_retry.dart';
+import '../../../core/design/explore_more.dart';
+import '../../../shell/view_links.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../weather/presentation/widgets/city_search_sheet.dart';
@@ -74,58 +78,57 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final units = ref.watch(unitsProvider);
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: SkyAppBar(l.t('title.compare'), actions: [
+    return ViewScaffold(
+      icon: Icons.compare_arrows_rounded,
+      title: l.t('title.compare'),
+      description: l.t('sub.compare'),
+      tint: AppColors.violet,
+      actions: [
         if (_a != null && _b != null)
           IconButton(
             icon: const Icon(Icons.swap_horiz_rounded),
             tooltip: l.t('cmp.swap'),
             onPressed: _swap,
           ),
-      ]),
-      body: SafeArea(
-        top: false,
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 40),
-          children: [
-            Text(l.t('sub.compare'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
-            const SizedBox(height: 14),
-            Row(children: [
-              Expanded(child: _slot(l, _a, true)),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: Text(l.t('cmp.vs'), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.inkDim)),
-              ),
-              Expanded(child: _slot(l, _b, false)),
-            ]),
-            const SizedBox(height: 16),
-            if (_future == null)
-              _hint(l)
-            else
-              FutureBuilder<List<CurrentBrief?>>(
-                future: _future,
-                builder: (context, snap) {
-                  if (snap.connectionState != ConnectionState.done) {
-                    return const Padding(padding: EdgeInsets.all(40), child: Center(child: CircularProgressIndicator()));
-                  }
-                  final data = snap.data ?? const [];
-                  final a = data.isNotEmpty ? data[0] : null;
-                  final b = data.length > 1 ? data[1] : null;
-                  if (a == null || b == null) return _error(l);
-                  return _results(l, units, a, b);
-                },
-              ),
-          ],
-        ),
+      ],
+      footer: ExploreMore(
+        title: exploreMoreTitle(context),
+        links: relatedTo(context, AppView.compare),
       ),
+      children: [
+        Row(children: [
+          Expanded(child: _slot(l, _a, true)),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: Text(l.t('cmp.vs'), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.inkDim)),
+          ),
+          Expanded(child: _slot(l, _b, false)),
+        ]),
+        const SizedBox(height: 16),
+        if (_future == null)
+          _hint(l)
+        else
+          FutureBuilder<List<CurrentBrief?>>(
+            future: _future,
+            builder: (context, snap) {
+              if (snap.connectionState != ConnectionState.done) {
+                return const Padding(padding: EdgeInsets.all(40), child: Center(child: CircularProgressIndicator()));
+              }
+              final data = snap.data ?? const [];
+              final a = data.isNotEmpty ? data[0] : null;
+              final b = data.length > 1 ? data[1] : null;
+              if (a == null || b == null) return _error(l);
+              return _results(l, units, a, b);
+            },
+          ),
+      ],
     );
   }
 
   Widget _slot(AppLocalizations l, GeoPlace? p, bool isA) {
-    return GestureDetector(
-      onTap: () => _pick(isA),
-      child: GlassCard(
+    return GlassCard(
+        onTap: () => _pick(isA),
+        semanticLabel: p?.name ?? l.t(isA ? 'cmp.pickA' : 'cmp.pickB'),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
         child: Column(children: [
           Icon(p == null ? Icons.add_location_alt_outlined : Icons.location_on_rounded,
@@ -142,36 +145,20 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
             Text(p.country, maxLines: 1, overflow: TextOverflow.ellipsis,
                 style: TextStyle(fontSize: 11.5, color: AppColors.inkDim)),
         ]),
-      ),
     );
   }
 
-  Widget _hint(AppLocalizations l) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 40),
-        child: Center(
-          child: Text(l.t('cmp.pickB'),
-              style: TextStyle(fontSize: 13.5, color: AppColors.inkDim)),
-        ),
-      );
+  /// Nothing is wrong yet — the view is waiting on the reader. A framed aside says
+  /// that; forty pixels of grey air in the middle of an empty page does not.
+  Widget _hint(AppLocalizations l) =>
+      Notice(l.t('cmp.pickB'), icon: Icons.add_location_alt_outlined);
 
   /// A fetch for one of the two places failed — offer a retry rather than the
-  /// misleading "pick a place" hint.
-  Widget _error(AppLocalizations l) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 32),
-        child: Center(
-          child: Column(children: [
-            Icon(Icons.cloud_off_rounded, size: 28, color: AppColors.inkDim),
-            const SizedBox(height: 10),
-            Text(l.t('lbl.couldntLoad'),
-                style: TextStyle(fontSize: 13.5, color: AppColors.inkDim)),
-            const SizedBox(height: 12),
-            TextButton.icon(
-              onPressed: () => setState(_refresh),
-              icon: const Icon(Icons.refresh_rounded, size: 18),
-              label: Text(l.t('lbl.retry')),
-            ),
-          ]),
-        ),
+  /// misleading "pick a place" hint. ErrorRetry is the app's one error state; this
+  /// was a second, hand-built copy of it with a smaller icon and no subtitle.
+  Widget _error(AppLocalizations l) => ErrorRetry(
+        subtitle: l.t('lbl.checkConnection'),
+        onRetry: () => setState(_refresh),
       );
 
   Widget _results(AppLocalizations l, UnitSystem units, CurrentBrief a, CurrentBrief b) {

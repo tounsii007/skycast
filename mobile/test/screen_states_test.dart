@@ -43,6 +43,12 @@ import 'package:weathervio_mobile/features/profile/presentation/profile_screen.d
 import 'package:weathervio_mobile/features/weather/domain/entities/weather_entities.dart';
 import 'package:weathervio_mobile/features/weather/presentation/hourly_detail_screen.dart';
 import 'package:weathervio_mobile/features/weather/presentation/providers/weather_providers.dart';
+import 'package:weathervio_mobile/features/severe/presentation/severe_screen.dart';
+import 'package:weathervio_mobile/features/flood/presentation/flood_screen.dart';
+import 'package:weathervio_mobile/features/compare/presentation/compare_screen.dart';
+import 'package:weathervio_mobile/features/air_quality/presentation/pollen_screen.dart';
+import 'package:weathervio_mobile/features/air_quality/presentation/air_quality_screen.dart';
+import 'package:weathervio_mobile/core/design/explore_more.dart';
 
 // ---------------------------------------------------------------- fixtures
 
@@ -307,12 +313,12 @@ void main() {
     testWidgets('renders the season summary once the forecast is in', (t) async {
       await _pump(t, const AnalyticsScreen());
       expect(find.byType(AnalyticsScreen), findsOneWidget);
-      expect(find.byType(SkeletonList), findsNothing);
+      expect(find.byType(Skeleton), findsNothing);
     });
 
     testWidgets('waits with a skeleton, not a spinner', (t) async {
       await _pump(t, const AnalyticsScreen(), state: Load.pending);
-      expect(find.byType(SkeletonList), findsOneWidget);
+      expect(find.byType(Skeleton), findsWidgets);
     });
 
     testWidgets('offers a retry when the forecast fails', (t) async {
@@ -332,7 +338,7 @@ void main() {
       await _pump(t, const AviationScreen(), state: Load.pending, extra: [
         aviationProvider.overrideWith((ref) => Completer<AviationData>().future),
       ]);
-      expect(find.byType(SkeletonList), findsOneWidget);
+      expect(find.byType(Skeleton), findsWidgets);
     });
 
     testWidgets('offers a retry when the levels fail', (t) async {
@@ -352,7 +358,7 @@ void main() {
       await _pump(t, const LongrangeScreen(), state: Load.pending, extra: [
         longrangeProvider.overrideWith((ref) => Completer<LongrangeData>().future),
       ]);
-      expect(find.byType(SkeletonList), findsOneWidget);
+      expect(find.byType(Skeleton), findsWidgets);
     });
 
     testWidgets('offers a retry when the spine fails', (t) async {
@@ -372,7 +378,7 @@ void main() {
       await _pump(t, const ProScreen(), state: Load.pending, extra: [
         proDataProvider.overrideWith((ref) => Completer<ProData>().future),
       ]);
-      expect(find.byType(SkeletonList), findsOneWidget);
+      expect(find.byType(Skeleton), findsWidgets);
     });
 
     testWidgets('offers a retry when the pro fields fail', (t) async {
@@ -392,7 +398,7 @@ void main() {
       await _pump(t, const HistoryScreen(), state: Load.pending, extra: [
         historyProvider.overrideWith((ref, days) => Completer<History>().future),
       ]);
-      expect(find.byType(SkeletonList), findsOneWidget);
+      expect(find.byType(Skeleton), findsWidgets);
     });
 
     testWidgets('offers a retry when the archive fails', (t) async {
@@ -412,7 +418,7 @@ void main() {
       await _pump(t, const ClimateScreen(), state: Load.pending, extra: [
         climateProvider.overrideWith((ref) => Completer<ClimateData>().future),
       ]);
-      expect(find.byType(SkeletonList), findsOneWidget);
+      expect(find.byType(Skeleton), findsWidgets);
     });
   });
 
@@ -424,7 +430,7 @@ void main() {
 
     testWidgets('waits with a skeleton', (t) async {
       await _pump(t, const HourlyDetailScreen(), state: Load.pending);
-      expect(find.byType(SkeletonList), findsOneWidget);
+      expect(find.byType(Skeleton), findsWidgets);
     });
 
     testWidgets('offers a retry when the forecast fails', (t) async {
@@ -484,6 +490,48 @@ void main() {
       expect(find.byType(OutlookScreen), findsOneWidget);
       expect(find.byType(CircularProgressIndicator), findsNothing);
       expect(find.byType(ErrorRetry), findsNothing);
+    });
+  });
+
+  // ------------------------------------------------------------------ dead ends
+  //
+  // Each pushed view closes with an ExploreMore card naming three neighbours. The card
+  // hangs off the page FRAME rather than off the data branch, and this is the state
+  // that proves it: the load failed, the body is one error card, and the reader stuck
+  // there still has somewhere to go. Before v1.56.5 the card sat inside `data:` and was
+  // missing from exactly this screen.
+  group('no view is a dead end when the load fails', () {
+    final views = <String, Widget>{
+      'AirQuality': const AirQualityScreen(),
+      'Pollen': const PollenScreen(),
+      'Severe': const SevereScreen(),
+      'Flood': const FloodScreen(),
+      'Climate': const ClimateScreen(),
+      'History': const HistoryScreen(),
+      'Longrange': const LongrangeScreen(),
+      'Aviation': const AviationScreen(),
+      'Pro': const ProScreen(),
+      'Analytics': const AnalyticsScreen(),
+      'Hourly': const HourlyDetailScreen(),
+      'Compare': const CompareScreen(),
+    };
+    for (final e in views.entries) {
+      testWidgets('${e.key} still offers its neighbours', (t) async {
+        await _pump(t, e.value, state: Load.failed);
+        expect(find.byType(ExploreMore), findsOneWidget, reason: e.key);
+        // Three rows, each of them a way out.
+        expect(find.byIcon(Icons.chevron_right_rounded), findsNWidgets(3), reason: e.key);
+      });
+    }
+
+    // The outlook reads its cities from an asset rather than the network, so the
+    // stubbed 404 never reaches it — its failure has to be asked for.
+    testWidgets('Outlook still offers its neighbours', (t) async {
+      await _pump(t, const OutlookScreen(), state: Load.failed, extra: [
+        worldCitiesProvider.overrideWith((ref) async => throw StateError('no assets')),
+      ]);
+      expect(find.byType(ExploreMore), findsOneWidget);
+      expect(find.byIcon(Icons.chevron_right_rounded), findsNWidgets(3));
     });
   });
 }

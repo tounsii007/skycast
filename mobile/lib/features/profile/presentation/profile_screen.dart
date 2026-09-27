@@ -12,24 +12,15 @@ import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/weather_background.dart';
-import '../../analytics/presentation/analytics_screen.dart';
-import '../../air_quality/presentation/air_quality_screen.dart';
-import '../../air_quality/presentation/pollen_screen.dart';
-import '../../aviation/presentation/aviation_screen.dart';
+import '../../../core/design/section_heading.dart';
+import '../../../core/design/tokens.dart';
+import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/segmented_row.dart';
 import '../../cities/presentation/cities_screen.dart';
-import '../../cities/presentation/countries_screen.dart';
-import '../../compare/presentation/compare_screen.dart';
-import '../../flood/presentation/flood_screen.dart';
-import '../../weather/presentation/hourly_detail_screen.dart';
-import '../../climate/presentation/climate_screen.dart';
-import '../../history/presentation/history_screen.dart';
-import '../../longrange/presentation/longrange_screen.dart';
-import '../../outlook/presentation/outlook_screen.dart';
-import '../../pro/presentation/pro_screen.dart';
-import '../../severe/presentation/severe_screen.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../weather/presentation/widgets/city_search_sheet.dart';
 import 'connection_sheet.dart';
+import '../../../shell/view_links.dart';
 
 /// App version read from the bundle (pubspec) at runtime — never goes stale.
 final appVersionProvider =
@@ -58,8 +49,8 @@ class ProfileScreen extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 120),
           children: [
-            Text(l.t('title.settings'), style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.ink)),
-            const SizedBox(height: 16),
+            ViewHeader(icon: Icons.tune_rounded, title: l.t('title.settings')),
+            const SizedBox(height: 18),
             GlassCard(
               strong: true,
               child: Row(children: [
@@ -102,51 +93,20 @@ class ProfileScreen extends ConsumerWidget {
             _section(l.t('sec.centers')),
             GlassCard(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+              // Fifteen hand-written rows, each repeating a glyph, an l10n key and a
+              // route that view_links.dart already holds — and the one place where the
+              // list and the view it opens could drift apart on the name. Generated
+              // now, in the enum's own order.
               child: Column(children: [
-                _tile(Icons.workspace_premium_rounded, l.t('center.pro'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ProScreen()))),
-                _divider(),
-                _tile(Icons.flight_rounded, l.t('page.flightTitle'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AviationScreen()))),
-                _divider(),
+                // The map is a TAB, not a pushed view: it is reached sideways, so it
+                // cannot come out of the same table.
                 _tile(Icons.public_rounded, l.t('center.cities'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CitiesScreen()))),
-                _divider(),
-                _tile(Icons.compare_arrows_rounded, l.t('center.compare'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CompareScreen()))),
-                _divider(),
-                _tile(Icons.flag_rounded, l.t('title.countries'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CountriesScreen()))),
-                _divider(),
-                _tile(Icons.calendar_month_rounded, l.t('center.outlook'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const OutlookScreen()))),
-                _divider(),
-                _tile(Icons.timeline_rounded, l.t('page.longrangeTitle'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const LongrangeScreen()))),
-                _divider(),
-                _tile(Icons.bar_chart_rounded, l.t('title.analytics'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AnalyticsScreen()))),
-                _divider(),
-                _tile(Icons.table_rows_rounded, l.t('title.hourlyDetail'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HourlyDetailScreen()))),
-                _divider(),
-                _tile(Icons.history_rounded, l.t('page.historyTitle'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const HistoryScreen()))),
-                _divider(),
-                _tile(Icons.eco_outlined, l.t('page.climateTitle'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const ClimateScreen()))),
-                _divider(),
-                _tile(Icons.eco_rounded, l.t('title.airQuality'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AirQualityScreen()))),
-                _divider(),
-                _tile(Icons.local_florist_rounded, l.t('sec.pollen'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PollenScreen()))),
-                _divider(),
-                _tile(Icons.warning_amber_rounded, l.t('title.severe'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SevereScreen()))),
-                _divider(),
-                _tile(Icons.water_rounded, l.t('common.floodRisk'),
-                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const FloodScreen()))),
+                    onTap: () => Navigator.of(context)
+                        .push(MaterialPageRoute(builder: (_) => const CitiesScreen()))),
+                for (final v in AppView.values) ...[
+                  _divider(),
+                  _tile(v.icon, l.t(v.titleKey), onTap: () => v.open(context)),
+                ],
               ]),
             ),
             const SizedBox(height: 18),
@@ -204,7 +164,7 @@ class ProfileScreen extends ConsumerWidget {
           children: [
             Container(width: 40, height: 4, decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(2))),
             const SizedBox(height: 10),
-            Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: SectionLabel(l.t('set.language'))),
+            SectionHeading(l.t('set.language'), top: Sp.sm),
             Flexible(
               child: ListView(
                 shrinkWrap: true,
@@ -255,7 +215,7 @@ class ProfileScreen extends ConsumerWidget {
           children: [
             Container(width: 40, height: 4, decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(2))),
             const SizedBox(height: 10),
-            Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: SectionLabel(l.t('set.appearance'))),
+            SectionHeading(l.t('set.appearance'), top: Sp.sm),
             _themeOption(context, ref, ThemeMode.system, Icons.brightness_auto_rounded, l.t('set.system'), current == ThemeMode.system),
             _themeOption(context, ref, ThemeMode.light, Icons.light_mode_rounded, l.t('set.themeLight'), current == ThemeMode.light),
             _themeOption(context, ref, ThemeMode.dark, Icons.dark_mode_rounded, l.t('set.themeDark'), current == ThemeMode.dark),
@@ -288,7 +248,7 @@ class ProfileScreen extends ConsumerWidget {
     );
   }
 
-  Widget _section(String t) => Padding(padding: const EdgeInsetsDirectional.only(start: 6, bottom: 10), child: SectionLabel(t));
+  Widget _section(String t) => SectionHeading(t, top: 0);
 
   Widget _divider() => Divider(color: AppColors.border, height: 1, indent: 56);
 
@@ -320,23 +280,20 @@ class _UnitsTile extends StatelessWidget {
     return ListTile(
       leading: Icon(Icons.straighten_rounded, color: AppColors.inkSoft, size: 22),
       title: Text(context.l10n.t('set.units'), style: TextStyle(fontSize: 14.5, color: AppColors.ink)),
-      trailing: Container(
-        padding: const EdgeInsets.all(3),
-        decoration: BoxDecoration(color: AppColors.background, borderRadius: BorderRadius.circular(10)),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          _seg('°C', units == UnitSystem.metric, () => onChange(UnitSystem.metric)),
-          _seg('°F', units == UnitSystem.imperial, () => onChange(UnitSystem.imperial)),
-        ]),
+      // Was two GestureDetectors around Containers: no ripple, no "one of two" role
+      // for a screen reader, and a target about 29 px high — the most-used control in
+      // the settings, and the least operable one.
+      trailing: SizedBox(
+        width: 118,
+        child: SegmentedRow<UnitSystem>(
+          value: units,
+          onChanged: onChange,
+          segments: const [
+            Segment(UnitSystem.metric, label: '°C'),
+            Segment(UnitSystem.imperial, label: '°F'),
+          ],
+        ),
       ),
     );
   }
-
-  Widget _seg(String label, bool active, VoidCallback onTap) => GestureDetector(
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-          decoration: BoxDecoration(color: active ? AppColors.primary : Colors.transparent, borderRadius: BorderRadius.circular(8)),
-          child: Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: active ? Colors.white : AppColors.inkDim)),
-        ),
-      );
 }

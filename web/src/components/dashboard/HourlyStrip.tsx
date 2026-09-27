@@ -12,6 +12,7 @@ import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition, effectivePop } from "@/lib/weather-codes";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { HourlyForecast, type HourCell } from "@/components/weather/HourlyForecast";
+import { stundenFenster } from "@/lib/weather/current-hour";
 import { Skeleton } from "@/components/ui/Skeleton";
 
 export function HourlyStrip() {
@@ -28,11 +29,17 @@ export function HourlyStrip() {
   // Today's daily extremes (same source the hero shows), so the strip header
   // frames each hour against the day's low / high.
   const today = forecast.daily[0];
-  const now = new Date(forecast.current.time).getTime();
-  const hours = forecast.hourly
-    .map((h, i) => ({ ...h, i }))
-    .filter((h) => new Date(h.time).getTime() >= now - 3600_000)
-    .slice(0, 24);
+  // Die laufende Stunde kommt aus lib/weather/current-hour — derselben Rechnung, die die
+  // Ortsseite benutzt. Hier stand `filter(zeit >= jetzt - 1h)`, was exakt zur vollen Stunde
+  // die VERGANGENE Stunde durchliess und ihr das Etikett "Jetzt" gab; die Ortsseite nahm
+  // `findIndex(zeit >= jetzt)` und lag dadurch fast immer eine Stunde in der Zukunft. Am
+  // 27.09.2026 zeigten die beiden Flaechen deshalb 15,5 und 18,3 Grad fuer denselben
+  // Moment — neben einer Messung von 17,6.
+  const { hours, jetztIdx } = stundenFenster(
+    forecast.hourly.map((h, i) => ({ ...h, i })),
+    forecast.current.time,
+    24,
+  );
 
   const sh = hours[Math.min(sel, hours.length - 1)] ?? hours[0];
   const selTime = sh ? fmtZoned(sh.time, tag, { hour: "2-digit", minute: "2-digit" }, forecast.timezone) : "";
@@ -49,12 +56,20 @@ export function HourlyStrip() {
    * steht eine Handbreit darunter in der Detailtafel, mit Boe und Einheit.
    */
   const zellen: HourCell[] = hours.map((h, idx) => {
-    const label = idx === 0 ? t("lbl.now") : fmtZoned(h.time, tag, { hour: "numeric" }, forecast.timezone);
+    const istJetzt = idx === jetztIdx;
+    const label = istJetzt ? t("lbl.now") : fmtZoned(h.time, tag, { hour: "numeric" }, forecast.timezone);
     const pp = Math.round(effectivePop(h.precipitationProbability, h.weatherCode, h.precipitation));
+    // "Jetzt" traegt die MESSUNG, nicht den Stundenwert des Modells. Der Stundenwert ist ein
+    // Mittel ueber sechzig Minuten; direkt unter einem Hero, der die Messung zeigt, sind das
+    // zwei Zahlen fuer denselben Moment (gemessen 2,1 Grad auseinander). Jede andere Stunde
+    // bleibt die Prognose — etwas anderes gibt es fuer sie nicht.
+    const grad = istJetzt && Number.isFinite(forecast.current.temperature)
+      ? forecast.current.temperature
+      : h.temperature;
     return {
       key: h.time,
       label,
-      temp: fmtTemp(h.temperature, units, true, tag),
+      temp: fmtTemp(grad, units, true, tag),
       // DASSELBE Symbol wie auf der Ortsseite — statisch, aus dem Haus-Symbolsatz.
       //
       // Hier stand das animierte, illustrative. Nebeneinander gelegt sahen die beiden
@@ -82,7 +97,7 @@ export function HourlyStrip() {
       // also auch nicht als Beispiel stehen.)
       pop: pp >= 20 ? fmtPercent(pp, tag) : undefined,
       active: idx === sel,
-      ariaLabel: `${label}, ${fmtTemp(h.temperature, units, true, tag)}, ${localizedCondition(h.weatherCode, code)}`,
+      ariaLabel: `${label}, ${fmtTemp(grad, units, true, tag)}, ${localizedCondition(h.weatherCode, code)}`,
       onSelect: () => setSel(idx),
     };
   });

@@ -10,6 +10,8 @@ import '../../../../core/widgets/arc_gauge.dart';
 import '../../../../core/widgets/card_edge.dart';
 import '../../../../core/widgets/charts.dart';
 import '../../../../core/widgets/glass_card.dart';
+import '../../../../core/design/glyph.dart';
+import '../../../../core/design/section_heading.dart';
 import '../../domain/copilot_engine.dart';
 
 /// Colour band for a 0-100 outdoor score (green / amber / red).
@@ -130,7 +132,7 @@ class CopilotRecommendations extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(child: SectionLabel(l.t('sec.hourlySuit'))),
+              Expanded(child: CardHeading(l.t('sec.hourlySuit'))),
               if (best != null)
                 Text(
                   '${l.t('sec.bestWindow')} · ${DateFormat.j().format(best.start)}–${DateFormat.j().format(best.end)}',
@@ -179,7 +181,7 @@ class CopilotRecommendations extends StatelessWidget {
                         child: i % 3 == 0
                             ? Text(
                                 DateFormat.j().format(h.time),
-                                style: TextStyle(fontSize: 8.5, color: AppColors.inkDim),
+                                style: TextStyle(fontSize: 10, color: AppColors.inkDim),
                               )
                             : null,
                       ),
@@ -211,8 +213,8 @@ class CopilotRecommendations extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    title.toUpperCase(),
-                    style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.4, color: color),
+                    title,
+                    style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: color),
                   ),
                   const SizedBox(height: 8),
                   ...items.map((r) => Padding(
@@ -220,7 +222,7 @@ class CopilotRecommendations extends StatelessWidget {
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(r.icon, style: const TextStyle(fontSize: 18)),
+                            GlyphTile(r.icon),
                             const SizedBox(width: 10),
                             Expanded(
                               child: Column(

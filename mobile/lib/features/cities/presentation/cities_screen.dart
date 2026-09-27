@@ -17,6 +17,7 @@ import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/map_weather_fx.dart';
 import '../../../core/widgets/weather_glyph.dart';
+import '../../../core/design/icon_tile.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../../shell/nav_provider.dart';
@@ -501,7 +502,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.ink)),
                     ),
-                    _roundBtn(Icons.my_location_rounded, () {
+                    _roundBtn(Icons.my_location_rounded, l.t('lbl.useMyLocation'), () {
                       _map.move(LatLng(place.latitude, place.longitude), 7);
                       _scheduleRefresh();
                     }),
@@ -698,7 +699,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                   const SizedBox(height: 3),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [for (final t in ticks) Text(t, style: TextStyle(fontSize: 9, color: AppColors.inkDim))],
+                    children: [for (final t in ticks) Text(t, style: TextStyle(fontSize: 10, color: AppColors.inkDim))],
                   ),
                 ],
               ),
@@ -747,14 +748,28 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     );
   }
 
-  Widget _roundBtn(IconData icon, VoidCallback onTap) => GestureDetector(
-        onTap: onTap,
-        child: _GlassPanel(
-          radius: 13,
-          child: SizedBox(
-            width: 42,
-            height: 42,
-            child: Center(child: Icon(icon, size: 19, color: AppColors.inkSoft)),
+  // A GestureDetector around a panel gives no ripple, no tooltip and no button role —
+  // and a control whose only label is a picture cannot be operated by a screen reader
+  // at all. The 42 px box grows to the platform minimum inside the target.
+  Widget _roundBtn(IconData icon, String label, VoidCallback onTap) => Semantics(
+        button: true,
+        label: label,
+        child: Tooltip(
+          message: label,
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(13),
+              onTap: onTap,
+              child: _GlassPanel(
+                radius: 13,
+                child: SizedBox(
+                  width: 44,
+                  height: 44,
+                  child: Center(child: Icon(icon, size: 19, color: AppColors.inkSoft)),
+                ),
+              ),
+            ),
           ),
         ),
       );
@@ -776,24 +791,39 @@ class _OverlaySelector extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: MapOverlay.values.map((o) {
           final active = overlay == o;
-          return Tooltip(
-            message: l.t(o.labelKey),
-            child: GestureDetector(
-              onTap: () => onChange(o),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 220),
-                curve: Curves.easeOut,
-                margin: const EdgeInsets.symmetric(vertical: 2),
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: active ? AppColors.primary.withValues(alpha: 0.22) : Colors.transparent,
+          // Five icons with a tooltip and nothing else: a screen reader got no name,
+          // no "one of five", and no idea which one was on.
+          return Semantics(
+            inMutuallyExclusiveGroup: true,
+            selected: active,
+            button: true,
+            label: l.t(o.labelKey),
+            excludeSemantics: true,
+            child: Tooltip(
+              message: l.t(o.labelKey),
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
                   borderRadius: BorderRadius.circular(11),
-                ),
-                child: AnimatedScale(
-                  scale: active ? 1.12 : 1,
-                  duration: const Duration(milliseconds: 220),
-                  curve: Curves.easeOut,
-                  child: Icon(o.icon, size: 18, color: active ? AppColors.primary : AppColors.inkSoft),
+                  onTap: () => onChange(o),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 220),
+                    curve: Curves.easeOut,
+                    margin: const EdgeInsets.symmetric(vertical: 2),
+                    width: 40,
+                    height: 40,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: active ? AppColors.primary.withValues(alpha: 0.22) : Colors.transparent,
+                      borderRadius: BorderRadius.circular(11),
+                    ),
+                    child: AnimatedScale(
+                      scale: active ? 1.12 : 1,
+                      duration: const Duration(milliseconds: 220),
+                      curve: Curves.easeOut,
+                      child: Icon(o.icon, size: 18, color: active ? AppColors.primary : AppColors.inkSoft),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -824,7 +854,16 @@ class _BasemapRow extends StatelessWidget {
             children: List.generate(_basemaps.length, (i) {
               final active = index == i;
               final b = _basemaps[i];
-              return GestureDetector(
+              return Semantics(
+                inMutuallyExclusiveGroup: true,
+                selected: active,
+                button: true,
+                label: l.t(b.labelKey),
+                excludeSemantics: true,
+                child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                borderRadius: BorderRadius.circular(12),
                 onTap: () => onChange(i),
                 child: Container(
                   width: 62,
@@ -860,9 +899,11 @@ class _BasemapRow extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 9, fontWeight: FontWeight.w600, color: active ? AppColors.primary : AppColors.inkDim)),
+                          style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: active ? AppColors.primary : AppColors.inkDim)),
                     ],
                   ),
+                ),
+                ),
                 ),
               );
             }),
@@ -908,14 +949,10 @@ class _Timeline extends StatelessWidget {
         children: [
           Row(
             children: [
-              GestureDetector(
+              IconAction(
+                playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                label: context.l10n.t(playing ? 'act.pause' : 'act.play'),
                 onTap: onPlay,
-                child: Container(
-                  width: 38,
-                  height: 38,
-                  decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(12)),
-                  child: Icon(playing ? Icons.pause_rounded : Icons.play_arrow_rounded, color: AppColors.primary),
-                ),
               ),
               Expanded(
                 child: Slider(
@@ -925,13 +962,24 @@ class _Timeline extends StatelessWidget {
                   onChanged: (v) => onSeek(v.round()),
                 ),
               ),
-              GestureDetector(
-                onTap: onSpeed,
-                child: Container(
-                  margin: const EdgeInsets.only(right: 6),
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                  decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(9)),
-                  child: Text('$speed×', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.primary)),
+              Semantics(
+                button: true,
+                label: '$speed×',
+                excludeSemantics: true,
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(9),
+                    onTap: onSpeed,
+                    child: Container(
+                      margin: const EdgeInsets.only(right: 6),
+                      height: 40,
+                      alignment: Alignment.center,
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(9)),
+                      child: Text('$speed×', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppColors.primary)),
+                    ),
+                  ),
                 ),
               ),
               Container(

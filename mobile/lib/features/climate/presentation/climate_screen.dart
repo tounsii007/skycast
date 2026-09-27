@@ -11,9 +11,15 @@ import '../../../core/widgets/charts.dart';
 import '../../../core/widgets/saved_data_banner.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
-import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/weather_background.dart';
+import '../../../core/design/glyph.dart';
+import '../../../core/design/icon_tile.dart';
+import '../../../core/design/section_heading.dart';
+import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/notice.dart';
+import '../../../core/design/metric_tile.dart';
+import '../../../core/design/explore_more.dart';
+import '../../../shell/view_links.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/climate_data.dart';
 import '../domain/best_time.dart';
@@ -28,53 +34,46 @@ class ClimateScreen extends ConsumerWidget {
     final fc = ref.watch(forecastProvider).asData?.value;
     final async = ref.watch(climateProvider);
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: SkyAppBar(l.t('page.climateTitle')),
-      body: WeatherBackground(
-        kind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
-        isDay: fc?.current.isDay ?? true,
-        child: async.when(
-          loading: () => const SkeletonList(),
-          error: (e, st) {
-            logError('climate', e, st);
-            return ErrorRetry(onRetry: () => ref.invalidate(climateProvider));
-          },
-          data: (c) => RefreshIndicator(
-            color: AppColors.primary,
-            backgroundColor: AppColors.surface,
-            onRefresh: () async {
-              ref.invalidate(climateProvider);
-              await ref.read(climateProvider.future);
-            },
-            child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 6, 16, 120),
-            children: [
-              const SavedDataBanner(tag: climateTag),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Text(l.t('page.climateDesc'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
-              ),
-              _anomalyHero(l, c, units),
-              const SizedBox(height: 12),
-              _normals(l, c, units),
-              const SizedBox(height: 12),
-              _bestTime(l, c),
-              const SizedBox(height: 12),
-              _degreeDays(l, c),
-              const SizedBox(height: 12),
-              _thresholds(l, c),
-              const SizedBox(height: 12),
-              _records(l, c, units),
-              if (c.trend != null) ...[
-                const SizedBox(height: 12),
-                _trend(l, c.trend!),
-              ],
-              const SizedBox(height: 14),
-              _source(l, c),
-            ].animate(interval: 50.ms).fadeIn(duration: 260.ms).slideY(begin: 0.05, curve: Curves.easeOutCubic),
-          )),
-        ),
+    return ViewScaffold(
+      icon: Icons.eco_outlined,
+      title: l.t('page.climateTitle'),
+      description: l.t('page.climateDesc'),
+      tint: AppColors.success,
+      backgroundKind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
+      backgroundIsDay: fc?.current.isDay ?? true,
+      onRefresh: () async {
+        ref.invalidate(climateProvider);
+        await ref.read(climateProvider.future);
+      },
+      note: async.asData?.value == null ? null : _source(l, async.asData!.value),
+      footer: ExploreMore(
+        title: exploreMoreTitle(context),
+        links: relatedTo(context, AppView.climate),
+      ),
+      children: async.when(
+        loading: () => const [SkeletonBlocks()],
+        error: (e, st) {
+          logError('climate', e, st);
+          return [ErrorRetry(onRetry: () => ref.invalidate(climateProvider))];
+        },
+        data: (c) => <Widget>[
+          const SavedDataBanner(tag: climateTag),
+          _anomalyHero(l, c, units),
+          const SizedBox(height: 12),
+          _normals(l, c, units),
+          const SizedBox(height: 12),
+          _bestTime(l, c),
+          const SizedBox(height: 12),
+          _degreeDays(l, c),
+          const SizedBox(height: 12),
+          _thresholds(l, c),
+          const SizedBox(height: 12),
+          _records(l, c, units),
+          if (c.trend != null) ...[
+            const SizedBox(height: 12),
+            _trend(l, c.trend!),
+          ],
+        ].animate(interval: 50.ms).fadeIn(duration: 260.ms).slideY(begin: 0.05, curve: Curves.easeOutCubic),
       ),
     );
   }
@@ -106,7 +105,7 @@ class ClimateScreen extends ConsumerWidget {
     String mon(int i) => DateFormat.MMM().format(DateTime(2024, i + 1)).substring(0, 1);
     return GlassCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        SectionLabel(l.t('clim.normals')),
+        CardHeading(l.t('clim.normals')),
         const SizedBox(height: 12),
         HeatStrip(values: temps, colorFor: tempColor, formatValue: (v) => fmtTemp(v, units), tickEvery: 1, tickLabel: mon, height: 30),
         const SizedBox(height: 14),
@@ -131,7 +130,7 @@ class ClimateScreen extends ConsumerWidget {
     final bestNames = [for (final m in best) monShort(m)].join(', ');
     return GlassCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        SectionLabel(l.t('bt.heading')),
+        CardHeading(l.t('bt.heading')),
         const SizedBox(height: 12),
         Row(
           children: [
@@ -157,7 +156,7 @@ class ClimateScreen extends ConsumerWidget {
                       ),
                       const SizedBox(height: 3),
                       Text(monShort(e.month).substring(0, 1),
-                          style: TextStyle(fontSize: 9, color: AppColors.inkDim)),
+                          style: TextStyle(fontSize: 10, color: AppColors.inkDim)),
                     ],
                   ),
                 ),
@@ -188,15 +187,17 @@ class ClimateScreen extends ConsumerWidget {
         ]),
       );
 
-  Widget _degreeDays(AppLocalizations l, ClimateData c) => Row(children: [
-        Expanded(child: _stat(l.t('clim.hdd'), c.hdd.round().toString(), AppColors.danger)),
-        const SizedBox(width: 10),
-        Expanded(child: _stat(l.t('clim.cdd'), c.cdd.round().toString(), AppColors.accent)),
-        const SizedBox(width: 10),
-        Expanded(child: _stat(l.t('clim.gdd'), c.gdd.round().toString(), AppColors.success)),
+  // Three degree-day tiles across a phone left each label ~105 px; "Heating degree
+  // days" does not fit that in any language, so two to a row.
+  Widget _degreeDays(AppLocalizations l, ClimateData c) => MetricGrid([
+        _stat(l.t('clim.hdd'), c.hdd.round().toString(), AppColors.danger),
+        _stat(l.t('clim.cdd'), c.cdd.round().toString(), AppColors.accent),
+        _stat(l.t('clim.gdd'), c.gdd.round().toString(), AppColors.success),
       ]);
 
-  Widget _thresholds(AppLocalizations l, ClimateData c) => Wrap(spacing: 10, runSpacing: 10, children: [
+  // These five sat in a bare Wrap with no width: a GlassCard sizing to its own
+  // content gave five different widths and a ragged, unpredictable break.
+  Widget _thresholds(AppLocalizations l, ClimateData c) => MetricGrid([
         _stat(l.t('clim.frost'), '${c.frost}', AppColors.cold),
         _stat(l.t('clim.ice'), '${c.ice}', AppColors.primary),
         _stat(l.t('clim.summer'), '${c.summer}', AppColors.warning),
@@ -207,8 +208,7 @@ class ClimateScreen extends ConsumerWidget {
   Widget _records(AppLocalizations l, ClimateData c, UnitSystem units) {
     String d(DateTime x) => DateFormat.yMMMd().format(x);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      SectionLabel(l.t('clim.records')),
-      const SizedBox(height: 10),
+      SectionHeading(l.t('clim.records'), top: 0),
       if (c.warmest != null) _rec('🔥', l.t('clim.warmest'), '${fmtTemp(c.warmest!.value, units)} · ${d(c.warmest!.date)}'),
       if (c.coldest != null) _rec('❄️', l.t('clim.coldest'), '${fmtTemp(c.coldest!.value, units)} · ${d(c.coldest!.date)}'),
       if (c.wettest != null) _rec('🌧️', l.t('clim.wettest'), '${fmtPrecip(c.wettest!.value, units)} ${precipUnit(units)} · ${d(c.wettest!.date)}'),
@@ -224,10 +224,12 @@ class ClimateScreen extends ConsumerWidget {
     final per = (t.slopePerDecade * 10).round() / 10;
     return GlassCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Expanded(child: SectionLabel(l.t('clim.trend'))),
-          Text('${per >= 0 ? '+' : ''}$per K · ${l.t('clim.perDecade')}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: per >= 0 ? AppColors.hot : AppColors.cold)),
-        ]),
+        CardHeading(
+          l.t('clim.trend'),
+          trailing: Text('${per >= 0 ? '+' : ''}$per K · ${l.t('clim.perDecade')}',
+              style: TextStyle(
+                  fontSize: 12, fontWeight: FontWeight.w600, color: per >= 0 ? AppColors.hot : AppColors.cold)),
+        ),
         const SizedBox(height: 12),
         Sparkline(values: [for (final a in t.annual) a.value], color: per >= 0 ? AppColors.hot : AppColors.cold, interactive: true, formatValue: (v) => '${v.toStringAsFixed(1)}°'),
         const SizedBox(height: 4),
@@ -236,20 +238,15 @@ class ClimateScreen extends ConsumerWidget {
     );
   }
 
-  Widget _stat(String label, String value, Color color) => GlassCard(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-          Text(value, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: color)),
-          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11, color: AppColors.inkDim)),
-        ]),
-      );
+  Widget _stat(String label, String value, Color color) =>
+      MetricTile(label: label, value: value, tint: color);
 
   Widget _rec(String icon, String label, String value) => Padding(
         padding: const EdgeInsets.only(bottom: 8),
         child: GlassCard(
           padding: const EdgeInsets.all(12),
           child: Row(children: [
-            Text(icon, style: const TextStyle(fontSize: 20)),
+            GlyphTile(icon, size: IconTileSize.md),
             const SizedBox(width: 12),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(label, style: TextStyle(fontSize: 11, color: AppColors.inkDim)),
@@ -259,16 +256,10 @@ class ClimateScreen extends ConsumerWidget {
         ),
       );
 
-  Widget _source(AppLocalizations l, ClimateData c) => GlassCard(
-        borderColor: AppColors.primary.withValues(alpha: 0.3),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(Icons.info_outline_rounded, size: 18, color: AppColors.primary),
-          const SizedBox(width: 10),
-          Expanded(child: Text(
-            '${l.t('clim.baseline')} ${c.baselineStartYear}–${c.baselineEndYear} · ERA5'
-            '${c.refYearDays > 0 && c.refYearDays < 360 ? ' · ${l.t('clim.ytd').replaceAll('{n}', '${c.refYearDays}')}' : ''}',
-            style: TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft),
-          )),
-        ]),
+  // Where the numbers come from closes the view, the way the web app ends a page
+  // with its data note.
+  Widget _source(AppLocalizations l, ClimateData c) => FreshnessNote(
+        '${l.t('clim.baseline')} ${c.baselineStartYear}–${c.baselineEndYear} · ERA5'
+        '${c.refYearDays > 0 && c.refYearDays < 360 ? ' · ${l.t('clim.ytd').replaceAll('{n}', '${c.refYearDays}')}' : ''}',
       );
 }

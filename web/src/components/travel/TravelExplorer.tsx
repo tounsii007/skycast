@@ -150,6 +150,18 @@ function LocalClock({ timezone, tag }: { timezone: string; tag: string }) {
     // with an immediate tick so the clock is fresh the moment the tab returns.
     let id: ReturnType<typeof setInterval> | null = null;
     const tick = () => setNow(Date.now());
+    // ERST DIE ZEIT, DANN DIE FRAGE NACH DER SICHTBARKEIT.
+    //
+    // Hier stand der erste `tick()` INNERHALB von `start()`, und `start()` lief nur, wenn die
+    // Seite beim Einhaengen sichtbar war. Wird sie im Hintergrund geladen — in einem neuen Tab
+    // geoeffnet, aus dem Vorlauf des Browsers, bei minimiertem Fenster — bleibt `now` null und
+    // JEDE Kachel zeigt dauerhaft "--:--:--". Am 27.09.2026 live nachgestellt: drei Uhren,
+    // drei Platzhalter, keine einzige laufende.
+    //
+    // Der Grund fuer die Sichtbarkeitspruefung ist, nicht N Intervalle im Hintergrund laufen zu
+    // lassen. Er ist kein Grund, im Hintergrund gar keine Zeit zu zeigen: der erste Wert kostet
+    // einen Aufruf, das Intervall kostet jede Sekunde einen.
+    tick();
     const start = () => {
       if (id != null) return;
       tick();

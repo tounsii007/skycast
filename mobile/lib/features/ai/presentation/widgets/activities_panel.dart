@@ -157,7 +157,7 @@ class _ActivityCard extends StatelessWidget {
                       Text('$score',
                           style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: hue)),
                       Text(' /100',
-                          style: TextStyle(fontSize: 9, fontWeight: FontWeight.w500, color: AppColors.inkDim)),
+                          style: TextStyle(fontSize: 10, fontWeight: FontWeight.w500, color: AppColors.inkDim)),
                     ],
                   ),
                 ),
