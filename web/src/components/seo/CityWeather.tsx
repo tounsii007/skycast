@@ -31,7 +31,8 @@ import { cityLabelWithRegion, sameNameTwins } from "@/lib/seo/place-disambiguati
 import { comparePartnersOf, isrRotationSeed } from "@/lib/seo/compare-pairs";
 import { compareSuggestLabels } from "@/lib/seo/compare-suggest-i18n";
 import { CityHourly } from "@/app/(en)/weather/[...slug]/CityHourly";
-import { CityLiveCards, kuerzeFuerLiveKarten } from "@/components/seo/CityLiveCards";
+import { CityLiveCards } from "@/components/seo/CityLiveCards";
+import { kuerzeFuerLiveKarten } from "@/lib/weather/live-cards-window";
 import { CityWeatherFallback, type FallbackLabels } from "@/components/seo/CityWeatherFallback";
 import { PrecipBars, TempTrend, HourHeatStrip, WindBars } from "@/components/seo/VariantCharts";
 import { DaylightList } from "@/components/seo/DaylightList";
