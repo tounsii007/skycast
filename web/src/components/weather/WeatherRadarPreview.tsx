@@ -21,6 +21,7 @@
  * "Radar", auf dem kein Radar liegt, waere genau die Art Versprechen, die §52 meint.
  */
 import type { ReactNode } from "react";
+import { CANVAS_TILE_CREDIT } from "@/lib/map-attribution";
 
 /** Kachelgroesse der Rasterquelle. */
 const TILE = 256;
@@ -51,10 +52,18 @@ interface Props {
   linkLabel: string;
   /** Helles oder dunkles Kartenbild. Der Hero entscheidet das nach Tageszeit. */
   scheme?: "light" | "dark";
+  /**
+   * Der Kartennachweis. Wie jede andere Zeile dieses Bauteils eine Prop und keine feste
+   * Zeichenkette im JSX — die Vorgabe ist der vom Anbieter vorgeschriebene, sprachinvariante
+   * Text (Eigennamen plus "Powered by Esri", siehe lib/map-attribution.ts). Damit bleibt die
+   * Zeile auf demselben Weg lokalisierbar wie ihre Nachbarn, falls Esri je eine Formulierung
+   * in der Seitensprache vorschreibt, wie DWD und ECCC es fuer die Radardaten tun.
+   */
+  tileCredit?: string;
   children?: ReactNode;
 }
 
-export function WeatherRadarPreview({ label, detail, place, lat, lon, href, linkLabel, scheme = "dark", children }: Props) {
+export function WeatherRadarPreview({ label, detail, place, lat, lon, href, linkLabel, scheme = "dark", tileCredit = CANVAS_TILE_CREDIT, children }: Props) {
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
 
   const { x, y } = tileXY(lat, lon, Z);
@@ -128,12 +137,23 @@ export function WeatherRadarPreview({ label, detail, place, lat, lon, href, link
           style={{ background: "linear-gradient(to bottom, transparent, rgba(5,15,35,0.82))" }}
         />
         <span className="absolute bottom-3 start-4 text-sm font-semibold text-white">{place}</span>
-        {/* Kartennachweis — der Anbieter verlangt ihn, auch auf einem Ausschnitt. Er nannte
-            bis v1.35.33 noch CARTO, obwohl die Kacheln seit v1.35.27 von Esri kommen: eine
-            falsche Quellenangabe, die beim Anbieterwechsel stehen blieb. Gefunden hat sie
-            der Test, nicht das Auge. Auf dem Schutzverlauf, also in beiden Schemata lesbar. */}
-        <span className="absolute bottom-3 end-4 text-[10px] leading-tight text-white/75">© Esri · © OpenStreetMap</span>
       </a>
+
+      {/* KARTENNACHWEIS — der Anbieter verlangt ihn, auch auf einem Ausschnitt.
+          Er stand bis v1.35.42 ueber der Kachel (absolut, bottom-3 end-4) und nannte zwei
+          Namen. Die von Esri geforderte Liste ist viermal so lang: auf einem Telefon waere sie
+          in drei Zeilen ueber die Karte und in den Ortsnamen gelaufen — ein Nachweis, der die
+          Kachel verdeckt, und Esri verlangt ausdruecklich das Gegenteil ("must not be covered
+          or obstructed by other UI elements"). Er steht darum UNTER der Kachel, was Esris
+          zweite Vorgabe woertlich trifft ("directly on or at the bottom of the map where it is
+          always visible") und was das Stadt-Radar seit je so macht. Feste Zeile, kein Umbruch
+          der Karte: die Hoehe der Kachelflaeche bleibt, wie sie war (§37).
+          AUSSERHALB des <a>: ein Quellennachweis ist kein Teil des Links zur Karte. */}
+      <p className="px-5 pb-4 pt-2 text-[10px] leading-tight text-ink-dim">
+        {/* Lateinische Firmennamen bleiben auf arabischen Seiten eine Insel von links nach
+            rechts — dieselbe Klammer wie beim Stadt-Radar. */}
+        <bdi dir="ltr">{tileCredit}</bdi>
+      </p>
 
       {children}
     </section>

@@ -12,6 +12,8 @@
 // the source so MapLibre OVERZOOMS (smoothly scales) the deepest native tile for
 // low-resolution providers instead of requesting non-existent z18+ tiles.
 
+import { tileCredit } from "./map-attribution";
+
 export type BasemapKey =
   | "satellite"
   | "dark"
@@ -75,8 +77,26 @@ export const imageryLabelTiles = (): string[] => esri("places");
  */
 export const CANVAS_MAXZOOM = 16;
 
-const ATTR_ESRI = "Tiles © Esri · Data: Open-Meteo";
-const ATTR_NASA = "Satellite: NASA EOSDIS GIBS · Data: Open-Meteo";
+/**
+ * DER NACHWEIS JE STIL, aus den Diensten, die der Stil WIRKLICH anfragt — Grundkarte plus
+ * Beschriftungsebene. Bis v1.35.42 stand hier ein Blankettext ("Tiles © Esri") fuer sieben
+ * Stile auf sechs verschiedenen Diensten; er nannte die Datenlieferanten nicht, die Esri
+ * verlangt, und beim Satellitenstil auch nicht dieselben wie beim Strassenstil. Woher die Namen
+ * kommen und was Esri genau fordert, steht in `lib/map-attribution.ts`.
+ *
+ * "· Data: Open-Meteo" bleibt daneben stehen: das betrifft nicht die Kacheln, sondern die
+ * Wetterebene darueber.
+ */
+const withData = (credit: string) => `${credit} · Data: Open-Meteo`;
+const ATTR_IMAGERY = withData(tileCredit(["imagery", "places"]));
+const ATTR_CANVAS = withData(tileCredit(["graylight", "graylightref"]));
+const ATTR_STREET = withData(tileCredit(["street"]));
+const ATTR_TOPO = withData(tileCredit(["topo"]));
+const ATTR_OCEAN = withData(tileCredit(["ocean", "places"]));
+const ATTR_NATGEO = withData(tileCredit(["natgeo"]));
+// Der Satellitenstil von NASA, die Beschriftung darueber aber von Esri — deshalb nennt dieser
+// Nachweis BEIDE. Vorher nannte er nur NASA, obwohl auf jeder Kachel eine Esri-Ebene lag.
+const ATTR_LIVESAT = withData(tileCredit(["gibs", "places"]));
 
 /**
  * Ordered palette — the first entry is the default and the order is the swatch
@@ -94,7 +114,7 @@ export const BASEMAPS: Record<BasemapKey, Basemap> = {
     bg: "#05070f",
     light: false,
     maxzoom: 19,
-    attribution: ATTR_ESRI,
+    attribution: ATTR_IMAGERY,
   },
   dark: {
     key: "dark",
@@ -105,7 +125,7 @@ export const BASEMAPS: Record<BasemapKey, Basemap> = {
     bg: "#05070f",
     light: false,
     maxzoom: CANVAS_MAXZOOM,
-    attribution: ATTR_ESRI,
+    attribution: ATTR_CANVAS,
   },
   light: {
     key: "light",
@@ -116,7 +136,7 @@ export const BASEMAPS: Record<BasemapKey, Basemap> = {
     bg: "#e6ebf2",
     light: true,
     maxzoom: CANVAS_MAXZOOM,
-    attribution: ATTR_ESRI,
+    attribution: ATTR_CANVAS,
   },
   streets: {
     key: "streets",
@@ -127,7 +147,7 @@ export const BASEMAPS: Record<BasemapKey, Basemap> = {
     bg: "#e8e6df",
     light: true,
     maxzoom: 19,
-    attribution: ATTR_ESRI,
+    attribution: ATTR_STREET,
   },
   terrain: {
     key: "terrain",
@@ -138,7 +158,7 @@ export const BASEMAPS: Record<BasemapKey, Basemap> = {
     bg: "#dfe3da",
     light: true,
     maxzoom: 19,
-    attribution: ATTR_ESRI,
+    attribution: ATTR_TOPO,
   },
   ocean: {
     key: "ocean",
@@ -149,7 +169,7 @@ export const BASEMAPS: Record<BasemapKey, Basemap> = {
     bg: "#0c2436",
     light: false,
     maxzoom: 13,
-    attribution: ATTR_ESRI,
+    attribution: ATTR_OCEAN,
   },
   natgeo: {
     key: "natgeo",
@@ -160,7 +180,7 @@ export const BASEMAPS: Record<BasemapKey, Basemap> = {
     bg: "#e4dfd2",
     light: true,
     maxzoom: 16,
-    attribution: ATTR_ESRI,
+    attribution: ATTR_NATGEO,
   },
   livesat: {
     key: "livesat",
@@ -171,7 +191,7 @@ export const BASEMAPS: Record<BasemapKey, Basemap> = {
     bg: "#05070f",
     light: false,
     maxzoom: 9,
-    attribution: ATTR_NASA,
+    attribution: ATTR_LIVESAT,
   },
 };
 
