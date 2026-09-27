@@ -18,6 +18,7 @@ import { Tip } from "@/components/ui/chart-tooltip";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { ACCENTS, tint } from "@/lib/colors";
+import { pollenReading } from "@/lib/copilot-i18n";
 import { svgCoord } from "@/lib/svg-coord";
 
 /* ------------------------------ Air quality ------------------------------ */
@@ -61,6 +62,10 @@ export function AirQualityCard() {
   const band = zeigeEu
     ? { color: AQ_COLORS[eaqiLevel(air.euAqi as number)], label: aqLevelLabel(code, eaqiLevel(air.euAqi as number)) }
     : aqiBand(air.aqi, code);
+  // Dieselbe Auswahl und dieselben Schwellen wie die Allergie-Zeile des Copiloten und die
+  // Ortsseite — pollenHeadline traegt sie in 34 Sprachen. Ein zweiter Rechenweg waere eine
+  // zweite Wahrheit ueber dieselbe Zahl.
+  const pollen = pollenReading(code, air.pollen);
   return (
     <GlassCard edge="breathe" edgeColor={band.color} className="group flex flex-col items-center">
       <CardLabel>{t("m.airQuality")} · {aqiStandardLabel(zeigeEu ? "eaqi" : "us")}</CardLabel>
@@ -75,10 +80,28 @@ export function AirQualityCard() {
           name={t("m.airQuality")}
         />
       </div>
+      {/* POLLEN ALS VIERTER MESSWERT — die Karte hiess "Luftqualitaet" und war die duennste
+          der Uebersicht: 249 px fuer 52 Zeichen (gemessen 27.09.2026 bei 390 px). Der
+          Pollenwert liegt in DERSELBEN Antwort wie PM2.5, PM10 und Ozon und wurde weggeworfen.
+
+          Er steht hier in der Grammatik seiner drei Nachbarn: Zahl oben, Bezeichnung darunter,
+          ohne Bandwort — PM2.5 hat auch keines, das Band traegt in dieser Karte allein der
+          Tacho. Die Zahl ist nach Staerke eingefaerbt; das ist ein ZUSATZ zur Zahl, nicht ihr
+          einziger Traeger, also kein Verstoss gegen 1.4.1.
+
+          Nur ueber null: stehen alle sechs Arten auf null, ist die staerkste davon trotzdem
+          eine, und "Ambrosia 0" liest sich, als waere ausgerechnet Ambrosia das Thema.
+          Dieselbe Regel wie auf der Ortsseite. */}
       <div className="mt-2 flex w-full justify-around text-center text-xs text-ink-dim">
         <div><div className="tnum font-semibold text-ink-soft">{fmtNum(Math.round(air.pm25), tag)}</div>PM2.5</div>
         <div><div className="tnum font-semibold text-ink-soft">{fmtNum(Math.round(air.pm10), tag)}</div>PM10</div>
         <div><div className="tnum font-semibold text-ink-soft">{fmtNum(Math.round(air.ozone), tag)}</div>O₃</div>
+        {pollen && (
+          <div className="min-w-0">
+            <div className="tnum font-semibold" style={{ color: AQ_COLORS[pollen.severity] }}>{fmtNum(pollen.value, tag)}</div>
+            <div className="truncate" title={`${pollen.name} · ${pollen.level}`}>{pollen.name}</div>
+          </div>
+        )}
       </div>
     </GlassCard>
   );

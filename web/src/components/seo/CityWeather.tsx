@@ -16,7 +16,7 @@ import { conditionLabel, inlineCondition, popForCode, weatherInfo } from "@/lib/
 import { AQ_COLORS, aqLevelLabel } from "@/lib/seo/fact-levels";
 import { aqiBand, compass, fmtNum, fmtPercent, fmtZoned, localizeDigits, speedUnit, tempInk, uvBand } from "@/lib/units";
 import { aqiStandardFor, aqiStandardLabel, eaqiLevel } from "@/lib/weather/aqi-standard";
-import { pollenHeadline } from "@/lib/copilot-i18n";
+import { pollenReading } from "@/lib/copilot-i18n";
 import { STRINGS } from "@/lib/i18n-strings";
 import { EXTRA } from "@/lib/i18n-extra";
 import { SeoWorldStrip } from "@/components/seo/SeoWorldStrip";
@@ -1712,8 +1712,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
            die Art ist bei lauter Nullen willkuerlich herausgegriffen — sie liest sich, als
            waere ausgerechnet Ambrosia das Thema. Ende September in Berlin fliegt schlicht
            nichts, und dann gehoert hier nichts hin. */
-        const stark = pollenHeadline(lang, air.pollen);
-        const pollen = stark && stark.value > 0 ? stark : null;
+        const pollen = pollenReading(lang, air.pollen);
         const ueberschrift = pollen ? t.airPollen : appS["m.airQuality"];
         return (
         <section className="rounded-3xl glass p-5" aria-label={ueberschrift}>

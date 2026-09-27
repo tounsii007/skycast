@@ -14,6 +14,7 @@ import {
   type CopilotContext,
   type Recommendation,
 } from "@/lib/copilot-engine";
+import { pollenReading } from "@/lib/copilot-i18n";
 import { weatherInfo } from "@/lib/weather-codes";
 import { fmtZoned } from "@/lib/units";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
@@ -27,8 +28,20 @@ const scoreHue = (s: number) => (s >= 75 ? ACCENTS.good : s >= 50 ? ACCENTS.mod 
 /** The outdoor-conditions advice column: a score gauge + hourly suitability, an
  *  optional sunrise/sunset card, and severity-ordered clothing/activity/health/
  *  allergy groups. `showSun` lets a host that already shows sunrise/sunset (the
- *  dashboard) hide the duplicate while keeping the rest. */
-export function CopilotRecommendations({ showSun = true }: { showSun?: boolean } = {}) {
+ *  dashboard) hide the duplicate while keeping the rest.
+ *
+ *  `pollenElsewhere` ist dieselbe Vereinbarung fuer den Pollen. Beide Flaechen zeigen die
+ *  MESSUNG seit v1.35.55/65 in ihrer Luftkarte — serverseitig auf der Ortsseite, in der
+ *  Tacho-Karte auf der Uebersicht. Diese Spalte wiederholte sie: an einem ruhigen Tag stand
+ *  in ihrer Sammelkarte "Allergie & Pollen — Beifuss Pollen: Niedrig", also genau die Zahl
+ *  von nebenan, nur ohne die Zahl.
+ *
+ *  Unterdrueckt wird deshalb NUR die ruhige Form (Schweregrad 0). Ab "maessig" bleibt die
+ *  Gruppe: dann ist sie keine Wiederholung mehr, sondern eine nach oben sortierte Warnung mit
+ *  eigener Farbe — dieselbe Arbeitsteilung wie zwischen der Warnkarte und dem Rat darunter.
+ *  Was aufgegeben wird, ist die ausdrueckliche Entwarnung an pollenfreien Tagen; dieses Haus
+ *  raeumt solche Karten sonst auch aus (§28, Niederschlagsmodul, UV-Karte). */
+export function CopilotRecommendations({ showSun = true, pollenElsewhere = false }: { showSun?: boolean; pollenElsewhere?: boolean } = {}) {
   const { forecast } = useForecastData();
   const { place, units } = useLocation();
   const { t, code, tag } = useLocale();
@@ -89,7 +102,19 @@ export function CopilotRecommendations({ showSun = true }: { showSun?: boolean }
     { key: "activity", title: t("cop.grpActivity"), recs: recs.activity, sev: sevActivity },
     { key: "health", title: t("cop.grpHealth"), recs: recs.health, sev: sevHealth },
     { key: "allergy", title: t("cop.grpAllergy"), recs: recs.allergy, sev: sevAllergy },
-  ].sort((a, b) => b.sev - a.sev);
+  ]
+    // Siehe `pollenElsewhere` im Docblock. Zwei Bedingungen, und die zweite ist der Punkt:
+    //   • nur die RUHIGE Form (Schweregrad 0) — ab "maessig" ist die Gruppe eine Warnung,
+    //     keine Wiederholung, und bleibt;
+    //   • nur wenn die Luftkarte den Wert WIRKLICH zeigt. `pollenReading` ist dieselbe
+    //     Antwort, die dort ueber das Anzeigen entscheidet. Ohne diese zweite Bedingung
+    //     verschwaende der Pollen an Tagen mit Bruchteilwerten von der ganzen Seite: die
+    //     Luftkarte zeigt unter einem Korn nichts, und diese Zeile waere trotzdem weg
+    //     (gemessen fuer Marburg am 27.09.2026: Graeser 0,2, Beifuss 0,3).
+    .filter(
+      (g) => !(g.key === "allergy" && pollenElsewhere && g.sev === 0 && pollenReading(code, air?.pollen) !== null),
+    )
+    .sort((a, b) => b.sev - a.sev);
   // Groups with nothing to report. They keep their place in the card, not their own frame.
   const quiet = groups.filter((g) => g.sev === 0 && g.recs.length > 0);
 

@@ -115,7 +115,7 @@ export function CityLiveCards({ forecast, place, label }: { forecast: Forecast; 
           {/* Outdoor-conditions score + hourly suitability + activity / allergy advice
               (showSun off — the arc above already covers sunrise/sunset). */}
           <motion.div variants={item}>
-            <CopilotRecommendations showSun={false} />
+            <CopilotRecommendations showSun={false} pollenElsewhere />
           </motion.div>
           {/* 16-day temperature / precip / wind statistics chart. */}
           <motion.div variants={item}>

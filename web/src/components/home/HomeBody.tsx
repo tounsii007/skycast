@@ -151,7 +151,7 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
           times, then the travel ranking. */}
       <div className="grid content-start gap-4">
         <WeatherAlertsOptIn />
-        <CopilotRecommendationsLazy showSun={false} />
+        <CopilotRecommendationsLazy showSun={false} pollenElsewhere />
         <SunriseSunsetCardDesktop />
         {/* The 300×600 skyscraper was rejected here once because it overhung the sidebar. That
             objection no longer holds: with the alerts, opt-in, copilot advice and sun-times cards

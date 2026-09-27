@@ -626,6 +626,29 @@ export function pollenHeadline(code: string, pollen: Record<string, number | und
   return { name: names[bestKey] ?? POLLEN_TYPES.en[bestKey] ?? bestKey, level, value: Math.round(best), severity };
 }
 
+/**
+ * GIBT ES EINEN POLLENWERT, DEN MAN ANZEIGEN SOLLTE? Eine Antwort fuer alle Flaechen.
+ *
+ * `pollenHeadline` liefert die staerkste Art — auch dann, wenn sie bei null liegt, und auch
+ * bei Bruchteilen. Gemessen am 27.09.2026 fuer Marburg: Graeser 0,2 und Beifuss 0,3 Koerner.
+ * Gerundet ist das 0, und "Beifuss 0" liest sich, als waere ausgerechnet Beifuss das Thema.
+ *
+ * Das war bis v1.35.65 an drei Stellen VERSCHIEDEN beantwortet: die Allergie-Zeile des
+ * Copiloten filterte auf den ROHEN Wert (> 0) und zeigte deshalb "Beifuss Pollen: Niedrig",
+ * die beiden Luftkarten auf den GERUNDETEN (>= 1) und zeigten nichts. Zwei Antworten auf
+ * dieselbe Frage auf derselben Seite.
+ *
+ * Ab einem ganzen Korn je Kubikmeter. Darunter ist es Messrauschen, und die volle Reihe
+ * steht ohnehin auf /pollen.
+ */
+export function pollenReading(
+  code: string,
+  pollen: Record<string, number | undefined> | undefined,
+): ReturnType<typeof pollenHeadline> {
+  const h = pollenHeadline(code, pollen);
+  return h && h.value >= 1 ? h : null;
+}
+
 export class CopilotL10n {
   readonly lang: string;
   /** Active BCP-47 tag, used to render raw numbers in the locale's native
