@@ -97,9 +97,17 @@ the explore card, then the freshness note.
 
 Fourteen views use `ViewScaffold`; `countries_screen` and the map view are the named
 exceptions (both keep a row that has to stay put while a list scrolls under it, and both
-take `ViewHeader`). Thirteen close with `ExploreMore`. Landed as v1.55.0–v1.56.1 in
-thirteen iterations; `test/ui_consistency_guard_test.dart` holds ten rules, and the
-whole suite is 810 tests.
+take `ViewHeader`). Thirteen close with `ExploreMore`, and `screen_states_test` pumps
+each of them in the FAILED state to prove the way out survives there. Landed as
+v1.55.0–v1.56.7 in nineteen iterations; `test/ui_consistency_guard_test.dart` holds
+twelve rules, and the whole suite is 833 tests.
+
+What the guard forbids, in one list: shouted headings, eyebrow letter-spacing under
+12 px, `SectionLabel`, emoji painted as text, text under 10 px, a hand-built icon tile,
+a hand-built notice box, a hand-built status pill, a tile that measures the screen to
+guess its own width, and a migrated view keeping its own app bar or backdrop. Two more
+rules run the other way and check the replacements are actually in use — a guard that
+only forbids would pass on an app with no headings at all.
 
 **Ten pixels is the floor.** Thirteen labels sat between 8 and 9.5 px — a compass letter
 at 8, a tone badge at 8.5, a row of dates at 8.5 — and are now at 10, guarded. The chart

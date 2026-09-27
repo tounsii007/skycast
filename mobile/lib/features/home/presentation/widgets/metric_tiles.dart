@@ -11,6 +11,7 @@ import '../../../../core/widgets/glass_card.dart';
 import '../../../../core/design/section_heading.dart';
 import '../../../../core/design/icon_tile.dart';
 import '../../../../core/design/pill.dart';
+import '../../../../core/design/metric_tile.dart';
 import '../../../air_quality/domain/pollen.dart';
 import '../../../air_quality/presentation/air_quality_screen.dart';
 import '../../../air_quality/presentation/pollen_screen.dart';
@@ -128,14 +129,13 @@ class MetricTiles extends StatelessWidget {
     return Column(children: [
       WindCompassCard(forecast: forecast, units: units),
       const SizedBox(height: 14),
-      GridView.count(
-        crossAxisCount: 2,
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        mainAxisSpacing: 14,
-        crossAxisSpacing: 14,
-        childAspectRatio: 1.95,
-        children: tiles.animate(interval: 40.ms).fadeIn(duration: 280.ms).slideY(begin: 0.1, curve: Curves.easeOutCubic),
+      // Was GridView.count with childAspectRatio: 1.95 — a height derived from the
+      // width, so a wrapped label or a raised system font scale had nowhere to go, and
+      // the fifth tile left a hole beside it. MetricGrid sizes each row to its content
+      // and gives a lone last tile the whole width.
+      MetricGrid(
+        tiles.animate(interval: 40.ms).fadeIn(duration: 280.ms).slideY(begin: 0.1, curve: Curves.easeOutCubic),
+        gap: 14,
       ),
     ]);
   }
