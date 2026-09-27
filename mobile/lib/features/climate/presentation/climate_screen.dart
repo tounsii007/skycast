@@ -18,6 +18,8 @@ import '../../../core/design/section_heading.dart';
 import '../../../core/design/view_scaffold.dart';
 import '../../../core/design/notice.dart';
 import '../../../core/design/metric_tile.dart';
+import '../../../core/design/explore_more.dart';
+import '../../../shell/view_links.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/climate_data.dart';
 import '../domain/best_time.dart';
@@ -66,6 +68,10 @@ class ClimateScreen extends ConsumerWidget {
             const SizedBox(height: 12),
             _trend(l, c.trend!),
           ],
+          ExploreMore(
+            title: exploreMoreTitle(context),
+            links: relatedTo(context, AppView.climate),
+          ),
           _source(l, c),
         ].animate(interval: 50.ms).fadeIn(duration: 260.ms).slideY(begin: 0.05, curve: Curves.easeOutCubic),
       ),

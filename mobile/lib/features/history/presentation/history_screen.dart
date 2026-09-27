@@ -16,6 +16,8 @@ import '../../../core/design/icon_tile.dart';
 import '../../../core/design/section_heading.dart';
 import '../../../core/design/view_scaffold.dart';
 import '../../../core/design/metric_tile.dart';
+import '../../../core/design/explore_more.dart';
+import '../../../shell/view_links.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/history_data.dart';
 
@@ -97,6 +99,10 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   _conditionMix(context, h),
                 ])),
                 _highlights(l, t, units),
+                ExploreMore(
+                  title: exploreMoreTitle(context),
+                  links: relatedTo(context, AppView.history),
+                ),
               ];
           },
       ),

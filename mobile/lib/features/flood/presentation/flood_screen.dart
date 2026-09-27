@@ -14,6 +14,8 @@ import '../../../core/widgets/skeleton.dart';
 import '../../../core/design/section_heading.dart';
 import '../../../core/design/notice.dart';
 import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/explore_more.dart';
+import '../../../shell/view_links.dart';
 import '../../severe/presentation/severe_screen.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/flood_data.dart';
@@ -75,6 +77,10 @@ class FloodScreen extends ConsumerWidget {
                           const SizedBox(height: 12),
                           _DriversCard(drivers: bundle.drivers!),
                         ],
+                        ExploreMore(
+                          title: exploreMoreTitle(context),
+                          links: relatedTo(context, AppView.flood),
+                        ),
                         FreshnessNote(l.t('hydro.source')),
                       ]
                           .animate(interval: 50.ms)

@@ -16,6 +16,8 @@ import '../../../core/widgets/skeleton.dart';
 import '../../../core/design/section_heading.dart';
 import '../../../core/design/view_scaffold.dart';
 import '../../../core/design/notice.dart';
+import '../../../core/design/explore_more.dart';
+import '../../../shell/view_links.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/longrange_data.dart';
 
@@ -72,6 +74,10 @@ class LongrangeScreen extends ConsumerWidget {
                 _precipCard(l, d),
                 const SizedBox(height: 14),
                 _disclaimer(l),
+                ExploreMore(
+                  title: exploreMoreTitle(context),
+                  links: relatedTo(context, AppView.longrange),
+                ),
               ].animate(interval: 50.ms).fadeIn(duration: 260.ms).slideY(begin: 0.05, curve: Curves.easeOutCubic);
           },
       ),

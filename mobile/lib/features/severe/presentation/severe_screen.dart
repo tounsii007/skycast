@@ -12,6 +12,8 @@ import '../../../core/design/icon_tile.dart';
 import '../../../core/design/section_heading.dart';
 import '../../../core/design/notice.dart';
 import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/explore_more.dart';
+import '../../../shell/view_links.dart';
 import '../../home/presentation/widgets/nowcast_card.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
@@ -83,6 +85,10 @@ class SevereScreen extends ConsumerWidget {
           const SizedBox(height: 22),
           SectionHeading(l.t('sec.safety'), top: 0),
           ...['safe.1', 'safe.2', 'safe.3'].map((k) => _safetyTip(l.t(k))),
+          ExploreMore(
+            title: exploreMoreTitle(context),
+            links: relatedTo(context, AppView.severe),
+          ),
           if (forecast != null) FreshnessNote(l.t('severe.source')),
         ],
     );

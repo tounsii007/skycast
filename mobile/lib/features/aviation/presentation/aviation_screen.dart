@@ -14,6 +14,8 @@ import '../../../core/widgets/skeleton.dart';
 import '../../../core/design/section_heading.dart';
 import '../../../core/design/view_scaffold.dart';
 import '../../../core/design/notice.dart';
+import '../../../core/design/explore_more.dart';
+import '../../../shell/view_links.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/aviation_data.dart';
 
@@ -69,6 +71,10 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
                 _timeline(l, a),
                 const SizedBox(height: 14),
                 _disclaimer(l),
+                ExploreMore(
+                  title: exploreMoreTitle(context),
+                  links: relatedTo(context, AppView.aviation),
+                ),
               ].animate(interval: 50.ms).fadeIn(duration: 260.ms).slideY(begin: 0.05, curve: Curves.easeOutCubic);
           },
       ),

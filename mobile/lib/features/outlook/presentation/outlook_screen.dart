@@ -17,6 +17,8 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/design/section_heading.dart';
 import '../../../core/design/tokens.dart';
 import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/explore_more.dart';
+import '../../../shell/view_links.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../cities/data/world_cities.dart';
 import '../data/country_outlines.dart';
@@ -236,6 +238,10 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
                 ),
                 const SizedBox(height: 12),
                 _legend(units),
+                ExploreMore(
+                  title: exploreMoreTitle(context),
+                  links: relatedTo(context, AppView.outlook),
+                ),
               ];
           },
       ),

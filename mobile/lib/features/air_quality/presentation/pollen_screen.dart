@@ -15,6 +15,8 @@ import '../../../core/design/glyph.dart';
 import '../../../core/design/icon_tile.dart';
 import '../../../core/design/section_heading.dart';
 import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/explore_more.dart';
+import '../../../shell/view_links.dart';
 import '../../ai/domain/copilot_engine.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
@@ -91,6 +93,10 @@ class PollenScreen extends ConsumerWidget {
               ...recommendations(ctx).allergy.map(_recRow).toList()
                   .animate(interval: 60.ms).fadeIn(duration: 260.ms).slideX(begin: 0.05, end: 0, curve: Curves.easeOutCubic),
             ],
+            ExploreMore(
+              title: exploreMoreTitle(context),
+              links: relatedTo(context, AppView.pollen),
+            ),
           ];
         },
       ),

@@ -11,6 +11,8 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/explore_more.dart';
+import '../../../shell/view_links.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 
@@ -80,6 +82,10 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                   ),
                   const SizedBox(height: 16),
                   _summary(forecast, units, l),
+                  ExploreMore(
+                    title: exploreMoreTitle(context),
+                    links: relatedTo(context, AppView.analytics),
+                  ),
                 ],
     );
   }

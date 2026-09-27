@@ -10,6 +10,8 @@ import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/explore_more.dart';
+import '../../../shell/view_links.dart';
 import '../domain/entities/weather_entities.dart';
 import '../domain/hourly_export.dart';
 import 'providers/weather_providers.dart';
@@ -68,6 +70,10 @@ class HourlyDetailScreen extends ConsumerWidget {
                         ],
                       ],
                     ),
+                  ),
+                  ExploreMore(
+                    title: exploreMoreTitle(context),
+                    links: relatedTo(context, AppView.hourly),
                   ),
                 ],
     );

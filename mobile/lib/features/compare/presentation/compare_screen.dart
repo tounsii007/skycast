@@ -9,6 +9,8 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/design/view_scaffold.dart';
 import '../../../core/design/notice.dart';
 import '../../../core/widgets/error_retry.dart';
+import '../../../core/design/explore_more.dart';
+import '../../../shell/view_links.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../weather/presentation/widgets/city_search_sheet.dart';
@@ -115,6 +117,10 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
               return _results(l, units, a, b);
             },
           ),
+        ExploreMore(
+          title: exploreMoreTitle(context),
+          links: relatedTo(context, AppView.compare),
+        ),
       ],
     );
   }

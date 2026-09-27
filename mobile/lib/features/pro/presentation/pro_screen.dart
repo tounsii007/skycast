@@ -15,6 +15,8 @@ import '../../../core/widgets/skeleton.dart';
 import '../../../core/design/section_heading.dart';
 import '../../../core/design/tokens.dart';
 import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/explore_more.dart';
+import '../../../shell/view_links.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../domain/garden.dart';
 import '../domain/pro_data.dart';
@@ -90,6 +92,10 @@ class ProScreen extends ConsumerWidget {
                   _section(context, 'pro.grpMarine'),
                   _marine(context, p, u),
                 ],
+                ExploreMore(
+                  title: exploreMoreTitle(context),
+                  links: relatedTo(context, AppView.pro),
+                ),
               ].animate(interval: 50.ms).fadeIn(duration: 280.ms).slideY(begin: 0.06, curve: Curves.easeOutCubic);
           },
       ),
