@@ -42,6 +42,10 @@ class LongrangeScreen extends ConsumerWidget {
         ref.invalidate(longrangeProvider);
         await ref.read(longrangeProvider.future);
       },
+      footer: ExploreMore(
+        title: exploreMoreTitle(context),
+        links: relatedTo(context, AppView.longrange),
+      ),
       children: async.when(
           loading: () => const [SkeletonBlocks()],
           error: (e, st) {
@@ -74,10 +78,6 @@ class LongrangeScreen extends ConsumerWidget {
                 _precipCard(l, d),
                 const SizedBox(height: 14),
                 _disclaimer(l),
-                ExploreMore(
-                  title: exploreMoreTitle(context),
-                  links: relatedTo(context, AppView.longrange),
-                ),
               ].animate(interval: 50.ms).fadeIn(duration: 260.ms).slideY(begin: 0.05, curve: Curves.easeOutCubic);
           },
       ),

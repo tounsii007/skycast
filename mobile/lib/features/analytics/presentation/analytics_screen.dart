@@ -44,6 +44,10 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
         ref.invalidate(forecastProvider);
         await ref.read(forecastProvider.future);
       },
+      footer: ExploreMore(
+        title: exploreMoreTitle(context),
+        links: relatedTo(context, AppView.analytics),
+      ),
       children: forecastAsync.hasError && forecast == null
           ? [
               ErrorRetry(
@@ -82,10 +86,6 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen> {
                   ),
                   const SizedBox(height: 16),
                   _summary(forecast, units, l),
-                  ExploreMore(
-                    title: exploreMoreTitle(context),
-                    links: relatedTo(context, AppView.analytics),
-                  ),
                 ],
     );
   }

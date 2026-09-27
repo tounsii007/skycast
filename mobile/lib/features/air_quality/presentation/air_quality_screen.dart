@@ -44,6 +44,10 @@ class AirQualityScreen extends ConsumerWidget {
         ref.invalidate(forecastProvider);
         await ref.read(airQualityProvider.future);
       },
+      footer: ExploreMore(
+        title: exploreMoreTitle(context),
+        links: relatedTo(context, AppView.airQuality),
+      ),
       children: airAsync.when(
         loading: () => const [SkeletonBlocks()],
         error: (e, st) {
@@ -94,10 +98,6 @@ class AirQualityScreen extends ConsumerWidget {
               SectionHeading(l.t('sec.health')),
               ...recommendations(ctx).health.map(_recRow).toList().animate(interval: 60.ms).fadeIn(duration: 260.ms).slideX(begin: 0.05, end: 0, curve: Curves.easeOutCubic),
             ],
-            ExploreMore(
-              title: exploreMoreTitle(context),
-              links: relatedTo(context, AppView.airQuality),
-            ),
           ];
         },
       ),

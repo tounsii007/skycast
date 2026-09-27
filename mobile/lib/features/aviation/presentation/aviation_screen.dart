@@ -47,6 +47,10 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
         ref.invalidate(aviationProvider);
         await ref.read(aviationProvider.future);
       },
+      footer: ExploreMore(
+        title: exploreMoreTitle(context),
+        links: relatedTo(context, AppView.aviation),
+      ),
       children: async.when(
           loading: () => const [SkeletonBlocks()],
           error: (e, st) {
@@ -71,10 +75,6 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
                 _timeline(l, a),
                 const SizedBox(height: 14),
                 _disclaimer(l),
-                ExploreMore(
-                  title: exploreMoreTitle(context),
-                  links: relatedTo(context, AppView.aviation),
-                ),
               ].animate(interval: 50.ms).fadeIn(duration: 260.ms).slideY(begin: 0.05, curve: Curves.easeOutCubic);
           },
       ),

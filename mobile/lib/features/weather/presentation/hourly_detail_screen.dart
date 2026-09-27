@@ -49,6 +49,10 @@ class HourlyDetailScreen extends ConsumerWidget {
       // A failed forecast used to leave this screen spinning for ever: it read only the
       // data case, so an error and a still-loading load looked identical and neither
       // offered a way out.
+      footer: ExploreMore(
+        title: exploreMoreTitle(context),
+        links: relatedTo(context, AppView.hourly),
+      ),
       children: async.hasError
           ? [
               ErrorRetry(
@@ -70,10 +74,6 @@ class HourlyDetailScreen extends ConsumerWidget {
                         ],
                       ],
                     ),
-                  ),
-                  ExploreMore(
-                    title: exploreMoreTitle(context),
-                    links: relatedTo(context, AppView.hourly),
                   ),
                 ],
     );

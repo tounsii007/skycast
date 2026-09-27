@@ -197,6 +197,10 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
       description: l.t('sub.outlook'),
       tint: AppColors.accent,
       backgroundKind: WeatherKind.clear,
+      footer: ExploreMore(
+        title: exploreMoreTitle(context),
+        links: relatedTo(context, AppView.outlook),
+      ),
       children: citiesAsync.when(
           loading: () => const [Center(child: Padding(padding: EdgeInsets.all(40), child: CircularProgressIndicator()))],
           error: (e, st) {
@@ -239,10 +243,6 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
                 ),
                 const SizedBox(height: 12),
                 _legend(units),
-                ExploreMore(
-                  title: exploreMoreTitle(context),
-                  links: relatedTo(context, AppView.outlook),
-                ),
               ];
           },
       ),

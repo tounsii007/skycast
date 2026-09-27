@@ -93,6 +93,18 @@ class ViewScaffold extends StatefulWidget {
   /// The cards of the view, laid out in the standard gutter below the head.
   final List<Widget> children;
 
+  /// Rendered after [children], whatever state they are in.
+  ///
+  /// The way out of a view belongs here rather than in the data branch: a reader
+  /// whose load just failed is the one who most needs somewhere else to go, and a
+  /// view that only offers its neighbours when it has data offers them exactly when
+  /// they are least wanted.
+  final Widget? footer;
+
+  /// The colophon: where these numbers come from, how old they are. Last on the
+  /// page, after the way out — the same place the web app puts it.
+  final Widget? note;
+
   /// Backdrop weather. Null draws the plain background — right for views whose
   /// subject is not the sky above the reader (settings, comparisons, archives).
   final WeatherKind? backgroundKind;
@@ -110,6 +122,8 @@ class ViewScaffold extends StatefulWidget {
     this.tint,
     this.actions,
     this.onRefresh,
+    this.footer,
+    this.note,
     this.backgroundKind,
     this.backgroundIsDay = true,
     this.contentPadding,
@@ -156,7 +170,13 @@ class _ViewScaffoldState extends State<ViewScaffold> {
           SliverPadding(
             padding: widget.contentPadding ??
                 const EdgeInsets.fromLTRB(Sp.gutter, Sp.xl, Sp.gutter, Sp.xxl + Sp.sm),
-            sliver: SliverList(delegate: SliverChildListDelegate(widget.children)),
+            sliver: SliverList(
+              delegate: SliverChildListDelegate([
+                ...widget.children,
+                ?widget.footer,
+                ?widget.note,
+              ]),
+            ),
           ),
         ],
       ),

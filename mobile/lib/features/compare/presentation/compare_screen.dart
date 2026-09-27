@@ -91,6 +91,10 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
             onPressed: _swap,
           ),
       ],
+      footer: ExploreMore(
+        title: exploreMoreTitle(context),
+        links: relatedTo(context, AppView.compare),
+      ),
       children: [
         Row(children: [
           Expanded(child: _slot(l, _a, true)),
@@ -117,10 +121,6 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
               return _results(l, units, a, b);
             },
           ),
-        ExploreMore(
-          title: exploreMoreTitle(context),
-          links: relatedTo(context, AppView.compare),
-        ),
       ],
     );
   }

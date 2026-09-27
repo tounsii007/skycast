@@ -46,6 +46,11 @@ class FloodScreen extends ConsumerWidget {
         ref.invalidate(floodProvider);
         await ref.read(floodProvider.future);
       },
+      note: FreshnessNote(l.t('hydro.source')),
+      footer: ExploreMore(
+        title: exploreMoreTitle(context),
+        links: relatedTo(context, AppView.flood),
+      ),
       children: async.when(
           loading: () => const [SkeletonBlocks()],
           error: (e, st) {
@@ -77,11 +82,6 @@ class FloodScreen extends ConsumerWidget {
                           const SizedBox(height: 12),
                           _DriversCard(drivers: bundle.drivers!),
                         ],
-                        ExploreMore(
-                          title: exploreMoreTitle(context),
-                          links: relatedTo(context, AppView.flood),
-                        ),
-                        FreshnessNote(l.t('hydro.source')),
                       ]
                           .animate(interval: 50.ms)
                           .fadeIn(duration: 260.ms)

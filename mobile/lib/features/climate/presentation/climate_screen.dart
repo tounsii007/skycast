@@ -45,6 +45,11 @@ class ClimateScreen extends ConsumerWidget {
         ref.invalidate(climateProvider);
         await ref.read(climateProvider.future);
       },
+      note: async.asData?.value == null ? null : _source(l, async.asData!.value),
+      footer: ExploreMore(
+        title: exploreMoreTitle(context),
+        links: relatedTo(context, AppView.climate),
+      ),
       children: async.when(
         loading: () => const [SkeletonBlocks()],
         error: (e, st) {
@@ -68,11 +73,6 @@ class ClimateScreen extends ConsumerWidget {
             const SizedBox(height: 12),
             _trend(l, c.trend!),
           ],
-          ExploreMore(
-            title: exploreMoreTitle(context),
-            links: relatedTo(context, AppView.climate),
-          ),
-          _source(l, c),
         ].animate(interval: 50.ms).fadeIn(duration: 260.ms).slideY(begin: 0.05, curve: Curves.easeOutCubic),
       ),
     );

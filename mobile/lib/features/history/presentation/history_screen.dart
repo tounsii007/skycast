@@ -55,6 +55,10 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         ref.invalidate(historyProvider(_days));
         await ref.read(historyProvider(_days).future);
       },
+      footer: ExploreMore(
+        title: exploreMoreTitle(context),
+        links: relatedTo(context, AppView.history),
+      ),
       children: async.when(
           loading: () => const [SkeletonBlocks()],
           error: (_, _) => [ErrorRetry(onRetry: () => ref.invalidate(historyProvider(_days)))],
@@ -100,10 +104,6 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   _conditionMix(context, h),
                 ])),
                 _highlights(l, t, units),
-                ExploreMore(
-                  title: exploreMoreTitle(context),
-                  links: relatedTo(context, AppView.history),
-                ),
               ];
           },
       ),

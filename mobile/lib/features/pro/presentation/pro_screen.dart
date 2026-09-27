@@ -43,6 +43,10 @@ class ProScreen extends ConsumerWidget {
         ref.invalidate(proDataProvider);
         await ref.read(proDataProvider.future);
       },
+      footer: ExploreMore(
+        title: exploreMoreTitle(context),
+        links: relatedTo(context, AppView.pro),
+      ),
       children: dataAsync.when(
           loading: () => const [SkeletonBlocks()],
           error: (e, st) {
@@ -92,10 +96,6 @@ class ProScreen extends ConsumerWidget {
                   _section(context, 'pro.grpMarine'),
                   _marine(context, p, u),
                 ],
-                ExploreMore(
-                  title: exploreMoreTitle(context),
-                  links: relatedTo(context, AppView.pro),
-                ),
               ].animate(interval: 50.ms).fadeIn(duration: 280.ms).slideY(begin: 0.06, curve: Curves.easeOutCubic);
           },
       ),

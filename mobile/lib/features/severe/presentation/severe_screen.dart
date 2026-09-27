@@ -46,6 +46,11 @@ class SevereScreen extends ConsumerWidget {
         ref.invalidate(airQualityProvider);
         await ref.read(forecastProvider.future);
       },
+      note: forecast == null ? null : FreshnessNote(l.t('severe.source')),
+      footer: ExploreMore(
+        title: exploreMoreTitle(context),
+        links: relatedTo(context, AppView.severe),
+      ),
       children: [
           // A failed forecast used to spin here for ever: the screen read only the data
           // case, so an error and a still-loading load looked identical — and this is
@@ -86,11 +91,6 @@ class SevereScreen extends ConsumerWidget {
           const SizedBox(height: 22),
           SectionHeading(l.t('sec.safety'), top: 0),
           ...['safe.1', 'safe.2', 'safe.3'].map((k) => _safetyTip(l.t(k))),
-          ExploreMore(
-            title: exploreMoreTitle(context),
-            links: relatedTo(context, AppView.severe),
-          ),
-          if (forecast != null) FreshnessNote(l.t('severe.source')),
         ],
     );
   }

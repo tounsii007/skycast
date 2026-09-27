@@ -348,6 +348,28 @@ void main() {
       expect(barOpacity(t), 0);
     });
 
+    testWidgets('the footer and the note survive an empty body, in that order', (t) async {
+      // The state that matters: the load failed, so `children` is one error card. A
+      // reader stuck there is the one who most needs somewhere else to go, which is
+      // why the way out hangs off the frame and not off the data branch.
+      await t.pumpWidget(MaterialApp(
+        home: ViewScaffold(
+          icon: Icons.eco_rounded,
+          title: 'Air quality',
+          footer: const Text('where to next'),
+          note: const Text('data from somewhere'),
+          children: const [Text('could not load')],
+        ),
+      ));
+      await t.pump();
+      expect(find.text('where to next'), findsOneWidget);
+      expect(t.getRect(find.text('where to next')).top,
+          greaterThan(t.getRect(find.text('could not load')).top));
+      expect(t.getRect(find.text('data from somewhere')).top,
+          greaterThan(t.getRect(find.text('where to next')).top),
+          reason: 'the colophon closes the page, after the way out');
+    });
+
     testWidgets('the back button pops the route', (t) async {
       var popped = false;
       await t.pumpWidget(MaterialApp(
