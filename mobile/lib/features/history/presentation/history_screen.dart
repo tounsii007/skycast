@@ -17,6 +17,7 @@ import '../../../core/design/section_heading.dart';
 import '../../../core/design/view_scaffold.dart';
 import '../../../core/design/metric_tile.dart';
 import '../../../core/design/explore_more.dart';
+import '../../../core/design/segmented_row.dart';
 import '../../../shell/view_links.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/history_data.dart';
@@ -110,23 +111,10 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   }
 
   Widget _rangeSelector() {
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.border)),
-      child: Row(children: [14, 21, 30].map((d) {
-        final active = _days == d;
-        return Expanded(
-          child: GestureDetector(
-            onTap: () => setState(() => _days = d),
-            child: Container(
-              padding: const EdgeInsets.symmetric(vertical: 9),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(color: active ? AppColors.primary.withValues(alpha: 0.2) : Colors.transparent, borderRadius: BorderRadius.circular(9)),
-              child: Text('$d', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: active ? AppColors.primary : AppColors.inkDim)),
-            ),
-          ),
-        );
-      }).toList()),
+    return SegmentedRow<int>(
+      value: _days,
+      onChanged: (d) => setState(() => _days = d),
+      segments: [for (final d in [14, 21, 30]) Segment(d, label: '$d')],
     );
   }
 

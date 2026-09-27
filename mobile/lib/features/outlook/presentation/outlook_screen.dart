@@ -18,6 +18,7 @@ import '../../../core/design/section_heading.dart';
 import '../../../core/design/tokens.dart';
 import '../../../core/design/view_scaffold.dart';
 import '../../../core/design/explore_more.dart';
+import '../../../core/design/segmented_row.dart';
 import '../../../shell/view_links.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../cities/data/world_cities.dart';
@@ -248,7 +249,12 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
     );
   }
 
-  String _layerName(AppLocalizations l) => switch (_layer) {
+  String _layerName(AppLocalizations l) => _layerNameOf(l, _layer);
+
+  // Each segment of the layer picker shows only an icon, so it has to name itself for
+  // a screen reader — which means the naming can no longer depend on which layer is
+  // currently chosen.
+  String _layerNameOf(AppLocalizations l, _Layer layer) => switch (layer) {
         _Layer.temp => l.t('sec.temperature'),
         _Layer.precip => l.t('sec.precipitation'),
         _Layer.clouds => l.t('lbl.cloudCover'),
@@ -262,24 +268,13 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
       (_Layer.clouds, Icons.cloud_rounded),
       (_Layer.wind, Icons.air_rounded),
     ];
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.border)),
-      child: Row(
-        children: items.map((it) {
-          final active = _layer == it.$1;
-          return Expanded(
-            child: GestureDetector(
-              onTap: () => setState(() => _layer = it.$1),
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                decoration: BoxDecoration(color: active ? AppColors.primary.withValues(alpha: 0.2) : Colors.transparent, borderRadius: BorderRadius.circular(9)),
-                child: Icon(it.$2, size: 18, color: active ? AppColors.primary : AppColors.inkSoft),
-              ),
-            ),
-          );
-        }).toList(),
-      ),
+    return SegmentedRow<_Layer>(
+      value: _layer,
+      onChanged: (v) => setState(() => _layer = v),
+      segments: [
+        for (final it in items)
+          Segment(it.$1, icon: it.$2, semanticLabel: _layerNameOf(context.l10n, it.$1)),
+      ],
     );
   }
 

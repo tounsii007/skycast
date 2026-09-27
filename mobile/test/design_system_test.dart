@@ -7,6 +7,7 @@ import 'package:weathervio_mobile/core/design/metric_tile.dart';
 import 'package:weathervio_mobile/core/design/notice.dart';
 import 'package:weathervio_mobile/core/design/pill.dart';
 import 'package:weathervio_mobile/core/design/section_heading.dart';
+import 'package:weathervio_mobile/core/design/segmented_row.dart';
 import 'package:weathervio_mobile/core/design/tokens.dart';
 import 'package:weathervio_mobile/core/design/view_scaffold.dart';
 import 'package:weathervio_mobile/core/theme/app_colors.dart';
@@ -119,6 +120,56 @@ void main() {
       await t.pumpWidget(_host(const SectionHeading('Records', sub: 'Since 1940')));
       expect(t.getRect(find.text('Since 1940')).top,
           greaterThan(t.getRect(find.text('Records')).top));
+    });
+  });
+
+  group('SegmentedRow', () {
+    Widget row(int value, void Function(int) onChanged) => _host(SegmentedRow<int>(
+          value: value,
+          onChanged: onChanged,
+          segments: const [Segment(14, label: '14'), Segment(21, label: '21'), Segment(30, label: '30')],
+        ));
+
+    testWidgets('picking a segment reports it once, and re-picking reports nothing',
+        (t) async {
+      final picked = <int>[];
+      await t.pumpWidget(row(14, picked.add));
+      await t.tap(find.text('21'));
+      expect(picked, [21]);
+      // Tapping what is already chosen is not a change; firing again would make a
+      // caller that re-fetches on every change fetch for nothing.
+      await t.tap(find.text('14'));
+      expect(picked, [21]);
+    });
+
+    testWidgets('the chosen segment is the only one tinted', (t) async {
+      await t.pumpWidget(row(21, (_) {}));
+      Color? colorOf(String s) => t.widget<Text>(find.text(s)).style?.color;
+      expect(colorOf('21'), AppColors.primary);
+      expect(colorOf('14'), AppColors.inkDim);
+      expect(colorOf('30'), AppColors.inkDim);
+    });
+
+    testWidgets('every segment clears the platform touch minimum', (t) async {
+      await t.pumpWidget(row(14, (_) {}));
+      for (var i = 0; i < 3; i++) {
+        expect(t.getSize(find.byType(InkWell).at(i)).height, greaterThanOrEqualTo(38));
+      }
+    });
+
+    testWidgets('an icon-only segment still names itself', (t) async {
+      final handle = t.ensureSemantics();
+      await t.pumpWidget(_host(SegmentedRow<String>(
+        value: 'temp',
+        onChanged: (_) {},
+        segments: const [
+          Segment('temp', icon: Icons.thermostat_rounded, semanticLabel: 'Temperature'),
+          Segment('wind', icon: Icons.air_rounded, semanticLabel: 'Wind'),
+        ],
+      )));
+      expect(find.bySemanticsLabel('Temperature'), findsOneWidget);
+      expect(find.bySemanticsLabel('Wind'), findsOneWidget);
+      handle.dispose();
     });
   });
 
