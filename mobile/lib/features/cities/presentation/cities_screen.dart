@@ -502,7 +502,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.ink)),
                     ),
-                    _roundBtn(Icons.my_location_rounded, () {
+                    _roundBtn(Icons.my_location_rounded, l.t('lbl.useMyLocation'), () {
                       _map.move(LatLng(place.latitude, place.longitude), 7);
                       _scheduleRefresh();
                     }),
@@ -748,14 +748,28 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     );
   }
 
-  Widget _roundBtn(IconData icon, VoidCallback onTap) => GestureDetector(
-        onTap: onTap,
-        child: _GlassPanel(
-          radius: 13,
-          child: SizedBox(
-            width: 42,
-            height: 42,
-            child: Center(child: Icon(icon, size: 19, color: AppColors.inkSoft)),
+  // A GestureDetector around a panel gives no ripple, no tooltip and no button role —
+  // and a control whose only label is a picture cannot be operated by a screen reader
+  // at all. The 42 px box grows to the platform minimum inside the target.
+  Widget _roundBtn(IconData icon, String label, VoidCallback onTap) => Semantics(
+        button: true,
+        label: label,
+        child: Tooltip(
+          message: label,
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(13),
+              onTap: onTap,
+              child: _GlassPanel(
+                radius: 13,
+                child: SizedBox(
+                  width: 44,
+                  height: 44,
+                  child: Center(child: Icon(icon, size: 19, color: AppColors.inkSoft)),
+                ),
+              ),
+            ),
           ),
         ),
       );
