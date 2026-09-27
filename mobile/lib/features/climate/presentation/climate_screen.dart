@@ -14,6 +14,7 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
+import '../../../core/design/section_heading.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/climate_data.dart';
 import '../domain/best_time.dart';
@@ -106,7 +107,7 @@ class ClimateScreen extends ConsumerWidget {
     String mon(int i) => DateFormat.MMM().format(DateTime(2024, i + 1)).substring(0, 1);
     return GlassCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        SectionLabel(l.t('clim.normals')),
+        CardHeading(l.t('clim.normals')),
         const SizedBox(height: 12),
         HeatStrip(values: temps, colorFor: tempColor, formatValue: (v) => fmtTemp(v, units), tickEvery: 1, tickLabel: mon, height: 30),
         const SizedBox(height: 14),
@@ -131,7 +132,7 @@ class ClimateScreen extends ConsumerWidget {
     final bestNames = [for (final m in best) monShort(m)].join(', ');
     return GlassCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        SectionLabel(l.t('bt.heading')),
+        CardHeading(l.t('bt.heading')),
         const SizedBox(height: 12),
         Row(
           children: [
@@ -207,8 +208,7 @@ class ClimateScreen extends ConsumerWidget {
   Widget _records(AppLocalizations l, ClimateData c, UnitSystem units) {
     String d(DateTime x) => DateFormat.yMMMd().format(x);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      SectionLabel(l.t('clim.records')),
-      const SizedBox(height: 10),
+      SectionHeading(l.t('clim.records'), top: 0),
       if (c.warmest != null) _rec('🔥', l.t('clim.warmest'), '${fmtTemp(c.warmest!.value, units)} · ${d(c.warmest!.date)}'),
       if (c.coldest != null) _rec('❄️', l.t('clim.coldest'), '${fmtTemp(c.coldest!.value, units)} · ${d(c.coldest!.date)}'),
       if (c.wettest != null) _rec('🌧️', l.t('clim.wettest'), '${fmtPrecip(c.wettest!.value, units)} ${precipUnit(units)} · ${d(c.wettest!.date)}'),
@@ -224,10 +224,12 @@ class ClimateScreen extends ConsumerWidget {
     final per = (t.slopePerDecade * 10).round() / 10;
     return GlassCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Expanded(child: SectionLabel(l.t('clim.trend'))),
-          Text('${per >= 0 ? '+' : ''}$per K · ${l.t('clim.perDecade')}', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: per >= 0 ? AppColors.hot : AppColors.cold)),
-        ]),
+        CardHeading(
+          l.t('clim.trend'),
+          trailing: Text('${per >= 0 ? '+' : ''}$per K · ${l.t('clim.perDecade')}',
+              style: TextStyle(
+                  fontSize: 12, fontWeight: FontWeight.w600, color: per >= 0 ? AppColors.hot : AppColors.cold)),
+        ),
         const SizedBox(height: 12),
         Sparkline(values: [for (final a in t.annual) a.value], color: per >= 0 ? AppColors.hot : AppColors.cold, interactive: true, formatValue: (v) => '${v.toStringAsFixed(1)}°'),
         const SizedBox(height: 4),

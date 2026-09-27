@@ -13,6 +13,7 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
+import '../../../core/design/section_heading.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/aviation_data.dart';
 
@@ -131,7 +132,7 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label.toUpperCase(), style: TextStyle(fontSize: 9.5, letterSpacing: 1, color: AppColors.inkDim)),
+        Text(label, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.inkDim)),
         const SizedBox(height: 5),
         TweenAnimationBuilder<double>(
           tween: Tween(begin: 0, end: 1),
@@ -150,10 +151,11 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
     final rwy = (_runway / 10).round().toString().padLeft(2, '0');
     return GlassCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Expanded(child: SectionLabel('${l.t('fw.runway')} $rwy')),
-          Text('${a.windDir.round()}° · ${windKt.round()} kt', style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
-        ]),
+        CardHeading(
+          '${l.t('fw.runway')} $rwy',
+          trailing: Text('${a.windDir.round()}° · ${windKt.round()} kt',
+              style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
+        ),
         const SizedBox(height: 10),
         Row(children: [
           _RunwayDiagram(runway: _runway, windDir: a.windDir, windKt: windKt, size: 108),
@@ -186,7 +188,7 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
   Widget _windsAloft(AppLocalizations l, AviationData a) {
     return GlassCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        SectionLabel(l.t('fw.windsAloft')),
+        CardHeading(l.t('fw.windsAloft')),
         const SizedBox(height: 8),
         ...a.aloft.map((lvl) {
           final ice = icingRisk(lvl.temp, lvl.rh);
@@ -233,7 +235,7 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
 
     return GlassCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        SectionLabel(l.t('m.cloud')),
+        CardHeading(l.t('m.cloud')),
         const SizedBox(height: 8),
         deck(l.t('fw.deckHigh'), a.cloudHigh),
         deck(l.t('fw.deckMid'), a.cloudMid),
@@ -247,7 +249,7 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
     final isDay = [for (final hr in a.hours) hr.isDay];
     return GlassCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        SectionLabel(l.t('fw.timeline')),
+        CardHeading(l.t('fw.timeline')),
         const SizedBox(height: 12),
         HeatStrip(
           values: cats,

@@ -94,18 +94,3 @@ class GlassCard extends StatelessWidget {
     );
   }
 }
-
-class SectionLabel extends StatelessWidget {
-  final String text;
-  const SectionLabel(this.text, {super.key});
-  @override
-  Widget build(BuildContext context) => Text(
-        text.toUpperCase(),
-        style: TextStyle(
-          fontSize: 11,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 1.6,
-          color: AppColors.inkDim,
-        ),
-      );
-}

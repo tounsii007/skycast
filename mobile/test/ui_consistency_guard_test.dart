@@ -1,0 +1,119 @@
+// A ratchet over the app's typography, not over one screen.
+//
+// Until v1.55 every section of every view was set in 11 px letter-spaced capitals.
+// That was a deliberate style once; it is a legibility cost three ways over. Capitals
+// defeat word-shape recognition, several screen readers spell them out letter by
+// letter, and in the thirty-odd languages this app ships a fair number of scripts have
+// no case to shout in — the "eyebrow" simply vanished for them. The web app dropped the
+// same device; this keeps the mobile half from drifting back.
+//
+// It reads the source rather than the widget tree because the rule is about a shape
+// every view must have, and a source scan states it once instead of once per view.
+
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+/// Everything that paints: the views, the shared widgets and the shell. Domain and
+/// data files are excluded — they format strings for other purposes.
+List<({String name, String path, String code})> _painting() {
+  final out = <({String name, String path, String code})>[];
+  for (final root in ['lib/features', 'lib/core/widgets', 'lib/core/design', 'lib/shell']) {
+    final dir = Directory(root);
+    if (!dir.existsSync()) continue;
+    for (final f in dir.listSync(recursive: true).whereType<File>()) {
+      final path = f.path.replaceAll(r'\', '/');
+      if (!path.endsWith('.dart')) continue;
+      // Only the presentation half of a feature paints.
+      if (root == 'lib/features' && !path.contains('/presentation/')) continue;
+      out.add((name: f.uri.pathSegments.last, path: path, code: f.readAsStringSync()));
+    }
+  }
+  out.sort((a, b) => a.path.compareTo(b.path));
+  return out;
+}
+
+/// The file with its comments blanked out, line numbering intact. A rule about what the
+/// app renders must not fire on the doc comment that explains the rule.
+List<String> _codeLines(String src) {
+  final trailing = RegExp(r'\s//.*$');
+  return [
+    for (final ln in src.split('\n'))
+      if (ln.trimLeft().startsWith('//')) '' else ln.replaceAll(trailing, ''),
+  ];
+}
+
+/// Capitals that are not shouting: an acronym is spelled that way in the source data.
+/// Named rather than silently skipped — adding to this list should feel like a
+/// decision.
+const _acronymsNotEyebrows = {
+  // Flight categories: VFR / MVFR / IFR / LIFR are the ICAO spellings.
+  'pro_screen.dart',
+};
+
+void main() {
+  test('no view shouts its headings — capitals are for acronyms', () {
+    final offenders = <String>[];
+    for (final f in _painting()) {
+      if (_acronymsNotEyebrows.contains(f.name)) continue;
+      final lines = _codeLines(f.code);
+      for (var i = 0; i < lines.length; i++) {
+        if (!lines[i].contains('.toUpperCase()')) continue;
+        // Only rendered text counts. A country code folded to upper case for a lookup
+        // key is not a heading; the eyebrow shape is the call sitting inside a Text(),
+        // on its own line or wrapped onto the next.
+        final inText = lines[i].contains('Text(') ||
+            (i > 0 && lines[i - 1].trimRight().endsWith('Text('));
+        if (inText) offenders.add('${f.path}:${i + 1}  ${lines[i].trim()}');
+      }
+    }
+    expect(
+      offenders,
+      isEmpty,
+      reason: 'Set the heading in sentence case and let SectionHeading/CardHeading '
+          'carry the weight:\n${offenders.join('\n')}',
+    );
+  });
+
+  test('no small text carries eyebrow letter-spacing', () {
+    // The signature of the old style: wide tracking on a tiny face. Tracking is fine on
+    // a display numeral and fine at full size; at 12 px and below it is the eyebrow
+    // coming back in disguise.
+    final spacing = RegExp(r'letterSpacing:\s*(\d+(?:\.\d+)?)');
+    final size = RegExp(r'fontSize:\s*(\d+(?:\.\d+)?)');
+    final offenders = <String>[];
+    for (final f in _painting()) {
+      final lines = _codeLines(f.code);
+      for (var i = 0; i < lines.length; i++) {
+        final s = spacing.firstMatch(lines[i]);
+        final z = size.firstMatch(lines[i]);
+        if (s == null || z == null) continue;
+        if (double.parse(s.group(1)!) >= 1.2 && double.parse(z.group(1)!) <= 12) {
+          offenders.add('${f.path}:${i + 1}  ${lines[i].trim()}');
+        }
+      }
+    }
+    expect(offenders, isEmpty, reason: offenders.join('\n'));
+  });
+
+  test('SectionLabel is gone, and stays gone', () {
+    final offenders = [
+      for (final f in _painting())
+        if (_codeLines(f.code).any((ln) => ln.contains('SectionLabel'))) f.path,
+    ];
+    expect(
+      offenders,
+      isEmpty,
+      reason: 'SectionLabel was the capitals widget. Use SectionHeading at page level '
+          'or CardHeading inside a card:\n${offenders.join('\n')}',
+    );
+  });
+
+  test('the shared heading widgets are the ones actually in use', () {
+    // A guard that only forbids is half a guard: if the replacements were quietly
+    // dropped the first three tests would pass on an app with no headings at all.
+    final all = _painting().map((f) => _codeLines(f.code).join('\n')).join('\n');
+    expect(RegExp(r'\bSectionHeading\(').allMatches(all).length, greaterThanOrEqualTo(15));
+    expect(RegExp(r'\bCardHeading\(').allMatches(all).length, greaterThanOrEqualTo(15));
+  });
+}

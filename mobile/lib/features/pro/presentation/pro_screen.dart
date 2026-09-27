@@ -11,10 +11,11 @@ import '../../../core/widgets/saved_data_banner.dart';
 import '../../../core/widgets/card_edge.dart';
 import '../../../core/widgets/charts.dart';
 import '../../../core/widgets/error_retry.dart';
-import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
+import '../../../core/design/section_heading.dart';
+import '../../../core/design/tokens.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../domain/garden.dart';
 import '../domain/pro_data.dart';
@@ -109,10 +110,7 @@ class ProScreen extends ConsumerWidget {
 
   Widget _gap() => const SizedBox(height: 12);
 
-  Widget _section(BuildContext c, String key) => Padding(
-        padding: const EdgeInsets.only(top: 4, bottom: 10, left: 2),
-        child: SectionLabel(c.l10n.t(key)),
-      );
+  Widget _section(BuildContext c, String key) => SectionHeading(c.l10n.t(key), top: Sp.xs);
 
   Widget _card({required String title, required Color edge, required Widget child}) {
     return EdgeCard(
@@ -121,7 +119,7 @@ class ProScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SectionLabel(title),
+          CardHeading(title),
           const SizedBox(height: 12),
           child,
         ],

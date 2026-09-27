@@ -13,6 +13,7 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
+import '../../../core/design/section_heading.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/history_data.dart';
 
@@ -164,8 +165,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   Widget _highlights(AppLocalizations l, HistoryTrends t, UnitSystem units) {
     String d(DateTime x) => DateFormat.MMMd().format(x);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      SectionLabel(l.t('hist.highlights')),
-      const SizedBox(height: 10),
+      SectionHeading(l.t('hist.highlights'), top: 0),
       Wrap(spacing: 10, runSpacing: 10, children: [
         if (t.warmest != null) _hi('🔥', l.t('hist.warmest'), '${fmtTemp(t.warmest!.tempMax, units)} · ${d(t.warmest!.date)}'),
         if (t.coldest != null) _hi('❄️', l.t('hist.coldest'), '${fmtTemp(t.coldest!.tempMin, units)} · ${d(t.coldest!.date)}'),
@@ -268,7 +268,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   Widget _card(String title, Widget child) {
     return GlassCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        SectionLabel(title),
+        CardHeading(title),
         const SizedBox(height: 12),
         child,
       ]),

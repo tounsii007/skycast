@@ -15,6 +15,7 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
+import '../../../core/design/section_heading.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/longrange_data.dart';
 
@@ -145,7 +146,7 @@ class LongrangeScreen extends ConsumerWidget {
   Widget _card(String title, Widget child) {
     return GlassCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        SectionLabel(title),
+        CardHeading(title),
         const SizedBox(height: 12),
         child,
       ]),
@@ -166,7 +167,7 @@ class LongrangeScreen extends ConsumerWidget {
     return GlassCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Expanded(child: SectionLabel(l.t('lr.precipProb'))),
+          Expanded(child: CardHeading(l.t('lr.precipProb'))),
           if (peak >= 50)
             Row(mainAxisSize: MainAxisSize.min, children: [
               Container(

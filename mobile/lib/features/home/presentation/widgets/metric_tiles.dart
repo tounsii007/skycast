@@ -8,6 +8,7 @@ import '../../../../core/utils/fact_levels.dart';
 import '../../../../core/utils/units.dart';
 import '../../../../core/widgets/arc_gauge.dart';
 import '../../../../core/widgets/glass_card.dart';
+import '../../../../core/design/section_heading.dart';
 import '../../../air_quality/domain/pollen.dart';
 import '../../../air_quality/presentation/air_quality_screen.dart';
 import '../../../air_quality/presentation/pollen_screen.dart';
@@ -32,7 +33,7 @@ class AqiUvRow extends StatelessWidget {
           child: GlassCard(
             onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AirQualityScreen())),
             child: Column(children: [
-              Align(alignment: AlignmentDirectional.centerStart, child: SectionLabel(context.l10n.t('sec.airQuality'))),
+              Align(alignment: AlignmentDirectional.centerStart, child: CardHeading(context.l10n.t('sec.airQuality'))),
               const SizedBox(height: 8),
               ArcGauge(
                 value: aqiVal ?? 0,
@@ -51,7 +52,7 @@ class AqiUvRow extends StatelessWidget {
         Expanded(
           child: GlassCard(
             child: Column(children: [
-              Align(alignment: AlignmentDirectional.centerStart, child: SectionLabel(context.l10n.t('sec.uv'))),
+              Align(alignment: AlignmentDirectional.centerStart, child: CardHeading(context.l10n.t('sec.uv'))),
               const SizedBox(height: 8),
               ArcGauge(value: uv, max: 12, color: uvB.color, label: uv.round().toString(), sublabel: localizedUvBand(uv, lang),
                   semanticLabel: '${context.l10n.t('sec.uv')} ${uv.round()}, ${localizedUvBand(uv, lang)}'),
@@ -202,7 +203,7 @@ class _WindCompassCardState extends State<WindCompassCard> with SingleTickerProv
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SectionLabel(l.t('sec.wind')),
+                CardHeading(l.t('sec.wind')),
                 const SizedBox(height: 8),
                 Row(children: [
                   Icon(Icons.navigation_rounded, size: 15, color: AppColors.accent),
@@ -310,7 +311,8 @@ class _Tile extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(label.toUpperCase(), style: TextStyle(fontSize: 9.5, letterSpacing: 1, color: AppColors.inkDim)),
+                Text(label, maxLines: 1, overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: AppColors.inkDim)),
                 const SizedBox(height: 2),
                 Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
                   Flexible(child: Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: tone ?? AppColors.ink))),
@@ -358,7 +360,7 @@ class SunriseCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            Expanded(child: SectionLabel(context.l10n.t('sec.sunriseSunset'))),
+            Expanded(child: CardHeading(context.l10n.t('sec.sunriseSunset'))),
             Builder(builder: (context) {
               final next = nextSunEvent(forecast.daily, now);
               if (next == null) return const SizedBox.shrink();

@@ -9,6 +9,7 @@ import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/weather_background.dart';
+import '../../../core/design/section_heading.dart';
 import '../../home/presentation/widgets/nowcast_card.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
@@ -70,8 +71,7 @@ class SevereScreen extends ConsumerWidget {
             const SizedBox(height: 16),
             // OFFICIAL government warnings first — these are real, not estimates.
             if (official.isNotEmpty) ...[
-              SectionLabel(l.t('sec.officialWarnings')),
-              const SizedBox(height: 10),
+              SectionHeading(l.t('sec.officialWarnings'), top: 0),
               ...official.asMap().entries.map((e) => _officialCard(l, e.value, e.key)),
               const SizedBox(height: 22),
             ],
@@ -80,14 +80,12 @@ class SevereScreen extends ConsumerWidget {
             if (alerts.isEmpty && official.isEmpty)
               _allClear(l)
             else if (alerts.isNotEmpty) ...[
-              SectionLabel(l.t('sec.activeAlerts')),
-              const SizedBox(height: 10),
+              SectionHeading(l.t('sec.activeAlerts'), top: 0),
               ...alerts.asMap().entries.map((e) => _alertCard(l, e.value, e.key)),
             ],
           ],
           const SizedBox(height: 22),
-          SectionLabel(l.t('sec.safety')),
-          const SizedBox(height: 10),
+          SectionHeading(l.t('sec.safety'), top: 0),
           ...['safe.1', 'safe.2', 'safe.3'].map((k) => _safetyTip(l.t(k))),
           if (forecast != null) ...[
             const SizedBox(height: 18),
@@ -146,7 +144,7 @@ class SevereScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SectionLabel(l.t('sec.hazards')),
+          CardHeading(l.t('sec.hazards')),
           const SizedBox(height: 12),
           Builder(builder: (context) {
             final sev = hourlySeverity(forecast);

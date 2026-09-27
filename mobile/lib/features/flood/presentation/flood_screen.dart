@@ -13,6 +13,7 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
+import '../../../core/design/section_heading.dart';
 import '../../severe/presentation/severe_screen.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/flood_data.dart';
@@ -749,7 +750,7 @@ class _Card extends StatelessWidget {
   @override
   Widget build(BuildContext context) => GlassCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          SectionLabel(title),
+          CardHeading(title),
           const SizedBox(height: 12),
           child,
         ]),

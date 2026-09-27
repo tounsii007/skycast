@@ -13,6 +13,7 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
+import '../../../core/design/section_heading.dart';
 import '../../ai/domain/copilot_engine.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
@@ -88,21 +89,18 @@ class PollenScreen extends ConsumerWidget {
                     if (fc == null || fc.days.length < 2) return const <Widget>[];
                     return [
                       const SizedBox(height: 2),
-                      SectionLabel(l.t('pollen.forecast')),
-                      const SizedBox(height: 10),
+                      SectionHeading(l.t('pollen.forecast'), top: 0),
                       _ForecastStrip(forecast: fc),
                       const SizedBox(height: 14),
                     ];
                   }(),
                   const SizedBox(height: 2),
-                  SectionLabel(l.t('pollen.season')),
-                  const SizedBox(height: 10),
+                  SectionHeading(l.t('pollen.season'), top: 0),
                   _SeasonCalendar(southern: place.latitude < 0, month: forecast?.current.time.month ?? 0),
                   const SizedBox(height: 14),
                   if (ctx != null) ...[
                     const SizedBox(height: 6),
-                    SectionLabel(l.t('pollen.tips')),
-                    const SizedBox(height: 10),
+                    SectionHeading(l.t('pollen.tips'), top: 0),
                     ...recommendations(ctx).allergy.map(_recRow).toList()
                         .animate(interval: 60.ms).fadeIn(duration: 260.ms).slideX(begin: 0.05, end: 0, curve: Curves.easeOutCubic),
                   ],

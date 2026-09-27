@@ -18,6 +18,7 @@ import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../weather/presentation/widgets/city_search_sheet.dart';
 import '../../../core/utils/geo.dart';
+import '../../../core/design/section_heading.dart';
 import '../../cities/data/world_cities.dart';
 import 'widgets/current_hero.dart';
 import 'widgets/forecast_sections.dart';
@@ -211,7 +212,7 @@ class _Favorites extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(padding: const EdgeInsetsDirectional.only(start: 4, bottom: 10), child: SectionLabel(context.l10n.t('sec.favorites'))),
+        SectionHeading(context.l10n.t('sec.favorites'), top: 0),
         SizedBox(
           height: 70,
           child: ListView.separated(
@@ -265,7 +266,7 @@ class _NearbyCities extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SectionLabel(context.l10n.t('sec.nearbyCities')),
+            CardHeading(context.l10n.t('sec.nearbyCities')),
             const SizedBox(height: 12),
             Wrap(
               spacing: 8,

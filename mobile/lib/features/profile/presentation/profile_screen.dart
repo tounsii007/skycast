@@ -12,6 +12,8 @@ import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/weather_background.dart';
+import '../../../core/design/section_heading.dart';
+import '../../../core/design/tokens.dart';
 import '../../analytics/presentation/analytics_screen.dart';
 import '../../air_quality/presentation/air_quality_screen.dart';
 import '../../air_quality/presentation/pollen_screen.dart';
@@ -204,7 +206,7 @@ class ProfileScreen extends ConsumerWidget {
           children: [
             Container(width: 40, height: 4, decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(2))),
             const SizedBox(height: 10),
-            Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: SectionLabel(l.t('set.language'))),
+            SectionHeading(l.t('set.language'), top: Sp.sm),
             Flexible(
               child: ListView(
                 shrinkWrap: true,
@@ -255,7 +257,7 @@ class ProfileScreen extends ConsumerWidget {
           children: [
             Container(width: 40, height: 4, decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(2))),
             const SizedBox(height: 10),
-            Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: SectionLabel(l.t('set.appearance'))),
+            SectionHeading(l.t('set.appearance'), top: Sp.sm),
             _themeOption(context, ref, ThemeMode.system, Icons.brightness_auto_rounded, l.t('set.system'), current == ThemeMode.system),
             _themeOption(context, ref, ThemeMode.light, Icons.light_mode_rounded, l.t('set.themeLight'), current == ThemeMode.light),
             _themeOption(context, ref, ThemeMode.dark, Icons.dark_mode_rounded, l.t('set.themeDark'), current == ThemeMode.dark),
@@ -288,7 +290,7 @@ class ProfileScreen extends ConsumerWidget {
     );
   }
 
-  Widget _section(String t) => Padding(padding: const EdgeInsetsDirectional.only(start: 6, bottom: 10), child: SectionLabel(t));
+  Widget _section(String t) => SectionHeading(t, top: 0);
 
   Widget _divider() => Divider(color: AppColors.border, height: 1, indent: 56);
 

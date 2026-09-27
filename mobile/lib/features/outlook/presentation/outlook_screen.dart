@@ -16,6 +16,8 @@ import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/weather_background.dart';
+import '../../../core/design/section_heading.dart';
+import '../../../core/design/tokens.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../cities/data/world_cities.dart';
 import '../data/country_outlines.dart';
@@ -384,7 +386,7 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
             children: [
               Container(width: 40, height: 4, decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(2))),
               const SizedBox(height: 10),
-              Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: SectionLabel(context.l10n.t('outlook.country'))),
+              SectionHeading(context.l10n.t('outlook.country'), top: Sp.sm),
               Expanded(
                 child: GridView.count(
                   crossAxisCount: 4,

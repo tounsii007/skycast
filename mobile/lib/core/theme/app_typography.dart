@@ -33,11 +33,4 @@ abstract class AppType {
       ),
     );
   }
-
-  static TextStyle get label => TextStyle(
-    fontSize: 11,
-    fontWeight: FontWeight.w600,
-    letterSpacing: 1.6,
-    color: AppColors.inkDim,
-  );
 }
