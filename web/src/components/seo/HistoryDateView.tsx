@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { dtf } from "@/lib/intl-cache";
 import { retireMetadata } from "@/lib/seo/retired-views";
 import Link from "next/link";
 import type { City } from "@/lib/world-cities";
@@ -24,8 +25,8 @@ import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 
-const pretty = (iso: string, bcp: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-const shortD = (iso: string, bcp: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { day: "numeric", month: "short", timeZone: "UTC" });
+const pretty = (iso: string, bcp: string) => dtf(bcp, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+const shortD = (iso: string, bcp: string) => dtf(bcp, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
 const datePath = (city: City, date: string) => `${cityPath(city).replace("/weather/", "/weather-history/")}/${date}`;
 
 /** Metadata for /weather-history/<city>/<date> in `lang`. Indexable ONLY inside the recent window

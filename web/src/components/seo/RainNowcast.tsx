@@ -4,6 +4,7 @@
 // next two hours, with an hourly rain-probability outlook underneath. Degrades to the hourly series
 // where the 15-minute data is unavailable. All copy localized via ps(lang, "nowcast.…").
 import type { ReactNode } from "react";
+import { dtf } from "@/lib/intl-cache";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -86,8 +87,8 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `nowcast.${k}`, vars);
   const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
   const nMm = (v: number | null) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: v < 1 ? 2 : 1 }));
-  const clock = (t: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(t));
-  const hourClock = (t: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit" }).format(new Date(t));
+  const clock = (t: string) => dtf(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(t));
+  const hourClock = (t: string) => dtf(bcp, { hour: "2-digit" }).format(new Date(t));
   const intensityLabel = (i: RainIntensity) => p(`intensity_${i}`);
   const phaseLabel = (ph: PrecipPhase) => p(`phase_${ph}`);
   const isFrozen = (ph: PrecipPhase) => ph === "snow" || ph === "sleet";

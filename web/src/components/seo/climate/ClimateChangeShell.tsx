@@ -5,6 +5,7 @@
 // fully localised: every visible string comes from the passed dictionary and every
 // internal link carries the /<lang> prefix so navigation stays within the language.
 import { ViewTitle } from "@/components/shell/ViewTitle";
+import { dtf } from "@/lib/intl-cache";
 import { tstr } from "@/lib/i18n-server";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -24,7 +25,7 @@ import { placeLabels } from "@/lib/seo/ld-place-labels";
 
 const fmtWhen = (iso: string, lang: string): string => {
   const dt = new Date(iso);
-  return Number.isNaN(dt.getTime()) ? "" : dt.toLocaleDateString(lang, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  return Number.isNaN(dt.getTime()) ? "" : dtf(lang, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(dt);
 };
 
 /**

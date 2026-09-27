@@ -4,6 +4,7 @@
 // level (0 none … 4 extreme). The hourly timeline is the hero; the level drives colour-coded
 // status, the outlook and per-level health advice. All copy localized via ps().
 import { ViewTitle } from "@/components/shell/ViewTitle";
+import { dtf } from "@/lib/intl-cache";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -170,7 +171,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
   // Das Stundenband als Satz: zusammenhaengende Abschnitte gleicher Stufe mit ihrer Zeitspanne.
   // Farbe allein ist fuer einen Screenreader keine Auskunft, und der Satz steht ohnehin schon
   // in den Daten — er muss nur gebildet werden.
-  const hm = (iso: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+  const hm = (iso: string) => dtf(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
   const levelSpansText = (() => {
     const spans: Array<{ lv: HeatStressLevel; from: string; to: string }> = [];
     for (const hh of win) {
@@ -186,7 +187,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
     yPct: hh.apparentC != null ? yOf(hh.apparentC) : undefined,
     accent: LEVEL_ACCENT[hh.level],
     content: {
-      label: new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(hh.time)),
+      label: dtf(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(hh.time)),
       value: deg(hh.apparentC, 0),
       sub: `${hh.weatherCode != null ? `${localizedCondition(hh.weatherCode, lang)} · ` : ""}${levelName(hh.level)}${hh.wetBulbC != null ? ` · ${p("wetBulb")} ${deg(hh.wetBulbC, 0)}` : ""}`,
       accent: LEVEL_ACCENT[hh.level],
@@ -421,7 +422,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
                 key={hh.time}
                 className={`h-2 flex-1 ${i === 0 ? "ring-1 ring-ink/40" : ""}`}
                 style={{ background: LEVEL_ACCENT[hh.level], opacity: hh.level === 0 ? 0.35 : 1 }}
-                title={`${new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(hh.time))} · ${levelName(hh.level)}`}
+                title={`${dtf(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(hh.time))} · ${levelName(hh.level)}`}
               />
             ))}
           </div>
@@ -434,7 +435,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
                 {i % 3 === 0 && hh.weatherCode != null ? (
                   <>
                     <WeatherIcon code={hh.weatherCode} isDay={hh.isDay} className="size-3.5 text-ink-soft" strokeWidth={1.6} />
-                    <span className="tnum text-[10px] text-ink-dim">{new Intl.DateTimeFormat(bcp, { hour: "2-digit" }).format(new Date(hh.time))}</span>
+                    <span className="tnum text-[10px] text-ink-dim">{dtf(bcp, { hour: "2-digit" }).format(new Date(hh.time))}</span>
                   </>
                 ) : null}
               </div>
@@ -461,7 +462,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
               xPct: ((i + 0.5) / data.days.length) * 100,
               accent: LEVEL_ACCENT[d.level],
               content: {
-                label: new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
+                label: dtf(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
                 value: deg(d.apparentMaxC, 0),
                 sub: `${levelName(d.level)}${(hoursAtDayLevel.get(d.date) ?? 0) > 1 ? ` · ${formatHours(hoursAtDayLevel.get(d.date) as number, bcp)}` : ""}${d.uvMax != null ? ` · UV ${n(d.uvMax, 0)}` : ""}`,
                 accent: LEVEL_ACCENT[d.level],

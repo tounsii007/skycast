@@ -1,3 +1,4 @@
+import { dtf } from "@/lib/intl-cache";
 /**
  * The embeddable weather widget: a self-contained HTML document that third-party sites frame with
  * an <iframe>, served by app/embed/weather/route.ts.
@@ -86,7 +87,7 @@ export function weekday(date: string, locale: string): string {
   const d = new Date(`${date}T12:00:00Z`);
   if (Number.isNaN(d.getTime())) return "";
   try {
-    return new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" }).format(d);
+    return dtf(locale, { weekday: "short", timeZone: "UTC" }).format(d);
   } catch {
     return new Intl.DateTimeFormat("en", { weekday: "short", timeZone: "UTC" }).format(d);
   }

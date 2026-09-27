@@ -33,6 +33,7 @@
 // danger is carried by fuel rather than wind reads that way all season. Every sentence says what
 // it is: a reading over the forecast window, not a constant.
 import { BCP47, type PageLang } from "./i18n-seo";
+import { dtf } from "@/lib/intl-cache";
 import { latinNumber } from "./latin-number";
 import { fmtPercent } from "@/lib/units";
 import { stableHash } from "./stable-hash";
@@ -189,7 +190,7 @@ function weekdayName(tag: string, isoDate: string): string | null {
   const d = new Date(`${isoDate}T12:00:00Z`);
   if (Number.isNaN(d.getTime())) return null;
   try {
-    return new Intl.DateTimeFormat(tag, { weekday: "long", timeZone: "UTC" }).format(d);
+    return dtf(tag, { weekday: "long", timeZone: "UTC" }).format(d);
   } catch {
     return null;
   }

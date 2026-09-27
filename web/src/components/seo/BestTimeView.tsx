@@ -34,6 +34,8 @@ import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { CitySuggestions } from "@/components/seo/CitySuggestions";
 import { ShuffledDestinations } from "@/components/seo/ShuffledDestinations";
+import { monthName } from "@/lib/seo/month-name";
+import { dtf } from "@/lib/intl-cache";
 // The per-place strip shows the CURATED pool (operator decision 13.09.2026); the hub keeps the full one.
 import { popularDestinations } from "@/lib/seo/travel-destinations";
 import { ComfortGauge } from "@/components/seo/ComfortGauge";
@@ -263,9 +265,11 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
       ? `${prefix}/weather/${p.slug}` // looseCitySlug already returned the country(/region)/city tail
       : viewPagePath("weather", p, prefix);
   // Localized month + date formatters.
-  const monthName = (m: number, style: "long" | "short") => new Date(Date.UTC(2001, m, 1)).toLocaleDateString(lang, { month: style, timeZone: "UTC" });
-  const MONTHS_LONG = Array.from({ length: 12 }, (_, m) => monthName(m, "long"));
-  const MONTHS_SHORT = Array.from({ length: 12 }, (_, m) => monthName(m, "short"));
+  // monthName() statt toLocaleDateString: ICU formatiert fuer fa im PERSISCHEN Kalender,
+  // Monatsindex 0 kaeme als "دی" zurueck — und fuer el im Genitiv. Siehe lib/seo/month-name.
+  const monthLabel = (m: number, style: "long" | "short") => monthName(lang, m, style);
+  const MONTHS_LONG = Array.from({ length: 12 }, (_, m) => monthLabel(m, "long"));
+  const MONTHS_SHORT = Array.from({ length: 12 }, (_, m) => monthLabel(m, "short"));
   const listMonths = (names: string[]) => { try { return new Intl.ListFormat(lang, { type: "conjunction" }).format(names); } catch { return names.join(", "); } };
 
   const year = new Date().getUTCFullYear();
@@ -304,7 +308,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
                 const cond = conditionLabel(weatherInfo(d.code).kind, lang);
                 return (
                   <div key={i} className="flex w-[52px] shrink-0 flex-col items-center gap-1 rounded-xl bg-veil py-2">
-                    <span className="text-[10px] font-medium text-ink-dim">{d.date.toLocaleDateString(lang, { weekday: "short", timeZone: "UTC" })}</span>
+                    <span className="text-[10px] font-medium text-ink-dim">{dtf(lang, { weekday: "short", timeZone: "UTC" }).format(d.date)}</span>
                     <AnimatedWeatherIcon code={d.code} isDay temp={d.hi} label={cond} className="size-7" />
                     <span className="text-xs font-semibold text-ink tnum"><span className={hotCls("", d.hi)} style={hotStyle(d.hi)}>{d.hi}°</span></span>
                     <span className="text-[10px] text-ink-dim tnum">{d.lo}°</span>
@@ -507,7 +511,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
               const cond = conditionLabel(weatherInfo(d.code).kind, lang);
               return (
                 <div key={i} className="flex w-[52px] shrink-0 flex-col items-center gap-1 rounded-xl bg-veil py-2">
-                  <span className="text-[10px] font-medium text-ink-dim">{d.date.toLocaleDateString(lang, { weekday: "short", timeZone: "UTC" })}</span>
+                  <span className="text-[10px] font-medium text-ink-dim">{dtf(lang, { weekday: "short", timeZone: "UTC" }).format(d.date)}</span>
                   <AnimatedWeatherIcon code={d.code} isDay temp={d.hi} label={cond} className="size-7" />
                   <span className="text-xs font-semibold text-ink tnum"><span className={hotCls("", d.hi)} style={hotStyle(d.hi)}>{d.hi}°</span></span>
                   <span className="text-[10px] text-ink-dim tnum">{d.lo}°</span>

@@ -4,6 +4,7 @@
 // zone state right now, the 7-day water balance (rain minus crop demand), a rough spray/irrigation
 // window and a frost watch — the numbers a grower plans around. All copy localized via `ps`.
 import { ViewTitle } from "@/components/shell/ViewTitle";
+import { dtf } from "@/lib/intl-cache";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -182,7 +183,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
   // mit 6 mm Regen am Abend hat vormittags oft vier ruhige Stunden. Die Stundenreihe liegt
   // seit v1.34.25 vor (siehe farming-server).
   const sprayWin = data.hours.slice(data.nowIndex, data.nowIndex + 24);
-  const hm = (iso: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+  const hm = (iso: string) => dtf(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
   const maxSprayWind = Math.max(20, ...sprayWin.map((h) => h.windKmh ?? 0));
   const sprayBars: HourBar[] = sprayWin.map((h) => {
     const v = sprayVerdict(h);
@@ -490,7 +491,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
               xPct: ((i + 0.5) / et0Days.length) * 100,
               accent: WATER,
               content: {
-                label: new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${dgc.date}T12:00:00`)),
+                label: dtf(bcp, { weekday: "short" }).format(new Date(`${dgc.date}T12:00:00`)),
                 value: `${p("rainShort")}: ${mm(dgc.precipSum)}`,
                 sub: `${p("et0Short")}: ${mm(dgc.et0)}${dgc.precipSum != null && dgc.et0 != null ? ` · ${dgc.precipSum - dgc.et0 > 0 ? "+" : ""}${mm(Math.round((dgc.precipSum - dgc.et0) * 10) / 10)}` : ""}`,
                 accent: WATER,

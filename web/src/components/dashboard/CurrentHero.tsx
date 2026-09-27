@@ -7,7 +7,7 @@ import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { localizedCity, localizedCountry, regionIfNotCity, canonicalCityName, placeContext } from "@/lib/place-i18n";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
-import { clockMinutes, compass, fmtNum, fmtPercent, fmtSpeed, fmtTemp, minutesOfDayInZone, speedUnit, toDistance } from "@/lib/units";
+import { clockMinutes, compass, fmtNum, fmtPercent, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, speedUnit, toDistance } from "@/lib/units";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { WeatherHero, type HeroMetric } from "@/components/weather/WeatherHero";
 import { Flag } from "@/components/ui/Flag";
@@ -112,19 +112,30 @@ export function CurrentHero() {
   const riseMin = clockMinutes(today?.sunrise ?? "");
   const setMin = clockMinutes(today?.sunset ?? "");
   const nowMin = now == null ? null : minutesOfDayInZone(now, forecast.timezone);
-  let sunNext: { Icon: typeof SunriseIcon; label: string; dur: string; cls: string } | null = null;
+  let sunNext: { Icon: typeof SunriseIcon; label: string; uhrzeit: string; cls: string } | null = null;
   if (nowMin != null) {
     const events = [
-      riseMin != null ? { Icon: SunriseIcon, label: t("m.sunrise"), min: riseMin, cls: "text-warn" } : null,
-      setMin != null ? { Icon: SunsetIcon, label: t("m.sunset"), min: setMin, cls: "text-hot" } : null,
-    ].filter((e): e is { Icon: typeof SunriseIcon; label: string; min: number; cls: string } => e != null && e.min > nowMin);
+      riseMin != null ? { Icon: SunriseIcon, label: t("m.sunrise"), iso: today?.sunrise ?? "", min: riseMin, cls: "text-warn" } : null,
+      setMin != null ? { Icon: SunsetIcon, label: t("m.sunset"), iso: today?.sunset ?? "", min: setMin, cls: "text-hot" } : null,
+    ].filter((e): e is { Icon: typeof SunriseIcon; label: string; iso: string; min: number; cls: string } => e != null && e.min > nowMin);
     events.sort((a, b) => a.min - b.min);
     const next = events[0];
     if (next) {
-      const diff = next.min - nowMin;
-      const h = Math.floor(diff / 60);
-      const m = diff % 60;
-      sunNext = { Icon: next.Icon, label: next.label, dur: h > 0 ? `${h}h ${m}m` : `${m}m`, cls: next.cls };
+      // HIER STAND EINE DAUER: "Sonnenuntergang · 9h 39m" — also "in 9 Stunden und 39
+      // Minuten". Gelesen wurde es als Uhrzeit (9:39), und zwar zu Recht: neben einem
+      // Sonnenuntergang erwartet niemand eine Restzeit, sondern den Zeitpunkt. Auf Deutsch
+      // faellt es besonders auf, weil "9h" dort auch "9 Uhr" heisst.
+      //
+      // Jetzt steht der Zeitpunkt da. Er ist unmissverstaendlich, er ist die Information,
+      // die man eigentlich sucht, und er braucht keine neue Zeichenkette in dreissig
+      // Sprachen — eine Dauer braeuchte ein "in", das jede Sprache anders stellt (und im
+      // Arabischen und Japanischen gar nicht als Praefix).
+      sunNext = {
+        Icon: next.Icon,
+        label: next.label,
+        uhrzeit: fmtZoned(next.iso, tag, { hour: "2-digit", minute: "2-digit" }, forecast.timezone),
+        cls: next.cls,
+      };
     }
   }
 
@@ -285,7 +296,7 @@ export function CurrentHero() {
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
             <span className="inline-flex items-center gap-1.5 opacity-80" suppressHydrationWarning>
               <sunNext.Icon className="size-3.5 shrink-0" aria-hidden="true" />
-              <span className="tnum">{sunNext.label} · {sunNext.dur}</span>
+              <span className="tnum">{sunNext.label} · {sunNext.uhrzeit}</span>
             </span>
           </div>
         )}

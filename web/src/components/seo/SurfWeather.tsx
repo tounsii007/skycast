@@ -5,6 +5,7 @@
 // localized through ps(). The marine grid is coastal-only, so inland points fall back to a
 // friendly "coastal view" notice rather than an empty page.
 import { ViewTitle } from "@/components/shell/ViewTitle";
+import { dtf } from "@/lib/intl-cache";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath, countrySlug } from "@/lib/seo/place-format";
@@ -150,7 +151,7 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
   // Stunde — und wurde von dieser Ansicht NIE gezeichnet. Die Seite zeigte einen Momentanwert
   // und einen Tagesausblick; dazwischen lag genau das Fenster, in dem man ins Wasser geht.
   const hourWin = data.hours.slice(data.nowIndex, data.nowIndex + 24).filter((h) => h.waveH != null);
-  const hm = (iso: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+  const hm = (iso: string) => dtf(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
   const maxHourWave = Math.max(0.5, ...hourWin.map((h) => h.waveH ?? 0));
   const hourTiers = hourWin.map((h) => surfQuality(h.waveH, h.waveP)?.tier ?? "flat");
   const hourBars: HourBar[] = hourWin.map((h, i) => {
@@ -235,7 +236,7 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
     xPct: ((i + 0.5) / days.length) * 100,
     accent: TIER_COLOR[dTier],
     content: {
-      label: new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
+      label: dtf(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
       value: `${mtr(d.waveMaxM)} · ${p(`quality.${dTier}`)}`,
       sub: `${p("period")}: ${sec(d.wavePeriodMaxS)}${d.waveDirDeg != null ? ` · ${dir(d.waveDirDeg)}` : ""}`,
       accent: TIER_COLOR[dTier],

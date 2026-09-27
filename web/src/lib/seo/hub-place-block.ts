@@ -1,4 +1,5 @@
 import { numRange } from "@/lib/i18n-punctuation";
+import { dtf } from "@/lib/intl-cache";
 // SERVER-ONLY. Der Ortsblock, den die Hubs /pollen und /air-quality ueber ihrem Verzeichnis
 // zeigen — fertig gerechnet und FERTIG UEBERSETZT, damit der Browser nur noch zeichnen muss.
 //
@@ -132,7 +133,7 @@ export async function pollenHubBlock(lat: number, lon: number, lang: PageLang, c
   const outlook = (ext.pollenDays ?? []).slice(0, 4).map((d) => {
     const top = TYPES.map((k) => ({ key: k, rank: pollenRank(d[k] ?? undefined) })).reduce((a, b) => (b.rank > a.rank ? b : a));
     return {
-      day: new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.key}T12:00:00`)),
+      day: dtf(bcp, { weekday: "short" }).format(new Date(`${d.key}T12:00:00`)),
       label: ps(lang, `pollen.risk.${top.rank}`),
       type: top.rank > 0 ? ps(lang, `pollen.type.${top.key}`) : "",
       color: RANK_COLOR[top.rank],
@@ -159,7 +160,7 @@ export async function pollenHubBlock(lat: number, lon: number, lang: PageLang, c
   // "Regenentlastung ab 10:00" fuer einen Treffer acht Tage spaeter (siehe firstRainRelief).
   const rainReliefIso = loads[0] ? firstRainRelief(rainHours, loads[0].t, loads[loads.length - 1]?.t) : null;
   // Faellt sie auf einen anderen Tag als den Beginn der Reihe, traegt sie ihren Wochentag.
-  const dayName = (iso: string) => new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${iso.slice(0, 10)}T12:00:00`));
+  const dayName = (iso: string) => dtf(bcp, { weekday: "short" }).format(new Date(`${iso.slice(0, 10)}T12:00:00`));
   const rainReliefLabel = rainReliefIso
     ? rainReliefIso.slice(0, 10) === (loads[0]?.t.slice(0, 10) ?? "")
       ? hm(rainReliefIso)

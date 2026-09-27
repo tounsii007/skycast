@@ -33,11 +33,13 @@ import { WarmingStripes } from "@/components/seo/WarmingStripes";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
+import { monthName } from "@/lib/seo/month-name";
+import { dtf } from "@/lib/intl-cache";
 
 const round = (n: number) => Math.round(n);
-const monthsShort = (bcp: string) => Array.from({ length: 12 }, (_, m) => new Date(Date.UTC(2001, m, 1)).toLocaleDateString(bcp, { month: "short", timeZone: "UTC" }));
-const monthsLong = (bcp: string) => Array.from({ length: 12 }, (_, m) => new Date(Date.UTC(2001, m, 1)).toLocaleDateString(bcp, { month: "long", timeZone: "UTC" }));
-const fmtDateLoc = (iso: string, bcp: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const monthsShort = (bcp: string) => Array.from({ length: 12 }, (_, m) => monthName(bcp, m, "short"));
+const monthsLong = (bcp: string) => Array.from({ length: 12 }, (_, m) => monthName(bcp, m, "long"));
+const fmtDateLoc = (iso: string, bcp: string) => dtf(bcp, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
 
 /** A place's canonical path in `view`, already carrying the page language — the exact shape every
  *  link and every JSON-LD node here needs. `null` propagates from viewPath: a place with no

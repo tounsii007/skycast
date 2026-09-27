@@ -1,3 +1,4 @@
+import { monthName } from "@/lib/seo/month-name";
 // Pure solar geometry for a coordinate — the raw material for per-place EVERGREEN prose on the
 // sun-driven verticals (/uv-index, /solar-weather).
 //
@@ -97,7 +98,7 @@ export function solsticeMonthName(month: 6 | 12, lang: string): string {
   const key = `${lang}|${month}`;
   let name = monthNameCache.get(key);
   if (name === undefined) {
-    name = new Date(Date.UTC(2001, month - 1, 15)).toLocaleDateString(lang, { month: "long", timeZone: "UTC" });
+    name = monthName(lang, month - 1, "long");
     monthNameCache.set(key, name);
   }
   return name;

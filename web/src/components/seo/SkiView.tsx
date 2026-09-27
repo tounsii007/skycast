@@ -1,4 +1,5 @@
 import { ViewTitle } from "@/components/shell/ViewTitle";
+import { dtf } from "@/lib/intl-cache";
 import type { Metadata } from "next";
 import { speedUnit } from "@/lib/units";
 import Link from "next/link";
@@ -114,7 +115,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   }
 
   const cond = conditionLabel(weatherInfo(snow.weatherCode).kind, lang);
-  const fmtDay = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(lang, { weekday: "short", timeZone: "UTC" });
+  const fmtDay = (iso: string) => dtf(lang, { weekday: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
   const depth = snow.snowDepthCm ?? 0;
   const night = !snow.isDay;
 
@@ -171,7 +172,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   // Hemisphere-derived "main ski season" line — localized month names via Intl (no manual month
   // translation); the surrounding template is the localized `season` key.
   const sw = skiSeasonWindow(r.lat);
-  const monthName = (m: number) => new Intl.DateTimeFormat(lang, { month: "long" }).format(new Date(Date.UTC(2021, (m - 1 + 12) % 12, 1)));
+  const monthName = (m: number) => dtf(lang, { month: "long" }).format(new Date(Date.UTC(2021, (m - 1 + 12) % 12, 1)));
   const seasonText = t("season", { name, from: monthName(sw.from), to: monthName(sw.to) });
   // Evergreen, per-resort context: midwinter daylight and sun angle — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("ski", lang as never, { name, lat: r.lat, countryCode: r.countryCode });

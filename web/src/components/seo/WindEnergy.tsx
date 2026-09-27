@@ -4,6 +4,7 @@
 // turbines are tall — so a vertical wind profile plus a generic onshore turbine power curve turns
 // the raw wind into a capacity-factor estimate for a modern turbine. All copy localized.
 import { ViewTitle } from "@/components/shell/ViewTitle";
+import { dtf } from "@/lib/intl-cache";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -145,7 +146,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
   // Heldengrafik, und die ist auf allen 60.000 Stadtseiten dieselbe Linie; ortsabhaengig war
   // daran nur der Punkt darauf. Der Verlauf hier ist das Gegenteil: er gehoert diesem Ort.
   const hourWin = data.hours.slice(data.nowIndex, data.nowIndex + 24);
-  const hm = (iso: string) => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+  const hm = (iso: string) => dtf(bcp, { hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
   const hourBars: HourBar[] = hourWin.map((h) => {
     const cf = h.capacityFactor ?? 0;
     const r = genRating(h.capacityFactor, h.hubWindKmh);
@@ -473,7 +474,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
               xPct: ((i + 0.5) / data.days.length) * 100,
               accent: ACCENTS.teal,
               content: {
-                label: new Intl.DateTimeFormat(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
+                label: dtf(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
                 value: pct(d.capacityFactorMean),
                 sub: `${p("meanWind")}: ${kmh(d.hubWindMeanKmh)}${d.windDirDominant != null ? ` ${compass(d.windDirDominant, lang)}` : ""}${(d.gustMaxKmh ?? 0) / 3.6 >= 25 ? ` · ${p("rating.shutdown")} (${p("gusts")} ${kmh(d.gustMaxKmh)})` : ""}`,
                 accent: ACCENTS.teal,

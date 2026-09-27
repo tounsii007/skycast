@@ -9,12 +9,14 @@
 // are capped at the provider's maxZoom (1-km composites) and its radar box, so deeper zooms overzoom
 // and MapLibre never asks for a tile outside the composite.
 import "maplibre-gl/dist/maplibre-gl.css";
+import { dtf } from "@/lib/intl-cache";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Map as MLMap, RasterTileSource, StyleSpecification } from "maplibre-gl";
 import { Pause, Play } from "lucide-react";
 import { RADAR_PROVIDERS, type RadarProviderId } from "@/lib/radar/providers";
 import { RADAR_MIN_ZOOM } from "@/lib/radar/tile-request";
 import { fetchRadarFrames, type RadarFrame } from "@/lib/radar/client";
+import { CANVAS_MAXZOOM, canvasBaseTiles, canvasLabelTiles } from "@/lib/map-styles";
 
 export interface CityRadarLabels {
   play: string;
@@ -48,15 +50,18 @@ export function prefersReducedMotion(): boolean {
 type Theme = "dark" | "light";
 const themeOf = (): Theme =>
   typeof document !== "undefined" && document.documentElement.dataset.theme === "light" ? "light" : "dark"; // CSS is dark-first
-const baseTiles = (t: Theme) => [`/api/tiles/carto/${t}_nolabels/{z}/{x}/{y}.png`];
-const labelTiles = (t: Theme) => [`/api/tiles/carto/${t}_only_labels/{z}/{x}/{y}.png`];
+// Grundkarte und Beschriftung kommen aus map-styles — dem einzigen Ort, an dem eine
+// Kacheladresse entsteht. Vorher stand hier CARTO, das ohne API-Schluessel eine Kachel mit
+// dem Aufdruck "API KEY REQUIRED" liefert (Status 200, also lautlos).
+const baseTiles = (t: Theme) => canvasBaseTiles(t);
+const labelTiles = (t: Theme) => canvasLabelTiles(t);
 
 function initialStyle(t: Theme): StyleSpecification {
   return {
     version: 8,
     sources: {
-      base: { type: "raster", tiles: baseTiles(t), tileSize: 256, maxzoom: 20 },
-      labels: { type: "raster", tiles: labelTiles(t), tileSize: 256, maxzoom: 20 },
+      base: { type: "raster", tiles: baseTiles(t), tileSize: 256, maxzoom: CANVAS_MAXZOOM },
+      labels: { type: "raster", tiles: labelTiles(t), tileSize: 256, maxzoom: CANVAS_MAXZOOM },
     },
     layers: [
       { id: "bg", type: "background", paint: { "background-color": t === "dark" ? "#0b1020" : "#e6ebf2" } },
@@ -215,7 +220,7 @@ export default function CityRadarMapCanvas({ provider, lat, lon, cityName, bcp, 
     return () => clearTimeout(id);
   }, [playing, frames]);
 
-  const clock = useMemo(() => new Intl.DateTimeFormat(bcp, { hour: "2-digit", minute: "2-digit" }), [bcp]);
+  const clock = useMemo(() => dtf(bcp, { hour: "2-digit", minute: "2-digit" }), [bcp]);
   const current = frames?.[frame];
   const stamp = current ? labels.updated.replace("{time}", clock.format(new Date(current.time))) : "";
 

@@ -5,6 +5,7 @@
 // output curve, a 7-day outlook and — where satellites reach — an observed-vs-forecast nowcast.
 // All numbers come from the pure analyzeSolar() so they stay testable and consistent.
 import { ViewTitle } from "@/components/shell/ViewTitle";
+import { dtf } from "@/lib/intl-cache";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -171,7 +172,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
 
   // 7-day outlook bars.
   const maxProd = Math.max(0.001, ...a.daily.map((d) => d.productionKwhPerKwp));
-  const weekdayFmt = new Intl.DateTimeFormat(bcp, { weekday: "short" });
+  const weekdayFmt = dtf(bcp, { weekday: "short" });
   const dayName = (date: string) => weekdayFmt.format(new Date(`${date}T12:00:00`));
 
   // ── Die Bewertung der Woche ────────────────────────────────────────────────────────────
@@ -194,8 +195,8 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
   const climoRaw = await getSolarClimoCached(city.lat, city.lon);
   const climo = climoRaw ? estimateClimatology(climoRaw.monthlyGhiKwh, sys, climoRaw.years) : null;
   const monthIdx = a.today.date ? Number(a.today.date.slice(5, 7)) - 1 : 0;
-  const monthLongFmt = new Intl.DateTimeFormat(bcp, { month: "long" });
-  const monthNarrowFmt = new Intl.DateTimeFormat(bcp, { month: "narrow" });
+  const monthLongFmt = dtf(bcp, { month: "long" });
+  const monthNarrowFmt = dtf(bcp, { month: "narrow" });
   const mDate = (i: number) => new Date(Date.UTC(2000, i, 15, 12));
   const monthName = monthLongFmt.format(mDate(monthIdx));
   const typicalToday = climo ? climo.monthlyYieldKwhPerKwp[monthIdx] : null;

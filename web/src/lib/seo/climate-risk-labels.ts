@@ -3,6 +3,7 @@
 // All human-readable TEXT (labels, sub-captions, trend phrases, badge labels) lives in
 // climate-risk-i18n.ts; this module holds only what does not change between languages.
 import type { MetricKey, RiskMetric, RiskSense } from "@/lib/climate-projection";
+import { fmtNum } from "@/lib/units";
 import { trendMagnitude } from "@/lib/climate-projection";
 import type { CrStrings } from "@/lib/seo/climate-risk-i18n";
 
@@ -29,7 +30,9 @@ const METRIC_FMT: Record<MetricKey, { unit: string; decimals: number }> = {
 /** Format an indicator value in the viewer's language (native digit grouping + decimals). */
 export function fmtMetric(key: MetricKey, v: number, lang: string): string {
   const f = METRIC_FMT[key];
-  const n = v.toLocaleString(lang || "en", { minimumFractionDigits: f.decimals, maximumFractionDigits: f.decimals });
+  // fmtNum statt toLocaleString(tag): der rohe Tag laesst ICU fuer ar/fa arabisch-indische
+  // Ziffern waehlen, waehrend jede andere Zahl der Seite durch fmtNum lateinisch kommt.
+  const n = fmtNum(v, lang || "en", { minimumFractionDigits: f.decimals, maximumFractionDigits: f.decimals, useGrouping: true });
   return f.unit ? `${n} ${f.unit}` : n;
 }
 

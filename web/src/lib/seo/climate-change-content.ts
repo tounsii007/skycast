@@ -8,6 +8,7 @@ import { warmingCategory, heatClassKey, type SubSeg } from "@/lib/seo/climate-ch
 import { fmt, type ClimateChangeDict } from "@/lib/seo/climate-change-i18n";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { listJoin, numRange } from "@/lib/i18n-punctuation";
+import { monthName } from "@/lib/seo/month-name";
 
 /** Signed number with the app's typographic minus (language-independent latn digits). */
 export const signed = (v: number, digits = 1): string => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(digits)}`;
@@ -17,7 +18,7 @@ export const pctStr = (v: number): string => `${signed(v, 0)} %`;
 
 /** Localised meteorological-season month ranges (Intl month names; Gregorian/latn). */
 export function monthRange(lang: string): Record<"DJF" | "MAM" | "JJA" | "SON", string> {
-  const mon = (m0: number) => new Date(Date.UTC(2001, m0, 1)).toLocaleDateString(lang, { month: "short", timeZone: "UTC" });
+  const mon = (m0: number) => monthName(lang, m0, "short");
   const r = (a: number, b: number) => numRange(mon(a), mon(b), lang);
   return { DJF: r(11, 1), MAM: r(2, 4), JJA: r(5, 7), SON: r(8, 10) };
 }

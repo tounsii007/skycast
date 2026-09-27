@@ -33,6 +33,7 @@
 // ISR revalidates a few times a day. Every sentence therefore says what it is — "over the next 24
 // hours", "across the forecast days" — never a constant.
 import { BCP47, type PageLang } from "./i18n-seo";
+import { dtf } from "@/lib/intl-cache";
 import { latinNumber } from "./latin-number";
 import { fmtPercent, fmtClock } from "@/lib/units";
 import { inlineCondition } from "@/lib/weather-codes";
@@ -296,7 +297,7 @@ function weekdayName(tag: string, isoDate: string): string | null {
   const d = new Date(`${isoDate}T12:00:00Z`);
   if (Number.isNaN(d.getTime())) return null;
   try {
-    return new Intl.DateTimeFormat(tag, { weekday: "long", timeZone: "UTC" }).format(d);
+    return dtf(tag, { weekday: "long", timeZone: "UTC" }).format(d);
   } catch {
     return null;
   }

@@ -31,14 +31,20 @@ import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { numRange, wideRange } from "@/lib/i18n-punctuation";
+import { dtf } from "@/lib/intl-cache";
 
 const round = (n: number) => Math.round(n);
-const dShort = (iso: string, bcp: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { day: "numeric", month: "short", timeZone: "UTC" });
-const dDow = (iso: string, bcp: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString(bcp, { weekday: "short", timeZone: "UTC" });
+// `dtf` statt `toLocaleDateString(bcp, …)`: der rohe Tag laesst ICU fuer ar/fa die
+// arabisch-indischen Ziffern (und fuer fa den persischen Kalender) waehlen, waehrend
+// `fmtNum` daneben lateinisch zaehlt. Auf /ar/long-range-forecast stand deshalb die
+// ganze Tagesspalte in ٢٦ سبتمبر neben lateinischen Werten (gemessen 26.09.2026).
+// `dtf` geht durch stableCalendarTag und haelt beides beieinander.
+const dShort = (iso: string, bcp: string) => dtf(bcp, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+const dDow = (iso: string, bcp: string) => dtf(bcp, { weekday: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
 const weekRange = (from: string, to: string, bcp: string) => {
   const f = new Date(`${from}T00:00:00Z`), t = new Date(`${to}T00:00:00Z`);
   const day = (d: Date) => d.getUTCDate();
-  const mon = (d: Date) => d.toLocaleDateString(bcp, { month: "short", timeZone: "UTC" });
+  const mon = (d: Date) => dtf(bcp, { month: "short", timeZone: "UTC" }).format(d);
   return f.getUTCMonth() === t.getUTCMonth()
     ? `${numRange(day(f), day(t), bcp)} ${mon(t)}`
     : wideRange(`${day(f)} ${mon(f)}`, `${day(t)} ${mon(t)}`, bcp);

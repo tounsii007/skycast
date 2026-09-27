@@ -2,6 +2,7 @@
 // JS): they take already-computed numbers and emit static, crawlable SVG that scales to its
 // container. Colours come from the shared --color-* tokens via ACCENTS so light/dark both work.
 import { fmtNum } from "@/lib/units";
+import { dtf } from "@/lib/intl-cache";
 import { ACCENTS, tint } from "@/lib/colors";
 import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
 import { HoverTip } from "@/components/ui/chart-tooltip";
@@ -89,7 +90,7 @@ export function EnsembleChart({
     const m = d.date.slice(0, 7);
     if (m !== lastM) {
       lastM = m;
-      ticks.push({ i, label: new Intl.DateTimeFormat(bcp, { month: "short" }).format(new Date(`${d.date}T00:00:00Z`)) });
+      ticks.push({ i, label: dtf(bcp, { month: "short" }).format(new Date(`${d.date}T00:00:00Z`)) });
     }
   });
   const yTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => ({ v: yMax * f, yy: y(yMax * f) }));
@@ -97,7 +98,7 @@ export function EnsembleChart({
   // One hover column per forecast day — the median, its IQR (p25–p75) and, where present, the
   // full min–max envelope. No yPct: the shaded band has no single point, so a full-height
   // crosshair reads the day's whole spread.
-  const dayFmt = new Intl.DateTimeFormat(bcp, { month: "short", day: "numeric", timeZone: "UTC" });
+  const dayFmt = dtf(bcp, { month: "short", day: "numeric", timeZone: "UTC" });
   const cols: ScrubCol[] = rows.map((d, i) => {
     const m = d.median ?? d.discharge;
     const p25 = typeof d.p25 === "number" ? d.p25 : null;
@@ -170,8 +171,8 @@ export function MonthlyFlowChart({
   const ih = H - padT - padB;
   const bw = iw / 12;
   const y = (v: number) => padT + ih - (Math.max(0, Math.min(yMax, v)) / yMax) * ih;
-  const months = Array.from({ length: 12 }, (_, m) => new Intl.DateTimeFormat(bcp, { month: "narrow" }).format(new Date(2021, m, 1)));
-  const monthsLong = Array.from({ length: 12 }, (_, m) => new Intl.DateTimeFormat(bcp, { month: "long" }).format(new Date(2021, m, 1)));
+  const months = Array.from({ length: 12 }, (_, m) => dtf(bcp, { month: "narrow" }).format(new Date(2021, m, 1)));
+  const monthsLong = Array.from({ length: 12 }, (_, m) => dtf(bcp, { month: "long" }).format(new Date(2021, m, 1)));
   const yTicks = [0, 0.5, 1].map((f) => ({ v: yMax * f, yy: y(yMax * f) }));
 
   // One hover column per calendar month — the monthly-mean discharge with the high-water (90th
@@ -348,7 +349,7 @@ export function DischargeSparkline({ values, bcp, label, unit, dates }: { values
 
   // One hover column per day — the discharge value (and, where dates align with the values,
   // the day) with a dot riding the line.
-  const dayFmt = dates ? new Intl.DateTimeFormat(bcp, { month: "short", day: "numeric", timeZone: "UTC" }) : null;
+  const dayFmt = dates ? dtf(bcp, { month: "short", day: "numeric", timeZone: "UTC" }) : null;
   const cols: ScrubCol[] = clean.map((v, i) => ({
     xPct: (x(i) / W) * 100,
     yPct: (y(v) / H) * 100,
@@ -440,13 +441,13 @@ export function EnsembleFanChart({
   let lastM = "";
   for (let i = 0; i < n; i++) {
     const m = dates[i].slice(0, 7);
-    if (m !== lastM) { lastM = m; ticks.push({ i, label: new Intl.DateTimeFormat(bcp, { month: "short", timeZone: "UTC" }).format(new Date(`${dates[i]}T00:00:00Z`)) }); }
+    if (m !== lastM) { lastM = m; ticks.push({ i, label: dtf(bcp, { month: "short", timeZone: "UTC" }).format(new Date(`${dates[i]}T00:00:00Z`)) }); }
   }
   const yTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => ({ v: yMax * f, yy: y(yMax * f) }));
 
   // One hover column per forecast day, anchored at the median thread — the median value plus the
   // day's min–max spread across the members. Days whose members are all missing are skipped.
-  const dayFmt = new Intl.DateTimeFormat(bcp, { month: "short", day: "numeric", timeZone: "UTC" });
+  const dayFmt = dtf(bcp, { month: "short", day: "numeric", timeZone: "UTC" });
   const cols: ScrubCol[] = [];
   for (let i = 0; i < n; i++) {
     if (!Number.isFinite(med[i])) continue;

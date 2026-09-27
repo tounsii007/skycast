@@ -368,7 +368,7 @@ export function CitiesDirectory({ groups, popular, lang, live }: { groups: DirGr
                       {g.count > 0 && (
                         <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-veil px-2 py-0.5 text-[11px] font-semibold tabular-nums text-ink-dim">
                           <Building2 className="size-3" aria-hidden="true" />
-                          {g.count.toLocaleString(mounted ? tag : "en-US")}
+                          {fmtNum(g.count, mounted ? tag : "en-US", { useGrouping: true })}
                         </span>
                       )}
                     </div>

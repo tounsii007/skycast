@@ -274,7 +274,10 @@ async function __POST(request: Request): Promise<Response> {
   // engine. (Per-request resolution so newly-added keys/cooldowns are picked up.)
   const providers = resolveProviders();
   if (providers.length === 0) {
-    return new Response("not_configured", { status: 503 });
+    return new Response("not_configured", {
+      status: 503,
+      headers: { "x-copilot": "not_configured", "cache-control": "no-store" },
+    });
   }
 
   // --- Abuse gates: all BEFORE any upstream call / stream construction. ---
@@ -389,7 +392,7 @@ async function __POST(request: Request): Promise<Response> {
       "[copilot] live assistant failed:",
       (err as { message?: string })?.message ?? String(err),
     );
-    outcome = { text: "", outcome: "empty" };
+    outcome = { text: "", outcome: "empty", reason: "threw" };
   } finally {
     release();
   }
@@ -402,11 +405,19 @@ async function __POST(request: Request): Promise<Response> {
         "content-type": "application/json",
         "cache-control": "no-store",
         "retry-after": String(sec),
+        "x-copilot": "rate_limited",
       },
     });
   }
+  if (outcome.outcome === "empty") {
+    console.error(`[copilot] leere Antwort ausgeliefert - Ursache: ${outcome.reason ?? "unknown"}`);
+  }
   return new Response(outcome.text, {
-    headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
+    headers: {
+      "content-type": "text/plain; charset=utf-8",
+      "cache-control": "no-store",
+      "x-copilot": outcome.outcome === "answered" ? "answered" : (outcome.reason ?? "empty"),
+    },
   });
 }
 
@@ -419,7 +430,32 @@ type CopilotOutcome = {
   text: string;
   outcome: "answered" | "rate_limited" | "empty";
   retryAfter?: number;
+  /** Warum es leer blieb — siehe `x-copilot` unten. Nur bei `empty` gesetzt. */
+  reason?: EmptyReason;
 };
+
+/**
+ * WARUM DER NOTBETRIEB NIE AUFFIEL.
+ *
+ * Ein harter Fehlschlag (toter Schluessel, leeres Guthaben, Backend weg) endet hier als
+ * **200 mit leerem Rumpf** — das ist Absicht: der Besucher soll eine Antwort sehen, nicht
+ * einen Fehler. Nur ist damit von aussen NICHTS mehr zu unterscheiden. Am 27.09.2026
+ * gemessen: 200, `text/plain`, 0 Byte, nach 4,4 s. Kein Statuscode, kein Zaehler, kein
+ * Alarm — der Copilot lief im Notbetrieb, und gefunden hat es ein Mensch beim Hinsehen.
+ *
+ * Der Kopf `x-copilot` traegt jetzt die Ursachenklasse. Er verraet dem Besucher nichts
+ * (Klassen, keine Meldungen, keine Schluessel) und macht den Ausfall in einer Zeile
+ * pruefbar:
+ *     curl -sS -D- -o/dev/null -X POST https://weathervio.com/api/copilot … | grep x-copilot
+ *
+ * `providers_unavailable` ist der Fall, der am 27.09. live stand: Schluessel vorhanden,
+ * aber jeder Anbieter weist sie ab.
+ */
+type EmptyReason =
+  | "not_configured" // kein Anbieter konfiguriert (kommt als 503 heraus)
+  | "providers_unavailable" // alle Anbieter lehnen ab (Auth / Guthaben / Backend)
+  | "budget_exhausted" // eigenes Tages- oder Minutenbudget aufgebraucht
+  | "threw"; // die Schleife selbst ist geflogen
 
 async function runCopilot(body: ReqBody, question: string): Promise<CopilotOutcome> {
   const units: UnitSystem = body.units === "imperial" ? "imperial" : "metric";
@@ -443,7 +479,7 @@ async function runCopilot(body: ReqBody, question: string): Promise<CopilotOutco
   // No usable answer was produced. If EVERY provider is now cooling down it's a
   // rate limit → tell the client how long to WAIT (countdown + disabled input);
   // otherwise it's a hard failure → empty, which the client degrades on-device.
-  const noAnswer = (): CopilotOutcome => {
+  const noAnswer = (grund: EmptyReason = "providers_unavailable"): CopilotOutcome => {
     const now = Date.now();
     // Countdown ONLY when every provider is down AND at least one will recover
     // (rate-limited). All-down-but-none-recoverable (dead keys) → empty → on-device.
@@ -452,7 +488,7 @@ async function runCopilot(body: ReqBody, question: string): Promise<CopilotOutco
     if (waitMs > 0) {
       return { text: "", outcome: "rate_limited", retryAfter: Math.max(1, Math.ceil(waitMs / 1000)) };
     }
-    return { text: "", outcome: "empty" };
+    return { text: "", outcome: "empty", reason: grund };
   };
 
   for (let turn = 0; turn < MAX_TURNS; turn++) {
@@ -479,11 +515,11 @@ async function runCopilot(body: ReqBody, question: string): Promise<CopilotOutco
       // request. If either is now exhausted, stop spending.
       if (!globalLimiter.take()) {
         console.warn("[copilot] global per-minute spend cap reached mid-loop → stopping");
-        return noAnswer();
+        return noAnswer("budget_exhausted");
       }
       if (!dailyCounter.take()) {
         console.warn("[copilot] daily call budget exhausted mid-loop → stopping");
-        return noAnswer();
+        return noAnswer("budget_exhausted");
       }
       try {
         result = await runProviderTurn(p, SYSTEM_PROMPT, TOOLS, messages, turnMaxTokens);

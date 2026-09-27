@@ -1,3 +1,4 @@
+import { dtf } from "@/lib/intl-cache";
 /**
  * Weekday label for one column of a day strip (the 14–16-day column charts on the mountain,
  * summit, wind-energy, farming, heat-stress and surf views).
@@ -15,9 +16,9 @@ const WEEK = [0, 1, 2, 3, 4, 5, 6].map((i) => new Date(Date.UTC(2026, 8, 14 + i,
 export function dayColumnFormat(bcp: string): Intl.DateTimeFormat {
   let f = cache.get(bcp);
   if (!f) {
-    const short = new Intl.DateTimeFormat(bcp, { weekday: "short" });
+    const short = dtf(bcp, { weekday: "short" });
     const longest = Math.max(...WEEK.map((d) => short.format(d).length));
-    f = longest > 4 ? new Intl.DateTimeFormat(bcp, { weekday: "narrow" }) : short;
+    f = longest > 4 ? dtf(bcp, { weekday: "narrow" }) : short;
     cache.set(bcp, f);
   }
   return f;

@@ -29,6 +29,7 @@
 // comes out of the data. It also carries the highest base salience, being the only statement here
 // that is stable between two crawls.
 import { BCP47, type PageLang } from "./i18n-seo";
+import { dtf } from "@/lib/intl-cache";
 import { latinNumber } from "./latin-number";
 import { fmtPercent } from "@/lib/units";
 import { stableHash } from "./stable-hash";
@@ -201,7 +202,7 @@ export function yearShape(monthly: number[]): { hi: number; lo: number; ratio: n
 
 /** A month name in the page's language. Day 15 of the month, so no zone shift can move it. */
 function monthName(tag: string, index: number): string {
-  return new Intl.DateTimeFormat(tag, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, index, 15)));
+  return dtf(tag, { month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2026, index, 15)));
 }
 
 /** The weekday a forecast date falls on. Noon UTC, for the same reason as everywhere else. */
@@ -209,7 +210,7 @@ function weekdayName(tag: string, isoDate: string): string | null {
   const d = new Date(`${isoDate}T12:00:00Z`);
   if (Number.isNaN(d.getTime())) return null;
   try {
-    return new Intl.DateTimeFormat(tag, { weekday: "long", timeZone: "UTC" }).format(d);
+    return dtf(tag, { weekday: "long", timeZone: "UTC" }).format(d);
   } catch {
     return null;
   }
