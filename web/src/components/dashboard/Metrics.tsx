@@ -8,6 +8,8 @@ import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useAirQuality } from "@/lib/hooks";
 import { aqiBand, clockMinutes, compass, dewPoint, fmtNum, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, speedUnit, toDistance } from "@/lib/units";
+import { EAQI_SKALA_MAX, US_AQI_SKALA_MAX, aqiStandardFor, aqiStandardLabel, eaqiLevel } from "@/lib/weather/aqi-standard";
+import { AQ_COLORS, aqLevelLabel } from "@/lib/seo/fact-levels";
 import { weatherKind } from "@/lib/weather-codes";
 import { Gauge } from "@/components/ui/Gauge";
 import { CountUp } from "@/components/ui/CountUp";
@@ -38,17 +40,37 @@ export function AirQualityCard() {
     }
     return <Skeleton className="h-[230px] rounded-3xl glass" />;
   }
-  const band = aqiBand(air.aqi, code);
+  /**
+   * WELCHER INDEX GILT HIER.
+   *
+   * Hier stand fest "US AQI" — weltweit, auch in Deutschland, wo der europaeische Index der
+   * amtliche ist. Wer daneben die Zahl des Umweltbundesamts kennt, haelt eine der beiden fuer
+   * falsch; beide stimmen, es sind verschiedene Skalen.
+   *
+   * Der Ort entscheidet, NICHT die Verfuegbarkeit des Wertes: Open-Meteo liefert
+   * `european_aqi` weltweit (Tokio 77, New York 23), ein "zeig ihn, wenn er da ist" waere
+   * also derselbe Fehler mit umgekehrtem Vorzeichen.
+   *
+   * Der Rueckfall ist EHRLICH: liegt im EAQI-Gebiet kein europaeischer Wert vor — der
+   * WEATHERVIO-Backendpfad fuehrt ihn nicht —, steht wieder der US-Index da, mit seinem
+   * eigenen Etikett. Lieber die andere Skala richtig benannt als die richtige Skala geraten.
+   */
+  const standard = aqiStandardFor(place.countryCode);
+  const zeigeEu = standard === "eaqi" && air.euAqi != null;
+  const wert = zeigeEu ? (air.euAqi as number) : air.aqi;
+  const band = zeigeEu
+    ? { color: AQ_COLORS[eaqiLevel(air.euAqi as number)], label: aqLevelLabel(code, eaqiLevel(air.euAqi as number)) }
+    : aqiBand(air.aqi, code);
   return (
     <GlassCard edge="breathe" edgeColor={band.color} className="group flex flex-col items-center">
-      <CardLabel>{t("m.airQuality")} · US AQI</CardLabel>
+      <CardLabel>{t("m.airQuality")} · {aqiStandardLabel(zeigeEu ? "eaqi" : "us")}</CardLabel>
       <div className="mt-2">
         <Gauge
-          value={air.aqi}
-          max={300}
+          value={wert}
+          max={zeigeEu ? EAQI_SKALA_MAX : US_AQI_SKALA_MAX}
           color={band.color}
-          label={fmtNum(Math.round(air.aqi), tag)}
-          labelNode={<CountUp value={air.aqi} format={(n) => fmtNum(Math.round(n), tag)} />}
+          label={fmtNum(Math.round(wert), tag)}
+          labelNode={<CountUp value={wert} format={(n) => fmtNum(Math.round(n), tag)} />}
           sublabel={band.label}
           name={t("m.airQuality")}
         />

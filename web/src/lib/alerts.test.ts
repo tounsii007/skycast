@@ -81,6 +81,7 @@ const forecast = (over: Partial<Forecast> = {}): Forecast => ({
 const air = (aqi: number): AirQuality => ({
   time: NOW,
   aqi,
+  euAqi: null,
   pm25: 10,
   pm10: 20,
   ozone: 0,

@@ -99,6 +99,7 @@ function makeAir(aqi: number): AirQuality {
   return {
     time: "2026-06-18T12:00",
     aqi,
+    euAqi: null,
     pm25: 5,
     pm10: 8,
     ozone: 30,

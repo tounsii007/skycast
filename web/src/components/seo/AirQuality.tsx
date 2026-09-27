@@ -31,6 +31,7 @@ import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { PollutantMeter } from "@/components/seo/PollutantMeter";
 import { pollutantLevel, aqLevelLabel, AQ_COLORS, type Pollutant } from "@/lib/seo/fact-levels";
+import { eaqiLevel } from "@/lib/weather/aqi-standard";
 import { pollutantLoad } from "@/lib/seo/air-load";
 import { ACCENTS, tint } from "@/lib/colors";
 import { airTrend } from "@/lib/seo/air-trend";
@@ -126,7 +127,9 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
   // 80–100, Extremely poor 100+) folded onto our 4 shared levels: Good→0, Fair+Moderate→1,
   // Poor→2, Very poor+ →3 — so the label matches the EU standard's severity, not an
   // over-aggressive quartering (e.g. index 41 reads "moderate", not "high").
-  const euLevel = (euAqi == null ? null : euAqi < 20 ? 0 : euAqi < 60 ? 1 : euAqi < 80 ? 2 : 3) as 0 | 1 | 2 | 3 | null;
+  // Die Bandgrenzen stehen seit v1.35.33 in lib/weather/aqi-standard — dieselbe Faltung auf
+  // die vier Stufen, die die Startseiten-Kachel jetzt auch benutzt.
+  const euLevel = euAqi == null ? null : eaqiLevel(euAqi);
   // 24-hour hourly trend + each pollutant's 24 h peak, from the extended fetch.
   const trend = ext.hours;
   const trendMax = Math.max(100, ...trend.map((h) => h.usAqi ?? 0));
@@ -146,7 +149,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
   // European AQI (EAQI) 48-hour trend — the EU-standard counterpart to the US-AQI strip, coloured
   // by the CAMS band (Good/Fair/Moderate/Poor folded onto our shared 0–3 ramp). Uses the hourly
   // european_aqi series from the same fetch.
-  const euBandColor = (v: number): string => AQ_COLORS[v < 20 ? 0 : v < 60 ? 1 : v < 80 ? 2 : 3];
+  const euBandColor = (v: number): string => AQ_COLORS[eaqiLevel(v)];
   const euTrendMax = Math.max(60, ...ext.euAqiHours.map((h) => h.euAqi ?? 0));
   const euBars: HourBar[] = ext.euAqiHours
     .filter((h) => h.euAqi != null)

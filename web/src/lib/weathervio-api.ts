@@ -153,6 +153,8 @@ function map(d: RawBackend): Forecast {
 interface RawBackendAir {
   time?: string;
   aqi: number;
+  /** Fuehrt das Java-Backend (noch) NICHT — siehe mapAir. */
+  euAqi?: number;
   pm25: number;
   pm10: number;
   ozone: number;
@@ -195,6 +197,10 @@ function mapAir(d: RawBackendAir): AirQuality {
   return {
     time: String(d.time ?? ""),
     aqi: n(d.aqi),
+    // Das Backend fuehrt den europaeischen Index heute nicht. `null` statt 0 ist hier
+    // wichtig: eine 0 waere auf der EAQI-Skala "sehr gute Luft" und damit eine Behauptung.
+    // Die Kachel faellt bei null ehrlich auf den US-Index samt Etikett zurueck.
+    euAqi: typeof d.euAqi === "number" && Number.isFinite(d.euAqi) ? d.euAqi : null,
     pm25: n(d.pm25),
     pm10: n(d.pm10),
     ozone: n(d.ozone),

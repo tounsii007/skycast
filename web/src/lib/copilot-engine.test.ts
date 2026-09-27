@@ -160,7 +160,7 @@ describe("answer — intent routing (English)", () => {
   it("reports no air data when air is absent, and AQI when present", () => {
     expect(answer("How's the air quality?", ctx({ air: null }))).toMatch(/don't have air-quality data/);
     const moderate: AirQuality = {
-      time: NOW, aqi: 80, pm25: 20, pm10: 40, ozone: 0, no2: 0, so2: 0, co: 0, dust: 0, pollen: {},
+      time: NOW, aqi: 80, euAqi: null, pm25: 20, pm10: 40, ozone: 0, no2: 0, so2: 0, co: 0, dust: 0, pollen: {},
     };
     const a = answer("How's the air?", ctx({ air: moderate }));
     expect(a).toContain("80");
@@ -170,7 +170,7 @@ describe("answer — intent routing (English)", () => {
 
   it("warns sensitive groups when AQI exceeds 100 (unhealthy)", () => {
     const unhealthy: AirQuality = {
-      time: NOW, aqi: 160, pm25: 55, pm10: 70, ozone: 0, no2: 0, so2: 0, co: 0, dust: 0, pollen: {},
+      time: NOW, aqi: 160, euAqi: null, pm25: 55, pm10: 70, ozone: 0, no2: 0, so2: 0, co: 0, dust: 0, pollen: {},
     };
     const a = answer("How's the air?", ctx({ air: unhealthy }));
     expect(a).toContain("unhealthy");
@@ -236,7 +236,7 @@ describe("recommendations", () => {
 
   it("ranks the strongest pollen first when air data is present", () => {
     const withPollen: AirQuality = {
-      time: NOW, aqi: 30, pm25: 5, pm10: 8, ozone: 0, no2: 0, so2: 0, co: 0, dust: 0,
+      time: NOW, aqi: 30, euAqi: null, pm25: 5, pm10: 8, ozone: 0, no2: 0, so2: 0, co: 0, dust: 0,
       pollen: { grass: 80, birch: 10 },
     };
     const r = recommendations(ctx({ air: withPollen }));

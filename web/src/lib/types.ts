@@ -126,6 +126,12 @@ export interface Forecast {
 export interface AirQuality {
   time: string;
   aqi: number; // US AQI
+  /**
+   * Europaeischer Luftguete-Index (EAQI, 0–100+). `null`, wenn die Quelle ihn nicht fuehrt —
+   * der WEATHERVIO-Backendpfad tut das nicht. Welcher der beiden Indizes ANGEZEIGT wird,
+   * entscheidet der Ort, nicht die Verfuegbarkeit: siehe lib/weather/aqi-standard.
+   */
+  euAqi: number | null;
   pm25: number;
   pm10: number;
   ozone: number;
