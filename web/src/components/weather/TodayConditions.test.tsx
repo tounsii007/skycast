@@ -29,9 +29,22 @@ describe("TodayConditions", () => {
     expect(render(3)).toContain("sm:grid-cols-3");
   });
 
-  it("bleibt bei vier und mehr Kacheln beim Vierspalter", () => {
+  it("bleibt bei vier und sechs Kacheln beim Vierspalter", () => {
     expect(render(4)).toContain("sm:grid-cols-4");
     expect(render(6)).toContain("sm:grid-cols-4");
+  });
+
+  it("gibt FUENF Kacheln fuenf Spalten, statt eine allein in eine zweite Reihe zu setzen", () => {
+    // Die Ortsseite reicht seit v1.35.68 fuenf herein: Sonnenaufgang, Sonnenuntergang,
+    // Tageslaenge, UV, Regen. Im Vierspalter staende die fuenfte allein in einer zweiten
+    // Reihe mit drei leeren Feldern daneben — dieselbe Luecke, gegen die die Regel oben
+    // geschrieben wurde, nur eine Zeile tiefer.
+    const fuenf = render(5);
+    expect(fuenf).toContain("sm:grid-cols-5");
+    expect(fuenf).not.toContain("sm:grid-cols-4");
+    // Auf dem Telefon bleibt es bei zwei Spalten, und die fuenfte fuellt beide.
+    expect(fuenf).toContain("grid-cols-2");
+    expect(fuenf).toContain("col-span-2 sm:col-span-1");
   });
 
   it("haelt am Telefon zwei Spalten und laesst die ungerade letzte Kachel beide fuellen", () => {

@@ -483,6 +483,27 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     ? [
         { key: "sunrise", label: appS["m.sunrise"], value: fmtClock(today.sunrise), icon: <Sunrise className="size-4" aria-hidden="true" />, accent: ACCENTS.warn },
         { key: "sunset", label: appS["m.sunset"], value: fmtClock(today.sunset), icon: <Sunset className="size-4" aria-hidden="true" />, accent: ACCENTS.hot },
+        /* DIE TAGESLAENGE — die einzige Sonnenangabe, die auf dieser Seite nirgends stand.
+ 
+           Die Uebersicht fuehrt sie in ihrer Sonnenbogen-Karte; die Ortsseite hat keine, und
+           damit fehlte die Spanne zwischen den beiden Zeiten, die direkt daneben stehen.
+           Gemessen trug die Karte 68 Zeichen auf 237 px (1.440 px, 27.09.2026) und war damit
+           die duennste der Seite.
+ 
+           Sie steht BEI den beiden Sonnenzeiten, nicht am Ende: die drei gehoeren zusammen,
+           und die Tageslaenge ist die Rechnung aus den beiden davor.
+ 
+           Nur wenn beide Zeiten da sind. `daylightStr` gibt sonst "—", und eine Kachel, die
+           einen Gedankenstrich zeigt, ist die Art Flaeche, die dieses Haus ausraeumt. */
+        ...(today.sunrise && today.sunset && daylightStr(today.sunrise, today.sunset) !== "—"
+          ? [{
+              key: "daylight",
+              label: appS["m.daylight"],
+              value: daylightStr(today.sunrise, today.sunset),
+              icon: <Hourglass className="size-4" aria-hidden="true" />,
+              accent: ACCENTS.mod,
+            } as TodayItem]
+          : []),
         {
           key: "uv",
           label: t.facts.uv,

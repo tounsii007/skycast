@@ -47,6 +47,11 @@ const SM_COLS: Record<number, string> = {
   1: "sm:grid-cols-1",
   2: "sm:grid-cols-2",
   3: "sm:grid-cols-3",
+  // Fuenf: die Ortsseite fuehrt seit v1.35.68 die Tageslaenge mit. Ohne diesen Eintrag fiele
+  // sie auf die vier Spalten unten zurueck, und die fuenfte Kachel staende allein in einer
+  // zweiten Reihe mit drei leeren Feldern daneben — genau die Luecke, die die Regel fuer
+  // ungerade Zahlen sonst schliesst. Gegengeprueft: ohne diese Zeile faellt der Test.
+  5: "sm:grid-cols-5",
 };
 
 export function TodayConditions({ label, items, moreHref, moreLabel }: Props) {
