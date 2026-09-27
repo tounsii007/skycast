@@ -48,11 +48,10 @@ const _gesturesNotButtons = {
   // Charts read a drag along their own axis to move a read-out. There is no button
   // there to name, and the value they expose is already in the chart's semantics.
   'charts.dart',
-  // The map: pins, basemap swatches and the country grid are positioned on a canvas
-  // rather than laid out, and their targets come from the map, not from a widget.
-  // Named here rather than silently skipped — they are worth a pass of their own.
+  // The two map PINS: they are positioned on the map's canvas rather than laid out,
+  // so their hit area comes from the marker layer, not from a widget. The basemap
+  // swatches in the same file were not that, and are buttons now.
   'cities_screen.dart',
-  'outlook_screen.dart',
   // The nav bar already carries Semantics(button, selected) per item and sets its
   // own 68 px bar height; the GestureDetector under it only needs the opaque hit
   // behaviour.

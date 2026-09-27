@@ -854,7 +854,16 @@ class _BasemapRow extends StatelessWidget {
             children: List.generate(_basemaps.length, (i) {
               final active = index == i;
               final b = _basemaps[i];
-              return GestureDetector(
+              return Semantics(
+                inMutuallyExclusiveGroup: true,
+                selected: active,
+                button: true,
+                label: l.t(b.labelKey),
+                excludeSemantics: true,
+                child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                borderRadius: BorderRadius.circular(12),
                 onTap: () => onChange(i),
                 child: Container(
                   width: 62,
@@ -893,6 +902,8 @@ class _BasemapRow extends StatelessWidget {
                           style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: active ? AppColors.primary : AppColors.inkDim)),
                     ],
                   ),
+                ),
+                ),
                 ),
               );
             }),

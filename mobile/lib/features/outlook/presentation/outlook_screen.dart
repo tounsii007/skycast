@@ -386,18 +386,31 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
               Expanded(
                 child: GridView.count(
                   crossAxisCount: 4,
-                  children: ccs.map((cc) => GestureDetector(
-                        onTap: () {
-                          setState(() => _cc = cc);
-                          Navigator.of(context).pop();
-                          final o = ref.read(countryOutlinesProvider).asData?.value;
-                          if (o != null) _load(all, o);
-                        },
-                        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                          Text(flagEmoji(cc), style: const TextStyle(fontSize: 26)),
-                          Text(cc, style: TextStyle(fontSize: 11, color: cc == _cc ? AppColors.primary : AppColors.inkDim, fontWeight: cc == _cc ? FontWeight.w700 : FontWeight.w400)),
-                        ]),
-                      )).toList(),
+                  children: ccs
+                      .map((cc) => Semantics(
+                            inMutuallyExclusiveGroup: true,
+                            selected: cc == _cc,
+                            button: true,
+                            label: cc,
+                            excludeSemantics: true,
+                            child: Material(
+                              color: Colors.transparent,
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(12),
+                                onTap: () {
+                                  setState(() => _cc = cc);
+                                  Navigator.of(context).pop();
+                                  final o = ref.read(countryOutlinesProvider).asData?.value;
+                                  if (o != null) _load(all, o);
+                                },
+                                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                                  Text(flagEmoji(cc), style: const TextStyle(fontSize: 26)),
+                                  Text(cc, style: TextStyle(fontSize: 11, color: cc == _cc ? AppColors.primary : AppColors.inkDim, fontWeight: cc == _cc ? FontWeight.w700 : FontWeight.w400)),
+                                ]),
+                              ),
+                            ),
+                          ))
+                      .toList(),
                 ),
               ),
             ],
