@@ -100,8 +100,8 @@ Fourteen views use `ViewScaffold`; `countries_screen` and the map view are the n
 exceptions (both keep a row that has to stay put while a list scrolls under it, and both
 take `ViewHeader`). Thirteen close with `ExploreMore`, and `screen_states_test` pumps
 each of them in the FAILED state to prove the way out survives there. Landed as
-v1.55.0–v1.56.7 in nineteen iterations; `test/ui_consistency_guard_test.dart` holds
-twelve rules, and the whole suite is 833 tests.
+v1.55.0–v1.57.0 in twenty-five iterations; `test/ui_consistency_guard_test.dart` holds
+thirteen rules, and the whole suite is 838 tests.
 
 What the guard forbids, in one list: shouted headings, eyebrow letter-spacing under
 12 px, `SectionLabel`, emoji painted as text, text under 10 px, a hand-built icon tile,
@@ -110,6 +110,13 @@ guess its own width, a bare `GestureDetector` where a button belongs, and a migr
 view keeping its own app bar or backdrop. Two more
 rules run the other way and check the replacements are actually in use — a guard that
 only forbids would pass on an app with no headings at all.
+
+**Every tap target is a button.** Not a `GestureDetector` around a `Container`: that
+gives no ripple, no pressed state and no button role, so a screen reader reads the
+control as a caption. Reach for `IconAction`, `SelectChip`, `SegmentedRow` or
+`GlassCard(onTap:)` first; where none fits, `Semantics(button: true, label: …)` around
+an `InkWell`, with at least 40 px of height. The exceptions — chart drags, map pins,
+the nav bar — are named in the guard with reasons.
 
 **Ten pixels is the floor.** Thirteen labels sat between 8 and 9.5 px — a compass letter
 at 8, a tone badge at 8.5, a row of dates at 8.5 — and are now at 10, guarded. The chart
