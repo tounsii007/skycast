@@ -10,6 +10,7 @@ import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../../core/design/pill.dart';
+import '../../../core/design/select_chip.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../domain/copilot_backend.dart';
 import '../domain/copilot_engine.dart';
@@ -268,23 +269,24 @@ class _AiScreenState extends ConsumerState<AiScreen> {
     ).animate().fadeIn(duration: 250.ms).moveY(begin: 6, end: 0);
   }
 
-  Widget _suggestions(CopilotContext ctx) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        child: Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: _prompts.map((entry) {
-            final (intent, labelKey) = entry;
+  // A Wrap of eight suggestions took three lines out of the conversation, and the
+  // taller chips pushed the column past the screen on a short one. One scrolling
+  // line instead — the same shape the explore view uses for its chips.
+  Widget _suggestions(CopilotContext ctx) => SizedBox(
+        height: 56,
+        child: ListView.separated(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          itemCount: _prompts.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 8),
+          itemBuilder: (context, i) {
+            final (intent, labelKey) = _prompts[i];
             final label = context.l10n.t(labelKey);
-            return GestureDetector(
+            return SelectChip.action(
+              label: label,
               onTap: () => _sendIntent(intent, label, ctx),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-                decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(20), border: Border.all(color: AppColors.border)),
-                child: Text(label, style: TextStyle(fontSize: 12.5, color: AppColors.inkSoft)),
-              ),
             );
-          }).toList(),
+          },
         ),
       );
 
@@ -310,13 +312,23 @@ class _AiScreenState extends ConsumerState<AiScreen> {
               ),
             ),
             const SizedBox(width: 10),
-            GestureDetector(
-              onTap: () => _send(_input.text, ctx),
-              child: Container(
-                width: 50,
-                height: 50,
-                decoration: BoxDecoration(gradient: AppColors.brandGradient, borderRadius: BorderRadius.circular(16)),
-                child: const Icon(Icons.arrow_upward_rounded, color: Colors.white),
+            // The send button had no button role and no ripple — the one control in
+            // the view that a reader has to find.
+            Semantics(
+              button: true,
+              label: context.l10n.t('lbl.askAnything'),
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(16),
+                  onTap: () => _send(_input.text, ctx),
+                  child: Container(
+                    width: 50,
+                    height: 50,
+                    decoration: BoxDecoration(gradient: AppColors.brandGradient, borderRadius: BorderRadius.circular(16)),
+                    child: const Icon(Icons.arrow_upward_rounded, color: Colors.white),
+                  ),
+                ),
               ),
             ),
           ],

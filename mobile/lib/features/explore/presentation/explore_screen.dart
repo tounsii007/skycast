@@ -222,14 +222,16 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                       description: context.l10n.t('sub.explore'),
                     ),
                   ),
+                  // 44, not 38: the chips carry a platform-minimum touch target now,
+                  // and a row shorter than its children clips them.
                   SizedBox(
-                    height: 38,
-                    child: ListView(
+                    height: 44,
+                    child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       padding: const EdgeInsets.symmetric(horizontal: 16),
-                      children: TravelCat.values
-                          .map((c) => _catChip(context, c))
-                          .toList(),
+                      itemCount: TravelCat.values.length,
+                      separatorBuilder: (_, _) => const SizedBox(width: 8),
+                      itemBuilder: (context, i) => _catChip(context, TravelCat.values[i]),
                     ),
                   ),
                   if (_cat != TravelCat.warnings) ...[
@@ -291,18 +293,20 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
       (SortCrit.grilling, 'atv.grilling'),
     ];
     return SizedBox(
-      height: 32,
-      child: ListView(
+      height: 44,
+      child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        children: [
-          for (final (s, key) in items)
-            _pill(context.l10n.t(key), _sort == s, () {
-              if (_sort == s) return;
-              setState(() => _sort = s);
-              _resort();
-            }),
-        ],
+        itemCount: items.length,
+        separatorBuilder: (_, _) => const SizedBox(width: 8),
+        itemBuilder: (context, i) {
+          final (s, key) = items[i];
+          return _pill(context.l10n.t(key), _sort == s, () {
+            if (_sort == s) return;
+            setState(() => _sort = s);
+            _resort();
+          });
+        },
       ),
     );
   }
@@ -311,36 +315,44 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
     if (_cat == TravelCat.nearby) {
       final labels = _radiusLabels(units);
       return SizedBox(
-        height: 32,
-        child: ListView(
+        height: 44,
+        child: ListView.separated(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          children: List.generate(labels.length, (i) => _pill(labels[i], _radiusIdx == i, () {
-                setState(() => _radiusIdx = i);
-              })),
+          itemCount: labels.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 8),
+          itemBuilder: (_, i) =>
+              _pill(labels[i], _radiusIdx == i, () => setState(() => _radiusIdx = i)),
         ),
       );
     }
     if (_cat == TravelCat.worldcup) {
       final eds = worldCupEditions(td.list('WORLDCUP'));
       return SizedBox(
-        height: 32,
-        child: ListView(
+        height: 44,
+        child: ListView.separated(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          children: eds.map((y) => _pill('$y', _wcYear == y, () => setState(() => _wcYear = y))).toList(),
+          itemCount: eds.length,
+          separatorBuilder: (_, _) => const SizedBox(width: 8),
+          itemBuilder: (_, i) =>
+              _pill('${eds[i]}', _wcYear == eds[i], () => setState(() => _wcYear = eds[i])),
         ),
       );
     }
+    final regions = TravelRegion.values.where((r) => r != TravelRegion.arab).toList();
     return SizedBox(
-      height: 32,
-      child: ListView(
+      height: 44,
+      child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        children: TravelRegion.values
-            .where((r) => r != TravelRegion.arab)
-            .map((r) => _pill(context.l10n.t(_regionKeys[r]!), _region == r, () => setState(() => _region = r)))
-            .toList(),
+        itemCount: regions.length,
+        separatorBuilder: (_, _) => const SizedBox(width: 8),
+        itemBuilder: (context, i) => _pill(
+          context.l10n.t(_regionKeys[regions[i]]!),
+          _region == regions[i],
+          () => setState(() => _region = regions[i]),
+        ),
       ),
     );
   }

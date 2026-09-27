@@ -791,24 +791,39 @@ class _OverlaySelector extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: MapOverlay.values.map((o) {
           final active = overlay == o;
-          return Tooltip(
-            message: l.t(o.labelKey),
-            child: GestureDetector(
-              onTap: () => onChange(o),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 220),
-                curve: Curves.easeOut,
-                margin: const EdgeInsets.symmetric(vertical: 2),
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: active ? AppColors.primary.withValues(alpha: 0.22) : Colors.transparent,
+          // Five icons with a tooltip and nothing else: a screen reader got no name,
+          // no "one of five", and no idea which one was on.
+          return Semantics(
+            inMutuallyExclusiveGroup: true,
+            selected: active,
+            button: true,
+            label: l.t(o.labelKey),
+            excludeSemantics: true,
+            child: Tooltip(
+              message: l.t(o.labelKey),
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
                   borderRadius: BorderRadius.circular(11),
-                ),
-                child: AnimatedScale(
-                  scale: active ? 1.12 : 1,
-                  duration: const Duration(milliseconds: 220),
-                  curve: Curves.easeOut,
-                  child: Icon(o.icon, size: 18, color: active ? AppColors.primary : AppColors.inkSoft),
+                  onTap: () => onChange(o),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 220),
+                    curve: Curves.easeOut,
+                    margin: const EdgeInsets.symmetric(vertical: 2),
+                    width: 40,
+                    height: 40,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: active ? AppColors.primary.withValues(alpha: 0.22) : Colors.transparent,
+                      borderRadius: BorderRadius.circular(11),
+                    ),
+                    child: AnimatedScale(
+                      scale: active ? 1.12 : 1,
+                      duration: const Duration(milliseconds: 220),
+                      curve: Curves.easeOut,
+                      child: Icon(o.icon, size: 18, color: active ? AppColors.primary : AppColors.inkSoft),
+                    ),
+                  ),
                 ),
               ),
             ),

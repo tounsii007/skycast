@@ -17,7 +17,13 @@ import 'tokens.dart';
 /// pressed state, no "selected" for a screen reader, and a target about 29 px high.
 class SelectChip extends StatelessWidget {
   final String label;
-  final bool selected;
+
+  /// Whether this chip is the chosen one. Null says the chip is an ACTION rather
+  /// than a choice — a suggested question, say — and the "selected" state is then
+  /// left off the accessibility node entirely: "not selected" is a claim about a
+  /// group, and an action is not in one.
+  final bool? selected;
+
   final VoidCallback onTap;
 
   /// Optional leading glyph, tinted with the chip.
@@ -35,13 +41,24 @@ class SelectChip extends StatelessWidget {
     this.tint,
   });
 
+  /// A chip that does something instead of choosing something.
+  const SelectChip.action({
+    super.key,
+    required this.label,
+    required this.onTap,
+    this.icon,
+    this.tint,
+  }) : selected = null;
+
   @override
   Widget build(BuildContext context) {
     final c = tint ?? AppColors.primary;
-    final fg = selected ? c : AppColors.inkSoft;
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(end: Sp.sm),
-      child: Semantics(
+    final on = selected ?? false;
+    final fg = on ? c : AppColors.inkSoft;
+    // No outer margin: a Wrap or a separated list already spaces its children, and a
+    // component that brings its own would double it — which is how the copilot's
+    // suggestion row gained a line and overflowed by 46 px.
+    return Semantics(
         button: true,
         selected: selected,
         label: label,
@@ -61,10 +78,10 @@ class SelectChip extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: Sp.lg - 2),
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: selected ? c.withValues(alpha: 0.18) : AppColors.surface,
+                color: on ? c.withValues(alpha: 0.18) : AppColors.surface,
                 borderRadius: BorderRadius.circular(Rd.pill),
                 border: Border.all(
-                  color: selected ? c.withValues(alpha: 0.5) : AppColors.border,
+                  color: on ? c.withValues(alpha: 0.5) : AppColors.border,
                 ),
               ),
               child: Row(
@@ -87,7 +104,6 @@ class SelectChip extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
+      );
   }
 }
