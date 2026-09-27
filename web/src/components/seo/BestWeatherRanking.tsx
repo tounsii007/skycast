@@ -71,6 +71,106 @@ const TITLES: Record<PageLang, Record<BestPool, string>> = {
   vi: { world: "Thời tiết đẹp nhất thế giới hôm nay", europe: "Thời tiết đẹp nhất châu Âu hôm nay", nearby: "Thời tiết đẹp nhất gần bạn hôm nay" },
 };
 
+/** Die Sprachen, die dieser Abschnitt fuehrt — Grundlage der Deckungspruefung im Test. */
+export const TITLES_LANGS = Object.keys(TITLES) as PageLang[];
+
+/**
+ * Kurzform derselben drei Bereiche, fuer den Umschalter unterhalb von xl. Die vollen Titel
+ * oben passen dort nicht in einen Reiter ("Meilleure météo dans le monde aujourd'hui").
+ *
+ * NICHTS neu uebersetzt: die ersten 30 Sprachen sind woertlich die Werte von
+ * `travel.worldwide` / `travel.europe` / `travel.nearby` aus i18n-extra.ts. Die vier, die
+ * es dort nicht gibt — ja, zh, ko, vi, genau die vier, die im Haus oefter fehlen —, sind aus
+ * den geprueften Langtiteln oben herausgeloest ("今日の近くのベスト天気" -> "近く").
+ * Hier lokal statt aus dem App-Woerterbuch, aus demselben Grund wie TITLES: das
+ * App-i18n-Tor kennt 30 Sprachen, diese Seite 34.
+ */
+export const SCOPE_LABELS: Record<PageLang, Record<BestPool, string>> = {
+  en: { world: "Worldwide", europe: "Europe", nearby: "Nearby" },
+  de: { world: "Weltweit", europe: "Europa", nearby: "In der Nähe" },
+  es: { world: "En todo el mundo", europe: "Europa", nearby: "Cerca de ti" },
+  fr: { world: "Monde", europe: "Europe", nearby: "À proximité" },
+  it: { world: "Nel mondo", europe: "Europa", nearby: "Nelle vicinanze" },
+  pt: { world: "Mundial", europe: "Europa", nearby: "Por perto" },
+  nl: { world: "Wereldwijd", europe: "Europa", nearby: "In de buurt" },
+  pl: { world: "Na świecie", europe: "Europa", nearby: "W pobliżu" },
+  ru: { world: "Весь мир", europe: "Европа", nearby: "Поблизости" },
+  uk: { world: "У світі", europe: "Європа", nearby: "Поблизу" },
+  ro: { world: "Global", europe: "Europa", nearby: "În apropiere" },
+  el: { world: "Παγκοσμίως", europe: "Ευρώπη", nearby: "Κοντά σας" },
+  sk: { world: "Celosvetovo", europe: "Európa", nearby: "V okolí" },
+  sv: { world: "Hela världen", europe: "Europa", nearby: "I närheten" },
+  fi: { world: "Koko maailma", europe: "Eurooppa", nearby: "Lähellä" },
+  nb: { world: "Verden", europe: "Europa", nearby: "I nærheten" },
+  bg: { world: "По света", europe: "Европа", nearby: "Наблизо" },
+  hr: { world: "Svijet", europe: "Europa", nearby: "U blizini" },
+  lv: { world: "Pasaulē", europe: "Eiropa", nearby: "Tuvumā" },
+  et: { world: "Maailmas", europe: "Euroopa", nearby: "Lähedal" },
+  ca: { world: "Món", europe: "Europa", nearby: "A prop" },
+  is: { world: "Um allan heim", europe: "Evrópa", nearby: "Nálægt" },
+  tr: { world: "Dünya", europe: "Avrupa", nearby: "Yakındakiler" },
+  ar: { world: "حول العالم", europe: "أوروبا", nearby: "بالقرب منك" },
+  cs: { world: "Celosvětově", europe: "Evropa", nearby: "V okolí" },
+  hu: { world: "Világszerte", europe: "Európa", nearby: "A közelben" },
+  da: { world: "Globalt", europe: "Europa", nearby: "I nærheden" },
+  sl: { world: "Po svetu", europe: "Evropa", nearby: "V bližini" },
+  lt: { world: "Pasaulyje", europe: "Europa", nearby: "Netoliese" },
+  fa: { world: "جهانی", europe: "اروپا", nearby: "اطراف شما" },
+  ja: { world: "世界", europe: "ヨーロッパ", nearby: "近く" },
+  zh: { world: "全球", europe: "欧洲", nearby: "附近" },
+  ko: { world: "전 세계", europe: "유럽", nearby: "주변" },
+  vi: { world: "Thế giới", europe: "Châu Âu", nearby: "Gần bạn" },
+};
+
+/**
+ * Name der Reitergruppe (ARIA). Dieselbe Herkunft wie SCOPE_LABELS: 30 Sprachen woertlich
+ * aus `nav.bestWeather`, die vier fehlenden aus den Langtiteln oben herausgeloest.
+ */
+export const GROUP_LABEL: Record<PageLang, string> = {
+  en: "Best weather",
+  de: "Bestes Wetter",
+  es: "Mejor tiempo",
+  fr: "Meilleure météo",
+  it: "Meteo migliore",
+  pt: "Melhor tempo",
+  nl: "Beste weer",
+  pl: "Najlepsza pogoda",
+  ru: "Лучшая погода",
+  uk: "Найкраща погода",
+  ro: "Cea mai bună vreme",
+  el: "Καλύτερος καιρός",
+  sk: "Najlepšie počasie",
+  sv: "Bästa vädret",
+  fi: "Paras sää",
+  nb: "Beste vær",
+  bg: "Най-добро време",
+  hr: "Najbolje vrijeme",
+  lv: "Labākie laikapstākļi",
+  et: "Parim ilm",
+  ca: "Millor temps",
+  is: "Besta veðrið",
+  tr: "En iyi hava",
+  ar: "أفضل طقس",
+  cs: "Nejlepší počasí",
+  hu: "Legjobb időjárás",
+  da: "Bedste vejr",
+  sl: "Najboljše vreme",
+  lt: "Geriausias oras",
+  fa: "بهترین آب‌وهوا",
+  ja: "ベスト天気",
+  zh: "最佳天气",
+  ko: "최고의 날씨",
+  vi: "Thời tiết đẹp nhất",
+};
+
+/**
+ * Genau die Bedingung, unter der die Karte unten `null` liefert. Der Umschalter fragt sie,
+ * bevor er einen Reiter anbietet — sonst stuende ein Reiter da, hinter dem nichts ist.
+ */
+export function hasRanking(cities: City[], briefs: (RankBrief | null)[]): boolean {
+  return cities.length > 0 && briefs.length > 0 && briefs.some((b) => b !== null);
+}
+
 export function BestWeatherRanking({
   cities,
   briefs,

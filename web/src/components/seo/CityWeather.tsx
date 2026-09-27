@@ -10,7 +10,8 @@ import { nearbyCities, topWorldCities, topEuropeCities } from "@/lib/db/seo";
 import { getAirQualityDirect, getBriefsDirect } from "@/lib/forecast-server";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
-import { BestWeatherRanking } from "@/components/seo/BestWeatherRanking";
+import { BestWeatherRanking, GROUP_LABEL, SCOPE_LABELS, hasRanking, type BestPool } from "@/components/seo/BestWeatherRanking";
+import { BestWeatherTabs } from "@/components/seo/BestWeatherTabs";
 import { conditionLabel, inlineCondition, popForCode, weatherInfo } from "@/lib/weather-codes";
 import { aqiBand, compass, fmtNum, fmtPercent, fmtZoned, localizeDigits, speedUnit, tempInk, uvBand } from "@/lib/units";
 import { STRINGS } from "@/lib/i18n-strings";
@@ -1605,13 +1606,23 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           320 px screen (fr already at 375) — live probe 17.09.2026. Three columns only from xl: at
           1024 px, beside the sidebar, each card was ~300 px wide, the score "88/100" sat on the
           "↓ 21°" line and names shrank to "Bei…" (same probe; 1280 px and up were clean). */}
-      {/* `empty:hidden`: liefern alle drei Ranglisten nichts (kein Backend, leere Liste), bliebe
-          ein leeres Raster stehen und schoebe im space-y-Rhythmus 16 px Luft ein. */}
-      <div className="grid grid-cols-1 gap-4 empty:hidden xl:grid-cols-3">
-        <BestWeatherRanking cities={bwWorld} briefs={bwWorldBriefs} lang={lang} pool="world" />
-        <BestWeatherRanking cities={bwEurope} briefs={bwEuropeBriefs} lang={lang} pool="europe" />
-        <BestWeatherRanking cities={near} briefs={bwNearBriefs} lang={lang} pool="nearby" />
-      </div>
+      {/* Ab xl weiter die Dreierreihe, darunter EINE Karte mit Umschalter — die drei stapelten
+          sich sonst zu 1.473 px (20 % der Handy-Seite). Das Raster und seine Begruendung sind
+          mit umgezogen; `hasRanking` haelt Reiter und Karte an derselben Bedingung. */}
+      <BestWeatherTabs
+        pools={(
+          [
+            hasRanking(bwWorld, bwWorldBriefs) ? "world" : null,
+            hasRanking(bwEurope, bwEuropeBriefs) ? "europe" : null,
+            hasRanking(near, bwNearBriefs) ? "nearby" : null,
+          ] as const
+        ).filter((p): p is BestPool => p !== null)}
+        labels={SCOPE_LABELS[lang]}
+        ariaLabel={GROUP_LABEL[lang]}
+        world={<BestWeatherRanking cities={bwWorld} briefs={bwWorldBriefs} lang={lang} pool="world" />}
+        europe={<BestWeatherRanking cities={bwEurope} briefs={bwEuropeBriefs} lang={lang} pool="europe" />}
+        nearby={<BestWeatherRanking cities={near} briefs={bwNearBriefs} lang={lang} pool="nearby" />}
+      />
 
       {/* Die Verweiskarten (mehr fuer diesen Ort · Vergleich · Umgebung · Flughaefen · weltweit)
           standen erst einzeln und in voller Breite — 1.100-px-Karten fuer je eine Chipzeile —,
