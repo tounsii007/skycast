@@ -409,8 +409,13 @@ export function CitiesDirectory({ groups, popular, lang, live }: { groups: DirGr
                 [h("dir.statCities"), fmtNum(groups.reduce((n, g) => n + g.cities.length, 0), tag)],
                 [h("dir.statSearch"), fmtNum(groups.reduce((n, g) => n + g.count, 0), tag)],
               ].map(([label, value]) => (
-                <div key={label} className="inset-surface rounded-2xl px-3.5 py-3">
-                  <dt className="text-[11px] font-semibold uppercase tracking-wide text-muted">{label}</dt>
+                // Die Kachel der Uebersicht statt einer eingelassenen Flaeche, und die
+                // Beschriftung in normaler Schreibung: die Durchsicht vom 22.09.2026 hat die
+                // Versalien-Eyebrows aus den Ansichten genommen (11 px in Versalien mit
+                // Sperrung liest sich schwerer als dieselbe Zeile gemischt), diese drei
+                // Zaehlkacheln standen noch auf der alten Form.
+                <div key={label} className="metric-tile px-3.5 py-3">
+                  <dt className="text-[11px] font-medium text-ink-dim">{label}</dt>
                   <dd className="mt-0.5 text-lg font-semibold tabular-nums text-ink">{value}</dd>
                 </div>
               ))}

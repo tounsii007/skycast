@@ -1,4 +1,6 @@
 import { ViewTitle } from "@/components/shell/ViewTitle";
+import { Notice } from "@/components/ui/Notice";
+import { ExploreMore, ExploreGroup } from "@/components/seo/ExploreMore";
 import type { Metadata } from "next";
 import { cache } from "react";
 import Link from "next/link";
@@ -129,7 +131,20 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
         {breadcrumb}
         <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{p("records.h1Fallback", { country })}</h1>
-        <p className="text-sm text-ink-dim">{p("records.unavailable")}</p>
+        {/* Der Kommentar oben sagt "keep the route useful" — die Seite hielt das nicht: eine
+            Ueberschrift, ein Satz, kein Ausgang. Wer hier landet, kann nichts tun ausser die
+            Seite neu zu laden, was der Satz auch noch verlangt. Jetzt der Hinweiskasten der
+            App (statt eines blanken Absatzes) und darunter die Wege, die es wirklich gibt:
+            das Land und, sofern ueberhaupt Werte kamen, die Staedte mit Daten. */}
+        <Notice tone="info">{p("records.unavailable")}</Notice>
+        <ExploreMore heading={ps(lang, "common.exploreMore")}>
+          <ExploreGroup label={country}>
+            <Link href={`${prefix}/country/${cs}`} className="chip">{ps(lang, "common.weatherForecast")}</Link>
+            {scored.filter((c) => c.path).slice(0, 4).map((c) => (
+              <Link key={c.name} href={`${prefix}${c.path}`} className="chip">{localizedCity(c.name, lang)}</Link>
+            ))}
+          </ExploreGroup>
+        </ExploreMore>
       </div>
     );
   }
