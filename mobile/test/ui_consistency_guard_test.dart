@@ -149,7 +149,7 @@ void main() {
     // number that only ever goes up is an honest record of how far it has got. Raise
     // it when you move another view over; never lower it.
     final all = _painting().map((f) => _codeLines(f.code).join('\n')).join('\n');
-    expect(RegExp(r'\bViewScaffold\(').allMatches(all).length, greaterThanOrEqualTo(10));
+    expect(RegExp(r'\bViewScaffold\(').allMatches(all).length, greaterThanOrEqualTo(12));
   });
 
   test('a migrated view does not keep its own bar or backdrop', () {

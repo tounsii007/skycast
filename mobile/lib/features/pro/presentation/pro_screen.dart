@@ -11,11 +11,10 @@ import '../../../core/widgets/saved_data_banner.dart';
 import '../../../core/widgets/card_edge.dart';
 import '../../../core/widgets/charts.dart';
 import '../../../core/widgets/error_retry.dart';
-import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/weather_background.dart';
 import '../../../core/design/section_heading.dart';
 import '../../../core/design/tokens.dart';
+import '../../../core/design/view_scaffold.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../domain/garden.dart';
 import '../domain/pro_data.dart';
@@ -31,38 +30,30 @@ class ProScreen extends ConsumerWidget {
     final fc = ref.watch(forecastProvider).asData?.value;
     final dataAsync = ref.watch(proDataProvider);
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: SkyAppBar(l.t('title.pro')),
-      body: WeatherBackground(
-        kind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
-        isDay: fc?.current.isDay ?? true,
-        child: dataAsync.when(
-          loading: () => const SkeletonList(),
+    return ViewScaffold(
+      icon: Icons.workspace_premium_rounded,
+      title: l.t('title.pro'),
+      description: l.t('sub.pro'),
+      tint: AppColors.warning,
+      backgroundKind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
+      backgroundIsDay: fc?.current.isDay ?? true,
+      onRefresh: () async {
+        ref.invalidate(proDataProvider);
+        await ref.read(proDataProvider.future);
+      },
+      children: dataAsync.when(
+          loading: () => const [SkeletonBlocks()],
           error: (e, st) {
             logError('pro', e, st);
-            return ErrorRetry(onRetry: () => ref.invalidate(proDataProvider));
+            return [ErrorRetry(onRetry: () => ref.invalidate(proDataProvider))];
           },
           data: (d) {
             if (d.hourly.isEmpty) {
-              return ErrorRetry(onRetry: () => ref.invalidate(proDataProvider));
+              return [ErrorRetry(onRetry: () => ref.invalidate(proDataProvider))];
             }
             final p = ProInsights.from(d);
-            return RefreshIndicator(
-              color: AppColors.primary,
-              backgroundColor: AppColors.surface,
-              onRefresh: () async {
-                ref.invalidate(proDataProvider);
-                await ref.read(proDataProvider.future);
-              },
-              child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 6, 16, 120),
-              children: [
+            return <Widget>[
                 const SavedDataBanner(tag: proTag),
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(l.t('sub.pro'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
-                ),
                 _temp48(context, p, u),
                 _gap(),
                 _section(context, 'pro.grpEnergy'),
@@ -99,11 +90,8 @@ class ProScreen extends ConsumerWidget {
                   _section(context, 'pro.grpMarine'),
                   _marine(context, p, u),
                 ],
-              ].animate(interval: 50.ms).fadeIn(duration: 280.ms).slideY(begin: 0.06, curve: Curves.easeOutCubic),
-            ),
-            );
+              ].animate(interval: 50.ms).fadeIn(duration: 280.ms).slideY(begin: 0.06, curve: Curves.easeOutCubic);
           },
-        ),
       ),
     );
   }

@@ -10,10 +10,10 @@ import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/charts.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
-import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/weather_background.dart';
 import '../../../core/design/section_heading.dart';
+import '../../../core/design/notice.dart';
+import '../../../core/design/view_scaffold.dart';
 import '../../severe/presentation/severe_screen.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/flood_data.dart';
@@ -34,32 +34,30 @@ class FloodScreen extends ConsumerWidget {
     final fc = ref.watch(forecastProvider).asData?.value;
     final async = ref.watch(floodProvider);
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: SkyAppBar(l.t('common.floodRisk')),
-      body: WeatherBackground(
-        kind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
-        isDay: fc?.current.isDay ?? true,
-        child: async.when(
-          loading: () => const SkeletonList(),
+    return ViewScaffold(
+      icon: Icons.water_rounded,
+      title: l.t('common.floodRisk'),
+      tint: AppColors.accent,
+      backgroundKind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
+      backgroundIsDay: fc?.current.isDay ?? true,
+      onRefresh: () async {
+        ref.invalidate(floodProvider);
+        await ref.read(floodProvider.future);
+      },
+      children: async.when(
+          loading: () => const [SkeletonBlocks()],
           error: (e, st) {
             logError('flood', e, st);
-            return ErrorRetry(onRetry: () => ref.invalidate(floodProvider));
+            return [ErrorRetry(onRetry: () => ref.invalidate(floodProvider))];
           },
           data: (bundle) {
             final d = bundle.data;
-            return RefreshIndicator(
-              color: AppColors.primary,
-              backgroundColor: AppColors.surface,
-              onRefresh: () async {
-                ref.invalidate(floodProvider);
-                await ref.read(floodProvider.future);
-              },
-              child: d == null
-                  ? _noRiver(context, l)
-                  : ListView(
-                      padding: const EdgeInsets.fromLTRB(16, 6, 16, 120),
-                      children: [
+            // A place away from any modelled channel is a legitimate answer, not an
+            // error — say so rather than showing a retry the user can never satisfy.
+            if (d == null) {
+              return [Notice(l.t('hydro.noRiver'), icon: Icons.water_drop_outlined)];
+            }
+            return <Widget>[
                         _RiskCard(data: d),
                         const SizedBox(height: 12),
                         _Disclaimer(),
@@ -77,40 +75,15 @@ class FloodScreen extends ConsumerWidget {
                           const SizedBox(height: 12),
                           _DriversCard(drivers: bundle.drivers!),
                         ],
-                        const SizedBox(height: 14),
-                        Text(
-                          l.t('hydro.source'),
-                          style: TextStyle(fontSize: 11, height: 1.45, color: AppColors.inkDim),
-                        ),
+                        FreshnessNote(l.t('hydro.source')),
                       ]
                           .animate(interval: 50.ms)
                           .fadeIn(duration: 260.ms)
-                          .slideY(begin: 0.05, curve: Curves.easeOutCubic),
-                    ),
-            );
+                          .slideY(begin: 0.05, curve: Curves.easeOutCubic);
           },
-        ),
       ),
     );
   }
-
-  /// A place away from any modelled channel is a legitimate answer, not an error — say so
-  /// rather than showing a retry the user can never satisfy.
-  Widget _noRiver(BuildContext context, AppLocalizations l) => ListView(
-        padding: const EdgeInsets.fromLTRB(16, 24, 16, 120),
-        children: [
-          GlassCard(
-            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Icon(Icons.water_drop_outlined, size: 20, color: AppColors.inkDim),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(l.t('hydro.noRiver'),
-                    style: TextStyle(fontSize: 13.5, height: 1.45, color: AppColors.inkSoft)),
-              ),
-            ]),
-          ),
-        ],
-      );
 }
 
 /// Risk band colours, matching the web's good → moderate → warn → bad ramp.
