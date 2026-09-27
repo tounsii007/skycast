@@ -13,7 +13,10 @@ import { hasForecastData } from "@/lib/seo/data-quality";
 import { BestWeatherRanking, GROUP_LABEL, SCOPE_LABELS, hasRanking, type BestPool } from "@/components/seo/BestWeatherRanking";
 import { BestWeatherTabs } from "@/components/seo/BestWeatherTabs";
 import { conditionLabel, inlineCondition, popForCode, weatherInfo } from "@/lib/weather-codes";
+import { AQ_COLORS, aqLevelLabel } from "@/lib/seo/fact-levels";
 import { aqiBand, compass, fmtNum, fmtPercent, fmtZoned, localizeDigits, speedUnit, tempInk, uvBand } from "@/lib/units";
+import { aqiStandardFor, aqiStandardLabel, eaqiLevel } from "@/lib/weather/aqi-standard";
+import { pollenHeadline } from "@/lib/copilot-i18n";
 import { STRINGS } from "@/lib/i18n-strings";
 import { EXTRA } from "@/lib/i18n-extra";
 import { SeoWorldStrip } from "@/components/seo/SeoWorldStrip";
@@ -1594,10 +1597,44 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         </section>
       )}
 
-      {air && aqi && (
-        <section className="rounded-3xl glass p-5" aria-label={t.airPollen}>
+      {air && aqi && (() => {
+        /* DER ORT ENTSCHEIDET, WELCHE SKALA HIER STEHT — nicht, welcher Wert vorliegt.
+           Diese Karte zeigte fuer Berlin "US-AQI 56", waehrend die Kachel der Uebersicht
+           fuer denselben Ort "EU AQI" nennt (die Regel kam mit v1.35.33 in
+           lib/weather/aqi-standard, erreichte aber nur die Uebersicht). Ein deutscher Leser
+           sah auf zwei Seiten desselben Hauses zwei verschiedene Zahlen fuer dieselbe Luft.
+           Der Rueckfall bleibt ehrlich: ohne europaeischen Wert steht wieder der US-Index,
+           mit SEINEM Etikett — lieber die andere Skala richtig benannt als die richtige
+           geraten. */
+        const standard = aqiStandardFor(city.countryCode);
+        const zeigeEu = standard === "eaqi" && air.euAqi != null;
+        const wert = zeigeEu ? (air.euAqi as number) : air.aqi;
+        const band = zeigeEu
+          ? { color: AQ_COLORS[eaqiLevel(air.euAqi as number)], label: aqLevelLabel(lang, eaqiLevel(air.euAqi as number)) }
+          : aqi;
+        /* POLLEN — die zweite Haelfte der Ueberschrift, die es bisher nicht gab.
+           Die Karte hiess "Luftqualitaet & Pollen" und zeigte AQI, PM2.5, PM10, Ozon. Der
+           Pollenwert liegt in derselben Antwort (`air.pollen`, sechs Arten) und wurde
+           weggeworfen. `pollenHeadline` waehlt die staerkste Art und benennt sie mit ihrem
+           Band in 34 Sprachen — dieselben Tabellen und dieselben Schwellen wie die
+           Allergie-Zeile des Copiloten, also kein neuer Schluessel und keine zweite Wahrheit.
+           Ausserhalb Europas fuehrt die Quelle keine Pollen; dann faellt die Kachel weg — UND
+           MIT IHR DAS WORT IN DER UEBERSCHRIFT. Eine Ueberschrift, die etwas verspricht, das
+           unter ihr nicht steht, ist der Fehler, den diese Aenderung behebt; ihn auf der
+           halben Welt stehen zu lassen waere nur die halbe Korrektur. */
+        /* NUR UEBER NULL. `pollenHeadline` liefert die STAERKSTE Art — stehen alle sechs auf
+           null, ist das trotzdem eine davon, und die Karte sagte am 27.09.2026 fuer Berlin
+           "Ambrosia · Niedrig 0". Das ist zweimal falsch: eine Null ist keine Aussage, und
+           die Art ist bei lauter Nullen willkuerlich herausgegriffen — sie liest sich, als
+           waere ausgerechnet Ambrosia das Thema. Ende September in Berlin fliegt schlicht
+           nichts, und dann gehoert hier nichts hin. */
+        const stark = pollenHeadline(lang, air.pollen);
+        const pollen = stark && stark.value > 0 ? stark : null;
+        const ueberschrift = pollen ? t.airPollen : appS["m.airQuality"];
+        return (
+        <section className="rounded-3xl glass p-5" aria-label={ueberschrift}>
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-sm font-semibold text-ink">{t.airPollen}</h2>
+            <h2 className="text-sm font-semibold text-ink">{ueberschrift}</h2>
             {/* Link to the full air-quality page only where it is indexable; below the 50k
                 gate that page is noindex, so the live AQI tile stays (UX) but we don't invite
                 a crawl into the noindex secondary vertical. */}
@@ -1605,15 +1642,36 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               <Link href={aqiHref} className="-my-1 inline-flex min-h-6 items-center text-xs text-ink-dim transition hover:text-ink">{t.details}</Link>
             )}
           </div>
-          <div className="mt-3 flex flex-wrap items-center gap-3">
-            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg font-bold tnum" style={{ background: `${tint(aqi.color, 12)}`, color: aqi.color }}>{round(air.aqi)}</span>
-            <div>
-              <div className="text-sm font-medium text-ink">{t.usAqi} · {aqi.label}</div>
-              <div className="text-xs text-ink-dim">PM2.5 {round(air.pm25)} · PM10 {round(air.pm10)} · O₃ {round(air.ozone)} µg/m³</div>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg font-bold tnum" style={{ background: `${tint(band.color, 12)}`, color: band.color }}>{localizeDigits(String(round(wert)), lang)}</span>
+              <div className="min-w-0">
+                <div className="text-sm font-medium text-ink">{aqiStandardLabel(zeigeEu ? "eaqi" : "us")} · {band.label}</div>
+                <div className="text-xs text-ink-dim">PM2.5 {round(air.pm25)} · PM10 {round(air.pm10)} · O₃ {round(air.ozone)} µg/m³</div>
+              </div>
             </div>
+            {pollen && (
+              <div className="flex flex-wrap items-center gap-3">
+                <span
+                  className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-lg font-bold tnum"
+                  style={{ background: `${tint(AQ_COLORS[pollen.severity], 12)}`, color: AQ_COLORS[pollen.severity] }}
+                >
+                  {localizeDigits(String(pollen.value), lang)}
+                </span>
+                <div className="min-w-0">
+                  <div className="text-sm font-medium text-ink">{pollen.name} · {pollen.level}</div>
+                  {/* Die Zeile benennt, WAS die Zahl ist — die Kachel links tut dasselbe mit ihren
+                      Schadstoffen. "nav.pollenShort" liegt in allen 34 Sprachen; eine
+                      Einheitenangabe ("grains/m³") gibt es dort nicht, und eine unuebersetzte
+                      waere auf 33 Seiten ein englischer Rest. */}
+                  <div className="text-xs text-ink-dim">{appS["nav.pollenShort"]}</div>
+                </div>
+              </div>
+            )}
           </div>
         </section>
-      )}
+        );
+      })()}
 
       {/* Ad — after the hourly + air/pollen blocks, before the 16-day forecast. */}
       <AdBanner />
