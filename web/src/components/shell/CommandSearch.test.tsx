@@ -74,6 +74,52 @@ const renderOpen = (open: boolean) =>
     </LocaleProvider>,
   );
 
+/**
+ * Die Tastaturbedienung des Dialogs, live nachgestellt (27.09.2026 auf /de/uv-index):
+ * Ausloeser fokussiert -> Enter oeffnet -> Fokus steht im Suchfeld -> 15x Tab bleiben alle im
+ * Dialog -> Escape schliesst -> der Fokus kehrt zum Ausloeser zurueck. Das ist das
+ * WAI-ARIA-Dialogmuster, und es sass. Nur stand davon nichts im Test — und genau solche
+ * Zusagen fallen bei einem Umbau lautlos weg.
+ *
+ * NICHT hier festgehalten: dass der Fokus beim Oeffnen INS Suchfeld springt und beim
+ * Schliessen zum Ausloeser zurueckkehrt. Beides macht die Komponente selbst (useEffect auf
+ * `open`, `restoreRef`), und beides ist live belegt — in jsdom aber nicht: dort bleibt
+ * `document.activeElement` nach dem Mount auf <body>, der Fokusaufruf des Effekts kommt nicht
+ * an. Eine gruene Zusage, die das Verhalten gar nicht ausfuehrt, waere schlechter als keine.
+ */
+describe("CommandSearch: Tastatur", () => {
+  it("schliesst auf Escape", () => {
+    const onClose = vi.fn();
+    render(
+      <LocaleProvider>
+        <CommandSearch open onClose={onClose} />
+      </LocaleProvider>,
+    );
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    expect(onClose).toHaveBeenCalled();
+  });
+
+  it("haelt Tab im Dialog: hinter dem letzten Element geht es wieder zum ersten", () => {
+    renderOpen(true);
+    const dialog = screen.getByRole("dialog");
+    const fokussierbar = [...dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')];
+    expect(fokussierbar.length).toBeGreaterThan(1);
+    const letztes = fokussierbar[fokussierbar.length - 1];
+    letztes.focus();
+    fireEvent.keyDown(dialog, { key: "Tab" });
+    expect(document.activeElement).toBe(fokussierbar[0]);
+  });
+
+  it("haelt Shift+Tab im Dialog: vor dem ersten Element geht es zum letzten", () => {
+    renderOpen(true);
+    const dialog = screen.getByRole("dialog");
+    const fokussierbar = [...dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')];
+    fokussierbar[0].focus();
+    fireEvent.keyDown(dialog, { key: "Tab", shiftKey: true });
+    expect(document.activeElement).toBe(fokussierbar[fokussierbar.length - 1]);
+  });
+});
+
 describe("CommandSearch overlay", () => {
   it("exposes a modal dialog with the search field and current-location row when open", () => {
     renderOpen(true);
