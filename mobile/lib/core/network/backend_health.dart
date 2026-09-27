@@ -94,8 +94,12 @@ class BackendHealth {
         ),
         _probe(
           id: 'tiles',
-          // A 1×1 world tile — the smallest thing the streamer can be asked for.
-          url: Upstream.tile('https://a.basemaps.cartocdn.com/light_all/0/0/0.png'),
+          // The single z0 world tile — the smallest thing the streamer can be asked for.
+          // Esri, not CARTO: since the map stopped drawing CARTO tiles this probe would
+          // otherwise test a dependency the app no longer has, and CARTO answers a keyless
+          // request with a 200 either way, so it could never have reported the difference.
+          url: Upstream.tile(
+              'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/0/0/0'),
           expectsJson: false,
         ),
         _probe(

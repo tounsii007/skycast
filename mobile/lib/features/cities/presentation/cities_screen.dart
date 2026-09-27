@@ -25,6 +25,7 @@ import '../../radar/data/radar_api.dart';
 import '../../radar/data/radar_coverage.dart';
 import '../../radar/data/radar_providers.dart';
 import '../data/world_cities.dart';
+import '../domain/basemaps.dart';
 import '../domain/map_field.dart';
 import '../domain/isotherms.dart';
 
@@ -54,53 +55,6 @@ extension on MapOverlay {
         MapOverlay.wind => Icons.air_rounded,
       };
 }
-
-const _cartoDarkLabels = 'https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png';
-const _cartoLightLabels = 'https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png';
-
-/// One basemap style = a base raster + an optional separate labels raster (kept
-/// readable over a vivid overlay). Order mirrors the web BASEMAP_LIST; index 0
-/// (satellite) is the default. Mobile talks to the upstreams directly (no CORS),
-/// so these are the real Esri / CARTO / NASA-GIBS tile URLs.
-class _Basemap {
-  final String labelKey;
-  final IconData icon;
-  final String url;
-  final List<String> sub;
-  final bool retina;
-  final String? labels;
-  final int maxNativeZoom;
-  final bool live; // livesat: inject yesterday's date into {date}
-  const _Basemap(this.labelKey, this.icon, this.url,
-      {this.sub = const ['a', 'b', 'c', 'd'], this.retina = true, this.labels, this.maxNativeZoom = 19, this.live = false});
-}
-
-const _basemaps = <_Basemap>[
-  _Basemap('map.layerSatellite', Icons.satellite_alt_rounded,
-      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-      sub: [], retina: false, labels: _cartoDarkLabels),
-  _Basemap('map.styleDark', Icons.dark_mode_rounded,
-      'https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png',
-      labels: _cartoDarkLabels, maxNativeZoom: 20),
-  _Basemap('map.styleLight', Icons.light_mode_rounded,
-      'https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',
-      labels: _cartoLightLabels, maxNativeZoom: 20),
-  _Basemap('map.styleStreets', Icons.map_rounded,
-      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
-      sub: [], retina: false),
-  _Basemap('map.styleTerrain', Icons.terrain_rounded,
-      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
-      sub: [], retina: false),
-  _Basemap('map.styleOcean', Icons.water_rounded,
-      'https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}',
-      sub: [], retina: false, labels: _cartoDarkLabels, maxNativeZoom: 13),
-  _Basemap('map.styleNatGeo', Icons.public_rounded,
-      'https://server.arcgisonline.com/ArcGIS/rest/services/NatGeo_World_Map/MapServer/tile/{z}/{y}/{x}',
-      sub: [], retina: false, maxNativeZoom: 16),
-  _Basemap('map.styleLiveSat', Icons.brightness_5_rounded,
-      'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/{date}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg',
-      sub: [], retina: false, labels: _cartoDarkLabels, maxNativeZoom: 9, live: true),
-];
 
 class _CityMark {
   final City city;
@@ -144,7 +98,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     super.initState();
     final prefs = ref.read(sharedPreferencesProvider);
     final s = prefs.getInt('skycast.map.style');
-    if (s != null && s >= 0 && s < _basemaps.length) _style = s;
+    if (s != null && s >= 0 && s < kBasemaps.length) _style = s;
     final o = prefs.getInt('skycast.map.overlay');
     if (o != null && o >= 0 && o < MapOverlay.values.length) _overlay = MapOverlay.values[o];
     // Lazy: only fetch the radar frame lists when the precip overlay is active —
@@ -389,12 +343,6 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     ref.read(navIndexProvider.notifier).set(0);
   }
 
-  String _liveUrl(String tmpl) {
-    final d = DateTime.now().toUtc().subtract(const Duration(days: 1));
-    final date = '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
-    return tmpl.replaceAll('{date}', date);
-  }
-
   @override
   void dispose() {
     _debounce?.cancel();
@@ -410,7 +358,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
     final citiesAsync = ref.watch(worldCitiesProvider);
     final fc = ref.watch(forecastProvider).asData?.value;
     final showCountries = _zoom < _countryZoom;
-    final bm = _basemaps[_style];
+    final bm = kBasemaps[_style];
     final pad = MediaQuery.of(context).padding;
     final slots = _radar ?? const <RadarSlot>[];
     final activeSlot = slots.isEmpty ? null : slots[_frame.clamp(0, slots.length - 1)];
@@ -446,9 +394,7 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                 // Base raster.
                 TileLayer(
                   key: ValueKey('base-$_style'),
-                  urlTemplate: bm.live ? _liveUrl(bm.url) : bm.url,
-                  subdomains: bm.sub,
-                  retinaMode: bm.retina,
+                  urlTemplate: bm.live ? gibsTileUrl(bm.url) : bm.url,
                   maxNativeZoom: bm.maxNativeZoom,
                   userAgentPackageName: 'com.weathervio.weathervio_mobile',
                 ),
@@ -457,8 +403,6 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                   TileLayer(
                     key: ValueKey('labels-$_style'),
                     urlTemplate: bm.labels!,
-                    subdomains: const ['a', 'b', 'c', 'd'],
-                    retinaMode: true,
                     tileDisplay: const TileDisplay.fadeIn(),
                     userAgentPackageName: 'com.weathervio.weathervio_mobile',
                   ),
@@ -851,9 +795,9 @@ class _BasemapRow extends StatelessWidget {
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
-            children: List.generate(_basemaps.length, (i) {
+            children: List.generate(kBasemaps.length, (i) {
               final active = index == i;
-              final b = _basemaps[i];
+              final b = kBasemaps[i];
               return Semantics(
                 inMutuallyExclusiveGroup: true,
                 selected: active,
@@ -884,7 +828,7 @@ class _BasemapRow extends StatelessWidget {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(9),
                           child: CachedNetworkImage(
-                            imageUrl: _basemapSwatch(b),
+                            imageUrl: basemapSwatchUrl(b),
                             width: 42,
                             height: 42,
                             fit: BoxFit.cover,
@@ -1151,19 +1095,4 @@ class _GlassPanel extends StatelessWidget {
       ),
     );
   }
-}
-
-/// A representative z3 tile URL for a basemap, used as its live style thumbnail.
-String _basemapSwatch(_Basemap b) {
-  var u = b.url;
-  if (b.live) {
-    final d = DateTime.now().toUtc().subtract(const Duration(days: 1));
-    u = u.replaceAll('{date}', '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}');
-  }
-  return u
-      .replaceAll('{s}', b.sub.isNotEmpty ? b.sub.first : 'a')
-      .replaceAll('{z}', '3')
-      .replaceAll('{x}', '4')
-      .replaceAll('{y}', '3')
-      .replaceAll('{r}', '');
 }

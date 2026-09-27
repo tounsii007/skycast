@@ -17,7 +17,7 @@ production build. Audited 2026-06.
   data sources above.
 
 ## Network
-- **All production upstreams are HTTPS** (Open-Meteo, CARTO, Esri, NASA GIBS,
+- **All production upstreams are HTTPS** (Open-Meteo, Esri, NASA GIBS,
   BigDataCloud, the Weathervio backend, the optional Copilot proxy).
 - **Cleartext HTTP is blocked app-wide** via
   `android/app/src/main/res/xml/network_security_config.xml`, permitted only for

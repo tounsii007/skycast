@@ -20,7 +20,7 @@ no first-party secrets in the bundle.
 
 Forecast, air quality, geocoding, map tiles, reverse-geocoding and the LLM copilot
 are all fetched through the **Weathervio Spring backend** (`core/network/upstream.dart`),
-which proxies Open-Meteo / Esri / CARTO / NASA-GIBS / BigDataCloud and keeps
+which proxies Open-Meteo / Esri / NASA-GIBS / BigDataCloud and keeps
 all keys server-side. Official warnings, the community forecast-accuracy tally and the rain
 radar come from the Next frontend on the same origin (`/api/warnings`, `/api/feedback`,
 `/api/radar` + `/api/tiles/radar/…`). The radar is licence-safe national data only — DWD
