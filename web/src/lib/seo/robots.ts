@@ -55,6 +55,13 @@ const GENERIC_DISTRICT_SLUGS = new Set([
   "neustadt-nord", "neustadt-sud",
   "downtown", "city-centre", "old-town",
   "centre-ville", "vieille-ville", "centro-storico", "ciudad-vieja",
+  // Nachgetragen 27.09.2026: "Mitte" fehlte, obwohl "Stadtmitte" und "Zentrum" seit jeher
+  // hier stehen — dasselbe Wort, nur kuerzer. /de/weather/germany/mitte war indexierbar und
+  // trug die Ueberschrift "Wetter in Mitte, Deutschland". Gemessen: der Name existiert in
+  // Deutschland ZWEIMAL und beide Male als PPLX (Berlin 102.338, Niedersachsen 10.687) —
+  // kein einziger echter Ort heisst so. Die englischen und franzoesischen Entsprechungen
+  // stehen der Vollstaendigkeit halber daneben.
+  "mitte", "centre", "center", "centro", "centrum", "midtown",
 ]);
 
 /**
@@ -70,6 +77,37 @@ const GENERIC_DISTRICT_SLUGS = new Set([
  */
 const BARE_DISTRICT_RE =
   /^(?:\d+(?:e|er|a|o)?-)?(?:arrondissement|stadtbezirk|bezirk|ortsbezirk|municipio|distrito|distrikt|sector|district|circoscrizione|quartier)(?:-\d+)?$/;
+
+/**
+ * DER DRITTE FALL: <Stadtname>-<Himmelsrichtung>. "Hamburg-Nord" (315.514), "Hamburg-Mitte"
+ * (301.231), "Koeln-Sued".
+ *
+ * Diese Namen sind weder positional genug fuer GENERIC_DISTRICT_SLUGS (sie tragen ja einen
+ * echten Stadtnamen) noch nummeriert. Sie sind trotzdem eindeutig Verwaltungsbezirke: eine
+ * Stadt, ein Bindestrich, eine Himmelsrichtung. Niemand tippt "Wetter Hamburg-Nord" und meint
+ * etwas anderes als Hamburg.
+ *
+ * WARUM NICHT EINFACH ALLE PPLX. Das waere der naheliegende Griff und er ist falsch — gemessen
+ * am 27.09.2026 in der eigenen Ortsdatenbank sind Hollywood (167.664), Kreuzberg (153.135),
+ * Harlem (116.345), Soho (19.634), Chelsea (60.000), Altona (250.192) und Neukoelln (164.636)
+ * allesamt PPLX. Das sind Namen, die Menschen suchen; ein pauschales Tor nimmt sie aus dem
+ * Index und richtet mehr Schaden an als die Bezirke, die es treffen soll.
+ *
+ * (Der Kommentar an GENERIC_DISTRICT_SLUGS nennt als Grund "Manhattan is PPLX too". Das trifft
+ * fuer diese Datenbank nicht zu — Manhattan und Brooklyn stehen als PPLA2 darin. Die
+ * SCHLUSSFOLGERUNG stimmt trotzdem, nur mit anderen Beispielen.)
+ *
+ * Deshalb verlangt auch dieses Muster PPLX: ein echter Ort, der zufaellig so heisst, behaelt
+ * seine Seite.
+ */
+const STADT_HIMMELSRICHTUNG_RE =
+  /^[a-z]{3,}(?:-[a-z]+)*-(?:nord|sued|sud|suid|ost|west|mitte|nordost|nordwest|suedost|suedwest|sudost|sudwest|north|south|east|west|central|nord-est|nord-ouest|sud-est|sud-ouest)$/;
+
+/** <Stadtname>-<Himmelsrichtung> — siehe STADT_HIMMELSRICHTUNG_RE. Verlangt PPLX. */
+export function isCompassDistrictSlug(city: { slug?: string; featureCode?: string }): boolean {
+  if (city.featureCode !== "PPLX" || !city.slug) return false;
+  return STADT_HIMMELSRICHTUNG_RE.test(city.slug);
+}
 
 /**
  * The half of the rule that is safe to judge from the SLUG ALONE, without the feature code.
@@ -112,7 +150,7 @@ export function cityIndexRobots(
   // there and /best-time-to-visit/sector-3 stayed indexable (measured 06.09.2026) while the same
   // slug was noindexed on every route that resolves country+city. A numbered label needs no
   // feature code to be recognised — see isNumberedDistrictSlug.
-  if (isGenericDistrictName(city) || isNumberedDistrictSlug(city.slug)) return { index: false, follow: true };
+  if (isGenericDistrictName(city) || isCompassDistrictSlug(city) || isNumberedDistrictSlug(city.slug)) return { index: false, follow: true };
   // An administrative seat clears the floor by STATUS, and must be judged BEFORE the value score:
   // that score is driven by population, and GeoNames records none at all for 12,048 district
   // capitals, so every one of them lands in tier D and would be dropped here — despite carrying
@@ -237,7 +275,7 @@ export function microNicheGate(
   // "Sector N" pages across soaring-weather / forecast-confidence / air-quality-history while the
   // identical slug was correctly noindexed on all thirteen other per-city families. A higher floor
   // is not a substitute for the rule — it is a different rule, and these slugs clear it.
-  if (isGenericDistrictName(city) || isNumberedDistrictSlug(city.slug)) return { index: false, follow: true };
+  if (isGenericDistrictName(city) || isCompassDistrictSlug(city) || isNumberedDistrictSlug(city.slug)) return { index: false, follow: true };
   if (city.shadowed || !(city.pop >= MICRO_NICHE_MIN_POP)) return { index: false, follow: true };
   if (lang !== "en" && !(city.pop >= LOCALIZED_SECONDARY_MIN_POP)) return { index: false, follow: true };
   return hasData ? undefined : { index: false, follow: true };

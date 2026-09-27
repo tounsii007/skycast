@@ -128,9 +128,11 @@ export function WeatherRadarPreview({ label, detail, place, lat, lon, href, link
           style={{ background: "linear-gradient(to bottom, transparent, rgba(5,15,35,0.82))" }}
         />
         <span className="absolute bottom-3 start-4 text-sm font-semibold text-white">{place}</span>
-        {/* Kartennachweis — Carto und OpenStreetMap verlangen ihn, auch auf einem Ausschnitt.
-            Auf dem Schutzverlauf, also in beiden Farbschemata lesbar. */}
-        <span className="absolute bottom-3 end-4 text-[10px] leading-tight text-white/75">© OpenStreetMap · © CARTO</span>
+        {/* Kartennachweis — der Anbieter verlangt ihn, auch auf einem Ausschnitt. Er nannte
+            bis v1.35.33 noch CARTO, obwohl die Kacheln seit v1.35.27 von Esri kommen: eine
+            falsche Quellenangabe, die beim Anbieterwechsel stehen blieb. Gefunden hat sie
+            der Test, nicht das Auge. Auf dem Schutzverlauf, also in beiden Schemata lesbar. */}
+        <span className="absolute bottom-3 end-4 text-[10px] leading-tight text-white/75">© Esri · © OpenStreetMap</span>
       </a>
 
       {children}

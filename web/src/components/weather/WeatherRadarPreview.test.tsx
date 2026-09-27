@@ -27,7 +27,10 @@ describe("WeatherRadarPreview", () => {
     const imgs = [...container.querySelectorAll("img")];
     expect(imgs.length).toBe(9); // 3x3
     for (const img of imgs) {
+      // Bewusst auf `arcgis` festgenagelt und nicht auf "irgendeinen Proxy-Pfad" gelockert:
+      // ein Rueckfall auf CARTO soll hier rot werden, nicht durchrutschen.
       expect(img.getAttribute("src")).toMatch(/^\/api\/tiles\/arcgis\//);
+      expect(img.getAttribute("src")).not.toMatch(/^https?:/);
     }
   });
 
@@ -57,9 +60,13 @@ describe("WeatherRadarPreview", () => {
   });
 
   it("waehlt die helle Kartenvariante am Tag und die dunkle in der Nacht", () => {
+    // Seit v1.35.27 Esri statt CARTO (das ohne API-Schluessel "API KEY REQUIRED" auf jede
+    // Kachel druckte, mit Status 200). Der Nachweis muss den Anbieter nennen, der WIRKLICH
+    // liefert — er stand nach dem Wechsel noch auf CARTO, und genau das hat dieser Test
+    // gefunden.
     const { container: hell } = render(<WeatherRadarPreview {...BASIS} scheme="light" />);
     expect(hell.querySelector("img")?.getAttribute("src")).toContain("graylight");
-    expect(hell.textContent).toContain("© OpenStreetMap · © CARTO");
+    expect(hell.textContent).toContain("© Esri · © OpenStreetMap");
     cleanup();
     const { container: dunkel } = render(<WeatherRadarPreview {...BASIS} scheme="dark" />);
     expect(dunkel.querySelector("img")?.getAttribute("src")).toContain("graydark");
