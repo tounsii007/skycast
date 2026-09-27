@@ -13,6 +13,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { PLACE_GRID_COLS } from "@/lib/place-grid";
 import { SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
+import { PROSE_CAP } from "@/components/seo/ViewProse";
 
 export { homeExploreItems } from "@/lib/seo/internal-links";
 
@@ -42,7 +43,7 @@ export async function HomeExplore({ lang }: { lang?: string } = {}) {
             gemessen am 27.09.2026 auf /de bei 1.440 px Fensterbreite 144 Zeichen je Zeile.
             Derselbe Deckel wie bei den Absaetzen der Ortsseite und derselbe Grund: jenseits
             von rund 75 Zeichen verliert das Auge beim Ruecksprung die naechste Zeile. */}
-        <p className="max-w-[75ch] text-sm leading-relaxed text-muted">{ps(l, "home.intro")}</p>
+        <p className={`${PROSE_CAP} text-sm leading-relaxed text-muted`}>{ps(l, "home.intro")}</p>
       </div>
 
       {/* Popular cities — deep links into the /weather tree (kuratiert, siehe HOME_EXPLORE_CITIES).

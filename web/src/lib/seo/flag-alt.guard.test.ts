@@ -31,6 +31,9 @@ import { readFileSync } from "node:fs";
 
 /** The chip components measured to render a flag with no country name beside it. */
 const CITY_CHIPS = [
+  // Der gemeinsame Chip der Uebersicht — hier steht das <Flag> selbst.
+  "src/components/dashboard/CityChip.tsx",
+  // Diese drei RENDERN ihn nur noch (v1.35.56). Sie muessen den Landesnamen durchreichen.
   "src/components/dashboard/NearbyCities.tsx",
   "src/components/dashboard/CitySurroundings.tsx",
   "src/components/dashboard/WorldMetros.tsx",
@@ -39,14 +42,44 @@ const CITY_CHIPS = [
   "src/components/seo/CitiesDirectory.tsx",
 ];
 
+/**
+ * DER WAECHTER FOLGT DER DELEGATION.
+ *
+ * Bis v1.35.56 trug jede dieser Dateien ihr eigenes `<Flag …>`. Seitdem reichen drei von ihnen
+ * den Chip an components/dashboard/CityChip weiter — und der Waechter las weiter nur nach
+ * "<Flag", fand nichts und meldete drei falsche Verstoesse auf main. Die EIGENSCHAFT galt die
+ * ganze Zeit; nur die Stelle hatte sich verschoben.
+ *
+ * Also drei Faelle statt einem, nach der Frage "wer BAUT den Namen":
+ *   • Die Datei setzt das Flag und baut den Namen  -> `label={…localizedCountry(…)}`.
+ *   • Die Datei delegiert an CityChip              -> `countryLabel={…localizedCountry(…)}`.
+ *   • CityChip selbst BEKOMMT den Namen als Prop   -> `label={countryLabel}`; ein
+ *     `localizedCountry(` kann dort gar nicht stehen, und es dort zu verlangen hiesse, die
+ *     Lokalisierung in das falsche Bauteil zu ziehen.
+ *
+ * Wer weder <Flag> noch <CityChip> rendert, faellt durch — eine Delegation an ein drittes
+ * Bauteil waere wieder unsichtbar, und dann muss dieser Waechter erneut nachgezogen werden.
+ */
 describe("flags that carry the country are named", () => {
   for (const f of CITY_CHIPS) {
     it(`${f} labels its flag`, () => {
       const src = readFileSync(f, "utf8");
-      const flag = src.slice(src.indexOf("<Flag"), src.indexOf("<Flag") + 400);
-      expect(flag, "a city chip shows no country name — its flag must say the country").toMatch(/label=\{/);
-      // The LOCALIZED name, not the ISO code: "Deutschland", not "DE".
-      expect(flag).toMatch(/localizedCountry\(/);
+      const eigen = src.includes("<Flag");
+      const delegiert = src.includes("<CityChip");
+      expect(
+        eigen || delegiert,
+        `${f} rendert weder <Flag> noch <CityChip> — traegt es noch einen Ortschip?`,
+      ).toBe(true);
+      const marke = eigen ? "<Flag" : "<CityChip";
+      const block = src.slice(src.indexOf(marke), src.indexOf(marke) + 500);
+      expect(
+        block,
+        "a city chip shows no country name — its flag must say the country",
+      ).toMatch(eigen ? /label=\{/ : /countryLabel=\{/);
+      // Bekommt die Datei den Namen als Prop, muss sie ihn DURCHBINDEN; baut sie ihn selbst,
+      // muss es der LOKALISIERTE sein ("Deutschland", nicht "DE").
+      const bekommtIhn = /countryLabel[?]?:\s*string/.test(src);
+      expect(block).toMatch(bekommtIhn ? /label=\{countryLabel\}/ : /localizedCountry\(/);
     });
   }
 });

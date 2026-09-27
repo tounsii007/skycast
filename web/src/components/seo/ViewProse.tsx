@@ -12,6 +12,19 @@
 export const PROSE_COLUMN_CHARS = 260;
 
 /**
+ * DER 75-ZEICHEN-DECKEL fuer einen EINZELNEN Absatz.
+ *
+ * Jenseits von rund 75 Zeichen verliert das Auge beim Ruecksprung die naechste Zeile. Die
+ * Klassenkette stand bis v1.35.62 an vier Stellen abgeschrieben (proseSectionClass hier,
+ * FaqList, HomeExplore, WeatherInsights) — `prose-width.guard` verlangt zu Recht, dass sie
+ * an einer steht. Wer den Deckel braucht, holt ihn hier ab.
+ *
+ * Fuer eine Karte mit MEHREREN Absaetzen ist `proseSectionClass` das richtige Werkzeug: sie
+ * setzt Spalten statt eines Deckels, damit die Karte nicht halb leer endet.
+ */
+export const PROSE_CAP = "max-w-[75ch]";
+
+/**
  * Die Klassen der Prosakarte, abhaengig davon, WIE VIELE Absaetze sie traegt.
  *
  * Ab zwei Absaetzen und ab 1024 px in zwei Spalten: der 75-Zeichen-Deckel hat seinen Grund
@@ -38,7 +51,7 @@ export function proseSectionClass(count: number, longest = 0): string {
   // in zwei gleich hohe Haelften, wie es jede Zeitung tut. Ohne das stuende er entweder als
   // 180-Zeichen-Zeile da oder in der linken Kartenhaelfte, die rechte leer.
   if (count === 1 && longest >= PROSE_COLUMN_CHARS) return `${base} columns-[34rem] gap-8`;
-  return `${base} space-y-3 [&>p]:max-w-[75ch]`;
+  return `${base} space-y-3 [&>p]:${PROSE_CAP}`;
 }
 
 export function ViewProse({ paragraphs }: { paragraphs: Array<string | null | undefined | false> }) {

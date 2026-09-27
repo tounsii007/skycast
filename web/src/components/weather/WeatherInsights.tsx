@@ -6,6 +6,7 @@
 import { Activity, CalendarRange, CloudRain, Layers, Thermometer, ThermometerSun, Wind } from "lucide-react";
 import type { WeatherInsight } from "@/lib/weather/insights/types";
 import { insightCopy, INSIGHT_NATIVE_LANGS } from "@/lib/weather/insights/messages";
+import { PROSE_CAP } from "@/components/seo/ViewProse";
 
 // The stripe needs `!`: .glass sets the `border` shorthand and comes later in the cascade, so a
 // plain border-s-4 / border-s-* lost to it and every card showed the neutral 1px edge instead
@@ -90,7 +91,7 @@ export function WeatherInsights({ insights, lang }: { insights: WeatherInsight[]
                   und dort laeuft ein langer Rumpf sonst ueber die ganze Kartenbreite — auf der
                   Ortsseite 1.126 px, rund 140 Zeichen je Zeile. Derselbe Deckel wie bei den
                   Absaetzen am Seitenende. */}
-              <p className="mt-1.5 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{copy.body}</p>
+              <p className={`mt-1.5 ${PROSE_CAP} text-sm leading-relaxed text-ink-soft`}>{copy.body}</p>
             </article>
           );
         })}

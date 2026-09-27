@@ -1,4 +1,5 @@
 import { SUMMARY_ROW, SummaryChevron } from "@/components/ui/summary";
+import { PROSE_CAP } from "@/components/seo/ViewProse";
 
 const FAQ_HEADING: Record<string, string> = {
   en: "Frequently asked questions",
@@ -110,7 +111,7 @@ export function FaqList({
                 greift; dass die Antwort dann bei 696 px endet, waehrend die Frage bis zum Rand
                 laeuft, ist derselbe Satzspiegel wie bei den Absaetzen weiter unten auf
                 derselben Seite. */}
-            <p className="px-2 pb-2.5 text-sm leading-relaxed text-ink-soft max-w-[75ch]">
+            <p className={`px-2 pb-2.5 text-sm leading-relaxed text-ink-soft ${PROSE_CAP}`}>
               {f.a}
             </p>
           </details>

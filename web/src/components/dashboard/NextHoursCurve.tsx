@@ -6,7 +6,29 @@ import { smoothPath } from "@/lib/smooth";
 import { fmtTemp, fmtZoned, tempColor, tempInk } from "@/lib/units";
 import { localizedCondition } from "@/lib/weather-codes";
 import { ChartTip, type TipContent } from "@/components/ui/chart-tooltip";
-import type { HourPoint } from "@/lib/types";
+/**
+ * WAS DIE KURVE WIRKLICH LIEST — vier Felder, nicht fuenfzehn.
+ *
+ * Der Prop war `HourPoint[]`. Auf der Ortsseite steht diese Karte im SERVER-Baum, also reist
+ * jedes Feld jedes Stundeneintrags durch das HTML UND ein zweites Mal durch die RSC-Nutzlast.
+ * Gemessen am 27.09.2026 an /de/weather/italy/milan trug die Seite dadurch einen zusaetzlichen
+ * Stundenblock. Elf der fuenfzehn Felder (Wind, Boe, Feuchte, Druck, Sicht, UV, Bewoelkung,
+ * Niederschlag, Regenwahrscheinlichkeit, gefuehlte Temperatur, Windrichtung) liest hier
+ * niemand.
+ *
+ * `readonly` und strukturell: ein `HourPoint` passt weiterhin ohne Umweg hinein, die
+ * Uebersicht reicht ihre Stunden also unveraendert durch (dort ist es ein Client-Baum, es
+ * kostet nichts). Die Ortsseite schneidet vorher zu.
+ */
+export interface KurvenStunde {
+  /** Zeitstempel der Stunde, Ortszeit ohne Versatz ("2026-09-27T19:00"). */
+  time: string;
+  temperature: number;
+  /** Traegt die Nachtbaender. Fehlt sie, gilt die Stunde als Tag. */
+  isDay?: boolean;
+  /** Nur fuer die Bedingung im Kurzhinweis beim Zeigen. */
+  weatherCode: number;
+}
 
 /**
  * DIE KURVE DER NAECHSTEN 48 STUNDEN — und warum sie wieder da ist.
@@ -62,7 +84,7 @@ export function NextHoursCurve({
   labels,
   ariaLabel,
 }: {
-  hours: HourPoint[];
+  hours: readonly KurvenStunde[];
   timezone: string;
   tag: string;
   code: string;

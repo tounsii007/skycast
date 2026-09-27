@@ -1512,6 +1512,16 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
            oben. Ein Gliederungspunkt, den man zweimal lesen muss, um ihn zu unterscheiden,
            ist keiner. Der Ort steht im h1, in der Brotkrume, im Hero, im Stadtportraet und in
            fuenf FAQ-Ueberschriften; das `aria-label` des Abschnitts fuehrt ihn weiter. */
+        /* `slice`, NICHT `map`. Der schmalere Prop-Typ (KurvenStunde, vier Felder) verfuehrt
+           dazu, hier auf vier Felder umzukopieren — gemessen am 27.09.2026 an
+           /de/weather/italy/milan wurde die Seite dadurch um 8,6 KB GROESSER, nicht kleiner:
+           459.626 -> 468.240 Bytes.
+
+           Der Grund liegt in der RSC-Nutzlast. `slice` behaelt die OBJEKTIDENTITAET der
+           Eintraege aus `fc.hourly` — dieselben Objekte stehen bereits im Baum der Live-Karten,
+           und React serialisiert das zweite Vorkommen als Rueckverweis. `map` erzeugt neue
+           Objekte: der Rueckverweis entfaellt, sie werden voll ausgeschrieben, und die
+           Originale stehen trotzdem noch da. Weniger Felder, mehr Bytes. */
         const kurve = fc.hourly.slice(startIdx, startIdx + 48);
         const grade = kurve.map((h) => h.temperature);
         const tief = Math.min(...grade);
