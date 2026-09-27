@@ -17,6 +17,7 @@ import '../../../core/design/icon_tile.dart';
 import '../../../core/design/section_heading.dart';
 import '../../../core/design/view_scaffold.dart';
 import '../../../core/design/notice.dart';
+import '../../../core/design/metric_tile.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/climate_data.dart';
 import '../domain/best_time.dart';
@@ -180,15 +181,17 @@ class ClimateScreen extends ConsumerWidget {
         ]),
       );
 
-  Widget _degreeDays(AppLocalizations l, ClimateData c) => Row(children: [
-        Expanded(child: _stat(l.t('clim.hdd'), c.hdd.round().toString(), AppColors.danger)),
-        const SizedBox(width: 10),
-        Expanded(child: _stat(l.t('clim.cdd'), c.cdd.round().toString(), AppColors.accent)),
-        const SizedBox(width: 10),
-        Expanded(child: _stat(l.t('clim.gdd'), c.gdd.round().toString(), AppColors.success)),
+  // Three degree-day tiles across a phone left each label ~105 px; "Heating degree
+  // days" does not fit that in any language, so two to a row.
+  Widget _degreeDays(AppLocalizations l, ClimateData c) => MetricGrid([
+        _stat(l.t('clim.hdd'), c.hdd.round().toString(), AppColors.danger),
+        _stat(l.t('clim.cdd'), c.cdd.round().toString(), AppColors.accent),
+        _stat(l.t('clim.gdd'), c.gdd.round().toString(), AppColors.success),
       ]);
 
-  Widget _thresholds(AppLocalizations l, ClimateData c) => Wrap(spacing: 10, runSpacing: 10, children: [
+  // These five sat in a bare Wrap with no width: a GlassCard sizing to its own
+  // content gave five different widths and a ragged, unpredictable break.
+  Widget _thresholds(AppLocalizations l, ClimateData c) => MetricGrid([
         _stat(l.t('clim.frost'), '${c.frost}', AppColors.cold),
         _stat(l.t('clim.ice'), '${c.ice}', AppColors.primary),
         _stat(l.t('clim.summer'), '${c.summer}', AppColors.warning),
@@ -229,13 +232,8 @@ class ClimateScreen extends ConsumerWidget {
     );
   }
 
-  Widget _stat(String label, String value, Color color) => GlassCard(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-          Text(value, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: color)),
-          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11, color: AppColors.inkDim)),
-        ]),
-      );
+  Widget _stat(String label, String value, Color color) =>
+      MetricTile(label: label, value: value, tint: color);
 
   Widget _rec(String icon, String label, String value) => Padding(
         padding: const EdgeInsets.only(bottom: 8),

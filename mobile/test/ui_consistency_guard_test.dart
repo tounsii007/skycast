@@ -178,6 +178,22 @@ void main() {
     expect(offenders, isEmpty, reason: offenders.join('\n'));
   });
 
+  test('no tile measures the whole screen to guess its own width', () {
+    // Two of them did: `(MediaQuery.of(context).size.width - 32 - 20) / 3`. The gutter
+    // was hard-coded into the arithmetic, so the tile broke the moment the page it sat
+    // on used a different one — and three to a row truncated the label in every
+    // language but English. MetricGrid divides the width it is actually given.
+    final offenders = <String>[];
+    final pattern = RegExp(r'MediaQuery\.of\(context\)\.size\.width\s*-');
+    for (final f in _painting()) {
+      final lines = _codeLines(f.code);
+      for (var i = 0; i < lines.length; i++) {
+        if (pattern.hasMatch(lines[i])) offenders.add('${f.path}:${i + 1}  ${lines[i].trim()}');
+      }
+    }
+    expect(offenders, isEmpty, reason: 'Use MetricGrid:\n${offenders.join('\n')}');
+  });
+
   test('no view rolls its own notice box', () {
     // Five views each built the same aside by hand: a GlassCard with a tinted border,
     // an info glyph, and a 12.5 px line in ink-soft. Five different border alphas

@@ -15,6 +15,7 @@ import '../../../core/design/glyph.dart';
 import '../../../core/design/icon_tile.dart';
 import '../../../core/design/section_heading.dart';
 import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/metric_tile.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/history_data.dart';
 
@@ -126,7 +127,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   Widget _overview(AppLocalizations l, HistoryTrends t, UnitSystem units) {
     final tempTrend = t.tempChange > 0.5 ? (l.t('hist.warming'), AppColors.hot) : t.tempChange < -0.5 ? (l.t('hist.cooling'), AppColors.cold) : (l.t('hist.steady'), AppColors.inkSoft);
     final windTrend = t.windChange > 1 ? (l.t('hist.windier'), AppColors.warning) : t.windChange < -1 ? (l.t('hist.calmer'), AppColors.success) : (l.t('hist.steady'), AppColors.inkSoft);
-    return Wrap(spacing: 10, runSpacing: 10, children: [
+    return MetricGrid([
       _stat('${t.count}', l.t('hist.windowDays'), AppColors.ink),
       _stat(fmtTemp(t.meanTemp, units), l.t('hist.avg'), AppColors.accent),
       _stat(tempTrend.$1, l.t('hist.temperature'), tempTrend.$2),
@@ -136,25 +137,16 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     ]);
   }
 
-  Widget _stat(String value, String label, Color color) {
-    return SizedBox(
-      width: (MediaQuery.of(context).size.width - 32 - 20) / 3,
-      child: GlassCard(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(value, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: color))),
-          const SizedBox(height: 2),
-          Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11, color: AppColors.inkDim)),
-        ]),
-      ),
-    );
-  }
+  // Was a SizedBox at (screen - 32 - 20) / 3: three to a row, the gutter hard-coded
+  // into the arithmetic, and a label that truncated in every language but English.
+  Widget _stat(String value, String label, Color color) =>
+      MetricTile(label: label, value: value, tint: color);
 
   Widget _highlights(AppLocalizations l, HistoryTrends t, UnitSystem units) {
     String d(DateTime x) => DateFormat.MMMd().format(x);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       SectionHeading(l.t('hist.highlights'), top: 0),
-      Wrap(spacing: 10, runSpacing: 10, children: [
+      MetricGrid([
         if (t.warmest != null) _hi('🔥', l.t('hist.warmest'), '${fmtTemp(t.warmest!.tempMax, units)} · ${d(t.warmest!.date)}'),
         if (t.coldest != null) _hi('❄️', l.t('hist.coldest'), '${fmtTemp(t.coldest!.tempMin, units)} · ${d(t.coldest!.date)}'),
         if (t.wettest != null) _hi('🌧️', l.t('hist.wettest'), '${fmtPrecip(t.wettest!.precipitationSum, units)} ${precipUnit(units)} · ${d(t.wettest!.date)}'),
@@ -163,10 +155,9 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     ]);
   }
 
-  Widget _hi(String icon, String label, String value) {
-    return SizedBox(
-      width: (MediaQuery.of(context).size.width - 32 - 10) / 2,
-      child: GlassCard(
+  // MetricGrid does the two-to-a-row arithmetic now, so this no longer measures the
+  // screen and subtract from it the gutter it hopes the page is using.
+  Widget _hi(String icon, String label, String value) => GlassCard(
         padding: const EdgeInsets.all(12),
         child: Row(children: [
           GlyphTile(icon, size: IconTileSize.md),
@@ -176,9 +167,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
           ])),
         ]),
-      ),
-    );
-  }
+      );
 
   // Rain↔snow split under the precip bars — the data carries rainSum (mm) +
   // snowfallSum (cm) per day but the bars only show the combined total.
