@@ -700,6 +700,7 @@ export async function getCurrentAndDailyForCoords(
 interface AirCurrent {
   time?: string;
   us_aqi?: number;
+  european_aqi?: number;
   pm2_5?: number;
   pm10?: number;
   ozone?: number;
@@ -749,6 +750,7 @@ export function mapRawAir(d: RawAir): AirQuality {
   return {
     time: String(c.time),
     aqi: num(c.us_aqi),
+    euAqi: typeof c.european_aqi === "number" && Number.isFinite(c.european_aqi) ? c.european_aqi : null,
     pm25: num(c.pm2_5),
     pm10: num(c.pm10),
     ozone: num(c.ozone),

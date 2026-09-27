@@ -73,6 +73,10 @@ export const HISTORY_DAILY_VARS = [
 // Air-quality `current` vars — shared by the /api/air proxy + the server loader.
 export const AIR_CURRENT_VARS = [
   "us_aqi",
+  // Der europaeische Index, seit v1.35.33. Er kommt WELTWEIT (gemessen: Tokio 77, New York
+  // 23), nicht nur in Europa — welcher Index wo gilt, entscheidet lib/weather/aqi-standard,
+  // nicht das Vorhandensein des Wertes.
+  "european_aqi",
   "pm2_5",
   "pm10",
   "ozone",

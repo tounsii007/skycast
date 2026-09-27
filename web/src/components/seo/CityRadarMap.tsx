@@ -87,7 +87,7 @@ function CityRadarMapShell({ provider, attribution, lat, lon, cityName, bcp, hea
           <a href={RADAR_PROVIDERS[provider].href} target="_blank" rel="noopener nofollow" className="underline decoration-dotted underline-offset-2 hover:text-ink-soft">
             {attribution}
           </a>{" "}
-          · © OpenStreetMap, © CARTO
+          · © Esri · © OpenStreetMap
         </bdi>
       </p>
     </section>

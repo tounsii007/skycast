@@ -22,8 +22,36 @@ const RELAX_COUNT = 6; // when nothing is in-radius, surface this many nearest
 // "Paris 19 Buttes-Chaumont" (19 is not followed by "de") and "Wien 01" (end of name).
 const DISTRICT_RE =
   /(?:^|[\s,-])\d{1,2}(?:e|er|ère|ème|º|st|nd|rd|th)?(?!\s*de\s)(?:[\s,.-]|$)|arrondissement|\bbezirk\b|\bdistrict\b|\bborough\b|\bdistrito\b|\bdzielnica\b/i;
+/**
+ * ZWEI WEITERE FORMEN, nachgetragen am 27.09.2026. Gemeldet war "Stadtteile als Staedte":
+ * neben Hamburg standen "Wandsbek", "Hamburg-Nord" und "Marienthal" in der Umgebungsliste,
+ * als waeren es eigene Staedte. Alle drei stehen im Pool, weil er ab 30.000 Einwohnern
+ * fuehrt und ein Hamburger Bezirk 287.000 bis 411.000 hat.
+ *
+ * 1. POSITIONALE NAMEN ("Mitte", "Zentrum", "Innenstadt", "Centro") - das Wort benennt eine
+ *    Lage, keinen Ort.
+ * 2. STADT-HIMMELSRICHTUNG ("Hamburg-Nord", "Koeln-Sued") - eine Stadt, ein Bindestrich,
+ *    eine Himmelsrichtung.
+ *
+ * Beide arbeiten NUR auf dem Namen: der Pool ist ein gepacktes TSV aus Name, Land,
+ * Koordinaten und Einwohnerzahl und fuehrt keinen GeoNames-Merkmalscode. Das ist hier
+ * vertretbar, weil diese Funktion nichts SPERRT - sie rangiert einen Treffer hinter die
+ * echten Staedte. Ein Fehlgriff kostet einen Platz, keine Seite. (Im Index-Tor, wo ein
+ * Fehlgriff eine Seite kostet, verlangt dieselbe Regel deshalb zusaetzlich PPLX -
+ * siehe lib/seo/robots.ts.)
+ *
+ * NICHT erkennbar bleiben Bezirke mit gewoehnlichem Eigennamen - "Gallus", "Wandsbek",
+ * "Marienthal". Sie sind am Namen von einer Kleinstadt nicht zu unterscheiden, und der Pool
+ * traegt nichts, woran man es festmachen koennte. Dafuer braeuchte er den Merkmalscode.
+ */
+const POSITIONAL_DISTRICT_RE =
+  /^(?:mitte|zentrum|stadtmitte|innenstadt|altstadt|centro|centre|center|centrum|midtown|downtown|nordstadt|sudstadt|s\u00fcdstadt|weststadt|oststadt)$/i;
+const CITY_COMPASS_RE =
+  /^[\p{L}][\p{L}\s.'-]{2,}[-\s](?:nord|s\u00fcd|sued|sud|ost|west|mitte|nordost|nordwest|s\u00fcdost|s\u00fcdwest|north|south|east|central)$/iu;
+
 export function isDistrict(name: string): boolean {
-  return DISTRICT_RE.test(name);
+  const n = name.trim();
+  return DISTRICT_RE.test(n) || POSITIONAL_DISTRICT_RE.test(n) || CITY_COMPASS_RE.test(n);
 }
 
 export interface NearbyCandidate {

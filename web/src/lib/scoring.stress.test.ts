@@ -560,8 +560,8 @@ describe("recommendations — coherent, non-empty advice for each extreme", () =
   });
 
   it("escalates the air-quality health flag only when AQI exceeds 100", () => {
-    const clean: AirQuality = { time: NOW, aqi: 40, pm25: 5, pm10: 8, ozone: 0, no2: 0, so2: 0, co: 0, dust: 0, pollen: {} };
-    const foul: AirQuality = { time: NOW, aqi: 180, pm25: 60, pm10: 90, ozone: 0, no2: 0, so2: 0, co: 0, dust: 0, pollen: {} };
+    const clean: AirQuality = { time: NOW, aqi: 40, euAqi: null, pm25: 5, pm10: 8, ozone: 0, no2: 0, so2: 0, co: 0, dust: 0, pollen: {} };
+    const foul: AirQuality = { time: NOW, aqi: 180, euAqi: null, pm25: 60, pm10: 90, ozone: 0, no2: 0, so2: 0, co: 0, dust: 0, pollen: {} };
     const rClean = recommendations(ctx({ apparentTemperature: 20, weatherCode: 0 }, { place: place(), air: clean }));
     const rFoul = recommendations(ctx({ apparentTemperature: 20, weatherCode: 0 }, { place: place(), air: foul }));
     expect(rClean.health.some((h) => h.title.toLowerCase().includes("air"))).toBe(false);
