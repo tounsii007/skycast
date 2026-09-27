@@ -105,8 +105,8 @@ interface PlaceLabel {
  *  field overlays are inserted later, BELOW the labels layer (so place names stay
  *  readable through precipitation). Basemap switches re-add only the base layer.
  *
- *  NOTE on i18n: the basemap label RASTER (Carto) bakes place names into the tile
- *  image, so they render in the provider's script (mostly local/English) and CANNOT
+ *  NOTE on i18n: the basemap label RASTER (Esri since v1.35.27) bakes place names into the
+ *  tile image, so they render in the provider's script (mostly local/English) and CANNOT
  *  be localized client-side — localizing them would require a VECTOR basemap with
  *  per-language label layers. The interactive overlays WE draw (city/country pills
  *  and labels) ARE localized via localizedCity/localizedCountry below. */
@@ -167,7 +167,7 @@ function applyBasemap(
 ) {
   const bm = BASEMAPS[key];
   if (map.getLayer("bg")) map.setPaintProperty("bg", "background-color", bm.bg);
-  // Labels: re-point or hide (self-labelled basemaps keep the carto layer off).
+  // Labels: re-point or hide (self-labelled basemaps keep the label layer off).
   if (bm.labels) {
     (map.getSource("labels") as RasterTileSource | undefined)?.setTiles?.(bm.labels);
     if (map.getLayer("labels")) map.setLayoutProperty("labels", "visibility", "visible");
