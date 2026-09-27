@@ -11,12 +11,11 @@ import '../../../core/widgets/charts.dart';
 import '../../../core/widgets/saved_data_banner.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
-import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/weather_background.dart';
 import '../../../core/design/glyph.dart';
 import '../../../core/design/icon_tile.dart';
 import '../../../core/design/section_heading.dart';
+import '../../../core/design/view_scaffold.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/climate_data.dart';
 import '../domain/best_time.dart';
@@ -31,53 +30,42 @@ class ClimateScreen extends ConsumerWidget {
     final fc = ref.watch(forecastProvider).asData?.value;
     final async = ref.watch(climateProvider);
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: SkyAppBar(l.t('page.climateTitle')),
-      body: WeatherBackground(
-        kind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
-        isDay: fc?.current.isDay ?? true,
-        child: async.when(
-          loading: () => const SkeletonList(),
-          error: (e, st) {
-            logError('climate', e, st);
-            return ErrorRetry(onRetry: () => ref.invalidate(climateProvider));
-          },
-          data: (c) => RefreshIndicator(
-            color: AppColors.primary,
-            backgroundColor: AppColors.surface,
-            onRefresh: () async {
-              ref.invalidate(climateProvider);
-              await ref.read(climateProvider.future);
-            },
-            child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 6, 16, 120),
-            children: [
-              const SavedDataBanner(tag: climateTag),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Text(l.t('page.climateDesc'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
-              ),
-              _anomalyHero(l, c, units),
-              const SizedBox(height: 12),
-              _normals(l, c, units),
-              const SizedBox(height: 12),
-              _bestTime(l, c),
-              const SizedBox(height: 12),
-              _degreeDays(l, c),
-              const SizedBox(height: 12),
-              _thresholds(l, c),
-              const SizedBox(height: 12),
-              _records(l, c, units),
-              if (c.trend != null) ...[
-                const SizedBox(height: 12),
-                _trend(l, c.trend!),
-              ],
-              const SizedBox(height: 14),
-              _source(l, c),
-            ].animate(interval: 50.ms).fadeIn(duration: 260.ms).slideY(begin: 0.05, curve: Curves.easeOutCubic),
-          )),
-        ),
+    return ViewScaffold(
+      icon: Icons.eco_outlined,
+      title: l.t('page.climateTitle'),
+      description: l.t('page.climateDesc'),
+      tint: AppColors.success,
+      backgroundKind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
+      backgroundIsDay: fc?.current.isDay ?? true,
+      onRefresh: () async {
+        ref.invalidate(climateProvider);
+        await ref.read(climateProvider.future);
+      },
+      children: async.when(
+        loading: () => const [SkeletonBlocks()],
+        error: (e, st) {
+          logError('climate', e, st);
+          return [ErrorRetry(onRetry: () => ref.invalidate(climateProvider))];
+        },
+        data: (c) => <Widget>[
+          const SavedDataBanner(tag: climateTag),
+          _anomalyHero(l, c, units),
+          const SizedBox(height: 12),
+          _normals(l, c, units),
+          const SizedBox(height: 12),
+          _bestTime(l, c),
+          const SizedBox(height: 12),
+          _degreeDays(l, c),
+          const SizedBox(height: 12),
+          _thresholds(l, c),
+          const SizedBox(height: 12),
+          _records(l, c, units),
+          if (c.trend != null) ...[
+            const SizedBox(height: 12),
+            _trend(l, c.trend!),
+          ],
+          _source(l, c),
+        ].animate(interval: 50.ms).fadeIn(duration: 260.ms).slideY(begin: 0.05, curve: Curves.easeOutCubic),
       ),
     );
   }

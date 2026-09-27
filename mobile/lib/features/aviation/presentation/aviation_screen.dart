@@ -10,10 +10,9 @@ import '../../../core/widgets/charts.dart';
 import '../../../core/widgets/saved_data_banner.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
-import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/weather_background.dart';
 import '../../../core/design/section_heading.dart';
+import '../../../core/design/view_scaffold.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/aviation_data.dart';
 
@@ -34,36 +33,28 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
     final fc = ref.watch(forecastProvider).asData?.value;
     final async = ref.watch(aviationProvider);
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: SkyAppBar(l.t('page.flightTitle')),
-      body: WeatherBackground(
-        kind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
-        isDay: fc?.current.isDay ?? true,
-        child: async.when(
-          loading: () => const SkeletonList(),
+    return ViewScaffold(
+      icon: Icons.flight_rounded,
+      title: l.t('page.flightTitle'),
+      description: l.t('page.flightDesc'),
+      tint: AppColors.accent,
+      backgroundKind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
+      backgroundIsDay: fc?.current.isDay ?? true,
+      onRefresh: () async {
+        ref.invalidate(aviationProvider);
+        await ref.read(aviationProvider.future);
+      },
+      children: async.when(
+          loading: () => const [SkeletonBlocks()],
           error: (e, st) {
             logError('aviation', e, st);
-            return ErrorRetry(onRetry: () => ref.invalidate(aviationProvider));
+            return [ErrorRetry(onRetry: () => ref.invalidate(aviationProvider))];
           },
           data: (a) {
             final cat = a.category;
             final color = _catColors[cat];
-            return RefreshIndicator(
-              color: AppColors.primary,
-              backgroundColor: AppColors.surface,
-              onRefresh: () async {
-                ref.invalidate(aviationProvider);
-                await ref.read(aviationProvider.future);
-              },
-              child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 6, 16, 120),
-              children: [
+            return <Widget>[
                 const SavedDataBanner(tag: aviationTag),
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(l.t('page.flightDesc'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
-                ),
                 _categoryBanner(l, a, cat, color),
                 const SizedBox(height: 12),
                 _runwayCard(l, a),
@@ -77,10 +68,8 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
                 _timeline(l, a),
                 const SizedBox(height: 14),
                 _disclaimer(l),
-              ].animate(interval: 50.ms).fadeIn(duration: 260.ms).slideY(begin: 0.05, curve: Curves.easeOutCubic),
-            ));
+              ].animate(interval: 50.ms).fadeIn(duration: 260.ms).slideY(begin: 0.05, curve: Curves.easeOutCubic);
           },
-        ),
       ),
     );
   }

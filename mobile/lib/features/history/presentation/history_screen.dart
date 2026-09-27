@@ -10,12 +10,11 @@ import '../../../core/widgets/charts.dart';
 import '../../../core/widgets/saved_data_banner.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
-import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/weather_background.dart';
 import '../../../core/design/glyph.dart';
 import '../../../core/design/icon_tile.dart';
 import '../../../core/design/section_heading.dart';
+import '../../../core/design/view_scaffold.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/history_data.dart';
 
@@ -42,35 +41,26 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     final fc = ref.watch(forecastProvider).asData?.value;
     final async = ref.watch(historyProvider(_days));
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: SkyAppBar(l.t('page.historyTitle')),
-      body: WeatherBackground(
-        kind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
-        isDay: fc?.current.isDay ?? true,
-        child: async.when(
-          loading: () => const SkeletonList(),
-          error: (_, _) => ErrorRetry(onRetry: () => ref.invalidate(historyProvider(_days))),
+    return ViewScaffold(
+      icon: Icons.history_rounded,
+      title: l.t('page.historyTitle'),
+      description: l.t('page.historyDesc'),
+      backgroundKind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
+      backgroundIsDay: fc?.current.isDay ?? true,
+      onRefresh: () async {
+        ref.invalidate(historyProvider(_days));
+        await ref.read(historyProvider(_days).future);
+      },
+      children: async.when(
+          loading: () => const [SkeletonBlocks()],
+          error: (_, _) => [ErrorRetry(onRetry: () => ref.invalidate(historyProvider(_days)))],
           data: (h) {
             if (h.days.isEmpty) {
-              return ErrorRetry(message: l.t('hist.noData'), icon: Icons.history_rounded);
+              return [ErrorRetry(message: l.t('hist.noData'), icon: Icons.history_rounded)];
             }
             final t = h.trends;
-            return RefreshIndicator(
-              color: AppColors.primary,
-              backgroundColor: AppColors.surface,
-              onRefresh: () async {
-                ref.invalidate(historyProvider(_days));
-                await ref.read(historyProvider(_days).future);
-              },
-              child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 6, 16, 120),
-              children: [
+            return <Widget>[
                 const SavedDataBanner(tag: historyTag),
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(l.t('page.historyDesc'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
-                ),
                 _rangeSelector(),
                 const SizedBox(height: 14),
                 _overview(l, t, units),
@@ -105,13 +95,9 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                   const SizedBox(height: 12),
                   _conditionMix(context, h),
                 ])),
-                const SizedBox(height: 14),
                 _highlights(l, t, units),
-              ],
-            ),
-            );
+              ];
           },
-        ),
       ),
     );
   }

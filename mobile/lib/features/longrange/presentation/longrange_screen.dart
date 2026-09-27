@@ -12,10 +12,9 @@ import '../../../core/widgets/saved_data_banner.dart';
 import '../../../core/widgets/charts.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
-import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
-import '../../../core/widgets/weather_background.dart';
 import '../../../core/design/section_heading.dart';
+import '../../../core/design/view_scaffold.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/longrange_data.dart';
 
@@ -29,39 +28,31 @@ class LongrangeScreen extends ConsumerWidget {
     final fc = ref.watch(forecastProvider).asData?.value;
     final async = ref.watch(longrangeProvider);
 
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      appBar: SkyAppBar(l.t('page.longrangeTitle')),
-      body: WeatherBackground(
-        kind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
-        isDay: fc?.current.isDay ?? true,
-        child: async.when(
-          loading: () => const SkeletonList(),
+    return ViewScaffold(
+      icon: Icons.timeline_rounded,
+      title: l.t('page.longrangeTitle'),
+      description: l.t('page.longrangeDesc'),
+      tint: AppColors.violet,
+      backgroundKind: fc != null ? weatherKind(fc.current.weatherCode) : WeatherKind.clear,
+      backgroundIsDay: fc?.current.isDay ?? true,
+      onRefresh: () async {
+        ref.invalidate(longrangeProvider);
+        await ref.read(longrangeProvider.future);
+      },
+      children: async.when(
+          loading: () => const [SkeletonBlocks()],
           error: (e, st) {
             logError('longrange', e, st);
-            return ErrorRetry(onRetry: () => ref.invalidate(longrangeProvider));
+            return [ErrorRetry(onRetry: () => ref.invalidate(longrangeProvider))];
           },
           data: (d) {
             if (d.days.isEmpty) {
-              return ErrorRetry(onRetry: () => ref.invalidate(longrangeProvider));
+              return [ErrorRetry(onRetry: () => ref.invalidate(longrangeProvider))];
             }
             final tr = d.trend16;
             final trend = tr > 0.5 ? (l.t('lr.warming'), AppColors.hot) : tr < -0.5 ? (l.t('lr.cooling'), AppColors.cold) : (l.t('lr.steady'), AppColors.inkSoft);
-            return RefreshIndicator(
-              color: AppColors.primary,
-              backgroundColor: AppColors.surface,
-              onRefresh: () async {
-                ref.invalidate(longrangeProvider);
-                await ref.read(longrangeProvider.future);
-              },
-              child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 6, 16, 120),
-              children: [
+            return <Widget>[
                 const SavedDataBanner(tag: longrangeTag),
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(l.t('page.longrangeDesc'), style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
-                ),
                 _skillCard(l, d, trend),
                 const SizedBox(height: 12),
                 _narrativeCard(l, d),
@@ -80,10 +71,8 @@ class LongrangeScreen extends ConsumerWidget {
                 _precipCard(l, d),
                 const SizedBox(height: 14),
                 _disclaimer(l),
-              ].animate(interval: 50.ms).fadeIn(duration: 260.ms).slideY(begin: 0.05, curve: Curves.easeOutCubic),
-            ));
+              ].animate(interval: 50.ms).fadeIn(duration: 260.ms).slideY(begin: 0.05, curve: Curves.easeOutCubic);
           },
-        ),
       ),
     );
   }
