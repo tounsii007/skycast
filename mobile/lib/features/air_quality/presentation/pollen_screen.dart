@@ -13,6 +13,8 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
+import '../../../core/design/glyph.dart';
+import '../../../core/design/icon_tile.dart';
 import '../../../core/design/section_heading.dart';
 import '../../ai/domain/copilot_engine.dart';
 import '../../weather/domain/entities/weather_entities.dart';
@@ -155,7 +157,7 @@ class PollenScreen extends ConsumerWidget {
         child: GlassCard(
           padding: const EdgeInsets.all(12),
           child: Row(children: [
-            Text(r.icon, style: const TextStyle(fontSize: 20)),
+            GlyphTile(r.icon, size: IconTileSize.md),
             const SizedBox(width: 12),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(r.title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.ink)),

@@ -14,6 +14,8 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
+import '../../../core/design/glyph.dart';
+import '../../../core/design/icon_tile.dart';
 import '../../../core/design/section_heading.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/climate_data.dart';
@@ -251,7 +253,7 @@ class ClimateScreen extends ConsumerWidget {
         child: GlassCard(
           padding: const EdgeInsets.all(12),
           child: Row(children: [
-            Text(icon, style: const TextStyle(fontSize: 20)),
+            GlyphTile(icon, size: IconTileSize.md),
             const SizedBox(width: 12),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(label, style: TextStyle(fontSize: 11, color: AppColors.inkDim)),

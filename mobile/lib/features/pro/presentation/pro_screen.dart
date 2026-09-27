@@ -434,7 +434,7 @@ class ProScreen extends ConsumerWidget {
             _chip(l.t(band.text), band.color, true),
           ]),
           const SizedBox(height: 6),
-          _meta('${l.t('pro.peak')} ${p.peakProb.round()}% · ${fmtSpeed(p.maxGust, u)} ${speedUnit(u)}${p.lightning ? ' · ⚡ ${l.t('pro.lightning')}' : ''}'),
+          _meta('${l.t('pro.peak')} ${p.peakProb.round()}% · ${fmtSpeed(p.maxGust, u)} ${speedUnit(u)}${p.lightning ? ' · ${l.t('pro.lightning')}' : ''}'),
           const SizedBox(height: 10),
           Sparkline(values: p.capeSeries, color: band.color, zeroBaseline: true),
         ],

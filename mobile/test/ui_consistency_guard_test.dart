@@ -43,6 +43,13 @@ List<String> _codeLines(String src) {
   ];
 }
 
+/// Views where an emoji IS the content, not a stand-in for an icon.
+const _emojiIsTheContent = {
+  // The language picker lists flags. A flag emoji is the flag; Material has no
+  // per-country glyph, and the globe stands in for "follow the system".
+  'profile_screen.dart',
+};
+
 /// Capitals that are not shouting: an acronym is spelled that way in the source data.
 /// Named rather than silently skipped — adding to this list should feel like a
 /// decision.
@@ -107,6 +114,39 @@ void main() {
       reason: 'SectionLabel was the capitals widget. Use SectionHeading at page level '
           'or CardHeading inside a card:\n${offenders.join('\n')}',
     );
+  });
+
+  test('no view paints an emoji as text', () {
+    // An emoji in a Text is drawn by the system emoji font: it ignores the theme and
+    // the text colour, it is a different picture on every OS and vendor version, and it
+    // carries no accessible name. The domain may keep emoji as icon KEYS — those are
+    // the fixture the web app is compared against — but a view turns a key into a glyph
+    // with GlyphTile instead of printing it.
+    final emoji = RegExp(
+      r'[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}]',
+      unicode: true,
+    );
+    final offenders = <String>[];
+    for (final f in _painting()) {
+      if (_emojiIsTheContent.contains(f.name)) continue;
+      final lines = _codeLines(f.code);
+      for (var i = 0; i < lines.length; i++) {
+        if (!emoji.hasMatch(lines[i])) continue;
+        final inText = lines[i].contains('Text(') ||
+            (i > 0 && lines[i - 1].trimRight().endsWith('Text('));
+        if (inText) offenders.add('${f.path}:${i + 1}  ${lines[i].trim()}');
+      }
+    }
+    expect(
+      offenders,
+      isEmpty,
+      reason: 'Use GlyphTile(key) from core/design/glyph.dart:\n${offenders.join('\n')}',
+    );
+  });
+
+  test('the glyph tiles are the ones actually in use', () {
+    final all = _painting().map((f) => _codeLines(f.code).join('\n')).join('\n');
+    expect(RegExp(r'\bGlyphTile\(').allMatches(all).length, greaterThanOrEqualTo(8));
   });
 
   test('the shared heading widgets are the ones actually in use', () {

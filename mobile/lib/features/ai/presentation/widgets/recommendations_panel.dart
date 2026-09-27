@@ -10,6 +10,7 @@ import '../../../../core/widgets/arc_gauge.dart';
 import '../../../../core/widgets/card_edge.dart';
 import '../../../../core/widgets/charts.dart';
 import '../../../../core/widgets/glass_card.dart';
+import '../../../../core/design/glyph.dart';
 import '../../../../core/design/section_heading.dart';
 import '../../domain/copilot_engine.dart';
 
@@ -221,7 +222,7 @@ class CopilotRecommendations extends StatelessWidget {
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(r.icon, style: const TextStyle(fontSize: 18)),
+                            GlyphTile(r.icon),
                             const SizedBox(width: 10),
                             Expanded(
                               child: Column(

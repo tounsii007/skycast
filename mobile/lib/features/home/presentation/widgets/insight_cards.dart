@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/glass_card.dart';
+import '../../../../core/design/glyph.dart';
+import '../../../../core/design/icon_tile.dart';
 import '../../../../shell/nav_provider.dart';
 import '../../../ai/domain/copilot_engine.dart';
 import '../../../severe/domain/alerts.dart';
@@ -97,7 +99,7 @@ class AlertsPreview extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            Text(top.icon, style: const TextStyle(fontSize: 20)),
+            GlyphTile(top.icon, size: IconTileSize.md, tint: color),
             const SizedBox(width: 10),
             Expanded(child: Text(context.l10n.t(top.titleKey), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: color))),
             if (alerts.length > 1)

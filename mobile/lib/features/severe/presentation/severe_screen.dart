@@ -9,6 +9,8 @@ import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/weather_background.dart';
+import '../../../core/design/glyph.dart';
+import '../../../core/design/icon_tile.dart';
 import '../../../core/design/section_heading.dart';
 import '../../home/presentation/widgets/nowcast_card.dart';
 import '../../weather/domain/entities/weather_entities.dart';
@@ -241,7 +243,7 @@ class SevereScreen extends ConsumerWidget {
         borderColor: color.withValues(alpha: 0.5),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Text(a.icon, style: const TextStyle(fontSize: 22)),
+            GlyphTile(a.icon, size: IconTileSize.md, tint: color),
             const SizedBox(width: 10),
             Expanded(child: Text(l.t(a.titleKey), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: color))),
             Container(
@@ -272,7 +274,7 @@ class SevereScreen extends ConsumerWidget {
         borderColor: color.withValues(alpha: 0.6),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Text(w.icon, style: const TextStyle(fontSize: 22)),
+            GlyphTile(w.icon, size: IconTileSize.md, tint: color),
             const SizedBox(width: 10),
             Expanded(child: Text(w.title, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: color))),
             Container(
