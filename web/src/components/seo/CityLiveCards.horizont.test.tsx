@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { LIVE_CARDS_STUNDEN, kuerzeFuerLiveKarten } from "./CityLiveCards";
+import { LIVE_CARDS_STUNDEN, kuerzeFuerLiveKarten } from "@/lib/weather/live-cards-window";
 import type { Forecast, HourPoint } from "@/lib/types";
 
 /**
