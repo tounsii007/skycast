@@ -70,6 +70,7 @@ vi.mock("@/lib/db/seo", () => ({
 
 import {
   sitemapHreflang, categoryChunkCount, nonCityCategories, nonCityPaths, nonCityChunkCount, __resetCategoryMemo,
+  LOCALIZED_LOC_LANGS,
   CHUNK, STATIC,
 } from "./sitemap-source";
 import { pathHreflang } from "./i18n-seo";
@@ -377,6 +378,73 @@ describe("categoryChunkCount — chunk boundary maths", () => {
 
   it("nonCityChunkCount equals ceil(total / CHUNK)", async () => {
     expect(await nonCityChunkCount()).toBe(Math.max(1, Math.ceil((await nonCityPaths()).length / CHUNK)));
+  });
+});
+
+// ── Die localized-<lang>-<basis>-Familie (27.09.2026) ────────────────────────────────────────
+//
+// Bing zaehlt einen <xhtml:link>-Alternate nicht als eingereicht: 22 der 50 einsehbaren
+// „Important pages missing in sitemaps" waren genau das. Diese Familie fuehrt die Zwillinge der
+// vier Sprachen mit belegter Bing-Nachfrage als eigene <loc>.
+//
+// Was hier NICHT geprueft wird, weil es nicht geprueft werden kann: ob die Auswahl der vier
+// Sprachen richtig ist. Das ist eine Produktentscheidung mit einem Preis (~31.500 URLs je
+// Sprache), und sie steht bei LOCALIZED_LOC_LANGS begruendet.
+describe("localized-<lang> Kategorien — eigene <loc> fuer die Zwillinge", () => {
+  it("fuehrt nur die vier vorgesehenen Sprachen", async () => {
+    const keys = (await nonCityCategories()).map((c) => c.key).filter((k) => k.startsWith("localized-"));
+    expect(keys.length, "keine einzige localized-Kategorie gebaut").toBeGreaterThan(0);
+    for (const k of keys) {
+      const lang = /^localized-([a-z]{2})-/.exec(k)?.[1];
+      expect(LOCALIZED_LOC_LANGS as readonly string[], `${k} fuehrt eine nicht vorgesehene Sprache`).toContain(lang);
+    }
+  });
+
+  it("praefixt jeden Eintrag mit SEINER Sprache — und mit keiner anderen", async () => {
+    for (const c of await nonCityCategories()) {
+      const lang = /^localized-([a-z]{2})-/.exec(c.key)?.[1];
+      if (!lang) continue;
+      for (const p of c.build()) {
+        expect(p.startsWith(`/${lang}/`), `${c.key} enthaelt ${p}`).toBe(true);
+        // Kein doppeltes Praefix (/ja/ja/…) — der Fehler, den eine zweite Anwendung erzeugen wuerde.
+        expect(p.startsWith(`/${lang}/${lang}/`), `${c.key} hat ${p} doppelt praefixt`).toBe(false);
+      }
+    }
+  });
+
+  it("nennt einen Zwilling nur, wenn die SEITE die Sprache fuehrt", async () => {
+    // Die Zugehoerigkeit wird an sitemapHreflang entschieden, nicht an einer zweiten Sprachliste.
+    // Also muss jeder gefuehrte Zwilling im Cluster seines englischen Originals stehen — sonst
+    // bewerben wir eine Seite, die es in dieser Sprache nicht gibt.
+    for (const c of await nonCityCategories()) {
+      const lang = /^localized-([a-z]{2})-/.exec(c.key)?.[1];
+      if (!lang) continue;
+      for (const p of c.build().slice(0, 25)) {
+        const en = p.slice(lang.length + 1);
+        const cluster = await sitemapHreflang(en, URL);
+        expect(cluster?.[lang], `${c.key}: ${en} fuehrt ${lang} gar nicht`).toBe(`${URL}${p}`);
+      }
+    }
+  });
+
+  it("gibt dem Zwilling denselben Cluster wie seinem Original", async () => {
+    // Die Vorgabe verlangt fuer reziproke Cluster, dass JEDE Sprachversion denselben
+    // vollstaendigen Satz fuehrt, sich selbst eingeschlossen.
+    const en = "/weather/germany/city1";
+    const enCluster = await sitemapHreflang(en, URL);
+    if (!enCluster?.["ja"]) return; // im Mock nicht lokalisiert — dann ist hier nichts zu zeigen
+    expect(await sitemapHreflang(`/ja${en}`, URL)).toEqual(enCluster);
+  });
+
+  it("laesst den Floor am ENGLISCHEN Pfad entscheiden", async () => {
+    // city15+ liegt zwischen den beiden Floors: die englische Seite indexiert, die Zwillinge sind
+    // noindex. Der Cluster faellt deshalb auf en + x-default zusammen — und zwar fuer den
+    // Zwilling genauso wie fuer das Original, sonst widersprechen sich die beiden.
+    const en = "/climate/city15";
+    const enCluster = await sitemapHreflang(en, URL);
+    if (!enCluster) return;
+    expect(Object.keys(enCluster).sort()).toEqual(["en", "x-default"]);
+    expect(await sitemapHreflang(`/ja${en}`, URL)).toEqual(enCluster);
   });
 });
 

@@ -24,7 +24,9 @@ import { sitemapComparePairs, sitemapCuratedComparePairs } from "@/lib/seo/compa
 import { liveEventSlugs } from "@/lib/seo/events";
 import { eventContinentParams, eventCountryParams } from "@/lib/seo/event-region";
 import { FORECAST_VARIANTS, VARIANT_MIN_POP } from "@/lib/seo/forecast-variant";
-import { pathHreflang, localizedHreflang } from "@/lib/seo/i18n-seo";
+import { pathHreflang, localizedHreflang, SEO_LANGS } from "@/lib/seo/i18n-seo";
+import { SITE_URL } from "@/lib/site";
+import { sitemapReady } from "@/lib/seo/sitemap-gate";
 import { isViewTranslated } from "@/lib/seo/view-seo";
 import { hasClimateLocale } from "@/lib/seo/climate-change-i18n";
 import { hasClimateCityLocale } from "@/lib/seo/climate-city-i18n";
@@ -173,6 +175,64 @@ export interface SitemapCategory {
   build: () => string[];
 }
 
+/**
+ * ── Lokalisierte Zwillinge als EIGENE <loc> — die Ausnahme von der Regel darunter ─────────────
+ *
+ * Die Regel dieser Datei steht bei `cachedLocalizable`: ein lokalisierter Zwilling ist ein
+ * <xhtml:link>-Alternate auf EINEM Eintrag, keine zweite URL. Das ist der Grund, warum die
+ * Sitemap 53.547 statt 1,8 Millionen Eintraege hat, und die Regel bleibt richtig.
+ *
+ * WAS SIE NICHT LEISTET: Bing zaehlt einen Alternate nicht als eingereicht. Im Bericht vom
+ * 27.09.2026 waren von den 50 einsehbaren „Important pages missing in sitemaps" 22 genau das —
+ * Seiten, die als <xhtml:link> in der Datei stehen und die Bing trotzdem vermisst. Sie sind
+ * nicht erfunden: alle live geprueft, 200, self-canonical, `index`.
+ *
+ * Das ist keine Kleinigkeit, weil Bing hier die 27-fache Traffic-Quelle ist (2.300 Klicks gegen
+ * Googles 84) und seine Nachfrage genau an diesen Zwillingen haengt: 長期天気予報 (1.300
+ * Impressionen, CTR 3,7 %), 武汉天气 (1.200), 首尔天气 (757), 서울날씨 (590), dự báo thời tiết
+ * (1.800). Und nebenbei ist die reziproke Form das, was die hreflang-Vorgabe eigentlich verlangt:
+ * jede Sprachversion als eigene <url> mit vollstaendigem Cluster.
+ *
+ * ── Warum VIER Sprachen und nicht alle 34 ────────────────────────────────────────────────────
+ *
+ * Alle 34 waeren 1,8 Mio. URLs. Googlebot holt seit dem 01.09. rund 1.300 Seiten am Tag — das
+ * waere ein Durchlauf in vier Jahren, und die Ausduennung vom 19.09. (266.540 → 53.705, siehe
+ * search-surface.ts) waere damit nicht nur rueckgaengig gemacht, sondern ins Gegenteil verkehrt.
+ *
+ * ja, zh, ko, vi sind die vier Sprachen mit BELEGTER Nachfrage bei Bing, und sie decken 20 der
+ * 22 gemeldeten Faelle ab. Die restlichen zwei (es, uk) bleiben Alternate — das ist die bewusst
+ * in Kauf genommene Luecke, und sie ist der Preis dafuer, dass die Sitemap nicht explodiert.
+ * Wer eine Sprache ergaenzt, ergaenzt ~31.500 URLs; das gehoert gemessen, nicht geraten.
+ */
+export const LOCALIZED_LOC_LANGS = ["ja", "zh", "ko", "vi"] as const;
+
+/**
+ * Die Basis-Kategorien, deren Zwillinge eine eigene <loc> bekommen — nach den Kategorien der
+ * gemeldeten Faelle gewaehlt: weather (9 von 22), country (6), climate (3), mountains (2),
+ * event-weather (1), best-time-to-visit (1, steckt in `travel`).
+ *
+ * Die uebrigen Kategorien bleiben draussen. Nicht aus Prinzip, sondern weil jede weitere den
+ * Bestand um ihre Groesse mal vier vergroessert und keine von ihnen in Bings Meldung vorkommt.
+ */
+export const LOCALIZED_LOC_BASE: ReadonlySet<string> = new Set([
+  "countries",
+  "climate",
+  "mountains",
+  "events",
+  "travel",
+  "variants",
+]);
+
+/**
+ * Wie weit die Stadtseiten mitgehen.
+ *
+ * `cities` ist DB-gestroemt und steht nicht in buildCategories, kommt hier also ueber
+ * topCityPaths herein. 4.000 statt der 10.000 aus TOP_CITY_LOCALIZED: das ist der oberste
+ * Staedte-Chunk (cities-0), also die Staedte, um die bei Bing ueberhaupt gesucht wird, und es
+ * haelt den Zuwachs bei 16.000 statt 40.000 URLs.
+ */
+export const LOCALIZED_LOC_TOP_CITIES = 4_000;
+
 const ACTIVITIES = ["hiking", "running", "cycling", "camping", "grilling"];
 const MAP_LAYERS = ["rain", "wind", "clouds", "temperature", "lightning"];
 // The live national news topics (keep in sync with NEWS_TOPICS in components/seo/WeatherNewsView.tsx)
@@ -214,6 +274,10 @@ export function __resetCategoryMemo(): void {
   cachedCategories = null;
   cachedCategoriesAt = 0;
   cachedCategoriesTtl = CATEGORY_MEMO_MS;
+  // Die abgeleiteten localized-* Kategorien haengen an dieser Uhr — sonst ueberlebt ein Test
+  // seine eigene Voraussetzung.
+  cachedLocalized = null;
+  cachedLocalizedFor = -1;
 }
 // The subset of EN paths that have /<lang>/ variants — these entries carry hreflang
 // <xhtml:link> alternates instead of being emitted as N separate localized URLs.
@@ -413,7 +477,20 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // editorial vertical listed them — /pollen/romania/sector-3, /climate/sector-6,
   // /climate-risk/…, /flood-risk/…, /best-time-to-visit/… — and every one of those pages answers
   // noindex (verified live 06.09.2026, both sectors, all five verticals).
-  const editorialCities = (await topWorldCities(2000)).filter((c) =>
+  // 2.000 → 4.000 (27.09.2026). Bing meldete /climate/townsville und /climate/lae als „missing in
+  // sitemaps"; beide antworten live 200, self-canonical, `index` — sie fielen nur aus der Liste,
+  // weil diese Zahl bei 2.000 stand. Townsville (~180k) liegt knapp innerhalb von 4.000, Lae
+  // (~76k, Rang ~8.000) bleibt draussen: die Grenze wandert, sie verschwindet nicht.
+  //
+  // WARUM NICHT GLEICH 10.000, WAS BEIDE ERFASST HAETTE: die Zahl multipliziert sich. Sie speist
+  // climate, climate-risk und best-time zugleich, und seit den localized-<lang>-Kategorien noch
+  // einmal mal vier. 2.000 mehr sind so ~6.000 neue URLs plus ~16.000 lokalisierte; 8.000 mehr
+  // waeren ~24.000 plus ~64.000 — fuer zwei gemeldete Seiten. Die Verdopplung ist das, was sich
+  // mit „die 4.000 groessten Staedte der Welt" noch begruenden laesst; alles darueber waere eine
+  // Zahl, die nur noch einen Bericht bedient.
+  //
+  // Der lange Schwanz bleibt ISR-erreichbar und indexierbar — er wird nur nicht beworben.
+  const editorialCities = (await topWorldCities(4000)).filter((c) =>
     Number.isFinite(c.pop) && c.pop >= SECONDARY_CITY_MIN_POP && citySecondaryIndexable(c)
   );
   // Same localized floor, expressed in the slug shape the editorial verticals use. Derive the slug
@@ -675,14 +752,71 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     .filter((c) => c.build().length > 0);
 }
 
+// Die lokalisierten Kategorien, memoisiert an DERSELBEN Uhr wie die Basis (cachedCategoriesAt):
+// sie sind aus ihr abgeleitet, also waere ein eigener Ablauf eine zweite Wahrheit ueber denselben
+// Bestand. Neu berechnet wird, sobald die Basis neu berechnet wurde.
+let cachedLocalized: Promise<SitemapCategory[]> | null = null;
+let cachedLocalizedFor = -1;
+
+/**
+ * Die `localized-<lang>-<basis>`-Kategorien: fuer jeden Eintrag der Basis-Kategorie, dessen
+ * hreflang-Cluster die Sprache fuehrt, die `/<lang>`-Zwillings-URL als eigene <loc>.
+ *
+ * WARUM HIER UND NICHT IN computeCategories: die Zugehoerigkeit wird an `sitemapHreflang`
+ * entschieden — der einen Stelle, die schon weiss, welche Sprache eine Seite wirklich fuehrt.
+ * Diese Funktion ruft ueber localizedTwinsIndexable ihrerseits buildCategories auf; waere der
+ * Aufruf INNERHALB von computeCategories, wartete der Lauf auf sein eigenes Ergebnis. Nach dem
+ * Bau der Basis ist das Memo aufgeloest und der Aufruf harmlos.
+ *
+ * Damit gibt es keine zweite Gatterlogik: was die Seite nicht fuehrt, taucht hier nicht auf —
+ * automatisch und ohne dass eine Sprachliste hier gepflegt werden muesste.
+ */
+async function localizedCategories(base: readonly SitemapCategory[]): Promise<SitemapCategory[]> {
+  // Die Staedte kommen nicht aus `base` (DB-gestroemt), sondern direkt.
+  const cityPaths = await topCityPaths(LOCALIZED_LOC_TOP_CITIES);
+  const sources: Array<[string, number, string[]]> = [
+    ["cities", 0.9, cityPaths.slice(0, LOCALIZED_LOC_TOP_CITIES)],
+    ...base.filter((c) => LOCALIZED_LOC_BASE.has(c.key)).map((c) => [c.key, c.priority, c.build()] as [string, number, string[]]),
+  ];
+
+  const out: SitemapCategory[] = [];
+  for (const [key, priority, rawPaths] of sources) {
+    // DAS AUSGANGSGATTER ZUERST, und zwar am englischen Pfad. Die Route laesst `sitemapReady`
+    // sonst erst ueber die fertige Liste laufen — dort steht dann aber schon /ja/weather/turkey/…,
+    // und weder canonicalCountryPath noch wouldRedirect erkennen einen Pfad mit Sprachpraefix.
+    // Ein umbenannter Ortsslug oder ein Laender-Alias wuerde also als lokalisierte URL beworben
+    // und vom Proxy 301 beantwortet — genau die Sorte Eintrag, gegen die es das Gatter gibt.
+    const paths = sitemapReady(rawPaths.map((p) => ({ path: p, priority }))).map((e) => e.path);
+    // Den Cluster EINMAL je Pfad holen und fuer alle vier Sprachen auswerten.
+    const clusters = await Promise.all(paths.map((p) => sitemapHreflang(p, SITE_URL)));
+    for (const lang of LOCALIZED_LOC_LANGS) {
+      const list: string[] = [];
+      for (let i = 0; i < paths.length; i++) {
+        // `cluster[lang]` ist der Beweis, dass die SEITE diese Sprache fuehrt. Fehlt sie (unter
+        // dem lokalisierten Floor, oder die Uebersetzung ist noch nicht da), gibt es den
+        // Zwilling nicht — und eine Sitemap, die ihn trotzdem naennte, waere genau der Fehler,
+        // den sitemap-gate.ts beschreibt, nur in der anderen Richtung.
+        if (clusters[i]?.[lang]) list.push(`/${lang}${paths[i]}`);
+      }
+      if (list.length) out.push({ key: `localized-${lang}-${key}`, priority, build: () => list });
+    }
+  }
+  return out;
+}
+
 /** All NON-CITY named categories (everything except the DB-streamed /weather city bulk). */
-export function nonCityCategories(): Promise<SitemapCategory[]> {
-  return buildCategories();
+export async function nonCityCategories(): Promise<SitemapCategory[]> {
+  const base = await buildCategories();
+  if (!cachedLocalized || cachedLocalizedFor !== cachedCategoriesAt) {
+    cachedLocalizedFor = cachedCategoriesAt;
+    cachedLocalized = localizedCategories(base);
+  }
+  return [...base, ...(await cachedLocalized)];
 }
 
 /** Chunk count for one named category (0 if the key is unknown). */
 export async function categoryChunkCount(key: string): Promise<number> {
-  const c = (await buildCategories()).find((cat) => cat.key === key);
+  const c = (await nonCityCategories()).find((cat) => cat.key === key);
   return c ? Math.max(1, Math.ceil(c.build().length / CHUNK)) : 0;
 }
 
@@ -862,7 +996,14 @@ async function localizedTwinsIndexable(path: string): Promise<boolean> {
 
 export async function sitemapHreflang(path: string, siteUrl: string): Promise<Record<string, string> | null> {
   const cluster = await hreflangCluster(path, siteUrl);
-  if (!cluster || (await localizedTwinsIndexable(path))) return cluster;
+  // Der Floor wird am ENGLISCHEN Pfad entschieden, auch wenn hier ein /<lang>-Zwilling ankommt:
+  // die Praefixe in LOCALIZED_FLOOR_* beschreiben /climate/…, nicht /ja/climate/…, und ohne das
+  // Abstreifen truege der Zwilling einen vollen Cluster, waehrend sein Original auf en +
+  // x-default zusammenfaellt. Zwei Antworten ueber dieselbe Seitengruppe — genau die Art
+  // Widerspruch, die diese Datei sonst ueberall vermeidet.
+  const m = /^\/([a-z]{2})(\/.*)$/.exec(path);
+  const forFloor = m && (SEO_LANGS as readonly string[]).includes(m[1]) ? m[2] : path;
+  if (!cluster || (await localizedTwinsIndexable(forFloor))) return cluster;
   // Below the localized floor the cluster collapses to the English self-reference — the same
   // shape cityHreflang leaves on the page, so sitemap and <head> stay byte-for-byte in agreement.
   const gated: Record<string, string> = {};
@@ -871,6 +1012,18 @@ export async function sitemapHreflang(path: string, siteUrl: string): Promise<Re
 }
 
 async function hreflangCluster(path: string, siteUrl: string): Promise<Record<string, string> | null> {
+  // Ein bereits lokalisierter Pfad (/ja/weather/…): sein Cluster IST der seines englischen
+  // Originals — dieselbe Seitengruppe, nur ein anderes Mitglied. Seit die localized-*-Kategorien
+  // solche Pfade als eigene <loc> fuehren (siehe LOCALIZED_LOC_LANGS), kommen sie hier an; ohne
+  // diese Zeile fiele jeder von ihnen bis zum `localizable`-Fallback durch und stuende ohne
+  // Alternates in der Datei — also genau der Fehler, den die Aufnahme beheben soll.
+  //
+  // Die Vorgabe verlangt fuer reziproke Cluster ausdruecklich, dass JEDE Sprachversion denselben
+  // vollstaendigen Satz fuehrt, sich selbst eingeschlossen. Genau das liefert die Delegation.
+  {
+    const m = /^\/([a-z]{2})(\/.*)$/.exec(path);
+    if (m && (SEO_LANGS as readonly string[]).includes(m[1])) return hreflangCluster(m[2], siteUrl);
+  }
   // Homepage: pass the EMPTY EN path (not "/"), so the alternates are `${siteUrl}` and
   // `${siteUrl}/<lang>` — matching the `/` route's on-page cluster exactly. pathHreflang("/")
   // would append a trailing slash (`${siteUrl}/de/`) and desync from the page.

@@ -204,6 +204,18 @@ const startOfUtcDay = (d: Date) => new Date(Date.UTC(d.getUTCFullYear(), d.getUT
  *    show up as crawl decay weeks later. Never infer the band, only honour a given one.
  */
 export function categorySitemapMeta(category: string, buildDate: Date, chunk?: number): CategorySitemapMeta {
+  // `localized-<lang>-<basis>` erbt die Antwort seiner Basis: es ist dieselbe Seite in einer
+  // anderen Sprache, also aendert sie sich genau dann, wenn das Original sich aendert. Ohne das
+  // Abstreifen fiele die ganze Familie in den weekly-Standard unten — also auch die Staedte und
+  // die Zeitfenster-Varianten, deren taegliche Frische der Grund ihrer Aufnahme ist.
+  //
+  // Die Chunk-Nummer wird dabei NICHT durchgereicht: sie bezieht sich auf die Chunk-Teilung der
+  // localized-Familie, nicht auf das Populationsband von `cities` (CITY_DAILY_CHUNKS). Sie
+  // mitzugeben hiesse, eine Zahl in einer Bedeutung zu lesen, die sie hier nicht hat — die
+  // localized-cities-Liste ist ohnehin auf die obersten 4.000 begrenzt und damit ganz im
+  // taeglichen Band.
+  const loc = /^localized-[a-z]{2}-(.+)$/.exec(category);
+  if (loc) return categorySitemapMeta(loc[1], buildDate);
   if (category === "cities" && chunk !== undefined && chunk >= CITY_DAILY_CHUNKS) {
     return { lastmod: `${CONTENT_EPOCH}T00:00:00.000Z`, changefreq: "weekly" };
   }

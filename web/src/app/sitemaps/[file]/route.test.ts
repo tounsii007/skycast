@@ -162,19 +162,37 @@ describe("sitemap chunk route", () => {
     }
   });
 
-  it("leaves a non-localizable variant URL without alternates", async () => {
-    // The variants chunk is MIXED: the time-window forecast variants (/weather/<city>/tomorrow,
-    // /weekend, /14-days, /hourly) are EN-only — no hreflang rule matches them and the suffixed
-    // path is not in the localizable set — while /outdoor-weather is localized (own [lang] twin +
-    // a hasOutdoorLocale-gated cluster). So assert per-URL, not on the whole chunk: the EN-only
-    // variant carries no alternates, the localized one does.
-    // (NOTE: /faq/<city> is NO LONGER a valid EN-only example — it is now localized behind
-    // hasFaqCityLocale, so it correctly carries a cluster; the forecast variant is used instead.)
+  it("gibt der Zeitfenster-Variante denselben Cluster, den ihre Seite emittiert", async () => {
+    // DIESE ZUSICHERUNG STAND BIS ZUM 27.09.2026 ANDERSHERUM, mit dieser Begruendung: „the
+    // time-window forecast variants are EN-only — no hreflang rule matches them and the suffixed
+    // path is not in the localizable set".
+    //
+    // Der erste Halbsatz war eine Behauptung ueber die Seite, der zweite eine Beobachtung ueber
+    // den Code. Nur der zweite stimmte — und er beschrieb einen Fehler, kein Verhalten: dass
+    // keine Regel traf, WAR der Bug. Der Test hat ihn festgeschrieben und damit die Live-Messung
+    // ueberdauert, die ihn widerlegt: /weather/france/paris/14-days und sein /ja-Zwilling liefern
+    // beide 35 <link rel=alternate>, denn app/(en)/weather/[...slug]/page.tsx setzt fuer jede
+    // indexierbare Variante `languages: pathHreflang(basePath/variant, SITE_URL)` — den vollen
+    // Cluster, ohne cityHreflang-Kollaps.
+    //
+    // Die Folge des Fehlers stand in Bings Bericht: variants-0 und variants-1 trugen zusammen
+    // 4.696 URLs und 0 Alternates, also ~160.000 lokalisierte URLs, die in keiner Sitemap
+    // vorkamen — darunter die Seitenart hinter Bings bestem Keyword (長期天気予報).
+    //
+    // Lehre fuers Lesen dieses Tests: eine Zusicherung, die ihre Begruendung aus dem Code zieht
+    // statt aus dem gewuenschten Verhalten, bestaetigt nur sich selbst.
     const { xml } = await body("variants-0.xml");
     const urlBlock = (loc: string) => xml.split("<url>").find((b) => b.includes(`<loc>${loc}</loc>`)) ?? "";
-    const enOnly = urlBlock("https://weathervio.com/weather/germany/city0/tomorrow");
-    expect(enOnly, "an EN-only forecast variant must be present in the chunk").not.toBe("");
-    expect(enOnly, "an EN-only variant must carry no hreflang alternates").not.toContain("<xhtml:link");
+    const variant = urlBlock("https://weathervio.com/weather/germany/city0/tomorrow");
+    expect(variant, "die Variante muss im Chunk stehen").not.toBe("");
+    expect(variant, "die Variante muss ihren Cluster tragen").toContain(
+      '<xhtml:link rel="alternate" hreflang="x-default" href="https://weathervio.com/weather/germany/city0/tomorrow"/>',
+    );
+    // Jeder Alternate zeigt auf die VARIANTE, nicht auf die nackte Stadtseite darunter.
+    expect(variant).toContain(
+      '<xhtml:link rel="alternate" hreflang="ja" href="https://weathervio.com/ja/weather/germany/city0/tomorrow"/>',
+    );
+    expect(variant).not.toContain('href="https://weathervio.com/ja/weather/germany/city0"/>');
     // /outdoor-weather stand hier als das lokalisierte Gegenbeispiel. Die Familie ist seit dem
     // 19.09.2026 im Ruhestand und steht in KEINER Sitemap mehr — die Gegenprobe braucht also
     // eine Seite, die noch beworben wird.
