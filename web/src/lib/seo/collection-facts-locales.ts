@@ -1081,7 +1081,7 @@ export const COLLECTION_FACT_TEMPLATES: Record<string, Record<string, string>> =
   el: {
     spanNS: "Τα δύο άκρα αυτής της σελίδας: {north} στον βορρά, {south} στον νότο — περίπου {km} χλμ.",
     "spanNS.2": "{north} και {south} — τα δύο άκρα αυτής της σελίδας, με περίπου {km} χλμ. ανάμεσά τους.",
-    "spanNS.3": "Η λίστα απλώνεται σε περίπου {km} χλμ., από {north} στον βορρά ως {south} στον νότο.",
+    "spanNS.3": "Η λίστα απλώνεται σε περίπου {km} χλμ. — {north} στον βορρά, {south} στον νότο.",
     highest: "Το ψηλότερο σημείο της σελίδας: {name} — {m} μ.",
     "highest.2": "{name} — το μεγαλύτερο υψόμετρο εδώ, {m} μ.",
     spread: "Σήμερα η εικόνα διχάζεται: {warm} — {warmT}, {cool} — {coolT}· διαφορά {delta}.",
