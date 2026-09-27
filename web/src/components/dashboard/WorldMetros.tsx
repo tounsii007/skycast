@@ -21,7 +21,7 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { fmtTemp } from "@/lib/units";
 import { destinationId } from "@/lib/travel";
 import { cityWeatherPath } from "@/lib/slug";
-import { CITIES, type Destination } from "@/lib/travel-data";
+import { LINKABLE_CITIES, type Destination } from "@/lib/travel-data";
 import { SUGGEST_CC } from "@/lib/seo/suggest-scope";
 import { useShownCities, withinKm } from "@/lib/shown-cities";
 import type { GeoPlace } from "@/lib/types";
@@ -58,7 +58,13 @@ const MAX = 10;
  * auseinander; sie steht jetzt EINMAL in lib/seo/suggest-scope.ts. Wer die Auswahl verschieben
  * will, aendert sie dort — und verschiebt damit alle Vorschlagsbloecke zugleich.
  */
-const WEST_CITIES = CITIES.filter((c) => SUGGEST_CC.has(c.countryCode));
+// LINKABLE_CITIES, nicht CITIES: die Vollliste traegt zwei ALIASZEILEN ("Lisbon (Sintra)",
+// "Bali (Denpasar)"), die denselben Ort ein zweites Mal unter einem anderen Namen fuehren.
+// Ihr Slug zeigt auf eine noindex-Seite, und auf einer deutschen Uebersicht stand die Zeile
+// dazu unuebersetzt da: am 27.09.2026 lagen "Lisbon (Sintra)" und "Lissabon" nebeneinander
+// im selben Band. Die alias-freie Liste gibt es seit dem 16.09.2026 aus genau diesem Grund
+// (siehe travel-data) — dieser Streifen hatte sie nur nie bekommen.
+const WEST_CITIES = LINKABLE_CITIES.filter((c) => SUGGEST_CC.has(c.countryCode));
 const coordKey = (lat: number, lon: number) => `${lat.toFixed(3)},${lon.toFixed(3)}`;
 
 function geoFrom(dest: Destination, timezone: string): GeoPlace {
