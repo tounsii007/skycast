@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.58.0
+- **The map's basemaps come from Esri instead of CARTO.** CARTO has required an API key
+  since 2026 and answers a keyless request with a tile stamped "API KEY REQUIRED" — at
+  status 200, so nothing counted an error and nothing reached a log; only the user saw the
+  stamp tiled across the map. Measured 27.09.2026: `dark_nolabels` over the Atlantic (z3)
+  and over Berlin (z6) came back byte-identical, 2.513 B each. The dark and light styles
+  were affected whole, as were the labels over satellite, ocean and the NASA pass, and the
+  thumbnails in the style picker drew the same addresses. The web app had already switched
+  (web v1.35.27); the app was left behind.
+- **Esri (ArcGIS Online) carries all of it now** — the same key-less source the satellite,
+  streets, terrain, ocean and NatGeo styles already used: `Canvas/World_(Dark|Light)_Gray_Base`
+  with its `_Reference` labels, and `Reference/World_Boundaries_and_Places` over imagery.
+- **`retinaMode` and `subdomains` are gone from the map.** No provider left has an `{s}` or
+  `{r}` placeholder, and `retinaMode: true` on a template without `{r}` is *simulated* retina
+  in flutter_map: it takes a zoom level off the layer and upscales the coarser tile. The
+  labels layer had it hard-wired, which was right for CARTO and would have been quietly wrong
+  for Esri.
+- The addresses now live in `features/cities/domain/basemaps.dart`, the one place a basemap
+  address is built, next to the measurement behind the z16 cap on the canvas styles.
+- The tile probe in `backend_health` asked the streamer for a CARTO tile — a dependency the
+  app no longer has, and one the 200 would never have let it report. It uses the Esri z0
+  world tile.
+- `basemap_no_carto_test.dart` holds all of it: no file under `lib/` builds a cartocdn
+  address, every template points at one of the two key-less hosts, Esri templates keep the
+  `{z}/{y}/{x}` order (a swapped one answers 200 with the wrong square of the world), and the
+  map wires neither retina nor subdomains.
+
 ## 1.54.0
 - **Rain radar from the national weather services instead of RainViewer.** RainViewer's API
   is now for personal/educational use only, and Weathervio is ad-funded. The precip overlay
