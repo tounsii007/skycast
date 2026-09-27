@@ -97,6 +97,7 @@ export function HourlyStrip() {
       // also auch nicht als Beispiel stehen.)
       pop: pp >= 20 ? fmtPercent(pp, tag) : undefined,
       active: idx === sel,
+      now: istJetzt,
       ariaLabel: `${label}, ${fmtTemp(grad, units, true, tag)}, ${localizedCondition(h.weatherCode, code)}`,
       onSelect: () => setSel(idx),
     };

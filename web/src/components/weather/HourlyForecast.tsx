@@ -32,6 +32,15 @@ export interface HourCell {
   pop?: string;
   /** Ist diese Stunde die ausgewaehlte? Nur die Uebersicht kennt eine Auswahl. */
   active?: boolean;
+  /**
+   * Ist das die LAUFENDE Stunde?
+   *
+   * Nicht dasselbe wie `active`: `active` ist eine Auswahl des Lesers (nur die Uebersicht
+   * hat eine), `now` ist eine Tatsache der Uhr. Auf der Ortsseite gab es fuer sie bisher
+   * gar keine Darstellung — die erste Zelle trug das Wort "Jetzt" und sah aus wie "18 Uhr"
+   * daneben. Der Anker der ganzen Leiste war damit nur als Text markiert.
+   */
+  now?: boolean;
   /** Vollstaendige Beschreibung fuer den Screenreader ("23 Uhr, 15 Grad, bewölkt"). */
   ariaLabel: string;
   /** Klick — nur die Uebersicht reicht einen herein. Ohne ihn wird die Zelle ein `div`. */
@@ -113,7 +122,15 @@ export function HourlyForecast({ label, hours, moreHref, moreLabel, headerExtra,
         {hours.map((h) => {
           const inhalt = (
             <>
-              <span className="text-xs font-medium text-ink-soft">{h.label}</span>
+              <span className="flex items-center gap-1 text-xs font-medium text-ink-soft">
+                {/* Der Live-Punkt pulst, WEIL die Zahl daneben live ist — er ist keine
+                    Verzierung, sondern die Begruendung fuer das Wort "Jetzt". Dasselbe
+                    Primitiv wie der Live-Zeitpunkt der Wetterkarte (`sc-live-dot`), und
+                    derselbe Ruhezustand: der globale prefers-reduced-motion-Block haelt die
+                    Bewegung an, der Punkt bleibt sichtbar. */}
+                {h.now && <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-brand sc-live-dot" />}
+                {h.label}
+              </span>
               {h.icon}
               <span className="tnum text-sm font-semibold text-ink">{h.temp}</span>
               {/* Die Regenzeile steht nur, wenn es etwas zu sagen gibt. Eine Spalte, die in
@@ -139,9 +156,14 @@ export function HourlyForecast({ label, hours, moreHref, moreLabel, headerExtra,
           // Die Beschriftung traegt das — "10 Uhr" braucht bei 12 px Schrift rund 42.
           const klasse =
             "flex min-w-[58px] shrink-0 snap-start flex-col items-center gap-1.5 rounded-2xl px-2 py-2.5 transition max-[359px]:px-1.5 min-[360px]:min-w-[64px]";
+          // Auswahl schlaegt Jetzt: waehlt der Leser auf der Uebersicht eine andere Stunde,
+          // soll SEINE Wahl die betonte sein. Die laufende Stunde behaelt dann den Punkt, aber
+          // nicht die Flaeche — sonst leuchten zwei Zellen um die Wette.
           const aktiv = h.active
             ? " bg-brand/15 ring-1 ring-brand/40"
-            : " ring-1 ring-transparent";
+            : h.now
+              ? " bg-veil ring-1 ring-transparent"
+              : " ring-1 ring-transparent";
 
           return h.onSelect ? (
             <button

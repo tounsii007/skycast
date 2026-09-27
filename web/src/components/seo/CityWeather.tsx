@@ -458,6 +458,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       // und sie kostet auf einer 64 px schmalen Kachel eine ganze Zeile.
       pop: pop >= 20 ? fmtPercent(pop, bcp) : undefined,
       ariaLabel: `${hLabel}, ${fmtNum(round(grad), bcp)} °C, ${condOf(h.weatherCode)}`,
+      now: istJetzt,
     };
   });
 
