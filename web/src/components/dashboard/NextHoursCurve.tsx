@@ -202,7 +202,11 @@ export function NextHoursCurve({
   return (
     <div
       ref={wrapRef}
-      className="relative mt-3 h-[132px] touch-pan-y sm:h-[150px] lg:h-[168px]"
+      // `cursor-crosshair` wie bei der Stundenkurve der Ortsseite: die Flaeche liest beim
+      // Darueberfahren eine einzelne Stunde, und ohne Zeigerwechsel sieht man ihr das nicht an.
+      // Der Hinweis kam vom Heuristik-Lauf am 27.09.2026 — er stand da, solange die Kurve noch
+      // 48 einzelne Knoepfe mit `cursor-col-resize` trug, und ging mit ihnen verloren.
+      className="relative mt-3 h-[132px] cursor-crosshair touch-pan-y sm:h-[150px] lg:h-[168px]"
       // EIN Zeigerhandler fuer alle Arten, keine 48 unsichtbaren Knoepfe.
       //
       // Hier stand eine Reihe aus einem <button> je Stunde, damit auch ein Finger die Kurve

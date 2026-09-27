@@ -1,5 +1,4 @@
 import { SUMMARY_ROW, SummaryChevron } from "@/components/ui/summary";
-import { PROSE_COLUMN_CHARS } from "@/components/seo/ViewProse";
 
 const FAQ_HEADING: Record<string, string> = {
   en: "Frequently asked questions",
@@ -88,15 +87,30 @@ export function FaqList({
               <h3 className="text-sm font-medium text-ink">{f.q}</h3>
               <SummaryChevron />
             </summary>
-            {/* Dieselbe Regel wie der uebrige Fliesstext (ViewProse): eine lange Antwort steht
-                zweispaltig, sobald beide Spalten 34 rem bekommen, statt bei 696 px zu enden,
-                waehrend die Frage darueber bis zum Rand laeuft. Kurze Antworten behalten ihren
-                75-Zeichen-Deckel. */}
-            <p
-              className={`px-2 pb-2.5 text-sm leading-relaxed text-ink-soft ${
-                f.a.length >= PROSE_COLUMN_CHARS ? "columns-[34rem] gap-8" : "max-w-[75ch]"
-              }`}
-            >
+            {/* DER 75-ZEICHEN-DECKEL GILT FUER JEDE ANTWORT — auch fuer die langen.
+ 
+                Hier stand: lange Antworten (ab PROSE_COLUMN_CHARS) zweispaltig, kurze
+                gedeckelt. Die Absicht war richtig, die Bedingung nur nie erfuellt. Zwei
+                Spalten a 34 rem brauchen mit `gap-8` zusammen 1.120 px; dieser Absatz traegt
+                aber selbst `px-2`, also bleiben von den 1.126 px der Karte 1.110 uebrig — zehn
+                zu wenig. Der Browser macht daraus EINE Spalte ueber die volle Breite, und die
+                ist ungedeckelt.
+ 
+                Gemessen am 27.09.2026 auf /de/weather/germany/berlin bei 1.440 px, ueber die
+                echten Zeilenkaesten (getClientRects, nicht die Elementbreite — im
+                Mehrspaltensatz sind das zwei verschiedene Dinge):
+ 
+                    Antwort mit 269 Zeichen   2 Zeilen a 134 Zeichen
+                    Antwort mit  98 Zeichen   1 Zeile  a  78 Zeichen   (gedeckelt)
+ 
+                Und bei 1.280 px waere auch mit anderem Spaltenmass nur eine Spalte moeglich,
+                dann 117 Zeichen. Die Zweispaltigkeit existiert hier also praktisch nur in
+                einem schmalen Band ueber 1.430 px Fensterbreite — fuer fast jeden Leser ist
+                die Antwort eine ungedeckelte Zeile. Der Deckel ist die Regel, die wirklich
+                greift; dass die Antwort dann bei 696 px endet, waehrend die Frage bis zum Rand
+                laeuft, ist derselbe Satzspiegel wie bei den Absaetzen weiter unten auf
+                derselben Seite. */}
+            <p className="px-2 pb-2.5 text-sm leading-relaxed text-ink-soft max-w-[75ch]">
               {f.a}
             </p>
           </details>

@@ -86,7 +86,11 @@ export function WeatherInsights({ insights, lang }: { insights: WeatherInsight[]
                 <Icon className={`mt-px size-4 shrink-0 ${cls}`} aria-hidden="true" />
                 <span>{copy.title}</span>
               </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{copy.body}</p>
+              {/* `max-w-[75ch]`: eine EINZELNE Auffaelligkeit fuellt beide Spalten (siehe oben),
+                  und dort laeuft ein langer Rumpf sonst ueber die ganze Kartenbreite — auf der
+                  Ortsseite 1.126 px, rund 140 Zeichen je Zeile. Derselbe Deckel wie bei den
+                  Absaetzen am Seitenende. */}
+              <p className="mt-1.5 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{copy.body}</p>
             </article>
           );
         })}
