@@ -13,6 +13,7 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/design/section_heading.dart';
 import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/notice.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/aviation_data.dart';
 
@@ -264,14 +265,8 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
     );
   }
 
-  Widget _disclaimer(AppLocalizations l) => GlassCard(
-        borderColor: AppColors.warning.withValues(alpha: 0.4),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(Icons.info_outline_rounded, size: 18, color: AppColors.warning),
-          const SizedBox(width: 10),
-          Expanded(child: Text(l.t('fw.disclaimer'), style: TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft))),
-        ]),
-      );
+  Widget _disclaimer(AppLocalizations l) =>
+      Notice(l.t('fw.disclaimer'), tone: NoticeTone.warn);
 }
 
 /// Category band scale (LIFR→VFR segments) with an animated marker at the value.

@@ -7,6 +7,8 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/units.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/notice.dart';
+import '../../../core/widgets/error_retry.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../weather/presentation/widgets/city_search_sheet.dart';
@@ -141,32 +143,17 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
     );
   }
 
-  Widget _hint(AppLocalizations l) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 40),
-        child: Center(
-          child: Text(l.t('cmp.pickB'),
-              style: TextStyle(fontSize: 13.5, color: AppColors.inkDim)),
-        ),
-      );
+  /// Nothing is wrong yet — the view is waiting on the reader. A framed aside says
+  /// that; forty pixels of grey air in the middle of an empty page does not.
+  Widget _hint(AppLocalizations l) =>
+      Notice(l.t('cmp.pickB'), icon: Icons.add_location_alt_outlined);
 
   /// A fetch for one of the two places failed — offer a retry rather than the
-  /// misleading "pick a place" hint.
-  Widget _error(AppLocalizations l) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 32),
-        child: Center(
-          child: Column(children: [
-            Icon(Icons.cloud_off_rounded, size: 28, color: AppColors.inkDim),
-            const SizedBox(height: 10),
-            Text(l.t('lbl.couldntLoad'),
-                style: TextStyle(fontSize: 13.5, color: AppColors.inkDim)),
-            const SizedBox(height: 12),
-            TextButton.icon(
-              onPressed: () => setState(_refresh),
-              icon: const Icon(Icons.refresh_rounded, size: 18),
-              label: Text(l.t('lbl.retry')),
-            ),
-          ]),
-        ),
+  /// misleading "pick a place" hint. ErrorRetry is the app's one error state; this
+  /// was a second, hand-built copy of it with a smaller icon and no subtitle.
+  Widget _error(AppLocalizations l) => ErrorRetry(
+        subtitle: l.t('lbl.checkConnection'),
+        onRetry: () => setState(_refresh),
       );
 
   Widget _results(AppLocalizations l, UnitSystem units, CurrentBrief a, CurrentBrief b) {

@@ -163,31 +163,18 @@ class _Disclaimer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return GlassCard(
-      borderColor: AppColors.accent.withValues(alpha: 0.35),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Icon(Icons.info_outline_rounded, size: 18, color: AppColors.accent),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(l.t('hydro.disclaimerTitle'),
-                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
-          ),
-        ]),
-        const SizedBox(height: 8),
-        Text(l.t('hydro.disclaimer'),
-            style: TextStyle(fontSize: 12, height: 1.45, color: AppColors.inkSoft)),
-        const SizedBox(height: 6),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: TextButton.icon(
-            onPressed: () => Navigator.of(context)
-                .push(MaterialPageRoute(builder: (_) => const SevereScreen())),
-            icon: const Icon(Icons.warning_amber_rounded, size: 18),
-            label: Text(l.t('hydro.officialCta')),
-          ),
+    return Notice(
+      l.t('hydro.disclaimer'),
+      title: l.t('hydro.disclaimerTitle'),
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: TextButton.icon(
+          onPressed: () => Navigator.of(context)
+              .push(MaterialPageRoute(builder: (_) => const SevereScreen())),
+          icon: const Icon(Icons.warning_amber_rounded, size: 18),
+          label: Text(l.t('hydro.officialCta')),
         ),
-      ]),
+      ),
     );
   }
 }

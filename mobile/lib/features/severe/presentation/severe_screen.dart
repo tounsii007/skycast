@@ -191,20 +191,8 @@ class SevereScreen extends ConsumerWidget {
     );
   }
 
-  Widget _disclaimer(AppLocalizations l) => GlassCard(
-        borderColor: AppColors.warning.withValues(alpha: 0.45),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Padding(
-            padding: EdgeInsets.only(top: 1),
-            child: Icon(Icons.info_outline_rounded, size: 18, color: AppColors.warning),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(l.t('severe.disclaimer'),
-                style: TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft)),
-          ),
-        ]),
-      );
+  Widget _disclaimer(AppLocalizations l) =>
+      Notice(l.t('severe.disclaimer'), tone: NoticeTone.warn);
 
   Widget _allClear(AppLocalizations l) => GlassCard(
         strong: true,

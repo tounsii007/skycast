@@ -178,6 +178,25 @@ void main() {
     expect(offenders, isEmpty, reason: offenders.join('\n'));
   });
 
+  test('no view rolls its own notice box', () {
+    // Five views each built the same aside by hand: a GlassCard with a tinted border,
+    // an info glyph, and a 12.5 px line in ink-soft. Five different border alphas
+    // between them, and a reader who has to learn the shape five times.
+    final offenders = <String>[];
+    for (final f in _painting()) {
+      final lines = _codeLines(f.code);
+      for (var i = 0; i < lines.length; i++) {
+        if (!lines[i].contains('Icons.info_outline_rounded')) continue;
+        final around = lines.sublist((i - 3).clamp(0, i), (i + 3).clamp(0, lines.length)).join(' ');
+        if (around.contains('borderColor:')) {
+          offenders.add('${f.path}:${i + 1}  ${lines[i].trim()}');
+        }
+      }
+    }
+    expect(offenders, isEmpty,
+        reason: 'Use Notice (or FreshnessNote at the foot of a page):\n${offenders.join('\n')}');
+  });
+
   test('no view rolls its own icon tile', () {
     // The shape appeared five times with five radii and five alphas: a fixed-size
     // Container with a washed BoxDecoration wrapped straight around an Icon. That is

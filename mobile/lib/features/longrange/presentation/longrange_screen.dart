@@ -15,6 +15,7 @@ import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/design/section_heading.dart';
 import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/notice.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/longrange_data.dart';
 
@@ -184,14 +185,7 @@ class LongrangeScreen extends ConsumerWidget {
     );
   }
 
-  Widget _disclaimer(AppLocalizations l) => GlassCard(
-        borderColor: AppColors.accent.withValues(alpha: 0.35),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(Icons.info_outline_rounded, size: 18, color: AppColors.accent),
-          const SizedBox(width: 10),
-          Expanded(child: Text(l.t('lr.disclaimer'), style: TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft))),
-        ]),
-      );
+  Widget _disclaimer(AppLocalizations l) => Notice(l.t('lr.disclaimer'));
 }
 
 /// 16-day deterministic spine: min→max bars by temp, mean dot, skill-horizon marker.

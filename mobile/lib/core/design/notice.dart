@@ -32,6 +32,10 @@ class Notice extends StatelessWidget {
   /// Action at the end of the row (a "retry", a "learn more").
   final Widget? trailing;
 
+  /// Extra content under the text, inside the same box — a link out, a small list.
+  /// Use it where the aside has a next step rather than a single action.
+  final Widget? child;
+
   const Notice(
     this.text, {
     super.key,
@@ -40,6 +44,7 @@ class Notice extends StatelessWidget {
     this.icon,
     this.compact = false,
     this.trailing,
+    this.child,
   });
 
   Color get _tint => switch (tone) {
@@ -98,6 +103,7 @@ class Notice extends StatelessWidget {
                     color: compact && title == null ? c : AppColors.ink,
                   ),
                 ),
+                if (child != null) ...[const SizedBox(height: Sp.sm), child!],
               ],
             ),
           ),

@@ -16,6 +16,7 @@ import '../../../core/design/glyph.dart';
 import '../../../core/design/icon_tile.dart';
 import '../../../core/design/section_heading.dart';
 import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/notice.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/climate_data.dart';
 import '../domain/best_time.dart';
@@ -251,16 +252,10 @@ class ClimateScreen extends ConsumerWidget {
         ),
       );
 
-  Widget _source(AppLocalizations l, ClimateData c) => GlassCard(
-        borderColor: AppColors.primary.withValues(alpha: 0.3),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(Icons.info_outline_rounded, size: 18, color: AppColors.primary),
-          const SizedBox(width: 10),
-          Expanded(child: Text(
-            '${l.t('clim.baseline')} ${c.baselineStartYear}–${c.baselineEndYear} · ERA5'
-            '${c.refYearDays > 0 && c.refYearDays < 360 ? ' · ${l.t('clim.ytd').replaceAll('{n}', '${c.refYearDays}')}' : ''}',
-            style: TextStyle(fontSize: 12.5, height: 1.45, color: AppColors.inkSoft),
-          )),
-        ]),
+  // Where the numbers come from closes the view, the way the web app ends a page
+  // with its data note.
+  Widget _source(AppLocalizations l, ClimateData c) => FreshnessNote(
+        '${l.t('clim.baseline')} ${c.baselineStartYear}–${c.baselineEndYear} · ERA5'
+        '${c.refYearDays > 0 && c.refYearDays < 360 ? ' · ${l.t('clim.ytd').replaceAll('{n}', '${c.refYearDays}')}' : ''}',
       );
 }
