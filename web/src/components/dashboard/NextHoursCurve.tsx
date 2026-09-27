@@ -206,7 +206,7 @@ export function NextHoursCurve({
       // Darueberfahren eine einzelne Stunde, und ohne Zeigerwechsel sieht man ihr das nicht an.
       // Der Hinweis kam vom Heuristik-Lauf am 27.09.2026 — er stand da, solange die Kurve noch
       // 48 einzelne Knoepfe mit `cursor-col-resize` trug, und ging mit ihnen verloren.
-      className="relative mt-3 h-[132px] cursor-crosshair touch-pan-y sm:h-[150px] lg:h-[168px]"
+      className="@container relative mt-3 h-[132px] cursor-crosshair touch-pan-y sm:h-[150px] lg:h-[168px]"
       // EIN Zeigerhandler fuer alle Arten, keine 48 unsichtbaren Knoepfe.
       //
       // Hier stand eine Reihe aus einem <button> je Stunde, damit auch ein Finger die Kurve
@@ -339,7 +339,23 @@ export function NextHoursCurve({
         {tage.map((d) => (
           <span
             key={d.i}
-            className="absolute whitespace-nowrap text-[10px] font-medium leading-none text-ink-dim"
+            /* EIN TAGESNAME DICHT AM LINKEN RAND WEICHT DEM WORT "JETZT".
+ 
+               Beginnt das Fenster abends, liegt Mitternacht nur wenige Stunden spaeter — auf
+               einer 358 px breiten Karte stand am 27.09.2026 "JetztMo" ineinander. Die Grenze
+               haengt an der GERENDERTEN Breite, nicht an der Fensterbreite: dieselbe Karte ist
+               auf der Ortsseite 1.168 px breit und auf dem Telefon 358. Eine Medienabfrage
+               traefe die falsche Groesse, eine Messung im Browser braeuchte JavaScript und
+               waere im Server-Render nicht da.
+ 
+               Also eine Container-Abfrage, wie sie TenDay und Metrics hier schon benutzen:
+               unter 520 px Kartenbreite faellt der Name weg, die gestrichelte Linie bleibt —
+               der Tageswechsel ist weiter zu sehen, nur nicht mehr benannt. 74 Einheiten sind
+               die Stelle, an der der Name bei 358 px gerade noch an "Jetzt" stossen wuerde
+               (55 px Bedarf x 480 / 358). */
+            className={`absolute whitespace-nowrap text-[10px] font-medium leading-none text-ink-dim${
+              d.x < 74 ? " hidden @[520px]:block" : ""
+            }`}
             style={{ ...at(d.x, PLOT_BOTTOM + 8), translate: ausrichten(d.x) }}
           >
             {d.label}

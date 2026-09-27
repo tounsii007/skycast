@@ -34,6 +34,7 @@ import { cityLabelWithRegion, sameNameTwins } from "@/lib/seo/place-disambiguati
 import { comparePartnersOf, isrRotationSeed } from "@/lib/seo/compare-pairs";
 import { compareSuggestLabels } from "@/lib/seo/compare-suggest-i18n";
 import { CityHourly } from "@/app/(en)/weather/[...slug]/CityHourly";
+import { NextHoursCurve } from "@/components/dashboard/NextHoursCurve";
 import { CityLiveCards } from "@/components/seo/CityLiveCards";
 import { kuerzeFuerLiveKarten } from "@/lib/weather/live-cards-window";
 import { CityWeatherFallback, type FallbackLabels } from "@/components/seo/CityWeatherFallback";
@@ -1477,6 +1478,96 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           bekommt die Deutung, nachdem er die Zahlen hat, nicht davor. */}
       {!variant && <WeatherInsights insights={weatherInsights} lang={lang} />}
 
+      {/* DIE FORM DER NAECHSTEN ZWEI TAGE — hier, nicht hinter der Vier-Tage-Statistik.
+ 
+          Der Abschnitt stand an der Stelle, an der frueher der 24-Stunden-Verlauf lag: hinter
+          den Live-Karten, also hinter "Bedingungen im Freien", "Copilot" und der
+          "Wetterstatistik · 4 Tage". Gemessen begann er damit bei 2.538 px — NACH der
+          groeberen Darstellung. Das Feine nach dem Groben zu zeigen dreht die Leserichtung
+          um: erst zwei Tage stuendlich, dann vier Tage im Tagesmittel.
+ 
+          Jetzt folgt er der Reihenfolge der Fragen: je Stunde eine Zahl (Leiste) -> was heute
+          gilt (Heute) -> was heute auffaellt -> die FORM der naechsten zwei Tage -> danach
+          erst der Ausblick ueber Tage. */}
+      {hours.length >= 6 && (() => {
+        /* EINE TEMPERATURKURVE AUF DIESER SEITE, NICHT ZWEI.
+ 
+           Hier stand ein 24-Stunden-Verlauf (CityHourly, Sparkline), und rund 1.270 px weiter
+           oben stand seit v1.35.51 die 48-Stunden-Kurve der Live-Karten. Dieselbe Groesse,
+           dieselbe Form, zweimal — und die untere war die schwaechere: keine Nachtbaender,
+           keine beschrifteten Extremwerte, keine Bedingung beim Abtasten.
+ 
+           Die Aufteilung ist jetzt nach der FRAGE geschnitten, nicht nach der Reichweite:
+ 
+             "Stündliche Vorhersage" (oben)   je Stunde eine Zahl und ein Zustand — diskret
+             diese Karte                      die FORM der naechsten zwei Tage — durchgehend
+ 
+           Und sie steht SERVERSEITIG. Die Live-Karten sind mount-gated (CityLiveCards gibt
+           bis zur Hydration einen Platzhalter zurueck), die Kurve war dort also weder im
+           ausgelieferten HTML noch ohne JavaScript zu sehen. An dieser Stelle ist sie es.
+ 
+           Die Ueberschrift ist bewusst `pro.temp48.title` und nicht `hourlyAria` ("Stündliche
+           Temperaturvorhersage für Berlin"): letztere traegt zwar den Ortsnamen, stuende aber
+           als zweite "Stündliche …"-Ueberschrift derselben Seite direkt neben der Leiste
+           oben. Ein Gliederungspunkt, den man zweimal lesen muss, um ihn zu unterscheiden,
+           ist keiner. Der Ort steht im h1, in der Brotkrume, im Hero, im Stadtportraet und in
+           fuenf FAQ-Ueberschriften; das `aria-label` des Abschnitts fuehrt ihn weiter. */
+        const kurve = fc.hourly.slice(startIdx, startIdx + 48);
+        const grade = kurve.map((h) => h.temperature);
+        const tief = Math.min(...grade);
+        const hoch = Math.max(...grade);
+        // Der Regensatz bleibt — er ist der einzige TEXT dieser Karte und rechnet ueber die
+        // ersten 24 Stunden, genau wie seine Vorlage es sagt ("in den naechsten 24 Std.").
+        const spitze = Math.max(...hours.map((h) => h.precipitationProbability), 0);
+        const regenSatz = spitze > 0 ? localizeDigits(t.peakRain(round(spitze)), lang) : null;
+        return (
+        <section className="rounded-3xl glass p-5" aria-label={`${appStr("pro.temp48.title")} — ${cityLoc}`}>
+          <h2 className="text-sm font-semibold text-ink">{appStr("pro.temp48.title")}</h2>
+          <div className="mt-2 flex items-center gap-4 text-xs text-ink-dim">
+            <span className="tnum whitespace-nowrap">{appStr("chart.low")} <span className="font-semibold text-ink-soft">{fmtNum(round(tief), bcp)}°</span></span>
+            <span className="tnum whitespace-nowrap">{appStr("chart.high")} <span className={hotCls("font-semibold text-ink-soft", hoch)} style={hotStyle(hoch)}>{fmtNum(round(hoch), bcp)}°</span></span>
+          </div>
+          <NextHoursCurve
+            hours={kurve}
+            timezone={fc.timezone}
+            tag={bcp}
+            code={lang}
+            units="metric"
+            labels={{ low: appStr("chart.low"), high: appStr("chart.high"), now: appS["lbl.now"] }}
+            ariaLabel={`${appStr("pro.temp48.title")}: ${appStr("chart.low")} ${fmtNum(round(tief), bcp)}°, ${appStr("chart.high")} ${fmtNum(round(hoch), bcp)}°`}
+          />
+          {/* Die Reihe zusaetzlich als Tabelle fuer Vorleseprogramme — eine Kurve ist ein Bild,
+              und ein Bild kann man nicht durchblaettern. Sie kam bis v1.35.61 aus der Karte in
+              den Live-Karten; mit dem Umzug hierher muss sie mitkommen, sonst haette der
+              Abschnitt nur noch seine Zusammenfassung im `aria-label`.
+ 
+              WAS SIE KOSTET, ehrlich gemessen: 15,1 KB auf einer 458-KB-Seite, also 3,3 %.
+              (Im DOM sind es 2,9 KB — der Rest ist die RSC-Nutzlast, die denselben Baum ein
+              zweites Mal als JSON traegt. Wer hier nur den DOM misst, unterschaetzt den Preis
+              um das Fuenffache; die erste Fassung dieses Kommentars tat genau das.)
+ 
+              Warum sie den Preis trotzdem wert ist: das gaengige Muster fuer ein Diagramm ist
+              Zusammenfassung PLUS vollstaendige Alternative, und zwar daneben. Die
+              Stundenleiste oben fuehrt zwar 24 Stunden als Liste, der zweite Tag steht aber
+              nirgends sonst — und einen Leser zum Seitenanfang zu schicken, um die Kurve zu
+              verstehen, unter der er gerade steht, ist keine Alternative. */}
+          <table className="sr-only">
+            <caption>{appStr("pro.temp48.title")}</caption>
+            <tbody>
+              {kurve.map((h) => (
+                <tr key={h.time}>
+                  <th scope="row">{fmtZoned(h.time, bcp, { weekday: "short", hour: "2-digit", minute: "2-digit" }, fc.timezone)}</th>
+                  <td>{fmtNum(round(h.temperature), bcp)}°</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {regenSatz && <p className="mt-2 text-[11px] text-ink-dim">{regenSatz}</p>}
+        </section>
+        );
+      })()}
+
+
       {/* Das Niederschlagsmodul (§29). Serverseitig gegated: an einem klaren Tag steht hier
           nichts im HTML, nicht einmal ein verborgener Kasten. */}
       {nass.show && (
@@ -1579,24 +1670,6 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
       {/* Forecast-accuracy feedback — a light user engagement signal per place. */}
       <div className="mt-4"><ForecastFeedback slug={citySlug(city)} cc={city.countryCode} city={cityLoc} /></div>
-
-      {hours.length >= 6 && (
-        <section className="rounded-3xl glass p-5" aria-labelledby="hourly-24h">
-          <h2 id="hourly-24h" className="text-sm font-semibold text-ink">{t.next24h(cityLoc)}</h2>
-          <div className="mt-3">
-            <CityHourly
-            times={hours.map((h) => h.time)}
-            temps={hours.map((h) => h.temperature)}
-            timezone={fc.timezone}
-            ariaLabel={t.hourlyAria(cityLoc)}
-            peakRain={(() => {
-              const mp = Math.max(...hours.map((h) => h.precipitationProbability), 0);
-              return mp > 0 ? localizeDigits(t.peakRain(round(mp)), lang) : null;
-            })()}
-          />
-          </div>
-        </section>
-      )}
 
       {air && aqi && (() => {
         /* DER ORT ENTSCHEIDET, WELCHE SKALA HIER STEHT — nicht, welcher Wert vorliegt.

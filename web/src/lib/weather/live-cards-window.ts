@@ -14,7 +14,10 @@ import type { Forecast } from "@/lib/types";
  * volle Sechzehn-Tage-Reihe, einmal als Prop an diesen Baum serialisiert.
  *
  * Gelesen wird davon:
- *   NextHours               48 Stunden ab jetzt  <- das Maximum
+ *   NextHoursPrecipCard     24 Stunden ab jetzt  <- das Maximum seit v1.35.62
+ *   (NextHoursTempCard      48 Stunden — steht seit v1.35.62 NICHT mehr in diesem Baum,
+ *    sondern serverseitig in CityWeather; die Zahl unten ist seitdem grosszuegiger als
+ *    noetig und bleibt es bewusst: sie ist ein Deckel, kein Ziel.)
  *   Metrics                 der laufende Tag + die naechsten ~3 h
  *   CopilotRecommendations  14 Stunden
  *   NowcastCard             die Minutenreihe, nicht die Stunden
