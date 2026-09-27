@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { lengthUnit } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 
 export interface SeaTideHour {
@@ -102,7 +103,7 @@ function HoverLayer({
 export interface SeaTideLabels { seaTemp: string; tide: string; range: string; high: string; low: string }
 const EN_LABELS: SeaTideLabels = { seaTemp: "Sea temperature", tide: "Tide", range: "range {x} m", high: "High", low: "Low" };
 
-export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS }: { hours: SeaTideHour[]; nowIndex: number; showTide: boolean; labels?: SeaTideLabels }) {
+export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS, lang = "en" }: { hours: SeaTideHour[]; nowIndex: number; showTide: boolean; labels?: SeaTideLabels; lang?: string }) {
   const uid = useId().replace(/[:]/g, "");
   const [hi, setHi] = useState<number | null>(null);
   const n = hours.length;
@@ -143,7 +144,10 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS }: 
   const ticks = hours.map((h, i) => ({ i, h })).filter(({ h }) => h.hour % 6 === 0);
   const tempFmt = (v: number) => `${v.toFixed(1)} °C`;
   // `|| 0` collapses a rounded -0.0 back to 0 so the tooltip never shows "-0.0 m".
-  const signedMeters = (v: number) => { const n = parseFloat(v.toFixed(1)) || 0; return `${n > 0 ? "+" : ""}${n.toFixed(1)} m`; };
+  // `labels.range` traegt seine Einheit schon lokalisiert ("размах {x} м"); der Tooltip
+  // darunter stand fest auf "m" — in derselben Karte, zwei Zeilen auseinander.
+  const UM = lengthUnit(lang);
+  const signedMeters = (v: number) => { const n = parseFloat(v.toFixed(1)) || 0; return `${n > 0 ? "+" : ""}${n.toFixed(1)} ${UM}`; };
   const tideFmt = signedMeters;
 
   return (

@@ -12519,7 +12519,7 @@ export const EXTRA: Record<string, Dict> = {
     "pro.solar.now": "W/m² сега",
     "pro.solar.sunHrs": "слънчеви часове",
     "pro.wind.capacityNow": "% мощност сега",
-    "pro.wind.hubWind": "вятър на 120 m",
+    "pro.wind.hubWind": "вятър на 120 м",
     "pro.wind.avg24h": "ср. за 24 ч",
     "pro.aviation.category": "категория на полета (прибл.)",
     "pro.aviation.visibility": "видимост",

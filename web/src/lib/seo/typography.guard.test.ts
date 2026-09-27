@@ -594,6 +594,52 @@ describe("localisation typography", () => {
     expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
   });
 
+  it("dasselbe fuer Laenge, Entfernung, Niederschlag und Schnee", () => {
+    // Der Test darueber prueft NUR "km/h". Genau deshalb konnten 54 bulgarische Token
+    // jahrelang gruen bleiben, obwohl lib/units fuer bg "м", "км", "мм" und "см" fuehrt
+    // und der Kommentar dort verlangt: "fix the prose outliers in the same pass".
+    // Gefunden wurde es erst, als die PROSA gegen sich selbst gezaehlt wurde — derselbe
+    // Satz stand dreimal lateinisch und dreimal kyrillisch.
+    //
+    // Nur die drei kyrillischen stehen hier, und zwar mit Zahlen: nach dem Durchgang vom
+    // 27.09.2026 schreibt ru 44:0, uk 44:0 und bg 24:0 seine Laenge in eigener Schrift.
+    // NICHT dabei:
+    //   fa — steht in units.ts mit `length: "متر"` (Korpus 26:18), hat aber noch 18
+    //        lateinische Meter in den Windenergie-Texten. Das braucht einen persischen
+    //        Leser, keinen Test, der ihn vorwegnimmt.
+    //   el, zh, ja, ar — stimmen 2:42, 11:23, 0:7 und 12:17 fuer das SI-Zeichen. Ihre
+    //        lateinische Schreibung ist ein Befund, kein Versaeumnis.
+    const NATIVE: Record<string, Record<string, string>> = {
+      ru: { "m/s": "м/с", km: "км", mm: "мм", cm: "см", m: "м" },
+      uk: { "m/s": "м/с", km: "км", mm: "мм", cm: "см", m: "м" },
+      bg: { "m/s": "м/с", km: "км", mm: "мм", cm: "см", m: "м" },
+    };
+    // Laengste Form zuerst, sonst frisst "m" das "m/s". Die Nachschau haelt zusammen-
+    // gesetzte Formen heraus (m³/s, µg/m³, hPa, W/m²) — fuer die gibt es im bulgarischen
+    // Fachweb keine etablierte kyrillische Schreibung, und das ist eine eigene Frage.
+    const UNIT = /[\d}][  ]?(m\/s|km|mm|cm|m)(?![\p{L}\p{N}/²³°])/u;
+    const bad: string[] = [];
+    for (const p of FILES) {
+      const src = readFileSync(p, "utf8");
+      for (const [lang, text] of segments(p, src, false)) {
+        const want = NATIVE[lang];
+        if (!want) continue;
+        for (const [body] of valueLiterals(text)) {
+          const m = UNIT.exec(body);
+          if (!m) continue;
+          const soll = want[m[1]];
+          if (!soll) continue;
+          bad.push(
+            `[${lang}] schreibt ${soll} in der Prosa, hier aber ${m[1]} — ${p.split("/").slice(-2).join("/")}: …${body
+              .slice(Math.max(0, m.index - 30), m.index + 14)
+              .replace(/\s+/g, " ")}…`,
+          );
+        }
+      }
+    }
+    expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
+  });
+
   it("has no Latin letter hiding inside a Cyrillic word", () => {
     const bad: string[] = [];
     for (const p of FILES) {

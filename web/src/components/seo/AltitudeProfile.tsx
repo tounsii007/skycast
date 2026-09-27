@@ -1,6 +1,7 @@
 import { Snowflake } from "lucide-react";
 import { ACCENTS, tint } from "@/lib/colors";
 import { wideRange } from "@/lib/i18n-punctuation";
+import { lengthUnit } from "@/lib/units";
 
 /**
  * Mountain cross-section for the /ski page: shows how conditions change with altitude — the snow
@@ -31,6 +32,9 @@ const BARE_DOT = ACCENTS.mod;
 const PILL = "rounded-full bg-[#0b1220]/80 text-white shadow-sm backdrop-blur-sm";
 
 export function AltitudeProfile({ baseM, snowLineM, baseTemp, labels = EN_ALT, lang = "en" }: { baseM: number; snowLineM: number | null; baseTemp: number; labels?: AltitudeLabels; lang?: string }) {
+  // Die Einheit gehoert der Sprache, nicht der Grafik: die Vorlagen daneben schreiben in
+  // ar, fa, ru und uk ihr eigenes Zeichen, das Etikett hier stand fest auf "m".
+  const UM = lengthUnit(lang);
   const summitM = baseM + 1400;
   const span = summitM - baseM;
   const LAPSE = 6.5; // °C per 1000 m
@@ -105,7 +109,7 @@ export function AltitudeProfile({ baseM, snowLineM, baseTemp, labels = EN_ALT, l
             style={{ top: `${pct(b.alt)}%` }}
           >
             <span aria-hidden="true" className="size-1.5 rounded-full" style={{ background: b.snowy ? SNOW_DOT : BARE_DOT }} />
-            {b.alt} m
+            {b.alt} {UM}
           </span>
         ))}
 
@@ -136,7 +140,7 @@ export function AltitudeProfile({ baseM, snowLineM, baseTemp, labels = EN_ALT, l
               <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full" style={{ background: b.snowy ? SNOW_DOT : BARE_DOT }} />
               <span className="min-w-0 hyphens-auto break-words">{b.name}{b.est ? "*" : ""}</span>
             </div>
-            <div className="tnum text-sm font-semibold text-ink">{b.alt} m</div>
+            <div className="tnum text-sm font-semibold text-ink">{b.alt} {UM}</div>
             <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] tnum">
               <span style={{ color: b.temp <= 0 ? ACCENTS.cold : ACCENTS.hot }}>{Math.round(b.temp)} °C</span>
               <span className="rounded-full px-1.5 py-0.5 text-[10px] font-semibold" style={{ background: b.snowy ? tint(SNOW_DOT, 13) : tint(BARE_DOT, 13), color: b.snowy ? SNOW_DOT : BARE_DOT }}>{b.snowy ? labels.snow : labels.bare}</span>

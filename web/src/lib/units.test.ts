@@ -3,6 +3,7 @@ import {
   unitsFor,
   speedUnit,
   distanceUnit,
+  lengthUnit,
   precipUnit,
   snowUnit,
   toTemp,
@@ -82,6 +83,24 @@ describe("speedUnit / distanceUnit / precipUnit / snowUnit", () => {
     expect(speedUnit("metric", "el")).toBe("km/h");
     expect(precipUnit("metric", "el")).toBe("mm");
     expect(snowUnit("metric", "el")).toBe("cm");
+  });
+
+  it("die Laenge: vier Sprachen schreiben sie eigen, der Rest das SI-Zeichen", () => {
+    // Das Feld ist am 27.09.2026 als behobener Fehler dazugekommen: die Ski-Kachel rendert
+    // `${freezingLevelM} m` fest verdrahtet, waehrend die Vorlage daneben in ru, uk und fa
+    // ihr eigenes Zeichen schreibt — dieselbe Zahl, zwei Einheiten, ein Bild.
+    expect(lengthUnit("ru")).toBe("м");
+    expect(lengthUnit("uk")).toBe("м");
+    expect(lengthUnit("bg")).toBe("м");
+    expect(lengthUnit("fa")).toBe("متر");
+    // Die Gegenprobe ist genauso wichtig: diese vier stimmen im eigenen Korpus FUER das
+    // SI-Zeichen (el 2:42, zh 11:23, ja 0:7, ar 12:17). Ein Eintrag hier waere ein Fehler.
+    for (const l of ["en", "de", "el", "zh", "ja", "ar"]) {
+      expect(lengthUnit(l), `${l} darf keinen Laengen-Eintrag haben`).toBe("m");
+    }
+    expect(lengthUnit()).toBe("m");
+    // BCP-47-Tag wie bei den anderen Helfern
+    expect(lengthUnit("ru-RU")).toBe("м");
   });
 });
 

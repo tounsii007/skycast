@@ -37,10 +37,10 @@ const UV_COLORS = [ACCENTS.good, ACCENTS.mod, ACCENTS.warn, ACCENTS.bad, ACCENTS
  * Imperial stays Latin (mph / in / mi) in every language: it is an anglophone
  * system and the corpus carries no native spelling of it to read off.
  */
-const METRIC_UNIT_LABELS: Record<string, { speed?: string; distance?: string; precip?: string; snow?: string }> = {
-  ru: { speed: "км/ч", distance: "км", precip: "мм", snow: "см" },
-  uk: { speed: "км/год", distance: "км", precip: "мм", snow: "см" },
-  bg: { speed: "км/ч", distance: "км", precip: "мм", snow: "см" },
+const METRIC_UNIT_LABELS: Record<string, { speed?: string; distance?: string; precip?: string; snow?: string; length?: string }> = {
+  ru: { speed: "км/ч", distance: "км", precip: "мм", snow: "см", length: "м" },
+  uk: { speed: "км/год", distance: "км", precip: "мм", snow: "см", length: "м" },
+  bg: { speed: "км/ч", distance: "км", precip: "мм", snow: "см", length: "м" },
   da: { speed: "km/t" },
   nb: { speed: "km/t" },
   is: { speed: "km/klst" },
@@ -53,7 +53,21 @@ const METRIC_UNIT_LABELS: Record<string, { speed?: string; distance?: string; pr
   // Nachgetragen am 27.09.2026 nach zwei Muttersprachler-Toren; `distanceUnit` wird heute
   // nirgends aufgerufen, die Festlegung kostet also nichts und haelt die Drift auf.
   el: { distance: "χλμ." },
+  // Persisch nur mit der Laenge: 26:18 fuer "متر" im eigenen Korpus, und die Ski-Vorlage
+  // schreibt "خط برف {m} متر" laengst so. Geschwindigkeit, Niederschlag und Schnee bleiben
+  // beim SI-Zeichen, dort stimmt die Prosa dafuer.
+  fa: { length: "متر" },
 };
+
+// `length` ist am 27.09.2026 dazugekommen, und zwar als BEHOBENER FEHLER, nicht als Vorrat:
+// die Ski-Kachel rendert `${freezingLevelM} m` fest verdrahtet, waehrend die Vorlage daneben
+// in ar, fa, ru und uk "م" bzw. "м" schreibt — dieselbe Zahl, zwei Einheiten, ein Bild.
+// Dasselbe an der Gezeitenkarte (bg, ru, uk schreiben "м" in `chartRange`).
+// Die Abstimmung des Korpus, gezaehlt ueber alle Meter-Token hinter Zahl oder Platzhalter:
+//   ru 33:11   uk 33:11   fa 26:18   bg 23:21   |   ar 12:17   zh 11:23   el 2:42   ja 0:7
+// Die vier links bekommen einen Eintrag, die vier rechts nicht. ar ist der Grenzfall: seine
+// Ski-Vorlage schreibt "م", seine Gesamtabstimmung sagt lateinisch — das entscheidet ein
+// arabischer Leser, nicht diese Tabelle.
 
 /** Accepts a bare code ("ru") or a BCP-47 tag ("ru-RU") — both name one language. */
 function langKey(lang?: string): string {
@@ -70,6 +84,18 @@ export function speedUnit(system: UnitSystem, lang?: string): string {
 export function distanceUnit(system: UnitSystem, lang?: string): string {
   if (system === "imperial") return "mi";
   return METRIC_UNIT_LABELS[langKey(lang)]?.distance ?? "km";
+}
+
+/**
+ * Metric length label ("m", "м", "متر") for a height or a wave that is SHOWN IN METRES.
+ *
+ * Nimmt ABSICHTLICH kein `system`: die Aufrufer (Schneegrenze, Stationshoehe, Wellenhoehe,
+ * Gezeitenhub) rechnen nicht auf Fuss um, sie zeigen den Metermesswert unveraendert. Gaebe
+ * diese Funktion fuer `imperial` ein "ft" zurueck, stuende die falsche Einheit an einer
+ * richtigen Zahl — schlimmer als das lateinische "m", das sie ersetzt.
+ */
+export function lengthUnit(lang?: string): string {
+  return METRIC_UNIT_LABELS[langKey(lang)]?.length ?? "m";
 }
 
 /** Metric precipitation label ("mm", "мм"); imperial is always "in". */

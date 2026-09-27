@@ -6575,7 +6575,7 @@ const Map<String, Map<String, String>> generatedStrings = {
     "pro.fog": "Риск от мъгла",
     "pro.now": "Сега",
     "pro.peak": "пик",
-    "pro.hubWind": "вятър на 120 m",
+    "pro.hubWind": "вятър на 120 м",
     "pro.prevailing": "Преобладаващ",
     "pro.frostRisk": "Риск от слана",
     "pro.spray": "Подходящо за пръскане",

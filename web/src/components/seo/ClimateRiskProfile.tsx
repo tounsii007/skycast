@@ -30,6 +30,7 @@ import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { listJoin, paren } from "@/lib/i18n-punctuation";
+import { forecastConfidenceCopy } from "@/lib/weather/forecast-confidence-copy";
 
 const signed = (n: number, digits = 0) => `${n >= 0 ? "+" : "−"}${Math.abs(n).toFixed(digits)}`;
 const inLang = (lang: string) => (BCP47 as Record<string, string>)[lang] ?? lang ?? "en";
@@ -433,11 +434,24 @@ function WarmingHero({ brief, t, lang, nAdverse, nBenign, cityName }: { brief: C
 /** One risk indicator: baseline → future values, a diverging strength bar, sense badge and
  *  (for the ensemble) a model-agreement confidence dot row. */
 function MetricCard({ m, t, lang, nModels }: { m: RiskMetric; t: CrStrings; lang: string; nModels: number }) {
+  // `agreeLabel` lautete "{n} of {m} models agree on the direction" — und ist bei n = 1 in
+  // jeder Sprache mit Numerus-Kongruenz falsch: englisch "agrees", deutsch "stimmt" statt
+  // "stimmen", griechisch "συμφωνεί". n = 1 IST erreichbar: `agreement` ist der Anteil der
+  // Modelle mit dem Vorzeichen des MITTELWERTS (climate-change-projection.ts:327) — ein
+  // Ausreisser kippt das Mittel, dann teilt nur noch eines das Vorzeichen.
+  //
+  // Ein bulgarischer und ein griechischer Muttersprachler haben das unabhaengig voneinander
+  // gefunden und BEIDE dieselbe Loesung vorgeschlagen: die Etikettform kennt keinen Numerus.
+  // Das Substantiv dafuer steht schon uebersetzt bereit — forecast-confidence-copy fuehrt
+  // `agreement` in allen 34 Sprachen ("Modelluebereinstimmung", "Accord des modeles") —,
+  // es braucht also KEINE neue Uebersetzung.
   const color = riskColor(m);
   const dir = trendDirection(m.trend);
   const mag = trendMagnitude(m.trend);
   const pct = (mag / 4) * 50;
   const agreeN = m.agreement != null ? Math.round(m.agreement * nModels) : null;
+  const agreeNoun = (forecastConfidenceCopy(lang) ?? forecastConfidenceCopy("en"))?.agreement;
+  const agreeText = agreeNoun ? `${agreeNoun}: ${agreeN}/${nModels}` : `${agreeN}/${nModels}`;
   const phrase = t.trend[m.trend].phrase;
 
   return (
@@ -481,8 +495,8 @@ function MetricCard({ m, t, lang, nModels }: { m: RiskMetric; t: CrStrings; lang
         {agreeN != null && nModels > 1 && (
           <HoverTip
             className="flex items-center gap-1 text-[10px] text-ink-dim"
-            ariaLabel={fillCr(t.agreeLabel, { n: agreeN, m: nModels })}
-            tip={{ value: `${agreeN}/${nModels}`, sub: fillCr(t.agreeLabel, { n: agreeN, m: nModels }), accent: color }}
+            ariaLabel={agreeText}
+            tip={{ value: `${agreeN}/${nModels}`, sub: agreeText, accent: color }}
           >
             <span className="flex gap-0.5" aria-hidden>
               {Array.from({ length: nModels }).map((_, i) => (

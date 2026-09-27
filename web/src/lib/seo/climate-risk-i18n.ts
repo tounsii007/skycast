@@ -49,6 +49,15 @@ export interface CrStrings {
   senseBenign: string;
   senseNeutral: string;
   fromLabel: string; // {v}
+  /**
+   * NICHT MEHR GERENDERT (27.09.2026). Der Satz "{n} of {m} models agree" wird bei n = 1
+   * in jeder Sprache mit Numerus-Kongruenz falsch, und n = 1 ist erreichbar. Die Kachel
+   * zeigt stattdessen die Etikettform aus forecast-confidence-copy (`agreement`), die
+   * keinen Numerus kennt — siehe ClimateRiskProfile.MetricCard.
+   * Die Werte bleiben stehen: sie sind geprueftes Sprachgut und die einzige Stelle, an der
+   * die Formulierung je Sprache dokumentiert ist. Wer sie loeschen will, loescht sie in
+   * allen 34 Tabellen auf einmal.
+   */
   agreeLabel: string; // {n}{m}
   howTitle: string;
   howBody: string; // {city}{models}{b1}{b2}{f1}{f2}{consensus}
