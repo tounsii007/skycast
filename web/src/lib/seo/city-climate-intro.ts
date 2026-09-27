@@ -66,10 +66,18 @@ export function cityClimateIntro(name: string, country: string, lat: number, lon
     `At approximately ${coordinate}, ${name} follows the seasonal cycle of the ${south ? "Southern" : "Northern"} Hemisphere.`,
   ][hash(`${name}|${latKey}|${lonKey}`) % 3];
 
+  // DIRECTION-FREE by requirement: this paragraph renders LAST on the city page (below the live
+  // weather and the FAQ — CityWeather.tsx places it there on purpose so a visitor never scrolls
+  // past text to reach the weather), so "the forecast below" pointed the reader at something that
+  // is actually ABOVE it. Measured 27.09.2026 on /de/weather/germany/berlin. Turning "below" into
+  // "above" would only swap one layout-bound word for another: the paragraph carries
+  // `data-speakable`, and in a spoken answer — or in a search snippet quoted out of context —
+  // neither direction means anything. So the reference is to the PAGE, or dropped where the
+  // sentence carries itself.
   const closing = [
-    `The forecast below shows how today's live conditions in ${name} compare with that seasonal baseline, hour by hour and across the next 16 days.`,
-    `Below, the live forecast sets today's actual weather in ${name} against this typical pattern — hourly and across the next 16 days.`,
-    `See how the current conditions in ${name} line up with this baseline in the live hourly and 16-day forecast below.`,
+    `The live forecast on this page shows how today's conditions in ${name} compare with that seasonal baseline, hour by hour and across the next 16 days.`,
+    `Hour by hour and across the next 16 days, the live forecast sets today's actual weather in ${name} against this typical pattern.`,
+    `See how the current conditions in ${name} line up with this baseline in the live hourly and 16-day forecast on this page.`,
   ][hash(name + "|" + latKey) % 3];
 
   return `${climate} ${geography} ${seasons} ${closing}`;
