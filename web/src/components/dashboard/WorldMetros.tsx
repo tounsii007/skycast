@@ -27,7 +27,7 @@ import { useShownCities, withinKm } from "@/lib/shown-cities";
 import type { GeoPlace } from "@/lib/types";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Tip } from "@/components/ui/chart-tooltip";
-import { Flag } from "@/components/ui/Flag";
+import { CityChip } from "@/components/dashboard/CityChip";
 import { countryName } from "@/lib/seo/place-format";
 import { useSingleRow } from "@/lib/single-row";
 
@@ -119,16 +119,18 @@ export function WorldMetros() {
 
   const pool = picks;
   const { data: briefData } = useDestinationBriefs(pool);
-  const tempByKey = useMemo(() => {
-    const m = new Map<string, number>();
-    for (const d of briefData) m.set(coordKey(d.dest.lat, d.dest.lon), d.brief.temperature);
+  // Den GANZEN Brief merken, nicht nur die Temperatur: `weatherCode` und `isDay` stehen in
+  // derselben Antwort und tragen das Zustandssymbol des Chips (siehe CityChip).
+  const briefByKey = useMemo(() => {
+    const m = new Map<string, (typeof briefData)[number]["brief"]>();
+    for (const d of briefData) m.set(coordKey(d.dest.lat, d.dest.lon), d.brief);
     return m;
   }, [briefData]);
 
   // Eine Zeile, mehr nicht — gemessen statt geraten. Neu gemessen wird zweimal: wenn der
   // Vorrat nach der Hydration von SHOW auf MAX springt, und wenn die Temperaturen eintreffen
   // und jeden Chip breiter machen.
-  const { ref: zeile, limit } = useSingleRow<HTMLDivElement>(MAX, SHOW, `${picks.length}:${tempByKey.size}`);
+  const { ref: zeile, limit } = useSingleRow<HTMLDivElement>(MAX, SHOW, `${picks.length}:${briefByKey.size}`);
 
   return (
     <GlassCard>
@@ -136,7 +138,8 @@ export function WorldMetros() {
       <CardLabel as="h2">{t("travel.worldwide")}</CardLabel>
       <div ref={zeile} className="mt-3 flex flex-wrap gap-2 suggest-row">
         {picks.slice(0, limit).map((d) => {
-          const temp = tempByKey.get(coordKey(d.lat, d.lon));
+          const brief = briefByKey.get(coordKey(d.lat, d.lon));
+          const temp = brief?.temperature;
           const cityName = localizedCity(d.name, code, d.countryCode);
           const tip =
             temp != null
@@ -145,30 +148,25 @@ export function WorldMetros() {
           // Real crawlable link (SEO + a11y); plain left-click keeps the in-app switch.
           const href = cityWeatherHref(cityWeatherPath(d.name, d.countryCode), code);
           return (
-            <Tip key={`${d.name}-${d.lat}-${d.lon}`} wide label={tip}>
-              <a
-                href={href || undefined}
-                aria-label={tip}
-                onClick={(e) => {
-                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                  e.preventDefault();
-                  setPlace(geoFrom(d, place.timezone));
-                  if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
-                className="inset-surface inline-flex items-center gap-1.5 rounded-full pointer-coarse:min-h-11 py-1.5 pe-2.5 ps-3 text-xs text-ink-soft transition hover:scale-[1.04] hover:text-ink active:scale-95"
-              >
-                {/* label: on a chip that shows only a city name, the flag is the ONLY thing carrying the
-                    country — a sighted reader gets it, a screen reader got nothing. (Where a country
-                    name sits next to the flag it stays decorative; see the Flag docblock.) */}
-                <Flag code={d.countryCode} label={localizedCountry(d.countryCode, code, countryName(d.countryCode))} className="-ms-0.5" />
-                {cityName}
-                {temp != null && (
-                  <span className="ms-0.5 rounded-full bg-veil-strong px-1.5 py-0.5 font-medium tabular-nums text-ink">
-                    {fmtTemp(temp, units, true, tag)}
-                  </span>
-                )}
-              </a>
-            </Tip>
+            <CityChip
+              key={`${d.name}-${d.lat}-${d.lon}`}
+              href={href || undefined}
+              cityName={cityName}
+              countryCode={d.countryCode}
+              countryLabel={localizedCountry(d.countryCode, code, countryName(d.countryCode))}
+              temp={temp}
+              weatherCode={brief?.weatherCode}
+              isDay={brief?.isDay}
+              units={units}
+              tag={tag}
+              tip={tip}
+              onPick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                setPlace(geoFrom(d, place.timezone));
+                if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            />
           );
         })}
       </div>
