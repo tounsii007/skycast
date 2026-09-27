@@ -1697,7 +1697,7 @@ export const CLIMATE_CITY_LOCALES: Partial<Record<PageLang, Record<string, strin
     "climate.city.faq.rainQ": `در {city} چقدر باران می‌بارد؟`,
     "climate.city.faq.rainA": `در {city} به‌طور میانگین حدود {precip} میلی‌متر بارش در سال طی دورهٔ {baseline} ثبت می‌شود. توزیع آن یکنواخت نیست: {wetMonth} پربارش‌ترین ماه با حدود {wetMm} میلی‌متر و {dryMonth} خشک‌ترین با حدود {dryMm} میلی‌متر است.`,
     "climate.city.faq.hotDaysQ": `{city} چند روز گرم دارد؟`,
-    "climate.city.faq.hotDaysA": `{city} در دورهٔ {baseline} به‌طور میانگین حدود {n} روز در سال با ۳۰ درجه یا بیشتر و حدود {summer} روز با ۲۵ درجه یا بیشتر دارد. اینها نُرم‌اند، نه پیش‌بینی: تابستانی گرم بسیار بالاتر و تابستانی خنک بسیار پایین‌تر می‌رود.`,
+    "climate.city.faq.hotDaysA": `{city} در دورهٔ {baseline} به‌طور میانگین حدود {n} روز در سال با 30 درجه یا بیشتر و حدود {summer} روز با 25 درجه یا بیشتر دارد. اینها نُرم‌اند، نه پیش‌بینی: تابستانی گرم بسیار بالاتر و تابستانی خنک بسیار پایین‌تر می‌رود.`,
     "climate.city.faq.recordQ": `بالاترین دمای ثبت‌شده در {city} چقدر است؟`,
     "climate.city.faq.recordA": `گرم‌ترین روز دورهٔ {baseline} در {city} در {hotDate} به {hot} درجه رسید و سردترین روز در {coldDate} تا {cold} درجه پایین آمد. هر دو از بازتحلیل ERA5 برای سلول شبکه‌ای شهر گرفته شده‌اند، پس منطقه را توصیف می‌کنند نه یک ایستگاه رسمی، و دورهٔ مرجع را پوشش می‌دهند نه تمام تاریخ اندازه‌گیری را.`,
     "climate.city.faq.warmerQ": `آیا {city} گرم‌تر می‌شود؟`,

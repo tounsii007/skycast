@@ -102,7 +102,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flight: "Lennuilm – METAR, TAF ja lennukategooria",
   },
   fa: {
-    hourly: "آب‌وهوای ساعتی — ۴۸ ساعت آینده، ساعت به ساعت",
+    hourly: "آب‌وهوای ساعتی — 48 ساعت آینده، ساعت به ساعت",
     copilot: "دستیار هوشمند آب‌وهوا — هر چه خواستید بپرسید",
     pro: "پیش‌بینی حرفه‌ای — خورشیدی، کشاورزی، دریایی",
     severe: "هوای مخاطره‌آمیز — هشدارهای زندهٔ توفان",
