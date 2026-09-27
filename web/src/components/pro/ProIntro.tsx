@@ -31,7 +31,11 @@ export function ProIntro({ lang: propLang }: { lang?: string }) {
   return (
     // mt-4: der Kartenabstand der Wetterseite — die Karte klebte vorher an der letzten Kachel
     // des Boards darueber (22.09.2026).
-    <section className="mt-4 rounded-3xl glass p-5" aria-label="About the Pro Weather Board">
+    // KEIN aria-label: es stand fest auf Englisch ("About the Pro Weather Board") und machte
+    // den Abschnitt damit zu einer Landmarke, die in 33 Sprachen englisch heisst. Der
+    // Abschnitt traegt ausserdem keine sichtbare Ueberschrift, die Landmarke hiesse also nach
+    // etwas, das nirgends auf dem Schirm steht - dieselbe Entscheidung wie bei ViewIntro.
+    <section className="mt-4 rounded-3xl glass p-5">
       <p className="text-sm leading-relaxed text-ink-soft">{lead}</p>
       <ul className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
         {groups.map((g, i) => {

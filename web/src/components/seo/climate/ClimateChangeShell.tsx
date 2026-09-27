@@ -169,7 +169,11 @@ export function ClimateChangeShell({
           only where the base URL exists: all four tabs are the same unstateable path with a
           different tail, so there is nothing partial to salvage. */}
       {indexable && base !== null && (
-      <nav aria-label="Climate change sections" className="flex flex-wrap gap-2 suggest-row">
+      // Ein `nav` BRAUCHT einen Namen, sonst steht es namenlos in der Landmarkenliste - anders
+      // als der Abschnitt in ProIntro kann das Label hier nicht einfach wegfallen. Es stand
+      // fest auf Englisch; `d.nav.climate` ist derselbe Begriff in der Sprache der Seite und
+      // braucht keine neue Uebersetzung.
+      <nav aria-label={d.nav.climate} className="flex flex-wrap gap-2 suggest-row">
         {CLIMATE_SUBPAGES.map((s) => {
           const href = subHref(base, s.seg);
           const isActive = s.seg === active;
