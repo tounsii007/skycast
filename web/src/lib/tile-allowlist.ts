@@ -29,6 +29,11 @@ const ESRI_SERVICES: Record<string, string> = {
   physical: "World_Physical_Map",
   graydark: "Canvas/World_Dark_Gray_Base",
   graylight: "Canvas/World_Light_Gray_Base",
+  // Beschriftungsebenen (transparentes PNG). Seit v1.35.27 tragen ALLE Karten der Seite
+  // ihre Beschriftung von hier statt von CARTO, siehe map-styles.ts.
+  graydarkref: "Canvas/World_Dark_Gray_Reference",
+  graylightref: "Canvas/World_Light_Gray_Reference",
+  places: "Reference/World_Boundaries_and_Places",
 };
 
 /**

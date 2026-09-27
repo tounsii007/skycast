@@ -16,6 +16,7 @@ import { Pause, Play } from "lucide-react";
 import { RADAR_PROVIDERS, type RadarProviderId } from "@/lib/radar/providers";
 import { RADAR_MIN_ZOOM } from "@/lib/radar/tile-request";
 import { fetchRadarFrames, type RadarFrame } from "@/lib/radar/client";
+import { CANVAS_MAXZOOM, canvasBaseTiles, canvasLabelTiles } from "@/lib/map-styles";
 
 export interface CityRadarLabels {
   play: string;
@@ -49,15 +50,18 @@ export function prefersReducedMotion(): boolean {
 type Theme = "dark" | "light";
 const themeOf = (): Theme =>
   typeof document !== "undefined" && document.documentElement.dataset.theme === "light" ? "light" : "dark"; // CSS is dark-first
-const baseTiles = (t: Theme) => [`/api/tiles/carto/${t}_nolabels/{z}/{x}/{y}.png`];
-const labelTiles = (t: Theme) => [`/api/tiles/carto/${t}_only_labels/{z}/{x}/{y}.png`];
+// Grundkarte und Beschriftung kommen aus map-styles — dem einzigen Ort, an dem eine
+// Kacheladresse entsteht. Vorher stand hier CARTO, das ohne API-Schluessel eine Kachel mit
+// dem Aufdruck "API KEY REQUIRED" liefert (Status 200, also lautlos).
+const baseTiles = (t: Theme) => canvasBaseTiles(t);
+const labelTiles = (t: Theme) => canvasLabelTiles(t);
 
 function initialStyle(t: Theme): StyleSpecification {
   return {
     version: 8,
     sources: {
-      base: { type: "raster", tiles: baseTiles(t), tileSize: 256, maxzoom: 20 },
-      labels: { type: "raster", tiles: labelTiles(t), tileSize: 256, maxzoom: 20 },
+      base: { type: "raster", tiles: baseTiles(t), tileSize: 256, maxzoom: CANVAS_MAXZOOM },
+      labels: { type: "raster", tiles: labelTiles(t), tileSize: 256, maxzoom: CANVAS_MAXZOOM },
     },
     layers: [
       { id: "bg", type: "background", paint: { "background-color": t === "dark" ? "#0b1020" : "#e6ebf2" } },

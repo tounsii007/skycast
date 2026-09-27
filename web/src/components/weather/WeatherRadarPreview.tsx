@@ -9,7 +9,7 @@
  * einmal, rein, testbar und fuer beide Flaechen dieselbe. Dieses Bauteil rendert nur.
  *
  * KEIN MAPLIBRE. Die Karte ist eine Handvoll Rasterkacheln als `<img>`, ueber den eigenen
- * Kachelproxy geholt (`/api/tiles/carto/…`, derselbe Weg wie die Flaggen und die Radarbilder).
+ * Kachelproxy geholt (`/api/tiles/arcgis/…`, derselbe Weg wie die Flaggen und die Radarbilder).
  * MapLibre waere hier ein Kartenmodul mit WebGL-Kontext, Web-Worker und ~200 kB Skript fuer
  * eine Flaeche, die niemand bewegt — direkt neben dem LCP-Element. Wer die Karte wirklich
  * bewegen will, tippt sie an und bekommt die richtige.
@@ -60,11 +60,11 @@ export function WeatherRadarPreview({ label, detail, place, lat, lon, href, link
   const { x, y } = tileXY(lat, lon, Z);
   const tx = Math.floor(x);
   const ty = Math.floor(y);
-  // Beide Ebenen brauchen den CARTO-Schluessel, den der Kachelproxy serverseitig anhaengt
-  // (tile-allowlist.withCartoKey / Java UpstreamProxyService.withCartoKey). Ohne ihn traegt
-  // jede Kachel den Aufdruck "API KEY REQUIRED" — gesehen am 21.09.2026 an Can Tho, bei
-  // echtem Regen, und danach auf allen Karten der Seite.
-  const layer = scheme === "light" ? "voyager_nolabels" : "dark_nolabels";
+  // Esri statt CARTO (v1.35.27): CARTO verlangt einen API-Schluessel und liefert ohne ihn
+  // jede Kachel mit dem Aufdruck "API KEY REQUIRED" — mit Status 200, also lautlos. Erst am
+  // 21.09.2026 an Can Tho gesehen, am 27.09. immer noch live. Der Schluessel war nie der
+  // richtige Hebel: Esri traegt die Satelliten- und Strassenkarte schon und braucht keinen.
+  const service = scheme === "light" ? "graylight" : "graydark";
 
   // Ein 3x3-Raster um die Kachel des Ortes, so verschoben, dass der Ort in der Mitte der
   // sichtbaren Flaeche liegt. Ohne die Verschiebung saesse er irgendwo am Rand — die
@@ -101,7 +101,8 @@ export function WeatherRadarPreview({ label, detail, place, lat, lon, href, link
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 key={`${dx},${dy}`}
-                src={`/api/tiles/carto/${layer}/${Z}/${tx + dx}/${ty + dy}.png`}
+                // ACHTUNG Reihenfolge: Esri adressiert z/y/x, CARTO adressierte z/x/y.
+                src={`/api/tiles/arcgis/${service}/${Z}/${ty + dy}/${tx + dx}`}
                 alt=""
                 width={TILE}
                 height={TILE}

@@ -37,6 +37,7 @@ import {
   BASEMAP_LIST,
   DEFAULT_BASEMAP,
   baseTilesFor,
+  imageryLabelTiles,
   isBasemapKey,
   type BasemapKey,
 } from "@/lib/map-styles";
@@ -98,7 +99,7 @@ interface PlaceLabel {
   country: boolean;
 }
 
-const carto = (layer: string): string[] => [`/api/tiles/carto/${layer}/{z}/{x}/{y}.png`];
+
 
 /** Initial MapLibre style: base + labels rasters for the default basemap. Radar /
  *  field overlays are inserted later, BELOW the labels layer (so place names stay
@@ -125,7 +126,7 @@ function buildInitialStyle(key: BasemapKey): StyleSpecification {
       },
       // Seeded with dark labels; setTiles swaps these per style (or the layer is
       // hidden for self-labelled basemaps like streets / NatGeo).
-      labels: { type: "raster", tiles: bm.labels ?? carto("dark_only_labels"), tileSize: 256 },
+      labels: { type: "raster", tiles: bm.labels ?? imageryLabelTiles(), tileSize: 256 },
     },
     layers: [
       { id: "bg", type: "background", paint: { "background-color": bm.bg } },
