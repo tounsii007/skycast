@@ -322,10 +322,17 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
   }
 
   Widget _countryButton(BuildContext context, List<City> all) {
-    return GestureDetector(
+    return Semantics(
+      button: true,
+      label: '${context.l10n.t('outlook.country')}: $_cc',
+      excludeSemantics: true,
+      child: Material(
+      color: Colors.transparent,
+      child: InkWell(
+      borderRadius: BorderRadius.circular(14),
       onTap: () => _pickCountry(context, all),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
         decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.border)),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Text(flagEmoji(_cc), style: const TextStyle(fontSize: 20)),
@@ -334,31 +341,26 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
           Icon(Icons.expand_more_rounded, color: AppColors.inkDim, size: 20),
         ]),
       ),
+      ),
+      ),
     );
   }
 
   Widget _daySelector(BuildContext context) {
     final l = context.l10n;
     final labels = [l.t('outlook.today'), l.t('outlook.tomorrow'), '+2'];
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.border)),
-      child: Row(mainAxisSize: MainAxisSize.min, children: List.generate(3, (i) {
-        final active = _day == i;
-        return GestureDetector(
-          onTap: () {
-            setState(() => _day = i);
-            final all = ref.read(worldCitiesProvider).asData?.value;
-            final outlines = ref.read(countryOutlinesProvider).asData?.value;
-            if (all != null && outlines != null) _load(all, outlines);
-          },
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
-            decoration: BoxDecoration(color: active ? AppColors.primary : Colors.transparent, borderRadius: BorderRadius.circular(9)),
-            child: Text(labels[i], style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: active ? Colors.white : AppColors.inkDim)),
-          ),
-        );
-      })),
+    // It sits beside the country button with no width of its own, so the segments
+    // size to their labels rather than sharing a width that is not there.
+    return SegmentedRow<int>(
+      value: _day,
+      expanded: false,
+      onChanged: (i) {
+        setState(() => _day = i);
+        final all = ref.read(worldCitiesProvider).asData?.value;
+        final outlines = ref.read(countryOutlinesProvider).asData?.value;
+        if (all != null && outlines != null) _load(all, outlines);
+      },
+      segments: [for (var i = 0; i < 3; i++) Segment(i, label: labels[i])],
     );
   }
 

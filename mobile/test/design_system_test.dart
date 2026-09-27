@@ -157,6 +157,25 @@ void main() {
       }
     });
 
+    testWidgets('it lays out beside something else, where there is no width to share',
+        (t) async {
+      // An Expanded child in an unbounded Row cannot be laid out at all, which is what
+      // a segmented row next to a Spacer would be. `expanded: false` sizes each
+      // segment to its own label instead.
+      await t.pumpWidget(_host(Row(children: [
+        const Text('country'),
+        const Spacer(),
+        SegmentedRow<int>(
+          value: 0,
+          expanded: false,
+          onChanged: (_) {},
+          segments: const [Segment(0, label: 'Today'), Segment(1, label: 'Tomorrow')],
+        ),
+      ])));
+      expect(t.takeException(), isNull);
+      expect(find.text('Tomorrow'), findsOneWidget);
+    });
+
     testWidgets('an icon-only segment still names itself', (t) async {
       final handle = t.ensureSemantics();
       await t.pumpWidget(_host(SegmentedRow<String>(

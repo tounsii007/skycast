@@ -34,11 +34,17 @@ class SegmentedRow<T> extends StatelessWidget {
   final T value;
   final ValueChanged<T> onChanged;
 
+  /// Share the available width between the segments. Pass false where the row sits
+  /// beside something else and has no width of its own to divide — an Expanded child
+  /// in an unbounded Row cannot be laid out at all.
+  final bool expanded;
+
   const SegmentedRow({
     super.key,
     required this.segments,
     required this.value,
     required this.onChanged,
+    this.expanded = true,
   });
 
   @override
@@ -51,10 +57,12 @@ class SegmentedRow<T> extends StatelessWidget {
         border: Border.all(color: AppColors.border),
       ),
       child: Row(
+        mainAxisSize: expanded ? MainAxisSize.max : MainAxisSize.min,
         children: [
           for (final s in segments)
-            Expanded(
-              child: Semantics(
+            _maybeExpanded(
+              expanded,
+              Semantics(
                 inMutuallyExclusiveGroup: true,
                 selected: s.value == value,
                 button: true,
@@ -80,6 +88,9 @@ class SegmentedRow<T> extends StatelessWidget {
                             : Colors.transparent,
                         borderRadius: BorderRadius.circular(Rd.chip),
                       ),
+                      padding: expanded
+                          ? EdgeInsets.zero
+                          : const EdgeInsets.symmetric(horizontal: Sp.md),
                       child: s.icon != null
                           ? Icon(
                               s.icon,
@@ -105,4 +116,7 @@ class SegmentedRow<T> extends StatelessWidget {
       ),
     );
   }
+
+  static Widget _maybeExpanded(bool expanded, Widget child) =>
+      expanded ? Expanded(child: child) : child;
 }

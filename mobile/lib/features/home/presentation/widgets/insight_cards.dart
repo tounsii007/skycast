@@ -40,11 +40,17 @@ class AiSummaryCard extends ConsumerWidget {
           const SizedBox(height: 12),
           Text(summarize(ctx), style: TextStyle(fontSize: 13.5, height: 1.5, color: AppColors.inkSoft)),
           const SizedBox(height: 12),
-          GestureDetector(
+          Semantics(
+            button: true,
+            label: context.l10n.t('lbl.askCopilot'),
+            child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+            borderRadius: BorderRadius.circular(14),
             onTap: () => ref.read(navIndexProvider.notifier).set(2),
             child: Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 11),
+              padding: const EdgeInsets.symmetric(vertical: 13),
               decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(14)),
               child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Text(context.l10n.t('lbl.askCopilot'), style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.primary)),
@@ -56,6 +62,8 @@ class AiSummaryCard extends ConsumerWidget {
                 ),
               ]),
             ),
+          ),
+          ),
           ),
         ],
       ),

@@ -126,9 +126,9 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
   }
 
   Widget _slot(AppLocalizations l, GeoPlace? p, bool isA) {
-    return GestureDetector(
-      onTap: () => _pick(isA),
-      child: GlassCard(
+    return GlassCard(
+        onTap: () => _pick(isA),
+        semanticLabel: p?.name ?? l.t(isA ? 'cmp.pickA' : 'cmp.pickB'),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
         child: Column(children: [
           Icon(p == null ? Icons.add_location_alt_outlined : Icons.location_on_rounded,
@@ -145,7 +145,6 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
             Text(p.country, maxLines: 1, overflow: TextOverflow.ellipsis,
                 style: TextStyle(fontSize: 11.5, color: AppColors.inkDim)),
         ]),
-      ),
     );
   }
 
