@@ -44,6 +44,15 @@ const METRIC_UNIT_LABELS: Record<string, { speed?: string; distance?: string; pr
   da: { speed: "km/t" },
   nb: { speed: "km/t" },
   is: { speed: "km/klst" },
+  // Griechisch steht hier NUR mit der Entfernung, und das ist der Punkt: die Tabelle ist je
+  // Einheit gebaut (vier Felder), die Erhebung oben hat aber nur die GESCHWINDIGKEIT gezaehlt
+  // und daraus "el schreibt das SI-Symbol" verallgemeinert. Fuer die Geschwindigkeit stimmt
+  // das (40:7 fuer km/h, χλμ./ώρα wirkt altmodisch) und bleibt so. Die Entfernung stimmt
+  // dagegen 32:24 fuer "χλμ." — in compare-context-locales.ts sogar 6:0 —, und Niederschlag
+  // und Schnee sind in der griechischen Meteorologie ohnehin mm und cm.
+  // Nachgetragen am 27.09.2026 nach zwei Muttersprachler-Toren; `distanceUnit` wird heute
+  // nirgends aufgerufen, die Festlegung kostet also nichts und haelt die Drift auf.
+  el: { distance: "χλμ." },
 };
 
 /** Accepts a bare code ("ru") or a BCP-47 tag ("ru-RU") — both name one language. */

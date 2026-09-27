@@ -74,6 +74,14 @@ describe("speedUnit / distanceUnit / precipUnit / snowUnit", () => {
     expect(precipUnit("metric", "da")).toBe("mm");
     expect(snowUnit("metric", "is")).toBe("cm");
     expect(precipUnit("imperial", "ru")).toBe("in");
+    // Griechisch ist der Fall, an dem die Tabelle ihre Bauart beweist: je Einheit eine
+    // eigene Antwort. Die Entfernung stimmt 32:24 fuer "χλμ.", die Geschwindigkeit 40:7
+    // fuer "km/h" — beides gleichzeitig, und der Eintrag darf das eine nicht ans andere
+    // koppeln. Steht hier, damit ein spaeteres `el: { speed: … }` sofort rot wird.
+    expect(distanceUnit("metric", "el")).toBe("χλμ.");
+    expect(speedUnit("metric", "el")).toBe("km/h");
+    expect(precipUnit("metric", "el")).toBe("mm");
+    expect(snowUnit("metric", "el")).toBe("cm");
   });
 });
 

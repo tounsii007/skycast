@@ -510,7 +510,7 @@ export const FLOOD_HYDRO_LOCALES: Partial<Record<PageLang, Record<string, string
     "hydro.return5": "Πενταετής πλημμύρα",
     "hydro.return20": "Εικοσαετής πλημμύρα",
     "hydro.currentMarker": "Τρέχουσα",
-    "hydro.snapNote": "Οι μετρήσεις αφορούν την πλησιέστερη μοντελοποιημένη κοίτη ποταμού, περίπου {km} km από το κέντρο της τοποθεσίας.",
+    "hydro.snapNote": "Οι μετρήσεις αφορούν την πλησιέστερη μοντελοποιημένη κοίτη ποταμού, περίπου {km} χλμ. από το κέντρο της τοποθεσίας.",
     "hydro.snapOnSite": "Οι μετρήσεις αφορούν την κοίτη του ποταμού σε αυτήν την τοποθεσία.",
     "hydro.source": "Η παροχή του ποταμού προσομοιώνεται από το μοντέλο GloFAS της Copernicus Emergency Management Service και παρέχεται μέσω Open-Meteo. Είναι ενδεικτική εκτίμηση μοντέλου, ενημερώνεται καθημερινά — όχι επίσημη πρόγνωση πλημμύρας.",
     "hydro.reference": "Περίοδος αναφοράς {start}–{end}",
