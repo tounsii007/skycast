@@ -75,7 +75,14 @@ class ViewHeader extends StatelessWidget {
         ),
         if (trailing != null) ...[
           const SizedBox(width: Sp.sm),
-          trailing!,
+          // MEASURED: an unbounded trailing slot took 278 of the row's 358 px and left
+          // the title 1.5 px, so "Weather Copilot" wrapped to one character per line and
+          // the head grew to 777 px tall. A badge beside a page title is a badge; it gets
+          // a third of the row and ellipsises inside it.
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 120),
+            child: trailing!,
+          ),
         ],
       ],
     );

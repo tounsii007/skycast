@@ -122,8 +122,12 @@ class CurrentHero extends StatelessWidget {
                   ),
                 ),
               ),
-              const Spacer(),
-              Flexible(
+              // Expanded, not Spacer + Flexible. Both of those carry flex 1, so they split
+              // the leftover width down the middle: the text column got 44 px of the 199
+              // available and its hi/lo row overflowed by 66 px on a 390 px phone. One
+              // tight flex child takes the remainder, and `crossAxisAlignment.end` inside
+              // the column keeps the text against the right edge exactly as before.
+              Expanded(
                 child: Padding(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: Column(
@@ -150,7 +154,12 @@ class CurrentHero extends StatelessWidget {
                       ),
                       if (today != null) ...[
                         const SizedBox(height: 2),
-                        Row(
+                        // Four fixed-width pieces with nothing to ellipsise: at a raised
+                        // system font the row has no way to give, so it shrinks instead.
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerEnd,
+                          child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
@@ -179,6 +188,7 @@ class CurrentHero extends StatelessWidget {
                               ),
                             ),
                           ],
+                        ),
                         ),
                       ],
                     ],

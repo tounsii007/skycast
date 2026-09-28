@@ -229,17 +229,29 @@ class _AiScreenState extends ConsumerState<AiScreen> {
   /// head had also stopped looking like one: 17 px against the frame's 24, and inkDim
   /// against inkSoft. It is the same head, in the same widget, with the score badge in
   /// the slot that badge asked for.
-  Widget _header(int score) => Padding(
+  Widget _header(int score) {
+    final l = context.l10n;
+    final verdict = score >= 75
+        ? l.t('score.great')
+        : score >= 50
+            ? l.t('score.good')
+            : l.t('score.poor');
+    return Padding(
         padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.sm + 2, Sp.gutter, Sp.xs + 2),
         child: ViewHeader(
           icon: Icons.auto_awesome,
           title: context.l10n.t('title.copilot'),
           description: context.l10n.t('sub.copilot'),
           brand: true,
-          // Was a bare English literal; the key is translated in all 34 tables.
-          trailing: Pill('${context.l10n.t('sec.outdoor')} $score', tint: AppColors.success),
+          // `sec.outdoor` is a SECTION HEADING ("Outdoor conditions",
+          // "Outdoor-Bedingungen") and it never fitted a badge: it is the string that
+          // starved the title above. The verdict word is what the score gauge under the
+          // head already says, in one or two words in every language, and the tint
+          // carries the rest.
+          trailing: Pill('$score · $verdict', tint: scoreHue(score)),
         ),
       );
+  }
 
   Widget _bubble(_Msg m) {
     return Align(

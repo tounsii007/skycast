@@ -107,7 +107,7 @@ prove the way out survives there. All seven bottom sheets take `SheetScaffold`.
 
 Landed as v1.55.0–v1.58.7 in thirty-three iterations;
 `test/ui_consistency_guard_test.dart` holds nineteen rules, and the whole suite is
-900 tests.
+916 tests.
 
 What the guard forbids, in one list: shouted headings, eyebrow letter-spacing under
 12 px, `SectionLabel`, emoji painted as text, text under 10 px, a hand-built icon tile,
