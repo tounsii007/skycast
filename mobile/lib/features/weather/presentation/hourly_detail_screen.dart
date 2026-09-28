@@ -99,8 +99,15 @@ class HourlyDetailScreen extends ConsumerWidget {
       child: Row(children: [
         Expanded(
           flex: 3,
+          // The time had no Flexible beside a fixed gap and an icon, so every one of
+          // the 246 text nodes on this page ran off the right edge from 1.15x.
           child: Row(children: [
-            Text(time, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.ink)),
+            Flexible(
+              child: Text(time,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.ink)),
+            ),
             const SizedBox(width: 8),
             Icon(weatherIconData(h.weatherCode, isDay: h.isDay), size: 16, color: AppColors.inkSoft),
           ]),

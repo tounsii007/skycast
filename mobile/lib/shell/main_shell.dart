@@ -139,7 +139,13 @@ class _GlassNavBar extends ConsumerWidget {
                               children: [
                                 Icon(item.icon, size: 22, color: active ? AppColors.primary : AppColors.inkDim),
                                 const SizedBox(height: 3),
-                                Text(context.l10n.t(item.label), style: TextStyle(fontSize: 10, fontWeight: active ? FontWeight.w700 : FontWeight.w500, color: active ? AppColors.primary : AppColors.inkDim)),
+                                Text(context.l10n.t(item.label),
+                                    // ~59 px per tab at 390 px wide. 'Entdecken' needs
+                                    // 51, Greek 'Εξερεύνηση' 57 — the tightest place in
+                                    // the app was the only label with no limit.
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(fontSize: 10, fontWeight: active ? FontWeight.w700 : FontWeight.w500, color: active ? AppColors.primary : AppColors.inkDim)),
                               ],
                             ),
                           ),

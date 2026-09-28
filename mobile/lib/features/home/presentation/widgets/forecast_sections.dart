@@ -10,6 +10,7 @@ import '../../../../core/utils/weather_codes.dart';
 import '../../../../core/widgets/glass_card.dart';
 import '../../../../core/widgets/weather_glyph.dart';
 import '../../../../core/design/section_heading.dart';
+import '../../../../core/design/tokens.dart';
 import '../../../weather/domain/entities/weather_entities.dart';
 
 class HourlyStrip extends StatelessWidget {
@@ -45,7 +46,9 @@ class HourlyStrip extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           SizedBox(
-            height: 104,
+            // 104 was fixed and the three text rows inside were not: at 1.15x this
+            // overflowed by 3 px, at 2.0x by 79 px.
+            height: scaledHeight(context, 104),
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 6),

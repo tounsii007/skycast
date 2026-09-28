@@ -225,7 +225,11 @@ class SevereScreen extends ConsumerWidget {
             GlyphTile(a.icon, size: IconTileSize.md, tint: color),
             const SizedBox(width: 10),
             Expanded(child: Text(l.t(a.titleKey), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: color))),
-            Pill('${l.t('lbl.estimated')} · ${l.t('sev.${a.severity.name}')}', tint: color),
+            // Non-flexible beside an Expanded title, and the sev.* values are
+            // CAPITALS — the widest type in the app. It took up to 36 % of the row.
+            Flexible(
+              child: Pill('${l.t('lbl.estimated')} · ${l.t('sev.${a.severity.name}')}', tint: color),
+            ),
           ]),
           const SizedBox(height: 8),
           Text(detail, style: TextStyle(fontSize: 13, height: 1.45, color: AppColors.inkSoft)),

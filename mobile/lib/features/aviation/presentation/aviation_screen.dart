@@ -15,6 +15,7 @@ import '../../../core/design/section_heading.dart';
 import '../../../core/design/view_scaffold.dart';
 import '../../../core/design/notice.dart';
 import '../../../core/design/explore_more.dart';
+import '../../../core/design/metric_tile.dart';
 import '../../../shell/view_links.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../data/aviation_data.dart';
@@ -172,12 +173,13 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
   Widget _perfTiles(AppLocalizations l, AviationData a) {
     final da = densityAltitudeFt(a.qnh, a.temp);
     final gust = (kmhToKt(a.gust) - kmhToKt(a.wind)).clamp(0, 999);
-    return Row(children: [
-      Expanded(child: _miniStat(l.t('fw.densityAltitude'), '${da.round()} ft', da > 3000 ? AppColors.warning : AppColors.ink)),
-      const SizedBox(width: 10),
-      Expanded(child: _miniStat(l.t('fw.freezingLevel'), '${mToFt(a.freezingLevel).round()} ft', AppColors.cold)),
-      const SizedBox(width: 10),
-      Expanded(child: _miniStat(l.t('fw.gustFactor'), '${gust.round()} kt', gust >= 10 ? AppColors.danger : AppColors.ink)),
+    // Three across a phone left 88,7 px for an 11-px label: 'Density altitude' needs
+    // 75, Hungarian 'Sűrűségi magasság' 97, Greek more. That is the case MetricGrid
+    // exists for, and the one the climate view next door already avoids with a comment.
+    return MetricGrid([
+      _miniStat(l.t('fw.densityAltitude'), '${da.round()} ft', da > 3000 ? AppColors.warning : AppColors.ink),
+      _miniStat(l.t('fw.freezingLevel'), '${mToFt(a.freezingLevel).round()} ft', AppColors.cold),
+      _miniStat(l.t('fw.gustFactor'), '${gust.round()} kt', gust >= 10 ? AppColors.danger : AppColors.ink),
     ]);
   }
 

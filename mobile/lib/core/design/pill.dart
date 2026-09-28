@@ -64,13 +64,20 @@ class Pill extends StatelessWidget {
             ),
             const SizedBox(width: 5),
           ],
-          Text(
-            text,
-            style: TextStyle(
-              fontSize: 11.5,
-              fontWeight: FontWeight.w700,
-              height: 1.2,
-              color: c,
+          // A pill states one short fact. Without a limit it takes whatever width its
+          // text asks for, and beside an Expanded title that is the title's width it
+          // takes — up to 36 % of the row for the severe card's CAPITALS.
+          Flexible(
+            child: Text(
+              text,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 11.5,
+                fontWeight: FontWeight.w700,
+                height: 1.2,
+                color: c,
+              ),
             ),
           ),
         ],

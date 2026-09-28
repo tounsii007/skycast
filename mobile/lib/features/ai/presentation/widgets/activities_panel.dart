@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/glass_card.dart';
+import '../../../../core/design/tokens.dart';
 import '../../domain/activity_score.dart';
 import '../../domain/copilot_engine.dart';
 import 'recommendations_panel.dart' show scoreHue;
@@ -79,7 +80,8 @@ class ActivitiesPanel extends StatelessWidget {
             ),
           ),
           SizedBox(
-            height: 128,
+            // Same fault as the hour strip: 40 px of text in a rigid 128.
+            height: scaledHeight(context, 128),
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 2),
