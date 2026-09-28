@@ -110,14 +110,14 @@ class _AviationScreenState extends ConsumerState<AviationScreen> {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('${l.t('fw.ceiling')}: $ceil', style: TextStyle(fontSize: 13, color: AppColors.inkSoft)),
                 const SizedBox(height: 2),
-                Text('${l.t('fw.visibility')}: ${visSm.toStringAsFixed(1)} SM', style: TextStyle(fontSize: 13, color: AppColors.inkSoft)),
+                Text('${l.t('lbl.visibility')}: ${visSm.toStringAsFixed(1)} SM', style: TextStyle(fontSize: 13, color: AppColors.inkSoft)),
               ]),
             ),
           ]),
           const SizedBox(height: 14),
           _thresholdScale(l.t('fw.ceiling'), a.ceilingFt.isFinite ? a.ceilingFt : 3500, 3500, const [500, 1000, 3000], bandColors),
           const SizedBox(height: 10),
-          _thresholdScale(l.t('fw.visibility'), visSm, 6, const [1, 3, 5], bandColors),
+          _thresholdScale(l.t('lbl.visibility'), visSm, 6, const [1, 3, 5], bandColors),
         ],
       ),
     );

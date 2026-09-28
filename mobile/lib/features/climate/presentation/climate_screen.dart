@@ -202,7 +202,7 @@ class ClimateScreen extends ConsumerWidget {
         _stat(l.t('clim.ice'), '${c.ice}', AppColors.primary),
         _stat(l.t('clim.summer'), '${c.summer}', AppColors.warning),
         _stat(l.t('clim.hot'), '${c.hot}', AppColors.hot),
-        _stat(l.t('clim.tropicalNights'), '${c.tropical}', AppColors.violet),
+        _stat(l.t('clim.tropical'), '${c.tropical}', AppColors.violet),
       ]);
 
   Widget _records(AppLocalizations l, ClimateData c, UnitSystem units) {

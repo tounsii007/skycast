@@ -493,7 +493,7 @@ void main() {
     test('thunder suggests indoor plans', () {
       final acts = recommendations(ctxWith(code: 95, feels: 18)).activity;
       expect(acts.map((a) => a.title),
-          containsAll(<String>['Visit a museum', 'Catch a movie']));
+          containsAll(<String>['Visit a museum', 'Catch a film']));
     });
 
     test('a hot clear day suggests swimming + shade', () {
