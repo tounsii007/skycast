@@ -845,6 +845,14 @@ class _Ticks extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      // Pinned LTR, like the map legend does for the same reason
+      // (cities_screen `_OverlaySelector`): the painters beside this row are
+      // PHYSICAL — `x = i * (cellW + gap)` puts index 0 at x=0 whatever the
+      // script — while a bare Row mirrors with the text direction. In ar/fa that
+      // put every label over the mirrored cell: in the climate strip, with
+      // tickEvery: 1, all twelve months were swapped. Only the ORDER is pinned;
+      // each label still takes its own direction from the ambient one.
+      textDirection: TextDirection.ltr,
       children: List.generate(count, (i) {
         return Expanded(
           child: i % every == 0

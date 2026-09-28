@@ -198,14 +198,14 @@ class CopilotRecommendations extends StatelessWidget {
 
   Widget _group(String title, Color color, List<Recommendation> items) {
     return GlassCard(
-      padding: const EdgeInsets.fromLTRB(0, 14, 14, 14),
+      padding: const EdgeInsetsDirectional.fromSTEB(0, 14, 14, 14),
       child: IntrinsicHeight(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Container(
               width: 3,
-              margin: const EdgeInsets.only(right: 14),
+              margin: const EdgeInsetsDirectional.only(end: 14),
               decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(2)),
             ),
             Expanded(

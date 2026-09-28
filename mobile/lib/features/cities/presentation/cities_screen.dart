@@ -916,7 +916,7 @@ class _Timeline extends StatelessWidget {
                     borderRadius: BorderRadius.circular(9),
                     onTap: onSpeed,
                     child: Container(
-                      margin: const EdgeInsets.only(right: 6),
+                      margin: const EdgeInsetsDirectional.only(end: 6),
                       height: 40,
                       alignment: Alignment.center,
                       padding: const EdgeInsets.symmetric(horizontal: 10),

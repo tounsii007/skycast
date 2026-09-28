@@ -58,6 +58,15 @@ const _gesturesNotButtons = {
   'main_shell.dart',
 };
 
+/// Files whose physical geometry is correct, each for a stated reason.
+///
+/// Empty on purpose: the first run of the rule turned up exactly two real offenders
+/// (both fixed) and no case that deserved an exception. A gradient's
+/// `begin: Alignment.centerLeft` never reaches this list because the rule only looks
+/// at `alignment:` — a temperature ramp must not mirror, and saying so in the regex
+/// is better than saying it in an allow-list.
+const _physicalOnPurpose = <String>{};
+
 /// Views where an emoji IS the content, not a stand-in for an icon.
 const _emojiIsTheContent = {
   // The language picker lists flags. A flag emoji is the flag; Material has no
@@ -213,6 +222,48 @@ void main() {
       isEmpty,
       reason: 'Use IconAction, SelectChip, SegmentedRow, GlassCard(onTap:) — or wrap '
           'it in Semantics(button: true, label: …) + InkWell:\n${offenders.join('\n')}',
+    );
+  });
+
+  test('no view measures space from the left or the right', () {
+    // The app ships Arabic and Farsi. `EdgeInsets.only(left:/right:)` is physical, so a
+    // gap meant to sit before a label sits after it in ar/fa; the directional API says
+    // start/end and swaps with the script. Four of these were live until v1.58.2 — the
+    // accent bar of the copilot groups, the rank badge in explore, the band dot in
+    // climate, the radar speed button — all of them in widgets whose Row DOES mirror.
+    //
+    // fromLTRB is the same fault with a shorter name; Alignment.centerLeft/centerRight
+    // and Positioned(left:/right:) round out the class.
+    // Only ASYMMETRIC geometry is a defect. `fromLTRB(16, 8, 16, 0)` has the same gap
+    // on both sides and reads identically in every script; flagging it would bury the
+    // four that matter under forty that do not. Likewise a gradient's
+    // `begin: Alignment.centerLeft` describes a ramp, not a reading order — a
+    // temperature scale must NOT mirror.
+    final onlySide = RegExp(r'EdgeInsets\.only\(\s*(?:left|right):');
+    final ltrb = RegExp(r'EdgeInsets\.fromLTRB\(\s*([^,]+),[^,]+,\s*([^,]+),');
+    final align = RegExp(r'alignment:\s*Alignment\.(centerLeft|centerRight)');
+    final positioned = RegExp(r'Positioned\(\s*(?:left|right):');
+
+    final offenders = <String>[];
+    for (final f in _painting()) {
+      if (_physicalOnPurpose.contains(f.name)) continue;
+      final lines = _codeLines(f.code);
+      for (var i = 0; i < lines.length; i++) {
+        final ln = lines[i];
+        var hit = onlySide.hasMatch(ln) || align.hasMatch(ln) || positioned.hasMatch(ln);
+        if (!hit) {
+          final m = ltrb.firstMatch(ln);
+          // Left and right written the same way: symmetric, therefore direction-neutral.
+          if (m != null && m.group(1)!.trim() != m.group(2)!.trim()) hit = true;
+        }
+        if (hit) offenders.add('${f.path}:${i + 1}  ${ln.trim()}');
+      }
+    }
+    expect(
+      offenders,
+      isEmpty,
+      reason: 'Use EdgeInsetsDirectional / AlignmentDirectional / PositionedDirectional '
+          'so ar and fa get the gap on the right side:\n${offenders.join('\n')}',
     );
   });
 

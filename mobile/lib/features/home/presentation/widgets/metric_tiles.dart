@@ -94,8 +94,9 @@ class PollenMiniCard extends StatelessWidget {
               style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
         ])),
         Pill(band, tint: color),
-        Icon(Directionality.of(context) == TextDirection.rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
-            size: 20, color: AppColors.inkDim),
+        // chevron_right carries matchTextDirection, so Flutter mirrors it itself;
+        // choosing the left glyph in RTL mirrored it a second time and pointed back.
+        Icon(Icons.chevron_right_rounded, size: 20, color: AppColors.inkDim),
       ]),
     );
   }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:ui' as ui show TextDirection;
+
 import 'package:intl/intl.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
@@ -101,7 +103,8 @@ class LongrangeScreen extends ConsumerWidget {
             Text(l.t('lr.deterministic'), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
             const SizedBox(height: 4),
             Row(children: [
-              Icon(Icons.trending_up_rounded, size: 16, color: trend.$2),
+              // Pinned: the arrow states a direction in the DATA, not in the script.
+              Icon(Icons.trending_up_rounded, size: 16, color: trend.$2, textDirection: ui.TextDirection.ltr),
               const SizedBox(width: 6),
               Text(trend.$1, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: trend.$2)),
             ]),

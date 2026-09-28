@@ -261,7 +261,8 @@ class ProfileScreen extends ConsumerWidget {
           const SizedBox(width: 4),
           Builder(
             builder: (context) => Icon(
-              Directionality.of(context) == TextDirection.rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+              // Flutter mirrors this glyph itself (matchTextDirection).
+              Icons.chevron_right_rounded,
               color: AppColors.inkDim,
               size: 20,
             ),

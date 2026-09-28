@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:ui' as ui show TextDirection;
+
 import 'package:intl/intl.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
@@ -93,7 +95,9 @@ class ClimateScreen extends ConsumerWidget {
               style: TextStyle(fontSize: 34, fontWeight: FontWeight.w800, color: color)),
         ]),
         const Spacer(),
-        Icon(warm ? Icons.trending_up_rounded : Icons.trending_down_rounded, size: 40, color: color),
+        // Pinned: the arrow states a direction in the DATA, not in the script.
+        Icon(warm ? Icons.trending_up_rounded : Icons.trending_down_rounded,
+            size: 40, color: color, textDirection: ui.TextDirection.ltr),
       ]),
     );
   }
@@ -179,7 +183,7 @@ class ClimateScreen extends ConsumerWidget {
   }
 
   Widget _bandDot(String label, Color color) => Padding(
-        padding: const EdgeInsets.only(left: 10),
+        padding: const EdgeInsetsDirectional.only(start: 10),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           Container(width: 8, height: 8, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
           const SizedBox(width: 4),

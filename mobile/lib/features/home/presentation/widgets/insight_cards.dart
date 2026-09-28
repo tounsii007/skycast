@@ -56,7 +56,8 @@ class AiSummaryCard extends ConsumerWidget {
                 Text(context.l10n.t('lbl.askCopilot'), style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: AppColors.primary)),
                 const SizedBox(width: 6),
                 Icon(
-                  Directionality.of(context) == TextDirection.rtl ? Icons.arrow_back_rounded : Icons.arrow_forward_rounded,
+                  // arrow_forward carries matchTextDirection — Flutter turns it.
+                  Icons.arrow_forward_rounded,
                   size: 16,
                   color: AppColors.primary,
                 ),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'dart:ui' as ui show TextDirection;
+
 import 'package:intl/intl.dart';
 
 import '../../../core/l10n/app_localizations.dart';
@@ -323,7 +325,11 @@ class _TrendCard extends StatelessWidget {
       l.t('hydro.trendSection'),
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Icon(dirIcon, size: 18, color: dirColor),
+          // trending_* carry matchTextDirection, so Flutter mirrors them in ar/fa — but the
+          // chart beside them is painted physically and does not mirror. In one card the two
+          // then point opposite ways. The arrow states a direction in the DATA, not in the
+          // script, so it is pinned.
+          Icon(dirIcon, size: 18, color: dirColor, textDirection: ui.TextDirection.ltr),
           const SizedBox(width: 8),
           Text(dirText,
               style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700, color: dirColor)),

@@ -424,7 +424,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
               Container(
                 width: 22,
                 height: 22,
-                margin: const EdgeInsets.only(right: 10),
+                margin: const EdgeInsetsDirectional.only(end: 10),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(color: sl.color.withValues(alpha: 0.14), shape: BoxShape.circle),
                 child: Text('${i + 1}', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: sl.color)),
