@@ -432,6 +432,25 @@ void main() {
     expect(RegExp(r'\bshowAppSheet[<(]').allMatches(all).length, greaterThanOrEqualTo(7));
   });
 
+  test('nobody writes a fifth compass by hand', () {
+    // There were four: a sixteen-point table in units.dart, an eight-point one inside
+    // severe_screen, and the axis letters of two separate canvas dials. Each was correct
+    // English and each pointed a Greek reader — whose Ν is south — the wrong way. The
+    // rose is per language now, and a hardcoded cardinal is how that would come undone.
+    final offenders = <String>[];
+    for (final f in Directory('lib').listSync(recursive: true).whereType<File>()) {
+      final path = f.path.replaceAll(r'\', '/');
+      if (!path.endsWith('.dart') || path.endsWith('utils/compass.dart')) continue;
+      final code = _codeLines(f.readAsStringSync()).join('\n');
+      // A list literal of cardinals, in any of the four shapes the app had.
+      if (RegExp(r"""\[\s*'N'\s*,\s*'(NNE|NE|E)'""").hasMatch(code) ||
+          RegExp(r"""\(\s*'N'\s*,\s*-?\d""").hasMatch(code)) {
+        offenders.add('$path: hardcodes a compass rose');
+      }
+    }
+    expect(offenders, isEmpty, reason: offenders.join('\n'));
+  });
+
   test('the glyph tiles are the ones actually in use', () {
     final all = _painting().map((f) => _codeLines(f.code).join('\n')).join('\n');
     expect(RegExp(r'\bGlyphTile\(').allMatches(all).length, greaterThanOrEqualTo(8));

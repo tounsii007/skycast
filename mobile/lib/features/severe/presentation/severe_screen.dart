@@ -3,6 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/compass.dart';
 import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/charts.dart';
 import '../../../core/widgets/error_retry.dart';
@@ -96,15 +97,15 @@ class SevereScreen extends ConsumerWidget {
     );
   }
 
-  static const _compass = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
-
   /// Steering-wind (storm-motion) readout: the direction weather is being carried,
   /// with a rotated arrow. Mirrors the web SevereView StormMotion (simplified — uses the
   /// surface wind as the steering proxy).
   Widget _stormMotion(AppLocalizations l, Forecast forecast) {
     final c = forecast.current;
     final calm = c.windSpeed < 3;
-    final card = _compass[(((c.windDirection % 360) + 22.5) ~/ 45) % 8];
+    // Was a second, English-only eight-point table. Taking the coarse token from the
+    // one rose is also what keeps the two from ever disagreeing.
+    final card = compassLtr(compassCardinal(c.windDirection, l.code), l.code);
     return GlassCard(
       child: Row(children: [
         Icon(Icons.navigation_rounded, size: 22, color: AppColors.primary),

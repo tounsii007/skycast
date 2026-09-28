@@ -412,7 +412,7 @@ String answerIntent(String intent, CopilotContext ctx) {
     case 'allergy':
       return recommendations(ctx).allergy.map((r) => '${r.icon} ${r.title} — ${r.detail}').join('  ');
     case 'wind':
-      return l.fmt('a.wind', {'wind': fmtSpeed(c.windSpeed, ctx.units), 'spd': spd, 'dir': compass(c.windDirection), 'gust': fmtSpeed(c.windGusts, ctx.units)});
+      return l.fmt('a.wind', {'wind': fmtSpeed(c.windSpeed, ctx.units), 'spd': spd, 'dir': compassLtr(compass(c.windDirection, l.lang), l.lang), 'gust': fmtSpeed(c.windGusts, ctx.units)});
     case 'tomorrow':
       if (ctx.forecast.daily.length > 1) {
         final d = ctx.forecast.daily[1];

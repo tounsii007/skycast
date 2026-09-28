@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 import '../theme/app_colors.dart';
+import '../utils/compass.dart';
 
 /// Shared chart primitives — faithful Flutter ports of the WEATHERVIO web
 /// `ui/Sparkline`, `ui/HeatStrip`, `ui/BarSeries` and `ui/WindRose` components.
@@ -732,7 +734,10 @@ class WindRose extends StatelessWidget {
       child: SizedBox(
         width: size,
         height: size,
-        child: CustomPaint(painter: _RosePainter(rose, colorFor)),
+        // The dial reads the locale itself rather than taking a parameter: both call
+        // sites already sit under Localizations, and a forgotten argument at one of
+        // them is exactly how this label stayed English.
+        child: CustomPaint(painter: _RosePainter(rose, colorFor, context.l10n.code)),
       ),
     );
   }
@@ -741,7 +746,8 @@ class WindRose extends StatelessWidget {
 class _RosePainter extends CustomPainter {
   final List<RoseSector> rose;
   final ColorForValue colorFor;
-  _RosePainter(this.rose, this.colorFor);
+  final String lang;
+  _RosePainter(this.rose, this.colorFor, this.lang);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -808,8 +814,9 @@ class _RosePainter extends CustomPainter {
 
     canvas.drawCircle(center, 2.4, Paint()..color = const Color(0xA6FFFFFF));
 
-    // Cardinal labels.
-    const labels = ['N', 'E', 'S', 'W'];
+    // Cardinal labels — the fourth hardcoded compass the app carried. In Greek north
+    // is B and south is N, so a fixed 'N' at the top pointed a Greek reader south.
+    final labels = compassAxis(lang);
     for (var i = 0; i < 4; i++) {
       final a = i * math.pi / 2 - math.pi / 2;
       final tp = TextPainter(
@@ -832,7 +839,7 @@ class _RosePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_RosePainter old) => old.rose != rose;
+  bool shouldRepaint(_RosePainter old) => old.rose != rose || old.lang != lang;
 }
 
 // --------------------------------------------------------------------------

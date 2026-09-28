@@ -1,6 +1,10 @@
 import 'dart:math' as math;
 import 'dart:ui';
 import '../theme/app_colors.dart';
+// The rose moved to compass.dart, per language: an English `N` printed to a Greek
+// reader whose own Ν means south pointed 180 degrees the wrong way. The re-export keeps
+// the five call sites importing what they already imported.
+export 'compass.dart' show compass, compassAxis, compassCardinal, compassLtr, compassRose;
 
 enum UnitSystem { metric, imperial }
 
@@ -25,12 +29,6 @@ double toPrecip(double mm, UnitSystem u) => u == UnitSystem.imperial ? mm / 25.4
 String precipUnit(UnitSystem u) => u == UnitSystem.imperial ? 'in' : 'mm';
 String fmtPrecip(double mm, UnitSystem u) =>
     u == UnitSystem.imperial ? toPrecip(mm, u).toStringAsFixed(2) : mm.toStringAsFixed(1);
-
-const _compass = [
-  'N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE',
-  'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW',
-];
-String compass(num deg) => _compass[((deg / 22.5).round()) % 16];
 
 /// Magnus-formula dew point (°C) from temperature (°C) and relative humidity (%).
 double dewPoint(double t, int rh) {

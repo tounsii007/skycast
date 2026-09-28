@@ -137,31 +137,41 @@ void main() {
 
   // ─────────────────────────────── compass() ────────────────────────────────
   group('compass', () {
+    // The language is a required argument now: every call site had to be looked at when
+    // the rose became per-language, and a forgotten one is a compile error rather than
+    // an English label in a Greek sentence.
     test('cardinal bearings', () {
-      expect(compass(0), 'N');
-      expect(compass(90), 'E');
-      expect(compass(180), 'S');
-      expect(compass(270), 'W');
+      expect(compass(0, 'en'), 'N');
+      expect(compass(90, 'en'), 'E');
+      expect(compass(180, 'en'), 'S');
+      expect(compass(270, 'en'), 'W');
     });
 
     test('intercardinal + secondary intercardinal bearings', () {
-      expect(compass(45), 'NE');
-      expect(compass(135), 'SE');
-      expect(compass(225), 'SW');
-      expect(compass(315), 'NW');
-      expect(compass(22.5), 'NNE');
-      expect(compass(247.5), 'WSW');
+      expect(compass(45, 'en'), 'NE');
+      expect(compass(135, 'en'), 'SE');
+      expect(compass(225, 'en'), 'SW');
+      expect(compass(315, 'en'), 'NW');
+      expect(compass(22.5, 'en'), 'NNE');
+      expect(compass(247.5, 'en'), 'WSW');
     });
 
     test('wraps around the full circle (360 -> N)', () {
-      expect(compass(360), 'N');
-      expect(compass(359), 'N'); // 359/22.5=15.95 -> round 16 -> %16 = 0
-      expect(compass(348.75), 'N'); // exactly the NNW/N midpoint rounds to 16->N
+      expect(compass(360, 'en'), 'N');
+      expect(compass(359, 'en'), 'N'); // 359/22.5=15.95 -> round 16 -> %16 = 0
+      expect(compass(348.75, 'en'), 'N'); // exactly the NNW/N midpoint rounds to 16->N
     });
 
     test('rounds to the nearest of the 16 sectors', () {
-      expect(compass(11), 'N'); // <11.25 -> N
-      expect(compass(12), 'NNE'); // >11.25 -> NNE
+      expect(compass(11, 'en'), 'N'); // <11.25 -> N
+      expect(compass(12, 'en'), 'NNE'); // >11.25 -> NNE
+    });
+
+    test('an unknown or null language falls back to English, not to an empty label', () {
+      expect(compass(90, null), 'E');
+      expect(compass(90, 'xx'), 'E');
+      // A BCP-47 tag is what Localizations hands out on some platforms.
+      expect(compass(90, 'de-AT'), 'O');
     });
   });
 

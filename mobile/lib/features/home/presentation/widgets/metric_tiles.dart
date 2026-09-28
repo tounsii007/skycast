@@ -182,7 +182,7 @@ class _WindCompassCardState extends State<WindCompassCard> with SingleTickerProv
               child: AnimatedBuilder(
               animation: _c,
               builder: (_, _) => CustomPaint(
-                painter: _CompassPainter(c.windDirection, math.sin(_c.value * 2 * math.pi) * 3),
+                painter: _CompassPainter(c.windDirection, math.sin(_c.value * 2 * math.pi) * 3, l.code),
                 child: Center(
                   child: Column(mainAxisSize: MainAxisSize.min, children: [
                     Text(fmtSpeed(c.windSpeed, widget.units), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppColors.ink, height: 1)),
@@ -203,7 +203,7 @@ class _WindCompassCardState extends State<WindCompassCard> with SingleTickerProv
                 Row(children: [
                   Icon(Icons.navigation_rounded, size: 15, color: AppColors.accent),
                   const SizedBox(width: 6),
-                  Text(compass(c.windDirection), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.ink)),
+                  Text(compass(c.windDirection, l.code), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.ink)),
                   Text(' · ${c.windDirection.round()}°', style: TextStyle(fontSize: 13, color: AppColors.inkDim)),
                 ]),
                 const SizedBox(height: 6),
@@ -231,7 +231,12 @@ class _WindCompassCardState extends State<WindCompassCard> with SingleTickerProv
 
 class _CompassPainter extends CustomPainter {
   final double dir, sway;
-  _CompassPainter(this.dir, this.sway);
+
+  /// The dial's four axis letters are the one compass surface where width is genuinely
+  /// tight — and the one where every language in the table is one or two characters.
+  final String lang;
+
+  _CompassPainter(this.dir, this.sway, this.lang);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -255,12 +260,14 @@ class _CompassPainter extends CustomPainter {
         tick,
       );
     }
-    // Cardinal labels.
-    const labels = [('N', -90.0), ('E', 0.0), ('S', 90.0), ('W', 180.0)];
+    // Cardinal labels. North is the red one, and it is index 0 of the rose rather
+    // than the letter 'N' — in Greek north is B, in Hungarian E.
+    final axis = compassAxis(lang);
+    final labels = [(axis[0], -90.0), (axis[1], 0.0), (axis[2], 90.0), (axis[3], 180.0)];
     for (final (t, deg) in labels) {
       final rad = deg * math.pi / 180;
       final tp = TextPainter(
-        text: TextSpan(text: t, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: t == 'N' ? AppColors.danger : AppColors.inkDim)),
+        text: TextSpan(text: t, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: t == axis[0] ? AppColors.danger : AppColors.inkDim)),
         textDirection: TextDirection.ltr,
       )..layout();
       tp.paint(canvas, Offset(cx + (r - 11) * math.cos(rad) - tp.width / 2, cy + (r - 11) * math.sin(rad) - tp.height / 2));
@@ -278,7 +285,8 @@ class _CompassPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_CompassPainter old) => old.dir != dir || old.sway != sway;
+  bool shouldRepaint(_CompassPainter old) =>
+      old.dir != dir || old.sway != sway || old.lang != lang;
 }
 
 class _Tile extends StatelessWidget {

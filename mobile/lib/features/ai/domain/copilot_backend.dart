@@ -454,7 +454,9 @@ class LlmCopilotBackend extends CopilotBackend {
         '${toTemp(c.temperature, u).round()}${tempUnit(u)}, '
         'feels ${toTemp(c.apparentTemperature, u).round()}${tempUnit(u)}, '
         'humidity ${c.humidity}%, '
-        'wind ${toSpeed(c.windSpeed, u).round()} ${speedUnit(u)} ${compass(c.windDirection)}, '
+        // English on purpose: this is the model's own context block, not a reader's
+        // sentence, and the answer language is stated separately below.
+        'wind ${toSpeed(c.windSpeed, u).round()} ${speedUnit(u)} ${compass(c.windDirection, null)}, '
         'UV ${c.uvIndex.round()}\n'
         'Units: temperature ${tempUnit(u)}, wind speed ${speedUnit(u)}\n'
         'Answer language: ${ctx.lang}\n\n'
@@ -513,7 +515,9 @@ class LlmCopilotBackend extends CopilotBackend {
         'feels_like': toTemp(c.apparentTemperature, u).round(),
         'humidity_pct': c.humidity,
         'wind_speed': toSpeed(c.windSpeed, u).round(),
-        'wind_direction': compass(c.windDirection),
+        // Part of the backend's JSON schema — a localised token here would be a
+        // silent contract change.
+        'wind_direction': compass(c.windDirection, null),
         'wind_gusts': toSpeed(c.windGusts, u).round(),
         'uv_index': c.uvIndex.round(),
         'is_day': c.isDay,

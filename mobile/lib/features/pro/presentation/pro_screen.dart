@@ -206,7 +206,7 @@ class ProScreen extends ConsumerWidget {
 
   Widget _windDir(BuildContext c, ProInsights p, UnitSystem u) {
     final l = c.l10n;
-    final dir = compass(p.prevailingIdx * 22.5);
+    final dir = compass(p.prevailingIdx * 22.5, l.code);
     final spd = p.rose.isNotEmpty ? p.rose[p.prevailingIdx].speed : 0.0;
     return _card(
       title: l.t('pro.windDir'),
@@ -501,7 +501,7 @@ class ProScreen extends ConsumerWidget {
           _big(hVal.toStringAsFixed(1), '${imperial ? 'ft' : 'm'} · ${l.t('pro.wave')}', ProBand.info),
           const SizedBox(height: 6),
           _meta('${l.t('pro.period')} ${(p.wavePeriod ?? 0).toStringAsFixed(0)} s'
-              '${p.waveDirection != null ? ' · ${l.t('pro.swell')} ${compass(p.waveDirection!)}' : ''}'),
+              '${p.waveDirection != null ? ' · ${l.t('pro.swell')} ${compassLtr(compass(p.waveDirection!, l.code), l.code)}' : ''}'),
         ],
       ),
     );
