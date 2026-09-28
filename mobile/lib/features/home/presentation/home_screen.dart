@@ -232,20 +232,32 @@ class _Favorites extends ConsumerWidget {
   const _Favorites();
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // The heading said "Favourite locations" and the row underneath was the search
+    // HISTORY — two stores the app keeps apart on purpose (weather_providers.dart:122
+    // "persisted separately from the auto-populated search history"). A hand-starred
+    // place is worth showing on its own, so the favourites row starts at one; the
+    // history needs a second entry before it is a list rather than a repeat of the
+    // place already on screen, and it is labelled as what it is.
+    final favorites = ref.watch(favoritesProvider);
     final recents = ref.watch(recentsProvider);
-    if (recents.length < 2) return const SizedBox.shrink();
+    final starred = favorites.isNotEmpty;
+    final places = starred ? favorites : recents;
+    if (places.isEmpty || (!starred && places.length < 2)) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SectionHeading(context.l10n.t('sec.favorites'), top: 0),
+        SectionHeading(
+          context.l10n.t(starred ? 'sec.favorites' : 'set.savedLocations'),
+          top: 0,
+        ),
         SizedBox(
           height: 70,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
-            itemCount: recents.length,
+            itemCount: places.length,
             separatorBuilder: (_, _) => const SizedBox(width: 10),
             itemBuilder: (_, i) {
-              final p = recents[i];
+              final p = places[i];
               return GlassCard(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 onTap: () => ref.read(selectedPlaceProvider.notifier).select(p),

@@ -10,6 +10,7 @@ import '../../../core/design/view_scaffold.dart';
 import '../../../core/design/notice.dart';
 import '../../../core/widgets/error_retry.dart';
 import '../../../core/design/explore_more.dart';
+import '../../../core/widgets/skeleton.dart';
 import '../../../shell/view_links.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
@@ -112,7 +113,7 @@ class _CompareScreenState extends ConsumerState<CompareScreen> {
             future: _future,
             builder: (context, snap) {
               if (snap.connectionState != ConnectionState.done) {
-                return const Padding(padding: EdgeInsets.all(40), child: Center(child: CircularProgressIndicator()));
+                return const SkeletonBlocks(blocks: [120, 120]);
               }
               final data = snap.data ?? const [];
               final a = data.isNotEmpty ? data[0] : null;

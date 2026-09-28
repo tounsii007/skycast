@@ -19,6 +19,7 @@ import '../../../core/design/tokens.dart';
 import '../../../core/design/view_scaffold.dart';
 import '../../../core/design/explore_more.dart';
 import '../../../core/design/segmented_row.dart';
+import '../../../core/widgets/skeleton.dart';
 import '../../../shell/view_links.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../cities/data/world_cities.dart';
@@ -202,14 +203,14 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
         links: relatedTo(context, AppView.outlook),
       ),
       children: citiesAsync.when(
-          loading: () => const [Center(child: Padding(padding: EdgeInsets.all(40), child: CircularProgressIndicator()))],
+          loading: () => const [SkeletonBlocks()],
           error: (e, st) {
             logError('outlook', e, st);
             return [ErrorRetry(onRetry: () => ref.invalidate(worldCitiesProvider))];
           },
           data: (all) {
             if (outlines == null) {
-              return const [Center(child: Padding(padding: EdgeInsets.all(40), child: CircularProgressIndicator()))];
+              return const [SkeletonBlocks()];
             }
             if (_cc.isEmpty) {
               // Only offer countries that have a silhouette, so the map always renders a shape.

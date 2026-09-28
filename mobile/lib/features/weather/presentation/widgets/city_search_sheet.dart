@@ -9,6 +9,7 @@ import '../../../../core/providers/app_providers.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/flag.dart';
 import '../../../../core/widgets/glass_card.dart';
+import '../../../../core/design/notice.dart';
 import '../../domain/entities/weather_entities.dart';
 import '../providers/weather_providers.dart';
 
@@ -36,6 +37,9 @@ class _CitySearchSheetState extends ConsumerState<_CitySearchSheet> {
   Timer? _debounce;
   List<GeoPlace> _results = [];
   bool _loading = false;
+  /// The last geocode threw. Kept apart from an empty result so the sheet can say
+  /// which of the two happened.
+  bool _failed = false;
   bool _locating = false;
 
   @override
@@ -51,6 +55,7 @@ class _CitySearchSheetState extends ConsumerState<_CitySearchSheet> {
       setState(() {
         _results = [];
         _loading = false;
+        _failed = false;
       });
       return;
     }
@@ -59,8 +64,11 @@ class _CitySearchSheetState extends ConsumerState<_CitySearchSheet> {
     _debounce = Timer(const Duration(milliseconds: 280), () async {
       try {
         final r = await ref.read(weatherRepositoryProvider).geocode(q, language: lang);
-        if (mounted) setState(() => _results = r);
+        if (mounted) setState(() { _results = r; _failed = false; });
       } catch (_) {
+        // Swallowing this made a dead network look exactly like "no such place":
+        // the list simply stayed empty and said nothing either way.
+        if (mounted) setState(() { _results = const []; _failed = true; });
       } finally {
         if (mounted) setState(() => _loading = false);
       }
@@ -120,9 +128,10 @@ class _CitySearchSheetState extends ConsumerState<_CitySearchSheet> {
     final recents = ref.watch(recentsProvider);
     final favorites = ref.watch(favoritesProvider);
     final favNotifier = ref.read(favoritesProvider.notifier);
-    final list = _controller.text.trim().isEmpty
-        ? [...favorites, ...recents.where((r) => !favNotifier.isFavorite(r))]
-        : _results;
+    final searching = _controller.text.trim().isNotEmpty;
+    final list = searching
+        ? _results
+        : [...favorites, ...recents.where((r) => !favNotifier.isFavorite(r))];
     final bottom = MediaQuery.of(context).viewInsets.bottom;
 
     return Padding(
@@ -176,6 +185,23 @@ class _CitySearchSheetState extends ConsumerState<_CitySearchSheet> {
               ),
               title: Text(context.l10n.t('lbl.useMyLocation'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.ink)),
             ),
+            if (list.isEmpty && !_loading)
+              // The one list in the app that had neither state: on first run with no
+              // saved places, on a search with no hit, and on a failed request it
+              // showed a blank strip and left the reader to guess which.
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 24),
+                child: Notice(
+                  _failed
+                      ? context.l10n.t('lbl.checkConnection')
+                      : searching
+                          ? context.l10n.t('exp.noResults')
+                          : context.l10n.t('lbl.searchHint'),
+                  tone: _failed ? NoticeTone.warn : NoticeTone.info,
+                  icon: _failed ? Icons.cloud_off_rounded : Icons.search_rounded,
+                ),
+              )
+            else
             ConstrainedBox(
               constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.42),
               child: ListView.builder(

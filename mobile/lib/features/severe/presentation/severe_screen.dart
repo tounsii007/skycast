@@ -14,6 +14,7 @@ import '../../../core/design/notice.dart';
 import '../../../core/design/view_scaffold.dart';
 import '../../../core/design/explore_more.dart';
 import '../../../core/design/pill.dart';
+import '../../../core/widgets/skeleton.dart';
 import '../../../shell/view_links.dart';
 import '../../home/presentation/widgets/nowcast_card.dart';
 import '../../weather/domain/entities/weather_entities.dart';
@@ -61,7 +62,7 @@ class SevereScreen extends ConsumerWidget {
               onRetry: () => ref.invalidate(forecastProvider),
             )
           else if (forecast == null)
-            const Center(child: Padding(padding: EdgeInsets.all(40), child: CircularProgressIndicator()))
+            const SkeletonBlocks()
           else ...[
             // Radar precip nowcast (next 2 h) — the immediate "is it about to rain" signal.
             if (forecast.nowcast.isNotEmpty) ...[
