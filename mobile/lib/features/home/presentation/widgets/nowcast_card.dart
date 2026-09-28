@@ -4,6 +4,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/units.dart';
 import '../../../../core/widgets/charts.dart';
 import '../../../../core/widgets/glass_card.dart';
+import '../../../../core/design/icon_tile.dart';
 import '../../../weather/domain/entities/weather_entities.dart';
 import '../../../weather/domain/nowcast_summary.dart';
 
@@ -49,15 +50,7 @@ class NowcastCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            Container(
-              width: 30,
-              height: 30,
-              decoration: BoxDecoration(
-                color: _rain.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Icon(Icons.grain_rounded, size: 16, color: _rain),
-            ),
+            IconTile(Icons.grain_rounded, tint: _rain, size: IconTileSize.sm),
             const SizedBox(width: 10),
             Expanded(
               child: Column(

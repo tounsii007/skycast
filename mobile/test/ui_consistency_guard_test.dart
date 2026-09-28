@@ -371,8 +371,14 @@ void main() {
       if (f.name == 'icon_tile.dart') continue;
       final lines = _codeLines(f.code);
       for (var i = 1; i < lines.length; i++) {
-        if (!lines[i].contains('child: Icon(')) continue;
+        // `child: Icon(` alone missed five of them: four write `child: const Icon(`
+        // and one writes `child: _locating ? … : Icon(…)`. A rule that only matches
+        // the tidiest spelling passes the code that was written in a hurry — which is
+        // exactly the code worth catching.
+        if (!RegExp(r'child:.*Icon\(').hasMatch(lines[i])) continue;
         final before = lines.sublist((i - 4).clamp(0, i), i).join(' ');
+        // `gradient:` counts as a fill: three of the five were the brand gradient, and
+        // that variant now lives on IconTile (`brand: true`) rather than in three files.
         if (before.contains('BoxDecoration') &&
             before.contains('borderRadius') &&
             RegExp(r'width:\s*\d').hasMatch(before)) {

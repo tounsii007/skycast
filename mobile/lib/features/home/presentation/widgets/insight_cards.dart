@@ -23,12 +23,7 @@ class AiSummaryCard extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(gradient: AppColors.brandGradient, borderRadius: BorderRadius.circular(11)),
-              child: const Icon(Icons.auto_awesome, size: 17, color: Colors.white),
-            ),
+            const IconTile(Icons.auto_awesome, brand: true),
             const SizedBox(width: 10),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

@@ -20,6 +20,7 @@ import '../../weather/presentation/widgets/city_search_sheet.dart';
 import '../../../core/utils/geo.dart';
 import '../../../core/design/section_heading.dart';
 import '../../../core/design/icon_tile.dart';
+import '../../../core/design/select_chip.dart';
 import '../../cities/data/world_cities.dart';
 import 'widgets/current_hero.dart';
 import 'widgets/forecast_sections.dart';
@@ -351,25 +352,12 @@ class _NearbyChip extends StatelessWidget {
   const _NearbyChip({required this.label, required this.onTap});
 
   @override
-  Widget build(BuildContext context) => Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(20),
-          onTap: onTap,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-            decoration: BoxDecoration(
-              color: AppColors.surfaceHi,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppColors.border),
-            ),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(Icons.place_outlined, size: 13, color: AppColors.inkDim),
-              const SizedBox(width: 5),
-              Text(label, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: AppColors.inkSoft)),
-            ]),
-          ),
-        ),
+  // Was the same chip written a third way: radius 20 against 10 and 14, padding
+  // 12/7 against 11/8 and 14/11, and a ~30 px target under the app's own 40-px floor.
+  Widget build(BuildContext context) => SelectChip.action(
+        label: label,
+        icon: Icons.place_outlined,
+        onTap: onTap,
       );
 }
 

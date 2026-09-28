@@ -11,6 +11,7 @@ import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../../core/design/pill.dart';
 import '../../../core/design/select_chip.dart';
+import '../../../core/design/icon_tile.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../domain/copilot_backend.dart';
 import '../domain/copilot_engine.dart';
@@ -227,12 +228,7 @@ class _AiScreenState extends ConsumerState<AiScreen> {
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
         child: Row(
           children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(gradient: AppColors.brandGradient, borderRadius: BorderRadius.circular(13), boxShadow: [BoxShadow(color: AppColors.primary.withValues(alpha: 0.4), blurRadius: 16)]),
-              child: const Icon(Icons.auto_awesome, color: Colors.white, size: 20),
-            ),
+            const IconTile(Icons.auto_awesome, size: IconTileSize.lg, brand: true),
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -240,7 +236,8 @@ class _AiScreenState extends ConsumerState<AiScreen> {
                 Text(context.l10n.t('sub.copilot'), style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
               ]),
             ),
-            Pill('Outdoor $score', tint: AppColors.success),
+            // Was a bare English literal; the key is translated in all 34 tables.
+            Pill('${context.l10n.t('sec.outdoor')} $score', tint: AppColors.success),
           ],
         ),
       );

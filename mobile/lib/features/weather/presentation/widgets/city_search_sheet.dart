@@ -10,6 +10,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/flag.dart';
 import '../../../../core/widgets/glass_card.dart';
 import '../../../../core/design/notice.dart';
+import '../../../../core/design/icon_tile.dart';
 import '../../domain/entities/weather_entities.dart';
 import '../providers/weather_providers.dart';
 
@@ -175,14 +176,16 @@ class _CitySearchSheetState extends ConsumerState<_CitySearchSheet> {
             ListTile(
               onTap: _useLocation,
               contentPadding: EdgeInsets.zero,
-              leading: Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(12)),
-                child: _locating
-                    ? const Padding(padding: EdgeInsets.all(10), child: CircularProgressIndicator(strokeWidth: 2))
-                    : Icon(Icons.my_location_rounded, size: 18, color: AppColors.primary),
-              ),
+              leading: _locating
+                  ? const SizedBox(
+                      width: 36,
+                      height: 36,
+                      child: Padding(
+                        padding: EdgeInsets.all(9),
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                    )
+                  : const IconTile(Icons.my_location_rounded),
               title: Text(context.l10n.t('lbl.useMyLocation'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.ink)),
             ),
             if (list.isEmpty && !_loading)

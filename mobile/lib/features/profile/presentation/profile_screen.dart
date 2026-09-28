@@ -16,6 +16,7 @@ import '../../../core/design/section_heading.dart';
 import '../../../core/design/tokens.dart';
 import '../../../core/design/view_scaffold.dart';
 import '../../../core/design/segmented_row.dart';
+import '../../../core/design/icon_tile.dart';
 import '../../cities/presentation/cities_screen.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../weather/presentation/widgets/city_search_sheet.dart';
@@ -54,12 +55,7 @@ class ProfileScreen extends ConsumerWidget {
             GlassCard(
               strong: true,
               child: Row(children: [
-                Container(
-                  width: 54,
-                  height: 54,
-                  decoration: BoxDecoration(gradient: AppColors.brandGradient, borderRadius: BorderRadius.circular(18)),
-                  child: const Icon(Icons.person_rounded, color: Colors.white, size: 28),
-                ),
+                const IconTile(Icons.person_rounded, size: IconTileSize.xl, brand: true),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

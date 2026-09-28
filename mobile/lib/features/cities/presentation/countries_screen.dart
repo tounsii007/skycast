@@ -15,6 +15,7 @@ import '../../../core/widgets/sky_app_bar.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../../core/design/view_scaffold.dart';
+import '../../../core/design/select_chip.dart';
 import '../../outlook/presentation/outlook_screen.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
@@ -458,20 +459,6 @@ class _CountrySheet extends ConsumerWidget {
     );
   }
 
-  Widget _cityChip(City c) => Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(10),
-          onTap: () => onSelectCity(c),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
-            decoration: BoxDecoration(
-              color: AppColors.surfaceHi.withValues(alpha: 0.6),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: AppColors.border),
-            ),
-            child: Text(c.name, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: AppColors.ink)),
-          ),
-        ),
-      );
+  // Was a hand-built chip at ~30 px — under the 40-px floor the app sets for itself.
+  Widget _cityChip(City c) => SelectChip.action(label: c.name, onTap: () => onSelectCity(c));
 }

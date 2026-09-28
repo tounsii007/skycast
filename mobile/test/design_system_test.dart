@@ -49,6 +49,30 @@ void main() {
       expect(t.widget<Icon>(find.byType(Icon)).color, Colors.white);
     });
 
+    testWidgets('the brand variant carries the gradient and a white glyph', (t) async {
+      // Three files built this by hand — the copilot head, the insight card, the
+      // profile avatar — each with its own size and radius. It is the same mark the
+      // nav bar's centre button carries.
+      await t.pumpWidget(_host(const IconTile(Icons.auto_awesome, brand: true)));
+      final box = t.widget<Container>(find.byType(Container)).decoration as BoxDecoration;
+      expect(box.gradient, isNotNull);
+      expect(box.color, isNull, reason: 'a gradient and a fill would fight');
+      expect(box.border, isNull);
+      expect(t.widget<Icon>(find.byType(Icon)).color, Colors.white);
+    });
+
+    testWidgets('only the large brand tiles glow', (t) async {
+      await t.pumpWidget(_host(const IconTile(Icons.auto_awesome, brand: true)));
+      final small = t.widget<Container>(find.byType(Container)).decoration as BoxDecoration;
+      expect(small.boxShadow, isNull, reason: 'a 36 px tile with a 16 px glow is a smudge');
+
+      await t.pumpWidget(
+        _host(const IconTile(Icons.auto_awesome, size: IconTileSize.lg, brand: true)),
+      );
+      final large = t.widget<Container>(find.byType(Container)).decoration as BoxDecoration;
+      expect(large.boxShadow, isNotNull);
+    });
+
     testWidgets('adds no semantics of its own — the label next to it speaks', (t) async {
       final handle = t.ensureSemantics();
       await t.pumpWidget(_host(const IconTile(Icons.air_rounded)));

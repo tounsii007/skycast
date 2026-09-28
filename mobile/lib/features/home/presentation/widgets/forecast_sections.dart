@@ -287,7 +287,12 @@ class _DayRowState extends State<_DayRow> {
 
     return Column(
       children: [
-        Material(
+        // The one expandable row in the app, and it never told a screen reader whether
+        // it was open — `Semantics(expanded:)` appears nowhere else in lib/ either.
+        Semantics(
+          button: true,
+          expanded: _open,
+          child: Material(
           color: Colors.transparent,
           child: InkWell(
             borderRadius: BorderRadius.circular(12),
@@ -296,6 +301,7 @@ class _DayRowState extends State<_DayRow> {
               setState(() => _open = !_open);
             },
             child: row,
+          ),
           ),
         ),
         AnimatedCrossFade(

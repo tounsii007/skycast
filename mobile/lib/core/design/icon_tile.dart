@@ -30,6 +30,12 @@ class IconTile extends StatelessWidget {
   /// neutral control that should not claim a colour.
   final bool outlined;
 
+  /// The brand gradient with a white glyph, and a soft glow at [IconTileSize.lg] and
+  /// up. Three places wanted this and each built it by hand: the copilot's head, the
+  /// insight card and the profile avatar. It is the same mark the nav bar's centre
+  /// button carries, so it belongs to the set rather than to three files.
+  final bool brand;
+
   const IconTile(
     this.icon, {
     super.key,
@@ -37,6 +43,7 @@ class IconTile extends StatelessWidget {
     this.size = IconTileSize.md,
     this.solid = false,
     this.outlined = false,
+    this.brand = false,
   });
 
   double get _box => switch (size) {
@@ -65,13 +72,19 @@ class IconTile extends StatelessWidget {
       width: _box,
       height: _box,
       decoration: BoxDecoration(
-        color: outlined
-            ? AppColors.surface
-            : (solid ? c : c.withValues(alpha: fillAlpha)),
+        gradient: brand ? AppColors.brandGradient : null,
+        color: brand
+            ? null
+            : (outlined
+                ? AppColors.surface
+                : (solid ? c : c.withValues(alpha: fillAlpha))),
         borderRadius: BorderRadius.circular(_box * 0.31),
-        border: solid
+        border: (solid || brand)
             ? null
             : Border.all(color: outlined ? AppColors.border : c.withValues(alpha: 0.28)),
+        boxShadow: brand && _box >= 44
+            ? [BoxShadow(color: AppColors.primary.withValues(alpha: 0.4), blurRadius: 16)]
+            : null,
       ),
       child: Center(
         // The glyph carries no semantics of its own: every caller puts the
@@ -80,7 +93,7 @@ class IconTile extends StatelessWidget {
         child: Icon(
           icon,
           size: _glyph,
-          color: solid
+          color: (solid || brand)
               ? Colors.white
               : (outlined ? (tint ?? AppColors.inkSoft) : c),
         ),
