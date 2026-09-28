@@ -162,7 +162,8 @@ class LongrangeScreen extends ConsumerWidget {
       if (probs[i] > probs[peakIdx]) peakIdx = i;
     }
     final peak = probs.isEmpty ? 0.0 : probs[peakIdx].toDouble();
-    const teal = Color(0xFF4CC9FF);
+    // Same frozen cyan as the nowcast card carried; `accent` follows the palette.
+    final teal = AppColors.accent;
     return GlassCard(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
@@ -175,7 +176,7 @@ class LongrangeScreen extends ConsumerWidget {
                 decoration: BoxDecoration(color: teal, shape: BoxShape.circle, boxShadow: [BoxShadow(color: teal.withValues(alpha: 0.7), blurRadius: 6)]),
               ),
               const SizedBox(width: 6),
-              Text('${peak.round()}%', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: teal)),
+              Text('${peak.round()}%', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: teal)),
               const SizedBox(width: 5),
               Text(DateFormat.Md().format(d.days[peakIdx].date), style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
             ]),

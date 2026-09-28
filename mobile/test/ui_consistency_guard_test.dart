@@ -58,6 +58,9 @@ const _gesturesNotButtons = {
   'main_shell.dart',
 };
 
+/// Files where a raw colour on text or an icon IS the data, with a reason.
+const _rawColourIsData = <String>{};
+
 /// Files whose physical geometry is correct, each for a stated reason.
 ///
 /// Empty on purpose: the first run of the rule turned up exactly two real offenders
@@ -222,6 +225,42 @@ void main() {
       isEmpty,
       reason: 'Use IconAction, SelectChip, SegmentedRow, GlassCard(onTap:) — or wrap '
           'it in Semantics(button: true, label: …) + InkWell:\n${offenders.join('\n')}',
+    );
+  });
+
+  test('no raw colour is used as a text or icon colour', () {
+    // There are ~140 raw `Color(0x…)` in the app and most of them are right: weather
+    // backdrops, AQI bands, radar ramps, flight categories, pollen levels. Those are
+    // DATA, and data does not change with the theme. A blanket ban would need an
+    // allow-list longer than the rule.
+    //
+    // What is never right is a frozen colour on TEXT or an ICON. Those land on a
+    // surface, and the surface changes with the theme: #4CC9FF carried the nowcast
+    // headline at 9.21:1 in dark and 1.85:1 in light, #CFE8FF the snow chip at 1.24:1,
+    // #FFB24C the middle severity at 1.76:1. All three read perfectly while they were
+    // being written.
+    final textOrIcon = RegExp(r'(TextStyle\(|Icon\()[^)]*color:\s*(const\s+)?Color\(0x');
+    final bareColorProp = RegExp(r'color:\s*(const\s+)?Color\(0x[0-9a-fA-F]{8}\)');
+    final offenders = <String>[];
+    for (final f in _painting()) {
+      if (_rawColourIsData.contains(f.name)) continue;
+      final lines = _codeLines(f.code);
+      for (var i = 0; i < lines.length; i++) {
+        final ln = lines[i];
+        var hit = textOrIcon.hasMatch(ln);
+        // Also the two-line form: `Icon(\n  x,\n  color: Color(0x…)`.
+        if (!hit && bareColorProp.hasMatch(ln)) {
+          final before = lines.sublist((i - 3).clamp(0, i), i).join(' ');
+          hit = before.contains('TextStyle(') || before.contains('Icon(');
+        }
+        if (hit) offenders.add('${f.path}:${i + 1}  ${ln.trim()}');
+      }
+    }
+    expect(
+      offenders,
+      isEmpty,
+      reason: 'Use a palette token — it darkens for the light theme, a constant does '
+          'not:\n${offenders.join('\n')}',
     );
   });
 

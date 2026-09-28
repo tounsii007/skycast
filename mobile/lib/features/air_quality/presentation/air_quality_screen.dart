@@ -70,7 +70,7 @@ class AirQualityScreen extends ConsumerWidget {
               child: Column(children: [
                 ArcGauge(value: air.aqi, max: 300, color: band.color, size: 170, thickness: 13, label: air.aqi.round().toString(), sublabel: localizedAqiBand(air.aqi, Localizations.localeOf(context).languageCode)),
                 const SizedBox(height: 8),
-                Text('US AQI', style: TextStyle(fontSize: 12, color: AppColors.inkDim.withValues(alpha: 0.9))),
+                Text('US AQI', style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
               ]),
             ),
             SectionHeading(l.t('sec.pollutants')),

@@ -18,7 +18,10 @@ import '../../domain/copilot_engine.dart';
 Color scoreHue(int s) =>
     s >= 75 ? AppColors.success : s >= 50 ? AppColors.warning : AppColors.danger;
 
-const _sevAmber = Color(0xFFFFB24C);
+// Was Color(0xFFFFB24C) — near-identical to `warning` in the DARK theme, which is
+// why the substitution never showed. The palette darkens warning to #B4690A on
+// light surfaces on purpose; the constant did not, and sat at 1.76:1.
+Color get _sevAmber => AppColors.warning;
 
 /// The outdoor-conditions advice panel — a port of the web
 /// `CopilotRecommendations`: a score gauge, an hourly-suitability strip with the

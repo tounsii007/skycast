@@ -87,7 +87,7 @@ const WeathervioPalette _light = WeathervioPalette(
   violet: Color(0xFF6C3BE0),
   ink: Color(0xFF0F1B2D),
   inkSoft: Color(0xFF45526B),
-  inkDim: Color(0xFF6B7890),
+  inkDim: Color(0xFF626F87),
   border: Color(0x1A1B3A6B),
   borderStrong: Color(0x332A4E86),
   glassFill: Color(0x80FFFFFF),

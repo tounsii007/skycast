@@ -243,7 +243,9 @@ class _CompassPainter extends CustomPainter {
       ..color = AppColors.border);
     // Ticks.
     final tick = Paint()
-      ..color = const Color(0x33FFFFFF)
+      // White at 20 % on a white card is 1.00:1 — the twelve ticks were literally
+      // invisible in the light theme. `border` is the palette's hairline.
+      ..color = AppColors.border
       ..strokeWidth = 1;
     for (var a = 0; a < 360; a += 30) {
       final rad = a * math.pi / 180;
@@ -258,7 +260,7 @@ class _CompassPainter extends CustomPainter {
     for (final (t, deg) in labels) {
       final rad = deg * math.pi / 180;
       final tp = TextPainter(
-        text: TextSpan(text: t, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: t == 'N' ? AppColors.danger.withValues(alpha: 0.8) : const Color(0x99AAB4CF))),
+        text: TextSpan(text: t, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: t == 'N' ? AppColors.danger : AppColors.inkDim)),
         textDirection: TextDirection.ltr,
       )..layout();
       tp.paint(canvas, Offset(cx + (r - 11) * math.cos(rad) - tp.width / 2, cy + (r - 11) * math.sin(rad) - tp.height / 2));

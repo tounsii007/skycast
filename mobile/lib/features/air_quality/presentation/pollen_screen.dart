@@ -294,7 +294,8 @@ class _ForecastStrip extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 5),
-        Icon(isPeak ? Icons.keyboard_arrow_up_rounded : Icons.circle, size: isPeak ? 14 : 4, color: isPeak ? color : AppColors.inkDim.withValues(alpha: 0.4)),
+        Icon(isPeak ? Icons.keyboard_arrow_up_rounded : Icons.circle, size: isPeak ? 14 : 4, // A faint 4-px marker is a hairline, not faded text: `border` is the token for that.
+            color: isPeak ? color : AppColors.border),
         const SizedBox(height: 2),
         Text(DateFormat('E').format(forecast.days[i]),
             style: TextStyle(fontSize: 10.5, fontWeight: isPeak ? FontWeight.w800 : FontWeight.w500, color: isPeak ? AppColors.ink : AppColors.inkDim)),

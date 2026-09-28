@@ -111,7 +111,7 @@ class ForecastFeedbackCard extends ConsumerWidget {
             ]),
           ],
           const SizedBox(height: 8),
-          Text(l.t('fb.help'), style: TextStyle(fontSize: 11, height: 1.4, color: AppColors.inkDim.withValues(alpha: 0.85))),
+          Text(l.t('fb.help'), style: TextStyle(fontSize: 11, height: 1.4, color: AppColors.inkDim)),
         ],
       ),
     );

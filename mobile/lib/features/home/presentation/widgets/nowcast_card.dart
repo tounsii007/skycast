@@ -16,7 +16,10 @@ class NowcastCard extends StatelessWidget {
   final UnitSystem units;
   const NowcastCard({super.key, required this.forecast, this.units = UnitSystem.metric});
 
-  static const _rain = Color(0xFF4CC9FF);
+  // Was a frozen Color(0xFF4CC9FF): 9.21:1 on the dark card, 1.85:1 on the light
+  // one — so it read fine while it was being built and not at all afterwards.
+  // `accent` is the palette's water tone and darkens to #0091B5 in the light theme.
+  static Color get _rain => AppColors.accent;
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +56,7 @@ class NowcastCard extends StatelessWidget {
                 color: _rain.withValues(alpha: 0.14),
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: const Icon(Icons.grain_rounded, size: 16, color: _rain),
+              child: Icon(Icons.grain_rounded, size: 16, color: _rain),
             ),
             const SizedBox(width: 10),
             Expanded(

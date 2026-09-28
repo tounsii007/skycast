@@ -815,10 +815,12 @@ class _RosePainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
           text: labels[i],
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 9,
             fontWeight: FontWeight.w600,
-            color: Color(0xD9AAB4CF),
+            // Was a frozen Color(0xD9AAB4CF) — the third hardcoded compass in the app,
+            // and at 9 px roughly 1.5:1 on a light card.
+            color: AppColors.inkDim,
           ),
         ),
         textDirection: TextDirection.ltr,

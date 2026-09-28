@@ -185,7 +185,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         ]),
         if (snow > 0)
           Row(mainAxisSize: MainAxisSize.min, children: [
-            const Icon(Icons.ac_unit_rounded, size: 15, color: Color(0xFFCFE8FF)),
+            Icon(Icons.ac_unit_rounded, size: 15, color: AppColors.primary),
             const SizedBox(width: 5),
             Text('${snow.toStringAsFixed(1)} cm', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.ink)),
             const SizedBox(width: 3),
@@ -218,7 +218,9 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
       (Icons.wb_sunny_rounded, sun, AppColors.warning, WeatherKind.clear),
       (Icons.cloud_rounded, cloud, AppColors.inkSoft, WeatherKind.cloudy),
       (Icons.water_drop_rounded, wet, AppColors.accent, WeatherKind.rain),
-      (Icons.ac_unit_rounded, snow, const Color(0xFFCFE8FF), WeatherKind.snow),
+      // Was Color(0xFFCFE8FF) — 1.24:1 on the light card. `primary` keeps snow
+      // distinct from the rain chip's `accent` and follows the palette.
+      (Icons.ac_unit_rounded, snow, AppColors.primary, WeatherKind.snow),
     ].where((c) => c.$2 > 0).toList();
     return Wrap(
       spacing: 14,
