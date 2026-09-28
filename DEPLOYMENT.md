@@ -231,12 +231,23 @@ docker exec skycast-postgres psql -U skycast -d skycast -c \
   Wirkung messen: `python3 deploy/yandexday.py <tag> /tmp/y.json` daneben legen.
 
   **Der Cron ruft das Skript OHNE Optionen auf — was im Skript als Standard steht, ist das, was
-  läuft.** Am 27.09.2026 auf Bings Befunde hin angepasst: `--alt-langs` von `ru,tr` auf
-  `vi,ja,zh,ko,ru,tr` (Bing bringt 27× so viele Klicks wie Google, und seine Nachfrage ist
-  asiatisch), `--limit` von 2000 auf 10000 (bei 2000 dauert ein Volldurchlauf 187 Tage), und der
-  Takt von täglich auf **stündlich** — gegen Bings Befund „IndexNow is in batch mode". Das Tages-
-  limit bleibt dasselbe, es verteilt sich nur über den Tag (`budget = limit − sent_on(today)`).
-  Die Cron-Zeile muss auf dem VPS nachgezogen werden; ein Deploy allein ändert sie nicht.
+  läuft.** Das gilt seit dem 28.09.2026, und es galt vorher NICHT: die Cron-Zeile trug
+  `--alt-langs ru,tr,zh,ja,ko --limit 5000` und überstimmte damit jeden Standardwert im Skript.
+  Wer also die Defaults anpasst und nicht in `crontab -l` nachsieht, ändert nichts — genau das war
+  hier fast passiert. Die Optionen sind deshalb aus der Cron-Zeile **entfernt** worden: eine
+  Einstellung, zwei Orte, ist ein Ort zu viel.
+
+  Am 27./28.09.2026 auf Bings Befunde hin angepasst: `--alt-langs` von `ru,tr,zh,ja,ko` auf
+  `vi,ja,zh,ko,ru,tr` (**`vi` fehlte** — dự báo thời tiết ist mit 1.800 Impressionen Bings
+  größter Einzelposten), `--limit` von 5000 auf 10000 (bei 5000 dauert ein Volldurchlauf
+  75 Tage), und der Takt von täglich auf **stündlich** — gegen Bings Befund „IndexNow is in batch
+  mode". Das Tageslimit bleibt dasselbe, es verteilt sich nur über den Tag
+  (`budget = limit − sent_on(today)`), und `flock` verhindert Überlappung.
+
+  Gelebte Zeile (root-crontab, Stand 28.09.2026; ein Deploy ändert sie NICHT):
+  ```bash
+  10 * * * * flock -n /tmp/indexnow.lock python3 /opt/weathervio/deploy/indexnow-push.py >> /opt/weathervio/logs/indexnow.log 2>&1
+  ```
 - **Aufrufe eines Tages auswerten** (auf dem Server, im Compose-Verzeichnis):
   ```bash
   node scripts/analyse-aufrufe.mjs                  # gestern

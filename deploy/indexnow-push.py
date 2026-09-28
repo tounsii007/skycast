@@ -34,21 +34,27 @@ WAS GEMELDET WIRD. Die <loc>-URLs aus den Chunks von /sitemap.xml, in Rangfolge 
 hreflang-Alternativen der Sprachen aus --alt-langs. Pro Tag hoechstens --limit URLs, in Paketen
 zu --batch.
 
-DIE ZWEI STANDARDWERTE, und warum sie am 27.09.2026 gewandert sind. Der Cron ruft dieses Skript
-OHNE Optionen auf (siehe DEPLOYMENT.md) — was hier als Standard steht, ist also das, was laeuft.
+DIE ZWEI STANDARDWERTE, und warum sie am 27./28.09.2026 gewandert sind.
 
-  --alt-langs  ru,tr -> vi,ja,zh,ko,ru,tr
-      ru,tr waren die beiden Yandex-Maerkte. Inzwischen ist Bing die 27-fache Traffic-Quelle
-      (2.300 Klicks gegen Googles 84, Stand 24.09.2026), und Bings Nachfrage ist asiatisch:
-      dự báo thời tiết (1.800 Impressionen), 長期天気予報 (1.300, CTR 3,7 %), 武汉天气 (1.200),
-      首尔天气 (757), 서울날씨 (590). Genau diese vier Sprachen fehlten in der Meldung.
+ZUERST DIE FALLE, die das fast wertlos gemacht haette: der Cron rief dieses Skript bis zum
+28.09.2026 MIT Optionen auf (`--alt-langs ru,tr,zh,ja,ko --limit 5000`) und ueberstimmte damit
+jeden Standardwert hier. Wer die Defaults aendert und nicht in `crontab -l` nachsieht, aendert
+nichts. Die Optionen sind deshalb aus der Cron-Zeile entfernt worden — eine Einstellung an zwei
+Orten ist ein Ort zu viel. Seitdem gilt: was hier steht, ist das, was laeuft.
 
-  --limit  2000 -> 10000
+  --alt-langs  ru,tr,zh,ja,ko -> vi,ja,zh,ko,ru,tr
+      ru,tr waren die beiden Yandex-Maerkte, zh,ja,ko kamen spaeter dazu. Inzwischen ist Bing die
+      27-fache Traffic-Quelle (2.300 Klicks gegen Googles 84, Stand 24.09.2026), und seine
+      Nachfrage ist asiatisch: dự báo thời tiết (1.800 Impressionen), 長期天気予報 (1.300,
+      CTR 3,7 %), 武汉天气 (1.200), 首尔天气 (757), 서울날씨 (590). **Vietnamesisch fehlte —
+      und das ist der groesste Einzelposten der ganzen Liste.**
+
+  --limit  5000 -> 10000
       Rechnung: 53.547 <loc> x 7 (die URL selbst + sechs Sprachen) = ~375.000 Meldungen fuer
-      einen Volldurchlauf. Bei 2.000/Tag sind das 187 Tage — eine neu aufgenommene Seite waere
-      ein halbes Jahr unterwegs, und Bing meldete am 27.09. folgerichtig 18 wichtige Seiten als
-      "weren't submitted via IndexNow". Bei 10.000 sind es 37 Tage. Hoeher nicht ohne Not: das
-      Skript bricht bei 429 ab, und eine Meldung, die ignoriert wird, ist schlechter als eine
+      einen Volldurchlauf. Bei 5.000/Tag sind das 75 Tage — eine neu aufgenommene Seite waere
+      zweieinhalb Monate unterwegs, und Bing meldete am 27.09. folgerichtig 18 wichtige Seiten
+      als "weren't submitted via IndexNow". Bei 10.000 sind es 37 Tage. Hoeher nicht ohne Not:
+      das Skript bricht bei 429 ab, und eine Meldung, die ignoriert wird, ist schlechter als eine
       langsamere, die ankommt.
 
 NEU VOR ERNEUT. IndexNow ist fuer GEAENDERTE URLs gedacht; wer denselben Bestand taeglich meldet,
