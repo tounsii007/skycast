@@ -16,6 +16,7 @@ import '../../../core/widgets/skeleton.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../../core/design/view_scaffold.dart';
 import '../../../core/design/select_chip.dart';
+import '../../../core/design/sheet_scaffold.dart';
 import '../../outlook/presentation/outlook_screen.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
@@ -105,10 +106,8 @@ class _CountriesScreenState extends ConsumerState<CountriesScreen> {
   }
 
   void _showSheet(CountrySummary c, CurrentBrief? brief, UnitSystem units) {
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
+    showAppSheet<void>(
+      context,
       builder: (_) => _CountrySheet(
         country: c,
         brief: brief,
@@ -389,25 +388,8 @@ class _CountrySheet extends ConsumerWidget {
     ]..sort((x, y) => y.pop.compareTo(x.pop));
     final top = cities.take(12).toList();
 
-    return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            AppColors.isLight ? Colors.white : AppColors.surfaceHi,
-            AppColors.surface,
-          ],
-        ),
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-        border: Border.all(color: AppColors.borderStrong),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(18, 10, 18, 18),
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Center(child: Container(width: 40, height: 4, margin: const EdgeInsets.only(bottom: 14), decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(99)))),
+    return SheetScaffold(
+      children: [
             Row(children: [
               Text(flagEmoji(country.cc), style: const TextStyle(fontSize: 38)),
               const SizedBox(width: 12),
@@ -453,9 +435,7 @@ class _CountrySheet extends ConsumerWidget {
                 ),
               ),
             ),
-          ]),
-        ),
-      ),
+      ],
     );
   }
 

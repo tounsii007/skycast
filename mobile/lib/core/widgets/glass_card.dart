@@ -9,6 +9,12 @@ class GlassCard extends StatelessWidget {
   final EdgeInsetsGeometry padding;
   final bool strong;
   final double radius;
+
+  /// Per-corner override for [radius]. A bottom sheet is flush against the
+  /// bottom screen edge, so it needs its two lower corners square — one number
+  /// cannot express that.
+  final BorderRadius? borderRadius;
+
   final Color? borderColor;
   final VoidCallback? onTap;
 
@@ -23,6 +29,7 @@ class GlassCard extends StatelessWidget {
     this.padding = const EdgeInsets.all(18),
     this.strong = false,
     this.radius = 26,
+    this.borderRadius,
     this.borderColor,
     this.onTap,
     this.semanticLabel,
@@ -30,7 +37,7 @@ class GlassCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final br = BorderRadius.circular(radius);
+    final br = borderRadius ?? BorderRadius.circular(radius);
     final isLight = AppColors.isLight;
     // Theme-aware frosted fill (the palette already defines light/dark glass) with
     // a soft top sheen so the light catches the upper edge — a modern glass look.

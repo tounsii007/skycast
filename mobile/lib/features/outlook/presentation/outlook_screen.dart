@@ -13,13 +13,11 @@ import '../../../core/utils/log.dart';
 import '../../../core/utils/units.dart';
 import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/error_retry.dart';
-import '../../../core/widgets/glass_card.dart';
-import '../../../core/design/section_heading.dart';
-import '../../../core/design/tokens.dart';
 import '../../../core/design/view_scaffold.dart';
 import '../../../core/design/explore_more.dart';
 import '../../../core/design/segmented_row.dart';
 import '../../../core/widgets/skeleton.dart';
+import '../../../core/design/sheet_scaffold.dart';
 import '../../../shell/view_links.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../cities/data/world_cities.dart';
@@ -368,23 +366,13 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
   void _pickCountry(BuildContext context, List<City> all) {
     final outlines = ref.read(countryOutlinesProvider).asData?.value ?? const {};
     final ccs = all.map((c) => c.cc).toSet().where(outlines.containsKey).toList()..sort();
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => GlassCard(
-        strong: true,
-        radius: 28,
-        padding: const EdgeInsets.fromLTRB(12, 16, 12, 24),
-        child: SizedBox(
-          height: MediaQuery.of(context).size.height * 0.6,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(width: 40, height: 4, decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(2))),
-              const SizedBox(height: 10),
-              SectionHeading(context.l10n.t('outlook.country'), top: Sp.sm),
-              Expanded(
+    showAppSheet(
+      context,
+      builder: (_) => SheetScaffold(
+        title: context.l10n.t('outlook.country'),
+        heightFactor: 0.6,
+        children: [
+          Expanded(
                 child: GridView.count(
                   crossAxisCount: 4,
                   children: ccs
@@ -413,10 +401,8 @@ class _OutlookScreenState extends ConsumerState<OutlookScreen> {
                           ))
                       .toList(),
                 ),
-              ),
-            ],
           ),
-        ),
+        ],
       ),
     );
   }

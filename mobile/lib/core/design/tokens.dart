@@ -34,7 +34,10 @@ abstract class Sp {
 abstract class Rd {
   static const double chip = 10;
   static const double tile = 14;
-  static const double sheet = 20;
+
+  /// The top pair of a bottom sheet's corners. The value five of the seven sheets
+  /// had already chosen by hand, and the one Material 3 uses.
+  static const double sheet = 28;
   static const double card = 26;
   static const double pill = 999;
 }

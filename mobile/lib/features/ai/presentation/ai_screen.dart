@@ -11,7 +11,8 @@ import '../../../core/widgets/error_retry.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../../core/design/pill.dart';
 import '../../../core/design/select_chip.dart';
-import '../../../core/design/icon_tile.dart';
+import '../../../core/design/tokens.dart';
+import '../../../core/design/view_scaffold.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../domain/copilot_backend.dart';
 import '../domain/copilot_engine.dart';
@@ -224,21 +225,19 @@ class _AiScreenState extends ConsumerState<AiScreen> {
     );
   }
 
+  /// The copilot is a tab, not a pushed view, so it has no [ViewScaffold] — but its
+  /// head had also stopped looking like one: 17 px against the frame's 24, and inkDim
+  /// against inkSoft. It is the same head, in the same widget, with the score badge in
+  /// the slot that badge asked for.
   Widget _header(int score) => Padding(
-        padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
-        child: Row(
-          children: [
-            const IconTile(Icons.auto_awesome, size: IconTileSize.lg, brand: true),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(context.l10n.t('title.copilot'), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.ink)),
-                Text(context.l10n.t('sub.copilot'), style: TextStyle(fontSize: 12, color: AppColors.inkDim)),
-              ]),
-            ),
-            // Was a bare English literal; the key is translated in all 34 tables.
-            Pill('${context.l10n.t('sec.outdoor')} $score', tint: AppColors.success),
-          ],
+        padding: const EdgeInsets.fromLTRB(Sp.gutter, Sp.sm + 2, Sp.gutter, Sp.xs + 2),
+        child: ViewHeader(
+          icon: Icons.auto_awesome,
+          title: context.l10n.t('title.copilot'),
+          description: context.l10n.t('sub.copilot'),
+          brand: true,
+          // Was a bare English literal; the key is translated in all 34 tables.
+          trailing: Pill('${context.l10n.t('sec.outdoor')} $score', tint: AppColors.success),
         ),
       );
 

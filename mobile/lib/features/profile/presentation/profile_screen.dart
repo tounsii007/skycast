@@ -13,10 +13,10 @@ import '../../../core/utils/weather_codes.dart';
 import '../../../core/widgets/glass_card.dart';
 import '../../../core/widgets/weather_background.dart';
 import '../../../core/design/section_heading.dart';
-import '../../../core/design/tokens.dart';
 import '../../../core/design/view_scaffold.dart';
 import '../../../core/design/segmented_row.dart';
 import '../../../core/design/icon_tile.dart';
+import '../../../core/design/sheet_scaffold.dart';
 import '../../cities/presentation/cities_screen.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../weather/presentation/widgets/city_search_sheet.dart';
@@ -147,21 +147,12 @@ class ProfileScreen extends ConsumerWidget {
   void _pickLanguage(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final current = ref.read(localeProvider)?.languageCode;
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => GlassCard(
-        strong: true,
-        radius: 28,
-        padding: const EdgeInsets.fromLTRB(12, 16, 12, 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(width: 40, height: 4, decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(2))),
-            const SizedBox(height: 10),
-            SectionHeading(l.t('set.language'), top: Sp.sm),
-            Flexible(
+    showAppSheet(
+      context,
+      builder: (_) => SheetScaffold(
+        title: l.t('set.language'),
+        children: [
+          Flexible(
               child: ListView(
                 shrinkWrap: true,
                 children: [
@@ -170,9 +161,8 @@ class ProfileScreen extends ConsumerWidget {
                       _langOption(context, ref, c, AppLocalizations.languageNames[c]!, current == c)),
                 ],
               ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -199,24 +189,15 @@ class ProfileScreen extends ConsumerWidget {
   void _pickTheme(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final current = ref.read(themeModeProvider);
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (_) => GlassCard(
-        strong: true,
-        radius: 28,
-        padding: const EdgeInsets.fromLTRB(12, 16, 12, 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(width: 40, height: 4, decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(2))),
-            const SizedBox(height: 10),
-            SectionHeading(l.t('set.appearance'), top: Sp.sm),
-            _themeOption(context, ref, ThemeMode.system, Icons.brightness_auto_rounded, l.t('set.system'), current == ThemeMode.system),
-            _themeOption(context, ref, ThemeMode.light, Icons.light_mode_rounded, l.t('set.themeLight'), current == ThemeMode.light),
-            _themeOption(context, ref, ThemeMode.dark, Icons.dark_mode_rounded, l.t('set.themeDark'), current == ThemeMode.dark),
-          ],
-        ),
+    showAppSheet(
+      context,
+      builder: (_) => SheetScaffold(
+        title: l.t('set.appearance'),
+        children: [
+          _themeOption(context, ref, ThemeMode.system, Icons.brightness_auto_rounded, l.t('set.system'), current == ThemeMode.system),
+          _themeOption(context, ref, ThemeMode.light, Icons.light_mode_rounded, l.t('set.themeLight'), current == ThemeMode.light),
+          _themeOption(context, ref, ThemeMode.dark, Icons.dark_mode_rounded, l.t('set.themeDark'), current == ThemeMode.dark),
+        ],
       ),
     );
   }

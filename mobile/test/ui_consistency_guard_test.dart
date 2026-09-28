@@ -404,6 +404,34 @@ void main() {
     expect(offenders, isEmpty, reason: offenders.join('\n'));
   });
 
+  test('every bottom sheet goes through the one sheet frame', () {
+    // Seven sheets opened themselves with five different argument sets and built five
+    // different surfaces; two of them had the arguments wrong (an opaque Material
+    // surface in one, a missing isScrollControlled in another). This scans all of lib
+    // rather than _painting(), because the widget-preview sheet sits under
+    // core/home_widget — outside the painting roots, which is how it drifted furthest.
+    final offenders = <String>[];
+    for (final f in Directory('lib').listSync(recursive: true).whereType<File>()) {
+      final path = f.path.replaceAll(r'\', '/');
+      if (!path.endsWith('.dart') || path.endsWith('sheet_scaffold.dart')) continue;
+      final code = _codeLines(f.readAsStringSync()).join('\n');
+      if (code.contains('showModalBottomSheet')) offenders.add('$path: opens its own sheet');
+      // A 40x4 box is the grab handle and nothing else in this app.
+      if (RegExp(r'width: 40,\s*\n?\s*height: 4,').hasMatch(code)) {
+        offenders.add('$path: draws its own grab handle');
+      }
+    }
+    expect(offenders, isEmpty, reason: offenders.join('\n'));
+  });
+
+  test('the sheet frame is the one actually in use', () {
+    // The forbidding half above would also pass on an app with no sheets left.
+    final all = _painting().map((f) => f.code).join('\n') +
+        File('lib/core/home_widget/widget_preview.dart').readAsStringSync();
+    expect(RegExp(r'\bSheetScaffold\(').allMatches(all).length, greaterThanOrEqualTo(7));
+    expect(RegExp(r'\bshowAppSheet[<(]').allMatches(all).length, greaterThanOrEqualTo(7));
+  });
+
   test('the glyph tiles are the ones actually in use', () {
     final all = _painting().map((f) => _codeLines(f.code).join('\n')).join('\n');
     expect(RegExp(r'\bGlyphTile\(').allMatches(all).length, greaterThanOrEqualTo(8));

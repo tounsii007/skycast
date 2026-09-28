@@ -22,12 +22,21 @@ class ViewHeader extends StatelessWidget {
   /// Group colour for the tile. Defaults to the brand primary.
   final Color? tint;
 
+  /// Paint the tile with the brand gradient. The copilot tab is the one head that
+  /// carries the app's own mark rather than a group colour.
+  final bool brand;
+
+  /// A badge aligned to the end of the head row — the copilot's outdoor score.
+  final Widget? trailing;
+
   const ViewHeader({
     super.key,
     required this.icon,
     required this.title,
     this.description,
     this.tint,
+    this.brand = false,
+    this.trailing,
   });
 
   @override
@@ -36,7 +45,7 @@ class ViewHeader extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        IconTile(icon, size: IconTileSize.xl, tint: tint),
+        IconTile(icon, size: IconTileSize.xl, tint: tint, brand: brand),
         const SizedBox(width: Sp.md + 2),
         Expanded(
           child: Column(
@@ -64,6 +73,10 @@ class ViewHeader extends StatelessWidget {
             ],
           ),
         ),
+        if (trailing != null) ...[
+          const SizedBox(width: Sp.sm),
+          trailing!,
+        ],
       ],
     );
   }

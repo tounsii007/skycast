@@ -14,10 +14,11 @@ Guarded by `test/ui_consistency_guard_test.dart` (a source ratchet) and covered 
 |---|---|---|
 | `Sp` / `Rd` / `Mo` | `tokens.dart` | spacing, corner radii, durations |
 | `ViewScaffold` | `view_scaffold.dart` | the frame of a pushed view: head, backdrop, back button, gutter, pull-to-refresh |
-| `ViewHeader` | `view_scaffold.dart` | the head alone, for a view that owns its own scroll (a sticky filter row) |
+| `ViewHeader` | `view_scaffold.dart` | the head alone, for a view that owns its own scroll (a sticky filter row); `brand` for the app's own mark, `trailing` for a badge |
+| `SheetScaffold` / `showAppSheet` | `sheet_scaffold.dart` | the frame of a bottom sheet: glass surface, top-only corners, grab handle, safe area, keyboard inset |
 | `SectionHeading` | `section_heading.dart` | the heading above a group of cards, with an optional `trailing` action and `sub` line |
 | `CardHeading` | `section_heading.dart` | the heading inside a card (no outer padding — the card's own is enough) |
-| `IconTile` | `icon_tile.dart` | a tinted rounded square holding one icon, five sizes, `solid` and `outlined` variants |
+| `IconTile` | `icon_tile.dart` | a tinted rounded square holding one icon, five sizes, `solid`, `outlined` and `brand` variants |
 | `IconAction` | `icon_tile.dart` | a tappable `IconTile` with a ≥44 px target, a ripple and a required `label` |
 | `GlyphTile` / `glyphFor` | `glyph.dart` | an `IconTile` for an emoji icon key that the domain produced |
 | `MetricTile` / `MetricGrid` | `metric_tile.dart` | one measured value; two to a row, a lone last tile takes the full width |
@@ -96,20 +97,26 @@ the explore card, then the freshness note.
 
 ## Where it stands
 
-Fourteen views use `ViewScaffold`; `countries_screen` and the map view are the named
-exceptions (both keep a row that has to stay put while a list scrolls under it, and both
-take `ViewHeader`). Thirteen close with `ExploreMore`, and `screen_states_test` pumps
-each of them in the FAILED state to prove the way out survives there. Landed as
-v1.55.0–v1.57.0 in twenty-five iterations; `test/ui_consistency_guard_test.dart` holds
-thirteen rules, and the whole suite is 838 tests.
+Thirteen views use `ViewScaffold` — every screen the app pushes. Four more take
+`ViewHeader` without the frame, and each has a reason: the country list, the explore hub
+and the settings page all keep a head that must stay put while a list scrolls under it,
+and the copilot is a chat whose composer is pinned to the bottom. The map tab is the only
+screen with no head at all, which is the point of a full-bleed map. Thirteen views close
+with `ExploreMore`, and `screen_states_test` pumps each of them in the FAILED state to
+prove the way out survives there. All seven bottom sheets take `SheetScaffold`.
+
+Landed as v1.55.0–v1.58.7 in thirty-three iterations;
+`test/ui_consistency_guard_test.dart` holds eighteen rules, and the whole suite is
+870 tests.
 
 What the guard forbids, in one list: shouted headings, eyebrow letter-spacing under
 12 px, `SectionLabel`, emoji painted as text, text under 10 px, a hand-built icon tile,
-a hand-built notice box, a hand-built status pill, a tile that measures the screen to
-guess its own width, a bare `GestureDetector` where a button belongs, and a migrated
-view keeping its own app bar or backdrop. Two more
-rules run the other way and check the replacements are actually in use — a guard that
-only forbids would pass on an app with no headings at all.
+a hand-built notice box, a hand-built status pill, a hand-built sheet or grab handle, a
+tile that measures the screen to guess its own width, a raw `Color` used as a text or
+icon colour, space measured from the left or the right instead of the start or the end, a
+bare `GestureDetector` where a button belongs, and a migrated view keeping its own app
+bar or backdrop. Four more rules run the other way and check the replacements are
+actually in use — a guard that only forbids would pass on an app with no headings at all.
 
 **Every tap target is a button.** Not a `GestureDetector` around a `Container`: that
 gives no ripple, no pressed state and no button role, so a screen reader reads the

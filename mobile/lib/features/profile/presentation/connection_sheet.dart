@@ -4,20 +4,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/network/backend_health.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/widgets/glass_card.dart';
-import '../../../core/design/section_heading.dart';
+import '../../../core/design/sheet_scaffold.dart';
 
 /// "Connection" diagnostics — which tier of the deployed stack this build can actually
 /// reach. The app degrades quietly by design (every backend call falls back), which is
 /// right for users and awful for diagnosis: a phone on a captive-portal Wi-Fi, a build
 /// carrying a stale `--dart-define` origin and a genuinely down container all look the
 /// same from the outside. This names the one that is true.
-Future<void> showConnectionSheet(BuildContext context) => showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => const _ConnectionSheet(),
-    );
+Future<void> showConnectionSheet(BuildContext context) =>
+    showAppSheet<void>(context, builder: (_) => const _ConnectionSheet());
 
 class _ConnectionSheet extends ConsumerWidget {
   const _ConnectionSheet();
@@ -27,24 +22,10 @@ class _ConnectionSheet extends ConsumerWidget {
     final l = context.l10n;
     final probes = ref.watch(backendProbeProvider);
 
-    return GlassCard(
-      strong: true,
-      radius: 28,
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(2)),
-            ),
-          ),
-          const SizedBox(height: 14),
-          SectionHeading(l.t('diag.title'), sub: l.t('diag.sub'), top: 0),
-          const SizedBox(height: 2),
+    return SheetScaffold(
+      title: l.t('diag.title'),
+      subtitle: l.t('diag.sub'),
+      children: [
           Row(children: [
             Icon(Icons.dns_outlined, size: 16, color: AppColors.inkSoft),
             const SizedBox(width: 8),
@@ -82,7 +63,6 @@ class _ConnectionSheet extends ConsumerWidget {
             ),
           ),
         ],
-      ),
     );
   }
 }

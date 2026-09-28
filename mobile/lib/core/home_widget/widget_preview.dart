@@ -6,6 +6,7 @@ import '../l10n/locale_provider.dart';
 import '../../features/weather/presentation/providers/weather_providers.dart';
 import 'widget_payload.dart';
 import 'widget_sync.dart';
+import '../design/sheet_scaffold.dart';
 
 /// A faithful in-app preview of the native home-screen widget. It renders from the
 /// SAME [buildWidgetData] map the real widget consumes, so what the user sees here
@@ -73,13 +74,7 @@ class WidgetPreviewCard extends StatelessWidget {
 /// platforms/launchers that can't pin programmatically, it surfaces the manual
 /// hint instead.
 Future<void> showWidgetPreview(BuildContext context, WidgetRef ref) {
-  return showModalBottomSheet<void>(
-    context: context,
-    backgroundColor: Theme.of(context).colorScheme.surface,
-    showDragHandle: true,
-    isScrollControlled: true,
-    builder: (ctx) => _WidgetPreviewSheet(parentRef: ref),
-  );
+  return showAppSheet<void>(context, builder: (ctx) => _WidgetPreviewSheet(parentRef: ref));
 }
 
 class _WidgetPreviewSheet extends ConsumerWidget {
@@ -99,16 +94,14 @@ class _WidgetPreviewSheet extends ConsumerWidget {
         ? <String, String>{'place': place.name, 'temp': '—', 'icon': '☁️', 'condition': ''}
         : buildWidgetData(forecast, place, units, lang);
 
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text(l.t('set.addWidget'),
-              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 16),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 280),
-            child: WidgetPreviewCard(data: data),
+    return SheetScaffold(
+      title: l.t('set.addWidget'),
+      children: [
+          Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 280),
+              child: WidgetPreviewCard(data: data),
+            ),
           ),
           const SizedBox(height: 8),
           Text(l.t('widget.addManual'),
@@ -126,8 +119,7 @@ class _WidgetPreviewSheet extends ConsumerWidget {
               },
             ),
           ),
-        ]),
-      ),
+      ],
     );
   }
 }

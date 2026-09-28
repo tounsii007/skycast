@@ -8,9 +8,9 @@ import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/providers/app_providers.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/flag.dart';
-import '../../../../core/widgets/glass_card.dart';
 import '../../../../core/design/notice.dart';
 import '../../../../core/design/icon_tile.dart';
+import '../../../../core/design/sheet_scaffold.dart';
 import '../../domain/entities/weather_entities.dart';
 import '../providers/weather_providers.dart';
 
@@ -18,12 +18,7 @@ import '../providers/weather_providers.dart';
 /// [selectedPlaceProvider]; pass [onPicked] to instead receive the chosen place
 /// (e.g. the Compare view picking a second city) without changing the app's place.
 Future<void> showCitySearch(BuildContext context, {void Function(GeoPlace)? onPicked}) {
-  return showModalBottomSheet(
-    context: context,
-    isScrollControlled: true,
-    backgroundColor: Colors.transparent,
-    builder: (_) => _CitySearchSheet(onPicked: onPicked),
-  );
+  return showAppSheet(context, builder: (_) => _CitySearchSheet(onPicked: onPicked));
 }
 
 class _CitySearchSheet extends ConsumerStatefulWidget {
@@ -133,20 +128,9 @@ class _CitySearchSheetState extends ConsumerState<_CitySearchSheet> {
     final list = searching
         ? _results
         : [...favorites, ...recents.where((r) => !favNotifier.isFavorite(r))];
-    final bottom = MediaQuery.of(context).viewInsets.bottom;
-
-    return Padding(
-      padding: EdgeInsets.only(bottom: bottom),
-      child: GlassCard(
-        strong: true,
-        radius: 28,
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(width: 40, height: 4, decoration: BoxDecoration(color: AppColors.border, borderRadius: BorderRadius.circular(2))),
-            const SizedBox(height: 14),
-            TextField(
+    return SheetScaffold(
+      children: [
+        TextField(
               controller: _controller,
               autofocus: true,
               onChanged: _onChanged,
@@ -233,10 +217,8 @@ class _CitySearchSheetState extends ConsumerState<_CitySearchSheet> {
                   );
                 },
               ),
-            ),
-          ],
         ),
-      ),
+      ],
     );
   }
 }
