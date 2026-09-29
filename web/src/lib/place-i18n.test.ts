@@ -376,4 +376,17 @@ describe("exonyms belong to a country, not to a spelling", () => {
     // The locative qualifier survives the guard, as it does without one.
     expect(localizedCity("Frankfurt am Main", "fr", "DE")).toBe("Francfort am Main");
   });
+
+  it("does not give Japanese Kochi the Indian city's name", () => {
+    // Found by the Japanese second reader of city-portrait batch 23, which writes jp/kochi.
+    // place-major-exonyms held { en: "Kochi", zh: "\u79d1\u94a6", ja: "\u30b3\u30fc\u30c1", ru: "\u041a\u043e\u0447\u0438\u043d", ... } — and those
+    // are Cochin, Kerala, spelled out. Without a home country the entry applied everywhere, so
+    // Japanese Kōchi (高知) rendered as Cochin in nine languages. The failure is invisible on
+    // the page: コーチ looks like a plausible Japanese place name.
+    for (const lang of ["ja", "zh", "ko", "ru", "uk", "bg", "ar", "fa", "el"]) {
+      expect(localizedCity("Kochi", lang, "JP"), `Kochi/JP in ${lang}`).toBe("Kochi");
+    }
+    // The Indian city keeps its exonyms — the guard narrows the entry, it does not remove it.
+    expect(localizedCity("Kochi", "ru", "IN")).toBe("\u041a\u043e\u0447\u0438\u043d");
+  });
 });

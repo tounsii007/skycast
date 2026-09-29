@@ -777,7 +777,7 @@ const EXONYM_CC: Record<string, string> = {
   Havana: "CU", Helsinki: "FI", "Hong Kong": "HK CN", Hurghada: "EG", Isfahan: "IR",
   Islamabad: "PK", Istanbul: "TR", Izmir: "TR", Jakarta: "ID", Jeddah: "SA",
   Jerusalem: "IL PS", Johannesburg: "ZA", Kabul: "AF", Kairouan: "TN", Karachi: "PK",
-  Khartoum: "SD", Kolkata: "IN", "Kuwait City": "KW", Kyiv: "UA", Kyoto: "JP",
+  Khartoum: "SD", Kochi: "IN", Kolkata: "IN", "Kuwait City": "KW", Kyiv: "UA", Kyoto: "JP",
   "Laâyoune": "EH MA", Lagos: "NG", Lahore: "PK", Lima: "PE", Lisbon: "PT",
   Ljubljana: "SI", London: "GB", "Los Angeles": "US", Luxor: "EG", Lyon: "FR",
   Madrid: "ES", Manama: "BH", Manila: "PH", Marrakesh: "MA", Marseille: "FR",
