@@ -129,4 +129,26 @@ describe("city profiles (city-desc-overrides)", () => {
     for (const lang of ALL) expect(CITY_PROFILE_HEADING[lang], lang).toBeTruthy();
     expect(cityProfileHeading("xx")).toBe(CITY_PROFILE_HEADING.en);
   });
+  // A place written twice in two different batches is invisible to every other guard here:
+  // `Object.assign({}, ...BATCHES)` silently keeps the later one, the earlier paragraph becomes
+  // dead weight, and the key count still looks right. Found while batch 24 was being written —
+  // all ten of its places already existed in batches 02, 03, 09, 17 and 18, so batch 24 has to
+  // REPLACE those entries rather than ship beside them. The corpus is clean today (1,526 places,
+  // zero duplicates); this keeps it that way.
+  it("writes each place in exactly one batch", () => {
+    const dir = join(process.cwd(), "src/lib/seo/city-desc-overrides");
+    const where = new Map<string, string[]>();
+    for (const file of readdirSync(dir).filter((f) => /^batch-\d+\.ts$/.test(f)).sort()) {
+      const src = readFileSync(join(dir, file), "utf8");
+      for (const m of src.matchAll(/^\s*"([a-z]{2}\/[a-z0-9-]+)"\s*:\s*\{/gm)) {
+        const key = m[1];
+        if (!where.has(key)) where.set(key, []);
+        where.get(key)!.push(file);
+      }
+    }
+    expect(where.size, "no place keys found — the probe, not the corpus, is broken")
+      .toBeGreaterThan(1000);
+    const twice = [...where].filter(([, files]) => files.length > 1);
+    expect(twice.map(([k, files]) => `${k}: ${files.join(" + ")}`)).toEqual([]);
+  });
 });
