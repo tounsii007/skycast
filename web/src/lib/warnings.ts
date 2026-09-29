@@ -11,15 +11,15 @@ import { localizeWarning } from "./warn-i18n";
  * here (title from its classified kind + severity level, detail = the area).
  * Returns the app's WeatherAlert shape (with a `source` tag) or [].
  */
-export async function fetchOfficialWarnings(
+export async function fetchOfficialWarningsResult(
   place: GeoPlace,
   lang: string,
   signal?: AbortSignal,
   /** Der Aufrufer rechnet die abgeleiteten Meldungen selbst (deriveAlerts) und braucht
    *  die des Backends nicht. Spart serverseitig einen Weg zum Java-Backend. */
   derivesLocally = false,
-): Promise<WeatherAlert[]> {
-  if (!place.countryCode) return [];
+): Promise<WarningResult> {
+  if (!place.countryCode) return { status: "unavailable", warnings: [], checkedAt: null };
   const q = new URLSearchParams({
     lat: String(place.latitude),
     lon: String(place.longitude),
@@ -30,11 +30,26 @@ export async function fetchOfficialWarnings(
   });
   try {
     const res = await fetch(`/api/warnings?${q.toString()}`, { signal });
-    if (!res.ok) return [];
-    const j = (await res.json()) as { warnings?: WeatherAlert[] };
-    if (!Array.isArray(j.warnings)) return [];
-    return j.warnings.map((w) => ({ ...w, ...localizeWarning(w, lang) }));
+    if (!res.ok) throw new Error("warnings_unavailable");
+    const j = (await res.json()) as { warnings?: WeatherAlert[]; status?: string; checkedAt?: string | null };
+    if (!Array.isArray(j.warnings)) throw new Error("invalid_warnings");
+    return {
+      status: j.status === "ok" ? "ok" : "unavailable",
+      checkedAt: j.status === "ok" ? j.checkedAt ?? null : null,
+      warnings: j.warnings.map((w) => ({ ...w, ...localizeWarning(w, lang) })),
+    };
   } catch {
-    return [];
+    return { status: "unavailable", warnings: [], checkedAt: null };
   }
+}
+
+export interface WarningResult {
+  status: "loading" | "ok" | "unavailable";
+  warnings: WeatherAlert[];
+  checkedAt: string | null;
+}
+
+/** Compatibility for consumers that only merge warning lists, never infer an all-clear. */
+export async function fetchOfficialWarnings(place: GeoPlace, lang: string, signal?: AbortSignal, derivesLocally = false): Promise<WeatherAlert[]> {
+  return (await fetchOfficialWarningsResult(place, lang, signal, derivesLocally)).warnings;
 }

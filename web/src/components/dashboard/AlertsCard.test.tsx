@@ -30,7 +30,17 @@ vi.mock("@/lib/hooks", () => ({ useAirQuality: () => ({ data: null }) }));
 // Steuerbar, damit der Doppel-Fall geprueft werden kann: die Route liefert AUCH die im
 // Java-Backend berechneten Meldungen, und genau die kollidierten mit deriveAlerts.
 let official: unknown[] = [];
-vi.mock("@/lib/warnings", () => ({ fetchOfficialWarnings: () => Promise.resolve(official) }));
+// Der Abruf meldet seit v1.35.80 nicht mehr nur die Liste, sondern ob er ueberhaupt
+// durchgekommen ist — eine leere Liste und ein Fehlschlag sahen vorher gleich aus.
+let warningStatus: "ok" | "unavailable" = "ok";
+vi.mock("@/lib/warnings", () => ({
+  fetchOfficialWarnings: () => Promise.resolve(official),
+  fetchOfficialWarningsResult: () => Promise.resolve({
+    status: warningStatus,
+    warnings: warningStatus === "ok" ? official : [],
+    checkedAt: warningStatus === "ok" ? "2026-09-29T20:00:00.000Z" : null,
+  }),
+}));
 
 import { AlertsCard } from "./AlertsCard";
 
@@ -40,7 +50,7 @@ const renderCard = async () => {
   return r;
 };
 
-afterEach(() => { cleanup(); forecast = CALM; official = []; });
+afterEach(() => { cleanup(); forecast = CALM; official = []; warningStatus = "ok"; });
 
 describe("AlertsCard", () => {
   it("says nothing at all when there is nothing to warn about", async () => {
@@ -51,6 +61,17 @@ describe("AlertsCard", () => {
     const { container } = await renderCard();
     expect(container).toBeEmptyDOMElement();
     expect(screen.queryByText(/Marburg/)).toBeNull();
+  });
+
+  it("schweigt NICHT, wenn die amtlichen Warnungen gar nicht geprueft werden konnten", async () => {
+    // Der Grund fuer den ganzen Zustand. „Nichts anzeigen" ist die richtige Antwort auf einen
+    // ruhigen Tag — aber die falsche auf einen Abruf, der nie angekommen ist: der Leser liest
+    // daraus eine Entwarnung, die niemand gegeben hat. Deshalb steht hier ein Kasten, und der
+    // Test ueber diesem darf davon nicht beruehrt werden (dort ist der Abruf geglueckt).
+    warningStatus = "unavailable";
+    const { container } = await renderCard();
+    expect(container).not.toBeEmptyDOMElement();
+    expect(screen.getByRole("status")).toHaveTextContent(/not an all-clear|keine Entwarnung/i);
   });
 
   it("haelt auch keinen Platz frei, solange die Vorhersage fehlt", async () => {

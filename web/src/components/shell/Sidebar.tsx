@@ -22,6 +22,7 @@ import { BrandMark } from "./BrandMark";
 import { NavPending } from "./NavPending";
 import { useIntentPrefetch } from "@/lib/use-intent-prefetch";
 import { localePath } from "@/lib/seo-url";
+import { localViewPath } from "@/lib/local-view-path";
 import { isPollenCoverage } from "@/lib/pollen-region";
 import { APP_VERSION_LABEL } from "@/lib/version";
 
@@ -139,7 +140,7 @@ export function Sidebar() {
           return (
             <Link
               key={href}
-              href={localePath(href, code)}
+              href={localePath(localViewPath(href, place), code)}
               // Don't auto-prefetch the vertical routes: the rail is always in the
               // viewport, so the default prefetch pulled EVERY vertical's route tree
               // on page load — e.g. /travel-weather's ~2.9 MB (all-locale i18n +
@@ -149,9 +150,9 @@ export function Sidebar() {
               // …aber bei ABSICHT sehr wohl: Zeiger darüber / Finger aufgesetzt / Fokus holt
               // GENAU diese eine Route vor. Zwischen „Maus über dem Eintrag" und Klick liegen
               // typisch 200–400 ms — genau die Zeit, in der der Bildschirm sonst leer blieb.
-              onMouseEnter={() => prefetchIntent(localePath(href, code))}
-              onTouchStart={() => prefetchIntent(localePath(href, code))}
-              onFocus={() => prefetchIntent(localePath(href, code))}
+              onMouseEnter={() => prefetchIntent(localePath(localViewPath(href, place), code))}
+              onTouchStart={() => prefetchIntent(localePath(localViewPath(href, place), code))}
+              onFocus={() => prefetchIntent(localePath(localViewPath(href, place), code))}
               aria-current={active ? "page" : undefined}
               className={cn(
                 "group animate-rise relative flex items-center gap-3 rounded-2xl px-2.5 py-1.5 text-sm font-medium transition",

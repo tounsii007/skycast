@@ -24,6 +24,7 @@ import { localizedHreflang, OG_LOCALE, isRtlLang, type PageLang } from "@/lib/se
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { RankBadge } from "@/components/ui/RankBadge";
 import { RingGauge } from "@/components/dashboard/MetricViz";
+import { ViewRecovery } from "./ViewRecovery";
 import { ActivityGuide } from "@/components/seo/ActivityGuide";
 import { FaqList } from "@/components/seo/FaqList";
 
@@ -208,7 +209,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
       </header>
 
       {ranked.length === 0 ? (
-        <p className="text-sm text-ink-dim">{S.unavailable}</p>
+        <ViewRecovery lang={lang} segment="outdoor-weather" message={S.unavailable} />
       ) : (
         <>
           {/* #1 — featured winner card, matching the /best-weather ranking hero. */}

@@ -71,13 +71,17 @@ export function AdblockNotice() {
 
   return (
     <div
-      role="dialog"
-      aria-modal="false"
+      role="region"
       aria-label={t.title}
-      // Sits above the floating mobile bottom-nav (bottom-3, ~64px) on small screens;
-      // drops to bottom-3 on lg+ where the nav becomes a sidebar. Same anchor as the
-      // cookie banner — but they never show together (gated on consent-chosen).
-      className="animate-rise fixed inset-x-0 bottom-[6.5rem] z-[55] px-3 md:bottom-3"
+      // Steht IM Fluss am Seitenende, nicht mehr als fester Streifen ueber dem Inhalt: auf dem
+      // Telefon nahm der schwebende Kasten zusammen mit Kopfbereich und Wetterkarte einen
+      // Grossteil des ersten Bildschirms weg, fuer eine Bitte, die keine Antwort erzwingt.
+      // `pb-28` haelt den Abstand zur schwebenden unteren Navigation (~64 px), die es ab `md`
+      // nicht mehr gibt — dort reicht `pb-6`.
+      // KEIN eigener Breitendeckel hier: der Kasten darunter deckelt selbst bei `max-w-xl`, ein
+      // zweiter aussen waere wirkungslos — und 768 px ist im Haus keine Textbreite
+      // (src/test/prose-width.guard.test.ts, der den Klassennamen im Quelltext verbietet).
+      className="mx-auto w-full px-4 pb-28 pt-4 md:pb-6"
     >
       {/* Tighter than the cookie card on purpose: little text, so the box stays compact
           (px-4/py-3.5 instead of p-4/p-5 — roughly a sixth less height). */}

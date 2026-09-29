@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { m as motion } from "framer-motion";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
@@ -8,14 +8,14 @@ import { useLocale } from "@/lib/i18n";
 import { pluralFrom } from "@/lib/plural";
 import { fmtNum } from "@/lib/units";
 import { useAirQuality } from "@/lib/hooks";
-import { deriveAlerts, mergeAlerts, severityColor, type WeatherAlert } from "@/lib/alerts";
-import { fetchOfficialWarnings } from "@/lib/warnings";
+import { deriveAlerts, mergeAlerts, severityColor } from "@/lib/alerts";
+import { useOfficialWarnings } from "@/lib/use-official-warnings";
+import { WarningStatus } from "@/components/weather/WarningStatus";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { AdUnit } from "@/components/ads";
 import { isAdFormatConfigured } from "@/lib/ads/shouldShowAds";
 import { usePremium } from "@/lib/ads/usePremium";
-import { useLocationGate } from "@/lib/location-gate";
 
 const IS_DEV = process.env.NODE_ENV !== "production";
 
@@ -35,21 +35,8 @@ export function AlertsCard({ adWhenClear = false }: { adWhenClear?: boolean } = 
 
   // Real official government warnings (NWS for the US, Meteoalarm for Europe),
   // merged ahead of the locally-derived advisories.
-  const [official, setOfficial] = useState<WeatherAlert[]>([]);
-  // Never fetch for the San-Francisco placeholder — wait for the real place.
-  const deferred = useLocationGate(place.latitude, place.longitude);
-
-  useEffect(() => {
-    if (deferred) return;
-    const ctrl = new AbortController();
-    // `true`: diese Karte rechnet die abgeleiteten Meldungen selbst (deriveAlerts unten),
-    // also braucht die Route den Weg zum Java-Backend gar nicht erst zu gehen.
-    fetchOfficialWarnings(place, code, ctrl.signal, true)
-      .then(setOfficial)
-      .catch(() => setOfficial([]));
-    return () => ctrl.abort();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [place.id, code]);
+  const warningResult = useOfficialWarnings(place, code);
+  const official = warningResult.warnings;
 
   // Screen-reader announcement for the severe-weather region. We must notify SR
   // users when an official warning appears or escalates — but NOT re-announce on
@@ -78,6 +65,8 @@ export function AlertsCard({ adWhenClear = false }: { adWhenClear?: boolean } = 
   if (!forecast) {
     return adWhenClear ? <Skeleton className="h-[200px] rounded-3xl glass" /> : null;
   }
+
+  if (alerts.length === 0 && warningResult.status !== "ok") return <WarningStatus {...warningResult} lang={code} onRetry={warningResult.retry} />;
 
   if (alerts.length === 0) {
     // No active warnings. On opted-in views (adWhenClear), use this freed slot for

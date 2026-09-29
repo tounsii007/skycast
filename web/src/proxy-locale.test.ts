@@ -155,13 +155,25 @@ describe("proxy — routing decisions for un-prefixed URLs", () => {
     expect(statusOf(req("/", al("xx-YY")))).toBe(200);
   });
 
-  it("redirects an app view and preserves the path", () => {
-    // /search is a redirect-only APP_VIEW: English-only, noindex, and with no localized twin, so
-    // a non-English visitor is sent to its prefixed route. airport-weather used to be the example
-    // here and graduated into SEO_NATIVE when it got a hub twin, like climate before it.
+  it("/search: die un-praefixierte URL bleibt die x-default und antwortet 200", () => {
+    // Hier stand bis v1.35.80 die Umleitung auf /fr/search — /search war die LETZTE reine
+    // Umleitungs-Ansicht, nachdem airport-weather und climate vor ihr in SEO_NATIVE
+    // aufgestiegen waren. Mit dem lokalisierten Zwilling unter app/(intl)/[lang]/search
+    // gilt jetzt dieselbe Regel wie fuer jede andere native Route: die un-praefixierte URL
+    // bleibt 200, statt jeden Aufruf in eine 307 zu verwandeln.
+    //
+    // Ohne SEO-Preis: /search traegt robots noindex (generateMetadata der beiden Routen), es
+    // gibt also keinen Kanonisierungsanspruch zu schuetzen. Und die App selbst kommt hier gar
+    // nicht mehr un-praefixiert an — SearchView schickt ihr Formular ueber localePath().
     const res = proxy(req("/search", al("fr")));
-    expect(res.status).toBe(307);
-    expect(res.headers.get("location")).toBe("https://weathervio.com/fr/search");
+    expect(res.status).toBe(200);
+    expect(res.headers.get("location")).toBeNull();
+  });
+
+  it("/<lang>/search rendert den lokalisierten Zwilling, ohne Rewrite auf die englische Route", () => {
+    const res = proxy(req("/fr/search", al("fr")));
+    expect(res.status).toBe(200);
+    expect(res.headers.get("x-middleware-rewrite")).toBeNull();
   });
 
   it("full native: /<lang>/climate renders the hub twin and /<lang>/climate/<city> renders the [slug] twin", () => {

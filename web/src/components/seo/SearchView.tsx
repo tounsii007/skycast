@@ -5,10 +5,13 @@
 // crawlers; the client localizes the visible prose after mount. The popular-city list is
 // resolved server-side (no place dataset on the client) and passed in.
 import Link from "next/link";
+import { statusCopy } from "@/lib/status-copy";
+import { localePath } from "@/lib/seo-url";
+import { ViewRecovery } from "./ViewRecovery";
 import { useLocale } from "@/lib/i18n";
 
 export function SearchView({ query, popular }: { query: string; popular: { name: string; href: string }[] }) {
-  const { t } = useLocale();
+  const { t, code } = useLocale();
   return (
     <div className="space-y-4 pb-6">
       <header className="animate-rise">
@@ -18,7 +21,7 @@ export function SearchView({ query, popular }: { query: string; popular: { name:
         </p>
       </header>
 
-      <form action="/search" className="flex gap-2">
+      <form action={localePath("/search", code)} className="flex gap-2">
         <input suppressHydrationWarning
           name="q"
           defaultValue={query}
@@ -33,12 +36,13 @@ export function SearchView({ query, popular }: { query: string; popular: { name:
         </button>
       </form>
 
+      {popular.length === 0 && <ViewRecovery lang={code} message={statusCopy(code).searchUnavailable} />}
       {popular.length > 0 && (
         <section className="animate-rise rounded-3xl glass p-5" style={{ animationDelay: "0.08s" }}>
           <h2 className="text-sm font-semibold text-ink">{t("foot.popularCities")}</h2>
           <div className="mt-3 flex flex-wrap gap-2 suggest-row">
             {popular.map((p) => (
-              <Link key={p.name} href={p.href} className="chip">
+              <Link key={p.name} href={localePath(p.href, code)} className="chip">
                 {p.name}
               </Link>
             ))}

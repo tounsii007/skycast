@@ -114,7 +114,7 @@ export async function CollectionHubLive({
     <section className="rounded-3xl glass p-5" aria-labelledby={headingId}>
       {/* Nicht "Weltweit": der Zaehlsatz darunter beginnt selbst mit "Weltweit: 2.405 Straende …"
           — die Ueberschrift nennt, was die Chips zeigen (die Werte von jetzt). */}
-      <h2 id={headingId} className="text-sm font-semibold text-ink">{ps(lang, "common.bestWeatherNow")}</h2>
+      <h2 id={headingId} className="text-sm font-semibold text-ink">{ps(lang, "common.worldwide")} ? {live.chipLabel}</h2>
       {live.prose && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{live.prose}</p>}
       <ul className="mt-3 flex flex-wrap gap-2">
         {picked.map((e, i) => (
@@ -125,9 +125,10 @@ export async function CollectionHubLive({
               {live.chips[i] && (
                 <span className="tnum font-semibold text-ink">
                   {live.chips[i]}
-                  <span className="sr-only"> {live.chipLabel}</span>
+                  <span className="ms-1 text-xs font-normal text-ink-dim">{live.chipLabel}</span>
                 </span>
               )}
+              {live.details?.[i] && <span className="block text-xs text-ink-soft">{live.details[i]}</span>}
               {/* Die Flagge traegt das Land visuell; ein Screenreader braucht es ausgeschrieben. */}
               <span className="sr-only">{localizedCountry(e.countryCode, lang, countryName(e.countryCode))}</span>
             </Link>

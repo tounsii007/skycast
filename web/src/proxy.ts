@@ -74,8 +74,14 @@ export const SEO_NATIVE = new Set([
   // localized SSR with reciprocal hreflang (per-city twin under app/(intl)/[lang]/climate-risk/[slug]).
   "climate-risk",
   // Info/legal single pages (no sub-routes) — their title + intro already ship in all 33
-  // languages, so the twins are natively indexable. /search stays noindex, so it is NOT here.
+  // languages, so the twins are natively indexable.
   "about", "contact", "imprint", "privacy",
+  // /search is the ODD ONE OUT and belongs here for a different reason: this set has to equal
+  // the real app/(intl)/[lang]/ directories (the drift test asserts it), and the localized twin
+  // now exists. It is native but NOT indexable — app/(intl)/[lang]/search/page.tsx sets
+  // robots: { index: false, follow: true }, because an internal search-results page is the
+  // textbook thin/duplicate surface. Native here buys the localized SSR, not an index entry.
+  "search",
   // Weather news: graduated from SEO_NATIVE_SUBPAGE_ONLY once the HUB twin was built
   // (app/(intl)/[lang]/weather-news/page.tsx) to sit above the ~384 per-topic pages that already
   // had one. Until then there was no hub AT ALL — /weather-news was a 404 and the site's only

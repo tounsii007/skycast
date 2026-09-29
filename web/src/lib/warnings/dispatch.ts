@@ -38,29 +38,29 @@ async function withFallback(primary: Source, secondary: Source, ctx: WarnCtx): P
   try {
     return await primary(ctx);
   } catch {
-    return safe(secondary, ctx);
+    return secondary(ctx);
   }
 }
 
 function officialFor(ctx: WarnCtx): Promise<Warn[]> {
   const c = ctx.country;
-  if (!c) return Promise.resolve([]);
+  if (!c) return Promise.reject(new Error("warning_coverage_unknown"));
   switch (c) {
     case "US":
-      return safe(nws, ctx);
+      return nws(ctx);
     case "DE":
       return withFallback(dwd, meteoalarm, ctx); // richer DWD, Meteoalarm if DWD is down
     case "CA":
-      return safe(eccc, ctx);
+      return eccc(ctx);
     case "NZ":
-      return safe(metservice, ctx);
+      return metservice(ctx);
     case "JP":
-      return safe(jma, ctx);
+      return jma(ctx);
     case "AU":
       return withFallback(bom, wmo, ctx); // BOM is unofficial → WMO (au-bom) on failure
   }
-  if (c in MA) return safe(meteoalarm, ctx); // other EUMETNET members
-  return safe(wmo, ctx); // global fallback (≈147 countries)
+  if (c in MA) return meteoalarm(ctx);
+  return wmo(ctx);
 }
 
 // Append the backend's derived advisories AFTER the official warnings, dropping any that
@@ -84,7 +84,18 @@ function mergeDerived(official: Warn[], derived: Warn[]): Warn[] {
  *  der Weg zum Java-Backend reine Doppelarbeit — und ihr Ergebnis sogar schlechter, weil
  *  es englisch bleibt und keine Einheiten umrechnet. */
 export async function resolveWarnings(ctx: WarnCtx, withDerived = true): Promise<Warn[]> {
-  if (!withDerived) return officialFor(ctx);
-  const [official, derived] = await Promise.all([officialFor(ctx), safe(backendAlerts, ctx)]);
-  return mergeDerived(official, derived);
+  return (await resolveWarningsResult(ctx, withDerived)).warnings;
+}
+
+/** Preserve official-source failure even when derived advisories are available. */
+export async function resolveWarningsResult(ctx: WarnCtx, withDerived = true) {
+  const [official, derived] = await Promise.all([
+    officialFor(ctx).then(warnings => {
+      if (ctx.signal?.aborted) throw new Error("warnings_aborted");
+      return { warnings, status: "ok" as const, checkedAt: new Date().toISOString() };
+    })
+      .catch(() => ({ warnings: [] as Warn[], status: "unavailable" as const, checkedAt: null })),
+    withDerived ? safe(backendAlerts, ctx) : Promise.resolve([] as Warn[]),
+  ]);
+  return { ...official, warnings: mergeDerived(official.warnings, derived) };
 }

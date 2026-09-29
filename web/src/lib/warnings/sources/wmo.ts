@@ -64,7 +64,7 @@ export async function wmo(ctx: WarnCtx): Promise<Warn[]> {
   if (!ctx.country) return [];
   const map = await countryMap(ctx.signal);
   const src = map.get(ctx.country);
-  if (!src) return [];
+  if (!src) throw new Error("warning_coverage_unknown");
   return resolveCapFeed(feedUrl(src.sourceId), ctx, { source: src.abbrev || "WMO" });
 }
 
