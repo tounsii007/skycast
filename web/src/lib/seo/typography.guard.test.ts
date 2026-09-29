@@ -457,7 +457,7 @@ describe("localisation typography", () => {
     expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
   });
 
-  it("writes the French in-word apostrophe straight", () => {
+  it("writes the in-word apostrophe straight, in every language that has one", () => {
     // "l'été" and "l’été" render almost identically and sort differently, and the same city
     // profile page carried both: batches 01–15 of the city-profile campaign were drafted with
     // the typographic ’ (3'348 of them) while the rest of the French surface — and batches 17
@@ -469,13 +469,60 @@ describe("localisation typography", () => {
     //
     // In-word only. A ’ used as a closing quotation mark has a space or a punctuation mark on
     // one side of it, and French quotes with « » anyway — that is the rule two above.
+    //
+    // WIDENED 29.09: the French sweep fixed only French. Measured across the 22 city-profile
+    // batches, the same defect sat untouched in four more languages — and in the same batches
+    // 01–15 this comment already names:
+    //     fr     0 curly / 5,582 straight   (swept)
+    //     tr 1,439 / 589 · it 1,800 / 1,494 · ca 2,381 / 2,955 · nl 14 / 3
+    // 5,634 in-word curly apostrophes, and Catalan was mixed WITHIN batches — batch-01 curly,
+    // batch-02 straight. Exactly the state described above, "the same city profile page carried
+    // both", just in another language. Swept and gated here.
+    //
+    // The entry point was a report from the Turkish translator of batch 24, who reached the
+    // right conclusion from the wrong rule: he cited the TURKISH test below, and that one
+    // deliberately accepts both forms (its regex is ['’]) because it measures presence, not
+    // shape. The argument that carries is the one in this comment — the assembler normalises
+    // ’ → ' for every language, so a curly one only survives where the assembler never looks.
+    const CURLY_LANGS = new Set(["fr", "it", "ca", "tr", "nl"]);
+    // PROSE ONLY, and this one nearly went wrong. Widening the rule immediately reached into
+    // place-region-exonyms.ts, where the curly apostrophe is PART OF THE NAME and not an
+    // elision: Ma’rib and Ma’an carry the hamza, Ta’ Xbiex and Ta’ Kerċem are Maltese (that
+    // file says so itself — "Der gehoert zum Namen und bleibt in lateinischer Schrift"),
+    // Homyel’ Voblasc’ carries the Belarusian soft sign, and Сакар’я is ordinary Ukrainian
+    // orthography. A blanket sweep would have corrupted every one of them.
+    //
+    // The Turkish test below describes this exact failure — "the guard nearly caused the damage
+    // it exists to prevent" — and it is worth repeating: an apostrophe inside a NAME is data,
+    // an apostrophe inside a SENTENCE is typography. Only the second one has a house form.
+    // Where the rule deliberately STOPS, and it is not laziness — outside the city-profile
+    // batches the locale files mix two classes in one file, and only one of them has a house
+    // form:
+    //   • place-region-exonyms.ts — Ma’rib, Ma’an (hamza), Ta’ Xbiex and Ta’ Kerċem (Maltese,
+    //     and that file says so itself), Homyel’ Voblasc’ (Belarusian soft sign), Сакар’я
+    //     (ordinary Ukrainian). Every one of those is DATA. A blanket sweep corrupts them.
+    //   • mountains-l10n.ts — 48 curly apostrophes, the first of which is "Τα’ Ντμέιρεκ", the
+    //     Greek transliteration of Maltese Ta' Dmejrek. Beside it sit real Turkish case endings
+    //     in prose (Ruanda’nın). One file, both classes.
+    //   • nowcast-site-facts-locales.ts — two genuine Dutch elisions (zo’n), same defect as the
+    //     batches, but not worth a per-field exception on its own.
+    //
+    // An apostrophe inside a NAME is data; an apostrophe inside a SENTENCE is typography. Only
+    // the second has a house form. Separating them needs a per-field rule per file, and until
+    // somebody writes it this guard covers the surface where the distinction is unambiguous.
+    // The Turkish test below records the same near-miss: "the guard nearly caused the damage it
+    // exists to prevent".
     const bad: string[] = [];
     for (const p of FILES) {
       for (const [lang, text] of segments(p, readFileSync(p, "utf8"), false)) {
-        if (lang !== "fr") continue;
+        if (!CURLY_LANGS.has(lang)) continue;
+        // fr keeps the repo-wide reach it already had and passed. The four languages added on
+        // 29.09 are gated to the city-profile batches, which is exactly where the 5,634 places
+        // were measured and swept — see the note above for why the rule stops there.
+        if (lang !== "fr" && !/city-desc-overrides/.test(p)) continue;
         for (const [body] of valueLiterals(text)) {
           const m = /\p{L}\u2019\p{L}/u.exec(body);
-          if (m) bad.push(`[fr] ${p.split("/").slice(-2).join("/")}: …${body.slice(Math.max(0, m.index - 40), m.index + 18).replace(/\s+/g, " ")}…`);
+          if (m) bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")}: …${body.slice(Math.max(0, m.index - 40), m.index + 18).replace(/\s+/g, " ")}…`);
         }
       }
     }
