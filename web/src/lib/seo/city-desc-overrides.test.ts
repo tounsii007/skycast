@@ -12,17 +12,50 @@ import {
   cityProfileHeading,
 } from "./city-desc-overrides";
 import { TRANSLATION_LANGS } from "./i18n-seo";
+import { slugify } from "@/lib/slug";
+import { OUTLOOK_CITIES } from "@/lib/outlook-cities";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const CJK = new Set(["ja", "zh", "ko"]);
 const ALL = ["en", ...TRANSLATION_LANGS];
 
-/** Rebuild the place the lookup expects from a key. */
+/**
+ * Rebuild the place the lookup expects from a key.
+ *
+ * BLIND SPOT, AND IT IS DELIBERATE: this sets `name` AND `slug` to the key's own slug, so
+ * cityDescKeys() reproduces the key by construction and EVERY key resolves trivially. That is
+ * fine for the guards below, which only need a key → paragraph path to inspect the text — but it
+ * means placeOf can never answer "does a real place produce this key?". It cannot: it has no real
+ * place names. `to/nukualofa` passed every guard here for a whole campaign while rendering
+ * nowhere, because the capital's GeoNames name is "Nuku‘alofa" with U+2018 — which slug.ts turns
+ * into "nuku-alofa", not "nukualofa" (only U+2019/U+0027/"." are elided). The guard that CAN see
+ * that class is "resolves against a real place name" below, and it uses real names.
+ */
 function placeOf(key: string) {
   const [cc, slug] = key.split("/");
   return { countryCode: cc.toUpperCase(), name: slug, slug };
 }
+
+/**
+ * Apostrophe-like marks GeoNames actually spells names with, other than the two slug.ts elides.
+ * Mapping them onto U+2019 and re-running the REAL slugify models "what if this mark were the
+ * elided one" without copying slug.ts's transliteration table into the test, where it would rot.
+ */
+const APOSTROPHE_LIKE = /[‘ʻʼʽ`´]/g;
+const slugifyLoosely = (name: string) => slugify(name.replace(APOSTROPHE_LIKE, "’"));
+
+/** Real place names per lower-case country code, from the committed top-200-per-country subset. */
+const NAMES_BY_CC = (() => {
+  const by = new Map<string, string[]>();
+  for (const c of OUTLOOK_CITIES) {
+    const cc = c.countryCode.toLowerCase();
+    let list = by.get(cc);
+    if (!list) by.set(cc, (list = []));
+    list.push(c.name);
+  }
+  return by;
+})();
 
 describe("city profiles (city-desc-overrides)", () => {
   // Batches 07 and 08 shipped as files nobody imported: 107 city profiles in 34 languages sat
@@ -42,11 +75,57 @@ describe("city profiles (city-desc-overrides)", () => {
     expect(wired).toEqual(onDisk);
   });
 
-  it("keys are <cc>/<slug> in lower case, and every key resolves through the lookup", () => {
+  it("keys are <cc>/<slug> in lower case, and the lookup is wired to the key", () => {
+    // Shape only, plus the wiring (a key present in OVERRIDES is reachable through
+    // cityDescOverride at all). This canNOT show that a REAL place produces the key —
+    // see placeOf's blind spot, and the guard below, which can.
     for (const key of CITY_DESC_OVERRIDE_KEYS) {
       expect(key, key).toMatch(/^[a-z]{2}\/[a-z0-9]+(?:-[a-z0-9]+)*$/);
       expect(cityDescOverride(placeOf(key), "en", "X"), `${key}: lookup by slug`).toBeTruthy();
     }
+  });
+
+  // THE GUARD placeOf CANNOT BE: resolve each key against the REAL place name, the way a request
+  // does. A profile is only worth writing if the page it belongs to finds it, and a key can be
+  // well-formed, unique, translated into all 34 languages and still be an address nothing lives
+  // at. `to/nukualofa` was exactly that for a whole campaign: 34 paragraphs that rendered on no
+  // canonical page, because GeoNames writes the Tongan capital "Nuku‘alofa" with U+2018 LEFT
+  // single quote, slug.ts elides only U+2019/U+0027/"." (the other apostrophe spellings are a
+  // measured, deliberate exclusion — eliding U+2018 would rename 20,948 stored slugs, 13 of them
+  // cities over 50,000, and needs the 301 apparatus, see slug.ts), so the stored slug is
+  // "nuku-alofa" and both candidates cityDescKeys() builds missed the key.
+  //
+  // Name source: lib/outlook-cities (committed, generated from the same GeoNames dump as the
+  // places table), so this runs with no database. It is the top 200 per country, which covers
+  // 1,474 of the 1,526 keys; the rest are towns below that cut. A key no name in the subset
+  // produces is therefore SKIPPED, not failed — the subset's reach is not evidence about the key.
+  // The failure is narrower and carries its own proof: a key that a real name produces ONLY under
+  // a looser apostrophe rule than slug.ts applies. That is the punctuation drift itself, and the
+  // message names the slug the place actually has.
+  it("resolves against a real place name, not against a looser spelling of it", () => {
+    const unreachable: string[] = [];
+    let verified = 0;
+    for (const key of CITY_DESC_OVERRIDE_KEYS) {
+      const [cc, slug] = key.split("/");
+      const names = NAMES_BY_CC.get(cc) ?? [];
+      const real = names.find((n) => slugify(n) === slug);
+      if (real) {
+        // End-to-end, through the shape the DB actually delivers: the real name plus the slug
+        // the loader stores for it (scripts/load-geonames-db.mjs writes slugify(name)).
+        expect(
+          cityDescOverride({ countryCode: cc.toUpperCase(), name: real, slug: slugify(real) }, "en", "X"),
+          `${key}: "${real}" does not reach its own profile`,
+        ).toBeTruthy();
+        verified++;
+        continue;
+      }
+      const drifted = names.find((n) => slugifyLoosely(n) === slug && slugify(n) !== slug);
+      if (drifted) unreachable.push(`${key}: "${drifted}" slugs to "${slugify(drifted)}" — rename the key`);
+    }
+    expect(unreachable).toEqual([]);
+    // A probe that resolves nothing reports a clean corpus. Measured 30.09.2026: 1,474 of 1,526.
+    expect(verified, `only ${verified} of ${CITY_DESC_OVERRIDE_KEYS.length} keys met a real place name`)
+      .toBeGreaterThan(CITY_DESC_OVERRIDE_KEYS.length * 0.9);
   });
 
   it("ships a native paragraph in every language, not an English fallback", () => {
