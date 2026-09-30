@@ -151,4 +151,38 @@ describe("city profiles (city-desc-overrides)", () => {
     const twice = [...where].filter(([, files]) => files.length > 1);
     expect(twice.map(([k, files]) => `${k}: ${files.join(" + ")}`)).toEqual([]);
   });
+
+  // The guard above compares the WHOLE key, so it cannot see the same place filed under two
+  // country codes. Batch 25 was drafted with `gb/stanley` while `fk/stanley` already sat in
+  // batch-20 — same town, same harbour on East Falkland, and Falkland is FK, not GB. Two portraits
+  // of one place under two URLs is the duplicate-content class we fixed once already with 301s.
+  //
+  // A name-only check cannot be a hard failure: 21 cross-country name pairs in the corpus are
+  // genuinely DIFFERENT towns (Birmingham GB/US, London CA/GB, Sydney AU/CA, Córdoba AR/ES …).
+  // So this is an allowlist. A new pair means one of two things, and both want a human:
+  //   • another real same-name place  → add it to the list below;
+  //   • one place under two codes     → fix the batch, do not add it.
+  const SAME_NAME_IN_TWO_COUNTRIES = [
+    "birmingham", "brest", "cambridge", "cartagena", "concepcion", "cordoba", "george-town",
+    "hamilton", "hyderabad", "kingston", "lagos", "lincoln", "london", "peterborough", "richmond",
+    "san-jose", "san-juan", "sydney", "toledo", "valencia", "victoria",
+  ];
+  it("files no place under two country codes", () => {
+    const dir = join(process.cwd(), "src/lib/seo/city-desc-overrides");
+    const countriesOf = new Map<string, Set<string>>();
+    for (const file of readdirSync(dir).filter((f) => /^batch-\d+\.ts$/.test(f)).sort()) {
+      const src = readFileSync(join(dir, file), "utf8");
+      for (const m of src.matchAll(/^\s*"([a-z]{2})\/([a-z0-9-]+)"\s*:\s*\{/gm)) {
+        if (!countriesOf.has(m[2])) countriesOf.set(m[2], new Set());
+        countriesOf.get(m[2])!.add(m[1]);
+      }
+    }
+    expect(countriesOf.size, "no place keys found — the probe, not the corpus, is broken")
+      .toBeGreaterThan(1000);
+    const shared = [...countriesOf]
+      .filter(([, codes]) => codes.size > 1)
+      .map(([city]) => city)
+      .sort();
+    expect(shared).toEqual([...SAME_NAME_IN_TWO_COUNTRIES].sort());
+  });
 });
