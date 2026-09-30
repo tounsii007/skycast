@@ -202,7 +202,15 @@ export function Sparkline({
   const restLine =
     values.length > 0 && values.every((v) => v === values[0]) && !overlaySeries?.values?.length;
   const canGrow = grow && !restLine;
-  const H = canGrow ? Math.max(height + bandPx * 2, hMeasured) : height + bandPx * 2;
+  // Wachstum mit Obergrenze. Ohne sie fuellte eine 24-Stunden-Kurve die ganze Karte: bei
+  // zeroBaseline und einem Hoechstwert von 17 % lag die Linie dann in den unteren zwei
+  // Zehnteln einer 380 px hohen Flaeche — mehr Leere als vorher, nur anders verteilt. Das
+  // Doppelte der angesagten Hoehe nimmt den ueblichen Ueberschuss einer Rasterzeile auf und
+  // haelt das Seitenverhaeltnis einer Kurve, die noch als Kurve liest.
+  const growCap = height * 2 + bandPx * 2;
+  const H = canGrow
+    ? Math.min(growCap, Math.max(height + bandPx * 2, hMeasured))
+    : height + bandPx * 2;
   const geom = useMemo(() => {
     if (!values.length) return null;
     const dataMin = Math.min(...values);
@@ -327,6 +335,9 @@ export function Sparkline({
         // wieder festnageln. Die Mindesthoehe haelt die Kurve lesbar, wenn nichts uebrig ist.
         height: canGrow ? undefined : H,
         minHeight: canGrow ? height + bandPx * 2 : undefined,
+        // Die Obergrenze gehoert auch an die Box, nicht nur an die Rechnung — sonst waechst
+        // der Kasten weiter, waehrend die Zeichnung darin stehen bleibt.
+        maxHeight: canGrow ? growCap : undefined,
         touchAction: interactive ? "pan-y" : undefined,
       }}
       role={ariaLabel ? "img" : undefined}

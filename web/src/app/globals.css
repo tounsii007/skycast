@@ -198,7 +198,7 @@ html[data-theme="light"] {
   --color-hot: #ac431a;
   /* Helles Thema: dieselbe Richtung (verdunkeln), nur schwaecher — ueber hellem Glas genuegt
      ein Hauch, sonst frisst das Band die Kurve. */
-  --color-night-band: rgba(24, 45, 94, 0.085);
+  --color-night-band: rgba(24, 45, 94, 0.055);
   /* Extended accents darkened to clear AA (4.5:1) bare on light glass, incl. the
      worst-case heatmap yellow — same contract as the status ramp above; the
      neutral metric tone flips near-white → near-black. Pinned by

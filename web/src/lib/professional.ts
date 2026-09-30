@@ -104,6 +104,14 @@ export interface ProInsights {
     windDir: number;
     gust: number;
     cloudCover: number;
+    /** Geschaetzte Wolkenuntergrenze in Fuss, oder `null`, wenn keine geschlossene tiefe Decke
+     *  eine bildet (der Himmel gilt dann als unbegrenzt).
+     *
+     *  Die Flugkategorie ist die SCHLECHTERE aus Untergrenze und Sicht — die Karte nannte
+     *  bisher nur die Sicht. Bei „IFR trotz 40 km Sicht" stand die Begruendung also nirgends,
+     *  und die Bewoelkung in Prozent daneben ist keine: eine hohe geschlossene Decke bildet
+     *  ueberhaupt keine Untergrenze. */
+    ceilingFt: number | null;
     series: number[]; // next-12h visibility (km) — the deterioration trend
   };
   marine: MarineNow;
@@ -470,6 +478,10 @@ export async function getProfessional(
       windDir: n(d.current.wind_direction_10m),
       gust: n(d.current.wind_gusts_10m),
       cloudCover: cloud,
+      // `Infinity` heisst bei estimateCeilingFt(): keine geschlossene tiefe Decke, also keine
+      // Untergrenze. Nach aussen wird daraus `null` — eine Zahl, die die Oberflaeche formatieren
+      // muesste, waere hier keine.
+      ceilingFt: Number.isFinite(ceilingFt) ? Math.round(ceilingFt) : null,
       series: next24(d.hourly.visibility).slice(0, 12).map((v) => v / 1000),
     },
     marine,

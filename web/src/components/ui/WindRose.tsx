@@ -25,6 +25,12 @@ interface Props {
    *  the axis of the same diagram. The axis letters are the rose's own 0/4/8/12, so the
    *  two can no longer drift apart. */
   lang?: string;
+  /** Beschriftung des AEUSSEREN Rings — der Anteil, den der haeufigste Sektor auf sich
+   *  vereint, schon formatiert (z. B. „38 %"). Die drei Ringe waren reine Zierde: man sah,
+   *  dass eine Bluete lang ist, aber gegen NICHTS. Mit der Zahl am aeusseren Ring wird die
+   *  Rose ablesbar — so, wie eine Windrose es ueberall sonst auch ist. Die Zahl kommt vom
+   *  Aufrufer, damit sie in seiner Sprache formatiert ist. */
+  ringLabel?: string;
 }
 
 /** Indices of N, E, S and W in the sixteen-point rose. */
@@ -42,7 +48,7 @@ const INTERCARDINAL_AT = [2, 6, 10, 14] as const;
  * how hard" at a glance. Pure SVG; with `tip`, each petal reveals a personalized
  * hover chip (direction · speed · share). Idle state stays compositor-free.
  */
-export function WindRose({ rose, colorFor, size = 132, className, label, tip, lang }: Props) {
+export function WindRose({ rose, colorFor, size = 132, className, label, tip, lang, ringLabel }: Props) {
   const cardinals = compassRose(lang);
   const reduce = useReducedMotion() ?? false;
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -145,6 +151,23 @@ export function WindRose({ rose, colorFor, size = 132, className, label, tip, la
         </g>
 
         <circle cx={cx} cy={cy} r={2.4} fill="var(--color-ink-soft)" />
+
+        {/* Ringbeschriftung: auf der NNW-Flanke zwischen Nordspeiche und Nordwestspeiche, wo
+            keine Achsenbeschriftung steht. Ein Traeger in Kartenfarbe nimmt die Ringlinie
+            unter der Zahl weg, damit sie nicht durchgestrichen wirkt. */}
+        {ringLabel && (() => {
+          // Die Stelle wird ueber dieselbe Polarabbildung wie die Blueten bestimmt — der Text
+          // selbst bleibt dabei AUFRECHT. Ihn mitzudrehen haette die Zahl schraeg gestellt.
+          const [lx, ly] = polar(337.5, maxR);
+          return (
+            <g>
+              <rect x={lx - 13} y={ly - 5.5} width={26} height={11} rx={3} fill="var(--color-panel)" />
+              <text x={lx} y={ly + 3} textAnchor="middle" fontSize="8" fontWeight="600" fill="var(--color-ink-dim)">
+                {ringLabel}
+              </text>
+            </g>
+          );
+        })()}
 
         {/* Cardinal labels. */}
         {CARDINAL_AT.map((i) => {

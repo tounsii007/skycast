@@ -26,6 +26,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { getProfessional, BAND, type ProInsights } from "@/lib/professional";
+import { UV_BAND_BREAKS } from "@/lib/weather/uv-scale";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { compass, fmtClock, fmtNum, fmtPercent, fmtSpeed, fmtTemp, tempInk, toDistance, unitsFor } from "@/lib/units";
@@ -53,6 +54,41 @@ const CAT_COLOR: Record<string, string> = {
   IFR: BAND.bad,
   LIFR: BAND.extreme,
 };
+
+// Die CAPE-Stufen des Gewitterrisikos als Referenzbaender hinter der Kurve.
+//
+// Die Karte nannte den Spitzenwert ("1.842 J/kg") und daneben ein Stufenwort — die KURVE aber
+// lief gegen nichts: ob 1.842 knapp ueber der Schwelle liegt oder weit darueber, und wann im
+// Zeitraum die Reihe eine Stufe ueberschreitet, war ihr nicht anzusehen. Mit den Baendern wird
+// die Stufe zu einer HOEHE im Diagramm: wo die Kurve ins naechste Band steigt, steht die
+// Uhrzeit darunter.
+//
+// Die Schwellen sind dieselben wie in professional.ts (250 / 500 / 1000 / 2500 J/kg); wandern
+// sie dort, muessen sie hier mitwandern. Die Obergrenze des letzten Bandes ist bewusst weit
+// oberhalb jedes realen Wertes — die y-Abbildung der Sparkline klemmt sie auf den Kartenrand.
+const STORM_BANDS = [
+  { from: 250, to: 500, color: BAND.info, opacity: 0.08 },
+  { from: 500, to: 1000, color: BAND.warn, opacity: 0.08 },
+  { from: 1000, to: 2500, color: BAND.bad, opacity: 0.08 },
+  { from: 2500, to: 100000, color: BAND.extreme, opacity: 0.1 },
+];
+
+// Die WHO-Baender des UV-Index hinter der Tageskurve.
+//
+// Dieselbe Luecke wie beim Gewitterrisiko: die Rundanzeige nannte das Band ("Hoch"), die Kurve
+// daneben lief gegen nichts. Mit den Baendern liest man ab, ab WELCHER Stunde der Schutzbedarf
+// wechselt — und das ist bei UV die eigentliche Auskunft.
+//
+// Die Schwellen kommen aus der geteilten Tabelle (lib/weather/uv-scale), nicht aus einer
+// fuenften Abschrift: sie sind WHO/WMO und nicht auslegungsfaehig. Das letzte Band ist nach
+// oben offen; die y-Abbildung der Sparkline klemmt es auf den Kartenrand.
+const UV_BAND_COLORS = [BAND.good, BAND.warn, BAND.high, BAND.bad, BAND.extreme];
+const UV_BANDS_CHART = UV_BAND_BREAKS.map((from, i) => ({
+  from,
+  to: UV_BAND_BREAKS[i + 1] ?? 100,
+  color: UV_BAND_COLORS[i + 1],
+  opacity: 0.09,
+}));
 
 // Wind-speed (km/h) → colour ramp for the rose petals: calm→gale.
 const windColor = (kmh: number) =>
@@ -149,6 +185,8 @@ export function ProBoard() {
   const prevailingIdx = wind.rose.reduce((b, r, i, a) => (r.freq > a[b].freq ? i : b), 0);
   const prevailingDir = compass(prevailingIdx * 22.5, tag);
   const prevailingSpeed = wind.rose[prevailingIdx]?.speed ?? 0;
+  const roseTotal = wind.rose.reduce((s, r) => s + r.freq, 0) || 1;
+  const prevailingShare = Math.round(((wind.rose[prevailingIdx]?.freq ?? 0) / roseTotal) * 100);
   const u = unitsFor(units, tag);
   const spd = u.speed;      // "km/h" | "км/ч" | "km/t" | … | "mph"
   const distLabel = u.distance; // "km" | "км" | "mi"
@@ -229,14 +267,24 @@ export function ProBoard() {
               return (
                 <li
                   key={i}
-                  className={cn(
-                    "inset-surface flex min-w-0 flex-col items-center gap-0.5 rounded-xl px-1 py-1.5",
-                    // Ein 1-px-Ring bei 60 % Deckkraft war auf einer 330 px breiten Kachel nicht
-                    // zu sehen — gemessen am 30.09.2026 auf 1440 px. Die Tuchung traegt die
-                    // Auszeichnung, der Ring schaerft nur noch die Kante.
-                    hi && "bg-warn/10 ring-1 ring-warn/70",
-                    lo && "bg-cold/10 ring-1 ring-cold/70",
-                  )}
+                  className="inset-surface flex min-w-0 flex-col items-center gap-0.5 rounded-xl px-1 py-1.5"
+                  // Die Auszeichnung der waermsten und der kaeltesten Stunde als INLINE-Stil,
+                  // nicht als Klasse. `.inset-surface` steht ungelayert in globals.css und setzt
+                  // Hintergrund UND Schatten; `bg-warn/10 ring-1 ring-warn/70` verlor dagegen
+                  // jedes Mal. Am 30.09.2026 im Browser nachgemessen: alle sechs Kacheln trugen
+                  // denselben berechneten Hintergrund, obwohl zwei die Klassen hatten. Der Ring
+                  // war damit seit jeher unsichtbar, auch im Bestand.
+                  // `outline` statt `box-shadow`, weil der Schatten der Vertiefung bleiben soll;
+                  // `outline-offset: -1px` legt die Linie auf die Kante statt darum herum.
+                  style={
+                    hi || lo
+                      ? {
+                          background: tint(hi ? ACCENTS.warn : ACCENTS.cold, 12),
+                          outline: `1px solid ${tint(hi ? ACCENTS.warn : ACCENTS.cold, 55)}`,
+                          outlineOffset: -1,
+                        }
+                      : undefined
+                  }
                 >
                   <span className="tnum text-[10px] font-medium text-ink-dim">{outlookLabels[i]}</span>
                   <span className="tnum text-sm font-semibold leading-none" style={{ color: tempInk(v) }}>
@@ -371,7 +419,8 @@ export function ProBoard() {
               rose={wind.rose}
               colorFor={windColor}
               lang={tag}
-              size={128}
+              size={140}
+              ringLabel={fmtPercent(prevailingShare, tag)}
               label={`${t("wind.from")} ${prevailingDir}`}
               tip={(i) => {
                 const total = wind.rose.reduce((s, r) => s + r.freq, 0) || 1;
@@ -389,6 +438,10 @@ export function ProBoard() {
               <div className="mt-2"><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(prevailingSpeed, units, tag)} {spd}</span> {t("pro.lbl.peak")}</div>
             </div>
           </div>
+          {/* Die Farbskala der Blueten. Sie stand fuer die mittlere Geschwindigkeit je Sektor,
+              und nichts sagte das — vier Farbtoene ohne Legende sind Dekor. Die Schwellen sind
+              dieselben wie in windColor(). */}
+          <WindScale unit={spd} tag={tag} units={units} />
         </GlassCard>
       </motion.div>
 
@@ -442,14 +495,14 @@ export function ProBoard() {
             <CardLabel>{t("pro.sec.aviation")}</CardLabel>
             <IconTile icon={Plane} color={BRAND} size="sm" />
           </div>
-          <div className="mt-3 flex items-center gap-3">
-            <span
-              className="rounded-2xl px-3 py-1.5 text-lg font-bold"
-              style={{ background: `${CAT_COLOR[aviation.category]}1f`, color: CAT_COLOR[aviation.category] }}
-            >
-              {aviation.category}
-            </span>
-            <span className="text-xs text-ink-dim">{t("pro.aviation.category")}</span>
+          {/* Die Flugkategorie als LEITER statt als einzelner Farbchip. Der Chip nannte die
+              Kategorie, aber nicht ihren Ort auf der Skala: dass VFR das beste und LIFR das
+              schlechteste der vier Faecher ist, musste man wissen — und wie nah die Lage an
+              der naechsten Grenze steht, sah man gar nicht. Die vier Kuerzel sind ICAO/FAA und
+              werden nicht uebersetzt, die Leiter kostet also keinen neuen Schluessel. */}
+          <div className="mt-3">
+            <CategoryLadder current={aviation.category} />
+            <div className="mt-1.5 text-xs text-ink-dim">{t("pro.aviation.category")}</div>
           </div>
           <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs text-ink-dim hyphens-auto [overflow-wrap:break-word]">
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(visibility), tag)} {distLabel}</div>{t("pro.aviation.visibility")}</div>
@@ -458,7 +511,24 @@ export function ProBoard() {
                 Flugwetterkarte, auf der eine Knotenangabe mit einer km/h-Angabe verwechselt
                 werden KANN, liess sie weg. */}
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(aviation.windSpeed, units, tag)} {spd} {compass(aviation.windDir, tag)}</div>{t("pro.aviation.wind")}</div>
-            <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(aviation.cloudCover, tag)}%</div>{t("pro.aviation.cloud")}</div>
+            {/* Untergrenze STATT Bewoelkung. Die Flugkategorie ist die schlechtere aus
+                Untergrenze und Sicht; die Karte nannte nur die Sicht und daneben die
+                Gesamtbewoelkung in Prozent. Genau die lud zum Fehlschluss ein: am 30.09.2026
+                stand hier „VFR" neben „100 % Bewoelkung", und was die beiden vereinbar macht —
+                eine HOHE Decke bildet ueberhaupt keine Untergrenze — stand nirgends. Es ist
+                derselbe Fehlschluss, den professional.ts in der BERECHNUNG laengst behoben
+                hat; nur die Anzeige lief ihm noch hinterher.
+
+                Ohne tiefe Decke ist die Untergrenze unbegrenzt. Das Unendlichzeichen sagt
+                das in jeder Sprache — anders als ein Wort dafuer, das 34 Uebersetzungen
+                kostete, und anders als der Gedankenstrich, den das Board fuer FEHLENDE Werte
+                fuehrt: unbegrenzt ist ein Befund, kein fehlender Wert. */}
+            <div>
+              <div className="whitespace-nowrap font-semibold text-ink-soft tnum">
+                {aviation.ceilingFt != null ? `${fmtNum(aviation.ceilingFt, tag)} ${t("pro.unit.ft")}` : "∞"}
+              </div>
+              {t("fw.ceiling")}
+            </div>
           </div>
           {/* 12h visibility trend — the deterioration story pilots actually fly by
               (zero-baseline so 0 km reads as worst). */}
@@ -485,7 +555,7 @@ export function ProBoard() {
             </span>
             <span className="mb-1 text-sm text-ink-soft">{t("pro.storm.cape")}</span>
           </div>
-          <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(storm.series.length)} values={storm.series.length ? storm.series : [0, 0]} color={storm.color} height={48} interactive ariaLabel={t("pro.sec.storm")} times={hourLabels} zeroBaseline grow className="mt-2" formatValue={(n) => `${fmtNum(Math.round(n), tag)} J/kg`} />
+          <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(storm.series.length)} values={storm.series.length ? storm.series : [0, 0]} color={storm.color} height={48} interactive ariaLabel={t("pro.sec.storm")} times={hourLabels} zeroBaseline grow bands={STORM_BANDS} className="mt-2" formatValue={(n) => `${fmtNum(Math.round(n), tag)} J/kg`} />
           <PeakNote label={t("pro.sec.storm")} values={storm.series} times={hourLabels} peakWord={t("chart.peak")} format={(n) => `${fmtNum(Math.round(n), tag)} J/kg`} />
           <div className="mt-auto grid grid-cols-2 gap-2 pt-2 text-center text-xs text-ink-dim">
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(storm.peakProb), tag)}%</div>{t("pro.storm.rainChance")}</div>
@@ -521,33 +591,44 @@ export function ProBoard() {
         </GlassCard>
       </motion.div>
 
-      {/* Fog risk */}
-      <motion.div variants={card}>
+      {/* Nebelrisiko — die VIERTE Karte der Gefahren-Sektion.
+          Auf drei Spalten stand sie allein in der zweiten Zeile, mit zwei leeren Zellen daneben:
+          ein Loch mitten auf der Seite, waehrend jede andere Sektion aufgeht (Energie 5+Anzeige,
+          Garten 3, Sonne 2+Anzeige). Statt die Sektionen umzusortieren — sie ordnen nach Sache,
+          nicht nach Rasterarithmetik — fuellt die letzte Karte die Restzeile und legt sich dafuer
+          QUER: Rundanzeige und Treiber links, die Taupunktkurve daneben, die auf der vollen
+          Breite ohnehin mehr zeigt als in einem Drittel. Unter lg gibt es kein Loch (zwei bzw.
+          eine Spalte), dort bleibt der gestapelte Aufbau. */}
+      <motion.div variants={card} className="lg:col-span-3">
         <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.fog")}</CardLabel>
             <IconTile icon={CloudFog} color={fog.color} size="sm" />
           </div>
-          <div className="mt-2 flex items-center gap-3">
-            <Gauge ticks={4} range={["0", fmtNum(100, tag)]} value={fog.risk} max={100} color={fog.color} size={104} label={fmtNum(fog.risk, tag)} sublabel={t(fog.categoryKey)} name={t("pro.sec.fog")} />
-            <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
-              <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(fog.spread, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}°</span> {t("pro.fog.spread")}</div>
-              <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(fog.rh), tag)}%</span> {t("pro.lbl.humidity")}</div>
-              {/* "--" means no fog onset in the window — show a real state, not a dash. */}
-              <div>
-                {fog.onset === "--"
-                  ? <span className="whitespace-nowrap font-semibold text-ink-soft tnum">{t("pro.fog.clear")}</span>
-                  : <><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fog.onset}</span> {t("pro.fog.onset")}</>}
+          <div className="mt-2 flex min-h-0 flex-1 flex-col gap-3 lg:flex-row lg:items-stretch lg:gap-6">
+            <div className="flex items-center gap-3 lg:w-[300px] lg:shrink-0">
+              <Gauge ticks={4} range={["0", fmtNum(100, tag)]} value={fog.risk} max={100} color={fog.color} size={104} label={fmtNum(fog.risk, tag)} sublabel={t(fog.categoryKey)} name={t("pro.sec.fog")} />
+              <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
+                <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(fog.spread, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}°</span> {t("pro.fog.spread")}</div>
+                <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(fog.rh), tag)}%</span> {t("pro.lbl.humidity")}</div>
+                {/* "--" means no fog onset in the window — show a real state, not a dash. */}
+                <div>
+                  {fog.onset === "--"
+                    ? <span className="whitespace-nowrap font-semibold text-ink-soft tnum">{t("pro.fog.clear")}</span>
+                    : <><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fog.onset}</span> {t("pro.fog.onset")}</>}
+                </div>
+                {fog.lowVis && (
+                  <div className="pt-1"><span className="rounded-full bg-warn/15 px-3 py-1 text-xs font-medium text-warn">{t("pro.fog.lowVis")} {fmtNum(Math.round(fog.visM), tag)} m</span></div>
+                )}
               </div>
             </div>
+            {/* 12h temp−dewpoint spread — the real fog predictor: as the curve
+                approaches the zero baseline the air saturates and fog forms. */}
+            <div className="flex min-h-0 min-w-0 flex-1 flex-col justify-center">
+              <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(fog.series.length)} values={fog.series.length ? fog.series : [0, 0]} color={fog.color} height={56} interactive ariaLabel={t("pro.sec.fog")} times={hourLabels} zeroBaseline grow dot={false} live={false} formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })}°`} />
+              <PeakNote label={t("pro.sec.fog")} values={fog.series} times={hourLabels} peakWord={t("chart.low")} format={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })}°`} mode="min" />
+            </div>
           </div>
-          {/* 12h temp−dewpoint spread — the real fog predictor: as the curve
-              approaches the zero baseline the air saturates and fog forms. */}
-          <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(fog.series.length)} values={fog.series.length ? fog.series : [0, 0]} color={fog.color} height={40} interactive ariaLabel={t("pro.sec.fog")} times={hourLabels} zeroBaseline grow dot={false} live={false} className="mt-3" formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })}°`} />
-          <PeakNote label={t("pro.sec.fog")} values={fog.series} times={hourLabels} peakWord={t("chart.low")} format={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })}°`} mode="min" />
-          {fog.lowVis && (
-            <div className="mt-2"><span className="rounded-full bg-warn/15 px-3 py-1 text-xs font-medium text-warn">{t("pro.fog.lowVis")} {fmtNum(Math.round(fog.visM), tag)} m</span></div>
-          )}
         </GlassCard>
       </motion.div>
 
@@ -663,7 +744,7 @@ export function ProBoard() {
               <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(uv.max), tag)}</span> {t("pro.lbl.peakToday")}</div>
             </div>
           </div>
-          <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(uv.series.length)} values={uv.series.length ? uv.series : [0, 0]} color={uv.color} height={44} interactive ariaLabel={t("pro.sec.uv")} times={hourLabels} zeroBaseline grow className="mt-2" formatValue={(n) => `UV ${fmtNum(Math.round(n), tag)}`} />
+          <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(uv.series.length)} values={uv.series.length ? uv.series : [0, 0]} color={uv.color} height={44} interactive ariaLabel={t("pro.sec.uv")} times={hourLabels} zeroBaseline grow bands={UV_BANDS_CHART} className="mt-2" formatValue={(n) => `UV ${fmtNum(Math.round(n), tag)}`} />
           <PeakNote label={t("pro.sec.uv")} values={uv.series} times={hourLabels} peakWord={t("chart.peak")} format={(n) => `UV ${fmtNum(Math.round(n), tag)}`} />
           <div className="mt-auto pt-2">
             <span
@@ -801,6 +882,83 @@ function VerdictChip({ icon, label, value, color }: { icon: LucideIcon; label: s
         {/* Wrap (don't truncate) so a longer verdict like "No frost tonight" stays
             fully readable in the narrow 3-column desktop card. */}
         <div className="text-sm font-semibold leading-tight" style={{ color }}>{value}</div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Die vier Flugkategorien als Leiter — von der schlechtesten zur besten.
+ *
+ * Die Karte zeigte nur die GELTENDE Kategorie als Farbchip. Wer die ICAO-Reihenfolge nicht im
+ * Kopf hat, las daraus eine Farbe und ein Kuerzel, aber keine Lage: ob „MVFR" nah am guten
+ * oder nah am schlechten Ende liegt, stand nirgends. Die Leiter zeigt alle vier Faecher,
+ * hebt das geltende hervor und blendet die uebrigen zurueck.
+ *
+ * Die Kuerzel sind international und werden nicht uebersetzt — die Leiter braucht deshalb
+ * keinen einzigen neuen Uebersetzungsschluessel.
+ */
+const CATEGORY_LADDER = ["LIFR", "IFR", "MVFR", "VFR"] as const;
+
+function CategoryLadder({ current }: { current: string }) {
+  return (
+    <div className="flex gap-1" role="img" aria-label={current}>
+      {CATEGORY_LADDER.map((c) => {
+        const on = c === current;
+        const col = CAT_COLOR[c];
+        return (
+          <div
+            key={c}
+            aria-hidden="true"
+            className={cn(
+              "flex-1 rounded-lg px-1 py-1 text-center text-[11px] font-bold leading-none transition-colors",
+              on ? "" : "text-ink-dim/70",
+            )}
+            style={
+              on
+                ? { background: tint(col, 18), color: col, boxShadow: `inset 0 0 0 1px ${tint(col, 45)}` }
+                : { background: "var(--color-border)" }
+            }
+          >
+            {c}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * Die Farbskala der Windrosen-Blueten.
+ *
+ * Die Bluetenfarbe stand fuer die mittlere Geschwindigkeit ihres Sektors — und nichts auf der
+ * Karte sagte das. Vier Farbtoene ohne Legende sind Dekor, kein Diagramm: man sah, dass eine
+ * Richtung „rot" ist, ohne zu wissen, dass das 50 km/h bedeutet.
+ *
+ * Die Skala kommt OHNE eigenen Text aus — sie zeigt die Schwellen als Zahlen in der Einheit
+ * des Lesers. Damit kostet sie keinen neuen Uebersetzungsschluessel und stimmt in jeder
+ * Sprache, solange fmtSpeed und die Einheit stimmen. Die Schwellen sind dieselben wie in
+ * windColor(); stehen sie dort einmal anders, muessen sie hier mitwandern.
+ */
+const WIND_STOPS = [0, 12, 28, 50] as const;
+
+function WindScale({ unit, tag, units }: { unit: string; tag: string; units: "metric" | "imperial" }) {
+  return (
+    <div className="mt-3">
+      <div className="flex h-1.5 gap-0.5" aria-hidden="true">
+        {WIND_STOPS.map((s) => (
+          <span key={s} className="flex-1 rounded-full" style={{ background: windColor(s) }} />
+        ))}
+      </div>
+      <div className="mt-1 flex text-[9px] leading-none text-ink-dim">
+        {WIND_STOPS.map((s, i) => (
+          <span key={s} className="tnum flex-1">
+            {/* Die erste Marke traegt die Einheit; sie vier Mal zu wiederholen macht die
+                Zeile auf der schmalsten Karte unlesbar. */}
+            {fmtSpeed(s, units, tag)}
+            {i === 0 ? ` ${unit}` : ""}
+          </span>
+        ))}
       </div>
     </div>
   );
