@@ -30,6 +30,24 @@
 //     writer told to vary the sentence shape, not to mirror the English structure.
 //   • Never repeat a number the page already prints. The tiles carry the live values; the
 //     profile carries what the tiles cannot — why the numbers look the way they do here.
+//   • NOTHING THAT AGREES MAY HANG OFF A BARE `{name}`. The placeholder is filled with the
+//     localized name and never inflected, so a predicate that agrees with its subject is
+//     agreeing with a gender the template cannot know. Bulgarian shipped `{name} е потънал`
+//     (masculine) on Москва, `{name} е кацнал` on Найроби, and 42 more, repaired in v1.35.87.
+//     Four shapes are safe and all four are already in the corpus: a head word before the
+//     placeholder (`Градът {name} е построен`, Arabic `مدينة {name}`) — worth it only where it
+//     carries TWO agreements at once, otherwise it becomes a tic; a finite present verb, which
+//     in Slavic does not agree (`{name} лежи/leży/leží`); an attributive adjective, whose
+//     gender comes from the noun it modifies (`{name} е пустинен град`); and a locative
+//     preposition, which makes the placeholder an adverbial (`в {name} е горещо`, impersonal).
+//     Two traps learnt while repairing it: turning the sentence around to escape the agreement
+//     re-hosts any FRONTED phrase onto the new subject (`В западния край на равнината …,
+//     {name} е притиснат` put the mountains at the west edge of the plain once the mountains
+//     became the subject), and replacing a clitic with a concrete noun re-hosts whatever comes
+//     after it (`го държи по-прохладен` → `държи въздуха по-прохладен` left the next clause
+//     saying the air has a latitude). city-desc-placeholder-agreement.test.ts ratchets this per
+//     language; it counts 22 languages, and German and Dutch are absent because their
+//     predicative adjective does not inflect.
 //
 // Data lives in ./city-desc-overrides/batch-NN.ts, one file per campaign batch, so parallel
 // sessions never edit the same file. Keys are `<cc>/<canonical slug>` in lower case — the slug
