@@ -161,7 +161,14 @@ export function ProBoard() {
           <Fragment key={sec}>
             <div className="col-span-full mt-4 flex items-center gap-3">
               <Skeleton className="h-3.5 w-28 rounded-full" />
-              <span className="h-px flex-1 rounded-full bg-gradient-to-r from-white/15 to-transparent" />
+              <span
+        aria-hidden="true"
+        className="h-px flex-1 rounded-full"
+        // Ein fester Weisston: im hellen Thema lag weiss bei 15 % auf einem fast weissen
+        // Grund und die Trennlinie war schlicht nicht da (gemessen 30.09.2026 auf /de bei
+        // 1440 px, helles Thema). Das Rand-Token dreht sich mit dem Thema mit.
+        style={{ background: "linear-gradient(to right, var(--color-border-strong), transparent)" }}
+      />
             </div>
             {[0, 1, 2].map((i) => (
               <Skeleton key={i} className="h-60 rounded-3xl glass" />
@@ -310,7 +317,7 @@ export function ProBoard() {
         </GlassCard>
       </motion.div>
 
-      <SectionHeader label={t("pro.grp.energy")} />
+      <SectionHeader label={t("pro.grp.energy")} tone={ACCENTS.mod} />
 
       {/* Renewable summary */}
       <motion.div variants={card}>
@@ -517,7 +524,7 @@ export function ProBoard() {
           nichts, wenn Ads aus sind → nie eine leere Kachel. */}
       <AdRectangle visibilityClassName="block" className="!my-0 h-full w-full max-w-none" />
 
-      <SectionHeader label={t("pro.grp.hazards")} />
+      <SectionHeader label={t("pro.grp.hazards")} tone={ACCENTS.bad} />
 
       {/* Aviation */}
       <motion.div variants={card}>
@@ -610,10 +617,21 @@ export function ProBoard() {
           </div>
           <div className="mt-2 flex flex-1 items-center gap-3">
             <Gauge ticks={4} range={["0", fmtNum(100, tag)]} value={fire.risk} max={100} color={fire.color} size={104} label={fmtNum(fire.risk, tag)} sublabel={t(fire.categoryKey)} name={t("pro.sec.fire")} />
-            <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
-              <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(fire.rh), tag)}%</span> {t("pro.lbl.humidity")}</div>
-              <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(fire.gust, units, tag)} {spd}</span> {t("pro.lbl.gusts")}</div>
-              <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(fire.antecedentRain, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm</span> {t("pro.fire.rain48h")}</div>
+            {/* Die drei Treiber als BALKEN auf einer gemeinsamen Skala, mit ihrem Rohwert
+                daneben. Vorher standen hier drei Zahlen in drei Einheiten (56 %, 4 km/h,
+                14,4 mm) — daraus liest niemand ab, welche von ihnen den Gesamtwert treibt,
+                und genau das ist bei einem zusammengesetzten Index die Frage. Die Teilwerte
+                kommen aus derselben Rechnung wie die Rundanzeige. */}
+            <div className="flex-1 space-y-2">
+              <DriverBar label={t("chart.temp")} share={fire.drivers.temp} value={fmtTemp(fire.tempNow, units, true, tag)} color={fire.color} />
+              <DriverBar label={t("pro.lbl.humidity")} share={fire.drivers.rh} value={`${fmtNum(Math.round(fire.rh), tag)} %`} color={fire.color} />
+              <DriverBar label={t("pro.lbl.gusts")} share={fire.drivers.wind} value={`${fmtSpeed(fire.gust, units, tag)} ${spd}`} color={fire.color} />
+              {/* Der Vorregen ist kein vierter Teilwert, sondern ein Aufschlag auf das Ergebnis
+                  (unter 2 mm in 48 h: +15 %). Er bekommt deshalb keinen Balken auf derselben
+                  Skala, sondern bleibt eine Zeile. */}
+              <div className="pt-0.5 text-xs text-ink-dim">
+                <span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(fire.antecedentRain, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm</span> {t("pro.fire.rain48h")}
+              </div>
             </div>
           </div>
           {fire.redFlag && (
@@ -663,7 +681,7 @@ export function ProBoard() {
         </GlassCard>
       </motion.div>
 
-      <SectionHeader label={t("pro.grp.garden")} />
+      <SectionHeader label={t("pro.grp.garden")} tone={ACCENTS.good} />
 
       {/* Garden & watering — the agri fields reframed as plain "should I …?"
           verdicts for hobby gardeners: a soil-moisture gauge + five decision
@@ -767,7 +785,7 @@ export function ProBoard() {
         </GlassCard>
       </motion.div>
 
-      <SectionHeader label={t("pro.grp.sky")} />
+      <SectionHeader label={t("pro.grp.sky")} tone={BRAND} />
 
       {/* UV & sun exposure */}
       <motion.div variants={card}>
@@ -840,7 +858,7 @@ export function ProBoard() {
           Niederschlag-Sektion (2 Karten → auf 3 Spalten bleibt eine Zelle frei). */}
       <AdRectangle visibilityClassName="block" className="!my-0 h-full w-full max-w-none" />
 
-      {marine.available && <SectionHeader label={t("pro.sec.marine")} />}
+      {marine.available && <SectionHeader label={t("pro.sec.marine")} tone={ACCENTS.cold} />}
 
       {/* Marine — coastal only. Inland the card is omitted entirely rather than
           shown as a dead "no marine data" placeholder taking a full grid cell. */}
@@ -905,11 +923,23 @@ function PeakNote({
   return <p className="sr-only">{`${label}: ${peakWord} ${format(values[i])} ${times[i]}`}</p>;
 }
 
-function SectionHeader({ label }: { label: string }) {
+function SectionHeader({ label, tone }: { label: string; tone: string }) {
   return (
-    <motion.div variants={card} className="col-span-full mt-4 flex items-center gap-3 first:mt-0">
+    <motion.div variants={card} className="col-span-full mt-4 flex items-center gap-2.5 first:mt-0">
+      {/* Ein Farbpunkt im Ton der Sektion. Die Karten darunter tragen ihre Farben laengst —
+          Solar bernstein, Luftfahrt blau, Garten gruen —, der Sektionskopf war als einziger
+          Teil des Boards farblos und band die Gruppe deshalb nur ueber die Naehe zusammen.
+          Der Punkt macht aus dem Etikett eine Zugehoerigkeit. */}
+      <span aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ background: tone, boxShadow: `0 0 8px -1px ${tint(tone, 70)}` }} />
       <span className="whitespace-nowrap text-[13px] font-semibold text-ink-soft">{label}</span>
-      <span className="h-px flex-1 rounded-full bg-gradient-to-r from-white/15 to-transparent" />
+      <span
+        aria-hidden="true"
+        className="h-px flex-1 rounded-full"
+        // Ein fester Weisston: im hellen Thema lag weiss bei 15 % auf einem fast weissen
+        // Grund und die Trennlinie war schlicht nicht da (gemessen 30.09.2026 auf /de bei
+        // 1440 px, helles Thema). Das Rand-Token dreht sich mit dem Thema mit.
+        style={{ background: "linear-gradient(to right, var(--color-border-strong), transparent)" }}
+      />
     </motion.div>
   );
 }
@@ -926,6 +956,33 @@ function VerdictChip({ icon, label, value, color }: { icon: LucideIcon; label: s
         {/* Wrap (don't truncate) so a longer verdict like "No frost tonight" stays
             fully readable in the narrow 3-column desktop card. */}
         <div className="text-sm font-semibold leading-tight" style={{ color }}>{value}</div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Ein Treiber eines zusammengesetzten Index: Name, Anteil als Balken, Rohwert.
+ *
+ * Ein Index wie die Waldbrandgefahr setzt sich aus mehreren Groessen zusammen, die in
+ * VERSCHIEDENEN Einheiten gemessen werden. Nebeneinander als Zahlen — 24°, 56 %, 4 km/h —
+ * sind sie unvergleichbar: man sieht drei Werte und weiss nicht, welcher den Ausschlag gibt.
+ * Als Anteile derselben Skala sind sie es, und der Rohwert bleibt daneben stehen, damit die
+ * Karte nichts unterschlaegt.
+ *
+ * `share` ist 0…1 und kommt aus derselben Rechnung wie der Gesamtwert — die Oberflaeche
+ * rechnet hier nichts nach.
+ */
+function DriverBar({ label, share, value, color }: { label: string; share: number; value: string; color: string }) {
+  const pct = Math.round(Math.max(0, Math.min(1, share)) * 100);
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-2 text-xs">
+        <span className="min-w-0 truncate text-ink-dim">{label}</span>
+        <span className="tnum whitespace-nowrap font-semibold text-ink-soft">{value}</span>
+      </div>
+      <div className="mt-1 h-1 rounded-full" style={{ background: "var(--color-border)" }}>
+        <div className="h-full rounded-full transition-[width] duration-700" style={{ width: `${pct}%`, background: color }} />
       </div>
     </div>
   );
@@ -956,7 +1013,11 @@ function CategoryLadder({ current }: { current: string }) {
             aria-hidden="true"
             className={cn(
               "flex-1 rounded-lg px-1 py-1 text-center text-[11px] font-bold leading-none transition-colors",
-              on ? "" : "text-ink-dim/70",
+              // Volle Deckkraft, nicht /70: `ink-dim` haelt den Kontrastwert nur ungedaempft
+              // (src/test/ink-opacity.test.ts). Die nicht geltenden Faecher sind kein Schmuck —
+              // sie SIND die Skala und muessen lesbar bleiben. Abgesetzt wird das geltende
+              // Fach ueber Farbe, Tuchung und Innenrand, nicht ueber blasse Nachbarn.
+              on ? "" : "text-ink-dim",
             )}
             style={
               on

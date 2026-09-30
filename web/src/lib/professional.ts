@@ -134,8 +134,21 @@ export interface ProInsights {
     color: string;
     rh: number;
     gust: number;
+    /** Lufttemperatur jetzt, °C — der Rohwert zum Waerme-Teilwert in `drivers`. */
+    tempNow: number;
     antecedentRain: number;
     redFlag: boolean;
+    /** Die drei Teilwerte, aus denen sich `risk` zusammensetzt, je 0…1 — Waerme, Trockenheit
+     *  der Luft, Wind.
+     *
+     *  Die Karte zeigte den Gesamtwert als Rundanzeige und daneben drei Rohwerte (56 %,
+     *  4 km/h, 14,4 mm) in drei verschiedenen Einheiten. Aus denen laesst sich nicht ablesen,
+     *  WELCHER von ihnen den Wert treibt — genau das ist bei einem zusammengesetzten Index
+     *  aber die Frage. Als Teilwerte sind die drei vergleichbar und ergeben drei Balken einer
+     *  Skala. Die Gewichte (0,35 / 0,40 / 0,25) bleiben in der Rechnung; die Oberflaeche zeigt
+     *  die Teilwerte selbst, nicht ihre gewichteten Beitraege — sonst haette ein Balken zwei
+     *  Bedeutungen. */
+    drivers: { temp: number; rh: number; wind: number };
   };
   uv: {
     now: number;
@@ -498,8 +511,10 @@ export async function getProfessional(
       color: fireBand.color,
       rh: rhNow,
       gust: gustNow,
+      tempNow: tNow,
       antecedentRain,
       redFlag: fireRedFlag,
+      drivers: { temp: tempScore, rh: rhScore, wind: windScore },
     },
     uv: {
       now: uvNow,
