@@ -7,7 +7,7 @@ import { countryCodeForSlug } from "@/lib/db/seo";
 import { MA } from "@/lib/warnings/sources/meteoalarm";
 import { getCountryWarningsCached } from "@/lib/seo/severe-country-server";
 import { WarningStatus } from "@/components/weather/WarningStatus";
-import { statusCopy } from "@/lib/status-copy";
+import { statusSentence } from "@/lib/status-copy";
 import { severeStr, hasSevereLocale } from "@/lib/seo/severe-locales";
 import type { Severity } from "@/lib/warnings/types";
 import { localizeWarning } from "@/lib/warn-i18n";
@@ -69,7 +69,11 @@ export async function CountryWarningsView({ slug, lang }: { slug: string; lang: 
   for (const w of warns) bySev[w.severity].push(w);
   const SEV_LABEL: Record<Severity, string> = { warning: s("sevWarning"), watch: s("sevWatch"), advisory: s("sevAdvisory") };
 
-  const summary = result.status !== "ok" ? statusCopy(lang).warningsUnavailable : warns.length ? s("summaryActive", { n: num(warns.length), country }) : s("summaryNone", { country });
+  // Der Zustandssatz kommt aus statusSentence, nicht aus einer eigenen Zuordnung: sonst
+  // stuende im Kasten darunter (WarningStatus) beim selben Zustand ein anderer Satz.
+  // `null` heisst „geglueckt" — erst dann darf die Seite ueber die Warnlage sprechen.
+  const summary = statusSentence(result.status, lang)
+    ?? (warns.length ? s("summaryActive", { n: num(warns.length), country }) : s("summaryNone", { country }));
   const faqs = [
     // Own answer instead of the page summary verbatim.
     { q: s("faqQ1", { country }), a: result.status !== "ok" ? summary : warns.length ? s("faqA1", { country, n: num(warns.length) }) : s("faqA1none", { country }) },

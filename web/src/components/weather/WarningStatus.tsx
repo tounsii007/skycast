@@ -1,4 +1,4 @@
-import { statusCopy } from "@/lib/status-copy";
+import { statusCopy, statusSentence } from "@/lib/status-copy";
 import { dtf } from "@/lib/intl-cache";
 import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import type { WarningResult } from "@/lib/warnings";
@@ -37,9 +37,16 @@ export function WarningStatus({
     );
   }
 
+  // Drei Saetze, nicht zwei — die Zuordnung steht in statusSentence, damit die
+  // Laenderseite denselben Wortlaut benutzt. `unsupported` heisst, dass es fuer den Ort gar
+  // keinen amtlichen Dienst gibt, und dann waere ein Knopf „erneut versuchen" eine Luege:
+  // die zweite Anfrage scheitert an derselben Stelle wie die erste. Er erscheint deshalb
+  // NUR bei `unavailable`.
+  const satz = statusSentence(status, lang);
+
   return (
     <div role="status" className="rounded-2xl border border-border p-3 text-sm text-ink-soft">
-      <p>{status === "loading" ? copy.loadingWarnings : copy.warningsUnavailable}</p>
+      <p>{satz}</p>
       {status === "unavailable" && onRetry && (
         <button type="button" onClick={onRetry} className="mt-2 min-h-11 underline underline-offset-4">
           {copy.retry}

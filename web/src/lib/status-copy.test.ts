@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { SEO_LANGS } from "@/lib/seo/i18n-seo";
-import { statusCopy, type StatusCopy } from "./status-copy";
+import { statusCopy, statusSentence, type StatusCopy } from "./status-copy";
 
 // Die Vollstaendigkeit der Tabelle erzwingt schon der Compiler (`Record<PageLang, StatusCopy>`).
 // Was er NICHT sieht, ist eine Sprache, die die englischen Saetze nur abgeschrieben hat — genau
@@ -41,6 +41,20 @@ describe("status-copy", () => {
       const s = statusCopy(lang).loadingWarnings;
       expect(s.endsWith("…"), `${lang}: endet nicht auf Auslassungspunkte`).toBe(true);
       expect(s.endsWith(" …"), `${lang}: Leerzeichen vor den Auslassungspunkten`).toBe(false);
+    }
+  });
+
+  it("statusSentence trennt die drei Zustaende und schweigt bei ok", () => {
+    // Der Vertrag, an dem WarningStatus und CountryWarningsView haengen. Faellt er, sagen die
+    // beiden beim selben Zustand Verschiedenes — und der Unterschied zwischen „nicht geprueft"
+    // und „hier gibt es gar keinen Dienst" ist genau der, auf den es ankommt.
+    for (const lang of SEO_LANGS) {
+      const c = statusCopy(lang);
+      expect(statusSentence("ok", lang)).toBeNull();
+      expect(statusSentence("loading", lang)).toBe(c.loadingWarnings);
+      expect(statusSentence("unavailable", lang)).toBe(c.warningsUnavailable);
+      expect(statusSentence("unsupported", lang)).toBe(c.warningsUnsupported);
+      expect(c.warningsUnsupported).not.toBe(c.warningsUnavailable);
     }
   });
 

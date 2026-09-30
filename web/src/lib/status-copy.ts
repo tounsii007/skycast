@@ -14,12 +14,17 @@
 // fehlgeschlagener Abruf sahen bis hierher gleich aus; wer daraus „keine Warnung" liest,
 // liest eine Entwarnung, die niemand gegeben hat. Jede Uebersetzung muss das SAGEN.
 import type { PageLang } from "@/lib/seo/i18n-seo";
+import type { WarnStatus } from "@/lib/warnings/types";
 
 const en = {
   /** Waehrend der Abruf laeuft. */
   loadingWarnings: "Checking official warnings…",
   /** Der Abruf ist fehlgeschlagen — ausdruecklich KEINE Entwarnung. */
   warningsUnavailable: "Official warnings could not be checked. This is not an all-clear.",
+  /** Es gibt fuer diesen Ort gar keinen amtlichen Dienst. Anderer Satz als oben, weil der
+   *  Leser anders handeln muss: Wiederholen hilft nicht, und die Abwesenheit von Warnungen
+   *  sagt hier nichts ueber das Wetter. */
+  warningsUnsupported: "No official warning service covers this location. That is not a forecast of calm weather.",
   /** Etikett vor dem Zeitstempel des letzten geglueckten Abrufs. */
   checked: "Last successful check",
   retry: "Try again",
@@ -37,6 +42,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   de: {
     loadingWarnings: "Amtliche Warnungen werden geprüft…",
     warningsUnavailable: "Amtliche Warnungen konnten nicht geprüft werden. Das ist keine Entwarnung.",
+    warningsUnsupported: "Für diesen Ort gibt es keinen amtlichen Warndienst. Das ist keine Vorhersage von ruhigem Wetter.",
     checked: "Letzter erfolgreicher Abruf",
     retry: "Erneut versuchen",
     unavailable: "Die Daten sind vorübergehend nicht verfügbar.",
@@ -47,6 +53,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   fr: {
     loadingWarnings: "Vérification des alertes officielles…",
     warningsUnavailable: "Les alertes officielles n'ont pas pu être vérifiées. Ce n'est pas une levée d'alerte.",
+    warningsUnsupported: "Aucun service d'alerte officiel ne couvre ce lieu. Ce n'est pas une prévision de temps calme.",
     checked: "Dernière vérification réussie",
     retry: "Réessayer",
     unavailable: "Les données sont temporairement indisponibles.",
@@ -57,6 +64,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   es: {
     loadingWarnings: "Comprobando los avisos oficiales…",
     warningsUnavailable: "No se han podido comprobar los avisos oficiales. Esto no significa que el peligro haya pasado.",
+    warningsUnsupported: "Ningún servicio oficial de avisos cubre esta ubicación. Eso no es una previsión de tiempo tranquilo.",
     checked: "Última comprobación correcta",
     retry: "Reintentar",
     unavailable: "Los datos no están disponibles temporalmente.",
@@ -67,6 +75,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   it: {
     loadingWarnings: "Verifica degli avvisi ufficiali…",
     warningsUnavailable: "Non è stato possibile verificare gli avvisi ufficiali. Questo non significa cessato allarme.",
+    warningsUnsupported: "Nessun servizio ufficiale di allerta copre questa località. Non è una previsione di tempo tranquillo.",
     checked: "Ultima verifica riuscita",
     retry: "Riprova",
     unavailable: "I dati non sono temporaneamente disponibili.",
@@ -77,6 +86,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   pt: {
     loadingWarnings: "A verificar os avisos oficiais…",
     warningsUnavailable: "Não foi possível verificar os avisos oficiais. Isto não significa que o perigo tenha passado.",
+    warningsUnsupported: "Nenhum serviço oficial de avisos cobre este local. Isso não é uma previsão de tempo calmo.",
     checked: "Última verificação bem-sucedida",
     retry: "Tentar novamente",
     unavailable: "Os dados estão temporariamente indisponíveis.",
@@ -87,6 +97,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   nl: {
     loadingWarnings: "Officiële waarschuwingen worden gecontroleerd…",
     warningsUnavailable: "Officiële waarschuwingen konden niet worden gecontroleerd. Dit betekent niet dat het gevaar voorbij is.",
+    warningsUnsupported: "Geen officiële waarschuwingsdienst dekt deze locatie. Dat is geen voorspelling van rustig weer.",
     checked: "Laatste geslaagde controle",
     retry: "Opnieuw proberen",
     unavailable: "De gegevens zijn tijdelijk niet beschikbaar.",
@@ -97,6 +108,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   pl: {
     loadingWarnings: "Sprawdzanie ostrzeżeń urzędowych…",
     warningsUnavailable: "Nie udało się sprawdzić ostrzeżeń urzędowych. To nie oznacza, że zagrożenie minęło.",
+    warningsUnsupported: "Żadna urzędowa służba ostrzegawcza nie obejmuje tego miejsca. To nie jest prognoza spokojnej pogody.",
     checked: "Ostatnie udane sprawdzenie",
     retry: "Spróbuj ponownie",
     unavailable: "Dane są tymczasowo niedostępne.",
@@ -107,6 +119,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   ru: {
     loadingWarnings: "Проверка официальных предупреждений…",
     warningsUnavailable: "Не удалось проверить официальные предупреждения. Это не означает, что опасность миновала.",
+    warningsUnsupported: "Официальная служба предупреждений не охватывает это место. Это не прогноз спокойной погоды.",
     checked: "Последняя успешная проверка",
     retry: "Повторить",
     unavailable: "Данные временно недоступны.",
@@ -117,6 +130,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   uk: {
     loadingWarnings: "Перевірка офіційних попереджень…",
     warningsUnavailable: "Не вдалося перевірити офіційні попередження. Це не означає, що небезпека минула.",
+    warningsUnsupported: "Офіційна служба попереджень не охоплює це місце. Це не прогноз спокійної погоди.",
     checked: "Остання успішна перевірка",
     retry: "Повторити",
     unavailable: "Дані тимчасово недоступні.",
@@ -127,6 +141,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   ro: {
     loadingWarnings: "Se verifică avertizările oficiale…",
     warningsUnavailable: "Avertizările oficiale nu au putut fi verificate. Aceasta nu înseamnă că pericolul a trecut.",
+    warningsUnsupported: "Niciun serviciu oficial de avertizare nu acoperă această localitate. Aceasta nu este o prognoză de vreme calmă.",
     checked: "Ultima verificare reușită",
     retry: "Încearcă din nou",
     unavailable: "Datele sunt temporar indisponibile.",
@@ -137,6 +152,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   el: {
     loadingWarnings: "Έλεγχος επίσημων προειδοποιήσεων…",
     warningsUnavailable: "Δεν ήταν δυνατός ο έλεγχος των επίσημων προειδοποιήσεων. Αυτό δεν σημαίνει ότι ο κίνδυνος πέρασε.",
+    warningsUnsupported: "Καμία επίσημη υπηρεσία προειδοποιήσεων δεν καλύπτει αυτήν την τοποθεσία. Αυτό δεν είναι πρόγνωση ήρεμου καιρού.",
     checked: "Τελευταίος επιτυχής έλεγχος",
     retry: "Δοκιμάστε ξανά",
     unavailable: "Τα δεδομένα δεν είναι προσωρινά διαθέσιμα.",
@@ -147,6 +163,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   cs: {
     loadingWarnings: "Ověřují se úřední výstrahy…",
     warningsUnavailable: "Úřední výstrahy se nepodařilo ověřit. Neznamená to, že nebezpečí pominulo.",
+    warningsUnsupported: "Tuto lokalitu nepokrývá žádná úřední výstražná služba. Není to předpověď klidného počasí.",
     checked: "Poslední úspěšné ověření",
     retry: "Zkusit znovu",
     unavailable: "Data jsou dočasně nedostupná.",
@@ -157,6 +174,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   sk: {
     loadingWarnings: "Overujú sa úradné výstrahy…",
     warningsUnavailable: "Úradné výstrahy sa nepodarilo overiť. Neznamená to, že nebezpečenstvo pominulo.",
+    warningsUnsupported: "Túto lokalitu nepokrýva žiadna úradná výstražná služba. Nie je to predpoveď pokojného počasia.",
     checked: "Posledné úspešné overenie",
     retry: "Skúsiť znova",
     unavailable: "Údaje sú dočasne nedostupné.",
@@ -167,6 +185,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   hu: {
     loadingWarnings: "Hivatalos riasztások ellenőrzése…",
     warningsUnavailable: "A hivatalos riasztásokat nem sikerült ellenőrizni. Ez nem jelenti azt, hogy elmúlt a veszély.",
+    warningsUnsupported: "Ezt a helyet egyetlen hivatalos riasztási szolgálat sem fedi le. Ez nem nyugodt időjárás előrejelzése.",
     checked: "Utolsó sikeres ellenőrzés",
     retry: "Próbáld újra",
     unavailable: "Az adatok átmenetileg nem érhetők el.",
@@ -177,6 +196,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   sv: {
     loadingWarnings: "Officiella varningar kontrolleras…",
     warningsUnavailable: "Officiella varningar kunde inte kontrolleras. Det betyder inte att faran är över.",
+    warningsUnsupported: "Ingen officiell varningstjänst täcker den här platsen. Det är inte en prognos om lugnt väder.",
     checked: "Senaste lyckade kontroll",
     retry: "Försök igen",
     unavailable: "Uppgifterna är tillfälligt otillgängliga.",
@@ -187,6 +207,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   da: {
     loadingWarnings: "Officielle varsler tjekkes…",
     warningsUnavailable: "Officielle varsler kunne ikke tjekkes. Det betyder ikke, at faren er ovre.",
+    warningsUnsupported: "Ingen officiel varslingstjeneste dækker dette sted. Det er ikke en prognose om roligt vejr.",
     checked: "Seneste vellykkede tjek",
     retry: "Prøv igen",
     unavailable: "Dataene er midlertidigt utilgængelige.",
@@ -197,6 +218,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   fi: {
     loadingWarnings: "Tarkistetaan viranomaisvaroituksia…",
     warningsUnavailable: "Viranomaisvaroituksia ei voitu tarkistaa. Tämä ei tarkoita, että vaara olisi ohi.",
+    warningsUnsupported: "Mikään viranomaisten varoituspalvelu ei kata tätä paikkaa. Tämä ei ole ennuste rauhallisesta säästä.",
     checked: "Viimeisin onnistunut tarkistus",
     retry: "Yritä uudelleen",
     unavailable: "Tiedot eivät ole tilapäisesti saatavilla.",
@@ -207,6 +229,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   nb: {
     loadingWarnings: "Sjekker offisielle varsler…",
     warningsUnavailable: "Offisielle varsler kunne ikke sjekkes. Det betyr ikke at faren er over.",
+    warningsUnsupported: "Ingen offisiell varslingstjeneste dekker dette stedet. Det er ikke et varsel om rolig vær.",
     checked: "Siste vellykkede sjekk",
     retry: "Prøv igjen",
     unavailable: "Dataene er midlertidig utilgjengelige.",
@@ -217,6 +240,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   bg: {
     loadingWarnings: "Проверка на официалните предупреждения…",
     warningsUnavailable: "Официалните предупреждения не можаха да бъдат проверени. Това не означава, че опасността е отминала.",
+    warningsUnsupported: "Никоя официална предупредителна служба не покрива това място. Това не е прогноза за спокойно време.",
     checked: "Последна успешна проверка",
     retry: "Опитайте отново",
     unavailable: "Данните са временно недостъпни.",
@@ -227,6 +251,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   hr: {
     loadingWarnings: "Provjera službenih upozorenja…",
     warningsUnavailable: "Službena upozorenja nije bilo moguće provjeriti. To ne znači da je opasnost prošla.",
+    warningsUnsupported: "Ovu lokaciju ne pokriva nijedna službena služba upozorenja. To nije prognoza mirnog vremena.",
     checked: "Posljednja uspješna provjera",
     retry: "Pokušaj ponovno",
     unavailable: "Podaci su privremeno nedostupni.",
@@ -237,6 +262,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   sl: {
     loadingWarnings: "Preverjanje uradnih opozoril…",
     warningsUnavailable: "Uradnih opozoril ni bilo mogoče preveriti. To ne pomeni, da je nevarnost minila.",
+    warningsUnsupported: "Te lokacije ne pokriva nobena uradna opozorilna služba. To ni napoved mirnega vremena.",
     checked: "Zadnje uspešno preverjanje",
     retry: "Poskusi znova",
     unavailable: "Podatki trenutno niso na voljo.",
@@ -247,6 +273,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   lt: {
     loadingWarnings: "Tikrinami oficialūs įspėjimai…",
     warningsUnavailable: "Nepavyko patikrinti oficialių įspėjimų. Tai nereiškia, kad pavojus praėjo.",
+    warningsUnsupported: "Šios vietos neapima jokia oficiali įspėjimų tarnyba. Tai nėra ramaus oro prognozė.",
     checked: "Paskutinis sėkmingas patikrinimas",
     retry: "Bandyti dar kartą",
     unavailable: "Duomenys laikinai nepasiekiami.",
@@ -257,6 +284,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   lv: {
     loadingWarnings: "Notiek oficiālo brīdinājumu pārbaude…",
     warningsUnavailable: "Oficiālos brīdinājumus neizdevās pārbaudīt. Tas nenozīmē, ka apdraudējums ir beidzies.",
+    warningsUnsupported: "Šo vietu neaptver neviens oficiāls brīdinājumu dienests. Tā nav mierīga laika prognoze.",
     checked: "Pēdējā veiksmīgā pārbaude",
     retry: "Mēģināt vēlreiz",
     unavailable: "Dati īslaicīgi nav pieejami.",
@@ -267,6 +295,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   et: {
     loadingWarnings: "Ametlike hoiatuste kontrollimine…",
     warningsUnavailable: "Ametlikke hoiatusi ei õnnestunud kontrollida. See ei tähenda, et oht oleks möödas.",
+    warningsUnsupported: "Seda asukohta ei kata ükski ametlik hoiatusteenistus. See ei ole vaikse ilma prognoos.",
     checked: "Viimane õnnestunud kontroll",
     retry: "Proovi uuesti",
     unavailable: "Andmed on ajutiselt kättesaamatud.",
@@ -277,6 +306,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   ca: {
     loadingWarnings: "S'estan comprovant els avisos oficials…",
     warningsUnavailable: "No s'han pogut comprovar els avisos oficials. Això no vol dir que el perill hagi passat.",
+    warningsUnsupported: "Cap servei oficial d'avisos no cobreix aquesta ubicació. Això no és una previsió de temps tranquil.",
     checked: "Última comprovació correcta",
     retry: "Torna-ho a provar",
     unavailable: "Les dades no estan disponibles temporalment.",
@@ -287,6 +317,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   is: {
     loadingWarnings: "Athuga opinberar viðvaranir…",
     warningsUnavailable: "Ekki tókst að athuga opinberar viðvaranir. Það þýðir ekki að hættan sé liðin hjá.",
+    warningsUnsupported: "Engin opinber viðvörunarþjónusta nær yfir þennan stað. Það er ekki spá um rólegt veður.",
     checked: "Síðasta vel heppnaða athugun",
     retry: "Reyna aftur",
     unavailable: "Gögnin eru tímabundið ófáanleg.",
@@ -297,6 +328,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   tr: {
     loadingWarnings: "Resmî uyarılar denetleniyor…",
     warningsUnavailable: "Resmî uyarılar denetlenemedi. Bu, tehlikenin geçtiği anlamına gelmez.",
+    warningsUnsupported: "Bu konumu hiçbir resmî uyarı hizmeti kapsamıyor. Bu, sakin hava tahmini değildir.",
     checked: "Son başarılı denetim",
     retry: "Yeniden dene",
     unavailable: "Veriler geçici olarak kullanılamıyor.",
@@ -307,6 +339,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   ar: {
     loadingWarnings: "جارٍ التحقق من التحذيرات الرسمية…",
     warningsUnavailable: "تعذّر التحقق من التحذيرات الرسمية. هذا لا يعني زوال الخطر.",
+    warningsUnsupported: "لا تغطي هذا الموقع أي خدمة تحذيرات رسمية. وهذا ليس توقعًا بطقس هادئ.",
     checked: "آخر تحقق ناجح",
     retry: "أعد المحاولة",
     unavailable: "البيانات غير متاحة مؤقتًا.",
@@ -317,6 +350,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   fa: {
     loadingWarnings: "در حال بررسی هشدارهای رسمی…",
     warningsUnavailable: "بررسی هشدارهای رسمی ممکن نشد. این به معنای رفع خطر نیست.",
+    warningsUnsupported: "هیچ سرویس هشدار رسمی این مکان را پوشش نمی‌دهد. این پیش‌بینی هوای آرام نیست.",
     checked: "آخرین بررسی موفق",
     retry: "تلاش دوباره",
     unavailable: "داده‌ها موقتاً در دسترس نیستند.",
@@ -327,6 +361,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   ja: {
     loadingWarnings: "公式の警報を確認しています…",
     warningsUnavailable: "公式の警報を確認できませんでした。危険がないという意味ではありません。",
+    warningsUnsupported: "この地点を対象とする公式の警報サービスはありません。穏やかな天気の予報ではありません。",
     checked: "最後に確認できた時刻",
     retry: "再試行",
     unavailable: "データは一時的に利用できません。",
@@ -337,6 +372,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   zh: {
     loadingWarnings: "正在查询官方预警…",
     warningsUnavailable: "无法查询官方预警。这并不代表危险已经解除。",
+    warningsUnsupported: "没有官方预警服务覆盖该地点。这并不是天气平静的预报。",
     checked: "最近一次成功查询",
     retry: "重试",
     unavailable: "数据暂时不可用。",
@@ -347,6 +383,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   ko: {
     loadingWarnings: "공식 특보를 확인하는 중…",
     warningsUnavailable: "공식 특보를 확인하지 못했습니다. 위험이 해제되었다는 뜻은 아닙니다.",
+    warningsUnsupported: "이 지역을 담당하는 공식 특보 서비스가 없습니다. 날씨가 평온하다는 예보가 아닙니다.",
     checked: "마지막으로 확인한 시각",
     retry: "다시 시도",
     unavailable: "데이터를 일시적으로 사용할 수 없습니다.",
@@ -357,6 +394,7 @@ const TABLE: Record<PageLang, StatusCopy> = {
   vi: {
     loadingWarnings: "Đang kiểm tra cảnh báo chính thức…",
     warningsUnavailable: "Không kiểm tra được cảnh báo chính thức. Điều này không có nghĩa là nguy hiểm đã qua.",
+    warningsUnsupported: "Không có dịch vụ cảnh báo chính thức nào bao phủ địa điểm này. Đây không phải là dự báo thời tiết yên ả.",
     checked: "Lần kiểm tra thành công gần nhất",
     retry: "Thử lại",
     unavailable: "Dữ liệu tạm thời không khả dụng.",
@@ -369,4 +407,20 @@ const TABLE: Record<PageLang, StatusCopy> = {
 /** Die Zustandswoerter der Seitensprache. `lang` darf ein voller Tag sein („de-AT"). */
 export function statusCopy(lang: string): StatusCopy {
   return TABLE[lang.split("-")[0] as PageLang] ?? en;
+}
+
+/**
+ * Der Satz zu einem Warnungs-Zustand, oder `null`, wenn es nichts zu sagen gibt (`ok`).
+ *
+ * An EINER Stelle, weil zwei Orte denselben Zustand in Worte fassen: der Statuskasten
+ * (WarningStatus) und die Zusammenfassung der Laenderseite (CountryWarningsView). Solange
+ * jeder von ihnen selbst `status !== "ok"` auf einen festen Satz abbildete, sagte der eine
+ * „konnte nicht geprueft werden", waehrend der andere schon zwischen fehlender Deckung und
+ * Fehlschlag unterschied — und niemand haette es gemerkt.
+ */
+export function statusSentence(status: "loading" | WarnStatus, lang: string): string | null {
+  const c = statusCopy(lang);
+  if (status === "ok") return null;
+  if (status === "loading") return c.loadingWarnings;
+  return status === "unsupported" ? c.warningsUnsupported : c.warningsUnavailable;
 }

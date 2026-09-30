@@ -96,11 +96,39 @@ describe("GET /api/warnings — country routing", () => {
     expect(s.urls.some((u) => u.includes("meteoalarm-legacy-atom-belgium"))).toBe(true);
   });
 
-  it("unknown/other country → WMO SWIC aggregator (and [] when no source matches)", async () => {
+  it("unknown/other country → WMO SWIC aggregator, und ohne Treffer heisst das UNSUPPORTED", async () => {
+    // Der Unterschied, um den es geht: die WMO-Sammelliste ist der weltweite Auffang hinter
+    // allen nationalen Quellen. Steht ein Land nicht darin, ist das keine misslungene
+    // Abfrage, sondern die Auskunft, dass es fuer den Ort ueberhaupt keinen amtlichen
+    // Warndienst gibt. Bis v1.35.83 kam beides als "unavailable" heraus — und die
+    // Oberflaeche bot einen Knopf „erneut versuchen" an, der nichts bewirken konnte.
     const s = routeStub([[/severeweather\.wmo\.int\/json\/sources\.json/, () => okJson([])]]);
     const res = await GET(req({ country: "ZZ", lat: "0", lon: "0", name: "Nowhere" }));
-    expect(await res.json()).toEqual({ warnings: [], status: "unavailable", checkedAt: null });
+    expect(await res.json()).toEqual({ warnings: [], status: "unsupported", checkedAt: null });
     expect(s.urls.some((u) => u.includes("severeweather.wmo.int/json/sources.json"))).toBe(true);
+  });
+
+  it("ohne Laenderkuerzel gar nicht erst abrufen — auch das ist UNSUPPORTED", async () => {
+    // Ohne Land gibt es keine Quelle, zu der sich routen liesse. Kein Netzweg, kein Fehler,
+    // den man wiederholen koennte.
+    const f = vi.fn();
+    vi.stubGlobal("fetch", f);
+    const res = await GET(req({ country: "", lat: "0", lon: "0", name: "Nowhere" }));
+    expect(await res.json()).toEqual({ warnings: [], status: "unsupported", checkedAt: null });
+    expect(f).not.toHaveBeenCalled();
+  });
+
+  it("trennt fehlende Deckung von fehlgeschlagenem Abruf — dasselbe Land, zwei Zustaende", async () => {
+    // Die Gegenprobe zu den beiden oben: GIBT es eine Quelle und scheitert nur ihr Abruf,
+    // bleibt es "unavailable". Sonst waere die Unterscheidung nur ein umbenannter Fehlschlag.
+    routeStub([
+      [/severeweather\.wmo\.int\/json\/sources\.json/, () => okJson({
+        sources: [{ source: { sourceId: "zz-met-en", authorityCountry: "ZZ", authorityAbbrev: "ZZMET", capAlertFeedStatus: "operating" } }],
+      })],
+      [/.*/, () => new Response("nope", { status: 500 })],
+    ]);
+    const res = await GET(req({ country: "ZZ", lat: "0", lon: "0", name: "Nowhere" }));
+    expect(await res.json()).toEqual({ warnings: [], status: "unavailable", checkedAt: null });
   });
 
   it("localizes title/detail server-side when lang is given (kind+severity)", async () => {

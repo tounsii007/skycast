@@ -5,9 +5,13 @@
 //   US → NWS            DE → DWD (→ Meteoalarm)     CA → ECCC        NZ → MetService
 //   JP → JMA            AU → BOM (→ WMO)            EU* → Meteoalarm  else → WMO
 //
-// Every source call is wrapped so any upstream failure degrades to [] — this route is
-// safety-relevant and must never throw.
-import type { Warn, WarnCtx } from "./types";
+// Die Route wirft nie — aber sie SCHLUCKT den Fehlschlag auch nicht mehr. Bis v1.35.83 lag
+// `safe()` um jede Quelle, und ein nicht erreichter Warndienst kam als leere Liste heraus,
+// ununterscheidbar von „keine Warnung". Die Quellen werfen jetzt wieder; `resolveWarningsResult`
+// faengt das EINMAL, zentral, und uebersetzt es in `status` (ok | unavailable | unsupported).
+// `safe()` bleibt nur dort, wo eine leere Liste wirklich die richtige Antwort ist: bei den
+// abgeleiteten Meldungen des Backends, die nur eine Zugabe sind.
+import { NoWarningCoverage, isNoWarningCoverage, type Warn, type WarnCtx, type WarnStatus } from "./types";
 import { nws } from "./sources/nws";
 import { meteoalarm, MA } from "./sources/meteoalarm";
 import { dwd } from "./sources/dwd";
@@ -44,7 +48,9 @@ async function withFallback(primary: Source, secondary: Source, ctx: WarnCtx): P
 
 function officialFor(ctx: WarnCtx): Promise<Warn[]> {
   const c = ctx.country;
-  if (!c) return Promise.reject(new Error("warning_coverage_unknown"));
+  // Ohne Laenderkuerzel laesst sich gar nicht erst zu einer Quelle routen — das ist eine
+  // Aussage ueber die DECKUNG, nicht ueber einen misslungenen Abruf.
+  if (!c) return Promise.reject(new NoWarningCoverage());
   switch (c) {
     case "US":
       return nws(ctx);
@@ -87,14 +93,34 @@ export async function resolveWarnings(ctx: WarnCtx, withDerived = true): Promise
   return (await resolveWarningsResult(ctx, withDerived)).warnings;
 }
 
-/** Preserve official-source failure even when derived advisories are available. */
-export async function resolveWarningsResult(ctx: WarnCtx, withDerived = true) {
+export interface WarningsResult {
+  warnings: Warn[];
+  status: WarnStatus;
+  /** Zeitpunkt des GEGLUECKTEN Abrufs; `null` in jedem anderen Zustand. */
+  checkedAt: string | null;
+}
+
+/** Preserve official-source failure even when derived advisories are available.
+ *
+ *  Der Fehlschlag wird dabei in seine zwei Arten getrennt: ein Land ohne amtlichen Dienst
+ *  (`unsupported`) ist etwas anderes als ein Dienst, den wir nicht erreicht haben
+ *  (`unavailable`) — das erste laesst sich durch Wiederholen nicht heilen, und die
+ *  Oberflaeche darf dort keinen Knopf anbieten, der nichts bewirkt.
+ *
+ *  Die abgeleiteten Meldungen des Backends kommen in ALLEN drei Zustaenden dazu. Sie sind
+ *  kein Ersatz fuer eine amtliche Warnung, aber ein Ort ohne amtlichen Dienst ist genau der,
+ *  an dem sie das Einzige sind, was wir haben. */
+export async function resolveWarningsResult(ctx: WarnCtx, withDerived = true): Promise<WarningsResult> {
   const [official, derived] = await Promise.all([
-    officialFor(ctx).then(warnings => {
+    officialFor(ctx).then((warnings): WarningsResult => {
       if (ctx.signal?.aborted) throw new Error("warnings_aborted");
-      return { warnings, status: "ok" as const, checkedAt: new Date().toISOString() };
+      return { warnings, status: "ok", checkedAt: new Date().toISOString() };
     })
-      .catch(() => ({ warnings: [] as Warn[], status: "unavailable" as const, checkedAt: null })),
+      .catch((e): WarningsResult => ({
+        warnings: [],
+        status: isNoWarningCoverage(e) ? "unsupported" : "unavailable",
+        checkedAt: null,
+      })),
     withDerived ? safe(backendAlerts, ctx) : Promise.resolve([] as Warn[]),
   ]);
   return { ...official, warnings: mergeDerived(official.warnings, derived) };

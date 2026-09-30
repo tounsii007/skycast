@@ -6,7 +6,7 @@
 // Attribution: the issuing national authority (we tag the badge with its abbreviation).
 import { resolveCapFeed } from "../capFeed";
 import { cachedJson } from "../http";
-import type { Warn, WarnCtx } from "../types";
+import { NoWarningCoverage, type Warn, type WarnCtx } from "../types";
 
 const SOURCES_URL = "https://severeweather.wmo.int/json/sources.json";
 const feedUrl = (sourceId: string) => `https://severeweather.wmo.int/v2/cap-alerts/${sourceId}/rss.xml`;
@@ -61,10 +61,15 @@ async function countryMap(signal?: AbortSignal): Promise<Map<string, CountrySour
 }
 
 export async function wmo(ctx: WarnCtx): Promise<Warn[]> {
-  if (!ctx.country) return [];
+  // Beide Wuerfe sagen DECKUNG, nicht Fehlschlag: die WMO-Sammelliste ist der weltweite
+  // Auffang hinter allen nationalen Quellen. Steht ein Land nicht darin, gibt es fuer den Ort
+  // keinen erreichbaren amtlichen Warndienst — und dann ist eine leere Liste keine Aussage
+  // ueber das Wetter. Ein `[]` an dieser Stelle waere genau die Entwarnung, die niemand
+  // gegeben hat. Siehe NoWarningCoverage in ../types.
+  if (!ctx.country) throw new NoWarningCoverage();
   const map = await countryMap(ctx.signal);
   const src = map.get(ctx.country);
-  if (!src) throw new Error("warning_coverage_unknown");
+  if (!src) throw new NoWarningCoverage(ctx.country);
   return resolveCapFeed(feedUrl(src.sourceId), ctx, { source: src.abbrev || "WMO" });
 }
 
